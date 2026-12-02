@@ -1,0 +1,92 @@
+{
+  "arms": [
+    {
+      "dev": "old128+new128 only if qualification passes",
+      "name": "FC_ONLY_F32",
+      "new_LN_cache_calls": 1,
+      "new_model_probe_calls": 1,
+      "new_probe_rows": 101
+    },
+    {
+      "dev": "old128+new128 only if qualification passes",
+      "name": "FC_ONLY_F16",
+      "new_LN_cache_calls": 1,
+      "new_model_probe_calls": 1,
+      "new_probe_rows": 101
+    },
+    {
+      "name": "FC_AND_EPS_F16_ARCHIVED",
+      "new_calls": 0,
+      "reference": "Immutable completed parent result and outputs"
+    },
+    {
+      "name": "PUBLISHED_REFERENCE_ARCHIVED",
+      "new_calls": 0,
+      "reference": "Immutable disclosed per-episode reference"
+    }
+  ],
+  "cost": {
+    "LN_partial_calls": 2,
+    "artifact_cap_bytes": 67108864,
+    "development_cpu_seconds": 120,
+    "max_development_episodes": 512,
+    "memory_max_bytes": 2147483648,
+    "min_free_bytes": 1073741824,
+    "model_constructors": 2,
+    "new_gradient_steps": 0,
+    "qualification_cpu_seconds": 30,
+    "qualification_full_calls": 2,
+    "qualification_full_rows": 202,
+    "selection_optimizations": 0,
+    "total_wall_seconds": 240
+  },
+  "development": {
+    "all_metrics_reported": true,
+    "all_per_episode_fields_saved": true,
+    "final1024_accessed": false,
+    "finite_each_call": true,
+    "first_failure_preserved": true,
+    "first_failure_terminal": true,
+    "max_new_episodes": 512,
+    "missions": [
+      "old",
+      "new"
+    ],
+    "new_independent_worlds": 0,
+    "per_arm_quality": "No previously successful old episode broken and new success count>=127",
+    "seeds_count": 128,
+    "seeds_start": 4100000
+  },
+  "development_posthoc": true,
+  "execution_authorized": false,
+  "fixed_choice": {
+    "alternate_k": [],
+    "candidate_f32_npz_sha256": "7d62914c2cdad4829c859eaf8a1b268074c6f2f3dd9173021bf1cd950b3c2f86",
+    "candidate_weights_generated": 0,
+    "epsilon_hex": "0x1.4f8b588e368f1p-17",
+    "k": 5,
+    "k_selection_source": "Previously frozen label-free absolute-sum rule; not reselected from success or NLL",
+    "other_constants": "Original published architecture constants; no architecture change",
+    "weights": "Exactly reuse the already materialized20-tensor fc/32 candidate"
+  },
+  "interpretation": [
+    "A successful fixed-epsilon arm would demonstrate observed pure-weight sufficiency on disclosed inputs, without a global real LayerNorm identity",
+    "A failure would support retaining the distinct epsilon profile for this exact setting; no outcome-triggered retries",
+    "This is a new development ablation proposed after seeing the parent outcome; it is not an independent held-out confirmation",
+    "Neither outcome is evidence of HeptaTrader PnL or NDU global optimality"
+  ],
+  "inverse": "Verify candidate to gauge using exact existing patch then gauge to original published F32 checkpoint; verify all20 tensors and original epsilon. No deployment.",
+  "parent_profile_source_commit": "2f6da056a0c6081bbeb0ea7cde33cb6a053d7409",
+  "parent_result_sha256": "d39c6432a3b1343b884e6da7ee8c9c119965193ca4480f6333fb5f7b4122af26",
+  "qualification": [
+    "Verify actual loaded parameter words, profile constants and pinned backend",
+    "For each dtype require preFC AND preLN exactly equal corresponding saved coupled-profile arrays, isolating epsilon",
+    "All critical stages, logits and actual mean/rstd finite; LN audit output exactly matches module output",
+    "F32 probe argmax all101 equal archived original F32; report exact bit and max-error differences separately",
+    "Report Half probe differences versus archived coupled Half and original F32 separately",
+    "No changing exponent or profile after any result"
+  ],
+  "question": "Does the already fixed fc/32 parameter repair suffice with the original unchanged LayerNorm epsilon on the disclosed corpus?",
+  "schema": "hepta.babyai.fc-only-fixed-epsilon-ablation.design.v1",
+  "status": "DESIGN_ONLY_NO_NEW_FORWARD"
+}

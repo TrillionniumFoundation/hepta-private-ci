@@ -1,0 +1,215 @@
+{
+  "arms": [
+    {
+      "dev": "old128+new128 only if qualification passes",
+      "name": "FC_ONLY_F32",
+      "new_LN_cache_calls": 1,
+      "new_model_probe_calls": 1,
+      "new_probe_rows": 101
+    },
+    {
+      "dev": "old128+new128 only if qualification passes",
+      "name": "FC_ONLY_F16",
+      "new_LN_cache_calls": 1,
+      "new_model_probe_calls": 1,
+      "new_probe_rows": 101
+    },
+    {
+      "name": "FC_AND_EPS_F16_ARCHIVED",
+      "new_calls": 0,
+      "reference": "Immutable completed parent result and outputs"
+    },
+    {
+      "name": "PUBLISHED_REFERENCE_ARCHIVED",
+      "new_calls": 0,
+      "reference": "Immutable disclosed per-episode reference"
+    }
+  ],
+  "budget": {
+    "artifact_cap_bytes": 67108864,
+    "automatic_replay": false,
+    "construction_cpu_seconds": 30,
+    "development_cpu_seconds": 120,
+    "memory_max_bytes": 2147483648,
+    "min_free_bytes": 1073741824,
+    "qualification_cpu_seconds": 30,
+    "total_wall_seconds": 240
+  },
+  "cost": {
+    "LN_partial_calls": 2,
+    "artifact_cap_bytes": 67108864,
+    "development_cpu_seconds": 120,
+    "max_development_episodes": 512,
+    "memory_max_bytes": 2147483648,
+    "min_free_bytes": 1073741824,
+    "model_constructors": 2,
+    "new_gradient_steps": 0,
+    "qualification_cpu_seconds": 30,
+    "qualification_full_calls": 2,
+    "qualification_full_rows": 202,
+    "selection_optimizations": 0,
+    "total_wall_seconds": 240
+  },
+  "development": {
+    "all_metrics_reported": true,
+    "all_per_episode_fields_saved": true,
+    "final1024_accessed": false,
+    "finite_each_call": true,
+    "first_failure_preserved": true,
+    "first_failure_terminal": true,
+    "max_new_episodes": 512,
+    "missions": [
+      "old",
+      "new"
+    ],
+    "new_independent_worlds": 0,
+    "per_arm_quality": "No previously successful old episode broken and new success count>=127",
+    "reference": {
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-fixed-wsp-dev-diagnostic-v1/FIXED_WSP_DEV_PER_EPISODE.npz",
+      "sha256": "2fd460b800a1afc47eb29e22f19087241986d3125c0ac78c85e7357a804c6615"
+    },
+    "seeds_count": 128,
+    "seeds_start": 4100000
+  },
+  "development_posthoc": true,
+  "environment": {
+    "BLAS_threads": 1,
+    "allow_fp16_reduced_precision_reduction": false,
+    "device": "cpu",
+    "kernel_sha256": "ad0bcc0225bf260968e0464982b78c2f25358400769720ce63c209ffc9929313",
+    "mkldnn": false,
+    "numpy": "2.1.3",
+    "python_prefix": "3.12.",
+    "torch": "2.11.0+cpu",
+    "torch_git": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+    "torch_interop_threads": 1,
+    "torch_threads": 1
+  },
+  "execution_authorized": true,
+  "fixed_choice": {
+    "alternate_k": [],
+    "candidate_f32_npz_sha256": "7d62914c2cdad4829c859eaf8a1b268074c6f2f3dd9173021bf1cd950b3c2f86",
+    "candidate_weights_generated": 0,
+    "epsilon_hex": "0x1.4f8b588e368f1p-17",
+    "k": 5,
+    "k_selection_source": "Previously frozen label-free absolute-sum rule; not reselected from success or NLL",
+    "other_constants": "Original published architecture constants; no architecture change",
+    "weights": "Exactly reuse the already materialized20-tensor fc/32 candidate"
+  },
+  "implementation": {
+    "epsilon_root": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/epsilon_profile_v1",
+    "gate_policy": "Both dtype qualifications run and are reported; all qualification gates must pass before any development. First execution failure is terminal; all completed outputs/costs are retained.",
+    "original_epsilon_hex": "0x1.4f8b588e368f1p-17",
+    "parent_design_sha256": "9cba2938cc3868fd17959845fe8c9bf70073ae589fcb094c6ec740a2763bf829",
+    "published_checkpoint_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-hcpu-environment-v1/work/public/weights/session_finals/s2502912e3f1b2c04/model.npz",
+    "runtime_guard": "fegetround()==0; CPU Half reduced precision false and MKLDNN false; pinned kernel",
+    "shared_helpers_from_source_sha256": "198765237e73409eb4a8551ec6663b49c9c11e483a90bca7783338c360e62032",
+    "thread_environment": [
+      "OPENBLAS_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "VECLIB_MAXIMUM_THREADS"
+    ]
+  },
+  "inputs": [
+    {
+      "bytes": 4235632,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/epsilon_profile_v1/execution_v1/CANDIDATE_F32.npz",
+      "sha256": "7d62914c2cdad4829c859eaf8a1b268074c6f2f3dd9173021bf1cd950b3c2f86"
+    },
+    {
+      "bytes": 9154035,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/epsilon_profile_v1/execution_v1/PATCH_WORDS.npz",
+      "sha256": "8ef972761e81df7cc4ea96c3c06a4bd122c29bb00cd4eb12f441db76a8dd7c91"
+    },
+    {
+      "bytes": 1833,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/epsilon_profile_v1/execution_v1/CANDIDATE_SEAL.json",
+      "sha256": "f3a44b37afffced3d62721816d44d8e69e0a42cc8b1771da69ea671809008fe2"
+    },
+    {
+      "bytes": 492848,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/epsilon_profile_v1/execution_v1/QUALIFICATION_ARRAYS.npz",
+      "sha256": "c50103a2c593156758eb61349e7a4cb9d7e2f124d9e3a50fd813d1265b1450f8"
+    },
+    {
+      "bytes": 4267,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/epsilon_profile_v1/execution_v1/DEVELOPMENT_PER_EPISODE.npz",
+      "sha256": "d97ec00bdd4ffdfa1deececdfa179e8454a754c5bb10a8144226925990ce068e"
+    },
+    {
+      "bytes": 13110,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/epsilon_profile_v1/execution_v1/RESULT.json",
+      "sha256": "d39c6432a3b1343b884e6da7ee8c9c119965193ca4480f6333fb5f7b4122af26"
+    },
+    {
+      "bytes": 2878,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/epsilon_profile_v1/CPU_ENVIRONMENT_READONLY.json",
+      "sha256": "d8b103b2a5963b89782c49e13d817f9bc8b33b8052bff9d4c70e3749d8b0d675"
+    },
+    {
+      "bytes": 14759,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/DIAGNOSTIC_PROTOCOL.json",
+      "sha256": "a96671e90092e6fbce4de0de4bd06c704e9cb70ab4e57a05dc7ef8685267e908"
+    },
+    {
+      "bytes": 4612300,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/qualify/GAUGE_ONLY_MODEL.npz",
+      "sha256": "c5a6bf071e0227244b049c2a796ea0725c9c3091714cc4fcb82de230f97561ce"
+    },
+    {
+      "bytes": 143958,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/qualify/PATCH_WORDS.npz",
+      "sha256": "5ed82d967611915ca266d5e199afbef9bd135c2a8efbfaa0209e73089c42d40a"
+    },
+    {
+      "bytes": 2034,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/qualify/PATCH_MANIFEST.json",
+      "sha256": "28ed7a4976274aef2177ab913234c82debe16541a769ecaa6e8dd302bad66f7a"
+    },
+    {
+      "bytes": 21605,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/qualify/PROBE_LOGITS.npz",
+      "sha256": "6eec437860fbdd994df785aa13dd16257de570e76882d5a6ca8bcc9d1f3d101d"
+    },
+    {
+      "bytes": 4093,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/qualify/PROBE_INPUTS.npz",
+      "sha256": "6cd58f756942a2e7284ddc3415fa545dae6cb2ff09d07fdf9d36992e8ef06669"
+    },
+    {
+      "bytes": 4612300,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-hcpu-environment-v1/work/public/weights/session_finals/s2502912e3f1b2c04/model.npz",
+      "sha256": "ff813b2d2e245706129f855970dcb7317a2a2d2476a9efd32f8be99aa9348bf8"
+    },
+    {
+      "bytes": 4771,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-fixed-wsp-dev-diagnostic-v1/FIXED_WSP_DEV_PER_EPISODE.npz",
+      "sha256": "2fd460b800a1afc47eb29e22f19087241986d3125c0ac78c85e7357a804c6615"
+    }
+  ],
+  "interpretation": [
+    "A successful fixed-epsilon arm would demonstrate observed pure-weight sufficiency on disclosed inputs, without a global real LayerNorm identity",
+    "A failure would support retaining the distinct epsilon profile for this exact setting; no outcome-triggered retries",
+    "This is a new development ablation proposed after seeing the parent outcome; it is not an independent held-out confirmation",
+    "Neither outcome is evidence of HeptaTrader PnL or NDU global optimality"
+  ],
+  "inverse": "Verify candidate to gauge using exact existing patch then gauge to original published F32 checkpoint; verify all20 tensors and original epsilon. No deployment.",
+  "parent_profile_source_commit": "2f6da056a0c6081bbeb0ea7cde33cb6a053d7409",
+  "parent_protocol_sha256": "a96671e90092e6fbce4de0de4bd06c704e9cb70ab4e57a05dc7ef8685267e908",
+  "parent_result_sha256": "d39c6432a3b1343b884e6da7ee8c9c119965193ca4480f6333fb5f7b4122af26",
+  "profile_id": "hepta.weightcode.babyai.fc-only.original-epsilon.cpu-f32-f16.v1",
+  "qualification": [
+    "Verify actual loaded parameter words, profile constants and pinned backend",
+    "For each dtype require preFC AND preLN exactly equal corresponding saved coupled-profile arrays, isolating epsilon",
+    "All critical stages, logits and actual mean/rstd finite; LN audit output exactly matches module output",
+    "F32 probe argmax all101 equal archived original F32; report exact bit and max-error differences separately",
+    "Report Half probe differences versus archived coupled Half and original F32 separately",
+    "No changing exponent or profile after any result"
+  ],
+  "question": "Does the already fixed fc/32 parameter repair suffice with the original unchanged LayerNorm epsilon on the disclosed corpus?",
+  "schema": "hepta.babyai.fc-only-fixed-epsilon-ablation.design.v1",
+  "source_sha256": "c4569cbb2740cff9f79587c25670faaab07564bb81a1269acb7be82692bd15f5",
+  "status": "ROOT_APPROVED_SOURCE_PREPARATION_NO_NEW_FORWARD"
+}
