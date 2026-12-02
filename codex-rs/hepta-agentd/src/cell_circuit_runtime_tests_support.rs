@@ -1,5 +1,8 @@
 //! Synthetic numerical driver with real Cell, Fleet, SQLite and Agentd owners.
 
+#[path = "cell_circuit_shared_runtime_tests.rs"]
+mod shared_tests;
+
 use super::*;
 use pretty_assertions::assert_eq;
 use std::time::SystemTime;
