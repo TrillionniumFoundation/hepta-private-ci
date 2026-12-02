@@ -218,10 +218,16 @@ impl SharedWorkerPoolV1 {
 }
 
 fn digest_batch(requests: &[QueuedCellRequestV1]) -> Digest32 {
-    let mut bytes = b"hepta.cell.worker.batch.v1".to_vec();
+    // The former unframed encoding omitted cell_id and allowed identities
+    // split across adjacent string fields to share one digest.
+    let mut bytes = b"hepta.cell.worker.batch.v2.length-framed.v1".to_vec();
+    bytes.extend_from_slice(&(requests.len() as u64).to_be_bytes());
     for request in requests {
-        bytes.extend_from_slice(request.request_id.as_str().as_bytes());
-        bytes.extend_from_slice(request.scope_id.as_str().as_bytes());
+        for identity in [&request.request_id, &request.cell_id, &request.scope_id] {
+            let value = identity.as_str().as_bytes();
+            bytes.extend_from_slice(&(value.len() as u64).to_be_bytes());
+            bytes.extend_from_slice(value);
+        }
         bytes.extend_from_slice(&request.feature_generation.get().to_be_bytes());
     }
     Digest32::of_bytes(&bytes)
