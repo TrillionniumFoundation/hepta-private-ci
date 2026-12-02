@@ -65,6 +65,12 @@ namespace HeptaE649 {
         private static extern bool CreateProcessWithLogonW(string user, string domain, string password,
             uint logonFlags, string application, StringBuilder command, uint creationFlags,
             IntPtr environment, string directory, ref Startup startup, out ProcessInfo process);
+        [DllImport("advapi32.dll", SetLastError = true)]
+        private static extern bool OpenProcessToken(IntPtr process, uint access, out IntPtr token);
+        [DllImport("advapi32.dll", SetLastError = true)]
+        private static extern bool GetTokenInformation(IntPtr token, int kind, IntPtr data, uint length, out uint required);
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern uint ResumeThread(IntPtr thread);
         [DllImport("crypt32.dll", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool CryptProtectData(ref Blob input, IntPtr description, IntPtr entropy,
@@ -178,17 +184,46 @@ namespace HeptaE649 {
         public static string Unprotect(string value) {
             return Encoding.UTF8.GetString(Dpapi(Convert.FromBase64String(value), false));
         }
+        private static string ChildSid(IntPtr process) {
+            IntPtr token;
+            if (!OpenProcessToken(process, 8, out token))
+                throw new Win32Exception(Marshal.GetLastWin32Error(), "Open child token failed");
+            try {
+                uint required;
+                bool sized = GetTokenInformation(token, 1, IntPtr.Zero, 0, out required);
+                int error = sized ? 0 : Marshal.GetLastWin32Error();
+                if (error != 122 || required == 0)
+                    throw new Win32Exception(error, "Query child token size failed");
+                IntPtr data = Marshal.AllocHGlobal(checked((int)required));
+                try {
+                    if (!GetTokenInformation(token, 1, data, required, out required))
+                        throw new Win32Exception(Marshal.GetLastWin32Error(), "Query child token failed");
+                    IntPtr text;
+                    if (!ConvertSidToStringSidW(Marshal.ReadIntPtr(data), out text))
+                        throw new Win32Exception(Marshal.GetLastWin32Error(), "Child SID conversion failed");
+                    try { return Marshal.PtrToStringUni(text); } finally { LocalFree(text); }
+                } finally { Marshal.FreeHGlobal(data); }
+            } finally { CloseHandle(token); }
+        }
         public static Child Spawn(string name, string owner, string sid, string password) {
             Identity(name, owner, sid);
             string command = Path.Combine(Environment.SystemDirectory, "cmd.exe");
             Startup startup = new Startup { Size = (uint)Marshal.SizeOf<Startup>() };
             ProcessInfo process;
             bool ok = CreateProcessWithLogonW(name, ".", password, 0, command,
-                new StringBuilder("\"" + command + "\" /d /c exit 0"), 0x08000400,
+                new StringBuilder("\"" + command + "\" /d /c exit 0"), 0x08000404,
                 IntPtr.Zero, Environment.SystemDirectory, ref startup, out process);
             int error = ok ? 0 : Marshal.GetLastWin32Error();
-            if (ok) CloseHandle(process.Thread);
-            return new Child(ok ? process.Process : IntPtr.Zero, ok ? process.ProcessId : 0, error);
+            if (!ok) return new Child(IntPtr.Zero, 0, error, null);
+            try {
+                string actualSid = ChildSid(process.Process);
+                if (actualSid != sid) throw new InvalidOperationException("Child is not the owned sandbox identity");
+                if (ResumeThread(process.Thread) == UInt32.MaxValue)
+                    throw new Win32Exception(Marshal.GetLastWin32Error(), "Resume owned child failed");
+                return new Child(process.Process, process.ProcessId, 0, actualSid);
+            } catch {
+                TerminateProcess(process.Process, 112); CloseHandle(process.Process); throw;
+            } finally { CloseHandle(process.Thread); }
         }
     }
 
@@ -196,7 +231,10 @@ namespace HeptaE649 {
         private IntPtr handle;
         public readonly uint Pid;
         public readonly int Error;
-        internal Child(IntPtr handle, uint pid, int error) { this.handle = handle; Pid = pid; Error = error; }
+        public readonly string Sid;
+        internal Child(IntPtr handle, uint pid, int error, string sid) {
+            this.handle = handle; Pid = pid; Error = error; Sid = sid;
+        }
         public void Finish() {
             if (Error != 0) throw new Win32Exception(Error, "Native logon failed");
             if (Native.WaitForSingleObject(handle, 15000) != 0) {

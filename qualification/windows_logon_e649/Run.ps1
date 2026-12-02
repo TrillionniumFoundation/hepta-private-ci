@@ -60,7 +60,8 @@ function Start-Native($Account, $Users, [string]$Phase) {
     Assert-That ($entry.username -eq $Account.name) 'Stored username differs from owned principal'
     $password = [HeptaE649.Native]::Unprotect($entry.password)
     $child = [HeptaE649.Native]::Spawn($Account.name, $script:fixture.owner, $Account.sid, $password)
-    Write-Event 'native_logon' @{ phase = $Phase; role = $Account.role; code = $child.Error; child_pid = $child.Pid }
+    Write-Event 'native_logon' @{ phase = $Phase; role = $Account.role; code = $child.Error;
+        child_pid = $child.Pid; child_sid = $child.Sid }
     return $child
 }
 function Check-Users([string]$Which, [int]$Expected, [string]$Phase) {

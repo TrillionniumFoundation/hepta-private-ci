@@ -13,6 +13,9 @@ a disposable GitHub-hosted Windows runner. It uses real `NetUserAdd`,
 `NetUserSetInfo(1003)`, machine-scope DPAPI and `CreateProcessWithLogonW`, with
 local domain `.`, logon flags zero and a harmless absolute-system `cmd.exe /d
 /c exit 0` child. It does not mock an authentication failure code.
+The child starts suspended; its actual process-token SID must match the newly
+owned account before the primary thread resumes. API success under the
+runner's own identity cannot satisfy this check.
 
 The negative scenarios reproduce the account/store ordering in the source.
 They are an independently implemented Win32 adapter, not execution of the
