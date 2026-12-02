@@ -35,3 +35,11 @@ Archive member count and total decoded size are checked before CRC/decompression
 Dispatch follows the fixed eight two-task waves. A failure or unrecovered original UNKNOWN stops new dispatch without replacing an episode, key, source or runtime. No backend, weight, dtype, epsilon, hypothesis family or seed partition changes after the first final world. The already disclosed128-seed development set is not described as a holdout.
 
 The remaining pre-execution gates are concrete: full source freeze/readback, independent all15 qualification artifact audit, zero-model kernel metadata probe and schema/rejection fixtures, complete closure and root final unlock. None of these gates authorizes a second training run or access to a final world.
+
+## Bounded cleanup and dispatch verification revision
+
+A timeout or exception triggers at most one killpg attempt on the still-owned scientific or inventory child. Reaping waits for at most five seconds and never beyond the560-second whole-job deadline. An unreaped child is explicitly unresolved, prevents scientific acceptance and cannot launch later work. Cleanup shares the80-second post-science reserve with packaging; the600-second original supervisor bound remains independent.
+
+The inspected worker and inventory do not create asynchronous subprocesses, process pools, DataLoader workers or vector/async environments in their executed paths. Their imports and synchronous library initialization are not a general-purpose process-tree API. Normal child-leader completion is used only within this frozen scope.
+
+The collector additionally verifies the fixed eight waves and at most two overlapping original task lifecycle intervals, using each original start record's created_unix_ms and original terminal at_unix_ms. Intervals must be strictly ordered; ties end before another starts. No clock-offset or timestamp adjustment is allowed after results. A clock or timestamp inconsistency rejects the suite rather than being repaired based on outcomes.

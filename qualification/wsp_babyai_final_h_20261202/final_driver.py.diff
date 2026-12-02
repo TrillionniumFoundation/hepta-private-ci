@@ -1,0 +1,52 @@
+--- f3f6/final_driver.py
++++ v2/final_driver.py
+@@ -119,6 +119,29 @@
+     exec(compile(raw, str(path), "exec"), module.__dict__)
+     return module
+ 
++def stop_child_bounded(child, row):
++    """One local termination attempt, bounded by five seconds and the whole-job deadline."""
++    require(row.get("termination_attempted") is not True, "never repeat uncertain child termination")
++    row["termination_attempted"] = True
++    end = min(START_WALL + LIMITS["whole"], time.monotonic() + 5.0)
++    try:
++        os.killpg(child.pid, signal.SIGKILL)
++        row["killpg_delivered"] = True
++    except ProcessLookupError:
++        row["killpg_delivered"] = False
++        row["process_group_already_absent"] = True
++    remaining = end - time.monotonic()
++    if remaining <= 0:
++        row["termination_unresolved"] = True
++        raise TimeoutError("no cooperative time remains to reap child")
++    try:
++        rc = child.wait(timeout=remaining)
++    except subprocess.TimeoutExpired:
++        row["termination_unresolved"] = True
++        row["returned"] = False
++        raise TimeoutError("child did not reap within the fixed cleanup budget")
++    row.update(returned=True, returncode=rc, termination_unresolved=False)
++
+ def child_run(name, argv):
+     budget()
+     row = {"name": name, "requested": True, "returned": False, "returncode": None}
+@@ -134,15 +157,13 @@
+                 rc = child.wait(timeout=max(0.001, START_WALL + LIMITS["setup_science"] - time.monotonic()))
+                 row.update(returned=True, returncode=rc)
+             except subprocess.TimeoutExpired:
+-                os.killpg(child.pid, signal.SIGKILL)
+-                child.wait()
+-                row.update(returned=True, returncode=child.returncode, timed_out=True,
++                row.update(timed_out=True,
+                            work_accounting="Complete retained prefix; missing counters do not mean zero work.")
++                stop_child_bounded(child, row)
+                 raise
+             finally:
+-                if child.poll() is None:
+-                    os.killpg(child.pid, signal.SIGKILL)
+-                    child.wait()
++                if child.poll() is None and row.get("termination_attempted") is not True:
++                    stop_child_bounded(child, row)
+         require(rc == 0, name + " nonzero exit " + str(rc))
+     finally:
+         row["wall_seconds"] = time.monotonic() - wall

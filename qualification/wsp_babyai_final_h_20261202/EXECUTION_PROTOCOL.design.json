@@ -125,7 +125,9 @@
       "pack_reserve_seconds": 80,
       "cpu_quota_percent": 100,
       "memory_max_bytes": 8589934592,
-      "posthoc_observed_RSS_acceptance_ceiling_bytes": 8589934592
+      "posthoc_observed_RSS_acceptance_ceiling_bytes": 8589934592,
+      "child_cleanup_max_seconds": 5,
+      "cleanup_included_in_pack_reserve": true
     },
     "max_concurrent_chunks": 2,
     "total_native_wall_budget_seconds": 9600,
@@ -139,7 +141,8 @@
     "no_new_cloud_allocations": true,
     "no_network_download_or_install": true,
     "no_input_transport_changes": true,
-    "cost_scope": "All imports, full native hash sweeps, construction, successful/failed model calls, partial LayerNorm cache calls, environment make/reset/step/close, source capture, package readback and failure prefixes count. Parent+descendant CPU is the total; nested worker CPU is descriptive, not additive. Neither cgroup quota nor wall budget is reported as actual consumed CPU."
+    "cost_scope": "All imports, full native hash sweeps, construction, successful/failed model calls, partial LayerNorm cache calls, environment make/reset/step/close, source capture, package readback and failure prefixes count. Parent+descendant CPU is the total; nested worker CPU is descriptive, not additive. Neither cgroup quota nor wall budget is reported as actual consumed CPU.",
+    "normal_child_exit_scope": "The frozen worker and inventory create no asynchronous subprocesses, process pools, DataLoader workers or vector/async environments in the executed path. This is the inspected source scope, not a guarantee for arbitrary imported-library behavior."
   },
   "native_evidence": {
     "request_keys": [
@@ -180,10 +183,12 @@
     "order": "Fixed waves[0,1],[2,3],...,[14,15], at most two original tasks. Begin next wave only after current originals are durably terminal and evidence-preserving receipts are obtained; this rule does not read or select by model scores.",
     "on_unknown": "Read only the same original identity. Do not change keys, request payload, source, runtime or seed partition. If the predeclared evidence chain cannot be recovered, stop new dispatch; retain any already running original task until its bounded terminal.",
     "on_failure": "Stop new dispatch and preserve complete/partial evidence; already running tasks remain within original bounds. No resubmission, replacement, score-based early stopping, reordered seeds or edited protocol after first world.",
-    "release": "H creates no new cloud runtime. Native systemd units are transient; original retained job metadata stays available for collection."
+    "release": "H creates no new cloud runtime. Native systemd units are transient; original retained job metadata stays available for collection.",
+    "collector_concurrency_check": "Use each original start-record created_unix_ms through original durable terminal at_unix_ms; enforce start<end, fixed two-task waves, end-before-start at equal timestamps and peak<=2. These are conservative recorded lifecycle intervals; no timestamp/clock-offset correction is permitted."
   },
   "zero_model_preflight": {
     "allowed": "Source AST/standard formatter dispatch, bounded file/schema fixtures and one distinct cgroup metadata probe. No Torch/NumPy model imports, no environment creation, no weights interpreted, no training and no final world.",
     "precondition_for_final": "Source/Git full readback, all15 independent artifact audit closure, actual kernel metadata probe, rejection fixtures and complete private FINAL_CLOSURE must pass, then root explicitly unlocks final."
-  }
+  },
+  "resource_revision": "One bounded cleanup attempt and posthoc original-provider concurrency gate; no scientific policy/seed/hypothesis change."
 }

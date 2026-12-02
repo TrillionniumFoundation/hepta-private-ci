@@ -1,0 +1,68 @@
+--- f3f6/collector.py
++++ v2/collector.py
+@@ -181,6 +181,29 @@
+             and members["NATIVE_LAUNCH.json"] == native["launch_raw"], "original native record archive join")
+     return {"job_id": native["job_id"], "evidence_mode": native["mode"], "four_actual_kernel_snapshots": True,
+             "original_ack_not_rewritten": True, "automatic_replay": False}
++
++def authenticate_dispatch_intervals(intervals):
++    require(type(intervals) is list and len(intervals) == 16, "sixteen original native intervals")
++    events = []
++    for index, interval in enumerate(intervals):
++        begin, end = interval["created_unix_ms"], interval["terminal_unix_ms"]
++        require(type(begin) is int and type(end) is int and 0 < begin < end,
++                "ordered finite original native lifecycle interval")
++        require(interval["chunk_index"] == index, "fixed original dispatch order")
++        if index >= 2:
++            previous_end = max(intervals[2*(index//2)-2]["terminal_unix_ms"],
++                               intervals[2*(index//2)-1]["terminal_unix_ms"])
++            require(begin >= previous_end, "fixed wave begins only after preceding original tasks terminate")
++        events.extend(((begin, 1), (end, -1)))
++    active, peak = 0, 0
++    for _, delta in sorted(events, key=lambda item: (item[0], item[1])):
++        active += delta
++        require(active >= 0, "native interval sweep invariant")
++        peak = max(peak, active)
++    require(active == 0 and peak <= 2, "frozen maximum two original tasks at once")
++    return {"original_intervals": intervals, "conservative_peak_tasks": peak,
++            "interval_definition": "Original start-record created_unix_ms through original terminal at_unix_ms; end precedes start on equal timestamps.",
++            "fixed_waves_valid": True, "no_timestamp_or_clock_offset_adjustment": True}
+ 
+ def authenticate_archive(raw, external_pack, archive_pin, limits):
+     require(pin(raw) == archive_pin, "final archive pin")
+@@ -354,7 +377,7 @@
+     OUT.mkdir()
+     OWNED = True
+     expected_runtime = parse(files["EXPECTED_RUNTIME.json"])
+-    chunks, native_jobs, kernel_chains = [], [], []
++    chunks, native_jobs, kernel_chains, intervals = [], [], [], []
+     kernel = source_module("frozen_kernel_auth", files["kernel_binding.py"], root/"kernel_binding.py")
+     closure["_raw"] = raw
+     for index, item in enumerate(collection["chunks"]):
+@@ -370,6 +393,9 @@
+         job_id = native["job_id"]
+         require(job_id not in native_jobs, "no reused provider job for distinct chunk")
+         native_jobs.append(job_id)
++        intervals.append({"chunk_index": index, "job_id": job_id,
++                          "created_unix_ms": start["job"]["created_unix_ms"],
++                          "terminal_unix_ms": status["at_unix_ms"]})
+         packed = parse(load_pin(root, item["pack_receipt"]))
+         stdout = load_pin(root, item["native_stdout"])
+         stderr = load_pin(root, item["native_stderr"])
+@@ -383,6 +409,7 @@
+         kernel_chains.append(authenticate_kernel_chain(members, native, closure["native_execution"], kernel))
+         chunks.append(authenticate_chunk(members, index, closure, args.closure_sha256,
+                                          files, endpoints, expected_runtime))
++    dispatch_audit = authenticate_dispatch_intervals(intervals)
+     vectors, audit, design = core.collect_complete_chunks(chunks, files["FINAL_DESIGN.json"], files["ENDPOINTS.json"],
+             files["SIX_SELECTION_LINEAGE.json"], files["SIX_FAMILY_COMPLETE.json"],
+             qualification, closure["fixed_profile"], args.closure_sha256)
+@@ -390,7 +417,7 @@
+     stats = source_module("frozen_exact_statistics", files["exact_statistics.py"], root/"exact_statistics.py")
+     result = stats.compute_complete_vectors(vectors, design)
+     dump(OUT/"AUTHENTICATION_AUDIT.json", {"status": "passed", "closure_sha256": args.closure_sha256,
+-        "collection_sha256": args.collection_sha256, "native_job_ids": native_jobs, "native_kernel_chains": kernel_chains, **audit,
++        "collection_sha256": args.collection_sha256, "native_job_ids": native_jobs, "native_kernel_chains": kernel_chains, "dispatch": dispatch_audit, **audit,
+         "new_model_forwards": 0, "new_optimizer_steps": 0, "new_worlds": 0})
+     dump(OUT/"FINAL_EXACT_STATISTICS.json", stats.json_safe(result))
+     dump(OUT/"COLLECTOR_RECEIPT.json", {"status": "complete", "CPU_seconds": time.process_time()-START_CPU,
