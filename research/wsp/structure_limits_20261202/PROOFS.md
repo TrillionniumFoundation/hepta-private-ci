@@ -18,6 +18,8 @@ To prove this, compare the cubic Taylor coefficients using tanh(x)=x-x^3/3+O(x^5
 
 The coefficient of z_i^2 z_j, for i different from j, is3a_i^2a_j on the left and zero on the right. Thus every row has at most one nonzero entry. The coefficient of z_i^3 gives a_i^3=a_i, so any nonzero entry equals+1 or-1. Invertibility forces different rows to use different columns. Conversely, oddness and coordinatewise application show that every signed permutation satisfies the identity.
 
+The signed-permutation statement is an exact-real algebraic symmetry. Applying a permutation to hidden units and head columns can reorder the head reduction in the actual floating-point program. Reassociated additions can change the final words, action ties, or downstream values. A native equivalence claim therefore also needs either the identical original reduction program or a separate actual word/action/value certificate. This theorem supplies neither automatically.
+
 This theorem concerns a linear mixing that commutes with the activation on an open set. It is not a classification of every network equivalence on a finite data set, every degenerate output readout, or transformations that change several layers in other ways. Its relevance is precise: a rank-three Q readout can have a45-dimensional activation nullspace, but an arbitrary rotation into that nullspace cannot generally be pushed through48 coordinatewise tanh units as a weight-preserving gauge.
 
 For a ReLU circuit, identifiable integer thresholds can instead expose a direct symbolic rewrite. The completed public transporter repair is documented in [the exact replay results](../coolmc_exact_replay_20261202/RESULTS.md). That mechanism should not be assumed for a dense tanh checkpoint.
@@ -108,7 +110,7 @@ Different Q scores alone are not evidence of worse decisions. Distinct actions c
 
 ### What zeroing the charge column would prove
 
-Consider the isolated patch W1[j,3]=+0 for all48 hidden units, with every other word unchanged. For two finite inputs that agree in all other words, whose charges have the admitted nonnegative sign convention, all85 products and their fold results become identical row by row. In the same deterministic qualified runtime, the hidden outputs, heads and action scores are then word-identical. This is an exact native noninterference property of that patch, including the stated sign convention for zero.
+Consider the isolated patch W1[j,3]=+0 for all48 hidden units, with every other word unchanged. For two finite inputs that agree in all other words, whose charges are finite with signbit=0 (including positive zero; a numerical C>=0 test alone would also admit negative zero), all85 products and their fold results become identical row by row. In the same deterministic qualified runtime, the hidden outputs, heads and action scores are then word-identical. This is an exact native noninterference property of that patch, including the stated sign convention for zero.
 
 It is not a value-improvement theorem. The original network may have learned compensating uses of this input, and the actual fee words have the dependence just bounded. A candidate would still require complete actual replay, action/State correspondence, all-state value checks, original checkpoint comparison and full inverse restoration. No such patch is created or executed by this note.
 
