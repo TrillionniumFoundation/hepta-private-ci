@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.original4324.partial-feature-reuse-design.v1",
+  "source_commit": "860ea4e1d0722f7fab3a5c1736b7cab59dc53830",
+  "source_tree": "c54697b42c1f8d5adc6ebf1e14ae4ddba83ae036",
+  "source_base": "1eaaf500e4cbe026ad17dbe411c2ae59ba6ed414",
+  "original_feature_source_commit": "f096713ab17af08dbd4383298ef827b4d5e104db",
+  "original_feature_receipt_sha256": "74ae5f4ebbbd9fa2a4db9317e1488ab3e099bdc27745e29bc9d6f3bdceef5bd9",
+  "original_feature_tree_sha256": "4ae40d54665dd13dd8106a628600a17fb98728c06c9728041de215526766aea2",
+  "original_feature_reuse_proof_sha256": "10130096e35a5e7b93e03d729154d3556d9ed9b282daf6d0e78181364a15700e",
+  "cargo_lock_sha256": "1509860cac0e7f26e6a845edfec1c87ae3bd92380ecaa357457e5263e861d631",
+  "preserve_order_in_feature_tree": false,
+  "current_source_cargo_tree_execution_claimed": false,
+  "git_comparison": {
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-runtime/compare/1eaaf500e4cbe026ad17dbe411c2ae59ba6ed414...860ea4e1d0722f7fab3a5c1736b7cab59dc53830",
+    "status": "ahead",
+    "ahead_by": 8,
+    "merge_base_commit": "1eaaf500e4cbe026ad17dbe411c2ae59ba6ed414",
+    "changed_files": [
+      {
+        "path": "docs/rea-native/compatibility/REA_6_8_0_LEDGER.json",
+        "git_blob": "570bf576b96814f399b02ef6cc0fff52273661cd",
+        "status": "modified"
+      },
+      {
+        "path": "docs/weight-original4324-partial-row.md",
+        "git_blob": "4b2a60ef9ba803d3a3db418ed5968ad2426f0540",
+        "status": "added"
+      },
+      {
+        "path": "examples/weight-original4324-research.rs",
+        "git_blob": "1d717cbf2e4bb3d370fa79d9d649907cdb337197",
+        "status": "added"
+      },
+      {
+        "path": "examples/weight-partial-row-research.rs",
+        "git_blob": "0755227a4abd9a05053d6740afb92f5e7662e122",
+        "status": "added"
+      },
+      {
+        "path": "scripts/package_weight_research.py",
+        "git_blob": "93153d45c1d7d74878408c0ef33872109a70e475",
+        "status": "modified"
+      },
+      {
+        "path": "src/mcp/mod.rs",
+        "git_blob": "edcf676103ae72c6481b251b0c7c9204e7c1e3fd",
+        "status": "modified"
+      },
+      {
+        "path": "src/mcp/weight_partial_row.rs",
+        "git_blob": "86a4d94eb9dc7796af0a53943f6288c6686b5672",
+        "status": "added"
+      },
+      {
+        "path": "src/mcp/weight_partial_row_tests.rs",
+        "git_blob": "39aacb242009b7a1cb5fd1f6cef4dd5c8f8912d3",
+        "status": "added"
+      },
+      {
+        "path": "src/mcp/weight_policy.rs",
+        "git_blob": "09b857a7636cd19b1354602b15267e07cba46100",
+        "status": "modified"
+      },
+      {
+        "path": "src/mcp/weight_policy_research.rs",
+        "git_blob": "4f28c294def439e94b0e347a8c51b1586df08eff",
+        "status": "added"
+      },
+      {
+        "path": "src/mcp/weight_policy_tests.rs",
+        "git_blob": "70ba49ec6a3c8dd2ab440942942704aa1d0a670d",
+        "status": "modified"
+      },
+      {
+        "path": "src/mcp/weight_semantic/lib.rs",
+        "git_blob": "60f182a112f3252fc31fc2111887e0fb99efca41",
+        "status": "modified"
+      },
+      {
+        "path": "src/mcp/weight_semantic/partial_row.rs",
+        "git_blob": "57ebc6bd34c31f3354df04757a073569eccd81bb",
+        "status": "added"
+      },
+      {
+        "path": "src/mcp/weight_semantic/partial_row_tests.rs",
+        "git_blob": "d73d86bbef9dd36578d567af5df0106a199e7261",
+        "status": "added"
+      },
+      {
+        "path": "src/mcp/weight_semantic/policy.rs",
+        "git_blob": "0ba15f9309f3358ab11b5410292bfcf557b3d08d",
+        "status": "modified"
+      }
+    ]
+  },
+  "reuse_predicates": {
+    "cargo_manifests_lock_build_scripts_and_cargo_configuration_unchanged": true,
+    "required_build_locked_all_features": true,
+    "target_linux_x86_64": true,
+    "no_claim_that_new_rust_sources_are_unchanged": true,
+    "original_receipts_retained_without_relabeling": true
+  },
+  "activation_conditions": [
+    "actual desktop source-seal authenticates the complete 860 Git tree and Cargo.lock",
+    "actual successful controls and release build command select --locked --all-features",
+    "two exact ELF byte hashes and compiled implementation identities match their source-bound exports",
+    "ROG loader/FP/host identity separately captured"
+  ],
+  "status": "DESIGN_PENDING_ACTUAL_ELFS_AND_EXPORT_RECEIPTS",
+  "private_model_forwards": 0
+}
