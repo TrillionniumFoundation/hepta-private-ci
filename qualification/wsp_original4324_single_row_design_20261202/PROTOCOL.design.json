@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.original4324.single-row-analytic-belief-qbias.design.v1",
+  "status": "DESIGN_ONLY_NO_EXECUTION",
+  "checkpoint_sha256": "56f1440b6ac62ed8c35edbeabfff7503e8aab4c5d739f9dc1487f6845890e437",
+  "base_sha256": "6fe55725af9dc03cfcd58b292360bf3a304ce5ffe4f6713aa860c421b0cb2074",
+  "family": {
+    "architecture": [
+      85,
+      48,
+      4
+    ],
+    "body_rows_changed": 1,
+    "kappa": 2,
+    "belief_nonzero_coefficient": 2,
+    "belief_bias": 0,
+    "all_other_belief_coefficients": 0,
+    "Q_weights_changed": 0,
+    "Q_bias_update": "each actual RN64(old_bias+beta)",
+    "beta_abs_max": "1/8",
+    "max_changed_words": 138,
+    "maximum_actual_legal_Q_score_displacement": "1/4"
+  },
+  "old_radius_control": "||old Q147||^2/4 is reported only as the historical fixed-subspace trust-region control, not as a hard global4324 constraint.",
+  "new_radius": "source-only max over48 exact D_j^2(2,0) plus certified Q-bias displacement box, upward-enclosed and frozen before any new neural outcome",
+  "row_selection": "minimum conservative full-state legal-Q perturbation upper bound, then exact body+Belief norm, then smallest index",
+  "kappa_selection": "fixed2; data-independent minimizer of isolated circuit norm over powers of two; no grid or alternate exponent",
+  "bias_selection": "one deterministic represented minimum-|beta| endpoint of conservative inner interval if nonempty, otherwise necessary outer interval; no retry/nudge/second row",
+  "inner_margin": "2^-40",
+  "local_safe_scope": "A_baseline>=0 sufficient family; possible-safe retains uncertain interval actions; not the full compensated Delta>=0 family",
+  "required_inputs": "complete current source-bound original128 native bank9/H49/head/State/all-action branches/normalized endpoint Bands; old08 lacks bank9 and is not silently supplemented",
+  "candidate_gate": [
+    "exact4324 support and physics",
+    "current-program partial/full word identity",
+    "actual legal-Q displacement cap",
+    "all-state normalized Delta lower>=0 with no unresolved",
+    "pooled root mean lower>2^-20",
+    "original4324 native owner guard and complete inverse"
+  ],
+  "proposal_calls": 1,
+  "LP_MILP_calls": 0,
+  "gradient_steps": 0,
+  "new_private_worlds": 0,
+  "fresh512_accessed": false,
+  "final1024_accessed": false,
+  "planning_resources_proposed": {
+    "CPU_seconds": 180,
+    "wall_seconds": 360,
+    "memory_max_bytes": 2147483648
+  },
+  "nominal_counts_pending_source_instantiation": {
+    "states": 59256,
+    "partial_hidden_evaluations": 59256,
+    "partial_head_folds": 237024,
+    "full_body_evaluations_max": 177768,
+    "total_head_folds_max": 948096
+  },
+  "cost_scope": "All planning/influence arithmetic/partial/full neural/value/inverse costs retained; same architecture does not imply equal visited decisions or zero NDU cost; prices absent=>Unpriced",
+  "execution_blockers": [
+    "parent mathematical review of this new design",
+    "current131 complete trace and runtime identity",
+    "concrete helper/exporter/source freeze and exact count/cost plan"
+  ],
+  "no_inference_optimality_claim": "One registered row-choice/bias algorithm; not all-row/all-kappa/global weight or full-Delta optimum",
+  "existing_scientific_executions": 0
+}

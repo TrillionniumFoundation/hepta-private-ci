@@ -1,0 +1,312 @@
+{
+  "schema": "hepta.babyai.rowwise.independent-artifact-audit.safe-summary.v1",
+  "status": "ARTIFACT_COHERENCE_PASS",
+  "source_commit": "1b1254c501820db54e0158fd5c77990dac3412ee",
+  "source_seal_sha256": "11400b50a0951a89cb179c9b89c317d4b41aed0cc2b24ec61a9e590c0b129d6c",
+  "report_sha256": "0090dfe0eee3d62f236ec8af11d372483052d3c6b09f90e4711e9fa157a2a095",
+  "native_closure_sha256": "669d695f330a71f636b996eaa25d49f5ac3c6619ebe2009f1deef0143fa9de10",
+  "labels": 15,
+  "unique_identities": 11,
+  "aliases": 4,
+  "source_files": 19,
+  "input_members": 80,
+  "archive_members": 106,
+  "probes": 1111,
+  "episodes": 2816,
+  "episode_array_elements": 61952,
+  "original101_word_mismatches": 0,
+  "final_validate_counts_unique_calls": 11,
+  "final_validate_episode_calls": 2816,
+  "global_counters": {
+    "decision_attempts": 39620,
+    "full_model_requested_rows": 39263,
+    "full_model_returned_rows": 39128,
+    "valid_decisions": 39128,
+    "nonfinite_decisions": 492,
+    "parameter_load_rejected_decisions": 357,
+    "partial_LN_cache_requested_calls": 8445,
+    "partial_LN_cache_returned_calls": 8445
+  },
+  "endpoints": [
+    {
+      "label": "base",
+      "role": "baseline",
+      "qualified": true,
+      "finite": true,
+      "outcomes": {
+        "old": {
+          "successes": 127,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 744
+        },
+        "new": {
+          "successes": 0,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 8192
+        }
+      },
+      "probe_failures": 0,
+      "failure_stages": {}
+    },
+    {
+      "label": "published_recompiled_native",
+      "role": "candidate",
+      "qualified": true,
+      "finite": true,
+      "outcomes": {
+        "old": {
+          "successes": 127,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 744
+        },
+        "new": {
+          "successes": 127,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 871
+        }
+      },
+      "probe_failures": 0,
+      "failure_stages": {}
+    },
+    {
+      "label": "external_wrapper_v2_goto",
+      "role": "candidate",
+      "qualified": true,
+      "finite": true,
+      "outcomes": {
+        "old": {
+          "successes": 127,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 744
+        },
+        "new": {
+          "successes": 127,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 871
+        }
+      },
+      "probe_failures": 0,
+      "failure_stages": {}
+    },
+    {
+      "label": "original101_bc_emb_head",
+      "role": "candidate",
+      "qualified": true,
+      "finite": true,
+      "outcomes": {
+        "old": {
+          "successes": 127,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 747
+        },
+        "new": {
+          "successes": 0,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 8192
+        }
+      },
+      "probe_failures": 0,
+      "failure_stages": {}
+    },
+    {
+      "label": "original101_f1_full",
+      "alias_of": "base",
+      "qualified": true
+    },
+    {
+      "label": "original101_ft_full_lwf",
+      "alias_of": "base",
+      "qualified": true
+    },
+    {
+      "label": "same_rule_bc_emb_head",
+      "role": "candidate",
+      "qualified": true,
+      "finite": true,
+      "outcomes": {
+        "old": {
+          "successes": 127,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 744
+        },
+        "new": {
+          "successes": 0,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 8192
+        }
+      },
+      "probe_failures": 0,
+      "failure_stages": {}
+    },
+    {
+      "label": "same_rule_f1_full",
+      "alias_of": "base",
+      "qualified": true
+    },
+    {
+      "label": "same_rule_ft_full_lwf",
+      "alias_of": "base",
+      "qualified": true
+    },
+    {
+      "label": "fc_only_torch_f32",
+      "role": "candidate",
+      "qualified": true,
+      "finite": true,
+      "outcomes": {
+        "old": {
+          "successes": 127,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 744
+        },
+        "new": {
+          "successes": 127,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 871
+        }
+      },
+      "probe_failures": 0,
+      "failure_stages": {}
+    },
+    {
+      "label": "fc_only_torch_f16",
+      "role": "candidate",
+      "qualified": true,
+      "finite": true,
+      "outcomes": {
+        "old": {
+          "successes": 127,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 744
+        },
+        "new": {
+          "successes": 127,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 871
+        }
+      },
+      "probe_failures": 0,
+      "failure_stages": {}
+    },
+    {
+      "label": "published_torch_f32",
+      "role": "causal_control",
+      "qualified": true,
+      "finite": true,
+      "outcomes": {
+        "old": {
+          "successes": 127,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 744
+        },
+        "new": {
+          "successes": 127,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 871
+        }
+      },
+      "probe_failures": 0,
+      "failure_stages": {}
+    },
+    {
+      "label": "published_torch_f16",
+      "role": "causal_control",
+      "qualified": true,
+      "finite": false,
+      "outcomes": {
+        "old": {
+          "successes": 0,
+          "episodes": 128,
+          "numerical_failures": 128,
+          "actions": 0
+        },
+        "new": {
+          "successes": 0,
+          "episodes": 128,
+          "numerical_failures": 128,
+          "actions": 0
+        }
+      },
+      "probe_failures": 101,
+      "failure_stages": {
+        "parameter_cast": 357
+      }
+    },
+    {
+      "label": "gauge_only_torch_f32",
+      "role": "causal_control",
+      "qualified": true,
+      "finite": true,
+      "outcomes": {
+        "old": {
+          "successes": 127,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 744
+        },
+        "new": {
+          "successes": 127,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 871
+        }
+      },
+      "probe_failures": 0,
+      "failure_stages": {}
+    },
+    {
+      "label": "gauge_only_torch_f16",
+      "role": "causal_control",
+      "qualified": true,
+      "finite": false,
+      "outcomes": {
+        "old": {
+          "successes": 127,
+          "episodes": 128,
+          "numerical_failures": 0,
+          "actions": 744
+        },
+        "new": {
+          "successes": 0,
+          "episodes": 128,
+          "numerical_failures": 127,
+          "actions": 744
+        }
+      },
+      "probe_failures": 8,
+      "failure_stages": {
+        "fc.output": 135
+      }
+    }
+  ],
+  "new_model_forwards": 0,
+  "new_worlds": 0,
+  "new_activation_calculations": 0,
+  "new_fit_calls": 0,
+  "final1024_accessed": false,
+  "final1024_unlocked": false,
+  "CPU_seconds": 0.669029233,
+  "wall_seconds": 1.7046883000002708,
+  "limitations": [
+    "Episode rewards/actions are not regenerated.",
+    "Seven bridge field equality gates are source-reviewed; a second raw copy of those fields is not exported, so only bridge actions and operations are independently recomputed.",
+    "Historical binary/environment receipt scope is retained; no new native profile qualification is performed.",
+    "Implementation qualification is separate from model quality or final held-out confirmation."
+  ]
+}
