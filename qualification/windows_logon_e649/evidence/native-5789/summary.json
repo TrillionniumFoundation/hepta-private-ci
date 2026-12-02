@@ -1,0 +1,49 @@
+{
+  "schema": "hepta-native-logon-coordination-e649-v1",
+  "source_sha": "5789cf8d308bfd252927bdf6c42dc9f8e760435d",
+  "completed": true,
+  "production_integrated": false,
+  "ci_1326_cause_proven": false,
+  "cleanup": [
+    {
+      "deleted": true,
+      "name": "H649baea2d711ee6o",
+      "sid": "S-1-5-21-2315611937-1800655502-2561009274-1003"
+    },
+    {
+      "deleted": true,
+      "name": "H649baea2d711ee6n",
+      "sid": "S-1-5-21-2315611937-1800655502-2561009274-1004"
+    }
+  ],
+  "lockout_threshold": 10,
+  "accounts": [
+    {
+      "name": "H649baea2d711ee6o",
+      "sid": "S-1-5-21-2315611937-1800655502-2561009274-1003",
+      "role": "offline"
+    },
+    {
+      "name": "H649baea2d711ee6n",
+      "sid": "S-1-5-21-2315611937-1800655502-2561009274-1004",
+      "role": "online"
+    }
+  ],
+  "runtime": {
+    "os": "Microsoft Windows NT 10.0.26100.0",
+    "powershell": "7.6.10",
+    "image_version": "20261123.321.1",
+    "image_os": "win25-vs2026"
+  },
+  "sources": {
+    "Run.ps1": "2e02d21485609248f6716c860e0591c98a1d28dc375ed642a9fa42c8a8b95cda",
+    "Native.cs": "c2e262248b4ed57738a795bd794c82ec69819a0b56326b8368d590df7252368c"
+  },
+  "empty_sid_guards_passed": true,
+  "cross_home_stale_observed": true,
+  "single_refresh_race_observed": true,
+  "guarded_refresh_to_logon_passed": true,
+  "same_and_different_home_processes_passed": true,
+  "abandoned_mutex_recovery_passed": true,
+  "passed": true
+}

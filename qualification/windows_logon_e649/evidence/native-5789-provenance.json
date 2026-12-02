@@ -1,0 +1,140 @@
+{
+  "schema": "hepta-isolated-native-win32-evidence-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "5789cf8d308bfd252927bdf6c42dc9f8e760435d",
+  "source_tree": "142ffeaa57b7c8f0e52d1de13fd2f3ef414ee95f",
+  "run_id": 46807459064,
+  "job_id": 143208960961,
+  "job_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46807459064/job/143208960961",
+  "artifact_id": 15569622205,
+  "artifact_sha256": "f118c375684b93c3c15fbd139ce5dbb20aaa291b5c96dfaf8df0809ef522c783",
+  "artifact_size_bytes": 4960,
+  "archive_members": [
+    {
+      "name": "events-1516.jsonl",
+      "size_bytes": 1007,
+      "sha256": "bd61239f49f7d26e6a71280186d01c07de4e3b0dcda97263ad3b0f53239a250e"
+    },
+    {
+      "name": "events-1772.jsonl",
+      "size_bytes": 653,
+      "sha256": "dc6611a46e1a803ff9518f72e28f06215ff1866f17957bf33e85aa8609ed7e85"
+    },
+    {
+      "name": "events-2504.jsonl",
+      "size_bytes": 653,
+      "sha256": "8b88b1c0fd3b9a62527f42df9656062cf0426b3203ae965f510e3f31b85af313"
+    },
+    {
+      "name": "events-4956.jsonl",
+      "size_bytes": 1128,
+      "sha256": "2e998195d9550cd55d5744f71784142f4df74192e21bdbaf84ad7d92eacbd903"
+    },
+    {
+      "name": "events-5196.jsonl",
+      "size_bytes": 110,
+      "sha256": "9c0dfc7f3a82a489366e5232cae85faf729e27b94f915d4f0bf5631601c4dfea"
+    },
+    {
+      "name": "events-6500.jsonl",
+      "size_bytes": 820,
+      "sha256": "f1e16426494e7fc4e446c76dd92d549d1f3f23149ff83d61c6de84870e7798ca"
+    },
+    {
+      "name": "events-7680.jsonl",
+      "size_bytes": 1128,
+      "sha256": "fb05d8b58467f56ad5128632f326776df3a0469299767e424fbc5653c2a42ef0"
+    },
+    {
+      "name": "events-7912.jsonl",
+      "size_bytes": 8372,
+      "sha256": "5444da2a1638d8b25bc7ba37f145de42e6567f9dcb33da8966a6f75868e22f97"
+    },
+    {
+      "name": "events-8152.jsonl",
+      "size_bytes": 819,
+      "sha256": "703cb7f9b5a538d2f6752efa0234bbcf0ad1f626be565e849a37d2e02cb1cfa5"
+    },
+    {
+      "name": "summary.json",
+      "size_bytes": 1474,
+      "sha256": "62d5acd7fc47c9ef2b967f0753b44459bb40e481797403d07d2cbf2a37c89f83"
+    }
+  ],
+  "preservation": "All 10 original UTF-8 archive member bytes are committed unchanged in native-5789/. Original ZIP SHA256 binds the downloaded GitHub artifact.",
+  "sources": {
+    "Native.cs": {
+      "git_blob_sha1": "5ac2618a89e7581980b424a4a0611399b6637b44",
+      "repository_lf_sha256": "298db68c9401be85a076ff87bdf7c5740c81cc2c4700878015a32a5a3ae3c357",
+      "executed_crlf_sha256": "c2e262248b4ed57738a795bd794c82ec69819a0b56326b8368d590df7252368c",
+      "conversion": "Git Windows checkout LF to CRLF; exact reconstructed bytes match recorded execution SHA256"
+    },
+    "Run.ps1": {
+      "git_blob_sha1": "7495e29d26aaa58871c06f5855f31683f36129b8",
+      "repository_lf_sha256": "755cf753dae02186fae1f86a1f01961e8a187fb4bd87b374ba147d996e9e8888",
+      "executed_crlf_sha256": "2e02d21485609248f6716c860e0591c98a1d28dc375ed642a9fa42c8a8b95cda",
+      "conversion": "Git Windows checkout LF to CRLF; exact reconstructed bytes match recorded execution SHA256"
+    }
+  },
+  "observed": {
+    "events": 87,
+    "native_attempts": 42,
+    "native_return_codes": {
+      "0": 30,
+      "1326": 12
+    },
+    "phase_return_codes": {
+      "transaction_first": {
+        "0": 10,
+        "1326": 4
+      },
+      "initial_control": {
+        "0": 2
+      },
+      "empty_sid_update": {
+        "0": 2
+      },
+      "empty_sid_delete": {
+        "0": 2
+      },
+      "cross_home_stale": {
+        "1326": 2
+      },
+      "latest_home_control": {
+        "0": 2
+      },
+      "retry_first": {
+        "1326": 2
+      },
+      "retry_second": {
+        "1326": 2
+      },
+      "retry_competitor_control": {
+        "0": 2
+      },
+      "guarded_stale_before_refresh": {
+        "1326": 2
+      },
+      "guarded_after_refresh": {
+        "0": 2
+      },
+      "transaction_after_refresh": {
+        "0": 4
+      },
+      "rotator_control": {
+        "0": 4
+      }
+    },
+    "all_30_successful_child_sids_match_owned_account": true,
+    "two_created_accounts_deleted_and_verified_absent": true,
+    "guarded_competitor_timeout_observed": true,
+    "abandoned_mutex_observed": true,
+    "dpapi_flags_5_roundtrip_passed": true
+  },
+  "limits": [
+    "Independent PowerShell/C# Win32 adapter, not execution of original Rust helpers.",
+    "Same actual runner user coordinates newly created isolated principals. Cross-user mutex ACLs, session boundaries and production broker integration are not proven.",
+    "Historical CI1326 cause is not proven.",
+    "One successful native matrix; the earlier failed adapter cleanup remains separately preserved."
+  ]
+}

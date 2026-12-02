@@ -80,6 +80,20 @@ mutation methods reject missing SIDs; real native controls check that a missing
 SID cannot change or delete the owned account. That first failure is not a
 successful account-cleanup result or evidence for the historical 1326 cause.
 
+## Observed hosted result
+
+The native matrix passed at source commit `5789cf8d` in
+[run 46807459064, job 143208960961](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46807459064/job/143208960961).
+The ten original sanitized artifact members are in `evidence/native-5789/`;
+the provenance file binds their SHA256 values to the original artifact.
+There were 42 real authentication attempts: 30 successes with the expected
+child token SID and 12 actual 1326 results in the negative and stale-record
+paths. Both newly created accounts were deleted and verified absent.
+The held transaction excluded the competing password change, and abandonment
+recovery succeeded. Machine-scope DPAPI with the original flags value of 5
+round-tripped on this runner. Executed Windows CRLF source hashes are recorded
+alongside the Git LF hashes; the conversion was checked byte for byte.
+
 ## Production repair remains open
 
 All password-changing production paths would have to participate in the same
