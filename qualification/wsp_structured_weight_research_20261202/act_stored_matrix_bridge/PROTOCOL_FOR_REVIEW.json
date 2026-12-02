@@ -1,0 +1,105 @@
+{
+  "algorithm": {
+    "candidate_validity": "both final readouts finite; reject nonfinite outputs",
+    "centers": [
+      "original_zero_BA",
+      "current_exact_BA_with_RNE32_stored_reference"
+    ],
+    "factorization": "rank1 P64 finite F32; no added factor norm caps",
+    "matrix_semantics": "Separate RN32 product then RN32 add; exact integer admission, not deployed F64normfilter equivalence",
+    "norm_grid": 1000000,
+    "readout_semantics": "Original factorized DAG; local addition-tree/FMA contraction only; conditional RNE32 gradual underflow; opaque backend conformance not claimed",
+    "reference_rounding_error_norm_grid": 1000000000000000000,
+    "rounded_primitive_count": 644,
+    "rows": 42,
+    "sqrt128_upper": 12,
+    "sqrt2_upper": "99/70",
+    "stored_matrix_radius_fraction": "1/200"
+  },
+  "budget": {
+    "child_CPU_seconds": 10,
+    "max_runs": 1,
+    "no_automatic_retry": true,
+    "outer_watchdog_seconds": 35,
+    "wall_seconds": 30
+  },
+  "cloud_source_sha256": "1d109a96ef711cb19bddcc5c65341427afe0d11e26f399fa49a806a4925d268c",
+  "files": {
+    "adapter": {
+      "bytes": 9988,
+      "path": "/tmp/wsp-20a6-root-recovery/cloud_act_capture_v1/actual_capture/inputs/current_adapter.safetensors",
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+    },
+    "capture_report": {
+      "bytes": 14805,
+      "path": "/tmp/wsp-20a6-root-recovery/cloud_act_capture_v1/actual_capture/capture/CAPTURE_RESULT.private.json",
+      "sha256": "b597f8bc689bf8c2e7c46b25b19059418f4b354a8ba5da3d8f8bb59e46a925d4"
+    },
+    "cloud_identity": {
+      "bytes": 2401,
+      "path": "/tmp/wsp-20a6-root-recovery/cloud_act_capture_v1/ORIGINAL_IDENTITY_RESULT.json",
+      "sha256": "ac91a898687ce1925648c1f6bbe538bd054f7a3638f44eecc167654f8610bc7b"
+    },
+    "cloud_owner": {
+      "bytes": 2021,
+      "path": "/tmp/wsp-20a6-root-recovery/cloud_act_capture_v1/actual_capture/OWNER_RECEIPT.json",
+      "sha256": "b3f512f9c03d173a68f0d6148737c351b6d005643c90065c51bbc80747438ef6"
+    },
+    "complete_capture": {
+      "bytes": 1364858,
+      "path": "/tmp/wsp-20a6-root-recovery/cloud_act_capture_v1/ACT_F32_CAPTURE_COMPLETE.private.zip",
+      "sha256": "4f72030d2babeb59abfa404e2bc5206c2976887510e53e4ff1c4b9683ebc7027"
+    },
+    "head": {
+      "bytes": 397208,
+      "path": "/tmp/wsp-20a6-root-recovery/cloud_act_capture_v1/actual_capture/inputs/actual_act_head.safetensors",
+      "sha256": "e8ccde9e74a53e82d4200d6baee49944e25581ce22185f69c9f7e946dc1f4617"
+    },
+    "hidden": {
+      "bytes": 43008,
+      "path": "/tmp/wsp-20a6-root-recovery/cloud_act_capture_v1/actual_capture/capture/H256.f32le",
+      "sha256": "1afb89003cf698db3a5a875c18f2db77c5108ae177ac3bd507c6d7152cd3b3a9"
+    },
+    "math": {
+      "bytes": 10185,
+      "path": "/tmp/wsp-20a6-private-ci/qualification/wsp_structured_weight_research_20261202/act_stored_matrix_bridge/PROOF_ZH.md",
+      "sha256": "00a308a2f187a8331d083f3ae03d0b0033755893e120f74d6c7d952756726a5b"
+    },
+    "math_peer": {
+      "bytes": 1740,
+      "path": "/tmp/wsp-20a6-literature-recovery/act_stored_matrix_bridge_static_peer_v1/RESULT.json",
+      "sha256": "99576fd1d64e8bbf1b0e9077a85ff679252b68435b3aa0059f43362350712497"
+    },
+    "owner_source": {
+      "bytes": 3311,
+      "path": "/tmp/wsp-20a6-root-recovery/act_stored_matrix_bridge_v1/run_once.py",
+      "sha256": "6341f0a037d322f3618e9e91ab6b75cf3d19d8f5271c45cc2587f2755e27f83f"
+    },
+    "rounding_source": {
+      "bytes": 5296,
+      "path": "/tmp/wsp-20a6-root-recovery/act_stored_matrix_bridge_v1/f32_parameter_rounding.py",
+      "sha256": "e6f6e47b719ac83c7b0a794e955a233b0c215079f18241a5ee1ecf19f2e58e65"
+    },
+    "source": {
+      "bytes": 13157,
+      "path": "/tmp/wsp-20a6-root-recovery/act_stored_matrix_bridge_v1/certify.py",
+      "sha256": "0c4504d93e9bcbbf4c3d46b6f9efb9ef47797e3bd181fa487c5c3d01f3a86433"
+    }
+  },
+  "output": "/tmp/wsp-20a6-root-recovery/act_stored_matrix_bridge_v1/actual_v1",
+  "planned_work": {
+    "exact_readout_row_family_bounds": 84,
+    "independent_parameter_midpoint_checks": 256,
+    "new_GELU_calls": 0,
+    "new_checkpoint_edits": 0,
+    "new_neural_forwards": 0,
+    "new_worlds": 0,
+    "optimizer_steps": 0,
+    "reference_parameter_RNE32_additions": 128,
+    "reference_parameter_RNE32_products": 128
+  },
+  "result_policy": "Evaluate all42 rows and both centers once; nonpositive bound is INCONCLUSIVE; preserve failed results and all complete cost; no output-dependent loosened bounds/selection/retry.",
+  "schema": "hepta.act.stored-matrix-bridge.protocol.v1",
+  "source_preparation_CPU_seconds": 0.012655225999999995,
+  "status": "DRAFT_FOR_INDEPENDENT_REVIEW_NO_EXECUTION"
+}

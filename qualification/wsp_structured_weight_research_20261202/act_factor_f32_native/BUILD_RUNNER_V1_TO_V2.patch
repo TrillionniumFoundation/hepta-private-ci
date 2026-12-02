@@ -1,0 +1,48 @@
+--- qualify_native_build_v1.py
++++ qualify_native_build_v2.py
+@@ -25,11 +25,12 @@
+ 
+ 
+ def main():
++    owner_cpu_start = time.process_time()
+     root = Path(sys.argv[1]).resolve(strict=True)
+-    plan_path = root / 'NATIVE_BUILD_PLAN_v1.json'
++    plan_path = root / 'NATIVE_BUILD_PLAN_v2.json'
+     plan_raw = plan_path.read_bytes()
+     plan = json.loads(plan_raw)
+-    assert plan['schema'] == 'hepta.act.factor-f32.offline-build-plan.v1'
++    assert plan['schema'] == 'hepta.act.factor-f32.offline-build-plan.v2'
+     assert sha(Path(__file__).read_bytes()) == plan['runner_sha256']
+     out = root / plan['output_directory']
+     out.mkdir(exist_ok=False)
+@@ -52,7 +53,7 @@
+     env.update(plan['environment'])
+     start_cpu, start_wall = child_cpu(), time.monotonic()
+     rows = []
+-    result = dict(schema='hepta.act.factor-f32.offline-build-result.v1',
++    result = dict(schema='hepta.act.factor-f32.offline-build-result.v2',
+                   status='RUNNING', plan_sha256=sha(plan_raw),
+                   named_source_binding_sha256=sha(manifest_raw), commands=rows,
+                   actual_head_capture_calls=0, actual_model_proof_calls=0,
+@@ -106,9 +107,20 @@
+     finally:
+         result['aggregate_child_cpu_seconds'] = child_cpu() - start_cpu
+         result['aggregate_wall_seconds'] = time.monotonic() - start_wall
+-        result['result_excludes_prior_formatting_costs'] = True
++        result['owner_cpu_seconds'] = time.process_time() - owner_cpu_start
++        result['measurement_scope'] = 'All child commands and retained binary copy through final cost gate; final result serialization/log output excluded from wall and owner CPU.'
++        result['result_excludes_prior_formatting_and_interrupted_attempt_costs'] = True
++        within_budget = (result['aggregate_child_cpu_seconds'] <= plan['aggregate_child_cpu_seconds_limit']
++                         and result['aggregate_wall_seconds'] <= plan['aggregate_wall_seconds_limit'])
++        result['final_aggregate_cost_gate_passed'] = within_budget
++        budget_rejection = result['status'] == 'PASS_OFFLINE_BUILD_AND_SYNTHETIC_UNIT_GATES' and not within_budget
++        if budget_rejection:
++            result['status'] = 'FAILED_FINAL_AGGREGATE_BUDGET_NO_RETRY'
++            result['error'] = 'Final completed-command cost exceeds frozen aggregate limit'
+         write(out / 'RESULT.json', result)
+         print(json.dumps({k: v for k, v in result.items() if k != 'commands'}), flush=True)
++        if budget_rejection:
++            raise RuntimeError(result['error'])
+ 
+ 
+ if __name__ == '__main__':

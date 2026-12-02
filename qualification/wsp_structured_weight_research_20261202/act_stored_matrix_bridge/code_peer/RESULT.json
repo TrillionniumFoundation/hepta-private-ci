@@ -1,0 +1,45 @@
+{
+  "backend_conformance_not_proved": true,
+  "executions_by_this_peer": {
+    "NN": 0,
+    "RN_readout": 0,
+    "optimizer": 0,
+    "quantizer_controls": 0,
+    "scientific_program": 0,
+    "value_DP": 0
+  },
+  "only_issue_found": "Original owner CPU counter excluded prevalidation setup; fixed before execution with total RUSAGE_SELF and separate phase fields.",
+  "production_eligibility_not_changed": true,
+  "report_sha256": "df38515243f5be2908fe47e2c47f581ece42016c54a02a3234f51defd5b19184",
+  "review_scope": "Complete static review of integer quantizer, independent midpoint conditions,84-row bound logic, inputs, owner and frozen protocol.",
+  "reviewed_files": [
+    {
+      "bytes": 13157,
+      "file": "reviewed_source/certify.py",
+      "sha256": "0c4504d93e9bcbbf4c3d46b6f9efb9ef47797e3bd181fa487c5c3d01f3a86433"
+    },
+    {
+      "bytes": 5296,
+      "file": "reviewed_source/f32_parameter_rounding.py",
+      "sha256": "e6f6e47b719ac83c7b0a794e955a233b0c215079f18241a5ee1ecf19f2e58e65"
+    },
+    {
+      "bytes": 3584,
+      "file": "reviewed_source/run_once.py",
+      "sha256": "a6a159b359a7af49d680ff68088f5d0de92d1735d39b1e958d078fa9ffa8c68b"
+    },
+    {
+      "bytes": 4716,
+      "file": "reviewed_source/PROTOCOL_FOR_REVIEW.json",
+      "sha256": "05784996cb566b827e1bc8866aeb576f6a03865163e11a5e101fa26e281a324c"
+    },
+    {
+      "bytes": 5087,
+      "file": "reviewed_source/PROTOCOL_FROZEN.json",
+      "sha256": "dcbaba2fd1e62fab14c85292e29ec6e8e97ce6f0ce1e317d7fba5a7b413a3f7c"
+    }
+  ],
+  "schema": "hepta.act.stored_matrix_bridge.full_source_static_peer.v1",
+  "source_actual_result_not_claimed": true,
+  "status": "PASS_AFTER_COST_CORRECTION"
+}

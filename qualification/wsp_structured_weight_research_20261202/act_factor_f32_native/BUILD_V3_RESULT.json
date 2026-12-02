@@ -1,0 +1,186 @@
+{
+  "actual_head_capture_calls": 0,
+  "actual_model_proof_calls": 0,
+  "aggregate_child_cpu_seconds": 18.023175000000002,
+  "aggregate_wall_seconds": 18.599566014949232,
+  "binary": {
+    "bytes": 890168,
+    "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/act_factor_f32_native_v1",
+    "sha256": "cea2643f0a6f76c281f248608e19ec0cef15c15aab2e06f6969c7aa4192e57e3"
+  },
+  "commands": [
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "fmt",
+        "--package",
+        "hepta-laya-act-reachability-native",
+        "--",
+        "--check"
+      ],
+      "cpu_seconds": 0.0445,
+      "exit_code": 0,
+      "index": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "00.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "00.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_seconds": 0.11621122527867556
+    },
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "test",
+        "--offline",
+        "--locked",
+        "--all-features"
+      ],
+      "cpu_seconds": 0.538944,
+      "exit_code": 0,
+      "index": 1,
+      "stderr": {
+        "bytes": 398,
+        "path": "01.stderr",
+        "sha256": "1fb8771e7677ec5a46a6b761b728de218e2c9e8f80646631abab6c4eb338523d"
+      },
+      "stdout": {
+        "bytes": 1574,
+        "path": "01.stdout",
+        "sha256": "53b455942158ecbc44506675fb32c259e96473167115aba3efc80be08d2ea23e"
+      },
+      "timed_out": false,
+      "wall_seconds": 0.7167987450957298
+    },
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "test",
+        "--offline",
+        "--locked",
+        "--no-default-features"
+      ],
+      "cpu_seconds": 0.13058199999999998,
+      "exit_code": 0,
+      "index": 2,
+      "stderr": {
+        "bytes": 238,
+        "path": "02.stderr",
+        "sha256": "449c337f085d056e52edb1d3c9448fc61c8d2be617ce743ca91c40135ca06247"
+      },
+      "stdout": {
+        "bytes": 1574,
+        "path": "02.stdout",
+        "sha256": "53b455942158ecbc44506675fb32c259e96473167115aba3efc80be08d2ea23e"
+      },
+      "timed_out": false,
+      "wall_seconds": 0.1654286151751876
+    },
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cpu_seconds": 4.49845,
+      "exit_code": 0,
+      "index": 3,
+      "stderr": {
+        "bytes": 1632,
+        "path": "03.stderr",
+        "sha256": "500a262cc7fc7fca0f22bcd3559c75fb136d16f5285f438699a74098c3a9be8b"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "03.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_seconds": 4.622133326716721
+    },
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--all-targets",
+        "--no-default-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cpu_seconds": 0.03400500000000051,
+      "exit_code": 0,
+      "index": 4,
+      "stderr": {
+        "bytes": 72,
+        "path": "04.stderr",
+        "sha256": "6d77f64dfc8c5325b90fdbe05d8be367bdd578bcccec24f275c5ffee7d03dd6e"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "04.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_seconds": 0.03294879011809826
+    },
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "build",
+        "--offline",
+        "--locked",
+        "--release",
+        "--all-features"
+      ],
+      "cpu_seconds": 12.776694000000003,
+      "exit_code": 0,
+      "index": 5,
+      "stderr": {
+        "bytes": 1146,
+        "path": "05.stderr",
+        "sha256": "4faacf2facf52124aaedc8c4e298180b7115e89a09e1e44b7d9a6d9cd62dcd34"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "05.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_seconds": 12.933469245675951
+    }
+  ],
+  "dependency_pins_verified": true,
+  "failed_attempts_preserved": true,
+  "final_aggregate_cost_gate_passed": true,
+  "full_runtime_build_claimed": false,
+  "measurement_scope": "All child commands and retained binary copy through final cost gate; final result serialization/log output excluded from wall and owner CPU.",
+  "named_source_binding_sha256": "24c9ae7a11b5b44ae3c8a2690814b14ec89dd504c8bddcef7f6cdaa42a3d21d1",
+  "neural_forward_calls": 0,
+  "owner_cpu_seconds": 0.028874899,
+  "plan_sha256": "fc4e09696d7710157b98e6f18239cd6cb10b0a21bb70bd45dde43fc43ec45f67",
+  "result_excludes_prior_formatting_and_interrupted_attempt_costs": true,
+  "schema": "hepta.act.factor-f32.offline-build-result.v3",
+  "status": "PASS_OFFLINE_BUILD_AND_SYNTHETIC_UNIT_GATES",
+  "toolchain": "1.95.0"
+}

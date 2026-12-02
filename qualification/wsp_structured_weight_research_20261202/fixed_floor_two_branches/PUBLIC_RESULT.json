@@ -1,0 +1,204 @@
+{
+  "base_module": {
+    "bytes": 26894,
+    "path": "/tmp/wsp-20a6-neuron/root_closure_floor_v1/program.py",
+    "sha256": "e9946e6272afa57789c06d0da3298a29e2715c09a00437ddea1a170d96245805"
+  },
+  "bellman_safe": {
+    "candidate": {
+      "bytes": 384498,
+      "path": "/tmp/wsp-20a6-neuron/floor_witness_branches_v2/bellman_safe/produce_v1/CANDIDATE_PRIVATE.MODEL.json",
+      "sha256": "bf370b673da75dd174778bf690e5573d93f17e2338bfe2b6d4186920a7877544"
+    },
+    "changed_Q_words_vs_anchor": 147,
+    "constraint_calls": 132,
+    "constraint_jacobian_calls": 26,
+    "dual_receipt": {
+      "bytes": 2179,
+      "path": "/tmp/wsp-20a6-neuron/floor_witness_branches_v2/bellman_safe/validate_v1/INNER_WEAK_DUAL.json",
+      "sha256": "22f82df5bcc93c85a5bd1f90ba45e58957e0b63cab1a637c37c6f4cf2f446714"
+    },
+    "exact_weak_dual_D_float": 169.0607769246096,
+    "exclusion_scope": "one conservative INNER minimum-original-norm branch only; failure cannot exclude all actual safe parameters or root optimum",
+    "fixed_conservative_INNER_original_ball_exclusion_exact": true,
+    "full_producer_cost": {
+      "base_module": {
+        "bytes": 26894,
+        "path": "/tmp/wsp-20a6-neuron/root_closure_floor_v1/program.py",
+        "sha256": "e9946e6272afa57789c06d0da3298a29e2715c09a00437ddea1a170d96245805"
+      },
+      "branch": "bellman_safe",
+      "child_maxrss_KiB": 539036,
+      "child_reaped": true,
+      "child_result": {
+        "bytes": 3333,
+        "path": "/tmp/wsp-20a6-neuron/floor_witness_branches_v2/bellman_safe/produce_v1/RESULT.json",
+        "sha256": "d7cac127a800c2665c9324c768013311a678c0fa1501f473666ae7bd987930f1"
+      },
+      "combined_CPU_seconds": 14.119544348,
+      "cost_scope": "complete waited child plus owner through receipt construction, before final owner write",
+      "exit_code": 0,
+      "external_timeout": false,
+      "failure_file_exists": false,
+      "mode": "produce",
+      "no_automatic_restart": true,
+      "owner_CPU_seconds": 0.032038347999999994,
+      "parse_error": null,
+      "protocol_sha256": "3701511497042e46121247c7dd12f9b7182b7608bed5a175bac46e36790aaf45",
+      "result_status": "ONE_FIXED_QP_PROPOSAL_REQUIRES_EXACT_VALIDATION",
+      "source": {
+        "bytes": 18165,
+        "path": "/tmp/wsp-20a6-neuron/floor_witness_branches_v2/program.py",
+        "sha256": "d496a9db7ac854a413b9e61e193c903f6f1103be9d330f0a63d4dd733d46555d"
+      },
+      "status": "COMPLETE_STAGE_WITHIN_BUDGET",
+      "waited_child_CPU_seconds": 14.087506,
+      "wall_seconds": 14.121846190000724
+    },
+    "full_validation_cost": {
+      "base_module": {
+        "bytes": 26894,
+        "path": "/tmp/wsp-20a6-neuron/root_closure_floor_v1/program.py",
+        "sha256": "e9946e6272afa57789c06d0da3298a29e2715c09a00437ddea1a170d96245805"
+      },
+      "branch": "bellman_safe",
+      "child_maxrss_KiB": 539104,
+      "child_reaped": true,
+      "combined_CPU_seconds": 9.25081396,
+      "cost_scope": "complete waited child plus owner through receipt construction, before final owner write",
+      "exit_code": 1,
+      "external_timeout": false,
+      "failure_file_exists": true,
+      "mode": "validate",
+      "no_automatic_restart": true,
+      "owner_CPU_seconds": 0.016359960000000007,
+      "parse_error": null,
+      "protocol_sha256": "0d2d53e0d227851adac1ac460336aeaf55893107760de40e0acc7411c5a5aef5",
+      "result_status": null,
+      "source": {
+        "bytes": 18165,
+        "path": "/tmp/wsp-20a6-neuron/floor_witness_branches_v2/program.py",
+        "sha256": "d496a9db7ac854a413b9e61e193c903f6f1103be9d330f0a63d4dd733d46555d"
+      },
+      "status": "FAILED_OR_INCOMPLETE_NO_RETRY",
+      "waited_child_CPU_seconds": 9.234454,
+      "wall_seconds": 9.296920102999138
+    },
+    "gates_receipt": {
+      "bytes": 1353,
+      "path": "/tmp/wsp-20a6-neuron/floor_witness_branches_v2/bellman_safe/validate_v1/STORED_GATES.json",
+      "sha256": "6ed0fd06510ddc93cd54a1f4cf8e6062d611e087424853d1621219300a157312"
+    },
+    "linear_primal_P_float": 169.06077727743138,
+    "linear_primal_dual_gap_float": 3.528217842003487e-07,
+    "memberships": 3725,
+    "minimum_INNER_slack_float": 1.3670242191745092e-11,
+    "negative_INNER_rows": 0,
+    "norm_squared_over_original_radius_squared": 880.9630114546535,
+    "objective_calls": 114,
+    "objective_jacobian_calls": 26,
+    "original_norm_squared_float": 338.12155455486277,
+    "original_radius_squared_float": 0.383809025076494,
+    "outcome": "FINITE_COMPLETE_PROPOSAL_REJECTED_AT_EXACT_ORIGINAL_BALL_BEFORE_NEW_RN_OR_DP",
+    "protected_tree_B49": true,
+    "solver_callbacks": 26,
+    "solver_status": 0,
+    "solver_success": true,
+    "unique_INNER_rows": 3247,
+    "witness_changes_from_old_M": 2033
+  },
+  "limits": [
+    "Two predeclared sufficient branches do not exhaust the safe-action disjunction.",
+    "The rejected bellman candidate is outside the domain of the source49 original-ball error bound. Its feasible linear surrogate point and dual certify only that fixed INNER problem; no RN/policy quality result exists.",
+    "Score budget failure is unresolved, not an infeasibility certificate.",
+    "QP uses analytic objective/Jacobian evaluations; zero neural backpropagation is not zero mathematical derivatives.",
+    "Existing root-only769541 losses of610 states versus0cc and571 versusKEEP remain unchanged and visible."
+  ],
+  "owner": {
+    "bytes": 4039,
+    "path": "/tmp/wsp-20a6-neuron/floor_witness_branches_v2/run_stage_once.py",
+    "sha256": "31040e523896acc29b83493f0116b7455deb7b6ed54f16160319fe1b0cd88e26"
+  },
+  "resource_totals": {
+    "all_neural_backpropagations": 0,
+    "all_neural_optimizer_training_steps": 0,
+    "all_new_Q_RN_forwards": 0,
+    "all_new_hidden_forwards": 0,
+    "all_new_policy_DP_solves": 0,
+    "including_v1_implementation_failures_and_contract_CPU_seconds": "51.471736940",
+    "live_model_changes": 0,
+    "new_worlds": 0,
+    "v2_scientific_stages_waited_plus_owner_CPU_seconds": "38.727376096"
+  },
+  "retained_implementation_failure_v1": {
+    "complete_summary": {
+      "bytes": 6661,
+      "path": "/tmp/wsp-20a6-neuron/floor_witness_branches_v1/FAILURE_SUMMARY.json",
+      "sha256": "cdd8caea67a8206549ad38c544580075b5b2658b690df48b2da5bf51f0082598"
+    },
+    "fixed_by_separate_version": true,
+    "scientific_QP_RN_DP": 0,
+    "waited_plus_owner_CPU_seconds": 12.670103698
+  },
+  "schema": "fixed-floor-two-witness-v2-public-result",
+  "scope": "Original16 adaptive dev graphs; same L=U on M134 else V0cc, fixed cce6 anchor/B49/H49/R0. Not fresh128, not live Laya, not deployment.",
+  "score_safe": {
+    "constraint_calls": 212,
+    "constraint_jacobian_calls": 23,
+    "exit_overhead_over_15CPU_explicitly_not_within_budget": 0.357017788,
+    "feasibility_or_infeasibility_claim": false,
+    "full_external_cost": {
+      "base_module": {
+        "bytes": 26894,
+        "path": "/tmp/wsp-20a6-neuron/root_closure_floor_v1/program.py",
+        "sha256": "e9946e6272afa57789c06d0da3298a29e2715c09a00437ddea1a170d96245805"
+      },
+      "branch": "score_safe",
+      "child_maxrss_KiB": 523728,
+      "child_reaped": true,
+      "combined_CPU_seconds": 15.357017788,
+      "cost_scope": "complete waited child plus owner through receipt construction, before final owner write",
+      "exit_code": 1,
+      "external_timeout": false,
+      "failure_file_exists": true,
+      "mode": "produce",
+      "no_automatic_restart": true,
+      "owner_CPU_seconds": 0.027032788,
+      "parse_error": null,
+      "protocol_sha256": "04ff6c50774ddd85bb2f26f81d01973324eddcd4670ba3a19b150caaf1343be9",
+      "result_status": null,
+      "source": {
+        "bytes": 18165,
+        "path": "/tmp/wsp-20a6-neuron/floor_witness_branches_v2/program.py",
+        "sha256": "d496a9db7ac854a413b9e61e193c903f6f1103be9d330f0a63d4dd733d46555d"
+      },
+      "status": "FAILED_OR_INCOMPLETE_NO_RETRY",
+      "waited_child_CPU_seconds": 15.329985,
+      "wall_seconds": 15.379040293999424
+    },
+    "memberships": 3725,
+    "objective_calls": 211,
+    "objective_jacobian_calls": 23,
+    "outcome": "BUDGET_EXHAUSTED_NO_RETURNED_CANDIDATE_NO_VALIDATION_NO_RETRY",
+    "solver_callbacks": 22,
+    "solver_calls": 1,
+    "unique_INNER_rows": 3247,
+    "witness_changes_from_old_M": 475
+  },
+  "separate_manufactured_contract": {
+    "negative": 8,
+    "positive": 8,
+    "result": {
+      "bytes": 4865,
+      "path": "/tmp/wsp-20a6-neuron/floor_witness_branches_v2/contract_v1/RESULT.json",
+      "sha256": "866cb98432c6a72f28202f31fb53d84131c4416bbf15738ce934b652cc116b8d"
+    },
+    "waited_plus_owner_CPU_seconds": 0.074257146
+  },
+  "source": {
+    "bytes": 18165,
+    "path": "/tmp/wsp-20a6-neuron/floor_witness_branches_v2/program.py",
+    "sha256": "d496a9db7ac854a413b9e61e193c903f6f1103be9d330f0a63d4dd733d46555d"
+  },
+  "status": "NO_ACCEPTED_EDIT_SCORE_BUDGETFAIL_BELLMAN_ORIGINAL_BALL_REJECT"
+}

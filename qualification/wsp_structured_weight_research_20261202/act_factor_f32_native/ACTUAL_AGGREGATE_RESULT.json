@@ -1,0 +1,320 @@
+{
+  "actual_native_proof_calls": 1,
+  "actual_response_sha256": "af90a8fd482cf50558b2661e732602c9a62ce93f001c689df1116012cc7cd715",
+  "aggregate_child_cpu_seconds": 0.609961,
+  "aggregate_wall_seconds": 1.3987123141996562,
+  "binary_sha256": "cea2643f0a6f76c281f248608e19ec0cef15c15aab2e06f6969c7aa4192e57e3",
+  "calls": [
+    {
+      "child_cpu_seconds": 0.095021,
+      "command": [
+        "/usr/bin/python3",
+        "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/fraction_reference_v1.py",
+        "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/actual_f32_v1/ACTUAL_REQUEST.private.json",
+        "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/actual_f32_v1/REFERENCE.private.json"
+      ],
+      "exit_code": 0,
+      "label": "fraction_reference",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a9b5dd499efce6075d8e13fdd6878c82fca0da433c896b81bd76e9d497ddd2cf",
+      "timed_out": false,
+      "wall_seconds": 0.1168059203773737
+    },
+    {
+      "child_cpu_seconds": 0.065663,
+      "command": [
+        "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/act_factor_f32_native_v1"
+      ],
+      "exit_code": 0,
+      "label": "actual_42",
+      "request_bytes": 9678710,
+      "request_sha256": "9ee5495a0790792036e32a0acb3203fc8c463b2943ba327d2252528759c4d41b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "af90a8fd482cf50558b2661e732602c9a62ce93f001c689df1116012cc7cd715",
+      "timed_out": false,
+      "wall_seconds": 0.07171085104346275
+    },
+    {
+      "child_cpu_seconds": 0.014050000000000007,
+      "command": [
+        "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/act_factor_f32_native_v1"
+      ],
+      "exit_code": 2,
+      "label": "unexpected_caller_margin",
+      "request_bytes": 9678733,
+      "request_sha256": "b92cc9f384bf90da46538e36f390a2d35e9ab8a7d1c109dca2674b381d560d79",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "8306d2e88a100372424f2ecf57ae9ed65c648f35ebb169f54bb112ce5aad6acb",
+      "timed_out": false,
+      "wall_seconds": 0.016681507229804993
+    },
+    {
+      "child_cpu_seconds": 0.037242,
+      "command": [
+        "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/act_factor_f32_native_v1"
+      ],
+      "exit_code": 2,
+      "label": "hidden_sha_mismatch",
+      "request_bytes": 9678710,
+      "request_sha256": "2fdafdb3bf54e2a0cfc5fcfaf428bfa235daa2d1c1c445d1bd6c8da7570548e4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "846a4c974d1a1e0f4ce6c92f9049f5f6434f41fde4070e4ffe2a91ad0c1bec0f",
+      "timed_out": false,
+      "wall_seconds": 0.04082778189331293
+    },
+    {
+      "child_cpu_seconds": 0.03656799999999999,
+      "command": [
+        "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/act_factor_f32_native_v1"
+      ],
+      "exit_code": 2,
+      "label": "hidden_extent",
+      "request_bytes": 9678702,
+      "request_sha256": "337580acfdb371413de3dfa74cf72bc1d6e2e1bf0967748c9f40a5915e6bd002",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3a959cf0e326cddb5e9eecd2b842cd6b25502f3ad711f0f2b7f612ef5b70d8e5",
+      "timed_out": false,
+      "wall_seconds": 0.07084685377776623
+    },
+    {
+      "child_cpu_seconds": 0.04130600000000001,
+      "command": [
+        "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/act_factor_f32_native_v1"
+      ],
+      "exit_code": 2,
+      "label": "hidden_nonfinite",
+      "request_bytes": 9678710,
+      "request_sha256": "c5d2da41c0a05832e203adb1f99130b5cc0518315ef89bc1ffa51f86456b61b9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "24d0ce1fc92aa488061498ed6ee46355f1c1a8435e2fc807b7c331acc92118fb",
+      "timed_out": false,
+      "wall_seconds": 0.07400442333891988
+    },
+    {
+      "child_cpu_seconds": 0.034430000000000016,
+      "command": [
+        "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/act_factor_f32_native_v1"
+      ],
+      "exit_code": 2,
+      "label": "hidden_coordinate_cap",
+      "request_bytes": 9678710,
+      "request_sha256": "ec5d6f56c4e41cb3a97de6fcf7c1efd2869e7638c4ff82cc9247f6d9631eb9c0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f7b19852dd580eae4cf6008cb1f6c2bdc1259b387eb44ea63e032fdb88dd0a7b",
+      "timed_out": false,
+      "wall_seconds": 0.03878088900819421
+    },
+    {
+      "child_cpu_seconds": 0.03825899999999993,
+      "command": [
+        "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/act_factor_f32_native_v1"
+      ],
+      "exit_code": 2,
+      "label": "capture_scope",
+      "request_bytes": 9675484,
+      "request_sha256": "3f8b3589c9f223e2b6927b6a10e3a60f124736721f1b514d90c73928452f0ecc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "77dc65fae587d48f3676b0b99129855384b210180e1f0dcdfb7e47c89d0c7c6e",
+      "timed_out": false,
+      "wall_seconds": 0.07211725506931543
+    },
+    {
+      "child_cpu_seconds": 0.03652500000000003,
+      "command": [
+        "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/act_factor_f32_native_v1"
+      ],
+      "exit_code": 2,
+      "label": "capture_source",
+      "request_bytes": 9675486,
+      "request_sha256": "448881374ceeb671359ea3509756c279357e925db10c49a2d25d77a3cd320245",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c2934063b002ab04642b355b174e357948f3f0dbf68720c38479c7e8b83105a2",
+      "timed_out": false,
+      "wall_seconds": 0.03911643708124757
+    },
+    {
+      "child_cpu_seconds": 0.04802200000000001,
+      "command": [
+        "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/act_factor_f32_native_v1"
+      ],
+      "exit_code": 2,
+      "label": "capture_input_sha",
+      "request_bytes": 9675486,
+      "request_sha256": "95c2fb80937a378b2cdb89c69084f58296d365f15cbb14c2789ab90e78a22d2d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4e01aba5130db5700e9d50501cee49ac03b75c900afa1aa7de73b6436eb03fef",
+      "timed_out": false,
+      "wall_seconds": 0.07120214030146599
+    },
+    {
+      "child_cpu_seconds": 0.03836099999999998,
+      "command": [
+        "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/act_factor_f32_native_v1"
+      ],
+      "exit_code": 2,
+      "label": "feature_order",
+      "request_bytes": 9678710,
+      "request_sha256": "90122240ac22d1b6ceb0c0c1c991ab38333f04b9091c7cfbd7e2409629c8bae3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e14e88f598fc4a31cb4bc60a4713459f3b896078a37be2f01195a35fc60d6ea6",
+      "timed_out": false,
+      "wall_seconds": 0.07326303189620376
+    },
+    {
+      "child_cpu_seconds": 0.05139499999999997,
+      "command": [
+        "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/act_factor_f32_native_v1"
+      ],
+      "exit_code": 2,
+      "label": "factor_a_excess",
+      "request_bytes": 9675486,
+      "request_sha256": "96b915fb688af7aba3528eba9e20f0f273fb630bdae6f9de9976e1c8fe886761",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0e82ef98110fffb840566153f868e8b82e13a822c9e07e29c969140eca306a6b",
+      "timed_out": false,
+      "wall_seconds": 0.07366039603948593
+    },
+    {
+      "child_cpu_seconds": 0.04735800000000001,
+      "command": [
+        "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/act_factor_f32_native_v1"
+      ],
+      "exit_code": 2,
+      "label": "factor_b_vector_excess",
+      "request_bytes": 9675486,
+      "request_sha256": "54a9569c30b3717752ad8ff76becbce2e3f625e42713c2325f44738edf8ec169",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0e82ef98110fffb840566153f868e8b82e13a822c9e07e29c969140eca306a6b",
+      "timed_out": false,
+      "wall_seconds": 0.07170296087861061
+    },
+    {
+      "child_cpu_seconds": 0.025761000000000034,
+      "command": [
+        "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/act_factor_f32_native_v1"
+      ],
+      "exit_code": 2,
+      "label": "wrong_k",
+      "request_bytes": 9678710,
+      "request_sha256": "6ed1e08b7ca5e9e5d8ed1252ca8749896ba0572d529e762ab6ce68a5e0e979cf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7487669b78d9cc7d58d09bb5d4450c0f6bea2a33fd8bb116fe3d352d989f28ca",
+      "timed_out": false,
+      "wall_seconds": 0.042333744931966066
+    }
+  ],
+  "current_minimum_remaining_margin": {
+    "coefficient_hex": "3640e06c5a41cc963eaf1bbea3b60f473e27d79c34cf51b49b0396723068a864c488b38cb",
+    "denominator_hex": "2d3ac02661627954914300d2472c26acdcb38cb",
+    "exponent": -125
+  },
+  "exact_fraction_comparisons": 475,
+  "exact_hidden_grid_caps_compared": 42,
+  "final_aggregate_cost_gate_passed": true,
+  "full_runtime_built": false,
+  "holdout_rows": 0,
+  "measurement_boundary": "Owner from entry through final cost gate; child complete wait includes stdin delivery but excludes parent request construction; final receipt serialization excluded. Child and owner CPU are disjoint.",
+  "named_source_binding_sha256": "24c9ae7a11b5b44ae3c8a2690814b14ec89dd504c8bddcef7f6cdaa42a3d21d1",
+  "native_outcome": "CONDITIONALLY_PROVED_BOTH_FIXED_H_FAMILIES",
+  "negative_controls": [
+    {
+      "error": "unknown field `caller_margin`, expected one of `schema`, `model_request`, `capture_report`, `hidden_f32`",
+      "label": "unexpected_caller_margin",
+      "rejected": true,
+      "request_sha256": "b92cc9f384bf90da46538e36f390a2d35e9ab8a7d1c109dca2674b381d560d79",
+      "response_sha256": "8306d2e88a100372424f2ecf57ae9ed65c648f35ebb169f54bb112ce5aad6acb"
+    },
+    {
+      "error": "complete SHA-256 binding mismatch",
+      "label": "hidden_sha_mismatch",
+      "rejected": true,
+      "request_sha256": "2fdafdb3bf54e2a0cfc5fcfaf428bfa235daa2d1c1c445d1bd6c8da7570548e4",
+      "response_sha256": "846a4c974d1a1e0f4ce6c92f9049f5f6434f41fde4070e4ffe2a91ad0c1bec0f"
+    },
+    {
+      "error": "complete H256 F32 extent",
+      "label": "hidden_extent",
+      "rejected": true,
+      "request_sha256": "337580acfdb371413de3dfa74cf72bc1d6e2e1bf0967748c9f40a5915e6bd002",
+      "response_sha256": "3a959cf0e326cddb5e9eecd2b842cd6b25502f3ad711f0f2b7f612ef5b70d8e5"
+    },
+    {
+      "error": "nonfinite F32 word",
+      "label": "hidden_nonfinite",
+      "rejected": true,
+      "request_sha256": "c5d2da41c0a05832e203adb1f99130b5cc0518315ef89bc1ffa51f86456b61b9",
+      "response_sha256": "24d0ce1fc92aa488061498ed6ee46355f1c1a8435e2fc807b7c331acc92118fb"
+    },
+    {
+      "error": "hidden coordinate exceeds fixed-H arithmetic profile",
+      "label": "hidden_coordinate_cap",
+      "rejected": true,
+      "request_sha256": "ec5d6f56c4e41cb3a97de6fcf7c1efd2869e7638c4ff82cc9247f6d9631eb9c0",
+      "response_sha256": "f7b19852dd580eae4cf6008cb1f6c2bdc1259b387eb44ea63e032fdb88dd0a7b"
+    },
+    {
+      "error": "capture production_eligible binding",
+      "label": "capture_scope",
+      "rejected": true,
+      "request_sha256": "3f8b3589c9f223e2b6927b6a10e3a60f124736721f1b514d90c73928452f0ecc",
+      "response_sha256": "77dc65fae587d48f3676b0b99129855384b210180e1f0dcdfb7e47c89d0c7c6e"
+    },
+    {
+      "error": "capture capture_source_sha256 binding",
+      "label": "capture_source",
+      "rejected": true,
+      "request_sha256": "448881374ceeb671359ea3509756c279357e925db10c49a2d25d77a3cd320245",
+      "response_sha256": "c2934063b002ab04642b355b174e357948f3f0dbf68720c38479c7e8b83105a2"
+    },
+    {
+      "error": "capture raw INPUT772.f32le binding",
+      "label": "capture_input_sha",
+      "rejected": true,
+      "request_sha256": "95c2fb80937a378b2cdb89c69084f58296d365f15cbb14c2789ab90e78a22d2d",
+      "response_sha256": "4e01aba5130db5700e9d50501cee49ac03b75c900afa1aa7de73b6436eb03fef"
+    },
+    {
+      "error": "capture ordered_feature_sha256 binding",
+      "label": "feature_order",
+      "rejected": true,
+      "request_sha256": "90122240ac22d1b6ceb0c0c1c991ab38333f04b9091c7cfbd7e2409629c8bae3",
+      "response_sha256": "e14e88f598fc4a31cb4bc60a4713459f3b896078a37be2f01195a35fc60d6ea6"
+    },
+    {
+      "error": "current reference violates factor norm cap one",
+      "label": "factor_a_excess",
+      "rejected": true,
+      "request_sha256": "96b915fb688af7aba3528eba9e20f0f273fb630bdae6f9de9976e1c8fe886761",
+      "response_sha256": "0e82ef98110fffb840566153f868e8b82e13a822c9e07e29c969140eca306a6b"
+    },
+    {
+      "error": "current reference violates factor norm cap one",
+      "label": "factor_b_vector_excess",
+      "rejected": true,
+      "request_sha256": "54a9569c30b3717752ad8ff76becbce2e3f625e42713c2325f44738edf8ec169",
+      "response_sha256": "0e82ef98110fffb840566153f868e8b82e13a822c9e07e29c969140eca306a6b"
+    },
+    {
+      "error": "fixed F32 k/255 must encode actual k=7",
+      "label": "wrong_k",
+      "rejected": true,
+      "request_sha256": "6ed1e08b7ca5e9e5d8ed1252ca8749896ba0572d529e762ab6ce68a5e0e979cf",
+      "response_sha256": "7487669b78d9cc7d58d09bb5d4450c0f6bea2a33fd8bb116fe3d352d989f28ca"
+    }
+  ],
+  "new_graph_dp_calls": 0,
+  "new_head_capture_calls": 0,
+  "new_neural_forward_calls": 0,
+  "original_minimum_remaining_margin": {
+    "coefficient_hex": "364fe26117e6ed4a6f6f01b483a6b836c5f11e94aefd6384688e796379a3b384c488b38cb",
+    "denominator_hex": "2d3ac02661627954914300d2472c26acdcb38cb",
+    "exponent": -125
+  },
+  "owner_cpu_seconds": 0.604818619,
+  "production_eligible": false,
+  "protocol_sha256": "6d08bbb9b00ea53273bb157933b3aa29f146a72894636fc82c3bb9cc8de21bca",
+  "reference_sha256": "af3ee1b841389a2f771ab8f0be2ca2845a6fc175e9d3a216e7eb30682a9bdbc0",
+  "request_sha256": "9ee5495a0790792036e32a0acb3203fc8c463b2943ba327d2252528759c4d41b",
+  "schema": "hepta.act.factor-f32.actual-qualification-result.v1",
+  "status": "PASS_CONDITIONAL_FIXED_H_ARITHMETIC_AND_ADMISSION"
+}

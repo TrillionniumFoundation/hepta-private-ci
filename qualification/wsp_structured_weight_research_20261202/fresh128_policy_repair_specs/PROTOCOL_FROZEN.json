@@ -1,0 +1,219 @@
+{
+  "approval": "Parent reads complete source/protocol, then only status is frozen and complete source persisted before one execution.",
+  "bounds": {
+    "cpu_mechanism": "cooperative guard plus complete external waited-cost status",
+    "cpu_seconds": 10,
+    "dependencies": "Python standard library",
+    "no_automatic_retry": true,
+    "one_execution": true,
+    "outer_watchdog_seconds": 35,
+    "wall_mechanism": "SIGALRM plus cooperative guard",
+    "wall_seconds": 30
+  },
+  "deduplication": "Exactly identical action byte arrays reuse their computed occupancy/PDI; all requested names and reuse flags remain reported.",
+  "failure_policy": "Preserve failure and all prefixes; no automatic rerun, alternative state pair, variant change, threshold or budget extension.",
+  "fixed_IID056_extra_variants": [
+    "only642_revert",
+    "only657_revert",
+    "pair642657_revert"
+  ],
+  "fixed_common_variants": [
+    "original_KEEP_reference_control",
+    "revert_only_original_candidate_root_reachable_local_unsafe",
+    "common_KEEP_floor_revert_all_local_unsafe",
+    "pointwise_max_parent_floor_witness"
+  ],
+  "fixed_counterexample": {
+    "KEEP_actions": [
+      2,
+      2
+    ],
+    "candidate_actions": [
+      1,
+      1
+    ],
+    "downstream_state": 657,
+    "upstream_state": 642,
+    "world": "IID_056"
+  },
+  "fixed_max_parent_selector": "candidate if V_candidate>=V_KEEP, otherwise KEEP; no optimized or heuristic tie breaking",
+  "fresh_boundary": [
+    "These six failure outcomes have already been consumed. This is post-hoc diagnostic algebra, not another fresh or held-out success.",
+    "Lookup policy specifications are not neural checkpoints; no parameters, native executions, optimizer, training, fresh world, RNG or new value DP.",
+    "Never pass the generated lookup safe sets to a weight fitter in this study; no tuning or selection of0cc/GPI2.",
+    "Parent-monotone two-state sequence guarantees all-state nondecrease against each immediate candidate parent, not all-state recovery to KEEP.",
+    "A max-parent-floor witness proves abstract policy existence; it does not prove simultaneous shared-head feasibility or global NDU optimum."
+  ],
+  "inputs": {
+    "attribution_external_cost": {
+      "bytes": 1151,
+      "path": "/tmp/wsp-20a6-literature-recovery/fresh_negative_attribution_v1/EXTERNAL_COST.json",
+      "sha256": "f481b2e54366b1ced014e8cfd493a001c4ab3d27369eed6e9de4f73fe676f72f"
+    },
+    "attribution_protocol": {
+      "bytes": 8009,
+      "path": "/tmp/wsp-20a6-literature-recovery/fresh_negative_attribution_v1/PROTOCOL_FROZEN.json",
+      "sha256": "8453f47c5da2514388370730a4bfa5489bb90b92b215fdb9df0474010e98fea7"
+    },
+    "attribution_result": {
+      "bytes": 2000264,
+      "path": "/tmp/wsp-20a6-literature-recovery/fresh_negative_attribution_v1/actual_v1/RESULT.json",
+      "sha256": "d232c382fb3b23a05400079c58fc335006159e5b4a18a16ffc0d1192830f2b4e"
+    },
+    "attribution_source": {
+      "bytes": 32210,
+      "path": "/tmp/wsp-20a6-literature-recovery/fresh_negative_attribution_v1/attribute.py",
+      "sha256": "e4a21fa992064dc273fffdd77bfc60b36c46c59678d19076b9ddb876bbb1817e"
+    },
+    "attribution_world_bindings": {
+      "bytes": 98570,
+      "path": "/tmp/wsp-20a6-literature-recovery/fresh_negative_attribution_v1/WORLD_BINDINGS.json",
+      "sha256": "7c22683f7f5e509d4751e3a5d65a01ed504a28480b2feab04acbe85dcd302d24"
+    }
+  },
+  "mathematical_spec": {
+    "bytes": 7282,
+    "path": "/tmp/wsp-20a6-literature-recovery/fresh_policy_repair_specs_v1/MATHEMATICAL_SPEC.md",
+    "sha256": "133003194c564918b448ceb9eb884d9bce53a6263644fbdc745f57b9de567152"
+  },
+  "preparation_cost": {
+    "bytes": 209,
+    "path": "/tmp/wsp-20a6-literature-recovery/fresh_policy_repair_specs_v1/PREPARATION_COST.json",
+    "sha256": "f9d2b1199b65e434f8c60c6d40627e0b26a4f66d432ea2802f25f93f2df9eb91"
+  },
+  "publication": "Complete private exact lookup actions/flow/occupancy/safe-set vectors retained; safe subset includes method/protocol/cost, root and interaction summaries but excludes full vectors/model/graph/H.",
+  "required_analytic_checks": [
+    "Complete previous attribution source/protocol/result/external-status and all six compressed original graph/value/attribution identities.",
+    "All existing KEEP/C local V/G/F Bellman equations and exact previous forward occupancy; no new backward value recursion.",
+    "For each fixed abstract policy, derive root V/G/F changes from stored C reference values and exact new forward occupancy; preserve all results, not observed neural quality.",
+    "Independently verify at every state the occupancy-difference flow D=d_C(P_new-P_C)+D P_new.",
+    "KEEP reference control root V/G/F recovered by PDI must match original saved KEEP exactly.",
+    "All six common max-parent-floor legal safe sets must contain the deterministic parent selector; all common KEEP-floor witnesses must have nonnegative local residual.",
+    "IID056 single642 must equal the previously recorded exact negative one-state reversion; single657 must be root-neutral with strictly positive local residual.",
+    "IID056 pair must satisfy the new-occupancy two-point PDI and match KEEP on its complete positive reachable closure and exact root V/G/F.",
+    "IID056 parent-monotone order is657then642. Derive second local residual from two forward influence weights beginning at642, without producing intermediate all-state values.",
+    "Record common-floor all-state guarantees as theorem applications; shared-Q147/R0 realizability remains explicitly unproved."
+  ],
+  "runner": {
+    "bytes": 3784,
+    "path": "/tmp/wsp-20a6-literature-recovery/fresh_policy_repair_specs_v1/run_once.py",
+    "sha256": "f64440a95ace97b83c31be3f9146368a19975659d43210cafe959cd8288f6e59"
+  },
+  "schema": "hepta.fresh128.abstract_policy_repair_specs.protocol.v1",
+  "source": {
+    "bytes": 27804,
+    "path": "/tmp/wsp-20a6-literature-recovery/fresh_policy_repair_specs_v1/verify_specs.py",
+    "sha256": "edef27f58f4a389ab5117c4ba7b856689f537b41c47c80210eb28bb89d621110"
+  },
+  "status": "FROZEN_AFTER_PARENT_REVIEW",
+  "worlds": [
+    {
+      "attribution": {
+        "bytes": 12025,
+        "path": "/tmp/wsp-20a6-literature-recovery/fresh_negative_attribution_v1/actual_v1/OOD_008.ATTRIBUTION.private.json.gz",
+        "sha256": "a255f8c494d291715c5877215b418f7cf792639aad13df282ac137b295339714"
+      },
+      "graph": {
+        "bytes": 17678,
+        "path": "/tmp/wsp-20a6-neuron/fresh128_native_v1/actual_graphs_values_v1/evaluation_v1/OOD_008/GRAPH_PRIVATE.json.gz",
+        "sha256": "e07b80ee00d570b1b695dfbf77275b83b71ad3a6ca506bf36eca9e469d8f2178"
+      },
+      "label": "OOD_008",
+      "values": {
+        "bytes": 8358,
+        "path": "/tmp/wsp-20a6-neuron/fresh128_native_v1/actual_graphs_values_v1/evaluation_v1/OOD_008/VALUES_PRIVATE.json.gz",
+        "sha256": "99d55ac310d3f2b7402afed3fe74ed8926798f60e6bb714b3adf72b7a0914c53"
+      }
+    },
+    {
+      "attribution": {
+        "bytes": 8585,
+        "path": "/tmp/wsp-20a6-literature-recovery/fresh_negative_attribution_v1/actual_v1/IID_023.ATTRIBUTION.private.json.gz",
+        "sha256": "39275ac52cb12bf9c6ad6559b17418a08224ec9d7504325a3b99b3cb6454595b"
+      },
+      "graph": {
+        "bytes": 11977,
+        "path": "/tmp/wsp-20a6-neuron/fresh128_native_v1/actual_graphs_values_v1/evaluation_v1/IID_023/GRAPH_PRIVATE.json.gz",
+        "sha256": "b52762cbd4e02ab605cfee54c72aa03df4dea5689f68e5d1b992efbb6b62a1aa"
+      },
+      "label": "IID_023",
+      "values": {
+        "bytes": 5712,
+        "path": "/tmp/wsp-20a6-neuron/fresh128_native_v1/actual_graphs_values_v1/evaluation_v1/IID_023/VALUES_PRIVATE.json.gz",
+        "sha256": "e69b3e5be5a259094a90abafaf2cfa08b771b77f75157e40a855973e66c36057"
+      }
+    },
+    {
+      "attribution": {
+        "bytes": 17287,
+        "path": "/tmp/wsp-20a6-literature-recovery/fresh_negative_attribution_v1/actual_v1/IID_025.ATTRIBUTION.private.json.gz",
+        "sha256": "1d939ee48408b32b957b36b28ab00c5975db7123c7f6aada97756e705b3dc0e3"
+      },
+      "graph": {
+        "bytes": 26489,
+        "path": "/tmp/wsp-20a6-neuron/fresh128_native_v1/actual_graphs_values_v1/evaluation_v1/IID_025/GRAPH_PRIVATE.json.gz",
+        "sha256": "e9d2bd76ae7e3c2adcb8a044b3b37d2c5a1d8cafb1863a1ff8f629f1fb64065c"
+      },
+      "label": "IID_025",
+      "values": {
+        "bytes": 13181,
+        "path": "/tmp/wsp-20a6-neuron/fresh128_native_v1/actual_graphs_values_v1/evaluation_v1/IID_025/VALUES_PRIVATE.json.gz",
+        "sha256": "d86cb9f135094d246a176b6a2ff2fc1fa510e814c03e4e254a2a74e2a783180e"
+      }
+    },
+    {
+      "attribution": {
+        "bytes": 9435,
+        "path": "/tmp/wsp-20a6-literature-recovery/fresh_negative_attribution_v1/actual_v1/IID_028.ATTRIBUTION.private.json.gz",
+        "sha256": "4a5231a53c8bdb247125dcdb1cd1d7bcd30845ea09f91f29de41db051208d772"
+      },
+      "graph": {
+        "bytes": 8120,
+        "path": "/tmp/wsp-20a6-neuron/fresh128_native_v1/actual_graphs_values_v1/evaluation_v1/IID_028/GRAPH_PRIVATE.json.gz",
+        "sha256": "52285e966ca133bbfddde82fe3fb54b6a8f6208f42ca44406ac6aee9c0b34d9b"
+      },
+      "label": "IID_028",
+      "values": {
+        "bytes": 4578,
+        "path": "/tmp/wsp-20a6-neuron/fresh128_native_v1/actual_graphs_values_v1/evaluation_v1/IID_028/VALUES_PRIVATE.json.gz",
+        "sha256": "d0d8c8757d57036f09cbe0e3f8ebcc3e1d0eee65aa2a05121c1f529c7b4371cc"
+      }
+    },
+    {
+      "attribution": {
+        "bytes": 14563,
+        "path": "/tmp/wsp-20a6-literature-recovery/fresh_negative_attribution_v1/actual_v1/OOD_025.ATTRIBUTION.private.json.gz",
+        "sha256": "4d6ae913d15d218e5142b3c903356a84a0eca05bfbac9f3107785678c2126d24"
+      },
+      "graph": {
+        "bytes": 17523,
+        "path": "/tmp/wsp-20a6-neuron/fresh128_native_v1/actual_graphs_values_v1/evaluation_v1/OOD_025/GRAPH_PRIVATE.json.gz",
+        "sha256": "e4df22920619a90e103e86b6b64ff63a917d97481f5a923286d05ac5b6c48d7f"
+      },
+      "label": "OOD_025",
+      "values": {
+        "bytes": 8126,
+        "path": "/tmp/wsp-20a6-neuron/fresh128_native_v1/actual_graphs_values_v1/evaluation_v1/OOD_025/VALUES_PRIVATE.json.gz",
+        "sha256": "e781b9f4865051caa6a3e25018ac7c4dc3086292d84f32513506f3704bdb2cf1"
+      }
+    },
+    {
+      "attribution": {
+        "bytes": 15121,
+        "path": "/tmp/wsp-20a6-literature-recovery/fresh_negative_attribution_v1/actual_v1/IID_056.ATTRIBUTION.private.json.gz",
+        "sha256": "d5e0b762f1d03637073e0c866dceed9504a3f561a3e6d55e2deda49b0c0ef7b2"
+      },
+      "graph": {
+        "bytes": 26890,
+        "path": "/tmp/wsp-20a6-neuron/fresh128_native_v1/actual_graphs_values_v1/evaluation_v1/IID_056/GRAPH_PRIVATE.json.gz",
+        "sha256": "7c4e832fc17d8502c0938a07355ae50597ccd4eded6fd007f8b491e2e50da693"
+      },
+      "label": "IID_056",
+      "values": {
+        "bytes": 14464,
+        "path": "/tmp/wsp-20a6-neuron/fresh128_native_v1/actual_graphs_values_v1/evaluation_v1/IID_056/VALUES_PRIVATE.json.gz",
+        "sha256": "5430b3d9120c549edea464783db2ef58c1da3cf99f915052328480893725a905"
+      }
+    }
+  ]
+}

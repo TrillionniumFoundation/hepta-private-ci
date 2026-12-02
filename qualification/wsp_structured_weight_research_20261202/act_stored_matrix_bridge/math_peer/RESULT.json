@@ -1,0 +1,36 @@
+{
+  "checked": [
+    "two-round matrix error and outer-radius inequality direction",
+    "rank-one absolute monomial sum and B amplification",
+    "finite rounded-value propagation and fused unrounded products",
+    "margin perturbation and99/70 sqrt2 upper bound",
+    "non-equivalence to oldF64filter and opaque backend"
+  ],
+  "clarified_source_v2": {
+    "bytes": 10185,
+    "only_added_text": "\u5fc5\u987b\u4fdd\u7559\u539f factorized DAG\uff1b\u53ea\u5141\u8bb8\u5404\u70b9\u79ef\u5185\u90e8\u7684\u52a0\u6cd5\u6811\u53ca\u539f\u4f4d\u7f6e\u7684 FMA\n\u6536\u7f29\uff0c\u4e0d\u5141\u8bb8\u79fb\u52a8 B/H \u91cd\u65b0\u56e0\u5f0f\u5206\u89e3\uff0c\u4e5f\u4e0d\u5141\u8bb8\u6dfb\u52a0\u76f8\u6d88\u9879\u3002\n",
+    "removing_addition_recovers_original_SHA": true,
+    "sha256": "00a308a2f187a8331d083f3ae03d0b0033755893e120f74d6c7d952756726a5b"
+  },
+  "execution": {
+    "ACT_or_GELU": 0,
+    "RN": 0,
+    "model": 0,
+    "new_numeric_certificate": 0,
+    "optimizer": 0,
+    "value_DP": 0
+  },
+  "qualification": "Only original factorized DAG, internal dot addition trees and original-position FMA contraction; movingB/H, refactorization, cancellation terms, rescaling, masking or saturation excluded.",
+  "report": {
+    "bytes": 4119,
+    "file": "REVIEW_ZH.md",
+    "sha256": "7354098aceaeb8ad9801417fadb41eb38f3dcc5f3662908a5ca211844989fd31"
+  },
+  "reviewed_source_v1": {
+    "bytes": 10015,
+    "sha256": "313666d4340e46a73d5228f661dba588b98d753f9695b79baf62ba4ba8d1d980"
+  },
+  "schema": "hepta.act.stored_matrix_bridge.static_math_peer.v1",
+  "scope": "Independent static theorem review; no claim to have numerically reproduced42-row certificate or qualified an external backend.",
+  "status": "PASS_WITH_EXPLICIT_DOMAIN"
+}

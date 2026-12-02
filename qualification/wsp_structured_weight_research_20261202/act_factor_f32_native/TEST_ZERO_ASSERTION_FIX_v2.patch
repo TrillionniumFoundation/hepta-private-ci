@@ -1,0 +1,50 @@
+--- old/src/factor_f32_tests.rs
++++ new/src/factor_f32_tests.rs
+@@ -36,6 +36,18 @@
+ 	vec![h]
+ }
+ 
++fn assert_exact_zero(value: &Value) {
++	// A zero rational may retain its denominator/scale; compare its value.
++	assert_eq!(value.as_object().unwrap().len(), 3);
++	assert_eq!(value["coefficient_hex"], "0");
++	let denominator = value["denominator_hex"].as_str().unwrap();
++	assert!(!denominator.is_empty() && !denominator.starts_with('0'));
++	assert!(denominator
++		.bytes()
++		.all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)));
++	assert!(value["exponent"].as_i64().is_some());
++}
++
+ #[test]
+ fn two_centers_keep_their_own_margin_and_matrix_radius() {
+ 	let mut model = head();
+@@ -48,14 +60,8 @@
+ 		result["rows"][0]["original_center_real_margin"],
+ 		Ratio::small(1, 1).unwrap().json().unwrap()
+ 	);
+-	assert_eq!(
+-		result["rows"][0]["current_center_real_margin"],
+-		Ratio::small(0, 1).unwrap().json().unwrap()
+-	);
+-	assert_eq!(
+-		result["current_radius_upper"],
+-		Ratio::small(0, 1).unwrap().json().unwrap()
+-	);
++	assert_exact_zero(&result["rows"][0]["current_center_real_margin"]);
++	assert_exact_zero(&result["current_radius_upper"]);
+ }
+ 
+ #[test]
+@@ -120,10 +126,7 @@
+ 	model.w2.fill(word(0));
+ 	let zero = run(&model, &hidden()).unwrap();
+ 	assert_eq!(zero["outcome"], "INCONCLUSIVE");
+-	assert_eq!(
+-		zero["original_radius_upper"],
+-		Ratio::small(0, 1).unwrap().json().unwrap()
+-	);
++	assert_exact_zero(&zero["original_radius_upper"]);
+ 	model.b2[0] = word(1);
+ 	assert_eq!(
+ 		run(&model, &hidden()).unwrap()["outcome"],

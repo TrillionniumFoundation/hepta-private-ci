@@ -1,0 +1,47 @@
+{
+  "actual_head_capture_calls": 0,
+  "actual_model_proof_calls": 0,
+  "aggregate_child_cpu_seconds": 8.153683000000001,
+  "aggregate_wall_seconds": 8.175138514023274,
+  "commands": [
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "test",
+        "--offline",
+        "--locked",
+        "--all-features"
+      ],
+      "cpu_seconds": 8.153683000000001,
+      "exit_code": 101,
+      "index": 0,
+      "stderr": {
+        "bytes": 1687,
+        "path": "00.stderr",
+        "sha256": "40977b1d493045153825b7576a86c23b526bcefeb5d7187747ca0bd82b773ec4"
+      },
+      "stdout": {
+        "bytes": 2777,
+        "path": "00.stdout",
+        "sha256": "8e4cf431c9e00d146f43974f4115787d17741b8c4a3f7d856c350262f4612724"
+      },
+      "timed_out": false,
+      "wall_seconds": 8.17467933287844
+    }
+  ],
+  "dependency_pins_verified": true,
+  "error": "AssertionError: failed gate; no automatic retry",
+  "failed_attempts_preserved": true,
+  "final_aggregate_cost_gate_passed": true,
+  "full_runtime_build_claimed": false,
+  "measurement_scope": "All child commands and retained binary copy through final cost gate; final result serialization/log output excluded from wall and owner CPU.",
+  "named_source_binding_sha256": "44c55fb7b1dc1895fa363f242b6d389e772a0b3194f21d9cd3c66e4567c2818b",
+  "neural_forward_calls": 0,
+  "owner_cpu_seconds": 0.0057281749999999985,
+  "plan_sha256": "8c9db4024f361fb26beb1089f9dac178bd12a59db5be354ea644eb317da4e370",
+  "result_excludes_prior_formatting_and_interrupted_attempt_costs": true,
+  "schema": "hepta.act.factor-f32.offline-build-result.v2",
+  "status": "FAILED_PRESERVED_NO_RETRY",
+  "toolchain": "1.95.0"
+}

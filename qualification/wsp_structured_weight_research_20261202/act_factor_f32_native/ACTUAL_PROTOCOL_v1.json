@@ -1,0 +1,124 @@
+{
+  "aggregate_child_cpu_limit_seconds": 20,
+  "aggregate_wall_limit_seconds": 60,
+  "binary_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-act-factor-f32/act_factor_f32_native_v1",
+  "binary_sha256": "cea2643f0a6f76c281f248608e19ec0cef15c15aab2e06f6969c7aa4192e57e3",
+  "capture_protocol_sha256": "fea30fbf278a7dfe91b1f28a36afb0399484e9b3bfb198d6a959cfdab4110018",
+  "capture_report_sha256": "b597f8bc689bf8c2e7c46b25b19059418f4b354a8ba5da3d8f8bb59e46a925d4",
+  "capture_source_sha256": "27e10f9e16f9d5c9735c3dfee8d909b4b285b0a6bf65e44a1d4f083b6f3172a5",
+  "claim_scope": "Only conditional fixed captured H, bounded rank1 P64 factors and declared exact BA balls. Native checks receipt consistency; root has separately bound original provider execution. No backend expression conformance or stored-matrix/norm-report equivalence claim.",
+  "execution_counts_planned": {
+    "edits": 0,
+    "gelu_calls": 0,
+    "gradients": 0,
+    "graph_dps": 0,
+    "independent_exact_fraction_reference": 1,
+    "native_actual_proof": 1,
+    "native_negative_admission_controls": 12,
+    "neural_forwards": 0
+  },
+  "expected_exact_fraction_comparisons": 475,
+  "failure_policy": "Retain any failed output and stop; no retry or budget relaxation. All child + separate owner costs recorded; final aggregate gate applies after final control.",
+  "global_fraction_fields": [
+    "original_minimum_remaining_margin",
+    "current_minimum_remaining_margin",
+    "current_reference_a_norm_squared",
+    "current_reference_b_norm_squared",
+    "current_reference_exact_ba_norm_squared",
+    "original_matrix_norm_squared",
+    "current_exact_matrix_norm_squared",
+    "original_radius_upper",
+    "current_radius_upper",
+    "gamma_644",
+    "underflow_error_upper",
+    "relative_matrix_radius",
+    "sqrt2_upper"
+  ],
+  "h_outer_timeout_seconds": 90,
+  "hidden_f32_sha256": "1afb89003cf698db3a5a875c18f2db77c5108ae177ac3bd507c6d7152cd3b3a9",
+  "math_profile_sha256": "69c30b6cb2424e5cfa032dabde46584a71ded5f2eefab8da24b96e0b427cb973",
+  "named_source_binding_sha256": "24c9ae7a11b5b44ae3c8a2690814b14ec89dd504c8bddcef7f6cdaa42a3d21d1",
+  "negative_controls": [
+    [
+      "unexpected_caller_margin",
+      "unknown field"
+    ],
+    [
+      "hidden_sha_mismatch",
+      "complete SHA-256 binding mismatch"
+    ],
+    [
+      "hidden_extent",
+      "complete H256 F32 extent"
+    ],
+    [
+      "hidden_nonfinite",
+      "nonfinite F32 word"
+    ],
+    [
+      "hidden_coordinate_cap",
+      "hidden coordinate exceeds fixed-H arithmetic profile"
+    ],
+    [
+      "capture_scope",
+      "capture production_eligible binding"
+    ],
+    [
+      "capture_source",
+      "capture capture_source_sha256 binding"
+    ],
+    [
+      "capture_input_sha",
+      "capture raw INPUT772.f32le binding"
+    ],
+    [
+      "feature_order",
+      "capture ordered_feature_sha256 binding"
+    ],
+    [
+      "factor_a_excess",
+      "current reference violates factor norm cap one"
+    ],
+    [
+      "factor_b_vector_excess",
+      "current reference violates factor norm cap one"
+    ],
+    [
+      "wrong_k",
+      "fixed F32 k/255"
+    ]
+  ],
+  "original_model_request_path": "/home/qq/.local/state/hepta-compute/wsp-20a6-act-reachability/ACT.request.private.json",
+  "original_model_request_sha256": "8a267967ddeaf23e3630c999b113f114b99acf6aa80de44cbf062add85138ce0",
+  "owner_source_sha256": "fcacacb722969f167c3430e5ae286f78cf9abf81d173c7ef52a424e42655c962",
+  "per_child_address_space_bytes": 536870912,
+  "per_child_cpu_limit_seconds": 10,
+  "per_child_wall_limit_seconds": 20,
+  "pre_execution_draft_correction": "hidden_extent truncates one F32 word so it reaches shape admission within the byte cap; no request/proof/capture has executed.",
+  "reference_source_sha256": "721afd53a9ca05545d586ff525a66534839b22eead6eb3c28e9d2cb20fc5ac4f",
+  "request_bytes": 9678710,
+  "request_sha256": "9ee5495a0790792036e32a0acb3203fc8c463b2943ba327d2252528759c4d41b",
+  "required_false_claims": [
+    "backend_expression_conformance_formally_proved",
+    "capture_execution_authenticated_by_native",
+    "hidden_origin_independently_recomputed_by_native",
+    "deployed_f64_norm_report_filter_equivalence_proved",
+    "stored_f32_effective_matrix_ball_certified",
+    "joint_scorer_or_representation_edits_covered",
+    "full_321m_model_inference_or_universal_no_go",
+    "production_eligible",
+    "durable_receipt",
+    "source_modified",
+    "named_source_binding_is_complete_execution_closure"
+  ],
+  "row_fraction_fields": [
+    "editable_hidden_norm_squared",
+    "original_center_real_margin",
+    "current_center_real_margin",
+    "original_ball_margin_loss_upper",
+    "current_ball_margin_loss_upper",
+    "original_family_remaining_margin",
+    "current_family_remaining_margin"
+  ],
+  "schema": "hepta.act.factor-f32.actual-qualification-plan.v1"
+}

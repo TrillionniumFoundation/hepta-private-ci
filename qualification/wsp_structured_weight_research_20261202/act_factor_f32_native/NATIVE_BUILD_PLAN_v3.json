@@ -1,0 +1,99 @@
+{
+  "aggregate_child_cpu_seconds_limit": 110,
+  "aggregate_wall_seconds_limit": 280,
+  "child_address_space_bytes_limit": 4294967296,
+  "commands": [
+    [
+      "/home/qq/.cargo/bin/cargo",
+      "+1.95.0",
+      "fmt",
+      "--package",
+      "hepta-laya-act-reachability-native",
+      "--",
+      "--check"
+    ],
+    [
+      "/home/qq/.cargo/bin/cargo",
+      "+1.95.0",
+      "test",
+      "--offline",
+      "--locked",
+      "--all-features"
+    ],
+    [
+      "/home/qq/.cargo/bin/cargo",
+      "+1.95.0",
+      "test",
+      "--offline",
+      "--locked",
+      "--no-default-features"
+    ],
+    [
+      "/home/qq/.cargo/bin/cargo",
+      "+1.95.0",
+      "clippy",
+      "--offline",
+      "--locked",
+      "--all-targets",
+      "--all-features",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "/home/qq/.cargo/bin/cargo",
+      "+1.95.0",
+      "clippy",
+      "--offline",
+      "--locked",
+      "--all-targets",
+      "--no-default-features",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    [
+      "/home/qq/.cargo/bin/cargo",
+      "+1.95.0",
+      "build",
+      "--offline",
+      "--locked",
+      "--release",
+      "--all-features"
+    ]
+  ],
+  "environment": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_TARGET_DIR": "/home/qq/.local/state/hepta-compute/wsp-20a6-hidden-reuse/target",
+    "CUDA_VISIBLE_DEVICES": "",
+    "HIP_VISIBLE_DEVICES": "",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "ROCR_VISIBLE_DEVICES": "",
+    "RUST_TEST_THREADS": "1"
+  },
+  "expected_existing_tests": 8,
+  "expected_new_tests": 9,
+  "final_success_cost_gate": "Every command succeeds AND aggregate completed child CPU <=110 AND wall<=280; final gate unchanged; all prior failed costs remain separately retained.",
+  "h_outer_timeout_seconds": 310,
+  "named_source_binding_sha256": "24c9ae7a11b5b44ae3c8a2690814b14ec89dd504c8bddcef7f6cdaa42a3d21d1",
+  "output_directory": "build_v3",
+  "previous_completed_failed_test_gate": {
+    "child_cpu_seconds": 8.153683000000001,
+    "failed_tests": 2,
+    "fix_scope": "Three exact-zero comparisons only; require a zero coefficient, valid positive hex denominator, integer exponent and exact three-field object; production arithmetic unchanged.",
+    "owner_cpu_seconds": 0.0057281749999999985,
+    "passed_tests": 15,
+    "result_sha256": "b12a755abd93144ba5c53fdc056bcbdb7948acda0238d4907abdc6123f774341"
+  },
+  "prior_interrupted_build": {
+    "cpu_unknown_not_zero": true,
+    "reconciliation_sha256": "e5d0b333d0c8106f683be591caa50c58ee49da5f56400a3d8d130533013b7967"
+  },
+  "runner_sha256": "52651042801c6d5ca63a37d7fd2c2eeb5dc5c20c408d080165c169a37979556f",
+  "schema": "hepta.act.factor-f32.offline-build-plan.v3",
+  "scope": "Synthetic unit qualification only; no actual H capture, no actual model proof invocation, no full Runtime build, no production change. Existing own target and installed registry reused; no dependency network fetch. Any failed gate stops and preserves complete logs without retries.",
+  "source_parent_commit": "52a899ca9888f50103f4bef2ed44926ff6eb0a72",
+  "toolchain": "1.95.0"
+}

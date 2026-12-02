@@ -1,0 +1,48 @@
+{
+  "blocking_findings": [],
+  "coverage": [
+    "Read all four complete files; no numerical source import or execution.",
+    "Checked F16/F32 sign/exponent/mantissa decoding, nonfinite rejection and exact signed-zero arithmetic semantics.",
+    "Checked complete fixed safetensors schemas, extent coverage and duplicate metadata key rejection against SHA-pinned artifacts.",
+    "Checked preactivation exponent -173, readout coefficient exponent -298, final exponent -471, W2 shift274, bias2 shift447 and observed-output shift322.",
+    "Checked exact six-component preactivation reconstruction, captured-Z fixed positive gate, propagated linear residual, observed hidden nonlinearity residual and readout bias identity.",
+    "Checked current P64 BA contribution and independent original/current reference ordering in all 84 planned bridge center comparisons.",
+    "Checked all42/all256 loops, work counting 10752 dot products and 8300544 W1 input multiplications; zero neural graph execution is explicitly not zero arithmetic.",
+    "Re-read upstream softmax then p.topk, old cache semantics, and capture requirement of all seven marker-mask bytes equal one.",
+    "Checked owner source/math/protocol bindings, exclusive output/log creation, complete wait4 costs, child CPU20/wall45 final gate, outer50 watchdog, absence-of-FAILURE requirement and no retry path.",
+    "Static AST confirms JSON writers append actual newline characters, not literal backslash-n."
+  ],
+  "files_modified_in_reviewed_directory": 0,
+  "new_dp_calls": 0,
+  "new_nn_calls": 0,
+  "new_scientific_executions": 0,
+  "pins": {
+    "PROOF_ZH.md": {
+      "bytes": 4607,
+      "sha256": "69a6e2e38caf463319cb9e8909cc84ebf940032876c03d93c653b7f4af084904"
+    },
+    "PROTOCOL_FOR_REVIEW.json": {
+      "bytes": 5838,
+      "sha256": "00ade3909153b38bbc0435ae66cfbee0048cfb58623bf8c2897e20397069411b"
+    },
+    "attribute.py": {
+      "bytes": 16086,
+      "sha256": "4fce374c3b1dc7c1a83b461d14fdf8e2d6eaa9e7c12ba8f7ca49dfa5eba18b81"
+    },
+    "run_once.py": {
+      "bytes": 3161,
+      "sha256": "a9217ad5b5afe9c116b45b47920a50d0502bb62540eee409009903c08539b89c"
+    }
+  },
+  "reviewer_task": "/root/runtime_wsp",
+  "schema": "hepta.act.input-attribution.independent-static-peer.v1",
+  "scope": [
+    "This is pre-execution static review only; it does not assert any actual attribution result or measured child cost.",
+    "Frozen-gate decomposition is a numerical identity on the supplied captured words, not a causal intervention or a prediction after changing gates/weights.",
+    "The hidden_nonlinearity term is observed H-ReLU(Z), including the actual GELU implementation discrepancy. The source does not claim formal conformance to a real-GELU bound.",
+    "The uniform scorer shift invariance is an exact-real softmax statement for the admitted all-valid seven-option case. No general F32 invariance, overflow trick, or invalid-mask extrapolation is claimed.",
+    "The source-pinned Python parser is a private qualification reader, not a new untrusted production API.",
+    "A full valid RESULT plus cost receipt and the final owner budget gate are required after execution; no numerical success is predicted by this review."
+  ],
+  "status": "PASS_STATIC_MATHEMATICS_AND_FROZEN_SOURCE_REVIEW"
+}

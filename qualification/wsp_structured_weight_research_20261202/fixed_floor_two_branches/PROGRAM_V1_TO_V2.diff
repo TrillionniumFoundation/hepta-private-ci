@@ -1,0 +1,32 @@
+--- immutable_v1/program.py
++++ v2/program.py
+@@ -31,6 +31,20 @@
+ def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+ def load(name,p):
+     m=types.ModuleType(name);m.__file__=p['path'];sys.modules[name]=m;exec(compile(read(p),m.__file__,'exec'),m.__dict__);return m
++
++
++def safe_first_index_argmax(reader,scores6_words,safe):
++    """Numerical first-index argmax over a nonempty safe subset; STOP is optional."""
++    need(type(scores6_words) in (list,tuple) and len(scores6_words)==6,'complete six stored scores')
++    for word in scores6_words:
++        need(reader.numeric_compare(word,word)==0,'all six score words finite')
++    need(type(safe) in (list,tuple) and len(safe)>0 and
++         all(type(a) is int and 0<=a<6 for a in safe) and len(set(safe))==len(safe),
++         'nonempty distinct safe action indices')
++    actions=sorted(safe);best=actions[0]
++    for action in actions[1:]:
++        if reader.numeric_compare(scores6_words[action],scores6_words[best])>0:best=action
++    return best
+ 
+ 
+ def root_trace(p,b,data,work):
+@@ -76,7 +90,7 @@
+             if s%128==0:budget.check()
+             safe=w['safe'][s];need(safe,'previous exact floor has safe witness')
+             if branch=='score_safe':
+-                a=data['reader'].first_index_argmax(w['root_scores'][s],sum(1<<x for x in safe))
++                a=safe_first_index_argmax(data['reader'],w['root_scores'][s],safe)
+             else:
+                 av={a:b.action_value(w,s,a,w['floor'],work) for a in safe}
+                 a=min(safe,key=lambda a:(-av[a],a))

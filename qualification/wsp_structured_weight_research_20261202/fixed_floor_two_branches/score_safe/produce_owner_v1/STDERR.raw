@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/tmp/wsp-20a6-neuron/floor_witness_branches_v2/program.py", line 268, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/tmp/wsp-20a6-neuron/floor_witness_branches_v2/program.py", line 256, in main
+    need('production_receipt' not in p,'one producer only');result=produce(p,b,data,selected,oldmap,duplicate,out,budget,work)
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/wsp-20a6-neuron/floor_witness_branches_v2/program.py", line 212, in produce
+    result=minimize(fun,np.zeros(147,dtype=np.float64),jac=jac,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_minimize.py", line 796, in minimize
+    res = _minimize_slsqp(fun, x0, args, jac, bounds,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_slsqp_py.py", line 521, in _minimize_slsqp
+    slsqp(state_dict, fx, g, C, d, x, mult, xl, xu, buffer, indices)
+  File "/tmp/wsp-20a6-neuron/floor_witness_branches_v2/program.py", line 249, in timeout
+    def timeout(signum,frame):raise TimeoutError('fixed branch stage cap')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: fixed branch stage cap
