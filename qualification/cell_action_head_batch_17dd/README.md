@@ -48,9 +48,38 @@ These are numerical execution controls, not Agentd durable admission or reward
 integration. They do not prove source independence, generalization, circuit
 discovery, global exactly-once work or a new foundation model.
 
-## Qualification status at source checkpoint
+## Native qualification
 
-Native tests and final scoped fix/fmt are pending for this new stage. Earlier
-320-test qualification applies only to the unchanged base. A new independent
-source worktree and one scoped Neuron package run are authorized; actual test
-counts, source inventories, raw logs and any failures will be retained here.
+The single independent native job `1a2378d51b3-e37d-9e0` completed with authoritative
+exit 0, durable complete output, no timeout and no automatic retry. Its raw log
+reports **324 tests run: 324 passed, 0 skipped**. The four new projection-driver
+controls passed in 0.009–0.017 seconds each. The complete scoped test command
+(including build) took 47.740175683 seconds; nextest reports 23.824 seconds.
+Final scoped fix and fmt returned 0; tests were not repeated afterward.
+
+The full materialized source inventory contains 10,499 files and explicitly
+lists 1,029 sparse omissions. Before test, after test, after fix and after fmt
+inventories have the identical SHA256
+`9bef12cf08d987e462579db832ced8306067a10b60e9a1fc585f2b957518b85b`.
+All 31 overlay source files match that inventory. The pretest formatting changed
+presentation only and the qualified local source is
+`ce1a450e78e77b6f63e58a426fe9044e09f33a32`.
+
+`inventory_base.json.gz` and the lossless `inventory_deltas.json` reconstruct
+all five exact inventory byte streams, including the unformatted input. Raw
+logs, the exact submitted runner, source patches and phase receipts are kept.
+The archive was produced within the original native job and read in 19 chunks
+pinned to one immutable file version, with chunk and whole-file SHA256 checks.
+Its SHA256 is `354c228a0c1068f7da108a65320f955c50548be40b6d7e0c3c412867c11e6e0b`.
+There was no separate export helper and no second native test run.
+
+The first process API request used a relative executable and was explicitly
+rejected with `INVALID_ARGUMENT` before a job id was issued. The corrected
+absolute executable used the same operation key and produced the one launched
+job above. `native_process_records.json.gz` preserves that rejection and the
+actual launch/status metadata. It is not an unknown-job replay.
+
+Run `python3 qualification/cell_action_head_batch_17dd/verify_evidence.py` to
+verify retained hashes, the exact current source overlay and the observed raw
+qualification result. This verifier does not execute native tests or extend
+the qualification to a different source snapshot.
