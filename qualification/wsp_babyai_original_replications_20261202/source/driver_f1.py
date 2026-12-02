@@ -95,6 +95,8 @@ def main():
             run = json.loads((work/'RUN.json').read_text())
             if run != {'mode':'train','information':'original101','method':ARM_METHOD}:
                 raise ValueError('independent family identity')
+            if platform.system()!='Linux':
+                raise RuntimeError('Linux ru_maxrss KiB measurement required')
             if sys.version_info[:2]!=(3,13):
                 raise RuntimeError('fixed environment wheels require Python 3.13')
             if importlib.util.find_spec('torch') is None:
@@ -247,9 +249,15 @@ def package_evidence():
             if archive.read(name)!=raw:
                 raise ValueError('evidence archive readback')
     cost={'schema':'hepta.babyai.colab.package.v1','artifact':ARTIFACT_NAME,'bytes':target.stat().st_size,'sha256':sha(target),'members':len(entries),'all_members_byte_readback':True,'CPU_seconds':time.process_time()-cpu,'wall_seconds':time.perf_counter()-started,'new_model_forward_calls':0,'new_optimizer_steps':0,'parent_max_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+    observed_parent_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    observed_descendant_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+    observed_peak_bytes=1024*max(observed_parent_kib,observed_descendant_kib)
+    memory_acceptance={'kind':'posthoc per-process observed-RSS acceptance ceiling','measurement_point':'after complete ZIP byte/CRC readback; before small final receipt serialization','linux_ru_maxrss_unit':'KiB','parent_peak_kib':observed_parent_kib,'largest_descendant_peak_kib':observed_descendant_kib,'maximum_process_peak_bytes':observed_peak_bytes,'ceiling_bytes':8589934592,'passed':observed_peak_bytes<=8589934592,'hard_cgroup_limit':False,'aggregate_simultaneous_process_RSS_bound':False}
+    cost['observed_RSS_acceptance']=memory_acceptance
     dump(OUTPUT/'PACK_RECEIPT.json',cost)
     print(json.dumps({'pack':cost}),flush=True)
-    return json.loads((OUTPUT/'CLOUD_SCIENCE_RECEIPT.json').read_bytes())['status']
+    scientific_status=json.loads((OUTPUT/'CLOUD_SCIENCE_RECEIPT.json').read_bytes())['status']
+    return scientific_status if memory_acceptance['passed'] else 'OBSERVED_RSS_ACCEPTANCE_REJECTED'
 
 if __name__=='__main__':
     main()

@@ -59,19 +59,19 @@
       },
       "configurations": [
         {
-          "lr": 0.00001,
+          "lr": 1e-05,
           "steps": 10
         },
         {
-          "lr": 0.00001,
+          "lr": 1e-05,
           "steps": 30
         },
         {
-          "lr": 0.00001,
+          "lr": 1e-05,
           "steps": 100
         },
         {
-          "lr": 0.00001,
+          "lr": 1e-05,
           "steps": 300
         },
         {
@@ -108,12 +108,12 @@
       "configurations": [
         {
           "weight": 1,
-          "lr": 0.00001,
+          "lr": 1e-05,
           "steps": 30
         },
         {
           "weight": 1,
-          "lr": 0.00001,
+          "lr": 1e-05,
           "steps": 300
         },
         {
@@ -128,12 +128,12 @@
         },
         {
           "weight": 10,
-          "lr": 0.00001,
+          "lr": 1e-05,
           "steps": 30
         },
         {
           "weight": 10,
-          "lr": 0.00001,
+          "lr": 1e-05,
           "steps": 300
         },
         {
@@ -205,7 +205,14 @@
     "total_source_upload_cap_bytes": 2097152,
     "transport_host_timeout_seconds": 180,
     "science_task_count": 2,
-    "cleanup": "After both planned tasks are terminal and all artifacts have been fetched/verified, use official manage release for only this new provision key; its native active/unknown gate remains authoritative. Never delete or mutate provider records."
+    "cleanup": "After both planned tasks are terminal and all artifacts have been fetched/verified, use official manage release for only this new provision key; its native active/unknown gate remains authoritative. Never delete or mutate provider records.",
+    "observed_RSS_acceptance": {
+      "kind": "posthoc per-process observed-RSS acceptance ceiling",
+      "check": "After ZIP generation and full readback, max(parent lifetime ru_maxrss, largest descendant ru_maxrss)*1024 <= 8GiB; Linux KiB units only.",
+      "failure": "Keep complete ZIP and PACK_RECEIPT with passed=false, then exit2; reject this family for final selection even if scientific grid completed.",
+      "hard_cgroup_limit": false,
+      "aggregate_simultaneous_RSS_guarantee": false
+    }
   },
   "official_commands": {
     "create": "hepta-colab-account tomas manage create --key wsp3fa-babyai-original-repl-20261202-v1 --kind cpu --accelerator auto --shape standard --resource-profile research-3600s-128m-v1",
@@ -220,7 +227,7 @@
     "source_transport": "Two 294596-byte immutable gzip JSON source files are official Contents file assets. Pinned OfficialSDKProvider(profile).contents.upload(local_path,remote_path), then download each full file twice with length/SHA verification. The file assets are not run code or write_bytes control messages. No SDK, profile, dispatcher, code cap or control cap is modified.",
     "qualification": "Only original 101 exact evidence/parity checks already in train_science.context; no optimizer-step tuning or repeated precision/ISA trials.",
     "input_files_flat_namespace": "/content/hepta_wsp3fa_original_repl_20261202_v1__",
-    "source_manifest_sha256": "ce9f05d55834edadc0737a171ded555c712789007c2b8d76d4a7da110a7da9fb",
+    "source_manifest_sha256": "da539c9e9543ae376bdc7c1bdaa90106b8f0d85c667177d68042ad69b0480d4b",
     "official_file_api_source": {
       "path": "colab_cli/contents.py",
       "sha256": "eaf42ca4ab3acf0b3cf1b9709897278948df55f60b08e5b996178d406fc6b3b6",
@@ -239,7 +246,7 @@
         "pycache_prefix=/dev/null"
       ],
       "helper": "source/official_contents_inputs.py",
-      "helper_sha256": "0b519cb5a238c86085b5c87b699db3e2617fc66ab99eda9259a78e8661b7939b",
+      "helper_sha256": "b9c8a7e439d3897fbc5961b793c45d8a94f021916ed9ca2927d800cd2a0c87cc",
       "preflight": "Original dispatcher.make_plan verifies release closure, interpreter and both new keys absent. Original account_launcher.configure/scoped_profile validates original user account, bound provision record, resource contract, profile identity, endpoint/kernel/session. Verify isolation flags, module origins and dispatcher effective-user home.",
       "official_release": "research-30ec7cd-20261130",
       "writes_to_provider_ledger_or_profile": false
@@ -263,13 +270,14 @@
   "scope": "Public BabyAI FiLM CNN reference completion. It does not establish HeptaTrader profit or general GPT weight understanding.",
   "approved_design_sha256": "d95cb342e6af9bb60e11218f1766d3d3ae9e54e87bec3d9a71794148090ebab5",
   "output_contract": {
-    "scientific_wrapper_complete": "Native succeeded is not sufficient: require complete SELECTION, all eight candidates, original selector, expected600/1200steps, original101 info, finite/parity gates, source/data/runtime hashes, downloaded ZIP+PACK_RECEIPT and independent lineage audit.",
+    "scientific_wrapper_complete": "Native succeeded is not sufficient: require complete SELECTION, all eight candidates, original selector, expected600/1200steps, original101 info, finite/parity gates, source/data/runtime hashes, downloaded ZIP+PACK_RECEIPT and independent lineage audit. Require PACK_RECEIPT.observed_RSS_acceptance.passed=true and native exit0.",
     "archive": "32MiB maximum complete evidence ZIP, 64MiB uncompressed members, every member SHA/CRC/byte-readback; selected weights, all raw candidate episode outcomes and partial failure logs preserved. Separate native artifact PACK_RECEIPT binds ZIP and packing cost.",
     "failure": "Wrapper returns nonzero after packaging an incomplete science result. Failed/partial download received bytes remain unknown; successful verified bytes always recorded. Provider/billing/unfinished step counts are never filled with zero.",
     "runtime_anchor": "Only new family1 may create the anchor with exclusive open before its first model call. New family2 checks byte identity. Neither driver changes it."
   },
   "review": {
     "mathematical_design": "Root approved same frozen algorithm/grid/budgets; no new final worlds.",
-    "official_transport_static_review": "runtime_recovery fully reviewed helper0b519c... and real dispatcher/launcher/SDK; no provider connection or execution used."
+    "official_transport_static_review": "runtime_recovery fully reviewed helper0b519c... and real dispatcher/launcher/SDK; no provider connection or execution used.",
+    "pre_allocation_resource_acceptance_amendment": "Root requested explicit posthoc per-process RSS acceptance after initial source freeze; old ddbde8fa0cd12f1276c031934eade6e9ab856ebb and H source_revisions/pre_rss_v1 retained; zero allocation/forward/fit before amendment."
   }
 }
