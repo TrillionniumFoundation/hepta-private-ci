@@ -1,0 +1,25 @@
+# One terminal-sign separability study after the fixed-map certificate
+
+The original proposal and its separate certificate are already closed. The exact 50-row refinement proves that the full specified action map is impossible for fixed hidden features and fixed Q scores in the ideal real affine/sigmoid model, independently of the original coefficient box. Its 32 terminal support rows alone did not give a positive normalized kernel. That failure does not settle the complete terminal-label subsystem.
+
+## Distinct question and one additional optimizer
+
+Use all 46,107 terminal states of the same disclosed 128-world, 59,256-state cohort. Keep their previously frozen 49-dimensional hidden/bias vectors and target terminal labels. Let A_i=-y_i H_i, with y_i=-1 for terminal action 4 and +1 for terminal action 5. Ask whether any real coefficient vector w satisfies A_i w<0 for every terminal state. This is a structural question about the fixed representation and this particular target map, not a proposal to adopt or export new policy parameters.
+
+Exactly one new SciPy/HiGHS dual-simplex optimizer call maximizes tau subject to A_i w+tau<=0, w_j in [-1,1], and tau in [0,1]. There are 50 variables and 46,107 inequalities. The zero vector with tau=0 is feasible. Because the terminal set is finite and the strict inequalities are homogeneous, a strictly positive feasible margin exists in this bounded auxiliary problem if and only if the unbounded real-coefficient strict sign system is feasible. The [-1,1] box normalizes this diagnostic; it is not a new policy coefficient bound or claim about native arithmetic.
+
+Use the already pinned SciPy 1.16.3 / HiGHS 1.8.0 runtime, highs-ds, one thread, time_limit=120, maxiter=10000, primal and dual feasibility tolerance=1e-10, no parallel search, seed 0. Record this as a third scientific solver call across the original proposal, separate certificate, and this distinct terminal-sign study. No previous solver request is replayed.
+
+## Exact positive and negative conclusions
+
+Retain every numerical return and marginal before interpretation. If a finite 50-coordinate endpoint is returned, check all 46,107 original terminal rows with exact dyadic arithmetic. A strictly negative A_i w on every row proves strict ideal-sign separability; the binary64 endpoint is an exact rational witness. Record exact minimum signed margin, coefficient box violations, and all row counts. This witness remains private and is never written to a model checkpoint or passed to a native evaluator. Exact signs, not the reported objective or solver status, establish separability.
+
+For a negative conclusion, take lambda=-inequality_marginal, archive every original marginal, and retain strictly positive finite entries as a deterministic proof-construction support. Negative lambda values are preserved in an explicit list; removing them constructs a proof candidate, not a model vector. Do not threshold small positive entries. If support size exceeds 128, do not refine it and return no strict-sign proof from that return. Otherwise apply the previously frozen exact Bareiss normalized-kernel construction to these rows, with fixed row order, first available nonzero pivots, and normalized original positive entries for any free coordinates. No new optimization, alternative support, or negative-coordinate projection is allowed. Independently reconstruct the exact stationarity vector and normalization. Nonnegative multipliers with positive sum and zero stationarity prove that the strict terminal inequalities are contradictory. All positively weighted strict left sides would sum to a negative number while exact stationarity makes the same sum zero.
+
+A numerical zero margin, infeasibility, iteration/time limit, failed reconstruction, or nonpositive endpoint margin is not a certificate. If neither exact witness is obtained, the terminal subsystem remains unproved. It is impossible for both valid exact witnesses to coexist; treat that as an implementation failure.
+
+## Scope and limits
+
+A strict ideal-sign contradiction excludes reproducing all these terminal signs with any affine Belief head over this frozen H, even if Q readout coefficients change. It does not exclude every improving map, native floating-point behavior with unproved libm/fold error, body changes, different representations, or worlds outside this exploratory cohort. A valid separator would establish only that terminal signs are representable; it would not establish the original complete action map or continuation/terminal confidence conditions.
+
+No model, native, owner, online, or new-world request is authorized by this study. No candidate adoption occurs. Maximum 180 CPU seconds and 360 wall seconds for the study, one thread, 2 GiB memory. Source, input, and runtime pins are checked before and after execution. Package an entry-point import check, synthetic algebra controls, and the original just fmt receipt before the one optimizer call. The formatter's qualification-Python noncoverage remains explicit.
