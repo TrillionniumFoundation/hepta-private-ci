@@ -150,6 +150,9 @@ impl StdError for Error {}
 
 pub trait ModelDriver {
     fn load(&mut self, manifest: &ModelManifest) -> Result<DriverModelHandle, Error>;
+    /// DriverFailure and IndeterminateLifecycle do not establish physical
+    /// terminality. Other errors may be returned only before physical dispatch
+    /// or after the driver has positively observed termination.
     fn run(
         &mut self,
         handle: &DriverModelHandle,
@@ -336,7 +339,20 @@ impl<D: ModelDriver> InferenceWorker<D> {
         let observed = self.driver.run(&loaded.handle, &request);
         self.active_requests.remove(&request.request_id);
         loaded.active_requests = loaded.active_requests.saturating_sub(1);
+        // Opaque driver errors cannot prove that the model is idle. Keep the
+        // original error, but fence future physical work until owner recovery.
+        if matches!(
+            &observed,
+            Err(Error::DriverFailure(_) | Error::IndeterminateLifecycle)
+        ) {
+            self.poisoned = true;
+        }
         let observed = observed?;
+        // Clear request bookkeeping above without treating it as proof that
+        // an unobserved backend execution ended.
+        if !observed.terminal_observed {
+            self.poisoned = true;
+        }
         if observed.consumed_tokens > request.maximum_tokens
             || observed.consumed_tokens > request.reservation_maximum_tokens
         {
@@ -538,6 +554,7 @@ pub struct NeuronFeatureExecutionObservation {
 /// The driver must report the actual encoder/head identities and resource
 /// measurements observed for this invocation.
 pub trait NeuronFeatureDriver: ModelDriver {
+    /// The error-terminality contract of [ModelDriver::run] also applies here.
     fn run_neuron_features(
         &mut self,
         handle: &DriverModelHandle,
@@ -626,7 +643,20 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
         self.active_requests
             .remove(&request.authorization.request_id);
         loaded.active_requests = loaded.active_requests.saturating_sub(1);
+        // Opaque driver errors cannot prove that the model is idle. Keep the
+        // original error, but fence future physical work until owner recovery.
+        if matches!(
+            &observed,
+            Err(Error::DriverFailure(_) | Error::IndeterminateLifecycle)
+        ) {
+            self.poisoned = true;
+        }
         let observed = observed?;
+        // Clear request bookkeeping above without treating it as proof that
+        // an unobserved backend execution ended.
+        if !observed.terminal_observed {
+            self.poisoned = true;
+        }
         if observed.observed_memory_bytes > self.grant.maximum_memory_bytes {
             return Err(Error::ModelCapacity);
         }
