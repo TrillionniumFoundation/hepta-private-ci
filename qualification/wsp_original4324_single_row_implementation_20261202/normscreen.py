@@ -2,6 +2,7 @@
 import time
 CPU0, WALL0 = time.process_time(), time.monotonic()
 from fractions import Fraction as F
+import ctypes
 import hashlib
 import json
 import math
@@ -116,6 +117,12 @@ def flatten(network):
 
 def run(root, expected_seal):
     require(sys.flags.optimize == 0, "Python optimization mode is not admitted")
+    require(sys.float_info.radix == 2 and sys.float_info.mant_dig == 53
+            and struct.calcsize("d") == 8, "binary64 Python float required")
+    libc = ctypes.CDLL(None)
+    libc.fegetround.restype = ctypes.c_int
+    rounding_mode = libc.fegetround()
+    require(rounding_mode == 0, "nearest-even mode required for signed-zero count")
     seal_raw, seal_pin = checked_read(root / "SOURCE_SEAL.json")
     require(seal_pin["sha256"] == expected_seal, "source seal identity")
     seal = parse(seal_raw)
@@ -127,6 +134,11 @@ def run(root, expected_seal):
                 "sealed source pin: " + name)
         captured[name], source_pins[name] = data, pin
     require("normscreen.py" in captured and "PROTOCOL.json" in captured, "required sealed sources")
+    interpreter_path = Path(sys.executable).resolve(strict=True)
+    interpreter_raw, interpreter_pin = checked_read(interpreter_path, 128*1024*1024)
+    require(str(interpreter_path) == seal["python"]["resolved_path"]
+            and interpreter_pin == seal["python"]["file"]
+            and sys.version == seal["python"]["version"], "sealed Python implementation")
     require(Path(__file__).resolve() == (root / "normscreen.py").resolve(), "executed source path")
     protocol = parse(captured["PROTOCOL.json"])
     require(protocol["schema"] == "hepta.original4324.single-row-normscreen.v1", "protocol schema")
@@ -245,7 +257,11 @@ def run(root, expected_seal):
         private_pin = dump(out / "NORMS.private.json", private)
         input_pin = dump(out / "INPUT_HASHES.json", {
             "checkpoint":checkpoint_pin,"base_overlay":base_pin,"source_seal":seal_pin,
-            "source_files":source_pins,"checkpoint_path":str(checkpoint_path),"base_path":str(base_path)})
+            "source_files":source_pins,"checkpoint_path":str(checkpoint_path),"base_path":str(base_path),
+            "python":{"resolved_path":str(interpreter_path),"file":interpreter_pin,"version":sys.version},
+            "fegetround":rounding_mode})
+        require(checked_read(interpreter_path, 128*1024*1024)[0] == interpreter_raw, "Python final bytes")
+        require(libc.fegetround() == rounding_mode, "rounding mode changed")
         require(checked_read(checkpoint_path)[0] == checkpoint_raw, "checkpoint final bytes")
         require(checked_read(base_path)[0] == base_raw, "base final bytes")
         require(checked_read(root / "SOURCE_SEAL.json")[0] == seal_raw, "source seal final bytes")

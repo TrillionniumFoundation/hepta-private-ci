@@ -78,7 +78,10 @@ cross-layer norm is reported, not reinterpreted as either benefit or failure.
 
 ## Operational validity
 
-Sources and protocol are bound by an exclusive source seal. The design
+Sources, protocol and the resolved Python executable/version are bound by an
+exclusive source seal. Binary64 geometry and nearest-even mode are checked
+before the signed-zero count; interpreter bytes and rounding mode are checked
+again at the end. The design
 protocol is deliberately non-executable until replaced by the explicitly
 frozen source-only audit protocol. Input descriptors and visible identity are
 checked around reads. Full checkpoint, overlay and all source bytes are
