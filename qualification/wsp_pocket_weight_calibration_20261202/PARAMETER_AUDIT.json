@@ -1,0 +1,269 @@
+{
+  "GPU_parity": "NOT_MEASURED",
+  "actual_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "all_extracted_words_verified_against_original_binary": 4692,
+  "base_full_safetensors_bytes": 643835514,
+  "base_full_safetensors_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "base_segments_sha256": "0369884812e16538105e1d3d70d28ce6bbd20c2879f89d62c7ae692959c33142",
+  "base_selected_data_bytes": 8704,
+  "current_factor_words": 2379,
+  "input_sha256": "7d4797ac30c719f682dce5e96781e62b0309c1234e13dbcf5e73e74627bd729c",
+  "layers": {
+    "act_head.2": {
+      "exact_antisymmetric_B_and_effective_rows": true,
+      "explicit_alpha_over_rank": null,
+      "factor_changed_words_with_identifiable_reference": {
+        ".A": null,
+        ".B": 2
+      },
+      "ideal_probability_change_bound": {
+        "L1_coefficient_approx": 5.469021395417037e-08,
+        "L1_coefficient_exact": "42386392075575/775026993148979052544",
+        "L2_coefficient_approx": 1.8099345141347427e-07,
+        "assumptions": "Real arithmetic, same input features, original action adapter has B=0, fixed T; no claim that actual features are bounded or that this is a measured GPU logit effect.",
+        "formula_L1": "|delta p_ACT| <= row_max_abs/(2*T) * ||x_first64||_1",
+        "formula_L2": "|delta p_ACT| <= row_L2/(2*T) * ||x_first64||_2"
+      },
+      "missing_parent_action_A": true,
+      "profiles": {
+        "exact_dyadic": {
+          "L2_approx": 0.0013765276374831568,
+          "L2_squared_exact": "5158213370718744729916045226930625/2722258935367507707706996859454145691648",
+          "coordinates": 128,
+          "current_adapter_exact_rank": 1,
+          "exact_change_matrix_rank": 1,
+          "max_abs_approx": 0.000294114677581829,
+          "max_abs_exact": "42386392075575/144115188075855872",
+          "nonzero_real_coordinates": 128,
+          "parameter_delta_only_not_forward_equivalence": true
+        },
+        "one_round_dot": {
+          "L2_approx": 0.0013765276273989052,
+          "L2_squared_exact": "73302619727286743521/38685626227668133590597632",
+          "actual_GPU_kernel_parity_established": false,
+          "coordinates": 128,
+          "max_abs_approx": 0.00029411466675810516,
+          "max_abs_exact": "10105703/34359738368",
+          "nonzero_real_coordinates": 128,
+          "rounded_effective_weight_delta": {
+            "L2_approx": 0.0013765270176234981,
+            "L2_squared_exact": "35792263078117429/18889465931478580854784",
+            "coordinates": 128,
+            "max_abs_approx": 0.0002941153943538666,
+            "max_abs_exact": "78951/268435456",
+            "nonzero_real_coordinates": 128
+          }
+        },
+        "rounded_products_then_sum": {
+          "L2_approx": 0.0013765276273989052,
+          "L2_squared_exact": "73302619727286743521/38685626227668133590597632",
+          "actual_GPU_kernel_parity_established": false,
+          "coordinates": 128,
+          "max_abs_approx": 0.00029411466675810516,
+          "max_abs_exact": "10105703/34359738368",
+          "nonzero_real_coordinates": 128,
+          "rounded_effective_weight_delta": {
+            "L2_approx": 0.0013765270176234981,
+            "L2_squared_exact": "35792263078117429/18889465931478580854784",
+            "coordinates": 128,
+            "max_abs_approx": 0.0002941153943538666,
+            "max_abs_exact": "78951/268435456",
+            "nonzero_real_coordinates": 128
+          }
+        },
+        "sequential_fma": {
+          "L2_approx": 0.0013765276273989052,
+          "L2_squared_exact": "73302619727286743521/38685626227668133590597632",
+          "actual_GPU_kernel_parity_established": false,
+          "coordinates": 128,
+          "max_abs_approx": 0.00029411466675810516,
+          "max_abs_exact": "10105703/34359738368",
+          "nonzero_real_coordinates": 128,
+          "rounded_effective_weight_delta": {
+            "L2_approx": 0.0013765270176234981,
+            "L2_squared_exact": "35792263078117429/18889465931478580854784",
+            "coordinates": 128,
+            "max_abs_approx": 0.0002941153943538666,
+            "max_abs_exact": "78951/268435456",
+            "nonzero_real_coordinates": 128
+          }
+        }
+      },
+      "rank": 1,
+      "scaling": "none; native source uses B @ A",
+      "shape": [
+        2,
+        64
+      ],
+      "temperature": 2688.9150390625,
+      "unknown_A_factor_change_not_counted": true
+    },
+    "scorer.1": {
+      "explicit_alpha_over_rank": null,
+      "factor_changed_words_with_identifiable_reference": {
+        ".A": 1536,
+        ".B": 8
+      },
+      "missing_parent_action_A": false,
+      "profiles": {
+        "exact_dyadic": {
+          "L2_approx": 0.006038992989792294,
+          "L2_squared_exact": "3331258806871346138890860855518379535601625/91343852333181432387730302044767688728495783936",
+          "coordinates": 3072,
+          "current_adapter_exact_rank": 2,
+          "exact_change_matrix_rank": 4,
+          "max_abs_approx": 0.00037004758266832817,
+          "max_abs_exact": "853271631572191/2305843009213693952",
+          "nonzero_real_coordinates": 3072,
+          "parameter_delta_only_not_forward_equivalence": true
+        },
+        "one_round_dot": {
+          "L2_approx": 0.0060389929937171676,
+          "L2_squared_exact": "11835008746180129558225037197/324518553658426726783156020576256",
+          "actual_GPU_kernel_parity_established": false,
+          "coordinates": 3072,
+          "max_abs_approx": 0.0003700475936057046,
+          "max_abs_exact": "25429477/68719476736",
+          "nonzero_real_coordinates": 3072,
+          "rounded_effective_weight_delta": {
+            "L2_approx": 0.006038992589620409,
+            "L2_squared_exact": "44088837363982929733/1208925819614629174706176",
+            "coordinates": 3072,
+            "max_abs_approx": 0.00037004798650741577,
+            "max_abs_exact": "49667/134217728",
+            "nonzero_real_coordinates": 3072
+          }
+        },
+        "rounded_products_then_sum": {
+          "L2_approx": 0.006038992984603499,
+          "L2_squared_exact": "184922011100919239988247457/5070602400912917605986812821504",
+          "actual_GPU_kernel_parity_established": false,
+          "coordinates": 3072,
+          "max_abs_approx": 0.0003700475936057046,
+          "max_abs_exact": "25429477/68719476736",
+          "nonzero_real_coordinates": 3072,
+          "rounded_effective_weight_delta": {
+            "L2_approx": 0.00603899256267068,
+            "L2_squared_exact": "11022209242619870141/302231454903657293676544",
+            "coordinates": 3072,
+            "max_abs_approx": 0.00037004798650741577,
+            "max_abs_exact": "49667/134217728",
+            "nonzero_real_coordinates": 3072
+          }
+        },
+        "sequential_fma": {
+          "L2_approx": 0.006038992992425931,
+          "L2_squared_exact": "1479376092639886371131976815/40564819207303340847894502572032",
+          "actual_GPU_kernel_parity_established": false,
+          "coordinates": 3072,
+          "max_abs_approx": 0.0003700475936057046,
+          "max_abs_exact": "25429477/68719476736",
+          "nonzero_real_coordinates": 3072,
+          "rounded_effective_weight_delta": {
+            "L2_approx": 0.006038992534030406,
+            "L2_squared_exact": "44088836552291717589/1208925819614629174706176",
+            "coordinates": 3072,
+            "max_abs_approx": 0.00037004798650741577,
+            "max_abs_exact": "49667/134217728",
+            "nonzero_real_coordinates": 3072
+          }
+        }
+      },
+      "rank": 2,
+      "scaling": "none; native source uses B @ A",
+      "shape": [
+        4,
+        768
+      ],
+      "unknown_A_factor_change_not_counted": false
+    },
+    "scorer.3": {
+      "explicit_alpha_over_rank": null,
+      "factor_changed_words_with_identifiable_reference": {
+        ".A": 669,
+        ".B": 1
+      },
+      "missing_parent_action_A": false,
+      "profiles": {
+        "exact_dyadic": {
+          "L2_approx": 0.0019524193524842236,
+          "L2_squared_exact": "1360146116263536423124229347106831525153/356811923176489970264571492362373784095686656",
+          "coordinates": 768,
+          "current_adapter_exact_rank": 1,
+          "exact_change_matrix_rank": 1,
+          "max_abs_approx": 0.0002603453037336237,
+          "max_abs_exact": "37519712412237/144115188075855872",
+          "nonzero_real_coordinates": 768,
+          "parameter_delta_only_not_forward_equivalence": true
+        },
+        "one_round_dot": {
+          "L2_approx": 0.001952419354532154,
+          "L2_squared_exact": "19328838890216151360815417/5070602400912917605986812821504",
+          "actual_GPU_kernel_parity_established": false,
+          "coordinates": 768,
+          "max_abs_approx": 0.00026034529946628027,
+          "max_abs_exact": "71563171/274877906944",
+          "nonzero_real_coordinates": 768,
+          "rounded_effective_weight_delta": {
+            "L2_approx": 0.0019524193198896763,
+            "L2_squared_exact": "73733666245647809485/19342813113834066795298816",
+            "coordinates": 768,
+            "max_abs_approx": 0.000260345172137022,
+            "max_abs_exact": "559087/2147483648",
+            "nonzero_real_coordinates": 768
+          }
+        },
+        "rounded_products_then_sum": {
+          "L2_approx": 0.001952419354532154,
+          "L2_squared_exact": "19328838890216151360815417/5070602400912917605986812821504",
+          "actual_GPU_kernel_parity_established": false,
+          "coordinates": 768,
+          "max_abs_approx": 0.00026034529946628027,
+          "max_abs_exact": "71563171/274877906944",
+          "nonzero_real_coordinates": 768,
+          "rounded_effective_weight_delta": {
+            "L2_approx": 0.0019524193198896763,
+            "L2_squared_exact": "73733666245647809485/19342813113834066795298816",
+            "coordinates": 768,
+            "max_abs_approx": 0.000260345172137022,
+            "max_abs_exact": "559087/2147483648",
+            "nonzero_real_coordinates": 768
+          }
+        },
+        "sequential_fma": {
+          "L2_approx": 0.001952419354532154,
+          "L2_squared_exact": "19328838890216151360815417/5070602400912917605986812821504",
+          "actual_GPU_kernel_parity_established": false,
+          "coordinates": 768,
+          "max_abs_approx": 0.00026034529946628027,
+          "max_abs_exact": "71563171/274877906944",
+          "nonzero_real_coordinates": 768,
+          "rounded_effective_weight_delta": {
+            "L2_approx": 0.0019524193198896763,
+            "L2_squared_exact": "73733666245647809485/19342813113834066795298816",
+            "coordinates": 768,
+            "max_abs_approx": 0.000260345172137022,
+            "max_abs_exact": "559087/2147483648",
+            "nonzero_real_coordinates": 768
+          }
+        }
+      },
+      "rank": 1,
+      "scaling": "none; native source uses B @ A",
+      "shape": [
+        1,
+        768
+      ],
+      "unknown_A_factor_change_not_counted": false
+    }
+  },
+  "live_files_modified": false,
+  "new_model_forwards": 0,
+  "new_optimizer_steps": 0,
+  "new_worlds": 0,
+  "parent_adapter_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+  "same_merged_and_factorized_forward": "NOT_CLAIMED",
+  "schema": "hepta.pocket4.lora-effective-weight-audit.v1",
+  "status": "COMPLETE_PARAMETER_ONLY_AUDIT",
+  "wall_seconds": 0.44405724901298527
+}

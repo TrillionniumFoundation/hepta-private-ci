@@ -1,0 +1,9 @@
+{
+  "status": "FAILED_BEFORE_REPORT",
+  "source_sha256": "756e6fe1d1cb1b6475ee8e89e60deb09081cacef2a054845739cf452bd078de8",
+  "cause": "canonical unsigned u32 hex was initially read as little-endian bytes; original binary and JS-decoded values later identify all 4692 words as canonical big-endian display",
+  "actual_model_forwards": 0,
+  "actual_optimizer_steps": 0,
+  "partial_arithmetic_CPU_seconds": "not separately recorded",
+  "recovery": "read original full safetensors bytes and verify every canonical word before exact analysis"
+}

@@ -1,0 +1,107 @@
+{
+  "actual_GPU_forward_parity_established": false,
+  "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "cpu_seconds": 0.18593780599999998,
+  "deployed_calibrator_is_preexisting": true,
+  "exact_private_certificate_bytes": 22232,
+  "exact_private_certificate_sha256": "8c19a4e39b85c28fb5d85a91ba495526b56d65883df57ed790f26800cb1a329e",
+  "exact_refits": {
+    "child": {
+      "D": 1.085017551295734,
+      "N": 0.04313058341377534,
+      "brier": 0.7949825827383402,
+      "cosine_squared_to_label_residual": 6.73902460075047e-05,
+      "gain_over_prior": 5.357768243561805e-05,
+      "interior": true,
+      "lambda": 0.03975104675704882,
+      "lambda_max": 0.09029649466914887,
+      "prior_brier": 0.7950361604207759
+    },
+    "parent": {
+      "D": 1.0935396478427921,
+      "N": 0.04321785846013477,
+      "brier": 0.7949827849186403,
+      "cosine_squared_to_label_residual": 6.713594273160541e-05,
+      "gain_over_prior": 5.337550213556466e-05,
+      "interior": true,
+      "lambda": 0.03952107136251524,
+      "lambda_max": 0.09012180778832085,
+      "prior_brier": 0.7950361604207759
+    }
+  },
+  "existing_deployed_calibrator_source_sha256": "623e2e871644d6f68efaba91e331150da0a453b557155aec4665b21b28dd0a96",
+  "frozen_profile_python_float64_replication": {
+    "calibrated": {
+      "child": {
+        "hits": 9,
+        "mean_brier": 0.7949825827383402,
+        "mean_nll": 1.6834371928823815
+      },
+      "parent": {
+        "hits": 9,
+        "mean_brier": 0.7949827849186403,
+        "mean_nll": 1.683440277023883
+      }
+    },
+    "calibrated_argmax_changes": 0,
+    "calibrated_parent_minus_child_brier": 2.021803000573641e-07,
+    "child_minus_recorded_metrics": {
+      "hits": 0,
+      "mean_brier": 0.0,
+      "mean_nll": 0.0
+    },
+    "raw": {
+      "child": {
+        "hits": 1,
+        "mean_brier": 0.9829790901313398,
+        "mean_nll": 2.3504294523179374
+      },
+      "parent": {
+        "hits": 1,
+        "mean_brier": 0.9836789726268702,
+        "mean_nll": 2.3527060203075947
+      }
+    },
+    "raw_argmax_changes": 0,
+    "raw_gain_divided_by_calibrated_gain": 3461.6750263594386,
+    "raw_parent_minus_child_brier": 0.000699882495530435
+  },
+  "input_profile_and_identity_same": true,
+  "joined_rows": 32,
+  "live_files_modified": false,
+  "new_labels": 0,
+  "new_model_forwards": 0,
+  "new_optimizer_steps": 0,
+  "parent_adapter_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+  "real_arithmetic_geometry": {
+    "all_centering_projection_and_loss_identities_exact": true,
+    "calibrated_delta_energy": 7.57376615517651e-09,
+    "centered_component_energy": 1.7596950838810915e-05,
+    "exact_brier_gain_child_over_parent": 2.0218030005338958e-07,
+    "mean_component_energy": 1.2976887984960943e-05,
+    "mean_fraction_of_total": 0.4244441811759378,
+    "parent_child_centered_angle_degrees_approx": 0.05289840091060019,
+    "parent_child_centered_cosine_approx": 0.9999995738035812,
+    "parent_radial_component_energy": 1.6672089846463523e-05,
+    "radial_coefficient": -0.003904610827208181,
+    "radial_fraction_of_centered": 0.9474419744182291,
+    "total_normalized_probability_delta_energy": 3.0573838823771856e-05,
+    "transverse_component_energy": 9.248609923473896e-07,
+    "transverse_fraction_of_total": 0.03025007744949218
+  },
+  "schema": "hepta.pocket4.centered-calibration-geometry.v1",
+  "scope": "retrospective same 32 unique training rows; not held-out; no new model evaluation",
+  "source_input_sha256": "7d4797ac30c719f682dce5e96781e62b0309c1234e13dbcf5e73e74627bd729c",
+  "status": "COMPLETE_STORED_PREDICTION_ANALYSIS",
+  "targets_histogram": [
+    0,
+    5,
+    8,
+    9,
+    5,
+    4,
+    1
+  ],
+  "training_or_quality_optimality_beyond_scalar_calibration_claimed": false,
+  "wall_seconds": 0.18659189599566162
+}
