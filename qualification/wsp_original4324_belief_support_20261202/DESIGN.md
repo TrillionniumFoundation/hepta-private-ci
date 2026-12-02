@@ -2,6 +2,8 @@
 
 This is a separate zero-optimizer, zero-forward analysis of the completed original action-map LP and its separately completed exact Farkas certificate. It does not propose model parameters, repeat either scientific optimizer request, or enlarge the disclosed 128-world exploratory cohort. Original numerical infeasibility remains an unproved numerical result; the separate exact certificate is a distinct proof.
 
+The first operational launch, job 1a237916af1-e37d-a0a, ended with authoritative exit 1 before main because the packaged inputs module imports plan_math, which was absent from that source package. No matrix admission, support classification, elimination, optimizer, or model evaluation occurred. Preserve its source and failure unchanged. This v2 package includes the original exact plan_math dependency and adds an entry-point import preflight before the new zero-optimizer analysis; it has a distinct output directory and idempotency key.
+
 ## Inputs and scope
 
 Read the frozen original binary64 action matrix, threshold enclosures, original state/action archive, and the completed certificate. Verify their fixed hashes and the certificate's exact box-completed combination before diagnosis. Bind the source and existing runtime identities before and after analysis. Preserve private state indices, hidden coefficients, and rational proof multipliers only on the research host; public outputs contain generic code, hashes, and safe aggregate counts.
