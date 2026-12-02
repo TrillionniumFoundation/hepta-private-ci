@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.babyai.single-row.transport-amendment.v2",
+  "status": "SOURCE_CANDIDATE_NO_NEW_UPLOAD",
+  "parent_scientific_commit": "e71a393c21c968433a75b66cdb507ae2ba2ac1a0",
+  "parent_scientific_source_freeze_sha256": "7bb034e94cc34f961a57577dc6b3899a20101bbd67032428a0d57f0b43a7caa2",
+  "cause": "One prior official Contents upload attempt raised ConnectionError; subsequent fixed-profile read-only reconciliation observed the old target currently absent. Historical remote effects and the connection failure cause remain unknown.",
+  "old_unknown_path": "/content/hepta_wsp3fa_single_row_qualification_20261202_v1__inputs.zip",
+  "old_unknown_path_policy": "No overwrite, delete or re-upload; retained with its failure receipts.",
+  "logical_input": {
+    "bytes": 25984552,
+    "sha256": "fb3135de0f2b8c22fd7899f530d6826b8cd4941100f2575165c2bb6a894328f2",
+    "manifest_sha256": "7ac0b2442cb2d72a699f32a5f38130af4782c46dd9f454e747a9f52a73952cbe",
+    "scientific_source_and_all_checkpoint_bytes_unchanged": true
+  },
+  "transport": {
+    "count": 25,
+    "maximum_part_bytes": 1048576,
+    "first24_part_bytes": 1048576,
+    "last_part_bytes": 818728,
+    "namespace": "/content/hepta_wsp3fa_single_row_qualification_20261202_v1__transport_v2_part_NN.bin",
+    "fixed_order": "indices0..24 exactly once; individual bytes/hash gates and final logical ZIP length/SHA + original manifest gate before science",
+    "official_API": "unchanged pinned OfficialSDKProvider.contents.upload/download",
+    "full_readbacks_per_part": 2,
+    "new_native_control_or_code_limits": false,
+    "network_failure_cause_inferred": false
+  },
+  "budget": {
+    "prior_unknown_upload_charged_bytes": 25984552,
+    "new_upload_bytes": 25984552,
+    "cumulative_upload_upper_bound_bytes": 51969104,
+    "cumulative_experiment_limit_bytes": 67108864,
+    "network_protocol_overhead_bytes": null,
+    "cooperative_helper_wall_seconds": 300,
+    "original_HTTP_request_bounds_unchanged": true,
+    "helper_H_supervisor_wall_seconds": 340,
+    "minimum_original_submit_window_before_transfer_seconds": 360,
+    "new_allocations": 0,
+    "new_qualification_jobs_added": 0,
+    "original_unique_qualification_job_still_unused": true,
+    "provider_wall_seconds": 1200,
+    "cooperative_whole_qualification_seconds": 1160
+  },
+  "scope": {
+    "same_original_bound_profile": true,
+    "profile_sha256": "bfe4f6e59b27e3895fbb035bfcea9769627483b1d3dbf48b7aecabac2c05bebf",
+    "fixed_provision_key": "wsp3fa-babyai-single-row-qual-20261202-v1",
+    "unchanged_unused_qualification_task_key": "wsp3fa-babyai-single-row-qualification-20261202-v1",
+    "original_submit_deadline_UTC": "2026-12-02T07:24:43.792Z",
+    "original_scope_end_UTC": "2026-12-02T07:54:43.792Z",
+    "new_training_steps": 0,
+    "new_final_worlds": 0,
+    "new_selection_or_parameter_changes": 0
+  },
+  "failure": "Preserve each upload request and returned readback; never automatically resend an uncertain part. The prior failure and current absence do not imply zero earlier remote effects. Native profile/task/key guards and official release remain unchanged."
+}

@@ -1,0 +1,138 @@
+--- frozen_v1/official_contents_inputs.py
++++ transport_v2/official_contents_inputs.py
+@@ -1,8 +1,7 @@
+-"""Upload one <=64MiB public input file through the unchanged official fixed-session Contents API.
+-
+-64MiB is this reviewed experiment budget. The prior experiment used a1MiB
+-asset cap. Neither is the native run-code or control-message permission limit.
+-No SDK, profile, code cap or control writer is changed by this helper.
++"""Transport25 immutable <=1MiB parts of the same frozen input through the official file API.
++The prior uncertain25,984,552-byte upload is charged in full. Cumulative payload
++upper bound is51,969,104 bytes, within the original64MiB experiment budget.
++No SDK, control writer, run-code cap, profile, science source, or weight is edited.
+ """
+ import argparse
+ import hashlib
+@@ -22,7 +21,7 @@
+ RELEASE = Path("/home/qian-qi/.hepta-colab-releases/20261130-research-resource-profiles-30ec7cd")
+ SDK_PYTHON = "/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python"
+ CONTENTS_SHA = "eaf42ca4ab3acf0b3cf1b9709897278948df55f60b08e5b996178d406fc6b3b6"
+-MANIFEST_SHA = '7513a5716d56932e34519339077f945d30fd91133fd89087fdb79761bee16861'
++MANIFEST_SHA = 'a790f33634ce2d7e8f0d55424c739ef9f769a2322830b0e77fa29925035c718f'
+ ALIAS = "tomas"
+ PROVISION_KEY = "wsp3fa-babyai-single-row-qual-20261202-v1"
+ OUT = ROOT/"transport_execution_v1"
+@@ -76,17 +75,48 @@
+         read_pinned(path, expected, 1048576)
+     manifest = json.loads(read_pinned(ROOT/"SOURCE_MANIFEST.json", MANIFEST_SHA, 65536))
+     assets = manifest["input_assets"]
+-    if len(assets) != 1 or sum(a["bytes"] for a in assets) > 67108864:
++    if (len(assets) != 25 or [a["index"] for a in assets] != list(range(25))
++            or sum(a["bytes"] for a in assets) != 25984552
++            or manifest["prior_unknown_upload_charged_bytes"] != 25984552
++            or sum(a["bytes"] for a in assets)+manifest["prior_unknown_upload_charged_bytes"] > 67108864):
+         raise ValueError("file asset budget")
+     for asset in assets:
+         if not asset["remote_path"].startswith(manifest["remote_input_prefix"]) or "/" in asset["remote_path"][len(manifest["remote_input_prefix"]):]:
+             raise ValueError("file asset namespace")
+         path = Path(asset["path"])
+-        if path.parent != ROOT:
++        if path.parent != ROOT/"chunks":
+             raise ValueError("local asset namespace")
+-        raw = read_pinned(path, asset["sha256"], 67108864)
++        raw = read_pinned(path, asset["sha256"], 1048576)
+         if len(raw) != asset["bytes"]:
+             raise ValueError("file asset size")
++    parent_binding = manifest["parent_scientific_source_freeze"]
++    parent_path = Path(parent_binding["path"])
++    parent = json.loads(read_pinned(parent_path, parent_binding["sha256"], 65536))
++    if parent_binding["sha256"] != "7bb034e94cc34f961a57577dc6b3899a20101bbd67032428a0d57f0b43a7caa2":
++        raise ValueError("parent science freeze identity")
++    for name, expected in parent["files"].items():
++        if Path(name).is_absolute() or ".." in Path(name).parts:
++            raise ValueError("parent science source path")
++        read_pinned(parent_path.parent/name, expected, 1048576)
++    logical = manifest["logical_input"]
++    logical_raw = read_pinned(Path(logical["path"]), logical["sha256"], 67108864)
++    reconstructed = b"".join(Path(a["path"]).read_bytes() for a in assets)
++    if (reconstructed != logical_raw or len(logical_raw) != 25984552
++            or logical["sha256"] != "fb3135de0f2b8c22fd7899f530d6826b8cd4941100f2575165c2bb6a894328f2"
++            or logical["manifest_sha256"] != "7ac0b2442cb2d72a699f32a5f38130af4782c46dd9f454e747a9f52a73952cbe"):
++        raise ValueError("logical scientific input changed")
++    bind_path = parent_path.parent/"cloud_resource_v1/BIND_RECEIPT.json"
++    binding = json.loads(read_pinned(bind_path, "385d8a44c683bc6cd45565466baf46fe66414edde7ad785b96d14a7612b85e07", 65536))
++    if binding["official"]["profile_hash"] != args.expected_profile_sha256:
++        raise ValueError("original qualification binding changed")
++    submit_deadline_ms = binding["qualification_submit_deadline_ms"]
++    if int(time.time()*1000)+360000 >= submit_deadline_ms:
++        raise TimeoutError("not enough original lifecycle window for bounded transfer and submission")
++
++    def check_budget():
++        if time.monotonic()-WALL0 >= 300 or int(time.time()*1000) >= submit_deadline_ms:
++            raise TimeoutError("fixed transfer/lifecycle deadline")
++
+     read_pinned(DISPATCHER, DISPATCHER_SHA, 131072)
+     spec = importlib.util.spec_from_file_location("hepta_verified_dispatcher", DISPATCHER)
+     dispatcher = importlib.util.module_from_spec(spec)
+@@ -133,7 +163,7 @@
+         raise ValueError("bound profile or resource contract changed")
+     OUT.mkdir(exist_ok=False)
+     OWNED = True
+-    dump(OUT/"INTENT.json", {"schema":"hepta.babyai.single-row.official-contents-inputs.v1",
++    dump(OUT/"INTENT.json", {"schema":"hepta.babyai.single-row.chunked-inputs.intent.v2",
+          "source_freeze_sha256":args.source_freeze_sha256, "source_commit":freeze["commit"],
+          "helper_sha256":sha(Path(__file__).read_bytes()), "manifest_sha256":MANIFEST_SHA,
+          "profile_sha256":profile.fingerprint, "provision_key":PROVISION_KEY, "alias":ALIAS,
+@@ -142,14 +172,18 @@
+          "file_upload_api":"OfficialSDKProvider(profile).contents.upload(local_path, remote_path)",
+          "control_write_bytes_used":False, "new_allocations":0, "new_submissions":0,
+          "new_model_forward_calls":0, "new_optimizer_steps":0})
++    check_budget()
+     provider = hepta_colab.OfficialSDKProvider(profile)
++    check_budget()
+     uploaded = []
+     with tempfile.TemporaryDirectory(prefix="hepta-wsp-official-input-readback-") as temp:
+         local = Path(temp)/"readback.bin"
+ 
+         def get(remote):
++            check_budget()
+             provider.contents.download(remote, str(local))
+-            if local.stat().st_size > 67108864:
++            check_budget()
++            if local.stat().st_size > 1048576:
+                 raise ValueError("input readback cap")
+             return local.read_bytes()
+ 
+@@ -164,7 +198,9 @@
+                    "bytes":asset["bytes"], "sha256":asset["sha256"]})
+             # Public source files are supported Contents file assets. This does
+             # not call the <=64KiB control-message writer or enlarge run code.
++            check_budget()
+             provider.contents.upload(asset["path"], asset["remote_path"])
++            check_budget()
+             returned = get(asset["remote_path"])
+             if len(returned)!=asset["bytes"] or sha(returned)!=asset["sha256"]:
+                 raise ValueError("uploaded file full readback mismatch")
+@@ -177,9 +213,12 @@
+                 raise ValueError("final input set readback mismatch")
+     if hepta_colab.Profile.load(profile_path).fingerprint != profile.fingerprint:
+         raise ValueError("profile changed during input transport")
+-    result = {"schema":"hepta.babyai.single-row.official-contents-inputs.result.v1", "status":"PASS",
++    result = {"schema":"hepta.babyai.single-row.chunked-inputs.result.v2", "status":"PASS",
+               "profile_sha256":profile.fingerprint, "input_manifest_sha256":MANIFEST_SHA,
+               "source_freeze_sha256":args.source_freeze_sha256,
++              "prior_unknown_upload_charged_bytes":25984552,
++              "cumulative_upload_upper_bound_bytes":51969104,
++              "logical_input_sha256":"fb3135de0f2b8c22fd7899f530d6826b8cd4941100f2575165c2bb6a894328f2",
+               "uploaded_file_count":len(uploaded), "uploaded_public_file_bytes":sum(a["bytes"] for a in uploaded),
+               "verified_downloaded_public_file_bytes":2*sum(a["bytes"] for a in uploaded),
+               "all_file_hashes_readback_twice":True, "input_files":uploaded,
+@@ -188,7 +227,7 @@
+               "new_allocations":0, "new_submissions":0, "credential_values_logged":False,
+               "timing_scope":"After stdlib imports; interpreter startup excluded.",
+               "input_asset_experiment_budget_bytes":67108864,
+-              "budget_origin":"New reviewed file-asset experiment budget; old1MiB budget was not a native permission limit.",
++              "budget_origin":"Original64MiB cumulative experiment budget, including the entire prior uncertain upload; per-file1MiB is this transport selection, not a claimed service limit.",
+               "limits_unchanged":{"run_code_bytes":262144,"control_write_bytes":65536,"SDK_file_API":True}}
+     dump(OUT/"RESULT.json", result)
+     print(json.dumps({k:v for k,v in result.items() if k!="input_files"},sort_keys=True))
