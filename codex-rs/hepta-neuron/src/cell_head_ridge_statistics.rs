@@ -12,9 +12,9 @@ use std::time::Instant;
 
 #[path = "cell_head_ridge_statistics_core.rs"]
 mod core;
-use core::MomentData;
-use core::MomentView;
-use core::StatisticsObjective;
+use self::core::MomentData;
+use self::core::MomentView;
+use self::core::StatisticsObjective;
 
 #[path = "cell_head_action_only_statistics.rs"]
 mod action_only;

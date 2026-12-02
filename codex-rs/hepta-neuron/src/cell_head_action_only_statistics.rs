@@ -48,8 +48,9 @@ pub struct CellHeadActionOnlyStatisticsV1 {
 
 impl CellHeadActionOnlyStatisticsV1 {
     /// Requires the actual canonical parent and genuine owner-produced batches.
-    /// All borrowed samples are checked before allocating moments or copying
-    /// the parent/context. Persisted feature vectors cannot mint batch authority.
+    /// All borrowed samples are checked before moment allocation or retained
+    /// context copies. Context validation separately hashes the bounded parent.
+    /// Persisted feature vectors cannot mint batch authority.
     pub fn from_samples(
         binding: &CellActionHeadBindingV1,
         supervision: &CellActionHeadTrainingSpecV1,
