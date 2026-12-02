@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.hcsn-phase-head-repair.protocol.v1",
+  "status": "FROZEN_BEFORE_NEW_FORWARD_OR_FIT",
+  "upstream_commit": "bba0205d677fb42bbecf570df7d08dc55883b30b",
+  "model_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+  "dataset_sha256": "1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64",
+  "dataset": {
+    "train": 7494,
+    "test": 3498,
+    "source": "UCI PenDigits spatially resampled eight-point traces",
+    "test_status": "Previously disclosed development replay; no independent blind confirmation",
+    "test_label_parse": "After all candidate files, word patches and candidate hashes are sealed"
+  },
+  "geometry": {
+    "words": 2664,
+    "protected_prefix_words": 2174,
+    "protected_prefix_bytes": 8704,
+    "head_words": 490,
+    "mutable_byte_range": [
+      8704,
+      10664
+    ]
+  },
+  "arms": [
+    "KEEP",
+    "HEAD_RIDGE",
+    "HEAD_ADAM64"
+  ],
+  "ridge": {
+    "dtype": "float64",
+    "ddof": 0,
+    "std_floor": 1e-05,
+    "lambda": 1,
+    "scale": 5,
+    "solver": "normal equations with independent augmented QR check",
+    "relative_normal_residual_max": 1e-08,
+    "relative_qr_difference_max": 1e-08,
+    "serialization": "F64 W=5*(beta/sd).T,b=5*(prior-m@(beta/sd)); one F32 RN conversion"
+  },
+  "adam": {
+    "framework": "torch 2.11.0+cpu",
+    "dtype": "float32",
+    "threads": 1,
+    "steps": 64,
+    "batch": 192,
+    "seed": 8529,
+    "rng": "numpy PCG64 default_rng, with-replacement integers, step order",
+    "lr": 0.003,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "amsgrad": false,
+    "foreach": null,
+    "fused": null,
+    "maximize": false,
+    "capturable": false,
+    "differentiable": false,
+    "objective": "cross entropy",
+    "initial_head": "Actual saved final checkpoint",
+    "exposures": 12288
+  },
+  "parity": {
+    "same_host": "Unmodified original reader vs extracted-feature reader, same pinned ROG toolchain/flags, all3498 output bytes must match before fitting",
+    "historical": "Compare every word/class/event against archive; cross-profile differences retained and do not redefine same-host gate",
+    "baseline": "Unmodified ROG original reader; no flag changes after observation"
+  },
+  "evaluation": {
+    "native": "KEEP from parity plus full raw-trace RIDGE and ADAM inference, all3498 each",
+    "metrics": [
+      "correct",
+      "accuracy",
+      "stable F64 mean NLL",
+      "paired fixes/breaks",
+      "class and event differences"
+    ],
+    "tie": "original Rust first-index strict-greater loop",
+    "automatic_winner": false
+  },
+  "build": {
+    "rust": "1.100.0",
+    "target": "x86_64-unknown-linux-gnu",
+    "cargo": [
+      "build",
+      "--frozen",
+      "--locked",
+      "--offline",
+      "--release"
+    ],
+    "rustflags": "-C target-cpu=x86-64 -C opt-level=3 -C debuginfo=0 -C codegen-units=1",
+    "lto": false
+  },
+  "budget": {
+    "scientific_cpu_seconds": 120,
+    "scientific_wall_seconds": 600,
+    "artifact_and_build_bytes": 268435456,
+    "min_free_bytes": 1073741824,
+    "full_encoder_rows": 21486,
+    "new_body_steps": 0
+  },
+  "failure": "Stop and preserve exact failed prefix; no solver/parameter/flag retuning after outcome",
+  "claims_excluded": [
+    "equal-objective solver superiority",
+    "pre-Adam body recovery",
+    "fresh holdout",
+    "global NDU gain",
+    "production promotion",
+    "CPU-vs-T4 speedup"
+  ],
+  "review": "methods_recovery independently reviewed actual code before any forward; execution ownership, import CPU and requested/completed cost issues corrected before freeze",
+  "execution_integrity": {
+    "output_dir": "exclusive create; failed second invocation cannot overwrite existing failure or result",
+    "native_cost_counts": "requested and completed rows distinct; completed requires complete validated frame",
+    "import_cost": "CPU and wall separately recorded",
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "actual_blas_threads": "threadpoolctl when installed; otherwise explicitly unverified"
+  }
+}
