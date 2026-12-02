@@ -77,7 +77,8 @@ The source/evidence exporter is a separate read-only action after the native
 job's authoritative timeout. Export job `1a237d1dc65-e37d-e33` succeeded with
 exit 0, without Cargo or source mutation. It verified all 68 current overlay
 files against the tested inventory, observed no Rust processes, and acquired
-then released the shared target lock. That was a point-in-time release check,
+then released the legacy `debug/.cargo-lock`. That was a point-in-time process
+and lock check,
 not a claim about later owners of the target.
 
 The complete remote archive is

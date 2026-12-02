@@ -1,0 +1,141 @@
+{
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "review_branch": "research/cell-circuit-shared-head-20261202-17dd",
+  "base": "64b790b87e799adfa184652a9a32020ff10b4a1d",
+  "connector_login": "ProfHepta",
+  "connector_user_id": 102159240,
+  "identity_rule": "New connector publication identities preserve every exact original tree. Original local SHAs are not claimed to be the published SHAs. Original commit text plus exact trees reconstructs the original history.",
+  "qualification": "Automation 136 passed/0 skipped; Agentd and final scoped fix/fmt OPEN. Publication does not expand source qualification or adopt the change.",
+  "ref_protocol": "No ref mutation until all immutable content and this record are ready; create-only new review ref, then exact readback; no PR.",
+  "stages": [
+    {
+      "original_local_commit": "bc7b77405ef6c0dbd41e3bdee9efe49f08b1af09",
+      "published_commit": "c9de88a9fefce97bad5478fa2aca7f891b61f923",
+      "exact_tree": "ccb80af5ab0f3ff357e0ddf5b444931f676fcf87",
+      "original_parent": "64b790b87e799adfa184652a9a32020ff10b4a1d",
+      "published_parent": "64b790b87e799adfa184652a9a32020ff10b4a1d",
+      "original_raw_commit_text": "tree ccb80af5ab0f3ff357e0ddf5b444931f676fcf87\nparent 64b790b87e799adfa184652a9a32020ff10b4a1d\nauthor Codex <codex@openai.com> 1796230277 -0500\ncommitter Codex <codex@openai.com> 1796230277 -0500\n\nchore(circuit): compose qualified runtime dependencies with shared-head source\n"
+    },
+    {
+      "original_local_commit": "4033f54b850e267aa985c58a07e1537178318cf4",
+      "published_commit": "d5658781d5f95c9adde6c84f2b7d822b221ffe93",
+      "exact_tree": "7b3f5aa858573cee3fa48456406cb8306ca4a1bf",
+      "original_parent": "bc7b77405ef6c0dbd41e3bdee9efe49f08b1af09",
+      "published_parent": "c9de88a9fefce97bad5478fa2aca7f891b61f923",
+      "original_raw_commit_text": "tree 7b3f5aa858573cee3fa48456406cb8306ca4a1bf\nparent bc7b77405ef6c0dbd41e3bdee9efe49f08b1af09\nauthor Codex <codex@openai.com> 1796230443 -0500\ncommitter Codex <codex@openai.com> 1796230443 -0500\n\nrefactor(automation): share private computation transaction primitives\n"
+    },
+    {
+      "original_local_commit": "1f3b58cdbbf1dea02b21201d434281fd70623c21",
+      "published_commit": "45fe9289fc5b299a80b1e140659b6cbe832a6e04",
+      "exact_tree": "af889ecee9263c71c2aa35e155426e33f121e9e1",
+      "original_parent": "4033f54b850e267aa985c58a07e1537178318cf4",
+      "published_parent": "d5658781d5f95c9adde6c84f2b7d822b221ffe93",
+      "original_raw_commit_text": "tree af889ecee9263c71c2aa35e155426e33f121e9e1\nparent 4033f54b850e267aa985c58a07e1537178318cf4\nauthor Codex <codex@openai.com> 1796230560 -0500\ncommitter Codex <codex@openai.com> 1796230560 -0500\n\nfeat(automation): add bounded shared computation storage and readback\n"
+    },
+    {
+      "original_local_commit": "57340d8ea675a00b67ad7d1d152b9a2fc4d6b892",
+      "published_commit": "d4e7d90759a0de7f06295b776990587465184bc8",
+      "exact_tree": "7d04dc49fe92b2ec03b85a28163e8dc0d03f4177",
+      "original_parent": "1f3b58cdbbf1dea02b21201d434281fd70623c21",
+      "published_parent": "45fe9289fc5b299a80b1e140659b6cbe832a6e04",
+      "original_raw_commit_text": "tree 7d04dc49fe92b2ec03b85a28163e8dc0d03f4177\nparent 1f3b58cdbbf1dea02b21201d434281fd70623c21\nauthor Codex <codex@openai.com> 1796230721 -0500\ncommitter Codex <codex@openai.com> 1796230721 -0500\n\nfeat(automation): atomically reserve shared members and retain ticket-bound results\n"
+    },
+    {
+      "original_local_commit": "3bb34d7a010cae1827e10ca32365b8e00397e9d6",
+      "published_commit": "cb560cc81dd2b35df41684c0db2fa7eb06a64685",
+      "exact_tree": "1d1a1e9684040a4e32a1ef835b4b1a70e4a97764",
+      "original_parent": "57340d8ea675a00b67ad7d1d152b9a2fc4d6b892",
+      "published_parent": "d4e7d90759a0de7f06295b776990587465184bc8",
+      "original_raw_commit_text": "tree 1d1a1e9684040a4e32a1ef835b4b1a70e4a97764\nparent 57340d8ea675a00b67ad7d1d152b9a2fc4d6b892\nauthor Codex <codex@openai.com> 1796230836 -0500\ncommitter Codex <codex@openai.com> 1796230836 -0500\n\ntest(automation): guard shared reservation races and recovery corruption\n"
+    },
+    {
+      "original_local_commit": "9e5205877a395e8a843c3a2821c0c2cfce3b9c16",
+      "published_commit": "6e81f6ce195c4c8227df020ba627281f5746b2f0",
+      "exact_tree": "70a97ee28c323acb144a68f89a7de3376e392d01",
+      "original_parent": "3bb34d7a010cae1827e10ca32365b8e00397e9d6",
+      "published_parent": "cb560cc81dd2b35df41684c0db2fa7eb06a64685",
+      "original_raw_commit_text": "tree 70a97ee28c323acb144a68f89a7de3376e392d01\nparent 3bb34d7a010cae1827e10ca32365b8e00397e9d6\nauthor Codex <codex@openai.com> 1796231026 -0500\ncommitter Codex <codex@openai.com> 1796231026 -0500\n\nrefactor(agentd): share witnessed observation and predecessor verification\n"
+    },
+    {
+      "original_local_commit": "c94f6480825638ee6941785520fce66518036c83",
+      "published_commit": "3710f60fdb47df6497e9aec23de89bd5fa56d723",
+      "exact_tree": "876b852f76e21fe1bcebcd45beed9d3f64672c97",
+      "original_parent": "9e5205877a395e8a843c3a2821c0c2cfce3b9c16",
+      "published_parent": "6e81f6ce195c4c8227df020ba627281f5746b2f0",
+      "original_raw_commit_text": "tree 876b852f76e21fe1bcebcd45beed9d3f64672c97\nparent 9e5205877a395e8a843c3a2821c0c2cfce3b9c16\nauthor Codex <codex@openai.com> 1796231098 -0500\ncommitter Codex <codex@openai.com> 1796231098 -0500\n\nfeat(agentd): retain shared-head results with one numerical cost owner\n"
+    },
+    {
+      "original_local_commit": "0f4b7606ab7c396afdea3378f96487c54e0d919c",
+      "published_commit": "ad44280e2530da71dc962c5bf8aaa53b63adddf4",
+      "exact_tree": "00824d51e0adc61d949001ed1874be1b71b56ab7",
+      "original_parent": "c94f6480825638ee6941785520fce66518036c83",
+      "published_parent": "3710f60fdb47df6497e9aec23de89bd5fa56d723",
+      "original_raw_commit_text": "tree 00824d51e0adc61d949001ed1874be1b71b56ab7\nparent c94f6480825638ee6941785520fce66518036c83\nauthor Codex <codex@openai.com> 1796231229 -0500\ncommitter Codex <codex@openai.com> 1796231229 -0500\n\nfeat(agentd): bind shared Decide inputs to complete witnessed member observations\n"
+    },
+    {
+      "original_local_commit": "70c50937bb6a4c9cd2daf5af5df1f53ec86296fa",
+      "published_commit": "47b52a7930685a933e8d1817421e7db5990e165e",
+      "exact_tree": "4baa7407ba9baf62db3af335f7cb1fb1a7d4a5dd",
+      "original_parent": "0f4b7606ab7c396afdea3378f96487c54e0d919c",
+      "published_parent": "ad44280e2530da71dc962c5bf8aaa53b63adddf4",
+      "original_raw_commit_text": "tree 4baa7407ba9baf62db3af335f7cb1fb1a7d4a5dd\nparent 0f4b7606ab7c396afdea3378f96487c54e0d919c\nauthor Codex <codex@openai.com> 1796231340 -0500\ncommitter Codex <codex@openai.com> 1796231340 -0500\n\nfeat(agentd): own shared heads and retain per-member witnessed Observe calls\n"
+    },
+    {
+      "original_local_commit": "aa1ea1b252c1b00638402687d4096dda07b7fdc0",
+      "published_commit": "61e520ec7427f6abf4685313b34a1de99a96d57d",
+      "exact_tree": "7a68d29c1a5ac44adada45ed3d105be29adf3a72",
+      "original_parent": "70c50937bb6a4c9cd2daf5af5df1f53ec86296fa",
+      "published_parent": "47b52a7930685a933e8d1817421e7db5990e165e",
+      "original_raw_commit_text": "tree 7a68d29c1a5ac44adada45ed3d105be29adf3a72\nparent 70c50937bb6a4c9cd2daf5af5df1f53ec86296fa\nauthor Codex <codex@openai.com> 1796231433 -0500\ncommitter Codex <codex@openai.com> 1796231433 -0500\n\nfeat(agentd): execute one admitted shared forward and fence member adoption independently\n"
+    },
+    {
+      "original_local_commit": "9d2a6018e3570d366cd9feea7ee2d413c264181c",
+      "published_commit": "5fc07b2ebc89be84ba2135365f8d39208b2743ea",
+      "exact_tree": "cb96a249d75f36589412f63ea00f4f09f235caf6",
+      "original_parent": "aa1ea1b252c1b00638402687d4096dda07b7fdc0",
+      "published_parent": "61e520ec7427f6abf4685313b34a1de99a96d57d",
+      "original_raw_commit_text": "tree cb96a249d75f36589412f63ea00f4f09f235caf6\nparent aa1ea1b252c1b00638402687d4096dda07b7fdc0\nauthor Codex <codex@openai.com> 1796231701 -0500\ncommitter Codex <codex@openai.com> 1796231701 -0500\n\ntest(agentd): exercise actual shared owner source refusal history replay and unknown fencing\n"
+    },
+    {
+      "original_local_commit": "36cb03fb663e5edc8c5930c721d7fad5ba2b8e29",
+      "published_commit": "051cc62f11f8c69beae043377776767ee47bf35f",
+      "exact_tree": "353e9f5e1126e0d8a8f8a2fc20461654cba47136",
+      "original_parent": "9d2a6018e3570d366cd9feea7ee2d413c264181c",
+      "published_parent": "5fc07b2ebc89be84ba2135365f8d39208b2743ea",
+      "original_raw_commit_text": "tree 353e9f5e1126e0d8a8f8a2fc20461654cba47136\nparent 9d2a6018e3570d366cd9feea7ee2d413c264181c\nauthor Codex <codex@openai.com> 1796231796 -0500\ncommitter Codex <codex@openai.com> 1796231796 -0500\n\ntest(agentd): reject re-enrollment of a batch with retained numerical cost\n"
+    },
+    {
+      "original_local_commit": "21f46c2217ca4560ce5f7f3a2f5c6314e01d089d",
+      "published_commit": "e10c054d3f1794f725f1dcdfcc63cf79804a67bc",
+      "exact_tree": "1b787a98f7a116b5cf833c6334d11f56666ba4b8",
+      "original_parent": "36cb03fb663e5edc8c5930c721d7fad5ba2b8e29",
+      "published_parent": "051cc62f11f8c69beae043377776767ee47bf35f",
+      "original_raw_commit_text": "tree 1b787a98f7a116b5cf833c6334d11f56666ba4b8\nparent 36cb03fb663e5edc8c5930c721d7fad5ba2b8e29\nauthor Codex <codex@openai.com> 1796232240 -0500\ncommitter Codex <codex@openai.com> 1796232240 -0500\n\ndocs(circuit): specify shared work ownership and recovery limits\n"
+    },
+    {
+      "original_local_commit": "c9c7f8ae21f6dccdec46f65c0deb8afb0858acb6",
+      "published_commit": "5d355ce654234264752f4bcc01dd423a06e35318",
+      "exact_tree": "c5c02a50736d8af4b590f1cd022d58cb2ce8e70e",
+      "original_parent": "21f46c2217ca4560ce5f7f3a2f5c6314e01d089d",
+      "published_parent": "e10c054d3f1794f725f1dcdfcc63cf79804a67bc",
+      "original_raw_commit_text": "tree c5c02a50736d8af4b590f1cd022d58cb2ce8e70e\nparent 21f46c2217ca4560ce5f7f3a2f5c6314e01d089d\nauthor Codex <codex@openai.com> 1796233544 -0500\ncommitter Codex <codex@openai.com> 1796233544 -0500\n\nchore(cell-circuit): retain exact native pretest format snapshot\n"
+    },
+    {
+      "original_local_commit": "447f4d46f37b26afceb1200920be045ad3df5433",
+      "published_commit": "009db7134e77a1c3a0cc61108b72ceffafa9c136",
+      "exact_tree": "b44a804dac092c20d75545da7e43bfc7e991c83a",
+      "original_parent": "c9c7f8ae21f6dccdec46f65c0deb8afb0858acb6",
+      "published_parent": "5d355ce654234264752f4bcc01dd423a06e35318",
+      "original_raw_commit_text": "tree b44a804dac092c20d75545da7e43bfc7e991c83a\nparent c9c7f8ae21f6dccdec46f65c0deb8afb0858acb6\nauthor Codex <codex@openai.com> 1796233708 -0500\ncommitter Codex <codex@openai.com> 1796233708 -0500\n\ndocs(cell-circuit): preserve Automation 136 pass and incomplete Agentd native gate\n"
+    },
+    {
+      "original_local_commit": "7f6d673fbd70cd1c2c179824fb28f54b677ab530",
+      "published_commit": "50b7651b80e1a1036bfe73201e6887c3de672556",
+      "exact_tree": "ecf0f78b205fd1ea994f7c8a07ddd6d31bfdb907",
+      "original_parent": "447f4d46f37b26afceb1200920be045ad3df5433",
+      "published_parent": "009db7134e77a1c3a0cc61108b72ceffafa9c136",
+      "original_raw_commit_text": "tree ecf0f78b205fd1ea994f7c8a07ddd6d31bfdb907\nparent 447f4d46f37b26afceb1200920be045ad3df5433\nauthor Codex <codex@openai.com> 1796233716 -0500\ncommitter Codex <codex@openai.com> 1796233716 -0500\n\ndocs(cell-circuit): retain ignored original native stdout and stderr logs\n"
+    }
+  ],
+  "final_record_commit": "This metadata commit cannot include its own identity. Its original raw commit is preserved verbatim in its publication commit message."
+}
