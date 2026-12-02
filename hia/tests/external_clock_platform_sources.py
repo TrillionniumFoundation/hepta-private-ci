@@ -15,7 +15,11 @@ FORK_PATHS = frozenset(('codex-rs/app-server/tests/common/test_app_server.rs', '
 MAILBOX_HISTORY = Path(__file__).with_name("external_clock_mailbox_source_history_20261202.json")
 MAILBOX_HISTORY_SHA256 = "336f02a03db24f80d4abf6a495633119509a3ce9a4b666044db21ae46ea24e97"
 MAILBOX_PATHS = frozenset(('codex-rs/app-server/tests/suite/v2/multi_agent_v2_developer_instructions.rs',))
-PATHS = PLATFORM_PATHS | FORK_PATHS | MAILBOX_PATHS
+ATTESTATION_HISTORY = Path(__file__).with_name("external_clock_attestation_source_history_20261202.json")
+ATTESTATION_HISTORY_SHA256 = "b940bce6aef74f4d5d9e6103c6950880124add9b3bf63d12fca8c4caaa14cb24"
+ATTESTATION_PATHS = frozenset(('codex-rs/app-server/tests/common/test_app_server.rs', 'codex-rs/app-server/tests/suite/v2/attestation.rs'))
+BASE_PATHS = PLATFORM_PATHS | FORK_PATHS | MAILBOX_PATHS
+PATHS = BASE_PATHS | ATTESTATION_PATHS
 
 def identity(data):
     return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
@@ -44,9 +48,27 @@ def history():
                          "codex.hia.external-clock-fork-source-history.v1", FORK_PATHS)
     mailbox = _read_history(MAILBOX_HISTORY, MAILBOX_HISTORY_SHA256,
                             "codex.hia.external-clock-mailbox-source-history.v1", MAILBOX_PATHS)
-    require(len(PATHS) == len(PLATFORM_PATHS) + len(FORK_PATHS) + len(MAILBOX_PATHS),
+    require(len(BASE_PATHS) == len(PLATFORM_PATHS) + len(FORK_PATHS) + len(MAILBOX_PATHS),
             "clock history paths overlap")
-    return {**platform, "files": {**platform["files"], **fork["files"], **mailbox["files"]}}
+    attestation = _read_history(ATTESTATION_HISTORY, ATTESTATION_HISTORY_SHA256,
+                                "codex.hia.external-clock-attestation-source-history.v1", ATTESTATION_PATHS)
+    files = {**platform["files"], **fork["files"], **mailbox["files"]}
+    require(BASE_PATHS & ATTESTATION_PATHS == frozenset(('codex-rs/app-server/tests/common/test_app_server.rs',)),
+            "clock attestation history overlap changed")
+    for path, row in attestation["files"].items():
+        intermediate = row["before_text"].encode()
+        require(identity(intermediate) == row["before"],
+                "clock attestation inverse identity changed: " + path)
+        if path in files:
+            previous = files[path]
+            require(row["before"] == previous["after"],
+                    "clock attestation history does not join previous history: " + path)
+            require(identity(previous["before_text"].encode()) == previous["before"],
+                    "clock previous inverse identity changed: " + path)
+            row = {**row, "before": previous["before"], "before_text": previous["before_text"]}
+        files[path] = row
+    require(set(files) == PATHS, "clock composed history inventory changed")
+    return {**platform, "files": files}
 
 def project(path, data):
     if path not in PATHS:
@@ -56,5 +78,6 @@ def project(path, data):
     restored = row["before_text"].encode()
     require(identity(restored) == row["before"], "clock platform inverse identity changed: " + path)
     return restored, {"path": path, "physical": identity(data), "historical_projection": identity(restored),
-                      "history_sha256": (MAILBOX_HISTORY_SHA256 if path in MAILBOX_PATHS else
+                      "history_sha256": (ATTESTATION_HISTORY_SHA256 if path in ATTESTATION_PATHS else
+                                         MAILBOX_HISTORY_SHA256 if path in MAILBOX_PATHS else
                                          FORK_HISTORY_SHA256 if path in FORK_PATHS else HISTORY_SHA256)}
