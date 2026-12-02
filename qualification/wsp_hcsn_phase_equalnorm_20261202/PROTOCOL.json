@@ -1,0 +1,105 @@
+{
+  "arms": [
+    {
+      "bisections": 64,
+      "definition": "delta(mu)=-(G+mu I)^-1 g; common mu across all10 output heads; one prescribed norm-root solve",
+      "final_mu_safety_factor": "1+2^-40",
+      "max_doublings": 64,
+      "name": "DIRECT_TRUST",
+      "neural_gradient_steps": 0,
+      "new_candidates": 1,
+      "numerical_checks": [
+        "finite",
+        "relative stationarity<=1e-9",
+        "independent augmented QR relative delta difference<=1e-8",
+        "exact rational continuous delta norm<=inner radius squared"
+      ]
+    },
+    {
+      "definition": "64 projected quadratic-gradient steps from delta0=0, one fixed stepsize using outward max absolute row sum of G; same inner ball and 2^-40 inward projection slack",
+      "gradient_steps": 64,
+      "name": "PGD64",
+      "new_candidates": 1
+    },
+    {
+      "definition": "Continue same trajectory until convex Frank-Wolfe gap diagnostic <=1e-8*max(1, achieved quadratic decrease), or total4096 steps, or15CPU seconds; always retain capped outcome",
+      "gap_is_rigorous_floating_certificate": false,
+      "max_total_gradient_steps": 4096,
+      "name": "PGD_LIMIT",
+      "new_candidates": 1
+    },
+    {
+      "name": "KEEP_ARCHIVED",
+      "new_candidates": 0,
+      "new_forward_rows": 0
+    },
+    {
+      "name": "ADAM64_ARCHIVED",
+      "new_candidates": 0,
+      "new_forward_rows": 0
+    }
+  ],
+  "cost": {
+    "artifact_cap_bytes": 67108864,
+    "direct_solver_cpu_cap_seconds": 15,
+    "head_gradient_steps_and_scalar_root_iterations_separate": true,
+    "imports_setup_separate": true,
+    "memory_bytes": 1073741824,
+    "min_free_bytes": 1073741824,
+    "pgd_clock_starts_after_direct_qr": true,
+    "pgd_trajectory_cpu_cap_seconds": 15,
+    "qr_and_scalar_solves_counted": true,
+    "requested_and_completed_rows_separate": true,
+    "shared_statistics_once": true,
+    "threads": 1,
+    "total_scientific_cpu_cap_seconds": 60,
+    "total_wall_cap_seconds": 180
+  },
+  "development_posthoc": true,
+  "final1024_accessed": false,
+  "independent_holdout": false,
+  "mutable_words": 490,
+  "native_binary_sha256": "63cca30a017bd64e5964a1f4b514c2a919a9e9c5846fc6e834959d3b9ce11f96",
+  "no_fresh_candidates_from_outcomes": true,
+  "original_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+  "protected_prefix_bytes": 8704,
+  "quadratic": {
+    "D": "diag(parent saved sd^2, 0) with population sd floor1e-5",
+    "G": "X^T X + D, symmetrized F64",
+    "T": "5*onehot(train_labels)",
+    "X": "7494x49 actual saved native F32 features cast exactly to F64 plus intercept1",
+    "actual_matrix_gate": "Finite symmetric G; Cholesky residual<=1e-10 and computed smallest eigenvalue>0; numerical diagnostic, not certified interval SPD proof",
+    "g": "X^T(X theta0-T)+D theta0",
+    "objective": "||X(theta0+delta)-T||_F^2 + tr((theta0+delta)^T D (theta0+delta))",
+    "original_Adam64_loss": "cross entropy; contextual reference only, not objective-matched",
+    "same_data_objective_and_ball_for_new_arms": true
+  },
+  "question": "Does a direct head solve still improve actual native quality under the exact stored F32 change-norm budget of the existing Adam64 head, and how does it compare with gradient optimization of the same quadratic and ball?",
+  "radius": {
+    "acceptance": "Each serialized candidate exact rational squared norm <= identical Adam64 bound",
+    "definition": "sum of exact rational squares of all 490 stored F32 Adam64-original differences",
+    "exact_difference_computation": "Fraction(each stored word) differences before squaring; no F64 subtraction used as an exact-difference surrogate",
+    "if_reserve_exhausts_radius": "ABSTAIN; no new radius",
+    "rounding_reserve": "One full F32 ulp per component at a provable bound |theta0_i|+rho_upper; outward sqrt of exact sum of ulp squares; subtract from downward radius before either solver",
+    "same_inner_ball_for_all_new_arms": true
+  },
+  "radius_reference_adam_sha256": "388f3738bd95abc872aa5139179c5c9c2148eb6ced828541c7a40579b779aead",
+  "schema": "hepta.hcsn.equal-radius-head.design.v1",
+  "source_parent_commit": "71ba734ce52294724599b72d6c16dcbd34c48b54",
+  "status": "PRE_EXECUTION_SOURCE_READY",
+  "test_rows": 3498,
+  "training_rows": 7494,
+  "validation": {
+    "actual_f32_native_predicate_is_final": true,
+    "all_metrics_reported": true,
+    "compare_train_and_test_nll_accuracy": true,
+    "full_inverse_to_original": true,
+    "full_native_calls": 6,
+    "full_native_rows": 32976,
+    "old_correct_breaks_reported": true,
+    "production_eligible": false,
+    "same_event_words_as_parents": true,
+    "seal_before_current_run_test_labels": true,
+    "store_exact_word_patch": true
+  }
+}
