@@ -1,7 +1,7 @@
 //! Conditional action-only affine objective bound, not a task-quality certificate.
 
-use super::CellHeadActionOnlyStatisticsV1;
 use super::super::certificate::residual_gap_bound;
+use super::CellHeadActionOnlyStatisticsV1;
 use crate::CellHeadArtifactV1;
 use crate::CellHeadRidgeError;
 use crate::CellHeadRidgeGapUpperBoundV1;

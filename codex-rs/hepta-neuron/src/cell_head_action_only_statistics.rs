@@ -1,11 +1,11 @@
 //! Fixed-parent action-only moments under a validated declared interpretation.
 //! No value target is synthesized and no source or use authority is conferred.
 
+use super::RowIdentity;
 use super::core;
 use super::core::MomentData;
 use super::core::MomentView;
 use super::core::StatisticsObjective;
-use super::RowIdentity;
 use crate::CellActionHeadBindingV1;
 use crate::CellActionHeadTrainingSpecV1;
 use crate::CellHeadArtifactV1;
@@ -62,9 +62,18 @@ impl CellHeadActionOnlyStatisticsV1 {
             return Err(CellHeadRidgeError::Binding);
         }
         let context_digest = supervision
-            .context_digest(binding, head_scope, parent, TargetChannels::ActionOnlyOneHot)
+            .context_digest(
+                binding,
+                head_scope,
+                parent,
+                TargetChannels::ActionOnlyOneHot,
+            )
             .map_err(|_| CellHeadRidgeError::Binding)?;
-        let MomentData { rows, gram_q48, rhs_q48 } = core::accumulate(
+        let MomentData {
+            rows,
+            gram_q48,
+            rhs_q48,
+        } = core::accumulate(
             parent.head(),
             samples,
             StatisticsObjective::ActionOnlyOneHot { context_digest },
@@ -90,7 +99,11 @@ impl CellHeadActionOnlyStatisticsV1 {
         {
             return Err(CellHeadRidgeError::Binding);
         }
-        let MomentData { rows, gram_q48, rhs_q48 } = self.moments().merge(other.moments())?;
+        let MomentData {
+            rows,
+            gram_q48,
+            rhs_q48,
+        } = self.moments().merge(other.moments())?;
         self.rows = rows;
         self.gram_q48 = gram_q48;
         self.rhs_q48 = rhs_q48;

@@ -1,18 +1,18 @@
 //! Private bounded data algebra for explicit statistics objectives.
 
-use super::CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1;
-use super::CELL_HEAD_RIDGE_STATISTICS_PROFILE_V1;
-use super::MAX_ROWS;
-use super::Q;
-use super::RowIdentity;
 use super::super::CellHeadFitReceiptV1;
 use super::super::CellHeadFitSampleV1;
 use super::super::CellHeadFitV1;
 use super::super::CellHeadRidgeError;
 use super::super::CellHeadRidgePlanV1;
+use super::super::TargetChannels;
 use super::super::validate_plan;
 use super::super::validate_samples_for_targets;
-use super::super::TargetChannels;
+use super::CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1;
+use super::CELL_HEAD_RIDGE_STATISTICS_PROFILE_V1;
+use super::MAX_ROWS;
+use super::Q;
+use super::RowIdentity;
 use crate::CellHeadArtifactV1;
 use crate::CellHeadV1;
 use crate::MAX_CELL_HEAD_Q24_V1;
@@ -149,7 +149,11 @@ impl MomentView<'_> {
         let mut rows = self.rows.to_vec();
         rows.extend_from_slice(other.rows);
         rows.sort_by_key(|row| row.row_id.into_array());
-        Ok(MomentData { rows, gram_q48: gram, rhs_q48: rhs })
+        Ok(MomentData {
+            rows,
+            gram_q48: gram,
+            rhs_q48: rhs,
+        })
     }
 
     pub(super) fn digest(self) -> Digest32 {

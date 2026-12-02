@@ -19,8 +19,8 @@ use self::core::StatisticsObjective;
 #[path = "cell_head_action_only_statistics.rs"]
 mod action_only;
 pub use action_only::CELL_HEAD_ACTION_ONLY_CERTIFICATE_PROFILE_V1;
-pub use action_only::CellHeadActionOnlyCertificateV1;
 pub use action_only::CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1;
+pub use action_only::CellHeadActionOnlyCertificateV1;
 pub use action_only::CellHeadActionOnlyStatisticsFitReceiptV1;
 pub use action_only::CellHeadActionOnlyStatisticsFitV1;
 pub use action_only::CellHeadActionOnlyStatisticsV1;
@@ -64,16 +64,28 @@ impl CellHeadRidgeStatisticsV1 {
         parent: &CellHeadV1,
         samples: &[CellHeadFitSampleV1],
     ) -> Result<Self, CellHeadRidgeError> {
-        let MomentData { rows, gram_q48, rhs_q48 } =
-            core::accumulate(parent, samples, StatisticsObjective::ActionAndValue)?;
-        Ok(Self { parent: parent.clone(), rows, gram_q48, rhs_q48 })
+        let MomentData {
+            rows,
+            gram_q48,
+            rhs_q48,
+        } = core::accumulate(parent, samples, StatisticsObjective::ActionAndValue)?;
+        Ok(Self {
+            parent: parent.clone(),
+            rows,
+            gram_q48,
+            rhs_q48,
+        })
     }
 
     /// Merge only disjoint event IDs from the same parent and feature ABI.
     /// Rejected binding, row budget, duplicates or arithmetic leave self intact.
     /// Equal inputs with distinct row IDs remain valid observations.
     pub fn merge(&mut self, other: &Self) -> Result<(), CellHeadRidgeError> {
-        let MomentData { rows, gram_q48, rhs_q48 } = self.moments().merge(other.moments())?;
+        let MomentData {
+            rows,
+            gram_q48,
+            rhs_q48,
+        } = self.moments().merge(other.moments())?;
         self.rows = rows;
         self.gram_q48 = gram_q48;
         self.rhs_q48 = rhs_q48;
