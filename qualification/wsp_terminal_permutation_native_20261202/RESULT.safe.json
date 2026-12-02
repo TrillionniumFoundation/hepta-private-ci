@@ -1,0 +1,228 @@
+{
+  "schema": "hepta.wsp.terminal-permutation.safe-result.v1",
+  "status": "TERMINAL_PERMUTATION_NATIVE_QUALIFIED_WITH_NATIVE08_WORD_PARITY",
+  "scientific_source_commit": "cab74fe874b886cb78e4655671e98d7980ddb59b",
+  "scientific_source_seal_sha256": "c17640a94267e4d3e1c81fa3777bc5fa3517f7b31b7a8c9411bc8f86ab6861d3",
+  "runtime_source_commit": "1eaaf500e4cbe026ad17dbe411c2ae59ba6ed414",
+  "runtime_release_binary_sha256": "3bca86fede8c7705212b8421f1124436f857e4dc7f7d064d4c381937a665f916",
+  "native_result_sha256": "c21ab95b73bf096faf04162014795e7b1a84bdea8285db4dcf44a66900208368",
+  "independent_review_sha256": "b8821019c48f2fade4ce3dff23575e274c0fbc55a2ca792181cb4728735d02bd",
+  "state_coverage_complete": true,
+  "matched_states": 59256,
+  "actual_requests": 131,
+  "word_statistics": {
+    "hidden49": {
+      "words_compared": 2903544,
+      "word_mismatches": 0,
+      "numeric_mismatches": 0,
+      "signed_zero_mismatches": 0,
+      "rows_with_word_mismatch": 0,
+      "maximum_absolute_difference": 0,
+      "maximum_ULP_distance": 0
+    },
+    "base_head4": {
+      "words_compared": 237024,
+      "word_mismatches": 0,
+      "numeric_mismatches": 0,
+      "signed_zero_mismatches": 0,
+      "rows_with_word_mismatch": 0,
+      "maximum_absolute_difference": 0,
+      "maximum_ULP_distance": 0
+    },
+    "baseline_scores6": {
+      "words_compared": 355536,
+      "word_mismatches": 0,
+      "numeric_mismatches": 0,
+      "signed_zero_mismatches": 0,
+      "rows_with_word_mismatch": 0,
+      "maximum_absolute_difference": 0,
+      "maximum_ULP_distance": 0
+    }
+  },
+  "native_internal_counts": {
+    "body_calls": 59256,
+    "additional_head_calls": 0,
+    "policy_gate_calls": 46107,
+    "verifier_endpoint_calls": 59256,
+    "shared_endpoint_reuses": 0,
+    "swapped": 4477,
+    "swap_4_to_5": 4093,
+    "swap_5_to_4": 384,
+    "old_stop": 0,
+    "old_continuation": 13149,
+    "old_terminal": 46107,
+    "terminal_equal_keep": 0,
+    "ambiguous_keep": 0,
+    "certified_baseline_keep": 41630,
+    "before_action_mismatches_vs_native08": 0,
+    "state_key_byte_mismatches_vs_native08": 0,
+    "legal_mismatches_vs_native08": 0,
+    "branch_count": 64463,
+    "after_action_changes_to_stop_or_continuation": 0,
+    "gate_verifier_word_mismatches": 0
+  },
+  "quality": {
+    "accepted": true,
+    "verdict": "FIXED_COHORT_POLICY_VALUE_GAIN_QUALIFIED",
+    "all_state_gross_noninferiority": true,
+    "cohorts": [
+      {
+        "domain": "IID",
+        "worlds_checked": 64,
+        "complete": true,
+        "mean_gross_gain": [
+          0.0007690028772516817,
+          0.0007690028773714929
+        ],
+        "native_exact_zero_root_intervals": 53,
+        "all_checked_states_gross_noninferior": true
+      },
+      {
+        "domain": "OOD",
+        "worlds_checked": 64,
+        "complete": true,
+        "mean_gross_gain": [
+          0.05068583036078646,
+          0.05068583036205646
+        ],
+        "native_exact_zero_root_intervals": 43,
+        "all_checked_states_gross_noninferior": true
+      },
+      {
+        "domain": "POOLED",
+        "worlds_checked": 128,
+        "complete": true,
+        "mean_gross_gain": [
+          0.025727416619019068,
+          0.025727416619713978
+        ],
+        "native_exact_zero_root_intervals": 96,
+        "all_checked_states_gross_noninferior": true
+      }
+    ],
+    "mean_gross_gain": {
+      "hi": 0.025727416619714023,
+      "lo": 0.025727416619019023
+    },
+    "declared_edit_cost": 0,
+    "minimum_net_gain": 9.5367431640625e-7
+  },
+  "conditional_NDU_frontier": {
+    "complete": true,
+    "cohorts": [
+      {
+        "domain": "IID",
+        "worlds": 64,
+        "mean_gross_gain": [
+          0.0007690028772516823,
+          0.0007690028773714923
+        ],
+        "mean_restricted_oracle_gap": [
+          0,
+          0
+        ],
+        "mean_decision_checks": [
+          6.3874650101210175,
+          6.387465010131513
+        ],
+        "mean_policy_endpoint_calls": [
+          1,
+          1
+        ],
+        "mean_word_swaps": [
+          0.017296118117293015,
+          0.017296118117560627
+        ],
+        "gross_lower_minus_threshold": 0.000768049202935276
+      },
+      {
+        "domain": "OOD",
+        "worlds": 64,
+        "mean_gross_gain": [
+          0.05068583036078647,
+          0.05068583036205645
+        ],
+        "mean_restricted_oracle_gap": [
+          0,
+          0
+        ],
+        "mean_decision_checks": [
+          2.1984966543885025,
+          2.198496654391705
+        ],
+        "mean_policy_endpoint_calls": [
+          1,
+          1
+        ],
+        "mean_word_swaps": [
+          0.23764641050268168,
+          0.2376464105028122
+        ],
+        "gross_lower_minus_threshold": 0.050684876686470065
+      },
+      {
+        "domain": "POOLED",
+        "worlds": 128,
+        "mean_gross_gain": [
+          0.025727416619019075,
+          0.02572741661971397
+        ],
+        "mean_restricted_oracle_gap": [
+          0,
+          0
+        ],
+        "mean_decision_checks": [
+          4.29298083225476,
+          4.292980832261609
+        ],
+        "mean_policy_endpoint_calls": [
+          1,
+          1
+        ],
+        "mean_word_swaps": [
+          0.12747126430998734,
+          0.12747126431018643
+        ],
+        "gross_lower_minus_threshold": 0.02572646294470267
+      }
+    ],
+    "zero_gross_root_intervals": 96,
+    "sufficient_uniform_frontier": "amortized_setup + k_check*E_checks_upper + k_gate*E_gate_upper + k_swap*E_swaps_upper < G_lower - tau; all costs nonnegative and expressed in the same task-utility units",
+    "inference_cost_calibrated": false,
+    "shared_body_logical_visits_cancel": true,
+    "verifier_endpoint_work_is_offline_and_separately_counted": true,
+    "all_state_net_NI_impossible_if_any_check_cost_positive_and_zero_gross_root": true,
+    "extra_head_calls": 0,
+    "all_state_net_noninferiority_claimed": false,
+    "restricted_family": "Only permutations of the original terminal score pair, fixed Q/STOP/network/law/tie order.",
+    "restricted_family_all_state_gross_optimal_certified": true
+  },
+  "original4324_words_preserved": true,
+  "program_artifacts": 2,
+  "active_pointer_changed": false,
+  "inverse_scope": "Bound original decoder artifact verified; no active pointer was changed.",
+  "changed_network_words": 0,
+  "structural_decoder_edit": true,
+  "ordinary_weight_patch_claimed": false,
+  "source_changes": [],
+  "runtime_changes": [],
+  "input_changes": [],
+  "new_worlds": 0,
+  "new_raw_law_runs": 0,
+  "fresh512_accessed": false,
+  "final1024_accessed": false,
+  "gradient_or_fit_calls": 0,
+  "cpu_seconds": 32.604999365000005,
+  "wall_seconds": 68.56282932899194,
+  "native_child_cpu_seconds": 10.877725999999994,
+  "timing_scope": "Before stdlib/module imports except time; interpreter startup and final result/manifest serialization excluded.",
+  "wall_time_is_not_isolated_benchmark": true,
+  "limitations": [
+    "Structural decoder edit over unchanged original4324 parameters; not a same-architecture weight repair.",
+    "All128 are disclosed development schedules; no new holdout or market calibration.",
+    "Terminal utility remains antisymmetric plus/minus(2p-1), zero STOP and continuation-only fees; no transaction-cost no-trade band.",
+    "This fixed-deadline endpoint task does not implement first-passage or latent reset semantics.",
+    "Native metadata and restore artifact verification are separate from an online active-pointer rollback demonstration.",
+    "Zero declared edit cost reveals gross gain; inference/setup prices and all-state net NI remain unproved."
+  ]
+}
