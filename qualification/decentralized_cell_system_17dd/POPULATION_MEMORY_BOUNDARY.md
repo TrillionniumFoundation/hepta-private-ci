@@ -11,8 +11,8 @@ Let `Q = 2^24`. Choose temporal width 1, activation width 5, global top-k 1,
 one population covering all five activation coordinates with local top-k 1,
 and five distinct projection edges from temporal coordinate 0. The edge to
 activation 0 has weight Q; the other four have weight 0. There is no inhibition.
-Set the activity, eligibility and threshold update rates to zero and both
-threshold bounds to zero. Use nonzero required binding digests and a valid
+Set `activity_decay_q24`, `eligibility_decay_q24`, `target_activity_q24` and
+`threshold_rate_q24` to zero, and both threshold bounds to zero. Use nonzero required binding digests and a valid
 generation. These choices satisfy the numerical configuration bounds: every
 activation target has a projection, including the four zero-weight edges.
 
