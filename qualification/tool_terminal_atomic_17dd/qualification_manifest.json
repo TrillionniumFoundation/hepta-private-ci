@@ -1,0 +1,102 @@
+{
+  "all_changes_after_green": [
+    {
+      "final": {
+        "base_blob": "14fb5ae5099bb7e75cbed5c039cc9395ab6c01c5",
+        "base_kind": "blob",
+        "base_mode": "100644",
+        "bytes": 15712,
+        "path": "codex-rs/core/src/unified_exec/async_watcher_tests.rs",
+        "sha256": "1da4b2bed9d86f701d6fcd8f88012fa94792121da3265f95123c39d341eb5a24"
+      },
+      "green": {
+        "base_blob": "14fb5ae5099bb7e75cbed5c039cc9395ab6c01c5",
+        "base_kind": "blob",
+        "base_mode": "100644",
+        "bytes": 15724,
+        "path": "codex-rs/core/src/unified_exec/async_watcher_tests.rs",
+        "sha256": "7acb290c671232376e854a12a53c5ba23d9b6efbb47f876fc6b7d2614cc3b874"
+      },
+      "path": "codex-rs/core/src/unified_exec/async_watcher_tests.rs"
+    },
+    {
+      "final": {
+        "base_blob": "c18f432c8c94b48fcad48d6d52586b1975102fbe",
+        "base_kind": "blob",
+        "base_mode": "100644",
+        "bytes": 4872,
+        "path": "codex-rs/ext/hepta-governance/src/terminal.rs",
+        "sha256": "24d8166ff623908fd792f8fc665edac7fbcedd2533e6eb21147d8e0469377c5f"
+      },
+      "green": {
+        "base_blob": "c18f432c8c94b48fcad48d6d52586b1975102fbe",
+        "base_kind": "blob",
+        "base_mode": "100644",
+        "bytes": 4635,
+        "path": "codex-rs/ext/hepta-governance/src/terminal.rs",
+        "sha256": "06261cf0c68413d4a2aa8613ab68da84b08c1b15a164096c901e89b5539d0d51"
+      },
+      "path": "codex-rs/ext/hepta-governance/src/terminal.rs"
+    },
+    {
+      "final": {
+        "base_blob": null,
+        "bytes": 13976,
+        "path": "codex-rs/ext/hepta-governance/src/terminal_observation_tests.rs",
+        "sha256": "85a541eb4b439330ab39ff478c24025f8fa95d4633afdedd4767b34874b34818"
+      },
+      "green": {
+        "base_blob": null,
+        "bytes": 13893,
+        "path": "codex-rs/ext/hepta-governance/src/terminal_observation_tests.rs",
+        "sha256": "05616e15a42eeb429020bba45c392fdf360e589089785858d00ac75d2a6ebb2d"
+      },
+      "path": "codex-rs/ext/hepta-governance/src/terminal_observation_tests.rs"
+    }
+  ],
+  "archive": {
+    "bytes": 934320,
+    "lossless_repack": true,
+    "mac_path": "/Users/qianqi/work/hepta-terminal-atomic-evidence-17dd-v4.tar.xz",
+    "original_gzip_sha256": "28cde143dc84d2d6943759d69514bf9668f40c50047e69b3fed7d6d0d8ef3998",
+    "path": "hepta-terminal-atomic-evidence-17dd-v4.tar.xz",
+    "sha256": "85d451e442103a9b35b3e9303e0fbb44d489c0a5469df46c138d9e309b6e867e",
+    "uncompressed_tar_bytes": 33781760,
+    "uncompressed_tar_sha256": "02254e13da6ff392088d5466f1ad09f49b2fe6a45391241ad5a2bc7b2376ca56"
+  },
+  "authority": "DENY_ALL",
+  "complete_input_inventory_entries": 10543,
+  "final_source_inputs_sha256": "4a8eb870393e9259310f690ba77491f8b6c645cf7a0303eac48e18b48fd062ab",
+  "final_source_local_commit": "a6ebe842555006166be3c2fa977067fd461b5c16",
+  "gates": {
+    "atomic_governance": "5 passed, 23 filtered, exit 0",
+    "core_actual_handler": "1 passed, 2435 filtered, exit 0",
+    "format": "exit 0, 1.276601925957948 seconds",
+    "red_control": "expected assertion failure, exit 100, 1 failed, 26 filtered",
+    "required_scoped_clippy": "OPEN after confirmed original 1800s timeout and one 600s continuation timeout"
+  },
+  "green_original_source": "7d6ab95ccf1dad3a06d29da757b4e48e8a0d7762",
+  "green_published_source": "8ee032ee9e82811a298c42f0f1c9efa0e45c6754",
+  "green_source_inputs_sha256": "f5e2d0e071c6d9ccdb42fb2d63f3c8d8d50ef2e1f1bf9452b37138ad89f20c33",
+  "original_receipts_preserved": true,
+  "reviewed_change_semantics": "two rustfmt-only files; one existing test nested-if to equivalent short-circuit let-chain and rustfmt",
+  "reviewed_patch": {
+    "gzip_sha256": "d89134dcb34e9c692e7767b5d5b325029c5dfb9775819f4c4b9bd65d0b869cf8",
+    "path": "reviewed_after_green.patch.gz",
+    "uncompressed_sha256": "224cfa3af88b2e93b63997ed6cfc4c5db65b46b7d52a08441fe39097a5fdefc9"
+  },
+  "schema": "tool-terminal-atomic-native-evidence-v1",
+  "scope": "synthetic real-owner focused controls; no raw user trajectories; DENY_ALL",
+  "source_checkpoint": "ffe0c1ba74627e4c1ea4c12c60a563fc68d8976f",
+  "source_identity_boundary": "976 seed plus the complete frozen overlay and 10543-entry inventory, not a full 5cc build; local final source commit carries only reviewed post-test formatting/lint changes",
+  "source_seed": "976a066054d7ced46319d8a3d60373b250a46859",
+  "status": "FOCUSED_TESTS_PASS_FMT_PASS_CLIPPY_OPEN",
+  "tests_rerun_after_fix_or_fmt": false,
+  "toolchain_erratum": {
+    "actual_test_and_fix_cwd": "codex-rs",
+    "effective_rustc": "1.96.0 (ac68faa20 2026-05-25)",
+    "original_receipt_launcher_cwd": "repository root",
+    "original_reported_rustc": "1.95.0",
+    "readback_job": "1a237847004-e37d-957"
+  }
+}

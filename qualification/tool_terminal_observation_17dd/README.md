@@ -3,12 +3,13 @@
 ## Status and source identity
 
 This is a bounded observation stage, not a qualified trajectory-training path.
-The three focused native Governance controls on the **earlier source snapshot**
-passed, with 23 other tests filtered. The subsequent atomic receipt-insertion
-fix, its two new controls, the Core dispatch control, and final scoped
-Clippy/formatting remain **PENDING**. Publication is a source checkpoint, not a
-claim that those gates passed.
-The earlier Agentd/Neuron results do not cover this callback or observation profile.
+The final focused qualification falsifies the old wrapper, passes five atomic
+Governance controls and the actual Core callback control, and passes final
+formatting. **Required scoped Clippy remains OPEN after two bounded timeouts.**
+The earlier three-test result below is retained as its own source snapshot;
+see [the later native record](../tool_terminal_atomic_17dd/README.md) for all
+red/green/final source identities, raw logs, actual costs and failed jobs.
+Earlier Agentd/Neuron results do not cover this callback or observation profile.
 
 The exact base is `5cc8d01c1dd5f5db0b0672222de42b30f725a972`.
 The workspace reset during this stage. We re-cloned that exact base and restored
@@ -31,15 +32,16 @@ new files are absent on both. The complete selected source inventory is in the
 retained archive. This is not a claim that the entire 5cc tree was tested.
 Post-test hashing found no input drift. Commit
 `44c405cf5aac6103b4c37f5b73c22bc41d383feb` adds only that earlier evidence.
-The following Rust changes are outside that qualification:
+The following Rust changes were outside that earlier three-test qualification;
+the later native record now covers them:
 
 - `23793a0c3336e24e24b6b3e944fa0a01d5e3a7b1` adds a counterexample control
   for a durable receipt with a retained original in-process claim. It is
-  prepared against the old wrapper but has **not yet been executed**.
+  executed against the old wrapper and fails at the expected mispairing assertion.
 - `7d6ab95ccf1dad3a06d29da757b4e48e8a0d7762` requires the original terminal
   owner to return a confirmed new insertion witness and adds a concurrent
-  writer control. Neither the new source nor the new controls have native
-  results yet. `git diff --check` is not a substitute for those results.
+  writer control. All five selected Governance controls and the actual Core
+  callback control pass on the exact later green source. Clippy remains OPEN.
 
 These are local source identities. A GitHub connector cannot set original
 author/committer timestamps, so its publication commits have new identities.
@@ -143,7 +145,7 @@ produces a real different output. Consumers must read this typed owner result;
 an old AppServer notification can at most wake a read, not supply output bytes
 or establish ownership.
 
-## Discriminating controls prepared for native execution
+## Discriminating controls and qualification
 
 1. Core's real synthetic executor runs twice with the same call ID and returns
    distinct ordinal projections while reporting `success=false`. The observer
@@ -167,14 +169,14 @@ or establish ownership.
    insertion witness; the read-back receipt must equal it completely. A real
    writer conflict is an error, not a witness.
 
-These use synthetic values only. The native Governance command was
-`just test -p codex-hepta-governance --lib --offline -E 'test(terminal_observation_)'`.
-That result covers controls 2-4 only, before the insertion fix. Planned bounded
-qualification first runs control 5 on the old wrapper and requires its named
-assertion failure, then runs all five Governance tests on the fixed source.
-The single scoped `codex-core` terminal-material control, followed by scoped
-`just fix` and `just fmt`, remains pending. No workspace-wide test or CLI rebuild
-is authorized by this stage, and no unrun command is reported as passed.
+These use synthetic values only. The earlier three-test Governance result
+covers controls 2-4 before the insertion fix. The later qualification executes
+control 5 on the old wrapper and observes its named assertion failure, then
+passes all five Governance controls on the fixed source and the one actual Core
+terminal-material control. Final fmt passes; scoped Clippy is still OPEN after
+two bounded timeouts. No workspace-wide pass or CLI rebuild is claimed. The
+later record preserves exact source inventories and the three mechanical
+post-green differences, rather than claiming byte-identical final source.
 
 ## A3 remains open: permission and useful supervision
 

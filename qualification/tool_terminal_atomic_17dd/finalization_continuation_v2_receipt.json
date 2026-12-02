@@ -1,0 +1,79 @@
+{
+  "after_source_inputs_sha256": "84f02f92dc9f9dd7a3949ba268ea369357802d91f3f5204b5ea55d15f1dc8af2",
+  "after_tests_fix_fmt_changes": [
+    {
+      "base_blob": "14fb5ae5099bb7e75cbed5c039cc9395ab6c01c5",
+      "base_kind": "blob",
+      "base_mode": "100644",
+      "bytes": 15704,
+      "path": "codex-rs/core/src/unified_exec/async_watcher_tests.rs",
+      "sha256": "03a461115e8befa2e5c89c31a5d1704338dd3cd6286a6d3283465311df521105"
+    }
+  ],
+  "before_source_inputs_sha256": "84f02f92dc9f9dd7a3949ba268ea369357802d91f3f5204b5ea55d15f1dc8af2",
+  "cargo_lock_available_before_start": true,
+  "continuation_hard_timeout_seconds": 600,
+  "effective_rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": null,
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-circuit-recovery-17dd-target",
+    "RUSTY_V8_ARCHIVE": "/tmp/codex-package/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+    "RUSTY_V8_SRC_BINDING_PATH": "/tmp/codex-package/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs"
+  },
+  "error": "continuation received signal 15",
+  "error_type": "RuntimeError",
+  "finished_unix_seconds": 1796231256.5404584,
+  "max_build_jobs": 2,
+  "original_fix_log_sha256": "949ee26caf0a848de52afa1c0ed96d32205b3df21145038d53983606054d712d",
+  "original_job": "1a237808042-e37d-929",
+  "original_job_exit_code": 124,
+  "original_job_state": "timed_out",
+  "original_job_terminal_publication_confirmed": true,
+  "original_receipt_preserved": true,
+  "original_receipt_sha256": "a8d00a7b6244b565104fc07755fbaaea51ed41ef9efc7addc47a404ef06afeaf",
+  "pre_finalization_archive": {
+    "bytes": 4343153,
+    "path": "/home/qian-qi/hepta-terminal-atomic-prefinal-17dd-v2.tar.gz",
+    "sha256": "2d4e7ceafa2a27fb27425a19b4d5ef72eeeaa87228b7054627e74967eb56d351"
+  },
+  "prior_continuation_preflight_exit_code": 1,
+  "prior_continuation_preflight_job": "1a237aca52f-e37d-bb9",
+  "reason": "known 1800s timeout after completed red, five green Governance controls and real Core callback control",
+  "reviewed_change_reason": "Clippy collapsed nested if-let in one existing test to the same short-circuit let chain; same single recv and break value; no production edit",
+  "reviewed_partial_fix_change": [
+    {
+      "base_blob": "14fb5ae5099bb7e75cbed5c039cc9395ab6c01c5",
+      "base_kind": "blob",
+      "base_mode": "100644",
+      "bytes": 15704,
+      "path": "codex-rs/core/src/unified_exec/async_watcher_tests.rs",
+      "sha256": "03a461115e8befa2e5c89c31a5d1704338dd3cd6286a6d3283465311df521105"
+    }
+  ],
+  "schema": "hepta-terminal-atomic-finalization-continuation-v1",
+  "started_unix_seconds": 1796230655.430566,
+  "status": "FAILED_OR_INCOMPLETE",
+  "steps": [
+    {
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-governance",
+        "-p",
+        "codex-extension-api",
+        "-p",
+        "codex-core",
+        "--offline"
+      ],
+      "name": "scoped_fix",
+      "started_unix_seconds": 1796230657.6967905,
+      "status": "RUNNING"
+    }
+  ],
+  "tests_rerun": false,
+  "toolchain_note": "original launcher receipt queried rustc from repo root (1.95); actual just commands run in codex-rs, pinned to 1.96"
+}

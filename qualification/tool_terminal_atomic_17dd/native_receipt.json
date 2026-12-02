@@ -1,0 +1,112 @@
+{
+  "boundary": "synthetic executor material and actual SQLite/Core owners; DENY_ALL; no training or capture grant",
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": null,
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-circuit-recovery-17dd-target",
+    "RUSTY_V8_ARCHIVE": "/tmp/codex-package/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+    "RUSTY_V8_SRC_BINDING_PATH": "/tmp/codex-package/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs"
+  },
+  "green_original": "7d6ab95ccf1dad3a06d29da757b4e48e8a0d7762",
+  "green_source_inputs_sha256": "f5e2d0e071c6d9ccdb42fb2d63f3c8d8d50ef2e1f1bf9452b37138ad89f20c33",
+  "max_build_jobs": 2,
+  "prior_source_inputs_sha256": "e633ed03e1ab4fd974644cf6d391fd4deed92ec91e7fe75fe733512d60c7776e",
+  "red_expected_assertion_observed": true,
+  "red_original": "23793a0c3336e24e24b6b3e944fa0a01d5e3a7b1",
+  "red_source_inputs_sha256": "dce84dc8ef1a5f1fb969e69c6f40c117e10dc7fea7d10691ff6155a589130c4e",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "schema": "hepta-terminal-atomic-focused-native-v1",
+  "source_checkpoint": "ffe0c1ba74627e4c1ea4c12c60a563fc68d8976f",
+  "source_seed": "976a066054d7ced46319d8a3d60373b250a46859",
+  "started_unix_seconds": 1796227499.105438,
+  "status": "RUNNING",
+  "steps": [
+    {
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-governance",
+        "--lib",
+        "--offline",
+        "-E",
+        "test(preexisting_receipt_cannot_acquire_later_material_from_a_retained_claim)"
+      ],
+      "exit_code": 100,
+      "log_bytes": 86297,
+      "log_sha256": "48a3fa292b0bf51c53a63bf8905984919787e9e408b49a0e986029c124630a59",
+      "name": "governance_red_old_wrapper",
+      "started_unix_seconds": 1796227506.547141,
+      "status": "FINISHED",
+      "summary": [
+        "    Finished `test` profile [unoptimized] target(s) in 10m 32s",
+        "     Summary [   2.439s] 1 test run: 0 passed, 1 failed, 26 skipped"
+      ],
+      "wall_seconds": 635.2203603389207
+    },
+    {
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-governance",
+        "--lib",
+        "--offline",
+        "-E",
+        "test(terminal_observation_)"
+      ],
+      "exit_code": 0,
+      "log_bytes": 50292,
+      "log_sha256": "a1cf2951c322ef72f45e658ea0c9657d081d8a2b1c4bf2f25ba99c2c4d8d1bdb",
+      "name": "governance_green_atomic",
+      "started_unix_seconds": 1796228143.8587174,
+      "status": "FINISHED",
+      "summary": [
+        "    Finished `test` profile [unoptimized] target(s) in 7.17s",
+        "     Summary [   1.941s] 5 tests run: 5 passed, 23 skipped"
+      ],
+      "wall_seconds": 9.813702607993037
+    },
+    {
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-core",
+        "--lib",
+        "--offline",
+        "-E",
+        "test(actual_handler_material_preserves_attempts_failed_results_and_legacy_callbacks)"
+      ],
+      "exit_code": 0,
+      "log_bytes": 70486,
+      "log_sha256": "0fe3fc6c858f48f3fc72448de5cbd70fa25f83a4dc4c43ea2164a9460aeebbde",
+      "name": "core_actual_terminal_material",
+      "started_unix_seconds": 1796228154.7453935,
+      "status": "FINISHED",
+      "summary": [
+        "    Finished `test` profile [unoptimized] target(s) in 9m 30s",
+        "     Summary [   0.115s] 1 test run: 1 passed, 2435 skipped"
+      ],
+      "wall_seconds": 571.5161016241182
+    },
+    {
+      "command": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-governance",
+        "-p",
+        "codex-extension-api",
+        "-p",
+        "codex-core",
+        "--offline"
+      ],
+      "name": "scoped_fix",
+      "started_unix_seconds": 1796228727.2628005,
+      "status": "RUNNING"
+    }
+  ]
+}
