@@ -155,7 +155,6 @@ impl AgentdState {
         prepared: PreparedAgentdIntuitionDecisionV3,
         expected_ledger_head: Digest32,
         decision_evidence: Option<SignedLearningEvidenceV1>,
-        now: u64,
     ) -> Result<AgentdIntuitionDecisionReceiptV2, AgentdIntuitionServiceErrorV1> {
         if !self.automation_admission_ready()? {
             return Err(AgentdIntuitionServiceErrorV1::NotReady);
@@ -165,13 +164,13 @@ impl AgentdState {
             .get()
             .ok_or(AgentdIntuitionServiceErrorV1::NotConfigured)?;
         let identity = self.identity();
-        let receipt = host.commit_v3(
+        let receipt = host.commit_v3_with_clock(
             &identity.agent_id,
             identity.spawn_generation,
             prepared,
             expected_ledger_head,
             decision_evidence,
-            now,
+            || crate::authbus_ingress::now_ms().map_err(AgentdIntuitionPolicyError::FinalClock),
         )?;
         retain_committed_receipt(self.automation_admission_ready(), receipt).map_err(|receipt| {
             AgentdIntuitionServiceErrorV1::GenerationChangedAfterCommit { receipt }

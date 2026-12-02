@@ -107,64 +107,77 @@ async fn guardian_network_approval_preserves_action_and_outcome_routing() -> Res
         .context("expected local sh")?
         .derive_exec_args(&first_command, /*use_login_shell*/ false);
     let denial = "The destination is outside the approved test boundary.";
-    let responses = mount_sse_sequence(
-        &server,
-        vec![
+    let mut actions = Vec::new();
+    // Match each parent turn and its review separately. A review retry must
+    // never consume the response intended for the parent turn.
+    for (prompt, call_id, approved) in [
+        ("approve the network request", first_call_id, true),
+        ("deny the network request", second_call_id, false),
+    ] {
+        let response_id = format!("{call_id}-parent");
+        mount_sse_once_match(
+            &server,
+            move |request: &wiremock::Request| {
+                !is_guardian_request(request)
+                    && request_body_contains(request, prompt)
+                    && !request_body_contains(request, call_id)
+            },
             sse(vec![
-                ev_response_created("resp-guardian-network-parent-1"),
+                ev_response_created(&response_id),
                 ev_function_call(
-                    first_call_id,
+                    call_id,
                     "exec_command",
                     &serde_json::to_string(&network_fetch_args(LOCAL_ENVIRONMENT_ID))?,
                 ),
-                ev_completed("resp-guardian-network-parent-1"),
+                ev_completed(&response_id),
             ]),
-            sse(vec![
-                ev_response_created("resp-guardian-network-allow"),
-                ev_assistant_message(
-                    "msg-guardian-network-allow",
-                    r#"{"risk_level":"low","user_authorization":"high","outcome":"allow","rationale":"The test request is safe."}"#,
-                ),
-                ev_completed("resp-guardian-network-allow"),
-            ]),
-            sse(vec![
-                ev_response_created("resp-guardian-network-parent-2"),
-                ev_assistant_message("msg-guardian-network-parent-2", "approved"),
-                ev_completed("resp-guardian-network-parent-2"),
-            ]),
-            sse(vec![
-                ev_response_created("resp-guardian-network-parent-3"),
-                ev_function_call(
-                    second_call_id,
-                    "exec_command",
-                    &serde_json::to_string(&network_fetch_args(LOCAL_ENVIRONMENT_ID))?,
-                ),
-                ev_completed("resp-guardian-network-parent-3"),
-            ]),
-            sse(vec![
-                ev_response_created("resp-guardian-network-deny"),
-                ev_assistant_message(
-                    "msg-guardian-network-deny",
-                    &json!({
-                        "risk_level": "high",
-                        "user_authorization": "low",
-                        "outcome": "deny",
-                        "rationale": denial,
-                    })
-                    .to_string(),
-                ),
-                ev_completed("resp-guardian-network-deny"),
-            ]),
-            sse(vec![
-                ev_response_created("resp-guardian-network-parent-4"),
-                ev_assistant_message("msg-guardian-network-parent-4", "denied"),
-                ev_completed("resp-guardian-network-parent-4"),
-            ]),
-        ],
-    )
-    .await;
+        )
+        .await;
 
-    for prompt in ["approve the network request", "deny the network request"] {
+        let review_id = format!("{call_id}-review");
+        let decision = if approved {
+            json!({
+                "risk_level": "low",
+                "user_authorization": "high",
+                "outcome": "allow",
+                "rationale": "The test request is safe.",
+            })
+        } else {
+            json!({
+                "risk_level": "high",
+                "user_authorization": "low",
+                "outcome": "deny",
+                "rationale": denial,
+            })
+        };
+        let review = mount_sse_once_match(
+            &server,
+            move |request: &wiremock::Request| guardian_request_is_for(request, call_id),
+            sse(vec![
+                ev_response_created(&review_id),
+                ev_assistant_message(&format!("{review_id}-message"), &decision.to_string()),
+                ev_completed(&review_id),
+            ]),
+        )
+        .await;
+
+        let final_id = format!("{call_id}-final");
+        let completion = mount_sse_once_match(
+            &server,
+            move |request: &wiremock::Request| {
+                !is_guardian_request(request) && request_body_contains(request, call_id)
+            },
+            sse(vec![
+                ev_response_created(&final_id),
+                ev_assistant_message(
+                    &format!("{final_id}-message"),
+                    if approved { "approved" } else { "denied" },
+                ),
+                ev_completed(&final_id),
+            ]),
+        )
+        .await;
+
         submit_managed_network_turn(
             &test,
             prompt,
@@ -173,10 +186,48 @@ async fn guardian_network_approval_preserves_action_and_outcome_routing() -> Res
             AskForApproval::OnRequest,
         )
         .await?;
-        wait_for_completion_without_network_prompt(&test).await;
+        let event = wait_for_event(&test.codex, |event| {
+            matches!(
+                event,
+                EventMsg::ExecApprovalRequest(_) | EventMsg::TurnComplete(_) | EventMsg::Error(_)
+            )
+        })
+        .await;
+        match event {
+            EventMsg::TurnComplete(_) => {}
+            event => anyhow::bail!("{call_id}: expected turn completion, received {event:?}"),
+        }
+
+        actions.extend(guardian_network_actions(&review)?);
+        let requests = completion.requests();
+        assert_eq!(
+            requests.len(),
+            1,
+            "{call_id}: expected one parent follow-up"
+        );
+        let output = requests[0]
+            .function_call_output_text(call_id)
+            .with_context(|| format!("expected network tool output for {call_id}"))?;
+        if approved {
+            assert!(!output.contains("rejected"));
+        } else {
+            assert!(output.contains(denial));
+        }
     }
 
-    let actions = guardian_network_actions(&responses)?;
+    // Count even requests rejected by the one-shot mocks. A third review still
+    // fails the test, but cannot reorder the two parents' replies.
+    let all_requests = server
+        .received_requests()
+        .await
+        .context("mock server request recording disabled")?;
+    assert_eq!(
+        all_requests
+            .iter()
+            .filter(|request| is_guardian_request(request))
+            .count(),
+        2
+    );
     assert_eq!(actions.len(), 2);
     assert_eq!(
         actions[0],
@@ -209,17 +260,6 @@ async fn guardian_network_approval_preserves_action_and_outcome_routing() -> Res
         Some(second_command.as_str())
     );
 
-    let requests = responses.requests();
-    let approved_output = requests
-        .iter()
-        .find_map(|request| request.function_call_output_text(first_call_id))
-        .context("expected approved network tool output")?;
-    assert!(!approved_output.contains("rejected"));
-    let denied_output = requests
-        .iter()
-        .find_map(|request| request.function_call_output_text(second_call_id))
-        .context("expected denied network tool output")?;
-    assert!(denied_output.contains(denial));
     Ok(())
 }
 

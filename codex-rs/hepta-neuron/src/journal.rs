@@ -110,6 +110,11 @@ impl SparseJournal {
     /// Maximum number of already existing segments in a single chain recovery.
     pub const MAX_CHAIN_SEGMENTS: usize = 16;
 
+    #[cfg(test)]
+    pub(crate) fn snapshot_bytes(&mut self) -> io::Result<Vec<u8>> {
+        crate::journal_lock::snapshot_bytes(&mut self.file)
+    }
+
     /// Bootstrap or recover the first segment without an external acknowledgement
     /// witness. This cannot detect loss of a valid suffix or empty replacement.
     pub fn open(

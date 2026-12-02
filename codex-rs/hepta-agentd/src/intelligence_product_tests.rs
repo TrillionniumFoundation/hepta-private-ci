@@ -376,6 +376,10 @@ struct Fixture {
 }
 
 fn fixture() -> Fixture {
+    fixture_with_owners(owner_bindings())
+}
+
+fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     let profile = objective_profile();
     let envelope = objective_envelope();
     let objective_context = objective_context(&profile, &envelope);
@@ -568,7 +572,6 @@ fn fixture() -> Fixture {
         candidates: intuition_candidates,
     };
 
-    let owners = owner_bindings();
     let snapshot = CanonicalIntelligenceSnapshotV1::admit(CanonicalSnapshotRequestV1 {
         objective_digest,
         authority_epoch: 11,
@@ -990,3 +993,101 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
 
 #[path = "intelligence_product_signed_tests.rs"]
 mod signed;
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
+    use codex_hepta_contracts::AgentId;
+    use codex_hepta_fleet::ResourceBudget;
+    use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
+    use codex_hepta_paths::HeptaFleetRoot;
+
+    let mut owners = owner_bindings();
+    let evaluator = owners
+        .iter_mut()
+        .find(|owner| owner.owner_id.as_str() == "learning.eval")
+        .expect("evaluation owner");
+    evaluator.key_digest = super::evaluation_tests::fixture_evaluator_key_digest();
+    evaluator.key_epoch = 1;
+    let mut fixture = fixture_with_owners(owners);
+    let eval_binding = AgentdEvaluationBindingV1 {
+        run_id: fixture.request.run_id.clone(),
+        objective_digest: fixture.request.snapshot.objective_digest(),
+        snapshot_digest: fixture.request.snapshot.digest(),
+        context_receipt_digest: compile(fixture.inputs.context_request.clone())
+            .expect("actual context compiler")
+            .context_digest,
+        candidate_set_digest: codex_hepta_intelligence::build_legal_candidates(
+            fixture.request.legal_candidates.clone(),
+        )
+        .expect("actual legal candidates")
+        .candidate_set_digest,
+        selected_candidate_id: fixture.inputs.evaluation_request.candidate_id.clone(),
+    };
+    let (evaluation_trust, signed_evaluation) =
+        super::evaluation_tests::evidence_fixture(&eval_binding, wall_clock_ms().expect("clock"));
+    fixture.inputs.signed_evaluation = Some(signed_evaluation);
+    let tmp = tempfile::tempdir().expect("temporary authority root");
+    let root = tmp.path().canonicalize().expect("absolute path");
+    let fleet = HeptaFleetRoot::parse(root.join("fleet")).expect("fleet");
+    let agent_id = AgentId::parse("00000000-0000-4000-8000-000000000032").expect("test agent");
+    let layout = fleet.layout().agent(&agent_id);
+    let running = fixture.request.snapshot.body_generation().get();
+    let identity = crate::AgentdIdentity {
+        agent_id,
+        spawn_generation: running.checked_sub(1).expect("spawn predecessor"),
+        home_root: layout.home_root().to_owned(),
+        run_root: layout.run_root().to_owned(),
+        fleet_root: root.join("fleet"),
+        workspace: root.join("work"),
+        control_socket: root.join("control.sock"),
+        app_server_socket: root.join("app.sock"),
+        resources: ResourceBudget::local_default(),
+        layout,
+    };
+    let mut record = crate::objective_runtime::test_run_start_record(
+        fixture.request.run_id.as_str(),
+        1,
+        RunStartObjectiveDispositionV1::Compiled,
+    );
+    record.snapshot.objective_digest = fixture.request.snapshot.objective_digest();
+    record.snapshot.authority_epoch = fixture.request.snapshot.authority_epoch();
+    record.snapshot.generation = running;
+    let fence = crate::state::objective_run_fence(&identity, running);
+    record.snapshot.fence_digest = Digest32::from_str(&fence).expect("durable fence");
+
+    let authority = root.join("authority.json");
+    write_authority_file(
+        &authority,
+        &fixture.owners,
+        fixture.request.snapshot.revocation_frontier_digest(),
+    );
+    let invocation = crate::AgentdIntelligenceInvocationV1 {
+        request: fixture.request,
+        inputs: fixture.inputs,
+        intuition_product: None,
+    };
+    invocation
+        .validate(&identity, &record)
+        .expect("matching Running generation");
+    let mut shifted = record.clone();
+    shifted.snapshot.generation = identity.spawn_generation;
+    assert!(invocation.validate(&identity, &shifted).is_err());
+    shifted.snapshot.generation = running;
+    shifted.snapshot.fence_digest = digest("foreign process fence");
+    assert!(invocation.validate(&identity, &shifted).is_err());
+    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
+        .expect("registered seven-owner runner")
+        .with_evaluation_trust(evaluation_trust)
+        .expect("activated independent evaluator trust");
+    let outcome = runner
+        .prepare_for_run_start(&record, invocation.request, invocation.inputs)
+        .await
+        .expect("owner preparation");
+    let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
+        panic!("expected ready fixture");
+    };
+    assert_eq!(prepared.run_snapshot().generation, running);
+    assert_eq!(prepared.context_attachment().generation, running);
+    assert_eq!(prepared.run_snapshot().fence_digest, fence);
+    assert_eq!(prepared.context_attachment().fence_digest, fence);
+}

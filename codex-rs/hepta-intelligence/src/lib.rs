@@ -124,7 +124,9 @@ pub use intuition_qualification::decide_authenticated_intuition_v2;
 pub use intuition_qualification::run_qualified_evaluated_shadow_v2;
 pub use intuition_qualification_v3::AuthenticatedIntuitionDecisionV3;
 pub use intuition_qualification_v3::IntuitionQualificationErrorV3;
+pub use intuition_qualification_v3::IntuitionQualificationProofV3;
 pub use intuition_qualification_v3::decide_authenticated_intuition_v3;
+pub use intuition_qualification_v3::decide_authenticated_intuition_with_proof_v3;
 pub use neuron_runtime::run_neuron_tick_v1;
 
 mod capability_snapshot;

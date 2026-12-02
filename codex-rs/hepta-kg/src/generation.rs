@@ -18,6 +18,10 @@ use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::Revision;
 use codex_hepta_types::StableId;
 
+#[path = "indexed_query.rs"]
+mod indexed_query;
+pub use indexed_query::VerifiedKnowledgeGenerationV2;
+
 pub const MAX_KNOWLEDGE_NODES_V2: usize = 65_536;
 pub const MAX_KNOWLEDGE_EDGES_V2: usize = 262_144;
 /// Hard cap for retained explicit supports on one canonical node or edge.
@@ -427,24 +431,7 @@ fn query_relations_impl<const MEASURE_WORK: bool>(
             )
             .fold(0_u64, u64::saturating_add);
     }
-    if query.generation_digest != generation.generation_digest {
-        return Err(KnowledgeGenerationErrorV2::DigestMismatch(
-            "query_generation",
-        ));
-    }
-    ensure_unique_ids("query_seed", &query.seed_node_ids)?;
-    let seeds = query.seed_node_ids.iter().cloned().collect::<BTreeSet<_>>();
-    let mut relation_kinds = BTreeSet::new();
-    for kind in query.relation_kinds.iter().cloned() {
-        if !relation_kinds.insert(kind) {
-            return Err(KnowledgeGenerationErrorV2::DuplicateRelationKind);
-        }
-    }
-    let maximum_edges = usize::try_from(query.maximum_edges).unwrap_or(usize::MAX);
-    if maximum_edges == 0 || maximum_edges > MAX_KNOWLEDGE_EDGES_V2 {
-        return Err(KnowledgeGenerationErrorV2::InvalidQueryLimit);
-    }
-    let request_digest = compute_query_request_digest(&query, &seeds, &relation_kinds);
+    let selection = select_relation_query(generation, &query)?;
     let visible_nodes = query.valid_at_unix_seconds.map(|at| {
         let mut visible = BTreeSet::new();
         for node in &generation.nodes {
@@ -469,17 +456,74 @@ fn query_relations_impl<const MEASURE_WORK: bool>(
         visible
     });
     let (edges, omitted_count) = collect_relation_query_edges::<MEASURE_WORK>(
-        generation,
-        &seeds,
-        &relation_kinds,
-        visible_nodes.as_ref(),
+        generation.edges.iter(),
         query.valid_at_unix_seconds,
-        maximum_edges,
+        selection.maximum_edges,
         &mut work,
+        |identity, _work| {
+            (selection.seeds.contains(&identity.source_node_id)
+                || selection.seeds.contains(&identity.target_node_id))
+                && (selection.relation_kinds.is_empty()
+                    || selection.relation_kinds.contains(&identity.relation))
+                && visible_nodes.as_ref().is_none_or(|visible| {
+                    visible.contains(&identity.source_node_id)
+                        && visible.contains(&identity.target_node_id)
+                })
+        },
     );
+    if MEASURE_WORK {
+        debug_assert_eq!(work.omitted_edges, saturating_u64(omitted_count));
+    }
+    let result = relation_query_result(query, selection.request_digest, edges, omitted_count);
+    Ok((result, work))
+}
+
+struct RelationQuerySelection {
+    seeds: BTreeSet<StableId>,
+    relation_kinds: BTreeSet<KnowledgeRelationKindV2>,
+    maximum_edges: usize,
+    request_digest: Digest32,
+}
+
+fn select_relation_query(
+    generation: &KnowledgeGenerationV2,
+    query: &KnowledgeRelationQueryV2,
+) -> Result<RelationQuerySelection, KnowledgeGenerationErrorV2> {
+    if query.generation_digest != generation.generation_digest {
+        return Err(KnowledgeGenerationErrorV2::DigestMismatch(
+            "query_generation",
+        ));
+    }
+    ensure_unique_ids("query_seed", &query.seed_node_ids)?;
+    let seeds = query.seed_node_ids.iter().cloned().collect::<BTreeSet<_>>();
+    let mut relation_kinds = BTreeSet::new();
+    for kind in query.relation_kinds.iter().cloned() {
+        if !relation_kinds.insert(kind) {
+            return Err(KnowledgeGenerationErrorV2::DuplicateRelationKind);
+        }
+    }
+    let maximum_edges = usize::try_from(query.maximum_edges).unwrap_or(usize::MAX);
+    if maximum_edges == 0 || maximum_edges > MAX_KNOWLEDGE_EDGES_V2 {
+        return Err(KnowledgeGenerationErrorV2::InvalidQueryLimit);
+    }
+    let request_digest = compute_query_request_digest(query, &seeds, &relation_kinds);
+    Ok(RelationQuerySelection {
+        seeds,
+        relation_kinds,
+        maximum_edges,
+        request_digest,
+    })
+}
+
+fn relation_query_result(
+    query: KnowledgeRelationQueryV2,
+    request_digest: Digest32,
+    edges: Vec<KnowledgeEdgeV2>,
+    omitted_count: usize,
+) -> KnowledgeRelationResultV2 {
     let mut result = KnowledgeRelationResultV2 {
         query_id: query.query_id,
-        generation_digest: generation.generation_digest,
+        generation_digest: query.generation_digest,
         valid_at_unix_seconds: query.valid_at_unix_seconds,
         request_digest,
         edges,
@@ -488,35 +532,23 @@ fn query_relations_impl<const MEASURE_WORK: bool>(
         authority: AuthorityPosture::DENY_ALL,
     };
     result.result_digest = compute_query_result_digest(&result);
-    if MEASURE_WORK {
-        debug_assert_eq!(work.omitted_edges, saturating_u64(omitted_count));
-    }
-    Ok((result, work))
+    result
 }
 
-fn collect_relation_query_edges<const MEASURE_WORK: bool>(
-    generation: &KnowledgeGenerationV2,
-    seeds: &BTreeSet<StableId>,
-    relation_kinds: &BTreeSet<KnowledgeRelationKindV2>,
-    visible_nodes: Option<&BTreeSet<StableId>>,
+fn collect_relation_query_edges<'edge, const MEASURE_WORK: bool>(
+    candidates: impl ExactSizeIterator<Item = &'edge KnowledgeEdgeV2>,
     valid_at_unix_seconds: Option<i64>,
     maximum_edges: usize,
     work: &mut KnowledgeRelationQueryWorkV2,
+    mut eligible: impl FnMut(&'edge KnowledgeEdgeIdentityV2, &mut KnowledgeRelationQueryWorkV2) -> bool,
 ) -> (Vec<KnowledgeEdgeV2>, usize) {
-    let mut selected_edges = Vec::with_capacity(maximum_edges.min(generation.edges.len()));
+    let mut selected_edges = Vec::with_capacity(maximum_edges.min(candidates.len()));
     let mut omitted_count = 0usize;
-    for edge in &generation.edges {
+    for edge in candidates {
         if MEASURE_WORK {
             work.relation_edges_scanned = work.relation_edges_scanned.saturating_add(1);
         }
-        let identity = &edge.identity;
-        if !(seeds.contains(&identity.source_node_id) || seeds.contains(&identity.target_node_id))
-            || !(relation_kinds.is_empty() || relation_kinds.contains(&identity.relation))
-            || visible_nodes.is_some_and(|visible| {
-                !visible.contains(&identity.source_node_id)
-                    || !visible.contains(&identity.target_node_id)
-            })
-        {
+        if !eligible(&edge.identity, work) {
             continue;
         }
 
@@ -629,15 +661,15 @@ fn canonicalize_generation(
     let mut canonical_edges = BTreeMap::<KnowledgeEdgeIdentityV2, KnowledgeEdgeV2>::new();
     for mut edge in edges {
         ensure_digest("edge_validity", edge.validity_digest)?;
-        if !node_ids.contains(&edge.identity.source_node_id)
-            || !node_ids.contains(&edge.identity.target_node_id)
-        {
-            return Err(KnowledgeGenerationErrorV2::UnknownEdgeNode);
-        }
         canonicalize_supports(&mut edge.supports)?;
         edge.supports.retain(|support| !support.tombstoned);
         if edge.supports.is_empty() {
             continue;
+        }
+        if !node_ids.contains(&edge.identity.source_node_id)
+            || !node_ids.contains(&edge.identity.target_node_id)
+        {
+            return Err(KnowledgeGenerationErrorV2::UnknownEdgeNode);
         }
         let identity = edge.identity.clone();
         if canonical_edges.insert(identity.clone(), edge).is_some() {
@@ -677,27 +709,37 @@ fn validate_generation_fields(
         return Err(KnowledgeGenerationErrorV2::EdgeLimitExceeded);
     }
     let mut node_ids = BTreeSet::new();
+    let mut previous_node = None;
     for node in nodes {
-        if !node_ids.insert(node.node_id.clone()) {
+        if !node_ids.insert(&node.node_id) {
             return Err(KnowledgeGenerationErrorV2::DuplicateNode(
                 node.node_id.to_string(),
             ));
         }
+        if previous_node.is_some_and(|id| id > &node.node_id) {
+            return Err(KnowledgeGenerationErrorV2::NonCanonicalNodeOrder);
+        }
+        previous_node = Some(&node.node_id);
         ensure_digest("node_payload", node.payload_digest)?;
         validate_live_supports(&node.supports)?;
     }
     let mut edge_ids = BTreeSet::new();
+    let mut previous_edge = None;
     for edge in edges {
         if !node_ids.contains(&edge.identity.source_node_id)
             || !node_ids.contains(&edge.identity.target_node_id)
         {
             return Err(KnowledgeGenerationErrorV2::UnknownEdgeNode);
         }
-        if !edge_ids.insert(edge.identity.clone()) {
+        if !edge_ids.insert(&edge.identity) {
             return Err(KnowledgeGenerationErrorV2::DuplicateEdge(
                 edge.identity.clone(),
             ));
         }
+        if previous_edge.is_some_and(|identity| identity > &edge.identity) {
+            return Err(KnowledgeGenerationErrorV2::NonCanonicalEdgeOrder);
+        }
+        previous_edge = Some(&edge.identity);
         ensure_digest("edge_validity", edge.validity_digest)?;
         validate_live_supports(&edge.supports)?;
     }
@@ -734,8 +776,15 @@ fn validate_live_supports(
     let mut previous: Option<&KnowledgeSupportV2> = None;
     for support in supports {
         support.validate()?;
-        if previous.is_some_and(|value| value >= support) {
-            return Err(KnowledgeGenerationErrorV2::NonCanonicalSupportOrder);
+        if let Some(value) = previous {
+            if value.source_id == support.source_id
+                && value.source_revision == support.source_revision
+            {
+                return Err(KnowledgeGenerationErrorV2::DuplicateSupport);
+            }
+            if value >= support {
+                return Err(KnowledgeGenerationErrorV2::NonCanonicalSupportOrder);
+            }
         }
         previous = Some(support);
     }
@@ -910,6 +959,8 @@ pub enum KnowledgeGenerationErrorV2 {
     InvalidSupportSet,
     InvalidValidityWindow,
     TombstonedSupportVisible,
+    NonCanonicalNodeOrder,
+    NonCanonicalEdgeOrder,
     NonCanonicalSupportOrder,
     InvalidPredecessor,
     ProfileChangedInDelta,

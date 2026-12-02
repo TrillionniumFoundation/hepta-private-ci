@@ -416,13 +416,12 @@ def test_python_codegen_schema_annotation_adds_stable_variant_titles(
         "GranularAskForApproval",
     ]
 
-    reasoning_summary_titles = [
-        variant.get("title") for variant in definitions["ReasoningSummary"]["oneOf"]
-    ]
-    assert reasoning_summary_titles == [
-        "ReasoningSummaryValue",
-        "NoneReasoningSummary",
-    ]
+    from openai_codex.generated.v2_all import ReasoningSummary
+
+    summary_value, none_summary = definitions["ReasoningSummary"]["oneOf"]
+    assert summary_value["title"] == "ReasoningSummaryValue"
+    assert "title" not in none_summary
+    assert ReasoningSummary.model_validate("none").root == "none"
 
 
 def test_generate_v2_all_uses_titles_for_generated_names() -> None:

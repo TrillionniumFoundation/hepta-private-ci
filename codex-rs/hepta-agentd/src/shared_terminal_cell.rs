@@ -99,6 +99,11 @@ impl SharedTerminalCandidateV1 {
         &self.artifact
     }
 
+    /// Immutable original freeze receipt, including producer and projection cuts.
+    pub(crate) fn dataset_receipt(&self) -> &DatasetSnapshotReceiptV3 {
+        &self.dataset
+    }
+
     pub(crate) fn revalidate_ledger(
         &self,
         ledger: &LedgerWriter,

@@ -13,6 +13,25 @@ type Socket = WebSocketStream<TcpStream>;
 // Allow the native CI matrix to schedule the loopback peer under load. The
 // handshake, thread identity and all event/reconciliation checks still run.
 const TEST_CONNECTION_DEADLINE: Duration = Duration::from_secs(15);
+const TEST_PEER_DEADLINE: Duration = Duration::from_secs(10);
+
+async fn observe_event(events: &mut HmiEventsV1, stage: &str) -> HmiEventV1 {
+    tokio::time::timeout(TEST_PEER_DEADLINE, events.next())
+        .await
+        .unwrap_or_else(|_| panic!("timed out observing {stage}"))
+        .expect("valid HMI event")
+        .unwrap_or_else(|| panic!("event stream ended before {stage}"))
+}
+
+async fn finish_peer(mut peer: tokio::task::JoinHandle<()>, stage: &str) {
+    match tokio::time::timeout(TEST_PEER_DEADLINE, &mut peer).await {
+        Ok(result) => result.expect("fixture peer completes successfully"),
+        Err(_) => {
+            peer.abort();
+            panic!("fixture peer did not finish {stage}");
+        }
+    }
+}
 
 fn binding() -> HmiBindingV1 {
     HmiBindingV1 {
@@ -183,10 +202,12 @@ async fn real_socket_stream_preserves_failure_and_reconciles_same_request() {
         .await
         .unwrap();
     assert!(matches!(
-        connection.events.next().await.unwrap().unwrap().kind,
+        observe_event(&mut connection.events, "turn start")
+            .await
+            .kind,
         HmiEventKindV1::TurnStarted
     ));
-    let delta = connection.events.next().await.unwrap().unwrap();
+    let delta = observe_event(&mut connection.events, "retained text delta").await;
     assert_eq!(
         delta.kind,
         HmiEventKindV1::TextDelta {
@@ -207,7 +228,7 @@ async fn real_socket_stream_preserves_failure_and_reconciles_same_request() {
             .client_message_id("utterance:one")
             .unwrap()
     );
-    let terminal = connection.events.next().await.unwrap().unwrap();
+    let terminal = observe_event(&mut connection.events, "provider failure").await;
     assert_eq!(
         terminal.kind,
         HmiEventKindV1::Terminal {
@@ -249,8 +270,8 @@ async fn real_socket_stream_preserves_failure_and_reconciles_same_request() {
         .unwrap();
     connection.requests.stop_output(7).unwrap();
     assert!(!connection.requests.permits_output(&delta.scope).unwrap());
-    peer.await.unwrap();
     connection.events.shutdown().await.unwrap();
+    finish_peer(peer, "after shutdown").await;
 }
 
 #[tokio::test]
@@ -311,7 +332,10 @@ async fn cancellation_before_admission_interrupts_late_turn_without_presenting_i
             )
             .await
     });
-    seen_rx.await.unwrap();
+    tokio::time::timeout(TEST_PEER_DEADLINE, seen_rx)
+        .await
+        .expect("fixture peer observes admission in time")
+        .expect("fixture peer publishes admission");
     connection.requests.interrupt(7).await.unwrap();
     release_tx.send(()).unwrap();
     let result = tokio::time::timeout(Duration::from_secs(3), connection.events.next())
@@ -330,8 +354,8 @@ async fn cancellation_before_admission_interrupts_late_turn_without_presenting_i
     ));
     assert!(!connection.requests.permits_output(&result.scope).unwrap());
     submit.await.unwrap().unwrap();
-    peer.await.unwrap();
     connection.events.shutdown().await.unwrap();
+    finish_peer(peer, "after shutdown").await;
 }
 
 #[tokio::test]
@@ -375,10 +399,7 @@ async fn revocation_blocks_a_submission_waiting_for_transport_admission() {
     revoke.await.unwrap();
 
     connection.events.shutdown().await.unwrap();
-    tokio::time::timeout(Duration::from_secs(3), peer)
-        .await
-        .unwrap()
-        .unwrap();
+    finish_peer(peer, "after revocation and shutdown").await;
 }
 
 #[tokio::test]
@@ -442,5 +463,5 @@ async fn real_socket_reconnect_resumes_exact_thread_and_revokes_old_handle() {
         .await
         .unwrap();
     reattached.events.shutdown().await.unwrap();
-    peer.await.unwrap();
+    finish_peer(peer, "after reconnect and shutdown").await;
 }

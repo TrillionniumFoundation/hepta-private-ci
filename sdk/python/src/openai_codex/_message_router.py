@@ -31,6 +31,10 @@ class MessageRouter:
         self._pending_login_notifications: dict[str, deque[Notification]] = {}
         self._turn_notifications: dict[str, queue.Queue[NotificationQueueItem]] = {}
         self._pending_turn_notifications: dict[str, deque[Notification]] = {}
+        self._starting_turns: dict[str, BaseException | None] = {}
+        self._pending_start_turns: dict[str, str] = {}
+        self._turn_start_registrations: dict[str, set[object]] = {}
+        self._claimed_turns: set[str] = set()
         self._goal_operations: dict[str, _GoalOperationState] = {}
         self._global_notifications: queue.Queue[NotificationQueueItem] = queue.Queue()
 
@@ -86,25 +90,83 @@ class MessageRouter:
             raise item
         return item
 
-    def register_turn(self, turn_id: str) -> None:
-        """Register a queue for a turn stream and replay early events."""
+    def begin_turn_start(self, thread_id: str) -> None:
+        """Retain early terminal events while this thread awaits its turn id."""
+        with self._lock:
+            if thread_id in self._starting_turns:
+                raise RuntimeError(f"thread {thread_id!r} already has a pending turn start")
+            self._starting_turns[thread_id] = None
+
+    def finish_turn_start(self, thread_id: str) -> None:
+        """Release the start reservation and all of its unclaimed early events."""
+        with self._lock:
+            self._starting_turns.pop(thread_id, None)
+            unclaimed = [
+                turn_id
+                for turn_id, pending_thread_id in self._pending_start_turns.items()
+                if pending_thread_id == thread_id
+            ]
+            for turn_id in unclaimed:
+                self._pending_start_turns.pop(turn_id)
+                self._pending_turn_notifications.pop(turn_id, None)
+
+    def register_turn(self, turn_id: str, *, starting_thread_id: str | None = None) -> object:
+        """Register a stream, returning an opaque claim for an in-flight start."""
 
         turn_queue: queue.Queue[NotificationQueueItem] = queue.Queue()
         with self._lock:
-            if turn_id in self._turn_notifications:
+            if starting_thread_id is not None:
+                if starting_thread_id not in self._starting_turns:
+                    raise RuntimeError(f"thread {starting_thread_id!r} has no pending turn start")
+                failure = self._starting_turns[starting_thread_id]
+                if failure is not None:
+                    raise failure
+            if turn_id not in self._turn_notifications:
+                # A turn can emit events before turn/start returns its id.
+                pending = self._pending_turn_notifications.pop(turn_id, deque())
+                self._pending_start_turns.pop(turn_id, None)
+                # Replay only into this internal unbounded queue while locked;
+                # no live completion may overtake earlier deltas or tool items.
+                for notification in pending:
+                    turn_queue.put(notification)
+                self._turn_notifications[turn_id] = turn_queue
+            if starting_thread_id is None:
+                self._claimed_turns.add(turn_id)
+                return None
+            registration = object()
+            self._turn_start_registrations.setdefault(turn_id, set()).add(registration)
+            return registration
+
+    def claim_turn_start(self, turn_id: str, registration: object) -> None:
+        """Mark a successfully delivered start as an owner of its event queue."""
+        with self._lock:
+            pending = self._turn_start_registrations.get(turn_id)
+            if pending is None or registration not in pending:
                 return
-            # A turn can emit events immediately after turn/start, before the
-            # caller receives the TurnHandle and starts streaming.
-            pending = self._pending_turn_notifications.pop(turn_id, deque())
-            self._turn_notifications[turn_id] = turn_queue
-        for notification in pending:
-            turn_queue.put(notification)
+            pending.remove(registration)
+            if not pending:
+                self._turn_start_registrations.pop(turn_id)
+            self._claimed_turns.add(turn_id)
+
+    def discard_turn_start(self, turn_id: str, registration: object) -> None:
+        """Retire only an abandoned start's claim, preserving other queue owners."""
+        with self._lock:
+            pending = self._turn_start_registrations.get(turn_id)
+            if pending is None or registration not in pending:
+                return
+            pending.remove(registration)
+            if not pending:
+                self._turn_start_registrations.pop(turn_id)
+                if turn_id not in self._claimed_turns:
+                    self._turn_notifications.pop(turn_id, None)
 
     def unregister_turn(self, turn_id: str) -> None:
         """Stop routing future turn events to the stream queue."""
 
         with self._lock:
             self._turn_notifications.pop(turn_id, None)
+            self._turn_start_registrations.pop(turn_id, None)
+            self._claimed_turns.discard(turn_id)
 
     def next_turn_notification(self, turn_id: str) -> Notification:
         """Block until the next notification for a registered turn."""
@@ -207,9 +269,12 @@ class MessageRouter:
         with self._lock:
             turn_queue = self._turn_notifications.get(turn_id)
             if turn_queue is None:
+                if thread_id is not None and thread_id in self._starting_turns:
+                    self._pending_start_turns[turn_id] = thread_id
                 if notification.method == "turn/completed":
-                    self._pending_turn_notifications.pop(turn_id, None)
-                    return
+                    if thread_id is None or thread_id not in self._starting_turns:
+                        self._pending_turn_notifications.pop(turn_id, None)
+                        return
                 self._pending_turn_notifications.setdefault(turn_id, deque()).append(notification)
                 return
         turn_queue.put(notification)
@@ -225,6 +290,9 @@ class MessageRouter:
             self._pending_login_notifications.clear()
             turn_queues = list(self._turn_notifications.values())
             self._pending_turn_notifications.clear()
+            self._pending_start_turns.clear()
+            for thread_id in self._starting_turns:
+                self._starting_turns[thread_id] = exc
             goal_operations = list(self._goal_operations.values())
             self._goal_operations.clear()
         # Put the same transport failure into every queue so no SDK call blocks

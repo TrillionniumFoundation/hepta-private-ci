@@ -801,14 +801,21 @@ where
     T: FederationTransportV2 + ?Sized,
     C: FederationAttemptControlV2 + ?Sized,
 {
-    let mut transport_future = transport.send_once(query);
+    // Delay adapter construction until the first stop check has passed.
+    let mut transport_future = std::pin::pin!(async { transport.send_once(query).await });
     let mut stop_future = control.wait_for_stop(query, lease);
     poll_fn(|context| {
         if let Poll::Ready(reason) = stop_future.as_mut().poll(context) {
             return Poll::Ready(Err(stop_reason_error(reason)));
         }
         match transport_future.as_mut().poll(context) {
-            Poll::Ready(result) => Poll::Ready(result),
+            Poll::Ready(result) => {
+                // The ready poll itself may have crossed the deadline or observed cancellation.
+                if let Poll::Ready(reason) = stop_future.as_mut().poll(context) {
+                    return Poll::Ready(Err(stop_reason_error(reason)));
+                }
+                Poll::Ready(result)
+            }
             Poll::Pending => Poll::Pending,
         }
     })
@@ -825,14 +832,21 @@ where
     A: FederationAuthorityV2 + ?Sized,
     C: FederationAttemptControlV2 + ?Sized,
 {
-    let mut authority_future = authority.revalidate(query, lease);
+    // Delay authority adapter construction until the first stop check has passed.
+    let mut authority_future = std::pin::pin!(async { authority.revalidate(query, lease).await });
     let mut stop_future = control.wait_for_stop(query, lease);
     poll_fn(|context| {
         if let Poll::Ready(reason) = stop_future.as_mut().poll(context) {
             return Poll::Ready(Err(stop_reason_error(reason)));
         }
         match authority_future.as_mut().poll(context) {
-            Poll::Ready(result) => Poll::Ready(result),
+            Poll::Ready(result) => {
+                // The ready poll itself may have crossed the deadline or observed cancellation.
+                if let Poll::Ready(reason) = stop_future.as_mut().poll(context) {
+                    return Poll::Ready(Err(stop_reason_error(reason)));
+                }
+                Poll::Ready(result)
+            }
             Poll::Pending => Poll::Pending,
         }
     })

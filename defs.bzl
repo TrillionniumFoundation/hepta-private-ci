@@ -206,6 +206,7 @@ def codex_rust_crate(
         binary_test_target_compatible_with = [],
         integration_test_timeout = None,
         integration_test_timeout_overrides = {},
+        integration_test_tags = {},
         integration_test_use_workspace_launcher = False,
         test_data_extra = [],
         test_data_windows_extra = [],
@@ -261,6 +262,8 @@ def codex_rust_crate(
             integration test targets generated from `tests/*.rs`.
         integration_test_timeout_overrides: Bazel timeouts keyed by generated
             integration test target name.
+        integration_test_tags: Extra native integration test tags keyed by
+            generated test target name.
         integration_test_use_workspace_launcher: Use the native workspace launcher
             for unsharded integration tests that need the launcher's environment.
         test_data_extra: Extra runtime data for tests.
@@ -550,6 +553,7 @@ def codex_rust_crate(
 
         test_kwargs = {}
         test_kwargs.update(integration_test_kwargs)
+        test_kwargs["tags"] = test_tags + integration_test_tags.get(test_name, [])
         test_timeout = integration_test_timeout_overrides.get(test_name, integration_test_timeout)
         if test_timeout:
             test_kwargs["timeout"] = test_timeout
@@ -619,7 +623,6 @@ def codex_rust_crate(
                 test_threads = test_threads,
                 workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
                 target_compatible_with = WINDOWS_GNULLVM_INCOMPATIBLE,
-                tags = test_tags,
                 **test_kwargs
             )
         else:
@@ -645,7 +648,6 @@ def codex_rust_crate(
                 rustc_env = rustc_env,
                 env = integration_test_cargo_env,
                 target_compatible_with = WINDOWS_GNULLVM_INCOMPATIBLE,
-                tags = test_tags,
                 **test_kwargs
             )
 

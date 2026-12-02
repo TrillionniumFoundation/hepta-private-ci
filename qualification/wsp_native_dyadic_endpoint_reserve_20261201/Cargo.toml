@@ -1,0 +1,14 @@
+[package]
+name = "hepta-renewal-dyadic-endpoint-reserve-research"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95"
+license = "Apache-2.0"
+publish = false
+
+# This pure arithmetic research crate introduces no external dependencies.
+# It is not a registered Runtime MCP callsite or a production adoption.
+[dependencies]
+
+[profile.release]
+opt-level = 3

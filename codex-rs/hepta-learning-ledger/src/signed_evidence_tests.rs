@@ -410,3 +410,138 @@ fn observer_and_evaluator_require_pairwise_independence() {
         Err(SignedEvidenceError::ControllerCollision)
     );
 }
+
+#[test]
+fn verified_evidence_current_check_preserves_original_window_and_scheduled_revocation() {
+    let mut configured = trust();
+    configured.signers[1].revoked_at = Some(80);
+    let verifier = must(
+        LearningEvidenceVerifierV1::new(configured),
+        "scheduled registry",
+    );
+    let signed = sign(
+        &verifier,
+        "evaluator",
+        LearningEvidenceRoleV1::Evaluator,
+        2,
+        b"metrics",
+    );
+    let verified = must(
+        verifier.verify(LearningEvidenceRoleV1::Evaluator, &signed, b"metrics", 50),
+        "actual signature before revocation",
+    );
+    let original = verified.clone();
+    assert_eq!(verified.revalidate_current(&verifier, 79), Ok(()));
+    assert_eq!(
+        verified.revalidate_current(&verifier, 80),
+        Err(SignedEvidenceError::Revoked)
+    );
+    assert_eq!(
+        verified, original,
+        "a current check cannot rewrite historical evidence"
+    );
+
+    let verifier = must(LearningEvidenceVerifierV1::new(trust()), "current registry");
+    let signed = sign(
+        &verifier,
+        "evaluator",
+        LearningEvidenceRoleV1::Evaluator,
+        2,
+        b"metrics",
+    );
+    let verified = must(
+        verifier.verify(LearningEvidenceRoleV1::Evaluator, &signed, b"metrics", 50),
+        "actual signature",
+    );
+    assert_eq!(verified.revalidate_current(&verifier, 20), Ok(()));
+    assert_eq!(verified.revalidate_current(&verifier, 90), Ok(()));
+    assert_eq!(
+        verified.revalidate_current(&verifier, 19),
+        Err(SignedEvidenceError::ValidityWindow)
+    );
+    assert_eq!(
+        verified.revalidate_current(&verifier, 91),
+        Err(SignedEvidenceError::ValidityWindow)
+    );
+}
+
+#[test]
+fn verified_evidence_current_check_reads_current_key_role_credential_controller_and_epoch() {
+    let original_verifier = must(
+        LearningEvidenceVerifierV1::new(trust()),
+        "original registry",
+    );
+    let signed = sign(
+        &original_verifier,
+        "evaluator",
+        LearningEvidenceRoleV1::Evaluator,
+        2,
+        b"metrics",
+    );
+    let original = must(
+        original_verifier.verify(LearningEvidenceRoleV1::Evaluator, &signed, b"metrics", 50),
+        "actual original signature",
+    );
+    for change in 0..5 {
+        let mut configured = trust();
+        let mut role = LearningEvidenceRoleV1::Evaluator;
+        let mut seed = 2;
+        match change {
+            0 => {
+                role = LearningEvidenceRoleV1::Observer;
+                configured.signers[1].roles = vec![role];
+            }
+            1 => {
+                seed = 5;
+                let key = SigningKey::from_bytes(&[seed; 32])
+                    .verifying_key()
+                    .to_bytes();
+                configured.signers[1].verifying_key = key;
+                configured.signers[1].principal.signing_key_digest = Digest32::of_bytes(&key);
+            }
+            2 => {
+                configured.signers[1].principal.credential_chain_digest =
+                    digest("replacement-credential")
+            }
+            3 => configured.signers[1].controller_id = id("replacement-controller"),
+            _ => {
+                configured.authority_epoch = 8;
+                for signer in &mut configured.signers {
+                    signer.principal.authority_epoch = 8;
+                }
+            }
+        }
+        let current = must(
+            LearningEvidenceVerifierV1::new(configured),
+            "actual current registry",
+        );
+        assert_eq!(
+            original.revalidate_current(&current, 50),
+            Err(SignedEvidenceError::ContextMismatch)
+        );
+        // The replacement configuration is valid: a fresh, actually signed proof
+        // for its current key/role/epoch succeeds, while the old opaque proof does not.
+        let mut replacement = sign(&current, "evaluator", role, seed, b"metrics");
+        replacement.authority_epoch = current.authority_epoch();
+        replacement.signature = SigningKey::from_bytes(&[seed; 32])
+            .sign(&replacement.signing_bytes())
+            .to_bytes();
+        let verified = must(
+            current.verify(role, &replacement, b"metrics", 50),
+            "replacement signature",
+        );
+        assert_eq!(verified.revalidate_current(&current, 50), Ok(()));
+    }
+    let mut configured = trust();
+    configured
+        .signers
+        .retain(|signer| signer.principal.principal_id != id("evaluator"));
+    let removed = must(
+        LearningEvidenceVerifierV1::new(configured),
+        "principal removed",
+    );
+    assert_eq!(
+        original.revalidate_current(&removed, 50),
+        Err(SignedEvidenceError::UnknownSigner)
+    );
+}

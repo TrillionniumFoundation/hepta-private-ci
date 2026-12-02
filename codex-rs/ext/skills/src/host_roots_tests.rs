@@ -414,6 +414,9 @@ async fn repo_ancestry_without_project_marker_does_not_walk_parents() {
         .file_name()
         .expect("temporary directory name");
     let marker = format!(".skills-test-root-{}", temp_name.to_string_lossy());
+    for ancestor in cwd.ancestors() {
+        assert!(!ancestor.join(&marker).try_exists().expect("probe marker"));
+    }
     let mut config = toml::map::Map::new();
     config.insert(
         "project_root_markers".to_string(),
