@@ -16,8 +16,9 @@ use codex_hepta_intelligence::AuthenticatedIntuitionDecisionV3;
 use codex_hepta_intelligence::IntuitionQualificationError;
 use codex_hepta_intelligence::IntuitionQualificationErrorV3;
 use codex_hepta_intelligence::IntuitionQualificationEvidenceV2;
+use codex_hepta_intelligence::IntuitionQualificationProofV3;
 use codex_hepta_intelligence::decide_authenticated_intuition_v2;
-use codex_hepta_intelligence::decide_authenticated_intuition_v3;
+use codex_hepta_intelligence::decide_authenticated_intuition_with_proof_v3;
 use codex_hepta_intuition::AssignmentCommitmentV1;
 use codex_hepta_intuition::AssignmentCommitmentV2;
 use codex_hepta_intuition::CalibratedDecisionRequestV1;
@@ -108,23 +109,41 @@ impl IntuitionPolicyLearningSink {
         Ok(operation(&mut writer))
     }
 
+    fn with_current_writer<T>(
+        &self,
+        clock: impl FnOnce() -> Result<u64, AgentdIntuitionPolicyError>,
+        operation: impl FnOnce(&mut LedgerWriter, u64) -> Result<T, AgentdIntuitionPolicyError>,
+    ) -> Result<T, AgentdIntuitionPolicyError> {
+        self.with_writer(|writer| operation(writer, clock()?))?
+    }
+
+    #[cfg(test)]
     fn append_decision(
         &self,
-        expected_predecessor: Digest32,
+        expected_head: Digest32,
         request: ProductionDecisionV2,
         evidence: SignedLearningEvidenceV1,
         now: u64,
     ) -> Result<AppendReceipt, AgentdIntuitionPolicyError> {
-        match self.with_writer(|writer| {
-            writer.append_decision(expected_predecessor, request, &evidence, now)
-        })? {
-            Ok(receipt) => Ok(receipt),
-            Err(ProductionLedgerError::IndeterminateAfterLedgerCommit {
-                receipt,
-                witness_error: _,
-            }) => Err(AgentdIntuitionPolicyError::IndeterminateAfterLedgerCommit { receipt }),
-            Err(error) => Err(AgentdIntuitionPolicyError::Learning(error)),
+        self.with_writer(|writer| {
+            append_decision_locked(writer, expected_head, request, &evidence, now)
+        })?
+    }
+}
+
+fn append_decision_locked(
+    writer: &mut LedgerWriter,
+    expected_head: Digest32,
+    request: ProductionDecisionV2,
+    evidence: &SignedLearningEvidenceV1,
+    now: u64,
+) -> Result<AppendReceipt, AgentdIntuitionPolicyError> {
+    match writer.append_decision(expected_head, request, evidence, now) {
+        Ok(receipt) => Ok(receipt),
+        Err(ProductionLedgerError::IndeterminateAfterLedgerCommit { receipt, .. }) => {
+            Err(AgentdIntuitionPolicyError::IndeterminateAfterLedgerCommit { receipt })
         }
+        Err(error) => Err(AgentdIntuitionPolicyError::Learning(error)),
     }
 }
 
@@ -143,6 +162,7 @@ pub struct PreparedAgentdIntuitionDecisionV3 {
     owner_agent_id: AgentId,
     owner_spawn_generation: u64,
     owner_trust_digest: Digest32,
+    qualification: IntuitionQualificationProofV3,
     prepared_at: u64,
     qualification_expires_at: u64,
     prepared_digest: Digest32,
@@ -209,6 +229,7 @@ pub enum AgentdIntuitionPolicyError {
     PreparedProfileMismatch,
     PreparedEvidenceExpired,
     PreparedClockReversed,
+    FinalClock(crate::AgentdError),
     MissingDecisionEvidence,
     UnexpectedDecisionEvidence,
     Qualification(IntuitionQualificationError),
@@ -241,6 +262,7 @@ impl AgentdIntuitionPolicyError {
             Self::PreparedProfileMismatch => "agentd.intuition.prepared_profile_mismatch",
             Self::PreparedEvidenceExpired => "agentd.intuition.prepared_evidence_expired",
             Self::PreparedClockReversed => "agentd.intuition.prepared_clock_reversed",
+            Self::FinalClock(_) => "agentd.intuition.final_clock_unavailable",
             Self::MissingDecisionEvidence => "agentd.intuition.missing_decision_evidence",
             Self::UnexpectedDecisionEvidence => "agentd.intuition.unexpected_decision_evidence",
             Self::Qualification(_) => "agentd.intuition.legacy_qualification_rejected",
@@ -266,6 +288,7 @@ impl StdError for AgentdIntuitionPolicyError {
             Self::Qualification(source) => Some(source),
             Self::QualificationV3(source) => Some(source),
             Self::Learning(source) => Some(source),
+            Self::FinalClock(source) => Some(source),
             _ => None,
         }
     }
@@ -456,7 +479,7 @@ impl AgentdIntuitionPolicyHostV1 {
             .min(qualification.profile_qualification.expires_at)
             .min(qualification.runtime.expires_at);
         validate_prepared_time(now, qualification_expires_at, now)?;
-        let decision = decide_authenticated_intuition_v3(
+        let (decision, qualification) = decide_authenticated_intuition_with_proof_v3(
             request.clone(),
             profile,
             scoring,
@@ -503,6 +526,7 @@ impl AgentdIntuitionPolicyHostV1 {
             owner_agent_id: self.agent_id.clone(),
             owner_spawn_generation: self.spawn_generation,
             owner_trust_digest: self.verifier.trust_digest(),
+            qualification,
             prepared_at: now,
             qualification_expires_at,
             prepared_digest: Digest32::of_bytes(&bytes),
@@ -519,6 +543,26 @@ impl AgentdIntuitionPolicyHostV1 {
         expected_ledger_head: Digest32,
         decision_evidence: Option<SignedLearningEvidenceV1>,
         now: u64,
+    ) -> Result<AgentdIntuitionDecisionReceiptV2, AgentdIntuitionPolicyError> {
+        self.commit_v3_with_clock(
+            agent_id,
+            spawn_generation,
+            prepared,
+            expected_ledger_head,
+            decision_evidence,
+            || Ok(now),
+        )
+    }
+
+    /// Sample the owner clock only once the sole ledger writer is locked.
+    pub(crate) fn commit_v3_with_clock(
+        &self,
+        agent_id: &AgentId,
+        spawn_generation: u64,
+        prepared: PreparedAgentdIntuitionDecisionV3,
+        expected_ledger_head: Digest32,
+        decision_evidence: Option<SignedLearningEvidenceV1>,
+        clock: impl FnOnce() -> Result<u64, AgentdIntuitionPolicyError>,
     ) -> Result<AgentdIntuitionDecisionReceiptV2, AgentdIntuitionPolicyError> {
         self.require_identity(agent_id, spawn_generation)?;
         let product = self
@@ -543,47 +587,59 @@ impl AgentdIntuitionPolicyHostV1 {
         if current_binding != prepared.host_binding_digest {
             return Err(AgentdIntuitionPolicyError::PreparedProfileMismatch);
         }
-        validate_prepared_time(prepared.prepared_at, prepared.qualification_expires_at, now)?;
-
-        let (production_record_id, learning) = match (prepared.production, decision_evidence) {
-            (Some(production), Some(evidence)) => {
-                let record_id = production.record_id.clone();
-                let retry_production = production.clone();
-                let retry_evidence = evidence.clone();
-                let receipt = match product.learning.append_decision(
-                    expected_ledger_head,
-                    production,
-                    evidence,
+        let (production_record_id, learning) =
+            product.learning.with_current_writer(clock, |writer, now| {
+                if writer.verifier().trust_digest() != prepared.owner_trust_digest {
+                    return Err(AgentdIntuitionPolicyError::PreparedOwnerMismatch);
+                }
+                validate_prepared_time(
+                    prepared.prepared_at,
+                    prepared.qualification_expires_at,
                     now,
-                ) {
-                    Ok(receipt) => receipt,
-                    Err(AgentdIntuitionPolicyError::IndeterminateAfterLedgerCommit { receipt }) => {
-                        // One exact replay may reconcile a ledger/witness lag.
-                        // Any second failure must retain the already-known commit,
-                        // including an ordinary I/O, trust, or lock error.
-                        preserve_known_commit(
-                            receipt,
-                            product.learning.append_decision(
-                                expected_ledger_head,
-                                retry_production,
-                                retry_evidence,
-                                now,
-                            ),
-                        )
-                        .map_err(|receipt| {
-                            AgentdIntuitionPolicyError::IndeterminateAfterLedgerCommit { receipt }
-                        })?
+                )?;
+                prepared.qualification.verify_at(writer.verifier(), now)?;
+
+                match (prepared.production, decision_evidence) {
+                    (Some(production), Some(evidence)) => {
+                        let record_id = production.record_id.clone();
+                        let retry_production = production.clone();
+                        let receipt = match append_decision_locked(
+                            writer,
+                            expected_ledger_head,
+                            production,
+                            &evidence,
+                            now,
+                        ) {
+                            Ok(receipt) => receipt,
+                            Err(AgentdIntuitionPolicyError::IndeterminateAfterLedgerCommit {
+                                receipt,
+                            }) => {
+                                // A failed reconciliation must still return the known commit.
+                                preserve_known_commit(
+                                    receipt,
+                                    append_decision_locked(
+                                        writer,
+                                        expected_ledger_head,
+                                        retry_production,
+                                        &evidence,
+                                        now,
+                                    ),
+                                )
+                                .map_err(|receipt| {
+                                    AgentdIntuitionPolicyError::IndeterminateAfterLedgerCommit {
+                                        receipt,
+                                    }
+                                })?
+                            }
+                            Err(error) => return Err(error),
+                        };
+                        Ok((Some(record_id), Some(receipt)))
                     }
-                    Err(error) => return Err(error),
-                };
-                (Some(record_id), Some(receipt))
-            }
-            (Some(_), None) => return Err(AgentdIntuitionPolicyError::MissingDecisionEvidence),
-            (None, Some(_)) => {
-                return Err(AgentdIntuitionPolicyError::UnexpectedDecisionEvidence);
-            }
-            (None, None) => (None, None),
-        };
+                    (Some(_), None) => Err(AgentdIntuitionPolicyError::MissingDecisionEvidence),
+                    (None, Some(_)) => Err(AgentdIntuitionPolicyError::UnexpectedDecisionEvidence),
+                    (None, None) => Ok((None, None)),
+                }
+            })?;
 
         let mut bytes = b"hepta.agentd.committed-intuition.v1\0".to_vec();
         bytes.extend_from_slice(prepared.prepared_digest.as_array());
@@ -996,6 +1052,40 @@ mod tests {
         );
     }
 
+    #[tokio::test]
+    async fn final_use_samples_the_clock_while_holding_the_writer() {
+        use super::shared_terminal_runtime_tests::support::Fixture;
+        use super::shared_terminal_runtime_tests::support::WitnessMode;
+        use std::sync::TryLockError;
+
+        let fixture = Fixture::new(WitnessMode::Writable).await;
+        let learning = &fixture.learning;
+        let now = learning
+            .with_current_writer(
+                || {
+                    assert!(matches!(
+                        learning.writer.try_lock(),
+                        Err(TryLockError::WouldBlock)
+                    ));
+                    Ok(200)
+                },
+                |_, now| Ok(now),
+            )
+            .expect("read owner clock");
+        assert_eq!(now, 200);
+        assert!(learning.writer.try_lock().is_ok());
+
+        assert!(matches!(
+            learning.with_current_writer(
+                || Err(AgentdIntuitionPolicyError::PreparedClockReversed),
+                |_, _| -> Result<(), AgentdIntuitionPolicyError> {
+                    panic!("must not run the operation without a clock")
+                },
+            ),
+            Err(AgentdIntuitionPolicyError::PreparedClockReversed)
+        ));
+    }
+
     #[test]
     fn prepared_time_rejects_expiry_and_clock_rollback() {
         assert!(validate_prepared_time(150, 200, 150).is_ok());
@@ -1083,4 +1173,4 @@ mod tests {
 
 #[cfg(test)]
 #[path = "shared_terminal_runtime_tests.rs"]
-mod shared_terminal_runtime_tests;
+pub(crate) mod shared_terminal_runtime_tests;

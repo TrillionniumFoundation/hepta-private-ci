@@ -26,7 +26,7 @@ use crate::SharedTerminalRuntimeReplyV1 as Reply;
 use crate::SharedTerminalRuntimeRequestV1 as Request;
 
 #[path = "shared_terminal_runtime_test_support.rs"]
-mod support;
+pub(crate) mod support;
 use support::Fixture;
 use support::WitnessMode;
 use support::artifact_owner;

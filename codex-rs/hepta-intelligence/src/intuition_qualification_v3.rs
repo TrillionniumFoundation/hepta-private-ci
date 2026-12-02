@@ -25,6 +25,7 @@ use codex_hepta_learning_ledger::CausalV2Error;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
 use codex_hepta_learning_ledger::SignedEvidenceError;
+use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
 use codex_hepta_learning_ledger::verify_signed_role_separation;
 use codex_hepta_learning_ledger::verify_verified_role_separation;
 use codex_hepta_types::Digest32;
@@ -42,6 +43,47 @@ pub struct AuthenticatedIntuitionDecisionV3 {
     pub profile_qualification_payload_digest: Digest32,
     pub runtime_payload_digest: Digest32,
     pub authentication_digest: Digest32,
+}
+
+/// The signed canonical inputs retained by a prepared decision. Retaining
+/// the inputs does not preserve their validity beyond the preparation time.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct IntuitionQualificationProofV3 {
+    completeness: (SignedLearningEvidenceV1, Vec<u8>),
+    profile: (SignedLearningEvidenceV1, Vec<u8>),
+    runtime: (SignedLearningEvidenceV1, Vec<u8>),
+}
+
+impl IntuitionQualificationProofV3 {
+    pub fn verify_at(
+        &self,
+        verifier: &LearningEvidenceVerifierV1,
+        now: u64,
+    ) -> Result<(), IntuitionQualificationErrorV3> {
+        let generator = verifier.verify(
+            LearningEvidenceRoleV1::Generator,
+            &self.completeness.0,
+            &self.completeness.1,
+            now,
+        )?;
+        let evaluator = verifier.verify(
+            LearningEvidenceRoleV1::Evaluator,
+            &self.profile.0,
+            &self.profile.1,
+            now,
+        )?;
+        let observer = verifier.verify(
+            LearningEvidenceRoleV1::Observer,
+            &self.runtime.0,
+            &self.runtime.1,
+            now,
+        )?;
+        verify_signed_role_separation(&generator, &evaluator, now)?;
+        verify_signed_role_separation(&generator, &observer, now)?;
+        // Distinct principal keys do not establish independent controllers.
+        verify_verified_role_separation(&evaluator, &observer, now)?;
+        Ok(())
+    }
 }
 
 #[derive(Debug)]
@@ -107,6 +149,29 @@ pub fn decide_authenticated_intuition_v3(
     verifier: &LearningEvidenceVerifierV1,
     now: u64,
 ) -> Result<AuthenticatedIntuitionDecisionV3, IntuitionQualificationErrorV3> {
+    decide_authenticated_intuition_with_proof_v3(
+        request, profile, scoring, assignment, evidence, verifier, now,
+    )
+    .map(|(decision, _)| decision)
+}
+
+/// Prepare an authenticated decision and the exact signed inputs needed for
+/// revalidation under the same trust snapshot at final use.
+pub fn decide_authenticated_intuition_with_proof_v3(
+    request: CalibratedDecisionRequestV1,
+    profile: CanonicalPolicyProfileV1,
+    scoring: ScoringCommitmentV2,
+    assignment: AssignmentCommitmentV2,
+    evidence: IntuitionQualificationEvidenceV2<'_>,
+    verifier: &LearningEvidenceVerifierV1,
+    now: u64,
+) -> Result<
+    (
+        AuthenticatedIntuitionDecisionV3,
+        IntuitionQualificationProofV3,
+    ),
+    IntuitionQualificationErrorV3,
+> {
     let completeness_payload = canonical_completeness_evidence_payload_v1(&request)
         .map_err(|source| ProductionPolicyError::Qualified(source))?;
     let profile_qualification_payload = canonical_profile_qualification_payload_v1(&profile)
@@ -119,29 +184,15 @@ pub fn decide_authenticated_intuition_v3(
     let runtime_payload =
         canonical_runtime_commitment_payload_v2(&request, &profile, &scoring, &assignment)?;
 
-    let generator = verifier.verify(
-        LearningEvidenceRoleV1::Generator,
-        evidence.completeness,
-        &completeness_payload,
-        now,
-    )?;
-    let evaluator = verifier.verify(
-        LearningEvidenceRoleV1::Evaluator,
-        evidence.profile_qualification,
-        &profile_qualification_payload,
-        now,
-    )?;
-    let observer = verifier.verify(
-        LearningEvidenceRoleV1::Observer,
-        evidence.runtime,
-        &runtime_payload,
-        now,
-    )?;
-
-    verify_signed_role_separation(&generator, &evaluator, now)?;
-    verify_signed_role_separation(&generator, &observer, now)?;
-    // Distinct principal keys do not establish independent controllers.
-    verify_verified_role_separation(&evaluator, &observer, now)?;
+    let proof = IntuitionQualificationProofV3 {
+        completeness: (evidence.completeness.clone(), completeness_payload),
+        profile: (
+            evidence.profile_qualification.clone(),
+            profile_qualification_payload,
+        ),
+        runtime: (evidence.runtime.clone(), runtime_payload),
+    };
+    proof.verify_at(verifier, now)?;
 
     let profile_digest =
         canonical_policy_profile_digest_v1(&profile).map_err(ProductionPolicyError::Qualified)?;
@@ -149,9 +200,9 @@ pub fn decide_authenticated_intuition_v3(
     let assignment_commitment_digest =
         canonical_assignment_commitment_digest_v2(&request, &assignment)?;
     let decision = decide_calibrated_v4(request, &profile)?;
-    let completeness_payload_digest = Digest32::of_bytes(&completeness_payload);
-    let profile_qualification_payload_digest = Digest32::of_bytes(&profile_qualification_payload);
-    let runtime_payload_digest = Digest32::of_bytes(&runtime_payload);
+    let completeness_payload_digest = Digest32::of_bytes(&proof.completeness.1);
+    let profile_qualification_payload_digest = Digest32::of_bytes(&proof.profile.1);
+    let runtime_payload_digest = Digest32::of_bytes(&proof.runtime.1);
 
     let mut bytes = b"hepta.intelligence.authenticated-intuition.v3\0".to_vec();
     for digest in [
@@ -173,15 +224,18 @@ pub fn decide_authenticated_intuition_v3(
     bytes.extend_from_slice(&evidence.profile_qualification.signature);
     bytes.extend_from_slice(&evidence.runtime.signature);
 
-    Ok(AuthenticatedIntuitionDecisionV3 {
-        decision,
-        profile_digest,
-        scoring_commitment_digest,
-        assignment_commitment_digest,
-        trust_digest: verifier.trust_digest(),
-        completeness_payload_digest,
-        profile_qualification_payload_digest,
-        runtime_payload_digest,
-        authentication_digest: Digest32::of_bytes(&bytes),
-    })
+    Ok((
+        AuthenticatedIntuitionDecisionV3 {
+            decision,
+            profile_digest,
+            scoring_commitment_digest,
+            assignment_commitment_digest,
+            trust_digest: verifier.trust_digest(),
+            completeness_payload_digest,
+            profile_qualification_payload_digest,
+            runtime_payload_digest,
+            authentication_digest: Digest32::of_bytes(&bytes),
+        },
+        proof,
+    ))
 }

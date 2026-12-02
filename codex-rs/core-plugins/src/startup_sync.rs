@@ -1099,13 +1099,24 @@ fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String
         let mut checked_path = destination.to_path_buf();
         for component in output_relative.components() {
             checked_path.push(component);
-            if let Ok(metadata) = std::fs::symlink_metadata(&checked_path)
-                && metadata.file_type().is_symlink()
-            {
-                return Err(format!(
-                    "curated plugins zip path {} traverses a symbolic link",
-                    checked_path.display()
-                ));
+            match std::fs::symlink_metadata(&checked_path) {
+                Ok(metadata) => {
+                    let needs_directory = checked_path != output_path || entry.is_dir();
+                    if metadata.file_type().is_symlink() || (needs_directory && !metadata.is_dir())
+                    {
+                        return Err(format!(
+                            "curated plugins zip path {} is not a usable extraction path",
+                            checked_path.display()
+                        ));
+                    }
+                }
+                Err(err) if err.kind() == std::io::ErrorKind::NotFound => {}
+                Err(err) => {
+                    return Err(format!(
+                        "failed to inspect curated plugins zip path {}: {err}",
+                        checked_path.display()
+                    ));
+                }
             }
         }
         if entry.is_dir() {
@@ -1126,7 +1137,7 @@ fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String
                 )
             })?;
         }
-        let mut output = std::fs::File::create(&output_path).map_err(|err| {
+        let mut output = std::fs::File::create_new(&output_path).map_err(|err| {
             format!(
                 "failed to create curated plugins file {}: {err}",
                 output_path.display()
@@ -1138,14 +1149,18 @@ fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String
                 output_path.display()
             )
         })?;
-        apply_zip_permissions(entry.unix_mode(), &output_path)?;
+        apply_zip_permissions(entry.unix_mode(), &output, &output_path)?;
     }
 
     Ok(())
 }
 
 #[cfg(unix)]
-fn apply_zip_permissions(mode: Option<u32>, output_path: &Path) -> Result<(), String> {
+fn apply_zip_permissions(
+    mode: Option<u32>,
+    output: &std::fs::File,
+    output_path: &Path,
+) -> Result<(), String> {
     use std::os::unix::fs::PermissionsExt;
 
     let Some(mode) = mode else {
@@ -1154,14 +1169,14 @@ fn apply_zip_permissions(mode: Option<u32>, output_path: &Path) -> Result<(), St
     // Never adopt special bits or group/world writes supplied by an archive.
     // Preserve owner writes and the requested read and execute permissions.
     let safe_mode = safe_zip_file_mode(mode);
-    std::fs::set_permissions(output_path, std::fs::Permissions::from_mode(safe_mode)).map_err(
-        |err| {
+    output
+        .set_permissions(std::fs::Permissions::from_mode(safe_mode))
+        .map_err(|err| {
             format!(
                 "failed to set permissions on curated plugins file {}: {err}",
                 output_path.display()
             )
-        },
-    )
+        })
 }
 
 #[cfg(unix)]
@@ -1170,7 +1185,11 @@ fn safe_zip_file_mode(mode: u32) -> u32 {
 }
 
 #[cfg(not(unix))]
-fn apply_zip_permissions(_mode: Option<u32>, _output_path: &Path) -> Result<(), String> {
+fn apply_zip_permissions(
+    _mode: Option<u32>,
+    _output: &std::fs::File,
+    _output_path: &Path,
+) -> Result<(), String> {
     Ok(())
 }
 

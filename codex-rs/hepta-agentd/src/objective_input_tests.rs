@@ -154,6 +154,7 @@ fn request(fixture: &Fixture, sequence: u64, actions: &[&str]) -> AuthBusObjecti
         expires_at_ms: now_ms().unwrap() + 60_000,
         signature_hex: String::new(),
         body: AuthBusObjectiveBody {
+            frozen_credit_v1: None,
             spawn_generation: 1,
             run_id: format!("run.capture.{sequence}"),
             objective_revision: 1,

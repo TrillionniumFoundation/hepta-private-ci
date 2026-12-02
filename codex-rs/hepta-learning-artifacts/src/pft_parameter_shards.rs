@@ -95,6 +95,10 @@ pub struct VerifiedPftParameterShardsV1 {
 }
 
 impl VerifiedPftParameterShardsV1 {
+    pub(crate) fn binding(&self) -> &PftBoundaryBindingV1 {
+        &self.binding
+    }
+
     pub fn manifest_digest(&self) -> Digest32 {
         self.manifest_digest
     }
@@ -102,6 +106,10 @@ impl VerifiedPftParameterShardsV1 {
     pub fn shards(&self) -> &[PftParameterShardV1] {
         &self.shards
     }
+}
+
+pub(crate) fn is_pft_parameter_shards_v1(bytes: &[u8]) -> bool {
+    bytes.starts_with(MAGIC)
 }
 
 fn check_shards(

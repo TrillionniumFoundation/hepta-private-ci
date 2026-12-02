@@ -218,11 +218,41 @@ impl SharedMemoryQueueV1 {
     }
 
     /// Pop a frame only after rechecking its ABI, digest, capability and
-    /// generation against this queue's verifier.
+    /// generation against this queue's verifier. A rejection retains the head.
     pub fn pop(&mut self) -> Result<VerifiedActionV1, ActionErrorV1> {
-        let frame = self.frames.pop_front().ok_or(ActionErrorV1::QueueEmpty)?;
-        let action = ActionFrameV1::decode(&frame)?;
-        self.verifier.verify_and_bind(&action)
+        self.pop_with_current_verifier(self.verifier)
+    }
+
+    /// Recheck the queued frame against a fresh verifier supplied by the owner.
+    /// A rejection leaves the queue unchanged. This does not replace an
+    /// independent sandbox's final-use authorization check.
+    pub fn pop_with_current_verifier(
+        &mut self,
+        current: ActionVerifierV1,
+    ) -> Result<VerifiedActionV1, ActionErrorV1> {
+        if current.generation == 0 || !current.grant.is_well_formed() {
+            return Err(ActionErrorV1::InvalidCapabilityGrant);
+        }
+        if current.generation != self.verifier.generation {
+            return Err(ActionErrorV1::GenerationMismatch);
+        }
+        if current.grant.digest != self.verifier.grant.digest {
+            return Err(ActionErrorV1::CapabilityDenied);
+        }
+
+        let frame = self.frames.front().ok_or(ActionErrorV1::QueueEmpty)?;
+        let action = ActionFrameV1::decode(frame)?;
+        self.verifier.verify(&action)?;
+        // The matching digest does not attest that the two masks are equal.
+        if !current
+            .grant
+            .allows(action.arguments.opcode().required_capability())
+        {
+            return Err(ActionErrorV1::CapabilityDenied);
+        }
+
+        self.frames.pop_front();
+        Ok(VerifiedActionV1(action))
     }
 
     pub fn len(&self) -> usize {

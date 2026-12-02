@@ -27,8 +27,8 @@ use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
 
 #[path = "native_terminal_owners_test_support.rs"]
 mod owners;
-pub(super) use owners::WitnessMode;
-pub(super) use owners::digest;
+pub(crate) use owners::WitnessMode;
+pub(crate) use owners::digest;
 
 // The unit suite retains its established assertion boundary. Shared setup
 // itself returns errors so the public integration can propagate every failure.
@@ -62,7 +62,7 @@ impl Signing {
     }
 }
 
-pub(super) fn id(value: &str) -> codex_hepta_types::StableId {
+pub(crate) fn id(value: &str) -> codex_hepta_types::StableId {
     owners::id(value).expect("fixture stable ID")
 }
 
@@ -89,7 +89,7 @@ pub(super) fn learning(
     )
 }
 
-pub(super) struct Fixture {
+pub(crate) struct Fixture {
     pub root: tempfile::TempDir,
     pub registry: FleetRegistry,
     pub identity: AgentdIdentity,
