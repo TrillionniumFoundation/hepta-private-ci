@@ -2,7 +2,7 @@
 
 ## 已实际核对的代码和实验
 
-只读源码：`/tmp/hepta-cell-audit-17dd`，HEAD `976a066054d7ced46319d8a3d60373b250a46859`。本轮没有修改该仓库，已与 `audit_hepta` 协调。
+推导所核对的源码快照：HEAD `976a066054d7ced46319d8a3d60373b250a46859`。以下先描述该快照；后续独立原型和原生验证见本目录 README。已与 `audit_hepta` 协调，未修改它负责的工作树。
 
 - `cell_head_ridge.rs` 的 `fit_with_objective` 实现 **SUM** 平方误差加 parent ridge，含 bias 正则；最多 256 行、64 个非 bias 特征；action/value 输出训练，uncertainty 保持冻结。
 - `cell_head_ridge_solver.rs` 是 FP64 缩放、Cholesky、残差/条件诊断，然后在 fitter 中 Q24 舍入。它不是递归 RLS，也没有跨 Cell 充分统计量合并。
@@ -11,8 +11,8 @@
 - `shared_encoder.rs` 区分静态 feature-space digest 和 generation；其 runtime feature-space digest 绑定 encoder/tokenizer/preprocessor/normalization/quantization/维度，源码注释明确 private head/dynamics/calibration 变化不自动改变静态基础特征空间。
 - `cell_edge.rs` 的增强特征为 `[基础特征; ReLU(固定上游 head 的实际 action logits)]`，其 digest 额外绑定 upstream artifact 和 base generation。
 
-实际运行脚本：`/workspace/scratch/17dd28c69c2c/rls_cell_math_check.py`。
-结果：`/workspace/scratch/17dd28c69c2c/rls_cell_math_results.json`。
+实际运行脚本：本目录 `rls_cell_math_check.py`。
+结果：本目录 `rls_cell_math_results.json`。
 命令：`OPENBLAS_NUM_THREADS=1 python rls_cell_math_check.py --output rls_cell_math_results.json`。
 16 个随机种子、137 样本、6 个含 bias 特征、3 输出、4 个不均匀非IID分片、每种子3种RLS顺序；计算约0.092秒。batch/merge最大差 `2.78e-16`，batch/RLS最大差 `6.31e-16`。这是数值验证，不是解析证明的替代，也不是模型质量实验。
 
@@ -225,7 +225,33 @@ J(W_*+E)-J(W_*)=\operatorname{tr}(EHE^T)
 \le\lambda_{max}(H)\frac{kp}{4Q^2}.
 \]
 
-脚本观测最大预测误差2.40e-7，最大实际/逐行上界比例0.6192；二次目标增加6.69e-13，小于谱上界3.57e-12。源码的trust-region/parameter-range gate会拒绝不满足界的候选；它并没有计算带盒约束二次问题的最优解。
+上述两条是对**精确实数最优解 W***直接舍入的条件定理。脚本实际使用 NumPy FP64 解作为 reference，观测相对该 reference 的最大预测差2.40e-7，最大实际/逐行舍入上界比例0.6192；舍入扰动的二次形式6.69e-13，小于其谱上界3.57e-12。脚本并未用区间算术认证 reference 等于 W*，故该二次形式不能直接称为相对真实最优解的完整目标增加量。
+
+### 实现还必须计入 FP64 求解和矩构建误差
+
+令实际求解得到的系数为 `W̃`，`Δ=W̃−W*`，最终 Q24 舍入误差为 `E_q`。则相对真实最优解的可靠条件式为
+
+\[
+|\hat f(z)-W_*z|\le
+\left(\|\Delta\|_{\max}+\frac1{2Q}\right)\|z\|_1+\frac1Q,
+\]
+
+\[
+J(W_*+\Delta+E_q)-J(W_*)\le
+\lambda_{max}(H)\left(\|\Delta\|_F+\frac{\sqrt{kp}}{2Q}\right)^2.
+\]
+
+设精确目标矩为 H/B，实际 FP64 构建值为 `H̃=H+δH,B̃=B+δB`，把 `R=B̃−W̃H̃` 定义为真实算术残差。直接展开有
+
+\[
+\Delta H=-R+\delta B-\widetilde W\delta H,
+\quad
+\|\Delta\|_F\le
+\frac{\|R\|_F+\|\delta B\|_F+
+\|\widetilde W\|_F\|\delta H\|_2}{\lambda_{min}(H)}.
+\]
+
+这清楚区分数据矩的构建/转换误差和线性求解残差。Q48 i128 统计去除了合并归约误差，但转 FP64、加先验、缩放、求解仍产生误差。源码 residual 与 condition_estimate 用 FP64 计算，注释明确不是 interval certificate；因此它们能用于数值拒绝诊断，不能未经舍入误差包络就代入上述精确界，宣称实现已经获得严格最优误差证书。源码 trust-region/parameter-range gate也不求解带盒约束二次问题；它只拒绝超界候选。
 
 这也给候选排序一个局部判断：若实数logit前两名间隔大于两类各自误差上界之和，则量化不会改变该输入的argmax；低于界时必须运行实际Q24内核，不得由FP64拟合分数推断行动一致。
 

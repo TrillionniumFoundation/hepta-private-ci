@@ -207,7 +207,8 @@ def main():
         'new_weights_b': solve(np.eye(3)+snb,tnb).tolist(),
     }
 
-    # Q24 coefficient roundoff and output truncation; comparison to real optimum.
+    # Rounding/output truncation relative to a computed FP64 reference, not a
+    # certified exact optimum. Solver/Gram construction errors are separate.
     q = 1 << 24
     zq = np.rint(rng.uniform(-3,3,size=(47,5))*q).astype(np.int64)
     zq = np.c_[zq,np.full(len(zq),q,dtype=np.int64)]
@@ -227,22 +228,24 @@ def main():
             vals.append((abs(acc)//q)*(-1 if acc<0 else 1))
         int_preds.append(vals)
     actual = np.array(int_preds,dtype=float)/q
-    exact = zf@wf.T
+    reference = zf@wf.T
     bounds = (np.sum(np.abs(zf),axis=1)*.5+1)/q
-    ratio = np.max(np.max(np.abs(actual-exact),axis=1)/bounds)
+    ratio = np.max(np.max(np.abs(actual-reference),axis=1)/bounds)
     err = wfq.astype(float)/q-wf
     objective_excess = float(np.trace(err@hw@err.T))
     objective_bound = float(np.linalg.norm(hw,2)*err.size/(4*q*q))
     assert ratio <= 1+1e-10 and objective_excess <= objective_bound*(1+1e-10)
     results['q24_rounding_bounds'] = {
-        'max_actual_prediction_error': maxerr(actual,exact),
+        'max_prediction_error_from_fp64_reference': maxerr(actual,reference),
         'max_error_to_per_row_bound_ratio': float(ratio),
-        'real_quadratic_objective_excess': objective_excess,
-        'spectral_objective_excess_bound': objective_bound,
-        'scope': 'No clipping/overflow, exact input Q24, rounded coefficients then one truncation.',
+        'rounding_error_quadratic_form': objective_excess,
+        'spectral_rounding_form_bound': objective_bound,
+        'scope': ('No clipping/overflow, exact input Q24, rounded FP64 coefficients '
+                  'then one truncation. This checks rounding relative to the '
+                  'computed reference, not solver error or a certified optimum.'),
     }
 
-    source_root = Path('/tmp/hepta-cell-audit-17dd/codex-rs/hepta-neuron/src')
+    source_root = Path(__file__).resolve().parents[2] / 'codex-rs/hepta-neuron/src'
     sources = ['cell_head_ridge.rs','cell_head_ridge_solver.rs','cell_readout_learner.rs',
                'cell_head_retention.rs','shared_encoder.rs','cell_edge.rs']
     results['source_sha256'] = {

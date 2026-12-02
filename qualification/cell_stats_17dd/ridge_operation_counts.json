@@ -1,0 +1,25 @@
+{
+  "scope": "Exact MAC-term/addition counts from bounded loops, not CPU instructions or time.",
+  "cases": 72,
+  "loop_enumeration_verified": true,
+  "excluded": [
+    "encoder",
+    "target generation",
+    "validation",
+    "hashing",
+    "sorting",
+    "allocation",
+    "matrix scaling and divisions",
+    "sqrt",
+    "freezing",
+    "network",
+    "admission"
+  ],
+  "warning": "i128 MAC, FP64 MAC and checked i128 addition have different costs. Abstract equal-unit ratios are not speedups. A single final batch is not arithmetically improved by partitioning when equal costs are assumed.",
+  "source_sha256": {
+    "cell_head_ridge.rs": "62b0945a646a5a701e76051095cf1db10bdc7b846231848ca2be86bf790ad4b5",
+    "cell_head_ridge_solver.rs": "497212819309c8d414ea7842be8d10de93e2ddbcb67f9c4da89307d0150a96e9",
+    "cell_head_ridge_statistics.rs": "603429155565c0c3618013188e35263156860d4807290fffeee5ac726a3c0b0f"
+  },
+  "elapsed_seconds": 0.03193431199179031
+}

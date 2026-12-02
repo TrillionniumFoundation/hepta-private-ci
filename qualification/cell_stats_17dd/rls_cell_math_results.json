@@ -140,21 +140,21 @@
     ]
   },
   "q24_rounding_bounds": {
-    "max_actual_prediction_error": 2.402737348528028e-07,
+    "max_prediction_error_from_fp64_reference": 2.402737348528028e-07,
     "max_error_to_per_row_bound_ratio": 0.6192194266935607,
-    "real_quadratic_objective_excess": 6.688483120441344e-13,
-    "spectral_objective_excess_bound": 3.5675804073340716e-12,
-    "scope": "No clipping/overflow, exact input Q24, rounded coefficients then one truncation."
+    "rounding_error_quadratic_form": 6.688483120441344e-13,
+    "spectral_rounding_form_bound": 3.5675804073340716e-12,
+    "scope": "No clipping/overflow, exact input Q24, rounded FP64 coefficients then one truncation. This checks rounding relative to the computed reference, not solver error or a certified optimum."
   },
   "source_sha256": {
-    "cell_head_ridge.rs": "635c950d90ad61def3e30e8768381a5d764f9cb380ae0700de9a7eda35902e1d",
+    "cell_head_ridge.rs": "62b0945a646a5a701e76051095cf1db10bdc7b846231848ca2be86bf790ad4b5",
     "cell_head_ridge_solver.rs": "497212819309c8d414ea7842be8d10de93e2ddbcb67f9c4da89307d0150a96e9",
     "cell_readout_learner.rs": "5ff5cdca79085f0d35b184639800b2974b921fbc168a1eeb2a3c5c92e7780487",
     "cell_head_retention.rs": "9cb23e6c0a2b29de33800bde27c4c3dfcaaee6eaf19546b81fab2eb0af6baadc",
-    "shared_encoder.rs": "4d21b0f123381e232b1cc334346c3e26fada510d83e2e7bf70f15a05e1309ff8",
+    "shared_encoder.rs": "5aeec3516581b1deb1175bb47469128b164e76e70c9b9c28612f92063fc478c6",
     "cell_edge.rs": "add59245531319c0dd672d394f4cd44b8ad96ee85e3c90b1ecbefba18a386750"
   },
   "numpy_version": "2.3.5",
-  "elapsed_seconds": 0.09168921899981797,
+  "elapsed_seconds": 0.09560713099199347,
   "scope": "Finite-dimensional identities and counterexamples only; no agent/foundation-model validation."
 }
