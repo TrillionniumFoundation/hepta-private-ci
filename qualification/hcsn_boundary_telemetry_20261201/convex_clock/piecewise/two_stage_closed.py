@@ -83,6 +83,14 @@ def relative_moment(z, values, order, zp, plus):
     return values[0][order-1]-plus[0][0]
 
 
+def zeroth_over_first(z, values):
+    """H_0/H_1 without subtracting large Gaussian exponents."""
+    if z >= 0:
+        return exp(float(log_ndtr(z))-values[1][0])
+    logh0=log(sqrt(pi/2)*float(erfcx(-z/sqrt(2))))
+    return exp(logh0-values[0][0])
+
+
 def closed_event(theta, times=(.35,.8), sigmas=(.8,1.1)):
     """Return log event density and its exact-score formula in (u,mu1,mu2)."""
     u,mu1,mu2 = map(float,theta)
@@ -126,6 +134,20 @@ def closed_event(theta, times=(.35,.8), sigmas=(.8,1.1)):
         if max(ratios) >= 0:
             raise ArithmeticError('Positive reflected ratio requires closer divided differences.')
         gap1,gap2=(log(-expm1(r)) for r in ratios)
+        if zp >= 0:
+            # H_2=z*H_1+H_0. Cancel the common z_plus contribution
+            # algebraically, before it can erase the score as v1 tends to zero.
+            reflected=exp(ratios[0])
+            gap=-expm1(ratios[0])
+            qplus=zeroth_over_first(zp,plus)
+            qminus=zeroth_over_first(zm,minus)
+            center_offset=(2*half*reflected+qplus-reflected*qminus)/gap
+            half_offset=(2*center*reflected+qplus+reflected*qminus)/gap
+            baseline=(u+mu1*h1+mu2*h2)/total
+            gradient=np.array([-baseline+cu*half_offset,
+                               h1*(-baseline+cu*center_offset),
+                               -h2*baseline-(v1/total)*h2/s*center_offset])
+            return loga+gap1,gradient
         log21=relative_moment(zp,plus,2,zp,plus)
         loggap=gap1
         rcenter=exp(log21+gap2-gap1)
@@ -179,6 +201,10 @@ def stress_cases():
             cases.append(dict(group='near_wall',theta=[u,*drifts],times=[.35,.8],sigmas=[.8,1.1]))
     for h in (1e-2,1e-6,1e-10,1e-14):
         cases.append(dict(group='short_second_stage',theta=[.8,-.3,.5],times=[.35,h],sigmas=[.8,1.1]))
+    for h in (1e-4,1e-8,1e-12,1e-14,1e-16,1e-20):
+        cases.append(dict(group='short_first_stage',theta=[.8,-.3,.5],times=[h,.8],sigmas=[.8,1.1]))
+    for sigma1 in (1e-2,1e-4,1e-6,1e-8,1e-10):
+        cases.append(dict(group='low_first_stage_noise',theta=[.8,-.3,.5],times=[.35,.8],sigmas=[sigma1,1.1]))
     for first,second in ((50,50),(-50,-50),(50,-50),(-50,50),(200,200),(-200,-200),(200,-200),(-200,200)):
         cases.append(dict(group='strong_drift',theta=[.8,first,second],times=[.35,.8],sigmas=[.5,.9]))
     rows=[]
