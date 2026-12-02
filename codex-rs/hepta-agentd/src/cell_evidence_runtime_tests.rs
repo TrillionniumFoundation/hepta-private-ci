@@ -401,3 +401,6 @@ async fn real_run_owns_cell_queries_from_startup_through_generation_fence_and_ex
         expected
     );
 }
+
+#[path = "cell_circuit_runtime_tests.rs"]
+mod circuit;

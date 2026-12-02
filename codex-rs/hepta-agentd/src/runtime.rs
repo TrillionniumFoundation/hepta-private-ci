@@ -43,6 +43,7 @@ pub async fn run(
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
     let cell_evidence_runtime = config.take_cell_evidence_runtime();
+    let cell_circuit_runtime = config.take_cell_circuit_runtime();
     let trust_file = config
         .authbus_trust_file()
         .map(std::path::Path::to_path_buf);
@@ -231,6 +232,11 @@ pub async fn run(
     if let Some(store) = automation_store.as_ref() {
         state.attach_automation_store(store.clone())?;
     }
+    if cell_circuit_runtime.is_some() && automation_store.is_none() {
+        return Err(AgentdError::Invalid(
+            "Cell Circuit requires the durable Automation owner".into(),
+        ));
+    }
     if let Some(path) = automation_effect_host_file {
         state.refresh_generation()?;
         let host =
@@ -303,6 +309,15 @@ pub async fn run(
             tasks.spawn_required(
                 "cell-evidence-owner",
                 owner.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
+        if let Some(owner) = cell_circuit_runtime {
+            let store = automation_store.clone().ok_or_else(|| {
+                AgentdError::Invalid("Cell Circuit requires the durable Automation owner".into())
+            })?;
+            tasks.spawn_required(
+                "cell-circuit-owner",
+                owner.run(Arc::clone(&state), store, cancellation.clone()),
             )?;
         }
         spawn_automation_service(

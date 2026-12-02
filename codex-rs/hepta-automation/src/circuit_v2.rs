@@ -20,6 +20,16 @@ use crate::NeuralCircuitCandidateV1;
 use crate::TaskFlowError;
 use crate::TaskFlowFence;
 
+#[path = "circuit_v2_recovery.rs"]
+mod recovery;
+pub use recovery::CircuitReconciliationV2;
+#[path = "circuit_v2_computation.rs"]
+mod computation;
+pub use computation::CircuitComputationAdmissionV2;
+pub use computation::CircuitComputationRecordV2;
+pub use computation::CircuitComputationTicketV2;
+pub use computation::MAX_CIRCUIT_COMPUTATION_BYTES_V2;
+
 pub const CIRCUIT_V2_SCHEMA_VERSION: u32 = 2;
 const MAX_CIRCUIT_V2_NODES: usize = 256;
 const MAX_CIRCUIT_V2_EDGES: usize = 1_024;
@@ -1226,6 +1236,9 @@ impl AutomationStore {
                 "terminal Circuit V2 run cannot be claimed".into(),
             ));
         }
+        if now_ms < run.created_at_ms || now_ms < run.updated_at_ms {
+            return Err(TaskFlowError::StaleFence);
+        }
         run.fleet_lease.validate_at(now_ms)?;
 
         let active_lease = run.lease_expires_at_ms.is_some_and(|value| value > now_ms);
@@ -1265,6 +1278,9 @@ impl AutomationStore {
             return Ok(None);
         };
         let mut activation = circuit_activation_from_row(&activation_row)?;
+        if now_ms < activation.created_at_ms || now_ms < activation.updated_at_ms {
+            return Err(TaskFlowError::StaleFence);
+        }
         sqlx::query(
             "UPDATE circuit_v2_activations
              SET state = 'claimed', updated_at_ms = ?
@@ -1328,7 +1344,7 @@ impl AutomationStore {
                 .map_err(|_| TaskFlowError::Unavailable)?
                 .ok_or_else(|| TaskFlowError::Conflict("Circuit V2 run does not exist".into()))?;
         let mut run = circuit_run_from_row(&run_row)?;
-        if run.state.terminal() || !run_matches_fence(&run, fence) {
+        if !run_matches_fence(&run, fence) {
             return Err(TaskFlowError::StaleFence);
         }
         if run.lease_expires_at_ms.is_none_or(|value| value <= now_ms) {
@@ -1361,10 +1377,24 @@ impl AutomationStore {
                 "Circuit V2 activation is already completed with different evidence".into(),
             ));
         }
+        // A terminal run may return the exact durable receipt above after
+        // acknowledgement loss. It must never accept a new completion.
+        if run.state.terminal() {
+            return Err(TaskFlowError::StaleFence);
+        }
         if activation.state != CircuitActivationStateV2::Claimed {
             return Err(TaskFlowError::Conflict(
                 "Circuit V2 activation must be claimed before completion".into(),
             ));
+        }
+        // Exact completed-result replay above is read-only. Only a new state
+        // transition must advance from both durable clocks without going back.
+        if now_ms < run.created_at_ms
+            || now_ms < run.updated_at_ms
+            || now_ms < activation.created_at_ms
+            || now_ms < activation.updated_at_ms
+        {
+            return Err(TaskFlowError::StaleFence);
         }
 
         let definition_row = sqlx::query(
@@ -1553,6 +1583,7 @@ pub(crate) async fn verify_circuit_v2_store(
     if malformed != 0 {
         return Err(corrupt("Circuit V2 run has no exact immutable definition"));
     }
+    computation::verify_computation_store(pool, owner_agent_id).await?;
     Ok(())
 }
 
