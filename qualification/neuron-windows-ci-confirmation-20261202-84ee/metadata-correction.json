@@ -1,0 +1,9 @@
+{
+  "failed_analysis_job": "1a235f9bef2-50d7-2c10",
+  "failed_analysis_exit": 1,
+  "error_log": "metadata-analysis-initial-error.log.gz",
+  "error_bytes": 282,
+  "error_sha256": "b9158baf85633829e90a199f9b1f3da0e98d65b5b10dfebaf1baf17c2001f6e3",
+  "cause": "The metadata helper incorrectly required all three existing platform guards to be cfg(unix).",
+  "correction": "Read the actual attributes from exact source 66fc: two target_os = linux and one unix. No source or Rust test result changed."
+}

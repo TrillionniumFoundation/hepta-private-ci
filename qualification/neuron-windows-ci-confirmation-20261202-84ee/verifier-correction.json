@@ -1,0 +1,8 @@
+{
+  "initial_helper_sha256": "200b4fb9449d1f119be2ca0e27066c8897d9687dfd34eb5bb43f3b1ab08eb15f",
+  "initial_error_sha256": "7e931489bb7183464e8532ee00d498e2b7218fefdf3e5a380bb5a29522ed792a",
+  "helper_exit": 1,
+  "failed_helper_job": "1a2360d83df-50d7-2cf5",
+  "cause": "The first parser omitted the recorded Nextest progress field between duration and package name.",
+  "correction": "Parse the actual (n/166) field and require all 166 distinct PASS cases plus the 166 passed / 0 skipped summary. Original logs and test results remain unchanged."
+}

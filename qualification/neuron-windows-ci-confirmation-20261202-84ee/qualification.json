@@ -1,0 +1,41 @@
+{
+  "source_head": "66fc246b774c2caf1c120c1f5757eb42b1274b32",
+  "tested_merge_commit": "840b4cef9345fbd3d403098b4a6e59abd51368f8",
+  "head_tree": "185012ef047ec2f9d2c59f3ac6ee4102d3501bd5",
+  "tested_merge_tree": "185012ef047ec2f9d2c59f3ac6ee4102d3501bd5",
+  "source_trees_identical": true,
+  "github_run_id": 46825284448,
+  "github_job_id": 143293088545,
+  "buildbuddy_invocation": "a996cded-6702-46e5-84a7-fc69c8c3009c",
+  "target": "//codex-rs/hepta-neuron:hepta-neuron-unit-tests",
+  "target_wall_seconds_from_github": 91.4,
+  "windows_cases": 163,
+  "windows_passed": 163,
+  "windows_failed": 0,
+  "windows_ignored": 0,
+  "original_linux_native_case_count": 166,
+  "linux_only_cases": [
+    "journal::tests::failed_recovery_releases_acquired_lock_before_journal_exists",
+    "journal::tests::owner_drop_releases_lock_with_a_transient_duplicate_alive",
+    "journal::tests::write_error_requires_reopen_and_reconciliation"
+  ],
+  "windows_only_cases": [],
+  "original_failed_cases_now_passing": 11,
+  "main_port_pr": 7964,
+  "main_port_head": "652202faa16e5d122ef70f2d234af4349c77341f",
+  "main_port_exact_head_ci_replaced": false,
+  "overall_workflow_attempt_1": "failure",
+  "normal_rerun_request_exit": 0,
+  "normal_rerun_result_claimed": "not yet observed",
+  "platform_guards": {
+    "journal::tests::failed_recovery_releases_acquired_lock_before_journal_exists": [
+      "target_os = \"linux\""
+    ],
+    "journal::tests::owner_drop_releases_lock_with_a_transient_duplicate_alive": [
+      "target_os = \"linux\""
+    ],
+    "journal::tests::write_error_requires_reopen_and_reconciliation": [
+      "unix"
+    ]
+  }
+}
