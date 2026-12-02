@@ -1,0 +1,466 @@
+{
+  "schema": "hepta.babyai.single_job_fresh_cohort.design.v1",
+  "status": "DESIGN_ONLY",
+  "execution_authorized": false,
+  "reason": "The original fixed16-job final is blocked by one original launch ACK uncertainty after seven complete chunks. Neither partial quality nor inferential output has been read or calculated by the research controller.",
+  "original_study": {
+    "authorized_closure_sha256": "5a7ecc069e33224578545efd7824250d7eb663461db0825d68cb91a492d0efd2",
+    "original_hypothesis_design_sha256": "298feec3dd3237b7c5b059f13a059ee4038809156890df8a24535563f903996d",
+    "completed_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "unresolved_original_index": 6,
+    "undispatched_indices": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "original_requests_never_reissued": true,
+    "current_status": "UNPROVEN_PENDING_ORIGINAL_IDENTITY_RECONCILIATION",
+    "original_600s_from_controller_creation_utc": "2026-12-02T11:41:12.662Z",
+    "time_caveat": "Controller creation plus600s is a nominal observation horizon, not proof of the unknown remote launch time or zero execution."
+  },
+  "activation": {
+    "not_yet_authorized": true,
+    "conditions": [
+      "Preserve original start UNKNOWN, original-status errors, all seven complete native chains and unexecuted-wave ledger",
+      "Finish the nominal original600-second reconciliation window and do not infer nonexecution from missing directories",
+      "Freeze and independently review the complete new source, seed array, scientific family, input/native identities and resource limits",
+      "Record an irreversible study-level decision before any new world: original unfinished trial is descriptive/forensic only and no further original waves are dispatched"
+    ],
+    "original_late_recovery": "Keep late original evidence separate; do not pool seeds, resume original selection, replace failed new chunks, choose the better study, or make a new formal claim from the incomplete original.",
+    "formal_inference_design": "Only the complete new fixed cohort can support the new31+K10 family. The old incomplete study has no formal rejection/NI promotion claims, even if the previously unknown job later becomes readable."
+  },
+  "science": {
+    "hypothesis_design_sha256": "322a9adb26e3ecc5ec7edcccd2d22bfdc3c5c4439ee074553aa4e468fe4333de",
+    "seed_array_sha256": "ef8f7398ca74662d59cb397c23a795222cafdffce83d96d8317639e2e66d7882",
+    "seed_rule": {
+      "base_seed": 4200000,
+      "cohort_spacing": 100000,
+      "cohort_index": 2,
+      "formula": "start=4200000+100000*(cohort_index-1)",
+      "new_worlds_before_frozen_source_and_activation": 0
+    },
+    "interval_inclusive": [
+      4300000,
+      4301023
+    ],
+    "seeds_per_mission": 1024,
+    "missions": [
+      "old",
+      "new"
+    ],
+    "segments": 16,
+    "seeds_per_segment": 64,
+    "exact_endpoint_order": [
+      "base",
+      "published_recompiled_native",
+      "external_wrapper_v2_goto",
+      "original101_bc_emb_head",
+      "original101_f1_full",
+      "original101_ft_full_lwf",
+      "same_rule_bc_emb_head",
+      "same_rule_f1_full",
+      "same_rule_ft_full_lwf",
+      "fc_only_torch_f32",
+      "fc_only_torch_f16",
+      "published_torch_f32",
+      "published_torch_f16",
+      "gauge_only_torch_f32",
+      "gauge_only_torch_f16"
+    ],
+    "frozen_unique_policy_count": 11,
+    "identity_aliases": {
+      "original101_f1_full": "base",
+      "original101_ft_full_lwf": "base",
+      "same_rule_f1_full": "base",
+      "same_rule_ft_full_lwf": "base"
+    },
+    "all_weights_and_six_training_selections_unchanged": true,
+    "engine_and_forward_source_unchanged": true,
+    "profile": "Same qualified H CPU row-wise batch1 numerical policy, dtype, finite-failure and first-index argmax semantics; only orchestration and the fixed newseed cohort differ.",
+    "model_constructors": 96,
+    "actual_episode_instances": 22528,
+    "label_episode_slots": 30720,
+    "max_steps_per_episode": 64,
+    "max_policy_forward_requests": 1441792,
+    "max_additional_torch_LN_cache_validations": 786432,
+    "new_training_steps": 0,
+    "new_parameter_search": 0,
+    "new_worlds_executed_under_this_design": 0
+  },
+  "hypothesis_family": {
+    "retention": {
+      "mission": "old",
+      "reference": "base",
+      "candidate_ids": [
+        "published_recompiled_native",
+        "external_wrapper_v2_goto",
+        "original101_bc_emb_head",
+        "original101_f1_full",
+        "original101_ft_full_lwf",
+        "same_rule_bc_emb_head",
+        "same_rule_f1_full",
+        "same_rule_ft_full_lwf",
+        "fc_only_torch_f32",
+        "fc_only_torch_f16"
+      ],
+      "K": 10,
+      "family_alpha_fraction": [
+        1,
+        40
+      ],
+      "per_candidate_alpha_fraction": [
+        1,
+        400
+      ],
+      "risk_limit_fraction": [
+        3,
+        500
+      ],
+      "primary_risk": "P(candidate fails | base succeeds)",
+      "N": "Number of old-task seeds on which base succeeds; common across the ten candidates.",
+      "B": "Number among those N seeds on which this candidate fails, including predeclared model nonfinite failures.",
+      "decision": "One-sided exact upper Clopper-Pearson bound <= 3/500; implement decision using exact binomial CDF at p=3/500 <= 1/400.",
+      "zero_break_required_N": 996,
+      "new_controls_excluded_from_NI": [
+        "published_torch_f32",
+        "published_torch_f16",
+        "gauge_only_torch_f32",
+        "gauge_only_torch_f16"
+      ],
+      "no_additional_NI_declarations": true,
+      "all_seed_risk": "The conditional simultaneous upper bound also upper-bounds P(base succeeds and candidate fails); do not claim a second independently adjusted CI family.",
+      "failure_to_qualify": "Report inconclusive or failed retention, retain all data; no extra seeds, changed alpha, candidate deletion, or parameter repair after first final world."
+    },
+    "quality": {
+      "mission": "new",
+      "family_size": 31,
+      "alpha_fraction": [
+        1,
+        40
+      ],
+      "test": "paired two-sided exact McNemar",
+      "correction": "Holm step-down over all 31 named label pairs; duplicates in underlying functions are not removed and denominators never shrink.",
+      "comparisons": [
+        {
+          "id": "Q01",
+          "left": "original101_bc_emb_head",
+          "right": "published_recompiled_native",
+          "group": "original6_training_vs_native",
+          "claim": "Algorithm comparison; retain original101 versus same_rule information-budget distinction."
+        },
+        {
+          "id": "Q02",
+          "left": "original101_f1_full",
+          "right": "published_recompiled_native",
+          "group": "original6_training_vs_native",
+          "claim": "Algorithm comparison; retain original101 versus same_rule information-budget distinction."
+        },
+        {
+          "id": "Q03",
+          "left": "original101_ft_full_lwf",
+          "right": "published_recompiled_native",
+          "group": "original6_training_vs_native",
+          "claim": "Algorithm comparison; retain original101 versus same_rule information-budget distinction."
+        },
+        {
+          "id": "Q04",
+          "left": "same_rule_bc_emb_head",
+          "right": "published_recompiled_native",
+          "group": "original6_training_vs_native",
+          "claim": "Algorithm comparison; retain original101 versus same_rule information-budget distinction."
+        },
+        {
+          "id": "Q05",
+          "left": "same_rule_f1_full",
+          "right": "published_recompiled_native",
+          "group": "original6_training_vs_native",
+          "claim": "Algorithm comparison; retain original101 versus same_rule information-budget distinction."
+        },
+        {
+          "id": "Q06",
+          "left": "same_rule_ft_full_lwf",
+          "right": "published_recompiled_native",
+          "group": "original6_training_vs_native",
+          "claim": "Algorithm comparison; retain original101 versus same_rule information-budget distinction."
+        },
+        {
+          "id": "Q07",
+          "left": "fc_only_torch_f32",
+          "right": "published_recompiled_native",
+          "group": "prior20_FC_vs_native",
+          "claim": "Full repaired Torch profile versus published NumPy-native profile; architecture backend/dtype are not held constant."
+        },
+        {
+          "id": "Q08",
+          "left": "fc_only_torch_f16",
+          "right": "published_recompiled_native",
+          "group": "prior20_FC_vs_native",
+          "claim": "Full repaired Torch profile versus published NumPy-native profile; architecture backend/dtype are not held constant."
+        },
+        {
+          "id": "Q09",
+          "left": "fc_only_torch_f32",
+          "right": "original101_bc_emb_head",
+          "group": "prior20_FC_vs_training",
+          "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+        },
+        {
+          "id": "Q10",
+          "left": "fc_only_torch_f32",
+          "right": "original101_f1_full",
+          "group": "prior20_FC_vs_training",
+          "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+        },
+        {
+          "id": "Q11",
+          "left": "fc_only_torch_f32",
+          "right": "original101_ft_full_lwf",
+          "group": "prior20_FC_vs_training",
+          "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+        },
+        {
+          "id": "Q12",
+          "left": "fc_only_torch_f32",
+          "right": "same_rule_bc_emb_head",
+          "group": "prior20_FC_vs_training",
+          "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+        },
+        {
+          "id": "Q13",
+          "left": "fc_only_torch_f32",
+          "right": "same_rule_f1_full",
+          "group": "prior20_FC_vs_training",
+          "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+        },
+        {
+          "id": "Q14",
+          "left": "fc_only_torch_f32",
+          "right": "same_rule_ft_full_lwf",
+          "group": "prior20_FC_vs_training",
+          "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+        },
+        {
+          "id": "Q15",
+          "left": "fc_only_torch_f16",
+          "right": "original101_bc_emb_head",
+          "group": "prior20_FC_vs_training",
+          "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+        },
+        {
+          "id": "Q16",
+          "left": "fc_only_torch_f16",
+          "right": "original101_f1_full",
+          "group": "prior20_FC_vs_training",
+          "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+        },
+        {
+          "id": "Q17",
+          "left": "fc_only_torch_f16",
+          "right": "original101_ft_full_lwf",
+          "group": "prior20_FC_vs_training",
+          "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+        },
+        {
+          "id": "Q18",
+          "left": "fc_only_torch_f16",
+          "right": "same_rule_bc_emb_head",
+          "group": "prior20_FC_vs_training",
+          "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+        },
+        {
+          "id": "Q19",
+          "left": "fc_only_torch_f16",
+          "right": "same_rule_f1_full",
+          "group": "prior20_FC_vs_training",
+          "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+        },
+        {
+          "id": "Q20",
+          "left": "fc_only_torch_f16",
+          "right": "same_rule_ft_full_lwf",
+          "group": "prior20_FC_vs_training",
+          "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+        },
+        {
+          "id": "Q21",
+          "left": "gauge_only_torch_f32",
+          "right": "published_torch_f32",
+          "group": "added_same_dtype_weight_effects",
+          "claim": "Effect of the gauge edit at the same Torch dtype and evaluator."
+        },
+        {
+          "id": "Q22",
+          "left": "fc_only_torch_f32",
+          "right": "gauge_only_torch_f32",
+          "group": "added_same_dtype_weight_effects",
+          "claim": "Incremental effect of fixed k=5 FC rescaling, with original epsilon, at the same Torch dtype and evaluator."
+        },
+        {
+          "id": "Q23",
+          "left": "fc_only_torch_f32",
+          "right": "published_torch_f32",
+          "group": "added_same_dtype_weight_effects",
+          "claim": "Combined two-step weight repair at the same Torch dtype and evaluator."
+        },
+        {
+          "id": "Q24",
+          "left": "gauge_only_torch_f16",
+          "right": "published_torch_f16",
+          "group": "added_same_dtype_weight_effects",
+          "claim": "Effect of the gauge edit at the same Torch dtype and evaluator."
+        },
+        {
+          "id": "Q25",
+          "left": "fc_only_torch_f16",
+          "right": "gauge_only_torch_f16",
+          "group": "added_same_dtype_weight_effects",
+          "claim": "Incremental effect of fixed k=5 FC rescaling, with original epsilon, at the same Torch dtype and evaluator."
+        },
+        {
+          "id": "Q26",
+          "left": "fc_only_torch_f16",
+          "right": "published_torch_f16",
+          "group": "added_same_dtype_weight_effects",
+          "claim": "Combined two-step weight repair at the same Torch dtype and evaluator."
+        },
+        {
+          "id": "Q27",
+          "left": "published_torch_f16",
+          "right": "published_torch_f32",
+          "group": "added_precision_effects",
+          "claim": "Effect of declared Half versus F32 inference, holding stored F32 checkpoint and guard structure fixed; arithmetic profile changes are part of this effect."
+        },
+        {
+          "id": "Q28",
+          "left": "gauge_only_torch_f16",
+          "right": "gauge_only_torch_f32",
+          "group": "added_precision_effects",
+          "claim": "Effect of declared Half versus F32 inference, holding stored F32 checkpoint and guard structure fixed; arithmetic profile changes are part of this effect."
+        },
+        {
+          "id": "Q29",
+          "left": "fc_only_torch_f16",
+          "right": "fc_only_torch_f32",
+          "group": "added_precision_effects",
+          "claim": "Effect of declared Half versus F32 inference, holding stored F32 checkpoint and guard structure fixed; arithmetic profile changes are part of this effect."
+        },
+        {
+          "id": "Q30",
+          "left": "published_torch_f32",
+          "right": "published_recompiled_native",
+          "group": "added_unedited_profile_controls",
+          "claim": "Unedited published weights across Torch and NumPy-native profiles; cannot isolate dtype from implementation."
+        },
+        {
+          "id": "Q31",
+          "left": "published_torch_f16",
+          "right": "published_recompiled_native",
+          "group": "added_unedited_profile_controls",
+          "claim": "Unedited published weights across Torch and NumPy-native profiles; cannot isolate dtype from implementation."
+        }
+      ],
+      "excluded_confirmatory_claims": "No additional base-versus-candidate, wrapper-versus-candidate, or old-task superiority tests are claimed; those descriptive outcomes remain reported."
+    },
+    "joint": {
+      "retention": [
+        1,
+        40
+      ],
+      "quality": [
+        1,
+        40
+      ],
+      "union_bound": [
+        1,
+        20
+      ],
+      "candidate_selection_after_final": "No changes to parameters, sources, numerical flags, architectures, seeds or backend. Report all fixed claims; no search for a better endpoint."
+    },
+    "all31_quality_pairs_and10_retention_candidates_unchanged": true,
+    "original_four_causal_controls_never_promoted": true,
+    "no_pvalue_or_NI_result_before_whole_cohort_authentication": true,
+    "fixed_suite_scores_are_deterministic": true,
+    "population_claims_require_approximately_IID_seeded_task_assumption": true
+  },
+  "resource_request": {
+    "host": "rog",
+    "native_task_count": 1,
+    "parallel_scientific_workers": 1,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 8589934592,
+    "native_timeout_seconds": 1200,
+    "whole_cooperative_seconds": 1160,
+    "setup_and_science_deadline_seconds": 1080,
+    "reserve_for_complete_evidence_seconds": 80,
+    "process_local_threads": 1,
+    "installs": 0,
+    "allocations": 0,
+    "transport_uploads": 0,
+    "idempotency_key": "wsp3fa-babyai-fresh-cohort430-singlejob-20261202-v1",
+    "no_profile_or_backend_selection_from_results": true
+  },
+  "storage": {
+    "shared_capture_once": true,
+    "shared_input_archive_extracted_once": true,
+    "shared_immutable_work_inputs": true,
+    "per_segment_independent_output_directories": true,
+    "per_segment_new_isolated_child_process": true,
+    "no_repeated_26MB_qualification_archive_copy_or_extraction": true,
+    "one_final_archive": true,
+    "max_compressed_bytes": 67108864,
+    "max_uncompressed_bytes": 100663296,
+    "max_archive_members": 2048,
+    "full_CRC_and_member_SHA_readback_before_complete_publication": true
+  },
+  "source_changes_required": [
+    "Driver: one exclusive whole-cohort output and source/input capture, preinventory, sixteen fixed synchronous child invocations, postinventory and one archive; aggregate rather than16 separate native requests.",
+    "Worker: fixed4300000 seed base, explicit independent output directory while reading shared immutable input root, new source/design schema pins. The row-wise engine, model arithmetic, checkpoint bytes, RNG lifecycle and episode schema are unchanged.",
+    "Kernel binding: bind one exact whole-cohort original request/launch/nonce/cgroup and authorized child ancestry; validate the exact original parent argv for every segment, and keep segment_index as an independently authenticated child/output field.",
+    "Record authentication: same15 labels/aliases/episode/module ledgers and31/K10 family; pin new full design and expect the declared4300000 seed interval.",
+    "Collector: authenticate one original native chain and one full archive, sixteen unique complete segment outputs,34 actual cgroup snapshots and all locked inputs; then invoke the unchanged exact_statistics.py once."
+  ],
+  "kernel_chain": {
+    "cpu_and_memory_before_first_world": true,
+    "parent_before_and_after": 2,
+    "worker_before_and_after_per_segment": 2,
+    "total_actual_snapshots": 34,
+    "same_original_job_digest_nonce_unit_boot": true,
+    "children_must_be_direct_descendants_of_one_authenticated_driver": true,
+    "actual_cgroup_cpu_and_memory_required": true,
+    "original_ACK_UNKNOWN_recovery": "Same predeclared original identity+request/launch+actual cgroups+official durableterminal only; original UNKNOWN remains UNKNOWN, never forged into acknowledged success."
+  },
+  "failure_policy": {
+    "first_worker_failure_stops_later_segments": true,
+    "timeout_or_unresolved_process_group_stops_science": true,
+    "full_partial_prefix_is_retained": true,
+    "no_partial_cohort_inferential_result": true,
+    "no_data_dropping_or_seed_replacement": true,
+    "no_automatic_repeat_native_request": true,
+    "all_missing_work_is_unknown_never_zero": true,
+    "posthoc_RSS_ceiling_bytes": 8589934592,
+    "posthoc_RSS_is_not_a_substitute_for_kernel_memory_max": true
+  },
+  "cost_basis": {
+    "source": "Only seven existing original PACK_RECEIPT whole_cost records; no episode quality inspected.",
+    "observed_completed_chunk_count": 7,
+    "observed_total_parent_plus_descendant_CPU_seconds": 371.73961226499995,
+    "observed_max_chunk_wall_seconds": 67.99911184699158,
+    "linear_16segment_CPU_projection_seconds": 849.6905423199998,
+    "projection_is_not_a_hard_guarantee": true,
+    "old_original_unknown_cost": "Unknown. Requested600s/100%/8GiB are not observed actual cgroup proof. Structurally a valid original segment has at most1408 episode instances and90112 policy requests; this is not a measured cost.",
+    "new_all_failed_setup_and_archive_work_included": true
+  }
+}
