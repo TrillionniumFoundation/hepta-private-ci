@@ -75,3 +75,79 @@ fn shared_pool_reports_group_and_drop_metrics() {
     assert_eq!(pool.metrics().activations_committed, 1);
     assert_eq!(pool.metrics().dropped_requests, 1);
 }
+
+fn committed_batch(requests: Vec<QueuedCellRequestV1>) -> SharedWorkerBatchV1 {
+    let mut pool =
+        SharedWorkerPoolV1::new(/*maximum_queue*/ 16, /*maximum_batch*/ 16).expect("worker pool");
+    for request in requests {
+        pool.submit(request).expect("submit");
+    }
+    pool.drain()
+}
+
+#[test]
+fn batch_digest_separates_identity_field_boundaries() {
+    let first = QueuedCellRequestV1 {
+        request_id: id("a"),
+        cell_id: id("cell"),
+        scope_id: id("bc"),
+        feature_generation: generation(1),
+    };
+    let second = QueuedCellRequestV1 {
+        request_id: id("ab"),
+        scope_id: id("c"),
+        ..first.clone()
+    };
+    let first_batch = committed_batch(vec![first.clone()]);
+    let second_batch = committed_batch(vec![second]);
+    assert_ne!(first_batch.requests, second_batch.requests);
+    assert_ne!(first_batch.group_digest, second_batch.group_digest);
+    assert_eq!(first_batch, committed_batch(vec![first]));
+
+    let first = QueuedCellRequestV1 {
+        request_id: id("same"),
+        cell_id: id("a"),
+        scope_id: id("bc"),
+        feature_generation: generation(1),
+    };
+    let second = QueuedCellRequestV1 {
+        cell_id: id("ab"),
+        scope_id: id("c"),
+        ..first.clone()
+    };
+    assert_ne!(
+        committed_batch(vec![first]).group_digest,
+        committed_batch(vec![second]).group_digest
+    );
+}
+
+#[test]
+fn batch_digest_binds_every_request_field_and_ordered_membership() {
+    let first = request(1, "scope:a");
+    let baseline = committed_batch(vec![first.clone()]);
+    let mut changed_request = first.clone();
+    changed_request.request_id = id("other-request");
+    let mut changed_cell = first.clone();
+    changed_cell.cell_id = id("other-cell");
+    let mut changed_scope = first.clone();
+    changed_scope.scope_id = id("other-scope");
+    let mut changed_generation = first.clone();
+    changed_generation.feature_generation = generation(2);
+    for changed in [
+        changed_request,
+        changed_cell,
+        changed_scope,
+        changed_generation,
+    ] {
+        assert_ne!(
+            baseline.group_digest,
+            committed_batch(vec![changed]).group_digest
+        );
+    }
+    let second = request(2, "scope:a");
+    let ordered = committed_batch(vec![first.clone(), second.clone()]);
+    let reversed = committed_batch(vec![second, first]);
+    assert_ne!(ordered.group_digest, reversed.group_digest);
+    assert_ne!(baseline.group_digest, ordered.group_digest);
+    assert_ne!(committed_batch(vec![]).group_digest, baseline.group_digest);
+}

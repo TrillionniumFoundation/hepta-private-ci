@@ -118,3 +118,39 @@ fn queue_is_bounded_and_round_robin_fair() {
     assert_eq!(first[1].scope_id, id("scope:b"));
     assert_eq!(queue.len(), 1);
 }
+
+#[test]
+fn queue_releases_idle_scope_metadata_and_reuses_retired_scopes() {
+    let mut queue = FairCellQueueV1::new(2).expect("queue");
+    for index in 0..64 {
+        let request = QueuedCellRequestV1 {
+            request_id: id(&format!("request:{index}")),
+            cell_id: id("cell"),
+            scope_id: id(&format!("scope:{index}")),
+            feature_generation: generation(1),
+        };
+        queue.push(request.clone()).expect("enqueue");
+        assert_eq!(queue.drain_batch(1), vec![request]);
+    }
+    assert!(queue.is_empty());
+    assert!(queue.queues.is_empty(), "idle scopes must not accumulate");
+    assert!(queue.ready_scopes.is_empty());
+    assert!(queue.request_ids.is_empty());
+
+    for scope in ["scope:0", "scope:1"] {
+        queue
+            .push(QueuedCellRequestV1 {
+                request_id: id(scope),
+                cell_id: id("cell"),
+                scope_id: id(scope),
+                feature_generation: generation(2),
+            })
+            .expect("reuse retired scope");
+    }
+    let first = queue.drain_batch(1);
+    assert_eq!(first[0].scope_id, id("scope:0"));
+    assert_eq!(queue.queues.len(), 1);
+    let second = queue.drain_batch(1);
+    assert_eq!(second[0].scope_id, id("scope:1"));
+    assert!(queue.queues.is_empty());
+}
