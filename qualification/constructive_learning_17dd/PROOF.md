@@ -16,6 +16,11 @@ use of each distinct event. Distinct means distinct events, not distinct values
 of X or Y; genuine repeated values are allowed. Authorization and unique IDs
 neither establish independence nor make a selected/adaptive stream stationary.
 
+Consistency is relative to this X: if the representation merges raw contexts
+that require different actions, the learner can only learn their conditional
+average. A stationary mixture of teachers defines a mixture target; it does not
+automatically select the most useful teacher or combine their best behaviors.
+
 At deterministic level ell >= 0, split each axis into 2^ell dyadic intervals.
 Use half-open intervals and include endpoint 1 in the final interval. Their
 products form m=2^(d ell) disjoint cells B_j, of diameter at most
