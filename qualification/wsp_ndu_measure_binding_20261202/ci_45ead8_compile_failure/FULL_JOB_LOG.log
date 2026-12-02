@@ -1,0 +1,2389 @@
+﻿2026-12-02T10:39:47.9382769Z Current runner version: '2.338.2'
+2026-12-02T10:39:47.9408865Z ##[group]Runner Image Provisioner
+2026-12-02T10:39:47.9409775Z Hosted Compute Agent
+2026-12-02T10:39:47.9410472Z Version: 20261111.635
+2026-12-02T10:39:47.9411170Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T10:39:47.9412287Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T10:39:47.9413422Z Worker ID: {24b93aba-133d-4b1f-aa0a-6288e2a81176}
+2026-12-02T10:39:47.9414390Z Region: northcentralus
+2026-12-02T10:39:47.9415066Z Cloud: Azure
+2026-12-02T10:39:47.9415612Z ##[endgroup]
+2026-12-02T10:39:47.9417163Z ##[group]Operating System
+2026-12-02T10:39:47.9417963Z Ubuntu
+2026-12-02T10:39:47.9418529Z 24.04.5
+2026-12-02T10:39:47.9419087Z LTS
+2026-12-02T10:39:47.9419608Z ##[endgroup]
+2026-12-02T10:39:47.9420145Z ##[group]Runner Image
+2026-12-02T10:39:47.9420834Z Image: ubuntu-24.04
+2026-12-02T10:39:47.9421393Z Version: 20261122.23.1
+2026-12-02T10:39:47.9422714Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-02T10:39:47.9424598Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-02T10:39:47.9425707Z ##[endgroup]
+2026-12-02T10:39:47.9426806Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T10:39:47.9429154Z Contents: read
+2026-12-02T10:39:47.9429783Z Metadata: read
+2026-12-02T10:39:47.9430442Z ##[endgroup]
+2026-12-02T10:39:47.9432603Z Secret source: Actions
+2026-12-02T10:39:47.9434196Z Cache mode: write
+2026-12-02T10:39:47.9435260Z Prepare workflow directory
+2026-12-02T10:39:47.9868377Z Prepare all required actions
+2026-12-02T10:39:47.9949941Z Getting action download info
+2026-12-02T10:39:48.4330915Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-02T10:39:48.6242384Z Download action repository 'dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489' (SHA:d86e0fa8f147d6539442c26a61ebba8becc19489)
+2026-12-02T10:39:48.7856025Z Download action repository 'taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532' (SHA:44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-02T10:39:49.0705657Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-02T10:39:49.3939709Z Complete job name: Frozen two-candidate NDU adapter
+2026-12-02T10:39:49.4884372Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-02T10:39:49.4885638Z with:
+2026-12-02T10:39:49.4886166Z   ref: 45ead8d4f3c68993c376f72281f57df5769dfe01
+2026-12-02T10:39:49.4886877Z   persist-credentials: false
+2026-12-02T10:39:49.4887465Z   fetch-depth: 32
+2026-12-02T10:39:49.4888076Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-02T10:39:49.4892843Z   token: ***
+2026-12-02T10:39:49.4893843Z   ssh-strict: true
+2026-12-02T10:39:49.4894523Z   ssh-user: git
+2026-12-02T10:39:49.4895003Z   clean: true
+2026-12-02T10:39:49.4895518Z   sparse-checkout-cone-mode: true
+2026-12-02T10:39:49.4896179Z   fetch-tags: false
+2026-12-02T10:39:49.4896672Z   show-progress: true
+2026-12-02T10:39:49.4897170Z   lfs: false
+2026-12-02T10:39:49.4897625Z   submodules: false
+2026-12-02T10:39:49.4898122Z   set-safe-directory: true
+2026-12-02T10:39:49.4899371Z env:
+2026-12-02T10:39:49.4899873Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:39:49.4900558Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:39:49.4901085Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:39:49.4901588Z ##[endgroup]
+2026-12-02T10:39:50.1376020Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-02T10:39:50.1380469Z ##[group]Getting Git version info
+2026-12-02T10:39:50.1382071Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-02T10:39:50.1384658Z [command]/usr/bin/git version
+2026-12-02T10:39:50.1606994Z git version 2.56.1
+2026-12-02T10:39:50.1636370Z ##[endgroup]
+2026-12-02T10:39:50.1653419Z Temporarily overriding HOME='/home/runner/work/_temp/9d8145ec-a46b-408b-942a-05760468a932' before making global git config changes
+2026-12-02T10:39:50.1658606Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T10:39:50.1663099Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-02T10:39:50.1734806Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-02T10:39:50.1740429Z ##[group]Initializing the repository
+2026-12-02T10:39:50.1747221Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-02T10:39:50.2058761Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T10:39:50.2061560Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T10:39:50.2064443Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T10:39:50.2066578Z hint: call:
+2026-12-02T10:39:50.2067685Z hint:
+2026-12-02T10:39:50.2163722Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T10:39:50.2165988Z hint:
+2026-12-02T10:39:50.2168051Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T10:39:50.2172015Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T10:39:50.2174667Z hint:
+2026-12-02T10:39:50.2176404Z hint: 	git branch -m <name>
+2026-12-02T10:39:50.2178666Z hint:
+2026-12-02T10:39:50.2181310Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T10:39:50.2185365Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-12-02T10:39:50.2190906Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-02T10:39:50.2195722Z ##[endgroup]
+2026-12-02T10:39:50.2198158Z ##[group]Disabling automatic garbage collection
+2026-12-02T10:39:50.2199849Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T10:39:50.2240157Z ##[endgroup]
+2026-12-02T10:39:50.2242689Z ##[group]Setting up auth
+2026-12-02T10:39:50.2244623Z Removing SSH command configuration
+2026-12-02T10:39:50.2251799Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T10:39:50.2306716Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T10:39:50.3135476Z Removing HTTP extra header
+2026-12-02T10:39:50.3143803Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T10:39:50.3197828Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T10:39:50.3443047Z Removing includeIf entries pointing to credentials config files
+2026-12-02T10:39:50.3451213Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T10:39:50.3501871Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T10:39:50.3751817Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9fb17326-3f45-47e8-8101-ece06d0a52e0.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T10:39:50.3806195Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-9fb17326-3f45-47e8-8101-ece06d0a52e0.config
+2026-12-02T10:39:50.3853778Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9fb17326-3f45-47e8-8101-ece06d0a52e0.config
+2026-12-02T10:39:50.3905790Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9fb17326-3f45-47e8-8101-ece06d0a52e0.config
+2026-12-02T10:39:50.3955259Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9fb17326-3f45-47e8-8101-ece06d0a52e0.config
+2026-12-02T10:39:50.4055826Z ##[endgroup]
+2026-12-02T10:39:50.4057607Z ##[group]Fetching the repository
+2026-12-02T10:39:50.4064591Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=32 origin 45ead8d4f3c68993c376f72281f57df5769dfe01
+2026-12-02T10:40:00.9114541Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-02T10:40:00.9115502Z  * branch              45ead8d4f3c68993c376f72281f57df5769dfe01 -> FETCH_HEAD
+2026-12-02T10:40:00.9127092Z [command]/usr/bin/git rev-parse --verify --quiet 45ead8d4f3c68993c376f72281f57df5769dfe01^{object}
+2026-12-02T10:40:00.9164769Z 45ead8d4f3c68993c376f72281f57df5769dfe01
+2026-12-02T10:40:00.9170098Z ##[endgroup]
+2026-12-02T10:40:00.9170616Z ##[group]Determining the checkout info
+2026-12-02T10:40:00.9171560Z ##[endgroup]
+2026-12-02T10:40:00.9176540Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T10:40:00.9250931Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T10:40:00.9291522Z ##[group]Checking out the ref
+2026-12-02T10:40:00.9296005Z [command]/usr/bin/git checkout --progress --force 45ead8d4f3c68993c376f72281f57df5769dfe01
+2026-12-02T10:40:01.7649043Z Note: switching to '45ead8d4f3c68993c376f72281f57df5769dfe01'.
+2026-12-02T10:40:01.7649576Z 
+2026-12-02T10:40:01.7649914Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-02T10:40:01.7650711Z changes and commit them, and you can discard any commits you make in this
+2026-12-02T10:40:01.7651480Z state without impacting any branches by switching back to a branch.
+2026-12-02T10:40:01.7651917Z 
+2026-12-02T10:40:01.7652201Z If you want to create a new branch to retain commits you create, you may
+2026-12-02T10:40:01.7652902Z do so (now or later) by using -c with the switch command. Example:
+2026-12-02T10:40:01.7653868Z 
+2026-12-02T10:40:01.7654110Z   git switch -c <new-branch-name>
+2026-12-02T10:40:01.7655412Z 
+2026-12-02T10:40:01.7655660Z Or undo this operation with:
+2026-12-02T10:40:01.7656011Z 
+2026-12-02T10:40:01.7656178Z   git switch -
+2026-12-02T10:40:01.7656434Z 
+2026-12-02T10:40:01.7657386Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-02T10:40:01.7658180Z 
+2026-12-02T10:40:01.7658904Z HEAD is now at 45ead8d4 fix(wsp): require consistent absolute quality and full typed measure bindings
+2026-12-02T10:40:01.7687403Z ##[endgroup]
+2026-12-02T10:40:01.7746739Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T10:40:01.7782062Z 45ead8d4f3c68993c376f72281f57df5769dfe01
+2026-12-02T10:40:01.7791877Z ##[group]Removing auth
+2026-12-02T10:40:01.7792391Z Removing SSH command configuration
+2026-12-02T10:40:01.7796887Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T10:40:01.7839480Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T10:40:01.8103606Z Removing HTTP extra header
+2026-12-02T10:40:01.8108187Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T10:40:01.8155398Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T10:40:01.8411557Z Removing includeIf entries pointing to credentials config files
+2026-12-02T10:40:01.8416104Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T10:40:01.8455233Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-02T10:40:01.8456348Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-02T10:40:01.8457386Z includeif.gitdir:/github/workspace/.git.path
+2026-12-02T10:40:01.8457812Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-02T10:40:01.8469442Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-02T10:40:01.8506822Z /home/runner/work/_temp/git-credentials-9fb17326-3f45-47e8-8101-ece06d0a52e0.config
+2026-12-02T10:40:01.8519662Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-9fb17326-3f45-47e8-8101-ece06d0a52e0.config
+2026-12-02T10:40:01.8567725Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-02T10:40:01.8601193Z /home/runner/work/_temp/git-credentials-9fb17326-3f45-47e8-8101-ece06d0a52e0.config
+2026-12-02T10:40:01.8612828Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9fb17326-3f45-47e8-8101-ece06d0a52e0.config
+2026-12-02T10:40:01.8667223Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-02T10:40:01.8713803Z /github/runner_temp/git-credentials-9fb17326-3f45-47e8-8101-ece06d0a52e0.config
+2026-12-02T10:40:01.8720973Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9fb17326-3f45-47e8-8101-ece06d0a52e0.config
+2026-12-02T10:40:01.8768427Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-02T10:40:01.8801849Z /github/runner_temp/git-credentials-9fb17326-3f45-47e8-8101-ece06d0a52e0.config
+2026-12-02T10:40:01.8810960Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9fb17326-3f45-47e8-8101-ece06d0a52e0.config
+2026-12-02T10:40:01.8861735Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T10:40:01.9142290Z Removing credentials config '/home/runner/work/_temp/git-credentials-9fb17326-3f45-47e8-8101-ece06d0a52e0.config'
+2026-12-02T10:40:01.9154945Z ##[endgroup]
+2026-12-02T10:40:01.9411969Z ##[group]Run set -euo pipefail
+2026-12-02T10:40:01.9412330Z [36;1mset -euo pipefail[0m
+2026-12-02T10:40:01.9412685Z [36;1mtest "$(git rev-parse HEAD)" = "$QUALIFIED_SOURCE_SHA"[0m
+2026-12-02T10:40:01.9413446Z [36;1mgit cat-file -e ca038cae022d5371b6ee0a44c333d221d03c002c^{commit}[0m
+2026-12-02T10:40:01.9413973Z [36;1mmkdir -p "$RUNNER_TEMP/wsp-ndu-adapter"[0m
+2026-12-02T10:40:01.9414432Z [36;1mgit rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/wsp-ndu-adapter/source.txt"[0m
+2026-12-02T10:40:01.9464044Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:40:01.9464437Z env:
+2026-12-02T10:40:01.9464645Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:01.9464920Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:01.9465145Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:01.9465451Z   QUALIFIED_SOURCE_SHA: 45ead8d4f3c68993c376f72281f57df5769dfe01
+2026-12-02T10:40:01.9465803Z ##[endgroup]
+2026-12-02T10:40:01.9830986Z ##[group]Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+2026-12-02T10:40:01.9831428Z with:
+2026-12-02T10:40:01.9831647Z   components: rustfmt, clippy
+2026-12-02T10:40:01.9831904Z env:
+2026-12-02T10:40:01.9832111Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:01.9832378Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:01.9832601Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:01.9832815Z ##[endgroup]
+2026-12-02T10:40:01.9897200Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-02T10:40:01.9945625Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-02T10:40:01.9946007Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-02T10:40:01.9946775Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-02T10:40:01.9947358Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-02T10:40:01.9947670Z [36;1m  exit 1[0m
+2026-12-02T10:40:01.9948063Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-02T10:40:01.9948497Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-02T10:40:01.9949037Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:40:01.9949569Z [36;1m  else[0m
+2026-12-02T10:40:01.9949980Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:40:01.9950447Z [36;1m  fi[0m
+2026-12-02T10:40:01.9950760Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-02T10:40:01.9951315Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:40:01.9951787Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-02T10:40:01.9952324Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:40:01.9952833Z [36;1melse[0m
+2026-12-02T10:40:01.9953037Z [36;1m  delimiter=EOF[0m
+2026-12-02T10:40:01.9953487Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-02T10:40:01.9954014Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:40:01.9954452Z [36;1mfi[0m
+2026-12-02T10:40:01.9999120Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:40:01.9999476Z env:
+2026-12-02T10:40:01.9999689Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:01.9999963Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:02.0000186Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:02.0000414Z   toolchain: 1.96.0
+2026-12-02T10:40:02.0000620Z ##[endgroup]
+2026-12-02T10:40:02.0099673Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=20]
+2026-12-02T10:40:02.0104743Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-02T10:40:02.0140462Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-02T10:40:02.0140954Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-02T10:40:02.0184299Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:40:02.0184674Z env:
+2026-12-02T10:40:02.0184891Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:02.0185170Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:02.0185406Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:02.0185630Z ##[endgroup]
+2026-12-02T10:40:02.0261601Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=15]
+2026-12-02T10:40:02.0264389Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-02T10:40:02.0292981Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-02T10:40:02.0293516Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-02T10:40:02.0294657Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-02T10:40:02.0295453Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-02T10:40:02.0295777Z [36;1mfi[0m
+2026-12-02T10:40:02.0339078Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:40:02.0339442Z env:
+2026-12-02T10:40:02.0339653Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:02.0339936Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:02.0340167Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:02.0340400Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:40:02.0340659Z ##[endgroup]
+2026-12-02T10:40:02.0413429Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=14]
+2026-12-02T10:40:02.0416216Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-02T10:40:02.0423809Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-02T10:40:02.0439319Z ##[start-action display=rustup toolchain install 1.96.0;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-02T10:40:02.0461214Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-02T10:40:02.0461921Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-02T10:40:02.0462416Z [36;1mflags=()[0m
+2026-12-02T10:40:02.0462715Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-02T10:40:02.0463421Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-02T10:40:02.0464121Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-02T10:40:02.0464576Z [36;1mlog=$(mktemp)[0m
+2026-12-02T10:40:02.0464820Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-02T10:40:02.0465086Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-02T10:40:02.0465673Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-02T10:40:02.0466248Z [36;1m    break[0m
+2026-12-02T10:40:02.0466454Z [36;1m  else[0m
+2026-12-02T10:40:02.0466673Z [36;1m    status=$?[0m
+2026-12-02T10:40:02.0466892Z [36;1m  fi[0m
+2026-12-02T10:40:02.0467186Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-02T10:40:02.0467748Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-02T10:40:02.0468236Z [36;1m    exit "$status"[0m
+2026-12-02T10:40:02.0468475Z [36;1m  fi[0m
+2026-12-02T10:40:02.0468853Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-02T10:40:02.0469282Z [36;1m  sleep 30[0m
+2026-12-02T10:40:02.0469500Z [36;1mdone[0m
+2026-12-02T10:40:02.0513787Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:40:02.0514143Z env:
+2026-12-02T10:40:02.0514373Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:02.0514649Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:02.0514875Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:02.0538138Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:40:02.0538594Z   toolchain: 1.96.0
+2026-12-02T10:40:02.0538926Z   targets: 
+2026-12-02T10:40:02.0539240Z   components: rustfmt, clippy
+2026-12-02T10:40:02.0539515Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-02T10:40:02.0539767Z ##[endgroup]
+2026-12-02T10:40:02.1202049Z info: syncing channel updates for 1.96.0-x86_64-unknown-linux-gnu
+2026-12-02T10:40:02.2496604Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2026-12-02T10:40:02.2497354Z info: downloading 5 components
+2026-12-02T10:40:10.5803382Z 
+2026-12-02T10:40:10.5879082Z   1.96.0-x86_64-unknown-linux-gnu installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-02T10:40:10.5879811Z 
+2026-12-02T10:40:10.6136613Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=8569]
+2026-12-02T10:40:10.6143721Z ##[start-action display=rustup default 1.96.0;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-02T10:40:10.6164726Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-02T10:40:10.6165142Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-02T10:40:10.6206928Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:40:10.6207281Z env:
+2026-12-02T10:40:10.6207493Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:10.6207764Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:10.6207983Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:10.6208206Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:40:10.6208452Z   toolchain: 1.96.0
+2026-12-02T10:40:10.6208835Z ##[endgroup]
+2026-12-02T10:40:10.6315962Z info: using existing install for 1.96.0-x86_64-unknown-linux-gnu
+2026-12-02T10:40:10.6322479Z info: default toolchain set to 1.96.0-x86_64-unknown-linux-gnu
+2026-12-02T10:40:10.6322851Z 
+2026-12-02T10:40:10.6396097Z   1.96.0-x86_64-unknown-linux-gnu unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-02T10:40:10.6396785Z 
+2026-12-02T10:40:10.6415320Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=27]
+2026-12-02T10:40:10.6419321Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-02T10:40:10.6437769Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-02T10:40:10.6438691Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-02T10:40:10.6439418Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-02T10:40:10.6439967Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:40:10.6482051Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:40:10.6482406Z env:
+2026-12-02T10:40:10.6482632Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:10.6482904Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:10.6483326Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:10.6483583Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:40:10.6483837Z   toolchain: 1.96.0
+2026-12-02T10:40:10.6484043Z ##[endgroup]
+2026-12-02T10:40:10.6834036Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=41]
+2026-12-02T10:40:10.6836892Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-02T10:40:10.6855668Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-02T10:40:10.6856064Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-02T10:40:10.6856416Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-02T10:40:10.6856718Z [36;1mfi[0m
+2026-12-02T10:40:10.6898602Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:40:10.6899145Z env:
+2026-12-02T10:40:10.6899484Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:10.6899946Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:10.6900313Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:10.6900706Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:40:10.6901152Z ##[endgroup]
+2026-12-02T10:40:10.6978122Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=14]
+2026-12-02T10:40:10.6980453Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-02T10:40:10.6998410Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-02T10:40:10.6998796Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-02T10:40:10.6999147Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-02T10:40:10.6999468Z [36;1mfi[0m
+2026-12-02T10:40:10.7038477Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:40:10.7038831Z env:
+2026-12-02T10:40:10.7039036Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:10.7039307Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:10.7039716Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:10.7039959Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:40:10.7040210Z ##[endgroup]
+2026-12-02T10:40:10.7109071Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=12]
+2026-12-02T10:40:10.7112431Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-02T10:40:10.7130489Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-02T10:40:10.7131024Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-02T10:40:10.7131748Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-02T10:40:10.7132699Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-02T10:40:10.7133613Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-02T10:40:10.7134198Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-02T10:40:10.7134737Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-02T10:40:10.7135332Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-02T10:40:10.7135859Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-02T10:40:10.7136215Z [36;1m  fi[0m
+2026-12-02T10:40:10.7136408Z [36;1mfi[0m
+2026-12-02T10:40:10.7174985Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:40:10.7175377Z env:
+2026-12-02T10:40:10.7175597Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:10.7175873Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:10.7176098Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:10.7176324Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:40:10.7176590Z   CARGO_TERM_COLOR: always
+2026-12-02T10:40:10.7176825Z   toolchain: 1.96.0
+2026-12-02T10:40:10.7177030Z ##[endgroup]
+2026-12-02T10:40:10.7492342Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=37]
+2026-12-02T10:40:10.7496773Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-02T10:40:10.7514961Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-02T10:40:10.7515801Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-02T10:40:10.7516511Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-02T10:40:10.7517074Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-02T10:40:10.7517432Z [36;1mfi[0m
+2026-12-02T10:40:10.7559010Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:40:10.7559383Z env:
+2026-12-02T10:40:10.7559618Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:10.7559922Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:10.7560162Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:10.7560412Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:40:10.7560697Z   CARGO_TERM_COLOR: always
+2026-12-02T10:40:10.7560952Z   toolchain: 1.96.0
+2026-12-02T10:40:10.7561182Z ##[endgroup]
+2026-12-02T10:40:10.7749345Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=25]
+2026-12-02T10:40:10.7754490Z ##[start-action display=rustc +1.96.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-02T10:40:10.7771991Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-02T10:40:10.7772380Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-02T10:40:10.7812492Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:40:10.7812851Z env:
+2026-12-02T10:40:10.7813068Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:10.7813586Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:10.7813995Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:10.7814235Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:40:10.7814496Z   CARGO_TERM_COLOR: always
+2026-12-02T10:40:10.7814732Z   toolchain: 1.96.0
+2026-12-02T10:40:10.7814941Z ##[endgroup]
+2026-12-02T10:40:10.7982963Z rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-02T10:40:10.7983754Z binary: rustc
+2026-12-02T10:40:10.7984241Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+2026-12-02T10:40:10.7984682Z commit-date: 2026-05-25
+2026-12-02T10:40:10.7984995Z host: x86_64-unknown-linux-gnu
+2026-12-02T10:40:10.7985429Z release: 1.96.0
+2026-12-02T10:40:10.7985845Z LLVM version: 22.1.2
+2026-12-02T10:40:10.8000683Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=24]
+2026-12-02T10:40:10.8098901Z ##[group]Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+2026-12-02T10:40:10.8099343Z with:
+2026-12-02T10:40:10.8099579Z   tool: just@1.51.0,nextest@0.9.103
+2026-12-02T10:40:10.8099998Z   checksum: true
+2026-12-02T10:40:10.8100322Z   fallback: cargo-binstall
+2026-12-02T10:40:10.8100787Z env:
+2026-12-02T10:40:10.8101096Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:10.8101496Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:10.8101899Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:10.8102237Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:40:10.8102625Z   CARGO_TERM_COLOR: always
+2026-12-02T10:40:10.8102980Z ##[endgroup]
+2026-12-02T10:40:10.8170414Z ##[start-action display=Run set -eu;id=__taiki-e_install-action.__run]
+2026-12-02T10:40:10.8190600Z ##[group]Run set -eu
+2026-12-02T10:40:10.8190865Z [36;1mset -eu[0m
+2026-12-02T10:40:10.8191111Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-02T10:40:10.8191509Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-02T10:40:10.8191966Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-02T10:40:10.8192432Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-02T10:40:10.8192763Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-02T10:40:10.8193084Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-02T10:40:10.8193712Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-02T10:40:10.8194039Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-02T10:40:10.8194323Z [36;1m    else[0m
+2026-12-02T10:40:10.8194550Z [36;1m      apk --no-cache add bash[0m
+2026-12-02T10:40:10.8194817Z [36;1m    fi[0m
+2026-12-02T10:40:10.8195040Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-02T10:40:10.8195296Z [36;1m  else[0m
+2026-12-02T10:40:10.8195572Z [36;1m    printf '::error::install-action requires bash\n'[0m
+2026-12-02T10:40:10.8195899Z [36;1m    exit 1[0m
+2026-12-02T10:40:10.8196119Z [36;1m  fi[0m
+2026-12-02T10:40:10.8196323Z [36;1mfi[0m
+2026-12-02T10:40:10.8223266Z shell: /usr/bin/sh -e {0}
+2026-12-02T10:40:10.8223525Z env:
+2026-12-02T10:40:10.8223735Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:10.8224010Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:10.8224239Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:10.8224460Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:40:10.8224722Z   CARGO_TERM_COLOR: always
+2026-12-02T10:40:10.8224959Z ##[endgroup]
+2026-12-02T10:40:10.8274238Z ##[end-action id=__taiki-e_install-action.__run;outcome=success;conclusion=success;duration_ms=10]
+2026-12-02T10:40:10.8278795Z ##[start-action display=Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh";id=__taiki-e_install-action.__run_2]
+2026-12-02T10:40:10.8296532Z ##[group]Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"
+2026-12-02T10:40:10.8297008Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-02T10:40:10.8337539Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:40:10.8337907Z env:
+2026-12-02T10:40:10.8338122Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:10.8338399Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:10.8338621Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:10.8338847Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:40:10.8339100Z   CARGO_TERM_COLOR: always
+2026-12-02T10:40:10.8339353Z   INPUT_TOOL: just@1.51.0,nextest@0.9.103
+2026-12-02T10:40:10.8339627Z   INPUT_CHECKSUM: true
+2026-12-02T10:40:10.8339858Z   INPUT_FALLBACK: cargo-binstall
+2026-12-02T10:40:10.8342615Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-02T10:40:10.8343032Z   ACTION_USER_AGENT: taiki-e/install-action (44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-02T10:40:10.8343726Z ##[endgroup]
+2026-12-02T10:40:10.8563688Z info: host platform: x86_64_linux
+2026-12-02T10:40:10.8670715Z ##[warning]just@1.51.0 for 'x86_64_linux' is not supported; fallback to cargo-binstall
+2026-12-02T10:40:10.8862627Z info: installing cargo-nextest@0.9.103
+2026-12-02T10:40:10.9066123Z info: downloading https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.103/cargo-nextest-0.9.103-x86_64-unknown-linux-gnu.tar.gz
+2026-12-02T10:40:11.1968458Z info: verifying sha256 checksum for cargo-nextest-0.9.103-x86_64-unknown-linux-gnu.tar.gz
+2026-12-02T10:40:11.3743404Z info: cargo-nextest installed at /home/runner/.cargo/bin/cargo-nextest
+2026-12-02T10:40:11.3744669Z + cargo-nextest nextest --version
+2026-12-02T10:40:11.3765672Z cargo-nextest 0.9.103 (d2e7b879f 2025-08-25)
+2026-12-02T10:40:11.3766303Z release: 0.9.103
+2026-12-02T10:40:11.3766862Z commit-hash: d2e7b879fb79975e8b47a8e3ce569b651e6381c0
+2026-12-02T10:40:11.3767487Z commit-date: 2025-08-25
+2026-12-02T10:40:11.3767968Z host: x86_64-unknown-linux-gnu
+2026-12-02T10:40:11.3770381Z 
+2026-12-02T10:40:11.3773302Z info: install-action does not support just@1.51.0; fallback to cargo-binstall
+2026-12-02T10:40:11.3819238Z info: installing cargo-binstall@latest (1.15.11)
+2026-12-02T10:40:11.4190686Z info: downloading https://github.com/cargo-bins/cargo-binstall/releases/download/v1.15.11/cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-02T10:40:11.6857896Z info: verifying sha256 checksum for cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-02T10:40:11.8110529Z info: cargo-binstall installed at /home/runner/.cargo/bin/cargo-binstall
+2026-12-02T10:40:11.8113784Z + cargo-binstall binstall -V
+2026-12-02T10:40:11.8124292Z 1.15.11
+2026-12-02T10:40:11.8265427Z  INFO resolve: Resolving package: 'just@=1.51.0'
+2026-12-02T10:40:13.5804669Z  WARN The package just v1.51.0 (x86_64-unknown-linux-musl) has been downloaded from github.com
+2026-12-02T10:40:13.5805804Z  INFO This will install the following binaries:
+2026-12-02T10:40:13.5806629Z  INFO   - just => /home/runner/.cargo/bin/just
+2026-12-02T10:40:13.5807374Z  INFO Installing binaries...
+2026-12-02T10:40:13.5823315Z  INFO Done in 1.768377139s
+2026-12-02T10:40:13.5845021Z ##[end-action id=__taiki-e_install-action.__run_2;outcome=success;conclusion=success;duration_ms=2756]
+2026-12-02T10:40:13.5897610Z ##[group]Run set -euo pipefail
+2026-12-02T10:40:13.5897946Z [36;1mset -euo pipefail[0m
+2026-12-02T10:40:13.5898236Z [36;1mpython3 scripts/verify_cargo_lock.py[0m
+2026-12-02T10:40:13.5898601Z [36;1mpython3 scripts/hepta-ndu-source-policy.py[0m
+2026-12-02T10:40:13.5942123Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:40:13.5942494Z env:
+2026-12-02T10:40:13.5942704Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:13.5942976Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:13.5943482Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:13.5943727Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:40:13.5944002Z   CARGO_TERM_COLOR: always
+2026-12-02T10:40:13.5944240Z ##[endgroup]
+2026-12-02T10:40:13.7126657Z cargo-lock verification passed: /home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/Cargo.lock (1535 packages)
+2026-12-02T10:40:15.8923308Z PASS_NDU_LEGACY_CALLER_POLICY
+2026-12-02T10:40:15.9020739Z ##[group]Run set -euo pipefail
+2026-12-02T10:40:15.9021243Z [36;1mset -euo pipefail[0m
+2026-12-02T10:40:15.9021800Z [36;1mjust fmt --base ca038cae022d5371b6ee0a44c333d221d03c002c[0m
+2026-12-02T10:40:15.9022401Z [36;1mgit diff --exit-code[0m
+2026-12-02T10:40:15.9077825Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:40:15.9078389Z env:
+2026-12-02T10:40:15.9078725Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:15.9079176Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:15.9079545Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:15.9079930Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:40:15.9080361Z   CARGO_TERM_COLOR: always
+2026-12-02T10:40:15.9080742Z ##[endgroup]
+2026-12-02T10:40:17.9324975Z ##[group]Run set -euo pipefail
+2026-12-02T10:40:17.9325313Z [36;1mset -euo pipefail[0m
+2026-12-02T10:40:17.9325940Z [36;1mjust fix --locked -p codex-hepta-control-plane -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type[0m
+2026-12-02T10:40:17.9326734Z [36;1mgit diff --binary > "$RUNNER_TEMP/wsp-ndu-adapter/clippy-fix.patch"[0m
+2026-12-02T10:40:17.9327505Z [36;1mgit diff --exit-code[0m
+2026-12-02T10:40:17.9369485Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:40:17.9369849Z env:
+2026-12-02T10:40:17.9370061Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:40:17.9370344Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:40:17.9370579Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:40:17.9370824Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:40:17.9371098Z   CARGO_TERM_COLOR: always
+2026-12-02T10:40:17.9371343Z ##[endgroup]
+2026-12-02T10:40:17.9467098Z cargo clippy --fix --tests --allow-dirty {args}
+2026-12-02T10:40:18.2834013Z [1m[92m    Updating[0m git repository `https://github.com/openai-oss-forks/tungstenite-rs`
+2026-12-02T10:40:18.6436065Z From https://github.com/openai-oss-forks/tungstenite-rs
+2026-12-02T10:40:18.6437277Z  * [new ref]         4fffad30fe373adbdcffab9545e9e9bf4f2fc19f -> refs/commit/4fffad30fe373adbdcffab9545e9e9bf4f2fc19f
+2026-12-02T10:40:18.7582815Z [1m[92m    Updating[0m git repository `https://github.com/openai-oss-forks/crossterm`
+2026-12-02T10:40:19.8334945Z From https://github.com/openai-oss-forks/crossterm
+2026-12-02T10:40:19.8335877Z  * [new ref]         45fecb9508105988f42fe6ff0441783ed3717f92 -> refs/commit/45fecb9508105988f42fe6ff0441783ed3717f92
+2026-12-02T10:40:19.8570353Z [1m[92m    Updating[0m git repository `https://github.com/openai-oss-forks/tokio-tungstenite`
+2026-12-02T10:40:20.1380267Z From https://github.com/openai-oss-forks/tokio-tungstenite
+2026-12-02T10:40:20.1381076Z  * [new ref]         0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186 -> refs/commit/0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186
+2026-12-02T10:40:20.1798595Z [1m[92m    Updating[0m crates.io index
+2026-12-02T10:40:20.1809218Z [1m[92m    Updating[0m git repository `https://github.com/dzbarsky/rules_rust`
+2026-12-02T10:40:22.3586107Z From https://github.com/dzbarsky/rules_rust
+2026-12-02T10:40:22.3586964Z  * [new ref]             b56cbaa8465e74127f1ea216f813cd377295ad81 -> refs/commit/b56cbaa8465e74127f1ea216f813cd377295ad81
+2026-12-02T10:40:22.9894341Z [1m[92m    Updating[0m git repository `https://github.com/helix-editor/nucleo.git`
+2026-12-02T10:40:23.2478529Z From https://github.com/helix-editor/nucleo
+2026-12-02T10:40:23.2479637Z  * [new ref]         4253de9faabb4e5c6d81d946a5e35a90f87347ee -> refs/commit/4253de9faabb4e5c6d81d946a5e35a90f87347ee
+2026-12-02T10:40:24.8516291Z [1m[33mwarning[0m: patch `imbl v6.1.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+2026-12-02T10:40:24.8517705Z [1m[96mhelp[0m: Check that the patched package version and available features are compatible
+2026-12-02T10:40:24.8518547Z       with the dependency requirements. If the patch has a different version from
+2026-12-02T10:40:24.8519266Z       what is locked in the Cargo.lock file, run `cargo update` to use the new
+2026-12-02T10:40:24.8519978Z       version. This may also occur with an optional dependency that is not enabled.
+2026-12-02T10:40:24.9865940Z [1m[92m Downloading[0m crates ...
+2026-12-02T10:40:25.0653392Z [1m[92m  Downloaded[0m adler2 v2.0.1
+2026-12-02T10:40:25.0678308Z [1m[92m  Downloaded[0m cpufeatures v0.2.17
+2026-12-02T10:40:25.0703828Z [1m[92m  Downloaded[0m beef v0.5.2
+2026-12-02T10:40:25.0731417Z [1m[92m  Downloaded[0m defmt-parser v1.1.0
+2026-12-02T10:40:25.0752581Z [1m[92m  Downloaded[0m autocfg v1.5.0
+2026-12-02T10:40:25.0805461Z [1m[92m  Downloaded[0m embedded-io v0.6.1
+2026-12-02T10:40:25.0866761Z [1m[92m  Downloaded[0m fixed_decimal v0.7.2
+2026-12-02T10:40:25.0963829Z [1m[92m  Downloaded[0m gix-sec v0.14.2
+2026-12-02T10:40:25.1064703Z [1m[92m  Downloaded[0m hyper-tls v0.6.0
+2026-12-02T10:40:25.1178430Z [1m[92m  Downloaded[0m lock_free_hashtable v0.1.4
+2026-12-02T10:40:25.1272365Z [1m[92m  Downloaded[0m option-ext v0.2.0
+2026-12-02T10:40:25.1351443Z [1m[92m  Downloaded[0m opentelemetry v0.32.0
+2026-12-02T10:40:25.1470130Z [1m[92m  Downloaded[0m quick-error v2.0.1
+2026-12-02T10:40:25.1549276Z [1m[92m  Downloaded[0m publicsuffix v2.3.0
+2026-12-02T10:40:25.1662623Z [1m[92m  Downloaded[0m sequence_trie v0.3.6
+2026-12-02T10:40:25.1742165Z [1m[92m  Downloaded[0m semver v1.0.27
+2026-12-02T10:40:25.1817066Z [1m[92m  Downloaded[0m slab v0.4.12
+2026-12-02T10:40:25.1870571Z [1m[92m  Downloaded[0m spin v0.9.8
+2026-12-02T10:40:25.1931372Z [1m[92m  Downloaded[0m static_assertions v1.1.0
+2026-12-02T10:40:25.1984062Z [1m[92m  Downloaded[0m static_interner v0.1.2
+2026-12-02T10:40:25.2024077Z [1m[92m  Downloaded[0m tempfile v3.27.0
+2026-12-02T10:40:25.2076270Z [1m[92m  Downloaded[0m tinyvec_macros v0.1.1
+2026-12-02T10:40:25.2108690Z [1m[92m  Downloaded[0m try-lock v0.2.5
+2026-12-02T10:40:25.2153777Z [1m[92m  Downloaded[0m wildmatch v2.6.1
+2026-12-02T10:40:25.2208474Z [1m[92m  Downloaded[0m wildcard v0.3.0
+2026-12-02T10:40:25.2233273Z [1m[92m  Downloaded[0m zerovec-derive v0.11.3
+2026-12-02T10:40:25.2260821Z [1m[92m  Downloaded[0m zune-jpeg v0.5.12
+2026-12-02T10:40:25.2310315Z [1m[92m  Downloaded[0m zerotrie v0.2.4
+2026-12-02T10:40:25.2360296Z [1m[92m  Downloaded[0m zerovec v0.11.6
+2026-12-02T10:40:25.2434598Z [1m[92m  Downloaded[0m subtle v2.6.1
+2026-12-02T10:40:25.2451854Z [1m[92m  Downloaded[0m tower-layer v0.3.3
+2026-12-02T10:40:25.2472526Z [1m[92m  Downloaded[0m tokio-macros v2.7.0
+2026-12-02T10:40:25.2496463Z [1m[92m  Downloaded[0m tracing-appender v0.2.4
+2026-12-02T10:40:25.2514985Z [1m[92m  Downloaded[0m zlib-rs v0.6.3
+2026-12-02T10:40:25.2574628Z [1m[92m  Downloaded[0m zerocopy v0.8.37
+2026-12-02T10:40:25.2816306Z [1m[92m  Downloaded[0m zstd v0.14.3
+2026-12-02T10:40:25.2858848Z [1m[92m  Downloaded[0m tracing-attributes v0.1.31
+2026-12-02T10:40:25.2890473Z [1m[92m  Downloaded[0m tower-http v0.6.8
+2026-12-02T10:40:25.2998200Z [1m[92m  Downloaded[0m tower v0.5.3
+2026-12-02T10:40:25.3106755Z [1m[92m  Downloaded[0m toml_parser v1.1.5+spec-1.1.0
+2026-12-02T10:40:25.3133562Z [1m[92m  Downloaded[0m tracing v0.1.44
+2026-12-02T10:40:25.3297546Z [1m[92m  Downloaded[0m unicode-normalization v0.1.25
+2026-12-02T10:40:25.3338049Z [1m[92m  Downloaded[0m toml_edit v0.25.17+spec-1.1.0
+2026-12-02T10:40:25.3382012Z [1m[92m  Downloaded[0m unicode-ident v1.0.22
+2026-12-02T10:40:25.3416261Z [1m[92m  Downloaded[0m urlencoding v2.1.3
+2026-12-02T10:40:25.3430084Z [1m[92m  Downloaded[0m utf8parse v0.2.2
+2026-12-02T10:40:25.3442584Z [1m[92m  Downloaded[0m unicode-bidi v0.3.18
+2026-12-02T10:40:25.3470991Z [1m[92m  Downloaded[0m writeable v0.6.2
+2026-12-02T10:40:25.3489871Z [1m[92m  Downloaded[0m uuid v1.28.0
+2026-12-02T10:40:25.3560701Z [1m[92m  Downloaded[0m url v2.5.9
+2026-12-02T10:40:25.3589619Z [1m[92m  Downloaded[0m unicode-segmentation v1.12.0
+2026-12-02T10:40:25.3621005Z [1m[92m  Downloaded[0m tz-rs v0.7.3
+2026-12-02T10:40:25.3654921Z [1m[92m  Downloaded[0m vcpkg v0.2.15
+2026-12-02T10:40:25.4198248Z [1m[92m  Downloaded[0m unicode-width v0.1.14
+2026-12-02T10:40:25.4253738Z [1m[92m  Downloaded[0m utf8_iter v1.0.4
+2026-12-02T10:40:25.4266194Z [1m[92m  Downloaded[0m yasna v0.6.0
+2026-12-02T10:40:25.4289695Z [1m[92m  Downloaded[0m yansi v1.0.1
+2026-12-02T10:40:25.4313984Z [1m[92m  Downloaded[0m yasna v0.5.2
+2026-12-02T10:40:25.4335653Z [1m[92m  Downloaded[0m x509-parser v0.18.1
+2026-12-02T10:40:25.4392026Z [1m[92m  Downloaded[0m unicode-xid v0.2.6
+2026-12-02T10:40:25.4406456Z [1m[92m  Downloaded[0m unicode-properties v0.1.4
+2026-12-02T10:40:25.4426486Z [1m[92m  Downloaded[0m unicase v2.9.0
+2026-12-02T10:40:25.4441728Z [1m[92m  Downloaded[0m tokio v1.53.3
+2026-12-02T10:40:25.4891523Z [1m[92m  Downloaded[0m untrusted v0.9.0
+2026-12-02T10:40:25.4909964Z [1m[92m  Downloaded[0m untrusted v0.7.1
+2026-12-02T10:40:25.4922041Z [1m[92m  Downloaded[0m unicode-bom v2.0.3
+2026-12-02T10:40:25.4936930Z [1m[92m  Downloaded[0m tokio-util v0.7.20
+2026-12-02T10:40:25.5016114Z [1m[92m  Downloaded[0m tokio-rustls v0.26.4
+2026-12-02T10:40:25.5038635Z [1m[92m  Downloaded[0m tokio-graceful v0.2.2
+2026-12-02T10:40:25.5065950Z [1m[92m  Downloaded[0m tower-service v0.3.3
+2026-12-02T10:40:25.5075433Z [1m[92m  Downloaded[0m toml_datetime v1.1.2+spec-1.1.0
+2026-12-02T10:40:25.5089152Z [1m[92m  Downloaded[0m aws-lc-fips-sys v0.14.3
+2026-12-02T10:40:25.7528436Z [1m[92m  Downloaded[0m tokio-test v0.4.5
+2026-12-02T10:40:25.7545005Z [1m[92m  Downloaded[0m tokio-stream v0.1.19
+2026-12-02T10:40:25.7597228Z [1m[92m  Downloaded[0m tokio-native-tls v0.3.1
+2026-12-02T10:40:25.7615961Z [1m[92m  Downloaded[0m strum_macros v0.28.0
+2026-12-02T10:40:25.7640922Z [1m[92m  Downloaded[0m strum_macros v0.27.2
+2026-12-02T10:40:25.7666223Z [1m[92m  Downloaded[0m strum v0.27.2
+2026-12-02T10:40:25.7676042Z [1m[92m  Downloaded[0m strsim v0.11.1
+2026-12-02T10:40:25.7690000Z [1m[92m  Downloaded[0m strsim v0.10.0
+2026-12-02T10:40:25.7705396Z [1m[92m  Downloaded[0m zstd-sys v2.1.2+zstd.1.5.7
+2026-12-02T10:40:25.7873061Z [1m[92m  Downloaded[0m strong_hash_derive v0.1.0
+2026-12-02T10:40:25.7880352Z [1m[92m  Downloaded[0m rama-http-types v0.3.0
+2026-12-02T10:40:25.9178277Z [1m[92m  Downloaded[0m strong_hash v0.1.0
+2026-12-02T10:40:25.9187685Z [1m[92m  Downloaded[0m stringprep v0.1.5
+2026-12-02T10:40:25.9202760Z [1m[92m  Downloaded[0m aws-lc-sys v0.45.0
+2026-12-02T10:40:26.2054707Z [1m[92m  Downloaded[0m zune-core v0.5.1
+2026-12-02T10:40:26.2076891Z [1m[92m  Downloaded[0m gix-object v0.60.0
+2026-12-02T10:40:26.2109005Z [1m[92m  Downloaded[0m zstd-safe v8.2.0
+2026-12-02T10:40:26.2129119Z [1m[92m  Downloaded[0m zmij v1.0.19
+2026-12-02T10:40:26.2146799Z [1m[92m  Downloaded[0m yoke v0.8.2
+2026-12-02T10:40:26.2164726Z [1m[92m  Downloaded[0m zeroize v1.9.1
+2026-12-02T10:40:26.2180140Z [1m[92m  Downloaded[0m zerofrom-derive v0.1.6
+2026-12-02T10:40:26.2189979Z [1m[92m  Downloaded[0m zerofrom v0.1.6
+2026-12-02T10:40:26.2199064Z [1m[92m  Downloaded[0m yoke-derive v0.8.2
+2026-12-02T10:40:26.2210576Z [1m[92m  Downloaded[0m winnow v1.0.4
+2026-12-02T10:40:26.2305437Z [1m[92m  Downloaded[0m webpki-roots v1.0.10
+2026-12-02T10:40:26.2337617Z [1m[92m  Downloaded[0m whoami v2.1.2
+2026-12-02T10:40:26.2359074Z [1m[92m  Downloaded[0m weezl v0.1.12
+2026-12-02T10:40:26.2383794Z [1m[92m  Downloaded[0m webpki-root-certs v1.0.10
+2026-12-02T10:40:26.2408653Z [1m[92m  Downloaded[0m rama-net v0.3.0
+2026-12-02T10:40:26.2672755Z [1m[92m  Downloaded[0m rama-http v0.3.0
+2026-12-02T10:40:26.3183930Z [1m[92m  Downloaded[0m want v0.3.1
+2026-12-02T10:40:26.3196021Z [1m[92m  Downloaded[0m walkdir v2.5.0
+2026-12-02T10:40:26.3220725Z [1m[92m  Downloaded[0m version_check v0.9.5
+2026-12-02T10:40:26.3237557Z [1m[92m  Downloaded[0m typenum v1.20.0
+2026-12-02T10:40:26.3272208Z [1m[92m  Downloaded[0m typeid v1.0.3
+2026-12-02T10:40:26.3284928Z [1m[92m  Downloaded[0m ts-rs-macros v11.1.0
+2026-12-02T10:40:26.3302551Z [1m[92m  Downloaded[0m ts-rs v11.1.0
+2026-12-02T10:40:26.3359796Z [1m[92m  Downloaded[0m tracing-subscriber v0.3.23
+2026-12-02T10:40:26.3441620Z [1m[92m  Downloaded[0m tracing-opentelemetry v0.33.0
+2026-12-02T10:40:26.3467733Z [1m[92m  Downloaded[0m tracing-core v0.1.36
+2026-12-02T10:40:26.3494203Z [1m[92m  Downloaded[0m sqlx-postgres v0.9.0
+2026-12-02T10:40:26.3584486Z [1m[92m  Downloaded[0m sqlx-mysql v0.9.0
+2026-12-02T10:40:26.3642301Z [1m[92m  Downloaded[0m sqlx-macros-core v0.9.0
+2026-12-02T10:40:26.3668886Z [1m[92m  Downloaded[0m sqlx-core v0.9.0
+2026-12-02T10:40:26.3756270Z [1m[92m  Downloaded[0m sqlx v0.9.0
+2026-12-02T10:40:26.3904915Z [1m[92m  Downloaded[0m triomphe v0.1.15
+2026-12-02T10:40:26.3924465Z [1m[92m  Downloaded[0m tracing-log v0.2.0
+2026-12-02T10:40:26.3938415Z [1m[92m  Downloaded[0m time v0.3.55
+2026-12-02T10:40:26.4080532Z [1m[92m  Downloaded[0m syn v3.0.3
+2026-12-02T10:40:26.4185004Z [1m[92m  Downloaded[0m syn v2.0.117
+2026-12-02T10:40:26.4288642Z [1m[92m  Downloaded[0m starlark_map v0.14.2
+2026-12-02T10:40:26.4315903Z [1m[92m  Downloaded[0m starlark_derive v0.14.2
+2026-12-02T10:40:26.4344498Z [1m[92m  Downloaded[0m stable_deref_trait v1.2.1
+2026-12-02T10:40:26.4353549Z [1m[92m  Downloaded[0m sqlx-macros v0.9.0
+2026-12-02T10:40:26.4364581Z [1m[92m  Downloaded[0m spki v0.7.3
+2026-12-02T10:40:26.4382276Z [1m[92m  Downloaded[0m tinyvec v1.10.0
+2026-12-02T10:40:26.4407807Z [1m[92m  Downloaded[0m tinystr v0.8.3
+2026-12-02T10:40:26.4428188Z [1m[92m  Downloaded[0m time-macros v0.2.32
+2026-12-02T10:40:26.4452094Z [1m[92m  Downloaded[0m time-core v0.1.9
+2026-12-02T10:40:26.4462845Z [1m[92m  Downloaded[0m thread_local v1.1.9
+2026-12-02T10:40:26.4482807Z [1m[92m  Downloaded[0m thiserror-impl v2.0.21
+2026-12-02T10:40:26.4497812Z [1m[92m  Downloaded[0m thiserror-impl v1.0.69
+2026-12-02T10:40:26.4511165Z [1m[92m  Downloaded[0m thiserror v2.0.21
+2026-12-02T10:40:26.4575252Z [1m[92m  Downloaded[0m thiserror v1.0.69
+2026-12-02T10:40:26.4630504Z [1m[92m  Downloaded[0m textwrap v0.11.0
+2026-12-02T10:40:26.4647527Z [1m[92m  Downloaded[0m termcolor v1.4.1
+2026-12-02T10:40:26.4660266Z [1m[92m  Downloaded[0m take_mut v0.2.2
+2026-12-02T10:40:26.4668194Z [1m[92m  Downloaded[0m tagptr v0.2.0
+2026-12-02T10:40:26.4681533Z [1m[92m  Downloaded[0m sys-locale v0.3.2
+2026-12-02T10:40:26.4694879Z [1m[92m  Downloaded[0m synstructure v0.13.2
+2026-12-02T10:40:26.4705179Z [1m[92m  Downloaded[0m sync_wrapper v1.0.2
+2026-12-02T10:40:26.4713084Z [1m[92m  Downloaded[0m syn v1.0.109
+2026-12-02T10:40:26.4805687Z [1m[92m  Downloaded[0m serial2 v0.2.33
+2026-12-02T10:40:26.4838464Z [1m[92m  Downloaded[0m ring v0.17.14
+2026-12-02T10:40:26.5256626Z [1m[92m  Downloaded[0m starlark_syntax v0.14.2
+2026-12-02T10:40:26.5442289Z [1m[92m  Downloaded[0m serde_with_macros v3.21.0
+2026-12-02T10:40:26.5461059Z [1m[92m  Downloaded[0m serde_with v3.21.0
+2026-12-02T10:40:26.5588915Z [1m[92m  Downloaded[0m serde_json v1.0.154
+2026-12-02T10:40:26.5661744Z [1m[92m  Downloaded[0m serde_html_form v0.4.1
+2026-12-02T10:40:26.5681528Z [1m[92m  Downloaded[0m serde_derive_internals v0.29.1
+2026-12-02T10:40:26.5695693Z [1m[92m  Downloaded[0m serde_derive v1.0.229
+2026-12-02T10:40:26.5726589Z [1m[92m  Downloaded[0m serde_core v1.0.229
+2026-12-02T10:40:26.5753479Z [1m[92m  Downloaded[0m rama-http-core v0.3.0
+2026-12-02T10:40:26.5891966Z [1m[92m  Downloaded[0m logos v0.15.1
+2026-12-02T10:40:26.5977771Z [1m[92m  Downloaded[0m linux-raw-sys v0.12.1
+2026-12-02T10:40:26.6597719Z [1m[92m  Downloaded[0m sha1-checked v0.10.0
+2026-12-02T10:40:26.6655061Z [1m[92m  Downloaded[0m serde_urlencoded v0.7.1
+2026-12-02T10:40:26.6671551Z [1m[92m  Downloaded[0m serde_repr v0.1.20
+2026-12-02T10:40:26.6691722Z [1m[92m  Downloaded[0m serde v1.0.229
+2026-12-02T10:40:26.6725842Z [1m[92m  Downloaded[0m libsqlite3-sys v0.39.1
+2026-12-02T10:40:26.7049840Z [1m[92m  Downloaded[0m sorted_vector_map v0.2.1
+2026-12-02T10:40:26.7061174Z [1m[92m  Downloaded[0m socket2 v0.6.5
+2026-12-02T10:40:26.7079308Z [1m[92m  Downloaded[0m shlex v1.3.0
+2026-12-02T10:40:26.7091682Z [1m[92m  Downloaded[0m rustls v0.23.46
+2026-12-02T10:40:26.7208727Z [1m[92m  Downloaded[0m rustix v1.1.6
+2026-12-02T10:40:26.7475351Z [1m[92m  Downloaded[0m regex-automata v0.4.18
+2026-12-02T10:40:26.7625296Z [1m[92m  Downloaded[0m rama-http-headers v0.3.0
+2026-12-02T10:40:26.7746104Z [1m[92m  Downloaded[0m radix_trie v0.3.0
+2026-12-02T10:40:26.7791473Z [1m[92m  Downloaded[0m radix_trie v0.2.1
+2026-12-02T10:40:26.7836467Z [1m[92m  Downloaded[0m quinn-proto v0.11.15
+2026-12-02T10:40:26.7902521Z [1m[92m  Downloaded[0m socket2 v0.5.10
+2026-12-02T10:40:26.7920408Z [1m[92m  Downloaded[0m smol_str v0.3.5
+2026-12-02T10:40:26.7936676Z [1m[92m  Downloaded[0m smallvec v1.15.1
+2026-12-02T10:40:26.7957309Z [1m[92m  Downloaded[0m similar v2.7.0
+2026-12-02T10:40:26.8010380Z [1m[92m  Downloaded[0m signal-hook-registry v1.4.8
+2026-12-02T10:40:26.8022115Z [1m[92m  Downloaded[0m regex-syntax v0.8.11
+2026-12-02T10:40:26.8088581Z [1m[92m  Downloaded[0m rand v0.9.3
+2026-12-02T10:40:26.8126055Z [1m[92m  Downloaded[0m rama-utils v0.3.0
+2026-12-02T10:40:26.8181408Z [1m[92m  Downloaded[0m rama-tls v0.3.0
+2026-12-02T10:40:26.8214279Z [1m[92m  Downloaded[0m rama-json v0.3.0
+2026-12-02T10:40:26.8243543Z [1m[92m  Downloaded[0m rama-dns v0.3.0
+2026-12-02T10:40:26.8287421Z [1m[92m  Downloaded[0m rama-core v0.3.0
+2026-12-02T10:40:26.8370065Z [1m[92m  Downloaded[0m simd-adler32 v0.3.8
+2026-12-02T10:40:26.8387979Z [1m[92m  Downloaded[0m signature v2.2.0
+2026-12-02T10:40:26.8402091Z [1m[92m  Downloaded[0m shlex v2.0.1
+2026-12-02T10:40:26.8415004Z [1m[92m  Downloaded[0m shell-words v1.1.1
+2026-12-02T10:40:26.8424307Z [1m[92m  Downloaded[0m sharded-slab v0.1.7
+2026-12-02T10:40:26.8456947Z [1m[92m  Downloaded[0m sha2 v0.11.0
+2026-12-02T10:40:26.8493436Z [1m[92m  Downloaded[0m sha2 v0.10.9
+2026-12-02T10:40:26.8518334Z [1m[92m  Downloaded[0m sha1 v0.11.0
+2026-12-02T10:40:26.8535662Z [1m[92m  Downloaded[0m sha1 v0.10.6
+2026-12-02T10:40:26.8551275Z [1m[92m  Downloaded[0m seccompiler v0.5.0
+2026-12-02T10:40:26.8586886Z [1m[92m  Downloaded[0m schemars v1.2.1
+2026-12-02T10:40:26.8756047Z [1m[92m  Downloaded[0m schemars v0.9.0
+2026-12-02T10:40:26.8896089Z [1m[92m  Downloaded[0m schemars v0.8.22
+2026-12-02T10:40:26.9023766Z [1m[92m  Downloaded[0m rustyline v14.0.0
+2026-12-02T10:40:26.9070920Z [1m[92m  Downloaded[0m rustls-webpki v0.103.16
+2026-12-02T10:40:26.9106230Z [1m[92m  Downloaded[0m resolv-conf v0.7.6
+2026-12-02T10:40:26.9123603Z [1m[92m  Downloaded[0m reqwest v0.12.28
+2026-12-02T10:40:26.9176852Z [1m[92m  Downloaded[0m rcgen v0.14.7
+2026-12-02T10:40:26.9200767Z [1m[92m  Downloaded[0m rayon-core v1.13.0
+2026-12-02T10:40:26.9237584Z [1m[92m  Downloaded[0m rama-unix v0.3.0
+2026-12-02T10:40:26.9252940Z [1m[92m  Downloaded[0m rama-udp v0.3.0
+2026-12-02T10:40:26.9263716Z [1m[92m  Downloaded[0m rama-tls-rustls v0.3.0
+2026-12-02T10:40:26.9285817Z [1m[92m  Downloaded[0m rama-tcp v0.3.0
+2026-12-02T10:40:26.9304321Z [1m[92m  Downloaded[0m rama-socks5 v0.3.0
+2026-12-02T10:40:26.9344296Z [1m[92m  Downloaded[0m rama-macros v0.3.0
+2026-12-02T10:40:26.9381308Z [1m[92m  Downloaded[0m rama-http-backend v0.3.0
+2026-12-02T10:40:26.9410000Z [1m[92m  Downloaded[0m rama-error v0.3.0
+2026-12-02T10:40:26.9422247Z [1m[92m  Downloaded[0m quinn-udp v0.5.14
+2026-12-02T10:40:26.9439739Z [1m[92m  Downloaded[0m quinn v0.11.9
+2026-12-02T10:40:26.9471579Z [1m[92m  Downloaded[0m quickcheck v1.1.0
+2026-12-02T10:40:26.9491081Z [1m[92m  Downloaded[0m scopeguard v1.2.0
+2026-12-02T10:40:26.9503320Z [1m[92m  Downloaded[0m schemars_derive v0.8.22
+2026-12-02T10:40:26.9518714Z [1m[92m  Downloaded[0m schemafy_lib v0.5.2
+2026-12-02T10:40:26.9527921Z [1m[92m  Downloaded[0m schemafy_core v0.5.2
+2026-12-02T10:40:26.9535718Z [1m[92m  Downloaded[0m schemafy v0.5.2
+2026-12-02T10:40:26.9564512Z [1m[92m  Downloaded[0m same-file v1.0.6
+2026-12-02T10:40:26.9578148Z [1m[92m  Downloaded[0m rustversion v1.0.22
+2026-12-02T10:40:26.9605771Z [1m[92m  Downloaded[0m rustls-pki-types v1.14.0
+2026-12-02T10:40:26.9630858Z [1m[92m  Downloaded[0m rustls-native-certs v0.8.3
+2026-12-02T10:40:26.9655102Z [1m[92m  Downloaded[0m rusticata-macros v4.1.0
+2026-12-02T10:40:26.9670029Z [1m[92m  Downloaded[0m rustc_version v0.4.1
+2026-12-02T10:40:26.9683831Z [1m[92m  Downloaded[0m rustc-hash v2.1.1
+2026-12-02T10:40:26.9696927Z [1m[92m  Downloaded[0m regex-lite v0.1.8
+2026-12-02T10:40:26.9724370Z [1m[92m  Downloaded[0m regex v1.13.1
+2026-12-02T10:40:26.9777091Z [1m[92m  Downloaded[0m ref-cast v1.0.25
+2026-12-02T10:40:26.9806245Z [1m[92m  Downloaded[0m rand_core v0.10.1
+2026-12-02T10:40:26.9822512Z [1m[92m  Downloaded[0m quote v1.0.45
+2026-12-02T10:40:26.9851413Z [1m[92m  Downloaded[0m pxfm v0.1.27
+2026-12-02T10:40:27.0098580Z [1m[92m  Downloaded[0m nom v7.1.3
+2026-12-02T10:40:27.0150164Z [1m[92m  Downloaded[0m nix v0.28.0
+2026-12-02T10:40:27.0257435Z [1m[92m  Downloaded[0m moxcms v0.7.11
+2026-12-02T10:40:27.0357110Z [1m[92m  Downloaded[0m moka v0.12.13
+2026-12-02T10:40:27.0429381Z [1m[92m  Downloaded[0m ryu v1.0.22
+2026-12-02T10:40:27.0461794Z [1m[92m  Downloaded[0m ref-cast-impl v1.0.25
+2026-12-02T10:40:27.0470242Z [1m[92m  Downloaded[0m rand_core v0.9.5
+2026-12-02T10:40:27.0483927Z [1m[92m  Downloaded[0m rand_core v0.6.4
+2026-12-02T10:40:27.0497253Z [1m[92m  Downloaded[0m rand_chacha v0.9.0
+2026-12-02T10:40:27.0509268Z [1m[92m  Downloaded[0m rand v0.10.3
+2026-12-02T10:40:27.0546561Z [1m[92m  Downloaded[0m quick-xml v0.41.0
+2026-12-02T10:40:27.0605439Z [1m[92m  Downloaded[0m psl v2.1.184
+2026-12-02T10:40:27.0658845Z [1m[92m  Downloaded[0m openssl v0.10.81
+2026-12-02T10:40:27.0754728Z [1m[92m  Downloaded[0m num-integer v0.1.46
+2026-12-02T10:40:27.0770722Z [1m[92m  Downloaded[0m num-bigint v0.4.6
+2026-12-02T10:40:27.0817392Z [1m[92m  Downloaded[0m nonempty v0.12.0
+2026-12-02T10:40:27.0829349Z [1m[92m  Downloaded[0m nom v8.0.0
+2026-12-02T10:40:27.0881544Z [1m[92m  Downloaded[0m nibble_vec v0.1.0
+2026-12-02T10:40:27.0894681Z [1m[92m  Downloaded[0m native-tls v0.2.14
+2026-12-02T10:40:27.0914415Z [1m[92m  Downloaded[0m multimap v0.10.1
+2026-12-02T10:40:27.0924800Z [1m[92m  Downloaded[0m mio v1.2.0
+2026-12-02T10:40:27.0983068Z [1m[92m  Downloaded[0m miniz_oxide v0.8.9
+2026-12-02T10:40:27.1007761Z [1m[92m  Downloaded[0m minimal-lexical v0.2.1
+2026-12-02T10:40:27.1052671Z [1m[92m  Downloaded[0m mime_guess v2.0.5
+2026-12-02T10:40:27.1069548Z [1m[92m  Downloaded[0m mime v0.3.17
+2026-12-02T10:40:27.1082623Z [1m[92m  Downloaded[0m memoffset v0.9.1
+2026-12-02T10:40:27.1094942Z [1m[92m  Downloaded[0m memmap2 v0.9.10
+2026-12-02T10:40:27.1112011Z [1m[92m  Downloaded[0m memchr v2.8.1
+2026-12-02T10:40:27.1165991Z [1m[92m  Downloaded[0m md5 v0.8.0
+2026-12-02T10:40:27.1176810Z [1m[92m  Downloaded[0m md-5 v0.11.0
+2026-12-02T10:40:27.1193028Z [1m[92m  Downloaded[0m logos-codegen v0.15.1
+2026-12-02T10:40:27.1244670Z [1m[92m  Downloaded[0m prodash v31.0.0
+2026-12-02T10:40:27.1283777Z [1m[92m  Downloaded[0m prettyplease v0.3.0
+2026-12-02T10:40:27.1318857Z [1m[92m  Downloaded[0m prettyplease v0.2.37
+2026-12-02T10:40:27.1353768Z [1m[92m  Downloaded[0m pretty_assertions v1.4.1
+2026-12-02T10:40:27.1371272Z [1m[92m  Downloaded[0m portable-pty v0.9.0
+2026-12-02T10:40:27.1389529Z [1m[92m  Downloaded[0m portable-atomic v1.13.1
+2026-12-02T10:40:27.1460173Z [1m[92m  Downloaded[0m png v0.18.0
+2026-12-02T10:40:27.1500155Z [1m[92m  Downloaded[0m pkcs8 v0.10.2
+2026-12-02T10:40:27.1528578Z [1m[92m  Downloaded[0m openssl-sys v0.9.117
+2026-12-02T10:40:27.1583745Z [1m[92m  Downloaded[0m num-conv v0.2.2
+2026-12-02T10:40:27.1592126Z [1m[92m  Downloaded[0m nu-ansi-term v0.50.3
+2026-12-02T10:40:27.1616301Z [1m[92m  Downloaded[0m maybe-async v0.2.10
+2026-12-02T10:40:27.1643560Z [1m[92m  Downloaded[0m matchers v0.2.0
+2026-12-02T10:40:27.1654278Z [1m[92m  Downloaded[0m maplit v1.0.2
+2026-12-02T10:40:27.1664059Z [1m[92m  Downloaded[0m lsp-types v0.97.0
+2026-12-02T10:40:27.1703614Z [1m[92m  Downloaded[0m lru-slab v0.1.2
+2026-12-02T10:40:27.1711811Z [1m[92m  Downloaded[0m lru v0.18.2
+2026-12-02T10:40:27.1723881Z [1m[92m  Downloaded[0m logos-derive v0.15.1
+2026-12-02T10:40:27.1732238Z [1m[92m  Downloaded[0m image-webp v0.2.4
+2026-12-02T10:40:27.1754649Z [1m[92m  Downloaded[0m image v0.25.9
+2026-12-02T10:40:27.1843982Z [1m[92m  Downloaded[0m idna v1.1.0
+2026-12-02T10:40:27.1878885Z [1m[92m  Downloaded[0m icu_properties_data v2.2.0
+2026-12-02T10:40:27.1986517Z [1m[92m  Downloaded[0m icu_plurals v2.2.0
+2026-12-02T10:40:27.2019930Z [1m[92m  Downloaded[0m icu_normalizer_data v2.2.0
+2026-12-02T10:40:27.2041462Z [1m[92m  Downloaded[0m icu_normalizer v2.2.0
+2026-12-02T10:40:27.2077251Z [1m[92m  Downloaded[0m icu_locale_data v2.2.0
+2026-12-02T10:40:27.2106016Z [1m[92m  Downloaded[0m icu_locale_core v2.2.0
+2026-12-02T10:40:27.2174438Z [1m[92m  Downloaded[0m psl-types v2.0.11
+2026-12-02T10:40:27.2184824Z [1m[92m  Downloaded[0m proc-macro2 v1.0.106
+2026-12-02T10:40:27.2213915Z [1m[92m  Downloaded[0m proc-macro-crate v3.5.0
+2026-12-02T10:40:27.2227587Z [1m[92m  Downloaded[0m prefix-trie v0.8.4
+2026-12-02T10:40:27.2267574Z [1m[92m  Downloaded[0m ppv-lite86 v0.2.21
+2026-12-02T10:40:27.2280869Z [1m[92m  Downloaded[0m powerfmt v0.2.0
+2026-12-02T10:40:27.2292142Z [1m[92m  Downloaded[0m potential_utf v0.1.4
+2026-12-02T10:40:27.2302204Z [1m[92m  Downloaded[0m postcard v1.1.3
+2026-12-02T10:40:27.2325480Z [1m[92m  Downloaded[0m pkg-config v0.3.32
+2026-12-02T10:40:27.2342600Z [1m[92m  Downloaded[0m pin-project-lite v0.2.17
+2026-12-02T10:40:27.2400059Z [1m[92m  Downloaded[0m percent-encoding v2.3.2
+2026-12-02T10:40:27.2409163Z [1m[92m  Downloaded[0m pem v3.0.6
+2026-12-02T10:40:27.2422984Z [1m[92m  Downloaded[0m paste v1.0.15
+2026-12-02T10:40:27.2454961Z [1m[92m  Downloaded[0m parking_lot_core v0.9.12
+2026-12-02T10:40:27.2475743Z [1m[92m  Downloaded[0m parking_lot v0.12.5
+2026-12-02T10:40:27.2500420Z [1m[92m  Downloaded[0m parking v2.2.1
+2026-12-02T10:40:27.2511547Z [1m[92m  Downloaded[0m pagable_derive v0.4.2
+2026-12-02T10:40:27.2521283Z [1m[92m  Downloaded[0m openssl-probe v0.1.6
+2026-12-02T10:40:27.2532623Z [1m[92m  Downloaded[0m openssl-macros v0.1.1
+2026-12-02T10:40:27.2540137Z [1m[92m  Downloaded[0m libc v0.2.186
+2026-12-02T10:40:27.2926210Z [1m[92m  Downloaded[0m jiff v0.2.38
+2026-12-02T10:40:27.3174824Z [1m[92m  Downloaded[0m indenter v0.3.4
+2026-12-02T10:40:27.3211928Z [1m[92m  Downloaded[0m idna_adapter v1.2.1
+2026-12-02T10:40:27.3222556Z [1m[92m  Downloaded[0m icu_provider v2.2.0
+2026-12-02T10:40:27.3259424Z [1m[92m  Downloaded[0m icu_properties v2.2.0
+2026-12-02T10:40:27.3282814Z [1m[92m  Downloaded[0m icu_plurals_data v2.2.0
+2026-12-02T10:40:27.3292545Z [1m[92m  Downloaded[0m icu_locale v2.2.0
+2026-12-02T10:40:27.3315729Z [1m[92m  Downloaded[0m icu_decimal_data v2.2.0
+2026-12-02T10:40:27.3329012Z [1m[92m  Downloaded[0m icu_decimal v2.2.0
+2026-12-02T10:40:27.3349140Z [1m[92m  Downloaded[0m csv v1.4.0
+2026-12-02T10:40:27.3556877Z [1m[92m  Downloaded[0m once_cell v1.21.4
+2026-12-02T10:40:27.3585639Z [1m[92m  Downloaded[0m num-traits v0.2.19
+2026-12-02T10:40:27.3614561Z [1m[92m  Downloaded[0m hkdf v0.13.0
+2026-12-02T10:40:27.3647670Z [1m[92m  Downloaded[0m hickory-resolver v0.26.3
+2026-12-02T10:40:27.3713036Z [1m[92m  Downloaded[0m hickory-proto v0.26.3
+2026-12-02T10:40:27.3819174Z [1m[92m  Downloaded[0m hickory-net v0.26.3
+2026-12-02T10:40:27.3869165Z [1m[92m  Downloaded[0m hashbrown v0.17.1
+2026-12-02T10:40:27.3921873Z [1m[92m  Downloaded[0m hashbrown v0.16.1
+2026-12-02T10:40:27.3979940Z [1m[92m  Downloaded[0m hashbrown v0.15.5
+2026-12-02T10:40:27.4033438Z [1m[92m  Downloaded[0m hashbrown v0.14.5
+2026-12-02T10:40:27.4085416Z [1m[92m  Downloaded[0m h2 v0.4.16
+2026-12-02T10:40:27.4153455Z [1m[92m  Downloaded[0m bstr v1.12.1
+2026-12-02T10:40:27.4230206Z [1m[92m  Downloaded[0m openssl-probe v0.2.1
+2026-12-02T10:40:27.4241820Z [1m[92m  Downloaded[0m oid-registry v0.8.1
+2026-12-02T10:40:27.4254282Z [1m[92m  Downloaded[0m log v0.4.29
+2026-12-02T10:40:27.4278245Z [1m[92m  Downloaded[0m lock_api v0.4.14
+2026-12-02T10:40:27.4290735Z [1m[92m  Downloaded[0m litrs v1.0.0
+2026-12-02T10:40:27.4319930Z [1m[92m  Downloaded[0m litemap v0.8.1
+2026-12-02T10:40:27.4341594Z [1m[92m  Downloaded[0m link-section v0.17.2
+2026-12-02T10:40:27.4380532Z [1m[92m  Downloaded[0m libloading v0.8.9
+2026-12-02T10:40:27.4402987Z [1m[92m  Downloaded[0m lazy_static v1.5.0
+2026-12-02T10:40:27.4420421Z [1m[92m  Downloaded[0m landlock v0.4.4
+2026-12-02T10:40:27.4444441Z [1m[92m  Downloaded[0m jobserver v0.1.34
+2026-12-02T10:40:27.4464125Z [1m[92m  Downloaded[0m jiff-core v0.1.1
+2026-12-02T10:40:27.4498696Z [1m[92m  Downloaded[0m itoa v1.0.17
+2026-12-02T10:40:27.4512803Z [1m[92m  Downloaded[0m itertools v0.15.0
+2026-12-02T10:40:27.4583869Z [1m[92m  Downloaded[0m itertools v0.14.0
+2026-12-02T10:40:27.4651983Z [1m[92m  Downloaded[0m itertools v0.13.0
+2026-12-02T10:40:27.4719043Z [1m[92m  Downloaded[0m is_terminal_polyfill v1.70.2
+2026-12-02T10:40:27.4728683Z [1m[92m  Downloaded[0m iri-string v0.7.10
+2026-12-02T10:40:27.4802579Z [1m[92m  Downloaded[0m ipnet v2.12.2
+2026-12-02T10:40:27.4819188Z [1m[92m  Downloaded[0m ident_case v1.0.1
+2026-12-02T10:40:27.4827537Z [1m[92m  Downloaded[0m hmac v0.13.0
+2026-12-02T10:40:27.4848749Z [1m[92m  Downloaded[0m heapless v0.8.0
+2026-12-02T10:40:27.4885893Z [1m[92m  Downloaded[0m hashlink v0.11.0
+2026-12-02T10:40:27.4903518Z [1m[92m  Downloaded[0m hashbrown v0.12.3
+2026-12-02T10:40:27.4940294Z [1m[92m  Downloaded[0m globset v0.4.18
+2026-12-02T10:40:27.4954815Z [1m[92m  Downloaded[0m gix-worktree-stream v0.32.0
+2026-12-02T10:40:27.4967415Z [1m[92m  Downloaded[0m chrono v0.4.45
+2026-12-02T10:40:27.5033514Z [1m[92m  Downloaded[0m blake3 v1.8.7
+2026-12-02T10:40:27.5112895Z [1m[92m  Downloaded[0m bindgen v0.73.0
+2026-12-02T10:40:27.5178770Z [1m[92m  Downloaded[0m bindgen v0.72.1
+2026-12-02T10:40:27.5244679Z [1m[92m  Downloaded[0m linktime-proc-macro v0.1.0
+2026-12-02T10:40:27.5255303Z [1m[92m  Downloaded[0m kstring v2.0.2
+2026-12-02T10:40:27.5270669Z [1m[92m  Downloaded[0m jiff-static v0.2.38
+2026-12-02T10:40:27.5279749Z [1m[92m  Downloaded[0m io-close v0.3.7
+2026-12-02T10:40:27.5289806Z [1m[92m  Downloaded[0m inventory v0.3.24
+2026-12-02T10:40:27.5310238Z [1m[92m  Downloaded[0m indexmap v2.14.2
+2026-12-02T10:40:27.5351970Z [1m[92m  Downloaded[0m indexmap v1.9.3
+2026-12-02T10:40:27.5383088Z [1m[92m  Downloaded[0m icu_collections v2.2.0
+2026-12-02T10:40:27.5444326Z [1m[92m  Downloaded[0m iana-time-zone v0.1.65
+2026-12-02T10:40:27.5471811Z [1m[92m  Downloaded[0m hyper-util v0.1.20
+2026-12-02T10:40:27.5531351Z [1m[92m  Downloaded[0m hyper-rustls v0.27.7
+2026-12-02T10:40:27.5554370Z [1m[92m  Downloaded[0m hyper v1.11.1
+2026-12-02T10:40:27.5622422Z [1m[92m  Downloaded[0m hybrid-array v0.4.15
+2026-12-02T10:40:27.5643921Z [1m[92m  Downloaded[0m httparse v1.10.1
+2026-12-02T10:40:27.5668280Z [1m[92m  Downloaded[0m http-body-util v0.1.3
+2026-12-02T10:40:27.5685488Z [1m[92m  Downloaded[0m http v1.5.0
+2026-12-02T10:40:27.5721136Z [1m[92m  Downloaded[0m hex v0.4.3
+2026-12-02T10:40:27.5736630Z [1m[92m  Downloaded[0m heck v0.5.0
+2026-12-02T10:40:27.5749367Z [1m[92m  Downloaded[0m hash32 v0.3.1
+2026-12-02T10:40:27.5763561Z [1m[92m  Downloaded[0m glob v0.3.3
+2026-12-02T10:40:27.5778060Z [1m[92m  Downloaded[0m gix-worktree v0.52.0
+2026-12-02T10:40:27.5793087Z [1m[92m  Downloaded[0m gix-utils v0.3.6
+2026-12-02T10:40:27.5805401Z [1m[92m  Downloaded[0m gix-url v0.36.2
+2026-12-02T10:40:27.5818664Z [1m[92m  Downloaded[0m gix-traverse v0.57.0
+2026-12-02T10:40:27.5835487Z [1m[92m  Downloaded[0m gix-transport v0.57.2
+2026-12-02T10:40:27.5871699Z [1m[92m  Downloaded[0m gix-trace v0.1.21
+2026-12-02T10:40:27.5881565Z [1m[92m  Downloaded[0m gix-tempfile v23.0.2
+2026-12-02T10:40:27.5894384Z [1m[92m  Downloaded[0m gix-submodule v0.30.0
+2026-12-02T10:40:27.5906262Z [1m[92m  Downloaded[0m gix-ref v0.63.0
+2026-12-02T10:40:27.5949020Z [1m[92m  Downloaded[0m gix-pack v0.70.0
+2026-12-02T10:40:27.6012719Z [1m[92m  Downloaded[0m gix-odb v0.80.0
+2026-12-02T10:40:27.6044407Z [1m[92m  Downloaded[0m gix-merge v0.16.0
+2026-12-02T10:40:27.6072553Z [1m[92m  Downloaded[0m gix-imara-diff v0.2.5
+2026-12-02T10:40:27.6091433Z [1m[92m  Downloaded[0m gix-hash v0.25.1
+2026-12-02T10:40:27.6105302Z [1m[92m  Downloaded[0m gix-filter v0.30.0
+2026-12-02T10:40:27.6130472Z [1m[92m  Downloaded[0m gix-features v0.48.1
+2026-12-02T10:40:27.6154248Z [1m[92m  Downloaded[0m gix-dir v0.25.0
+2026-12-02T10:40:27.6169074Z [1m[92m  Downloaded[0m gix-diff v0.63.0
+2026-12-02T10:40:27.6195995Z [1m[92m  Downloaded[0m gix-config v0.56.0
+2026-12-02T10:40:27.6238993Z [1m[92m  Downloaded[0m gix-commitgraph v0.37.1
+2026-12-02T10:40:27.6253855Z [1m[92m  Downloaded[0m gix-blame v0.13.0
+2026-12-02T10:40:27.6271260Z [1m[92m  Downloaded[0m gix-attributes v0.33.2
+2026-12-02T10:40:27.6290950Z [1m[92m  Downloaded[0m gix v0.83.0
+2026-12-02T10:40:27.6473861Z [1m[92m  Downloaded[0m gif v0.14.1
+2026-12-02T10:40:27.6492844Z [1m[92m  Downloaded[0m getrandom v0.4.3
+2026-12-02T10:40:27.6538830Z [1m[92m  Downloaded[0m getrandom v0.3.4
+2026-12-02T10:40:27.6576808Z [1m[92m  Downloaded[0m futures-util v0.3.34
+2026-12-02T10:40:27.6726083Z [1m[92m  Downloaded[0m futures-channel v0.3.34
+2026-12-02T10:40:27.6746870Z [1m[92m  Downloaded[0m futures v0.3.31
+2026-12-02T10:40:27.6801713Z [1m[92m  Downloaded[0m fluent-uri v0.1.4
+2026-12-02T10:40:27.6824536Z [1m[92m  Downloaded[0m flate2 v1.1.8
+2026-12-02T10:40:27.6872862Z [1m[92m  Downloaded[0m fdeflate v0.3.7
+2026-12-02T10:40:27.6894166Z [1m[92m  Downloaded[0m fancy-regex v0.16.2
+2026-12-02T10:40:27.6925461Z [1m[92m  Downloaded[0m darling_core v0.23.0
+2026-12-02T10:40:27.6980332Z [1m[92m  Downloaded[0m crossbeam-channel v0.5.15
+2026-12-02T10:40:27.7021796Z [1m[92m  Downloaded[0m cookie v0.18.3
+2026-12-02T10:40:27.7049513Z [1m[92m  Downloaded[0m const_format v0.2.35
+2026-12-02T10:40:27.7102224Z [1m[92m  Downloaded[0m clap_builder v4.5.58
+2026-12-02T10:40:27.7164717Z [1m[92m  Downloaded[0m cc v1.2.55
+2026-12-02T10:40:27.7193635Z [1m[92m  Downloaded[0m bytes v1.12.1
+2026-12-02T10:40:27.7240060Z [1m[92m  Downloaded[0m bumpalo v3.19.1
+2026-12-02T10:40:27.7271762Z [1m[92m  Downloaded[0m borsh v1.6.0
+2026-12-02T10:40:27.7343779Z [1m[92m  Downloaded[0m aws-lc-rs v1.18.1
+2026-12-02T10:40:27.7450966Z [1m[92m  Downloaded[0m allocator-api2 v0.2.21
+2026-12-02T10:40:27.7476070Z [1m[92m  Downloaded[0m httpdate v1.0.3
+2026-12-02T10:40:27.7487821Z [1m[92m  Downloaded[0m http-range-header v0.4.2
+2026-12-02T10:40:27.7497875Z [1m[92m  Downloaded[0m http-body v1.0.1
+2026-12-02T10:40:27.7507563Z [1m[92m  Downloaded[0m home v0.5.12
+2026-12-02T10:40:27.7517283Z [1m[92m  Downloaded[0m gix-worktree-state v0.30.0
+2026-12-02T10:40:27.7530650Z [1m[92m  Downloaded[0m gix-validate v0.11.4
+2026-12-02T10:40:27.7543687Z [1m[92m  Downloaded[0m gix-status v0.30.0
+2026-12-02T10:40:27.7563876Z [1m[92m  Downloaded[0m gix-shallow v0.12.1
+2026-12-02T10:40:27.7573739Z [1m[92m  Downloaded[0m gix-revwalk v0.31.0
+2026-12-02T10:40:27.7585763Z [1m[92m  Downloaded[0m gix-revision v0.45.0
+2026-12-02T10:40:27.7604798Z [1m[92m  Downloaded[0m gix-refspec v0.41.0
+2026-12-02T10:40:27.7621420Z [1m[92m  Downloaded[0m gix-protocol v0.61.0
+2026-12-02T10:40:27.7651973Z [1m[92m  Downloaded[0m gix-pathspec v0.18.1
+2026-12-02T10:40:27.7666762Z [1m[92m  Downloaded[0m gix-path v0.12.6
+2026-12-02T10:40:27.7684575Z [1m[92m  Downloaded[0m gix-packetline v0.21.5
+2026-12-02T10:40:27.7702970Z [1m[92m  Downloaded[0m gix-index v0.51.0
+2026-12-02T10:40:27.7738429Z [1m[92m  Downloaded[0m gix-ignore v0.21.1
+2026-12-02T10:40:27.7748662Z [1m[92m  Downloaded[0m gix-hashtable v0.15.2
+2026-12-02T10:40:27.7757539Z [1m[92m  Downloaded[0m gix-glob v0.26.1
+2026-12-02T10:40:27.7770616Z [1m[92m  Downloaded[0m gix-fs v0.21.2
+2026-12-02T10:40:27.7785671Z [1m[92m  Downloaded[0m gix-error v0.2.5
+2026-12-02T10:40:27.7801036Z [1m[92m  Downloaded[0m gix-discover v0.51.0
+2026-12-02T10:40:27.7815827Z [1m[92m  Downloaded[0m gix-config-value v0.18.1
+2026-12-02T10:40:27.7829857Z [1m[92m  Downloaded[0m gix-bitmap v0.3.3
+2026-12-02T10:40:27.7838876Z [1m[92m  Downloaded[0m gix-archive v0.32.0
+2026-12-02T10:40:27.7849335Z [1m[92m  Downloaded[0m fxhash v0.2.1
+2026-12-02T10:40:27.7856071Z [1m[92m  Downloaded[0m futures-task v0.3.34
+2026-12-02T10:40:27.7867675Z [1m[92m  Downloaded[0m futures-sink v0.3.34
+2026-12-02T10:40:27.7876281Z [1m[92m  Downloaded[0m futures-io v0.3.34
+2026-12-02T10:40:27.7884295Z [1m[92m  Downloaded[0m futures-executor v0.3.34
+2026-12-02T10:40:27.7897563Z [1m[92m  Downloaded[0m futures-core v0.3.34
+2026-12-02T10:40:27.7910640Z [1m[92m  Downloaded[0m fs_extra v1.3.0
+2026-12-02T10:40:27.7926792Z [1m[92m  Downloaded[0m foreign-types v0.3.2
+2026-12-02T10:40:27.7933797Z [1m[92m  Downloaded[0m foldhash v0.2.0
+2026-12-02T10:40:27.7946314Z [1m[92m  Downloaded[0m foldhash v0.1.5
+2026-12-02T10:40:27.7958288Z [1m[92m  Downloaded[0m fnv v1.0.7
+2026-12-02T10:40:27.7966857Z [1m[92m  Downloaded[0m flume v0.12.0
+2026-12-02T10:40:27.8000621Z [1m[92m  Downloaded[0m filetime v0.2.27
+2026-12-02T10:40:27.8016813Z [1m[92m  Downloaded[0m filedescriptor v0.8.3
+2026-12-02T10:40:27.8026095Z [1m[92m  Downloaded[0m fd-lock v4.0.4
+2026-12-02T10:40:27.8050171Z [1m[92m  Downloaded[0m fastrand v2.5.0
+2026-12-02T10:40:27.8063747Z [1m[92m  Downloaded[0m faster-hex v0.10.0
+2026-12-02T10:40:27.8078282Z [1m[92m  Downloaded[0m event-listener v5.4.2
+2026-12-02T10:40:27.8095379Z [1m[92m  Downloaded[0m erased-serde v0.4.10
+2026-12-02T10:40:27.8119024Z [1m[92m  Downloaded[0m erased-serde v0.3.31
+2026-12-02T10:40:27.8140369Z [1m[92m  Downloaded[0m env_logger v0.11.9
+2026-12-02T10:40:27.8161629Z [1m[92m  Downloaded[0m env_filter v1.0.0
+2026-12-02T10:40:27.8174636Z [1m[92m  Downloaded[0m enumflags2 v0.7.12
+2026-12-02T10:40:27.8187631Z [1m[92m  Downloaded[0m darling v0.23.0
+2026-12-02T10:40:27.8240714Z [1m[92m  Downloaded[0m ctutils v0.4.8
+2026-12-02T10:40:27.8261694Z [1m[92m  Downloaded[0m ctor v1.0.6
+2026-12-02T10:40:27.8285566Z [1m[92m  Downloaded[0m csv-core v0.1.13
+2026-12-02T10:40:27.8298187Z [1m[92m  Downloaded[0m crossbeam-utils v0.8.21
+2026-12-02T10:40:27.8324167Z [1m[92m  Downloaded[0m crossbeam-epoch v0.9.20
+2026-12-02T10:40:27.8347985Z [1m[92m  Downloaded[0m crc32fast v1.5.0
+2026-12-02T10:40:27.8366071Z [1m[92m  Downloaded[0m cookie_store v0.22.1
+2026-12-02T10:40:27.8387461Z [1m[92m  Downloaded[0m constant_time_eq v0.4.2
+2026-12-02T10:40:27.8407536Z [1m[92m  Downloaded[0m const-oid v0.10.2
+2026-12-02T10:40:27.8430624Z [1m[92m  Downloaded[0m const-oid v0.9.6
+2026-12-02T10:40:27.8448907Z [1m[92m  Downloaded[0m cmov v0.5.4
+2026-12-02T10:40:27.8466069Z [1m[92m  Downloaded[0m cmake v0.1.57
+2026-12-02T10:40:27.8479340Z [1m[92m  Downloaded[0m clap_derive v4.5.55
+2026-12-02T10:40:27.8500007Z [1m[92m  Downloaded[0m clap v4.5.58
+2026-12-02T10:40:27.8593015Z [1m[92m  Downloaded[0m chardetng v0.1.17
+2026-12-02T10:40:27.8609635Z [1m[92m  Downloaded[0m byteorder v1.5.0
+2026-12-02T10:40:27.8625565Z [1m[92m  Downloaded[0m bytemuck_derive v1.10.2
+2026-12-02T10:40:27.8637923Z [1m[92m  Downloaded[0m bytemuck v1.25.0
+2026-12-02T10:40:27.8669100Z [1m[92m  Downloaded[0m bitflags v2.13.2
+2026-12-02T10:40:27.8712837Z [1m[92m  Downloaded[0m anstream v0.6.21
+2026-12-02T10:40:27.8731967Z [1m[92m  Downloaded[0m annotate-snippets v0.9.2
+2026-12-02T10:40:27.8771533Z [1m[92m  Downloaded[0m aho-corasick v1.1.4
+2026-12-02T10:40:27.8822341Z [1m[92m  Downloaded[0m gix-quote v0.7.2
+2026-12-02T10:40:27.8831815Z [1m[92m  Downloaded[0m gix-negotiate v0.31.0
+2026-12-02T10:40:27.8842769Z [1m[92m  Downloaded[0m gix-lock v23.0.1
+2026-12-02T10:40:27.8853934Z [1m[92m  Downloaded[0m gix-date v0.15.6
+2026-12-02T10:40:27.8869282Z [1m[92m  Downloaded[0m gix-command v0.9.2
+2026-12-02T10:40:27.8878544Z [1m[92m  Downloaded[0m gix-chunk v0.7.3
+2026-12-02T10:40:27.8889484Z [1m[92m  Downloaded[0m gix-actor v0.41.2
+2026-12-02T10:40:27.8900740Z [1m[92m  Downloaded[0m generic-array v0.14.7
+2026-12-02T10:40:27.8914381Z [1m[92m  Downloaded[0m futures-macro v0.3.34
+2026-12-02T10:40:27.8924522Z [1m[92m  Downloaded[0m futures-intrusive v0.5.0
+2026-12-02T10:40:27.8967653Z [1m[92m  Downloaded[0m form_urlencoded v1.2.3
+2026-12-02T10:40:27.8975497Z [1m[92m  Downloaded[0m foreign-types-shared v0.1.1
+2026-12-02T10:40:27.8981692Z [1m[92m  Downloaded[0m find-msvc-tools v0.1.9
+2026-12-02T10:40:27.8997359Z [1m[92m  Downloaded[0m event-listener-strategy v0.5.4
+2026-12-02T10:40:27.9008381Z [1m[92m  Downloaded[0m errno v0.3.14
+2026-12-02T10:40:27.9023457Z [1m[92m  Downloaded[0m equivalent v1.0.2
+2026-12-02T10:40:27.9032925Z [1m[92m  Downloaded[0m enumflags2_derive v0.7.12
+2026-12-02T10:40:27.9040527Z [1m[92m  Downloaded[0m endian-type v0.2.0
+2026-12-02T10:40:27.9047870Z [1m[92m  Downloaded[0m encoding_rs v0.8.35
+2026-12-02T10:40:27.9244521Z [1m[92m  Downloaded[0m either v1.15.0
+2026-12-02T10:40:27.9258450Z [1m[92m  Downloaded[0m ed25519 v2.2.3
+2026-12-02T10:40:27.9275629Z [1m[92m  Downloaded[0m dyn-clone v1.0.20
+2026-12-02T10:40:27.9291819Z [1m[92m  Downloaded[0m downcast-rs v1.2.1
+2026-12-02T10:40:27.9304740Z [1m[92m  Downloaded[0m document-features v0.2.12
+2026-12-02T10:40:27.9316865Z [1m[92m  Downloaded[0m displaydoc v0.2.5
+2026-12-02T10:40:27.9345986Z [1m[92m  Downloaded[0m display_container v0.9.0
+2026-12-02T10:40:27.9351248Z [1m[92m  Downloaded[0m digest v0.11.3
+2026-12-02T10:40:27.9374239Z [1m[92m  Downloaded[0m diff v0.1.13
+2026-12-02T10:40:27.9400592Z [1m[92m  Downloaded[0m derive_more-impl v1.0.0
+2026-12-02T10:40:27.9446618Z [1m[92m  Downloaded[0m derive_more v1.0.0
+2026-12-02T10:40:27.9542254Z [1m[92m  Downloaded[0m deranged v0.5.9
+2026-12-02T10:40:27.9556042Z [1m[92m  Downloaded[0m der-parser v10.0.0
+2026-12-02T10:40:27.9590239Z [1m[92m  Downloaded[0m data-encoding v2.10.0
+2026-12-02T10:40:27.9600047Z [1m[92m  Downloaded[0m dashmap v6.2.1
+2026-12-02T10:40:27.9624929Z [1m[92m  Downloaded[0m curve25519-dalek-derive v0.1.1
+2026-12-02T10:40:27.9634850Z [1m[92m  Downloaded[0m crypto-common v0.1.7
+2026-12-02T10:40:27.9643634Z [1m[92m  Downloaded[0m crossbeam-deque v0.8.6
+2026-12-02T10:40:27.9657184Z [1m[92m  Downloaded[0m critical-section v1.2.0
+2026-12-02T10:40:27.9672631Z [1m[92m  Downloaded[0m crc v3.4.0
+2026-12-02T10:40:27.9688905Z [1m[92m  Downloaded[0m cpufeatures v0.3.0
+2026-12-02T10:40:27.9702868Z [1m[92m  Downloaded[0m convert_case v0.6.0
+2026-12-02T10:40:27.9716063Z [1m[92m  Downloaded[0m const_format_proc_macros v0.2.34
+2026-12-02T10:40:27.9738530Z [1m[92m  Downloaded[0m clap_lex v1.0.0
+2026-12-02T10:40:27.9748939Z [1m[92m  Downloaded[0m chacha20 v0.10.0
+2026-12-02T10:40:27.9772280Z [1m[92m  Downloaded[0m cfg_aliases v0.2.1
+2026-12-02T10:40:27.9782121Z [1m[92m  Downloaded[0m block-buffer v0.10.4
+2026-12-02T10:40:27.9792149Z [1m[92m  Downloaded[0m endian-type v0.1.2
+2026-12-02T10:40:27.9797823Z [1m[92m  Downloaded[0m ed25519-dalek v2.2.0
+2026-12-02T10:40:27.9828321Z [1m[92m  Downloaded[0m dupe_derive v0.9.1
+2026-12-02T10:40:27.9837281Z [1m[92m  Downloaded[0m dupe v0.9.1
+2026-12-02T10:40:27.9845474Z [1m[92m  Downloaded[0m dunce v1.0.5
+2026-12-02T10:40:27.9853928Z [1m[92m  Downloaded[0m dotenvy v0.15.7
+2026-12-02T10:40:27.9882238Z [1m[92m  Downloaded[0m dirs v6.0.0
+2026-12-02T10:40:27.9894967Z [1m[92m  Downloaded[0m digest v0.10.7
+2026-12-02T10:40:27.9912817Z [1m[92m  Downloaded[0m derivative v2.2.0
+2026-12-02T10:40:27.9991989Z [1m[92m  Downloaded[0m der v0.7.10
+2026-12-02T10:40:28.0044308Z [1m[92m  Downloaded[0m defmt-macros v1.2.0
+2026-12-02T10:40:28.0080186Z [1m[92m  Downloaded[0m defmt v1.2.0
+2026-12-02T10:40:28.0131175Z [1m[92m  Downloaded[0m debugserver-types v0.5.0
+2026-12-02T10:40:28.0142057Z [1m[92m  Downloaded[0m darling_macro v0.23.0
+2026-12-02T10:40:28.0148789Z [1m[92m  Downloaded[0m colorchoice v1.0.4
+2026-12-02T10:40:28.0158123Z [1m[92m  Downloaded[0m color_quant v1.1.0
+2026-12-02T10:40:28.0168293Z [1m[92m  Downloaded[0m cobs v0.3.0
+2026-12-02T10:40:28.0182244Z [1m[92m  Downloaded[0m clang-sys v1.8.1
+2026-12-02T10:40:28.0205246Z [1m[92m  Downloaded[0m cexpr v0.6.0
+2026-12-02T10:40:28.0223459Z [1m[92m  Downloaded[0m byteorder-lite v0.1.0
+2026-12-02T10:40:28.0233453Z [1m[92m  Downloaded[0m bs58 v0.5.1
+2026-12-02T10:40:28.0255081Z [1m[92m  Downloaded[0m block-buffer v0.12.0
+2026-12-02T10:40:28.0267108Z [1m[92m  Downloaded[0m bitflags v1.3.2
+2026-12-02T10:40:28.0298757Z [1m[92m  Downloaded[0m bit-vec v0.8.0
+2026-12-02T10:40:28.0314531Z [1m[92m  Downloaded[0m bit-set v0.8.0
+2026-12-02T10:40:28.0327064Z [1m[92m  Downloaded[0m base64 v0.22.1
+2026-12-02T10:40:28.0363982Z [1m[92m  Downloaded[0m atomic-waker v1.1.2
+2026-12-02T10:40:28.0375763Z [1m[92m  Downloaded[0m async-lock v3.4.2
+2026-12-02T10:40:28.0396917Z [1m[92m  Downloaded[0m asn1-rs v0.7.1
+2026-12-02T10:40:28.0463617Z [1m[92m  Downloaded[0m arrayvec v0.7.8
+2026-12-02T10:40:28.0483592Z [1m[92m  Downloaded[0m arc-swap v1.9.0
+2026-12-02T10:40:28.0522374Z [1m[92m  Downloaded[0m anyhow v1.0.103
+2026-12-02T10:40:28.0562042Z [1m[92m  Downloaded[0m embedded-io v0.4.0
+2026-12-02T10:40:28.0578708Z [1m[92m  Downloaded[0m dirs-sys v0.5.0
+2026-12-02T10:40:28.0589580Z [1m[92m  Downloaded[0m crypto-common v0.2.2
+2026-12-02T10:40:28.0600512Z [1m[92m  Downloaded[0m crossbeam-queue v0.3.12
+2026-12-02T10:40:28.0612762Z [1m[92m  Downloaded[0m crc-catalog v2.4.0
+2026-12-02T10:40:28.0624345Z [1m[92m  Downloaded[0m cmp_any v0.8.1
+2026-12-02T10:40:28.0631575Z [1m[92m  Downloaded[0m cfg_aliases v0.1.1
+2026-12-02T10:40:28.0639839Z [1m[92m  Downloaded[0m cfg-if v1.0.4
+2026-12-02T10:40:28.0652508Z [1m[92m  Downloaded[0m base64ct v1.8.3
+2026-12-02T10:40:28.0677416Z [1m[92m  Downloaded[0m async-trait v0.1.92
+2026-12-02T10:40:28.0713629Z [1m[92m  Downloaded[0m anstyle-parse v0.2.7
+2026-12-02T10:40:28.0728899Z [1m[92m  Downloaded[0m anstyle v1.0.13
+2026-12-02T10:40:28.0742648Z [1m[92m  Downloaded[0m clru v0.6.3
+2026-12-02T10:40:28.0755178Z [1m[92m  Downloaded[0m asn1-rs-derive v0.6.0
+2026-12-02T10:40:28.0765542Z [1m[92m  Downloaded[0m atomic v0.5.3
+2026-12-02T10:40:28.0775795Z [1m[92m  Downloaded[0m asynk-strim v0.1.5
+2026-12-02T10:40:28.0786730Z [1m[92m  Downloaded[0m asn1-rs-impl v0.2.0
+2026-12-02T10:40:28.0793396Z [1m[92m  Downloaded[0m allocative_derive v0.3.6
+2026-12-02T10:40:28.0799989Z [1m[92m  Downloaded[0m ahash v0.8.12
+2026-12-02T10:40:28.0822924Z [1m[92m  Downloaded[0m atoi v2.0.0
+2026-12-02T10:40:28.0835977Z [1m[92m  Downloaded[0m anstyle-query v1.1.5
+2026-12-02T10:40:28.0846872Z [1m[92m  Downloaded[0m allocative v0.3.6
+2026-12-02T10:40:28.0888901Z [1m[92m  Downloaded[0m Inflector v0.11.4
+2026-12-02T10:40:28.2937157Z [1m[92m   Compiling[0m proc-macro2 v1.0.106
+2026-12-02T10:40:28.2938147Z [1m[92m   Compiling[0m unicode-ident v1.0.22
+2026-12-02T10:40:28.2964173Z [1m[92m   Compiling[0m quote v1.0.45
+2026-12-02T10:40:28.2965353Z [1m[92m   Compiling[0m serde v1.0.229
+2026-12-02T10:40:28.3995308Z [1m[92m   Compiling[0m serde_core v1.0.229
+2026-12-02T10:40:28.7675106Z [1m[92m    Checking[0m cfg-if v1.0.4
+2026-12-02T10:40:28.7834829Z [1m[92m   Compiling[0m libc v0.2.186
+2026-12-02T10:40:28.8134596Z [1m[92m    Checking[0m memchr v2.8.1
+2026-12-02T10:40:29.4734503Z [1m[92m   Compiling[0m syn v2.0.117
+2026-12-02T10:40:29.5194635Z [1m[92m   Compiling[0m syn v3.0.3
+2026-12-02T10:40:30.6009048Z [1m[92m   Compiling[0m parking_lot_core v0.9.12
+2026-12-02T10:40:30.9754701Z [1m[92m    Checking[0m scopeguard v1.2.0
+2026-12-02T10:40:31.0365828Z [1m[92m    Checking[0m lock_api v0.4.14
+2026-12-02T10:40:31.2454663Z [1m[92m   Compiling[0m thiserror v2.0.21
+2026-12-02T10:40:31.5704809Z [1m[92m   Compiling[0m portable-atomic v1.13.1
+2026-12-02T10:40:32.2226639Z [1m[92m    Checking[0m critical-section v1.2.0
+2026-12-02T10:40:32.2914743Z [1m[92m   Compiling[0m version_check v0.9.5
+2026-12-02T10:40:32.4765069Z [1m[92m    Checking[0m once_cell v1.21.4
+2026-12-02T10:40:32.5754862Z [1m[92m   Compiling[0m shlex v1.3.0
+2026-12-02T10:40:32.6291786Z [1m[92m    Checking[0m itoa v1.0.17
+2026-12-02T10:40:32.7361486Z [1m[92m   Compiling[0m jobserver v0.1.34
+2026-12-02T10:40:32.7505054Z [1m[92m   Compiling[0m find-msvc-tools v0.1.9
+2026-12-02T10:40:32.9714917Z [1m[92m   Compiling[0m cc v1.2.55
+2026-12-02T10:40:33.0715434Z [1m[92m    Checking[0m aho-corasick v1.1.4
+2026-12-02T10:40:33.9404937Z [1m[92m    Checking[0m regex-syntax v0.8.11
+2026-12-02T10:40:34.0464737Z [1m[92m   Compiling[0m serde_derive v1.0.229
+2026-12-02T10:40:34.8565592Z [1m[92m   Compiling[0m thiserror-impl v2.0.21
+2026-12-02T10:40:35.2954676Z [1m[92m   Compiling[0m synstructure v0.13.2
+2026-12-02T10:40:35.7291475Z [1m[92m    Checking[0m regex-automata v0.4.18
+2026-12-02T10:40:35.8510161Z [1m[92m    Checking[0m rand_core v0.10.1
+2026-12-02T10:40:35.9594520Z [1m[92m   Compiling[0m getrandom v0.4.3
+2026-12-02T10:40:36.2881884Z [1m[92m    Checking[0m equivalent v1.0.2
+2026-12-02T10:40:36.3214692Z [1m[92m    Checking[0m pin-project-lite v0.2.17
+2026-12-02T10:40:36.3424632Z [1m[92m    Checking[0m log v0.4.29
+2026-12-02T10:40:36.3814691Z [1m[92m    Checking[0m typenum v1.20.0
+2026-12-02T10:40:36.4924690Z [1m[92m    Checking[0m stable_deref_trait v1.2.1
+2026-12-02T10:40:36.5434973Z [1m[92m    Checking[0m allocator-api2 v0.2.21
+2026-12-02T10:40:36.8734610Z [1m[92m   Compiling[0m zmij v1.0.19
+2026-12-02T10:40:37.0754671Z [1m[92m    Checking[0m foldhash v0.2.0
+2026-12-02T10:40:37.2254454Z [1m[92m   Compiling[0m displaydoc v0.2.5
+2026-12-02T10:40:37.3922945Z [1m[92m    Checking[0m bitflags v2.13.2
+2026-12-02T10:40:37.8604654Z [1m[92m    Checking[0m hashbrown v0.17.1
+2026-12-02T10:40:37.8984635Z [1m[92m    Checking[0m smallvec v1.15.1
+2026-12-02T10:40:38.1514785Z [1m[92m   Compiling[0m pkg-config v0.3.32
+2026-12-02T10:40:38.2444512Z [1m[92m    Checking[0m parking_lot v0.12.5
+2026-12-02T10:40:38.2595102Z [1m[92m   Compiling[0m zerofrom-derive v0.1.6
+2026-12-02T10:40:38.4264869Z [1m[92m   Compiling[0m generic-array v0.14.7
+2026-12-02T10:40:38.4604797Z [1m[92m    Checking[0m bytes v1.12.1
+2026-12-02T10:40:38.6854810Z [1m[92m   Compiling[0m autocfg v1.5.0
+2026-12-02T10:40:38.8644711Z [1m[92m    Checking[0m futures-core v0.3.34
+2026-12-02T10:40:38.9494734Z [1m[92m   Compiling[0m yoke-derive v0.8.2
+2026-12-02T10:40:39.0534711Z [1m[92m    Checking[0m errno v0.3.14
+2026-12-02T10:40:39.1984586Z [1m[92m    Checking[0m signal-hook-registry v1.4.8
+2026-12-02T10:40:39.3304693Z [1m[92m   Compiling[0m tokio-macros v2.7.0
+2026-12-02T10:40:39.4734546Z [1m[92m    Checking[0m socket2 v0.6.5
+2026-12-02T10:40:39.7583731Z [1m[92m    Checking[0m mio v1.2.0
+2026-12-02T10:40:40.0472338Z [1m[92m    Checking[0m tokio v1.53.3
+2026-12-02T10:40:40.0623916Z [1m[92m   Compiling[0m serde_json v1.0.154
+2026-12-02T10:40:40.2325183Z [1m[92m    Checking[0m futures-sink v0.3.34
+2026-12-02T10:40:41.2216689Z [1m[92m   Compiling[0m zerovec-derive v0.11.3
+2026-12-02T10:40:42.0564659Z [1m[92m   Compiling[0m tracing-attributes v0.1.31
+2026-12-02T10:40:43.0074824Z [1m[92m    Checking[0m fastrand v2.5.0
+2026-12-02T10:40:43.1523745Z [1m[92m   Compiling[0m num-conv v0.2.2
+2026-12-02T10:40:43.2994780Z [1m[92m   Compiling[0m time-core v0.1.9
+2026-12-02T10:40:43.3685365Z [1m[92m    Checking[0m tracing-core v0.1.36
+2026-12-02T10:40:43.4849721Z [1m[92m   Compiling[0m time-macros v0.2.32
+2026-12-02T10:40:44.1744780Z [1m[92m    Checking[0m percent-encoding v2.3.2
+2026-12-02T10:40:44.2988190Z [1m[92m   Compiling[0m either v1.15.0
+2026-12-02T10:40:44.3244458Z [1m[92m   Compiling[0m num-traits v0.2.19
+2026-12-02T10:40:44.5554741Z [1m[92m    Checking[0m bstr v1.12.1
+2026-12-02T10:40:44.9434560Z [1m[92m   Compiling[0m crossbeam-utils v0.8.21
+2026-12-02T10:40:45.1320749Z [1m[92m   Compiling[0m glob v0.3.3
+2026-12-02T10:40:45.1614717Z [1m[92m    Checking[0m zeroize v1.9.1
+2026-12-02T10:40:45.1774628Z [1m[92m    Checking[0m slab v0.4.12
+2026-12-02T10:40:45.4705194Z [1m[92m   Compiling[0m clang-sys v1.8.1
+2026-12-02T10:40:45.6558543Z [1m[92m    Checking[0m block-buffer v0.10.4
+2026-12-02T10:40:45.7116796Z [1m[92m    Checking[0m crypto-common v0.1.7
+2026-12-02T10:40:45.7424659Z [1m[92m    Checking[0m tracing v0.1.44
+2026-12-02T10:40:45.7904763Z [1m[92m   Compiling[0m prettyplease v0.2.37
+2026-12-02T10:40:45.9094861Z [1m[92m    Checking[0m digest v0.10.7
+2026-12-02T10:40:45.9574807Z [1m[92m   Compiling[0m regex v1.13.1
+2026-12-02T10:40:46.0558218Z [1m[92m    Checking[0m futures-channel v0.3.34
+2026-12-02T10:40:46.2032740Z [1m[92m    Checking[0m deranged v0.5.9
+2026-12-02T10:40:46.2474604Z [1m[92m    Checking[0m tinyvec_macros v0.1.1
+2026-12-02T10:40:46.2954468Z [1m[92m   Compiling[0m minimal-lexical v0.2.1
+2026-12-02T10:40:46.4104476Z [1m[92m    Checking[0m cpufeatures v0.2.17
+2026-12-02T10:40:46.5129926Z [1m[92m    Checking[0m powerfmt v0.2.0
+2026-12-02T10:40:46.6366496Z [1m[92m   Compiling[0m nom v7.1.3
+2026-12-02T10:40:46.6554386Z [1m[92m    Checking[0m tinyvec v1.10.0
+2026-12-02T10:40:47.0103488Z [1m[92m   Compiling[0m libloading v0.8.9
+2026-12-02T10:40:47.1774967Z [1m[92m   Compiling[0m futures-macro v0.3.34
+2026-12-02T10:40:47.2185991Z [1m[92m   Compiling[0m bindgen v0.72.1
+2026-12-02T10:40:47.4016113Z [1m[92m    Checking[0m time v0.3.55
+2026-12-02T10:40:47.4164488Z [1m[92m    Checking[0m futures-task v0.3.34
+2026-12-02T10:40:47.5284517Z [1m[92m    Checking[0m futures-io v0.3.34
+2026-12-02T10:40:47.9004939Z [1m[92m    Checking[0m futures-util v0.3.34
+2026-12-02T10:40:48.5609150Z [1m[92m   Compiling[0m cexpr v0.6.0
+2026-12-02T10:40:49.3745036Z [1m[92m   Compiling[0m itertools v0.13.0
+2026-12-02T10:40:50.5454670Z [1m[92m    Checking[0m indexmap v2.14.2
+2026-12-02T10:40:50.6534999Z [1m[92m   Compiling[0m rustc-hash v2.1.1
+2026-12-02T10:40:50.8674677Z [1m[92m    Checking[0m tokio-util v0.7.20
+2026-12-02T10:40:51.2538630Z [1m[92m   Compiling[0m crc32fast v1.5.0
+2026-12-02T10:40:51.4271943Z [1m[92m    Checking[0m byteorder v1.5.0
+2026-12-02T10:40:51.4844978Z [1m[92m    Checking[0m form_urlencoded v1.2.3
+2026-12-02T10:40:51.5784563Z [1m[92m    Checking[0m zerofrom v0.1.6
+2026-12-02T10:40:51.6144777Z [1m[92m   Compiling[0m icu_normalizer_data v2.2.0
+2026-12-02T10:40:51.6645013Z [1m[92m   Compiling[0m icu_properties_data v2.2.0
+2026-12-02T10:40:51.7765499Z [1m[92m    Checking[0m yoke v0.8.2
+2026-12-02T10:40:51.9625028Z [1m[92m   Compiling[0m cmake v0.1.57
+2026-12-02T10:40:52.2454577Z [1m[92m   Compiling[0m fs_extra v1.3.0
+2026-12-02T10:40:52.3195256Z [1m[92m   Compiling[0m dunce v1.0.5
+2026-12-02T10:40:52.3903047Z [1m[92m    Checking[0m cpufeatures v0.3.0
+2026-12-02T10:40:52.4504643Z [1m[92m    Checking[0m zerovec v0.11.6
+2026-12-02T10:40:52.5290765Z [1m[92m    Checking[0m gix-trace v0.1.21
+2026-12-02T10:40:52.6144598Z [1m[92m    Checking[0m writeable v0.6.2
+2026-12-02T10:40:52.7724835Z [1m[92m   Compiling[0m unicode-xid v0.2.6
+2026-12-02T10:40:52.8604707Z [1m[92m    Checking[0m gix-validate v0.11.4
+2026-12-02T10:40:53.0192212Z [1m[92m    Checking[0m ipnet v2.12.2
+2026-12-02T10:40:53.2865045Z [1m[92m    Checking[0m jiff-core v0.1.1
+2026-12-02T10:40:53.3195019Z [1m[92m   Compiling[0m aws-lc-rs v1.18.1
+2026-12-02T10:40:53.3524485Z [1m[92m    Checking[0m gix-path v0.12.6
+2026-12-02T10:40:53.5184895Z [1m[92m    Checking[0m unicode-normalization v0.1.25
+2026-12-02T10:40:53.5368373Z [1m[92m    Checking[0m rustls-pki-types v1.14.0
+2026-12-02T10:40:53.8444658Z [1m[92m   Compiling[0m ring v0.17.14
+2026-12-02T10:40:53.9260495Z [1m[92m    Checking[0m lazy_static v1.5.0
+2026-12-02T10:40:53.9884488Z [1m[92m    Checking[0m gix-utils v0.3.6
+2026-12-02T10:40:54.1017139Z [1m[92m    Checking[0m tinystr v0.8.3
+2026-12-02T10:40:54.1234578Z [1m[92m    Checking[0m jiff v0.2.38
+2026-12-02T10:40:54.2794693Z [1m[92m   Compiling[0m winnow v1.0.4
+2026-12-02T10:40:55.3763297Z [1m[92m   Compiling[0m getrandom v0.3.4
+2026-12-02T10:40:55.6014634Z [1m[92m    Checking[0m litemap v0.8.1
+2026-12-02T10:40:55.7875353Z [1m[92m    Checking[0m untrusted v0.7.1
+2026-12-02T10:40:55.8633846Z [1m[92m    Checking[0m base64 v0.22.1
+2026-12-02T10:40:56.1094861Z [1m[92m   Compiling[0m zerocopy v0.8.37
+2026-12-02T10:40:56.4164573Z [1m[92m    Checking[0m icu_locale_core v2.2.0
+2026-12-02T10:40:56.5645018Z [1m[92m   Compiling[0m toml_parser v1.1.5+spec-1.1.0
+2026-12-02T10:40:57.2094694Z [1m[92m    Checking[0m potential_utf v0.1.4
+2026-12-02T10:40:57.2394570Z [1m[92m    Checking[0m zerotrie v0.2.4
+2026-12-02T10:40:57.2613663Z [1m[92m   Compiling[0m aws-lc-sys v0.45.0
+2026-12-02T10:40:57.3015231Z [1m[92m    Checking[0m utf8_iter v1.0.4
+2026-12-02T10:40:57.3770079Z [1m[92m   Compiling[0m toml_datetime v1.1.2+spec-1.1.0
+2026-12-02T10:40:57.5345104Z [1m[92m    Checking[0m same-file v1.0.6
+2026-12-02T10:40:57.5886614Z [1m[92m    Checking[0m walkdir v2.5.0
+2026-12-02T10:40:57.6096036Z [1m[92m    Checking[0m icu_provider v2.2.0
+2026-12-02T10:40:57.6938313Z [1m[92m   Compiling[0m toml_edit v0.25.17+spec-1.1.0
+2026-12-02T10:40:57.9374747Z [1m[92m    Checking[0m icu_collections v2.2.0
+2026-12-02T10:40:58.6605198Z [1m[92m    Checking[0m sharded-slab v0.1.7
+2026-12-02T10:40:58.9932157Z [1m[92m    Checking[0m chacha20 v0.10.0
+2026-12-02T10:40:59.1370278Z [1m[92m    Checking[0m tokio-stream v0.1.19
+2026-12-02T10:40:59.4708544Z [1m[92m    Checking[0m futures-executor v0.3.34
+2026-12-02T10:40:59.5515436Z [1m[92m    Checking[0m sha1 v0.10.6
+2026-12-02T10:40:59.6560561Z [1m[92m    Checking[0m tracing-log v0.2.0
+2026-12-02T10:40:59.7643900Z [1m[92m    Checking[0m prodash v31.0.0
+2026-12-02T10:40:59.9592697Z [1m[92m    Checking[0m nibble_vec v0.1.0
+2026-12-02T10:41:00.0444696Z [1m[92m    Checking[0m thread_local v1.1.9
+2026-12-02T10:41:00.0588981Z [1m[92m   Compiling[0m vcpkg v0.2.15
+2026-12-02T10:41:00.1575348Z [1m[92m    Checking[0m nu-ansi-term v0.50.3
+2026-12-02T10:41:00.3195362Z [1m[92m    Checking[0m zlib-rs v0.6.3
+2026-12-02T10:41:00.7547959Z [1m[92m    Checking[0m psl-types v2.0.11
+2026-12-02T10:41:00.8424850Z [1m[92m    Checking[0m ryu v1.0.22
+2026-12-02T10:41:00.9504442Z [1m[92m    Checking[0m tracing-subscriber v0.3.23
+2026-12-02T10:41:01.5234668Z [1m[92m    Checking[0m gix-features v0.48.1
+2026-12-02T10:41:01.7084612Z [1m[92m    Checking[0m rand v0.10.3
+2026-12-02T10:41:01.7324731Z [1m[92m   Compiling[0m proc-macro-crate v3.5.0
+2026-12-02T10:41:01.8704756Z [1m[92m   Compiling[0m const_format_proc_macros v0.2.34
+2026-12-02T10:41:02.2474704Z [1m[92m    Checking[0m num-integer v0.1.46
+2026-12-02T10:41:02.2655084Z [1m[92m    Checking[0m crossbeam-channel v0.5.15
+2026-12-02T10:41:02.4784790Z [1m[92m    Checking[0m hybrid-array v0.4.15
+2026-12-02T10:41:02.6334461Z [1m[92m   Compiling[0m heapless v0.8.0
+2026-12-02T10:41:02.6914604Z [1m[92m   Compiling[0m rustix v1.1.6
+2026-12-02T10:41:02.8822383Z [1m[92m    Checking[0m const_format v0.2.35
+2026-12-02T10:41:03.0450447Z [1m[92m    Checking[0m num-bigint v0.4.6
+2026-12-02T10:41:03.0574834Z [1m[92m   Compiling[0m rama-macros v0.3.0
+2026-12-02T10:41:03.1355982Z [1m[92m    Checking[0m hash32 v0.3.1
+2026-12-02T10:41:03.2294793Z [1m[92m    Checking[0m wildcard v0.3.0
+2026-12-02T10:41:03.3388055Z [1m[92m   Compiling[0m ahash v0.8.12
+2026-12-02T10:41:03.4774865Z [1m[92m    Checking[0m smol_str v0.3.5
+2026-12-02T10:41:03.6334652Z [1m[92m    Checking[0m linux-raw-sys v0.12.1
+2026-12-02T10:41:04.0564652Z [1m[92m    Checking[0m cmov v0.5.4
+2026-12-02T10:41:04.1134310Z [1m[92m    Checking[0m rama-utils v0.3.0
+2026-12-02T10:41:04.2474711Z [1m[92m    Checking[0m ctutils v0.4.8
+2026-12-02T10:41:04.8585089Z [1m[92m    Checking[0m crypto-common v0.2.2
+2026-12-02T10:41:04.8964580Z [1m[92m    Checking[0m block-buffer v0.12.0
+2026-12-02T10:41:04.9983328Z [1m[92m    Checking[0m futures v0.3.31
+2026-12-02T10:41:05.2544716Z [1m[92m    Checking[0m gix-error v0.2.5
+2026-12-02T10:41:05.4114597Z [1m[92m    Checking[0m const-oid v0.10.2
+2026-12-02T10:41:05.4935915Z [1m[92m    Checking[0m icu_normalizer v2.2.0
+2026-12-02T10:41:05.5434545Z [1m[92m    Checking[0m digest v0.11.3
+2026-12-02T10:41:05.6844634Z [1m[92m    Checking[0m icu_properties v2.2.0
+2026-12-02T10:41:05.8094546Z [1m[92m    Checking[0m faster-hex v0.10.0
+2026-12-02T10:41:06.1174599Z [1m[92m    Checking[0m tracing-appender v0.2.4
+2026-12-02T10:41:06.3115149Z [1m[92m    Checking[0m tokio-graceful v0.2.2
+2026-12-02T10:41:06.7504712Z [1m[92m    Checking[0m asynk-strim v0.1.5
+2026-12-02T10:41:06.8395116Z [1m[92m    Checking[0m uuid v1.28.0
+2026-12-02T10:41:06.8554422Z [1m[92m    Checking[0m csv-core v0.1.13
+2026-12-02T10:41:07.0174759Z [1m[92m    Checking[0m endian-type v0.2.0
+2026-12-02T10:41:07.1074298Z [1m[92m   Compiling[0m semver v1.0.27
+2026-12-02T10:41:07.1634601Z [1m[92m    Checking[0m rama-error v0.3.0
+2026-12-02T10:41:07.3478085Z [1m[92m    Checking[0m subtle v2.6.1
+2026-12-02T10:41:07.4551421Z [1m[92m    Checking[0m rama-core v0.3.0
+2026-12-02T10:41:08.1524704Z [1m[92m   Compiling[0m rustc_version v0.4.1
+2026-12-02T10:41:08.4092369Z [1m[92m    Checking[0m radix_trie v0.3.0
+2026-12-02T10:41:08.5964721Z [1m[92m    Checking[0m csv v1.4.0
+2026-12-02T10:41:08.7394637Z [1m[92m    Checking[0m idna_adapter v1.2.1
+2026-12-02T10:41:08.8245213Z [1m[92m    Checking[0m psl v2.1.184
+2026-12-02T10:41:08.9702614Z [1m[92m    Checking[0m serde_html_form v0.4.1
+2026-12-02T10:41:09.2465146Z [1m[92m    Checking[0m itertools v0.15.0
+2026-12-02T10:41:10.7424804Z [1m[92m    Checking[0m data-encoding v2.10.0
+2026-12-02T10:41:11.0234527Z [1m[92m    Checking[0m idna v1.1.0
+2026-12-02T10:41:11.2774486Z [1m[92m    Checking[0m rusticata-macros v4.1.0
+2026-12-02T10:41:11.3702081Z [1m[92m    Checking[0m sha1-checked v0.10.0
+2026-12-02T10:41:11.7324728Z [1m[92m    Checking[0m hashbrown v0.16.1
+2026-12-02T10:41:12.1004738Z [1m[92m   Compiling[0m asn1-rs-derive v0.6.0
+2026-12-02T10:41:12.2511252Z [1m[92m    Checking[0m rama-net v0.3.0
+2026-12-02T10:41:12.2894671Z [1m[92m   Compiling[0m asn1-rs-impl v0.2.0
+2026-12-02T10:41:12.6264723Z [1m[92m   Compiling[0m crossbeam-epoch v0.9.20
+2026-12-02T10:41:12.7994556Z [1m[92m    Checking[0m asn1-rs v0.7.1
+2026-12-02T10:41:12.9884637Z [1m[92m    Checking[0m gix-hash v0.25.1
+2026-12-02T10:41:13.1872841Z [1m[92m    Checking[0m getrandom v0.2.17 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/third_party/getrandom-0.2.17)
+2026-12-02T10:41:13.2994744Z [1m[92m    Checking[0m openssl-probe v0.2.1
+2026-12-02T10:41:13.3694504Z [1m[92m    Checking[0m fnv v1.0.7
+2026-12-02T10:41:13.4284619Z [1m[92m    Checking[0m untrusted v0.9.0
+2026-12-02T10:41:13.6424845Z [1m[92m   Compiling[0m oid-registry v0.8.1
+2026-12-02T10:41:14.1724443Z [1m[92m    Checking[0m url v2.5.9
+2026-12-02T10:41:15.0824473Z [1m[92m   Compiling[0m rustls v0.23.46
+2026-12-02T10:41:15.4406880Z [1m[92m    Checking[0m der-parser v10.0.0
+2026-12-02T10:41:16.3925084Z [1m[92m    Checking[0m gix-date v0.15.6
+2026-12-02T10:41:16.4683556Z [1m[92m    Checking[0m spin v0.9.8
+2026-12-02T10:41:16.5754624Z [1m[92m   Compiling[0m httparse v1.10.1
+2026-12-02T10:41:16.6164663Z [1m[92m    Checking[0m flume v0.12.0
+2026-12-02T10:41:16.8415563Z [1m[92m    Checking[0m gix-actor v0.41.2
+2026-12-02T10:41:16.8537343Z [1m[92m    Checking[0m gix-hashtable v0.15.2
+2026-12-02T10:41:16.8545944Z [1m[92m    Checking[0m tempfile v3.27.0
+2026-12-02T10:41:16.9415001Z [1m[92m   Compiling[0m openssl-sys v0.9.117
+2026-12-02T10:41:16.9734537Z [1m[92m    Checking[0m pem v3.0.6
+2026-12-02T10:41:17.0575297Z [1m[92m    Checking[0m yasna v0.5.2
+2026-12-02T10:41:17.0923875Z [1m[92m    Checking[0m sha2 v0.10.9
+2026-12-02T10:41:17.3594721Z [1m[92m    Checking[0m sync_wrapper v1.0.2
+2026-12-02T10:41:17.3755041Z [1m[92m    Checking[0m http v1.5.0
+2026-12-02T10:41:17.4216275Z [1m[92m   Compiling[0m anyhow v1.0.103
+2026-12-02T10:41:17.4742886Z [1m[92m   Compiling[0m heck v0.5.0
+2026-12-02T10:41:17.6394377Z [1m[92m    Checking[0m parking v2.2.1
+2026-12-02T10:41:17.6662202Z [1m[92m   Compiling[0m unicase v2.9.0
+2026-12-02T10:41:17.7265138Z [1m[92m    Checking[0m try-lock v0.2.5
+2026-12-02T10:41:17.8214624Z [1m[92m    Checking[0m crc-catalog v2.4.0
+2026-12-02T10:41:17.8529198Z [1m[92m    Checking[0m atomic-waker v1.1.2
+2026-12-02T10:41:17.8804744Z [1m[92m    Checking[0m mime v0.3.17
+2026-12-02T10:41:17.9140002Z [1m[92m    Checking[0m crc v3.4.0
+2026-12-02T10:41:18.0404946Z [1m[92m   Compiling[0m mime_guess v2.0.5
+2026-12-02T10:41:18.0536093Z [1m[92m    Checking[0m want v0.3.1
+2026-12-02T10:41:18.0855256Z [1m[92m    Checking[0m event-listener v5.4.2
+2026-12-02T10:41:18.2775105Z [1m[92m    Checking[0m gix-object v0.60.0
+2026-12-02T10:41:18.4695431Z [1m[92m    Checking[0m webpki-root-certs v1.0.10
+2026-12-02T10:41:18.4856511Z [1m[92m    Checking[0m yasna v0.6.0
+2026-12-02T10:41:18.5445404Z [1m[92m   Compiling[0m async-trait v0.1.92
+2026-12-02T10:41:18.9066657Z [1m[92m   Compiling[0m serde_derive_internals v0.29.1
+2026-12-02T10:41:18.9284761Z [1m[92m    Checking[0m memmap2 v0.9.10
+2026-12-02T10:41:19.0589434Z [1m[92m   Compiling[0m schemars v0.8.22
+2026-12-02T10:41:19.1895266Z [1m[92m   Compiling[0m syn v1.0.109
+2026-12-02T10:41:19.4045275Z [1m[92m   Compiling[0m rayon-core v1.13.0
+2026-12-02T10:41:19.5535491Z [1m[92m    Checking[0m http-body v1.0.1
+2026-12-02T10:41:19.7144689Z [1m[92m    Checking[0m sha2 v0.11.0
+2026-12-02T10:41:19.8094739Z [1m[92m   Compiling[0m schemars_derive v0.8.22
+2026-12-02T10:41:19.8234722Z [1m[92m    Checking[0m env_filter v1.0.0
+2026-12-02T10:41:19.9421231Z [1m[92m   Compiling[0m dupe_derive v0.9.1
+2026-12-02T10:41:20.3474728Z [1m[92m   Compiling[0m bytemuck_derive v1.10.2
+2026-12-02T10:41:20.4394508Z [1m[92m    Checking[0m nom v8.0.0
+2026-12-02T10:41:21.0205248Z [1m[92m   Compiling[0m cfg_aliases v0.1.1
+2026-12-02T10:41:21.0754939Z [1m[92m    Checking[0m utf8parse v0.2.2
+2026-12-02T10:41:21.1464248Z [1m[92m    Checking[0m md5 v0.8.0
+2026-12-02T10:41:21.2509839Z [1m[92m   Compiling[0m ref-cast v1.0.25
+2026-12-02T10:41:21.4696472Z [1m[92m   Compiling[0m termcolor v1.4.1
+2026-12-02T10:41:21.6914923Z [1m[92m   Compiling[0m typeid v1.0.3
+2026-12-02T10:41:21.7654791Z [1m[92m    Checking[0m option-ext v0.2.0
+2026-12-02T10:41:22.0184946Z [1m[92m    Checking[0m dyn-clone v1.0.20
+2026-12-02T10:41:22.0871712Z [1m[92m    Checking[0m hex v0.4.3
+2026-12-02T10:41:23.2675010Z [1m[92m    Checking[0m dirs-sys v0.5.0
+2026-12-02T10:41:23.3619395Z [1m[92m   Compiling[0m ts-rs-macros v11.1.0
+2026-12-02T10:41:23.3804469Z [1m[92m    Checking[0m bytemuck v1.25.0
+2026-12-02T10:41:23.5246922Z [1m[92m   Compiling[0m nix v0.28.0
+2026-12-02T10:41:23.5885013Z [1m[92m    Checking[0m env_logger v0.11.9
+2026-12-02T10:41:23.9194859Z [1m[92m    Checking[0m crossbeam-deque v0.8.6
+2026-12-02T10:41:24.3734874Z [1m[92m   Compiling[0m logos-codegen v0.15.1
+2026-12-02T10:41:24.5040782Z [1m[92m   Compiling[0m ref-cast-impl v1.0.25
+2026-12-02T10:41:24.9365184Z [1m[92m   Compiling[0m blake3 v1.8.7
+2026-12-02T10:41:25.0745050Z [1m[92m    Checking[0m foreign-types-shared v0.1.1
+2026-12-02T10:41:25.1269338Z [1m[92m   Compiling[0m linktime-proc-macro v0.1.0
+2026-12-02T10:41:25.2956502Z [1m[92m    Checking[0m iri-string v0.7.10
+2026-12-02T10:41:25.4885733Z [1m[92m    Checking[0m tower-service v0.3.3
+2026-12-02T10:41:25.5484726Z [1m[92m   Compiling[0m openssl v0.10.81
+2026-12-02T10:41:25.7095154Z [1m[92m    Checking[0m link-section v0.17.2
+2026-12-02T10:41:25.9634599Z [1m[92m    Checking[0m bit-vec v0.8.0
+2026-12-02T10:41:26.1485026Z [1m[92m   Compiling[0m erased-serde v0.4.10
+2026-12-02T10:41:26.3234794Z [1m[92m   Compiling[0m allocative v0.3.6
+2026-12-02T10:41:26.5327150Z [1m[92m   Compiling[0m rustversion v1.0.22
+2026-12-02T10:41:26.6694610Z [1m[92m    Checking[0m atomic v0.5.3
+2026-12-02T10:41:26.7986597Z [1m[92m    Checking[0m lock_free_hashtable v0.1.4
+2026-12-02T10:41:26.8294993Z [1m[92m    Checking[0m bit-set v0.8.0
+2026-12-02T10:41:26.8564911Z [1m[92m    Checking[0m ctor v1.0.6
+2026-12-02T10:41:26.9634843Z [1m[92m    Checking[0m foreign-types v0.3.2
+2026-12-02T10:41:27.0145191Z [1m[92m    Checking[0m ts-rs v11.1.0
+2026-12-02T10:41:27.7324797Z [1m[92m    Checking[0m quickcheck v1.1.0
+2026-12-02T10:41:27.7484500Z [1m[92m    Checking[0m dirs v6.0.0
+2026-12-02T10:41:27.8235416Z [1m[92m    Checking[0m h2 v0.4.16
+2026-12-02T10:41:28.1404579Z [1m[92m    Checking[0m rama-json v0.3.0
+2026-12-02T10:41:28.2874731Z [1m[92m    Checking[0m gix-fs v0.21.2
+2026-12-02T10:41:28.4894516Z [1m[92m    Checking[0m itertools v0.14.0
+2026-12-02T10:41:28.5414537Z [1m[92m   Compiling[0m zstd-sys v2.1.2+zstd.1.5.7
+2026-12-02T10:41:28.8058609Z [1m[92m    Checking[0m cobs v0.3.0
+2026-12-02T10:41:28.9174745Z [1m[92m   Compiling[0m serde_repr v0.1.20
+2026-12-02T10:41:29.2814704Z [1m[92m   Compiling[0m allocative_derive v0.3.6
+2026-12-02T10:41:29.8634600Z [1m[92m   Compiling[0m openssl-macros v0.1.1
+2026-12-02T10:41:29.8935046Z [1m[92m   Compiling[0m strong_hash_derive v0.1.0
+2026-12-02T10:41:30.0866899Z [1m[92m    Checking[0m bumpalo v3.19.1
+2026-12-02T10:41:30.2936164Z [1m[92m   Compiling[0m rama-http-headers v0.3.0
+2026-12-02T10:41:30.3442514Z [1m[92m    Checking[0m constant_time_eq v0.4.2
+2026-12-02T10:41:30.4460408Z [1m[92m    Checking[0m hashbrown v0.14.5
+2026-12-02T10:41:30.5612995Z [1m[92m   Compiling[0m unicode-segmentation v1.12.0
+2026-12-02T10:41:30.9801297Z [1m[92m   Compiling[0m beef v0.5.2
+2026-12-02T10:41:31.0974980Z [1m[92m    Checking[0m simd-adler32 v0.3.8
+2026-12-02T10:41:31.2179134Z [1m[92m    Checking[0m arrayvec v0.7.8
+2026-12-02T10:41:31.3974846Z [1m[92m   Compiling[0m native-tls v0.2.14
+2026-12-02T10:41:31.5280089Z [1m[92m    Checking[0m unicode-width v0.1.14
+2026-12-02T10:41:31.5524879Z [1m[92m    Checking[0m hyper v1.11.1
+2026-12-02T10:41:32.4493788Z [1m[92m    Checking[0m dashmap v6.2.1
+2026-12-02T10:41:32.5120255Z [1m[92m   Compiling[0m convert_case v0.6.0
+2026-12-02T10:41:32.9605481Z [1m[92m    Checking[0m codex-utils-absolute-path v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/utils/absolute-path)
+2026-12-02T10:41:33.1005176Z [1m[92m    Checking[0m strong_hash v0.1.0
+2026-12-02T10:41:33.1905102Z [1m[92m    Checking[0m sorted_vector_map v0.2.1
+2026-12-02T10:41:33.4304890Z [1m[92m    Checking[0m postcard v1.1.3
+2026-12-02T10:41:35.9309131Z [1m[92m    Checking[0m fancy-regex v0.16.2
+2026-12-02T10:41:36.0514813Z [1m[92m    Checking[0m static_interner v0.1.2
+2026-12-02T10:41:36.3647035Z [1m[92m    Checking[0m anstyle-parse v0.2.7
+2026-12-02T10:41:36.4887032Z [1m[92m    Checking[0m dupe v0.9.1
+2026-12-02T10:41:36.5545010Z [1m[92m    Checking[0m event-listener-strategy v0.5.4
+2026-12-02T10:41:36.5814258Z [1m[92m   Compiling[0m Inflector v0.11.4
+2026-12-02T10:41:36.6329799Z [1m[92m   Compiling[0m schemafy_core v0.5.2
+2026-12-02T10:41:36.7061024Z [1m[92m    Checking[0m sha1 v0.11.0
+2026-12-02T10:41:36.8556827Z [1m[92m    Checking[0m gix-chunk v0.7.3
+2026-12-02T10:41:36.8684759Z [1m[92m    Checking[0m webpki-roots v1.0.10
+2026-12-02T10:41:36.9425778Z [1m[92m    Checking[0m prefix-trie v0.8.4
+2026-12-02T10:41:37.1278746Z [1m[92m    Checking[0m triomphe v0.1.15
+2026-12-02T10:41:37.2947130Z [1m[92m   Compiling[0m pagable_derive v0.4.2
+2026-12-02T10:41:37.4655112Z [1m[92m   Compiling[0m cookie v0.18.3
+2026-12-02T10:41:37.5650142Z [1m[92m    Checking[0m socket2 v0.5.10
+2026-12-02T10:41:37.8325702Z [1m[92m    Checking[0m colorchoice v1.0.4
+2026-12-02T10:41:37.8995117Z [1m[92m    Checking[0m openssl-probe v0.1.6
+2026-12-02T10:41:37.9884557Z [1m[92m    Checking[0m bitflags v1.3.2
+2026-12-02T10:41:38.0034399Z [1m[92m    Checking[0m anstyle v1.0.13
+2026-12-02T10:41:38.0414668Z [1m[92m   Compiling[0m starlark_map v0.14.2
+2026-12-02T10:41:38.2145168Z [1m[92m   Compiling[0m strsim v0.11.1
+2026-12-02T10:41:38.3365979Z [1m[92m    Checking[0m sequence_trie v0.3.6
+2026-12-02T10:41:38.4515000Z [1m[92m    Checking[0m adler2 v2.0.1
+2026-12-02T10:41:38.5065069Z [1m[92m   Compiling[0m ident_case v1.0.1
+2026-12-02T10:41:38.5277919Z [1m[92m    Checking[0m httpdate v1.0.3
+2026-12-02T10:41:38.6024795Z [1m[92m    Checking[0m static_assertions v1.1.0
+2026-12-02T10:41:38.6405123Z [1m[92m    Checking[0m inventory v0.3.24
+2026-12-02T10:41:38.6620409Z [1m[92m    Checking[0m anstyle-query v1.1.5
+2026-12-02T10:41:38.7140593Z [1m[92m    Checking[0m take_mut v0.2.2
+2026-12-02T10:41:38.7363695Z [1m[92m    Checking[0m is_terminal_polyfill v1.70.2
+2026-12-02T10:41:38.7785566Z [1m[92m    Checking[0m nonempty v0.12.0
+2026-12-02T10:41:38.7938412Z [1m[92m    Checking[0m anstream v0.6.21
+2026-12-02T10:41:38.8915481Z [1m[92m    Checking[0m pagable v0.4.2 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/third_party/pagable-0.4.2-postcard-std)
+2026-12-02T10:41:38.9764810Z [1m[92m   Compiling[0m darling_core v0.23.0
+2026-12-02T10:41:39.7959128Z [1m[92m    Checking[0m miniz_oxide v0.8.9
+2026-12-02T10:41:40.6665098Z [1m[92m    Checking[0m fluent-uri v0.1.4
+2026-12-02T10:41:41.1004726Z [1m[92m    Checking[0m hyper-util v0.1.20
+2026-12-02T10:41:41.9868222Z [1m[92m    Checking[0m hickory-proto v0.26.3
+2026-12-02T10:41:44.3665127Z [1m[92m   Compiling[0m schemafy_lib v0.5.2
+2026-12-02T10:41:44.7889801Z [1m[92m    Checking[0m async-lock v3.4.2
+2026-12-02T10:41:45.1875760Z [1m[92m    Checking[0m arc-swap v1.9.0
+2026-12-02T10:41:45.2472435Z [1m[92m   Compiling[0m logos-derive v0.15.1
+2026-12-02T10:41:45.4164828Z [1m[92m   Compiling[0m derive_more-impl v1.0.0
+2026-12-02T10:41:45.4765053Z [1m[92m    Checking[0m gix-tempfile v23.0.2
+2026-12-02T10:41:45.6380831Z [1m[92m    Checking[0m rustls-native-certs v0.8.3
+2026-12-02T10:41:45.7258435Z [1m[92m   Compiling[0m libsqlite3-sys v0.39.1
+2026-12-02T10:41:45.9552265Z [1m[92m    Checking[0m fxhash v0.2.1
+2026-12-02T10:41:46.1703825Z [1m[92m   Compiling[0m memoffset v0.9.1
+2026-12-02T10:41:46.2537630Z [1m[92m    Checking[0m tagptr v0.2.0
+2026-12-02T10:41:46.5327072Z [1m[92m   Compiling[0m icu_locale_data v2.2.0
+2026-12-02T10:41:46.6600167Z [1m[92m    Checking[0m clap_lex v1.0.0
+2026-12-02T10:41:46.7762747Z [1m[92m   Compiling[0m litrs v1.0.0
+2026-12-02T10:41:47.2902815Z [1m[92m    Checking[0m tower-layer v0.3.3
+2026-12-02T10:41:47.5599326Z [1m[92m   Compiling[0m paste v1.0.15
+2026-12-02T10:41:47.9564639Z [1m[92m   Compiling[0m zstd-safe v8.2.0
+2026-12-02T10:41:48.1634824Z [1m[92m    Checking[0m http-range-header v0.4.2
+2026-12-02T10:41:48.2574529Z [1m[92m    Checking[0m endian-type v0.1.2
+2026-12-02T10:41:48.3522620Z [1m[92m    Checking[0m radix_trie v0.2.1
+2026-12-02T10:41:49.5626277Z [1m[92m    Checking[0m derive_more v1.0.0
+2026-12-02T10:41:49.7482927Z [1m[92m    Checking[0m clap_builder v4.5.58
+2026-12-02T10:41:50.1003078Z [1m[92m    Checking[0m tower v0.5.3
+2026-12-02T10:41:50.5427641Z [1m[92m   Compiling[0m document-features v0.2.12
+2026-12-02T10:41:50.6206956Z [1m[92m    Checking[0m moka v0.12.13
+2026-12-02T10:41:51.8225076Z [1m[92m    Checking[0m gix-lock v23.0.1
+2026-12-02T10:41:51.9844830Z [1m[92m    Checking[0m logos v0.15.1
+2026-12-02T10:41:52.1145641Z [1m[92m   Compiling[0m schemafy v0.5.2
+2026-12-02T10:41:52.2654874Z [1m[92m    Checking[0m hickory-net v0.26.3
+2026-12-02T10:41:52.9114732Z [1m[92m   Compiling[0m darling_macro v0.23.0
+2026-12-02T10:41:53.1925192Z [1m[92m    Checking[0m tokio-native-tls v0.3.1
+2026-12-02T10:41:53.2594689Z [1m[92m    Checking[0m lsp-types v0.97.0
+2026-12-02T10:41:53.3071233Z [1m[92m    Checking[0m flate2 v1.1.8
+2026-12-02T10:41:53.6478791Z [1m[92m    Checking[0m rustls-webpki v0.103.16
+2026-12-02T10:41:53.7325219Z [1m[92m    Checking[0m x509-parser v0.18.1
+2026-12-02T10:41:54.6674392Z [1m[92m    Checking[0m rcgen v0.14.7
+2026-12-02T10:41:55.1665267Z [1m[92m    Checking[0m rama-crypto v0.3.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/third_party/rama-crypto-0.3.0-time-backport)
+2026-12-02T10:41:55.8638057Z [1m[92m    Checking[0m rama-tls v0.3.0
+2026-12-02T10:41:57.3724532Z [1m[92m    Checking[0m tokio-rustls v0.26.4
+2026-12-02T10:41:57.6954833Z [1m[92m    Checking[0m rama-http-types v0.3.0
+2026-12-02T10:41:57.7191382Z [1m[92m    Checking[0m annotate-snippets v0.9.2
+2026-12-02T10:41:58.0665092Z [1m[92m    Checking[0m fdeflate v0.3.7
+2026-12-02T10:41:58.5044895Z [1m[92m   Compiling[0m derivative v2.2.0
+2026-12-02T10:42:00.7751778Z [1m[92m    Checking[0m http-body-util v0.1.3
+2026-12-02T10:42:00.9806468Z [1m[92m   Compiling[0m clap_derive v4.5.55
+2026-12-02T10:42:01.8704747Z [1m[92m    Checking[0m rama-tcp v0.3.0
+2026-12-02T10:42:02.4574972Z [1m[92m    Checking[0m publicsuffix v2.3.0
+2026-12-02T10:42:02.4804605Z [1m[92m    Checking[0m fd-lock v4.0.4
+2026-12-02T10:42:02.5683474Z [1m[92m    Checking[0m ppv-lite86 v0.2.21
+2026-12-02T10:42:02.5914901Z [1m[92m    Checking[0m tokio-test v0.4.5
+2026-12-02T10:42:02.7509443Z [1m[92m    Checking[0m rand_core v0.9.5
+2026-12-02T10:42:02.8904725Z [1m[92m   Compiling[0m rama-dns v0.3.0
+2026-12-02T10:42:02.9015230Z [1m[92m    Checking[0m pxfm v0.1.27
+2026-12-02T10:42:03.5254707Z [1m[92m    Checking[0m encoding_rs v0.8.35
+2026-12-02T10:42:03.9015972Z [1m[92m    Checking[0m rama-http v0.3.0
+2026-12-02T10:42:04.0965197Z [1m[92m   Compiling[0m starlark v0.14.2 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/third_party/starlark-0.14.2-blake3-backport)
+2026-12-02T10:42:04.3074889Z [1m[92m    Checking[0m shell-words v1.1.1
+2026-12-02T10:42:04.5744685Z [1m[92m   Compiling[0m icu_decimal_data v2.2.0
+2026-12-02T10:42:04.6759186Z [1m[92m    Checking[0m indenter v0.3.4
+2026-12-02T10:42:04.7425025Z [1m[92m    Checking[0m zune-core v0.5.1
+2026-12-02T10:42:05.2094616Z [1m[92m    Checking[0m weezl v0.1.12
+2026-12-02T10:42:05.4290011Z [1m[92m    Checking[0m byteorder-lite v0.1.0
+2026-12-02T10:42:05.4474895Z [1m[92m    Checking[0m resolv-conf v0.7.6
+2026-12-02T10:42:05.6015543Z [1m[92m    Checking[0m const-oid v0.9.6
+2026-12-02T10:42:05.6718179Z [1m[92m    Checking[0m home v0.5.12
+2026-12-02T10:42:05.7014762Z [1m[92m    Checking[0m color_quant v1.1.0
+2026-12-02T10:42:05.7966347Z [1m[92m    Checking[0m quick-error v2.0.1
+2026-12-02T10:42:05.8554894Z [1m[92m    Checking[0m gif v0.14.1
+2026-12-02T10:42:05.8764681Z [1m[92m    Checking[0m image-webp v0.2.4
+2026-12-02T10:42:06.1794767Z [1m[92m    Checking[0m rustyline v14.0.0
+2026-12-02T10:42:07.0544603Z [1m[92m    Checking[0m der v0.7.10
+2026-12-02T10:42:07.9505174Z [1m[92m    Checking[0m hickory-resolver v0.26.3
+2026-12-02T10:42:09.4883587Z [1m[92m    Checking[0m moxcms v0.7.11
+2026-12-02T10:42:09.5392350Z [1m[92m    Checking[0m zune-jpeg v0.5.12
+2026-12-02T10:42:10.2205697Z [1m[92m    Checking[0m display_container v0.9.0
+2026-12-02T10:42:11.2877202Z [1m[92m    Checking[0m rand_chacha v0.9.0
+2026-12-02T10:42:11.4675629Z [1m[92m    Checking[0m clap v4.5.58
+2026-12-02T10:42:11.5246701Z [1m[92m    Checking[0m cookie_store v0.22.1
+2026-12-02T10:42:11.8727349Z [1m[92m    Checking[0m starlark_syntax v0.14.2
+2026-12-02T10:42:12.2332794Z [1m[92m    Checking[0m hyper-tls v0.6.0
+2026-12-02T10:42:12.3995169Z [1m[92m   Compiling[0m starlark_derive v0.14.2
+2026-12-02T10:42:13.3504857Z [1m[92m    Checking[0m rama-http-core v0.3.0
+2026-12-02T10:42:13.4484563Z [1m[92m    Checking[0m png v0.18.0
+2026-12-02T10:42:13.8524734Z [1m[92m    Checking[0m hyper-rustls v0.27.7
+2026-12-02T10:42:14.0255471Z [1m[92m    Checking[0m codex-utils-rustls-provider v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/utils/rustls-provider)
+2026-12-02T10:42:14.0951656Z [1m[92m   Compiling[0m darling v0.23.0
+2026-12-02T10:42:14.1961166Z [1m[92m    Checking[0m debugserver-types v0.5.0
+2026-12-02T10:42:14.9804600Z [1m[92m    Checking[0m tower-http v0.6.8
+2026-12-02T10:42:16.9105161Z [1m[92m    Checking[0m gix-commitgraph v0.37.1
+2026-12-02T10:42:17.1814669Z [1m[92m    Checking[0m textwrap v0.11.0
+2026-12-02T10:42:17.2874849Z [1m[92m    Checking[0m rama-unix v0.3.0
+2026-12-02T10:42:17.2993059Z [1m[92m    Checking[0m rama-udp v0.3.0
+2026-12-02T10:42:17.4715190Z [1m[92m    Checking[0m gix-quote v0.7.2
+2026-12-02T10:42:17.5854759Z [1m[92m    Checking[0m serde_urlencoded v0.7.1
+2026-12-02T10:42:17.7875075Z [1m[92m    Checking[0m opentelemetry v0.32.0
+2026-12-02T10:42:17.9675319Z [1m[92m    Checking[0m lru v0.18.2
+2026-12-02T10:42:18.1098651Z [1m[92m    Checking[0m erased-serde v0.3.31
+2026-12-02T10:42:18.4034290Z [1m[92m    Checking[0m gix-sec v0.14.2
+2026-12-02T10:42:18.5634576Z [1m[92m   Compiling[0m enumflags2_derive v0.7.12
+2026-12-02T10:42:18.7424657Z [1m[92m    Checking[0m strsim v0.10.0
+2026-12-02T10:42:18.8472548Z [1m[92m   Compiling[0m thiserror v1.0.69
+2026-12-02T10:42:19.0697856Z [1m[92m    Checking[0m maplit v1.0.2
+2026-12-02T10:42:19.3614710Z [1m[92m    Checking[0m cmp_any v0.8.1
+2026-12-02T10:42:19.9925626Z [1m[92m    Checking[0m rama-http-backend v0.3.0
+2026-12-02T10:42:21.6844703Z [1m[92m    Checking[0m enumflags2 v0.7.12
+2026-12-02T10:42:22.3934643Z [1m[92m    Checking[0m tracing-opentelemetry v0.33.0
+2026-12-02T10:42:22.6615739Z [1m[92m    Checking[0m codex-utils-cache v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/utils/cache)
+2026-12-02T10:42:22.7524624Z [1m[92m    Checking[0m reqwest v0.12.28
+2026-12-02T10:42:22.9314699Z [1m[92m    Checking[0m rama-socks5 v0.3.0
+2026-12-02T10:42:23.6536664Z [1m[92m    Checking[0m gix-revwalk v0.31.0
+2026-12-02T10:42:24.0934616Z [1m[92m   Compiling[0m crossbeam-queue v0.3.12
+2026-12-02T10:42:24.2295013Z [1m[92m    Checking[0m zstd v0.14.3
+2026-12-02T10:42:24.4504060Z [1m[92m    Checking[0m icu_locale v2.2.0
+2026-12-02T10:42:25.2585132Z [1m[92m    Checking[0m image v0.25.9
+2026-12-02T10:42:25.5804664Z [1m[92m   Compiling[0m serde_with_macros v3.21.0
+2026-12-02T10:42:25.9744909Z [1m[92m   Compiling[0m futures-intrusive v0.5.0
+2026-12-02T10:42:26.4326569Z [1m[92m    Checking[0m rand v0.9.3
+2026-12-02T10:42:27.4575200Z [1m[92m   Compiling[0m hashlink v0.11.0
+2026-12-02T10:42:27.5112522Z [1m[92m    Checking[0m spki v0.7.3
+2026-12-02T10:42:27.6464664Z [1m[92m    Checking[0m rama-tls-rustls v0.3.0
+2026-12-02T10:42:27.7406601Z [1m[92m    Checking[0m gix-ref v0.63.0
+2026-12-02T10:42:28.3285271Z [1m[92m    Checking[0m codex-utils-home-dir v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/utils/home-dir)
+2026-12-02T10:42:28.4844914Z [1m[92m   Compiling[0m strum_macros v0.27.2
+2026-12-02T10:42:28.5857984Z [1m[92m   Compiling[0m curve25519-dalek v4.1.3 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/third_party/curve25519-dalek-4.1.3)
+2026-12-02T10:42:28.7545217Z [1m[92m    Checking[0m fixed_decimal v0.7.2
+2026-12-02T10:42:29.0094956Z [1m[92m    Checking[0m globset v0.4.18
+2026-12-02T10:42:29.2625272Z [1m[92m    Checking[0m multimap v0.10.1
+2026-12-02T10:42:29.4005122Z [1m[92m   Compiling[0m thiserror-impl v1.0.69
+2026-12-02T10:42:30.7276711Z [1m[92m    Checking[0m iana-time-zone v0.1.65
+2026-12-02T10:42:30.8834696Z [1m[92m    Checking[0m tz-rs v0.7.3
+2026-12-02T10:42:31.1874950Z [1m[92m    Checking[0m urlencoding v2.1.3
+2026-12-02T10:42:31.2904756Z [1m[92m    Checking[0m regex-lite v0.1.8
+2026-12-02T10:42:31.3685824Z [1m[92m    Checking[0m codex-utils-path-uri v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/utils/path-uri)
+2026-12-02T10:42:31.6515180Z [1m[92m    Checking[0m codex-utils-time v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/utils/time)
+2026-12-02T10:42:31.7239431Z [1m[92m    Checking[0m codex-network-proxy v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/network-proxy)
+2026-12-02T10:42:31.7427922Z [1m[92m    Checking[0m codex-utils-string v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/utils/string)
+2026-12-02T10:42:31.8444676Z [1m[92m   Compiling[0m sqlx-core v0.9.0
+2026-12-02T10:42:31.9124630Z [1m[92m    Checking[0m strum v0.27.2
+2026-12-02T10:42:32.0581966Z [1m[92m    Checking[0m icu_decimal v2.2.0
+2026-12-02T10:42:32.1325168Z [1m[92m    Checking[0m codex-execpolicy v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/execpolicy)
+2026-12-02T10:42:32.5675402Z [1m[92m    Checking[0m pkcs8 v0.10.2
+2026-12-02T10:42:32.6894521Z [1m[92m   Compiling[0m atoi v2.0.0
+2026-12-02T10:42:32.7637155Z [1m[92m    Checking[0m codex-utils-image v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/utils/image)
+2026-12-02T10:42:32.7914470Z [1m[92m    Checking[0m serde_with v3.21.0
+2026-12-02T10:42:32.9305159Z [1m[92m    Checking[0m codex-http-client v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/http-client)
+2026-12-02T10:42:33.8022354Z [1m[92m    Checking[0m landlock v0.4.4
+2026-12-02T10:42:34.0814612Z [1m[92m    Checking[0m gix-command v0.9.2
+2026-12-02T10:42:34.4214578Z [1m[92m    Checking[0m chardetng v0.1.17
+2026-12-02T10:42:34.8755319Z [1m[92m    Checking[0m codex-extension-items v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/ext/items)
+2026-12-02T10:42:34.9035785Z [1m[92m    Checking[0m codex-utils-redacted-string v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/utils/redacted-string)
+2026-12-02T10:42:34.9874767Z [1m[92m   Compiling[0m strum_macros v0.28.0
+2026-12-02T10:42:35.2215252Z [1m[92m    Checking[0m clru v0.6.3
+2026-12-02T10:42:35.4064793Z [1m[92m    Checking[0m gix-packetline v0.21.5
+2026-12-02T10:42:35.5444675Z [1m[92m    Checking[0m gix-glob v0.26.1
+2026-12-02T10:42:35.5674521Z [1m[92m    Checking[0m gix-url v0.36.2
+2026-12-02T10:42:35.8031754Z [1m[92m    Checking[0m codex-async-utils v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/async-utils)
+2026-12-02T10:42:35.8207488Z [1m[92m    Checking[0m quick-xml v0.41.0
+2026-12-02T10:42:35.8994549Z [1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
+2026-12-02T10:42:35.9174449Z [1m[92m    Checking[0m seccompiler v0.5.0
+2026-12-02T10:42:36.0684513Z [1m[92m    Checking[0m wildmatch v2.6.1
+2026-12-02T10:42:36.1528952Z [1m[92m    Checking[0m signature v2.2.0
+2026-12-02T10:42:36.2350316Z [1m[92m    Checking[0m sys-locale v0.3.2
+2026-12-02T10:42:36.3094590Z [1m[92m    Checking[0m ed25519 v2.2.3
+2026-12-02T10:42:36.4284918Z [1m[92m    Checking[0m gix-transport v0.57.2
+2026-12-02T10:42:36.5754709Z [1m[92m    Checking[0m gix-pack v0.70.0
+2026-12-02T10:42:37.1055363Z [1m[92m   Compiling[0m sqlx-sqlite v0.9.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/third_party/sqlx-sqlite-0.9.0)
+2026-12-02T10:42:37.1362494Z [1m[92m    Checking[0m codex-protocol v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/protocol)
+2026-12-02T10:42:37.1502752Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.1514370Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:51:17
+2026-12-02T10:42:37.1533842Z     [1m[94m|[0m
+2026-12-02T10:42:37.1553943Z [1m[94m 51[0m [1m[94m|[0m                   unsafe {
+2026-12-02T10:42:37.1575736Z     [1m[94m|[0m                   [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.1603876Z [1m[94m...[0m
+2026-12-02T10:42:37.1634498Z [1m[94m213[0m [1m[94m|[0m [1m[94m/[0m impl_shared!(
+2026-12-02T10:42:37.1643906Z [1m[94m214[0m [1m[94m|[0m [1m[94m|[0m     u64x4,
+2026-12-02T10:42:37.1665007Z [1m[94m215[0m [1m[94m|[0m [1m[94m|[0m     u64,
+2026-12-02T10:42:37.1693931Z [1m[94m216[0m [1m[94m|[0m [1m[94m|[0m     _mm256_add_epi64,
+2026-12-02T10:42:37.1723948Z [1m[94m...[0m   [1m[94m|[0m
+2026-12-02T10:42:37.1733988Z [1m[94m220[0m [1m[94m|[0m [1m[94m|[0m     _mm256_extract_epi64
+2026-12-02T10:42:37.1753995Z [1m[94m221[0m [1m[94m|[0m [1m[94m|[0m );
+2026-12-02T10:42:37.1784017Z     [1m[94m|[0m [1m[94m|_-[0m [1m[94min this macro invocation[0m
+2026-12-02T10:42:37.1813808Z     [1m[94m|[0m
+2026-12-02T10:42:37.1824103Z     [1m[94m= [0m[1mnote[0m: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+2026-12-02T10:42:37.1845068Z     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-02T10:42:37.1873535Z 
+2026-12-02T10:42:37.1904069Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.1914155Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:86:17
+2026-12-02T10:42:37.1933915Z     [1m[94m|[0m
+2026-12-02T10:42:37.2001787Z [1m[94m 86[0m [1m[94m|[0m                   unsafe { core::arch::x86_64::$add_intrinsic(self.0, rhs.0).into() }
+2026-12-02T10:42:37.2003593Z     [1m[94m|[0m                   [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2004616Z [1m[94m...[0m
+2026-12-02T10:42:37.2033992Z [1m[94m213[0m [1m[94m|[0m [1m[94m/[0m impl_shared!(
+2026-12-02T10:42:37.2063925Z [1m[94m214[0m [1m[94m|[0m [1m[94m|[0m     u64x4,
+2026-12-02T10:42:37.2093861Z [1m[94m215[0m [1m[94m|[0m [1m[94m|[0m     u64,
+2026-12-02T10:42:37.2094672Z [1m[94m216[0m [1m[94m|[0m [1m[94m|[0m     _mm256_add_epi64,
+2026-12-02T10:42:37.2123842Z [1m[94m...[0m   [1m[94m|[0m
+2026-12-02T10:42:37.2153936Z [1m[94m220[0m [1m[94m|[0m [1m[94m|[0m     _mm256_extract_epi64
+2026-12-02T10:42:37.2154669Z [1m[94m221[0m [1m[94m|[0m [1m[94m|[0m );
+2026-12-02T10:42:37.2155389Z     [1m[94m|[0m [1m[94m|_-[0m [1m[94min this macro invocation[0m
+2026-12-02T10:42:37.2156030Z     [1m[94m|[0m
+2026-12-02T10:42:37.2157175Z     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-02T10:42:37.2158075Z 
+2026-12-02T10:42:37.2158427Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2159421Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:105:17
+2026-12-02T10:42:37.2160256Z     [1m[94m|[0m
+2026-12-02T10:42:37.2161301Z [1m[94m105[0m [1m[94m|[0m                   unsafe { core::arch::x86_64::$sub_intrinsic(self.0, rhs.0).into() }
+2026-12-02T10:42:37.2162430Z     [1m[94m|[0m                   [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2193415Z [1m[94m...[0m
+2026-12-02T10:42:37.2194095Z [1m[94m213[0m [1m[94m|[0m [1m[94m/[0m impl_shared!(
+2026-12-02T10:42:37.2194823Z [1m[94m214[0m [1m[94m|[0m [1m[94m|[0m     u64x4,
+2026-12-02T10:42:37.2195494Z [1m[94m215[0m [1m[94m|[0m [1m[94m|[0m     u64,
+2026-12-02T10:42:37.2196249Z [1m[94m216[0m [1m[94m|[0m [1m[94m|[0m     _mm256_add_epi64,
+2026-12-02T10:42:37.2196901Z [1m[94m...[0m   [1m[94m|[0m
+2026-12-02T10:42:37.2197558Z [1m[94m220[0m [1m[94m|[0m [1m[94m|[0m     _mm256_extract_epi64
+2026-12-02T10:42:37.2198277Z [1m[94m221[0m [1m[94m|[0m [1m[94m|[0m );
+2026-12-02T10:42:37.2199004Z     [1m[94m|[0m [1m[94m|_-[0m [1m[94min this macro invocation[0m
+2026-12-02T10:42:37.2199640Z     [1m[94m|[0m
+2026-12-02T10:42:37.2200742Z     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-02T10:42:37.2201624Z 
+2026-12-02T10:42:37.2201996Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2202996Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:115:17
+2026-12-02T10:42:37.2204006Z     [1m[94m|[0m
+2026-12-02T10:42:37.2204985Z [1m[94m115[0m [1m[94m|[0m                   unsafe { core::arch::x86_64::_mm256_and_si256(self.0, rhs.0).into() }
+2026-12-02T10:42:37.2205953Z     [1m[94m|[0m                   [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2206535Z [1m[94m...[0m
+2026-12-02T10:42:37.2206993Z [1m[94m213[0m [1m[94m|[0m [1m[94m/[0m impl_shared!(
+2026-12-02T10:42:37.2207614Z [1m[94m214[0m [1m[94m|[0m [1m[94m|[0m     u64x4,
+2026-12-02T10:42:37.2208191Z [1m[94m215[0m [1m[94m|[0m [1m[94m|[0m     u64,
+2026-12-02T10:42:37.2208817Z [1m[94m216[0m [1m[94m|[0m [1m[94m|[0m     _mm256_add_epi64,
+2026-12-02T10:42:37.2209823Z [1m[94m...[0m   [1m[94m|[0m
+2026-12-02T10:42:37.2210435Z [1m[94m220[0m [1m[94m|[0m [1m[94m|[0m     _mm256_extract_epi64
+2026-12-02T10:42:37.2211068Z [1m[94m221[0m [1m[94m|[0m [1m[94m|[0m );
+2026-12-02T10:42:37.2211702Z     [1m[94m|[0m [1m[94m|_-[0m [1m[94min this macro invocation[0m
+2026-12-02T10:42:37.2212248Z     [1m[94m|[0m
+2026-12-02T10:42:37.2213658Z     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-02T10:42:37.2214468Z 
+2026-12-02T10:42:37.2214779Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2215650Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:125:17
+2026-12-02T10:42:37.2216369Z     [1m[94m|[0m
+2026-12-02T10:42:37.2217211Z [1m[94m125[0m [1m[94m|[0m                   unsafe { core::arch::x86_64::_mm256_xor_si256(self.0, rhs.0).into() }
+2026-12-02T10:42:37.2218168Z     [1m[94m|[0m                   [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2218762Z [1m[94m...[0m
+2026-12-02T10:42:37.2219240Z [1m[94m213[0m [1m[94m|[0m [1m[94m/[0m impl_shared!(
+2026-12-02T10:42:37.2219848Z [1m[94m214[0m [1m[94m|[0m [1m[94m|[0m     u64x4,
+2026-12-02T10:42:37.2220451Z [1m[94m215[0m [1m[94m|[0m [1m[94m|[0m     u64,
+2026-12-02T10:42:37.2221105Z [1m[94m216[0m [1m[94m|[0m [1m[94m|[0m     _mm256_add_epi64,
+2026-12-02T10:42:37.2221677Z [1m[94m...[0m   [1m[94m|[0m
+2026-12-02T10:42:37.2222265Z [1m[94m220[0m [1m[94m|[0m [1m[94m|[0m     _mm256_extract_epi64
+2026-12-02T10:42:37.2222900Z [1m[94m221[0m [1m[94m|[0m [1m[94m|[0m );
+2026-12-02T10:42:37.2253955Z     [1m[94m|[0m [1m[94m|_-[0m [1m[94min this macro invocation[0m
+2026-12-02T10:42:37.2254556Z     [1m[94m|[0m
+2026-12-02T10:42:37.2255523Z     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-02T10:42:37.2256295Z 
+2026-12-02T10:42:37.2256578Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2257402Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:152:17
+2026-12-02T10:42:37.2258058Z     [1m[94m|[0m
+2026-12-02T10:42:37.2258902Z [1m[94m152[0m [1m[94m|[0m                   unsafe { core::arch::x86_64::$shl_intrinsic(self.0, N).into() }
+2026-12-02T10:42:37.2259794Z     [1m[94m|[0m                   [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2260366Z [1m[94m...[0m
+2026-12-02T10:42:37.2260810Z [1m[94m213[0m [1m[94m|[0m [1m[94m/[0m impl_shared!(
+2026-12-02T10:42:37.2261407Z [1m[94m214[0m [1m[94m|[0m [1m[94m|[0m     u64x4,
+2026-12-02T10:42:37.2271539Z [1m[94m215[0m [1m[94m|[0m [1m[94m|[0m     u64,
+2026-12-02T10:42:37.2272218Z [1m[94m216[0m [1m[94m|[0m [1m[94m|[0m     _mm256_add_epi64,
+2026-12-02T10:42:37.2272774Z [1m[94m...[0m   [1m[94m|[0m
+2026-12-02T10:42:37.2273539Z [1m[94m220[0m [1m[94m|[0m [1m[94m|[0m     _mm256_extract_epi64
+2026-12-02T10:42:37.2274141Z [1m[94m221[0m [1m[94m|[0m [1m[94m|[0m );
+2026-12-02T10:42:37.2274748Z     [1m[94m|[0m [1m[94m|_-[0m [1m[94min this macro invocation[0m
+2026-12-02T10:42:37.2275286Z     [1m[94m|[0m
+2026-12-02T10:42:37.2276215Z     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-02T10:42:37.2276945Z 
+2026-12-02T10:42:37.2277267Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2278110Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:157:17
+2026-12-02T10:42:37.2278793Z     [1m[94m|[0m
+2026-12-02T10:42:37.2279574Z [1m[94m157[0m [1m[94m|[0m                   unsafe { core::arch::x86_64::$shr_intrinsic(self.0, N).into() }
+2026-12-02T10:42:37.2280721Z     [1m[94m|[0m                   [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2281305Z [1m[94m...[0m
+2026-12-02T10:42:37.2281765Z [1m[94m213[0m [1m[94m|[0m [1m[94m/[0m impl_shared!(
+2026-12-02T10:42:37.2282376Z [1m[94m214[0m [1m[94m|[0m [1m[94m|[0m     u64x4,
+2026-12-02T10:42:37.2282947Z [1m[94m215[0m [1m[94m|[0m [1m[94m|[0m     u64,
+2026-12-02T10:42:37.2283980Z [1m[94m216[0m [1m[94m|[0m [1m[94m|[0m     _mm256_add_epi64,
+2026-12-02T10:42:37.2284603Z [1m[94m...[0m   [1m[94m|[0m
+2026-12-02T10:42:37.2285146Z [1m[94m220[0m [1m[94m|[0m [1m[94m|[0m     _mm256_extract_epi64
+2026-12-02T10:42:37.2285744Z [1m[94m221[0m [1m[94m|[0m [1m[94m|[0m );
+2026-12-02T10:42:37.2286346Z     [1m[94m|[0m [1m[94m|_-[0m [1m[94min this macro invocation[0m
+2026-12-02T10:42:37.2286875Z     [1m[94m|[0m
+2026-12-02T10:42:37.2287818Z     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-02T10:42:37.2288589Z 
+2026-12-02T10:42:37.2288887Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2289731Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:162:17
+2026-12-02T10:42:37.2290416Z     [1m[94m|[0m
+2026-12-02T10:42:37.2291260Z [1m[94m162[0m [1m[94m|[0m                   unsafe { core::arch::x86_64::$extract_intrinsic(self.0, N) as $lane_ty }
+2026-12-02T10:42:37.2292216Z     [1m[94m|[0m                   [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2292813Z [1m[94m...[0m
+2026-12-02T10:42:37.2323634Z [1m[94m213[0m [1m[94m|[0m [1m[94m/[0m impl_shared!(
+2026-12-02T10:42:37.2324398Z [1m[94m214[0m [1m[94m|[0m [1m[94m|[0m     u64x4,
+2026-12-02T10:42:37.2325063Z [1m[94m215[0m [1m[94m|[0m [1m[94m|[0m     u64,
+2026-12-02T10:42:37.2325733Z [1m[94m216[0m [1m[94m|[0m [1m[94m|[0m     _mm256_add_epi64,
+2026-12-02T10:42:37.2326356Z [1m[94m...[0m   [1m[94m|[0m
+2026-12-02T10:42:37.2326967Z [1m[94m220[0m [1m[94m|[0m [1m[94m|[0m     _mm256_extract_epi64
+2026-12-02T10:42:37.2327626Z [1m[94m221[0m [1m[94m|[0m [1m[94m|[0m );
+2026-12-02T10:42:37.2328270Z     [1m[94m|[0m [1m[94m|_-[0m [1m[94min this macro invocation[0m
+2026-12-02T10:42:37.2329021Z     [1m[94m|[0m
+2026-12-02T10:42:37.2330037Z     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-02T10:42:37.2330812Z 
+2026-12-02T10:42:37.2331101Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2331949Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:51:17
+2026-12-02T10:42:37.2332642Z     [1m[94m|[0m
+2026-12-02T10:42:37.2333364Z [1m[94m 51[0m [1m[94m|[0m                   unsafe {
+2026-12-02T10:42:37.2334111Z     [1m[94m|[0m                   [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2334712Z [1m[94m...[0m
+2026-12-02T10:42:37.2335188Z [1m[94m222[0m [1m[94m|[0m [1m[94m/[0m impl_shared!(
+2026-12-02T10:42:37.2335799Z [1m[94m223[0m [1m[94m|[0m [1m[94m|[0m     u32x8,
+2026-12-02T10:42:37.2336369Z [1m[94m224[0m [1m[94m|[0m [1m[94m|[0m     u32,
+2026-12-02T10:42:37.2336992Z [1m[94m225[0m [1m[94m|[0m [1m[94m|[0m     _mm256_add_epi32,
+2026-12-02T10:42:37.2337557Z [1m[94m...[0m   [1m[94m|[0m
+2026-12-02T10:42:37.2338126Z [1m[94m229[0m [1m[94m|[0m [1m[94m|[0m     _mm256_extract_epi32
+2026-12-02T10:42:37.2338746Z [1m[94m230[0m [1m[94m|[0m [1m[94m|[0m );
+2026-12-02T10:42:37.2339368Z     [1m[94m|[0m [1m[94m|_-[0m [1m[94min this macro invocation[0m
+2026-12-02T10:42:37.2339906Z     [1m[94m|[0m
+2026-12-02T10:42:37.2340792Z     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-02T10:42:37.2341786Z 
+2026-12-02T10:42:37.2342076Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2342874Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:86:17
+2026-12-02T10:42:37.2343725Z     [1m[94m|[0m
+2026-12-02T10:42:37.2344520Z [1m[94m 86[0m [1m[94m|[0m                   unsafe { core::arch::x86_64::$add_intrinsic(self.0, rhs.0).into() }
+2026-12-02T10:42:37.2345622Z     [1m[94m|[0m                   [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2346187Z [1m[94m...[0m
+2026-12-02T10:42:37.2346626Z [1m[94m222[0m [1m[94m|[0m [1m[94m/[0m impl_shared!(
+2026-12-02T10:42:37.2347184Z [1m[94m223[0m [1m[94m|[0m [1m[94m|[0m     u32x8,
+2026-12-02T10:42:37.2347716Z [1m[94m224[0m [1m[94m|[0m [1m[94m|[0m     u32,
+2026-12-02T10:42:37.2348309Z [1m[94m225[0m [1m[94m|[0m [1m[94m|[0m     _mm256_add_epi32,
+2026-12-02T10:42:37.2348838Z [1m[94m...[0m   [1m[94m|[0m
+2026-12-02T10:42:37.2349381Z [1m[94m229[0m [1m[94m|[0m [1m[94m|[0m     _mm256_extract_epi32
+2026-12-02T10:42:37.2349958Z [1m[94m230[0m [1m[94m|[0m [1m[94m|[0m );
+2026-12-02T10:42:37.2350557Z     [1m[94m|[0m [1m[94m|_-[0m [1m[94min this macro invocation[0m
+2026-12-02T10:42:37.2351072Z     [1m[94m|[0m
+2026-12-02T10:42:37.2351984Z     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-02T10:42:37.2352699Z 
+2026-12-02T10:42:37.2352970Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2384288Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:105:17
+2026-12-02T10:42:37.2385090Z     [1m[94m|[0m
+2026-12-02T10:42:37.2385985Z [1m[94m105[0m [1m[94m|[0m                   unsafe { core::arch::x86_64::$sub_intrinsic(self.0, rhs.0).into() }
+2026-12-02T10:42:37.2386984Z     [1m[94m|[0m                   [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2387624Z [1m[94m...[0m
+2026-12-02T10:42:37.2388126Z [1m[94m222[0m [1m[94m|[0m [1m[94m/[0m impl_shared!(
+2026-12-02T10:42:37.2388761Z [1m[94m223[0m [1m[94m|[0m [1m[94m|[0m     u32x8,
+2026-12-02T10:42:37.2389355Z [1m[94m224[0m [1m[94m|[0m [1m[94m|[0m     u32,
+2026-12-02T10:42:37.2390000Z [1m[94m225[0m [1m[94m|[0m [1m[94m|[0m     _mm256_add_epi32,
+2026-12-02T10:42:37.2390588Z [1m[94m...[0m   [1m[94m|[0m
+2026-12-02T10:42:37.2391155Z [1m[94m229[0m [1m[94m|[0m [1m[94m|[0m     _mm256_extract_epi32
+2026-12-02T10:42:37.2391760Z [1m[94m230[0m [1m[94m|[0m [1m[94m|[0m );
+2026-12-02T10:42:37.2392331Z     [1m[94m|[0m [1m[94m|_-[0m [1m[94min this macro invocation[0m
+2026-12-02T10:42:37.2392847Z     [1m[94m|[0m
+2026-12-02T10:42:37.2393974Z     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-02T10:42:37.2394690Z 
+2026-12-02T10:42:37.2394976Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2395794Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:115:17
+2026-12-02T10:42:37.2396481Z     [1m[94m|[0m
+2026-12-02T10:42:37.2397283Z [1m[94m115[0m [1m[94m|[0m                   unsafe { core::arch::x86_64::_mm256_and_si256(self.0, rhs.0).into() }
+2026-12-02T10:42:37.2398241Z     [1m[94m|[0m                   [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2398861Z [1m[94m...[0m
+2026-12-02T10:42:37.2399353Z [1m[94m222[0m [1m[94m|[0m [1m[94m/[0m impl_shared!(
+2026-12-02T10:42:37.2399979Z [1m[94m223[0m [1m[94m|[0m [1m[94m|[0m     u32x8,
+2026-12-02T10:42:37.2400569Z [1m[94m224[0m [1m[94m|[0m [1m[94m|[0m     u32,
+2026-12-02T10:42:37.2401245Z [1m[94m225[0m [1m[94m|[0m [1m[94m|[0m     _mm256_add_epi32,
+2026-12-02T10:42:37.2402114Z [1m[94m...[0m   [1m[94m|[0m
+2026-12-02T10:42:37.2402728Z [1m[94m229[0m [1m[94m|[0m [1m[94m|[0m     _mm256_extract_epi32
+2026-12-02T10:42:37.2403606Z [1m[94m230[0m [1m[94m|[0m [1m[94m|[0m );
+2026-12-02T10:42:37.2404251Z     [1m[94m|[0m [1m[94m|_-[0m [1m[94min this macro invocation[0m
+2026-12-02T10:42:37.2404821Z     [1m[94m|[0m
+2026-12-02T10:42:37.2405782Z     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-02T10:42:37.2406803Z 
+2026-12-02T10:42:37.2407107Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2407953Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:125:17
+2026-12-02T10:42:37.2408652Z     [1m[94m|[0m
+2026-12-02T10:42:37.2409451Z [1m[94m125[0m [1m[94m|[0m                   unsafe { core::arch::x86_64::_mm256_xor_si256(self.0, rhs.0).into() }
+2026-12-02T10:42:37.2410367Z     [1m[94m|[0m                   [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2410954Z [1m[94m...[0m
+2026-12-02T10:42:37.2411406Z [1m[94m222[0m [1m[94m|[0m [1m[94m/[0m impl_shared!(
+2026-12-02T10:42:37.2411991Z [1m[94m223[0m [1m[94m|[0m [1m[94m|[0m     u32x8,
+2026-12-02T10:42:37.2412555Z [1m[94m224[0m [1m[94m|[0m [1m[94m|[0m     u32,
+2026-12-02T10:42:37.2443621Z [1m[94m225[0m [1m[94m|[0m [1m[94m|[0m     _mm256_add_epi32,
+2026-12-02T10:42:37.2444374Z [1m[94m...[0m   [1m[94m|[0m
+2026-12-02T10:42:37.2444974Z [1m[94m229[0m [1m[94m|[0m [1m[94m|[0m     _mm256_extract_epi32
+2026-12-02T10:42:37.2445601Z [1m[94m230[0m [1m[94m|[0m [1m[94m|[0m );
+2026-12-02T10:42:37.2446208Z     [1m[94m|[0m [1m[94m|_-[0m [1m[94min this macro invocation[0m
+2026-12-02T10:42:37.2446774Z     [1m[94m|[0m
+2026-12-02T10:42:37.2447766Z     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-02T10:42:37.2448569Z 
+2026-12-02T10:42:37.2448873Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2449729Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:152:17
+2026-12-02T10:42:37.2450424Z     [1m[94m|[0m
+2026-12-02T10:42:37.2451255Z [1m[94m152[0m [1m[94m|[0m                   unsafe { core::arch::x86_64::$shl_intrinsic(self.0, N).into() }
+2026-12-02T10:42:37.2452195Z     [1m[94m|[0m                   [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2452798Z [1m[94m...[0m
+2026-12-02T10:42:37.2453441Z [1m[94m222[0m [1m[94m|[0m [1m[94m/[0m impl_shared!(
+2026-12-02T10:42:37.2454021Z [1m[94m223[0m [1m[94m|[0m [1m[94m|[0m     u32x8,
+2026-12-02T10:42:37.2454580Z [1m[94m224[0m [1m[94m|[0m [1m[94m|[0m     u32,
+2026-12-02T10:42:37.2455165Z [1m[94m225[0m [1m[94m|[0m [1m[94m|[0m     _mm256_add_epi32,
+2026-12-02T10:42:37.2455708Z [1m[94m...[0m   [1m[94m|[0m
+2026-12-02T10:42:37.2456237Z [1m[94m229[0m [1m[94m|[0m [1m[94m|[0m     _mm256_extract_epi32
+2026-12-02T10:42:37.2456803Z [1m[94m230[0m [1m[94m|[0m [1m[94m|[0m );
+2026-12-02T10:42:37.2457412Z     [1m[94m|[0m [1m[94m|_-[0m [1m[94min this macro invocation[0m
+2026-12-02T10:42:37.2457946Z     [1m[94m|[0m
+2026-12-02T10:42:37.2458862Z     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-02T10:42:37.2459608Z 
+2026-12-02T10:42:37.2459880Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2460689Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:157:17
+2026-12-02T10:42:37.2461363Z     [1m[94m|[0m
+2026-12-02T10:42:37.2462095Z [1m[94m157[0m [1m[94m|[0m                   unsafe { core::arch::x86_64::$shr_intrinsic(self.0, N).into() }
+2026-12-02T10:42:37.2463422Z     [1m[94m|[0m                   [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2464053Z [1m[94m...[0m
+2026-12-02T10:42:37.2464512Z [1m[94m222[0m [1m[94m|[0m [1m[94m/[0m impl_shared!(
+2026-12-02T10:42:37.2465100Z [1m[94m223[0m [1m[94m|[0m [1m[94m|[0m     u32x8,
+2026-12-02T10:42:37.2465673Z [1m[94m224[0m [1m[94m|[0m [1m[94m|[0m     u32,
+2026-12-02T10:42:37.2466285Z [1m[94m225[0m [1m[94m|[0m [1m[94m|[0m     _mm256_add_epi32,
+2026-12-02T10:42:37.2467056Z [1m[94m...[0m   [1m[94m|[0m
+2026-12-02T10:42:37.2467621Z [1m[94m229[0m [1m[94m|[0m [1m[94m|[0m     _mm256_extract_epi32
+2026-12-02T10:42:37.2468230Z [1m[94m230[0m [1m[94m|[0m [1m[94m|[0m );
+2026-12-02T10:42:37.2468827Z     [1m[94m|[0m [1m[94m|_-[0m [1m[94min this macro invocation[0m
+2026-12-02T10:42:37.2469369Z     [1m[94m|[0m
+2026-12-02T10:42:37.2470310Z     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-02T10:42:37.2471075Z 
+2026-12-02T10:42:37.2471374Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2472245Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:162:17
+2026-12-02T10:42:37.2472987Z     [1m[94m|[0m
+2026-12-02T10:42:37.2504273Z [1m[94m162[0m [1m[94m|[0m                   unsafe { core::arch::x86_64::$extract_intrinsic(self.0, N) as $lane_ty }
+2026-12-02T10:42:37.2505327Z     [1m[94m|[0m                   [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2505959Z [1m[94m...[0m
+2026-12-02T10:42:37.2506458Z [1m[94m222[0m [1m[94m|[0m [1m[94m/[0m impl_shared!(
+2026-12-02T10:42:37.2507104Z [1m[94m223[0m [1m[94m|[0m [1m[94m|[0m     u32x8,
+2026-12-02T10:42:37.2507713Z [1m[94m224[0m [1m[94m|[0m [1m[94m|[0m     u32,
+2026-12-02T10:42:37.2508386Z [1m[94m225[0m [1m[94m|[0m [1m[94m|[0m     _mm256_add_epi32,
+2026-12-02T10:42:37.2508981Z [1m[94m...[0m   [1m[94m|[0m
+2026-12-02T10:42:37.2509572Z [1m[94m229[0m [1m[94m|[0m [1m[94m|[0m     _mm256_extract_epi32
+2026-12-02T10:42:37.2510196Z [1m[94m230[0m [1m[94m|[0m [1m[94m|[0m );
+2026-12-02T10:42:37.2510874Z     [1m[94m|[0m [1m[94m|_-[0m [1m[94min this macro invocation[0m
+2026-12-02T10:42:37.2511455Z     [1m[94m|[0m
+2026-12-02T10:42:37.2512445Z     [1m[94m= [0m[1mnote[0m: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-02T10:42:37.2513451Z 
+2026-12-02T10:42:37.2513770Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2514707Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:258:9
+2026-12-02T10:42:37.2515438Z     [1m[94m|[0m
+2026-12-02T10:42:37.2515846Z [1m[94m258[0m [1m[94m|[0m         unsafe {
+2026-12-02T10:42:37.2516506Z     [1m[94m|[0m         [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2516912Z 
+2026-12-02T10:42:37.2517206Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2518052Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:270:9
+2026-12-02T10:42:37.2518748Z     [1m[94m|[0m
+2026-12-02T10:42:37.2519544Z [1m[94m270[0m [1m[94m|[0m         unsafe { u64x4(core::arch::x86_64::_mm256_set1_epi64x(x as i64)) }
+2026-12-02T10:42:37.2520443Z     [1m[94m|[0m         [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2520861Z 
+2026-12-02T10:42:37.2521149Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2521988Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:309:9
+2026-12-02T10:42:37.2522658Z     [1m[94m|[0m
+2026-12-02T10:42:37.2523051Z [1m[94m309[0m [1m[94m|[0m         unsafe {
+2026-12-02T10:42:37.2523859Z     [1m[94m|[0m         [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2524497Z 
+2026-12-02T10:42:37.2524782Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2525582Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:322:9
+2026-12-02T10:42:37.2526253Z     [1m[94m|[0m
+2026-12-02T10:42:37.2526972Z [1m[94m322[0m [1m[94m|[0m         unsafe { u32x8(core::arch::x86_64::_mm256_set1_epi32(x as i32)) }
+2026-12-02T10:42:37.2527986Z     [1m[94m|[0m         [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2528426Z 
+2026-12-02T10:42:37.2528716Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2529598Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/packed_simd.rs:335:9
+2026-12-02T10:42:37.2530305Z     [1m[94m|[0m
+2026-12-02T10:42:37.2531085Z [1m[94m335[0m [1m[94m|[0m         unsafe { core::arch::x86_64::_mm256_mul_epu32(self.0, rhs.0).into() }
+2026-12-02T10:42:37.2531986Z     [1m[94m|[0m         [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2532395Z 
+2026-12-02T10:42:37.2532714Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2563978Z   [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:68:5
+2026-12-02T10:42:37.2564769Z    [1m[94m|[0m
+2026-12-02T10:42:37.2565205Z [1m[94m68[0m [1m[94m|[0m     unsafe {
+2026-12-02T10:42:37.2565919Z    [1m[94m|[0m     [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2566358Z 
+2026-12-02T10:42:37.2566669Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2567541Z   [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:89:5
+2026-12-02T10:42:37.2568251Z    [1m[94m|[0m
+2026-12-02T10:42:37.2568665Z [1m[94m89[0m [1m[94m|[0m     unsafe {
+2026-12-02T10:42:37.2569299Z    [1m[94m|[0m     [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2569721Z 
+2026-12-02T10:42:37.2570050Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2570960Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:432:13
+2026-12-02T10:42:37.2571704Z     [1m[94m|[0m
+2026-12-02T10:42:37.2572160Z [1m[94m432[0m [1m[94m|[0m             unsafe {
+2026-12-02T10:42:37.2572867Z     [1m[94m|[0m             [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2573535Z 
+2026-12-02T10:42:37.2573849Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2574728Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:456:13
+2026-12-02T10:42:37.2575493Z     [1m[94m|[0m
+2026-12-02T10:42:37.2575988Z [1m[94m456[0m [1m[94m|[0m             unsafe {
+2026-12-02T10:42:37.2576691Z     [1m[94m|[0m             [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2577134Z 
+2026-12-02T10:42:37.2577454Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2578298Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:479:28
+2026-12-02T10:42:37.2579010Z     [1m[94m|[0m
+2026-12-02T10:42:37.2579507Z [1m[94m479[0m [1m[94m|[0m         let c9_19: u32x8 = unsafe {
+2026-12-02T10:42:37.2580308Z     [1m[94m|[0m                            [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2580768Z 
+2026-12-02T10:42:37.2581060Z [1m[33mwarning[0m[1m: unnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2581914Z    [1m[94m--> [0mthird_party/curve25519-dalek-4.1.3/src/backend/vector/avx2/field.rs:663:13
+2026-12-02T10:42:37.2582636Z     [1m[94m|[0m
+2026-12-02T10:42:37.2583280Z [1m[94m663[0m [1m[94m|[0m             unsafe {
+2026-12-02T10:42:37.2584020Z     [1m[94m|[0m             [1m[33m^^^^^^[0m [1m[33munnecessary `unsafe` block[0m
+2026-12-02T10:42:37.2584501Z 
+2026-12-02T10:42:37.2865464Z [1m[33mwarning[0m: `curve25519-dalek` (lib) generated 27 warnings
+2026-12-02T10:42:37.2904025Z [1m[92m    Checking[0m filedescriptor v0.8.3
+2026-12-02T10:42:37.3205853Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.3234234Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:204:55
+2026-12-02T10:42:37.3283994Z     [1m[94m|[0m
+2026-12-02T10:42:37.3304525Z [1m[94m204[0m [1m[94m|[0m     use time::format_description::BorrowedFormatItem::Literal;
+2026-12-02T10:42:37.3324043Z     [1m[94m|[0m                                                       [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.3324690Z     [1m[94m|[0m
+2026-12-02T10:42:37.3325241Z     [1m[94m= [0m[1mnote[0m: `#[warn(deprecated)]` on by default
+2026-12-02T10:42:37.3325659Z 
+2026-12-02T10:42:37.3326816Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::Component::Year`: use one of the various `Year*` components instead[0m
+2026-12-02T10:42:37.3354278Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:208:52
+2026-12-02T10:42:37.3383836Z     [1m[94m|[0m
+2026-12-02T10:42:37.3394065Z [1m[94m208[0m [1m[94m|[0m     const YEAR: BorrowedFormatItem<'_> = Component(Year({
+2026-12-02T10:42:37.3414089Z     [1m[94m|[0m                                                    [1m[33m^^^^[0m
+2026-12-02T10:42:37.3443536Z 
+2026-12-02T10:42:37.3474799Z [1m[33mwarning[0m[1m: use of deprecated struct `time::format_description::modifier::Year`: use one of the various `Year*` components instead[0m
+2026-12-02T10:42:37.3476244Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:209:35
+2026-12-02T10:42:37.3503855Z     [1m[94m|[0m
+2026-12-02T10:42:37.3534258Z [1m[94m209[0m [1m[94m|[0m         let mut value = modifier::Year::default();
+2026-12-02T10:42:37.3544461Z     [1m[94m|[0m                                   [1m[33m^^^^[0m
+2026-12-02T10:42:37.3563541Z 
+2026-12-02T10:42:37.3594937Z [1m[33mwarning[0m[1m: use of deprecated unit variant `time::format_description::modifier::YearRepr::Full`: used only in the deprecated `Year` component[0m
+2026-12-02T10:42:37.3624095Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:42
+2026-12-02T10:42:37.3643741Z     [1m[94m|[0m
+2026-12-02T10:42:37.3654330Z [1m[94m211[0m [1m[94m|[0m         value.repr = modifier::YearRepr::Full;
+2026-12-02T10:42:37.3683981Z     [1m[94m|[0m                                          [1m[33m^^^^[0m
+2026-12-02T10:42:37.3707185Z 
+2026-12-02T10:42:37.3735018Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::Component::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead[0m
+2026-12-02T10:42:37.3764120Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:217:53
+2026-12-02T10:42:37.3793717Z     [1m[94m|[0m
+2026-12-02T10:42:37.3794484Z [1m[94m217[0m [1m[94m|[0m     const MONTH: BorrowedFormatItem<'_> = Component(Month({
+2026-12-02T10:42:37.3795362Z     [1m[94m|[0m                                                     [1m[33m^^^^^[0m
+2026-12-02T10:42:37.3795814Z 
+2026-12-02T10:42:37.3796961Z [1m[33mwarning[0m[1m: use of deprecated struct `time::format_description::modifier::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead[0m
+2026-12-02T10:42:37.3798205Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:218:35
+2026-12-02T10:42:37.3798821Z     [1m[94m|[0m
+2026-12-02T10:42:37.3799515Z [1m[94m218[0m [1m[94m|[0m         let mut value = modifier::Month::default();
+2026-12-02T10:42:37.3800218Z     [1m[94m|[0m                                   [1m[33m^^^^^[0m
+2026-12-02T10:42:37.3800567Z 
+2026-12-02T10:42:37.3801623Z [1m[33mwarning[0m[1m: use of deprecated unit variant `time::format_description::modifier::MonthRepr::Numerical`: used only in the deprecated `Month` component[0m
+2026-12-02T10:42:37.3803816Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:43
+2026-12-02T10:42:37.3804542Z     [1m[94m|[0m
+2026-12-02T10:42:37.3824595Z [1m[94m220[0m [1m[94m|[0m         value.repr = modifier::MonthRepr::Numerical;
+2026-12-02T10:42:37.3833895Z     [1m[94m|[0m                                           [1m[33m^^^^^^^^^[0m
+2026-12-02T10:42:37.3853574Z 
+2026-12-02T10:42:37.3884739Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::Component::Hour`: use `Hour12` or `Hour24` instead[0m
+2026-12-02T10:42:37.3893952Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:231:52
+2026-12-02T10:42:37.3923915Z     [1m[94m|[0m
+2026-12-02T10:42:37.3944142Z [1m[94m231[0m [1m[94m|[0m     const HOUR: BorrowedFormatItem<'_> = Component(Hour({
+2026-12-02T10:42:37.3974046Z     [1m[94m|[0m                                                    [1m[33m^^^^[0m
+2026-12-02T10:42:37.3983425Z 
+2026-12-02T10:42:37.4014576Z [1m[33mwarning[0m[1m: use of deprecated struct `time::format_description::modifier::Hour`: use `Hour12` or `Hour24` instead[0m
+2026-12-02T10:42:37.4054157Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:232:35
+2026-12-02T10:42:37.4103756Z     [1m[94m|[0m
+2026-12-02T10:42:37.4144329Z [1m[94m232[0m [1m[94m|[0m         let mut value = modifier::Hour::default();
+2026-12-02T10:42:37.4163983Z     [1m[94m|[0m                                   [1m[33m^^^^[0m
+2026-12-02T10:42:37.4193392Z 
+2026-12-02T10:42:37.4224721Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.4253961Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:272:13
+2026-12-02T10:42:37.4283706Z     [1m[94m|[0m
+2026-12-02T10:42:37.4303991Z [1m[94m272[0m [1m[94m|[0m             Literal(b"-"),
+2026-12-02T10:42:37.4330119Z     [1m[94m|[0m             [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.4360165Z 
+2026-12-02T10:42:37.4394983Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.4423960Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:274:13
+2026-12-02T10:42:37.4453739Z     [1m[94m|[0m
+2026-12-02T10:42:37.4483888Z [1m[94m274[0m [1m[94m|[0m             Literal(b"-"),
+2026-12-02T10:42:37.4513823Z     [1m[94m|[0m             [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.4543467Z 
+2026-12-02T10:42:37.4574992Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.4603977Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:276:23
+2026-12-02T10:42:37.4633743Z     [1m[94m|[0m
+2026-12-02T10:42:37.4663951Z [1m[94m276[0m [1m[94m|[0m             Optional(&Literal(b" ")),
+2026-12-02T10:42:37.4693946Z     [1m[94m|[0m                       [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.4723472Z 
+2026-12-02T10:42:37.4754984Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.4784065Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:277:23
+2026-12-02T10:42:37.4813772Z     [1m[94m|[0m
+2026-12-02T10:42:37.4834481Z [1m[94m277[0m [1m[94m|[0m             Optional(&Literal(b"T")),
+2026-12-02T10:42:37.4873944Z     [1m[94m|[0m                       [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.4903427Z 
+2026-12-02T10:42:37.4935009Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.4964083Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:279:13
+2026-12-02T10:42:37.4994139Z     [1m[94m|[0m
+2026-12-02T10:42:37.5023913Z [1m[94m279[0m [1m[94m|[0m             Literal(b":"),
+2026-12-02T10:42:37.5053796Z     [1m[94m|[0m             [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.5083469Z 
+2026-12-02T10:42:37.5114888Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.5143976Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:281:23
+2026-12-02T10:42:37.5173784Z     [1m[94m|[0m
+2026-12-02T10:42:37.5203994Z [1m[94m281[0m [1m[94m|[0m             Optional(&Literal(b":")),
+2026-12-02T10:42:37.5233875Z     [1m[94m|[0m                       [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.5263445Z 
+2026-12-02T10:42:37.5294983Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.5324044Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:283:23
+2026-12-02T10:42:37.5353743Z     [1m[94m|[0m
+2026-12-02T10:42:37.5383946Z [1m[94m283[0m [1m[94m|[0m             Optional(&Literal(b".")),
+2026-12-02T10:42:37.5413858Z     [1m[94m|[0m                       [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.5443435Z 
+2026-12-02T10:42:37.5474854Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.5504024Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:286:23
+2026-12-02T10:42:37.5533732Z     [1m[94m|[0m
+2026-12-02T10:42:37.5564009Z [1m[94m286[0m [1m[94m|[0m             Optional(&Literal(b":")),
+2026-12-02T10:42:37.5593871Z     [1m[94m|[0m                       [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.5623456Z 
+2026-12-02T10:42:37.5655035Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.5684009Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:294:13
+2026-12-02T10:42:37.5713727Z     [1m[94m|[0m
+2026-12-02T10:42:37.5743900Z [1m[94m294[0m [1m[94m|[0m             Literal(b"-"),
+2026-12-02T10:42:37.5773839Z     [1m[94m|[0m             [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.5803449Z 
+2026-12-02T10:42:37.5829335Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.5854068Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:296:13
+2026-12-02T10:42:37.5883751Z     [1m[94m|[0m
+2026-12-02T10:42:37.5913918Z [1m[94m296[0m [1m[94m|[0m             Literal(b"-"),
+2026-12-02T10:42:37.5943857Z     [1m[94m|[0m             [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.5944260Z 
+2026-12-02T10:42:37.5945713Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.5947331Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:298:13
+2026-12-02T10:42:37.5948040Z     [1m[94m|[0m
+2026-12-02T10:42:37.5948590Z [1m[94m298[0m [1m[94m|[0m             Literal(b" "),
+2026-12-02T10:42:37.5949275Z     [1m[94m|[0m             [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.5949646Z 
+2026-12-02T10:42:37.5950931Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.5952565Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:300:13
+2026-12-02T10:42:37.5953475Z     [1m[94m|[0m
+2026-12-02T10:42:37.5954028Z [1m[94m300[0m [1m[94m|[0m             Literal(b":"),
+2026-12-02T10:42:37.5955141Z     [1m[94m|[0m             [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.5955554Z 
+2026-12-02T10:42:37.5956883Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.5984017Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:302:23
+2026-12-02T10:42:37.6013694Z     [1m[94m|[0m
+2026-12-02T10:42:37.6044054Z [1m[94m302[0m [1m[94m|[0m             Optional(&Literal(b":")),
+2026-12-02T10:42:37.6064150Z     [1m[94m|[0m                       [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.6073432Z 
+2026-12-02T10:42:37.6115112Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.6133998Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:304:23
+2026-12-02T10:42:37.6163738Z     [1m[94m|[0m
+2026-12-02T10:42:37.6174097Z [1m[94m304[0m [1m[94m|[0m             Optional(&Literal(b".")),
+2026-12-02T10:42:37.6175023Z     [1m[94m|[0m                       [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.6223464Z 
+2026-12-02T10:42:37.6255198Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.6264231Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:306:23
+2026-12-02T10:42:37.6279363Z     [1m[94m|[0m
+2026-12-02T10:42:37.6303972Z [1m[94m306[0m [1m[94m|[0m             Optional(&Literal(b"Z")),
+2026-12-02T10:42:37.6329213Z     [1m[94m|[0m                       [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.6353989Z 
+2026-12-02T10:42:37.6364992Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.6394048Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:313:13
+2026-12-02T10:42:37.6413865Z     [1m[94m|[0m
+2026-12-02T10:42:37.6423858Z [1m[94m313[0m [1m[94m|[0m             Literal(b"-"),
+2026-12-02T10:42:37.6453810Z     [1m[94m|[0m             [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.6483412Z 
+2026-12-02T10:42:37.6515002Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.6516675Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:315:13
+2026-12-02T10:42:37.6517385Z     [1m[94m|[0m
+2026-12-02T10:42:37.6517937Z [1m[94m315[0m [1m[94m|[0m             Literal(b"-"),
+2026-12-02T10:42:37.6518608Z     [1m[94m|[0m             [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.6518986Z 
+2026-12-02T10:42:37.6520291Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.6521873Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:317:13
+2026-12-02T10:42:37.6522573Z     [1m[94m|[0m
+2026-12-02T10:42:37.6523087Z [1m[94m317[0m [1m[94m|[0m             Literal(b"T"),
+2026-12-02T10:42:37.6523917Z     [1m[94m|[0m             [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.6524261Z 
+2026-12-02T10:42:37.6525510Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.6527036Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:319:13
+2026-12-02T10:42:37.6527712Z     [1m[94m|[0m
+2026-12-02T10:42:37.6528232Z [1m[94m319[0m [1m[94m|[0m             Literal(b":"),
+2026-12-02T10:42:37.6528855Z     [1m[94m|[0m             [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.6529202Z 
+2026-12-02T10:42:37.6530847Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.6532371Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:321:23
+2026-12-02T10:42:37.6533040Z     [1m[94m|[0m
+2026-12-02T10:42:37.6533830Z [1m[94m321[0m [1m[94m|[0m             Optional(&Literal(b":")),
+2026-12-02T10:42:37.6534907Z     [1m[94m|[0m                       [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.6535301Z 
+2026-12-02T10:42:37.6536583Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.6538169Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:323:23
+2026-12-02T10:42:37.6538881Z     [1m[94m|[0m
+2026-12-02T10:42:37.6564133Z [1m[94m323[0m [1m[94m|[0m             Optional(&Literal(b".")),
+2026-12-02T10:42:37.6593949Z     [1m[94m|[0m                       [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.6623428Z 
+2026-12-02T10:42:37.6654864Z [1m[33mwarning[0m[1m: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended[0m
+2026-12-02T10:42:37.6683959Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:325:23
+2026-12-02T10:42:37.6713722Z     [1m[94m|[0m
+2026-12-02T10:42:37.6743999Z [1m[94m325[0m [1m[94m|[0m             Optional(&Literal(b"Z")),
+2026-12-02T10:42:37.6773876Z     [1m[94m|[0m                       [1m[33m^^^^^^^[0m
+2026-12-02T10:42:37.6803408Z 
+2026-12-02T10:42:37.6833874Z [1m[92m    Checking[0m gix-revision v0.45.0
+2026-12-02T10:42:37.6863817Z [1m[92m    Checking[0m gix-shallow v0.12.1
+2026-12-02T10:42:37.7187004Z [1m[92m    Checking[0m gix-config-value v0.18.1
+2026-12-02T10:42:37.8806015Z [1m[33mwarning[0m[1m: use of deprecated field `time::format_description::modifier::Year::padding`: use one of the various `Year*` components instead[0m
+2026-12-02T10:42:37.8834336Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:210:9
+2026-12-02T10:42:37.8864055Z     [1m[94m|[0m
+2026-12-02T10:42:37.8894294Z [1m[94m210[0m [1m[94m|[0m         value.padding = modifier::Padding::Zero;
+2026-12-02T10:42:37.8895466Z     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^[0m
+2026-12-02T10:42:37.8923614Z 
+2026-12-02T10:42:37.8954713Z [1m[33mwarning[0m[1m: use of deprecated field `time::format_description::modifier::Year::repr`: use one of the various `Year*` components instead[0m
+2026-12-02T10:42:37.8956445Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:9
+2026-12-02T10:42:37.8983902Z     [1m[94m|[0m
+2026-12-02T10:42:37.9014227Z [1m[94m211[0m [1m[94m|[0m         value.repr = modifier::YearRepr::Full;
+2026-12-02T10:42:37.9023835Z     [1m[94m|[0m         [1m[33m^^^^^^^^^^[0m
+2026-12-02T10:42:37.9043584Z 
+2026-12-02T10:42:37.9074800Z [1m[33mwarning[0m[1m: use of deprecated field `time::format_description::modifier::Year::iso_week_based`: use one of the various `Year*` components instead[0m
+2026-12-02T10:42:37.9104068Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:212:9
+2026-12-02T10:42:37.9113747Z     [1m[94m|[0m
+2026-12-02T10:42:37.9134056Z [1m[94m212[0m [1m[94m|[0m         value.iso_week_based = false;
+2026-12-02T10:42:37.9164029Z     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^[0m
+2026-12-02T10:42:37.9193496Z 
+2026-12-02T10:42:37.9204975Z [1m[33mwarning[0m[1m: use of deprecated field `time::format_description::modifier::Year::sign_is_mandatory`: use one of the various `Year*` components instead[0m
+2026-12-02T10:42:37.9224142Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:213:9
+2026-12-02T10:42:37.9253793Z     [1m[94m|[0m
+2026-12-02T10:42:37.9273932Z [1m[94m213[0m [1m[94m|[0m         value.sign_is_mandatory = false;
+2026-12-02T10:42:37.9304364Z     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^[0m
+2026-12-02T10:42:37.9313576Z 
+2026-12-02T10:42:37.9344812Z [1m[33mwarning[0m[1m: use of deprecated field `time::format_description::modifier::Month::padding`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead[0m
+2026-12-02T10:42:37.9363958Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:219:9
+2026-12-02T10:42:37.9373875Z     [1m[94m|[0m
+2026-12-02T10:42:37.9404194Z [1m[94m219[0m [1m[94m|[0m         value.padding = modifier::Padding::Zero;
+2026-12-02T10:42:37.9433926Z     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^[0m
+2026-12-02T10:42:37.9453457Z 
+2026-12-02T10:42:37.9465000Z [1m[33mwarning[0m[1m: use of deprecated field `time::format_description::modifier::Month::repr`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead[0m
+2026-12-02T10:42:37.9494051Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:9
+2026-12-02T10:42:37.9523827Z     [1m[94m|[0m
+2026-12-02T10:42:37.9534460Z [1m[94m220[0m [1m[94m|[0m         value.repr = modifier::MonthRepr::Numerical;
+2026-12-02T10:42:37.9553952Z     [1m[94m|[0m         [1m[33m^^^^^^^^^^[0m
+2026-12-02T10:42:37.9583517Z 
+2026-12-02T10:42:37.9604904Z [1m[33mwarning[0m[1m: use of deprecated field `time::format_description::modifier::Month::case_sensitive`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead[0m
+2026-12-02T10:42:37.9614109Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:221:9
+2026-12-02T10:42:37.9643858Z     [1m[94m|[0m
+2026-12-02T10:42:37.9674040Z [1m[94m221[0m [1m[94m|[0m         value.case_sensitive = true;
+2026-12-02T10:42:37.9684074Z     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^[0m
+2026-12-02T10:42:37.9684582Z 
+2026-12-02T10:42:37.9685666Z [1m[33mwarning[0m[1m: use of deprecated field `time::format_description::modifier::Hour::padding`: use `Hour12` or `Hour24` instead[0m
+2026-12-02T10:42:37.9687167Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:233:9
+2026-12-02T10:42:37.9687926Z     [1m[94m|[0m
+2026-12-02T10:42:37.9688671Z [1m[94m233[0m [1m[94m|[0m         value.padding = modifier::Padding::Zero;
+2026-12-02T10:42:37.9689568Z     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^[0m
+2026-12-02T10:42:37.9690023Z 
+2026-12-02T10:42:37.9691063Z [1m[33mwarning[0m[1m: use of deprecated field `time::format_description::modifier::Hour::is_12_hour_clock`: use `Hour12` or `Hour24` instead[0m
+2026-12-02T10:42:37.9692392Z    [1m[94m--> [0mthird_party/sqlx-sqlite-0.9.0/src/types/time.rs:234:9
+2026-12-02T10:42:37.9693286Z     [1m[94m|[0m
+2026-12-02T10:42:37.9693963Z [1m[94m234[0m [1m[94m|[0m         value.is_12_hour_clock = false;
+2026-12-02T10:42:37.9694773Z     [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m
+2026-12-02T10:42:37.9695233Z 
+2026-12-02T10:42:37.9894657Z [1m[92m   Compiling[0m maybe-async v0.2.10
+2026-12-02T10:42:38.3335175Z [1m[92m    Checking[0m serial2 v0.2.33
+2026-12-02T10:42:38.5864766Z [1m[92m    Checking[0m unicode-bom v2.0.3
+2026-12-02T10:42:38.6774472Z [1m[92m   Compiling[0m dotenvy v0.15.7
+2026-12-02T10:42:38.7674759Z [1m[92m    Checking[0m downcast-rs v1.2.1
+2026-12-02T10:42:38.8284740Z [1m[92m    Checking[0m portable-pty v0.9.0
+2026-12-02T10:42:38.9814800Z [1m[92m    Checking[0m gix-config v0.56.0
+2026-12-02T10:42:39.0675286Z [1m[92m    Checking[0m gix-protocol v0.61.0
+2026-12-02T10:42:39.3084812Z [1m[92m   Compiling[0m sqlx-macros-core v0.9.0
+2026-12-02T10:42:41.1715001Z [1m[33mwarning[0m: `sqlx-sqlite` (lib) generated 40 warnings
+2026-12-02T10:42:41.1743962Z [1m[92m    Checking[0m gix-refspec v0.41.0
+2026-12-02T10:42:41.3414761Z [1m[92m    Checking[0m gix-odb v0.80.0
+2026-12-02T10:42:41.4364789Z [1m[92m    Checking[0m ed25519-dalek v2.2.0
+2026-12-02T10:42:41.5944500Z [1m[92m    Checking[0m gix-discover v0.51.0
+2026-12-02T10:42:41.8254470Z [1m[92m    Checking[0m gix-traverse v0.57.0
+2026-12-02T10:42:42.0804952Z [1m[92m    Checking[0m gix-diff v0.63.0
+2026-12-02T10:42:42.1968553Z [1m[92m    Checking[0m codex-hepta-contracts v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/hepta-contracts)
+2026-12-02T10:42:42.2557571Z [1m[92m    Checking[0m gix v0.83.0
+2026-12-02T10:42:43.5994804Z [1m[33mwarning[0m: `sqlx-sqlite` (lib) generated 40 warnings (40 duplicates)
+2026-12-02T10:42:43.6015179Z [1m[92m   Compiling[0m sqlx-macros v0.9.0
+2026-12-02T10:42:43.9475726Z [1m[92m    Checking[0m codex-utils-pty v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/utils/pty)
+2026-12-02T10:42:44.2738482Z [1m[92m    Checking[0m codex-hepta-types v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/hepta-types)
+2026-12-02T10:42:44.5185047Z [1m[92m    Checking[0m similar v2.7.0
+2026-12-02T10:42:44.6944590Z [1m[92m    Checking[0m sqlx v0.9.0
+2026-12-02T10:42:44.7934629Z [1m[92m    Checking[0m yansi v1.0.1
+2026-12-02T10:42:44.8774502Z [1m[92m    Checking[0m diff v0.1.13
+2026-12-02T10:42:45.0329978Z [1m[92m    Checking[0m pretty_assertions v1.4.1
+2026-12-02T10:42:46.6539013Z [1m[92m    Checking[0m codex-hepta-ndu v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/hepta-ndu)
+2026-12-02T10:42:47.2471602Z [1m[92m    Checking[0m codex-hepta-control-plane v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/hepta-control-plane)
+2026-12-02T10:42:48.0369548Z [1m[91merror[E0308][0m[1m: arguments to this function are incorrect[0m
+2026-12-02T10:42:48.0370636Z    [1m[94m--> [0mhepta-control-plane/src/wsp_fixed.rs:120:9
+2026-12-02T10:42:48.0371252Z     [1m[94m|[0m
+2026-12-02T10:42:48.0371963Z [1m[94m120[0m [1m[94m|[0m         Self::new(
+2026-12-02T10:42:48.0372571Z     [1m[94m|[0m         [1m[91m^^^^^^^^^[0m
+2026-12-02T10:42:48.0373324Z     [1m[94m|[0m
+2026-12-02T10:42:48.0374037Z [1m[92mnote[0m: expected `FixedQ32`, found `Result<FixedQ32, FixedQ32Error>`
+2026-12-02T10:42:48.0374970Z    [1m[94m--> [0mhepta-control-plane/src/wsp_fixed.rs:121:13
+2026-12-02T10:42:48.0375648Z     [1m[94m|[0m
+2026-12-02T10:42:48.0376277Z [1m[94m121[0m [1m[94m|[0m             self.lower.clamp(lower, upper),
+2026-12-02T10:42:48.0377103Z     [1m[94m|[0m             [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+2026-12-02T10:42:48.0378024Z     [1m[94m= [0m[1mnote[0m: expected struct `codex_hepta_types::FixedQ32`
+2026-12-02T10:42:48.0379471Z                  found enum `[1m[35mstd::result::Result[0m[1m[35m<[0mcodex_hepta_types::FixedQ32, [1m[35mcodex_hepta_types::FixedQ32Error[0m[1m[35m>[0m`
+2026-12-02T10:42:48.0380790Z [1m[92mnote[0m: expected `FixedQ32`, found `Result<FixedQ32, FixedQ32Error>`
+2026-12-02T10:42:48.0381627Z    [1m[94m--> [0mhepta-control-plane/src/wsp_fixed.rs:122:13
+2026-12-02T10:42:48.0382183Z     [1m[94m|[0m
+2026-12-02T10:42:48.0382542Z [1m[94m122[0m [1m[94m|[0m             self.upper.clamp(lower, upper),
+2026-12-02T10:42:48.0382999Z     [1m[94m|[0m             [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+2026-12-02T10:42:48.0383797Z     [1m[94m= [0m[1mnote[0m: expected struct `codex_hepta_types::FixedQ32`
+2026-12-02T10:42:48.0384642Z                  found enum `[1m[35mstd::result::Result[0m[1m[35m<[0mcodex_hepta_types::FixedQ32, [1m[35mcodex_hepta_types::FixedQ32Error[0m[1m[35m>[0m`
+2026-12-02T10:42:48.0385341Z [1m[92mnote[0m: associated function defined here
+2026-12-02T10:42:48.0385770Z    [1m[94m--> [0mhepta-control-plane/src/wsp_fixed.rs:74:12
+2026-12-02T10:42:48.0386124Z     [1m[94m|[0m
+2026-12-02T10:42:48.0386631Z [1m[94m 74[0m [1m[94m|[0m     pub fn new(lower: FixedQ32, upper: FixedQ32) -> Result<Self, WeightNumericError> {
+2026-12-02T10:42:48.0387295Z     [1m[94m|[0m            [1m[92m^^^[0m [1m[94m---------------[0m  [1m[94m---------------[0m
+2026-12-02T10:42:48.0388348Z [1m[96mhelp[0m: use the `?` operator to extract the `std::result::Result<codex_hepta_types::FixedQ32, codex_hepta_types::FixedQ32Error>` value, propagating a `Result::Err` value to the caller
+2026-12-02T10:42:48.0389416Z     [1m[94m|[0m
+2026-12-02T10:42:48.0389827Z [1m[94m121[0m [1m[94m| [0m            self.lower.clamp(lower, upper)[92m?[0m,
+2026-12-02T10:42:48.0390300Z     [1m[94m|[0m                                           [92m+[0m
+2026-12-02T10:42:48.0391261Z [1m[96mhelp[0m: use the `?` operator to extract the `std::result::Result<codex_hepta_types::FixedQ32, codex_hepta_types::FixedQ32Error>` value, propagating a `Result::Err` value to the caller
+2026-12-02T10:42:48.0392191Z     [1m[94m|[0m
+2026-12-02T10:42:48.0392558Z [1m[94m122[0m [1m[94m| [0m            self.upper.clamp(lower, upper)[92m?[0m,
+2026-12-02T10:42:48.0393017Z     [1m[94m|[0m                                           [92m+[0m
+2026-12-02T10:42:48.0393608Z 
+2026-12-02T10:42:48.0393904Z [1mFor more information about this error, try `rustc --explain E0308`.[0m
+2026-12-02T10:42:48.0394533Z [1m[91merror[0m: could not compile `codex-hepta-control-plane` (lib) due to 1 previous error
+2026-12-02T10:42:48.0395126Z [1m[33mwarning[0m: build failed, waiting for other jobs to finish...
+2026-12-02T10:42:52.0014342Z error: recipe `fix` failed on line 58 with exit code 101
+2026-12-02T10:42:52.0025146Z ##[error]Process completed with exit code 101.
+2026-12-02T10:42:52.0065159Z ##[group]Run set -euo pipefail
+2026-12-02T10:42:52.0065498Z [36;1mset -euo pipefail[0m
+2026-12-02T10:42:52.0065882Z [36;1mgit diff --binary > "$RUNNER_TEMP/wsp-ndu-adapter/final-source.patch"[0m
+2026-12-02T10:42:52.0066315Z [36;1mgit diff --check[0m
+2026-12-02T10:42:52.0066564Z [36;1mgit diff --exit-code[0m
+2026-12-02T10:42:52.0066898Z [36;1mtest -z "$(git status --porcelain --untracked-files=no)"[0m
+2026-12-02T10:42:52.0109315Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:42:52.0109674Z env:
+2026-12-02T10:42:52.0109883Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:42:52.0110156Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:42:52.0110377Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:42:52.0110606Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:42:52.0110865Z   CARGO_TERM_COLOR: always
+2026-12-02T10:42:52.0111097Z ##[endgroup]
+2026-12-02T10:42:53.6173805Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-02T10:42:53.6174277Z with:
+2026-12-02T10:42:53.6174610Z   name: wsp-ndu-typed-adapter-45ead8d4f3c68993c376f72281f57df5769dfe01
+2026-12-02T10:42:53.6175047Z   path: /home/runner/work/_temp/wsp-ndu-adapter
+2026-12-02T10:42:53.6175371Z   if-no-files-found: error
+2026-12-02T10:42:53.6175621Z   compression-level: 6
+2026-12-02T10:42:53.6175841Z   overwrite: false
+2026-12-02T10:42:53.6176059Z   include-hidden-files: false
+2026-12-02T10:42:53.6176297Z env:
+2026-12-02T10:42:53.6176493Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-02T10:42:53.6176754Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:42:53.6176968Z   CARGO_BUILD_JOBS: 4
+2026-12-02T10:42:53.6177190Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:42:53.6177443Z   CARGO_TERM_COLOR: always
+2026-12-02T10:42:53.6177664Z ##[endgroup]
+2026-12-02T10:42:53.8078428Z (node:12391) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T10:42:53.8079299Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T10:42:53.8150155Z With the provided path, there will be 2 files uploaded
+2026-12-02T10:42:53.8155837Z Artifact name is valid!
+2026-12-02T10:42:53.8157129Z Root directory input is valid!
+2026-12-02T10:42:54.1049501Z Beginning upload of artifact content to blob storage
+2026-12-02T10:42:54.1308953Z (node:12391) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-02T10:42:54.2234111Z Uploaded bytes 327
+2026-12-02T10:42:54.2552537Z Finished uploading artifact content to blob storage!
+2026-12-02T10:42:54.2554265Z SHA256 digest of uploaded artifact zip is a693223a2795c79371396090720aba185c66d1d49b9f11f74703d2cc09020639
+2026-12-02T10:42:54.2555782Z Finalizing artifact upload
+2026-12-02T10:42:54.6187196Z Artifact wsp-ndu-typed-adapter-45ead8d4f3c68993c376f72281f57df5769dfe01.zip successfully finalized. Artifact ID 15594494052
+2026-12-02T10:42:54.6189432Z Artifact wsp-ndu-typed-adapter-45ead8d4f3c68993c376f72281f57df5769dfe01 has been successfully uploaded! Final size is 327 bytes. Artifact ID is 15594494052
+2026-12-02T10:42:54.6195922Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46863416192/artifacts/15594494052
+2026-12-02T10:42:54.6424412Z Post job cleanup.
+2026-12-02T10:42:54.7306440Z [command]/usr/bin/git version
+2026-12-02T10:42:54.7352587Z git version 2.56.1
+2026-12-02T10:42:54.7394679Z Temporarily overriding HOME='/home/runner/work/_temp/be555bd4-d4ea-4f9a-9539-d5833338d67c' before making global git config changes
+2026-12-02T10:42:54.7396076Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T10:42:54.7399909Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-02T10:42:54.7437536Z Removing SSH command configuration
+2026-12-02T10:42:54.7444936Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T10:42:54.7487442Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T10:42:54.7780875Z Removing HTTP extra header
+2026-12-02T10:42:54.7788044Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T10:42:54.7846728Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T10:42:54.8139387Z Removing includeIf entries pointing to credentials config files
+2026-12-02T10:42:54.8149768Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T10:42:54.8196866Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T10:42:54.8670042Z Cleaning up orphan processes
+2026-12-02T10:42:54.9096797Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

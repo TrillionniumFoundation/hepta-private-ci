@@ -118,8 +118,12 @@ impl WeightQ32Interval {
             return Err(WeightNumericError::InvertedInterval);
         }
         Self::new(
-            self.lower.clamp(lower, upper),
-            self.upper.clamp(lower, upper),
+            self.lower
+                .clamp(lower, upper)
+                .map_err(|_| WeightNumericError::InvertedInterval)?,
+            self.upper
+                .clamp(lower, upper)
+                .map_err(|_| WeightNumericError::InvertedInterval)?,
         )
     }
 
