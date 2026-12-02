@@ -23,3 +23,11 @@ The four raw/gauge precision controls retain expected failures as outcomes and a
 ## Bound
 
 One artifact-only audit, CPU30s/wall120s, outer180s,1GiB memory and2MiB report limit. All input identities are checked before use; final source/seal bytes and primary immutable inputs are checked again. Failures keep an exclusive prefix and no model is retried. Public output contains generic source and safe aggregate counts; per-episode records and parameters stay private.
+
+## Frozen final-counter interface cross-check
+
+Before this audit executes, bind authenticated_records.py from commitf3f6d2ebaa747f9f7c701a2054e934d62d54afa4, SHA2565421f3a2eddeb708b3df09277793aafd7aa0494f5422257bfe9dca76559d2654, as a captured local module with only standard-library top-level imports. Call only validate_episode and validate_counts on the existing disclosed records. No final chunk collector or task/model code is invoked.
+
+The pinned FilmPolicy source599385fa07fb1b323be7c35fa45495d6b1ce8ab3bbb4ebc8dcaf910ec94e39ce calls object,color,state embeddings left-to-right, then word embedding before instr, conv1/film1,conv2/film2,fc,LayerNorm,head. Python argument evaluation orders word_emb before instr and fc before LayerNorm. All12 module entry/return counters are retained.
+
+Deduct101 probe decisions per unique policy using each retained probe's success or parameter_cast/fc.output failure prefix. A cast reject enters no module; an fc.output failure records all pre-FC and FC entry/return/input/output checks, with no LayerNorm/head/cache call. Successful probes traverse all12 modules and one cache call. The base's4 separate original-engine bridge action lists account for their additional finite native decisions. These are exact additive ledger contributions, not guessed101 subtraction from every counter. Keep the original qualification max-preLN scope; maxima cannot be subtracted and are omitted from the derived episode-only ledger. The new validator receives all256 records per unique policy, original immutable load/state seal and the reconstructed episode-only counters. Four aliases get no invented records or extra calls.

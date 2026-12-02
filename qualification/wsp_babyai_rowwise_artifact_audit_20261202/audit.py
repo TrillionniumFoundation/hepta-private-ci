@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import sys
 import traceback
+import types
 import zipfile
 import numpy as np
 
@@ -70,6 +71,11 @@ def run(root, expected_seal):
     try:
         dump(out/"INTENT.json",{"source_seal_sha256":expected_seal,"source_commit":seal["git_commit"],
                                 "new_model_forwards":0,"new_worlds":0,"new_activations":0})
+        validator_raw=captured["authenticated_records_f3.py"]
+        assert sha(validator_raw)==p["final_counts_bridge"]["sha256"]
+        validator=types.ModuleType("wsp_final_counts_f3")
+        validator.__file__=str(root/"authenticated_records_f3.py")
+        exec(compile(validator_raw,validator.__file__,"exec"),validator.__dict__)
         frozen_raw=read(u/"SOURCE_FREEZE.json",p["original_source_freeze_sha256"])
         frozen=loads(frozen_raw)
         manifest_raw=read(execution/"MANIFEST.json",p["original_manifest_sha256"])
@@ -198,9 +204,12 @@ def run(root, expected_seal):
         bridge=loads(contents["work/output/ORIGINAL_ENGINE_BRIDGE.json"])
         assert len(bridge)==4
         bridge_decisions=sum(len(row["actions"]) for row in bridge)
-        seen_initial={};all_records={};summary=[];probe_total=episode_total=element_count=0
+        seen_initial={};all_records={};summary=[];final_count_checks=[];episode_ledgers={};probe_total=episode_total=element_count=0
         global_ledger=Counter()
         healthy_torch_modules=("obj_emb","col_emb","state_emb","word_emb","instr","conv1","film1","conv2","film2","fc","ln","head")
+        assert sha(bound["official/weightcode/models/e14_policy.py"])==p["pinned_policy_source_sha256"]
+        assert validator.POLICY_SOURCE_SHA256==p["pinned_policy_source_sha256"]
+        assert tuple(validator.MODULES)==healthy_torch_modules
         expected_fields={"seeds":np.dtype("int64"),"success":np.dtype("bool"),"length":np.dtype("int64"),
           "article":np.dtype("int64"),"obj_type":np.dtype("int64"),"obj_color":np.dtype("int64"),
           "n_pickups":np.dtype("int64"),"decision_attempts":np.dtype("int64"),"numerical_failure":np.dtype("bool"),
@@ -310,6 +319,35 @@ def run(root, expected_seal):
             assert entry["state_seal"]["parameters_unchanged"] is True
             assert set(counts["decisions"])<=set(expected_counts)
             assert all(counts["decisions"].get(k,0)==v for k,v in expected_counts.items())
+            # Deduct only evidenced101 probe prefixes and the4 base bridge records.
+            # Qualification preLN maxima are not additive; do not relabel them as episode-only.
+            probe_cast=sum(row["failure_stage"]=="parameter_cast" for row in probes)
+            probe_fc_bad=sum(row["failure_stage"]=="fc.output" for row in probes)
+            probe_good=101-probe_failed
+            removed={"decision_attempts":101+extra,"full_model_requested_rows":101-probe_cast+extra,
+                     "full_model_returned_rows":probe_good+extra,"valid_decisions":probe_good+extra,
+                     "nonfinite_decisions":probe_failed,"parameter_load_rejected_decisions":probe_cast}
+            if endpoint["backend"].startswith("torch"):
+                removed.update(partial_LN_cache_requested_calls=probe_good,partial_LN_cache_returned_calls=probe_good)
+            episode_counts={"decisions":{},"modules":{}}
+            for name,value in counts["decisions"].items():
+                assert value>=removed.get(name,0)
+                episode_counts["decisions"][name]=value-removed.get(name,0)
+            assert all(value==0 or name in counts["decisions"] for name,value in removed.items())
+            for name,mc in counts["modules"].items():
+                per_probe=probe_good+(probe_fc_bad if name not in ("ln","head") else 0)
+                episode_counts["modules"][name]={}
+                for key,value in mc.items():
+                    assert value>=per_probe
+                    episode_counts["modules"][name][key]=value-per_probe
+            final_view={"role":entry["role"],"load_summary":entry["load_summary"],"state_seal":entry["state_seal"],
+                        "counts":episode_counts,"episodes":256}
+            for record in records:
+                validator.validate_episode(record,record["seed"],record["mission"],endpoint["backend"])
+            checked=validator.validate_counts(endpoint,records,final_view,entry)
+            final_count_checks.append({"label":label,"episode_result":checked,"deducted_decision_counters":removed,
+                                       "probe_prefix_rows":101,"base_bridge_forward_rows":extra})
+            episode_ledgers[label]=final_view
             assert entry["finite_on_all_qualification"]==(nf==0)
             assert (nf==0 or endpoint["role"]=="causal_control")
             for k,v in expected_counts.items():global_ledger[k]+=v
@@ -361,12 +399,18 @@ def run(root, expected_seal):
                 "original101_numeric_parity":True,"original101_word_mismatches":int(differing.sum()),
                 "probe_LayerNorm_output_cache_words_compared":True,"captured_runtime_native_files":135,
                 "global_derived_decision_ledger":dict(global_ledger),"all_episode_lifecycles_verified":True,
+                "final_counts_bridge":p["final_counts_bridge"],"final_validate_counts_unique_calls":len(final_count_checks),
+                "final_validate_episode_existing_record_calls":episode_total,
+                "final_count_checks":final_count_checks,"pinned_model_call_order_verified":True,
+                "max_preLN_not_falsely_relabelled_as_episode_only":True,
                 "all_four_causal_controls_retained_without_NI_or_promotion":True,
                 "new_model_forward_calls":0,"new_activation_calculations":0,"new_worlds":0,"new_fit_calls":0,
                 "final1024_accessed":False,"final1024_unlocked":False,
                 "limitations":["Episode rewards/actions are not regenerated.","Seven bridge field equality gates are source-reviewed; a second raw copy of those fields is not exported, so only bridge actions and operations are independently recomputed.","Historical binary/environment receipt scope is retained; no new native profile qualification is performed.","Implementation qualification is separate from model quality or final held-out confirmation."],
                 "CPU_seconds":time.process_time()-CPU0,"wall_seconds":time.monotonic()-WALL0,
                 "timing_scope":"Before stdlib/NumPy imports except time; final report serialization excluded."}
+        assert len(final_count_checks)==11
+        dump(out/"EPISODE_ONLY_COUNTERS.private.json",episode_ledgers)
         pins=dump(out/"INPUT_HASHES.private.json",INPUTS)
         report["all_read_file_hashes"]=pins
         report_pin=dump(out/"RESULT.json",report)
