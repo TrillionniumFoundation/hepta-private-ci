@@ -455,4 +455,5 @@ impl Fixture {
 }
 
 #[path = "pft_parameter_shards_publication_tests.rs"]
+#[cfg(unix)]
 mod shard_publication_tests;

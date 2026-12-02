@@ -24,11 +24,14 @@ use crate::ArtifactPublicationTransactionV1;
 use crate::ArtifactRegistry;
 use crate::DatasetWithdrawalRegistry;
 use crate::LearningArtifactOwnerHost;
+use crate::PftParameterShardPayloadV1;
 use crate::RegistryHeadRequirementV1;
 use crate::SignedArtifactWriterLeaseV1;
 use crate::SignedCurrentArtifactHeadV1;
 use crate::VerifiedCurrentRegistryViewV1;
+use crate::VerifiedPftParameterShardsV1;
 use crate::WithdrawalBoundArtifactAdmissionV3;
+use crate::owner_host::PublicationPayloadV1;
 use crate::validate_registry_head_witness;
 use crate::verify_artifact_admission_v3;
 
@@ -237,6 +240,28 @@ impl LearningArtifactOwnerService {
         &mut self,
         request: LearningArtifactPublishRequestV1,
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
+        self.publish_payload(request, PublicationPayloadV1::Ordinary)
+    }
+
+    /// Publish complete PFT shard bytes through the existing authorized owner.
+    /// A previous manifest-only checkpoint is rejected, not silently upgraded.
+    pub fn publish_pft_shards<'a>(
+        &mut self,
+        request: LearningArtifactPublishRequestV1,
+        verified: &'a VerifiedPftParameterShardsV1,
+        payloads: &'a [PftParameterShardPayloadV1<'a>],
+    ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
+        self.publish_payload(
+            request,
+            PublicationPayloadV1::PftShards { verified, payloads },
+        )
+    }
+
+    fn publish_payload(
+        &mut self,
+        request: LearningArtifactPublishRequestV1,
+        payload: PublicationPayloadV1<'_>,
+    ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
         if self.draining {
             return Err(LearningArtifactOwnerServiceError::ShuttingDown);
         }
@@ -252,7 +277,7 @@ impl LearningArtifactOwnerService {
             ));
         }
         let operation_id = request.operation_id.clone();
-        match self.publish_inner(&request) {
+        match self.publish_inner(&request, &payload) {
             Ok(receipt) => {
                 self.recovery_required = None;
                 self.successful_requests = self.successful_requests.saturating_add(1);
@@ -297,14 +322,17 @@ impl LearningArtifactOwnerService {
     fn publish_inner(
         &mut self,
         request: &LearningArtifactPublishRequestV1,
+        payload: &PublicationPayloadV1<'_>,
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
         self.validate_request(request)?;
+        payload.validate_bytes(request)?;
 
         let checkpoint = self.host.recover_publication(&request.operation_id)?;
         if let Some(recovery) = checkpoint.as_ref() {
             validate_request_against_checkpoint(request, &recovery.checkpoint)?;
             if recovery.checkpoint.phase == ArtifactPublicationPhaseV1::Acknowledged {
                 let receipt = self.authenticated_receipt(request, &recovery.checkpoint)?;
+                payload.recheck_ack(&self.host, &recovery.checkpoint, request)?;
                 if self.recovery_required.is_some() {
                     self.registry = self.host.recover_current_registry(request.now)?;
                 }
@@ -350,6 +378,10 @@ impl LearningArtifactOwnerService {
         if staged.snapshot().head_digest != request.signed_current_head.witness.head_digest {
             return Err(LearningArtifactOwnerServiceError::RequestMismatch);
         }
+        // Authentication and pure preview have completed, with the real writer
+        // lease checked by staging. The mode marker must precede Prepared, but
+        // sidecar I/O follows it so failures retain the existing recovery fence.
+        payload.prepare_contract(&self.host, &preview, request)?;
         let mut transaction = match checkpoint {
             Some(recovery) => {
                 let rebuilt = rebuild_transaction(
@@ -372,37 +404,75 @@ impl LearningArtifactOwnerService {
                 request.now,
             )?,
         };
+        let sidecars = payload.persist(&self.host, &transaction, request)?;
         if transaction.phase() == ArtifactPublicationPhaseV1::Prepared {
-            self.host.ensure_payload_durable(
-                &mut transaction,
-                &staged,
-                &request.payload,
-                request.now,
-            )?;
+            match &sidecars {
+                Some(guard) => self.host.ensure_pft_payload_durable(
+                    &mut transaction,
+                    &staged,
+                    &request.payload,
+                    guard,
+                    request.now,
+                )?,
+                None => self.host.ensure_payload_durable(
+                    &mut transaction,
+                    &staged,
+                    &request.payload,
+                    request.now,
+                )?,
+            };
         }
         if transaction.phase() == ArtifactPublicationPhaseV1::PayloadDurable {
-            self.host.ensure_registry_durable(
-                &mut transaction,
-                &staged,
-                &self.withdrawal_registry,
-                self.storage_binding,
-                request.now,
-            )?;
+            match &sidecars {
+                Some(guard) => self.host.ensure_pft_registry_durable(
+                    &mut transaction,
+                    &staged,
+                    &self.withdrawal_registry,
+                    self.storage_binding,
+                    guard,
+                    request.now,
+                )?,
+                None => self.host.ensure_registry_durable(
+                    &mut transaction,
+                    &staged,
+                    &self.withdrawal_registry,
+                    self.storage_binding,
+                    request.now,
+                )?,
+            };
         }
         if transaction.phase() == ArtifactPublicationPhaseV1::RegistryDurable {
-            self.host.ensure_witness_durable(
-                &mut transaction,
-                &request.signed_current_head,
-                &self.withdrawal_registry,
-                request.now,
-            )?;
+            match &sidecars {
+                Some(guard) => self.host.ensure_pft_witness_durable(
+                    &mut transaction,
+                    &request.signed_current_head,
+                    &self.withdrawal_registry,
+                    guard,
+                    request.now,
+                )?,
+                None => self.host.ensure_witness_durable(
+                    &mut transaction,
+                    &request.signed_current_head,
+                    &self.withdrawal_registry,
+                    request.now,
+                )?,
+            };
         }
         if transaction.phase() != ArtifactPublicationPhaseV1::WitnessDurable {
             return Err(LearningArtifactOwnerServiceError::UnexpectedPhase);
         }
-        let receipt =
-            self.host
-                .acknowledge(&mut transaction, &self.withdrawal_registry, request.now)?;
+        let receipt = match &sidecars {
+            Some(guard) => self.host.acknowledge_pft(
+                &mut transaction,
+                guard,
+                &self.withdrawal_registry,
+                request.now,
+            )?,
+            None => {
+                self.host
+                    .acknowledge(&mut transaction, &self.withdrawal_registry, request.now)?
+            }
+        };
         self.registry = staged;
         Ok(receipt)
     }
@@ -414,7 +484,31 @@ impl LearningArtifactOwnerService {
         &self,
         request: &LearningArtifactPublishRequestV1,
     ) -> Result<Option<ArtifactPublicationReceiptV1>, LearningArtifactOwnerServiceError> {
+        self.acknowledged_receipt(request, PublicationPayloadV1::Ordinary)
+    }
+
+    /// Recheck an exact historical sharded ACK without writing or renewing a lease.
+    pub fn acknowledged_pft_publication_receipt(
+        &self,
+        request: &LearningArtifactPublishRequestV1,
+        verified: &VerifiedPftParameterShardsV1,
+    ) -> Result<Option<ArtifactPublicationReceiptV1>, LearningArtifactOwnerServiceError> {
+        self.acknowledged_receipt(
+            request,
+            PublicationPayloadV1::PftShards {
+                verified,
+                payloads: &[],
+            },
+        )
+    }
+
+    fn acknowledged_receipt(
+        &self,
+        request: &LearningArtifactPublishRequestV1,
+        payload: PublicationPayloadV1<'_>,
+    ) -> Result<Option<ArtifactPublicationReceiptV1>, LearningArtifactOwnerServiceError> {
         self.validate_request(request)?;
+        payload.validate_descriptor(request)?;
         let Some(recovery) = self.host.recover_publication(&request.operation_id)? else {
             return Ok(None);
         };
@@ -422,8 +516,9 @@ impl LearningArtifactOwnerService {
         if recovery.checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged {
             return Ok(None);
         }
-        self.authenticated_receipt(request, &recovery.checkpoint)
-            .map(Some)
+        let receipt = self.authenticated_receipt(request, &recovery.checkpoint)?;
+        payload.recheck_ack(&self.host, &recovery.checkpoint, request)?;
+        Ok(Some(receipt))
     }
 
     fn validate_request(

@@ -107,6 +107,15 @@ pub struct PreparedPftBoundaryPublicationV1 {
 }
 
 impl PreparedPftBoundaryPublicationV1 {
+    pub fn publish_with_shards<'a>(
+        self,
+        owner: &mut LearningArtifactOwnerService,
+        verified: &'a crate::VerifiedPftParameterShardsV1,
+        payloads: &'a [crate::PftParameterShardPayloadV1<'a>],
+    ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
+        owner.publish_pft_shards(self.request, verified, payloads)
+    }
+
     pub fn publish(
         self,
         owner: &mut LearningArtifactOwnerService,

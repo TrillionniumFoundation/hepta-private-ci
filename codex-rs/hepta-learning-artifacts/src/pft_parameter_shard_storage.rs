@@ -134,7 +134,7 @@ fn shard_path(digest: Digest32, shard: &PftParameterShardV1) -> PathBuf {
     ))
 }
 
-fn open_stored(root: &Path, relative: &Path) -> Result<File, ArtifactStorageError> {
+pub(crate) fn open_stored(root: &Path, relative: &Path) -> Result<File, ArtifactStorageError> {
     let path = resolve_beneath_trusted_root(root, relative)?;
     let metadata = fs::symlink_metadata(&path)?;
     if metadata.file_type().is_symlink() {
@@ -163,12 +163,11 @@ fn sync_directory(path: &Path) -> Result<(), ArtifactStorageError> {
 /// request. This function cannot replace those gates. All data and directory
 /// syncs must succeed before a receipt is returned. A prior correct file is an
 /// idempotent replay; a prior corrupt/partial file is never overwritten.
-pub fn persist_pft_parameter_shards_v1(
-    root: &Path,
+pub(crate) fn validate_pft_shard_payloads(
     verified: &VerifiedPftParameterShardsV1,
     manifest_bytes: &[u8],
     payloads: &[PftParameterShardPayloadV1<'_>],
-) -> Result<PersistedPftParameterShardsV1, PftParameterShardStorageErrorV1> {
+) -> Result<(), PftParameterShardStorageErrorV1> {
     let digest = verified.manifest_digest();
     if Digest32::of_bytes(manifest_bytes) != digest {
         return Err(PftParameterShardErrorV1::PayloadMismatch.into());
@@ -188,6 +187,18 @@ pub fn persist_pft_parameter_shards_v1(
             return Err(PftParameterShardErrorV1::PayloadMismatch.into());
         }
     }
+    Ok(())
+}
+
+/// Persist and sync all verified bytes under the host's trusted writer fence.
+pub fn persist_pft_parameter_shards_v1(
+    root: &Path,
+    verified: &VerifiedPftParameterShardsV1,
+    manifest_bytes: &[u8],
+    payloads: &[PftParameterShardPayloadV1<'_>],
+) -> Result<PersistedPftParameterShardsV1, PftParameterShardStorageErrorV1> {
+    validate_pft_shard_payloads(verified, manifest_bytes, payloads)?;
+    let digest = verified.manifest_digest();
     let directory = resolve_beneath_trusted_root(root, bundle_path(digest))?;
     match fs::create_dir(&directory) {
         Ok(()) => {}
