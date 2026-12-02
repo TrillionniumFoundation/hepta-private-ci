@@ -5,6 +5,8 @@ import hashlib
 import io
 import json
 import math
+import os
+import stat
 import struct
 import numpy as np
 from plan_math import choose
@@ -29,8 +31,19 @@ def sha(raw):
 
 def pin(path, expected, size=None):
     path = Path(path)
-    assert not path.is_symlink() and path.is_file()
-    raw = path.read_bytes()
+    path_before = path.lstat()
+    assert stat.S_ISREG(path_before.st_mode) and not path.is_symlink()
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    with os.fdopen(descriptor, "rb") as handle:
+        before = os.fstat(handle.fileno())
+        fields = ("st_dev", "st_ino", "st_size", "st_mode", "st_nlink", "st_mtime_ns", "st_ctime_ns")
+        identity = lambda value: tuple(getattr(value, field) for field in fields)
+        assert before.st_nlink == 1 and identity(path_before) == identity(before)
+        assert size is None or before.st_size == size
+        assert before.st_size <= 256 * 1024**2
+        raw = handle.read()
+        after = os.fstat(handle.fileno())
+        assert identity(before) == identity(after) == identity(path.lstat())
     assert sha(raw) == expected, str(path)
     if size is not None: assert len(raw) == size, str(path)
     return raw
@@ -220,7 +233,14 @@ def load_inputs(protocol, out, check_budget):
     possible=np.empty((count,6),dtype=np.bool_)
     certified=np.empty((count,6),dtype=np.bool_)
     actions=np.empty(count,dtype="<i8")
-    initial_input_pins = []
+    initial_input_pins = [{**snapshot[name], "absolute_path":str(trace_root/snapshot[name]["path"])}
+                          for name in ("result","manifest","input_manifest","checkpoint","base_overlay")]
+    initial_input_pins.append({"absolute_path":protocol["input_snapshot_path"],"sha256":protocol["input_snapshot_sha256"]})
+    norm_path=Path(snapshot["norm_root"])/"execution_v1/RESULT.json"
+    norm=loads(pin(norm_path,protocol["norm_screen"]["result_sha256"]))
+    assert norm["row_selected"] is None and norm["beta_selected"] is None
+    assert norm["checkpoint_sha256"] == sha(checkpoint_raw) and norm["base_sha256"] == sha(base_raw)
+    initial_input_pins.append({"absolute_path":str(norm_path),"sha256":protocol["norm_screen"]["result_sha256"]})
     keys=[];worlds=[];offset=0
     ledger={"baseline_value_DP_states":0,"exact_one_step_advantage_rows":0,"uncertain_advantages_retained_possible":0}
     for ordinal,entry in enumerate(snapshot["worlds"]):
@@ -267,3 +287,4 @@ def load_inputs(protocol, out, check_budget):
             "base_raw":base_raw,"original_words":original_words,"hidden":h,"bank7":bank7,
             "heads":heads,"scores":scores,"legal":legal,"possible":possible,"certified":certified,
             "old_actions":actions,"keys":keys,"initial_input_pins":initial_input_pins,"worlds":worlds,"baseline_arithmetic_ledger":ledger}
+

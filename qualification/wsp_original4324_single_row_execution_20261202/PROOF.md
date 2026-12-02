@@ -43,3 +43,4 @@ The independent complete replay accepts full checkpoints and public worlds. It r
 For N=59256 the three maximum partial phases use N shared hidden folds/tanh calls,8N full head folds,3N sigmoids and6 parameter-bias additions. Complete replay uses2N full bodies/8N head folds; the independently gated pooled owner uses another2N bodies/8N head folds. The maximum registered complete schedule is4N full bodies plus N partial hidden rows and24N head folds, with193N tanh calls and7N sigmoid calls. These are source-derived caps; actual requested/returned prefixes and early refusals are recorded separately.
 
 The48x3 influence computations, exact rational interval work, reused baseline artifacts, serialization, source qualification and independent value DPs are also accounted. Identical architecture does not establish identical runtime cost or unchanged expected visit count. Missing calibrated setup/inference prices remain Unpriced. No fresh512/final1024 data are used.
+

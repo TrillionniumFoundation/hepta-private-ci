@@ -72,3 +72,4 @@ def main():
     print(json.dumps({"status":"CURRENT128_INPUTS_PINNED","bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"worlds":128,"states":total,"new_neural_calls":0}),flush=True)
 
 if __name__=="__main__":main()
+

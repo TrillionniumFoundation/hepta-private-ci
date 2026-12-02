@@ -185,3 +185,4 @@ def final_manifest(out):
              for path in sorted(out.rglob("*")) if path.is_file() and path.name!="MANIFEST.json"}
     write_json(out/"MANIFEST.json",records)
     return records
+

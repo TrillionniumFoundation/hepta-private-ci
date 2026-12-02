@@ -314,3 +314,4 @@ def verify_actual_point(beta_plan, scores, old_scores, legal, certified, possibl
                      "mathematical_consistency_failure":bool(mathematical_failure),
                      "selected_row_influence_bound":chosen_bound,
                      "ordinary_outer_candidate_may_require_full_compensated_value_check":not inner_claim}
+

@@ -1,0 +1,48 @@
+{
+  "status": "ORIGINAL_JUST_FMT_PASS_AND_AST_PASS",
+  "final": {
+    "returncode": 0,
+    "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+    "stderr": "",
+    "wall_seconds": 0.19756444200174883,
+    "new_files_unchanged": true,
+    "source_pins": {
+      "execution_io.py": "2c31ba8360943dc48599814bf5378b5023dae4a337e9d7079a966c49ddb2f495",
+      "snapshot.py": "17a47436a328b1cfc6c65bbb0a0c37d3cef5358c07155cfc0693f188510ce6d7",
+      "inputs.py": "6e1de4cc62f66841e0486c3e2a9ba6fe6bff24f5225a6c5aea3d8485b00563b2",
+      "value_audit.py": "4fa3dd5156d32eccd7a7bd1691f9dd9737098c3884a58e5376304ccc840672dc",
+      "PROOF.md": "800023f33a44e6d3920d089bf35c8d2607dc42d101acdde61973d41426ecb352",
+      "qualification.py": "698bef83afc2f02dff68ed796f114b09479b51ba4bbb805b85f1075ba05b7481",
+      "PROTOCOL.design.json": "9d921cbcbd7d1c6f4545ffb342768244d2fbd1423d1796743bf879a9bf39167b",
+      "planning.py": "834e4b332333fceb2f6693aa3ec80c3476984a7fd445736dd3807a363a11368d",
+      "synthetic_controls.py": "defea1d9ffeaba52cf4be349b4aa15667635acb1596809a1eca548ff7eb7e905",
+      "plan_math.py": "3bb1951860ef3b49be7bbafac7d03b02bc7e025048ce6cc55e1fb9949ea21446"
+    },
+    "formatter_pins": {
+      "justfile": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "scripts/format.py": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "scripts/just-shell.py": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    },
+    "just_binary_sha256": "d21c7c1db51624275fbca0e3bc307a21d7544ca6982f7c156d98c4ce428f9240",
+    "isolation": "unchanged project formatter in independent Git fixture; only this study is untracked",
+    "model_calls": 0
+  },
+  "prior_attempts": [
+    {
+      "chunk_id": "6dc113",
+      "wall_time_seconds": 0.000036678,
+      "exit_code": 1,
+      "original_token_count": 182,
+      "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 10, in <module>\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: 'just'\n"
+    },
+    {
+      "chunk_id": "c056cf",
+      "wall_time_seconds": 0.136875212,
+      "exit_code": 0,
+      "original_token_count": 433,
+      "output": "{\"returncode\": 1, \"stdout\": \"\", \"stderr\": \"==> Rust formatter failed\\n$ rustfmt --edition 2021 --config imports_granularity=Item,skip_children=true -- /workspace/scratch/3fa9601a2db2/neuron_audit_repo/qualification/wsp_analytic_belief_program_20261201/native_belief.rs\\n[Errno 2] No such file or directory: 'rustfmt'\\nFormatting failed: Rust\\nerror: recipe `fmt` failed on line 51 with exit code 1\\n\", \"wall_seconds\": 0.17980269899999257, \"new_files_unchanged\": true, \"source_pins\": {\"execution_io.py\": \"2c31ba8360943dc48599814bf5378b5023dae4a337e9d7079a966c49ddb2f495\", \"snapshot.py\": \"17a47436a328b1cfc6c65bbb0a0c37d3cef5358c07155cfc0693f188510ce6d7\", \"inputs.py\": \"6e1de4cc62f66841e0486c3e2a9ba6fe6bff24f5225a6c5aea3d8485b00563b2\", \"value_audit.py\": \"4fa3dd5156d32eccd7a7bd1691f9dd9737098c3884a58e5376304ccc840672dc\", \"PROOF.md\": \"800023f33a44e6d3920d089bf35c8d2607dc42d101acdde61973d41426ecb352\", \"qualification.py\": \"698bef83afc2f02dff68ed796f114b09479b51ba4bbb805b85f1075ba05b7481\", \"PROTOCOL.design.json\": \"9d921cbcbd7d1c6f4545ffb342768244d2fbd1423d1796743bf879a9bf39167b\", \"planning.py\": \"834e4b332333fceb2f6693aa3ec80c3476984a7fd445736dd3807a363a11368d\", \"synthetic_controls.py\": \"defea1d9ffeaba52cf4be349b4aa15667635acb1596809a1eca548ff7eb7e905\", \"plan_math.py\": \"3bb1951860ef3b49be7bbafac7d03b02bc7e025048ce6cc55e1fb9949ea21446\"}, \"formatter_pins\": {\"justfile\": \"74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124\", \"scripts/format.py\": \"40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5\", \"scripts/just-shell.py\": \"444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9\"}, \"just_binary_sha256\": \"d21c7c1db51624275fbca0e3bc307a21d7544ca6982f7c156d98c4ce428f9240\", \"model_calls\": 0}\n"
+    }
+  ],
+  "python_qualification_files_owned_by_formatter": false,
+  "qualification_files_changed": false
+}
