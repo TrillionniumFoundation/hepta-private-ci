@@ -1,0 +1,48 @@
+{
+  "base_commit": "4beb35851a31254f42672a6323c1db1200d33d82",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "source_only_changes": [
+    "codex-rs/hepta-neuron/src/journal_tests.rs",
+    "codex-rs/hepta-neuron/src/runtime_binding_tests.rs",
+    "codex-rs/hepta-neuron/src/runtime_bound_tests.rs",
+    "codex-rs/hepta-neuron/src/runtime_export_tests.rs",
+    "codex-rs/hepta-neuron/src/runtime_tests.rs"
+  ],
+  "source_sha256_entries": 50,
+  "source_unchanged_during_tests_and_final_fix_fmt": true,
+  "original_ci": {
+    "run": 46811976657,
+    "job": 143243009657,
+    "passed": 71,
+    "failed": 11,
+    "filtered_out": 81,
+    "error": "Windows ERROR_LOCK_VIOLATION (33) from a fresh read handle",
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46811976657/job/143243009657"
+  },
+  "setup_failure": {
+    "job": "1a2356730b3-50d7-21a0",
+    "exit_code": 101,
+    "reason": "Directory name hepta-neuron was mistakenly used as Cargo package name. No package tests started."
+  },
+  "native_tests": {
+    "job": "1a2356d2274-50d7-2204",
+    "command": "just test -p codex-hepta-neuron --test-threads 4",
+    "passed": 166,
+    "skipped": 0,
+    "exit_code": 0,
+    "test_seconds": 9.763
+  },
+  "final_fix_fmt": {
+    "job": "1a2356e200e-50d7-2213",
+    "commands": [
+      "just fix -p codex-hepta-neuron",
+      "just fmt",
+      "git diff --check"
+    ],
+    "exit_code": 0,
+    "tests_run_afterwards": false,
+    "existing_type_complexity_warning_retained": true
+  },
+  "new_windows_qualification": null,
+  "scope": "Test fixture portability only. Production locking, journals, witnesses, bindings and authority are unchanged."
+}

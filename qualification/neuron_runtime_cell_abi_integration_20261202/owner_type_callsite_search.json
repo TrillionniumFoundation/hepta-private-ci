@@ -1,0 +1,22 @@
+{
+  "command": [
+    "rg",
+    "-n",
+    "\\bNeuronRuntime\\b|\\bCellOwnerJournalV1\\b|\\bCellPartitionOwnerV1\\b",
+    "codex-rs",
+    "--glob",
+    "*.rs",
+    "--glob",
+    "!*tests.rs",
+    "--glob",
+    "!*test_support.rs",
+    "--glob",
+    "!**/tests/**",
+    "--glob",
+    "!**/test_support/**"
+  ],
+  "exit_code": 0,
+  "stdout": "codex-rs/hepta-neuron/src/lib.rs:119:pub use cell_journal::CellOwnerJournalV1;\ncodex-rs/hepta-neuron/src/lib.rs:120:pub use cell_owner::CellPartitionOwnerV1;\ncodex-rs/hepta-neuron/src/lib.rs:252:pub use runtime::NeuronRuntime;\ncodex-rs/hepta-neuron/src/cell_journal_codec.rs:14:use crate::cell_owner::CellPartitionOwnerV1;\ncodex-rs/hepta-neuron/src/cell_journal_codec.rs:183:    owner: &mut CellPartitionOwnerV1,\ncodex-rs/hepta-neuron/src/cell_owner.rs:2://! Durable hosts can use CellOwnerJournalV1 or implement the same owner contract.\ncodex-rs/hepta-neuron/src/cell_owner.rs:18:pub struct CellPartitionOwnerV1 {\ncodex-rs/hepta-neuron/src/cell_owner.rs:24:impl CellPartitionOwnerV1 {\ncodex-rs/hepta-neuron/src/cell_owner.rs:268:impl CellStateOwnerV1 for CellPartitionOwnerV1 {\ncodex-rs/hepta-neuron/src/protocol.rs:6://! Current witnessed checkpoint publication uses NeuronRuntime's bound export;\ncodex-rs/hepta-neuron/src/cell_journal.rs:25:use crate::cell_owner::CellPartitionOwnerV1;\ncodex-rs/hepta-neuron/src/cell_journal.rs:44:pub struct CellOwnerJournalV1<W: AnchorWitnessStore> {\ncodex-rs/hepta-neuron/src/cell_journal.rs:48:    owner: CellPartitionOwnerV1,\ncodex-rs/hepta-neuron/src/cell_journal.rs:56:impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {\ncodex-rs/hepta-neuron/src/cell_journal.rs:296:impl<W: AnchorWitnessStore> CellStateOwnerV1 for CellOwnerJournalV1<W> {\ncodex-rs/hepta-neuron/src/cell_journal.rs:411:) -> Result<CellPartitionOwnerV1, CellExecutionError> {\ncodex-rs/hepta-neuron/src/cell_journal.rs:413:        CellPartitionOwnerV1::new(specs.len(), /*max_receipts_per_partition*/ 4096)?;\ncodex-rs/hepta-neuron/src/runtime_bound.rs:9:impl<W: AnchorWitnessStore> NeuronRuntime<W> {\ncodex-rs/hepta-neuron/src/runtime.rs:31:pub struct NeuronRuntime<W: AnchorWitnessStore> {\ncodex-rs/hepta-neuron/src/runtime.rs:39:impl<W: AnchorWitnessStore> NeuronRuntime<W> {\ncodex-rs/hepta-neuron/src/cell.rs:2://! The sparse kernel and calibration are the same mechanisms as NeuronRuntime.\ncodex-rs/hepta-intelligence/src/neuron_runtime.rs:9:use codex_hepta_neuron::NeuronRuntime;\ncodex-rs/hepta-intelligence/src/neuron_runtime.rs:15:    runtime: &mut NeuronRuntime<W>,\ncodex-rs/hepta-agentd/src/neuron_runtime.rs:14:use codex_hepta_neuron::NeuronRuntime;\ncodex-rs/hepta-agentd/src/neuron_runtime.rs:24:    runtime: NeuronRuntime<W>,\ncodex-rs/hepta-agentd/src/neuron_runtime.rs:33:    pub fn new(runtime: NeuronRuntime<W>, inference_control: P) -> Self {\ncodex-rs/hepta-agentd/src/neuron_runtime.rs:49:    pub fn runtime(&self) -> &NeuronRuntime<W> {\n",
+  "stderr": "",
+  "scope": "complete codex-rs checkout, named Rust owner types excluding known test filenames/directories"
+}

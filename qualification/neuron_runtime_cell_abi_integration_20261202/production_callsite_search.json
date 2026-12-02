@@ -1,0 +1,20 @@
+{
+  "scope": "all checked-out codex-rs source; excluded filenames ending tests.rs and tests/test_support directories; inline test contexts require manual classification",
+  "command": [
+    "rg",
+    "-n",
+    "CellOwnerJournalV1|CellPartitionOwnerV1|NeuronRuntimeBindingV2|NeuronRuntime::|canonical_checkpoint\\(",
+    "codex-rs",
+    "--glob",
+    "*.rs",
+    "--glob",
+    "!*tests.rs",
+    "--glob",
+    "!**/tests/**",
+    "--glob",
+    "!**/test_support/**"
+  ],
+  "exit_code": 0,
+  "stdout": "codex-rs/hepta-neuron/src/cell_owner.rs:2://! Durable hosts can use CellOwnerJournalV1 or implement the same owner contract.\ncodex-rs/hepta-neuron/src/cell_owner.rs:18:pub struct CellPartitionOwnerV1 {\ncodex-rs/hepta-neuron/src/cell_owner.rs:24:impl CellPartitionOwnerV1 {\ncodex-rs/hepta-neuron/src/cell_owner.rs:268:impl CellStateOwnerV1 for CellPartitionOwnerV1 {\ncodex-rs/hepta-neuron/src/lib.rs:119:pub use cell_journal::CellOwnerJournalV1;\ncodex-rs/hepta-neuron/src/lib.rs:120:pub use cell_owner::CellPartitionOwnerV1;\ncodex-rs/hepta-neuron/src/lib.rs:254:pub use runtime_binding::NeuronRuntimeBindingV2;\ncodex-rs/hepta-neuron/src/cell_test_support.rs:144:pub(crate) fn owner(runs: &[&str]) -> CellPartitionOwnerV1 {\ncodex-rs/hepta-neuron/src/cell_test_support.rs:145:    let mut owner = checked(CellPartitionOwnerV1::new(\ncodex-rs/hepta-neuron/src/cell_journal_codec.rs:14:use crate::cell_owner::CellPartitionOwnerV1;\ncodex-rs/hepta-neuron/src/cell_journal_codec.rs:183:    owner: &mut CellPartitionOwnerV1,\ncodex-rs/hepta-neuron/src/protocol.rs:456:    binding: &crate::NeuronRuntimeBindingV2,\ncodex-rs/hepta-neuron/src/runtime_bound.rs:5:use crate::NeuronRuntimeBindingV2;\ncodex-rs/hepta-neuron/src/runtime_bound.rs:20:        binding: NeuronRuntimeBindingV2,\ncodex-rs/hepta-neuron/src/runtime_bound.rs:44:        binding: NeuronRuntimeBindingV2,\ncodex-rs/hepta-neuron/src/runtime_bound.rs:83:        binding: NeuronRuntimeBindingV2,\ncodex-rs/hepta-neuron/src/runtime_bound.rs:119:        binding: NeuronRuntimeBindingV2,\ncodex-rs/hepta-neuron/src/cell_journal.rs:25:use crate::cell_owner::CellPartitionOwnerV1;\ncodex-rs/hepta-neuron/src/cell_journal.rs:44:pub struct CellOwnerJournalV1<W: AnchorWitnessStore> {\ncodex-rs/hepta-neuron/src/cell_journal.rs:48:    owner: CellPartitionOwnerV1,\ncodex-rs/hepta-neuron/src/cell_journal.rs:56:impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {\ncodex-rs/hepta-neuron/src/cell_journal.rs:296:impl<W: AnchorWitnessStore> CellStateOwnerV1 for CellOwnerJournalV1<W> {\ncodex-rs/hepta-neuron/src/cell_journal.rs:411:) -> Result<CellPartitionOwnerV1, CellExecutionError> {\ncodex-rs/hepta-neuron/src/cell_journal.rs:413:        CellPartitionOwnerV1::new(specs.len(), /*max_receipts_per_partition*/ 4096)?;\ncodex-rs/hepta-neuron/src/runtime.rs:493:    pub fn canonical_checkpoint(\ncodex-rs/hepta-neuron/src/runtime_binding.rs:66:pub struct NeuronRuntimeBindingV2 {\ncodex-rs/hepta-neuron/src/runtime_binding.rs:72:impl NeuronRuntimeBindingV2 {\ncodex-rs/hepta-neuron/src/runtime_binding.rs:122:    pub(crate) binding: NeuronRuntimeBindingV2,\ncodex-rs/hepta-neuron/src/runtime_binding.rs:132:        binding: NeuronRuntimeBindingV2,\ncodex-rs/hepta-neuron/src/runtime_binding.rs:170:        binding: NeuronRuntimeBindingV2,\n",
+  "stderr": ""
+}
