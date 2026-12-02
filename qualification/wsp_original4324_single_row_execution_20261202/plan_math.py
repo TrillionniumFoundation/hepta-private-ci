@@ -91,6 +91,7 @@ def row_interference(hidden, replacement, legal, network, check_budget):
         assert weights.shape == (48,) and np.isfinite(weights).all()
         assert np.all(np.abs(weights) <= 1e6)
         bias = F(float(network["b2"][head]))
+        assert abs(bias) <= 1_000_000
         absolute_sum = sum((abs(F(float(x))) for x in weights), abs(bias))
         error_two_folds = 2 * (gamma * absolute_sum + underflow)
         error_up = directed(error_two_folds, True)
@@ -179,6 +180,7 @@ def propose_bias(dots, terminal_scores, old_scores, legal, possible, certified,
     assert np.max(np.abs(d)) <= 48e6
     assert np.all(masks[:, [0, 4, 5]]) and np.all(~cert | safe)
     biases = [F(float(x)) for x in network["b2"][:3]]
+    assert all(abs(bias) <= 1_000_000 for bias in biases)
     param_error = [U * (abs(b) + BETA_LIMIT) + TINY_HALF for b in biases]
     outer, inner = Interval("outer_necessary"), Interval("inner_sufficient")
     possible_top = np.zeros((n, 3), dtype=np.bool_)
