@@ -538,8 +538,12 @@ fn full_metrics_wal_rejects_batch_before_backend() {
     }
     assert!(sequence > 256, "fixture did not fill the production ledger");
     assert_eq!(metrics.recorded_sequence(), sequence);
+    // Release the exclusive lock before reading through a new file handle.
+    drop(metrics);
     let length_before = std::fs::metadata(&fixture.0).expect("metadata").len();
     let digest_before = Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes"));
+    let metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
+        .expect("reopen full metrics");
     let mut worker = NeuronMicrobatchWorkerV1::new(id("worker.1"), generation(), scope(), metrics)
         .expect("worker");
     let mut backend = ReferenceNeuronBatchBackendV1::default();
@@ -569,6 +573,7 @@ fn full_metrics_wal_rejects_batch_before_backend() {
         "known capacity denial became an unknown effect"
     );
     assert_eq!(worker.metrics.recorded_sequence(), sequence);
+    drop(worker);
     assert_eq!(
         std::fs::metadata(&fixture.0).expect("metadata").len(),
         length_before
