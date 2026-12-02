@@ -220,12 +220,15 @@ async fn wait_for_python_repl_ready_via_probe(
 ) -> anyhow::Result<Vec<u8>> {
     let mut collected = Vec::new();
     let marker = "__codex_pty_ready__";
+    // A terminal may echo the probe before Python has started. Keep the full
+    // readiness marker out of the input so only executed output can match it.
+    let (prefix, suffix) = marker.split_at(8);
     let deadline = tokio::time::Instant::now() + tokio::time::Duration::from_millis(timeout_ms);
     let probe_window = tokio::time::Duration::from_millis(if cfg!(windows) { 750 } else { 250 });
 
     while tokio::time::Instant::now() < deadline {
         writer
-            .send(format!("print('{marker}'){newline}").into_bytes())
+            .send(format!("print('{prefix}' + '{suffix}'){newline}").into_bytes())
             .await?;
 
         let probe_deadline = tokio::time::Instant::now() + probe_window;
