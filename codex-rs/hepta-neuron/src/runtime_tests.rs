@@ -21,6 +21,9 @@ use pretty_assertions::assert_eq;
 #[path = "runtime_binding_tests.rs"]
 mod binding_tests;
 
+#[path = "runtime_bound_tests.rs"]
+mod bound_tests;
+
 const Q: i64 = 1 << 24;
 static NEXT: AtomicU64 = AtomicU64::new(0);
 

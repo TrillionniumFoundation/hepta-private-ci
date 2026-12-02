@@ -76,6 +76,17 @@ the selected artifacts and current owner independently. There is no automatic
 V1 state migration, no reconstruction of an absent historical encoder identity,
 and no new model-use authority.
 
+`bootstrap_bound_v2` locks and verifies the empty journal before persisting the
+binding record. It then initializes the journal using the V2 native identity.
+An identified partial binding record with an empty journal/witness can be
+finished for the same tuple. A nonempty journal, including an initialized header
+with no committed ticks, is rejected by bootstrap without altering either file;
+this API does not infer permission to repair an interrupted journal initialization.
+`recover_bound_v2` requires an existing complete record and an independent
+acknowledged anchor. Bound chain recovery retains that record's identity across
+segments. Interrupted first publication has a separate anchored recovery API
+requiring an independently authenticated still-pending initialization intent.
+
 ## Verification and rollback
 
 Run `just test --locked -p codex-hepta-neuron`, locked all-target compilation,

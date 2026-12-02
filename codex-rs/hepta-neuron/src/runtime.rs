@@ -17,6 +17,9 @@ use crate::SparseTick;
 use crate::runtime_types::*;
 use crate::validate_deletion_rebuild;
 
+#[path = "runtime_bound.rs"]
+mod bound;
+
 #[derive(Clone)]
 struct PendingWitness {
     input_digest: Digest32,
@@ -30,6 +33,7 @@ pub struct NeuronRuntime<W: AnchorWitnessStore> {
     journal: SparseJournal,
     witness: W,
     pending: Option<PendingWitness>,
+    binding: Option<crate::runtime_binding::RuntimeBindingRecordV2>,
 }
 
 impl<W: AnchorWitnessStore> NeuronRuntime<W> {
@@ -54,6 +58,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             journal,
             witness,
             pending: None,
+            binding: None,
         })
     }
 
@@ -122,6 +127,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             journal,
             witness,
             pending: None,
+            binding: None,
         })
     }
 
@@ -164,6 +170,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             journal,
             witness,
             pending: None,
+            binding: None,
         })
     }
 
@@ -221,6 +228,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             journal,
             witness,
             pending: None,
+            binding: None,
         })
     }
 

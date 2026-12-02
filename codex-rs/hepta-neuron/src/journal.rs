@@ -21,6 +21,9 @@ use crate::SparseSignalReceipt;
 use crate::SparseTick;
 use crate::sparse_tick;
 
+#[path = "journal_bootstrap.rs"]
+pub(crate) mod bootstrap;
+
 const MAGIC: &[u8; 8] = b"HPTNSJ01";
 const HEADER: usize = 136;
 const SUCCESSOR_MAGIC: &[u8; 8] = b"HPTNSJ02";
