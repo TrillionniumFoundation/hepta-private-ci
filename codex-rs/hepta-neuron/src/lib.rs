@@ -117,6 +117,7 @@ pub use cell_inference::infer_cell_with_clock;
 pub use cell_inference::recover_cell_inference;
 pub use cell_journal::CellJournalPartitionV1;
 pub use cell_journal::CellOwnerJournalV1;
+pub use cell_journal::CellWitnessedCheckpointV1;
 pub use cell_owner::CellPartitionOwnerV1;
 pub use cell_readout::CellReadoutArtifactV1;
 pub use cell_readout::CellReadoutDatasetV1;
