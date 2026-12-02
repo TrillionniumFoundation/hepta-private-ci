@@ -59,6 +59,8 @@ def main():
         n=design["action_rows"];assert n==72405
         assert len(lp["rhs"])==n+98 and len(lp["lower"])==98
         assert np.all(lp["lower"][:49]==-8) and np.all(lp["upper"][:49]==8)
+        assert np.all(lp["lower"][49:]==0) and np.all(np.isposinf(lp["upper"][49:]))
+        assert np.array_equal(lp["objective"],np.r_[np.zeros(49),np.ones(49)])
         assert np.all(lp["row_kind"][:n]<2) and np.all(lp["row_kind"][n:]==2)
         end=int(lp["pointers"][n])
         actions=csr_matrix((lp["coefficients"][:end],lp["columns"][:end],lp["pointers"][:n+1]),shape=(n,49),copy=False)

@@ -6,7 +6,7 @@ This is a separate, zero-forward study after the completed action-map proposal. 
 
 Read the already supplied binary64 coefficient/RHS archive, its threshold enclosures, the unchanged original result/manifest, and the post-run audit. The scientific source is `4dd482b3f448677dcc3579cc5f5a62540037e83c`. All 59,256 states and 128 disclosed worlds are inherited; no additional worlds, checkpoints, target labels, native forwards or owner operations are permitted.
 
-The previous L1 epigraph has 49 unrestricted-above nonnegative coordinates. For every finite coefficient vector w, t_j=abs(w_j-w_old_j) satisfies its epigraph inequalities. Therefore removing these coordinates and inequalities is exact for feasibility in w. Retain the 72,405 action inequalities and append 98 declared box inequalities +w_j<=8 and -w_j<=8. This produces A w<=b with 49 columns and 72,503 rows. This reformulation makes no additional modeling assumption.
+The previous L1 epigraph has 49 unrestricted-above nonnegative coordinates. Its objective is minimized without an additional objective-value cutoff or feasibility constraint. For every finite coefficient vector w, t_j=abs(w_j-w_old_j) satisfies its epigraph inequalities, nonnegative lower bounds, and infinite upper bounds. Therefore removing these coordinates and inequalities is exact for feasibility in w. The driver verifies the stored lower/upper bounds and original objective words before projecting. Retain the 72,405 action inequalities and append 98 declared box inequalities +w_j<=8 and -w_j<=8. This produces A w<=b with 49 columns and 72,503 rows. This reformulation makes no additional modeling assumption.
 
 Perform exactly one additional certificate-only LP, with variables lambda over those 72,503 rows:
 

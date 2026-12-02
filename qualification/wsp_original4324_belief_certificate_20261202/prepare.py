@@ -33,7 +33,7 @@ def main():
     assert closure["exit_code"]==0 and closure["output_complete"] and closure["output_durable"]
     assert closure["job_id"]=="1a2373dbf35-e37d-61d"
     pins["original_terminal_closure"]={"path":str(exit_path),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
-    audit_path=original/"independent_review_v1/AUDIT.json"
+    audit_path=original/"independent_matrix_audit_v2/AUDIT.json"
     raw=audit_path.read_bytes()
     audit=json.loads(raw)
     assert audit["status"]=="COMPLETE_NUMERICAL_NEGATIVE_PRESERVED_AS_UNPROVEN"
