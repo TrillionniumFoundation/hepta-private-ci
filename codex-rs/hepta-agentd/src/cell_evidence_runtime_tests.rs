@@ -116,6 +116,8 @@ async fn real_run_owns_cell_queries_from_startup_through_generation_fence_and_ex
     use std::task::Context;
     use std::task::Waker;
     let fixture = runtime_fixture();
+    // The real run must acquire the fixture's durable prompt owners.
+    drop(fixture.state);
     let identity = &fixture.identity;
     let root = fixture._temp.path();
     let fault = Arc::new(AtomicBool::new(false));
