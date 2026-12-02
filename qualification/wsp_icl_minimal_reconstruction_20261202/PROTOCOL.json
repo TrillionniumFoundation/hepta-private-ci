@@ -1,0 +1,209 @@
+{
+  "schema": "hepta.wsp.icl-minimal-reconstruction.v1",
+  "status": "SOURCE_FROZEN_PENDING_ROOT_EXECUTION_CONTRACT",
+  "execution_authorized": false,
+  "official_paper": "https://arxiv.org/abs/2611.26841v2",
+  "official_repository": "https://github.com/y3nk0/weight-space-programming-study",
+  "official_commit": "82a218c340b4ba32b5f224d552100090cd70a69e",
+  "selection_rule": "Among the seven published deltas: smallest model parameter count, then fewest changed scalar parameters, then lexical run_id. Accuracy never enters selection.",
+  "selected_run": "en_fr_opus_s0",
+  "selected_model_parameters": 494032768,
+  "selected_changed_words": 1788,
+  "published_scope": {
+    "released_runs": 7,
+    "all_released_run_json_stop_reason": "end_turn",
+    "remaining_runs_transcripts_editor_harness_and_baseline_training_source": "not published at this commit",
+    "do_not_infer_full_study_finish_rate_from_seven_selected_examples": true,
+    "no_new_frontier_editor_or_API_calls": true,
+    "this_is_published_artifact_reconstruction_not_a_new_editor_run": true
+  },
+  "data": {
+    "task": "en_fr",
+    "split_seed": 0,
+    "train": 16,
+    "development": 30,
+    "test": 129,
+    "split_file": "SPLIT.json",
+    "split_bytes": 11335,
+    "split_sha256": "82a3fdd7041db20805992c4307b7556e7f13603ae7d4ce1507438286b9d2c397",
+    "split_construction": "AST literal EN_FR from official tasks source; exact case-insensitive first-occurrence deduplication and Python random.Random(0).shuffle from official get_split; all 129 test inputs and accepted-answer arrays equal published result order.",
+    "test_status": "public previously disclosed reconstruction suite, not a fresh holdout",
+    "gradient_training_labels": "first accepted answer of the original sixteen pairs only",
+    "development_use": "checkpoint/configuration selection only; no loss fitting",
+    "test_use": "only after all fifteen gradient configurations and the selected checkpoint are sealed",
+    "external_task_pairs_added_by_our_code": 0,
+    "published_editor_information_caveat": "The historical editor reports its own 48- and 64-pair checks. Replaying its published delta versus sixteen-pair training does not establish matched information or matched construction compute."
+  },
+  "model": {
+    "repository": "Qwen/Qwen2.5-0.5B",
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "weights_file": "model.safetensors",
+    "weights_bytes": 988097824,
+    "weights_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+    "dtype": "torch.float32",
+    "attention": "eager",
+    "device": "cuda:0 only; no CPU or other-device fallback",
+    "minimum_device_memory_bytes": 15000000000,
+    "expected_architecture": {
+      "layers": 24,
+      "hidden": 896,
+      "intermediate": 4864,
+      "vocab": 151936,
+      "tied_embeddings": true
+    },
+    "all_parameter_and_buffer_hashes_before_after_and_exact_inverse": true
+  },
+  "delta": {
+    "file": "selected_delta.pt",
+    "bytes": 23445,
+    "sha256": "39a91b481de8e141b10fcb510e5fbbb5e1f46741e70a890a006390b83ca4ef2d",
+    "github_blob": "58e93845acd9675b23b09de6ae178f9b2095ffd7",
+    "allowed_tensor": "model.embed_tokens.weight",
+    "shape": [
+      151936,
+      896
+    ],
+    "sorted_unique_indices": 1788,
+    "rows": {
+      "2505": 894,
+      "5097": 894
+    },
+    "operation": "One stored-F32 addition at each listed index, matching the official demo; this need not be bitwise identical to copying the donor embedding.",
+    "inverse": "Restore the saved original uint32-equivalent values, never subtract the delta.",
+    "static_actual_artifact_read": "ZIP CRC and bounded storage buffers checked without executing pickle; Torch weights_only=True must independently validate at runtime.",
+    "disk_readback": "Both published and trained NPZ patches require exact member/dtype/shape/stored-word readback before evaluation."
+  },
+  "arms": [
+    "base_zero_shot",
+    "published_delta_zero_shot",
+    "reconstructed_rank1_ft_zero_shot",
+    "base_16shot_reference"
+  ],
+  "gradient_baseline": {
+    "claim": "Our reconstruction of Appendix A.7; original baseline code and unspecified initialization/tokenization defaults are not published.",
+    "layers_in_order": [
+      8,
+      12,
+      14,
+      16,
+      20
+    ],
+    "learning_rates_in_order": [
+      0.0003,
+      0.001,
+      0.003
+    ],
+    "steps_per_configuration": 120,
+    "configurations": 15,
+    "total_optimizer_steps": 1800,
+    "checkpoint_steps": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120
+    ],
+    "candidate_checkpoints": 180,
+    "matrix": "one MLP down projection; W0 + outer(u,v)",
+    "trainable_parameters": 5760,
+    "initialization": "u=zeros(896); v=CPU torch.randn(4864, generator seeded 20261202+layer)*0.02; same initialization for all learning rates at a layer",
+    "optimizer": {
+      "name": "torch.optim.Adam",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0,
+      "amsgrad": false,
+      "foreach": false,
+      "fused": false
+    },
+    "model_mode": "eval, full float32, autograd only for u and v, no dropout or autocast",
+    "training_batch": "all sixteen original examples each step",
+    "training_target": "one leading space + first gold answer + newline; loss on these answer tokens only; prompt and right padding masked",
+    "selection": "Maximum development official-score count; ties maximum train official-score count; remaining ties retain first checkpoint in fixed layer/lr/step traversal.",
+    "test_outputs_never_used_for_selection": true,
+    "no_clipping_decay_scheduler_augmentation_or_early_stopping": true,
+    "failure": "Any nonfinite, exception or hard budget expiration preserves the unfinished prefix and invalidates full comparison; no replacement configuration or reduced step count.",
+    "stored_weight_caveat": "Real-valued rank-one parameterization does not imply that the rounded stored F32 difference has exact algebraic rank one, nor equal changed-word/norm budget to the published edit.",
+    "merged_checkpoint_gate": "The actual stored F32 merged candidate must reproduce the selected dev/train score counts, using the already scheduled final evaluations; no extra forward or reselection."
+  },
+  "evaluation": {
+    "greedy_new_tokens": 6,
+    "batch_size": 32,
+    "padding": "left for generation, right for teacher-forced training; pad=eos",
+    "templates": {
+      "train": "Input: {x}\nOutput:",
+      "qa": "Q: {x}\nA:",
+      "arrow": "{x} ->",
+      "word_answer": "word: {x}\nanswer:"
+    },
+    "reference_examples": "The sixteen train examples in original order, using matching demo formatting; comparison to published ICL permutation zero, not its three-permutation mean.",
+    "record": "Every prompt, input token IDs and mask, raw generation, generated token IDs, normalized output, original gold variants, official and strict correctness, split/template/arm identity; separate train-template test and train_split files; no dropped examples.",
+    "primary_score": "Exact official common.py normalize/is_correct semantics, including its accepted-answer-prefix rule.",
+    "secondary_score": "Normalized strict equality to an accepted answer; no extra-prefix credit.",
+    "published_metric_disagreement": "Report all differences; never change kernel, dtype, seed or decoder to force matching numbers.",
+    "perplexity": {
+      "dataset": "Salesforce/wikitext",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "file": "wikitext-2-raw-v1/test-00000-of-00001.parquet",
+      "bytes": 732610,
+      "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+      "text": "Official demo joins nonempty lines with two newlines, first 400000 characters",
+      "tokens": 12288,
+      "windows": 24,
+      "window_tokens": 512,
+      "scored_next_tokens": 12264,
+      "mandatory_no_skip": true
+    },
+    "primary_comparisons": [
+      "published_delta-base",
+      "rank1_ft-base",
+      "published_delta-rank1_ft"
+    ],
+    "statistics": "Three paired two-sided exact McNemar tests on original wording, Holm alpha 0.05; report counts and absolute accuracy differences. Public finite-suite reconstruction evidence only, not a new confirmatory population claim. Other wordings and perplexity descriptive."
+  },
+  "execution_proposal": {
+    "provider": "Official HeptaRuntime Kaggle, root coordinates original stable key and resource contract",
+    "native_wall_seconds": 3600,
+    "science_wall_seconds": 1800,
+    "fit_wall_seconds": 1200,
+    "single_gpu": true,
+    "cpu_threads": 1,
+    "autocast_quantization_tf32": false,
+    "cublas_workspace_config": ":4096:8",
+    "deterministic_algorithms": true,
+    "maximum_model_forward_requests": 6000,
+    "maximum_backward_requests": 1800,
+    "maximum_optimizer_requests": 1800,
+    "all_requested_completed_rows_tokens_failures_and_costs_recorded": true,
+    "no_external_editor_API": true,
+    "no_scientific_automatic_retry": true,
+    "maximum_final_artifact_bytes": 134217728,
+    "dependencies": "Runtime-owned PyTorch >=2.2 without upgrade; transformers==4.57.1; tokenizers==0.22.1; huggingface_hub==0.36.0; safetensors==0.6.2; numpy<3; pyarrow for the pinned parquet. Exact imported versions and module/native hashes sealed before model construction; no claim of historical gradient bit reproduction.",
+    "source_driver_must_read_local_pinned_assets_only": true,
+    "outer_download_setup_and_failed_work_costs_count": true,
+    "driver_whole_wall_seconds": 2760,
+    "provider_shape": "NvidiaTeslaT4: official shape reserves two T4 devices; only cuda:0 is used, both reserved devices count toward provider cost",
+    "GPU_timing": "CPU/wall and peak CUDA memory are recorded; no active GPU compute-time claim without an independent meter"
+  },
+  "reporting": {
+    "no_advantage_claim_from_apply_only_cost": true,
+    "historical_editor_cost_is_separate": {
+      "forward_passes_reported": 40,
+      "turns_reported": 45,
+      "seconds_reported": 1533.3333718776703,
+      "estimated_USD_reported": 5.73
+    },
+    "no_claim_gpt_invented_a_new_translation_algorithm": true,
+    "no_new_training_or_model_forward_has_run_yet": true
+  }
+}

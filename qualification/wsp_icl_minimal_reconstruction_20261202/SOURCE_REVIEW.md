@@ -1,0 +1,9 @@
+# Independent scope and source closure
+
+This is a new reconstruction of a published minimal edit and the paper Appendix A.7 gradient comparator. No model forward, training, external editor API or provider allocation occurred during source preparation. The released example was selected by model size then edited-word count, not by measured accuracy.
+
+Source review covers fixed original 16/30/129 data identity; all fifteen layer/learning-rate configurations and all 1,800 optimizer steps; earliest-traversal tie resolution; selection sealed before test; the original-wording test and train_split having different disk files; model and patch finite gates; exact member/dtype/shape/word disk readback of both patch files; actual tied-embedding identity; all unique model parameters and buffers before each arm and after assignment-based inverse; merged gradient candidate matching its selected dev/train score counts using already scheduled outputs; and failed requested/completed counts. Full prompt/token IDs and raw output records are retained.
+
+The fixed published task is already disclosed and does not provide a new unseen holdout. The released editor used additional self-generated checks, while the new gradient fit uses only sixteen labels. Neither matched information, matched edit norm, equal construction compute nor active-GPU compute time is claimed. Both T4 devices in the provider shape count as reserved even though only cuda:0 runs science.
+
+The original repository `just fmt` default changed-file scope ran with exit zero; it reported no changed files owned by its formatters. The formatter entry points were unchanged. The scientific Python source was AST-parsed without importing it; JSON inputs parsed successfully. No mandatory science budget or nonfinite gate was relaxed. Root must supply the reviewed, hash-bound execution contract before the scientific driver can run.
