@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.b49.exact-certificate.result.v1",
+  "status": "EXACT_FARKAS_INNER_AND_RELAXED_MATHEMATICAL_OUTER",
+  "phase": "exact_box_completion_and_independent_serialized_verification",
+  "error": null,
+  "original_scientific_result_unchanged": "NUMERICAL_NO_ENDPOINT_UNPROVEN",
+  "original_solver_calls": 1,
+  "additional_solver_calls": 1,
+  "construction": {
+    "dual_variables": 72503,
+    "dual_equalities": 50,
+    "stored_coefficients": 3620446,
+    "action_rows": 72405,
+    "box_rows": 98,
+    "epigraph_variables_eliminated_exactly": 49,
+    "original_matrix_sha256": "c52a3d8861737aac099618a494a189c8498a5dc470405d47c0f26307842e4f60",
+    "new_model_calls": 0
+  },
+  "solver": {
+    "status": 0,
+    "success": true,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "nit": 932,
+    "objective": -0.3192085760195658,
+    "cpu_seconds": 3.723223385,
+    "wall_seconds": 3.728398138016928,
+    "warnings": [
+      "Unrecognized options detected: {'threads': 1, 'parallel': False, 'random_seed': 0}. These will be passed to HiGHS verbatim."
+    ],
+    "numerical_status_is_not_a_certificate": true
+  },
+  "exact_verification": {
+    "exact_nonnegative_multipliers": true,
+    "exact_zero_stationarity_columns": 49,
+    "unused_epigraph_zero_columns": 49,
+    "action_support_rows": 50,
+    "box_support_rows": 49,
+    "projected_negative_action_entries": 0,
+    "inner_rhs_exact": "-3559294559498835569819012453483384186827953/11150372599265311570767859136324180752990208",
+    "outer_rhs_exact": "-227794851137099932091936299161511560676387233/713623846352979940529142984724747568191373312",
+    "inner_rhs_upward_f64": -0.3192085760195452,
+    "outer_rhs_upward_f64": -0.31920857507951844,
+    "inner_exact_farkas": true,
+    "relaxed_mathematical_outer_exact_farkas": true,
+    "native_program_impossibility_certified": false
+  },
+  "model_calls": 0,
+  "native_calls": 0,
+  "owner_calls": 0,
+  "new_worlds": 0,
+  "source_changes": [],
+  "runtime_changes": [],
+  "input_changes": [],
+  "resource_gate": {
+    "cpu_seconds": 5.26979853,
+    "wall_seconds": 5.479372477973811,
+    "passed": true
+  },
+  "source_seal_sha256": "48faa2dfdefb5503c141c406c292dfb83c5d930330c4858302bcdc7464987992",
+  "native_libm_impossibility_certified": false,
+  "production_adoption": false,
+  "NDU": "Unpriced"
+}

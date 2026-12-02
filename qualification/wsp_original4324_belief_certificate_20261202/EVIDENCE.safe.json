@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.b49.certificate-evidence.safe.v1",
+  "original_proposal": {
+    "source_commit": "4dd482b3f448677dcc3579cc5f5a62540037e83c",
+    "job_id": "1a2373dbf35-e37d-61d",
+    "status": "NUMERICAL_NO_ENDPOINT_UNPROVEN",
+    "scientific_solver_calls": 1,
+    "closed_exit": 0
+  },
+  "certificate": {
+    "source_commit": "fd2752f03770ccfe70a5eaaa9a1df161c87fc4c5",
+    "job_id": "1a2377d5739-e37d-90b",
+    "status": "EXACT_FARKAS_INNER_AND_RELAXED_MATHEMATICAL_OUTER",
+    "additional_scientific_solver_calls": 1,
+    "closed_exit": 0,
+    "files": {
+      "RESULT.json": {
+        "bytes": 2348,
+        "sha256": "acc8f2c4e0d77a237636690eecb6f37eabbf1b43e94906f8372f3f9575587701"
+      },
+      "MANIFEST.json": {
+        "bytes": 3270,
+        "sha256": "4b05eaecb31bc56b4c56cb13eb33fadce8fa93fb4e440000ee727c58178440fc"
+      },
+      "EXACT_VERIFICATION.json": {
+        "bytes": 678,
+        "sha256": "ec01da20e927592b1f3a87053f1a2155faf4d8a1c9e598475303b2e463cd8437"
+      },
+      "CERTIFICATE_ATTEMPT.private.json": {
+        "bytes": 19724,
+        "sha256": "99de0a044bcfff0c27425b34e7a4acad71927355858822d48cec313e70ca3f46"
+      }
+    }
+  },
+  "support": {
+    "source_commit": "a9022e2101e4882774aecd5685f635f7790f5362",
+    "job_id": "1a2379274ae-e37d-a18",
+    "closed_exit": 0,
+    "additional_scientific_solver_calls": 0,
+    "files": {
+      "REFINED_KERNEL.private.json": {
+        "bytes": 91897,
+        "sha256": "7c974673cb973a8c8e185b3b9ca21f36f99bf3dadbbaac6ea3db62cbc9cf2f02"
+      },
+      "RESULT.json": {
+        "bytes": 5474,
+        "sha256": "ec08e583d1a3b6dafe03419bd1a189eb07b997fb95ff5546834f416bac54e9fd"
+      },
+      "SUPPORT_CLASSIFICATION.private.json": {
+        "bytes": 15043,
+        "sha256": "6e6572a337f3a31e23173c39baa56130eebff3c8d7fd16f2d65f88f969901de9"
+      },
+      "TERMINAL_KERNEL.private.json": {
+        "bytes": 988,
+        "sha256": "680c446fae118b460f81010ec6fd3219dcece4124d1a685731c307f57f887c24"
+      }
+    }
+  },
+  "historical_failures": {
+    "support_v1": {
+      "job_id": "1a237916af1-e37d-a0a",
+      "source_commit": "49c7189dc264149ade4cbeeb9542858d700074a0",
+      "authoritative_exit": 1,
+      "reason": "Missing plan_math dependency at import, before main and matrix admission; preserved, corrected only in explicit v2.",
+      "solver_calls": 0,
+      "model_calls": 0
+    },
+    "original_postprocess": {
+      "job_id": "1a237510fdb-e37d-744",
+      "launch_state": "UNKNOWN",
+      "cancel_state": "cancel_unknown",
+      "replayed": false,
+      "archive_claimed": false
+    }
+  },
+  "total_scientific_solver_calls": 2,
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "new_owner_calls": 0,
+  "new_worlds": 0,
+  "production_adoption": false,
+  "NDU": "Unpriced"
+}
