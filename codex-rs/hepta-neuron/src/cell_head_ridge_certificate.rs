@@ -55,14 +55,21 @@ impl CellHeadRidgeGapUpperBoundV1 {
                 // Each rounded summand now fits in 126 bits (or equals 2^126),
                 // so their sum is at most 2^127. No low bits round downward.
                 let sum = round_up(left, 2) + round_up(right, 2);
-                let exponent = exponent.checked_add(2).ok_or(CellHeadRidgeError::Numerical)?;
+                let exponent = exponent
+                    .checked_add(2)
+                    .ok_or(CellHeadRidgeError::Numerical)?;
                 (sum, exponent)
             }
         };
         let zeros = mantissa.trailing_zeros();
         mantissa >>= zeros;
-        exponent = exponent.checked_add(zeros as i32).ok_or(CellHeadRidgeError::Numerical)?;
-        Ok(Self { mantissa, binary_exponent: exponent })
+        exponent = exponent
+            .checked_add(zeros as i32)
+            .ok_or(CellHeadRidgeError::Numerical)?;
+        Ok(Self {
+            mantissa,
+            binary_exponent: exponent,
+        })
     }
 
     pub const fn mantissa(&self) -> u128 {

@@ -68,7 +68,9 @@ impl CellHeadActionOnlyStatisticsV1 {
         let rebuilt = core::accumulate(
             &self.parent,
             parent_samples,
-            StatisticsObjective::ActionOnlyOneHot { context_digest: self.context_digest },
+            StatisticsObjective::ActionOnlyOneHot {
+                context_digest: self.context_digest,
+            },
         )?;
         if rebuilt.rows != self.rows
             || rebuilt.gram_q48 != self.gram_q48
@@ -111,44 +113,63 @@ impl CellHeadActionOnlyStatisticsV1 {
                 .and_then(|v| v.checked_add((k as u128) * remainder * remainder))
                 .ok_or(CellHeadRidgeError::Numerical)?;
             comparator_rounding_allowance_q96 = comparator_rounding_allowance_q96
-                .checked_add(allowance).ok_or(CellHeadRidgeError::Numerical)?;
-            for (row, (&predicted, &target)) in output.action_logits_q24.iter()
-                .zip(&sample.targets_q24).enumerate()
+                .checked_add(allowance)
+                .ok_or(CellHeadRidgeError::Numerical)?;
+            for (row, (&predicted, &target)) in output
+                .action_logits_q24
+                .iter()
+                .zip(&sample.targets_q24)
+                .enumerate()
             {
                 let error = (i128::from(predicted) - i128::from(target)).unsigned_abs();
-                native_squared_error_q48 = error.checked_mul(error)
+                native_squared_error_q48 = error
+                    .checked_mul(error)
                     .and_then(|v| native_squared_error_q48.checked_add(v))
                     .ok_or(CellHeadRidgeError::Numerical)?;
                 let mut accumulator = i128::from(head.bias_q24()[row]) * Q as i128;
                 for (&weight, &feature) in head.weights_q24()[row * d..(row + 1) * d]
-                    .iter().zip(features)
+                    .iter()
+                    .zip(features)
                 {
-                    accumulator = i128::from(weight).checked_mul(i128::from(feature))
+                    accumulator = i128::from(weight)
+                        .checked_mul(i128::from(feature))
                         .and_then(|v| accumulator.checked_add(v))
                         .ok_or(CellHeadRidgeError::Numerical)?;
                 }
-                let error = accumulator.checked_sub(i128::from(target) * Q as i128)
-                    .ok_or(CellHeadRidgeError::Numerical)?.unsigned_abs();
-                affine_squared_error_q96 = error.checked_mul(error)
+                let error = accumulator
+                    .checked_sub(i128::from(target) * Q as i128)
+                    .ok_or(CellHeadRidgeError::Numerical)?
+                    .unsigned_abs();
+                affine_squared_error_q96 = error
+                    .checked_mul(error)
                     .and_then(|v| affine_squared_error_q96.checked_add(v))
                     .ok_or(CellHeadRidgeError::Numerical)?;
             }
             native_replay_digest = Digest32::of_parts(&[
-                native_replay_digest.as_array(), sample.row_id.as_array(),
+                native_replay_digest.as_array(),
+                sample.row_id.as_array(),
                 output.action_digest.as_array(),
             ]);
         }
-        let candidate_loss_increase_q96 = native_squared_error_q48.checked_mul(Q * Q)
-            .ok_or(CellHeadRidgeError::Numerical)?.saturating_sub(affine_squared_error_q96);
-        let allowance = candidate_loss_increase_q96.checked_add(comparator_rounding_allowance_q96)
+        let candidate_loss_increase_q96 = native_squared_error_q48
+            .checked_mul(Q * Q)
+            .ok_or(CellHeadRidgeError::Numerical)?
+            .saturating_sub(affine_squared_error_q96);
+        let allowance = candidate_loss_increase_q96
+            .checked_add(comparator_rounding_allowance_q96)
             .ok_or(CellHeadRidgeError::Numerical)?;
         let native_gap_upper_bound = affine.gap_upper_bound.add_q96(allowance)?;
         let n = parent_samples.len() as u64;
         Ok(CellHeadActionOnlyNativeCertificateV1 {
             profile: CELL_HEAD_ACTION_ONLY_NATIVE_CERTIFICATE_PROFILE_V1,
-            affine, native_replay_digest, native_squared_error_q48, affine_squared_error_q96,
-            candidate_loss_increase_q96, comparator_rounding_allowance_q96,
-            native_gap_upper_bound, native_head_evaluations: n,
+            affine,
+            native_replay_digest,
+            native_squared_error_q48,
+            affine_squared_error_q96,
+            candidate_loss_increase_q96,
+            comparator_rounding_allowance_q96,
+            native_gap_upper_bound,
+            native_head_evaluations: n,
             moment_products: n * ((d + 1) * (d + 1 + k)) as u64,
             affine_replay_products: n * (d * k) as u64,
             certificate_elapsed_nanos: started.elapsed().as_nanos(),
