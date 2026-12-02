@@ -14,6 +14,8 @@ use codex_extension_api::ToolPolicyTerminalInput;
 use codex_extension_api::ToolTerminalMaterial;
 use codex_hepta_contracts::ActionId;
 use codex_hepta_contracts::GovernanceMode;
+use codex_hepta_contracts::GovernanceReceipt;
+use codex_hepta_contracts::HandlerOutcome;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_evidence::HeptaEvidenceStore;
 use codex_state::SqliteConfig;
@@ -23,6 +25,7 @@ use serde_json::Value;
 use tempfile::TempDir;
 
 use crate::ToolTerminalObservationAuthorityV1;
+use crate::GovernanceState;
 use crate::ToolTerminalObservationHandleV1;
 use crate::ToolTerminalProjectionV1;
 use crate::install_with_terminal_observations_v1;
@@ -40,6 +43,10 @@ struct Fixture {
 
 impl Fixture {
     async fn new() -> Self {
+        Self::new_with_mode(GovernanceMode::Shadow).await
+    }
+
+    async fn new_with_mode(mode: GovernanceMode) -> Self {
         let temp = TempDir::new().unwrap();
         let config = SqliteConfig::new_for_testing(
             AbsolutePathBuf::try_from(temp.path().to_path_buf()).unwrap(),
@@ -55,7 +62,7 @@ impl Fixture {
         let observations = install_with_terminal_observations_v1(
             &mut builder,
             Some(state),
-            GovernanceMode::Shadow,
+            mode,
             |_: &()| true,
         );
         let registry = builder.build();
@@ -129,16 +136,13 @@ impl Fixture {
         ));
     }
 
-    async fn terminal(
-        &self,
-        attempt: &str,
-        call: &str,
+    fn terminal_input<'a>(
+        &'a self,
+        attempt: &'a str,
+        call: &'a str,
         outcome: ToolCallOutcome,
-        material: ToolTerminalMaterial<'_>,
-    ) {
-        self.policy
-            .on_terminal_with_material(
-                ToolPolicyTerminalInput {
+    ) -> ToolPolicyTerminalInput<'a> {
+        ToolPolicyTerminalInput {
                     session_store: &self.session,
                     thread_store: &self.thread,
                     turn_store: &self.turn,
@@ -149,7 +153,19 @@ impl Fixture {
                     source: ToolCallSource::Direct,
                     outcome,
                     host_accepted: true,
-                },
+        }
+    }
+
+    async fn terminal(
+        &self,
+        attempt: &str,
+        call: &str,
+        outcome: ToolCallOutcome,
+        material: ToolTerminalMaterial<'_>,
+    ) {
+        self.policy
+            .on_terminal_with_material(
+                self.terminal_input(attempt, call, outcome),
                 material,
             )
             .await
@@ -312,4 +328,42 @@ async fn terminal_observation_distinguishes_absent_unsupported_and_oversize_mate
             .unwrap()
             .is_none()
     );
+}
+
+#[tokio::test]
+async fn preexisting_receipt_cannot_acquire_later_material_from_a_retained_claim() {
+    let fixture = Fixture::new_with_mode(GovernanceMode::Enforce).await;
+    let mut tool = Counter::default();
+    fixture.allow("original", "first-call").await;
+    let first = tool.execute();
+    let action = ActionId::for_tool_call("thread-fixture", "turn-fixture", "first-call");
+    let stored = fixture.evidence.get_action_evidence(&action).await.unwrap();
+    let receipt = GovernanceReceipt::new(
+        stored.admission.unwrap(),
+        stored.authorization,
+        /*host_accepted*/ true,
+        HandlerOutcome::HandlerCompleted { reported_success: true },
+    );
+    // Inject the real durable prefix of a lost confirmation: the original
+    // receipt exists while its original in-process claim has not been released.
+    fixture.evidence.append_receipt(&receipt).await.unwrap();
+    let before = fixture.evidence.get_action_evidence(&action).await.unwrap();
+    let state = fixture.thread.get::<GovernanceState>().unwrap();
+    assert!(state.owns_action(&action, "original").unwrap());
+
+    fixture.allow("later", "later-call").await;
+    let second = tool.execute();
+    assert!(first != second && tool.0 == 2);
+    fixture.terminal(
+        "original", "first-call", ToolCallOutcome::Completed { success: true },
+        ToolTerminalMaterial::HandlerResponse(&second),
+    ).await;
+    assert!(fixture.observations.for_attempt("original").unwrap().is_none(),
+        "a preexisting V1 receipt cannot acquire a new output commitment");
+    assert!(!state.owns_action(&action, "original").unwrap());
+    assert!(fixture.evidence.get_action_evidence(&action).await.unwrap() == before);
+
+    fixture.terminal("later", "later-call", ToolCallOutcome::Completed { success: true },
+        ToolTerminalMaterial::HandlerResponse(&second)).await;
+    assert!(fixture.observations.for_attempt("later").unwrap().is_some());
 }
