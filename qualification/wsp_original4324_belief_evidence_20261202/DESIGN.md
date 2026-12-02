@@ -1,0 +1,9 @@
+# Distinct private evidence closure for completed Belief studies
+
+Package only explicitly pinned completed scope manifests, their files, the 262 original registered inputs, the referenced native/Python/SciPy runtime, the completed independent audit, and durable job closures. Include the original selected-row evidence reused by the representation diagnostic. Preserve the failed support-v1 import attempt as a failed operational record.
+
+The old archive job 1a237510fdb-e37d-744 remains UNKNOWN, with cancel_unknown and no confirmed termination. This new scope does not invoke, overwrite, retry, or read an archive from that request. Its fresh directory and idempotency key identify a new packaging operation. Possible duplicated audit/packaging cost from the earlier unknown request is not silently assigned zero.
+
+Private matrices, original weights, captured world states and exact rational witnesses remain on the research host. The ZIP is content-addressed: its private manifest maps every logical file to an object identified by full SHA256. Identical bytes are stored once. Every source is a regular non-symlink single-link file, is checked against its registered hash when applicable, and is streamed with before/after identity checks. Every ZIP object is read through EOF and checked for exact byte count and SHA256, with ZIP CRC verification, and every original source is reverified afterward. No complete-archive claim is made before these checks finish.
+
+The archive does not constitute a new scientific result. It preserves numerical outcomes, exact proof scopes, source pins, private raw returns, and the separately accounted failure/UNKNOWN history. Budget 180 CPU seconds, 360 wall seconds, one thread, 2 GiB; zero optimizer, model, native, owner, online, or new-world requests. Generic source and a safe archive receipt may be public; raw archive content is private.

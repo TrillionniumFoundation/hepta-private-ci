@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.b49.complete-evidence.design.v1",
+  "scopes": {
+    "original_proposal": {
+      "directory": "original4324_belief_actions_v1/proposal_v1",
+      "manifest": {
+        "bytes": 4501,
+        "sha256": "a6c790fbd05a9fe22ebd6d5caf5f4ce7da5bd9142752ab997127d5a899f62470"
+      },
+      "expected_status": "NUMERICAL_NO_ENDPOINT_UNPROVEN"
+    },
+    "certificate": {
+      "directory": "original4324_belief_certificate_v1/execution_v1",
+      "manifest": {
+        "bytes": 3270,
+        "sha256": "4b05eaecb31bc56b4c56cb13eb33fadce8fa93fb4e440000ee727c58178440fc"
+      },
+      "expected_status": "EXACT_FARKAS_INNER_AND_RELAXED_MATHEMATICAL_OUTER"
+    },
+    "support": {
+      "directory": "original4324_belief_support_v2/execution_v1",
+      "manifest": {
+        "bytes": 2340,
+        "sha256": "74384772de73af0f1a16bc4d8cd71f2e8d37697e543798a9cb9421697ef7eab1"
+      },
+      "expected_status": "COMPLETE_EXACT_SUPPORT_DIAGNOSTIC"
+    },
+    "terminal_sign": {
+      "directory": "original4324_terminal_sign_v1/execution_v1",
+      "manifest": {
+        "bytes": 3026,
+        "sha256": "8ce9d7e48c808f89c82989e154912d538c5c960ea66bf218e582ceb7f000e7ed"
+      },
+      "expected_status": "EXACT_STRICT_TERMINAL_SIGN_INSEPARABLE"
+    },
+    "representation": {
+      "directory": "original4324_representation_diagnostic_v1/execution_v1",
+      "manifest": {
+        "bytes": 1786,
+        "sha256": "7deaa3c305b4c041beda86056006f86cdce48dab2cf072cb780908ab8ac6b62a"
+      },
+      "expected_status": "COMPLETE_INDEPENDENT_PROOF_AND_REUSED_FEATURE_DIAGNOSTIC"
+    },
+    "upstream_selected_row": {
+      "directory": "original4324_single_row_execution_v1/planning_v1",
+      "manifest": {
+        "bytes": 5481,
+        "sha256": "fb75c8162c9ec12823058656032bdcc836a402d983bf784d1a9c1e4d3a7ed456"
+      },
+      "expected_status": "EXACT_SELECTED_ROW_OUTER_EMPTY"
+    }
+  },
+  "original_protocol": {
+    "bytes": 10332,
+    "sha256": "3c2e1a7a95bae577abb7cde7b70b19bfbb9b88ba25bd32d6775dc803bb1ccab9"
+  },
+  "extra_files": {
+    "MATRIX_AUDIT.json": {
+      "relative_path": "original4324_belief_actions_v1/independent_matrix_audit_v2/AUDIT.json",
+      "bytes": 2283,
+      "sha256": "e6de7eb23a2c63f6b2c7e188b87291eea928b260999dea1ab571cf5a10788fe9"
+    },
+    "matrix_audit.py": {
+      "relative_path": "original4324_belief_actions_v1/matrix_audit_source_v2/matrix_audit.py",
+      "bytes": 10937,
+      "sha256": "79bb3864796d58e7cb0eb3cc78536340cb9d5ee4076ba80490b2b67f832a5caf"
+    }
+  },
+  "closed_jobs": {
+    "upstream_selected_row": {
+      "job_id": "1a236e0a705-e37d-152",
+      "exit_code": 0
+    },
+    "original_preflight": {
+      "job_id": "1a2373cfbe5-e37d-614",
+      "exit_code": 0
+    },
+    "original_proposal": {
+      "job_id": "1a2373dbf35-e37d-61d",
+      "exit_code": 0
+    },
+    "independent_matrix_audit": {
+      "job_id": "1a23766177a-e37d-8c6",
+      "exit_code": 0
+    },
+    "certificate_preflight": {
+      "job_id": "1a2376c3145-e37d-8f2",
+      "exit_code": 0
+    },
+    "certificate": {
+      "job_id": "1a2377d5739-e37d-90b",
+      "exit_code": 0
+    },
+    "support_v1_import_failure": {
+      "job_id": "1a237916af1-e37d-a0a",
+      "exit_code": 1
+    },
+    "support_v2": {
+      "job_id": "1a2379274ae-e37d-a18",
+      "exit_code": 0
+    },
+    "terminal_preflight": {
+      "job_id": "1a23799cec0-e37d-a92",
+      "exit_code": 0
+    },
+    "terminal_sign": {
+      "job_id": "1a2379b341f-e37d-ab1",
+      "exit_code": 0
+    },
+    "representation": {
+      "job_id": "1a237a398e5-e37d-b24",
+      "exit_code": 0
+    }
+  },
+  "failed_support_seal": {
+    "sha256": "70cf7b398bae148ec1c33d664cc8b4fe51d84f8b52e60c98be293a4aeb245453"
+  },
+  "unknown_prior_postprocessing": {
+    "job_id": "1a237510fdb-e37d-744",
+    "launch_status": "UNKNOWN",
+    "cancel_status": "cancel_unknown",
+    "termination_confirmed": false,
+    "replayed": false,
+    "earlier_archive_claimed": false,
+    "possible_duplicate_audit_or_packaging_CPU": "UNKNOWN"
+  },
+  "budget": {
+    "cpu_seconds": 180,
+    "wall_seconds": 360,
+    "memory_bytes": 2147483648,
+    "threads": 1
+  },
+  "new_solver_calls": 0,
+  "new_model_calls": 0,
+  "new_native_calls": 0,
+  "new_owner_calls": 0,
+  "new_worlds": 0
+}
