@@ -30,6 +30,14 @@ fn journal_bytes(journal: &mut SparseJournal) -> Vec<u8> {
     bytes
 }
 
+impl SparseJournal {
+    // Test-only access to the actual lock owner, including from runtime tests.
+    // The shared helper restores the append cursor before returning.
+    pub(crate) fn bytes_for_test(&mut self) -> Vec<u8> {
+        journal_bytes(self)
+    }
+}
+
 struct Fixture(PathBuf);
 impl Fixture {
     fn new() -> Self {
