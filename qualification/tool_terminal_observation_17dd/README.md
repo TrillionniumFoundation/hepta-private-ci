@@ -3,8 +3,11 @@
 ## Status and source identity
 
 This is a bounded observation stage, not a qualified trajectory-training path.
-The three focused native Governance controls **passed**, with 23 other tests
-filtered. The Core dispatch control and scoped Clippy remain **NOT RUN**.
+The three focused native Governance controls on the **earlier source snapshot**
+passed, with 23 other tests filtered. The subsequent atomic receipt-insertion
+fix, its two new controls, the Core dispatch control, and final scoped
+Clippy/formatting remain **PENDING**. Publication is a source checkpoint, not a
+claim that those gates passed.
 The earlier Agentd/Neuron results do not cover this callback or observation profile.
 
 The exact base is `5cc8d01c1dd5f5db0b0672222de42b30f725a972`.
@@ -26,8 +29,23 @@ plus the exact overlay from `afc430932d5ac3efd92c418d699f6c510e095233`.
 Every existing overlaid file has the same before-image Git blob on 976 and 5cc;
 new files are absent on both. The complete selected source inventory is in the
 retained archive. This is not a claim that the entire 5cc tree was tested.
-Post-test hashing found no input drift. Subsequent qualification documentation
-does not change the qualified Rust source bytes.
+Post-test hashing found no input drift. Commit
+`44c405cf5aac6103b4c37f5b73c22bc41d383feb` adds only that earlier evidence.
+The following Rust changes are outside that qualification:
+
+- `23793a0c3336e24e24b6b3e944fa0a01d5e3a7b1` adds a counterexample control
+  for a durable receipt with a retained original in-process claim. It is
+  prepared against the old wrapper but has **not yet been executed**.
+- `7d6ab95ccf1dad3a06d29da757b4e48e8a0d7762` requires the original terminal
+  owner to return a confirmed new insertion witness and adds a concurrent
+  writer control. Neither the new source nor the new controls have native
+  results yet. `git diff --check` is not a substitute for those results.
+
+These are local source identities. A GitHub connector cannot set original
+author/committer timestamps, so its publication commits have new identities.
+Each published stage must retain the exact original tree; the publication
+record preserves original raw commit objects and maps local to published
+identities. A local SHA listed here is not claimed to be remotely fetchable.
 
 Native job `1a2374ff24d-e37d-730` exited 0. Nextest run
 `8e6eb29d-f148-48fb-b052-21d81323d3ca` ran 3 tests: 3 passed, 23 filtered,
@@ -89,10 +107,16 @@ An observation contains the actual attempt ID, structured ToolName, original
 StoredReceipt, finite projection status, and a domain-separated digest. Fields
 are private and exposed through read-only getters. Authority is always
 `DenyAll`. The callback first checks the actual in-process original attempt
-claim, then calls the existing terminal owner, then reads the committed receipt
-and checks identity, source, acceptance and outcome. Shadow's success return
-alone is insufficient: missing/read-failed/mismatched durable evidence publishes
-nothing. Core's original dispatch-attempt phase remains the callback owner.
+claim, then calls the original terminal owner through a private helper. Only
+that helper's confirmed `AppendDisposition::Inserted` can produce a new
+observation. Replay, `AlreadyPresent`, or an uncertain/failed write yields no
+insertion witness. The wrapper reads back the receipt and requires complete
+equality with the newly inserted receipt, in addition to identity, source,
+acceptance and outcome checks. A pre-read absence check would leave a race;
+an existing receipt discovered after an uncertain commit cannot certify new
+output provenance. Core's original dispatch-attempt phase remains the callback
+owner. The original public terminal method discards the optional private
+witness and retains its original return/error and claim-release semantics.
 
 ## Bounds, ordering and privacy
 
@@ -133,12 +157,22 @@ or establish ownership.
    duplicate original callback cannot replace the first observed commitment.
 4. Owned failed, unsupported and oversized terminals produce distinct finite
    statuses, while preserving original V1 terminal behavior.
+5. With an original owner claim retained but its receipt already durable,
+   material from a different real synthetic execution cannot acquire that old
+   receipt. This is an explicit SQLite durable-prefix fault injection, not a
+   claim to reproduce a physical lost acknowledgement.
+6. Concurrent real SQLite terminal writers can return at most one confirmed
+   insertion witness; the read-back receipt must equal it completely. A real
+   writer conflict is an error, not a witness.
 
 These use synthetic values only. The native Governance command was
 `just test -p codex-hepta-governance --lib --offline -E 'test(terminal_observation_)'`.
-The scoped `codex-core` terminal-material control, followed by scoped `just fix`
-and `just fmt`, remains pending. No full Core/workspace
-build is authorized by this stage, and no unrun command is reported as passed.
+That result covers controls 2-4 only, before the insertion fix. Planned bounded
+qualification first runs control 5 on the old wrapper and requires its named
+assertion failure, then runs all five Governance tests on the fixed source.
+The single scoped `codex-core` terminal-material control, followed by scoped
+`just fix` and `just fmt`, remains pending. No workspace-wide test or CLI rebuild
+is authorized by this stage, and no unrun command is reported as passed.
 
 ## A3 remains open: permission and useful supervision
 
