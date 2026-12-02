@@ -1,0 +1,121 @@
+{
+  "schema": "trnm-older-head-ci-failure-classification-v1",
+  "observed_head": "4681cbe143f8d72b29246898c6928e3f3d1c115b",
+  "current_pr1055_head": "d58692f4a572acd9fdb508aa9b9ead3c7d453cdd",
+  "current_pr1056_head": "1f2216ba2cff9de64fd79f1c480587fd7c93a978",
+  "scope": "These are retained observations for the older head, not conclusions for the current PR heads.",
+  "codeql_export": {
+    "run_id": 46798941105,
+    "job_id": 143180076640,
+    "workflow_conclusion": "failure",
+    "observed_message": "CodeQL analysis export failed: PR head/base moved or PR is no longer an open same-repository PR",
+    "interpretation": "The exact-source guard refused an obsolete PR identity after the head moved; this is not a retrieved CodeQL finding."
+  },
+  "owned_cleanup": {
+    "run_id": 46798941137,
+    "workflow_conclusion": "failure",
+    "jobs": [
+      {
+        "id": 143180074579,
+        "name": "aggregate-owner-controls (head)",
+        "conclusion": "success"
+      },
+      {
+        "id": 143180074926,
+        "name": "cleanup (macos-15, head)",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 143180075032,
+        "name": "cleanup (ubuntu-24.04-arm, prospective-merge)",
+        "conclusion": "success"
+      },
+      {
+        "id": 143180075054,
+        "name": "cleanup (ubuntu-24.04-arm, head)",
+        "conclusion": "success"
+      },
+      {
+        "id": 143180075118,
+        "name": "cleanup (ubuntu-24.04, head)",
+        "conclusion": "success"
+      },
+      {
+        "id": 143180075385,
+        "name": "aggregate-owner-controls (prospective-merge)",
+        "conclusion": "success"
+      },
+      {
+        "id": 143180075630,
+        "name": "cleanup (ubuntu-24.04, prospective-merge)",
+        "conclusion": "success"
+      },
+      {
+        "id": 143180075831,
+        "name": "cleanup (macos-15, prospective-merge)",
+        "conclusion": "cancelled"
+      }
+    ],
+    "interpretation": "Six Linux/aggregate jobs succeeded and two macOS jobs were cancelled. No macOS native failing assertion was obtained."
+  },
+  "budget_controls": {
+    "run_id": 46798941135,
+    "workflow_conclusion": "failure",
+    "fixed_current_source_job": {
+      "id": 143180075603,
+      "conclusion": "success"
+    },
+    "before_cases": [
+      {
+        "artifact_id": 15565903458,
+        "name": "pon-budget-controls-budget-before-v2-89fb2269b0dd306fbd32c36f464842c3d7daee2b-1",
+        "artifact_bytes": 7128,
+        "artifact_sha256": "684092f23248f4cff48a77d21ed16fe0c98215f6101a633f3737ceb08f179fdc",
+        "error": "ValueError: IDENTICAL_GROUP_TESTS_LOCK_AND_PROFILE_REQUIRED",
+        "native_control_processes_started": 0,
+        "artifact_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46798941135/artifacts/15565903458"
+      },
+      {
+        "artifact_id": 15565617540,
+        "name": "pon-budget-controls-pool-scan-before-ae657e262278ae4a058220f66a6a0495721eb9ad-1",
+        "artifact_bytes": 6934,
+        "artifact_sha256": "58cd18eb98f59b40db36c96120387d8e74ad8bbe431f86021ae081d723d72d74",
+        "error": "ValueError: IDENTICAL_GROUP_TESTS_LOCK_AND_PROFILE_REQUIRED",
+        "native_control_processes_started": 0,
+        "artifact_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46798941135/artifacts/15565617540"
+      },
+      {
+        "artifact_id": 15565522623,
+        "name": "pon-budget-controls-pool-before-v2-84e68b4f7a9b2f48f9c47ed05c9a44229d186e30-1",
+        "artifact_bytes": 7067,
+        "artifact_sha256": "87f37db2229a9d418941a3e0c3fd79d29c6c786a620e3a94734e2a80f28f2179",
+        "error": "ValueError: IDENTICAL_GROUP_TESTS_LOCK_AND_PROFILE_REQUIRED",
+        "native_control_processes_started": 0,
+        "artifact_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46798941135/artifacts/15565522623"
+      }
+    ],
+    "interpretation": "All three historical-before modes refused before native controls because required test/lock/profile bytes did not match the current driver. This is not successful replay of the intended native negative controls. The guard was not weakened.",
+    "original_guard": "scripts/ci/run_pon_budget_controls.py:677-687",
+    "local_downloaded_originals": "/home/agent/chain-audit-e649/ci-budget-failures-20261202"
+  },
+  "new_funded_workflow": {
+    "head": "d58692f4a572acd9fdb508aa9b9ead3c7d453cdd",
+    "run_id": 46801600868,
+    "namespace_job": 143189148916,
+    "native_job": 143190335542,
+    "conclusion": "success",
+    "all_cases_passed": true,
+    "native_binding_controls_passed": true,
+    "native_development_fee_observed": true,
+    "signed_model_mismatch_refused": true,
+    "rehashed_cost_refused_before_native_charge": true,
+    "raw_timeval_mismatch_refused_before_native_charge": true,
+    "artifact_id": 15566863566,
+    "artifact_bytes": 8645269,
+    "artifact_zip_sha256": "2e2e1d2979cdaa2d4ce2107f738590b8b6728bc762e3a69f33ad0ff27eab55bf",
+    "artifact_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/46801600868/artifacts/15566863566"
+  },
+  "source_or_policy_modified": false,
+  "old_failures_deleted": false,
+  "checks_marked_pass_without_execution": false
+}
