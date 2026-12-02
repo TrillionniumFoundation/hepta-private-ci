@@ -2,9 +2,14 @@
 //! DRAFT: sufficient charge-prefix invariance for the original six-slot task.
 //! Only public fees/durations and the initial controller are read. No model,
 //! matrix, mass, H, head, Bellman evaluation, native float or execution authority.
-use crate::law_adapter::{Controller, LawCapsule33, SourcePins};
+use crate::law_adapter::Controller;
+use crate::law_adapter::LawCapsule33;
+use crate::law_adapter::SourcePins;
 use crate::literal64 as rn;
-use crate::wide_dyadic::{Dyadic, Limits, Refusal, Work};
+use crate::wide_dyadic::Dyadic;
+use crate::wide_dyadic::Limits;
+use crate::wide_dyadic::Refusal;
+use crate::wide_dyadic::Work;
 use core::cmp::Ordering;
 
 pub const PROFILE: &str = "hepta33-common-grid-charge-prefix-guard-draft-v1";

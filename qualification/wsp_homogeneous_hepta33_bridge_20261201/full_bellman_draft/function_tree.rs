@@ -4,10 +4,17 @@
 //! Profile: exact homogeneous mass maps, and literal RN64 full-prefix fees.
 //! Every node invocation has a separate activation. Only immutable coefficients
 //! and T^T m within ONE invocation are shared; no alpha Cartesian products.
-use crate::law_adapter::{Chart33, Controller, LawCapsule33, Outcome, SourcePins};
+use crate::law_adapter::Chart33;
+use crate::law_adapter::Controller;
+use crate::law_adapter::LawCapsule33;
+use crate::law_adapter::Outcome;
+use crate::law_adapter::SourcePins;
 use crate::literal64 as rn;
 use crate::source_interface as interface;
-use crate::wide_dyadic::{Dyadic, Limits, Refusal, Work};
+use crate::wide_dyadic::Dyadic;
+use crate::wide_dyadic::Limits;
+use crate::wide_dyadic::Refusal;
+use crate::wide_dyadic::Work;
 use core::cmp::Ordering;
 
 pub const PROFILE: &str = "hepta33-six-tick-exact-maps-literal-fees-function-tree-draft-v1";

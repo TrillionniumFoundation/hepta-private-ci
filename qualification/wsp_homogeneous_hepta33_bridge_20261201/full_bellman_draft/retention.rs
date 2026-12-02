@@ -3,7 +3,9 @@
 //! The caller owns the writer, retained Prefix/Budget, fsync and whole-byte hash.
 use super::*;
 use std::collections::BTreeMap;
-use std::io::{self, Read, Write};
+use std::io::Read;
+use std::io::Write;
+use std::io::{self};
 use std::sync::Arc;
 
 pub const WIRE_MAGIC: &[u8; 8] = b"H33RET1\n";

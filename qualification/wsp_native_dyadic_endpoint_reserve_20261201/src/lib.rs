@@ -18,12 +18,17 @@
 //! This standalone research crate does not authenticate a model, row audit,
 //! numerical runtime or target policy. Its successful arithmetic result remains
 //! conditional evidence and never replaces an original policy-cell acceptance.
-pub mod wide_dyadic;
 mod reserve;
-pub use reserve::{
-	derive_endpoint_bounds, inspect_saved_scalars, ArithmeticCertificate, BoundStatus,
-	EndpointBounds, InputRefusal, InputScope, PROFILE, Q_WORDS,
-};
+pub mod wide_dyadic;
+pub use reserve::derive_endpoint_bounds;
+pub use reserve::inspect_saved_scalars;
+pub use reserve::ArithmeticCertificate;
+pub use reserve::BoundStatus;
+pub use reserve::EndpointBounds;
+pub use reserve::InputRefusal;
+pub use reserve::InputScope;
+pub use reserve::PROFILE;
+pub use reserve::Q_WORDS;
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod lib_tests;

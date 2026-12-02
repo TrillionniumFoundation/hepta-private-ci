@@ -1,4 +1,8 @@
-use crate::{Error, PenPhase, Prediction, CLASSES, STEPS};
+use crate::Error;
+use crate::PenPhase;
+use crate::Prediction;
+use crate::CLASSES;
+use crate::STEPS;
 use std::os::raw::c_int;
 
 extern "C" {

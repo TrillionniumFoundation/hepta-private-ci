@@ -4,8 +4,8 @@ use std::collections::BTreeMap;
 pub mod circuit;
 pub mod dag;
 pub mod dyadic;
-pub mod machine;
 pub mod lowering;
+pub mod machine;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Error {
@@ -26,13 +26,22 @@ pub struct Work {
 }
 impl Work {
     pub fn new(limit: u64) -> Self {
-        Self { limit, attempted_units: 0, counts: BTreeMap::new() }
+        Self {
+            limit,
+            attempted_units: 0,
+            counts: BTreeMap::new(),
+        }
     }
     pub fn charge(&mut self, name: &'static str, units: u64) -> Result<()> {
-        self.attempted_units = self.attempted_units.checked_add(units).ok_or(Error::Capacity)?;
+        self.attempted_units = self
+            .attempted_units
+            .checked_add(units)
+            .ok_or(Error::Capacity)?;
         let count = self.counts.entry(name).or_default();
         *count = count.checked_add(units).ok_or(Error::Capacity)?;
-        if self.attempted_units > self.limit { return Err(Error::Budget); }
+        if self.attempted_units > self.limit {
+            return Err(Error::Budget);
+        }
         Ok(())
     }
 }

@@ -1,5 +1,6 @@
 //! Read-only evaluator for the bounded gpu_pen phase artifact and raw eight-point traces.
-use sha2::{Digest, Sha256};
+use sha2::Digest;
+use sha2::Sha256;
 
 #[cfg(feature = "aten")]
 mod aten;

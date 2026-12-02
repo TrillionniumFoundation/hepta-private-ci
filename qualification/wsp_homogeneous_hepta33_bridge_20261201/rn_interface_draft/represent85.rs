@@ -2,9 +2,20 @@
 //! This module deliberately does NOT call the older eager literal_filter.
 //! A source-law borrow computes its own prior/history filter, public43 and
 //! learned bank9. Exact homogeneous charts are a distinct refused input type.
-use crate::law_adapter::{Chart33, Controller, LawCapsule33, Slot, SourcePins};
-use crate::literal64::{self as rn, Error as RnError, HALF, LastOperation, ONE, SIGN, Work};
-use crate::public_features43::{self as public43, FeaturePrefix};
+use crate::law_adapter::Chart33;
+use crate::law_adapter::Controller;
+use crate::law_adapter::LawCapsule33;
+use crate::law_adapter::Slot;
+use crate::law_adapter::SourcePins;
+use crate::literal64::Error as RnError;
+use crate::literal64::LastOperation;
+use crate::literal64::Work;
+use crate::literal64::HALF;
+use crate::literal64::ONE;
+use crate::literal64::SIGN;
+use crate::literal64::{self as rn};
+use crate::public_features43::FeaturePrefix;
+use crate::public_features43::{self as public43};
 
 pub const DIMENSIONS: usize = 85;
 pub const MAX_RETURNED_STAGES: usize = 48;

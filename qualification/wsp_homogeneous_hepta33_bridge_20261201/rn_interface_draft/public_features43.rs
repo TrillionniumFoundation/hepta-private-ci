@@ -2,8 +2,16 @@
 //! Source words and typed public state only; no host floating arithmetic,
 //! mass/bank, teacher, hidden truth, model inference, files, or execution owner.
 //! Requires the separately drafted latency_word/repair_word read-only getters.
-use crate::law_adapter::{Controller, LawCapsule33, SourcePins};
-use crate::literal64::{self as rn, Error as RnError, HALF, LastOperation, ONE, SIGN, Work};
+use crate::law_adapter::Controller;
+use crate::law_adapter::LawCapsule33;
+use crate::law_adapter::SourcePins;
+use crate::literal64::Error as RnError;
+use crate::literal64::LastOperation;
+use crate::literal64::Work;
+use crate::literal64::HALF;
+use crate::literal64::ONE;
+use crate::literal64::SIGN;
+use crate::literal64::{self as rn};
 
 pub const DIMENSIONS: usize = 43;
 const TWO: u64 = 0x4000_0000_0000_0000;
@@ -238,7 +246,11 @@ fn signed_unit_word(value: i8) -> Result<u64> {
     })
 }
 fn boolean_word(value: bool) -> u64 {
-    if value { ONE } else { 0 }
+    if value {
+        ONE
+    } else {
+        0
+    }
 }
 fn bounded(word: u64, lower: u64, upper: Option<u64>, strict_lower: bool) -> Result<()> {
     let key = rn::numeric_key(word)?;

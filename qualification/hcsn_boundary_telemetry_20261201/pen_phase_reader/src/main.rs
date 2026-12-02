@@ -1,6 +1,10 @@
-use hepta_pen_phase_reader::{PenPhase, MODEL_BYTES, STEPS};
+use hepta_pen_phase_reader::PenPhase;
+use hepta_pen_phase_reader::MODEL_BYTES;
+use hepta_pen_phase_reader::STEPS;
 use std::fs::File;
-use std::io::{self, Read, Write};
+use std::io::Read;
+use std::io::Write;
+use std::io::{self};
 use std::path::Path;
 
 const MAX_ROWS: usize = 100_000;

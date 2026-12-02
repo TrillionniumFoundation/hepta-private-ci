@@ -23,11 +23,18 @@ pub mod source_interface;
 #[path = "../source/wide_dyadic.rs"]
 pub mod wide_dyadic;
 
-use function_tree::retention::{self, ReadPrefix, Snapshot, WritePrefix};
-use law_adapter::{Chart33, SourcePins};
-use std::fs::{File, OpenOptions};
-use std::io::{Read, Write};
-use std::path::{Path, PathBuf};
+use function_tree::retention::ReadPrefix;
+use function_tree::retention::Snapshot;
+use function_tree::retention::WritePrefix;
+use function_tree::retention::{self};
+use law_adapter::Chart33;
+use law_adapter::SourcePins;
+use std::fs::File;
+use std::fs::OpenOptions;
+use std::io::Read;
+use std::io::Write;
+use std::path::Path;
+use std::path::PathBuf;
 
 const A: &str = "grid_complete_33";
 const B: &str = "nongrid_weighted_alias_complete";

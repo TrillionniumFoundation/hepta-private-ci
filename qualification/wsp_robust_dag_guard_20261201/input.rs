@@ -1,5 +1,7 @@
+use crate::checked_ratio::require;
+use crate::checked_ratio::Check;
+use crate::checked_ratio::R;
 use std::cmp::Ordering;
-use crate::checked_ratio::{require, Check, R};
 
 pub type Matrix = Vec<Vec<R>>;
 pub const MAX_STATES: usize = 32;
@@ -12,7 +14,10 @@ pub enum SavedValues {
 }
 impl SavedValues {
     fn len(&self) -> usize {
-        match self { Self::ExactRationals(x) => x.len(), Self::Binary64Words(x) => x.len() }
+        match self {
+            Self::ExactRationals(x) => x.len(),
+            Self::Binary64Words(x) => x.len(),
+        }
     }
 }
 
@@ -61,30 +66,57 @@ pub fn from_binary64_bits(bits: u64) -> Check<R> {
     let exponent = ((bits >> 52) & 0x7ff) as i32;
     let fraction = bits & ((1u64 << 52) - 1);
     require(exponent != 0x7ff, "NONFINITE_BINARY64: NaN or infinity")?;
-    if exponent == 0 && fraction == 0 { return Ok(R::ZERO); }
-    let significand = if exponent == 0 { fraction } else { (1u64 << 52) | fraction };
+    if exponent == 0 && fraction == 0 {
+        return Ok(R::ZERO);
+    }
+    let significand = if exponent == 0 {
+        fraction
+    } else {
+        (1u64 << 52) | fraction
+    };
     let trailing = significand.trailing_zeros();
     let odd = (significand >> trailing) as u128;
-    let power = (if exponent == 0 { -1074 } else { exponent - 1023 - 52 })
-        + trailing as i32;
+    let power = (if exponent == 0 {
+        -1074
+    } else {
+        exponent - 1023 - 52
+    }) + trailing as i32;
     let maximum = i128::MAX as u128;
     let (magnitude, denominator) = if power >= 0 {
-        require(power <= 126, "BINARY64_OUTSIDE_RATIONAL_DOMAIN: numerator exponent")?;
-        require(odd <= (maximum >> power as u32),
-            "BINARY64_OUTSIDE_RATIONAL_DOMAIN: numerator magnitude")?;
+        require(
+            power <= 126,
+            "BINARY64_OUTSIDE_RATIONAL_DOMAIN: numerator exponent",
+        )?;
+        require(
+            odd <= (maximum >> power as u32),
+            "BINARY64_OUTSIDE_RATIONAL_DOMAIN: numerator magnitude",
+        )?;
         (odd << power as u32, 1u128)
     } else {
         let shift = (-power) as u32;
-        require(shift <= 126, "BINARY64_OUTSIDE_RATIONAL_DOMAIN: denominator")?;
+        require(
+            shift <= 126,
+            "BINARY64_OUTSIDE_RATIONAL_DOMAIN: denominator",
+        )?;
         (odd, 1u128 << shift)
     };
     let n = magnitude as i128;
-    R::new(if negative { n.checked_neg().ok_or_else(|| "checked sign overflow".to_owned())? } else { n },
-           denominator as i128)
+    R::new(
+        if negative {
+            n.checked_neg()
+                .ok_or_else(|| "checked sign overflow".to_owned())?
+        } else {
+            n
+        },
+        denominator as i128,
+    )
 }
 
 fn check_matrix(m: &Matrix, n: usize) -> Check<()> {
-    require(m.len() == n && m.iter().all(|r| r.len() == n), "MATRIX_SHAPE")
+    require(
+        m.len() == n && m.iter().all(|r| r.len() == n),
+        "MATRIX_SHAPE",
+    )
 }
 
 pub(crate) fn validate_shared(dag: &SharedDag, budget: &dyn Fn() -> Check<()>) -> Check<usize> {
@@ -92,21 +124,51 @@ pub(crate) fn validate_shared(dag: &SharedDag, budget: &dyn Fn() -> Check<()>) -
     let n = dag.state_ids.len();
     require(n > 0 && n <= MAX_STATES, "STATE_COUNT")?;
     require(dag.initial_index < n, "INITIAL_STATE")?;
-    require(!dag.model_set_id.is_empty() && dag.model_set_id.len() <= 128
-        && dag.model_set_id.is_ascii(), "MODEL_SET_ID")?;
-    require(dag.legal_actions.len() == n && dag.support.len() == n
-        && dag.support.iter().all(|r| r.len() == n), "SHARED_DAG_SHAPE")?;
-    require(dag.premises.nonempty_joint_model_set, "MISSING_NONEMPTY_SET_DECLARATION")?;
-    require(dag.premises.complete_state_and_support_coverage, "MISSING_COMPLETE_SUPPORT_DECLARATION")?;
-    require(dag.premises.joint_bounds_cover_declared_model_set, "MISSING_JOINT_BOUND_DECLARATION")?;
-    require(dag.premises.reward_covers_probability_fee_joint_variation, "MISSING_JOINT_FEE_DECLARATION")?;
-    require(dag.premises.legal_actions_and_tie_rule_fixed_over_set, "MISSING_FIXED_LEGAL_TIE_DECLARATION")?;
+    require(
+        !dag.model_set_id.is_empty()
+            && dag.model_set_id.len() <= 128
+            && dag.model_set_id.is_ascii(),
+        "MODEL_SET_ID",
+    )?;
+    require(
+        dag.legal_actions.len() == n
+            && dag.support.len() == n
+            && dag.support.iter().all(|r| r.len() == n),
+        "SHARED_DAG_SHAPE",
+    )?;
+    require(
+        dag.premises.nonempty_joint_model_set,
+        "MISSING_NONEMPTY_SET_DECLARATION",
+    )?;
+    require(
+        dag.premises.complete_state_and_support_coverage,
+        "MISSING_COMPLETE_SUPPORT_DECLARATION",
+    )?;
+    require(
+        dag.premises.joint_bounds_cover_declared_model_set,
+        "MISSING_JOINT_BOUND_DECLARATION",
+    )?;
+    require(
+        dag.premises.reward_covers_probability_fee_joint_variation,
+        "MISSING_JOINT_FEE_DECLARATION",
+    )?;
+    require(
+        dag.premises.legal_actions_and_tie_rule_fixed_over_set,
+        "MISSING_FIXED_LEGAL_TIE_DECLARATION",
+    )?;
     for i in 0..n {
         budget()?;
-        require(!dag.state_ids[..i].contains(&dag.state_ids[i]), "DUPLICATE_STATE_ID")?;
+        require(
+            !dag.state_ids[..i].contains(&dag.state_ids[i]),
+            "DUPLICATE_STATE_ID",
+        )?;
         let legal = &dag.legal_actions[i];
-        require(!legal.is_empty() && legal.len() <= MAX_ACTIONS_PER_STATE
-            && legal.windows(2).all(|x| x[0] < x[1]), "LEGAL_ACTION_SCHEMA")?;
+        require(
+            !legal.is_empty()
+                && legal.len() <= MAX_ACTIONS_PER_STATE
+                && legal.windows(2).all(|x| x[0] < x[1]),
+            "LEGAL_ACTION_SCHEMA",
+        )?;
         for j in 0..n {
             require(!dag.support[i][j] || j > i, "NON_DAG_DECLARED_SUPPORT")?;
         }
@@ -114,13 +176,25 @@ pub(crate) fn validate_shared(dag: &SharedDag, budget: &dyn Fn() -> Check<()>) -
     Ok(n)
 }
 
-pub(crate) fn validate_policy(dag: &SharedDag, p: &PolicyInput, n: usize,
-    budget: &dyn Fn() -> Check<()>, imported_words: &mut usize) -> Check<Vec<R>> {
+pub(crate) fn validate_policy(
+    dag: &SharedDag,
+    p: &PolicyInput,
+    n: usize,
+    budget: &dyn Fn() -> Check<()>,
+    imported_words: &mut usize,
+) -> Check<Vec<R>> {
     budget()?;
     require(p.model_set_id == dag.model_set_id, "DIFFERENT_MODEL_SET")?;
-    require(p.actions.len() == n && p.reward_hat.len() == n
-        && p.reward_error.len() == n && p.saved.len() == n, "POLICY_VECTOR_SHAPE")?;
-    let fixed = p.fixed_over_set_actions.as_ref()
+    require(
+        p.actions.len() == n
+            && p.reward_hat.len() == n
+            && p.reward_error.len() == n
+            && p.saved.len() == n,
+        "POLICY_VECTOR_SHAPE",
+    )?;
+    let fixed = p
+        .fixed_over_set_actions
+        .as_ref()
         .ok_or_else(|| "POLICY_STABILITY_UNPROVED".to_owned())?;
     require(fixed == &p.actions, "STABLE_ACTION_MISMATCH")?;
     check_matrix(&p.transition_hat, n)?;
@@ -128,7 +202,10 @@ pub(crate) fn validate_policy(dag: &SharedDag, p: &PolicyInput, n: usize,
     check_matrix(&p.transition_upper, n)?;
     for i in 0..n {
         budget()?;
-        require(dag.legal_actions[i].contains(&p.actions[i]), "ILLEGAL_POLICY_ACTION")?;
+        require(
+            dag.legal_actions[i].contains(&p.actions[i]),
+            "ILLEGAL_POLICY_ACTION",
+        )?;
         require(p.reward_error[i].nonnegative(), "NEGATIVE_REWARD_ERROR")?;
         // Explicit representability of the declared reward interval.
         p.reward_hat[i].sub(p.reward_error[i])?;
@@ -137,18 +214,29 @@ pub(crate) fn validate_policy(dag: &SharedDag, p: &PolicyInput, n: usize,
             let ph = p.transition_hat[i][j];
             let er = p.transition_error[i][j];
             let upper = p.transition_upper[i][j];
-            require(ph.nonnegative() && er.nonnegative() && upper.nonnegative(),
-                "NEGATIVE_TRANSITION_OR_BOUND")?;
+            require(
+                ph.nonnegative() && er.nonnegative() && upper.nonnegative(),
+                "NEGATIVE_TRANSITION_OR_BOUND",
+            )?;
             if !dag.support[i][j] {
-                require(ph == R::ZERO && er == R::ZERO && upper == R::ZERO,
-                    "UNCOVERED_TRANSITION_ENTRY")?;
+                require(
+                    ph == R::ZERO && er == R::ZERO && upper == R::ZERO,
+                    "UNCOVERED_TRANSITION_ENTRY",
+                )?;
             }
             // Avoid an empty per-entry uncertainty interval (vacuous acceptance).
             let lo = ph.sub(er)?;
             let lo = if lo.nonnegative() { lo } else { R::ZERO };
             let hi = ph.add(er)?;
-            let hi = if hi.cmp(upper)? == Ordering::Greater { upper } else { hi };
-            require(lo.cmp(hi)? != Ordering::Greater, "EMPTY_TRANSITION_INTERVAL")?;
+            let hi = if hi.cmp(upper)? == Ordering::Greater {
+                upper
+            } else {
+                hi
+            };
+            require(
+                lo.cmp(hi)? != Ordering::Greater,
+                "EMPTY_TRANSITION_INTERVAL",
+            )?;
         }
     }
     match &p.saved {
@@ -165,12 +253,15 @@ pub(crate) fn validate_policy(dag: &SharedDag, p: &PolicyInput, n: usize,
     }
 }
 
-
 /// Necessary cross-policy consistency for the same physical state and action.
 /// Intersections are entrywise only: this does not establish joint feasibility,
 /// correlations, policy stability, or the truth of the external model bounds.
-pub(crate) fn validate_shared_action_intersections(candidate: &PolicyInput,
-    keep: &PolicyInput, n: usize, budget: &dyn Fn() -> Check<()>) -> Check<()> {
+pub(crate) fn validate_shared_action_intersections(
+    candidate: &PolicyInput,
+    keep: &PolicyInput,
+    n: usize,
+    budget: &dyn Fn() -> Check<()>,
+) -> Check<()> {
     fn maximum(a: R, b: R) -> Check<R> {
         Ok(if a.cmp(b)? == Ordering::Less { b } else { a })
     }
@@ -179,25 +270,44 @@ pub(crate) fn validate_shared_action_intersections(candidate: &PolicyInput,
     }
     for i in 0..n {
         budget()?;
-        if candidate.actions[i] != keep.actions[i] { continue; }
-        let reward_lo = maximum(candidate.reward_hat[i].sub(candidate.reward_error[i])?,
-            keep.reward_hat[i].sub(keep.reward_error[i])?)?;
-        let reward_hi = minimum(candidate.reward_hat[i].add(candidate.reward_error[i])?,
-            keep.reward_hat[i].add(keep.reward_error[i])?)?;
-        require(reward_lo.cmp(reward_hi)? != Ordering::Greater,
-            "DISJOINT_SAME_ACTION_REWARD_INTERVAL")?;
+        if candidate.actions[i] != keep.actions[i] {
+            continue;
+        }
+        let reward_lo = maximum(
+            candidate.reward_hat[i].sub(candidate.reward_error[i])?,
+            keep.reward_hat[i].sub(keep.reward_error[i])?,
+        )?;
+        let reward_hi = minimum(
+            candidate.reward_hat[i].add(candidate.reward_error[i])?,
+            keep.reward_hat[i].add(keep.reward_error[i])?,
+        )?;
+        require(
+            reward_lo.cmp(reward_hi)? != Ordering::Greater,
+            "DISJOINT_SAME_ACTION_REWARD_INTERVAL",
+        )?;
         for j in 0..n {
             budget()?;
-            let lower = maximum(R::ZERO,
-                maximum(candidate.transition_hat[i][j].sub(candidate.transition_error[i][j])?,
-                    keep.transition_hat[i][j].sub(keep.transition_error[i][j])?)?)?;
+            let lower = maximum(
+                R::ZERO,
+                maximum(
+                    candidate.transition_hat[i][j].sub(candidate.transition_error[i][j])?,
+                    keep.transition_hat[i][j].sub(keep.transition_error[i][j])?,
+                )?,
+            )?;
             let upper = minimum(
-                minimum(candidate.transition_upper[i][j],
-                    candidate.transition_hat[i][j].add(candidate.transition_error[i][j])?)?,
-                minimum(keep.transition_upper[i][j],
-                    keep.transition_hat[i][j].add(keep.transition_error[i][j])?)?)?;
-            require(lower.cmp(upper)? != Ordering::Greater,
-                "DISJOINT_SAME_ACTION_TRANSITION_INTERVAL")?;
+                minimum(
+                    candidate.transition_upper[i][j],
+                    candidate.transition_hat[i][j].add(candidate.transition_error[i][j])?,
+                )?,
+                minimum(
+                    keep.transition_upper[i][j],
+                    keep.transition_hat[i][j].add(keep.transition_error[i][j])?,
+                )?,
+            )?;
+            require(
+                lower.cmp(upper)? != Ordering::Greater,
+                "DISJOINT_SAME_ACTION_TRANSITION_INTERVAL",
+            )?;
         }
     }
     Ok(())

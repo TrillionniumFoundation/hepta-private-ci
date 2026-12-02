@@ -2,10 +2,18 @@
 //! No Bellman compile/evaluate, native float, private model or provider call.
 //! Mathematical modules are imported unchanged. A returned prefix is written
 //! before any outcome/word/census assertion. Outer owner supplies CPU/cleanup.
-use crate::law_adapter::{Chart33, Controller, LawCapsule33, Outcome};
-use crate::{fee_cache_guard as fee, function_tree as tree, literal64 as rn};
-use crate::{public_capsule_io as wire, represent85 as repr};
-use std::fs::{self, File, OpenOptions};
+use crate::fee_cache_guard as fee;
+use crate::function_tree as tree;
+use crate::law_adapter::Chart33;
+use crate::law_adapter::Controller;
+use crate::law_adapter::LawCapsule33;
+use crate::law_adapter::Outcome;
+use crate::literal64 as rn;
+use crate::public_capsule_io as wire;
+use crate::represent85 as repr;
+use std::fs::File;
+use std::fs::OpenOptions;
+use std::fs::{self};
 use std::io::Write;
 use std::path::Path;
 

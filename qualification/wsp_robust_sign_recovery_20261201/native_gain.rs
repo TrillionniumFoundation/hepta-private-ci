@@ -2,7 +2,8 @@
 //! This verifier neither edits model weights nor calibrates an environment law.
 use std::env;
 use std::fs;
-use std::io::{Read, Write};
+use std::io::Read;
+use std::io::Write;
 
 macro_rules! check {
     ($condition:expr, $message:expr) => {
