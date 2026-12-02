@@ -19,7 +19,10 @@ use crate::cell_head_ridge_solver;
 
 #[path = "cell_head_ridge_statistics.rs"]
 mod statistics;
+pub use statistics::CELL_HEAD_RIDGE_CERTIFICATE_PROFILE_V1;
 pub use statistics::CELL_HEAD_RIDGE_STATISTICS_PROFILE_V1;
+pub use statistics::CellHeadRidgeCertificateV1;
+pub use statistics::CellHeadRidgeGapUpperBoundV1;
 pub use statistics::CellHeadRidgeStatisticsV1;
 
 pub const CELL_HEAD_RIDGE_PROFILE_V1: &str = "cell-head-affine-ridge-native-f64-q24-v1";

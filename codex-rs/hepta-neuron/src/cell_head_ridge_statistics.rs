@@ -18,6 +18,12 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use std::time::Instant;
 
+#[path = "cell_head_ridge_certificate.rs"]
+mod certificate;
+pub use certificate::CELL_HEAD_RIDGE_CERTIFICATE_PROFILE_V1;
+pub use certificate::CellHeadRidgeCertificateV1;
+pub use certificate::CellHeadRidgeGapUpperBoundV1;
+
 pub const CELL_HEAD_RIDGE_STATISTICS_PROFILE_V1: &str =
     "cell-head-affine-ridge-statistics-i128-f64-q24-v1";
 const Q: i128 = 1 << 24;
