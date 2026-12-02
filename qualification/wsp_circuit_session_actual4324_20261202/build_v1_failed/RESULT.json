@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.circuit-session.synthetic-build-qualification.v1",
+  "source_commit": "77a24fae1fadc69e605c659dd76e379f0747aac6",
+  "source_tree": "42b64cc1be968dbe6dfae7ee190ca2aadd5ce0ac",
+  "build_kind": "debug",
+  "new_private_model_forwards": 0,
+  "synthetic_profile_kernel_controls": true,
+  "no_live_model_or_service_pointer_changes": true,
+  "failure": {
+    "type": "AssertionError",
+    "message": "required build/control command failed"
+  },
+  "success": false,
+  "records": [
+    {
+      "name": "fmt",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.430475257104263
+    },
+    {
+      "name": "scoped_controls",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "nextest",
+        "run",
+        "--locked",
+        "--offline",
+        "--lib",
+        "--all-features",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0",
+        "--no-fail-fast",
+        "-E",
+        "test(weight_circuit::tests) | test(weight_session::tests) | test(weight_policy::tests) | test(policy_roundtrip_moves_its_single_admission_into_the_retained_owner) | test(finite_weight_session_retains_one_effect_admission_across_all_native_attempts)"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 589.6123015850317
+    },
+    {
+      "name": "build_example",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "build",
+        "--locked",
+        "--offline",
+        "--all-features",
+        "--example",
+        "weight-session-research"
+      ],
+      "timed_out": true,
+      "cleanup_exit_code": -9,
+      "wall_seconds": 237.08532244199887
+    }
+  ],
+  "source_drift": [],
+  "wall_seconds": 837.5777183689643,
+  "files": {
+    "BUILD_DRIVER.py": {
+      "bytes": 12166,
+      "sha256": "d8b928a85671bb5c6c931d7170914bddcad26814bbdb3df5a79d1d92f1a92fd2"
+    },
+    "CARGO_VERSION.stdout": {
+      "bytes": 36,
+      "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+    },
+    "FAILURE.traceback": {
+      "bytes": 329,
+      "sha256": "3e57384e1599e3a804716d5c3ce38f3591f0e357910a5788e232b79fccd75853"
+    },
+    "RUSTC_VERBOSE.stdout": {
+      "bytes": 196,
+      "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+    },
+    "SOURCE_IMPLEMENTATION_IDENTITY.json": {
+      "bytes": 380,
+      "sha256": "d2c72b0e44c0c19ac06f2c3a2861d322522b828c2fc22b8532487836272355f8"
+    },
+    "SOURCE_SEAL.json": {
+      "bytes": 748722,
+      "sha256": "592841a7c06e4e9eab5280266e2f86e5ba509aa6fd21849d1b981d6f872fa340"
+    },
+    "build_example.REQUESTED.json": {
+      "bytes": 294,
+      "sha256": "4d80c1819709255c90b7501cb3a703b32a4d5e1a611fbde771eef861f10bbbbf"
+    },
+    "build_example.RESULT.json": {
+      "bytes": 301,
+      "sha256": "67b548ab448fb69ccd13c9a2b0524d85aee8ef9f3f74ea6eabd85a13fcacf33e"
+    },
+    "build_example.stderr": {
+      "bytes": 104,
+      "sha256": "b03af296def15f5692837a52739128fcd0d7e663733721494bfead88d1d76ef6"
+    },
+    "build_example.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fmt.REQUESTED.json": {
+      "bytes": 226,
+      "sha256": "a1107fc1ed8b08cc607114b30553f020d6405aa7c2d4de65805c92cde005d98b"
+    },
+    "fmt.RESULT.json": {
+      "bytes": 193,
+      "sha256": "09c3ee8a9e61f195a4ad9a14fdaf04f87b69417e249e07e2a40bad637e469aea"
+    },
+    "fmt.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fmt.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scoped_controls.REQUESTED.json": {
+      "bytes": 616,
+      "sha256": "89af19120bb3609f7735b1f534e28c3de9168b0d1a6fa92997a1597662ec4842"
+    },
+    "scoped_controls.RESULT.json": {
+      "bytes": 595,
+      "sha256": "cf6a05815785ee28b8efc0e63f144661f4f004462cb085d58e9a52830f2c3183"
+    },
+    "scoped_controls.stderr": {
+      "bytes": 3224,
+      "sha256": "a8410fcd979e2ac6510791e42f00f481ae7ac9ae39fe05cb1030a684cf1d47ef"
+    },
+    "scoped_controls.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
