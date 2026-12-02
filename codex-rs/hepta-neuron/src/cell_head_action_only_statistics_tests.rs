@@ -8,6 +8,9 @@ use pretty_assertions::assert_eq;
 const Q: i64 = 1 << 24;
 type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
 
+#[path = "cell_head_action_only_certificate_tests.rs"]
+mod certificate;
+
 struct Projection;
 impl SharedEncoderDriver for Projection {
     fn encode(&mut self, r: &SharedEncoderRequestV1)

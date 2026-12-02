@@ -21,6 +21,11 @@ use crate::cell_head_ridge::TargetChannels;
 use codex_hepta_types::Digest32;
 use std::time::Instant;
 
+#[path = "cell_head_action_only_certificate.rs"]
+mod certificate;
+pub use certificate::CELL_HEAD_ACTION_ONLY_CERTIFICATE_PROFILE_V1;
+pub use certificate::CellHeadActionOnlyCertificateV1;
+
 pub const CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1: &str =
     "cell-head-action-only-onehot-statistics-i128-f64-q24-v1";
 

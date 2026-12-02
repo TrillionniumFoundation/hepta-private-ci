@@ -29,7 +29,7 @@ pub(super) enum StatisticsObjective {
 }
 
 impl StatisticsObjective {
-    fn channels(self) -> TargetChannels {
+    pub(super) fn channels(self) -> TargetChannels {
         match self {
             Self::ActionAndValue => TargetChannels::ActionAndValue,
             Self::ActionOnlyOneHot { .. } => TargetChannels::ActionOnlyOneHot,

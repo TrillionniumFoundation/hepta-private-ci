@@ -92,100 +92,9 @@ impl CellHeadRidgeStatisticsV1 {
         ridge_q24: u64,
     ) -> Result<CellHeadRidgeCertificateV1, CellHeadRidgeError> {
         let started = Instant::now();
-        if !(1..=MAX_RIDGE_Q24).contains(&ridge_q24) {
-            return Err(CellHeadRidgeError::Plan);
-        }
-        let head = candidate.head();
+        let result = residual_gap_bound(self.moments(), candidate, ridge_q24)?;
         let parent = &self.parent;
-        let d = parent.input_width();
-        let p = d + 1;
-        let k = parent.action_width() + 1;
-        let generation = parent
-            .generation()
-            .next()
-            .map_err(|_| CellHeadRidgeError::Generation)?;
-        if head.cell_id() != parent.cell_id()
-            || head.encoder_digest() != parent.encoder_digest()
-            || head.input_width() != d
-            || head.action_width() != parent.action_width()
-            || head.generation() != generation
-            || head.abstain_threshold_q24() != parent.abstain_threshold_q24()
-            || head.weights_q24()[k * d..] != parent.weights_q24()[k * d..]
-            || head.bias_q24()[k..] != parent.bias_q24()[k..]
-        {
-            return Err(CellHeadRidgeError::Binding);
-        }
-        let coefficient = |h: &CellHeadV1, row: usize, column: usize| {
-            i128::from(if column == d {
-                h.bias_q24()[row]
-            } else {
-                h.weights_q24()[row * d + column]
-            })
-        };
-        let l = i128::from(ridge_q24);
-        let mut residuals = Vec::with_capacity(k * p);
-        for row in 0..k {
-            for i in 0..p {
-                let mut dot = 0_i128;
-                for j in 0..p {
-                    let product = coefficient(head, row, j)
-                        .checked_mul(self.gram_q48[j * p + i])
-                        .ok_or(CellHeadRidgeError::Numerical)?;
-                    dot = dot
-                        .checked_add(product)
-                        .ok_or(CellHeadRidgeError::Numerical)?;
-                }
-                let delta = coefficient(head, row, i)
-                    .checked_sub(coefficient(parent, row, i))
-                    .ok_or(CellHeadRidgeError::Numerical)?;
-                let offset = l
-                    .checked_mul(delta)
-                    .and_then(|v| v.checked_sub(self.rhs_q48[row * p + i]))
-                    .and_then(|v| Q.checked_mul(v))
-                    .ok_or(CellHeadRidgeError::Numerical)?;
-                let residual = dot
-                    .checked_add(offset)
-                    .ok_or(CellHeadRidgeError::Numerical)?
-                    .unsigned_abs();
-                if residual > MAX_RESIDUAL {
-                    return Err(CellHeadRidgeError::Numerical);
-                }
-                residuals.push(residual);
-            }
-        }
-        let maximum = residuals.iter().copied().max().unwrap_or(0);
-        let shift = (128 - maximum.leading_zeros()).saturating_sub(58);
-        let mask = (1_u128 << shift) - 1;
-        let mut squared = 0_u128;
-        for value in residuals {
-            let rounded = (value >> shift)
-                .checked_add(u128::from(value & mask != 0))
-                .ok_or(CellHeadRidgeError::Numerical)?;
-            let term = rounded
-                .checked_mul(rounded)
-                .ok_or(CellHeadRidgeError::Numerical)?;
-            squared = squared
-                .checked_add(term)
-                .ok_or(CellHeadRidgeError::Numerical)?;
-        }
-        // Each rounded residual <=2^58 and at most 1105 squares: N<2^127.
-        // ceil(N/L) * 2^(2*shift-120) >= sum(r^2)/(L*Q^5).
-        let l = u128::from(ridge_q24);
-        let mantissa = (squared / l)
-            .checked_add(u128::from(!squared.is_multiple_of(l)))
-            .ok_or(CellHeadRidgeError::Numerical)?;
-        let gap_upper_bound = if mantissa == 0 {
-            CellHeadRidgeGapUpperBoundV1 {
-                mantissa: 0,
-                binary_exponent: 0,
-            }
-        } else {
-            let zeros = mantissa.trailing_zeros();
-            CellHeadRidgeGapUpperBoundV1 {
-                mantissa: mantissa >> zeros,
-                binary_exponent: 2 * shift as i32 - 120 + zeros as i32,
-            }
-        };
+        let head = candidate.head();
         let statistics_digest = self.digest();
         Ok(CellHeadRidgeCertificateV1 {
             profile: CELL_HEAD_RIDGE_CERTIFICATE_PROFILE_V1,
@@ -194,14 +103,130 @@ impl CellHeadRidgeStatisticsV1 {
             statistics_digest,
             ridge_q24,
             training_rows: self.rows.len(),
-            trained_outputs: k,
-            gap_upper_bound,
-            residual_product_count: (k * p * (p + 2)) as u64,
-            bound_square_count: (k * p) as u64,
+            trained_outputs: result.trained_outputs,
+            gap_upper_bound: result.gap_upper_bound,
+            residual_product_count: result.residual_product_count,
+            bound_square_count: result.bound_square_count,
             certificate_elapsed_nanos: started.elapsed().as_nanos(),
             authority: AuthorityPosture::DENY_ALL,
         })
     }
+}
+
+pub(super) struct ResidualBound {
+    pub trained_outputs: usize,
+    pub gap_upper_bound: CellHeadRidgeGapUpperBoundV1,
+    pub residual_product_count: u64,
+    pub bound_square_count: u64,
+}
+
+/// Closed objective determines trained rows and the entire frozen tail.
+/// Only parent-bound private statistics can reach this numerical kernel.
+pub(super) fn residual_gap_bound(
+    moments: super::core::MomentView<'_>,
+    candidate: &CellHeadArtifactV1,
+    ridge_q24: u64,
+) -> Result<ResidualBound, CellHeadRidgeError> {
+    if !(1..=MAX_RIDGE_Q24).contains(&ridge_q24) {
+        return Err(CellHeadRidgeError::Plan);
+    }
+    let head = candidate.head();
+    let parent = moments.parent;
+    let d = parent.input_width();
+    let p = d + 1;
+    let k = moments.objective.channels().count(parent.action_width());
+    let generation = parent
+        .generation()
+        .next()
+        .map_err(|_| CellHeadRidgeError::Generation)?;
+    if head.cell_id() != parent.cell_id()
+        || head.encoder_digest() != parent.encoder_digest()
+        || head.input_width() != d
+        || head.action_width() != parent.action_width()
+        || head.generation() != generation
+        || head.abstain_threshold_q24() != parent.abstain_threshold_q24()
+        || head.weights_q24()[k * d..] != parent.weights_q24()[k * d..]
+        || head.bias_q24()[k..] != parent.bias_q24()[k..]
+    {
+        return Err(CellHeadRidgeError::Binding);
+    }
+    let coefficient = |h: &CellHeadV1, row: usize, column: usize| {
+        i128::from(if column == d {
+            h.bias_q24()[row]
+        } else {
+            h.weights_q24()[row * d + column]
+        })
+    };
+    let l = i128::from(ridge_q24);
+    let mut residuals = Vec::with_capacity(k * p);
+    for row in 0..k {
+        for i in 0..p {
+            let mut dot = 0_i128;
+            for j in 0..p {
+                let product = coefficient(head, row, j)
+                    .checked_mul(moments.gram_q48[j * p + i])
+                    .ok_or(CellHeadRidgeError::Numerical)?;
+                dot = dot
+                    .checked_add(product)
+                    .ok_or(CellHeadRidgeError::Numerical)?;
+            }
+            let delta = coefficient(head, row, i)
+                .checked_sub(coefficient(parent, row, i))
+                .ok_or(CellHeadRidgeError::Numerical)?;
+            let offset = l
+                .checked_mul(delta)
+                .and_then(|v| v.checked_sub(moments.rhs_q48[row * p + i]))
+                .and_then(|v| Q.checked_mul(v))
+                .ok_or(CellHeadRidgeError::Numerical)?;
+            let residual = dot
+                .checked_add(offset)
+                .ok_or(CellHeadRidgeError::Numerical)?
+                .unsigned_abs();
+            if residual > MAX_RESIDUAL {
+                return Err(CellHeadRidgeError::Numerical);
+            }
+            residuals.push(residual);
+        }
+    }
+    let maximum = residuals.iter().copied().max().unwrap_or(0);
+    let shift = (128 - maximum.leading_zeros()).saturating_sub(58);
+    let mask = (1_u128 << shift) - 1;
+    let mut squared = 0_u128;
+    for value in residuals {
+        let rounded = (value >> shift)
+            .checked_add(u128::from(value & mask != 0))
+            .ok_or(CellHeadRidgeError::Numerical)?;
+        let term = rounded
+            .checked_mul(rounded)
+            .ok_or(CellHeadRidgeError::Numerical)?;
+        squared = squared
+            .checked_add(term)
+            .ok_or(CellHeadRidgeError::Numerical)?;
+    }
+    // Each rounded residual <=2^58 and at most 1105 squares: N<2^127.
+    // ceil(N/L) * 2^(2*shift-120) >= sum(r^2)/(L*Q^5).
+    let l = u128::from(ridge_q24);
+    let mantissa = (squared / l)
+        .checked_add(u128::from(!squared.is_multiple_of(l)))
+        .ok_or(CellHeadRidgeError::Numerical)?;
+    let gap_upper_bound = if mantissa == 0 {
+        CellHeadRidgeGapUpperBoundV1 {
+            mantissa: 0,
+            binary_exponent: 0,
+        }
+    } else {
+        let zeros = mantissa.trailing_zeros();
+        CellHeadRidgeGapUpperBoundV1 {
+            mantissa: mantissa >> zeros,
+            binary_exponent: 2 * shift as i32 - 120 + zeros as i32,
+        }
+    };
+    Ok(ResidualBound {
+        trained_outputs: k,
+        gap_upper_bound,
+        residual_product_count: (k * p * (p + 2)) as u64,
+        bound_square_count: (k * p) as u64,
+    })
 }
 
 #[cfg(test)]

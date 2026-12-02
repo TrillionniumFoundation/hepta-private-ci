@@ -27,6 +27,8 @@ pub use targets::fit_cell_head_action_only_ridge;
 
 #[path = "cell_head_ridge_statistics.rs"]
 mod statistics;
+pub use statistics::CELL_HEAD_ACTION_ONLY_CERTIFICATE_PROFILE_V1;
+pub use statistics::CellHeadActionOnlyCertificateV1;
 pub use statistics::CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1;
 pub use statistics::CellHeadActionOnlyStatisticsFitReceiptV1;
 pub use statistics::CellHeadActionOnlyStatisticsFitV1;
