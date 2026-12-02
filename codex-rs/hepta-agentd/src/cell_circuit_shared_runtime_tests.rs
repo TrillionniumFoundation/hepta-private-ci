@@ -19,6 +19,27 @@ async fn observed_pair(f: &SharedRunning, prefix: &str) -> Vec<CellCircuitAdvanc
     decisions
 }
 
+#[tokio::test]
+async fn previously_used_batch_cannot_relabel_cached_cost_as_a_new_circuit_attempt() {
+    let fixture = runtime_fixture();
+    let mut journal = journal(fixture._temp.path(), Arc::new(AtomicBool::new(false)));
+    let checkpoint = seed(&mut journal);
+    let (_evidence, source) = Bootstrap::new(&fixture.identity, scope(), journal, 1).unwrap();
+    let calls = Arc::new(AtomicUsize::new(0));
+    let mut batch = cold_shared(Arc::clone(&calls), EncoderMode::Ready);
+    let values = checkpoint.activation_q24().unwrap().to_vec();
+    let request = CellActionHeadBatchRequestV1 {
+        request_id: id("previous-direct-numerical-call"), binding_digest: batch.binding().binding_digest,
+        source: batch.binding().source.clone(), source_evidence_digest: checkpoint.receipt.checkpoint_after,
+        input_digest: canonical_shared_encoder_input_digest_v1(&values), input_q24: values,
+    };
+    assert!(batch.execute(&request).outcome.is_ok());
+    assert_eq!(calls.load(Ordering::SeqCst), 1);
+    assert!(crate::AgentdSharedCellCircuitBootstrapV1::new(&fixture.identity, source,
+        batch, vec![plan(), plan()], 1).is_err());
+    assert_eq!(calls.load(Ordering::SeqCst), 1);
+}
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn real_shared_owner_retains_one_forward_and_history_replay_does_not_use_last_key_cache() {
     let mut f = SharedRunning::start().await;

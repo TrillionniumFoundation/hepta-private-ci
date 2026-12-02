@@ -3,7 +3,7 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
-fn cold_shared(calls: Arc<AtomicUsize>, mode: EncoderMode) -> FrozenCellActionHeadBatchV1<Encoder> {
+pub(super) fn cold_shared(calls: Arc<AtomicUsize>, mode: EncoderMode) -> FrozenCellActionHeadBatchV1<Encoder> {
     let generation = Generation::new(1).unwrap();
     let encoder = d("fixture-cell-circuit-encoder");
     let artifacts = (0..2).map(|index| {
