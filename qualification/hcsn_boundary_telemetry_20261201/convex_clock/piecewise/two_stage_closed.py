@@ -76,10 +76,11 @@ def moments(z):
     return result,tuple(v+logphi for v in result)
 
 
-def relative_moment(z, values, order, zp, plus):
-    """log H_order(z)-log H_1(zp), avoiding large positive-square cancellation."""
+def relative_moment(z, values, order, zp, plus, delta_z=None):
+    """log H_order(z)-log H_1(zp); retain a known sub-ULP argument offset."""
     if z >= 0 and zp >= 0:
-        return .5*(z-zp)*(z+zp)+values[1][order-1]-plus[1][0]
+        difference=z-zp if delta_z is None else delta_z
+        return .5*difference*(z+zp)+values[1][order-1]-plus[1][0]
     return values[0][order-1]-plus[0][0]
 
 
@@ -115,17 +116,26 @@ def closed_event(theta, times=(.35,.8), sigmas=(.8,1.1)):
           +log(s)+plus[1][0]-log(h2))
     if half*(1+abs(center)) <= 1e-3:
         # Integrate H_1'=H_2 over a tiny interval using a positive divided difference.
-        second,third=[],[]
+        second,third,center_offsets=[],[],[]
         for node,weight in zip(NODES,LOG_WEIGHTS):
             z=center+half*node
             at=moments(z)
-            second.append(weight+relative_moment(z,at,2,zp,plus))
-            third.append(weight+relative_moment(z,at,3,zp,plus))
+            difference=half*(node-1)
+            second.append(weight+relative_moment(z,at,2,zp,plus,difference))
+            third.append(weight+relative_moment(z,at,3,zp,plus,difference))
+            if zp >= 0:
+                # H_3=z*H_2+2*H_1 gives the small residual directly,
+                # even when center+half*node rounds to center+half.
+                ratios=at[1] if z >= 0 else at[0]
+                center_offsets.append(difference+2*exp(ratios[0]-ratios[1]))
         logsecond=logsum(second)
         loggap=log(half)+logsecond
         rcenter=exp(logsum(third)-logsecond)
         rhalf=exp(logadd(relative_moment(zp,plus,2,zp,plus),
-                        relative_moment(zm,minus,2,zp,plus))-loggap)
+                        relative_moment(zm,minus,2,zp,plus,-2*half))-loggap)
+        if zp >= 0:
+            center_offset=sum(exp(w-logsecond)*r for w,r in zip(second,center_offsets))
+            half_offset=rhalf-zp
     else:
         if zm >= 0:
             ratios=tuple(-2*center*half+minus[1][j]-plus[1][j] for j in (0,1))
@@ -134,6 +144,7 @@ def closed_event(theta, times=(.35,.8), sigmas=(.8,1.1)):
         if max(ratios) >= 0:
             raise ArithmeticError('Positive reflected ratio requires closer divided differences.')
         gap1,gap2=(log(-expm1(r)) for r in ratios)
+        loggap=gap1
         if zp >= 0:
             # H_2=z*H_1+H_0. Cancel the common z_plus contribution
             # algebraically, before it can erase the score as v1 tends to zero.
@@ -143,15 +154,16 @@ def closed_event(theta, times=(.35,.8), sigmas=(.8,1.1)):
             qminus=zeroth_over_first(zm,minus)
             center_offset=(2*half*reflected+qplus-reflected*qminus)/gap
             half_offset=(2*center*reflected+qplus+reflected*qminus)/gap
-            baseline=(u+mu1*h1+mu2*h2)/total
-            gradient=np.array([-baseline+cu*half_offset,
-                               h1*(-baseline+cu*center_offset),
-                               -h2*baseline-(v1/total)*h2/s*center_offset])
-            return loga+gap1,gradient
-        log21=relative_moment(zp,plus,2,zp,plus)
-        loggap=gap1
-        rcenter=exp(log21+gap2-gap1)
-        rhalf=exp(log21+log1p(exp(ratios[1]))-gap1)
+        else:
+            log21=relative_moment(zp,plus,2,zp,plus)
+            rcenter=exp(log21+gap2-gap1)
+            rhalf=exp(log21+log1p(exp(ratios[1]))-gap1)
+    if zp >= 0:
+        baseline=(u+mu1*h1+mu2*h2)/total
+        gradient=np.array([-baseline+cu*half_offset,
+                           h1*(-baseline+cu*center_offset),
+                           -h2*baseline-(v1/total)*h2/s*center_offset])
+        return loga+loggap,gradient
     mplus=u+mu1*h1
     gradient=np.array([-mplus/v1+cu*rhalf,
                        -mplus/(sigma1*sigma1)+h1*cu*rcenter,
@@ -205,6 +217,9 @@ def stress_cases():
         cases.append(dict(group='short_first_stage',theta=[.8,-.3,.5],times=[h,.8],sigmas=[.8,1.1]))
     for sigma1 in (1e-2,1e-4,1e-6,1e-8,1e-10):
         cases.append(dict(group='low_first_stage_noise',theta=[.8,-.3,.5],times=[.35,.8],sigmas=[sigma1,1.1]))
+    for u in (1e-14,1e-20,1e-30):
+        for sigma1 in (1e-4,1e-6,1e-8,1e-10):
+            cases.append(dict(group='low_noise_near_wall',theta=[u,.3,.5],times=[.35,.8],sigmas=[sigma1,1.1]))
     for first,second in ((50,50),(-50,-50),(50,-50),(-50,50),(200,200),(-200,-200),(200,-200),(-200,200)):
         cases.append(dict(group='strong_drift',theta=[.8,first,second],times=[.35,.8],sigmas=[.5,.9]))
     rows=[]

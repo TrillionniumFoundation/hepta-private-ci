@@ -34,6 +34,29 @@ class TwoStageClosedScoreTests(unittest.TestCase):
                         [.8, first_drift, .5], [.35, .8], [first_noise, 1.1]
                     )
 
+    def test_low_noise_near_wall_preserves_unresolved_argument_offsets(self):
+        for margin in (1e-14, 1e-20, 1e-30):
+            for first_noise in (1e-4, 1e-6, 1e-8, 1e-10):
+                for first_drift in (.3, 1.2):
+                    with self.subTest(
+                        margin=margin, noise=first_noise, first_drift=first_drift
+                    ):
+                        self.assert_reference_score(
+                            [margin, first_drift, .5], [.35, .8], [first_noise, 1.1]
+                        )
+        v1, v2 = 1e-16 * .35, 1.1**2 * .8
+        total = v1 + v2
+        scale = math.sqrt(v1 * v2 / total)
+        cu = (v2 / total) / scale
+        for first_drift in (.3, 1.2):
+            center = ((v2 / total) * first_drift * .35 - (v1 / total) * .5 * .8) / scale
+            boundary = 1e-3 / (cu * (1 + abs(center)))
+            for side in (.999999, 1.000001):
+                with self.subTest(boundary_side=side, first_drift=first_drift):
+                    self.assert_reference_score(
+                        [boundary * side, first_drift, .5], [.35, .8], [1e-8, 1.1]
+                    )
+
     def test_zero_first_interval_limit_has_single_stage_score(self):
         margin, drift, duration, sigma = .8, .5, .8, 1.1
         value, score = closed_event([margin, -.3, drift], [1e-16, duration], [.8, sigma])
