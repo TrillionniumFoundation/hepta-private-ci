@@ -75,6 +75,8 @@ pub use circuit_v2::CircuitRunStateV2;
 pub use circuit_v2::CircuitRunV2;
 pub use circuit_v2::MAX_CIRCUIT_COMPUTATION_BYTES_V2;
 pub use circuit_v2::CircuitSharedComputationMemberRecordV2;
+pub use circuit_v2::CircuitSharedComputationAdmissionV2;
+pub use circuit_v2::CircuitSharedComputationTicketV2;
 pub use circuit_v2::CircuitSharedComputationMemberV2;
 pub use circuit_v2::CircuitSharedComputationRecordV2;
 pub use circuit_v2::MAX_CIRCUIT_SHARED_BYTES_V2;

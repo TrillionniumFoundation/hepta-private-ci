@@ -27,6 +27,8 @@ use crate::TaskFlowFence;
 #[path = "circuit_v2_shared_computation.rs"]
 mod shared;
 pub use shared::CircuitSharedComputationMemberRecordV2;
+pub use shared::CircuitSharedComputationAdmissionV2;
+pub use shared::CircuitSharedComputationTicketV2;
 pub use shared::CircuitSharedComputationMemberV2;
 pub use shared::CircuitSharedComputationRecordV2;
 pub use shared::MAX_CIRCUIT_SHARED_BYTES_V2;
@@ -159,6 +161,14 @@ impl AutomationStore {
             .ok_or_else(|| {
                 TaskFlowError::Conflict("Circuit computation was not admitted".into())
             })?;
+        let shared: bool = sqlx::query_scalar(
+            "SELECT EXISTS(SELECT 1 FROM circuit_v2_shared_members
+             WHERE owner_agent_id = ? AND run_id = ? AND activation_id = ?)",
+        ).bind(self.owner_agent_id().as_str()).bind(run_id).bind(i64::from(activation_id))
+            .fetch_one(&mut *tx).await.map_err(|_| TaskFlowError::Unavailable)?;
+        if shared {
+            return Err(TaskFlowError::Conflict("shared result requires the original group ticket".into()));
+        }
         if record.request_digest != *expected_request_digest || now_ms < record.admitted_at_ms {
             return Err(TaskFlowError::Conflict(
                 "Circuit computation result identity or time changed".into(),

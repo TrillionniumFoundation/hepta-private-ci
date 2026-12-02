@@ -5,6 +5,8 @@ use super::*;
 
 #[path = "circuit_v2_shared_computation_read.rs"]
 mod read;
+#[path = "circuit_v2_shared_computation_write.rs"]
+mod write;
 
 pub const MAX_CIRCUIT_SHARED_MEMBERS_V2: usize = 32;
 pub const MAX_CIRCUIT_SHARED_BYTES_V2: usize = 262_144;
@@ -42,6 +44,25 @@ pub struct CircuitSharedComputationRecordV2 {
     pub response_digest: Option<Sha256Digest>,
     pub response_bytes: Option<Vec<u8>>,
     pub completed_at_ms: Option<u64>,
+}
+
+/// Only a new atomic commit acknowledgement constructs this live owner witness.
+/// It is not Clone/Deserialize; public readback cannot recover dispatch or write
+/// permission. The original owner keeps it with its exact unacknowledged result.
+#[derive(Debug)]
+pub struct CircuitSharedComputationTicketV2 {
+    record: CircuitSharedComputationRecordV2,
+}
+
+impl CircuitSharedComputationTicketV2 {
+    pub fn record(&self) -> &CircuitSharedComputationRecordV2 { &self.record }
+}
+
+#[derive(Debug)]
+pub enum CircuitSharedComputationAdmissionV2 {
+    New(CircuitSharedComputationTicketV2),
+    /// Never grants redispatch or first-result write permission.
+    Existing(CircuitSharedComputationRecordV2),
 }
 
 impl AutomationStore {
