@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.coolmc.exact-public-replay.protocol.v3",
+  "status": "FROZEN_DESIGN_BEFORE_MODEL_EVALUATION",
+  "upstream_tree": "4788369830edb55a2bed65ca9126dab53d3b4139",
+  "upstream_paper": "https://arxiv.org/abs/2611.11604",
+  "run": "rq3_transporter_safety_deepseek-v4-pro_s2",
+  "snapshots": [
+    "step1",
+    "step2",
+    "best"
+  ],
+  "candidate": {
+    "architecture_changed": false,
+    "total_F32_words": 1606,
+    "changed_F32_words": 12,
+    "layer": 1,
+    "rows": [
+      2,
+      6,
+      7,
+      8,
+      9,
+      17
+    ],
+    "column_edits": [
+      {
+        "column": 14,
+        "before": -2,
+        "after": -1
+      },
+      {
+        "column": 15,
+        "before": 1,
+        "after": 0
+      }
+    ],
+    "selection": "single analytic candidate, no result-dependent search"
+  },
+  "models": 4,
+  "decoders": [
+    "official_first_available",
+    "masked_argmax_control"
+  ],
+  "job_limits": [
+    2,
+    3
+  ],
+  "fuel_limit": 10,
+  "reserve_limits": [
+    0,
+    4
+  ],
+  "property_value_calculations": 32,
+  "scope": {
+    "new_private_worlds": 0,
+    "new_final_worlds": 0,
+    "new_optimizer_steps": 0,
+    "new_LLM_calls": 0,
+    "serving_pointer_changes": 0
+  },
+  "budget": {
+    "H_wall_seconds": 180,
+    "cooperative_wall_seconds": 170,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "max_states_per_graph": 20000,
+    "max_union_states": 25000,
+    "max_native_calls": 100000,
+    "timing_scope": "after stdlib imports, including third-party imports and both native inventories; H includes interpreter startup"
+  },
+  "python": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/bin/python",
+  "versions": {
+    "python": "3.12.3",
+    "numpy": "2.1.3",
+    "torch": "2.11.0+cpu"
+  },
+  "semantics": {
+    "dtype": "F32",
+    "torch_threads": 1,
+    "torch_interop_threads": 1,
+    "mkldnn": false,
+    "deterministic_algorithms": true,
+    "feature_order": [
+      "done",
+      "fuel",
+      "jobs_done",
+      "passenger",
+      "passenger_dest_x",
+      "passenger_dest_y",
+      "passenger_loc_x",
+      "passenger_loc_y",
+      "x",
+      "y"
+    ],
+    "action_order": [
+      "DROP",
+      "EAST",
+      "NORTH",
+      "PICK_UP",
+      "SOUTH",
+      "WEST"
+    ],
+    "native_single_state_calls": true,
+    "exact_dyadic_crosscheck": "every logit word",
+    "PRISM_dual_transition_check": "every explored non-goal state and action",
+    "recurrence_inputs": "state union closed under jobs_done=1 projection before every actual native evaluation",
+    "recurrence_equality": "actual F32 cache words, including signed zero",
+    "native_inventory_sha256": "edac1ab6e71e8e3f9ddc287ab2759bce7b09aed9111c43a24cc621f84a1bb2df",
+    "native_inventory_files": 135,
+    "runtime_pin_checks": "135 native and five core file checks before and after science; no package installation",
+    "fegetround": 0
+  },
+  "acceptance": {
+    "source_conformance": true,
+    "native_exact_word_equality": true,
+    "old_j0_j1_logit_equality": true,
+    "bounded_j1_j2_j3_recurrence": true,
+    "full_inverse_parameter_bytes": true,
+    "initial_and_all_state_values": "report every result including negative differences; no assumed improvement gate"
+  },
+  "failure_policy": "preserve exact prefix and actual counters; no automatic retry or widening of the candidate family",
+  "limits": "public finite law only; no new LLM generation reproduction, no unbounded F32 counter proof, no Hepta profit inference",
+  "revision": "preexecution review and full-paper attribution correction; no prior model calls"
+}
