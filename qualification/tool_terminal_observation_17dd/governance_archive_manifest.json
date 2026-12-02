@@ -1,0 +1,30 @@
+{
+  "archive": "/home/qian-qi/hepta-terminal-observation-governance-17dd-v1.tar.gz",
+  "bytes": 907177,
+  "sha256": "06edfb71049368089543b2f4c6fe7113ff098e704fa5647bec20db3001784e48",
+  "source_drift": [],
+  "receipt": {
+    "schema": "hepta-terminal-governance-native-v1",
+    "source_seed": "976a066054d7ced46319d8a3d60373b250a46859",
+    "overlay_head": "afc430932d5ac3efd92c418d699f6c510e095233",
+    "input_manifest_sha256": "4f3ff24c95259c310bdd6582a30d7cdaa11c05111f99655e075a3ab9c083c938",
+    "command": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-governance",
+      "--lib",
+      "--offline",
+      "-E",
+      "test(terminal_observation_)"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 621.9716915979516,
+    "log_sha256": "d242433ffb4558c681758e79ae11dcda7db1367913161c5135cc63e9c312bf6d"
+  },
+  "qualified_scope": "3 governance tests passed, 23 filtered; Core callback test not yet run",
+  "archive_mac": "/Users/qianqi/work/hepta-terminal-observation-governance-17dd-v1.tar.gz",
+  "verification": "Full archive SHA256 matches desktop and Mac; qualified source drift list empty",
+  "core_callback_test": "NOT_RUN",
+  "clippy": "NOT_RUN"
+}

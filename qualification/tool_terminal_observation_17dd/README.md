@@ -2,9 +2,10 @@
 
 ## Status and source identity
 
-This is a source stage, not a qualified trajectory-training path. Native Rust
-tests and scoped Clippy are **NOT RUN** on these changes yet. The earlier
-Agentd/Neuron test results do not cover this callback or observation profile.
+This is a bounded observation stage, not a qualified trajectory-training path.
+The three focused native Governance controls **passed**, with 23 other tests
+filtered. The Core dispatch control and scoped Clippy remain **NOT RUN**.
+The earlier Agentd/Neuron results do not cover this callback or observation profile.
 
 The exact base is `5cc8d01c1dd5f5db0b0672222de42b30f725a972`.
 The workspace reset during this stage. We re-cloned that exact base and restored
@@ -19,6 +20,26 @@ the source from complete tool output; the restored commits are new identities:
 
 The restored A2 also bounds retained metadata serialization to 16 KiB. This is
 an explicit source improvement, not a claim that the lost draft was byte-identical.
+
+The native Governance snapshot is `976a066054d7ced46319d8a3d60373b250a46859`
+plus the exact overlay from `afc430932d5ac3efd92c418d699f6c510e095233`.
+Every existing overlaid file has the same before-image Git blob on 976 and 5cc;
+new files are absent on both. The complete selected source inventory is in the
+retained archive. This is not a claim that the entire 5cc tree was tested.
+Post-test hashing found no input drift. Subsequent qualification documentation
+does not change the qualified Rust source bytes.
+
+Native job `1a2374ff24d-e37d-730` exited 0. Nextest run
+`8e6eb29d-f148-48fb-b052-21d81323d3ca` ran 3 tests: 3 passed, 23 filtered,
+in 1.262 seconds. Actual compilation took 10m19s and total command wall time
+was 621.9717 seconds; this was not a zero-cost warm-cache run. Original output
+is in `governance_focused.log` and timing/source commitments are in
+`governance_focused_receipt.json`.
+
+Source, complete input inventory, original log and receipt are retained as
+`hepta-terminal-observation-governance-17dd-v1.tar.gz`, 907177 bytes,
+SHA256 `06edfb71049368089543b2f4c6fe7113ff098e704fa5647bec20db3001784e48`.
+The independent Mac copy was verified to have that exact complete SHA256.
 
 Mac pre-test formatting used pinned Rust 1.96.0, rustfmt
 `1.9.0-stable (ac68faa20c 2026-05-25)`, with
@@ -83,6 +104,8 @@ The recorded byte count excludes that domain prefix. The conservative escape
 bound may reject a value whose compact encoding is below 64 KiB; rejection is
 reported as `Oversize`, not silently truncated. Temporary serialization buffers
 are dropped; the retained slot contains neither Value nor plaintext result bytes.
+This version uses serde_json number encoding and sorted Rust string keys; it
+does not claim RFC 8785/JCS compatibility with arbitrary external producers.
 
 Identity fields are bounded to 256 bytes each; serialized observation metadata
 is capped at 16 KiB. The handle retains one observation, with increasing original
@@ -111,9 +134,10 @@ or establish ownership.
 4. Owned failed, unsupported and oversized terminals produce distinct finite
    statuses, while preserving original V1 terminal behavior.
 
-These use synthetic values only. Pending commands are the repository's
-`just test -p codex-hepta-governance` and a scoped `codex-core` terminal-material
-control, followed by scoped `just fix` and `just fmt`. No full Core/workspace
+These use synthetic values only. The native Governance command was
+`just test -p codex-hepta-governance --lib --offline -E 'test(terminal_observation_)'`.
+The scoped `codex-core` terminal-material control, followed by scoped `just fix`
+and `just fmt`, remains pending. No full Core/workspace
 build is authorized by this stage, and no unrun command is reported as passed.
 
 ## A3 remains open: permission and useful supervision
