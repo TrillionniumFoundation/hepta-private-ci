@@ -763,7 +763,7 @@ fn witness_preflight_drift_never_invokes_model_or_writes_journal() {
     let mut model = FakeModel::new();
     let first = checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
     let anchor = checked(runtime.current_anchor()).expect("committed anchor");
-    let before = checked(fs::read(fixture.0.join("journal")));
+    let before = checked(runtime.journal.snapshot_bytes());
     let advanced = JournalAnchor {
         sequence: 2,
         checkpoint_digest: Digest32::of_bytes(b"independently acknowledged successor"),
@@ -775,7 +775,7 @@ fn witness_preflight_drift_never_invokes_model_or_writes_journal() {
         model.calls, 1,
         "stale witness allowed another model invocation"
     );
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), before);
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), before);
     assert!(matches!(
         rejected,
         Err(NeuronRuntimeError::Witness(WitnessStoreError::Conflict))
@@ -812,7 +812,7 @@ fn witness_preflight_unavailable_never_invokes_model_or_writes_journal() {
             (1, Digest32::ZERO)
         };
         let calls_before = model.calls;
-        let before = checked(fs::read(fixture.0.join("journal")));
+        let before = checked(runtime.journal.snapshot_bytes());
         let anchor_before = checked(runtime.current_anchor());
         witness.fail_current.store(true, Ordering::SeqCst);
 
@@ -821,7 +821,7 @@ fn witness_preflight_unavailable_never_invokes_model_or_writes_journal() {
             model.calls, calls_before,
             "unavailable witness reached model"
         );
-        assert_eq!(checked(fs::read(fixture.0.join("journal"))), before);
+        assert_eq!(checked(runtime.journal.snapshot_bytes()), before);
         assert!(matches!(
             rejected,
             Err(NeuronRuntimeError::Witness(WitnessStoreError::Unavailable))
@@ -879,16 +879,16 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
     // A mistakenly supplied fresh successor must not authorize replaying work
     // already covered by the independent durable sequence-four witness.
     checked(recovered.rollover(fixture.named_file("fork"), /*max_records*/ 2));
-    let fork_before = checked(fs::read(fixture.0.join("fork")));
-    let witness_before = checked(fs::read(fixture.0.join("witness")));
+    let fork_before = checked(recovered.journal.snapshot_bytes());
+    let witness_before = checked(recovered.witness.snapshot_bytes());
     let mut model = FakeModel::new();
     let rejected = recovered.tick(&mut model, input(3, partial_anchor.checkpoint_digest));
     assert_eq!(
         model.calls, 0,
         "incomplete cold recovery reexecuted a model request"
     );
-    assert_eq!(checked(fs::read(fixture.0.join("fork"))), fork_before);
-    assert_eq!(checked(fs::read(fixture.0.join("witness"))), witness_before);
+    assert_eq!(checked(recovered.journal.snapshot_bytes()), fork_before);
+    assert_eq!(checked(recovered.witness.snapshot_bytes()), witness_before);
     assert!(matches!(
         rejected,
         Err(NeuronRuntimeError::Witness(WitnessStoreError::Conflict))
