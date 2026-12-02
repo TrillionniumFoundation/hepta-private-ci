@@ -18,6 +18,7 @@ mod cell_circuit_observation;
 mod cell_circuit_plan;
 mod cell_circuit_runtime;
 mod cell_circuit_shared_evidence;
+mod cell_circuit_shared_plan;
 mod cell_evidence_runtime;
 pub mod cell_split_owner;
 mod client;
