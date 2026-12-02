@@ -102,7 +102,7 @@ def prepare_inputs(root, out, protocol, budget):
         assert hashlib.file_digest(stream, "sha256").hexdigest() == p["gauge_packet_sha256"]
     fixed_raw = checked(parent / "result/ALL_CORRECT_TERMINAL/PROPOSED_B49.MODEL.json.gz", p["fixed_B_gzip_sha256"])
     fixed = json.loads(gzip.decompress(fixed_raw))
-    hidden, old_scores, new_terminal, legal, safe, effective, contexts, source_rows = [], [], [], [], [], [], [], [], []
+    hidden, old_scores, new_terminal, legal, safe, effective, contexts, source_rows = [], [], [], [], [], [], [], []
     offset = 0
     with zipfile.ZipFile(archive_path) as archive, zipfile.ZipFile(packet_path) as packet:
         packed = archive.read("repair/candidates/KEEP.MODEL.json.gz")

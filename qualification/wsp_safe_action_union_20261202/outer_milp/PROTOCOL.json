@@ -1,6 +1,6 @@
 {
   "schema": "hepta.safe-action-union.outer-MILP-proposal.v1",
-  "status": "PRE_EXECUTION_SOURCE_REVIEW_NO_SOLVER_OR_FORWARD",
+  "status": "NEW_IMPLEMENTATION_ONLY_V2_RESEARCH_BEFORE_FIRST_SOLVER",
   "scope": "One min-L1 Q147 proposal on the original disclosed 128 worlds / 59,256 complete states; all body and physical words plus the already frozen B49 are fixed. No target/action anchor and no group-based deletion.",
   "structural_finding": {
     "result_sha256": "719f376a6800ac9547af027e07afce65c4008fa63213f539276b1013265dc322",
@@ -26,7 +26,7 @@
   "rounding": {
     "epsilon": "2^-30 per Q score, 0 for the fixed stored scores",
     "admission": "Exact gamma100 bound, including a 100*(1+gamma100)*2^-1074 underflow term, over all outward Q coordinate-box words. RN-even asserted with fegetround()==0. Original strict_scores is sum of 49 products; no BLAS is used.",
-    "coordinate_box": "Let R^2=sum(Q0^2)/4-sum((Bfixed-B0)^2) exactly. R_up is a checked outward sqrt. Bounds are outward binary64 of exact q0±R_up. Rcap is the exact maximum actual bound displacement.",
+    "coordinate_box": "Let R^2=sum(Q0^2)/4-sum((Bfixed-B0)^2) exactly. R_up is a checked outward sqrt. Bounds are outward binary64 of exact q0\u00b1R_up. Rcap is the exact maximum actual bound displacement.",
     "score_intervals": "For each Q action L=Fraction(captured_old_Q)-epsilon-Rcap*sum(abs(Fraction(H))); U=Fraction(captured_old_Q)+epsilon+same spread. Every fixed score has L=U=its exact F64 word. Existing authenticated old strict-score reconstruction is an input premise and is checked again after a finite candidate.",
     "ranking": "t_j-t_i <= eps_i+eps_j + M*(1-z_i). Choose M_up=smallest F64 >= max(0,U_j-L_i-eps_i-eps_j). In the assembled row, coefficient of z is that exact M_up word; RHS is rounded upward from exact epssum+M_up-(fixed_const_j-fixed_const_i). No strict tie is certified by this relaxation.",
     "final_ties": "Actual F64 first legal index argmax is authoritative. A single unsafe actual winner rejects the proposal."
@@ -198,5 +198,21 @@
       "bytes": 18348,
       "sha256": "fe0681ef732b660db0b195bda21cf9ab40b0d6cd8b7fe0c69ade7b9e67198b6f"
     }
+  },
+  "prior_failed_prefix": {
+    "source_commit": "2cf8cfd6c1f94394437ba51ede521a41ae38234a",
+    "protocol_sha256": "741424b0586c64a593155e8e36922ed8c22dad8e12b4addcf797a02f087cfff0",
+    "result_sha256": "1316ed9205758f4beeeb305159bd9fa0bf0ace488d490542b4de19e73912bc2c",
+    "status": "FAILED_OR_INCOMPLETE_PREFIX_PRESERVED",
+    "solver_calls": 0,
+    "candidate_created": false,
+    "model_forward_calls": 0,
+    "cpu_seconds": 0.2040712,
+    "wall_seconds": 0.8125222700182348,
+    "implementation_error": "8 list variables received 9 empty lists during input preparation",
+    "authorization": "Explicit parent approval under the user's standing instruction to fix implementation failures: a new v2 source identity may run the previously unexecuted scientific proposal. The frozen v1 no-rerun text and failure are preserved without reinterpretation.",
+    "only_executable_change": "Delete one superfluous empty-list initializer. No mathematical, candidate, constraint, threshold, budget or outcome-dependent change.",
+    "combined_scientific_solver_call_limit": 1,
+    "costs": "Report v1 failed-prefix CPU/wall plus the complete v2 run separately and combined."
   }
 }
