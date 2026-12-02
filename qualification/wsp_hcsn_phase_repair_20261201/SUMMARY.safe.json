@@ -1,0 +1,165 @@
+{
+  "adam_fit": {
+    "batch_indices_raw_sha256": "e079f2b06c7e32e470b74733b05047536c4181021a3fc159b46fd16030896e04",
+    "cpu_seconds": 0.015607000000000149,
+    "frozen_body_training_steps": 0,
+    "resolved_defaults": {
+      "amsgrad": false,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "capturable": false,
+      "decoupled_weight_decay": false,
+      "differentiable": false,
+      "eps": 1e-08,
+      "foreach": null,
+      "fused": null,
+      "lr": 0.003,
+      "maximize": false,
+      "weight_decay": 0.0
+    },
+    "sampled_exposures": 12288,
+    "steps": 64,
+    "unique_training_rows": 6051,
+    "wall_seconds": 0.05174840899417177
+  },
+  "all_inverse_bytes_equal": true,
+  "artifact_scope": "actual HCSN pen_phase_reader checkpoint, not pocket4 Laya or renewal network",
+  "automatic_winner_selection": false,
+  "candidates_seal_sha256": "c4f8efcd959717db4dcb08df325cd02569c78706d0baafabcf7e07fbf819f84f",
+  "cost": {
+    "full_encoder_rows": 21486,
+    "head_batch_forward_backward_calls": 64,
+    "head_optimizer_steps": 64,
+    "import_cpu_seconds": 0.5820203970000001,
+    "import_wall_seconds": 0.8576390159723815,
+    "new_body_training_steps": 0,
+    "new_independent_test_rows": 0,
+    "scientific_cpu_seconds": 0.223406,
+    "scientific_wall_seconds": 0.2690120030019898
+  },
+  "dataset_sha256": "1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64",
+  "direct_fit": {
+    "cpu_seconds": 0.010631999999999975,
+    "gram_condition": 104167.48074622167,
+    "ideal_ridge_objective": 2239.2281050519687,
+    "normal_residual_relative": 3.676782763341043e-15,
+    "qr_difference_relative": 1.3654352396265601e-12,
+    "wall_seconds": 0.013875179021852091
+  },
+  "independent_audit_sha256": "90103971c83a02cb46c20fad0b58b527578bdf1b46530b9734c46c19d18f084c",
+  "independent_holdout_claimed": false,
+  "metrics": {
+    "HEAD_ADAM64": {
+      "accuracy": 0.8327615780445969,
+      "breaks_vs_keep": 85,
+      "cached_f64_serialized_ridge_objective": 6008.508057569531,
+      "candidate_sha256": "388f3738bd95abc872aa5139179c5c9c2148eb6ced828541c7a40579b779aead",
+      "changed_words": 487,
+      "class_changes_vs_keep": 241,
+      "correct": 2913,
+      "event_differences_vs_keep": 0,
+      "finite_logit_words": 34980,
+      "fixes_vs_keep": 118,
+      "head_change_l2_norm": 0.2064665822172074,
+      "head_l2_norm": 54209.67292795396,
+      "inverse_entire_source_bytes_equal": true,
+      "mean_nll": 0.5470909779898786,
+      "patch_sha256": "be1074b5b7b47f64b8f5dfc43d964ae3fe04b19847deca5285abbf4ca4ff9ee1",
+      "protected_prefix_unchanged": true,
+      "rows": 3498
+    },
+    "HEAD_RIDGE": {
+      "accuracy": 0.8470554602630075,
+      "breaks_vs_keep": 134,
+      "cached_f64_serialized_ridge_objective": 2239.228825177992,
+      "candidate_sha256": "c0df7e3f000f20ec5204f68ed9af3dd0fe4ed18b1b101a9aaec4cd0762b65180",
+      "changed_words": 490,
+      "class_changes_vs_keep": 415,
+      "correct": 2963,
+      "event_differences_vs_keep": 0,
+      "finite_logit_words": 34980,
+      "fixes_vs_keep": 217,
+      "head_change_l2_norm": 11078.024908385094,
+      "head_l2_norm": 46207.06171516199,
+      "inverse_entire_source_bytes_equal": true,
+      "mean_nll": 0.6367172916011936,
+      "patch_sha256": "4e373767fc308bd9d37e0382319835ab05442cbd823bdc2d59564df3180e7293",
+      "protected_prefix_unchanged": true,
+      "rows": 3498
+    },
+    "KEEP": {
+      "accuracy": 0.823327615780446,
+      "breaks_vs_keep": 0,
+      "cached_f64_serialized_ridge_objective": 6601.125695709624,
+      "candidate_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+      "changed_words": 0,
+      "class_changes_vs_keep": 0,
+      "correct": 2880,
+      "event_differences_vs_keep": 0,
+      "finite_logit_words": 34980,
+      "fixes_vs_keep": 0,
+      "head_change_l2_norm": 0.0,
+      "head_l2_norm": 54209.6712145846,
+      "inverse_entire_source_bytes_equal": true,
+      "mean_nll": 0.5937473919748489,
+      "patch_sha256": "aaf163a52e12a77c1e14d25344e08e5ee03c897b0f0a268d8bff2bed82c0f927",
+      "protected_prefix_unchanged": true,
+      "rows": 3498
+    }
+  },
+  "model_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+  "native_costs": {
+    "HEAD_ADAM64_test": {
+      "completed_full_encoder_rows": 3498,
+      "cpu_seconds": 0.025602000000000125,
+      "requested_full_encoder_rows": 3498,
+      "returncode": 0,
+      "wall_seconds": 0.025518100999761373
+    },
+    "HEAD_RIDGE_test": {
+      "completed_full_encoder_rows": 3498,
+      "cpu_seconds": 0.025572999999999624,
+      "requested_full_encoder_rows": 3498,
+      "returncode": 0,
+      "wall_seconds": 0.02547453998704441
+    },
+    "KEEP_test": {
+      "completed_full_encoder_rows": 3498,
+      "cpu_seconds": 0.027582000000000217,
+      "requested_full_encoder_rows": 3498,
+      "returncode": 0,
+      "wall_seconds": 0.027477099996758625
+    },
+    "reference_test": {
+      "completed_full_encoder_rows": 3498,
+      "cpu_seconds": 0.027456999999999843,
+      "requested_full_encoder_rows": 3498,
+      "returncode": 0,
+      "wall_seconds": 0.027326298994012177
+    },
+    "train_features": {
+      "completed_full_encoder_rows": 7494,
+      "cpu_seconds": 0.04949400000000015,
+      "requested_full_encoder_rows": 7494,
+      "returncode": 0,
+      "wall_seconds": 0.049229789001401514
+    }
+  },
+  "original_model_unchanged": true,
+  "production_eligible": false,
+  "profile_parity": {
+    "all_output_bytes_equal": true,
+    "baseline_profile": "unmodified original reader on ROG with frozen Rust1.100 flags",
+    "class_differences": 0,
+    "event_differences": 0,
+    "logit_words_different": 0,
+    "max_abs_logit_difference": 0.0,
+    "same_host_instrumentation_all_bytes_equal": true
+  },
+  "schema": "hepta.hcsn-phase-head-repair.result.v1",
+  "source_commit": "713acf34d0695c2e999cb0aed62e6c0d234783cb",
+  "status": "COMPLETED_ALL_FROZEN_ARMS",
+  "training_objectives_equal": false
+}
