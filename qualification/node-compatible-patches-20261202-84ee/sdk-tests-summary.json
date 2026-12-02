@@ -1,0 +1,58 @@
+{
+  "command": [
+    "pnpm",
+    "-r",
+    "--filter",
+    "./sdk/typescript",
+    "run",
+    "test",
+    "--runInBand",
+    "--json",
+    "--outputFile=/home/qian-qi/node-maint-84ee-evidence/sdk-test-results.json"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 317.260291748913,
+  "log_sha256": "98422acd5441ba5bd894122fdf10baaf5a0a723aea79d520cbdccc6a71032992",
+  "source_manifest_unchanged": true,
+  "lock_sha256": "17dd1bd958b933a048d2b2f8a94ad722f2b6d8736bfe54b315d6ff8d1a736465",
+  "report_sha256": "b03caa116208db8592eef7edcb7cfbfb2573dcb72697b7366f814e8fdf541997",
+  "counts": {
+    "numFailedTestSuites": 0,
+    "numPassedTestSuites": 5,
+    "numPendingTestSuites": 0,
+    "numTotalTestSuites": 5,
+    "numFailedTests": 0,
+    "numPassedTests": 47,
+    "numPendingTests": 0,
+    "numTodoTests": 0,
+    "numTotalTests": 47,
+    "success": true
+  },
+  "suites": [
+    {
+      "name": "run.test.ts",
+      "status": "passed",
+      "assertions": 22
+    },
+    {
+      "name": "exec.test.ts",
+      "status": "passed",
+      "assertions": 14
+    },
+    {
+      "name": "runStreamed.test.ts",
+      "status": "passed",
+      "assertions": 4
+    },
+    {
+      "name": "abort.test.ts",
+      "status": "passed",
+      "assertions": 5
+    },
+    {
+      "name": "mcpConformance.test.ts",
+      "status": "passed",
+      "assertions": 2
+    }
+  ]
+}
