@@ -1,20 +1,23 @@
 --- original/hepta_colab.py
 +++ candidate/hepta_colab.py
-@@ -84,6 +84,7 @@
+@@ -84,6 +84,8 @@
      max_output_bytes: int = 8388608
      auth_provider: str = "oauth2"
      expected_account_email: str | None = None
 +    max_working_file_bytes: int | None = None
++    max_total_artifact_bytes: int | None = None
  
      def __post_init__(self):
          if any(not isinstance(getattr(self, k), str) or not getattr(self, k)
-@@ -99,12 +100,25 @@
+@@ -99,12 +101,28 @@
              raise IntegrityError("wall_limit_out_of_range")
          if not 1 <= self.max_output_bytes <= self.max_artifact_bytes <= 134217728:
              raise IntegrityError("byte_limits_out_of_range")
-+        if self.max_working_file_bytes is not None:
++        if self.max_working_file_bytes is not None or self.max_total_artifact_bytes is not None:
 +            if (type(self.max_working_file_bytes) is not int
 +                    or self.max_working_file_bytes != 2147483648
++                    or type(self.max_total_artifact_bytes) is not int
++                    or self.max_total_artifact_bytes != 134217728
 +                    or self.max_wall_seconds != 3600
 +                    or self.max_artifact_bytes != 134217728
 +                    or self.max_output_bytes != 8388608):
@@ -26,6 +29,7 @@
 +        value = asdict(self)
 +        if self.max_working_file_bytes is None:
 +            value.pop("max_working_file_bytes")
++            value.pop("max_total_artifact_bytes")
 +        return value
 +
      @property
@@ -35,7 +39,7 @@
  
      @classmethod
      def load(cls, path):
-@@ -220,7 +234,7 @@
+@@ -220,7 +238,7 @@
                  payload_sha256,code_sha256,runner_sha256,code,artifacts_json,wall_seconds,
                  endpoint,kernel_id,session_id,remote_dir,state,created_at,updated_at)
                  VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
@@ -44,16 +48,17 @@
                   request_hash, sha256(code.encode()), runner_sha, code, canonical(names).decode(),
                   wall_seconds, profile.endpoint, profile.kernel_id, profile.session_id,
                   f"{profile.remote_root}/{job_id}", "queued", now, now))
-@@ -447,6 +461,8 @@
+@@ -447,6 +465,9 @@
                  "remote_dir": job["remote_dir"], "wall_seconds": job["wall_seconds"],
                  "artifacts": job["artifacts"], "max_artifact_bytes": self.profile.max_artifact_bytes,
                  "max_output_bytes": self.profile.max_output_bytes}
 +            if self.profile.max_working_file_bytes is not None:
 +                payload["max_working_file_bytes"] = self.profile.max_working_file_bytes
++                payload["max_total_artifact_bytes"] = self.profile.max_total_artifact_bytes
              wrapper = "_HEPTA_PAYLOAD = " + repr(payload) + "\n" + source
              event_path = self.ledger.root / f"{job_id}.iopub.jsonl"
              def record(output):
-@@ -838,7 +854,7 @@
+@@ -838,7 +859,7 @@
                        endpoint=session.endpoint, kernel_id=session.kernel_id,
                        session_id=session.session_id, auth_provider=auth_provider,
                        expected_account_email=expected_email)
@@ -64,13 +69,15 @@
              "session_id": profile.session_id, "session_name": profile.session_name,
 --- original/remote_runner.py
 +++ candidate/remote_runner.py
-@@ -15,10 +15,18 @@
+@@ -15,10 +15,20 @@
              raise ValueError("invalid_resource_" + name)
      if payload["max_output_bytes"] > payload["max_artifact_bytes"]:
          raise ValueError("output_budget_exceeds_artifact_budget")
-+    if "max_working_file_bytes" in payload:
-+        value = payload["max_working_file_bytes"]
++    if "max_working_file_bytes" in payload or "max_total_artifact_bytes" in payload:
++        value = payload.get("max_working_file_bytes")
 +        if (type(value) is not int or value != 2147483648
++                or type(payload.get("max_total_artifact_bytes")) is not int
++                or payload["max_total_artifact_bytes"] != 134217728
 +                or payload["max_artifact_bytes"] != 134217728
 +                or payload["max_output_bytes"] != 8388608):
 +            raise ValueError("invalid_working_file_contract")
@@ -84,7 +91,7 @@
      import hashlib
      import json
      import os
-@@ -142,8 +150,8 @@
+@@ -142,8 +152,8 @@
           open(root / "stderr.bin", "xb", buffering=0) as stderr:
          try:
              bootstrap = ("import resource,runpy,sys; "
@@ -95,6 +102,25 @@
                  "runpy.run_path(sys.argv[1], run_name='__main__')")
              proc = subprocess.Popen([sys.executable, "-u", "-c", bootstrap, str(script)],
                  cwd=work, stdout=stdout, stderr=stderr, start_new_session=True)
+@@ -214,6 +224,7 @@
+ 
+     entries = {}
+     artifact_errors = []
++    declared_artifact_total = 0
+     for name, file_path in (("stdout", root / "stdout.bin"),
+                             ("stderr", root / "stderr.bin")):
+         sha, size = digest_file(file_path)
+@@ -234,6 +245,10 @@
+                 raise ValueError("artifact_not_regular")
+             if info.st_size > payload["max_artifact_bytes"]:
+                 raise ValueError("artifact_too_large")
++            declared_artifact_total += info.st_size
++            if ("max_total_artifact_bytes" in payload
++                    and declared_artifact_total > payload["max_total_artifact_bytes"]):
++                raise ValueError("artifact_total_too_large")
+             sha, size = digest_file(path)
+             entries[name] = {"remote_path": str(path), "sha256": sha, "size": size}
+         except (OSError, ValueError) as exc:
 --- original/resource_profiles.py
 +++ candidate/resource_profiles.py
 @@ -8,10 +8,12 @@
@@ -107,7 +133,7 @@
  LIMITS = {
      LEGACY: (600, 32 << 20, 8 << 20),
      RESEARCH: (3600, 128 << 20, 8 << 20),
-+    WORKING_2G: (3600, 128 << 20, 8 << 20, 2 << 30),
++    WORKING_2G: (3600, 128 << 20, 8 << 20, 2 << 30, 128 << 20),
  }
  FIELDS = ("max_wall_seconds", "max_artifact_bytes", "max_output_bytes")
  
@@ -117,20 +143,21 @@
          raise ResourceProfileError("RESOURCE_PROFILE_NOT_SUPPORTED")
 -    value = {"schema": "hepta-colab-resource-v1", "name": name,
 -             "limits": dict(zip(FIELDS, LIMITS[name]))}
-+    fields = FIELDS + ("max_working_file_bytes",) if name == WORKING_2G else FIELDS
++    fields = FIELDS + ("max_working_file_bytes", "max_total_artifact_bytes") if name == WORKING_2G else FIELDS
 +    value = {"schema": "hepta-colab-resource-v2" if name == WORKING_2G else "hepta-colab-resource-v1", "name": name,
 +             "limits": dict(zip(fields, LIMITS[name]))}
      return value | {"sha256": hashlib.sha256(canonical(value)).hexdigest()}
  
  
-@@ -62,7 +65,10 @@
+@@ -62,7 +65,11 @@
  
  def verify_profile(record, profile, *, bound=True):
      expected = from_record(record)
 -    actual = {name: getattr(profile, name) for name in FIELDS}
 +    actual = {name: getattr(profile, name) for name in expected["limits"]}
 +    if ("max_working_file_bytes" not in expected["limits"]
-+            and getattr(profile, "max_working_file_bytes", None) is not None):
++            and (getattr(profile, "max_working_file_bytes", None) is not None
++                 or getattr(profile, "max_total_artifact_bytes", None) is not None)):
 +        raise ResourceProfileError("BOUND_WORKING_FILE_CONTRACT_MISMATCH")
      if any(type(value) is not int for value in actual.values()) or actual != expected["limits"]:
          raise ResourceProfileError("BOUND_RESOURCE_LIMITS_MISMATCH")

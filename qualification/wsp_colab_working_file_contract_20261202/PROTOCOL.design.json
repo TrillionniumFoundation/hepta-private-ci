@@ -16,16 +16,18 @@
     "max_working_file_bytes": 2147483648,
     "complete_code_bytes": 262144,
     "control_message_bytes": 65536,
-    "maximum_declared_artifacts": 32
+    "maximum_declared_artifacts": 32,
+    "max_total_artifact_bytes": 134217728,
+    "total_artifact_scope": "sum of requested named artifacts; stdout/stderr separately each 8 MiB acceptance limit"
   },
   "scope": "max_working_file_bytes is the actual process-wide per-file write soft and hard limit. It is not an aggregate disk or input-only limit.",
   "legacy": {
     "default_selector_unchanged": true,
     "existing_legacy_and_research_contracts_exact": true,
-    "profile_binding_serialization_omits_new_field_when_unset": true,
     "existing_profile_files_not_edited": true,
     "old_job_runner_hashes_retained": true,
-    "old_UNKNOWN_not_replayed": true
+    "old_UNKNOWN_not_replayed": true,
+    "profile_binding_serialization_omits_both_new_fields_when_unset": true
   },
   "admission": {
     "select_only_at_new_manage_create": true,
@@ -65,12 +67,16 @@
     "additional_new_provisioning_and_scoped_bind_tests": 2,
     "local_actual_children_test_both_FSIZE_caps_and_artifact_refusal": true,
     "model_calls": 0,
-    "cloud_calls": 0
+    "cloud_calls": 0,
+    "updated_complete_actual_tests": 24,
+    "aggregate_128MiB_and_both_8MiB_stream_negative_controls_actual": true
   },
   "limitations": [
     "The new contract is not installed or admitted by the current official release map.",
     "This code does not demonstrate available Colab GPU or Internet; the independent qualification must prove those.",
     "Changing the installed registry is a separate concrete reviewed deployment, not a way to reuse or mutate an old profile.",
-    "The small metadata qualification was allocated under the old profile and cannot be silently upgraded."
+    "The small metadata qualification was allocated under the old profile and cannot be silently upgraded.",
+    "The original runner did not enforce a declared-artifact aggregate limit. The new profile explicitly adds 128 MiB aggregate acceptance; old profile behavior is not retroactively changed.",
+    "Output limits are polled during execution and rechecked after the owned process group stops; a rapid write may transiently exceed 8 MiB, but cannot become a successful result. RLIMIT_FSIZE is 2 GiB in the new contract, not an 8 MiB stream-specific kernel cap."
   ]
 }

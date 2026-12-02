@@ -13,7 +13,7 @@ NAMES = (LEGACY, RESEARCH, WORKING_2G)
 LIMITS = {
     LEGACY: (600, 32 << 20, 8 << 20),
     RESEARCH: (3600, 128 << 20, 8 << 20),
-    WORKING_2G: (3600, 128 << 20, 8 << 20, 2 << 30),
+    WORKING_2G: (3600, 128 << 20, 8 << 20, 2 << 30, 128 << 20),
 }
 FIELDS = ("max_wall_seconds", "max_artifact_bytes", "max_output_bytes")
 
@@ -31,7 +31,7 @@ def canonical(value):
 def contract(name=LEGACY):
     if type(name) is not str or name not in LIMITS:
         raise ResourceProfileError("RESOURCE_PROFILE_NOT_SUPPORTED")
-    fields = FIELDS + ("max_working_file_bytes",) if name == WORKING_2G else FIELDS
+    fields = FIELDS + ("max_working_file_bytes", "max_total_artifact_bytes") if name == WORKING_2G else FIELDS
     value = {"schema": "hepta-colab-resource-v2" if name == WORKING_2G else "hepta-colab-resource-v1", "name": name,
              "limits": dict(zip(fields, LIMITS[name]))}
     return value | {"sha256": hashlib.sha256(canonical(value)).hexdigest()}
@@ -67,7 +67,8 @@ def verify_profile(record, profile, *, bound=True):
     expected = from_record(record)
     actual = {name: getattr(profile, name) for name in expected["limits"]}
     if ("max_working_file_bytes" not in expected["limits"]
-            and getattr(profile, "max_working_file_bytes", None) is not None):
+            and (getattr(profile, "max_working_file_bytes", None) is not None
+                 or getattr(profile, "max_total_artifact_bytes", None) is not None)):
         raise ResourceProfileError("BOUND_WORKING_FILE_CONTRACT_MISMATCH")
     if any(type(value) is not int for value in actual.values()) or actual != expected["limits"]:
         raise ResourceProfileError("BOUND_RESOURCE_LIMITS_MISMATCH")

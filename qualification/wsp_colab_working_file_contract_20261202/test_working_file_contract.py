@@ -49,10 +49,12 @@ class IdentityControls(unittest.TestCase):
             self.assertEqual(adapter.canonical(p.binding_dict()), old_adapter.canonical(asdict(q)))
             self.assertEqual(p.fingerprint, q.fingerprint)
             self.assertNotIn("max_working_file_bytes", p.binding_dict())
+            self.assertNotIn("max_total_artifact_bytes", p.binding_dict())
 
     def test_new_closed_profile_is_distinct(self):
         p = profile(resources.WORKING_2G)
         self.assertEqual(p.max_working_file_bytes, 2 << 30)
+        self.assertEqual(p.max_total_artifact_bytes, 128 << 20)
         self.assertNotEqual(p.fingerprint, profile(resources.RESEARCH).fingerprint)
         self.assertEqual(resources.contract(resources.WORKING_2G)["schema"], "hepta-colab-resource-v2")
 
@@ -60,10 +62,18 @@ class IdentityControls(unittest.TestCase):
         base = profile(resources.RESEARCH).binding_dict()
         for value in (True, 0, -1, 128 << 20, (2 << 30) + 1, float(2 << 30), "2147483648"):
             with self.subTest(value=value), self.assertRaises(adapter.IntegrityError):
-                adapter.Profile(**base, max_working_file_bytes=value)
+                adapter.Profile(**base, max_working_file_bytes=value,
+                                max_total_artifact_bytes=128 << 20)
+        for value in (None, True, 0, -1, 32 << 20, (128 << 20) + 1, float(128 << 20), "134217728"):
+            with self.subTest(total=value), self.assertRaises(adapter.IntegrityError):
+                adapter.Profile(**base, max_working_file_bytes=2 << 30,
+                                max_total_artifact_bytes=value)
+        with self.assertRaises(adapter.IntegrityError):
+            adapter.Profile(**base, max_total_artifact_bytes=128 << 20)
         for name, value in (("max_wall_seconds", 600), ("max_artifact_bytes", 32 << 20), ("max_output_bytes", 1 << 20)):
             with self.subTest(field=name), self.assertRaises(adapter.IntegrityError):
-                adapter.Profile(**(base | {name: value}), max_working_file_bytes=2 << 30)
+                adapter.Profile(**(base | {name: value}), max_working_file_bytes=2 << 30,
+                                max_total_artifact_bytes=128 << 20)
 
     def test_old_contract_cannot_adopt_new_file_cap(self):
         record = {"intent": {"resource_profile": resources.RESEARCH},
@@ -99,6 +109,7 @@ class ActualRunnerControls(unittest.TestCase):
                 "wall_seconds": 10, "max_artifact_bytes": 128 << 20, "max_output_bytes": 8 << 20}
         if working:
             data["max_working_file_bytes"] = 2 << 30
+            data["max_total_artifact_bytes"] = 128 << 20
         return data
 
     def execute(self, root, code, **kwargs):
@@ -112,9 +123,16 @@ class ActualRunnerControls(unittest.TestCase):
             good = self.payload(root, "pass")
             for field, value in (("max_working_file_bytes", True), ("max_working_file_bytes", (2 << 30) + 1),
                                  ("max_working_file_bytes", 128 << 20), ("max_artifact_bytes", 32 << 20),
+                                 ("max_total_artifact_bytes", None), ("max_total_artifact_bytes", True),
+                                 ("max_total_artifact_bytes", (128 << 20) + 1),
                                  ("max_output_bytes", 1 << 20), ("wall_seconds", 3601)):
                 with self.subTest(field=field, value=value), self.assertRaises(ValueError):
                     runner._hepta_main(good | {field: value})
+                self.assertFalse(root.exists())
+            for missing in ("max_working_file_bytes", "max_total_artifact_bytes"):
+                incomplete = {k: v for k, v in good.items() if k != missing}
+                with self.subTest(missing=missing), self.assertRaises(ValueError):
+                    runner._hepta_main(incomplete)
                 self.assertFalse(root.exists())
 
     def test_new_mode_actual_sparse_file_above_old_cap_with_small_artifact(self):
@@ -151,6 +169,26 @@ class ActualRunnerControls(unittest.TestCase):
             self.assertEqual(status["state"], "failed")
             self.assertTrue(status["cloud_execution_stopped"])
 
+    def test_new_mode_rejects_declared_aggregate_above_128m(self):
+        code = "for name in ('a.bin','b.bin'):\n with open(name,'xb') as f:\n  f.seek((65<<20)-1);f.write(b'x')\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            status, manifest = self.execute(Path(tmp) / "aggregate", code, artifacts=("a.bin", "b.bin"))
+            self.assertEqual(status["state"], "failed")
+            self.assertEqual(status["reason"], "artifact_contract_failed")
+            self.assertTrue(status["cloud_execution_stopped"])
+            self.assertEqual(manifest["entries"]["a.bin"]["size"], 65 << 20)
+            self.assertNotIn("b.bin", manifest["entries"])
+
+    def test_new_mode_rejects_oversized_stdout_and_stderr_after_short_exit(self):
+        for fd, name in ((1, "stdout"), (2, "stderr")):
+            code = "import os\nremaining=(8<<20)+1\nwhile remaining:\n remaining-=os.write(" + str(fd) + ", b'x'*min(65536,remaining))\n"
+            with self.subTest(stream=name), tempfile.TemporaryDirectory() as tmp:
+                status, manifest = self.execute(Path(tmp) / name, code, artifacts=())
+                self.assertEqual(status["state"], "failed")
+                self.assertEqual(status["reason"], "output_size_limit")
+                self.assertTrue(status["cloud_execution_stopped"])
+                self.assertGreater(manifest["entries"][name]["size"], 8 << 20)
+
 
 class NewAdmissionControls(unittest.TestCase):
     def test_actual_provisioning_records_new_contract_before_single_effect(self):
@@ -180,9 +218,11 @@ class NewAdmissionControls(unittest.TestCase):
             receipt = f.b.bind()
             bound = adapter.Profile.load(f.b.profile_path)
             self.assertEqual(bound.max_working_file_bytes, 2 << 30)
+            self.assertEqual(bound.max_total_artifact_bytes, 128 << 20)
             self.assertEqual(receipt["bound_resource_contract_sha256"], resources.contract(resources.WORKING_2G)["sha256"])
             self.assertEqual(account_launcher.scoped_profile(state.entry, "account-a", state.key, "run", ["submit"])[0], f.b.profile_path)
-            downgraded = adapter.Profile(**(bound.binding_dict() | {"max_working_file_bytes": None}))
+            downgraded = adapter.Profile(**(bound.binding_dict() | {"max_working_file_bytes": None,
+                                                                  "max_total_artifact_bytes": None}))
             manage_colab.private_write(Path(f.b.profile_path), downgraded.binding_dict())
             record = state.journal.load(state.key)
             record["profile_hash"] = downgraded.fingerprint

@@ -15,9 +15,11 @@ def _hepta_validate_resources(payload):
             raise ValueError("invalid_resource_" + name)
     if payload["max_output_bytes"] > payload["max_artifact_bytes"]:
         raise ValueError("output_budget_exceeds_artifact_budget")
-    if "max_working_file_bytes" in payload:
-        value = payload["max_working_file_bytes"]
+    if "max_working_file_bytes" in payload or "max_total_artifact_bytes" in payload:
+        value = payload.get("max_working_file_bytes")
         if (type(value) is not int or value != 2147483648
+                or type(payload.get("max_total_artifact_bytes")) is not int
+                or payload["max_total_artifact_bytes"] != 134217728
                 or payload["max_artifact_bytes"] != 134217728
                 or payload["max_output_bytes"] != 8388608):
             raise ValueError("invalid_working_file_contract")
@@ -222,6 +224,7 @@ def _hepta_main(payload):
 
     entries = {}
     artifact_errors = []
+    declared_artifact_total = 0
     for name, file_path in (("stdout", root / "stdout.bin"),
                             ("stderr", root / "stderr.bin")):
         sha, size = digest_file(file_path)
@@ -242,6 +245,10 @@ def _hepta_main(payload):
                 raise ValueError("artifact_not_regular")
             if info.st_size > payload["max_artifact_bytes"]:
                 raise ValueError("artifact_too_large")
+            declared_artifact_total += info.st_size
+            if ("max_total_artifact_bytes" in payload
+                    and declared_artifact_total > payload["max_total_artifact_bytes"]):
+                raise ValueError("artifact_total_too_large")
             sha, size = digest_file(path)
             entries[name] = {"remote_path": str(path), "sha256": sha, "size": size}
         except (OSError, ValueError) as exc:

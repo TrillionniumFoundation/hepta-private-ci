@@ -85,6 +85,7 @@ class Profile:
     auth_provider: str = "oauth2"
     expected_account_email: str | None = None
     max_working_file_bytes: int | None = None
+    max_total_artifact_bytes: int | None = None
 
     def __post_init__(self):
         if any(not isinstance(getattr(self, k), str) or not getattr(self, k)
@@ -100,9 +101,11 @@ class Profile:
             raise IntegrityError("wall_limit_out_of_range")
         if not 1 <= self.max_output_bytes <= self.max_artifact_bytes <= 134217728:
             raise IntegrityError("byte_limits_out_of_range")
-        if self.max_working_file_bytes is not None:
+        if self.max_working_file_bytes is not None or self.max_total_artifact_bytes is not None:
             if (type(self.max_working_file_bytes) is not int
                     or self.max_working_file_bytes != 2147483648
+                    or type(self.max_total_artifact_bytes) is not int
+                    or self.max_total_artifact_bytes != 134217728
                     or self.max_wall_seconds != 3600
                     or self.max_artifact_bytes != 134217728
                     or self.max_output_bytes != 8388608):
@@ -114,6 +117,7 @@ class Profile:
         value = asdict(self)
         if self.max_working_file_bytes is None:
             value.pop("max_working_file_bytes")
+            value.pop("max_total_artifact_bytes")
         return value
 
     @property
@@ -463,6 +467,7 @@ class Engine:
                 "max_output_bytes": self.profile.max_output_bytes}
             if self.profile.max_working_file_bytes is not None:
                 payload["max_working_file_bytes"] = self.profile.max_working_file_bytes
+                payload["max_total_artifact_bytes"] = self.profile.max_total_artifact_bytes
             wrapper = "_HEPTA_PAYLOAD = " + repr(payload) + "\n" + source
             event_path = self.ledger.root / f"{job_id}.iopub.jsonl"
             def record(output):
