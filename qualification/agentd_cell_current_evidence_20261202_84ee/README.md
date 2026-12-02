@@ -35,10 +35,29 @@ These are actual preparation/fixture failures, not claimed preexisting productio
 ## Integrity and replay
 
 Archive bytes: 11679823; SHA-256: `cce77e04711b18b29ad681dd44aa78205a22972459af71584aa4cf829a6263bf`.
-There are 24 ordered gzip parts, each at most 480 KiB. `PARTS.tsv` records each part's size/hash;
-`MANIFEST.tsv.gz` preserves every original member's path, size/hash; inspect it with `gzip -dc MANIFEST.tsv.gz`.
-Every part, restored member and decompressed manifest was verified. No validation code is compressed-only.
-Concatenate the parts in their listed order to reconstruct `raw_evidence.tar.gz`, then inspect/extract it.
+There are 24 independent valid gzip containers, each below the 500 KiB blob cap.
+`PARTS.tsv` records both container and decoded-chunk sizes/hashes; decode in order before concatenation.
+`MANIFEST.tsv.gz` preserves each original member's path, size/hash; inspect it with `gzip -dc MANIFEST.tsv.gz`.
+The inner archive SHA above, all original members and all plain validation scripts are unchanged.
+The first CI run treated two headerless stream fragments as text; its exact failed log is in `ci-followup/`.
+No spelling rule, file exclusion, word list, native source or test gate was changed.
+
+```python
+import csv, gzip, hashlib, json
+from pathlib import Path
+root = Path(".")
+chunks = []
+for part in csv.DictReader((root / "PARTS.tsv").open(), delimiter="\t"):
+    container = (root / part["path"]).read_bytes()
+    assert len(container) == int(part["bytes"]) and hashlib.sha256(container).hexdigest() == part["sha256"]
+    chunk = gzip.decompress(container)
+    assert len(chunk) == int(part["inner_bytes"]) and hashlib.sha256(chunk).hexdigest() == part["inner_sha256"]
+    chunks.append(chunk)
+data = b"".join(chunks)
+assert hashlib.sha256(data).hexdigest() == json.loads((root / "ARCHIVE.json").read_text())["archive_sha256"]
+with Path("raw_evidence.tar.gz").open("xb") as output:
+    output.write(data)
+```
 All executed native/source/diagnostic/fix scripts are also plain text, including the earlier input-scope runner.
 The scripts preserve their original expected commits and fail closed on a different tree or reused output.
 The original six-file formatter/Clippy diff is retained in `finish-1/source_diff.patch.gz`.
