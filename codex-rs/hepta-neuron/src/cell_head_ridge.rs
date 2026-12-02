@@ -17,6 +17,11 @@ use crate::SharedFeatureBatchV1;
 use crate::canonical_cell_head_digest_v1;
 use crate::cell_head_ridge_solver;
 
+#[path = "cell_head_ridge_statistics.rs"]
+mod statistics;
+pub use statistics::CELL_HEAD_RIDGE_STATISTICS_PROFILE_V1;
+pub use statistics::CellHeadRidgeStatisticsV1;
+
 pub const CELL_HEAD_RIDGE_PROFILE_V1: &str = "cell-head-affine-ridge-native-f64-q24-v1";
 const Q24: f64 = 16_777_216.0;
 
