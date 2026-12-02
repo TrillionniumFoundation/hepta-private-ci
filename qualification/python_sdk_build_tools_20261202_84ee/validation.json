@@ -1,0 +1,454 @@
+{
+  "scope": "ordinary Python SDK build-tool update and original compatibility validation",
+  "base_commit": "ca038cae022d5371b6ee0a44c333d221d03c002c",
+  "tested_code_commit": "a62700b70a39b61cdae31affbcc2e5da91707501",
+  "versions_py313": {
+    "python": "3.13.12 (main, Mar 10 2026, 18:17:38) [Clang 21.1.4 ]",
+    "versions": {
+      "datamodel-code-generator": "0.64.0",
+      "black": "26.10.1",
+      "ruff": "0.15.12",
+      "pytest": "9.0.3",
+      "pydantic": "2.13.4",
+      "openai-codex-cli-bin": "0.147.0"
+    }
+  },
+  "versions_py312": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "packages": {
+      "datamodel-code-generator": "0.64.0",
+      "black": "26.10.1",
+      "ruff": "0.15.12",
+      "pytest": "9.0.3",
+      "pydantic": "2.13.4",
+      "pydantic-core": "2.46.4",
+      "openai-codex-cli-bin": "0.147.0"
+    }
+  },
+  "lock_scope": {
+    "package_versions_changed": {
+      "black": {
+        "before": "26.3.1",
+        "after": "26.10.1"
+      },
+      "datamodel-code-generator": {
+        "before": "0.31.2",
+        "after": "0.64.0"
+      }
+    },
+    "requires_python": ">=3.10",
+    "runtime_dependencies": [
+      "pydantic>=2.12",
+      "openai-codex-cli-bin==0.147.0"
+    ],
+    "tool_uv": {
+      "exclude-newer": "7 days",
+      "exclude-newer-package": {
+        "openai-codex-cli-bin": "2026-08-19T00:00:00Z"
+      },
+      "index-strategy": "first-index",
+      "pip": {
+        "exclude-newer": "7 days",
+        "exclude-newer-package": {
+          "openai-codex-cli-bin": "2026-08-19T00:00:00Z"
+        },
+        "index-strategy": "first-index"
+      }
+    },
+    "base": "ca038cae022d5371b6ee0a44c333d221d03c002c",
+    "python_runtime_fixture_present": true,
+    "conformance_fixture_present": true
+  },
+  "checks": {
+    "lock-update": {
+      "command": [
+        "/home/qian-qi/python-sdk-build-tools-84ee-tools/bin/uv",
+        "lock",
+        "--upgrade-package",
+        "datamodel-code-generator",
+        "--upgrade-package",
+        "black==26.10.1"
+      ],
+      "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python",
+      "started_at": "2026-12-02T05:52:12.281546+00:00",
+      "finished_at": "2026-12-02T05:53:52.242252+00:00",
+      "exit_code": 0,
+      "log": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/lock-update.log",
+      "output": "Using CPython 3.13.12\nResolved 32 packages in 1m 31s\nUpdated black v26.3.1 -> v26.10.1\nUpdated datamodel-code-generator v0.31.2 -> v0.64.0\n"
+    },
+    "sync-dev-offline": {
+      "command": [
+        "/home/qian-qi/python-sdk-build-tools-84ee-tools/bin/uv",
+        "sync",
+        "--group",
+        "dev",
+        "--frozen",
+        "--offline"
+      ],
+      "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python",
+      "started_at": "2026-12-02T06:26:28.853116+00:00",
+      "finished_at": "2026-12-02T06:26:31.375106+00:00",
+      "exit_code": 0,
+      "log": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/sync-dev-offline.log",
+      "output": "Installed 28 packages in 1.34s\n + annotated-types==0.7.0\n + argcomplete==3.6.3\n + black==26.10.1\n + click==8.3.3\n + datamodel-code-generator==0.64.0\n + genson==1.3.0\n + inflect==7.5.0\n + iniconfig==2.3.0\n + isort==6.1.0\n + jinja2==3.1.6\n + markupsafe==3.0.3\n + more-itertools==11.0.2\n + mypy-extensions==1.1.0\n + openai-codex==0.0.0.dev0 (from file:///home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python)\n + packaging==26.2\n + pathspec==1.1.1\n + platformdirs==4.9.6\n + pluggy==1.6.0\n + pydantic==2.13.4\n + pydantic-core==2.46.4\n + pygments==2.20.0\n + pytest==9.0.3\n + pytokens==0.4.1\n + pyyaml==6.0.3\n + ruff==0.15.12\n + typeguard==4.5.1\n + typing-extensions==4.15.0\n + typing-inspection==0.4.2\n"
+    },
+    "dependency-check": {
+      "command": [
+        "/home/qian-qi/python-sdk-build-tools-84ee-tools/bin/uv",
+        "pip",
+        "check",
+        "--python",
+        "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python/.venv/bin/python"
+      ],
+      "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python",
+      "started_at": "2026-12-02T06:26:31.375913+00:00",
+      "finished_at": "2026-12-02T06:26:31.418830+00:00",
+      "exit_code": 0,
+      "log": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/dependency-check.log",
+      "output": "Checked 29 packages in 21ms\nAll installed packages are compatible\n"
+    },
+    "generation-final": {
+      "command": [
+        "/home/qian-qi/python-sdk-build-tools-84ee-tools/bin/uv",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "scripts/update_sdk_artifacts.py",
+        "generate-types"
+      ],
+      "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python",
+      "started_at": "2026-12-02T06:50:10.151819+00:00",
+      "finished_at": "2026-12-02T06:50:49.884292+00:00",
+      "exit_code": 0,
+      "log": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/generation-final.log",
+      "output": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python/.venv/lib/python3.13/site-packages/datamodel_code_generator/parser/jsonschema.py:830: UserWarning: format of 'uint' not understood for 'integer' - using default\n  return _get_type(type_, format_, data_formats)\n/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python/.venv/lib/python3.13/site-packages/datamodel_code_generator/parser/jsonschema.py:830: UserWarning: format of 'uint32' not understood for 'integer' - using default\n  return _get_type(type_, format_, data_formats)\n/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python/.venv/lib/python3.13/site-packages/datamodel_code_generator/parser/jsonschema.py:830: UserWarning: format of 'uint16' not understood for 'integer' - using default\n  return _get_type(type_, format_, data_formats)\n/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python/.venv/lib/python3.13/site-packages/datamodel_code_generator/parser/jsonschema.py:830: UserWarning: format of 'uint64' not understood for 'integer' - using default\n  return _get_type(type_, format_, data_formats)\n1 file reformatted\nDone.\n"
+    },
+    "ruff-check": {
+      "command": [
+        "/home/qian-qi/python-sdk-build-tools-84ee-tools/bin/uv",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "ruff",
+        "check",
+        "--output-format=github",
+        "."
+      ],
+      "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python",
+      "started_at": "2026-12-02T06:50:49.884999+00:00",
+      "finished_at": "2026-12-02T06:50:52.999729+00:00",
+      "exit_code": 0,
+      "log": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/ruff-check.log",
+      "output": ""
+    },
+    "ruff-format-check": {
+      "command": [
+        "/home/qian-qi/python-sdk-build-tools-84ee-tools/bin/uv",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python",
+      "started_at": "2026-12-02T06:50:53.041028+00:00",
+      "finished_at": "2026-12-02T06:50:54.046197+00:00",
+      "exit_code": 0,
+      "log": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/ruff-format-check.log",
+      "output": "69 files already formatted\n"
+    },
+    "pytest-sdk-py313": {
+      "command": [
+        "/home/qian-qi/python-sdk-build-tools-84ee-tools/bin/uv",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "pytest",
+        "-ra",
+        "--junitxml",
+        "/home/qian-qi/python-sdk-build-tools-84ee-evidence/pytest-sdk-py313.xml"
+      ],
+      "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python",
+      "head": "a62700b70a39b61cdae31affbcc2e5da91707501",
+      "started_at": "2026-12-02T06:50:55.431334+00:00",
+      "finished_at": "2026-12-02T06:56:24.683360+00:00",
+      "exit_code": 0,
+      "source_count": 98,
+      "changed_source_paths": [],
+      "output": "........................................................................ [ 42%]\n.............................................................sssssssssss [ 84%]\nsssssssssssssssssssssssssss                                              [100%]\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_real_app_server_integration.py:202: set RUN_REAL_CODEX_TESTS=1 to run real Codex integration coverage\nSKIPPED [1] tests/test_real_app_server_integration.py:231: set RUN_REAL_CODEX_TESTS=1 to run real Codex integration coverage\nSKIPPED [1] tests/test_real_app_server_integration.py:263: set RUN_REAL_CODEX_TESTS=1 to run real Codex integration coverage\nSKIPPED [1] tests/test_real_app_server_integration.py:293: set RUN_REAL_CODEX_TESTS=1 to run real Codex integration coverage\nSKIPPED [1] tests/test_real_app_server_integration.py:325: set RUN_REAL_CODEX_TESTS=1 to run real Codex integration coverage\nSKIPPED [1] tests/test_real_app_server_integration.py:363: set RUN_REAL_CODEX_TESTS=1 to run real Codex integration coverage\nSKIPPED [1] tests/test_real_app_server_integration.py:399: set RUN_REAL_CODEX_TESTS=1 to run real Codex integration coverage\nSKIPPED [1] tests/test_real_app_server_integration.py:422: set RUN_REAL_CODEX_TESTS=1 to run real Codex integration coverage\nSKIPPED [1] tests/test_real_app_server_integration.py:438: set RUN_REAL_CODEX_TESTS=1 to run real Codex integration coverage\nSKIPPED [1] tests/test_real_app_server_integration.py:455: set RUN_REAL_CODEX_TESTS=1 to run real Codex integration coverage\nSKIPPED [1] tests/test_real_app_server_integration.py:488: set RUN_REAL_CODEX_TESTS=1 to run real Codex integration coverage\nSKIPPED [27] tests/test_real_app_server_integration.py:512: set RUN_REAL_CODEX_TESTS=1 to run real Codex integration coverage\n133 passed, 38 skipped in 320.00s (0:05:19)\n"
+    },
+    "api-compatibility-final-run": {
+      "command": [
+        "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python/.venv/bin/python",
+        "/home/qian-qi/python-sdk-build-tools-84ee-evidence/check_api_compatibility.py"
+      ],
+      "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python",
+      "started_at": "2026-12-02T06:58:06.666858+00:00",
+      "finished_at": "2026-12-02T06:58:13.582863+00:00",
+      "exit_code": 0,
+      "log": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/api-compatibility-final-run.log",
+      "output": "{\n  \"base_commit\": \"ca038cae022d5371b6ee0a44c333d221d03c002c\",\n  \"candidate_commit\": \"a62700b70a39b61cdae31affbcc2e5da91707501\",\n  \"python\": \"3.13.12 (main, Mar 10 2026, 18:17:38) [Clang 21.1.4 ]\",\n  \"class_counts\": {\n    \"before\": 888,\n    \"after\": 888\n  },\n  \"added_classes\": 0,\n  \"removed_classes\": 0,\n  \"models_compared\": 779,\n  \"enums_compared\": 109,\n  \"model_schema_differences\": 0,\n  \"field_contract_differences\": 0,\n  \"enum_differences\": 0,\n  \"root_model_config_differences\": 57,\n  \"unexpected_config_differences\": 0,\n  \"default_validation_differences\": 17,\n  \"unexpected_default_validation_differences\": 0,\n  \"source_hashes\": {\n    \"sdk/python/src/openai_codex/generated/v2_all.py\": {\n      \"before_sha256\": \"03eefef8398b4adc29995d88c04a22b9bb5ee210e3ecfed69fd41aeb2cc72941\",\n      \"after_sha256\": \"e54665b88f905b61e5228737fa6080ef445926b46887f74cac5b495a40df5319\",\n      \"unchanged\": false\n    },\n    \"sdk/python/src/openai_codex/generated/notification_registry.py\": {\n      \"before_sha256\": \"6e54cb47cf508e3c3306b071eec2b2563af3f0177308b2b4e2e351e1331a839a\",\n      \"after_sha256\": \"6e54cb47cf508e3c3306b071eec2b2563af3f0177308b2b4e2e351e1331a839a\",\n      \"unchanged\": true\n    },\n    \"sdk/python/src/openai_codex/api.py\": {\n      \"before_sha256\": \"673defd0ccf1348a86c2bb589cb3a1a69cb315b0a3ecb29525c52f0515a82476\",\n      \"after_sha256\": \"673defd0ccf1348a86c2bb589cb3a1a69cb315b0a3ecb29525c52f0515a82476\",\n      \"unchanged\": true\n    }\n  },\n  \"passed\": true\n}\n"
+    },
+    "py312-sync-offline": {
+      "command": [
+        "/home/qian-qi/python-sdk-build-tools-84ee-tools/bin/uv",
+        "sync",
+        "--group",
+        "dev",
+        "--frozen",
+        "--offline",
+        "--python",
+        "/usr/bin/python3.12"
+      ],
+      "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python",
+      "started_at": "2026-12-02T06:58:14.206325+00:00",
+      "finished_at": "2026-12-02T06:58:14.341846+00:00",
+      "exit_code": 1,
+      "log": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/py312-sync-offline.log",
+      "output": "  \u00d7 Failed to download `pydantic-core==2.46.4`\n  \u2570\u2500\u25b6 Network connectivity is disabled, but the\n      requested data wasn't found in the cache for:\n      `https://files.pythonhosted.org/packages/5f/97/2aab507d3d00ca626e8e57c1eac6a79e4e5fbcc63eb99733ff55d1717f65/pydantic_core-2.46.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl`\n\nhint: `pydantic-core` (v2.46.4) was included because `openai-codex` (v0.0.0.dev0) depends on `pydantic` (v2.13.4) which depends on `pydantic-core`"
+    },
+    "py312-sync-online": {
+      "command": [
+        "/home/qian-qi/python-sdk-build-tools-84ee-tools/bin/uv",
+        "sync",
+        "--group",
+        "dev",
+        "--frozen",
+        "--python",
+        "/usr/bin/python3.12"
+      ],
+      "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python",
+      "started_at": "2026-12-02T06:58:14.342497+00:00",
+      "finished_at": "2026-12-02T06:59:57.639276+00:00",
+      "exit_code": 0,
+      "log": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/py312-sync-online.log",
+      "output": "Downloading pydantic-core (2.0MiB)\nDownloading black (2.0MiB)\n Downloaded black\n Downloaded pydantic-core\nPrepared 5 packages in 1m 43s\nInstalled 28 packages in 62ms\n + annotated-types==0.7.0\n + argcomplete==3.6.3\n + black==26.10.1\n + click==8.3.3\n + datamodel-code-generator==0.64.0\n + genson==1.3.0\n + inflect==7.5.0\n + iniconfig==2.3.0\n + isort==6.1.0\n + jinja2==3.1.6\n + markupsafe==3.0.3\n + more-itertools==11.0.2\n + mypy-extensions==1.1.0\n + openai-codex==0.0.0.dev0 (from file:///home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python)\n + packaging==26.2\n + pathspec==1.1.1\n + platformdirs==4.9.6\n + pluggy==1.6.0\n + pydantic==2.13.4\n + pydantic-core==2.46.4\n + pygments==2.20.0\n + pytest==9.0.3\n + pytokens==0.4.1\n + pyyaml==6.0.3\n + ruff==0.15.12\n + typeguard==4.5.1\n + typing-extensions==4.15.0\n + typing-inspection==0.4.2\n"
+    },
+    "py312-dependency-check": {
+      "command": [
+        "/home/qian-qi/python-sdk-build-tools-84ee-tools/bin/uv",
+        "pip",
+        "check",
+        "--python",
+        "/home/qian-qi/python-sdk-build-tools-84ee-py312/bin/python"
+      ],
+      "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python",
+      "started_at": "2026-12-02T06:59:57.639752+00:00",
+      "finished_at": "2026-12-02T06:59:57.662572+00:00",
+      "exit_code": 0,
+      "log": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/py312-dependency-check.log",
+      "output": "Using Python 3.12.3 environment at: /home/qian-qi/python-sdk-build-tools-84ee-py312\nChecked 29 packages in 1ms\nAll installed packages are compatible\n"
+    },
+    "pytest-contract-py312": {
+      "command": [
+        "/home/qian-qi/python-sdk-build-tools-84ee-tools/bin/uv",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "--python",
+        "/usr/bin/python3.12",
+        "pytest",
+        "tests/test_contract_generation.py",
+        "-ra",
+        "--junitxml",
+        "/home/qian-qi/python-sdk-build-tools-84ee-evidence/pytest-contract-py312.xml"
+      ],
+      "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python",
+      "started_at": "2026-12-02T06:59:57.834075+00:00",
+      "finished_at": "2026-12-02T07:00:12.121086+00:00",
+      "exit_code": 0,
+      "log": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/pytest-contract-py312.log",
+      "output": ".                                                                        [100%]\n1 passed in 13.16s\n"
+    },
+    "final-build": {
+      "command": [
+        "/home/qian-qi/python-sdk-build-tools-84ee-tools/bin/uv",
+        "build",
+        "--out-dir",
+        "/home/qian-qi/python-sdk-build-tools-84ee-evidence/final-dist"
+      ],
+      "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python",
+      "started_at": "2026-12-02T07:02:09.884310+00:00",
+      "finished_at": "2026-12-02T07:02:10.227446+00:00",
+      "exit_code": 0,
+      "log": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/final-build.log",
+      "output": "Building source distribution (uv build backend)...\nBuilding wheel from source distribution (uv build backend)...\nSuccessfully built /home/qian-qi/python-sdk-build-tools-84ee-evidence/final-dist/openai_codex-0.0.0.dev0.tar.gz\nSuccessfully built /home/qian-qi/python-sdk-build-tools-84ee-evidence/final-dist/openai_codex-0.0.0.dev0-py3-none-any.whl\n"
+    },
+    "just-fmt-final": {
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/codex-rs",
+      "started_at": "2026-12-02T07:02:10.242353+00:00",
+      "finished_at": "2026-12-02T07:02:10.488855+00:00",
+      "exit_code": 0,
+      "log": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/just-fmt-final.log",
+      "output": "No changed files need formatting. Use --all for a full repository check.\n"
+    },
+    "final-diff-check": {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree",
+      "started_at": "2026-12-02T07:02:10.530286+00:00",
+      "finished_at": "2026-12-02T07:02:10.541368+00:00",
+      "exit_code": 0,
+      "log": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/final-diff-check.log",
+      "output": ""
+    }
+  },
+  "tests": {
+    "full_sdk_py313": {
+      "tests": 171,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 38,
+      "passed": 133,
+      "time_seconds": 319.988
+    },
+    "original_contract_py312": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1,
+      "time_seconds": 13.159
+    }
+  },
+  "skip_reason": "set RUN_REAL_CODEX_TESTS=1 to run real Codex integration coverage",
+  "original_contract_test_unchanged_from_base": true,
+  "initial_contract_failure": {
+    "receipt": {
+      "command": [
+        "/home/qian-qi/python-sdk-build-tools-84ee-tools/bin/uv",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "pytest",
+        "-ra",
+        "tests/test_contract_generation.py",
+        "--junitxml",
+        "/home/qian-qi/python-sdk-build-tools-84ee-evidence/contract-initial.xml"
+      ],
+      "head": "9250a249948c5ad4fd9497c802bd142b43d2bf5b",
+      "started_at": "2026-12-02T06:27:22.985824+00:00",
+      "finished_at": "2026-12-02T06:27:30.019523+00:00",
+      "exit_code": 1,
+      "before": {
+        "src/openai_codex/generated/v2_all.py": "03eefef8398b4adc29995d88c04a22b9bb5ee210e3ecfed69fd41aeb2cc72941",
+        "src/openai_codex/generated/notification_registry.py": "6e54cb47cf508e3c3306b071eec2b2563af3f0177308b2b4e2e351e1331a839a",
+        "src/openai_codex/api.py": "673defd0ccf1348a86c2bb589cb3a1a69cb315b0a3ecb29525c52f0515a82476"
+      },
+      "after": {
+        "src/openai_codex/generated/v2_all.py": "f4661623ce80bb0398cc4bb96ea9a8a7e019494fe9e5d6f412d9cf9b104c7cc5",
+        "src/openai_codex/generated/notification_registry.py": "6e54cb47cf508e3c3306b071eec2b2563af3f0177308b2b4e2e351e1331a839a",
+        "src/openai_codex/api.py": "673defd0ccf1348a86c2bb589cb3a1a69cb315b0a3ecb29525c52f0515a82476"
+      }
+    },
+    "error_lines": [
+      "RuntimeError: Generated ChatgptAccount email did not have the expected nullable shape"
+    ],
+    "generated_class_summary": {
+      "before_count": 888,
+      "after_count": 1186,
+      "removed": 0,
+      "added": 298
+    }
+  },
+  "model_comparison_summary": {
+    "base_commit": "ca038cae022d5371b6ee0a44c333d221d03c002c",
+    "candidate_commit": "a62700b70a39b61cdae31affbcc2e5da91707501",
+    "python": "3.13.12 (main, Mar 10 2026, 18:17:38) [Clang 21.1.4 ]",
+    "class_counts": {
+      "before": 888,
+      "after": 888
+    },
+    "added_classes": 0,
+    "removed_classes": 0,
+    "models_compared": 779,
+    "enums_compared": 109,
+    "model_schema_differences": 0,
+    "field_contract_differences": 0,
+    "enum_differences": 0,
+    "root_model_config_differences": 57,
+    "unexpected_config_differences": 0,
+    "default_validation_differences": 17,
+    "unexpected_default_validation_differences": 0,
+    "passed": true
+  },
+  "source_integrity": {
+    "tracked_file_count": 98,
+    "all_four_test_snapshots_identical": true,
+    "current_files_match_tested_snapshot": true,
+    "py312": {
+      "head": "a62700b70a39b61cdae31affbcc2e5da91707501",
+      "source_count": 98,
+      "changed_source_paths": [],
+      "exit_code": 0
+    },
+    "post_final_fmt": {
+      "tested_head": "a62700b70a39b61cdae31affbcc2e5da91707501",
+      "current_head": "a62700b70a39b61cdae31affbcc2e5da91707501",
+      "source_count": 98,
+      "changed_source_paths": [],
+      "no_tests_run_after_final_fmt": true
+    }
+  },
+  "final_package": {
+    "head": "a62700b70a39b61cdae31affbcc2e5da91707501",
+    "requires_python": ">=3.10",
+    "requires_dist": [
+      "pydantic>=2.12",
+      "openai-codex-cli-bin==0.147.0"
+    ],
+    "wheel_source_files_matched": [
+      "openai_codex/__init__.py",
+      "openai_codex/_approval_mode.py",
+      "openai_codex/_goal.py",
+      "openai_codex/_initialize_metadata.py",
+      "openai_codex/_inputs.py",
+      "openai_codex/_login.py",
+      "openai_codex/_message_router.py",
+      "openai_codex/_run.py",
+      "openai_codex/_sandbox.py",
+      "openai_codex/_version.py",
+      "openai_codex/api.py",
+      "openai_codex/async_client.py",
+      "openai_codex/client.py",
+      "openai_codex/errors.py",
+      "openai_codex/generated/__init__.py",
+      "openai_codex/generated/notification_registry.py",
+      "openai_codex/generated/v2_all.py",
+      "openai_codex/models.py",
+      "openai_codex/retry.py",
+      "openai_codex/types.py"
+    ],
+    "artifacts": [
+      {
+        "name": "openai_codex-0.0.0.dev0-py3-none-any.whl",
+        "size": 81382,
+        "sha256": "985926e242ab9570492240b0813ccaca9d7ae02d3739346e28329e6a0b590e4c"
+      },
+      {
+        "name": "openai_codex-0.0.0.dev0.tar.gz",
+        "size": 73471,
+        "sha256": "d67e60f01dda3ec0bd1571f43d7fff9614788b9cded8ee9813ca3f7e884cd608"
+      }
+    ]
+  },
+  "limits": {
+    "full_suite_python": "3.13.12",
+    "python_3_12_scope": "original contract generation test only, on local Python 3.12.3",
+    "ci_workflow": "python:3.12-slim, uv 0.11.3; CI status is not represented by local results",
+    "local_uv": "0.11.19",
+    "real_codex_integration_opt_in": false,
+    "python_3_10_or_3_11_execution": false,
+    "production_qualification": false
+  }
+}

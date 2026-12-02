@@ -1,0 +1,96 @@
+{
+  "original_sync_terminal": {
+    "at_unix_ms": 1796192532524,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 124,
+    "job_id": "1a2354f75f6-50d7-2060",
+    "launch_nonce": "71a94c5e3b42670c1de3fd73e037b48a",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 573,
+        "stored": 573
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "timed_out",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": true
+  },
+  "original_sync_output": "Using CPython 3.13.12\nCreating virtual environment at: .venv\n   Building openai-codex @ file:///home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python\n      Built openai-codex @ file:///home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python\nDownloading pygments (1.2MiB)\nDownloading black (2.0MiB)\nDownloading ruff (10.8MiB)\nDownloading pydantic-core (2.0MiB)\nDownloading openai-codex-cli-bin (114.4MiB)\n Downloaded pygments\n Downloaded black\n Downloaded pydantic-core\n Downloaded ruff\n",
+  "official_download": {
+    "source_url": "https://files.pythonhosted.org/packages/f2/e4/5e4fb0f61ca90c2bb42a8823e08fe05957c54591d1e161c56a93d27d565d/openai_codex_cli_bin-0.147.0-py3-none-manylinux_2_17_x86_64.whl",
+    "locked_sha256": "cb3907d633cda87c4b68b47ff4979e6054c02a08c41b15aa2e9a689558a61074",
+    "actual_sha256": "cb3907d633cda87c4b68b47ff4979e6054c02a08c41b15aa2e9a689558a61074",
+    "size": 119921665,
+    "path": "/tmp/python-sdk-runtime-84ee/openai_codex_cli_bin-0.147.0-py3-none-manylinux_2_17_x86_64.whl",
+    "reused_verified_file": false,
+    "started_at": "2026-12-02T06:22:50.674475+00:00",
+    "finished_at": "2026-12-02T06:25:09.659766+00:00",
+    "elapsed_seconds": 138.98529383097775
+  },
+  "desktop_transfer_verification": {
+    "size": 119921665,
+    "sha256": "cb3907d633cda87c4b68b47ff4979e6054c02a08c41b15aa2e9a689558a61074",
+    "path": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/wheels/openai_codex_cli_bin-0.147.0-py3-none-manylinux_2_17_x86_64.whl",
+    "verified_against": "sdk/python/uv.lock",
+    "source": "rog-ts:/tmp/python-sdk-runtime-84ee/openai_codex_cli_bin-0.147.0-py3-none-manylinux_2_17_x86_64.whl"
+  },
+  "runtime_install_py313": {
+    "command": [
+      "/home/qian-qi/python-sdk-build-tools-84ee-tools/bin/uv",
+      "pip",
+      "install",
+      "--python",
+      "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python/.venv/bin/python",
+      "--no-index",
+      "--find-links",
+      "/home/qian-qi/python-sdk-build-tools-84ee-evidence/wheels",
+      "--no-deps",
+      "openai-codex-cli-bin==0.147.0"
+    ],
+    "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python",
+    "started_at": "2026-12-02T06:26:16.676851+00:00",
+    "finished_at": "2026-12-02T06:26:28.852456+00:00",
+    "exit_code": 0,
+    "log": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/runtime-offline-install.log"
+  },
+  "runtime_install_py312": {
+    "command": [
+      "/home/qian-qi/python-sdk-build-tools-84ee-tools/bin/uv",
+      "pip",
+      "install",
+      "--python",
+      "/home/qian-qi/python-sdk-build-tools-84ee-py312/bin/python",
+      "--no-index",
+      "--find-links",
+      "/home/qian-qi/python-sdk-build-tools-84ee-evidence/wheels",
+      "--no-deps",
+      "openai-codex-cli-bin==0.147.0"
+    ],
+    "cwd": "/home/qian-qi/python-sdk-build-tools-84ee-worktree/sdk/python",
+    "started_at": "2026-12-02T06:58:13.973748+00:00",
+    "finished_at": "2026-12-02T06:58:14.205825+00:00",
+    "exit_code": 0,
+    "log": "/home/qian-qi/python-sdk-build-tools-84ee-evidence/py312-runtime-offline-install.log"
+  }
+}
