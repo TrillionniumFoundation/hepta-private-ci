@@ -1,5 +1,5 @@
 {
-  "schema": "hepta.b49.postprocessing-status.v2",
+  "schema": "hepta.b49.postprocessing-status.v3",
   "matrix_audit": {
     "status": "COMPLETED_REPORT_READ",
     "source_commit": "af581298d15183b7355646ef81a12f345bc29b8e",
@@ -30,7 +30,7 @@
     "status": "EXACT_FARKAS_INNER_AND_RELAXED_MATHEMATICAL_OUTER",
     "safe_evidence_commit": "132f5cb898dd3bae729b478f46e397a51cc07bad"
   },
-  "record_scope": "Updated after authoritative certificate and support completion. Prior transport failures and the original numerical result are preserved in history; the earlier archive launch remains UNKNOWN.",
+  "record_scope": "Updated after exact terminal-sign proof, independent cached-feature diagnosis and a distinct verified private archive. The original proposal result and initial archive UNKNOWN record remain unchanged.",
   "exact_support_diagnosis": {
     "source_commit": "a9022e2101e4882774aecd5685f635f7790f5362",
     "job_id": "1a2379274ae-e37d-a18",
@@ -42,5 +42,78 @@
     "unbounded_ideal_outer_rhs_upward_f64": -0.31920857508389117,
     "terminal_subsupport_inseparability_not_established": true,
     "native_program_impossibility_certified": false
+  },
+  "all_terminal_sign_study": {
+    "source_commit": "a6140ae7104750e0e49a826b7f41b2713301a9ba",
+    "job_id": "1a2379b341f-e37d-ab1",
+    "authoritative_state": "succeeded",
+    "exit_code": 0,
+    "additional_solver_calls": 1,
+    "status": "EXACT_STRICT_TERMINAL_SIGN_INSEPARABLE",
+    "positive_rational_support_rows": 50,
+    "exact_stationarity_columns": 49,
+    "private_result_sha256": "baa8ac10abefe2d3767e27ab915611cdfa7e5c9f3b903e58341664fbbdd3e5d8"
+  },
+  "cached_representation_diagnostic": {
+    "source_commit": "7c4c60544bd8e3f0d2ec4275c21a2c494c4830f9",
+    "job_id": "1a237a398e5-e37d-b24",
+    "status": "COMPLETE_INDEPENDENT_PROOF_AND_REUSED_FEATURE_DIAGNOSTIC",
+    "solver_calls": 0,
+    "model_calls": 0,
+    "strict_terminal_sign_matches": 46107,
+    "wrong_signs": 0,
+    "ties": 0,
+    "minimum_signed_margin_downward_f64": 0.0000665790185575448,
+    "complete_Q_action_feasibility_claimed": false
+  },
+  "distinct_completed_evidence_archive": {
+    "status": "COMPLETE_PRIVATE_EVIDENCE_VERIFIED",
+    "archive": "original4324_belief_studies_complete.private.zip",
+    "bytes": 178923696,
+    "sha256": "ff0917a91e8201305eef096e1699574119fc95fed0d44ad831e2963f453d9808",
+    "package_manifest": {
+      "bytes": 219968,
+      "sha256": "0f7c50e6911dbefd3e4303e5b32d0a9c8b4c0d70fb9f992f9639368e55cc12a6"
+    },
+    "logical_files": 540,
+    "unique_objects": 496,
+    "scope_results": {
+      "original_proposal": {
+        "status": "NUMERICAL_NO_ENDPOINT_UNPROVEN",
+        "result_sha256": "1cd23bc7f6c673883c54e77959bedcb72d40445338ff809c24ed92a0ceca63d7"
+      },
+      "certificate": {
+        "status": "EXACT_FARKAS_INNER_AND_RELAXED_MATHEMATICAL_OUTER",
+        "result_sha256": "acc8f2c4e0d77a237636690eecb6f37eabbf1b43e94906f8372f3f9575587701"
+      },
+      "support": {
+        "status": "COMPLETE_EXACT_SUPPORT_DIAGNOSTIC",
+        "result_sha256": "ec08e583d1a3b6dafe03419bd1a189eb07b997fb95ff5546834f416bac54e9fd"
+      },
+      "terminal_sign": {
+        "status": "EXACT_STRICT_TERMINAL_SIGN_INSEPARABLE",
+        "result_sha256": "baa8ac10abefe2d3767e27ab915611cdfa7e5c9f3b903e58341664fbbdd3e5d8"
+      },
+      "representation": {
+        "status": "COMPLETE_INDEPENDENT_PROOF_AND_REUSED_FEATURE_DIAGNOSTIC",
+        "result_sha256": "09a94fb1ff28c3f1a47d78e36846536c4a860478cf072578f6dfd1f294d761bd"
+      },
+      "upstream_selected_row": {
+        "status": "EXACT_SELECTED_ROW_OUTER_EMPTY",
+        "result_sha256": "8fddfb28684b200841a8534ae23a0528c9b074a693ef4afc5b5cadc768db9873"
+      }
+    },
+    "crc_and_sha256_verified_for_every_object": true,
+    "all_source_files_reverified_after_archive": true,
+    "new_solver_calls": 0,
+    "new_model_calls": 0,
+    "new_native_calls": 0,
+    "new_owner_calls": 0,
+    "new_worlds": 0,
+    "prior_unknown_job_replayed": false,
+    "cpu_seconds": 7.488598669,
+    "wall_seconds": 8.332720608043019,
+    "source_commit": "7f839380c3e1ddaa5d837f8ed9c1e18489715770",
+    "job_id": "1a237ab1a5a-e37d-b9d"
   }
 }
