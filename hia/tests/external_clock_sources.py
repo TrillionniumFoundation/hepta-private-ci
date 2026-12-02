@@ -4,16 +4,23 @@ import json
 from pathlib import Path
 import re
 import shutil
+import stat
 import subprocess
 import tempfile
 
 from datetime_calendar_oracle.custody import require
-from external_clock_platform_sources import PATHS as PLATFORM_PATHS, history as platform_history, project as platform_project
+from external_clock_platform_sources import PATHS as PLATFORM_PATHS, history as platform_history, identity as platform_identity, project as platform_project
 
 ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = "756f7a31ad4373809a00da65a91ba1ca4571f6cb"
 CLOCK = "codex-rs/app-server/src/current_time.rs"
 PROTOCOL = "codex-rs/app-server-protocol/src/protocol/v2/current_time.rs"
+CATALOG_PARENT = "codex-rs/app-server/tests/suite/v2/plugin_list.rs"
+CATALOG_TESTS = "codex-rs/app-server/tests/suite/v2/plugin_list_tests.rs"
+CATALOG_PARENT_SHA256 = "246df87390d2db1d84cbfd8bc814f2b2f00e498c02c1186ee3762d44f07e877b"
+CATALOG_TESTS_SHA256 = "7c405472e4bc974033e035a317a8a1803e49897f8036693ac2b27bd94af9f204"
+CATALOG_MODULE = b'#[cfg(test)]\n#[path = "plugin_list_tests.rs"]\nmod plugin_list_tests;\n\n'
+CATALOG_TEST_PREFIX = b'use super::*;\n\n'
 MODULE = '''#[cfg(feature = "hia-native")]
 #[path = "../../../hia/external_clock.rs"]
 mod hia_external_clock;
@@ -69,6 +76,35 @@ def inverse(path, text):
     return replace_once(text, NATIVE_RESPONSE + DEFAULT_RESPONSE, ORIGINAL_RESPONSE)
 
 
+def capture_catalog_tests(root):
+    source = root / CATALOG_TESTS
+    require(source.is_file() and not source.is_symlink()
+            and source.resolve(strict=True) == source.absolute(),
+            "catalog helper tests must be a physical regular file")
+    a = source.lstat()
+    require(stat.S_ISREG(a.st_mode) and a.st_mode & 0o111 == 0,
+            "catalog helper test source mode differs")
+    data = source.read_bytes()
+    b = source.lstat()
+    fields = ("st_dev", "st_ino", "st_mode", "st_size", "st_mtime_ns", "st_ctime_ns", "st_nlink")
+    require(tuple(getattr(a, k) for k in fields) == tuple(getattr(b, k) for k in fields),
+            "catalog helper tests changed during capture")
+    require(hashlib.sha256(data).hexdigest() == CATALOG_TESTS_SHA256
+            and data.startswith(CATALOG_TEST_PREFIX), "catalog helper test source differs")
+    return data
+
+
+def restore_catalog_parent(data, tests):
+    require(hashlib.sha256(data).hexdigest() == CATALOG_PARENT_SHA256
+            and data.count(CATALOG_MODULE) == 1, "catalog split parent source differs")
+    require(hashlib.sha256(tests).hexdigest() == CATALOG_TESTS_SHA256
+            and tests.startswith(CATALOG_TEST_PREFIX), "catalog helper test source differs")
+    restored = data.replace(CATALOG_MODULE, tests[len(CATALOG_TEST_PREFIX):] + b'\n', 1)
+    require(platform_identity(restored) == platform_history()["files"][CATALOG_PARENT]["after"],
+            "catalog split does not reconstruct previous qualified physical source")
+    return restored
+
+
 def source_custody(original_repo, platform_report=None):
     scopes = ['codex-rs/app-server/src', 'codex-rs/app-server/tests']
     raw = subprocess.check_output(['git', '-C', str(original_repo), 'ls-tree', '-rz', REFERENCE, '--', *scopes])
@@ -82,13 +118,25 @@ def source_custody(original_repo, platform_report=None):
             require(mode == '100644' and kind == 'blob', "original app-server source mode differs")
             entries[name.decode()] = blob
     current = {str(path.relative_to(ROOT)) for scope in scopes for path in (ROOT / scope).rglob('*.rs')}
-    require(current == set(entries), "complete original app-server Rust inventory differs")
+    require(CATALOG_TESTS not in entries and current == set(entries) | {CATALOG_TESTS},
+            "complete original app-server Rust inventory differs")
+    catalog_tests = capture_catalog_tests(ROOT)
+    if platform_report is not None:
+        platform_report.append({'path': CATALOG_TESTS, 'physical': platform_identity(catalog_tests),
+                                'kind': 'exact_additional_catalog_helper_tests'})
     inventory, sources = [], {}
     for path, blob in sorted(entries.items()):
         source = ROOT / path
         require(source.is_file() and not source.is_symlink() and source.stat().st_mode & 0o111 == 0,
                 'original app-server source is not a regular non-executable file: ' + path)
-        data, platform = platform_project(path, source.read_bytes())
+        physical = source.read_bytes()
+        data = restore_catalog_parent(physical, catalog_tests) if path == CATALOG_PARENT else physical
+        data, platform = platform_project(path, data)
+        if path == CATALOG_PARENT:
+            require(platform is not None, "catalog source history missing")
+            platform = {**platform, 'previous_physical': platform['physical'],
+                        'physical': platform_identity(physical),
+                        'catalog_helper_tests': platform_identity(catalog_tests)}
         if platform is not None and platform_report is not None:
             platform_report.append(platform)
         original = inverse(path, data.decode()).encode()
@@ -143,8 +191,8 @@ def source_controls(original_repo):
     inventory, _, _ = source_custody(original_repo)
     results = [{'name': 'complete_unmodified_projection', 'passed': True}]
     with tempfile.TemporaryDirectory(prefix='codex-external-clock-source-controls-') as directory:
-        root = Path(directory)
-        for name in [row['path'] for row in inventory] + [PROTOCOL]:
+        root = Path(directory).resolve()
+        for name in [row['path'] for row in inventory] + [PROTOCOL, CATALOG_TESTS]:
             destination = root / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(producer / name, destination)
@@ -162,6 +210,8 @@ def source_controls(original_repo):
                 ('unrelated_source_changed', unrelated, (root / unrelated).read_bytes() + b'\n// changed\n'),
                 ('original_test_missing', test, None),
                 ('new_unlisted_source', 'codex-rs/app-server/src/external_clock_unlisted.rs', b'// unlisted\n'),
+                ('catalog_helper_tests_missing', CATALOG_TESTS, None),
+                ('catalog_helper_tests_byte_drift', CATALOG_TESTS, (root / CATALOG_TESTS).read_bytes() + b'\n'),
                 ('protocol_scalar_changed', PROTOCOL, (root / PROTOCOL).read_bytes().replace(b'current_time_at: i64', b'current_time_at: u64', 1)),
             ]
             for relative in sorted(PLATFORM_PATHS):
