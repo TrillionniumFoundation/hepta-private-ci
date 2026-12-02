@@ -4648,6 +4648,9 @@ fn cached_remote_catalog_plugin_ids(codex_home: &std::path::Path) -> Result<Vec<
     let mut plugin_ids = Vec::new();
     for entry in std::fs::read_dir(cache_dir)? {
         let path = entry?.path();
+        if !is_published_remote_catalog_file(&path) {
+            continue;
+        }
         let cached_catalog: serde_json::Value = serde_json::from_slice(&std::fs::read(path)?)?;
         let Some(plugins) = cached_catalog["plugins"].as_array() else {
             continue;
@@ -4668,12 +4671,69 @@ fn rewrite_cached_remote_catalog_fetched_at(
     fetched_at: chrono::DateTime<Utc>,
 ) -> Result<()> {
     let cache_dir = codex_home.join("cache/remote_plugin_catalog");
-    for entry in std::fs::read_dir(cache_dir)? {
+    for entry in std::fs::read_dir(&cache_dir)? {
         let path = entry?.path();
+        if !is_published_remote_catalog_file(&path) {
+            continue;
+        }
         let mut cached_catalog: serde_json::Value = serde_json::from_slice(&std::fs::read(&path)?)?;
         cached_catalog["fetched_at"] = serde_json::json!(fetched_at);
-        std::fs::write(path, serde_json::to_vec_pretty(&cached_catalog)?)?;
+        let mut tmp = tempfile::NamedTempFile::new_in(&cache_dir)?;
+        std::io::Write::write_all(&mut tmp, &serde_json::to_vec_pretty(&cached_catalog)?)?;
+        tmp.persist(path)?;
     }
+    Ok(())
+}
+
+fn is_published_remote_catalog_file(path: &std::path::Path) -> bool {
+    path.file_name()
+        .and_then(|name| name.to_str())
+        .and_then(|name| name.strip_suffix(".json"))
+        .is_some_and(|stem| stem.len() == 16 && stem.bytes().all(|byte| byte.is_ascii_hexdigit()))
+}
+
+#[test]
+fn catalog_fixture_temp_not_published() -> Result<()> {
+    let home = tempfile::tempdir()?;
+    let dir = home.path().join("cache/remote_plugin_catalog");
+    std::fs::create_dir_all(&dir)?;
+    let committed = dir.join("0123456789abcdef.json");
+    std::fs::write(&committed, r#"{"plugins":[{"id":"old"}]}"#)?;
+    let temp = dir.join(".tmpUnpublished");
+    let pending = r#"{"plugins":[{"id":"new"}],"fetched_at":"2026-12-02T00:00:00Z"}"#;
+    std::fs::write(&temp, pending)?;
+    assert_eq!(cached_remote_catalog_plugin_ids(home.path())?, vec!["old"]);
+    let at = "2026-12-01T00:00:00Z".parse::<chrono::DateTime<Utc>>()?;
+    rewrite_cached_remote_catalog_fetched_at(home.path(), at)?;
+    assert_eq!(std::fs::read_to_string(&temp)?, pending);
+    let committed: serde_json::Value = serde_json::from_slice(&std::fs::read(committed)?)?;
+    assert_eq!(committed["fetched_at"], "2026-12-01T00:00:00Z");
+    Ok(())
+}
+#[test]
+fn catalog_fixture_partial_temp_not_parsed() -> Result<()> {
+    let home = tempfile::tempdir()?;
+    let dir = home.path().join("cache/remote_plugin_catalog");
+    std::fs::create_dir_all(&dir)?;
+    std::fs::write(
+        dir.join("0123456789abcdef.json"),
+        r#"{"plugins":[{"id":"old"}]}"#,
+    )?;
+    let temp = dir.join(".tmpPartial");
+    std::fs::write(&temp, b"{")?;
+    assert_eq!(cached_remote_catalog_plugin_ids(home.path())?, vec!["old"]);
+    rewrite_cached_remote_catalog_fetched_at(home.path(), Utc::now())?;
+    assert_eq!(std::fs::read(&temp)?, b"{");
+    Ok(())
+}
+#[test]
+fn catalog_fixture_committed_corrupt_still_rejected() -> Result<()> {
+    let home = tempfile::tempdir()?;
+    let dir = home.path().join("cache/remote_plugin_catalog");
+    std::fs::create_dir_all(&dir)?;
+    std::fs::write(dir.join("0123456789abcdef.json"), b"{")?;
+    assert!(cached_remote_catalog_plugin_ids(home.path()).is_err());
+    assert!(rewrite_cached_remote_catalog_fetched_at(home.path(), Utc::now()).is_err());
     Ok(())
 }
 
