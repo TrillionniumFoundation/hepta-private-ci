@@ -6,6 +6,7 @@ use crate::CellHeadFitSampleV1;
 use crate::CellHeadRidgePlanV1;
 use crate::MAX_CELL_HEAD_Q24_V1;
 use crate::SharedFeatureBatchV1;
+use crate::canonical_shared_encoder_space_digest_v1;
 use crate::cell_head_ridge::validate_samples;
 
 /// Both batches must be produced by their actual shared Encoder owners. They
@@ -60,7 +61,9 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
         if definition.cell_id != *head.cell_id()
             || runtime.head_digest != head.head_digest()
             || runtime.weights_digest != Digest32::of_bytes(&parent_bytes)
-            || runtime.encoder_digest != head.encoder_digest()
+            || canonical_shared_encoder_space_digest_v1(runtime)
+                .map_err(|_| CellExecutionError::IncompatibleBundle)?
+                != head.encoder_digest()
             || runtime.generation != head.generation()
             || runtime.input_feature_dimension != head.input_width()
         {
