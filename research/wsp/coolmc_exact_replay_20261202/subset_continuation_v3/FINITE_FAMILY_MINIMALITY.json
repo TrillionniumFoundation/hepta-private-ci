@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.coolmc.registered-subset-minimality.v1",
+  "registered_rows": [
+    2,
+    6,
+    7,
+    8,
+    9,
+    17
+  ],
+  "registered_changes": "second linear layer column14: F32 -2 to -1; all other words unchanged",
+  "number_of_subsets": 64,
+  "accepted_masks": [
+    31,
+    63
+  ],
+  "truth_table_formula": "accepted(mask) iff (mask & 31) == 31",
+  "formula_verified_on_all64": true,
+  "minimum_hamming_weight": 5,
+  "unique_minimum_mask": 31,
+  "selected_rows": [
+    2,
+    6,
+    7,
+    8,
+    9
+  ],
+  "row17_not_required_for_registered_acceptance": true,
+  "claim_limit": "Complete enumeration proves minimality only within these 64 predeclared edits. It does not prove global parameter minimality or equal policy on all states.",
+  "exact_selected_l2_squared": 5,
+  "exact_original12_l2_squared": 12,
+  "all64_source_sha256": "8555583ac4adc77b35b886623c61afd9fba535cda41fa31383a8e38d79330185",
+  "new_model_forwards_for_this_derivation": 0,
+  "new_value_solves_for_this_derivation": 0
+}
