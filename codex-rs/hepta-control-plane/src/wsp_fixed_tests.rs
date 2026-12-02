@@ -123,7 +123,7 @@ fn directed_affine_math_is_distinct_from_both_point_rounding_profiles() {
 fn affine_and_interval_composition_reject_overflow() {
     let maximum = WeightQ32Interval::point(FixedQ32::from_raw(i64::MAX));
     assert_eq!(
-        maximum.add(WeightQ32Interval::point(FixedQ32::ONE)),
+        maximum.checked_add(WeightQ32Interval::point(FixedQ32::ONE)),
         Err(WeightNumericError::Overflow)
     );
     assert_eq!(
@@ -132,7 +132,7 @@ fn affine_and_interval_composition_reject_overflow() {
     );
     let minimum = WeightQ32Interval::point(FixedQ32::from_raw(i64::MIN));
     assert_eq!(
-        minimum.subtract(WeightQ32Interval::point(FixedQ32::ONE)),
+        minimum.checked_sub(WeightQ32Interval::point(FixedQ32::ONE)),
         Err(WeightNumericError::Overflow)
     );
 }

@@ -125,7 +125,7 @@ impl WeightQ32Interval {
         )
     }
 
-    pub fn add(self, other: Self) -> Result<Self, WeightNumericError> {
+    pub fn checked_add(self, other: Self) -> Result<Self, WeightNumericError> {
         Self::new(
             self.lower
                 .checked_add(other.lower)
@@ -136,7 +136,7 @@ impl WeightQ32Interval {
         )
     }
 
-    pub fn subtract(self, other: Self) -> Result<Self, WeightNumericError> {
+    pub fn checked_sub(self, other: Self) -> Result<Self, WeightNumericError> {
         Self::new(
             self.lower
                 .checked_sub(other.upper)

@@ -518,8 +518,8 @@ fn apply_priced_work(
             NormalizationPart::Cost,
         )?;
         interval = match direction {
-            AxisDirection::Maximize => interval.subtract(normalized)?,
-            AxisDirection::Minimize => interval.add(normalized)?,
+            AxisDirection::Maximize => interval.checked_sub(normalized)?,
+            AxisDirection::Minimize => interval.checked_add(normalized)?,
         };
     }
     Ok(interval)

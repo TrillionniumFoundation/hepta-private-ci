@@ -28,7 +28,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: 32
       - name: Bind source
         shell: bash
         env:
@@ -36,6 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$QUALIFIED_SOURCE_SHA"
+          git cat-file -e ca038cae022d5371b6ee0a44c333d221d03c002c^{commit}
           mkdir -p "$RUNNER_TEMP/wsp-ndu-adapter"
           git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/wsp-ndu-adapter/source.txt"
       - name: Install pinned Rust
@@ -72,7 +73,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          just test --locked -p codex-hepta-control-plane --retries 0 --test-threads 2 --no-fail-fast 2>&1 | tee "$RUNNER_TEMP/wsp-ndu-adapter/nextest.log"
+          just test --locked -p codex-hepta-control-plane --retries 0 --test-threads 2 2>&1 | tee "$RUNNER_TEMP/wsp-ndu-adapter/nextest.log"
       - name: Record exact final source
         if: always()
         shell: bash
