@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.belief-oracle-affine-separability.v1",
+  "status": "PRE_EXECUTION_SOURCE_FREEZE",
+  "question": "Is every stored posterior direction linearly separable from the frozen H49 with an unrestricted real affine Belief logit?",
+  "input_capsule": "../wsp3fa-representation-alias-v1/INPUTS_ORIGINAL128.zip",
+  "input_capsule_bytes": 47087195,
+  "input_capsule_sha256": "64ad017c4aa68eb7a6bb6ea7edc7eef34c3e7776bb9d2878cac9035fc3d3da3e",
+  "input_manifest": "../wsp3fa-representation-alias-v1/INPUT_MANIFEST.json",
+  "input_manifest_sha256": "9507719b891ef41cfbad9fb1f9a8fdf06e162684da04069450ae97456d2dc5fb",
+  "worlds": 128,
+  "states": 59256,
+  "labels": "Oracle stored posterior > or < exactly0.5; omit exactly-tied posterior states only. Not X83 interval-admitted labels.",
+  "constraints": "y*H*w + xi >=1, w49 unrestricted, xi>=0; minimize xi; no normbox, sparsity or desired continuation policy.",
+  "solver": {
+    "method": "highs-ds",
+    "maximum_calls": 1,
+    "options": {
+      "disp": true,
+      "presolve": true,
+      "time_limit": 60,
+      "maxiter": 10000,
+      "primal_feasibility_tolerance": 1e-9,
+      "dual_feasibility_tolerance": 1e-9,
+      "threads": 1,
+      "parallel": false,
+      "random_seed": 0
+    }
+  },
+  "certificate": {
+    "positive": "Exact common-denominator integer dot products, min signed margin strictly positive on every retained state.",
+    "negative": "One deterministic exact RREF recovery from positive returned dual support, maximum128 rows; every coefficient>=0 and all49 weighted-coordinate sums zero plus coefficient sum1 verified independently.",
+    "no_numeric_status_as_proof": true,
+    "negative_scope": "Real affine strict separator, not a complete F64 program exclusion.",
+    "second_solve": false,
+    "rescaling_or_endpoint_search": false,
+    "resolution_order": "Check the single returned primal first; only if no exact positive certificate was found, attempt one exact recovery from its returned dual. No second solve or alternative support search."
+  },
+  "resources": {
+    "cpu_seconds": 180,
+    "wall_seconds": 360,
+    "supervisor_seconds": 420,
+    "cpu_quota_percent": 100,
+    "memory_bytes": 2147483648,
+    "min_free_bytes": 1073741824,
+    "artifact_bytes": 134217728
+  },
+  "runtime": {
+    "status": "METADATA_ONLY_NO_SOLVER_OR_FORWARD",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "python_executable": {
+      "path": "/usr/bin/python3",
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "libc": [
+      "glibc",
+      "2.43"
+    ],
+    "machine": "x86_64",
+    "rounding_mode": 0,
+    "modules": {
+      "scipy.optimize._highspy._core": {
+        "file": {
+          "path": "/usr/lib/python3/dist-packages/scipy/optimize/_highspy/_core.cpython-314-x86_64-linux-gnu.so",
+          "bytes": 3982848,
+          "sha256": "dcb888e12421b0e5957ade6d11be50bdc8b41f839cdd109dd3432b83fe084898"
+        },
+        "version_symbols": {
+          "HIGHS_VERSION_MAJOR": "1",
+          "HIGHS_VERSION_MINOR": "8",
+          "HIGHS_VERSION_PATCH": "0"
+        }
+      },
+      "scipy.optimize._highspy._highs_wrapper": {
+        "file": {
+          "path": "/usr/lib/python3/dist-packages/scipy/optimize/_highspy/_highs_wrapper.py",
+          "bytes": 11294,
+          "sha256": "c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303"
+        },
+        "version_symbols": {}
+      },
+      "scipy.optimize._milp": {
+        "file": {
+          "path": "/usr/lib/python3/dist-packages/scipy/optimize/_milp.py",
+          "bytes": 15229,
+          "sha256": "f8ae2ea0cfe2f698fd19fcd5bd2e70e17fc4a1acc3117054f52cab584e7b0683"
+        },
+        "version_symbols": {}
+      },
+      "numpy._core._multiarray_umath": {
+        "file": {
+          "path": "/usr/lib/python3/dist-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+          "bytes": 9270336,
+          "sha256": "ed49278029e17db9fc349d4181a2ee5a064a86bbb1241141592b8653824fd102"
+        },
+        "version_symbols": {}
+      },
+      "scipy.optimize._linprog": {
+        "file": {
+          "path": "/usr/lib/python3/dist-packages/scipy/optimize/_linprog.py",
+          "bytes": 30262,
+          "sha256": "4c697d93d22887e8601d882d9dd37904d714e2fa9fa599bcc2144ad9fe1e8504"
+        },
+        "version_symbols": {}
+      },
+      "scipy.optimize._linprog_highs": {
+        "file": {
+          "path": "/usr/lib/python3/dist-packages/scipy/optimize/_linprog_highs.py",
+          "bytes": 17142,
+          "sha256": "e3dd49b7bf9809018a3346109d681d32961854a67cb4100f0c509d5fdfb5bc63"
+        },
+        "version_symbols": {}
+      }
+    },
+    "options_source": {
+      "path": "/home/qian-qi/.local/share/hepta-wsp/workloads/neuron3fa-b49-sign-then-q-v1/safe_union_milp_v1/SCIPY_MILP_OPTIONS.readonly.py",
+      "bytes": 3088,
+      "sha256": "0a1740ea718327d86539b1a5f84e5a57ba7af07aba970b9c97e8a15004ae6851"
+    },
+    "packages": "libblas3\t3.12.1-7ubuntu1\nliblapack3\t3.12.1-7ubuntu1\npython3-numpy\t1:2.3.5+ds-3ubuntu1\npython3-scipy\t1.16.3-4build1\n",
+    "packages_stderr": "",
+    "environment_receipt_sha256": "a5f824a8de54061093192627e40cc9739e0a950dce1d23a1a4b39deb8f825df0"
+  },
+  "new_model_forwards": 0,
+  "new_neural_checkpoints": 0,
+  "gradient_training_steps": 0,
+  "fresh512_accessed": false,
+  "final1024_accessed": false,
+  "production_adoption": false,
+  "independent_checks": "Every accepted certificate must be rechecked from immutable input rows without trusting the numerical solver or RREF state.",
+  "neural_backend_head_forward_calls": 0,
+  "exact_affine_certificate_dot_rows": "Up to every retained oracle-labeled state for the single returned primal; counted separately and included in measured CPU cost."
+}
