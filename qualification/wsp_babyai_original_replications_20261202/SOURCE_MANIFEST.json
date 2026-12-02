@@ -1,0 +1,79 @@
+{
+  "arms": [
+    {
+      "arm": "original101_f1_full",
+      "artifact": "ORIGINAL101_F1_INDEPENDENT_EVIDENCE.zip",
+      "code_bytes_within_original_cap": true,
+      "driver": {
+        "bytes": 22747,
+        "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-methods-recovery-20261202-v1/independent_original_replications_v1/source/driver_f1.py",
+        "sha256": "342185c9156692d4c4726845ae7ed6ab6fda8bf1ee56aa162fcae67b488ab885"
+      },
+      "expected_steps": 600,
+      "extra_artifact": "PACK_RECEIPT.json",
+      "method": "f1_full",
+      "run": {
+        "bytes": 77,
+        "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-methods-recovery-20261202-v1/independent_original_replications_v1/source/RUN_f1.json",
+        "sha256": "6876654a3ef6ff08fef16daa2c91f1784f7b99a62af0f865e731fb5ffe343a44"
+      },
+      "source_bundle": {
+        "bytes": 294596,
+        "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-methods-recovery-20261202-v1/independent_original_replications_v1/source/sources_f1.json.gz",
+        "sha256": "678465321f6aa9cd9c2960b8656e138dde5805c694f0df278d259bac84ec8b76"
+      },
+      "source_bundle_sha256": "adb04c332a987c794f4e46b6867f2462dfd6eb28ef195b7c9acbba3bbb64e875",
+      "task_key": "wsp3fa-babyai-original-f1-independent-20261202-v1"
+    },
+    {
+      "arm": "original101_ft_full_lwf",
+      "artifact": "ORIGINAL101_LWF_INDEPENDENT_EVIDENCE.zip",
+      "code_bytes_within_original_cap": true,
+      "driver": {
+        "bytes": 22755,
+        "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-methods-recovery-20261202-v1/independent_original_replications_v1/source/driver_lwf.py",
+        "sha256": "b62c39a8a8669feb9a5210b56ec51bdb3b445057096aace8dbf05eaef57f77bb"
+      },
+      "expected_steps": 1200,
+      "extra_artifact": "PACK_RECEIPT.json",
+      "method": "ft_full_lwf",
+      "run": {
+        "bytes": 81,
+        "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-methods-recovery-20261202-v1/independent_original_replications_v1/source/RUN_lwf.json",
+        "sha256": "4e02b789bef7ef3e2148b83b758608521eb628eace92bfa112397a0848868430"
+      },
+      "source_bundle": {
+        "bytes": 294596,
+        "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-methods-recovery-20261202-v1/independent_original_replications_v1/source/sources_lwf.json.gz",
+        "sha256": "43aafc700db7ac11c92ad7eaf7a9e15482227b05a1d2d126db734f3466416628"
+      },
+      "source_bundle_sha256": "4e65b7d8ff93d77d58697f1f0518d8394fdb389314840a936be9aad063a989b2",
+      "task_key": "wsp3fa-babyai-original-lwf-independent-20261202-v1"
+    }
+  ],
+  "input_assets": [
+    {
+      "bytes": 294596,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-methods-recovery-20261202-v1/independent_original_replications_v1/source/sources_f1.json.gz",
+      "remote_path": "/content/hepta_wsp3fa_original_repl_20261202_v1__sources_f1.json.gz",
+      "sha256": "678465321f6aa9cd9c2960b8656e138dde5805c694f0df278d259bac84ec8b76",
+      "uncompressed_bytes": 1173985,
+      "uncompressed_sha256": "adb04c332a987c794f4e46b6867f2462dfd6eb28ef195b7c9acbba3bbb64e875"
+    },
+    {
+      "bytes": 294596,
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-methods-recovery-20261202-v1/independent_original_replications_v1/source/sources_lwf.json.gz",
+      "remote_path": "/content/hepta_wsp3fa_original_repl_20261202_v1__sources_lwf.json.gz",
+      "sha256": "43aafc700db7ac11c92ad7eaf7a9e15482227b05a1d2d126db734f3466416628",
+      "uncompressed_bytes": 1173989,
+      "uncompressed_sha256": "4e65b7d8ff93d77d58697f1f0518d8394fdb389314840a936be9aad063a989b2"
+    }
+  ],
+  "new_model_forward_calls": 0,
+  "new_optimizer_steps": 0,
+  "original_wrapper_sha256": "57533133b4ee29f93216de8b22d48288bde39a042aae12f31c6021e5bc56759e",
+  "remote_input_prefix": "/content/hepta_wsp3fa_original_repl_20261202_v1__",
+  "runtime_anchor": "/content/hepta_wsp3fa_original_repl_20261202_v1__runtime_identity.json",
+  "schema": "hepta.babyai.colab.replication.source.v1",
+  "science_unchanged": true
+}

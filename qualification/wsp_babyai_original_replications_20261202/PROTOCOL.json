@@ -1,0 +1,275 @@
+{
+  "schema": "hepta.babyai.independent-original-replications.protocol.v1",
+  "status": "SOURCE_FREEZE_CANDIDATE_NO_ALLOCATION_OR_FORWARD",
+  "objective": "Complete the two unavailable original101 training families under the original frozen algorithms/grid/selector before any final1024 policy evaluation.",
+  "new_experiment_id": "wsp3fa-babyai-original-independent-replications-20261202-v1",
+  "original_experiment_id": "hepta-wsp3fa-babyai-fairtrain-20261201-v1",
+  "original_protocol": {
+    "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/work/PROTOCOL.json",
+    "sha256": "6954e9466ab2f0811ba60bba6300493a6ac1cc7540dac6c5ccfd89f18f4c2fa9"
+  },
+  "science_source": {
+    "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/work/train_science.py",
+    "sha256": "146f7cc8b01d0dd02ae39169e786429dcd6c0596b389fd7f42b8d32265b84bee",
+    "policy": "Reuse bytes unchanged."
+  },
+  "seeds": {
+    "sha256": "934a6b51bb539d7963dcdf8d0dcd68d0bf04bbdd1d302b46cd67c3d688abf31e",
+    "development": [
+      4100000,
+      4100127
+    ],
+    "final_sealed": [
+      4200000,
+      4201023
+    ],
+    "final_worlds_allowed": 0
+  },
+  "historical_status": {
+    "original01": {
+      "status": "RECOVERED_COMPLETE_VERIFIED_NO_RETRAIN",
+      "report_sha256": "4ec2f81873db4c038e041bae856dce61ed8e7dad0721693218948104b229a5ca",
+      "model_sha256": "20d020f2809462a72abd8d24b2286beeb08d74fe8fe680d1725efa25a295006e",
+      "canonical_sha256": "39e6c0d1d94c85ae55ae400631e2b6be8b393828d4ea5da672c996d2d92bd481"
+    },
+    "original02": {
+      "request": "wsp3fa20261201trn02",
+      "status": "UNKNOWN_MAY_HAVE_BEEN_SENT",
+      "remote_effect_unknown": true,
+      "kernel_id": null,
+      "notebook_version": null,
+      "reconciliation_sha256": "0969d2cadf090c0a7b0ae09703c61fbc7086aa14d23c951592b669a26ddbb1a7",
+      "no_resubmission": true
+    },
+    "original03": {
+      "job_id": "43a8c2ed-13c4-4323-b5cd-7202e09a655e",
+      "status": "FAILED_CHILD_TIMEOUT_THEN_FIXED_RUNTIME_NO_LONGER_EXISTS",
+      "terminal_artifact_sha256": "c11fa8e4cc2f124d760505d6cab3fed1924a2022dbe99abf26d2b849b0623b7f",
+      "no_resubmission_or_rebind": true
+    },
+    "same_rule04_05_06": "Already complete and independently audited; no new fitting."
+  },
+  "scientific_arms": [
+    {
+      "arm": "original101_f1_full",
+      "run": {
+        "mode": "train",
+        "information": "original101",
+        "method": "f1_full"
+      },
+      "configurations": [
+        {
+          "lr": 0.00001,
+          "steps": 10
+        },
+        {
+          "lr": 0.00001,
+          "steps": 30
+        },
+        {
+          "lr": 0.00001,
+          "steps": 100
+        },
+        {
+          "lr": 0.00001,
+          "steps": 300
+        },
+        {
+          "lr": 0.0001,
+          "steps": 10
+        },
+        {
+          "lr": 0.0001,
+          "steps": 30
+        },
+        {
+          "lr": 0.0001,
+          "steps": 100
+        },
+        {
+          "lr": 0.0001,
+          "steps": 300
+        }
+      ],
+      "trajectories": 2,
+      "optimizer_steps": 600,
+      "fullbatch_training_row_visits": 60600,
+      "checkpoint_loss_extra_forward_rows": 808,
+      "old_teacher_forward_rows": 0,
+      "task_key": "wsp3fa-babyai-original-f1-independent-20261202-v1"
+    },
+    {
+      "arm": "original101_ft_full_lwf",
+      "run": {
+        "mode": "train",
+        "information": "original101",
+        "method": "ft_full_lwf"
+      },
+      "configurations": [
+        {
+          "weight": 1,
+          "lr": 0.00001,
+          "steps": 30
+        },
+        {
+          "weight": 1,
+          "lr": 0.00001,
+          "steps": 300
+        },
+        {
+          "weight": 1,
+          "lr": 0.0001,
+          "steps": 30
+        },
+        {
+          "weight": 1,
+          "lr": 0.0001,
+          "steps": 300
+        },
+        {
+          "weight": 10,
+          "lr": 0.00001,
+          "steps": 30
+        },
+        {
+          "weight": 10,
+          "lr": 0.00001,
+          "steps": 300
+        },
+        {
+          "weight": 10,
+          "lr": 0.0001,
+          "steps": 30
+        },
+        {
+          "weight": 10,
+          "lr": 0.0001,
+          "steps": 300
+        }
+      ],
+      "trajectories": 4,
+      "optimizer_steps": 1200,
+      "fullbatch_training_row_visits": 121200,
+      "checkpoint_loss_extra_forward_rows": 808,
+      "old_teacher_forward_rows": 256,
+      "task_key": "wsp3fa-babyai-original-lwf-independent-20261202-v1"
+    }
+  ],
+  "scientific_contract": {
+    "optimizer": "Exact pinned e14refs._trajectory, full-batch Adam, torch manual_seed(0), beta=(0.9,0.999), eps=1e-8, weight_decay=0, foreach=False.",
+    "loss": "f1_full: mean CE on all 101 original rows. ft_full_lwf: same CE + configured lambda KL(base||student) on the original 64 old replay rows.",
+    "data": {
+      "new_expert": 37,
+      "old_replay": 64,
+      "new_labels": 0,
+      "rule_pool_used": false
+    },
+    "selection_rule": "Within each family: eligible iff zero old-mission broken episodes relative to base; maximize new successes, then old successes, then lowest official grid index. If none eligible, KEEP. All eight candidates and their paired outcomes remain reported. No final-test access before all selections and hashes are sealed.",
+    "per_family_candidates": 8,
+    "per_family_development_episode_budget": 2304,
+    "reference": "Original public forward.py for every base/candidate development rollout; no transformed evaluation backend.",
+    "parity": "Exact original 101 NumPy evidence words plus unmodified official F32/F64 parity; fail before training if initial gate fails and reject family if any candidate gate fails.",
+    "no_new_final_access": true,
+    "no_hyperparameter_search_beyond_original_grid": true,
+    "no_partial_grid_selection": true
+  },
+  "resource_contract": {
+    "provider": "HeptaRuntime official Colab account entry",
+    "alias": "tomas",
+    "entrypoint": "/home/qian-qi/.local/bin/hepta-colab-account",
+    "entrypoint_sha256": "86ed8ff29df8c3362ec6fd9f014032675d672e7259a9ce9987a55bcd0c8b61c8",
+    "new_provision_key": "wsp3fa-babyai-original-repl-20261202-v1",
+    "resource_profile": "research-3600s-128m-v1",
+    "profile_limits": {
+      "max_wall_seconds": 3600,
+      "max_artifact_bytes": 134217728,
+      "max_output_bytes": 8388608
+    },
+    "requested_per_science_job_wall_seconds": 1200,
+    "cooperative_all_science_job_wall_seconds": 1160,
+    "per_science_job_public_download_cap_bytes": 33554432,
+    "our_max_concurrent_science_jobs": 1,
+    "expected_new_optimizer_steps": 1800,
+    "observed_RSS_ceiling_bytes": 8589934592,
+    "code_max_bytes": 262144,
+    "declared_artifact_max_count": 32,
+    "actual_plan_per_job_zip_cap_bytes": 33554432,
+    "selected_compute": {
+      "kind": "cpu",
+      "accelerator": "auto",
+      "shape": "standard"
+    },
+    "CPU_profile_has_no_GPU_training": true,
+    "billed_amount": "Unknown unless official receipt provides it; never impute zero.",
+    "per_file_source_upload_cap_bytes": 1048576,
+    "total_source_upload_cap_bytes": 2097152,
+    "transport_host_timeout_seconds": 180,
+    "science_task_count": 2,
+    "cleanup": "After both planned tasks are terminal and all artifacts have been fetched/verified, use official manage release for only this new provision key; its native active/unknown gate remains authoritative. Never delete or mutate provider records."
+  },
+  "official_commands": {
+    "create": "hepta-colab-account tomas manage create --key wsp3fa-babyai-original-repl-20261202-v1 --kind cpu --accelerator auto --shape standard --resource-profile research-3600s-128m-v1",
+    "bind": "hepta-colab-account tomas --provision-key wsp3fa-babyai-original-repl-20261202-v1 manage bind --key wsp3fa-babyai-original-repl-20261202-v1",
+    "submit": "hepta-colab-account tomas --provision-key wsp3fa-babyai-original-repl-20261202-v1 run submit --key FIXED_ARM_TASK_KEY --code-file FROZEN_SMALL_DRIVER --wall-seconds 1200 --artifact EXACT_ARM_EVIDENCE.zip --artifact PACK_RECEIPT.json",
+    "run": "hepta-colab-account tomas --provision-key wsp3fa-babyai-original-repl-20261202-v1 run run --job-id RETURNED_ADAPTER_ID"
+  },
+  "binding_and_setup": {
+    "before_allocation": "Freeze implementation/transport sources, this design amendment, exact two RUN files, unchanged original source/data hashes, task keys, ceilings and failure behavior; root reviews these concrete artifacts.",
+    "before_first_forward": "Inside each frozen driver, install the original six pinned wheels and verify all original public asset hashes, then run a zero-model subprocess that records actual Python/Torch/NumPy/Gym/Minigrid/threadpool configuration and hashes Python, Torch CPU/C extension, NumPy core and BLAS/OpenMP libraries. fsync RUNTIME_IDENTITY and PRE_MODEL_SEAL before launching unchanged train_science.py. Family1 creates an append-only runtime identity anchor; family2 must match every byte of it.",
+    "backend": "One new CPU runtime for both new families; use its already installed PyTorch with the original pinned dependency wheels and original Torch1/BLAS4/MKLDNNfalse/deterministic controls. Record actual version and native library identity before any model call. This is a new independent algorithm reproduction, not a claim that Kaggle01 and Colab parameters are bitwise reproducible.",
+    "source_transport": "Two 294596-byte immutable gzip JSON source files are official Contents file assets. Pinned OfficialSDKProvider(profile).contents.upload(local_path,remote_path), then download each full file twice with length/SHA verification. The file assets are not run code or write_bytes control messages. No SDK, profile, dispatcher, code cap or control cap is modified.",
+    "qualification": "Only original 101 exact evidence/parity checks already in train_science.context; no optimizer-step tuning or repeated precision/ISA trials.",
+    "input_files_flat_namespace": "/content/hepta_wsp3fa_original_repl_20261202_v1__",
+    "source_manifest_sha256": "ce9f05d55834edadc0737a171ded555c712789007c2b8d76d4a7da110a7da9fb",
+    "official_file_api_source": {
+      "path": "colab_cli/contents.py",
+      "sha256": "eaf42ca4ab3acf0b3cf1b9709897278948df55f60b08e5b996178d406fc6b3b6",
+      "upstream_commit": "d2d97794941723ab806c0f3642416691a951ec7d",
+      "methods": [
+        "ContentsClient.upload",
+        "ContentsClient.download"
+      ]
+    },
+    "transport_local_launcher": {
+      "interpreter": "/home/qian-qi/.hepta-colab-releases/sdk-20261107-d2d977949417/venv/bin/python",
+      "flags": [
+        "-I",
+        "-B",
+        "-X",
+        "pycache_prefix=/dev/null"
+      ],
+      "helper": "source/official_contents_inputs.py",
+      "helper_sha256": "0b519cb5a238c86085b5c87b699db3e2617fc66ab99eda9259a78e8661b7939b",
+      "preflight": "Original dispatcher.make_plan verifies release closure, interpreter and both new keys absent. Original account_launcher.configure/scoped_profile validates original user account, bound provision record, resource contract, profile identity, endpoint/kernel/session. Verify isolation flags, module origins and dispatcher effective-user home.",
+      "official_release": "research-30ec7cd-20261130",
+      "writes_to_provider_ledger_or_profile": false
+    }
+  },
+  "failure_rules": {
+    "allocation_or_dispatch_unknown": "Stop this request; reconcile only the original idempotency key. Do not replace key or runtime to bypass active/unknown state.",
+    "failed_or_incomplete_grid": "Preserve all partial output, timing and failure; no implicit KEEP, retry, changed grid, changed seeds or extended wall cap.",
+    "backend_or_parity_failure": "Abort without altering original math, flags or dtype; any successor would require a distinct reviewed design before more model work.",
+    "test_lock": "The later final1024 experiment remains blocked until all six complete selections and complete policy identities are sealed."
+  },
+  "cost_accounting": {
+    "new_costs": "Inventory, provision timing, source transfer and full readback, dependency download/install, imports, initial parity, base/candidate development forwards, all trajectory steps, checkpoint loss forwards, candidate parity, writes/fetch/pack/audits.",
+    "known_fixed_forward_rows_excluding_training_and_rollouts_per_family": 3636,
+    "derivation_fixed_rows": "101 evidence check + 303 initial parity + 8*303 candidate parity + 8*101 checkpoint-loss = 3636; LwF adds four teacher calls of 64 rows. Training and actual rollout rows are separate.",
+    "actual_rollout_forward_rows": "Sum of all 18 per-mission saved episode lengths per family; count any failed partial prefixes separately where observable.",
+    "historical_costs": "Preserve all original01, UNKNOWN02, timed-out03, originalH qualification attempts and completed04-06 costs separately. Missing provider/billing/failed-step measurements remain unknown. No speedup statement from successful-only costs.",
+    "download_failure_handling": "All submitted fixed URL downloads settle once; completed files are individually preserved in DOWNLOAD_ATTEMPTS even if another request fails. Failed partial transfer bytes are unknown, not zero. No network retries.",
+    "wrapper_intervals": "Scientific receipt covers main-entry through receipt with child install/inventory/fit costs; PACK_RECEIPT separately covers ZIP generation/full readback. Native provider timing covers interpreter/import/finalization gaps; do not sum these overlapping ledgers as independent totals."
+  },
+  "scope": "Public BabyAI FiLM CNN reference completion. It does not establish HeptaTrader profit or general GPT weight understanding.",
+  "approved_design_sha256": "d95cb342e6af9bb60e11218f1766d3d3ae9e54e87bec3d9a71794148090ebab5",
+  "output_contract": {
+    "scientific_wrapper_complete": "Native succeeded is not sufficient: require complete SELECTION, all eight candidates, original selector, expected600/1200steps, original101 info, finite/parity gates, source/data/runtime hashes, downloaded ZIP+PACK_RECEIPT and independent lineage audit.",
+    "archive": "32MiB maximum complete evidence ZIP, 64MiB uncompressed members, every member SHA/CRC/byte-readback; selected weights, all raw candidate episode outcomes and partial failure logs preserved. Separate native artifact PACK_RECEIPT binds ZIP and packing cost.",
+    "failure": "Wrapper returns nonzero after packaging an incomplete science result. Failed/partial download received bytes remain unknown; successful verified bytes always recorded. Provider/billing/unfinished step counts are never filled with zero.",
+    "runtime_anchor": "Only new family1 may create the anchor with exclusive open before its first model call. New family2 checks byte identity. Neither driver changes it."
+  },
+  "review": {
+    "mathematical_design": "Root approved same frozen algorithm/grid/budgets; no new final worlds.",
+    "official_transport_static_review": "runtime_recovery fully reviewed helper0b519c... and real dispatcher/launcher/SDK; no provider connection or execution used."
+  }
+}
