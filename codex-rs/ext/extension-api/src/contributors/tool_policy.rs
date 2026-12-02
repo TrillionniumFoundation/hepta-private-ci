@@ -72,3 +72,17 @@ pub struct ToolPolicyTerminalInput<'a> {
     pub outcome: ToolCallOutcome,
     pub host_accepted: bool,
 }
+
+/// Borrowed material from the host's actual returned tool output, before
+/// PostToolUse feedback. It is not a grant, a full provider response, or proof
+/// that an independently supplied AppServer event belongs to this attempt.
+#[derive(Clone, Copy)]
+pub enum ToolTerminalMaterial<'a> {
+    /// No normal handler output exists at this terminal boundary.
+    NoMaterial,
+    /// The handler returned output but exposes no supported typed projection.
+    Unsupported,
+    /// The already produced response in the host's PostToolUse payload.
+    /// Consumers must bound processing and must not retain plaintext by default.
+    HandlerResponse(&'a serde_json::Value),
+}

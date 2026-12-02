@@ -10,6 +10,9 @@ use std::sync::atomic::AtomicBool;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
 
+#[path = "registry_terminal_material_tests.rs"]
+mod terminal_material;
+
 struct TestHandler {
     tool_name: codex_tools::ToolName,
 }
@@ -1095,7 +1098,7 @@ async fn empty_policy_defers_terminal_claim_to_legacy_finish() -> anyhow::Result
     enforce_tool_admission(&invocation, &attempt_id).await?;
     enforce_tool_authorization(&invocation, &attempt_id).await?;
     let ownership =
-        claim_tool_policy_terminal_if_registered(&invocation, &attempt_id, outcome).await?;
+        claim_tool_policy_terminal_if_registered(&invocation, &attempt_id, outcome, ToolTerminalMaterial::NoMaterial).await?;
 
     assert_eq!(ownership, HandlerTerminalOwnership::DeferredToLegacyFinish);
     assert!(!terminal_outcome_reached.load(Ordering::Acquire));
@@ -1141,7 +1144,7 @@ async fn inactive_policy_defers_terminal_claim_to_legacy_finish() -> anyhow::Res
             .is_empty()
     );
     let ownership =
-        claim_tool_policy_terminal_if_registered(&invocation, &attempt_id, outcome).await?;
+        claim_tool_policy_terminal_if_registered(&invocation, &attempt_id, outcome, ToolTerminalMaterial::NoMaterial).await?;
 
     assert_eq!(ownership, HandlerTerminalOwnership::DeferredToLegacyFinish);
     assert!(!terminal_outcome_reached.load(Ordering::Acquire));

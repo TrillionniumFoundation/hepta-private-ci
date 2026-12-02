@@ -32,12 +32,14 @@ use crate::tools::lifecycle::notify_tool_admission_blocked;
 use crate::tools::lifecycle::notify_tool_finish;
 use crate::tools::lifecycle::notify_tool_lifecycle_finish;
 use crate::tools::lifecycle::notify_tool_policy_terminal;
+use crate::tools::lifecycle::notify_tool_policy_terminal_with_material;
 use crate::tools::lifecycle::notify_tool_start;
 use crate::tools::router::tool_log_payload;
 use crate::tools::tool_dispatch_trace::ToolDispatchTrace;
 use crate::util::error_or_panic;
 use codex_analytics::ControlToolCallStatus;
 use codex_extension_api::ToolCallOutcome;
+use codex_extension_api::ToolTerminalMaterial;
 use codex_protocol::models::FunctionCallOutputPayload;
 use codex_protocol::models::ResponseInputItem;
 use codex_protocol::parse_command::ParsedCommand;
@@ -783,13 +785,26 @@ impl ToolRegistry {
                 handler_executed: true,
             },
         };
-        let terminal_ownership = match claim_tool_policy_terminal_if_registered(
-            &invocation,
-            attempt_id,
-            lifecycle_outcome,
-        )
-        .await
-        {
+        let terminal_result = {
+            let guard = response_cell.lock().await;
+            let material = match lifecycle_outcome {
+                ToolCallOutcome::Completed { .. } => match guard.as_ref() {
+                    Some(result) => result.post_tool_use_payload.as_ref().map_or(
+                        ToolTerminalMaterial::Unsupported,
+                        |payload| ToolTerminalMaterial::HandlerResponse(&payload.tool_response),
+                    ),
+                    None => ToolTerminalMaterial::NoMaterial,
+                },
+                ToolCallOutcome::Blocked | ToolCallOutcome::Failed { .. }
+                | ToolCallOutcome::Aborted | ToolCallOutcome::Indeterminate { .. } => {
+                    ToolTerminalMaterial::NoMaterial
+                }
+            };
+            claim_tool_policy_terminal_if_registered(
+                &invocation, attempt_id, lifecycle_outcome, material,
+            ).await
+        };
+        let terminal_ownership = match terminal_result {
             Ok(ownership) => ownership,
             Err(err) => {
                 notify_tool_lifecycle_finish(&invocation, lifecycle_outcome).await;
@@ -940,6 +955,7 @@ async fn claim_tool_policy_terminal_if_registered(
     invocation: &ToolInvocation,
     attempt_id: &ToolDispatchAttemptId,
     outcome: ToolCallOutcome,
+    material: ToolTerminalMaterial<'_>,
 ) -> Result<HandlerTerminalOwnership, FunctionCallError> {
     if !invocation
         .session
@@ -965,7 +981,7 @@ async fn claim_tool_policy_terminal_if_registered(
                 .to_string(),
         )),
         ToolPolicyTerminalPhase::HandlerWriting => {
-            match notify_tool_policy_terminal(invocation, attempt_id, outcome).await {
+            match notify_tool_policy_terminal_with_material(invocation, attempt_id, outcome, material).await {
                 Ok(()) if attempt_id.mark_handler_terminal_committed() => {
                     Ok(HandlerTerminalOwnership::ClaimedByDispatch)
                 }

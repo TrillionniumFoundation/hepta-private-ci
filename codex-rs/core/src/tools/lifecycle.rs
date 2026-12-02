@@ -8,6 +8,7 @@ use codex_extension_api::ToolPolicyError;
 use codex_extension_api::ToolPolicyInput;
 use codex_extension_api::ToolPolicyTerminalInput;
 use codex_extension_api::ToolStartInput;
+use codex_extension_api::ToolTerminalMaterial;
 use codex_tools::ToolName;
 use std::sync::Mutex;
 use std::sync::atomic::AtomicBool;
@@ -262,6 +263,7 @@ pub(crate) async fn notify_tool_finish(
         invocation.source.clone(),
         outcome,
         attempt_id.host_accepted(),
+        ToolTerminalMaterial::NoMaterial,
     )
     .await;
     notify_tool_lifecycle_finish(invocation, outcome).await;
@@ -273,15 +275,31 @@ pub(crate) async fn notify_tool_policy_terminal(
     attempt_id: &ToolDispatchAttemptId,
     outcome: ToolCallOutcome,
 ) -> Result<(), FunctionCallError> {
+    notify_tool_policy_terminal_with_material(
+        invocation,
+        attempt_id,
+        outcome,
+        ToolTerminalMaterial::NoMaterial,
+    )
+    .await
+}
+
+pub(crate) async fn notify_tool_policy_terminal_with_material(
+    invocation: &ToolInvocation,
+    attempt_id: &ToolDispatchAttemptId,
+    outcome: ToolCallOutcome,
+    material: ToolTerminalMaterial<'_>,
+) -> Result<(), FunctionCallError> {
     notify_tool_policy_terminal_parts(
         invocation.session.as_ref(),
         invocation.turn.as_ref(),
-        invocation.call_id.as_str(),
+        &invocation.call_id,
         attempt_id,
         &invocation.tool_name,
         invocation.source.clone(),
         outcome,
         attempt_id.host_accepted(),
+        material,
     )
     .await
 }
@@ -314,6 +332,7 @@ pub(crate) async fn notify_tool_admission_blocked(
         invocation.source.clone(),
         ToolCallOutcome::Blocked,
         attempt_id.host_accepted(),
+        ToolTerminalMaterial::NoMaterial,
     )
     .await
 }
@@ -335,6 +354,7 @@ pub(crate) async fn notify_tool_aborted(
         source.clone(),
         ToolCallOutcome::Aborted,
         attempt_id.host_accepted(),
+        ToolTerminalMaterial::NoMaterial,
     )
     .await;
     notify_tool_lifecycle_finish_parts(
@@ -368,6 +388,7 @@ pub(crate) async fn notify_tool_indeterminate(
         source.clone(),
         outcome,
         attempt_id.host_accepted(),
+        ToolTerminalMaterial::NoMaterial,
     )
     .await;
     notify_tool_lifecycle_finish_parts(session, turn, call_id, tool_name, source, outcome).await;
@@ -387,6 +408,7 @@ async fn notify_tool_policy_terminal_parts(
     source: ToolCallSource,
     outcome: ToolCallOutcome,
     host_accepted: bool,
+    material: ToolTerminalMaterial<'_>,
 ) -> Result<(), FunctionCallError> {
     let mut terminal_error = None;
     for contributor in session.services.extensions.tool_policy_contributors() {
@@ -394,7 +416,7 @@ async fn notify_tool_policy_terminal_parts(
             continue;
         }
         if let Err(error) = contributor
-            .on_terminal(ToolPolicyTerminalInput {
+            .on_terminal_with_material(ToolPolicyTerminalInput {
                 session_store: &session.services.session_extension_data,
                 thread_store: &session.services.thread_extension_data,
                 turn_store: turn.extension_data.as_ref(),
@@ -405,7 +427,7 @@ async fn notify_tool_policy_terminal_parts(
                 source: extension_tool_call_source(source.clone()),
                 outcome,
                 host_accepted,
-            })
+            }, material)
             .await
         {
             terminal_error.get_or_insert(error);

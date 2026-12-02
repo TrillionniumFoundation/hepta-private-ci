@@ -74,6 +74,7 @@ pub use tool_policy::ToolPolicyError;
 pub use tool_policy::ToolPolicyFuture;
 pub use tool_policy::ToolPolicyInput;
 pub use tool_policy::ToolPolicyTerminalInput;
+pub use tool_policy::ToolTerminalMaterial;
 pub use turn_input::TurnInputContext;
 pub use turn_input::TurnInputEnvironment;
 pub use turn_lifecycle::TURN_START_GATE_SCHEMA_VERSION;
@@ -399,6 +400,17 @@ pub trait ToolPolicyContributor: Send + Sync {
     /// reconciliation instead of silently claiming a receipt exists.
     fn on_terminal<'a>(&'a self, _input: ToolPolicyTerminalInput<'a>) -> ToolPolicyFuture<'a, ()> {
         Box::pin(std::future::ready(Ok(())))
+    }
+
+    /// Optional observation of actual host-returned material. The default
+    /// preserves the original terminal callback, including its error semantics.
+    /// Material carries no capture, persistence, replay, or training permission.
+    fn on_terminal_with_material<'a>(
+        &'a self,
+        input: ToolPolicyTerminalInput<'a>,
+        _material: ToolTerminalMaterial<'a>,
+    ) -> ToolPolicyFuture<'a, ()> {
+        self.on_terminal(input)
     }
 }
 

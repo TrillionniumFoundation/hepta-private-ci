@@ -99,6 +99,7 @@ pub use contributors::ToolPolicyError;
 pub use contributors::ToolPolicyFuture;
 pub use contributors::ToolPolicyInput;
 pub use contributors::ToolPolicyTerminalInput;
+pub use contributors::ToolTerminalMaterial;
 pub use contributors::ToolStartInput;
 pub use contributors::TurnAbortInput;
 pub use contributors::TurnContextContributionInput;
