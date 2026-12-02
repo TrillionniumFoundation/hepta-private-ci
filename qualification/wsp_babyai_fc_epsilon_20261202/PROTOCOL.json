@@ -1,0 +1,198 @@
+{
+  "budget": {
+    "artifact_cap_bytes": 67108864,
+    "automatic_replay": false,
+    "development_cpu_seconds": 120,
+    "memory_max_bytes": 2147483648,
+    "min_free_bytes": 1073741824,
+    "qualification_cpu_seconds": 30,
+    "selection_cpu_seconds": 30,
+    "total_wall_seconds": 360
+  },
+  "claims_excluded": [
+    "pure weight edit under unchanged epsilon",
+    "actual F32/Half bitwise equivalence from ideal algebra alone",
+    "F16 parameter finiteness implies F16 execution success",
+    "global finite-output guarantee outside fixed inputs",
+    "fresh independent evaluation",
+    "model trained or gradient steps performed"
+  ],
+  "development": {
+    "final1024_accessed": false,
+    "max_environment_episodes": 256,
+    "metrics": [
+      "success count per mission",
+      "paired fixes/breaks vs original published reference",
+      "all per-episode fields and trajectory call counts",
+      "finite critical stages/logits on every call",
+      "time and CPU separated from selection/qualification/import/pack"
+    ],
+    "missions": [
+      "old",
+      "new"
+    ],
+    "new_independent_worlds": 0,
+    "new_policy": "Only selected actual Half profile",
+    "quality_target": "No existing successful old episode broken; retain or improve known published new-mission success count. A failure remains a failed candidate.",
+    "reference": {
+      "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-fixed-wsp-dev-diagnostic-v1/FIXED_WSP_DEV_PER_EPISODE.npz",
+      "sha256": "2fd460b800a1afc47eb29e22f19087241986d3125c0ac78c85e7357a804c6615"
+    },
+    "result": "Report all outcomes; no significance/adoption/global equivalence claim and no winner search.",
+    "seeds": {
+      "count": 128,
+      "start": 4100000
+    }
+  },
+  "environment": {
+    "BLAS_threads": 1,
+    "allow_fp16_reduced_precision_reduction": false,
+    "device": "cpu",
+    "kernel_sha256": "ad0bcc0225bf260968e0464982b78c2f25358400769720ce63c209ffc9929313",
+    "mkldnn": false,
+    "numpy": "2.1.3",
+    "python_prefix": "3.12.",
+    "torch": "2.11.0+cpu",
+    "torch_git": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+    "torch_interop_threads": 1,
+    "torch_threads": 1
+  },
+  "execution_authorized": true,
+  "hypothesis": "A common fc output scale can avoid Half output overflow while matched epsilon scaling preserves ideal real LayerNorm; actual quantized behavior must be measured.",
+  "implementation": {
+    "approved_design_sha256": "97e90aeb3c822b548f3a9bd171c3fef5222b121690cb6cfc4a27ce50afbdf3a5",
+    "cost_scope": "Counts and CPU/wall phases, per-runner calls/rows, plus final cost through evidence manifest; preparation, transport and later packaging recorded independently.",
+    "execution_authority": "Root review approved the fixed design and one execution after code/formatter/Git freeze; no second confirmation required.",
+    "failure_rule": "Any exception or rejected qualification is terminal for this execution. Never overwrite execution_v1 or replay model calls.",
+    "gates_added_for_runtime_contract": [
+      "F32 preFC words also exactly equal immutable archived F32 preFC",
+      "Actual Half fc outputs no greater than frozen 32752 range target",
+      "Both native_layer_norm audits return finite caches and output exactly equal captured module result"
+    ],
+    "gauge_canonical_sha256": "c48cf992e7a73c0fe4aa76234aac32ce620353c3c46bdacd8f1f0b970234a23f",
+    "original_epsilon_hex": "0x1.4f8b588e368f1p-17",
+    "parent_root": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1",
+    "round_to_nearest_runtime_gate": "fegetround()==0 before preparation and recorded in ENVIRONMENT.json",
+    "scientific_changes_from_approved_design": 0,
+    "thread_environment": [
+      "OPENBLAS_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "VECLIB_MAXIMUM_THREADS"
+    ]
+  },
+  "inputs": [
+    {
+      "bytes": 4612300,
+      "file": "qualify/GAUGE_ONLY_MODEL.npz",
+      "sha256": "c5a6bf071e0227244b049c2a796ea0725c9c3091714cc4fcb82de230f97561ce"
+    },
+    {
+      "bytes": 1134156,
+      "file": "qualify/PROBE_CRITICAL_ACTIVATIONS.npz",
+      "sha256": "c04a4c855195ec4d4b02f8f31c5c5edf8ac2978115710179d52a8831cf14f004"
+    },
+    {
+      "bytes": 21605,
+      "file": "qualify/PROBE_LOGITS.npz",
+      "sha256": "6eec437860fbdd994df785aa13dd16257de570e76882d5a6ca8bcc9d1f3d101d"
+    },
+    {
+      "bytes": 4093,
+      "file": "qualify/PROBE_INPUTS.npz",
+      "sha256": "6cd58f756942a2e7284ddc3415fa545dae6cb2ff09d07fdf9d36992e8ef06669"
+    },
+    {
+      "bytes": 1920,
+      "file": "qualify/MANIFEST.json",
+      "sha256": "3b412a5efe21867b6f578a4f269d10c8473b2b63466e067c19aac62c36bfc6aa"
+    },
+    {
+      "bytes": 9141,
+      "file": "epsilon_profile_v1/ACTUAL_SOURCE_READONLY.json",
+      "sha256": "4090f55b2993447ab62db43272c0fdbaf1c38dcff30f38491c07b93d74fd268f"
+    },
+    {
+      "bytes": 2878,
+      "file": "epsilon_profile_v1/CPU_ENVIRONMENT_READONLY.json",
+      "sha256": "d8b103b2a5963b89782c49e13d817f9bc8b33b8052bff9d4c70e3749d8b0d675"
+    }
+  ],
+  "parent_protocol_sha256": "a96671e90092e6fbce4de0de4bd06c704e9cb70ab4e57a05dc7ef8685267e908",
+  "profile_id": "hepta.weightcode.babyai.fc-scale-with-epsilon.cpu-f16.v1",
+  "qualification": {
+    "baseline": "Existing immutable original channel-gauge Torch F32 logits and stages",
+    "cells": [
+      "selected profile Torch F32",
+      "selected profile actual Torch Half"
+    ],
+    "checks": [
+      "all loaded actual parameter words match expected target dtype",
+      "probe inputs exactly match archive",
+      "candidate Half preFC exactly equals saved Half preFC",
+      "all critical stages and logits finite",
+      "record F32 word differences independently of max error and argmax",
+      "actual native_layer_norm mean/rstd finite, nonnegative finite F32 variance premise inspected or explicitly conditional"
+    ],
+    "development_gate": "Half qualification all critical tensors/logits/cache finite, and F32 qualification all101 argmax equal baseline. Bit equality recorded separately, never inferred from tolerance.",
+    "failure": "Preserve first failure and all cost. No exponent/epsilon/architecture retry based on qualification or development outcomes.",
+    "ln_cache_audit": "One separately counted native_layer_norm call per qualification cell on its captured fc tensor; record output parity and returned mean/rstd. Do not call it a full-model forward.",
+    "new_full_model_forwards": 2,
+    "rows_per_forward": 101,
+    "rstd_bound": "eps_old32>2^-17; k<=7 implies eps_new32>2^-31. For nonnegative variance ideal rstd<sqrt(2^31)<46341<65504, leaving float-rounding margin."
+  },
+  "review": "neuron_recovery independently checked gamma inequalities, outward products, actual RN16 operands, bias and epsilon/cache bound; runtime source profile remains a stated premise",
+  "schema": "hepta.babyai.fc-ln-epsilon-profile.design.v1",
+  "scope": "New explicit numerical/program profile, not a pure parameter-only patch under unchanged architecture constants.",
+  "selection": {
+    "assumptions": [
+      "CPU float accumulation path pinned in actual installed PyTorch source",
+      "Half reduced precision reduction disabled",
+      "MKLDNN disabled",
+      "round to nearest for model computations; outward nextafter only for bound",
+      "finite actual Half input/weights/bias",
+      "no test label or rollout outcome used in selecting k"
+    ],
+    "bound": "U=nextafter(nextafter(Shat*(1+2^-38),+inf)*(1+2^-10),+inf)",
+    "bound_justification": "4096 products plus bias; conservative M=8194 rounded operations. gamma_M(u64)<2^-39 and 1/(1-gamma)<1+2^-38. gamma_M(u32)<2^-10. F16 operand products are exactly representable in F32, within normal finite range.",
+    "candidate_exponents": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "independent_check": "Exact Fraction sum for every exponent's maximizing Shat row/output, plus exact rational gamma inequalities; this supplements rather than replaces global rounded-sum proof",
+    "inputs": "101x4096 gauge_t16__pre_fc, actual stored finite Half activations",
+    "model_forward_calls": 0,
+    "new_seed_draws": 0,
+    "parameter_arrays_considered_max": 8,
+    "phase": "No model construction or execution; only existing arrays and conservative positive-sum range calculations",
+    "positive_sum": "Shat=F64 abs(pre_fc) @ abs(W_half).T + abs(b_half)",
+    "rule": "Pick minimum exponent whose every row/output conservative absolute bound U is <=32752; if none, ABSTAIN with no new model forward.",
+    "weights": "For k=0..7: RN16(RN32(ldexp(gauge fc.weight,-k))), same for fc.bias"
+  },
+  "source_sha256": "198765237e73409eb4a8551ec6663b49c9c11e483a90bca7783338c360e62032",
+  "status": "SOURCE_FREEZE_READY_ROOT_APPROVED_NO_EXECUTION_YET",
+  "transformation": {
+    "inverse": "Restore original parameter bit patterns and original Python epsilon hex; verify all20 tensors plus profile constant. F16 quantized weights alone are not an exact reversible backup.",
+    "materialization": "Only one selected profile and one F32 checkpoint; Half model casts that checkpoint. Exact candidate/backup/pin frozen before any forward.",
+    "mutable_weights": [
+      "fc.weight",
+      "fc.bias"
+    ],
+    "original_eps_f32": 9.999999747378752e-06,
+    "program_constant": "ln.eps = math.ldexp(float.fromhex('0x1.4f8b588e368f1p-17'), -2*k)",
+    "rule": "Both whole tensors multiply by exactly2^-k in F32; require finite and invertible by ldexp back to original F32 words before materialization",
+    "unchanged": [
+      "all prior channel-gauge tensors outside fc",
+      "LayerNorm gamma/beta",
+      "final head",
+      "all remaining architecture and evaluation rules"
+    ]
+  }
+}
