@@ -18,7 +18,6 @@ use tokio::sync::mpsc;
 use tokio::sync::oneshot;
 use tokio_util::sync::CancellationToken;
 
-use crate::AgentdCellEvidenceErrorV1;
 use crate::AgentdCellEvidenceHandleV1;
 use crate::AgentdError;
 use crate::AgentdIdentity;
@@ -299,14 +298,4 @@ fn now_ms() -> Result<u64, CellCircuitErrorV1> {
         .map_err(|_| CellCircuitErrorV1::Invalid("Cell Circuit host clock"))?;
     u64::try_from(elapsed.as_millis())
         .map_err(|_| CellCircuitErrorV1::Invalid("Cell Circuit host clock overflow"))
-}
-
-fn observation_failure(error: AgentdCellEvidenceErrorV1) -> &'static str {
-    match error {
-        AgentdCellEvidenceErrorV1::Busy => "source_busy",
-        AgentdCellEvidenceErrorV1::Closed => "source_closed",
-        AgentdCellEvidenceErrorV1::NotReady => "source_not_ready",
-        AgentdCellEvidenceErrorV1::Owner(_) => "source_owner_refused",
-        AgentdCellEvidenceErrorV1::Host(_) => "source_host_refused",
-    }
 }

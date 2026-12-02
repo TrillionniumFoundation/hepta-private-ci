@@ -7,74 +7,11 @@ use codex_hepta_automation::CircuitDecisionReceiptV2;
 use codex_hepta_neuron::CellActionHeadRequestV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
-use serde::Deserialize;
-use serde::Serialize;
 
 use super::*;
 use crate::cell_circuit_evidence::CellCircuitAttemptV1;
-use crate::cell_circuit_evidence::CellCircuitObservationV1;
 use crate::cell_circuit_plan::CELL_CIRCUIT_PROFILE_V1;
-
-#[derive(Deserialize, Serialize)]
-#[serde(tag = "kind", content = "evidence", deny_unknown_fields)]
-enum Response {
-    Observed(CellCircuitObservationV1),
-    ObservationFailed(String),
-    Head(CellCircuitAttemptV1),
-}
-
-impl Response {
-    fn to_bytes(&self) -> Result<Vec<u8>, CellCircuitErrorV1> {
-        match self {
-            Self::Observed(value) => {
-                value.to_bytes()?;
-            }
-            Self::Head(value) => {
-                value.to_bytes()?;
-            }
-            Self::ObservationFailed(code)
-                if [
-                    "source_busy",
-                    "source_closed",
-                    "source_not_ready",
-                    "source_owner_refused",
-                    "source_host_refused",
-                    "source_projection_refused",
-                    "source_timeout",
-                ]
-                .contains(&code.as_str()) => {}
-            Self::ObservationFailed(_) => {
-                return Err(CellCircuitErrorV1::Invalid(
-                    "Cell Circuit source failure code",
-                ));
-            }
-        }
-        let bytes = serde_json::to_vec(self)
-            .map_err(|_| CellCircuitErrorV1::Invalid("Cell Circuit result encoding"))?;
-        if bytes.len() > codex_hepta_automation::MAX_CIRCUIT_COMPUTATION_BYTES_V2 {
-            return Err(CellCircuitErrorV1::Invalid(
-                "Cell Circuit result byte limit",
-            ));
-        }
-        Ok(bytes)
-    }
-
-    fn from_bytes(bytes: &[u8]) -> Result<Self, CellCircuitErrorV1> {
-        if bytes.len() > codex_hepta_automation::MAX_CIRCUIT_COMPUTATION_BYTES_V2 {
-            return Err(CellCircuitErrorV1::Invalid(
-                "Cell Circuit result byte limit",
-            ));
-        }
-        let value: Self = serde_json::from_slice(bytes)
-            .map_err(|_| CellCircuitErrorV1::Invalid("Cell Circuit result decoding"))?;
-        if value.to_bytes()? != bytes {
-            return Err(CellCircuitErrorV1::Invalid(
-                "Cell Circuit result is not canonical",
-            ));
-        }
-        Ok(value)
-    }
-}
+use crate::cell_circuit_observation::{Response, load_frozen_observation, query_observation, validate_observation};
 
 impl AgentdCellCircuitBootstrapV1 {
     pub(super) async fn advance(
@@ -154,53 +91,9 @@ impl AgentdCellCircuitBootstrapV1 {
                     "Cell Circuit Decide cannot replace observation",
                 ));
             }
-            let predecessor_id =
-                activation
-                    .predecessor_activation_id
-                    .ok_or(CellCircuitErrorV1::Invalid(
-                        "Cell Circuit predecessor missing",
-                    ))?;
-            let predecessor = store
-                .circuit_activation_v2(&request.run_id, predecessor_id)
-                .await?
-                .ok_or(CellCircuitErrorV1::Invalid(
-                    "Cell Circuit Observe activation missing",
-                ))?;
-            let record = store
-                .circuit_computation_v2(&request.run_id, predecessor_id)
-                .await?
-                .ok_or(CellCircuitErrorV1::Invalid(
-                    "Cell Circuit frozen observation missing",
-                ))?;
-            let bytes = record
-                .response_bytes
-                .as_deref()
-                .ok_or(CellCircuitErrorV1::Invalid(
-                    "Cell Circuit observation remains unknown",
-                ))?;
-            if predecessor.state != CircuitActivationStateV2::Completed
-                || predecessor.node_id != self.plan.observe_node_id
-                || predecessor.completion.as_ref().is_none_or(|completion| {
-                    completion.output_digest != activation.input_digest
-                        || completion.selected_edge_id.as_ref() != Some(&self.plan.observe_edge_id)
-                })
-                || record.profile_digest != profile
-                || record.response_digest.as_ref() != Some(&activation.input_digest)
-            {
-                return Err(CellCircuitErrorV1::Invalid(
-                    "Cell Circuit predecessor commitment",
-                ));
-            }
-            let Response::Observed(observation) = Response::from_bytes(bytes)? else {
-                return Err(CellCircuitErrorV1::Invalid("Cell Circuit observation kind"));
-            };
-            let original = CellCircuitObserveRequestV1::from_bytes(&record.request_bytes)?;
-            if original.input_digest()? != predecessor.input_digest {
-                return Err(CellCircuitErrorV1::Invalid(
-                    "Cell Circuit original observation input",
-                ));
-            }
-            self.require_observation(&observation, &original)?;
+            let observation = load_frozen_observation(
+                store, &request.run_id, &activation, &binding, &self.plan,
+            ).await?;
             let key = serde_json::to_vec(&(
                 CELL_CIRCUIT_PROFILE_V1,
                 &request.run_id,
@@ -304,32 +197,7 @@ impl AgentdCellCircuitBootstrapV1 {
                         .observation
                         .as_ref()
                         .ok_or(CellCircuitErrorV1::Invalid("Cell Circuit source lookup"))?;
-                    match tokio::time::timeout(
-                        std::time::Duration::from_secs(1),
-                        self.source.query(
-                            StableId::new(source.operation_id.clone()).map_err(|_| {
-                                CellCircuitErrorV1::Invalid("Cell Circuit source operation")
-                            })?,
-                            Digest32::from_array(source.semantic_request_digest),
-                        ),
-                    )
-                    .await
-                    {
-                        Ok(Ok(value)) => match CellCircuitObservationV1::capture(&value) {
-                            Ok(observation)
-                                if self.require_observation(&observation, source).is_ok() =>
-                            {
-                                Response::Observed(observation)
-                            }
-                            Ok(_) | Err(_) => {
-                                Response::ObservationFailed("source_projection_refused".into())
-                            }
-                        },
-                        Ok(Err(error)) => {
-                            Response::ObservationFailed(observation_failure(error).into())
-                        }
-                        Err(_) => Response::ObservationFailed("source_timeout".into()),
-                    }
+                    query_observation(&self.source, source, &binding, &self.plan).await?
                 };
                 self.retained = Some(RetainedResult {
                     run_id: request.run_id.clone(),
@@ -364,7 +232,7 @@ impl AgentdCellCircuitBootstrapV1 {
             }
             Response::Observed(observation) if is_observe => {
                 let original = CellCircuitObserveRequestV1::from_bytes(&record.request_bytes)?;
-                self.require_observation(&observation, &original)?;
+                validate_observation(&binding, &self.plan, &observation, &original)?;
                 (self.plan.observe_edge_id.clone(), None)
             }
             Response::Head(attempt) if !is_observe => {
@@ -464,27 +332,5 @@ impl AgentdCellCircuitBootstrapV1 {
         ))
     }
 
-    fn require_observation(
-        &self,
-        value: &CellCircuitObservationV1,
-        original: &CellCircuitObserveRequestV1,
-    ) -> Result<(), CellCircuitErrorV1> {
-        let scope = &self.plan.source_scope;
-        let binding = self.port.binding();
-        if value.agent_id != scope.agent_id.as_str()
-            || value.cell_id != scope.cell_id.as_str()
-            || value.run_id != scope.run_id.as_str()
-            || value.principal_digest != scope.principal_digest.into_array()
-            || value.definition_digest != binding.spec.source_profile_digest.into_array()
-            || value.activation_q24.len() != binding.spec.source_input_width
-            || value.operation_id != original.operation_id
-            || value.semantic_request_digest != original.semantic_request_digest
-            || value.checkpoint_digest != original.checkpoint_digest
-        {
-            return Err(CellCircuitErrorV1::Invalid(
-                "Cell Circuit observed source binding",
-            ));
-        }
-        Ok(())
-    }
+
 }

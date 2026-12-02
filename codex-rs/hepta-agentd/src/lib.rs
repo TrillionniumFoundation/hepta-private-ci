@@ -14,6 +14,7 @@ mod automation_effect_host;
 mod automation_recovery;
 mod browser_servo;
 mod cell_circuit_evidence;
+mod cell_circuit_observation;
 mod cell_circuit_plan;
 mod cell_circuit_runtime;
 mod cell_evidence_runtime;
