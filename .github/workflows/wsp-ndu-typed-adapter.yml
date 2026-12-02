@@ -1,0 +1,91 @@
+name: WSP typed NDU adapter qualification
+
+on:
+  push:
+    branches:
+      - feature/wsp-ndu-typed-adapter-20261202-3fa
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wsp-ndu-typed-adapter-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualified-source:
+    name: Frozen two-candidate NDU adapter
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+      CARGO_INCREMENTAL: "0"
+      CARGO_BUILD_JOBS: "4"
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Bind source
+        shell: bash
+        env:
+          QUALIFIED_SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$QUALIFIED_SOURCE_SHA"
+          mkdir -p "$RUNNER_TEMP/wsp-ndu-adapter"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/wsp-ndu-adapter/source.txt"
+      - name: Install pinned Rust
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          components: rustfmt, clippy
+      - name: Install repository test tools
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+      - name: Verify lockfile and NDU caller policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/verify_cargo_lock.py
+          python3 scripts/hepta-ndu-source-policy.py
+      - name: Format owning Rust changes
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          just fmt --base ca038cae022d5371b6ee0a44c333d221d03c002c
+          git diff --exit-code
+      - name: Scoped fix before tests
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          just fix --locked -p codex-hepta-control-plane -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
+          git diff --binary > "$RUNNER_TEMP/wsp-ndu-adapter/clippy-fix.patch"
+          git diff --exit-code
+      - name: Run control-plane regressions
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          just test --locked -p codex-hepta-control-plane --retries 0 --test-threads 2 --no-fail-fast 2>&1 | tee "$RUNNER_TEMP/wsp-ndu-adapter/nextest.log"
+      - name: Record exact final source
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --binary > "$RUNNER_TEMP/wsp-ndu-adapter/final-source.patch"
+          git diff --check
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Retain source and test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wsp-ndu-typed-adapter-${{ github.sha }}
+          path: ${{ runner.temp }}/wsp-ndu-adapter
+          if-no-files-found: error
