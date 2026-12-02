@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.icl.environment-qualification.protocol.v1",
+  "request_id": "wsp3faicl-envq1-20261202-v1",
+  "provider_timeout_seconds": 300,
+  "internal_wall_seconds": 200,
+  "operations": {
+    "metadata_only": true,
+    "maximum_download_body_bytes": 566777,
+    "model_calls": 0,
+    "tensor_workloads": 0,
+    "fit_calls": 0,
+    "installations": 0,
+    "scientific_submissions": 0,
+    "automatic_retry": false
+  },
+  "provider": {
+    "official_existing_account_route": "tomas",
+    "accelerator": "NvidiaTeslaT4",
+    "internet": true,
+    "all_reserved_GPU_costs_included": true,
+    "requested_shape_not_proof_of_actual_allocation": true,
+    "image_selection": "docker_image_pinning_type latest, docker_image omitted",
+    "selection_reason": "Original pinned-v1 GET returned a CPU-image path despite GPU image in reconstructed original SDK values; independent metadata qualification tests correction, not a claim of established causality."
+  },
+  "fixed_probes": [
+    [
+      "torch",
+      0,
+      35
+    ],
+    [
+      "nvidia_smi",
+      0,
+      12
+    ],
+    [
+      "dns",
+      0,
+      15
+    ],
+    [
+      "dns",
+      1,
+      15
+    ],
+    [
+      "dns",
+      2,
+      15
+    ],
+    [
+      "https",
+      0,
+      25
+    ],
+    [
+      "https",
+      1,
+      25
+    ]
+  ],
+  "requirements": [
+    "all seven child probes complete",
+    "target DNS succeeds",
+    "both small fixed assets match whole SHA and size",
+    "existing Torch >=2.2 and compiled CUDA with cuda.is_available",
+    "device0 at least15000000000 bytes",
+    "nvidia-smi succeeds"
+  ],
+  "negative_qualification_preserved": true,
+  "original_failure_immutable": true,
+  "unknown_submission_not_replayed": true,
+  "new_science_requires_new_frozen_scope": true,
+  "formatting": {
+    "old_original_formatter_and_fixture_lost_in_scratch_reset": true,
+    "no_successful_fmt_claim": true,
+    "static_AST_required_before_provider_submission": true
+  },
+  "primary_sources": [
+    "https://github.com/Kaggle/kaggle-cli/issues/1197",
+    "https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels_metadata.md"
+  ]
+}
