@@ -1,0 +1,267 @@
+{
+  "schema": "hepta.native-gauge-safe-union.public-aggregate.v1",
+  "native": {
+    "status": "NATIVE_VALUE_AND_ROUNDTRIP_QUALIFIED_WITH_CROSS_PROGRAM_WORD_OR_STATE_DIFFERENCES",
+    "actual_requests": 130,
+    "expected_states": 59256,
+    "matched_states": 59256,
+    "strict_old_archive_word_parity": false,
+    "old_archive_action_parity": true,
+    "native_internal_consistency": true,
+    "word_statistics": {
+      "hidden49": {
+        "words_compared": 2903544,
+        "word_mismatches": 2242440,
+        "numeric_mismatches": 2242440,
+        "signed_zero_mismatches": 0,
+        "rows_with_word_mismatch": 59256,
+        "maximum_absolute_difference": 1.1102230246251565e-15,
+        "maximum_ULP_distance": 6291456
+      },
+      "old_head4": {
+        "words_compared": 237024,
+        "word_mismatches": 193567,
+        "numeric_mismatches": 193567,
+        "signed_zero_mismatches": 0,
+        "rows_with_word_mismatch": 59164,
+        "maximum_absolute_difference": 1.7763568394002505e-15,
+        "maximum_ULP_distance": 114688
+      },
+      "new_B_logit": {
+        "words_compared": 59256,
+        "word_mismatches": 45036,
+        "numeric_mismatches": 45036,
+        "signed_zero_mismatches": 0,
+        "rows_with_word_mismatch": 45036,
+        "maximum_absolute_difference": 1.3322676295501878e-15,
+        "maximum_ULP_distance": 2228224
+      },
+      "baseline_scores6": {
+        "words_compared": 355536,
+        "word_mismatches": 188758,
+        "numeric_mismatches": 188758,
+        "signed_zero_mismatches": 0,
+        "rows_with_word_mismatch": 59008,
+        "maximum_absolute_difference": 7.216449660063518e-16,
+        "maximum_ULP_distance": 114688
+      },
+      "gauge_scores6": {
+        "words_compared": 355536,
+        "word_mismatches": 224158,
+        "numeric_mismatches": 224158,
+        "signed_zero_mismatches": 0,
+        "rows_with_word_mismatch": 59076,
+        "maximum_absolute_difference": 1.2212453270876722e-15,
+        "maximum_ULP_distance": 4194304
+      },
+      "Cold_Cnew_d": {
+        "words_compared": 177768,
+        "word_mismatches": 68847,
+        "numeric_mismatches": 68847,
+        "signed_zero_mismatches": 0,
+        "rows_with_word_mismatch": 32501,
+        "maximum_absolute_difference": 8.881784197001252e-16,
+        "maximum_ULP_distance": 4194304
+      },
+      "old_belief": {
+        "words_compared": 59256,
+        "word_mismatches": 21872,
+        "numeric_mismatches": 21872,
+        "signed_zero_mismatches": 0,
+        "rows_with_word_mismatch": 21872,
+        "maximum_absolute_difference": 3.3306690738754696e-16,
+        "maximum_ULP_distance": 9
+      }
+    },
+    "native_internal_counts": {
+      "native_argmax_mismatches": 0,
+      "composition_word_mismatches": 0,
+      "terminal_from_belief_word_mismatches": 0,
+      "legal_mask_mismatches": 0,
+      "before_action_mismatches_vs_archive": 0,
+      "after_action_mismatches_vs_archive": 0,
+      "body_call_indicator_sum": 59256,
+      "tail_call_indicator_sum": 59256,
+      "native_continuation_action_changes": 0
+    },
+    "raw_quality": {
+      "present": true,
+      "accepted": true,
+      "verdict": "FIXED_COHORT_POLICY_VALUE_GAIN_QUALIFIED",
+      "complete_requested_cohort_evaluated": true,
+      "worlds_checked": 128,
+      "states_enumerated": 59256,
+      "all_state_gross_noninferiority": true,
+      "certified_negative_states": 0,
+      "unresolved_states": 0,
+      "changed_actions": 452,
+      "changed_continuation_structure_actions": 0,
+      "cohorts": [
+        {
+          "domain": "IID",
+          "checked_worlds": 64,
+          "requested_worlds": 64,
+          "complete_domain": true,
+          "mean_gain_lower": 0,
+          "mean_gain_upper": 0,
+          "root_gain_exact_zero_worlds": 64,
+          "all_checked_states_gross_noninferior": true
+        },
+        {
+          "domain": "OOD",
+          "checked_worlds": 64,
+          "requested_worlds": 64,
+          "complete_domain": true,
+          "mean_gain_lower": 0.008369830177602317,
+          "mean_gain_upper": 0.008369830177677394,
+          "root_gain_exact_zero_worlds": 61,
+          "all_checked_states_gross_noninferior": true
+        },
+        {
+          "domain": "POOLED",
+          "checked_worlds": 128,
+          "requested_worlds": 128,
+          "complete_domain": true,
+          "mean_gain_lower": 0.004184915088801158,
+          "mean_gain_upper": 0.004184915088838697,
+          "root_gain_exact_zero_worlds": 125,
+          "all_checked_states_gross_noninferior": true
+        }
+      ],
+      "native_uniform_mean_gross_gain": {
+        "hi": 0.0041849150888386985,
+        "lo": 0.0041849150888011565
+      },
+      "native_uniform_mean_net_gain": {
+        "hi": 0.0041849150888386985,
+        "lo": 0.0041849150888011565
+      },
+      "declared_edit_cost": 0,
+      "minimum_net_gain": 9.5367431640625e-7
+    },
+    "normalized_quality": {
+      "present": true,
+      "accepted": true,
+      "verdict": "FIXED_COHORT_POLICY_VALUE_GAIN_QUALIFIED",
+      "complete_requested_cohort_evaluated": true,
+      "worlds_checked": 128,
+      "states_enumerated": 59256,
+      "all_state_gross_noninferiority": true,
+      "certified_negative_states": 0,
+      "unresolved_states": 0,
+      "changed_actions": 452,
+      "changed_continuation_structure_actions": 0,
+      "cohorts": [
+        {
+          "domain": "IID",
+          "checked_worlds": 64,
+          "requested_worlds": 64,
+          "complete_domain": true,
+          "mean_gain_lower": 0,
+          "mean_gain_upper": 0,
+          "root_gain_exact_zero_worlds": 64,
+          "all_checked_states_gross_noninferior": true
+        },
+        {
+          "domain": "OOD",
+          "checked_worlds": 64,
+          "requested_worlds": 64,
+          "complete_domain": true,
+          "mean_gain_lower": 0.00836983017759093,
+          "mean_gain_upper": 0.008369830177702337,
+          "root_gain_exact_zero_worlds": 61,
+          "all_checked_states_gross_noninferior": true
+        },
+        {
+          "domain": "POOLED",
+          "checked_worlds": 128,
+          "requested_worlds": 128,
+          "complete_domain": true,
+          "mean_gain_lower": 0.004184915088795465,
+          "mean_gain_upper": 0.004184915088851169,
+          "root_gain_exact_zero_worlds": 125,
+          "all_checked_states_gross_noninferior": true
+        }
+      ],
+      "native_uniform_mean_gross_gain": {
+        "hi": 0.00418491508885117,
+        "lo": 0.004184915088795463
+      },
+      "native_uniform_mean_net_gain": {
+        "hi": 0.00418491508885117,
+        "lo": 0.004184915088795463
+      },
+      "declared_edit_cost": 0,
+      "minimum_net_gain": 9.5367431640625e-7
+    },
+    "actual_changed_tail_words": 28,
+    "candidate_sha256": "1c45201e724e8b66cb73ad953c3fc593021509bd527e5c3a44992d7cf926d5de",
+    "inverse_sha256": "343f9ca713662f52787d119e8e3a09fbfe6bdc1a17dc79f376411e6c806776e9",
+    "normalized_cost": {
+      "actual_body_and_tail_indicator_per_decision": 1,
+      "absorbing_post_action_states_charged": false,
+      "expected_tail_calls_range_per_state": [
+        1,
+        7
+      ],
+      "expected_calls_point_estimate_computed": false,
+      "native_continuation_structure_preserved": true,
+      "common_body_expected_visits_cancel_if_structure_preserved": true,
+      "certified_zero_gross_roots": 125,
+      "all_state_net_noninferiority_impossible_for_any_positive_tail_cost_when_body_visits_cancel": true,
+      "declared_edit_cost": 0,
+      "tail_cost_utility_rate_independently_measured": false
+    },
+    "cpu_seconds": 17.990220078,
+    "wall_seconds": 24.882681009010412,
+    "native_child_cpu_seconds": 5.660344
+  },
+  "structural": {
+    "worlds": 128,
+    "states": 59256,
+    "groups": 52226,
+    "duplicate_groups": 6449,
+    "local_and_conditional_group_upper": {
+      "IID": 0.11070965358769863,
+      "OOD": 0.07461802666791512,
+      "POOLED": 0.09266384012780687
+    },
+    "exclusion": false,
+    "feasible_checkpoint_claimed": false
+  },
+  "milp": {
+    "status": "NO_FINITE_ENDPOINT_UNPROVEN",
+    "candidate_created": false,
+    "phase": "single_outer_minL1_MILP",
+    "solver_calls": 1,
+    "solver": {
+      "status": 1,
+      "success": false,
+      "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+      "cpu_seconds": 41.656929797000004,
+      "wall_seconds": 167.08453245699639,
+      "warnings": [
+        "Unrecognized options detected: {'parallel', 'threads', 'random_seed'}. These will be passed to HiGHS verbatim.",
+        "Option f\"parallel\" is \"off\", but only True or False is allowed. Using default."
+      ],
+      "objective": null,
+      "mip_node_count": null,
+      "mip_gap": null,
+      "mip_dual_bound": null,
+      "infeasibility_proven": false,
+      "minimum_L2_or_NDU_claimed": false
+    },
+    "new_worlds": 0,
+    "fresh512_accessed": false,
+    "second_endpoint": false,
+    "global_infeasibility_proven": false,
+    "production_adoption": false,
+    "cpu_seconds": 45.391296877,
+    "wall_seconds": 182.11267673401744,
+    "numpy_scipy_import_cpu_seconds": 0.162758069,
+    "numpy_scipy_import_wall_seconds": 0.6292521730065346,
+    "timing_scope": "From immediately before NumPy/SciPy imports; interpreter startup and earlier stdlib imports excluded."
+  },
+  "fresh512_accessed": false,
+  "production_adoption": false
+}

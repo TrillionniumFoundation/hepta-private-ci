@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.common-q49-shift.outer-lp.design.v1",
+  "status": "DESIGN_ONLY_NO_SOLVER_NO_FORWARD",
+  "parent_full_q147_result_sha256": "d8e102f73e4849f6df6521d91fe9e3a7d9c38ccc454a5b9b9f4dde10caa18483",
+  "target": "Original four-head checkpoint; shared represented u49 applied independently as RN64(q0_i+u) to three Q heads; fixed body/physical/B49",
+  "input_protocol_sha256": "a1612574c466fe763324529fb4e0ff55aa2fd4e824a86414e725233fdd73ce47",
+  "norm": "Exact joint196 <= sum(Q0^2)/4; outer u-box from RN preimage midpoints of outward q0+-sqrt(R^2)",
+  "roundoff": "Global per-head eta from gamma100 old/new reductions plus each of49 independent serialization residuals, H abs<=1 checked, RN/gradual-underflow admitted",
+  "top_continuations": "All possible top Q from outward intervals, including unsafe/safe near ties; no fixed old argmax assumption",
+  "optimization": {
+    "free_shift_variables": 49,
+    "absolute_value_auxiliaries": 49,
+    "integer_variables": 0,
+    "objective": "min L1(u)",
+    "solver_calls_max": 1,
+    "method": "highs-ds",
+    "time_limit": 120,
+    "maxiter": 10000
+  },
+  "planned_resources": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "self_and_children_cpu_seconds": 180,
+    "wall_seconds": 360,
+    "supervisor_seconds": 480
+  },
+  "source_backend": "Pinned old NumPy strict_hidden/strict_scores, not automatic native equivalence",
+  "gates": [
+    "exact serialization/identity/joint196 norm",
+    "complete actual old-H/old-score/fixed-B parity retained",
+    "actual F64 safe winner all states",
+    "dual exact raw DP plus separately pinned normalized-law interval verifier",
+    "pooled certified mean >2^-20 under both laws",
+    "separate compatible native4324 handler integration before a native claim"
+  ],
+  "negative_result": "Numeric infeasible is UNPROVEN without independent exact Farkas; no alternate endpoint/rescale or outcome-triggered retry",
+  "new_worlds": 0,
+  "fresh512_accessed": false,
+  "final1024_accessed": false,
+  "production_adoption": false,
+  "execution_authorized": false
+}
