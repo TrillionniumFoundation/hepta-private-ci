@@ -1,0 +1,30 @@
+{
+  "scope": "transport and lossless integrity verification; no model fitting rerun",
+  "archive": {
+    "path": "/home/qian-qi/byte-wall-84ee/artifacts-v2.tar.gz",
+    "bytes": 31064690,
+    "sha256": "37fd88b2bfdf24873d089ece64bb3b6ac43825c5f9b36dedd487ac253dd024b1",
+    "pack_seconds": 0.62630709799123
+  },
+  "transport": "existing trusted desktop-to-rog-ts SCP with StrictHostKeyChecking=yes and BatchMode=yes",
+  "scp_probe_job": "1a23546e1ca-50d7-1fbf",
+  "scp_full_job": "1a2354bae80-50d7-2014",
+  "manifest_sha256": "d6d03683b984596c108d400da4af650edc7bd07bc377681662df17bcb0dccc28",
+  "existing_files_reconciled": 67,
+  "new_files_copied": 238,
+  "restore_command": [
+    "/usr/bin/python3",
+    "/home/qian-qi/byte-wall-84ee-publish/qualification/hcsn_byte_head_wall_20261202/artifacts.py",
+    "restore",
+    "/home/qian-qi/byte-wall-84ee-publish/qualification/hcsn_byte_head_wall_20261202/artifacts",
+    "/home/qian-qi/byte-wall-84ee-restored-publish-check"
+  ],
+  "restore_result": {
+    "restored_files": 343,
+    "all_sha256_match": true
+  },
+  "restore_seconds": 0.7883260049857199,
+  "rows": 54,
+  "missing": [],
+  "note": "Earlier bounded h chunk copies are preserved byte-for-byte; all existing destination paths were verified before reuse. Transport and restoration are publication work, excluded from model timing."
+}

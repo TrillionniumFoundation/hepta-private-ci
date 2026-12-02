@@ -1,0 +1,70 @@
+{
+  "network_attempt": {
+    "job_id": "1a2354ea384-50d7-2050",
+    "status": {
+      "at_unix_ms": 1796191277611,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 124,
+      "job_id": "1a2354ea384-50d7-2050",
+      "launch_nonce": "ed11cf21412c12453bfd7ee89df4f5c5",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 261,
+          "stored": 261
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "timed_out",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": true
+    },
+    "stdout": " 375 files changed, 5093 insertions(+)\n[research/byte-head-wall-20261202-84ee a5583bf] research: preserve fixed-head wall-time evidence and bounded negative result\n{\"head\": \"a5583bfbf6628d97b321dda1e8a146cb119212c6\", \"files\": 381, \"largest_file_bytes\": 900000}\n",
+    "stderr": ""
+  },
+  "packaging_followup": {
+    "job_id": "1a2355a0f81-50d7-20f9",
+    "exit_code": 1,
+    "stdout": "{\"ref_check_exit\": 1, \"stdout\": \"{\\\"message\\\":\\\"Not Found\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/git/refs#get-a-reference\\\",\\\"status\\\":\\\"404\\\"}\", \"stderr\": \"gh: Not Found (HTTP 404)\\n\"}\n",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 28, in <module>\nNameError: name 'true' is not defined. Did you mean: 'True'?\n",
+    "note": "JSON boolean embedding error after index cleanup; resumed only publication metadata work. No experiment rerun."
+  },
+  "remote_ref_reconciliation": {
+    "exit_code": 1,
+    "stdout": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "stderr": "gh: Not Found (HTTP 404)\n"
+  },
+  "manifest_referenced_artifact_files": 305,
+  "empty_transport_coordination_files_removed_from_index_only": 68,
+  "http1_attempt": {
+    "job_id": "1a2355be1a9-50d7-2118",
+    "exit_code": 1,
+    "stdout": "[research/byte-head-wall-20261202-84ee a1d16a8] research: clarify measured-phase scope and isolate transport metadata\n{\"head\": \"a1d16a8184467efbd119fe59de847c0e4ff5677f\", \"artifact_files\": 305}\n{\"push_exit\": 1, \"seconds\": 72.33332041301765, \"stderr\": \"error: RPC \\u5931\\u8d25\\u3002HTTP 408 curl 22 The requested URL returned error: 408\\nsend-pack: unexpected disconnect while reading sideband packet\\nfatal: \\u8fdc\\u7aef\\u610f\\u5916\\u6302\\u65ad\\u4e86\\nEverything up-to-date\\n\"}\n",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 35, in <module>\nAssertionError\n"
+  },
+  "after_http408_ref": {
+    "exit_code": 1,
+    "stdout": "{\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+    "stderr": "gh: Not Found (HTTP 404)\n"
+  },
+  "next_transport": "Normal Git commits and pushes of at most 2,000,000 newly introduced file bytes per batch; final tree must equal this fixed evidence tree, then real merge preserves the original research history."
+}
