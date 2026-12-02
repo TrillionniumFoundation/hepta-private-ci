@@ -99,74 +99,12 @@ impl AutomationStore {
             tx.commit().await.map_err(|_| TaskFlowError::Unavailable)?;
             return Ok(CircuitComputationAdmissionV2::Existing(record));
         }
-        validate_circuit_fence(self, fence)?;
-        let run_row =
-            sqlx::query("SELECT * FROM circuit_v2_runs WHERE owner_agent_id = ? AND run_id = ?")
-                .bind(self.owner_agent_id().as_str())
-                .bind(run_id)
-                .fetch_optional(&mut *tx)
-                .await
-                .map_err(|_| TaskFlowError::Unavailable)?
-                .ok_or_else(|| TaskFlowError::Conflict("Circuit run does not exist".into()))?;
-        let run = circuit_run_from_row(&run_row)?;
-        if run.state.terminal()
-            || !run_matches_fence(&run, fence)
-            || run
-                .lease_expires_at_ms
-                .is_none_or(|expiry| expiry <= now_ms)
-        {
-            return Err(TaskFlowError::StaleFence);
-        }
-        run.fleet_lease.validate_at(now_ms)?;
-        let activation_row = sqlx::query(
-            "SELECT * FROM circuit_v2_activations
-             WHERE owner_agent_id = ? AND run_id = ? AND activation_id = ?",
-        )
-        .bind(self.owner_agent_id().as_str())
-        .bind(run_id)
-        .bind(i64::from(activation_id))
-        .fetch_optional(&mut *tx)
-        .await
-        .map_err(|_| TaskFlowError::Unavailable)?
-        .ok_or_else(|| TaskFlowError::Conflict("Circuit activation does not exist".into()))?;
-        let activation = circuit_activation_from_row(&activation_row)?;
-        // The original claim writes both timestamps together. An expired-lease
-        // reconciliation changes only the run, never granting a fresh dispatch.
-        // This checks that claim fact in addition to the actual fence/lease;
-        // timestamps alone are not authority or a substitute for recovery mode.
-        if activation.state != CircuitActivationStateV2::Claimed
-            || activation.input_digest != *expected_input_digest
-            || run.updated_at_ms != activation.updated_at_ms
-            || run.updated_at_ms < run.created_at_ms
-            || activation.updated_at_ms < activation.created_at_ms
-            || now_ms < run.updated_at_ms
-            || now_ms < activation.updated_at_ms
-        {
-            return Err(TaskFlowError::Conflict(
-                "Circuit computation admission boundary changed".into(),
-            ));
-        }
-        let request_digest = Sha256Digest::for_bytes(request_bytes);
-        sqlx::query(
-            "INSERT INTO circuit_v2_computations
-             (owner_agent_id, run_id, activation_id, input_digest, profile_digest,
-              request_digest, request_bytes, admitted_at_ms)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-        )
-        .bind(self.owner_agent_id().as_str())
-        .bind(run_id)
-        .bind(i64::from(activation_id))
-        .bind(expected_input_digest.as_str())
-        .bind(profile_digest.as_str())
-        .bind(request_digest.as_str())
-        .bind(request_bytes)
-        .bind(now)
-        .execute(&mut *tx)
-        .await
-        .map_err(|_| TaskFlowError::Unavailable)?;
-        let record = read_on(&mut *tx, self.owner_agent_id(), run_id, activation_id)
-            .await?
-            .ok_or_else(|| corrupt("inserted Circuit computation missing"))?;
+        authorize_new_on(self, &mut tx, run_id, activation_id, expected_input_digest, fence, now_ms)
+            .await?;
+        let record = insert_new_on(
+            self, &mut tx, run_id, activation_id, expected_input_digest,
+            profile_digest, request_bytes, now,
+        ).await?;
         tx.commit().await.map_err(|_| TaskFlowError::Unavailable)?;
         Ok(CircuitComputationAdmissionV2::New(
             CircuitComputationTicketV2 { record },
@@ -255,6 +193,103 @@ impl AutomationStore {
         tx.commit().await.map_err(|_| TaskFlowError::Unavailable)?;
         Ok(completed)
     }
+}
+
+// Reused only inside this computation owner. These helpers neither commit nor
+// mint a dispatch ticket; a caller must validate its complete transaction first.
+#[allow(clippy::too_many_arguments)]
+async fn authorize_new_on(
+    store: &AutomationStore,
+    connection: &mut sqlx::SqliteConnection,
+    run_id: &str,
+    activation_id: u32,
+    expected_input_digest: &Sha256Digest,
+    fence: &TaskFlowFence,
+    now_ms: u64,
+) -> Result<u64, TaskFlowError> {
+    validate_circuit_fence(store, fence)?;
+    let run_row =
+        sqlx::query("SELECT * FROM circuit_v2_runs WHERE owner_agent_id = ? AND run_id = ?")
+            .bind(store.owner_agent_id().as_str())
+            .bind(run_id)
+            .fetch_optional(&mut *connection)
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?
+            .ok_or_else(|| TaskFlowError::Conflict("Circuit run does not exist".into()))?;
+    let run = circuit_run_from_row(&run_row)?;
+    if run.state.terminal()
+        || !run_matches_fence(&run, fence)
+        || run
+            .lease_expires_at_ms
+            .is_none_or(|expiry| expiry <= now_ms)
+    {
+        return Err(TaskFlowError::StaleFence);
+    }
+    run.fleet_lease.validate_at(now_ms)?;
+    let activation_row = sqlx::query(
+        "SELECT * FROM circuit_v2_activations
+         WHERE owner_agent_id = ? AND run_id = ? AND activation_id = ?",
+    )
+    .bind(store.owner_agent_id().as_str())
+    .bind(run_id)
+    .bind(i64::from(activation_id))
+    .fetch_optional(&mut *connection)
+    .await
+    .map_err(|_| TaskFlowError::Unavailable)?
+    .ok_or_else(|| TaskFlowError::Conflict("Circuit activation does not exist".into()))?;
+    let activation = circuit_activation_from_row(&activation_row)?;
+    // The original claim writes both timestamps together. An expired-lease
+    // reconciliation changes only the run, never granting a fresh dispatch.
+    // This checks that claim fact in addition to the actual fence/lease;
+    // timestamps alone are not authority or a substitute for recovery mode.
+    if activation.state != CircuitActivationStateV2::Claimed
+        || activation.input_digest != *expected_input_digest
+        || run.updated_at_ms != activation.updated_at_ms
+        || run.updated_at_ms < run.created_at_ms
+        || activation.updated_at_ms < activation.created_at_ms
+        || now_ms < run.updated_at_ms
+        || now_ms < activation.updated_at_ms
+    {
+        return Err(TaskFlowError::Conflict(
+            "Circuit computation admission boundary changed".into(),
+        ));
+    }
+    Ok(activation.updated_at_ms)
+}
+
+#[allow(clippy::too_many_arguments)]
+async fn insert_new_on(
+    store: &AutomationStore,
+    connection: &mut sqlx::SqliteConnection,
+    run_id: &str,
+    activation_id: u32,
+    expected_input_digest: &Sha256Digest,
+    profile_digest: &Sha256Digest,
+    request_bytes: &[u8],
+    now: i64,
+) -> Result<CircuitComputationRecordV2, TaskFlowError> {
+    let request_digest = Sha256Digest::for_bytes(request_bytes);
+    sqlx::query(
+        "INSERT INTO circuit_v2_computations
+         (owner_agent_id, run_id, activation_id, input_digest, profile_digest,
+          request_digest, request_bytes, admitted_at_ms)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+    )
+    .bind(store.owner_agent_id().as_str())
+    .bind(run_id)
+    .bind(i64::from(activation_id))
+    .bind(expected_input_digest.as_str())
+    .bind(profile_digest.as_str())
+    .bind(request_digest.as_str())
+    .bind(request_bytes)
+    .bind(now)
+    .execute(&mut *connection)
+    .await
+    .map_err(|_| TaskFlowError::Unavailable)?;
+    let record = read_on(&mut *connection, store.owner_agent_id(), run_id, activation_id)
+        .await?
+        .ok_or_else(|| corrupt("inserted Circuit computation missing"))?;
+    Ok(record)
 }
 
 async fn read_on<'e, E: sqlx::Executor<'e, Database = sqlx::Sqlite>>(
