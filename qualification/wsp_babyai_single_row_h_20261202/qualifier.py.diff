@@ -1,0 +1,47 @@
+--- frozen_colab/qualifier.py
++++ fixed_H_CPU/qualifier.py
+@@ -220,13 +220,28 @@
+             raise RuntimeError("new-runtime native binary identity: " + key)
+     if not set(expected_runtime["required_CPU_flags"]).issubset(set(runtime["cpu"]["flags"].split())):
+         raise RuntimeError("new-runtime required CPU capabilities")
++    native_manifest = json.loads(files["NATIVE_FILES.json"])
++    if digest(files["NATIVE_FILES.json"]) != expected_runtime["all_native_files_manifest"]["sha256"]:
++        raise RuntimeError("full native manifest identity")
++    native_checks_started = time.process_time()
++    for item in native_manifest["files"]:
++        budget()
++        path = Path(item["path"])
++        h = hashlib.sha256()
++        with path.open("rb") as f:
++            for block in iter(lambda: f.read(1048576), b""):
++                h.update(block)
++        if path.stat().st_size != item["bytes"] or h.hexdigest() != item["sha256"] or str(path.resolve()) != item["resolved_path"]:
++            raise RuntimeError("actual-process native file mismatch: " + item["path"])
++    event({"stage": "all_native_pins_verified_before_import", "files": len(native_manifest["files"]),
++           "CPU_seconds": time.process_time() - native_checks_started})
+     if any(name == "weightcode" or name.startswith("weightcode.") for name in sys.modules):
+         raise RuntimeError("official modules loaded before source capture")
+     sys.meta_path.insert(0, SourceLoader(root, files))
+     import numpy as np
+     import torch
+     from threadpoolctl import threadpool_limits, threadpool_info
+-    threadpool_limits(4)
++    threadpool_limits(1)
+     torch.set_num_threads(1)
+     torch.set_num_interop_threads(1)
+     torch.use_deterministic_algorithms(True)
+@@ -237,8 +252,13 @@
+             or torch.backends.mkldnn.enabled
+             or torch._C._get_cpu_allow_fp16_reduced_precision_reduction()
+             or not torch.are_deterministic_algorithms_enabled()
+-            or any(p["num_threads"] != 4 for p in threadpool_info() if p["user_api"] == "blas")):
++            or any(p["num_threads"] != 1 for p in threadpool_info() if p["user_api"] == "blas")):
+         raise RuntimeError("actual evaluation process configuration mismatch")
++    import ctypes
++    rounding = ctypes.CDLL(None).fegetround
++    rounding.restype = ctypes.c_int
++    if rounding() != 0:
++        raise RuntimeError("actual process floating rounding mode")
+     from weightcode.common.identity import params_sha256
+     from weightcode.data import e14 as D
+     from weightcode.evalkit import e14 as E

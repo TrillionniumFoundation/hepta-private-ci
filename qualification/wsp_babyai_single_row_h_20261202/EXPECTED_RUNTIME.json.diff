@@ -1,0 +1,393 @@
+--- frozen_colab/EXPECTED_RUNTIME.json
++++ fixed_H_CPU/EXPECTED_RUNTIME.json
+@@ -1,76 +1,353 @@
+ {
++  "schema": "hepta.babyai.h_cpu_runtime_expected.v1",
+   "required_fields": {
++    "executable": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/bin/python",
++    "executable_resolved": "/usr/bin/python3.12",
++    "prefix": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv",
++    "base_prefix": "/usr",
++    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+     "python_major_minor": [
+       3,
+-      13
++      12
+     ],
+-    "numpy": "2.4.6",
+-    "torch": "2.14.1+cpu",
++    "numpy": "2.1.3",
++    "torch": "2.11.0+cpu",
++    "torch_git": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+     "gymnasium": "1.4.0",
+     "minigrid": "3.2.0",
+-    "threadpoolctl": "3.7.0",
++    "threadpoolctl": "3.6.0",
+     "torch_threads": 1,
+     "torch_interop_threads": 1,
+-    "blas_threads": 4,
++    "blas_threads": 1,
+     "mkldnn": false,
+     "deterministic_algorithms": true,
++    "CPU_fp16_reduced_precision_reduction": false,
++    "rounding_mode": 0,
++    "CPU_capability": "AVX512",
+     "platform_system": "Linux",
++    "platform_release": "7.0.0-44-generic",
+     "machine": "x86_64",
+-    "torch_config": "PyTorch built with:\n  - GCC 13.3\n  - C++ Version: 202002\n  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX2\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=5c4886908584029761b579af026dcfb627c84070, CUDA_FLAGS= -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xfatbin -compress-all  -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -DC10_NODEPRECATED, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.14.1, USE_CUDA=0, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_HIPSPARSELT=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, \n",
++    "cpu": {
++      "cpu family": "26",
++      "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx_vnni avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect movdiri movdir64b overflow_recov succor smca fsrm avx512_vp2intersect flush_l1d amd_lbr_pmc_freeze",
++      "model": "112",
++      "model name": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
++      "stepping": "0",
++      "vendor_id": "AuthenticAMD"
++    },
++    "thread_environment": {
++      "MKL_NUM_THREADS": "1",
++      "NUMEXPR_NUM_THREADS": "1",
++      "OMP_NUM_THREADS": "1",
++      "OPENBLAS_NUM_THREADS": "1",
++      "VECLIB_MAXIMUM_THREADS": "1"
++    },
+     "threadpools": [
++      {
++        "architecture": "SkylakeX",
++        "internal_api": "openblas",
++        "num_threads": 1,
++        "prefix": "libscipy_openblas",
++        "threading_layer": "pthreads",
++        "user_api": "blas",
++        "version": "0.3.27"
++      },
+       {
+         "internal_api": "openmp",
+         "num_threads": 1,
+         "prefix": "libgomp",
+         "user_api": "openmp",
+         "version": null
+-      },
+-      {
+-        "architecture": "Haswell",
+-        "internal_api": "openblas",
+-        "num_threads": 4,
+-        "prefix": "libscipy_openblas",
+-        "threading_layer": "pthreads",
+-        "user_api": "blas",
+-        "version": "0.3.31.188.0"
+       }
+-    ]
++    ],
++    "torch_config": "PyTorch built with:\n  - GCC 13.3\n  - C++ Version: 201703\n  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.10.2 (Git Hash f1d471933dc852f956fd05389f9313c7148783d5)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX512\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=70d99e998b4955e0049d13a98d77ae1b14db1f45, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOCUPTI -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.11.0, USE_CUDA=0, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, \n",
++    "package_sources": {
++      "gymnasium": {
++        "bytes": 1430,
++        "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/gymnasium/__init__.py",
++        "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/gymnasium/__init__.py",
++        "sha256": "c411a64084dfb9f0e658830e55f000e4d348b63ddcc1c5dbacbfdfa69c5809a2"
++      },
++      "minigrid": {
++        "bytes": 29267,
++        "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/minigrid/__init__.py",
++        "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/minigrid/__init__.py",
++        "sha256": "b3d1022f46265d2fc67e85077392b71a482f98203230c91afe39a29f1d2a2860"
++      },
++      "numpy": {
++        "bytes": 22007,
++        "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/numpy/__init__.py",
++        "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/numpy/__init__.py",
++        "sha256": "39c42db027548f958e096e8babe3fa0e3e773d24aa39eb6363fc0e3abbec34b1"
++      },
++      "threadpoolctl": {
++        "bytes": 50722,
++        "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/threadpoolctl.py",
++        "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/threadpoolctl.py",
++        "sha256": "12fb9526b6a74d2e686b7ec148dc165c3587999b14fa86984aa180e10802400b"
++      },
++      "torch": {
++        "bytes": 107845,
++        "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/torch/__init__.py",
++        "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/torch/__init__.py",
++        "sha256": "0387d8b811b289287479c8bfdf4e1dac3a71b246f938d82da1331cf2dc8bf001"
++      }
++    },
++    "distribution_metadata": {
++      "cloudpickle": {
++        "metadata_files": [
++          {
++            "bytes": 7079,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/cloudpickle-3.1.2.dist-info/METADATA",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/cloudpickle-3.1.2.dist-info/METADATA",
++            "sha256": "3d0263bfe9ee4f23b244bdcaff73acbe7a1957ebf82743b6ae42693adc48d721"
++          },
++          {
++            "bytes": 1027,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/cloudpickle-3.1.2.dist-info/RECORD",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/cloudpickle-3.1.2.dist-info/RECORD",
++            "sha256": "d7550f8ab6155c5908318a099f796a976391d7719262630dff2bd01b1b07ffb1"
++          },
++          {
++            "bytes": 82,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/cloudpickle-3.1.2.dist-info/WHEEL",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/cloudpickle-3.1.2.dist-info/WHEEL",
++            "sha256": "1b68144734c4b66791f27add5d425f3620775585718a03d0f9b110ba3a4d88db"
++          }
++        ],
++        "version": "3.1.2"
++      },
++      "farama-notifications": {
++        "metadata_files": [
++          {
++            "bytes": 729,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/farama_notifications-0.0.6.dist-info/METADATA",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/farama_notifications-0.0.6.dist-info/METADATA",
++            "sha256": "aa6a96a09328edb70604a65fca1b2d0b0d444c26801e5cf36f325662835c199c"
++          },
++          {
++            "bytes": 926,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/farama_notifications-0.0.6.dist-info/RECORD",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/farama_notifications-0.0.6.dist-info/RECORD",
++            "sha256": "40de8dae6d17c26f2312b0d76a7489a15be2aed80fe0df6c8f326f86341d9dc1"
++          },
++          {
++            "bytes": 91,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/farama_notifications-0.0.6.dist-info/WHEEL",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/farama_notifications-0.0.6.dist-info/WHEEL",
++            "sha256": "69e6228a0d35958183cc1812f07c565ce837b95eb51bd8a33acba9fa4f68d6c9"
++          }
++        ],
++        "version": "0.0.6"
++      },
++      "gymnasium": {
++        "metadata_files": [
++          {
++            "bytes": 9018,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/gymnasium-1.4.0.dist-info/METADATA",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/gymnasium-1.4.0.dist-info/METADATA",
++            "sha256": "0298da13dd405e80fe6330dda41c56b397d99a3803b82be51a729d12b8386486"
++          },
++          {
++            "bytes": 32292,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/gymnasium-1.4.0.dist-info/RECORD",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/gymnasium-1.4.0.dist-info/RECORD",
++            "sha256": "22ec5c55284f92079f3d2561a3a635980f3470868f4d4609b04b9b9ecebbd87b"
++          },
++          {
++            "bytes": 91,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/gymnasium-1.4.0.dist-info/WHEEL",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/gymnasium-1.4.0.dist-info/WHEEL",
++            "sha256": "61532836a2b3111b7ec23519c09df7c41180c27165fb872a6d8913b566b88ad1"
++          }
++        ],
++        "version": "1.4.0"
++      },
++      "minigrid": {
++        "metadata_files": [
++          {
++            "bytes": 7077,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/minigrid-3.2.0.dist-info/METADATA",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/minigrid-3.2.0.dist-info/METADATA",
++            "sha256": "863873742431486f8cf50836f11c134caef182d142947071e90395ddd8ffd3c6"
++          },
++          {
++            "bytes": 9569,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/minigrid-3.2.0.dist-info/RECORD",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/minigrid-3.2.0.dist-info/RECORD",
++            "sha256": "a4f54d101ff6308efa0bbe2de0357e5352abbe188dbdc9eb3bc1946001faa2ca"
++          },
++          {
++            "bytes": 91,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/minigrid-3.2.0.dist-info/WHEEL",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/minigrid-3.2.0.dist-info/WHEEL",
++            "sha256": "61532836a2b3111b7ec23519c09df7c41180c27165fb872a6d8913b566b88ad1"
++          }
++        ],
++        "version": "3.2.0"
++      },
++      "numpy": {
++        "metadata_files": [
++          {
++            "bytes": 62026,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/numpy-2.1.3.dist-info/METADATA",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/numpy-2.1.3.dist-info/METADATA",
++            "sha256": "7c07741da49dc3af378a7d22b554a7c3815a0784e6e4adccf6b715a2ece644de"
++          },
++          {
++            "bytes": 101576,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/numpy-2.1.3.dist-info/RECORD",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/numpy-2.1.3.dist-info/RECORD",
++            "sha256": "1f5df0cbeba729ffc29c803a1e16dad298e9d5b0742caa0c1df1e6112acf43c8"
++          },
++          {
++            "bytes": 137,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/numpy-2.1.3.dist-info/WHEEL",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/numpy-2.1.3.dist-info/WHEEL",
++            "sha256": "dea2037170a4e7bec05e22b7a4389f3be804f54fcc61660682d0fbf202dadbf5"
++          }
++        ],
++        "version": "2.1.3"
++      },
++      "pygame": {
++        "installed": false
++      },
++      "pygame-ce": {
++        "metadata_files": [
++          {
++            "bytes": 11043,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/pygame_ce-2.5.8.dist-info/METADATA",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/pygame_ce-2.5.8.dist-info/METADATA",
++            "sha256": "c4c3c1d7303e913414ba3423b185118ddc7f10b9dcd01b406354e01f6263e6a8"
++          },
++          {
++            "bytes": 58347,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/pygame_ce-2.5.8.dist-info/RECORD",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/pygame_ce-2.5.8.dist-info/RECORD",
++            "sha256": "6f2b9fd2628d45c943378e61ccf6c1b563c0745cbaa9ef76e03de5654ccfe075"
++          },
++          {
++            "bytes": 137,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/pygame_ce-2.5.8.dist-info/WHEEL",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/pygame_ce-2.5.8.dist-info/WHEEL",
++            "sha256": "dea2037170a4e7bec05e22b7a4389f3be804f54fcc61660682d0fbf202dadbf5"
++          }
++        ],
++        "version": "2.5.8"
++      },
++      "threadpoolctl": {
++        "metadata_files": [
++          {
++            "bytes": 13843,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/threadpoolctl-3.6.0.dist-info/METADATA",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/threadpoolctl-3.6.0.dist-info/METADATA",
++            "sha256": "a45df8d07ea1883d772183a501d7d526076aa70dfcfddb276a2cbdc04def5341"
++          },
++          {
++            "bytes": 742,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/threadpoolctl-3.6.0.dist-info/RECORD",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/threadpoolctl-3.6.0.dist-info/RECORD",
++            "sha256": "f4ed30652fd2f1e53ed951dea244578b4da5eb95aec88e38be4638546d41b38c"
++          },
++          {
++            "bytes": 82,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/threadpoolctl-3.6.0.dist-info/WHEEL",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/threadpoolctl-3.6.0.dist-info/WHEEL",
++            "sha256": "ff6a3334508b59cf776cae1628708ef9e0d410d0e5a3e76073d714deaa2460ee"
++          }
++        ],
++        "version": "3.6.0"
++      },
++      "torch": {
++        "metadata_files": [
++          {
++            "bytes": 29297,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/torch-2.11.0+cpu.dist-info/METADATA",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/torch-2.11.0+cpu.dist-info/METADATA",
++            "sha256": "b194361876402328c2bd744f4341369f687290e2c8e26a7079e6c2aeb676a473"
++          },
++          {
++            "bytes": 1423082,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/torch-2.11.0+cpu.dist-info/RECORD",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/torch-2.11.0+cpu.dist-info/RECORD",
++            "sha256": "e1565981a8375686df3eb4e8ef4d747d19d412f5add8db7a5bcc820f5bf67985"
++          },
++          {
++            "bytes": 113,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/torch-2.11.0+cpu.dist-info/WHEEL",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/torch-2.11.0+cpu.dist-info/WHEEL",
++            "sha256": "28df027203dbaf17f48f8ca7584122e6eb48242d20ca4859d17067936b769c6a"
++          }
++        ],
++        "version": "2.11.0+cpu"
++      },
++      "typing-extensions": {
++        "metadata_files": [
++          {
++            "bytes": 3310,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/typing_extensions-4.16.0.dist-info/METADATA",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/typing_extensions-4.16.0.dist-info/METADATA",
++            "sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46"
++          },
++          {
++            "bytes": 786,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/typing_extensions-4.16.0.dist-info/RECORD",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/typing_extensions-4.16.0.dist-info/RECORD",
++            "sha256": "393ac0a5172e1ee41c1b978bad63e4d978c8fa72562bde4e16ae787a74aa4781"
++          },
++          {
++            "bytes": 82,
++            "path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/typing_extensions-4.16.0.dist-info/WHEEL",
++            "resolved_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/lib/python3.12/site-packages/typing_extensions-4.16.0.dist-info/WHEEL",
++            "sha256": "1b68144734c4b66791f27add5d425f3620775585718a03d0f9b110ba3a4d88db"
++          }
++        ],
++        "version": "4.16.0"
++      }
++    }
+   },
+   "native_files": {
+     "libtorch_cpu": {
+-      "bytes": 438232064,
+-      "sha256": "95f84f7d56047efed59b75486075229f22a26a71f0da5795763fed02ce10604f"
++      "bytes": 446534944,
++      "sha256": "ad0bcc0225bf260968e0464982b78c2f25358400769720ce63c209ffc9929313"
+     },
+     "numpy_core": {
+-      "bytes": 10452641,
+-      "sha256": "d527de761a83209d571d666d215696d9c9540acc5c4e96753b1dca59694516fa"
++      "bytes": 10490129,
++      "sha256": "a94d3fe5be076987c4fa70d063f06364933b7d3c96edb0d92fff3750551d30fe"
+     },
+     "numpy_module": {
+-      "bytes": 26277,
+-      "sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a"
+-    },
+-    "pool_0_libgomp": {
+-      "bytes": 2115417,
+-      "sha256": "dcb9bd5cc517b0a23cf5923864abeee11ee00ba11abe9b3089388f50f7ba4628"
+-    },
+-    "pool_1_libscipy_openblas": {
+-      "bytes": 25409073,
+-      "sha256": "05c9f9eb89ee68a4b9d673184fa91c99587e736392c0c2d49180a8aa5303d080"
++      "bytes": 22007,
++      "sha256": "39c42db027548f958e096e8babe3fa0e3e773d24aa39eb6363fc0e3abbec34b1"
++    },
++    "pool_0_libscipy_openblas": {
++      "bytes": 22419249,
++      "sha256": "189a83ef383c24ecbcd28555a9e249ffeb0d3eb7d209373b4ae527d9104e43d0"
++    },
++    "pool_1_libgomp": {
++      "bytes": 253849,
++      "sha256": "78511033caddec6ccae8f4d62b94d56135f377c4cee33120e6d7df2ef499f69f"
+     },
+     "python": {
+-      "bytes": 6536120,
+-      "sha256": "dc9c6efba6e3583b8a2570140928b5278d8d39858dfcfe3792ca39daba7e045f"
++      "bytes": 8020928,
++      "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+     },
+     "torch_C": {
+-      "bytes": 10721,
+-      "sha256": "20a9490e08319a3aa832989e3f2ae29e255e749e2ab1a7ce632ab4ee05334f33"
++      "bytes": 25137,
++      "sha256": "812f4d4f89eac01fd902d2aa055941861c4313a113534598f90c04a2b9ed5b39"
+     }
+   },
+   "required_CPU_flags": [
+     "avx2",
+     "fma",
+-    "f16c"
++    "f16c",
++    "avx512f"
+   ],
+-  "prior_reference_runtime_sha256": "ce29fd1430e4318acd6f471b4617112ea4c9ee5072a438a4673483115047dddc",
+-  "claim": "Fresh qualification environment. Required software/binary/dispatch settings fixed from prior successful inventory; actual full CPU identity recorded before inference. No claim of environment continuity or inheritance of prior backend parity."
++  "all_native_files_manifest": {
++    "path": "NATIVE_FILES.json",
++    "bytes": 72860,
++    "sha256": "edac1ab6e71e8e3f9ddc287ab2759bce7b09aed9111c43a24cc621f84a1bb2df"
++  },
++  "prior_reference_runtime_sha256": "91e1508b76d7cd8b3431c3e60a5878933f852e36cf52503e70f91a15d87127ea",
++  "prior_FC_ONLY_environment_sha256": "7123817fd2a2bc6e9248533de8236cfbf6a53eb1091b7b9e75a096c711ac63b5",
++  "claim": "Existing FC_ONLY H CPU environment; this is a new fixed batch1 evaluation profile. No dynamic-batch parity or prior Colab inference identity is inherited. All exact weights/15 labels remain locked; task scores never select backend."
+ }
