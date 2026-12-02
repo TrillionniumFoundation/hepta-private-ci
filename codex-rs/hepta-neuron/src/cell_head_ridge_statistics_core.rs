@@ -1,5 +1,6 @@
 //! Private bounded data algebra for explicit statistics objectives.
 
+use super::CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1;
 use super::CELL_HEAD_RIDGE_STATISTICS_PROFILE_V1;
 use super::MAX_ROWS;
 use super::Q;
@@ -24,17 +25,20 @@ use std::time::Instant;
 #[derive(Clone, Copy, Eq, PartialEq)]
 pub(super) enum StatisticsObjective {
     ActionAndValue,
+    ActionOnlyOneHot { context_digest: Digest32 },
 }
 
 impl StatisticsObjective {
     fn channels(self) -> TargetChannels {
         match self {
             Self::ActionAndValue => TargetChannels::ActionAndValue,
+            Self::ActionOnlyOneHot { .. } => TargetChannels::ActionOnlyOneHot,
         }
     }
     fn profile(self) -> &'static str {
         match self {
             Self::ActionAndValue => CELL_HEAD_RIDGE_STATISTICS_PROFILE_V1,
+            Self::ActionOnlyOneHot { .. } => CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1,
         }
     }
 }
@@ -162,7 +166,16 @@ impl MomentView<'_> {
         for value in self.gram_q48.iter().chain(self.rhs_q48) {
             bytes.extend_from_slice(&value.to_be_bytes());
         }
-        Digest32::of_parts(&[self.objective.profile().as_bytes(), &bytes])
+        match self.objective {
+            StatisticsObjective::ActionAndValue => {
+                Digest32::of_parts(&[self.objective.profile().as_bytes(), &bytes])
+            }
+            StatisticsObjective::ActionOnlyOneHot { context_digest } => Digest32::of_parts(&[
+                self.objective.profile().as_bytes(),
+                context_digest.as_array(),
+                &bytes,
+            ]),
+        }
     }
 
     pub(super) fn fit(
@@ -264,13 +277,23 @@ impl MomentView<'_> {
         let artifact = CellHeadArtifactV1::from_head(head);
         let freeze_elapsed_nanos = freeze_started.elapsed().as_nanos();
         let training_digest = self.digest();
-        let plan_digest = Digest32::of_parts(&[
-            self.objective.profile().as_bytes(),
-            &plan.ridge.to_bits().to_be_bytes(),
-            &plan.maximum_parameter_delta_q24.to_be_bytes(),
-            &plan.maximum_solver_payload_bytes.to_be_bytes(),
-            &plan.maximum_solver_multiply_adds.to_be_bytes(),
-        ]);
+        let plan_digest = match self.objective {
+            StatisticsObjective::ActionAndValue => Digest32::of_parts(&[
+                self.objective.profile().as_bytes(),
+                &plan.ridge.to_bits().to_be_bytes(),
+                &plan.maximum_parameter_delta_q24.to_be_bytes(),
+                &plan.maximum_solver_payload_bytes.to_be_bytes(),
+                &plan.maximum_solver_multiply_adds.to_be_bytes(),
+            ]),
+            StatisticsObjective::ActionOnlyOneHot { context_digest } => Digest32::of_parts(&[
+                self.objective.profile().as_bytes(),
+                context_digest.as_array(),
+                &plan.ridge.to_bits().to_be_bytes(),
+                &plan.maximum_parameter_delta_q24.to_be_bytes(),
+                &plan.maximum_solver_payload_bytes.to_be_bytes(),
+                &plan.maximum_solver_multiply_adds.to_be_bytes(),
+            ]),
+        };
         let receipt = CellHeadFitReceiptV1 {
             parent_head_digest: parent.head_digest(),
             candidate_head_digest: digest,
