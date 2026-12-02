@@ -1,0 +1,51 @@
+{
+  "controls": 7,
+  "passed": 7,
+  "novel_feature": {
+    "canonical_values": [
+      "1/2",
+      "-1",
+      "1/2"
+    ],
+    "old_objective": "7/4",
+    "new_objective": "19/20",
+    "exact_gain": "4/5"
+  },
+  "canonical_equivalence_checks": 75,
+  "old_span_rejection_checks": 49,
+  "fixed_nonzero_prior_checks": 6,
+  "disjoint_paired_moment_merges": 5,
+  "quantization_counterexample": {
+    "scale": 2,
+    "old_new_cross_moment": [
+      [
+        "0"
+      ],
+      [
+        "1/2"
+      ]
+    ],
+    "naive_decoupled_update_is_optimum": false
+  },
+  "q24_quantization_counterexample": {
+    "scale": 16777216,
+    "old_new_cross_moment": [
+      [
+        "-1/16777216"
+      ],
+      [
+        "-1/16777216"
+      ]
+    ],
+    "naive_decoupled_update_is_optimum": false
+  },
+  "rank_deficient_global_equivalence_counterexample": {
+    "same_training_values": true,
+    "g_at_zero": "0",
+    "g_prime_at_zero": "1"
+  },
+  "scope": "Exact rational finite construction; no Rust qualification, real model, teacher calls, GPU, held-out utility, speedup or chain reward experiment.",
+  "elapsed_ns": 14300308,
+  "python": "3.12.16",
+  "script_sha256": "77d5066c240f2ff3cb77bfe39ac02395d038c2b439ee4a411511cdf558e46d8a"
+}
