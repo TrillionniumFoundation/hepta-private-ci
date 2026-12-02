@@ -1,0 +1,166 @@
+--- kaggle_create_only.py@46393183
++++ kaggle_create_only.py@canonical-original-ack
+@@ -48,6 +48,89 @@
+     return (error.status == 404 and error.details.get("api_error_code") == 404
+             and error.details.get("api_error_status") == "NOT_FOUND"
+             and error.details.get("rpc_action") == action)
++
++
++
++
++def canonical_explicit_session(response):
++    """Require all explicit session-ID spellings in one response to agree."""
++    ids = []
++    for key in ("kernelSessionId", "kernel_session_id"):
++        value = response.get(key)
++        if value is not None:
++            session_id = positive_int(value)
++            if session_id is None:
++                raise AdapterError("CANONICAL_TITLE_SESSION_INVALID", "Explicit session ID is not positive.")
++            ids.append(session_id)
++    nested = response.get("kernelSession")
++    if nested is not None:
++        if not isinstance(nested, dict):
++            raise AdapterError("CANONICAL_TITLE_SESSION_INVALID", "Nested session identity is malformed.")
++        value = nested.get("id")
++        if value is not None:
++            session_id = positive_int(value)
++            if session_id is None:
++                raise AdapterError("CANONICAL_TITLE_SESSION_INVALID", "Nested session ID is not positive.")
++            ids.append(session_id)
++    if len(set(ids)) > 1:
++        raise AdapterError("SESSION_IDENTITY_CONFLICT", "Explicit session identities disagree.")
++    return ids[0] if ids else None
++
++
++def canonical_title_ack(record, receipts):
++    """Resolve only the known truncated-stem boundary using original SaveKernel ACKs.
++
++    This does not normalize an arbitrary reference, inspect a latest version, or
++    infer a remote object from its source alone. No original receipt means no
++    recovery, and every retained response must prove the same original identity.
++    """
++    if record.get("creation_protocol") != PROTOCOL or record.get("submission_state") not in {"UNKNOWN", "SUBMITTING"}:
++        return None
++    create_only_preflight(record)
++    request_id = checked_request_id(record.get("request_id"))
++    username, nonce = record["account"]["username"], record["request_nonce"]
++    stem = re.sub(r"[^a-z0-9]+", "-", request_id.lower()).strip("-")[:18]
++    # Slicing an already normalized stem is the sole source of this boundary.
++    if len(stem) != 18 or not stem.endswith("-"):
++        return None
++    requested = username + "/hepta-" + stem + "-" + nonce[:24]
++    actual = username + "/hepta-" + stem[:-1] + "-" + nonce[:24]
++    if record["notebook_ref"] != requested:
++        raise AdapterError("CANONICAL_TITLE_ORIGINAL_TARGET_MISMATCH", "Record is not the original generated title.")
++    if (record.get("provider") != "kaggle" or record.get("remote_submission_state") != "MAY_HAVE_BEEN_SENT"
++            or record.get("remote_effect_unknown") is not True
++            or any(record.get(k) is not None for k in ("notebook_version", "kernel_id", "kernel_session_id"))):
++        raise AdapterError("CANONICAL_TITLE_RECORD_NOT_UNBOUND", "Only an original unbound targetless submission can be recovered.")
++    intent = record.get("intent", {})
++    if (positive_int(record["account"].get("user_id")) is None or intent.get("is_private") is not True
++            or not re.fullmatch(r"[a-f0-9]{64}", str(intent.get("source_sha256", "")))
++            or digest(intent) != record.get("input_digest")):
++        raise AdapterError("CANONICAL_TITLE_INTENT_MISMATCH", "The original intent digest is not intact.")
++    proven, sessions = [], set()
++    for sequence, payload in receipts:
++        if not isinstance(payload, dict) or positive_int(sequence) is None:
++            raise AdapterError("CANONICAL_TITLE_ACK_INVALID", "Durable response identity is malformed.")
++        for camel, snake in (("versionNumber", "version_number"), ("kernelId", "kernel_id"),
++                             ("kernelSessionId", "kernel_session_id")):
++            if camel in payload and snake in payload and positive_int(payload[camel]) != positive_int(payload[snake]):
++                raise AdapterError("CANONICAL_TITLE_ACK_CONFLICT", "Response aliases disagree.")
++        version = positive_int(attr(payload, "versionNumber", "version_number"))
++        kernel_id = positive_int(attr(payload, "kernelId", "kernel_id"))
++        if (payload.get("error") or version != 1 or kernel_id is None
++                or bound_response_ref(payload.get("ref"), actual) != actual
++                or ("url" in payload and payload["url"] != "https://www.kaggle.com/code/" + actual)):
++            raise AdapterError("CANONICAL_TITLE_ACK_CONFLICT", "Original response does not prove the exact account, nonce and first version.")
++        session_id = canonical_explicit_session(payload)
++        if session_id is not None:
++            sessions.add(session_id)
++        proven.append((actual, sequence, payload, kernel_id))
++    if len(sessions) > 1:
++        raise AdapterError("SESSION_IDENTITY_CONFLICT", "Original SaveKernel responses identify different sessions.")
++    if not proven:
++        return None
++    if len({row[3] for row in proven}) != 1:
++        raise AdapterError("SUBMISSION_RECEIPT_CONFLICT", "Durable original responses identify different notebook IDs.")
++    return proven[0]
+ 
+ 
+ class CreateOnlyKaggleAdapter(KaggleAdapter):
+@@ -107,17 +190,65 @@
+     def receipt(self,record,**extra):
+         result=super().receipt(record,**extra)
+         if "creation_protocol"in record:result["creation_protocol"]=record["creation_protocol"]
++        if "canonical_title_binding" in record:
++            result["canonical_title_binding"] = record["canonical_title_binding"]
+         return result
+ 
+-    def resume(self,request_id):
+-        # Keep original legacy reconciliation. A new protocol must never accept
+-        # a version >1 from a contradictory retained response.
++    def resume(self, request_id):
++        # Keep original legacy reconciliation. No remote write is reachable here.
+         with self.ledger.locked(request_id):
+-            record=self.ledger.load(request_id)
+-            if record.get("creation_protocol")==PROTOCOL:
+-                for _,payload in self.ledger.submission_responses(request_id):
+-                    if positive_int(attr(payload,"versionNumber","version_number")) not in (None,1):
+-                        raise AdapterError("CREATE_ONLY_ACK_VERSION_CONFLICT","Original targetless response did not prove a first version.")
++            record = self.ledger.load(request_id)
++            if record.get("creation_protocol") == PROTOCOL:
++                receipts = self.ledger.submission_responses(request_id)
++                for _, payload in receipts:
++                    if positive_int(attr(payload, "versionNumber", "version_number")) not in (None, 1):
++                        raise AdapterError("CREATE_ONLY_ACK_VERSION_CONFLICT", "Original targetless response did not prove a first version.")
++                recovered = canonical_title_ack(record, receipts)
++                if recovered is not None:
++                    account = self._account_for(record)
++                    if (account.get("authenticated") is not True
++                            or positive_int(account.get("user_id")) != positive_int(record["account"].get("user_id"))):
++                        raise AdapterError("ACCOUNT_MISMATCH", "Original introspected account ID is not confirmed.")
++                    actual_ref, sequence, acknowledged, kernel_id = recovered
++                    source = self.ledger.source(request_id)
++                    if hash_file(source, max_bytes=MAX_SOURCE)["sha256"] != record["intent"]["source_sha256"]:
++                        raise AdapterError("SOURCE_IDENTITY_MISMATCH", "Retained original source differs from its intent.")
++                    candidate = dict(record, notebook_ref=actual_ref, notebook_version=1, kernel_id=kernel_id)
++                    pinned = self.transport.call("get", self.ref_params(candidate))
++                    self._check_source_identity(candidate, pinned)
++                    canonical_explicit_session(pinned)
++                    for _, original_response in receipts:
++                        self._bind_explicit_session(candidate, original_response, "SaveKernel.all_durable_responses")
++                    self._bind_explicit_session(candidate, pinned, "GetKernel.pinned.response")
++                    original_ref = record["notebook_ref"]
++                    invalid = {k: v for k, v in acknowledged.items() if k.startswith("invalid") and v}
++                    candidate["submission_state"] = "ACCEPTED_WITH_INVALID_INPUTS" if invalid else "ACCEPTED"
++                    candidate["remote_submission_state"] = "ACKNOWLEDGED"
++                    candidate["remote_effect_unknown"] = False
++                    candidate.pop("last_error", None)
++                    if invalid:
++                        candidate["invalid_inputs"] = scrub(invalid)
++                    candidate["canonical_title_binding"] = {
++                        "protocol": "SaveKernel.targetless-truncated-stem-boundary.v1",
++                        "original_requested_reference": original_ref,
++                        "provider_acknowledged_reference": actual_ref,
++                        "original_request_id": request_id,
++                        "original_nonce": record["request_nonce"],
++                        "original_input_digest": record["input_digest"],
++                        "original_source_sha256": record["intent"]["source_sha256"],
++                        "original_submit_receipt_sequence": sequence,
++                        "original_submit_receipt_sequences": [number for number, _ in receipts],
++                        "all_submit_responses_sha256": digest(receipts),
++                        "submit_response_sha256": digest(acknowledged),
++                        "pinned_response_sha256": digest(pinned),
++                        "remote_submission_replayed": False,
++                    }
++                    self.ledger.event(candidate, "original_targetless_title_identity_reconciled",
++                                      candidate["canonical_title_binding"])
++                    result = self._status(candidate)
++                    result.update(remote_submission_replayed=False, reconciled=True,
++                                  canonical_title_binding=candidate["canonical_title_binding"])
++                    return result
+         return super().resume(request_id)
+ 
+     def submit(self, *, request_id, source, timeout=300, accelerator="cpu", internet=False,
