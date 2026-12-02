@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.safe-action-union.design.v1",
+  "status": "DESIGN_ONLY_PENDING_ROOT_REVIEW_NO_EXECUTION",
+  "source_base": "e578b71f84ec15d0d32a49529ce51be9022b62a5",
+  "inputs": {
+    "archive_sha256": "5466a067bad6f75bbbf8e877461b56632fbcaffe6fa2af9dd3248842428e2dca",
+    "fixed_B_gzip_sha256": "3de3297c4a9832235d278f8394694c3ecec8cbc5e7023695af7b189955b339f1",
+    "fixed_B_manifest_sha256": "3f60d651b96ea6b828bea6c4e606ea789f037a42f4227749c3b5fcf7377dbb15",
+    "old_gauge_source": "a2762854fb0221dce9fdf4c7f4c56f9967809e7c"
+  },
+  "domain": {
+    "worlds": 128,
+    "states": 59256,
+    "new512_used": false,
+    "new_worlds": 0,
+    "variables": 147,
+    "fixed_B": true,
+    "fixed_body": true
+  },
+  "family": "Every actual selected action belongs to exact raw A_KEEP>=0 set; all states may change. This is a sufficient subset of the complete policy-Delta family.",
+  "structural_upper": {
+    "key": "All49 hidden words plus exact legal mask and any other decoder score input",
+    "unfiltered_empty_intersection": "Consistency failure only; original KEEP action is common",
+    "fixed_B_effective_actions": "All legal Q plus the actual first-index maximum among fixed STOP/4/5",
+    "interval_safe_superset": "Keep upper>=0 including unresolved",
+    "DP": "Per-state independent maximization over group safe-action intersections",
+    "tau": "2^-20",
+    "zero_solver_calls": true
+  },
+  "proposal": {
+    "scope": "Outer relaxation, not an actual-argmax certificate",
+    "objective": "minimum L1 displacement",
+    "gain_anchor": "none",
+    "solver": "scipy.optimize.milp/HiGHS; concrete versions to freeze before execution",
+    "primary_calls": 1,
+    "time_limit_seconds": 120,
+    "node_limit": 10000,
+    "mip_rel_gap": 0,
+    "box": "Exact RQ2-derived outward coordinate box",
+    "epsilon": "2^-30 checked against gamma100 bound",
+    "infeasible_status": "UNPROVEN",
+    "max_rows": 400000,
+    "max_nonzeros": 20000000,
+    "max_binary_selectors": 240000,
+    "no_adaptive_retry": true
+  },
+  "exact_norm": "sum of all196 head-word squared displacements <= sum(originalQ147_j^2)/4, all interpreted as exact dyadics",
+  "acceptance": [
+    "Serialized original full forward",
+    "Unchanged non-Q words and terminal words",
+    "Exact joint norm",
+    "Actual strict-first-index winner in safe set for every state",
+    "Independent reverse and recursive Fraction values all-state NI",
+    "Pinned normalized kernel all-state NI and no unresolved state",
+    "Positive mean raw and normalized gain"
+  ],
+  "resources": {
+    "self_cpu_seconds": 180,
+    "wall_seconds": 900,
+    "cpu_quota_percent": 25,
+    "memory_max_bytes": 2147483648
+  },
+  "execution_counts": {
+    "new_solver_calls": 0,
+    "new_forward_calls": 0,
+    "new_DP_calls": 0
+  }
+}
