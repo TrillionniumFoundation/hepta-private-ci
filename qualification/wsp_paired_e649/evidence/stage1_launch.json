@@ -1,0 +1,46 @@
+{
+  "schema": "hepta-wsp-durable-campaign-launch-v1",
+  "host": "mac",
+  "job_id": "1a234c416a2-50d7-1617",
+  "workspace": "/Users/qianqi/hepta-pouw-wsp-e649",
+  "request": {
+    "host": "mac",
+    "executable": "/Users/qianqi/hepta-pouw-wsp-e649/runtime-venv/bin/python",
+    "args": [
+      "-u",
+      "code/run.py",
+      "data/stage1.jsonl",
+      "campaign/stage1-24h",
+      "--kind",
+      "formal",
+      "--max-tokens",
+      "32768",
+      "--replicates",
+      "4",
+      "--block-size",
+      "1",
+      "--schedule",
+      "2math1ifeval",
+      "--max-hours",
+      "24",
+      "--pair-guard-seconds",
+      "2400"
+    ],
+    "cwd": "/Users/qianqi/hepta-pouw-wsp-e649",
+    "env": {
+      "TOKENIZERS_PARALLELISM": "false",
+      "HF_HUB_OFFLINE": "1",
+      "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"
+    },
+    "idempotency_key": "wsp-e649-stage1-math2-ifeval1-24h-4694c055-v1",
+    "timeout_seconds": 86520,
+    "nice": 15
+  },
+  "manifest_identity": "4694c055f16298df3a4b81da659824bd5b2e781761d174137f07efc9ecd0cd52",
+  "budget_start_utc": "2026-12-02T03:19:56.413Z",
+  "budget_deadline_utc": "2026-12-03T03:19:56.413Z",
+  "status": "running as observed at first durable heartbeat; final scientific gates open",
+  "first_load_and_tensor_audit_seconds": 3.0716498331166804,
+  "first_heartbeat_sha256": "d2fc5145befeb3c92c6e0b4d625dfe43172dd44a0cb48b70c68a6317af652b05",
+  "first_heartbeat_generated_tokens": 768
+}
