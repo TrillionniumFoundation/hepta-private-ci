@@ -1,4 +1,9 @@
-use super::*;
+use anyhow::Result;
+use chrono::Utc;
+use pretty_assertions::assert_eq;
+
+use super::cached_remote_catalog_plugin_ids;
+use super::rewrite_cached_remote_catalog_fetched_at;
 
 #[test]
 fn catalog_fixture_temp_not_published() -> Result<()> {

@@ -18,9 +18,11 @@ PROTOCOL = "codex-rs/app-server-protocol/src/protocol/v2/current_time.rs"
 CATALOG_PARENT = "codex-rs/app-server/tests/suite/v2/plugin_list.rs"
 CATALOG_TESTS = "codex-rs/app-server/tests/suite/v2/plugin_list_tests.rs"
 CATALOG_PARENT_SHA256 = "246df87390d2db1d84cbfd8bc814f2b2f00e498c02c1186ee3762d44f07e877b"
-CATALOG_TESTS_SHA256 = "7c405472e4bc974033e035a317a8a1803e49897f8036693ac2b27bd94af9f204"
+CATALOG_TESTS_SHA256 = "01020b03ecd707c1e64c647c7541d40d032233c924ebe6997e1489b45e21f099"
+CATALOG_SPLIT_TESTS_SHA256 = "7c405472e4bc974033e035a317a8a1803e49897f8036693ac2b27bd94af9f204"
 CATALOG_MODULE = b'#[cfg(test)]\n#[path = "plugin_list_tests.rs"]\nmod plugin_list_tests;\n\n'
-CATALOG_TEST_PREFIX = b'use super::*;\n\n'
+CATALOG_SPLIT_TEST_PREFIX = b'use super::*;\n\n'
+CATALOG_TEST_PREFIX = b'use anyhow::Result;\nuse chrono::Utc;\nuse pretty_assertions::assert_eq;\n\nuse super::cached_remote_catalog_plugin_ids;\nuse super::rewrite_cached_remote_catalog_fetched_at;\n\n'
 MODULE = '''#[cfg(feature = "hia-native")]
 #[path = "../../../hia/external_clock.rs"]
 mod hia_external_clock;
@@ -99,7 +101,10 @@ def restore_catalog_parent(data, tests):
             and data.count(CATALOG_MODULE) == 1, "catalog split parent source differs")
     require(hashlib.sha256(tests).hexdigest() == CATALOG_TESTS_SHA256
             and tests.startswith(CATALOG_TEST_PREFIX), "catalog helper test source differs")
-    restored = data.replace(CATALOG_MODULE, tests[len(CATALOG_TEST_PREFIX):] + b'\n', 1)
+    split_tests = CATALOG_SPLIT_TEST_PREFIX + tests[len(CATALOG_TEST_PREFIX):]
+    require(hashlib.sha256(split_tests).hexdigest() == CATALOG_SPLIT_TESTS_SHA256,
+            "catalog import repair does not reconstruct previous split source")
+    restored = data.replace(CATALOG_MODULE, split_tests[len(CATALOG_SPLIT_TEST_PREFIX):] + b'\n', 1)
     require(platform_identity(restored) == platform_history()["files"][CATALOG_PARENT]["after"],
             "catalog split does not reconstruct previous qualified physical source")
     return restored
