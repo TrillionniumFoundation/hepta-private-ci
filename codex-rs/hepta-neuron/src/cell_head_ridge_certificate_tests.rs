@@ -7,6 +7,26 @@ use pretty_assertions::assert_eq;
 const Q64: i64 = 1 << 24;
 type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
 
+#[test]
+fn native_allowance_addition_rounds_up_at_underflow_and_full_mantissa() -> TestResult {
+    let zero = CellHeadRidgeGapUpperBoundV1 { mantissa: 0, binary_exponent: 0 };
+    assert_eq!(zero.add_q96(12)?, CellHeadRidgeGapUpperBoundV1 {
+        mantissa: 3, binary_exponent: -94,
+    });
+    let tiny = CellHeadRidgeGapUpperBoundV1 { mantissa: 1, binary_exponent: -120 };
+    assert_eq!(tiny.add_q96(1)?, CellHeadRidgeGapUpperBoundV1 {
+        mantissa: 1, binary_exponent: -95,
+    });
+    let full = CellHeadRidgeGapUpperBoundV1 { mantissa: u128::MAX, binary_exponent: -96 };
+    assert_eq!(full.add_q96(u128::MAX)?, CellHeadRidgeGapUpperBoundV1 {
+        mantissa: 1, binary_exponent: 33,
+    });
+    assert_eq!(full.add_q96(0)?, full);
+    let huge = CellHeadRidgeGapUpperBoundV1 { mantissa: 1, binary_exponent: i32::MAX };
+    assert!(matches!(huge.add_q96(1), Err(CellHeadRidgeError::Numerical)));
+    Ok(())
+}
+
 struct Identity;
 impl SharedEncoderDriver for Identity {
     fn encode(

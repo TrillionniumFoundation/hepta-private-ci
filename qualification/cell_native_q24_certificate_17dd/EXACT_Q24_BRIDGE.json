@@ -1,0 +1,46 @@
+{
+  "profile": "exact-q24-native-gap-derivation-control-v1",
+  "base_source_commit": "64b790b87e799adfa184652a9a32020ff10b4a1d",
+  "controls": {
+    "remainder_and_loss": {
+      "pass": true,
+      "scalar_checks": 5010,
+      "scales": [
+        2,
+        4,
+        8
+      ]
+    },
+    "finite_comparator": {
+      "pass": true,
+      "finite_candidates": 4225,
+      "native_minimum": {
+        "numerator": 13,
+        "denominator": 16
+      },
+      "unconstrained_affine_minimum": {
+        "numerator": 4,
+        "denominator": 21
+      },
+      "comparator_allowance": {
+        "numerator": 825,
+        "denominator": 128
+      }
+    },
+    "q24_tie_and_lattice": {
+      "pass": true,
+      "q": 16777216,
+      "native_tie_scores_q24": [
+        0,
+        0
+      ],
+      "affine_winner": 1,
+      "native_first_max_winner": 0,
+      "integer_feature_remainder": 0
+    }
+  },
+  "elapsed_nanos": 123105091,
+  "native_rust_qualification": "PENDING",
+  "model_training_jobs": 0,
+  "remote_encoder_calls": 0
+}

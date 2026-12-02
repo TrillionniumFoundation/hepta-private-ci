@@ -26,6 +26,45 @@ pub struct CellHeadRidgeGapUpperBoundV1 {
 }
 
 impl CellHeadRidgeGapUpperBoundV1 {
+    /// Add a nonnegative Q96 allowance with upward rounding only. This is a
+    /// private numerical operation; it does not admit a supplied certificate.
+    pub(super) fn add_q96(self, allowance: u128) -> Result<Self, CellHeadRidgeError> {
+        if allowance == 0 {
+            return Ok(self);
+        }
+        let round_up = |value: u128, shift: u32| {
+            if shift == 0 {
+                value
+            } else if shift >= 128 {
+                u128::from(value != 0)
+            } else {
+                (value >> shift) + u128::from(value & ((1_u128 << shift) - 1) != 0)
+            }
+        };
+        let (mut mantissa, mut exponent) = if self.mantissa == 0 {
+            (allowance, -96)
+        } else {
+            let exponent = self.binary_exponent.max(-96);
+            let left_shift = (i64::from(exponent) - i64::from(self.binary_exponent)).min(128);
+            let right_shift = (i64::from(exponent) + 96).min(128);
+            let left = round_up(self.mantissa, left_shift as u32);
+            let right = round_up(allowance, right_shift as u32);
+            if let Some(sum) = left.checked_add(right) {
+                (sum, exponent)
+            } else {
+                // Each rounded summand now fits in 126 bits (or equals 2^126),
+                // so their sum is at most 2^127. No low bits round downward.
+                let sum = round_up(left, 2) + round_up(right, 2);
+                let exponent = exponent.checked_add(2).ok_or(CellHeadRidgeError::Numerical)?;
+                (sum, exponent)
+            }
+        };
+        let zeros = mantissa.trailing_zeros();
+        mantissa >>= zeros;
+        exponent = exponent.checked_add(zeros as i32).ok_or(CellHeadRidgeError::Numerical)?;
+        Ok(Self { mantissa, binary_exponent: exponent })
+    }
+
     pub const fn mantissa(&self) -> u128 {
         self.mantissa
     }
