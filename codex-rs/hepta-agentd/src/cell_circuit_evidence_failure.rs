@@ -15,7 +15,7 @@ fn detail(value: &str) -> Result<String, CellCircuitEvidenceErrorV1> {
     Ok(value.to_owned())
 }
 
-pub(in super::super) fn failure(
+pub(crate) fn failure(
     error: &CellActionHeadErrorV1,
 ) -> Result<CellCircuitFailureV1, CellCircuitEvidenceErrorV1> {
     let (stage, code, text) = match error {

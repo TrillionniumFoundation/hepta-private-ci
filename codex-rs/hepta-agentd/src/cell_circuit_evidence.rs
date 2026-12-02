@@ -11,7 +11,7 @@ use serde::Serialize;
 
 #[path = "cell_circuit_evidence_codec.rs"]
 mod codec;
-use codec::failure;
+pub(crate) use codec::failure;
 
 pub const CELL_CIRCUIT_OBSERVATION_PROFILE_V1: &str = "cell-circuit-activation-observation-v1";
 pub const CELL_CIRCUIT_ATTEMPT_PROFILE_V1: &str = "cell-circuit-dense-head-attempt-v1";

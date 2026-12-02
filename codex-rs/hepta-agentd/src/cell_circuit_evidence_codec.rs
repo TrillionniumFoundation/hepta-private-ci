@@ -7,7 +7,7 @@ use codex_hepta_types::StableId;
 
 #[path = "cell_circuit_evidence_failure.rs"]
 mod failure_codes;
-pub(super) use failure_codes::failure;
+pub(crate) use failure_codes::failure;
 
 const H: i64 = 8 * (1 << 24);
 type Error = CellCircuitEvidenceErrorV1;
