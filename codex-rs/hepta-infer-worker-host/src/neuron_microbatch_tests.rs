@@ -501,3 +501,80 @@ fn backend_output_extremes_fail_closed_without_metrics_ack() {
         assert_eq!(backend.invocations, 1);
     }
 }
+
+#[test]
+fn full_metrics_wal_rejects_batch_before_backend() {
+    let fixture = Fixture::new();
+    let mut metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
+        .expect("metrics");
+    let mut sequence = 0_u64;
+    // Fill the real ledger through its public, durable group-append API.
+    // Large groups keep fsync bounded; single events fill the final tail.
+    for group_size in [256_usize, 1] {
+        loop {
+            let events = (0..group_size)
+                .map(|index| NeuronBatchMetricV1 {
+                    plan_digest: Digest32::of_bytes(&(sequence + index as u64 + 1).to_be_bytes()),
+                    execution_digest: Digest32::of_bytes(b"capacity-test-observed-execution"),
+                    request_count: 1,
+                    elapsed_micros: 1,
+                    observed_cpu_micros: 0,
+                    observed_rss_bytes: 0,
+                    p95_micros: 1,
+                    p99_micros: 1,
+                    lock_wait_micros: 0,
+                    measurements_mask: 0,
+                })
+                .collect::<Vec<_>>();
+            match metrics.append_group(&events) {
+                Ok(commit) => {
+                    sequence += group_size as u64;
+                    assert_eq!(commit.final_sequence, sequence);
+                }
+                Err(NeuronMetricsErrorV1::Capacity) => break,
+                Err(error) => panic!("unexpected ledger failure: {error:?}"),
+            }
+        }
+    }
+    assert!(sequence > 256, "fixture did not fill the production ledger");
+    assert_eq!(metrics.recorded_sequence(), sequence);
+    let length_before = std::fs::metadata(&fixture.0).expect("metadata").len();
+    let digest_before = Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes"));
+    let mut worker = NeuronMicrobatchWorkerV1::new(id("worker.1"), generation(), scope(), metrics)
+        .expect("worker");
+    let mut backend = ReferenceNeuronBatchBackendV1::default();
+    let rejected = worker.run_reference(
+        1_000,
+        &plan(),
+        &mut backend,
+        NeuronHostResourceSampleV1::default(),
+    );
+
+    assert_eq!(
+        backend.batch_invocations, 0,
+        "full WAL dispatched a backend batch"
+    );
+    assert!(matches!(
+        rejected,
+        Err(NeuronMicrobatchErrorV1::Metrics(
+            NeuronMetricsErrorV1::Capacity
+        ))
+    ));
+    assert!(
+        worker.attempted.is_empty(),
+        "capacity denial consumed the plan"
+    );
+    assert!(
+        !worker.poisoned,
+        "known capacity denial became an unknown effect"
+    );
+    assert_eq!(worker.metrics.recorded_sequence(), sequence);
+    assert_eq!(
+        std::fs::metadata(&fixture.0).expect("metadata").len(),
+        length_before
+    );
+    assert_eq!(
+        Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes")),
+        digest_before,
+    );
+}

@@ -294,14 +294,7 @@ impl NeuronMetricsGroupCommitWriterV1 {
                 return Err(NeuronMetricsErrorV1::DuplicatePlan);
             }
         }
-        let bytes_needed = events
-            .len()
-            .checked_mul(FRAME_LEN)
-            .and_then(|len| len.checked_add(self.length))
-            .ok_or(NeuronMetricsErrorV1::Capacity)?;
-        if bytes_needed > MAX_LEDGER_BYTES {
-            return Err(NeuronMetricsErrorV1::Capacity);
-        }
+        let bytes_needed = self.next_group_length(events.len())?;
         let mut buffer = Vec::with_capacity(events.len() * FRAME_LEN);
         let first = self
             .sequence
@@ -362,6 +355,30 @@ impl NeuronMetricsGroupCommitWriterV1 {
             data_syncs: 1,
             recovered_partial_tail: self.recovered_partial_tail,
         })
+    }
+
+    /// Check the current durable ledger's configured byte budget before an
+    /// external effect. This does not reserve space or predict successful I/O;
+    /// append_group repeats the check and still requires a successful sync.
+    pub fn preflight_group_append(&self, event_count: usize) -> Result<(), NeuronMetricsErrorV1> {
+        self.next_group_length(event_count).map(|_| ())
+    }
+
+    fn next_group_length(&self, event_count: usize) -> Result<usize, NeuronMetricsErrorV1> {
+        if self.poisoned {
+            return Err(NeuronMetricsErrorV1::Poisoned);
+        }
+        if event_count == 0 || event_count > MAX_GROUP_EVENTS {
+            return Err(NeuronMetricsErrorV1::Capacity);
+        }
+        let next_length = event_count
+            .checked_mul(FRAME_LEN)
+            .and_then(|len| len.checked_add(self.length))
+            .ok_or(NeuronMetricsErrorV1::Capacity)?;
+        if next_length > MAX_LEDGER_BYTES {
+            return Err(NeuronMetricsErrorV1::Capacity);
+        }
+        Ok(next_length)
     }
 
     pub fn scope_digest(&self) -> Digest32 {

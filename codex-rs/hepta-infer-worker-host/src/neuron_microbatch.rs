@@ -415,6 +415,9 @@ impl NeuronMicrobatchWorkerV1 {
         {
             return Err(NeuronMicrobatchErrorV1::PlanReplayed);
         }
+        // Known ledger exhaustion must be rejected before claiming FinalUse
+        // or invoking the backend. The durable append still checks again.
+        self.metrics.preflight_group_append(/*event_count*/ 1)?;
         Ok(())
     }
 
