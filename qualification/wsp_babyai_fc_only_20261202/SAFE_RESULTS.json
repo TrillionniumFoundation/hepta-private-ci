@@ -1,0 +1,674 @@
+{
+  "schema": "hepta.babyai.fc-only.safe-results.v1",
+  "source_commit": "0565ff576e6506f0b4f8fa6cb4924a09d692b031",
+  "result_sha256": "2595f4a161e3a39300e71ba945e02c54366b0c034efcbb6b87fd1113e8d08c55",
+  "result": {
+    "adopted": false,
+    "cost": {
+      "CPU_outside_phases_seconds": 0.0028853909999995153,
+      "excluded": [
+        "Python process startup before standard-library imports",
+        "source preparation/format/Git",
+        "remote transport",
+        "later evidence packaging"
+      ],
+      "max_rss_kib": 399116,
+      "phases": {
+        "construction": {
+          "CPU_seconds": 0.01740212699999999,
+          "wall_seconds": 0.0300721789826639
+        },
+        "development": {
+          "CPU_seconds": 1.5605367500000003,
+          "wall_seconds": 1.5771707340027206
+        },
+        "final_integrity": {
+          "CPU_seconds": 0.01816782700000008,
+          "wall_seconds": 0.020335033012088388
+        },
+        "imports": {
+          "CPU_seconds": 0.675003734,
+          "wall_seconds": 0.9959105740126688
+        },
+        "qualification": {
+          "CPU_seconds": 0.10318882600000023,
+          "wall_seconds": 0.1254632359778043
+        },
+        "seal_and_inverse": {
+          "CPU_seconds": 0.2948234540000001,
+          "wall_seconds": 0.3109661139897071
+        },
+        "setup": {
+          "CPU_seconds": 1.132673837,
+          "wall_seconds": 2.0234217540128157
+        }
+      },
+      "process_CPU_seconds": 3.804681946,
+      "process_wall_seconds": 5.095210575993406
+    },
+    "counts": {
+      "episode_batches_started": 4,
+      "episodes_completed": 512,
+      "exact_dot_checks": 0,
+      "ln_audit_requested": 2,
+      "ln_audit_returned": 2,
+      "models_constructed": 2,
+      "positive_bounds": 0,
+      "qualification_requested": 2,
+      "qualification_returned": 2
+    },
+    "final1024_accessed": false,
+    "new_gradient_calls": 0,
+    "new_independent_worlds": 0,
+    "new_seed_draws": 0,
+    "new_training_steps": 0,
+    "no_new_exponent_search": true,
+    "original_and_coupled_artifacts_unchanged": true,
+    "original_architecture_constants_unchanged": true,
+    "protocol_sha256": "adddae6147fa8afe48ba52a6b92bafcc4856c9239210760c854e3e4a0b9e17cf",
+    "qualification": {
+      "fc_only_t16": {
+        "all_critical_and_logits_finite": true,
+        "cache": {
+          "CPU_seconds": 0.000990768999999947,
+          "all_finite": true,
+          "arrays": {
+            "mean": {
+              "dtype": "float16",
+              "max_abs_finite": 80.375,
+              "nonfinite": 0,
+              "nonzero_subnormal": 0,
+              "shape": [
+                101,
+                1
+              ],
+              "words": 101
+            },
+            "output": {
+              "dtype": "float16",
+              "max_abs_finite": 58.125,
+              "nonfinite": 0,
+              "nonzero_subnormal": 4,
+              "shape": [
+                101,
+                256
+              ],
+              "words": 25856
+            },
+            "rstd": {
+              "dtype": "float16",
+              "max_abs_finite": 11.1484375,
+              "nonfinite": 0,
+              "nonzero_subnormal": 0,
+              "shape": [
+                101,
+                1
+              ],
+              "words": 101
+            }
+          },
+          "independent_F64_centered_variance_nonnegative_finite": true,
+          "kernel_internal_variance": "Not directly exposed. Nonnegative finite float variance remains a source-bound premise; actual caches are measured.",
+          "output_words_equal_module": true,
+          "wall_seconds": 0.00044355099089443684
+        },
+        "logits_vs_coupled_same_dtype": {
+          "all_words_equal": false,
+          "argmax_mismatches": 0,
+          "different_words": 243,
+          "finite": true,
+          "max_abs_difference": 0.0625
+        },
+        "logits_vs_original_F32": {
+          "all_words_equal": false,
+          "argmax_mismatches": 0,
+          "different_words": null,
+          "finite": true,
+          "max_abs_difference": 0.38846588134765625
+        },
+        "post_ln_vs_coupled_same_dtype": {
+          "all_words_equal": false,
+          "argmax_mismatches": 1,
+          "different_words": 7272,
+          "finite": true,
+          "max_abs_difference": 0.03125
+        },
+        "pre_fc_words_equal_coupled": true,
+        "pre_ln_words_equal_coupled": true,
+        "qualified": true,
+        "stages": {
+          "logits": {
+            "dtype": "float16",
+            "max_abs_finite": 130,
+            "nonfinite": 0,
+            "nonzero_subnormal": 0,
+            "shape": [
+              101,
+              7
+            ],
+            "words": 707
+          },
+          "post_ln": {
+            "dtype": "float16",
+            "max_abs_finite": 58.125,
+            "nonfinite": 0,
+            "nonzero_subnormal": 4,
+            "shape": [
+              101,
+              256
+            ],
+            "words": 25856
+          },
+          "pre_fc": {
+            "dtype": "float16",
+            "max_abs_finite": 120.5,
+            "nonfinite": 0,
+            "nonzero_subnormal": 0,
+            "shape": [
+              101,
+              4096
+            ],
+            "words": 413696
+          },
+          "pre_ln": {
+            "dtype": "float16",
+            "max_abs_finite": 20592,
+            "nonfinite": 0,
+            "nonzero_subnormal": 9,
+            "shape": [
+              101,
+              256
+            ],
+            "words": 25856
+          }
+        }
+      },
+      "fc_only_t32": {
+        "all_critical_and_logits_finite": true,
+        "cache": {
+          "CPU_seconds": 0.0009407550000002374,
+          "all_finite": true,
+          "arrays": {
+            "mean": {
+              "dtype": "float32",
+              "max_abs_finite": 80.29112243652344,
+              "nonfinite": 0,
+              "nonzero_subnormal": 0,
+              "shape": [
+                101,
+                1
+              ],
+              "words": 101
+            },
+            "output": {
+              "dtype": "float32",
+              "max_abs_finite": 58.1080207824707,
+              "nonfinite": 0,
+              "nonzero_subnormal": 0,
+              "shape": [
+                101,
+                256
+              ],
+              "words": 25856
+            },
+            "rstd": {
+              "dtype": "float32",
+              "max_abs_finite": 11.149397850036621,
+              "nonfinite": 0,
+              "nonzero_subnormal": 0,
+              "shape": [
+                101,
+                1
+              ],
+              "words": 101
+            }
+          },
+          "independent_F64_centered_variance_nonnegative_finite": true,
+          "kernel_internal_variance": "Not directly exposed. Nonnegative finite float variance remains a source-bound premise; actual caches are measured.",
+          "output_words_equal_module": true,
+          "wall_seconds": 0.0016709490155335516
+        },
+        "logits_vs_coupled_same_dtype": {
+          "all_words_equal": false,
+          "argmax_mismatches": 0,
+          "different_words": 651,
+          "finite": true,
+          "max_abs_difference": 0.0516357421875
+        },
+        "logits_vs_original_F32": {
+          "all_words_equal": false,
+          "argmax_mismatches": 0,
+          "different_words": 651,
+          "finite": true,
+          "max_abs_difference": 0.0516357421875
+        },
+        "post_ln_vs_coupled_same_dtype": {
+          "all_words_equal": false,
+          "argmax_mismatches": 0,
+          "different_words": 23807,
+          "finite": true,
+          "max_abs_difference": 0.02359771728515625
+        },
+        "pre_fc_words_equal_coupled": true,
+        "pre_ln_words_equal_coupled": true,
+        "qualified": true,
+        "stages": {
+          "logits": {
+            "dtype": "float32",
+            "max_abs_finite": 129.89263916015625,
+            "nonfinite": 0,
+            "nonzero_subnormal": 0,
+            "shape": [
+              101,
+              7
+            ],
+            "words": 707
+          },
+          "post_ln": {
+            "dtype": "float32",
+            "max_abs_finite": 58.1080207824707,
+            "nonfinite": 0,
+            "nonzero_subnormal": 0,
+            "shape": [
+              101,
+              256
+            ],
+            "words": 25856
+          },
+          "pre_fc": {
+            "dtype": "float32",
+            "max_abs_finite": 120.55841064453125,
+            "nonfinite": 0,
+            "nonzero_subnormal": 0,
+            "shape": [
+              101,
+              4096
+            ],
+            "words": 413696
+          },
+          "pre_ln": {
+            "dtype": "float32",
+            "max_abs_finite": 20561.06640625,
+            "nonfinite": 0,
+            "nonzero_subnormal": 0,
+            "shape": [
+              101,
+              256
+            ],
+            "words": 25856
+          }
+        }
+      }
+    },
+    "runners": {
+      "fc_only_t16": {
+        "counts": {
+          "CPU_seconds": 0.7079655430000011,
+          "finite_calls": 129,
+          "requested_calls": 129,
+          "returned_calls": 129,
+          "returned_rows": 1716,
+          "wall_seconds": 0.7073879851959646
+        },
+        "first_nonfinite": null,
+        "stages": {
+          "logits": {
+            "calls": 129,
+            "max_abs_finite": 190.125,
+            "nonfinite": 0,
+            "words": 12012
+          },
+          "post_ln": {
+            "calls": 129,
+            "max_abs_finite": 86.75,
+            "nonfinite": 0,
+            "words": 439296
+          },
+          "pre_fc": {
+            "calls": 129,
+            "max_abs_finite": 149.375,
+            "nonfinite": 0,
+            "words": 7028736
+          },
+          "pre_ln": {
+            "calls": 129,
+            "max_abs_finite": 21200,
+            "nonfinite": 0,
+            "words": 439296
+          }
+        },
+        "trajectory_sha256": "7e86833c90b3f59bc023966d10b632d6384af42ce2331225fc2708e12ef0f52f"
+      },
+      "fc_only_t32": {
+        "counts": {
+          "CPU_seconds": 0.18788002599999798,
+          "finite_calls": 129,
+          "requested_calls": 129,
+          "returned_calls": 129,
+          "returned_rows": 1716,
+          "wall_seconds": 0.19778558693360537
+        },
+        "first_nonfinite": null,
+        "stages": {
+          "logits": {
+            "calls": 129,
+            "max_abs_finite": 189.49298095703125,
+            "nonfinite": 0,
+            "words": 12012
+          },
+          "post_ln": {
+            "calls": 129,
+            "max_abs_finite": 86.41891479492188,
+            "nonfinite": 0,
+            "words": 439296
+          },
+          "pre_fc": {
+            "calls": 129,
+            "max_abs_finite": 149.2860107421875,
+            "nonfinite": 0,
+            "words": 7028736
+          },
+          "pre_ln": {
+            "calls": 129,
+            "max_abs_finite": 20562.830078125,
+            "nonfinite": 0,
+            "words": 439296
+          }
+        },
+        "trajectory_sha256": "dfd0ef321bcb098d8ff2331a5dcd62149a1026df84aa8cda408a57176e0dc5e4"
+      }
+    },
+    "seal": {
+      "architecture_constants_changed_from_original": false,
+      "candidate": {
+        "bytes": 4235632,
+        "sha256": "7d62914c2cdad4829c859eaf8a1b268074c6f2f3dd9173021bf1cd950b3c2f86"
+      },
+      "candidate_canonical": "05c6a0aa7498a033dbdc172c95b96f1632f403bad9017898d0e2daa61ce464f6",
+      "candidate_changed_words_vs_published": 1032515,
+      "candidate_weights_identical_to_completed_coupled_profile": true,
+      "epsilon_changed_from_original": false,
+      "epsilon_hex": "0x1.4f8b588e368f1p-17",
+      "epsilon_patch_words": 1032512,
+      "fixed_k": 5,
+      "gauge_canonical": "c48cf992e7a73c0fe4aa76234aac32ce620353c3c46bdacd8f1f0b970234a23f",
+      "inverse_all20_tensors_to_gauge_equal": true,
+      "inverse_archives": {
+        "gauge": {
+          "bytes": 4234984,
+          "sha256": "c6d7aa49bdf9aca05edc64f152346d03200e07cd891983e13e6a194d8c02b5b3"
+        },
+        "published": {
+          "bytes": 4230482,
+          "sha256": "a069c47be9f0521fef3456adfcc8c9cc0f1c395c378b49f24536971e326b8216"
+        }
+      },
+      "inverse_chain_all20_tensors_to_published_equal": true,
+      "new_model_forwards_before_seal": 0,
+      "new_weight_candidates_generated": 0,
+      "original_backup": {
+        "bytes": 4612300,
+        "sha256": "ff813b2d2e245706129f855970dcb7317a2a2d2476a9efd32f8be99aa9348bf8"
+      },
+      "posthoc_development_ablation": true,
+      "prior_gauge_patch_words": 16387,
+      "profile_id": "hepta.weightcode.babyai.fc-only.original-epsilon.cpu-f32-f16.v1",
+      "published_canonical": "43fc68d6d913bc60d917c665a59833b529231fd4cd284cbd3036477d5116f9ad",
+      "selection_rule_changed": false,
+      "source_commit": "0565ff576e6506f0b4f8fa6cb4924a09d692b031"
+    },
+    "source_sha256": "c4569cbb2740cff9f79587c25670faaab07564bb81a1269acb7be82692bd15f5",
+    "status": "DISCLOSED_FIXED_EPSILON_ABLATION_COMPLETE",
+    "summary": {
+      "fixed_quality_target_passed": {
+        "fc_only_t16": true,
+        "fc_only_t32": true
+      },
+      "outcomes": {
+        "fc_only_t16": {
+          "new": {
+            "CPU_seconds": 0.6613244039999997,
+            "all_fields_equal_coupled_half": true,
+            "all_fields_equal_original_reference": true,
+            "breaks": 0,
+            "breaks_vs_coupled_half": 0,
+            "coupled_half_successes": 127,
+            "fixes": 0,
+            "fixes_vs_coupled_half": 0,
+            "reference_successes": 127,
+            "successes": 127,
+            "total_actions": 871,
+            "wall_seconds": 0.6628843999933451
+          },
+          "old": {
+            "CPU_seconds": 0.44579995100000014,
+            "all_fields_equal_coupled_half": true,
+            "all_fields_equal_original_reference": true,
+            "breaks": 0,
+            "breaks_vs_coupled_half": 0,
+            "coupled_half_successes": 127,
+            "fixes": 0,
+            "fixes_vs_coupled_half": 0,
+            "reference_successes": 127,
+            "successes": 127,
+            "total_actions": 744,
+            "wall_seconds": 0.4466082919971086
+          }
+        },
+        "fc_only_t32": {
+          "new": {
+            "CPU_seconds": 0.23913745200000003,
+            "all_fields_equal_coupled_half": true,
+            "all_fields_equal_original_reference": true,
+            "breaks": 0,
+            "breaks_vs_coupled_half": 0,
+            "coupled_half_successes": 127,
+            "fixes": 0,
+            "fixes_vs_coupled_half": 0,
+            "reference_successes": 127,
+            "successes": 127,
+            "total_actions": 871,
+            "wall_seconds": 0.2401397300127428
+          },
+          "old": {
+            "CPU_seconds": 0.2022833150000003,
+            "all_fields_equal_coupled_half": true,
+            "all_fields_equal_original_reference": true,
+            "breaks": 0,
+            "breaks_vs_coupled_half": 0,
+            "coupled_half_successes": 127,
+            "fixes": 0,
+            "fixes_vs_coupled_half": 0,
+            "reference_successes": 127,
+            "successes": 127,
+            "total_actions": 744,
+            "wall_seconds": 0.20342947001336142
+          }
+        }
+      }
+    }
+  },
+  "complete_process_cost": {
+    "cost_through_manifest": {
+      "CPU_outside_phases_seconds": 0.013869142999999529,
+      "excluded": [
+        "Python process startup before standard-library imports",
+        "source preparation/format/Git",
+        "remote transport",
+        "later evidence packaging"
+      ],
+      "max_rss_kib": 399116,
+      "phases": {
+        "construction": {
+          "CPU_seconds": 0.01740212699999999,
+          "wall_seconds": 0.0300721789826639
+        },
+        "development": {
+          "CPU_seconds": 1.5605367500000003,
+          "wall_seconds": 1.5771707340027206
+        },
+        "final_integrity": {
+          "CPU_seconds": 0.01816782700000008,
+          "wall_seconds": 0.020335033012088388
+        },
+        "imports": {
+          "CPU_seconds": 0.675003734,
+          "wall_seconds": 0.9959105740126688
+        },
+        "qualification": {
+          "CPU_seconds": 0.10318882600000023,
+          "wall_seconds": 0.1254632359778043
+        },
+        "seal_and_inverse": {
+          "CPU_seconds": 0.2948234540000001,
+          "wall_seconds": 0.3109661139897071
+        },
+        "setup": {
+          "CPU_seconds": 1.132673837,
+          "wall_seconds": 2.0234217540128157
+        }
+      },
+      "process_CPU_seconds": 3.815665698,
+      "process_wall_seconds": 5.107947518990841
+    },
+    "manifest": {
+      "bytes": 3355,
+      "sha256": "800c92e90ff81a1bf3696b17181cc459692699c19a47ab7b267160336bfd52bc"
+    },
+    "post_result_CPU_seconds": 0.010983752000000013,
+    "remaining_excluded_work": "Serialize this final receipt and print summary; transport and later packaging are separate.",
+    "status": "DISCLOSED_FIXED_EPSILON_ABLATION_COMPLETE"
+  },
+  "independent_artifact_audit": {
+    "sha256": "2684abbbb68573ae84e989fe081d7d716b88e9b8622b3eac9a7569a24a854f28",
+    "source_sha256": "b71f02a0b12a5a80c914b835b247e248fb17705bd25c1c4f30e9ffc400b8c40f",
+    "status": "PASS",
+    "inverse": {
+      "all20_tensor_words": 1151799,
+      "candidate_bytes_identical_to_coupled": true,
+      "candidate_changed_words_vs_published": 1032515,
+      "candidate_to_gauge_full_word_match": true,
+      "canonical_hash_labels_cross_linked_but_not_recomputed": true,
+      "epsilon_original_unchanged_hex": "0x1.4f8b588e368f1p-17",
+      "exact_patch_word_counts": {
+        "epsilon": 1032512,
+        "prior_gauge": 16387
+      },
+      "gauge_to_published_full_word_match": true,
+      "saved_inverse_archives_match": true
+    },
+    "development": {
+      "fc_only_t16": {
+        "new": {
+          "actions": 871,
+          "all_fields_bit_identical_to_reference_and_coupled": true,
+          "episodes": 128,
+          "successes": 127
+        },
+        "old": {
+          "actions": 744,
+          "all_fields_bit_identical_to_reference_and_coupled": true,
+          "episodes": 128,
+          "successes": 127
+        }
+      },
+      "fc_only_t32": {
+        "new": {
+          "actions": 871,
+          "all_fields_bit_identical_to_reference_and_coupled": true,
+          "episodes": 128,
+          "successes": 127
+        },
+        "old": {
+          "actions": 744,
+          "all_fields_bit_identical_to_reference_and_coupled": true,
+          "episodes": 128,
+          "successes": 127
+        }
+      }
+    },
+    "qualification": {
+      "fc_only_t16": {
+        "all_archived_values_finite": true,
+        "cache_output_word_parity_with_saved_module_output": true,
+        "comparisons": {
+          "logits_vs_coupled_same_dtype": {
+            "argmax_mismatches": 0,
+            "different_words": 243,
+            "max_abs_difference": 0.0625,
+            "same_dtype": true
+          },
+          "logits_vs_original_F32": {
+            "argmax_mismatches": 0,
+            "different_words": null,
+            "max_abs_difference": 0.38846588134765625,
+            "same_dtype": false
+          },
+          "post_ln_vs_coupled_same_dtype": {
+            "argmax_mismatches": 1,
+            "different_words": 7272,
+            "max_abs_difference": 0.03125,
+            "same_dtype": true
+          }
+        },
+        "finite_words": 492173,
+        "pre_fc_and_pre_ln_word_parity_with_coupled": true
+      },
+      "fc_only_t32": {
+        "all_archived_values_finite": true,
+        "cache_output_word_parity_with_saved_module_output": true,
+        "comparisons": {
+          "logits_vs_coupled_same_dtype": {
+            "argmax_mismatches": 0,
+            "different_words": 651,
+            "max_abs_difference": 0.0516357421875,
+            "same_dtype": true
+          },
+          "logits_vs_original_F32": {
+            "argmax_mismatches": 0,
+            "different_words": 651,
+            "max_abs_difference": 0.0516357421875,
+            "same_dtype": true
+          },
+          "post_ln_vs_coupled_same_dtype": {
+            "argmax_mismatches": 0,
+            "different_words": 23807,
+            "max_abs_difference": 0.02359771728515625,
+            "same_dtype": true
+          }
+        },
+        "finite_words": 492173,
+        "pre_fc_and_pre_ln_word_parity_with_coupled": true
+      }
+    },
+    "cost_accounting": {
+      "LN_partial_calls": 2,
+      "development_episodes": 512,
+      "each_dtype_calls": 129,
+      "each_dtype_rows": 1716,
+      "each_dtype_rows_identity": "101 + 744 + 871 = 1716",
+      "qualification_model_calls": 2,
+      "qualification_model_rows": 202
+    },
+    "limitations": [
+      "No new model or LayerNorm execution; archived cache outputs and source-bound counters are checked.",
+      "Not every development activation is archived, so finite development activity is source/counter-backed rather than independently rerun.",
+      "Disclosed development ablation, not a held-out success improvement; all four success counts remain127/128.",
+      "Canonical string hashes are cross-linked; full tensor words and two inverse chains are independently verified."
+    ],
+    "CPU_seconds": 0.208465651,
+    "wall_seconds": 0.7943865220004227,
+    "new_model_forward_calls": 0,
+    "new_fit_calls": 0,
+    "new_worlds": 0
+  },
+  "evidence_archive": {
+    "name": "Hepta_BabyAI_Fixed_Epsilon_Weight_Only_20261202.zip",
+    "bytes": 42485527,
+    "sha256": "03025316c875f8d521021626faa53e2d29ea70188f8fcc714df4af140e8fd52a",
+    "members": 133,
+    "all_members_readback_verified": true
+  },
+  "interpretation": "The fixed k5 weights suffice at the original epsilon on disclosed101 probes/development128. Epsilon coupling is not necessary here. This repairs Half numeric executability while observed success remains127/128 in each mission/dtype; it is neither a success-rate gain nor a held-out final result.",
+  "final1024_accessed": false
+}
