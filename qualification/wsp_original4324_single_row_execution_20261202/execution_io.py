@@ -70,6 +70,22 @@ def runtime_check(protocol):
         assert os.environ.get(name)==runtime["loader_environment"][name]
     for name in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS"):
         assert os.environ.get(name)=="1"
+    import numpy as np
+    import numpy._core._multiarray_umath as kernel
+    python_pin=protocol["python_environment"]
+    python=loads(pin(python_pin["path"],python_pin["sha256"],python_pin["bytes"]))
+    assert sys.version==python["python_version"] and np.__version__==python["numpy_version"]
+    for key,actual_path in (("python_executable",sys.executable),("numpy_init",np.__file__),
+                            ("numpy_ufunc_kernel",kernel.__file__)):
+        item=python[key]
+        assert str(Path(actual_path).resolve())==item["path"]
+        pin(item["path"],item["sha256"],item["bytes"])
+    assert {k:v for k,v in os.environ.items() if k.startswith("NPY_") }==python["npy_environment"]
+    tiny=np.asarray([float.fromhex("0x1p-1022")],dtype="<f8")
+    assert int(np.multiply(tiny,np.asarray([0.5],dtype="<f8")).view("<u8")[0])==(1<<51)
+    one=np.asarray([1.0],dtype="<f8");half_ulp=np.asarray([2.0**-53],dtype="<f8")
+    assert np.add(one,half_ulp).tobytes()==one.tobytes()
+    assert np.subtract(-one,half_ulp).tobytes()==(-one).tobytes()
     return parsed
 
 
