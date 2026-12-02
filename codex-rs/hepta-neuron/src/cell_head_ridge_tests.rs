@@ -8,6 +8,11 @@ use codex_hepta_types::StableId;
 const Q: i64 = 1 << 24;
 type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
 
+#[path = "cell_head_ridge_action_only_tests.rs"]
+mod action_only;
+#[path = "cell_head_profile_composition_tests.rs"]
+mod profile_composition;
+
 struct IdentityEncoder;
 impl SharedEncoderDriver for IdentityEncoder {
     fn encode(

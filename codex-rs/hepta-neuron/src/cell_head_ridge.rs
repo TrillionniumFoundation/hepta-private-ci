@@ -17,6 +17,22 @@ use crate::SharedFeatureBatchV1;
 use crate::canonical_cell_head_digest_v1;
 use crate::cell_head_ridge_solver;
 
+#[path = "cell_head_ridge_targets.rs"]
+mod targets;
+pub use targets::CELL_HEAD_ACTION_ONLY_RIDGE_PROFILE_V1;
+pub use targets::CellHeadActionOnlyFitReceiptV1;
+pub use targets::CellHeadActionOnlyFitV1;
+pub(crate) use targets::TargetChannels;
+pub use targets::fit_cell_head_action_only_ridge;
+
+#[path = "cell_head_ridge_statistics.rs"]
+mod statistics;
+pub use statistics::CELL_HEAD_RIDGE_CERTIFICATE_PROFILE_V1;
+pub use statistics::CELL_HEAD_RIDGE_STATISTICS_PROFILE_V1;
+pub use statistics::CellHeadRidgeCertificateV1;
+pub use statistics::CellHeadRidgeGapUpperBoundV1;
+pub use statistics::CellHeadRidgeStatisticsV1;
+
 pub const CELL_HEAD_RIDGE_PROFILE_V1: &str = "cell-head-affine-ridge-native-f64-q24-v1";
 const Q24: f64 = 16_777_216.0;
 
@@ -37,7 +53,9 @@ pub struct CellHeadFitSampleV1 {
     pub row_id: Digest32,
     pub source_digest: Digest32,
     pub features: SharedFeatureBatchV1,
-    /// Action logits followed by value; there is no uncertainty training label.
+    /// Legacy fits require action logits followed by value. The explicitly
+    /// named ActionOnly profile requires only one-hot action labels. Neither
+    /// profile accepts an uncertainty training label.
     pub targets_q24: Vec<i64>,
 }
 
@@ -97,11 +115,20 @@ impl CellHeadFitV1 {
         head: &CellHeadV1,
         samples: &[CellHeadFitSampleV1],
     ) -> Result<CellHeadEvaluationV1, CellHeadRidgeError> {
+        self.evaluate_for_targets(head, samples, TargetChannels::ActionAndValue)
+    }
+
+    fn evaluate_for_targets(
+        &self,
+        head: &CellHeadV1,
+        samples: &[CellHeadFitSampleV1],
+        channels: TargetChannels,
+    ) -> Result<CellHeadEvaluationV1, CellHeadRidgeError> {
         let started = Instant::now();
         if head.head_digest() != self.receipt.candidate_head_digest {
             return Err(CellHeadRidgeError::Binding);
         }
-        validate_samples(head, samples)?;
+        validate_samples_for_targets(head, samples, channels)?;
         let mut squared_error_q48 = 0;
         let mut maximum_absolute_error_q24 = 0;
         for sample in samples {
@@ -126,12 +153,12 @@ impl CellHeadFitV1 {
                 maximum_absolute_error_q24 = maximum_absolute_error_q24.max(error as u64);
             }
         }
-        let evaluation_digest = samples_digest(samples);
+        let evaluation_digest = samples_digest(samples, channels);
         Ok(CellHeadEvaluationV1 {
             head_digest: head.head_digest(),
             evaluation_digest,
             rows: samples.len(),
-            target_values: samples.len() * (head.action_width() + 1),
+            target_values: samples.len() * channels.count(head.action_width()),
             squared_error_q48,
             maximum_absolute_error_q24,
             elapsed_nanos: started.elapsed().as_nanos(),
@@ -151,6 +178,7 @@ pub fn fit_cell_head_ridge(
 #[derive(Clone, Copy)]
 pub(crate) enum FitObjective {
     Parent,
+    ActionOnlyOneHot,
     Retained {
         training_rows: usize,
         anchor_weight: f64,
@@ -180,10 +208,14 @@ pub(crate) fn fit_with_objective(
     started: Instant,
 ) -> Result<CellHeadFitV1, CellHeadRidgeError> {
     validate_plan(parent, plan)?;
-    validate_samples(parent, samples)?;
+    let channels = match objective {
+        FitObjective::ActionOnlyOneHot => TargetChannels::ActionOnlyOneHot,
+        FitObjective::Parent | FitObjective::Retained { .. } => TargetChannels::ActionAndValue,
+    };
+    validate_samples_for_targets(parent, samples, channels)?;
     let d = parent.input_width();
     let p = d + 1;
-    let k = parent.action_width() + 1;
+    let k = channels.count(parent.action_width());
     let n = samples.len() as u64;
     let pu = p as u64;
     let ku = k as u64;
@@ -207,7 +239,9 @@ pub(crate) fn fit_with_objective(
                 training_rows,
                 anchor_weight,
             } if index >= training_rows => anchor_weight,
-            FitObjective::Parent | FitObjective::Retained { .. } => 1.0,
+            FitObjective::Parent
+            | FitObjective::ActionOnlyOneHot
+            | FitObjective::Retained { .. } => 1.0,
         };
         let mut z: Vec<f64> = sample
             .features
@@ -294,16 +328,16 @@ pub(crate) fn fit_with_objective(
     .map_err(CellHeadRidgeError::Head)?;
     let artifact = CellHeadArtifactV1::from_head(head);
     let freeze_elapsed_nanos = freeze_started.elapsed().as_nanos();
-    let training_digest = samples_digest(samples);
+    let training_digest = samples_digest(samples, channels);
     let base_plan_digest = Digest32::of_parts(&[
-        CELL_HEAD_RIDGE_PROFILE_V1.as_bytes(),
+        channels.fit_profile().as_bytes(),
         &plan.ridge.to_bits().to_be_bytes(),
         &plan.maximum_parameter_delta_q24.to_be_bytes(),
         &plan.maximum_solver_payload_bytes.to_be_bytes(),
         &plan.maximum_solver_multiply_adds.to_be_bytes(),
     ]);
     let plan_digest = match objective {
-        FitObjective::Parent => base_plan_digest,
+        FitObjective::Parent | FitObjective::ActionOnlyOneHot => base_plan_digest,
         FitObjective::Retained {
             training_rows,
             anchor_weight,
@@ -344,17 +378,21 @@ pub(crate) fn validate_samples(
     head: &CellHeadV1,
     samples: &[CellHeadFitSampleV1],
 ) -> Result<(), CellHeadRidgeError> {
+    validate_samples_for_targets(head, samples, TargetChannels::ActionAndValue)
+}
+
+pub(crate) fn validate_samples_for_targets(
+    head: &CellHeadV1,
+    samples: &[CellHeadFitSampleV1],
+    channels: TargetChannels,
+) -> Result<(), CellHeadRidgeError> {
     if samples.is_empty() || samples.len() > 256 {
         return Err(CellHeadRidgeError::Samples);
     }
     for (index, sample) in samples.iter().enumerate() {
         if sample.row_id.is_zero()
             || sample.source_digest.is_zero()
-            || sample.targets_q24.len() != head.action_width() + 1
-            || sample
-                .targets_q24
-                .iter()
-                .any(|v| !(-MAX_CELL_HEAD_Q24_V1..=MAX_CELL_HEAD_Q24_V1).contains(v))
+            || !channels.accepts(head.action_width(), &sample.targets_q24)
             || samples[..index]
                 .iter()
                 .any(|prior| prior.row_id == sample.row_id)
@@ -374,9 +412,9 @@ pub(crate) fn validate_samples(
     Ok(())
 }
 
-fn samples_digest(samples: &[CellHeadFitSampleV1]) -> Digest32 {
+fn samples_digest(samples: &[CellHeadFitSampleV1], channels: TargetChannels) -> Digest32 {
     let mut digest = Digest32::of_parts(&[
-        b"hepta.cell-head-ridge.samples.v1",
+        channels.samples_domain(),
         &(samples.len() as u64).to_be_bytes(),
     ]);
     for sample in samples {

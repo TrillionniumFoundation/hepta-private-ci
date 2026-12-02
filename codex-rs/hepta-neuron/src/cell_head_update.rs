@@ -15,14 +15,48 @@ use crate::CellUpdateCandidateV1;
 use crate::CellUpdateOutcomeV1;
 use crate::CellUpdatePortV1;
 use crate::CellUpdateRequestV1;
+use crate::cell_head_ridge::TargetChannels;
+use crate::fit_cell_head_action_only_ridge;
 use crate::fit_cell_head_ridge;
 
 #[path = "cell_head_update_data.rs"]
 mod data;
 
+#[path = "cell_head_update_action.rs"]
+mod action_head;
+
+pub use action_head::CellActionHeadTrainingSpecV1;
 pub use data::CellHeadRetentionSampleV1;
 pub use data::CellHeadUpdateDatasetV1;
 pub use data::CellHeadUpdatePlanV1;
+
+/// Original admitted proposal observation, including NoUpdate and errors.
+/// This in-memory readback is not a physical cost meter or reward authority.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CellHeadUpdateAttemptReceiptV1 {
+    pub request_digest: Digest32,
+    pub dataset_digest: Digest32,
+    pub parent_head_digest: Digest32,
+    /// Entered the fitter API; does not imply that its solver completed.
+    pub fit_attempted: bool,
+    /// Incremented immediately before each actual parent evaluate call.
+    pub parent_retention_evaluations_attempted: u32,
+    /// Incremented immediately before each actual candidate evaluate call.
+    pub candidate_retention_evaluations_attempted: u32,
+    /// Local elapsed time from first propose entry through decision retention.
+    /// Includes request preflight, fitting, cold decode and retention evaluation;
+    /// excludes earlier dataset/encoder construction and caller work. Not CPU time.
+    pub elapsed_nanos: u128,
+    pub result: Result<CellUpdateOutcomeV1, CellExecutionError>,
+    pub authority: AuthorityPosture,
+}
+
+#[derive(Default, Debug, Eq, PartialEq)]
+struct AttemptCalls {
+    fit_attempted: bool,
+    parent_retention: u32,
+    candidate_retention: u32,
+}
 
 /// One admitted immutable dataset gets one numerical attempt. The exact result,
 /// including a failed attempt, replays without another fit. Conflicting retries
@@ -33,24 +67,31 @@ pub struct CellHeadUpdateLearnerV1<'a> {
     parent: &'a CellHeadArtifactV1,
     data: &'a CellHeadUpdateDatasetV1,
     plan: &'a CellHeadUpdatePlanV1,
+    target_channels: TargetChannels,
     bundle: Digest32,
     dataset_digest: Digest32,
     dataset_bytes: u64,
     parameters: Vec<StableId>,
     steps: u64,
     working_bytes: u64,
-    decision: Option<(Digest32, Result<CellUpdateOutcomeV1, CellExecutionError>)>,
+    attempt: Option<CellHeadUpdateAttemptReceiptV1>,
     artifact: Option<CellHeadArtifactV1>,
 }
 
 impl CellHeadUpdateLearnerV1<'_> {
+    /// Exact base identity required by this learner's request domain.
+    /// Legacy callers retain the admitted CellDefinition bundle; action-head
+    /// callers use the distinct complete training-binding commitment.
+    pub fn proposal_base_digest(&self) -> Digest32 {
+        self.bundle
+    }
     pub fn dataset_digest(&self) -> Digest32 {
         self.dataset_digest
     }
     pub fn dataset_bytes(&self) -> u64 {
         self.dataset_bytes
     }
-    /// The whole action/value scalar mask is required; uncertainty is excluded.
+    /// The exact target profile's scalar mask; frozen channels are excluded.
     pub fn trainable_parameters(&self) -> &[StableId] {
         &self.parameters
     }
@@ -65,6 +106,12 @@ impl CellHeadUpdateLearnerV1<'_> {
     }
     pub fn candidate_artifact(&self) -> Option<&CellHeadArtifactV1> {
         self.artifact.as_ref()
+    }
+    /// Same original receipt on every replay; conflicting calls never replace it.
+    /// Preflight rejection before an admitted attempt leaves None. Its validation
+    /// overhead is not zero merely because no numerical attempt was admitted.
+    pub fn attempt_receipt(&self) -> Option<&CellHeadUpdateAttemptReceiptV1> {
+        self.attempt.as_ref()
     }
 
     fn check_request(&self, r: &CellUpdateRequestV1) -> Result<(), CellExecutionError> {
@@ -97,15 +144,32 @@ impl CellHeadUpdateLearnerV1<'_> {
         &self,
         r: &CellUpdateRequestV1,
         started: Instant,
+        calls: &mut AttemptCalls,
     ) -> Result<(CellUpdateOutcomeV1, Option<CellHeadArtifactV1>), CellExecutionError> {
         check_elapsed(started, r.budget.maximum_elapsed_micros)?;
-        let fit = fit_cell_head_ridge(self.parent.head(), &self.plan.ridge, &self.data.training)
-            .map_err(|_| CellExecutionError::InvalidInput)?;
-        check_elapsed(started, r.budget.maximum_elapsed_micros)?;
-        let encoded = fit
-            .artifact()
-            .to_bytes()
-            .map_err(|_| CellExecutionError::InvalidInput)?;
+        calls.fit_attempted = true;
+        let encode = |artifact: &CellHeadArtifactV1| {
+            check_elapsed(started, r.budget.maximum_elapsed_micros)?;
+            artifact
+                .to_bytes()
+                .map_err(|_| CellExecutionError::InvalidInput)
+        };
+        let encoded = match self.target_channels {
+            TargetChannels::ActionAndValue => encode(
+                fit_cell_head_ridge(self.parent.head(), &self.plan.ridge, &self.data.training)
+                    .map_err(|_| CellExecutionError::InvalidInput)?
+                    .artifact(),
+            ),
+            TargetChannels::ActionOnlyOneHot => encode(
+                fit_cell_head_action_only_ridge(
+                    self.parent.head(),
+                    &self.plan.ridge,
+                    &self.data.training,
+                )
+                .map_err(|_| CellExecutionError::InvalidInput)?
+                .artifact(),
+            ),
+        }?;
         let artifact = CellHeadArtifactV1::from_bytes(&encoded)
             .map_err(|_| CellExecutionError::InvalidInput)?;
         let head = artifact.head();
@@ -113,15 +177,21 @@ impl CellHeadUpdateLearnerV1<'_> {
         let mut after_error = 0_u128;
         for row in &self.data.retention {
             check_elapsed(started, r.budget.maximum_elapsed_micros)?;
+            calls.parent_retention += 1;
             let before = self
                 .parent
                 .head()
                 .evaluate(&row.parent_features)
                 .map_err(|_| CellExecutionError::InvalidInput)?;
+            calls.candidate_retention += 1;
             let after = head
                 .evaluate(&row.candidate_features)
                 .map_err(|_| CellExecutionError::InvalidInput)?;
-            if before.abstain != after.abstain || before.uncertainty_q24 != after.uncertainty_q24 {
+            if before.abstain != after.abstain
+                || before.uncertainty_q24 != after.uncertainty_q24
+                || (self.target_channels == TargetChannels::ActionOnlyOneHot
+                    && before.value_q24 != after.value_q24)
+            {
                 return Err(CellExecutionError::InvalidInput);
             }
             // A lower aggregate logit loss must not conceal a formerly correct
@@ -157,7 +227,7 @@ impl CellHeadUpdateLearnerV1<'_> {
         }
         let d = head.input_width();
         let mut changed = Vec::new();
-        for row in 0..=head.action_width() {
+        for row in 0..self.target_channels.count(head.action_width()) {
             for column in 0..d {
                 if head.weights_q24()[row * d + column]
                     != self.parent.head().weights_q24()[row * d + column]
@@ -265,29 +335,41 @@ impl CellUpdatePortV1 for CellHeadUpdateLearnerV1<'_> {
         ))
         .map_err(|_| CellExecutionError::InvalidInput)?;
         let fingerprint = Digest32::of_bytes(&bytes);
-        if let Some((original, decision)) = &self.decision {
-            return if *original == fingerprint {
-                decision.clone()
+        if let Some(original) = &self.attempt {
+            return if original.request_digest == fingerprint {
+                original.result.clone()
             } else {
                 Err(CellExecutionError::CommitConflict)
             };
         }
         self.check_request(request)?;
-        let attempt = self.fit(request, started);
-        let elapsed = u64::try_from(started.elapsed().as_micros())
-            .map_err(|_| CellExecutionError::CapacityExceeded)?;
-        let decision = if elapsed > request.budget.maximum_elapsed_micros {
-            Err(CellExecutionError::DeadlineExceeded)
-        } else {
-            attempt.map(|(mut outcome, artifact)| {
+        let mut calls = AttemptCalls::default();
+        let attempt = self.fit(request, started, &mut calls);
+        let decision = match u64::try_from(started.elapsed().as_micros()) {
+            Err(_) => Err(CellExecutionError::CapacityExceeded),
+            Ok(elapsed) if elapsed > request.budget.maximum_elapsed_micros => {
+                Err(CellExecutionError::DeadlineExceeded)
+            }
+            Ok(elapsed) => attempt.map(|(mut outcome, artifact)| {
                 if let CellUpdateOutcomeV1::Candidate(candidate) = &mut outcome {
                     candidate.elapsed_micros = elapsed;
                 }
                 self.artifact = artifact;
                 outcome
-            })
+            }),
         };
-        self.decision = Some((fingerprint, decision.clone()));
+        let retained_result = decision.clone();
+        self.attempt = Some(CellHeadUpdateAttemptReceiptV1 {
+            request_digest: fingerprint,
+            dataset_digest: self.dataset_digest,
+            parent_head_digest: self.parent.head().head_digest(),
+            fit_attempted: calls.fit_attempted,
+            parent_retention_evaluations_attempted: calls.parent_retention,
+            candidate_retention_evaluations_attempted: calls.candidate_retention,
+            elapsed_nanos: started.elapsed().as_nanos(),
+            result: retained_result,
+            authority: AuthorityPosture::DENY_ALL,
+        });
         decision
     }
 }

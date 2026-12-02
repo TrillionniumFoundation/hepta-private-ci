@@ -7,7 +7,7 @@ use crate::CellHeadRidgePlanV1;
 use crate::MAX_CELL_HEAD_Q24_V1;
 use crate::SharedFeatureBatchV1;
 use crate::canonical_shared_encoder_space_digest_v1;
-use crate::cell_head_ridge::validate_samples;
+use crate::cell_head_ridge::validate_samples_for_targets;
 
 /// Both batches must be produced by their actual shared Encoder owners. They
 /// carry equal inputs/features and adjacent generations; no batch is relabeled.
@@ -39,6 +39,14 @@ pub struct CellHeadUpdatePlanV1 {
     pub maximum_retention_output_delta_q24: u64,
 }
 
+pub(super) struct UpdateDatasetBinding {
+    pub target_channels: TargetChannels,
+    pub domain: &'static str,
+    pub context_digest: Digest32,
+    pub parent_artifact_digest: Digest32,
+    pub proposal_base_digest: Digest32,
+}
+
 impl<'a> CellHeadUpdateLearnerV1<'a> {
     /// Construction validates/hashes borrowed input before proposal timing. The
     /// host must budget this work and its immutable input storage separately.
@@ -50,8 +58,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
     ) -> Result<Self, CellExecutionError> {
         let definition_digest = definition.semantic_digest()?;
         let head = parent.head();
-        let next = head
-            .generation()
+        head.generation()
             .next()
             .map_err(|_| CellExecutionError::InvalidInput)?;
         let runtime = &definition.runtime;
@@ -69,6 +76,32 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
         {
             return Err(CellExecutionError::IncompatibleBundle);
         }
+        Self::build_bound(
+            UpdateDatasetBinding {
+                target_channels: TargetChannels::ActionAndValue,
+                domain: "hepta.cell.dense-head.update-dataset.v1",
+                context_digest: definition_digest,
+                parent_artifact_digest: Digest32::of_bytes(&parent_bytes),
+                proposal_base_digest: definition.bundle_digest,
+            },
+            parent,
+            data,
+            plan,
+        )
+    }
+
+    pub(super) fn build_bound(
+        binding: UpdateDatasetBinding,
+        parent: &'a CellHeadArtifactV1,
+        data: &'a CellHeadUpdateDatasetV1,
+        plan: &'a CellHeadUpdatePlanV1,
+    ) -> Result<Self, CellExecutionError> {
+        let head = parent.head();
+        let channels = binding.target_channels;
+        let next = head
+            .generation()
+            .next()
+            .map_err(|_| CellExecutionError::InvalidInput)?;
         let ridge = &plan.ridge;
         if head.input_width() > 64
             || !ridge.ridge.is_finite()
@@ -92,7 +125,8 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
         {
             return Err(CellExecutionError::InvalidInput);
         }
-        validate_samples(head, &data.training).map_err(|_| CellExecutionError::InvalidInput)?;
+        validate_samples_for_targets(head, &data.training, channels)
+            .map_err(|_| CellExecutionError::InvalidInput)?;
         for (index, row) in data.retention.iter().enumerate() {
             let before = &row.parent_features;
             let after = &row.candidate_features;
@@ -108,11 +142,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
                 || before.input_digest() != after.input_digest()
                 || before.feature_digest() != after.feature_digest()
                 || before.feature_vector_q24() != after.feature_vector_q24()
-                || row.targets_q24.len() != head.action_width() + 1
-                || row
-                    .targets_q24
-                    .iter()
-                    .any(|v| !(-MAX_CELL_HEAD_Q24_V1..=MAX_CELL_HEAD_Q24_V1).contains(v))
+                || !channels.accepts(head.action_width(), &row.targets_q24)
                 || data.training.iter().any(|s| {
                     s.row_id == row.row_id || s.features.input_digest() == before.input_digest()
                 })
@@ -126,7 +156,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
         }
         let d = head.input_width() as u64;
         let p = d + 1;
-        let k = head.action_width() as u64 + 1;
+        let k = channels.count(head.action_width()) as u64;
         // Keep the existing CellUpdatePort scalar-parameter limit intact.
         if p * k > 1024 {
             return Err(CellExecutionError::CapacityExceeded);
@@ -180,9 +210,9 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
             })
             .collect();
         let bytes = serde_json::to_vec(&(
-            "hepta.cell.dense-head.update-dataset.v1",
-            definition_digest.into_array(),
-            Digest32::of_bytes(&parent_bytes).into_array(),
+            binding.domain,
+            binding.context_digest.into_array(),
+            binding.parent_artifact_digest.into_array(),
             data.scope.digest().into_array(),
             data.source_frontier.into_array(),
             data.source_receipt_digest.into_array(),
@@ -216,13 +246,16 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
             parent,
             data,
             plan,
-            bundle: definition.bundle_digest,
+            target_channels: channels,
+            bundle: binding.proposal_base_digest,
             dataset_digest: Digest32::of_bytes(&bytes),
             dataset_bytes: bytes.len() as u64,
             parameters,
-            steps: solver_terms + 2 * data.retention.len() as u64 * (k + 1) * d,
+            // Full inference still computes both frozen readouts in ActionOnly.
+            steps: solver_terms
+                + 2 * data.retention.len() as u64 * (head.action_width() as u64 + 2) * d,
             working_bytes: 524_288 + solver_payload,
-            decision: None,
+            attempt: None,
             artifact: None,
         })
     }

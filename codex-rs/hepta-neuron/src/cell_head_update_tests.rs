@@ -11,6 +11,9 @@ use codex_hepta_types::Generation;
 const Q: i64 = 1 << 24;
 type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
 
+#[path = "cell_head_update_action_tests.rs"]
+mod action_head;
+
 struct IdentityEncoder;
 impl SharedEncoderDriver for IdentityEncoder {
     fn encode(
@@ -288,7 +291,85 @@ fn dense_update_uses_real_owner_trait_and_cold_candidate_without_changing_parent
     }
     assert_eq!(f.parent.to_bytes()?, original);
     assert_eq!(owner.snapshot(&f.data.scope)?, before);
+    let retained = learner.attempt_receipt().ok_or("missing attempt")?.clone();
+    assert_eq!(retained.result, Ok(outcome.clone()));
+    assert!(retained.elapsed_nanos >= u128::from(candidate.elapsed_micros) * 1_000);
     assert_eq!(CellUpdatePortV1::propose(&mut learner, &request)?, outcome);
+    assert_eq!(learner.attempt_receipt(), Some(&retained));
+    Ok(())
+}
+
+#[test]
+fn retained_attempt_accounts_for_no_update_and_real_failure_prefixes() -> TestResult {
+    for (mode, retention_calls, expected) in [
+        ("no-update", (2, 2), Ok(CellUpdateOutcomeV1::NoUpdate)),
+        (
+            "fitter-refusal",
+            (0, 0),
+            Err(CellExecutionError::InvalidInput),
+        ),
+        (
+            "first-retention-refusal",
+            (1, 1),
+            Err(CellExecutionError::InvalidInput),
+        ),
+    ] {
+        let mut f = Fixture::new()?;
+        match mode {
+            "no-update" => {
+                for row in &mut f.data.training {
+                    row.targets_q24.fill(0);
+                }
+                for row in &mut f.data.retention {
+                    row.targets_q24.fill(0);
+                }
+            }
+            "fitter-refusal" => f.plan.ridge.maximum_parameter_delta_q24 = 0,
+            "first-retention-refusal" => f.plan.maximum_retention_output_delta_q24 = 0,
+            _ => unreachable!(),
+        }
+        let mut learner = f.learner()?;
+        let request = f.request(&learner)?;
+        let mut refused = request.clone();
+        refused.budget.maximum_steps = 0;
+        assert_eq!(
+            learner.propose(&refused),
+            Err(CellExecutionError::InvalidInput)
+        );
+        assert!(learner.attempt_receipt().is_none());
+        let result = learner.propose(&request);
+        assert_eq!(result, expected);
+        let receipt = learner.attempt_receipt().ok_or("missing attempt")?.clone();
+        assert_eq!(
+            (
+                receipt.dataset_digest,
+                receipt.parent_head_digest,
+                receipt.fit_attempted,
+                receipt.parent_retention_evaluations_attempted,
+                receipt.candidate_retention_evaluations_attempted,
+                receipt.authority
+            ),
+            (
+                request.dataset_digest,
+                f.parent.head().head_digest(),
+                true,
+                retention_calls.0,
+                retention_calls.1,
+                AuthorityPosture::DENY_ALL
+            )
+        );
+        assert_eq!(receipt.result, result);
+        assert!(learner.candidate_artifact().is_none());
+        assert_eq!(learner.propose(&request), result);
+        assert_eq!(learner.attempt_receipt(), Some(&receipt));
+        let mut conflicting = request.clone();
+        conflicting.proposal_id = id("cannot-erase-original-cost");
+        assert_eq!(
+            learner.propose(&conflicting),
+            Err(CellExecutionError::CommitConflict)
+        );
+        assert_eq!(learner.attempt_receipt(), Some(&receipt));
+    }
     Ok(())
 }
 
@@ -394,10 +475,12 @@ fn expired_stage_never_returns_weights_and_timeout_replays() -> TestResult {
     let expired = Instant::now()
         .checked_sub(std::time::Duration::from_secs(6))
         .ok_or("clock")?;
+    let mut calls = AttemptCalls::default();
     assert_eq!(
-        learner.fit(&request, expired).map(|_| ()),
+        learner.fit(&request, expired, &mut calls).map(|_| ()),
         Err(CellExecutionError::DeadlineExceeded)
     );
+    assert_eq!(calls, AttemptCalls::default());
     request.budget.maximum_elapsed_micros = 1;
     let first = CellUpdatePortV1::propose(&mut learner, &request);
     assert_eq!(first, Err(CellExecutionError::DeadlineExceeded));
@@ -435,6 +518,7 @@ fn direct_trait_refuses_wrong_identity_mask_generation_and_each_budget() -> Test
             Err(CellExecutionError::InvalidInput)
         );
         assert!(learner.candidate_artifact().is_none());
+        assert!(learner.attempt_receipt().is_none());
     }
     Ok(())
 }
