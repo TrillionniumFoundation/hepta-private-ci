@@ -1344,7 +1344,7 @@ impl AutomationStore {
                 .map_err(|_| TaskFlowError::Unavailable)?
                 .ok_or_else(|| TaskFlowError::Conflict("Circuit V2 run does not exist".into()))?;
         let mut run = circuit_run_from_row(&run_row)?;
-        if run.state.terminal() || !run_matches_fence(&run, fence) {
+        if !run_matches_fence(&run, fence) {
             return Err(TaskFlowError::StaleFence);
         }
         if run.lease_expires_at_ms.is_none_or(|value| value <= now_ms) {
@@ -1376,6 +1376,11 @@ impl AutomationStore {
             return Err(TaskFlowError::Conflict(
                 "Circuit V2 activation is already completed with different evidence".into(),
             ));
+        }
+        // A terminal run may return the exact durable receipt above after
+        // acknowledgement loss. It must never accept a new completion.
+        if run.state.terminal() {
+            return Err(TaskFlowError::StaleFence);
         }
         if activation.state != CircuitActivationStateV2::Claimed {
             return Err(TaskFlowError::Conflict(
