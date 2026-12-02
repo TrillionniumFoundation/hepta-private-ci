@@ -18,6 +18,7 @@ use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
 use codex_hepta_paths::HeptaFleetRoot;
+use pretty_assertions::assert_eq;
 
 const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c52";
 
@@ -434,4 +435,203 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
             .state,
         CircuitRunStateV2::Succeeded
     );
+}
+
+#[tokio::test]
+async fn circuit_v2_terminal_completion_replays_after_reopen_without_new_activation() {
+    for (exit_role, expected_state) in [
+        (CircuitNodeRoleV2::ExitSuccess, CircuitRunStateV2::Succeeded),
+        (CircuitNodeRoleV2::ExitFailure, CircuitRunStateV2::Failed),
+        (CircuitNodeRoleV2::ExitAbstain, CircuitRunStateV2::Abstained),
+        (CircuitNodeRoleV2::ExitCancel, CircuitRunStateV2::Cancelled),
+    ] {
+        let fixture = Fixture::new();
+        let store = AutomationStore::open(&fixture.layout)
+            .await
+            .expect("automation store");
+        let schema = digest("terminal-replay-signal");
+        let definition = CircuitDefinitionV2::new(
+            "terminal-replay",
+            /*version*/ 2,
+            /*predecessor_digest*/ None,
+            /*compatibility_source_digest*/ None,
+            "observe",
+            vec![
+                CircuitNodeV2::new("observe", CircuitNodeRoleV2::Observe)
+                    .with_ports(vec![], vec![port("out", &schema)]),
+                CircuitNodeV2::new("exit", exit_role).with_ports(vec![port("in", &schema)], vec![]),
+            ],
+            vec![CircuitEdgeV2::new("finish", "observe", "out", "exit", "in")],
+            vec![],
+            digest("terminal-route"),
+            digest("terminal-parameters"),
+            digest("terminal-resources"),
+            /*max_rounds*/ 1,
+            /*max_activations*/ 2,
+        )
+        .expect("terminal definition");
+        store
+            .register_circuit_definition_v2(&definition, /*now_ms*/ 100)
+            .await
+            .expect("register");
+        store
+            .start_circuit_run_v2(
+                "terminal-run",
+                &definition,
+                &digest("terminal-input"),
+                &fleet_lease(&definition),
+                /*now_ms*/ 101,
+            )
+            .await
+            .expect("start");
+        let owner = fence();
+        let observe = store
+            .claim_next_circuit_activation_v2(
+                "terminal-run",
+                &owner,
+                /*now_ms*/ 102,
+                /*lease_duration_ms*/ 10_000,
+            )
+            .await
+            .expect("claim observe")
+            .expect("observe");
+        store
+            .complete_circuit_activation_v2(
+                "terminal-run",
+                observe.activation_id,
+                &owner,
+                &completion(
+                    "terminal-observe",
+                    Some("finish"),
+                    CircuitNodeRoleV2::Observe,
+                    &definition.route_policy_digest,
+                ),
+                /*now_ms*/ 103,
+            )
+            .await
+            .expect("complete observe");
+        let exit = store
+            .claim_next_circuit_activation_v2(
+                "terminal-run",
+                &owner,
+                /*now_ms*/ 104,
+                /*lease_duration_ms*/ 10_000,
+            )
+            .await
+            .expect("claim exit")
+            .expect("exit");
+        let receipt = completion(
+            "terminal-exit",
+            /*selected*/ None,
+            exit_role,
+            &definition.route_policy_digest,
+        );
+        let committed = store
+            .complete_circuit_activation_v2(
+                "terminal-run",
+                exit.activation_id,
+                &owner,
+                &receipt,
+                /*now_ms*/ 105,
+            )
+            .await
+            .expect("commit terminal completion");
+        assert_eq!(committed.run_state, expected_state);
+        assert!(committed.next_activation.is_none());
+        let run_before = store
+            .circuit_run_v2("terminal-run")
+            .await
+            .expect("read run");
+        store.close().await;
+
+        // An acknowledgement may be lost after the terminal write commits.
+        // Reopen the actual durable store and retry only the identical receipt.
+        let reopened = AutomationStore::open(&fixture.layout)
+            .await
+            .expect("reopen automation store");
+        let replay = reopened
+            .complete_circuit_activation_v2(
+                "terminal-run",
+                exit.activation_id,
+                &owner,
+                &receipt,
+                /*now_ms*/ 106,
+            )
+            .await
+            .expect("read back exact committed terminal completion");
+        assert_eq!(replay, committed);
+
+        let mut changed = receipt.clone();
+        changed.output_digest = digest("different-terminal-output");
+        assert!(matches!(
+            reopened
+                .complete_circuit_activation_v2(
+                    "terminal-run",
+                    exit.activation_id,
+                    &owner,
+                    &changed,
+                    /*now_ms*/ 107,
+                )
+                .await,
+            Err(TaskFlowError::Conflict(_))
+        ));
+        let stale_owner = TaskFlowFence::new(
+            AgentId::parse(AGENT_ID).expect("agent id"),
+            "different-owner",
+            /*owner_epoch*/ 2,
+            /*generation*/ 2,
+            "different-fence",
+        )
+        .expect("different owner fence");
+        assert!(matches!(
+            reopened
+                .complete_circuit_activation_v2(
+                    "terminal-run",
+                    exit.activation_id,
+                    &stale_owner,
+                    &receipt,
+                    /*now_ms*/ 108,
+                )
+                .await,
+            Err(TaskFlowError::StaleFence)
+        ));
+        assert!(matches!(
+            reopened
+                .complete_circuit_activation_v2(
+                    "terminal-run",
+                    exit.activation_id,
+                    &owner,
+                    &receipt,
+                    /*now_ms*/ 20_000,
+                )
+                .await,
+            Err(TaskFlowError::StaleFence)
+        ));
+        assert!(matches!(
+            reopened
+                .claim_next_circuit_activation_v2(
+                    "terminal-run",
+                    &owner,
+                    /*now_ms*/ 109,
+                    /*lease_duration_ms*/ 10_000,
+                )
+                .await,
+            Err(TaskFlowError::Conflict(_))
+        ));
+        assert_eq!(
+            reopened
+                .circuit_run_v2("terminal-run")
+                .await
+                .expect("read run"),
+            run_before
+        );
+        assert_eq!(
+            reopened
+                .circuit_activation_v2("terminal-run", exit.activation_id)
+                .await
+                .expect("read activation"),
+            Some(committed.completed)
+        );
+        reopened.close().await;
+    }
 }
