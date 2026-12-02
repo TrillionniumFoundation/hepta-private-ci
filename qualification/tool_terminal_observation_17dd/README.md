@@ -46,6 +46,8 @@ author/committer timestamps, so its publication commits have new identities.
 Each published stage must retain the exact original tree; the publication
 record preserves original raw commit objects and maps local to published
 identities. A local SHA listed here is not claimed to be remotely fetchable.
+See `publication_record.json` for that exact source-stage mapping, per-file
+commitments, and original raw commit bodies.
 
 Native job `1a2374ff24d-e37d-730` exited 0. Nextest run
 `8e6eb29d-f148-48fb-b052-21d81323d3ca` ran 3 tests: 3 passed, 23 filtered,
