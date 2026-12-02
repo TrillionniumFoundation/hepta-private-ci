@@ -137,9 +137,14 @@ impl GovernanceState {
             | ToolCallOutcome::Aborted
             | ToolCallOutcome::Indeterminate { .. } => ToolTerminalProjectionV1::NoMaterial,
         };
-        self.terminal(input).await?;
-        // Shadow can return Ok after storage failure. Only actual owner readback
-        // of the matching original receipt permits a committed observation.
+        // The actual insert result closes the read/check/write race. An
+        // existing receipt or unknown commit acknowledgement never binds fresh
+        // material, even when the original in-process claim is still held.
+        let Some(written) = self.terminal_inserted_receipt(input).await? else {
+            return Ok(());
+        };
+        // Readback must equal this exact successful write, not merely another
+        // self-consistent V1 receipt for the same action.
         let Ok(evidence) = self.evidence.as_ref() else {
             return Ok(());
         };
@@ -150,7 +155,8 @@ impl GovernanceState {
             return Ok(());
         };
         let action = &receipt.receipt.admission.action;
-        if action.action_id != action_id
+        if receipt.receipt != written
+            || action.action_id != action_id
             || action.thread_id != thread_id
             || action.turn_id != turn_id
             || action.call_id != call_id

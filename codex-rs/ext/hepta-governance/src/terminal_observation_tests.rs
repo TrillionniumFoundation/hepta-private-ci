@@ -367,3 +367,32 @@ async fn preexisting_receipt_cannot_acquire_later_material_from_a_retained_claim
         ToolTerminalMaterial::HandlerResponse(&second)).await;
     assert!(fixture.observations.for_attempt("later").unwrap().is_some());
 }
+
+#[tokio::test]
+async fn concurrent_terminal_writers_return_only_the_actual_inserted_receipt() {
+    let fixture = Fixture::new_with_mode(GovernanceMode::Enforce).await;
+    fixture.allow("original", "concurrent-call").await;
+    let state = fixture.thread.get::<GovernanceState>().unwrap();
+    let input = || fixture.terminal_input(
+        "original", "concurrent-call", ToolCallOutcome::Completed { success: true },
+    );
+    let (left, right) = tokio::join!(
+        state.terminal_inserted_receipt(input()),
+        state.terminal_inserted_receipt(input()),
+    );
+    let mut inserted = Vec::new();
+    for result in [left, right] {
+        match result {
+            Ok(Some(receipt)) => inserted.push(receipt),
+            Ok(None) => {},
+            // A real SQLite writer conflict can remain unconfirmed in Enforce;
+            // it must not return an insertion witness for an existing receipt.
+            Err(error) => assert!(error.reason_code() == "hepta_evidence_write_failed"),
+        }
+    }
+    assert!(inserted.len() == 1);
+    let action = ActionId::for_tool_call("thread-fixture", "turn-fixture", "concurrent-call");
+    let stored = fixture.evidence.get_action_evidence(&action).await.unwrap();
+    assert!(stored.receipt.unwrap().receipt == inserted[0]);
+    assert!(!state.owns_action(&action, "original").unwrap());
+}
