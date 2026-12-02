@@ -352,6 +352,13 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             sequence: checkpoint.sequence(),
             checkpoint_digest: checkpoint.digest(),
         });
+        // A partially recovered chain or an already stale/unavailable witness
+        // must not authorize another model invocation or journal append. This
+        // read is only a preflight: the post-commit CAS still handles a witness
+        // change or failure that occurs after this observation.
+        if self.witness.current()? != expected_anchor {
+            return Err(NeuronRuntimeError::Witness(WitnessStoreError::Conflict));
+        }
 
         let started = Instant::now();
         let model_output = model.execute(&model_request)?;
