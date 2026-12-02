@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.babyai.ln_tail_static.protocol.v1",
+  "status": "SOURCE_DESIGN_COMPLETE_EXECUTION_PENDING",
+  "scope": "read-only exact-dyadic parameter interpretation; not a new final qualification gate",
+  "inputs": {
+    "published": {
+      "bytes": 4612300,
+      "sha256": "ff813b2d2e245706129f855970dcb7317a2a2d2476a9efd32f8be99aa9348bf8"
+    },
+    "gauge": {
+      "bytes": 4612300,
+      "sha256": "c5a6bf071e0227244b049c2a796ea0725c9c3091714cc4fcb82de230f97561ce"
+    },
+    "fc": {
+      "bytes": 4235632,
+      "sha256": "7d62914c2cdad4829c859eaf8a1b268074c6f2f3dd9173021bf1cd950b3c2f86"
+    }
+  },
+  "policy_source": {
+    "sha256": "599385fa07fb1b323be7c35fa45495d6b1ce8ab3bbb4ebc8dcaf910ec94e39ce",
+    "bytes": 21247
+  },
+  "analysis": {
+    "tail": [
+      "ln.weight",
+      "ln.bias",
+      "head.weight",
+      "head.bias"
+    ],
+    "exact_arithmetic": "Python Fraction from F32 bit fields",
+    "sufficient_condition": "common head bias and no action-contrast columns where LN beta is nonzero",
+    "residual_bounds": "exact 21 action-pair L/U/C enclosures",
+    "same_tail_words_across_three_candidates": true
+  },
+  "execution": {
+    "python": "standard library only",
+    "new_model_forward_calls": 0,
+    "new_activation_calculations": 0,
+    "new_worlds": 0,
+    "new_fit_calls": 0,
+    "final1024_accessed": false,
+    "max_cpu_seconds": 30,
+    "max_cooperative_wall_seconds": 60,
+    "max_native_wall_seconds": 120,
+    "maximum_total_checkpoint_bytes": 13460232
+  },
+  "result_interpretation": {
+    "false_condition": "does not prove action drift or poor quality",
+    "ideal_condition": "not an F32/Half execution or finite-precision proof",
+    "no_relu_offset": "diagnostic only; actual circuit contains ReLU",
+    "does_not_alter_final_protocol": true
+  }
+}
