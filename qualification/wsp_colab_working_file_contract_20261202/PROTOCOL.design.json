@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.colab.working-file-contract.design.v1",
+  "status": "DESIGN_ONLY_NOT_DEPLOYED",
+  "problem": {
+    "original_model_bytes": 988097824,
+    "old_research_FSIZE_soft_and_hard": 134217728,
+    "verified_runner_sha256": "e5c1ab1259a466772f91254f4ca2d87323083fab54ade944a795fe4eba73d9a7",
+    "verified_adapter_sha256": "df65c50a3e34100c4b24225c2687c656a953ff2752da5a1cf4de3508e93d2a2e",
+    "actual_current_control_sha256": "9701fe21f05d5a0c9725e447820736e0bb073b7f53826a21d4f25892248224f8"
+  },
+  "new_explicit_profile": "research-3600s-128m-work2g-v1",
+  "limits": {
+    "max_wall_seconds": 3600,
+    "max_artifact_bytes": 134217728,
+    "max_output_bytes": 8388608,
+    "max_working_file_bytes": 2147483648,
+    "complete_code_bytes": 262144,
+    "control_message_bytes": 65536,
+    "maximum_declared_artifacts": 32
+  },
+  "scope": "max_working_file_bytes is the actual process-wide per-file write soft and hard limit. It is not an aggregate disk or input-only limit.",
+  "legacy": {
+    "default_selector_unchanged": true,
+    "existing_legacy_and_research_contracts_exact": true,
+    "profile_binding_serialization_omits_new_field_when_unset": true,
+    "existing_profile_files_not_edited": true,
+    "old_job_runner_hashes_retained": true,
+    "old_UNKNOWN_not_replayed": true
+  },
+  "admission": {
+    "select_only_at_new_manage_create": true,
+    "immutable_resource_contract_before_allocation": true,
+    "binding_uses_original_provisioning_record": true,
+    "scoped_submit_checks_profile_and_bound_contract": true,
+    "Profile_rejects_arbitrary_limits": true,
+    "runner_rejects_malformed_payload_before_claim": true,
+    "job_payload_hash_binds_profile_and_new_runner": true,
+    "expected_current_control_and_job_sources_must_match_deployed_full_hashes": true
+  },
+  "official_deployment_proposal": {
+    "versioned_release_only": true,
+    "preserve_auth_configuration_and_wrapper": true,
+    "stage_complete_new_release_manifest": true,
+    "prepare_candidate_release_map_as_separate_reviewable_file": true,
+    "preserve_every_historical_release_and_runner": true,
+    "new_current_and_control_base_binding_both_explicit": true,
+    "no_manual_profile_rewrite": true,
+    "no_admission_without_review_of_actual_candidate_map_and_exact_base_sha": true
+  },
+  "science": {
+    "study_commit": "9666622ff252a002f5a96edb7800b676bdf0b795",
+    "study_sha256": "daf62c26b7289d7bfed8c27ba04284b72bc2b8abc38a6fb7fcaf082a97362792",
+    "unchanged_model_and_assets_and_algorithm": true,
+    "science_wall1800": 1800,
+    "fit_wall1200": 1200,
+    "setup_seconds": 600,
+    "provider_seconds": 3600,
+    "whole_cooperative_seconds": 3480,
+    "children_inherit_official_owner_group": true,
+    "script_never_raises_its_limits": true,
+    "one_scientific_child_no_retry": true
+  },
+  "verification": {
+    "core_and_old_regression_tests": 20,
+    "additional_new_provisioning_and_scoped_bind_tests": 2,
+    "local_actual_children_test_both_FSIZE_caps_and_artifact_refusal": true,
+    "model_calls": 0,
+    "cloud_calls": 0
+  },
+  "limitations": [
+    "The new contract is not installed or admitted by the current official release map.",
+    "This code does not demonstrate available Colab GPU or Internet; the independent qualification must prove those.",
+    "Changing the installed registry is a separate concrete reviewed deployment, not a way to reuse or mutate an old profile.",
+    "The small metadata qualification was allocated under the old profile and cannot be silently upgraded."
+  ]
+}

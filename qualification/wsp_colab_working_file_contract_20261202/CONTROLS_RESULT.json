@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.colab.working-file-controls.execution.v1",
+  "first": {
+    "source": "observed exec_command transcript chunk999658",
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_working_file_contract",
+      "test_resource_profiles"
+    ],
+    "exit_code": 0,
+    "test_count": 20,
+    "unittest_seconds": 0.673,
+    "exec_wall_seconds": 0.720145352,
+    "coverage": [
+      "legacy exact profile hash and contract",
+      "new closed workfile contract and malformed values",
+      "same-key resource change rejected before dispatch",
+      "pre-claim malformed payload refusal",
+      "actual sparse working file over old cap with small artifact accepted",
+      "actual old128MiB cap preserved",
+      "actual new2GiB cap enforced",
+      "oversized declared artifact still refused",
+      "original resource-contract regression suite"
+    ]
+  },
+  "additional": {
+    "chunk_id": "ed1138",
+    "wall_time_seconds": 0.046908278,
+    "exit_code": 0,
+    "original_token_count": 118,
+    "output": "test_actual_bind_and_scoped_admission_cannot_remove_new_limit (test_working_file_contract.NewAdmissionControls.test_actual_bind_and_scoped_admission_cannot_remove_new_limit) ... ok\ntest_actual_provisioning_records_new_contract_before_single_effect (test_working_file_contract.NewAdmissionControls.test_actual_provisioning_records_new_contract_before_single_effect) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.008s\n\nOK\n"
+  },
+  "model_calls": 0,
+  "cloud_calls": 0
+}
