@@ -5,6 +5,11 @@ parent models, original task, and test segment were already inspected in the
 source study. This protocol is frozen before any new fitted outcome. No change
 to the existing 24-hour WSP campaign is authorized or needed by this study.
 
+Revision 2 supersedes local source freeze `045fa621ca473114925765fe5861c1469c8141c9`
+before any fit or remote execution. Independent review moved common array
+archiving out of the first arm's charged latency and required memory admission
+for retained workers. The unexecuted revision remains in Git history.
+
 ## Fixed inputs and estimand
 
 - Source: `e14631a1abba66434739007e3de8526462eb7e8f`, particularly
@@ -54,6 +59,16 @@ and case; there is no always-first Adam arm. There is one observation per cell,
 54 fits in total. These are descriptive paired measurements, not a timing
 confidence interval. Record CPU affinity, CPU identity, load averages, wall
 and process times, versions and memory. Do not run concurrent fitting jobs.
+
+Before fitting, run the real-parent zero-gradient preflight, warm all numerical
+backends, archive each seed's actual training arrays once, and charge this to
+common provisioning. No individual arm is charged this research archive.
+Let R be 1.25 times the largest preflight peak RSS plus 128 MiB. Admit retained
+workers only if MemAvailable exceeds 18R plus 8 GiB. Before each new worker,
+require at least R plus 8 GiB available; after its fit require 8 GiB remaining
+and zero swapped pages in that worker. Record memory and swap in every cell.
+If this conservative plan fails, stop before fitting or preserve the partial
+failure; do not treat memory-pressured measurements as a timing advantage.
 
 For a deadline case, preserve the best objective among finite evaluations
 completed before its deadline. Log evaluations that complete after the

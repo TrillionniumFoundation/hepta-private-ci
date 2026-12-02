@@ -15,6 +15,13 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parent / "hcsn_boundary_telemetry_20261201" / "byte_lm"
 SEEDS = (25013, 25031, 25057)
 METHODS = ("mm", "adam", "lbfgs")
+CORPUS = "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed"
+RESERVE_KIB = 8 * 1024 * 1024
+
+
+def available_memory():
+    return next(int(r.split()[1]) for r in Path("/proc/meminfo").read_text().splitlines()
+                if r.startswith("MemAvailable:"))
 
 
 def sha(path):
@@ -69,6 +76,8 @@ def schedule(seed_index):
 def main(args):
     started = time.perf_counter()
     args.output.mkdir(parents=True, exist_ok=False)
+    if args.corpus.stat().st_size != 1115394 or sha(args.corpus) != CORPUS:
+        raise ValueError("corpus does not match the original pinned bytes")
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
                NUMEXPR_NUM_THREADS="1", PYTHONHASHSEED="0", CUDA_VISIBLE_DEVICES="")
     frozen = {"frozen_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -95,6 +104,7 @@ def main(args):
           "library_sha256": sha(library) if library.exists() else None})
     compilation.check_returncode()
     common = ["--corpus", str(args.corpus), "--library", str(library), "--cpu", str(args.cpu)]
+    preflights = []
     for seed in SEEDS:
         t = time.perf_counter()
         check = subprocess.run([sys.executable, str(HERE / "worker.py"), "preflight", *common,
@@ -107,6 +117,14 @@ def main(args):
         write(args.output / f"preflight-{seed}.json", data)
         if check.returncode or not data["check"]["pass"]:
             raise RuntimeError(f"preflight failed for seed {seed}")
+        preflights.append(data["check"])
+    worker_reserve = int(1.25 * max(p["peak_rss_kib"] for p in preflights)) + 128 * 1024
+    memory_plan = {"available_kib": available_memory(), "worker_reserve_kib": worker_reserve,
+                   "retained_workers": 18, "minimum_remaining_kib": RESERVE_KIB}
+    memory_plan["admitted"] = memory_plan["available_kib"] > 18 * worker_reserve + RESERVE_KIB
+    write(args.output / "memory_plan.json", memory_plan)
+    if not memory_plan["admitted"]:
+        raise RuntimeError("retained-worker memory admission failed before fitting")
     print("Frozen source and three real-parent preflights passed; no fitted outcome read.", flush=True)
 
     completed = []
@@ -119,6 +137,8 @@ def main(args):
         identities = None
         try:
             for index, spec in enumerate(frozen["schedule"][str(seed)]):
+                if available_memory() <= worker_reserve + RESERVE_KIB:
+                    raise RuntimeError("memory reserve lost before next worker")
                 tag = f'{index:02d}-{spec["mode"]}-{spec["method"]}-{spec["case"]}-{spec["budget"]:g}'
                 target = directory / tag
                 target.mkdir()
@@ -128,8 +148,6 @@ def main(args):
                            "--seed", str(seed), "--output", str(target), "--started", str(launched)]
                 for key, value in spec.items():
                     command += ["--" + key, str(value)]
-                if index == 0:
-                    command += ["--archive-arrays"]
                 process = subprocess.Popen(command, env=env, stdin=subprocess.PIPE,
                                            stdout=subprocess.PIPE, stderr=stderr, text=True, bufsize=1)
                 state = {"process": process, "stderr": stderr, "target": target, "launched": launched}
@@ -139,6 +157,8 @@ def main(args):
                     if phase["phase"] != "fit":
                         raise RuntimeError("unexpected worker phase")
                     fit = json.loads((target / "fit.json").read_text())
+                    if fit["ready_memory"]["available_kib"] < RESERVE_KIB or fit["ready_memory"]["self_swap_kib"]:
+                        raise RuntimeError("memory reserve or worker swap check failed")
                     if identities is None:
                         identities = fit["arrays_sha256"]
                     if fit["arrays_sha256"] != identities:

@@ -12,6 +12,11 @@ import time
 ENTRY = time.perf_counter()
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parent / "hcsn_boundary_telemetry_20261201" / "byte_lm"
+PARENTS = {
+    25013: "8d0ee56537d952d5af56a3964c10bca3f47734048af6835c781d8c4dc209a400",
+    25031: "c96c8996fc8050b592a11226b8512722c28445a7b24aa8dc08043fb1762d1bbf",
+    25057: "83fac36875f64808bf7b4733f5a3a0bd310a92082887d1da02277ccc532f4c86",
+}
 
 
 def digest(path):
@@ -22,6 +27,21 @@ def write_json(path, value):
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
     tmp.replace(path)
+
+
+def memory():
+    available = next(int(r.split()[1]) for r in Path("/proc/meminfo").read_text().splitlines()
+                     if r.startswith("MemAvailable:"))
+    swapped = next(int(r.split()[1]) for r in Path("/proc/self/status").read_text().splitlines()
+                   if r.startswith("VmSwap:"))
+    return {"available_kib": available, "self_swap_kib": swapped}
+
+
+def restore(adapter, seed):
+    net, parent, history = adapter.restore(SOURCE, seed)
+    if parent["sha256"] != PARENTS[seed]:
+        raise ValueError("original parent identity mismatch")
+    return net, parent, history
 
 
 def dependencies(args):
@@ -166,13 +186,14 @@ def fit(np, torch, adapter, obj, args, update_start):
 
 
 def producer(args):
+    entry_memory = memory()
     np, torch, adapter, versions = dependencies(args)
     imports_end = time.perf_counter()
     corpus_start = time.perf_counter()
     train, dev, test = adapter.split(args.corpus.read_bytes())
     corpus_seconds = time.perf_counter() - corpus_start
     load_start = time.perf_counter()
-    net, parent, history = adapter.restore(SOURCE, args.seed)
+    net, parent, history = restore(adapter, args.seed)
     load_seconds = time.perf_counter() - load_start
     warm_start = time.perf_counter()
     if args.mode == "resident":
@@ -196,8 +217,6 @@ def producer(args):
     candidate = args.output / "candidate.npz"
     np.savez_compressed(candidate, weights=weights, mean=mean, project=project,
                         probe=probe, expected=expected)
-    if args.archive_arrays:
-        np.savez_compressed(args.output / "training_arrays.npz", **arrays)
     serialization_seconds = time.perf_counter() - serialization_start
     ready = time.perf_counter()
     record = {"seed": args.seed, "mode": args.mode, "method": args.method,
@@ -216,6 +235,7 @@ def producer(args):
                     history["fit_records"] if r["step"] == 512),
               "current_machine_parent_pretraining_seconds": None,
               "cpu_affinity": sorted(os.sched_getaffinity(0)), "load_average": os.getloadavg(),
+              "entry_memory": entry_memory, "ready_memory": memory(),
               "peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss, **result}
     write_json(args.output / "fit.json", record)
     print(json.dumps({"phase": "fit", "path": str(args.output),
@@ -248,7 +268,7 @@ def producer(args):
 def replay(args):
     np, torch, adapter, versions = dependencies(args)
     imported = time.perf_counter()
-    net, parent, _ = adapter.restore(SOURCE, args.seed)
+    net, parent, _ = restore(adapter, args.seed)
     loaded = time.perf_counter()
     candidate = args.output / "candidate.npz"
     fit_record = json.loads((args.output / "fit.json").read_text())
@@ -271,9 +291,10 @@ def replay(args):
 
 def preflight(args):
     np, torch, adapter, versions = dependencies(args)
+    warm_backends(np, torch, adapter)
     train, _, _ = adapter.split(args.corpus.read_bytes())
-    net, parent, _ = adapter.restore(SOURCE, args.seed)
-    x, base, y, *_ = adapter.sample_fit(net, train)
+    net, parent, _ = restore(adapter, args.seed)
+    x, base, y, mean, project, _ = adapter.sample_fit(net, train)
     obj = adapter.Objective(x, base, y)
     analytic_value, analytic_gradient = obj.value_grad(np.zeros(obj.shape))
     weights = torch.zeros(obj.shape, dtype=torch.float64, requires_grad=True)
@@ -281,10 +302,16 @@ def preflight(args):
                                               torch.from_numpy(y)) + .005 * weights.square().sum()
     value.backward()
     error = float(abs(analytic_gradient - weights.grad.numpy()).max())
+    archive_start = time.perf_counter()
+    archive = args.output / f"training_arrays-{args.seed}.npz"
+    np.savez_compressed(archive, x=x, base=base, y=y, mean=mean, project=project)
+    archive_seconds = time.perf_counter() - archive_start
     report = {"versions": versions, "parent_sha256": parent["sha256"],
               "zero_objective_error": abs(analytic_value - float(value.detach())),
               "zero_gradient_error": error, "shape": list(obj.shape), "labels": len(y),
               "gram_identity_error": float(abs(x.T @ x / len(x) - np.eye(9)).max()),
+              "array_archive_seconds": archive_seconds, "array_archive_sha256": digest(archive),
+              "memory": memory(), "peak_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
               "pass": error <= 1e-10 and abs(analytic_value - float(value.detach())) <= 1e-10}
     print(json.dumps(report, allow_nan=False), flush=True)
 
@@ -302,6 +329,5 @@ if __name__ == "__main__":
     parser.add_argument("--case", choices=("budget", "quality"))
     parser.add_argument("--budget", type=float)
     parser.add_argument("--started", type=float)
-    parser.add_argument("--archive-arrays", action="store_true")
     arguments = parser.parse_args()
     {"fit": producer, "replay": replay, "preflight": preflight}[arguments.action](arguments)
