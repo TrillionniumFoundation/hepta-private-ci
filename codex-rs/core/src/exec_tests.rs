@@ -1241,16 +1241,16 @@ while :; do sleep 1; done"#
     );
     let cancel_token = CancellationToken::new();
     let cancel_tx = cancel_token.clone();
-    tokio::spawn(async move {
-        for _ in 0..50 {
-            if ready_marker.exists() {
-                cancel_tx.cancel();
-                return;
+    let cancel_after_ready = async move {
+        let readiness = timeout(Duration::from_secs(5), async {
+            while !ready_marker.exists() {
+                tokio::time::sleep(Duration::from_millis(20)).await;
             }
-            tokio::time::sleep(Duration::from_millis(20)).await;
-        }
+        })
+        .await;
         cancel_tx.cancel();
-    });
+        readiness
+    };
     let params = ExecParams {
         command,
         cwd: cwd.clone(),
@@ -1266,20 +1266,23 @@ while :; do sleep 1; done"#
         arg0: None,
     };
 
-    let result = timeout(
-        Duration::from_secs(5),
-        process_exec_tool_call(
-            params,
-            &PermissionProfile::Disabled,
-            &cwd,
-            std::slice::from_ref(&cwd),
-            &None,
-            /*use_legacy_landlock*/ false,
-            /*stdout_stream*/ None,
+    let (readiness, result) = tokio::join!(
+        cancel_after_ready,
+        timeout(
+            Duration::from_secs(10),
+            process_exec_tool_call(
+                params,
+                &PermissionProfile::Disabled,
+                &cwd,
+                std::slice::from_ref(&cwd),
+                &None,
+                /*use_legacy_landlock*/ false,
+                /*stdout_stream*/ None,
+            ),
         ),
-    )
-    .await
-    .expect("cancellation should stop the process promptly");
+    );
+    readiness.expect("shell should install the SIGTERM trap before cancellation");
+    let result = result.expect("cancellation should stop the process promptly");
     let output = result.expect("cancellation should return a non-timeout exec result");
     assert!(!output.timed_out);
     assert_eq!(

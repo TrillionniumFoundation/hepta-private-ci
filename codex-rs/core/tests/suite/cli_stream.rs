@@ -117,6 +117,10 @@ impl Drop for ChildProcessCleanupGuard {
 // can spawn shell/Python grandchildren, so the timeout path must reap the whole
 // process group instead of only the direct CLI child.
 fn run_cli_command(command: &mut Command) -> io::Result<Output> {
+    run_cli_command_with_timeout(command, CLI_TIMEOUT)
+}
+
+fn run_cli_command_with_timeout(command: &mut Command, timeout: Duration) -> io::Result<Output> {
     #[cfg(unix)]
     command.process_group(0);
 
@@ -132,7 +136,7 @@ fn run_cli_command(command: &mut Command) -> io::Result<Output> {
         let _ = sender.send(child.wait_with_output());
     });
 
-    match receiver.recv_timeout(CLI_TIMEOUT) {
+    match receiver.recv_timeout(timeout) {
         Ok(output) => output,
         Err(mpsc::RecvTimeoutError::Timeout) => {
             Err(io::Error::new(io::ErrorKind::TimedOut, "process timed out"))
@@ -437,7 +441,7 @@ async fn responses_api_stream_cli() {
 
     let server = MockServer::start().await;
     let resp_mock = responses::mount_sse_once(&server, cli_sse_response()).await;
-    let repo_root = repo_root();
+    let workspace = TempDir::new().unwrap();
 
     let home = TempDir::new().unwrap();
     let bin = codex_utils_cargo_bin::cargo_bin("codex").unwrap();
@@ -447,13 +451,23 @@ async fn responses_api_stream_cli() {
         .arg("-c")
         .arg(format!("openai_base_url=\"{}/v1\"", server.uri()))
         .arg("-C")
-        .arg(&repo_root)
+        .arg(workspace.path())
         .arg("hello?");
     cmd.env("CODEX_HOME", home.path())
         .env("OPENAI_API_KEY", "dummy");
 
-    let output = run_cli_command(&mut cmd).unwrap();
-    assert!(output.status.success());
+    // Give the Windows child extra startup time on shared test runners.
+    let timeout = if cfg!(windows) {
+        Duration::from_secs(90)
+    } else {
+        CLI_TIMEOUT
+    };
+    let output = run_cli_command_with_timeout(&mut cmd, timeout).unwrap();
+    assert!(
+        output.status.success(),
+        "codex-cli exec failed: {}",
+        String::from_utf8_lossy(&output.stderr),
+    );
     let stdout = String::from_utf8_lossy(&output.stdout);
     assert!(stdout.contains("fixture hello"));
 

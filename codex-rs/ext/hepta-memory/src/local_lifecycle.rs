@@ -8,6 +8,7 @@
 use std::sync::Arc;
 use std::sync::Mutex;
 use std::sync::PoisonError;
+use std::time::Duration;
 
 use codex_extension_api::ExtensionData;
 use codex_extension_api::ExtensionFuture;
@@ -36,7 +37,7 @@ pub const LOCAL_TURN_LIFECYCLE_PRODUCTION_CALLER: bool = false;
 const LEASE_DOMAIN: &[u8] = b"hepta-memory:local-turn-lifecycle:lease:v1";
 const FENCE_DOMAIN: &[u8] = b"hepta-memory:local-turn-lifecycle:fence:v1";
 const OCCURRENCE_DOMAIN: &[u8] = b"hepta-memory:local-turn-lifecycle:occurrence:v1";
-const LOCAL_LIFECYCLE_IO_TIMEOUT: std::time::Duration = std::time::Duration::from_millis(250);
+const LOCAL_LIFECYCLE_IO_TIMEOUT: Duration = Duration::from_millis(250);
 
 #[derive(Default)]
 struct TurnLeaseState {
@@ -64,11 +65,15 @@ struct ActiveTurnLease {
 /// callbacks cannot create a second lease or outcome transition.
 pub(crate) struct LocalTurnLifecycleContributor {
     store: Arc<CognitiveStore>,
+    io_timeout: Duration,
 }
 
 impl LocalTurnLifecycleContributor {
     pub(crate) fn new(store: Arc<CognitiveStore>) -> Self {
-        Self { store }
+        Self {
+            store,
+            io_timeout: LOCAL_LIFECYCLE_IO_TIMEOUT,
+        }
     }
 
     fn state(&self, turn_store: &ExtensionData) -> Arc<Mutex<TurnLeaseState>> {
@@ -110,7 +115,7 @@ impl LocalTurnLifecycleContributor {
         ))
     }
 
-    async fn complete(active: ActiveTurnLease, action: TerminalAction) -> bool {
+    async fn complete(&self, active: ActiveTurnLease, action: TerminalAction) -> bool {
         let ActiveTurnLease {
             lease,
             occurrence_key,
@@ -124,7 +129,7 @@ impl LocalTurnLifecycleContributor {
         let settled = match action {
             TerminalAction::Stop => {
                 tokio::time::timeout(
-                    LOCAL_LIFECYCLE_IO_TIMEOUT,
+                    self.io_timeout,
                     lease.rollback_occurrence(
                         occurrence_key.clone(),
                         "local_turn_stopped_without_external_dispatch",
@@ -134,7 +139,7 @@ impl LocalTurnLifecycleContributor {
             }
             TerminalAction::Indeterminate(reason) => {
                 tokio::time::timeout(
-                    LOCAL_LIFECYCLE_IO_TIMEOUT,
+                    self.io_timeout,
                     lease.mark_indeterminate(occurrence_key.clone(), reason),
                 )
                 .await
@@ -151,7 +156,7 @@ impl LocalTurnLifecycleContributor {
         }
 
         match tokio::time::timeout(
-            LOCAL_LIFECYCLE_IO_TIMEOUT,
+            self.io_timeout,
             lease.finalize_replayed_occurrence(occurrence_key),
         )
         .await
@@ -191,7 +196,7 @@ impl LocalTurnLifecycleContributor {
             guard.terminal_started = true;
             active
         };
-        let completed = Self::complete(active.clone(), action).await;
+        let completed = self.complete(active.clone(), action).await;
         let mut guard = state.lock().unwrap_or_else(PoisonError::into_inner);
         if completed {
             guard.active = None;
@@ -218,7 +223,7 @@ impl TurnLifecycleContributor for LocalTurnLifecycleContributor {
             let state = self.state(input.turn_store);
             {
                 let mut guard = state.lock().unwrap_or_else(PoisonError::into_inner);
-                if guard.attempted {
+                if guard.attempted || guard.terminal_started {
                     return;
                 }
                 // Set this before the first await.  A duplicate callback in
@@ -238,7 +243,7 @@ impl TurnLifecycleContributor for LocalTurnLifecycleContributor {
             let acquired = self
                 .store
                 .acquire_local_lease(lease_id, /*generation*/ 1, fence);
-            let acquired = match tokio::time::timeout(LOCAL_LIFECYCLE_IO_TIMEOUT, acquired).await {
+            let acquired = match tokio::time::timeout(self.io_timeout, acquired).await {
                 Ok(result) => result,
                 Err(_) => {
                     let mut guard = state.lock().unwrap_or_else(PoisonError::into_inner);
@@ -268,7 +273,7 @@ impl TurnLifecycleContributor for LocalTurnLifecycleContributor {
             // metadata; no dispatch path is reachable here.
             let already_admitted = if replayed {
                 let recovered = tokio::time::timeout(
-                    LOCAL_LIFECYCLE_IO_TIMEOUT,
+                    self.io_timeout,
                     lease.finalize_replayed_occurrence(occurrence_key.clone()),
                 )
                 .await;
@@ -283,11 +288,12 @@ impl TurnLifecycleContributor for LocalTurnLifecycleContributor {
                         return;
                     }
                     Ok(Err(_)) | Err(_) => {
-                        // Preserve the verified handle for a later terminal
-                        // callback.  A corrupt/stale chain is never hidden by
-                        // an eager release or a background retry.
+                        // Preserve the verified handle for an explicit start or
+                        // terminal replay.  Each start must reacquire and
+                        // verify the durable chain before proceeding.
                         let mut guard = state.lock().unwrap_or_else(PoisonError::into_inner);
                         guard.starting = false;
+                        guard.attempted = false;
                         guard.active = Some(ActiveTurnLease {
                             lease,
                             occurrence_key,
@@ -314,7 +320,7 @@ impl TurnLifecycleContributor for LocalTurnLifecycleContributor {
                 })
                 .to_string();
                 let admitted = tokio::time::timeout(
-                    LOCAL_LIFECYCLE_IO_TIMEOUT,
+                    self.io_timeout,
                     lease.admit(
                         occurrence_key.clone(),
                         "codex.turn.lifecycle.start.v1",
@@ -326,12 +332,13 @@ impl TurnLifecycleContributor for LocalTurnLifecycleContributor {
                     Ok(result) => result.is_err(),
                     Err(_) => true,
                 } {
-                    // Leave the active lease for exact replay/recovery.  An
-                    // admission error may indicate a corrupt or stale chain;
-                    // releasing here would hide that evidence and violate
-                    // fail-closed semantics.
+                    // Retain the active lease and permit an explicit start
+                    // replay to reconcile an uncertain admission.  Reacquire
+                    // and finalization recheck the chain; no background
+                    // retry or unguarded release is created.
                     let mut guard = state.lock().unwrap_or_else(PoisonError::into_inner);
                     guard.starting = false;
+                    guard.attempted = false;
                     guard.active = Some(ActiveTurnLease {
                         lease,
                         occurrence_key,
@@ -354,14 +361,15 @@ impl TurnLifecycleContributor for LocalTurnLifecycleContributor {
                 }
             };
             if let Some(action) = pending {
-                let completed = Self::complete(
-                    ActiveTurnLease {
-                        lease: lease.clone(),
-                        occurrence_key: occurrence_key.clone(),
-                    },
-                    action,
-                )
-                .await;
+                let completed = self
+                    .complete(
+                        ActiveTurnLease {
+                            lease: lease.clone(),
+                            occurrence_key: occurrence_key.clone(),
+                        },
+                        action,
+                    )
+                    .await;
                 let mut guard = state.lock().unwrap_or_else(PoisonError::into_inner);
                 if completed {
                     guard.active = None;
@@ -472,6 +480,33 @@ mod tests {
         }
     }
 
+    async fn admitted_turn_lease(
+        store: &CognitiveStore,
+        input: &TurnStartInput<'_>,
+    ) -> ActiveTurnLease {
+        let (lease_id, fence, occurrence_key) =
+            LocalTurnLifecycleContributor::turn_binding(input).expect("durable binding");
+        let acquired = store
+            .acquire_local_lease(lease_id, 1, fence)
+            .await
+            .expect("acquire fixture lease");
+        let codex_hepta_memory::LocalLeaseAcquire::Acquired(lease) = acquired else {
+            panic!("fixture lease must be new");
+        };
+        lease
+            .admit(
+                occurrence_key.clone(),
+                "codex.turn.lifecycle.start.v1",
+                r#"{"external_effect":false}"#,
+            )
+            .await
+            .expect("durable fixture admission");
+        ActiveTurnLease {
+            lease,
+            occurrence_key,
+        }
+    }
+
     #[test]
     fn process_local_auto_compact_ids_are_not_durable_bindings() {
         let session = ExtensionData::new("session");
@@ -488,7 +523,12 @@ mod tests {
     async fn duplicate_start_is_one_local_intent_and_stop_is_idempotent() {
         let temp = TempDir::new().expect("temp dir");
         let store = opened_store(&temp).await;
-        let contributor = LocalTurnLifecycleContributor::new(Arc::clone(&store));
+        // This test checks idempotency on a healthy journal, not the production
+        // IO deadline. Give the fixture enough time on oversubscribed runners.
+        let contributor = LocalTurnLifecycleContributor {
+            store: Arc::clone(&store),
+            io_timeout: Duration::from_secs(3),
+        };
         let session = ExtensionData::new("session");
         let thread = ExtensionData::new("thread");
         let turn = ExtensionData::new("turn-901");
@@ -635,31 +675,19 @@ mod tests {
     async fn indeterminate_crash_window_replays_as_terminal_and_releases() {
         let temp = TempDir::new().expect("temp dir");
         let store = opened_store(&temp).await;
-        let first = LocalTurnLifecycleContributor::new(Arc::clone(&store));
         let session = ExtensionData::new("session");
         let thread = ExtensionData::new("thread-903");
         let first_turn = ExtensionData::new("turn-903");
         let mode = mode();
         let usage = TokenUsage::default();
-        first
-            .on_turn_start(start_input(
-                "turn-903",
-                &session,
-                &thread,
-                &first_turn,
-                &mode,
-                &usage,
-            ))
-            .await;
-        let first_state = first_turn
-            .get::<Mutex<TurnLeaseState>>()
-            .expect("first state");
-        let active = first_state
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .active
-            .clone()
-            .expect("active lease");
+        // Establish the durable crash window directly. The bounded host
+        // callback may return after an admission timeout; an active handle
+        // alone does not prove that an event/outbox pair committed.
+        let active = admitted_turn_lease(
+            &store,
+            &start_input("turn-903", &session, &thread, &first_turn, &mode, &usage),
+        )
+        .await;
         active
             .lease
             .mark_indeterminate(active.occurrence_key.clone(), "simulated-crash-window")
@@ -668,7 +696,6 @@ mod tests {
         // Drop the host turn state without invoking stop/abort: this models a
         // process exit after the durable outcome row and before release.
         drop(first_turn);
-        drop(first);
 
         let restarted = LocalTurnLifecycleContributor::new(Arc::clone(&store));
         let restarted_turn = ExtensionData::new("turn-903");
@@ -705,6 +732,109 @@ mod tests {
                 .acquire_local_lease(active.lease.lease_id(), 1, active.lease.fencing_token())
                 .await
                 .is_err()
+        );
+    }
+
+    #[tokio::test]
+    async fn same_host_start_retries_after_unresolved_occurrence_is_reconciled() {
+        let temp = TempDir::new().expect("temp dir");
+        let store = opened_store(&temp).await;
+        let session = ExtensionData::new("session");
+        let thread = ExtensionData::new("thread-retry");
+        let turn = ExtensionData::new("turn-retry");
+        let mode = mode();
+        let usage = TokenUsage::default();
+        let active = admitted_turn_lease(
+            &store,
+            &start_input("turn-retry", &session, &thread, &turn, &mode, &usage),
+        )
+        .await;
+        active
+            .lease
+            .mark_indeterminate(active.occurrence_key.clone(), "original-outcome")
+            .await
+            .expect("durable indeterminate result");
+        active
+            .lease
+            .admit("other-occurrence", "local.test", "{}")
+            .await
+            .expect("unresolved sibling");
+        let before = active.lease.snapshot_counts().await.expect("counts");
+        let contributor = LocalTurnLifecycleContributor::new(Arc::clone(&store));
+        contributor
+            .on_turn_start(start_input(
+                "turn-retry",
+                &session,
+                &thread,
+                &turn,
+                &mode,
+                &usage,
+            ))
+            .await;
+        {
+            let state = turn.get::<Mutex<TurnLeaseState>>().expect("turn state");
+            let guard = state.lock().unwrap_or_else(PoisonError::into_inner);
+            assert!(guard.active.is_some());
+            assert!(!guard.terminal_started);
+        }
+        assert_eq!(
+            active
+                .lease
+                .snapshot_counts()
+                .await
+                .expect("unsettled counts"),
+            before
+        );
+
+        active
+            .lease
+            .rollback_occurrence("other-occurrence", "owner-reconciled")
+            .await
+            .expect("reconcile sibling");
+        // Reuse the same host-owned ExtensionData. A fresh host state would
+        // miss the attempted flag that previously suppressed every retry.
+        contributor
+            .on_turn_start(start_input(
+                "turn-retry",
+                &session,
+                &thread,
+                &turn,
+                &mode,
+                &usage,
+            ))
+            .await;
+        {
+            let state = turn.get::<Mutex<TurnLeaseState>>().expect("turn state");
+            let guard = state.lock().unwrap_or_else(PoisonError::into_inner);
+            assert!(guard.active.is_none());
+            assert!(guard.terminal_started);
+        }
+        let finalized = active.lease.snapshot_counts().await.expect("final counts");
+        assert_eq!(
+            finalized,
+            codex_hepta_memory::LocalLeaseOutboxCounts {
+                lease_rows: 2,
+                event_rows: 4,
+                outbox_rows: 2,
+            }
+        );
+        contributor
+            .on_turn_start(start_input(
+                "turn-retry",
+                &session,
+                &thread,
+                &turn,
+                &mode,
+                &usage,
+            ))
+            .await;
+        assert_eq!(
+            active
+                .lease
+                .snapshot_counts()
+                .await
+                .expect("replayed counts"),
+            finalized
         );
     }
 }

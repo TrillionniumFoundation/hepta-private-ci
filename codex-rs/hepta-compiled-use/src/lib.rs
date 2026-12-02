@@ -112,13 +112,21 @@ impl VerifiedActionV1 {
 
 impl ActionVerifierV1 {
     pub fn verify(&self, action: &ActionFrameV1) -> Result<(), ActionErrorV1> {
-        self.verify_and_bind(action).map(|_| ())
+        self.validate_and_encode(action).map(|_| ())
     }
 
     pub fn verify_and_bind(
         &self,
         action: &ActionFrameV1,
     ) -> Result<VerifiedActionV1, ActionErrorV1> {
+        self.verify(action)?;
+        Ok(VerifiedActionV1(action.clone()))
+    }
+
+    fn validate_and_encode(
+        &self,
+        action: &ActionFrameV1,
+    ) -> Result<[u8; ACTION_FRAME_BYTES_V1], ActionErrorV1> {
         if self.generation == 0 || !self.grant.is_well_formed() {
             return Err(ActionErrorV1::InvalidCapabilityGrant);
         }
@@ -132,7 +140,7 @@ impl ActionVerifierV1 {
         {
             return Err(ActionErrorV1::CapabilityDenied);
         }
-        action.encode().map(|_| VerifiedActionV1(action.clone()))
+        action.encode()
     }
 }
 
@@ -165,7 +173,7 @@ impl SharedMemoryQueueV1 {
     }
 
     pub fn push(&mut self, action: ActionFrameV1) -> Result<(), ActionErrorV1> {
-        let _verified = self.verifier.verify_and_bind(&action)?;
+        let frame = self.verifier.validate_and_encode(&action)?;
         if action.sequence != self.next_sequence {
             return Err(ActionErrorV1::SequenceMismatch);
         }
@@ -176,17 +184,75 @@ impl SharedMemoryQueueV1 {
             .next_sequence
             .checked_add(1)
             .ok_or(ActionErrorV1::SequenceMismatch)?;
-        self.frames.push_back(action.encode()?);
+        self.frames.push_back(frame);
+        self.next_sequence = next_sequence;
+        Ok(())
+    }
+
+    /// Queue a bounded, consecutive batch. A rejection leaves the entries
+    /// and next sequence unchanged. This does not grant execution authority.
+    pub fn push_batch(&mut self, actions: &[ActionFrameV1]) -> Result<(), ActionErrorV1> {
+        if actions.is_empty() || actions.len() > MAX_PROPOSAL_ACTIONS {
+            return Err(ActionErrorV1::ProposalLimit);
+        }
+
+        let mut staged = Vec::with_capacity(actions.len());
+        let mut next_sequence = self.next_sequence;
+        for action in actions {
+            let frame = self.verifier.validate_and_encode(action)?;
+            if action.sequence != next_sequence {
+                return Err(ActionErrorV1::SequenceMismatch);
+            }
+            next_sequence = next_sequence
+                .checked_add(1)
+                .ok_or(ActionErrorV1::SequenceMismatch)?;
+            staged.push(frame);
+        }
+        if staged.len() > self.capacity - self.frames.len() {
+            return Err(ActionErrorV1::QueueFull);
+        }
+
+        self.frames.extend(staged);
         self.next_sequence = next_sequence;
         Ok(())
     }
 
     /// Pop a frame only after rechecking its ABI, digest, capability and
-    /// generation against this queue's verifier.
+    /// generation against this queue's verifier. A rejection retains the head.
     pub fn pop(&mut self) -> Result<VerifiedActionV1, ActionErrorV1> {
-        let frame = self.frames.pop_front().ok_or(ActionErrorV1::QueueEmpty)?;
-        let action = ActionFrameV1::decode(&frame)?;
-        self.verifier.verify_and_bind(&action)
+        self.pop_with_current_verifier(self.verifier)
+    }
+
+    /// Recheck the queued frame against a fresh verifier supplied by the owner.
+    /// A rejection leaves the queue unchanged. This does not replace an
+    /// independent sandbox's final-use authorization check.
+    pub fn pop_with_current_verifier(
+        &mut self,
+        current: ActionVerifierV1,
+    ) -> Result<VerifiedActionV1, ActionErrorV1> {
+        if current.generation == 0 || !current.grant.is_well_formed() {
+            return Err(ActionErrorV1::InvalidCapabilityGrant);
+        }
+        if current.generation != self.verifier.generation {
+            return Err(ActionErrorV1::GenerationMismatch);
+        }
+        if current.grant.digest != self.verifier.grant.digest {
+            return Err(ActionErrorV1::CapabilityDenied);
+        }
+
+        let frame = self.frames.front().ok_or(ActionErrorV1::QueueEmpty)?;
+        let action = ActionFrameV1::decode(frame)?;
+        self.verifier.verify(&action)?;
+        // The matching digest does not attest that the two masks are equal.
+        if !current
+            .grant
+            .allows(action.arguments.opcode().required_capability())
+        {
+            return Err(ActionErrorV1::CapabilityDenied);
+        }
+
+        self.frames.pop_front();
+        Ok(VerifiedActionV1(action))
     }
 
     pub fn len(&self) -> usize {

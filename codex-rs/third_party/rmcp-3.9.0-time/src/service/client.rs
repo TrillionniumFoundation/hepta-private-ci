@@ -788,6 +788,8 @@ pub enum ClientLifecycleMode {
     },
 }
 
+const MAX_MRTR_INPUT_REQUESTS: usize = 64;
+
 const DEFAULT_AUTO_DISCOVER_TIMEOUT: Duration = Duration::from_secs(10);
 
 /// Client-specific lifecycle entry points.
@@ -2258,12 +2260,17 @@ where
         max_rounds: usize,
     ) -> Result<CallToolResult, ServiceError> {
         let mut state_only_rounds = 0usize;
+        let mut remaining_input_requests = MAX_MRTR_INPUT_REQUESTS;
         for _round in 0..max_rounds {
             match self.peer.call_tool_once(params.clone()).await? {
                 CallToolResponse::Complete(result) => return Ok(result),
                 CallToolResponse::InputRequired(result) => {
                     let (input_responses, request_state) = self
-                        .prepare_input_required_retry(result, &mut state_only_rounds)
+                        .prepare_input_required_retry(
+                            result,
+                            &mut state_only_rounds,
+                            &mut remaining_input_requests,
+                        )
                         .await?;
                     params.input_responses = input_responses;
                     params.request_state = request_state;
@@ -2307,12 +2314,17 @@ where
         max_rounds: usize,
     ) -> Result<GetPromptResult, ServiceError> {
         let mut state_only_rounds = 0usize;
+        let mut remaining_input_requests = MAX_MRTR_INPUT_REQUESTS;
         for _round in 0..max_rounds {
             match self.peer.get_prompt_once(params.clone()).await? {
                 GetPromptResponse::Complete(result) => return Ok(result),
                 GetPromptResponse::InputRequired(result) => {
                     let (input_responses, request_state) = self
-                        .prepare_input_required_retry(result, &mut state_only_rounds)
+                        .prepare_input_required_retry(
+                            result,
+                            &mut state_only_rounds,
+                            &mut remaining_input_requests,
+                        )
                         .await?;
                     params.input_responses = input_responses;
                     params.request_state = request_state;
@@ -2353,12 +2365,17 @@ where
         max_rounds: usize,
     ) -> Result<ReadResourceResult, ServiceError> {
         let mut state_only_rounds = 0usize;
+        let mut remaining_input_requests = MAX_MRTR_INPUT_REQUESTS;
         for _round in 0..max_rounds {
             match self.peer.read_resource_once(params.clone()).await? {
                 ReadResourceResponse::Complete(result) => return Ok(result),
                 ReadResourceResponse::InputRequired(result) => {
                     let (input_responses, request_state) = self
-                        .prepare_input_required_retry(result, &mut state_only_rounds)
+                        .prepare_input_required_retry(
+                            result,
+                            &mut state_only_rounds,
+                            &mut remaining_input_requests,
+                        )
                         .await?;
                     params.input_responses = input_responses;
                     params.request_state = request_state;
@@ -2372,18 +2389,21 @@ where
         &self,
         result: InputRequiredResult,
         state_only_rounds: &mut usize,
+        remaining_input_requests: &mut usize,
     ) -> Result<(Option<InputResponses>, Option<String>), ServiceError> {
-        let had_input_requests = result
-            .input_requests
-            .as_ref()
-            .is_some_and(|requests| !requests.is_empty());
+        let requests = result.input_requests.unwrap_or_default();
+        let had_input_requests = !requests.is_empty();
         if !had_input_requests && result.request_state.is_none() {
             return Err(ServiceError::UnexpectedResponse);
         }
 
-        let responses = self
-            .fulfill_input_requests(result.input_requests.unwrap_or_default())
-            .await?;
+        // Do not invoke any handler in a batch that cannot fit in full.
+        *remaining_input_requests = remaining_input_requests.checked_sub(requests.len()).ok_or(
+            ServiceError::InputRequiredRequestsExceeded {
+                max_requests: MAX_MRTR_INPUT_REQUESTS,
+            },
+        )?;
+        let responses = self.fulfill_input_requests(requests).await?;
         if had_input_requests {
             *state_only_rounds = 0;
         } else {

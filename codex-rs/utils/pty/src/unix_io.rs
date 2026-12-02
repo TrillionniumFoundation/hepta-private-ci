@@ -12,6 +12,10 @@ use tokio::io::unix::AsyncFd;
 use tokio::sync::mpsc;
 use tokio::task::JoinHandle;
 
+#[cfg(all(test, target_os = "linux"))]
+#[path = "unix_io_tests.rs"]
+mod tests;
+
 pub(crate) enum StdinCloseBehavior {
     SendEof,
     NoEof,
@@ -105,7 +109,10 @@ async fn write_all(fd: &AsyncFd<File>, mut bytes: &[u8]) -> io::Result<()> {
             .try_io(|inner| inner.get_ref().write(bytes));
         match write {
             Ok(Ok(0)) => return Err(io::ErrorKind::WriteZero.into()),
-            Ok(Ok(count)) => bytes = &bytes[count..],
+            Ok(Ok(count)) => {
+                bytes = &bytes[count..];
+                tokio::task::consume_budget().await;
+            }
             Ok(Err(err)) if err.kind() != io::ErrorKind::Interrupted => return Err(err),
             // A hung-up PTY can report writable continuously while write returns EAGAIN.
             // Yield between retries so dropping the process can abort this task.

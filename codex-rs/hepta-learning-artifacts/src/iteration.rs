@@ -106,6 +106,9 @@ impl IterationCandidateV1 {
         {
             return Err("candidate digests must be non-zero".to_string());
         }
+        if self.predecessor.as_ref() == Some(&self.candidate_id) {
+            return Err("candidate cannot roll back to itself".to_string());
+        }
         if self.state != IterationCandidateStateV1::Drafted && self.predecessor.is_none() {
             return Err("candidate state requires an exact rollback predecessor".to_string());
         }
@@ -119,7 +122,12 @@ impl IterationCandidateV1 {
     ) -> Result<(), String> {
         self.validate(envelope)?;
         validate_iteration_transition(self.state, next)?;
-        self.state = next;
+        let successor = Self {
+            state: next,
+            ..self.clone()
+        };
+        successor.validate(envelope)?;
+        *self = successor;
         Ok(())
     }
 }
@@ -236,3 +244,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "iteration_invariant_tests.rs"]
+mod invariant_tests;

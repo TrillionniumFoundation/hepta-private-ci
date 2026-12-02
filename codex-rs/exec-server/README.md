@@ -360,8 +360,11 @@ with `process/read` when an older server omits the field.
 
 ### `process/closed`
 
-Notification emitted after process output is closed and the process handle is
-removed.
+Notification emitted after the process has exited and all output streams have
+closed. Buffered output and terminal state remain available through `process/read`
+during the retention period. The process ID remains reserved until the retained
+entry is evicted; `process/closed` is not an eviction notification. After eviction,
+`process/read` reports an unknown process ID and the ID can be reused.
 
 Params:
 

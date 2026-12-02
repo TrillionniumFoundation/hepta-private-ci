@@ -26,7 +26,7 @@ use crate::SharedTerminalRuntimeReplyV1 as Reply;
 use crate::SharedTerminalRuntimeRequestV1 as Request;
 
 #[path = "shared_terminal_runtime_test_support.rs"]
-mod support;
+pub(crate) mod support;
 use support::Fixture;
 use support::WitnessMode;
 use support::artifact_owner;
@@ -380,3 +380,9 @@ mod training;
 
 #[path = "shared_terminal_runtime_historical_tests.rs"]
 mod historical;
+
+#[path = "native_terminal_capture_tests.rs"]
+mod capture;
+
+#[path = "cross_owner_terminal_relation_tests.rs"]
+mod cross_owner_relation;

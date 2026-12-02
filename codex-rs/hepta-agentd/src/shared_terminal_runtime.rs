@@ -18,11 +18,14 @@ use crate::AgentdIntuitionPolicyHostV1;
 use crate::AgentdSharedReplayHostV1;
 use crate::AgentdState;
 use crate::IntuitionPolicyLearningSink;
+use crate::PublishedHcsnPenPhaseModelV1;
 use crate::PublishedSharedTerminalModelV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
+#[path = "shared_terminal_pen_runtime.rs"]
+mod pen;
 #[path = "shared_terminal_runtime_protocol.rs"]
 mod protocol;
 use protocol::Command;
@@ -33,8 +36,16 @@ pub use protocol::SharedTerminalRuntimeRecoveryV1;
 pub use protocol::SharedTerminalRuntimeReplyV1;
 pub use protocol::SharedTerminalRuntimeRequestV1;
 
+#[path = "native_terminal_capture.rs"]
+mod native_capture;
+pub use native_capture::*;
+
 const MAX_TERMINAL_RUNTIME_QUEUE: usize = 64;
 const MAX_TERMINAL_RESIDENT_MODELS: usize = 64;
+
+#[cfg(test)]
+#[path = "hcsn_pen_runtime_tests.rs"]
+mod pen_tests;
 
 /// Consumed once by AgentdConfig. Signed ledger/artifact lifetimes use the native
 /// Agentd Unix millisecond clock. Memory grants keep their own seconds clock.
@@ -107,7 +118,12 @@ pub(crate) struct SharedTerminalRuntimeOwnerV1 {
 // cache; dropping all handles makes the resident entry eligible for eviction.
 struct ResidentModel {
     slot: Weak<()>,
-    model: PublishedSharedTerminalModelV1,
+    model: ResidentValue,
+}
+
+enum ResidentValue {
+    Terminal(Box<PublishedSharedTerminalModelV1>),
+    PenPhase(Box<PublishedHcsnPenPhaseModelV1>),
 }
 
 impl SharedTerminalRuntimeOwnerV1 {
@@ -182,11 +198,13 @@ impl SharedTerminalRuntimeOwnerV1 {
                                     SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
                                 })
                             }
-                            SharedTerminalRuntimeReplyV1::Snapshot(_)
+                            SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
+                            | SharedTerminalRuntimeReplyV1::Snapshot(_)
                             | SharedTerminalRuntimeReplyV1::Dataset(_)
                             | SharedTerminalRuntimeReplyV1::Candidate(_)
                             | SharedTerminalRuntimeReplyV1::Loaded(_)
-                            | SharedTerminalRuntimeReplyV1::Prediction(_) => None,
+                            | SharedTerminalRuntimeReplyV1::Prediction(_)
+                            | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_) => None,
                         };
                         Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
                             recovery: recovery.map(Box::new),
@@ -239,6 +257,24 @@ impl SharedTerminalRuntimeOwnerV1 {
                 .map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
         };
         Ok(match request {
+            Request::PrepareNativeTerminal {
+                policy_id,
+                observation,
+                decision,
+            } => Reply::NativeTerminalPrepared(Box::new(
+                self.prepare_native_terminal(
+                    policy_id,
+                    *observation,
+                    *decision,
+                    state,
+                    cancellation,
+                )
+                .await?,
+            )),
+            Request::CommitNativeTerminal { prepared, signed } => Reply::Append(Box::new(
+                self.commit_native_terminal(*prepared, *signed, state, cancellation)
+                    .await?,
+            )),
             Request::Snapshot => {
                 let snapshot = learning.with_writer(
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
@@ -399,47 +435,27 @@ impl SharedTerminalRuntimeOwnerV1 {
                     )
                     .await?;
                 Self::require_admission(state, cancellation)?;
-                self.prune_models();
-                if self.models.len() >= MAX_TERMINAL_RESIDENT_MODELS {
-                    return Err(SharedTerminalRuntimeErrorV1::ModelCapacity);
-                }
-                let slot = Arc::new(());
-                self.models.push(ResidentModel {
-                    slot: Arc::downgrade(&slot),
-                    model,
-                });
-                Reply::Loaded(SharedTerminalRuntimeModelV1 {
-                    owner: Arc::clone(&self.identity),
-                    slot,
-                })
+                Reply::Loaded(self.store_model(ResidentValue::Terminal(Box::new(model)))?)
             }
             Request::Predict {
                 model,
                 sensor,
                 action,
             } => {
-                if !Arc::ptr_eq(&model.owner, &self.identity) {
-                    return Err(SharedTerminalRuntimeErrorV1::Binding("model runtime owner"));
-                }
-                let slot = Arc::downgrade(&model.slot);
-                let position = self
-                    .models
-                    .iter()
-                    .position(|resident| Weak::ptr_eq(&resident.slot, &slot))
-                    .ok_or(SharedTerminalRuntimeErrorV1::Binding(
-                        "model is not resident",
-                    ))?;
                 // Own the cache across asynchronous source checks. An error or
                 // stopping this owner drops it; caller handles retain no cache.
                 // No mutex guard crosses an await.
-                let mut resident = self.models.swap_remove(position);
+                let mut resident = self.take_model(&model)?;
+                let ResidentValue::Terminal(terminal) = &mut resident.model else {
+                    return Err(SharedTerminalRuntimeErrorV1::Binding("model family"));
+                };
                 let prediction = tokio::select! {
                     biased;
                     _ = cancellation.cancelled() => {
                         return Err(SharedTerminalRuntimeErrorV1::NotReady);
                     }
                     prediction = self.replay.predict_with_ledger_check(
-                        &mut resident.model,
+                        terminal,
                         &self.artifacts,
                         &sensor,
                         &action,
@@ -450,6 +466,26 @@ impl SharedTerminalRuntimeOwnerV1 {
                 Self::require_admission(state, cancellation)?;
                 self.models.push(resident);
                 Reply::Prediction(prediction)
+            }
+            Request::LoadPenPhase {
+                manifest,
+                policy_id,
+                snapshot,
+                payload,
+            } => {
+                self.load_pen_phase(
+                    *manifest,
+                    &policy_id,
+                    snapshot,
+                    payload,
+                    state,
+                    cancellation,
+                )
+                .await?
+            }
+            Request::PredictPenPhase { model, points } => {
+                self.predict_pen_phase(&model, &points, state, cancellation)
+                    .await?
             }
         })
     }

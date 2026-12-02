@@ -520,16 +520,28 @@ impl QualificationEvidenceStore<'_> {
             });
         }
 
-        let candidate_evidence_set_digest =
-            candidate_evidence_set_digest_in_transaction(&mut transaction, &envelope.candidate)
-                .await?;
-        validate_independent_decision(
-            envelope,
-            issuer,
-            &signing_identity_sha256,
-            &candidate_evidence_set_digest,
-            now,
-        )?;
+        // Preserve live validation of every bounded historical row for all
+        // appends. Only an independent decision consumes the sorted reference
+        // serialization and digest; ordinary evidence must not pay that cost.
+        let candidate_evidence =
+            validated_candidate_rows_in_transaction(&mut transaction, &envelope.candidate).await?;
+        if envelope.claim_class == EvidenceClaimClassV1::IndependentDecision
+            && envelope.receipt_kind != EvidenceReceiptKindV1::Revocation
+        {
+            let references = candidate_evidence
+                .iter()
+                .map(StoredQualificationEvidence::reference)
+                .collect::<Vec<_>>();
+            let candidate_evidence_set_digest = evidence_set_digest(&references)?;
+            validate_independent_decision(
+                envelope,
+                issuer,
+                &signing_identity_sha256,
+                &candidate_evidence_set_digest,
+                now,
+            )?;
+        }
+        drop(candidate_evidence);
 
         validate_lineage_references(&mut transaction, envelope, issuer).await?;
         advance_replay(&mut transaction, &authenticated)
@@ -951,10 +963,10 @@ async fn candidate_evidence_set_digest(
     decision_digest_from_rows(&rows)
 }
 
-async fn candidate_evidence_set_digest_in_transaction(
+async fn validated_candidate_rows_in_transaction(
     transaction: &mut Transaction<'_, Sqlite>,
     candidate: &EvidenceCandidateV1,
-) -> Result<Sha256Digest, EvidenceError> {
+) -> Result<Vec<StoredQualificationEvidence>, EvidenceError> {
     let rows = sqlx::query(
         "SELECT seq, evidence_id, schema_version, candidate_id, source_commit, source_tree,
                 claim_class, receipt_kind, issuer_role, issuer_principal_id, issuer_key_epoch,
@@ -978,19 +990,22 @@ async fn candidate_evidence_set_digest_in_transaction(
     .fetch_all(&mut **transaction)
     .await
     .map_err(classify_sqlx_error)?;
-    decision_digest_from_rows(&rows)
+    validated_decision_rows(&rows)
 }
 
-fn decision_digest_from_rows(rows: &[SqliteRow]) -> Result<Sha256Digest, EvidenceError> {
+fn validated_decision_rows(
+    rows: &[SqliteRow],
+) -> Result<Vec<StoredQualificationEvidence>, EvidenceError> {
     if rows.len() > MAX_DECISION_EVIDENCE_REFERENCES {
         return Err(EvidenceError::InvalidRecord(
             "independent decision evidence set exceeds bounded verification capacity".to_string(),
         ));
     }
-    let references = rows
-        .iter()
-        .map(decode_row)
-        .collect::<Result<Vec<_>, _>>()?
+    rows.iter().map(decode_row).collect()
+}
+
+fn decision_digest_from_rows(rows: &[SqliteRow]) -> Result<Sha256Digest, EvidenceError> {
+    let references = validated_decision_rows(rows)?
         .iter()
         .map(StoredQualificationEvidence::reference)
         .collect::<Vec<_>>();

@@ -183,6 +183,7 @@ impl ArtifactOwnerStoreReader<'_> {
                 registry,
                 current.witness_digest,
                 current.trust_digest,
+                current.signed.clone(),
             ),
             current,
         ))

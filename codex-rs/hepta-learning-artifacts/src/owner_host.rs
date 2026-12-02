@@ -56,6 +56,10 @@ use crate::write_registry_snapshot_beneath;
 #[path = "owner_current_reader.rs"]
 mod current_reader;
 
+#[path = "owner_pft_sidecars.rs"]
+mod pft_sidecars;
+pub(crate) use pft_sidecars::PublicationPayloadV1;
+
 pub use current_reader::ArtifactOwnerCurrentReaderV1;
 use current_reader::ArtifactOwnerStoreReader;
 
@@ -263,6 +267,7 @@ impl ArtifactOwnerVerifierV1 {
             registry,
             verified.witness_digest,
             verified.trust_digest,
+            verified.signed,
         ))
     }
 
@@ -562,6 +567,19 @@ impl LearningArtifactOwnerHost {
         bytes: &[u8],
         now: u64,
     ) -> Result<PathBuf, ArtifactOwnerHostError> {
+        if crate::pft_parameter_shards::is_pft_parameter_shards_v1(bytes) {
+            return Err(ArtifactOwnerHostError::ShardedPayloadRequired);
+        }
+        self.ensure_payload_durable_inner(transaction, staged_registry, bytes, now)
+    }
+
+    fn ensure_payload_durable_inner(
+        &self,
+        transaction: &mut ArtifactPublicationTransactionV1,
+        staged_registry: &ArtifactRegistry,
+        bytes: &[u8],
+        now: u64,
+    ) -> Result<PathBuf, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
         let manifest = &transaction.intent().admission.validated_manifest.manifest;
         let relative = PathBuf::from("payloads").join(format!(
@@ -595,6 +613,18 @@ impl LearningArtifactOwnerHost {
     }
 
     pub fn ensure_registry_durable(
+        &self,
+        transaction: &mut ArtifactPublicationTransactionV1,
+        registry: &ArtifactRegistry,
+        withdrawal_registry: &DatasetWithdrawalRegistry,
+        binding: Digest32,
+        now: u64,
+    ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
+        self.require_ordinary_payload(transaction, now)?;
+        self.ensure_registry_durable_inner(transaction, registry, withdrawal_registry, binding, now)
+    }
+
+    fn ensure_registry_durable_inner(
         &self,
         transaction: &mut ArtifactPublicationTransactionV1,
         registry: &ArtifactRegistry,
@@ -639,6 +669,17 @@ impl LearningArtifactOwnerHost {
     /// file, then checkpoint WitnessDurable. A crash after head creation but
     /// before the checkpoint is reconciled by exact existing-file validation.
     pub fn ensure_witness_durable(
+        &self,
+        transaction: &mut ArtifactPublicationTransactionV1,
+        signed: &SignedCurrentArtifactHeadV1,
+        withdrawal_registry: &DatasetWithdrawalRegistry,
+        now: u64,
+    ) -> Result<RegistryHeadWitnessReceipt, ArtifactOwnerHostError> {
+        self.require_ordinary_payload(transaction, now)?;
+        self.ensure_witness_durable_inner(transaction, signed, withdrawal_registry, now)
+    }
+
+    fn ensure_witness_durable_inner(
         &self,
         transaction: &mut ArtifactPublicationTransactionV1,
         signed: &SignedCurrentArtifactHeadV1,
@@ -743,6 +784,16 @@ impl LearningArtifactOwnerHost {
         withdrawal_registry: &DatasetWithdrawalRegistry,
         now: u64,
     ) -> Result<crate::ArtifactPublicationReceiptV1, ArtifactOwnerHostError> {
+        self.require_ordinary_payload(transaction, now)?;
+        self.acknowledge_inner(transaction, withdrawal_registry, now)
+    }
+
+    fn acknowledge_inner(
+        &self,
+        transaction: &mut ArtifactPublicationTransactionV1,
+        withdrawal_registry: &DatasetWithdrawalRegistry,
+        now: u64,
+    ) -> Result<crate::ArtifactPublicationReceiptV1, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
         let current = self
             .discover_current_head(now)?
@@ -817,6 +868,41 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
         Ok(self.store_reader().current_registry_view(now)?.0)
+    }
+
+    /// Recheck an opaque view's retained authority against this live owner's
+    /// immutable trust. The service separately pins its current registry head.
+    /// This does not read CURRENT, authenticate a raw head, or refresh a grant.
+    pub(crate) fn revalidate_current_registry_view(
+        &self,
+        view: &VerifiedCurrentRegistryViewV1,
+        now: u64,
+    ) -> Result<(), ArtifactOwnerHostError> {
+        let signed = view.signed_head();
+        if view.trust_digest() != self.verifier.trust_digest()
+            || signed.withdrawal_scope_digest != self.verifier.trust.withdrawal_scope_digest
+            || signed.binding != view.receipt().binding
+            || signed.witness.head_digest != view.receipt().head_digest
+        {
+            return Err(ArtifactOwnerHostError::CurrentHeadContext);
+        }
+        let signer = self
+            .verifier
+            .head_signers
+            .get(&signed.witness.signer_id)
+            .ok_or(ArtifactOwnerHostError::UnknownSigner)?;
+        verify_signer_context(
+            signer,
+            signed.witness.signing_key_digest,
+            signed.witness.authority_epoch,
+            signed.witness.issued_at,
+            now,
+            true,
+        )?;
+        if now > signed.witness.expires_at {
+            return Err(ArtifactOwnerHostError::CurrentHeadExpired);
+        }
+        Ok(())
     }
 
     pub fn recover_current_registry(
@@ -1399,6 +1485,9 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 
 #[derive(Debug)]
 pub enum ArtifactOwnerHostError {
+    ParameterShards(crate::PftParameterShardErrorV1),
+    ShardedPayloadRequired,
+    LegacyShardedCheckpoint,
     Storage(crate::ArtifactStorageError),
     Publication(ArtifactPublicationError),
     Registry(ArtifactRegistryError),

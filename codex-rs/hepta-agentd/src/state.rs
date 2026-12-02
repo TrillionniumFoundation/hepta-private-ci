@@ -47,6 +47,7 @@ pub(crate) struct AgentdState {
     pub(crate) evidence: std::sync::OnceLock<Arc<crate::evidence_host::EvidenceHost>>,
     pub(crate) automation_effect:
         std::sync::OnceLock<Arc<crate::automation_effect_host::AgentdAutomationEffectHost>>,
+    pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
     pub(crate) objective_runtime:
         std::sync::OnceLock<Arc<crate::objective_runtime::ObjectiveRuntimeHost>>,
     plasticity_runtime: std::sync::OnceLock<
@@ -75,6 +76,54 @@ struct RuntimeState {
 }
 
 impl AgentdState {
+    /// Read the actual lifecycle owner; a caller-supplied receipt is insufficient.
+    pub(crate) fn native_terminal_capture_run(
+        &self,
+        observation: &crate::NativeTerminalObservationV1,
+    ) -> Result<crate::NativeTerminalRunBindingV1, AgentdError> {
+        use crate::NativeTerminalPhysicalStatusV1;
+        let invalid = || AgentdError::Invalid("native capture run binding".to_string());
+        if observation.agent_id != self.identity.agent_id
+            || observation.spawn_generation != self.identity.spawn_generation
+        {
+            return Err(invalid());
+        }
+        let generation = self
+            .runtime
+            .lock()
+            .map_err(poisoned_state)?
+            .current_generation;
+        let receipt = self
+            .runs
+            .lock()
+            .map_err(poisoned_state)?
+            .run(observation.run_id.as_str())
+            .ok_or_else(invalid)?;
+        let phase = match observation.physical_status {
+            NativeTerminalPhysicalStatusV1::Completed => crate::RunPhase::Succeeded,
+            NativeTerminalPhysicalStatusV1::Failed => crate::RunPhase::Failed,
+            NativeTerminalPhysicalStatusV1::Interrupted => crate::RunPhase::Cancelled,
+        };
+        if !receipt.terminal_observed
+            || receipt.phase != phase
+            || receipt.generation != generation
+            || receipt.revision <= observation.handoff_revision
+            || receipt.context_digest.as_deref()
+                != Some(observation.context_digest.to_string().as_str())
+            || receipt.compilation_receipt_digest.as_deref()
+                != Some(observation.envelope_digest.to_string().as_str())
+        {
+            return Err(invalid());
+        }
+        Ok(crate::NativeTerminalRunBindingV1 {
+            terminal_revision: receipt.revision,
+            generation: receipt.generation,
+            authority_epoch: receipt.authority_epoch,
+            fence_digest: receipt.fence_digest.parse().map_err(|_| invalid())?,
+            deadline_ms: receipt.deadline_ms,
+        })
+    }
+
     pub(crate) fn new(
         identity: AgentdIdentity,
         registry: FleetRegistry,
@@ -147,6 +196,7 @@ impl AgentdState {
             evidence: std::sync::OnceLock::new(),
             automation_effect: std::sync::OnceLock::new(),
             objective_runtime: std::sync::OnceLock::new(),
+            objective_input_owner: std::sync::OnceLock::new(),
             cognitive_ranker: std::sync::OnceLock::new(),
             production_operations: std::sync::OnceLock::new(),
             cognitive_retrieval_context: std::sync::OnceLock::new(),
@@ -622,6 +672,9 @@ impl AgentdState {
             return Ok(None);
         };
 
+        // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
+        // checks at the host-owned provider boundary before any owner work.
+        self.require_current_run_start(record)?;
         let invocation = provider.build(&self.identity, record)?;
         invocation.validate(&self.identity, record)?;
         let crate::AgentdIntelligenceInvocationV1 {
@@ -633,17 +686,10 @@ impl AgentdState {
         let run_snapshot_digest = request.snapshot.digest();
         let intuition_request = inputs.intuition_request.clone();
 
-        // Freeze only the small immutable composition while holding the run
-        // lock. Owner execution is allowed to block without monopolizing run
-        // lifecycle operations.
-        let composition = self
-            .runs
-            .lock()
-            .map_err(poisoned_state)?
-            .composition()
-            .clone();
+        // Carry the current, authenticated durable generation and fence into both
+        // the prepared run snapshot and its context attachment.
         let outcome = runner
-            .prepare_for_composition(&composition, request, inputs)
+            .prepare_for_run_start(record, request, inputs)
             .await
             .map_err(|error| {
                 AgentdError::Protocol(format!(

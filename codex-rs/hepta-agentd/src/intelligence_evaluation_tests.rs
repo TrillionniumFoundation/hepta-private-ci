@@ -129,6 +129,14 @@ fn activate(trust: LearningEvidenceTrustV1, now: u64) -> ActivatedLearningTrustV
     activate_learning_trust(&root, distribution, None, now).unwrap()
 }
 
+fn fixture_evaluator_key() -> SigningKey {
+    SigningKey::from_bytes(&[47; 32])
+}
+
+pub(super) fn fixture_evaluator_key_digest() -> Digest32 {
+    Digest32::of_bytes(&fixture_evaluator_key().verifying_key().to_bytes())
+}
+
 pub(super) fn evidence_fixture(
     binding: &AgentdEvaluationBindingV1,
     now: u64,
@@ -138,7 +146,7 @@ pub(super) fn evidence_fixture(
     let estimand_digest = digest("qualification-estimand");
     let scope_digest = digest("shared-learning-scope");
     let generator_key = SigningKey::from_bytes(&[31; 32]);
-    let evaluator_key = SigningKey::from_bytes(&[47; 32]);
+    let evaluator_key = fixture_evaluator_key();
     let generator = principal(
         "generator",
         "generator-credential",

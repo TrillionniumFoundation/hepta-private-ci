@@ -17,7 +17,6 @@ use codex_hepta_types::StableId;
 use crate::IterationCandidateStateV1;
 use crate::IterationCandidateV1;
 use crate::IterationEnvelopeV1;
-use crate::validate_iteration_transition;
 
 pub const MAX_ITERATION_EVENTS: usize = 384;
 
@@ -150,11 +149,6 @@ impl IterationLedgerV1 {
         candidate
             .validate(&self.envelope)
             .map_err(IterationLedgerError::InvalidCandidate)?;
-        if candidate.predecessor.as_ref() == Some(&candidate.candidate_id) {
-            return Err(IterationLedgerError::InvalidCandidate(
-                "candidate cannot roll back to itself".into(),
-            ));
-        }
         self.candidates
             .insert(candidate.candidate_id.clone(), candidate);
         Ok(())
@@ -172,13 +166,15 @@ impl IterationLedgerV1 {
         if self.events.len() >= MAX_ITERATION_EVENTS {
             return Err(IterationLedgerError::EventLimitExceeded);
         }
-        let current = self
+        let mut candidate = self
             .candidates
             .get(candidate_id)
             .ok_or_else(|| IterationLedgerError::CandidateNotFound(candidate_id.to_string()))?
             .clone();
-        self.validate_evidence(candidate_id, &current, next, &receipt)?;
-        validate_iteration_transition(current.state, next)
+        self.validate_evidence(candidate_id, &candidate, next, &receipt)?;
+        let prior_state = candidate.state;
+        candidate
+            .transition(&self.envelope, next)
             .map_err(IterationLedgerError::InvalidTransition)?;
         if let Some(previous) = self.evidence.get(&receipt.evidence_id) {
             if previous != &receipt {
@@ -195,18 +191,13 @@ impl IterationLedgerV1 {
         let event = IterationLedgerEventV1 {
             sequence,
             candidate_id: candidate_id.clone(),
-            from: current.state,
+            from: prior_state,
             to: next,
             evidence: receipt.clone(),
         };
         self.evidence.insert(receipt.evidence_id.clone(), receipt);
         self.events.push(event.clone());
-        let Some(entry) = self.candidates.get_mut(candidate_id) else {
-            return Err(IterationLedgerError::CandidateNotFound(
-                candidate_id.to_string(),
-            ));
-        };
-        entry.state = next;
+        self.candidates.insert(candidate_id.clone(), candidate);
         Ok(event)
     }
 

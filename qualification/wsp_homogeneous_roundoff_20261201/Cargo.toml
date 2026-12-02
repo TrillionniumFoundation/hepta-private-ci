@@ -1,0 +1,15 @@
+[package]
+name = "hepta-homogeneous-roundoff-public"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+hepta-homogeneous-belief-circuit-public = { path = "../wsp_homogeneous_belief_circuit_20261201" }
+
+[profile.release]
+lto = false
+codegen-units = 1

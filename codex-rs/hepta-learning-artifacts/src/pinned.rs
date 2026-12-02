@@ -139,6 +139,7 @@ pub struct VerifiedCurrentRegistryViewV1 {
     registry: ArtifactRegistry,
     witness_digest: Digest32,
     trust_digest: Digest32,
+    signed_head: crate::SignedCurrentArtifactHeadV1,
 }
 
 impl VerifiedCurrentRegistryViewV1 {
@@ -147,13 +148,19 @@ impl VerifiedCurrentRegistryViewV1 {
         registry: ArtifactRegistry,
         witness_digest: Digest32,
         trust_digest: Digest32,
+        signed_head: crate::SignedCurrentArtifactHeadV1,
     ) -> Self {
         Self {
             receipt,
             registry,
             witness_digest,
             trust_digest,
+            signed_head,
         }
+    }
+
+    pub(crate) fn signed_head(&self) -> &crate::SignedCurrentArtifactHeadV1 {
+        &self.signed_head
     }
 
     #[must_use]
