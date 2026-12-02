@@ -1,0 +1,69 @@
+{
+  "commands": [
+    {
+      "label": "prettier-manifests",
+      "argv": [
+        "pnpm",
+        "exec",
+        "prettier",
+        "--check",
+        "package.json",
+        "sdk/typescript/package.json"
+      ],
+      "cwd": "/home/qian-qi/node-maint-84ee-20261202",
+      "exit_code": 0,
+      "wall_seconds": 0.9336423901841044,
+      "log": "prettier-manifests.log.gz",
+      "raw_log_sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "label": "prettier-readme",
+      "argv": [
+        "pnpm",
+        "exec",
+        "prettier",
+        "--write",
+        "qualification/node-compatible-patches-20261202-84ee/README.md"
+      ],
+      "cwd": "/home/qian-qi/node-maint-84ee-20261202",
+      "exit_code": 0,
+      "wall_seconds": 0.9592533009126782,
+      "log": "prettier-readme.log.gz",
+      "raw_log_sha256": "8926809b7ace78f8522c9790d6b46ab1dd2c4bd5ac4ea06153da0447998ad256"
+    },
+    {
+      "label": "just-fmt",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/node-maint-84ee-20261202/codex-rs",
+      "exit_code": 0,
+      "wall_seconds": 0.24416514695622027,
+      "log": "just-fmt.log.gz",
+      "raw_log_sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752"
+    },
+    {
+      "label": "git-diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/qian-qi/node-maint-84ee-20261202",
+      "exit_code": 0,
+      "wall_seconds": 0.016473303083330393,
+      "log": "git-diff-check.log.gz",
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "all_passed": true,
+  "production_files_after_format": {
+    "package.json": "298655dd94f748ada72cb071f36c040b83057e887d4cb026da23cb3ebdc280a8",
+    "pnpm-lock.yaml": "17dd1bd958b933a048d2b2f8a94ad722f2b6d8736bfe54b315d6ff8d1a736465",
+    "sdk/typescript/package.json": "17f1737867f2e6eae4a7f159973fb2bd00641011e3804499746189068750c93d"
+  },
+  "production_files_identical_to_tested": true,
+  "original_artifact_hashes_verified": 49,
+  "rust_source_diff": []
+}
