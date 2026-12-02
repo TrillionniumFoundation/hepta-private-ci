@@ -294,6 +294,11 @@ def main(args):
         require(pin(item["path"]) == item["pin"], "input unchanged " + name)
     for name, wanted in contract["model_assets"].items():
         require(pin(model_root / name) == wanted, "model asset unchanged " + name)
+    for name, path in (("torch_c", torch._C.__file__), ("torch_init", torch.__file__),
+                       ("python", Path(sys.executable).resolve())):
+        require(pin(path) == contract["runtime_core"][name]["pin"], "runtime unchanged " + name)
+    require(pin(qwen_source.__file__) == source_pins["qwen2"]
+            and pin(generation_source.__file__) == source_pins["generation"], "Transformers sources unchanged")
     require(pin(__file__) == contract["source"], "source unchanged")
     budget()
     save("RESULT.json", {"schema": "hepta.icl.desktop-memory-qualification.result.v1",

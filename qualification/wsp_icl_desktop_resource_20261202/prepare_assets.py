@@ -34,6 +34,7 @@ def pin(path):
     h, size = hashlib.sha256(), 0
     with p.open("rb") as f:
         while b := f.read(1 << 20):
+            remaining()
             h.update(b)
             size += len(b)
     return {"bytes": size, "sha256": h.hexdigest()}
@@ -70,7 +71,7 @@ def costs():
             "download_attempts": len(ATTEMPTS),
             "bytes_received": sum(x["bytes_received"] for x in ATTEMPTS),
             "pip": PIP, "model_calls": 0, "fit_calls": 0,
-            "torch_installations": 0, "global_environment_mutations": 0}
+            "torch_installations_requested": 0, "global_installations_requested": 0}
 
 
 def main(args):
@@ -82,7 +83,6 @@ def main(args):
             and contract["execution_authorized"] is True, "setup authorization")
     require(pin(__file__) == contract["source"], "exact preparation source")
     require(sys.flags.isolated == 1 and sys.dont_write_bytecode, "isolated existing Python")
-    require(importlib.util.find_spec("pip") is not None, "existing pip module before any download")
     OUT = Path(contract["output_root"])
     OUT.mkdir()
     OWNED = True
@@ -95,6 +95,7 @@ def main(args):
         f.write(Path(__file__).read_bytes())
         f.flush()
         os.fsync(f.fileno())
+    require(importlib.util.find_spec("pip") is not None, "existing pip module before any download")
     for name, item in contract["runtime_core"].items():
         require(pin(item["path"]) == item["pin"], "original runtime " + name)
     require(len(contract["downloads"]) == 13, "seven model files and six wheel files")
@@ -153,6 +154,8 @@ def main(args):
     command = [sys.executable, "-I", "-B", "-m", "pip", "--isolated", "install",
         "--no-deps", "--no-index", "--disable-pip-version-check", "--no-compile",
         "--target", str(overlay), *[str(OUT / p) for p in contract["wheel_paths"]]]
+    left = remaining()
+    require(left > 5, "reserve bounded pip cleanup time")
     PIP = {"requests": 1, "completed": 0, "argv": command, "started_elapsed": time.monotonic() - START,
            "start_new_session": False}
     save("PIP_REQUEST.json", PIP)
@@ -160,12 +163,15 @@ def main(args):
         proc = subprocess.Popen(command, stdout=stdout, stderr=stderr, start_new_session=False)
         PIP["pid"] = proc.pid
         try:
-            rc = proc.wait(timeout=min(180, remaining()))
+            rc = proc.wait(timeout=min(180, left - 5))
             PIP.update(returncode=rc, completed=int(rc == 0))
         except BaseException:
-            proc.kill()
             try:
-                PIP["returncode_after_kill"] = proc.wait(timeout=5)
+                proc.kill()
+            except ProcessLookupError:
+                pass
+            try:
+                PIP["returncode_after_kill"] = proc.wait(timeout=min(5, max(0, START + 600 - time.monotonic())))
             except subprocess.TimeoutExpired:
                 PIP["cleanup_unresolved"] = True
             raise
@@ -179,7 +185,9 @@ def main(args):
     require(rc == 0, "pinned dependency overlay installation")
     # Inventory package bytes without importing a model or changing the base venv.
     inventory = {}
-    for p in sorted(overlay.rglob("*")):
+    for index, p in enumerate(sorted(overlay.rglob("*"))):
+        if index % 64 == 0:
+            remaining()
         require(not p.is_symlink(), "ordinary overlay files")
         if p.is_file():
             inventory[p.relative_to(overlay).as_posix()] = pin(p)
@@ -190,7 +198,8 @@ def main(args):
     remaining()
     save("RESULT.json", {"status": "ASSETS_READY", "overlay": str(overlay),
         "all_downloads_disk_verified": True, "all_six_pinned_wheels_installed_without_dependencies": True,
-        "torch_and_existing_environment_unchanged": True,
+        "pinned_runtime_core_unchanged": True, "target_install_route_verified": True,
+        "entire_base_environment_byte_audit_claimed": False,
         "overlay_inventory": pin(OUT / "OVERLAY_INVENTORY.json"), "cost": costs()})
     print(json.dumps({"status": "ASSETS_READY", "cost": costs()}), flush=True)
 
