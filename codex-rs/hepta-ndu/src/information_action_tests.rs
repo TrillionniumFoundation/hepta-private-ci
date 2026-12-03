@@ -1,7 +1,11 @@
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 
 use crate::*;
-use codex_hepta_types::{Digest32, FixedQ32, ProbabilityQ32, StableId};
+use codex_hepta_types::Digest32;
+use codex_hepta_types::FixedQ32;
+use codex_hepta_types::ProbabilityQ32;
+use codex_hepta_types::StableId;
 
 const Q: i128 = 1_i128 << 64;
 
