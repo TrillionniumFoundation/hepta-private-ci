@@ -49,10 +49,11 @@ fn host(
     dispatch_records: Arc<StdMutex<Vec<PromptRuntimeDispatchRecordV1>>>,
     terminal_records: Arc<StdMutex<Vec<PromptRuntimeTerminalRecordV1>>>,
 ) -> PromptRuntimeHost {
+    let staged = attachment();
     PromptRuntimeHost::new(
         "prompt-runtime-test",
-        |_request| {
-            let attachment = attachment();
+        move |_request| {
+            let attachment = staged.clone();
             Box::pin(async move { Ok(Some(attachment)) })
         },
         move |record| {
@@ -263,6 +264,141 @@ async fn not_dispatched_never_fabricates_delivery_credit() {
     records[0]
         .validate()
         .unwrap_or_else(|error| panic!("record: {error}"));
+}
+
+#[tokio::test]
+async fn cached_prompt_revalidates_owner_withdrawal_before_provider_begin() {
+    let withdrawn = Arc::new(AtomicBool::new(false));
+    let dispatch_count = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let prepared = attachment();
+    let flag = Arc::clone(&withdrawn);
+    let counter = Arc::clone(&dispatch_count);
+    let host = PromptRuntimeHost::new(
+        "prompt-runtime-cache-withdrawal",
+        move |_| {
+            let result = if flag.load(Ordering::Acquire) {
+                Err(PromptRuntimeHostError::new(
+                    "prompt_final_use_revoked",
+                    "selection revoked",
+                ))
+            } else {
+                Ok(Some(prepared.clone()))
+            };
+            Box::pin(std::future::ready(result))
+        },
+        move |_| {
+            counter.fetch_add(1, Ordering::Relaxed);
+            Box::pin(std::future::ready(Ok(())))
+        },
+        |_| Box::pin(std::future::ready(Ok(()))),
+    )
+    .unwrap_or_else(|error| panic!("host: {error}"));
+    let extension = PromptRuntimeExtension { host };
+    let (session_store, thread_store, turn_store) = stores();
+    let thread_id = ThreadId::from_string(thread_store.level_id())
+        .unwrap_or_else(|error| panic!("thread: {error}"));
+    assert_eq!(
+        extension
+            .contribute_turn_context(TurnContextContributionInput {
+                thread_id,
+                turn_id: turn_store.level_id(),
+                session_store: &session_store,
+                thread_store: &thread_store,
+                turn_store: &turn_store,
+                model_context_window: Some(128_000),
+            })
+            .await
+            .len(),
+        1
+    );
+    withdrawn.store(true, Ordering::Release);
+    let provider_config = provider_digest("config");
+    let endpoint = provider_digest("endpoint");
+    let logical = provider_digest("logical");
+    let wire = provider_digest("wire");
+    let result = extension
+        .begin(ModelProviderInvocationInput {
+            schema_version: codex_extension_api::MODEL_PROVIDER_POLICY_INPUT_SCHEMA_VERSION,
+            session_store: &session_store,
+            thread_store: &thread_store,
+            turn_store: &turn_store,
+            attempt_id: "provider-attempt:cache",
+            request_binding_id: "provider-request:cache",
+            thread_id: thread_store.level_id(),
+            turn_id: turn_store.level_id(),
+            request_kind: ModelProviderRequestKind::Turn,
+            provider_id: "test-provider",
+            provider_config_sha256: &provider_config,
+            model: "gpt-test",
+            transport: ModelProviderTransport::Http,
+            endpoint_sha256: &endpoint,
+            logical_request_sha256: &logical,
+            wire_semantic_sha256: &wire,
+            ephemeral_input_sha256: None,
+            ephemeral_input_witness_sha256: None,
+            previous_response_id_sha256: None,
+            generate: true,
+        })
+        .await;
+    let error = match result {
+        Err(error) => error,
+        Ok(_) => panic!("withdrawn cached context must block provider begin"),
+    };
+    assert_eq!(error.reason_code(), "prompt_final_use_revoked");
+    assert_eq!(dispatch_count.load(Ordering::Relaxed), 0);
+}
+
+#[tokio::test]
+async fn a_replaced_injected_attachment_stays_closed_for_the_turn() {
+    let original = attachment();
+    let replacement = PromptRuntimeAttachmentV1::new(
+        original.compilation_id.clone(),
+        original.context_attachment_digest,
+        digest("replacement-payload"),
+        &original.model,
+        original.deadline_ms,
+        original.developer_fragments.clone(),
+    )
+    .unwrap_or_else(|error| panic!("replacement attachment: {error}"));
+    let current = Arc::new(StdMutex::new(replacement));
+    let owner_current = Arc::clone(&current);
+    let extension = PromptRuntimeExtension {
+        host: PromptRuntimeHost::new(
+            "prompt-runtime-immutable-owner",
+            move |_| {
+                let current = owner_current
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner)
+                    .clone();
+                Box::pin(async move { Ok(Some(current)) })
+            },
+            |_| Box::pin(async { Ok(()) }),
+            |_| Box::pin(async { Ok(()) }),
+        )
+        .unwrap_or_else(|error| panic!("host: {error}")),
+    };
+    let state = PromptRuntimeTurnState::default();
+    let request = PromptRuntimePrepareRequest {
+        thread_id: "00000000-0000-4000-8000-000000000001".to_owned(),
+        turn_id: "turn:prompt-runtime".to_owned(),
+        model_context_window: None,
+    };
+    let initial_refusal = extension
+        .verify_current_attachment(&state, request.clone(), &original)
+        .await
+        .expect_err("changed attachment must be rejected");
+    assert_eq!(
+        initial_refusal.reason_code(),
+        "prompt_runtime_cached_binding_changed"
+    );
+    *current
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner) = original.clone();
+    let repeated_refusal = extension
+        .verify_current_attachment(&state, request, &original)
+        .await
+        .expect_err("the same turn must stay closed");
+    assert_eq!(repeated_refusal, initial_refusal);
 }
 
 #[tokio::test]

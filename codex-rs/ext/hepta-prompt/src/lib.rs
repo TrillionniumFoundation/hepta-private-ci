@@ -14,6 +14,7 @@ use std::future::Future;
 use std::pin::Pin;
 use std::str::FromStr;
 use std::sync::Arc;
+use std::sync::OnceLock;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering;
 use std::time::SystemTime;
@@ -480,6 +481,7 @@ enum ResolvedAttachment {
 #[derive(Default)]
 struct PromptRuntimeTurnState {
     resolved: OnceCell<ResolvedAttachment>,
+    owner_refusal: OnceLock<PromptRuntimeHostError>,
     injected: AtomicBool,
 }
 
@@ -525,6 +527,34 @@ impl PromptRuntimeExtension {
             })
             .await
             .clone()
+    }
+
+    async fn verify_current_attachment(
+        &self,
+        state: &PromptRuntimeTurnState,
+        request: PromptRuntimePrepareRequest,
+        attachment: &PromptRuntimeAttachmentV1,
+    ) -> Result<(), PromptRuntimeHostError> {
+        if let Some(error) = state.owner_refusal.get() {
+            return Err(error.clone());
+        }
+        // The provider send must use the same attachment that was assembled.
+        // An observed withdrawal or replacement closes this turn permanently.
+        let error = match self.host.prepare(request).await {
+            Ok(Some(current)) if &current == attachment => {
+                return state.owner_refusal.get().cloned().map_or(Ok(()), Err);
+            }
+            Ok(Some(_)) => PromptRuntimeHostError::new(
+                "prompt_runtime_cached_binding_changed",
+                "an injected attachment changed; recompile in a fresh turn",
+            ),
+            Ok(None) => PromptRuntimeHostError::new(
+                "prompt_runtime_cached_attachment_removed",
+                "the owner no longer exposes the injected attachment",
+            ),
+            Err(error) => error,
+        };
+        Err(state.owner_refusal.get_or_init(|| error).clone())
     }
 }
 
@@ -622,6 +652,22 @@ impl ModelProviderPolicyContributor for PromptRuntimeExtension {
                     "prompt attachment does not match the physical provider attempt",
                 ));
             }
+            self.verify_current_attachment(
+                &state,
+                PromptRuntimePrepareRequest {
+                    thread_id: input.thread_id.to_owned(),
+                    turn_id: input.turn_id.to_owned(),
+                    model_context_window: None,
+                },
+                &attachment,
+            )
+            .await
+            .map_err(|error| {
+                ModelProviderPolicyError::new(
+                    error.reason_code().to_owned(),
+                    error.detail().to_owned(),
+                )
+            })?;
             let dispatch_unix_ms = current_unix_ms().map_err(runtime_policy_error)?;
             if dispatch_unix_ms >= attachment.deadline_ms {
                 return Ok(ModelProviderPolicyDecision::Block {

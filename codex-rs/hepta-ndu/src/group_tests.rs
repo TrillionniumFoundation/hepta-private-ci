@@ -375,3 +375,132 @@ fn existing_resource_use_at_the_ceiling_only_advises_abstention() {
         }),
     );
 }
+
+#[test]
+fn bound_preflight_accepts_only_a_positive_fitting_continuation_quote() {
+    let subject = subject();
+    let candidates = candidate_fixtures();
+    let binding = canonical_group_subject_binding_digest_v1(&subject);
+    let mut trace = make_trace(&subject, &candidates);
+    trace.cells[0].cost_micros = subject.resource_ceiling_micros - 2;
+    let decision = must(decide_bound_group_continuation_v1(
+        &subject,
+        &trace,
+        &candidates,
+        binding,
+    ));
+    let preflight = |micros| {
+        preflight_bound_group_future_cost_v1(
+            &subject,
+            &trace,
+            &candidates,
+            binding,
+            &decision,
+            micros,
+        )
+    };
+    let fitting = must(preflight(2));
+    assert_eq!(fitting, must(preflight(2)));
+    assert_ne!(
+        fitting.preflight_digest,
+        must(preflight(1)).preflight_digest
+    );
+    assert_eq!(fitting.remaining_micros, 2);
+    assert_eq!(fitting.requested_future_micros, 2);
+    assert_eq!(fitting.selected_candidate_id, "continue");
+    assert_eq!(fitting.authority, AuthorityPosture::DENY_ALL);
+    assert_eq!(
+        preflight(0),
+        Err(GroupBudgetPreflightErrorV1::ZeroContinuationQuote)
+    );
+    assert_eq!(
+        preflight(3),
+        Err(GroupBudgetPreflightErrorV1::QuoteExceedsRemaining {
+            requested: 3,
+            remaining: 2
+        })
+    );
+}
+
+#[test]
+fn bound_preflight_at_the_ceiling_accepts_only_zero_cost_abstention() {
+    let subject = subject();
+    let candidates = candidate_fixtures();
+    let binding = canonical_group_subject_binding_digest_v1(&subject);
+    let mut trace = make_trace(&subject, &candidates);
+    trace.cells[0].cost_micros = subject.resource_ceiling_micros;
+    let decision = must(decide_bound_group_continuation_v1(
+        &subject,
+        &trace,
+        &candidates,
+        binding,
+    ));
+    let preflight = |micros| {
+        preflight_bound_group_future_cost_v1(
+            &subject,
+            &trace,
+            &candidates,
+            binding,
+            &decision,
+            micros,
+        )
+    };
+    let fitting = must(preflight(0));
+    assert_eq!(fitting.selected_candidate_id, "abstain");
+    assert_eq!(fitting.remaining_micros, 0);
+    assert_eq!(fitting.authority, AuthorityPosture::DENY_ALL);
+    assert_eq!(
+        preflight(1),
+        Err(GroupBudgetPreflightErrorV1::UnexpectedAbstentionQuote)
+    );
+}
+
+#[test]
+fn bound_preflight_rejects_mismatched_current_owner_or_decision() {
+    let subject = subject();
+    let candidates = candidate_fixtures();
+    let binding = canonical_group_subject_binding_digest_v1(&subject);
+    let trace = make_trace(&subject, &candidates);
+    let decision = must(decide_bound_group_continuation_v1(
+        &subject,
+        &trace,
+        &candidates,
+        binding,
+    ));
+    let mut forged = decision.clone();
+    forged.net_value_q32 += 1;
+    assert_eq!(
+        preflight_bound_group_future_cost_v1(&subject, &trace, &candidates, binding, &forged, 1),
+        Err(GroupBudgetPreflightErrorV1::DecisionMismatch),
+    );
+    let mut different_trace = trace.clone();
+    different_trace.input_digest = digest("different input receipt");
+    assert_eq!(
+        preflight_bound_group_future_cost_v1(
+            &subject,
+            &different_trace,
+            &candidates,
+            binding,
+            &decision,
+            1
+        ),
+        Err(GroupBudgetPreflightErrorV1::DecisionMismatch),
+    );
+    let another_owner = GroupNduSubjectV1 {
+        group_id: "group:other".to_owned(),
+        ..subject
+    };
+    assert_eq!(
+        preflight_bound_group_future_cost_v1(
+            &another_owner,
+            &trace,
+            &candidates,
+            binding,
+            &decision,
+            1
+        ),
+        Err(GroupBudgetPreflightErrorV1::InvalidDecisionInput(
+            GroupSystem2Error::TraceBindingMismatch("subject_binding_digest")
+        )),
+    );
+}
