@@ -151,6 +151,7 @@ pub use cell_head_ridge::CellHeadRidgePlanV1;
 pub use cell_head_ridge::CellHeadRidgeStatisticsV1;
 pub use cell_head_ridge::fit_cell_head_action_only_ridge;
 pub use cell_head_ridge::fit_cell_head_ridge;
+pub use cell_head_update::CELL_HEAD_ACTION_ONLY_STATISTICS_UPDATE_PROFILE_V1;
 pub use cell_head_update::CellActionHeadTrainingSpecV1;
 pub use cell_head_update::CellHeadRetentionSampleV1;
 pub use cell_head_update::CellHeadUpdateAttemptReceiptV1;

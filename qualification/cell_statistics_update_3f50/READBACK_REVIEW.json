@@ -1,0 +1,166 @@
+{
+  "schema": "cell-statistics-update-independent-readback-review-v1",
+  "reviewer": "/root/research_weight_edit",
+  "review_date_client": "2026-12-02",
+  "verdict": "PASS_WITH_EXPLICIT_SCOPE",
+  "review_method": "Independent local archive/log/manifest/source verification; reviewed runner and complete submitted-candidate-to-final diff. No rerun, model experiment, source edit or remote mutation.",
+  "anchor": "09940ea674207a7d9a37514f94b2d07f9fa63604",
+  "archive": {
+    "path": "qualification/cell_statistics_update_3f50/native-qualified.tar.gz",
+    "sha256": "f0a957a28c7ce2dabb0311a1ab3de520ada651603ba66b6072983f8b21ba423d",
+    "regular_unique_safe_members": 38,
+    "manifest_entries": 37,
+    "all_member_sizes_and_hashes_verified": true,
+    "manifest_is_not_self_hashed": true,
+    "local_export_copies_byte_verified": [
+      "EXPORT_MANIFEST.json",
+      "RECEIPT.json",
+      "before_test_inventory.json",
+      "final_inventory.json",
+      "fix.stderr",
+      "input.json.gz",
+      "native_runner.py",
+      "test.stderr"
+    ]
+  },
+  "input_binding": {
+    "packet_sha256": "75af5e071173537e55d805b555f17f2b51002ee934a3c8f4741bfc2f88f02253",
+    "base_crate_files_verified_against_anchor_git_blobs_and_modes": 184,
+    "complete_anchor_file_sets_verified": [
+      "hepta-neuron",
+      "hepta-types",
+      "hepta-infer-core"
+    ],
+    "build_dependency_entries_verified_against_anchor_git_blobs_and_modes": 67,
+    "qualified_input_union": 197,
+    "changed_paths": [
+      "codex-rs/hepta-neuron/src/cell_head_action_only_statistics.rs",
+      "codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update_action.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update_action_only_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update_data.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update_statistics.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update_statistics_tests.rs",
+      "codex-rs/hepta-neuron/src/lib.rs"
+    ],
+    "original_author_packet_comparison": {
+      "sha256": "da27e62a10fb607f6c0849d6bcd213cf04f2e571f460d3a26c5887fd12c4b9b2",
+      "same_candidate_payload_and_base_manifest": true
+    }
+  },
+  "source_identity": {
+    "inventory_sha256": "d5070347bd4f64639d1023b39b93ba443081d346ea4a88c7753dd6a2c08417b8",
+    "before_test_equals_after_test_equals_after_fix_equals_final": true,
+    "changes_after_test": [],
+    "current_workingtree_files_directly_sha256_verified": 194,
+    "sparse_paths_not_materialized_but_matching_anchor_git_blobs": [
+      "codex-rs/.cargo/audit.toml",
+      "codex-rs/.cargo/config.toml",
+      "codex-rs/.config/nextest.toml"
+    ],
+    "all_9_final_sources_byte_equal_current_workingtree": true,
+    "final_candidate_sha256": {
+      "codex-rs/hepta-neuron/src/cell_head_action_only_statistics.rs": "a352d70687b15c1b8626ab0647cda2375d223cb60195f8437bff0ffc6dd7ff88",
+      "codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs": "0bb17ae0a970b0519e92817107a0a8a9b57441501fb254b415868e9fa4ea9531",
+      "codex-rs/hepta-neuron/src/cell_head_update.rs": "d3d41fdddfa818f7371e32517bdd886600b99dad60e8b148d9d71265229bda49",
+      "codex-rs/hepta-neuron/src/cell_head_update_action.rs": "8d39f77842d9aa2a8a5291e476dee58fc5a14024999336fed6d1dbfd92c60890",
+      "codex-rs/hepta-neuron/src/cell_head_update_action_only_tests.rs": "cb5a58cc5bb1b93f3b34d4266db984546fb703d2c8783566715d023e37d6b424",
+      "codex-rs/hepta-neuron/src/cell_head_update_data.rs": "3c56d69df494e0b96c7a5cac0f7ddb494c6cb612cc507015f14037f3ff8f1a71",
+      "codex-rs/hepta-neuron/src/cell_head_update_statistics.rs": "9eb0be71a116114d00fda3e995fbc3bb3a351d00425e22dcde59539b626ab19d",
+      "codex-rs/hepta-neuron/src/cell_head_update_statistics_tests.rs": "7d42091132da7e8778afd57f65e7e950abfe0e27564faae2d1b53c48d8137263",
+      "codex-rs/hepta-neuron/src/lib.rs": "5befeaaa33427b01d4583e9a03bee536e75bda51cbf8d86f921568097e904060"
+    }
+  },
+  "submitted_candidate_to_final": {
+    "byte_identical_files": [
+      "codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update_action.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update_action_only_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update_statistics.rs"
+    ],
+    "format_changed_files": [
+      "codex-rs/hepta-neuron/src/cell_head_action_only_statistics.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update_data.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update_statistics_tests.rs",
+      "codex-rs/hepta-neuron/src/lib.rs"
+    ],
+    "manual_diff_verdict": "Only formatting: line wrapping, indentation, pub use ordering, and one expression closure wrapped in an equivalent block. No observed behavioral change. This compares submitted candidate to qualified final, not the base commit to this feature patch.",
+    "outside_candidate_input_changes": [],
+    "rustfmt_reexecuted_by_reviewer": false
+  },
+  "native_validation": {
+    "all_10_phase_exit_codes_zero": true,
+    "all_20_phase_stdout_stderr_hashes_match_receipt": true,
+    "test_command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron",
+      "--offline",
+      "--test-threads",
+      "2"
+    ],
+    "test_profile_from_log": "local",
+    "test_summary": "Summary [  27.371s] 332 tests run: 332 passed, 0 skipped",
+    "unique_actual_pass_records": 332,
+    "passes": 332,
+    "skipped": 0,
+    "new_tests": [
+      {
+        "name": "cell_head_update::tests::action_head::action_only::statistics::merged_moments_propose_with_solver_only_budget_and_exact_replay",
+        "status": "PASS"
+      },
+      {
+        "name": "cell_head_update::tests::action_head::action_only::statistics::moments_binding_refuses_changed_content_context_and_withdrawn_rows",
+        "status": "PASS"
+      },
+      {
+        "name": "cell_head_update::tests::action_head::action_only::statistics::moments_proposal_domain_is_separate_and_replays_only_exact_request",
+        "status": "PASS"
+      },
+      {
+        "name": "cell_head_update::tests::action_head::action_only::statistics::moments_retention_failure_is_retained_without_refitting",
+        "status": "PASS"
+      }
+    ],
+    "fix_command": [
+      "just",
+      "fix",
+      "-p",
+      "codex-hepta-neuron",
+      "--offline"
+    ],
+    "pretest_fmt_command": [
+      "just",
+      "fmt"
+    ],
+    "final_fmt_command": [
+      "just",
+      "fmt"
+    ],
+    "rustc_identity": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2",
+    "inherited_seed_git_head": "60fc9f58e7eca8326488d06de2550551bd782576",
+    "inherited_head_not_used_as_source_anchor": true
+  },
+  "warnings": [
+    {
+      "kind": "existing_clippy_warning",
+      "path": "codex-rs/hepta-neuron/src/runtime_bound_tests.rs",
+      "detail": "type_complexity at line 207; file matches anchor and is outside this change. fix exited 0 and did not alter qualified source inputs."
+    },
+    {
+      "kind": "build_environment_warnings",
+      "detail": "Unused imbl patch and cargo metadata warnings are present in native logs; no claim of warning-free build."
+    }
+  ],
+  "limits": [
+    "This review verifies internal consistency of exported native evidence, not hardware attestation or independent re-execution.",
+    "Only the three complete named crates and enumerated build inputs are qualified; unrelated inherited workspace files are explicitly outside scope.",
+    "The three sparse build-configuration paths are verified from anchor Git blobs, not claimed to be materialized local files.",
+    "CPU, memory and whole-job limits are resource_request metadata in the receipt; this archive alone does not independently demonstrate applied cgroup limits.",
+    "Native test durations and warm-cache build wall times are qualification timings, not training-speed or end-to-end acceleration evidence.",
+    "Passing this bounded API test suite does not establish a durable admitted-row/statistics/artifact owner, live provider cross-turn/cross-user training, or consensus/reward authorization."
+  ]
+}

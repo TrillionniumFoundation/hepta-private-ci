@@ -8,6 +8,7 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 use crate::CellExecutionError;
+use crate::CellHeadActionOnlyStatisticsV1;
 use crate::CellHeadArtifactV1;
 use crate::CellScopeV1;
 use crate::CellUpdateBudgetV1;
@@ -25,10 +26,14 @@ mod data;
 #[path = "cell_head_update_action.rs"]
 mod action_head;
 
+#[path = "cell_head_update_statistics.rs"]
+mod statistics;
+
 pub use action_head::CellActionHeadTrainingSpecV1;
 pub use data::CellHeadRetentionSampleV1;
 pub use data::CellHeadUpdateDatasetV1;
 pub use data::CellHeadUpdatePlanV1;
+pub use statistics::CELL_HEAD_ACTION_ONLY_STATISTICS_UPDATE_PROFILE_V1;
 
 /// Original admitted proposal observation, including NoUpdate and errors.
 /// This in-memory readback is not a physical cost meter or reward authority.
@@ -68,6 +73,7 @@ pub struct CellHeadUpdateLearnerV1<'a> {
     data: &'a CellHeadUpdateDatasetV1,
     plan: &'a CellHeadUpdatePlanV1,
     target_channels: TargetChannels,
+    statistics: Option<&'a CellHeadActionOnlyStatisticsV1>,
     bundle: Digest32,
     dataset_digest: Digest32,
     dataset_bytes: u64,
@@ -154,21 +160,30 @@ impl CellHeadUpdateLearnerV1<'_> {
                 .to_bytes()
                 .map_err(|_| CellExecutionError::InvalidInput)
         };
-        let encoded = match self.target_channels {
-            TargetChannels::ActionAndValue => encode(
-                fit_cell_head_ridge(self.parent.head(), &self.plan.ridge, &self.data.training)
+        let encoded = if let Some(statistics) = self.statistics {
+            encode(
+                statistics
+                    .fit(self.parent.head(), &self.plan.ridge)
                     .map_err(|_| CellExecutionError::InvalidInput)?
                     .artifact(),
-            ),
-            TargetChannels::ActionOnlyOneHot => encode(
-                fit_cell_head_action_only_ridge(
-                    self.parent.head(),
-                    &self.plan.ridge,
-                    &self.data.training,
-                )
-                .map_err(|_| CellExecutionError::InvalidInput)?
-                .artifact(),
-            ),
+            )
+        } else {
+            match self.target_channels {
+                TargetChannels::ActionAndValue => encode(
+                    fit_cell_head_ridge(self.parent.head(), &self.plan.ridge, &self.data.training)
+                        .map_err(|_| CellExecutionError::InvalidInput)?
+                        .artifact(),
+                ),
+                TargetChannels::ActionOnlyOneHot => encode(
+                    fit_cell_head_action_only_ridge(
+                        self.parent.head(),
+                        &self.plan.ridge,
+                        &self.data.training,
+                    )
+                    .map_err(|_| CellExecutionError::InvalidInput)?
+                    .artifact(),
+                ),
+            }
         }?;
         let artifact = CellHeadArtifactV1::from_bytes(&encoded)
             .map_err(|_| CellExecutionError::InvalidInput)?;

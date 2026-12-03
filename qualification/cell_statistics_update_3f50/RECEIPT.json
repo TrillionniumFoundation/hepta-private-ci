@@ -1,0 +1,180 @@
+{
+  "schema": "cell-statistics-update-native-v1",
+  "base": "09940ea674207a7d9a37514f94b2d07f9fa63604",
+  "packet_sha256": "75af5e071173537e55d805b555f17f2b51002ee934a3c8f4741bfc2f88f02253",
+  "source": "/home/qian-qi/hepta-stats-update-3f50-native-source",
+  "target": "/home/qian-qi/hepta-stats-update-3f50-target",
+  "source_scope": "Complete hepta-neuron/hepta-types/hepta-infer-core files plus pinned build inputs; inherited unrelated workspace sources are not qualified.",
+  "resource_request": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 4294967296,
+    "whole_job_timeout_seconds": 600
+  },
+  "phases": [
+    {
+      "name": "copy_source",
+      "argv": [
+        "cp",
+        "-a",
+        "--reflink=auto",
+        "/home/qian-qi/hepta-neuron-subtraction-48de-v1-source",
+        "/home/qian-qi/hepta-stats-update-3f50-native-source"
+      ],
+      "exit_code": 0,
+      "wall_ns": 21471376671,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "copy_cache",
+      "argv": [
+        "cp",
+        "-a",
+        "--reflink=auto",
+        "/home/qian-qi/hepta-circuit-recovery-17dd-target",
+        "/home/qian-qi/hepta-stats-update-3f50-target"
+      ],
+      "exit_code": 0,
+      "wall_ns": 2694098964,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "inherited_git_head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "wall_ns": 4729694,
+      "stdout_sha256": "0b00de1735b8f7b6aad556a04a20ce13512c49c8d3f7b4eb897955ba624d571e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "stage_candidate",
+      "argv": [
+        "git",
+        "add",
+        "--",
+        "codex-rs/hepta-neuron/src/cell_head_action_only_statistics.rs",
+        "codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs",
+        "codex-rs/hepta-neuron/src/cell_head_update.rs",
+        "codex-rs/hepta-neuron/src/cell_head_update_action.rs",
+        "codex-rs/hepta-neuron/src/cell_head_update_action_only_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_head_update_data.rs",
+        "codex-rs/hepta-neuron/src/cell_head_update_statistics.rs",
+        "codex-rs/hepta-neuron/src/cell_head_update_statistics_tests.rs",
+        "codex-rs/hepta-neuron/src/lib.rs"
+      ],
+      "exit_code": 0,
+      "wall_ns": 117884244,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "rustc_identity",
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "wall_ns": 15560936,
+      "stdout_sha256": "f64c55ed9f210d80a9b248206104a47175faf5ec94a093e4ad132549209089fc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pretest_fmt",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "wall_ns": 17745912995,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "test",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline",
+        "--test-threads",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_ns": 83174213542,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5ff82430cf124c545649d567e245f69002fd864c8e4703911bc20e39b955d6a0"
+    },
+    {
+      "name": "fix",
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "wall_ns": 29033575634,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "029c71dfa79110a7fb0b9a1aec3801868193a985684eeb3de06ae05069ebb6c3"
+    },
+    {
+      "name": "final_fmt",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "wall_ns": 715555972,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "diff_check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "wall_ns": 35925083,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "complete": true,
+  "seed_crate_identity": {
+    "files": 184,
+    "all_match": true
+  },
+  "seed_build_identity": {
+    "files": 67,
+    "all_match": true
+  },
+  "inherited_git_head": "60fc9f58e7eca8326488d06de2550551bd782576",
+  "copied_crate_identity": {
+    "files": 184,
+    "all_match": true
+  },
+  "copied_build_identity": {
+    "files": 67,
+    "all_match": true
+  },
+  "input_inventory_sha256": "c647ad50a902145397207721838858a9d187bdf4dc9b03a6f856b47a9ab04a4d",
+  "before_test_inventory_sha256": "d5070347bd4f64639d1023b39b93ba443081d346ea4a88c7753dd6a2c08417b8",
+  "after_test_inventory_sha256": "d5070347bd4f64639d1023b39b93ba443081d346ea4a88c7753dd6a2c08417b8",
+  "after_fix_inventory_sha256": "d5070347bd4f64639d1023b39b93ba443081d346ea4a88c7753dd6a2c08417b8",
+  "final_inventory_sha256": "d5070347bd4f64639d1023b39b93ba443081d346ea4a88c7753dd6a2c08417b8",
+  "final_build_identity": {
+    "files": 67,
+    "all_match": true
+  },
+  "changes_after_test": []
+}

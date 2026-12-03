@@ -39,12 +39,13 @@ pub struct CellHeadUpdatePlanV1 {
     pub maximum_retention_output_delta_q24: u64,
 }
 
-pub(super) struct UpdateDatasetBinding {
+pub(super) struct UpdateDatasetBinding<'a> {
     pub target_channels: TargetChannels,
     pub domain: &'static str,
     pub context_digest: Digest32,
     pub parent_artifact_digest: Digest32,
     pub proposal_base_digest: Digest32,
+    pub statistics: Option<&'a CellHeadActionOnlyStatisticsV1>,
 }
 
 impl<'a> CellHeadUpdateLearnerV1<'a> {
@@ -83,6 +84,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
                 context_digest: definition_digest,
                 parent_artifact_digest: Digest32::of_bytes(&parent_bytes),
                 proposal_base_digest: definition.bundle_digest,
+                statistics: None,
             },
             parent,
             data,
@@ -91,7 +93,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
     }
 
     pub(super) fn build_bound(
-        binding: UpdateDatasetBinding,
+        binding: UpdateDatasetBinding<'a>,
         parent: &'a CellHeadArtifactV1,
         data: &'a CellHeadUpdateDatasetV1,
         plan: &'a CellHeadUpdatePlanV1,
@@ -233,10 +235,15 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
             return Err(CellExecutionError::CapacityExceeded);
         }
         let solver_payload = 8 * (2 * p * p + 2 * k * p + 4 * p);
-        let solver_terms = data.training.len() as u64 * p * (p + k)
-            + k * p
-            + (p * p * p - p) / 6
-            + (p + k) * p * (2 * p - 1);
+        // Moments accumulation/merge preceded construction and is outside this
+        // proposal's cost. Row validation/hashing still occurs at construction.
+        let accumulation_terms = if binding.statistics.is_some() {
+            0
+        } else {
+            data.training.len() as u64 * p * (p + k)
+        };
+        let solver_terms =
+            accumulation_terms + k * p + (p * p * p - p) / 6 + (p + k) * p * (2 * p - 1);
         if solver_payload > ridge.maximum_solver_payload_bytes
             || solver_terms > ridge.maximum_solver_multiply_adds
         {
@@ -247,6 +254,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
             data,
             plan,
             target_channels: channels,
+            statistics: binding.statistics,
             bundle: binding.proposal_base_digest,
             dataset_digest: Digest32::of_bytes(&bytes),
             dataset_bytes: bytes.len() as u64,

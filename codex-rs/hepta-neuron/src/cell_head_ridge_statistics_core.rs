@@ -49,6 +49,29 @@ pub(super) struct MomentData {
     pub rhs_q48: Vec<i128>,
 }
 
+impl RowIdentity {
+    pub(super) fn from_sample(sample: &CellHeadFitSampleV1, profile: &str) -> Self {
+        let targets: Vec<u8> = sample
+            .targets_q24
+            .iter()
+            .flat_map(|value| value.to_be_bytes())
+            .collect();
+        Self {
+            row_id: sample.row_id,
+            input_digest: sample.features.input_digest(),
+            content_digest: Digest32::of_parts(&[
+                profile.as_bytes(),
+                sample.row_id.as_array(),
+                sample.source_digest.as_array(),
+                sample.features.input_digest().as_array(),
+                sample.features.feature_digest().as_array(),
+                &(sample.targets_q24.len() as u64).to_be_bytes(),
+                &targets,
+            ]),
+        }
+    }
+}
+
 #[derive(Clone, Copy)]
 pub(super) struct MomentView<'a> {
     pub parent: &'a CellHeadV1,
@@ -93,24 +116,7 @@ pub(super) fn accumulate(
                 rhs_q48[row * p + j] += i128::from(target) * z[j];
             }
         }
-        let targets: Vec<u8> = sample
-            .targets_q24
-            .iter()
-            .flat_map(|value| value.to_be_bytes())
-            .collect();
-        rows.push(RowIdentity {
-            row_id: sample.row_id,
-            input_digest: sample.features.input_digest(),
-            content_digest: Digest32::of_parts(&[
-                objective.profile().as_bytes(),
-                sample.row_id.as_array(),
-                sample.source_digest.as_array(),
-                sample.features.input_digest().as_array(),
-                sample.features.feature_digest().as_array(),
-                &(sample.targets_q24.len() as u64).to_be_bytes(),
-                &targets,
-            ]),
-        });
+        rows.push(RowIdentity::from_sample(sample, objective.profile()));
     }
     rows.sort_by_key(|row| row.row_id.into_array());
     Ok(MomentData {
