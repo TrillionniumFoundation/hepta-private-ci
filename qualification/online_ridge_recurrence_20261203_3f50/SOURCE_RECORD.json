@@ -1,0 +1,52 @@
+{
+  "schema": "online-ridge-source-record.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_source_commit": "2e535d4a4f8f46bafb801bc3afd242787ed711c0",
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_solver.rs",
+      "bytes": 4576,
+      "git_blob": "908c1139c2ea63806400596bea9eb122740a37ca",
+      "sha256": "497212819309c8d414ea7842be8d10de93e2ddbcb67f9c4da89307d0150a96e9",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2e535d4a4f8f46bafb801bc3afd242787ed711c0/codex-rs/hepta-neuron/src/cell_head_ridge_solver.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs",
+      "bytes": 14263,
+      "git_blob": "bc257e4385bdf25503a0dd85674c577edf70a1f2",
+      "sha256": "0bb17ae0a970b0519e92817107a0a8a9b57441501fb254b415868e9fa4ea9531",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2e535d4a4f8f46bafb801bc3afd242787ed711c0/codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_statistics.rs",
+      "bytes": 5482,
+      "git_blob": "685681440e7aaa8c5b9752c80b85e9e74e85f46e",
+      "sha256": "b510941c65717372a859c165289d907c93f128e454aa727794e5405b828a8498",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2e535d4a4f8f46bafb801bc3afd242787ed711c0/codex-rs/hepta-neuron/src/cell_head_ridge_statistics.rs"
+    }
+  ],
+  "findings": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_solver.rs",
+      "observed": "Full Cholesky plus p inverse-column solves and complete p-by-p residual products; native FP64 diagnostics explicitly exclude consensus/wire and interval certificate claims."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs",
+      "observed": "fit requires full exact parent equality, adds current parent ridge prior once, calls original solver, then freezes rounded Q24 coefficients under existing delta and parameter limits."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_statistics.rs",
+      "observed": "Statistics have private immutable parent/moments/row commitments, unit weights, 256 row bound and 64 non-bias feature bound; no serialization, arbitrary weighting or decay."
+    }
+  ],
+  "mathematical_generalization": "Weighted exact RLS and decay in this note are mathematical candidates, not added production interfaces.",
+  "helper": {
+    "path": "qualification/decentralized_learning_20261202_3f50/math/verify_exact_conditions.py",
+    "git_parent": "34293b4f9abdc753d6e1ae058af8ad77cef8c0bd",
+    "sha256": "0061b463c204ea60c21b3a739e7d4b40bba3a0726f2b01d13a2707bf680829e3",
+    "executed": "Imported standard matrix helpers only; prior evaluate() was not called."
+  },
+  "native_tests_executed": false,
+  "production_source_modified": false,
+  "model_runs": 0
+}
