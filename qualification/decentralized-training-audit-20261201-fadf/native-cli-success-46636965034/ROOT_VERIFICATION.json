@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.root.cli-original-readback.v1",
+  "command": [
+    "python3",
+    "native-cli-success-46636965034/verify_original.py",
+    "--git-source",
+    "/workspace/scratch/fadf42de35d0/native-capture-cli-fixture-fix",
+    "--output",
+    "/workspace/scratch/fadf42de35d0/native-cli-success-46636965034/ROOT_INDEPENDENT_READBACK.json"
+  ],
+  "exit_code": 0,
+  "result_equals_original_readback": true,
+  "reader": {
+    "bytes": 10639,
+    "sha256": "d925695bbc98afc6a9592eee6ebf87f63475a5fca8ec2568e9ebd1c8cd56f5f8",
+    "git_blob": "fb8b7a5c3e85aaac11e12d39c74dc730a7e334d7"
+  },
+  "selected_git_sources": 506,
+  "required_cases": 10,
+  "original_counts": {
+    "passed": 1207,
+    "failed": 0,
+    "skipped": 13
+  },
+  "independently_fetched_full_job": {
+    "bytes": 160091,
+    "sha256": "00035c80f27f71e6159d38c929888132efe513de7aaf5ef4f54178e2f1a66dd9",
+    "git_blob": "8516ee1e35dbe4adce7955e22d5929193fc78559"
+  },
+  "native_model_or_archive_code_executed": false,
+  "new_mac_execution": false,
+  "new_mac_cause": "UNKNOWN; original annotations read returned403, no alternate route attempted"
+}

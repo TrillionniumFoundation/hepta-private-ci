@@ -1,0 +1,1340 @@
+﻿2026-12-01T08:04:05.0295680Z Current runner version: '2.338.2'
+2026-12-01T08:04:05.0325520Z ##[group]Runner Image Provisioner
+2026-12-01T08:04:05.0326800Z Hosted Compute Agent
+2026-12-01T08:04:05.0327640Z Version: 20260819.586
+2026-12-01T08:04:05.0328540Z Commit: 3cc4a88dfa507ef76119ad1bb3eccc6378bb2b76
+2026-12-01T08:04:05.0329680Z Build Date: 2026-08-18T23:20:18Z
+2026-12-01T08:04:05.0330670Z Worker ID: {6352c42a-7bdb-43e7-9610-7ce52c85dc00}
+2026-12-01T08:04:05.0331730Z Azure Region: westus
+2026-12-01T08:04:05.0332540Z ##[endgroup]
+2026-12-01T08:04:05.0335250Z ##[group]Operating System
+2026-12-01T08:04:05.0336180Z macOS
+2026-12-01T08:04:05.0336960Z 15.7.9
+2026-12-01T08:04:05.0337690Z 24G830
+2026-12-01T08:04:05.0338450Z ##[endgroup]
+2026-12-01T08:04:05.0339230Z ##[group]Runner Image
+2026-12-01T08:04:05.0340110Z Image: macos-15
+2026-12-01T08:04:05.0340900Z Version: 20260824.0482.1
+2026-12-01T08:04:05.0342770Z Included Software: https://github.com/actions/runner-images/blob/macos-15/20260824.0482/images/macos/macos-15-Readme.md
+2026-12-01T08:04:05.0345340Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15%2F20260824.0482
+2026-12-01T08:04:05.0346920Z ##[endgroup]
+2026-12-01T08:04:05.0348520Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T08:04:05.0351510Z Contents: read
+2026-12-01T08:04:05.0352360Z Metadata: read
+2026-12-01T08:04:05.0353190Z ##[endgroup]
+2026-12-01T08:04:05.0356070Z Secret source: Actions
+2026-12-01T08:04:05.0357880Z Cache mode: write
+2026-12-01T08:04:05.0359310Z Prepare workflow directory
+2026-12-01T08:04:05.1148260Z Prepare all required actions
+2026-12-01T08:04:05.1248360Z Getting action download info
+2026-12-01T08:04:05.7996810Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-01T08:04:06.1295840Z Download action repository 'dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489' (SHA:d86e0fa8f147d6539442c26a61ebba8becc19489)
+2026-12-01T08:04:06.4575530Z Download action repository 'taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532' (SHA:44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-01T08:04:06.9337620Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-01T08:04:07.6237160Z Complete job name: original-memory-package (macos-15-intel)
+2026-12-01T08:04:07.7872810Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-01T08:04:07.7876370Z with:
+2026-12-01T08:04:07.7878190Z   ref: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:07.7941390Z   path: subject
+2026-12-01T08:04:07.7944760Z   fetch-depth: 3
+2026-12-01T08:04:07.7946510Z   persist-credentials: false
+2026-12-01T08:04:07.7949530Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T08:04:07.7972200Z   token: ***
+2026-12-01T08:04:07.7974530Z   ssh-strict: true
+2026-12-01T08:04:07.7976820Z   ssh-user: git
+2026-12-01T08:04:07.7978940Z   clean: true
+2026-12-01T08:04:07.7980900Z   sparse-checkout-cone-mode: true
+2026-12-01T08:04:07.7982990Z   fetch-tags: false
+2026-12-01T08:04:07.7984670Z   show-progress: true
+2026-12-01T08:04:07.7986350Z   lfs: false
+2026-12-01T08:04:07.7988850Z   submodules: false
+2026-12-01T08:04:07.7990910Z   set-safe-directory: true
+2026-12-01T08:04:07.7994510Z env:
+2026-12-01T08:04:07.7996550Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:07.7999100Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:04:07.8000820Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:04:07.8002580Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:04:07.8004490Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:04:07.8006390Z   CARGO_TERM_COLOR: never
+2026-12-01T08:04:07.8008300Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:04:07.8010220Z ##[endgroup]
+2026-12-01T08:04:08.1430260Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T08:04:08.1435900Z ##[group]Getting Git version info
+2026-12-01T08:04:08.1439310Z Working directory is '/Users/runner/work/hepta-private-ci/hepta-private-ci/subject'
+2026-12-01T08:04:08.1445240Z [command]/usr/local/bin/git version
+2026-12-01T08:04:08.1707300Z git version 2.55.0
+2026-12-01T08:04:08.1749130Z ##[endgroup]
+2026-12-01T08:04:08.1766630Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/0cbe3410-24be-4719-a27c-af318987551a/.gitconfig'
+2026-12-01T08:04:08.1790830Z Temporarily overriding HOME='/Users/runner/work/_temp/0cbe3410-24be-4719-a27c-af318987551a' before making global git config changes
+2026-12-01T08:04:08.1800400Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T08:04:08.1808170Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/hepta-private-ci/hepta-private-ci/subject
+2026-12-01T08:04:08.1980520Z ##[group]Initializing the repository
+2026-12-01T08:04:08.1988030Z [command]/usr/local/bin/git init /Users/runner/work/hepta-private-ci/hepta-private-ci/subject
+2026-12-01T08:04:08.2485150Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T08:04:08.2491630Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T08:04:08.2499240Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T08:04:08.2507020Z hint: call:
+2026-12-01T08:04:08.2509580Z hint:
+2026-12-01T08:04:08.2512650Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T08:04:08.2518710Z hint:
+2026-12-01T08:04:08.2523320Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T08:04:08.2535560Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T08:04:08.2541120Z hint:
+2026-12-01T08:04:08.2544720Z hint: 	git branch -m <name>
+2026-12-01T08:04:08.2548360Z hint:
+2026-12-01T08:04:08.2553080Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T08:04:08.2561580Z Initialized empty Git repository in /Users/runner/work/hepta-private-ci/hepta-private-ci/subject/.git/
+2026-12-01T08:04:08.2579860Z [command]/usr/local/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T08:04:08.2700620Z ##[endgroup]
+2026-12-01T08:04:08.2706740Z ##[group]Disabling automatic garbage collection
+2026-12-01T08:04:08.2740170Z [command]/usr/local/bin/git config --local gc.auto 0
+2026-12-01T08:04:08.2886340Z ##[endgroup]
+2026-12-01T08:04:08.2894880Z ##[group]Setting up auth
+2026-12-01T08:04:08.2901930Z Removing SSH command configuration
+2026-12-01T08:04:08.2907870Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T08:04:08.3223320Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T08:04:08.5163070Z Removing HTTP extra header
+2026-12-01T08:04:08.5173500Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T08:04:08.5305500Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T08:04:08.7544280Z Removing includeIf entries pointing to credentials config files
+2026-12-01T08:04:08.7553910Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T08:04:08.7676780Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T08:04:08.9686500Z [command]/usr/local/bin/git config --file /Users/runner/work/_temp/git-credentials-64de8c4a-b943-4738-8b5d-86b306b0b529.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T08:04:08.9874530Z [command]/usr/local/bin/git config --local includeIf.gitdir:/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/.git.path /Users/runner/work/_temp/git-credentials-64de8c4a-b943-4738-8b5d-86b306b0b529.config
+2026-12-01T08:04:09.0046280Z [command]/usr/local/bin/git config --local includeIf.gitdir:/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-64de8c4a-b943-4738-8b5d-86b306b0b529.config
+2026-12-01T08:04:09.0177930Z [command]/usr/local/bin/git config --local includeIf.gitdir:/github/workspace/subject/.git.path /github/runner_temp/git-credentials-64de8c4a-b943-4738-8b5d-86b306b0b529.config
+2026-12-01T08:04:09.0301710Z [command]/usr/local/bin/git config --local includeIf.gitdir:/github/workspace/subject/.git/worktrees/*.path /github/runner_temp/git-credentials-64de8c4a-b943-4738-8b5d-86b306b0b529.config
+2026-12-01T08:04:09.0421910Z ##[endgroup]
+2026-12-01T08:04:09.0425110Z ##[group]Fetching the repository
+2026-12-01T08:04:09.0438480Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=3 origin b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:14.5458390Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T08:04:14.5460700Z  * branch            b962415bdf78969537b8814fdef2b15ed02df789 -> FETCH_HEAD
+2026-12-01T08:04:14.5481670Z [command]/usr/local/bin/git rev-parse --verify --quiet b962415bdf78969537b8814fdef2b15ed02df789^{object}
+2026-12-01T08:04:14.5604490Z b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:14.5611780Z ##[endgroup]
+2026-12-01T08:04:14.5613380Z ##[group]Determining the checkout info
+2026-12-01T08:04:14.5614700Z ##[endgroup]
+2026-12-01T08:04:14.5625790Z [command]/usr/local/bin/git sparse-checkout disable
+2026-12-01T08:04:14.5818800Z [command]/usr/local/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T08:04:14.5942090Z ##[group]Checking out the ref
+2026-12-01T08:04:14.5951040Z [command]/usr/local/bin/git checkout --progress --force b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:15.7570380Z Updating files:  19% (2171/11272)
+2026-12-01T08:04:15.8579590Z Updating files:  20% (2255/11272)
+2026-12-01T08:04:15.9587360Z Updating files:  21% (2368/11272)
+2026-12-01T08:04:16.0073380Z Updating files:  22% (2480/11272)
+2026-12-01T08:04:16.0439880Z Updating files:  23% (2593/11272)
+2026-12-01T08:04:16.0769840Z Updating files:  24% (2706/11272)
+2026-12-01T08:04:16.1348700Z Updating files:  25% (2818/11272)
+2026-12-01T08:04:16.2167040Z Updating files:  26% (2931/11272)
+2026-12-01T08:04:16.2772560Z Updating files:  27% (3044/11272)
+2026-12-01T08:04:16.3077420Z Updating files:  28% (3157/11272)
+2026-12-01T08:04:16.3518420Z Updating files:  29% (3269/11272)
+2026-12-01T08:04:16.3945490Z Updating files:  30% (3382/11272)
+2026-12-01T08:04:16.4311560Z Updating files:  31% (3495/11272)
+2026-12-01T08:04:16.4725250Z Updating files:  32% (3608/11272)
+2026-12-01T08:04:16.5108750Z Updating files:  33% (3720/11272)
+2026-12-01T08:04:16.5641480Z Updating files:  34% (3833/11272)
+2026-12-01T08:04:16.6110030Z Updating files:  35% (3946/11272)
+2026-12-01T08:04:16.6325540Z Updating files:  36% (4058/11272)
+2026-12-01T08:04:16.6870860Z Updating files:  36% (4102/11272)
+2026-12-01T08:04:16.8032470Z Updating files:  37% (4171/11272)
+2026-12-01T08:04:16.8473450Z Updating files:  38% (4284/11272)
+2026-12-01T08:04:16.8907690Z Updating files:  39% (4397/11272)
+2026-12-01T08:04:16.9678370Z Updating files:  40% (4509/11272)
+2026-12-01T08:04:16.9961990Z Updating files:  41% (4622/11272)
+2026-12-01T08:04:17.0334060Z Updating files:  42% (4735/11272)
+2026-12-01T08:04:17.1051830Z Updating files:  43% (4847/11272)
+2026-12-01T08:04:17.1362890Z Updating files:  44% (4960/11272)
+2026-12-01T08:04:17.1791410Z Updating files:  45% (5073/11272)
+2026-12-01T08:04:17.2226750Z Updating files:  46% (5186/11272)
+2026-12-01T08:04:17.2710340Z Updating files:  47% (5298/11272)
+2026-12-01T08:04:17.3165250Z Updating files:  48% (5411/11272)
+2026-12-01T08:04:17.4141950Z Updating files:  49% (5524/11272)
+2026-12-01T08:04:17.5691770Z Updating files:  50% (5636/11272)
+2026-12-01T08:04:17.6218380Z Updating files:  51% (5749/11272)
+2026-12-01T08:04:17.7222450Z Updating files:  52% (5862/11272)
+2026-12-01T08:04:17.7256050Z Updating files:  52% (5885/11272)
+2026-12-01T08:04:17.8750920Z Updating files:  53% (5975/11272)
+2026-12-01T08:04:17.9553310Z Updating files:  54% (6087/11272)
+2026-12-01T08:04:17.9591300Z Updating files:  55% (6200/11272)
+2026-12-01T08:04:17.9594430Z Updating files:  56% (6313/11272)
+2026-12-01T08:04:18.0428180Z Updating files:  57% (6426/11272)
+2026-12-01T08:04:18.0431300Z Updating files:  58% (6538/11272)
+2026-12-01T08:04:18.0837160Z Updating files:  59% (6651/11272)
+2026-12-01T08:04:18.1407750Z Updating files:  60% (6764/11272)
+2026-12-01T08:04:18.2108640Z Updating files:  61% (6876/11272)
+2026-12-01T08:04:18.2772130Z Updating files:  62% (6989/11272)
+2026-12-01T08:04:18.3597580Z Updating files:  63% (7102/11272)
+2026-12-01T08:04:18.3918600Z Updating files:  64% (7215/11272)
+2026-12-01T08:04:18.4003780Z Updating files:  65% (7327/11272)
+2026-12-01T08:04:18.5359380Z Updating files:  66% (7440/11272)
+2026-12-01T08:04:18.5408800Z Updating files:  67% (7553/11272)
+2026-12-01T08:04:18.5413500Z Updating files:  68% (7665/11272)
+2026-12-01T08:04:18.5909130Z Updating files:  69% (7778/11272)
+2026-12-01T08:04:18.6231050Z Updating files:  70% (7891/11272)
+2026-12-01T08:04:18.6392990Z Updating files:  71% (8004/11272)
+2026-12-01T08:04:18.6586500Z Updating files:  71% (8047/11272)
+2026-12-01T08:04:18.7859550Z Updating files:  72% (8116/11272)
+2026-12-01T08:04:18.8504450Z Updating files:  73% (8229/11272)
+2026-12-01T08:04:18.9156150Z Updating files:  74% (8342/11272)
+2026-12-01T08:04:18.9770430Z Updating files:  75% (8454/11272)
+2026-12-01T08:04:19.0772770Z Updating files:  76% (8567/11272)
+2026-12-01T08:04:19.1775240Z Updating files:  77% (8680/11272)
+2026-12-01T08:04:19.2348970Z Updating files:  78% (8793/11272)
+2026-12-01T08:04:19.2451020Z Updating files:  79% (8905/11272)
+2026-12-01T08:04:19.2464160Z Updating files:  80% (9018/11272)
+2026-12-01T08:04:19.2497170Z Updating files:  81% (9131/11272)
+2026-12-01T08:04:19.2520940Z Updating files:  82% (9244/11272)
+2026-12-01T08:04:19.2538680Z Updating files:  83% (9356/11272)
+2026-12-01T08:04:19.4055930Z Updating files:  84% (9469/11272)
+2026-12-01T08:04:19.4811650Z Updating files:  85% (9582/11272)
+2026-12-01T08:04:19.4832250Z Updating files:  86% (9694/11272)
+2026-12-01T08:04:19.4866650Z Updating files:  87% (9807/11272)
+2026-12-01T08:04:19.4879650Z Updating files:  88% (9920/11272)
+2026-12-01T08:04:19.5366000Z Updating files:  89% (10033/11272)
+2026-12-01T08:04:19.6307360Z Updating files:  90% (10145/11272)
+2026-12-01T08:04:19.6323640Z Updating files:  90% (10255/11272)
+2026-12-01T08:04:19.8316870Z Updating files:  91% (10258/11272)
+2026-12-01T08:04:19.8745950Z Updating files:  92% (10371/11272)
+2026-12-01T08:04:19.8826650Z Updating files:  93% (10483/11272)
+2026-12-01T08:04:19.9122000Z Updating files:  94% (10596/11272)
+2026-12-01T08:04:20.0372840Z Updating files:  95% (10709/11272)
+2026-12-01T08:04:20.0971770Z Updating files:  96% (10822/11272)
+2026-12-01T08:04:20.1407700Z Updating files:  97% (10934/11272)
+2026-12-01T08:04:20.2335090Z Updating files:  98% (11047/11272)
+2026-12-01T08:04:20.2908300Z Updating files:  99% (11160/11272)
+2026-12-01T08:04:20.2954010Z Updating files: 100% (11272/11272)
+2026-12-01T08:04:20.3760370Z Updating files: 100% (11272/11272), done.
+2026-12-01T08:04:20.3770220Z HEAD is now at b962415 ci: restore owned canonical TMP for the Memory qualification
+2026-12-01T08:04:20.3815580Z ##[endgroup]
+2026-12-01T08:04:20.3818310Z [command]/usr/local/bin/git log -1 --format=%H
+2026-12-01T08:04:20.3819120Z b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:20.3821480Z ##[group]Removing auth
+2026-12-01T08:04:20.3822040Z Removing SSH command configuration
+2026-12-01T08:04:20.3822860Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T08:04:20.3825230Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T08:04:20.6472760Z Removing HTTP extra header
+2026-12-01T08:04:20.6514970Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T08:04:20.6725630Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T08:04:20.8220620Z Removing includeIf entries pointing to credentials config files
+2026-12-01T08:04:20.8277590Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T08:04:20.8343960Z includeif.gitdir:/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/.git.path
+2026-12-01T08:04:20.8376030Z includeif.gitdir:/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/.git/worktrees/*.path
+2026-12-01T08:04:20.8406250Z includeif.gitdir:/github/workspace/subject/.git.path
+2026-12-01T08:04:20.8434260Z includeif.gitdir:/github/workspace/subject/.git/worktrees/*.path
+2026-12-01T08:04:20.8542560Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/.git.path
+2026-12-01T08:04:20.8589790Z /Users/runner/work/_temp/git-credentials-64de8c4a-b943-4738-8b5d-86b306b0b529.config
+2026-12-01T08:04:20.8699420Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/.git.path /Users/runner/work/_temp/git-credentials-64de8c4a-b943-4738-8b5d-86b306b0b529.config
+2026-12-01T08:04:20.8790730Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/.git/worktrees/*.path
+2026-12-01T08:04:20.8831500Z /Users/runner/work/_temp/git-credentials-64de8c4a-b943-4738-8b5d-86b306b0b529.config
+2026-12-01T08:04:20.8894110Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-64de8c4a-b943-4738-8b5d-86b306b0b529.config
+2026-12-01T08:04:20.9038410Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/github/workspace/subject/.git.path
+2026-12-01T08:04:20.9130710Z /github/runner_temp/git-credentials-64de8c4a-b943-4738-8b5d-86b306b0b529.config
+2026-12-01T08:04:20.9228030Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/github/workspace/subject/.git.path /github/runner_temp/git-credentials-64de8c4a-b943-4738-8b5d-86b306b0b529.config
+2026-12-01T08:04:20.9361880Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/github/workspace/subject/.git/worktrees/*.path
+2026-12-01T08:04:20.9426460Z /github/runner_temp/git-credentials-64de8c4a-b943-4738-8b5d-86b306b0b529.config
+2026-12-01T08:04:20.9508350Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/github/workspace/subject/.git/worktrees/*.path /github/runner_temp/git-credentials-64de8c4a-b943-4738-8b5d-86b306b0b529.config
+2026-12-01T08:04:20.9673180Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T08:04:21.1821400Z Removing credentials config '/Users/runner/work/_temp/git-credentials-64de8c4a-b943-4738-8b5d-86b306b0b529.config'
+2026-12-01T08:04:21.1869630Z ##[endgroup]
+2026-12-01T08:04:21.2363520Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-01T08:04:21.2364760Z with:
+2026-12-01T08:04:21.2365540Z   ref: ab037520e7eec04f6fbb6e457dcd866f832194a4
+2026-12-01T08:04:21.2366640Z   path: temporary-tools
+2026-12-01T08:04:21.2367330Z   persist-credentials: false
+2026-12-01T08:04:21.2368150Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T08:04:21.2379030Z   token: ***
+2026-12-01T08:04:21.2379840Z   ssh-strict: true
+2026-12-01T08:04:21.2380850Z   ssh-user: git
+2026-12-01T08:04:21.2381730Z   clean: true
+2026-12-01T08:04:21.2382460Z   sparse-checkout-cone-mode: true
+2026-12-01T08:04:21.2396950Z   fetch-depth: 1
+2026-12-01T08:04:21.2397430Z   fetch-tags: false
+2026-12-01T08:04:21.2398060Z   show-progress: true
+2026-12-01T08:04:21.2398540Z   lfs: false
+2026-12-01T08:04:21.2399040Z   submodules: false
+2026-12-01T08:04:21.2399610Z   set-safe-directory: true
+2026-12-01T08:04:21.2400100Z env:
+2026-12-01T08:04:21.2400900Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:21.2401770Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:04:21.2402280Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:04:21.2402710Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:04:21.2403340Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:04:21.2403960Z   CARGO_TERM_COLOR: never
+2026-12-01T08:04:21.2404410Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:04:21.2404900Z ##[endgroup]
+2026-12-01T08:04:21.4710060Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T08:04:21.4732610Z ##[group]Getting Git version info
+2026-12-01T08:04:21.4743390Z Working directory is '/Users/runner/work/hepta-private-ci/hepta-private-ci/temporary-tools'
+2026-12-01T08:04:21.4790390Z [command]/usr/local/bin/git version
+2026-12-01T08:04:21.4795600Z git version 2.55.0
+2026-12-01T08:04:21.4875850Z ##[endgroup]
+2026-12-01T08:04:21.4902630Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/56088d07-cea5-43ed-bfc1-79aac5de36c3/.gitconfig'
+2026-12-01T08:04:21.4924790Z Temporarily overriding HOME='/Users/runner/work/_temp/56088d07-cea5-43ed-bfc1-79aac5de36c3' before making global git config changes
+2026-12-01T08:04:21.4938830Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T08:04:21.4959550Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/hepta-private-ci/hepta-private-ci/temporary-tools
+2026-12-01T08:04:21.5017980Z ##[group]Initializing the repository
+2026-12-01T08:04:21.5035140Z [command]/usr/local/bin/git init /Users/runner/work/hepta-private-ci/hepta-private-ci/temporary-tools
+2026-12-01T08:04:21.5089170Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T08:04:21.5110310Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T08:04:21.5129840Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T08:04:21.5144770Z hint: call:
+2026-12-01T08:04:21.5160710Z hint:
+2026-12-01T08:04:21.5186990Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T08:04:21.5210450Z hint:
+2026-12-01T08:04:21.5222090Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T08:04:21.5223970Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T08:04:21.5250910Z hint:
+2026-12-01T08:04:21.5270410Z hint: 	git branch -m <name>
+2026-12-01T08:04:21.5280330Z hint:
+2026-12-01T08:04:21.5319010Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T08:04:21.5352620Z Initialized empty Git repository in /Users/runner/work/hepta-private-ci/hepta-private-ci/temporary-tools/.git/
+2026-12-01T08:04:21.5430230Z [command]/usr/local/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T08:04:21.5521640Z ##[endgroup]
+2026-12-01T08:04:21.5539850Z ##[group]Disabling automatic garbage collection
+2026-12-01T08:04:21.5561070Z [command]/usr/local/bin/git config --local gc.auto 0
+2026-12-01T08:04:21.5607780Z ##[endgroup]
+2026-12-01T08:04:21.5616650Z ##[group]Setting up auth
+2026-12-01T08:04:21.5638290Z Removing SSH command configuration
+2026-12-01T08:04:21.5647730Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T08:04:21.6769570Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T08:04:21.8556340Z Removing HTTP extra header
+2026-12-01T08:04:21.8607630Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T08:04:21.8720090Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T08:04:22.0509820Z Removing includeIf entries pointing to credentials config files
+2026-12-01T08:04:22.0555720Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T08:04:22.0858740Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T08:04:22.2945020Z [command]/usr/local/bin/git config --file /Users/runner/work/_temp/git-credentials-357982d4-697c-448a-a3b7-6f82bcb381d4.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T08:04:22.3040110Z [command]/usr/local/bin/git config --local includeIf.gitdir:/Users/runner/work/hepta-private-ci/hepta-private-ci/temporary-tools/.git.path /Users/runner/work/_temp/git-credentials-357982d4-697c-448a-a3b7-6f82bcb381d4.config
+2026-12-01T08:04:22.3238750Z [command]/usr/local/bin/git config --local includeIf.gitdir:/Users/runner/work/hepta-private-ci/hepta-private-ci/temporary-tools/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-357982d4-697c-448a-a3b7-6f82bcb381d4.config
+2026-12-01T08:04:22.3409730Z [command]/usr/local/bin/git config --local includeIf.gitdir:/github/workspace/temporary-tools/.git.path /github/runner_temp/git-credentials-357982d4-697c-448a-a3b7-6f82bcb381d4.config
+2026-12-01T08:04:22.3542770Z [command]/usr/local/bin/git config --local includeIf.gitdir:/github/workspace/temporary-tools/.git/worktrees/*.path /github/runner_temp/git-credentials-357982d4-697c-448a-a3b7-6f82bcb381d4.config
+2026-12-01T08:04:22.3637490Z ##[endgroup]
+2026-12-01T08:04:22.3668460Z ##[group]Fetching the repository
+2026-12-01T08:04:22.3707340Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin ab037520e7eec04f6fbb6e457dcd866f832194a4
+2026-12-01T08:04:27.6847180Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T08:04:27.6849170Z  * branch            ab037520e7eec04f6fbb6e457dcd866f832194a4 -> FETCH_HEAD
+2026-12-01T08:04:27.6865940Z [command]/usr/local/bin/git rev-parse --verify --quiet ab037520e7eec04f6fbb6e457dcd866f832194a4^{object}
+2026-12-01T08:04:27.6981370Z ab037520e7eec04f6fbb6e457dcd866f832194a4
+2026-12-01T08:04:27.6989200Z ##[endgroup]
+2026-12-01T08:04:27.6990090Z ##[group]Determining the checkout info
+2026-12-01T08:04:27.6990960Z ##[endgroup]
+2026-12-01T08:04:27.6996420Z [command]/usr/local/bin/git sparse-checkout disable
+2026-12-01T08:04:27.7137330Z [command]/usr/local/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T08:04:27.7260910Z ##[group]Checking out the ref
+2026-12-01T08:04:27.7265490Z [command]/usr/local/bin/git checkout --progress --force ab037520e7eec04f6fbb6e457dcd866f832194a4
+2026-12-01T08:04:28.9462310Z Updating files:  16% (1857/11262)
+2026-12-01T08:04:28.9983670Z Updating files:  17% (1915/11262)
+2026-12-01T08:04:29.1282210Z Updating files:  18% (2028/11262)
+2026-12-01T08:04:29.1908160Z Updating files:  19% (2140/11262)
+2026-12-01T08:04:29.2188990Z Updating files:  20% (2253/11262)
+2026-12-01T08:04:29.2783070Z Updating files:  21% (2366/11262)
+2026-12-01T08:04:29.3786540Z Updating files:  22% (2478/11262)
+2026-12-01T08:04:29.3989170Z Updating files:  23% (2591/11262)
+2026-12-01T08:04:29.6193520Z Updating files:  24% (2703/11262)
+2026-12-01T08:04:29.7171900Z Updating files:  25% (2816/11262)
+2026-12-01T08:04:29.7636180Z Updating files:  26% (2929/11262)
+2026-12-01T08:04:29.9570270Z Updating files:  26% (2939/11262)
+2026-12-01T08:04:30.0308820Z Updating files:  27% (3041/11262)
+2026-12-01T08:04:30.0854490Z Updating files:  28% (3154/11262)
+2026-12-01T08:04:30.3341370Z Updating files:  29% (3266/11262)
+2026-12-01T08:04:30.4343010Z Updating files:  30% (3379/11262)
+2026-12-01T08:04:30.4637010Z Updating files:  31% (3492/11262)
+2026-12-01T08:04:30.4775790Z Updating files:  32% (3604/11262)
+2026-12-01T08:04:30.5395360Z Updating files:  33% (3717/11262)
+2026-12-01T08:04:30.5398740Z Updating files:  34% (3830/11262)
+2026-12-01T08:04:30.6479270Z Updating files:  35% (3942/11262)
+2026-12-01T08:04:30.7006350Z Updating files:  36% (4055/11262)
+2026-12-01T08:04:30.8298810Z Updating files:  37% (4167/11262)
+2026-12-01T08:04:30.8658950Z Updating files:  37% (4266/11262)
+2026-12-01T08:04:30.8662430Z Updating files:  38% (4280/11262)
+2026-12-01T08:04:31.0515560Z Updating files:  39% (4393/11262)
+2026-12-01T08:04:31.1529940Z Updating files:  40% (4505/11262)
+2026-12-01T08:04:31.2532090Z Updating files:  41% (4618/11262)
+2026-12-01T08:04:31.3534530Z Updating files:  42% (4731/11262)
+2026-12-01T08:04:31.4537250Z Updating files:  43% (4843/11262)
+2026-12-01T08:04:31.5540850Z Updating files:  44% (4956/11262)
+2026-12-01T08:04:31.5728700Z Updating files:  45% (5068/11262)
+2026-12-01T08:04:31.5763970Z Updating files:  46% (5181/11262)
+2026-12-01T08:04:31.5768860Z Updating files:  47% (5294/11262)
+2026-12-01T08:04:31.5771660Z Updating files:  48% (5406/11262)
+2026-12-01T08:04:31.7079510Z Updating files:  49% (5519/11262)
+2026-12-01T08:04:31.7636900Z Updating files:  50% (5631/11262)
+2026-12-01T08:04:31.7707650Z Updating files:  50% (5726/11262)
+2026-12-01T08:04:31.8100310Z Updating files:  51% (5744/11262)
+2026-12-01T08:04:31.8523500Z Updating files:  52% (5857/11262)
+2026-12-01T08:04:31.9562520Z Updating files:  53% (5969/11262)
+2026-12-01T08:04:32.0386530Z Updating files:  54% (6082/11262)
+2026-12-01T08:04:32.1445460Z Updating files:  55% (6195/11262)
+2026-12-01T08:04:32.2007300Z Updating files:  56% (6307/11262)
+2026-12-01T08:04:32.2183190Z Updating files:  57% (6420/11262)
+2026-12-01T08:04:32.2811000Z Updating files:  58% (6532/11262)
+2026-12-01T08:04:32.4214580Z Updating files:  59% (6645/11262)
+2026-12-01T08:04:32.5461500Z Updating files:  60% (6758/11262)
+2026-12-01T08:04:32.5857610Z Updating files:  61% (6870/11262)
+2026-12-01T08:04:32.7088240Z Updating files:  62% (6983/11262)
+2026-12-01T08:04:32.7349740Z Updating files:  63% (7096/11262)
+2026-12-01T08:04:32.7378060Z Updating files:  64% (7208/11262)
+2026-12-01T08:04:32.7608860Z Updating files:  65% (7321/11262)
+2026-12-01T08:04:32.7760820Z Updating files:  65% (7402/11262)
+2026-12-01T08:04:32.8505760Z Updating files:  66% (7433/11262)
+2026-12-01T08:04:32.9585840Z Updating files:  67% (7546/11262)
+2026-12-01T08:04:33.0241870Z Updating files:  68% (7659/11262)
+2026-12-01T08:04:33.0678080Z Updating files:  69% (7771/11262)
+2026-12-01T08:04:33.0713330Z Updating files:  70% (7884/11262)
+2026-12-01T08:04:33.1616750Z Updating files:  71% (7997/11262)
+2026-12-01T08:04:33.1719420Z Updating files:  72% (8109/11262)
+2026-12-01T08:04:33.2141130Z Updating files:  73% (8222/11262)
+2026-12-01T08:04:33.3339380Z Updating files:  74% (8334/11262)
+2026-12-01T08:04:33.4172410Z Updating files:  75% (8447/11262)
+2026-12-01T08:04:33.4182030Z Updating files:  76% (8560/11262)
+2026-12-01T08:04:33.4209170Z Updating files:  77% (8672/11262)
+2026-12-01T08:04:33.4219110Z Updating files:  78% (8785/11262)
+2026-12-01T08:04:33.4486740Z Updating files:  79% (8897/11262)
+2026-12-01T08:04:33.5063670Z Updating files:  80% (9010/11262)
+2026-12-01T08:04:33.5275340Z Updating files:  81% (9123/11262)
+2026-12-01T08:04:33.5702400Z Updating files:  82% (9235/11262)
+2026-12-01T08:04:33.6174270Z Updating files:  83% (9348/11262)
+2026-12-01T08:04:33.7085000Z Updating files:  84% (9461/11262)
+2026-12-01T08:04:33.7429540Z Updating files:  85% (9573/11262)
+2026-12-01T08:04:33.7587790Z Updating files:  86% (9686/11262)
+2026-12-01T08:04:33.7981610Z Updating files:  86% (9713/11262)
+2026-12-01T08:04:33.8450670Z Updating files:  87% (9798/11262)
+2026-12-01T08:04:33.9549310Z Updating files:  88% (9911/11262)
+2026-12-01T08:04:34.0550500Z Updating files:  89% (10024/11262)
+2026-12-01T08:04:34.1553510Z Updating files:  90% (10136/11262)
+2026-12-01T08:04:34.2437430Z Updating files:  91% (10249/11262)
+2026-12-01T08:04:34.2653630Z Updating files:  92% (10362/11262)
+2026-12-01T08:04:34.4557160Z Updating files:  93% (10474/11262)
+2026-12-01T08:04:34.4748400Z Updating files:  94% (10587/11262)
+2026-12-01T08:04:34.5020990Z Updating files:  95% (10699/11262)
+2026-12-01T08:04:34.6812680Z Updating files:  96% (10812/11262)
+2026-12-01T08:04:34.7655990Z Updating files:  97% (10925/11262)
+2026-12-01T08:04:34.7706000Z Updating files:  98% (11037/11262)
+2026-12-01T08:04:34.7718330Z Updating files:  99% (11150/11262)
+2026-12-01T08:04:34.8710300Z Updating files:  99% (11181/11262)
+2026-12-01T08:04:34.8755180Z Updating files: 100% (11262/11262)
+2026-12-01T08:04:34.8790630Z Updating files: 100% (11262/11262), done.
+2026-12-01T08:04:34.9040500Z HEAD is now at ab03752 fix: clean owned native Cell temporary directories and preserve control failures
+2026-12-01T08:04:34.9129320Z ##[endgroup]
+2026-12-01T08:04:34.9298990Z [command]/usr/local/bin/git log -1 --format=%H
+2026-12-01T08:04:34.9453650Z ab037520e7eec04f6fbb6e457dcd866f832194a4
+2026-12-01T08:04:34.9503380Z ##[group]Removing auth
+2026-12-01T08:04:34.9520340Z Removing SSH command configuration
+2026-12-01T08:04:34.9542960Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T08:04:34.9674970Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T08:04:35.2281890Z Removing HTTP extra header
+2026-12-01T08:04:35.2321920Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T08:04:35.2560450Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T08:04:35.5166730Z Removing includeIf entries pointing to credentials config files
+2026-12-01T08:04:35.5224570Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T08:04:35.5284730Z includeif.gitdir:/Users/runner/work/hepta-private-ci/hepta-private-ci/temporary-tools/.git.path
+2026-12-01T08:04:35.5331160Z includeif.gitdir:/Users/runner/work/hepta-private-ci/hepta-private-ci/temporary-tools/.git/worktrees/*.path
+2026-12-01T08:04:35.5369340Z includeif.gitdir:/github/workspace/temporary-tools/.git.path
+2026-12-01T08:04:35.5404470Z includeif.gitdir:/github/workspace/temporary-tools/.git/worktrees/*.path
+2026-12-01T08:04:35.5535820Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/hepta-private-ci/hepta-private-ci/temporary-tools/.git.path
+2026-12-01T08:04:35.5569470Z /Users/runner/work/_temp/git-credentials-357982d4-697c-448a-a3b7-6f82bcb381d4.config
+2026-12-01T08:04:35.5642110Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/Users/runner/work/hepta-private-ci/hepta-private-ci/temporary-tools/.git.path /Users/runner/work/_temp/git-credentials-357982d4-697c-448a-a3b7-6f82bcb381d4.config
+2026-12-01T08:04:35.5707720Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/hepta-private-ci/hepta-private-ci/temporary-tools/.git/worktrees/*.path
+2026-12-01T08:04:35.5804020Z /Users/runner/work/_temp/git-credentials-357982d4-697c-448a-a3b7-6f82bcb381d4.config
+2026-12-01T08:04:35.5861490Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/Users/runner/work/hepta-private-ci/hepta-private-ci/temporary-tools/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-357982d4-697c-448a-a3b7-6f82bcb381d4.config
+2026-12-01T08:04:35.6034000Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/github/workspace/temporary-tools/.git.path
+2026-12-01T08:04:35.7106980Z /github/runner_temp/git-credentials-357982d4-697c-448a-a3b7-6f82bcb381d4.config
+2026-12-01T08:04:35.7674550Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/github/workspace/temporary-tools/.git.path /github/runner_temp/git-credentials-357982d4-697c-448a-a3b7-6f82bcb381d4.config
+2026-12-01T08:04:35.7749830Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/github/workspace/temporary-tools/.git/worktrees/*.path
+2026-12-01T08:04:35.7789240Z /github/runner_temp/git-credentials-357982d4-697c-448a-a3b7-6f82bcb381d4.config
+2026-12-01T08:04:35.7903910Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/github/workspace/temporary-tools/.git/worktrees/*.path /github/runner_temp/git-credentials-357982d4-697c-448a-a3b7-6f82bcb381d4.config
+2026-12-01T08:04:35.7978010Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T08:04:35.9429490Z Removing credentials config '/Users/runner/work/_temp/git-credentials-357982d4-697c-448a-a3b7-6f82bcb381d4.config'
+2026-12-01T08:04:35.9476290Z ##[endgroup]
+2026-12-01T08:04:36.0000020Z ##[warning]Unexpected input(s) 'toolchain', valid inputs are ['targets', 'target', 'components']
+2026-12-01T08:04:36.0031460Z ##[group]Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+2026-12-01T08:04:36.0032560Z with:
+2026-12-01T08:04:36.0033070Z   toolchain: 1.96.0
+2026-12-01T08:04:36.0033650Z   components: rustfmt,clippy
+2026-12-01T08:04:36.0034280Z env:
+2026-12-01T08:04:36.0034940Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:36.0035840Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:04:36.0036420Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:04:36.0037020Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:04:36.0037680Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:04:36.0038360Z   CARGO_TERM_COLOR: never
+2026-12-01T08:04:36.0039430Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:04:36.0040090Z ##[endgroup]
+2026-12-01T08:04:36.0189490Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-01T08:04:36.0309840Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-01T08:04:36.0310820Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-01T08:04:36.0312120Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-01T08:04:36.0313520Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-01T08:04:36.0314170Z [36;1m  exit 1[0m
+2026-12-01T08:04:36.0314830Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-01T08:04:36.0315860Z [36;1m  if [[ macOS == macOS ]]; then[0m
+2026-12-01T08:04:36.0317230Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-01T08:04:36.0318640Z [36;1m  else[0m
+2026-12-01T08:04:36.0319800Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-01T08:04:36.0321250Z [36;1m  fi[0m
+2026-12-01T08:04:36.0322490Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-01T08:04:36.0323670Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-01T08:04:36.0324950Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-01T08:04:36.0326240Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-01T08:04:36.0327500Z [36;1melse[0m
+2026-12-01T08:04:36.0327970Z [36;1m  delimiter=EOF[0m
+2026-12-01T08:04:36.0328820Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-01T08:04:36.0329980Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-01T08:04:36.0330990Z [36;1mfi[0m
+2026-12-01T08:04:36.0438390Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:04:36.0439110Z env:
+2026-12-01T08:04:36.0439640Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:36.0440510Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:04:36.0441910Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:04:36.0442510Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:04:36.0442980Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:04:36.0444130Z   CARGO_TERM_COLOR: never
+2026-12-01T08:04:36.0444600Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:04:36.0445060Z   toolchain: 1.96.0
+2026-12-01T08:04:36.0445550Z ##[endgroup]
+2026-12-01T08:04:36.0814810Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=62]
+2026-12-01T08:04:36.0823740Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-01T08:04:36.0907330Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-01T08:04:36.0908860Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-01T08:04:36.0992510Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:04:36.0993210Z env:
+2026-12-01T08:04:36.0994460Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:36.0995450Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:04:36.0996050Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:04:36.0996810Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:04:36.0997490Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:04:36.0998200Z   CARGO_TERM_COLOR: never
+2026-12-01T08:04:36.0999000Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:04:36.0999770Z ##[endgroup]
+2026-12-01T08:04:36.1265910Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=43]
+2026-12-01T08:04:36.1271080Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-01T08:04:36.1330410Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-01T08:04:36.1331240Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-01T08:04:36.1332960Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-01T08:04:36.1334680Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-01T08:04:36.1335520Z [36;1mfi[0m
+2026-12-01T08:04:36.1420890Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:04:36.1421600Z env:
+2026-12-01T08:04:36.1422320Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:36.1423380Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:04:36.1424070Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:04:36.1424770Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:04:36.1425340Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:04:36.1425890Z   CARGO_TERM_COLOR: never
+2026-12-01T08:04:36.1426400Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:04:36.1426960Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-01T08:04:36.1427520Z ##[endgroup]
+2026-12-01T08:04:36.1746640Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=47]
+2026-12-01T08:04:36.1752210Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-01T08:04:36.1768050Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T08:04:36.1791840Z ##[start-action display=rustup toolchain install 1.96.0;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-01T08:04:36.1837320Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-01T08:04:36.1838850Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-01T08:04:36.1839850Z [36;1mflags=()[0m
+2026-12-01T08:04:36.1840440Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-01T08:04:36.1841370Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-01T08:04:36.1842480Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-01T08:04:36.1843410Z [36;1mlog=$(mktemp)[0m
+2026-12-01T08:04:36.1843960Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-01T08:04:36.1844530Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-01T08:04:36.1846290Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-01T08:04:36.1847640Z [36;1m    break[0m
+2026-12-01T08:04:36.1848090Z [36;1m  else[0m
+2026-12-01T08:04:36.1848530Z [36;1m    status=$?[0m
+2026-12-01T08:04:36.1849020Z [36;1m  fi[0m
+2026-12-01T08:04:36.1849760Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-01T08:04:36.1851030Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-01T08:04:36.1852110Z [36;1m    exit "$status"[0m
+2026-12-01T08:04:36.1852620Z [36;1m  fi[0m
+2026-12-01T08:04:36.1853390Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-01T08:04:36.1854340Z [36;1m  sleep 30[0m
+2026-12-01T08:04:36.1855230Z [36;1mdone[0m
+2026-12-01T08:04:36.1926780Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:04:36.1927510Z env:
+2026-12-01T08:04:36.1928060Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:36.1928840Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:04:36.1929330Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:04:36.1929870Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:04:36.1930420Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:04:36.1930950Z   CARGO_TERM_COLOR: never
+2026-12-01T08:04:36.1931470Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:04:36.1932030Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-01T08:04:36.1932580Z   toolchain: 1.96.0
+2026-12-01T08:04:36.1933030Z   targets: 
+2026-12-01T08:04:36.1933470Z   components: rustfmt,clippy
+2026-12-01T08:04:36.1934020Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-01T08:04:36.1934630Z ##[endgroup]
+2026-12-01T08:04:36.3024800Z info: syncing channel updates for 1.96.0-x86_64-apple-darwin
+2026-12-01T08:04:36.4581900Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T08:04:36.4612900Z info: downloading 5 components
+2026-12-01T08:04:56.6419170Z 
+2026-12-01T08:04:56.7025740Z   1.96.0-x86_64-apple-darwin installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T08:04:56.7475310Z 
+2026-12-01T08:04:56.7484870Z info: self-update is disabled for this build of rustup
+2026-12-01T08:04:56.7488660Z info: any updates to rustup will need to be fetched with your system package manager
+2026-12-01T08:04:56.7508760Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=20571]
+2026-12-01T08:04:56.7522230Z ##[start-action display=rustup default 1.96.0;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-01T08:04:56.7583020Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-01T08:04:56.7584300Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-01T08:04:56.7689750Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:04:56.7690750Z env:
+2026-12-01T08:04:56.7691490Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:56.7692370Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:04:56.7692870Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:04:56.7693610Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:04:56.7694410Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:04:56.7695210Z   CARGO_TERM_COLOR: never
+2026-12-01T08:04:56.7695970Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:04:56.7696550Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-01T08:04:56.7697120Z   toolchain: 1.96.0
+2026-12-01T08:04:56.7697570Z ##[endgroup]
+2026-12-01T08:04:56.8490600Z 
+2026-12-01T08:04:56.8492020Z info: using existing install for 1.96.0-x86_64-apple-darwin
+2026-12-01T08:04:56.8492920Z info: default toolchain set to 1.96.0-x86_64-apple-darwin
+2026-12-01T08:04:56.8764230Z   1.96.0-x86_64-apple-darwin unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T08:04:56.8807340Z 
+2026-12-01T08:04:56.9043590Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=151]
+2026-12-01T08:04:56.9052660Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-01T08:04:56.9119790Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-01T08:04:56.9122330Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-01T08:04:56.9124640Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-01T08:04:56.9126150Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-01T08:04:56.9237070Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:04:56.9238000Z env:
+2026-12-01T08:04:56.9238750Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:56.9239740Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:04:56.9240370Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:04:56.9242110Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:04:56.9243130Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:04:56.9243980Z   CARGO_TERM_COLOR: never
+2026-12-01T08:04:56.9244740Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:04:56.9245550Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-01T08:04:56.9246370Z   toolchain: 1.96.0
+2026-12-01T08:04:56.9247040Z ##[endgroup]
+2026-12-01T08:04:57.1335130Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=227]
+2026-12-01T08:04:57.1343200Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-01T08:04:57.1404050Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-01T08:04:57.1405240Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-01T08:04:57.1406530Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-01T08:04:57.1407660Z [36;1mfi[0m
+2026-12-01T08:04:57.1507450Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:04:57.1508550Z env:
+2026-12-01T08:04:57.1509370Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:57.1510520Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:04:57.1511210Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:04:57.1511950Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:04:57.1512750Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:04:57.1513520Z   CARGO_TERM_COLOR: never
+2026-12-01T08:04:57.1514350Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:04:57.1515180Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-01T08:04:57.1515960Z ##[endgroup]
+2026-12-01T08:04:57.2011400Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=66]
+2026-12-01T08:04:57.2018800Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-01T08:04:57.2075210Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-01T08:04:57.2076400Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-01T08:04:57.2077500Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-01T08:04:57.2078510Z [36;1mfi[0m
+2026-12-01T08:04:57.2189560Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:04:57.2190650Z env:
+2026-12-01T08:04:57.2191440Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:57.2192470Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:04:57.2193190Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:04:57.2193900Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:04:57.2194770Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:04:57.2195540Z   CARGO_TERM_COLOR: never
+2026-12-01T08:04:57.2196310Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:04:57.2197120Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-01T08:04:57.2197800Z ##[endgroup]
+2026-12-01T08:04:57.2510350Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=48]
+2026-12-01T08:04:57.2517250Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-01T08:04:57.2571320Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-01T08:04:57.2572460Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-01T08:04:57.2574500Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/Users/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-01T08:04:57.2576210Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-01T08:04:57.2577520Z [36;1m    touch "/Users/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-01T08:04:57.2578750Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-01T08:04:57.2579910Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-01T08:04:57.2581240Z [36;1m    touch "/Users/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-01T08:04:57.2582850Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-01T08:04:57.2583700Z [36;1m  fi[0m
+2026-12-01T08:04:57.2584120Z [36;1mfi[0m
+2026-12-01T08:04:57.2686700Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:04:57.2687730Z env:
+2026-12-01T08:04:57.2688540Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:57.2689580Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:04:57.2690110Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:04:57.2690600Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:04:57.2691230Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:04:57.2691970Z   CARGO_TERM_COLOR: never
+2026-12-01T08:04:57.2692810Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:04:57.2693400Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-01T08:04:57.2694060Z   toolchain: 1.96.0
+2026-12-01T08:04:57.2694640Z ##[endgroup]
+2026-12-01T08:04:57.4368220Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=184]
+2026-12-01T08:04:57.4378240Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-01T08:04:57.4443940Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-01T08:04:57.4446490Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-01T08:04:57.4448560Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-01T08:04:57.4450110Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-01T08:04:57.4451100Z [36;1mfi[0m
+2026-12-01T08:04:57.4562730Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:04:57.4563780Z env:
+2026-12-01T08:04:57.4564610Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:57.4565700Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:04:57.4566450Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:04:57.4567200Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:04:57.4567980Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:04:57.4568790Z   CARGO_TERM_COLOR: never
+2026-12-01T08:04:57.4569590Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:04:57.4570430Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-01T08:04:57.4571270Z   toolchain: 1.96.0
+2026-12-01T08:04:57.4571960Z ##[endgroup]
+2026-12-01T08:04:57.5725220Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=134]
+2026-12-01T08:04:57.5736040Z ##[start-action display=rustc +1.96.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-01T08:04:57.5803960Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-01T08:04:57.5805360Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-01T08:04:57.5919570Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:04:57.5920770Z env:
+2026-12-01T08:04:57.5921630Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:57.5922890Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:04:57.5923630Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:04:57.5924410Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:04:57.5925150Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:04:57.5925950Z   CARGO_TERM_COLOR: never
+2026-12-01T08:04:57.5927580Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:04:57.5928410Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-01T08:04:57.5929290Z   toolchain: 1.96.0
+2026-12-01T08:04:57.5929940Z ##[endgroup]
+2026-12-01T08:04:57.6943450Z rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T08:04:57.7946300Z binary: rustc
+2026-12-01T08:04:57.8337230Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+2026-12-01T08:04:57.8440040Z commit-date: 2026-05-25
+2026-12-01T08:04:57.8515530Z host: x86_64-apple-darwin
+2026-12-01T08:04:57.8590840Z release: 1.96.0
+2026-12-01T08:04:57.8713370Z LLVM version: 22.1.2
+2026-12-01T08:04:57.8747200Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=300]
+2026-12-01T08:04:57.8973510Z ##[group]Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+2026-12-01T08:04:57.8974410Z with:
+2026-12-01T08:04:57.8974870Z   tool: just@1.59.0,nextest@0.9.152
+2026-12-01T08:04:57.8975440Z   checksum: true
+2026-12-01T08:04:57.8975990Z   fallback: cargo-binstall
+2026-12-01T08:04:57.8976500Z env:
+2026-12-01T08:04:57.8977030Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:57.8977750Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:04:57.8978240Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:04:57.8978740Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:04:57.8979330Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:04:57.8979870Z   CARGO_TERM_COLOR: never
+2026-12-01T08:04:57.8980410Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:04:57.8980980Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-01T08:04:57.8981540Z ##[endgroup]
+2026-12-01T08:04:57.8989290Z ##[start-action display=Run set -eu;id=__taiki-e_install-action.__run]
+2026-12-01T08:04:57.8996840Z ##[end-action id=__taiki-e_install-action.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T08:04:57.9003110Z ##[start-action display=Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh";id=__taiki-e_install-action.__run_2]
+2026-12-01T08:04:57.9048820Z ##[group]Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"
+2026-12-01T08:04:57.9050060Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-01T08:04:57.9116070Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:04:57.9117010Z env:
+2026-12-01T08:04:57.9117620Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:04:57.9118330Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:04:57.9118810Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:04:57.9119310Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:04:57.9119850Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:04:57.9120390Z   CARGO_TERM_COLOR: never
+2026-12-01T08:04:57.9121160Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:04:57.9121770Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-01T08:04:57.9122360Z   INPUT_TOOL: just@1.59.0,nextest@0.9.152
+2026-12-01T08:04:57.9123140Z   INPUT_CHECKSUM: true
+2026-12-01T08:04:57.9123680Z   INPUT_FALLBACK: cargo-binstall
+2026-12-01T08:04:57.9132270Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-01T08:04:57.9133440Z   ACTION_USER_AGENT: taiki-e/install-action (44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-01T08:04:57.9134490Z ##[endgroup]
+2026-12-01T08:04:58.0513330Z info: host platform: x86_64_macos
+2026-12-01T08:04:58.0541440Z ##[warning]just@1.59.0 for 'x86_64_macos' is not supported; fallback to cargo-binstall
+2026-12-01T08:04:58.1318250Z info: install-action does not support just@1.59.0,cargo-nextest@0.9.152; fallback to cargo-binstall
+2026-12-01T08:04:58.1322670Z ##[warning]cargo-nextest@0.9.152 for 'x86_64_macos' is not supported; fallback to cargo-binstall
+2026-12-01T08:04:58.2260800Z info: installing cargo-binstall@latest (1.15.11)
+2026-12-01T08:04:58.2327070Z info: downloading https://github.com/cargo-bins/cargo-binstall/releases/download/v1.15.11/cargo-binstall-x86_64-apple-darwin.zip
+2026-12-01T08:04:58.5570990Z info: verifying sha256 checksum for cargo-binstall-x86_64-apple-darwin.zip
+2026-12-01T08:04:58.7524910Z info: cargo-binstall installed at /Users/runner/.cargo/bin/cargo-binstall
+2026-12-01T08:04:58.7550090Z + cargo-binstall binstall -V
+2026-12-01T08:04:58.7669050Z 1.15.11
+2026-12-01T08:04:59.2552940Z  INFO resolve: Resolving package: 'cargo-nextest@=0.9.152'
+2026-12-01T08:04:59.2678900Z  INFO resolve: Resolving package: 'just@=1.59.0'
+2026-12-01T08:05:01.9496820Z  WARN The package cargo-nextest v0.9.152 (x86_64-apple-darwin) has been downloaded from github.com
+2026-12-01T08:05:01.9762250Z  INFO This will install the following binaries:
+2026-12-01T08:05:01.9810300Z  INFO   - cargo-nextest => /Users/runner/.cargo/bin/cargo-nextest
+2026-12-01T08:05:01.9871460Z  WARN The package just v1.59.0 (x86_64-apple-darwin) has been downloaded from github.com
+2026-12-01T08:05:01.9932520Z  INFO This will install the following binaries:
+2026-12-01T08:05:01.9942490Z  INFO   - just => /Users/runner/.cargo/bin/just
+2026-12-01T08:05:01.9968220Z  INFO Installing binaries...
+2026-12-01T08:05:01.9999350Z  INFO Installing binaries...
+2026-12-01T08:05:02.0023990Z  INFO Done in 3.168543499s
+2026-12-01T08:05:02.0046520Z ##[end-action id=__taiki-e_install-action.__run_2;outcome=success;conclusion=success;duration_ms=4103]
+2026-12-01T08:05:02.0159480Z ##[group]Run python3 -m unittest -v test_short_tmp.py 2>&1 | tee "$RUNNER_TEMP/memory-tmp-controls.log"
+2026-12-01T08:05:02.0162780Z [36;1mpython3 -m unittest -v test_short_tmp.py 2>&1 | tee "$RUNNER_TEMP/memory-tmp-controls.log"[0m
+2026-12-01T08:05:02.0261100Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:05:02.0261790Z env:
+2026-12-01T08:05:02.0262350Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:05:02.0263030Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:05:02.0263490Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:05:02.0263980Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:05:02.0264530Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:05:02.0265050Z   CARGO_TERM_COLOR: never
+2026-12-01T08:05:02.0265570Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:05:02.0266130Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-01T08:05:02.0266670Z ##[endgroup]
+2026-12-01T08:05:02.5415360Z test_actual_child_inherits_same_canonical_private_root (test_short_tmp.ShortRootControls.test_actual_child_inherits_same_canonical_private_root) ... ok
+2026-12-01T08:05:02.5434900Z test_cleanup_preserves_external_symlink_and_hardlink_targets (test_short_tmp.ShortRootControls.test_cleanup_preserves_external_symlink_and_hardlink_targets) ... ok
+2026-12-01T08:05:02.5465260Z test_cleanup_preserves_unreadable_directory_error (test_short_tmp.ShortRootControls.test_cleanup_preserves_unreadable_directory_error) ... ok
+2026-12-01T08:05:02.5497060Z test_cleanup_removes_readonly_release_after_the_original_scope (test_short_tmp.ShortRootControls.test_cleanup_removes_readonly_release_after_the_original_scope) ... ok
+2026-12-01T08:05:02.5530520Z test_existing_foreign_owned_root_is_refused (test_short_tmp.ShortRootControls.test_existing_foreign_owned_root_is_refused) ... ok
+2026-12-01T08:05:02.5560610Z test_long_path_is_refused_before_child_execution (test_short_tmp.ShortRootControls.test_long_path_is_refused_before_child_execution) ... ok
+2026-12-01T08:05:02.5578590Z test_mode_and_replaced_root_prevent_cleanup (test_short_tmp.ShortRootControls.test_mode_and_replaced_root_prevent_cleanup) ... ok
+2026-12-01T08:05:02.5592810Z test_symlink_root_and_parent_are_refused (test_short_tmp.ShortRootControls.test_symlink_root_and_parent_are_refused) ... ok
+2026-12-01T08:05:02.5613510Z 
+2026-12-01T08:05:02.5635300Z ----------------------------------------------------------------------
+2026-12-01T08:05:02.5648010Z Ran 8 tests in 0.097s
+2026-12-01T08:05:02.5664060Z 
+2026-12-01T08:05:02.5677200Z OK
+2026-12-01T08:05:02.6081370Z ##[group]Run python3 subject/qualification/memory-fanout-profile-20261201-fadf/run_ci.py --output "$RUNNER_TEMP/memory-fanout-qualification" --tmp-helper "$GITHUB_WORKSPACE/temporary-tools/qualification/native-cell-canonical-tmp-20261201/short_tmp.py" --controls-log "$RUNNER_TEMP/memory-tmp-controls.log"
+2026-12-01T08:05:02.6087020Z [36;1mpython3 subject/qualification/memory-fanout-profile-20261201-fadf/run_ci.py --output "$RUNNER_TEMP/memory-fanout-qualification" --tmp-helper "$GITHUB_WORKSPACE/temporary-tools/qualification/native-cell-canonical-tmp-20261201/short_tmp.py" --controls-log "$RUNNER_TEMP/memory-tmp-controls.log"[0m
+2026-12-01T08:05:02.6168590Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:05:02.6169280Z env:
+2026-12-01T08:05:02.6169820Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:05:02.6170520Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:05:02.6171000Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:05:02.6171610Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:05:02.6172130Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:05:02.6172660Z   CARGO_TERM_COLOR: never
+2026-12-01T08:05:02.6173180Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:05:02.6173710Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-01T08:05:02.6174430Z ##[endgroup]
+2026-12-01T08:05:05.7807320Z {"name": "rust-version", "argv": ["rustc", "--version", "--verbose"], "exit_code": 0, "wall_seconds": 2.5154392470000175, "child_cpu_seconds": 0.383308}
+2026-12-01T08:05:05.7829350Z info: syncing channel updates for 1.96.0-x86_64-apple-darwin
+2026-12-01T08:05:05.7842610Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T08:05:05.7861180Z info: component clippy is up to date
+2026-12-01T08:05:05.7904070Z info: component rustfmt is up to date
+2026-12-01T08:05:05.7932700Z info: downloading component rust-src
+2026-12-01T08:05:05.7960770Z rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T08:05:05.8010470Z binary: rustc
+2026-12-01T08:05:05.8038890Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+2026-12-01T08:05:05.8040930Z commit-date: 2026-05-25
+2026-12-01T08:05:05.8041960Z host: x86_64-apple-darwin
+2026-12-01T08:05:05.8074590Z release: 1.96.0
+2026-12-01T08:05:05.8111360Z LLVM version: 22.1.2
+2026-12-01T08:05:05.8142120Z 
+2026-12-01T08:05:05.9599050Z {"name": "nextest-version", "argv": ["cargo", "nextest", "--version"], "exit_code": 0, "wall_seconds": 0.1599611990000085, "child_cpu_seconds": 0.12511000000000005}
+2026-12-01T08:05:05.9692120Z cargo-nextest 0.9.152 (26ebeda79 2026-11-13)
+2026-12-01T08:05:05.9732160Z release: 0.9.152
+2026-12-01T08:05:05.9778360Z commit-hash: 26ebeda79b9ae1d008cf64ddb01984bcaa6e1239
+2026-12-01T08:05:05.9813010Z commit-date: 2026-11-13
+2026-12-01T08:05:05.9865640Z host: x86_64-apple-darwin
+2026-12-01T08:05:05.9893610Z 
+2026-12-01T08:05:05.9927910Z {"name": "just-version", "argv": ["just", "--version"], "exit_code": 0, "wall_seconds": 0.03418897299991386, "child_cpu_seconds": 0.016209999999999947}
+2026-12-01T08:05:05.9959430Z just 1.59.0
+2026-12-01T08:05:05.9988460Z 
+2026-12-01T08:05:06.7639890Z {"name": "preflight-format", "argv": ["just", "fmt", "--check", "--base", "074ded102e56e8ffcf392756a1620528fc26c8d8"], "exit_code": 0, "wall_seconds": 0.7704548000000386, "child_cpu_seconds": 0.7380450000000001}
+2026-12-01T08:05:06.7643210Z 
+2026-12-01T08:18:14.9718050Z {"name": "original-complete-memory-package", "argv": ["just", "test", "--locked", "-p", "codex-hepta-memory", "--retries", "0", "--test-threads", "2", "--status-level", "pass"], "exit_code": 0, "wall_seconds": 788.198058405, "child_cpu_seconds": 1446.174219}
+2026-12-01T08:18:14.9724040Z ic_transaction_across_every_fault_boundary
+2026-12-01T08:18:14.9761660Z         PASS [   0.024s] (172/285) codex-hepta-memory local_lease_outbox_tests::qualification_durable_writer_crash_helper
+2026-12-01T08:18:14.9768150Z         PASS [   0.174s] (173/285) codex-hepta-memory local_lease_outbox_tests::queued_replay_returns_original_receipt_and_keeps_lease_active
+2026-12-01T08:18:14.9775650Z         PASS [   0.236s] (174/285) codex-hepta-memory local_lease_outbox_tests::reopen_rejects_late_reconcile_after_terminal_outcome
+2026-12-01T08:18:14.9782160Z         PASS [   0.178s] (175/285) codex-hepta-memory local_lease_outbox_tests::replay_acquisition_rejects_corrupt_child_chain_before_returning_handle
+2026-12-01T08:18:14.9784620Z         PASS [   0.181s] (176/285) codex-hepta-memory local_lease_outbox_tests::replay_finalization_keeps_lease_active_when_another_occurrence_is_unresolved
+2026-12-01T08:18:14.9796490Z         PASS [   0.181s] (177/285) codex-hepta-memory local_lease_outbox_tests::replay_without_admission_is_explicit_and_keeps_lease_writable
+2026-12-01T08:18:14.9803950Z         PASS [   0.422s] (178/285) codex-hepta-memory local_lease_outbox_tests::sqlite_full_aborts_operation_event_and_outbox_atomically_and_reopens_cleanly
+2026-12-01T08:18:14.9806760Z         PASS [   0.189s] (179/285) codex-hepta-memory local_lease_outbox_tests::successor_terminalization_ignores_unresolved_expired_generation
+2026-12-01T08:18:14.9809510Z         PASS [   0.596s] (180/285) codex-hepta-memory local_lease_outbox_tests::tampered_child_chain_cannot_be_terminalized_by_release_or_rollback
+2026-12-01T08:18:14.9811630Z         PASS [   9.996s] (181/285) codex-hepta-memory local_compact_executor_tests::compact_rotation_rejects_old_journal_and_accepts_new_journal_id
+2026-12-01T08:18:14.9823780Z         PASS [   0.176s] (182/285) codex-hepta-memory local_lease_outbox_tests::tampered_event_chain_is_rejected_on_reopen
+2026-12-01T08:18:14.9825600Z         PASS [   0.244s] (183/285) codex-hepta-memory local_lease_outbox_tests::terminal_or_indeterminate_occurrence_never_replays_as_queued
+2026-12-01T08:18:14.9828040Z         PASS [   0.390s] (184/285) codex-hepta-memory local_lease_outbox_tests::terminal_recovery_rejects_missing_event_outbox_pair_without_appending_lease
+2026-12-01T08:18:14.9829980Z         PASS [   0.291s] (185/285) codex-hepta-memory local_lease_outbox_tests::unknown_reconcile_survives_reopen_and_never_claims_effect
+2026-12-01T08:18:15.0074420Z         PASS [   0.189s] (186/285) codex-hepta-memory local_lease_outbox_tests::verify_current_rejects_expired_active_head_but_reopen_allows_explicit_expiry
+2026-12-01T08:18:15.0076380Z         PASS [   0.382s] (187/285) codex-hepta-memory local_lease_outbox_tests::verifier_accepts_direct_queued_apply_and_reject_after_reopen
+2026-12-01T08:18:15.0081710Z         PASS [   0.197s] (188/285) codex-hepta-memory local_memory_saga::tests::candidate_saga_applies_once_and_replays_without_double_write
+2026-12-01T08:18:15.0088770Z         PASS [   0.229s] (189/285) codex-hepta-memory local_memory_saga::tests::pending_candidate_can_be_revoked_without_target_write
+2026-12-01T08:18:15.0090470Z         PASS [   0.235s] (190/285) codex-hepta-memory local_memory_saga::tests::queued_target_success_recovery_does_not_append_a_second_revision
+2026-12-01T08:18:15.0092130Z         PASS [   0.238s] (191/285) codex-hepta-memory local_memory_saga::tests::queued_tombstone_replay_rejects_source_binding_drift
+2026-12-01T08:18:15.0094240Z         PASS [   0.233s] (192/285) codex-hepta-memory local_memory_saga::tests::stable_key_conflict_with_different_source_is_rejected_not_adopted
+2026-12-01T08:18:15.0101210Z         PASS [   0.266s] (193/285) codex-hepta-memory local_memory_saga::tests::tombstone_conflict_with_different_source_is_rejected_not_adopted
+2026-12-01T08:18:15.0103120Z         PASS [   0.271s] (194/285) codex-hepta-memory local_memory_saga::tests::tombstone_saga_is_append_only_and_idempotent
+2026-12-01T08:18:15.0104830Z         PASS [   0.023s] (195/285) codex-hepta-memory local_policy::tests::canonical_policy_is_positive_but_local_only
+2026-12-01T08:18:15.0106520Z         PASS [   0.023s] (196/285) codex-hepta-memory local_policy::tests::every_authority_or_registration_bit_fails_closed
+2026-12-01T08:18:15.0108700Z         PASS [   0.174s] (197/285) codex-hepta-memory local_turn_binding::tests::exact_bound_handles_form_a_local_only_contract
+2026-12-01T08:18:15.0111050Z         PASS [   0.341s] (198/285) codex-hepta-memory local_memory_saga::tests::tombstone_target_commit_recovery_after_reopen_is_idempotent
+2026-12-01T08:18:15.0112660Z         PASS [   0.211s] (199/285) codex-hepta-memory local_turn_binding::tests::legacy_lease_or_executor_is_rejected_fail_closed
+2026-12-01T08:18:15.0114450Z         PASS [   0.177s] (200/285) codex-hepta-memory local_turn_binding::tests::turn_identity_and_digest_tampering_fail_closed
+2026-12-01T08:18:15.0116210Z         PASS [   0.402s] (201/285) codex-hepta-memory local_turn_binding::tests::mismatched_store_or_fence_is_rejected
+2026-12-01T08:18:15.0117640Z         PASS [   0.174s] (202/285) codex-hepta-memory logical_turn_registry_tests::evidence_blocks_expired_takeover
+2026-12-01T08:18:15.0119510Z         PASS [   0.292s] (203/285) codex-hepta-memory logical_turn_registry_tests::concurrent_reservations_have_one_acquired_and_one_existing
+2026-12-01T08:18:15.0121570Z         PASS [   0.215s] (204/285) codex-hepta-memory logical_turn_registry_tests::expired_attempt_without_evidence_has_one_takeover_winner
+2026-12-01T08:18:15.0128190Z         PASS [   0.171s] (205/285) codex-hepta-memory logical_turn_registry_tests::expired_takeover_rejects_regressing_owner_epoch
+2026-12-01T08:18:15.0130200Z         PASS [   0.182s] (206/285) codex-hepta-memory logical_turn_registry_tests::identity_payload_mismatch_is_a_conflict_without_new_attempt
+2026-12-01T08:18:15.0132000Z         PASS [   0.178s] (207/285) codex-hepta-memory logical_turn_registry_tests::live_different_attempt_is_existing_in_flight_without_side_effects
+2026-12-01T08:18:15.0133700Z         PASS [   0.177s] (208/285) codex-hepta-memory logical_turn_registry_tests::logical_turn_inspection_missing_is_read_only
+2026-12-01T08:18:15.0135350Z         PASS [   0.383s] (209/285) codex-hepta-memory logical_turn_registry_tests::logical_turn_inspection_classifies_active_and_expired_evidence
+2026-12-01T08:18:15.0137660Z         PASS [   0.261s] (210/285) codex-hepta-memory logical_turn_registry_tests::logical_turn_inspection_observes_fresh_head_after_takeover
+2026-12-01T08:18:15.0139690Z         PASS [   0.179s] (211/285) codex-hepta-memory logical_turn_registry_tests::physical_attempt_identity_cannot_alias_another_logical_turn
+2026-12-01T08:18:15.0141700Z         PASS [   0.237s] (212/285) codex-hepta-memory logical_turn_registry_tests::logical_turn_inspection_reports_conflict_and_terminal_lease
+2026-12-01T08:18:15.0143310Z         PASS [   0.026s] (213/285) codex-hepta-memory logical_turn_registry_tests::registry_policy_is_explicitly_local_only
+2026-12-01T08:18:15.0149310Z         PASS [   0.030s] (214/285) codex-hepta-memory logical_turn_registry_tests::request_validation_rejects_zero_fences_and_bad_digests
+2026-12-01T08:18:15.0151170Z         PASS [   0.187s] (215/285) codex-hepta-memory logical_turn_registry_tests::reserve_and_exact_replay_are_one_row
+2026-12-01T08:18:15.0152790Z         PASS [   0.257s] (216/285) codex-hepta-memory logical_turn_registry_tests::takeover_fault_rolls_back_lease_and_registry_rows
+2026-12-01T08:18:15.0154840Z         PASS [   0.306s] (217/285) codex-hepta-memory logical_turn_registry_tests::takeover_reopens_with_historical_witness_and_fences_old_handle
+2026-12-01T08:18:15.0156640Z         PASS [   0.236s] (218/285) codex-hepta-memory logical_turn_registry_tests::tampered_registry_digest_is_rejected_on_reopen
+2026-12-01T08:18:15.0158210Z         PASS [   0.026s] (219/285) codex-hepta-memory memory_admission::tests::candidate_origin_never_maps_to_explicit_directive
+2026-12-01T08:18:15.0165190Z         PASS [   0.190s] (220/285) codex-hepta-memory memory_admission::tests::admission_persists_provisional_without_kg_facts
+2026-12-01T08:18:15.0166870Z         PASS [   0.027s] (221/285) codex-hepta-memory model_receipt_tests::model_receipt_chain_gap_and_parent_rejections_are_atomic
+2026-12-01T08:18:15.0168570Z         PASS [   0.026s] (222/285) codex-hepta-memory model_receipt_tests::model_receipt_chain_round_trips_and_binds_exact_predecessor
+2026-12-01T08:18:15.0171120Z         PASS [   0.236s] (223/285) codex-hepta-memory memory_admission::tests::verification_requires_explicit_content_bound_evidence_and_cas
+2026-12-01T08:18:15.0172860Z         PASS [   0.025s] (224/285) codex-hepta-memory model_receipt_tests::model_receipt_rejects_unknown_json_authority_and_digest_tampering
+2026-12-01T08:18:15.0174540Z         PASS [   0.026s] (225/285) codex-hepta-memory model_receipt_tests::model_receipt_requires_root_and_child_parent_shapes
+2026-12-01T08:18:15.0180270Z         PASS [   0.029s] (226/285) codex-hepta-memory model_receipt_tests::model_receipt_round_trips_with_explicit_shadow_claim_status
+2026-12-01T08:18:15.0182220Z         PASS [   0.025s] (227/285) codex-hepta-memory neuron_proposal::tests::no_change_is_an_explicit_abstain_and_never_an_execution_instruction
+2026-12-01T08:18:15.0183990Z         PASS [   0.025s] (228/285) codex-hepta-memory neuron_proposal::tests::position_scope_and_tamper_validation_are_fail_closed
+2026-12-01T08:18:15.0185690Z         PASS [   0.026s] (229/285) codex-hepta-memory neuron_proposal::tests::proposal_is_deterministic_and_feature_order_is_contractual
+2026-12-01T08:18:15.0187650Z         PASS [   0.177s] (230/285) codex-hepta-memory production_cognitive_source_target::tests::destination_recomputes_full_semantics_and_deduplicates_exact_replay
+2026-12-01T08:18:15.0190360Z         PASS [   0.188s] (231/285) codex-hepta-memory production_cognitive_source_target::tests::predecessor_mismatch_is_deterministic_not_applied_inside_destination_transaction
+2026-12-01T08:18:15.0192660Z         PASS [   0.358s] (232/285) codex-hepta-memory production_cognitive_source_target::tests::full_durable_final_use_slice_reconciles_lost_ack_without_redispatch
+2026-12-01T08:18:15.0194870Z         PASS [   0.289s] (233/285) codex-hepta-memory production_cognitive_source_target::tests::terminal_journal_tests::invalid_terminal_observation_cannot_publish_a_bare_terminal_flag
+2026-12-01T08:18:15.0197330Z         PASS [   0.468s] (234/285) codex-hepta-memory production_writer::final_use_dispatch_tests::durable_dispatch_claim_is_idempotent_and_renewable_before_entry
+2026-12-01T08:18:15.0199960Z         PASS [   0.743s] (235/285) codex-hepta-memory production_cognitive_source_target::tests::terminal_journal_tests::terminal_reconciliation_retains_rejection_reason_and_exact_request_binding
+2026-12-01T08:18:15.0202690Z         PASS [   0.320s] (236/285) codex-hepta-memory production_writer::final_use_dispatch_tests::final_use_is_consumed_at_target_entry_and_binding_mismatch_never_calls_target
+2026-12-01T08:18:15.0204940Z         PASS [   0.412s] (237/285) codex-hepta-memory production_writer::final_use_dispatch_tests::queued_identity_survives_owner_handoff_and_dispatches_once_under_new_final_use
+2026-12-01T08:18:15.0206980Z         PASS [   0.027s] (238/285) codex-hepta-memory production_writer::reconciliation_cursor::tests::concurrent_snapshot_has_exactly_one_reservation
+2026-12-01T08:18:15.0209170Z         PASS [   0.026s] (239/285) codex-hepta-memory production_writer::reconciliation_cursor::tests::poisoned_cursor_rejects_snapshot_and_publication
+2026-12-01T08:18:15.0211440Z         PASS [   0.025s] (240/285) codex-hepta-memory production_writer::reconciliation_cursor::tests::stale_scope_cannot_overwrite_empty_discovery_or_wrap
+2026-12-01T08:18:15.0213440Z         PASS [   0.336s] (241/285) codex-hepta-memory production_writer::final_use_dispatch_tests::repeated_reconciliation_visits_later_indeterminate_operations
+2026-12-01T08:18:15.0215610Z         PASS [   0.194s] (242/285) codex-hepta-memory production_writer::tests::active_lease_cannot_reopen_under_a_different_grant_with_same_token
+2026-12-01T08:18:15.0217870Z         PASS [   0.304s] (243/285) codex-hepta-memory production_writer::tests::concurrent_dispatchers_have_one_durable_claim_and_one_target_call
+2026-12-01T08:18:15.0224120Z         PASS [   0.264s] (244/285) codex-hepta-memory production_writer::tests::crash_after_target_send_reopens_as_indeterminate_and_cannot_redispatch
+2026-12-01T08:18:15.0227050Z         PASS [   0.190s] (245/285) codex-hepta-memory production_writer::tests::dispatch_claim_rejects_unbound_or_malformed_operation_digest
+2026-12-01T08:18:15.0228990Z         PASS [   0.169s] (246/285) codex-hepta-memory production_writer::tests::expired_or_rebound_authority_cannot_open_a_writer
+2026-12-01T08:18:15.0230650Z         PASS [   0.176s] (247/285) codex-hepta-memory production_writer::tests::forged_queue_receipt_cannot_substitute_provider_payload_or_topic
+2026-12-01T08:18:15.0232500Z         PASS [   0.167s] (248/285) codex-hepta-memory production_writer::tests::post_open_revocation_blocks_semantic_use_dispatch_and_reconcile
+2026-12-01T08:18:15.0234380Z         PASS [   0.176s] (249/285) codex-hepta-memory production_writer::tests::production_writer_requires_verifier_and_records_commit
+2026-12-01T08:18:15.0236120Z         PASS [   0.187s] (250/285) codex-hepta-memory production_writer::tests::recovery_does_not_release_production_lease_with_peer_pending
+2026-12-01T08:18:15.0237770Z         PASS [   0.172s] (251/285) codex-hepta-memory production_writer::tests::restart_reopens_exact_bound_lease_and_replays_queue
+2026-12-01T08:18:15.0239680Z         PASS [   2.360s] (252/285) codex-hepta-memory production_writer::takeover_regression_tests::expired_active_writer_is_terminalized_and_successor_reconciles_unknown_effect
+2026-12-01T08:18:15.0241880Z         PASS [   0.245s] (253/285) codex-hepta-memory production_writer::tests::second_writer_open_is_rejected_until_first_owner_drops
+2026-12-01T08:18:15.0243880Z         PASS [   0.219s] (254/285) codex-hepta-memory production_writer::tests::semantic_capability_requires_retained_live_verifier
+2026-12-01T08:18:15.0246010Z         PASS [   0.189s] (255/285) codex-hepta-memory production_writer::tests::unknown_target_outcome_is_indeterminate_and_replay_is_durable
+2026-12-01T08:18:15.0252230Z         PASS [   0.026s] (256/285) codex-hepta-memory recall::tests::candidate_input_order_does_not_change_result_or_observation_identity
+2026-12-01T08:18:15.0254020Z         PASS [   0.024s] (257/285) codex-hepta-memory recall::tests::candidate_set_digest_binds_all_typed_candidate_semantics
+2026-12-01T08:18:15.0255780Z         PASS [   0.024s] (258/285) codex-hepta-memory recall::tests::canonical_recall_digest_oracles_lock_single_and_double_sha_layers
+2026-12-01T08:18:15.0257630Z         PASS [   0.024s] (259/285) codex-hepta-memory recall::tests::context_window_ppm_is_deferred_to_the_attachment_seam
+2026-12-01T08:18:15.0259660Z         PASS [   0.477s] (260/285) codex-hepta-memory production_writer::tests::semantic_response_loss_restart_rejects_duplicate_and_preserves_committed_cut
+2026-12-01T08:18:15.0261640Z         PASS [   0.025s] (261/285) codex-hepta-memory recall::tests::empty_and_secret_like_queries_return_no_candidates_without_scanning
+2026-12-01T08:18:15.0263580Z         PASS [   0.026s] (262/285) codex-hepta-memory recall::tests::lifecycle_expiry_and_scope_authority_are_enforced_by_contract
+2026-12-01T08:18:15.0269600Z         PASS [   0.024s] (263/285) codex-hepta-memory recall::tests::malicious_summary_never_enters_observation
+2026-12-01T08:18:15.0271060Z         PASS [   0.028s] (264/285) codex-hepta-memory recall::tests::query_candidate_item_source_and_token_budgets_are_hard_bounds
+2026-12-01T08:18:15.0272520Z         PASS [   0.027s] (265/285) codex-hepta-memory recall::tests::ranking_ties_are_score_then_updated_then_memory_id
+2026-12-01T08:18:15.0273970Z         PASS [   0.028s] (266/285) codex-hepta-memory recall::tests::revision_binding_mismatch_and_duplicate_identity_fail_safely
+2026-12-01T08:18:15.0275890Z         PASS [   0.029s] (267/285) codex-hepta-memory recall::tests::secret_like_candidate_summary_is_excluded_without_leaking_content
+2026-12-01T08:18:15.0277440Z         PASS [   0.028s] (268/285) codex-hepta-memory recall::tests::unicode_tokenization_and_ppm_scoring_are_exact_integers
+2026-12-01T08:18:15.0283510Z         PASS [   0.031s] (269/285) codex-hepta-memory shadow_advisory::tests::bundle_is_deterministic_and_shadow_only
+2026-12-01T08:18:15.0289410Z         PASS [   0.027s] (270/285) codex-hepta-memory shadow_advisory::tests::negative_authority_flags_are_fail_closed
+2026-12-01T08:18:15.0291250Z         PASS [   0.023s] (271/285) codex-hepta-memory shadow_advisory::tests::policy_and_snapshot_binding_rejects_cross_plane_input
+2026-12-01T08:18:15.0293160Z         PASS [   0.027s] (272/285) codex-hepta-memory shadow_advisory::tests::recomputation_rejects_tampered_nested_decisions
+2026-12-01T08:18:15.0304170Z         PASS [   0.026s] (273/285) codex-hepta-memory shadow_advisory::tests::shared_epoch_binding_rejects_cross_plane_input
+2026-12-01T08:18:15.0310060Z         PASS [   0.027s] (274/285) codex-hepta-memory shadow_advisory::tests::standalone_validation_rejects_tampered_nested_authority
+2026-12-01T08:18:15.0311750Z         PASS [   0.027s] (275/285) codex-hepta-memory shadow_model_runtime::tests::authority_and_fence_fail_closed
+2026-12-01T08:18:15.0313110Z         PASS [   0.026s] (276/285) codex-hepta-memory shadow_model_runtime::tests::cross_snapshot_receipt_is_rejected
+2026-12-01T08:18:15.0319220Z         PASS [   0.027s] (277/285) codex-hepta-memory shadow_model_runtime::tests::fence_digest_changes_with_each_identity_field
+2026-12-01T08:18:15.0328510Z         PASS [   0.027s] (278/285) codex-hepta-memory shadow_model_runtime::tests::model_and_policy_cross_bindings_are_rejected
+2026-12-01T08:18:15.0330170Z         PASS [   0.029s] (279/285) codex-hepta-memory shadow_model_runtime::tests::model_receipt_input_and_fence_are_exactly_bound
+2026-12-01T08:18:15.0332220Z         PASS [   0.025s] (280/285) codex-hepta-memory shadow_model_runtime::tests::schema_gaps_remain_explicit_and_unknown_fields_reject
+2026-12-01T08:18:15.0334280Z         PASS [   0.028s] (281/285) codex-hepta-memory shadow_model_runtime::tests::snapshot_and_receipt_bind_deterministically
+2026-12-01T08:18:15.0335770Z         PASS [   0.026s] (282/285) codex-hepta-memory shadow_model_runtime::tests::snapshot_digest_tampering_is_rejected
+2026-12-01T08:18:15.0341890Z         PASS [   0.274s] (283/285) codex-hepta-memory shared_experience::tests::last_active_revision_can_be_revoked_and_stays_revoked_after_restart
+2026-12-01T08:18:15.0343990Z         PASS [   0.454s] (284/285) codex-hepta-memory shared_experience::tests::independent_agents_share_only_declared_use_and_current_evidence
+2026-12-01T08:18:15.0345840Z         PASS [   0.296s] (285/285) codex-hepta-memory shared_experience::tests::migration_rebuilds_exact_schema_and_source_withdrawal_never_reopens_use
+2026-12-01T08:18:15.0369650Z ────────────
+2026-12-01T08:18:15.0370390Z      Summary [  46.306s] 285 tests run: 285 passed, 7 skipped
+2026-12-01T08:18:15.0371030Z 
+2026-12-01T08:21:36.1101460Z {"name": "scoped-fix", "argv": ["just", "fix", "-p", "codex-hepta-memory"], "exit_code": 0, "wall_seconds": 201.06385884799988, "child_cpu_seconds": 369.6187279999998}
+2026-12-01T08:21:36.1102940Z .0
+2026-12-01T08:21:36.1103250Z     Checking gix-command v0.9.2
+2026-12-01T08:21:36.1103670Z     Checking chardetng v0.1.17
+2026-12-01T08:21:36.1104650Z     Checking codex-extension-items v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/ext/items)
+2026-12-01T08:21:36.1106810Z     Checking codex-utils-redacted-string v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/utils/redacted-string)
+2026-12-01T08:21:36.1108200Z     Checking clru v0.6.3
+2026-12-01T08:21:36.1108710Z     Checking gix-packetline v0.21.5
+2026-12-01T08:21:36.1109170Z     Checking gix-glob v0.26.1
+2026-12-01T08:21:36.1109580Z     Checking gix-url v0.36.2
+2026-12-01T08:21:36.1110680Z     Checking codex-async-utils v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/async-utils)
+2026-12-01T08:21:36.1112030Z     Checking quick-xml v0.41.0
+2026-12-01T08:21:36.1112460Z     Checking wildmatch v2.6.1
+2026-12-01T08:21:36.1113040Z     Checking sys-locale v0.3.2
+2026-12-01T08:21:36.1113470Z     Checking gix-transport v0.57.2
+2026-12-01T08:21:36.1113980Z     Checking gix-pack v0.70.0
+2026-12-01T08:21:36.1116000Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1117380Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:204:55
+2026-12-01T08:21:36.1118950Z     |
+2026-12-01T08:21:36.1119780Z 204 |     use time::format_description::BorrowedFormatItem::Literal;
+2026-12-01T08:21:36.1120530Z     |                                                       ^^^^^^^
+2026-12-01T08:21:36.1121020Z     |
+2026-12-01T08:21:36.1121930Z     = note: `#[warn(deprecated)]` on by default
+2026-12-01T08:21:36.1122290Z 
+2026-12-01T08:21:36.1123430Z warning: use of deprecated tuple variant `time::format_description::Component::Year`: use one of the various `Year*` components instead
+2026-12-01T08:21:36.1125060Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:208:52
+2026-12-01T08:21:36.1125930Z     |
+2026-12-01T08:21:36.1126510Z 208 |     const YEAR: BorrowedFormatItem<'_> = Component(Year({
+2026-12-01T08:21:36.1127280Z     |                                                    ^^^^
+2026-12-01T08:21:36.1127630Z 
+2026-12-01T08:21:36.1128330Z warning: use of deprecated struct `time::format_description::modifier::Year`: use one of the various `Year*` components instead
+2026-12-01T08:21:36.1129440Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:209:35
+2026-12-01T08:21:36.1130100Z     |
+2026-12-01T08:21:36.1130910Z 209 |         let mut value = modifier::Year::default();
+2026-12-01T08:21:36.1131450Z     |                                   ^^^^
+2026-12-01T08:21:36.1131770Z 
+2026-12-01T08:21:36.1132550Z warning: use of deprecated unit variant `time::format_description::modifier::YearRepr::Full`: used only in the deprecated `Year` component
+2026-12-01T08:21:36.1133780Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:42
+2026-12-01T08:21:36.1134320Z     |
+2026-12-01T08:21:36.1134680Z 211 |         value.repr = modifier::YearRepr::Full;
+2026-12-01T08:21:36.1135190Z     |                                          ^^^^
+2026-12-01T08:21:36.1135520Z 
+2026-12-01T08:21:36.1136320Z warning: use of deprecated tuple variant `time::format_description::Component::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+2026-12-01T08:21:36.1137560Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:217:53
+2026-12-01T08:21:36.1138220Z     |
+2026-12-01T08:21:36.1138920Z 217 |     const MONTH: BorrowedFormatItem<'_> = Component(Month({
+2026-12-01T08:21:36.1139550Z     |                                                     ^^^^^
+2026-12-01T08:21:36.1139910Z 
+2026-12-01T08:21:36.1140650Z warning: use of deprecated struct `time::format_description::modifier::Month`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+2026-12-01T08:21:36.1141840Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:218:35
+2026-12-01T08:21:36.1142490Z     |
+2026-12-01T08:21:36.1142870Z 218 |         let mut value = modifier::Month::default();
+2026-12-01T08:21:36.1143400Z     |                                   ^^^^^
+2026-12-01T08:21:36.1143720Z 
+2026-12-01T08:21:36.1144550Z warning: use of deprecated unit variant `time::format_description::modifier::MonthRepr::Numerical`: used only in the deprecated `Month` component
+2026-12-01T08:21:36.1145830Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:43
+2026-12-01T08:21:36.1146380Z     |
+2026-12-01T08:21:36.1146760Z 220 |         value.repr = modifier::MonthRepr::Numerical;
+2026-12-01T08:21:36.1147320Z     |                                           ^^^^^^^^^
+2026-12-01T08:21:36.1147660Z 
+2026-12-01T08:21:36.1148430Z warning: use of deprecated tuple variant `time::format_description::Component::Hour`: use `Hour12` or `Hour24` instead
+2026-12-01T08:21:36.1150080Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:231:52
+2026-12-01T08:21:36.1150970Z     |
+2026-12-01T08:21:36.1151510Z 231 |     const HOUR: BorrowedFormatItem<'_> = Component(Hour({
+2026-12-01T08:21:36.1152490Z     |                                                    ^^^^
+2026-12-01T08:21:36.1153020Z 
+2026-12-01T08:21:36.1154430Z warning: use of deprecated struct `time::format_description::modifier::Hour`: use `Hour12` or `Hour24` instead
+2026-12-01T08:21:36.1155480Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:232:35
+2026-12-01T08:21:36.1156020Z     |
+2026-12-01T08:21:36.1156390Z 232 |         let mut value = modifier::Hour::default();
+2026-12-01T08:21:36.1156910Z     |                                   ^^^^
+2026-12-01T08:21:36.1157220Z 
+2026-12-01T08:21:36.1158120Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1159710Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:272:13
+2026-12-01T08:21:36.1160260Z     |
+2026-12-01T08:21:36.1160560Z 272 |             Literal(b"-"),
+2026-12-01T08:21:36.1160950Z     |             ^^^^^^^
+2026-12-01T08:21:36.1161180Z 
+2026-12-01T08:21:36.1162090Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1163450Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:274:13
+2026-12-01T08:21:36.1163990Z     |
+2026-12-01T08:21:36.1164290Z 274 |             Literal(b"-"),
+2026-12-01T08:21:36.1164680Z     |             ^^^^^^^
+2026-12-01T08:21:36.1165140Z 
+2026-12-01T08:21:36.1166160Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1167830Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:276:23
+2026-12-01T08:21:36.1168750Z     |
+2026-12-01T08:21:36.1169200Z 276 |             Optional(&Literal(b" ")),
+2026-12-01T08:21:36.1196520Z     |                       ^^^^^^^
+2026-12-01T08:21:36.1196840Z 
+2026-12-01T08:21:36.1197760Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1199110Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:277:23
+2026-12-01T08:21:36.1199650Z     |
+2026-12-01T08:21:36.1199990Z 277 |             Optional(&Literal(b"T")),
+2026-12-01T08:21:36.1200440Z     |                       ^^^^^^^
+2026-12-01T08:21:36.1200860Z 
+2026-12-01T08:21:36.1201780Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1203240Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:279:13
+2026-12-01T08:21:36.1203810Z     |
+2026-12-01T08:21:36.1204100Z 279 |             Literal(b":"),
+2026-12-01T08:21:36.1204500Z     |             ^^^^^^^
+2026-12-01T08:21:36.1204740Z 
+2026-12-01T08:21:36.1205650Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1207020Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:281:23
+2026-12-01T08:21:36.1207570Z     |
+2026-12-01T08:21:36.1207890Z 281 |             Optional(&Literal(b":")),
+2026-12-01T08:21:36.1208350Z     |                       ^^^^^^^
+2026-12-01T08:21:36.1208630Z 
+2026-12-01T08:21:36.1209530Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1210890Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:283:23
+2026-12-01T08:21:36.1211450Z     |
+2026-12-01T08:21:36.1211780Z 283 |             Optional(&Literal(b".")),
+2026-12-01T08:21:36.1212420Z     |                       ^^^^^^^
+2026-12-01T08:21:36.1212870Z 
+2026-12-01T08:21:36.1213790Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1215480Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:286:23
+2026-12-01T08:21:36.1216040Z     |
+2026-12-01T08:21:36.1216350Z 286 |             Optional(&Literal(b":")),
+2026-12-01T08:21:36.1216810Z     |                       ^^^^^^^
+2026-12-01T08:21:36.1217630Z 
+2026-12-01T08:21:36.1218560Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1220140Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:294:13
+2026-12-01T08:21:36.1221040Z     |
+2026-12-01T08:21:36.1221690Z 294 |             Literal(b"-"),
+2026-12-01T08:21:36.1222150Z     |             ^^^^^^^
+2026-12-01T08:21:36.1222690Z 
+2026-12-01T08:21:36.1224330Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1226170Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:296:13
+2026-12-01T08:21:36.1227270Z     |
+2026-12-01T08:21:36.1227700Z 296 |             Literal(b"-"),
+2026-12-01T08:21:36.1228290Z     |             ^^^^^^^
+2026-12-01T08:21:36.1228660Z 
+2026-12-01T08:21:36.1230420Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1231900Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:298:13
+2026-12-01T08:21:36.1232620Z     |
+2026-12-01T08:21:36.1232920Z 298 |             Literal(b" "),
+2026-12-01T08:21:36.1233310Z     |             ^^^^^^^
+2026-12-01T08:21:36.1233550Z 
+2026-12-01T08:21:36.1234470Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1235830Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:300:13
+2026-12-01T08:21:36.1236380Z     |
+2026-12-01T08:21:36.1236670Z 300 |             Literal(b":"),
+2026-12-01T08:21:36.1237060Z     |             ^^^^^^^
+2026-12-01T08:21:36.1237290Z 
+2026-12-01T08:21:36.1238520Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1239900Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:302:23
+2026-12-01T08:21:36.1240450Z     |
+2026-12-01T08:21:36.1240760Z 302 |             Optional(&Literal(b":")),
+2026-12-01T08:21:36.1241220Z     |                       ^^^^^^^
+2026-12-01T08:21:36.1241500Z 
+2026-12-01T08:21:36.1242420Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1243990Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:304:23
+2026-12-01T08:21:36.1251190Z     |
+2026-12-01T08:21:36.1251790Z 304 |             Optional(&Literal(b".")),
+2026-12-01T08:21:36.1252270Z     |                       ^^^^^^^
+2026-12-01T08:21:36.1252550Z 
+2026-12-01T08:21:36.1253770Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1255160Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:306:23
+2026-12-01T08:21:36.1255720Z     |
+2026-12-01T08:21:36.1256030Z 306 |             Optional(&Literal(b"Z")),
+2026-12-01T08:21:36.1256490Z     |                       ^^^^^^^
+2026-12-01T08:21:36.1256770Z 
+2026-12-01T08:21:36.1258170Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1259570Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:313:13
+2026-12-01T08:21:36.1260100Z     |
+2026-12-01T08:21:36.1260400Z 313 |             Literal(b"-"),
+2026-12-01T08:21:36.1260780Z     |             ^^^^^^^
+2026-12-01T08:21:36.1261010Z 
+2026-12-01T08:21:36.1262080Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1263510Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:315:13
+2026-12-01T08:21:36.1264050Z     |
+2026-12-01T08:21:36.1264810Z 315 |             Literal(b"-"),
+2026-12-01T08:21:36.1265230Z     |             ^^^^^^^
+2026-12-01T08:21:36.1265450Z 
+2026-12-01T08:21:36.1266340Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1267670Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:317:13
+2026-12-01T08:21:36.1268210Z     |
+2026-12-01T08:21:36.1268730Z 317 |             Literal(b"T"),
+2026-12-01T08:21:36.1269120Z     |             ^^^^^^^
+2026-12-01T08:21:36.1269340Z 
+2026-12-01T08:21:36.1270240Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1271640Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:319:13
+2026-12-01T08:21:36.1272190Z     |
+2026-12-01T08:21:36.1272480Z 319 |             Literal(b":"),
+2026-12-01T08:21:36.1272860Z     |             ^^^^^^^
+2026-12-01T08:21:36.1273100Z 
+2026-12-01T08:21:36.1274000Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1275500Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:321:23
+2026-12-01T08:21:36.1276040Z     |
+2026-12-01T08:21:36.1276360Z 321 |             Optional(&Literal(b":")),
+2026-12-01T08:21:36.1276810Z     |                       ^^^^^^^
+2026-12-01T08:21:36.1277090Z 
+2026-12-01T08:21:36.1278000Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1279360Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:323:23
+2026-12-01T08:21:36.1279900Z     |
+2026-12-01T08:21:36.1280240Z 323 |             Optional(&Literal(b".")),
+2026-12-01T08:21:36.1280690Z     |                       ^^^^^^^
+2026-12-01T08:21:36.1280960Z 
+2026-12-01T08:21:36.1282100Z warning: use of deprecated tuple variant `time::format_description::BorrowedFormatItem::Literal`: use `StringLiteral` instead; raw bytes are not recommended
+2026-12-01T08:21:36.1283480Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:325:23
+2026-12-01T08:21:36.1284040Z     |
+2026-12-01T08:21:36.1284360Z 325 |             Optional(&Literal(b"Z")),
+2026-12-01T08:21:36.1284820Z     |                       ^^^^^^^
+2026-12-01T08:21:36.1285100Z 
+2026-12-01T08:21:36.1285870Z warning: use of deprecated field `time::format_description::modifier::Year::padding`: use one of the various `Year*` components instead
+2026-12-01T08:21:36.1287060Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:210:9
+2026-12-01T08:21:36.1287600Z     |
+2026-12-01T08:21:36.1287970Z 210 |         value.padding = modifier::Padding::Zero;
+2026-12-01T08:21:36.1288480Z     |         ^^^^^^^^^^^^^
+2026-12-01T08:21:36.1288720Z 
+2026-12-01T08:21:36.1289440Z warning: use of deprecated field `time::format_description::modifier::Year::repr`: use one of the various `Year*` components instead
+2026-12-01T08:21:36.1290610Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:211:9
+2026-12-01T08:21:36.1291150Z     |
+2026-12-01T08:21:36.1291510Z 211 |         value.repr = modifier::YearRepr::Full;
+2026-12-01T08:21:36.1292000Z     |         ^^^^^^^^^^
+2026-12-01T08:21:36.1292230Z 
+2026-12-01T08:21:36.1293010Z warning: use of deprecated field `time::format_description::modifier::Year::iso_week_based`: use one of the various `Year*` components instead
+2026-12-01T08:21:36.1294230Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:212:9
+2026-12-01T08:21:36.1294770Z     |
+2026-12-01T08:21:36.1295090Z 212 |         value.iso_week_based = false;
+2026-12-01T08:21:36.1295540Z     |         ^^^^^^^^^^^^^^^^^^^^
+2026-12-01T08:21:36.1295810Z 
+2026-12-01T08:21:36.1296610Z warning: use of deprecated field `time::format_description::modifier::Year::sign_is_mandatory`: use one of the various `Year*` components instead
+2026-12-01T08:21:36.1298250Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:213:9
+2026-12-01T08:21:36.1298950Z     |
+2026-12-01T08:21:36.1299270Z 213 |         value.sign_is_mandatory = false;
+2026-12-01T08:21:36.1299740Z     |         ^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T08:21:36.1300120Z 
+2026-12-01T08:21:36.1301140Z warning: use of deprecated field `time::format_description::modifier::Month::padding`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+2026-12-01T08:21:36.1302600Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:219:9
+2026-12-01T08:21:36.1303130Z     |
+2026-12-01T08:21:36.1303500Z 219 |         value.padding = modifier::Padding::Zero;
+2026-12-01T08:21:36.1303990Z     |         ^^^^^^^^^^^^^
+2026-12-01T08:21:36.1304240Z 
+2026-12-01T08:21:36.1304990Z warning: use of deprecated field `time::format_description::modifier::Month::repr`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+2026-12-01T08:21:36.1306170Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:220:9
+2026-12-01T08:21:36.1306770Z     |
+2026-12-01T08:21:36.1307170Z 220 |         value.repr = modifier::MonthRepr::Numerical;
+2026-12-01T08:21:36.1307690Z     |         ^^^^^^^^^^
+2026-12-01T08:21:36.1307910Z 
+2026-12-01T08:21:36.1308730Z warning: use of deprecated field `time::format_description::modifier::Month::case_sensitive`: use `MonthShort`, `MonthLong`, or `MonthNumeric` instead
+2026-12-01T08:21:36.1309970Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:221:9
+2026-12-01T08:21:36.1310500Z     |
+2026-12-01T08:21:36.1310820Z 221 |         value.case_sensitive = true;
+2026-12-01T08:21:36.1311260Z     |         ^^^^^^^^^^^^^^^^^^^^
+2026-12-01T08:21:36.1311530Z 
+2026-12-01T08:21:36.1312150Z warning: use of deprecated field `time::format_description::modifier::Hour::padding`: use `Hour12` or `Hour24` instead
+2026-12-01T08:21:36.1313200Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:233:9
+2026-12-01T08:21:36.1313730Z     |
+2026-12-01T08:21:36.1314090Z 233 |         value.padding = modifier::Padding::Zero;
+2026-12-01T08:21:36.1314590Z     |         ^^^^^^^^^^^^^
+2026-12-01T08:21:36.1314830Z 
+2026-12-01T08:21:36.1315490Z warning: use of deprecated field `time::format_description::modifier::Hour::is_12_hour_clock`: use `Hour12` or `Hour24` instead
+2026-12-01T08:21:36.1316580Z    --> third_party/sqlx-sqlite-0.9.0/src/types/time.rs:234:9
+2026-12-01T08:21:36.1317110Z     |
+2026-12-01T08:21:36.1317420Z 234 |         value.is_12_hour_clock = false;
+2026-12-01T08:21:36.1317890Z     |         ^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T08:21:36.1318160Z 
+2026-12-01T08:21:36.1318360Z warning: `sqlx-sqlite` (lib) generated 40 warnings
+2026-12-01T08:21:36.1318880Z     Checking ed25519-dalek v2.2.0
+2026-12-01T08:21:36.1319770Z     Checking codex-protocol v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/protocol)
+2026-12-01T08:21:36.1320730Z     Checking filedescriptor v0.8.3
+2026-12-01T08:21:36.1321170Z     Checking gix-revision v0.45.0
+2026-12-01T08:21:36.1321600Z     Checking gix-shallow v0.12.1
+2026-12-01T08:21:36.1322020Z     Checking hashlink v0.11.0
+2026-12-01T08:21:36.1322440Z     Checking gix-config-value v0.18.1
+2026-12-01T08:21:36.1322910Z     Checking crossbeam-queue v0.3.12
+2026-12-01T08:21:36.1323370Z     Checking futures-intrusive v0.5.0
+2026-12-01T08:21:36.1323820Z     Checking serial2 v0.2.33
+2026-12-01T08:21:36.1324220Z     Checking unicode-bom v2.0.3
+2026-12-01T08:21:36.1324640Z     Checking downcast-rs v1.2.1
+2026-12-01T08:21:36.1325080Z     Checking portable-pty v0.9.0
+2026-12-01T08:21:36.1325500Z     Checking gix-config v0.56.0
+2026-12-01T08:21:36.1325930Z     Checking gix-protocol v0.61.0
+2026-12-01T08:21:36.1326350Z     Checking sqlx-core v0.9.0
+2026-12-01T08:21:36.1326770Z     Checking gix-refspec v0.41.0
+2026-12-01T08:21:36.1327770Z     Checking codex-hepta-contracts v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/hepta-contracts)
+2026-12-01T08:21:36.1328840Z     Checking gix-odb v0.80.0
+2026-12-01T08:21:36.1329240Z     Checking gix-discover v0.51.0
+2026-12-01T08:21:36.1330020Z     Checking gix-traverse v0.57.0
+2026-12-01T08:21:36.1330470Z     Checking libsqlite3-sys v0.39.1
+2026-12-01T08:21:36.1330920Z     Checking gix-diff v0.63.0
+2026-12-01T08:21:36.1331310Z     Checking atoi v2.0.0
+2026-12-01T08:21:36.1332280Z     Checking sqlx-sqlite v0.9.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/third_party/sqlx-sqlite-0.9.0)
+2026-12-01T08:21:36.1333510Z warning: `sqlx-sqlite` (lib) generated 40 warnings (40 duplicates)
+2026-12-01T08:21:36.1334300Z     Checking gix v0.83.0
+2026-12-01T08:21:36.1335170Z     Checking codex-utils-pty v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/utils/pty)
+2026-12-01T08:21:36.1336130Z     Checking similar v2.7.0
+2026-12-01T08:21:36.1336530Z     Checking sqlx v0.9.0
+2026-12-01T08:21:36.1337580Z     Checking codex-hepta-cognitive-types v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/hepta-cognitive-types)
+2026-12-01T08:21:36.1339250Z     Checking codex-file-system v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/file-system)
+2026-12-01T08:21:36.1340720Z     Checking codex-git-utils v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/git-utils)
+2026-12-01T08:21:36.1342110Z     Checking codex-history v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/history)
+2026-12-01T08:21:36.1343700Z     Checking codex-hepta-prompt-registry v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/hepta-prompt-registry)
+2026-12-01T08:21:36.1345260Z     Checking codex-state v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/state)
+2026-12-01T08:21:36.1346150Z     Checking yansi v1.0.1
+2026-12-01T08:21:36.1346520Z     Checking diff v0.1.13
+2026-12-01T08:21:36.1346920Z     Checking pretty_assertions v1.4.1
+2026-12-01T08:21:36.1347820Z     Checking codex-hepta-kg v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/hepta-kg)
+2026-12-01T08:21:36.1349540Z     Checking codex-hepta-memory-retrieval v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/hepta-memory-retrieval)
+2026-12-01T08:21:36.1351360Z     Checking codex-hepta-cognitive-read v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/hepta-cognitive-read)
+2026-12-01T08:21:36.1353010Z     Checking codex-hepta-paths v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/hepta-paths)
+2026-12-01T08:21:36.1354710Z     Checking codex-hepta-memory-federation v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/hepta-memory-federation)
+2026-12-01T08:21:36.1356640Z     Checking codex-hepta-operations v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/hepta-operations)
+2026-12-01T08:21:36.1358300Z     Checking codex-hepta-memory v0.0.0 (/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/hepta-memory)
+2026-12-01T08:21:36.1359440Z     Finished `dev` profile [unoptimized] target(s) in 3m 20s
+2026-12-01T08:21:36.1359880Z 
+2026-12-01T08:21:36.6214680Z {"name": "final-format", "argv": ["just", "fmt", "--base", "074ded102e56e8ffcf392756a1620528fc26c8d8"], "exit_code": 0, "wall_seconds": 0.5105069939997975, "child_cpu_seconds": 0.5369770000000926}
+2026-12-01T08:21:36.6215930Z 
+2026-12-01T08:21:36.6569120Z {"name": "diff-check", "argv": ["git", "diff", "--check"], "exit_code": 0, "wall_seconds": 0.03355727400003161, "child_cpu_seconds": 0.0503129999998464}
+2026-12-01T08:21:36.6573460Z 
+2026-12-01T08:21:37.0233410Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-01T08:21:37.0234320Z with:
+2026-12-01T08:21:37.0234730Z   name: memory-fanout-macos-15-intel-46603605845-1
+2026-12-01T08:21:37.0235740Z   path: /Users/runner/work/_temp/memory-fanout-qualification/
+/Users/runner/work/_temp/memory-tmp-controls.log
+
+2026-12-01T08:21:37.0236730Z   include-hidden-files: true
+2026-12-01T08:21:37.0237150Z   if-no-files-found: error
+2026-12-01T08:21:37.0237540Z   retention-days: 30
+2026-12-01T08:21:37.0237900Z   compression-level: 6
+2026-12-01T08:21:37.0238270Z   overwrite: false
+2026-12-01T08:21:37.0238590Z env:
+2026-12-01T08:21:37.0239000Z   EXPECTED_SOURCE: b962415bdf78969537b8814fdef2b15ed02df789
+2026-12-01T08:21:37.0239560Z   CARGO_BUILD_JOBS: 2
+2026-12-01T08:21:37.0239920Z   CARGO_INCREMENTAL: 0
+2026-12-01T08:21:37.0240290Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T08:21:37.0240690Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T08:21:37.0241660Z   CARGO_TERM_COLOR: never
+2026-12-01T08:21:37.0242090Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T08:21:37.0242510Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-01T08:21:37.0242930Z ##[endgroup]
+2026-12-01T08:21:37.5471030Z (node:26184) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T08:21:37.5472620Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T08:21:37.5704860Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-01T08:21:37.5706900Z The least common ancestor is /Users/runner/work/_temp. This will be the root directory of the artifact
+2026-12-01T08:21:37.5707950Z With the provided path, there will be 38 files uploaded
+2026-12-01T08:21:37.5713580Z Artifact name is valid!
+2026-12-01T08:21:37.5714100Z Root directory input is valid!
+2026-12-01T08:21:38.0545820Z Beginning upload of artifact content to blob storage
+2026-12-01T08:21:38.1483990Z (node:26184) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T08:21:38.5817620Z Uploaded bytes 89981
+2026-12-01T08:21:38.6632320Z Finished uploading artifact content to blob storage!
+2026-12-01T08:21:38.6633660Z SHA256 digest of uploaded artifact zip is acadba26c9903086afaa3f8e0238cb9d1f3f5cd4215bf5bac8342de8cfa996bf
+2026-12-01T08:21:38.6634860Z Finalizing artifact upload
+2026-12-01T08:21:39.0628080Z Artifact memory-fanout-macos-15-intel-46603605845-1.zip successfully finalized. Artifact ID 15464884491
+2026-12-01T08:21:39.0629800Z Artifact memory-fanout-macos-15-intel-46603605845-1 has been successfully uploaded! Final size is 89981 bytes. Artifact ID is 15464884491
+2026-12-01T08:21:39.0639850Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46603605845/artifacts/15464884491
+2026-12-01T08:21:39.0967310Z Post job cleanup.
+2026-12-01T08:21:39.2418580Z [command]/usr/local/bin/git version
+2026-12-01T08:21:39.2510140Z git version 2.55.0
+2026-12-01T08:21:39.2545910Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/01966cf9-ec13-4288-8087-016db75fcf81/.gitconfig'
+2026-12-01T08:21:39.2560360Z Temporarily overriding HOME='/Users/runner/work/_temp/01966cf9-ec13-4288-8087-016db75fcf81' before making global git config changes
+2026-12-01T08:21:39.2561810Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T08:21:39.2566410Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/hepta-private-ci/hepta-private-ci/temporary-tools
+2026-12-01T08:21:39.2666170Z Removing SSH command configuration
+2026-12-01T08:21:39.2674680Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T08:21:39.2768260Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T08:21:39.4151370Z Removing HTTP extra header
+2026-12-01T08:21:39.4158120Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T08:21:39.4252300Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T08:21:39.5458790Z Removing includeIf entries pointing to credentials config files
+2026-12-01T08:21:39.5465990Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T08:21:39.5558620Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T08:21:39.6971030Z Post job cleanup.
+2026-12-01T08:21:39.8353040Z [command]/usr/local/bin/git version
+2026-12-01T08:21:39.8444180Z git version 2.55.0
+2026-12-01T08:21:39.8479970Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/2963d121-1baa-4c04-860d-af2a1754f6fb/.gitconfig'
+2026-12-01T08:21:39.8494140Z Temporarily overriding HOME='/Users/runner/work/_temp/2963d121-1baa-4c04-860d-af2a1754f6fb' before making global git config changes
+2026-12-01T08:21:39.8495640Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T08:21:39.8500590Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/hepta-private-ci/hepta-private-ci/subject
+2026-12-01T08:21:39.8592280Z Removing SSH command configuration
+2026-12-01T08:21:39.8600690Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T08:21:39.8712210Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T08:21:39.9929540Z Removing HTTP extra header
+2026-12-01T08:21:39.9936250Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T08:21:40.0041470Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T08:21:40.1261930Z Removing includeIf entries pointing to credentials config files
+2026-12-01T08:21:40.1269340Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T08:21:40.1361360Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T08:21:40.2882980Z Cleaning up orphan processes
+2026-12-01T08:21:40.5085110Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

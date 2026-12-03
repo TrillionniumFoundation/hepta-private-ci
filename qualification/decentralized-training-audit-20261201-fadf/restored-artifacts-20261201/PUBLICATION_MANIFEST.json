@@ -1,0 +1,408 @@
+{
+  "schema": "restored-fixed-original-ci-artifacts-v1",
+  "destination_prefix": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_scope": "Six fixed original artifacts; archived code, native tests, and models were not executed.",
+  "original_artifacts": [
+    {
+      "artifact_id": 15464863620,
+      "run_id": 46603605845,
+      "job_id": 142490688220,
+      "source": "b962415bdf78969537b8814fdef2b15ed02df789",
+      "tree": "891caaeab76e39c3cafc6f05cb0445df525cb6d3",
+      "kind": "memory",
+      "bytes": 90002,
+      "sha256": "37da39d1a0c3d5df0fda3f5e97a7ce7e7237d01289fd835c91e4d80bd590fde6",
+      "prefix": "memory-fanout-qualification/",
+      "outer_controls": "memory-tmp-controls.log",
+      "counts": {
+        "passed": 285,
+        "failed": 0,
+        "skipped": 7
+      },
+      "conclusion": "success"
+    },
+    {
+      "artifact_id": 15464884491,
+      "run_id": 46603605845,
+      "job_id": 142490688691,
+      "source": "b962415bdf78969537b8814fdef2b15ed02df789",
+      "tree": "891caaeab76e39c3cafc6f05cb0445df525cb6d3",
+      "kind": "memory",
+      "bytes": 89981,
+      "sha256": "acadba26c9903086afaa3f8e0238cb9d1f3f5cd4215bf5bac8342de8cfa996bf",
+      "prefix": "memory-fanout-qualification/",
+      "outer_controls": "memory-tmp-controls.log",
+      "counts": {
+        "passed": 285,
+        "failed": 0,
+        "skipped": 7
+      },
+      "conclusion": "success"
+    },
+    {
+      "artifact_id": 15463189801,
+      "run_id": 46597968325,
+      "job_id": 142477253682,
+      "source": "430017087f2d51e029365e38ae8c4de680f0b46b",
+      "tree": "cc8144dbb974f627b2a34bdfbfcc5d664e125c0a",
+      "kind": "session_windows",
+      "bytes": 2009611,
+      "sha256": "cf38fbcd0dda37da7ede8fb043ee6e7621d0e87f89a48b62437466702771f289",
+      "prefix": "",
+      "counts": {
+        "passed": 372,
+        "failed": 0,
+        "skipped": 23
+      },
+      "conclusion": "success"
+    },
+    {
+      "artifact_id": 15465075695,
+      "run_id": 46600152608,
+      "job_id": 142479074798,
+      "source": "801e66ce9ff484a4c3f2a656500471b96731b2ff",
+      "tree": "cc345f181b74f5562d490216b4295c50756652e9",
+      "kind": "pong",
+      "bytes": 756586,
+      "sha256": "754a314e741639cca350b95e4fe4f128fbfa89b5efb038ee8854b4d173467808",
+      "prefix": "",
+      "counts": {
+        "passed": 503,
+        "failed": 3,
+        "skipped": 3
+      },
+      "conclusion": "failure",
+      "cancelled_peer_job": 142479075093
+    },
+    {
+      "artifact_id": 15467330450,
+      "run_id": 46604757903,
+      "job_id": 142494606229,
+      "source": "06ea41c63e12037e5749622fab4f001027dd05b8",
+      "tree": "d27fd88f1144049cfd8d2d40786ec341c4555cfb",
+      "kind": "pong",
+      "bytes": 765156,
+      "sha256": "fb6c617ce30ea23b33f56bbb911a6a8df703027ff17b360245ece910daf2dbf4",
+      "prefix": "relay-pong-qualification/",
+      "outer_controls": "relay-tmp-controls.log",
+      "counts": {
+        "passed": 485,
+        "failed": 21,
+        "skipped": 3
+      },
+      "conclusion": "failure",
+      "cancelled_peer_job": 142494606716
+    },
+    {
+      "artifact_id": 15466208866,
+      "run_id": 46607025131,
+      "job_id": 142502282462,
+      "source": "fe0f0f58a22e9a96375501eb5b5993bcb9a4cdb5",
+      "tree": "a79acdabef1eac8b22efeb2b5a383d814d3ff4a8",
+      "kind": "skills",
+      "bytes": 1897379,
+      "sha256": "d9817a6555c1e575eb4b24567641f38e7ebd83f4a12cea64b62e4a25416e2eae",
+      "prefix": "",
+      "counts": {
+        "passed": 175,
+        "failed": 0,
+        "skipped": 0
+      },
+      "conclusion": "success"
+    }
+  ],
+  "local_directory": "/workspace/scratch/fadf42de35d0/qualification-artifact-readback-local",
+  "actual_readback": "All six independent local readback invocations exited 0. All source/manifest/byte checks completed.",
+  "api_byte_readback": "Every created GitHub blob SHA equals the independently computed local Git blob SHA. Large transfers were assembled from complete 600000-byte raw chunks; no truncated output was accepted.",
+  "git_scope": "Full git ls-tree -rz --full-tree path set equality and each git cat-file --batch blob verified. Memory retains its original selected-source scope. Fixed commit and full tree SHA in ARTIFACTS.json permit complete retrieval.",
+  "generated_comparison_tables": "Full per-file GIT_SOURCE_COMPARISON.json remains local and reproducible; receipts preserve its SHA256 and counts, not the complete generated table bytes.",
+  "format": {
+    "python_ast": "passed for actual verify_local.py and readback_io.py",
+    "prettier_version": "3.5.3",
+    "first_check": "README table alignment failed",
+    "readme_write_exit_code": 0,
+    "final_check_exit_code": 0,
+    "checked": [
+      "README.md",
+      "ARTIFACTS.json",
+      "GZIP_READBACK.json"
+    ],
+    "original_repository_just_fmt": "Not executed in this standalone evidence directory; integration owner runs original gates."
+  },
+  "independent_peer_review": "Research agent read all three core reader/config files and reported no blocking byte or scope issue; it executed no archive, native tests, or models.",
+  "original_results_preserved": true,
+  "blob_policy_exceptions_needed": [
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verified-15463189801/ORIGINAL.zip",
+      "sha": "cf3bd35ba2d0297a4256746f02033990483f877f",
+      "bytes": 2009611,
+      "sha256": "cf38fbcd0dda37da7ede8fb043ee6e7621d0e87f89a48b62437466702771f289",
+      "reason": "Complete immutable original CI artifact; exact path and content only."
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verified-15465075695/ORIGINAL.zip",
+      "sha": "bc8c23c50c9d7fde1f51ff2717645fe849bbd649",
+      "bytes": 756586,
+      "sha256": "754a314e741639cca350b95e4fe4f128fbfa89b5efb038ee8854b4d173467808",
+      "reason": "Complete immutable original CI artifact; exact path and content only."
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verified-15467330450/ORIGINAL.zip",
+      "sha": "05d25c07e465359772a046b05036b01c50a9d8b6",
+      "bytes": 765156,
+      "sha256": "fb6c617ce30ea23b33f56bbb911a6a8df703027ff17b360245ece910daf2dbf4",
+      "reason": "Complete immutable original CI artifact; exact path and content only."
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verified-15466208866/ORIGINAL.zip",
+      "sha": "f26867d9b314432c2e5791b39276862082e0c569",
+      "bytes": 1897379,
+      "sha256": "d9817a6555c1e575eb4b24567641f38e7ebd83f4a12cea64b62e4a25416e2eae",
+      "reason": "Complete immutable original CI artifact; exact path and content only."
+    }
+  ],
+  "entries": [
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verified-15464863620/ORIGINAL.zip",
+      "sha": "6f915ee3f4063900012e31140e7648b39a4127ae",
+      "bytes": 90002,
+      "sha256": "37da39d1a0c3d5df0fda3f5e97a7ce7e7237d01289fd835c91e4d80bd590fde6",
+      "artifact_id": 15464863620,
+      "run_id": 46603605845,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verified-15464884491/ORIGINAL.zip",
+      "sha": "9ba7a5a3ac40333a4b5110228e80878f512f865a",
+      "bytes": 89981,
+      "sha256": "acadba26c9903086afaa3f8e0238cb9d1f3f5cd4215bf5bac8342de8cfa996bf",
+      "artifact_id": 15464884491,
+      "run_id": 46603605845,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verified-15463189801/ORIGINAL.zip",
+      "sha": "cf3bd35ba2d0297a4256746f02033990483f877f",
+      "bytes": 2009611,
+      "sha256": "cf38fbcd0dda37da7ede8fb043ee6e7621d0e87f89a48b62437466702771f289",
+      "artifact_id": 15463189801,
+      "run_id": 46597968325,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verified-15465075695/ORIGINAL.zip",
+      "sha": "bc8c23c50c9d7fde1f51ff2717645fe849bbd649",
+      "bytes": 756586,
+      "sha256": "754a314e741639cca350b95e4fe4f128fbfa89b5efb038ee8854b4d173467808",
+      "artifact_id": 15465075695,
+      "run_id": 46600152608,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verified-15467330450/ORIGINAL.zip",
+      "sha": "05d25c07e465359772a046b05036b01c50a9d8b6",
+      "bytes": 765156,
+      "sha256": "fb6c617ce30ea23b33f56bbb911a6a8df703027ff17b360245ece910daf2dbf4",
+      "artifact_id": 15467330450,
+      "run_id": 46604757903,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verified-15466208866/ORIGINAL.zip",
+      "sha": "f26867d9b314432c2e5791b39276862082e0c569",
+      "bytes": 1897379,
+      "sha256": "d9817a6555c1e575eb4b24567641f38e7ebd83f4a12cea64b62e4a25416e2eae",
+      "artifact_id": 15466208866,
+      "run_id": 46607025131,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verify_local.py",
+      "sha": "fd9bfc235cb3b72f9ee47a0202a0170b73463f13",
+      "bytes": 16201,
+      "sha256": "686c034b582dfd7ec229f80f46af2fa3bfc643ed80ac73b047acc398351d7a7e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/readback_io.py",
+      "sha": "d0d3e3fd389a6db562fc8c35c6299890ccd1a565",
+      "bytes": 5285,
+      "sha256": "f859d42bef28cc62d45fd7bf809805a8af309e09b1e136995c640029bf3aaa57",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/ARTIFACTS.json",
+      "sha": "e3afe98988395db0c534d02f02ac662da3effe29",
+      "bytes": 3095,
+      "sha256": "0bede8f65a022bf40384557d07be607e21f78771525d58d43098b9b0075acbde",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verify_gzip_local.py",
+      "sha": "48ed68deef5b86b8b55a02f27b5034aba7cf1d23",
+      "bytes": 1877,
+      "sha256": "ff892f942f620dbac83ed9b43923f56089330f6602ae9a48236db915e21e456f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/GZIP_READBACK.json",
+      "sha": "da7cd0ebf889dc27fac5f0740d32e779311a607e",
+      "bytes": 754,
+      "sha256": "c6636527fc22fb40d32fd7de6dee77989baaec9ecd963f21ba69960ca60e4e01",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verified-15463189801/READBACK.json.gz",
+      "sha": "377d30c900a1153297182a05ea15d2d19329ad1c",
+      "bytes": 87313,
+      "sha256": "a51a94fc4140b98a3df758beb466894961096a7fad5291b98b634a85cebe7f13",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verified-15464863620/READBACK.json.gz",
+      "sha": "777578a0319dc35e073d8d30a85715297056bd35",
+      "bytes": 9983,
+      "sha256": "bc856ec15c6ffd20b1538ab5a60dda502bc72da3442edcc4b9df4db3d136a78c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verified-15464884491/READBACK.json.gz",
+      "sha": "8649feaa64fe8c0c43c1b91091e028ad45188423",
+      "bytes": 9987,
+      "sha256": "8d62418883e7a7eae50552c6649cbb305a362ac21a8157f3ec836b718aa085c1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verified-15465075695/READBACK.json.gz",
+      "sha": "3adf541da2b2824a39a6610dbd2e81245f2e33f6",
+      "bytes": 5099,
+      "sha256": "30ac9f5da5c4a64aa0e17e9b4d9805bc394bacd0faf410765b7c84b87df38744",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verified-15466208866/READBACK.json.gz",
+      "sha": "8b491a18515ba8d4ec0b430b5751942ff2997d92",
+      "bytes": 4971,
+      "sha256": "4594371ca0131b93e41672ac435136d0512ea3674fd22e9548e38f1766c772ac",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/verified-15467330450/READBACK.json.gz",
+      "sha": "01bdde1dee46323d59ff65a64604b5c6639eb175",
+      "bytes": 5975,
+      "sha256": "7ee28675c27bd18d8b45d3cf47a72b2b2c079910323ebfb50eb3e5b67cf30d0b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/metadata-46597968325.json.gz",
+      "sha": "7e24784d5d3eb06815c4347d43108461e34b09bd",
+      "bytes": 1006,
+      "sha256": "d28d61d137f74f79171cc7a9a2ae8ce358cb0b16bd3d98efe654d3dc5aed019a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/metadata-46600152608.json.gz",
+      "sha": "7ef6303e4912d71b1f2e1b4d3ec6ed7bd88a4a7c",
+      "bytes": 847,
+      "sha256": "195dc6f44d29b43c8c631b69c477dbae67b252b4ea0352dc85ce2cf5ac9fc665",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/metadata-46603605845.json.gz",
+      "sha": "b925628e320027fc9bb4faf4310efa23aab40d89",
+      "bytes": 1007,
+      "sha256": "959b38e8d4e37d4435b98c2ede28fc2d7062cb58af04d46d32103c14b4fed3ce",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/metadata-46604757903.json.gz",
+      "sha": "ec2a4197b320b3e1f44b3bb2d3ef255dfaf35cc0",
+      "bytes": 934,
+      "sha256": "0096004476b729982f25c7896ec07c93ff07aeb49916c98fd8f14fd42361eef8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/metadata-46607025131.json.gz",
+      "sha": "f001ce8291ecc3979bc3f44a6c4f846e4b56df48",
+      "bytes": 797,
+      "sha256": "19b53f8d083ad97ba08bd4fb69fb3caf9bbccbbc7710b121a022e63bf3a67a5f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/README.md",
+      "sha": "04dd13dfdaedd7e4c1156a2b4a6a80ab91daa044",
+      "bytes": 5415,
+      "sha256": "f7cea6c3c40be801241927bbd901b16196080bfa51528c310861acfc7ddd8444",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/readback_io.ORIGINAL.py.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 2031,
+      "sha256": "d5bcbec05cca37c375c07d3bd9499cb4656b50b9a5b344d60ee5caad1435cd03",
+      "sha": "ff1cd1dd04e11cf2d6679db182b53f46856dba36"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/ORIGINAL_PUBLICATION_MANIFEST.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 3808,
+      "sha256": "4043356378f95c9b34510279b451108db0d908117238b0acc5e42dafe269dbdf",
+      "sha": "6b36bd4765145181f5298655d69f16fe107423e3"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/ORIGINAL_WHITESPACE_GATE_FAILURE.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 377,
+      "sha256": "d87e92f9f82860d8b0aa1941111eece62ff6b32e67faecace245fe1ebc247487",
+      "sha": "8f0fb82cea9e0a728ba4fe9c723fac7c4d3e70c2"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/PRESENTATION_CORRECTION.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 989,
+      "sha256": "2131ecd3b1ad41f6b2902e1435ae204d63a92c4b1fa5fca8319de646dee9edac",
+      "sha": "85a738e0dcee73ab36a09b8347b5042a202f3dd0"
+    },
+    {
+      "path": "qualification/decentralized-training-audit-20261201-fadf/restored-artifacts-20261201/ORIGINAL_README.md.gz",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 2125,
+      "sha256": "81bad82e88ddea4f1524b0caf4daf3e2c94aab5aa41fd3373fab091174ec67bf",
+      "sha": "96920a87c4bcf1045685de4186b0a7e5e62128f1"
+    }
+  ],
+  "presentation_correction": {
+    "record": "PRESENTATION_CORRECTION.json",
+    "original_manifest": "ORIGINAL_PUBLICATION_MANIFEST.json.gz",
+    "scope": "Current publication bytes are described by this manifest. The original manifest and original executed helper are retained byte-for-byte in lossless containers. Original execution receipts and ZIPs are unchanged."
+  }
+}

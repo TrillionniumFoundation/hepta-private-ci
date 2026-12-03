@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.dev-native-owner-d5-terminal-evidence.v1",
+  "source_commit": "6d9b4a0b8befbb2a09d0377b0fc9744534a09125",
+  "source_tree": "1895e477c9ec08ec0771a3b204abb1bdc5175301",
+  "product_source": "74acb7ea4160a3d13d2a85880b61de6385626048",
+  "source_pr": 7919,
+  "qualification_pr": 7920,
+  "run": 46761523135,
+  "attempt": 1,
+  "job": 143051074235,
+  "job_started_at": "2026-12-01T22:37:09Z",
+  "job_completed_at": "2026-12-01T22:56:24Z",
+  "artifact": 15549076138,
+  "original_zip": {
+    "bytes": 2993591,
+    "sha256": "901e8483f54a0c5d6e0f2da5e964afc6e6e895a556c7ff0186bcbb2e203e89a4",
+    "git_blob": "fa16946b3bbedd9b7f777ee28a90da0cc5d76cc9"
+  },
+  "actual_qualification_status": "FAILED",
+  "actual_complete_readback_status": "PASSED",
+  "actual_independent_focused_readback_status": "PASSED",
+  "ordinary": {
+    "active": 1230,
+    "passed": 1230,
+    "failed": 0,
+    "original_ignored": 18,
+    "required_passed": 34,
+    "required_failed": 0
+  },
+  "explicit_parent0": "PASS: 1 passed, 0 failed, 0 ignored, 2 filtered",
+  "explicit_parent1": "FAIL: Context request limit 8 exceeds the unchanged service maximum 4",
+  "later_parent1_revoke_and_cold_checks": "NOT_REACHED",
+  "explicit_parents2_and3": "NOT_REACHED",
+  "fix_and_final_fmt_reached": false,
+  "native_prefix_scope": "Before the Context refusal, parent1 passed its two returned-record and current owner-head assertions. Those complete returned objects and cold-store bytes were not archived; the parent did not pass.",
+  "original_error": "Error: agentd protocol error: agentd rejected request (request_rejected): invalid agentd configuration: context requires a 1..2048 byte query and a 1..4 result limit",
+  "zip_members": 615,
+  "manifest_files": 612,
+  "selected_raw_git_sources": 568,
+  "pins": 91,
+  "source_expectation_provenance": "Selected paths retained from the prior artifact plus the seven new qualifier files; every current blob/size/mode is from the actual full current Git API tree. This selected metadata is not represented as the raw API response.",
+  "actual_full_git_api": {
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/1895e477c9ec08ec0771a3b204abb1bdc5175301?recursive=1",
+    "response": {
+      "bytes": 3655333,
+      "sha256": "f455bf5c9cde3f618823fee1fa0d0c0a11b388c8f3c85ea5bd00a181a6f5f96d",
+      "git_blob": "2a78466bb491a4101ad6821d2b2205202fff1699"
+    },
+    "local_original_gzip": "/tmp/hepta-owner-d5-qualifier-preparation-fadf-bg9n3imq/_preparation/PUBLICATION_FULL_TREE.json.gz"
+  },
+  "full_git_api_container_scope": "The full raw API response is not duplicated in this evidence set. Its exact immutable tree URL, nontruncation denominator and original response identity permit complete retrieval; every selected row is retained in SOURCE_GIT_INPUT.json.gz.",
+  "actual_full_tree_entries": 12777,
+  "actual_full_tree_truncated": false,
+  "frozen_binaries": {
+    "frozen": 49,
+    "initial": 6,
+    "initial_to_freeze_changed": [
+      "codex-hepta-agentd",
+      "hepta-agentd-browser",
+      "hepta-dev-memory-owner",
+      "hepta-infer-worker",
+      "test_final_use_issuer"
+    ],
+    "other_executable_bytes_retained": false,
+    "production_metadata_bindings": 5,
+    "retained_issuer": {
+      "bytes": 510480,
+      "git_blob": "220b5c4577139ffd225ea8044284335bcaab5eec",
+      "sha256": "64f858c05dcbd05718e232fb48f87283e74d974b93a73410a97d7fc0746dac40"
+    },
+    "test_metadata_bindings": 43,
+    "unchanged_after_complete_native_tests": true,
+    "unchanged_after_parent_0": true,
+    "unchanged_after_parent_1_failure": true
+  },
+  "reader": {
+    "bytes": 21542,
+    "sha256": "ed3804fd298759aea0919f7a260b2fc3f9c47cc3aca492880046abb621a3cbd5",
+    "git_blob": "532d3ff0bc228b87efd7960e2c0872fd5cac17a0"
+  },
+  "raw_readback": {
+    "bytes": 20295,
+    "sha256": "1b94a06ff33bcdb5f1e2ef0ae7562ff630fa035bb5a403f4f3aa54a406fa6936",
+    "git_blob": "572c53b2492a52337f55dd5ce33e933968aa93c0"
+  },
+  "root_focused_reader": {
+    "bytes": 6317,
+    "sha256": "8b1f0a0e0964208842cd62fbe9b4f40718c115bdf58ede3db9f9cc66a77fe8da",
+    "git_blob": "2bc3204d418a84513c8bd0895ba51ef3939dba95"
+  },
+  "root_focused_readback": {
+    "bytes": 1447,
+    "sha256": "d9cb879dc946a53e97bcd0dc222657ca64b2ad88f68897d4c4ee05ed841607e3",
+    "git_blob": "4fb1d8674e8cba7f32b9e086301619ef3d008513"
+  },
+  "raw_full_job_log": {
+    "bytes": 151417,
+    "sha256": "3731b1b76d5a3ae19e0d722c66ae45beb1c40d674f4b49357ddf33d59e292c3f",
+    "git_blob": "75a96bb625aaeff5987ffd042b2a201fdaf117cb"
+  },
+  "receiver_process": {
+    "host": "mac",
+    "job": "1a233d69b15-50d7-c85",
+    "state": "succeeded",
+    "exit_code": 0,
+    "purpose": "one fixed artifact download and readback only"
+  },
+  "prior_reader_corrections": [
+    "First complete reader compared identity-list fields to integer counts; corrected exact lengths and identity sets, original report unchanged.",
+    "First focused reader required matches for ignored inventory; corrected to the actual ignored mismatch reason, with active matches unchanged."
+  ],
+  "source_correction_scope": "The later context-limit fixture correction and history-recovery source #7923 plus D6 qualification #7925 are separate epochs. They do not change this failed result.",
+  "new_native_executions": 0,
+  "new_model_executions": 0,
+  "repeated_artifact_reader_executions": 0,
+  "repeated_downloads": 0,
+  "repeated_zip_uploads": 0,
+  "integration_scope": "Candidate for the existing audit branch only; no new evidence PR, workflow or native retry.",
+  "project_formatter_scope": "Final owning audit integration gates remain separate. New summary documents receive a scoped original locked-Prettier check; raw historical bytes and original readers are not rewritten.",
+  "limitations": [
+    "Linux artifact only; other platform and historical failures remain separate.",
+    "No archived code, model, native test or Memory write is executed by this reader.",
+    "Source scope is 568 selected raw files, not the whole repository dependency closure.",
+    "Parent 1 reached an invalid context limit after its prior assertions. Complete returned Memory records, owner head and cold database bytes from that successful prefix were not archived.",
+    "The later revoke/cold-memory checks of parent 1 and the wrong-cut and live-Worker parents did not run to completion. This is not a complete live chain or a native qualification pass."
+  ]
+}

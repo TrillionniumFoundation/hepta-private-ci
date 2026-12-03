@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "mode": "independent artifact-only peer readback; no model or source wrapper executed",
+  "zip_bytes": 4124017,
+  "zip_sha256": "071ca1b185bae337155517d0984624d6c103babfcfdaafa467615ced59ec934d",
+  "original_zip_members": 812,
+  "manifest_entries": 812,
+  "all_original_manifest_members_verified": 811,
+  "separate_source_recovery": {
+    "path": "SUBJECT_SOURCE/codex-rs/.cargo/config.toml",
+    "bytes": 634,
+    "git_blob": "8a6f2c11ee7afbb11f7033ef3390fb1c57b4cd44"
+  },
+  "actual_source_pins_verified": 335,
+  "paired_observations": 10,
+  "native_positive_forwards": {
+    "baseline": 763,
+    "helper": 763
+  },
+  "native_traps_per_arm": 10,
+  "original_crate_passed": 239,
+  "original_crate_skipped": 0,
+  "source_before_after_equal": true,
+  "no_tests_after_fix_fmt": true,
+  "train64": [
+    {
+      "batch": "train-64",
+      "phase": "cold",
+      "order": [
+        "helper",
+        "baseline"
+      ],
+      "arms": {
+        "baseline": {
+          "ffi_us_per_row": 82.01359375,
+          "outer_wall_ns": 82648427
+        },
+        "helper": {
+          "ffi_us_per_row": 61.118671875,
+          "outer_wall_ns": 82101543
+        }
+      },
+      "rust_driver_us_per_row": 12.133828125
+    },
+    {
+      "batch": "train-64",
+      "phase": "warm",
+      "order": [
+        "baseline",
+        "helper"
+      ],
+      "arms": {
+        "baseline": {
+          "ffi_us_per_row": 81.44689375,
+          "outer_wall_ns": 109868547
+        },
+        "helper": {
+          "ffi_us_per_row": 59.2352,
+          "outer_wall_ns": 101082747
+        }
+      },
+      "rust_driver_us_per_row": 11.89566875
+    }
+  ],
+  "scope": "One schedule only; FFI counts include helper calls. Rust comparison has a different validation boundary. No final, training, statistical speedup, or full-cost claim.",
+  "reader_preparation_note": "First ad hoc readback stopped with TypeError on JSON string timing; this reader explicitly parses those integer timing strings. No scientific execution occurred."
+}

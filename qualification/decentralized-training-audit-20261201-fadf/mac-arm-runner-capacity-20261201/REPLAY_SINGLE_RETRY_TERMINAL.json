@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.actions.single-infrastructure-retry.terminal.v1",
+  "source_commit": "a44195e1607861c9b406a06915d5387dca975fdc",
+  "run_id": 46611617062,
+  "run_attempt": 2,
+  "workflow_conclusion": "failure",
+  "selected_original_job": 142518019334,
+  "supported_mutation": "rerun_workflow_job",
+  "mutation_count": 1,
+  "new_mac_job": 142548696260,
+  "mac_result": {
+    "status": "completed",
+    "conclusion": "cancelled",
+    "runner_id": 0,
+    "runner_name": "",
+    "steps": [],
+    "started_at": "2026-12-01T09:50:18Z",
+    "completed_at": "2026-12-01T10:05:20Z",
+    "native_test_executions": 0,
+    "official_cause": "The job was not acquired by Runner of type hosted even after multiple attempts",
+    "official_notice": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+  },
+  "ubuntu_record": {
+    "original_job": 142518018961,
+    "attempt2_carried_record": 142548700354,
+    "execution_observation": "No new Ubuntu execution observed: original started/completed timestamps, all 11 steps and runner identity are retained. Record ID/attempt/created_at changed.",
+    "started_at": "2026-12-01T08:56:38Z",
+    "completed_at": "2026-12-01T09:17:19Z"
+  },
+  "decision": "Mac platform qualification remains OPEN. No further automatic retry, source change, platform substitution or threshold weakening. Continue independent opt-in source work.",
+  "pong_scope": "The teammate root exclusively owns Pong retries; this agent only read the new Pong ARM check-run annotations at 142548029671.",
+  "native_test_retries": 0,
+  "rogs_unknown_operation_unchanged": "native-replay-build-artifact-read-46601937482-fadf-v1 remains UNKNOWN independently of these GitHub results."
+}

@@ -1,0 +1,35 @@
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_replay_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_replay_tests.rs
+@@ -96,7 +96,9 @@
+ async fn native_turn_replay_rejects_context_external_inputs_and_expanded_memory() -> Result<()> {
+     let directory = tempfile::tempdir()?;
+     let owner = capture_tests::config().agent_id;
+-    let layout = HeptaFleetRoot::parse(directory.path().to_path_buf())?.agent(&owner);
++    let layout = HeptaFleetRoot::parse(directory.path().to_path_buf())?
++        .layout()
++        .agent(&owner);
+     let store = CognitiveStore::open(&layout).await?;
+     let access = CognitiveAccess::agent_private(owner);
+     for mode in [
+@@ -144,7 +146,9 @@
+ {
+     let directory = tempfile::tempdir()?;
+     let observed = fixture_observation(FixtureInput::Plain)?;
+-    let layout = HeptaFleetRoot::parse(directory.path().to_path_buf())?.agent(observed.owner());
++    let layout = HeptaFleetRoot::parse(directory.path().to_path_buf())?
++        .layout()
++        .agent(observed.owner());
+     let store = CognitiveStore::open(&layout).await?;
+     exercise_current_replay(&observed, &store).await?;
+     store.close().await;
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_replay_physical_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_replay_physical_tests.rs
+@@ -12,7 +12,7 @@
+     host_root: &std::path::Path,
+ ) -> Result<()> {
+     let fleet = HeptaFleetRoot::parse(host_root.canonicalize()?.join("fleet"))?;
+-    let layout = fleet.agent(context_observation.owner());
++    let layout = fleet.layout().agent(context_observation.owner());
+     let store = CognitiveStore::open(&layout).await?;
+     let owner = CognitiveAccess::agent_private(context_observation.owner().clone());
+     let now = i64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs())?;

@@ -1,0 +1,352 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "init",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "name": "git-init",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 0.009874124999999997
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "add",
+        "--",
+        ".prettierrc.toml",
+        "justfile",
+        "qualification/decentralized-training-audit-20261201-fadf/CHECKPOINT_CURRENT.json",
+        "qualification/decentralized-training-audit-20261201-fadf/CURRENT_FINDINGS.zh-CN.md",
+        "scripts/format.py",
+        "scripts/just-shell.py"
+      ],
+      "exit_code": 0,
+      "name": "git-add-baseline",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 0.009873208999999994
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "write-tree"
+      ],
+      "exit_code": 0,
+      "name": "git-write-tree",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "git_blob": "d6d494fdc4689127d75deb22e0ea771840757fae",
+        "sha256": "34b3204a4a510c21cbdd6eafe0cce265ad09f44b0a3fcc6d554ca69608ee8408"
+      },
+      "wall_seconds": 0.008176083
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "user.name=Hepta audit formatter",
+        "-c",
+        "user.email=hepta-audit@invalid",
+        "commit-tree",
+        "219d50e3072c514754b0b626e6720b7f47a26201",
+        "-m",
+        "Local formatter input snapshot; not a repository source checkout"
+      ],
+      "exit_code": 0,
+      "name": "git-local-baseline",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "git_blob": "e035c8d4ebb7663b41c46fb3caf6ef4d5d80e40f",
+        "sha256": "2deffe29bb4b13462c6d41535a58742d54c43a1bbb9e9b921b7a067c08ce4d60"
+      },
+      "wall_seconds": 0.007599082999999993
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "update-ref",
+        "HEAD",
+        "e5f01ed048d9799b012e3c6c6d0aa22df58957e5"
+      ],
+      "exit_code": 0,
+      "name": "git-baseline-head",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 0.007139583000000005
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/node",
+        "--version"
+      ],
+      "exit_code": 0,
+      "name": "node-version",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 8,
+        "git_blob": "d9b042470ba65601661140d6f351d8e6e50f832b",
+        "sha256": "9b8856ee50cf06a9ce94d984812927448e9be59b03931bc1478b1d1d49a0d7b5"
+      },
+      "wall_seconds": 0.012420042000000006
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/node",
+        "/Users/qianqi/hepta-root-checkpoint-format-20261201-1435-fadf/package/bin/prettier.cjs",
+        "--version"
+      ],
+      "exit_code": 0,
+      "name": "prettier-version",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 6,
+        "git_blob": "444877d48fb6923ffb0c7c872a3eebb1f8ca5def",
+        "sha256": "50060b8e79abd0beaf59e6309e519a73cba73a94b97defd0f8b68e1c8f6447b2"
+      },
+      "wall_seconds": 0.063189083
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "--version"
+      ],
+      "exit_code": 0,
+      "name": "just-version",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 12,
+        "git_blob": "93f93fa71849782456a4bbc7a8b1020e765adc95",
+        "sha256": "5f61500d03d8e5947e434b80f148a9d93c09293ab3186fd5fc5138e6ff8c03ea"
+      },
+      "wall_seconds": 0.004176584000000011
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "--version"
+      ],
+      "exit_code": 0,
+      "name": "python-version",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 14,
+        "git_blob": "4379768dc0bfd0a559cb5f52257915f93782abfd",
+        "sha256": "25c3049ed7f825e0565baa3279c7e5218335801d85737ffddce1b39e394d8793"
+      },
+      "wall_seconds": 0.006858708999999991
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/node",
+        "/Users/qianqi/hepta-root-checkpoint-format-20261201-1435-fadf/package/bin/prettier.cjs",
+        "--config",
+        "/Users/qianqi/hepta-root-audit-refresh-20261201-1822-fadf/formatter-inputs/.prettierrc.toml",
+        "--write",
+        "/Users/qianqi/hepta-root-audit-refresh-20261201-1822-fadf/formatter-inputs/qualification/decentralized-training-audit-20261201-fadf/CURRENT_FINDINGS.zh-CN.md",
+        "/Users/qianqi/hepta-root-audit-refresh-20261201-1822-fadf/formatter-inputs/qualification/decentralized-training-audit-20261201-fadf/CHECKPOINT_CURRENT.json",
+        "/Users/qianqi/hepta-root-audit-refresh-20261201-1822-fadf/formatter-inputs/qualification/decentralized-training-audit-20261201-fadf/CHECKPOINT_20261201_143521UTC.json"
+      ],
+      "exit_code": 0,
+      "name": "prettier-write",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 282,
+        "git_blob": "f379a326797242ba738fa6e380482c72a2fad277",
+        "sha256": "4e2f1431e94a0c20113237ff106ed2e026940e86520ea82a46199ae0577a0753"
+      },
+      "wall_seconds": 0.151411333
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/node",
+        "/Users/qianqi/hepta-root-checkpoint-format-20261201-1435-fadf/package/bin/prettier.cjs",
+        "--config",
+        "/Users/qianqi/hepta-root-audit-refresh-20261201-1822-fadf/formatter-inputs/.prettierrc.toml",
+        "--check",
+        "/Users/qianqi/hepta-root-audit-refresh-20261201-1822-fadf/formatter-inputs/qualification/decentralized-training-audit-20261201-fadf/CURRENT_FINDINGS.zh-CN.md",
+        "/Users/qianqi/hepta-root-audit-refresh-20261201-1822-fadf/formatter-inputs/qualification/decentralized-training-audit-20261201-fadf/CHECKPOINT_CURRENT.json",
+        "/Users/qianqi/hepta-root-audit-refresh-20261201-1822-fadf/formatter-inputs/qualification/decentralized-training-audit-20261201-fadf/CHECKPOINT_20261201_143521UTC.json"
+      ],
+      "exit_code": 0,
+      "name": "prettier-check",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 66,
+        "git_blob": "4aa0d16e7a0ff5c16269bf45771cebe89cc2e81d",
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      },
+      "wall_seconds": 0.14348870800000002
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "fmt",
+        "--check",
+        "--base",
+        "e5f01ed048d9799b012e3c6c6d0aa22df58957e5"
+      ],
+      "exit_code": 0,
+      "name": "original-just-fmt-check",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 73,
+        "git_blob": "3c392c1e9260334291874d1c0eaad4cb4d7c054e",
+        "sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752"
+      },
+      "wall_seconds": 0.07949012499999997
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "name": "git-diff-check",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 0.007959082999999922
+    }
+  ],
+  "document_format_verified_by": "fixed Prettier3.5.3",
+  "documents": {
+    "qualification/decentralized-training-audit-20261201-fadf/CHECKPOINT_20261201_143521UTC.json": {
+      "bytes": 24607,
+      "git_blob": "63263a87f36548f9a02e999714e17fff9d8f8d40",
+      "sha256": "f8f1cbfa3c0c485bb0df57d7580eaeb5f13173042cd1e8c9a64238397647c477"
+    },
+    "qualification/decentralized-training-audit-20261201-fadf/CHECKPOINT_CURRENT.json": {
+      "bytes": 41772,
+      "git_blob": "ec884cfca41ebb9bf6ecb65f5de9537b7440f01d",
+      "sha256": "251299c23ff429a93c9826003782bcb15c74f5c51d1b32c6d61107797bba11fa"
+    },
+    "qualification/decentralized-training-audit-20261201-fadf/CURRENT_FINDINGS.zh-CN.md": {
+      "bytes": 41797,
+      "git_blob": "b5d5d4afffe9b4de06a2f3a896224111913ef73e",
+      "sha256": "693b97dbe1342e8dd1c4886c4a1a888274d1102673d33ce4013c19bf90215ceb"
+    }
+  },
+  "formatter_archive": {
+    "bytes": 2030462,
+    "git_blob": "2ccdb7c4c727c4698acec0e999d349c4af90c74b",
+    "sha256": "14841de7b71a93123d22997db22d088debb13976778d869e3622199108e85b4b"
+  },
+  "formatter_payload_files": 54,
+  "inputs": {
+    ".prettierrc.toml": {
+      "bytes": 170,
+      "git_blob": "4c58c583e5fa327928190f625a1095a9c4d9e72f",
+      "sha256": "7b0bd68d96ff06518f3943f9e0acc5c10eb9ebd21dee86e65c86e4c67599a09d"
+    },
+    "justfile": {
+      "bytes": 7838,
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    "qualification/decentralized-training-audit-20261201-fadf/CHECKPOINT_CURRENT.json": {
+      "bytes": 24607,
+      "git_blob": "63263a87f36548f9a02e999714e17fff9d8f8d40",
+      "sha256": "f8f1cbfa3c0c485bb0df57d7580eaeb5f13173042cd1e8c9a64238397647c477"
+    },
+    "qualification/decentralized-training-audit-20261201-fadf/CURRENT_FINDINGS.zh-CN.md": {
+      "bytes": 37101,
+      "git_blob": "c171856b3d23b5eddf2d9be8855fb6ba9504a94e",
+      "sha256": "6e2e174f8fada5c0cc0020f1b37b4394af6790ba63c372693a3d84b543df8cbb"
+    },
+    "scripts/format.py": {
+      "bytes": 18117,
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+    },
+    "scripts/just-shell.py": {
+      "bytes": 2030,
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    }
+  },
+  "just_version": "just 1.58.0",
+  "local_baseline_commit": "e5f01ed048d9799b012e3c6c6d0aa22df58957e5",
+  "native_or_model_tests": false,
+  "node_version": "v25.9.0",
+  "prettier_version": "3.5.3",
+  "project_formatter_selected_document_language_groups": 0,
+  "project_just_fmt_check": true,
+  "python_version": "Python 3.14.3",
+  "scope": "Exact selected formatter source and document bytes only; local tooling snapshot, not complete repository checkout",
+  "source_commit": "7fa41c867337bb703c7b8d1b3e81844a44ce929b",
+  "status": "PASS"
+}

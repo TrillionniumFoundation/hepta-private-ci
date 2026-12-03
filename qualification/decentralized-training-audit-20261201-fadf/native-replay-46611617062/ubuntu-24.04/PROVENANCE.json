@@ -1,0 +1,213 @@
+{
+  "schema": "native-replay-original-ubuntu-qualification-readback-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source": "a44195e1607861c9b406a06915d5387dca975fdc",
+  "tree": "f4577f34844f37c6f9ccb7d765baa4efc3c118b8",
+  "product_source": "9a80492efa038559d6817d8f428cb0039046f550",
+  "run_id": 46611617062,
+  "ubuntu_job_id": 142518018961,
+  "artifact_id": 15469981033,
+  "archive": {
+    "bytes": 458395,
+    "sha256": "b7011bf22405ec34289df727c51f3e21687a06635359f273d8dc6e982a8c0c5b",
+    "git_blob": "123ad96697cb557b6c7a3f1641dff4918b3061d7",
+    "members": 40,
+    "manifest_entries": 38
+  },
+  "independent_reader": {
+    "bytes": 17895,
+    "git_blob": "cad83d5e8a0bbb19f3131a09a6e3395734f5a85f",
+    "sha256": "e5c61e0d270c88fda46a0dd662fe074dcb3b1b989000a8cd6c270af2ae9ebe2f",
+    "actual_exit_code": 0,
+    "python_ast_exit_code": 0,
+    "archived_contents_executed": false,
+    "new_native_tests": 0,
+    "new_model_executions": 0
+  },
+  "source_validation": {
+    "selected_actual_git_files": 502,
+    "source_pins": 16,
+    "complete_path_set": true,
+    "truncated_tree_accepted": false,
+    "source_pins_product_matches_actual_product": true,
+    "cargo_config_git_blob": "8a6f2c11ee7afbb11f7033ef3390fb1c57b4cd44"
+  },
+  "original_tests": {
+    "passed": 1202,
+    "failed": 0,
+    "skipped": 13,
+    "junit_executed_cases": 1202,
+    "junit_skipped": 0,
+    "summary_is_skip_authority": true,
+    "required_native_cases": [
+      {
+        "name": "native_app_server::tests::capture_tests::capture_rejects_changed_payload_identity_transport_and_terminal",
+        "package": "codex-hepta-infer-worker-host",
+        "seconds": "0.018",
+        "status": "passed"
+      },
+      {
+        "name": "native_app_server::tests::capture_tests::unsuccessful_settlement_and_capacity_never_publish_a_success_sample",
+        "package": "codex-hepta-infer-worker-host",
+        "seconds": "0.018",
+        "status": "passed"
+      },
+      {
+        "name": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+        "package": "codex-hepta-infer-worker-host",
+        "seconds": "2.682",
+        "status": "passed"
+      },
+      {
+        "name": "native_app_server::tests::replay_tests::native_turn_replay_rejects_context_external_inputs_and_expanded_memory",
+        "package": "codex-hepta-infer-worker-host",
+        "seconds": "0.189",
+        "status": "passed"
+      },
+      {
+        "name": "native_app_server::tests::replay_tests::native_turn_replay_revalidates_exact_memory_cell_workspace_and_withdrawals",
+        "package": "codex-hepta-infer-worker-host",
+        "seconds": "0.217",
+        "status": "passed"
+      }
+    ],
+    "complete_packages": [
+      "codex-hepta-neuron",
+      "codex-hepta-agentd",
+      "codex-skills-extension",
+      "codex-utils-pty",
+      "codex-http-client",
+      "codex-hepta-infer-worker-host",
+      "codex-hepta-memory"
+    ],
+    "retries": 0,
+    "test_threads": 2,
+    "filters": false
+  },
+  "original_mac": {
+    "cancellation_reason": "UNKNOWN",
+    "conclusion": "cancelled",
+    "job_id": 142518019334,
+    "runner_id": 0,
+    "steps": []
+  },
+  "binary_custody": {
+    "phase_receipts": {
+      "AFTER_FINAL_FORMAT": {
+        "codex": {
+          "bytes": 560146344,
+          "path": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/codex",
+          "sha256": "ab8c9eb45f614710ae46b79c1d8b506aa8d73fd8bb3a7beb5bb05881ab426742"
+        },
+        "test_final_use_issuer": {
+          "bytes": 510480,
+          "path": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/test_final_use_issuer",
+          "sha256": "54b6b8ff16350c041ff59c821a6270ab11cc49b0c2ead93cee4c774ffa32f4f1"
+        }
+      },
+      "AFTER_NATIVE_TESTS": {
+        "codex": {
+          "bytes": 560146344,
+          "path": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/codex",
+          "sha256": "ab8c9eb45f614710ae46b79c1d8b506aa8d73fd8bb3a7beb5bb05881ab426742"
+        },
+        "test_final_use_issuer": {
+          "bytes": 510480,
+          "path": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/test_final_use_issuer",
+          "sha256": "54b6b8ff16350c041ff59c821a6270ab11cc49b0c2ead93cee4c774ffa32f4f1"
+        }
+      },
+      "AFTER_SCOPED_FIX": {
+        "codex": {
+          "bytes": 560146344,
+          "path": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/codex",
+          "sha256": "ab8c9eb45f614710ae46b79c1d8b506aa8d73fd8bb3a7beb5bb05881ab426742"
+        },
+        "test_final_use_issuer": {
+          "bytes": 510480,
+          "path": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/test_final_use_issuer",
+          "sha256": "54b6b8ff16350c041ff59c821a6270ab11cc49b0c2ead93cee4c774ffa32f4f1"
+        }
+      },
+      "FIXTURE_BINARIES": {
+        "codex": {
+          "bytes": 560146344,
+          "path": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/codex",
+          "sha256": "ab8c9eb45f614710ae46b79c1d8b506aa8d73fd8bb3a7beb5bb05881ab426742"
+        },
+        "test_final_use_issuer": {
+          "bytes": 510480,
+          "path": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/test_final_use_issuer",
+          "sha256": "54b6b8ff16350c041ff59c821a6270ab11cc49b0c2ead93cee4c774ffa32f4f1"
+        }
+      },
+      "INITIAL_FIXTURE_BINARIES": {
+        "codex": {
+          "bytes": 560146344,
+          "path": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/codex",
+          "sha256": "ab8c9eb45f614710ae46b79c1d8b506aa8d73fd8bb3a7beb5bb05881ab426742"
+        },
+        "test_final_use_issuer": {
+          "bytes": 510480,
+          "path": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/test_final_use_issuer",
+          "sha256": "5d690fd11b800d1d4eaca8b905b49c00590e9be088156a7f26ea095185939f96"
+        }
+      }
+    },
+    "actual_frozen_issuer": {
+      "bytes": 510480,
+      "sha256": "54b6b8ff16350c041ff59c821a6270ab11cc49b0c2ead93cee4c774ffa32f4f1"
+    },
+    "actual_cli_bytes_retained": false,
+    "nextest_issuer_binding": {
+      "binary_metadata_sha256": "d4e22fcf09684d7148f7488415d3c5b539b95fca5ed8744135ff7f2c733f91f3",
+      "entry": {
+        "build-platform": "target",
+        "kind": "bin-exe",
+        "name": "test_final_use_issuer",
+        "path": "debug/test_final_use_issuer"
+      },
+      "package_id": "path+file:///home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/hepta-infer-worker-host#codex-hepta-infer-worker-host@0.0.0"
+    }
+  },
+  "original_job_log": {
+    "decoded_utf8_bytes": 160079,
+    "sha256": "a7121e529a0da8214b8cb58b8322a09da7bb519f19ad81107fd500233023a21e",
+    "git_blob": "b6c658810c5203cd248aacf4ad54ae461e4e0c81",
+    "gzip_bytes": 29495,
+    "gzip_git_blob": "59d0a9820447c9912acca5d7371f01d7ce18f6b1",
+    "gzip_roundtrip_equal": true,
+    "remote_raw_blob_equals_local_raw_blob": true
+  },
+  "cost": {
+    "wrapper_wall_seconds": 1211.582040861,
+    "recorded_waited_child_cpu_seconds": 2284.439604,
+    "checkout_and_tool_setup_included": false,
+    "parent_hashing_in_child_cpu": false,
+    "learning_or_performance_claim": false
+  },
+  "scope": {
+    "controlled_fixture_owner_actions": true,
+    "external_user_consent_proven": false,
+    "semantic_encoder_adapter": false,
+    "teacher_correctness": false,
+    "online_training": false,
+    "cold_rehydrate": false,
+    "adoption": false,
+    "reward": false
+  },
+  "historical_failures_reclassified": false,
+  "separate_rog_read_operation": "native-replay-build-artifact-read-46601937482-fadf-v1 remains UNKNOWN",
+  "local_directory": "/workspace/scratch/fadf42de35d0/native-replay-evidence/run46611617062/ubuntu-24.04",
+  "workflow_conclusion": "failure",
+  "workflow_status": "completed",
+  "run_attempt": 1,
+  "cancellation_followup": {
+    "official_annotations_manifest": "6d4cca1835ca2c0b09a07e942399c65a880094c8",
+    "cause": "Hosted runner acquisition failed after multiple attempts; official macOS arm64 capacity warning.",
+    "unknown_at_initial_readback": true,
+    "first_infrastructure_retry_requested_later": true,
+    "retry_result_outside_this_original_attempt_checkpoint": true,
+    "native_test_retries_remain": 0
+  }
+}

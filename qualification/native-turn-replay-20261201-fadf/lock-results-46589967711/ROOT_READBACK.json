@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.native-replay.lock-root-readback.v1",
+  "source_commit": "2dbe08f7de7ea9e03f64d5b559f5a97475c9455f",
+  "source_tree": "220035a9cee9d3d1c716a00cdb8502820b27f9e8",
+  "original_zip_bytes": 756478,
+  "original_zip_sha256": "8241cd546e7fe2ce449816d27a0c84fad0480620e55a2a8e82846a7d4d8c19f1",
+  "members": 247,
+  "manifest_entries_exact": 246,
+  "source_entries_match_exact_git": 231,
+  "generated_lock_identical_to_original": true,
+  "generated_lock_git_blob": "14aa1e84d3f064cbfbec69b528b725740fe21b8c",
+  "source_diff_empty": true,
+  "source_status_empty": true,
+  "original_commands": [
+    {
+      "argv": ["just", "--version"],
+      "child_cpu_seconds": 0.0012389999999999901,
+      "exit_code": 0,
+      "name": "just-version",
+      "wall_seconds": 0.00136829800000271
+    },
+    {
+      "argv": ["bazel", "--version"],
+      "child_cpu_seconds": 0.25360000000000005,
+      "exit_code": 0,
+      "name": "bazel-version",
+      "wall_seconds": 0.6669433750000024
+    },
+    {
+      "argv": ["just", "bazel-lock-update"],
+      "child_cpu_seconds": 0.5808039999999999,
+      "exit_code": 0,
+      "name": "bazel-lock-update",
+      "wall_seconds": 19.883579204999997
+    },
+    {
+      "argv": ["just", "bazel-lock-check"],
+      "child_cpu_seconds": 0.6249699999999999,
+      "exit_code": 0,
+      "name": "bazel-lock-check",
+      "wall_seconds": 16.625536036
+    },
+    {
+      "argv": ["git", "diff", "--check"],
+      "child_cpu_seconds": 0.027849000000000124,
+      "exit_code": 0,
+      "name": "diff-check",
+      "wall_seconds": 0.011515932999998313
+    }
+  ],
+  "native_tests_or_models_executed_by_this_readback": false,
+  "copied_evidence_blobs": {
+    "ORIGINAL.zip": "40cd852e938506c77bb4326efa4aef8f17f734b4",
+    "FULL_JOB.log.gz": "a3e114d23aca8f29e7368cdda9e4ae5894cc834d",
+    "LOCAL_PREPARATION.zip": "80323e1e25d5d7fabce41a55a870303785d78039",
+    "DEPENDENCY_READBACK.json": "c4988aa1bc17ac16fe3b8f94073734e8cb89ef24"
+  },
+  "checkpoint_started_utc": "2026-12-01T06:44:00Z",
+  "verified_at_utc": "2026-12-01T06:48:20.454792+00:00"
+}

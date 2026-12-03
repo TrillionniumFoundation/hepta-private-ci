@@ -1,0 +1,196 @@
+{
+  "actual_models_or_evaluation_data_run": false,
+  "chainwork_awarded": 0,
+  "current_paid_observer_false_flags": [
+    "physical_costs_verified",
+    "independent_customer_verified",
+    "external_budget_origin_verified",
+    "authenticated_target_authorization",
+    "authenticated_target_receipt",
+    "current_consumer_authorization_verified",
+    "actual_consumer_use_verified",
+    "atomic_external_final_use",
+    "learning_improvement_bonus",
+    "execution_authority",
+    "authorizes_native_payment",
+    "consensus_weight_eligible",
+    "production_activation"
+  ],
+  "declared_cost_numbers": "u64/Borsh with checked_add aggregate; not raw JSON parser",
+  "existing_fixture_case": "current_paid_observation_rechecks_original_receipts_and_settlement_on_both_backends",
+  "existing_fixture_declared_outcome": "NoGain",
+  "funded_contract_profile": "funded-service-contract-dev-v1",
+  "main": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "native_payment_calls_cost_journal": false,
+  "native_store_occurrences": [
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation.rs:5:    NativeTaskOperationCheckpointV2, NativeTaskOperationSnapshotV2, NativeTaskOperationStoreV2,",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation.rs:116:        store: &NativeTaskOperationStoreV2,",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation.rs:469:        store: &NativeTaskOperationStoreV2,",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs:208:    let mut store = NativeTaskOperationStoreV2::open(&journal_path, configuration(&cfg)).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs:234:    let mut store = NativeTaskOperationStoreV2::open(&journal_path, configuration(&cfg)).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs:246:    let mut store = NativeTaskOperationStoreV2::open(&journal_path, configuration(&cfg)).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs:249:    let mut second = NativeTaskOperationStoreV2::open(",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs:265:    let mut other = NativeTaskOperationStoreV2::open(",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs:300:    let mut lost = NativeTaskOperationStoreV2::open(&lost_path, configuration(&cfg)).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs:309:    let mut lost = NativeTaskOperationStoreV2::open(&lost_path, configuration(&cfg)).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs:496:    let mut store = NativeTaskOperationStoreV2::open(&journal_path, configuration(&cfg)).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs:504:        let mut old = NativeTaskOperationStoreV2::open(old_path, configuration(&cfg)).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs:523:    let mut fork = NativeTaskOperationStoreV2::open(&fork_path, configuration(&cfg)).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs:740:    let mut store = NativeTaskOperationStoreV2::open(",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs:867:        let mut store = NativeTaskOperationStoreV2::open(&path, configuration(&cfg)).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs:884:    let mut store = NativeTaskOperationStoreV2::open(",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs:975:    let mut store = NativeTaskOperationStoreV2::open(",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2.rs:592:pub struct NativeTaskOperationStoreV2 {",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2.rs:596:impl NativeTaskOperationStoreV2 {",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:26:    let mut first = NativeTaskOperationStoreV2::open(&path, config()).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:36:    let mut second = NativeTaskOperationStoreV2::open(&path, config()).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:45:    let mut cold = NativeTaskOperationStoreV2::open(&path, config()).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:241:    store: &mut NativeTaskOperationStoreV2,",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:276:    assert!(NativeTaskOperationStoreV2::open(&old, config()).is_err());",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:278:    drop(NativeTaskOperationStoreV2::open(&fresh, config()).unwrap());",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:286:    let mut store = NativeTaskOperationStoreV2::open(&path, config()).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:362:    let mut store = NativeTaskOperationStoreV2::open(&path, config()).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:400:        NativeTaskOperationStoreV2::open(&directory.path().join(\"first.sqlite\"), config()).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:402:        NativeTaskOperationStoreV2::open(&directory.path().join(\"second.sqlite\"), config())",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:444:        NativeTaskOperationStoreV2::open(&directory.path().join(\"third.sqlite\"), config()).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:454:    let mut store = NativeTaskOperationStoreV2::open(&path, config()).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:460:    let mut store = NativeTaskOperationStoreV2::open(&path, config()).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:468:    let mut store = NativeTaskOperationStoreV2::open(&path, config()).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:497:    assert!(NativeTaskOperationStoreV2::open(&path, config()).is_err());",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:506:        NativeTaskOperationStoreV2::open(&directory.path().join(\"operations.sqlite\"), cfg).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:581:    NativeTaskOperationStoreV2,",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:585:    let mut store = NativeTaskOperationStoreV2::open(path, config()).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:718:    let mut writer = NativeTaskOperationStoreV2::open(&path, config()).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:745:fn paid_operation(store: &mut NativeTaskOperationStoreV2) -> Owner {",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:764:    let mut store = NativeTaskOperationStoreV2::open(&path, config()).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:784:    let store = NativeTaskOperationStoreV2::open(&path, config()).unwrap();",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/tests.rs:10:    use crate::native_budget::task_operation_v2::NativeTaskOperationStoreV2;",
+    "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88:trillionnium/crates/trnm-service-settlement/src/native_budget/tests.rs:20:            \"task\" => NativeTaskOperationStoreV2::open(path, configuration()).map(drop),"
+  ],
+  "native_tests_run_by_this_reader": false,
+  "production_activation": false,
+  "readback": "PASS",
+  "record_costs_definition_count": 1,
+  "record_costs_non_test_calls_observed": 0,
+  "record_costs_occurrences": [
+    {
+      "definition": false,
+      "line": 343,
+      "path": "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs",
+      "source": "        .record_costs(CLAIM, NativeResourceOutcomeV1::NoGain, resources(3), costs)",
+      "test_path": true
+    },
+    {
+      "definition": false,
+      "line": 524,
+      "path": "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs",
+      "source": "    fork.record_costs(",
+      "test_path": true
+    },
+    {
+      "definition": false,
+      "line": 990,
+      "path": "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs",
+      "source": "        .record_costs(",
+      "test_path": true
+    },
+    {
+      "definition": true,
+      "line": 762,
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2.rs",
+      "source": "    pub fn record_costs(",
+      "test_path": false
+    },
+    {
+      "definition": false,
+      "line": 246,
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs",
+      "source": "        .record_costs(",
+      "test_path": true
+    },
+    {
+      "definition": false,
+      "line": 332,
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs",
+      "source": "        .record_costs(",
+      "test_path": true
+    },
+    {
+      "definition": false,
+      "line": 530,
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs",
+      "source": "        .record_costs(",
+      "test_path": true
+    },
+    {
+      "definition": false,
+      "line": 538,
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs",
+      "source": "        .record_costs(",
+      "test_path": true
+    },
+    {
+      "definition": false,
+      "line": 556,
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs",
+      "source": "        .record_costs(",
+      "test_path": true
+    }
+  ],
+  "record_costs_test_calls": 8,
+  "schema": "chain-main-task-operation-source-readback-v1",
+  "scope": "repository-visible fixed Rust source references, not a formal whole-program proof",
+  "source_modified": false,
+  "sources": {
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_executor/funded_service_v1.rs": {
+      "bytes": 18742,
+      "git_blob": "70411ab97a738bf10f9c50de47bd95f1be62649a",
+      "sha256": "83bdee5bf7980ab8aa2447dee593d6e89858e2e95b59a5fcbd263d5e3391b52b",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88/trillionnium/crates/trnm-mvcc-fee/src/pon_executor/funded_service_v1.rs"
+    },
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_executor/funded_service_v1/tests.rs": {
+      "bytes": 14045,
+      "git_blob": "57328ff82bb1507e87731fb914db6179ca927d1d",
+      "sha256": "4528a8a50882eaa32a065367e30ab99b025dd181ac02903534581061dcfeb8e9",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88/trillionnium/crates/trnm-mvcc-fee/src/pon_executor/funded_service_v1/tests.rs"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2.rs": {
+      "bytes": 31391,
+      "git_blob": "5209bf9aa11a27d6d9e5412cf2f70c6a4fc32ebe",
+      "sha256": "a8fe2e6d1bcde0968d76666846ecabf436943ad95f48a4bfd7dc092dc0e71257",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88/trillionnium/crates/trnm-pon-node/src/store/task_operation_v2.rs"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation.rs": {
+      "bytes": 27133,
+      "git_blob": "8eb8638b78e8260d316aa15c84c7a95f7ac5e6ed",
+      "sha256": "7013e82d3f04d8bb5b16be0e05b0b89d9ae842d4aad8f8bb271d2c14781f2182",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88/trillionnium/crates/trnm-pon-node/src/store/task_operation_v2/reconciliation.rs"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs": {
+      "bytes": 43939,
+      "git_blob": "7d27c2e45b51b8d3baa6206398c2cc434d51d902",
+      "sha256": "e4734c7a3d2f08890757f68d1b5cca65c0ead9d51d8e7113d298198fb056befb",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88/trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs"
+    },
+    "trillionnium/crates/trnm-protocol/src/funded_service_task_v1.rs": {
+      "bytes": 14038,
+      "git_blob": "fcb274af627df537f7debe5cf922e6fed766bd7c",
+      "sha256": "c7c501901dd9fe38b447db61069a6d605379c5a02555acc874ffebfb2c948cb1",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88/trillionnium/crates/trnm-protocol/src/funded_service_task_v1.rs"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2.rs": {
+      "bytes": 41272,
+      "git_blob": "3e569c7dc19524b144e97467799cb8499bf98ce3",
+      "sha256": "ff74be236b76a82053f647f31547bb673a4546c7965869909d86c94345e07a5e",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88/trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2.rs"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs": {
+      "bytes": 29405,
+      "git_blob": "47ef2307b52662e5bfab091db5450715dc7e5ab2",
+      "sha256": "a535b8d6e66c6976a5850eb7dad4119925ef23fe7cd279d96daa384bbffa6bb3",
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88/trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs"
+    }
+  },
+  "tree": "4c554367bbbff5a8a7183b30eb37a7e321a561cb",
+  "workflows_started": false
+}

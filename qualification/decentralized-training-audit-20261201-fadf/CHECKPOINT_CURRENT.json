@@ -1,0 +1,2447 @@
+{
+  "schema": "hepta.continuous-audit.checkpoint.v2",
+  "observed_utc": "2026-12-02T01:36:27Z",
+  "user_time_zone": "Etc/UTC",
+  "prior_checkpoint": "CHECKPOINT_20261201_230055UTC.json",
+  "current_report": "CURRENT_FINDINGS.zh-CN.md",
+  "all_blockers_closed": false,
+  "production_activated": false,
+  "adoption": false,
+  "reward": false,
+  "new_automations_created": 0,
+  "elapsed_20_hours_claimed": false,
+  "main_sources": {
+    "hepta": "7898157a33d95e552891c40e203448f961e08129",
+    "chain": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88"
+  },
+  "main_sources_observed_utc": "2026-12-01T18:09:13Z",
+  "main_integration_by_this_audit": false,
+  "hepta": {
+    "native_replay": {
+      "product": "9a80492efa038559d6817d8f428cb0039046f550",
+      "qualifier": "a44195e1607861c9b406a06915d5387dca975fdc",
+      "run": 46611617062,
+      "ubuntu_job": 142518018961,
+      "ubuntu": {
+        "passed": 1202,
+        "failed": 0,
+        "skipped": 13,
+        "required_cases": 5
+      },
+      "mac_original_job": 142518019334,
+      "mac_single_retry_job": 142548696260,
+      "mac_retry_status": "cancelled before runner acquisition;0steps",
+      "frozen_issuer_bytes_retained": true,
+      "codex_binary_bytes_retained": false,
+      "readback": "native-replay-46611617062/ubuntu-24.04/README.md"
+    },
+    "native_cli_capture": {
+      "source": "f9d48a34f061b4c524fccd2bc826797c47eb7c9d",
+      "physical_product": "8e58ace3d2ee57be12afee80e8b497da65fb0f48",
+      "qualifier": "667c4f0f7e91c7357901d6abe7963979b98809c0",
+      "run": 46631150649,
+      "ubuntu_job": 142585715083,
+      "passed": 1203,
+      "failed": 4,
+      "skipped": 13,
+      "status": "first-epoch native fixtures failed; original failures retained",
+      "mac_job": 142585715468,
+      "mac_status": "cancelled",
+      "ordinary_memory_bootstrap": "not integrated",
+      "export_restores_live_capability": false,
+      "default_capture_enabled": false,
+      "original_failure_readback": "native-cli-failure-46631150649/README.md",
+      "mac_reason": "Official hosted-runner acquisition failure and macOS ARM capacity notice;0runner0steps",
+      "corrected_source": "e959d3ae71f4443531784177347c71d1b2a5120d",
+      "corrected_product": "a468dec1a7b91e39c82b82f989c292853ce87294",
+      "corrected_qualifier": "2a27cc6eb7a8b42d4553437f54fe6f455398893a",
+      "corrected_run": 46636965034,
+      "corrected_ubuntu_job": 142605915095,
+      "corrected_mac_job": 142605915375,
+      "corrected_status": "Linux scoped qualification and independent complete original artifact readback PASSED; Mac cancelled before runner/steps with cause UNKNOWN, no retry.",
+      "corrected_passed": 1207,
+      "corrected_failed": 0,
+      "corrected_skipped": 13,
+      "corrected_retries": 0,
+      "corrected_mac_runner_id": 0,
+      "corrected_mac_steps": 0,
+      "corrected_artifact_readback": "PASSED",
+      "corrected_artifact_id": 15485605631,
+      "corrected_artifact_sha256": "24dbe67c4c62a24236579e01bde94000c322f9638158be72a1285b35e972fd52",
+      "corrected_evidence": "native-cli-success-46636965034/README.md",
+      "corrected_source_blobs_checked": 506,
+      "corrected_required_cases_passed": 10,
+      "corrected_zip_members": 40,
+      "corrected_manifest_members": 38,
+      "corrected_mac_reason": "UNKNOWN; annotation read403 preserved; prior epoch capacity diagnosis not substituted",
+      "root_independent_decoded_log_bytes": 160091
+    },
+    "lifecycle": {
+      "source": "614b164786086fe217afb1135aa804972b078704",
+      "engineering_job": 142577394083,
+      "engineering_passed": 243,
+      "python_controls_passed": 3,
+      "examples_built": 3,
+      "examples_executed": 0,
+      "study_job": 142577393436,
+      "study_exit": 3,
+      "kernel_job": 142577393585,
+      "router_job": 142577393508,
+      "each_router_candidates": 56,
+      "each_router_eligible": 0,
+      "saved_predictions_independently_recounted": 71680,
+      "final_loaded_or_scored": false,
+      "distinct_selected_source_files": 131,
+      "blob_job": 142577725196,
+      "blob_status": "Fence setup failed before checkout/checker",
+      "all_checks_passed": false,
+      "readback": "lifecycle-614/README.md"
+    },
+    "cell": {
+      "nonlinear_edge_passed": 250,
+      "selector_passed": 257,
+      "independent_flat_passed": 259,
+      "flat_qualification_run": 46613402181,
+      "flat_qualification_job": 142524114054,
+      "flat_control_count": 13,
+      "flat_qa_source": "dbf79fa50e2f21f753a9b5b008b7f39a93abde07",
+      "independent_organization_superiority": false,
+      "evidence_pr": 7830
+    },
+    "public_tasks": {
+      "source_revision": "bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb",
+      "sft_revision": "4aaa5a4a4b5861f4799d2336908760c190ac3b17",
+      "downloaded_bytes": 54023882,
+      "tasks": 2438,
+      "trajectories": 491,
+      "unique_join_trajectories": 487,
+      "distinct_joined_tasks": 290,
+      "ambiguous_rows": [135, 186, 254, 312],
+      "task_schema_valid": 2228,
+      "task_schema_empty_pass_to_pass": 210,
+      "admitted_tasks": 0,
+      "model_task_executions": "UNKNOWN; preserve first harness outer task_calls separately from phase-derived pre-worker failure",
+      "semantic_encoder": "UNKNOWN",
+      "independent_future_retention_panel": "UNKNOWN",
+      "stages": [
+        {
+          "stage": "A",
+          "pr": 7845,
+          "commit": "832fce9cf78d94fa1772aefbbc77dadbd6b14e55"
+        },
+        {
+          "stage": "B",
+          "pr": 7846,
+          "commit": "08131400f9d37a9788cb040a459c7f1959a2569e"
+        },
+        {
+          "stage": "C",
+          "pr": 7847,
+          "commit": "745c4e3416c5ec657407b7ef1579a9798ecbc1d8"
+        },
+        {
+          "stage": "D",
+          "pr": 7848,
+          "commit": "8ebf10f54a8675d5b361bf4ddb508831fbcdf9ac"
+        }
+      ],
+      "binding_schema_controls": {
+        "baseline_pass": 24,
+        "baseline_fail": 5,
+        "corrected_pass": 29,
+        "corrected_fail": 0,
+        "schema_pass": 7,
+        "model_executions": 0,
+        "admitted_tasks": 0,
+        "original_zip_bytes": 484874,
+        "original_zip_sha256": "edaa7314839f5d7c1be42b358c28a3235ef0f829cc9d0fd7fd006e73a274c13c",
+        "root_independent_manifest_check": "34 members/33 entries/all source copies and 5 publication files match"
+      },
+      "source_ci": {
+        "run": 46638719547,
+        "source_head_job": 142611949001,
+        "status": "FAILED_V8_DOWNLOAD_BEFORE_NATIVE",
+        "base_merge_job": 142611949468,
+        "base_merge_status": "SUCCESS_WITH_NATIVE_STEPS_SKIPPED",
+        "retry_requested": false
+      },
+      "official_test_spec_gap": "Eleven original TestSpec calls qualified in their own epoch. First fixed empty-patch harness failed at owner.start before creation/pull/worker by trace/source inference; original outer task_calls UNKNOWN. No task-quality qualification.",
+      "official_preparation": {
+        "qualifier": "3895484ca2847dffb847930262195177def8f476",
+        "run": 46652107639,
+        "job": 142658721830,
+        "status": "PASS",
+        "reader_commit": "f2b6c8e98cc8546ccefd67953f6bd576b030c7de",
+        "evidence_commit": "ac59a0e467bd3c66084eed2ef7cbb753068074da",
+        "original_failed_workflow_run": 46651120820,
+        "original_failed_workflow_jobs": 0,
+        "artifact": {
+          "id": 15489694767,
+          "bytes": 4409266,
+          "sha256": "980e35cee77b0d96641be30931c70e235971affa4d22989aafe30319ee8a2f9e",
+          "git_blob": "8d1371d6c31fee83f58871614360e61565ff2352",
+          "members": 239,
+          "manifest_entries": 238
+        },
+        "actual_http_requests": 65,
+        "actual_downloaded_body_bytes": 48358653,
+        "official_source_files": 97,
+        "fixed_panel_rows": 11,
+        "future_wheel_count": 53,
+        "future_wheel_bytes": 87765809,
+        "wheels_downloaded": 0,
+        "original_function_calls": 0,
+        "model_or_task_executions": 0,
+        "independent_readback": "PASS; all bytes and selected source identities"
+      },
+      "official_generation_epoch1": {
+        "qualifier": "01e2443c7c5cc826c26dac862640ebbe3aac9d76",
+        "run": 46661064588,
+        "job": 142690416966,
+        "status": "FAILED",
+        "stage": "verify-installed-payloads",
+        "failure": "unsupported wheel installation transform: dill-0.3.8.data/scripts/get_gprof",
+        "downloaded_and_installed_wheels": 53,
+        "raw_wheel_bytes": 87765809,
+        "completed_verified_packages_before_failure": 10,
+        "completed_payload_files_before_failure": 444,
+        "pip_bootstrap": "24.3.1 bundled wheel matched fixed downloaded wheel before venv execution",
+        "fixed_rows": 11,
+        "original_function_calls": 0,
+        "rows_not_called": 11,
+        "model_or_task_executions": 0,
+        "docker_execution": 0,
+        "original_evidence_artifact": {
+          "id": 15493444502,
+          "bytes": 16686041,
+          "sha256": "9777c378c5428251256e81aebaca83abdd5db770b674229754ed5293e9fc50bd"
+        },
+        "original_wheels_artifact": {
+          "id": 15494232309,
+          "bytes": 86671097,
+          "sha256": "82e232aa055d0710e57d57a5bd8aff793540d4bbfe10837143d1ea68aba0178c"
+        },
+        "original_evidence_readback": {
+          "job": "1a231eba6d1-50d7-284",
+          "status": "PASS",
+          "members": 190,
+          "manifest_entries": 189,
+          "source_files": 32,
+          "first_download": "HTTP403; cause UNKNOWN; retained"
+        },
+        "original_wheel_readback": {
+          "job": "1a231eeb233-50d7-297",
+          "status": "PASS; all53 whole-wheel pins",
+          "installed_or_executed": false
+        },
+        "original_installed_script_payloads_retained": false,
+        "post_failure_source_check": "NOT_RUN"
+      },
+      "official_generation_epoch2": {
+        "repair_source": "53a9fafa4f0a680699cc17d562f5fb3c7fc90e81",
+        "repair_pr": 7864,
+        "publication_status": "Independent original whole-archive readback PASS; separate original-ZIP repository publication failed twice",
+        "verifier": "344f46f2771ff57ff1f7cab75e1fd5401923e051",
+        "mapping": "562a8edf339254e654e873f2b0872b3ea9993239",
+        "controls": "da91363f374473dc982268660a3ddd2290efc48f",
+        "repair": "Match actual pip24.3.1 script shebang rewrite and original destination scheme; retain whole remaining body comparison and exact four observed script paths",
+        "required_physical_file_controls": 12,
+        "fixture_script_executions": 0,
+        "unchanged_denominators": {
+          "wheels": 53,
+          "fixed_panel_rows": 11
+        },
+        "unchanged_wall_budget_seconds": 900,
+        "unchanged_wheel_body_budget_bytes": 100000000,
+        "original_epoch_rerun": false,
+        "qualifier": "5c090077e2226d3da92eae2d91ee97da7c7cf725",
+        "pr": 7865,
+        "run": 46668302645,
+        "job": 142716211739,
+        "status": "OFFICIAL_GENERATION_QUALIFIED_NO_TASK_EXECUTION",
+        "artifact": {
+          "id": 15498167482,
+          "bytes": 24015852,
+          "sha256": "ade9a81b6ddf1dc124dc07ef0ca86bbf54b9b08fe9ac4a1cb1354e769a75573b"
+        },
+        "wheels_artifact": {
+          "id": 15499990239,
+          "bytes": 86671097,
+          "sha256": "d9116b06ca51baf01e1cd426a5fa76e384d16e92159788779ac705239d4a9e47"
+        },
+        "bootstrap_limit": "Pinned install action for just1.59 invokes cargo-binstall latest, observed1.15.11; transitive bootstrap was not fully pinned beforehand; original log and excluded setup cost retained",
+        "model_or_task_executions": 0,
+        "docker_execution": 0,
+        "actual": {
+          "packages": 53,
+          "installed_payloads": 6682,
+          "installed_scripts": 4,
+          "physical_file_controls": 12,
+          "original_function_calls": 11,
+          "official_source_files": 97,
+          "live_gets": 5,
+          "live_get_response_bytes": 7306,
+          "live_get_404": 1,
+          "loaded_module_bindings": 1347,
+          "unique_module_paths": 1269,
+          "source_unchanged": true
+        },
+        "independent_readback": {
+          "status": "ORIGINAL_ARCHIVES_INDEPENDENTLY_VERIFIED",
+          "reader": "3466dcb732e781a634bb604f5cf04bcf56a0fabe",
+          "reader_commit": "d82cbcd834782f474c29f0ec178dcee552225e92",
+          "report": "88aac66aae0a3d7a2811e1b559402ae218bf1ca4",
+          "report_bytes": 144693,
+          "report_sha256": "ff954d8231e8ff49da8254afdf2355b4f53897bdb41d5c05ac3cc4ac78f4696b",
+          "report_gzip": "75a576d5209b70d306448118f0828317cbadb253",
+          "durable_report_commit": "c4d4598b6b7f49dc2e7ec6b091b60e17fbb95dcc",
+          "local_reader_exit": 0,
+          "local_reader_session_id": "UNKNOWN",
+          "all_original_zip_bytes": 214044087,
+          "e2_members": 660,
+          "e2_manifest": 659,
+          "e2_actual_git_sources": 34,
+          "archive_programs_executed": 0
+        }
+      },
+      "official_generation_original_publication": {
+        "target_ref": "refs/heads/evidence/official-generation-originals-fadf",
+        "approved_commit": "18b9a0a9d4847df66c5e62e9ab585b487cffe33f",
+        "target_state": "404_NOT_OBSERVED",
+        "api_attempt": {
+          "source": "58779fb203d7fc077ead24bac91344b06c78c2ba",
+          "run": 46693643875,
+          "job": 142807556017,
+          "status": "FAILED",
+          "completed_blobs": 21,
+          "failing_blob_index": 22,
+          "http_status": 422,
+          "response_body_retained": false,
+          "cause": "UNKNOWN",
+          "whole_failed_artifact_readback": false,
+          "local_old_session": 41303,
+          "old_session_status": "UNKNOWN"
+        },
+        "native_attempt": {
+          "source": "cfbf49ed8a306359ed2c9d3eb517f07d86098b16",
+          "pr": 7889,
+          "run": 46707088885,
+          "job": 142856080864,
+          "status": "FAILED_OR_REMOTE_OUTCOME_UNKNOWN",
+          "native_push_invocations": 1,
+          "scientific_executions": 0,
+          "cause": "UNKNOWN; full push receipt not read",
+          "artifact": {
+            "id": 15517777726,
+            "bytes": 216096804,
+            "service_sha256": "0d8ac147804e58a046c00ca08f2b271265dcd35b6a0ad7cfdc2cbf33bb7ca40d",
+            "whole_readback": false
+          },
+          "first_download": {
+            "http_status": 200,
+            "bytes_before_eof": 12582912,
+            "whole_verified": false,
+            "partial_prefix_current_availability": "UNAVAILABLE after executor status change"
+          },
+          "same_url_bounded_range": {
+            "job": "1a232c94183-50d7-63f",
+            "process_exit": 0,
+            "business_status": "PARTIAL_DIAGNOSTIC_FAILED",
+            "first_tail_range_bytes_requested": 22,
+            "http_status": 403,
+            "directory_or_push_members_read": 0
+          },
+          "full_joblog": "5485c75ff132d0d683cb5b672e4a52e23f14c235",
+          "write_followups": "PAUSED; no rerun or alternative write route"
+        }
+      },
+      "first_fixed_task_baseline": {
+        "physical_row": 1957,
+        "instance_id": "Project-MONAI__MONAI-3837",
+        "official_instance_id": "project-monai__monai-3837",
+        "fail_to_pass": 10,
+        "pass_to_pass": 36,
+        "oci_manifest_sha256": "341499664b410357e225997bd8815ce26c3557d7bbeeaf1e0cc7544764923e0a",
+        "platform": "linux/amd64",
+        "compressed_layers": 13,
+        "compressed_layer_bytes": 5946976394,
+        "adapter_status": "FIRST_HARNESS_FAILED_BEFORE_CREATION_PULL_WORKER_BY_STAGE_TRACE",
+        "docker_executions": "NOT_REACHED_BY_STAGE_TRACE; not a physical counter",
+        "task_executions": "UNKNOWN in original outer RESULT",
+        "model_executions": 0,
+        "task_replacement_after_failure": false,
+        "gold_patch_used": false,
+        "source": "13093338bdf14c068a13e90dec7289e63a589bd8",
+        "source_prs": [7899, 7900, 7901, 7902, 7903],
+        "run": 46730466876,
+        "job": 142940093438,
+        "attempt": 1,
+        "status": "FAILED",
+        "original_outer": {
+          "status": "FAILED_OR_INCOMPLETE",
+          "task_calls": "UNKNOWN",
+          "actual_supervisor_returncode": 1,
+          "external_model_calls": 0,
+          "error_type": "FileNotFoundError",
+          "error_scope": "Missing execution/worker/loaded-code/FILES.json during custody collection",
+          "training": 0,
+          "adoption": 0,
+          "payment": 0,
+          "scientific_admission": "BLOCKED"
+        },
+        "original_inner": {
+          "status": "FAILED_OR_INCOMPLETE",
+          "error_type": "RuntimeError",
+          "error": "do not adopt an existing unit",
+          "first_and_only_host_command": [
+            "systemctl",
+            "show",
+            "heptaempty46730466876a1.slice",
+            "--property=LoadState",
+            "--value"
+          ],
+          "command_returncode": 0,
+          "stdout_utf8": "loaded\n",
+          "stdout_bytes": 7,
+          "stdout_sha256": "25dbd4fa5b9f0710b9f27009c1e38969b8cbb2806502388beae5063d460a85f5",
+          "stdout_git_blob": "28aa6232e0868a4f79e95df811dabab6f4bbed13"
+        },
+        "derived_phase": {
+          "basis": "Original command trace plus immutable cgroup_owner.start/supervisor order",
+          "scope": "Phase inference; original outer counters not rewritten",
+          "unit_creation_reached": false,
+          "image_pull_reached": false,
+          "worker_invocation_reached": false,
+          "task_evaluation_qualified": false
+        },
+        "archive": {
+          "id": 15532754202,
+          "bytes": 116588529,
+          "sha256": "91eda5ae68678f86a765bf44755bfb66df5f4d4334cc9e41cbde7a8ff1ecba96",
+          "members": 327,
+          "manifest_entries": 326,
+          "complete_readback": "PASS by research artifact-only reader; existing READBACK_INITIAL independently read for this update",
+          "reader_git_blob": "814fbf64b1018bd7fc83aa2403d484f1abf69034",
+          "readback_report_bytes": 73042,
+          "readback_report_sha256": "c6aec518471a41a50e20d52dd908c4395dc208a88ee596510b10d64b5ff9837a",
+          "repository_evidence_publication": "IN_PREPARATION; not claimed reachable",
+          "durable_original_custody": {
+            "status": "SAVED_BY_ROOT",
+            "library_file_id": "libfile_fde3_f-1ce917b0c11481918318822cef676234_2a707b49f4e88191b36ca8a6f555e3a2",
+            "version": 0,
+            "file_id": "file_00000000d6b0820cb6c141ad800abea0",
+            "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-1ce917b0c11481918318822cef676234_2a707b49f4e88191b36ca8a6f555e3a2&account_id=personal",
+            "scope": "Complete original116588529-byte ZIP; no original-ZIP Git publication claim"
+          },
+          "selected_source_git_readback": {
+            "status": "PASS reported by research and immutable report read",
+            "files": 34,
+            "report_git_blob": "5268ab234adc0848df622b5b2c45a993163df526",
+            "bytes": 16465,
+            "sha256": "e70eb603f40798ee426d27fe82a71422b26b177c96b10e875b7fd6a88647a8eb",
+            "source_before_after_equal": true
+          }
+        },
+        "original_result_identities": {
+          "outer": {
+            "bytes": 27124,
+            "sha256": "ebde6399341f3c0af02fd1533c020332c64c93a1c8e1dd6637ecfd368ff75d05",
+            "git_blob": "55683164032eb81bbb2b6fd13055a2d05d2dd894"
+          },
+          "inner": {
+            "bytes": 2807,
+            "sha256": "5084367c7415bc888fd494f5930fd61410a7e495b51ad1760757964c6be1dc7d",
+            "git_blob": "b59de91b66f12008b35981e875811e269968d47b"
+          },
+          "publication_scope": "Exact raw result Git blobs exist and were read; no final evidence tree/ref publication claimed"
+        },
+        "actual_engineering_controls": {
+          "wheels": 53,
+          "installed_payloads": 6682,
+          "installed_scripts": 4,
+          "physical_file_controls": 12,
+          "host_process_controls": 6,
+          "status": "PASS; not task/model/training/usefulness qualification"
+        },
+        "hosted_final_format": "NOT_RUN",
+        "blob_policy": "NOT_RUN",
+        "full_physical_costs_verified": false,
+        "container_cpu": "NO_TASK_METER_RESULT",
+        "docker_daemon_cpu": "UNKNOWN",
+        "rerun": false,
+        "model_executions_basis": "Original outer external_model_calls=0; task_calls remains UNKNOWN and no task-quality or physical-cost proof",
+        "followup_source": "Only preflight/custody correction in preparation; no second native/task run"
+      },
+      "fixed_empty_baseline_epoch2": {
+        "source": "aad98e5ba3d79943068a750979c1524b905b2403",
+        "run": 46743927452,
+        "job": 142988297439,
+        "artifact": 15538764461,
+        "qualification_status": "FAILED",
+        "outer_task_calls": "UNKNOWN",
+        "failure_phase_inference": "Original exact unit-file query exit1 with empty output; before CREATE_INTENT/pull/worker in fixed source.",
+        "original_archive": {
+          "bytes": 207234378,
+          "sha256": "5a9b2253cc0c4b84cd36e802900786deb1e74a1df5e89ca4915232bd68025c23",
+          "members": 624,
+          "manifested_members": 623,
+          "selected_git_sources": 35,
+          "full_readback": true
+        },
+        "source_pr": 7910,
+        "evidence_pr": 7916,
+        "evidence_head": "57f84a9866c441052d6c613380005cc492cae169",
+        "first_attachment_save_status": "transfer_failed",
+        "save_retried": false,
+        "original_run_retried": false
+      },
+      "fixed_empty_baseline_epoch3": {
+        "schema": "hepta.official-empty-patch-e3-success-evidence.v1",
+        "source_commit": "733003ac214179b8098b8948dcf67ae7503e2542",
+        "source_tree": "6d7d94c0c8ee54b80dfcdbb4e2e78c090b983ef6",
+        "source_pr": 7914,
+        "run": 46751880865,
+        "attempt": 1,
+        "job": 143016940662,
+        "artifact": 15544087180,
+        "original_archive": {
+          "bytes": 212652690,
+          "sha256": "356e1050a9aab2b21992d8109391c61ec33a8815f5aac51f7ee321abbe5d9af8",
+          "members": 1049,
+          "manifested_members": 1048,
+          "file_id": "file_00000000032881f58921817f94709f28",
+          "library_file_id": "libfile_fde3_f-f3e4efeee6d481919a0ef6c7401bab68_2a707b49f4e88191b36ca8a6f555e3a2",
+          "current_version_number": 0,
+          "save_status": "succeeded",
+          "duplicate_uploads": 0
+        },
+        "qualification_status": "EMPTY_PATCH_HARNESS_QUALIFIED_NO_MODEL_OR_LEARNING_CLAIM",
+        "physical_row": 1957,
+        "instance_id": "project-monai__monai-3837",
+        "task_attempts": 1,
+        "named_tests": 46,
+        "F2P_actual_failed": 10,
+        "P2P_actual_passed": 36,
+        "resolved": false,
+        "candidate_patch_bytes": 0,
+        "model_calls": 0,
+        "training": 0,
+        "adoption": 0,
+        "payment": 0,
+        "scientific_admission": "BLOCKED",
+        "readback": {
+          "selected_git_source_files": 36,
+          "official_source_files": 97,
+          "fixed_wheels": 53,
+          "original_installed_payload_hash_observations": 6682,
+          "actual_installed_scripts_retained": 4,
+          "observed_code_paths": 1529,
+          "retained_host_runtime_files": 510,
+          "all_original_members_and_manifest_verified": true,
+          "raw_full_report": {
+            "bytes": 27718,
+            "sha256": "3c9d69122dd1ba7f895b1d657f3fa58e7805529fa104a3f8ce1c164c36c0e57d",
+            "git_blob": "544aacc75c0ef60a4f42d4d49ce92efa749636fd"
+          },
+          "reader_errors_retained": [
+            "V1 incorrectly assumed all12 inherited files mode100644; actual check_blob_size mode100755",
+            "V2 incorrectly required wheel shebang bytes for the four originally verified pip-transformed installed scripts"
+          ],
+          "scope": "V3 verifies fixed raw identities and original observations; no archived code is imported or executed."
+        },
+        "costs": {
+          "driver_wall_ns": 194764605950,
+          "driver_self_cpu_ns": 2663835576,
+          "outer_waited_child_cpu_ns": 16186242000,
+          "pull_wall_ns": 147334891610,
+          "official_bash_eval_seconds": 6.993498086929321,
+          "pytest_reported_seconds": 3.1,
+          "owned_parent_cgroup_cpu_delta_usec": {
+            "usage_usec": 7758991,
+            "user_usec": 5626188,
+            "system_usec": 2132803
+          },
+          "scope": "Outer command wait4 includes descendant supervisor/worker CPU; nested spans must not be added again. Owned parent includes startup, inspection execs, evaluation and cleanup.",
+          "daemon_cpu": "UNKNOWN",
+          "pull_wire_bytes_and_internal_retries": "UNKNOWN",
+          "full_physical_cost_verified": false
+        },
+        "new_task_or_native_executions_by_evidence_packaging": 0,
+        "original_source_preparation": {
+          "bytes": 11350,
+          "sha256": "a72fabc7dc5a5dd5bddaa4134f7f9869dde55bf12fbe3b3850fb16838d30aa08",
+          "git_blob": "089565c09dbdc7da07f8eb13cf5a8c81c5f44c31"
+        },
+        "project_formatter_scope": "Final evidence integration formatting is performed by the owning audit; archived preparation and readback executions are historical originals."
+      },
+      "controlled_empty_task_attempts_successfully_observed": 1,
+      "external_model_calls_in_empty_baselines": 0,
+      "science_admission_unchanged": {
+        "admitted_tasks": 0,
+        "development_panel_tasks_exposed": 11,
+        "old_consumed_final_reused": false,
+        "fresh_learning_tasks_executed": 0
+      }
+    },
+    "platform_originals": {
+      "session_linux_pass_skip": [500, 3],
+      "session_windows_pass_skip": [372, 23],
+      "memory_each_platform_pass_skip": [285, 7],
+      "skills_pass_skip": [175, 0],
+      "pong_intel_pass_fail_skip": [506, 0, 3],
+      "pong_run": 46610137229,
+      "pong_job": 142512937528,
+      "pong_arm_single_retry_job": 142548029671,
+      "pong_arm_single_retry_status": "cancelled;0runner0steps",
+      "another_arm_retry": false,
+      "readback": "restored-artifacts-20261201/"
+    },
+    "consumed_final": {
+      "pr": 7782,
+      "head": "2c233d68d9be4e3cfd10f27e6da0ecb08c67666a",
+      "selection_publication": "6b7d2311ebdb9ce29625a193d17c244f01ebac02",
+      "source": "30d4f13e517ffad9e72efd46b8f63c6517e74250",
+      "candidate": "1/full",
+      "threshold_q24": -541442,
+      "new_correct": 1564,
+      "new_rows": 1902,
+      "old_regressions": 61,
+      "old_correct": 1773,
+      "old_rows": 1921,
+      "old_gains": 6,
+      "primary_gate_passed": false,
+      "native_controls_passed": true,
+      "final_pool_consumed": true,
+      "archive_git_blob": "c283782d4e38ec41e52a96cdbc0892845134e1c6",
+      "archive_sha256": "87ca4efaa71e1285c924369deea242a02640d13158a6e7f162374f5859e5ac8d",
+      "independent_saved_prediction_rows_recounted": 19115,
+      "independent_recount_native_executions": 0,
+      "historical_reference_repair": "one metadata reference bound to verified commit/blob; raw original retained; no checker/model change",
+      "repaired_contract_job": {
+        "job": 142418548136,
+        "conclusion": "success",
+        "unchanged_checker": true
+      }
+    },
+    "dev_memory_owner_a": {
+      "product": "f641cc8c7e154c2298b2229da0c6a55d79d2e752",
+      "source": "dd24278b2769fa89569dd4c6e86bfe75688742ee",
+      "lock_qualifier": "9b4818f8561d48cb6e16ef30d59c4ddad1bcf1ab",
+      "lock_run": 46647328591,
+      "lock_job": 142641929021,
+      "lock_status": "PASS; actual original just bazel-lock-update/check/format/query; lock unchanged",
+      "qualifier": "f69cb2edb2cee6145dd4f6c99dd5ec8a4ba2d5fa",
+      "tree": "c84a19f555bb3a66704b10cd0de09ed657e629a9",
+      "run": 46657091599,
+      "ubuntu_job": 142676365396,
+      "inventory": 283,
+      "passed": 277,
+      "failed": 0,
+      "original_ignored": 6,
+      "retries": 0,
+      "required_owner_cli_passed": 3,
+      "original_rollback_case": {
+        "status": "PASS",
+        "seconds": 0.285,
+        "platform": "GNU; earlier separate musl failure retained"
+      },
+      "command_count": 8,
+      "commands_all_exit_zero": true,
+      "tests_after_fix_or_fmt": false,
+      "post_tool_source_delta": false,
+      "binaries": {
+        "count": 4,
+        "stable_after_inventory_freeze": true,
+        "payload_bytes_retained": false
+      },
+      "mac": {
+        "job": 142676364922,
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "steps": 0,
+        "cause": "UNKNOWN",
+        "retry": false
+      },
+      "artifact": {
+        "id": 15494426978,
+        "bytes": 1074473,
+        "sha256": "5b8d9837bd0d26a29486fda08beaed729b043871eb1aa5fcf82c70038dce57b7",
+        "git_blob": "36d5e43a6a124302d3e1b67b1122a0abf7c72d67",
+        "files": 202,
+        "manifest_entries": 200,
+        "raw_selected_sources": 155,
+        "pins": 22
+      },
+      "independent_readback": {
+        "status": "PASS",
+        "job": "1a231ecaa76-50d7-28d",
+        "reader": "63dc9e46ea5429230a938415f76e5879dc5b41b4",
+        "report": "0726d66d49bdd90efa3aaabd62404ff9dd164ba2",
+        "full_git_tree_entries": 12732,
+        "root_source_mismatches": 0,
+        "first_reader_failed": true,
+        "first_reader_error": "Incorrectly expected TEMP_ROOT.created boolean; actual original identity object validated by corrected reader without new native run or redownload"
+      },
+      "authority": "DENY_ALL",
+      "cross_uid_rpc": false,
+      "memory_mutation": false,
+      "training": false,
+      "evidence": {
+        "pr": 7866,
+        "commit": "92f7a4b9791581df74807b63db337bdc55a89c70",
+        "parent": "f69cb2edb2cee6145dd4f6c99dd5ec8a4ba2d5fa",
+        "files": 16,
+        "contains_original_zip": true
+      }
+    },
+    "dev_memory_owner_b": {
+      "status": "SCOPED_LINUX_NATIVE_PASS; Intel original failure retained; ARM cancelled",
+      "product_before_platform_fix": "334edfbecaeb394de846bf1a535a85ba4c63f0d4",
+      "qualifier": "b1785f328b5a99da77b50b1e8ffd09023b7959e2",
+      "tree": "466b10d3161a619d7152947c425486241b42472c",
+      "run": 46694673041,
+      "linux": {
+        "job": 142811263170,
+        "status": "SUCCESS",
+        "inventory": 290,
+        "passed": 282,
+        "failed": 0,
+        "ignored": 8,
+        "retries": 0,
+        "required_passed": 9,
+        "explicit_parent": {
+          "name": "dev_owner_rpc_cross_uid_state_and_revocation",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 2,
+          "child_invocations": 4,
+          "client_uid": 65534,
+          "rejected_uid": 65533,
+          "same_frozen_binary": true
+        },
+        "commands": 9,
+        "all_command_exit_codes_zero": true,
+        "tests_after_final_fix_or_fmt": false,
+        "frozen_binary_identities": 5,
+        "binary_payloads_retained": false,
+        "archive": {
+          "id": 15512979872,
+          "bytes": 1099694,
+          "sha256": "bd849777990b4ca903c546aeb80ae513ba969cdf30c8f8e366b1e82ce3debe48",
+          "git_blob": "553b31a4a4e8ed2fad13efb2397cb6727697b0d8",
+          "members": 212,
+          "manifest_files": 210,
+          "selected_raw_sources": 159
+        },
+        "separately_recovered_source_pins": 2,
+        "recovered_git_sources": "fe9938cbd17aee28e788a7a07ad3c15fa8715af4",
+        "readback_report": "c3745414855d14df0f7dbe96679841d9cf73eca6",
+        "readback_reader": "fd73cd206d105565974db10f1d9ed5dcf2728922",
+        "complete_dependency_closure": false,
+        "memory_mutation": false,
+        "training_or_reward": false
+      },
+      "intel": {
+        "job": 142811264027,
+        "status": "FAILURE",
+        "passed": 275,
+        "failed": 7,
+        "ignored": 8,
+        "active": 282,
+        "endpoint_mode_group_explicit_failures": 6,
+        "initialize_assertion_only_failures": 1,
+        "original_actual_endpoint_stat": "NOT_RETAINED",
+        "commands": 5,
+        "command_exit_codes": [0, 0, 0, 0, 100],
+        "explicit_parent": "NOT_RUN",
+        "fix": "NOT_RUN",
+        "final_format": "NOT_RUN",
+        "archive": {
+          "id": 15515603889,
+          "bytes": 1066399,
+          "sha256": "99fef3f65ae6c35110c22b3319ffaa6570b697a3516fa5b5c39c95dcb95c9682",
+          "git_blob": "67a9c7734bf10338de2c24899fc3b649288b82fd",
+          "members": 194,
+          "manifest_files": 192,
+          "selected_raw_sources": 159
+        },
+        "readback_report": "5a96fea8d4eaa05b8cdc0febbf821b8c35054e9f",
+        "owned_tmp_cleaned": true
+      },
+      "arm": {
+        "job": 142811263945,
+        "status": "cancelled",
+        "steps": 0,
+        "cause": "UNKNOWN",
+        "retry": false
+      },
+      "original_preflight_epochs": [
+        {
+          "run": 46685634637,
+          "source": "e9beeebc6d685d8a2f5beb528886ee800d1d4631",
+          "jobs": [142778720747, 142778720502],
+          "failure": "DotSlash launcher absent",
+          "artifacts": [15506667703, 15509445660],
+          "native_tests": 0
+        },
+        {
+          "run": 46688687469,
+          "source": "e4bf91b21e212c2a5f8ac2b6ab5ec480860bb55d",
+          "jobs": [142789886419, 142789885814],
+          "failure": "Buildifier attribute order",
+          "artifacts": [15509897339, 15508503842],
+          "native_tests": 0
+        }
+      ],
+      "preflight_readback": {
+        "archives": 4,
+        "members_each": 174,
+        "manifest_entries_each": 172,
+        "raw_sources_each": 159,
+        "status": "WHOLE_ARCHIVES_VERIFIED"
+      },
+      "platform_fixture_fix": {
+        "source": "9c90fd56b58995a96be8ba1594b7a7cbd975178c",
+        "pr": 7886,
+        "files": 3,
+        "added": 40,
+        "removed": 1,
+        "scope": "Set newly owned fixture endpoint to effective group before unchanged 02710 chmod; assert actual UID/GID/mode",
+        "independent_mac_diagnostic": {
+          "job": "1a232af6a3a-50d7-5b2",
+          "exit_code": 0,
+          "initial_gid": 0,
+          "effective_gid": 20,
+          "chmod_only_actual_mode": "0710",
+          "after_owned_group_actual_mode": "2710",
+          "same_device_inode": true,
+          "original_failure_stat_not_reconstructed": true
+        },
+        "production_guard_weakened": false
+      },
+      "evidence_publications": [
+        {
+          "pr": 7894,
+          "commit": "0dc6d0ded6eb501879ea04fb91118e2ef495c3c4",
+          "readme": "qualification/dev-memory-owner-rpc-preflight-evidence-20261201-fadf/README.md",
+          "readme_blob": "f1ac6cafdf211da2159537a88c7b8b34389c4a4d",
+          "scope": "Four original preflight failures; no native execution"
+        },
+        {
+          "pr": 7897,
+          "commit": "85bbca1e98b2fc4a1552deb3cdf21f92eedd1ac8",
+          "readme": "qualification/dev-memory-owner-rpc-terminal-evidence-20261201-fadf/README.md",
+          "readme_blob": "6819aafc7757c32220c1ee411b8d01ee9c728f90",
+          "scope": "Original scoped Linux success and Intel failure; complete archives and separately recovered source pins"
+        }
+      ]
+    },
+    "evidence_rollback_fixture": {
+      "source": "22b55227b758b90ba0078afc915f9fc7272ba5cd",
+      "parent": "f641cc8c7e154c2298b2229da0c6a55d79d2e752",
+      "final_blob": "f78072e22ff1fa14b3d813899e181a09cf07def1",
+      "status": "Test-only restore precondition and physical sidecar diagnostics; original rollback rejection assertion retained",
+      "changed_files": 1,
+      "production_changes": 0,
+      "native_status": "Actual B Linux and Intel passed; earlier separate musl failure remains",
+      "prepublication_rustfmt": {
+        "toolchain": "1.96.0",
+        "job": "1a231db199c-50d7-1f7",
+        "exit_code": 0
+      },
+      "prior_musl": {
+        "run": 46647328717,
+        "job": 142642175296,
+        "bridge_test_passed": 2,
+        "bridge_test_failed": 1,
+        "message": "older evidence database unexpectedly reached readiness"
+      },
+      "root_cause": "UNKNOWN; no evidence yet proving a SQLx close or WAL defect",
+      "later_actual_cases": [
+        {
+          "job": 142811263170,
+          "status": "PASS",
+          "seconds": 0.265
+        },
+        {
+          "job": 142811264027,
+          "status": "PASS",
+          "seconds": 0.706
+        }
+      ]
+    },
+    "dev_native_owner_worker": {
+      "product": "5cb7302ff404aa8df0421d9109ffd6f11b8b4f64",
+      "tree": "e0600ec057b1765908328657033d68e2f4d762ce",
+      "product_pr": 7887,
+      "source_stages": [
+        7872, 7874, 7878, 7879, 7880, 7881, 7882, 7883, 7884, 7886
+      ],
+      "qualifier": "8378004dc472a8c556829104a23696b08856920d",
+      "tree_qualifier": "117f18b5693996cea58b0c71b1ce78a7b491af01",
+      "pr": 7890,
+      "run": 46708422809,
+      "status": "FIRST_NATIVE_EPOCH_FAILED_AT_PRODUCTION_COMPILATION; no native tests executed",
+      "jobs": [
+        {
+          "id": 142860912762,
+          "platform": "ubuntu-24.04",
+          "status": "completed",
+          "conclusion": "failure",
+          "runner_id": 1000465294
+        },
+        {
+          "id": 142860912931,
+          "platform": "macos-15-intel",
+          "status": "completed",
+          "conclusion": "failure",
+          "runner_id": 1000465214
+        },
+        {
+          "id": 142860912018,
+          "platform": "macos-15",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "runner_id": 0,
+          "steps": 0,
+          "cause": "UNKNOWN"
+        }
+      ],
+      "job_observed_utc": "2026-12-01T18:22:56Z",
+      "complete_packages": [
+        "codex-hepta-neuron",
+        "codex-hepta-agentd",
+        "codex-skills-extension",
+        "codex-utils-pty",
+        "codex-http-client",
+        "codex-hepta-infer-worker-host",
+        "codex-hepta-memory"
+      ],
+      "required_case_identities": 31,
+      "ignored_identities": 17,
+      "source_pins": 61,
+      "explicit_parent_identities": [
+        [
+          "codex-hepta-agentd::dev_memory_owner_rpc",
+          "dev_owner_rpc_cross_uid_state_and_revocation"
+        ],
+        [
+          "codex-hepta-agentd::dev_native_memory_owner",
+          "dev_native_memory_real_owner_serializes_writes_and_revokes"
+        ],
+        [
+          "codex-hepta-agentd::dev_native_memory_owner",
+          "dev_native_memory_wrong_initial_cut_stays_pending_without_write"
+        ]
+      ],
+      "exact_parent_identity_controls": {
+        "original": 21,
+        "new": 3,
+        "total_passed": 24,
+        "native_executions": 0,
+        "bug_found": "Count-only check accepted repeated parent identity; fixed exact membership and uniqueness before native gates"
+      },
+      "actual_live_worker_to_owner_combination": "NOT_RUN in epoch1; later positive fixture in product66f5 was also not reached in D2",
+      "existing_physical_case_records": "SYNTHETIC; not reconstructed NativeObserved",
+      "worker_flags": [
+        "--capture-native-turn-record",
+        "--remember-native-turn-with-dev-owner"
+      ],
+      "agentd_flag": "--dev-memory-owner-file",
+      "default_enabled": false,
+      "training_authority": "DENY_ALL",
+      "memory_scope": "ProvisionalAgentPrivate",
+      "replay": false,
+      "kg": false,
+      "adoption": false,
+      "reward": false,
+      "unknown_write_replay": false,
+      "original_timeout_filters_changed": false,
+      "qualification_no_native_after_final_fix_or_fmt": true,
+      "actual_failure": {
+        "stage": "fixture-binaries",
+        "rust_error": "E0433",
+        "path": "codex-rs/hepta-agent-protocol/src/lib.rs",
+        "line": 746,
+        "expression": "record: serde_json::Value",
+        "cause": "The existing serde_json workspace declaration was under dev-dependencies only",
+        "native_tests": 0,
+        "test_inventory": "NOT_RUN",
+        "explicit_parents": "NOT_RUN",
+        "fix": "NOT_RUN",
+        "final_fmt": "NOT_RUN",
+        "full_job_logs": [
+          {
+            "job": 142860912762,
+            "git_blob": "88abe177e933b72f5e13f32d7c432d4290b44950",
+            "bytes": 100865,
+            "sha256": "6ca71c1ab7ac4788f557cccb602237272ca404e5b407e5a73b651d532a80ad27"
+          },
+          {
+            "job": 142860912931,
+            "git_blob": "95776a900b03d2e469728c24e6c79eb0552b1e50",
+            "bytes": 109550,
+            "sha256": "67968ac364007548ed2e87b11c64f21413cc1c7449e28302cdc90c7b10092bb3"
+          }
+        ],
+        "archives": [
+          {
+            "id": 15521626541,
+            "bytes": 2261266,
+            "service_sha256": "1130d3c27327eda2cbe4da48f2476d22f0d5cf3c624698a456675b7902551b2f",
+            "whole_readback": "PASS; complete originals, manifest and selected source identities",
+            "members": 561,
+            "manifest_files": 558,
+            "selected_git_sources": 541
+          },
+          {
+            "id": 15523178764,
+            "bytes": 2260928,
+            "service_sha256": "c0ffcdd2af895a7d9e14a2caa19139b4ddfe6b3cd103358bc60f3f6b90a68612",
+            "whole_readback": "PASS; complete originals, manifest and selected source identities",
+            "members": 561,
+            "manifest_files": 558,
+            "selected_git_sources": 541
+          }
+        ],
+        "fix_candidate": {
+          "path": "codex-rs/hepta-agent-protocol/Cargo.toml",
+          "preimage": "ca7afd5c2905cdc02666b0cb20c1f6238a84dbba",
+          "git_blob": "e33c0bee17df457e8cef5f30c56d32f8bb5b301b",
+          "bytes": 476,
+          "scope": "Move existing workspace serde_json into production dependencies; no version/wire/guard/test/timeout changes",
+          "bazel_lock_gate": "PASS_IN_SEPARATE_LOCK_EPOCH_46717477827",
+          "native": "D2 compiled and ordinary suites passed; complete qualification failed at explicit parent1",
+          "source": "514b657f3cdf0e02632952c194e184a075678982"
+        }
+      },
+      "epoch_scope": "HISTORICAL_EPOCH1; latest native results are in dev_native_owner_worker_epoch2",
+      "evidence_publication": {
+        "pr": 7898,
+        "commit": "88c359131efcedf260b500071e68288bc8fd0052",
+        "readme": "qualification/dev-native-owner-compile-failure-20261201-fadf/README.md",
+        "readme_blob": "a86788321c8d251c64effe37d9a4757ecb398c81",
+        "scope": "Original D1 build101 failures and separate D2 prepublication; no D2 terminal results"
+      }
+    },
+    "dev_native_protocol_lock": {
+      "pr": 7893,
+      "source": "eae8ee4a27bdfeafd2bec3c7417c35c46e44e033",
+      "product": "66f5a6f035308c2538fd99fe583629ce8c97aaba",
+      "run": 46717477827,
+      "job": 142893433558,
+      "status": "PASS",
+      "commands": [
+        {
+          "name": "just-version",
+          "argv": ["just", "--version"],
+          "exit_code": 0
+        },
+        {
+          "name": "bazel-version",
+          "argv": ["bazel", "--version"],
+          "exit_code": 0
+        },
+        {
+          "name": "source-fmt",
+          "argv": [
+            "just",
+            "fmt",
+            "--check",
+            "--base",
+            "5cb7302ff404aa8df0421d9109ffd6f11b8b4f64"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "bazel-lock-update",
+          "argv": ["just", "bazel-lock-update"],
+          "exit_code": 0
+        },
+        {
+          "name": "bazel-lock-check",
+          "argv": ["just", "bazel-lock-check"],
+          "exit_code": 0
+        },
+        {
+          "name": "protocol-library-query",
+          "argv": [
+            "bazel",
+            "query",
+            "//codex-rs/hepta-agent-protocol:hepta-agent-protocol",
+            "--output=label"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "composed-test-query",
+          "argv": [
+            "bazel",
+            "query",
+            "//codex-rs/hepta-agentd:hepta-agentd-native_worker_dev_owner-test",
+            "--output=label"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "worker-binary-query",
+          "argv": [
+            "bazel",
+            "query",
+            "//codex-rs/hepta-infer-worker-host:hepta-infer-worker",
+            "--output=label"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "diff-check",
+          "argv": ["git", "diff", "--check"],
+          "exit_code": 0
+        }
+      ],
+      "generated_lock_bytes_changed": false,
+      "lock_identity_observation": "Root completed original lock readback; complete original command log independently read during this report refresh",
+      "native_execution": false,
+      "all_repository_checks_passed": false
+    },
+    "dev_native_owner_worker_epoch2": {
+      "product": "66f5a6f035308c2538fd99fe583629ce8c97aaba",
+      "qualifier": "674d37b241e814ec241f95dc234a355da1db7fe8",
+      "tree_qualifier": "336dcdab2de3afe60c0719dc1f17dd9c637ebaed",
+      "pr": 7896,
+      "run": 46722255971,
+      "status": "ORDINARY_SEVEN_PACKAGES_PASSED; BOTH_EXECUTED_PLATFORMS_FAILED_EXPLICIT_REAL_OWNER_WRITE; OVERALL_NOT_QUALIFIED",
+      "complete_packages": [
+        "codex-hepta-neuron",
+        "codex-hepta-agentd",
+        "codex-skills-extension",
+        "codex-utils-pty",
+        "codex-http-client",
+        "codex-hepta-infer-worker-host",
+        "codex-hepta-memory"
+      ],
+      "required_case_identities": 31,
+      "ignored_identities": 18,
+      "explicit_parent_identities": [
+        [
+          "codex-hepta-agentd::dev_memory_owner_rpc",
+          "dev_owner_rpc_cross_uid_state_and_revocation"
+        ],
+        [
+          "codex-hepta-agentd::dev_native_memory_owner",
+          "dev_native_memory_real_owner_serializes_writes_and_revokes"
+        ],
+        [
+          "codex-hepta-agentd::dev_native_memory_owner",
+          "dev_native_memory_wrong_initial_cut_stays_pending_without_write"
+        ],
+        [
+          "codex-hepta-agentd::native_worker_dev_owner",
+          "native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory"
+        ]
+      ],
+      "pure_report_controls": 39,
+      "retries": 0,
+      "ordinary_test_threads": 2,
+      "linux": {
+        "job": 142910541836,
+        "status": "FAILURE",
+        "ordinary": {
+          "failed": 0,
+          "ignored": 18,
+          "inventory": 1245,
+          "passed": 1227,
+          "required_passed": 31,
+          "seconds": " 155.237s",
+          "suite_count": 43
+        },
+        "explicit": [
+          {
+            "case": "dev_owner_rpc_cross_uid_state_and_revocation",
+            "failed": 0,
+            "passed": 1
+          },
+          {
+            "case": "dev_native_memory_real_owner_serializes_writes_and_revokes",
+            "failed": 1,
+            "log": {
+              "bytes": 359,
+              "git_blob": "e7fa00e302963740b8ae9705f420d58147759ca9",
+              "sha256": "0a42d3868fdfb4c7ab596816dd859ab93da3b21a4cf383ee256b82fac80057ad"
+            },
+            "passed": 0
+          }
+        ],
+        "commands": [
+          {
+            "name": "preflight-format",
+            "exit_code": 0
+          },
+          {
+            "name": "fixture-binaries",
+            "exit_code": 0
+          },
+          {
+            "name": "cargo-metadata",
+            "exit_code": 0
+          },
+          {
+            "name": "complete-test-inventory",
+            "exit_code": 0
+          },
+          {
+            "name": "complete-seven-original-packages",
+            "exit_code": 0
+          },
+          {
+            "name": "explicit-parent-0",
+            "exit_code": 0
+          },
+          {
+            "name": "explicit-parent-1",
+            "exit_code": 101
+          }
+        ],
+        "not_reached": [
+          "dev_native_memory_wrong_initial_cut_stays_pending_without_write",
+          "native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory",
+          "just fix",
+          "final just fmt"
+        ],
+        "archive": {
+          "id": 15528143086,
+          "bytes": 2726309,
+          "git_blob": "60787c839b5865297b368ae91691e09f38cb3fe8",
+          "sha256": "4c9984060df601a78cb9d37682edb24013d288af7a64cc6c54192dedb3e18e9b",
+          "members": 590,
+          "manifest_files": 587,
+          "selected_git_sources": 543
+        },
+        "readback": {
+          "status": "PASS",
+          "report_git_blob": "8fee74b983dbf1d469afb4692b057240c99a22aa",
+          "reader_git_blob": "c002163cbfeded93a397ed4f5326af7b767d0296",
+          "source_pins": 66,
+          "declared_retained_actual_source_sets_equal": true
+        },
+        "frozen_binary_identities": 49,
+        "unchanged_after_each_reached_native_phase": true,
+        "retained_executable_bytes": "Only independent issuer; other executable payloads not archived",
+        "full_job_log_git_blob": "d4943e9a67eebfb4c3dca3e2ff4fb55eb3bd7251",
+        "temporary_root_cleaned": true,
+        "original_fixture_state_retained": false,
+        "memory_commit_outcome": "UNKNOWN",
+        "wrapper_wall_seconds": 1055.7591784859999,
+        "cost_scope": "Seven complete original packages followed by four exact same-binary privileged parents. Every active inventory case must pass once; all original and explicit privileged ignored identities retained. No filters on complete packages, zero retries, two threads, unchanged original per-test deadlines. Waited child CPU and wrapper wall exclude checkout/tool setup and are not billable useful-learning or performance evidence."
+      },
+      "intel": {
+        "job": 142910541336,
+        "status": "FAILURE",
+        "ordinary": {
+          "failed": 0,
+          "ignored": 18,
+          "inventory": 1243,
+          "passed": 1225,
+          "required_passed": 31,
+          "seconds": " 274.027s",
+          "suite_count": 43
+        },
+        "explicit": [
+          {
+            "case": "dev_owner_rpc_cross_uid_state_and_revocation",
+            "failed": 0,
+            "passed": 1
+          },
+          {
+            "case": "dev_native_memory_real_owner_serializes_writes_and_revokes",
+            "failed": 1,
+            "log": {
+              "bytes": 359,
+              "git_blob": "378ccb6f3fef630db41b2b51e9dd76dfc2b2ba72",
+              "sha256": "ed25a6f5956257c491d3d243de68a6b305c475bdf2a2e010c45560e15ac79cb7"
+            },
+            "passed": 0
+          }
+        ],
+        "commands": [
+          {
+            "name": "preflight-format",
+            "exit_code": 0
+          },
+          {
+            "name": "fixture-binaries",
+            "exit_code": 0
+          },
+          {
+            "name": "cargo-metadata",
+            "exit_code": 0
+          },
+          {
+            "name": "complete-test-inventory",
+            "exit_code": 0
+          },
+          {
+            "name": "complete-seven-original-packages",
+            "exit_code": 0
+          },
+          {
+            "name": "explicit-parent-0",
+            "exit_code": 0
+          },
+          {
+            "name": "explicit-parent-1",
+            "exit_code": 101
+          }
+        ],
+        "not_reached": [
+          "dev_native_memory_wrong_initial_cut_stays_pending_without_write",
+          "native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory",
+          "just fix",
+          "final just fmt"
+        ],
+        "archive": {
+          "id": 15531669759,
+          "bytes": 2696989,
+          "git_blob": "3f30930e2cc7c4821209ed050f11e44b1aa2b4e6",
+          "sha256": "c325884326c2f1249c240d57c5ecbb054aea98e2b8ba5f1429f7f7342d75bc35",
+          "members": 590,
+          "manifest_files": 587,
+          "selected_git_sources": 543
+        },
+        "readback": {
+          "status": "PASS",
+          "report_git_blob": "f264478041b8f693e0183ff9872c930f99d02d56",
+          "reader_git_blob": "38cfe18bfcd119cca7cafe7e1680574bc59974e2",
+          "source_pins": 66,
+          "declared_retained_actual_source_sets_equal": true
+        },
+        "frozen_binary_identities": 49,
+        "unchanged_after_each_reached_native_phase": true,
+        "retained_executable_bytes": "Only independent issuer; other executable payloads not archived",
+        "full_job_log_git_blob": "f7a177ae95f495beda4768ced55019cf971aac3f",
+        "temporary_root_cleaned": true,
+        "original_fixture_state_retained": false,
+        "memory_commit_outcome": "UNKNOWN",
+        "wrapper_wall_seconds": 3239.44700403,
+        "cost_scope": "Seven complete original packages followed by four exact same-binary privileged parents. Every active inventory case must pass once; all original and explicit privileged ignored identities retained. No filters on complete packages, zero retries, two threads, unchanged original per-test deadlines. Waited child CPU and wrapper wall exclude checkout/tool setup and are not billable useful-learning or performance evidence."
+      },
+      "arm": {
+        "job": 142910542022,
+        "status": "cancelled",
+        "runner_id": 0,
+        "steps": 0,
+        "cause": "UNKNOWN"
+      },
+      "common_original_error": "agentd protocol error: dev native record response did not confirm the write",
+      "inner_stage": "UNKNOWN; original archive lacks owner Current/Pending/Ack, Memory cut and internal Agentd stage",
+      "memory_commit_outcome": "UNKNOWN; error is not proof of no commit",
+      "live_worker_owner_combination": false,
+      "live_worker_positive_parent": "NOT_RUN",
+      "unknown_write_retried": false,
+      "fix": "NOT_RUN",
+      "final_fmt": "NOT_RUN",
+      "complete_terminal_evidence_publication": {
+        "status": "PUBLISHED",
+        "pr": 7906,
+        "commit": "c58ffd0376df3a6cd6c54bfdaa8ed191c3c69d95",
+        "tree": "88084e422ea680ec51dc6e746023b756fc364707",
+        "parent": "88c359131efcedf260b500071e68288bc8fd0052",
+        "files": 26,
+        "readme": "qualification/dev-native-owner-d2-terminal-20261201-fadf/README.md",
+        "scope": "Original D2 terminal failures; #7898 still only D1 failures and D2 preparation"
+      },
+      "original_outcome_rewritten": false,
+      "training_authority": "DENY_ALL",
+      "adoption": false,
+      "reward": false,
+      "real_owner_write_parent_input": "Explicitly synthetic record; live Worker positive parent3 not reached"
+    },
+    "dev_native_owner_worker_diagnostics": {
+      "status": "PUBLISHED_SOURCE_ONLY; NEW_NATIVE_NOT_RUN",
+      "server_client": {
+        "pr": 7904,
+        "commit": "56d7842ccacc2bd5a65ff26d33565f804acc051e",
+        "tree": "3d5c32266169bdbef6545bcc91daff718a389700",
+        "files": 7,
+        "changed_lines": 405
+      },
+      "failure_observation_and_test_shim": {
+        "pr": 7905,
+        "commit": "d124eb77381dca419a0ceba49167fe251171da82",
+        "tree": "295b013620e37ea27e572bd52fcf12bc57fa121e",
+        "files": 3,
+        "changed_lines": 287
+      },
+      "fixed_stage_count": 27,
+      "client_gate": "code=request_rejected; strip one exact 'agentd protocol error: ' envelope; full static stage match; regenerate known constant text",
+      "underlying_error_payload_forwarded": false,
+      "call_order_guards_timeouts_unchanged": true,
+      "unknown_write_retried": false,
+      "failure_observation": "Both original results; verified owner Head; confirmed Agentd stop; bounded byte copies; only copied databases queried through existing read-only shim; original cleanup preserved",
+      "raw_database_bytes_retained": false,
+      "raw_signed_owner_reply_retained": false,
+      "complete_memory_cut_computed": false,
+      "original_just_fmt_check_and_diff": "PASS on exact combined10 source files; selected source preparation, not native or Clippy",
+      "compilation": "NOT_RUN",
+      "native": "NOT_RUN",
+      "clippy": "NOT_RUN",
+      "original_D2_commit_disposition": "UNKNOWN",
+      "proposed_epoch3": "Linux source preparation on d124; no run or result claimed at this checkpoint",
+      "authority": "No new Memory/Replay/training/adoption/reward authority"
+    },
+    "dev_native_owner_worker_epoch3": {
+      "source": "31df130de5c5244cff52ffc1c8f8b22b59f30b6e",
+      "run": 46738735141,
+      "job": 142969669362,
+      "ordinary_passed": 1227,
+      "ordinary_failed": 0,
+      "ignored": 18,
+      "required": 31,
+      "explicit_parent0": "PASS",
+      "explicit_parent1": "FAIL",
+      "explicit_parents2_and3": "NOT_REACHED",
+      "fix_and_final_fmt": "NOT_REACHED",
+      "diagnostic_scope": "Bounded copied-database and owner-state observations, no retained raw signed reply/current-cut.",
+      "second_input": {
+        "cold_active_database_source_rows": 1,
+        "cold_active_memory_rows": 1,
+        "cold_active_kg_rows": 0,
+        "record_revision": 1,
+        "record_admission": "ProvisionalAgentPrivate",
+        "owner_state": "PendingRememberNativeRecord",
+        "owner_revision": 4,
+        "last_ack": "bootstrap only",
+        "current_write_ack_observed": false
+      },
+      "first_stage": "before_begin.host_state",
+      "second_stage": "after_memory_return.generation",
+      "D2_commit_outcome": "UNCHANGED_UNKNOWN",
+      "evidence_pr": 7912,
+      "preparation_evidence_pr": 7915,
+      "original_archive_bytes": 2764774,
+      "selected_source_files": 553,
+      "source_scope": "This D3 observation does not retroactively resolve old UNKNOWN writes or grant replay/learning authority."
+    },
+    "dev_native_owner_worker_epoch4": {
+      "schema": "hepta.dev-native-owner-d4-terminal-evidence.v1",
+      "source_commit": "002ffead5afa110419d3e429c565112c8ceb5ab8",
+      "source_tree": "0543c0a339045702988004cc4662962375ac10fd",
+      "product_source": "9c9b6809f337415c0511d1b69ef7df42ce6d257b",
+      "source_pr": 7911,
+      "qualification_pr": 7913,
+      "run": 46751094911,
+      "attempt": 1,
+      "job": 143014114357,
+      "artifact": 15543908204,
+      "original_zip": {
+        "bytes": 2866073,
+        "sha256": "e6dd1e4ba2e49a097c6aacf3f01b90d2e99d0c3c88ffce1ba5d09edd7ea9cea8",
+        "git_blob": "bf229a3126df475ea933a6d3e8a6d33e6ba1f002"
+      },
+      "actual_qualification_status": "FAILED",
+      "actual_readback_status": "PASSED",
+      "ordinary": {
+        "active": 1230,
+        "passed": 1229,
+        "failed": 1,
+        "original_ignored": 18,
+        "required_passed": 33,
+        "required_failed": 1
+      },
+      "explicit_parents_executed": 0,
+      "fix_and_final_fmt_reached": false,
+      "manifest_files": 595,
+      "zip_members": 598,
+      "selected_raw_git_sources": 561,
+      "pins": 84,
+      "source_expectation_provenance": "Derived from the prior fixed selected-source Git input and independently checked complete product/qualifier Git-tree deltas; not represented as a new API response.",
+      "frozen_binary_identities_unchanged_after_failed_full_suite": 49,
+      "retained_issuer_bytes": 510480,
+      "other_executable_bytes_retained": false,
+      "reader": {
+        "bytes": 18312,
+        "sha256": "b72877e897640611dbdcfcc839b24cce35805999097161fbbd709d92665f596e",
+        "git_blob": "07cdbf4f9741303570a464f079b7379e2f089d95"
+      },
+      "raw_readback": {
+        "bytes": 17348,
+        "sha256": "e7e7a74cb4efb89dc88a732b1b47b3001cf53b9ff006928112f80de43256d027",
+        "git_blob": "ba76ce9a3da82de13eea843d724890ad479aabd1"
+      },
+      "raw_full_job_log": {
+        "bytes": 147829,
+        "sha256": "2d1eb9a5c14e31b58b8dfe1ef7589ce4df0938afafe81ef72bbf726e6090dac6",
+        "git_blob": "319c157e3eff8cbc8989c526ded00f9c87b692f9"
+      },
+      "network_reader_process": {
+        "host": "mac",
+        "job": "1a233aa456c-50d7-a26",
+        "state": "succeeded",
+        "exit_code": 0,
+        "purpose": "fixed artifact only"
+      },
+      "new_native_executions": 0,
+      "new_model_executions": 0,
+      "integration_scope": "Prepared paths for the existing audit branch; no new evidence-only workflow or native retry.",
+      "project_formatter_scope": "This final integration file set is pending the owning audit branch gates; the retained D4 qualifier format capsule is a separate historical seven-path preparation.",
+      "limitations": [
+        "Linux artifact only; other platform and historical failures remain separate.",
+        "No archived code, model, native test or Memory write is executed by this reader.",
+        "Source scope is 561 selected raw files, not the whole repository dependency closure.",
+        "JUnit retains the generic Unknown error; a generation-mismatch cause is a separate fixed-source analysis, not an inner error observed here.",
+        "The four separate-owner parents did not run. This epoch does not establish their Memory writes or ACK outcomes.",
+        "The other receipt-rejection ordinary test passed, but the old shared mock envelope can reject before inner receipt validation; that pass alone does not establish those inner rejection paths."
+      ]
+    },
+    "dev_native_owner_worker_epoch5": {
+      "product": "74acb7ea4160a3d13d2a85880b61de6385626048",
+      "product_tree": "ca6852c0020ac7ef4c29ca71df425a39d5b6ba2b",
+      "source_pr": 7919,
+      "source_delta": {
+        "files": 1,
+        "additions": 4,
+        "deletions": 1
+      },
+      "qualification_pr": 7920,
+      "source": "6d9b4a0b8befbb2a09d0377b0fc9744534a09125",
+      "tree": "1895e477c9ec08ec0771a3b204abb1bdc5175301",
+      "run": 46761523135,
+      "attempt": 1,
+      "job": 143051074235,
+      "status": "completed",
+      "conclusion": "failure",
+      "observed_utc": "2026-12-01T23:00:55Z",
+      "run_updated_utc": "2026-12-01T22:56:25Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch the exact formatter baseline without persisting credentials",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the repository DotSlash formatter launcher",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exercise the unchanged owned temporary-root controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check pure inventory and report controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run seven complete packages then four exact privileged parents",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Retain complete original failures, JUnit, identities, and cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "gates": {
+        "packages": 7,
+        "required": 34,
+        "original_ignored": 18,
+        "explicit_parents": 4,
+        "report_controls": 39,
+        "command_timeout_seconds": 2700,
+        "job_minutes": 90,
+        "native_retries": 0
+      },
+      "runner_blob_identical_to_D4": "e20069302348ffaa02a12d363a0de4ecc9d03f36",
+      "pin_count": 91,
+      "old_pin_paths_retained": 84,
+      "expected_selected_sources": 568,
+      "expected_source_count_is_native_observation": true,
+      "ordinary_junit_result": {
+        "active": 1230,
+        "passed": 1230,
+        "failed": 0,
+        "original_ignored": 18
+      },
+      "ordinary_full_job_log_result": {
+        "active": 1230,
+        "passed": 1230,
+        "failed": 0,
+        "original_skipped": 18,
+        "nextest_seconds": 126.399
+      },
+      "explicit_parent_outcomes": [
+        "PASS",
+        "FAIL",
+        "NOT_REACHED",
+        "NOT_REACHED"
+      ],
+      "parent1_actual_error": "agentd protocol error: agentd rejected request (request_rejected): invalid agentd configuration: context requires a 1..2048 byte query and a 1..4 result limit",
+      "complete_artifact_readback": "COMPLETE_ORIGINAL_READBACK_PASSED",
+      "fix_and_final_fmt": "NOT_REACHED",
+      "raw_full_job_log": {
+        "bytes": 151417,
+        "sha256": "3731b1b76d5a3ae19e0d722c66ae45beb1c40d674f4b49357ddf33d59e292c3f",
+        "git_blob": "75a96bb625aaeff5987ffd042b2a201fdaf117cb"
+      },
+      "repair_scope": "D6 source d83 contains context limit8→4 plus history preservation; D6 native failed before all four parents. No old UNKNOWN write replay.",
+      "manual_dispatch": false,
+      "old_run_retried": false,
+      "unknown_write_reissued": false,
+      "source_preparation_zip": {
+        "bytes": 65019,
+        "sha256": "8bcfdebcc410adaeda0b4ea6dbec9ce305016001be575040067d7c70cdc0ede4",
+        "git_blob": "932c7477c79cb964fbec1882d2e6cc1c16ceb535",
+        "members": 70,
+        "manifested_members": 69
+      },
+      "scope": "One failed Linux source epoch, all original execution gates retained. Complete ordinary-package success is supported by the raw job log; the entire four-parent gate is not passed.",
+      "readback": {
+        "zip_members": 615,
+        "manifest_files": 612,
+        "selected_sources": 568,
+        "pins": 91,
+        "frozen_identities_unchanged": 49,
+        "only_issuer_executable_bytes_retained": true,
+        "original_reader_failure_history_retained": true
+      },
+      "evidence_integration": {
+        "proposal_blob": "260023b840752507a22b9988801ca8eafd1acd37",
+        "directory": "qualification/dev-native-owner-d5-terminal-20261201-fadf",
+        "scope": "12 evidence files plus the exact original ZIP allowlist append; original root review performed before local outage",
+        "root_review_git_identity": "3fb7f1e52cba29f8b64815ab6b174be76f14ab33"
+      }
+    },
+    "fresh_cell_edge_science_proposal": {
+      "pr": 7918,
+      "head": "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+      "tree": "eb00f75e47b50abef67d9d7755939677cece0480",
+      "proposal_only": true,
+      "original_null_bindings": 20,
+      "new_bound_inputs": 0,
+      "admitted_samples": 0,
+      "authority": "DENY_ALL",
+      "maximum_training_rows_proposed": 256,
+      "maximum_fixed_features_proposed": 64,
+      "trainable_outputs_proposed": 3,
+      "maximum_fit_calls_proposed": 44,
+      "fixed_feature_flat_parity_expected": true,
+      "partition_backend": "LOCAL_SERIAL_SOURCE_PUBLISHED_7926_NATIVE_NOT_RUN",
+      "statistics_scope": "Future paired source-group test requires real independent groups and exchangeability; filled metadata alone cannot establish either.",
+      "preparation_zip": {
+        "bytes": 207660,
+        "sha256": "da22f0d3804b96865abb2da7ba9a8f19254f34f5af41da9279b8f2f452b246dc",
+        "git_blob": "73ca6251bf74d34558185bea547e9dd79edc1dda",
+        "members": 133,
+        "manifested_members": 132
+      }
+    },
+    "visible_input_two_declarations_adapter": {
+      "source_pr": 7921,
+      "source_head": "1f89fb0e918298a60e4e619244a67627a226a16d",
+      "controls_pr": 7922,
+      "complete_head": "c9e15507ba63b72b573f05d3ad4be8eeb2daf379",
+      "complete_tree": "9ea6849f4208b52e98355ca73a026e5bde882508",
+      "handwritten_lines": [358, 489],
+      "original_schema_controls_passed": 7,
+      "original_binding_controls_passed": 29,
+      "initial_new_controls": {
+        "passed": 27,
+        "failed": 0
+      },
+      "strengthened_before_fix": {
+        "passed": 27,
+        "failed": 2
+      },
+      "strengthened_after_fix": {
+        "passed": 29,
+        "failed": 0
+      },
+      "actual_pure_control_scope": "Authored fixtures; BOM exact UTF-8 and per-value UTF-8 byte bound failures retained and fixed.",
+      "numerical_features_generated": 0,
+      "producer_authenticated": false,
+      "label_truth_verified": false,
+      "physical_costs_verified": false,
+      "admitted_samples": 0,
+      "authority": "DENY_ALL",
+      "new_model_task_native_executions": 0,
+      "preparation_zip": {
+        "bytes": 113174,
+        "sha256": "702a0c1cf08a99389793eb2e9b1630b5947d42f6dcda7bba837d75c70674d756",
+        "git_blob": "1382951722624a4039a10e82d6d99936fe28e137",
+        "members": 135,
+        "manifested_members": 134
+      },
+      "limitations": [
+        "Supplied decoded rows and raw source relationship not independently authenticated",
+        "Distinct recipe/operation declarations do not establish independent producers",
+        "Reports remain unparsed declarations",
+        "UNKNOWN has no numeric target",
+        "Visible text digest is not a Q24 feature-vector input_digest"
+      ]
+    },
+    "external_agent_reference": {
+      "schema": "hepta.external-agent-reference-source.v1",
+      "repository": "microsoft/agent-lightning",
+      "commit": "6d7f272806d0f210f6c98b32081adeccdeb343f7",
+      "tree": "75952809276531f0d9e2c9551842df313da581fd",
+      "commit_time": "2026-11-26T06:47:21Z",
+      "executed": false,
+      "imported_into_hepta": false,
+      "files": [
+        {
+          "path": "agentlightning/server/proxy.py",
+          "bytes": 10683,
+          "git_blob": "61910e770d3ef90c4c80347a5a530c691457faed",
+          "sha256": "6fc6ff8478584c91ed2de08e2e7bb874764441698e1f32ff294ca81c5341baa4"
+        },
+        {
+          "path": "agentlightning/server/routes/proxy.py",
+          "bytes": 5994,
+          "git_blob": "9e70b731d3824ad1e32c93bbf0d017f3ef36f758",
+          "sha256": "41892d89e1da4ff8af9cf3bc05505b26a4073a395a0b67c2fa65bc024701831f"
+        },
+        {
+          "path": "agentlightning/config/server.yaml",
+          "bytes": 393,
+          "git_blob": "808ff9dec9d0cb4bf16c4f1cc39d7924232aa950",
+          "sha256": "7ae4a28e6e19da31cd51d6f3ecfd9148b2bbd11b5b9dac8a73f554c1a140eda4"
+        },
+        {
+          "path": "docs/20-trainer-configuration.md",
+          "bytes": 12619,
+          "git_blob": "acb491fdef8f0e89ac863dc3386cbdac3fc8c6cd",
+          "sha256": "2cda85f56e1c72afaca793cd56c4ddea0cdf46d361df02717662b3602bec5fea"
+        },
+        {
+          "path": "agentlightning/schemas.py",
+          "bytes": 5280,
+          "git_blob": "1b045a4aaa9ff0f8ceee6b2d528da4f517dab98e",
+          "sha256": "7bb7eafaba1af249668592042a5de7a0dea191a6dd3160383b8a723ffb15c674"
+        },
+        {
+          "path": "agentlightning/server/routes/events.py",
+          "bytes": 9618,
+          "git_blob": "35faab72adb2efefa9267b2c46b5de4724e74dc6",
+          "sha256": "ae2d9fccef015136267164b8d2fd883a9b11aac062f94f82896ccc11433d0cb6"
+        },
+        {
+          "path": "agentlightning/server/store.py",
+          "bytes": 598,
+          "git_blob": "fcdb3a9f8c7a26aabce1d0949c9d866669c5b782",
+          "sha256": "685c500977a9dfbea2fc1836139a73fd2752082739008ecda8842871ccc44efd"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1046,
+          "git_blob": "72dc60d84b692387206266939bc34656bcba1e15",
+          "sha256": "8f71659370c5268d9a1dc962a46232540e8fca63462586d8efaa95aab492a208"
+        }
+      ],
+      "findings_scope": "Fixed Microsoft Agent Lightning v1 source-only audit: gateway modifies model/sampling, rejects streaming, retries up to6 without complete individual-attempt metering, accepts caller events in memory; no Hepta integration or execution."
+    },
+    "online_ridge_source_audit": {
+      "source": "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+      "ridge_blob": "2cfb141575b66b2def5d7779d38adc9c28a8cb03",
+      "solver_blob": "908c1139c2ea63806400596bea9eb122740a37ca",
+      "update_owner_blob": "f986fb28602866549baf89d28e77a54ef0b1d814",
+      "persistent_online_RLS_state": "NOT_IMPLEMENTED_IN_THE_AUDITED_FIXED_PATH",
+      "current_scope": "Each admitted dataset is one bounded full Gram/RHS+Cholesky+full inverse/residual diagnostic attempt; uncertainty/abstain frozen.",
+      "fixed_coordinate_and_prior_required_for_simple_statistic_reuse": true,
+      "new_numerical_or_speed_experiment": false,
+      "partition_bound_inference": "Under original |feature|,|weight|,|bias|<=2^27 and D<=4096, every affine accumulation prefix is bounded by2^51+4096*2^54<2^67 within i128. Original final Q24 range and all binding gates remain necessary.",
+      "partition_backend_implemented": "LOCAL_SERIAL_SOURCE_ONLY",
+      "remote_execution_or_speed_proven": false,
+      "partition_backend_native": "NOT_RUN",
+      "mean_loss_regularizer_append": "Under frozen lambda=N*alpha, append requires zzT+alpha*I; reanchoring changes RHS; simple fixed-lambda RLS cannot be relabeled equivalent."
+    },
+    "native_attempt_denominator_and_recovery_source_findings": {
+      "source": "9c9b6809f337415c0511d1b69ef7df42ce6d257b",
+      "native_control_blob": "d92b748a22b19046465bcfe0b4fd9f58cc0c09fa",
+      "native_run_control_blob": "3fa347b310b5f00655d8ae0f0d83679763de0732",
+      "native_app_server_blob": "90998728547a032414dedbaba4fc5bc143badf21",
+      "durable_scope": "Eight native event classes for admitted/reserved requests; same owner journal uses flush and sync_all.",
+      "excluded_from_current_schema": [
+        "Rejections before reserve",
+        "Provider-internal HTTP attempts",
+        "Input/cached-token usage",
+        "Per-attempt CPU/wall/billing totals"
+      ],
+      "usage_scope": "Client-observed output-token counters, not provider billing or complete cost.",
+      "recovery_findings": [
+        "reconcile_existing resets prior Some usage toNone, conflicting with unchanged core monotonicity gate",
+        "reconciliation also fails to carry irreversible Lost owner or earlier cancellation/timeout boundary history"
+      ],
+      "evidence_level": "Exact-source analysis, not a completed native reproduction",
+      "repair_status": "D6_SOURCE_PUBLISHED_7923; CORE_CONTROL_PASS; ACTUAL_HISTORY_POSITIVE_FAILED; EXPLICIT_PERSISTENT_MODE_CANDIDATE_UNQUALIFIED",
+      "new_native_tests_run": "D6 complete infer-core55PASS/1originalIgnored, complete ordinary1284PASS/1FAIL/19ignored; scope differs from prior source-only observation",
+      "production_core_gate_weakened": false,
+      "new_capture_or_replay_authority": false
+    },
+    "dev_native_owner_worker_epoch6": {
+      "product": "d83a9b0b17ac34461506d1a9be552932e09f1033",
+      "product_tree": "ded43164dd27b3996420c4f08a732599d599881c",
+      "product_pr": 7923,
+      "qualifier": "56a97cb539a7d3d8ddc271b6de402f20210c7657",
+      "qualifier_tree": "761dcd46a87ec9a36e45868a254c0fc22dc30193",
+      "qualification_pr": 7925,
+      "run": 46773983623,
+      "attempt": 1,
+      "job": 143094526128,
+      "status": "completed",
+      "conclusion": "failure",
+      "completed_utc": "2026-12-02T00:20:01Z",
+      "ordinary": {
+        "inventory": 1304,
+        "active": 1285,
+        "passed": 1284,
+        "failed": 1,
+        "original_ignored": 19,
+        "nextest_seconds": 124.054,
+        "required": 35,
+        "required_passed": 34,
+        "required_failed": 1
+      },
+      "failed_identity": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+      "original_error": "Error: \"missing actual thread/read terminal correlation\"",
+      "original_failed_case_duration_seconds": 0.621,
+      "original_history_case_and_rpc_payload": "NOT_RECORDED",
+      "all_four_explicit_parents": "NOT_REACHED",
+      "fix": "NOT_REACHED",
+      "final_fmt": "NOT_REACHED",
+      "infer_core": {
+        "passed": 55,
+        "original_ignored": 1,
+        "new_missing_terminal_usage_assertion": "PASS"
+      },
+      "artifact": {
+        "id": 15556255549,
+        "bytes": 3333392,
+        "sha256": "a3343dd8ad7119bb9d82afa8c5358f8d265c5dfc59fd783cb939795f7a4ac94a",
+        "git_blob": "558eecea1c41ad156199ad2083958b03d7e798bb",
+        "zip_members": 635,
+        "manifest_files": 631,
+        "selected_source_files": 596,
+        "pins": 118,
+        "complete_git_tree_entries": 12788
+      },
+      "first_complete_reader": {
+        "executed": true,
+        "exit_code": 0,
+        "execution_receipt_blob": "9284ec3abb70240c8561e3fd060c5a3bbc53b26a",
+        "reader_blob": "267e66c71719b39c8883ee41ad3a9f3e33da65ba",
+        "original_full_readback_body": {
+          "bytes": 21685,
+          "sha256": "9e61c6e0bd3c22c573441e621830e4812e6cbdeeeb7d117646dc14c0b121b7cd",
+          "git_blob_identity": "db4fbee59a5da4799217c94d1ae1230aba9efcfb",
+          "remote_status": "PENDING_LOCAL_EXECUTOR_RECOVERY"
+        }
+      },
+      "frozen_executables": {
+        "count": 51,
+        "unchanged_after_failed_native": true,
+        "retained_issuer_bytes": 510480,
+        "other_executable_bytes_retained": false,
+        "prebuild_to_inventory_changes": 5,
+        "freeze_time": "after full inventory build"
+      },
+      "outage_recovery": {
+        "original_zip_download_count": 2,
+        "second_download_kind": "explicit same-artifact byte recovery only",
+        "new_native_runs": 0,
+        "original_reader_reruns_during_recovery": 0,
+        "chunk_count": 68,
+        "exact_original_bytes": true
+      },
+      "evidence": {
+        "proposal_blob": "9df5edffbd8fa639a263681350c48f0c582860a4",
+        "directory": "qualification/dev-native-owner-d6-terminal-20261202-fadf",
+        "root_container_review_blob": "db046545b8038d1d38d6d71d435f973ab6369d77",
+        "root_container_review_job": "1a234527e4a-50d7-f98",
+        "root_container_review_exit": 0,
+        "files": 13,
+        "containers": 6,
+        "policy_append_bytes": 270,
+        "default_blob_limit": 512000,
+        "new_status_is_original_readback_body": false
+      },
+      "new_independent_readback": {
+        "job": "1a234574e26-50d7-fbc",
+        "started": "2026-12-02T01:21:06.865377+00:00",
+        "completed": "2026-12-02T01:21:06.999878+00:00",
+        "exit_code": 0,
+        "raw_report_git_blob": "db4fbee59a5da4799217c94d1ae1230aba9efcfb",
+        "raw_execution_git_blob": "9b8417db31b7bd047cfa03b4b38f8e577b5b2f85",
+        "report_bytes_match_preoutage_identity": true,
+        "old_local_file_retrieved": false,
+        "new_native_or_model_executions": 0,
+        "artifact_downloads": 0,
+        "appendix_proposal": "21af3ad4f33b429afd5ce46dfe1ccea78a904749",
+        "original_file_remains_unretrieved": true,
+        "same_raw_report_bytes_now_remotely_available": true
+      }
+    },
+    "native_persistent_history_repair": {
+      "parent": "d83a9b0b17ac34461506d1a9be552932e09f1033",
+      "source_diagnosis": "Default ephemeral=true is incompatible with actual thread/read includeTurns=true; original underlying RPC was not retained.",
+      "ephemeral_thread_read_policy_blob": "b39cd7ef675b96f88451f4f5b0cbb8117685f369",
+      "idle_unloading_delay_seconds": 1800,
+      "immediate_unload_proven": false,
+      "policy_v2": {
+        "manifest_blob": "5ffc0536bc02b5c14d0754bbf550d558295fc7da",
+        "diff_blob": "e61d765392bfa1a7cff41045e95e10a077c4c335",
+        "files": 6,
+        "additions": 329,
+        "deletions": 14,
+        "root_review_blob": "83feb3eff9ddabaec87364d4ceff4e08de3a9300",
+        "peer_review_blob": "206b536a10202429195e406e51fbe8a28a65ae5d",
+        "format": "NOT_RUN",
+        "native": "NOT_RUN"
+      },
+      "next_source_revision": "V3 source reviewed and formatted; request-bound cfg(test) hook, non-test text projection unchanged",
+      "mode_binding": "Default v1/v2 payload identity unchanged; persistent-history domain wraps original digest and same two-key policy used by ThreadStart, before reserve_native.",
+      "fixed_requested_policy": {
+        "features.memories": false,
+        "memories.generate_memories": false
+      },
+      "host_forced_policy_override": "retains original authority",
+      "zero_background_cost_guaranteed": false,
+      "default_fixture_claims": 5,
+      "persistent_fixture_claims": 1,
+      "persistent_fixture_responses": 1,
+      "history_cases": 10,
+      "wrong_turn_control_preserved": true,
+      "history_ack_limit": "Actual exact thread/read required; append-before-deliver can fail without suppressing terminal notification; flush is not fsync.",
+      "new_capture_training_sharing_replay_or_payment_authority": false,
+      "source_pr": 7928,
+      "final_formatted": {
+        "manifest": "5a75d501e1a960e0d2c013f94e5b215aa2863428",
+        "root_review": "1f5aa958b67a864477ffbdfcf211a2c765e14893",
+        "files": 6,
+        "additions": 460,
+        "deletions": 22,
+        "actual_formatter_job": "1a234598213-50d7-fcb",
+        "actual_commands": 18,
+        "all_exit_zero": true,
+        "derived_sparse_only": true,
+        "just": "1.58.0",
+        "python": "3.14.3",
+        "rustfmt_toolchain": "1.96.0",
+        "source_capsule": {
+          "bytes": 430466,
+          "sha256": "a9c1ac890b8154385272325d1fb8b8b4ec4e264e073c916fd8728748598a75a9",
+          "git_blob": "6ef854f1144fd04eea37d9c0cab27f8cd995a630",
+          "members": 123,
+          "manifested": 122
+        },
+        "native": "NOT_RUN"
+      },
+      "source_commit": "6f7fa3e5ff27a125420ae3c39970a15803e88aa9",
+      "source_tree": "fb17f71faeb00cf468557f40ee983ebda5aba99a",
+      "source_ref_readback": "COMPLETE_EXACT_SIX_FILES_TREE_COMMIT_REF_AND_DRAFT_PR"
+    },
+    "provider_turn_snapshot": {
+      "source_pr": 7927,
+      "head": "4b989f6c84347da048b597ee31b80c5296eb597a",
+      "tree": "19d2abeda2d9c23725a2bca924cfbdaf59b33e3b",
+      "sole_parent": "d83a9b0b17ac34461506d1a9be552932e09f1033",
+      "draft": true,
+      "branch": "feat/provider-turn-snapshot-20261202-fadf",
+      "files": 3,
+      "additions": 530,
+      "deletions": 0,
+      "final_remote_readback": "COMPLETE_EXACT_FILES_COMMIT_REF_PR",
+      "source_blobs": [
+        "9bdbb5b410909d73d399bb3d996d459ef6d25fa2",
+        "f516a916e8486e9a85ddf80c89a3905ff2cfd95f",
+        "8dbc79fae6c6fbf29e949f7053e61ad11a497760"
+      ],
+      "original_formatter_commands_passed": 13,
+      "source_byte_recovery": "Exact original complete diff and fixed preimages reproduce all three reviewed/formatted SHA256/Git identities",
+      "native_tests_authored": 6,
+      "native_tests": "NOT_RUN",
+      "scope": "One same-SQLite-transaction exact-thread/turn row projection; Pending and five terminal states; 1..1000 limit with limit+1 refusal; original canonical/hash/index checks reused.",
+      "new_endpoint_or_cell_join": false,
+      "physical_attempt_completeness": false,
+      "authenticated_cost_or_billing": false,
+      "new_authority": false,
+      "max_sequence_semantics": "Diagnostic only; not lineage proof, signature or pagination; row bound is not byte/time bound"
+    },
+    "provider_and_cost_source_audit": {
+      "fixed_sources": [
+        "6d9b4a0b8befbb2a09d0377b0fc9744534a09125",
+        "d83a9b0b17ac34461506d1a9be552932e09f1033"
+      ],
+      "root_raw_sources": 23,
+      "root_complete_file_reads": 21,
+      "root_targeted_large_files": 2,
+      "peer_selected_sources": 42,
+      "all_42_byte_identical_to_d83_claimed": false,
+      "existing_real_channels": [
+        "durable provider intent and terminal SQLite",
+        "SessionTelemetry numeric usage/timing",
+        "opt-in local rollout trace",
+        "TurnCostWorker actual priced backend query"
+      ],
+      "open_boundaries": [
+        "Shadow/detached or failed recording may omit physical calls",
+        "Pending after death is not an automatically persisted terminal",
+        "Trace best effort and possibly incomplete effective context",
+        "No authenticated Cell teacher-attempt set join",
+        "Dropped queues/volatile cache/closed turns limit backend cost coverage",
+        "No capture/training/sharing authority from source availability"
+      ],
+      "root_source_zip": {
+        "bytes": 185151,
+        "git_blob_identity": "b2d115a93ed266a11499ff91ed88b0f59541e364",
+        "status": "LOCAL_ONLY_UNAVAILABLE_NOT_UPLOADED"
+      },
+      "peer_source_zip": {
+        "bytes": 371166,
+        "git_blob_identity": "81e5887555aef221016f7deaeaeab2e2ef7a1bb7",
+        "status": "LOCAL_ONLY_UNAVAILABLE_NOT_UPLOADED"
+      },
+      "new_provider_native_or_model_calls": 0
+    },
+    "test_observation_byte_relation": {
+      "pr": 7924,
+      "head": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "sole_parent": "c9e15507ba63b72b573f05d3ad4be8eeb2daf379",
+      "files": 4,
+      "additions": 447,
+      "pure_controls_passed": 52,
+      "actual_saved_e3_members": 11,
+      "actual_named_outcomes": 46,
+      "fail_to_pass_failed": 10,
+      "pass_to_pass_passed": 36,
+      "untrusted_result": "FAIL",
+      "original_preleading_whitespace_reader_failure_preserved": true,
+      "authenticated_producer": false,
+      "label_truth_verified": false,
+      "costs_verified": false,
+      "new_task_model_training_or_native_execution": false,
+      "authority": "DENY_ALL"
+    },
+    "cell_head_local_partition": {
+      "pr": 7926,
+      "head": "e74adcb76798ae45e5a03ce026c97648ba42367d",
+      "tree": "9d43414c690ff52022acb8257d7011c9e87d0ded",
+      "sole_parent": "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+      "files": 4,
+      "additions": 506,
+      "original_evaluate_byte_identical": true,
+      "implementation": "local serial private i128 partials; K1/2/4<=D; canonical complete unique coverage, one bias and one final Q24 division",
+      "original_formatter_commands_passed": 12,
+      "native_controls_authored": 6,
+      "native": "NOT_RUN",
+      "actual_parallel_or_remote_execution": false,
+      "learning_gain": false,
+      "speed_gain": false,
+      "source_capsule": {
+        "bytes": 103217,
+        "git_blob_identity": "e990def925b628619116c2446727c3e924559069",
+        "status": "LOCAL_ONLY_UNAVAILABLE_NOT_UPLOADED"
+      },
+      "qualifier_v1": {
+        "published": false,
+        "native": "NOT_RUN",
+        "pure_controls_passed": 17,
+        "formatter_commands_passed": 14,
+        "capsule_git_identity": "3f2a77cd98169aa01574be1fce4721170bd2d860",
+        "capsule_bytes": 397823,
+        "status": "LOCAL_ONLY_UNAVAILABLE_NOT_UPLOADED",
+        "budget_issue": "2100s work deadline started after setup can reach beyond 35min job"
+      },
+      "qualifier_v2": {
+        "status": "NEW_EXPLICIT_SOURCE_PREPARATION_FROM_REMOTE_PUBLISHED_INPUTS",
+        "not_recovered_v1": true,
+        "work_seconds_maximum": 1800,
+        "clock_before_setup": true,
+        "job_minutes_unchanged": 35,
+        "prior_controls_transferred": false,
+        "new_controls": "NOT_RUN",
+        "native": "NOT_RUN"
+      }
+    },
+    "related_primary_research": {
+      "papers": [
+        "https://proceedings.mlr.press/v306/penaloza26a.html",
+        "https://arxiv.org/html/2602.04942v3",
+        "https://arxiv.org/html/2606.30406v1",
+        "https://arxiv.org/html/2609.23989v1",
+        "https://arxiv.org/pdf/2607.13332",
+        "https://arxiv.org/html/2604.21428v1"
+      ],
+      "inferences": [
+        "Action-only privileged-information distillation can be defined without private CoT; requires explicit changed objective and real authorized inputs.",
+        "Multiple teachers and routing require matched conditions; stronger arbitrary external teacher need not improve distillation.",
+        "Published decentralized training retains backward and named coordination/authorization roles."
+      ],
+      "hepta_independent_reproduction": false,
+      "all_model_strengths_combined": false
+    }
+  },
+  "chain": {
+    "main": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "cost_source": "d64c2dc9a0e846d02fbd7c4d55823dbad82f596b",
+    "cost_runner": "53b82cb0bf1b56b433e751fcfc8f180acd68f925",
+    "cost_evidence": "10f3122ffc841080ce55b7beec07716111511280",
+    "cost_run": 46619122002,
+    "cost_jobs": [142543892592, 142543892003],
+    "each_feature_passed": 18,
+    "each_feature_ignored": 8,
+    "each_feature_failed": 0,
+    "each_feature_new_controls_passed": 4,
+    "elf_bytes_retained": false,
+    "source_record_costs_definition": 1,
+    "source_record_costs_test_calls": 8,
+    "observed_non_test_cost_producer_calls": 0,
+    "cell_task_readonly_bridge": "Original9PASS1FAIL retained. New fixed qualifier28a76e46 passed38 specified native cases, one compile-fail rustdoc and strict complete workspace Clippy; evidence-only commit and29whole remote files verified.",
+    "physical_cost_provenance_verified": false,
+    "independent_future_usefulness_verified": false,
+    "actual_consumer_use_verified": false,
+    "learning_improvement_bonus": false,
+    "chainwork_awarded": 0,
+    "finite_confirmation": {
+      "source": "1611ff6a29023bedd8d9ba6d1a090ff86a133b59",
+      "run": 46593497097,
+      "job": 142456836165,
+      "passed": false,
+      "window_seconds": 4,
+      "cpu_cores": 0.25,
+      "workers": 16,
+      "baseline_confirmations": 1,
+      "baseline_seconds": 3.075960277,
+      "pressure_confirmations": 0,
+      "calls": 472,
+      "refused": 456,
+      "errors": 16,
+      "successful_calls": 0,
+      "tree": "49b8d439c09b9600f20f4e3bf369ed21c8bc3e9b"
+    },
+    "cost_publication_result": "confirmed by original COMPLETE and exact ref/commit/tree/parent; no retry",
+    "cost_publication_process_exit": "UNKNOWN",
+    "pressure_and_scheduling_followups": "paused after automatic safety termination; exact rejected step UNKNOWN; no alternate-channel replay",
+    "cell_task_native": {
+      "product": "d8392d15c6cca9a9270993ae9b138f8a8bd89849",
+      "inventory": "f6b8ff1521d6b1cd77b4fc4f7f6635fafd39aab1",
+      "qualifier": "43353489487166866e3fd9cdcaf46c104f33c865",
+      "run": 46647326863,
+      "job": 142641923285,
+      "bridge": {
+        "passed": 9,
+        "failed": 1,
+        "ignored": 0,
+        "filtered": 1575,
+        "seconds": 3.75
+      },
+      "failure": "changed_parent_or_generation_never_rebinds_original_begin fixture assumed activation of old ancestor rolls active chain backward; strict greater-work rule correctly refused",
+      "remaining_funding_cases": "NOT_RUN",
+      "remaining_cell_cases": "NOT_RUN",
+      "remaining_task_cases": "NOT_RUN",
+      "typed_privacy_rustdoc": "NOT_RUN",
+      "whole_workspace_clippy": "NOT_RUN",
+      "archive": {
+        "id": 15488453529,
+        "bytes": 141895,
+        "sha256": "87fdbcc96733e10ffd04069c057da1cfdf5e5ed42ebd90752ade3c84f5297a5d",
+        "files": 51
+      },
+      "original_artifact_readback": "PASS; original Mac read-only job1a231af0fff-50d7-a0",
+      "fixture_patch": {
+        "bytes": 5085,
+        "sha256": "01e4ca2aa8b26c045787cbd41ba76948c2120080ab5ce522d3f11e92530f632d",
+        "scope": "two hunks in one test file; greater-work fork and original pins preserved",
+        "applied": true,
+        "applied_commit": "dad8dd0f3c000ef935cd30368dee5400478b3a57"
+      },
+      "recovery": {
+        "full_clone": "FAILED660s timeout; retained",
+        "full_tar": "FAILED600.152s timeout with partial bytes; retained",
+        "sparse_script_sha256": "0b9fcaac6c97f6ff7f0afb973a95ad4aa20ad7707265d6c83fbcdc74411cba3e",
+        "metadata_validation_job": "1a231f22c5f-50d7-2ca",
+        "metadata_status": "PASS; reconstructed exact root tree from all46383 metadata entries",
+        "selected_paths": 44,
+        "selected_bytes": 1326852,
+        "unselected_blob_contents_verified": false,
+        "restore_job": "1a231fca7c5-50d7-2f4",
+        "restore_outcome": "UNKNOWN; original status/read transport timeouts; no redispatch"
+      },
+      "original_epoch": {
+        "qualifier": "43353489487166866e3fd9cdcaf46c104f33c865",
+        "run": 46647326863,
+        "job": 142641923285,
+        "bridge": {
+          "passed": 9,
+          "failed": 1,
+          "ignored": 0,
+          "filtered": 1575,
+          "seconds": 3.75
+        },
+        "archive": {
+          "id": 15488453529,
+          "bytes": 141895,
+          "sha256": "87fdbcc96733e10ffd04069c057da1cfdf5e5ed42ebd90752ade3c84f5297a5d",
+          "files": 51
+        }
+      },
+      "new_epoch": {
+        "product": "dad8dd0f3c000ef935cd30368dee5400478b3a57",
+        "qualifier": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+        "tree": "3388467378df7223188491891ebd55c6ca716971",
+        "run": 46677431698,
+        "job": 142749079024,
+        "status": "SUCCESS",
+        "native_passed": 38,
+        "groups": {
+          "bridge": 10,
+          "funding": 12,
+          "cell": 12,
+          "task": 4
+        },
+        "compile_fail_rustdoc_passed": 1,
+        "workspace_all_targets_all_features_clippy": "PASS",
+        "listed_test_identities": 1585,
+        "entire_workspace_test_execution": false,
+        "source_fences": 6,
+        "source_files_each": 41843,
+        "source_bytes_each": 3999651803,
+        "source_unchanged": true,
+        "binary_payloads_retained": false,
+        "archive": {
+          "bytes": 153280,
+          "members": 75,
+          "whole_readback": true
+        },
+        "original_failed_epoch_preserved": true,
+        "production_fork_choice_changed": false
+      }
+    },
+    "cell_task_evidence_publication": {
+      "commit": "ee2d70833cb33011f60b211820cf884ab393b8e8",
+      "tree": "8a49f11d63a90dcc4f53d2a01a735393e509f989",
+      "parent": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "branch": "docs/chain-cell-task-computation-qualification-20261201-fadf",
+      "files": 29,
+      "bytes": 1743783,
+      "channel": "original ProfHepta Mac h only",
+      "main_merged": false,
+      "new_native_dispatched": false,
+      "original_publisher": {
+        "job": "1a232b0d6fa-50d7-5ba",
+        "exit": 1,
+        "status": "FAILED_OR_UNKNOWN",
+        "ref_commit_verified": true,
+        "whole_file_readbacks": 18,
+        "failure": "19th file GET TCP443 I/O timeout after30.0436s; successful ref creation retained",
+        "result_sha256": "4718941fad9370d98f122d192065c04d2adb0f3f06f000a9781ae9cf667be9fb"
+      },
+      "separate_readback": {
+        "job": "1a232bc0ab1-50d7-5f3",
+        "exit": 0,
+        "status": "EVIDENCE_READBACK_VERIFIED",
+        "get_requests": 15,
+        "fresh_paths": 11,
+        "reused_original_whole_responses": 18,
+        "whole_files_verified": 29,
+        "bytes_verified": 1743783,
+        "mutations": 0,
+        "retries": 0,
+        "result_sha256": "52f60412718f5a7867faf51c4f785434c243afe9f7a1f98641a7f9d3093a07fd",
+        "report_sha256": "44fa7d152cd8355b78963c4dff39b8da16179d5fd6e9fc7d71189bb01bb4de86"
+      },
+      "new_chain_native_and_m12_and_pressure": "PAUSED"
+    },
+    "m12": {
+      "status": "SOURCE_CANDIDATE_ONLY; NOT_RUN",
+      "source_blobs": [
+        "46ef13454d34c9c81eafa357ec475a5ce2ed417f",
+        "5dfc281513cbc7ec0689a86c35bc68134fb9f704"
+      ],
+      "native_cases": 14,
+      "new_physical_cases": 4,
+      "native_executions": 0,
+      "existing_only": "READ_WRITE|NO_MUTEX|NOFOLLOW without CREATE or URI",
+      "source_committed_to_branch": false,
+      "producer_connected": false,
+      "baseline_funding12_is_m12_evidence": false
+    }
+  },
+  "unknown_remote_outcomes": [
+    {
+      "key": "hepta-audit-fadf-host-inventory-v1",
+      "host": "ai395",
+      "status": "UNKNOWN",
+      "job_id": null,
+      "reason": "MCP request timed out",
+      "redispatched": false
+    },
+    {
+      "key": "hepta-audit-fadf-rog-inventory-v1",
+      "host": "rog",
+      "status": "UNKNOWN",
+      "job_id": null,
+      "reason": "original exec cell21 finally returned MCP timeout",
+      "redispatched": false
+    },
+    {
+      "key": "hepta-learning-audit-fadf-rog-inventory-v1",
+      "host": "rog",
+      "status": "UNKNOWN",
+      "job_id": null,
+      "reason": "MCP timeout",
+      "redispatched": false
+    },
+    {
+      "key": "native-replay-build-artifact-read-46601937482-fadf-v1",
+      "status": "UNKNOWN",
+      "job_id": null,
+      "redispatched": false
+    }
+  ],
+  "active_implementation_paths": [
+    "Format and publish explicitly bound persistent-history source after V3 test-hook isolation; then requalify original eight packages/required identities/four exact parents on actual formatted source.",
+    "Qualify #7927 full evidence crate and six SQLite controls; wire existing owner-controlled StateDbHandle read API and then actual Cell teacher-attempt attribution without arbitrary caller paths.",
+    "Prepare an explicit new Neuron qualifier V2 from remotely available sources; absolute work deadline before setup, reserve finalization budget, preserve unavailable V1 artifacts and no transferred controls.",
+    "Preserve D5/D6 original failures, complete recovered raw inputs and explicitly separate any new independent readback from missing original READBACK body.",
+    "Bind real authorized visible conditions, producers, semantic encoder, outcomes and full costs before scientific admission; original20NULL/0samples/DENY_ALL remains.",
+    "Keep Chain new writes/native/M12/pressure/scheduling paused; no alternate execution route or new recurring task."
+  ],
+  "coverage_note": "Whole-tree inventories, selected full-file/function audits and exact qualified package scopes only. D5 original full readback complete. D6 ordinary1284PASS/1FAIL/19ignored; all4parents/fix/fmt NOT_REACHED. #7924 pure byte-relation controls passed; #7926 and #7927 source products published, their new native controls NOT_RUN. No whole-repository semantic-proof, learning gain, independent foundation model or all-blockers-closed claim.",
+  "audit_branch_gates": {
+    "source": "dba3f8671354c30703cfd79ed17f300254be034c",
+    "architecture": {
+      "run": 46643443158,
+      "source_head_job": 142628338840,
+      "source_head_status": "SUCCESS",
+      "base_merge_job": 142628338275,
+      "base_merge_status": "FAILED exact merge identity before native",
+      "required_job": 142649076099,
+      "required_status": "FAILED"
+    },
+    "blocking": {
+      "run": 46643444047,
+      "contract_job": 142628542978,
+      "contract_status": "FAILED checkout identity; neither source head nor exact event-base synthetic merge",
+      "blob_job": 142628343191,
+      "blob_status": "SUCCESS",
+      "intel_mac_job": 142628544368,
+      "intel_mac_status": "SUCCESS",
+      "arm4_and_native_path": "CANCELLED with no runner; cause UNKNOWN",
+      "required_job": 142664029071,
+      "required_status": "FAILED"
+    },
+    "observed_main": "7898157a33d95e552891c40e203448f961e08129",
+    "pr_base_metadata": "a50fce5fce9a09bfc276b37dcb9f56bd179d8ab4",
+    "actual_merge_ref": "28fa61d36980b887330c42790c574bcfa072ddd7",
+    "actual_merge_parents": [
+      "7898157a33d95e552891c40e203448f961e08129",
+      "dba3f8671354c30703cfd79ed17f300254be034c"
+    ],
+    "cause": "Observed base identity mismatch; underlying hosting metadata cause UNKNOWN",
+    "gate_weakened": false,
+    "forced_update": false,
+    "all_checks_passed": false,
+    "observation_scope": "Historical dba3f gate observations retained; no rerun or new qualification by this report refresh."
+  },
+  "main_sources_rechecked_during_checkpoint": false,
+  "report_source_base": "8bfe6d0e0e24a7c5797cbba9c5efa3180b7261b3",
+  "historical_main_sources_readback": {
+    "hepta": "7898157a33d95e552891c40e203448f961e08129",
+    "chain": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "audit_ref_before_update": "7fa41c867337bb703c7b8d1b3e81844a44ce929b",
+    "force": false,
+    "main_merge": false
+  },
+  "main_sources_refresh_scope": "Prior main observations retain original observation time; this refresh makes no Chain request or write, and does not query either main.",
+  "refresh_scientific_scope": {
+    "B01_through_B13": "All13 statuses and closure criteria unchanged; source/evidence work advanced without independent scientific closure.",
+    "consumed_final": "UNCHANGED_CONSUMED",
+    "retention_failure": "UNCHANGED",
+    "CG_PCG_speed_claim": "UNCHANGED_SCOPED; no new training experiment",
+    "new_model_or_scientific_run_by_report_refresh": false
+  },
+  "current_evidence_integration": {
+    "prior_integration": {
+      "D4_directory": "qualification/dev-native-owner-d4-terminal-20261201-fadf",
+      "D4_exact_files": 13,
+      "e3_directory": "qualification/official-empty-patch-e3-success-20261201-fadf",
+      "e3_large_original_saved_once": true,
+      "e3_large_original_duplicated_into_git": false,
+      "allowlist_change": "One exact original D4 ZIP path/sha; default512000 and checker unchanged.",
+      "current_audit_source_tree_entries": 13027,
+      "current_audit_source_tree_truncated": false,
+      "format_scope": "This candidate integration is pending its own original scoped formatter and explicit document checks at checkpoint construction."
+    },
+    "D5_directory": "qualification/dev-native-owner-d5-terminal-20261201-fadf",
+    "D6_directory": "qualification/dev-native-owner-d6-terminal-20261202-fadf",
+    "D5_files_without_policy": 12,
+    "D6_files_without_policy": 12,
+    "policy": "Exact D5 and D6 original ZIP paths appended to preserved prior allowlist; default512000 and checker unchanged.",
+    "old_checkpoint_exact_archive": "CHECKPOINT_20261201_230055UTC.json",
+    "old_ledger_exact_archive": "BLOCKERS_20261201_120046UTC.json",
+    "new_current_report": "Authored explicitly from exact remote8bfe base after local outage; not a claimed byte restoration of inaccessible intermediate report.",
+    "root_container_review": "db046545b8038d1d38d6d71d435f973ab6369d77",
+    "pending_local_only_artifacts": [
+      "provider source audit two raw ZIPs",
+      "Neuron source and V1 qualifier preparation ZIPs",
+      "pre-outage intermediate audit refresh"
+    ],
+    "owning_formatter_and_blob_gate": "Preparation results will be recorded outside these frozen input documents; no pre-execution success is asserted here.",
+    "new_native_or_model_execution_by_report_refresh": false,
+    "D6_new_readback_appendix_files": 4,
+    "old_D6_READBACK_file": "Original file remains unretrieved; byte-identical report body now available from a separately recorded NEW independent execution.",
+    "preparation_capsule": "qualification/decentralized-training-audit-20261201-fadf/refresh-source-20261202-fadf/PREPARATION.zip"
+  },
+  "local_executor_outage": {
+    "status": "UNAVAILABLE",
+    "reason": "exec-server transport disconnected; failed to resume exec-server session: recovery timed out after45s",
+    "approval_rejection": false,
+    "original_configured_mac_source_preparation_available": true,
+    "github_available": true,
+    "chain_pause_changed": false
+  }
+}

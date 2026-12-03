@@ -1,0 +1,99 @@
+{
+  "all_160_failures_share_exact_canonical_guard": "per-agent cognitive root must be canonical and must not traverse a symlink",
+  "archive_members": 25,
+  "execution": {
+    "commands": [
+      {
+        "argv": [
+          "rustc",
+          "--version",
+          "--verbose"
+        ],
+        "child_cpu_seconds": 0.570243,
+        "exit_code": 0,
+        "name": "rust-version",
+        "wall_seconds": 3.9949743439999565
+      },
+      {
+        "argv": [
+          "cargo",
+          "nextest",
+          "--version"
+        ],
+        "child_cpu_seconds": 0.1765899999999998,
+        "exit_code": 0,
+        "name": "nextest-version",
+        "wall_seconds": 0.20643425799994475
+      },
+      {
+        "argv": [
+          "just",
+          "--version"
+        ],
+        "child_cpu_seconds": 0.055246999999999935,
+        "exit_code": 0,
+        "name": "just-version",
+        "wall_seconds": 0.06483848300001682
+      },
+      {
+        "argv": [
+          "just",
+          "fmt",
+          "--check",
+          "--base",
+          "074ded102e56e8ffcf392756a1620528fc26c8d8"
+        ],
+        "child_cpu_seconds": 1.61957,
+        "exit_code": 0,
+        "name": "preflight-format",
+        "wall_seconds": 1.661326924999912
+      },
+      {
+        "argv": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-memory",
+          "--retries",
+          "0",
+          "--test-threads",
+          "2",
+          "--status-level",
+          "pass"
+        ],
+        "child_cpu_seconds": 1381.98031,
+        "exit_code": 100,
+        "name": "original-complete-memory-package",
+        "wall_seconds": 739.5728472619999
+      }
+    ],
+    "cost_scope": "Waited child CPU and wrapper wall; excludes checkout/tool setup. Not a complete execution-cost or useful-learning claim.",
+    "failure": "Traceback (most recent call last):\n  File \"/Users/runner/work/hepta-private-ci/hepta-private-ci/qualification/memory-fanout-profile-20261201-fadf/run_ci.py\", line 116, in run\n    require(code == 0, \"complete original Memory package failed\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/hepta-private-ci/hepta-private-ci/qualification/memory-fanout-profile-20261201-fadf/run_ci.py\", line 23, in require\n    raise RuntimeError(message)\nRuntimeError: complete original Memory package failed\n",
+    "status": "incomplete",
+    "tests_after_fix_fmt": false,
+    "wrapper_wall_seconds": 746.3978452459999
+  },
+  "fanout_budget_not_reached": true,
+  "fix_or_final_fmt_executed": false,
+  "manifest_entries": 24,
+  "original_counts": {
+    "failed": 160,
+    "passed": 125,
+    "skipped": 7
+  },
+  "original_zip_bytes": 78057,
+  "original_zip_sha256": "a3a2b18b71ac4d798873614b8473efb65f2f980080fd8aa2e5664665978992da",
+  "required_failure": [
+    "    thread 'cognitive_runtime_tests::product_v2_reports_peer_truncation_before_aggregation' (64980) panicked at hepta-memory/src/cognitive_runtime_tests.rs:431:10:",
+    "    consumer store: Invalid(\"per-agent cognitive root must be canonical and must not traverse a symlink\")",
+    "    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+  ],
+  "retained_source_files_verified": 9,
+  "scope": "Independent readback only, no native tests or model executed. Does not identify the unknown peer failure classes of old run46585118120.",
+  "selected_source_files_verified": 107,
+  "source": "817b7309e2bf640ae8301373f37b755dd0f79025",
+  "source_final_diff_empty": true,
+  "status": "artifact_verified_original_qualification_failed",
+  "tree": "c8cefc47d503e4f8dc33eb04cc74706d08ba1e45"
+}

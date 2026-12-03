@@ -1,0 +1,338 @@
+{
+  "cost_scope": "Test command includes build and tests; test-body duration is nested. Scoped fix, format and complete wrapper durations are distinct nested scopes. Child CPU here is diagnostic, not billable ownership proof.",
+  "no_test_or_model_execution_by_readback": true,
+  "observations": {
+    "macos": {
+      "artifact_id": 15456976256,
+      "artifact_zip": "macos-46581951846.zip",
+      "bytes": 89679,
+      "cleanup_controls": {
+        "failed": 0,
+        "passed": 8,
+        "skipped": 0
+      },
+      "execution": {
+        "commands": [
+          {
+            "argv": [
+              "just",
+              "test",
+              "--locked",
+              "-p",
+              "codex-hepta-neuron",
+              "-p",
+              "codex-hepta-agentd",
+              "-p",
+              "codex-skills-extension",
+              "-p",
+              "codex-utils-pty",
+              "-p",
+              "codex-http-client",
+              "--test-threads",
+              "2",
+              "--retries",
+              "0"
+            ],
+            "child_cpu_seconds": 1149.36824,
+            "exit_code": 0,
+            "name": "combined-original-packages",
+            "wall_seconds": 628.757935333
+          },
+          {
+            "argv": [
+              "just",
+              "fix",
+              "-p",
+              "codex-hepta-neuron",
+              "-p",
+              "codex-hepta-agentd",
+              "-p",
+              "codex-skills-extension",
+              "-p",
+              "codex-utils-pty",
+              "-p",
+              "codex-http-client"
+            ],
+            "child_cpu_seconds": 377.4580289999998,
+            "exit_code": 0,
+            "name": "scoped-fix",
+            "wall_seconds": 209.63425000000007
+          },
+          {
+            "argv": [
+              "just",
+              "fmt",
+              "--base",
+              "b738c187016371a60165fdf82ca2a57112f5082a"
+            ],
+            "child_cpu_seconds": 2.4733040000002404,
+            "exit_code": 0,
+            "name": "final-format",
+            "wall_seconds": 2.9732823750000534
+          },
+          {
+            "argv": [
+              "git",
+              "diff",
+              "--check"
+            ],
+            "child_cpu_seconds": 0.039356999999967,
+            "exit_code": 0,
+            "name": "diff-check",
+            "wall_seconds": 0.018623125000090113
+          }
+        ],
+        "complete_wall_seconds": 841.6640350829999,
+        "original_exception": null,
+        "preservation_errors": [],
+        "scope": "complete original tests of five changed packages on the combined exact source; zero retries; no test-specific deadline changes; wrapper CPU is not a billable ownership proof",
+        "status": "completed"
+      },
+      "job_id": 142421040225,
+      "job_log": {
+        "bytes": 116969,
+        "gzip": "macos-job-142421040225.log.gz",
+        "gzip_bytes": 22785,
+        "gzip_sha256": "b564860db79b0c589afa1e481332ec5a6a16a2135325be5f67cc3da190c2f891",
+        "sha256": "f36dce3b99f06b0e6b5aa301ff8dab038fa45dc3b86bee53589dac16dbab5b2f"
+      },
+      "manifest_entries": 14,
+      "manifest_sha256": "1d8e527684ae7ba6f20e823a16e963da6d8d0916f32a01c932a78da305108c8f",
+      "manifest_verified": true,
+      "members": 22,
+      "path_bytes": 24,
+      "runner": "macos-15",
+      "sha256": "3d372131df82c6a6836a73eb853d2c3e7a2fd76b691dce1624178a59bf72bcb8",
+      "source_commit": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+      "source_files_verified_at_exact_commit": 360,
+      "source_tree": "ee7c94f5d564500bc80d6a2b6941c6611fbc2a13",
+      "temporary_result": {
+        "cleaned": true,
+        "cleanup_error": null,
+        "diagnostics": {},
+        "elapsed_seconds": 851.502357334,
+        "environment_keys": [
+          "TMPDIR",
+          "TMP",
+          "TEMP"
+        ],
+        "original_exception": null,
+        "original_runner_sha256": "45c1818501555979749acadb3c967ad751cbe91d3e894e08230442381cb2aad0",
+        "parent": {
+          "canonical": true,
+          "mode": "0o1777",
+          "path": "/private/tmp"
+        },
+        "preservation_errors": [],
+        "retries": 0,
+        "root_exists": false,
+        "scope": "valid test-environment prerequisite; no production path-rule change",
+        "subject": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+        "temporary_root": {
+          "device": 16777229,
+          "inode": 3598615,
+          "mode": "0o700",
+          "path": "/private/tmp/hc-tdog9_9a",
+          "path_bytes": 24,
+          "uid": 501
+        },
+        "test_deadlines": "unchanged original nextest configuration",
+        "test_threads": 2,
+        "wrapper_source": "cf0ea0e8b8579acbdddc860be71c0ee2b4e132d7"
+      },
+      "test_summary": {
+        "existing_skipped": 6,
+        "failed": 0,
+        "passed": 815,
+        "test_body_wall_seconds": 75.408
+      },
+      "tests": 815,
+      "tooling_source": {
+        "changed_paths": [],
+        "files": {},
+        "policy": "Retain all actual changes, including outside roots, before failure propagation.",
+        "source_unchanged": true,
+        "tests_after_fix_or_format": false
+      },
+      "workflow_run": 46581951846,
+      "wrapper_commit": "cf0ea0e8b8579acbdddc860be71c0ee2b4e132d7",
+      "wrapper_files_verified": {
+        "run.py": "90cdce202c7a34cde6fe7c7e590e8d581ea58f6b584a807821a46b0632461a77",
+        "short_tmp.py": "4433971929bad54a6961bc064fc8914d21e2e3a12ee8d0242bc8b333c5307845",
+        "test_short_tmp.py": "fc1a9c7b8d36bb708cde15378d64c6944bb76a6aefae7028c8110415b45908a3"
+      }
+    },
+    "ubuntu": {
+      "artifact_id": 15457035474,
+      "artifact_zip": "ubuntu-46581951846.zip",
+      "bytes": 91744,
+      "cleanup_controls": {
+        "failed": 0,
+        "passed": 8,
+        "skipped": 0
+      },
+      "execution": {
+        "commands": [
+          {
+            "argv": [
+              "just",
+              "test",
+              "--locked",
+              "-p",
+              "codex-hepta-neuron",
+              "-p",
+              "codex-hepta-agentd",
+              "-p",
+              "codex-skills-extension",
+              "-p",
+              "codex-utils-pty",
+              "-p",
+              "codex-http-client",
+              "--test-threads",
+              "2",
+              "--retries",
+              "0"
+            ],
+            "child_cpu_seconds": 1012.656634,
+            "exit_code": 0,
+            "name": "combined-original-packages",
+            "wall_seconds": 517.7013145740001
+          },
+          {
+            "argv": [
+              "just",
+              "fix",
+              "-p",
+              "codex-hepta-neuron",
+              "-p",
+              "codex-hepta-agentd",
+              "-p",
+              "codex-skills-extension",
+              "-p",
+              "codex-utils-pty",
+              "-p",
+              "codex-http-client"
+            ],
+            "child_cpu_seconds": 350.55037300000004,
+            "exit_code": 0,
+            "name": "scoped-fix",
+            "wall_seconds": 187.04932410799995
+          },
+          {
+            "argv": [
+              "just",
+              "fmt",
+              "--base",
+              "b738c187016371a60165fdf82ca2a57112f5082a"
+            ],
+            "child_cpu_seconds": 1.918775000000096,
+            "exit_code": 0,
+            "name": "final-format",
+            "wall_seconds": 1.9175335910000513
+          },
+          {
+            "argv": [
+              "git",
+              "diff",
+              "--check"
+            ],
+            "child_cpu_seconds": 0.027855999999928827,
+            "exit_code": 0,
+            "name": "diff-check",
+            "wall_seconds": 0.018334411999944678
+          }
+        ],
+        "complete_wall_seconds": 706.811396577,
+        "original_exception": null,
+        "preservation_errors": [],
+        "scope": "complete original tests of five changed packages on the combined exact source; zero retries; no test-specific deadline changes; wrapper CPU is not a billable ownership proof",
+        "status": "completed"
+      },
+      "job_id": 142421040128,
+      "job_log": {
+        "bytes": 112468,
+        "gzip": "ubuntu-job-142421040128.log.gz",
+        "gzip_bytes": 22624,
+        "gzip_sha256": "bb53659e5a60fd368117966c87341cf338231820eb36d335a51d6599eef25b03",
+        "sha256": "323e11158a175b075f762a21388769dc7362a60333b70c89b383d15edc4b9d95"
+      },
+      "manifest_entries": 14,
+      "manifest_sha256": "66d2024f1d18272af83652bf7788242424d34ace019e5cb648be1ca523d7cb87",
+      "manifest_verified": true,
+      "members": 22,
+      "path_bytes": 16,
+      "runner": "ubuntu-24.04",
+      "sha256": "943e000669a99d276745da7f7ab1b5f7275c23436f36f3bc65f994a0e8fdd0fe",
+      "source_commit": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+      "source_files_verified_at_exact_commit": 360,
+      "source_tree": "ee7c94f5d564500bc80d6a2b6941c6611fbc2a13",
+      "temporary_result": {
+        "cleaned": true,
+        "cleanup_error": null,
+        "diagnostics": {},
+        "elapsed_seconds": 708.4196021309999,
+        "environment_keys": [
+          "TMPDIR",
+          "TMP",
+          "TEMP"
+        ],
+        "original_exception": null,
+        "original_runner_sha256": "45c1818501555979749acadb3c967ad751cbe91d3e894e08230442381cb2aad0",
+        "parent": {
+          "canonical": true,
+          "mode": "0o1777",
+          "path": "/tmp"
+        },
+        "preservation_errors": [],
+        "retries": 0,
+        "root_exists": false,
+        "scope": "valid test-environment prerequisite; no production path-rule change",
+        "subject": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+        "temporary_root": {
+          "device": 66305,
+          "inode": 4739744,
+          "mode": "0o700",
+          "path": "/tmp/hc-nf2lm6li",
+          "path_bytes": 16,
+          "uid": 1001
+        },
+        "test_deadlines": "unchanged original nextest configuration",
+        "test_threads": 2,
+        "wrapper_source": "cf0ea0e8b8579acbdddc860be71c0ee2b4e132d7"
+      },
+      "test_summary": {
+        "existing_skipped": 6,
+        "failed": 0,
+        "passed": 814,
+        "test_body_wall_seconds": 74.134
+      },
+      "tests": 814,
+      "tooling_source": {
+        "changed_paths": [],
+        "files": {},
+        "policy": "Retain all actual changes, including outside roots, before failure propagation.",
+        "source_unchanged": true,
+        "tests_after_fix_or_format": false
+      },
+      "workflow_run": 46581951846,
+      "wrapper_commit": "cf0ea0e8b8579acbdddc860be71c0ee2b4e132d7",
+      "wrapper_files_verified": {
+        "run.py": "90cdce202c7a34cde6fe7c7e590e8d581ea58f6b584a807821a46b0632461a77",
+        "short_tmp.py": "4433971929bad54a6961bc064fc8914d21e2e3a12ee8d0242bc8b333c5307845",
+        "test_short_tmp.py": "fc1a9c7b8d36bb708cde15378d64c6944bb76a6aefae7028c8110415b45908a3"
+      }
+    }
+  },
+  "previous_failure_preserved": {
+    "macos_job": 142373594280,
+    "run": 46568550714,
+    "status": "original package tests passed but final readonly-release cleanup failed; not relabeled success",
+    "ubuntu_job": 142373594640
+  },
+  "readback_only": true,
+  "run": 46581951846,
+  "schema": "hepta.native-cell.owned-tmp-cleanup-readback.v1",
+  "scope": "All original tests in five packages on exact 343 source under explicit short canonical private test TMP. This does not qualify default long TMP production behavior, training efficacy, adoption, reward, or main integration.",
+  "source": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+  "wrapper_source": "cf0ea0e8b8579acbdddc860be71c0ee2b4e132d7"
+}
