@@ -110,6 +110,33 @@ impl CellHeadActionOnlyStatisticsV1 {
         Ok(())
     }
 
+    /// Subtract a complete matching contribution under the same fixed parent,
+    /// declared source/head scopes and action interpretation. Full removal is
+    /// None; every nonempty remainder retains the original one-hot objective.
+    /// No input changes on success or failure. The host must independently
+    /// authorize and persist withdrawal and invalidate affected published uses.
+    pub fn subtract(&self, contribution: &Self) -> Result<Option<Self>, CellHeadRidgeError> {
+        if self.binding != contribution.binding
+            || self.supervision != contribution.supervision
+            || self.head_scope != contribution.head_scope
+        {
+            return Err(CellHeadRidgeError::Binding);
+        }
+        Ok(self
+            .moments()
+            .subtract(contribution.moments())?
+            .map(|data| Self {
+                parent: self.parent.clone(),
+                binding: self.binding.clone(),
+                supervision: self.supervision.clone(),
+                head_scope: self.head_scope.clone(),
+                context_digest: self.context_digest,
+                rows: data.rows,
+                gram_q48: data.gram_q48,
+                rhs_q48: data.rhs_q48,
+            }))
+    }
+
     pub fn context_digest(&self) -> Digest32 {
         self.context_digest
     }

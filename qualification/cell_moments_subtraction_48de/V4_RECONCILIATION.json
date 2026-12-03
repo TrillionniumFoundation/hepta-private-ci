@@ -1,0 +1,131 @@
+{
+  "exact_retry": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-\"\n    ],\n    \"created_unix_ms\": 1796265167783,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a239bf4ba7-e37d-2340\",\n    \"idempotency_key\": \"neuron-moments-subtraction-native-48de-v4\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a239bf4ba7-e37d-2340\",\n    \"request_digest\": \"3c8de6deb3038d0c008977e51b9c99c03e354d97912e2e485c7bb9b1c5f69748\",\n    \"request_fingerprint\": 4363397458152361228,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a239bf4ba7-e37d-2340\"\n  },\n  \"launch\": null,\n  \"retried_launch\": false,\n  \"reused\": true,\n  \"status\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a239bf4ba7-e37d-2340\",\n    \"outcome\": \"unknown\",\n    \"state\": \"status_unavailable\",\n    \"status_authoritative\": false\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a239bf4ba7-e37d-2340'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a239bf4ba7-e37d-2340'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "readonly_probe_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-\"\n    ],\n    \"created_unix_ms\": 1796265234616,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a239c050b8-e37d-234a\",\n    \"idempotency_key\": \"neuron-moments-subtraction-v4-launch-readonly-reconciliation-48de\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a239c050b8-e37d-234a\",\n    \"request_digest\": \"f0178e1c180b6f67c308d509fc8b38f19500d8e81d3949cb0634160d1a184ec3\",\n    \"request_fingerprint\": 17300452744880680807,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a239c050b8-e37d-234a\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a239c050b8-e37d-234a\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "readonly_probe_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a239c050b8-e37d-234a'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "files": {
+    "action": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/hepta-neuron-subtraction-48de-v1-source/codex-rs/hepta-neuron/src/cell_head_action_only_subtraction_tests.rs\",\"sha256\":\"23654a2ed6a05bad920d6c0ee8fbc2561b3079fa4b377a6a168375a486555933\",\"size\":4122,\"version\":\"2050:5312814:4122:1796264946166793753:1796264946166793753\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    "ridge": {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/hepta-neuron-subtraction-48de-v1-source/codex-rs/hepta-neuron/src/cell_head_ridge_subtraction_tests.rs\",\"sha256\":\"245e49c20af9d238a57ec6d4361050540e7bb017a493870d359414997965129e\",\"size\":4834,\"version\":\"2050:5312898:4834:1796264946248791280:1796264946248791280\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  },
+  "evidence_absence": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'hepta-neuron-subtraction-48de-v4-evidence'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "exact_units": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"services\": [\n    {\n      \"exit_code\": 0,\n      \"name\": \"hepta-runtime-job-1a239bf4ba7-e37d-2340.service\",\n      \"observations\": [\n        {\n          \"exit_code\": 0,\n          \"observation_complete\": true,\n          \"properties\": {\n            \"ActiveState\": \"inactive\",\n            \"Description\": \"hepta-runtime-job-1a239bf4ba7-e37d-2340.service\",\n            \"ExecMainStatus\": \"0\",\n            \"InvocationID\": \"\",\n            \"LoadState\": \"not-found\",\n            \"MainPID\": \"0\",\n            \"Result\": \"success\",\n            \"SubState\": \"dead\",\n            \"UnitFileState\": \"\"\n          },\n          \"properties_truncated\": [],\n          \"scope\": \"system\",\n          \"stderr\": \"\",\n          \"stderr_truncated\": false\n        },\n        {\n          \"exit_code\": 0,\n          \"observation_complete\": true,\n          \"properties\": {\n            \"ActiveState\": \"inactive\",\n            \"Description\": \"hepta-runtime-job-1a239bf4ba7-e37d-2340.service\",\n            \"ExecMainStatus\": \"0\",\n            \"InvocationID\": \"\",\n            \"LoadState\": \"not-found\",\n            \"MainPID\": \"0\",\n            \"Result\": \"success\",\n            \"SubState\": \"dead\",\n            \"UnitFileState\": \"\"\n          },\n          \"properties_truncated\": [],\n          \"scope\": \"user\",\n          \"stderr\": \"\",\n          \"stderr_truncated\": false\n        }\n      ],\n      \"properties\": {\n        \"LoadState\": \"not-found\"\n      },\n      \"resolution\": \"not_found\",\n      \"resolution_complete\": true,\n      \"scope\": null,\n      \"stderr\": \"\"\n    },\n    {\n      \"exit_code\": 0,\n      \"name\": \"hepta-runtime-job-1a239c050b8-e37d-234a.service\",\n      \"observations\": [\n        {\n          \"exit_code\": 0,\n          \"observation_complete\": true,\n          \"properties\": {\n            \"ActiveState\": \"inactive\",\n            \"Description\": \"hepta-runtime-job-1a239c050b8-e37d-234a.service\",\n            \"ExecMainStatus\": \"0\",\n            \"InvocationID\": \"\",\n            \"LoadState\": \"not-found\",\n            \"MainPID\": \"0\",\n            \"Result\": \"success\",\n            \"SubState\": \"dead\",\n            \"UnitFileState\": \"\"\n          },\n          \"properties_truncated\": [],\n          \"scope\": \"system\",\n          \"stderr\": \"\",\n          \"stderr_truncated\": false\n        },\n        {\n          \"exit_code\": 0,\n          \"observation_complete\": true,\n          \"properties\": {\n            \"ActiveState\": \"inactive\",\n            \"Description\": \"hepta-runtime-job-1a239c050b8-e37d-234a.service\",\n            \"ExecMainStatus\": \"0\",\n            \"InvocationID\": \"\",\n            \"LoadState\": \"not-found\",\n            \"MainPID\": \"0\",\n            \"Result\": \"success\",\n            \"SubState\": \"dead\",\n            \"UnitFileState\": \"\"\n          },\n          \"properties_truncated\": [],\n          \"scope\": \"user\",\n          \"stderr\": \"\",\n          \"stderr_truncated\": false\n        }\n      ],\n      \"properties\": {\n        \"LoadState\": \"not-found\"\n      },\n      \"resolution\": \"not_found\",\n      \"resolution_complete\": true,\n      \"scope\": null,\n      \"stderr\": \"\"\n    }\n  ]\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "health": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"authenticated\": true,\n  \"diagnostics_redacted\": true,\n  \"host\": \"desktop\",\n  \"measurement\": \"SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.\",\n  \"platform\": \"linux\",\n  \"reachable\": true,\n  \"schema\": \"hepta-host-health-v1\",\n  \"ssh_roundtrip_ms\": 552.032125,\n  \"status\": \"healthy\",\n  \"timeout_ms\": 10000,\n  \"transport\": \"ssh\"\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "conclusion": "Exact remote system/user units not found; job/evidence directories absent; both pending test edits unobserved; no native compilation launched by V4."
+}

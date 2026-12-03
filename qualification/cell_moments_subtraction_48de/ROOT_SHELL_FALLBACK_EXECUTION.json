@@ -1,0 +1,39 @@
+{
+  "schema": "confirmed-unlaunched-equivalent-file-invocation-v1",
+  "input_sha256": "ada08fcb894978216010e6bc2381cf96e54831722bae31b290dd0e9ceb78ca1c",
+  "input_bytes": 103126,
+  "prior_unlaunched_job": "1a239bf4ba7-e37d-2340",
+  "prior_reconciliation": "V4_RECONCILIATION.json",
+  "command": "python3 - <<'PY'\nimport os,hashlib\np=\"/home/qian-qi/hepta-neuron-subtraction-48de-v4-invocation.py\"\nassert hashlib.sha256(open(p,'rb').read()).hexdigest() == 'ada08fcb894978216010e6bc2381cf96e54831722bae31b290dd0e9ceb78ca1c'\nos.execvp('systemd-run',[\"systemd-run\",\"--user\",\"--quiet\",\"--wait\",\"--collect\",\"--unit=hepta-neuron-subtraction-48de-v4-shell\",\"--working-directory=/home/qian-qi\",\"--property=CPUQuota=100%\",\"--property=MemoryMax=4294967296\",\"--property=RuntimeMaxSec=600\",\"/usr/bin/python3\",\"/home/qian-qi/hepta-neuron-subtraction-48de-v4-invocation.py\"])\nPY",
+  "script_write": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"ada08fcb894978216010e6bc2381cf96e54831722bae31b290dd0e9ceb78ca1c\",\"size\":103126,\"version\":\"2050:50012421:103126:1796265536212832824:1796265536325992399\",\"written\":103126}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"python3 - <<'PY'\\nimport os,hashlib\\np=\\\"/home/qian-qi/hepta-neuron-subtraction-48de-v4-invocation.py\\\"\\nassert hashlib.sha256(open(p,'rb').read()).hexdigest() == 'ada08fcb894978216010e6bc2381cf96e54831722bae31b290dd0e9ceb78ca1c'\\nos.execvp('systemd-run',[\\\"systemd-run\\\",\\\"--user\\\",\\\"--quiet\\\",\\\"--wait\\\",\\\"--collect\\\",\\\"--unit=hepta-neuron-subtraction-48de-v4-shell\\\",\\\"--working-directory=/home/qian-qi\\\",\\\"--property=CPUQuota=100%\\\",\\\"--property=MemoryMax=4294967296\\\",\\\"--property=RuntimeMaxSec=600\\\",\\\"/usr/bin/python3\\\",\\\"/home/qian-qi/hepta-neuron-subtraction-48de-v4-invocation.py\\\"])\\nPY\"\n    ],\n    \"created_unix_ms\": 1796265537960,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a239c4f1a8-e37d-2379\",\n    \"idempotency_key\": \"neuron-moments-subtraction-native-48de-v4-shell-confirmed-unlaunched\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a239c4f1a8-e37d-2379\",\n    \"request_digest\": \"99fd1b305042f06a60564d0ae455d3294b6d558146b8b4bd65a3611e1399b929\",\n    \"request_fingerprint\": 11096054951229714538,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a239c4f1a8-e37d-2379\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a239c4f1a8-e37d-2379\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "final_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796265605649,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a239c4f1a8-e37d-2379\",\n  \"launch_nonce\": \"7b660403a4337c00feaf7a90d45e5685\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}
+

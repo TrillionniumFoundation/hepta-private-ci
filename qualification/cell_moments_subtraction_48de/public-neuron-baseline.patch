@@ -1,0 +1,973 @@
+diff --git a/codex-rs/hepta-neuron/src/cell_action_head.rs b/codex-rs/hepta-neuron/src/cell_action_head.rs
+index 6cf159e2b189c436e80f229511cda637d0ebd713..48e4dd5d265799514f03e46f862d3157a77f2221 100644
+--- a/codex-rs/hepta-neuron/src/cell_action_head.rs
++++ b/codex-rs/hepta-neuron/src/cell_action_head.rs
+@@ -67,7 +67,7 @@ impl CellActionHeadBindingV1 {
+         Ok(())
+     }
+ 
+-    fn for_head(
++    pub(crate) fn for_head(
+         spec: CellActionHeadSpecV1,
+         head: &CellHeadV1,
+         feature_generation: Generation,
+@@ -109,7 +109,7 @@ impl CellActionHeadBindingV1 {
+     }
+ }
+ 
+-fn validate_spec(spec: &CellActionHeadSpecV1) -> Result<(), CellActionHeadErrorV1> {
++pub(crate) fn validate_spec(spec: &CellActionHeadSpecV1) -> Result<(), CellActionHeadErrorV1> {
+     if spec.artifact_digest.is_zero()
+         || spec.source_profile_digest.is_zero()
+         || !(5..=256).contains(&spec.source_input_width)
+@@ -299,7 +299,7 @@ impl<D: SharedEncoderDriver> CellActionHeadPortV1 for FrozenCellActionHeadV1<D>
+                 .map_err(CellActionHeadErrorV1::Encoder)?;
+             features = Some(CellActionHeadFeaturesV1 {
+                 feature_digest: batch.feature_digest(),
+-                values_q24: Arc::from(batch.feature_vector_q24()),
++                values_q24: batch.shared_feature_vector_q24(),
+             });
+             cost.head_attempts += 1;
+             self.artifact
+diff --git a/codex-rs/hepta-neuron/src/cell_action_head_batch.rs b/codex-rs/hepta-neuron/src/cell_action_head_batch.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..4e1fe9743e397746911eba636ac5d249665729ea
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_action_head_batch.rs
+@@ -0,0 +1,229 @@
++//! One real Encoder owner serves a bounded compatible group of cold heads.
++//! This does not add durable admission, cross-generation reuse or source trust.
++
++use std::time::Instant;
++
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++
++use crate::CellActionHeadBindingV1;
++use crate::CellActionHeadErrorV1;
++use crate::CellActionHeadFeaturesV1;
++use crate::CellHeadArtifactV1;
++use crate::MAX_CELL_HEAD_ACTION_WIDTH_V1;
++use crate::MAX_CELL_HEAD_ARTIFACT_BYTES_V1;
++use crate::MAX_CELL_HEAD_INPUT_WIDTH_V1;
++use crate::SharedEncoderDriver;
++use crate::SharedEncoderDriverError;
++use crate::SharedEncoderError;
++use crate::SharedEncoderOwnerV1;
++use crate::SharedEncoderRequestV1;
++use crate::cell_action_head::validate_spec;
++use crate::cell_action_head_batch_types::*;
++
++pub struct FrozenCellActionHeadBatchV1<D> {
++    binding: CellActionHeadBatchBindingV1,
++    artifacts: Vec<CellHeadArtifactV1>,
++    encoder: SharedEncoderOwnerV1<D>,
++    last_attempt: Option<CellActionHeadBatchAttemptV1>,
++}
++
++impl<D: SharedEncoderDriver> FrozenCellActionHeadBatchV1<D> {
++    /// All borrowed byte/count/spec limits precede decoding and copying. Any
++    /// incompatible member refuses the whole group before Encoder work.
++    /// Cold-load/validation costs are outside the execute receipt and budget.
++    pub fn from_bytes(
++        entries: &[CellActionHeadBatchEntryV1<'_>],
++        source: CellActionHeadBatchSourceV1,
++        budget: CellActionHeadBatchBudgetV1,
++        encoder: SharedEncoderOwnerV1<D>,
++    ) -> Result<Self, CellActionHeadErrorV1> {
++        let max_products = (MAX_CELL_ACTION_HEAD_BATCH_HEADS_V1
++            * MAX_CELL_HEAD_INPUT_WIDTH_V1
++            * (MAX_CELL_HEAD_ACTION_WIDTH_V1 + 2)) as u64;
++        if entries.is_empty()
++            || entries.len() > MAX_CELL_ACTION_HEAD_BATCH_HEADS_V1
++            || !(1..=max_products).contains(&budget.max_head_products)
++        {
++            return Err(CellActionHeadErrorV1::Binding);
++        }
++        let source_digest = source.digest()?;
++        let first = entries[0].spec;
++        let mut total_bytes = 0_usize;
++        for entry in entries {
++            total_bytes = total_bytes
++                .checked_add(entry.artifact_bytes.len())
++                .ok_or(CellActionHeadErrorV1::Binding)?;
++            if entry.artifact_bytes.len() > MAX_CELL_HEAD_ARTIFACT_BYTES_V1
++                || total_bytes > MAX_CELL_ACTION_HEAD_BATCH_BYTES_V1
++            {
++                return Err(CellActionHeadErrorV1::Binding);
++            }
++            validate_spec(entry.spec)?;
++            if entry.spec.source_profile_digest != first.source_profile_digest
++                || entry.spec.source_input_width != first.source_input_width
++            {
++                return Err(CellActionHeadErrorV1::Binding);
++            }
++        }
++        let mut artifacts: Vec<CellHeadArtifactV1> = Vec::with_capacity(entries.len());
++        let mut heads: Vec<CellActionHeadBindingV1> = Vec::with_capacity(entries.len());
++        let mut products = 0_u64;
++        for entry in entries {
++            if Digest32::of_bytes(entry.artifact_bytes) != entry.spec.artifact_digest {
++                return Err(CellActionHeadErrorV1::Binding);
++            }
++            let artifact = CellHeadArtifactV1::from_bytes(entry.artifact_bytes)
++                .map_err(CellActionHeadErrorV1::Artifact)?;
++            let head = artifact.head();
++            if encoder.encoder_digest() != head.encoder_digest()
++                || encoder.generation() != head.generation()
++                || heads.iter().any(|b| {
++                    b.head_cell_id == *head.cell_id() || b.feature_width != head.input_width()
++                })
++            {
++                return Err(CellActionHeadErrorV1::Binding);
++            }
++            let bound = (head.input_width() as u64)
++                .checked_mul((head.action_width() + 2) as u64)
++                .ok_or(CellActionHeadErrorV1::Binding)?;
++            products = products
++                .checked_add(bound)
++                .ok_or(CellActionHeadErrorV1::Binding)?;
++            if products > budget.max_head_products {
++                return Err(CellActionHeadErrorV1::Binding);
++            }
++            heads.push(CellActionHeadBindingV1::for_head(
++                entry.spec.clone(),
++                head,
++                encoder.generation(),
++            )?);
++            artifacts.push(artifact);
++        }
++        let bytes = serde_json::to_vec(&(
++            CELL_ACTION_HEAD_BATCH_PROFILE_V1,
++            "binding",
++            source_digest.into_array(),
++            budget.max_head_products,
++            heads
++                .iter()
++                .map(|h| h.binding_digest.into_array())
++                .collect::<Vec<_>>(),
++        ))
++        .map_err(|_| CellActionHeadErrorV1::Encoding)?;
++        Ok(Self {
++            binding: CellActionHeadBatchBindingV1 {
++                source,
++                heads,
++                budget,
++                binding_digest: Digest32::of_bytes(&bytes),
++            },
++            artifacts,
++            encoder,
++            last_attempt: None,
++        })
++    }
++
++    pub fn binding(&self) -> &CellActionHeadBatchBindingV1 {
++        &self.binding
++    }
++
++    /// This last-key receipt is process-local, not a history/deduplication ledger.
++    pub fn last_attempt(&self) -> Option<&CellActionHeadBatchAttemptV1> {
++        self.last_attempt.as_ref()
++    }
++
++    /// Execute one admitted group, sharing the genuine batch with all heads.
++    /// Exact last-key replay returns the original cost, not another charge;
++    /// replay validation itself is not free. Historical keys need the host's
++    /// durable ledger. An indeterminate owner is permanently fenced here; cold
++    /// construction does not establish that an older backend has quiesced.
++    pub fn execute(
++        &mut self,
++        request: &CellActionHeadBatchRequestV1,
++    ) -> CellActionHeadBatchAttemptV1 {
++        let started = Instant::now();
++        let mut validated = request.digest_for(&self.binding);
++        let request_digest = validated.as_ref().ok().copied();
++        if let Some(original) = &self.last_attempt {
++            if request_digest.is_some() && request_digest == original.request_digest {
++                return original.clone();
++            }
++            if matches!(
++                &original.outcome,
++                Err(CellActionHeadErrorV1::Encoder(SharedEncoderError::Driver(
++                    SharedEncoderDriverError::Indeterminate
++                )))
++            ) {
++                validated = Err(CellActionHeadErrorV1::DispatchFenced);
++            } else if request.request_id == original.request_id {
++                validated = Err(CellActionHeadErrorV1::Request);
++            }
++        }
++        let mut cost = CellActionHeadBatchCostV1::default();
++        let mut features = None;
++        let outcome = validated.and_then(|shared_work_digest| {
++            let first = &self.binding.heads[0];
++            let input = SharedEncoderRequestV1 {
++                request_id: request.request_id.clone(),
++                generation: first.feature_generation,
++                encoder_digest: first.feature_space_digest,
++                input_digest: request.input_digest,
++                input_features_q24: request.input_q24.clone(),
++            };
++            let cells = self
++                .binding
++                .heads
++                .iter()
++                .map(|h| h.head_cell_id.clone())
++                .collect::<Vec<_>>();
++            cost.encoder_owner_attempts += 1;
++            let batch = self
++                .encoder
++                .encode_for_cells(&input, &cells)
++                .map_err(CellActionHeadErrorV1::Encoder)?;
++            features = Some(CellActionHeadFeaturesV1 {
++                feature_digest: batch.feature_digest(),
++                values_q24: batch.shared_feature_vector_q24(),
++            });
++            let mut results = Vec::with_capacity(self.artifacts.len());
++            for (artifact, binding) in self.artifacts.iter().zip(&self.binding.heads) {
++                let head = artifact.head();
++                let head_products_bound = (head.input_width() * (head.action_width() + 2)) as u64;
++                let head_started = Instant::now();
++                cost.head_attempts += 1;
++                cost.head_products_bound += head_products_bound;
++                let outcome = head.evaluate(&batch);
++                results.push(CellActionHeadBatchResultV1 {
++                    binding_digest: binding.binding_digest,
++                    shared_work_digest,
++                    outcome,
++                    head_attempts: 1,
++                    head_products_bound,
++                    elapsed_nanos: head_started.elapsed().as_nanos(),
++                });
++            }
++            Ok(results)
++        });
++        cost.elapsed_nanos = started.elapsed().as_nanos();
++        let attempt = CellActionHeadBatchAttemptV1 {
++            profile: CELL_ACTION_HEAD_BATCH_PROFILE_V1,
++            binding_digest: self.binding.binding_digest,
++            request_id: request.request_id.clone(),
++            request_digest,
++            features,
++            outcome,
++            cost,
++            authority: AuthorityPosture::DENY_ALL,
++        };
++        // Invalid/conflicting/fenced requests cannot erase a prior cost receipt.
++        if attempt.cost.encoder_owner_attempts != 0 {
++            self.last_attempt = Some(attempt.clone());
++        }
++        attempt
++    }
++}
++
++#[cfg(test)]
++#[path = "cell_action_head_batch_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-neuron/src/cell_action_head_batch_tests.rs b/codex-rs/hepta-neuron/src/cell_action_head_batch_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..0a5f87b8233c1c10f07b884db2068dc75c46095d
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_action_head_batch_tests.rs
+@@ -0,0 +1,470 @@
++use super::*;
++use crate::CellActionHeadPortV1;
++use crate::CellActionHeadRequestV1;
++use crate::CellActionHeadSpecV1;
++use crate::CellHeadError;
++use crate::CellHeadV1;
++use crate::CellScopeV1;
++use crate::FrozenCellActionHeadV1;
++use crate::SharedEncoderOutputV1;
++use crate::canonical_cell_head_digest_v1;
++use crate::canonical_shared_encoder_feature_digest_v1;
++use crate::canonical_shared_encoder_input_digest_v1;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++use pretty_assertions::assert_eq;
++use std::sync::Arc;
++use std::sync::atomic::AtomicUsize;
++use std::sync::atomic::Ordering;
++
++const Q: i64 = 1 << 24;
++fn id(s: &str) -> StableId {
++    StableId::new(s).unwrap()
++}
++fn d(s: &str) -> Digest32 {
++    Digest32::of_bytes(s.as_bytes())
++}
++
++#[derive(Clone, Copy)]
++enum Mode {
++    Project,
++    ErrorOnce(SharedEncoderDriverError),
++}
++struct Projection {
++    calls: Arc<AtomicUsize>,
++    mode: Mode,
++}
++impl SharedEncoderDriver for Projection {
++    fn encode(
++        &mut self,
++        r: &SharedEncoderRequestV1,
++    ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++        self.calls.fetch_add(1, Ordering::SeqCst);
++        if let Mode::ErrorOnce(error) = self.mode {
++            self.mode = Mode::Project;
++            return Err(error);
++        }
++        let values = r.input_features_q24[..2].to_vec();
++        Ok(SharedEncoderOutputV1 {
++            encoder_digest: r.encoder_digest,
++            input_digest: r.input_digest,
++            feature_digest: canonical_shared_encoder_feature_digest_v1(&values),
++            feature_vector_q24: values,
++        })
++    }
++}
++
++fn cold_head(
++    cell: &str,
++    encoder: Digest32,
++    generation: Generation,
++    first_weight: i64,
++) -> (Vec<u8>, CellActionHeadSpecV1) {
++    let weights = vec![first_weight, 0, 0, Q, Q, Q, 0, 0];
++    let bias = vec![0, 0, 0, Q / 2];
++    let digest = canonical_cell_head_digest_v1(
++        &id(cell),
++        generation,
++        encoder,
++        /*input_width*/ 2,
++        /*action_width*/ 2,
++        &weights,
++        &bias,
++        Q / 4,
++    );
++    let head = CellHeadV1::new(
++        id(cell),
++        generation,
++        encoder,
++        digest,
++        /*input_width*/ 2,
++        /*action_width*/ 2,
++        weights,
++        bias,
++        Q / 4,
++    )
++    .unwrap();
++    let bytes = CellHeadArtifactV1::from_head(head).to_bytes().unwrap();
++    let spec = CellActionHeadSpecV1 {
++        artifact_digest: Digest32::of_bytes(&bytes),
++        source_profile_digest: d("activation-source"),
++        source_input_width: 5,
++        candidate_ids: vec![id("edge-a"), id("edge-b")],
++    };
++    (bytes, spec)
++}
++
++struct Fixture {
++    heads: Vec<(Vec<u8>, CellActionHeadSpecV1)>,
++    source: CellActionHeadBatchSourceV1,
++    calls: Arc<AtomicUsize>,
++    encoder: Digest32,
++    generation: Generation,
++}
++impl Fixture {
++    fn new() -> Self {
++        let encoder = d("two-coordinate-projection");
++        let generation = Generation::new(3).unwrap();
++        Self {
++            heads: vec![
++                cold_head("decide-a", encoder, generation, Q),
++                cold_head("decide-b", encoder, generation, Q),
++            ],
++            source: CellActionHeadBatchSourceV1 {
++                scope: CellScopeV1 {
++                    agent_id: id("agent"),
++                    cell_id: id("observe"),
++                    run_id: id("run"),
++                    principal_digest: d("principal"),
++                },
++                source_frontier: d("frontier"),
++                projection_recipe_digest: d("witnessed-source-projection"),
++            },
++            calls: Arc::new(AtomicUsize::new(0)),
++            encoder,
++            generation,
++        }
++    }
++    fn entries(&self) -> Vec<CellActionHeadBatchEntryV1<'_>> {
++        self.heads
++            .iter()
++            .map(|(bytes, spec)| CellActionHeadBatchEntryV1 {
++                artifact_bytes: bytes,
++                spec,
++            })
++            .collect()
++    }
++    fn owner(&self, mode: Mode) -> SharedEncoderOwnerV1<Projection> {
++        SharedEncoderOwnerV1::new(
++            self.encoder,
++            self.generation,
++            Projection {
++                calls: self.calls.clone(),
++                mode,
++            },
++        )
++        .unwrap()
++    }
++    fn port(&self, mode: Mode) -> FrozenCellActionHeadBatchV1<Projection> {
++        FrozenCellActionHeadBatchV1::from_bytes(
++            &self.entries(),
++            self.source.clone(),
++            CellActionHeadBatchBudgetV1 {
++                max_head_products: 16,
++            },
++            self.owner(mode),
++        )
++        .unwrap()
++    }
++    fn request(
++        &self,
++        port: &FrozenCellActionHeadBatchV1<Projection>,
++    ) -> CellActionHeadBatchRequestV1 {
++        let input_q24 = vec![Q, 2 * Q, 0, 0, 0];
++        CellActionHeadBatchRequestV1 {
++            request_id: id("admitted-group"),
++            binding_digest: port.binding().binding_digest,
++            source: self.source.clone(),
++            source_evidence_digest: d("actual-source-receipt"),
++            input_digest: canonical_shared_encoder_input_digest_v1(&input_q24),
++            input_q24,
++        }
++    }
++}
++
++#[test]
++fn one_real_forward_matches_separate_heads_and_retains_original_replay_cost() {
++    let f = Fixture::new();
++    let mut group = f.port(Mode::Project);
++    let request = f.request(&group);
++    let mut expected = Vec::new();
++    for (bytes, spec) in &f.heads {
++        let mut single =
++            FrozenCellActionHeadV1::from_bytes(bytes, spec.clone(), f.owner(Mode::Project))
++                .unwrap();
++        let single_request = CellActionHeadRequestV1 {
++            request_id: request.request_id.clone(),
++            binding_digest: single.binding().binding_digest,
++            source_cell_id: f.source.scope.cell_id.clone(),
++            source_evidence_digest: request.source_evidence_digest,
++            source_profile_digest: spec.source_profile_digest,
++            input_digest: request.input_digest,
++            input_q24: request.input_q24.clone(),
++        };
++        expected.push(single.execute(&single_request).outcome.unwrap());
++    }
++    assert_eq!(f.calls.load(Ordering::SeqCst), 2);
++    let original = group.execute(&request);
++    assert_eq!(f.calls.load(Ordering::SeqCst), 3);
++    let results = original.outcome.as_ref().unwrap();
++    assert_eq!(
++        results
++            .iter()
++            .map(|r| r.outcome.as_ref().unwrap())
++            .collect::<Vec<_>>(),
++        expected.iter().collect::<Vec<_>>()
++    );
++    assert_eq!(
++        (
++            original.cost.encoder_owner_attempts,
++            original.cost.head_attempts,
++            original.cost.head_products_bound
++        ),
++        (1, 2, 16)
++    );
++    for (result, binding) in results.iter().zip(&group.binding().heads) {
++        assert_eq!(
++            (
++                result.binding_digest,
++                result.shared_work_digest,
++                result.head_attempts,
++                result.head_products_bound
++            ),
++            (
++                binding.binding_digest,
++                original.request_digest.unwrap(),
++                1,
++                8
++            )
++        );
++    }
++    assert_eq!(original.authority, AuthorityPosture::DENY_ALL);
++    assert_eq!(group.execute(&request), original);
++    assert_eq!(f.calls.load(Ordering::SeqCst), 3);
++    assert!(Arc::ptr_eq(
++        &original.features.as_ref().unwrap().values_q24,
++        &group
++            .last_attempt()
++            .unwrap()
++            .features
++            .as_ref()
++            .unwrap()
++            .values_q24
++    ));
++    let mut conflict = request.clone();
++    conflict.input_q24[0] = 2 * Q;
++    conflict.input_digest = canonical_shared_encoder_input_digest_v1(&conflict.input_q24);
++    let refused = group.execute(&conflict);
++    assert_eq!(refused.outcome, Err(CellActionHeadErrorV1::Request));
++    assert_eq!(
++        (
++            refused.cost.encoder_owner_attempts,
++            refused.cost.head_attempts
++        ),
++        (0, 0)
++    );
++    assert_eq!(group.last_attempt(), Some(&original));
++    // Only the last key is retained: durable historical dedup belongs to host.
++    let mut next = request.clone();
++    next.request_id = id("next-admitted-group");
++    assert!(group.execute(&next).outcome.is_ok());
++    assert!(group.execute(&request).outcome.is_ok());
++    assert_eq!(f.calls.load(Ordering::SeqCst), 5);
++}
++
++#[test]
++fn whole_group_and_source_context_preflight_refuse_without_any_encoder_call() {
++    for mutation in 0..6 {
++        let mut f = Fixture::new();
++        match mutation {
++            0 => f.heads[1].1.source_profile_digest = d("other-source-profile"),
++            1 => f.heads[1] = cold_head("decide-b", f.encoder, f.generation.next().unwrap(), Q),
++            2 => f.heads[1].1.candidate_ids[1] = f.heads[1].1.candidate_ids[0].clone(),
++            3 => f.heads[1] = cold_head("decide-a", f.encoder, f.generation, Q),
++            4 => f.heads[1].0 = vec![0; MAX_CELL_HEAD_ARTIFACT_BYTES_V1 + 1],
++            5 => f.heads[1] = cold_head("decide-b", d("other-encoder"), f.generation, Q),
++            _ => unreachable!(),
++        }
++        assert!(
++            FrozenCellActionHeadBatchV1::from_bytes(
++                &f.entries(),
++                f.source.clone(),
++                CellActionHeadBatchBudgetV1 {
++                    max_head_products: 16
++                },
++                f.owner(Mode::Project)
++            )
++            .is_err()
++        );
++        assert_eq!(f.calls.load(Ordering::SeqCst), 0);
++    }
++    let f = Fixture::new();
++    assert!(
++        FrozenCellActionHeadBatchV1::from_bytes(
++            &f.entries(),
++            f.source.clone(),
++            CellActionHeadBatchBudgetV1 {
++                max_head_products: 15
++            },
++            f.owner(Mode::Project)
++        )
++        .is_err()
++    );
++    let oversized = vec![0; MAX_CELL_HEAD_ARTIFACT_BYTES_V1];
++    let entries = (0..5)
++        .map(|_| CellActionHeadBatchEntryV1 {
++            artifact_bytes: &oversized,
++            spec: &f.heads[0].1,
++        })
++        .collect::<Vec<_>>();
++    assert!(
++        FrozenCellActionHeadBatchV1::from_bytes(
++            &entries,
++            f.source.clone(),
++            CellActionHeadBatchBudgetV1 {
++                max_head_products: 40
++            },
++            f.owner(Mode::Project)
++        )
++        .is_err()
++    );
++    let mut group = f.port(Mode::Project);
++    let request = f.request(&group);
++    for mutation in 0..5 {
++        let mut wrong = request.clone();
++        match mutation {
++            0 => wrong.source.scope.run_id = id("other-run"),
++            1 => wrong.source.scope.principal_digest = d("other-principal"),
++            2 => wrong.source.source_frontier = d("other-frontier"),
++            3 => wrong.source.projection_recipe_digest = d("other-projection"),
++            4 => wrong.input_q24 = vec![0; 4097],
++            _ => unreachable!(),
++        }
++        let refused = group.execute(&wrong);
++        assert_eq!(refused.outcome, Err(CellActionHeadErrorV1::Request));
++        assert_eq!(
++            (
++                refused.cost.encoder_owner_attempts,
++                refused.cost.head_attempts
++            ),
++            (0, 0)
++        );
++        assert_eq!(group.last_attempt(), None);
++    }
++    for change in 0..3 {
++        let mut other = Fixture::new();
++        let mut budget = CellActionHeadBatchBudgetV1 {
++            max_head_products: 16,
++        };
++        match change {
++            0 => other.heads[1].1.candidate_ids.reverse(),
++            1 => other.heads.reverse(),
++            2 => budget.max_head_products = 17,
++            _ => unreachable!(),
++        }
++        let mut port = FrozenCellActionHeadBatchV1::from_bytes(
++            &other.entries(),
++            other.source.clone(),
++            budget,
++            other.owner(Mode::Project),
++        )
++        .unwrap();
++        assert_ne!(
++            port.binding().binding_digest,
++            group.binding().binding_digest
++        );
++        assert_eq!(
++            port.execute(&request).outcome,
++            Err(CellActionHeadErrorV1::Request)
++        );
++        assert_eq!(other.calls.load(Ordering::SeqCst), 0);
++    }
++    assert_eq!(f.calls.load(Ordering::SeqCst), 0);
++}
++
++#[test]
++fn encoder_and_partial_head_failures_keep_the_actual_attempts_and_shared_cost() {
++    for error in [
++        SharedEncoderDriverError::Rejected,
++        SharedEncoderDriverError::Unavailable,
++    ] {
++        let f = Fixture::new();
++        let mut group = f.port(Mode::ErrorOnce(error));
++        let request = f.request(&group);
++        let failed = group.execute(&request);
++        assert_eq!(
++            failed.outcome,
++            Err(CellActionHeadErrorV1::Encoder(SharedEncoderError::Driver(
++                error
++            )))
++        );
++        assert_eq!(
++            (
++                failed.cost.encoder_owner_attempts,
++                failed.cost.head_attempts,
++                failed.cost.head_products_bound
++            ),
++            (1, 0, 0)
++        );
++        assert_eq!(failed.features, None);
++        assert_eq!(group.execute(&request), failed);
++        assert_eq!(f.calls.load(Ordering::SeqCst), 1);
++    }
++    let mut f = Fixture::new();
++    f.heads[0] = cold_head("decide-a", f.encoder, f.generation, 8 * Q);
++    let mut group = f.port(Mode::Project);
++    let mut request = f.request(&group);
++    request.input_q24[0] = 2 * Q;
++    request.input_digest = canonical_shared_encoder_input_digest_v1(&request.input_q24);
++    let partial = group.execute(&request);
++    let results = partial.outcome.as_ref().unwrap();
++    assert_eq!(results[0].outcome, Err(CellHeadError::OutputRangeViolation));
++    assert!(results[1].outcome.is_ok());
++    assert_eq!(
++        partial.features.as_ref().unwrap().values_q24.as_ref(),
++        &[2 * Q, 2 * Q]
++    );
++    assert_eq!(
++        (
++            partial.cost.encoder_owner_attempts,
++            partial.cost.head_attempts,
++            partial.cost.head_products_bound
++        ),
++        (1, 2, 16)
++    );
++    assert_eq!(
++        results
++            .iter()
++            .map(|r| (r.head_attempts, r.head_products_bound))
++            .collect::<Vec<_>>(),
++        vec![(1, 8), (1, 8)]
++    );
++    assert_eq!(group.execute(&request), partial);
++    assert_eq!(f.calls.load(Ordering::SeqCst), 1);
++}
++
++#[test]
++fn indeterminate_dispatch_permanently_fences_the_live_shared_owner() {
++    let f = Fixture::new();
++    let mut group = f.port(Mode::ErrorOnce(SharedEncoderDriverError::Indeterminate));
++    let request = f.request(&group);
++    let unknown = group.execute(&request);
++    assert_eq!(
++        unknown.outcome,
++        Err(CellActionHeadErrorV1::Encoder(SharedEncoderError::Driver(
++            SharedEncoderDriverError::Indeterminate
++        )))
++    );
++    assert_eq!(
++        (
++            unknown.cost.encoder_owner_attempts,
++            unknown.cost.head_attempts
++        ),
++        (1, 0)
++    );
++    assert_eq!(group.execute(&request), unknown);
++    let mut different = request.clone();
++    different.request_id = id("different-admission");
++    let fenced = group.execute(&different);
++    assert_eq!(fenced.outcome, Err(CellActionHeadErrorV1::DispatchFenced));
++    assert_eq!(
++        (
++            fenced.cost.encoder_owner_attempts,
++            fenced.cost.head_attempts
++        ),
++        (0, 0)
++    );
++    assert_eq!(group.last_attempt(), Some(&unknown));
++    assert_eq!(group.execute(&request), unknown);
++    assert_eq!(f.calls.load(Ordering::SeqCst), 1);
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_action_head_batch_types.rs b/codex-rs/hepta-neuron/src/cell_action_head_batch_types.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..82267a233f755c649a0ba75e0781dd389aef440d
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_action_head_batch_types.rs
+@@ -0,0 +1,155 @@
++//! Bounded shared-forward contracts. Content bindings are not source authority.
++
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++
++use crate::CellActionHeadBindingV1;
++use crate::CellActionHeadErrorV1;
++use crate::CellActionHeadFeaturesV1;
++use crate::CellActionHeadSpecV1;
++use crate::CellHeadError;
++use crate::CellHeadOutputV1;
++use crate::CellScopeV1;
++use crate::MAX_CELL_HEAD_Q24_V1;
++use crate::canonical_shared_encoder_input_digest_v1;
++
++pub const CELL_ACTION_HEAD_BATCH_PROFILE_V1: &str = "cell-action-head-shared-forward-q24-v1";
++pub const MAX_CELL_ACTION_HEAD_BATCH_HEADS_V1: usize = 32;
++pub const MAX_CELL_ACTION_HEAD_BATCH_BYTES_V1: usize = 4 * 1_048_576;
++
++/// One frozen source context for every member of a group. The host authenticates
++/// the actual observation and its projection before admitting execution.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellActionHeadBatchSourceV1 {
++    pub scope: CellScopeV1,
++    pub source_frontier: Digest32,
++    pub projection_recipe_digest: Digest32,
++}
++
++impl CellActionHeadBatchSourceV1 {
++    pub(super) fn digest(&self) -> Result<Digest32, CellActionHeadErrorV1> {
++        if self.scope.principal_digest.is_zero()
++            || self.source_frontier.is_zero()
++            || self.projection_recipe_digest.is_zero()
++        {
++            return Err(CellActionHeadErrorV1::Binding);
++        }
++        let bytes = serde_json::to_vec(&(
++            CELL_ACTION_HEAD_BATCH_PROFILE_V1,
++            "source",
++            self.scope.digest().into_array(),
++            self.source_frontier.into_array(),
++            self.projection_recipe_digest.into_array(),
++        ))
++        .map_err(|_| CellActionHeadErrorV1::Encoding)?;
++        Ok(Digest32::of_bytes(&bytes))
++    }
++}
++
++/// Bounds sum(d * (a + 2)) across all heads. This includes value/uncertainty
++/// readout and is an arithmetic upper bound, not an executed-operation count.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct CellActionHeadBatchBudgetV1 {
++    pub max_head_products: u64,
++}
++
++pub struct CellActionHeadBatchEntryV1<'a> {
++    pub artifact_bytes: &'a [u8],
++    pub spec: &'a CellActionHeadSpecV1,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellActionHeadBatchBindingV1 {
++    pub source: CellActionHeadBatchSourceV1,
++    /// Canonical, actual-artifact bindings in execution order, including each
++    /// member's ordered action interpretation. The common context is shared.
++    pub heads: Vec<CellActionHeadBindingV1>,
++    pub budget: CellActionHeadBatchBudgetV1,
++    pub binding_digest: Digest32,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellActionHeadBatchRequestV1 {
++    pub request_id: StableId,
++    pub binding_digest: Digest32,
++    pub source: CellActionHeadBatchSourceV1,
++    pub source_evidence_digest: Digest32,
++    pub input_digest: Digest32,
++    pub input_q24: Vec<i64>,
++}
++
++impl CellActionHeadBatchRequestV1 {
++    /// Validate borrowed input before cloning it or entering the Encoder owner.
++    pub fn digest_for(
++        &self,
++        binding: &CellActionHeadBatchBindingV1,
++    ) -> Result<Digest32, CellActionHeadErrorV1> {
++        let first = binding
++            .heads
++            .first()
++            .ok_or(CellActionHeadErrorV1::Binding)?;
++        if self.binding_digest.is_zero()
++            || self.binding_digest != binding.binding_digest
++            || self.source != binding.source
++            || self.source_evidence_digest.is_zero()
++            || !(5..=256).contains(&self.input_q24.len())
++            || self.input_q24.len() != first.spec.source_input_width
++            || self
++                .input_q24
++                .iter()
++                .any(|v| !(0..=MAX_CELL_HEAD_Q24_V1).contains(v))
++            || self.input_digest != canonical_shared_encoder_input_digest_v1(&self.input_q24)
++        {
++            return Err(CellActionHeadErrorV1::Request);
++        }
++        let bytes = serde_json::to_vec(&(
++            CELL_ACTION_HEAD_BATCH_PROFILE_V1,
++            "request",
++            self.request_id.as_str(),
++            self.binding_digest.into_array(),
++            self.source_evidence_digest.into_array(),
++            self.input_digest.into_array(),
++        ))
++        .map_err(|_| CellActionHeadErrorV1::Encoding)?;
++        Ok(Digest32::of_bytes(&bytes))
++    }
++}
++
++#[derive(Clone, Debug, Default, Eq, PartialEq)]
++pub struct CellActionHeadBatchCostV1 {
++    /// One shared owner entry, never one charge per member. A driver's own
++    /// physical-forward protocol determines any lower-level call count.
++    pub encoder_owner_attempts: u64,
++    pub head_attempts: u64,
++    /// Bounds the attempted heads; early refusals may execute fewer products.
++    pub head_products_bound: u64,
++    /// Original execute window, including validation. Excludes cold load.
++    pub elapsed_nanos: u128,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellActionHeadBatchResultV1 {
++    pub binding_digest: Digest32,
++    /// The full group request digest owns the one shared Encoder cost. Do not
++    /// duplicate that cost when attributing this member's marginal readout.
++    pub shared_work_digest: Digest32,
++    pub outcome: Result<CellHeadOutputV1, CellHeadError>,
++    pub head_attempts: u64,
++    pub head_products_bound: u64,
++    pub elapsed_nanos: u128,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellActionHeadBatchAttemptV1 {
++    pub profile: &'static str,
++    pub binding_digest: Digest32,
++    pub request_id: StableId,
++    pub request_digest: Option<Digest32>,
++    /// One retained Arc from the real private batch, not an Encoder capability.
++    pub features: Option<CellActionHeadFeaturesV1>,
++    pub outcome: Result<Vec<CellActionHeadBatchResultV1>, CellActionHeadErrorV1>,
++    /// A retained original receipt; reading/replaying it is not another charge.
++    pub cost: CellActionHeadBatchCostV1,
++    pub authority: AuthorityPosture,
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_journal_export.rs b/codex-rs/hepta-neuron/src/cell_journal_export.rs
+index be4cf842b03ed62e50c3cd9037910d292943afd2..a8de8f7d9b01636cac8ae78f7a410cb79578b15f 100644
+--- a/codex-rs/hepta-neuron/src/cell_journal_export.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal_export.rs
+@@ -29,6 +29,17 @@ pub struct CellWitnessedCheckpointV1 {
+     pub receipt: CellDecisionReceiptV1,
+ }
+ 
++impl CellWitnessedCheckpointV1 {
++    /// Read the actual sparse activation projection, not the complete checkpoint.
++    /// This data accessor authenticates neither its producing owner nor freshness.
++    pub fn activation_q24(&self) -> Option<&[i64]> {
++        self.partition_snapshot
++            .checkpoint
++            .as_ref()
++            .map(crate::SparseCheckpoint::activation_q24)
++    }
++}
++
+ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
+     /// Observe an existing current commit without writing, recovering or inferring.
+     /// The supplied operation identity is only a lookup key, not trusted evidence.
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+index 01d21e978901df5006f33320d830ff0a90b37add..10ec4823951223363a5527c0d556b36126a2b234 100644
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -17,6 +17,8 @@ use codex_hepta_types::StableId;
+ 
+ mod cell;
+ mod cell_action_head;
++mod cell_action_head_batch;
++mod cell_action_head_batch_types;
+ mod cell_activation_identity;
+ mod cell_batch;
+ mod cell_binding;
+@@ -74,6 +76,18 @@ pub use cell_action_head::CellActionHeadPortV1;
+ pub use cell_action_head::CellActionHeadRequestV1;
+ pub use cell_action_head::CellActionHeadSpecV1;
+ pub use cell_action_head::FrozenCellActionHeadV1;
++pub use cell_action_head_batch::FrozenCellActionHeadBatchV1;
++pub use cell_action_head_batch_types::CELL_ACTION_HEAD_BATCH_PROFILE_V1;
++pub use cell_action_head_batch_types::CellActionHeadBatchAttemptV1;
++pub use cell_action_head_batch_types::CellActionHeadBatchBindingV1;
++pub use cell_action_head_batch_types::CellActionHeadBatchBudgetV1;
++pub use cell_action_head_batch_types::CellActionHeadBatchCostV1;
++pub use cell_action_head_batch_types::CellActionHeadBatchEntryV1;
++pub use cell_action_head_batch_types::CellActionHeadBatchRequestV1;
++pub use cell_action_head_batch_types::CellActionHeadBatchResultV1;
++pub use cell_action_head_batch_types::CellActionHeadBatchSourceV1;
++pub use cell_action_head_batch_types::MAX_CELL_ACTION_HEAD_BATCH_BYTES_V1;
++pub use cell_action_head_batch_types::MAX_CELL_ACTION_HEAD_BATCH_HEADS_V1;
+ pub use cell_activation_identity::CELL_ACTIVATION_IDENTITY_PROFILE_V1;
+ pub use cell_activation_identity::CellActivationIdentityEncoderV1;
+ pub use cell_batch::CellBatchQueueV1;
+diff --git a/codex-rs/hepta-neuron/src/shared_encoder.rs b/codex-rs/hepta-neuron/src/shared_encoder.rs
+index 9b5c653c558fd07cb71b3d7598bb64d4ffa1a138..3fa4cf3a9ec7c7411ace8fafb0b7749e78db34b4 100644
+--- a/codex-rs/hepta-neuron/src/shared_encoder.rs
++++ b/codex-rs/hepta-neuron/src/shared_encoder.rs
+@@ -68,6 +68,11 @@ impl SharedFeatureBatchV1 {
+         &self.feature_vector_q24
+     }
+ 
++    /// Retain the real batch's immutable allocation without minting a batch.
++    pub(crate) fn shared_feature_vector_q24(&self) -> Arc<[i64]> {
++        Arc::clone(&self.feature_vector_q24)
++    }
++
+     #[must_use]
+     pub fn cell_ids(&self) -> &[StableId] {
+         &self.cell_ids

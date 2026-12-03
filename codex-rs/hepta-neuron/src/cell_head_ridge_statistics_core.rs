@@ -121,6 +121,65 @@ pub(super) fn accumulate(
 }
 
 impl MomentView<'_> {
+    pub(super) fn subtract(
+        self,
+        contribution: Self,
+    ) -> Result<Option<MomentData>, CellHeadRidgeError> {
+        if self.parent != contribution.parent || self.objective != contribution.objective {
+            return Err(CellHeadRidgeError::Binding);
+        }
+        // An event ID alone cannot authorize subtraction of different labels,
+        // input, features or source assertions. All commitments must match.
+        if contribution.rows.is_empty()
+            || contribution
+                .rows
+                .windows(2)
+                .any(|pair| pair[0].row_id.into_array() >= pair[1].row_id.into_array())
+            || contribution.rows.iter().any(|row| {
+                !self
+                    .rows
+                    .binary_search_by_key(&row.row_id.into_array(), |old| old.row_id.into_array())
+                    .is_ok_and(|index| self.rows[index] == *row)
+            })
+        {
+            return Err(CellHeadRidgeError::Samples);
+        }
+        if self.rows.len() == contribution.rows.len() {
+            if self.gram_q48 != contribution.gram_q48 || self.rhs_q48 != contribution.rhs_q48 {
+                return Err(CellHeadRidgeError::Numerical);
+            }
+            return Ok(None);
+        }
+        let gram_q48 = self
+            .gram_q48
+            .iter()
+            .zip(contribution.gram_q48)
+            .map(|(a, b)| a.checked_sub(*b).ok_or(CellHeadRidgeError::Numerical))
+            .collect::<Result<Vec<_>, _>>()?;
+        let rhs_q48 = self
+            .rhs_q48
+            .iter()
+            .zip(contribution.rhs_q48)
+            .map(|(a, b)| a.checked_sub(*b).ok_or(CellHeadRidgeError::Numerical))
+            .collect::<Result<Vec<_>, _>>()?;
+        let rows = self
+            .rows
+            .iter()
+            .filter(|row| {
+                contribution
+                    .rows
+                    .binary_search_by_key(&row.row_id.into_array(), |old| old.row_id.into_array())
+                    .is_err()
+            })
+            .cloned()
+            .collect();
+        Ok(Some(MomentData {
+            rows,
+            gram_q48,
+            rhs_q48,
+        }))
+    }
+
     pub(super) fn merge(self, other: Self) -> Result<MomentData, CellHeadRidgeError> {
         if self.parent != other.parent || self.objective != other.objective {
             return Err(CellHeadRidgeError::Binding);

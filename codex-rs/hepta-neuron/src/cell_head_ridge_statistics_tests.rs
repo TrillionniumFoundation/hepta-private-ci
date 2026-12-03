@@ -7,6 +7,9 @@ use pretty_assertions::assert_eq;
 const Q: i64 = 1 << 24;
 type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
 
+#[path = "cell_head_ridge_subtraction_tests.rs"]
+mod subtraction;
+
 struct Identity;
 impl SharedEncoderDriver for Identity {
     fn encode(

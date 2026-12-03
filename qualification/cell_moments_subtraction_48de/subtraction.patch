@@ -1,0 +1,413 @@
+diff --git a/codex-rs/hepta-neuron/src/cell_head_action_only_statistics.rs b/codex-rs/hepta-neuron/src/cell_head_action_only_statistics.rs
+index 36ef771d77233a2907f9dc3bd98e3f642bb467c2..257b67bc57ed16d38243d6273ff7d9bb7801dc9b 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_action_only_statistics.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_action_only_statistics.rs
+@@ -110,6 +110,33 @@ impl CellHeadActionOnlyStatisticsV1 {
+         Ok(())
+     }
+ 
++    /// Subtract a complete matching contribution under the same fixed parent,
++    /// declared source/head scopes and action interpretation. Full removal is
++    /// None; every nonempty remainder retains the original one-hot objective.
++    /// No input changes on success or failure. The host must independently
++    /// authorize and persist withdrawal and invalidate affected published uses.
++    pub fn subtract(&self, contribution: &Self) -> Result<Option<Self>, CellHeadRidgeError> {
++        if self.binding != contribution.binding
++            || self.supervision != contribution.supervision
++            || self.head_scope != contribution.head_scope
++        {
++            return Err(CellHeadRidgeError::Binding);
++        }
++        Ok(self
++            .moments()
++            .subtract(contribution.moments())?
++            .map(|data| Self {
++                parent: self.parent.clone(),
++                binding: self.binding.clone(),
++                supervision: self.supervision.clone(),
++                head_scope: self.head_scope.clone(),
++                context_digest: self.context_digest,
++                rows: data.rows,
++                gram_q48: data.gram_q48,
++                rhs_q48: data.rhs_q48,
++            }))
++    }
++
+     pub fn context_digest(&self) -> Digest32 {
+         self.context_digest
+     }
+diff --git a/codex-rs/hepta-neuron/src/cell_head_action_only_statistics_tests.rs b/codex-rs/hepta-neuron/src/cell_head_action_only_statistics_tests.rs
+index acb89236d08aaab646834bf3124f943e0bdf8fe7..4c5da7b728534c7054e05c2e2dea7cb18fa90ab7 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_action_only_statistics_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_action_only_statistics_tests.rs
+@@ -11,6 +11,9 @@ type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
+ #[path = "cell_head_action_only_certificate_tests.rs"]
+ mod certificate;
+ 
++#[path = "cell_head_action_only_subtraction_tests.rs"]
++mod subtraction;
++
+ struct Projection;
+ impl SharedEncoderDriver for Projection {
+     fn encode(
+diff --git a/codex-rs/hepta-neuron/src/cell_head_action_only_subtraction_tests.rs b/codex-rs/hepta-neuron/src/cell_head_action_only_subtraction_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..f2cc16a72d65ea3f31a3cafa5adcd8d646e2f0c3
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_action_only_subtraction_tests.rs
+@@ -0,0 +1,109 @@
++use super::*;
++use pretty_assertions::assert_eq;
++
++#[test]
++fn every_action_remainder_rebuilds_identically_with_one_prior_and_frozen_channels() -> TestResult {
++    let f = Fixture::new()?;
++    let training = rows(f.parent.head())?;
++    let total = f.stats(&training)?;
++    let original = total.clone();
++    for mask in 1..(1 << training.len()) - 1 {
++        let removed: Vec<_> = training
++            .iter()
++            .enumerate()
++            .filter(|(index, _)| mask & (1 << index) != 0)
++            .map(|(_, row)| row.clone())
++            .collect();
++        let retained: Vec<_> = training
++            .iter()
++            .enumerate()
++            .filter(|(index, _)| mask & (1 << index) == 0)
++            .map(|(_, row)| row.clone())
++            .collect();
++        let contribution = f.stats(&removed)?;
++        let remainder = total
++            .subtract(&contribution)?
++            .ok_or("unexpected empty remainder")?;
++        let rebuilt = f.stats(&retained)?;
++        assert_eq!(
++            (&remainder, remainder.digest()),
++            (&rebuilt, rebuilt.digest())
++        );
++        let fit = remainder.fit(f.parent.head(), &plan())?;
++        let direct = rebuilt.fit(f.parent.head(), &plan())?;
++        assert_eq!(fit.artifact().to_bytes()?, direct.artifact().to_bytes()?);
++        assert_eq!(fit.receipt().fit.training_rows, retained.len());
++        let mut certificate = remainder.certify_affine_gap(fit.artifact(), 4 * Q as u64)?;
++        let mut rebuilt_certificate =
++            rebuilt.certify_affine_gap(direct.artifact(), 4 * Q as u64)?;
++        certificate.certificate_elapsed_nanos = 0;
++        rebuilt_certificate.certificate_elapsed_nanos = 0;
++        assert_eq!(certificate, rebuilt_certificate);
++        assert_eq!(
++            remainder.subtract(&contribution),
++            Err(CellHeadRidgeError::Samples)
++        );
++        assert_eq!(total, original);
++    }
++    assert_eq!(total.subtract(&original)?, None);
++    assert_eq!(total, original);
++    Ok(())
++}
++
++#[test]
++fn action_subtraction_rechecks_context_and_complete_row_commitments() -> TestResult {
++    let f = Fixture::new()?;
++    let training = rows(f.parent.head())?;
++    let total = f.stats(&training)?;
++    let original = total.clone();
++    let mut unknown = training[0].clone();
++    unknown.row_id = Digest32::of_bytes(b"unseen-event");
++    let mut changed_source = training[0].clone();
++    changed_source.source_digest = Digest32::of_bytes(b"another-source");
++    let mut changed_target = training[0].clone();
++    changed_target.targets_q24 = vec![0, Q];
++    let changed_features = sample(f.parent.head(), /*id*/ 0, [0, 0], vec![Q, 0])?;
++    for row in [unknown, changed_source, changed_target, changed_features] {
++        let contribution = f.stats(&[row])?;
++        let before = contribution.clone();
++        assert_eq!(
++            total.subtract(&contribution),
++            Err(CellHeadRidgeError::Samples)
++        );
++        assert_eq!((&total, &contribution), (&original, &before));
++    }
++    let mut ids = f.binding.spec.candidate_ids.clone();
++    ids.reverse();
++    let reordered = binding(&f.parent, ids)?;
++    let mut recipe = f.supervision.clone();
++    recipe.target_recipe_digest = Digest32::of_bytes(b"replacement-recipe");
++    let mut scope = f.scope.clone();
++    scope.run_id = StableId::new("other-run")?;
++    for (binding, supervision, head_scope) in [
++        (&reordered, &f.supervision, &f.scope),
++        (&f.binding, &recipe, &f.scope),
++        (&f.binding, &f.supervision, &scope),
++    ] {
++        let contribution = CellHeadActionOnlyStatisticsV1::from_samples(
++            binding,
++            supervision,
++            head_scope,
++            &f.parent,
++            &training[..1],
++        )?;
++        assert_eq!(
++            total.subtract(&contribution),
++            Err(CellHeadRidgeError::Binding)
++        );
++        assert_eq!(total, original);
++    }
++    let mut corrupted = total;
++    corrupted.gram_q48[0] = i128::MIN;
++    let before = corrupted.clone();
++    assert_eq!(
++        corrupted.subtract(&f.stats(&training[..1])?),
++        Err(CellHeadRidgeError::Numerical)
++    );
++    assert_eq!(corrupted, before);
++    Ok(())
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_head_ridge_statistics.rs b/codex-rs/hepta-neuron/src/cell_head_ridge_statistics.rs
+index 0f405dba0f0ca3ec31f7345a5c6831afa0588216..685681440e7aaa8c5b9752c80b85e9e74e85f46e 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_ridge_statistics.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_ridge_statistics.rs
+@@ -46,7 +46,7 @@ struct RowIdentity {
+ /// Bounded, unit-weight data statistics for the exact same immutable parent.
+ ///
+ /// Includes affine bias in Q48 Gram/RHS, never a prior or fitted parameters.
+-/// No serialization, arbitrary weights, forgetting, anchors or source admission
++/// No serialization, arbitrary weights, decay, anchors or source admission
+ /// is supplied. Construction and merge work happen before, and outside, fit's
+ /// timing/solver budget. Up to 256 rows and 64 non-bias features are admitted.
+ /// Private fields keep matrix values and row commitments inseparable.
+@@ -92,6 +92,24 @@ impl CellHeadRidgeStatisticsV1 {
+         Ok(())
+     }
+ 
++    /// Subtract an exact admitted subset without modifying either input.
++    /// Full removal returns None; no empty-statistics fit is introduced.
++    /// The fixed parent's prior is excluded from both data matrices and is
++    /// still added once at fit. Unknown, repeated or changed rows are refused.
++    /// This is numerical subtraction, not consent verification, durable ledger
++    /// mutation, erasure of retained copies or revocation of published models.
++    pub fn subtract(&self, contribution: &Self) -> Result<Option<Self>, CellHeadRidgeError> {
++        Ok(self
++            .moments()
++            .subtract(contribution.moments())?
++            .map(|data| Self {
++                parent: self.parent.clone(),
++                rows: data.rows,
++                gram_q48: data.gram_q48,
++                rhs_q48: data.rhs_q48,
++            }))
++    }
++
+     /// Canonical content identity, independent of row, shard or merge order.
+     /// A matching hash proves content identity, not truth of source assertions.
+     pub fn digest(&self) -> Digest32 {
+diff --git a/codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs b/codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs
+index 6a7227739d502d5a3e04f1323e69b6ed2b79299d..5b112f31a3d9d93e1b169e0f9c5d9c5b8e795874 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs
+@@ -121,6 +121,65 @@ pub(super) fn accumulate(
+ }
+ 
+ impl MomentView<'_> {
++    pub(super) fn subtract(
++        self,
++        contribution: Self,
++    ) -> Result<Option<MomentData>, CellHeadRidgeError> {
++        if self.parent != contribution.parent || self.objective != contribution.objective {
++            return Err(CellHeadRidgeError::Binding);
++        }
++        // An event ID alone cannot authorize subtraction of different labels,
++        // input, features or source assertions. All commitments must match.
++        if contribution.rows.is_empty()
++            || contribution
++                .rows
++                .windows(2)
++                .any(|pair| pair[0].row_id.into_array() >= pair[1].row_id.into_array())
++            || contribution.rows.iter().any(|row| {
++                !self
++                    .rows
++                    .binary_search_by_key(&row.row_id.into_array(), |old| old.row_id.into_array())
++                    .is_ok_and(|index| self.rows[index] == *row)
++            })
++        {
++            return Err(CellHeadRidgeError::Samples);
++        }
++        if self.rows.len() == contribution.rows.len() {
++            if self.gram_q48 != contribution.gram_q48 || self.rhs_q48 != contribution.rhs_q48 {
++                return Err(CellHeadRidgeError::Numerical);
++            }
++            return Ok(None);
++        }
++        let gram_q48 = self
++            .gram_q48
++            .iter()
++            .zip(contribution.gram_q48)
++            .map(|(a, b)| a.checked_sub(*b).ok_or(CellHeadRidgeError::Numerical))
++            .collect::<Result<Vec<_>, _>>()?;
++        let rhs_q48 = self
++            .rhs_q48
++            .iter()
++            .zip(contribution.rhs_q48)
++            .map(|(a, b)| a.checked_sub(*b).ok_or(CellHeadRidgeError::Numerical))
++            .collect::<Result<Vec<_>, _>>()?;
++        let rows = self
++            .rows
++            .iter()
++            .filter(|row| {
++                contribution
++                    .rows
++                    .binary_search_by_key(&row.row_id.into_array(), |old| old.row_id.into_array())
++                    .is_err()
++            })
++            .cloned()
++            .collect();
++        Ok(Some(MomentData {
++            rows,
++            gram_q48,
++            rhs_q48,
++        }))
++    }
++
+     pub(super) fn merge(self, other: Self) -> Result<MomentData, CellHeadRidgeError> {
+         if self.parent != other.parent || self.objective != other.objective {
+             return Err(CellHeadRidgeError::Binding);
+diff --git a/codex-rs/hepta-neuron/src/cell_head_ridge_statistics_tests.rs b/codex-rs/hepta-neuron/src/cell_head_ridge_statistics_tests.rs
+index 6139c9b3462a44d7d529db409cb6630e5858f113..980537c42e2386b857cfefcb71a438d8b904c24a 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_ridge_statistics_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_ridge_statistics_tests.rs
+@@ -7,6 +7,9 @@ use pretty_assertions::assert_eq;
+ const Q: i64 = 1 << 24;
+ type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
+ 
++#[path = "cell_head_ridge_subtraction_tests.rs"]
++mod subtraction;
++
+ struct Identity;
+ impl SharedEncoderDriver for Identity {
+     fn encode(
+diff --git a/codex-rs/hepta-neuron/src/cell_head_ridge_subtraction_tests.rs b/codex-rs/hepta-neuron/src/cell_head_ridge_subtraction_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..6633285a78aaf9620be2f56b10e05f2ef1dfc204
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_ridge_subtraction_tests.rs
+@@ -0,0 +1,118 @@
++use super::*;
++use pretty_assertions::assert_eq;
++
++#[test]
++fn every_nonempty_remainder_matches_rebuilt_rows_and_fixed_prior_fit() -> TestResult {
++    let head = parent(/*width*/ 2, /*generation*/ 1, b"encoder")?;
++    let rows = [(-Q, -Q), (-Q, Q), (Q, -Q), (Q, Q)]
++        .into_iter()
++        .enumerate()
++        .map(|(id, (x, y))| sample(&head, id, vec![x, y], vec![y + Q / 4, x / 2]))
++        .collect::<TestResult<Vec<_>>>()?;
++    let total = CellHeadRidgeStatisticsV1::from_samples(&head, &rows)?;
++    let original = total.clone();
++    for mask in 1..(1 << rows.len()) - 1 {
++        let removed: Vec<_> = rows
++            .iter()
++            .enumerate()
++            .filter(|(index, _)| mask & (1 << index) != 0)
++            .map(|(_, row)| row.clone())
++            .collect();
++        let retained: Vec<_> = rows
++            .iter()
++            .enumerate()
++            .filter(|(index, _)| mask & (1 << index) == 0)
++            .map(|(_, row)| row.clone())
++            .collect();
++        let contribution = CellHeadRidgeStatisticsV1::from_samples(&head, &removed)?;
++        let remainder = total
++            .subtract(&contribution)?
++            .ok_or("unexpected empty remainder")?;
++        let rebuilt = CellHeadRidgeStatisticsV1::from_samples(&head, &retained)?;
++        assert_eq!(
++            (&remainder, remainder.digest()),
++            (&rebuilt, rebuilt.digest())
++        );
++        let fit = remainder.fit(&head, &plan())?;
++        let direct = rebuilt.fit(&head, &plan())?;
++        assert_eq!(fit.artifact().to_bytes()?, direct.artifact().to_bytes()?);
++        assert_eq!(fit.receipt().training_rows, retained.len());
++        let mut certificate = remainder.certify_affine_gap(fit.artifact(), Q as u64)?;
++        let mut rebuilt_certificate = rebuilt.certify_affine_gap(direct.artifact(), Q as u64)?;
++        certificate.certificate_elapsed_nanos = 0;
++        rebuilt_certificate.certificate_elapsed_nanos = 0;
++        assert_eq!(certificate, rebuilt_certificate);
++        assert_eq!(
++            remainder.subtract(&contribution),
++            Err(CellHeadRidgeError::Samples)
++        );
++        assert_eq!(total, original);
++    }
++    assert_eq!(total.subtract(&original)?, None);
++    assert_eq!(total, original);
++    Ok(())
++}
++
++#[test]
++fn subtraction_rejects_unknown_changed_parent_and_arithmetic_without_mutation() -> TestResult {
++    let head = parent(/*width*/ 2, /*generation*/ 1, b"encoder")?;
++    let rows = vec![
++        sample(&head, /*id*/ 1, vec![-Q, Q], vec![Q, -Q])?,
++        sample(&head, /*id*/ 2, vec![Q, Q], vec![Q, Q])?,
++    ];
++    let total = CellHeadRidgeStatisticsV1::from_samples(&head, &rows)?;
++    let original = total.clone();
++    let mut unknown = rows[1].clone();
++    unknown.row_id = Digest32::of_bytes(b"unknown-event");
++    let mut changed_source = rows[1].clone();
++    changed_source.source_digest = Digest32::of_bytes(b"different-source");
++    let mut changed_target = rows[1].clone();
++    changed_target.targets_q24[0] = -Q;
++    let changed_features = sample(&head, /*id*/ 2, vec![Q / 2, Q], vec![Q, Q])?;
++    for row in [unknown, changed_source, changed_target, changed_features] {
++        let contribution = CellHeadRidgeStatisticsV1::from_samples(&head, &[row])?;
++        let before = contribution.clone();
++        assert_eq!(
++            total.subtract(&contribution),
++            Err(CellHeadRidgeError::Samples)
++        );
++        assert_eq!((&total, &contribution), (&original, &before));
++    }
++    let next = parent(/*width*/ 2, /*generation*/ 2, b"encoder")?;
++    let changed_parent = CellHeadRidgeStatisticsV1::from_samples(
++        &next,
++        &[sample(&next, /*id*/ 2, vec![Q, Q], vec![Q, Q])?],
++    )?;
++    assert_eq!(
++        total.subtract(&changed_parent),
++        Err(CellHeadRidgeError::Binding)
++    );
++    let contribution = CellHeadRidgeStatisticsV1::from_samples(&head, &rows[1..])?;
++    let mut duplicate = contribution.clone();
++    duplicate.rows.push(duplicate.rows[0].clone());
++    assert_eq!(total.subtract(&duplicate), Err(CellHeadRidgeError::Samples));
++    let mut full_mismatch = total.clone();
++    full_mismatch.gram_q48[0] = i128::MIN;
++    assert_eq!(
++        total.subtract(&full_mismatch),
++        Err(CellHeadRidgeError::Numerical)
++    );
++    for component in 0..2 {
++        // Only private test access can violate the bounded constructor invariant.
++        // Exercise both defensive checked-subtraction failure paths explicitly.
++        let mut corrupted = total.clone();
++        if component == 0 {
++            corrupted.gram_q48[0] = i128::MIN;
++        } else {
++            corrupted.rhs_q48[0] = i128::MIN;
++        }
++        let before = corrupted.clone();
++        assert_eq!(
++            corrupted.subtract(&contribution),
++            Err(CellHeadRidgeError::Numerical)
++        );
++        assert_eq!(corrupted, before);
++    }
++    assert_eq!(total, original);
++    Ok(())
++}
