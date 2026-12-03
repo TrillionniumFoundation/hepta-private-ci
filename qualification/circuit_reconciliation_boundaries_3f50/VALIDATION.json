@@ -1,0 +1,173 @@
+{
+  "archive": {
+    "allowlist_exact_path": "qualification/circuit_reconciliation_boundaries_3f50/NATIVE_EVIDENCE.tar.xz",
+    "lossless_tar_stream_equivalence": true,
+    "name": "NATIVE_EVIDENCE.tar.xz",
+    "ordinary_git_blob": true,
+    "original_download_sha256": "5349d18ed0e605b50aa314f16a6bba886033c6a0251ca0ff57d4a77fc0d350f1",
+    "original_download_size": 1585524,
+    "policy_limit_bytes": 512000,
+    "sha256": "31b771893f9254d391998edcd8344ce620b5a37d5731dd7793c33d6f1df00818",
+    "size": 837580
+  },
+  "cache_diagnosis": {
+    "decision": "One bounded incremental continuation in the same independent target; unchanged source, flags, package and controls.",
+    "first_job": "1a239ff54b5-e37d-257e",
+    "independent_deps_entries": 1417,
+    "independent_fingerprint_entries": 799,
+    "original_build_exists": false,
+    "original_deps_exists": false,
+    "original_fingerprint_exists": false,
+    "original_target": "/home/qian-qi/hepta-circuit-recovery-17dd-target"
+  },
+  "first_compile_timeout": {
+    "changed": [],
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-automation",
+      "--offline",
+      "--test-threads",
+      "2",
+      "-E",
+      "binary(circuit_v2) & test(recovery_boundary_tests)"
+    ],
+    "elapsed_seconds": 641.1140112469438,
+    "environment_overrides": {
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_TARGET_DIR": "/home/qian-qi/hepta-circuit-boundaries-3f50-target",
+      "RUSTUP_TOOLCHAIN": "1.96.0"
+    },
+    "exit_code": 143,
+    "inputs": 10480,
+    "source_base": "b71282e5332e9183c1b87fdaca81d53bf057d581",
+    "source_sha256": {
+      "codex-rs/hepta-automation/src/circuit_v2.rs": "166d9e0b607c4354efe95a5c6747578a1b82ee45c48684c3639807d5fb544939",
+      "codex-rs/hepta-automation/src/circuit_v2_recovery.rs": "14c1787a2c21b2bb81edec809e056d3bf8f7886f30cd6609cc266569edeac104",
+      "codex-rs/hepta-automation/tests/circuit_v2.rs": "f395670f50fc7c1ade1f2221a3ea9da37f91db3a7b40e8a4261eb7aff49bf642",
+      "codex-rs/hepta-automation/tests/circuit_v2/recovery_boundary_tests.rs": "38321eb37bd706354045eac21dec02a63c5c702ccfbfa45fa1d02813bc7f939c"
+    },
+    "source_unchanged": true,
+    "stderr_sha256": "28cc2cdb8140e123c66b6312b4f89285f7f9ee16db651087dbe267c5eb74edbe",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": true
+  },
+  "format": {
+    "changed": [
+      "codex-rs/hepta-automation/tests/circuit_v2.rs",
+      "codex-rs/hepta-automation/tests/circuit_v2/recovery_boundary_tests.rs"
+    ],
+    "clippy": {
+      "reason": "AGENTS.md requires just fix for a large change. This scoped repair changes three expiry expressions plus API prose and two regression controls; native full-package tests and two independent code reviews cover its concrete risks.",
+      "status": "NOT_RUN"
+    },
+    "command": [
+      "just",
+      "fmt",
+      "--base",
+      "b71282e5332e9183c1b87fdaca81d53bf057d581"
+    ],
+    "diff_check_exit_code": 0,
+    "diff_check_output": "",
+    "elapsed_seconds": 0.4152616278734058,
+    "exit_code": 0,
+    "format_only_patch_sha256": "4c789a60e594483211d46fc03d9eaa5af3090118f35e4a2698b63dab0776e522",
+    "source_after": {
+      "codex-rs/hepta-automation/src/circuit_v2.rs": "66b820211bded2316c20bc72af7c96f039e109efa607dc394873350ebbdd1cab",
+      "codex-rs/hepta-automation/src/circuit_v2_recovery.rs": "f948ed69199e67631a5e1d1190e1c108bc8d21d65b2704983330db09bdceca34",
+      "codex-rs/hepta-automation/tests/circuit_v2.rs": "249c2a0b6c0e6eb6cf14fe2c01b40b8891449a241b4821fdf4857d5429bb61bc",
+      "codex-rs/hepta-automation/tests/circuit_v2/recovery_boundary_tests.rs": "950f034939f9a8977b16848b5af08df96bf86a72ae4b68f9e4506a3aa3fbf565"
+    },
+    "source_before": {
+      "codex-rs/hepta-automation/src/circuit_v2.rs": "66b820211bded2316c20bc72af7c96f039e109efa607dc394873350ebbdd1cab",
+      "codex-rs/hepta-automation/src/circuit_v2_recovery.rs": "f948ed69199e67631a5e1d1190e1c108bc8d21d65b2704983330db09bdceca34",
+      "codex-rs/hepta-automation/tests/circuit_v2.rs": "f395670f50fc7c1ade1f2221a3ea9da37f91db3a7b40e8a4261eb7aff49bf642",
+      "codex-rs/hepta-automation/tests/circuit_v2/recovery_boundary_tests.rs": "38321eb37bd706354045eac21dec02a63c5c702ccfbfa45fa1d02813bc7f939c"
+    },
+    "tests_rerun_after_format": false
+  },
+  "green": {
+    "changed": [],
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-automation",
+      "--offline",
+      "--test-threads",
+      "2"
+    ],
+    "elapsed_seconds": 210.05027078813873,
+    "environment_overrides": {
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_TARGET_DIR": "/home/qian-qi/hepta-circuit-boundaries-3f50-target",
+      "RUSTUP_TOOLCHAIN": "1.96.0"
+    },
+    "exit_code": 0,
+    "inputs": 10480,
+    "source_base": "b71282e5332e9183c1b87fdaca81d53bf057d581",
+    "source_sha256": {
+      "codex-rs/hepta-automation/src/circuit_v2.rs": "66b820211bded2316c20bc72af7c96f039e109efa607dc394873350ebbdd1cab",
+      "codex-rs/hepta-automation/src/circuit_v2_recovery.rs": "f948ed69199e67631a5e1d1190e1c108bc8d21d65b2704983330db09bdceca34",
+      "codex-rs/hepta-automation/tests/circuit_v2.rs": "f395670f50fc7c1ade1f2221a3ea9da37f91db3a7b40e8a4261eb7aff49bf642",
+      "codex-rs/hepta-automation/tests/circuit_v2/recovery_boundary_tests.rs": "38321eb37bd706354045eac21dec02a63c5c702ccfbfa45fa1d02813bc7f939c"
+    },
+    "source_unchanged": true,
+    "stderr_sha256": "cf625b9c4c854dd6541ebe733192cb44e24385df526e707dc58dd8a6ed82c72f",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false
+  },
+  "jobs": {
+    "clippy": "NOT_RUN; narrow change, AGENTS large-change condition does not apply.",
+    "first_compile_timeout": "1a239ff54b5-e37d-257e",
+    "format": "1a23a154741-e37d-2676",
+    "green_expected_summary": "124 passed, 0 skipped",
+    "per_test_command_timeout_seconds": 600,
+    "red_and_green": "1a23a0a2e8d-e37d-25ee",
+    "red_expected_failure": "initial-bound 1102 vs 120; nextest local-profile retry retained",
+    "retry_policy": "One continuation after confirmed compiler timeout and inspection showing the copied prior target had no Cargo build cache. No unbounded repeat.",
+    "source_prepare": "1a239fd6abb-e37d-2565",
+    "test_cpu_quota": "100%",
+    "test_memory_max": "4G"
+  },
+  "red": {
+    "changed": [],
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-automation",
+      "--offline",
+      "--test-threads",
+      "2",
+      "-E",
+      "binary(circuit_v2) & test(recovery_boundary_tests)"
+    ],
+    "elapsed_seconds": 447.1842255098745,
+    "environment_overrides": {
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_TARGET_DIR": "/home/qian-qi/hepta-circuit-boundaries-3f50-target",
+      "RUSTUP_TOOLCHAIN": "1.96.0"
+    },
+    "exit_code": 100,
+    "inputs": 10480,
+    "source_base": "b71282e5332e9183c1b87fdaca81d53bf057d581",
+    "source_sha256": {
+      "codex-rs/hepta-automation/src/circuit_v2.rs": "166d9e0b607c4354efe95a5c6747578a1b82ee45c48684c3639807d5fb544939",
+      "codex-rs/hepta-automation/src/circuit_v2_recovery.rs": "14c1787a2c21b2bb81edec809e056d3bf8f7886f30cd6609cc266569edeac104",
+      "codex-rs/hepta-automation/tests/circuit_v2.rs": "f395670f50fc7c1ade1f2221a3ea9da37f91db3a7b40e8a4261eb7aff49bf642",
+      "codex-rs/hepta-automation/tests/circuit_v2/recovery_boundary_tests.rs": "38321eb37bd706354045eac21dec02a63c5c702ccfbfa45fa1d02813bc7f939c"
+    },
+    "source_unchanged": true,
+    "stderr_sha256": "4a105d074b2c9d7e1bedb9e8340ad378fceeae3b0998ec6ff73d779b35bcbfcf",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false
+  }
+}

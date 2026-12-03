@@ -19,6 +19,8 @@ use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
 use codex_hepta_paths::HeptaFleetRoot;
 
+#[path = "circuit_v2/recovery_boundary_tests.rs"]
+mod recovery_boundary_tests;
 #[path = "circuit_v2/recovery_tests.rs"]
 mod recovery_tests;
 

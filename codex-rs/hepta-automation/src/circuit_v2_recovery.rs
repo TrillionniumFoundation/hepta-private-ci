@@ -32,8 +32,9 @@ impl AutomationStore {
     ///
     /// A live matching fence returns the same lease without extending it. A new
     /// fence requires an expired lease, a strictly newer generation, and a
-    /// nondecreasing owner epoch. The activation's identity, input, state and
-    /// original claim time are unchanged; it never becomes ready again.
+    /// nondecreasing owner epoch. The new lease cannot outlive the run's Fleet
+    /// lease. The activation's identity, input, state and original claim time
+    /// are unchanged; it never becomes ready again.
     ///
     /// After independent readback, use `complete_circuit_activation_v2` with
     /// this fence and the original result. This operation does not call a model,
@@ -82,6 +83,7 @@ impl AutomationStore {
             return Err(TaskFlowError::StaleFence);
         }
         run.fleet_lease.validate_at(now_ms)?;
+        let granted_expiry = requested_expiry.min(run.fleet_lease.expires_at_ms);
         let row = sqlx::query(
             "SELECT * FROM circuit_v2_activations
              WHERE owner_agent_id = ? AND run_id = ? AND activation_id = ?",
@@ -119,7 +121,7 @@ impl AutomationStore {
             run.owner_epoch = Some(fence.owner_epoch);
             run.generation = Some(fence.generation);
             run.fencing_token = Some(fence.fencing_token.clone());
-            run.lease_expires_at_ms = Some(requested_expiry);
+            run.lease_expires_at_ms = Some(granted_expiry);
             run.updated_at_ms = now_ms;
             let updated = sqlx::query(
                 "UPDATE circuit_v2_runs SET
@@ -131,7 +133,7 @@ impl AutomationStore {
             .bind(to_i64(fence.owner_epoch)?)
             .bind(to_i64(fence.generation)?)
             .bind(&run.fencing_token)
-            .bind(to_i64(requested_expiry)?)
+            .bind(to_i64(granted_expiry)?)
             .bind(to_i64(now_ms)?)
             .bind(self.taskflow_owner_agent_id().as_str())
             .bind(run_id)
