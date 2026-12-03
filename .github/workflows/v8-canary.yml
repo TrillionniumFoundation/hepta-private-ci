@@ -16,6 +16,11 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # Build and staging both use the shared wrapper. Keep this repository's
+  # POSIX actions on their runner while retaining authenticated remote caches.
+  CODEX_BAZEL_CI_RUNNER_EXECUTION: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 'true' || 'false' }}
+
 jobs:
   metadata:
     timeout-minutes: 30
