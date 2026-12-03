@@ -1098,7 +1098,7 @@ async fn v2_fixture_migrates_forward_preserving_memory_and_revoking_legacy_proje
         .fetch_one(&migrated.pool)
         .await
         .expect("migration ledger"),
-        "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15"
+        "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16"
     );
 
     let shared_experience_migration =
@@ -1114,6 +1114,23 @@ async fn v2_fixture_migrates_forward_preserving_memory_and_revoking_legacy_proje
     );
     assert!(
         shared_experience_migration
+            .try_get::<bool, _>("success")
+            .expect("migration success")
+    );
+
+    let replay_grant_migration =
+        sqlx::query("SELECT description, success FROM _sqlx_migrations WHERE version = 16")
+            .fetch_one(&migrated.pool)
+            .await
+            .expect("replay grant effect migration ledger entry");
+    assert_eq!(
+        replay_grant_migration
+            .try_get::<String, _>("description")
+            .expect("migration description"),
+        "replay grant effect"
+    );
+    assert!(
+        replay_grant_migration
             .try_get::<bool, _>("success")
             .expect("migration success")
     );
@@ -1149,6 +1166,31 @@ async fn v2_fixture_migrates_forward_preserving_memory_and_revoking_legacy_proje
     .execute(&migrated.pool)
     .await
     .expect("latest migration accepts a valid owner grant");
+    let missing_operation = sqlx::query(
+        "INSERT INTO replay_grant_effect_v1 (
+            operation_id, payload_sha256, policy_id, policy_revision,
+            receipt_json, receipt_sha256
+         ) VALUES ('migration-missing-operation', ?, ?, 1, '{}', ?)",
+    )
+    .bind("5".repeat(64))
+    .bind(&policy_id)
+    .bind("6".repeat(64))
+    .execute(&migrated.pool)
+    .await
+    .expect_err("migrated effect must reference an existing operation");
+    assert!(
+        missing_operation
+            .as_database_error()
+            .is_some_and(sqlx::error::DatabaseError::is_foreign_key_violation),
+        "the migrated operation relation must reject with a foreign-key violation: {missing_operation}"
+    );
+    assert_eq!(
+        sqlx::query_scalar::<_, i64>("SELECT COUNT(*) FROM replay_grant_effect_v1")
+            .fetch_one(&migrated.pool)
+            .await
+            .expect("migrated replay effect count"),
+        0
+    );
     assert!(
         sqlx::query(
             "UPDATE shared_experience_use_events SET expires_at = 201

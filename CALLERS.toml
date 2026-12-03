@@ -10,8 +10,10 @@ required_boundary_ids = [
   "supervisor_authorized_boot",
   "memory_production_writer_open",
   "cognitive_store_recovery_open",
+  "cognitive_store_recovery_guarded_open",
   "cognitive_production_mutation_capability",
   "agentd_production_writer_host",
+  "agentd_production_writer_guarded_recovery",
   "agentd_production_operation_runtime",
   "learning_artifact_owner_bootstrap",
   "learning_artifact_owner_restart",
@@ -69,7 +71,7 @@ id = "memory_production_writer_open"
 symbol = "ProductionDurableWriter::open_with_live_verifier"
 definition_path = "codex-rs/hepta-memory/src/production_writer.rs"
 definition_markers = ["pub struct ProductionDurableWriter", "pub async fn open_with_live_verifier", "ProductionAuthorityVerifier"]
-product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/production_writer_recovery.rs"]
 caller_markers = ["ProductionDurableWriter::open_with_live_verifier", "verifier"]
 
 [[boundary]]
@@ -81,19 +83,35 @@ product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs"]
 caller_markers = ["CognitiveStore::open_with_recovery", "ProductionAuthorityVerifier"]
 
 [[boundary]]
+id = "cognitive_store_recovery_guarded_open"
+symbol = "CognitiveStore::open_with_recovery_guarded"
+definition_path = "codex-rs/hepta-memory/src/cognitive_store_recovery.rs"
+definition_markers = ["pub async fn open_with_recovery_guarded", "CognitiveRecoveryPublication", "RecoveryPublication::Guarded"]
+product_callers = ["codex-rs/hepta-agentd/src/production_writer_recovery.rs"]
+caller_markers = ["CognitiveStore::open_with_recovery_guarded", "CognitiveRecoveryPublication"]
+
+[[boundary]]
 id = "cognitive_production_mutation_capability"
 symbol = "ProductionDurableWriter::cognitive_mutation_capability"
 call_pattern = '\bcognitive_mutation_capability\s*\('
 definition_path = "codex-rs/hepta-memory/src/production_writer.rs"
 definition_markers = ["pub struct ProductionCognitiveMutationCapability", "pub fn cognitive_mutation_capability", "production_cognitive_mutation_sealed"]
-product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs"]
-caller_markers = ["cognitive_mutation_capability", "production_mutation"]
+product_callers = ["codex-rs/hepta-agentd/src/production_writer_recovery.rs"]
+caller_markers = ["cognitive_mutation_capability", "bind_recovered_store"]
 
 [[boundary]]
 id = "agentd_production_writer_host"
 symbol = "AgentdProductionWriterHost::open"
 definition_path = "codex-rs/hepta-agentd/src/production_writer_host.rs"
 definition_markers = ["pub struct AgentdProductionWriterHost", "pub async fn open", "CognitiveRecoveryRequirement"]
+product_callers = []
+caller_markers = []
+
+[[boundary]]
+id = "agentd_production_writer_guarded_recovery"
+symbol = "AgentdProductionWriterHost::open_with_recovery_guarded"
+definition_path = "codex-rs/hepta-agentd/src/production_writer_recovery.rs"
+definition_markers = ["pub async fn open_with_recovery_guarded", "CognitiveRecoveryPublication", "publication_owner"]
 product_callers = []
 caller_markers = []
 
@@ -160,7 +178,7 @@ id = "final_use_claim"
 symbol = "claim_final_use"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn claim_final_use(", "authority.claim(signed, expected)"]
-product_callers = ["codex-rs/hepta-bao-adapter/src/https_consumer.rs", "codex-rs/hepta-agentd/src/browser_servo.rs"]
+product_callers = ["codex-rs/hepta-bao-adapter/src/https_consumer.rs", "codex-rs/hepta-agentd/src/browser_servo.rs", "codex-rs/hepta-memory/src/cognitive_store_publication.rs"]
 caller_markers = ["claim_final_use"]
 
 [[boundary]]
@@ -538,5 +556,5 @@ symbol = "FinalUseAuthority::with_verified_effect"
 call_pattern = '\bauthority\s*\.\s*with_verified_effect\s*\('
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn with_verified_effect", "enter_verified_effect", "active_dispatches"]
-product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"]
+product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-memory/src/cognitive_store_publication.rs"]
 caller_markers = ["with_verified_effect"]

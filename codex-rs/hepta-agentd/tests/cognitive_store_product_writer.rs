@@ -56,6 +56,9 @@ use codex_hepta_memory::LocalOutcomeState;
 use codex_hepta_paths::HeptaFleetRoot;
 use tempfile::TempDir;
 
+#[path = "support/cognitive_recovery_publication.rs"]
+mod recovery_publication;
+
 #[tokio::test]
 #[cfg(feature = "qualification-cognitive-write")]
 async fn agentd_product_host_persists_queued_intent_and_fences_release()
@@ -142,10 +145,11 @@ async fn agentd_product_host_persists_queued_intent_and_fences_release()
 }
 
 #[tokio::test]
-async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
+async fn agentd_product_host_recovers_exact_cut_with_guarded_publication()
 -> Result<(), Box<dyn Error>> {
     let temp = TempDir::new()?;
     let root = temp.path().canonicalize()?;
+    let publication = recovery_publication::PublicationFixture::new(&root.join("recovery-owner"))?;
     let fleet_path = root.join("fleet");
     let fleet_root = HeptaFleetRoot::parse(fleet_path.clone())?;
     let registry = FleetRegistry::initialize(fleet_root.clone())?;
@@ -217,13 +221,15 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     store.close().await;
     let retained_source = fs::read(&source_path)?;
 
-    let stale = AgentdProductionWriterHost::open_with_recovery(
+    let stale = AgentdProductionWriterHost::open_with_recovery_guarded(
         &config,
         CognitiveRecoveryRequirement::ExactCurrentCut(&before_acquisition),
         authority.clone(),
         Arc::clone(&verifier),
         "agentd-product-recovery-test",
-        1,
+        /*lease_generation*/ 1,
+        &publication.owner,
+        &publication,
     )
     .await;
     let stale_error = stale.err().ok_or("pre-acquisition cut was accepted")?;
@@ -235,13 +241,46 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     );
     assert_eq!(fs::read(&source_path)?, retained_source);
 
-    let host = AgentdProductionWriterHost::open_with_recovery(
+    publication.reject();
+    let rejected = AgentdProductionWriterHost::open_with_recovery_guarded(
+        &config,
+        CognitiveRecoveryRequirement::ExactCurrentCut(&expected),
+        authority.clone(),
+        Arc::clone(&verifier),
+        "agentd-product-recovery-test",
+        /*lease_generation*/ 1,
+        &publication.owner,
+        &publication,
+    )
+    .await;
+    let rejection = rejected
+        .err()
+        .ok_or("missing signed publication grant was accepted")?;
+    assert!(
+        rejection
+            .to_string()
+            .contains("qualification publication issuer refused")
+    );
+    assert_eq!(fs::read(&source_path)?, retained_source);
+    assert!(
+        !config
+            .identity()
+            .layout
+            .cognitive_root()
+            .join(".cognitive-active-v1")
+            .exists()
+    );
+    publication.allow();
+
+    let host = AgentdProductionWriterHost::open_with_recovery_guarded(
         &config,
         CognitiveRecoveryRequirement::ExactCurrentCut(&expected),
         authority,
         Arc::clone(&verifier),
         "agentd-product-recovery-test",
-        1,
+        /*lease_generation*/ 1,
+        &publication.owner,
+        &publication,
     )
     .await?;
     let recovered_anchor = host.writer().recovery_anchor().await?;

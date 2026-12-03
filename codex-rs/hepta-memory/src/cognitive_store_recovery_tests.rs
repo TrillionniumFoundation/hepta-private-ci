@@ -50,6 +50,8 @@ impl crate::ProductionAuthorityVerifier for RecoveryVerifier {
 #[cfg(unix)]
 struct RevokedAtPublicationVerifier {
     checks: std::sync::atomic::AtomicUsize,
+    root: PathBuf,
+    predecessor: PathBuf,
 }
 
 #[cfg(unix)]
@@ -67,6 +69,34 @@ impl crate::ProductionAuthorityVerifier for RevokedAtPublicationVerifier {
         {
             Ok(())
         } else {
+            // Generation names include a fresh time nonce. Observe the actual
+            // candidate instead of calling the name generator a second time.
+            let candidates: Vec<_> = std::fs::read_dir(&self.root)
+                .expect("recovery root")
+                .map(|entry| entry.expect("recovery entry"))
+                .filter(|entry| {
+                    entry
+                        .file_name()
+                        .to_str()
+                        .is_some_and(super::super::valid_recovered_database_filename)
+                })
+                .collect();
+            assert_eq!(
+                candidates.len(),
+                1,
+                "final authority check must observe exactly one materialized candidate"
+            );
+            assert!(
+                candidates[0]
+                    .file_type()
+                    .expect("candidate file type")
+                    .is_file()
+            );
+            assert_eq!(
+                resolve_active_database_path(&self.root).expect("predecessor pointer"),
+                self.predecessor,
+                "authority must be revalidated before activating the candidate"
+            );
             Err("recovery authority revoked before publication".to_string())
         }
     }
@@ -322,15 +352,19 @@ async fn recovery_revalidates_authority_before_active_pointer_publication() {
     let agent_layout = layout(&temp, &owner);
     let (store, _, _) = seeded(&temp, &owner).await;
     let anchor = store.recovery_anchor().await.expect("current witness");
+    let predecessor = store.path().to_path_buf();
+    let authority = recovery_authority(&owner);
     store.close().await;
     let before = capture_recovery_tree(agent_layout.cognitive_root()).entries;
     let verifier = RevokedAtPublicationVerifier {
         checks: std::sync::atomic::AtomicUsize::new(0),
+        root: agent_layout.cognitive_root().to_path_buf(),
+        predecessor,
     };
     let result = CognitiveStore::open_with_recovery(
         &agent_layout,
         CognitiveRecoveryRequirement::ExactCurrentCut(&anchor),
-        &recovery_authority(&owner),
+        &authority,
         &verifier,
     )
     .await;
@@ -371,8 +405,10 @@ fn recovery_cleanup_removes_only_confirmed_inactive_candidate_bundle() {
         &candidate,
         CognitiveRecoveryError::Unavailable("known inactive failure".to_string()),
     );
-    assert!(matches!(error, CognitiveRecoveryError::Unavailable(ref detail)
-        if detail == "known inactive failure"));
+    assert!(
+        matches!(error, CognitiveRecoveryError::Unavailable(ref detail)
+        if detail == "known inactive failure")
+    );
     assert!(files.iter().all(|path| !path.exists()));
     assert_eq!(resolve_active_database_path(root).unwrap(), active);
     assert_eq!(capture_recovery_tree(root).entries, expected);
@@ -381,7 +417,10 @@ fn recovery_cleanup_removes_only_confirmed_inactive_candidate_bundle() {
 #[cfg(unix)]
 fn cleanup_candidate_bundle(root: &Path, marker: &str) -> (PathBuf, Vec<PathBuf>) {
     let digest = Sha256Digest::for_bytes(marker.as_bytes());
-    let candidate = root.join(format!("cognitive_recovered_v1_{}.sqlite3", digest.as_str()));
+    let candidate = root.join(format!(
+        "cognitive_recovered_v1_{}.sqlite3",
+        digest.as_str()
+    ));
     let files = ["", "-wal", "-shm", "-journal"]
         .into_iter()
         .map(|suffix| {

@@ -39,6 +39,9 @@ use codex_hepta_memory::ProductionFinalUseOutboxDispatcher;
 use crate::AgentdConfig;
 use crate::AgentdError;
 
+#[path = "production_writer_recovery.rs"]
+mod recovery;
+
 /// Externally owned grant source. Agentd asks for a grant bound to the exact
 /// FinalUseBinding; it never receives or constructs the issuer signing key.
 pub trait AgentdFinalUseGrantProvider: Send + Sync {
@@ -229,9 +232,11 @@ impl fmt::Debug for AgentdProductionWriterHost {
 }
 
 impl AgentdProductionWriterHost {
-    /// Open a production writer only from an independently authenticated exact
-    /// current cut. No ordinary writable `CognitiveStore::open` fallback exists
-    /// at this product boundary.
+    /// Compatibility constructor with verifier-only recovery publication.
+    /// It requires an independently authenticated exact current cut and has no
+    /// ordinary-open fallback, but does not fence concurrent owner revocation
+    /// through pointer publication. Use `open_with_recovery_guarded` when the
+    /// host coordinates that revocation with its final-use authority owner.
     pub async fn open(
         config: &AgentdConfig,
         requirement: CognitiveRecoveryRequirement<'_>,
@@ -255,6 +260,8 @@ impl AgentdProductionWriterHost {
     /// bind the recovered generation to the same externally verified authority
     /// lease used by the production writer. Recovery keeps its exclusive store
     /// fence for the lifetime of the returned writer generation.
+    /// This compatibility entry has verifier-only publication semantics; use
+    /// `open_with_recovery_guarded` for the explicit final-use effect fence.
     pub async fn open_with_recovery(
         config: &AgentdConfig,
         requirement: CognitiveRecoveryRequirement<'_>,
@@ -273,27 +280,7 @@ impl AgentdProductionWriterHost {
         .map_err(|error| {
             AgentdError::Protocol(format!("recover production cognitive store: {error}"))
         })?;
-        let runtime_store = store.clone();
-        let writer = Arc::new(
-            ProductionDurableWriter::open_with_live_verifier(
-                store,
-                authority,
-                verifier,
-                lease_id,
-                lease_generation,
-            )
-            .await?,
-        );
-        let mutation = Arc::new(writer.cognitive_mutation_capability()?);
-        Ok(Self {
-            writer,
-            cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Available(Arc::new(
-                runtime_store,
-            )),
-            mutation: Some(mutation),
-            dispatchers: BTreeMap::new(),
-            grants: None,
-        })
+        Self::bind_recovered_store(store, authority, verifier, lease_id, lease_generation).await
     }
 
     /// Qualification-only compatibility seam around an already-open store.
