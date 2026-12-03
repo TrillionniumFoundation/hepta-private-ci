@@ -146,6 +146,7 @@ class NativeDiskTests(unittest.TestCase):
             run.assert_called_once_with(
                 [
                     "/usr/bin/sudo",
+                    "-n",
                     "--",
                     "/usr/bin/rm",
                     "-rf",

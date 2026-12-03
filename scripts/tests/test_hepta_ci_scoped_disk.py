@@ -251,6 +251,7 @@ class GuardedCleanupTests(unittest.TestCase):
                 command[:-1],
                 [
                     "/usr/bin/sudo",
+                    "-n",
                     "--",
                     "/usr/bin/rm",
                     "-rf",
@@ -261,7 +262,7 @@ class GuardedCleanupTests(unittest.TestCase):
             self.assertIn(Path(command[-1]), self.paths)
             commands.append(command)
             # Drop only sudo for temporary directories owned by this test user.
-            return real_run(command[2:], check=check)
+            return real_run(command[3:], check=check)
 
         output = io.StringIO()
         with (

@@ -77,6 +77,8 @@ class DiskAdmissionTests(unittest.TestCase):
         self.removals = []
         self.after_remove = None
         self.fail_removal_number = None
+        self.password_required_for = None
+        self.privileged_calls = []
         self.usage = self.stack.enter_context(
             patch.object(
                 disk.shutil,
@@ -86,8 +88,15 @@ class DiskAdmissionTests(unittest.TestCase):
         )
 
         def checked_command(arguments, **kwargs):
-            if arguments[:3] == ["/usr/bin/sudo", "--", "/usr/bin/du"]:
-                self.assertEqual(arguments[3:-1], ["-sB1", "--one-file-system", "--"])
+            if arguments[0] == "/usr/bin/sudo":
+                self.privileged_calls.append(arguments)
+                self.assertEqual(arguments[1:3], ["-n", "--"])
+                if arguments[3] == self.password_required_for:
+                    raise subprocess.CalledProcessError(
+                        1, arguments, stderr="sudo: a password is required"
+                    )
+            if arguments[:4] == ["/usr/bin/sudo", "-n", "--", "/usr/bin/du"]:
+                self.assertEqual(arguments[4:-1], ["-sB1", "--one-file-system", "--"])
                 self.assertIn(Path(arguments[-1]), self.sdk_paths)
                 return subprocess.CompletedProcess(
                     arguments, 0, stdout="4096\t" + arguments[-1] + "\n"
@@ -145,6 +154,64 @@ class DiskAdmissionTests(unittest.TestCase):
         self.assertEqual(report["sdk_paths_reclaimed_or_planned"], [])
         self.assertEqual(self.removals, [])
         self.assertTrue(report["source_unchanged"])
+
+    def test_sufficient_capacity_admits_without_touching_ineligible_sdks(self):
+        target = self.sdk_paths[0]
+        original_lstat = Path.lstat
+
+        def not_root_owned(path):
+            metadata = original_lstat(path)
+            if path == target:
+                fields = list(metadata)
+                fields[4] = 1000
+                return os.stat_result(fields)
+            return metadata
+
+        for obstacle in ("symlink", "mounted", "not-root-owned"):
+            with self.subTest(obstacle=obstacle), contextlib.ExitStack() as stack:
+                if obstacle == "symlink":
+                    target.rmdir()
+                    target.symlink_to(self.workspace, target_is_directory=True)
+                    stack.callback(target.mkdir)
+                    stack.callback(target.unlink)
+                elif obstacle == "mounted":
+                    stack.enter_context(
+                        patch.object(
+                            disk.cleanup, "mounted_paths", return_value=(target,)
+                        )
+                    )
+                else:
+                    stack.enter_context(patch.object(Path, "lstat", not_root_owned))
+                code, report = self.invoke("--apply")
+                self.assertEqual(code, 0)
+                self.assertEqual(report["status"], "passed")
+                self.assertTrue(report["sufficient"])
+                self.assertTrue(report["source_unchanged"])
+                self.assertEqual(report["after_free_bytes"], 25 * disk.GIB)
+                self.assertEqual(report["sdk_paths_reclaimed_or_planned"], [])
+                self.assertEqual(report["removed_sdk_roots"], [])
+                self.assertEqual(self.privileged_calls, [])
+                self.assertEqual(self.removals, [])
+
+    def test_noninteractive_sudo_refusal_fails_with_receipt_and_no_removals(self):
+        self.free_bytes = 10 * disk.GIB
+        for executable in ("/usr/bin/du", "/usr/bin/rm"):
+            with self.subTest(executable=executable):
+                self.password_required_for = executable
+                self.privileged_calls.clear()
+                code, report = self.invoke("--apply")
+                self.assertEqual(code, 1)
+                self.assertEqual(report["status"], "failed")
+                self.assertTrue(report["source_unchanged"])
+                self.assertFalse(report["sufficient"])
+                self.assertEqual(report["after_free_bytes"], 10 * disk.GIB)
+                self.assertEqual(report["removed_sdk_roots"], [])
+                self.assertEqual(self.removals, [])
+                self.assertTrue(all(path.is_dir() for path in self.sdk_paths))
+                self.assertEqual(self.privileged_calls[-1][3], executable)
+                self.assertEqual(
+                    len(self.privileged_calls), 1 if executable == "/usr/bin/du" else 2
+                )
 
     def test_reaching_twenty_gib_stops_before_later_sdks(self):
         self.free_bytes = 10 * disk.GIB
@@ -243,6 +310,7 @@ class DiskAdmissionTests(unittest.TestCase):
         )
 
     def test_build_alias_inside_sdk_is_protected(self):
+        self.free_bytes = 10 * disk.GIB
         target = self.root / "external-build"
         target.mkdir()
         alias = self.sdk_paths[0] / "build-link"
@@ -254,6 +322,7 @@ class DiskAdmissionTests(unittest.TestCase):
         self.assertEqual(self.removals, [])
 
     def test_lexical_workspace_inside_sdk_survives_canonical_source_binding(self):
+        self.free_bytes = 10 * disk.GIB
         alias = self.sdk_paths[0] / "workspace-link"
         alias.symlink_to(self.workspace, target_is_directory=True)
         with patch.dict(os.environ, {"GITHUB_WORKSPACE": str(alias)}):

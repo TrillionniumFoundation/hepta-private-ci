@@ -16,6 +16,7 @@ SDK_PATHS = (
 )
 REMOVE_COMMAND = (
     "/usr/bin/sudo",
+    "-n",
     "--",
     "/usr/bin/rm",
     "-rf",

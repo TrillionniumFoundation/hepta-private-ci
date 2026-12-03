@@ -117,6 +117,8 @@ def apply_reclaim(
         sufficient=False,
     )
     try:
+        if before["free_bytes"] >= minimum_bytes:
+            return result
         plan = cleanup.collect_plan(protected)
         for entry in plan:
             current = capacity(target)
@@ -136,6 +138,7 @@ def apply_reclaim(
                 usage = subprocess.run(
                     [
                         "/usr/bin/sudo",
+                        "-n",
                         "--",
                         "/usr/bin/du",
                         "-sB1",
