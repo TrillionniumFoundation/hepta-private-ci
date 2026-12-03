@@ -247,6 +247,15 @@ impl CognitiveStore {
                         "recovered generation changed during checkpoint/reopen".to_string(),
                     ));
                 }
+                // Entry admission predates asynchronous verification and
+                // checkpointing. Revalidate at the actual activation boundary;
+                // refusal closes this private pool before candidate cleanup.
+                verifier
+                    .verify(authority, layout.agent_id())
+                    .map_err(CognitiveRecoveryError::AccessDenied)?;
+                authority
+                    .validate_for_agent(layout.agent_id())
+                    .map_err(|error| CognitiveRecoveryError::AccessDenied(error.to_string()))?;
                 Ok(())
             }
             .await;
@@ -290,8 +299,15 @@ fn reconcile_failed_recovery_candidate(
     // an error. In that state publication durability is unknown: never launder
     // it into ordinary Unavailable and never delete the possibly-active
     // generation. A later trusted recovery ceremony must reconcile it.
-    let active = resolve_active_database_path(root).ok();
-    if active.as_deref() == Some(candidate) {
+    let active = match resolve_active_database_path(root) {
+        Ok(active) => active,
+        Err(readback) => {
+            return CognitiveRecoveryError::Indeterminate(format!(
+                "cannot establish active generation after recovery failure; candidate retained: {error}; pointer readback failed: {readback}"
+            ));
+        }
+    };
+    if active == candidate {
         return CognitiveRecoveryError::Indeterminate(format!(
             "active generation publication became ambiguous after pointer rename: {error}"
         ));

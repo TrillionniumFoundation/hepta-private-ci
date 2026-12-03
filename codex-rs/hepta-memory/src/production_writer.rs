@@ -60,8 +60,21 @@ use crate::operation_claims::DurableDispatchClaim;
 
 #[path = "production_reconciliation_cursor.rs"]
 mod reconciliation_cursor;
+#[path = "production_replay_grant.rs"]
+mod replay_grant;
+#[path = "production_replay_grant_effect.rs"]
+mod replay_grant_effect;
+#[path = "production_replay_grant_profile.rs"]
+mod replay_grant_profile;
 #[path = "production_terminal_journal.rs"]
 mod terminal_journal;
+pub use replay_grant::PreparedReplayGrantV1;
+pub use replay_grant::ProductionReplayGrantCapability;
+pub use replay_grant::ProductionReplayGrantError;
+pub use replay_grant::ReplayGrantPreparationV1;
+pub use replay_grant::ReplayGrantReadbackV1;
+pub use replay_grant_effect::ReplayGrantEffectReceiptV1;
+pub use replay_grant_profile::ReplayGrantProposalV1;
 
 use terminal_journal::TerminalObservation;
 

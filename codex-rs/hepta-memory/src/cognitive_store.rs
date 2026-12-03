@@ -61,6 +61,10 @@ const COGNITIVE_RECOVERED_DB_PREFIX: &str = "cognitive_recovered_v1_";
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
 const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
+    ("replay_grant_effect_v1", "table"),
+    ("replay_grant_effect_v1_no_replace", "trigger"),
+    ("replay_grant_effect_v1_no_update", "trigger"),
+    ("replay_grant_effect_v1_no_delete", "trigger"),
     ("shared_experience_use_events", "table"),
     ("shared_experience_use_no_update", "trigger"),
     ("shared_experience_use_no_delete", "trigger"),
@@ -200,7 +204,7 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
     ("cognitive_operation_dispatch_claims_expiry_lookup", "index"),
 ];
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
-    "046f23bab5d4c779735c762159c79e61cfe3a6a8a35e18ff8ec4f40e5c4e2be2";
+    "f57e5642e07d201d23f6546fdd5c619b5c4c1edd322df7174546bca1c9f44913";
 
 #[derive(Debug, thiserror::Error)]
 pub enum CognitiveStoreError {

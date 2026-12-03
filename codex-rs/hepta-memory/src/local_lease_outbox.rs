@@ -2792,12 +2792,30 @@ impl LocalLeaseOutbox {
             .begin()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
-        let lease = self.current_lease(&mut transaction).await?;
+        let state = self
+            .status_in_transaction(&mut transaction, &occurrence_key)
+            .await?;
+        transaction
+            .commit()
+            .await
+            .map_err(crate::cognitive_store::unavailable)?;
+        Ok(state)
+    }
+
+    /// Read the original journal state in the same snapshot as a private
+    /// destination effect receipt. This grants no dispatch or mutation right.
+    pub(crate) async fn status_in_transaction(
+        &self,
+        transaction: &mut Transaction<'_, Sqlite>,
+        occurrence_key: &str,
+    ) -> Result<LocalOutcomeState, LocalLeaseOutboxError> {
+        validate_text(occurrence_key, "occurrence key", /*max_bytes*/ 512)?;
+        let lease = self.current_lease(transaction).await?;
         ensure_current_active(&lease, self)?;
         let admission = find_admission(
-            &mut transaction,
+            transaction,
             &self.lease_id,
-            &occurrence_key,
+            occurrence_key,
             &self.owner_agent_id,
         )
         .await?
@@ -2805,9 +2823,9 @@ impl LocalLeaseOutbox {
             LocalLeaseOutboxError::IllegalTransition("occurrence not found".to_string())
         })?;
         let outbox = find_outbox(
-            &mut transaction,
+            transaction,
             &self.lease_id,
-            &occurrence_key,
+            occurrence_key,
             &self.owner_agent_id,
         )
         .await?
@@ -2821,19 +2839,14 @@ impl LocalLeaseOutbox {
             &admission,
             &outbox,
         )?;
-        ensure_occurrence_readable(&mut transaction, self, &admission, &outbox).await?;
-        let state = current_outcome(
-            &mut transaction,
+        ensure_occurrence_readable(transaction, self, &admission, &outbox).await?;
+        current_outcome(
+            transaction,
             &self.lease_id,
-            &occurrence_key,
+            occurrence_key,
             &self.owner_agent_id,
         )
-        .await?;
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        Ok(state)
+        .await
     }
 
     /// Verify that a serialized queue receipt still names the exact immutable

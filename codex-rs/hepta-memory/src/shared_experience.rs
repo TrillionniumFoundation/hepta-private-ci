@@ -23,7 +23,7 @@ use crate::framing::frame_part;
 
 const MAX_POLICY_IDENTITIES: i64 = 4096;
 const MAX_POLICY_REVISIONS: i64 = 1024;
-const MAX_LIFETIME_SECONDS: i64 = 31 * 24 * 60 * 60;
+pub(crate) const MAX_LIFETIME_SECONDS: i64 = 31 * 24 * 60 * 60;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum SharedExperiencePurposeV1 {
@@ -35,7 +35,7 @@ pub enum SharedExperiencePurposeV1 {
 }
 
 impl SharedExperiencePurposeV1 {
-    fn parts(&self) -> Result<(&str, &str, &str), CognitiveStoreError> {
+    pub(crate) fn parts(&self) -> Result<(&str, &str, &str), CognitiveStoreError> {
         match self {
             Self::Recall => Ok(("recall", "", "")),
             Self::Replay {
@@ -122,7 +122,7 @@ fn now() -> Result<i64, CognitiveStoreError> {
     i64::try_from(value).map_err(unavailable)
 }
 
-fn valid_memory(memory: &MemoryRevisionRecord, now: i64) -> bool {
+pub(crate) fn valid_memory(memory: &MemoryRevisionRecord, now: i64) -> bool {
     memory.lifecycle == MemoryLifecycleState::Active
         && memory.verification == MemoryVerification::Verified
         && memory.valid_from_unix_seconds <= now
@@ -131,7 +131,7 @@ fn valid_memory(memory: &MemoryRevisionRecord, now: i64) -> bool {
             .is_none_or(|expiry| expiry > now)
 }
 
-fn policy_id(
+pub(crate) fn policy_id(
     owner: &AgentId,
     request: &SharedExperienceGrantV1,
 ) -> Result<Sha256Digest, CognitiveStoreError> {
@@ -163,6 +163,27 @@ impl CognitiveStore {
         request: &SharedExperienceGrantV1,
         expected_revision: u64,
     ) -> Result<SharedExperienceUseV1, CognitiveStoreError> {
+        let mut tx = self
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(unavailable)?;
+        let granted = self
+            .grant_shared_experience_tx(&mut tx, owner, request, expected_revision)
+            .await?;
+        tx.commit().await.map_err(unavailable)?;
+        Ok(granted)
+    }
+
+    /// The owner may atomically pair a purpose grant with its private effect
+    /// receipt. This helper neither commits nor supplies authorization.
+    pub(crate) async fn grant_shared_experience_tx(
+        &self,
+        tx: &mut sqlx::Transaction<'_, sqlx::Sqlite>,
+        owner: &CognitiveAccess,
+        request: &SharedExperienceGrantV1,
+        expected_revision: u64,
+    ) -> Result<SharedExperienceUseV1, CognitiveStoreError> {
         let time = now()?;
         if request.expires_at_unix_seconds <= time
             || request.expires_at_unix_seconds.saturating_sub(time) > MAX_LIFETIME_SECONDS
@@ -173,14 +194,7 @@ impl CognitiveStore {
         }
         let key = policy_id(self.owner_agent_id(), request)?;
         let (purpose, scope, recipient) = request.purpose.parts()?;
-        let mut tx = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
-        let memory = self
-            .latest_memory_tx(&mut tx, owner, &request.memory_id)
-            .await?;
+        let memory = self.latest_memory_tx(tx, owner, &request.memory_id).await?;
         if memory.id.revision != request.memory_revision || !valid_memory(&memory, time) {
             return Err(CognitiveStoreError::Conflict(
                 "shared source is not current verified evidence".into(),
@@ -190,16 +204,15 @@ impl CognitiveStore {
             "SELECT MAX(revision) FROM shared_experience_use_events WHERE policy_id = ?",
         )
         .bind(key.as_str())
-        .fetch_one(&mut *tx)
+        .fetch_one(&mut **tx)
         .await
         .map_err(unavailable)?;
         let previous = previous.unwrap_or(0);
         if expected_revision.checked_add(1) == u64::try_from(previous).ok() {
             let same: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM shared_experience_use_events WHERE policy_id=? AND revision=? AND revoked=0 AND expires_at=? AND content_sha256=?")
                 .bind(key.as_str()).bind(previous).bind(request.expires_at_unix_seconds).bind(memory.content_sha256.as_str())
-                .fetch_one(&mut *tx).await.map_err(unavailable)?;
+                .fetch_one(&mut **tx).await.map_err(unavailable)?;
             if same == 1 {
-                tx.commit().await.map_err(unavailable)?;
                 return Ok(SharedExperienceUseV1 {
                     policy_id: key,
                     policy_revision: previous as u64,
@@ -221,7 +234,7 @@ impl CognitiveStore {
             let count: i64 = sqlx::query_scalar(
                 "SELECT COUNT(DISTINCT policy_id) FROM shared_experience_use_events",
             )
-            .fetch_one(&mut *tx)
+            .fetch_one(&mut **tx)
             .await
             .map_err(unavailable)?;
             if count >= MAX_POLICY_IDENTITIES {
@@ -233,8 +246,7 @@ impl CognitiveStore {
             .bind(key.as_str()).bind(revision).bind(request.memory_id.as_str()).bind(i64::try_from(request.memory_revision).map_err(unavailable)?)
             .bind(memory.content_sha256.as_str()).bind(request.consumer.agent_id().as_str()).bind(request.consumer.workspace_sha256().as_str())
             .bind(purpose).bind(scope).bind(recipient).bind(request.expires_at_unix_seconds)
-            .execute(&mut *tx).await.map_err(unavailable)?;
-        tx.commit().await.map_err(unavailable)?;
+            .execute(&mut **tx).await.map_err(unavailable)?;
         Ok(SharedExperienceUseV1 {
             policy_id: key,
             policy_revision: revision as u64,
