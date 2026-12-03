@@ -1,10 +1,14 @@
 //! Prepared statements cache for faster execution.
 
 use crate::raw_statement::RawStatement;
-use crate::{Connection, PrepFlags, Result, Statement};
+use crate::Connection;
+use crate::PrepFlags;
+use crate::Result;
+use crate::Statement;
 use hashlink::LruCache;
 use std::cell::RefCell;
-use std::ops::{Deref, DerefMut};
+use std::ops::Deref;
+use std::ops::DerefMut;
 use std::sync::Arc;
 
 impl Connection {
@@ -180,7 +184,8 @@ mod test {
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
     use super::StatementCache;
-    use crate::{Connection, Result};
+    use crate::Connection;
+    use crate::Result;
     use fallible_iterator::FallibleIterator;
 
     impl StatementCache {

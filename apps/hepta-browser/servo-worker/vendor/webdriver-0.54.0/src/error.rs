@@ -4,8 +4,10 @@
 
 use base64::DecodeError;
 use http::StatusCode;
-use serde::de::{Deserialize, Deserializer};
-use serde::ser::{Serialize, Serializer};
+use serde::de::Deserialize;
+use serde::de::Deserializer;
+use serde::ser::Serialize;
+use serde::ser::Serializer;
 use serde_json::Value;
 use std::borrow::Cow;
 use std::collections::BTreeMap;

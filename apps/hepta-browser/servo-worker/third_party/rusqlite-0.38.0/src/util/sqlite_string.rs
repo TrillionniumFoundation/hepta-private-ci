@@ -3,7 +3,8 @@
 // still warn for anything that's not used by either, though.
 #![cfg_attr(not(feature = "vtab"), allow(dead_code))]
 use crate::ffi;
-use std::ffi::{c_char, CStr};
+use std::ffi::c_char;
+use std::ffi::CStr;
 use std::marker::PhantomData;
 use std::ptr::NonNull;
 
@@ -125,7 +126,8 @@ impl SqliteMallocString {
                     NonNull::new(ffi::sqlite3_malloc64(len_to_alloc).cast::<c_char>())
                 })
                 .unwrap_or_else(|| {
-                    use std::alloc::{handle_alloc_error, Layout};
+                    use std::alloc::handle_alloc_error;
+                    use std::alloc::Layout;
                     // Report via handle_alloc_error so that it can be handled with any
                     // other allocation errors and properly diagnosed.
                     //

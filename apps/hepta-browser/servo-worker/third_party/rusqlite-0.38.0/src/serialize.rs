@@ -3,9 +3,13 @@ use std::marker::PhantomData;
 use std::ops::Deref;
 use std::ptr::NonNull;
 
-use crate::error::{error_from_handle, error_from_sqlite_code};
+use crate::error::error_from_handle;
+use crate::error::error_from_sqlite_code;
 use crate::ffi;
-use crate::{Connection, Error, Name, Result};
+use crate::Connection;
+use crate::Error;
+use crate::Name;
+use crate::Result;
 
 /// Shared (SQLITE_SERIALIZE_NOCOPY) serialized database
 pub struct SharedData<'conn> {

@@ -2,17 +2,30 @@
 use std::ffi::c_int;
 use std::marker::PhantomData;
 use std::str::FromStr;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::AtomicUsize;
+use std::sync::atomic::Ordering;
 
 use fallible_iterator::FallibleIterator;
 
+use crate::ffi;
 use crate::types::Type;
-use crate::vtab::{
-    update_module_with_tx, Context, CreateVTab, Filters, IndexInfo, Inserts, TransactionVTab,
-    UpdateVTab, Updates, VTab, VTabConnection, VTabCursor, VTabKind,
-};
-use crate::{ffi, ValueRef};
-use crate::{Connection, Error, Result};
+use crate::vtab::update_module_with_tx;
+use crate::vtab::Context;
+use crate::vtab::CreateVTab;
+use crate::vtab::Filters;
+use crate::vtab::IndexInfo;
+use crate::vtab::Inserts;
+use crate::vtab::TransactionVTab;
+use crate::vtab::UpdateVTab;
+use crate::vtab::Updates;
+use crate::vtab::VTab;
+use crate::vtab::VTabConnection;
+use crate::vtab::VTabCursor;
+use crate::vtab::VTabKind;
+use crate::Connection;
+use crate::Error;
+use crate::Result;
+use crate::ValueRef;
 
 /// Register the "vtablog" module.
 pub fn load_module(conn: &Connection) -> Result<()> {
@@ -354,7 +367,8 @@ mod test {
     #[cfg(all(target_family = "wasm", target_os = "unknown"))]
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
-    use crate::{Connection, Result};
+    use crate::Connection;
+    use crate::Result;
     #[test]
     fn test_module() -> Result<()> {
         let db = Connection::open_in_memory()?;

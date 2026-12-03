@@ -3,17 +3,22 @@
 use core::iter::FromIterator;
 
 mod internal {
-    use crate::{
-        decode::{hex_decode_with_case, CheckCase},
-        encode::hex_encode_custom,
-    };
+    use crate::decode::hex_decode_with_case;
+    use crate::decode::CheckCase;
+    use crate::encode::hex_encode_custom;
     #[cfg(feature = "alloc")]
-    use alloc::{borrow::Cow, format, string::ToString, vec};
+    use alloc::borrow::Cow;
+    #[cfg(feature = "alloc")]
+    use alloc::format;
+    #[cfg(feature = "alloc")]
+    use alloc::string::ToString;
+    #[cfg(feature = "alloc")]
+    use alloc::vec;
     use core::iter::FromIterator;
-    use serde::{
-        de::{Error, IntoDeserializer},
-        Deserializer, Serializer,
-    };
+    use serde::de::Error;
+    use serde::de::IntoDeserializer;
+    use serde::Deserializer;
+    use serde::Serializer;
 
     pub(crate) fn serialize<S, T>(
         data: T,
@@ -231,16 +236,23 @@ faster_hex_serde_option_macros!(option_nopfx_uppercase, false, CheckCase::Upper)
 
 #[cfg(test)]
 mod tests {
-    use super::{
-        nopfx_ignorecase, nopfx_lowercase, nopfx_uppercase, option_nopfx_ignorecase,
-        option_nopfx_lowercase, option_nopfx_uppercase, option_withpfx_ignorecase,
-        option_withpfx_lowercase, option_withpfx_uppercase, withpfx_ignorecase, withpfx_lowercase,
-        withpfx_uppercase,
-    };
+    use super::nopfx_ignorecase;
+    use super::nopfx_lowercase;
+    use super::nopfx_uppercase;
+    use super::option_nopfx_ignorecase;
+    use super::option_nopfx_lowercase;
+    use super::option_nopfx_uppercase;
+    use super::option_withpfx_ignorecase;
+    use super::option_withpfx_lowercase;
+    use super::option_withpfx_uppercase;
+    use super::withpfx_ignorecase;
+    use super::withpfx_lowercase;
+    use super::withpfx_uppercase;
     use crate as faster_hex;
     use bytes::Bytes;
     use proptest::proptest;
-    use serde::{Deserialize, Serialize};
+    use serde::Deserialize;
+    use serde::Serialize;
 
     #[derive(Debug, PartialEq, Eq, Serialize, Deserialize)]
     struct Simple {

@@ -26,17 +26,26 @@
 //! }
 //! ```
 
-use std::ffi::{c_char, c_int, c_void};
+use std::ffi::c_char;
+use std::ffi::c_int;
+use std::ffi::c_void;
 use std::marker::PhantomData;
 use std::rc::Rc;
 
 use crate::ffi;
-use crate::types::{ToSql, ToSqlOutput, Value};
-use crate::vtab::{
-    eponymous_only_module, Context, Filters, IndexConstraintOp, IndexInfo, VTab, VTabConnection,
-    VTabCursor,
-};
-use crate::{Connection, Result};
+use crate::types::ToSql;
+use crate::types::ToSqlOutput;
+use crate::types::Value;
+use crate::vtab::eponymous_only_module;
+use crate::vtab::Context;
+use crate::vtab::Filters;
+use crate::vtab::IndexConstraintOp;
+use crate::vtab::IndexInfo;
+use crate::vtab::VTab;
+use crate::vtab::VTabConnection;
+use crate::vtab::VTabCursor;
+use crate::Connection;
+use crate::Result;
 
 // http://sqlite.org/bindptr.html
 
@@ -196,7 +205,8 @@ mod test {
 
     use crate::types::Value;
     use crate::vtab::array;
-    use crate::{Connection, Result};
+    use crate::Connection;
+    use crate::Result;
     use std::rc::Rc;
 
     #[test]

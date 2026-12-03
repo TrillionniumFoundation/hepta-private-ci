@@ -2,8 +2,12 @@
 #[test]
 fn auto_ext() -> rusqlite::Result<()> {
     use rusqlite::auto_extension::*;
-    use rusqlite::{ffi, Connection, Error, Result};
-    use std::os::raw::{c_char, c_int};
+    use rusqlite::ffi;
+    use rusqlite::Connection;
+    use rusqlite::Error;
+    use rusqlite::Result;
+    use std::os::raw::c_char;
+    use std::os::raw::c_int;
 
     fn test_ok(_: Connection) -> Result<()> {
         Ok(())

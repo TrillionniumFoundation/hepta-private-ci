@@ -381,13 +381,12 @@ pub fn hex_decode_fallback(src: &[u8], dst: &mut [u8]) {
 
 #[cfg(test)]
 mod tests {
+    use crate::decode::hex_check_fallback;
+    use crate::decode::hex_check_fallback_with_case;
+    use crate::decode::hex_decode_fallback;
+    use crate::decode::CheckCase;
     use crate::decode::NIL;
-    use crate::{
-        decode::{
-            hex_check_fallback, hex_check_fallback_with_case, hex_decode_fallback, CheckCase,
-        },
-        encode::hex_string,
-    };
+    use crate::encode::hex_string;
     use proptest::proptest;
 
     #[test]
@@ -568,14 +567,22 @@ mod tests {
     any(target_arch = "x86", target_arch = "x86_64", target_arch = "aarch64")
 ))]
 mod test_simd {
-    use crate::decode::{
-        hex_check, hex_check_fallback, hex_check_fallback_with_case, hex_check_with_case,
-        hex_decode, hex_decode_unchecked, hex_decode_with_case, CheckCase,
-    };
+    use crate::decode::hex_check;
+    use crate::decode::hex_check_fallback;
+    use crate::decode::hex_check_fallback_with_case;
     #[cfg(target_arch = "aarch64")]
-    use crate::decode::{hex_check_neon, hex_check_neon_with_case};
+    use crate::decode::hex_check_neon;
+    #[cfg(target_arch = "aarch64")]
+    use crate::decode::hex_check_neon_with_case;
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-    use crate::decode::{hex_check_sse, hex_check_sse_with_case};
+    use crate::decode::hex_check_sse;
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    use crate::decode::hex_check_sse_with_case;
+    use crate::decode::hex_check_with_case;
+    use crate::decode::hex_decode;
+    use crate::decode::hex_decode_unchecked;
+    use crate::decode::hex_decode_with_case;
+    use crate::decode::CheckCase;
     #[cfg(target_arch = "aarch64")]
     use std::arch::is_aarch64_feature_detected;
 

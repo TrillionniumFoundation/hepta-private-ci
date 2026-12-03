@@ -4,7 +4,8 @@ use std::ffi::c_int;
 
 use crate::error::check;
 use crate::ffi;
-use crate::{Connection, Result};
+use crate::Connection;
+use crate::Result;
 
 /// Database Connection Configuration Options
 /// See [Database Connection Configuration Options](https://sqlite.org/c3ref/c_dbconfig_enable_fkey.html) for details.
@@ -139,7 +140,8 @@ mod test {
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
     use super::DbConfig;
-    use crate::{Connection, Result};
+    use crate::Connection;
+    use crate::Result;
 
     #[test]
     fn test_db_config() -> Result<()> {

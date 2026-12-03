@@ -1,4 +1,6 @@
-use super::{Null, Value, ValueRef};
+use super::Null;
+use super::Value;
+use super::ValueRef;
 #[cfg(feature = "array")]
 use crate::vtab::array::Array;
 #[cfg(feature = "fallible_uint")]
@@ -311,8 +313,11 @@ mod test {
     #[cfg(all(target_family = "wasm", target_os = "unknown"))]
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
-    use super::{ToSql, ToSqlOutput};
-    use crate::{types::Value, types::ValueRef, Result};
+    use super::ToSql;
+    use super::ToSqlOutput;
+    use crate::types::Value;
+    use crate::types::ValueRef;
+    use crate::Result;
 
     fn is_to_sql<T: ToSql>() {}
 
@@ -413,7 +418,8 @@ mod test {
 
     #[test]
     fn test_cells() {
-        use std::{rc::Rc, sync::Arc};
+        use std::rc::Rc;
+        use std::sync::Arc;
 
         let source_str: Box<str> = "Hello world!".into();
 
@@ -538,7 +544,8 @@ mod test {
     #[cfg(feature = "uuid")]
     #[test]
     fn test_uuid() -> Result<()> {
-        use crate::{params, Connection};
+        use crate::params;
+        use crate::Connection;
         use uuid::Uuid;
 
         let db = Connection::open_in_memory()?;

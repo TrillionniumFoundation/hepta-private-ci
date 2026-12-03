@@ -12,11 +12,20 @@
 //! Time String that contain an optional timezone without an explicit date are unsupported.
 //! All other assumptions described in [Time Values](https://sqlite.org/lang_datefunc.html#time_values) section are unsupported.
 
-use crate::types::{FromSql, FromSqlError, FromSqlResult, ToSql, ToSqlOutput, ValueRef};
-use crate::{Error, Result};
+use crate::types::FromSql;
+use crate::types::FromSqlError;
+use crate::types::FromSqlResult;
+use crate::types::ToSql;
+use crate::types::ToSqlOutput;
+use crate::types::ValueRef;
+use crate::Error;
+use crate::Result;
 use time::format_description::FormatItem;
 use time::macros::format_description;
-use time::{Date, OffsetDateTime, PrimitiveDateTime, Time};
+use time::Date;
+use time::OffsetDateTime;
+use time::PrimitiveDateTime;
+use time::Time;
 
 const OFFSET_DATE_TIME_ENCODING: &[FormatItem<'_>] = format_description!(
     version = 2,
@@ -158,9 +167,15 @@ mod test {
     #[cfg(all(target_family = "wasm", target_os = "unknown"))]
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
-    use crate::{Connection, Result};
-    use time::macros::{date, datetime, time};
-    use time::{Date, OffsetDateTime, PrimitiveDateTime, Time};
+    use crate::Connection;
+    use crate::Result;
+    use time::macros::date;
+    use time::macros::datetime;
+    use time::macros::time;
+    use time::Date;
+    use time::OffsetDateTime;
+    use time::PrimitiveDateTime;
+    use time::Time;
 
     fn checked_memory_handle() -> Result<Connection> {
         let db = Connection::open_in_memory()?;

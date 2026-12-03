@@ -1,9 +1,14 @@
-use std::ffi::{c_char, CStr};
+use std::ffi::c_char;
+use std::ffi::CStr;
 use std::ptr;
 use std::str;
 
 use crate::ffi;
-use crate::{Connection, Error, Name, Result, Statement};
+use crate::Connection;
+use crate::Error;
+use crate::Name;
+use crate::Result;
+use crate::Statement;
 
 /// Information about a column of a SQLite query.
 #[cfg(feature = "column_decltype")]
@@ -398,7 +403,8 @@ mod test {
     #[cfg(all(target_family = "wasm", target_os = "unknown"))]
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
-    use crate::{Connection, Result};
+    use crate::Connection;
+    use crate::Result;
 
     #[test]
     #[cfg(feature = "column_decltype")]
@@ -465,7 +471,8 @@ mod test {
 
     #[test]
     fn test_column_name_in_error() -> Result<()> {
-        use crate::{types::Type, Error};
+        use crate::types::Type;
+        use crate::Error;
         let db = Connection::open_in_memory()?;
         db.execute_batch(
             "BEGIN;

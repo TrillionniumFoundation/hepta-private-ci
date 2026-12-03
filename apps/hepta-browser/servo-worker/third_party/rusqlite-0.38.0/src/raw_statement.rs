@@ -2,7 +2,8 @@ use super::ffi;
 use super::StatementStatus;
 use crate::util::ParamIndexCache;
 use crate::util::SqliteMallocString;
-use std::ffi::{c_int, CStr};
+use std::ffi::c_int;
+use std::ffi::CStr;
 use std::ptr;
 #[cfg(feature = "cache")]
 use std::sync::Arc;

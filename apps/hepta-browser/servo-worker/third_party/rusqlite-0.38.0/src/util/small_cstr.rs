@@ -1,5 +1,8 @@
-use smallvec::{smallvec, SmallVec};
-use std::ffi::{CStr, CString, NulError};
+use smallvec::smallvec;
+use smallvec::SmallVec;
+use std::ffi::CStr;
+use std::ffi::CString;
+use std::ffi::NulError;
 
 /// Similar to `std::ffi::CString`, but avoids heap allocating if the string is
 /// small enough. Also guarantees it's input is UTF-8 -- used for cases where we

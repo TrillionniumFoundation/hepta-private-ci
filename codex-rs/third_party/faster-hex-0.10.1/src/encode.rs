@@ -7,10 +7,14 @@ use core::arch::x86_64::*;
 use core::arch::aarch64::*;
 
 #[cfg(feature = "alloc")]
-use alloc::{string::String, vec};
+use alloc::string::String;
+#[cfg(feature = "alloc")]
+use alloc::vec;
 
 #[cfg(not(feature = "alloc"))]
-use heapless::{String, Vec};
+use heapless::String;
+#[cfg(not(feature = "alloc"))]
+use heapless::Vec;
 
 use crate::error::Error;
 
@@ -306,7 +310,9 @@ pub fn hex_encode_upper_fallback(src: &[u8], dst: &mut [u8]) {
 
 #[cfg(test)]
 mod tests {
-    use crate::encode::{hex_encode, hex_encode_custom_case_fallback, hex_encode_upper};
+    use crate::encode::hex_encode;
+    use crate::encode::hex_encode_custom_case_fallback;
+    use crate::encode::hex_encode_upper;
 
     use crate::hex_encode_fallback;
     use core::str;

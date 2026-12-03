@@ -1,4 +1,5 @@
-use crate::{Connection, Result};
+use crate::Connection;
+use crate::Result;
 
 /// RAII guard temporarily enabling SQLite extensions to be loaded.
 ///

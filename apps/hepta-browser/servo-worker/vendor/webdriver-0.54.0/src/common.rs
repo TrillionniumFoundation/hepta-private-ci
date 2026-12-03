@@ -2,10 +2,14 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-use serde::ser::{Serialize, Serializer};
-use serde::{Deserialize, Deserializer};
+use serde::Deserialize;
+use serde::Deserializer;
+use serde::ser::Serialize;
+use serde::ser::Serializer;
 use std::collections::HashMap;
-use std::fmt::{self, Display, Formatter};
+use std::fmt::Display;
+use std::fmt::Formatter;
+use std::fmt::{self};
 
 pub static ELEMENT_KEY: &str = "element-6066-11e4-a52e-4f735466cecf";
 pub static FRAME_KEY: &str = "frame-075b-4da1-b6ba-e579c2d3230a";
@@ -208,8 +212,10 @@ impl<'de> Deserialize<'de> for WebWindow {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::test::{assert_ser, assert_ser_de};
-    use serde_json::{self, json};
+    use crate::test::assert_ser;
+    use crate::test::assert_ser_de;
+    use serde_json::json;
+    use serde_json::{self};
 
     #[test]
     fn test_json_date() {

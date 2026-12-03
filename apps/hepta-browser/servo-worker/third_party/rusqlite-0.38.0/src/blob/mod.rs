@@ -191,8 +191,11 @@ use std::io;
 use std::ptr;
 
 use super::ffi;
-use super::types::{ToSql, ToSqlOutput};
-use crate::{Connection, Name, Result};
+use super::types::ToSql;
+use super::types::ToSqlOutput;
+use crate::Connection;
+use crate::Name;
+use crate::Result;
 
 mod pos_io;
 
@@ -423,8 +426,16 @@ mod test {
     #[cfg(all(target_family = "wasm", target_os = "unknown"))]
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
-    use crate::{Connection, Result, MAIN_DB};
-    use std::io::{BufRead, BufReader, BufWriter, Read, Seek, SeekFrom, Write};
+    use crate::Connection;
+    use crate::Result;
+    use crate::MAIN_DB;
+    use std::io::BufRead;
+    use std::io::BufReader;
+    use std::io::BufWriter;
+    use std::io::Read;
+    use std::io::Seek;
+    use std::io::SeekFrom;
+    use std::io::Write;
 
     fn db_with_test_blob() -> Result<(Connection, i64)> {
         let db = Connection::open_in_memory()?;

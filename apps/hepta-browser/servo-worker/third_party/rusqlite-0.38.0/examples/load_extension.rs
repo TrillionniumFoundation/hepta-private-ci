@@ -1,7 +1,9 @@
 //! Ensure `loadable_extension.rs` works.
 
-use rusqlite::{Connection, Result};
-use std::env::consts::{DLL_PREFIX, DLL_SUFFIX};
+use rusqlite::Connection;
+use rusqlite::Result;
+use std::env::consts::DLL_PREFIX;
+use std::env::consts::DLL_SUFFIX;
 
 fn main() -> Result<()> {
     let db = Connection::open_in_memory()?;

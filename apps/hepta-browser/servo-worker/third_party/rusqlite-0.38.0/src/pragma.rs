@@ -3,8 +3,12 @@
 use std::ops::Deref;
 
 use crate::ffi;
-use crate::types::{ToSql, ToSqlOutput, ValueRef};
-use crate::{Connection, Result, Row};
+use crate::types::ToSql;
+use crate::types::ToSqlOutput;
+use crate::types::ValueRef;
+use crate::Connection;
+use crate::Result;
+use crate::Row;
 
 pub struct Sql {
     buf: String,
@@ -297,7 +301,8 @@ mod test {
 
     use super::Sql;
     use crate::pragma;
-    use crate::{Connection, Result};
+    use crate::Connection;
+    use crate::Result;
 
     #[test]
     fn pragma_query_value() -> Result<()> {

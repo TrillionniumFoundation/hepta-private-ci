@@ -5,7 +5,8 @@
 #[cfg(feature = "trace")]
 fn main() {
     use std::os::raw::c_int;
-    use std::sync::{LazyLock, Mutex};
+    use std::sync::LazyLock;
+    use std::sync::Mutex;
 
     static LOGS_RECEIVED: LazyLock<Mutex<Vec<(c_int, String)>>> =
         LazyLock::new(|| Mutex::new(Vec::new()));

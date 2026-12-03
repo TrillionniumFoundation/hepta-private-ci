@@ -1,8 +1,10 @@
 //! [Unlock Notification](http://sqlite.org/unlock_notify.html)
 
-use std::ffi::{c_int, c_void};
+use std::ffi::c_int;
+use std::ffi::c_void;
 use std::panic::catch_unwind;
-use std::sync::{Condvar, Mutex};
+use std::sync::Condvar;
+use std::sync::Mutex;
 
 use crate::ffi;
 
@@ -88,7 +90,11 @@ mod test {
     #[cfg(all(target_family = "wasm", target_os = "unknown"))]
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
-    use crate::{Connection, OpenFlags, Result, Transaction, TransactionBehavior};
+    use crate::Connection;
+    use crate::OpenFlags;
+    use crate::Result;
+    use crate::Transaction;
+    use crate::TransactionBehavior;
     use std::sync::mpsc::sync_channel;
     use std::thread;
     use std::time;

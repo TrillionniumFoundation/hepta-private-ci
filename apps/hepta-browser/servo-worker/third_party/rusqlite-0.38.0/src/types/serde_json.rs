@@ -1,9 +1,16 @@
 //! [`ToSql`] and [`FromSql`] implementation for JSON `Value`.
 
-use serde_json::{Number, Value};
+use serde_json::Number;
+use serde_json::Value;
 
-use crate::types::{FromSql, FromSqlError, FromSqlResult, ToSql, ToSqlOutput, ValueRef};
-use crate::{Error, Result};
+use crate::types::FromSql;
+use crate::types::FromSqlError;
+use crate::types::FromSqlResult;
+use crate::types::ToSql;
+use crate::types::ToSqlOutput;
+use crate::types::ValueRef;
+use crate::Error;
+use crate::Result;
 
 /// Serialize JSON `Value` to text:
 ///
@@ -66,8 +73,10 @@ mod test {
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
     use crate::types::ToSql;
-    use crate::{Connection, Result};
-    use serde_json::{Number, Value};
+    use crate::Connection;
+    use crate::Result;
+    use serde_json::Number;
+    use serde_json::Value;
 
     fn checked_memory_handle() -> Result<Connection> {
         let db = Connection::open_in_memory()?;

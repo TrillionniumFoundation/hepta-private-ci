@@ -1,8 +1,20 @@
 //! Convert most of the [Time Strings](http://sqlite.org/lang_datefunc.html) to chrono types.
 
-use chrono::{DateTime, FixedOffset, Local, NaiveDate, NaiveDateTime, NaiveTime, TimeZone, Utc};
+use chrono::DateTime;
+use chrono::FixedOffset;
+use chrono::Local;
+use chrono::NaiveDate;
+use chrono::NaiveDateTime;
+use chrono::NaiveTime;
+use chrono::TimeZone;
+use chrono::Utc;
 
-use crate::types::{FromSql, FromSqlError, FromSqlResult, ToSql, ToSqlOutput, ValueRef};
+use crate::types::FromSql;
+use crate::types::FromSqlError;
+use crate::types::FromSqlResult;
+use crate::types::ToSql;
+use crate::types::ToSqlOutput;
+use crate::types::ValueRef;
 use crate::Result;
 
 /// ISO 8601 calendar date without timezone => "YYYY-MM-DD"
@@ -152,13 +164,19 @@ mod test {
     #[cfg(all(target_family = "wasm", target_os = "unknown"))]
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
-    use crate::{
-        types::{FromSql, ValueRef},
-        Connection, Result,
-    };
-    use chrono::{
-        DateTime, Duration, FixedOffset, Local, NaiveDate, NaiveDateTime, NaiveTime, TimeZone, Utc,
-    };
+    use crate::types::FromSql;
+    use crate::types::ValueRef;
+    use crate::Connection;
+    use crate::Result;
+    use chrono::DateTime;
+    use chrono::Duration;
+    use chrono::FixedOffset;
+    use chrono::Local;
+    use chrono::NaiveDate;
+    use chrono::NaiveDateTime;
+    use chrono::NaiveTime;
+    use chrono::TimeZone;
+    use chrono::Utc;
 
     fn checked_memory_handle() -> Result<Connection> {
         let db = Connection::open_in_memory()?;

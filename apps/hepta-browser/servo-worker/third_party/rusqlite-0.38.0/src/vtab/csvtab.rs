@@ -29,11 +29,21 @@ use std::str;
 
 use crate::ffi;
 use crate::types::Null;
-use crate::vtab::{
-    escape_double_quote, parse_boolean, read_only_module, Context, CreateVTab, Filters, IndexInfo,
-    VTab, VTabConfig, VTabConnection, VTabCursor, VTabKind,
-};
-use crate::{Connection, Error, Result};
+use crate::vtab::escape_double_quote;
+use crate::vtab::parse_boolean;
+use crate::vtab::read_only_module;
+use crate::vtab::Context;
+use crate::vtab::CreateVTab;
+use crate::vtab::Filters;
+use crate::vtab::IndexInfo;
+use crate::vtab::VTab;
+use crate::vtab::VTabConfig;
+use crate::vtab::VTabConnection;
+use crate::vtab::VTabCursor;
+use crate::vtab::VTabKind;
+use crate::Connection;
+use crate::Error;
+use crate::Result;
 
 /// Register the "csv" module.
 /// ```sql
@@ -346,7 +356,8 @@ mod test {
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
     use crate::vtab::csvtab;
-    use crate::{Connection, Result};
+    use crate::Connection;
+    use crate::Result;
     use fallible_iterator::FallibleIterator;
 
     #[cfg_attr(

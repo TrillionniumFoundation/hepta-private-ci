@@ -2,8 +2,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-use crate::common::{Cookie, Credentials};
-use serde::ser::{Serialize, Serializer};
+use crate::common::Cookie;
+use crate::common::Credentials;
+use serde::ser::Serialize;
+use serde::ser::Serializer;
 use serde_json::Value;
 
 #[derive(Debug, PartialEq, Serialize)]
@@ -149,7 +151,8 @@ pub struct WindowRectResponse {
 
 #[cfg(test)]
 mod tests {
-    use serde_json::{json, Map};
+    use serde_json::Map;
+    use serde_json::json;
 
     use super::*;
     use crate::common::Date;

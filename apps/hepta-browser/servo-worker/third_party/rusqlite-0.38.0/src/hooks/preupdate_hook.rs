@@ -1,4 +1,6 @@
-use std::ffi::{c_char, c_int, c_void};
+use std::ffi::c_char;
+use std::ffi::c_int;
+use std::ffi::c_void;
 use std::fmt::Debug;
 use std::panic::catch_unwind;
 use std::ptr;
@@ -233,11 +235,13 @@ mod test {
     #[cfg(all(target_family = "wasm", target_os = "unknown"))]
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
-    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::atomic::AtomicBool;
+    use std::sync::atomic::Ordering;
 
     use super::super::Action;
     use super::PreUpdateCase;
-    use crate::{Connection, Result};
+    use crate::Connection;
+    use crate::Result;
 
     #[test]
     fn test_preupdate_hook_insert() -> Result<()> {

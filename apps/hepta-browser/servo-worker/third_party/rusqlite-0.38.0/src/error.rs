@@ -1,8 +1,12 @@
+use crate::errmsg_to_string;
+use crate::ffi;
 use crate::types::FromSqlError;
 use crate::types::Type;
-use crate::{errmsg_to_string, ffi, Result};
+use crate::Result;
 use std::error;
-use std::ffi::{c_char, c_int, NulError};
+use std::ffi::c_char;
+use std::ffi::c_int;
+use std::ffi::NulError;
 use std::fmt;
 use std::path::PathBuf;
 use std::str;

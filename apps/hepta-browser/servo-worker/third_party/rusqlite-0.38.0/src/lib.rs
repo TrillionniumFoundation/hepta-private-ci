@@ -64,13 +64,18 @@ pub use sqlite_wasm_rs as ffi;
 
 use std::cell::RefCell;
 use std::default::Default;
-use std::ffi::{c_char, c_int, c_uint, CStr, CString};
+use std::ffi::c_char;
+use std::ffi::c_int;
+use std::ffi::c_uint;
+use std::ffi::CStr;
+use std::ffi::CString;
 use std::fmt;
 
 use std::path::Path;
 use std::result;
 use std::str;
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
+use std::sync::Mutex;
 
 #[cfg(feature = "cache")]
 use crate::cache::StatementCache;
@@ -85,16 +90,28 @@ pub use crate::cache::CachedStatement;
 pub use crate::column::Column;
 #[cfg(feature = "column_metadata")]
 pub use crate::column::ColumnMetadata;
-pub use crate::error::{to_sqlite_error, Error};
+pub use crate::error::to_sqlite_error;
+pub use crate::error::Error;
 pub use crate::ffi::ErrorCode;
 #[cfg(feature = "load_extension")]
 pub use crate::load_extension_guard::LoadExtensionGuard;
-pub use crate::params::{params_from_iter, Params, ParamsFromIter};
-pub use crate::row::{AndThenRows, Map, MappedRows, Row, RowIndex, Rows};
-pub use crate::statement::{Statement, StatementStatus};
+pub use crate::params::params_from_iter;
+pub use crate::params::Params;
+pub use crate::params::ParamsFromIter;
+pub use crate::row::AndThenRows;
+pub use crate::row::Map;
+pub use crate::row::MappedRows;
+pub use crate::row::Row;
+pub use crate::row::RowIndex;
+pub use crate::row::Rows;
+pub use crate::statement::Statement;
+pub use crate::statement::StatementStatus;
+pub use crate::transaction::DropBehavior;
+pub use crate::transaction::Savepoint;
+pub use crate::transaction::Transaction;
+pub use crate::transaction::TransactionBehavior;
 #[cfg(feature = "modern_sqlite")]
 pub use crate::transaction::TransactionState;
-pub use crate::transaction::{DropBehavior, Savepoint, Transaction, TransactionBehavior};
 pub use crate::types::ToSql;
 pub use crate::util::Name;
 pub use crate::version::*;

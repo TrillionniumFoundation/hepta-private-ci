@@ -2,8 +2,12 @@ use fallible_iterator::FallibleIterator;
 use fallible_streaming_iterator::FallibleStreamingIterator;
 use std::convert;
 
-use super::{Error, Result, Statement};
-use crate::types::{FromSql, FromSqlError, ValueRef};
+use super::Error;
+use super::Result;
+use super::Statement;
+use crate::types::FromSql;
+use crate::types::FromSqlError;
+use crate::types::ValueRef;
 
 /// A handle (lazy fallible streaming iterator) for the resulting rows of a query.
 #[must_use = "Rows is lazy and will do nothing unless consumed"]
@@ -466,7 +470,8 @@ mod tests {
     #[cfg(all(target_family = "wasm", target_os = "unknown"))]
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
-    use crate::{Connection, Result};
+    use crate::Connection;
+    use crate::Result;
 
     #[test]
     fn test_try_from_row_for_tuple_1() -> Result<()> {

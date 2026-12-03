@@ -13,12 +13,15 @@
 //! sqlite> SELECT rusqlite_test_function();
 //! Rusqlite extension loaded correctly!
 //! ```
-use std::os::raw::{c_char, c_int};
+use std::os::raw::c_char;
+use std::os::raw::c_int;
 
 use rusqlite::ffi;
 use rusqlite::functions::FunctionFlags;
-use rusqlite::types::{ToSqlOutput, Value};
-use rusqlite::{Connection, Result};
+use rusqlite::types::ToSqlOutput;
+use rusqlite::types::Value;
+use rusqlite::Connection;
+use rusqlite::Result;
 
 /// Entry point for SQLite to load the extension.
 /// See <https://sqlite.org/c3ref/load_extension.html> on this function's name and usage.

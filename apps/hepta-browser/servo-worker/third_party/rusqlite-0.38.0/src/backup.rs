@@ -44,7 +44,10 @@ use std::time::Duration;
 use crate::ffi;
 
 use crate::error::error_from_handle;
-use crate::{Connection, Name, Result, MAIN_DB};
+use crate::Connection;
+use crate::Name;
+use crate::Result;
+use crate::MAIN_DB;
 
 impl Connection {
     /// Back up the `name` database to the given
@@ -67,7 +70,10 @@ impl Connection {
         dst_path: P,
         progress: Option<fn(Progress)>,
     ) -> Result<()> {
-        use self::StepResult::{Busy, Done, Locked, More};
+        use self::StepResult::Busy;
+        use self::StepResult::Done;
+        use self::StepResult::Locked;
+        use self::StepResult::More;
         let mut dst = Self::open(dst_path)?;
         let backup = Backup::new_with_names(self, name, &mut dst, MAIN_DB)?;
 
@@ -105,7 +111,10 @@ impl Connection {
         src_path: P,
         progress: Option<F>,
     ) -> Result<()> {
-        use self::StepResult::{Busy, Done, Locked, More};
+        use self::StepResult::Busy;
+        use self::StepResult::Done;
+        use self::StepResult::Locked;
+        use self::StepResult::More;
         let src = Self::open(src_path)?;
         let restore = Backup::new_with_names(&src, MAIN_DB, self, name)?;
 
@@ -260,7 +269,10 @@ impl Backup<'_, '_> {
     /// `Ok` values.
     #[inline]
     pub fn step(&self, num_pages: c_int) -> Result<StepResult> {
-        use self::StepResult::{Busy, Done, Locked, More};
+        use self::StepResult::Busy;
+        use self::StepResult::Done;
+        use self::StepResult::Locked;
+        use self::StepResult::More;
 
         let rc = unsafe { ffi::sqlite3_backup_step(self.b, num_pages) };
         match rc {
@@ -294,7 +306,10 @@ impl Backup<'_, '_> {
         pause_between_pages: Duration,
         progress: Option<fn(Progress)>,
     ) -> Result<()> {
-        use self::StepResult::{Busy, Done, Locked, More};
+        use self::StepResult::Busy;
+        use self::StepResult::Done;
+        use self::StepResult::Locked;
+        use self::StepResult::More;
 
         assert!(pages_per_step > 0, "pages_per_step must be positive");
 
@@ -323,8 +338,12 @@ mod test {
     #[cfg(all(target_family = "wasm", target_os = "unknown"))]
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
-    use super::{Backup, Progress};
-    use crate::{Connection, Result, MAIN_DB, TEMP_DB};
+    use super::Backup;
+    use super::Progress;
+    use crate::Connection;
+    use crate::Result;
+    use crate::MAIN_DB;
+    use crate::TEMP_DB;
     use std::time::Duration;
 
     #[cfg_attr(

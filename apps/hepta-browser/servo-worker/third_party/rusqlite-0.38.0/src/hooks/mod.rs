@@ -1,13 +1,19 @@
 //! Commit, Data Change and Rollback Notification Callbacks
 #![expect(non_camel_case_types)]
 
-use std::ffi::{c_char, c_int, c_void, CStr};
+use std::ffi::c_char;
+use std::ffi::c_int;
+use std::ffi::c_void;
+use std::ffi::CStr;
 use std::panic::catch_unwind;
 use std::ptr;
 
 use crate::ffi;
 
-use crate::{error::decode_result_raw, Connection, InnerConnection, Result};
+use crate::error::decode_result_raw;
+use crate::Connection;
+use crate::InnerConnection;
+use crate::Result;
 
 #[cfg(feature = "preupdate_hook")]
 pub use preupdate_hook::*;
@@ -839,8 +845,11 @@ mod test {
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
     use super::Action;
-    use crate::{Connection, Result, MAIN_DB};
-    use std::sync::atomic::{AtomicBool, Ordering};
+    use crate::Connection;
+    use crate::Result;
+    use crate::MAIN_DB;
+    use std::sync::atomic::AtomicBool;
+    use std::sync::atomic::Ordering;
 
     #[test]
     fn test_commit_hook() -> Result<()> {
@@ -934,7 +943,9 @@ mod test {
 
     #[test]
     fn test_authorizer() -> Result<()> {
-        use super::{AuthAction, AuthContext, Authorization};
+        use super::AuthAction;
+        use super::AuthContext;
+        use super::Authorization;
 
         let db = Connection::open_in_memory()?;
         db.execute_batch("CREATE TABLE foo (public TEXT, private TEXT)")?;

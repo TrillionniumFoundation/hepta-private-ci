@@ -1,7 +1,11 @@
 extern crate rusqlite;
 
-use rusqlite::{CachedStatement, Connection, Result, Rows};
-use self_cell::{self_cell, MutBorrow};
+use rusqlite::CachedStatement;
+use rusqlite::Connection;
+use rusqlite::Result;
+use rusqlite::Rows;
+use self_cell::self_cell;
+use self_cell::MutBorrow;
 
 type RowsRef<'a> = Rows<'a>;
 

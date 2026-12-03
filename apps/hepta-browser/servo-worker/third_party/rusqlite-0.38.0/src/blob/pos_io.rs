@@ -4,7 +4,8 @@ use std::mem::MaybeUninit;
 use std::slice::from_raw_parts_mut;
 
 use crate::ffi;
-use crate::{Error, Result};
+use crate::Error;
+use crate::Result;
 
 impl Blob<'_> {
     /// Write `buf` to `self` starting at `write_start`, returning an error if
@@ -195,7 +196,9 @@ mod test {
     #[cfg(all(target_family = "wasm", target_os = "unknown"))]
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
-    use crate::{Connection, Result, MAIN_DB};
+    use crate::Connection;
+    use crate::Result;
+    use crate::MAIN_DB;
     // to ensure we don't modify seek pos
     use std::io::Seek as _;
 

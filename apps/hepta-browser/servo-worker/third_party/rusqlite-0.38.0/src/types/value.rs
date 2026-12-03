@@ -1,4 +1,5 @@
-use super::{Null, Type};
+use super::Null;
+use super::Type;
 
 /// Owning [dynamic type value](http://sqlite.org/datatype3.html). Value's type is typically
 /// dictated by SQLite (not by the caller).

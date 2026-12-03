@@ -6,13 +6,20 @@
 use std::ffi::c_int;
 use std::marker::PhantomData;
 
+use crate::error::error_from_sqlite_code;
 use crate::ffi;
 use crate::types::Type;
-use crate::vtab::{
-    eponymous_only_module, Context, Filters, IndexConstraintOp, IndexInfo, VTab, VTabConfig,
-    VTabConnection, VTabCursor,
-};
-use crate::{error::error_from_sqlite_code, Connection, Result};
+use crate::vtab::eponymous_only_module;
+use crate::vtab::Context;
+use crate::vtab::Filters;
+use crate::vtab::IndexConstraintOp;
+use crate::vtab::IndexInfo;
+use crate::vtab::VTab;
+use crate::vtab::VTabConfig;
+use crate::vtab::VTabConnection;
+use crate::vtab::VTabCursor;
+use crate::Connection;
+use crate::Result;
 
 /// Register the `generate_series` module.
 pub fn load_module(conn: &Connection) -> Result<()> {
@@ -285,7 +292,8 @@ mod test {
 
     use crate::ffi;
     use crate::vtab::series;
-    use crate::{Connection, Result};
+    use crate::Connection;
+    use crate::Result;
     use fallible_iterator::FallibleIterator;
 
     #[test]

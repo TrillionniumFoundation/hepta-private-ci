@@ -1,13 +1,19 @@
 //! Add, remove, or modify a collation
 use std::cmp::Ordering;
-use std::ffi::{c_char, c_int, c_void, CStr};
+use std::ffi::c_char;
+use std::ffi::c_int;
+use std::ffi::c_void;
+use std::ffi::CStr;
 use std::panic::catch_unwind;
 use std::ptr;
 use std::slice;
 
 use crate::ffi;
 use crate::util::free_boxed_value;
-use crate::{Connection, InnerConnection, Name, Result};
+use crate::Connection;
+use crate::InnerConnection;
+use crate::Name;
+use crate::Result;
 
 impl Connection {
     /// Add or modify a collation.
@@ -184,7 +190,8 @@ mod test {
     #[cfg(all(target_family = "wasm", target_os = "unknown"))]
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
-    use crate::{Connection, Result};
+    use crate::Connection;
+    use crate::Result;
     use fallible_streaming_iterator::FallibleStreamingIterator;
     use std::cmp::Ordering;
     use unicase::UniCase;

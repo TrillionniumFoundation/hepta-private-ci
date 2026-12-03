@@ -1,4 +1,7 @@
-use crate::{ffi, Error, Result, Statement};
+use crate::ffi;
+use crate::Error;
+use crate::Result;
+use crate::Statement;
 use std::ffi::CStr;
 
 mod sealed {
@@ -51,7 +54,10 @@ impl BindIndex for &CStr {
 
 #[cfg(test)]
 mod test {
-    use crate::{ffi, Connection, Error, Result};
+    use crate::ffi;
+    use crate::Connection;
+    use crate::Error;
+    use crate::Result;
 
     #[test]
     fn invalid_name() -> Result<()> {

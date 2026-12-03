@@ -1,4 +1,6 @@
-use bencher::{benchmark_group, benchmark_main, Bencher};
+use bencher::benchmark_group;
+use bencher::benchmark_main;
+use bencher::Bencher;
 use rusqlite::Connection;
 
 fn bench_execute(b: &mut Bencher) {

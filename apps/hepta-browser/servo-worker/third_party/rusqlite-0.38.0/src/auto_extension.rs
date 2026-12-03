@@ -1,8 +1,12 @@
 //! Automatic extension loading
 use super::ffi;
-use crate::error::{check, to_sqlite_error};
-use crate::{Connection, Error, Result};
-use std::ffi::{c_char, c_int};
+use crate::error::check;
+use crate::error::to_sqlite_error;
+use crate::Connection;
+use crate::Error;
+use crate::Result;
+use std::ffi::c_char;
+use std::ffi::c_int;
 use std::panic::catch_unwind;
 
 /// Automatic extension initialization routine

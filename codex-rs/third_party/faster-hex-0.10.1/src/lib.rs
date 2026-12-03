@@ -10,33 +10,62 @@ mod error;
 #[cfg(feature = "serde")]
 mod serde;
 
-pub use crate::decode::{
-    hex_check, hex_check_fallback, hex_check_with_case, hex_decode, hex_decode_fallback,
-    hex_decode_unchecked,
-};
-pub use crate::encode::{
-    hex_encode, hex_encode_fallback, hex_encode_upper, hex_encode_upper_fallback, hex_string,
-    hex_string_upper,
-};
+pub use crate::decode::hex_check;
+pub use crate::decode::hex_check_fallback;
+pub use crate::decode::hex_check_with_case;
+pub use crate::decode::hex_decode;
+pub use crate::decode::hex_decode_fallback;
+pub use crate::decode::hex_decode_unchecked;
+pub use crate::encode::hex_encode;
+pub use crate::encode::hex_encode_fallback;
+pub use crate::encode::hex_encode_upper;
+pub use crate::encode::hex_encode_upper_fallback;
+pub use crate::encode::hex_string;
+pub use crate::encode::hex_string_upper;
 
 pub use crate::error::Error;
 
 #[cfg(feature = "serde")]
-pub use crate::serde::{
-    deserialize, nopfx_ignorecase, nopfx_lowercase, nopfx_uppercase, option_nopfx_ignorecase,
-    option_nopfx_lowercase, option_nopfx_uppercase, option_withpfx_ignorecase,
-    option_withpfx_lowercase, option_withpfx_uppercase, serialize, withpfx_ignorecase,
-    withpfx_lowercase, withpfx_uppercase,
-};
+pub use crate::serde::deserialize;
+#[cfg(feature = "serde")]
+pub use crate::serde::nopfx_ignorecase;
+#[cfg(feature = "serde")]
+pub use crate::serde::nopfx_lowercase;
+#[cfg(feature = "serde")]
+pub use crate::serde::nopfx_uppercase;
+#[cfg(feature = "serde")]
+pub use crate::serde::option_nopfx_ignorecase;
+#[cfg(feature = "serde")]
+pub use crate::serde::option_nopfx_lowercase;
+#[cfg(feature = "serde")]
+pub use crate::serde::option_nopfx_uppercase;
+#[cfg(feature = "serde")]
+pub use crate::serde::option_withpfx_ignorecase;
+#[cfg(feature = "serde")]
+pub use crate::serde::option_withpfx_lowercase;
+#[cfg(feature = "serde")]
+pub use crate::serde::option_withpfx_uppercase;
+#[cfg(feature = "serde")]
+pub use crate::serde::serialize;
+#[cfg(feature = "serde")]
+pub use crate::serde::withpfx_ignorecase;
+#[cfg(feature = "serde")]
+pub use crate::serde::withpfx_lowercase;
+#[cfg(feature = "serde")]
+pub use crate::serde::withpfx_uppercase;
 
 #[allow(deprecated)]
 pub use crate::encode::hex_to;
 
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-pub use crate::decode::{hex_check_sse, hex_check_sse_with_case};
+pub use crate::decode::hex_check_sse;
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+pub use crate::decode::hex_check_sse_with_case;
 
 #[cfg(target_arch = "aarch64")]
-pub use crate::decode::{hex_check_neon, hex_check_neon_with_case};
+pub use crate::decode::hex_check_neon;
+#[cfg(target_arch = "aarch64")]
+pub use crate::decode::hex_check_neon_with_case;
 
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
 #[cfg_attr(feature = "defmt-03", derive(defmt::Format))]
@@ -57,7 +86,8 @@ pub(crate) fn vectorization_support() -> Vectorization {
         target_feature = "sse"
     ))]
     {
-        use core::sync::atomic::{AtomicU8, Ordering};
+        use core::sync::atomic::AtomicU8;
+        use core::sync::atomic::Ordering;
         static FLAGS: AtomicU8 = AtomicU8::new(u8::MAX);
 
         // We're OK with relaxed, worst case scenario multiple threads checked the CPUID.
@@ -81,7 +111,8 @@ pub(crate) fn vectorization_support() -> Vectorization {
     #[cfg(all(target_arch = "aarch64", target_feature = "neon"))]
     {
         // reuse flag code from x86 impl
-        use core::sync::atomic::{AtomicU8, Ordering};
+        use core::sync::atomic::AtomicU8;
+        use core::sync::atomic::Ordering;
         static FLAGS: AtomicU8 = AtomicU8::new(u8::MAX);
 
         let current_flags = FLAGS.load(Ordering::Relaxed);
@@ -142,9 +173,13 @@ fn vectorization_support_no_cache_x86() -> Vectorization {
 #[cold]
 unsafe fn avx2_support_no_cache_x86() -> bool {
     #[cfg(target_arch = "x86")]
-    use core::arch::x86::{__cpuid_count, _xgetbv};
+    use core::arch::x86::__cpuid_count;
+    #[cfg(target_arch = "x86")]
+    use core::arch::x86::_xgetbv;
     #[cfg(target_arch = "x86_64")]
-    use core::arch::x86_64::{__cpuid_count, _xgetbv};
+    use core::arch::x86_64::__cpuid_count;
+    #[cfg(target_arch = "x86_64")]
+    use core::arch::x86_64::_xgetbv;
 
     let xcr0 = _xgetbv(0);
     let os_avx_support = xcr0 & 6 == 6;
@@ -174,9 +209,15 @@ fn vectorization_support_no_cache_arm() -> Vectorization {
 
 #[cfg(test)]
 mod tests {
-    use crate::decode::{hex_decode, hex_decode_with_case, CheckCase};
-    use crate::encode::{hex_encode, hex_string};
-    use crate::{hex_encode_upper, hex_string_upper, vectorization_support, Vectorization};
+    use crate::decode::hex_decode;
+    use crate::decode::hex_decode_with_case;
+    use crate::decode::CheckCase;
+    use crate::encode::hex_encode;
+    use crate::encode::hex_string;
+    use crate::hex_encode_upper;
+    use crate::hex_string_upper;
+    use crate::vectorization_support;
+    use crate::Vectorization;
     use proptest::proptest;
 
     #[cfg(not(feature = "alloc"))]

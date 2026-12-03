@@ -1,18 +1,32 @@
-use std::ffi::{c_int, c_void};
+use std::ffi::c_int;
+use std::ffi::c_void;
+use std::fmt;
+use std::mem;
+use std::ptr;
 #[cfg(feature = "array")]
 use std::rc::Rc;
 use std::slice::from_raw_parts;
-use std::{fmt, mem, ptr, str};
+use std::str;
 
 use super::ffi;
 use super::str_for_sqlite;
-use super::{
-    AndThenRows, Connection, Error, MappedRows, Params, RawStatement, Result, Row, Rows, ValueRef,
-};
+use super::AndThenRows;
+use super::Connection;
+use super::Error;
+use super::MappedRows;
+use super::Params;
+use super::RawStatement;
+use super::Result;
+use super::Row;
+use super::Rows;
+use super::ValueRef;
 use crate::bind::BindIndex;
-use crate::types::{ToSql, ToSqlOutput};
+use crate::types::ToSql;
+use crate::types::ToSqlOutput;
 #[cfg(feature = "array")]
-use crate::vtab::array::{free_array, ARRAY_TYPE};
+use crate::vtab::array::free_array;
+#[cfg(feature = "array")]
+use crate::vtab::array::ARRAY_TYPE;
 
 /// A prepared statement.
 pub struct Statement<'conn> {
@@ -912,8 +926,11 @@ mod test {
     #[cfg(all(target_family = "wasm", target_os = "unknown"))]
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
+    use crate::params_from_iter;
     use crate::types::ToSql;
-    use crate::{params_from_iter, Connection, Error, Result};
+    use crate::Connection;
+    use crate::Error;
+    use crate::Result;
 
     #[test]
     fn test_execute_named() -> Result<()> {

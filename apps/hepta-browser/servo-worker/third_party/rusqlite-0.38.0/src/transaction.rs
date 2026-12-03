@@ -1,4 +1,5 @@
-use crate::{Connection, Result};
+use crate::Connection;
+use crate::Result;
 use std::ops::Deref;
 
 /// Options for transaction behavior. See [BEGIN
@@ -552,7 +553,9 @@ mod test {
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
     use super::DropBehavior;
-    use crate::{Connection, Error, Result};
+    use crate::Connection;
+    use crate::Error;
+    use crate::Result;
 
     fn checked_memory_handle() -> Result<Connection> {
         let db = Connection::open_in_memory()?;

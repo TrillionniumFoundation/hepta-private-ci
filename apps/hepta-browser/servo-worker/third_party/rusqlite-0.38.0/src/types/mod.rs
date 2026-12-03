@@ -70,8 +70,11 @@ impl ToSql for DateTimeSql {
 //! implements [`ToSql`] or [`FromSql`] for the cases where you want to know if
 //! a value was NULL (which gets translated to `None`).
 
-pub use self::from_sql::{FromSql, FromSqlError, FromSqlResult};
-pub use self::to_sql::{ToSql, ToSqlOutput};
+pub use self::from_sql::FromSql;
+pub use self::from_sql::FromSqlError;
+pub use self::from_sql::FromSqlResult;
+pub use self::to_sql::ToSql;
+pub use self::to_sql::ToSqlOutput;
 pub use self::value::Value;
 pub use self::value_ref::ValueRef;
 
@@ -141,8 +144,13 @@ mod test {
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
     use super::Value;
-    use crate::{params, Connection, Error, Result, Statement};
-    use std::ffi::{c_double, c_int};
+    use crate::params;
+    use crate::Connection;
+    use crate::Error;
+    use crate::Result;
+    use crate::Statement;
+    use std::ffi::c_double;
+    use std::ffi::c_int;
 
     fn checked_memory_handle() -> Result<Connection> {
         let db = Connection::open_in_memory()?;

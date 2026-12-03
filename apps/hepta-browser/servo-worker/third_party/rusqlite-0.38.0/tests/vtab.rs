@@ -5,11 +5,18 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 #[cfg(feature = "vtab")]
 #[test]
 fn test_dummy_module() -> rusqlite::Result<()> {
-    use rusqlite::vtab::{
-        eponymous_only_module, sqlite3_vtab, sqlite3_vtab_cursor, Context, Filters, IndexInfo,
-        VTab, VTabConnection, VTabCursor,
-    };
-    use rusqlite::{version_number, Connection, Result};
+    use rusqlite::version_number;
+    use rusqlite::vtab::eponymous_only_module;
+    use rusqlite::vtab::sqlite3_vtab;
+    use rusqlite::vtab::sqlite3_vtab_cursor;
+    use rusqlite::vtab::Context;
+    use rusqlite::vtab::Filters;
+    use rusqlite::vtab::IndexInfo;
+    use rusqlite::vtab::VTab;
+    use rusqlite::vtab::VTabConnection;
+    use rusqlite::vtab::VTabCursor;
+    use rusqlite::Connection;
+    use rusqlite::Result;
     use std::marker::PhantomData;
     use std::os::raw::c_int;
 

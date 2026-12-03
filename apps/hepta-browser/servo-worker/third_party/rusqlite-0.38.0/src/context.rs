@@ -9,9 +9,12 @@ use crate::ffi;
 use crate::ffi::sqlite3_context;
 
 use crate::str_for_sqlite;
-use crate::types::{ToSqlOutput, ValueRef};
+use crate::types::ToSqlOutput;
+use crate::types::ValueRef;
 #[cfg(feature = "array")]
-use crate::vtab::array::{free_array, ARRAY_TYPE};
+use crate::vtab::array::free_array;
+#[cfg(feature = "array")]
+use crate::vtab::array::ARRAY_TYPE;
 
 // This function is inline despite it's size because what's in the ToSqlOutput
 // is often known to the compiler, and thus const prop/DCE can substantially

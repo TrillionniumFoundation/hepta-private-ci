@@ -1,13 +1,24 @@
-use std::ffi::{c_char, c_int, CStr};
+use std::ffi::c_char;
+use std::ffi::c_int;
+use std::ffi::CStr;
 #[cfg(feature = "load_extension")]
 use std::path::Path;
 use std::ptr;
 use std::str;
-use std::sync::{Arc, Mutex};
+use std::sync::Arc;
+use std::sync::Mutex;
 
 use super::ffi;
-use super::{Connection, InterruptHandle, Name, OpenFlags, PrepFlags, Result};
-use crate::error::{decode_result_raw, error_from_handle, error_with_offset, Error};
+use super::Connection;
+use super::InterruptHandle;
+use super::Name;
+use super::OpenFlags;
+use super::PrepFlags;
+use super::Result;
+use crate::error::decode_result_raw;
+use crate::error::error_from_handle;
+use crate::error::error_with_offset;
+use crate::error::Error;
 use crate::raw_statement::RawStatement;
 use crate::statement::Statement;
 use crate::version_number;

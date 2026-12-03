@@ -1,4 +1,7 @@
-use crate::{BindIndex, Result, Statement, ToSql};
+use crate::BindIndex;
+use crate::Result;
+use crate::Statement;
+use crate::ToSql;
 
 mod sealed {
     /// This trait exists just to ensure that the only impls of `trait Params`

@@ -3,23 +3,35 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 use crate::Parameters;
-use crate::command::{WebDriverCommand, WebDriverMessage};
-use crate::error::{ErrorStatus, WebDriverError, WebDriverResult};
-use crate::httpapi::{
-    Route, VoidWebDriverExtensionRoute, WebDriverExtensionRoute, standard_routes,
-};
-use crate::response::{CloseWindowResponse, WebDriverResponse};
-use bytes::Bytes;
-use http::{Method, StatusCode};
-use std::marker::PhantomData;
-use std::net::{SocketAddr, TcpListener as StdTcpListener};
-use std::sync::mpsc::{Receiver, Sender, channel};
-use std::sync::{Arc, Mutex};
-use std::thread;
+use crate::command::WebDriverCommand;
+use crate::command::WebDriverMessage;
+use crate::error::ErrorStatus;
+use crate::error::WebDriverError;
+use crate::error::WebDriverResult;
+use crate::httpapi::Route;
+use crate::httpapi::VoidWebDriverExtensionRoute;
+use crate::httpapi::WebDriverExtensionRoute;
+use crate::httpapi::standard_routes;
+use crate::response::CloseWindowResponse;
+use crate::response::WebDriverResponse;
 use bytes::Buf;
+use bytes::Bytes;
+use http::Method;
+use http::StatusCode;
+use std::marker::PhantomData;
+use std::net::SocketAddr;
+use std::net::TcpListener as StdTcpListener;
+use std::sync::Arc;
+use std::sync::Mutex;
+use std::sync::mpsc::Receiver;
+use std::sync::mpsc::Sender;
+use std::sync::mpsc::channel;
+use std::thread;
 use tokio::net::TcpListener;
-use url::{Host, Url};
-use warp::{Filter, Rejection};
+use url::Host;
+use url::Url;
+use warp::Filter;
+use warp::Rejection;
 
 enum DispatchMessage<U: WebDriverExtensionRoute> {
     HandleWebDriver(
@@ -215,7 +227,8 @@ struct ShutdownSignal {
 #[cfg(unix)]
 impl ShutdownSignal {
     fn new() -> Self {
-        use tokio::signal::unix::{SignalKind, signal};
+        use tokio::signal::unix::SignalKind;
+        use tokio::signal::unix::signal;
         ShutdownSignal {
             sigint: signal(SignalKind::interrupt())
                 .map_err(|_| warn!("Failed to register SIGINT handler"))

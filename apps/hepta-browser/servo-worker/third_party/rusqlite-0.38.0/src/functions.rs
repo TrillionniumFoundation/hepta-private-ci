@@ -53,10 +53,14 @@
 //! }
 //! ```
 use std::any::Any;
-use std::ffi::{c_int, c_uint, c_void};
+use std::ffi::c_int;
+use std::ffi::c_uint;
+use std::ffi::c_void;
 use std::marker::PhantomData;
 use std::ops::Deref;
-use std::panic::{catch_unwind, RefUnwindSafe, UnwindSafe};
+use std::panic::catch_unwind;
+use std::panic::RefUnwindSafe;
+use std::panic::UnwindSafe;
 use std::ptr;
 use std::slice;
 use std::sync::Arc;
@@ -66,9 +70,18 @@ use crate::ffi::sqlite3_context;
 use crate::ffi::sqlite3_value;
 
 use crate::context::set_result;
-use crate::types::{FromSql, FromSqlError, ToSql, ToSqlOutput, ValueRef};
+use crate::str_to_cstring;
+use crate::types::FromSql;
+use crate::types::FromSqlError;
+use crate::types::ToSql;
+use crate::types::ToSqlOutput;
+use crate::types::ValueRef;
 use crate::util::free_boxed_value;
-use crate::{str_to_cstring, Connection, Error, InnerConnection, Name, Result};
+use crate::Connection;
+use crate::Error;
+use crate::InnerConnection;
+use crate::Name;
+use crate::Result;
 
 unsafe fn report_error(ctx: *mut sqlite3_context, err: &Error) {
     if let Error::SqliteFailure(ref err, ref s) = *err {
@@ -861,10 +874,16 @@ mod test {
     use regex::Regex;
     use std::ffi::c_double;
 
+    use crate::functions::Aggregate;
+    use crate::functions::Context;
+    use crate::functions::FunctionFlags;
+    use crate::functions::SqlFnArg;
+    use crate::functions::SubType;
     #[cfg(feature = "window")]
     use crate::functions::WindowAggregate;
-    use crate::functions::{Aggregate, Context, FunctionFlags, SqlFnArg, SubType};
-    use crate::{Connection, Error, Result};
+    use crate::Connection;
+    use crate::Error;
+    use crate::Result;
 
     fn half(ctx: &Context<'_>) -> Result<c_double> {
         assert!(!ctx.is_empty());

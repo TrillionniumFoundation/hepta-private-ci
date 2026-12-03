@@ -9,8 +9,13 @@
 //!    `USING` clause.
 //!
 //! (See [SQLite doc](http://sqlite.org/vtab.html))
-use std::borrow::Cow::{self, Borrowed, Owned};
-use std::ffi::{c_char, c_int, c_void, CStr};
+use std::borrow::Cow::Borrowed;
+use std::borrow::Cow::Owned;
+use std::borrow::Cow::{self};
+use std::ffi::c_char;
+use std::ffi::c_int;
+use std::ffi::c_void;
+use std::ffi::CStr;
 use std::marker::PhantomData;
 use std::ops::Deref;
 use std::ptr;
@@ -19,12 +24,24 @@ use std::slice;
 use crate::ffi::sqlite3_free;
 
 use crate::context::set_result;
-use crate::error::{check, error_from_sqlite_code, to_sqlite_error};
+use crate::error::check;
+use crate::error::error_from_sqlite_code;
+use crate::error::to_sqlite_error;
 use crate::ffi;
-pub use crate::ffi::{sqlite3_vtab, sqlite3_vtab_cursor};
-use crate::types::{FromSql, FromSqlError, ToSql, ValueRef};
-use crate::util::{alloc, free_boxed_value};
-use crate::{str_to_cstring, Connection, Error, InnerConnection, Name, Result};
+pub use crate::ffi::sqlite3_vtab;
+pub use crate::ffi::sqlite3_vtab_cursor;
+use crate::str_to_cstring;
+use crate::types::FromSql;
+use crate::types::FromSqlError;
+use crate::types::ToSql;
+use crate::types::ValueRef;
+use crate::util::alloc;
+use crate::util::free_boxed_value;
+use crate::Connection;
+use crate::Error;
+use crate::InnerConnection;
+use crate::Name;
+use crate::Result;
 
 // let conn: Connection = ...;
 // let mod: Module = ...; // VTab builder

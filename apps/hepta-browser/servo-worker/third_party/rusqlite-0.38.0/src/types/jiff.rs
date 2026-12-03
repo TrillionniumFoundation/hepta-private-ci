@@ -1,11 +1,16 @@
 //! Convert some `jiff` types.
 
-use jiff::{
-    civil::{Date, DateTime, Time},
-    Timestamp,
-};
+use jiff::civil::Date;
+use jiff::civil::DateTime;
+use jiff::civil::Time;
+use jiff::Timestamp;
 
-use crate::types::{FromSql, FromSqlError, FromSqlResult, ToSql, ToSqlOutput, ValueRef};
+use crate::types::FromSql;
+use crate::types::FromSqlError;
+use crate::types::FromSqlResult;
+use crate::types::ToSql;
+use crate::types::ToSqlOutput;
+use crate::types::ValueRef;
 use crate::Result;
 
 /// Gregorian calendar date => "YYYY-MM-DD"
@@ -86,11 +91,12 @@ mod test {
     #[cfg(all(target_family = "wasm", target_os = "unknown"))]
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
-    use crate::{Connection, Result};
-    use jiff::{
-        civil::{Date, DateTime, Time},
-        Timestamp,
-    };
+    use crate::Connection;
+    use crate::Result;
+    use jiff::civil::Date;
+    use jiff::civil::DateTime;
+    use jiff::civil::Time;
+    use jiff::Timestamp;
 
     fn checked_memory_handle() -> Result<Connection> {
         let db = Connection::open_in_memory()?;

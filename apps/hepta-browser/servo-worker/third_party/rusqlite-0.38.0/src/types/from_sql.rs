@@ -1,4 +1,5 @@
-use super::{Value, ValueRef};
+use super::Value;
+use super::ValueRef;
 use std::borrow::Cow;
 use std::error::Error;
 use std::fmt;
@@ -303,8 +304,11 @@ mod test {
     #[cfg(all(target_family = "wasm", target_os = "unknown"))]
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
-    use super::{FromSql, FromSqlError};
-    use crate::{Connection, Error, Result};
+    use super::FromSql;
+    use super::FromSqlError;
+    use crate::Connection;
+    use crate::Error;
+    use crate::Result;
     use std::borrow::Cow;
     use std::rc::Rc;
     use std::sync::Arc;

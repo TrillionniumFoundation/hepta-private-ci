@@ -1,4 +1,5 @@
-use rusqlite::{Connection, Result};
+use rusqlite::Connection;
+use rusqlite::Result;
 #[cfg(all(target_family = "wasm", target_os = "unknown"))]
 use wasm_bindgen::prelude::wasm_bindgen;
 

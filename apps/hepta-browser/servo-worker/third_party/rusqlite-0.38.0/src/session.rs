@@ -1,20 +1,32 @@
 //! [Session Extension](https://sqlite.org/sessionintro.html)
 #![expect(non_camel_case_types)]
 
-use std::ffi::{c_char, c_int, c_uchar, c_void, CStr};
-use std::io::{Read, Write};
+use std::ffi::c_char;
+use std::ffi::c_int;
+use std::ffi::c_uchar;
+use std::ffi::c_void;
+use std::ffi::CStr;
+use std::io::Read;
+use std::io::Write;
 use std::marker::PhantomData;
 use std::panic::catch_unwind;
 use std::ptr;
-use std::slice::{from_raw_parts, from_raw_parts_mut};
+use std::slice::from_raw_parts;
+use std::slice::from_raw_parts_mut;
 
 use fallible_streaming_iterator::FallibleStreamingIterator;
 
-use crate::error::{check, error_from_sqlite_code, Error};
+use crate::errmsg_to_string;
+use crate::error::check;
+use crate::error::error_from_sqlite_code;
+use crate::error::Error;
 use crate::ffi;
 use crate::hooks::Action;
 use crate::types::ValueRef;
-use crate::{errmsg_to_string, Connection, Name, Result, MAIN_DB};
+use crate::Connection;
+use crate::Name;
+use crate::Result;
+use crate::MAIN_DB;
 
 // https://sqlite.org/session.html
 
@@ -768,11 +780,17 @@ mod test {
 
     use fallible_streaming_iterator::FallibleStreamingIterator;
     use std::io::Read;
-    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::atomic::AtomicBool;
+    use std::sync::atomic::Ordering;
 
-    use super::{Changeset, ChangesetIter, ConflictAction, ConflictType, Session};
+    use super::Changeset;
+    use super::ChangesetIter;
+    use super::ConflictAction;
+    use super::ConflictType;
+    use super::Session;
     use crate::hooks::Action;
-    use crate::{Connection, Result};
+    use crate::Connection;
+    use crate::Result;
 
     fn one_changeset_insert() -> Result<Changeset> {
         let db = Connection::open_in_memory()?;

@@ -2,17 +2,28 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-use crate::actions::ActionSequence;
-use crate::capabilities::{
-    BrowserCapabilities, Capabilities, CapabilitiesMatching, SpecNewSessionParameters,
-};
-use crate::common::{
-    Credentials, Date, FrameId, LocatorStrategy, ShadowRoot, WebElement, MAX_SAFE_INTEGER,
-};
-use crate::error::{ErrorStatus, WebDriverError, WebDriverResult};
-use crate::httpapi::{Route, VoidWebDriverExtensionRoute, WebDriverExtensionRoute};
 use crate::Parameters;
-use serde::de::{self, Deserialize, Deserializer};
+use crate::actions::ActionSequence;
+use crate::capabilities::BrowserCapabilities;
+use crate::capabilities::Capabilities;
+use crate::capabilities::CapabilitiesMatching;
+use crate::capabilities::SpecNewSessionParameters;
+use crate::common::Credentials;
+use crate::common::Date;
+use crate::common::FrameId;
+use crate::common::LocatorStrategy;
+use crate::common::MAX_SAFE_INTEGER;
+use crate::common::ShadowRoot;
+use crate::common::WebElement;
+use crate::error::ErrorStatus;
+use crate::error::WebDriverError;
+use crate::error::WebDriverResult;
+use crate::httpapi::Route;
+use crate::httpapi::VoidWebDriverExtensionRoute;
+use crate::httpapi::WebDriverExtensionRoute;
+use serde::de::Deserialize;
+use serde::de::Deserializer;
+use serde::de::{self};
 use serde_json::Value;
 
 #[derive(Debug, PartialEq)]
@@ -952,7 +963,8 @@ mod tests {
     use crate::capabilities::SpecNewSessionParameters;
     use crate::common::ELEMENT_KEY;
     use crate::test::assert_de;
-    use serde_json::{self, json};
+    use serde_json::json;
+    use serde_json::{self};
 
     #[test]
     fn test_json_actions_parameters_missing_actions_field() {
@@ -1459,26 +1471,32 @@ mod tests {
 
     #[test]
     fn test_json_permission_descriptor_invalid_type() {
-        assert!(serde_json::from_value::<SetPermissionParameters>(
-            json!({"descriptor": "test", "state": "granted"})
-        )
-        .is_err());
+        assert!(
+            serde_json::from_value::<SetPermissionParameters>(
+                json!({"descriptor": "test", "state": "granted"})
+            )
+            .is_err()
+        );
     }
 
     #[test]
     fn test_json_permission_state_invalid_type() {
-        assert!(serde_json::from_value::<SetPermissionParameters>(
-            json!({"descriptor": {"name": "push"}, "state": 3})
-        )
-        .is_err());
+        assert!(
+            serde_json::from_value::<SetPermissionParameters>(
+                json!({"descriptor": {"name": "push"}, "state": 3})
+            )
+            .is_err()
+        );
     }
 
     #[test]
     fn test_json_permission_state_invalid_value() {
-        assert!(serde_json::from_value::<SetPermissionParameters>(
-            json!({"descriptor": {"name": "push"}, "state": "invalid"})
-        )
-        .is_err());
+        assert!(
+            serde_json::from_value::<SetPermissionParameters>(
+                json!({"descriptor": {"name": "push"}, "state": "invalid"})
+            )
+            .is_err()
+        );
     }
 
     #[test]
@@ -1803,7 +1821,8 @@ mod tests {
 
     #[test]
     fn test_webauthn_json_credential() {
-        use base64::{engine::general_purpose::URL_SAFE, Engine};
+        use base64::Engine;
+        use base64::engine::general_purpose::URL_SAFE;
 
         let encoded_string = URL_SAFE.encode(b"hello internet~");
         let params = Credentials {

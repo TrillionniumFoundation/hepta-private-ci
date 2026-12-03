@@ -1,7 +1,12 @@
 //! Tracing and profiling functions. Error and warning log.
 
 use std::borrow::Cow;
-use std::ffi::{c_char, c_int, c_uint, c_void, CStr, CString};
+use std::ffi::c_char;
+use std::ffi::c_int;
+use std::ffi::c_uint;
+use std::ffi::c_void;
+use std::ffi::CStr;
+use std::ffi::CString;
 use std::marker::PhantomData;
 use std::mem;
 use std::panic::catch_unwind;
@@ -9,7 +14,9 @@ use std::ptr;
 use std::time::Duration;
 
 use super::ffi;
-use crate::{Connection, StatementStatus, MAIN_DB};
+use crate::Connection;
+use crate::StatementStatus;
+use crate::MAIN_DB;
 
 /// Set up the process-wide SQLite error logging callback.
 ///
@@ -252,10 +259,13 @@ mod test {
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
     #[cfg(not(all(target_family = "wasm", target_os = "unknown")))]
-    use std::sync::{LazyLock, Mutex};
+    use std::sync::LazyLock;
+    #[cfg(not(all(target_family = "wasm", target_os = "unknown")))]
+    use std::sync::Mutex;
     use std::time::Duration;
 
-    use crate::{Connection, Result};
+    use crate::Connection;
+    use crate::Result;
 
     #[cfg(not(all(target_family = "wasm", target_os = "unknown")))]
     #[test]
@@ -312,7 +322,8 @@ mod test {
 
     #[test]
     pub fn trace_v2() -> Result<()> {
-        use super::{TraceEvent, TraceEventCodes};
+        use super::TraceEvent;
+        use super::TraceEventCodes;
         use std::borrow::Borrow;
         use std::cmp::Ordering;
 

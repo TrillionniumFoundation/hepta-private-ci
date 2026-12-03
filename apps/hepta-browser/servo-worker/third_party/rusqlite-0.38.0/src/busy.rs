@@ -1,12 +1,15 @@
 //! Busy handler (when the database is locked)
-use std::ffi::{c_int, c_void};
+use std::ffi::c_int;
+use std::ffi::c_void;
 use std::mem;
 use std::panic::catch_unwind;
 use std::ptr;
 use std::time::Duration;
 
 use crate::ffi;
-use crate::{Connection, InnerConnection, Result};
+use crate::Connection;
+use crate::InnerConnection;
+use crate::Result;
 
 impl Connection {
     /// Set a busy handler that sleeps for a specified amount of time when a
@@ -83,8 +86,12 @@ mod test {
     #[cfg(all(target_family = "wasm", target_os = "unknown"))]
     use wasm_bindgen_test::wasm_bindgen_test as test;
 
-    use crate::{Connection, ErrorCode, Result, TransactionBehavior};
-    use std::sync::atomic::{AtomicBool, Ordering};
+    use crate::Connection;
+    use crate::ErrorCode;
+    use crate::Result;
+    use crate::TransactionBehavior;
+    use std::sync::atomic::AtomicBool;
+    use std::sync::atomic::Ordering;
 
     #[cfg_attr(
         all(target_family = "wasm", target_os = "unknown"),

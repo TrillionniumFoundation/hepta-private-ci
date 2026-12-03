@@ -1,5 +1,7 @@
-use super::{Type, Value};
-use crate::types::{FromSqlError, FromSqlResult};
+use super::Type;
+use super::Value;
+use crate::types::FromSqlError;
+use crate::types::FromSqlResult;
 
 /// A non-owning [dynamic type value](http://sqlite.org/datatype3.html). Typically, the
 /// memory backing this value is owned by SQLite.
