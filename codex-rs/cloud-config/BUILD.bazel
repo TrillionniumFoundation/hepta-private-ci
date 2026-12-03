@@ -4,6 +4,6 @@ codex_rust_crate(
     name = "cloud-config",
     build_script_compile_data = ["//hia:cargo_build.rs"],
     build_script_data = ["//hia:build_inputs"],
-    compile_data = ["//hia:datetime_deadline.rs"],
+    compile_data = ["//hia:datetime_deadline.rs", "//hia:datetime_order.rs"],
     crate_name = "codex_cloud_config",
 )

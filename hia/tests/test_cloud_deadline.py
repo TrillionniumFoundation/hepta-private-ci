@@ -12,6 +12,7 @@ import time
 import traceback
 
 sys.dont_write_bytecode = True
+from datetime_order_custody import cloud_caller_projection, historical_native_count
 from cloud_deadline_cases import deadline_cases
 from datetime_calendar_oracle.custody import binding, compile_original, require
 from test_datetime_calendar import identity
@@ -39,7 +40,7 @@ def qualify(args, report):
                       ("build.py", "build_driver_sha256"), ("cargo_build.rs", "cargo_helper_sha256")]:
         require(binding(ROOT / "hia" / name)["sha256"] == build[key], "native build input differs")
     require(build["toolchain"] == lock and set(build["modules"]) == set(lock["modules"])
-            and len(lock["modules"]) == contract["production_native_modules"],
+            and historical_native_count(ROOT, lock) == contract["production_native_modules"],
             "complete production module catalog differs")
     for name, module in build["modules"].items():
         require(binding(ROOT / f"hia/{name}.hepta")["sha256"] == module["source_sha256"],
@@ -66,7 +67,8 @@ def qualify(args, report):
     original = subprocess.check_output(["git", "-C", str(args.original_repo), "show",
                                         contract["reference_commit"] + ":" + caller_path])
     current = (ROOT / caller_path).read_bytes()
-    for label, raw in [("original", original), ("current", current)]:
+    projected_current = cloud_caller_projection(ROOT, current)
+    for label, raw in [("original", original), ("current", projected_current)]:
         expected = contract["caller"][label]
         require(len(raw) == expected["bytes"] and hashlib.sha256(raw).hexdigest() == expected["sha256"],
                 label + " complete production source differs")
@@ -112,6 +114,8 @@ def qualify(args, report):
     require(len(chrono) == 1, "original compile has no unique Chrono library")
     chrono = Path(chrono[0]).resolve(strict=True)
     require(chrono.is_relative_to(args.output / "target"), "original library escaped its fresh target")
+    from datetime_order_replay import qualify_order
+    report["order_replay"] = qualify_order(ROOT, args.build, build, args.rustc, chrono, args.output, current)
     cases = deadline_cases()
     raw = b"".join(struct.pack("<5Q", *row) for row in cases)
     require(len(cases) == contract["input_cases"] and hashlib.sha256(raw).hexdigest() == contract["input_sha256"],

@@ -1,0 +1,66 @@
+{
+  "schema": "codex.hia.datetime-order-custody.v1",
+  "base_commit": "4591f32866a980f9d82295f491d121ac0f1ae14d",
+  "compiler_revision": "0de5657a80f96b138525ac7ee9ce11712a83a10d",
+  "compiler_sha256": "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273",
+  "historical_module_count": 42,
+  "current_module_count": 43,
+  "added_module": "datetime_order",
+  "historical_toolchain": {
+    "bytes": 1366,
+    "sha256": "b4d6b09bf8693dbc332123c6f52498fe3cea30e582327b39f2fd30b66f5c5207"
+  },
+  "current_toolchain": {
+    "bytes": 1388,
+    "sha256": "0b0557172dcca3f51f9a7c33b1d045c4866998192b1eeee891d71c4dda1d0e3f"
+  },
+  "toolchain_splice": {
+    "old": "    \"datetime_units\"\n",
+    "new": "    \"datetime_units\",\n    \"datetime_order\"\n"
+  },
+  "historical_cache_caller": {
+    "bytes": 9488,
+    "sha256": "539c7899aa87a62da25f86906191f5862acc13f518b65fe9a72f1e59732ab158"
+  },
+  "current_cache_caller": {
+    "bytes": 10289,
+    "sha256": "4ee7ca44b4db3b4539808870fa7bef98c326780404188c3d48caf863d116debe"
+  },
+  "cache_caller_splices": [
+    {
+      "old": "",
+      "new": "#[cfg(feature = \"hia-native\")]\n#[path = \"../../../hia/datetime_order.rs\"]\nmod hia_datetime_order;\n\n"
+    },
+    {
+      "old": "        if cache_file.signed_payload.expires_at <= Utc::now() {\n",
+      "new": "        let now = Utc::now();\n        #[cfg(feature = \"hia-native\")]\n        let expired = {\n            let expires = &cache_file.signed_payload.expires_at;\n            let ordering = hia_datetime_order::compare(\n                expires.timestamp(),\n                expires.timestamp_subsec_nanos(),\n                now.timestamp(),\n                now.timestamp_subsec_nanos(),\n            )\n            .ok_or_else(|| {\n                CacheLoadStatus::CacheParseFailed(\n                    \"Native UTC comparison rejected a typed timestamp\".to_string(),\n                )\n            })?;\n            !ordering.is_gt()\n        };\n        #[cfg(not(feature = \"hia-native\"))]\n        let expired = cache_file.signed_payload.expires_at <= now;\n        if expired {\n"
+    }
+  ],
+  "original_cache_tests": {
+    "bytes": 6947,
+    "sha256": "eb7644e0d30bcaab02d60d28bee92c73d58fbff4c3d7be1039215bb82ddf567d"
+  },
+  "source": {
+    "bytes": 4832,
+    "sha256": "e6e0925604400aafc323b5d734d458fc7adab4e1d5b979838814352ed813c5cb"
+  },
+  "transport": {
+    "bytes": 1739,
+    "sha256": "26a620c690331eff0d211de1487200a2c1099e9fbd314b922fd35fbae074603d"
+  },
+  "core_sha256": "5d06218f30c081057a5586ec7a8f2404e1b96dca7c9ed9403b8599547e4cf361",
+  "object_sha256": "0516158a1b36bfb8bc1128e5fed49079b214cc447d4877604c24c0173b268ac8",
+  "archive_sha256": "eda63d6c03bbb4bafc02c7dc2eb5918bef957291ed30854ffec7dea3bb064599",
+  "cases": 2532,
+  "input": {
+    "bytes": 114998,
+    "sha256": "40b1df7ead565984cfc826027d721af1cfdcbdc60f3054e3f5f18fa2b79a530f"
+  },
+  "reference_output": {
+    "bytes": 60768,
+    "sha256": "e896d22d728faa0f2002c7e674665f2fa79d01a7c90cde87426e316b368accbd"
+  },
+  "component_evidence_ledger_sha256": "b44273dbc637ccb0399f6fee575ca33f37cb2ca05b6394bd6261517bc9e4e415",
+  "full_owner_qualified": false,
+  "chrono_removed": false
+}

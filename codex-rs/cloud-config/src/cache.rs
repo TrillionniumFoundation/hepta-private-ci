@@ -25,6 +25,10 @@ use tokio::fs;
 #[path = "../../../hia/datetime_deadline.rs"]
 mod hia_datetime_deadline;
 
+#[cfg(feature = "hia-native")]
+#[path = "../../../hia/datetime_order.rs"]
+mod hia_datetime_order;
+
 const CLOUD_CONFIG_BUNDLE_CACHE_VERSION: u32 = 1;
 pub(super) const CLOUD_CONFIG_BUNDLE_CACHE_FILENAME: &str = "cloud-config-bundle-cache.json";
 const CLOUD_CONFIG_BUNDLE_CACHE_TTL: Duration = Duration::from_secs(60 * 60);
@@ -104,7 +108,26 @@ impl CloudConfigBundleCache {
             return Err(CacheLoadStatus::CacheIdentityMismatch);
         }
 
-        if cache_file.signed_payload.expires_at <= Utc::now() {
+        let now = Utc::now();
+        #[cfg(feature = "hia-native")]
+        let expired = {
+            let expires = &cache_file.signed_payload.expires_at;
+            let ordering = hia_datetime_order::compare(
+                expires.timestamp(),
+                expires.timestamp_subsec_nanos(),
+                now.timestamp(),
+                now.timestamp_subsec_nanos(),
+            )
+            .ok_or_else(|| {
+                CacheLoadStatus::CacheParseFailed(
+                    "Native UTC comparison rejected a typed timestamp".to_string(),
+                )
+            })?;
+            !ordering.is_gt()
+        };
+        #[cfg(not(feature = "hia-native"))]
+        let expired = cache_file.signed_payload.expires_at <= now;
+        if expired {
             return Err(CacheLoadStatus::CacheExpired);
         }
 
