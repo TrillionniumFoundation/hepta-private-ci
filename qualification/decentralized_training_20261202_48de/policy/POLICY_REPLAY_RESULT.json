@@ -1,0 +1,104 @@
+{
+  "profile": "published-wsp-known-mdp-replay-and-local-policy-repair-v1",
+  "source_sha256": "e5056435c26f6e15a99f25d082894f7834ef23928aa9195a39de82326558a3ac",
+  "upstream": {
+    "repo": "https://github.com/LAVA-LAB/COOL-MC",
+    "commit": "4788369830edb55a2bed65ca9126dab53d3b4139",
+    "paper": "https://arxiv.org/abs/2611.11604",
+    "git_blobs": {
+      "frozen_lake.prism": "52ad4872760e5e1d9669ed24b5780e551c72c691",
+      "frozen_lake_wsp.md": "252155d3a9bbe6bab2435a8b6327a499d9760ea4",
+      "wsp_step1.json": "8b749aa9c3e28753d04a425be8dda9b773b15a19",
+      "wsp_mc.json": "47c4d27a91f640c1ebe5f2f545931dd4ebcea371",
+      "command.txt": "84e8d3b61c8d88dee12970c8006bb8c14ef5e780"
+    },
+    "sha256": {
+      "frozen_lake.prism": "a97f5696c37902719da16570576ba9b1eee6ca8394a960eb008614817d2d556a",
+      "frozen_lake_wsp.md": "82e05358803230dc709d11fd83c320b8a6089d408ca62e3e5c23fb5af9d1ca7f",
+      "wsp_step1.json": "2e3ca3d512c8a941225b033eaffc60a76ce8db2c029b978aea6c1b7b81e74acb",
+      "wsp_mc.json": "5cee5d78b71e00d460ab805a7a3d7c98f00f1dd9611bcfe27667752ac2ef66a0",
+      "command.txt": "acdb3d20a2e147c4e5fca39937bb71bf38488eed46a34e6cabfb395a121e47c6"
+    }
+  },
+  "scope": {
+    "actual_published_checkpoint_replayed": true,
+    "paper_llm_calls_repeated": false,
+    "storm_executed": false,
+    "hepta_production_model_executed": false,
+    "synthetic_fault_injected_by_this_reproduction": true,
+    "fault_site_supplied_not_automatically_localized": true,
+    "gradients_used": false,
+    "gpu_used": false,
+    "authorizes_pouw_credit": false
+  },
+  "model": {
+    "states": 17,
+    "state_action_rows_checked": 68,
+    "weight_count": 100,
+    "action_abi": [
+      "a0_left",
+      "a1_down",
+      "a2_right",
+      "a3_up"
+    ],
+    "control": "33/100",
+    "probability_goal_exact": "68523329/83337029",
+    "probability_goal_float": 0.8222434831460095,
+    "upstream_reported_probability": 0.8222313071917768,
+    "absolute_difference_from_upstream": 1.2175954232640507e-05,
+    "paper_probability_tolerance": 0.0001,
+    "two_transition_constructions_agree_exactly": true,
+    "all_state_bellman_optimality_verified": true,
+    "policy": [
+      0,
+      3,
+      3,
+      3,
+      0,
+      0,
+      0,
+      3,
+      3,
+      1,
+      0,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0
+    ]
+  },
+  "new_fault_and_repair": {
+    "changed_state": 8,
+    "fault_action": "a1_down",
+    "damaged_probability_exact": "4591063043/19927824857",
+    "damaged_probability_float": 0.2303845540567017,
+    "continuation_greedy_action": "a3_up",
+    "repair_choice_inputs": "Repair action and amplitude use only the damaged checkpoint and known MDP. The original checkpoint constructs the fault and assesses initial/final policy.",
+    "repair_amplitude": "11",
+    "repair_output_weight_count_relative_damaged": 3,
+    "final_output_weight_count_relative_original": 6,
+    "repaired_probability_exact": "68523329/83337029",
+    "repaired_probability_float": 0.8222434831460095,
+    "original_state8_action_margin": "10",
+    "repaired_state8_action_margin": "1",
+    "all_states_policy_and_reachability_restored": true,
+    "other_states_with_changed_reachability_under_fault": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      9,
+      10,
+      13,
+      14
+    ],
+    "all_other_state_logits_unchanged": true,
+    "all_other_state_policy_actions_unchanged": true
+  },
+  "wall_ns": 101505314,
+  "cpu_ns": 101498880
+}

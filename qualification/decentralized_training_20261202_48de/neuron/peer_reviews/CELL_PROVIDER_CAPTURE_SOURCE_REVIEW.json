@@ -1,0 +1,102 @@
+{
+  "schema": "independent-source-review-v1",
+  "reviewer": "neuron_circuit",
+  "commit": "899e733296aafa336d53933cfb497956d3e4740c",
+  "mutated_source": false,
+  "native_compilation_or_tests_run": false,
+  "files": {
+    "codex-rs/hepta-agentd/src/cell_provider_capture.rs": {
+      "git_blob": "ed3471011d4985846e708afe3e7180fdf5a46d6d",
+      "sha256": "cbeef57bf735cfdb45727bf5c55aaa30ecb859de89f02ec486e3129aa30d8a6b",
+      "bytes": 3692
+    },
+    "codex-rs/hepta-agentd/src/cell_evidence_runtime.rs": {
+      "git_blob": "2fa379493b2fbc3277dc42ab2de697e07c9f3644",
+      "sha256": "d65c8ea45d1ff7825ae241e97648d9e948c77e8608b26021a7e0f8de7f218813",
+      "bytes": 8462
+    },
+    "codex-rs/hepta-agentd/src/config.rs": {
+      "git_blob": "104db51fba50a9efa7a2e655b849e6488e7348e0",
+      "sha256": "dc0f43773b59061e06f8df498037df50fac117f6dd61cf8c008c3d22dcc0e53a",
+      "bytes": 26370
+    },
+    "codex-rs/hepta-agentd/src/runtime.rs": {
+      "git_blob": "13b53e90f8c53695e8667794dd68ea6e392850ef",
+      "sha256": "9e04aff424e171f790744a06b26a43a6c2d5e5f20e1bb1cb1a78c228944c0842",
+      "bytes": 22254
+    },
+    "codex-rs/hepta-agentd/src/app_runtime.rs": {
+      "git_blob": "802d42e2b81c2df3f839e080898dd66fac4bf9d2",
+      "sha256": "333766ee2186265efc15f97803a1b318decef265bc8b198dabb3cb520faef0a5",
+      "bytes": 10947
+    },
+    "codex-rs/ext/extension-api/src/cell_capture.rs": {
+      "git_blob": "22e483f4d155872754708634168b0dfc48aa2b35",
+      "sha256": "4a029542e5794a272946195dd95c80d5ca6fdd481130f967166c40b152a964e0",
+      "bytes": 2111
+    },
+    "codex-rs/ext/extension-api/src/registry.rs": {
+      "git_blob": "4ad0920b02daa12c38caca3e44c6c65d3f0be3df",
+      "sha256": "a020fd05e66dd313e2626024d65506ba9bde969e6c04b0479d4df25357d93a3a",
+      "bytes": 12692
+    },
+    "codex-rs/app-server/src/lib.rs": {
+      "git_blob": "084fc918df07417d55a942b6b73ce33e0343ac3f",
+      "sha256": "6cbcadd780c57bb2bea56a0a76fcc3aa0e798961e0ac27460d78f2f6c1c1d46c",
+      "bytes": 79551
+    },
+    "codex-rs/app-server/src/extensions.rs": {
+      "git_blob": "61606fe94e5a336c702b7c120db7ccb30d25c379",
+      "sha256": "f005194184cc2d7cd26cf0bbfab4f6651205862f61021d064f0d5ff50fda1e9d",
+      "bytes": 33597
+    },
+    "codex-rs/core/src/model_provider_policy/cell_capture.rs": {
+      "git_blob": "a395c32a92e671a20193b9c333b8fbd93bb8f3bb",
+      "sha256": "ccb7430be4d5c2f14c2883233ae0b8b38b05b66aa4dcd39aae62a64b670dd7be",
+      "bytes": 5804
+    },
+    "codex-rs/core/src/model_provider_policy/attempt_owner.rs": {
+      "git_blob": "2f328b1a5bf73014888f754664e4f1930df2e3d5",
+      "sha256": "c0d86430c1b38a1f4b80962b29044673b9178fbe650dd2874693db9143522bfe",
+      "bytes": 5215
+    },
+    "codex-rs/core/src/client.rs": {
+      "git_blob": "523c202b2addad8fd4fc829325c06a5ca337d7f6",
+      "sha256": "056d4925e9452c0208304958bbe53f197f84e8313942b3422d0d4f6f28a5018f",
+      "bytes": 164919
+    },
+    "codex-rs/core/src/session/mod.rs": {
+      "git_blob": "aa45a5f0e523a306082e66314d5c67bc1f78cc60",
+      "sha256": "9b7078b9b000e256ffdd9aa0c4711fdd2172d9ce7784f8a79389f408630fb2cb",
+      "bytes": 215982
+    },
+    "codex-rs/core/src/session/step_context.rs": {
+      "git_blob": "6cd0ce532a8b5a1b51dca88af4d28219d008dbe7",
+      "sha256": "12539238db9d8825706da024233dd3486b70a573e2bfcaff81c1cce686478017",
+      "bytes": 2818
+    },
+    "codex-rs/core/src/session/turn.rs": {
+      "git_blob": "d8870b4b9284bcda7c6b025167099275269ba5c4",
+      "sha256": "5b36b99d9bd1c541bde7f00d823f1ec72d3023d7c522db3fbdf091a11b8f4616",
+      "bytes": 132842
+    },
+    "codex-rs/core/tests/suite/model_provider_policy_cell_capture_tests.rs": {
+      "git_blob": "36c483bea9c1845b0a8c7c24db9e4fb71da64d9a",
+      "sha256": "1dca5ab0bf879f346e9ed13baa9477abbc8f0b2924ceb527a12abe7aea404fff",
+      "bytes": 11825
+    }
+  },
+  "findings": [
+    "Configuration checks Arc::ptr_eq for the handle versus the actual configured bootstrap; both owner/source builders refuse repeated registration. Runtime stores source once and registry exposes only cloning of the same Arc.",
+    "StepContext fixes selection/source and a fresh sampling-step nonce; PendingCellCapture is non-Clone and taken once. Resolve compares the complete original request through the sealed capsule.",
+    "HTTP capture resolves after lease admission and before the existing consuming final-use guard. Authentication retry constructs a fresh attempt and fresh pending read. No new asynchronous capture wait was added after the final guard.",
+    "WebSocket capture resolves after the actual connection is selected and borrowed for the send. Prewarm generate=false skips capture; reconnect/fallback uses fresh attempt construction.",
+    "No concrete source-substitution or attempt-reuse defect found by this scoped source review; no compilation or test run by this reviewer."
+  ],
+  "limits": [
+    "CapturedCellPreSend is only private attempt memory. It is not a training row, consent, publish permission, physical-send receipt, or completed teacher trajectory.",
+    "A trusted native CellCaptureSourceV1 implementation remains responsible for enrollment. A capsule from a different journal cannot itself prove the embedding chose an authorized owner.",
+    "Source fence is fixed for one selected thread/turn; this does not supply ongoing source advancement or a long-lived online-learning owner.",
+    "No freshness-through-send guarantee: a source observation before final provider guard is not an atomic source frontier lock across transport."
+  ]
+}

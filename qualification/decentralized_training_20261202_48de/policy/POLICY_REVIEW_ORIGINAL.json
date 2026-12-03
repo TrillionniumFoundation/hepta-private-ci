@@ -1,0 +1,116 @@
+{
+  "reviewed_script_sha256": "c0f9f47ab53f9e48bdff58ebc39d010ec7be7325fb85ea313228f61a5da401da",
+  "transition_rows_equal": 68,
+  "float32_logits_checked": 204,
+  "numpy": "2.3.5",
+  "pytorch_or_storm_executed": false,
+  "fp32_scope": "Small integer raw-pos network. NumPy binary32 plus exact representability bound, not full upstream runtime or preprocessors.",
+  "fp32_records": [
+    {
+      "model": "original",
+      "maximum_absolute_sum_bound": "1440",
+      "state8_logits": [
+        "0",
+        "0",
+        "0",
+        "10"
+      ],
+      "state8_action_margin": "10"
+    },
+    {
+      "model": "damaged",
+      "maximum_absolute_sum_bound": "1440",
+      "state8_logits": [
+        "0",
+        "20",
+        "0",
+        "10"
+      ],
+      "state8_action_margin": "10"
+    },
+    {
+      "model": "repaired",
+      "maximum_absolute_sum_bound": "1440",
+      "state8_logits": [
+        "0",
+        "20",
+        "0",
+        "21"
+      ],
+      "state8_action_margin": "1"
+    }
+  ],
+  "repair_q_values": [
+    "610611384719/3985564971400",
+    "4591063043/19927824857",
+    "909099005843/3985564971400",
+    "610611384719/1992782485700"
+  ],
+  "repair_choice": 3,
+  "repair_amplitude": "11",
+  "final_policy_and_values_equal_original_all_states": true,
+  "repair_only_changed_weights": 3,
+  "final_changed_weights_relative_original": [
+    [
+      1,
+      1,
+      7,
+      0.0,
+      20.0
+    ],
+    [
+      1,
+      1,
+      8,
+      10.0,
+      -30.0
+    ],
+    [
+      1,
+      1,
+      9,
+      -20.0,
+      0.0
+    ],
+    [
+      1,
+      3,
+      7,
+      -10.0,
+      1.0
+    ],
+    [
+      1,
+      3,
+      8,
+      -10.0,
+      -32.0
+    ],
+    [
+      1,
+      3,
+      9,
+      10.0,
+      21.0
+    ]
+  ],
+  "fault_site_is_supplied_by_experiment_not_discovered": true,
+  "other_states_with_changed_reachability_under_local_fault": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    9,
+    10,
+    13,
+    14
+  ],
+  "closed_class_least_solution_controls": 2,
+  "text_fixes": [
+    "Original checkpoint only used for post-hoc comparison is literally too strong: it constructs the damaged network and establishes initial optimality. Repair choice itself does not use the original policy answer.",
+    "Distinguish local logits/actions from long-horizon values and perturbation robustness: state8 action margin falls from10 to1; final edit is6 coefficients relative original,3 relative damaged.",
+    "Fault localization is provided as state8; this does not establish automatic error localization."
+  ]
+}
