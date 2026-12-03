@@ -3,6 +3,7 @@
 //! not empirical facts established by this library.
 pub mod checked_ratio;
 #[cfg(test)]
+#[path = "controls_tests.rs"]
 mod controls;
 pub mod guard;
 pub mod input;
