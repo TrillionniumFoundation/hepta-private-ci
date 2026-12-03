@@ -2,7 +2,6 @@ use std::fs;
 use std::fs::File;
 use std::fs::OpenOptions;
 use std::io::Read;
-use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -46,6 +45,11 @@ use crate::cognitive_model::SourceEventId;
 use crate::cognitive_model::SourceRevisionId;
 use crate::cognitive_path::canonical_path_without_redirection;
 use crate::framing::frame_part;
+
+#[path = "cognitive_store_publication.rs"]
+mod publication;
+pub use publication::CognitiveRecoveryGrantProvider;
+pub use publication::CognitiveRecoveryPublication;
 
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
@@ -1592,63 +1596,7 @@ pub(crate) fn publish_active_database(
     root: &Path,
     database: &Path,
 ) -> Result<(), CognitiveStoreError> {
-    if database.parent() != Some(root) {
-        return Err(CognitiveStoreError::Invalid(
-            "recovered cognitive database must remain in the private root".to_string(),
-        ));
-    }
-    let file_name = database
-        .file_name()
-        .and_then(|value| value.to_str())
-        .filter(|value| valid_recovered_database_filename(value))
-        .ok_or_else(|| {
-            CognitiveStoreError::Invalid(
-                "recovered cognitive database has an invalid generation name".to_string(),
-            )
-        })?;
-    let pointer = root.join(COGNITIVE_ACTIVE_DB_POINTER);
-    let generation = file_name
-        .strip_prefix(COGNITIVE_RECOVERED_DB_PREFIX)
-        .and_then(|value| value.strip_suffix(".sqlite3"))
-        .unwrap_or("invalid");
-    let temporary = root.join(format!(
-        "{COGNITIVE_ACTIVE_DB_POINTER}.tmp-{}-{}",
-        std::process::id(),
-        &generation[..generation.len().min(16)]
-    ));
-
-    #[cfg(unix)]
-    let mut file = {
-        use std::os::unix::fs::OpenOptionsExt;
-        OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .mode(0o600)
-            .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW)
-            .open(&temporary)
-            .map_err(unavailable)?
-    };
-    #[cfg(not(unix))]
-    let mut file = OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .open(&temporary)
-        .map_err(unavailable)?;
-
-    let result = (|| {
-        file.write_all(file_name.as_bytes()).map_err(unavailable)?;
-        file.write_all(b"\n").map_err(unavailable)?;
-        file.sync_all().map_err(unavailable)?;
-        fs::rename(&temporary, &pointer).map_err(unavailable)?;
-        File::open(root)
-            .and_then(|directory| directory.sync_all())
-            .map_err(unavailable)?;
-        Ok(())
-    })();
-    if result.is_err() {
-        let _ = fs::remove_file(&temporary);
-    }
-    result
+    publication::PreparedActiveDatabase::prepare(root, database)?.publish()
 }
 
 fn create_private_directory(path: &Path) -> Result<PathBuf, CognitiveStoreError> {

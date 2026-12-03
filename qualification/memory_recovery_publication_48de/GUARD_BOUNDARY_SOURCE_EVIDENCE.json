@@ -1,0 +1,223 @@
+{
+  "schema": "hepta.recovery-publication.source-boundary.v1",
+  "git_head": "01d04b0a2e17b63d02768991135b8566b8dc85ad",
+  "base": "f9badfbb39878ba16c9364b96363da2fe2774092",
+  "rust_compilation_executed_by_author": false,
+  "rust_tests_executed_by_author": false,
+  "files": {
+    "codex-rs/hepta-contracts/src/final_use_store.rs": {
+      "sha256": "9132be56e1be0d8df26651d80ad0d10dd970408bdfccca0f2b73d9573279d298",
+      "lines": 515,
+      "anchors": {
+        "pub(super) struct Store": [
+          80
+        ],
+        "fn open_inner": [
+          133
+        ],
+        "lock.try_lock()": [
+          143
+        ],
+        "fn prepare_directory": [
+          390,
+          446,
+          454
+        ],
+        "fn open_private": [
+          421,
+          450,
+          458
+        ]
+      }
+    },
+    "codex-rs/hepta-contracts/src/final_use.rs": {
+      "sha256": "0c15ccb2541340cf48a790fdb2019334859f5bb36d984453bd57b4177bac14aa",
+      "lines": 1027,
+      "anchors": {
+        "pub fn open_state_dir(": [
+          345
+        ],
+        "pub fn open_state_dir_with_clock(": [
+          362
+        ],
+        "pub fn open_state_dir_with_trust(": [
+          397
+        ],
+        "pub fn open_state_dir_with_issuer_keys(": [
+          438
+        ],
+        "pub fn update_revocations(": [
+          528
+        ],
+        "pub fn claim(": [
+          563
+        ],
+        "pub fn with_verified_effect": [
+          688
+        ],
+        "fn enter_verified_effect(": [
+          718
+        ],
+        "fn validate_live(": [
+          949
+        ]
+      }
+    },
+    "codex-rs/hepta-contracts/src/final_use_tests.rs": {
+      "sha256": "ed0576ebdc3424fe6f6db4f3d6b5ad5a8688052714d9c104c467799530944371",
+      "lines": 890,
+      "anchors": {
+        "fn replay_state_survives_owner_restart_and_prevents_concurrent_owners": [
+          649
+        ],
+        "fn killed_owner_releases_lock_but_keeps_claim": [
+          705
+        ]
+      }
+    },
+    "codex-rs/hepta-contracts/src/final_use_control.rs": {
+      "sha256": "d4908606c294a85fb3c01a7793c284adbf59948b936eb297079ef1480c971d6d",
+      "lines": 1305,
+      "anchors": {
+        "pub fn refresh_authority_from_feed": [
+          611
+        ],
+        "pub fn apply(": [
+          564
+        ]
+      }
+    },
+    "codex-rs/hepta-memory/src/production_writer.rs": {
+      "sha256": "4b0c6e6a4aa27003d9d9bb4e2bc6951805c7af3c3b545945b624378093538b69",
+      "lines": 4113,
+      "anchors": {
+        "pub trait ProductionAuthorityVerifier": [
+          282
+        ],
+        "impl<F> ProductionAuthorityVerifier": [
+          290
+        ],
+        "pub async fn open_with_live_verifier": [
+          641
+        ],
+        "pub fn cognitive_mutation_capability": [
+          667
+        ]
+      }
+    },
+    "codex-rs/hepta-memory/src/cognitive_store.rs": {
+      "sha256": "40da8c5130472db8cd527ce66c720541cd675a8ad207b702dbff7f5a78f76412",
+      "lines": 1633,
+      "anchors": {
+        "pub(crate) fn acquire_exclusive": [
+          292
+        ],
+        "pub(crate) fn publish_active_database": [
+          1595
+        ]
+      }
+    },
+    "codex-rs/hepta-memory/src/cognitive_store_recovery.rs": {
+      "sha256": "09e454096281aea89bf73ebeedd01b98e1ef944cd914bd3d8c4f90694d80c6f8",
+      "lines": 706,
+      "anchors": {
+        "pub async fn open_with_recovery<": [
+          130
+        ],
+        "pub async fn open_with_recovery_guarded": [
+          153
+        ],
+        "let exclusive_guard =": [
+          204
+        ],
+        "_open_guard:": [
+          341
+        ],
+        "fn reconcile_failed_recovery_candidate": [
+          357
+        ]
+      }
+    },
+    "codex-rs/hepta-memory/src/cognitive_store_publication.rs": {
+      "sha256": "b37362090c4e0178285c910c3692a0c127f4bccc4e77c9c91b372d168644d5de",
+      "lines": 213,
+      "anchors": {
+        "pub trait CognitiveRecoveryGrantProvider": [
+          33
+        ],
+        "pub struct CognitiveRecoveryPublication": [
+          43
+        ],
+        "with_verified_effect": [
+          111
+        ],
+        "pub(super) fn publish(self)": [
+          193
+        ],
+        "impl Drop for PreparedActiveDatabase": [
+          205
+        ]
+      }
+    },
+    "codex-rs/hepta-memory/src/cognitive_store_publication_tests.rs": {
+      "sha256": "2aae66719f04b4cabb149ef87c9bee002a3b2ab23d876ea2533b99708bead97d",
+      "lines": 405,
+      "anchors": {
+        "async fn verifier_only_recovery": [
+          239
+        ],
+        "async fn guarded_recovery_fences": [
+          269
+        ],
+        "async fn revoked_or_mismatched": [
+          293
+        ],
+        "async fn recovery_publication_nonce": [
+          312
+        ],
+        "async fn guarded_post_rename": [
+          326
+        ],
+        "async fn recovery_error_keeps": [
+          374
+        ]
+      }
+    },
+    "codex-rs/hepta-agentd/src/production_writer_host.rs": {
+      "sha256": "eee1b3ad0fc9ac5bfe0023eb122bae44f10e6aa32ddd1dd403ad0ec61a95b5b6",
+      "lines": 536,
+      "anchors": {
+        "pub async fn open(": [
+          240
+        ],
+        "pub async fn open_with_recovery(": [
+          265
+        ]
+      }
+    },
+    "codex-rs/hepta-agentd/src/production_writer_recovery.rs": {
+      "sha256": "5eda29e8d22c6d08a9013be2ceb06a2e78f179603ba850632a77281a660eaea0",
+      "lines": 98,
+      "anchors": {
+        "pub async fn open_with_recovery_guarded": [
+          41
+        ],
+        "pub(super) async fn bind_recovered_store": [
+          69
+        ]
+      }
+    },
+    "CALLERS.toml": {
+      "sha256": "cbeedd318c17b9a7618f1c2bda52a56da8ecd2aa21fdd23158944213a79298d1",
+      "lines": 560,
+      "anchors": {
+        "id = \"cognitive_store_recovery_guarded_open\"": [
+          86
+        ],
+        "id = \"agentd_production_writer_guarded_recovery\"": [
+          111
+        ]
+      }
+    }
+  }
+}

@@ -51,6 +51,7 @@ async fn open_writer(store: CognitiveStore, generation: u64) -> Arc<ProductionDu
     open_bound_writer(store, authority, generation).await
 }
 
+#[cfg(test)]
 async fn open_bound_writer(
     store: CognitiveStore,
     authority: ProductionAuthorityLease,
@@ -79,6 +80,7 @@ async fn open_bound_writer(
     )
 }
 
+#[cfg(test)]
 fn final_use(temp: &tempfile::TempDir, issuer: &SigningKey) -> FinalUseAuthority {
     use std::os::unix::fs::PermissionsExt;
     let path = temp.path().join("fixture-final-use");
@@ -194,7 +196,8 @@ impl Fixture {
         let owner = previous.owner_agent_id().clone();
         previous.release().await.unwrap();
         drop(previous);
-        self.reopen_bound(authority(owner, generation), generation).await;
+        self.reopen_bound(authority(owner, generation), generation)
+            .await;
     }
 
     /// Pending work forbids release. A process restart reopens the unchanged
