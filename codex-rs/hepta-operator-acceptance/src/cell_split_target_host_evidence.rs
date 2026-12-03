@@ -15,7 +15,6 @@ use base64::engine::general_purpose::STANDARD as BASE64;
 use ed25519_dalek::Signature;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
-use ed25519_dalek::Verifier;
 use ed25519_dalek::VerifyingKey;
 use serde::Deserialize;
 use serde::Serialize;
@@ -484,6 +483,15 @@ fn verify_signature(
     expected_key: &VerifyingKey,
     payload: &[u8],
 ) -> Result<(), CellSplitTargetHostEvidenceErrorV1> {
+    let point = expected_key.to_edwards();
+    if expected_key.is_weak()
+        || !point.is_torsion_free()
+        || point.compress().to_bytes() != expected_key.to_bytes()
+    {
+        return Err(invalid(
+            "trusted evidence key must be canonical and prime-order",
+        ));
+    }
     let key_bytes = BASE64
         .decode(&signature.verifying_key_base64)
         .map_err(|_| invalid("malformed verifying key"))?;
@@ -496,7 +504,7 @@ fn verify_signature(
     let signature = Signature::from_slice(&signature_bytes)
         .map_err(|_| invalid("malformed Ed25519 signature"))?;
     expected_key
-        .verify(payload, &signature)
+        .verify_strict(payload, &signature)
         .map_err(|_| invalid("signature verification failed"))
 }
 

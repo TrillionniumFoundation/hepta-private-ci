@@ -4,7 +4,7 @@ use tokio::sync::Notify;
 
 #[derive(Clone)]
 enum Fault {
-    Transient,
+    Transient(Duration),
     Slow(Duration),
     Block {
         entered: Arc<Notify>,
@@ -39,7 +39,8 @@ impl MatrixRuntimeBridge for FaultBridge {
         Box::pin(async move {
             if *id == self.event {
                 match &self.fault {
-                    Fault::Transient => {
+                    Fault::Transient(duration) => {
+                        tokio::time::sleep(*duration).await;
                         return Err(MatrixBridgeError::AppServer(
                             "temporary dependency failure".to_string(),
                         ));
@@ -107,11 +108,29 @@ async fn bad_event_is_delayed_durably_while_next_event_progresses() -> anyhow::R
     let bridge = FaultBridge {
         inner: fake.clone(),
         event: bad.clone(),
-        fault: Fault::Transient,
+        // Force the valid cooperative yield that slow storage can also cause
+        // on a loaded CI worker. This test is about durable retry isolation,
+        // not completing both events inside one 250 ms recovery pass.
+        fault: Fault::Transient(Duration::from_millis(300)),
     };
     let runtime = MatrixRuntime::new(store, bridge.clone());
-    let report = runtime.recover_pending(2, 100).await?;
+    let report = tokio::time::timeout(Duration::from_secs(20), async {
+        let mut report = MatrixRuntimeRecovery::default();
+        loop {
+            let batch = runtime.recover_pending(/*limit*/ 2, /*now_ms*/ 100).await?;
+            report.outcomes.extend(batch.outcomes);
+            report.deferred += batch.deferred;
+            report.quarantined += batch.quarantined;
+            report.budget_exhausted |= batch.budget_exhausted;
+            if !batch.budget_exhausted {
+                return Ok::<_, MatrixRuntimeError>(report);
+            }
+        }
+    })
+    .await??;
+    assert!(report.budget_exhausted);
     assert_eq!(report.deferred, 1);
+    assert_eq!(report.quarantined, 0);
     assert!(
         matches!(report.outcomes.as_slice(), [MatrixDispatchOutcome::Queued { dispatch }] if dispatch.event_id == good)
     );

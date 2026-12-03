@@ -46,6 +46,7 @@ pub enum NeuronMicrobatchErrorV1 {
     FinalUse(FinalUseError),
     Metrics(NeuronMetricsErrorV1),
     ClockUnavailable,
+    MissingAuthority,
     Poisoned,
 }
 
@@ -312,14 +313,15 @@ pub struct NeuronMicrobatchExecutionV1 {
     pub authority: AuthorityPosture,
 }
 
-/// The writer acknowledges completion only after metrics fsync. If backend
-/// execution or durability is uncertain, the plan is not redispatchable from
-/// this generation's process owner.
+/// An authorized dispatch records a durable intent before calling the backend
+/// and acknowledges only after the terminal metric is synced. A reopened
+/// writer will not redispatch plans with unresolved intent or completion.
 pub struct NeuronMicrobatchWorkerV1 {
     worker_id: StableId,
     generation: Generation,
     scope_digest: Digest32,
     metrics: NeuronMetricsGroupCommitWriterV1,
+    authority: Option<FinalUseAuthority>,
     attempted: BTreeSet<Digest32>,
     poisoned: bool,
 }
@@ -339,9 +341,24 @@ impl NeuronMicrobatchWorkerV1 {
             generation,
             scope_digest,
             metrics,
+            authority: None,
             attempted: BTreeSet::new(),
             poisoned: false,
         })
+    }
+
+    /// Bind the verifier at construction. The caller must obtain it from the
+    /// trusted owner; this constructor does not establish key custody.
+    pub fn new_authorized(
+        worker_id: StableId,
+        generation: Generation,
+        scope_digest: Digest32,
+        metrics: NeuronMetricsGroupCommitWriterV1,
+        authority: FinalUseAuthority,
+    ) -> Result<Self, NeuronMicrobatchErrorV1> {
+        let mut worker = Self::new(worker_id, generation, scope_digest, metrics)?;
+        worker.authority = Some(authority);
+        Ok(worker)
     }
 
     /// Safe unsigned seam: its backend type is a fixed, explicit reference
@@ -362,21 +379,18 @@ impl NeuronMicrobatchWorkerV1 {
         &mut self,
         now_unix_ms: u64,
         plan: &NeuronMicrobatchPlanV1,
-        authority: &FinalUseAuthority,
         signed: &SignedFinalUseGrant,
         backend: &mut B,
         resources: NeuronHostResourceSampleV1,
     ) -> Result<NeuronMicrobatchExecutionV1, NeuronMicrobatchErrorV1> {
-        // Reject an expired plan even if a caller supplied an old timestamp.
-        // The signed grant must expire no later than the batch deadline;
-        // FinalUseAuthority independently verifies its own protected clock.
-        let now_from_system = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map_err(|_| NeuronMicrobatchErrorV1::ClockUnavailable)?;
-        let system_unix_ms = u64::try_from(now_from_system.as_millis())
-            .map_err(|_| NeuronMicrobatchErrorV1::ClockUnavailable)?;
-        let effective_now_ms = now_unix_ms.max(system_unix_ms);
-        self.preflight(effective_now_ms, plan)?;
+        let authority = self
+            .authority
+            .clone()
+            .ok_or(NeuronMicrobatchErrorV1::MissingAuthority)?;
+        // FinalUseAuthority verifies its own clock. The plan must also be
+        // live by the local clock even when the caller supplies an old value.
+        let effective_now_ms = now_unix_ms.max(system_unix_ms()?);
+        self.preflight(effective_now_ms, plan, /*frames*/ 2)?;
         if signed.grant.authority_epoch != plan.snapshot.identity.authority_epoch
             || signed.grant.expires_at_unix_ms > plan.deadline_unix_ms
             || authority.revocation_head()?.authority_epoch
@@ -384,8 +398,25 @@ impl NeuronMicrobatchWorkerV1 {
         {
             return Err(NeuronMicrobatchErrorV1::InvalidPlan);
         }
-        with_authorized_neuron_batch(authority, signed, plan, || {
-            self.execute(effective_now_ms, plan, backend, resources)
+        with_authorized_neuron_batch(&authority, signed, plan, || {
+            self.preflight(
+                effective_now_ms.max(system_unix_ms()?),
+                plan,
+                /*frames*/ 2,
+            )?;
+            self.attempted.insert(plan.digest);
+            let result = (|| {
+                self.metrics
+                    .record_dispatch_intent(plan.digest, plan.heads.len() as u32)?;
+                if effective_now_ms.max(system_unix_ms()?) >= signed.grant.expires_at_unix_ms {
+                    return Err(NeuronMicrobatchErrorV1::DeadlineExpired);
+                }
+                self.execute_admitted(plan, backend, resources)
+            })();
+            if result.is_err() {
+                self.poisoned = true;
+            }
+            result
         })
         .map_err(NeuronMicrobatchErrorV1::FinalUse)?
     }
@@ -394,6 +425,7 @@ impl NeuronMicrobatchWorkerV1 {
         &self,
         now_unix_ms: u64,
         plan: &NeuronMicrobatchPlanV1,
+        frames: usize,
     ) -> Result<(), NeuronMicrobatchErrorV1> {
         if self.poisoned {
             return Err(NeuronMicrobatchErrorV1::Poisoned);
@@ -410,11 +442,13 @@ impl NeuronMicrobatchWorkerV1 {
         if now_unix_ms >= plan.deadline_unix_ms {
             return Err(NeuronMicrobatchErrorV1::DeadlineExpired);
         }
-        if self.attempted.contains(&plan.digest)
-            || self.metrics.contains_committed_plan(plan.digest)
+        if self.attempted.contains(&plan.digest) || self.metrics.contains_recorded_plan(plan.digest)
         {
             return Err(NeuronMicrobatchErrorV1::PlanReplayed);
         }
+        // Known ledger exhaustion must be rejected before claiming FinalUse
+        // or invoking the backend. The durable append still checks again.
+        self.metrics.preflight_group_append(frames)?;
         Ok(())
     }
 
@@ -425,10 +459,17 @@ impl NeuronMicrobatchWorkerV1 {
         backend: &mut B,
         resources: NeuronHostResourceSampleV1,
     ) -> Result<NeuronMicrobatchExecutionV1, NeuronMicrobatchErrorV1> {
-        self.preflight(now_unix_ms, plan)?;
-        if !self.attempted.insert(plan.digest) {
-            return Err(NeuronMicrobatchErrorV1::PlanReplayed);
-        }
+        self.preflight(now_unix_ms, plan, /*frames*/ 1)?;
+        self.attempted.insert(plan.digest);
+        self.execute_admitted(plan, backend, resources)
+    }
+
+    fn execute_admitted<B: NeuronMicrobatchBackendV1>(
+        &mut self,
+        plan: &NeuronMicrobatchPlanV1,
+        backend: &mut B,
+        resources: NeuronHostResourceSampleV1,
+    ) -> Result<NeuronMicrobatchExecutionV1, NeuronMicrobatchErrorV1> {
         let began = Instant::now();
         let observed = backend.execute_batch(&plan.snapshot, &plan.heads)?;
         if observed.len() != plan.heads.len() {
@@ -496,6 +537,13 @@ impl NeuronMicrobatchWorkerV1 {
             authority: AuthorityPosture::DENY_ALL,
         })
     }
+}
+
+fn system_unix_ms() -> Result<u64, NeuronMicrobatchErrorV1> {
+    let duration = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_err(|_| NeuronMicrobatchErrorV1::ClockUnavailable)?;
+    u64::try_from(duration.as_millis()).map_err(|_| NeuronMicrobatchErrorV1::ClockUnavailable)
 }
 
 #[cfg(test)]

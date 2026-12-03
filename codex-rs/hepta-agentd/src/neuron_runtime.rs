@@ -42,7 +42,7 @@ where
         input: NeuronTickInputV1,
     ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
         let mut model = InferenceControlModelPort::new(&mut self.inference_control);
-        self.runtime.tick(&mut model, input)
+        self.runtime.tick_with_inference_control(&mut model, input)
     }
 
     /// Inspect the runtime without providing another way to invoke a model.

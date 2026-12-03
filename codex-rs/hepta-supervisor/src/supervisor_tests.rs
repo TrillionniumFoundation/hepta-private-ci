@@ -712,7 +712,8 @@ fn flapping_running_agent_stops_after_restart_budget_is_exhausted() -> Result<()
     let start = Instant::now();
     let (mut supervisor, _) =
         Supervisor::recover(fleet.registry.clone(), control.driver(), config(), start)?;
-    supervisor.start(&fleet.first, command()?, start)?;
+    let release = admitted_release(&fleet, &fleet.first, "flapping-release")?;
+    supervisor.start_release(&fleet.first, release, start)?;
     control.set_healthy(&fleet.first);
     assert_eq!(supervisor.tick(start), TickReport::default());
 
@@ -729,6 +730,19 @@ fn flapping_running_agent_stops_after_restart_budget_is_exhausted() -> Result<()
         control.set_healthy(&fleet.first);
         assert_eq!(supervisor.tick(now), TickReport::default());
     }
+
+    // Recover around the admitted, still-running replacement. The next
+    // failure must report the already exhausted durable budget in the snapshot.
+    drop(supervisor);
+    let (mut supervisor, report) =
+        Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
+    assert_eq!(report, TickReport::default());
+    assert!(
+        supervisor
+            .snapshot(&fleet.first)
+            .expect("recovered snapshot")
+            .active
+    );
 
     control.set_exit(&fleet.first);
     let exhausted = supervisor.tick(now);

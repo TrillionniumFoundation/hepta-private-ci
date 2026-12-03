@@ -1,9 +1,10 @@
 //! Strict canonical JSON adapters for registered neuron protocols.
 //!
 //! Owner-local runtime structs stay independent from serde.  These DTOs are the
-//! registered cross-module boundary: unknown fields fail closed, bounded fields
-//! are checked before publication, and checkpoint publication is derived from
-//! committed owner state rather than caller-supplied semantic fields.
+//! registered cross-module boundary: unknown fields fail closed and bounded
+//! fields are checked before encoding. DTOs alone do not authenticate a commit.
+//! Current witnessed checkpoint publication uses NeuronRuntime's bound export;
+//! its internal projection cannot relabel state with caller-supplied config.
 
 use std::error::Error as StdError;
 use std::fmt;
@@ -449,12 +450,22 @@ pub fn decode_neuron_runtime_config_v1(
     Ok(value)
 }
 
-pub fn canonical_checkpoint_v1(
-    config: &NeuronRuntimeConfigV1,
+// Internal projection into the existing V1 wire DTO. Publication also requires
+// the runtime's live independent witness and absence of a pending commit.
+pub(crate) fn canonical_checkpoint_v1(
+    binding: &crate::NeuronRuntimeBindingV2,
     checkpoint: &SparseCheckpoint,
     tick: &NeuronTickReceiptV1,
     expires_unix_ms: u64,
 ) -> Result<NeuronCheckpointV1, NeuronProtocolError> {
+    if !checkpoint.matches_runtime_context(
+        binding.native_config_digest(),
+        tick.checkpoint_before,
+        tick.resource_receipt.saturation_count,
+    ) {
+        return Err(NeuronProtocolError::BindingMismatch("committed identity"));
+    }
+    let config = &binding.config;
     if tick.checkpoint_after != checkpoint.digest()
         || tick.activation_digest != checkpoint.activation_digest()
         || tick.threshold_digest != checkpoint.threshold_digest()

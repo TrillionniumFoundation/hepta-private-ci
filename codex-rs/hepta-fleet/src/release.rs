@@ -24,6 +24,10 @@ use sha2::Sha256;
 use crate::FleetRegistry;
 use crate::FleetRegistryError;
 
+#[cfg(any(target_vendor = "apple", all(test, target_os = "linux")))]
+#[path = "release_publication_macos.rs"]
+mod macos_publication;
+
 pub const RELEASE_METADATA_SCHEMA_VERSION: u32 = 2;
 pub const AGENT_RELEASE_STATE_SCHEMA_VERSION: u32 = 1;
 const RELEASE_MANIFEST_FILE: &str = "release.json";
@@ -255,11 +259,14 @@ impl FleetRegistry {
             std::process::id(),
             RELEASE_SEQUENCE.fetch_add(1, Ordering::Relaxed)
         ));
-        #[cfg(unix)]
+        #[cfg(target_vendor = "apple")]
+        let publication =
+            macos_publication::Publication::create(self.layout().releases_root(), &staging)?;
+        #[cfg(all(unix, not(target_vendor = "apple")))]
         crate::registry::create_private_directory(&staging)?;
         #[cfg(not(unix))]
         std::fs::create_dir(&staging)?;
-        let result = (|| {
+        let result = (|| -> Result<(), FleetRegistryError> {
             let bin_root = staging.join("bin");
             std::fs::create_dir(&bin_root)?;
             let agentd_program = staging.join(AGENTD_RELEASE_PROGRAM);
@@ -296,24 +303,24 @@ impl FleetRegistry {
             set_mode(&bin_root, /*mode*/ 0o555)?;
             sync_directory(&bin_root)?;
             sync_directory(&staging)?;
-            #[cfg(not(target_vendor = "apple"))]
-            set_mode(&staging, /*mode*/ 0o555)?;
-            std::fs::rename(&staging, &final_root)?;
             #[cfg(target_vendor = "apple")]
+            publication.publish(&final_root, &release_id)?;
+            #[cfg(not(target_vendor = "apple"))]
             {
-                // Darwin requires write access to the directory being renamed.
-                // Catalog resolution rejects this root until it is sealed.
-                set_mode(&final_root, /*mode*/ 0o555)?;
-                sync_directory(&final_root)?;
+                set_mode(&staging, /*mode*/ 0o555)?;
+                std::fs::rename(&staging, &final_root)?;
+                sync_directory(self.layout().releases_root())?;
             }
-            sync_directory(self.layout().releases_root())?;
             Ok(())
         })();
-        if let Err(error) = result {
+        #[cfg(not(target_vendor = "apple"))]
+        if result.is_err() {
             make_tree_removable(&staging);
             let _ = std::fs::remove_dir_all(&staging);
-            return Err(error);
         }
+        // On Darwin retain failed staging/unsealed slots. The publication
+        // path never chmods or removes a name that may identify another inode.
+        result?;
         resolve_catalog_release(self.layout().releases_root(), &release_id)
     }
 
@@ -609,10 +616,18 @@ fn resolve_catalog_release(
 ) -> Result<RegisteredRelease, FleetRegistryError> {
     validate_physical_directory(catalog_root, /*immutable*/ false)?;
     let release_root = catalog_root.join(release_id.as_str());
-    let bin_root = release_root.join("bin");
     validate_physical_directory(&release_root, /*immutable*/ true)?;
+    resolve_release_contents(&release_root, release_id, /*allow_legacy*/ true)
+}
+
+fn resolve_release_contents(
+    release_root: &Path,
+    release_id: &ReleaseId,
+    allow_legacy: bool,
+) -> Result<RegisteredRelease, FleetRegistryError> {
+    let bin_root = release_root.join("bin");
     validate_physical_directory(&bin_root, /*immutable*/ true)?;
-    let actual_root_entries = directory_names(&release_root)?;
+    let actual_root_entries = directory_names(release_root)?;
     if actual_root_entries != BTreeSet::from(["bin".to_string(), RELEASE_MANIFEST_FILE.to_string()])
     {
         return Err(FleetRegistryError::Corrupt(format!(
@@ -628,7 +643,7 @@ fn resolve_catalog_release(
             validate_metadata(&metadata, release_id)?;
             (metadata.release_id, metadata.agentd, metadata.matrixd)
         }
-        CatalogReleaseMetadata::V1(metadata) => {
+        CatalogReleaseMetadata::V1(metadata) if allow_legacy => {
             validate_legacy_metadata(&metadata, release_id)?;
             (
                 metadata.release_id,
@@ -641,6 +656,11 @@ fn resolve_catalog_release(
                 None,
             )
         }
+        CatalogReleaseMetadata::V1(_) => {
+            return Err(FleetRegistryError::Corrupt(format!(
+                "prepared release {release_id} must use the current manifest schema"
+            )));
+        }
     };
     let mut expected_bin_entries = BTreeSet::from(["hepta-agentd".to_string()]);
     if matrixd.is_some() {
@@ -651,10 +671,10 @@ fn resolve_catalog_release(
             "release {release_id} contains an unexpected closed-world entry"
         )));
     }
-    let program = resolve_program(&release_root, &agentd, release_id)?;
+    let program = resolve_program(release_root, &agentd, release_id)?;
     let matrixd = match matrixd {
         Some(metadata) => Some(RegisteredProgram {
-            program: resolve_program(&release_root, &metadata, release_id)?,
+            program: resolve_program(release_root, &metadata, release_id)?,
             args: metadata.args,
         }),
         None => None,
@@ -1049,6 +1069,7 @@ fn set_mode(path: &Path, mode: u32) -> Result<(), FleetRegistryError> {
     Ok(())
 }
 
+#[cfg(any(not(target_vendor = "apple"), test))]
 fn make_tree_removable(path: &Path) {
     if path.exists() {
         let _ = set_mode(path, /*mode*/ 0o755);

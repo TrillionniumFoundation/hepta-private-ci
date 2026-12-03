@@ -16,6 +16,7 @@ use http::Method;
 use serde::Deserialize;
 use tempfile::TempDir;
 use tracing::warn;
+use zip::CompressionMethod;
 use zip::ZipArchive;
 
 mod http_client;
@@ -1055,8 +1056,24 @@ fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String
     let cursor = std::io::Cursor::new(bytes);
     let mut archive = ZipArchive::new(cursor)
         .map_err(|err| format!("failed to open curated plugins zip archive: {err}"))?;
+    if archive.has_duplicate_names() {
+        return Err("curated plugins zip archive contains duplicate entry names".to_string());
+    }
 
     for index in 0..archive.len() {
+        // Check the central-directory metadata before opening a decoder.
+        let method = archive
+            .by_index_data(index)
+            .map_err(|err| format!("failed to read curated plugins zip entry: {err}"))?
+            .compression();
+        if !matches!(
+            method,
+            CompressionMethod::Stored | CompressionMethod::Deflated
+        ) {
+            return Err(format!(
+                "curated plugins zip entry uses unsupported compression: {method:?}"
+            ));
+        }
         let mut entry = archive
             .by_index(index)
             .map_err(|err| format!("failed to read curated plugins zip entry: {err}"))?;
@@ -1077,6 +1094,11 @@ fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String
                     .map(std::borrow::Cow::into_owned)
                     .unwrap_or_else(|_| "<invalid>".to_string())
             ));
+        }
+        let is_directory = entry.is_dir();
+        let unix_mode = entry.unix_mode();
+        if !supported_zip_entry_type(unix_mode, is_directory) {
+            return Err("curated plugins zip entry declares an unsupported file type".to_string());
         }
 
         let mut components = relative_path.components();
@@ -1101,7 +1123,7 @@ fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String
             checked_path.push(component);
             match std::fs::symlink_metadata(&checked_path) {
                 Ok(metadata) => {
-                    let needs_directory = checked_path != output_path || entry.is_dir();
+                    let needs_directory = checked_path != output_path || is_directory;
                     if metadata.file_type().is_symlink() || (needs_directory && !metadata.is_dir())
                     {
                         return Err(format!(
@@ -1119,7 +1141,7 @@ fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String
                 }
             }
         }
-        if entry.is_dir() {
+        if is_directory {
             std::fs::create_dir_all(&output_path).map_err(|err| {
                 format!(
                     "failed to create curated plugins directory {}: {err}",
@@ -1149,10 +1171,16 @@ fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String
                 output_path.display()
             )
         })?;
-        apply_zip_permissions(entry.unix_mode(), &output, &output_path)?;
+        apply_zip_permissions(unix_mode, &output, &output_path)?;
     }
 
     Ok(())
+}
+
+fn supported_zip_entry_type(unix_mode: Option<u32>, is_directory: bool) -> bool {
+    let file_type = unix_mode.unwrap_or_default() & 0o170000;
+    let expected = if is_directory { 0o040000 } else { 0o100000 };
+    file_type == 0 || file_type == expected
 }
 
 #[cfg(unix)]

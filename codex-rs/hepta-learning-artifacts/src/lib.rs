@@ -14,6 +14,8 @@ mod dataset_revocation;
 mod durable_snapshots;
 mod error;
 mod hcsn_candidate;
+#[cfg(test)]
+mod invariant_tests;
 mod iteration;
 mod iteration_ledger;
 mod lifecycle_journal;
@@ -29,6 +31,7 @@ mod publication;
 mod registry;
 mod selection;
 mod sensor_core_registry;
+pub mod stable;
 mod storage;
 mod storage_hygiene;
 #[cfg(test)]
@@ -189,6 +192,8 @@ pub use selection::record_verified_selection;
 pub use sensor_core_registry::OperatorSensorCoreEntryV1;
 pub use sensor_core_registry::OperatorSensorCoreRegistryV1;
 pub use sensor_core_registry::project_operator_sensor_core_registry_v1;
+pub use stable::DirectoryDurabilityProfileV1;
+pub use stable::directory_durability_profile_v1;
 pub use storage::ArtifactStorageError;
 pub use storage::CreateOnlyArtifactFile;
 pub use storage::RegistryHeadWitnessReceipt;

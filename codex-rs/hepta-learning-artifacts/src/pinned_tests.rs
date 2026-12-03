@@ -378,3 +378,25 @@ fn cached_consumer_rejects_new_scope_and_corrupt_current_file_without_calling_co
         );
     }
 }
+
+#[test]
+fn current_view_acquisition_failure_permanently_closes_cached_consumer() {
+    let directory = TestDirectory::new("cached-current-acquisition");
+    let selected = manifest("policy", 1, None, b"value");
+    let mut registry = ArtifactRegistry::new();
+    register(&mut registry, "register", selected.clone());
+    write_payload(&directory, &registry, &selected, b"value");
+    let old = write_snapshot(&directory, &registry);
+    let mut cached = RevalidatingCandidate::new(must(load(&directory, old, selected)));
+
+    let error = PinnedCandidateLoadError::from(ArtifactStorageError::Unavailable);
+    assert_eq!(
+        cached.with_current_result(Err(error), |_| panic!("failed acquisition consumed")),
+        Err::<(), _>(error)
+    );
+    let (file, current) = write_view(&directory, &registry, "current");
+    assert_eq!(
+        cached.with_unverified_current(file, current, |_| panic!("closed cache consumed")),
+        Err::<(), _>(PinnedCandidateLoadError::Unavailable)
+    );
+}

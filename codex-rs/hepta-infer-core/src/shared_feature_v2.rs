@@ -10,6 +10,7 @@ use std::collections::BTreeMap;
 use std::error::Error as StdError;
 use std::fmt;
 use std::sync::Arc;
+use std::sync::Weak;
 
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
@@ -105,6 +106,13 @@ impl fmt::Display for SharedFeatureErrorV2 {
 
 impl StdError for SharedFeatureErrorV2 {}
 
+#[derive(Debug)]
+struct RetiredFeatureSnapshot {
+    snapshot: Weak<ImmutableFeatureSnapshotV2>,
+    features: Weak<[i64]>,
+    bytes: usize,
+}
+
 /// The identity + full bytes are checked even when a digest key matches.
 #[derive(Debug)]
 pub struct SharedFeatureCacheV2 {
@@ -112,6 +120,7 @@ pub struct SharedFeatureCacheV2 {
     maximum_bytes: usize,
     resident_bytes: usize,
     snapshots: BTreeMap<String, Arc<ImmutableFeatureSnapshotV2>>,
+    retired: Vec<RetiredFeatureSnapshot>,
 }
 
 impl SharedFeatureCacheV2 {
@@ -124,6 +133,7 @@ impl SharedFeatureCacheV2 {
             maximum_bytes,
             resident_bytes: 0,
             snapshots: BTreeMap::new(),
+            retired: Vec::new(),
         })
     }
 
@@ -135,6 +145,8 @@ impl SharedFeatureCacheV2 {
         self.snapshots.is_empty()
     }
 
+    /// Charged feature bytes, including retired entries still held by readers.
+    /// A released reader's charge is reclaimed on the next cache mutation.
     pub fn resident_bytes(&self) -> usize {
         self.resident_bytes
     }
@@ -159,6 +171,7 @@ impl SharedFeatureCacheV2 {
             return Err(SharedFeatureErrorV2::InvalidFeature);
         }
         let content_digest = feature_content_digest_v2(&features_q24);
+        self.reclaim_retired();
         // An expired key may be re-admitted, but a live immutable identity
         // must never be silently replaced. Old Arc readers remain immutable
         // and still require independent final-use checks.
@@ -190,14 +203,18 @@ impl SharedFeatureCacheV2 {
             .ok_or(SharedFeatureErrorV2::Overflow)?;
         // Reclaim expired capacity only when needed. Live entries are never
         // evicted to satisfy a different Cell or principal.
-        if self.snapshots.len() >= self.maximum_entries || next_bytes > self.maximum_bytes {
+        if self.snapshots.len().saturating_add(self.retired.len()) >= self.maximum_entries
+            || next_bytes > self.maximum_bytes
+        {
             self.purge_expired(now_ms);
             next_bytes = self
                 .resident_bytes
                 .checked_add(bytes)
                 .ok_or(SharedFeatureErrorV2::Overflow)?;
         }
-        if self.snapshots.len() >= self.maximum_entries || next_bytes > self.maximum_bytes {
+        if self.snapshots.len().saturating_add(self.retired.len()) >= self.maximum_entries
+            || next_bytes > self.maximum_bytes
+        {
             return Err(SharedFeatureErrorV2::CapacityExceeded);
         }
         let snapshot = Arc::new(ImmutableFeatureSnapshotV2 {
@@ -262,13 +279,33 @@ impl SharedFeatureCacheV2 {
 
     fn retain(&mut self, keep: impl Fn(&ImmutableFeatureSnapshotV2) -> bool) -> usize {
         let old_count = self.snapshots.len();
-        self.snapshots.retain(|_, snapshot| keep(snapshot));
-        self.resident_bytes = self
-            .snapshots
-            .values()
-            .map(|snapshot| snapshot.features_q24.len() * 8)
-            .sum();
+        let retired = &mut self.retired;
+        self.snapshots.retain(|_, snapshot| {
+            if keep(snapshot) {
+                return true;
+            }
+            // Check liveness only after releasing the map's ownership; a reader
+            // can upgrade a weak reference while the map still holds its Arc.
+            retired.push(RetiredFeatureSnapshot {
+                snapshot: Arc::downgrade(snapshot),
+                features: Arc::downgrade(&snapshot.features_q24),
+                bytes: std::mem::size_of_val(snapshot.features_q24.as_ref()),
+            });
+            false
+        });
+        self.reclaim_retired();
         old_count - self.snapshots.len()
+    }
+
+    fn reclaim_retired(&mut self) {
+        let resident_bytes = &mut self.resident_bytes;
+        self.retired.retain(|entry| {
+            let retained = entry.snapshot.strong_count() > 0 || entry.features.strong_count() > 0;
+            if !retained {
+                *resident_bytes -= entry.bytes;
+            }
+            retained
+        });
     }
 }
 
@@ -379,7 +416,7 @@ mod tests {
 
     #[test]
     fn expired_capacity_is_reclaimed_without_evicting_live_entries() {
-        let mut cache = SharedFeatureCacheV2::new(2, 16).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(2, 24).expect("cache");
         let old_id = identity("old", "purpose", 2);
         let old_snapshot = cache
             .insert(10, old_id.clone(), 20, Arc::from([1_i64]))
@@ -398,9 +435,17 @@ mod tests {
             Err(SharedFeatureErrorV2::InvalidFeature)
         );
         assert_eq!(cache.len(), 2);
+        assert_eq!(
+            cache.insert(20, new_id.clone(), 40, Arc::from([3_i64])),
+            Err(SharedFeatureErrorV2::CapacityExceeded)
+        );
+        assert_eq!(cache.len(), 1);
+        assert_eq!(cache.resident_bytes(), 16);
+        assert_eq!(old_snapshot.features_q24.as_ref(), &[1]);
+        drop(old_snapshot);
         cache
             .insert(20, new_id.clone(), 40, Arc::from([3_i64]))
-            .expect("expired capacity may be reused");
+            .expect("released expired capacity may be reused");
         assert_eq!(cache.len(), 2);
         assert_eq!(cache.resident_bytes(), 16);
         assert!(cache.get(20, &old_id).expect("expired lookup").is_none());
@@ -410,12 +455,11 @@ mod tests {
             .expect("live lookup")
             .expect("present");
         assert!(Arc::ptr_eq(&live_snapshot, &live_hit));
-        assert_eq!(old_snapshot.features_q24.as_ref(), &[1]);
     }
 
     #[test]
     fn expired_identity_can_be_readmitted_without_mutating_old_readers() {
-        let mut cache = SharedFeatureCacheV2::new(1, 16).expect("cache");
+        let mut cache = SharedFeatureCacheV2::new(2, 32).expect("cache");
         let id = identity("p", "q", 2);
         let original = cache
             .insert(10, id.clone(), 20, Arc::from([1_i64, 2]))
@@ -431,7 +475,41 @@ mod tests {
         assert_eq!(original.features_q24.as_ref(), &[1, 2]);
         assert_eq!(replacement.features_q24.as_ref(), &[3, 4]);
         assert_eq!(cache.len(), 1);
+        assert_eq!(cache.resident_bytes(), 32);
+        drop(original);
+        assert_eq!(cache.purge_expired(20), 0);
         assert_eq!(cache.resident_bytes(), 16);
+    }
+
+    #[test]
+    fn revoked_feature_buffer_remains_charged_until_the_last_reader_drops() {
+        let mut cache = SharedFeatureCacheV2::new(2, 16).expect("cache");
+        let old_id = identity("p", "purpose", 2);
+        let snapshot = cache
+            .insert(10, old_id.clone(), 40, Arc::from([1_i64, 2]))
+            .expect("old snapshot");
+        let retained = Arc::clone(&snapshot.features_q24);
+        drop(snapshot);
+
+        assert_eq!(
+            cache.revoke_before_epoch(&old_id.principal_id, &old_id.purpose_id, 3),
+            1
+        );
+        assert!(cache.is_empty());
+        assert!(cache.get(11, &old_id).expect("old lookup").is_none());
+        assert_eq!(cache.resident_bytes(), 16);
+        let new_id = identity("p", "purpose", 3);
+        assert_eq!(
+            cache.insert(11, new_id.clone(), 40, Arc::from([3_i64])),
+            Err(SharedFeatureErrorV2::CapacityExceeded)
+        );
+        assert_eq!(retained.as_ref(), &[1, 2]);
+        drop(retained);
+
+        cache
+            .insert(11, new_id, 40, Arc::from([3_i64]))
+            .expect("released buffer capacity may be reused");
+        assert_eq!(cache.resident_bytes(), 8);
     }
 
     #[test]

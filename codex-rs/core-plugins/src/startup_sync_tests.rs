@@ -1300,10 +1300,69 @@ fn read_extracted_backup_archive_git_sha_rejects_path_traversal_ref() {
     assert!(err.contains("invalid path components"));
 }
 
+#[test]
+fn curated_archive_entry_types_must_match_files_and_directories() {
+    assert!(supported_zip_entry_type(None, false));
+    assert!(supported_zip_entry_type(Some(0o755), true));
+    assert!(supported_zip_entry_type(Some(0o100644), false));
+    assert!(supported_zip_entry_type(Some(0o040755), true));
+    assert!(!supported_zip_entry_type(Some(0o040755), false));
+    assert!(!supported_zip_entry_type(Some(0o100644), true));
+    assert!(!supported_zip_entry_type(Some(0o010644), false));
+}
+
+#[test]
+fn curated_zip_extraction_rejects_symlink_entries() {
+    let cursor = std::io::Cursor::new(Vec::new());
+    let mut writer = ZipWriter::new(cursor);
+    writer
+        .add_symlink(
+            "synthetic-repository/link",
+            "synthetic-target",
+            SimpleFileOptions::default(),
+        )
+        .expect("write symlink entry");
+    let bytes = writer.finish().expect("finish archive").into_inner();
+    let destination = tempdir().expect("staging directory");
+
+    let failure =
+        extract_zipball_to_dir(&bytes, destination.path()).expect_err("reject archived symlinks");
+    assert!(failure.contains("is a symlink"));
+    assert!(std::fs::symlink_metadata(destination.path().join("link")).is_err());
+}
+
+#[test]
+fn curated_zip_rejects_other_codecs_before_creating_the_entry() {
+    // Generated with Python zipfile to keep the production Bzip2 decoder disabled.
+    let bytes = include_bytes!("testdata/curated-plugins-bzip2.zip");
+    let destination = tempdir().expect("staging directory");
+
+    let error = extract_zipball_to_dir(bytes, destination.path()).expect_err("reject other codec");
+    assert!(error.contains("unsupported compression"));
+    assert!(!destination.path().join("example.txt").exists());
+}
+
+#[cfg(unix)]
+#[test]
+fn curated_zip_permission_application_masks_special_and_nonowner_write_bits() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let destination = tempdir().expect("staging directory");
+    let path = destination.path().join("test-plugin");
+    let output = std::fs::File::create_new(&path).expect("new staging file");
+    apply_zip_permissions(Some(0o107777), &output, &path).expect("filtered permissions");
+    let mode = output
+        .metadata()
+        .expect("file metadata")
+        .permissions()
+        .mode();
+    assert_eq!(mode & 0o7777, 0o755);
+}
+
 fn curated_repo_zipball_bytes(sha: &str) -> Vec<u8> {
     let cursor = std::io::Cursor::new(Vec::new());
     let mut writer = ZipWriter::new(cursor);
-    let options = SimpleFileOptions::default();
+    let options = SimpleFileOptions::default().compression_method(CompressionMethod::Deflated);
     let root = format!("openai-plugins-{sha}");
     writer
         .start_file(format!("{root}/.agents/plugins/marketplace.json"), options)
@@ -1340,7 +1399,7 @@ fn curated_repo_zipball_bytes(sha: &str) -> Vec<u8> {
 fn curated_repo_backup_archive_zip_bytes(sha: &str) -> Vec<u8> {
     let cursor = std::io::Cursor::new(Vec::new());
     let mut writer = ZipWriter::new(cursor);
-    let options = SimpleFileOptions::default();
+    let options = SimpleFileOptions::default().compression_method(CompressionMethod::Stored);
 
     writer
         .start_file("plugins/.git/HEAD", options)

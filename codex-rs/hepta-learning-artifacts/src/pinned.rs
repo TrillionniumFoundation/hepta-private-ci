@@ -235,6 +235,26 @@ impl RevalidatingCandidate {
         self.with_verified_registry(current.receipt, current.registry, consume)
     }
 
+    /// Check the authenticated view or permanently close this cache if view
+    /// acquisition failed. Forward the acquisition result instead of falling
+    /// back to a previously verified view. Errors never invoke the consumer.
+    pub fn with_current_result<T>(
+        &mut self,
+        current: Result<VerifiedCurrentRegistryViewV1, PinnedCandidateLoadError>,
+        consume: impl FnOnce(&[u8]) -> T,
+    ) -> Result<T, PinnedCandidateLoadError> {
+        match current {
+            Ok(current) => self.with_current(current, consume),
+            Err(error) => {
+                if self.unavailable {
+                    return Err(PinnedCandidateLoadError::Unavailable);
+                }
+                self.unavailable = true;
+                Err(error)
+            }
+        }
+    }
+
     fn with_verified_registry<T>(
         &mut self,
         current: RegistrySnapshotReceipt,

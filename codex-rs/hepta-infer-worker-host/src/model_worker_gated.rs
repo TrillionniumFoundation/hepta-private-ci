@@ -7,6 +7,7 @@
 //! CAS-verified artifact loader, or proof of principal-isolated dispatch.
 
 use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 use std::time::Instant;
 
 use codex_hepta_types::Digest32;
@@ -63,6 +64,7 @@ struct GatedHeadArtifactV2 {
 pub struct GatedHeadCpuDriverV2 {
     selected_manifest: ModelManifest,
     heads: BTreeMap<String, GatedHeadArtifactV2>,
+    registered_cells: BTreeSet<String>,
     loaded: bool,
     sealed: bool,
     tensor_bytes: usize,
@@ -75,6 +77,7 @@ impl GatedHeadCpuDriverV2 {
         Ok(Self {
             selected_manifest,
             heads: BTreeMap::new(),
+            registered_cells: BTreeSet::new(),
             loaded: false,
             sealed: false,
             tensor_bytes: 0,
@@ -92,11 +95,7 @@ impl GatedHeadCpuDriverV2 {
             return Err(Error::ModelCapacity);
         }
         validate_candidate(&candidate)?;
-        if self
-            .heads
-            .values()
-            .any(|head| head.candidate.cell_identity == candidate.cell_identity)
-        {
+        if self.registered_cells.contains(&candidate.cell_identity) {
             // Multiple active revisions for one Cell need separate generations.
             return Err(Error::ModelAlreadyLoaded);
         }
@@ -115,6 +114,8 @@ impl GatedHeadCpuDriverV2 {
         if self.heads.contains_key(&head_digest) {
             return Err(Error::ModelAlreadyLoaded);
         }
+        self.registered_cells
+            .insert(candidate.cell_identity.clone());
         self.heads.insert(
             head_digest.clone(),
             GatedHeadArtifactV2 {
@@ -145,7 +146,7 @@ impl GatedHeadCpuDriverV2 {
         if digests.windows(2).any(|pair| pair[0] == pair[1]) {
             return Err(Error::ModelAlreadyLoaded);
         }
-        let mut cells = std::collections::BTreeSet::new();
+        let mut cells = BTreeSet::new();
         if candidates
             .iter()
             .any(|head| !cells.insert(head.cell_identity.as_str()))
@@ -217,6 +218,14 @@ impl GatedHeadCpuDriverV2 {
 
 impl ModelDriver for GatedHeadCpuDriverV2 {
     fn load(&mut self, manifest: &ModelManifest) -> Result<DriverModelHandle, Error> {
+        self.load_with_budget(manifest, u64::MAX)
+    }
+
+    fn load_with_budget(
+        &mut self,
+        manifest: &ModelManifest,
+        remaining_memory_bytes: u64,
+    ) -> Result<DriverModelHandle, Error> {
         let selected_catalog =
             catalog_digest_sorted(&self.heads.keys().cloned().collect::<Vec<_>>());
         if *manifest != self.selected_manifest
@@ -226,12 +235,16 @@ impl ModelDriver for GatedHeadCpuDriverV2 {
         {
             return Err(Error::ModelMismatch);
         }
+        let observed_memory_bytes =
+            u64::try_from(self.tensor_bytes).map_err(|_| Error::ArithmeticOverflow)?;
+        if observed_memory_bytes > remaining_memory_bytes {
+            return Err(Error::ModelCapacity);
+        }
         self.sealed = true;
         self.loaded = true;
         Ok(DriverModelHandle {
             opaque_id: format!("gated.cpu:{}", manifest.model_id),
-            observed_memory_bytes: u64::try_from(self.tensor_bytes)
-                .map_err(|_| Error::ArithmeticOverflow)?,
+            observed_memory_bytes,
         })
     }
 
@@ -777,6 +790,26 @@ mod tests {
     }
 
     #[test]
+    fn gated_driver_rejects_insufficient_resident_budget_before_sealing() {
+        let candidate = head("cell.a");
+        let selected = manifest_for(std::slice::from_ref(&candidate));
+        let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("driver");
+        driver.register_head(candidate).expect("catalogued head");
+        let bytes = u64::try_from(driver.tensor_bytes).expect("resident bytes");
+        assert!(bytes > 0);
+        assert_eq!(
+            driver.load_with_budget(&selected, bytes - 1),
+            Err(Error::ModelCapacity)
+        );
+        assert!(!driver.loaded);
+        assert!(!driver.sealed);
+        let handle = driver
+            .load_with_budget(&selected, bytes)
+            .expect("exact budget");
+        assert_eq!(handle.observed_memory_bytes, bytes);
+    }
+
+    #[test]
     fn a_manifest_without_the_actual_head_catalog_is_not_loadable() {
         let wrong = manifest();
         let mut driver = GatedHeadCpuDriverV2::new(wrong.clone()).expect("driver");
@@ -1102,6 +1135,175 @@ mod tests {
         );
         assert_eq!(mismatch, Err(Error::FeatureOutputMismatch));
         assert!(driver.verify_loaded(&handle).is_ok());
+    }
+
+    #[test]
+    fn native_64_256_1024_4096_cell_gated_cpu_batches_preserve_isolation() {
+        use std::sync::Arc;
+
+        use codex_hepta_infer_core::shared_feature_v2::SharedFeatureCacheV2;
+        use codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;
+        use codex_hepta_types::Generation;
+        use codex_hepta_types::StableId;
+
+        let id = |name: &str| StableId::new(name).expect("stable identity");
+        for cells in [64_usize, 256, 1_024, MAX_REGISTERED_HEADS] {
+            let encoder = Digest32::of_bytes(b"synthetic-encoder");
+            let mut candidates = Vec::with_capacity(cells);
+            for index in 0..cells {
+                let mut candidate = head(&format!("cell.{index:04}"));
+                candidate.encoder_digest = encoder.to_string();
+                candidate.gate_q24[0] = Q24 + i64::try_from(index).expect("bounded index") * 1_024;
+                candidates.push(candidate);
+            }
+            let mut manifest = manifest_for(&candidates);
+            let tokenizer = Digest32::of_bytes(b"tokenizer");
+            let preprocessor = Digest32::of_bytes(b"preprocessor");
+            let quantization = Digest32::of_bytes(b"quantization");
+            let normalizer = Digest32::of_bytes(b"normalizer");
+            manifest.tokenizer_digest = tokenizer.to_string();
+            manifest.preprocessor_digest = preprocessor.to_string();
+            manifest.quantization_digest = quantization.to_string();
+            let registration_started = Instant::now();
+            let mut driver = GatedHeadCpuDriverV2::new(manifest.clone()).expect("driver");
+            let head_digests: Vec<_> = candidates
+                .into_iter()
+                .map(|candidate| {
+                    driver
+                        .register_head(candidate)
+                        .expect("register selected head")
+                })
+                .collect();
+            let registration_time = registration_started.elapsed();
+            assert_eq!(driver.registered_cells.len(), cells);
+            assert_eq!(driver.heads.len(), cells);
+            assert_eq!(driver.parameter_bytes(), cells * 64);
+            if cells == MAX_REGISTERED_HEADS {
+                assert_eq!(
+                    driver.register_head(head("cell.overflow")),
+                    Err(Error::ModelCapacity)
+                );
+            }
+
+            let grant = ResourceGrant {
+                grant_id: "grant.scale".into(),
+                authority_epoch: 2,
+                generation: 3,
+                expires_at_ms: 100_000,
+                revoked: false,
+                maximum_models: 1,
+                maximum_active_requests: 32,
+                maximum_memory_bytes: 16 * 1024 * 1024,
+                semantic_digest: "1".repeat(64),
+            };
+            let mut worker = InferenceWorker::new(1, "worker.scale".into(), 3, grant, driver)
+                .expect("reference worker");
+            worker
+                .load_model_for_batch(1, manifest.clone(), normalizer)
+                .expect("exact catalog");
+            let identity = SharedFeatureIdentityV2 {
+                principal_id: id("principal.synthetic"),
+                purpose_id: id("purpose.prediction"),
+                scope_id: id("scope.prediction"),
+                generation: Generation::new(3).expect("generation"),
+                authority_epoch: 2,
+                encoder_digest: encoder,
+                tokenizer_digest: tokenizer,
+                preprocessor_digest: preprocessor,
+                normalizer_digest: normalizer,
+                quantization_digest: quantization,
+                source_frontier_digest: Digest32::of_bytes(b"source-frontier"),
+                input_digest: Digest32::of_bytes(b"synthetic feature input"),
+            };
+            let mut cache = SharedFeatureCacheV2::new(1, 256).expect("feature cache");
+            let snapshot = cache
+                .insert(1, identity, 100_000, Arc::from([Q24 / 2, -Q24 / 4]))
+                .expect("one physical feature pair");
+            let mut latency_us = Vec::with_capacity(cells / 32);
+            for (batch_index, batch) in head_digests.chunks_exact(32).enumerate() {
+                let offset = batch_index * 32;
+                let requests = batch
+                    .iter()
+                    .enumerate()
+                    .map(|(row, head_digest)| {
+                        let index = offset + row;
+                        let mut request = SharedNeuronFeatureRequestV2 {
+                            authorization: WorkerRequest {
+                                request_id: format!("request.{index:04}"),
+                                reservation_id: format!("reservation.{index:04}"),
+                                model_digest: manifest.model_digest.clone(),
+                                payload_digest: "1".repeat(64),
+                                maximum_tokens: 32,
+                                deadline_ms: 90_000,
+                                lease_payload_digest: "1".repeat(64),
+                                reservation_model_digest: manifest.model_digest.clone(),
+                                reservation_maximum_tokens: 32,
+                                cancelled: false,
+                            },
+                            principal_id: id("principal.synthetic"),
+                            purpose_id: id("purpose.prediction"),
+                            scope_id: id("scope.prediction"),
+                            cell_id: id(&format!("cell.{index:04}")),
+                            snapshot: Arc::clone(&snapshot),
+                            head_digest: head_digest.clone(),
+                            weights_digest: manifest.weights_digest.clone(),
+                            expected_output_width: 1,
+                        };
+                        let digest =
+                            super::super::canonical_shared_neuron_payload_digest_v3(&request)
+                                .expect("canonical scoped payload");
+                        request.authorization.payload_digest = digest.clone();
+                        request.authorization.lease_payload_digest = digest;
+                        request
+                    })
+                    .collect();
+                let start = Instant::now();
+                let receipts = worker
+                    .run_shared_neuron_features_batch_v2(100, "model.gated", requests)
+                    .expect("reference driver batch");
+                latency_us.push(start.elapsed().as_micros());
+                assert_eq!(receipts.len(), batch.len());
+                for (row, receipt) in receipts.into_iter().enumerate() {
+                    let index = offset + row;
+                    assert_eq!(receipt.cell_id.as_str(), format!("cell.{index:04}"));
+                    assert_eq!(receipt.head_digest, batch[row]);
+                    assert_eq!(
+                        receipt.drive_q24,
+                        vec![Q24 / 2 + i64::try_from(index).expect("bounded index") * 512]
+                    );
+                    assert_eq!(receipt.prediction_q24, vec![-Q24 / 4]);
+                    assert!(!receipt.authority.grants_any());
+                }
+            }
+            assert_eq!(worker.driver.batch_calls(), cells / 32);
+            assert_eq!(cache.resident_bytes(), 16);
+            assert!(worker.active_requests.is_empty());
+            assert_eq!(worker.models["model.gated"].active_requests, 0);
+
+            latency_us.sort_unstable();
+            let percentile =
+                |percent: usize| latency_us[(latency_us.len() * percent).div_ceil(100) - 1];
+            let linux_rss_kib =
+                std::fs::read_to_string("/proc/self/status")
+                    .ok()
+                    .and_then(|status| {
+                        status.lines().find_map(|line| {
+                            line.strip_prefix("VmRSS:")?
+                                .split_whitespace()
+                                .next()?
+                                .parse::<u64>()
+                                .ok()
+                        })
+                    });
+            // These are diagnostics of this reference process, not production thresholds.
+            eprintln!(
+                "reference CPU cells={cells} registration_us={} p50_us={} p95_us={} p99_us={} linux_rss_kib={linux_rss_kib:?}",
+                registration_time.as_micros(),
+                percentile(50),
+                percentile(95),
+                percentile(99)
+            );
+        }
     }
 
     #[test]

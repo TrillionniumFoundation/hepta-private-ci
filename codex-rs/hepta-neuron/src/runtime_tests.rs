@@ -18,6 +18,15 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
 
+#[path = "runtime_binding_tests.rs"]
+mod binding_tests;
+
+#[path = "runtime_bound_tests.rs"]
+mod bound_tests;
+
+#[path = "runtime_export_tests.rs"]
+mod export_tests;
+
 const Q: i64 = 1 << 24;
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
@@ -866,6 +875,7 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
         assert_eq!(model.calls, 4);
         checked(runtime.current_anchor()).expect("fully acknowledged chain")
     };
+    let witness_before = checked(fs::read(fixture.0.join("witness")));
     let mut recovered = checked(NeuronRuntime::recover_chain_root(
         fixture.file(),
         native.clone(),
@@ -880,7 +890,7 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
     // already covered by the independent durable sequence-four witness.
     checked(recovered.rollover(fixture.named_file("fork"), /*max_records*/ 2));
     let fork_before = checked(recovered.journal.snapshot_bytes());
-    let witness_before = checked(recovered.witness.snapshot_bytes());
+    assert_eq!(checked(recovered.witness.snapshot_bytes()), witness_before);
     let mut model = FakeModel::new();
     let rejected = recovered.tick(&mut model, input(3, partial_anchor.checkpoint_digest));
     assert_eq!(

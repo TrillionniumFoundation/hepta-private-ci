@@ -6,9 +6,11 @@ use std::time::Instant;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 
+use crate::InferenceControlModelPort;
 use crate::JournalAnchor;
 use crate::JournalError;
 use crate::JournalScope;
+use crate::MemoryCellModelPortV1;
 use crate::NeuronDeletionRebuildPlanV1;
 use crate::NeuronDeletionRebuildReceiptV1;
 use crate::SparseConfig;
@@ -16,6 +18,9 @@ use crate::SparseJournal;
 use crate::SparseTick;
 use crate::runtime_types::*;
 use crate::validate_deletion_rebuild;
+
+#[path = "runtime_bound.rs"]
+mod bound;
 
 #[derive(Clone)]
 struct PendingWitness {
@@ -30,6 +35,7 @@ pub struct NeuronRuntime<W: AnchorWitnessStore> {
     journal: SparseJournal,
     witness: W,
     pending: Option<PendingWitness>,
+    binding: Option<crate::runtime_binding::RuntimeBindingRecordV2>,
 }
 
 impl<W: AnchorWitnessStore> NeuronRuntime<W> {
@@ -54,6 +60,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             journal,
             witness,
             pending: None,
+            binding: None,
         })
     }
 
@@ -122,6 +129,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             journal,
             witness,
             pending: None,
+            binding: None,
         })
     }
 
@@ -164,6 +172,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             journal,
             witness,
             pending: None,
+            binding: None,
         })
     }
 
@@ -221,6 +230,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             journal,
             witness,
             pending: None,
+            binding: None,
         })
     }
 
@@ -278,7 +288,44 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         Ok(())
     }
 
+    /// Reject arbitrary model callbacks outside this crate's mechanism tests.
+    #[cfg(not(test))]
     pub fn tick(
+        &mut self,
+        _model: &mut impl NeuronModelPort,
+        _input: NeuronTickInputV1,
+    ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        Err(NeuronRuntimeError::MissingFinalUseAuthorization)
+    }
+
+    #[cfg(test)]
+    pub(crate) fn tick(
+        &mut self,
+        model: &mut impl NeuronModelPort,
+        input: NeuronTickInputV1,
+    ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        self.apply_tick(model, input)
+    }
+
+    /// Run a tick through the inference-control receipt adapter.
+    pub fn tick_with_inference_control(
+        &mut self,
+        model: &mut InferenceControlModelPort<'_, impl crate::NeuronInferenceControlPort>,
+        input: NeuronTickInputV1,
+    ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        self.apply_tick(model, input)
+    }
+
+    /// Run the built-in reference memory model without external inference dispatch.
+    pub fn tick_reference_memory(
+        &mut self,
+        model: &mut MemoryCellModelPortV1,
+        input: NeuronTickInputV1,
+    ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        self.apply_tick(model, input)
+    }
+
+    fn apply_tick(
         &mut self,
         model: &mut impl NeuronModelPort,
         input: NeuronTickInputV1,
@@ -477,17 +524,50 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         Ok(output)
     }
 
+    /// Publish the current witnessed state with its persisted V2 model tuple.
+    /// Legacy numeric journals do not establish that tuple and cannot be
+    /// relabelled by providing a new runtime config. The V1 wire DTO is retained.
+    /// This check does not grant model-use authority or prevent a later witness
+    /// change; the host still owns publication and authorization.
     pub fn canonical_checkpoint(
         &self,
         tick: &NeuronTickReceiptV1,
         expires_unix_ms: u64,
     ) -> Result<crate::NeuronCheckpointV1, crate::NeuronProtocolError> {
+        let binding = self
+            .binding
+            .as_ref()
+            .ok_or(crate::NeuronProtocolError::BindingMismatch(
+                "runtime binding",
+            ))?;
+        if self.pending.is_some() {
+            return Err(crate::NeuronProtocolError::BindingMismatch(
+                "pending witness",
+            ));
+        }
         let checkpoint = self
             .journal
             .current()
             .map_err(|_| crate::NeuronProtocolError::BindingMismatch("journal"))?
             .ok_or(crate::NeuronProtocolError::BindingMismatch("checkpoint"))?;
-        crate::canonical_checkpoint_v1(&self.config, checkpoint, tick, expires_unix_ms)
+        let anchor = JournalAnchor {
+            sequence: checkpoint.sequence(),
+            checkpoint_digest: checkpoint.digest(),
+        };
+        if self
+            .witness
+            .current()
+            .map_err(|_| crate::NeuronProtocolError::BindingMismatch("witness"))?
+            != Some(anchor)
+        {
+            return Err(crate::NeuronProtocolError::BindingMismatch("witness"));
+        }
+        crate::protocol::canonical_checkpoint_v1(
+            &binding.binding,
+            checkpoint,
+            tick,
+            expires_unix_ms,
+        )
     }
 
     pub fn current_anchor(&self) -> Result<Option<JournalAnchor>, NeuronRuntimeError> {

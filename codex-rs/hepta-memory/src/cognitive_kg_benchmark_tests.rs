@@ -27,6 +27,9 @@ use crate::cognitive_kg_store::load_canonical_generation_tx;
 use crate::cognitive_test_support::agent_id;
 use crate::cognitive_test_support::layout;
 
+#[path = "cognitive_kg_history_tests.rs"]
+mod history;
+
 const DEFAULT_WRITES: usize = 256;
 const ENTITIES_PER_WRITE: usize = 16;
 const RELATIONS_PER_WRITE: usize = 128;

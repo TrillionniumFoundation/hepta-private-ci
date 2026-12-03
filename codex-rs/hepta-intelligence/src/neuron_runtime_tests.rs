@@ -4,19 +4,24 @@ use std::fs::OpenOptions;
 use std::sync::Arc;
 use std::sync::Mutex;
 
+use codex_hepta_infer_core::NeuronFeatureObservationV1;
+use codex_hepta_infer_core::NeuronFeatureReceiptV1;
+use codex_hepta_infer_core::NeuronFeatureRequestV1;
+use codex_hepta_infer_core::NeuronFeatureTerminalStatusV1;
+use codex_hepta_infer_core::NeuronModelRuntimeTupleV1;
+use codex_hepta_infer_core::build_neuron_feature_receipt_v1;
 use codex_hepta_neuron::JournalAnchor;
 use codex_hepta_neuron::JournalScope;
-use codex_hepta_neuron::LocalModelRuntimeReceiptV1;
 use codex_hepta_neuron::NeuronCalibrationProfileV1;
 use codex_hepta_neuron::NeuronModelError;
 use codex_hepta_neuron::NeuronModelOutputV1;
+use codex_hepta_neuron::NeuronModelPort;
 use codex_hepta_neuron::NeuronModelRequestV1;
 use codex_hepta_neuron::NeuronResourceEnvelopeV1;
 use codex_hepta_neuron::NeuronRuntimeConfigV1;
 use codex_hepta_neuron::SparseConfig;
 use codex_hepta_neuron::WitnessStoreError;
 use codex_hepta_neuron::canonical_feature_vector_digest_v1;
-use codex_hepta_neuron::canonical_model_output_digest_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
@@ -56,44 +61,52 @@ impl AnchorWitnessStore for Witness {
     }
 }
 
-struct Model;
+struct Control;
 
-impl NeuronModelPort for Model {
+impl NeuronInferenceControlPort for Control {
+    fn execute_feature(
+        &mut self,
+        request: &NeuronFeatureRequestV1,
+    ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
+        build_neuron_feature_receipt_v1(
+            request,
+            NeuronModelRuntimeTupleV1 {
+                model_id: request.model_id.clone(),
+                model_manifest_digest: Digest32::of_bytes(b"manifest"),
+                weights_digest: request.weights_digest,
+                tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
+                preprocessor_digest: Digest32::of_bytes(b"preprocessor"),
+                quantization_digest: Digest32::of_bytes(b"quantization"),
+                runtime_digest: Digest32::of_bytes(b"runtime"),
+                device_digest: Digest32::of_bytes(b"device"),
+            },
+            NeuronFeatureObservationV1 {
+                encoder_digest: request.encoder_digest,
+                head_digest: request.head_digest,
+                drive_q24: vec![Q, Q / 2, 0, 0, 0],
+                prediction_q24: vec![0; 5],
+                observed_memory_bytes: 4096,
+                transient_allocation_bytes: 4096,
+                queue_age_micros: 1,
+                latency_micros: 10,
+                status: NeuronFeatureTerminalStatusV1::Succeeded,
+            },
+        )
+        .map_err(|_| NeuronModelError::Rejected)
+    }
+}
+
+struct UnboundModel {
+    called: bool,
+}
+
+impl NeuronModelPort for UnboundModel {
     fn execute(
         &mut self,
-        request: &NeuronModelRequestV1,
+        _request: &NeuronModelRequestV1,
     ) -> Result<NeuronModelOutputV1, NeuronModelError> {
-        let drive_q24 = vec![Q, Q / 2, 0, 0, 0];
-        let prediction_q24 = vec![0; 5];
-        let runtime_receipt = LocalModelRuntimeReceiptV1 {
-            model_id: request.model_id.clone(),
-            model_manifest_digest: Digest32::of_bytes(b"manifest"),
-            weights_digest: request.weights_digest,
-            tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
-            preprocessor_digest: Digest32::of_bytes(b"preprocessor"),
-            quantization_id: checked(StableId::new("q8")),
-            quantization_digest: Digest32::of_bytes(b"quantization"),
-            backend_id: checked(StableId::new("runtime.cpu")),
-            runtime_digest: Digest32::of_bytes(b"runtime"),
-            device_identity_digest: Digest32::of_bytes(b"device"),
-            latency_micros: 10,
-            resident_bytes: 4096,
-        };
-        let output_digest = checked(canonical_model_output_digest_v1(
-            &drive_q24,
-            &prediction_q24,
-            &runtime_receipt,
-        ));
-        Ok(NeuronModelOutputV1 {
-            encoder_digest: request.encoder_digest,
-            head_digest: request.head_digest,
-            output_digest,
-            drive_q24,
-            prediction_q24,
-            queue_age_micros: 1,
-            transient_allocation_bytes: 4096,
-            runtime_receipt,
-        })
+        self.called = true;
+        Err(NeuronModelError::Rejected)
     }
 }
 
@@ -215,7 +228,17 @@ fn named_product_caller_runs_through_runtime_without_extra_authority() {
         config(&native),
         Witness::default(),
     ));
-    let output = checked(run_neuron_tick_v1(&mut runtime, &mut Model, tick()));
+    let mut unbound = UnboundModel { called: false };
+    assert_eq!(
+        runtime.tick(&mut unbound, tick()),
+        Err(NeuronRuntimeError::MissingFinalUseAuthorization),
+    );
+    assert!(!unbound.called);
+    assert!(checked(runtime.current_anchor()).is_none());
+
+    let mut control = Control;
+    let mut adapter = InferenceControlModelPort::new(&mut control);
+    let output = checked(run_neuron_tick_v1(&mut runtime, &mut adapter, tick()));
     assert_eq!(output.tick.sparsity_ppm, 200_000);
     assert!(!output.tick.abstain);
     assert!(!output.signal.authority.grants_any());

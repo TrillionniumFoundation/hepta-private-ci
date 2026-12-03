@@ -24,6 +24,12 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
 
+      - name: Check tracked RustSec advisory policy
+        working-directory: .
+        run: |
+          python3 -B scripts/check_hepta_rustsec_advisories.py --repo-root .
+          python3 -B -m unittest scripts.tests.test_hepta_rustsec_guard
+
       - name: Run cargo-deny
         uses: EmbarkStudios/cargo-deny-action@82eb9f621fbc699dd0918f3ea06864c14cc84246 # v2
         with:
