@@ -5305,6 +5305,11 @@ fn digest_parts(domain: &[u8], parts: &[&[u8]]) -> Sha256Digest {
 }
 
 fn now_unix_seconds() -> Result<i64, LocalLeaseOutboxError> {
+    #[cfg(test)]
+    if let Some(now) = crate::cognitive_test_support::lease_test_now() {
+        return i64::try_from(now)
+            .map_err(|_| LocalLeaseOutboxError::Clock("timestamp overflow".to_string()));
+    }
     let seconds = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_err(|error| LocalLeaseOutboxError::Clock(error.to_string()))?

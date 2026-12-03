@@ -2480,6 +2480,10 @@ fn now_unix_ms() -> Result<u64, ProductionWriterError> {
 }
 
 fn now_unix_seconds() -> Result<u64, ProductionWriterError> {
+    #[cfg(test)]
+    if let Some(now) = crate::cognitive_test_support::lease_test_now() {
+        return Ok(now);
+    }
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|duration| duration.as_secs())
@@ -3395,10 +3399,11 @@ mod tests {
 #[cfg(test)]
 mod takeover_regression_tests {
     use super::*;
+    use crate::cognitive_test_support::advance_lease_test_clock;
+    use crate::cognitive_test_support::lease_test_now;
+    use crate::cognitive_test_support::with_lease_test_clock;
     use codex_hepta_paths::HeptaFleetRoot;
-    use std::time::Duration;
     use tempfile::TempDir;
-    use tokio::time::sleep;
 
     fn test_agent() -> AgentId {
         AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cfe").expect("agent")
@@ -3447,6 +3452,16 @@ mod takeover_regression_tests {
 
     #[tokio::test]
     async fn expired_active_writer_is_terminalized_and_successor_reconciles_unknown_effect() {
+        assert_eq!(lease_test_now(), None);
+        with_lease_test_clock(
+            now_unix_seconds().expect("clock"),
+            exercise_expired_active_writer_takeover(),
+        )
+        .await;
+        assert_eq!(lease_test_now(), None);
+    }
+
+    async fn exercise_expired_active_writer_takeover() {
         let temp = TempDir::new().expect("temp");
         let store = test_store(&temp).await;
         let owner = store.owner_agent_id().clone();
@@ -3468,9 +3483,30 @@ mod takeover_regression_tests {
         old.mark_indeterminate("occurrence:takeover", "ack-lost")
             .await
             .expect("indeterminate");
-        drop(old);
+        assert_eq!(
+            store
+                .inspect_local_lease_head("production:h4:takeover")
+                .await
+                .expect("live predecessor")
+                .disposition,
+            LocalLeaseHeadDisposition::Active
+        );
 
-        sleep(Duration::from_millis(2_100)).await;
+        // Finish durable fixture setup before advancing the unchanged two-second TTL.
+        advance_lease_test_clock(old_expiry);
+        assert!(matches!(
+            old.mark_indeterminate("occurrence:takeover", "expired").await,
+            Err(ProductionWriterError::AuthorityExpired { deadline }) if deadline == old_expiry
+        ));
+        drop(old);
+        assert_eq!(
+            store
+                .inspect_local_lease_head("production:h4:takeover")
+                .await
+                .expect("expired predecessor")
+                .disposition,
+            LocalLeaseHeadDisposition::ExpiredActive
+        );
 
         let new_authority = authority_for(
             owner,
