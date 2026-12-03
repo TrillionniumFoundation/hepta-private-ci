@@ -138,6 +138,7 @@ impl DurableInferenceControl {
             .journal_bytes
             .checked_add(encoded.len() as u64)
             .and_then(|bytes| bytes.checked_add(self.capture.pending_response_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
             .and_then(|bytes| bytes.checked_add(RESPONSE_RESERVE_BYTES))
             .and_then(|bytes| bytes.checked_add(2 * super::MAX_JOURNAL_LINE_BYTES as u64))
             .ok_or(Error::ArithmeticOverflow)?;
@@ -208,7 +209,7 @@ impl DurableInferenceControl {
         Ok(Some(record))
     }
 
-    fn require_capture_writer(&self) -> Result<(), Error> {
+    pub(super) fn require_capture_writer(&self) -> Result<(), Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
@@ -234,7 +235,11 @@ impl DurableInferenceControl {
         next.apply(event, &self.native.records)?;
         // The existing append implementation owns write/flush/sync and poisons
         // this same control owner after any uncertain persistence failure.
-        self.append_with_capture_budget(&encoded, next.pending_response_bytes())?;
+        self.append_with_optional_budgets(
+            &encoded,
+            next.pending_response_bytes(),
+            self.material.pending_completion_bytes(),
+        )?;
         self.capture = next;
         self.capture
             .records
