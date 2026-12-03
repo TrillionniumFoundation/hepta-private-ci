@@ -25,6 +25,22 @@ REMOVE_COMMAND = (
 MOUNTINFO = Path("/proc/self/mountinfo")
 
 
+def safe_sdk_directory(root: Path) -> bool:
+    """Classify path shape; this does not grant permission to remove the directory."""
+    for candidate in (root, *root.parents):
+        if candidate == Path("/"):
+            break
+        if candidate.is_symlink():
+            raise RuntimeError(f"refusing symlink SDK path: {candidate}")
+    try:
+        metadata = root.lstat()
+    except FileNotFoundError:
+        return False
+    if not stat.S_ISDIR(metadata.st_mode):
+        raise RuntimeError(f"refusing non-directory SDK path: {root}")
+    return True
+
+
 def mounted_paths() -> tuple[Path, ...]:
     paths = []
     for line in MOUNTINFO.read_text(encoding="utf-8").splitlines():

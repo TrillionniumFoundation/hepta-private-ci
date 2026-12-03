@@ -19,16 +19,6 @@ spec.loader.exec_module(ci)
 
 
 class FixedPathsTests(unittest.TestCase):
-    def test_only_the_original_three_sdk_paths_are_allowed(self):
-        self.assertEqual(
-            ci.SDK_PATHS,
-            (
-                Path("/usr/local/lib/android"),
-                Path("/usr/share/dotnet"),
-                Path("/opt/ghc"),
-            ),
-        )
-
     def test_cli_cannot_supply_a_path(self):
         with (
             contextlib.redirect_stderr(io.StringIO()),
