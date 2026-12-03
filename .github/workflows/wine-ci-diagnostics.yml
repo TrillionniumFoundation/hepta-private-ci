@@ -1,0 +1,136 @@
+name: Wine CI diagnostics
+
+on:
+  push:
+    branches: [integration/wine-diagnostics-b96439f083f9]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wine-ci-diagnostics-${{ github.run_id }}
+  cancel-in-progress: false
+
+env:
+  SOURCE_SHA: c4c8ca74c6967819fc72aee2128b7aaf62aa14db
+  CODEX_BAZEL_CI_RUNNER_EXECUTION: "true"
+
+jobs:
+  wine:
+    name: Original Wine tests on hosted Linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    environment:
+      name: bazel
+      deployment: false
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+
+      - name: Verify source identity
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git diff --exit-code
+          git diff --cached --exit-code
+
+      - name: Prepare Bazel CI
+        uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: x86_64-unknown-linux-gnu
+          cache-scope: bazel-test
+
+      - name: Record bounded host context
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/wine-diagnostics"
+          python3 - <<'PY'
+          import json
+          import os
+          import pathlib
+          import platform
+          import resource
+          import subprocess
+
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "wine-diagnostics"
+          report = {
+              "source_sha": os.environ["SOURCE_SHA"],
+              "kernel": platform.platform(),
+              "cpu_count": os.cpu_count(),
+              "cpu_affinity": sorted(os.sched_getaffinity(0)),
+              "nofile_limit": resource.getrlimit(resource.RLIMIT_NOFILE),
+              "nproc_limit": resource.getrlimit(resource.RLIMIT_NPROC),
+              "tmp_filesystem": subprocess.check_output(
+                  ["df", "-PT", "/tmp"], text=True
+              ),
+          }
+          (root / "host-context.json").write_text(json.dumps(report, indent=2) + "\n")
+          PY
+
+      - name: Run the original Wine target
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        shell: bash
+        run: |
+          ./.github/scripts/run-bazel-ci.sh \
+            --print-failed-action-summary \
+            --print-failed-test-logs \
+            -- \
+            test \
+            --strategy=TestRunner=linux-sandbox \
+            --test_tag_filters=-argument-comment-lint \
+            --test_verbose_timeout_warnings \
+            --nocache_test_results \
+            --sandbox_debug \
+            "--build_event_json_file=$RUNNER_TEMP/wine-build-events.json" \
+            "--build_metadata=COMMIT_SHA=$SOURCE_SHA" \
+            --build_metadata=TAG_job=wine-ci-diagnostics \
+            -- \
+            //bazel/rules/testing/wine:wine-test-support-unit-tests
+
+      - name: Retain test results
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import pathlib
+          import shutil
+
+          temporary = pathlib.Path(os.environ["RUNNER_TEMP"])
+          output = temporary / "wine-diagnostics"
+          output.mkdir(exist_ok=True)
+          testlogs = pathlib.Path("bazel-testlogs/bazel/rules/testing/wine/wine-test-support-unit-tests")
+          for name in ("test.log", "test.xml"):
+              source = testlogs / name
+              if source.is_file():
+                  shutil.copyfile(source, output / name)
+          events = temporary / "wine-build-events.json"
+          if events.is_file():
+              retained = []
+              for line in events.read_text().splitlines():
+                  event = json.loads(line)
+                  result = {
+                      key: event[key]
+                      for key in ("testResult", "testSummary", "finished")
+                      if key in event
+                  }
+                  if result:
+                      result["id"] = event.get("id", {})
+                      retained.append(result)
+              (output / "test-events.json").write_text(json.dumps(retained, indent=2) + "\n")
+          PY
+
+      - name: Upload diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: wine-ci-diagnostics-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/wine-diagnostics
+            ${{ runner.temp }}/bazel-execution-logs
+          if-no-files-found: warn
