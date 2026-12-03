@@ -38,7 +38,8 @@ FULL_MODULE_PROFILES = {
 }
 FULL_MODULE_PROFILES['full-native39'] = [*FULL_MODULE_PROFILES['full-native38'], 'datetime_cache']
 FULL_MODULE_PROFILES['full-native41'] = [*FULL_MODULE_PROFILES['full-native39'], 'duration_units', 'datetime_arithmetic']
-FULL_MODULE_PROFILES['full-native42', 'full-native43'] = [*FULL_MODULE_PROFILES['full-native41'], 'datetime_units']
+FULL_MODULE_PROFILES['full-native42'] = [*FULL_MODULE_PROFILES['full-native41'], 'datetime_units']
+FULL_MODULE_PROFILES['full-native43'] = [*FULL_MODULE_PROFILES['full-native42'], 'datetime_order']
 
 
 def words(*values):
