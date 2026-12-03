@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+env:
+  # This repository's POSIX CI can use authenticated caching without relying
+  # on the external execution image. Keep the original targets and checks.
+  CODEX_BAZEL_CI_RUNNER_EXECUTION: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 'true' || 'false' }}
+
 concurrency:
   # Cancel previous actions from the same PR or branch except 'main' branch.
   # See https://docs.github.com/en/actions/using-jobs/using-concurrency and https://docs.github.com/en/actions/learn-github-actions/contexts for more info.

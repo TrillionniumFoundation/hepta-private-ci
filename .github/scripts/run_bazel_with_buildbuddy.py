@@ -114,12 +114,21 @@ def uses_remote_execution(args: Sequence[str]) -> bool:
     return any(arg in REMOTE_EXECUTION_CONFIGS for arg in args[:separator_idx])
 
 
+def uses_ci_runner_execution(env: Mapping[str, str]) -> bool:
+    """Use the existing POSIX CI runner without changing cache authentication."""
+    return (
+        env.get("GITHUB_ACTIONS") == "true"
+        and env.get("RUNNER_OS") in {"Linux", "macOS"}
+        and env.get("CODEX_BAZEL_CI_RUNNER_EXECUTION") == "true"
+    )
+
+
 def remote_config(args: Sequence[str], env: Mapping[str, str]) -> str | None:
     if not env.get("BUILDBUDDY_API_KEY"):
         return None
 
     config = OPENAI_REMOTE_CONFIG if uses_openai_host(env) else GENERIC_REMOTE_CONFIG
-    if uses_remote_execution(args):
+    if uses_remote_execution(args) and not uses_ci_runner_execution(env):
         config += "-rbe"
     return config
 

@@ -81,6 +81,33 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             ["build", "--", "//codex-rs/cli:codex"],
         )
 
+    def test_posix_ci_runner_preserves_ci_config_targets_and_authenticated_cache(
+        self,
+    ) -> None:
+        with TemporaryDirectory() as temp_dir:
+            env = self.github_env(temp_dir, repository="example/codex")
+            env["CODEX_BAZEL_CI_RUNNER_EXECUTION"] = "true"
+            for runner, config in (("Linux", "ci-linux"), ("macOS", "ci-macos")):
+                with self.subTest(runner=runner):
+                    env["RUNNER_OS"] = runner
+                    args = ["test", f"--config={config}", "--", "//...", "-//example:skip"]
+                    self.assertEqual(
+                        run_bazel_with_buildbuddy.bazel_args_with_remote_config(args, env),
+                        [
+                            "test",
+                            "--config=buildbuddy-generic",
+                            "--remote_header=x-buildbuddy-api-key=token",
+                            *args[1:],
+                        ],
+                    )
+            env["RUNNER_OS"] = "Windows"
+            self.assertEqual(
+                run_bazel_with_buildbuddy.remote_config(
+                    ["test", "--config=ci-windows-cross"], env
+                ),
+                "buildbuddy-generic-rbe",
+            )
+
     def test_program_arguments_after_separator_do_not_select_or_lose_rbe(self) -> None:
         args = ["run", "//codex-rs/cli:codex", "--", "--config=remote"]
 
