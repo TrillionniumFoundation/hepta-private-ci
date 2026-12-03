@@ -76,9 +76,23 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
 -> Result<()> {
     let temp = tempfile::tempdir()?;
     let root = temp.path().canonicalize()?;
+    let result = run_five_agent_scenario(&root).await;
+    if let Err(error) = &result {
+        let log_path = root.join("supervisord-child.log");
+        let log = std::fs::read_to_string(&log_path)
+            .unwrap_or_else(|read_error| format!("<child log unreadable: {read_error}>"));
+        eprintln!(
+            "supervisord fixture failure: {error:#}; child log={}:\n{log}",
+            log_path.display()
+        );
+    }
+    result
+}
+
+async fn run_five_agent_scenario(root: &Path) -> Result<()> {
     let fleet_root = HeptaFleetRoot::parse(root.join("fleet"))?;
     let registry = FleetRegistry::initialize(fleet_root.clone())?;
-    let agents = register_agents(&registry, &fleet_root, &root)?;
+    let agents = register_agents(&registry, &fleet_root, root)?;
     assert_distinct_roots(&agents)?;
 
     let model = responses::start_mock_server().await;
