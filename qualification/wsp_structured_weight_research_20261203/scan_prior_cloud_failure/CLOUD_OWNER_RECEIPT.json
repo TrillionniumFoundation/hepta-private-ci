@@ -1,0 +1,66 @@
+{
+  "CPU_limit_seconds": 80,
+  "accounting": "Waited descendant CPU counts nested science once; full owner CPU includes imports, decode, checks, evidence archive creation/hash and all substantive provider-output hashing. Only small final receipt/manifest serialization/readback/hash, final print and exit follow this explicit snapshot. Wall starts at module entry; provider queue/container/Python startup are separate.",
+  "automatic_retries": 0,
+  "combined_CPU_seconds_before_receipt": 0.708304,
+  "download_launches": 1,
+  "evidence_archive": {
+    "bytes": 1523327,
+    "sha256": "6560edf69c9298963b4862235ba00d7829d00b2daca26ecff437e1d551f66a1f"
+  },
+  "evidence_is_partial_if_cleanup_incomplete": false,
+  "exception": {
+    "message": "download failed; retain, never retry",
+    "type": "RuntimeError"
+  },
+  "maxrss_KiB": 35092,
+  "old_public_tests_are_fresh": false,
+  "owned_child_cleanup": {
+    "complete": true,
+    "reaped_after_failure": []
+  },
+  "owner_full_CPU_seconds_before_receipt": 0.493668,
+  "owner_wall_seconds_since_module_entry_before_receipt": 32.56662095799999,
+  "payload": {
+    "bytes": 765893,
+    "sha256": "e6c257bfe39ef27777fbaca50731493f1ea38733b70048baabbd40ddea379f4b"
+  },
+  "phases": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "/tmp/root-20a6-scan-equal-radius-20261203-v1/fetch_public_model_once.py",
+        "--destination",
+        "/tmp/root-20a6-scan-equal-radius-20261203-v1/frozen/inputs/model.npz",
+        "--receipt",
+        "/tmp/root-20a6-scan-equal-radius-20261203-v1/DOWNLOAD_RECEIPT.json"
+      ],
+      "exit_code": 2,
+      "label": "download",
+      "pid": 9,
+      "waited_CPU_seconds_before_outer_cleanup": 0.214636,
+      "wall_seconds_before_outer_cleanup": 32.33020185500004,
+      "watchdog_seconds": 50
+    }
+  ],
+  "private_Hepta_inputs": 0,
+  "production_eligible": false,
+  "protocol_sha256": "8a954a44462b1c55b2a613ecc831d671000366ebe50c0f12b472c6e33239f642",
+  "provider_source": {
+    "bytes": 1041911,
+    "sha256": "cbf19125d439c4d11ed74158e1f5125063b410f14cefc78d7e65d46477dd7c00"
+  },
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "queue_and_provisioning_in_python_cost": false,
+  "remaining_owned_children": [],
+  "request_id": "root-20a6-scan-equal-radius-20261203-v1",
+  "schema": "hepta.public-scan.equal-radius.cloud-owner.v1",
+  "science_owner_launches": 0,
+  "scientific_complete": false,
+  "status": "FAILED_INCOMPLETE_OR_OVER_BUDGET_RETAINED",
+  "waited_descendant_CPU_seconds": 0.214636,
+  "wall_limit_seconds": 180,
+  "watchdog_seconds": 185,
+  "within_outer_budgets": true
+}
