@@ -95,12 +95,14 @@ def roster_digest(targets):
     return hashlib.sha256(("\n".join(targets) + "\n").encode("utf-8")).hexdigest()
 
 
-def bazel_options(target, commit, index, temp_root):
-    return [
+def bazel_options(target, commit, index, temp_root, phase="test"):
+    if phase not in ("build", "test"):
+        raise ValueError(f"Unexpected macOS shard phase: {phase}")
+    options = [
         "--print-failed-action-summary",
         "--print-failed-test-logs",
         "--",
-        "test",
+        phase,
         "--skip_incompatible_explicit_targets",
         "--test_tag_filters=-argument-comment-lint",
         "--test_verbose_timeout_warnings",
@@ -111,6 +113,10 @@ def bazel_options(target, commit, index, temp_root):
         f"--local_test_jobs={PLATFORMS[target][2]}",
         "--",
     ]
+    if phase == "build":
+        # Bazel registers timeout reporting only for the test command.
+        options.remove("--test_verbose_timeout_warnings")
+    return options
 
 
 def make_plan(repository, directory, count):
@@ -212,6 +218,13 @@ def run_shard(repository, directory, target, commit, index, count):
         *bazel_options(target, commit, index, temp_root),
         *selected,
     ]
+    # Finish every selected build before starting time-bounded native tests.
+    # The wrapper records build and test invocations in separate execution logs.
+    build_command = [
+        str(repository / ".github/scripts/run-bazel-ci.sh"),
+        *bazel_options(target, commit, index, temp_root, phase="build"),
+        *selected,
+    ]
     receipt = {
         "commit": commit,
         "target": target,
@@ -222,7 +235,10 @@ def run_shard(repository, directory, target, commit, index, count):
         "baseline_sha256": plan["baseline_sha256"],
         "selected": selected,
         "command": command,
+        "build_command": build_command,
         "temp_root": temp_root,
+        "build_exit_code": None,
+        "test_started": False,
         "exit_code": None,
     }
     receipt_path = directory / "receipt.json"
@@ -234,6 +250,14 @@ def run_shard(repository, directory, target, commit, index, count):
         flush=True,
     )
     try:
+        receipt["build_exit_code"] = subprocess.run(
+            build_command, cwd=repository, check=False
+        ).returncode
+        receipt_path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+        if receipt["build_exit_code"] != 0:
+            return receipt["build_exit_code"]
+        receipt["test_started"] = True
+        receipt_path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
         receipt["exit_code"] = subprocess.run(
             command, cwd=repository, check=False
         ).returncode
@@ -286,6 +310,23 @@ def verify_receipts(receipts, target, commit, count):
             raise ValueError(
                 "Executed test command differs from the required flags or recorded shard"
             )
+        build_command = receipt.get("build_command")
+        if (
+            not build_command
+            or Path(build_command[0]).name != "run-bazel-ci.sh"
+            or build_command[1:]
+            != [
+                *bazel_options(target, commit, index, temp_root, phase="build"),
+                *receipt["selected"],
+            ]
+        ):
+            raise ValueError("Build command differs from the complete recorded shard")
+        if (
+            type(receipt.get("build_exit_code")) is not int
+            or receipt["build_exit_code"] != 0
+            or receipt.get("test_started") is not True
+        ):
+            raise ValueError("A shard did not finish its build before starting tests")
         if type(receipt["exit_code"]) is not int or receipt["exit_code"] != 0:
             raise ValueError("A shard did not finish Bazel successfully")
         all_selected.extend(receipt["selected"])

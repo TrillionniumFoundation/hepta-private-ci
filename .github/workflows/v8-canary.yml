@@ -82,7 +82,9 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build:
-    timeout-minutes: 30
+    # Give cold native V8 compilation its own budget before smoke validation.
+    # Keep the Cargo smoke step bounded independently below.
+    timeout-minutes: 180
     name: Build ${{ matrix.variant }} ${{ matrix.target }}
     needs: metadata
     # Metadata always runs; only relevant changes pay for the large matrix.
@@ -296,6 +298,7 @@ jobs:
           python3 .github/scripts/rusty_v8_bazel.py stage-release-pair "${stage_args[@]}"
 
       - name: Smoke test staged artifact with Cargo
+        timeout-minutes: 30
         env:
           SANDBOX: ${{ matrix.sandbox }}
           TARGET: ${{ matrix.target }}
@@ -347,7 +350,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build-windows-source:
-    timeout-minutes: 30
+    # A cold upstream sandbox build must finish before its artifacts can be cached.
+    timeout-minutes: 180
     name: Build ptrcomp-sandbox ${{ matrix.target }} from source
     needs: metadata
     if: ${{ needs.metadata.outputs.windows_source_required == 'true' }}
@@ -465,6 +469,7 @@ jobs:
             --sandbox
 
       - name: Smoke link staged artifact with Cargo
+        timeout-minutes: 30
         env:
           TARGET: ${{ matrix.target }}
         shell: bash

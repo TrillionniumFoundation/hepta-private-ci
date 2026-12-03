@@ -26,15 +26,27 @@ use super::WineTestCommand;
 use super::WineTestProcess;
 
 async fn waiting_smoke_process() -> Result<WineTestProcess> {
+    let started = std::time::Instant::now();
+    log_wine_test_phase(started, "starting Windows readiness fixture");
     let executable = codex_utils_cargo_bin::cargo_bin("wine-smoke")?;
     let mut process = WineTestCommand::new(executable).arg("--wait").spawn()?;
+    log_wine_test_phase(started, "spawned Windows readiness fixture");
     let mut lines = BufReader::new(process.take_stdout()).lines();
     let ready_line = lines
         .next_line()
         .await?
         .context("Windows smoke process exited before becoming ready")?;
     assert_eq!(ready_line, "WINE_TEST_READY");
+    log_wine_test_phase(started, "received Windows readiness marker");
     Ok(process)
+}
+
+fn log_wine_test_phase(started: std::time::Instant, phase: &str) {
+    eprintln!(
+        "Wine test {:?}: {phase} after {:.3}s",
+        std::thread::current().name(),
+        started.elapsed().as_secs_f64(),
+    );
 }
 
 fn prefix_path(process: &WineTestProcess) -> PathBuf {
@@ -308,9 +320,12 @@ async fn pinned_powershell_runs_under_wine_with_a_pty() -> Result<()> {
         "$PSVersionTable.PSEdition + '|' + ",
         "$IsWindows.ToString().ToLowerInvariant() + '|' + $separatorCode)",
     );
+    let started = std::time::Instant::now();
+    log_wine_test_phase(started, "starting PowerShell fixture");
     let runtime = WineRuntimePaths::from_runfiles()?;
     let prefix = TempDir::new()?;
     install_powershell_runtime(prefix.path(), &runtime.powershell_runtime)?;
+    log_wine_test_phase(started, "materialized PowerShell runtime");
     let mut env = std::env::vars().collect::<HashMap<_, _>>();
     env.remove("DISPLAY");
     env.extend([
@@ -370,6 +385,7 @@ async fn pinned_powershell_runs_under_wine_with_a_pty() -> Result<()> {
         /*inherited_fds*/ &[],
     )
     .await?;
+    log_wine_test_phase(started, "spawned PowerShell PTY");
     // Keep observations outside the timed future so cancellation retains the
     // output and distinguishes an unfinished child from an open PTY reader.
     let mut stdout = Vec::new();
@@ -410,6 +426,7 @@ async fn pinned_powershell_runs_under_wine_with_a_pty() -> Result<()> {
             String::from_utf8_lossy(&stderr[..stderr.len().min(4096)]),
         )
     });
+    log_wine_test_phase(started, "PowerShell command future completed");
     drop(session);
     let shutdown_result = timeout(Duration::from_secs(10), async {
         let mut command = TokioCommand::new(&runtime.wineserver);
