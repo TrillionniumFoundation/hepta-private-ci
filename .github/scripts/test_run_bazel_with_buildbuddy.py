@@ -90,9 +90,17 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             for runner, config in (("Linux", "ci-linux"), ("macOS", "ci-macos")):
                 with self.subTest(runner=runner):
                     env["RUNNER_OS"] = runner
-                    args = ["test", f"--config={config}", "--", "//...", "-//example:skip"]
+                    args = [
+                        "test",
+                        f"--config={config}",
+                        "--",
+                        "//...",
+                        "-//example:skip",
+                    ]
                     self.assertEqual(
-                        run_bazel_with_buildbuddy.bazel_args_with_remote_config(args, env),
+                        run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                            args, env
+                        ),
                         [
                             "test",
                             "--config=buildbuddy-generic",
