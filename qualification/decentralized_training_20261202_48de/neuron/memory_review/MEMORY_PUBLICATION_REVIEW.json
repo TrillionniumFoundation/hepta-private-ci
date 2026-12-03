@@ -1,0 +1,75 @@
+{
+  "schema": "memory-publication-independent-read-review-v1",
+  "base": "54aaf85096caa656cb6db274cbc07bcc8e2051f4",
+  "head": "48ba858c06f575646b3b3cf7badc188b5285d8d3",
+  "files": [
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store_publication.rs",
+      "blob": "4a4bea76a680c031ccc41abbd7ccbcecc28a87f7",
+      "sha256": "b37362090c4e0178285c910c3692a0c127f4bccc4e77c9c91b372d168644d5de"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store_publication_tests.rs",
+      "blob": "6631cf9376f701ca326c0fab6f5ea129114c6c11",
+      "sha256": "2aae66719f04b4cabb149ef87c9bee002a3b2ab23d876ea2533b99708bead97d"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+      "blob": "658f92f1575adab7d56bf2eb3aa81e044e6fd2a7",
+      "sha256": "09e454096281aea89bf73ebeedd01b98e1ef944cd914bd3d8c4f90694d80c6f8"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+      "blob": "cabd57c1478faf57324f5a7c8e02f10d09be021b",
+      "sha256": "40da8c5130472db8cd527ce66c720541cd675a8ad207b702dbff7f5a78f76412"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use.rs",
+      "blob": "3cc75fab4185789514e4ecc7522e52f1ca59249f",
+      "sha256": "0c15ccb2541340cf48a790fdb2019334859f5bb36d984453bd57b4177bac14aa"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/production_writer_recovery.rs",
+      "blob": "a49924cb35361e27dc86c656bb93a55ded565eb4",
+      "sha256": "5eda29e8d22c6d08a9013be2ceb06a2e78f179603ba850632a77281a660eaea0"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
+      "blob": "7e221e53ea8e101363fe197265ed2ffcaf301654",
+      "sha256": "eee1b3ad0fc9ac5bfe0023eb122bae44f10e6aa32ddd1dd403ad0ec61a95b5b6"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs",
+      "blob": "831a125df861dae431afa3840a78315f3f5e0869",
+      "sha256": "0e05afe012768f935bd2eb611d05f6146ea22a30a42698bc4b15ea489a704737"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/cognitive_recovery_publication.rs",
+      "blob": "c68f68bc560fd6e293b8ed317401324126140409",
+      "sha256": "7fcf0a1fa90f295073cc47fd454df88686467399fd1119218f668bff148fb5ab"
+    },
+    {
+      "path": "CALLERS.toml",
+      "blob": "093e6fdb40d6729b8da7ebab6ba3388a85177dad",
+      "sha256": "cbeedd318c17b9a7618f1c2bda52a56da8ecd2aa21fdd23158944213a79298d1"
+    }
+  ],
+  "review_scope": "Read-only review of 13-file diff and exact referenced FinalUse lifecycle; no source mutation or native execution",
+  "new_reproducible_defect_found": false,
+  "observations": [
+    "Outer Arc<CognitiveStoreOpenGuard> is borrowed by async candidate future, cloned only into successful store, and remains alive through reconcile_failed_recovery_candidate on error.",
+    "FinalUse active counter is established under state mutex; mutex is released before callback so verifier.revocation_head can read without deadlocking; coordinated update_revocations observes active count and returns DispatchInProgress.",
+    "Synchronous effect callback contains verifier.verify, lease.validate, PreparedActiveDatabase.publish, actual rename and directory sync; callback error/unwind releases ActiveDispatchGuard without refunding nonce.",
+    "Prepared temp pointer is written and fsynced before entering effect, create_new and O_NOFOLLOW are retained; denied grant drops only its unpublished temp and reconciles the inactive candidate.",
+    "Gate tests pause at actual pre-rename and pre-reconciliation boundaries; post-rename injected failure exercises readback retention and nonce nonreuse; contender uses actual separate file lock admission.",
+    "Root test module and integration test are Unix gated; cfg-only hooks do not enter product build."
+  ],
+  "qualification_limits": [
+    "This is a source review; parent owns separate actual Rust build/test receipts.",
+    "Default AgentdProductionWriterHost::open and ::open_with_recovery retain verifier-only publication semantics.",
+    "New explicit guarded Host entry has no observed product startup caller in this pinned tree beyond integration tests; lower Memory guarded entry is called by the new Host seam.",
+    "Independent verifier mutation or lease revocation not routed through same FinalUseAuthority is outside effect fence.",
+    "Expiry can occur after consumer entry; fence does not freeze wall clock or cancel already-entered rename.",
+    "Six new Memory tests do not certify every async cancellation, process-crash, external filesystem mutation, or hardware durability window."
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "after_test_source": {
+    "entries": 11565,
+    "missing": 1029,
+    "sha256": "f1e271624410f8c92d90255ffa45a37f3b820c351b86e42defb7ff3108ee35ff"
+  },
+  "base_head": "976a066054d7ced46319d8a3d60373b250a46859",
+  "before_source": {
+    "entries": 11565,
+    "missing": 1029,
+    "sha256": "1c044c47993b781437079ce1381825274f12388a34c50238c0e042c73345b922"
+  },
+  "cold_build_allowed": false,
+  "error": {
+    "message": "finalization changed source; qualified snapshot is test_source only",
+    "type": "AssertionError"
+  },
+  "final_source": {
+    "entries": 11565,
+    "missing": 1029,
+    "sha256": "39771c5cc86519bb66e5e789f63b72f38525d5e79ee8ceb79e4f96b9d2fee591"
+  },
+  "final_source_same_as_tested": false,
+  "finished_unix_seconds": 1796261579.6570985,
+  "job_timeout_seconds": 600,
+  "local_parent": "f9badfbb39878ba16c9364b96363da2fe2774092",
+  "max_build_jobs": 2,
+  "packet_sha256": "8214cd3b7168b58ee74dbdce0e2d122d6e61dda513da705f3f317d3eba0b6ede",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "schema": "memory-recovery-qualification-48de-v4",
+  "scope": "current native source inventory plus one CAS test correction; Memory only",
+  "source": "/home/qian-qi/hepta-circuit-shared-head-17dd-source-v1",
+  "started_unix_seconds": 1796261130.9417405,
+  "status": "FAILED_OR_INCOMPLETE",
+  "steps": [
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "pretest_fmt",
+      "started_unix_seconds": 1796261135.0068555,
+      "state": "FINISHED",
+      "summary": [],
+      "wall_seconds": 2.7612980101257563
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-memory",
+        "--offline",
+        "--test-threads",
+        "2"
+      ],
+      "exit_code": 0,
+      "log_bytes": 77253,
+      "log_sha256": "d29d407b4c1d1024d3eb9fb5d70fda20076d7e3662f591517f8695f46ec54288",
+      "name": "memory_package",
+      "started_unix_seconds": 1796261139.057927,
+      "state": "FINISHED",
+      "summary": [
+        "    Finished `test` profile [unoptimized] target(s) in 42.88s",
+        "     Summary [ 167.519s] 297 tests run: 297 passed, 7 skipped"
+      ],
+      "wall_seconds": 211.2878506721463
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-memory",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "log_bytes": 45140,
+      "log_sha256": "74b7d1ca5cc7adabf8d8841030f93db483f1e8a7ae73f7619ff08eccef229f1b",
+      "name": "scoped_fix",
+      "started_unix_seconds": 1796261355.531851,
+      "state": "FINISHED",
+      "summary": [],
+      "wall_seconds": 220.13368922495283
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "final_fmt",
+      "started_unix_seconds": 1796261575.666903,
+      "state": "FINISHED",
+      "summary": [],
+      "wall_seconds": 2.656442519975826
+    }
+  ],
+  "target": "/home/qian-qi/hepta-circuit-recovery-17dd-target",
+  "test_repeated_after_final_fmt": false,
+  "test_source": {
+    "entries": 11565,
+    "missing": 1029,
+    "sha256": "f1e271624410f8c92d90255ffa45a37f3b820c351b86e42defb7ff3108ee35ff"
+  },
+  "warm_cache_present": true,
+  "warm_test_binaries": [
+    {
+      "bytes": 66992664,
+      "name": "codex_hepta_memory-c44bd1ebc0d657ce"
+    }
+  ]
+}

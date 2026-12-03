@@ -1,0 +1,143 @@
+//! Explicit, independently owned A*B reuse for public History import.
+//!
+//! Construction creates one empty 49-KiB-class mathematical slot. No caller can
+//! inject a cache, a producer/receiver fact or a verified-work object. The Node
+//! stays exclusively borrowed for this session, and every page keeps the same
+//! original source, tip and absolute deadline. A new session starts cold even
+//! on the same Node. Dropping a session does not reset the Node's CPU account.
+use super::{ensure, Hash, HistoryImportObserver, Node, Page, Result};
+use serde::Serialize;
+use std::{net::SocketAddr, time::Instant};
+use trnm_crypto_primitives::pon_work::task_product_facts::{
+    ProductObservation, ProductPublication, TaskProductFactCache,
+};
+
+pub(super) type Work<'a> = (&'a TaskProductFactCache, &'a mut ProductObservation);
+
+/// Per-packet path observations from the most recent session import. These do
+/// not certify resource fairness, useful work, independence or confirmation.
+/// The index refers to the supplied page; the ordinary HistoryImportObserver
+/// separately records decoded packet identities without another packet hash.
+/// A successful W1 may publish a true product before later M06/commit failure;
+/// that product never supplies task eligibility, an owner permit or State.
+#[derive(Clone, Debug, Serialize)]
+pub struct HistoryTaskProductObservation {
+    pub schema: &'static str,
+    pub packet_index: usize,
+    pub native_packet_call_succeeded: bool,
+    pub lookup_probes: usize,
+    pub lookup_contended: bool,
+    pub exact_inputs_found: bool,
+    pub product_reused: bool,
+    pub transcript_entered: bool,
+    pub transcript_completed: bool,
+    pub product_reconstruction_entered: bool,
+    pub product_reconstruction_completed: bool,
+    pub publication_probes: usize,
+    pub publication: &'static str,
+}
+
+pub(super) struct Capture<'a> {
+    pub facts: &'a TaskProductFactCache,
+    pub observations: &'a mut Vec<HistoryTaskProductObservation>,
+}
+impl Capture<'_> {
+    pub(super) fn record(
+        &mut self,
+        packet_index: usize,
+        path: ProductObservation,
+        native_packet_call_succeeded: bool,
+    ) {
+        self.observations.push(HistoryTaskProductObservation {
+            schema: "pon-history-task-product-observation-v1",
+            packet_index,
+            native_packet_call_succeeded,
+            lookup_probes: path.lookup_probes,
+            lookup_contended: path.lookup_contended,
+            exact_inputs_found: path.exact_inputs_found,
+            product_reused: path.product_reused,
+            transcript_entered: path.transcript_entered,
+            transcript_completed: path.transcript_completed,
+            product_reconstruction_entered: path.product_reconstruction_entered,
+            product_reconstruction_completed: path.product_reconstruction_completed,
+            publication_probes: path.publication_probes,
+            publication: match path.publication {
+                ProductPublication::None => "none",
+                ProductPublication::Stored => "stored",
+                ProductPublication::Existing => "existing",
+                ProductPublication::Contended => "contended",
+            },
+        });
+    }
+}
+
+/// An opt-in importer with a private, initially empty mathematical cache.
+/// This does not alter the original raw History APIs or their qualification.
+/// Exact current A/B bytes, fields, task, target, challenge transcript and C
+/// claims are checked. Every actual arithmetic boundary retains the original
+/// Host/resource/CPU/deadline callback; current native admission and commit
+/// fences remain independent. Cache poison fails closed without raw fallback.
+pub struct HistoryTaskProductSession<'a> {
+    node: &'a mut Node,
+    source: SocketAddr,
+    tip: Hash,
+    deadline: Instant,
+    facts: TaskProductFactCache,
+    observations: Vec<HistoryTaskProductObservation>,
+}
+impl<'a> HistoryTaskProductSession<'a> {
+    pub fn new(
+        node: &'a mut Node,
+        source: SocketAddr,
+        tip: Hash,
+        deadline: Instant,
+    ) -> Result<Self> {
+        ensure(Instant::now() < deadline, "PUBLIC_REQUEST_DEADLINE")?;
+        ensure(!node.is_continuous(), "OWNER_CONTINUOUS_HISTORY_TASK_PRODUCT_UNSUPPORTED")?;
+        Ok(Self {
+            node,
+            source,
+            tip,
+            deadline,
+            facts: TaskProductFactCache::new(1).map_err(crate::Error::from)?,
+            observations: Vec::with_capacity(16),
+        })
+    }
+
+    /// Import one page before the session's original deadline. The complete
+    /// real fixed Host check is mandatory even for a loopback source. A failed
+    /// or late return never extends the deadline or receives confirmation credit.
+    pub fn receive(
+        &mut self,
+        page: Page,
+        after: Hash,
+        clock: u64,
+        observation: Option<&HistoryImportObserver>,
+    ) -> Result<Hash> {
+        self.observations.clear();
+        super::receive_public_page_with_task_products(
+            self.node,
+            self.source,
+            page,
+            self.tip,
+            after,
+            clock,
+            self.deadline,
+            observation,
+            Some(Capture { facts: &self.facts, observations: &mut self.observations }),
+        )
+    }
+
+    /// Copy these rows before the next import if the caller retains a report.
+    /// Empty rows mean no packet reached admission, not successful verification.
+    pub fn last_work_observations(&self) -> &[HistoryTaskProductObservation] {
+        &self.observations
+    }
+
+    pub fn cache_software_bytes(&self) -> usize {
+        self.facts.software_bytes()
+    }
+}
+
+#[cfg(all(test, target_os = "linux"))]
+mod tests;

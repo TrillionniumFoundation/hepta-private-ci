@@ -1,0 +1,131 @@
+{
+  "status": "all bounded review controls passed",
+  "source_sha256": {
+    "v1": "085db6bf8c449bcfc0e0377613af9da9a9a9291e2a880a187a795997c955bf36",
+    "reviewed": "9b77574b138cd79614b64362c88f4437d440509d3fd57913b7344d480c6a3084"
+  },
+  "freeze_cases": [
+    {
+      "value": "1000000000000.0",
+      "independent_reference": {
+        "accepted": false,
+        "error": "Q24 parameter domain"
+      },
+      "v1": {
+        "accepted": true,
+        "raw": -9223372036854775808,
+        "within_raw_domain_using_python_int": false,
+        "warnings": [
+          "invalid value encountered in cast"
+        ]
+      },
+      "reviewed": {
+        "accepted": false,
+        "error": "Q24 parameter domain",
+        "warnings": []
+      }
+    },
+    {
+      "value": "-1000000000000.0",
+      "independent_reference": {
+        "accepted": false,
+        "error": "Q24 parameter domain"
+      },
+      "v1": {
+        "accepted": true,
+        "raw": -9223372036854775808,
+        "within_raw_domain_using_python_int": false,
+        "warnings": [
+          "invalid value encountered in cast"
+        ]
+      },
+      "reviewed": {
+        "accepted": false,
+        "error": "Q24 parameter domain",
+        "warnings": []
+      }
+    },
+    {
+      "value": "8.0",
+      "independent_reference": {
+        "accepted": true,
+        "raw": 134217728
+      },
+      "v1": {
+        "accepted": true,
+        "raw": 134217728,
+        "within_raw_domain_using_python_int": true,
+        "warnings": []
+      },
+      "reviewed": {
+        "accepted": true,
+        "raw": 134217728,
+        "within_raw_domain_using_python_int": true,
+        "warnings": []
+      }
+    },
+    {
+      "value": "8.000000029802322",
+      "independent_reference": {
+        "accepted": false,
+        "error": "Q24 parameter domain"
+      },
+      "v1": {
+        "accepted": false,
+        "error": "Q24 parameter domain",
+        "warnings": []
+      },
+      "reviewed": {
+        "accepted": false,
+        "error": "Q24 parameter domain",
+        "warnings": []
+      }
+    },
+    {
+      "value": "nan",
+      "independent_reference": {
+        "accepted": false,
+        "error": "non-finite parameter"
+      },
+      "v1": {
+        "accepted": false,
+        "error": "non-finite parameter",
+        "warnings": []
+      },
+      "reviewed": {
+        "accepted": false,
+        "error": "non-finite parameter",
+        "warnings": []
+      }
+    },
+    {
+      "value": "inf",
+      "independent_reference": {
+        "accepted": false,
+        "error": "non-finite parameter"
+      },
+      "v1": {
+        "accepted": false,
+        "error": "non-finite parameter",
+        "warnings": []
+      },
+      "reviewed": {
+        "accepted": false,
+        "error": "non-finite parameter",
+        "warnings": []
+      }
+    }
+  ],
+  "dyadic_gradient_equalities": 64,
+  "preserved_v1_epoch_results_excluding_timing": 256,
+  "moment_gradient_budget": {
+    "moment_update_products_per_epoch": 11424,
+    "per_step_products": 2244,
+    "steps": 106,
+    "used_products": 249288,
+    "cap": 250000
+  },
+  "free_spectrum_scope": "Exact spectrum is outside every method clock and product proxy; both accelerated methods receive it for free.",
+  "optimizer_state_scope": "Iterative methods carry FP64 master parameters across epochs; Adam also retains its first/second moments and step index. Q24 publication is for evaluation, not an optimizer-state reset or a cold recovery experiment.",
+  "native_rust_executed": false
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "independent-source-review-v1",
+  "reviewer": "neuron_circuit",
+  "commit": "b5081fddd65431bed14413bf86cd1d43acf6efa6",
+  "mutated_source": false,
+  "native_compilation_or_tests_run": false,
+  "files": {
+    "trillionnium/crates/trnm-pon-node/src/ingress/history_task_products.rs": {
+      "git_blob": "32f66d59013bcba88e36e21168dde83b6335c51a",
+      "sha256": "6079d46b584198f10b0d1c6a5dce7176d3828618e9fe8d388618f1f56e6b2955",
+      "bytes": 5694
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/history_task_products/tests.rs": {
+      "git_blob": "58135d5bf78d1fe63c15e023a7a052cfb5633f1e",
+      "sha256": "899cd3060f454094406543a2ef8e4d857c9bbf9b9ffde8991e36fde22a6bea31",
+      "bytes": 11885
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs": {
+      "git_blob": "b192229a9f632fa131b46ac0c317efebc4425532",
+      "sha256": "482214ba3c1d7d1add308747bb01104251f94d1833a07a3a57ca261071e1c7c3",
+      "bytes": 29458
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/history_import/observation.rs": {
+      "git_blob": "5f0ef618735f83ebeb195f41a3e330be4c6c51ae",
+      "sha256": "5f11c8e9b290538900b885dbb64efba5b01976d5d516ec8061425b33f427d7e5",
+      "bytes": 33542
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/request_observation.rs": {
+      "git_blob": "a87f5368127fb755ba88e5ff2e87e2ec324795b7",
+      "sha256": "505f8e016684a7867bffb4487181c152d1c90429ac865c240e3293e4cacea056",
+      "bytes": 115681
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/scalar_cpu.rs": {
+      "git_blob": "a7fd76834d321f57cc46a6559e2bcc3f046de0c5",
+      "sha256": "799cfe0fab3fb8e0b3796eee7748cb63a98c02b74d3083af98b4368c5895e384",
+      "bytes": 82351
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs": {
+      "git_blob": "39a4147ff0d09481988ad7cc54e9554a4a6e41db",
+      "sha256": "3acc5bac3491fb6e93df7883dd36da2bd799c8d72a7859b9db41924057989c70",
+      "bytes": 222217
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "git_blob": "8e281b0c22b6f62ac85783d467522745bc5e1023",
+      "sha256": "872f9f23258373bceb766b691342e59bf4bfb17832ac17d151e1d9a073438e1e",
+      "bytes": 396143
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": {
+      "git_blob": "c8a18f75782430f72a4f9f06d42524a124faabec",
+      "sha256": "7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4",
+      "bytes": 106379
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/task_product_facts.rs": {
+      "git_blob": "053eff7ade3108365b9a1c68f4df48b34453a184",
+      "sha256": "296014abaee2697174aaad0e7c7aab3abff250971516e0214f214d496e5c7ec9",
+      "bytes": 11163
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pon_work/task_product_facts/tests.rs": {
+      "git_blob": "d01499323808e6eda35348271bcea06f98f048d5",
+      "sha256": "69a0b4ad7ec3a97b44a13eb3db10c2a15439b2bc5b55722d7f4d235b4b18d5ff",
+      "bytes": 19780
+    }
+  },
+  "findings": [
+    "Capture immutable fact borrow and mutable ProductObservation are consumed by the synchronous FnOnce; record mutably borrows Capture only after that call returns.",
+    "Session exclusively borrows Node, constructs its own one-slot cold cache, has no Clone/Deserialize, fixes source/tip/deadline, and denies continuous mode. Existing public/raw paths pass None.",
+    "The FullLimb entry shares checked_proof_inputs with Transposed; at this revision this tag only chooses the common non-ScalarReference decoding/cheap-check branch, not matrix layout. Fresh transcript uses the explicit full-limb kernel.",
+    "Every call revalidates canonical proof/current task/target, recomputes challenge noise/transcript, compares current C, and takes final cancellation boundary. The retained positive fact key is complete A/B bytes.",
+    "Phase guard does not retain rows Mutex across action. Test-only live snapshot in the resource callback therefore has no self-lock cycle in the inspected call path.",
+    "No concrete defect found by this scoped source review; no compilation or test run by this reviewer."
+  ],
+  "limits": [
+    "native_packet_call_succeeded means admit_packet returned Ok and can include duplicate/no-work admission. It does not certify final whole-page Host check, CPU settle, confirmation, or useful work.",
+    "The real Host test may pass the refusal-before-work branch. Only an actual successful Host branch could qualify that success path; no native status inferred from source.",
+    "Cache keeps a true mathematical product after later M06/commit failure; this is explicitly permitted and cannot create admission authority."
+  ]
+}

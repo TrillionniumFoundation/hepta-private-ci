@@ -1,0 +1,193 @@
+{
+  "schema": "independent-circuit-concurrency-review-v1",
+  "review_source_sha256": "28fb14132fcb35d1ff55ddd07bc5758916bc31ab95e521c04d32ebb9dd9fd790",
+  "reviewed_script_sha256": "1f75ca67b8d8781c7ae914b2adad97e7e54ce59ece4a90a4f4c3d8a072819673",
+  "original_replay": {
+    "schema": "exact-two-cell-concurrency-v1",
+    "source_sha256": "1f75ca67b8d8781c7ae914b2adad97e7e54ce59ece4a90a4f4c3d8a072819673",
+    "arithmetic": "Python Fraction; dyadic Q24-representable counterexamples",
+    "independent_local_candidate_losses": [
+      "0",
+      "0"
+    ],
+    "synchronous_cycle": [
+      {
+        "u": "1",
+        "v": "1",
+        "output": "1",
+        "loss": "1"
+      },
+      {
+        "u": "2",
+        "v": "2",
+        "output": "4",
+        "loss": "4"
+      },
+      {
+        "u": "1",
+        "v": "1",
+        "output": "1",
+        "loss": "1"
+      },
+      {
+        "u": "2",
+        "v": "2",
+        "output": "4",
+        "loss": "4"
+      },
+      {
+        "u": "1",
+        "v": "1",
+        "output": "1",
+        "loss": "1"
+      },
+      {
+        "u": "2",
+        "v": "2",
+        "output": "4",
+        "loss": "4"
+      },
+      {
+        "u": "1",
+        "v": "1",
+        "output": "1",
+        "loss": "1"
+      }
+    ],
+    "recomputed_serial_result": {
+      "u": "2",
+      "v": "1",
+      "output": "2",
+      "loss": "0"
+    },
+    "half_damping_counterexample": {
+      "before": {
+        "u": "1/2",
+        "v": "1/2",
+        "output": "1/4",
+        "loss": "49/16"
+      },
+      "after": {
+        "u": "9/4",
+        "v": "9/4",
+        "output": "81/16",
+        "loss": "2401/256"
+      }
+    },
+    "all_counterexample_parameters_and_outputs_in_q24_domain": true,
+    "reference_read_set_refuses_second_stale_candidate": true,
+    "native_runtime_executed": false,
+    "production_adoption_owner_implemented": false,
+    "task_usefulness_or_reward_proven": false,
+    "wall_nanoseconds": 190717
+  },
+  "q24_products_exact_in_six_joint_and_local_cases": true,
+  "half_step_local_loss": "49/64",
+  "non_atomic_full_read_set_schedules": [
+    {
+      "order": [
+        "check_u",
+        "write_u",
+        "check_v",
+        "write_v"
+      ],
+      "checks_passed": {
+        "u": true,
+        "v": false
+      },
+      "final_loss": "0"
+    },
+    {
+      "order": [
+        "check_u",
+        "check_v",
+        "write_u",
+        "write_v"
+      ],
+      "checks_passed": {
+        "u": true,
+        "v": true
+      },
+      "final_loss": "4"
+    },
+    {
+      "order": [
+        "check_u",
+        "check_v",
+        "write_v",
+        "write_u"
+      ],
+      "checks_passed": {
+        "u": true,
+        "v": true
+      },
+      "final_loss": "4"
+    },
+    {
+      "order": [
+        "check_v",
+        "check_u",
+        "write_u",
+        "write_v"
+      ],
+      "checks_passed": {
+        "v": true,
+        "u": true
+      },
+      "final_loss": "4"
+    },
+    {
+      "order": [
+        "check_v",
+        "check_u",
+        "write_v",
+        "write_u"
+      ],
+      "checks_passed": {
+        "v": true,
+        "u": true
+      },
+      "final_loss": "4"
+    },
+    {
+      "order": [
+        "check_v",
+        "write_v",
+        "check_u",
+        "write_u"
+      ],
+      "checks_passed": {
+        "v": true,
+        "u": false
+      },
+      "final_loss": "0"
+    }
+  ],
+  "unsafe_schedules_of_six": 4,
+  "atomic_conditional_commit_orders": [
+    {
+      "order": [
+        "u",
+        "v"
+      ],
+      "accepted": [
+        "u"
+      ],
+      "final_loss": "0"
+    },
+    {
+      "order": [
+        "v",
+        "u"
+      ],
+      "accepted": [
+        "v"
+      ],
+      "final_loss": "0"
+    }
+  ],
+  "separable_objective_proof": "For fixed Fj depending only on Wj, the joint delta is the sum of the individual nonpositive deltas.",
+  "required_qualification": "Read-set validation and publication must be atomic relative to conflicting writers. The finite model is not a production concurrency test.",
+  "native_cell_evaluator_executed": false,
+  "production_adoption_owner_executed": false
+}
