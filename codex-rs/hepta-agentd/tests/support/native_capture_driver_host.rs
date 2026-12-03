@@ -288,9 +288,10 @@ async fn admit(
         return Err("Snapshot reply".into());
     };
     let decision = owners::decision(name)?;
-    let evidence = signing.sign(
+    let evidence = signing.sign_at(
         LearningEvidenceRoleV1::Generator,
         &decision_signing_payload_v2(&decision)?,
+        owners::now_ms()?,
     )?;
     handle
         .call(SharedTerminalRuntimeRequestV1::Decision {

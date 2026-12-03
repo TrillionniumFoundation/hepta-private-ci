@@ -47,6 +47,8 @@ wine_rust_test(
     # process cannot hide the earlier failure behind libtest's final summary.
     args = ["--nocapture"],
     crate = ":wine_test_support",
+    # Account for the suite's concurrent Wine processes.
+    tags = ["cpu:4"],
     windows_binaries = {
         "wine-smoke": ":windows-smoke",
     },

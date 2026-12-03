@@ -52,6 +52,38 @@ impl Signing {
         self.sign_until(role, payload, self.now + 30_000)
     }
 
+    /// Sign a newly admitted operation without extending its principal's lifetime.
+    pub fn sign_at(
+        &self,
+        role: LearningEvidenceRoleV1,
+        payload: &[u8],
+        issued_at: u64,
+    ) -> TestResult<SignedLearningEvidenceV1> {
+        let index = match role {
+            LearningEvidenceRoleV1::Generator => 0,
+            LearningEvidenceRoleV1::Observer => 1,
+            LearningEvidenceRoleV1::Evaluator => 2,
+            _ => return Err("unsupported test role".into()),
+        };
+        let principal = &self.principals[index];
+        principal.validate(issued_at)?;
+        let mut evidence = SignedLearningEvidenceV1 {
+            evidence_id: id(&format!("native-evidence-{role:?}"))?,
+            principal_id: principal.principal_id.clone(),
+            role,
+            trust_digest: self.verifier.trust_digest(),
+            scope_digest: principal.scope_digest,
+            objective_digest: self.verifier.objective_digest(),
+            authority_epoch: principal.authority_epoch,
+            issued_at,
+            expires_at: issued_at.saturating_add(30_000).min(principal.expires_at),
+            payload_digest: Digest32::of_bytes(payload),
+            signature: [0; 64],
+        };
+        evidence.signature = self.keys[index].sign(&evidence.signing_bytes()).to_bytes();
+        Ok(evidence)
+    }
+
     pub fn sign_until(
         &self,
         role: LearningEvidenceRoleV1,
