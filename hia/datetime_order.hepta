@@ -5,7 +5,7 @@ block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
   need:usize = const() {"value":24}
   enough:bool = compare.ge(cap,need)
   branch enough frame(source,output,workspace) short()
-block frame(fs:readbuf,fo:mutbuf,fw:mutbuf)
+block frame(fs:readbuf,frame_output:mutbuf,fw:mutbuf)
   sl:usize = buffer.len(fs)
   wl:usize = buffer.len(fw)
   required:usize = const() {"value":48}
@@ -13,7 +13,7 @@ block frame(fs:readbuf,fo:mutbuf,fw:mutbuf)
   se:bool = compare.eq(sl,required)
   we:bool = compare.eq(wl,zero)
   good:bool = bool.and(se,we)
-  branch good decode(fs,fo) badframe()
+  branch good decode(fs,frame_output) badframe()
 block decode(ds:readbuf,doo:mutbuf)
   p0:usize = const() {"value":0}
   p8:usize = const() {"value":8}
