@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 
 fn commit<W: AnchorWitnessStore>(
     journal: &mut CellOwnerJournalV1<W>,
