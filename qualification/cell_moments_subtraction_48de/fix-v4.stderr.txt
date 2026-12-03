@@ -1,0 +1,38 @@
+cargo clippy --fix --tests --allow-dirty {args}
+warning: patch `imbl v6.1.0 (/home/qian-qi/hepta-neuron-subtraction-48de-v1-source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking typenum v1.20.0
+    Checking serde_core v1.0.229
+    Checking generic-array v0.14.7
+    Checking crypto-common v0.1.7
+    Checking block-buffer v0.10.4
+    Checking digest v0.10.7
+    Checking cpufeatures v0.2.17
+    Checking cfg-if v1.0.4
+    Checking sha2 v0.10.9
+    Checking zmij v1.0.19
+    Checking itoa v1.0.17
+    Checking memchr v2.8.1
+    Checking serde v1.0.229
+    Checking codex-hepta-types v0.0.0 (/home/qian-qi/hepta-neuron-subtraction-48de-v1-source/codex-rs/hepta-types)
+    Checking serde_json v1.0.154
+    Checking diff v0.1.13
+    Checking yansi v1.0.1
+    Checking pretty_assertions v1.4.1
+    Checking codex-hepta-infer-core v0.0.0 (/home/qian-qi/hepta-neuron-subtraction-48de-v1-source/codex-rs/hepta-infer-core)
+    Checking codex-hepta-neuron v0.0.0 (/home/qian-qi/hepta-neuron-subtraction-48de-v1-source/codex-rs/hepta-neuron)
+       Fixed hepta-neuron/src/cell_head_action_only_subtraction_tests.rs (1 fix)
+warning: very complex type used. Consider factoring parts into `type` definitions
+   --> hepta-neuron/src/runtime_bound_tests.rs:207:20
+    |
+207 |     let mutations: &[(&str, fn(&mut SparseConfig))] = &[
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#type_complexity
+    = note: `#[warn(clippy::type_complexity)]` on by default
+
+warning: `codex-hepta-neuron` (lib test) generated 1 warning
+    Finished `dev` profile [unoptimized] target(s) in 31.27s

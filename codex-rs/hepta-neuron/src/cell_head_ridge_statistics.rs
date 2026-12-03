@@ -46,7 +46,7 @@ struct RowIdentity {
 /// Bounded, unit-weight data statistics for the exact same immutable parent.
 ///
 /// Includes affine bias in Q48 Gram/RHS, never a prior or fitted parameters.
-/// No serialization, arbitrary weights, forgetting, anchors or source admission
+/// No serialization, arbitrary weights, decay, anchors or source admission
 /// is supplied. Construction and merge work happen before, and outside, fit's
 /// timing/solver budget. Up to 256 rows and 64 non-bias features are admitted.
 /// Private fields keep matrix values and row commitments inseparable.
@@ -90,6 +90,24 @@ impl CellHeadRidgeStatisticsV1 {
         self.gram_q48 = gram_q48;
         self.rhs_q48 = rhs_q48;
         Ok(())
+    }
+
+    /// Subtract an exact admitted subset without modifying either input.
+    /// Full removal returns None; no empty-statistics fit is introduced.
+    /// The fixed parent's prior is excluded from both data matrices and is
+    /// still added once at fit. Unknown, repeated or changed rows are refused.
+    /// This is numerical subtraction, not consent verification, durable ledger
+    /// mutation, erasure of retained copies or revocation of published models.
+    pub fn subtract(&self, contribution: &Self) -> Result<Option<Self>, CellHeadRidgeError> {
+        Ok(self
+            .moments()
+            .subtract(contribution.moments())?
+            .map(|data| Self {
+                parent: self.parent.clone(),
+                rows: data.rows,
+                gram_q48: data.gram_q48,
+                rhs_q48: data.rhs_q48,
+            }))
     }
 
     /// Canonical content identity, independent of row, shard or merge order.

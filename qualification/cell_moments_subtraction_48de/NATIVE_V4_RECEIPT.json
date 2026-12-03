@@ -1,0 +1,211 @@
+{
+  "schema": "neuron-native-subtraction-qualification-v4",
+  "source": "/home/qian-qi/hepta-neuron-subtraction-48de-v1-source",
+  "target": "/home/qian-qi/hepta-circuit-recovery-17dd-target",
+  "base": "976a066054d7ced46319d8a3d60373b250a46859",
+  "audited_source_commit": "e82bf2fd860385d5ec6f52e61a7fc568a2372c8f",
+  "input_sha256": "d889112bd7d5a2db2341d34340b12de5a31751d2ce04279afa6c67cefcf53e20",
+  "source_file_count": 129,
+  "environment": {
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.elan/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/opt/gradle/current/bin:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/opt/android-sdk/build-tools/35.0.1:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-circuit-recovery-17dd-target",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "RUSTUP_TOOLCHAIN": "1.96.0"
+  },
+  "previous_failed_jobs": [
+    "1a239b088fc-e37d-22bb",
+    "1a239b2e073-e37d-22ca",
+    "1a239bbd55e-e37d-231d"
+  ],
+  "baseline_git_scope": "Inherited unrelated base blobs are absent; missing-ok retains those references, all Neuron source files are pinned and validated before compilation",
+  "whole_job_timeout_seconds": 600,
+  "cpu_quota_percent": 100,
+  "phases": [
+    {
+      "name": "verify_original_head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/hepta-neuron-subtraction-48de-v1-source",
+      "exit_code": 0,
+      "wall_ns": 6661159,
+      "stdout_sha256": "0b00de1735b8f7b6aad556a04a20ce13512c49c8d3f7b4eb897955ba624d571e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "previous_source_identity_index",
+      "argv": [
+        "git",
+        "ls-files",
+        "--stage",
+        "--",
+        "codex-rs/hepta-neuron"
+      ],
+      "cwd": "/home/qian-qi/hepta-neuron-subtraction-48de-v1-source",
+      "exit_code": 0,
+      "wall_ns": 15715141,
+      "stdout_sha256": "93cae456b956b8b580b8d4c3a9bf26c3c5efb1a73d5a934a7996c7dbe4d0f135",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "explicit_test_macro_imports",
+      "argv": [
+        "git",
+        "apply",
+        "/home/qian-qi/hepta-neuron-subtraction-48de-v4-evidence/subtraction.patch"
+      ],
+      "cwd": "/home/qian-qi/hepta-neuron-subtraction-48de-v1-source",
+      "exit_code": 0,
+      "wall_ns": 7479188,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "stage_exact_candidate_paths",
+      "argv": [
+        "git",
+        "add",
+        "--",
+        "codex-rs/hepta-neuron/src/cell_head_action_only_statistics.rs",
+        "codex-rs/hepta-neuron/src/cell_head_action_only_statistics_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_head_action_only_subtraction_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_head_ridge_statistics.rs",
+        "codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs",
+        "codex-rs/hepta-neuron/src/cell_head_ridge_statistics_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_head_ridge_subtraction_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/hepta-neuron-subtraction-48de-v1-source",
+      "exit_code": 0,
+      "wall_ns": 154697770,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "input_source_identity_index",
+      "argv": [
+        "git",
+        "ls-files",
+        "--stage",
+        "--",
+        "codex-rs/hepta-neuron"
+      ],
+      "cwd": "/home/qian-qi/hepta-neuron-subtraction-48de-v1-source",
+      "exit_code": 0,
+      "wall_ns": 8407405,
+      "stdout_sha256": "277628e62c9bb6e52908176e0f9e94df1877510441592880762ddf91f380fe3f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate_changed_paths",
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only",
+        "HEAD",
+        "--",
+        "codex-rs/hepta-neuron"
+      ],
+      "cwd": "/home/qian-qi/hepta-neuron-subtraction-48de-v1-source",
+      "exit_code": 0,
+      "wall_ns": 12515384,
+      "stdout_sha256": "a5272d77877e266e8fdcc0d7f6f04f6c14f5604477e85509c97c1acb5c554800",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "rustc_identity",
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "/home/qian-qi/hepta-neuron-subtraction-48de-v1-source",
+      "exit_code": 0,
+      "wall_ns": 40199111,
+      "stdout_sha256": "f64c55ed9f210d80a9b248206104a47175faf5ec94a093e4ad132549209089fc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pretest_fmt",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/hepta-neuron-subtraction-48de-v1-source/codex-rs",
+      "exit_code": 0,
+      "wall_ns": 489872730,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "test",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline",
+        "--test-threads",
+        "2"
+      ],
+      "cwd": "/home/qian-qi/hepta-neuron-subtraction-48de-v1-source/codex-rs",
+      "exit_code": 0,
+      "wall_ns": 32256929865,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a5d611e228d85eff54f637bf1a72c63644c198847e152ea12f94127874f8d499"
+    },
+    {
+      "name": "fix",
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline"
+      ],
+      "cwd": "/home/qian-qi/hepta-neuron-subtraction-48de-v1-source/codex-rs",
+      "exit_code": 0,
+      "wall_ns": 31449111652,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e567be6c40680ea739cfaa345eb4011b15b7849f8b27fdc110efea24f183b729"
+    },
+    {
+      "name": "final_fmt",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/hepta-neuron-subtraction-48de-v1-source/codex-rs",
+      "exit_code": 0,
+      "wall_ns": 406330165,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "diff_check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/qian-qi/hepta-neuron-subtraction-48de-v1-source",
+      "exit_code": 0,
+      "wall_ns": 11915544,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "complete": true,
+  "previous_source_identity_files": 129,
+  "qualification_baseline_commit": "60fc9f58e7eca8326488d06de2550551bd782576",
+  "input_source_identity_files": 129,
+  "input_inventory_sha256": "589449a2770a1a38788731e4c929048368e0b9eaf52fb8fd04f6a281f92c1d97",
+  "before_test_inventory_sha256": "589449a2770a1a38788731e4c929048368e0b9eaf52fb8fd04f6a281f92c1d97",
+  "after_test_inventory_sha256": "589449a2770a1a38788731e4c929048368e0b9eaf52fb8fd04f6a281f92c1d97",
+  "after_fix_inventory_sha256": "d5a7aca5a5321f4760385c8f3ae709a52e07b48ea0c8f2256755c01c79301322",
+  "final_inventory_sha256": "d5a7aca5a5321f4760385c8f3ae709a52e07b48ea0c8f2256755c01c79301322"
+}

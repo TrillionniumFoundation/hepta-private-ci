@@ -1,0 +1,15 @@
+feat(neuron): subtract exact contributions from bounded Cell ridge moments
+
+Add immutable strict subset subtraction to both fixed-parent ridge profiles.
+Require matching full row commitments and context, preserve the fixed prior
+outside data moments, reject checked arithmetic failures, and return None
+when all rows are removed.
+
+Native just test -p codex-hepta-neuron --offline --test-threads 2:
+328 passed, 0 skipped. The four added controls compare all 14 nonempty
+proper subsets with complete native rebuild, fit bytes and gap certificates.
+Scoped just fix and final just fmt passed; fix removed one redundant clone
+in a test after the test run, as documented in the qualification receipt.
+
+This primitive does not admit teacher rows, persist training state, revoke
+retained copies, or publish/adopt a model.
