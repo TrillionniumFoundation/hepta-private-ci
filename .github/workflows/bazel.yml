@@ -31,7 +31,8 @@ jobs:
     # Hosted macOS runs the full suite with bounded native test parallelism.
     # Intel can exceed 90 minutes while running the unchanged full suite.
     # Allow the job to finish and upload its Bazel diagnostics.
-    timeout-minutes: ${{ matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
+    # Native cache misses can spend over an hour building LLVM or V8.
+    timeout-minutes: ${{ (github.repository == 'TrillionniumFoundation/hepta-private-ci' && (matrix.os == 'xcode-27' || startsWith(matrix.os, 'ubuntu-'))) && 150 || matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -441,7 +442,7 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   clippy:
-    timeout-minutes: 60
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && (matrix.os == 'xcode-27' || startsWith(matrix.os, 'ubuntu-')) && 150 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -532,7 +533,7 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   verify-release-build:
-    timeout-minutes: 60
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && (matrix.os == 'xcode-27' || startsWith(matrix.os, 'ubuntu-')) && 150 || 60 }}
     strategy:
       fail-fast: false
       matrix:

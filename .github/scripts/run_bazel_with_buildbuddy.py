@@ -296,6 +296,20 @@ def bazel_args_with_remote_config(
     except ValueError:
         separator_idx = len(configured_args)
 
+    platform_args = []
+    ci_configuration_args = configured_args[:separator_idx]
+    if (
+        env.get("RUNNER_OS") == "Linux"
+        and uses_ci_runner_execution(env)
+        and option_contains_value(ci_configuration_args, "--config", "ci-linux")
+        and not option_contains_value(
+            ci_configuration_args, "--extra_execution_platforms", "//:rbe"
+        )
+    ):
+        # The Linux CI target uses clang and GNU constraints from this platform.
+        # Register its toolchains without starting the remote executor.
+        platform_args.append("--extra_execution_platforms=//:rbe")
+
     cache_args = [
         f"{option_prefix}{env[env_name]}"
         for env_name, option_prefix in (
@@ -309,6 +323,7 @@ def bazel_args_with_remote_config(
     ]
     return [
         *configured_args[:separator_idx],
+        *platform_args,
         *cache_args,
         *configured_args[separator_idx:],
     ]

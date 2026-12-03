@@ -97,6 +97,11 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                         "//...",
                         "-//example:skip",
                     ]
+                    platform_args = (
+                        ["--extra_execution_platforms=//:rbe"]
+                        if runner == "Linux"
+                        else []
+                    )
                     self.assertEqual(
                         run_bazel_with_buildbuddy.bazel_args_with_remote_config(
                             args, env
@@ -105,9 +110,19 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                             "test",
                             "--config=buildbuddy-generic",
                             "--remote_header=x-buildbuddy-api-key=token",
-                            *args[1:],
+                            f"--config={config}",
+                            *platform_args,
+                            *args[2:],
                         ],
                     )
+                    if runner == "Linux":
+                        explicit = "--extra_execution_platforms=//:rbe"
+                        configured = (
+                            run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                                [*args[:2], explicit, *args[2:]], env
+                            )
+                        )
+                        self.assertEqual(configured.count(explicit), 1)
             env["RUNNER_OS"] = "Windows"
             self.assertEqual(
                 run_bazel_with_buildbuddy.remote_config(
