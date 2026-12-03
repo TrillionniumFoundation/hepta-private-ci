@@ -1,7 +1,12 @@
+use super::SessionLoopTermination;
 use super::TurnInput as PendingTurnInput;
 use super::session::Session;
 use super::turn_context::TurnContext;
 use crate::codex_thread::InjectIfRunningError;
+use crate::context::ContextualUserFragment;
+use crate::context::SubagentNotification;
+use crate::state::ActiveTurn;
+use crate::state::TaskTerminalizationKind;
 use codex_features::Feature;
 use codex_history::CodexHarnessMetadata;
 use codex_history::ResponseItemEnvelope;
@@ -9,6 +14,7 @@ use codex_protocol::error::CodexErr;
 use codex_protocol::error::Result as CodexResult;
 use codex_protocol::models::ResponseItem;
 use codex_protocol::protocol::InterAgentCommunication;
+use std::sync::Arc;
 
 impl Session {
     /// Accepts model-visible mailbox input only after revoking any recovery
@@ -97,39 +103,43 @@ impl Session {
         input: Vec<ResponseItem>,
     ) -> Result<(), InjectIfRunningError> {
         let mut active = self.active_turn.lock().await;
-        match active.as_mut() {
-            Some(active_turn) => {
-                if active_turn.task_terminalization.is_some() || active_turn.task.is_none() {
-                    return Err(InjectIfRunningError::NoActiveTurn(input));
-                }
-                if let Some(task) = active_turn.task.as_ref()
-                    && let Some(authority) = task.recovery_authority.as_ref()
-                {
-                    // Keep the active-turn lock across the strict recovery
-                    // revoke and enqueue. This makes accepted model-visible
-                    // input atomic with respect to Ready publication and task
-                    // detach: active -> authority/rollout -> turn_state.
-                    self.ensure_turn_recovery_unready(
-                        &task.turn_context.sub_id,
-                        authority.as_ref(),
-                    )
-                    .await
-                    .map_err(InjectIfRunningError::RecoveryRevocation)?;
-                }
-                self.input_queue
-                    .extend_pending_input_and_accept_mailbox_delivery_for_turn_state(
-                        active_turn.turn_state.as_ref(),
-                        input
-                            .into_iter()
-                            .map(ResponseItemEnvelope::new)
-                            .map(PendingTurnInput::ResponseItem)
-                            .collect(),
-                    )
-                    .await;
-                Ok(())
-            }
-            None => Err(InjectIfRunningError::NoActiveTurn(input)),
+        let Some(active_turn) = active.as_mut() else {
+            return Err(InjectIfRunningError::NoActiveTurn(input));
+        };
+        self.inject_into_active_turn(active_turn, input).await
+    }
+
+    // The caller holds the session's active-turn lock across the entire operation.
+    async fn inject_into_active_turn(
+        &self,
+        active_turn: &mut ActiveTurn,
+        input: Vec<ResponseItem>,
+    ) -> Result<(), InjectIfRunningError> {
+        if active_turn.task_terminalization.is_some() || active_turn.task.is_none() {
+            return Err(InjectIfRunningError::NoActiveTurn(input));
         }
+        if let Some(task) = active_turn.task.as_ref()
+            && let Some(authority) = task.recovery_authority.as_ref()
+        {
+            // Keep the active-turn lock across the strict recovery
+            // revoke and enqueue. This makes accepted model-visible
+            // input atomic with respect to Ready publication and task
+            // detach: active -> authority/rollout -> turn_state.
+            self.ensure_turn_recovery_unready(&task.turn_context.sub_id, authority.as_ref())
+                .await
+                .map_err(InjectIfRunningError::RecoveryRevocation)?;
+        }
+        self.input_queue
+            .extend_pending_input_and_accept_mailbox_delivery_for_turn_state(
+                active_turn.turn_state.as_ref(),
+                input
+                    .into_iter()
+                    .map(ResponseItemEnvelope::new)
+                    .map(PendingTurnInput::ResponseItem)
+                    .collect(),
+            )
+            .await;
+        Ok(())
     }
 
     /// Preserves trusted client provenance while items wait for an active turn.
@@ -278,6 +288,17 @@ impl Session {
             );
             return;
         }
+        self.record_idle_injection(&items, current_turn_context)
+            .await;
+        drop(active);
+    }
+
+    // The caller holds the active-turn lock after excluding shutdown and terminalization.
+    async fn record_idle_injection(
+        &self,
+        items: &[ResponseItem],
+        current_turn_context: Option<&TurnContext>,
+    ) {
         let consumed_recovery = match self.consume_recovery_candidate_for_mutation().await {
             Ok(consumed_recovery) => consumed_recovery,
             Err(err) => {
@@ -293,11 +314,70 @@ impl Session {
                 default_turn_context.as_ref()
             }
         };
-        self.record_conversation_items(turn_context, &items).await;
+        self.record_conversation_items(turn_context, items).await;
         if consumed_recovery {
             self.settle_consumed_recovery_status();
         }
-        drop(active);
+    }
+
+    /// Delivers the legacy child result once. While its parent is finishing normally, the
+    /// watcher retains the unaccepted item until that exact owner releases admission. The
+    /// notification belongs to the parent thread and may enter its next active turn.
+    #[expect(
+        clippy::await_holding_invalid_type,
+        reason = "normal delivery rechecks admission with the active-turn lock held"
+    )]
+    pub(crate) async fn inject_subagent_notification(
+        &self,
+        notification: SubagentNotification,
+        stopped: SessionLoopTermination,
+    ) {
+        let mut items = vec![ContextualUserFragment::into(notification)];
+        loop {
+            let mut active = self.active_turn.lock().await;
+            if self.shutdown_started() {
+                return;
+            }
+            if let Some(active_turn) = active.as_mut() {
+                items = match self.inject_into_active_turn(active_turn, items).await {
+                    Ok(()) => return,
+                    Err(InjectIfRunningError::NoActiveTurn(items)) => items,
+                    Err(InjectIfRunningError::RecoveryRevocation(err)) => {
+                        tracing::error!(%err, "failed to revoke turn recovery before injecting child completion");
+                        return;
+                    }
+                };
+            }
+            let finishing = {
+                let owners = self
+                    .pending_task_terminalization_completions
+                    .lock()
+                    .unwrap_or_else(|error| {
+                        panic!("task terminalization completion registry mutex poisoned: {error:?}")
+                    });
+                match owners.as_slice() {
+                    [] => None,
+                    [(_, completion, TaskTerminalizationKind::Finish, ..)] => {
+                        Some(Arc::clone(completion))
+                    }
+                    _ => return,
+                }
+            };
+            if let Some(finishing) = finishing {
+                drop(active);
+                tokio::select! {
+                    biased;
+                    () = stopped.clone() => return,
+                    () = finishing.wait() => continue,
+                }
+            }
+            if active.is_none() {
+                self.record_idle_injection(&items, None).await;
+            } else {
+                tracing::error!("active turn is transitioning; child completion was not recorded");
+            }
+            return;
+        }
     }
 }
 

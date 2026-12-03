@@ -652,7 +652,7 @@ impl AgentControl {
                 return;
             };
             parent_thread
-                .inject_fragment_without_turn(SubagentNotification::new(
+                .inject_subagent_notification(SubagentNotification::new(
                     child_reference.as_str(),
                     status,
                 ))

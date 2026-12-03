@@ -253,8 +253,10 @@ impl StepContext {
     }
 }
 
+mod child_notification_tests;
 #[path = "configuration_tests.rs"]
 mod configuration_tests;
+use child_notification_tests::assert_transition_declines_child_notification;
 mod guardian_tests;
 
 struct InstructionsTestCase {
@@ -828,6 +830,7 @@ async fn abort_during_turn_start_transition_is_fenced_before_task_attach() {
             active_turn.task.is_none() && active_turn.start_transition.is_some()
         }));
     }
+    assert_transition_declines_child_notification(&session, "starting-parent").await;
     assert!(
         !session
             .abort_turn_if_active("wrong-turn-id", TurnAbortReason::Interrupted)
@@ -11723,6 +11726,8 @@ async fn cancelled_suspend_caller_keeps_writer_handoff_alive() {
     assert!(sess.has_pending_task_terminalization());
     assert!(sess.active_turn.lock().await.is_some());
 
+    assert_transition_declines_child_notification(&sess, "suspending-parent").await;
+
     caller.abort();
     let _ = caller.await;
     assert!(sess.has_pending_task_terminalization());
@@ -12470,6 +12475,7 @@ async fn abort_reservation_rejects_injection_mailbox_start_and_replacement() {
         );
     }
 
+    assert_transition_declines_child_notification(&session, "aborting-parent").await;
     assert!(matches!(
         session
             .inject_if_running(vec![user_message("raw injection")])
