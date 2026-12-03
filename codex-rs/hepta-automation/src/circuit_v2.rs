@@ -1251,7 +1251,7 @@ impl AutomationStore {
             run.owner_epoch = Some(fence.owner_epoch);
             run.generation = Some(fence.generation);
             run.fencing_token = Some(fence.fencing_token.clone());
-            run.lease_expires_at_ms = Some(requested_expiry);
+            run.lease_expires_at_ms = Some(requested_expiry.min(run.fleet_lease.expires_at_ms));
         }
 
         let activation_row = sqlx::query(
