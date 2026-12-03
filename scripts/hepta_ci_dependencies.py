@@ -597,6 +597,8 @@ def plan(
 
 def execution_shard(selected: dict, index: int, count: int) -> dict:
     """Partition exact Cargo owners without narrowing a full-workspace fallback."""
+    if type(index) is not int or type(count) is not int:
+        raise ValueError("shard index/count must be integers")
     if not 1 <= count <= 4 or not 0 <= index < count:
         raise ValueError("expected 1-4 shards and a zero-based index")
     packages = selected["packages"]

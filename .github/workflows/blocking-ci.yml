@@ -175,6 +175,13 @@ jobs:
           PYTHONPATH: scripts
         run: python3 scripts/hepta_ci_v8.py
 
+      - name: Record free disk before this exact reverse-consumer shard
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h "$RUNNER_TEMP" .
+          df -B1 "$RUNNER_TEMP" > "$RUNNER_TEMP/shard-disk-before-${{ matrix.shard }}.txt"
+
       - name: Test this shard of the exact affected owners and reverse consumers
         env:
           SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -188,6 +195,16 @@ jobs:
           --shard-count 4 --shard-index "$SHARD_INDEX"
           --output "$RUNNER_TEMP/cargo-impact.json" --run
 
+      - name: Preserve actual per-shard disk evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -B1 "$RUNNER_TEMP" > "$RUNNER_TEMP/shard-disk-after-${{ matrix.shard }}.txt"
+          if [ -d codex-rs/target ]; then
+            du -sh codex-rs/target >> "$RUNNER_TEMP/shard-disk-after-${{ matrix.shard }}.txt"
+          fi
+
       - name: Retain dependency plan and real command output
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -196,6 +213,8 @@ jobs:
           path: |
             ${{ runner.temp }}/cargo-impact.json
             ${{ runner.temp }}/impact-test.json*
+            ${{ runner.temp }}/shard-disk-before-${{ matrix.shard }}.txt
+            ${{ runner.temp }}/shard-disk-after-${{ matrix.shard }}.txt
           if-no-files-found: error
           retention-days: 14
 
