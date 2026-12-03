@@ -1,0 +1,202 @@
+name: Hepta scoped reverse-consumer disk replay (research only)
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/blocking-ci.yml"
+      - ".github/workflows/hepta-scoped-disk-replay.yml"
+      - "scripts/hepta_ci_scoped_disk.py"
+      - "scripts/hepta_ci_runner_disk.py"
+      - "scripts/hepta_ci_disk_admission.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-scoped-disk-replay-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+# Exact predecessor pair which previously exhausted Ubuntu hosted-runner disk
+# in blocking-ci / hepta-scoped, run 38289229984. This does not grant an
+# unrelated source SHA production release, authorization or merge admission.
+env:
+  DRIVER_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  PYTHONDONTWRITEBYTECODE: "1"
+  BASE_SHA: "93b0d13e8259bb6c30ce27975ef300b8e8e20521"
+  SOURCE_SHA: "a9e05b0b5532c33f817dc94d74a86a9d40c0998c"
+  TESTED_SHA: "a9e05b0b5532c33f817dc94d74a86a9d40c0998c"
+  HEPTA_CI_LANE: "source-head"
+  CARGO_INCREMENTAL: "0"
+  CARGO_BUILD_JOBS: "2"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+
+jobs:
+  full-reverse-consumers:
+    name: Re-run previous exact-source reverse consumers with recovered disk
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout the exact current disk driver
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.DRIVER_SHA }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Copy verified disk driver outside the tested source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          """This exact body is embedded in the historical replay workflow staging step."""
+
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          import tempfile
+
+
+          workspace = Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
+          driver_sha = os.environ["DRIVER_SHA"]
+          if re.fullmatch(r"[0-9a-f]{40}", driver_sha) is None:
+              raise SystemExit("DRIVER_SHA must be an exact Git SHA")
+          head = subprocess.check_output(
+              ["git", "--no-replace-objects", "-C", str(workspace), "rev-parse", "HEAD"],
+              text=True,
+          ).strip()
+          if head != driver_sha:
+              raise SystemExit("driver checkout differs from DRIVER_SHA")
+          temporary = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          if temporary == workspace or workspace in temporary.parents:
+              raise SystemExit("driver copy must remain outside the tested source")
+          bundle = Path(tempfile.mkdtemp(prefix="hepta-disk-driver-", dir=temporary))
+          files = {}
+          for name in (
+              "hepta_ci_scoped_disk.py",
+              "hepta_ci_runner_disk.py",
+              "hepta_ci_disk_admission.py",
+          ):
+              source = workspace / "scripts" / name
+              if source.resolve(strict=True) != source or not source.is_file():
+                  raise SystemExit("driver input must be a regular source file without symlinks")
+              data = source.read_bytes()
+              expected = subprocess.check_output(
+                  ["git", "--no-replace-objects", "-C", str(workspace), "show", f"{driver_sha}:scripts/{name}"],
+              )
+              if data != expected:
+                  raise SystemExit("driver input differs from its exact Git object")
+              target = bundle / name
+              descriptor = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+              with os.fdopen(descriptor, "wb") as stream:
+                  stream.write(data)
+                  stream.flush()
+                  os.fsync(stream.fileno())
+              if target.read_bytes() != data:
+                  raise SystemExit("driver copy failed byte verification")
+              files[name] = hashlib.sha256(data).hexdigest()
+          (bundle / "driver-manifest.json").write_text(
+              json.dumps({"driver_sha": driver_sha, "files_sha256": files}, sort_keys=True) + "\n",
+              encoding="utf-8",
+          )
+          if "\n" in str(bundle) or "\r" in str(bundle):
+              raise SystemExit("invalid driver output path")
+          with Path(os.environ["GITHUB_ENV"]).open("a", encoding="utf-8") as stream:
+              stream.write(f"HEPTA_DISK_DRIVER_DIR={bundle}\n")
+          PY
+
+      - name: Check out the exact previously failed source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check original source identity and initial disk
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$SOURCE_SHA" = "$TESTED_SHA"
+          git --no-replace-objects cat-file -e "$BASE_SHA^{commit}"
+          git --no-replace-objects cat-file -e "$DRIVER_SHA^{commit}"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          git diff --check
+          df -h "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/initial-disk.txt"
+          rustc --version --verbose > "$RUNNER_TEMP/rust-toolchain.txt"
+
+      - name: Reclaim the same unused SDKs as proposed production step
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "$HEPTA_DISK_DRIVER_DIR/hepta_ci_runner_disk.py" --apply --min-free-gib 12 --receipt "$RUNNER_TEMP/hepta-disk-replay-admission.json"
+          df -h "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/after-reclaim.txt"
+
+      - name: Prepare the real original Linux prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config
+          sudo sysctl -w kernel.unprivileged_userns_clone=1
+          if sysctl kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+
+      - uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+      - name: Install DotSlash to native tool PATH
+        shell: bash
+        run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
+
+      - name: Resolve exact-source verified V8 artifacts
+        env:
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          PYTHONPATH: scripts
+        run: python3 scripts/hepta_ci_v8.py
+
+      - name: Run unmodified all-affected-owner and reverse-consumer selection
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/scoped-replay.json" -- \
+            python3 scripts/hepta_ci_dependencies.py \
+              --base "$BASE_SHA" \
+              --tested "$TESTED_SHA" \
+              --output "$RUNNER_TEMP/cargo-impact.json" \
+              --run
+
+      - name: Prove the tested source was not modified
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --check
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$TESTED_SHA"
+          git --no-replace-objects diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=no)"
+          df -h "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/final-disk.txt"
+
+      - name: Preserve exact-source disk and native execution evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-scoped-disk-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/initial-disk.txt
+            ${{ runner.temp }}/hepta-disk-replay-admission.json
+            ${{ env.HEPTA_DISK_DRIVER_DIR }}/driver-manifest.json
+            ${{ runner.temp }}/after-reclaim.txt
+            ${{ runner.temp }}/final-disk.txt
+            ${{ runner.temp }}/rust-toolchain.txt
+            ${{ runner.temp }}/cargo-impact.json
+            ${{ runner.temp }}/scoped-replay.json*
+          if-no-files-found: warn
+          retention-days: 14
