@@ -1,15 +1,15 @@
 use std::any::Any;
 use std::collections::HashMap;
-use std::future::Future;
 use std::fs;
+use std::future::Future;
 use std::panic::AssertUnwindSafe;
 use std::path::Path;
 use std::path::PathBuf;
 use std::time::Duration;
 
+use anyhow::anyhow;
 use anyhow::Context;
 use anyhow::Result;
-use anyhow::anyhow;
 use codex_utils_pty::SpawnedProcess;
 use codex_utils_pty::TerminalSize;
 use futures::FutureExt;
@@ -20,10 +20,10 @@ use tokio::io::BufReader;
 use tokio::process::Command as TokioCommand;
 use tokio::time::timeout;
 
+use super::install_powershell_runtime;
+use super::WineRuntimePaths;
 use super::WineTestCommand;
 use super::WineTestProcess;
-use super::WineRuntimePaths;
-use super::install_powershell_runtime;
 
 async fn waiting_smoke_process() -> Result<WineTestProcess> {
     let executable = codex_utils_cargo_bin::cargo_bin("wine-smoke")?;
@@ -314,7 +314,10 @@ async fn pinned_powershell_runs_under_wine_with_a_pty() -> Result<()> {
     let mut env = std::env::vars().collect::<HashMap<_, _>>();
     env.remove("DISPLAY");
     env.extend([
-        ("HOME".to_string(), prefix.path().to_string_lossy().into_owned()),
+        (
+            "HOME".to_string(),
+            prefix.path().to_string_lossy().into_owned(),
+        ),
         (
             "XDG_RUNTIME_DIR".to_string(),
             prefix.path().to_string_lossy().into_owned(),
@@ -367,27 +370,46 @@ async fn pinned_powershell_runs_under_wine_with_a_pty() -> Result<()> {
         /*inherited_fds*/ &[],
     )
     .await?;
+    // Keep observations outside the timed future so cancellation retains the
+    // output and distinguishes an unfinished child from an open PTY reader.
+    let mut stdout = Vec::new();
+    let mut stderr = Vec::new();
+    let mut stdout_closed = false;
+    let mut stderr_closed = false;
+    let mut observed_exit_code = None;
     let command_result = timeout(Duration::from_secs(30), async {
-        let stdout = async {
-            let mut output = Vec::new();
+        let stdout_reader = async {
             while let Some(chunk) = stdout_rx.recv().await {
-                output.extend(chunk);
+                stdout.extend(chunk);
             }
-            output
+            stdout_closed = true;
         };
-        let stderr = async {
-            let mut output = Vec::new();
+        let stderr_reader = async {
             while let Some(chunk) = stderr_rx.recv().await {
-                output.extend(chunk);
+                stderr.extend(chunk);
             }
-            output
+            stderr_closed = true;
         };
-        let (stdout, stderr, exit_code) = tokio::join!(stdout, stderr, exit_rx);
-        Ok::<_, anyhow::Error>((stdout, stderr, exit_code.context("wait for PowerShell")?))
+        let exit = async {
+            let code = exit_rx.await.context("wait for PowerShell")?;
+            observed_exit_code = Some(code);
+            Ok::<_, anyhow::Error>(code)
+        };
+        let ((), (), exit_code) = tokio::join!(stdout_reader, stderr_reader, exit);
+        exit_code
     })
     .await
     .context("PowerShell smoke test timed out")
-    .and_then(std::convert::identity);
+    .and_then(std::convert::identity)
+    .with_context(|| {
+        format!(
+            "PowerShell process state: exit_code={observed_exit_code:?}, stdout_closed={stdout_closed}, stderr_closed={stderr_closed}; stdout ({} bytes, first 4096): {:?}; stderr ({} bytes, first 4096): {:?}",
+            stdout.len(),
+            String::from_utf8_lossy(&stdout[..stdout.len().min(4096)]),
+            stderr.len(),
+            String::from_utf8_lossy(&stderr[..stderr.len().min(4096)]),
+        )
+    });
     drop(session);
     let shutdown_result = timeout(Duration::from_secs(10), async {
         let mut command = TokioCommand::new(&runtime.wineserver);
@@ -407,8 +429,8 @@ async fn pinned_powershell_runs_under_wine_with_a_pty() -> Result<()> {
     .await
     .context("stop isolated wineserver timed out")
     .and_then(std::convert::identity);
-    let (stdout, stderr, exit_code) = match (command_result, shutdown_result) {
-        (Ok(output), Ok(())) => output,
+    let exit_code = match (command_result, shutdown_result) {
+        (Ok(exit_code), Ok(())) => exit_code,
         (Err(error), Ok(())) => return Err(error),
         (Ok(_), Err(error)) => return Err(error),
         (Err(error), Err(shutdown_error)) => {
@@ -431,7 +453,11 @@ async fn pinned_powershell_runs_under_wine_with_a_pty() -> Result<()> {
         .context("PowerShell smoke marker line was incomplete")?
         .trim_end_matches('\r');
     let fields = smoke.split('|').collect::<Vec<_>>();
-    assert_eq!(fields.len(), 5, "unexpected PowerShell smoke output: {smoke}");
+    assert_eq!(
+        fields.len(),
+        5,
+        "unexpected PowerShell smoke output: {smoke}"
+    );
     assert_eq!(fields[0], POWERSHELL_SMOKE_MARKER);
     assert_eq!(
         fields[1].split('.').next(),
