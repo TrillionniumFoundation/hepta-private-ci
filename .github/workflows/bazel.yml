@@ -134,7 +134,16 @@ jobs:
             --test_verbose_timeout_warnings
             --build_metadata=COMMIT_SHA=${GITHUB_SHA}
           )
-          if [[ "${RUNNER_OS}" == "macOS" ]]; then
+          if [[ "${RUNNER_OS}" == "Linux" ]]; then
+            # The Linux sandbox replaces /tmp. These Unix socket fixtures must
+            # run beneath the real runner's root-owned sticky directory.
+            bazel_socket_tmpdir=/var/tmp/hepta-bazel-sockets
+            mkdir -m 700 -- "${bazel_socket_tmpdir}"
+            bazel_test_args+=(
+              "--test_env=HEPTA_BAZEL_SOCKET_TMPDIR=${bazel_socket_tmpdir}"
+              "--sandbox_writable_path=${bazel_socket_tmpdir}"
+            )
+          elif [[ "${RUNNER_OS}" == "macOS" ]]; then
             # Darwin has a short Unix socket address limit. Use an owned,
             # canonical temporary directory rather than the long runner alias.
             mac_test_tmpdir="$(mktemp -d /private/tmp/bz.XXXXXX)"

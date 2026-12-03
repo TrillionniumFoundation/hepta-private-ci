@@ -47,10 +47,12 @@ impl DriverHost {
         // Real Unix control and App Server sockets must fit sockaddr_un even
         // when the build's TMPDIR contains a long workspace path. The Observer
         // also requires protected socket ancestry under a group-writable umask.
+        let socket_tmpdir =
+            std::env::var_os("HEPTA_BAZEL_SOCKET_TMPDIR").unwrap_or_else(|| "/tmp".into());
         let root = tempfile::Builder::new()
             .prefix("ncap")
             .permissions(Permissions::from_mode(0o700))
-            .tempdir_in("/tmp")?;
+            .tempdir_in(socket_tmpdir)?;
         let canonical = root.path().canonicalize()?;
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone())?;
