@@ -43,6 +43,9 @@ rust_binary(
 wine_rust_test(
     name = "wine-test-support-unit-tests",
     timeout = "short",
+    # Emit individual failures before Bazel's deadline so a stalled Wine
+    # process cannot hide the earlier failure behind libtest's final summary.
+    args = ["--nocapture"],
     crate = ":wine_test_support",
     windows_binaries = {
         "wine-smoke": ":windows-smoke",

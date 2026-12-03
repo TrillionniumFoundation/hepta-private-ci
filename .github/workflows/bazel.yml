@@ -23,26 +23,14 @@ concurrency:
 
 jobs:
   test:
-    # PRs use the sharded Windows cross-compiled test jobs below. Post-merge
-    # pushes to main also run the native Windows test job for broader Windows
-    # signal without putting PR latency back on the critical path. When
-    # Code-mode unit tests run on every Bazel target. When authenticated RBE
-    # is available, the Windows-cross shards exercise the source-built V8 path.
-    # Hosted macOS runs the full suite with bounded native test parallelism.
-    # Intel can exceed 90 minutes while running the unchanged full suite.
-    # Allow the job to finish and upload its Bazel diagnostics.
+    # Linux keeps the full target roster and its required native test steps.
+    # macOS and Windows partition their complete rosters in the jobs below.
     # Native cache misses can spend over an hour building LLVM or V8.
-    timeout-minutes: ${{ (github.repository == 'TrillionniumFoundation/hepta-private-ci' && (matrix.os == 'xcode-27' || startsWith(matrix.os, 'ubuntu-'))) && 150 || matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && startsWith(matrix.os, 'ubuntu-') && 150 || 60 }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          # macOS
-          - os: xcode-27
-            target: aarch64-apple-darwin
-          - os: macos-15-intel
-            target: x86_64-apple-darwin
-
           # Linux
           - os: ubuntu-24.04
             target: x86_64-unknown-linux-gnu
@@ -112,8 +100,9 @@ jobs:
           )
 
           if [[ "${RUNNER_OS}" == "Linux" ]]; then
-            # These targets are still required; their native steps below
-            # provide system OpenSSH or working nested user namespaces.
+            # These targets remain required in the native steps below. They
+            # use system OpenSSH, native Unix socket ownership, or nested user
+            # namespaces that the general Bazel sandbox cannot provide.
             bazel_targets+=(
               -//codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-tests
               -//codex-rs/core:core-all-test
@@ -121,6 +110,9 @@ jobs:
               -//codex-rs/app-server:app-server-all-test
               -//codex-rs/app-server:app-server-all-wine-exec-test
               -//codex-rs/exec-server:exec-server-capability_discovery-test
+              -//codex-rs/hepta-agentd:hepta-agentd-native_terminal_capture_durable_driver-test
+              -//codex-rs/hepta-agentd:hepta-agentd-native_terminal_capture_durable_history-test
+              -//codex-rs/hepta-infer-worker-host:hepta-infer-worker-host-final_use_process-test
             )
           fi
 
@@ -134,31 +126,6 @@ jobs:
             --test_verbose_timeout_warnings
             --build_metadata=COMMIT_SHA=${GITHUB_SHA}
           )
-          if [[ "${RUNNER_OS}" == "Linux" ]]; then
-            # The Linux sandbox replaces /tmp. These Unix socket fixtures must
-            # run beneath the real runner's root-owned sticky directory.
-            bazel_socket_tmpdir=/var/tmp/hepta-bazel-sockets
-            mkdir -m 700 -- "${bazel_socket_tmpdir}"
-            bazel_test_args+=(
-              "--test_env=HEPTA_BAZEL_SOCKET_TMPDIR=${bazel_socket_tmpdir}"
-              "--sandbox_writable_path=${bazel_socket_tmpdir}"
-            )
-          elif [[ "${RUNNER_OS}" == "macOS" ]]; then
-            # Darwin has a short Unix socket address limit. Use an owned,
-            # canonical temporary directory rather than the long runner alias.
-            mac_test_tmpdir="$(mktemp -d /private/tmp/bz.XXXXXX)"
-            bazel_test_args+=(
-              "--test_env=CODEX_BAZEL_MAC_TEST_TMPDIR=${mac_test_tmpdir}"
-              "--sandbox_writable_path=${mac_test_tmpdir}"
-            )
-            # Limit contention among native tests without reducing remote
-            # build concurrency or filtering test targets.
-            if [[ "${{ matrix.os }}" == "macos-15-intel" ]]; then
-              bazel_test_args+=(--local_test_jobs=2)
-            else
-              bazel_test_args+=(--local_test_jobs=4)
-            fi
-          fi
           ./.github/scripts/run-bazel-ci.sh \
             "${bazel_wrapper_args[@]}" \
             -- \
@@ -184,6 +151,31 @@ jobs:
             --build_metadata=TAG_job=native-openssh-test \
             -- \
             //codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-tests
+
+      - name: Run Observer and issuer socket integration tests with native ownership
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        shell: bash
+        run: |
+          # Bazel's Linux sandbox maps only the runner UID. These tests verify
+          # native endpoint and ancestor ownership, including system root.
+          bazel_socket_tmpdir="$(mktemp -d /var/tmp/hs.XXXXXX)"
+          ./.github/scripts/run-bazel-ci.sh \
+            --print-failed-action-summary \
+            --print-failed-test-logs \
+            -- \
+            test \
+            --strategy=TestRunner=local \
+            "--test_env=HEPTA_BAZEL_SOCKET_TMPDIR=${bazel_socket_tmpdir}" \
+            --test_verbose_timeout_warnings \
+            --nocache_test_results \
+            --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
+            --build_metadata=TAG_job=native-socket-integration-test \
+            -- \
+            //codex-rs/hepta-agentd:hepta-agentd-native_terminal_capture_durable_driver-test \
+            //codex-rs/hepta-agentd:hepta-agentd-native_terminal_capture_durable_history-test \
+            //codex-rs/hepta-infer-worker-host:hepta-infer-worker-host-final_use_process-test
 
       - name: Run Core, App Server, and Exec Server integration tests with native user namespaces
         if: ${{ !cancelled() && runner.os == 'Linux' }}
@@ -232,6 +224,126 @@ jobs:
       - name: Check for a clean worktree
         if: always() && !cancelled()
         uses: ./.github/actions/check-clean-worktree
+
+  test-macos-shard:
+    # The full native roster exceeds one runner's disk when its linked test
+    # binaries coexist. Keep both architectures and all ordinary build/test
+    # targets, with four disjoint shards and the existing per-job budget.
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [xcode-27, macos-15-intel]
+        shard: [1, 2, 3, 4]
+        include:
+          - os: xcode-27
+            target: aarch64-apple-darwin
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    name: Bazel test on ${{ matrix.os }} for ${{ matrix.target }} shard ${{ matrix.shard }}/4
+    environment:
+      name: bazel
+      deployment: false
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Test macOS target coverage validation
+        if: matrix.shard == 1
+        shell: bash
+        run: python3 -m unittest discover -s .github/scripts -p 'test_run_bazel_macos_shard.py'
+
+      - name: Prepare Bazel CI
+        id: prepare_bazel
+        uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: ${{ matrix.target }}
+          # Reuse the monolithic native test repository cache.
+          cache-scope: bazel-test
+
+      - name: Run complete macOS build and test shard
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        shell: bash
+        run: |
+          python3 .github/scripts/run_bazel_macos_shard.py run \
+            --directory "${RUNNER_TEMP}/bazel-macos-shard" \
+            --target "${{ matrix.target }}" \
+            --commit "${GITHUB_SHA}" \
+            --shard "${{ matrix.shard }}" \
+            --shard-count 4
+
+      - name: Upload macOS shard coverage receipt and disk diagnostics
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: bazel-macos-shard-${{ matrix.target }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/bazel-macos-shard
+          if-no-files-found: error
+
+      - name: Upload Bazel execution logs
+        if: always() && !cancelled()
+        continue-on-error: true
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: bazel-execution-logs-test-${{ matrix.target }}-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/bazel-execution-logs
+          if-no-files-found: ignore
+
+      - name: Save bazel repository cache
+        if: always() && !cancelled() && matrix.shard == 1 && steps.prepare_bazel.outputs.repository-cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ steps.prepare_bazel.outputs.repository-cache-path }}
+          key: ${{ steps.prepare_bazel.outputs.repository-cache-key }}
+
+      - name: Check for a clean worktree
+        if: always() && !cancelled()
+        uses: ./.github/actions/check-clean-worktree
+
+  test-macos:
+    # Preserve the two existing native-platform check names. Every shard must
+    # finish successfully and its executed target union must match the full roster.
+    if: always()
+    needs: test-macos-shard
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: xcode-27
+            target: aarch64-apple-darwin
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+    runs-on: ubuntu-24.04
+    name: Bazel test on ${{ matrix.os }} for ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Download all four native-platform receipts
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: bazel-macos-shard-${{ matrix.target }}-*
+          path: ${{ runner.temp }}/bazel-macos-receipts
+
+      - name: Require full native target coverage and successful shards
+        shell: bash
+        run: |
+          python3 .github/scripts/run_bazel_macos_shard.py verify \
+            --directory "${RUNNER_TEMP}/bazel-macos-receipts" \
+            --target "${{ matrix.target }}" \
+            --commit "${GITHUB_SHA}" \
+            --shard-count 4
+          if [[ "${{ needs.test-macos-shard.result }}" != "success" ]]; then
+            echo "Native macOS shards finished with result: ${{ needs.test-macos-shard.result }}" >&2
+            exit 1
+          fi
 
   test-windows-shard:
     # Split the native Windows Bazel test leg across separate Windows hosts.
