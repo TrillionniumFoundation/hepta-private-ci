@@ -76,6 +76,11 @@ impl SharedFeatureBatchV1 {
         &self.feature_vector_q24
     }
 
+    /// Retain the real batch's immutable allocation without minting a batch.
+    pub(crate) fn shared_feature_vector_q24(&self) -> Arc<[i64]> {
+        Arc::clone(&self.feature_vector_q24)
+    }
+
     #[must_use]
     pub fn cell_ids(&self) -> &[StableId] {
         &self.cell_ids
@@ -123,6 +128,7 @@ pub enum SharedEncoderError {
     OutputLimitExceeded(usize),
     InputRangeViolation,
     OutputRangeViolation,
+    InvalidFeatureWidth(usize),
     Driver(SharedEncoderDriverError),
 }
 
@@ -319,6 +325,33 @@ fn validate_output<D>(
         return Err(SharedEncoderError::OutputDigestMismatch);
     }
     Ok(())
+}
+
+/// Bind the static Q24 coordinate recipe, separate from per-Cell learned state.
+/// The host must still authenticate these declarations and actual execution.
+pub fn canonical_shared_encoder_space_digest_v1(
+    config: &crate::NeuronRuntimeConfigV1,
+) -> Result<Digest32, SharedEncoderError> {
+    if !(1..=MAX_SHARED_ENCODER_FEATURES_V1).contains(&config.input_feature_dimension) {
+        return Err(SharedEncoderError::InvalidFeatureWidth(
+            config.input_feature_dimension,
+        ));
+    }
+    let mut bytes = b"hepta.neuron.shared-encoder.runtime-feature-space.q24.v1".to_vec();
+    for (name, digest) in [
+        ("encoder", config.encoder_digest),
+        ("tokenizer", config.tokenizer_digest),
+        ("preprocessor", config.preprocessor_digest),
+        ("normalization", config.normalization_digest),
+        ("quantization", config.quantization_digest),
+    ] {
+        if digest.is_zero() {
+            return Err(SharedEncoderError::EmptyDigest(name));
+        }
+        bytes.extend_from_slice(digest.as_array());
+    }
+    bytes.extend_from_slice(&(config.input_feature_dimension as u64).to_be_bytes());
+    Ok(Digest32::of_bytes(&bytes))
 }
 
 pub fn canonical_shared_encoder_input_digest_v1(values: &[i64]) -> Digest32 {
