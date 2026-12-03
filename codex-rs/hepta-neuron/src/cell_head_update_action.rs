@@ -119,6 +119,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
                 context_digest,
                 parent_artifact_digest: binding.spec.artifact_digest,
                 proposal_base_digest: context_digest,
+                statistics: None,
             },
             parent,
             data,

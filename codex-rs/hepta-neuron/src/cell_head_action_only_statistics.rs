@@ -141,6 +141,42 @@ impl CellHeadActionOnlyStatisticsV1 {
         self.context_digest
     }
 
+    /// Bind already accumulated moments to the complete admitted row set without
+    /// recomputing Gram/RHS. All fields were privately constructed from validated
+    /// owner batches; equal caller-supplied summary digests are insufficient.
+    pub(crate) fn validate_update_inputs(
+        &self,
+        binding: &CellActionHeadBindingV1,
+        supervision: &CellActionHeadTrainingSpecV1,
+        head_scope: &CellScopeV1,
+        parent: &CellHeadArtifactV1,
+        samples: &[CellHeadFitSampleV1],
+    ) -> Result<(), CellHeadRidgeError> {
+        if self.parent != *parent.head()
+            || self.binding != *binding
+            || self.supervision != *supervision
+            || self.head_scope != *head_scope
+        {
+            return Err(CellHeadRidgeError::Binding);
+        }
+        crate::cell_head_ridge::validate_samples_for_targets(
+            parent.head(),
+            samples,
+            TargetChannels::ActionOnlyOneHot,
+        )?;
+        let mut rows: Vec<_> = samples
+            .iter()
+            .map(|sample| {
+                RowIdentity::from_sample(sample, CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1)
+            })
+            .collect();
+        rows.sort_by_key(|row| row.row_id.into_array());
+        if self.rows != rows {
+            return Err(CellHeadRidgeError::Samples);
+        }
+        Ok(())
+    }
+
     pub fn digest(&self) -> Digest32 {
         self.moments().digest()
     }
