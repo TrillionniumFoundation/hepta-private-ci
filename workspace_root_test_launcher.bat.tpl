@@ -82,7 +82,7 @@ if not defined HAS_SHARDS if not defined unsharded_skip_tail (
   set "unsharded_skip_unsupported=!CODEX_BAZEL_TEST_SKIP_FILTERS:,=!"
   for %%C in (a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 _ :) do if defined unsharded_skip_unsupported set "unsharded_skip_unsupported=!unsharded_skip_unsupported:%%C=!"
   if not defined unsharded_skip_unsupported (
-    findstr /L /E /C:": benchmark" "!TEMP_LIST!" >nul
+    findstr /L /C:": benchmark" "!TEMP_LIST!" >nul
     if errorlevel 1 if not errorlevel 2 (
       set "unsharded_skip_args="
       for %%F in ("!CODEX_BAZEL_TEST_SKIP_FILTERS:,=" "!") do (
