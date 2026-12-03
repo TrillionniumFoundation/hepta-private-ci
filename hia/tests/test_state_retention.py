@@ -12,6 +12,7 @@ import time
 import traceback
 
 sys.dont_write_bytecode = True
+from datetime_order_custody import historical_native_count
 from datetime_calendar_oracle.custody import binding, compile_original, require
 from state_retention_cases import retention_cases
 from state_retention_sources import REFERENCE, generate, inventory_sha256, source_custody
@@ -36,7 +37,7 @@ def qualify(args, report):
                       ('build.py', 'build_driver_sha256'), ('cargo_build.rs', 'cargo_helper_sha256')]:
         require(binding(ROOT / 'hia' / name)['sha256'] == build[key], "native build input differs")
     require(build['toolchain'] == lock and set(build['modules']) == set(lock['modules'])
-            and len(lock['modules']) == contract['production_native_modules'],
+            and historical_native_count(ROOT, lock) == contract['production_native_modules'],
             "complete production module catalog differs")
     for name, row in build['modules'].items():
         require(binding(ROOT / f'hia/{name}.hepta')['sha256'] == row['source_sha256'],

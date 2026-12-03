@@ -1,0 +1,121 @@
+hia-asm.v1 hepta.hia.program.v9 codex_datetime_order
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  cap:usize = buffer.len(output)
+  need:usize = const() {"value":24}
+  enough:bool = compare.ge(cap,need)
+  branch enough frame(source,output,workspace) short()
+block frame(fs:readbuf,fo:mutbuf,fw:mutbuf)
+  sl:usize = buffer.len(fs)
+  wl:usize = buffer.len(fw)
+  required:usize = const() {"value":48}
+  zero:usize = const() {"value":0}
+  se:bool = compare.eq(sl,required)
+  we:bool = compare.eq(wl,zero)
+  good:bool = bool.and(se,we)
+  branch good decode(fs,fo) badframe()
+block decode(ds:readbuf,doo:mutbuf)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  p24:usize = const() {"value":24}
+  p32:usize = const() {"value":32}
+  p40:usize = const() {"value":40}
+  version:u64 = buffer.load.u64.le(ds,p0)
+  lbits:u64 = buffer.load.u64.le(ds,p8)
+  ln:u64 = buffer.load.u64.le(ds,p16)
+  rbits:u64 = buffer.load.u64.le(ds,p24)
+  rn:u64 = buffer.load.u64.le(ds,p32)
+  reserved:u64 = buffer.load.u64.le(ds,p40)
+  one:u64 = const() {"value":1}
+  zero64:u64 = const() {"value":0}
+  vok:bool = compare.eq(version,one)
+  rok:bool = compare.eq(reserved,zero64)
+  hok:bool = bool.and(vok,rok)
+  ls:i64 = int.cast(lbits) {"mode":"wrap"}
+  rs:i64 = int.cast(rbits) {"mode":"wrap"}
+  branch hok validate(doo,ls,ln,rs,rn) badframe()
+block validate(vo:mutbuf,vls:i64,vln:u64,vrs:i64,vrn:u64)
+  vl:bool = call(vls,vln) {"function":"timestamp_valid"}
+  vr:bool = call(vrs,vrn) {"function":"timestamp_valid"}
+  valid:bool = bool.and(vl,vr)
+  branch valid order(vo,vls,vln,vrs,vrn) invalid(vo)
+block order(oo:mutbuf,ols:i64,oln:u64,ors:i64,orn:u64)
+  slt:bool = compare.lt(ols,ors)
+  sgt:bool = compare.gt(ols,ors)
+  seq:bool = compare.eq(ols,ors)
+  nlt:bool = compare.lt(oln,orn)
+  ngt:bool = compare.gt(oln,orn)
+  nlt_equal:bool = bool.and(seq,nlt)
+  ngt_equal:bool = bool.and(seq,ngt)
+  lt:bool = bool.or(slt,nlt_equal)
+  gt:bool = bool.or(sgt,ngt_equal)
+  neg:i64 = const() {"value":-1}
+  pos:i64 = const() {"value":1}
+  eq:i64 = const() {"value":0}
+  non_lt:i64 = select(gt,pos,eq)
+  cmp:i64 = select(lt,neg,non_lt)
+  word:u64 = int.cast(cmp) {"mode":"wrap"}
+  yes:u64 = const() {"value":1}
+  result:u32 = call(oo,yes,word) {"function":"publish"}
+  ret(result)
+block invalid(io:mutbuf)
+  no:u64 = const() {"value":0}
+  result_invalid:u32 = call(io,no,no) {"function":"publish"}
+  ret(result_invalid)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+block badframe()
+  bad_code:u32 = const() {"value":4294967295}
+  ret(bad_code)
+end
+fn publish(out:mutbuf,valid:u64,order_word:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(out:mutbuf,valid:u64,order_word:u64)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  version:u64 = const() {"value":1}
+  _ = buffer.store.u64.le(out,p0,version)
+  _ = buffer.store.u64.le(out,p8,valid)
+  _ = buffer.store.u64.le(out,p16,order_word)
+  success:u32 = const() {"value":0}
+  ret(success)
+end
+fn floor_div(numerator:i64,denominator:i64) -> (i64) effects(trap) entry(entry)
+block entry(numerator:i64,denominator:i64)
+  quotient:i64 = int.div.checked(numerator,denominator)
+  remainder:i64 = int.rem.checked(numerator,denominator)
+  zero:i64 = const() {"value":0}
+  one:i64 = const() {"value":1}
+  negative:bool = compare.lt(remainder,zero)
+  adjustment:i64 = select(negative,one,zero)
+  result:i64 = int.sub.checked(quotient,adjustment)
+  ret(result)
+end
+fn timestamp_valid(seconds:i64,nanos:u64) -> (bool) effects(trap) entry(entry)
+block entry(seconds:i64,nanos:u64)
+  minimum:i64 = const() {"value":-8334601228800}
+  maximum:i64 = const() {"value":8210266876799}
+  after_minimum:bool = compare.ge(seconds,minimum)
+  before_maximum:bool = compare.le(seconds,maximum)
+  range_ok:bool = bool.and(after_minimum,before_maximum)
+  branch range_ok fraction(seconds,nanos) invalid()
+block fraction(fraction_seconds:i64,fraction_nanos:u64)
+  minute:i64 = const() {"value":60}
+  last:i64 = const() {"value":59}
+  billion:u64 = const() {"value":1000000000}
+  two_billion:u64 = const() {"value":2000000000}
+  minute_index:i64 = call(fraction_seconds,minute) {"function":"floor_div"}
+  minute_start:i64 = int.mul.checked(minute_index,minute)
+  within_minute:i64 = int.sub.checked(fraction_seconds,minute_start)
+  leap_position:bool = compare.eq(within_minute,last)
+  ordinary:bool = compare.lt(fraction_nanos,billion)
+  fraction_bound:bool = compare.lt(fraction_nanos,two_billion)
+  position_ok:bool = bool.or(ordinary,leap_position)
+  valid:bool = bool.and(fraction_bound,position_ok)
+  ret(valid)
+block invalid()
+  no:bool = const() {"value":false}
+  ret(no)
+end
