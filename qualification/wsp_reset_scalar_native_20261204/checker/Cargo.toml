@@ -1,0 +1,18 @@
+[package]
+name = "hepta-reset-scalar-checker"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = "=1.0.104"
+num-bigint = "=0.5.1"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.151"
+sha2 = "=0.11.0"
+
+[profile.release]
+debug = false
+strip = true
+lto = "thin"
+codegen-units = 1
