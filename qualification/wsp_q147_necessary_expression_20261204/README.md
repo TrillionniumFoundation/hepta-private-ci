@@ -43,7 +43,7 @@ These certificates do **not** prove that root return cannot improve, that the or
 
 ## Four-component oracle-regret attribution
 
-`oracle_regret_attribution.tar.gz` preserves the separately sealed, zero-forward analysis of all eight old policies. Its identity is
+The two `oracle_regret_*` assets preserve the separately sealed, zero-forward analysis of all eight old policies. Its identity is
 
 ```text
 V*(root) - V_pi(root) = sum_s occupancy_pi(s) * [V*(s) - Q*(s, pi(s))].
@@ -91,6 +91,12 @@ This standard-library checker verifies every archive member and frozen source, b
 
 The proof archive includes only the 147 anchor coefficients and 88 distinct hidden rows necessary for its two certificates, plus small native score/legal witnesses. Full checkpoints, the complete hidden matrix, raw native responses and optimization matrices remain at their pinned private owner locations. Hashes do not recreate those private inputs. Portable verification is an exact algebra check conditional on native/oracle provenance; it is not a third independent CTMC implementation.
 
-`q147_evidence.tar.gz` contains 115 members: original and supplement protocols, unchanged sources, build attempts, execution receipts, complete negative-state bands, both exact certificates and dual proposals, terminal witnesses, proof input subsets and a private-owner file manifest. `MEMBERS.json` gives individual byte sizes and SHA-256 values. `oracle_regret_attribution.tar.gz` preserves the separate original attribution sources, protocol and complete results without altering their bytes. [OWNER_REPLAY.md](OWNER_REPLAY.md) explains existing-input verification without rerunning native or optimization work.
+The three Q147 assets contain all 115 original members: `q147_native_sources.tar.gz` holds source/build records, `q147_certificates.tar.gz` holds portable proofs and dual proposals, and `q147_execution.tar.gz` holds protocols, failure/recovery records and the private-owner manifest. The original `MEMBERS.json` gives byte sizes and hashes. `oracle_regret_aggregate.tar.xz` and `oracle_regret_worlds.tar.gz` preserve all 69 original attribution members. [OWNER_REPLAY.md](OWNER_REPLAY.md) explains existing-input verification without rerunning native or optimization work.
+
+## Delivery correction
+
+The initial head `5c8f6aeda7ae945add73d89f28a269838b2924dc` failed the repository's unchanged 512,000-byte blob gate: its proof and attribution aggregate files were 672,711 and 826,421 bytes. The corrected delivery uses five semantic assets, each below that cap. `PACKAGING_V2.json` records both original archive identities and all unchanged attribution member hashes; the proof's original member manifest is preserved. No scientific member, protocol, objective or result was modified. The original large aggregates remain in their private evidence locations and earlier commit, while `split_delivery.py` reproduces this packaging from them.
+
+`prior_portable_review.tar.gz` preserves the original nine-payload manifest and the separately authored replay record: both exact certificates, all 522 terminal witnesses and four corruption controls passed in 0.5613 seconds, with input bytes unchanged. That review covers the initial package. The corrected reader additionally verifies the same frozen members across the new semantic assets; its proof algebra is unchanged. Packaging checks do not convert the separate RBE image-pull HTTP 401 failures into CI success.
 
 This qualification archive changes no production Rust module, model, Runtime pointer or live service. Repository CI is a separate exact-head gate; the recorded scientific checks do not substitute for it.

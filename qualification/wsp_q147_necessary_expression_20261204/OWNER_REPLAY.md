@@ -2,7 +2,7 @@
 
 ## Portable check
 
-Run `python3 verify_bundle.py --self-test` from this qualification directory. It requires only Python 3, the two archives and the top-level manifest. It does not extract or execute archived source. The exact owner verification source is preserved byte-for-byte inside `q147_evidence.tar.gz` under `recovery/source/verify_exact.py`.
+Run `python3 verify_bundle.py --self-test` from this qualification directory. It requires only Python 3 and the manifested semantic assets. It does not extract or execute archived source. The exact owner verification source is preserved byte-for-byte inside `q147_execution.tar.gz` under `recovery/source/verify_exact.py`.
 
 The owner-side source uses assertions and was actually executed without optimization. Do not run it with `python -O`. The portable checker uses explicit checks and rejects optimized invocation. The original frozen owner source was not edited after its protocol seal just to add that guard.
 
@@ -15,7 +15,7 @@ The owner-side source uses assertions and was actually executed without optimiza
 | Resource-failure supplement, sparse matrices, dual proposals and exact checks | `/home/qian-qi/work/wsp-fit53-q147-resource-recovery-20261204-v1` |
 | Compact evidence package | `/home/qian-qi/work/wsp-fit53-q147-proof-package-20261204-v1` |
 
-`OWNER_INPUT_MANIFEST.json` inside the proof archive pins the original/recovery files by absolute path, byte size and SHA-256. Full inputs stay in these private locations. The prior 64-schedule raw input boundary and manifest are recorded by pinned PR8020.
+`OWNER_INPUT_MANIFEST.json` inside `q147_execution.tar.gz` pins the original/recovery files by absolute path, byte size and SHA-256. Full inputs stay in these private locations. The prior 64-schedule raw input boundary and manifest are recorded by pinned PR8020.
 
 The original protocol SHA is `1b969f1c65247dc6742ca9182c71d56205809bc7997d169982233163cd5f2089`; resource-failure supplement SHA is `6c2fc58273e975b936ced2b2740e025a7180d979e0066a862856ded4d352ba0d`. The original trained-row compressed bytes remain `5e6bf98e0a1a38c22a78d290b08841312efa59c84481a6cca58e8a5ba92bd46e`. No trained primal was rerun in the supplement.
 
@@ -26,7 +26,7 @@ The following read-only command hashes every owner file in the archived manifest
 ```bash
 python3 - <<'PY'
 import hashlib, json, pathlib, tarfile
-with tarfile.open('q147_evidence.tar.gz') as archive:
+with tarfile.open('q147_execution.tar.gz') as archive:
     files = json.load(archive.extractfile('OWNER_INPUT_MANIFEST.json'))['files']
 for pin in files:
     raw = pathlib.Path(pin['path']).read_bytes()

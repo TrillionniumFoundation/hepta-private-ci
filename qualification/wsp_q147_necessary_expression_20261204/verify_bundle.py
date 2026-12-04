@@ -45,16 +45,21 @@ def unpack_hex(value, count):
 
 def archive(raw):
     files = {}
-    with tarfile.open(fileobj=io.BytesIO(raw), mode='r:gz') as source:
+    with tarfile.open(fileobj=io.BytesIO(raw), mode='r:*') as source:
         for member in source:
             p = PurePosixPath(member.name)
             require(member.isfile() and not p.is_absolute() and '..' not in p.parts, 'unsafe archive member')
             require(member.name not in files and member.size <= 10_000_000, 'duplicate or oversized member')
             files[member.name] = source.extractfile(member).read()
-    members = json.loads(files['MEMBERS.json'])['files']
-    require(set(files) == set(members)|{'MEMBERS.json'}, 'incomplete member manifest')
-    for name, pin in members.items():
-        match(files[name], pin)
+    return files
+
+
+def packages(root, names):
+    files = {}
+    for name in names:
+        part = archive((root/name).read_bytes())
+        require(not (set(files)&set(part)), 'duplicate cross-asset member')
+        files.update(part)
     return files
 
 
@@ -220,8 +225,16 @@ def main():
     args = parser.parse_args()
     manifest = json.loads((args.root/'MANIFEST.json').read_bytes())
     for name,pin in manifest['files'].items():
+        require(pin['bytes'] <= 512000, 'repository blob limit')
         match((args.root/name).read_bytes(),pin)
-    files = archive((args.root/'q147_evidence.tar.gz').read_bytes())
+    packaging = json.loads((args.root/'PACKAGING_V2.json').read_bytes())
+    files = packages(args.root,packaging['packages']['q147'])
+    members = json.loads(files['MEMBERS.json'])['files']
+    require(set(files) == set(members)|{'MEMBERS.json'}, 'incomplete original proof members')
+    for name,pin in members.items(): match(files[name],pin)
+    attribution = packages(args.root,packaging['packages']['attribution'])
+    require(set(attribution) == set(packaging['attribution_members']), 'incomplete attribution members')
+    for name,pin in packaging['attribution_members'].items(): match(attribution[name],pin)
     original = json.loads(files['original/PROTOCOL.json'])
     supplement = json.loads(files['recovery/SUPPLEMENT_PROTOCOL.json'])
     inputs = json.loads(files['PROOF_INPUTS.json'])
