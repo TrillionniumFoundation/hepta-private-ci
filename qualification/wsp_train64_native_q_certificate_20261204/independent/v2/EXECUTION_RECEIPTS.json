@@ -1,0 +1,37 @@
+{
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import json,pathlib,sys,hashlib,os\\np=json.load(sys.stdin);r=pathlib.Path(p['destination']);r.mkdir(mode=0o700)\\nfor n,s in p['files'].items():\\n with (r/n).open('x') as f:f.write(s);f.flush();os.fsync(f.fileno())\\nassert hashlib.sha256((r/'PLAN.json').read_bytes()).hexdigest()==p['plan_sha256']\\nprint(json.dumps({'stage':'independent_audit_v2_source_sealed','plan_sha256':p['plan_sha256']}),flush=True)\\nos.execv('/usr/bin/python3',['/usr/bin/python3',str(r/'check.py')])\\n\"\n    ],\n    \"created_unix_ms\": 1796427247531,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a243686fab-e37d-c138\",\n    \"idempotency_key\": \"wsp-train64-independent-exact-audit-41ef29dd-20261204-v2\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a243686fab-e37d-c138\",\n    \"request_digest\": \"ca7a3077c7d54ff700d1756a08256b27942185cfdc8d732d42ce3f6986519030\",\n    \"request_fingerprint\": 14590027233832030199,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a243686fab-e37d-c138\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a243686fab-e37d-c138\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a243686fab-e37d-c138\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227374616765223a2022696e646570656e64656e745f61756469745f76325f736f757263655f7365616c6564222c2022706c616e5f736861323536223a202234316566323964643735386366636131633234633463623830636561303766333436373864363664623533646266633237303133643834306566383132383065227d0a7b22776f726c64735f636865636b6564223a20382c20227374617465735f636865636b6564223a20333633327d0a7b22776f726c64735f636865636b6564223a2031362c20227374617465735f636865636b6564223a20373335347d0a7b22776f726c64735f636865636b6564223a2032342c20227374617465735f636865636b6564223a2031303830357d0a7b22776f726c64735f636865636b6564223a2033322c20227374617465735f636865636b6564223a2031343431357d0a7b22776f726c64735f636865636b6564223a2034302c20227374617465735f636865636b6564223a2031383236347d0a7b22776f726c64735f636865636b6564223a2034382c20227374617465735f636865636b6564223a2032313833367d0a7b22776f726c64735f636865636b6564223a2035362c20227374617465735f636865636b6564223a2032353935387d0a7b22776f726c64735f636865636b6564223a2036342c20227374617465735f636865636b6564223a2032393231357d0a7b22737461747573223a202250415353222c20226279746573223a2036383039362c2022736861323536223a202236663137303362323030306633336130343436623432313636363337373433396538336162373433316338386336323332653965313561386561663130323062222c202277616c6c5f7365636f6e6473223a20392e3539323039313834333032303137312c2022636865636b5f636f756e74223a20323034383439372c20226572726f72223a206e756c6c7d0a\",\n    \"eof\": true,\n    \"next_offset\": 699,\n    \"offset\": 0,\n    \"size\": 699,\n    \"text\": \"{\\\"stage\\\": \\\"independent_audit_v2_source_sealed\\\", \\\"plan_sha256\\\": \\\"41ef29dd758cfca1c24c4cb80cea07f34678d66db53dbfc27013d840ef81280e\\\"}\\n{\\\"worlds_checked\\\": 8, \\\"states_checked\\\": 3632}\\n{\\\"worlds_checked\\\": 16, \\\"states_checked\\\": 7354}\\n{\\\"worlds_checked\\\": 24, \\\"states_checked\\\": 10805}\\n{\\\"worlds_checked\\\": 32, \\\"states_checked\\\": 14415}\\n{\\\"worlds_checked\\\": 40, \\\"states_checked\\\": 18264}\\n{\\\"worlds_checked\\\": 48, \\\"states_checked\\\": 21836}\\n{\\\"worlds_checked\\\": 56, \\\"states_checked\\\": 25958}\\n{\\\"worlds_checked\\\": 64, \\\"states_checked\\\": 29215}\\n{\\\"status\\\": \\\"PASS\\\", \\\"bytes\\\": 68096, \\\"sha256\\\": \\\"6f1703b2000f33a0446b421666377439e83ab7431c88c6232e9e15a8eaf1020b\\\", \\\"wall_seconds\\\": 9.592091843020171, \\\"check_count\\\": 2048497, \\\"error\\\": null}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796427258246,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a243686fab-e37d-c138\",\n  \"launch_nonce\": \"911808625c32000643002ff07cd085eb\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 699,\n      \"stored\": 699\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "result_sha256": "6f1703b2000f33a0446b421666377439e83ab7431c88c6232e9e15a8eaf1020b",
+  "result_bytes": 68096,
+  "readback_job": "1a2436a9eeb-e37d-c161",
+  "bounded_binary_read_failures": "remote helper returned non-JSON error; no input changed",
+  "readback_method": "same pinned whole bytes gzip stdout, independent SHA256 verified"
+}
