@@ -1,5 +1,7 @@
 use std::fmt::Debug;
 
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 fn must<T, E: Debug>(result: Result<T, E>) -> T {
@@ -503,4 +505,20 @@ fn bound_preflight_rejects_mismatched_current_owner_or_decision() {
             GroupSystem2Error::TraceBindingMismatch("subject_binding_digest")
         )),
     );
+}
+
+#[test]
+fn exhausted_budget_is_aggregated_across_distinct_cells() {
+    let subject = subject();
+    let candidates = candidate_fixtures();
+    let mut trace = make_trace(&subject, &candidates);
+    trace.cells[0].cost_micros = 80;
+    let mut second = trace.cells[0].clone();
+    second.cell_id = "cell:1".to_owned();
+    second.cost_micros = 20;
+    trace.cells.push(second);
+
+    let decision = must(decide_group_continuation_v1(&subject, &trace, &candidates));
+    assert_eq!(decision.selected_candidate_id, "abstain");
+    assert_eq!(decision.authority, AuthorityPosture::DENY_ALL);
 }
