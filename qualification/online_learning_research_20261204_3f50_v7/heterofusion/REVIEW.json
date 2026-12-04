@@ -1,0 +1,152 @@
+{
+  "schema": "heterofusion-independent-chain-review-v1",
+  "status": "SOURCE_ONLY_INDEPENDENT_REVIEW_COMPLETE",
+  "commit": "cdc69604c4fdc282b638f8149023925bede3e66c",
+  "report": {
+    "path": "HETEROFUSION_FIXED_SOURCE_REVIEW.zh-CN.md",
+    "size": 17784,
+    "sha256": "d35f3bf3d127ded6523e4efce84f98b873d97a841b576e979c45aae2c0bcedc8"
+  },
+  "source_index": {
+    "path": "SOURCE_INDEX.json",
+    "size": 9789,
+    "sha256": "49c4b46032751bcbae6a9620d34c8e766437aac00846a0468a6ab6a78c43e65b"
+  },
+  "primary_scope": {
+    "path": "PRIMARY_READ_SCOPE.json",
+    "size": 1149,
+    "sha256": "f88d0af7f3116f6933fc1bd4290bcf2ae32a46115940c0375e2d9a2eb7ed792e"
+  },
+  "full_file_count": 9,
+  "source_bytes": 61719,
+  "identity_checks": [
+    "all sizes",
+    "all SHA256",
+    "all raw Git blob SHA1",
+    "regular nonexecutable local files versus original mode100644",
+    "all independent local copies equal original bodies"
+  ],
+  "executed": [
+    "standard-library file/identity verification",
+    "AST parse five Python source files only"
+  ],
+  "not_executed": [
+    "third-party imports",
+    "third-party scripts",
+    "models",
+    "Torch",
+    "GPU",
+    "Cargo",
+    "project tests",
+    "formatter",
+    "benchmarks",
+    "new arithmetic experiment"
+  ],
+  "findings": [
+    {
+      "id": "HF01",
+      "class": "CONFIRMED_SOURCE_CALLCHAIN",
+      "claim": "Target original weights are not optimizer entries; HyperNets and alpha are optimized by actual loss.backward through patched target forward",
+      "sources": [
+        "H04:125-134",
+        "H08:113-149",
+        "H08:449-462"
+      ]
+    },
+    {
+      "id": "HF02",
+      "class": "CONFIRMED_SOURCE_EXPORT",
+      "claim": "Actual PEFT adapter export exists; no full-backbone merge or reload/equivalence/usefulness gate in nine-source scope",
+      "sources": [
+        "H08:474-544"
+      ]
+    },
+    {
+      "id": "HF03",
+      "class": "CONDITIONAL_SHAPE_LIMIT",
+      "claim": "Source rank must match target network rank in this block representation; no rank pad/project in the selected source",
+      "sources": [
+        "H07:10-27",
+        "H08:166-211",
+        "H08:334-335"
+      ]
+    },
+    {
+      "id": "HF04",
+      "class": "STRUCTURAL_NOT_SEMANTIC_ALIGNMENT",
+      "claim": "Layer maps and suffix role matching do not prove behavioral or gauge-invariant alignment",
+      "sources": [
+        "H07:32-47",
+        "H07:103-118",
+        "H08:238-368"
+      ]
+    },
+    {
+      "id": "HF05",
+      "class": "EXACT_LOCAL_CAPACITY_BOUND",
+      "claim": "For fixed A, min_D ||T-D A||_F^2 = ||T(I-A^+ A)||_F^2; not a whole-network impossibility statement",
+      "sources": [
+        "H08:69-83",
+        "H08:426-444"
+      ]
+    },
+    {
+      "id": "HF06",
+      "class": "STATIC_PARAMETER_COUNT_NOT_BENCHMARK",
+      "claim": "Seven rank8/e1024/position4096 group networks plus alpha give 773314311 trainable scalars",
+      "sources": [
+        "H07:5-101",
+        "H09:38-51"
+      ]
+    },
+    {
+      "id": "HF07",
+      "class": "CONDITIONAL_ACCUMULATION_SEMANTICS",
+      "claim": "Non-divisible per-epoch minibatch counts retain tail gradients into next epoch, do not flush final tail, and can differ from scheduler step budget; default m1800/a8 does not trigger",
+      "sources": [
+        "H08:141-149",
+        "H08:375-380",
+        "H08:457-474"
+      ]
+    },
+    {
+      "id": "HF08",
+      "class": "CONDITIONAL_CACHE_CONFIGURATION_REUSE",
+      "claim": "Cache key omits constructor configuration and preserves existing network properties on same prefix/type/rank reuse; single-task default unaffected",
+      "sources": [
+        "H04:99-165",
+        "H08:108-139"
+      ]
+    },
+    {
+      "id": "HF09",
+      "class": "COST_SCOPE",
+      "claim": "Preparation, target forward/backward, fusion nets, RDM and export all remain; paper 1801-second fusion report is not measured here or a complete lifecycle cost",
+      "sources": [
+        "H05:48-128",
+        "H06:4-37",
+        "H08:175-235",
+        "H08:379-544",
+        "official Appendix B"
+      ]
+    },
+    {
+      "id": "HF10",
+      "class": "AVOIDED_UNSUPPORTED_BUG_CLAIM",
+      "claim": "Patcher restores before backward does not itself sever ordinary autograd; checkpoint recompute depends on unreviewed backend and runtime mode",
+      "sources": [
+        "H04:132-134",
+        "H08:14-47",
+        "H08:449-457"
+      ]
+    }
+  ],
+  "scope_limits": [
+    "No full-repository semantic audit",
+    "No actual data split-content verification",
+    "No fixed Transformers/PEFT backend inspection",
+    "No full PDF entity SHA",
+    "No author experiment reproduction",
+    "No Hepta native qualification or production change"
+  ]
+}

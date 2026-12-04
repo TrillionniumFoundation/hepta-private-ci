@@ -1,0 +1,196 @@
+"""Own finite arithmetic checks; never imports or executes project code.
+
+The general DAG/cyclic and information bounds are proved in the accompanying
+report. These checks bind one real projection collision, a finite Bayes table,
+an entropy identity, and a conditional two-threshold function-class example.
+They are not Rust tests, learning, model evaluation, or a speed benchmark.
+"""
+
+from decimal import Decimal, localcontext
+from fractions import Fraction as F
+from hashlib import sha256
+from itertools import product
+import json
+from pathlib import Path
+import re
+import time
+
+Q = 1 << 24
+BASE = Path('/workspace/scratch/3f50abfcc071')
+Q1 = BASE / 'hepta-chain-q24-local-readout-source-v1/stage-q1-prefmt-v1/source/trillionnium/crates/trnm-data-availability/src/cell'
+C1 = BASE / 'ordered-utf8-training-c2-source-v1/source/codex-rs/hepta-infer-worker-host/src/native_ordered_input.rs'
+PINS = {
+    Q1 / 'q24_readout/ordered_input.rs': '7763519262f88acac5b6e0c4fb0553dcc221d33a76573c574bebf2e578bc96fa',
+    Q1 / 'q24_readout/selected.rs': '5be75428d8ce9b79f4d682cea6a63c3909dce5f0f4b78aa1cf5c4fe07ad2924d',
+    Q1 / 'q24_readout/codec.rs': 'de57231e5da21767040e511c35f9011e10f72cedf6f7a7968ff265c7fd1fda02',
+    Q1 / 'q24_readout.rs': '5791a36769777d42f0b466eef1195d8c3dcb61ad52d9cee3f4b564ac9cc51568',
+    Q1 / 'q24_readout/tests.rs': 'ace070e2da82d3b1300250c1f1ebac978405389811dbfc2e7bdf0013ca588997',
+    C1: 'fa8bae0bae98eb0a5bee4510b311deed609c298aaf3dbbf6db0c2668a67cb95c',
+}
+
+
+def frac(value):
+    return {'numerator': value.numerator, 'denominator': value.denominator}
+
+
+def ordered_projection(data):
+    """Independent arithmetic expression of the read 64-coordinate recipe."""
+    n = len(data)
+    assert 1 <= n <= 32768
+    values = [0] * 64
+    for j in range(31):
+        if j < n:
+            values[j] = (data[j] + 1) * 65536
+        if n + j >= 31:
+            values[31 + j] = (data[n + j - 31] + 1) * 65536
+    moment = sum((i + 1) * (b + 1) for i, b in enumerate(data))
+    exact_coordinate = F(Q * moment, 256 * n * (n + 1) // 2)
+    values[62] = n * 512
+    values[63] = exact_coordinate.numerator // exact_coordinate.denominator
+    assert all(0 <= v <= Q for v in values)
+    return tuple(values), moment, exact_coordinate
+
+
+def local_input_digest(data):
+    return sha256(b'trnm.cell-q24.local-submitted-utf8.v1\0' + len(data).to_bytes(8, 'big') + data).hexdigest()
+
+
+def factors(n):
+    result = {}
+    divisor = 2
+    while divisor * divisor <= n:
+        while n % divisor == 0:
+            result[divisor] = result.get(divisor, 0) + 1
+            n //= divisor
+        divisor += 1
+    if n > 1:
+        result[n] = result.get(n, 0) + 1
+    return result
+
+
+def add_log(coefficients, number, coefficient):
+    for prime, power in factors(number).items():
+        coefficients[prime] = coefficients.get(prime, F(0)) + coefficient * power
+        if not coefficients[prime]:
+            del coefficients[prime]
+
+
+def check():
+    start = time.perf_counter()
+    source_bodies = {}
+    for path, expected in PINS.items():
+        data = path.read_bytes()
+        assert sha256(data).hexdigest() == expected, str(path)
+        source_bodies[path] = data
+    recipes = [re.search(rb'const RECIPE: &\[u8\] = (b"[^\n]*");', source_bodies[p]).group(1)
+               for p in [Q1 / 'q24_readout/ordered_input.rs', C1]]
+    assert recipes[0] == recipes[1]
+
+    left = b'x' * 31 + b'ABBA' + b'y' * 31
+    right = b'x' * 31 + b'BAAB' + b'y' * 31
+    z_left, m_left, real_left = ordered_projection(left)
+    z_right, m_right, real_right = ordered_projection(right)
+    differences = [a - b for a, b in zip(b'ABBA', b'BAAB')]
+    assert differences == [-1, 1, 1, -1]
+    assert sum(differences) == 0
+    assert sum((i + 1) * d for i, d in enumerate(differences)) == 0
+    assert left != right and len(left) == len(right) == 66
+    assert m_left == m_right and real_left == real_right and z_left == z_right
+    assert local_input_digest(left) != local_input_digest(right)
+
+    balanced = {(0, 0): F(1, 2), (0, 1): F(1, 2)}
+    balanced_accuracies = [sum(p for (z, y), p in balanced.items() if y == action) for action in [0, 1]]
+    assert balanced_accuracies == [F(1, 2), F(1, 2)]
+    # Any randomized decision's accuracy is (r + (1-r))/2. Check its
+    # coefficients exactly; no finite random grid is presented as a proof.
+    intercept, coefficient_of_r = F(1, 2), F(1, 2) - F(1, 2)
+    assert intercept == F(1, 2) and coefficient_of_r == 0
+
+    counts = {(0, 0): 3, (0, 1): 1, (1, 0): 1, (1, 1): 3, (2, 0): 1, (2, 1): 1}
+    total = sum(counts.values())
+    group_totals = {z: sum(n for (group, y), n in counts.items() if group == z) for z in range(3)}
+    bayes = sum(F(max(counts[z, 0], counts[z, 1]), total) for z in range(3))
+    policy_accuracies = [sum(F(n, total) for (z, y), n in counts.items() if policy[z] == y)
+                         for policy in product([0, 1], repeat=3)]
+    assert len(policy_accuracies) == 8 and max(policy_accuracies) == bayes == F(7, 10)
+    entropy = {}
+    for (z, y), n in counts.items():
+        add_log(entropy, group_totals[z], F(n, total))
+        add_log(entropy, n, -F(n, total))
+    assert entropy == {2: F(9, 5), 3: -F(3, 5)}
+    # Cross entropy for the normalized constant predictor (1/2,1/2)
+    # minus conditional entropy equals (1/5) log(27/16) > 0.
+    gap = {2: F(1) - entropy[2], 3: -entropy[3]}
+    assert gap == {2: -F(4, 5), 3: F(3, 5)}
+    assert F(27, 16) > 1
+
+    # Refinement uses an actual pre-target raw byte, not the teacher label:
+    # the first interior byte at offset31 distinguishes these two strings.
+    refined = {(z_left, left[31]): 0, (z_right, right[31]): 1}
+    assert len(refined) == 2
+    refined_accuracy = sum(F(1, 2) for data, label in [(left, 0), (right, 1)]
+                           if refined[(ordered_projection(data)[0], data[31])] == label)
+    assert refined_accuracy == 1
+
+    # Conditional function-class witness, not a claim that these four numeric
+    # points belong to the C1 text image or that Q1 currently routes thresholds.
+    # On this cube all products and sums divide by Q exactly.
+    xor_rows = []
+    for a, b in product([0, 1], repeat=2):
+        z0, z1 = a * Q, b * Q
+        or_score = z0 + z1 - Q // 2
+        and_score = z0 + z1 - 3 * Q // 2
+        h_or, h_and = int(or_score > 0) * Q, int(and_score > 0) * Q
+        final_score = h_or - h_and - Q // 2
+        prediction = int(final_score > 0)
+        assert prediction == a ^ b
+        xor_rows.append({'a': a, 'b': b, 'or_q24': h_or, 'and_q24': h_and,
+                         'final_score_q24': final_score, 'prediction': prediction})
+
+    with localcontext() as ctx:
+        ctx.prec = 45
+        entropy_decimal = Decimal(9) / 5 * Decimal(2).ln() - Decimal(3) / 5 * Decimal(3).ln()
+        gap_decimal = (Decimal(27) / 16).ln() / 5
+    return {
+        'schema': 'fixed-encoder-finite-own-check-v1',
+        'status': 'PASS_OWN_FINITE_ARITHMETIC_ONLY',
+        'source_sha_pins': {str(p): h for p, h in PINS.items()},
+        'source_count': len(PINS), 'recipe_literal_bytes_equal': True,
+        'collision': {'left_utf8': left.decode(), 'right_utf8': right.decode(),
+                      'bytes': 66, 'features_q24': list(z_left), 'moment': m_left,
+                      'unrounded_coordinate63': frac(real_left),
+                      'inner_difference': differences, 'zero_sum_and_first_moment': True,
+                      'input_digest_left': local_input_digest(left),
+                      'input_digest_right': local_input_digest(right)},
+        'balanced_pair': {'best_accuracy': frac(F(1, 2)), 'minimum_error': frac(F(1, 2)),
+                          'entropy_nats_exact': 'ln(2)', 'randomized_accuracy_coefficient_of_r': frac(coefficient_of_r)},
+        'finite_general_table': {'counts': [{'z': z, 'y': y, 'count': n} for (z, y), n in counts.items()],
+                                 'number_of_all_deterministic_policies': 8,
+                                 'all_policy_accuracies': [frac(a) for a in policy_accuracies],
+                                 'best_accuracy': frac(bayes),
+                                 'entropy_nats_exact': '(9/5)*ln(2) - (3/5)*ln(3)',
+                                 'entropy_nats_display_only': str(entropy_decimal),
+                                 'constant_half_predictor_gap_exact': '(1/5)*ln(27/16)',
+                                 'constant_half_predictor_gap_display_only': str(gap_decimal)},
+        'actual_pair_raw_byte_refinement': {'source': 'raw input byte offset31',
+                                           'best_accuracy': frac(refined_accuracy),
+                                           'entropy_nats_exact': '0',
+                                           'production_interface_added': False},
+        'conditional_numeric_xor': {'rows': xor_rows, 'q1_threshold_routing_implemented': False,
+                                   'c1_text_image_claimed': False},
+        'general_circuit_theorem_machine_proved': False,
+        'third_party_code_or_model_executed': False,
+        'native_tests_or_rust_executed': False,
+        'elapsed_seconds_own_arithmetic_not_training_benchmark': time.perf_counter() - start,
+    }
+
+
+if __name__ == '__main__':
+    result = check()
+    destination = Path(__file__).with_name('FINITE_CHECK_RESULT.json')
+    with destination.open('x', encoding='utf-8') as stream:
+        json.dump(result, stream, ensure_ascii=False, indent=2)
+        stream.write('\n')
+    print(json.dumps({'status': result['status'], 'result': str(destination),
+                      'sha256': sha256(destination.read_bytes()).hexdigest(),
+                      'elapsed_seconds': result['elapsed_seconds_own_arithmetic_not_training_benchmark']}))

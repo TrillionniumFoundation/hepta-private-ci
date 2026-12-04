@@ -1,0 +1,148 @@
+"""One bounded, self-contained exact check; never imports author code or a model.
+
+Logarithms of the small rational probabilities are represented by exact rational
+coefficients of log(prime). Decimal evaluation is only for human-readable output.
+The counterexample is a finite two-token distribution, not an LLM experiment.
+"""
+
+from decimal import Decimal, localcontext
+from fractions import Fraction
+import hashlib
+import json
+from pathlib import Path
+from time import perf_counter
+
+
+def log_rational(value):
+    value = Fraction(value)
+    assert value > 0
+    terms = {}
+    for number, sign in ((value.numerator, 1), (value.denominator, -1)):
+        assert number <= 1000
+        divisor = 2
+        while divisor * divisor <= number:
+            while number % divisor == 0:
+                terms[divisor] = terms.get(divisor, Fraction(0)) + sign
+                number //= divisor
+            divisor += 1
+        if number > 1:
+            terms[number] = terms.get(number, Fraction(0)) + sign
+    return {p: Fraction(c) for p, c in terms.items() if c}
+
+
+def add(*expressions):
+    result = {}
+    for expression in expressions:
+        for prime, coefficient in expression.items():
+            result[prime] = result.get(prime, Fraction(0)) + coefficient
+    return {p: c for p, c in result.items() if c}
+
+
+def scale(expression, coefficient):
+    return {p: c * coefficient for p, c in expression.items() if c * coefficient}
+
+
+def describe(expression):
+    with localcontext() as context:
+        context.prec = 70
+        number = sum(
+            (Decimal(c.numerator) / Decimal(c.denominator)) * Decimal(p).ln()
+            for p, c in expression.items()
+        )
+    return {
+        "exact_coefficients_of_log_prime": {str(p): str(c) for p, c in sorted(expression.items())},
+        "decimal_illustration_not_the_proof": str(number),
+    }
+
+
+def enumerate_case(p, different_second_prefix=True):
+    half = Fraction(1, 2)
+    first = {0: 1 - p, 1: p}
+    teacher_second = {0: {0: half, 1: half}, 1: {0: Fraction(1, 10), 1: Fraction(9, 10)}}
+    if not different_second_prefix:
+        teacher_second[1] = {0: half, 1: half}
+    objective = {}
+    full_score_gradient = {}
+    explicit_log_derivative = Fraction(0)
+    local_instantaneous_gradient = {}
+    missing_occupancy_gradient = {}
+    pointwise_local = []
+    mass = Fraction(0)
+    for first_token in (0, 1):
+        for second_token in (0, 1):
+            probability = first[first_token] * half
+            mass += probability
+            # d/dtheta log Bernoulli(sigmoid(theta))(first_token).
+            score_first = Fraction(first_token) - p
+            score_second = Fraction(0)
+            r_first = log_rational(first[first_token] / half)
+            r_second = log_rational(half / teacher_second[first_token][second_token])
+            total_log_ratio = add(r_first, r_second)
+            objective = add(objective, scale(total_log_ratio, probability / 2))
+            full_score_gradient = add(
+                full_score_gradient, scale(total_log_ratio, probability * (score_first + score_second) / 2)
+            )
+            explicit_log_derivative += probability * (score_first + score_second) / 2
+            instantaneous = add(scale(r_first, score_first / 2), scale(r_second, score_second / 2))
+            pointwise_local.append(instantaneous)
+            local_instantaneous_gradient = add(local_instantaneous_gradient, scale(instantaneous, probability))
+            missing_occupancy_gradient = add(
+                missing_occupancy_gradient, scale(r_second, probability * score_first / 2)
+            )
+    assert mass == 1
+    assert explicit_log_derivative == 0
+    assert full_score_gradient == add(local_instantaneous_gradient, missing_occupancy_gradient)
+    c = log_rational(Fraction(5, 3)) if different_second_prefix else {}
+    kl_first = add(scale(log_rational(2 * p), p), scale(log_rational(2 * (1 - p)), 1 - p))
+    expected_objective = scale(add(kl_first, scale(c, p)), half)
+    expected_local = scale(log_rational(p / (1 - p)), p * (1 - p) / 2)
+    expected_missing = scale(c, p * (1 - p) / 2)
+    assert objective == expected_objective
+    assert local_instantaneous_gradient == expected_local
+    assert missing_occupancy_gradient == expected_missing
+    return {
+        "p": str(p),
+        "different_second_prefix": different_second_prefix,
+        "objective": describe(objective),
+        "full_gradient_wrt_logit": describe(full_score_gradient),
+        "local_instantaneous_semi_gradient": describe(local_instantaneous_gradient),
+        "missing_prefix_occupancy_term": describe(missing_occupancy_gradient),
+        "pointwise_local_zero_on_all_four_sequences": all(not x for x in pointwise_local),
+    }, full_score_gradient, local_instantaneous_gradient
+
+
+def main():
+    started = perf_counter()
+    first, full, local = enumerate_case(Fraction(1, 2))
+    assert full == scale(log_rational(Fraction(5, 3)), Fraction(1, 8))
+    assert local == {}
+    assert first["pointwise_local_zero_on_all_four_sequences"]
+    stationary, full, local = enumerate_case(Fraction(3, 8))
+    assert full == {} and local != {}
+    control, full, local = enumerate_case(Fraction(1, 4), different_second_prefix=False)
+    assert full == local
+    return {
+        "schema": "mopd-prefix-occupancy-exact-check-v1",
+        "status": "PASS",
+        "execution_count": 1,
+        "method": "Four finite sequences per case; exact Fraction coefficients of log primes; no Monte Carlo, finite difference, autograd or third-party imports.",
+        "cases": [first, stationary, control],
+        "seconds_core_check": perf_counter() - started,
+        "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "claims": {
+            "literal_fixed_length_full_distribution_gradient_differs": True,
+            "frozen_visited_state_surrogate_is_a_valid_distinct_target": True,
+            "llm_or_paper_implementation_tested": False,
+            "paper_empirical_results_refuted": False,
+            "third_party_code_run": False,
+        },
+    }
+
+
+if __name__ == "__main__":
+    result = main()
+    destination = Path(__file__).with_name("MOPD_EXACT_CHECK_RESULT.json")
+    with destination.open("x", encoding="utf-8") as handle:
+        json.dump(result, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+    print(json.dumps({"status": result["status"], "cases": len(result["cases"]), "seconds_core_check": result["seconds_core_check"], "output": str(destination)}))

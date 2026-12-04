@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.own-q12-constructive-circuit-plan.v1",
+  "status": "FROZEN_BEFORE_OWN_FINITE_CHECK",
+  "actual_source": {
+    "commit": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+    "path": "codex-rs/hepta-neuron/src/memory_model.rs",
+    "sha256": "60f6a7be5f80ff60fa04e8433b29a395be4220f3cd3eebb8429a856690c8cc65",
+    "bytes": 13769,
+    "root_full_body_read": true
+  },
+  "question": "Can a small fixed catalog of actual-profile hard-tanh feature circuits, followed by exact regularized readout fitting, express a task that a single affine classifier cannot, without backpropagation?",
+  "task": "Explicit synthetic two-input binary-cluster XOR; not natural-language agent trajectories.",
+  "training_inputs_q12": [[0, 0], [0, 4096], [4096, 0], [4096, 4096]],
+  "training_targets": [-1, 1, 1, -1],
+  "catalog": [
+    {"name": "affine_basis", "hidden_weights_rows": [[4096, 0], [0, 4096], [0, 0]]},
+    {"name": "one_hinge", "hidden_weights_rows": [[8192], [-8192], [-4096]]},
+    {"name": "two_hinges", "hidden_weights_rows": [[8192, -8192], [-8192, 8192], [-4096, -4096]]}
+  ],
+  "fit": "Exact Fraction solve of (Z^T Z + I) w = Z^T y, including regularized bias; no floating-point optimizer, derivatives, tensor library or model download.",
+  "structure_selection": "Before examining held-out values, minimize the training ridge objective plus complete HMCELL3 parameter_count / 32; catalog order is a deterministic tie break. This is a declared finite search, not discovered universal features.",
+  "weight_quantization": "Q12 floor(real_weight * 4096 + 1/2), then require every weight fits i16; original hidden floor-Euclidean, clip and logit>=0 bit rules.",
+  "held_out_axis_q12": [128, 384, 3712, 3968],
+  "held_out_definition": "All 16 Cartesian pairs, disjoint from the four training points; labels are XOR of low/high cluster membership. They are not used for structure selection.",
+  "algebraic_domain": "All integer pairs in ([0,512] union [3584,4096])^2, classified by their low/high clusters. Prove margins by the selected circuit's monotone expression in absolute input difference, not by enumerating or timing the entire domain.",
+  "scope_limits": [
+    "The feature catalog is hand specified and task oriented; only the readout and a finite choice are learned from labels.",
+    "This is a mathematical construction bound to the existing HMCELL3 arithmetic. The Python decoder is independent emulation, not execution of the actual Rust model port or HIA backend.",
+    "HMCELL3 is a Q12 two-layer memory-model profile, distinct from the Q1 affine Q24 head and its immutable loader.",
+    "No distributed cell runtime, typed cross-cell activation edge, production ModelUpdate issuer, teacher acquisition, useful-work reward or foundation model is implemented by this check.",
+    "One standard-library-only run is permitted. Duration is incidental and must not be called a BP speed benchmark."
+  ]
+}

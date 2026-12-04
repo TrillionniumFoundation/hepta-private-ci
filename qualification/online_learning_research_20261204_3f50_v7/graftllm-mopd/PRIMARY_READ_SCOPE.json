@@ -1,0 +1,60 @@
+{
+  "schema": "graftllm-mopd-primary-reading-scope-v1",
+  "sources": [
+    {
+      "name": "GraftLLM accepted ICLR 2026 proceedings",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/32ebb6b560ee58abbdae834e5f37cb5d-Paper-Conference.pdf",
+      "read_scope": [
+        "section 3 complete, PDF page indices 3-5",
+        "B.3 complete, page index20",
+        "F complete, page indices26-28",
+        "related selected section6.3-6.4 lines662-680"
+      ],
+      "actual_success": true,
+      "whole_paper_read": false,
+      "raw_pdf_file_hash_not_acquired": true,
+      "notes": "Table numbers17/18 are from proceedings; author data, runtime and benchmark claims not independently reproduced."
+    },
+    {
+      "name": "GraftLLM arXiv fixed v3",
+      "url": "https://arxiv.org/html/2505.18502v3",
+      "read_scope": [
+        "method3",
+        "B.3 router",
+        "F training/resources"
+      ],
+      "actual_success": true,
+      "whole_paper_read": false,
+      "notes": "Version-labeled primary cross-check, not a claim of byte identity with conference PDF."
+    },
+    {
+      "name": "MOPD fixed v1",
+      "url": "https://arxiv.org/html/2606.30406v1",
+      "read_scope": [
+        "sections3.1-3.3 including equations1-5"
+      ],
+      "actual_success": true,
+      "whole_paper_read": false,
+      "author_code_reviewed": false,
+      "notes": "Own finite-distribution proof tests a stated mathematical interpretation, not the paper implementation or empirical results."
+    }
+  ],
+  "access_boundaries": [
+    {
+      "url": "https://openreview.net/pdf?id=wJtD28wGV1",
+      "observed_result": "Browser verification challenge; no accepted full PDF read through this request",
+      "used_as_technical_evidence": false
+    },
+    {
+      "url": "https://fangmingliu.github.io/files/iclr26_Knowledge_LLM.pdf",
+      "observed_result": "Accessible author-hosted PDF but first page says anonymous/double-blind; not substituted for accepted proceedings",
+      "used_as_main_version": false
+    },
+    {
+      "description": "Search returned secondary summaries; technical conclusions rely on the primary sources above and fixed local code only",
+      "used_as_technical_evidence": false
+    }
+  ],
+  "model_dataset_or_benchmark_downloaded": false,
+  "third_party_code_run": false
+}

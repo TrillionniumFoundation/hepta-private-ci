@@ -1,0 +1,1096 @@
+{
+  "schema": "hepta.own-q12-constructive-circuit-result.v1",
+  "status": "PASS_EXACT_FINITE_CONSTRUCTION_NOT_NATIVE_EXECUTION",
+  "plan_sha256": "9c3253735b343e31a83e86ab911ae3410f0a74d83aa6b440b1df2fa6c4d60d1d",
+  "actual_source_sha256": "60f6a7be5f80ff60fa04e8433b29a395be4220f3cd3eebb8429a856690c8cc65",
+  "candidates": [
+    {
+      "name": "affine_basis",
+      "hidden_rows_q12": [
+        [
+          4096,
+          0
+        ],
+        [
+          0,
+          4096
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "gram": [
+        [
+          {
+            "numerator": 3,
+            "denominator": 1
+          },
+          {
+            "numerator": 1,
+            "denominator": 1
+          },
+          {
+            "numerator": 2,
+            "denominator": 1
+          }
+        ],
+        [
+          {
+            "numerator": 1,
+            "denominator": 1
+          },
+          {
+            "numerator": 3,
+            "denominator": 1
+          },
+          {
+            "numerator": 2,
+            "denominator": 1
+          }
+        ],
+        [
+          {
+            "numerator": 2,
+            "denominator": 1
+          },
+          {
+            "numerator": 2,
+            "denominator": 1
+          },
+          {
+            "numerator": 5,
+            "denominator": 1
+          }
+        ]
+      ],
+      "rhs": [
+        {
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "numerator": 0,
+          "denominator": 1
+        }
+      ],
+      "fitted_readout": [
+        {
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "numerator": 0,
+          "denominator": 1
+        }
+      ],
+      "readout_q12": [
+        0,
+        0,
+        0
+      ],
+      "ridge_objective": {
+        "numerator": 4,
+        "denominator": 1
+      },
+      "parameter_count": 9,
+      "selection_criterion": {
+        "numerator": 137,
+        "denominator": 32
+      },
+      "artifact_bytes": 42,
+      "artifact_sha256": "66fe9a951502001a82ccfdf6e4590fc7e1af2dc26d291dda4dfa9c0d19234ee9",
+      "training": [
+        {
+          "input_q12": [
+            0,
+            0
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            0,
+            0
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            0,
+            4096
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            0,
+            4096
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            4096,
+            0
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            4096,
+            0
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            4096,
+            4096
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            4096,
+            4096
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        }
+      ],
+      "held_out": [
+        {
+          "input_q12": [
+            128,
+            128
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            128,
+            128
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            128,
+            384
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            128,
+            384
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            128,
+            3712
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            128,
+            3712
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            128,
+            3968
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            128,
+            3968
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            384,
+            128
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            384,
+            128
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            384,
+            384
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            384,
+            384
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            384,
+            3712
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            384,
+            3712
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            384,
+            3968
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            384,
+            3968
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3712,
+            128
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            3712,
+            128
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3712,
+            384
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            3712,
+            384
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3712,
+            3712
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            3712,
+            3712
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3712,
+            3968
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            3712,
+            3968
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3968,
+            128
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            3968,
+            128
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3968,
+            384
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            3968,
+            384
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3968,
+            3712
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            3968,
+            3712
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3968,
+            3968
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            3968,
+            3968
+          ],
+          "logit_q24": 0,
+          "bit": 1
+        }
+      ],
+      "training_correct": 2,
+      "held_out_correct": 8
+    },
+    {
+      "name": "one_hinge",
+      "hidden_rows_q12": [
+        [
+          8192
+        ],
+        [
+          -8192
+        ],
+        [
+          -4096
+        ]
+      ],
+      "gram": [
+        [
+          {
+            "numerator": 5,
+            "denominator": 1
+          },
+          {
+            "numerator": -2,
+            "denominator": 1
+          }
+        ],
+        [
+          {
+            "numerator": -2,
+            "denominator": 1
+          },
+          {
+            "numerator": 5,
+            "denominator": 1
+          }
+        ]
+      ],
+      "rhs": [
+        {
+          "numerator": 2,
+          "denominator": 1
+        },
+        {
+          "numerator": 0,
+          "denominator": 1
+        }
+      ],
+      "fitted_readout": [
+        {
+          "numerator": 10,
+          "denominator": 21
+        },
+        {
+          "numerator": 4,
+          "denominator": 21
+        }
+      ],
+      "readout_q12": [
+        1950,
+        780
+      ],
+      "ridge_objective": {
+        "numerator": 64,
+        "denominator": 21
+      },
+      "parameter_count": 5,
+      "selection_criterion": {
+        "numerator": 2153,
+        "denominator": 672
+      },
+      "artifact_bytes": 34,
+      "artifact_sha256": "3d783e19d6f9551f2ba6043e5dfcb2329404e1bbab16199b31022cdd71fc6baa",
+      "training": [
+        {
+          "input_q12": [
+            0,
+            0
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -4096
+          ],
+          "logit_q24": -4792320,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            0,
+            4096
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            -4096
+          ],
+          "logit_q24": -4792320,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            4096,
+            0
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            4096
+          ],
+          "logit_q24": 11182080,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            4096,
+            4096
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -4096
+          ],
+          "logit_q24": -4792320,
+          "bit": 0
+        }
+      ],
+      "held_out": [
+        {
+          "input_q12": [
+            128,
+            128
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -4096
+          ],
+          "logit_q24": -4792320,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            128,
+            384
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -4096
+          ],
+          "logit_q24": -4792320,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            128,
+            3712
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            -4096
+          ],
+          "logit_q24": -4792320,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            128,
+            3968
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            -4096
+          ],
+          "logit_q24": -4792320,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            384,
+            128
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -3584
+          ],
+          "logit_q24": -3793920,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            384,
+            384
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -4096
+          ],
+          "logit_q24": -4792320,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            384,
+            3712
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            -4096
+          ],
+          "logit_q24": -4792320,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            384,
+            3968
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            -4096
+          ],
+          "logit_q24": -4792320,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            3712,
+            128
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            3072
+          ],
+          "logit_q24": 9185280,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3712,
+            384
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            2560
+          ],
+          "logit_q24": 8186880,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3712,
+            3712
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -4096
+          ],
+          "logit_q24": -4792320,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            3712,
+            3968
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -4096
+          ],
+          "logit_q24": -4792320,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            3968,
+            128
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            3584
+          ],
+          "logit_q24": 10183680,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3968,
+            384
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            3072
+          ],
+          "logit_q24": 9185280,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3968,
+            3712
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -3584
+          ],
+          "logit_q24": -3793920,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            3968,
+            3968
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -4096
+          ],
+          "logit_q24": -4792320,
+          "bit": 0
+        }
+      ],
+      "training_correct": 3,
+      "held_out_correct": 12
+    },
+    {
+      "name": "two_hinges",
+      "hidden_rows_q12": [
+        [
+          8192,
+          -8192
+        ],
+        [
+          -8192,
+          8192
+        ],
+        [
+          -4096,
+          -4096
+        ]
+      ],
+      "gram": [
+        [
+          {
+            "numerator": 5,
+            "denominator": 1
+          },
+          {
+            "numerator": 0,
+            "denominator": 1
+          },
+          {
+            "numerator": -2,
+            "denominator": 1
+          }
+        ],
+        [
+          {
+            "numerator": 0,
+            "denominator": 1
+          },
+          {
+            "numerator": 5,
+            "denominator": 1
+          },
+          {
+            "numerator": -2,
+            "denominator": 1
+          }
+        ],
+        [
+          {
+            "numerator": -2,
+            "denominator": 1
+          },
+          {
+            "numerator": -2,
+            "denominator": 1
+          },
+          {
+            "numerator": 5,
+            "denominator": 1
+          }
+        ]
+      ],
+      "rhs": [
+        {
+          "numerator": 2,
+          "denominator": 1
+        },
+        {
+          "numerator": 2,
+          "denominator": 1
+        },
+        {
+          "numerator": 0,
+          "denominator": 1
+        }
+      ],
+      "fitted_readout": [
+        {
+          "numerator": 10,
+          "denominator": 17
+        },
+        {
+          "numerator": 10,
+          "denominator": 17
+        },
+        {
+          "numerator": 8,
+          "denominator": 17
+        }
+      ],
+      "readout_q12": [
+        2409,
+        2409,
+        1928
+      ],
+      "ridge_objective": {
+        "numerator": 28,
+        "denominator": 17
+      },
+      "parameter_count": 9,
+      "selection_criterion": {
+        "numerator": 1049,
+        "denominator": 544
+      },
+      "artifact_bytes": 42,
+      "artifact_sha256": "db096b547f64af23e825809d06dc3ca5d8e7f11c803103bb6b2e015f260fa157",
+      "training": [
+        {
+          "input_q12": [
+            0,
+            0
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -4096,
+            -4096
+          ],
+          "logit_q24": -11837440,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            0,
+            4096
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            -4096,
+            4096
+          ],
+          "logit_q24": 7897088,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            4096,
+            0
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            4096,
+            -4096
+          ],
+          "logit_q24": 7897088,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            4096,
+            4096
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -4096,
+            -4096
+          ],
+          "logit_q24": -11837440,
+          "bit": 0
+        }
+      ],
+      "held_out": [
+        {
+          "input_q12": [
+            128,
+            128
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -4096,
+            -4096
+          ],
+          "logit_q24": -11837440,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            128,
+            384
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -4096,
+            -3584
+          ],
+          "logit_q24": -10604032,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            128,
+            3712
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            -4096,
+            3072
+          ],
+          "logit_q24": 5430272,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            128,
+            3968
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            -4096,
+            3584
+          ],
+          "logit_q24": 6663680,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            384,
+            128
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -3584,
+            -4096
+          ],
+          "logit_q24": -10604032,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            384,
+            384
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -4096,
+            -4096
+          ],
+          "logit_q24": -11837440,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            384,
+            3712
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            -4096,
+            2560
+          ],
+          "logit_q24": 4196864,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            384,
+            3968
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            -4096,
+            3072
+          ],
+          "logit_q24": 5430272,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3712,
+            128
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            3072,
+            -4096
+          ],
+          "logit_q24": 5430272,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3712,
+            384
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            2560,
+            -4096
+          ],
+          "logit_q24": 4196864,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3712,
+            3712
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -4096,
+            -4096
+          ],
+          "logit_q24": -11837440,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            3712,
+            3968
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -4096,
+            -3584
+          ],
+          "logit_q24": -10604032,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            3968,
+            128
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            3584,
+            -4096
+          ],
+          "logit_q24": 6663680,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3968,
+            384
+          ],
+          "target_bit": 1,
+          "hidden_q12": [
+            3072,
+            -4096
+          ],
+          "logit_q24": 5430272,
+          "bit": 1
+        },
+        {
+          "input_q12": [
+            3968,
+            3712
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -3584,
+            -4096
+          ],
+          "logit_q24": -10604032,
+          "bit": 0
+        },
+        {
+          "input_q12": [
+            3968,
+            3968
+          ],
+          "target_bit": 0,
+          "hidden_q12": [
+            -4096,
+            -4096
+          ],
+          "logit_q24": -11837440,
+          "bit": 0
+        }
+      ],
+      "training_correct": 4,
+      "held_out_correct": 16
+    }
+  ],
+  "selected_name": "two_hinges",
+  "selection_used_held_out": false,
+  "complete_lattice_bound": {
+    "axis_intervals": [
+      [
+        0,
+        512
+      ],
+      [
+        3584,
+        4096
+      ]
+    ],
+    "number_of_integer_input_pairs": 1052676,
+    "negative_class_maximum_logit_q24": -9370624,
+    "positive_class_minimum_logit_q24": 2963456,
+    "method": "Exact symbolic monotonicity and interval bounds, not full enumeration.",
+    "all_positive_and_negative_class_bits_proved": true
+  },
+  "limits": [
+    "The feature catalog is hand specified and task oriented; only the readout and a finite choice are learned from labels.",
+    "This is a mathematical construction bound to the existing HMCELL3 arithmetic. The Python decoder is independent emulation, not execution of the actual Rust model port or HIA backend.",
+    "HMCELL3 is a Q12 two-layer memory-model profile, distinct from the Q1 affine Q24 head and its immutable loader.",
+    "No distributed cell runtime, typed cross-cell activation edge, production ModelUpdate issuer, teacher acquisition, useful-work reward or foundation model is implemented by this check.",
+    "One standard-library-only run is permitted. Duration is incidental and must not be called a BP speed benchmark."
+  ],
+  "elapsed_seconds_own_check_not_training_speed_benchmark": 0.0018209379995823838,
+  "rust_hia_third_party_or_project_executed": false,
+  "production_source_or_authority_modified": false
+}

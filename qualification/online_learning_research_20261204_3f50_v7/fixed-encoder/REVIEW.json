@@ -1,0 +1,129 @@
+{
+  "schema": "fixed-encoder-finite-proof-source-review-v1",
+  "status": "OWN_FINITE_PROOF_AND_SOURCE_BOUNDARY_REVIEW_COMPLETE",
+  "not_an_independent_third_reviewer": true,
+  "report": {
+    "path": "FIXED_ENCODER_CIRCUIT_LIMITS_AND_ACCEPTANCE.zh-CN.md",
+    "bytes": 20207,
+    "sha256": "d6dfa9c7be070cd181fb3afe3dce2214d1829626c4ae1b2e2ce1b998fb664f18"
+  },
+  "source_index": {
+    "path": "SOURCE_INDEX.json",
+    "bytes": 5120,
+    "sha256": "cab93977cc3290c947b8025731a5005ecf2d399988ffb4d26380baefe6d6a7fa"
+  },
+  "source_scope": {
+    "semantic_full_files": 6,
+    "bytes": 44024,
+    "actual_sha256_git_blob_mode_matches": true,
+    "q1_manifest_sha256": "c7b671e7ad39cedea66277b0874a12e4bfd39e500afce24cb7bb0e3dfafc48b7",
+    "remaining_q1_adoption_store_files_not_rereviewed": true
+  },
+  "proofs": [
+    {
+      "id": "P1",
+      "claim": "Same encoder value, fixed snapshot and initial state imply equal deterministic DAG/cyclic/dynamic-graph trajectories.",
+      "method": "topological or transition induction",
+      "conditions": [
+        "all decision-visible information is (C,Z) and internal state",
+        "equal scheduling semantics",
+        "external information must be included"
+      ]
+    },
+    {
+      "id": "P2",
+      "claim": "Independent internal randomness preserves equal conditional outcome distributions.",
+      "method": "same-random-stream coupling",
+      "conditions": [
+        "randomness conditional on (C,Z) carries no additional X/Y information",
+        "raw-input-dependent seed/schedule is not covered"
+      ]
+    },
+    {
+      "id": "P3",
+      "claim": "Finite best accuracy is sum_z max_y P(z,y); balanced opposite-label collision error is 1/2 within that class.",
+      "method": "convex combination bound, attained by a maximal label",
+      "conditions": [
+        "fixed snapshot or use conditional law given C",
+        "full evaluation denominator or explicit abstention cost"
+      ]
+    },
+    {
+      "id": "P4",
+      "claim": "Normalized cross-entropy is at least H(Y|Z,C).",
+      "method": "conditional entropy plus expected KL divergence",
+      "conditions": [
+        "prediction depends only on allowed information and independent randomness",
+        "positive-mass zero probability gives infinite loss"
+      ]
+    },
+    {
+      "id": "P5",
+      "claim": "Same visible history preserves the collision; additional informative history H changes the appropriate bound to conditioning on (Z,H,C).",
+      "method": "sequence induction and conditional decision problem"
+    },
+    {
+      "id": "P6",
+      "claim": "Additional nonlinearity may expand the class of functions of Z but cannot split any fixed phi collision; additional U may refine information.",
+      "method": "function composition/information refinement; no current HardTanh implementation claim"
+    }
+  ],
+  "source_findings": [
+    {
+      "id": "S1",
+      "scope": "selected.rs:98-110 and codec.rs:153-176",
+      "finding": "Actual candidate numerical evaluator receives only &[i64;64] plus fixed head and deadline. Input digest is attached to content after evaluation."
+    },
+    {
+      "id": "S2",
+      "scope": "q24_readout.rs and selected.rs",
+      "finding": "Full serialized observation and observation digest include input digest; they are not phi-only. A downstream digest-based router violates the narrower premise."
+    },
+    {
+      "id": "S3",
+      "scope": "ordered_input.rs and C1 native_ordered_input.rs",
+      "finding": "Actual C1/Q1 recipe literals agree; x^31 ABBA y^31 and x^31 BAAB y^31 have equal full coordinate bytes already before final floor of the moment."
+    },
+    {
+      "id": "S4",
+      "scope": "Q1 authored tests.rs",
+      "finding": "The same-feature/different-input-digest collision is an authored test; it was read, not run."
+    },
+    {
+      "id": "S5",
+      "scope": "Q1 numerical readout",
+      "finding": "No action argmax or external action execution is added by the reviewed readout."
+    }
+  ],
+  "own_check": {
+    "script": {
+      "path": "check_finite_bounds.py",
+      "bytes": 9723,
+      "sha256": "19f0384736282d4f1592ad749a501dc8bae1cde44d7cf38968b78e525849c079"
+    },
+    "result": {
+      "path": "FINITE_CHECK_RESULT.json",
+      "bytes": 6233,
+      "sha256": "b8d6f290c2b04fc10ddb64c05f1d62c0cb5644b1de467a53fa8fda25a76d0104"
+    },
+    "runs": 1,
+    "elapsed_seconds": 0.0012244399986229837,
+    "general_theorem_machine_proved": false,
+    "third_party_code_executed": false,
+    "model_executed": false,
+    "rust_tests_executed": false,
+    "four_point_numeric_witness_scope": "abstract numerical function-class illustration, not C1 text image, actual Q1 router, or new current Q24/HardTanh circuit"
+  },
+  "acceptance_obligations": [
+    "freeze encoder/full feature bytes/selected snapshot/state/all visible metadata",
+    "preserve same-feature collision as an explicit negative control for old numerical path",
+    "new U must come from a legitimate pre-target source and reach a real evaluator/router",
+    "version shape/profile/loader/cold checks; do not retag old artifacts",
+    "evaluate actual candidate utility, retention, coverage and complete cost on an independent finite task distribution",
+    "finite success does not establish foundation capability"
+  ],
+  "native_executed": false,
+  "production_modified": false,
+  "authority_or_rewards_modified": false,
+  "duration_completion_claimed": false
+}

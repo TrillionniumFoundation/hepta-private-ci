@@ -1,0 +1,76 @@
+"""Original byte/JSON syntax comparison only; never imports any HIA program."""
+from collections import Counter
+from pathlib import Path
+import hashlib
+import json
+
+BASE = Path('/tmp/hepta-native-followup-3f50/hia-typed-circuit-contract-audit-v1')
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+record = json.loads((BASE / 'SOURCE_READBACK.json').read_bytes())
+assert sha((BASE / 'SOURCE_READBACK.json').read_bytes()) == 'f467c30101d6b0e7fe8c4b9e7a9a7393b9c055c79a9ba406c5c64f1ccd580507'
+assert len(record['files']) == 24
+for row in record['files']:
+    raw = (BASE / row['retained']).read_bytes()
+    assert raw == Path(row['source']).read_bytes()
+    assert len(raw) == row['size'] and sha(raw) == row['sha256']
+    assert hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() == row['git_blob']
+docs = json.loads((BASE / 'RETAINED_DOCUMENT_INDEX.json').read_bytes())
+assert len(docs) == 7
+for row in docs:
+    envelope = BASE / 'retained-documents' / row['file']
+    body = envelope.with_suffix('.txt').read_bytes()
+    assert envelope.stat().st_size == row['envelope_bytes']
+    assert sha(envelope.read_bytes()) == row['envelope_sha256']
+    assert len(body) == row['content_bytes']
+    assert sha(body) == row['content_sha256'] == row['artifact']['sha256']
+    assert row['next_cursor'] is None
+
+syntax = {}
+for name in ['baseline', 'candidate']:
+    program = json.loads((BASE / 'generated-core' / (name + '.core.json')).read_bytes())
+    canonical = json.dumps(program, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()
+    prior = record['program_syntax'][name]
+    assert sha(canonical) == prior['canonical_sha256']
+    rows = []
+    for f in program['functions']:
+        ops = [op for block in f['blocks'] for op in block['ops']]
+        row = {'name': f['name'], 'parameters': f['params'], 'returns': f['returns'],
+               'effects': f['effects'], 'blocks': len(f['blocks']), 'ops': len(ops),
+               'op_histogram': dict(Counter(op['op'] for op in ops)),
+               'terminators': [block['term'] for block in f['blocks']]}
+        rows.append(row)
+    assert rows == prior['functions']
+    row64 = next(r for r in rows if r['name'] == 'row64')
+    assert len(row64['parameters']) == 65 and row64['returns'] == ['i64']
+    assert row64['ops'] == (262 if name == 'baseline' else 463)
+    assert program['exports'] == ['row2', 'row64']
+    syntax[name] = {'canonical_sha256': sha(canonical), 'row64_parameters': 65,
+                    'row64_ops': row64['ops'], 'functions': len(rows)}
+baseline_receipt = json.loads((BASE / 'original-receipts/HiaProgram_baseline.json').read_bytes())
+candidate_receipt = json.loads((BASE / 'original-receipts/HiaCandidateAdmitReport.json').read_bytes())
+assert syntax['baseline']['canonical_sha256'] == baseline_receipt['result']['candidate']['sha256']
+assert syntax['candidate']['canonical_sha256'] == candidate_receipt['response']['result']['candidate']['sha256']
+result = {'schema': 'hepta.root-hia-typed-circuit-source-review.v1',
+          'report_sha256': sha((BASE / 'HIA_TYPED_CIRCUIT_CONTRACT.zh-CN.md').read_bytes()),
+          'original_files_equal': 24, 'complete_retained_document_identities': 7,
+          'canonical_core_syntax': syntax, 'root_full_semantic_read': [
+              '19872-byte report', 'all seven retained document bodies',
+              '11391-byte CellHead source', '12547-byte SharedEncoder source',
+              '8175-byte generator source without invocation', '8244-byte original HIA manifest'],
+          'conclusion': 'No additional static blocker identified in the explicitly bounded report; actual compiler, native signed proof and caller integration remain open.',
+          'scope_distinctions_accepted': [
+              'internal buffer vs Agent scalar ABI vs cross-Cell authority',
+              'source Core admission vs independent native refinement',
+              'raw row score vs original complete CellHead result',
+              'fixed boundary pattern vs learned model parameters',
+              'op syntax count vs measured total runtime benefit'],
+          'original_unknown_jobs_preserved': ['1a23fc0978a-e37d-81db', '1a2423bcaef-e37d-ad69'],
+          'core_or_generator_or_compiler_or_native_or_model_executed': False,
+          'fixed_compiler_implementation_source_body_read': False,
+          'all_blockers_closed': False}
+out = Path(__file__).with_name('REVIEW.json')
+with out.open('x') as f:
+    f.write(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+print(json.dumps({'path': str(out), 'bytes': out.stat().st_size, 'sha256': sha(out.read_bytes())}))

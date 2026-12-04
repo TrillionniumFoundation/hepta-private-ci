@@ -1,0 +1,92 @@
+"""Read original terminal evidence and source manifests; never rerun a test."""
+from pathlib import Path
+import ast
+import gzip
+import hashlib
+import json
+import re
+import xml.etree.ElementTree as ET
+
+BASE = Path('/tmp/hepta-native-followup-3f50/worker-teacher-profile-original-control-v2')
+PHASE = BASE / '03-test-worker-v2'
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+def canon(value):
+    return json.dumps(value, sort_keys=True, separators=(',', ':')).encode()
+
+receipt_bytes = (PHASE / 'receipt.json').read_bytes()
+assert sha(receipt_bytes) == '4d9ca893b8294f040e32de3c7a881becbe4135ce9c745257fc2e1ef978390e80'
+r = json.loads(receipt_bytes)
+terminal = (PHASE / 'COMMAND_TERMINAL.json').read_bytes()
+assert sha(terminal) == r['command_terminal_sha256']
+t = json.loads(terminal)
+s = json.loads((PHASE / 'status.json').read_bytes())
+assert s['job_id'] == '1a2423ebc30-e37d-ad94' and s['state'] == 'succeeded'
+assert s['exit_code'] == t['exit_code'] == r['exit_code'] == 0
+assert s['output_complete'] and s['output_durable'] and not s['timed_out']
+assert r['source_unchanged'] and r['runtime_binaries_unchanged']
+assert r['remaining_owned_processes'] == r['postcheck_errors'] == []
+assert r['resource_limits']['cpu.max'] == '100000 100000'
+assert r['resource_limits']['memory.max'] == '4294967296'
+assert (r['deadline_seconds'], r['termination_grace_seconds'], r['outer_timeout_seconds']) == (600, 10, 740)
+assert r['runtime_binary_inputs'] == r['runtime_binary_inputs_after']
+for p in ('controller_sha256', 'wait_control_sha256'):
+    file = 'run_phase.py' if p == 'controller_sha256' else 'wait_control.py'
+    assert sha((BASE / file).read_bytes()) == r[p]
+stderr = (PHASE / 'stderr.log').read_bytes()
+assert sha(stderr) == r['logs']['stderr.log']['sha256']
+assert len(stderr) == r['logs']['stderr.log']['size']
+text = stderr.decode()
+regex = r'^\s*PASS \[\s*([0-9.]+)s\] \((\d+)/(\d+)\) (\S+) (\S+)\s*$'
+passes = re.findall(regex, text, re.M)
+assert len(passes) == 138 and {int(p[1]) for p in passes} == set(range(1, 139))
+assert {int(p[2]) for p in passes} == {138}
+pairs = {(p[3], p[4]) for p in passes}
+assert len(pairs) == 138
+assert not re.search(r'^\s*(?:SKIP|FAIL|TRY \d+ FAIL) \[', text, re.M)
+assert len(re.findall(r'Summary \[\s*69\.042s\] 138 tests run: 138 passed \(1 slow\), 0 skipped', text)) == 1
+junit = (PHASE / 'junit.xml').read_bytes()
+assert sha(junit) == r['configured_junit_artifact']['identity']['sha256']
+assert len(junit) == r['configured_junit_artifact']['identity']['size']
+x = ET.fromstring(junit)
+cases = x.findall('.//testcase')
+assert len(cases) == 138 and {(c.get('classname'), c.get('name')) for c in cases} == pairs
+assert not x.findall('.//failure') and not x.findall('.//error') and not x.findall('.//skipped')
+assert x.get('uuid') == r['configured_junit_artifact']['run_id']
+required = next(ast.literal_eval(n.value) for n in ast.parse((BASE / 'run_phase.py').read_text()).body
+                if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'REQUIRED' for t in n.targets))
+assert len(required) == 13 and required == r['phase_result']['required_test_functions']
+for name in required:
+    assert sum(p[4].endswith('::' + name) for p in passes) == 1
+before_path = Path('/tmp/hepta-native-followup-3f50/worker-teacher-profile-fixture-source-fix-v1/PROJECTED_SOURCE_INPUTS.json.gz')
+before_bytes = before_path.read_bytes()
+after_bytes = (PHASE / 'inputs.after.reconstructed.json.gz').read_bytes()
+assert sha(before_bytes) == r['input_manifest_before']['sha256']
+assert sha(after_bytes) == r['input_manifest_after']['sha256']
+before = json.loads(gzip.decompress(before_bytes))
+after = json.loads(gzip.decompress(after_bytes))
+assert len(before) == 10270 and len(after) == 10271
+report = 'codex-rs/target/nextest/local/junit.xml'
+assert set(after) - set(before) == {report} and set(before) - set(after) == set()
+assert all(after[p] == v for p, v in before.items())
+assert after[report] == r['configured_junit_artifact']['identity']
+assert sha(canon(before)) == r['source_input_digest_before'] == r['source_input_digest_after']
+assert sha(canon(after)) == r['physical_input_digest_after']
+assert r['qualification_passed'] and r['complete_worker_qualification_passed']
+assert not r['whole_workspace_gate_passed'] and not r['new_binary_build_claimed']
+result = {'schema': 'hepta.root-worker-full-pass-independent-readback.v1',
+          'job_id': s['job_id'], 'receipt_sha256': sha(receipt_bytes),
+          'actual_command': r['command'], 'actual_counts': [138, 138, 0],
+          'original_thirteen_required_cases_each_once': True,
+          'raw_log_xml_and_full_source_manifests_independently_equal': True,
+          'source_input_digest': r['source_input_digest_before'], 'source_files': len(before),
+          'only_new_file': report, 'junit_sha256': sha(junit),
+          'command_wall_seconds': r['command_seconds'],
+          'child_cpu_seconds': r['child_user_cpu_seconds'] + r['child_system_cpu_seconds'],
+          'memory_peak_bytes': int(r['cgroup_after']['memory.peak']),
+          'previous_failed_run_preserved': True, 'fix_finalfmt_pass_not_claimed': True,
+          'new_native_execution_or_test_rerun': False, 'whole_workspace_qualified': False}
+out = Path(__file__).with_name('REVIEW.json')
+with out.open('x') as f:
+    f.write(json.dumps(result, indent=2) + '\n')
+print(json.dumps({'path': str(out), 'bytes': out.stat().st_size, 'sha256': sha(out.read_bytes())}))

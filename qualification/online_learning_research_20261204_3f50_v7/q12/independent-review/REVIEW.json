@@ -1,0 +1,138 @@
+{
+  "schema": "q12-constructive-independent-review-v1",
+  "status": "NO_STATIC_BLOCKER_IDENTIFIED_WITHIN_STATED_FINITE_SCOPE",
+  "report": {
+    "size": 8533,
+    "sha256": "5b2b411c433dc28b86841f442de07ea07f004118c3b02ed71985f0358a71ec49"
+  },
+  "reviewed_files": [
+    {
+      "path": "PLAN.json",
+      "bytes": 2926,
+      "sha256": "9c3253735b343e31a83e86ab911ae3410f0a74d83aa6b440b1df2fa6c4d60d1d",
+      "read_scope": "full_text"
+    },
+    {
+      "path": "check_constructive.py",
+      "bytes": 8918,
+      "sha256": "c284b8e2c5af0eb5bbf054f989ecc6b4aa6d7b109df07492931d96be55d856ee",
+      "read_scope": "full_text"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 21609,
+      "sha256": "5b93a5706cc1edaf93165606c00a8010747d28f367eb13f4b4b55f2c1a793498",
+      "read_scope": "full_text"
+    },
+    {
+      "path": "CONSTRUCTIVE_CIRCUIT.zh-CN.md",
+      "bytes": 11031,
+      "sha256": "55e1f0487d3bcad1fc8ef64ed847a135526ab918307857a1749b6ebbcef77943",
+      "read_scope": "full_text"
+    },
+    {
+      "path": "affine_basis.hmcell",
+      "bytes": 42,
+      "sha256": "66fe9a951502001a82ccfdf6e4590fc7e1af2dc26d291dda4dfa9c0d19234ee9",
+      "read_scope": "binary_codec_fields_only_no_evaluation",
+      "header": [
+        "484d43454c4c3300",
+        1,
+        2,
+        2,
+        1,
+        4096,
+        9
+      ],
+      "weights_i16": [
+        4096,
+        0,
+        0,
+        4096,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "path": "one_hinge.hmcell",
+      "bytes": 34,
+      "sha256": "3d783e19d6f9551f2ba6043e5dfcb2329404e1bbab16199b31022cdd71fc6baa",
+      "read_scope": "binary_codec_fields_only_no_evaluation",
+      "header": [
+        "484d43454c4c3300",
+        1,
+        2,
+        1,
+        1,
+        4096,
+        5
+      ],
+      "weights_i16": [
+        8192,
+        -8192,
+        -4096,
+        1950,
+        780
+      ]
+    },
+    {
+      "path": "two_hinges.hmcell",
+      "bytes": 42,
+      "sha256": "db096b547f64af23e825809d06dc3ca5d8e7f11c803103bb6b2e015f260fa157",
+      "read_scope": "binary_codec_fields_only_no_evaluation",
+      "header": [
+        "484d43454c4c3300",
+        1,
+        2,
+        2,
+        1,
+        4096,
+        9
+      ],
+      "weights_i16": [
+        8192,
+        -8192,
+        -8192,
+        8192,
+        -4096,
+        -4096,
+        2409,
+        2409,
+        1928
+      ]
+    }
+  ],
+  "source": {
+    "original": "/workspace/scratch/3f50abfcc071/recovery-20261204/training-stage-a-native-preparation-v1/retained/exact-baseline/source/codex-rs/hepta-neuron/src/memory_model.rs",
+    "reference_commit": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+    "size": 13769,
+    "sha256": "60f6a7be5f80ff60fa04e8433b29a395be4220f3cd3eebb8429a856690c8cc65",
+    "git_blob": "c56f0e472acdc7568bbb7776a7c528cddbc29997",
+    "read_scope": "full_source_text"
+  },
+  "executed_original_or_model": false,
+  "executed_math_recheck": false,
+  "mechanical_actions": [
+    "sha256",
+    "git_blob_hash",
+    "copy_originals",
+    "decode_binary_header_and_i16_without_evaluation"
+  ],
+  "manual_proofs": [
+    "three_ridge_systems_and_unique_solution",
+    "nonlinear_expression_vs_affine_separability",
+    "Q12_quantization_and_negative_div_euclid",
+    "full_finite_lattice_margin",
+    "held_out_selection_dataflow_cut",
+    "Q24_input_conversion_and_actual_port_drive_boundary"
+  ],
+  "nonblocking_precision": [
+    "NeuronModelPort::execute returns at_least_5_drive_values_with_clamp_and_zero_prediction; does_not_execute_readout_bit"
+  ],
+  "native_not_run": true,
+  "hia_not_run": true,
+  "originals_unmodified": true
+}

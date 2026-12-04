@@ -1,0 +1,170 @@
+"""One exact, self-authored finite construction; no project/native execution."""
+from fractions import Fraction as F
+from hashlib import sha256
+from itertools import product
+import json
+from pathlib import Path
+import struct
+import time
+
+BASE = Path(__file__).parent
+Q = 4096
+SOURCE = Path('/workspace/scratch/3f50abfcc071/recovery-20261204/training-stage-a-native-preparation-v1/retained/exact-baseline/source/codex-rs/hepta-neuron/src/memory_model.rs')
+
+
+def fraction(value):
+    return {'numerator': value.numerator, 'denominator': value.denominator}
+
+
+def exact_solve(matrix, target):
+    n = len(target)
+    rows = [[F(v) for v in row] + [F(y)] for row, y in zip(matrix, target)]
+    for col in range(n):
+        pivot = next(i for i in range(col, n) if rows[i][col])
+        rows[col], rows[pivot] = rows[pivot], rows[col]
+        divisor = rows[col][col]
+        rows[col] = [v / divisor for v in rows[col]]
+        for row in range(n):
+            if row != col:
+                multiplier = rows[row][col]
+                rows[row] = [v - multiplier * p for v, p in zip(rows[row], rows[col])]
+    result = [rows[i][-1] for i in range(n)]
+    assert all(sum(F(a) * b for a, b in zip(row, result)) == y
+               for row, y in zip(matrix, target))
+    return result
+
+
+def quantize(value):
+    shifted = value * Q + F(1, 2)
+    result = shifted.numerator // shifted.denominator
+    assert -(1 << 15) <= result < 1 << 15
+    return result
+
+
+def hidden(inputs, rows):
+    assert len(inputs) == 2 and len(rows) == 3
+    return [max(-Q, min(Q, (sum(x * rows[i][column] for i, x in enumerate(inputs))
+                            + Q * rows[2][column] + Q // 2) // Q))
+            for column in range(len(rows[0]))]
+
+
+def encode(rows, output):
+    width = len(rows[0])
+    assert len(output) == width + 1 and all(len(row) == width for row in rows)
+    parameters = [v for row in rows for v in row] + list(output)
+    assert len(parameters) == 3 * width + width + 1
+    return (struct.pack('<8sHHHHII', b'HMCELL3\0', 1, 2, width, 1, Q, len(parameters))
+            + struct.pack('<' + 'h' * len(parameters), *parameters))
+
+
+def decode_and_evaluate(raw, inputs):
+    magic, version, dimension, width, bits, scale, count = struct.unpack('<8sHHHHII', raw[:24])
+    assert magic == b'HMCELL3\0' and version == 1 and scale == Q
+    assert 1 <= dimension <= 512 and 1 <= width <= 1024 and 1 <= bits <= 32
+    assert dimension == len(inputs) == 2 and bits == 1
+    assert count == (dimension + 1) * width + (width + 1) * bits
+    assert len(raw) == 24 + 2 * count and all(-Q <= v <= Q for v in inputs)
+    values = struct.unpack('<' + 'h' * count, raw[24:])
+    activation = hidden(inputs, [values[i * width:(i + 1) * width] for i in range(3)])
+    readout = values[3 * width:]
+    score = sum(a * w for a, w in zip(activation + [Q], readout))
+    assert -(1 << 63) <= score < 1 << 63
+    return {'hidden_q12': activation, 'logit_q24': score, 'bit': int(score >= 0)}
+
+
+def main():
+    started = time.perf_counter()
+    plan_raw = (BASE / 'PLAN.json').read_bytes()
+    plan = json.loads(plan_raw)
+    source_raw = SOURCE.read_bytes()
+    assert len(source_raw) == plan['actual_source']['bytes']
+    assert sha256(source_raw).hexdigest() == plan['actual_source']['sha256']
+    assert b'((accumulator + Q12 / 2).div_euclid(Q12)).clamp(-Q12, Q12)' in source_raw
+    assert b'if logit >= 0 {' in source_raw
+    assert b'((*value + Q12 / 2).div_euclid(Q12)) as i16' in source_raw
+    train = plan['training_inputs_q12']
+    targets = [F(v) for v in plan['training_targets']]
+    candidates = []
+    for candidate in plan['catalog']:
+        rows = candidate['hidden_weights_rows']
+        z = [[F(v, Q) for v in hidden(x, rows)] + [F(1)] for x in train]
+        width = len(z[0])
+        gram = [[sum(v[i] * v[j] for v in z) + int(i == j)
+                 for j in range(width)] for i in range(width)]
+        rhs = [sum(v[i] * y for v, y in zip(z, targets)) for i in range(width)]
+        fitted = exact_solve(gram, rhs)
+        residual = [sum(a * b for a, b in zip(v, fitted)) - y for v, y in zip(z, targets)]
+        objective = sum(v * v for v in residual) + sum(w * w for w in fitted)
+        output_q12 = [quantize(w) for w in fitted]
+        raw = encode(rows, output_q12)
+        parameter_count = (len(raw) - 24) // 2
+        criterion = objective + F(parameter_count, 32)
+        training = [dict(input_q12=x, target_bit=int(y > 0), **decode_and_evaluate(raw, x))
+                    for x, y in zip(train, targets)]
+        candidates.append({'name': candidate['name'], 'hidden_rows_q12': rows,
+                           'gram': [[fraction(v) for v in row] for row in gram],
+                           'rhs': [fraction(v) for v in rhs],
+                           'fitted_readout': [fraction(v) for v in fitted],
+                           'readout_q12': output_q12, 'ridge_objective': fraction(objective),
+                           'parameter_count': parameter_count, 'selection_criterion': fraction(criterion),
+                           'artifact_bytes': len(raw), 'artifact_sha256': sha256(raw).hexdigest(),
+                           'training': training, '_criterion': criterion, '_raw': raw})
+    winner_index = min(range(len(candidates)), key=lambda i: (candidates[i]['_criterion'], i))
+    winner = candidates[winner_index]
+    # No held-out point or result has been evaluated above this selection cut.
+    assert winner['name'] == 'two_hinges'
+    assert winner['fitted_readout'] == [fraction(F(10, 17)), fraction(F(10, 17)), fraction(F(8, 17))]
+    assert winner['readout_q12'] == [2409, 2409, 1928]
+    for candidate in candidates:
+        held = []
+        for a, b in product(plan['held_out_axis_q12'], repeat=2):
+            assert [a, b] not in train
+            label = int((a >= 3584) ^ (b >= 3584))
+            output = decode_and_evaluate(candidate['_raw'], [a, b])
+            held.append(dict(input_q12=[a, b], target_bit=label, **output))
+        candidate['held_out'] = held
+        candidate['training_correct'] = sum(v['bit'] == v['target_bit'] for v in candidate['training'])
+        candidate['held_out_correct'] = sum(v['bit'] == v['target_bit'] for v in held)
+    a, a2, bias = winner['readout_q12']
+    assert a == a2 and a > 0
+    # On 0<=x,y<=Q, the hidden sum is exactly 2*abs(x-y)-2*Q.
+    # Thus every lattice point is governed by one monotone affine function of
+    # the difference. Endpoint inequalities certify the entire stated domain.
+    negative_max = 2 * a * 512 + Q * (bias - 2 * a)
+    positive_min = 2 * a * 3072 + Q * (bias - 2 * a)
+    assert negative_max == -9370624 < 0 and positive_min == 2963456 > 0
+    assert all(v['bit'] == v['target_bit'] for v in winner['training'] + winner['held_out'])
+    # Exact lattice inputs also survive the existing Q24 -> Q12 conversion.
+    assert all(((v * Q + Q // 2) // Q) == v
+               for v in plan['held_out_axis_q12'] + [0, 512, 3584, Q])
+    result = {'schema': 'hepta.own-q12-constructive-circuit-result.v1',
+              'status': 'PASS_EXACT_FINITE_CONSTRUCTION_NOT_NATIVE_EXECUTION',
+              'plan_sha256': sha256(plan_raw).hexdigest(),
+              'actual_source_sha256': sha256(source_raw).hexdigest(),
+              'candidates': [{k: v for k, v in c.items() if not k.startswith('_')} for c in candidates],
+              'selected_name': winner['name'], 'selection_used_held_out': False,
+              'complete_lattice_bound': {'axis_intervals': [[0, 512], [3584, Q]],
+                  'number_of_integer_input_pairs': 4 * 513 ** 2,
+                  'negative_class_maximum_logit_q24': negative_max,
+                  'positive_class_minimum_logit_q24': positive_min,
+                  'method': 'Exact symbolic monotonicity and interval bounds, not full enumeration.',
+                  'all_positive_and_negative_class_bits_proved': True},
+              'limits': plan['scope_limits'],
+              'elapsed_seconds_own_check_not_training_speed_benchmark': time.perf_counter() - started,
+              'rust_hia_third_party_or_project_executed': False,
+              'production_source_or_authority_modified': False}
+    for candidate in candidates:
+        with (BASE / (candidate['name'] + '.hmcell')).open('xb') as f:
+            f.write(candidate['_raw'])
+    output = BASE / 'RESULT.json'
+    with output.open('x') as f:
+        f.write(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+    print(json.dumps({'status': result['status'], 'selected': winner['name'],
+        'correct_by_candidate': [{'name': c['name'], 'training': c['training_correct'],
+                                  'held_out': c['held_out_correct']} for c in candidates],
+        'certified_lattice_points': 4 * 513 ** 2, 'result_sha256': sha256(output.read_bytes()).hexdigest(),
+        'seconds': result['elapsed_seconds_own_check_not_training_speed_benchmark']}))
+
+
+if __name__ == '__main__':
+    main()

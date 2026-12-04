@@ -1,0 +1,94 @@
+{
+  "schema": "heterogeneous-fusion-root-independent-chain-review-v1",
+  "status": "ACCEPTED_V2_WITH_TWO_V1_PRECISION_FINDINGS_CLOSED",
+  "v1": {
+    "path": "REVIEWED_ROOT_REVIEW.zh-CN.md",
+    "bytes": 12302,
+    "sha256": "07356363c38c353e7bfe8b6e9c33b2cd71b5af025d2c9e506973143439e37a27"
+  },
+  "v2": {
+    "path": "REVIEWED_ROOT_REVIEW_V2.zh-CN.md",
+    "bytes": 12790,
+    "sha256": "b125ad94e6882b75551b0cd01a9f95a9da481dc74d5fb9453fd9920af369f445"
+  },
+  "source_read_scope": {
+    "path": "REVIEWED_ROOT_SOURCE_READ_SCOPE.json",
+    "bytes": 10831,
+    "sha256": "72be64b205744dc923477fc29314f6f05cde498040a45d1ea9706ee5662f6933"
+  },
+  "independent_source_identity_readback": {
+    "path": "SOURCE_IDENTITY_READBACK.json",
+    "bytes": 8751,
+    "sha256": "84edd69dcee4d56bfe5f811b472828e06f431b0a0e6c3c3a3668cf17b81f504b"
+  },
+  "full_review": {
+    "path": "INDEPENDENT_REVIEW.zh-CN.md",
+    "bytes": 8537,
+    "sha256": "d789990ec9f291203f89c16d5a2f7910fe2745362485d48957131bde2916e808"
+  },
+  "reviewed_delta": {
+    "path": "REVIEWED_ROOT_REVIEW_V2_DELTA.patch",
+    "bytes": 4486,
+    "sha256": "ef9a7acb6aef1daf40be5a8159fc5413faaa3f8cbced0582a62c507c197486a6"
+  },
+  "delta_mechanics": {
+    "exact_regenerated_unified_diff": true,
+    "only_extra_terminal_newline_in_patch": false,
+    "line_replacement_count": 4,
+    "all_other_lines_identical": true
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "kind": "precision_not_production_failure",
+      "initial": "Unconstrained D projection optimum should not imply HyperNet/gate constrained attainability.",
+      "resolution": "V2 explicitly states arbitrary real D and a lower bound, not guaranteed attainable, over a constrained subset.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "F2",
+      "kind": "precision_not_production_failure",
+      "initial": "Preserved rejection behavior should not imply identical legacy/dual profile acceptance sets.",
+      "resolution": "V2 separately states original deployment/retention/failure behavior and versioned dual condition/certificate/budget domains.",
+      "status": "CLOSED"
+    },
+    {
+      "id": "C1",
+      "kind": "dimension_terminology",
+      "resolution": "V2 makes r the factor inner dimension with r<=min dimensions and permits rank-deficient thin QR with zero singular values.",
+      "status": "CLARIFIED"
+    }
+  ],
+  "accepted_mathematical_points": [
+    "Moore-Penrose row-space projection bound for arbitrary real A, no full rank required",
+    "thin QR/small-core SVD factor product and O((din+dout)r^2+r^3) under explicit dimensions",
+    "balanced factors are not canonical semantic alignment across base models",
+    "773314311 conditional seven-group parameters; sixteen bytes per parameter gives 12373028976 conditional FP32 bytes",
+    "MOPD full-sequence derivative has future return-to-go; two-step c/8 and p*=3/8 distinct from local stop-prefix surrogate"
+  ],
+  "source_scope_findings": [
+    "HeteroFusion frozen bases do not remove target graph backward",
+    "Graft strict=False does not itself reconstruct U/S/V; six-file scope cannot establish whole-project absence",
+    "conditional gradient accumulation and backend recomputation concerns are not recorded as default experiment failures",
+    "author fusion, compression, training and inference costs remain separate from Hepta measurement"
+  ],
+  "execution": {
+    "new_math_check": false,
+    "third_party_code": false,
+    "model": false,
+    "cargo": false,
+    "project_test": false,
+    "production_mutation": false
+  },
+  "fixed_encoder_review_increment": {
+    "file": {
+      "path": "FIXED_ENCODER_ROOT_INDEPENDENT_REVIEW.json",
+      "bytes": 4024,
+      "sha256": "f4a0686ab3b58e4a11423703746be0a48ce437dc0edf56b8e181cc521c331bae"
+    },
+    "original_report_sha256": "d6dfa9c7be070cd181fb3afe3dce2214d1829626c4ae1b2e2ce1b998fb664f18",
+    "prior_archive_path": "/Users/qianqi/work/hepta-fixed-encoder-circuit-boundary-20261204-3f50-v1.tar.xz",
+    "prior_archive_sha256": "5b898889eec586dcdef9fd19360d2e9b91007c6628214f97cdb647a9da416419",
+    "prior_archive_unchanged": true
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "hia-typed-circuit-contract-review-v1",
+  "status": "SOURCE_AND_RETAINED_SPEC_ONLY",
+  "report": {
+    "path": "HIA_TYPED_CIRCUIT_CONTRACT.zh-CN.md",
+    "size": 19872,
+    "sha256": "10f5043bda919dfe74a2eea6016ae47376efcda9fca0aab3350e2d05f9a76e39"
+  },
+  "readback": {
+    "path": "SOURCE_READBACK.json",
+    "size": 33022,
+    "sha256": "f467c30101d6b0e7fe8c4b9e7a9a7393b9c055c79a9ba406c5c64f1ccd580507"
+  },
+  "retained_document_index": {
+    "path": "RETAINED_DOCUMENT_INDEX.json",
+    "size": 3972,
+    "sha256": "93136d1ed1bbaedaa65e43b29ee3c5834209d0e0432e85728960e22fdab78515"
+  },
+  "read_scope": {
+    "rust_files_full": 2,
+    "rust_bytes": 23938,
+    "hia_documents_full": 7,
+    "generator_full": true,
+    "core_syntax_all_functions_blocks_ops_terms": true,
+    "compiler_implementation_body": false,
+    "complete_core_language_body": false
+  },
+  "operations_this_review": [
+    "read",
+    "hash",
+    "copy_retained_bytes",
+    "parse_JSON_syntax"
+  ],
+  "did_not_run": [
+    "HIA_emit",
+    "HIA_execute",
+    "Core_interpreter",
+    "original_generator",
+    "Rust",
+    "Cargo",
+    "native",
+    "model",
+    "project_tests"
+  ],
+  "key_results": [
+    "Original canonical Core identities match original admission receipts",
+    "Raw score Core is not full CellHead evaluation",
+    "Internal buffer/borrow is distinct from Agent external scalar ABI and cross-Cell ownership",
+    "Existing independent unsigned acyclic Agent profile does not cover signed 3-function 65-parameter row64",
+    "Minimal actual implementation slice is original evaluate numerical loop with original pre/post checks retained"
+  ],
+  "unknowns_preserved": [
+    {
+      "job": "1a23fc0978a-e37d-81db",
+      "kind": "old_emit",
+      "status": "UNKNOWN"
+    },
+    {
+      "job": "1a2423bcaef-e37d-ad69",
+      "kind": "new_read_only_original_Core_artifact",
+      "status": "UNKNOWN"
+    }
+  ],
+  "source_or_evidence_mutations": false,
+  "new_artifacts_only": "/tmp/hepta-native-followup-3f50/hia-typed-circuit-contract-audit-v1"
+}

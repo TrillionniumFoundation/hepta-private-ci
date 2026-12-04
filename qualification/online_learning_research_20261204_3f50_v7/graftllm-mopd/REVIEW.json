@@ -1,0 +1,79 @@
+{
+  "schema": "graftllm-mopd-independent-chain-review-v1",
+  "reviewer": "chain_audit",
+  "status": "SELECTED_SOURCE_REVIEW_AND_CONDITIONAL_MATHEMATICAL_CHECK_COMPLETE",
+  "source_commit": "dfb5d4181e8035ba1e210fb4c7327cf41d63ef71",
+  "graft_source_files": 6,
+  "graft_source_bytes": 20603,
+  "reports": [
+    {
+      "path": "GRAFTLLM_SOURCE_RELEASE_AND_COST.zh-CN.md",
+      "bytes": 10669,
+      "sha256": "d747a5c39caf5a8c7d7c8f8f38e694dc611c6f9dfffe9d350d54e9ef5c17c73a"
+    },
+    {
+      "path": "MOPD_OBJECTIVE_GRADIENT_BOUNDARY.zh-CN.md",
+      "bytes": 7261,
+      "sha256": "28dc7e5513c279404403d3ac8a56c43fa364f6da6e199ba14d14cd453c811fe2"
+    }
+  ],
+  "source_index": {
+    "path": "SOURCE_INDEX.json",
+    "bytes": 6074,
+    "sha256": "8859fc8618faebba76205cf9ccca6817aa8b8ffb055a1eca8908e4a24d5d8f8f"
+  },
+  "primary_read_scope": {
+    "path": "PRIMARY_READ_SCOPE.json",
+    "bytes": 2319,
+    "sha256": "c5ca3820947718ff04c9dbe4293098d6d91163b4b75546eb8893a9ab6cdd5363"
+  },
+  "own_script": {
+    "path": "check_mopd_occupancy.py",
+    "bytes": 6509,
+    "sha256": "8641f3c731f07beb7c91918e79797eeb0d87e5ebf80d07e2e974411c8edb53c0"
+  },
+  "own_result": {
+    "path": "MOPD_EXACT_CHECK_RESULT.json",
+    "bytes": 3865,
+    "sha256": "85dc89faebd9678b79b00295e6a8431d3fe173ccbdb747ebb52b958ff3a418b6"
+  },
+  "own_execution": {
+    "count": 1,
+    "cases": 3,
+    "seconds_core_check": 0.0023681829989072867,
+    "exact_method": "Fraction coefficients of logarithms of primes; finite four-sequence enumeration",
+    "result": "PASS",
+    "numerical_decimal_output_is_only_illustration": true
+  },
+  "core_conclusions": [
+    "GraftLLM maps heterogeneous teacher behavior into a common target parameter space by training before compression; not a no-BP arbitrary-architecture raw-weight merger.",
+    "Selected release code has a concrete SVD path and GPTQ component, but no complete end-to-end data/training/decoder/router qualification is established by six files.",
+    "Current SVD CLI rank parameter is overwritten and output stores base tensors; ordinary weight-only destination schemas require a separately verified factor decoder/custom module.",
+    "Selected load/merge concern is conditional on destination schema; it is not an observed runtime failure or a claim that the entire repository lacks a decoder.",
+    "Chinese SFT-only default is not itself a defect: the official F setting also omits Chinese DPO.",
+    "Official resource categories remain separate; kernel or function-local timing, compression ratios and top-1 inference overhead do not establish full lifecycle cost.",
+    "For the fixed-length full student-generation interpretation, the instantaneous gradient omits prefix-occupancy contributions in general.",
+    "At p=1/2 the exact omitted term is log(5/3)/8 and every trajectory has zero instantaneous contribution; the frozen-state surrogate remains a distinct coherent target.",
+    "No paper empirical result or author training implementation is refuted by this finite mathematical example."
+  ],
+  "scope_not_claimed": [
+    "whole public repository",
+    "external framework or quantizer implementation",
+    "full paper read",
+    "third-party execution",
+    "model/data download",
+    "benchmark reproduction",
+    "Hepta production bridge or consensus/economic change",
+    "LLM performance proof"
+  ],
+  "third_party_code_or_models_run": false,
+  "cargo_or_native_run": false,
+  "production_source_modified": false,
+  "existing_tests_rerun": false,
+  "history_preserved": [
+    "original acquisition manifest with ACQUIRED_NOT_YET_READ labels",
+    "OpenReview verification challenge",
+    "author-hosted anonymous-version distinction",
+    "all previous audit and qualification files untouched"
+  ]
+}

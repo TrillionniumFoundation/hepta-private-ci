@@ -1,0 +1,90 @@
+"""Read/copy retained evidence and inspect JSON syntax; never execute HIA or Rust."""
+import collections
+import hashlib
+import json
+import pathlib
+
+OUT = pathlib.Path(__file__).resolve().parent
+BASE = pathlib.Path('/workspace/scratch/3f50abfcc071/hepta-audit-recovery/qualification/hia_cell_q24_bridge_20261204_3f50')
+LATER = BASE.parent / 'online_learning_evidence_20261204_3f50_v4/hia-q24'
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def blob(data):
+    return hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+
+def keep(source, relative, read_scope):
+    data = source.read_bytes()
+    target = OUT / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists():
+        assert target.read_bytes() == data
+    else:
+        target.write_bytes(data)
+    return {'source': str(source), 'retained': relative, 'size': len(data),
+            'sha256': sha(data), 'git_blob': blob(data), 'read_scope': read_scope}
+
+files = []
+old_index = json.loads((BASE / 'SOURCE_IDENTITIES.json').read_bytes())
+for row in old_index['files']:
+    data = (BASE / row['retained_evidence']).read_bytes()
+    assert (len(data), sha(data), blob(data)) == (row['size'], row['sha256'], row['git_blob'])
+    new = keep(BASE / row['retained_evidence'], row['retained_evidence'], 'full_text_semantic_read')
+    new['reference_commit'] = row['reference_commit']
+    new['original_path'] = row['original_path']
+    files.append(new)
+
+for name in ['README.zh-CN.md', 'SOURCE_IDENTITIES.json', 'build_hia_conformance.py']:
+    files.append(keep(BASE / name, 'prior/' + name, 'full_text_read_no_execution'))
+for name in ['HIA_Q24_AND_GENERATION_COST.zh-CN.md', 'GENERATION_SOURCE_IDENTITIES.json', 'HIA_DOCUMENT_IDENTITY.json']:
+    files.append(keep(LATER / name, 'prior-v4/' + name, 'full_text_read_no_execution'))
+for name in ['HiaManifest.json', 'HiaProgram_baseline.json', 'HiaProgram_candidate.json',
+             'HiaCandidateAdmitReport.json', 'HiaCandidateVerifyReport.json',
+             'HiaBaselineVerifyReport.json', 'HiaBaselineVerifyCoreArgs.json',
+             'HiaBaselineVerifyCoreResult.json', 'HiaBaselineEmitReport.json',
+             'HiaCandidateEmitArgs.json', 'HiaCandidateEmitReconcile.json',
+             'HiaContextArgs.json', 'HiaArtifactProfileRead.json']:
+    files.append(keep(BASE / 'hia-evidence' / name, 'original-receipts/' + name, 'full_json_read'))
+
+programs = {}
+expected = {'baseline': '278d32eb07e8da2b7ce203c38fe0663c9f1c646051f896053140eb044ff5a3f3',
+            'candidate': '63c158690f57842b5a0474961ba0f03a73ea0fee00903a24899e6a1de4774c80'}
+for label in expected:
+    source = BASE / 'hia-inputs-v2' / (label + '.core.json')
+    files.append(keep(source, 'generated-core/' + source.name,
+                      'all_functions_blocks_ops_terms_parsed; full_generator_read; not_evaluated'))
+    data = json.loads(source.read_bytes())
+    canonical = json.dumps(data, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()
+    assert sha(canonical) == expected[label]
+    functions = []
+    for function in data['functions']:
+        ops = [op for block in function['blocks'] for op in block['ops']]
+        functions.append({'name': function['name'], 'parameters': function['params'],
+                          'returns': function['returns'], 'effects': function['effects'],
+                          'blocks': len(function['blocks']), 'ops': len(ops),
+                          'op_histogram': dict(sorted(collections.Counter(op['op'] for op in ops).items())),
+                          'terminators': [block['term'] for block in function['blocks']]})
+    programs[label] = {'canonical_sha256': sha(canonical), 'schema': data['schema'],
+                       'exports': data['exports'], 'functions': functions}
+files.append(keep(BASE / 'hia-inputs-v2/scope.json', 'generated-core/scope.json', 'full_json_read'))
+
+for row in json.loads((OUT / 'RETAINED_DOCUMENT_INDEX.json').read_bytes()):
+    data = (OUT / 'retained-documents' / row['file']).read_bytes()
+    content = (OUT / 'retained-documents' / row['file'].replace('.json', '.txt')).read_bytes()
+    assert (len(data), sha(data)) == (row['envelope_bytes'], row['envelope_sha256'])
+    assert (len(content), sha(content)) == (row['content_bytes'], row['content_sha256'])
+    assert sha(content) == row['artifact']['sha256']
+
+result = {'schema': 'hia-typed-circuit-static-readback-v1',
+          'status': 'SOURCE_AND_RETAINED_DOCUMENT_REVIEW_ONLY',
+          'executed_project_or_hia_or_model': False,
+          'files': files, 'program_syntax': programs,
+          'full_core_language_body_available': False,
+          'core_language_read_job': {'job_id': '1a2423bcaef-e37d-ad69', 'status': 'UNKNOWN'},
+          'old_candidate_emit_job': {'job_id': '1a23fc0978a-e37d-81db', 'status': 'UNKNOWN'},
+          'compiler_implementation_bodies_read': False}
+(OUT / 'SOURCE_READBACK.json').write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n')
+print(json.dumps({'files': len(files), 'source_readback_sha256': sha((OUT / 'SOURCE_READBACK.json').read_bytes()),
+                  'canonical_programs_match_original_admission': expected,
+                  'no_execution': True}, ensure_ascii=False))

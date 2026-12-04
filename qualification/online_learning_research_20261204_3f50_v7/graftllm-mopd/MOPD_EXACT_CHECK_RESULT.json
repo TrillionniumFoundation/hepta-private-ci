@@ -1,0 +1,105 @@
+{
+  "schema": "mopd-prefix-occupancy-exact-check-v1",
+  "status": "PASS",
+  "execution_count": 1,
+  "method": "Four finite sequences per case; exact Fraction coefficients of log primes; no Monte Carlo, finite difference, autograd or third-party imports.",
+  "cases": [
+    {
+      "p": "1/2",
+      "different_second_prefix": true,
+      "objective": {
+        "exact_coefficients_of_log_prime": {
+          "3": "-1/4",
+          "5": "1/4"
+        },
+        "decimal_illustration_not_the_proof": "0.1277064059414976708013785240759154837195276991114420675444883894591713"
+      },
+      "full_gradient_wrt_logit": {
+        "exact_coefficients_of_log_prime": {
+          "3": "-1/8",
+          "5": "1/8"
+        },
+        "decimal_illustration_not_the_proof": "0.0638532029707488354006892620379577418597638495557210337722441947295856"
+      },
+      "local_instantaneous_semi_gradient": {
+        "exact_coefficients_of_log_prime": {},
+        "decimal_illustration_not_the_proof": "0"
+      },
+      "missing_prefix_occupancy_term": {
+        "exact_coefficients_of_log_prime": {
+          "3": "-1/8",
+          "5": "1/8"
+        },
+        "decimal_illustration_not_the_proof": "0.0638532029707488354006892620379577418597638495557210337722441947295856"
+      },
+      "pointwise_local_zero_on_all_four_sequences": true
+    },
+    {
+      "p": "3/8",
+      "different_second_prefix": true,
+      "objective": {
+        "exact_coefficients_of_log_prime": {
+          "2": "-1",
+          "5": "1/2"
+        },
+        "decimal_illustration_not_the_proof": "0.1115717756571048778831475451549172516873005427740036068356439362436959"
+      },
+      "full_gradient_wrt_logit": {
+        "exact_coefficients_of_log_prime": {},
+        "decimal_illustration_not_the_proof": "0"
+      },
+      "local_instantaneous_semi_gradient": {
+        "exact_coefficients_of_log_prime": {
+          "3": "15/128",
+          "5": "-15/128"
+        },
+        "decimal_illustration_not_the_proof": "-0.0598623777850770331881461831605853829935286089584884691614789325589866"
+      },
+      "missing_prefix_occupancy_term": {
+        "exact_coefficients_of_log_prime": {
+          "3": "-15/128",
+          "5": "15/128"
+        },
+        "decimal_illustration_not_the_proof": "0.0598623777850770331881461831605853829935286089584884691614789325589866"
+      },
+      "pointwise_local_zero_on_all_four_sequences": false
+    },
+    {
+      "p": "1/4",
+      "different_second_prefix": false,
+      "objective": {
+        "exact_coefficients_of_log_prime": {
+          "2": "-1/2",
+          "3": "3/8"
+        },
+        "decimal_illustration_not_the_proof": "0.0654060179705684795646009031168588552050588920034034173401703703673634"
+      },
+      "full_gradient_wrt_logit": {
+        "exact_coefficients_of_log_prime": {
+          "3": "-3/32"
+        },
+        "decimal_illustration_not_the_proof": "-0.1029949020626352835683042409614867848107022397958827611001275937785151"
+      },
+      "local_instantaneous_semi_gradient": {
+        "exact_coefficients_of_log_prime": {
+          "3": "-3/32"
+        },
+        "decimal_illustration_not_the_proof": "-0.1029949020626352835683042409614867848107022397958827611001275937785151"
+      },
+      "missing_prefix_occupancy_term": {
+        "exact_coefficients_of_log_prime": {},
+        "decimal_illustration_not_the_proof": "0"
+      },
+      "pointwise_local_zero_on_all_four_sequences": false
+    }
+  ],
+  "seconds_core_check": 0.0023681829989072867,
+  "script_sha256": "8641f3c731f07beb7c91918e79797eeb0d87e5ebf80d07e2e974411c8edb53c0",
+  "claims": {
+    "literal_fixed_length_full_distribution_gradient_differs": true,
+    "frozen_visited_state_surrogate_is_a_valid_distinct_target": true,
+    "llm_or_paper_implementation_tested": false,
+    "paper_empirical_results_refuted": false,
+    "third_party_code_run": false
+  }
+}
