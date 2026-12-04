@@ -6,7 +6,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
-import zipfile
+import tarfile
 
 
 def require(condition, label):
@@ -18,12 +18,49 @@ def exact_mean(values):
     return sum(values, Fraction(0))/len(values)
 
 
+
+class FrozenEvidence:
+    """Read original named payloads from separately bounded evidence assets."""
+
+    def __init__(self, root):
+        layout_raw = (root/'EVIDENCE_LAYOUT.json').read_bytes()
+        require(hashlib.sha256(layout_raw).hexdigest() == '0f8795cb62551f02c569479e80356c9fb3f40b6855b36920254d2680454c6fb9', 'layout SHA256')
+        layout = json.loads(layout_raw)
+        self.payloads = {}
+        for asset in layout['assets']:
+            raw = (root/asset['path']).read_bytes()
+            require(len(raw) == asset['bytes'] <= 512000, 'bounded asset')
+            require(hashlib.sha256(raw).hexdigest() == asset['sha256'], 'asset SHA256')
+            if 'original_path' in asset:
+                self.payloads[asset['original_path']] = raw
+            else:
+                with tarfile.open(fileobj=io.BytesIO(raw), mode='r:xz') as records:
+                    names = records.getnames()
+                    require(len(names) == len(set(names)), 'unique record paths')
+                    require(set(names) == set(asset['original_paths']), 'complete record paths')
+                    for member in records.getmembers():
+                        require(member.isfile() and member.size <= 512000, 'regular bounded record')
+                        require(member.name not in self.payloads, 'unique original payload')
+                        self.payloads[member.name] = records.extractfile(member).read()
+        require(hashlib.sha256(self.read('BUNDLE_MANIFEST.json')).hexdigest() ==
+                layout['original_manifest_sha256'], 'original manifest SHA256')
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def namelist(self):
+        return list(self.payloads)
+
+    def read(self, name):
+        return self.payloads[name]
+
+
 def main():
     root = Path(__file__).resolve().parent
-    raw = (root/'COCHRAN_CPU_REANALYSIS_V2.zip').read_bytes()
-    require(len(raw) == 1015191, 'archive length')
-    require(hashlib.sha256(raw).hexdigest() == 'e600c1d23e7c3624453956391e4b7b489f357618ea14009125421b130e6d2036', 'archive SHA256')
-    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+    with FrozenEvidence(root) as archive:
         names = archive.namelist()
         require(len(names) == len(set(names)), 'unique archive entries')
         manifest = json.loads(archive.read('BUNDLE_MANIFEST.json'))

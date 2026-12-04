@@ -2,12 +2,14 @@
 
 ## 仓库中的可移植核对
 
-本目录附有完整小型证据包 `COCHRAN_CPU_REANALYSIS_V2.zip` 与只用 Python
-标准库的 `verify_archive.py`。在本目录运行 `python verify_archive.py`，会核对
+本目录按用途保留三个独立证据资产：`evidence/official_code.zip`（官方源码）、
+`evidence/sample_marks.jsonl.gz`（全部判分记录）和 `evidence/audit_records.tar.xz`
+（原始审计、脚本和统计结果）。`EVIDENCE_LAYOUT.json` 记录完整映射与哈希。
+只用 Python 标准库的 `verify_archive.py` 直接读取这些资产。在本目录运行 `python verify_archive.py`，会核对
 29 个 payload 的完整哈希、10,000 条判分记录、500 道题的四样本配对、所有
 条件的整数计数与 token 均值，以及两个配对差的精确均值/方差和配置交互项。
 它不调用模型、网络、判分器或统计优化器；原始 SciPy 区间与 TOST 的实际复算
-脚本和完整结果保留在 zip 中。本文中的完整重新判分与这个归档核对是不同的
+脚本和完整结果原样保留在审计归档中。本文中的完整重新判分与这个归档核对是不同的
 执行步骤。仓库 CI 需要对发布的精确 commit 单独检查。
 
 本次完成的是 **公开生成结果的重新判分和统计复核**。没有重新运行 Qwen，没有生成新答案、修改模型、抽取新题或占用 GPU。作者报告的 26 A40 GPU 小时属于其原始实验，不能计入本次工作。原论文和结果在复核之前已知；本次工作不是新的预注册独立模型实验。
@@ -77,7 +79,7 @@ C2 与 C3 同时改变权重、thinking 配置、温度、top-p 和 token 上限
 | 500 题各条件得分 | `cadee3c48bdf2e2f318133da78d25fddfdb0b18f905d56faf503b5f77ba567c0` |
 | 交互/token 脚本 | `a2da0b0aa13f007f4363c978d7bceed0250342d21a6345804b74801c16459dc4` |
 | 交互/token 结果 | `12160dbb54a4c2e3f9dc71865b20977d2b89dcc98510f3a8d3b9cacefb35f5f3` |
-| 交付包 V2（1,015,191 B） | `e600c1d23e7c3624453956391e4b7b489f357618ea14009125421b130e6d2036` |
+| 保留的原始合并包 V2（1,015,191 B；仓库改用上面的三资产布局） | `e600c1d23e7c3624453956391e4b7b489f357618ea14009125421b130e6d2036` |
 
 原始代码 zip：[下载](https://osf.io/download/6aedceeb022370e2ddca3532/)；原始输出 zip：[下载](https://osf.io/download/6aefc5bdd7a8cc0e81e2c17c/)。较大的官方输出 zip 保留在 mac 的 `/private/tmp/hepta-wsp-cochran-20261204-v1/`，交付包记录其完整 URL、长度和 SHA，不重复嵌入。交付包保留官方代码 zip、注册证据、全部派生判分和小型输出。V1 包装 JSON 的尾部换行转义错误在交付前修正，旧包保留，`PACKAGING_CORRECTION.json` 记录差异；任何科学结果都未因此变动或重跑。
 
@@ -99,3 +101,18 @@ python recheck_interaction_tokens.py --root /absolute/new_statistical_replay_dir
 ```
 
 该脚本严格认证这些已冻结输入，输出新的 `POSTHOC_INTERACTION_TOKENS.json`。它不访问模型，也不重新判分。
+
+
+## 发布布局修正
+
+首个发布提交的合并包超过仓库现有的 512,000 B 单文件限制。当前按源码、
+评分数据和审计记录拆开独立资产，所有原始 payload 的字节和原始 manifest
+保持一致，核对器仍验证全部 29 个 payload。没有修改仓库大小限制或豁免名单。
+重复的顶层原始 JSON 已移入审计归档；原始英文术语及字段名完整保留，
+没有为拼写检查改写科学结果。此变更没有重新运行判分、统计或模型。
+
+从 `audit_records.tar.xz` 读取 `cpu_reanalysis_v1/RESULT.json` 可取得主结果，
+同目录的 `POSTHOC_INTERACTION_TOKENS.json` 是事后统计；根目录的
+`AUDIT_PROVENANCE.json` 是完整来源记录。`BUNDLE_MANIFEST.json` 是原始
+29 个 payload 的完整清单；两件单列资产通过 `EVIDENCE_LAYOUT.json` 映射回
+原路径。再次执行完整判分所需的较大官方回答包仍从已列出的官方 URL 获取。
