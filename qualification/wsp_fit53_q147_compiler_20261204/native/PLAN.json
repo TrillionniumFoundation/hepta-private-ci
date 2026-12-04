@@ -1,0 +1,201 @@
+{
+  "all_state_guard_unchanged": true,
+  "candidate_unchanged_since_exact_acceptance": true,
+  "changed_q_words": 46,
+  "combined_changed_words": 58,
+  "compiler_plan_sha256": "cd16cfc34e1cd1de74aaa0f25210911aca797d581bdeba7decd263b9c62eb419",
+  "declared_edit_cost": 0,
+  "inputs": {
+    "artifact": {
+      "bytes": 419464,
+      "path": "/home/qian-qi/work/wsp-fit53-b49-20261204-v1/native/reader-stage/inputs/base.safetensors",
+      "sha256": "e860929c532186787327fd4ce9a259db823d07726ff7f678e8f316f8a14fa5b5"
+    },
+    "belief": {
+      "bytes": 641536,
+      "path": "/home/qian-qi/work/wsp-fit53-b49-20261204-v1/native/reader-stage/inputs/CANDIDATE_MODEL.json",
+      "sha256": "be7bdcc10f14e755ec68b3223bdd78fe5774c375ae2d1cc9f38f96075fc42fae"
+    },
+    "candidate": {
+      "bytes": 641488,
+      "path": "/home/qian-qi/.local/state/hcsn-wsp-q147-native-20261204-v1/CANDIDATE_APPROVED.json",
+      "sha256": "1ef287f2a0bbe286116d85167541371377b3e17a6e18846c4447d5e9d9d109f7"
+    },
+    "original": {
+      "bytes": 384444,
+      "path": "/home/qian-qi/work/wsp-fit53-b49-20261204-v1/native/reader-stage/inputs/BASELINE_MODEL.json",
+      "sha256": "d64fe724e54a73aed5ae4bb638e8b2f0ffd2168668016b038cfd57d5b72b8f0c"
+    },
+    "public_0000": {
+      "bytes": 986,
+      "path": "/home/qian-qi/work/wsp-fit53-b49-20261204-v1/native/reader-stage/inputs/world_0000_PUBLIC.json",
+      "sha256": "1b51c51f450a0c4acea6c8b20750aa0a9dbf89762d505b797952dc96c160caab"
+    },
+    "public_0032": {
+      "bytes": 984,
+      "path": "/home/qian-qi/work/wsp-fit53-b49-20261204-v1/native/reader-stage/inputs/world_0032_PUBLIC.json",
+      "sha256": "16cf08ada19c85c54116326ec6492119b8e9704a67852dd6c14e31ee04c1ef2d"
+    },
+    "reader": {
+      "bytes": 736784,
+      "path": "/home/qian-qi/work/wsp-fit53-b49-20261204-v1/native/reader-stage/reader/target/release/fit53-b49-native-reader",
+      "sha256": "449a86b3614b6222f75219370a46efe484af1134a1ec22516a10ca333eb1e751"
+    },
+    "runtime": {
+      "bytes": 26686544,
+      "path": "/home/qian-qi/work/wsp-fit53-b49-20261204-v1/native/hepta-runtime",
+      "sha256": "7bf3ea2506fd580ffd8849f3dfe26ce931578a9a2bb264977584aec5ee95c238"
+    },
+    "targets": {
+      "bytes": 59400,
+      "path": "/home/qian-qi/.local/state/hcsn-wsp-q147-native-20261204-v1/NATIVE_TARGETS.json",
+      "sha256": "f4a0b423cb8e9218337526e5ad18c5f5ec8645c8a24f00e9cb5baaf869f6356d"
+    }
+  },
+  "minimum_gain": 0,
+  "no_retuning": true,
+  "owner_calls": 1,
+  "owner_implementation_sha256": "f0703582ca7c2b690c810ad25174cb1ab7631a3fb0a09f8864cb0955114a534f",
+  "reader_order": [
+    "original",
+    "accepted_belief"
+  ],
+  "reader_source_identity": {
+    "actual_core_files": {
+      "b49.rs": {
+        "bytes": 13931,
+        "sha256": "c19e2d5ec4b573a4a418257b07c11bc096a5ff1cf15e05cadbfd6ea25b88ee82"
+      },
+      "confidence_gauge.rs": {
+        "bytes": 3687,
+        "sha256": "44591bd4403f4f2177c78a3ad37a1903de57b87e29822a91bd85b8823325fba9"
+      },
+      "lib.rs": {
+        "bytes": 28807,
+        "sha256": "2ddf71bb3dd7cb252d0472fdc71c9209cf2e536cb2157643008cb38424343d3d"
+      },
+      "policy.rs": {
+        "bytes": 28986,
+        "sha256": "89cdc675d0de6ae5389f71a8f919ae7ae5f92a77702927a19231c5ef25d1e3c8"
+      },
+      "policy_interval.rs": {
+        "bytes": 2728,
+        "sha256": "2d49279284e69eb67c86101ca5ab6c43425c51950bb4238ea275a80f4a44a42f"
+      },
+      "policy_normalized.rs": {
+        "bytes": 7897,
+        "sha256": "985ae8e05be9b7af14e609528bbd9b5fb11c5ed051a9fb0ef506f3e1cf88ae8d"
+      },
+      "target_contract.json": {
+        "bytes": 5278,
+        "sha256": "89cd37c30efb431a362480e26246877140ebc04263881d8f142cd4e5bb96c965"
+      },
+      "terminal_permutation.rs": {
+        "bytes": 8559,
+        "sha256": "5bd83ecb89d631dda7b64a1d500fb9bc5930fedf0898c2c3ad7b5a4f21069a8c"
+      }
+    },
+    "files": {
+      "Cargo.lock": {
+        "bytes": 90188,
+        "sha256": "1509860cac0e7f26e6a845edfec1c87ae3bd92380ecaa357457e5263e861d631"
+      },
+      "src/mcp/rea_files.rs": {
+        "bytes": 8671,
+        "sha256": "a4c920dd16647f3a61cbf1f9e68b9510ae123d2d7b2a8fd6b72f13ec147f0d11"
+      },
+      "src/mcp/rea_model.rs": {
+        "bytes": 18615,
+        "sha256": "de9c155ff4525cd232df1a9a9f1c7b76a3154426d9df21507ef9351d39015b31"
+      },
+      "src/mcp/weight_artifact.rs": {
+        "bytes": 26445,
+        "sha256": "9a38df6ab448b095eafedf36baf887b1e7edef8f1e8f862fa1270f1dc11ffa13"
+      },
+      "src/mcp/weight_certificate_exact.rs": {
+        "bytes": 7101,
+        "sha256": "1b6619a8fac491ef62a92dec42dd95a7bbd3ef557f4c41df3fd8de056af9f6d7"
+      },
+      "src/mcp/weight_forward.rs": {
+        "bytes": 9808,
+        "sha256": "5ef77a3506ec90ce2931cb80727df738b1b4f8ed5b7d4412a6a7ec9791021f60"
+      },
+      "src/mcp/weight_policy.rs": {
+        "bytes": 17477,
+        "sha256": "5de8f9a64226bf1462074bb503e605d60888d7e7b0d36b2a6b0f4fd316771088"
+      },
+      "src/mcp/weight_semantic.rs": {
+        "bytes": 8153,
+        "sha256": "c94cdb9ec215a8b1a5265f78c0d4fc60937e3436ed6df1aa3432524e9712a995"
+      },
+      "src/mcp/weight_semantic/b49.rs": {
+        "bytes": 13931,
+        "sha256": "c19e2d5ec4b573a4a418257b07c11bc096a5ff1cf15e05cadbfd6ea25b88ee82"
+      },
+      "src/mcp/weight_semantic/confidence_gauge.rs": {
+        "bytes": 3687,
+        "sha256": "44591bd4403f4f2177c78a3ad37a1903de57b87e29822a91bd85b8823325fba9"
+      },
+      "src/mcp/weight_semantic/lib.rs": {
+        "bytes": 28807,
+        "sha256": "2ddf71bb3dd7cb252d0472fdc71c9209cf2e536cb2157643008cb38424343d3d"
+      },
+      "src/mcp/weight_semantic/policy.rs": {
+        "bytes": 27046,
+        "sha256": "0ecf92dfdb2dd52e9e87936904708acd14e65c1272713d3c770ccf007ba5881d"
+      },
+      "src/mcp/weight_semantic/policy_interval.rs": {
+        "bytes": 2728,
+        "sha256": "2d49279284e69eb67c86101ca5ab6c43425c51950bb4238ea275a80f4a44a42f"
+      },
+      "src/mcp/weight_semantic/policy_normalized.rs": {
+        "bytes": 7897,
+        "sha256": "985ae8e05be9b7af14e609528bbd9b5fb11c5ed051a9fb0ef506f3e1cf88ae8d"
+      },
+      "src/mcp/weight_semantic/target_contract.json": {
+        "bytes": 5278,
+        "sha256": "89cd37c30efb431a362480e26246877140ebc04263881d8f142cd4e5bb96c965"
+      },
+      "src/mcp/weight_tensor.rs": {
+        "bytes": 6498,
+        "sha256": "77c070fb5f42096cf5b4dd13c1ea1c06c7e6b2107389b3ef303fbdb3bf101325"
+      }
+    },
+    "implementation_sha256": "f0703582ca7c2b690c810ad25174cb1ab7631a3fb0a09f8864cb0955114a534f",
+    "ordered_source_files": [
+      "src/mcp/weight_semantic/confidence_gauge.rs",
+      "src/mcp/weight_semantic/b49.rs",
+      "src/mcp/weight_semantic/policy_interval.rs",
+      "src/mcp/weight_semantic/policy_normalized.rs",
+      "src/mcp/weight_policy.rs",
+      "src/mcp/weight_semantic/policy.rs",
+      "src/mcp/weight_semantic/lib.rs",
+      "src/mcp/weight_semantic.rs",
+      "src/mcp/weight_semantic/target_contract.json",
+      "src/mcp/weight_certificate_exact.rs",
+      "src/mcp/weight_tensor.rs",
+      "src/mcp/weight_artifact.rs",
+      "src/mcp/weight_forward.rs",
+      "src/mcp/rea_files.rs",
+      "src/mcp/rea_model.rs",
+      "Cargo.lock"
+    ],
+    "patched_policy_sha256": "89cdc675d0de6ae5389f71a8f919ae7ae5f92a77702927a19231c5ef25d1e3c8",
+    "qualification_append_sha256": "a45e7a7d93a7a90dbdf2a0f3f05675b7704379b7052793535a0cfeb39aa776f9",
+    "reader_main_sha256": "830187e60374e955c7594cf096f4152030759de052ed5658e860c380e78ce60f",
+    "source_commit": "1eaaf500e4cbe026ad17dbe411c2ae59ba6ed414"
+  },
+  "resource": {
+    "cpu_quota_percent": 100,
+    "host": "rog",
+    "memory_max_bytes": 1073741824,
+    "nice": 19,
+    "timeout_seconds": 180
+  },
+  "schema": "hepta.fit53-q147-native-plan.v1",
+  "sealed_at_ns": 1796382737716728100,
+  "sources": {
+    "mcp_transport.py": "d3c3fb76fd3bfb43f243f443d075cb74a10a761e7350d2aeccc06707f1fff824",
+    "native_qualify.py": "1a73e2ebdf14d0fb79b4a0856b5a70a6ca8d426aa993883ac3662fbadcffb4e3"
+  }
+}
