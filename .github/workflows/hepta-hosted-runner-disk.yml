@@ -34,7 +34,8 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-          fetch-depth: 0
+          # Source and driver are this exact commit; no history is consumed.
+          fetch-depth: 1
 
       - name: Prove exact source identity
         shell: bash

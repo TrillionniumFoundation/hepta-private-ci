@@ -146,12 +146,15 @@ async fn tamper_stored_id(
 async fn warmed_expected_ids_still_reject_changed_noncurrent_stored_ids() {
     for entity in [true, false] {
         let temp = TempDir::new().expect("memo directory");
-        let owner = agent_id(195);
+        let owner = agent_id(/*suffix*/ 195);
         let owner_layout = layout(&temp, &owner);
         let store = CognitiveStore::open(&owner_layout).await.expect("store");
         let access = CognitiveAccess::agent_private(owner.clone());
         let facts = facts();
-        let mut receipt = append_agent_history(&store, &access, None, 0, &facts).await;
+        let mut receipt = append_agent_history(
+            &store, &access, /*previous*/ None, /*index*/ 0, &facts,
+        )
+        .await;
         for index in 1..=2 {
             receipt = append_agent_history(&store, &access, Some(&receipt), index, &facts).await;
         }
@@ -163,7 +166,7 @@ async fn warmed_expected_ids_still_reject_changed_noncurrent_stored_ids() {
         tamper_stored_id(
             &store,
             receipt.memory.id.memory_id.as_str(),
-            2,
+            /*revision*/ 2,
             if entity { "spare" } else { "relation" },
             entity,
         )
@@ -244,7 +247,7 @@ async fn actual_rows_keep_owner_scope_and_all_ordered_relation_inputs_distinct()
                 let stored: String = row.get("canonical_entity_id");
                 assert!(memo.entity_matches(&owner, &scope, &key, &stored));
                 assert!(memo.entity_matches(&owner, &scope, &key, &stored));
-                assert!(!memo.entity_matches(&agent_id(198), &scope, &key, &stored));
+                assert!(!memo.entity_matches(&agent_id(/*suffix*/ 198), &scope, &key, &stored));
                 let other_scope = CognitiveScope::WorkspacePrivate {
                     workspace_sha256: workspace("not-this-scope"),
                 };
@@ -263,7 +266,7 @@ async fn actual_rows_keep_owner_scope_and_all_ordered_relation_inputs_distinct()
                 assert!(memo.relation_matches(&owner, &scope, (&from, &relation, &to), &stored));
                 assert!(memo.relation_matches(&owner, &scope, (&from, &relation, &to), &stored));
                 assert!(!memo.relation_matches(
-                    &agent_id(198),
+                    &agent_id(/*suffix*/ 198),
                     &scope,
                     (&from, &relation, &to),
                     &stored
@@ -296,7 +299,7 @@ async fn actual_rows_keep_owner_scope_and_all_ordered_relation_inputs_distinct()
 #[tokio::test]
 async fn valid_history_exceeding_memo_capacity_still_verifies_and_checks_uncached_ids() {
     let temp = TempDir::new().expect("memo budget directory");
-    let owner = agent_id(199);
+    let owner = agent_id(/*suffix*/ 199);
     let owner_layout = layout(&temp, &owner);
     let store = CognitiveStore::open(&owner_layout).await.expect("store");
     let access = CognitiveAccess::agent_private(owner.clone());
@@ -344,9 +347,9 @@ async fn valid_history_exceeding_memo_capacity_still_verifies_and_checks_uncache
     tamper_stored_id(
         &cold,
         receipt.memory.id.memory_id.as_str(),
-        17,
+        /*revision*/ 17,
         "key-16-63",
-        true,
+        /*entity*/ true,
     )
     .await;
     assert!(
