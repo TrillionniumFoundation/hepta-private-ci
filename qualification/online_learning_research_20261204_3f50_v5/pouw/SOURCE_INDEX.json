@@ -1,0 +1,228 @@
+{
+  "schema": "hepta.pouw-outcome-primary-source-review.v1",
+  "status": "PRIMARY_INDEX_PARTIAL_READ_AND_INDEPENDENT_REASONING",
+  "research_scope": [
+    "zkLLMPoT arXiv 2610.08258",
+    "ReplayAudit arXiv 2611.09607",
+    "OpenReview specified hash PDF Probabilistic Audits for Verifiable Training and Outcome Improvement in Decentralized Learning"
+  ],
+  "execution": {
+    "model": false,
+    "training": false,
+    "dataset_download": false,
+    "benchmark": false,
+    "project_tests": false,
+    "cargo": false,
+    "author_code": false
+  },
+  "sources": [
+    {
+      "id": "Z",
+      "url": "https://arxiv.org/abs/2610.08258",
+      "title": "zkLLMPoT: Efficient Zero Knowledge Proof of Training for Large Language Models",
+      "official_index_date": "2026-10-06T12:35:49",
+      "date_precision": "Official search-result metadata; version-specific full bytes unavailable",
+      "read_status": "OFFICIAL_ABSTRACT_INDEX_ONLY",
+      "web_refs": [
+        "turn950943150academia6",
+        "turn259150891academia8",
+        "turn171916862academia0"
+      ],
+      "fulltext_sha256": null,
+      "implementation_commit": null,
+      "supported": [
+        "Committed checkpoint objective through forward evaluation, explicitly not optimization trajectory",
+        "Architecture/weight commitment before auditor challenges",
+        "Operator-level covered-operator timing, sequence length 512; not an independently established end-to-end cost"
+      ],
+      "unverified": [
+        "Complete proof statement and numerical coverage",
+        "Full commitment/proving/loading/communication cost",
+        "Author implementation and tests",
+        "Version history and exact PDF bytes"
+      ]
+    },
+    {
+      "id": "R",
+      "url": "https://arxiv.org/abs/2611.09607",
+      "title": "ReplayAudit: Auditing Outsourced LLM Fine-Tuning via Sealed Records and Selective Replay",
+      "official_index_date": "2026-11-06T15:32:00",
+      "date_precision": "Official search-result metadata; exact paper version bytes unavailable",
+      "read_status": "OFFICIAL_ABSTRACT_INDEX_ONLY",
+      "web_refs": [
+        "turn259150891academia7"
+      ],
+      "fulltext_sha256": null,
+      "implementation_commit": null,
+      "supported": [
+        "Seal before challenge; telemetry-guided stratified interval replay",
+        "Offline at-least-90-percent direct selection calibration on injected-step settings",
+        "Two learning-rate settings report 49 and 67 percent lower median complete-audit wall time; skipped-update setting outside high-anomaly stratum reports 38 percent greater cost"
+      ],
+      "unverified": [
+        "Full checkpoint and prefix bindings",
+        "Exact optimizer/RNG/cursor fields",
+        "Detailed cost decomposition and tolerance",
+        "Adversarial telemetry treatment and worst-case coverage",
+        "Author implementation and tests"
+      ]
+    },
+    {
+      "id": "P_HASH",
+      "url": "https://openreview.net/pdf/4c00f75cdd17df0614e6ab5ae19be35987bb1e78.pdf",
+      "title": "Probabilistic Audits for Verifiable Training and Outcome Improvement in Decentralized Learning",
+      "read_status": "OFFICIAL_INDEX_PAGE_1_AND_PAGE_10_ONLY",
+      "web_refs": [
+        "turn317095406search0",
+        "turn306908364search0",
+        "turn306908364search3",
+        "turn395148631search4"
+      ],
+      "source_url_identifier": "4c00f75cdd17df0614e6ab5ae19be35987bb1e78",
+      "fulltext_sha256": null,
+      "identifier_is_observed_file_sha256": false,
+      "document_label_observed": "Under review as a conference paper at ICLR 2026; anonymous authors",
+      "supported": [
+        "Separate process and outcome audits",
+        "Verification-compute comparison against fully redundant PoL",
+        "Section 5.1 explicitly does not fully quantify prover commitment overhead and notes optimizer-state communication",
+        "Fine-tuning experiment scope, static Byzantine focus, log-loss PoI implementation"
+      ],
+      "unverified": [
+        "Full theorem hypotheses and appendix",
+        "Source implementation",
+        "Total commitment/reveal/replay cost",
+        "Adaptive adversary guarantees"
+      ]
+    },
+    {
+      "id": "P_CURRENT_ID",
+      "url": "https://openreview.net/pdf?id=phXKOiXC4x",
+      "read_status": "OFFICIAL_INDEX_PAGE_2_ONLY",
+      "web_refs": [
+        "turn306908364search1",
+        "turn395148631search5"
+      ],
+      "byte_equivalence_to_P_HASH": "UNVERIFIED",
+      "fulltext_sha256": null,
+      "supported": [
+        "Indexed text describes committed baseline/evaluation root, post-commit sampling, both-model forwards, predeclared test",
+        "Indexed factorization requires independent analysis of conditional statistical and committee assumptions"
+      ],
+      "not_claimed": [
+        "This current ID is exactly the same PDF revision as P_HASH",
+        "The complete theorem or implementation has been reviewed"
+      ]
+    },
+    {
+      "id": "AUTHOR_LINK_Z",
+      "url": "https://zhaisf.github.io/",
+      "read_status": "AUTHOR_PUBLICATION_ENTRY_READ",
+      "web_refs": [
+        "turn227621323view2"
+      ],
+      "scope": "zkLLMPoT publication entry and paper link; no author-code link observed at that entry"
+    },
+    {
+      "id": "AUTHOR_FIRST_Z",
+      "url": "https://liang-junkai.github.io/",
+      "read_status": "AUTHOR_HOME_PAGE_LINK_CHECK",
+      "web_refs": [
+        "turn171916862view0"
+      ],
+      "scope": "No pinned zkLLMPoT implementation established from this lookup; not a repository-absence proof"
+    }
+  ],
+  "access_failures": [
+    {
+      "url": "https://arxiv.org/abs/2610.08258",
+      "ref": "turn867857700view0",
+      "outcome": "Internal Error; URL not accessible via this tool",
+      "http_status": "UNKNOWN"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.09607",
+      "ref": "turn867857700view1",
+      "outcome": "Internal Error; URL not accessible via this tool",
+      "http_status": "UNKNOWN"
+    },
+    {
+      "url": "https://arxiv.org/html/2610.08258v1",
+      "ref": "turn855181487view0",
+      "outcome": "Internal Error; URL not accessible via this tool",
+      "http_status": "UNKNOWN"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.09607v1",
+      "ref": "turn855181487view1",
+      "outcome": "Internal Error; URL not accessible via this tool",
+      "http_status": "UNKNOWN"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2610.08258",
+      "ref": "turn855181487view2",
+      "outcome": "Internal Error; URL not accessible via this tool",
+      "http_status": "UNKNOWN"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2611.09607",
+      "ref": "turn855181487view3",
+      "outcome": "Internal Error; URL not accessible via this tool",
+      "http_status": "UNKNOWN"
+    },
+    {
+      "url": "https://openreview.net/pdf/4c00f75cdd17df0614e6ab5ae19be35987bb1e78.pdf",
+      "ref": "turn867857700view2",
+      "outcome": "Redirected to official browser verification challenge; no PDF read"
+    },
+    {
+      "url": "https://openreview.net/pdf?id=phXKOiXC4x",
+      "ref": "turn227621323view0",
+      "outcome": "Official browser verification challenge; no PDF read"
+    },
+    {
+      "url": "https://openreview.net/forum?id=phXKOiXC4x",
+      "ref": "turn227621323view1",
+      "outcome": "Official browser verification challenge; no forum content read"
+    }
+  ],
+  "lookup_boundary": {
+    "engine": "system1",
+    "query_batches": 8,
+    "search_queries": 26,
+    "direct_open_requests": 11,
+    "technical_sources_used": "Primary only",
+    "github_implementation": "No author-attributed pinned implementation established by bounded name/code searches and author publication links. No claim that none exists.",
+    "excluded_technical_sources": [
+      "paperpeel.com",
+      "pith.science",
+      "arxiv-troller.com",
+      "arxivlens.com",
+      "opentrain.ai",
+      "scirate.com",
+      "proxy domains",
+      "third-party paper-digest pages"
+    ],
+    "ssrn": "Author-posted abstract discovered, but not used as equivalent bytes or a substitute for the specified OpenReview version."
+  },
+  "independent_analysis": {
+    "not_author_claims": [
+      "Checkpoint-forward proof cannot distinguish identical checkpoint acquisition histories",
+      "Telemetry sealing does not independently validate sampling inputs",
+      "Replay work depends on actual checkpoint-to-boundary intervals",
+      "State-transition perturbation bound under explicitly assumed Lipschitz constants",
+      "Finite evaluation improvement estimand, log-loss domain and metric-unit requirements",
+      "Conditional committee/statistical probability composition",
+      "Resource-work accounting distinct from wall-time critical path"
+    ],
+    "execution": "Pure derivation; no arithmetic/test/model program run"
+  },
+  "local_hepta_source_context": {
+    "commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+    "review": "/tmp/hepta-circuit-runtime-independent-review-3f50-v1/REVIEW.json",
+    "review_sha256": "0460d4acfc1ef47e972fce7f30e62b74b06374c2c67802226913f7c66de750b7",
+    "v2_addendum": "/tmp/hepta-circuit-runtime-independent-review-3f50-v1/V2_PRECISION_ADDENDUM.json",
+    "v2_addendum_sha256": "5d961fddf40d9b83a8526064d80d63b940e1df3f51493b8db17fb943ef682b9c",
+    "project_tests_run": false
+  }
+}

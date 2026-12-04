@@ -1,0 +1,59 @@
+{
+  "schema": "hepta-root-onehot-formation-independent-review-v1",
+  "status": "SOURCE_ONLY_NO_IDENTIFIED_STATIC_BLOCKER",
+  "parent": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+  "manifest_sha256": "bbde9a3e658c8bdb94337c28207c8353cc0f8f4579e572f221cf71e6dd22acb8",
+  "patch_sha256": "46f98424f09bc9df010e6dccf3dfb3d300bf3b69f8c56fb46d2da6603a049a69",
+  "read_scope": "Complete9685-byte diff, complete implementation notes, original ridge production file and solver, complete original action-only test file, actual parent test imports/IdentityEncoder/sample/plan.",
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+      "before": {
+        "bytes": 16648,
+        "sha256": "b93056ee5e798f062678f223521d50c57f8edc1839f5bc0f7025c9385857b509",
+        "git_blob": "cf02e265626b5677796f86f569d16b6558987222"
+      },
+      "after": {
+        "bytes": 17873,
+        "sha256": "45c71c981ca35ebfcdc1c14a77c6024d953d11245eeada6125480e0cf7735e3d",
+        "git_blob": "71d482c53b4747c5778bbece06c682e6da1fe95f"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_action_only_tests.rs",
+      "before": {
+        "bytes": 3563,
+        "sha256": "558ab9d8d763d1f2ba746417dac1d8e34ae27b907ab71cca49048b80d57ff3c0",
+        "git_blob": "ecd793dfaf3cdbea77dfb09cf882c830f7d8c731"
+      },
+      "after": {
+        "bytes": 10101,
+        "sha256": "99b3435bc28442d4991b104920c67d95233ee14924c0c00ae6cbb973a435936b",
+        "git_blob": "34516284443b17f18314c00c92427f3d75e0bfe0"
+      }
+    }
+  ],
+  "exact_patch_reconstruction": {
+    "exit_code": 0,
+    "fuzz": 0,
+    "offset": 0,
+    "all_after_bytes_equal": true
+  },
+  "formation_conditions": [
+    "ActionOnly validated exact onehot, finite bounded Q24, unit weight, same supported binary64 rounding environment.",
+    "Same original sample order and lower-triangle multiply/add sequence; symmetry copies identical original pair result.",
+    "RHS ticks at every partial sum bounded by2^35, zero-target omission creates no nonzero contribution; signed-zero caveat remains explicit.",
+    "Parent/weighted Retained expressions and accumulation order retained; no arbitrary reassociation or weighted symmetry claim."
+  ],
+  "analytic_review": [
+    "Balanced n=256 and lambda=n gives varying block I+vvT with v=(1,1/Q,8), constant block I+ccT with c=(1,1). Labelled solutions±v/[2(1+norm(v)^2)] and c/6.",
+    "Unlabelled prior(.5,.25) gives(.25,0) in the constant block; null coordinate prior and nonaction channels remain unchanged.",
+    "For two samples±a and lambda1, weights±a/(1+2a²), bias1/3; integer rational roundings in the authored tests are independent of Gram/Cholesky.",
+    "Original integer budget n256,p65,k16=2073825 terms and86320B; tests really call fitter at boundary and minus1. This direct fitter shape is not the32-total-row/15-action adapter bound."
+  ],
+  "budget_contract": "Old accepted request set and receipt budget quantities remain conservative full-formation bounds. No measured-instruction, billing, credit or wall-time benefit inferred.",
+  "native_pending": "Exact source original formatter, complete Neuron package and actual ignored-parent discovery, then original scoped fix/finalfmt. No old qualification inherited.",
+  "root_rust_or_model_execution": false,
+  "new_test_definitions": 2,
+  "test_status": "NOT_RUN"
+}

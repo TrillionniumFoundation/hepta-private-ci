@@ -1,0 +1,420 @@
+{
+  "schema": "hepta.numeric-complexity-read-scope.v1",
+  "status": "SOURCE_ONLY_MATH_NO_PROJECT_EXECUTION",
+  "upstream_commit": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+  "source_index_sha256": "afd0b8d1753f640981a52d08a42271d12946441a0dc4028d5ef400030504364b",
+  "notes": [
+    "Some full/selected reads preceded transient directory reset and are retained in conversation; every reselected source body was then independently rehashed against exact fixed-commit metadata.",
+    "Identity-only paths are included for dependency/reference context, not asserted as complete semantic review.",
+    "Test names and bodies are source evidence, not new PASS or proof for all legal inputs."
+  ],
+  "neuron": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_action_head.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "identity_checked": true,
+      "semantic_read": "selected_blocks",
+      "scope": {
+        "ranges": [
+          "135-215"
+        ],
+        "focus": [
+          "actual integer inference",
+          "constructor limits/constant declarations also located"
+        ]
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_artifact.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+      "identity_checked": true,
+      "semantic_read": "selected_blocks",
+      "scope": {
+        "ranges": [
+          "1-471"
+        ],
+        "focus": [
+          "plan/receipt",
+          "validation",
+          "full fit/formation/freeze",
+          "holdout"
+        ]
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_solver.rs",
+      "identity_checked": true,
+      "semantic_read": "full",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_targets.rs",
+      "identity_checked": true,
+      "semantic_read": "full",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_tests.rs",
+      "identity_checked": true,
+      "semantic_read": "selected_blocks",
+      "scope": {
+        "read_test_bodies": [
+          "correlated_equal_diagonals_fail_the_full_matrix_condition_check",
+          "exact_solver_budget_boundaries_and_parameter_delta_are_enforced",
+          "largest_admitted_feature_and_row_counts_work_but_wider_heads_reject"
+        ]
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_action_only_tests.rs",
+      "identity_checked": true,
+      "semantic_read": "full",
+      "scope": {
+        "read_test_bodies": [
+          "one_hot_fit_freezes_nonzero_readouts_and_cold_scores_only_actions"
+        ]
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_action_only_statistics.rs",
+      "identity_checked": true,
+      "semantic_read": "full",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_action_only_statistics_tests.rs",
+      "identity_checked": true,
+      "semantic_read": "selected_blocks",
+      "scope": {
+        "read_test_bodies": [
+          "disjoint_action_moments_match_per_row_fit_and_real_cold_readout",
+          "same_parent_with_reordered_actions_or_changed_recipe_cannot_merge"
+        ]
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_action_only_source_set.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_action_only_subtraction_tests.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_statistics.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs",
+      "identity_checked": true,
+      "semantic_read": "full",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_statistics_tests.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_subtraction_tests.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_certificate.rs",
+      "identity_checked": true,
+      "semantic_read": "full",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_certificate_tests.rs",
+      "identity_checked": true,
+      "semantic_read": "selected_blocks",
+      "scope": {
+        "read_test_bodies": [
+          "exact_zero_and_incompatible_candidate_or_lambda_are_unambiguous"
+        ]
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_action_only_certificate.rs",
+      "identity_checked": true,
+      "semantic_read": "full",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_action_only_certificate_tests.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_retention.rs",
+      "identity_checked": true,
+      "semantic_read": "full",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_retention_tests.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update.rs",
+      "identity_checked": true,
+      "semantic_read": "full",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_data.rs",
+      "identity_checked": true,
+      "semantic_read": "full",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_action.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_action_tests.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_action_only_tests.rs",
+      "identity_checked": true,
+      "semantic_read": "selected_blocks",
+      "scope": {
+        "read_test_bodies": [
+          "action_only_proposal_keeps_full_readout_cost_and_exact_replay",
+          "action_only_rejects_real_feature_drift_despite_frozen_parameters",
+          "one_hot_retention_refuses_wrong_action_even_when_squared_error_improves"
+        ]
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_request.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_statistics.rs",
+      "identity_checked": true,
+      "semantic_read": "full",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_statistics_tests.rs",
+      "identity_checked": true,
+      "semantic_read": "selected_blocks",
+      "scope": {
+        "read_test_bodies": [
+          "merged_moments_propose_with_solver_only_budget_and_exact_replay",
+          "moments_binding_refuses_changed_content_context_and_withdrawn_rows",
+          "moments_proposal_domain_is_separate_and_replays_only_exact_request",
+          "moments_retention_failure_is_retained_without_refitting"
+        ]
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_tests.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_training.rs",
+      "identity_checked": true,
+      "semantic_read": "selected_blocks",
+      "scope": {
+        "ranges": [
+          "88-212"
+        ],
+        "focus": [
+          "admit full input/authority/persist sequence",
+          "permit.run repeat authority, propose, completion persist"
+        ]
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_training_types.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_training_material.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_training_storage.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_training_codec.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_training_completion.rs",
+      "identity_checked": true,
+      "semantic_read": "identity_or_name_index_only",
+      "scope": {}
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "identity_checked": true,
+      "semantic_read": "selected_blocks",
+      "scope": {
+        "focus": [
+          "Q24 bound and actual input/output identity/generation validation"
+        ]
+      }
+    }
+  ],
+  "adapter": [
+    {
+      "path": "native_cell_training.rs",
+      "read_scope": "1-345: material/select/re-read/numerical binding/same-sample functions",
+      "status": "stage-b-prefmt-v2 source only"
+    },
+    {
+      "path": "native_cell_training_owner.rs",
+      "read_scope": "1-221: executor slots/prepare/start/readback; no complete authority implementation review claimed",
+      "status": "stage-b-prefmt-v2 source only"
+    },
+    {
+      "path": "native_cell_input.rs",
+      "read_scope": "20-89 and190-217: fixed64 profile and actual identity driver",
+      "status": "stage-b-prefmt-v2 source only"
+    }
+  ],
+  "read_existing_test_bodies": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_tests.rs",
+      "name": "correlated_equal_diagonals_fail_the_full_matrix_condition_check",
+      "definition_line": 197,
+      "source_body_read": true,
+      "executed_by_this_audit": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_tests.rs",
+      "name": "exact_solver_budget_boundaries_and_parameter_delta_are_enforced",
+      "definition_line": 224,
+      "source_body_read": true,
+      "executed_by_this_audit": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_tests.rs",
+      "name": "largest_admitted_feature_and_row_counts_work_but_wider_heads_reject",
+      "definition_line": 426,
+      "source_body_read": true,
+      "executed_by_this_audit": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_action_only_tests.rs",
+      "name": "one_hot_fit_freezes_nonzero_readouts_and_cold_scores_only_actions",
+      "definition_line": 5,
+      "source_body_read": true,
+      "executed_by_this_audit": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_action_only_statistics_tests.rs",
+      "name": "disjoint_action_moments_match_per_row_fit_and_real_cold_readout",
+      "definition_line": 181,
+      "source_body_read": true,
+      "executed_by_this_audit": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_action_only_statistics_tests.rs",
+      "name": "same_parent_with_reordered_actions_or_changed_recipe_cannot_merge",
+      "definition_line": 260,
+      "source_body_read": true,
+      "executed_by_this_audit": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_certificate_tests.rs",
+      "name": "exact_zero_and_incompatible_candidate_or_lambda_are_unambiguous",
+      "definition_line": 240,
+      "source_body_read": true,
+      "executed_by_this_audit": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_action_only_tests.rs",
+      "name": "action_only_proposal_keeps_full_readout_cost_and_exact_replay",
+      "definition_line": 75,
+      "source_body_read": true,
+      "executed_by_this_audit": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_action_only_tests.rs",
+      "name": "action_only_rejects_real_feature_drift_despite_frozen_parameters",
+      "definition_line": 174,
+      "source_body_read": true,
+      "executed_by_this_audit": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_action_only_tests.rs",
+      "name": "one_hot_retention_refuses_wrong_action_even_when_squared_error_improves",
+      "definition_line": 205,
+      "source_body_read": true,
+      "executed_by_this_audit": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_statistics_tests.rs",
+      "name": "merged_moments_propose_with_solver_only_budget_and_exact_replay",
+      "definition_line": 41,
+      "source_body_read": true,
+      "executed_by_this_audit": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_statistics_tests.rs",
+      "name": "moments_binding_refuses_changed_content_context_and_withdrawn_rows",
+      "definition_line": 93,
+      "source_body_read": true,
+      "executed_by_this_audit": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_statistics_tests.rs",
+      "name": "moments_proposal_domain_is_separate_and_replays_only_exact_request",
+      "definition_line": 118,
+      "source_body_read": true,
+      "executed_by_this_audit": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_statistics_tests.rs",
+      "name": "moments_retention_failure_is_retained_without_refitting",
+      "definition_line": 160,
+      "source_body_read": true,
+      "executed_by_this_audit": false
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "hepta-training-stage-b-source-reconstruction-v2",
+  "source_manifest_sha256": "6d9bbd3be21581e0fec3a92438575bb948524fc62f88ea90c36e790c74910c8a",
+  "status": "SOURCE_RECONSTRUCTION_ONLY_NOT_NATIVE",
+  "files": 12,
+  "only_changed_from_v1": [
+    "codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs"
+  ],
+  "all_authoring_equal_frozen": true,
+  "command": [
+    "/usr/bin/git",
+    "-c",
+    "core.hooksPath=/dev/null",
+    "-c",
+    "core.fsmonitor=false",
+    "-C",
+    "/tmp/hepta-cell-audit-3f50/training-async-owner-source-v1/stage-b-prefmt-v2-reconstruction",
+    "apply",
+    "--verbose",
+    "--whitespace=nowarn",
+    "/tmp/hepta-cell-audit-3f50/training-async-owner-source-v1/stage-b-prefmt-v2/SOURCE_DIFF.patch"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Checking patch codex-rs/hepta-infer-worker-host/Cargo.toml...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_app_server.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_cell_input.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_cell_material_tests.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_cell_training.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_cell_training_authorization.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_cell_training_test_support.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_plain_replay.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs...\nApplied patch codex-rs/hepta-infer-worker-host/Cargo.toml cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_app_server.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_cell_input.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_cell_material_tests.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_cell_training.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_cell_training_authorization.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_cell_training_test_support.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_plain_replay.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs cleanly.\n",
+  "fuzz": 0,
+  "offset": 0,
+  "all_target_bytes_equal": true
+}

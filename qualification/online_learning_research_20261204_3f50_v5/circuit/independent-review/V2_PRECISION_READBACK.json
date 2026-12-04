@@ -1,0 +1,29 @@
+{
+  "schema": "hepta-diloco-report-v2-precision-delta-readback-v1",
+  "v1": {
+    "path": "/workspace/scratch/3f50abfcc071/cell-diloco-circuit-independent-review-v1/REPORT_V1_RECONSTRUCTED_EXACT.md",
+    "bytes": 29223,
+    "sha256": "33307dd4b39dc4eab2c920b1bc1c034496162bf57cb6ada613cf86d0bf303d56",
+    "git_blob": "f65774f7e427990fdcbbf0a969b4dc7b42311894"
+  },
+  "v2": {
+    "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/CIRCUIT_COMMUNICATION_ALIGNMENT_AND_GROWTH.zh-CN.md",
+    "bytes": 29558,
+    "sha256": "0424ca2d8c04a944977b2015a06419adef0b0974af474c4a09d0e6a2f2add2f8",
+    "git_blob": "b5ce185094f503812e0dcd79c85a9aeb5cc346e7"
+  },
+  "v1_independently_read_in_full_before_change": true,
+  "v2_read_scope": "Two changed paragraphs; other bytes independently shown equal by exact reversal to the previously observed V1 SHA.",
+  "replacements": [
+    {
+      "v2": "Google DeepMind 的 Decoupled DiLoCo 和 MaxText 的 streaming DiLoCo 提供了稀疏同步的两类工程证据。P3 官方 Figure 2 前两个资源图明确使用模拟训练，准确性图使用真实训练；P4 则说明了通过 tc 限制带宽的实际受控网络实验。两者仍使用本地 BP，必须保留各自模型、设备与测量条件，不能把模拟资源图写成跨个人节点的实测加速。[P3][P4]",
+      "v1": "Google DeepMind 的 Decoupled DiLoCo 和 MaxText 的 streaming DiLoCo 证明了在指定模型、数据中心设备和受控链路下减少同步暴露成本是有价值的工程方向。它们仍使用本地 BP；大模型、高带宽设备岛和实际网络实验的条件必须保留。[P3][P4]"
+    },
+    {
+      "v2": "在满足该等相关协方差可行条件且分母为正时，对应 n_eff=n/[1+(n−1)ρ]。n>1 的极端负相关边界 ρ=−1/(n−1) 使均值方差为零，此时这个有限有效样本数表达式未定义，可按极限记为无穷；它不是通常用户轨迹的假设。这是均值估计恒等式，不是 LLM scaling law。它说明大量高度相关的重复教师输出，可能远不如同样数量的独立新信息；不能从网络成员数直接推出有效训练规模。",
+      "v1": "在满足该等相关协方差可行条件时，对应 n_eff=n/[1+(n−1)ρ]。这是均值估计恒等式，不是 LLM scaling law。它说明大量高度相关的重复教师输出，可能远不如同样数量的独立新信息；不能从网络成员数直接推出有效训练规模。"
+    }
+  ],
+  "conclusion": "Both requested precision notes are addressed; no new source or mathematical claim introduced.",
+  "source_identity_race": "Initial review writer expected V1 at the live path and refused on assertion after the author advanced it to V2. No REVIEW.json was written by that failed attempt. Original write_review.py is preserved; this V2 writer binds exact reconstructed V1 and separately records V2."
+}

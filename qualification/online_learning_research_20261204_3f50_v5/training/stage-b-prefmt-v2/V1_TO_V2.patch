@@ -1,0 +1,42 @@
+diff --git a/codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs b/codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs
+--- a/codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs
+@@ -6,6 +6,7 @@
+ use codex_hepta_neuron::CellActionHeadBindingV1;
+ use codex_hepta_neuron::CellHeadTrainingErrorV1 as TrainingError;
+ use codex_hepta_neuron::CellHeadTrainingStatusV1;
++use codex_hepta_neuron::CellUpdateOutcomeV1;
+ use std::sync::atomic::AtomicUsize;
+ use std::sync::atomic::Ordering;
+ 
+@@ -97,6 +98,30 @@
+     assert_eq!(completion.attempt.parent_retention_evaluations_attempted, 1);
+     assert_eq!(completion.attempt.candidate_retention_evaluations_attempted, 1);
+     assert_eq!(completion.attempt.authority, codex_hepta_types::AuthorityPosture::DENY_ALL);
++    // The original fitter emits Candidate only after its full retention gate;
++    // entering fit or durably recording an error/NoUpdate is insufficient here.
++    let CellUpdateOutcomeV1::Candidate(candidate) = completion.attempt.result.as_ref()
++        .map_err(|_| "expected an actual fitted candidate after the original retention gate")?
++    else { return Err("expected a changed fitted candidate, not NoUpdate".into()); };
++    let artifact = completion.artifact.as_ref().ok_or("missing actual fitted artifact")?;
++    let bytes = artifact.to_bytes()?;
++    let parent = profile.parent().head();
++    let head = artifact.head();
++    let action_weights = parent.action_width() * parent.input_width();
++    assert!(!candidate.changed_parameters.is_empty());
++    assert_ne!(
++        (&head.weights_q24()[..action_weights], &head.bias_q24()[..parent.action_width()]),
++        (&parent.weights_q24()[..action_weights], &parent.bias_q24()[..parent.action_width()]),
++        "a new generation or digest alone is not a numerical parameter update",
++    );
++    assert_ne!(bytes, profile.parent().to_bytes()?);
++    assert_eq!(candidate.candidate_artifact_digest, Digest32::of_bytes(&bytes));
++    assert_eq!(candidate.candidate_generation, prepared.request.candidate_generation);
++    assert_eq!(head.generation(), prepared.request.candidate_generation);
++    assert_eq!(head.weights_q24()[action_weights..], parent.weights_q24()[action_weights..]);
++    assert_eq!(head.bias_q24()[parent.action_width()..], parent.bias_q24()[parent.action_width()..]);
++    assert_eq!(head.abstain_threshold_q24(), parent.abstain_threshold_q24());
++    assert_eq!(candidate.authority, codex_hepta_types::AuthorityPosture::DENY_ALL);
+     assert!(matches!(outcome.history, Ok(CellHeadTrainingStatusV1::Completed { .. })));
+     assert_eq!(prepared.calls.load(Ordering::SeqCst), 2);
+     let first = NativeFiniteTrainingReadbackV1::Finished(outcome.clone());

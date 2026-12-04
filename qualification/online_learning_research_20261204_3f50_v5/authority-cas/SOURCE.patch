@@ -1,0 +1,236 @@
+--- a/codex-rs/hepta-contracts/src/authority_lease.rs
++++ b/codex-rs/hepta-contracts/src/authority_lease.rs
+@@ -396,15 +396,16 @@
+                 }
+             }
+             Some(current) => {
++                if expected_revision.checked_add(1) != Some(lease.revision) {
++                    return Err(AuthorityLeaseError::RevisionMismatch);
++                }
+                 if current == &lease {
+                     return Ok(AuthorityLeaseReadV1 {
+                         lease,
+                         store_revision: state.store_revision,
+                     });
+                 }
+-                if current.revision != expected_revision
+-                    || lease.revision != expected_revision.saturating_add(1)
+-                {
++                if current.revision != expected_revision {
+                     return Err(AuthorityLeaseError::RevisionMismatch);
+                 }
+             }
+@@ -470,7 +471,7 @@
+         }
+         let mut state = self.lock_state()?;
+         if let Some(existing) = state.revocations.get(lease_id) {
+-            if existing.lease_revision == expected_revision.saturating_add(1)
++            if expected_revision.checked_add(1) == Some(existing.lease_revision)
+                 && existing.reason_sha256 == reason_sha256
+             {
+                 return Ok(receipt(existing, expected_revision));
+@@ -1739,3 +1740,7 @@
+ #[cfg(all(test, any(unix, windows)))]
+ #[path = "authority_lease_entry_clock_tests.rs"]
+ mod entry_clock_tests;
++
++#[cfg(all(test, unix))]
++#[path = "authority_lease_retry_tests.rs"]
++mod retry_tests;
+--- /dev/null
++++ b/codex-rs/hepta-contracts/src/authority_lease_retry_tests.rs
+@@ -0,0 +1,194 @@
++//! CAS predecessor regressions through the durable administrative owner.
++//! High-revision fixtures seed only the otherwise unreachable arithmetic edge;
++//! they do not claim that a real deployment completed 2^64 prior transitions.
++
++use super::*;
++use pretty_assertions::assert_eq;
++use std::os::unix::fs::PermissionsExt;
++
++#[derive(Debug)]
++struct FixedClock;
++
++impl AuthorityClock for FixedClock {
++    fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
++        Ok(2_000)
++    }
++}
++
++fn fixture(revision: u64) -> (AuthorityLeaseRegistry, tempfile::TempDir, AuthorityLease) {
++    let directory = tempfile::tempdir().expect("temporary owner directory");
++    std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))
++        .expect("owner-only directory");
++    let registry = AuthorityLeaseRegistry::open_state_dir_with_clock(
++        directory.path(),
++        "cas-retry-owner".into(),
++        AuthorityLeaseFrontier::for_empty_epoch(7).expect("initial frontier"),
++        Arc::new(FixedClock),
++    )
++    .expect("open original owner");
++    let mut lease = AuthorityLease {
++        schema_version: LEASE_SCHEMA_VERSION,
++        lease_id: "cas-retry-lease".into(),
++        authority_epoch: 7,
++        revision: 1,
++        binding: AuthorityLeaseBinding {
++            principal_id: "agent-one".into(),
++            operation_class: "cell.action-only.fit.v1".into(),
++            destination_id: "hepta-neuron.cell-head-training".into(),
++            scope_sha256: [2; 32],
++            payload_sha256: [3; 32],
++        },
++        issued_at_unix_ms: 1_000,
++        expires_at_unix_ms: 30_000,
++    };
++    registry
++        .put_lease(lease.clone(), /*expected_revision*/ 0)
++        .expect("create real initial lease");
++    if revision != 1 {
++        // Test-only boundary seed. Persist a consistent owner image before the
++        // public transitions under test; no production helper or grant path.
++        let mut state = registry.lock_state().expect("fixture state");
++        let mut next = state.clone();
++        next.store_revision = next_revision(state.store_revision).expect("fixture frontier");
++        next.leases
++            .get_mut(&lease.lease_id)
++            .expect("created lease")
++            .revision = revision;
++        registry
++            .persist_or_fence(&mut state, next)
++            .expect("persist numerical boundary fixture");
++        lease.revision = revision;
++    }
++    (registry, directory, lease)
++}
++
++#[test]
++fn exact_lease_retry_requires_its_predecessor_after_creation_replacement_and_reopen() {
++    let (registry, directory, initial) = fixture(/*revision*/ 1);
++    let created = registry
++        .read_lease(&initial.lease_id)
++        .expect("read initial lease")
++        .expect("initial lease exists");
++    let created_frontier = registry.frontier().expect("initial frontier");
++    assert_eq!(
++        registry.put_lease(initial.clone(), /*expected_revision*/ 0),
++        Ok(created.clone())
++    );
++    for wrong_predecessor in [1, 2, u64::MAX] {
++        assert_eq!(
++            registry.put_lease(initial.clone(), wrong_predecessor),
++            Err(AuthorityLeaseError::RevisionMismatch)
++        );
++        assert_eq!(registry.frontier(), Ok(created_frontier));
++        assert_eq!(registry.read_lease(&initial.lease_id), Ok(Some(created.clone())));
++    }
++
++    let mut successor = initial.clone();
++    successor.revision = 2;
++    successor.binding.payload_sha256 = [4; 32];
++    let replaced = registry
++        .put_lease(successor.clone(), /*expected_revision*/ 1)
++        .expect("actual replacement");
++    let replaced_frontier = registry.frontier().expect("replacement frontier");
++    assert_eq!(
++        registry.put_lease(successor.clone(), /*expected_revision*/ 1),
++        Ok(replaced.clone())
++    );
++    for wrong_predecessor in [0, 2, u64::MAX] {
++        assert_eq!(
++            registry.put_lease(successor.clone(), wrong_predecessor),
++            Err(AuthorityLeaseError::RevisionMismatch)
++        );
++        assert_eq!(registry.frontier(), Ok(replaced_frontier));
++    }
++    drop(registry);
++
++    let reopened = AuthorityLeaseRegistry::open_state_dir_with_clock(
++        directory.path(),
++        "cas-retry-owner".into(),
++        replaced_frontier,
++        Arc::new(FixedClock),
++    )
++    .expect("reopen original owner with actual frontier");
++    assert_eq!(
++        reopened.put_lease(successor.clone(), /*expected_revision*/ 1),
++        Ok(replaced.clone())
++    );
++    assert_eq!(
++        reopened.put_lease(successor, /*expected_revision*/ 2),
++        Err(AuthorityLeaseError::RevisionMismatch)
++    );
++    assert_eq!(
++        reopened.put_lease(initial.clone(), /*expected_revision*/ 0),
++        Err(AuthorityLeaseError::RevisionMismatch)
++    );
++    assert_eq!(reopened.frontier(), Ok(replaced_frontier));
++    assert_eq!(reopened.read_lease(&initial.lease_id), Ok(Some(replaced)));
++}
++
++#[test]
++fn maximal_lease_revision_rejects_saturated_replacement_without_changing_state() {
++    let (registry, _directory, parent) = fixture(/*revision*/ u64::MAX - 1);
++    let mut final_lease = parent;
++    final_lease.revision = u64::MAX;
++    let final_read = registry
++        .put_lease(final_lease.clone(), /*expected_revision*/ u64::MAX - 1)
++        .expect("last representable successor");
++    let frontier = registry.frontier().expect("final frontier");
++    assert_eq!(
++        registry.put_lease(final_lease.clone(), /*expected_revision*/ u64::MAX - 1),
++        Ok(final_read.clone())
++    );
++    assert_eq!(
++        registry.put_lease(final_lease.clone(), /*expected_revision*/ u64::MAX),
++        Err(AuthorityLeaseError::RevisionMismatch)
++    );
++    let mut changed = final_lease.clone();
++    changed.binding.payload_sha256 = [5; 32];
++    assert_eq!(
++        registry.put_lease(changed, /*expected_revision*/ u64::MAX),
++        Err(AuthorityLeaseError::RevisionMismatch)
++    );
++    assert_eq!(registry.frontier(), Ok(frontier));
++    assert_eq!(registry.read_lease(&final_lease.lease_id), Ok(Some(final_read)));
++}
++
++#[test]
++fn maximal_revocation_retry_keeps_the_original_predecessor() {
++    let (registry, directory, lease) = fixture(/*revision*/ u64::MAX - 1);
++    let first = registry
++        .revoke(&lease.lease_id, /*expected_revision*/ u64::MAX - 1, [9; 32])
++        .expect("last representable revocation");
++    assert_eq!(first.lease_revision, u64::MAX);
++    let frontier = registry.frontier().expect("revoked frontier");
++    let revoked = registry.read_revocation(&lease.lease_id).expect("read tombstone");
++    assert_eq!(
++        registry.revoke(&lease.lease_id, /*expected_revision*/ u64::MAX - 1, [9; 32]),
++        Ok(first.clone())
++    );
++    assert_eq!(
++        registry.revoke(&lease.lease_id, /*expected_revision*/ u64::MAX, [9; 32]),
++        Err(AuthorityLeaseError::Revoked)
++    );
++    assert_eq!(registry.frontier(), Ok(frontier));
++    assert_eq!(registry.read_revocation(&lease.lease_id), Ok(revoked.clone()));
++    drop(registry);
++
++    let reopened = AuthorityLeaseRegistry::open_state_dir_with_clock(
++        directory.path(),
++        "cas-retry-owner".into(),
++        frontier,
++        Arc::new(FixedClock),
++    )
++    .expect("cold reopen of actual revocation");
++    assert_eq!(
++        reopened.revoke(&lease.lease_id, /*expected_revision*/ u64::MAX - 1, [9; 32]),
++        Ok(first)
++    );
++    assert_eq!(
++        reopened.revoke(&lease.lease_id, /*expected_revision*/ u64::MAX, [9; 32]),
++        Err(AuthorityLeaseError::Revoked)
++    );
++    assert_eq!(reopened.frontier(), Ok(frontier));
++    assert_eq!(reopened.read_revocation(&lease.lease_id), Ok(revoked));
++}

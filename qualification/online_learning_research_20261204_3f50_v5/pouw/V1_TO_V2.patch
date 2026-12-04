@@ -1,0 +1,11 @@
+--- POUW_OUTCOME_REVIEW_V1.zh-CN.md
++++ POUW_OUTCOME_REVIEW_V2.zh-CN.md
+@@ -14,7 +14,7 @@
+ | [ReplayAudit，arXiv 2611.09607](https://arxiv.org/abs/2611.09607) | 官方摘要描述先封存记录，再依 loss 变化和更新范数分层抽样，从已封存 checkpoint 独立重放区间。 | 未抽中区间、整个前缀的来源、封存者的权威和实际任务改善，都不能仅由该摘要中的局部一致性命题推出。 |
+ | [Probabilistic Audits，指定 OpenReview PDF](https://openreview.net/pdf/4c00f75cdd17df0614e6ab5ae19be35987bb1e78.pdf) | 原索引区分过程审计与 PoI；PoI 的已实现效用指标为 log-loss。§5.1 明示范围和成本缺口。 | 不能将一个固定指标的改善等同于通用能力、安全、跨用户收益或训练成本已经全部验证。 |
+ 
+-版本不能混用：两个 arXiv 日期分别来自官方摘要元数据的 2026-10-06、2026-11-06；本次没有取得可逐字固定的论文版本，所以不把 `v1` 请求成功与否当成版本身份。OpenReview 的 hash 路径是用户指定的来源标识，**不是本次实际 PDF 文件的 SHA-256**。官方另一个入口 [phXKOiXC4x](https://openreview.net/pdf?id=phXKOiXC4x) 的 page 2 索引描述冻结 baseline/evaluation root、随后双模型前向和预先指定检验；它与指定 hash PDF 的字节同版关系未获验证。下文统计推导是本次独立分析，不冒充已核该文的完整定理。
++版本不能混用：两个 arXiv 日期分别来自官方摘要元数据的 2026-10-06、2026-11-06；本次没有取得可逐字固定的论文版本，所以不把 `v1` 请求成功与否当成版本身份。OpenReview 的 hash 路径是本次固定的来源标识，**不是本次实际 PDF 文件的 SHA-256**。官方另一个入口 [phXKOiXC4x](https://openreview.net/pdf?id=phXKOiXC4x) 的 page 2 索引描述冻结 baseline/evaluation root、随后双模型前向和预先指定检验；它与指定 hash PDF 的字节同版关系未获验证。下文统计推导是本次独立分析，不冒充已核该文的完整定理。
+ 
+ ## 2. “训练证明”必须先说明证明关系
+ 

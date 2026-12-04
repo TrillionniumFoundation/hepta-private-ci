@@ -1,0 +1,60 @@
+--- draft
++++ final
+@@ -1,6 +1,6 @@
+ # 真实 Cell head 求解成本、共享结构与可实施优化边界
+ 
+-状态：**固定源码与数学审查；没有运行 Rust、模型、仓库测试或性能基准；没有修改生产源码。** 本文以已发布提交 `113391e5bb2a6e11f70c9f3fd8f470ab622f3acc` 的 Neuron 为数值基准。32 行有限样本 adapter 是另一个冻结的 `stage-b-prefmt-v2` 候选，状态仍为 `SOURCE_ONLY_NOT_FORMATTED_NOT_COMPILED_NOT_RUN`，不能把它的调用接线算作 113391 已发布或已执行行为。
++状态：**固定源码与数学审查；没有运行 Rust、模型、仓库测试或性能基准；固定基线及 A/B 冻结源未改。** 本文以已发布提交 `113391e5bb2a6e11f70c9f3fd8f470ab622f3acc` 的 Neuron 为数值基准。32 行有限样本 adapter 是另一个冻结的 `stage-b-prefmt-v2` 候选，状态仍为 `SOURCE_ONLY_NOT_FORMATTED_NOT_COMPILED_NOT_RUN`，不能把它的调用接线算作 113391 已发布或已执行行为。后续获准的单位权重形成优化仅写入独立候选目录，另行记录，尚未格式化/编译/运行。
+ 
+ ## 1. 先给结论
+ 
+@@ -144,13 +144,13 @@
+ 2. 每个样本仅累计其唯一非零 one-hot 目标对应的 RHS；其他 RHS 保持原来的零贡献语义。
+ 3. 保留同一个原 solver、condition/residual 门、Q24 冻结、完整 artifact 编码/冷解码、原参数差和所有保持接受条件。
+ 
+-在当前有限 Q24 输入、单位权重、通常的 IEEE binary64 运算语义下，对称乘积交换不改变实数乘积；零目标不会带来新的非零贡献。这给出一个具体可审的等价方向，但实现仍须保留求和顺序、符号零/舍入边界与支持平台的实际数值语义，不能只根据数学对称性改成任意 BLAS/reassociation。[S1][S2]
++在当前有限 Q24 输入、单位权重、通常的 IEEE binary64 运算语义下，对称乘积交换后产生相同舍入结果；再按相同样本顺序累加，才能得到相同对称元素。one-hot RHS 的非零贡献就是原 Q24 feature，其任意部分和 tick 的绝对值至多 `256×8Q=2^35`，在加 prior 前可被 binary64 精确表示。实现仍须保留求和顺序、符号零/舍入边界与支持平台的实际数值语义，不能只根据数学对称性改成任意 BLAS/reassociation。[S1][S2]
+ 
+ **不应将同一变换未经论证套到 weighted retention**：原计算顺序是 `(weight * zi) * zj`，与交换 `i/j` 后先舍入 `weight * zj` 的顺序不同；对任意 FP64 weight，其对称数学目标不保证逐 bit 对称形成结果。[S1][S8]
+ 
+ 仅按原 dot-term 口径，单位 one-hot 路径的形成项由 `np(p+k)` 变成 `n[p(p+1)/2+p]`，此外仍需标签检查、镜像拷贝和索引工作。对上表两例，新形成项均为 68,510，相对原完整 solver 预算差分别为 66,495 和 92,690（约 8.95% 和 10.55%）。这不是全部 CPU 指令减少比例，更不是端到端时间提升。保留旧预算可以作为保守上界；如需改变公开 receipt 数值/计费解释，必须单独审核合同及 exact-boundary tests，不能顺便重定义“已执行工作”。
+ 
+-必要而有意义的验证应针对原 profile：真实 one-hot fit 的 artifact/receipt 数值与原参考路径一致、边界正负 Q24/消去/符号零、原 condition 拒绝与 exact budget 边界、cold artifact、保持 argmax 与 value/uncertainty 不变。不要用 mirror 实现生成预期值；原真实测试与独立固定参考是基础。本文未实现或运行该候选。
++必要而有意义的验证应针对原 profile：真实 one-hot fit 的 artifact/receipt 数值与原参考路径一致（不要求耗时相同）、边界正负 Q24/消去/符号零、原 condition 拒绝与 exact budget 边界、cold artifact、保持 argmax 与 value/uncertainty 不变。不要用 mirror 实现生成预期值；原真实测试与独立固定参考是基础。独立候选位于 `/workspace/scratch/3f50abfcc071/neuron-onehot-formation-source-v1/prefmt-v1`：仅两源文件，并新增两个使用解析有理数预期的真实 fitter/cold-load 测试定义；它仍是 SOURCE_ONLY，本文没有执行它。
+ 
+ ## 7. Dual solve：适合该小批量，但不是原 profile 的直接替身
+ 
+@@ -182,7 +182,7 @@
+ - FP64 中两条计算图不逐 bit 等价；即使实数解相同，也可能导致最后 Q24 参数、最大参数差、保持输出及 argmax 不同。
+ - 现有 exact certificate 只在显式 `λ=L/Q` 域给出 affine-SUM ridge 目标差的上界，且检查实际量化候选。它不是任意 `f64 λ` 的证书，不是原 Q24 inference 损失、未见任务表现或使用许可的证书。[S9]
+ 
+-因此可实施路线是一个明确版本化数值 profile，保持同一真实输入/父模型/来源/保持门，并为新分解诊断给出可审的保守误差界。没有这些补充，不应把 dual 结果贴回原 profile 标签或借原 solver 测试资格。
++现有 certificate 内核报告 `kp(p+2)` 个整数 residual products 和 `kp` 个 bound squares，提供了一个具体可复用的目标差验证部件；不能把这个不同目标的证明误称为已经通过原 inverse diagnostic。因此可实施路线是一个明确版本化数值 profile，保持同一真实输入/父模型/来源/保持门，并为新分解诊断给出可审的保守误差界。没有这些补充，不应把 dual 结果贴回原 profile 标签或借原 solver 测试资格。
+ 
+ ## 8. 低秩更新与跨代复用的实际限制
+ 
+@@ -201,11 +201,12 @@
+ | `cell_head_ridge_tests::correlated_equal_diagonals_fail_the_full_matrix_condition_check` | 对角相同仍可能病态；不能改成只检查对角 |
+ | `cell_head_ridge_tests::exact_solver_budget_boundaries_and_parameter_delta_are_enforced` | 恰好预算可过，少一 byte/term 拒绝；参数差不裁剪 |
+ | `cell_head_ridge_tests::largest_admitted_feature_and_row_counts_work_but_wider_heads_reject` | 真正构造 64 维/256 行并拒绝 65 维；这是 fitter 边界，不能代替 adapter 32 总量 |
+-| action-only fit/update/statistics 原模块 | full frozen readout、真实 feature 漂移、aggregate SSE 改善仍不得掩盖原正确动作退化、精确 replay、失败 attempt 保留 |
+-| statistics/certificate 原模块 | 相同 parent/context、真实 row 撤回、integer moments、量化候选的目标证书与不兼容 λ 拒绝 |
++| `one_hot_fit_freezes_nonzero_readouts_and_cold_scores_only_actions`；`action_only_proposal_keeps_full_readout_cost_and_exact_replay`；`action_only_rejects_real_feature_drift_despite_frozen_parameters`；`one_hot_retention_refuses_wrong_action_even_when_squared_error_improves` | 已完整读对应四个原测试体：真实 cold readout、漂移、aggregate SSE 掩盖回退、精确 replay 与失败留存 |
++| `disjoint_action_moments_match_per_row_fit_and_real_cold_readout`；`same_parent_with_reordered_actions_or_changed_recipe_cannot_merge`；`cell_head_update_statistics_tests.rs` 的四个原用例 | 已读对应六个测试体；包含向实际下一代 cold head 重用旧 moments 被拒绝，以及撤回行与完整 rows 必须同时一致 |
++| `exact_zero_and_incompatible_candidate_or_lambda_are_unambiguous` | 已完整读原测试体；合法零 bound、λ 范围、generation/encoder/宽度/frozen tail 不兼容拒绝 |
+ | training journal 原模块 | 原 admission 前持久化、两授权 cut、冷态不重 fit、完成记录验证 |
+ 
+-其中前三项本审查已完整读相应测试体；其余还需按恢复后的精确源码补齐名称与读取范围索引，不能把目录存在称为测试通过。后续若实现窄优化，最小资格应是同一准确候选源上的原 Neuron package 门及必要新反例，由唯一 runner 排队，不因这是“小改”绕过现有门。
++本审查实际完整读了上述 14 个测试体，精确函数名和定义位置在 `READ_SCOPE.json`；training journal 测试在本轮只定位名称，没有重复全审其全部 fixture。所有这些仍是源码证据，不能把目录存在或曾读测试称为执行通过。后续窄优化的最小资格应是同一准确候选源上的原 Neuron package 门及必要新反例，由唯一 runner 排队，不因这是“小改”绕过现有门。
+ 
+ ## 10. 来源索引与当前证据范围
+ 
+@@ -219,5 +220,6 @@
+ - [S8] 固定 [cell_head_retention.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/113391e5bb2a6e11f70c9f3fd8f470ab622f3acc/codex-rs/hepta-neuron/src/cell_head_retention.rs)，blob `5e29a67e82988a59b27ef330eed8e2964782e165`。
+ - [S9] 固定 [cell_head_ridge_certificate.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/113391e5bb2a6e11f70c9f3fd8f470ab622f3acc/codex-rs/hepta-neuron/src/cell_head_ridge_certificate.rs) 与 [cell_head_action_only_certificate.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/113391e5bb2a6e11f70c9f3fd8f470ab622f3acc/codex-rs/hepta-neuron/src/cell_head_action_only_certificate.rs)。
+ - [A1/A2] 冻结候选 `stage-b-prefmt-v2` manifest SHA256 `6d9bbd3be21581e0fec3a92438575bb948524fc62f88ea90c36e790c74910c8a`。两生产源 `native_cell_training.rs` / `native_cell_training_owner.rs` 分别是 blob `01bda31bbf6b9c6f9d3e3d2f861795a0d20bfb36` / `b1c4857e9737df0930ecedd1ddc653f3e2a2cc9f`；独立恢复与逐字身份见本目录 `ADAPTER_SOURCE_IDENTITY.json`。
+-
+-最初曾逐 blob 核对 38 份 Neuron 源（348,251 B），旧身份表 SHA256 `d305ae9201e8197ea56773d70c0769bc4b6ad556f4e6ba89fee09df318dfa0be`。临时目录重置后，四份原 GET 从会话原响应恢复，其他原件正由团队统一按固定 113391 树恢复。报告不把这个恢复当作新的代码执行或新的资格测试；本目录保留新恢复身份，与旧表不冒称同一字节文件。
++- [A3] 同一冻结候选的 `native_cell_input.rs`，blob `09cfca97838a121bc18015e985517748ac22f1ec`；第 28 行 WIDTH=64、第 64 行实际 parent.width 检查与真实 identity driver 已读并核，见 `ADAPTER_WIDTH_PROFILE_IDENTITY.json`。这证明当前具体 finite profile 的宽度，不是所有未来 encoder 的统一上限。
++
++最初曾逐 blob 核对 38 份 Neuron 源（348,251 B），旧身份表 SHA256 `d305ae9201e8197ea56773d70c0769bc4b6ad556f4e6ba89fee09df318dfa0be`。临时目录重置后，四份原 GET 从会话原响应恢复，团队随后按固定 113391 完整恢复 165 blobs/1,642,155 B，并重算 Neuron tree `5086f880351f43359b0e18888112e884d6a67ba4`（完整读回 SHA256 `76f6c9047c6ccfd614c7cd0763143fcd2bf17fa626f1533389903866309ab2cb`）。本目录现在独立重新选定并核对 38 份实际分析/测试上下文源，共 326,459 B，索引 SHA256 `afd0b8d1753f640981a52d08a42271d12946441a0dc4028d5ef400030504364b`。这是清楚声明的新范围，不冒称已重建丢失旧 manifest 的同一字节。`READ_SCOPE.json` 分开全文、局部、仅身份/名称读取；恢复和静态算术均不产生原生资格。

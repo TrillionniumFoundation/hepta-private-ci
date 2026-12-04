@@ -1,0 +1,430 @@
+{
+  "schema": "hepta-diloco-circuit-independent-review-v1",
+  "reviewer": "/root/cell_audit",
+  "status": "INDEPENDENT_SOURCE_AND_MATHEMATICAL_REVIEW_COMPLETE",
+  "conclusion": "No blocking error identified in the report claims within the explicitly read scope. Two narrow precision clarifications are recommended; neither changes the main engineering or mathematical conclusions.",
+  "report": {
+    "path": "/workspace/scratch/3f50abfcc071/cell-diloco-circuit-independent-review-v1/REPORT_V1_RECONSTRUCTED_EXACT.md",
+    "bytes": 29223,
+    "sha256": "33307dd4b39dc4eab2c920b1bc1c034496162bf57cb6ada613cf86d0bf303d56",
+    "git_blob": "f65774f7e427990fdcbbf0a969b4dc7b42311894"
+  },
+  "execution": {
+    "third_party_python_imported_or_executed": false,
+    "numerical_experiment_or_fraction_script_rerun": false,
+    "model_training_or_teacher_calls": false,
+    "cargo_rustfmt_bazel_native_tests": false,
+    "production_or_candidate_source_modified": false,
+    "allowed_actions": [
+      "read fixed source and reports",
+      "verify exact file/Git identities",
+      "independent algebraic reasoning",
+      "read original official articles",
+      "write this independent review"
+    ]
+  },
+  "author_source": {
+    "repository": "ethxin0011/DiLoCoMoE_Parallelism",
+    "commit": "7b397c94ac5b10ab21430bee39bb1af5c4a0af7b",
+    "tree": "c3e655290d10f9ca8bba6e15b5ad1a0e8835dcc0",
+    "index": {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/SOURCE_IDENTITIES_FULL_READ_V2.json",
+      "bytes": 4630,
+      "sha256": "5e830850a4326d982c1325f62310b6aa30e3ee63f38face9825db48e145bfb40",
+      "git_blob": "b68eb4fb052dc7bda334d3a8849bba37cd6abf55"
+    },
+    "files": [
+      {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/source/LICENSE",
+        "bytes": 1067,
+        "sha256": "bbe317cc3a4533b6cef30781df53817634a48cd29aff1cc2d0d5762655d51825",
+        "git_blob": "ca370fdfe6eaac97346f6239ff6a7e0ec867c9d6",
+        "repository_path": "LICENSE",
+        "independent_read_scope": "FULL_BODY_READ"
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/source/README.md",
+        "bytes": 11249,
+        "sha256": "8f31b7f3f63b26ab98325577cd951d3525b6ad402a3c538cfe227ff1f1abf42b",
+        "git_blob": "3108006277cffdd528ddcba3c9f09c4a91d8de9d",
+        "repository_path": "README.md",
+        "independent_read_scope": "FULL_BODY_READ"
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/source/src/config.py",
+        "bytes": 5101,
+        "sha256": "002cb9425d0537810925672620f8bb2534b07f71172290ee5cab2ae0040b7c2d",
+        "git_blob": "3950bd9fc8f1e45cd24346843a880f9f9bb4c4ee",
+        "repository_path": "src/config.py",
+        "independent_read_scope": "FULL_BODY_READ"
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/source/src/data.py",
+        "bytes": 1734,
+        "sha256": "aaa256915099d6bb92f5adcc57856ba8d2aed080faf9ec23a220a35b2521a2f6",
+        "git_blob": "fd4d0f814788e4fa6992941d2d66e2dc0029833a",
+        "repository_path": "src/data.py",
+        "independent_read_scope": "FULL_BODY_READ"
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/source/src/data_prep.py",
+        "bytes": 5795,
+        "sha256": "04ac1764cb9977e08bba3766748acd9d7136670a432fdb7b1f3ee94b23b83c89",
+        "git_blob": "f86597891a356cf470b539f8c848a1256ecb428d",
+        "repository_path": "src/data_prep.py",
+        "independent_read_scope": "FULL_BODY_READ"
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/source/src/diloco_trainer.py",
+        "bytes": 19908,
+        "sha256": "503f5f959f377258c457ba9e8f713103d6ce9807cdd4bdcd6f201c4f1ef601d7",
+        "git_blob": "e75e77449424cc21c332d352d5e44a4ce140241f",
+        "repository_path": "src/diloco_trainer.py",
+        "independent_read_scope": "FULL_BODY_READ"
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/source/src/metrics.py",
+        "bytes": 3039,
+        "sha256": "bb10c99064ac0bd8171ffe429de3a4853a16e21850fc4243227660c3f787129a",
+        "git_blob": "0275232aad9eace656f91a584f076e7bf9ad6180",
+        "repository_path": "src/metrics.py",
+        "independent_read_scope": "FULL_BODY_READ"
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/source/src/model.py",
+        "bytes": 10065,
+        "sha256": "1b20d1a13fbe1d21ef399ed673a5ba9152b82ab65c87c9308bea28b791e7e673",
+        "git_blob": "e1cda5576b86d9f37a994eb63fce42a23e1509c9",
+        "repository_path": "src/model.py",
+        "independent_read_scope": "FULL_BODY_READ"
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/source/src/grid.py",
+        "bytes": 3474,
+        "sha256": "b6ac191dee433458a09c885d3e99e6b3e2ecc874ffdfdd8425138fa1d3887438",
+        "git_blob": "4f0c080e4cc33536933615de1727720305606824",
+        "repository_path": "src/grid.py",
+        "independent_read_scope": "FULL_BODY_READ"
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/source/results/A_all_runs_with_settings.csv",
+        "bytes": 4715,
+        "sha256": "95d3b6913d2d41ae8cbca6eb48acdae245a2ea9b16d1aafac43018611760eab2",
+        "git_blob": "29e01f5b2d3646a87dc84f3f5bf86e4491dd8d3e",
+        "repository_path": "results/A_all_runs_with_settings.csv",
+        "independent_read_scope": "FULL_BODY_READ"
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/source/results/C_schedules_merge_bias.csv",
+        "bytes": 1773,
+        "sha256": "72fe444e8879f07ecd38dfc04afb30597b48ee315ce0a53227866413cbb5de92",
+        "git_blob": "9fe171b5706870a87ae3a236dfbd4e268cc3cee4",
+        "repository_path": "results/C_schedules_merge_bias.csv",
+        "independent_read_scope": "FULL_BODY_READ"
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/source/results/B_moe_penalty.csv",
+        "bytes": 649,
+        "sha256": "c7562376ae51e741ce37a9f140e3019d2790932448d1f9dce60b041c32b66c08",
+        "git_blob": "0457dbf5c5535abcef2967f03c83f9496763e350",
+        "repository_path": "results/B_moe_penalty.csv",
+        "independent_read_scope": "FULL_BODY_READ"
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/source/results/E_two_vs_four_workers.csv",
+        "bytes": 384,
+        "sha256": "cdbaa532ca7e5ab0f3dab7b323e7949636d4c5d8647c6c4d7749c56d4efdd4a9",
+        "git_blob": "73b0816e9d3bcf0267a8c03d7313801e453c6ee2",
+        "repository_path": "results/E_two_vs_four_workers.csv",
+        "independent_read_scope": "FULL_BODY_READ"
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/source/results/I_outer_lr_check.csv",
+        "bytes": 248,
+        "sha256": "54fdc03159ace7ee85b538d157d20f3a991d300cabfc9ff7699193a3ce13d905",
+        "git_blob": "1b1b9daab05705e5a4780318dc64ba734dec24e8",
+        "repository_path": "results/I_outer_lr_check.csv",
+        "independent_read_scope": "FULL_BODY_READ"
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/source/results/run_status_and_data.txt",
+        "bytes": 423,
+        "sha256": "fc1a17973d77d4447439dade9e7f394e5aadacee928bdf536f9fa9fe42f9fbe7",
+        "git_blob": "e25560d725889293cc2cb8ffc216034b2723a725",
+        "repository_path": "results/run_status_and_data.txt",
+        "independent_read_scope": "FULL_BODY_READ"
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/source/src/paper_digest.py",
+        "bytes": 7930,
+        "sha256": "8ce83013990c9cc9018c7e3bc3d5eaeb68a917e5d5fe8f6bac9fd467547e21a6",
+        "git_blob": "03fad576f99653b4d2bc6f2beb87bb7b86c81179",
+        "repository_path": "src/paper_digest.py",
+        "independent_read_scope": "FULL_BODY_READ"
+      }
+    ],
+    "read_limit": "All 16 selected bodies were independently read in full. This does not claim full repository, storage.py/cpu_eval.py/analyze.py, or complete arXiv paper review."
+  },
+  "source_findings": [
+    {
+      "id": "S1",
+      "claim": "Author workload is sequential local simulation, with ordinary local BP and a shared initial parameter coordinate system.",
+      "evidence": [
+        "src/diloco_trainer.py",
+        "src/config.py",
+        "src/data.py",
+        "src/grid.py"
+      ],
+      "assessment": "All workers reside on one selected CUDA device and are stepped in a Python loop. Each copies the initial state dict. Local AdamW/backward and outer SGD/Nesterov are explicit. The same token corpus with distinct RNG streams does not demonstrate independently trained heterogeneous teachers or user distributions."
+    },
+    {
+      "id": "S2",
+      "claim": "Active parameter count does not determine actual FLOPs or complete memory/latency cost.",
+      "evidence": [
+        "src/model.py",
+        "src/config.py"
+      ],
+      "assessment": "The configured total is 78,305,280 parameters. Active non-embedding count is 16,539,264, which explains the approximately 17M label; including the tied embedding/output matrix gives 35,837,952. Expert dispatch pads all experts to the largest token count. The full vocabulary output projection, attention and router remain additional costs. Chunking bounds temporary logits storage without eliminating those operations."
+    },
+    {
+      "id": "S3",
+      "claim": "CSV communication is a projected send-byte quantity, not measured WAN traffic.",
+      "evidence": [
+        "src/paper_digest.py",
+        "results/A_all_runs_with_settings.csv",
+        "results/C_schedules_merge_bias.csv"
+      ],
+      "assessment": "The exporter uses parameter-count times four bytes times scheduled merge count. It does not account for all receive/broadcast, protocol, checkpoint or optimizer traffic, nor measure actual distributed transport. The report labels these values accordingly."
+    },
+    {
+      "id": "S4",
+      "claim": "Timing and specialization metrics require their actual definitions.",
+      "evidence": [
+        "src/diloco_trainer.py",
+        "src/metrics.py",
+        "src/data_prep.py"
+      ],
+      "assessment": "The tok_s interval is reset before the current merge/probe/snapshot work; the next interval can include the preceding overhead. DONE wall excludes prior preparation and later offline evaluation. norm_mi is I(top1 expert; token bucket)/H(expert), with top-255 validation-token-frequency buckets plus an other bucket. It is not a broad semantic-expertise proof."
+    },
+    {
+      "id": "S5",
+      "claim": "The reported MoE penalties and schedule tradeoffs have narrow, correct meanings.",
+      "evidence": [
+        "results/A_all_runs_with_settings.csv",
+        "results/B_moe_penalty.csv",
+        "results/C_schedules_merge_bias.csv",
+        "results/I_outer_lr_check.csv"
+      ],
+      "assessment": "The 0.019-0.033 values are MoE-gap minus dense-gap, not total MoE deterioration. Full H256 has reported loss 4.0642 and projected send 7.5173GB, versus expert-slow H64 loss 4.1418 and 13.7618GB; this is an actual published-CSV dominance example. No author experiment was reproduced by this reviewer."
+    }
+  ],
+  "mathematical_review": [
+    {
+      "id": "M1",
+      "result": "Expert permutation counterexample is valid.",
+      "derivation": "For experts (x,-x) and router logits (x,-x), hard top-1 returns |x|. Simultaneously swapping experts and logits preserves that function. Coordinate-wise averaging the swapped parameter arrays gives zero experts/logits; any tie choice still yields zero. Squared error at x=±1 is 1, versus zero for either original. This refutes naive coordinate averaging, not all aligned merge methods."
+    },
+    {
+      "id": "M2",
+      "result": "Bilinear gauge counterexample is valid.",
+      "derivation": "(u,v)=(2,1/2) and (1/2,2) both give uv=1. Their parameter mean is (5/4,5/4), giving 25/16. Functional equivalence alone does not fix coordinates."
+    },
+    {
+      "id": "M3",
+      "result": "The byte comparison and current n≤31 bound are correct under the stated layout.",
+      "derivation": "p=65,k=2: triangular Gram has 2145 values and cross term has 130, so 2275×8=18200B. A 64-feature/two-target row is 66×8=528B, with 34 rows=17952B and 35 rows=18480B. MAX_ROWS=32 counts training plus nonempty retention, so at most31 training rows=16368B. Actual full i128 arrays require (4225+130)×16=69680B. Identity/authorization/protocol costs and representation precision are separate, as the report states."
+    },
+    {
+      "id": "M4",
+      "result": "The single-row stats privacy counterexample is valid.",
+      "derivation": "With z_last=1, G_i,last=z_i and C_last,j=y_j. It recovers these numbers, not necessarily the original prompt under a noninvertible encoder. The report retains that distinction."
+    },
+    {
+      "id": "M5",
+      "result": "The serial RPC arithmetic and assumptions are consistent.",
+      "derivation": "Each request costs 20ms +8192/100000000s, each compute10µs. Sixty-four serial requests give1.28588288s. One request plus all64 computations gives0.02072192s. Pure computation is0.00064s. Equal1024B fused payload and serial/no overlap are stated assumptions, not measurements."
+    },
+    {
+      "id": "M6",
+      "result": "Equicorrelated mean variance formula is valid; n_eff needs a degenerate-boundary qualification.",
+      "derivation": "Var(mean)=σ²[n+n(n−1)ρ]/n². For n>1, covariance feasibility allows −1/(n−1)≤ρ≤1. Finite n_eff=n/[1+(n−1)ρ] needs a positive denominator; at the lower boundary the mean variance is zero and n_eff is infinite only by convention. This is unrelated to a model scaling law."
+    },
+    {
+      "id": "M7",
+      "result": "Mixture log-loss inequality is valid with the stated common output space and normalized positive weights.",
+      "derivation": "p_mix≥w_k p_k implies −log p_mix≤−log p_k+log(1/w_k). It gives no free distillation, hidden-probability access or zero-inference-cost guarantee. The report states those restrictions."
+    },
+    {
+      "id": "M8",
+      "result": "Existing solver already shares a factorization across outputs.",
+      "derivation": "The actual113391 solve builds one factor before inverse diagnostics and before the rhs loop. Subsequent output solves reuse it. Numerical tolerances, Q24 freezing and retention acceptance cannot be removed based on a real-number identity."
+    }
+  ],
+  "circuit_review": {
+    "commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+    "files": [
+      {
+        "path": "/workspace/scratch/3f50abfcc071/cell-diloco-circuit-independent-review-v1/source/codex-rs/hepta-automation/src/circuit_v2.rs",
+        "bytes": 71172,
+        "sha256": "13a6c3b082710655e0317e77db679416a113f3adc4d9ee00c0e19799f88f24bf",
+        "git_blob": "c519558a37ebf595cd0a537de3441f6a58de18a8",
+        "repository_path": "codex-rs/hepta-automation/src/circuit_v2.rs",
+        "independent_read_scope": [
+          [
+            327,
+            590,
+            "V1 conversion, validation shape, same-round planning"
+          ],
+          [
+            647,
+            851,
+            "Fleet, Decision, Join and completion reference checks"
+          ],
+          [
+            942,
+            1581,
+            "register, read, start, claim, complete, store verification and fence predicates"
+          ]
+        ]
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/cell-diloco-circuit-independent-review-v1/source/codex-rs/hepta-automation/src/neural_circuit.rs",
+        "bytes": 22208,
+        "sha256": "228984f2072e97f19db0d135390f9f67f8fc28b9c0c92088fb9c0017edbdd9e5",
+        "git_blob": "e9a492aad2a5caf4d72ea73cee3f947f4c505843",
+        "repository_path": "codex-rs/hepta-automation/src/neural_circuit.rs",
+        "independent_read_scope": [
+          [
+            1,
+            100,
+            "module contract and original node fields"
+          ],
+          [
+            327,
+            386,
+            "structural successor and TaskFlow conversion"
+          ]
+        ]
+      },
+      {
+        "path": "/workspace/scratch/3f50abfcc071/cell-diloco-circuit-independent-review-v1/source/codex-rs/hepta-automation/migrations/0021_neural_circuit_v2.sql",
+        "bytes": 3175,
+        "sha256": "c39dcad3308f08cc1afcf5f955b62c0578b17862d681529e025445672f5b06ad",
+        "git_blob": "8e2dbcc138ba16dceb6de78e805533b1fa7d1b88",
+        "repository_path": "codex-rs/hepta-automation/migrations/0021_neural_circuit_v2.sql",
+        "independent_read_scope": "FULL_BODY_READ"
+      }
+    ],
+    "actual_new_read_scope": "Three exact files fetched read-only and verified independently. Selected full functions in two Rust files and complete migration were read; this reviewer does not claim the prior five-file/130400B complete root audit.",
+    "invariant": "For API-produced committed states with no direct external database modification, start creates one ready; claim only changes ready to claimed; a fresh completion removes one claimed and inserts at most one ready in the same BEGIN IMMEDIATE transaction; exit removes it; exact replay inserts none. Thus0≤U≤1 per run, without restricting concurrency across distinct runs.",
+    "precision_conditions": [
+      "No-ready None occurs after terminal, Fleet-time and fence checks. A newly updated in-memory fence is not persisted by that branch.",
+      "Exact completed replay still requires the matching run fence, then bypasses the fresh-completion time/liveness checks. It does not authorize another external effect.",
+      "A budget/validation failure before commit does not commit the tentative completion. A returned commit I/O error alone does not prove absence of a durable commit."
+    ],
+    "shape_and_authority": "Source checks port schema identities, bounded local topology/references, choice and fence. Public Fleet/Decision/Join references are not an external AuthorityLeaseVerifier or a proof that numerical work/tool effects occurred. A delayed feedback-only non-exit graph is not rejected merely for lacking an exit; budget refusal is not an automatic terminal transition. V1 successor checking and V2 registration/conversion have distinct contracts; conversion does not preserve max_attempts/wait_timeout fields."
+  },
+  "numeric_and_adapter_sources": [
+    {
+      "path": "/tmp/hepta-cell-audit-3f50/neuron-113391-exact-baseline-recovery-v1/source/codex-rs/hepta-neuron/src/cell_head_ridge_solver.rs",
+      "bytes": 4576,
+      "sha256": "497212819309c8d414ea7842be8d10de93e2ddbcb67f9c4da89307d0150a96e9",
+      "git_blob": "908c1139c2ea63806400596bea9eb122740a37ca",
+      "source_commit": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+      "independent_read_scope": "FULL_BODY_READ: one Cholesky, inverse diagnostics and all output solves"
+    },
+    {
+      "path": "/tmp/hepta-cell-audit-3f50/neuron-113391-exact-baseline-recovery-v1/source/codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs",
+      "bytes": 14660,
+      "sha256": "5113e8fe157177e7c475e2e859cfc82c5d82c338555c06492648db5327bae49b",
+      "git_blob": "63b06db259c00b80874bef94c0efe1a615f18ffc",
+      "source_commit": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+      "independent_read_scope": "lines 1-150: full i128 arrays, row identities, exact accumulation and subtraction preconditions"
+    },
+    {
+      "path": "/tmp/hepta-cell-audit-3f50/neuron-113391-exact-baseline-recovery-v1/source/codex-rs/hepta-neuron/src/cell_head_training.rs",
+      "bytes": 8162,
+      "sha256": "0601eccec8e1cfc186b1d9edce2fd6be90c3cb7d279346167f9b3cbeeda75988",
+      "git_blob": "bf32d9bed5dc17f08ba5a697eec1671d27cb8d9e",
+      "source_commit": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+      "independent_read_scope": "lines 85-130: full-row durable admission and authorization entry"
+    },
+    {
+      "path": "/tmp/hepta-cell-audit-3f50/training-async-owner-source-v1/stage-b-prefmt-v2/source/codex-rs/hepta-infer-worker-host/src/native_cell_training.rs",
+      "bytes": 15636,
+      "sha256": "cddab8c8d3a509ce9162fdeed18a01d9b3786ea6bc61529b8f6ba442a1ca4aab",
+      "git_blob": "01bda31bbf6b9c6f9d3e3d2f861795a0d20bfb36",
+      "independent_read_scope": "lines 21-43 and 112-140: MAX_ROWS and actual owner material admission",
+      "qualification": "Stage B frozen v2 SOURCE_ONLY; no fmt/compile/test inferred"
+    }
+  ],
+  "historical_review_records": [
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/pouw-outcome-v1/recovered/circuit/REVIEW.json",
+      "bytes": 6357,
+      "sha256": "0460d4acfc1ef47e972fce7f30e62b74b06374c2c67802226913f7c66de750b7",
+      "git_blob": "6c0fb35ffd2cc3632a48c011cd1896d02d1993ec"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/pouw-outcome-v1/recovered/circuit/V2_PRECISION_ADDENDUM.json",
+      "bytes": 1154,
+      "sha256": "5d961fddf40d9b83a8526064d80d63b940e1df3f51493b8db17fb943ef682b9c",
+      "git_blob": "cba1713b95cf3304115576338e9c637659d8522e"
+    }
+  ],
+  "existing_exact_results": {
+    "file": {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/diloco-moe-v1/ALIGNMENT_AND_TRANSPORT_EXACT_RESULTS.json",
+      "bytes": 2040,
+      "sha256": "e7fbcf211bdeac13e52d3f1bd22435cdda8f91b09e5b6d5a2dd062995d7853f4",
+      "git_blob": "069491b45068fd5a11827b14682e92527683a83e"
+    },
+    "read_in_full": true,
+    "executed_again": false,
+    "boundary": "Original Fraction output is supporting prior arithmetic evidence, not a new reviewer experiment or native/model test."
+  },
+  "official_source_checks": [
+    {
+      "url": "https://arxiv.org/html/2612.01273v1",
+      "source_ref": "turn855456166view0",
+      "scope": "Retrieved initial paper/abstract context, not independently read complete paper; selected author code is the principal independently full-read evidence."
+    },
+    {
+      "url": "https://deepmind.google/blog/decoupled-diloco/",
+      "source_ref": "turn230135064view0",
+      "scope": "Full article body observed. Figure2 first two resource charts are simulated training; the article separately reports real model experiments and a multi-region training run. Do not relabel the whole source as simulation."
+    },
+    {
+      "url": "https://developers.googleblog.com/distributed-llm-training-across-metros-streaming-diloco-in-maxtext/",
+      "source_ref": "turn230135064view1",
+      "scope": "Full article body observed. Actual two-TPU-slice tc network shaping is separate from the analytical roofline examples and reported MoE loss runs. No results are Hepta measurements."
+    }
+  ],
+  "recommended_precision_notes": [
+    {
+      "id": "P1",
+      "severity": "NON_BLOCKING_PRECISION",
+      "location": "section4.3",
+      "text": "If resource charts are summarized, explicitly distinguish P3 simulated bandwidth/goodput charts from its separately reported real training and P4 controlled-network measurements. Current report quotes no speedup and is not contradicted; this avoids later escalation."
+    },
+    {
+      "id": "P2",
+      "severity": "MINOR_MATHEMATICAL_BOUNDARY",
+      "location": "section7 n_eff",
+      "text": "State 1+(n−1)ρ>0 for the finite n_eff expression, or define n_eff=∞ at the zero-variance boundary. Keep it a mean-estimation identity, not a learning-capacity law."
+    }
+  ],
+  "v2_precision_addendum": {
+    "path": "/workspace/scratch/3f50abfcc071/cell-diloco-circuit-independent-review-v1/V2_PRECISION_READBACK.json",
+    "bytes": 2923,
+    "sha256": "89d37569b5f29ba5308bcda619a251b7bf9129742b0455ce241f5da3910f2411",
+    "git_blob": "46fab41f02751754cf791b026327e852e9985439"
+  },
+  "not_qualified_by_this_review": [
+    "Third-party35-run reproduction, WAN benchmark, convergence or foundation-model quality",
+    "Complete Circuit numerical execution integration, external authority issuance or full-workspace callers",
+    "Stage A/B compilation, test discovery, native success, candidate adoption or production ModelUpdate grant",
+    "HIA job terminal result, backend equivalence, speed or total training cost",
+    "DUST/WeightCode/WSP/SkillVec source bodies not part of this independent16-file review"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "bilinear_coordinate_mean_output": "25/16",
+  "declared_serial_rpc_example": {
+    "assumptions": "All operations serialized on one critical path; equal declared payload per RPC; no measured latency or scheduler/owner costs.",
+    "cells": 64,
+    "link_mbit_per_second": 100,
+    "local_cell_us": 10,
+    "network_free_compute_seconds": 0.00064,
+    "payload_bytes_per_rpc": 1024,
+    "per_cell_rpc_seconds": 1.28588288,
+    "rpc_latency_ms": 20,
+    "single_fused_rpc_seconds": 0.02072192
+  },
+  "measured_native_or_network_performance": false,
+  "model_or_third_party_code_executed": false,
+  "own_arithmetic_wall_seconds": 0.00042162800673395395,
+  "permutation_counterexample": [
+    {
+      "model_a": "2",
+      "model_b": "2",
+      "unmatched_parameter_average": "0",
+      "x": "-2"
+    },
+    {
+      "model_a": "1",
+      "model_b": "1",
+      "unmatched_parameter_average": "0",
+      "x": "-1"
+    },
+    {
+      "model_a": "1",
+      "model_b": "1",
+      "unmatched_parameter_average": "0",
+      "x": "1"
+    },
+    {
+      "model_a": "2",
+      "model_b": "2",
+      "unmatched_parameter_average": "0",
+      "x": "2"
+    }
+  ],
+  "schema": "hepta-circuit-coordinate-and-communication-own-exact-check-v1",
+  "single_row_statistics_reveal_features": [
+    "3/8",
+    "1/4"
+  ],
+  "single_row_statistics_reveal_targets": [
+    "1",
+    "0"
+  ],
+  "statistics_payload_model": {
+    "actual_adapter_maximum_training_rows_given_nonempty_retention": 31,
+    "excludes": [
+      "metadata",
+      "target-squared terms",
+      "authentication",
+      "proofs",
+      "privacy protection"
+    ],
+    "feature_dimension": 64,
+    "first_n_with_smaller_statistics": 35,
+    "head_outputs": 2,
+    "includes_bias_in_gram": true,
+    "q24_solver_equivalence_or_accumulator_width_qualified": false,
+    "raw_feature_and_target_bytes_per_row": 528,
+    "scalar_bytes": 8,
+    "statistics_are_larger_for_all_actual_adapter_batch_sizes": true,
+    "symmetric_gram_and_cross_bytes": 18200
+  },
+  "two_point_unaligned_merge_mse": "1"
+}

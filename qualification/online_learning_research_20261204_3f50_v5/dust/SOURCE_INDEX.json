@@ -1,0 +1,594 @@
+{
+  "schema": "dust-primary-source-audit-v1",
+  "status": "SOURCE_AND_PRIMARY_PAPER_REVIEW_ONLY",
+  "repository": "qlabs-eng/dust",
+  "commit": "b20f7c03eac630b6441ba6f254128c1761dc45ad",
+  "tree": "840b6a8bc5d9105e02cc1dd2da8c00a448b68291",
+  "commit_utc": "2026-10-06T19:27:17Z",
+  "official_paper": {
+    "url": "https://qlabs.sh/research/dust/",
+    "date_label": "October 2026",
+    "web_refs": [
+      "turn673371303view0",
+      "turn624587697view0"
+    ],
+    "immutable_version_provided": false,
+    "reviewed": "Full method/results/limits of author page; source page text not republished"
+  },
+  "official_appendix": {
+    "url": "https://qlabs.sh/research/dust/appendix.html",
+    "web_refs": [
+      "turn673371303view1"
+    ],
+    "reviewed": "Architecture; Tables 1-7; population allocation; search protocol; no numeric rerun"
+  },
+  "tree_inventory": {
+    "nontruncated": true,
+    "entries": 13,
+    "blobs": 11,
+    "trees": 2,
+    "complete_entries": [
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4b1db382232c0b0730b57e1c65b8bc10615bf27e",
+        "size": 57,
+        "url": "https://api.github.com/repos/qlabs-eng/dust/git/blobs/4b1db382232c0b0730b57e1c65b8bc10615bf27e"
+      },
+      {
+        "path": "LICENSE",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6487c982c98665e0486ce891d8d3461d8b3718cc",
+        "size": 1073,
+        "url": "https://api.github.com/repos/qlabs-eng/dust/git/blobs/6487c982c98665e0486ce891d8d3461d8b3718cc"
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8401c78a08bdc19ffb9741aba42558e5f0818352",
+        "size": 2834,
+        "url": "https://api.github.com/repos/qlabs-eng/dust/git/blobs/8401c78a08bdc19ffb9741aba42558e5f0818352"
+      },
+      {
+        "path": "baselines",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "871b41b350372683a263aed047273c298d8dd781",
+        "url": "https://api.github.com/repos/qlabs-eng/dust/git/trees/871b41b350372683a263aed047273c298d8dd781"
+      },
+      {
+        "path": "baselines/backprop.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e5a7db4a75ca70a4a82de81661ac95b96ff92d1d",
+        "size": 6578,
+        "url": "https://api.github.com/repos/qlabs-eng/dust/git/blobs/e5a7db4a75ca70a4a82de81661ac95b96ff92d1d"
+      },
+      {
+        "path": "dust.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c7d08ee9edc3a51dfbd9e73bbf787b9ca819c5c2",
+        "size": 27759,
+        "url": "https://api.github.com/repos/qlabs-eng/dust/git/blobs/c7d08ee9edc3a51dfbd9e73bbf787b9ca819c5c2"
+      },
+      {
+        "path": "model.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e605727f6ae9bb114647ae04308d98d0ba5b9dee",
+        "size": 8670,
+        "url": "https://api.github.com/repos/qlabs-eng/dust/git/blobs/e605727f6ae9bb114647ae04308d98d0ba5b9dee"
+      },
+      {
+        "path": "prepare_data.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e52314a724b0a728c8fbac6ad7e11303b5da84e6",
+        "size": 3907,
+        "url": "https://api.github.com/repos/qlabs-eng/dust/git/blobs/e52314a724b0a728c8fbac6ad7e11303b5da84e6"
+      },
+      {
+        "path": "requirements.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "02c7139a52252dd9e2b7ca2bffbc19dd202565c6",
+        "size": 49,
+        "url": "https://api.github.com/repos/qlabs-eng/dust/git/blobs/02c7139a52252dd9e2b7ca2bffbc19dd202565c6"
+      },
+      {
+        "path": "tokenizer",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e2ef1b9a0bee7608b729b135c377364ef21d30a6",
+        "url": "https://api.github.com/repos/qlabs-eng/dust/git/trees/e2ef1b9a0bee7608b729b135c377364ef21d30a6"
+      },
+      {
+        "path": "tokenizer/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e2ebf2cf4a607d9d5c856e508b910766d600b768",
+        "size": 2447,
+        "url": "https://api.github.com/repos/qlabs-eng/dust/git/blobs/e2ebf2cf4a607d9d5c856e508b910766d600b768"
+      },
+      {
+        "path": "tokenizer/tokenizer.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e49c11ac1543ff3090594563439e2dc3ba3c6a5",
+        "size": 261673,
+        "url": "https://api.github.com/repos/qlabs-eng/dust/git/blobs/7e49c11ac1543ff3090594563439e2dc3ba3c6a5"
+      },
+      {
+        "path": "tokenizer/train.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b8f6e5821ed50cecdf7ec55b45d26c2c247fde0f",
+        "size": 2201,
+        "url": "https://api.github.com/repos/qlabs-eng/dust/git/blobs/b8f6e5821ed50cecdf7ec55b45d26c2c247fde0f"
+      }
+    ]
+  },
+  "source_files": [
+    {
+      "path": ".gitignore",
+      "size": 57,
+      "sha256": "afd6f2e290b70d21f086b42c7d92df49972a2eac6b3b8c94e422e960554c5a8c",
+      "git_blob": "4b1db382232c0b0730b57e1c65b8bc10615bf27e",
+      "git_mode": "100644",
+      "url": "https://github.com/qlabs-eng/dust/blob/b20f7c03eac630b6441ba6f254128c1761dc45ad/.gitignore",
+      "review": "full body read; hashes checked; not executed"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1073,
+      "sha256": "67d79f85900c4cdc96017fd80bf4caeb8226520503cb03c5eef8c8e6ca926b1b",
+      "git_blob": "6487c982c98665e0486ce891d8d3461d8b3718cc",
+      "git_mode": "100644",
+      "url": "https://github.com/qlabs-eng/dust/blob/b20f7c03eac630b6441ba6f254128c1761dc45ad/LICENSE",
+      "review": "full body read; hashes checked; not executed"
+    },
+    {
+      "path": "README.md",
+      "size": 2834,
+      "sha256": "23d33def4185397d70e75bb1487f4926dda2229a82070e023301961ccaa3fd77",
+      "git_blob": "8401c78a08bdc19ffb9741aba42558e5f0818352",
+      "git_mode": "100644",
+      "url": "https://github.com/qlabs-eng/dust/blob/b20f7c03eac630b6441ba6f254128c1761dc45ad/README.md",
+      "review": "full body read; hashes checked; not executed"
+    },
+    {
+      "path": "baselines/backprop.py",
+      "size": 6578,
+      "sha256": "9ea2636e3d8f9c3ee8988986ee73494a534c43574b7ca42cc13387ea182b10af",
+      "git_blob": "e5a7db4a75ca70a4a82de81661ac95b96ff92d1d",
+      "git_mode": "100644",
+      "url": "https://github.com/qlabs-eng/dust/blob/b20f7c03eac630b6441ba6f254128c1761dc45ad/baselines/backprop.py",
+      "review": "full body read; hashes checked; not executed",
+      "ast_functions": [
+        {
+          "name": "make_optimizer",
+          "line_start": 22,
+          "line_end": 28
+        },
+        {
+          "name": "train_step",
+          "line_start": 31,
+          "line_end": 42
+        },
+        {
+          "name": "main",
+          "line_start": 45,
+          "line_end": 144
+        },
+        {
+          "name": "save_best",
+          "line_start": 114,
+          "line_end": 118
+        }
+      ]
+    },
+    {
+      "path": "dust.py",
+      "size": 27759,
+      "sha256": "0a745dbe41c41f5b92f01ed5a51692086c168817ebc3975e1c64eb3e6c182569",
+      "git_blob": "c7d08ee9edc3a51dfbd9e73bbf787b9ca819c5c2",
+      "git_mode": "100644",
+      "url": "https://github.com/qlabs-eng/dust/blob/b20f7c03eac630b6441ba6f254128c1761dc45ad/dust.py",
+      "review": "full body read; hashes checked; not executed",
+      "ast_functions": [
+        {
+          "name": "recipe",
+          "line_start": 79,
+          "line_end": 94
+        },
+        {
+          "name": "average_ranks",
+          "line_start": 97,
+          "line_end": 101
+        },
+        {
+          "name": "load_sequences",
+          "line_start": 400,
+          "line_end": 418
+        },
+        {
+          "name": "evaluate",
+          "line_start": 422,
+          "line_end": 434
+        },
+        {
+          "name": "make_model",
+          "line_start": 437,
+          "line_end": 450
+        },
+        {
+          "name": "make_optimizer",
+          "line_start": 453,
+          "line_end": 467
+        },
+        {
+          "name": "file_hash",
+          "line_start": 470,
+          "line_end": 475
+        },
+        {
+          "name": "main",
+          "line_start": 478,
+          "line_end": 603
+        },
+        {
+          "name": "__init__",
+          "line_start": 113,
+          "line_end": 133
+        },
+        {
+          "name": "autocast",
+          "line_start": 135,
+          "line_end": 136
+        },
+        {
+          "name": "output_hook",
+          "line_start": 138,
+          "line_end": 146
+        },
+        {
+          "name": "input_hook",
+          "line_start": 148,
+          "line_end": 153
+        },
+        {
+          "name": "close",
+          "line_start": 155,
+          "line_end": 157
+        },
+        {
+          "name": "noise",
+          "line_start": 159,
+          "line_end": 160
+        },
+        {
+          "name": "losses",
+          "line_start": 162,
+          "line_end": 164
+        },
+        {
+          "name": "capture",
+          "line_start": 166,
+          "line_end": 173
+        },
+        {
+          "name": "direct_errors",
+          "line_start": 175,
+          "line_end": 199
+        },
+        {
+          "name": "head_error",
+          "line_start": 201,
+          "line_end": 243
+        },
+        {
+          "name": "local_errors",
+          "line_start": 245,
+          "line_end": 323
+        },
+        {
+          "name": "reassemble",
+          "line_start": 325,
+          "line_end": 331
+        },
+        {
+          "name": "scalar_gradients",
+          "line_start": 333,
+          "line_end": 351
+        },
+        {
+          "name": "step",
+          "line_start": 354,
+          "line_end": 397
+        },
+        {
+          "name": "save_best",
+          "line_start": 563,
+          "line_end": 568
+        },
+        {
+          "name": "hook",
+          "line_start": 139,
+          "line_end": 144
+        },
+        {
+          "name": "hook",
+          "line_start": 149,
+          "line_end": 151
+        },
+        {
+          "name": "processed",
+          "line_start": 265,
+          "line_end": 266
+        },
+        {
+          "name": "repeat",
+          "line_start": 268,
+          "line_end": 269
+        }
+      ]
+    },
+    {
+      "path": "model.py",
+      "size": 8670,
+      "sha256": "80515433dcf4850a317b0a57fadf6db28071b0790c9a24719d51d0fbe6c88377",
+      "git_blob": "e605727f6ae9bb114647ae04308d98d0ba5b9dee",
+      "git_mode": "100644",
+      "url": "https://github.com/qlabs-eng/dust/blob/b20f7c03eac630b6441ba6f254128c1761dc45ad/model.py",
+      "review": "full body read; hashes checked; not executed",
+      "ast_functions": [
+        {
+          "name": "attention",
+          "line_start": 9,
+          "line_end": 21
+        },
+        {
+          "name": "norm",
+          "line_start": 36,
+          "line_end": 37
+        },
+        {
+          "name": "has_ve",
+          "line_start": 40,
+          "line_end": 42
+        },
+        {
+          "name": "apply_rotary_emb",
+          "line_start": 45,
+          "line_end": 48
+        },
+        {
+          "name": "__init__",
+          "line_start": 52,
+          "line_end": 69
+        },
+        {
+          "name": "forward",
+          "line_start": 71,
+          "line_end": 87
+        },
+        {
+          "name": "__init__",
+          "line_start": 91,
+          "line_end": 94
+        },
+        {
+          "name": "forward",
+          "line_start": 96,
+          "line_end": 97
+        },
+        {
+          "name": "__init__",
+          "line_start": 101,
+          "line_end": 104
+        },
+        {
+          "name": "forward",
+          "line_start": 106,
+          "line_end": 110
+        },
+        {
+          "name": "__init__",
+          "line_start": 114,
+          "line_end": 138
+        },
+        {
+          "name": "init_weights",
+          "line_start": 141,
+          "line_end": 166
+        },
+        {
+          "name": "_precompute_rotary",
+          "line_start": 168,
+          "line_end": 174
+        },
+        {
+          "name": "_compute_window_sizes",
+          "line_start": 176,
+          "line_end": 182
+        },
+        {
+          "name": "forward",
+          "line_start": 184,
+          "line_end": 201
+        }
+      ]
+    },
+    {
+      "path": "prepare_data.py",
+      "size": 3907,
+      "sha256": "858b1687f5b0705261ce0d066a6a19e38ea5084bd1c8e9e1e81994cf94febf24",
+      "git_blob": "e52314a724b0a728c8fbac6ad7e11303b5da84e6",
+      "git_mode": "100644",
+      "url": "https://github.com/qlabs-eng/dust/blob/b20f7c03eac630b6441ba6f254128c1761dc45ad/prepare_data.py",
+      "review": "full body read; hashes checked; not executed",
+      "ast_functions": [
+        {
+          "name": "encode_split",
+          "line_start": 15,
+          "line_end": 22
+        },
+        {
+          "name": "save_split",
+          "line_start": 25,
+          "line_end": 36
+        },
+        {
+          "name": "main",
+          "line_start": 39,
+          "line_end": 97
+        }
+      ]
+    },
+    {
+      "path": "requirements.txt",
+      "size": 49,
+      "sha256": "b3d570514f5df1763f01a1b5fa713d6079538a001bf31fc0de7b71ece46e958e",
+      "git_blob": "02c7139a52252dd9e2b7ca2bffbc19dd202565c6",
+      "git_mode": "100644",
+      "url": "https://github.com/qlabs-eng/dust/blob/b20f7c03eac630b6441ba6f254128c1761dc45ad/requirements.txt",
+      "review": "full body read; hashes checked; not executed"
+    },
+    {
+      "path": "tokenizer/README.md",
+      "size": 2447,
+      "sha256": "0efeeb8102a7a5a9bd3eafba26ae281bb6bd5ce5301548276b686627e9d8df76",
+      "git_blob": "e2ebf2cf4a607d9d5c856e508b910766d600b768",
+      "git_mode": "100644",
+      "url": "https://github.com/qlabs-eng/dust/blob/b20f7c03eac630b6441ba6f254128c1761dc45ad/tokenizer/README.md",
+      "review": "full body read; hashes checked; not executed"
+    },
+    {
+      "path": "tokenizer/train.py",
+      "size": 2201,
+      "sha256": "1c9477fcad6cc10a5d8da11e10315e48b80c6c7b8b1eb0971ae7b8f6b33ea611",
+      "git_blob": "b8f6e5821ed50cecdf7ec55b45d26c2c247fde0f",
+      "git_mode": "100644",
+      "url": "https://github.com/qlabs-eng/dust/blob/b20f7c03eac630b6441ba6f254128c1761dc45ad/tokenizer/train.py",
+      "review": "full body read; hashes checked; not executed",
+      "ast_functions": [
+        {
+          "name": "train_tokenizer",
+          "line_start": 11,
+          "line_end": 21
+        },
+        {
+          "name": "main",
+          "line_start": 24,
+          "line_end": 62
+        }
+      ]
+    }
+  ],
+  "identity_only_not_downloaded": [
+    {
+      "path": "tokenizer/tokenizer.json",
+      "git_blob": "7e49c11ac1543ff3090594563439e2dc3ba3c6a5",
+      "size": 261673,
+      "reason": "Identity only; no tokenizer/model/data needed for static review"
+    }
+  ],
+  "claim_sources": [
+    {
+      "claim": "No target-model backprop in actual DUST.step; manual gradient assignments then SGD",
+      "sources": [
+        "dust.py:354-397",
+        "dust.py:437-467",
+        "baselines/backprop.py:31-42"
+      ]
+    },
+    {
+      "claim": "Public minimal direct draws rerun whole GPT; optimized suffix replay described by paper is absent from this tree",
+      "sources": [
+        "dust.py:162-199",
+        "model.py:184-201",
+        "README.md:3-7"
+      ]
+    },
+    {
+      "claim": "K excludes local attention and head; allreduce targets and gradients; same batch per rank",
+      "sources": [
+        "dust.py:79-101",
+        "dust.py:245-397",
+        "dust.py:525-536"
+      ]
+    },
+    {
+      "claim": "Budget excludes tokenizer training; prepares larger pool then saves requested prefix; timed loop excludes parts of full pipeline",
+      "sources": [
+        "prepare_data.py:51-97",
+        "tokenizer/train.py:11-62",
+        "tokenizer/README.md",
+        "dust.py:560-603",
+        "baselines/backprop.py:112-144"
+      ]
+    },
+    {
+      "claim": "Limited published quality comparison and extrapolation are author results, not reproduced here",
+      "sources": [
+        "official_paper sections 3-5",
+        "official_appendix sections C-F"
+      ]
+    },
+    {
+      "claim": "Centering factor and missing-future-credit counterexample are independent conditional mathematical derivations",
+      "sources": [
+        "dust.py:175-199",
+        "dust.py:245-323",
+        "DUST_REVIEW.zh-CN.md section 5"
+      ]
+    }
+  ],
+  "cost_derivation_not_measurement": {
+    "profile": "public minimal code; K=16384/world=8/nrep=16; same batch 8x2048; 1M or 10M recipe",
+    "direct_calls_per_rank_per_update": 128,
+    "clean_calls_per_rank_per_update": 1,
+    "scalar_calls_per_rank_per_update": 2,
+    "full_forward_calls_per_rank_per_update": 131,
+    "full_base_batch_equivalents_all_ranks_per_update": 16408,
+    "head_slab_draws_all_ranks_per_update": 65536,
+    "logical_fp32_target_tensor_bytes_per_rank_per_update": 268435456,
+    "exclusions": [
+      "local attention work",
+      "outer products/scatter",
+      "gradient and target collective traffic implementation",
+      "optimizer and scalar synchronization",
+      "evaluation/checkpoint/data/search"
+    ],
+    "not_claimed": [
+      "measured time",
+      "paper optimized implementation FLOPs",
+      "speedup over backprop",
+      "training quality reproduction"
+    ]
+  },
+  "execution": {
+    "author_code_imported": false,
+    "code_executed": false,
+    "model_downloaded": false,
+    "dataset_downloaded": false,
+    "tokenizer_downloaded": false,
+    "gpu_used": false,
+    "cargo_or_native": false,
+    "benchmark": false,
+    "new_numeric_experiment": false,
+    "ast_and_hash_only": true
+  },
+  "license": "MIT; source/LICENSE retained",
+  "limitations": [
+    "Official paper is mutable web page, not a version-pinned PDF in this readback",
+    "Original run artifacts and hardware-time receipts not retrieved",
+    "Minimal tree lacks full optimized experiment, EGGROLL and Adam runners",
+    "Large-population inference does not prove all-layer exact BP or equal-budget utility",
+    "No claim of all public research coverage or independent replication"
+  ]
+}

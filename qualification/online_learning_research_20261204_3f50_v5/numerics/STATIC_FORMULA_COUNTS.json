@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.numeric-static-formula-counts.v1",
+  "kind": "independent integer substitution of published source formulas; no model, Rust, solver, repository test, or performance measurement executed",
+  "fixed_commit": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+  "source_formula": "n*p*(p+k)+k*p+(p**3-p)/6+(p+k)*p*(2*p-1)",
+  "unit": "source-defined multiply-add/dot-term budget, not hardware FLOPs or elapsed time",
+  "examples": [
+    {
+      "d": 64,
+      "p": 65,
+      "training_n": 31,
+      "retention_r": 1,
+      "action_k": 2,
+      "terms": {
+        "accumulation": 135005,
+        "prior": 130,
+        "cholesky_inner_products": 45760,
+        "inverse_columns_triangular_and_full_residual": 545025,
+        "rhs_triangular_and_full_residual": 16770
+      },
+      "solver_terms": 742690,
+      "retention_terms": 512,
+      "learner_steps": 743202,
+      "solver_payload_bytes": 71760,
+      "learner_reported_working_bytes": 596048,
+      "hypothetical_unit_onehot_triangular_accumulation_terms": 68510,
+      "hypothetical_saved_accumulation_terms": 66495,
+      "saved_as_fraction_of_original_solver_terms": "1023/11426"
+    },
+    {
+      "d": 64,
+      "p": 65,
+      "training_n": 31,
+      "retention_r": 1,
+      "action_k": 15,
+      "terms": {
+        "accumulation": 161200,
+        "prior": 975,
+        "cholesky_inner_products": 45760,
+        "inverse_columns_triangular_and_full_residual": 545025,
+        "rhs_triangular_and_full_residual": 125775
+      },
+      "solver_terms": 878735,
+      "retention_terms": 2176,
+      "learner_steps": 880911,
+      "solver_payload_bytes": 85280,
+      "learner_reported_working_bytes": 609568,
+      "hypothetical_unit_onehot_triangular_accumulation_terms": 68510,
+      "hypothetical_saved_accumulation_terms": 92690,
+      "saved_as_fraction_of_original_solver_terms": "1426/13519"
+    }
+  ],
+  "factor_only_comparison": {
+    "primal_p65_inner_products": 45760,
+    "dual_n31_inner_products": 4960,
+    "ratio": "286/31"
+  }
+}

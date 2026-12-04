@@ -1,0 +1,118 @@
+{
+  "schema": "hepta-onehot-formation-independent-cell-review-v1",
+  "reviewer": "/root/cell_audit",
+  "status": "SOURCE_ONLY_NO_IDENTIFIED_STATIC_BLOCKER",
+  "candidate_manifest": {
+    "path": "/workspace/scratch/3f50abfcc071/neuron-onehot-formation-source-v1/prefmt-v1/SOURCE_IDENTITIES.json",
+    "bytes": 1829,
+    "sha256": "bbde9a3e658c8bdb94337c28207c8353cc0f8f4579e572f221cf71e6dd22acb8",
+    "git_blob": "4cdae0891b3c71e71d7bf23515c00d7ef795aa55"
+  },
+  "candidate_patch": {
+    "path": "/workspace/scratch/3f50abfcc071/neuron-onehot-formation-source-v1/prefmt-v1/SOURCE_DIFF.patch",
+    "bytes": 9685,
+    "sha256": "46f98424f09bc9df010e6dccf3dfb3d300bf3b69f8c56fb46d2da6603a049a69",
+    "git_blob": "1b36516d77c65d16868229149c7367fc4f1c30a4"
+  },
+  "parent_commit": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+      "before": {
+        "path": "/workspace/scratch/3f50abfcc071/neuron-onehot-formation-source-v1/prefmt-v1/original/codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+        "bytes": 16648,
+        "sha256": "b93056ee5e798f062678f223521d50c57f8edc1839f5bc0f7025c9385857b509",
+        "git_blob": "cf02e265626b5677796f86f569d16b6558987222"
+      },
+      "after": {
+        "path": "/workspace/scratch/3f50abfcc071/neuron-onehot-formation-source-v1/prefmt-v1/source/codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+        "bytes": 17873,
+        "sha256": "45c71c981ca35ebfcdc1c14a77c6024d953d11245eeada6125480e0cf7735e3d",
+        "git_blob": "71d482c53b4747c5778bbece06c682e6da1fe95f"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_action_only_tests.rs",
+      "before": {
+        "path": "/workspace/scratch/3f50abfcc071/neuron-onehot-formation-source-v1/prefmt-v1/original/codex-rs/hepta-neuron/src/cell_head_ridge_action_only_tests.rs",
+        "bytes": 3563,
+        "sha256": "558ab9d8d763d1f2ba746417dac1d8e34ae27b907ab71cca49048b80d57ff3c0",
+        "git_blob": "ecd793dfaf3cdbea77dfb09cf882c830f7d8c731"
+      },
+      "after": {
+        "path": "/workspace/scratch/3f50abfcc071/neuron-onehot-formation-source-v1/prefmt-v1/source/codex-rs/hepta-neuron/src/cell_head_ridge_action_only_tests.rs",
+        "bytes": 10101,
+        "sha256": "99b3435bc28442d4991b104920c67d95233ee14924c0c00ae6cbb973a435936b",
+        "git_blob": "34516284443b17f18314c00c92427f3d75e0bfe0"
+      }
+    }
+  ],
+  "references": [
+    {
+      "path": "/tmp/hepta-cell-audit-3f50/neuron-113391-exact-baseline-recovery-v1/source/codex-rs/hepta-neuron/src/cell_head_ridge_tests.rs",
+      "bytes": 13486,
+      "sha256": "a05115d70defc88dcdde06167d9ecbcaae604b0468c4063e4e1ab20b0da4d640",
+      "git_blob": "f12b833a4e47cff245187511b0e8b59059a06bbe",
+      "read_scope": "lines1-81: imports, Q, TestResult, actual SharedEncoder sample and plan"
+    },
+    {
+      "path": "/tmp/hepta-cell-audit-3f50/neuron-113391-exact-baseline-recovery-v1/source/codex-rs/hepta-neuron/src/cell_head_ridge_targets.rs",
+      "bytes": 3523,
+      "sha256": "37c103c9543668df35cc8cc44c63c1ccf97644c14ea2f7eb99c0da2dac2a36e0",
+      "git_blob": "8db96547fab6bfd8a22fbc1d5e8f96f4917f67c0",
+      "read_scope": "FULL_BODY_READ: strict one-hot validation and actual action-only entry"
+    },
+    {
+      "path": "/tmp/hepta-cell-audit-3f50/neuron-113391-exact-baseline-recovery-v1/source/codex-rs/hepta-neuron/src/cell_head_ridge_solver.rs",
+      "bytes": 4576,
+      "sha256": "497212819309c8d414ea7842be8d10de93e2ddbcb67f9c4da89307d0150a96e9",
+      "git_blob": "908c1139c2ea63806400596bea9eb122740a37ca",
+      "read_scope": "FULL_BODY_READ earlier in same review session: shared factorization/residuals and finite arithmetic"
+    }
+  ],
+  "mechanical_checks": {
+    "actual_before_equals_restored_fixed113391_bytes": true,
+    "full_unified_patch_recomputed_from_actual_before_after_equal": true,
+    "inverse_three_changes_recovers_entire_original_production_bytes": true,
+    "original112_test_lines_exact_prefix": true
+  },
+  "formation_reasoning": [
+    "The new branch is only FitObjective::ActionOnlyOneHot. Its actual weight arm is exactly1.0; Parent and Retained retain the original complete loop under else.",
+    "Input Q24 integers are converted to bounded finite f64 values. Each lower-triangle element retains its original sample-order additions and exact expression. Unit multiplication does not add a rounding step; swapping the two finite product operands yields the same product. Mirroring after all rows therefore supplies the original symmetric upper entries under the existing floating-point execution contract.",
+    "Strict target validation admits exactly oneQ24-one and other integer zeros. Skipping zero-target products preserves the mathematical RHS and ordinary finite FP64 accumulation, including the zero initial accumulator. All nonzero-target operations and their order remain. This is not a claim about arbitrary NaN/Inf, arbitrary weighted objectives or unqualified fast-math backends.",
+    "Ridge diagonal, full parent prior, solver/condition/residual checks, Q24 rounding, parameter/delta rejection, generation/digest, frozen non-action channels and receipt hashes are unchanged. No cross-run cache or reduced validation introduced."
+  ],
+  "budget_review": {
+    "policy": "The same conservative full-formation admission formula remains. It is not charged work, measured operations, credit or FLOPs.",
+    "maximum_case": "n256,p65,k16: formation1347840 + prior1040 + Cholesky45760 + inverse/output solves/residual679185 =2073825 units; payload8*(8450+2080+260)=86320 bytes.",
+    "test_control": "The actual fitter is called at these exact budgets and again at one unit/byte below. No bound is silently lowered or widened."
+  },
+  "analytic_test_review": [
+    {
+      "name": "one_hot_maximum_profile_matches_analytic_cold_model_and_legacy_budget",
+      "status": "NOT_RUN",
+      "derivation": "For balanced signs, split z into varying v=(1,1/Q,8) and independent constant pair c=(1,1). lambda=n yields signed varying coefficients ±v/[2(1+||v||²)] and constant coefficients c/[2(1+||c||²)]=c/6. The Q24 numerator for coefficient1 isQ³ and denominator132Q²+2; coefficient8 multiplies numerator by8. The tick coordinate rounds to0. Integer round expressions are consistent with symmetric nearest rounding away from a sign tie.",
+      "prior_control": "The unlabeled action has prior(.5,.25) in constant feature/bias coordinates. (I+ccT)^−1 times that prior is(.25,0); its unobserved coordinate63 remainsQ/7. This positively checks that skipped zero target rows still receive the original prior. Non-action weights/bias remain actual parent bytes.",
+      "scope": "Real action-only fitter, actual artifact serialize/deserialize, full expected head equality, and actual parent/candidate evaluation. IdentityEncoder is the existing explicitly synthetic numeric fixture, not a production source/permission claim."
+    },
+    {
+      "name": "one_hot_zero_tick_and_maximum_features_match_independent_rational_solution",
+      "status": "NOT_RUN",
+      "derivation": "For x=±a,lambda1 and the balanced two one-hot labels, weights are±a/(1+2a²),bias1/3. With integer input amplitudeA and Q24 scaleQ, the frozen magnitude is round(AQ²/(Q²+2A²)). The a=0 case is valid conflicting targets at identical features with distinct row IDs; original validation rejects duplicate row IDs, not identical input contents.",
+      "scope": "0,one integer tick,and maximal8Q input all use the real fitter and cold artifact codec. The arithmetic is an independent closed-form expectation, not a second formation/Cholesky mirror. Native floating-point success is still unobserved."
+    }
+  ],
+  "interface_review": [
+    "Child module can see Q:i64, TestResult<T=()>, parent sample/plan and crate types through the original parent scope. pretty_assertions::assert_eq is already an explicit import, so no old glob-macro ambiguity identified.",
+    "usize widths/row capacities and i64 feature/sign values have consistent inference. The largest test i128 product uses at most a few powers ofQ=2^24, far below the i128 bound. Canonical head constructor computes the actual complete digest and existing source validates dimensions/generation/membership.",
+    "Two new function definitions remain NOT_RUN. No runtime timing or speedup was measured; this review does not establish complete old/new backend bit equivalence."
+  ],
+  "execution": {
+    "cargo": false,
+    "rustfmt": false,
+    "tests": false,
+    "numerical_script": false,
+    "model": false,
+    "candidate_modified": false
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "hepta-authority-lease-cas-candidate-v1",
+  "status": "SOURCE_ONLY_NOT_FORMATTED_NOT_COMPILED_NOT_RUN",
+  "parent": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "actual10270_unchanged_source_matches_parent_file": true,
+  "production_paths": 1,
+  "new_test_paths": 1,
+  "new_test_definitions": 3,
+  "files": [
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_lease.rs",
+      "before": {
+        "bytes": 63110,
+        "sha256": "c3864e57fa413723d99a3bc69fc741d78aa460f3f30668b2c4fc17b6414d790c",
+        "git_blob": "2de127a11228844d2ef0f446c84399830b1983cc"
+      },
+      "after": {
+        "bytes": 63272,
+        "sha256": "cae6cc42c6aad624ffaf281beac3870732f5eb221ed595a822039be894a58ff1",
+        "git_blob": "bac309d41c48a67d7eb4508b3f626189ceb52654"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_lease_retry_tests.rs",
+      "before": null,
+      "after": {
+        "bytes": 7548,
+        "sha256": "3d84fd70478bce67e00611c921d780a9ed2fc447e60b3eb900d74fb8c2eb93ec",
+        "git_blob": "eeb6adcaa97a640bbaeb649b74b2c2ddfa78cf5c"
+      }
+    }
+  ],
+  "patch": {
+    "bytes": 9429,
+    "sha256": "038848c1eefe96962b214e12ded6c8716dbb52ab5b6d70ad1eb0cbd3b959f8fe"
+  },
+  "original_failure": "Source counterexample, not a newly executed Rust failing test",
+  "scope": "Exact predecessor for live put_lease retries and strict non-saturating put/revoke revision relation; no issuance API or authorization changes"
+}

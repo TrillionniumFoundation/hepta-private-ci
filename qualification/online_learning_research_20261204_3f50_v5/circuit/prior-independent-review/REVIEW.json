@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.circuit-runtime-independent-source-review.v1",
+  "status": "SOURCE_ONLY_CORE_CONCLUSIONS_SUPPORTED_WITH_PRECISION_NOTES",
+  "report": {
+    "path": "/tmp/hepta-neural-circuit-source-audit-3f50-v1/CIRCUIT_RUNTIME_AND_NUMERICAL_GRAPH.zh-CN.md",
+    "bytes": 13419,
+    "sha256": "16b27dc44818a692d34b9d50a7f211bbfa31d1824bec306cd9884cac42f1ec5f"
+  },
+  "fixed_commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "source_identity_manifest_sha256": "2ce8f5391d71143384e0681f5a6301bce04d3f7c40ebc4d8542c090b6e342fa4",
+  "verified_files": [
+    {
+      "path": "codex-rs/hepta-automation/migrations/0021_neural_circuit_v2.sql",
+      "bytes": 3175,
+      "sha256": "c39dcad3308f08cc1afcf5f955b62c0578b17862d681529e025445672f5b06ad",
+      "git_blob": "8e2dbcc138ba16dceb6de78e805533b1fa7d1b88"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/circuit_v2.rs",
+      "bytes": 71172,
+      "sha256": "13a6c3b082710655e0317e77db679416a113f3adc4d9ee00c0e19799f88f24bf",
+      "git_blob": "c519558a37ebf595cd0a537de3441f6a58de18a8"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/lib.rs",
+      "bytes": 8219,
+      "sha256": "f1e069148cf32d684a6dfba1e3e59499933466db2cc00b61b6da543c1d8aab60",
+      "git_blob": "11e0d20449089e985170f34222443f44d45f3436"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/neural_circuit.rs",
+      "bytes": 22208,
+      "sha256": "228984f2072e97f19db0d135390f9f67f8fc28b9c0c92088fb9c0017edbdd9e5",
+      "git_blob": "e9a492aad2a5caf4d72ea73cee3f947f4c505843"
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/circuit_v2.rs",
+      "bytes": 25626,
+      "sha256": "6f4ea98d242c578dcdbf7ecec527a9a573373cd7c00860f626a5b3348cc475a2",
+      "git_blob": "136dedd7a6a898cb6e1b4b0d209f3eb65d99a1f9"
+    }
+  ],
+  "source_total_bytes": 130400,
+  "executed": {
+    "project": false,
+    "tests": false,
+    "cargo": false,
+    "models": false,
+    "benchmark": false
+  },
+  "review_read_scope": {
+    "report": "FULL_BODY_READ",
+    "src/circuit_v2.rs": "Selected actual definition/validation/compiler, public reference/receipt, all register/start/read/claim/complete/verify-store/fence functions; selected helper bodies. Not a claim to have reread all 1878 lines.",
+    "src/neural_circuit.rs": "Original validate/compile/shape, successor and TaskFlow node conversion blocks.",
+    "tests/circuit_v2.rs": "Full fixture and all three integration test function bodies read; definitions are not execution results.",
+    "migrations/0021_neural_circuit_v2.sql": "FULL_BODY_READ",
+    "src/lib.rs": "Circuit module declarations and public export matches."
+  },
+  "findings": [
+    {
+      "id": "C1_COMMIT_ERROR_KNOWLEDGE",
+      "severity": "wording_precision",
+      "report_section": "2 step 4",
+      "source": "src/circuit_v2.rs complete_circuit_activation_v2, tx.commit and TaskFlowError::Unavailable mapping",
+      "finding": "Budget/edge/lease predicate rejection before commit does not commit the candidate transition. A commit I/O error alone does not prove whether commit became durable. Keep those epistemic states separate.",
+      "suggested_change": "Limit the no-commit sentence explicitly to pre-commit validation failures.",
+      "affects_U_proof": false
+    },
+    {
+      "id": "C2_NONE_PRECONDITIONS",
+      "severity": "wording_precision",
+      "report_section": "4 claimed but incomplete",
+      "source": "src/circuit_v2.rs claim_next_circuit_activation_v2",
+      "finding": "None is reached only after nonterminal-run, Fleet expiry, and fence/generation gates. In the no-ready branch updated local fence fields are not persisted. Earlier gates can return errors instead of None.",
+      "suggested_change": "Add after passing the preceding run/lease/fence gates before the no-ready None statement."
+    },
+    {
+      "id": "C3_REPLAY_FENCE_SCOPE",
+      "severity": "confirmed_boundary",
+      "report_section": "4 exact cold replay",
+      "source": "src/circuit_v2.rs complete_circuit_activation_v2 and tests/circuit_v2.rs terminal replay test",
+      "finding": "Exact completed replay bypasses new-completion time checks but still requires current matching fence before the completed branch. Five altered fence fields are explicitly rejected in authored tests. Public read APIs are separate and grant no execution authority.",
+      "suggested_change": "Optional explicit matching-fence qualifier; current report already mentions different-fence rejection."
+    }
+  ],
+  "supported_conclusions": [
+    {
+      "claim": "0 <= U <= 1 for API-produced committed per-run states, U counts ready plus claimed activations",
+      "proof": "Initial one ready; claim preserves count; fresh nonterminal completion replaces one claimed with one ready in one serialized transaction; exit removes one; exact replay inserts none. No other reviewed API adds activations. Preconditions exclude external DB mutations and do not assert cryptographic soundness or task utility."
+    },
+    {
+      "claim": "Public Fleet/Decision/Join/child/step references do not authenticate actual model/tool execution",
+      "basis": "Reviewed methods validate format, local equality, selection and cardinality; no AuthorityLeaseVerifier/model execution is invoked in these paths. External consumers are outside this negative claim."
+    },
+    {
+      "claim": "Budget conflict rejects another transition without persisting failed/cancelled run state",
+      "basis": "Round/activation bound rejection happens before commit; an all-feedback reachable graph without exit can pass the shown shape predicates. This is static reasoning, not a newly executed failure."
+    },
+    {
+      "claim": "V1 structural successor and V2 registration/conversion have distinct contracts",
+      "basis": "V1 exact predecessor/next-version/capability restriction is separate. V2 registration checks exact registered bytes but accepts version 2 without predecessor, and V1 conversion does not preserve retry and wait fields in same-form V2 nodes."
+    }
+  ],
+  "limits": [
+    "Source identity verification is not whole repository semantic coverage.",
+    "No test outcome or performance benefit is inferred from authored fixtures.",
+    "No claim of an already connected production exploit; this identifies interfaces and missing guarantees.",
+    "The original root report remains unmodified."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.ordered-utf8-profile-design.identity.v1",
+  "status": "DESIGN_ONLY_NOT_IMPLEMENTED_NOT_RUN",
+  "design": {
+    "path": "DESIGN.zh-CN.md",
+    "bytes": 18092,
+    "sha256": "89d692bb5a197ff7ceb2856ddfd173c538d380f1c81f6c318fdad6b7d366a314"
+  },
+  "source_references": {
+    "path": "SOURCE_REFERENCES.json",
+    "bytes": 2294,
+    "sha256": "766fe8fad4d4d0c98621bcbec9d7665a3391420a9307fcf5902bb8aa2bfcb198"
+  },
+  "actual_read_sources": [
+    {
+      "path": "reference/codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "bytes": 69752,
+      "sha256": "1f44d14b1278cc9633a5786ea66edfa774c054fdee789671bb8426c848c1e664",
+      "git_blob": "e50d2a1e6ecdf1e30657cc9035a47b3e9c750f03"
+    },
+    {
+      "path": "reference/codex-rs/hepta-infer-worker-host/src/native_cell_input.rs",
+      "bytes": 15051,
+      "sha256": "6e3d14bd6d59e6912a4ba66f4f902f0c4f1a81a4c81eef6d4b0386b704e72728",
+      "git_blob": "cbad9cc2e9d418291668b9195e4d43659b2eb67d"
+    },
+    {
+      "path": "reference/codex-rs/hepta-infer-worker-host/src/native_cell_sample.rs",
+      "bytes": 4876,
+      "sha256": "fa62bcc08c6658459c9bb75c15c695003b704217b0e96efac248b75b36e80442",
+      "git_blob": "23f3f062edb92e631f86d1fb493d7442c7613fbc"
+    },
+    {
+      "path": "reference/codex-rs/hepta-infer-worker-host/src/native_cell_training.rs",
+      "bytes": 15636,
+      "sha256": "cddab8c8d3a509ce9162fdeed18a01d9b3786ea6bc61529b8f6ba442a1ca4aab",
+      "git_blob": "01bda31bbf6b9c6f9d3e3d2f861795a0d20bfb36"
+    },
+    {
+      "path": "reference/codex-rs/hepta-infer-worker-host/src/native_lexical_input.rs",
+      "bytes": 14435,
+      "sha256": "191eea1998b99906325e7d0a47dbda2172921b116f769b43baef826dd22bea96",
+      "git_blob": "9962ecc1fb8fc8b8d6d047f99f42059254ae4777"
+    }
+  ],
+  "scope": {
+    "new_recipe": "plain-utf8-edge31-position-moment64-q24-v1",
+    "dimensions": 64,
+    "maximum_input_utf8_bytes": 32768,
+    "training_total_rows_unchanged": 32,
+    "production_edits": 0,
+    "rust_native_executions": 0,
+    "numerical_or_model_experiments": 0,
+    "C1": "actual pre-send fixed ordered projection plus existing private sample/current-Replay consumer",
+    "C2": "separate explicit profile-driven retention re-encoding in frozen-B successor; not yet supported by ByteClass64Driver"
+  },
+  "known_limitations": [
+    "Prefix/suffix overlap for inputs shorter than 62 bytes does not create independent dimensions.",
+    "Middle ABBA/BAAB after 31-byte identical prefix and before 31-byte identical suffix remains an exact feature collision.",
+    "Floor Q24 moment may add collisions.",
+    "Feature values are not raw-source identity, current grant, adoption or unlearning.",
+    "Finite teacher profile still changes output_schema; no arbitrary agent/free-text training claim."
+  ],
+  "gate": "Await root review of narrow implementation scope; existing Finite/A/B/current native inputs unchanged."
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "hepta-finite-adapter-a-b1-b2-staging-v2",
+  "stage_a_manifest_sha256": "974ca0cc4e8a6f910ef4e05547f7f0cd8c9492b39310b2ba61d1a4d873e3ebe5",
+  "full_b_manifest_sha256": "6d9bbd3be21581e0fec3a92438575bb948524fc62f88ea90c36e790c74910c8a",
+  "stages": [
+    {
+      "name": "b1-source-material",
+      "manifest_sha256": "9c2894e4ad01a6512b305d8d424fd0179e1294c84de78b788cc8be10a4e5c8a9",
+      "patch_sha256": "317980ad33801ef3dc2ac34bdff253a8b642c6ba32ca44a2624294b01a7d36a0",
+      "patch_bytes": 29560,
+      "numstat": {
+        "added": 483,
+        "deleted": 0,
+        "files": 7
+      }
+    },
+    {
+      "name": "b2-single-fit-owner",
+      "manifest_sha256": "4bcb92033634dc7be26a6ee8f86e3990839f1c5e8a79f1b3060dd06ebd5f5321",
+      "patch_sha256": "ae5b495f2fe454670ac155c2327b23a2f4958275ce12fa36249ded879c9737b1",
+      "patch_bytes": 41108,
+      "numstat": {
+        "added": 683,
+        "deleted": 3,
+        "files": 9
+      }
+    }
+  ],
+  "reconstruction": [
+    {
+      "stage": "b1-source-material",
+      "command": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.fsmonitor=false",
+        "-C",
+        "/tmp/hepta-cell-audit-3f50/training-async-owner-source-v1/stage-b-staging-prefmt-v2/reconstruction/b1-source-material",
+        "apply",
+        "--verbose",
+        "--whitespace=nowarn",
+        "/tmp/hepta-cell-audit-3f50/training-async-owner-source-v1/stage-b-staging-prefmt-v2/b1-source-material/SOURCE_DIFF.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Checking patch codex-rs/hepta-infer-worker-host/src/native_app_server.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_cell_input.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_cell_material_tests.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_cell_training.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_plain_replay.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs...\nApplied patch codex-rs/hepta-infer-worker-host/src/native_app_server.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_cell_input.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_cell_material_tests.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_cell_training.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_plain_replay.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs cleanly.\n",
+      "fuzz": 0,
+      "offset": 0,
+      "all_target_bytes_equal": true
+    },
+    {
+      "stage": "b2-single-fit-owner",
+      "command": [
+        "/usr/bin/git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-c",
+        "core.fsmonitor=false",
+        "-C",
+        "/tmp/hepta-cell-audit-3f50/training-async-owner-source-v1/stage-b-staging-prefmt-v2/reconstruction/b2-single-fit-owner",
+        "apply",
+        "--verbose",
+        "--whitespace=nowarn",
+        "/tmp/hepta-cell-audit-3f50/training-async-owner-source-v1/stage-b-staging-prefmt-v2/b2-single-fit-owner/SOURCE_DIFF.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Checking patch codex-rs/hepta-infer-worker-host/Cargo.toml...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_app_server.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_cell_training.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_cell_training_authorization.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_cell_training_test_support.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs...\nChecking patch codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs...\nApplied patch codex-rs/hepta-infer-worker-host/Cargo.toml cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_app_server.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_cell_training.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_cell_training_authorization.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_cell_training_test_support.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs cleanly.\nApplied patch codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs cleanly.\n",
+      "fuzz": 0,
+      "offset": 0,
+      "all_target_bytes_equal": true
+    }
+  ],
+  "final_twelve_all_equal": true,
+  "native_executed": false,
+  "stage_claims": {
+    "b1": "actual owner selection/current Replay/material preparation and real two-request material controls; no fit/lease consumer installed",
+    "b2": "actual independent async source reader plus bounded blocking original journal/precise authority lease, with actual lifecycle controls",
+    "limitations": "prefmt natural counts only; each intermediate lacks independent format/compile/test qualification; no production issuer/default install/atomic multi-owner authorization or artifact adoption"
+  },
+  "previous_staging_plan_sha256": "63fcbbaa0b03c1faedfacbbd0ee51d0a574f51c506ac6e1b7c54978058c076f8",
+  "b1_all_files_byte_identical_to_v1": true,
+  "b2_change_from_v1": {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs",
+    "size": 2820,
+    "sha256": "17b605568ca97aa8b55b667ceb51fbe3aab666c5436b4ce742d409a4b351162f",
+    "numstat": {
+      "added": 25,
+      "deleted": 0
+    }
+  }
+}

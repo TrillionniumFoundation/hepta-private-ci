@@ -1,0 +1,109 @@
+{
+  "schema": "hepta-authority-lease-cas-independent-cell-review-v1",
+  "reviewer": "/root/cell_audit",
+  "status": "SOURCE_ONLY_NO_IDENTIFIED_STATIC_BLOCKER",
+  "candidate_manifest": {
+    "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/authority-lease-cas-source-v1/SOURCE_IDENTITIES.json",
+    "bytes": 1475,
+    "sha256": "d970925323c56d9635ff724b23a4b6aa9b600acadc3deccb66e13180d4f61864",
+    "git_blob": "20f345468a48a29b3d9066ccffe16a23e3e32c02"
+  },
+  "candidate_patch": {
+    "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/authority-lease-cas-source-v1/SOURCE.patch",
+    "bytes": 9429,
+    "sha256": "038848c1eefe96962b214e12ded6c8716dbb52ab5b6d70ad1eb0cbd3b959f8fe",
+    "git_blob": "e55fd5ae0bf72dabf60b53e3c8d14a76de6aa678"
+  },
+  "parent": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "observed_files": [
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_lease.rs",
+      "before": {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/authority-lease-cas-source-v1/original/codex-rs/hepta-contracts/src/authority_lease.rs",
+        "bytes": 63110,
+        "sha256": "c3864e57fa413723d99a3bc69fc741d78aa460f3f30668b2c4fc17b6414d790c",
+        "git_blob": "2de127a11228844d2ef0f446c84399830b1983cc"
+      },
+      "after": {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/authority-lease-cas-source-v1/source/codex-rs/hepta-contracts/src/authority_lease.rs",
+        "bytes": 63272,
+        "sha256": "cae6cc42c6aad624ffaf281beac3870732f5eb221ed595a822039be894a58ff1",
+        "git_blob": "bac309d41c48a67d7eb4508b3f626189ceb52654"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_lease_retry_tests.rs",
+      "before": null,
+      "after": {
+        "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/authority-lease-cas-source-v1/source/codex-rs/hepta-contracts/src/authority_lease_retry_tests.rs",
+        "bytes": 7548,
+        "sha256": "3d84fd70478bce67e00611c921d780a9ed2fc447e60b3eb900d74fb8c2eb93ec",
+        "git_blob": "eeb6adcaa97a640bbaeb649b74b2c2ddfa78cf5c"
+      }
+    }
+  ],
+  "exact_hunk_reconstruction": {
+    "fuzz": 0,
+    "offset": 0,
+    "files": [
+      "codex-rs/hepta-contracts/src/authority_lease.rs",
+      "codex-rs/hepta-contracts/src/authority_lease_retry_tests.rs"
+    ],
+    "all_after_bytes_equal": true
+  },
+  "independent_read_scope": [
+    "Full9429B patch and complete194-line new test module.",
+    "Original/current put_lease and revoke complete functions, lease/read/receipt/state/registry types.",
+    "Original lease validation, clock constructor, lock_state, persist_or_fence, receipt, next_revision, Store::open/persist, frontier predicates and state_valid."
+  ],
+  "findings": [
+    {
+      "id": "CAS1",
+      "assessment": "FIXED_AT_SOURCE",
+      "detail": "An exact existing lease no longer bypasses the expected predecessor check. checked_add(1)==Some(lease.revision) is evaluated before the equality retry path. Exact creation retry requires0, exact replacement retry requires its original revision predecessor, and stale original bytes after replacement remain rejected."
+    },
+    {
+      "id": "CAS2",
+      "assessment": "FIXED_AT_SOURCE",
+      "detail": "At current lease revision u64::MAX, expected u64::MAX no longer permits same-revision replacement through saturating_add. The last MAX-1→MAX replacement and exact retry with MAX-1 remain allowed; both same bytes and changed payload with expectedMAX are rejected before next state/persistence."
+    },
+    {
+      "id": "CAS3",
+      "assessment": "FIXED_AT_SOURCE",
+      "detail": "An existing maximal revocation can no longer return a receipt falsely claiming previous revisionMAX. Only expectedMAX-1 with the same reason matches the stored MAX tombstone. The original Revoked error for nonmatching immutable revocation remains."
+    },
+    {
+      "id": "UNCHANGED",
+      "assessment": "PRESERVED",
+      "detail": "Epoch, lease validation, revoked-ID rejection, capacity, new/retired creation branches, state store-revision increments, persistence fencing and token verifier/consume semantics are unchanged. The original next_revision handles overflow for fresh revoke and other branches. No production grant issuer or allowlist was added."
+    }
+  ],
+  "test_review": [
+    {
+      "name": "exact_lease_retry_requires_its_predecessor_after_creation_replacement_and_reopen",
+      "status": "NOT_RUN",
+      "causal_control": "Uses the real registry and initial put, compares exact ACK, wrong predecessor errors and unchanged frontier/read state, performs actual replacement, drops the sole registry before reopening with its actual frontier, checks exact historical request and stale initial request."
+    },
+    {
+      "name": "maximal_lease_revision_rejects_saturated_replacement_without_changing_state",
+      "status": "NOT_RUN",
+      "causal_control": "Privately seeds a consistent persisted MAX-1 lease through the existing owner helper, then uses public put for last successor and retry/rejection. Tests both identical and changed payload at expectedMAX; asserts actual frontier and stored lease unchanged."
+    },
+    {
+      "name": "maximal_revocation_retry_keeps_the_original_predecessor",
+      "status": "NOT_RUN",
+      "causal_control": "Same narrowly declared high-revision seed; actual public revoke writes the tombstone. Correct original predecessor reproduces the exact receipt, saturated predecessor returns Revoked; drop/reopen and unchanged tombstone/frontier checks preserve durable semantics."
+    }
+  ],
+  "fixture_and_interface": [
+    "The high-revision seed does not claim2^64 real operations. It advances store revision, changes only the lease revision and persists a consistent State. Original state_valid accepts the nonzero u64 lease revision and matching epoch; revocation records retain their actual store revision.",
+    "FixedClock, owner-only0700 tempfile and actual OS owner lock are used. No verifier clone is retained when registry is dropped for reopen.",
+    "Child test module may access parent private State/helper imports; Arc is imported in parent, Eq/Debug derives support assertions, and pretty_assertions::assert_eq is explicitly imported. No known macro-glob ambiguity.",
+    "Tests are explicitly Unix-only. No Windows test coverage, fsync fault/crash injection or frontier-store CAS concurrency coverage is claimed by these three definitions."
+  ],
+  "limitations": [
+    "No rustfmt, Cargo, compilation, tests or native execution performed.",
+    "No exhaustive workspace caller scan by this reviewer; no added public enum/type/signature requires new caller adaptation.",
+    "This is administrative owner CAS correctness, not an independently authenticated user-consent or production ModelUpdate issuance path."
+  ]
+}

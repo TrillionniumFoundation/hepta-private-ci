@@ -1,0 +1,184 @@
+{
+  "schema": "hepta.training-stage-a.selected-formatter.independent-review.v1",
+  "status": "STATIC_CONTROL_REVIEW_NO_BLOCKER_NOT_EXECUTED",
+  "scope": {
+    "controller": {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/training-stage-a-native-preparation-v1/selected-formatter-control-v1/format_selected.py",
+      "bytes": 9307,
+      "sha256": "3940e35c49cf683ab99a7cb4e25482d1fc61cf8647eeef707b375ee2ed5011ff",
+      "git_blob": "351d0b319ddb2c3126047d0b0f560c5d0f792e26",
+      "git_mode": "100644"
+    },
+    "packet": {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/training-stage-a-native-preparation-v1/selected-formatter-control-v1/INPUT_PACKET.json.gz",
+      "bytes": 64141,
+      "sha256": "0c879e59933b624e01ffbbf0d5a92b9b9bcda23238f98bab16f8660cf7ad5964"
+    },
+    "prefmt_manifest_sha256": "974ca0cc4e8a6f910ef4e05547f7f0cd8c9492b39310b2ba61d1a4d873e3ebe5",
+    "source_parent": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+    "input_count": 13,
+    "selected_rust_count": 7
+  },
+  "actual_byte_checks": [
+    {
+      "path": "AGENTS.md",
+      "role": "fixed113391_format_support",
+      "identity": {
+        "bytes": 22519,
+        "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+        "git_mode": "100644",
+        "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+      },
+      "independently_compared_to": "/tmp/hepta-cell-audit-3f50/neuron-113391-exact-baseline-recovery-v1/dependency-envelope/source/AGENTS.md"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "role": "fixed113391_format_support",
+      "identity": {
+        "bytes": 23462,
+        "git_blob": "e8e5086b3f03d02f6bf3b7016e9509fd1ef23a26",
+        "git_mode": "100644",
+        "sha256": "f3a73c039bd5eabb86e4bd8cb526f06e196ba4d55aaed6f226522e6b825d8876"
+      },
+      "independently_compared_to": "/tmp/hepta-cell-audit-3f50/neuron-113391-exact-baseline-recovery-v1/dependency-envelope/source/codex-rs/Cargo.toml"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "role": "fixed113391_format_support",
+      "identity": {
+        "bytes": 495,
+        "git_blob": "dbd650a75e7ebe47d2642bc653468355d42cd2e3",
+        "git_mode": "100644",
+        "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48"
+      },
+      "independently_compared_to": "/tmp/hepta-cell-audit-3f50/neuron-113391-exact-baseline-recovery-v1/source/codex-rs/hepta-neuron/Cargo.toml"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "role": "fixed113391_format_support",
+      "identity": {
+        "bytes": 78,
+        "git_blob": "917d2492264a35bc9c0feaef41878d8825870866",
+        "git_mode": "100644",
+        "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+      },
+      "independently_compared_to": "/tmp/hepta-cell-audit-3f50/neuron-113391-exact-baseline-recovery-v1/dependency-envelope/source/codex-rs/rust-toolchain.toml"
+    },
+    {
+      "path": "codex-rs/rustfmt.toml",
+      "role": "fixed113391_format_support",
+      "identity": {
+        "bytes": 164,
+        "git_blob": "f9686f9732d3d48311c41c4fd06b40781928b8ec",
+        "git_mode": "100644",
+        "sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c"
+      },
+      "independently_compared_to": "/tmp/hepta-cell-audit-3f50/neuron-113391-exact-baseline-recovery-v1/dependency-envelope/source/codex-rs/rustfmt.toml"
+    },
+    {
+      "path": "scripts/format.py",
+      "role": "fixed113391_format_support",
+      "identity": {
+        "bytes": 18117,
+        "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+        "git_mode": "100644",
+        "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+      },
+      "independently_compared_to": "/tmp/hepta-cell-audit-3f50/neuron-113391-exact-baseline-recovery-v1/dependency-envelope/source/scripts/format.py"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_action_head.rs",
+      "role": "stage_a_candidate",
+      "identity": {
+        "bytes": 16258,
+        "git_blob": "65f6a625ee54592f35a9df4b48d09beacb1b0f2c",
+        "git_mode": "100644",
+        "sha256": "256d8cbfb6537151249e88c5fb8f63c01d29a98130431c1c38b1237907cad6d6"
+      },
+      "exact_parent_before_verified": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_training.rs",
+      "role": "stage_a_candidate",
+      "identity": {
+        "bytes": 9103,
+        "git_blob": "0197bfe35660f30830883d0ce499d1c4fda61652",
+        "git_mode": "100644",
+        "sha256": "844a671f00505b66dfe79956c9561d56b06cd7c2762811489410b1a4f59034b1"
+      },
+      "exact_parent_before_verified": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_training_codec.rs",
+      "role": "stage_a_candidate",
+      "identity": {
+        "bytes": 11659,
+        "git_blob": "25f36dd60b83bd8d92df4e3c35d958d5637ffa90",
+        "git_mode": "100644",
+        "sha256": "41090573fb6e372a087accfa463238b2136ca6d6b2504a22754c5f56a7d0afa7"
+      },
+      "exact_parent_before_verified": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_training_preview_tests.rs",
+      "role": "stage_a_candidate",
+      "identity": {
+        "bytes": 5835,
+        "git_blob": "6ebe07a426e74889c522160aa8e16047cb36caa8",
+        "git_mode": "100644",
+        "sha256": "f582078496f9102e66631f90ec30ce72e1e90a53f3223ad562f0fdedfbe947da"
+      },
+      "exact_parent_before_verified": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_training_tests.rs",
+      "role": "stage_a_candidate",
+      "identity": {
+        "bytes": 14193,
+        "git_blob": "8bf432f384fa79732a2cf446e08a02ac1feb1b02",
+        "git_mode": "100644",
+        "sha256": "bdb7dfdf3799be9ec1598e1181cb2284cefa802233d070a32109119635a1cbc8"
+      },
+      "exact_parent_before_verified": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_training_types.rs",
+      "role": "stage_a_candidate",
+      "identity": {
+        "bytes": 7176,
+        "git_blob": "d232a866f0a7ef57749c4e2606a80d6573895b3b",
+        "git_mode": "100644",
+        "sha256": "4750271c073df93545c3d36dbbe36e21d09e24a0c358e4ae8f7808db7e4926c2"
+      },
+      "exact_parent_before_verified": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "role": "stage_a_candidate",
+      "identity": {
+        "bytes": 21887,
+        "git_blob": "d6151d898e3cadcfe81c8ff79b2a694a4bbb3316",
+        "git_mode": "100644",
+        "sha256": "c4097a4bfd1d09b562c23f16c603e7d2ea23eeabe220c966fdb3b83d7130f685"
+      },
+      "exact_parent_before_verified": true
+    }
+  ],
+  "findings": [
+    "All seven selected file bodies equal the frozen A manifest and actual restored A source. All six old parent bodies equal restored exact113391; the new preview test is absent from that baseline.",
+    "All six formatter support bodies equal independently restored exact113391 bytes, including original format.py, workspace edition, Rust toolchain and rustfmt config.",
+    "Original format.py relevant functions and module top-level/main guard were read, not imported. With only seven .rs selections, scoped_formatter_groups selects sorted Rust files without changed-config Git enumeration. Required tomllib prevents Cargo edition fallback.",
+    "Controller checks exact generated original rustfmt argv, edition2024, imports_granularity/skip_children and crate cwd before invoking original run_formatter_group. It invokes each original Command once and preserves failures.",
+    "Fresh create-only private ROOT/SOURCE/EVIDENCE, trusted packet SHA, manifest SHA, decoded file identities, relative path checks and symlink-resistant stable file reads isolate these 13 inputs. Sole nonblocking flock rejects simultaneous native ownership.",
+    "After-format inventory checks exact input file names, rejects directory symlinks, verifies all six support bytes unchanged and preserves seven before/after identities plus exact full diff and per-command status.",
+    "Original run_formatter_group itself has no per-command timeout; the supplied h process request bounds this formatting-only operation to120seconds,1CPU512MiB. This review does not independently execute that process supervisor.",
+    "No Cargo/full just fmt/test/entire workspace claim is made. Remaining full native gate and actual formatted-byte acceptance are future obligations. Assertion failures may rely on outer raw process evidence rather than a final receipt; they cannot become success."
+  ],
+  "execution": {
+    "controller_started_by_reviewer": false,
+    "formatter_imported_or_executed": false,
+    "rust_or_cargo_executed": false,
+    "source_modified": false
+  },
+  "qualification": "SOURCE_ONLY control review; no native or formatted-source qualification transferred."
+}

@@ -1,0 +1,232 @@
+{
+  "schema": "hepta-training-adapter-a-b1-b2-actual-entry-gate-plan-v2",
+  "status": "SOURCE_INVENTORY_ONLY_NO_FORMAT_BUILD_TEST_OR_MODEL_EXECUTION",
+  "sole_native_owner": "/root/research_weight_edit",
+  "frozen_inputs": {
+    "a_manifest": {
+      "path": "/tmp/hepta-cell-audit-3f50/training-async-owner-source-v1/stage-a-prefmt-v1/SOURCE_IDENTITIES.json",
+      "size": 4866,
+      "sha256": "974ca0cc4e8a6f910ef4e05547f7f0cd8c9492b39310b2ba61d1a4d873e3ebe5",
+      "git_blob": "e7ccaad861e3dc70fcf78a7f5031b771a83f9633"
+    },
+    "b_v2_manifest": {
+      "path": "/tmp/hepta-cell-audit-3f50/training-async-owner-source-v1/stage-b-prefmt-v2/SOURCE_IDENTITIES.json",
+      "size": 8248,
+      "sha256": "6d9bbd3be21581e0fec3a92438575bb948524fc62f88ea90c36e790c74910c8a",
+      "git_blob": "9c99518e732e13b74ab3d0fa33d93c1c1e6215af"
+    },
+    "natural_staging_plan": {
+      "path": "/tmp/hepta-cell-audit-3f50/training-async-owner-source-v1/stage-b-staging-prefmt-v2/PLAN.json",
+      "size": 6044,
+      "sha256": "6656b3eecb48acdb082f3350dfdc92517e6186a31e15e2627c006b4e949641f5",
+      "git_blob": "383d12540ea855f1b4b7d3d6e417452950147a30"
+    },
+    "root_a_review": {
+      "path": "/tmp/hepta-training-stage-a-root-review-3f50-v1/REVIEW.json",
+      "size": 7010,
+      "sha256": "074f4e2add31007baed5faffce4e7d2446faa07cc190f32eb726262a486105c6",
+      "git_blob": "30acf3f3be18bfb9577755f5cc7ab74438cea68b"
+    },
+    "root_b_v2_review": {
+      "path": "/tmp/hepta-training-stage-b-root-review-3f50-v2/REVIEW.json",
+      "size": 7153,
+      "sha256": "bb49a50604f9ab40f3756d795512e185033d9a9da2e47109fa8aa12453fcd6b0",
+      "git_blob": "4b4c115feee3c57f9572220799a34aa8f7a47a44"
+    }
+  },
+  "stages": [
+    {
+      "name": "A",
+      "source_root": "/tmp/hepta-cell-audit-3f50/training-async-owner-source-v1/stage-a-prefmt-v1",
+      "package": "codex-hepta-neuron",
+      "original_default_gate_argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline",
+        "--test-threads",
+        "2"
+      ],
+      "required_new_names": [
+        "cell_head_training::tests::preview::complete_intent_preview_neither_reads_permissions_nor_admits_or_fits",
+        "cell_head_training::tests::preview::numerical_recipe_is_distinct_and_cannot_replay_legacy_port_or_exact_permission"
+      ],
+      "required_original_real_parent": "cell_head_training::tests::crash::actual_process_exit_preserves_unknown_and_exact_completed_readback",
+      "module_chain": [
+        "lib.rs -> mod cell_head_training",
+        "cell_head_training.rs -> cfg(test) mod tests",
+        "cell_head_training_tests.rs -> mod preview / mod crash"
+      ],
+      "cargo_target": "original enabled library; doctest=false unchanged",
+      "new_test_definitions": 2,
+      "dependency_edit": false
+    },
+    {
+      "name": "B1",
+      "source_root": "/tmp/hepta-cell-audit-3f50/training-async-owner-source-v1/stage-b-staging-prefmt-v2/b1-source-material",
+      "package": "codex-hepta-infer-worker-host",
+      "requires": "A plus exact formatted Finite/worker baseline",
+      "original_default_gate_argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--offline",
+        "--test-threads",
+        "2"
+      ],
+      "required_actual_entry": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+      "entry_platform": "cfg(unix), original multi_thread Tokio test with 2 worker threads",
+      "actual_called_helper": "cell_material_tests::exercise_actual_material",
+      "new_test_definitions": 0,
+      "behavior": "Two actual mocked-provider transport outputs -> private material/current Replay controls; no fit or ModelUpdate consumer",
+      "all_stage_files_byte_identical_to_b1_v1": true,
+      "dependency_edit": false
+    },
+    {
+      "name": "B2",
+      "source_root": "/tmp/hepta-cell-audit-3f50/training-async-owner-source-v1/stage-b-staging-prefmt-v2/b2-single-fit-owner",
+      "package": "codex-hepta-infer-worker-host",
+      "requires": "A then B1 exact bytes",
+      "original_default_gate_argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--offline",
+        "--test-threads",
+        "2"
+      ],
+      "required_actual_entry": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+      "additional_actual_called_helper": "cell_training_tests::exercise_actual_finite_training",
+      "new_test_definitions": 0,
+      "behavior": "Same two real outputs -> actual Memory reads, external fixture lease consumer, original witnessed journal, one fitter, candidate/unchanged channels, cancellation/cold/exact-retry controls",
+      "dependency_edit": "Existing Tokio dependency explicitly enables sync. No new crate/version and no hand-edited lock."
+    }
+  ],
+  "original_crash_parent_contract": {
+    "child": "cell_head_training::tests::crash::crash_child",
+    "child_is_ignored": false,
+    "without_environment": "returns Ok without crash work; its standalone PASS does not prove crash recovery",
+    "parent": "cell_head_training::tests::crash::actual_process_exit_preserves_unknown_and_exact_completed_readback",
+    "parent_is_ignored": false,
+    "parent_actual_phases": [
+      "admitted",
+      "completed"
+    ],
+    "actual_expected_child_exit_code": 42,
+    "env": [
+      "HEPTA_TRAINING_CRASH_FIXTURE_DIRECTORY",
+      "HEPTA_TRAINING_CRASH_FIXTURE_PHASE"
+    ],
+    "original_parent_part_of_default_gate": true,
+    "do_not": [
+      "Do not run the child alone as recovery coverage.",
+      "Do not use --run-ignored all to turn an unrelated helper/stress suite into a qualification gate.",
+      "Do not transplant Memory eight-skip or old e3/032bc Neuron counts to 113391."
+    ],
+    "full_neuron_ignored_inventory": "NOT_YET_OBSERVED for exact113391+A; preserve actual named default skips and inspect their original parent contracts when the sole runner discovers them."
+  },
+  "real_worker_transport_requirements": {
+    "original_enabled_lib": true,
+    "doctest": false,
+    "original_bin": "test_final_use_issuer",
+    "real_cli_selection": [
+      "HEPTA_COGNITIVE_TEST_CODEX_EXE",
+      "original Bazel codex runfile",
+      "codex_utils_cargo_bin::cargo_bin(\"codex\")"
+    ],
+    "source_built_cli_required": true,
+    "test_harness_substitution_forbidden": true,
+    "existing_explicit_binary_build_argv": [
+      "cargo",
+      "build",
+      "--offline",
+      "--locked",
+      "-p",
+      "codex-cli",
+      "--bin",
+      "codex",
+      "-p",
+      "codex-code-mode-host",
+      "--bin",
+      "codex-code-mode-host"
+    ],
+    "binary_source_identity": "Must be tied to the actual qualified composition/actual dependency closure; current10270 build is not A/B qualification.",
+    "external_model_calls": 0,
+    "authored_mock_provider_requests_added": 2,
+    "helper_observation": "Helpers are awaited directly in the original test; they are not separate discovered or passed test functions."
+  },
+  "order_for_each_actually_qualified_composition": [
+    "Record exact baseline, full source/lock/toolchain/control identities; materialize only the approved isolated overlay; leave active10270 unchanged.",
+    "Original selected format.py path for A/B author bytes; receive every actual byte change and freeze it. No borrowed prefmt qualification.",
+    "For B2 Cargo feature edit: original just bazel-lock-update then just bazel-lock-check; preserve actual MODULE.bazel.lock and all failures. Also observe actual Cargo.lock/locked feature graph rather than inventing a lock delta.",
+    "Original just fmt with the exact actual changed-source baseline; verify the formatter selected the intended files rather than an empty diff.",
+    "Original full package just test gate above, with existing nextest local profile/timeout/retry/ignore behavior unchanged. Record required actual names and true ignored/filtered counts.",
+    "Only after the accepted original test gate, original just fix -p <actual package> --offline, then original final just fmt. Preserve exact post-test edits and their qualification mapping; do not call changed bytes retested.",
+    "If both packages are tested only on the final combined tree, qualify that exact final tree only. A/B1 intermediate commits do not inherit the final result."
+  ],
+  "original_runner": {
+    "working_directory": "justfile sets codex-rs",
+    "nextest_profile": "local inherits default",
+    "slow_timeout": "30s period, terminate-after2, retries1; no matching custom override for these training/worker entries in inspected original config",
+    "test_recipe": "RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py <forwarded argv>",
+    "fix_recipe": "cargo clippy --fix --tests --allow-dirty <forwarded argv>",
+    "fmt_recipe": "python3 ../scripts/format.py <forwarded argv>"
+  },
+  "shared_composition_obligations": {
+    "prior_plan": {
+      "path": "/tmp/hepta-cell-audit-3f50/provider-tool-composition-review-v1/TEST_DISCOVERY_PLAN.json",
+      "size": 29930,
+      "sha256": "01733885c59c12888536f93d941d17c2035920bb066c65cc71568a5a0dd815c2",
+      "git_blob": "f78410ca473863ce92dcdf23d4bd5352ac06bee3"
+    },
+    "extension_api": "Existing B25 composition still requires actual explicit --lib discovery/execution of both state::remove_tests functions; original test=false/doctest=false stays unchanged. A/B does not change those files or turn default package coverage into proof.",
+    "new_all_features_or_bazel_build_matrix": false,
+    "no_guessed_total_test_count": true,
+    "default_bootstrap_and_production_model_update_issuer": "OPEN; fixture registry is not a production issuance path."
+  },
+  "references": [
+    {
+      "path": "/tmp/hepta-cell-audit-3f50/training-async-owner-gate-plan-v2/references-113391/codex-rs/hepta-neuron/src/cell_head_training_crash_tests.rs",
+      "size": 3645,
+      "sha256": "0e32249d4325a5e63fc8ca3a95e1b90c1807fc7b5b2bcb06c64a7912b01692ff",
+      "git_blob": "64cf1350318c6e5b02aa544d9ab9594bc53db255",
+      "commit": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+      "repository_path": "codex-rs/hepta-neuron/src/cell_head_training_crash_tests.rs"
+    },
+    {
+      "path": "/tmp/hepta-cell-audit-3f50/training-async-owner-gate-plan-v2/references-113391/codex-rs/hepta-neuron/Cargo.toml",
+      "size": 495,
+      "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48",
+      "git_blob": "dbd650a75e7ebe47d2642bc653468355d42cd2e3",
+      "commit": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+      "repository_path": "codex-rs/hepta-neuron/Cargo.toml"
+    },
+    {
+      "path": "/tmp/hepta-cell-audit-3f50/training-async-owner-gate-plan-v2/references-113391/codex-rs/.config/nextest.toml",
+      "size": 5086,
+      "sha256": "21c130811b0127df646540429006b71dc802903e688e9a804efdd9f8e6d2ea85",
+      "git_blob": "5f9d26add0f2f7fafe4254c794b46d841e43ec7a",
+      "commit": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+      "repository_path": "codex-rs/.config/nextest.toml"
+    },
+    {
+      "path": "/tmp/hepta-cell-audit-3f50/provider-tool-composition-review-v1/target-source/justfile",
+      "size": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+      "repository_path": "justfile"
+    },
+    {
+      "path": "/tmp/hepta-cell-audit-3f50/provider-tool-composition-review-v1/target-source/scripts/run-nextest.py",
+      "size": 10206,
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+      "commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+      "repository_path": "scripts/run-nextest.py"
+    }
+  ]
+}

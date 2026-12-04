@@ -1,0 +1,122 @@
+{
+  "actual_static_verification": {
+    "all_twelve_before_after_identities": true,
+    "compilation_executed": false,
+    "eleven_v1_source_files_byte_identical": true,
+    "formatting_executed": false,
+    "tests_executed": false,
+    "zero_fuzz_zero_offset_reconstruction": true
+  },
+  "key_findings": [
+    "Material is constructed only from same capture owner private pre-send inputs plus real current Memory Replay handles, all roles and profile/parent/generation bindings reconstructed.",
+    "Original journal preview carries complete immutable input/use intent and DENY_ALL; original externally supplied AuthorityLeaseVerifier checks exact cell.action-only.fit.v1 principal/scope/payload through current frontier and clock. No registry, model lease or journal is created in production adapter.",
+    "Source reader runs independently on async runtime; synchronous journal owner waits only on bounded blocking thread. Shared Arc semaphore permit survives until both worker and source reader drop material.",
+    "Wait borrows both retained JoinHandles; caller timeout cannot recreate permit, resubmit teacher or refit. Exact request mismatch refuses. Source/admission unknown history is retained.",
+    "One successful original real transport control now requires actual Candidate+artifact, changed action numbers, canonical digest/new generation, frozen non-action channels and thresholds; Candidate is not adoption or useful-work reward. This is authored verification, not a passed result.",
+    "Natural B1/B2 split is mandatory before qualification/commit; original frozen combined source is not a license to transfer test evidence to an untested intermediate source."
+  ],
+  "manifest_sha256": "6d9bbd3be21581e0fec3a92438575bb948524fc62f88ea90c36e790c74910c8a",
+  "open_boundaries": [
+    "Current Memory reads form an ordered per-policy cut, not a global snapshot; final-read\u2192revocation races remain. Separate prospective activation/adoption authority is required.",
+    "No production ModelUpdate issuance/consent path is established; independent fixture authority is not one.",
+    "32-row/material and1..4/executor limits do not cap arbitrary caller clones or total RSS; host CPU/memory enforcement remains separate.",
+    "16-action profile can exceed original1024 trainable-parameter limit at65 parameters/action; present actual fixture covers2 actions.",
+    "No claim of representation learning, teacher-independent foundation model, dynamic circuit learning, native HIA equivalence or PoUW.",
+    "Tokio sync feature requires original dependency/Bazel gates; all original fmt/test/ignored-parent/fix/finalfmt gates still pending on these exact source compositions."
+  ],
+  "patch_sha256": "f0f4340fa778d92649798e68c7b20bd96fca5df7450798049b6dbcd82207e6ce",
+  "read_scope": {
+    "dependencies": "Stage A root full review retained; actual SharedExperience purpose and immediate-before-training revalidation contract read.",
+    "existing_files": "All changed hunks across native App Server, original real transport parent, input, capture, Replay and Cargo.toml read; no claim to reread all unchanged large files.",
+    "new_production_modules": "Full material, bounded reader/worker owner, exact model-lease consumer bodies read.",
+    "new_tests": "Full material controls, training controls, independent authority/Memory/journal/witness fixture, plus exact25-line V1\u2192V2 success assertion delta."
+  },
+  "schema": "hepta-training-stage-b-root-source-review-v2",
+  "source_files": [
+    {
+      "git_blob": "0c8413296fda80783e62512b4d39ee8c6a89cee5",
+      "identical_to_frozen_v1": true,
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "sha256": "dfa07f4702a1e19062d8c2924addc7a34a02bd69a255f32637a1d1760b3bba60",
+      "size": 1541
+    },
+    {
+      "git_blob": "3d9d6c2b9a528223c1a663fb6fdb457a5cb9a924",
+      "identical_to_frozen_v1": true,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "sha256": "269f9df9e03ed4c99f4d3615d0226ec8fcb024c08f0c9eedacc9e72fba1132d9",
+      "size": 70140
+    },
+    {
+      "git_blob": "7ed186c415398967bd2d591e98e41750366ceefc",
+      "identical_to_frozen_v1": true,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "sha256": "ef3e6f33964fd4cf81fa54e470c6bbd0b07ed165f966e345eb91851bbe7536a8",
+      "size": 54836
+    },
+    {
+      "git_blob": "09cfca97838a121bc18015e985517748ac22f1ec",
+      "identical_to_frozen_v1": true,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_input.rs",
+      "sha256": "2d1de29aca6a55b9f0c458d54333f6b4e2d78063d99770e51ec690824e8ff142",
+      "size": 15122
+    },
+    {
+      "git_blob": "aa561b84cf55f71d367cfb61234eb9716d1a18b2",
+      "identical_to_frozen_v1": true,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_material_tests.rs",
+      "sha256": "e3d2b00bbb550f3c6dfcee17a7619441c407871742a3120c972f41c4e3df1b04",
+      "size": 6431
+    },
+    {
+      "git_blob": "01bda31bbf6b9c6f9d3e3d2f861795a0d20bfb36",
+      "identical_to_frozen_v1": true,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training.rs",
+      "sha256": "cddab8c8d3a509ce9162fdeed18a01d9b3786ea6bc61529b8f6ba442a1ca4aab",
+      "size": 15636
+    },
+    {
+      "git_blob": "203e7f7a7b5dfa6f5a646afc5cdcfbb798c43b55",
+      "identical_to_frozen_v1": true,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_authorization.rs",
+      "sha256": "4fa1d5bc8c39e49b3d6e15db798ddf2b4dbc4e5545003682e4078ca74f0ab311",
+      "size": 3767
+    },
+    {
+      "git_blob": "b1c4857e9737df0930ecedd1ddc653f3e2a2cc9f",
+      "identical_to_frozen_v1": true,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs",
+      "sha256": "6e451f3343df358057e81236d5db2c9a77961ed01a5429e95fae4d8705014b24",
+      "size": 11711
+    },
+    {
+      "git_blob": "aaaf2ec0b15803c86aa88836b1dc4ba5e2d2ac1a",
+      "identical_to_frozen_v1": true,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_test_support.rs",
+      "sha256": "1198dc08c51a2d3521d9b239d061729e4a3df29ef342d47e9450e0df022ca01d",
+      "size": 8887
+    },
+    {
+      "git_blob": "cc75acc792382e1a7e3a5fa065a5fa249b75beb2",
+      "identical_to_frozen_v1": false,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs",
+      "sha256": "4132b6a55d84257a5acb74eb82bc80bc465c05be71640f41e8d1aa121f61467c",
+      "size": 10173
+    },
+    {
+      "git_blob": "61e2c9c04836483b9ad68324735f313d89ff2b05",
+      "identical_to_frozen_v1": true,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_plain_replay.rs",
+      "sha256": "53507142ac54b65643a3f999607bed078cc15d39af84d8a8588e6354659c4731",
+      "size": 24218
+    },
+    {
+      "git_blob": "8ee4bd07b5461a44b24f8c36df920bcbe68d9cd2",
+      "identical_to_frozen_v1": true,
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "sha256": "424641ca37ff4ef14f26aa67a3f747448b7a429e5c1900ee217abb4d45a9347d",
+      "size": 20945
+    }
+  ],
+  "status": "NO_IDENTIFIED_STATIC_BLOCKER_REQUIRES_ORIGINAL_NATIVE_GATES"
+}

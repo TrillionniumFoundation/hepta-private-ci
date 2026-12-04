@@ -1,0 +1,43 @@
+{
+  "findings": [
+    "Arc<OwnedSemaphorePermit> is shared by reader and worker, so capacity is retained until both closures release their material; no capture/journal/authority mutex is held over await",
+    "Both JoinHandles remain stored; wait awaits them through mutable references and stores the worker result before its next await. Canceling a wait preserves handle state. take_original_journal requires both handles removed",
+    "Owned preview and explicit drop(learner) preserve moves of journal/material; same W: AnchorWitnessStore + Send + static bounds as original interface",
+    "require_profile_binding reconstructs the numerical binding and borrowed comparisons do not move non-Copy fields out of preview/profile",
+    "Authorization helper is a descendant of owner with inherited private imports, and uses original verifier method shapes checked in V1; no newly identified visibility/type blocker"
+  ],
+  "limits": [
+    "Borrowed source source-only review is not proof of Send inference in compiled complete tree",
+    "Full authority and async scheduling semantics plus real new test fixture review remain root/author/chain scope",
+    "No old three-file SHA review borrowed to changed final bytes",
+    "Current tested/building 10270 candidate not modified"
+  ],
+  "manifest_sha256": "1f6945edfdad00c6c9ab146cadaa27b561c1f6ba47ebb73638d2483a9dc7d973",
+  "previous_review_preserved": "aefd05cfc350161a133c1a8fa6f1b91f9c5c177a87d83aa155833df9c553d087",
+  "result": "NO_DEFINITE_INTERFACE_BLOCKER_FOUND",
+  "reviewed": [
+    {
+      "git_blob": "01bda31bbf6b9c6f9d3e3d2f861795a0d20bfb36",
+      "mode": "100644",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training.rs",
+      "sha256": "cddab8c8d3a509ce9162fdeed18a01d9b3786ea6bc61529b8f6ba442a1ca4aab",
+      "size": 15636
+    },
+    {
+      "git_blob": "203e7f7a7b5dfa6f5a646afc5cdcfbb798c43b55",
+      "mode": "100644",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_authorization.rs",
+      "sha256": "4fa1d5bc8c39e49b3d6e15db798ddf2b4dbc4e5545003682e4078ca74f0ab311",
+      "size": 3767
+    },
+    {
+      "git_blob": "b1c4857e9737df0930ecedd1ddc653f3e2a2cc9f",
+      "mode": "100644",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs",
+      "sha256": "6e451f3343df358057e81236d5db2c9a77961ed01a5429e95fae4d8705014b24",
+      "size": 11711
+    }
+  ],
+  "schema": "finite-training-stage-b-frozen-interface-readback-v2",
+  "scope": "Three final frozen production modules; interface/lifetime/ownership review only. No tests, formatting, compilation or full semantic approval."
+}
