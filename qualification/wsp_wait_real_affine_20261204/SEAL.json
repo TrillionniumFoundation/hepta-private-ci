@@ -1,0 +1,69 @@
+{
+  "archive": {
+    "bytes": 672711,
+    "path": "/workspace/scratch/30796b946204/neuron_code_audit/q147_qualification/q147_evidence.tar.gz",
+    "sha256": "c05c7610f2a31e0a095d86c66ec5b69250aa78bb3aec58524dff4a0fff47cf32"
+  },
+  "archive_members": {
+    "PROOF_INPUTS.json": {
+      "bytes": 291972,
+      "sha256": "8522cbcd589ab3dc987d27a699b152cd86bb02742e78609659eef2767367c84a"
+    },
+    "recovery/compiled_b_worker/EXACT_VERIFICATION.json": {
+      "bytes": 423255,
+      "sha256": "03f85414b3369700261c15af70eb77124bac411b0994fb2c187e48d75ec0ffcd"
+    },
+    "recovery/trained_b_worker/EXACT_VERIFICATION.json": {
+      "bytes": 423258,
+      "sha256": "f59c557b01c04e81f25054b00fde4c94320b1a0f0f639dd2329d9fbbd2e006ae"
+    }
+  },
+  "attempt_limit_per_case": 1,
+  "case_order": [
+    "trained_b",
+    "compiled_b"
+  ],
+  "exact_real_case_solves_before_seal": 0,
+  "fixed_chart": "last original support multiplier = 1; no alternate support/chart after outcome",
+  "known_information": [
+    "Original 64-world outcomes and both native bounded Farkas certificates are already known.",
+    "Each original support has 50 positive rows using only WAIT coefficients 0..48.",
+    "Original exact residuals are nonzero with L1 approximately 4.9085e-15 / 5.3587e-15.",
+    "Original corrected native-budget contradictions are approximately 0.1992949390714654 / 0.18310833148687597.",
+    "Support membership, native words, target classes and old proof inputs have been read.",
+    "Deterministic toy chart controls passed; no real exact chart solve has run."
+  ],
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 120,
+    "wall_seconds": 150
+  },
+  "new_native_calls": 0,
+  "new_optimization_calls": 0,
+  "new_worlds": 0,
+  "schema": "hepta-real-affine-fixed-support-postoutcome-seal-v1",
+  "scope": "ideal real affine WAIT head on fixed native h and terminal score table; no unbounded native F64 claim",
+  "sealed_at_utc": "2026-12-04T23:33:05.241344+00:00",
+  "sources": {
+    "PLAN.md": {
+      "bytes": 4106,
+      "sha256": "5e15cdaa4d225d5379c24440629e41a24c34eb4a6307dd81bdb3098a377c9829"
+    },
+    "THEOREM.md": {
+      "bytes": 2640,
+      "sha256": "4c56667fa778c48d9488013480858084a67d2454073b3e522e6596c41ed0ff6e"
+    },
+    "construct_rows.py": {
+      "bytes": 4761,
+      "sha256": "1770122ab8d6cad44926abb4cb7282ef538226a386d4e5c5ae52e77ee88e9264"
+    },
+    "run_exact.py": {
+      "bytes": 6503,
+      "sha256": "9533e33440a669ea40b7671847650f7faa055ac01d0b367db0437b8269cbe04f"
+    },
+    "verify_certificate.py": {
+      "bytes": 8814,
+      "sha256": "8ea5640b0eddaff8ce812cfe76dea3923b50302a6154bf50b778d09b8b7562d6"
+    }
+  }
+}
