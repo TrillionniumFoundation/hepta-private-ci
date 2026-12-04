@@ -1,0 +1,80 @@
+
+# SOURCE codex-rs/hepta-infer-worker-host/src/native_run_control.rs; ORIGINAL LINES 145-222
+145:                 .ok_or("missing durable dispatch binding")?;
+146:             let output = NativeRunOutput {
+147:                 thread_id: dispatch.thread_id.clone(),
+148:                 turn_id: record.turn_id.clone().unwrap_or_default(),
+149:                 model: record.request.model.clone(),
+150:                 model_provider: dispatch.model_provider.clone(),
+151:                 status: NativeRunStatus::Indeterminate,
+152:                 boundary_status: codex_hepta_infer_core::durable_control::native::NativeBoundaryStatus::Indeterminate,
+153:                 output: String::new(),
+154:                 observed_output_tokens: None,
+155:                 terminal_observed: false,
+156:                 owner_authority: NativeOwnerAuthority::Unverified,
+157:                 stop_reason: Some(
+158:                     "reopened after possible dispatch; thread/read found no exact terminal evidence; reservation held, no replay"
+159:                         .to_string(),
+160:                 ),
+161:                 codex_terminal_correlation_digest: None,
+162:             };
+163:             control.settle_native(&record.request.request_id, output.clone())?;
+164:             return Ok(output);
+165:         }
+166:         let request_id = record.request.request_id;
+167:         let mut pending_capture = None;
+168:         match self
+169:             .run_once(
+170:                 control,
+171:                 &request_id,
+172:                 prompt,
+173:                 context_query,
+174:                 intelligence,
+175:                 cancellation,
+176:                 &mut pending_capture,
+177:             )
+178:             .await
+179:         {
+180:             Ok(output) => {
+181:                 if !output.terminal_observed && cancellation.is_cancelled() {
+182:                     control.cancel_native(&request_id)?;
+183:                 }
+184:                 let settled = control.settle_native(&request_id, output)?;
+185:                 let output = settled
+186:                     .observation
+187:                     .ok_or("durable execution settlement omitted its normalized observation")?;
+188:                 if let (Some(owner), Some(pending)) = (&self.observation_owner, pending_capture) {
+189:                     owner.publish(&self.config, &request_id, pending, &output)?;
+190:                 }
+191:                 self.capture_material_after_settle(control, &request_id)?;
+192:                 Ok(output)
+193:             }
+194:             Err(error) => {
+195:                 if control
+196:                     .native_record(&request_id)
+197:                     .is_some_and(|record| record.state == NativeReservationState::Reserved)
+198:                 {
+199:                     // Only Reserved proves turn/start could not have happened.
+200:                     let reason: String = error.to_string().chars().take(1024).collect();
+201:                     control.stop_native_before_dispatch(&request_id, reason)?;
+202:                 }
+203:                 if let Err(material_error) =
+204:                     self.capture_material_after_settle(control, &request_id)
+205:                 {
+206:                     return Err(format!(
+207:                         "{error}; material finalization unavailable: {material_error}"
+208:                     )
+209:                     .into());
+210:                 }
+211:                 Err(error)
+212:             }
+213:         }
+214:     }
+215: }
+216: 
+217: fn native_source_payload_digest(
+218:     prompt: &str,
+219:     context_query: &Option<String>,
+220:     socket: &std::path::Path,
+221:     timeout_ms: u128,
+222:     intelligence: Option<&NativeIntelligenceRunBinding>,

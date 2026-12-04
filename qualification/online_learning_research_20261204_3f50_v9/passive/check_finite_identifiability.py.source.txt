@@ -1,0 +1,160 @@
+"""One predeclared exact finite check; no project/third-party/model execution."""
+from fractions import Fraction as F
+from pathlib import Path
+import hashlib
+import json
+import platform
+import time
+
+
+def exact(value):
+    if isinstance(value, F):
+        return {"numerator": value.numerator, "denominator": value.denominator,
+                "approximate_display_only": float(value)}
+    if isinstance(value, dict):
+        return {str(k): exact(v) for k, v in value.items()}
+    if isinstance(value, (tuple, list)):
+        return [exact(v) for v in value]
+    return value
+
+
+def main():
+    start = time.perf_counter()
+    root = Path(__file__).resolve().parent
+    destination = root / "FINITE_RESULT.json"
+    if destination.exists():
+        raise RuntimeError("single-run result already exists; do not rerun")
+    cases = []
+
+    # C1: the behavior law puts no mass on b, so the entire observable log law
+    # is identical. The universal minimax statement is proved in the report;
+    # these finite checks confirm its concrete reward-table instantiation.
+    worlds = ({"a": F(1, 2), "b": F(0)},
+              {"a": F(1, 2), "b": F(1)})
+    behavior_logs = [(("s", "a", world["a"]),) for world in worlds]
+    assert behavior_logs[0] == behavior_logs[1]
+    values = [world["b"] for world in worlds]
+    assert values == [F(0), F(1)]
+    errors = []
+    for estimate in map(F, (0, F(1, 4), F(1, 2), F(3, 4), 1)):
+        pair = [abs(estimate - value) for value in values]
+        assert sum(pair) == 1
+        errors.append({"estimate": estimate, "errors": pair})
+    cases.append({"id": "C1", "same_behavior_logs": True, "target_b_values": values,
+                  "equal_prior_absolute_error_lower_bound": F(1, 2),
+                  "finite_estimate_checks": errors})
+
+    # C2: no simulation, just the exact probability of no rare action in n
+    # independent draws. The stated independence is part of this example.
+    epsilon, n = F(1, 100), 100
+    miss = (1 - epsilon) ** n
+    assert F(36, 100) < miss < F(37, 100)
+    cases.append({"id": "C2", "epsilon": epsilon, "independent_draws": n,
+                  "no_rare_action_probability": miss})
+
+    # C3: both teachers take safe at the first step; neither reaches u. A fixed
+    # student's first-step error eta does, and recovery labels are opposite.
+    eta = F(1, 10)
+    regrets = []
+    for q in (F(0), F(1, 4), F(1, 2), F(3, 4), F(1)):
+        pair = [eta * (1 - q), eta * q]
+        assert sum(pair) / 2 == eta / 2
+        regrets.append({"student_probability_recovery_0": q, "two_world_regrets": pair})
+    cases.append({"id": "C3", "student_reaches_u": eta,
+                  "equal_prior_regret": eta / 2, "recovery_policy_checks": regrets,
+                  "valid_label_at_u_allows_zero_recovery_error_in_this_example": True,
+                  "eta_zero_lower_bound": F(0)})
+
+    # C4: the mixture is applied only at the first step of this concrete process.
+    # This linear expression is not asserted for arbitrary multi-step occupancy.
+    visitation = []
+    for beta in (F(0), F(1, 2), F(1)):
+        probability = beta * 0 + (1 - beta) * eta
+        assert probability == (1 - beta) * eta
+        visitation.append({"teacher_mix_beta": beta, "visits_u": probability})
+    assert visitation[-1]["visits_u"] == 0
+    cases.append({"id": "C4", "one_first_step_mixture_only": visitation})
+
+    # C5: the hidden variable changes action assignment. Marginal P(A) is not
+    # the conditional propensity needed to justify the intervention identity.
+    logged = []
+    intervention = []
+    naive_marginal_is = []
+    for world in (0, 1):
+        law = {}
+        do_value = F(0)
+        weighted = F(0)
+        for hidden in (0, 1):
+            probability = F(1, 2)
+            action = hidden
+            reward = int(action == hidden) if world == 0 else 1
+            law[(action, reward)] = law.get((action, reward), F(0)) + probability
+            do_reward = int(0 == hidden) if world == 0 else 1
+            do_value += probability * do_reward
+            weighted += probability * (2 if action == 0 else 0) * reward
+        logged.append(law)
+        intervention.append(do_value)
+        naive_marginal_is.append(weighted)
+    assert logged[0] == logged[1]
+    assert intervention == [F(1, 2), F(1)]
+    assert naive_marginal_is == [F(1), F(1)]
+    cases.append({"id": "C5", "same_observed_A_R_law": True,
+                  "do_A0_values": intervention, "invalid_marginal_propensity_estimates": naive_marginal_is,
+                  "marginal_action_probabilities": [F(1, 2), F(1, 2)],
+                  "conditional_support_missing_when_H_is_observed": True})
+
+    # C6: per-step loss is one after the first failure, including that step.
+    hazard, horizon = F(1, 10), 10
+    failure_by_step = [1 - (1 - hazard) ** t for t in range(1, horizon + 1)]
+    cumulative_loss = sum(failure_by_step, F(0))
+    union_bound = hazard * horizon * (horizon + 1) / 2
+    assert cumulative_loss == F(41381059609, 10**10)
+    assert cumulative_loss <= union_bound <= horizon
+    cases.append({"id": "C6", "independent_hazard_while_alive": hazard, "horizon": horizon,
+                  "failure_by_step": failure_by_step, "expected_cumulative_loss": cumulative_loss,
+                  "sum_of_per_step_union_bounds": union_bound})
+
+    # C7: evaluate one fixed target with actual known positive behavior
+    # propensities and a fixed imperfect reward estimate, independent of data.
+    mu, pi = [F(3, 4), F(1, 4)], [F(1, 4), F(3, 4)]
+    reward, qhat = [F(0), F(1)], [F(1, 2), F(1, 4)]
+    assert all(m > 0 for m in mu) and sum(mu) == sum(pi) == 1
+    target = sum(p * r for p, r in zip(pi, reward))
+    model_value = sum(p * q for p, q in zip(pi, qhat))
+    weights = [p / m for p, m in zip(pi, mu)]
+    is_values = [w * r for w, r in zip(weights, reward)]
+    dr_values = [model_value + w * (r - q) for w, r, q in zip(weights, reward, qhat)]
+    expectation_is = sum(m * v for m, v in zip(mu, is_values))
+    expectation_dr = sum(m * v for m, v in zip(mu, dr_values))
+    assert target == expectation_is == expectation_dr == F(3, 4)
+    assert model_value == F(5, 16) != target
+    assert dr_values == [F(7, 48), F(41, 16)]
+    cases.append({"id": "C7", "behavior": mu, "target_policy": pi,
+                  "importance_weights": weights, "true_target_value": target,
+                  "model_only_value": model_value, "IS_expectation": expectation_is,
+                  "DR_expectation": expectation_dr, "DR_values": dr_values,
+                  "DR_range_width": max(dr_values) - min(dr_values),
+                  "ordinary_minus_one_plus_one_bound_not_valid_for_these_weighted_values": True})
+
+    elapsed = time.perf_counter() - start
+    assert elapsed < 1, "exceeded the predeclared arithmetic budget"
+    result = {
+        "schema": "hepta.passive-to-online.finite-identifiability-check.v1",
+        "status": "SEVEN_PREDECLARED_FINITE_CASES_PASSED",
+        "plan_sha256": hashlib.sha256((root / "PLAN.json").read_bytes()).hexdigest(),
+        "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "python": platform.python_version(), "elapsed_seconds": elapsed,
+        "execution_count_in_this_workflow": 1,
+        "project_tests_models_third_party_code_executed": False,
+        "scope": "Exact finite instantiated examples; general statements require the separate proofs and assumptions. Not a performance or policy-learning benchmark.",
+        "cases": exact(cases),
+    }
+    with destination.open("x", encoding="utf-8") as handle:
+        json.dump(result, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+    print(json.dumps({"status": result["status"], "cases": len(cases),
+                      "elapsed_seconds": elapsed, "result_sha256": hashlib.sha256(destination.read_bytes()).hexdigest()}))
+
+
+if __name__ == "__main__":
+    main()

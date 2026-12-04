@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.online-ridge-regret.root-independent-review.v1",
+  "status": "MATHEMATICAL_REPORT_ACCEPTED_WITH_EXPLICIT_SOURCE_AND_IMPLEMENTATION_LIMITS",
+  "report": {"path": "ONLINE_RIDGE_REGRET.zh-CN.md", "bytes": 29567, "sha256": "0cada1a491dff800d9d8c064bd0dd7c165e34a3177ec66e6eca1109ee739e0ec", "root_semantic_read": "full report"},
+  "identity_readback": {"path": "ROOT_SOURCE_IDENTITIES_READBACK.json", "bytes": 3777, "sha256": "5031da98c9a3eecf480527619606eb996700d9b0afaf403888bb268edec9afa9", "checks": "All 11 complete local source snapshots equal original bodies, size/SHA256/Git blob; 9 bind the 165-file exact113391 index and 2 bind the separate Q3A candidate manifest."},
+  "independent_hand_checks": [
+    "Complete-square ridge-optimum increment and vector Sherman-Morrison update with fixed nonzero prior.",
+    "VAW one-round expansion with full-score shrink; residual-preserving-parent protocol has its own residual label bound.",
+    "Projection inequality ell <= raw loss implies ell - deltaJ <= h ell/(1+h); finite-diameter constants are correct for the declared output sets.",
+    "Logdet telescope and trace/AM-GM bound; an O(log T) statement also needs fixed p and the declared bounded feature norm.",
+    "Two-round raw ridge example: weight 5 after the first row, second ordinary loss 25, J2=101/102 and VAW second score 5/51.",
+    "Window example: mean q=-1/(m+lambda), mean q^2=(m^2+2)/(3(m+lambda)^2); m31 lambda1 excess385/1024 and shifted one-hot excess385/2048.",
+    "Batch-mean proof: largest eigenvalue H <= trace H=r and det(I+H)>=1+r, so deltaJ>=L/(1+r) and r/(1+r)<=logdet(I+H). This is not a guarantee for the complete deployed policy class.",
+    "Static coordinate transform preserves predictions, leverage, positive prior and determinant ratio; new coordinates, feature birth and withdrawal are separate problems.",
+    "Quantization loss expansion and the conditional 65 half-ticks plus one output truncation bound; no FP64 error certificate inferred.",
+    "Storage counts, shared Gram requirements and the cubic residual-check cost are consistent with the declared arithmetic and actual solver source."
+  ],
+  "root_source_semantic_read_this_review": [
+    "S04-cell_head_ridge_solver.rs: full 119 lines.",
+    "S05-cell_head_ridge_statistics.rs: full 151 lines.",
+    "S02-cell_head_ridge.rs: fit arithmetic/budget/prior/quantization lines220-310; selected search results only elsewhere.",
+    "S01-cell_head.rs: output truncation/range/uncertainty/abstention lines180-290.",
+    "S10/S11 remain Q3A candidate identities, not current native qualification; prior passive/caller reviews are separate records, not reclassified as full reading here."
+  ],
+  "root_primary_reads": [
+    {"url": "https://papers.nips.cc/paper_files/paper/1997/file/30c8e1ca872524fbf7ea5c519ca397ee-Paper.pdf", "refs": ["turn537026711view0"], "scope": "Protocol/current-x-before-label algorithm79-104 and comparison passages; some rendered formula text is absent and one output line was truncated. No image/full-paper claim."},
+    {"url": "https://mwarmuth.bitbucket.io/pubs/J47.pdf", "refs": ["turn537026711view1", "turn166786884view0"], "scope": "Introduction and Forward linear-regression definition1782-1848, including parent-preserving guessed label and explicit theta0=0 restriction for later proof. Not full36pages."},
+    {"url": "https://proceedings.mlr.press/v15/ross11a/ross11a.pdf", "refs": ["turn957496828view0", "turn257738638view1", "turn702184025view0"], "scope": "Previously root-read original Algorithm3.1, state-distribution/no-regret conditions in passive independent review; not rerun here."}
+  ],
+  "new_math_execution": false,
+  "new_native_model_or_hia_execution": false,
+  "production_changes": false,
+  "remaining_implementation_gates": [
+    "Actual bounded cumulative owner with causal prediction/label ordering and crash/CAS/provenance/withdrawal semantics.",
+    "Actual projection or matrix-dependent VAW readout; fixed Q24 affine artifact does not implement either automatically.",
+    "Numerical deviation, retention rejection and actual action/abstain losses must be included, not erased from the sequence.",
+    "Independent task utility, teacher diversity, feature representation and deployment authority remain separate."
+  ]
+}

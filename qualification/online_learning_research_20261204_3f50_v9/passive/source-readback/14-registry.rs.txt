@@ -1,0 +1,268 @@
+
+# SOURCE codex-rs/core/src/tools/registry.rs; ORIGINAL LINES 535-800
+535:     pub(crate) async fn dispatch_any_with_terminal_outcome_for_attempt_and_capture(
+536:         &self,
+537:         mut invocation: ToolInvocation,
+538:         attempt_id: &ToolDispatchAttemptId,
+539:         terminal_outcome_reached: Option<Arc<AtomicBool>>,
+540:         mut tool_capture: Option<crate::tool_attempt_capture::PendingToolAttempt>,
+541:     ) -> Result<AnyToolResult, FunctionCallError> {
+542:         let tool_name = invocation.tool_name.clone();
+543:         let call_id_owned = invocation.call_id.clone();
+544:         let otel = invocation.turn.session_telemetry.clone();
+545:         let permission_profile = invocation.turn.permission_profile();
+546:         let base_tool_result_tags = [
+547:             (
+548:                 "sandbox",
+549:                 permission_profile_sandbox_tag(
+550:                     &permission_profile,
+551:                     invocation.turn.windows_sandbox_level,
+552:                     invocation.turn.network.is_some(),
+553:                 ),
+554:             ),
+555:             (
+556:                 "sandbox_policy",
+557:                 permission_profile_policy_tag(
+558:                     &permission_profile,
+559:                     #[allow(deprecated)]
+560:                     invocation.turn.cwd.as_path(),
+561:                 ),
+562:             ),
+563:         ];
+564: 
+565:         {
+566:             let mut active = invocation.session.active_turn.lock().await;
+567:             if invocation.session.shutdown_started()
+568:                 || invocation.session.has_pending_task_terminalization()
+569:                 || active
+570:                     .as_ref()
+571:                     .is_some_and(|current| current.task_terminalization.is_some())
+572:             {
+573:                 return Err(FunctionCallError::RespondToModel(
+574:                     "tool call was cancelled while the turn was terminalizing".to_string(),
+575:                 ));
+576:             }
+577:             if let Some(active_turn) = active.as_mut() {
+578:                 let mut turn_state = active_turn.turn_state.lock().await;
+579:                 turn_state.tool_calls = turn_state.tool_calls.saturating_add(1);
+580:             }
+581:         }
+582: 
+583:         let dispatch_trace = ToolDispatchTrace::start(&invocation);
+584:         let tool = match self.tool(&tool_name) {
+585:             Some(tool) => tool,
+586:             None => {
+587:                 let message = unsupported_tool_call_message(&invocation.payload, &tool_name);
+588:                 let log_payload = tool_log_payload(&invocation.payload, &invocation.source);
+589:                 otel.tool_result_with_tags(
+590:                     &tool_name,
+591:                     &call_id_owned,
+592:                     log_payload.as_ref(),
+593:                     Duration::ZERO,
+594:                     /*success*/ false,
+595:                     &message,
+596:                     &base_tool_result_tags,
+597:                     /*extra_trace_fields*/ &[],
+598:                 );
+599:                 let err = FunctionCallError::RespondToModel(message);
+600:                 dispatch_trace.record_failed(&err);
+601:                 return Err(err);
+602:             }
+603:         };
+604:         let telemetry_tags = tool.telemetry_tags(&invocation);
+605:         let mut tool_result_tags =
+606:             Vec::with_capacity(base_tool_result_tags.len() + telemetry_tags.len() + 1);
+607:         let mut extra_trace_fields = Vec::new();
+608:         tool_result_tags.extend_from_slice(&base_tool_result_tags);
+609:         for (key, value) in &telemetry_tags {
+610:             if matches!(*key, "mcp_server" | "mcp_server_origin") {
+611:                 extra_trace_fields.push((*key, value.as_str()));
+612:             } else {
+613:                 tool_result_tags.push((*key, value.as_str()));
+614:             }
+615:         }
+616:         if !tool.matches_kind(&invocation.payload) {
+617:             let message = format!("tool {tool_name} invoked with incompatible payload");
+618:             let log_payload = tool_log_payload(&invocation.payload, &invocation.source);
+619:             otel.tool_result_with_tags(
+620:                 &tool_name,
+621:                 &call_id_owned,
+622:                 log_payload.as_ref(),
+623:                 Duration::ZERO,
+624:                 /*success*/ false,
+625:                 &message,
+626:                 &tool_result_tags,
+627:                 &extra_trace_fields,
+628:             );
+629:             let err = FunctionCallError::Fatal(message);
+630:             dispatch_trace.record_failed(&err);
+631:             return Err(err);
+632:         }
+633: 
+634:         if has_active_tool_policy(invocation.session.as_ref()) {
+635:             attempt_id.activate_policy();
+636:         }
+637: 
+638:         if let Err(err) = enforce_tool_admission(&invocation, attempt_id).await {
+639:             dispatch_trace.record_failed(&err);
+640:             if attempt_id.try_begin_pre_handler_terminal() {
+641:                 match notify_tool_admission_blocked(&invocation, attempt_id).await {
+642:                     Ok(()) if attempt_id.mark_pre_handler_terminal_committed() => {}
+643:                     Ok(()) => {
+644:                         return Err(FunctionCallError::Fatal(
+645:                             "tool admission terminal state changed before commit".to_string(),
+646:                         ));
+647:                     }
+648:                     Err(terminal_err) => {
+649:                         attempt_id.mark_pre_handler_terminal_unconfirmed();
+650:                         return Err(terminal_err);
+651:                     }
+652:                 }
+653:             }
+654:             return Err(err);
+655:         }
+656:         attempt_id.mark_host_accepted();
+657:         if let Some(pre_tool_use_payload) = tool.pre_tool_use_payload(&invocation) {
+658:             match run_pre_tool_use_hooks(
+659:                 &invocation.session,
+660:                 &invocation.turn,
+661:                 invocation.call_id.clone(),
+662:                 &pre_tool_use_payload.tool_name,
+663:                 &pre_tool_use_payload.tool_input,
+664:             )
+665:             .await
+666:             {
+667:                 PreToolUseHookResult::Blocked(message) => {
+668:                     if tool.is_builtin_control_tool() {
+669:                         let mut analytics = ControlToolCallGuard::new(&invocation);
+670:                         analytics.finish(ControlToolCallStatus::Rejected);
+671:                     }
+672:                     let err = FunctionCallError::RespondToModel(message);
+673:                     dispatch_trace.record_failed(&err);
+674:                     notify_tool_finish_if_unclaimed(
+675:                         &invocation,
+676:                         attempt_id,
+677:                         terminal_outcome_reached.as_deref(),
+678:                         ToolCallOutcome::Blocked,
+679:                     )
+680:                     .await?;
+681:                     return Err(err);
+682:                 }
+683:                 PreToolUseHookResult::Continue {
+684:                     updated_input: Some(updated_input),
+685:                 } => match tool.with_updated_hook_input(invocation.clone(), updated_input) {
+686:                     Ok(updated_invocation) => {
+687:                         invocation = updated_invocation;
+688:                     }
+689:                     Err(err) => {
+690:                         if tool.is_builtin_control_tool() {
+691:                             let mut analytics = ControlToolCallGuard::new(&invocation);
+692:                             analytics.finish(ControlToolCallStatus::Failed);
+693:                         }
+694:                         dispatch_trace.record_failed(&err);
+695:                         notify_tool_finish_if_unclaimed(
+696:                             &invocation,
+697:                             attempt_id,
+698:                             terminal_outcome_reached.as_deref(),
+699:                             ToolCallOutcome::Failed {
+700:                                 handler_executed: false,
+701:                             },
+702:                         )
+703:                         .await?;
+704:                         return Err(err);
+705:                     }
+706:                 },
+707:                 PreToolUseHookResult::Continue {
+708:                     updated_input: None,
+709:                 } => {}
+710:             }
+711:         }
+712: 
+713:         notify_tool_start(&invocation).await;
+714:         let mut control_tool_analytics = tool
+715:             .is_builtin_control_tool()
+716:             .then(|| ControlToolCallGuard::new(&invocation));
+717: 
+718:         if let Err(err) = enforce_tool_authorization(&invocation, attempt_id).await {
+719:             dispatch_trace.record_failed(&err);
+720:             notify_tool_finish_if_unclaimed(
+721:                 &invocation,
+722:                 attempt_id,
+723:                 terminal_outcome_reached.as_deref(),
+724:                 ToolCallOutcome::Blocked,
+725:             )
+726:             .await?;
+727:             return Err(err);
+728:         }
+729: 
+730:         if let Some(command) = shell_script_for_invocation(&invocation) {
+731:             let parsed = parse_shell_script(&command);
+732:             let mut categories = parsed.iter().map(|command| match command {
+733:                 ParsedCommand::Read { .. } => "read",
+734:                 ParsedCommand::ListFiles { .. } => "list_files",
+735:                 ParsedCommand::Search { .. } => "search",
+736:                 ParsedCommand::Unknown { .. } => "unknown",
+737:             });
+738:             let category = match categories.next() {
+739:                 Some(first) if categories.all(|category| category == first) => first,
+740:                 Some(_) => "mixed",
+741:                 None => "unknown",
+742:             };
+743:             tool_result_tags.push(("command_category", category));
+744:         }
+745: 
+746:         let response_cell = tokio::sync::Mutex::new(None);
+747:         let invocation_for_tool = invocation.clone();
+748:         let log_payload = tool_log_payload(&invocation.payload, &invocation.source);
+749:         let policy_terminal_attempt = attempt_id.clone();
+750:         let policy_active = attempt_id.policy_is_active();
+751:         let mut capture_for_handler = tool_capture.as_mut();
+752: 
+753:         let result = otel
+754:             .log_tool_result_with_tags(
+755:                 &tool_name,
+756:                 &call_id_owned,
+757:                 log_payload.as_ref(),
+758:                 &tool_result_tags,
+759:                 &extra_trace_fields,
+760:                 || {
+761:                     let tool = tool.clone();
+762:                     let response_cell = &response_cell;
+763:                     async move {
+764:                         if let Some(capture) = &mut capture_for_handler {
+765:                             capture.handler_started(&invocation_for_tool.payload);
+766:                         }
+767:                         match handle_any_tool(tool.as_ref(), invocation_for_tool).await {
+768:                             Ok(result) => {
+769:                                 if policy_active {
+770:                                     policy_terminal_attempt.try_begin_handler_terminal();
+771:                                 }
+772:                                 let preview = result.result.log_output();
+773:                                 let success = result.result.success_for_logging();
+774:                                 if let Some(capture) = &mut capture_for_handler {
+775:                                     capture.handler_returned(Some(success));
+776:                                 }
+777:                                 let mut guard = response_cell.lock().await;
+778:                                 *guard = Some(result);
+779:                                 Ok((preview, success))
+780:                             }
+781:                             Err(err) => {
+782:                                 if let Some(capture) = &mut capture_for_handler {
+783:                                     capture.handler_returned(None);
+784:                                 }
+785:                                 if policy_active {
+786:                                     policy_terminal_attempt.try_begin_handler_terminal();
+787:                                 }
+788:                                 Err(err)
+789:                             }
+790:                         }
+791:                     }
+792:                 },
+793:                 |(preview, success)| (preview.clone(), *success),
+794:             )
+795:             .await;
+796:         let success = match &result {
+797:             Ok((_, success)) => *success,
+798:             Err(_) => false,
+799:         };
+800:         if let Some(analytics) = control_tool_analytics.as_mut() {

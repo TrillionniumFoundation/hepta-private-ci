@@ -1,0 +1,15 @@
+--- before-source-claim-correction
++++ after-source-claim-correction
+@@ -27,10 +27,10 @@
+ | `start_circuit_run_v2` | 同一 run 绑定精确 definition、lease 与入口 input；新运行只创建一个 entry activation | 不是为所有节点同时分配计算任务 |
+ | `claim_next_circuit_activation_v2` | 原 owner/fence 和 live lease 下取一个 ready activation | 这一层是持久的串行控制推进 |
+ | `complete_circuit_activation_v2` | 非 exit 必须选一条边，并创建至多一个 `next_activation`；精确完成重放只读 | 分支选择不等于并发 fan-out；一次完成也不会自动广播梯度或更新模型 |
+-| `Join` | 校验有限的独立 receipt 输入；其他来源须实际存在 | 有 Join 名称不能推导出本层已实现多分支并行生产者 |
++| `Join` | 校验有界且 `source_id` 不重复的 receipt 引用、文本格式与非零 digest；未在本层查询引用对象是否存在 | 来源与回执的存在性、真实性仍须实际 caller 验证；名称不证明已实现并行生产者 |
+ | `DecisionReceipt` | 包含 route/model/candidate 绑定；propensity 是可选字段，范围校验允许 0 | 不能据此声称已有真实条件行为概率或足够的 off-policy support |
+ 
+-这些是本次明确文件域内的结论。其他 owner 可以并行处理多个独立 run；这与一个 run 内部自动并行不是同一个命题。Effect 仍经过原 TaskFlow 最终使用授权，不能为了并行把它移到普通可重试计算队列。
++这些是本次明确文件域内的结论。其他 owner 可以并行处理多个独立 run；这与一个 run 内部自动并行不是同一个命题。`child_run_id` 与 `effect_step_id` 在这层也只作角色匹配和文本格式校验，不能单凭引用证明实际 child run 或 Effect 已执行。实际 Effect 执行仍须经过对应 TaskFlow 的最终使用授权；不能为了并行把它移到普通可重试计算队列。本次没有把引用验证范围推断为其他 caller 存在漏洞。
+ 
+ ### 2.2 建议明确三种关系
+ 

@@ -1,0 +1,187 @@
+
+# SOURCE scripts/dev_circuit_evaluation.py; ORIGINAL LINES 424-483
+424: def semantic_sources(listing):
+425:     """Keep source paths when binding a registered verifier implementation.
+426: 
+427:     Membership in an unordered set of package hashes cannot distinguish the
+428:     registered verifier from a runner or test module in the same package.
+429:     """
+430:     require(type(listing) in (list, dict) and
+431:             (type(listing) is list or "package" in listing), "semantic source listing differs")
+432:     entries = listing if type(listing) is list else listing["package"]
+433:     require(type(entries) is list and entries, "semantic source listing differs")
+434:     sources = {}
+435:     for entry in entries:
+436:         require(type(entry) is dict and set(entry) == {"path", "sha256"}
+437:                 and type(entry["path"]) is str and entry["path"] not in sources
+438:                 and type(entry["sha256"]) is str and len(entry["sha256"]) == 64
+439:                 and all(c in "0123456789abcdef" for c in entry["sha256"]),
+440:                 "semantic source entry differs")
+441:         sources[entry["path"]] = entry["sha256"]
+442:     return sources
+443: 
+444: 
+445: def score_receipt(task, prediction, outcome, sources):
+446:     from cell_adoption_readback import decode
+447: 
+448:     fields = {"schema", "record_id", "input_sha256", "answer_sha256", "verifier",
+449:               "verifier_source_sha256", "parameters_sha256", "result",
+450:               "student_execution_claimed", "production_eligible", "receipt_sha256", "success"}
+451:     require(type(outcome) is dict and set(outcome) == fields
+452:             and outcome["student_execution_claimed"] is False
+453:             and outcome["production_eligible"] is False,
+454:             "semantic receipt fields or scope differ")
+455:     require(type(sources) is dict and sources, "semantic source mapping required")
+456:     spec = task["task"]["verifier"]
+457:     name = [spec["name"], spec["version"]]
+458:     answer = prediction["answer"].encode()
+459:     success = outcome["result"]["success"]
+460:     receipt = {key: value for key, value in outcome.items() if key not in ("success", "receipt_sha256")}
+461:     require(outcome["schema"] == "hepta.cell-experiments.semantic-receipt.v1"
+462:             and outcome["record_id"] == task["record_id"] and outcome["verifier"] == name
+463:             and outcome["verifier_source_sha256"] in sources.values()
+464:             and outcome["parameters_sha256"] == digest(spec["parameters"])
+465:             and outcome["input_sha256"] == prediction["input_sha256"] == sha(task["task"]["input"].encode())
+466:             and outcome["answer_sha256"] == sha(answer) and outcome["receipt_sha256"] == digest(receipt)
+467:             and type(success) is bool and outcome["success"] is success, "semantic receipt differs from original task")
+468:     if name != ["json_artifact", "1"]:
+469:         return success, False
+470:     # data.register_verifier hashes the callback's source file. The built-in
+471:     # json_artifact/1 callback belongs to data.py, not an arbitrary package file.
+472:     require(sources.get("data.py") == outcome["verifier_source_sha256"],
+473:             "JSON verifier source differs from registered implementation")
+474:     require(set(spec["parameters"]) == {"expected"} and len(answer) <= 65536, "invalid JSON task or answer")
+475:     try:
+476:         matched = canonical(decode(answer, 65536)) == canonical(spec["parameters"]["expected"])
+477:         reason = "structure_equal" if matched else "structure_mismatch"
+478:     except (ValueError, TypeError):
+479:         matched, reason = False, "invalid_json"
+480:     require(outcome["result"] == {"success": matched, "reason": reason}, "semantic answer replay differs")
+481:     return success, True
+482: 
+483: 
+
+# SOURCE scripts/dev_circuit_evaluation.py; ORIGINAL LINES 730-852
+730:     return dict(schema="trnm-circuit-route-numeric-readback-v1", graph_id=graphs[selected]["graph_id"],
+731:                 feature_sha256=digest(features), score_intervals_checked=len(graphs),
+732:                 roundoff_stable_graph=stable, historical_execution_authenticated=False,
+733:                 arithmetic_assumptions="binary64 round-to-nearest, gradual underflow, dot-product reduction DAG")
+734: 
+735: 
+736: def paired_performance(job, admission, request, result):
+737:     panels = ("future", "retention")
+738:     arms = ("parent", "candidate")
+739:     models = dict(parent=admission["parent"], candidate=admission["pins"]["candidate"])
+740:     output = job / "evaluation"
+741:     listing = read(job / "SOURCE.json")
+742:     sources = semantic_sources(listing)
+743:     tasks = [(panel, task) for panel in panels for task in request[panel]]
+744:     receipts = [read(output / arm / "END.json") for arm in arms]
+745:     require(result["schema"] == "hepta.paired-cold.result.v1" and result["evaluation_order"] == list(panels)
+746:             and result["circuit_loaded"] is (request["parent"]["schema"] == "hepta.frozen-circuit-bundle.v1")
+747:             and result["external_teacher_calls_by_runner"] == 0
+748:             and all(result[field] is False for field in ("authenticated_users_established",
+749:                     "prospective_arrival_authenticated", "production_adoption", "settlement"))
+750:             and result["request_sha256"] == admission["pins"]["request"]
+751:             and receipts == result["cold_receipts"] and receipts[0]["pid"] != receipts[1]["pid"]
+752:             and 2 * len(tasks) == admission["evaluated_examples"], "paired evaluation scope or cold processes differ")
+753:     for arm, receipt in zip(arms, receipts):
+754:         require(receipt["arm"] == arm and receipt["model_digest"] == models[arm]
+755:                 and receipt["request_sha256"] == result["request_sha256"]
+756:                 and len(receipt["row_hashes"]) == len(tasks), "cold arm or row count differs")
+757: 
+758:     training_inputs = set()
+759:     if result["circuit_loaded"]:
+760:         from dev_circuit_bundle_readback import components, paired_models
+761: 
+762:         for arm in arms:
+763:             training_inputs.update(components(request[arm], sources))
+764:         changes = paired_models(request["parent"], request["candidate"], sources)
+765:         require(canonical(result.get("paired_circuit_changes")) == canonical(changes),
+766:                 "paired declared Cell/router changes differ")
+767: 
+768:     categories = {(False, False): "neither", (True, False): "parent_only",
+769:                   (False, True): "candidate_only", (True, True): "both"}
+770:     counts = {panel: dict.fromkeys(categories.values(), 0) for panel in panels}
+771:     work = {arm: dict(model_calls=0, input_tokens=0, output_tokens=0) for arm in arms}
+772:     rows = []
+773:     route_readbacks = []
+774:     seen_tasks, seen_inputs = set(), set()
+775:     for index, (panel, task) in enumerate(tasks):
+776:         # The original paired runner checks both panels together. Rehashing a
+777:         # copied archived row must not turn one task into additional evidence.
+778:         task_id = task["task_id"]
+779:         require(type(task_id) is str and task_id and task_id not in seen_tasks,
+780:                 "paired repeated task identity")
+781:         seen_tasks.add(task_id)
+782:         task_hash = digest(task)
+783:         inputs, scores, replayed, node_inputs = [], [], [], []
+784:         for arm, receipt in zip(arms, receipts):
+785:             row = read(output / arm / f"{index:04d}.json")
+786:             prediction = row["prediction"]
+787:             require(row["panel"] == panel and row["task_id"] == task["task_id"] and row["task_sha256"] == task_hash
+788:                     and prediction["pid"] == receipt["pid"] and prediction["loaded_model_digest"] == models[arm]
+789:                     and digest(row) == receipt["row_hashes"][index], "cold row differs from model, task, or receipt")
+790:             inputs.append((row["input_ids_sha256"], prediction["rendered_input_sha256"], prediction["input_tokens"]))
+791:             if result["circuit_loaded"]:
+792:                 measured = circuit_work_from_rows(prediction, request[arm])
+793:                 original_messages = task["task"].get("messages")
+794:                 if original_messages is None:
+795:                     original_messages = [{"role": "user", "content": task["task"]["input"]}]
+796:                 require(prediction["circuit_trace"]["nodes"][0]["request"] == {
+797:                     "input": task["task"]["input"], "messages": original_messages},
+798:                     "retained Circuit task input differs")
+799:                 route_readbacks.append(circuit_route_numerics_from_rows(prediction, request[arm], task, sources))
+800:                 node_inputs.append(prediction["input_ids_sha256"])
+801:                 for key, value in measured.items():
+802:                     work[arm][key] += value
+803:                     require(work[arm][key] < 2**64, "retained Circuit total exceeds counter range")
+804:             score, independent = score_receipt(task, prediction, row["outcome"], sources)
+805:             scores.append(score)
+806:             replayed.append(independent)
+807:         require(inputs[0] == inputs[1], "paired effective inputs differ")
+808:         token_hash = inputs[0][0]
+809:         require(type(token_hash) is str and len(token_hash) == 64
+810:                 and all(char in "0123456789abcdef" for char in token_hash),
+811:                 "paired model input token digest differs")
+812:         require(token_hash not in seen_inputs, "paired repeated model input token IDs")
+813:         seen_inputs.add(token_hash)
+814:         require(all(value == token_hash for value in node_inputs),
+815:                 "retained Circuit task token identity differs")
+816:         require(not result["circuit_loaded"] or panel != "future" or token_hash not in training_inputs,
+817:                 "paired future model input overlaps declared router training")
+818:         category = categories[tuple(scores)]
+819:         counts[panel][category] += 1
+820:         rows.append(dict(panel=panel, task_sha256=task_hash, outcome=category, answers_regraded=all(replayed)))
+821:     delta = counts["future"]["candidate_only"] - counts["future"]["parent_only"]
+822:     retained = counts["retention"]["both"] > 0 and counts["retention"]["parent_only"] == 0
+823:     require(canonical(counts) == canonical(result["counts"]) and type(result["future_success_count_delta"]) is int
+824:             and delta == result["future_success_count_delta"] and retained is result["old_parent_successes_preserved"],
+825:             "paired aggregate differs from cold rows")
+826:     if result["circuit_loaded"]:
+827:         require(canonical(work) == canonical(result.get("measured_circuit_work")),
+828:                 "paired Circuit work differs from cold node records")
+829:     performance = dict(parent_sha256=models["parent"], candidate_sha256=models["candidate"],
+830:                 request_sha256=result["request_sha256"], rows=rows, counts=counts,
+831:                 future_success_count_delta=delta, old_parent_successes_preserved=retained,
+832:                 prospective_arrival_authenticated=False, actual_consumer_use_verified=False,
+833:                 production_adoption=False, learning_improvement_bonus=False)
+834:     if result["circuit_loaded"]:
+835:         performance["circuit_route_readback"] = dict(
+836:             schema="trnm-circuit-route-numeric-readback-v1", rows=len(route_readbacks),
+837:             all_routes_roundoff_stable=all(row["roundoff_stable_graph"] for row in route_readbacks),
+838:             historical_execution_authenticated=False)
+839:     return performance
+840: 
+841: 
+842: def verify(job, *, expected_release=None):
+843:     """Read the retained byte and operation commitments without modifying the capture."""
+844:     import cell_learning_business_economics as economics
+845:     import dev_intake_evaluation as plain
+846: 
+847:     a, r, c, d, n = (read(job / (name + ".json")) for name in
+848:                       ("ADMISSION", "RESERVATION", "COST", "DELIVERY", "CURRENT"))
+849:     request = sha((job / "ADMISSION.json").read_bytes())
+850:     output = sha((job / "DELIVERY.json").read_bytes())
+851:     evidence = sha((job / "evaluation/RESULT.json").read_bytes())
+852:     charge = sha((job / "COST.json").read_bytes())

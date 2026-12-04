@@ -1,0 +1,82 @@
+{
+  "schema": "online-ridge-primary-read-scope-v1",
+  "new_model_or_third_party_execution": false,
+  "new_executable_arithmetic_checks": 0,
+  "sources": [
+    {
+      "id": "P1",
+      "title": "Competitive On-line Linear Regression",
+      "author": "Vladimir Vovk",
+      "publication": "NeurIPS 1997 proceedings",
+      "url": "https://papers.nips.cc/paper_files/paper/1997/file/30c8e1ca872524fbf7ea5c519ca397ee-Paper.pdf",
+      "primary_host": "papers.nips.cc",
+      "pages": 7,
+      "parser_total_lines": 245,
+      "read_scope": "Actual algorithm and comparator/ridge comparison in parser lines 69–188; prior search abstract and theorem excerpts. Not a claim of all 245 lines.",
+      "source_refs": [
+        "turn501266169view0",
+        "turn546915379view0",
+        "turn715771360search0"
+      ],
+      "limits": [
+        "Some PDF equations are missing in parsed text.",
+        "Four screenshot requests returned textual ImageDisplayed placeholders, not viewable image data; no visual-fulltext claim.",
+        "All report equations are independently derived, not copied from OCR."
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "Relative Loss Bounds for On-line Density Estimation with the Exponential Family of Distributions",
+      "authors": [
+        "Katy S. Azoury",
+        "Manfred K. Warmuth"
+      ],
+      "publication": "Machine Learning 43 (2001), 211–246",
+      "url": "https://mwarmuth.bitbucket.io/pubs/J47.pdf",
+      "primary_host": "author publication archive mwarmuth.bitbucket.io",
+      "pages": 36,
+      "parser_total_lines": 2446,
+      "read_scope": "Intro distinction at 78–109; linear regression §4.1.4/4.6 at 992–1253; §5.4/5.6 and related distinction at 1782–2223. Other 36-page material not claimed as semantic full read.",
+      "source_refs": [
+        "turn890896261view1",
+        "turn546915379view1",
+        "turn546915379view2",
+        "turn501266169view1"
+      ],
+      "limits": [
+        "OCR contains apparent signs/half-factor omissions in equations; report rederives SUM-loss identities.",
+        "Author uses one-half squared loss; report states conversion explicitly."
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+      "authors": [
+        "Stéphane Ross",
+        "Geoffrey Gordon",
+        "Drew Bagnell"
+      ],
+      "publication": "AISTATS 2011 / PMLR 15",
+      "url": "https://proceedings.mlr.press/v15/ross11a/ross11a.pdf",
+      "primary_host": "proceedings.mlr.press",
+      "pages": 9,
+      "parser_total_lines": 1023,
+      "read_scope": "This task reread dataset aggregation/Algorithm3.1 and finite/infinite-sample distinction at 324–459, no-regret and state-distribution theorem at 461–590; source output also includes earlier supporting passages. Prior passive report scope preserved separately.",
+      "source_refs": [
+        "turn468038884view0"
+      ],
+      "limits": [
+        "No original experiments rerun.",
+        "No claim that bounded Hepta snapshot or projected affine comparator automatically satisfies the whole DAgger reduction."
+      ]
+    }
+  ],
+  "independent_report_contributions": [
+    "Vector SUM-loss one-round identities and explicit prior variants",
+    "Projection-based ordinary-ridge and batch-average bounds",
+    "Hand-derived two-round raw-ridge and fixed-window counterexamples",
+    "Complete cost/identity/current-source mapping",
+    "Coordinate/growth/withdrawal and Q24 error boundaries"
+  ],
+  "not_saved_as_republication": "No complete third-party paper text or images republished in this package."
+}

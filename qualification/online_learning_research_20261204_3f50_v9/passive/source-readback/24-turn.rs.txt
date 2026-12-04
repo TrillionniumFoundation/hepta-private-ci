@@ -1,0 +1,71 @@
+1735: #[allow(clippy::too_many_arguments)]
+1736: #[allow(deprecated)]
+1737: #[instrument(level = "trace",
+1738:     skip_all,
+1739:     fields(
+1740:         turn_id = %step_context.turn.sub_id,
+1741:         model = %step_context.model_info.slug,
+1742:         cwd = %step_context.turn.cwd.display()
+1743:     )
+1744: )]
+1745: async fn run_sampling_request(
+1746:     sess: Arc<Session>,
+1747:     step_context: Arc<StepContext>,
+1748:     turn_store: Arc<codex_extension_api::ExtensionData>,
+1749:     turn_diff_tracker: SharedTurnDiffTracker,
+1750:     recovery_authority: Arc<TurnRecoveryAuthority>,
+1751:     persistence_failure_baseline: u64,
+1752:     client_session: &mut ModelClientSession,
+1753:     responses_metadata: &CodexResponsesMetadata,
+1754:     input: Vec<ResponseItem>,
+1755:     recovery_dispatch_arm: Option<Arc<RecoveryDispatchArm>>,
+1756:     cancellation_token: CancellationToken,
+1757: ) -> CodexResult<(SamplingRequestResult, Vec<ResponseItem>)> {
+1758:     let turn_context = Arc::clone(&step_context.turn);
+1759:     let base_instructions = sess.get_base_instructions().await;
+1760: 
+1761:     let tool_runtime = ToolCallRuntime::new(
+1762:         Arc::clone(&sess),
+1763:         Arc::clone(&step_context),
+1764:         Arc::clone(&turn_diff_tracker),
+1765:     );
+1766:     let _code_mode_worker = sess.services.code_mode_service.start_turn_worker(
+1767:         &sess,
+1768:         Arc::clone(&step_context),
+1769:         Arc::clone(&turn_diff_tracker),
+1770:     );
+1771:     let max_retries = turn_context.provider.info().stream_max_retries();
+1772:     let mut retry_state = ResponsesStreamRetryState::default();
+1773:     let mut initial_input = Some(input);
+1774:     let mut original_input = None;
+1775:     let mut executed_tool_calls_by_output = HashMap::new();
+1776:     let recovery_checkpoint = match recovery_dispatch_arm.as_ref() {
+1777:         Some(arm) => Some(SessionTurnRecoveryRequestCheckpoint {
+1778:             session: Arc::clone(&sess),
+1779:             turn_id: turn_context.sub_id.clone(),
+1780:             authority: Arc::clone(&recovery_authority),
+1781:             persistence_failure_baseline,
+1782:             replay: turn_recovery_replay_for_checkpoint(
+1783:                 turn_context.as_ref(),
+1784:                 step_context.as_ref(),
+1785:                 responses_metadata,
+1786:                 sess.current_recovery_history_boundary().await?,
+1787:             ),
+1788:             arm: Arc::clone(arm),
+1789:         }),
+1790:         None => None,
+1791:     };
+1792:     loop {
+1793:         let prompt_input = if let Some(input) = initial_input.take() {
+1794:             input
+1795:         } else {
+1796:             sess.clone_history()
+1797:                 .await
+1798:                 .for_prompt(&step_context.model_info.input_modalities)
+1799:         };
+1800:         let mut prompt_input = prompt_input;
+1801:         if let Some(executed_tool_calls) = sess.services.executed_tool_calls.as_ref()
+1802:             && executed_tool_calls
+1803:                 .attach_pending_to_prompt(&mut prompt_input, &mut executed_tool_calls_by_output)
+1804:         {
+1805:             codex_protocol::models::bound_executed_tool_calls_for_prompt(&mut prompt_input);

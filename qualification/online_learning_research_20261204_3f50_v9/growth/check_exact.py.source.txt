@@ -1,0 +1,235 @@
+"""One bounded exact-arithmetic check of the predeclared empirical growth rule.
+
+This is not a model benchmark, project test, native kernel, or SCN replication.
+The additional full solves validate the derivation and are counted separately.
+"""
+from fractions import Fraction as F
+import hashlib
+import json
+from pathlib import Path
+import signal
+import time
+
+ROOT = Path(__file__).resolve().parent
+POINTS = [(F(0), F(0)), (F(0), F(1)), (F(1), F(0)), (F(1), F(1))]
+Y = list(map(F, [-1, 1, 1, -1]))
+IDS = [
+    "a_hinge_x_minus_y", "b_hinge_y_minus_x", "c_sum_high", "d_sum_low",
+    "e_linear_x", "f_linear_y", "z_duplicate_positive", "z_duplicate_negative",
+]
+LAMBDA = F(1)
+COST = F(1, 8)
+HOLDOUT = [(x, y) for x in map(F, [F(1, 32), F(3, 32), F(29, 32), F(31, 32)])
+           for y in map(F, [F(1, 32), F(3, 32), F(29, 32), F(31, 32)])]
+
+
+def dot(a, b):
+    assert len(a) == len(b)
+    return sum((x * y for x, y in zip(a, b)), F(0))
+
+
+def residualize(v, basis):
+    out = list(v)
+    for q in basis:
+        c = dot(out, q) / dot(q, q)
+        out = [x - c * y for x, y in zip(out, q)]
+    assert all(dot(out, q) == 0 for q in basis)
+    return out
+
+
+def solve(a, b):
+    n = len(b)
+    assert n <= 4 and all(len(row) == n for row in a)
+    x = [list(row) + [rhs] for row, rhs in zip(a, b)]
+    for j in range(n):
+        pivot = next(i for i in range(j, n) if x[i][j] != 0)
+        x[j], x[pivot] = x[pivot], x[j]
+        d = x[j][j]
+        x[j] = [v / d for v in x[j]]
+        for i in range(n):
+            if i != j:
+                c = x[i][j]
+                x[i] = [v - c * w for v, w in zip(x[i], x[j])]
+    result = [row[-1] for row in x]
+    assert all(dot(row, result) == rhs for row, rhs in zip(a, b))
+    return result
+
+
+def fit(columns):
+    gram = [[(1 + LAMBDA) * dot(a, b) for b in columns] for a in columns]
+    w = solve(gram, [dot(c, Y) for c in columns])
+    prediction = [sum((w[j] * columns[j][i] for j in range(len(w))), F(0))
+                  for i in range(len(Y))]
+    return w, prediction
+
+
+def objective(prediction):
+    return sum(((y - p) ** 2 + LAMBDA * p ** 2 for y, p in zip(Y, prediction)), F(0))
+
+
+def feature(name, x, y, counts, alias=False):
+    counts["raw_feature_function_calls"] += 1
+    if name == "a_hinge_x_minus_y":
+        value = max(F(0), 2 * x - 2 * y - 1)
+        return value + (256 * x * (1 - x) * y * (1 - y) if alias else 0)
+    if name == "b_hinge_y_minus_x":
+        return max(F(0), 2 * y - 2 * x - 1)
+    if name == "c_sum_high":
+        return max(F(0), 2 * x + 2 * y - 3)
+    if name == "d_sum_low":
+        return max(F(0), 1 - 2 * x - 2 * y)
+    if name == "e_linear_x":
+        return x
+    if name == "f_linear_y":
+        return y
+    if name == "z_duplicate_positive":
+        return 3 * feature("a_hinge_x_minus_y", x, y, counts, alias)
+    if name == "z_duplicate_negative":
+        return -2 * feature("b_hinge_y_minus_x", x, y, counts, alias)
+    raise ValueError(name)
+
+
+def grow(order, scales, alias=False):
+    counts = {"raw_feature_function_calls": 0, "training_candidate_rows": 0,
+              "candidate_scores": 0, "nonzero_novelty_scores": 0,
+              "validation_full_solves": 0, "retained_fit_solves": 0}
+    cache = {}
+    for name in order:
+        cache[name] = [scales.get(name, F(1)) * feature(name, x, y, counts, alias)
+                       for x, y in POINTS]
+        counts["training_candidate_rows"] += len(POINTS)
+    training_feature_calls = counts["raw_feature_function_calls"]
+    columns, basis, chosen = [[F(1)] * 4], [[F(1)] * 4], []
+    w, prediction = fit(columns)
+    counts["retained_fit_solves"] += 1
+    trace = []
+    for step in range(4):
+        old = objective(prediction)
+        scores = []
+        for name in order:
+            v = residualize(cache[name], basis)
+            norm = dot(v, v)
+            gain = F(0) if norm == 0 else dot(v, Y) ** 2 / ((1 + LAMBDA) * norm)
+            counts["candidate_scores"] += 1
+            if norm:
+                counts["nonzero_novelty_scores"] += 1
+                full_w, full_prediction = fit(columns + [cache[name]])
+                counts["validation_full_solves"] += 1
+                alpha = dot(v, Y) / ((1 + LAMBDA) * norm)
+                assert full_prediction == [p + alpha * z for p, z in zip(prediction, v)]
+                assert old - objective(full_prediction) == gain
+                assert len(full_w) == len(columns) + 1
+            scores.append((gain, name, norm, v))
+        best = sorted(scores, key=lambda z: (-z[0], z[1]))[0]
+        gain, name, norm, v = best
+        record = {"step": step, "objective_before": old,
+                  "scores": [{"id": z[1], "gain": z[0], "novelty_norm_squared": z[2]}
+                             for z in sorted(scores, key=lambda z: z[1])],
+                  "selected": name if gain > COST else None,
+                  "best_gain": gain, "net_gain": gain - COST,
+                  "birth_accepted": gain > COST}
+        trace.append(record)
+        if gain <= COST:
+            break
+        assert norm > 0 and name not in chosen
+        chosen.append(name)
+        basis.append(v)
+        columns.append(cache[name])
+        w, prediction = fit(columns)
+        counts["retained_fit_solves"] += 1
+        assert old - objective(prediction) == gain
+        record["objective_after"] = objective(prediction)
+    else:
+        raise AssertionError("predeclared growth bound exhausted")
+    assert chosen == ["a_hinge_x_minus_y", "b_hinge_y_minus_x"]
+    assert prediction == [v / 2 for v in Y]
+    assert objective(prediction) == 2
+    assert [x["best_gain"] for x in trace] == [F(2, 3), F(4, 3), F(0)]
+    assert trace[-1]["selected"] is None
+    holdout = []
+    for x, y in HOLDOUT:
+        p = w[0] + sum((w[j + 1] * scales.get(name, F(1)) * feature(name, x, y, counts, alias)
+                        for j, name in enumerate(chosen)), F(0))
+        label = 1 if (x < F(1, 2)) != (y < F(1, 2)) else -1
+        predicted = 1 if p > 0 else -1 if p < 0 else 0
+        holdout.append({"x": x, "y": y, "value": p, "label": label,
+                        "predicted": predicted, "correct": predicted == label})
+    counts["training_raw_feature_function_calls"] = training_feature_calls
+    counts["holdout_raw_feature_function_calls"] = counts["raw_feature_function_calls"] - training_feature_calls
+    return {"chosen": chosen, "weights": w, "training_prediction": prediction,
+            "objective": objective(prediction), "objective_plus_birth_cost": objective(prediction) + len(chosen) * COST,
+            "trace": trace, "holdout": holdout, "holdout_correct": sum(x["correct"] for x in holdout),
+            "counts": counts}, columns
+
+
+def encode(value):
+    if isinstance(value, F):
+        return str(value)
+    if isinstance(value, dict):
+        return {k: encode(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [encode(v) for v in value]
+    return value
+
+
+def main():
+    signal.alarm(1)
+    started = time.monotonic()
+    assert not (ROOT / "RESULT.json").exists()
+    plan = (ROOT / "PLAN.json").read_bytes()
+    assert hashlib.sha256(plan).hexdigest() == "5f2b2e2243609457b8bcbac9d1ddd997a7e698b9462c9a1e257c4f85ceedbd29"
+    base, columns = grow(IDS, {})
+    reversed_order, _ = grow(list(reversed(IDS)), {})
+    scales = {name: F(v) for name, v in zip(IDS, [-3, 5, 2, -4, 7, -2, 3, -5])}
+    scaled, _ = grow(list(reversed(IDS)), scales)
+    alias, _ = grow(IDS, {}, True)
+    assert base["holdout"] == reversed_order["holdout"] == scaled["holdout"]
+    assert base["holdout_correct"] == 16
+    witness = next(x for x in alias["holdout"] if x["x"] == x["y"] == F(3, 32))
+    assert witness["value"] == F(5521, 4096) and not witness["correct"]
+    assert alias["training_prediction"] == base["training_prediction"]
+    duplicate = []
+    for m in (1, 2, 8):
+        coefficient = F(1, m + 1)
+        parameter_objective = (1 - m * coefficient) ** 2 + m * coefficient ** 2
+        function_objective = (1 - F(1, 2)) ** 2 + F(1, 2) ** 2
+        assert parameter_objective == F(1, m + 1) and function_objective == F(1, 2)
+        duplicate.append({"copies": m, "parameter_ridge_objective": parameter_objective,
+                          "function_penalty_objective": function_objective})
+    # An invertible shear of the final three-column empirical coordinates.
+    transform = [[F(1), F(1), F(0)], [F(0), F(1), F(2)], [F(0), F(0), F(1)]]
+    transformed = [[sum((columns[k][i] * transform[k][j] for k in range(3)), F(0))
+                    for i in range(4)] for j in range(3)]
+    w_shear, prediction_shear = fit(transformed)
+    assert prediction_shear == base["training_prediction"]
+    assert [dot(row, w_shear) for row in transform] == base["weights"]
+    energy = [F(4 - j) for j in range(5)]
+    assert energy[1] == F(3, 4) * energy[0]
+    assert all(energy[j] <= 4 * F(3, 4) ** j for j in range(5))
+    assert residualize([F(1), F(0), F(0), F(0)], [[F(1), F(0), F(0), F(0)]]) == [0] * 4
+    elapsed = time.monotonic() - started
+    assert elapsed < 1
+    result = {"schema": "hepta.function-space-circuit-growth.exact-check.v1",
+              "actual_seconds": elapsed, "single_bounded_execution": True,
+              "plan_sha256": hashlib.sha256(plan).hexdigest(),
+              "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              "base": base, "reversed_order": reversed_order, "scaled_reversed": scaled,
+              "empirical_alias": alias, "alias_witness": witness,
+              "duplicate_comparison": duplicate,
+              "invertible_shear": {"matrix": transform, "weights": w_shear, "prediction": prediction_shear},
+              "conditional_orthogonal_oracle": {"gamma_squared": F(1, 4), "energies": energy},
+              "nonclaims": ["No project, native or model test", "No generalization theorem from 16 own points",
+                            "No measured BP speedup", "No new production profile or useful-work proof",
+                            "Full solves are check overhead, not a claimed optimized solver"]}
+    raw = (json.dumps(encode(result), indent=2, sort_keys=True) + "\n").encode()
+    with (ROOT / "RESULT.json").open("xb") as stream:
+        stream.write(raw)
+    signal.alarm(0)
+    print(json.dumps({"actual_seconds": elapsed, "result_bytes": len(raw),
+                      "result_sha256": hashlib.sha256(raw).hexdigest(),
+                      "chosen": base["chosen"], "holdout_correct": base["holdout_correct"],
+                      "alias_holdout_correct": alias["holdout_correct"], "native_or_model": False}))
+
+
+if __name__ == "__main__":
+    main()

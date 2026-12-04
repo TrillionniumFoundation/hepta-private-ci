@@ -1,0 +1,56 @@
+{
+  "deliverables": [
+    "Chinese proof and complete-cost report",
+    "Full source/primary read scopes with hashes and limits",
+    "Record of actual caller gaps and minimum non-facade implementation requirements",
+    "Small persistent checkpoint preserving every source version and existing unknown/failure state"
+  ],
+  "domain": {
+    "comparator": "one fixed linear W in one fixed feature system, with explicit positive-definite prior/metric; static regret not dynamic comparator reward",
+    "fixed_feature_dimension": "p, with current 64-feature plus explicit-bias example p=65; do not silently alter actual profile",
+    "labels": "bounded vector labels; define bounds and loss aggregation explicitly; teacher correctness/utility/authority are separate assumptions",
+    "lambda": "strictly positive fixed ridge prior unless a different theorem is explicitly derived",
+    "round_order": "x_t and frozen feature/operator identity are available before prediction; y_t only after actual allowed label acquisition",
+    "sequence": "deterministic/adversarial finite sequence allowed under causal predict-before-label order; no iid claim needed for algebraic regret; evaluation/generalization needs separate conditions"
+  },
+  "objective": "Derive a valid cumulative squared-loss regret statement for frozen Cell features and explicit labels, separate ordinary predict-then-ridge from VAW/current-feature denominator and clipping, and state complete per-round costs and current owner/capacity gaps.",
+  "planned_checks": {
+    "allowed_nonexperiment_operations": [
+      "file reads/hashes",
+      "static source/JSON parsing",
+      "document/diff generation",
+      "create-only authorized Mac checkpoint"
+    ],
+    "finite_examples": "If needed, directly derive small exact rational counterexamples in the report; no new executable check or project test.",
+    "new_model_native_third_party_executions": 0,
+    "new_script_execution_budget": 0
+  },
+  "planned_derivations": [
+    "Sequential ridge-optimum increment identity via Sherman-Morrison / completing square.",
+    "VAW prediction using A_t but b_(t-1), exact loss difference and logdet bound; optional clipping only lowers bounded-label squared loss.",
+    "Ordinary A_(t-1) ridge prediction needs separate bounded-prediction/clip argument; do not import VAW denominator or constant.",
+    "Full factor/inverse/weights sufficient-statistic and audit storage costs for p=65 and multiple action heads; feature construction, labels, current authorization, retention, serialization and cold recovery separately charged.",
+    "Finite-window/dataset selection versus full cumulative sufficient statistics; explicit support for why total32 does not supply an unbounded DAgger/no-regret implementation.",
+    "Coordinate metric transformation, function-space penalty mismatch, feature birth/deletion and changing comparator/statistics; no blanket inheritance of a static theorem."
+  ],
+  "primary_research": [
+    "Original Vovk / Azoury-Warmuth linear-regression or related original papers, publisher/author PDFs only.",
+    "Original DAgger PMLR source already read; reuse exact prior read scope and reread only theorem conditions needed."
+  ],
+  "priority_prerequisite": "Sole runner has now completed pinned Chain config metadata read: only root rust-toolchain.toml 1.95.0, no rustfmt config in full fixed parent tree; new study does not block Q3.",
+  "prohibited": [
+    "Cargo/rustfmt/Rust/project tests",
+    "model calls/downloads/GPU",
+    "new HIA execution or replacement of old UNKNOWN",
+    "production source/reward/consensus/authority changes",
+    "new remote whole-tree/body scans",
+    "claiming regret as future utility or as a current implementation result"
+  ],
+  "schema": "hepta.online-ridge-regret.source-bound-plan.v1",
+  "source_scope": [
+    "Previously frozen passive-to-online SOURCE_READ_SCOPE and Q3A actual bounded-material/current-owner sources.",
+    "Existing exact113391 Neuron source/index for ridge/statistics/solver/plan as needed; use exact body identities, not current-toolchain name inference.",
+    "Existing function-space growth V2 and Schur/transport report as mathematical context, without changing their source or original results."
+  ],
+  "status": "FROZEN_BEFORE_PRIMARY_READ_AND_ANY_NEW_COMPUTATIONAL_CHECK"
+}

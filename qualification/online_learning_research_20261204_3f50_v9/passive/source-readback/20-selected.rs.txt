@@ -1,0 +1,160 @@
+use std::{io::{self, Write}, time::Instant};
+
+use sha2::{Digest, Sha256};
+
+use super::{
+    cell_q24_loader_profile_v1, cell_q24_no_tokenizer_v1, codec::HeadWire, ordered_input,
+    CellQ24ObservationV1, CellQ24OrderedBindingV1, ObservationContent, BINDING_PATH,
+    CELL_Q24_FAMILY_V1, HEAD_PATH, MAX_BINDING_BYTES, MAX_CELL_Q24_ARTIFACT_BYTES_V1,
+    MAX_CELL_Q24_INPUT_BYTES_V1,
+};
+use crate::cell::{
+    require, CellAdoptionSnapshotV1, CellAdoptionUseV1, CellErrorV1, CellFileRoleV1, CellManifestV1,
+    CellReleaseLimitsV1, CellResultV1, CellStoreV1, CellVersionManifestV1,
+};
+
+/// Compute one bounded, synchronous numerical observation. The TCA1 owner is
+/// mandatory and re-reads its actual selected catalog while holding its writer
+/// reservation. No caller-supplied expected package replaces those bytes.
+///
+/// The caller retains responsibility for its independent resource, cancellation,
+/// withdrawal and FinalUse guards around any later external effect. This function
+/// has no such effect or authority issuer. Its deadline is cooperative, as in the
+/// original cache API; filesystem/SQLite calls are not forcibly preempted.
+pub fn observe_selected_q24_utf8_v1(
+    choice: CellAdoptionUseV1<'_>,
+    cache: &CellStoreV1,
+    text: &str,
+    limits: CellReleaseLimitsV1,
+) -> CellResultV1<CellQ24ObservationV1> {
+    ordered_input::deadline(limits.deadline)?;
+    cache.require_read_only()?;
+    require((1..=MAX_CELL_Q24_INPUT_BYTES_V1).contains(&text.len()), "Q24 UTF-8 input byte bound")?;
+    let CellAdoptionUseV1 { owner, snapshot, execution } = choice;
+    let commitment = snapshot.selected().ok_or(CellErrorV1::Invalid("Q24 no selected version"))?;
+    let observation = owner.with_selected_manifest_guard(
+        snapshot, commitment, execution,
+        |selected| consume(selected, cache, text, snapshot, limits),
+    )?;
+    ordered_input::deadline(limits.deadline)?;
+    Ok(observation)
+}
+
+fn consume(
+    selected: &CellVersionManifestV1, cache: &CellStoreV1, text: &str, snapshot: &CellAdoptionSnapshotV1,
+    limits: CellReleaseLimitsV1,
+) -> CellResultV1<CellQ24ObservationV1> {
+    let SelectedPayload { binding_bytes, head_bytes, binding, head, payload_bytes, chunks } =
+        load_selected(selected, cache, limits)?;
+    let local = ordered_input::project(text, limits.deadline)?;
+    let scores = head.evaluate(&local.values, limits.deadline)?;
+    let content = ObservationContent {
+        schema: "trnm.cell-q24.selected-numerical-observation.v1",
+        input_source: "local-submitted-utf8;not-hepta-pretarget-source",
+        selected_snapshot_tas1: snapshot.encode().iter().map(|b| format!("{b:02x}")).collect(),
+        version_commitment: selected.commitment().iter().map(|b| format!("{b:02x}")).collect(),
+        snapshot_revision: snapshot.revision(), generation: head.generation, cell_id: head.cell_id,
+        binding_sha256: Sha256::digest(&binding_bytes).into(),
+        artifact_sha256: Sha256::digest(&head_bytes).into(), head_digest: head.head_digest,
+        input_digest: local.input_digest, feature_digest: local.feature_digest, input_bytes: text.len(),
+        ordered_actions: binding.ordered_actions().to_vec(), action_logits_q24: scores.actions,
+        value_q24: scores.value, uncertainty_q24: scores.uncertainty, abstain: scores.abstain,
+        payload_bytes_verified: payload_bytes, chunks_verified: chunks,
+    };
+    let observation = CellQ24ObservationV1::new(content)?;
+    ordered_input::deadline(limits.deadline)?;
+    Ok(observation)
+}
+
+pub(super) struct SelectedPayload {
+    pub(super) binding_bytes: Vec<u8>,
+    pub(super) head_bytes: Vec<u8>,
+    pub(super) binding: CellQ24OrderedBindingV1,
+    pub(super) head: HeadWire,
+    pub(super) payload_bytes: u64,
+    pub(super) chunks: u64,
+}
+
+// Shared original selected-byte admission. Both consumers call this inside the
+// original TCA1 owner fence; source reads can never repair corrupt cache bytes.
+pub(super) fn load_selected(selected: &CellVersionManifestV1, cache: &CellStoreV1,
+    limits: CellReleaseLimitsV1) -> CellResultV1<SelectedPayload>
+{
+    cache.require_read_only()?;
+    ordered_input::deadline(limits.deadline)?;
+    let closure = selected.model().closure();
+    let context = closure.release().context();
+    let files = closure.files();
+    require(
+        context.family == CELL_Q24_FAMILY_V1
+            && context.tokenizer == cell_q24_no_tokenizer_v1()
+            && closure.loader_profile() == cell_q24_loader_profile_v1()
+            && closure.roots() == [1] && files.len() == 2,
+        "Q24 selected fixed loader profile",
+    )?;
+    require(
+        files[0].path == BINDING_PATH && files[0].role == CellFileRoleV1::Configuration
+            && files[0].dependencies.is_empty()
+            && files[1].path == HEAD_PATH && files[1].role == CellFileRoleV1::Base
+            && files[1].dependencies == [0]
+            && context.layout == files[0].payload_sha256
+            && files[0].payload_bytes <= MAX_BINDING_BYTES as u64
+            && files[1].payload_bytes <= MAX_CELL_Q24_ARTIFACT_BYTES_V1 as u64,
+        "Q24 selected protected binding and head mapping",
+    )?;
+    // Reserve the whole declared read before any payload allocation or query.
+    // Repeated chunks in different files count repeatedly, as in verify_cached.
+    let (payload_bytes, chunks) = selected.manifests().iter().try_fold(
+        (0_u64, 0_u64), |(bytes, chunks), manifest| {
+            Ok::<_, CellErrorV1>((
+                bytes.checked_add(manifest.size()).ok_or(CellErrorV1::Invalid("Q24 read byte overflow"))?,
+                chunks.checked_add(manifest.chunks().len() as u64).ok_or(CellErrorV1::Invalid("Q24 read chunk overflow"))?,
+            ))
+        },
+    )?;
+    require(payload_bytes <= limits.max_payload_bytes && chunks <= limits.max_chunks, "Q24 complete read reservation")?;
+    let mut binding_bytes = None;
+    let mut head_bytes = None;
+    for declared in selected.manifests() {
+        ordered_input::deadline(limits.deadline)?;
+        let actual = cache.manifest_with_deadline(declared.id(), Some(limits.deadline))?
+            .ok_or(CellErrorV1::Unavailable)?;
+        require(actual == *declared, "Q24 actual cached manifest")?;
+        if declared.id() == files[0].manifest {
+            binding_bytes = Some(read_bounded(cache, &actual, MAX_BINDING_BYTES, limits.deadline)?);
+        } else if declared.id() == files[1].manifest {
+            head_bytes = Some(read_bounded(cache, &actual, MAX_CELL_Q24_ARTIFACT_BYTES_V1, limits.deadline)?);
+        } else {
+            cache.verify_complete_until(&actual, limits.deadline)?;
+        }
+    }
+    let binding_bytes = binding_bytes.ok_or(CellErrorV1::Invalid("Q24 binding coverage"))?;
+    let head_bytes = head_bytes.ok_or(CellErrorV1::Invalid("Q24 head coverage"))?;
+    let binding = CellQ24OrderedBindingV1::decode(&binding_bytes)?;
+    let head = HeadWire::decode(&head_bytes, &binding, closure.selected_generation())?;
+    Ok(SelectedPayload { binding_bytes, head_bytes, binding, head, payload_bytes, chunks })
+}
+
+fn read_bounded(cache: &CellStoreV1, manifest: &CellManifestV1, maximum: usize, end: Instant)
+    -> CellResultV1<Vec<u8>>
+{
+    let size = usize::try_from(manifest.size()).map_err(|_| CellErrorV1::Invalid("Q24 payload length"))?;
+    require(size <= maximum, "Q24 retained payload bound")?;
+    let mut output = BoundedBytes { bytes: Vec::with_capacity(size), maximum: size };
+    // Original actual chunk, deadline, ordered full SHA-256 and total-length
+    // implementation. Only its visibility changed; its checks are not copied.
+    cache.write_verified(manifest, &mut output, Some(end))?;
+    Ok(output.bytes)
+}
+
+struct BoundedBytes { bytes: Vec<u8>, maximum: usize }
+impl Write for BoundedBytes {
+    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+        if self.bytes.len().checked_add(bytes.len()).is_none_or(|n| n > self.maximum) {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "Q24 retained payload bound"));
+        }
+        self.bytes.extend_from_slice(bytes);
+        Ok(bytes.len())
+    }
+    fn flush(&mut self) -> io::Result<()> { Ok(()) }
+}

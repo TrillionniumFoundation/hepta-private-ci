@@ -1,0 +1,345 @@
+{
+  "arithmetic": "Fraction exact rational",
+  "attempt": {
+    "path": "/tmp/hepta-native-followup-3f50/circuit-placement-and-throughput-v1/ATTEMPT.json",
+    "sha256": "ff5ac17c7d917965f8fbf42976df890c7c3e2def01b01bd5866dbf0a589ce43a",
+    "size": 428
+  },
+  "cases": [
+    {
+      "crossings": 0,
+      "dp_trace": [
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 1
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 2
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 3
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 4
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 5
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 6
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 7
+        }
+      ],
+      "dp_transition_candidates": 63,
+      "enumerated_placements": 6561,
+      "equal_cost_minimizers": 1,
+      "exhaustive_minimum_exact_match": true,
+      "fastest_stage_greedy": {
+        "cost": {
+          "decimal_milliseconds": 40.91264,
+          "denominator": 3125,
+          "numerator": 127852
+        },
+        "crossings": 2,
+        "placement": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "feasible_placements": 6561,
+      "local_only_cost": {
+        "decimal_milliseconds": 8.0,
+        "denominator": 1,
+        "numerator": 8
+      },
+      "local_only_feasible": true,
+      "minimum": {
+        "decimal_milliseconds": 8.0,
+        "denominator": 1,
+        "numerator": 8
+      },
+      "name": "cheap_operators",
+      "placement": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "crossings": 2,
+      "dp_trace": [
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 1
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 2
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 3
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 4
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 5
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 6
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 7
+        }
+      ],
+      "dp_transition_candidates": 63,
+      "enumerated_placements": 6561,
+      "equal_cost_minimizers": 2,
+      "exhaustive_minimum_exact_match": true,
+      "fastest_stage_greedy": {
+        "cost": {
+          "decimal_milliseconds": 56.11264,
+          "denominator": 3125,
+          "numerator": 175352
+        },
+        "crossings": 2,
+        "placement": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "feasible_placements": 6561,
+      "local_only_cost": {
+        "decimal_milliseconds": 160.0,
+        "denominator": 1,
+        "numerator": 160
+      },
+      "local_only_feasible": true,
+      "minimum": {
+        "decimal_milliseconds": 56.11264,
+        "denominator": 3125,
+        "numerator": 175352
+      },
+      "name": "heavy_operators",
+      "placement": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "crossings": 2,
+      "dp_trace": [
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 1
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 2
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 3
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 4
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 5
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 6
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 7
+        }
+      ],
+      "dp_transition_candidates": 63,
+      "enumerated_placements": 6561,
+      "equal_cost_minimizers": 2,
+      "exhaustive_minimum_exact_match": true,
+      "fastest_stage_greedy": {
+        "cost": {
+          "decimal_milliseconds": 188.50688,
+          "denominator": 3125,
+          "numerator": 589084
+        },
+        "crossings": 9,
+        "placement": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "feasible_placements": 6561,
+      "local_only_cost": {
+        "decimal_milliseconds": 160.0,
+        "denominator": 1,
+        "numerator": 160
+      },
+      "local_only_feasible": true,
+      "minimum": {
+        "decimal_milliseconds": 92.11264,
+        "denominator": 3125,
+        "numerator": 287852
+      },
+      "name": "alternating_fastest_host",
+      "placement": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "crossings": 3,
+      "dp_trace": [
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 1
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 2
+        },
+        {
+          "reachable_hosts": 1,
+          "stage_zero_based": 3
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 4
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 5
+        },
+        {
+          "reachable_hosts": 1,
+          "stage_zero_based": 6
+        },
+        {
+          "reachable_hosts": 3,
+          "stage_zero_based": 7
+        }
+      ],
+      "dp_transition_candidates": 39,
+      "enumerated_placements": 6561,
+      "equal_cost_minimizers": 3,
+      "exhaustive_minimum_exact_match": true,
+      "fastest_stage_greedy": {
+        "cost": {
+          "decimal_milliseconds": 81.02528,
+          "denominator": 3125,
+          "numerator": 253204
+        },
+        "crossings": 4,
+        "placement": [
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "feasible_placements": 729,
+      "local_only_cost": null,
+      "local_only_feasible": false,
+      "minimum": {
+        "decimal_milliseconds": 60.96896,
+        "denominator": 3125,
+        "numerator": 190528
+      },
+      "name": "mandatory_remote_stages",
+      "placement": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "cpu_body_seconds": 0.193433407,
+  "crossing_cost": {
+    "decimal_milliseconds": 20.05632,
+    "denominator": 3125,
+    "numerator": 62676
+  },
+  "elapsed_body_seconds": 0.19576338501065038,
+  "excluded_from_numerical_model": [
+    "queueing",
+    "memory coupling",
+    "contention",
+    "cold loads",
+    "state migration",
+    "verification",
+    "permissions",
+    "failure recovery"
+  ],
+  "executions": 1,
+  "model_or_project_or_native_or_network_execution": false,
+  "peak_rss_bytes_linux": 10616832,
+  "plan_sha256": "6939b7c059d9650457de81b1a0a3ddb1f38015c317428c5d11721e502ce0c70d",
+  "process_cpu_seconds_at_result": 0.241836406,
+  "real_world_performance_claimed": false,
+  "schema": "hepta.placement.exact-result.v1",
+  "script_sha256": "a54287c878332e58112a5e71437a555646f900be11bbf199b9f4d20ce8070309",
+  "status": "FOUR_FROZEN_CASES_EXACT_MATCH",
+  "wire_bytes": 704
+}

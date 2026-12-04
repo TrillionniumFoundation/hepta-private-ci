@@ -1,0 +1,126 @@
+255:                 let combined = agent_message
+256:                     .content
+257:                     .iter()
+258:                     .map(|entry| match entry {
+259:                         codex_protocol::items::AgentMessageContent::Text { text } => text.as_str(),
+260:                     })
+261:                     .collect::<String>();
+262:                 let last_agent_message = if combined.trim().is_empty() {
+263:                     None
+264:                 } else {
+265:                     Some(combined)
+266:                 };
+267:                 let defers_mailbox_delivery_to_next_turn =
+268:                     !matches!(agent_message.phase, Some(MessagePhase::Commentary))
+269:                         && last_agent_message.is_some();
+270:                 (
+271:                     agent_message.memory_citation.clone(),
+272:                     last_agent_message,
+273:                     defers_mailbox_delivery_to_next_turn,
+274:                 )
+275:             }
+276:             _ => (None, None, false),
+277:         };
+278:     Some(FinalizedTurnItem {
+279:         turn_item,
+280:         facts: FinalizedTurnItemFacts {
+281:             memory_citation,
+282:             last_agent_message,
+283:             defers_mailbox_delivery_to_next_turn,
+284:         },
+285:     })
+286: }
+287: 
+288: #[instrument(level = "trace", skip_all)]
+289: pub(crate) async fn handle_output_item_done(
+290:     ctx: &mut HandleOutputCtx,
+291:     item: ResponseItem,
+292:     previously_active_item: Option<TurnItem>,
+293: ) -> Result<OutputItemResult> {
+294:     handle_output_item_done_inner(ctx, item, previously_active_item, None).await
+295: }
+296: 
+297: pub(crate) async fn handle_observed_output_item_done(
+298:     ctx: &mut HandleOutputCtx,
+299:     item: ResponseItem,
+300:     previously_active_item: Option<TurnItem>,
+301:     provider_tool_origin: Option<crate::tool_attempt_capture::ProviderToolTicket>,
+302: ) -> Result<OutputItemResult> {
+303:     if provider_tool_origin.is_none() {
+304:         return handle_output_item_done(ctx, item, previously_active_item).await;
+305:     }
+306:     handle_output_item_done_inner(ctx, item, previously_active_item, provider_tool_origin).await
+307: }
+308: 
+309: async fn handle_output_item_done_inner(
+310:     ctx: &mut HandleOutputCtx,
+311:     item: ResponseItem,
+312:     previously_active_item: Option<TurnItem>,
+313:     provider_tool_origin: Option<crate::tool_attempt_capture::ProviderToolTicket>,
+314: ) -> Result<OutputItemResult> {
+315:     let mut output = OutputItemResult::default();
+316:     let plan_mode = ctx.turn_context.mode == ModeKind::Plan;
+317: 
+318:     match ToolRouter::build_tool_call(item.clone()) {
+319:         // The model emitted a tool call; log it, persist the item immediately, and queue the tool execution.
+320:         Ok(Some(call)) => {
+321:             ctx.sess
+322:                 .input_queue
+323:                 .accept_mailbox_delivery_for_current_turn(
+324:                     &ctx.sess.active_turn,
+325:                     &ctx.turn_context.sub_id,
+326:                 )
+327:                 .await;
+328: 
+329:             let payload_preview = tool_log_payload(&call.payload, &call.direct_source());
+330:             tracing::info!(
+331:                 thread_id = %ctx.sess.thread_id,
+332:                 "ToolCall: {} {}",
+333:                 call.tool_name,
+334:                 payload_preview
+335:             );
+336: 
+337:             record_completed_response_item(ctx.sess.as_ref(), ctx.turn_context.as_ref(), &item)
+338:                 .await;
+339: 
+340:             let cancellation_token = ctx.cancellation_token.child_token();
+341:             let tool_future: InFlightFuture<'static> = match provider_tool_origin {
+342:                 Some(origin) => Box::pin(
+343:                     ctx.tool_runtime
+344:                         .clone()
+345:                         .handle_tool_call_with_provider_origin(
+346:                             call,
+347:                             cancellation_token,
+348:                             Some(origin),
+349:                         ),
+350:                 ),
+351:                 None => Box::pin(
+352:                     ctx.tool_runtime
+353:                         .clone()
+354:                         .handle_tool_call(call, cancellation_token),
+355:                 ),
+356:             };
+357: 
+358:             output.needs_follow_up = true;
+359:             output.tool_future = Some(tool_future);
+360:         }
+361:         // No tool call: convert messages/reasoning into turn items and mark them as complete.
+362:         Ok(None) => {
+363:             let finalized_turn_item = finalize_non_tool_response_item(
+364:                 ctx.sess.as_ref(),
+365:                 TurnItemContributorPolicy::Run(ctx.turn_store.as_ref()),
+366:                 &item,
+367:                 plan_mode,
+368:             )
+369:             .await;
+370:             let finalized_facts = finalized_turn_item
+371:                 .as_ref()
+372:                 .map(|finalized| finalized.facts.clone());
+373:             if let Some(finalized_turn_item) = finalized_turn_item {
+374:                 if previously_active_item.is_none() {
+375:                     ctx.sess
+376:                         .emit_turn_item_started(&ctx.turn_context, &finalized_turn_item.turn_item)
+377:                         .await;
+378:                 }
+379: 
+380:                 ctx.sess

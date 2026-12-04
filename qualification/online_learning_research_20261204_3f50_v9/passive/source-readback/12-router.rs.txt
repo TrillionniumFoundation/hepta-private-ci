@@ -1,0 +1,143 @@
+
+# SOURCE codex-rs/core/src/tools/router.rs; ORIGINAL LINES 200-340
+200:         }
+201:     }
+202: 
+203:     #[allow(dead_code)]
+204:     #[instrument(level = "trace", skip_all, err)]
+205:     pub async fn dispatch_tool_call_with_code_mode_result(
+206:         &self,
+207:         session: Arc<Session>,
+208:         step_context: Arc<StepContext>,
+209:         cancellation_token: CancellationToken,
+210:         tracker: SharedTurnDiffTracker,
+211:         call: ToolCall,
+212:         source: ToolCallSource,
+213:     ) -> Result<AnyToolResult, FunctionCallError> {
+214:         let attempt_id = ToolDispatchAttemptId::new();
+215:         self.dispatch_tool_call_with_code_mode_result_inner(
+216:             session,
+217:             step_context,
+218:             cancellation_token,
+219:             tracker,
+220:             call,
+221:             source,
+222:             attempt_id,
+223:             /*terminal_outcome_reached*/ None,
+224:             /*provider_tool_origin*/ None,
+225:         )
+226:         .await
+227:     }
+228: 
+229:     #[instrument(level = "trace", skip_all, err)]
+230:     #[allow(clippy::too_many_arguments)]
+231:     pub(crate) async fn dispatch_tool_call_with_terminal_outcome(
+232:         &self,
+233:         session: Arc<Session>,
+234:         step_context: Arc<StepContext>,
+235:         cancellation_token: CancellationToken,
+236:         tracker: SharedTurnDiffTracker,
+237:         call: ToolCall,
+238:         source: ToolCallSource,
+239:         attempt_id: ToolDispatchAttemptId,
+240:         terminal_outcome_reached: Arc<AtomicBool>,
+241:         provider_tool_origin: Option<crate::tool_attempt_capture::ProviderToolTicket>,
+242:     ) -> Result<AnyToolResult, FunctionCallError> {
+243:         self.dispatch_tool_call_with_code_mode_result_inner(
+244:             session,
+245:             step_context,
+246:             cancellation_token,
+247:             tracker,
+248:             call,
+249:             source,
+250:             attempt_id,
+251:             Some(terminal_outcome_reached),
+252:             provider_tool_origin,
+253:         )
+254:         .await
+255:     }
+256: 
+257:     #[allow(clippy::too_many_arguments)]
+258:     async fn dispatch_tool_call_with_code_mode_result_inner(
+259:         &self,
+260:         session: Arc<Session>,
+261:         step_context: Arc<StepContext>,
+262:         cancellation_token: CancellationToken,
+263:         tracker: SharedTurnDiffTracker,
+264:         call: ToolCall,
+265:         source: ToolCallSource,
+266:         attempt_id: ToolDispatchAttemptId,
+267:         terminal_outcome_reached: Option<Arc<AtomicBool>>,
+268:         provider_tool_origin: Option<crate::tool_attempt_capture::ProviderToolTicket>,
+269:     ) -> Result<AnyToolResult, FunctionCallError> {
+270:         let tool_capture = terminal_outcome_reached.as_ref().and_then(|_| {
+271:             provider_tool_origin
+272:                 .and_then(|origin| {
+273:                     origin.attach(
+274:                         session.as_ref(),
+275:                         step_context.turn.as_ref(),
+276:                         &call,
+277:                         &source,
+278:                         &attempt_id,
+279:                         &cancellation_token,
+280:                     )
+281:                 })
+282:                 .or_else(|| {
+283:                     crate::tool_attempt_capture::ToolAttemptCaptureV1::admit(
+284:                         session.as_ref(),
+285:                         step_context.turn.as_ref(),
+286:                         &call,
+287:                         &source,
+288:                         &attempt_id,
+289:                         &cancellation_token,
+290:                     )
+291:                 })
+292:         });
+293:         let ToolCall {
+294:             tool_name,
+295:             call_id,
+296:             payload,
+297:             ..
+298:         } = call;
+299: 
+300:         // Keep the legacy ToolInvocation.turn field tied to the same request state until handlers migrate.
+301:         let turn = Arc::clone(&step_context.turn);
+302:         let invocation = ToolInvocation {
+303:             session,
+304:             turn,
+305:             step_context,
+306:             cancellation_token,
+307:             tracker,
+308:             call_id,
+309:             tool_name,
+310:             source,
+311:             payload,
+312:         };
+313: 
+314:         match tool_capture {
+315:             Some(capture) => {
+316:                 self.registry
+317:                     .dispatch_any_with_terminal_outcome_for_attempt_and_capture(
+318:                         invocation,
+319:                         &attempt_id,
+320:                         terminal_outcome_reached,
+321:                         Some(capture),
+322:                     )
+323:                     .await
+324:             }
+325:             None => {
+326:                 self.registry
+327:                     .dispatch_any_with_terminal_outcome_for_attempt(
+328:                         invocation,
+329:                         &attempt_id,
+330:                         terminal_outcome_reached,
+331:                     )
+332:                     .await
+333:             }
+334:         }
+335:     }
+336: }
+337: 
+338: #[cfg(test)]
+339: #[path = "router_tests.rs"]
+340: mod tests;

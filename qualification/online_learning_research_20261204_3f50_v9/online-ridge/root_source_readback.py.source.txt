@@ -1,0 +1,59 @@
+"""Metadata-only independent reader. Does not execute the reported mathematics."""
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def sha(body):
+    return hashlib.sha256(body).hexdigest()
+
+
+def blob(body):
+    return hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest()
+
+
+scope_body = (ROOT / "SOURCE_READ_SCOPE.json").read_bytes()
+scope = json.loads(scope_body)
+index_body = Path(scope["fixed_index"]["path"]).read_bytes()
+assert sha(index_body) == scope["fixed_index"]["sha256"]
+index = json.loads(index_body)
+assert index["commit"] == "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc"
+assert len(index["files"]) == 165
+fixed = {row["path"]: row for row in index["files"]}
+assert len(fixed) == 165
+q3_body = Path(scope["q3a_manifest"]["path"]).read_bytes()
+assert sha(q3_body) == scope["q3a_manifest"]["sha256"]
+q3 = {row["path"]: row for row in json.loads(q3_body)["sources"]}
+rows = []
+for row in scope["source_files"]:
+    body = (ROOT / row["snapshot"]).read_bytes()
+    assert body == Path(row["source_path"]).read_bytes()
+    assert len(body) == row["bytes"] and sha(body) == row["sha256"]
+    assert blob(body) == row["git_blob"]
+    if row["fixed_commit"]:
+        before = fixed[row["repo_path"]]
+        assert before["git_blob"] == row["git_blob"]
+        assert before["bytes"] == len(body) and before["mode"] == row["git_mode"]
+    else:
+        after = q3[row["repo_path"]]["after"]
+        assert after == {"bytes": len(body), "sha256": sha(body), "git_blob": blob(body)}
+    rows.append({"id": row["id"], "path": row["repo_path"], "bytes": len(body),
+                 "sha256": sha(body), "git_blob": blob(body),
+                 "domain": "exact113391" if row["fixed_commit"] else "Q3A candidate"})
+assert len(rows) == 11 and sum(row["bytes"] for row in rows) == 116736
+report = (ROOT / "ONLINE_RIDGE_REGRET.zh-CN.md").read_bytes()
+assert len(report) == 29567
+assert sha(report) == "0cada1a491dff800d9d8c064bd0dd7c165e34a3177ec66e6eca1109ee739e0ec"
+result = {"schema": "hepta.online-ridge.root-source-identities.v1",
+          "source_scope_sha256": sha(scope_body), "rows": rows,
+          "all_identity_checks": "MATCH", "report_sha256": sha(report),
+          "project_model_native_or_arithmetic_execution": False,
+          "semantic_scope": "Recorded separately in ROOT_REVIEW.json; full hash reading is not full semantic reading."}
+output = ROOT / "ROOT_SOURCE_IDENTITIES_READBACK.json"
+with output.open("x", encoding="utf-8") as stream:
+    json.dump(result, stream, indent=2, ensure_ascii=False, sort_keys=True)
+    stream.write("\n")
+print(json.dumps({"status": "MATCH", "files": len(rows), "bytes": 116736,
+                  "output_bytes": output.stat().st_size, "output_sha256": sha(output.read_bytes())}))

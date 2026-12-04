@@ -1,0 +1,123 @@
+{
+  "accepted": [
+    "Completion of squares and prediction uniqueness for lambda>=0",
+    "Exact nonzero-direction gain and duplication/scale/coordinate invariance in fixed empirical space",
+    "Conditional weak-oracle contraction with explicit assumptions",
+    "Rank and positive-cost finite stopping",
+    "Independent hand derivation of 2/3 and 4/3 gains, weights, and 9/4 cost objective",
+    "Exact held-out region margins and quartic alias 10/16 count",
+    "Original loop ordering and per-version work counts",
+    "No native/profile/generalization/authority upgrade"
+  ],
+  "all_delivery_fields_match": true,
+  "check_executed_by_reviewer": false,
+  "files": [
+    {
+      "executed": false,
+      "lines": 242,
+      "name": "FUNCTION_SPACE_GROWTH.zh-CN.md",
+      "path": "/tmp/hepta-native-followup-3f50/function-space-circuit-growth-v1/FUNCTION_SPACE_GROWTH.zh-CN.md",
+      "semantic_read": "complete",
+      "sha256": "8f741ae772c074b0fab16488a928723ad826ad54dadf2c193543250834e39912",
+      "size": 16996
+    },
+    {
+      "executed": false,
+      "lines": 111,
+      "name": "PLAN.json",
+      "path": "/tmp/hepta-native-followup-3f50/function-space-circuit-growth-v1/PLAN.json",
+      "semantic_read": "complete",
+      "sha256": "5f2b2e2243609457b8bcbac9d1ddd997a7e698b9462c9a1e257c4f85ceedbd29",
+      "size": 5055
+    },
+    {
+      "executed": false,
+      "lines": 43,
+      "name": "PREEXECUTION.json",
+      "path": "/tmp/hepta-native-followup-3f50/function-space-circuit-growth-v1/PREEXECUTION.json",
+      "semantic_read": "complete",
+      "sha256": "5d3b524e1e5bfdfdbdc4caef59d3b2ab10f9e8be22fe60f2b36fa0964db89191",
+      "size": 1108
+    },
+    {
+      "executed": false,
+      "lines": 235,
+      "name": "check_exact.py",
+      "path": "/tmp/hepta-native-followup-3f50/function-space-circuit-growth-v1/check_exact.py",
+      "semantic_read": "complete",
+      "sha256": "9fb56f13ea444138c202097fe20cc31f67e78ab029266ad821b02f7882b38ffc",
+      "size": 10628
+    },
+    {
+      "executed": false,
+      "lines": 1335,
+      "name": "RESULT.json",
+      "path": "/tmp/hepta-native-followup-3f50/function-space-circuit-growth-v1/RESULT.json",
+      "semantic_read": "complete",
+      "sha256": "d0df5b9cef296f526eb8615c0066fabbb2f0ce11cc98198e7d974cf76bc3b4b0",
+      "size": 29649
+    },
+    {
+      "executed": false,
+      "lines": 54,
+      "name": "PRIMARY_READ_SCOPE.json",
+      "path": "/tmp/hepta-native-followup-3f50/function-space-circuit-growth-v1/PRIMARY_READ_SCOPE.json",
+      "semantic_read": "complete",
+      "sha256": "21f62a3e0a35c621553cf95d870e768de721909b512927f6d39439575dff5866",
+      "size": 2277
+    },
+    {
+      "executed": false,
+      "lines": 37,
+      "name": "DELIVERY.json",
+      "path": "/tmp/hepta-native-followup-3f50/function-space-circuit-growth-v1/DELIVERY.json",
+      "semantic_read": "complete",
+      "sha256": "bcdc48c33eeb67a37aa8200561c53d4a39f569e7fd83db2c68823853ab78605d",
+      "size": 1635
+    }
+  ],
+  "findings": [
+    {
+      "affects_main_projection_formula": false,
+      "affects_original_four_finite_runs": false,
+      "counterexample": {
+        "claimed_energy_floor_without_condition": "3",
+        "dictionary": [
+          "e1",
+          "e2"
+        ],
+        "each_normalized_correlation_energy": "3/2",
+        "old_basis": [
+          1,
+          -1,
+          1
+        ],
+        "residual": [
+          1,
+          -1,
+          -2
+        ],
+        "residual_energy": "6",
+        "space": "R^3"
+      },
+      "id": "R1",
+      "issue": "The bound needs S subset of the orthogonal dictionary total space T (including initial S0), or an explicitly available basis of the current residual space. An arbitrary old S can invalidate 1/D even when raw dictionary vectors are orthogonal.",
+      "new_check_executed": false,
+      "section": "6, orthogonal-dictionary 1/D example",
+      "severity": "MATHEMATICAL_SCOPE_PRECISION"
+    }
+  ],
+  "models_or_native_executed": false,
+  "production_source_modified": false,
+  "review_text_sha256": "f99e31534da0af1756ebb6587e7c38ee7862d113322ef66e972c5b07e964c225",
+  "schema": "function-space-growth-independent-chain-review-v1",
+  "scope_notes": [
+    "Prior-paper statements were not independently reread here; author read-scope records remain attributed.",
+    "No rerun of the original Fraction script.",
+    "O(nr)+O(rk) caches exclude full source/target material storage; no contrary total-memory claim is accepted.",
+    "Original energy array is a bounded inequality illustration, not a discovered real oracle."
+  ],
+  "semantic_full_read_count": 7,
+  "source_root": "/tmp/hepta-native-followup-3f50/function-space-circuit-growth-v1",
+  "status": "MAIN_PROOF_AND_FINITE_CHECK_ACCEPTED_ONE_AUXILIARY_BOUND_PRECISION_OPEN"
+}

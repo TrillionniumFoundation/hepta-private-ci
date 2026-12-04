@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.circuit-placement.primary-read-scope.v1",
+  "new_paper_experiments_executed": false,
+  "source_publication_year": 2023,
+  "latest_research_claimed": false,
+  "sources": [
+    {
+      "id": "P1",
+      "title": "Petals",
+      "publication": "NeurIPS 2023",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/28bf1419b9a1f908c15f6195f58cb865-Paper-Conference.pdf",
+      "pages": 20,
+      "root_refs": ["turn594043569view0", "turn865531622view0", "turn865531622view1", "turn663914211view0", "turn574448817view1"],
+      "actual_read_scope": "Opening and core method; latest direct read177-343 includes actual cache recovery, direct-stage transfer, shortest-path objective and Algorithms1-3. Earlier continuation read198-349 and appendix balancing/hysteresis832-887. Not all20pages read.",
+      "use": "Fixed block placement/cache recovery/path planning as a systems reference; no imported speedup benchmark or autonomous model growth claim."
+    },
+    {
+      "id": "P2",
+      "title": "SWARM Parallelism: Training Large Models Can Be Surprisingly Communication-Efficient",
+      "publication": "ICML 2023 / PMLR202",
+      "url": "https://proceedings.mlr.press/v202/ryabinin23a/ryabinin23a.pdf",
+      "pages": 25,
+      "root_refs": ["turn594043569view1", "turn865531622view2", "turn865531622view3", "turn663914211view1", "turn574448817view0"],
+      "actual_read_scope": "Opening0-88 and method175-333 earlier; latest direct read280-440 explicitly covers hidden-width scaling, fixed stages, backward/All-Reduce, stochastic wiring and adaptive stage rebalancing. Some adjacent experiment text was returned; no full25page or benchmark reproduction claim.",
+      "use": "Separate large-stage arithmetic/communication scaling and replica scheduling from tiny Cell proliferation or BP replacement."
+    }
+  ],
+  "original_analysis": ["Source-bound separation of learning, placement and effect-control graphs", "Additive-chain DP proof and one frozen exact enumerator", "Necessary resource/cut constraints and user-count cancellation", "Conditional equal-correlation sample-size identity", "Q24 two-row fusion counterexample", "Existing HIA UNKNOWN and effect authority boundaries"]
+}

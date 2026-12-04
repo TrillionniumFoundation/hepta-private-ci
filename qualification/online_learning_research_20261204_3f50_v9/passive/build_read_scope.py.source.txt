@@ -1,0 +1,150 @@
+"""Read already retained exact files; no project code import or execution."""
+from pathlib import Path
+import hashlib
+import json
+
+ROOT = Path(__file__).resolve().parent
+PUBLICATION = Path('/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted')
+Q3A = Path('/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3a-prefmt-v1')
+Q3B = Path('/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3b-prefmt-v5')
+STAT = Path('/tmp/hepta-native-followup-3f50/statistical-utility-admission-v1')
+
+
+def identity(data):
+    return {'size': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
+            'git_blob': hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()}
+
+
+def create(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('xb') as handle:
+        handle.write(data)
+
+
+freeze = json.loads((PUBLICATION / 'FINAL_SOURCE_FREEZE.json').read_bytes())
+q3a = json.loads((Q3A / 'SOURCE_IDENTITIES.json').read_bytes())
+q3b = json.loads((Q3B / 'SOURCE_IDENTITIES.json').read_bytes())
+stat = json.loads((STAT / 'SOURCE_READBACK.json').read_bytes())
+manifests = [
+    ('worker-final-source-freeze', PUBLICATION / 'FINAL_SOURCE_FREEZE.json'),
+    ('q3a-source-identities', Q3A / 'SOURCE_IDENTITIES.json'),
+    ('q3bv5-source-identities', Q3B / 'SOURCE_IDENTITIES.json'),
+    ('statistical-source-readback', STAT / 'SOURCE_READBACK.json'),
+]
+manifest_rows = []
+for label, path in manifests:
+    data = path.read_bytes()
+    retained = f'reference-identities/{label}.json'
+    create(ROOT / retained, data)
+    manifest_rows.append({'label': label, 'path': str(path), 'retained': retained, **identity(data)})
+
+specs = []
+
+
+def worker(path, ranges, role):
+    specs.append(('worker-final-selected-source', PUBLICATION / 'actual' / path, path,
+                  freeze['files'][path]['final'], ranges, role))
+
+
+for name, ranges, role in [
+    ('native_passive_output.rs', None, 'private live final-only projection; terminal observation cut'),
+    ('native_teacher_capture.rs', [(1, 220)], 'finite action schema and provenance; not value target'),
+    ('native_cell_sample.rs', None, 'current Replay to physical-row one-hot sample'),
+    ('native_run_control.rs', [(145, 222)], 'durable settle before publication; uncertain dispatch is not replayed'),
+    ('native_app_server.rs', [(517, 580), (1050, 1220)], 'actual owner/terminal run path; approval refusal'),
+]:
+    worker('codex-rs/hepta-infer-worker-host/src/' + name, ranges, role)
+for name, ranges, role in [
+    ('visible_provider_capture.rs', None, 'typed submitted input plus final answer; encoded body hash and volatile capture'),
+    ('visible_provider_input.rs', None, 'private source from actual UserInput caller'),
+    ('visible_provider_tool_input.rs', None, 'same live owner input snapshot handoff'),
+    ('provider_tool_capture.rs', None, 'same-channel provider/tool relation; independent terminal observations'),
+    ('provider_tool_slot.rs', None, 'slot lifecycle and exact structured dispatch binding'),
+    ('tool_attempt_capture.rs', None, 'actual handler stages and policy terminal state; no inferred effects'),
+    ('tools/router.rs', [(200, 342)], 'actual dispatch and observation attachment'),
+    ('tools/parallel.rs', [(35, 378), (385, 505)], 'real ToolCallRuntime path; cancellation/unknown remains fenced'),
+    ('tools/registry.rs', [(535, 800)], 'original admission, hooks and authorization before actual handler'),
+    ('session/mod.rs', [(5231, 5273)], 'original host UserInput record/emit caller'),
+    ('client.rs', [(2040, 2090), (3150, 3325)], 'Allow admission and ACK/observer/cancellation publication cut'),
+]:
+    worker('codex-rs/core/src/' + name, ranges, role)
+
+for name, role in [
+    ('native_turn_capture.rs', 'Q3A private observed turn; scope limits and successful durable publication'),
+    ('native_cell_training.rs', 'Q3A bounded 32-row actual source material and independent current-use reads'),
+    ('native_cell_training_owner.rs', 'Q3A two-task executor, original journal, cancellation and unknown readback'),
+]:
+    path = 'codex-rs/hepta-infer-worker-host/src/' + name
+    record = next(row for row in q3a['sources'] if row['path'] == path)
+    specs.append(('Q3A-source-only', Q3A / 'source' / path, path, record['after'], None, role))
+
+for name, ranges, role in [
+    ('selected.rs', None, 'actual selected owner plus read-only cache; numerical observation not dispatch'),
+    ('codec.rs', [(153, 179)], 'action logits/value/uncertainty and threshold; no argmax dispatch'),
+]:
+    path = 'trillionnium/crates/trnm-data-availability/src/cell/q24_readout/' + name
+    record = next(row for row in q3b['files'] if row['path'] == path)
+    specs.append(('Q3B-v5-source-only', Q3B / 'composed-source' / path, path,
+                  record['after'], ranges, role))
+
+path = 'scripts/dev_circuit_evaluation.py'
+record = next(row for row in stat['files'] if row['path'] == path)
+specs.append(('Chain-7f582-retained-source', STAT / 'reference-source' / path,
+              path, record, [(424, 483), (730, 852)],
+              'actual paired row/source/token dedup and bounded verifier replay scope'))
+
+rows = []
+for number, (family, path, logical, expected, ranges, role) in enumerate(specs, 1):
+    data = path.read_bytes()
+    actual = identity(data)
+    assert actual['size'] == expected.get('size', expected.get('bytes')), logical
+    assert actual['sha256'] == expected['sha256'], logical
+    assert actual['git_blob'] == expected['git_blob'], logical
+    lines = data.decode('utf-8').splitlines(keepends=True)
+    retained = f'source-readback/{number:02d}-{path.name}.txt'
+    if ranges is None:
+        selected = data
+        read_ranges = [[1, len(lines)]]
+    else:
+        selected = ''.join(
+            f'\n# SOURCE {logical}; ORIGINAL LINES {a}-{b}\n'
+            + ''.join(f'{i}: {lines[i-1]}' for i in range(a, b+1))
+            for a, b in ranges
+        ).encode('utf-8')
+        read_ranges = [list(pair) for pair in ranges]
+    create(ROOT / retained, selected)
+    rows.append({'id': f'S{number:02d}', 'family': family, 'source_path': str(path),
+                 'repository_path': logical, 'fixed_body': actual,
+                 'git_mode_from_manifest': expected.get('git_mode', '100644'),
+                 'read_full_body': ranges is None, 'read_ranges_inclusive': read_ranges,
+                 'source_lines': len(lines), 'semantic_role': role,
+                 'retained_read_scope': retained, 'retained_read_scope_identity': identity(selected)})
+
+result = {
+    'schema': 'hepta.passive-to-online.actual-source-read-scope.v1',
+    'status': 'SELECTED_EXACT_BODIES_AND_EXPLICIT_READ_RANGES_VERIFIED',
+    'source_count': len(rows), 'source_body_bytes_hashed': sum(row['fixed_body']['size'] for row in rows),
+    'entire_source_bodies_semantically_read': sum(row['read_full_body'] for row in rows),
+    'manifest_identities': manifest_rows, 'sources': rows,
+    'qualifications': {
+        'new_project_or_model_execution': False,
+        'whole_repository_semantic_review': False,
+        'single_combined_native_qualification_claimed_for_these_families': False,
+        'worker_freeze_scope_exact': freeze['native_qualification_scope'],
+        'worker_tested_and_final_same_bytes': freeze['tested_and_final_same_bytes'],
+        'worker_tests_after_fix_or_final_format': freeze['tests_after_fix_or_final_format'],
+        'Q3A_and_Q3B_status': 'SOURCE_ONLY; this review cannot confer native qualification',
+        'Chain_original_head': stat['head'], 'Chain_original_tree': stat['tree'],
+        'body_identity_is_not_live_authority_or_counterfactual_truth': True,
+    },
+    'retained_lookup_limitations': [
+        'Old /tmp/hepta-dense-online-training-source-3f50-v1/worker24-actual path did not exist in this turn. No replacement remote task was launched.',
+        'native_passive_capture.rs was not the actual retained name; Cell supplied native_passive_output.rs and its final freeze identity.',
+        'core/src/tools/runtime.rs did not exist in the publication subset; actual ToolCallRuntime is in tools/parallel.rs and was read at explicit ranges.',
+        'No fresh full Git tree or entire workspace check was run; provenance uses the retained exact manifests above.',
+    ],
+}
+create(ROOT / 'SOURCE_READ_SCOPE.json', (json.dumps(result, ensure_ascii=False, indent=2) + '\n').encode())
+print(json.dumps({'sources': len(rows), 'full_bodies_read': result['entire_source_bodies_semantically_read'],
+                  'body_bytes_hashed': result['source_body_bytes_hashed'],
+                  'scope_sha256': hashlib.sha256((ROOT/'SOURCE_READ_SCOPE.json').read_bytes()).hexdigest()}))

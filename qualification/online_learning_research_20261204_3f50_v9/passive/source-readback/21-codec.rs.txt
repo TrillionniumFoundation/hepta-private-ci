@@ -1,0 +1,29 @@
+
+# SOURCE trillionnium/crates/trnm-data-availability/src/cell/q24_readout/codec.rs; ORIGINAL LINES 153-179
+153:     pub(super) fn evaluate(&self, input: &[i64; WIDTH], end: Instant) -> CellResultV1<Scores> {
+154:         require(input.iter().all(|v| (0..=Q).contains(v)), "Q24 local feature range")?;
+155:         let mut outputs = Vec::with_capacity(self.action_width + 2);
+156:         for (weights, bias) in self.weights_q24.chunks_exact(WIDTH).zip(&self.bias_q24) {
+157:             ordered_input::deadline(end)?;
+158:             let mut sum = i128::from(*bias).checked_mul(i128::from(Q))
+159:                 .ok_or(CellErrorV1::Invalid("Q24 arithmetic overflow"))?;
+160:             for (weight, value) in weights.iter().zip(input) {
+161:                 let term = i128::from(*weight).checked_mul(i128::from(*value))
+162:                     .ok_or(CellErrorV1::Invalid("Q24 arithmetic overflow"))?;
+163:                 sum = sum.checked_add(term).ok_or(CellErrorV1::Invalid("Q24 arithmetic overflow"))?;
+164:             }
+165:             let result = sum.checked_div(i128::from(Q))
+166:                 .and_then(|v| i64::try_from(v).ok())
+167:                 .ok_or(CellErrorV1::Invalid("Q24 arithmetic overflow"))?;
+168:             require((-MAX_ABS..=MAX_ABS).contains(&result), "Q24 original output range")?;
+169:             outputs.push(result);
+170:         }
+171:         let value = outputs[self.action_width];
+172:         let uncertainty = outputs[self.action_width + 1];
+173:         require(uncertainty >= 0, "Q24 original uncertainty range")?;
+174:         outputs.truncate(self.action_width);
+175:         ordered_input::deadline(end)?;
+176:         Ok(Scores { actions: outputs, value, uncertainty, abstain: uncertainty > self.abstain_threshold_q24 })
+177:     }
+178: }
+179: 

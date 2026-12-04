@@ -1,0 +1,111 @@
+{
+  "deliverables": [
+    "Own Chinese proof and bounded design",
+    "Exact-check script plus single result with identities and actual runtime",
+    "Primary read scope distinguishing historical construction from our restricted rule",
+    "Independent mathematical review when another agent is available"
+  ],
+  "derivations": [
+    "For fixed F0 and training rows, minimize ||Y-F0-G||_F^2+lambda||G||_F^2 over G in a column space; projection optimum and gain formula.",
+    "For nonzero residualized candidate v=(I-P)u, exact gain ||v^T(Y-F0)||_2^2/((1+lambda)||v||_2^2), and zero gain if v=0.",
+    "Invariance to arbitrary invertible coordinates, duplication and rescaling for the empirical prediction space; no global semantic equivalence inferred from equal sampled outputs.",
+    "Conditional residual contraction with an explicitly supplied weak feature oracle; finite dictionary work and no guarantee such an oracle exists for arbitrary data.",
+    "Rank/cost positive admission, communication cross-moments, QR storage and whole candidate search cost, independent acceptance and existing typed profile constraints."
+  ],
+  "exact_check": {
+    "candidate_bank": [
+      {
+        "formula": "max(0,2*x-2*y-1)",
+        "id": "a_hinge_x_minus_y"
+      },
+      {
+        "formula": "max(0,2*y-2*x-1)",
+        "id": "b_hinge_y_minus_x"
+      },
+      {
+        "formula": "max(0,2*x+2*y-3)",
+        "id": "c_sum_high"
+      },
+      {
+        "formula": "max(0,1-2*x-2*y)",
+        "id": "d_sum_low"
+      },
+      {
+        "formula": "x",
+        "id": "e_linear_x"
+      },
+      {
+        "formula": "y",
+        "id": "f_linear_y"
+      },
+      {
+        "formula": "3*a_hinge_x_minus_y",
+        "id": "z_duplicate_positive"
+      },
+      {
+        "formula": "-2*b_hinge_y_minus_x",
+        "id": "z_duplicate_negative"
+      }
+    ],
+    "cases": [
+      "Exact iterative projector optimum and independently computed rational normal-equation/pseudoinverse representation where full rank; compare gains with full objectives.",
+      "Original parameter ridge duplicate artifact versus function-penalty zero gain for duplicated constant feature.",
+      "Automatic training-only feature selection in declared bank; original plus reversed order / fixed nonzero per-feature rescaling; all candidate scans and feature calls counted.",
+      "Final actual predictions on all 16 predeclared withheld inputs; reported as bounded own arithmetic example, not external benchmark or teacher experiment.",
+      "Empirical alias counterexample: replace first hinge by itself+256*x*(1-x)*y*(1-y), identical at all 4 training rows, different at (3/32,3/32) and possibly fixed holdout; no hidden post-hoc tuning.",
+      "Fixed orthogonal residual contraction equality/check with gamma^2=1/4 and one rank-space novelty zero; report assumptions without empirical scaling claim."
+    ],
+    "deterministic_tie_break": "lexicographically smallest fixed feature id; gain calculated on training rows only",
+    "engine": "Python standard-library Fraction only",
+    "holdout_rows": 16,
+    "initial_basis": "constant 1",
+    "lambda": "1",
+    "maximum_executions": 1,
+    "maximum_growth_steps": 4,
+    "maximum_training_rows": 4,
+    "no_randomness": true,
+    "per_new_feature_cost": "1/8",
+    "targets": [
+      -1,
+      1,
+      1,
+      -1
+    ],
+    "training_rows": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "wall_timeout_seconds": 1,
+    "withheld_inputs": "Cartesian product {1/32,3/32,29/32,31/32}^2, label +1 iff x,y fall in different (<1/2,>1/2) groups; never used for selection or stopping"
+  },
+  "objective": "Construct a representation-invariant finite-sample growth rule that removes the prior ridge duplicate-feature gain artifact, selects actual nonlinear feature births without backpropagation, and explicitly exposes the residual search/generalization/caller limitations.",
+  "primary_scope": "Read original SCN and OMP sources for prior-art context only; do not import their universal/measurement theorems into the new empirical objective or claim replication.",
+  "prior_math": {
+    "cost_addendum_sha256": "24f7fba088dd87cc9d57cfe54df60bc2ba0d5bbc0ed87c382b9cc5db10b656d6",
+    "issue": "Parameter-isotropic ridge gives duplicate feature copies less effective regularization and apparent gain without expanding functions.",
+    "schur_report_sha256": "3be377af63d182cda53f64da634f9fe83b4d04c8e2beb4e34f4e852d66e481ac"
+  },
+  "prohibited": [
+    "Cargo, Rust compiler, rustfmt or project tests",
+    "GPU, model downloads, random search or persistent jobs",
+    "Changing current ridge profile/objective or granting production/reward authority",
+    "Reusing earlier tested sources as qualification for new math or code",
+    "Calling this a foundation model or universal no-BP speedup"
+  ],
+  "schema": "hepta.function-space-circuit-growth.plan.v1",
+  "status": "FROZEN_BEFORE_CHECK_SCRIPT_OR_EXECUTION"
+}

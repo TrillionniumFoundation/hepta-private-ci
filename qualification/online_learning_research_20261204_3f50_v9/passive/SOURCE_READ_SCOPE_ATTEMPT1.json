@@ -1,0 +1,11 @@
+{
+  "status": "METADATA_READ_SCOPE_SCRIPT_FAILED_NO_PROJECT_EXECUTION",
+  "script": "build_read_scope.py",
+  "exit_code": 1,
+  "error": "IndexError: list index out of range while generating requested source line excerpt",
+  "reason": "An earlier sed read requested an end line past EOF; sed accepted this, while the first metadata excerpt builder used a strict uncapped index.",
+  "partial_metadata_outputs_preserved": true,
+  "source_modified": false,
+  "finite_check_rerun": false,
+  "resolution": "Create an independent v2 metadata builder that records the actual EOF-clamped read range and accepts only byte-exact already-created metadata; never overwrite unknown or differing output."
+}

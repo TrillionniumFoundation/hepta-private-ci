@@ -1,0 +1,54 @@
+{
+  "schema": "passive-online-actual-local-decision-seam-readback-v1",
+  "source_base_scope_sha256": "1be65bdc04ee0f92363b08c1cca84b5980e05868de1a8198f3ca3eff89d6a4cc",
+  "additional_source_count": 2,
+  "additional_body_bytes_hashed": 153479,
+  "sources": [
+    {
+      "id": "S23",
+      "family": "worker-final-selected-source",
+      "repository_path": "codex-rs/core/src/stream_events_utils.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/core/src/stream_events_utils.rs",
+      "fixed_body": {
+        "git_blob": "ca345906db55104d0cec0eeaaa78a2a9d2036eff",
+        "git_mode": "100644",
+        "sha256": "0af87697224a1d6cb7930bcf0da6c914ee28c1e8e14a722f76d2b8841b509f1f",
+        "size": 20603
+      },
+      "read_full_body": false,
+      "read_ranges_inclusive": [
+        [
+          255,
+          380
+        ]
+      ],
+      "retained_read_scope": "source-readback/23-stream_events_utils.rs.txt",
+      "retained_sha256": "69a1565b0aa5a9cf518d97f7796552eadb806fbca6c391c218d7b8e38457b3c7",
+      "actual_caller": "handle_observed_output_item_done / handle_output_item_done_inner"
+    },
+    {
+      "id": "S24",
+      "family": "worker-final-selected-source",
+      "repository_path": "codex-rs/core/src/session/turn.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/core/src/session/turn.rs",
+      "fixed_body": {
+        "git_blob": "7436fbf50bb8d6c2f94c72267ff78c8cde86ea52",
+        "git_mode": "100644",
+        "sha256": "2e159e35215ac319b0a7a4708f98b9825645167c16fa64298f898b350a3b9571",
+        "size": 132876
+      },
+      "read_full_body": false,
+      "read_ranges_inclusive": [
+        [
+          1735,
+          1805
+        ]
+      ],
+      "retained_read_scope": "source-readback/24-turn.rs.txt",
+      "retained_sha256": "2c911d44f61c8a0766181aa5089f2db75786741fbd641f576ad8258f65bbf0f0",
+      "actual_caller": "run_sampling_request creates ToolCallRuntime"
+    }
+  ],
+  "native_execution": false,
+  "local_cell_decision_branch_present_claimed": false
+}

@@ -1,0 +1,671 @@
+{
+  "schema": "hepta.passive-to-online.actual-source-read-scope.v1",
+  "status": "SELECTED_EXACT_BODIES_AND_EXPLICIT_READ_RANGES_VERIFIED",
+  "source_count": 22,
+  "source_body_bytes_hashed": 808586,
+  "entire_source_bodies_semantically_read": 12,
+  "manifest_identities": [
+    {
+      "label": "worker-final-source-freeze",
+      "path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/FINAL_SOURCE_FREEZE.json",
+      "retained": "reference-identities/worker-final-source-freeze.json",
+      "size": 81781,
+      "sha256": "0d648bb569660d94dabe486c8e102131b13886a78938fc23e2fb7de5e8f9f8df",
+      "git_blob": "e98317f0d89e82922c5b7fe69affa85d2932d140"
+    },
+    {
+      "label": "q3a-source-identities",
+      "path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3a-prefmt-v1/SOURCE_IDENTITIES.json",
+      "retained": "reference-identities/q3a-source-identities.json",
+      "size": 6161,
+      "sha256": "1842ff2c561407c447c103277d279ca5dce6a5d867262ced662ec1613a8f6984",
+      "git_blob": "19dbbd670af80a17782c062ca0dc7b742bbd7b0e"
+    },
+    {
+      "label": "q3bv5-source-identities",
+      "path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3b-prefmt-v5/SOURCE_IDENTITIES.json",
+      "retained": "reference-identities/q3bv5-source-identities.json",
+      "size": 9361,
+      "sha256": "5e7617d7e99c5cf816e078320dd9b6268a1d3ba889bdd8c3c4d99dfcc9b0bc89",
+      "git_blob": "e53589f8e4992cf9e994b94d1aec3c7d9cf81c37"
+    },
+    {
+      "label": "statistical-source-readback",
+      "path": "/tmp/hepta-native-followup-3f50/statistical-utility-admission-v1/SOURCE_READBACK.json",
+      "retained": "reference-identities/statistical-source-readback.json",
+      "size": 21345,
+      "sha256": "a51119cbf4b790ba3c032e8d7c31bda8d99b8f73b0a3057fd0be902dd1ba2664",
+      "git_blob": "93adc4207a428ef8f3e6e111cb6c03bc5abe0b0c"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "family": "worker-final-selected-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/hepta-infer-worker-host/src/native_passive_output.rs",
+      "repository_path": "codex-rs/hepta-infer-worker-host/src/native_passive_output.rs",
+      "fixed_body": {
+        "size": 8218,
+        "sha256": "53c3cc4d790039d9a2e592cb9a76e8e5308a92fdb83408880b983780dd843702",
+        "git_blob": "d407c977a1b51fcbac79b0e3c90d297c6290dcbe"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          230
+        ]
+      ],
+      "source_lines": 230,
+      "semantic_role": "private live final-only projection; terminal observation cut",
+      "retained_read_scope": "source-readback/01-native_passive_output.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 8218,
+        "sha256": "53c3cc4d790039d9a2e592cb9a76e8e5308a92fdb83408880b983780dd843702",
+        "git_blob": "d407c977a1b51fcbac79b0e3c90d297c6290dcbe"
+      }
+    },
+    {
+      "id": "S02",
+      "family": "worker-final-selected-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/hepta-infer-worker-host/src/native_teacher_capture.rs",
+      "repository_path": "codex-rs/hepta-infer-worker-host/src/native_teacher_capture.rs",
+      "fixed_body": {
+        "size": 9267,
+        "sha256": "23f466c6eaf07022c2c64b252502544083b1b9d09176c725e14c42e2184e5cab",
+        "git_blob": "fb52dd2ee8ab1c59002ea846c4ab5b49a8d1917f"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": false,
+      "read_ranges_inclusive": [
+        [
+          1,
+          220
+        ]
+      ],
+      "source_lines": 276,
+      "semantic_role": "finite action schema and provenance; not value target",
+      "retained_read_scope": "source-readback/02-native_teacher_capture.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 8150,
+        "sha256": "ca1a35f1dd082a5f812da2117a6ae7402cc22d8d587e0a1535a54fcf6227cae5",
+        "git_blob": "62a27e943d5f49bebcc8d08baf1403d3bdd0c242"
+      }
+    },
+    {
+      "id": "S03",
+      "family": "worker-final-selected-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/hepta-infer-worker-host/src/native_cell_sample.rs",
+      "repository_path": "codex-rs/hepta-infer-worker-host/src/native_cell_sample.rs",
+      "fixed_body": {
+        "size": 4876,
+        "sha256": "fa62bcc08c6658459c9bb75c15c695003b704217b0e96efac248b75b36e80442",
+        "git_blob": "23f3f062edb92e631f86d1fb493d7442c7613fbc"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          123
+        ]
+      ],
+      "source_lines": 123,
+      "semantic_role": "current Replay to physical-row one-hot sample",
+      "retained_read_scope": "source-readback/03-native_cell_sample.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 4876,
+        "sha256": "fa62bcc08c6658459c9bb75c15c695003b704217b0e96efac248b75b36e80442",
+        "git_blob": "23f3f062edb92e631f86d1fb493d7442c7613fbc"
+      }
+    },
+    {
+      "id": "S04",
+      "family": "worker-final-selected-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+      "repository_path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+      "fixed_body": {
+        "size": 9769,
+        "sha256": "55b4177807c22a34e7ea70556c8afd4135e04662bc2ff0d78bf6d183b56e60d4",
+        "git_blob": "902cd8cab5693ef3409ed33ba74426ba72de8c75"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": false,
+      "read_ranges_inclusive": [
+        [
+          145,
+          222
+        ]
+      ],
+      "source_lines": 262,
+      "semantic_role": "durable settle before publication; uncertain dispatch is not replayed",
+      "retained_read_scope": "source-readback/04-native_run_control.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 3805,
+        "sha256": "c686a271f1d887f64685ccb4fca9c84f10b1f0e01c827b265d016b64089122db",
+        "git_blob": "677f475cb42e2e9dbcde4f5b8386d8133e259c76"
+      }
+    },
+    {
+      "id": "S05",
+      "family": "worker-final-selected-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "repository_path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "fixed_body": {
+        "size": 69752,
+        "sha256": "1f44d14b1278cc9633a5786ea66edfa774c054fdee789671bb8426c848c1e664",
+        "git_blob": "e50d2a1e6ecdf1e30657cc9035a47b3e9c750f03"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": false,
+      "read_ranges_inclusive": [
+        [
+          517,
+          580
+        ],
+        [
+          1050,
+          1220
+        ]
+      ],
+      "source_lines": 1641,
+      "semantic_role": "actual owner/terminal run path; approval refusal",
+      "retained_read_scope": "source-readback/05-native_app_server.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 11730,
+        "sha256": "4e73b06d17f931e870dbcef90f1756411a714671ed6271dca8de8c32129c9ebb",
+        "git_blob": "ecc7e9c708b4a41e3253c90f470de4b408f0f1bb"
+      }
+    },
+    {
+      "id": "S06",
+      "family": "worker-final-selected-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/core/src/visible_provider_capture.rs",
+      "repository_path": "codex-rs/core/src/visible_provider_capture.rs",
+      "fixed_body": {
+        "size": 18984,
+        "sha256": "515e4575022ab492328209cadd55fe83e4e09385fb595ef8f1bcea6b4fe98cfd",
+        "git_blob": "0411f58826d062ca1acf95960fb6af5583e6ee92"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          541
+        ]
+      ],
+      "source_lines": 541,
+      "semantic_role": "typed submitted input plus final answer; encoded body hash and volatile capture",
+      "retained_read_scope": "source-readback/06-visible_provider_capture.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 18984,
+        "sha256": "515e4575022ab492328209cadd55fe83e4e09385fb595ef8f1bcea6b4fe98cfd",
+        "git_blob": "0411f58826d062ca1acf95960fb6af5583e6ee92"
+      }
+    },
+    {
+      "id": "S07",
+      "family": "worker-final-selected-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/core/src/visible_provider_input.rs",
+      "repository_path": "codex-rs/core/src/visible_provider_input.rs",
+      "fixed_body": {
+        "size": 3415,
+        "sha256": "176c717014a0cb3362d701b5e152a05fcfd17e344fcb3757d26a497e9c8b7eaf",
+        "git_blob": "61f23383b7e851b7afa066ecf8891cb5edda13e5"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          100
+        ]
+      ],
+      "source_lines": 100,
+      "semantic_role": "private source from actual UserInput caller",
+      "retained_read_scope": "source-readback/07-visible_provider_input.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 3415,
+        "sha256": "176c717014a0cb3362d701b5e152a05fcfd17e344fcb3757d26a497e9c8b7eaf",
+        "git_blob": "61f23383b7e851b7afa066ecf8891cb5edda13e5"
+      }
+    },
+    {
+      "id": "S08",
+      "family": "worker-final-selected-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/core/src/visible_provider_tool_input.rs",
+      "repository_path": "codex-rs/core/src/visible_provider_tool_input.rs",
+      "fixed_body": {
+        "size": 2532,
+        "sha256": "5c516c5a47387016b9abb966ebad9950198b7ff8679d1cb2f80a3de51bd3e72b",
+        "git_blob": "9770295a2de44394b97b6d79435b2cdf40df382e"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          76
+        ]
+      ],
+      "source_lines": 76,
+      "semantic_role": "same live owner input snapshot handoff",
+      "retained_read_scope": "source-readback/08-visible_provider_tool_input.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 2532,
+        "sha256": "5c516c5a47387016b9abb966ebad9950198b7ff8679d1cb2f80a3de51bd3e72b",
+        "git_blob": "9770295a2de44394b97b6d79435b2cdf40df382e"
+      }
+    },
+    {
+      "id": "S09",
+      "family": "worker-final-selected-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/core/src/provider_tool_capture.rs",
+      "repository_path": "codex-rs/core/src/provider_tool_capture.rs",
+      "fixed_body": {
+        "size": 14145,
+        "sha256": "5f7140ce7b6e3ec2d212059426d718423cf740f6961af7264823e1dd25114e5c",
+        "git_blob": "025ebfb0361dd9ccdbd2aaf015f9e3ef4f706725"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          410
+        ]
+      ],
+      "source_lines": 410,
+      "semantic_role": "same-channel provider/tool relation; independent terminal observations",
+      "retained_read_scope": "source-readback/09-provider_tool_capture.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 14145,
+        "sha256": "5f7140ce7b6e3ec2d212059426d718423cf740f6961af7264823e1dd25114e5c",
+        "git_blob": "025ebfb0361dd9ccdbd2aaf015f9e3ef4f706725"
+      }
+    },
+    {
+      "id": "S10",
+      "family": "worker-final-selected-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/core/src/provider_tool_slot.rs",
+      "repository_path": "codex-rs/core/src/provider_tool_slot.rs",
+      "fixed_body": {
+        "size": 7426,
+        "sha256": "163940ffc3e54ff0e88a1ec5864b269aed7a23d2ebe11b2026d0dc269e7d930a",
+        "git_blob": "01e4a835f34c7ab3200c0be5ae48a621cce00aa2"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          233
+        ]
+      ],
+      "source_lines": 233,
+      "semantic_role": "slot lifecycle and exact structured dispatch binding",
+      "retained_read_scope": "source-readback/10-provider_tool_slot.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 7426,
+        "sha256": "163940ffc3e54ff0e88a1ec5864b269aed7a23d2ebe11b2026d0dc269e7d930a",
+        "git_blob": "01e4a835f34c7ab3200c0be5ae48a621cce00aa2"
+      }
+    },
+    {
+      "id": "S11",
+      "family": "worker-final-selected-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/core/src/tool_attempt_capture.rs",
+      "repository_path": "codex-rs/core/src/tool_attempt_capture.rs",
+      "fixed_body": {
+        "size": 14840,
+        "sha256": "095fac8e00153f4934c463b4262e24032b1964ef3addc5eaa07efb029e23cca9",
+        "git_blob": "565236979f1ba97dd259c92c1e1c5a8b422d49b6"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          405
+        ]
+      ],
+      "source_lines": 405,
+      "semantic_role": "actual handler stages and policy terminal state; no inferred effects",
+      "retained_read_scope": "source-readback/11-tool_attempt_capture.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 14840,
+        "sha256": "095fac8e00153f4934c463b4262e24032b1964ef3addc5eaa07efb029e23cca9",
+        "git_blob": "565236979f1ba97dd259c92c1e1c5a8b422d49b6"
+      }
+    },
+    {
+      "id": "S12",
+      "family": "worker-final-selected-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/core/src/tools/router.rs",
+      "repository_path": "codex-rs/core/src/tools/router.rs",
+      "fixed_body": {
+        "size": 10902,
+        "sha256": "6366e33e5cb7c1986a0471856dae84b356f94931d4001382531afeeb5bc830e1",
+        "git_blob": "ed8970480a8032e1b76a916338484a5c208793ff"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": false,
+      "read_ranges_inclusive": [
+        [
+          200,
+          340
+        ]
+      ],
+      "source_lines": 340,
+      "semantic_role": "actual dispatch and observation attachment",
+      "retained_read_scope": "source-readback/12-router.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 5303,
+        "sha256": "695d42865527d84c95f75d513d73039a26874ffe5895927f588e1ffffd6d713c",
+        "git_blob": "ce540a17a4d1198388eb2c6a357012a4c9f32531"
+      }
+    },
+    {
+      "id": "S13",
+      "family": "worker-final-selected-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/core/src/tools/parallel.rs",
+      "repository_path": "codex-rs/core/src/tools/parallel.rs",
+      "fixed_body": {
+        "size": 78601,
+        "sha256": "7ee533e298145fef07e90f5a2ba279d482eb73c9c3f51998601c7ad67fde2238",
+        "git_blob": "1dc9a3010a3a7ecd5d06fed146c0da88971e9688"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": false,
+      "read_ranges_inclusive": [
+        [
+          35,
+          378
+        ],
+        [
+          385,
+          505
+        ]
+      ],
+      "source_lines": 1901,
+      "semantic_role": "real ToolCallRuntime path; cancellation/unknown remains fenced",
+      "retained_read_scope": "source-readback/13-parallel.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 23488,
+        "sha256": "bd27d76593b43c89809255a4e17eba0b3c264ac35a3994ad0b62363adea4366f",
+        "git_blob": "94db7cb3611b91a04bdc969aec4eb4086ac1a33d"
+      }
+    },
+    {
+      "id": "S14",
+      "family": "worker-final-selected-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/core/src/tools/registry.rs",
+      "repository_path": "codex-rs/core/src/tools/registry.rs",
+      "fixed_body": {
+        "size": 42011,
+        "sha256": "f9ae76a74118b19fb1b3e0e8f631b85b482a4ecb0a16abf52dd6015141c9eded",
+        "git_blob": "6b41dcd04bf2e18eaa6972955aa777531492a020"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": false,
+      "read_ranges_inclusive": [
+        [
+          535,
+          800
+        ]
+      ],
+      "source_lines": 1108,
+      "semantic_role": "original admission, hooks and authorization before actual handler",
+      "retained_read_scope": "source-readback/14-registry.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 13077,
+        "sha256": "b0a986c44869d5f18dd9f0b91f0594ea26c536f2c4f4c01ef56e510fc860e383",
+        "git_blob": "eccdf015c93f2776e5350d15a28ebe4f5691da0a"
+      }
+    },
+    {
+      "id": "S15",
+      "family": "worker-final-selected-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/core/src/session/mod.rs",
+      "repository_path": "codex-rs/core/src/session/mod.rs",
+      "fixed_body": {
+        "size": 216327,
+        "sha256": "e5546021ebc206c7a046fc5e0262fca28ae560597a03ccff2271857f201013b3",
+        "git_blob": "4e53a197f3e5dffb4c974d91cf87a9effb883687"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": false,
+      "read_ranges_inclusive": [
+        [
+          5231,
+          5273
+        ]
+      ],
+      "source_lines": 5429,
+      "semantic_role": "original host UserInput record/emit caller",
+      "retained_read_scope": "source-readback/15-mod.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 2219,
+        "sha256": "601db12503fef956654ada8c8e60d8b7ec33534f136162d2f581da536e21fa4f",
+        "git_blob": "409f9258db71b4b06645ea959160d06e846f9472"
+      }
+    },
+    {
+      "id": "S16",
+      "family": "worker-final-selected-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted/actual/codex-rs/core/src/client.rs",
+      "repository_path": "codex-rs/core/src/client.rs",
+      "fixed_body": {
+        "size": 168403,
+        "sha256": "99b939201f434fcc40f3cad5bd9e84b4d540cd292a39b20b02491acd88499768",
+        "git_blob": "9c780f5e36e8946b66c07d16bd206641cff0d8e6"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": false,
+      "read_ranges_inclusive": [
+        [
+          2040,
+          2090
+        ],
+        [
+          3150,
+          3325
+        ]
+      ],
+      "source_lines": 4114,
+      "semantic_role": "Allow admission and ACK/observer/cancellation publication cut",
+      "retained_read_scope": "source-readback/16-client.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 11851,
+        "sha256": "c7777e3397d636cf518e46c15c9680c14da3d2528f950534e2c88ad01babf98f",
+        "git_blob": "e44319b2ae71c9b126fd9ffd5b9bd18558913976"
+      }
+    },
+    {
+      "id": "S17",
+      "family": "Q3A-source-only",
+      "source_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3a-prefmt-v1/source/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "repository_path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "fixed_body": {
+        "size": 21390,
+        "sha256": "1cfcbcf492e2cd42d496e456df7d9e252ab787ad8001505296d96b5c7590904f",
+        "git_blob": "cb5379a41b19f8c6c3244f5857bced5883fff242"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          530
+        ]
+      ],
+      "source_lines": 530,
+      "semantic_role": "Q3A private observed turn; scope limits and successful durable publication",
+      "retained_read_scope": "source-readback/17-native_turn_capture.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 21390,
+        "sha256": "1cfcbcf492e2cd42d496e456df7d9e252ab787ad8001505296d96b5c7590904f",
+        "git_blob": "cb5379a41b19f8c6c3244f5857bced5883fff242"
+      }
+    },
+    {
+      "id": "S18",
+      "family": "Q3A-source-only",
+      "source_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3a-prefmt-v1/source/codex-rs/hepta-infer-worker-host/src/native_cell_training.rs",
+      "repository_path": "codex-rs/hepta-infer-worker-host/src/native_cell_training.rs",
+      "fixed_body": {
+        "size": 17193,
+        "sha256": "eb4da122e1c7492b2cac848aa965711ffe45bfa0420b591d7773ee81927f5ea8",
+        "git_blob": "271d504c6da7ed40adde4f65db58bee4a4cb9b35"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          352
+        ]
+      ],
+      "source_lines": 352,
+      "semantic_role": "Q3A bounded 32-row actual source material and independent current-use reads",
+      "retained_read_scope": "source-readback/18-native_cell_training.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 17193,
+        "sha256": "eb4da122e1c7492b2cac848aa965711ffe45bfa0420b591d7773ee81927f5ea8",
+        "git_blob": "271d504c6da7ed40adde4f65db58bee4a4cb9b35"
+      }
+    },
+    {
+      "id": "S19",
+      "family": "Q3A-source-only",
+      "source_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3a-prefmt-v1/source/codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs",
+      "repository_path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs",
+      "fixed_body": {
+        "size": 12924,
+        "sha256": "81085d8b37765662c94d4b6259c0305be86b278b0d305078085f8d33a61c4b19",
+        "git_blob": "17e6c69fdde47ca41238093d1dbdbbbf3a512fe9"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          266
+        ]
+      ],
+      "source_lines": 266,
+      "semantic_role": "Q3A two-task executor, original journal, cancellation and unknown readback",
+      "retained_read_scope": "source-readback/19-native_cell_training_owner.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 12924,
+        "sha256": "81085d8b37765662c94d4b6259c0305be86b278b0d305078085f8d33a61c4b19",
+        "git_blob": "17e6c69fdde47ca41238093d1dbdbbbf3a512fe9"
+      }
+    },
+    {
+      "id": "S20",
+      "family": "Q3B-v5-source-only",
+      "source_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3b-prefmt-v5/composed-source/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/selected.rs",
+      "repository_path": "trillionnium/crates/trnm-data-availability/src/cell/q24_readout/selected.rs",
+      "fixed_body": {
+        "size": 8149,
+        "sha256": "e76a0777adf57abbb0911631453843a14ee578f4ff3164a98530bfce71fbb5e8",
+        "git_blob": "b559588071b801a2a88e2c40a5b0c91da169aeab"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": true,
+      "read_ranges_inclusive": [
+        [
+          1,
+          160
+        ]
+      ],
+      "source_lines": 160,
+      "semantic_role": "actual selected owner plus read-only cache; numerical observation not dispatch",
+      "retained_read_scope": "source-readback/20-selected.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 8149,
+        "sha256": "e76a0777adf57abbb0911631453843a14ee578f4ff3164a98530bfce71fbb5e8",
+        "git_blob": "b559588071b801a2a88e2c40a5b0c91da169aeab"
+      }
+    },
+    {
+      "id": "S21",
+      "family": "Q3B-v5-source-only",
+      "source_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3b-prefmt-v5/composed-source/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/codec.rs",
+      "repository_path": "trillionnium/crates/trnm-data-availability/src/cell/q24_readout/codec.rs",
+      "fixed_body": {
+        "size": 9542,
+        "sha256": "c7e06abc5639037b44a603f6f6bb6aed729524296a1bd9e57fc26a4e75ec8402",
+        "git_blob": "68762eff41e08e07c8bc67a9156abcf11232b70f"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": false,
+      "read_ranges_inclusive": [
+        [
+          153,
+          179
+        ]
+      ],
+      "source_lines": 205,
+      "semantic_role": "action logits/value/uncertainty and threshold; no argmax dispatch",
+      "retained_read_scope": "source-readback/21-codec.rs.txt",
+      "retained_read_scope_identity": {
+        "size": 1806,
+        "sha256": "622dee1340e642303f1d2e8f6ff922abd5b235bfcd2f39e93bb0b4daf3f58566",
+        "git_blob": "9cc78dac8a58c3a9c4815d7ab317939cab536121"
+      }
+    },
+    {
+      "id": "S22",
+      "family": "Chain-7f582-retained-source",
+      "source_path": "/tmp/hepta-native-followup-3f50/statistical-utility-admission-v1/reference-source/scripts/dev_circuit_evaluation.py",
+      "repository_path": "scripts/dev_circuit_evaluation.py",
+      "fixed_body": {
+        "size": 59920,
+        "sha256": "9d915432ba0da831147aa22f08a404ceeee1d993818a294b969c0e825a22640f",
+        "git_blob": "cf1631729f403473ba995e0bab341621abd25f9f"
+      },
+      "git_mode_from_manifest": "100644",
+      "read_full_body": false,
+      "read_ranges_inclusive": [
+        [
+          424,
+          483
+        ],
+        [
+          730,
+          852
+        ]
+      ],
+      "source_lines": 988,
+      "semantic_role": "actual paired row/source/token dedup and bounded verifier replay scope",
+      "retained_read_scope": "source-readback/22-dev_circuit_evaluation.py.txt",
+      "retained_read_scope_identity": {
+        "size": 12512,
+        "sha256": "3ba26a3bc2b8f11876c7cabccbd40d789655b87bb53091e1b6bd0ef6060bf5dd",
+        "git_blob": "e97ab1bbca642ee5de89b6e33a88afbefc8299e7"
+      }
+    }
+  ],
+  "qualifications": {
+    "new_project_or_model_execution": false,
+    "whole_repository_semantic_review": false,
+    "single_combined_native_qualification_claimed_for_these_families": false,
+    "worker_freeze_scope_exact": "Complete original worker package on the composite tested source, followed by original fix/final-format. No claim that all 102 candidate paths received their own package tests.",
+    "worker_tested_and_final_same_bytes": false,
+    "worker_tests_after_fix_or_final_format": false,
+    "Q3A_and_Q3B_status": "SOURCE_ONLY; this review cannot confer native qualification",
+    "Chain_original_head": "7f582fad85d708526a0eb406c35de3378f39e8be",
+    "Chain_original_tree": "c8efb89d81be2ddd04ad6d6f586ebc33e5b00d9f",
+    "body_identity_is_not_live_authority_or_counterfactual_truth": true
+  },
+  "retained_lookup_limitations": [
+    "Old /tmp/hepta-dense-online-training-source-3f50-v1/worker24-actual path did not exist in this turn. No replacement remote task was launched.",
+    "native_passive_capture.rs was not the actual retained name; Cell supplied native_passive_output.rs and its final freeze identity.",
+    "core/src/tools/runtime.rs did not exist in the publication subset; actual ToolCallRuntime is in tools/parallel.rs and was read at explicit ranges.",
+    "No fresh full Git tree or entire workspace check was run; provenance uses the retained exact manifests above."
+  ]
+}

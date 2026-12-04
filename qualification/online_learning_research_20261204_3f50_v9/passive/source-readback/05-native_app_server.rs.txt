@@ -1,0 +1,239 @@
+
+# SOURCE codex-rs/hepta-infer-worker-host/src/native_app_server.rs; ORIGINAL LINES 517-580
+517:     async fn run_once(
+518:         &self,
+519:         control: &mut DurableInferenceControl,
+520:         request_id: &str,
+521:         prompt: String,
+522:         context_query: Option<String>,
+523:         intelligence: Option<&NativeIntelligenceRunBinding>,
+524:         cancellation: &CancellationToken,
+525:         pending_capture: &mut Option<PendingNativeTurn>,
+526:     ) -> Result<NativeRunOutput> {
+527:         if prompt.is_empty() || prompt.len() > MAX_PROMPT_BYTES {
+528:             return Err("prompt must contain 1..32768 bytes".into());
+529:         }
+530:         if cancellation.is_cancelled() {
+531:             return Err("cancelled before admission".into());
+532:         }
+533:         let owner = AgentdClient::new(
+534:             self.config.agentd_socket.clone(),
+535:             self.config.agent_id.clone(),
+536:             self.config.generation,
+537:         )?;
+538:         let health = owner.health().await?;
+539:         if !health.ready || health.fenced {
+540:             return Err("Agent is not ready".into());
+541:         }
+542:         if context_query.is_some() {
+543:             let capabilities = owner.capabilities().await?;
+544:             let supports_revalidation = capabilities.capabilities.iter().any(|capability| {
+545:                 capability.id == COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY && capability.major == 1
+546:             });
+547:             if !supports_revalidation {
+548:                 return Err(
+549:                     "owning Agent does not support final-use cognitive revalidation".into(),
+550:                 );
+551:             }
+552:         }
+553:         let intelligence_handoff = match intelligence {
+554:             Some(binding) => Some(require_intelligence_handoff(&owner, binding).await?),
+555:             None => None,
+556:         };
+557:         let mut intelligence_revision = intelligence_handoff.map(|handoff| handoff.revision);
+558:         let ingress = owner.session_ingress().await?;
+559:         let ingress_socket_path = ingress.socket_path;
+560:         let socket_path = AbsolutePathBuf::from_absolute_path(ingress_socket_path.clone())?;
+561:         let mut client = timeout(
+562:             RPC_TIMEOUT,
+563:             RemoteAppServerClient::connect_with_bounded_events(
+564:                 RemoteAppServerConnectArgs {
+565:                     endpoint: RemoteAppServerEndpoint::UnixSocket { socket_path },
+566:                     client_name: "hepta-infer-worker".to_string(),
+567:                     client_version: env!("CARGO_PKG_VERSION").to_string(),
+568:                     experimental_api: true,
+569:                     mcp_server_openai_form_elicitation: false,
+570:                     opt_out_notification_methods: Vec::new(),
+571:                     channel_capacity: 32,
+572:                 },
+573:                 /*event_channel_capacity*/ 256,
+574:             ),
+575:         )
+576:         .await??;
+577:         let codex_home = client
+578:             .codex_home()
+579:             .ok_or("App Server initialize response omitted codex home")?
+580:             .to_string();
+
+# SOURCE codex-rs/hepta-infer-worker-host/src/native_app_server.rs; ORIGINAL LINES 1050-1220
+1050:                     )
+1051:                     .await
+1052:             {
+1053:                 intelligence_revision = Some(cancelled.receipt.revision);
+1054:             }
+1055:             // Persist cancellation intent, but still interrupt if that write
+1056:             // fails. A failed journal write fences later admission/settlement.
+1057:             // Commit observed authority loss before waiting for interruption:
+1058:             // a process crash must not erase it from a later settlement.
+1059:             let loss_recorded =
+1060:                 if matches!(output.owner_authority, NativeOwnerAuthority::Lost { .. }) {
+1061:                     control
+1062:                         .settle_native(request_id, output.clone())
+1063:                         .map(|_| ())
+1064:                 } else {
+1065:                     Ok(())
+1066:                 };
+1067:             let cancel_recorded = control.cancel_native(request_id);
+1068:             interrupt(&mut client, &output).await;
+1069:             let grace = CancellationToken::new();
+1070:             let _ = self
+1071:                 .observe(
+1072:                     &mut client,
+1073:                     &mut output,
+1074:                     Instant::now() + INTERRUPT_GRACE,
+1075:                     &grace,
+1076:                     /*owner*/ None,
+1077:                     &binding,
+1078:                 )
+1079:                 .await;
+1080:             loss_recorded?;
+1081:             cancel_recorded?;
+1082:             if !output.terminal_observed
+1083:                 && let (Some(binding), Some(revision)) = (intelligence, intelligence_revision)
+1084:                 && let Err(error) = owner
+1085:                     .run_observe_terminal(
+1086:                         binding.run_id.clone(),
+1087:                         revision,
+1088:                         AgentRunPhase::Indeterminate,
+1089:                         /*terminal_observed*/ false,
+1090:                     )
+1091:                     .await
+1092:             {
+1093:                 let note = format!("Agentd indeterminate reconciliation required: {error}");
+1094:                 output.stop_reason = Some(append_stop_reason(output.stop_reason.take(), note));
+1095:             }
+1096:         }
+1097:         if output.terminal_observed {
+1098:             let _ = timeout(
+1099:                 RPC_TIMEOUT,
+1100:                 client.request(ClientRequest::ThreadUnsubscribe {
+1101:                     request_id: RequestId::Integer(4),
+1102:                     params: ThreadUnsubscribeParams {
+1103:                         thread_id: output.thread_id.clone(),
+1104:                     },
+1105:                 }),
+1106:             )
+1107:             .await;
+1108:         }
+1109:         let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+1110:         if output.terminal_observed {
+1111:             // Even if select! saw Completed before a ready health tick, verify
+1112:             // this exact owner again unless already lost. Grace observes facts and
+1113:             // cannot restore authority lost earlier in the run.
+1114:             let _ = verify_owner_health(&mut output, owner.health(), Instant::now() + RPC_TIMEOUT)
+1115:                 .await;
+1116:             downgrade_for_owner_loss(&mut output);
+1117:             if let (Some(binding), Some(revision)) = (intelligence, intelligence_revision)
+1118:                 && let Err(error) =
+1119:                     commit_intelligence_terminal(&owner, binding, revision, &output).await
+1120:             {
+1121:                 let note = format!("Agentd terminal reconciliation required: {error}");
+1122:                 output.stop_reason = Some(append_stop_reason(output.stop_reason.take(), note));
+1123:             }
+1124:         }
+1125:         // Only a fresh terminal from this physical call can be published.
+1126:         // run_bound publishes it after the original durable settlement succeeds.
+1127:         if output.succeeded()
+1128:             && let Ok(Some((event, teacher_answer, passive_answer))) = result
+1129:         {
+1130:             *pending_capture = Some(PendingNativeTurn {
+1131:                 payload: turn_payload,
+1132:                 binding,
+1133:                 event,
+1134:                 teacher_answer,
+1135:                 passive_answer,
+1136:                 plain_without_cognitive_context,
+1137:             });
+1138:         }
+1139:         Ok(output)
+1140:     }
+1141: 
+1142:     async fn observe(
+1143:         &self,
+1144:         client: &mut RemoteAppServerClient,
+1145:         output: &mut NativeRunOutput,
+1146:         deadline: Instant,
+1147:         cancellation: &CancellationToken,
+1148:         owner: Option<&AgentdClient>,
+1149:         binding: &CodexTurnBinding,
+1150:     ) -> std::result::Result<Option<ObservedTerminal>, String> {
+1151:         let mut teacher = self
+1152:             .observation_owner
+1153:             .as_ref()
+1154:             .and_then(|owner| owner.teacher_profile())
+1155:             .map(TeacherAnswerCapture::new);
+1156:         let mut passive = self
+1157:             .observation_owner
+1158:             .as_ref()
+1159:             .filter(|owner| owner.passive_visible_enabled())
+1160:             .map(|_| PassiveAnswerCapture::new());
+1161:         let mut health_tick = tokio::time::interval(Duration::from_millis(500));
+1162:         loop {
+1163:             let event = tokio::select! {
+1164:                 _ = cancellation.cancelled() => return Err(LOCAL_CANCELLED.to_string()),
+1165:                 _ = health_tick.tick(), if owner.is_some() => {
+1166:                     if let Some(owner) = owner {
+1167:                         verify_owner_health(output, owner.health(), deadline).await?;
+1168:                     }
+1169:                     continue;
+1170:                 },
+1171:                 event = timeout_at(deadline, client.next_observed_event()) => event
+1172:                     .map_err(|_| LOCAL_DEADLINE_ELAPSED.to_string())?
+1173:                     .ok_or_else(|| "provider event stream ended".to_string())?,
+1174:             };
+1175:             match event.event() {
+1176:                 AppServerEvent::ServerNotification(_) => {
+1177:                     if let Some(teacher) = &mut teacher {
+1178:                         teacher.observe(&event, binding);
+1179:                     }
+1180:                     if let Some(passive) = &mut passive {
+1181:                         passive.observe(&event, binding);
+1182:                     }
+1183:                     if observe_event(output, &event, binding)? {
+1184:                         return Ok(self.observation_owner.as_ref().map(|_| {
+1185:                             (
+1186:                                 event,
+1187:                                 teacher.and_then(TeacherAnswerCapture::finish),
+1188:                                 passive.and_then(PassiveAnswerCapture::finish),
+1189:                             )
+1190:                         }));
+1191:                     }
+1192:                 }
+1193:                 AppServerEvent::ServerRequest(request) => {
+1194:                     // Inference does not grant tool/approval authority.
+1195:                     timeout_at(
+1196:                         deadline,
+1197:                         client.reject_server_request(
+1198:                             request.id().clone(),
+1199:                             JSONRPCErrorError {
+1200:                                 code: -32000,
+1201:                                 message: "native inference worker does not grant approvals"
+1202:                                     .to_string(),
+1203:                                 data: None,
+1204:                             },
+1205:                         ),
+1206:                     )
+1207:                     .await
+1208:                     .map_err(|_| "approval rejection timed out".to_string())?
+1209:                     .map_err(|error| error.to_string())?;
+1210:                 }
+1211:                 AppServerEvent::Lagged { .. } => return Err("provider events lost".to_string()),
+1212:                 AppServerEvent::Disconnected { message } => return Err(message.clone()),
+1213:             }
+1214:         }
+1215:     }
+1216: }
+1217: 
+1218: fn final_use_binding(
+1219:     agent_id: &AgentId,
+1220:     intent: &CodexOperationIntent,

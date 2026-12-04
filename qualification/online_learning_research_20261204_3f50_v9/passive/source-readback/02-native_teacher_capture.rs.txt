@@ -1,0 +1,222 @@
+
+# SOURCE codex-rs/hepta-infer-worker-host/src/native_teacher_capture.rs; ORIGINAL LINES 1-220
+1: //! Optional finite-action labels from this worker's actual visible final answer.
+2: //! This is transport provenance, not teacher correctness, a signed training row,
+3: //! hidden reasoning, complete tool trajectories or a current use permission.
+4: 
+5: use std::collections::BTreeSet;
+6: use std::sync::Arc;
+7: 
+8: use codex_app_server_client::AppServerEvent;
+9: use codex_app_server_client::RemoteAppServerObservedEvent;
+10: use codex_app_server_protocol::ServerNotification;
+11: use codex_app_server_protocol::ThreadItem;
+12: use codex_hepta_codex_adapter::adapt_observed_event;
+13: use codex_hepta_types::AuthorityPosture;
+14: use codex_hepta_types::Digest32;
+15: use codex_hepta_types::StableId;
+16: use serde::Deserialize;
+17: use serde_json::Value;
+18: 
+19: use super::CodexTurnBinding;
+20: use super::Result;
+21: 
+22: /// Ordered 2..=16 actions frozen before admission and the physical turn/start.
+23: /// IDs use at most 32 ASCII identifier bytes, keeping the schema below 1 KiB.
+24: #[derive(Clone, Debug)]
+25: pub struct NativeTeacherProfileV1 {
+26:     actions: Vec<StableId>,
+27:     schema: Value,
+28:     digest: Digest32,
+29: }
+30: 
+31: impl NativeTeacherProfileV1 {
+32:     pub fn new(actions: Vec<StableId>) -> Result<Self> {
+33:         if !(2..=16).contains(&actions.len())
+34:             || actions.iter().collect::<BTreeSet<_>>().len() != actions.len()
+35:             || actions.iter().any(|id| {
+36:                 id.as_str().len() > 32
+37:                     || !id.as_str().bytes().all(|byte| {
+38:                         byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'-' | b'.')
+39:                     })
+40:             })
+41:         {
+42:             return Err("invalid native teacher action profile".into());
+43:         }
+44:         let schema = serde_json::json!({
+45:             "type": "object",
+46:             "properties": {"action_id": {"type": "string", "enum": actions.iter().map(StableId::as_str).collect::<Vec<_>>() }},
+47:             "required": ["action_id"],
+48:             "additionalProperties": false,
+49:         });
+50:         let digest = Digest32::of_parts(&[
+51:             b"hepta.native.teacher-profile.v1\0",
+52:             &serde_json::to_vec(&schema)?,
+53:         ]);
+54:         Ok(Self {
+55:             actions,
+56:             schema,
+57:             digest,
+58:         })
+59:     }
+60: 
+61:     pub fn action_ids(&self) -> &[StableId] {
+62:         &self.actions
+63:     }
+64:     pub fn digest(&self) -> Digest32 {
+65:         self.digest
+66:     }
+67:     pub(super) fn output_schema(&self) -> &Value {
+68:         &self.schema
+69:     }
+70: }
+71: 
+72: /// Privately created only after the original successful durable native settle.
+73: /// The action is the external visible answer, never the earlier policy Decision.
+74: #[derive(Clone, Debug)]
+75: pub struct NativeVisibleTeacherAnswerV1 {
+76:     profile_digest: Digest32,
+77:     request_digest: Digest32,
+78:     terminal_correlation_digest: Digest32,
+79:     item_id: StableId,
+80:     action_id: StableId,
+81:     message_payload: Arc<[u8]>,
+82:     digest: Digest32,
+83: }
+84: 
+85: impl NativeVisibleTeacherAnswerV1 {
+86:     pub fn profile_digest(&self) -> Digest32 {
+87:         self.profile_digest
+88:     }
+89:     pub fn request_digest(&self) -> Digest32 {
+90:         self.request_digest
+91:     }
+92:     pub fn terminal_correlation_digest(&self) -> Digest32 {
+93:         self.terminal_correlation_digest
+94:     }
+95:     pub fn item_id(&self) -> &StableId {
+96:         &self.item_id
+97:     }
+98:     pub fn action_id(&self) -> &StableId {
+99:         &self.action_id
+100:     }
+101:     /// Bounded exact visible projection: thread, turn, item, phase, text, time.
+102:     /// Other item metadata and intermediate deltas are deliberately not claimed.
+103:     pub fn message_payload(&self) -> &[u8] {
+104:         &self.message_payload
+105:     }
+106:     pub fn digest(&self) -> Digest32 {
+107:         self.digest
+108:     }
+109:     pub fn authority(&self) -> AuthorityPosture {
+110:         AuthorityPosture::DENY_ALL
+111:     }
+112: }
+113: 
+114: #[derive(Deserialize)]
+115: #[serde(deny_unknown_fields)]
+116: struct VisibleChoice {
+117:     action_id: String,
+118: }
+119: 
+120: pub(super) struct PendingTeacherAnswer {
+121:     profile_digest: Digest32,
+122:     item_id: StableId,
+123:     action_id: StableId,
+124:     message_payload: Vec<u8>,
+125: }
+126: 
+127: impl PendingTeacherAnswer {
+128:     pub(super) fn bytes(&self) -> usize {
+129:         self.message_payload.len()
+130:     }
+131: 
+132:     pub(super) fn settle(
+133:         self,
+134:         profile: &NativeTeacherProfileV1,
+135:         request_digest: Digest32,
+136:         terminal_correlation_digest: Digest32,
+137:     ) -> Result<NativeVisibleTeacherAnswerV1> {
+138:         if self.profile_digest != profile.digest() {
+139:             return Err("native teacher profile changed before capture".into());
+140:         }
+141:         let digest = Digest32::of_parts(&[
+142:             b"hepta.native.visible-teacher-answer.v1\0",
+143:             self.profile_digest.as_array(),
+144:             request_digest.as_array(),
+145:             terminal_correlation_digest.as_array(),
+146:             Digest32::of_bytes(&self.message_payload).as_array(),
+147:         ]);
+148:         Ok(NativeVisibleTeacherAnswerV1 {
+149:             profile_digest: self.profile_digest,
+150:             request_digest,
+151:             terminal_correlation_digest,
+152:             item_id: self.item_id,
+153:             action_id: self.action_id,
+154:             message_payload: Arc::from(self.message_payload),
+155:             digest,
+156:         })
+157:     }
+158: }
+159: 
+160: /// Local to one physical observation loop. Invalid or duplicate final messages
+161: /// suppress the optional label without changing the ordinary model result.
+162: pub(super) struct TeacherAnswerCapture<'a> {
+163:     profile: &'a NativeTeacherProfileV1,
+164:     answer: Option<PendingTeacherAnswer>,
+165:     refused: bool,
+166: }
+167: 
+168: impl<'a> TeacherAnswerCapture<'a> {
+169:     pub(super) fn new(profile: &'a NativeTeacherProfileV1) -> Self {
+170:         Self {
+171:             profile,
+172:             answer: None,
+173:             refused: false,
+174:         }
+175:     }
+176: 
+177:     pub(super) fn observe(
+178:         &mut self,
+179:         observed: &RemoteAppServerObservedEvent,
+180:         binding: &CodexTurnBinding,
+181:     ) {
+182:         let AppServerEvent::ServerNotification(notification) = observed.event() else {
+183:             return;
+184:         };
+185:         if let ServerNotification::AgentMessageDelta(delta) = notification.as_ref()
+186:             && delta.thread_id == binding.intent.thread_id.as_str()
+187:             && delta.turn_id == binding.turn_id.as_str()
+188:             && self
+189:                 .answer
+190:                 .as_ref()
+191:                 .is_some_and(|answer| answer.item_id.as_str() == delta.item_id)
+192:         {
+193:             self.answer = None;
+194:             self.refused = true;
+195:         }
+196:         let ServerNotification::ItemCompleted(completed) = notification.as_ref() else {
+197:             return;
+198:         };
+199:         let ThreadItem::AgentMessage {
+200:             id, text, phase, ..
+201:         } = &completed.item
+202:         else {
+203:             return;
+204:         };
+205:         if completed.thread_id != binding.intent.thread_id.as_str()
+206:             || completed.turn_id != binding.turn_id.as_str()
+207:         {
+208:             return;
+209:         }
+210:         // A completed final item cannot later acquire another completion or
+211:         // phase. Keep this rejection latched even if a later valid item arrives.
+212:         if self
+213:             .answer
+214:             .as_ref()
+215:             .is_some_and(|answer| answer.item_id.as_str() == id)
+216:         {
+217:             self.answer = None;
+218:             self.refused = true;
+219:             return;
+220:         }

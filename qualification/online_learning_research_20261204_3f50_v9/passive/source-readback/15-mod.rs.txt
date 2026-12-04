@@ -1,0 +1,45 @@
+
+# SOURCE codex-rs/core/src/session/mod.rs; ORIGINAL LINES 5231-5273
+5231:     pub(crate) async fn record_user_prompt_and_emit_turn_item(
+5232:         &self,
+5233:         turn_context: &TurnContext,
+5234:         input: &[UserInput],
+5235:         client_id: Option<String>,
+5236:         persist_context: PersistContext,
+5237:     ) {
+5238:         // Persist the user message to history, but emit the turn item from `UserInput` so
+5239:         // UI-only `text_elements` are preserved. `ResponseItem::Message` does not carry
+5240:         // those spans, and `record_response_item_and_emit_turn_item` would drop them.
+5241:         let capture = self
+5242:             .services
+5243:             .thread_extension_data
+5244:             .get::<crate::visible_provider_capture::VisibleProviderCaptureV1>();
+5245:         let mut response_item = self.response_item_from_user_input(input.to_vec());
+5246:         if capture.is_some() {
+5247:             // The original history helper preserves this already assigned id.
+5248:             Self::assign_missing_response_item_id(&mut response_item);
+5249:         }
+5250:         self.record_conversation_items(turn_context, std::slice::from_ref(&response_item))
+5251:             .await;
+5252:         let mut user_message_item = UserMessageItem::new(input);
+5253:         user_message_item.client_id = client_id;
+5254:         let turn_item = TurnItem::UserMessage(user_message_item);
+5255:         self.emit_turn_item_started(turn_context, &turn_item).await;
+5256:         self.emit_turn_item_completed(turn_context, turn_item).await;
+5257:         self.ensure_rollout_materialized(persist_context).await;
+5258:         if let Some(capture) = capture {
+5259:             capture.record_submitted_input(
+5260:                 &self.thread_id().to_string(),
+5261:                 &turn_context.sub_id,
+5262:                 &response_item,
+5263:             );
+5264:         }
+5265:     }
+5266: 
+5267:     pub(crate) async fn notify_stream_error(
+5268:         &self,
+5269:         turn_context: &TurnContext,
+5270:         message: impl Into<String>,
+5271:         codex_error: CodexErr,
+5272:     ) {
+5273:         let additional_details = codex_error.to_string();

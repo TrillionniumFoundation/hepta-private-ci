@@ -1,0 +1,180 @@
+"""One bounded exact check of an additive-chain placement cost model.
+
+No project/model/native execution or real network performance measurement.
+The frozen PLAN supplies all four cost tables before this script runs.
+"""
+import hashlib
+import itertools
+import json
+import os
+from pathlib import Path
+import resource
+import signal
+import time
+from fractions import Fraction
+
+ROOT = Path(__file__).resolve().parent
+
+
+def digest(body):
+    return hashlib.sha256(body).hexdigest()
+
+
+def save_new(name, value):
+    body = (json.dumps(value, sort_keys=True, indent=2) + "\n").encode()
+    with (ROOT / name).open("xb") as stream:
+        stream.write(body)
+        stream.flush()
+        os.fsync(stream.fileno())
+    return {"path": str(ROOT / name), "size": len(body), "sha256": digest(body)}
+
+
+def exact(value):
+    return {"numerator": value.numerator, "denominator": value.denominator,
+            "decimal_milliseconds": float(value)}
+
+
+def timeout_handler(_signum, _frame):
+    raise TimeoutError("Original frozen 8-second wall budget expired")
+
+
+def direct_cost(path, costs, entry, exit_host, crossing):
+    """Enumerated-path objective, independent of the prefix recurrence."""
+    value = sum((costs[i][host] for i, host in enumerate(path)), Fraction(0))
+    full = (entry,) + path + (exit_host,)
+    boundaries = sum(left != right for left, right in zip(full, full[1:]))
+    return value + crossing * boundaries, boundaries
+
+
+def dynamic_program(costs, allowed, hosts, entry, exit_host, crossing):
+    # Keeping complete tuples makes tie-breaking explicit. Tuple copying and
+    # comparisons cost extra O(L); only the scalar recurrence has O(L H^2) work.
+    previous = {host: (costs[0][host] + (crossing if host != entry else 0), (host,))
+                for host in hosts if host in allowed[0]}
+    transitions = 0
+    trace = []
+    for i in range(1, len(costs)):
+        current = {}
+        for host in hosts:
+            if host not in allowed[i]:
+                continue
+            choices = []
+            for prior_host, (prefix_cost, prefix) in previous.items():
+                transitions += 1
+                choices.append((prefix_cost + costs[i][host]
+                                + (crossing if prior_host != host else 0), prefix + (host,)))
+            if choices:
+                current[host] = min(choices)
+        trace.append({"stage_zero_based": i, "reachable_hosts": len(current)})
+        previous = current
+    if not previous:
+        return None, transitions, trace
+    result = min((cost + (crossing if host != exit_host else 0), path)
+                 for host, (cost, path) in previous.items())
+    return result, transitions, trace
+
+
+def exhaustive(costs, allowed, hosts, entry, exit_host, crossing):
+    best = None
+    enumerated = valid = ties = 0
+    for path in itertools.product(hosts, repeat=len(costs)):
+        enumerated += 1
+        if any(host not in allowed[i] for i, host in enumerate(path)):
+            continue
+        valid += 1
+        cost, _ = direct_cost(path, costs, entry, exit_host, crossing)
+        if best is None or cost < best[0]:
+            best, ties = (cost, path), 1
+        elif cost == best[0]:
+            ties += 1
+            if path < best[1]:
+                best = cost, path
+    return best, enumerated, valid, ties
+
+
+def main():
+    started = time.monotonic()
+    cpu_started = time.process_time()
+    plan_raw = (ROOT / "PLAN.json").read_bytes()
+    plan = json.loads(plan_raw)
+    check = plan["finite_check"]
+    assert plan["status"] == "FROZEN_BEFORE_ANY_NEW_ARITHMETIC_EXECUTION"
+    assert check["executions"] == 1 and check["stages"] == 8
+    assert check["hosts"] == [0, 1, 2] and len(check["cases"]) == 4
+    assert check["maximum_enumerated_placements"] == 26244
+    assert check["hard_wall_seconds"] == 8 and check["cpu_seconds"] == 10
+    assert check["address_space_bytes"] == 100663296
+    resource.setrlimit(resource.RLIMIT_AS, (100663296, 100663296))
+    resource.setrlimit(resource.RLIMIT_CPU, (10, 10))
+    signal.signal(signal.SIGALRM, timeout_handler)
+    signal.setitimer(signal.ITIMER_REAL, 8)
+    attempt = save_new("ATTEMPT.json", {
+        "schema": "hepta.placement.original-attempt.v1",
+        "plan_sha256": digest(plan_raw),
+        "script_sha256": digest(Path(__file__).read_bytes()),
+        "executions_authorized": 1,
+        "wall_budget_seconds": 8, "cpu_budget_seconds": 10,
+        "address_space_cap_bytes": 100663296,
+        "experiment_domain": "hypothetical additive-chain exact arithmetic only"})
+    try:
+        hosts = tuple(check["hosts"])
+        entry, exit_host = check["entry_host"], check["exit_host"]
+        wire_bytes = check["wire_payload_bytes"] + check["wire_header_bytes"]
+        crossing = Fraction(check["crossing_fixed_milliseconds"]) + Fraction(
+            wire_bytes * 1000, check["crossing_bandwidth_bytes_per_second"])
+        rows = []
+        for case in check["cases"]:
+            costs = [[Fraction(value) for value in row] for row in case["cost_rows"]]
+            assert len(costs) == 8 and all(len(row) == 3 for row in costs)
+            assert all(value >= 0 for row in costs for value in row)
+            allowed = [set(case["allowed_overrides"].get(str(i), hosts)) for i in range(8)]
+            assert all(row and row <= set(hosts) for row in allowed)
+            dp, transitions, trace = dynamic_program(costs, allowed, hosts, entry, exit_host, crossing)
+            brute, enumerated, valid, ties = exhaustive(costs, allowed, hosts, entry, exit_host, crossing)
+            assert dp == brute and dp is not None
+            dp_cost, dp_path = dp
+            direct, boundaries = direct_cost(dp_path, costs, entry, exit_host, crossing)
+            assert direct == dp_cost
+            greedy = tuple(min(allowed[i], key=lambda h: (costs[i][h], h)) for i in range(8))
+            greedy_cost, greedy_boundaries = direct_cost(greedy, costs, entry, exit_host, crossing)
+            local_feasible = all(entry in row for row in allowed)
+            local_cost = direct_cost((entry,) * 8, costs, entry, exit_host, crossing)[0] if local_feasible else None
+            rows.append({"name": case["name"], "minimum": exact(dp_cost), "placement": dp_path,
+                         "crossings": boundaries, "exhaustive_minimum_exact_match": True,
+                         "enumerated_placements": enumerated, "feasible_placements": valid,
+                         "equal_cost_minimizers": ties, "dp_transition_candidates": transitions,
+                         "dp_trace": trace, "local_only_feasible": local_feasible,
+                         "local_only_cost": None if local_cost is None else exact(local_cost),
+                         "fastest_stage_greedy": {"placement": greedy, "cost": exact(greedy_cost),
+                                                   "crossings": greedy_boundaries}})
+        assert sum(row["enumerated_placements"] for row in rows) == 26244
+        result = {"schema": "hepta.placement.exact-result.v1", "status": "FOUR_FROZEN_CASES_EXACT_MATCH",
+                  "attempt": attempt, "plan_sha256": digest(plan_raw),
+                  "script_sha256": digest(Path(__file__).read_bytes()),
+                  "crossing_cost": exact(crossing), "wire_bytes": wire_bytes,
+                  "cases": rows, "executions": 1, "arithmetic": "Fraction exact rational",
+                  "elapsed_body_seconds": time.monotonic() - started,
+                  "cpu_body_seconds": time.process_time() - cpu_started,
+                  "process_cpu_seconds_at_result": time.process_time(),
+                  "peak_rss_bytes_linux": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
+                  "model_or_project_or_native_or_network_execution": False,
+                  "real_world_performance_claimed": False,
+                  "excluded_from_numerical_model": ["queueing", "memory coupling", "contention", "cold loads",
+                                                    "state migration", "verification", "permissions", "failure recovery"]}
+        result_file = save_new("RESULT.json", result)
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        print(json.dumps({"status": result["status"], "result": result_file,
+                          "elapsed_body_seconds": result["elapsed_body_seconds"],
+                          "cases": [{"name": row["name"], "minimum": row["minimum"],
+                                     "placement": row["placement"]} for row in rows]}, sort_keys=True))
+    except BaseException as error:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        save_new("ORIGINAL_FAILURE.json", {"schema": "hepta.placement.original-failure.v1",
+                  "exception_type": type(error).__name__, "message": str(error),
+                  "elapsed_body_seconds": time.monotonic() - started,
+                  "automatic_retry": False, "attempt": attempt})
+        raise
+
+
+if __name__ == "__main__":
+    main()

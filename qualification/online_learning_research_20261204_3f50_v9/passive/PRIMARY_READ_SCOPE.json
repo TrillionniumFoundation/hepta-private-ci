@@ -1,0 +1,37 @@
+{
+  "schema": "passive-online-primary-read-scope-v1",
+  "policy": "Original publisher PDFs only. Exact official URLs and retrieved line ranges are recorded; no PDF-body SHA is asserted because retrieval used the search service PDF parser. No paper/code/model was executed.",
+  "sources": [
+    {
+      "id": "P1",
+      "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+      "authors": ["Stéphane Ross", "Geoffrey J. Gordon", "J. Andrew Bagnell"],
+      "publication": "AISTATS 2011, PMLR 15:627–635",
+      "official_page": "https://proceedings.mlr.press/v15/ross11a.html",
+      "official_pdf": "https://proceedings.mlr.press/v15/ross11a/ross11a.pdf",
+      "pages": 9,
+      "parser_total_lines": 1023,
+      "retrieval_refs": ["turn242379649view0", "turn829496863view0", "turn687802637view0", "turn829496863view1", "turn687802637view1", "turn687802637view2", "turn829840872view0"],
+      "actual_semantic_read_ranges_inclusive": [[0, 273], [282, 745]],
+      "read_scope": "Abstract/background; policy-induced state distributions; Theorems 2.1–2.2; Algorithm 3.1; mixing and no-regret conditions; §4.1–4.2, Lemma 4.1 and Theorems 4.1–4.2/proofs; first experiment setup and explicit ridge footnote only.",
+      "not_claimed": "Full empirical section, all nine pages, original code execution, paper result reproduction, transfer of its no-regret theorem to the bounded Hepta material owner."
+    },
+    {
+      "id": "P2",
+      "title": "Doubly Robust Off-policy Value Evaluation for Reinforcement Learning",
+      "authors": ["Nan Jiang", "Lihong Li"],
+      "publication": "ICML 2016, PMLR 48:652–661",
+      "official_page": "https://proceedings.mlr.press/v48/jiang16.html",
+      "official_pdf": "https://proceedings.mlr.press/v48/jiang16.pdf",
+      "pages": 10,
+      "parser_total_lines": 1244,
+      "retrieval_refs": ["turn242379649view1", "turn829496863view2", "turn829496863view3", "turn687802637view3", "turn829840872view1", "turn252624398view0"],
+      "actual_semantic_read_ranges_inclusive": [[0, 531]],
+      "read_scope": "Abstract/background; finite-horizon MDP assumptions; equations 4/5/8/10; separate evaluation data requirement; Theorem 1 and CI range; extension limitations; beginning of discrete-history hardness formulation. An earlier find also exposed empirical ranges, but this report draws no empirical performance claims from them.",
+      "not_claimed": "Full ten-page reading, appendices, empirical replication, no-overlap identification supplied by DR, marginal action frequencies as valid conditional propensities."
+    }
+  ],
+  "independent_derivations": "The seven finite examples and the information/causal identification arguments in the report are this review's own explicit constructions. Support and causal assumptions are stated, not attributed to an unobserved implementation.",
+  "access_failures_this_research": [],
+  "third_party_paper_fulltext_copied_into_deliverable": false
+}

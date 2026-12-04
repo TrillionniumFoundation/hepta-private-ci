@@ -1,0 +1,45 @@
+{
+  "plan_sha256": "6939b7c059d9650457de81b1a0a3ddb1f38015c317428c5d11721e502ce0c70d",
+  "qualified_worker_input_digest": "88eaba839ca8119bf6816b55aa5bc92c3c86f479a535f40f1efcbd1e8d38af35",
+  "read_limitations": [
+    "One initial neural_circuit.rs read had a mistyped directory and returned no body; corrected exact path subsequently read in full.",
+    "No whole Automation workspace semantic audit or native qualification inferred from these file identities."
+  ],
+  "schema": "hepta.circuit-placement.source-read-scope.v1",
+  "semantic_scope": {
+    "0021_neural_circuit_v2.sql": "Full77lines.",
+    "circuit_v2.rs": "Production lines1-1789, prior actual root reads plus continued complete owner/shape/helper reads. Tests1790 onward not audited as execution here.",
+    "neural_circuit.rs": "Full610lines including test source; no tests executed."
+  },
+  "source_or_project_execution": false,
+  "sources": [
+    {
+      "git_blob": "c519558a37ebf595cd0a537de3441f6a58de18a8",
+      "git_mode": "100644",
+      "line_count": 1878,
+      "path": "codex-rs/hepta-automation/src/circuit_v2.rs",
+      "sha256": "13a6c3b082710655e0317e77db679416a113f3adc4d9ee00c0e19799f88f24bf",
+      "size": 71172,
+      "worker_final_map_exact": true
+    },
+    {
+      "git_blob": "e9a492aad2a5caf4d72ea73cee3f947f4c505843",
+      "git_mode": "100644",
+      "line_count": 610,
+      "path": "codex-rs/hepta-automation/src/neural_circuit.rs",
+      "sha256": "228984f2072e97f19db0d135390f9f67f8fc28b9c0c92088fb9c0017edbdd9e5",
+      "size": 22208,
+      "worker_final_map_exact": true
+    },
+    {
+      "git_blob": "8e2dbcc138ba16dceb6de78e805533b1fa7d1b88",
+      "git_mode": "100644",
+      "line_count": 77,
+      "path": "codex-rs/hepta-automation/migrations/0021_neural_circuit_v2.sql",
+      "sha256": "c39dcad3308f08cc1afcf5f955b62c0578b17862d681529e025445672f5b06ad",
+      "size": 3175,
+      "worker_final_map_exact": true
+    }
+  ],
+  "worker_final_manifest_gzip_sha256": "2fd89f321c023e2de7de9db3931f8570b95f04ae361b8c89ab79d673c8b9b3ef"
+}

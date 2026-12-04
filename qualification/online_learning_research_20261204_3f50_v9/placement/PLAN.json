@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.circuit-placement-and-throughput.plan.v1",
+  "status": "FROZEN_BEFORE_ANY_NEW_ARITHMETIC_EXECUTION",
+  "objective": "Bind the existing sequential Circuit V2 source to a precise physical placement, throughput and learning-information analysis; identify which additional mechanism could make more users and Cells useful without treating process count as model capability.",
+  "source_scope": {
+    "directory": "/workspace/scratch/3f50abfcc071/cell-diloco-circuit-independent-review-v1/source",
+    "files": [
+      {"path": "codex-rs/hepta-automation/src/circuit_v2.rs", "bytes": 71172, "sha256": "13a6c3b082710655e0317e77db679416a113f3adc4d9ee00c0e19799f88f24bf"},
+      {"path": "codex-rs/hepta-automation/src/neural_circuit.rs", "bytes": 22208, "sha256": "228984f2072e97f19db0d135390f9f67f8fc28b9c0c92088fb9c0017edbdd9e5"},
+      {"path": "codex-rs/hepta-automation/migrations/0021_neural_circuit_v2.sql", "bytes": 3175, "sha256": "c39dcad3308f08cc1afcf5f955b62c0578b17862d681529e025445672f5b06ad"}
+    ],
+    "binding": "Recheck the three existing bodies against the qualified Worker final 88eaba839ca8119bf6816b55aa5bc92c3c86f479a535f40f1efcbd1e8d38af35 full manifest; the older source receipt alone is insufficient.",
+    "semantic_scope": "Circuit V2 production state transitions and shape/edge contracts; relevant old neural-circuit separation and migration. No claim of whole repository semantic reading."
+  },
+  "primary_sources": [
+    "https://proceedings.neurips.cc/paper_files/paper/2023/file/28bf1419b9a1f908c15f6195f58cb865-Paper-Conference.pdf",
+    "https://proceedings.mlr.press/v202/ryabinin23a/ryabinin23a.pdf"
+  ],
+  "primary_scope": "Petals and SWARM are foundational 2023 system references, not a claim of the latest architecture or reproduced performance. Record only actual method passages read. Their fixed pretrained blocks, BP, network assumptions and comparison baselines must remain explicit.",
+  "proof_scope": [
+    "Distinguish function learning graph, pure compute placement, and durable effect-control graph.",
+    "Serial-path cost and general DAG critical-path lower bound, including per-boundary latency and bytes; no automatic WAN acceleration for tiny operators.",
+    "Prove exact additive-chain dynamic programming; do not extend it to coupled memory/capacity, arbitrary DAG or queueing problems.",
+    "Necessary resource load constraints and the cancellation of user count when each user adds both demand and fixed resources; no sufficient queue stability claim from utilization alone.",
+    "Migration break-even with full state/cold/verification costs and finite future demand; replicas versus additional representational rank.",
+    "Equal-correlation effective sample size as a declared illustrative model, not a measured user correlation.",
+    "HIA local fusion and typed state/coordinate contracts; original runtime/capability and UNKNOWN semantics stay unchanged."
+  ],
+  "finite_check": {
+    "purpose": "One exact, bounded validation of the chain-placement recurrence against exhaustive placements on declared hypothetical costs. This is not a measured network, model, training or native performance experiment.",
+    "executions": 1,
+    "implementation": "Python standard library Fraction only; no third-party imports, network, subprocesses, GPUs or project/native execution.",
+    "hard_wall_seconds": 8,
+    "cpu_seconds": 10,
+    "address_space_bytes": 100663296,
+    "stages": 8,
+    "hosts": [0, 1, 2],
+    "entry_host": 0,
+    "exit_host": 0,
+    "wire_payload_bytes": 512,
+    "wire_header_bytes": 192,
+    "crossing_fixed_milliseconds": 20,
+    "crossing_bandwidth_bytes_per_second": 12500000,
+    "crossing_definition": "One charged dependency transfer between unlike hosts costs 20 ms plus all 704 bytes divided by bandwidth. Count entry and exit transfers. This is an explicit model charge, not an asserted RTT or measured physical one-way latency. Same-host transfer cost is defined as zero in the model.",
+    "cost_domain": "All per-stage runtimes below are exact hypothetical milliseconds. Every host can hold every stage's immutable parameters; no coupled memory constraints, queues, contention, failures, cold loads or permission costs are included in the numerical model. Those costs are analyzed separately and are not declared experimentally zero.",
+    "cases": [
+      {"name": "cheap_operators", "cost_rows": [[1, "1/10", "1/10"], [1, "1/10", "1/10"], [1, "1/10", "1/10"], [1, "1/10", "1/10"], [1, "1/10", "1/10"], [1, "1/10", "1/10"], [1, "1/10", "1/10"], [1, "1/10", "1/10"]], "allowed_overrides": {}},
+      {"name": "heavy_operators", "cost_rows": [[20, 2, 2], [20, 2, 2], [20, 2, 2], [20, 2, 2], [20, 2, 2], [20, 2, 2], [20, 2, 2], [20, 2, 2]], "allowed_overrides": {}},
+      {"name": "alternating_fastest_host", "cost_rows": [[20, 1, 12], [20, 12, 1], [20, 1, 12], [20, 12, 1], [20, 1, 12], [20, 12, 1], [20, 1, 12], [20, 12, 1]], "allowed_overrides": {}},
+      {"name": "mandatory_remote_stages", "cost_rows": [[1, "1/10", "1/10"], [1, "1/10", "1/10"], [1, "1/10", "1/10"], [1, "1/10", "1/10"], [1, "1/10", "1/10"], [1, "1/10", "1/10"], [1, "1/10", "1/10"], [1, "1/10", "1/10"]], "allowed_overrides": {"3": [2], "6": [1]}}
+    ],
+    "validation": "For all four frozen cases, independently enumerate all 3^8 placements, filter declared allowed hosts and compare exact minimum and lexicographically smallest minimizer to the dynamic program. Also report local-only feasibility/cost and fastest-stage-only greedy cost, never a training result.",
+    "maximum_enumerated_placements": 26244,
+    "failure_policy": "Retain original failure/timeout and stop; do not silently increase budget, alter cost tables or rerun to obtain a preferred result."
+  },
+  "prohibited": ["Cargo, rustfmt, tests or model calls", "remote benchmarks or resource reservations", "production Circuit/authority/reward changes", "replacement of original UNKNOWN HIA jobs", "claiming cost-model optimality as native or real-world speedup"],
+  "deliverables": ["Chinese proof and source-bound report", "source and primary read scopes", "one original finite-check script/result if within frozen budget", "reviewable design and remaining concrete implementation gates"]
+}

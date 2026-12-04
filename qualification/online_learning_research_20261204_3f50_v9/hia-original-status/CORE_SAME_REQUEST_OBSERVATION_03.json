@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.hia.original-job-status-observation.v3",
+  "original_job_ids": [
+    "1a23fc0978a-e37d-81db",
+    "1a2423bcaef-e37d-ad69"
+  ],
+  "original_host": "x230",
+  "status_requests": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on x230-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a23fc0978a-e37d-81db'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on x230-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a2423bcaef-e37d-ad69'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  ],
+  "core_original_request": {
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "artifact": {
+      "id": "a-42d313f951b743199c47536700624854",
+      "sha256": "3f273509a0c488fd98889cb446a795f03cd30a9b05b7832f5eb45151429fea65",
+      "uri": "hia://artifacts/c1f69430989a4e86b28297c8b315a2ba"
+    }
+  },
+  "core_same_request_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OPERATION_UNKNOWN\",\"details_artifact\":null,\"message\":\"The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a2423bcaef-e37d-ad69\",\"report_artifact\":null,\"request_sha256\":\"c28e77c534020c91a921fe4f42cbdf5a835e1cef2865355a974f43b36575b37b\"},\"request_id\":\"hia_c28e77c534020c91a921fe4f42cbdf5a835e1cef2865355a974f43b36575b37b\",\"status\":\"unknown\"}"
+      }
+    ],
+    "structuredContent": {
+      "contract_version": "hepta.hia.agent-native.v1",
+      "error": {
+        "code": "HIA_OPERATION_UNKNOWN",
+        "details_artifact": null,
+        "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+        "phase": "runtime_observation",
+        "retry_action": "observe_original"
+      },
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2423bcaef-e37d-ad69",
+        "report_artifact": null,
+        "request_sha256": "c28e77c534020c91a921fe4f42cbdf5a835e1cef2865355a974f43b36575b37b"
+      },
+      "request_id": "hia_c28e77c534020c91a921fe4f42cbdf5a835e1cef2865355a974f43b36575b37b",
+      "status": "unknown",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "unknown_not_reclassified": true,
+  "replacement_execution": false,
+  "new_request_key": false,
+  "inference": "The host now returned a missing original private job directory, rather than the earlier transport closure. Neither result establishes execution failure or success. Only exact original retained request was observed; no alternate job path or replacement run was probed."
+}

@@ -1,0 +1,491 @@
+{
+  "schema": "hepta.passive-to-online.finite-identifiability-check.v1",
+  "status": "SEVEN_PREDECLARED_FINITE_CASES_PASSED",
+  "plan_sha256": "2f6a6e3c16f16669eef963db642b45a49040ef0b37aa8a50f7323a3883a064c4",
+  "script_sha256": "dbd47bf1f98dc1525e35eb88a7b62b8fa3c2af6ebb61b6c220909c47c7e1d853",
+  "python": "3.12.16",
+  "elapsed_seconds": 0.0004861999914282933,
+  "execution_count_in_this_workflow": 1,
+  "project_tests_models_third_party_code_executed": false,
+  "scope": "Exact finite instantiated examples; general statements require the separate proofs and assumptions. Not a performance or policy-learning benchmark.",
+  "cases": [
+    {
+      "id": "C1",
+      "same_behavior_logs": true,
+      "target_b_values": [
+        {
+          "numerator": 0,
+          "denominator": 1,
+          "approximate_display_only": 0.0
+        },
+        {
+          "numerator": 1,
+          "denominator": 1,
+          "approximate_display_only": 1.0
+        }
+      ],
+      "equal_prior_absolute_error_lower_bound": {
+        "numerator": 1,
+        "denominator": 2,
+        "approximate_display_only": 0.5
+      },
+      "finite_estimate_checks": [
+        {
+          "estimate": {
+            "numerator": 0,
+            "denominator": 1,
+            "approximate_display_only": 0.0
+          },
+          "errors": [
+            {
+              "numerator": 0,
+              "denominator": 1,
+              "approximate_display_only": 0.0
+            },
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "approximate_display_only": 1.0
+            }
+          ]
+        },
+        {
+          "estimate": {
+            "numerator": 1,
+            "denominator": 4,
+            "approximate_display_only": 0.25
+          },
+          "errors": [
+            {
+              "numerator": 1,
+              "denominator": 4,
+              "approximate_display_only": 0.25
+            },
+            {
+              "numerator": 3,
+              "denominator": 4,
+              "approximate_display_only": 0.75
+            }
+          ]
+        },
+        {
+          "estimate": {
+            "numerator": 1,
+            "denominator": 2,
+            "approximate_display_only": 0.5
+          },
+          "errors": [
+            {
+              "numerator": 1,
+              "denominator": 2,
+              "approximate_display_only": 0.5
+            },
+            {
+              "numerator": 1,
+              "denominator": 2,
+              "approximate_display_only": 0.5
+            }
+          ]
+        },
+        {
+          "estimate": {
+            "numerator": 3,
+            "denominator": 4,
+            "approximate_display_only": 0.75
+          },
+          "errors": [
+            {
+              "numerator": 3,
+              "denominator": 4,
+              "approximate_display_only": 0.75
+            },
+            {
+              "numerator": 1,
+              "denominator": 4,
+              "approximate_display_only": 0.25
+            }
+          ]
+        },
+        {
+          "estimate": {
+            "numerator": 1,
+            "denominator": 1,
+            "approximate_display_only": 1.0
+          },
+          "errors": [
+            {
+              "numerator": 1,
+              "denominator": 1,
+              "approximate_display_only": 1.0
+            },
+            {
+              "numerator": 0,
+              "denominator": 1,
+              "approximate_display_only": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "epsilon": {
+        "numerator": 1,
+        "denominator": 100,
+        "approximate_display_only": 0.01
+      },
+      "independent_draws": 100,
+      "no_rare_action_probability": {
+        "numerator": 36603234127322950493061602657251738618971207663892369140595737269931704475072474818719654351002695040066156910065284327471823569680179941585710535449170757427389035006098270837114978219916760849490001,
+        "denominator": 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "approximate_display_only": 0.3660323412732295
+      }
+    },
+    {
+      "id": "C3",
+      "student_reaches_u": {
+        "numerator": 1,
+        "denominator": 10,
+        "approximate_display_only": 0.1
+      },
+      "equal_prior_regret": {
+        "numerator": 1,
+        "denominator": 20,
+        "approximate_display_only": 0.05
+      },
+      "recovery_policy_checks": [
+        {
+          "student_probability_recovery_0": {
+            "numerator": 0,
+            "denominator": 1,
+            "approximate_display_only": 0.0
+          },
+          "two_world_regrets": [
+            {
+              "numerator": 1,
+              "denominator": 10,
+              "approximate_display_only": 0.1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1,
+              "approximate_display_only": 0.0
+            }
+          ]
+        },
+        {
+          "student_probability_recovery_0": {
+            "numerator": 1,
+            "denominator": 4,
+            "approximate_display_only": 0.25
+          },
+          "two_world_regrets": [
+            {
+              "numerator": 3,
+              "denominator": 40,
+              "approximate_display_only": 0.075
+            },
+            {
+              "numerator": 1,
+              "denominator": 40,
+              "approximate_display_only": 0.025
+            }
+          ]
+        },
+        {
+          "student_probability_recovery_0": {
+            "numerator": 1,
+            "denominator": 2,
+            "approximate_display_only": 0.5
+          },
+          "two_world_regrets": [
+            {
+              "numerator": 1,
+              "denominator": 20,
+              "approximate_display_only": 0.05
+            },
+            {
+              "numerator": 1,
+              "denominator": 20,
+              "approximate_display_only": 0.05
+            }
+          ]
+        },
+        {
+          "student_probability_recovery_0": {
+            "numerator": 3,
+            "denominator": 4,
+            "approximate_display_only": 0.75
+          },
+          "two_world_regrets": [
+            {
+              "numerator": 1,
+              "denominator": 40,
+              "approximate_display_only": 0.025
+            },
+            {
+              "numerator": 3,
+              "denominator": 40,
+              "approximate_display_only": 0.075
+            }
+          ]
+        },
+        {
+          "student_probability_recovery_0": {
+            "numerator": 1,
+            "denominator": 1,
+            "approximate_display_only": 1.0
+          },
+          "two_world_regrets": [
+            {
+              "numerator": 0,
+              "denominator": 1,
+              "approximate_display_only": 0.0
+            },
+            {
+              "numerator": 1,
+              "denominator": 10,
+              "approximate_display_only": 0.1
+            }
+          ]
+        }
+      ],
+      "valid_label_at_u_allows_zero_recovery_error_in_this_example": true,
+      "eta_zero_lower_bound": {
+        "numerator": 0,
+        "denominator": 1,
+        "approximate_display_only": 0.0
+      }
+    },
+    {
+      "id": "C4",
+      "one_first_step_mixture_only": [
+        {
+          "teacher_mix_beta": {
+            "numerator": 0,
+            "denominator": 1,
+            "approximate_display_only": 0.0
+          },
+          "visits_u": {
+            "numerator": 1,
+            "denominator": 10,
+            "approximate_display_only": 0.1
+          }
+        },
+        {
+          "teacher_mix_beta": {
+            "numerator": 1,
+            "denominator": 2,
+            "approximate_display_only": 0.5
+          },
+          "visits_u": {
+            "numerator": 1,
+            "denominator": 20,
+            "approximate_display_only": 0.05
+          }
+        },
+        {
+          "teacher_mix_beta": {
+            "numerator": 1,
+            "denominator": 1,
+            "approximate_display_only": 1.0
+          },
+          "visits_u": {
+            "numerator": 0,
+            "denominator": 1,
+            "approximate_display_only": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "same_observed_A_R_law": true,
+      "do_A0_values": [
+        {
+          "numerator": 1,
+          "denominator": 2,
+          "approximate_display_only": 0.5
+        },
+        {
+          "numerator": 1,
+          "denominator": 1,
+          "approximate_display_only": 1.0
+        }
+      ],
+      "invalid_marginal_propensity_estimates": [
+        {
+          "numerator": 1,
+          "denominator": 1,
+          "approximate_display_only": 1.0
+        },
+        {
+          "numerator": 1,
+          "denominator": 1,
+          "approximate_display_only": 1.0
+        }
+      ],
+      "marginal_action_probabilities": [
+        {
+          "numerator": 1,
+          "denominator": 2,
+          "approximate_display_only": 0.5
+        },
+        {
+          "numerator": 1,
+          "denominator": 2,
+          "approximate_display_only": 0.5
+        }
+      ],
+      "conditional_support_missing_when_H_is_observed": true
+    },
+    {
+      "id": "C6",
+      "independent_hazard_while_alive": {
+        "numerator": 1,
+        "denominator": 10,
+        "approximate_display_only": 0.1
+      },
+      "horizon": 10,
+      "failure_by_step": [
+        {
+          "numerator": 1,
+          "denominator": 10,
+          "approximate_display_only": 0.1
+        },
+        {
+          "numerator": 19,
+          "denominator": 100,
+          "approximate_display_only": 0.19
+        },
+        {
+          "numerator": 271,
+          "denominator": 1000,
+          "approximate_display_only": 0.271
+        },
+        {
+          "numerator": 3439,
+          "denominator": 10000,
+          "approximate_display_only": 0.3439
+        },
+        {
+          "numerator": 40951,
+          "denominator": 100000,
+          "approximate_display_only": 0.40951
+        },
+        {
+          "numerator": 468559,
+          "denominator": 1000000,
+          "approximate_display_only": 0.468559
+        },
+        {
+          "numerator": 5217031,
+          "denominator": 10000000,
+          "approximate_display_only": 0.5217031
+        },
+        {
+          "numerator": 56953279,
+          "denominator": 100000000,
+          "approximate_display_only": 0.56953279
+        },
+        {
+          "numerator": 612579511,
+          "denominator": 1000000000,
+          "approximate_display_only": 0.612579511
+        },
+        {
+          "numerator": 6513215599,
+          "denominator": 10000000000,
+          "approximate_display_only": 0.6513215599
+        }
+      ],
+      "expected_cumulative_loss": {
+        "numerator": 41381059609,
+        "denominator": 10000000000,
+        "approximate_display_only": 4.1381059609
+      },
+      "sum_of_per_step_union_bounds": {
+        "numerator": 11,
+        "denominator": 2,
+        "approximate_display_only": 5.5
+      }
+    },
+    {
+      "id": "C7",
+      "behavior": [
+        {
+          "numerator": 3,
+          "denominator": 4,
+          "approximate_display_only": 0.75
+        },
+        {
+          "numerator": 1,
+          "denominator": 4,
+          "approximate_display_only": 0.25
+        }
+      ],
+      "target_policy": [
+        {
+          "numerator": 1,
+          "denominator": 4,
+          "approximate_display_only": 0.25
+        },
+        {
+          "numerator": 3,
+          "denominator": 4,
+          "approximate_display_only": 0.75
+        }
+      ],
+      "importance_weights": [
+        {
+          "numerator": 1,
+          "denominator": 3,
+          "approximate_display_only": 0.3333333333333333
+        },
+        {
+          "numerator": 3,
+          "denominator": 1,
+          "approximate_display_only": 3.0
+        }
+      ],
+      "true_target_value": {
+        "numerator": 3,
+        "denominator": 4,
+        "approximate_display_only": 0.75
+      },
+      "model_only_value": {
+        "numerator": 5,
+        "denominator": 16,
+        "approximate_display_only": 0.3125
+      },
+      "IS_expectation": {
+        "numerator": 3,
+        "denominator": 4,
+        "approximate_display_only": 0.75
+      },
+      "DR_expectation": {
+        "numerator": 3,
+        "denominator": 4,
+        "approximate_display_only": 0.75
+      },
+      "DR_values": [
+        {
+          "numerator": 7,
+          "denominator": 48,
+          "approximate_display_only": 0.14583333333333334
+        },
+        {
+          "numerator": 41,
+          "denominator": 16,
+          "approximate_display_only": 2.5625
+        }
+      ],
+      "DR_range_width": {
+        "numerator": 29,
+        "denominator": 12,
+        "approximate_display_only": 2.4166666666666665
+      },
+      "ordinary_minus_one_plus_one_bound_not_valid_for_these_weighted_values": true
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "objective": "Bound the learnable/identifiable policy and counterfactual utility from the actual final-only/passive trajectory inputs, then specify the smallest permission-preserving online data aggregation/evaluation closure with existing caller boundaries.",
+  "own_check": {
+    "engine": "CPython standard library fractions only, exact finite enumeration and integer powers",
+    "execution_count_max": 1,
+    "no_random_simulation": true,
+    "not_a_project_test_or_model_reproduction": true,
+    "planned_cases": [
+      {
+        "claim": "Behavior never takes b; two finite reward worlds induce identical logged data and different target value for b. No model-free off-policy identification without support or additional structural/oracle assumptions.",
+        "id": "C1"
+      },
+      {
+        "claim": "Rare exploration epsilon=1/100 with n=100 independent logs still has exact missing-support probability (99/100)^100; do not call this a measured rollout failure.",
+        "id": "C2"
+      },
+      {
+        "claim": "An expert never visits recovery state u. A student reaches it with eta=1/10. Opposite correct recovery actions in two equally likely compatible worlds force expected regret at least eta/2 unless extra information is supplied.",
+        "id": "C3"
+      },
+      {
+        "claim": "In the same two-step example, first-step teacher/student mixing beta yields recovery-state visitation (1-beta)*eta; beta=1 supplies no off-teacher-state labels. A valid oracle label at an actually reached u can resolve that finite ambiguity, conditional on authorized execution and observable relevant state.",
+        "id": "C4"
+      },
+      {
+        "claim": "Hidden H uniformly selects logged action A=H and reward=1. Worlds reward=1[A=H] versus reward=1 have identical marginal logs but different intervention value; marginal action frequencies alone do not supply sequential exchangeability.",
+        "id": "C5"
+      },
+      {
+        "claim": "A stated independent per-step error hazard epsilon=1/10 with absorbing failure and T=10 has exact loss sum_t(1-(1-epsilon)^t), illustrating compounding under a fixed constructed process, not a universal equality or experiment.",
+        "id": "C6"
+      },
+      {
+        "claim": "A finite fully supported two-action example verifies expectation of original importance sampling and doubly robust expression with known propensities; show which assumption restores identification, without claiming a new estimator.",
+        "id": "C7"
+      }
+    ],
+    "wall_timeout_seconds": 1
+  },
+  "planned_deliverables": [
+    "Chinese source-bound analysis",
+    "primary/source identity and read-scope index",
+    "one planned finite exact-check script/result if still substantively necessary",
+    "minimal actual caller/interface design with Unknown/cancel/permissions and independent acceptance boundaries",
+    "small create-only Mac checkpoint"
+  ],
+  "primary_retrieval_policy": "Only original publisher/arXiv/authors; record URLs, versions, exact read ranges and failures. Do not treat abstract access as full-paper read.",
+  "prohibited": [
+    "Cargo",
+    "rustfmt",
+    "Rust or project test execution",
+    "third-party code/model/data downloads",
+    "GPU or benchmark",
+    "new issuer/reward/chain events",
+    "production source modification",
+    "automatic unsafe exploration/tool calls",
+    "repeating earlier tiny checks"
+  ],
+  "schema": "hepta.passive-to-online-policy-identifiability.plan.v1",
+  "scope": [
+    "Actual Q3A/ordinary/provider source interfaces and exact identities; no claim these selected layers are a single qualified build",
+    "DAgger original Ross/Gordon/Bagnell 2011 primary; one primary off-policy support/identification/DR source",
+    "Distinguish teacher imitation, student-state visitation, logged state/propensity, task utility, source consent and action permission",
+    "No inference of hidden chain-of-thought from final answers/tool records",
+    "No repetition of fixed-encoder collision report; counterexamples use missing state-action coverage or latent causal confounding even when visible states are distinct"
+  ],
+  "sequencing": "Q3C source review/checkpoint complete; freeze this PLAN, then read primary sources and actual caller scope, then author/check the predeclared own arithmetic at most once, then report/review.",
+  "source_policy": "Use already pinned paths/receipts and report missing body/identity precisely. No broad repository/registry scan, no replacement for unknown remote jobs.",
+  "status": "PLAN_FROZEN_BEFORE_PRIMARY_RESEARCH_AND_OWN_ARITHMETIC"
+}

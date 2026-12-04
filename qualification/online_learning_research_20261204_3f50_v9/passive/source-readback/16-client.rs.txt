@@ -1,0 +1,231 @@
+
+# SOURCE codex-rs/core/src/client.rs; ORIGINAL LINES 2040-2090
+2040:                     ) {
+2041:                         Ok(fingerprint) => checkpoint.authorize(fingerprint.as_str()).await?,
+2042:                         Err(error) => {
+2043:                             checkpoint
+2044:                                 .unavailable(error.reason_code(), error.detail())
+2045:                                 .await?
+2046:                         }
+2047:                     }
+2048:                     recovery_checkpoint_authorized = true;
+2049:                 }
+2050:                 match begin_active_model_provider_policy(
+2051:                     active_policies,
+2052:                     prepared.invocation_input(context),
+2053:                 )
+2054:                 .await
+2055:                 .map_err(model_provider_policy_error)?
+2056:                 {
+2057:                     ModelProviderPolicyBegin::NoPolicy if has_ephemeral_input => {
+2058:                         return Err(model_provider_policy_error(ModelProviderPolicyError::new(
+2059:                             "ephemeral_model_input_policy_missing",
+2060:                             "ephemeral model input requires an active provider policy lease",
+2061:                         )));
+2062:                     }
+2063:                     ModelProviderPolicyBegin::NoPolicy => None,
+2064:                     ModelProviderPolicyBegin::Allow { lease } => {
+2065:                         visible_capture = VisibleProviderCaptureV1::for_turn(Some(context))
+2066:                             .and_then(|owner| {
+2067:                                 owner.admit(
+2068:                                     prepared.invocation_input(context),
+2069:                                     &request_for_policy.input,
+2070:                                 )
+2071:                             });
+2072:                         if visible_capture.is_some() {
+2073:                             tool_capture = context
+2074:                                 .thread_store
+2075:                                 .get::<crate::tool_attempt_capture::ToolAttemptCaptureV1>(
+2076:                             );
+2077:                         }
+2078:                         let dispatch = provider_http_dispatch_metadata(&options.extra_headers);
+2079:                         Some(AdmittedProviderAttempt::new(lease, dispatch))
+2080:                     }
+2081:                     ModelProviderPolicyBegin::Block {
+2082:                         reason_code,
+2083:                         message,
+2084:                     } => return Err(model_provider_policy_blocked(reason_code, message)),
+2085:                 }
+2086:             } else {
+2087:                 None
+2088:             };
+2089:             if !recovery_checkpoint_authorized
+2090:                 && let (Some(context), Some(checkpoint)) =
+
+# SOURCE codex-rs/core/src/client.rs; ORIGINAL LINES 3150-3325
+3150:     provider_attempt: Option<ProviderAttemptOwner>,
+3151:     redact_provider_errors: bool,
+3152:     encoded_request_observer: Option<ProviderResponseObservation>,
+3153: ) -> (ResponseStream, oneshot::Receiver<LastResponse>)
+3154: where
+3155:     S: futures::Stream<Item = std::result::Result<ResponseEvent, ApiError>>
+3156:         + Unpin
+3157:         + Send
+3158:         + 'static,
+3159: {
+3160:     let (tx_event, rx_event) =
+3161:         mpsc::channel::<ProviderEventEnvelope>(RESPONSE_STREAM_CHANNEL_CAPACITY);
+3162:     let (tx_last_response, rx_last_response) = oneshot::channel::<LastResponse>();
+3163:     let consumer_dropped = CancellationToken::new();
+3164:     let consumer_dropped_for_stream = consumer_dropped.clone();
+3165: 
+3166:     let ProviderResponseObservation {
+3167:         encoded_request_observer,
+3168:         visible_capture,
+3169:         tool_capture,
+3170:     } = encoded_request_observer.unwrap_or_default();
+3171:     tokio::spawn(async move {
+3172:         let mut logged_error = false;
+3173:         let mut tx_last_response = Some(tx_last_response);
+3174:         let mut items_added: Vec<ResponseItem> = Vec::new();
+3175:         let (request_start, mut ttft_ms) = (Instant::now(), None);
+3176:         let mut api_stream = api_stream;
+3177:         let mut tool_controller = if provider_attempt.is_some() {
+3178:             tool_capture
+3179:                 .zip(visible_capture.as_ref())
+3180:                 .and_then(|(owner, source)| {
+3181:                     crate::tool_attempt_capture::ProviderToolController::new(
+3182:                         owner,
+3183:                         Arc::clone(source),
+3184:                         consumer_dropped.clone(),
+3185:                     )
+3186:                 })
+3187:         } else {
+3188:             None
+3189:         };
+3190:         let mut provider_terminal = ProviderResponseTerminal::new(provider_attempt);
+3191:         let upstream_request_id = upstream_request_id.as_deref();
+3192:         if let Some(upstream_request_id) = upstream_request_id {
+3193:             feedback_tags!(last_model_request_id = upstream_request_id);
+3194:         }
+3195:         loop {
+3196:             let event = tokio::select! {
+3197:                 _ = consumer_dropped.cancelled() => {
+3198:                     if let Some(capture) = &mut tool_controller {
+3199:                         capture.observed_terminal("consumer_dropped");
+3200:                     }
+3201:                     finish_abandoned_provider_response(
+3202:                         &mut provider_terminal,
+3203:                         "provider_response_consumer_dropped",
+3204:                         &items_added,
+3205:                         encoded_request_observer.as_ref(),
+3206:                         tool_controller.as_mut(),
+3207:                     ).await;
+3208:                     inference_trace_attempt.record_cancelled(
+3209:                         STREAM_DROPPED_REASON,
+3210:                         upstream_request_id,
+3211:                         &items_added,
+3212:                     );
+3213:                     return;
+3214:                 }
+3215:                 event = api_stream.next() => event,
+3216:             };
+3217:             let Some(event) = event else {
+3218:                 break;
+3219:             };
+3220:             if let (Some(capture), Ok(event)) = (&visible_capture, &event) {
+3221:                 capture.observe_event(event);
+3222:             }
+3223:             let tool_origin = match (&mut tool_controller, &event) {
+3224:                 (Some(capture), Ok(event)) => capture.observe_event(event),
+3225:                 _ => None,
+3226:             };
+3227:             match event {
+3228:                 Ok(ResponseEvent::OutputItemDone(item)) => {
+3229:                     items_added.push(item.clone());
+3230:                     if tx_event
+3231:                         .send(ProviderEventEnvelope {
+3232:                             event: Ok(ResponseEvent::OutputItemDone(item)),
+3233:                             tool_origin,
+3234:                         })
+3235:                         .await
+3236:                         .is_err()
+3237:                     {
+3238:                         finish_abandoned_provider_response(
+3239:                             &mut provider_terminal,
+3240:                             "provider_response_consumer_dropped",
+3241:                             &items_added,
+3242:                             encoded_request_observer.as_ref(),
+3243:                             tool_controller.as_mut(),
+3244:                         )
+3245:                         .await;
+3246:                         inference_trace_attempt.record_cancelled(
+3247:                             STREAM_DROPPED_REASON,
+3248:                             upstream_request_id,
+3249:                             &items_added,
+3250:                         );
+3251:                         return;
+3252:                     }
+3253:                 }
+3254:                 Ok(ResponseEvent::Completed {
+3255:                     response_id,
+3256:                     token_usage,
+3257:                     end_turn,
+3258:                 }) => {
+3259:                     let provider_terminal_committed = match provider_terminal
+3260:                         .finish_completed(&response_id, &items_added, &token_usage, end_turn)
+3261:                         .await
+3262:                     {
+3263:                         Ok(committed) => committed,
+3264:                         Err(error) => {
+3265:                             let error = model_provider_policy_error(error);
+3266:                             inference_trace_attempt.record_failed(
+3267:                                 &error,
+3268:                                 upstream_request_id,
+3269:                                 &items_added,
+3270:                             );
+3271:                             session_telemetry.see_event_completed_failed(&error);
+3272:                             let _ = tx_event
+3273:                                 .send(ProviderEventEnvelope::plain(Err(error)))
+3274:                                 .await;
+3275:                             return;
+3276:                         }
+3277:                     };
+3278:                     if let Some(capture) = &mut tool_controller {
+3279:                         capture.lease_acknowledged(provider_terminal_committed);
+3280:                     }
+3281:                     if let Err(error) = observe_encoded_request_terminal(
+3282:                         encoded_request_observer.as_ref(),
+3283:                         codex_api::EncodedRequestTerminal::Completed {
+3284:                             response_id: response_id.clone(),
+3285:                         },
+3286:                     )
+3287:                     .await
+3288:                     {
+3289:                         inference_trace_attempt.record_failed(
+3290:                             &error,
+3291:                             upstream_request_id,
+3292:                             &items_added,
+3293:                         );
+3294:                         session_telemetry.see_event_completed_failed(&error);
+3295:                         let _ = tx_event
+3296:                             .send(ProviderEventEnvelope::plain(Err(error)))
+3297:                             .await;
+3298:                         return;
+3299:                     }
+3300:                     if let Some(capture) = &mut tool_controller {
+3301:                         capture.observer_succeeded();
+3302:                         if provider_terminal_committed {
+3303:                             capture.seal();
+3304:                         }
+3305:                     }
+3306:                     if provider_terminal_committed
+3307:                         && !consumer_dropped.is_cancelled()
+3308:                         && let Some(capture) = &visible_capture
+3309:                     {
+3310:                         capture.complete(&response_id, end_turn);
+3311:                     }
+3312:                     feedback_tags!(last_model_response_id = &response_id);
+3313:                     if let Some(usage) = &token_usage {
+3314:                         session_telemetry.sse_event_completed(usage, ttft_ms);
+3315:                     }
+3316:                     inference_trace_attempt.record_completed(
+3317:                         &response_id,
+3318:                         upstream_request_id,
+3319:                         &token_usage,
+3320:                         &items_added,
+3321:                     );
+3322:                     if let Some(sender) = tx_last_response.take() {
+3323:                         let _ = sender.send(LastResponse {
+3324:                             response_id: response_id.clone(),
+3325:                             items_added: std::mem::take(&mut items_added),

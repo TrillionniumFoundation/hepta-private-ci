@@ -1,0 +1,469 @@
+
+# SOURCE codex-rs/core/src/tools/parallel.rs; ORIGINAL LINES 35-378
+35: 
+36: const HANDLER_TASK_JOIN_ERROR_REASON_CODE: &str = "handler_task_join_error";
+37: #[cfg(not(test))]
+38: const POLICY_TERMINAL_CANCELLATION_GRACE: Duration = Duration::from_secs(1);
+39: #[cfg(test)]
+40: const POLICY_TERMINAL_CANCELLATION_GRACE: Duration = Duration::from_millis(50);
+41: const POLICY_RESULT_WITHHELD_MESSAGE: &str = "tool dispatch reached a durable terminal before cancellation, but result post-processing did not finish; result withheld; do not retry automatically";
+42: const POLICY_TERMINAL_UNCONFIRMED_MESSAGE: &str =
+43:     "tool policy terminal persistence is unconfirmed; do not retry automatically";
+44: 
+45: struct ToolCallTimingGuard {
+46:     started_at: Instant,
+47:     execution_started_at: Arc<OnceLock<Instant>>,
+48:     conversation_id: String,
+49:     turn_id: String,
+50:     call_id: String,
+51:     tool_name: codex_tools::ToolName,
+52: }
+53: 
+54: #[derive(Clone)]
+55: pub(crate) struct ToolCallRuntime {
+56:     session: Arc<Session>,
+57:     // Tool calls may run later, so retain the step whose tool list advertised them.
+58:     step_context: Arc<StepContext>,
+59:     tracker: SharedTurnDiffTracker,
+60:     parallel_execution: Arc<RwLock<()>>,
+61: }
+62: 
+63: impl ToolCallRuntime {
+64:     pub(crate) fn new(
+65:         session: Arc<Session>,
+66:         step_context: Arc<StepContext>,
+67:         tracker: SharedTurnDiffTracker,
+68:     ) -> Self {
+69:         Self {
+70:             session,
+71:             step_context,
+72:             tracker,
+73:             parallel_execution: Arc::new(RwLock::new(())),
+74:         }
+75:     }
+76: 
+77:     pub(crate) fn create_diff_consumer(
+78:         &self,
+79:         tool_name: &codex_tools::ToolName,
+80:     ) -> Option<Box<dyn ToolArgumentDiffConsumer>> {
+81:         self.step_context
+82:             .tool_router
+83:             .create_diff_consumer(tool_name)
+84:     }
+85: 
+86:     #[instrument(level = "trace", skip_all)]
+87:     pub(crate) fn handle_tool_call(
+88:         self,
+89:         call: ToolCall,
+90:         cancellation_token: CancellationToken,
+91:     ) -> impl std::future::Future<Output = Result<ResponseInputItem, CodexErr>> {
+92:         let error_call = call.clone();
+93:         let source = call.direct_source();
+94:         let future = self.handle_tool_call_with_source(call, source, cancellation_token);
+95:         async move {
+96:             match future.await {
+97:                 Ok(response) => Ok(response.into_response()),
+98:                 Err(FunctionCallError::Fatal(message)) => Err(CodexErr::Fatal(message)),
+99:                 Err(other) => Ok(Self::failure_response(error_call, other)),
+100:             }
+101:         }
+102:         .in_current_span()
+103:     }
+104: 
+105:     pub(crate) fn handle_tool_call_with_provider_origin(
+106:         self,
+107:         call: ToolCall,
+108:         cancellation_token: CancellationToken,
+109:         provider_tool_origin: Option<crate::tool_attempt_capture::ProviderToolTicket>,
+110:     ) -> impl std::future::Future<Output = Result<ResponseInputItem, CodexErr>> {
+111:         let error_call = call.clone();
+112:         let source = call.direct_source();
+113:         let future = self.handle_tool_call_with_source_and_origin(
+114:             call,
+115:             source,
+116:             cancellation_token,
+117:             provider_tool_origin,
+118:         );
+119:         async move {
+120:             match future.await {
+121:                 Ok(response) => Ok(response.into_response()),
+122:                 Err(FunctionCallError::Fatal(message)) => Err(CodexErr::Fatal(message)),
+123:                 Err(other) => Ok(Self::failure_response(error_call, other)),
+124:             }
+125:         }
+126:         .in_current_span()
+127:     }
+128: 
+129:     #[instrument(level = "trace", skip_all)]
+130:     pub(crate) fn handle_tool_call_with_source(
+131:         self,
+132:         call: ToolCall,
+133:         source: ToolCallSource,
+134:         cancellation_token: CancellationToken,
+135:     ) -> impl std::future::Future<Output = Result<AnyToolResult, FunctionCallError>> {
+136:         self.handle_tool_call_with_source_and_origin(call, source, cancellation_token, None)
+137:     }
+138: 
+139:     fn handle_tool_call_with_source_and_origin(
+140:         self,
+141:         call: ToolCall,
+142:         source: ToolCallSource,
+143:         cancellation_token: CancellationToken,
+144:         provider_tool_origin: Option<crate::tool_attempt_capture::ProviderToolTicket>,
+145:     ) -> impl std::future::Future<Output = Result<AnyToolResult, FunctionCallError>> {
+146:         if self
+147:             .step_context
+148:             .turn
+149:             .config
+150:             .features
+151:             .enabled(codex_features::Feature::ExecutedToolCallMetadata)
+152:             && let Some(executed_tool_calls) = self.session.services.executed_tool_calls.as_ref()
+153:         {
+154:             executed_tool_calls.record_tool_call(
+155:                 &call,
+156:                 &source,
+157:                 super::effective_tool_mode(&self.step_context.turn),
+158:             );
+159:         }
+160:         let router = &self.step_context.tool_router;
+161:         let supports_parallel = router.tool_supports_parallel(&call);
+162:         let tool_runtime = router.tool_runtime(&call);
+163:         let wait_for_runtime_cancellation = tool_runtime
+164:             .as_ref()
+165:             .is_some_and(|runtime| runtime.waits_for_runtime_cancellation());
+166:         let router = Arc::clone(router);
+167:         let session = Arc::clone(&self.session);
+168:         let step_context = Arc::clone(&self.step_context);
+169:         let turn = Arc::clone(&step_context.turn);
+170:         let tracker = Arc::clone(&self.tracker);
+171:         let lock = Arc::clone(&self.parallel_execution);
+172:         let invocation_cancellation_token = cancellation_token.clone();
+173:         let started = Instant::now();
+174:         let tool_call_timing_guard =
+175:             ToolCallTimingGuard::capture(started, &session.thread_id, &turn.sub_id, &call, &source);
+176:         let execution_started_at = tool_call_timing_guard
+177:             .as_ref()
+178:             .map(|timing| Arc::clone(&timing.execution_started_at));
+179:         let abort_session = Arc::clone(&session);
+180:         let abort_source = source.clone();
+181:         let abort_turn = Arc::clone(&turn);
+182:         let attempt_id = ToolDispatchAttemptId::new();
+183:         if has_active_tool_policy(session.as_ref()) {
+184:             attempt_id.activate_policy();
+185:         }
+186:         let dispatch_attempt_id = attempt_id.clone();
+187:         let terminal_outcome_reached = Arc::new(AtomicBool::new(false));
+188:         let dispatch_terminal_outcome_reached = Arc::clone(&terminal_outcome_reached);
+189:         let dispatch_call = call.clone();
+190: 
+191:         let dispatch_span = trace_span!(
+192:             "dispatch_tool_call_with_code_mode_result",
+193:             otel.name = %call.tool_name,
+194:             tool_name = %call.tool_name,
+195:             call_id = call.call_id.as_str(),
+196:             aborted = false,
+197:         );
+198:         let abort_dispatch_span = dispatch_span.clone();
+199: 
+200:         let mut dispatch_handle: AbortOnDropHandle<Result<AnyToolResult, FunctionCallError>> =
+201:             AbortOnDropHandle::new(tokio::spawn(async move {
+202:                 if let Some(tool_runtime) = tool_runtime
+203:                     && let Some(readiness) = tool_runtime.wait_until_ready(&session)
+204:                 {
+205:                     readiness.await;
+206:                 }
+207: 
+208:                 let _guard = if supports_parallel {
+209:                     Either::Left(lock.read().await)
+210:                 } else {
+211:                     Either::Right(lock.write().await)
+212:                 };
+213:                 // Admission through the parallel-execution gate marks the end
+214:                 // of dispatch waiting and the start of handler execution.
+215:                 if let Some(execution_started_at) = execution_started_at {
+216:                     let _ = execution_started_at.set(Instant::now());
+217:                 }
+218: 
+219:                 router
+220:                     .dispatch_tool_call_with_terminal_outcome(
+221:                         session,
+222:                         step_context,
+223:                         invocation_cancellation_token,
+224:                         tracker,
+225:                         dispatch_call,
+226:                         source.clone(),
+227:                         dispatch_attempt_id,
+228:                         dispatch_terminal_outcome_reached,
+229:                         provider_tool_origin,
+230:                     )
+231:                     .instrument(dispatch_span.clone())
+232:                     .await
+233:             }));
+234: 
+235:         async move {
+236:             let _tool_call_timing_guard = tool_call_timing_guard;
+237:             tokio::select! {
+238:                 res = &mut dispatch_handle => match res {
+239:                     Ok(result) => result,
+240:                     Err(err) => {
+241:                         Self::notify_join_error_terminal_if_needed(
+242:                             abort_session.as_ref(),
+243:                             abort_turn.as_ref(),
+244:                             &call,
+245:                             &attempt_id,
+246:                             abort_source.clone(),
+247:                             terminal_outcome_reached.as_ref(),
+248:                             /*terminal_claimed_by_outer*/ false,
+249:                         )
+250:                         .await?;
+251:                         Err(Self::tool_task_join_error(err))
+252:                     }
+253:                 },
+254:                 _ = cancellation_token.cancelled() => {
+255:                     if attempt_id.policy_is_active() {
+256:                         return Self::handle_active_policy_cancellation(
+257:                             &mut dispatch_handle,
+258:                             wait_for_runtime_cancellation,
+259:                             started,
+260:                             &abort_dispatch_span,
+261:                             abort_session.as_ref(),
+262:                             abort_turn.as_ref(),
+263:                             &call,
+264:                             &attempt_id,
+265:                             abort_source,
+266:                             terminal_outcome_reached.as_ref(),
+267:                         )
+268:                         .await;
+269:                     }
+270:                     if terminal_outcome_reached.load(Ordering::Acquire) || dispatch_handle.is_finished() {
+271:                         match dispatch_handle.await {
+272:                             Ok(result) => result,
+273:                             Err(err) => {
+274:                                 Self::notify_join_error_terminal_if_needed(
+275:                                     abort_session.as_ref(),
+276:                                     abort_turn.as_ref(),
+277:                                     &call,
+278:                                     &attempt_id,
+279:                                     abort_source.clone(),
+280:                                     terminal_outcome_reached.as_ref(),
+281:                                     /*terminal_claimed_by_outer*/ false,
+282:                                 )
+283:                                 .await?;
+284:                                 Err(Self::tool_task_join_error(err))
+285:                             }
+286:                         }
+287:                     } else {
+288:                         let secs = started.elapsed().as_secs_f32().max(0.1);
+289:                         abort_dispatch_span.record("aborted", true);
+290:                         if wait_for_runtime_cancellation {
+291:                             if terminal_outcome_reached.swap(true, Ordering::AcqRel) {
+292:                                 return match dispatch_handle.await {
+293:                                     Ok(result) => result,
+294:                                     Err(err) => {
+295:                                         Self::notify_join_error_terminal_if_needed(
+296:                                             abort_session.as_ref(),
+297:                                             abort_turn.as_ref(),
+298:                                             &call,
+299:                                             &attempt_id,
+300:                                             abort_source.clone(),
+301:                                             terminal_outcome_reached.as_ref(),
+302:                                             /*terminal_claimed_by_outer*/ false,
+303:                                         )
+304:                                         .await?;
+305:                                         Err(Self::tool_task_join_error(err))
+306:                                     }
+307:                                 };
+308:                             }
+309:                             // The abort owns the terminal outcome; await only so
+310:                             // the runtime can finish process teardown.
+311:                             match dispatch_handle.await {
+312:                                 Ok(_) => {}
+313:                                 Err(err) if err.is_cancelled() => {}
+314:                                 Err(err) => {
+315:                                     Self::notify_join_error_terminal_if_needed(
+316:                                         abort_session.as_ref(),
+317:                                         abort_turn.as_ref(),
+318:                                         &call,
+319:                                         &attempt_id,
+320:                                         abort_source.clone(),
+321:                                         terminal_outcome_reached.as_ref(),
+322:                                         /*terminal_claimed_by_outer*/ true,
+323:                                     )
+324:                                     .await?;
+325:                                     return Err(Self::tool_task_join_error(err));
+326:                                 }
+327:                             }
+328:                         } else {
+329:                             if terminal_outcome_reached.swap(true, Ordering::AcqRel) {
+330:                                 return match dispatch_handle.await {
+331:                                     Ok(result) => result,
+332:                                     Err(err) => {
+333:                                         Self::notify_join_error_terminal_if_needed(
+334:                                             abort_session.as_ref(),
+335:                                             abort_turn.as_ref(),
+336:                                             &call,
+337:                                             &attempt_id,
+338:                                             abort_source.clone(),
+339:                                             terminal_outcome_reached.as_ref(),
+340:                                             /*terminal_claimed_by_outer*/ false,
+341:                                         )
+342:                                         .await?;
+343:                                         Err(Self::tool_task_join_error(err))
+344:                                     }
+345:                                 };
+346:                             }
+347:                             dispatch_handle.abort();
+348:                             match dispatch_handle.await {
+349:                                 Ok(result) => return result,
+350:                                 Err(err) if err.is_cancelled() => {}
+351:                                 Err(err) => {
+352:                                     Self::notify_join_error_terminal_if_needed(
+353:                                         abort_session.as_ref(),
+354:                                         abort_turn.as_ref(),
+355:                                         &call,
+356:                                         &attempt_id,
+357:                                         abort_source.clone(),
+358:                                         terminal_outcome_reached.as_ref(),
+359:                                         /*terminal_claimed_by_outer*/ true,
+360:                                     )
+361:                                     .await?;
+362:                                     return Err(Self::tool_task_join_error(err));
+363:                                 }
+364:                             }
+365:                         }
+366:                         let response = Self::aborted_response(&call, secs);
+367:                         notify_tool_aborted(
+368:                             abort_session.as_ref(),
+369:                             abort_turn.as_ref(),
+370:                             call.call_id.as_str(),
+371:                             &attempt_id,
+372:                             &call.tool_name,
+373:                             abort_source,
+374:                         )
+375:                         .await?;
+376:                         Ok(response)
+377:                     }
+378:                 },
+
+# SOURCE codex-rs/core/src/tools/parallel.rs; ORIGINAL LINES 385-505
+385: impl ToolCallRuntime {
+386:     #[allow(clippy::too_many_arguments)]
+387:     async fn handle_active_policy_cancellation(
+388:         dispatch_handle: &mut AbortOnDropHandle<Result<AnyToolResult, FunctionCallError>>,
+389:         wait_for_runtime_cancellation: bool,
+390:         started: Instant,
+391:         abort_dispatch_span: &tracing::Span,
+392:         session: &Session,
+393:         turn: &crate::session::turn_context::TurnContext,
+394:         call: &ToolCall,
+395:         attempt_id: &ToolDispatchAttemptId,
+396:         source: ToolCallSource,
+397:         legacy_terminal_outcome_reached: &AtomicBool,
+398:     ) -> Result<AnyToolResult, FunctionCallError> {
+399:         if dispatch_handle.is_finished() {
+400:             return match (&mut *dispatch_handle).await {
+401:                 Ok(result) => result,
+402:                 Err(err) => {
+403:                     Self::notify_join_error_terminal_if_needed(
+404:                         session,
+405:                         turn,
+406:                         call,
+407:                         attempt_id,
+408:                         source,
+409:                         legacy_terminal_outcome_reached,
+410:                         /*terminal_claimed_by_outer*/ false,
+411:                     )
+412:                     .await?;
+413:                     Err(Self::tool_task_join_error(err))
+414:                 }
+415:             };
+416:         }
+417: 
+418:         loop {
+419:             match attempt_id.policy_terminal_phase() {
+420:                 ToolPolicyTerminalPhase::Open => {
+421:                     if !attempt_id.try_claim_policy_cancellation() {
+422:                         continue;
+423:                     }
+424:                 }
+425:                 ToolPolicyTerminalPhase::PreHandlerWriting => {
+426:                     match tokio::time::timeout(
+427:                         POLICY_TERMINAL_CANCELLATION_GRACE,
+428:                         attempt_id.wait_for_policy_terminal_resolution(),
+429:                     )
+430:                     .await
+431:                     {
+432:                         Ok(_) => continue,
+433:                         Err(_) => {
+434:                             if !attempt_id.mark_pre_handler_terminal_unconfirmed() {
+435:                                 continue;
+436:                             }
+437:                             dispatch_handle.abort();
+438:                             let _ = (&mut *dispatch_handle).await;
+439:                             return Err(FunctionCallError::Fatal(
+440:                                 POLICY_TERMINAL_UNCONFIRMED_MESSAGE.to_string(),
+441:                             ));
+442:                         }
+443:                     }
+444:                 }
+445:                 ToolPolicyTerminalPhase::HandlerWriting => {
+446:                     match tokio::time::timeout(
+447:                         POLICY_TERMINAL_CANCELLATION_GRACE,
+448:                         attempt_id.wait_for_policy_terminal_resolution(),
+449:                     )
+450:                     .await
+451:                     {
+452:                         Ok(_) => continue,
+453:                         Err(_) => {
+454:                             if !attempt_id.mark_handler_terminal_unconfirmed() {
+455:                                 continue;
+456:                             }
+457:                             dispatch_handle.abort();
+458:                             let _ = (&mut *dispatch_handle).await;
+459:                             return Err(FunctionCallError::Fatal(
+460:                                 POLICY_TERMINAL_UNCONFIRMED_MESSAGE.to_string(),
+461:                             ));
+462:                         }
+463:                     }
+464:                 }
+465:                 ToolPolicyTerminalPhase::PreHandlerCommitted
+466:                 | ToolPolicyTerminalPhase::HandlerCommitted => {
+467:                     dispatch_handle.abort();
+468:                     match (&mut *dispatch_handle).await {
+469:                         Ok(_) => {}
+470:                         Err(err) if err.is_cancelled() => {}
+471:                         Err(err) => return Err(Self::tool_task_join_error(err)),
+472:                     }
+473:                     return Ok(Self::policy_result_withheld_response(call));
+474:                 }
+475:                 ToolPolicyTerminalPhase::PreHandlerUnconfirmed
+476:                 | ToolPolicyTerminalPhase::HandlerUnconfirmed => {
+477:                     dispatch_handle.abort();
+478:                     let _ = (&mut *dispatch_handle).await;
+479:                     return Err(FunctionCallError::Fatal(
+480:                         POLICY_TERMINAL_UNCONFIRMED_MESSAGE.to_string(),
+481:                     ));
+482:                 }
+483:                 ToolPolicyTerminalPhase::CancellationClaimed => {
+484:                     let secs = started.elapsed().as_secs_f32().max(0.1);
+485:                     abort_dispatch_span.record("aborted", true);
+486:                     let joined = if wait_for_runtime_cancellation {
+487:                         (&mut *dispatch_handle).await
+488:                     } else {
+489:                         dispatch_handle.abort();
+490:                         (&mut *dispatch_handle).await
+491:                     };
+492:                     match joined {
+493:                         Ok(result) => {
+494:                             if attempt_id.policy_terminal_phase()
+495:                                 == ToolPolicyTerminalPhase::CancellationClaimed
+496:                             {
+497:                                 notify_tool_aborted(
+498:                                     session,
+499:                                     turn,
+500:                                     call.call_id.as_str(),
+501:                                     attempt_id,
+502:                                     &call.tool_name,
+503:                                     source.clone(),
+504:                                 )
+505:                                 .await?;
