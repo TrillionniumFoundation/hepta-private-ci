@@ -6,8 +6,10 @@ Repository administration for the explicitly requested consolidation of
 
 The program never changes the default branch or repository protection.
 The live default and `main` are never deleted.
-It freezes all branch heads, reports unmerged deltas and real Git merge previews,
-and verifies a full Git bundle before attempting any deletion.
+It freezes all branch heads, reports unmerged deltas and real Git merge previews
+for unprotected branches, and verifies a full Git bundle before attempting any
+deletion. Protected branches retain their exact tip, tree and ancestry inventory;
+their source is not processed into speculative merge previews.
 Only a frozen, unchanged head already retained by `main` is eligible. An explicit
 per-ref lease and an atomic push reject races or server protection failures.
 Unmerged, newly created, or advanced branches remain for content-level review.

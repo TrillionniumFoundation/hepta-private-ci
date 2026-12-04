@@ -1,0 +1,55 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
+load("//:defs.bzl", "WINDOWS_RUSTC_LINK_FLAGS")
+
+# Cargo intentionally retains a standalone lock graph. Bazel uses the existing
+# root lock graph; all direct version requirements are shared with codex-rs.
+# Keep the independent Cargo gate as well as these discoverable Bazel targets.
+filegroup(
+    name = "package-files",
+    srcs = glob(["**"], exclude = ["BUILD.bazel", "target/**"]),
+    visibility = ["//visibility:public"],
+)
+
+rust_library(
+    name = "hepta-memory-federation-wire",
+    srcs = glob(["src/**/*.rs"], exclude = ["src/bin/**"]),
+    crate_name = "codex_hepta_memory_federation_wire",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//codex-rs/hepta-memory-federation",
+        "//codex-rs/hepta-types",
+        "//codex-rs/hepta-wire",
+        "@crates//:hmac",
+        "@crates//:rand",
+        "@crates//:serde",
+        "@crates//:serde_json",
+        "@crates//:sha2",
+        "@crates//:thiserror",
+        "@crates//:zeroize",
+    ],
+)
+
+rust_test(
+    name = "hepta-memory-federation-wire-unit-tests",
+    crate = ":hepta-memory-federation-wire",
+    env = {"RUST_MIN_STACK": "8388608"},
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS,
+)
+
+rust_binary(
+    name = "memory_federation_capacity_probe",
+    srcs = ["src/bin/memory_federation_capacity_probe.rs"],
+    crate_name = "memory_federation_capacity_probe",
+    crate_root = "src/bin/memory_federation_capacity_probe.rs",
+    edition = "2024",
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":hepta-memory-federation-wire",
+        "//codex-rs/hepta-types",
+        "@crates//:serde",
+        "@crates//:serde_json",
+    ],
+)
