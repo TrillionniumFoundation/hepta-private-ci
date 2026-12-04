@@ -75,7 +75,7 @@ pub use memory_cell_types::MemoryCellSourceClaimV1;
 pub use memory_cell_types::MemoryCellSourceError;
 
 #[cfg(test)]
-#[path = "memory_cell_test_support.rs"]
+#[path = "memory_cell_support_tests.rs"]
 mod memory_cell_test_support;
 #[cfg(test)]
 #[path = "memory_cell_tests.rs"]
