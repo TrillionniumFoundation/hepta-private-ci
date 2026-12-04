@@ -58,6 +58,9 @@ use crate::local_lease_outbox::legacy_dispatch_operation_digest;
 use crate::operation_claims;
 use crate::operation_claims::DurableDispatchClaim;
 
+#[path = "production_episodic.rs"]
+mod episodic;
+
 #[path = "memory_cell_invocation.rs"]
 mod memory_cell_invocation;
 #[path = "memory_cell_source.rs"]
