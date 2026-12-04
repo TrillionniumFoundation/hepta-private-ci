@@ -176,64 +176,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
                     .map_err(|_| CellExecutionError::InvalidInput)?,
             );
         }
-        let training: Vec<_> = data
-            .training
-            .iter()
-            .map(|s| {
-                (
-                    s.row_id.into_array(),
-                    s.source_digest.into_array(),
-                    s.features.encoder_digest().into_array(),
-                    s.features.generation().get(),
-                    s.features.input_digest().into_array(),
-                    s.features.feature_digest().into_array(),
-                    s.features.feature_vector_q24(),
-                    &s.targets_q24,
-                )
-            })
-            .collect();
-        let retention: Vec<_> = data
-            .retention
-            .iter()
-            .map(|s| {
-                (
-                    s.row_id.into_array(),
-                    s.source_digest.into_array(),
-                    s.parent_features.encoder_digest().into_array(),
-                    [
-                        s.parent_features.generation().get(),
-                        s.candidate_features.generation().get(),
-                    ],
-                    s.parent_features.input_digest().into_array(),
-                    s.parent_features.feature_digest().into_array(),
-                    s.parent_features.feature_vector_q24(),
-                    &s.targets_q24,
-                )
-            })
-            .collect();
-        let bytes = serde_json::to_vec(&(
-            binding.domain,
-            binding.context_digest.into_array(),
-            binding.parent_artifact_digest.into_array(),
-            data.scope.digest().into_array(),
-            data.source_frontier.into_array(),
-            data.source_receipt_digest.into_array(),
-            data.credit_profile_digest.into_array(),
-            (
-                ridge.ridge.to_bits(),
-                ridge.maximum_parameter_delta_q24,
-                ridge.maximum_solver_payload_bytes,
-                ridge.maximum_solver_multiply_adds,
-                plan.maximum_retention_error_increase_q48,
-                plan.maximum_retention_output_delta_q24,
-            ),
-            training,
-            retention,
-        ))
-        .map_err(|_| CellExecutionError::InvalidInput)?;
-        if bytes.len() > 1_048_576 {
-            return Err(CellExecutionError::CapacityExceeded);
-        }
+        let bytes = observations::encode_dataset(&binding, data, plan, 1_048_576)?;
         let solver_payload = 8 * (2 * p * p + 2 * k * p + 4 * p);
         // Moments accumulation/merge preceded construction and is outside this
         // proposal's cost. Row validation/hashing still occurs at construction.

@@ -12,7 +12,6 @@ use crate::CellHeadActionOnlySourceSetV1;
 use crate::CellHeadActionOnlyStatisticsV1;
 use crate::CellHeadArtifactV1;
 use crate::CellScopeV1;
-use crate::CellUpdateBudgetV1;
 use crate::CellUpdateCandidateV1;
 use crate::CellUpdateOutcomeV1;
 use crate::CellUpdatePortV1;
@@ -23,6 +22,12 @@ use crate::fit_cell_head_ridge;
 
 #[path = "cell_head_update_data.rs"]
 mod data;
+
+#[path = "cell_head_update_observations.rs"]
+pub(crate) mod observations;
+
+#[path = "cell_head_update_request.rs"]
+pub(crate) mod request;
 
 #[path = "cell_head_update_action.rs"]
 mod action_head;
@@ -139,7 +144,7 @@ impl CellHeadUpdateLearnerV1<'_> {
         self.attempt.as_ref()
     }
 
-    fn check_request(&self, r: &CellUpdateRequestV1) -> Result<(), CellExecutionError> {
+    pub(crate) fn check_request(&self, r: &CellUpdateRequestV1) -> Result<(), CellExecutionError> {
         let mut mask = b"hepta.cell.trainable-mask.v1".to_vec();
         for parameter in &self.parameters {
             mask.extend_from_slice(&(parameter.as_str().len() as u32).to_be_bytes());
@@ -324,73 +329,7 @@ impl CellUpdatePortV1 for CellHeadUpdateLearnerV1<'_> {
         request: &CellUpdateRequestV1,
     ) -> Result<CellUpdateOutcomeV1, CellExecutionError> {
         let started = Instant::now();
-        // Bound request encoding even when called directly through the trait.
-        if request.trainable_parameters.len() > 1024
-            || request
-                .trainable_parameters
-                .iter()
-                .any(|id| id.as_str().len() > 64)
-        {
-            return Err(CellExecutionError::InvalidInput);
-        }
-        let CellUpdateRequestV1 {
-            proposal_id,
-            scope:
-                CellScopeV1 {
-                    agent_id,
-                    cell_id,
-                    run_id,
-                    principal_digest,
-                },
-            base_bundle_digest,
-            source_frontier,
-            dataset_digest,
-            dataset_bytes,
-            credit_profile_digest,
-            trainable_mask_digest,
-            trainable_parameters,
-            from_generation,
-            candidate_generation,
-            budget:
-                CellUpdateBudgetV1 {
-                    maximum_dataset_bytes,
-                    maximum_steps,
-                    maximum_elapsed_micros,
-                    maximum_working_bytes,
-                },
-        } = request;
-        let bytes = serde_json::to_vec(&(
-            "hepta.cell.dense-head.update-request.v1",
-            [
-                proposal_id.as_str(),
-                agent_id.as_str(),
-                cell_id.as_str(),
-                run_id.as_str(),
-            ],
-            [
-                principal_digest.as_array(),
-                base_bundle_digest.as_array(),
-                source_frontier.as_array(),
-                dataset_digest.as_array(),
-                credit_profile_digest.as_array(),
-                trainable_mask_digest.as_array(),
-            ],
-            [
-                *dataset_bytes,
-                from_generation.get(),
-                candidate_generation.get(),
-                *maximum_dataset_bytes,
-                *maximum_steps,
-                *maximum_elapsed_micros,
-                *maximum_working_bytes,
-            ],
-            trainable_parameters
-                .iter()
-                .map(StableId::as_str)
-                .collect::<Vec<_>>(),
-        ))
-        .map_err(|_| CellExecutionError::InvalidInput)?;
-        let fingerprint = Digest32::of_bytes(&bytes);
+        let fingerprint = Digest32::of_bytes(&request::encode(request)?);
         if let Some(original) = &self.attempt {
             return if original.request_digest == fingerprint {
                 original.result.clone()

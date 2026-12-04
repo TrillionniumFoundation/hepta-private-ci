@@ -1,0 +1,42 @@
+{
+  "status": "NONZERO_Q24_INTERPOLATION_STEP_IS_STRICTLY_FEASIBLE",
+  "native_rust_execution": false,
+  "original_result_preserved": true,
+  "original_script_sha256": "0b764b949b91c80c828a0a253b724edafe37766a45b698500dd2b1cf50cbded7",
+  "original_result_sha256": "3d3e66d7cef83e6ea7d5cf5247e960c8247957537ef041cb45c62db88fc38bdb",
+  "alpha": "1/16777216",
+  "frozen_parent": [
+    [
+      -12582912,
+      12582912
+    ],
+    [
+      12582912,
+      4194304
+    ]
+  ],
+  "frozen_step": [
+    [
+      -12582911,
+      12582912
+    ],
+    [
+      12582911,
+      4194304
+    ]
+  ],
+  "before_source_losses": {
+    "A": "1/8",
+    "B": "2"
+  },
+  "after_source_losses": {
+    "A": "1/8",
+    "B": "281474943156225/140737488355328"
+  },
+  "actual_q24_training_loss_before": "159/16",
+  "actual_q24_training_loss_after": "2797157291655177/281474976710656",
+  "actual_q24_training_loss_plus_prior_penalty_after": "2797157291655181/281474976710656",
+  "interpretation": "The continuous ray fails A for every positive alpha. Coordinate rounding changes that direction: biases stay fixed and slopes move one quantum. A nonzero Q24 step passes both groups. This is not evidence that backtracking always finds a useful step.",
+  "wall_seconds": 0.00040069200622383505,
+  "cpu_seconds": 0.00039800599999999936
+}

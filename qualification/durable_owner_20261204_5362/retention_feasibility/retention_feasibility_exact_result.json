@@ -1,0 +1,129 @@
+{
+  "status": "EXACT_ALGEBRA_AND_Q24_RULE_WITNESSES_PASSED",
+  "native_rust_execution": false,
+  "authorized_source_or_runtime_batch_constructed": false,
+  "new_optimizer_implemented_in_product": false,
+  "fixed_source_commit": "d2b83c515900ec7f7b67701344ea7ef72f12cb6f",
+  "fixed_source_sha256": {
+    "codex-rs/hepta-neuron/src/cell_head.rs": "2d61547d8d36cbb19a4972435c2a2ca4e070f43cf4069d91c249c436a42b26fd",
+    "codex-rs/hepta-neuron/src/cell_head_ridge.rs": "b93056ee5e798f062678f223521d50c57f8edc1839f5bc0f7025c9385857b509",
+    "codex-rs/hepta-neuron/src/cell_head_update_source_retention_tests.rs": "059cbe5252b139f4aa644db324c038d3f32258819378d15217126caab8a2d168"
+  },
+  "scale": 16777216,
+  "parent": [
+    [
+      "-3/4",
+      "3/4"
+    ],
+    [
+      "3/4",
+      "1/4"
+    ]
+  ],
+  "unconstrained_ridge": [
+    [
+      "0",
+      "9/16"
+    ],
+    [
+      "0",
+      "7/16"
+    ]
+  ],
+  "protected_A_ridge": [
+    [
+      "0",
+      "3/4"
+    ],
+    [
+      "0",
+      "1/4"
+    ]
+  ],
+  "parent_source_losses": {
+    "A": "1/8",
+    "B": "2"
+  },
+  "unconstrained_source_losses": {
+    "A": "49/128",
+    "B": "49/128"
+  },
+  "protected_A_source_losses": {
+    "A": "1/8",
+    "B": "1/8"
+  },
+  "direction_polynomials_Aalpha2_plus_2Balpha": {
+    "A": [
+      "9/128",
+      "3/32"
+    ],
+    "B": [
+      "81/128",
+      "-9/8"
+    ]
+  },
+  "any_positive_real_interpolation_fails_A": true,
+  "training_loss": {
+    "parent": "159/16",
+    "unconstrained": "195/64",
+    "protected_A": "15/4"
+  },
+  "ridge_objective": {
+    "parent": "159/16",
+    "unconstrained": "87/16",
+    "protected_A": "6"
+  },
+  "quantized_parameters": {
+    "parent": [
+      [
+        -12582912,
+        12582912
+      ],
+      [
+        12582912,
+        4194304
+      ]
+    ],
+    "unconstrained": [
+      [
+        0,
+        9437184
+      ],
+      [
+        0,
+        7340032
+      ]
+    ],
+    "constrained": [
+      [
+        0,
+        12582912
+      ],
+      [
+        0,
+        4194304
+      ]
+    ]
+  },
+  "rounding_counterexample": {
+    "continuous_output": [
+      "1",
+      "0"
+    ],
+    "rounded_output_q24": [
+      16777215,
+      0
+    ],
+    "rounded_squared_loss": "1/281474976710656"
+  },
+  "all_retention_output_protection_rank": 2,
+  "all_retention_output_protection_only_zero_update": true,
+  "limits": [
+    "Synthetic numerical rows, not a native fit or independent user benefit experiment.",
+    "The no-positive-step proof is over real interpolation; quantized steps may remain unchanged.",
+    "Selecting constraints from evaluated retention makes those observations development data.",
+    "Full-rank no-update proof concerns preserving all outputs, or zero-loss exact real retention."
+  ],
+  "wall_seconds": 0.002560711989644915,
+  "cpu_seconds": 0.0025570889999999985
+}
