@@ -14,7 +14,7 @@ documented below.
 
 The dependency requirement for libsqlite3-sys in Cargo.toml and
 Cargo.toml.orig changes from 0.36.0 to 0.40.0. Cargo.lock, when present,
-is resolved for that requirement. Runtime statements and test assertions are unchanged.
+is resolved for that requirement.
 
 Preserve the Servo and sea-query-rusqlite 0.38 public API while selecting the patched bundled SQLite native library for RUSTSEC-2026-0459, and SQLCipher 420 for RUSTSEC-2026-0502.
 
@@ -22,6 +22,12 @@ The patch is selected explicitly by the owning workspace's [patch.crates-io]
 entry. It is a local compatibility patch, not a new upstream crate release.
 The newer dependency raises the effective minimum Rust requirement of this local
 build; validation uses the repository's pinned Rust 1.96 toolchain.
+
+`Session::diff` checks the optional error-message pointer returned by SQLite
+before decoding it. An error without an allocated message retains its SQLite
+error code with no message; an allocated message is decoded and freed once.
+The local session regressions cover errors for a missing source schema and an
+incompatible table, and a successful changeset containing the exact row values.
 
 ## Repository formatting
 

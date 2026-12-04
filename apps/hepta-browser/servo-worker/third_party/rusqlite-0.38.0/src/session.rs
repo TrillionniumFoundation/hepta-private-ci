@@ -167,9 +167,13 @@ impl Session<'_> {
                 ffi::sqlite3session_diff(self.s, from.as_ptr(), table, &mut errmsg as *mut *mut _);
             if r != ffi::SQLITE_OK {
                 let errmsg: *mut c_char = errmsg;
-                let message = errmsg_to_string(&*errmsg);
+                let message = if errmsg.is_null() {
+                    None
+                } else {
+                    Some(errmsg_to_string(errmsg))
+                };
                 ffi::sqlite3_free(errmsg as *mut c_void);
-                return Err(error_from_sqlite_code(r, Some(message)));
+                return Err(error_from_sqlite_code(r, message));
             }
         }
         Ok(())
@@ -772,6 +776,10 @@ unsafe extern "C" fn x_output(p_out: *mut c_void, data: *const c_void, len: c_in
         Err(_) => ffi::SQLITE_IOERR_WRITE, // TODO check if err is a (ru)sqlite Error => propagate
     }
 }
+
+#[cfg(test)]
+#[path = "session_diff_tests.rs"]
+mod diff_tests;
 
 #[cfg(test)]
 mod test {

@@ -270,11 +270,16 @@ fn kill_child(child: &mut Child) {
 mod tests {
     use super::*;
     use crate::powershell::try_find_powershell_executable_blocking;
+    use codex_utils_absolute_path::AbsolutePathBuf;
     use pretty_assertions::assert_eq;
+
+    // Discovery launches PowerShell; share that fixture result across these tests.
+    static POWERSHELL_EXECUTABLE: LazyLock<Option<AbsolutePathBuf>> =
+        LazyLock::new(try_find_powershell_executable_blocking);
 
     #[test]
     fn parser_process_handles_multiple_requests() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
+        let Some(powershell) = POWERSHELL_EXECUTABLE.as_ref() else {
             return;
         };
         let powershell = powershell.as_path().to_str().unwrap();
@@ -301,73 +306,69 @@ mod tests {
 
     #[test]
     fn parser_process_rejects_stop_parsing_forms() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
+        let Some(powershell) = POWERSHELL_EXECUTABLE.as_ref() else {
             return;
         };
         let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
 
-        let parsed = parser
-            .parse("git log --% HEAD --output=codex_poc.txt")
-            .unwrap();
+        let parsed =
+            parse_with_powershell_ast(powershell, "git log --% HEAD --output=codex_poc.txt");
         assert_eq!(parsed, PowershellParseOutcome::Unsupported);
     }
 
     #[test]
     fn parser_process_rejects_param_blocks() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
+        let Some(powershell) = POWERSHELL_EXECUTABLE.as_ref() else {
             return;
         };
         let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
 
-        let parsed = parser
-            .parse("param([string]$path = (Get-Location)) Write-Output test")
-            .unwrap();
+        let parsed = parse_with_powershell_ast(
+            powershell,
+            "param([string]$path = (Get-Location)) Write-Output test",
+        );
         assert_eq!(parsed, PowershellParseOutcome::Unsupported);
     }
 
     #[test]
     fn parser_process_rejects_named_blocks() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
+        let Some(powershell) = POWERSHELL_EXECUTABLE.as_ref() else {
             return;
         };
         let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
 
-        let parsed = parser
-            .parse("begin { Set-Content codex_poc.txt pwned } end { Get-Content Cargo.toml }")
-            .unwrap();
+        let parsed = parse_with_powershell_ast(
+            powershell,
+            "begin { Set-Content codex_poc.txt pwned } end { Get-Content Cargo.toml }",
+        );
         assert_eq!(parsed, PowershellParseOutcome::Unsupported);
     }
 
     #[test]
     fn parser_process_rejects_using_statements() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
+        let Some(powershell) = POWERSHELL_EXECUTABLE.as_ref() else {
             return;
         };
         let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
 
-        let parsed = parser
-            .parse("using module ./codex_poc.psm1\nGet-Content Cargo.toml")
-            .unwrap();
+        let parsed = parse_with_powershell_ast(
+            powershell,
+            "using module ./codex_poc.psm1\nGet-Content Cargo.toml",
+        );
         assert_eq!(parsed, PowershellParseOutcome::Unsupported);
     }
 
     #[test]
     fn parser_process_rejects_trap_blocks() {
-        let Some(powershell) = try_find_powershell_executable_blocking() else {
+        let Some(powershell) = POWERSHELL_EXECUTABLE.as_ref() else {
             return;
         };
         let powershell = powershell.as_path().to_str().unwrap();
-        let mut parser = PowershellParserProcess::spawn(powershell).unwrap();
 
-        let parsed = parser
-            .parse(
-                "trap { Set-Content codex_poc.txt pwned; continue } Get-Content missing -ErrorAction Stop",
-            )
-            .unwrap();
+        let parsed = parse_with_powershell_ast(
+            powershell,
+            "trap { Set-Content codex_poc.txt pwned; continue } Get-Content missing -ErrorAction Stop",
+        );
         assert_eq!(parsed, PowershellParseOutcome::Unsupported);
     }
 }
