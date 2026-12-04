@@ -195,7 +195,10 @@ pub fn gated_sparse_tick_v3(
     let mut gates = Vec::with_capacity(config.base.temporal_width);
     let mut saturated = 0_u32;
     for (index, drive) in input.temporal_drive_q24.iter().copied().enumerate() {
-        let old = previous.map_or(0, |prior| prior.inner.temporal_q24()[index]);
+        let old = previous.map_or(
+            /*default*/ 0,
+            |prior| prior.inner.temporal_q24()[index],
+        );
         let gate = &config.gates[index];
         let input_norm = drive.abs() / 8;
         let change_norm = (drive - old).abs() / 16;
@@ -204,7 +207,7 @@ pub fn gated_sparse_tick_v3(
             .checked_add(mul_q24(gate.input_gain_q24, input_norm))
             .and_then(|value| value.checked_add(mul_q24(gate.change_gain_q24, change_norm)))
             .ok_or(GatedSparseErrorV3::Arithmetic)?;
-        let g = raw_gate.clamp(0, Q);
+        let g = raw_gate.clamp(/*min*/ 0, Q);
         saturated += u32::from(g != raw_gate);
         gates.push(g);
 

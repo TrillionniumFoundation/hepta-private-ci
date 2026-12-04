@@ -118,7 +118,7 @@ impl Fixture {
             grant_id: "synthetic-real-worker-grant".to_string(),
             nonce: Sha256::digest(b"synthetic-real-worker-grant").into(),
             binding: effect.final_use_binding().expect("binding"),
-            not_before_unix_ms: now.saturating_sub(1_000),
+            not_before_unix_ms: now.saturating_sub(/*rhs*/ 1_000),
             expires_at_unix_ms: now + 120_000,
         };
         let signature = self

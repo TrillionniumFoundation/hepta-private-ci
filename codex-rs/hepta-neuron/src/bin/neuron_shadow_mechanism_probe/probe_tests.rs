@@ -53,11 +53,11 @@ fn every_arm_accepts_the_exact_same_32_dimensional_trace() {
     assert_eq!(configs.v2.populations.len(), 2);
     assert_eq!(configs.v2.global_top_k, 3);
     for arm in ["v1", "v2", "v3", "ssm"] {
-        let mut states = ActiveState::new(arm, 64).expect("valid arm");
+        let mut states = ActiveState::new(arm, /*cells*/ 64).expect("valid arm");
         for row in &trace.events {
-            let input = request_for(row, 7);
+            let input = request_for(row, /*cell*/ 7);
             let frontier = states
-                .apply(7, &input, &configs)
+                .apply(/*cell*/ 7, &input, &configs)
                 .expect("arm must process same Q24 trace");
             assert!(!frontier.is_zero());
         }
@@ -89,6 +89,6 @@ fn only_preregistered_cell_scales_and_known_arm_identifiers_are_valid() {
     for n in ALLOWED_CELLS {
         assert!(ActiveState::new("v1", *n).is_ok());
     }
-    assert!(ActiveState::new("unknown", 64).is_err());
+    assert!(ActiveState::new("unknown", /*cells*/ 64).is_err());
     assert_eq!(ALLOWED_CELLS, &[64, 256, 1024, 4096]);
 }

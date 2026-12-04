@@ -14,7 +14,7 @@ fn config() -> DiagonalSsmConfigV1 {
         base: PopulationSparseConfigV2 {
             model_digest: Digest32::of_bytes(b"ssm-artifact"),
             normalization_digest: Digest32::of_bytes(b"ssm-normalizer"),
-            generation: checked(Generation::new(101)),
+            generation: checked(Generation::new(/*value*/ 101)),
             temporal_width: 2,
             activation_width: 6,
             global_top_k: 1,
@@ -70,13 +70,25 @@ fn tick(sequence: u64, micros: u64) -> PopulationSparseTickV2 {
 #[test]
 fn regular_and_irregular_intervals_apply_stable_diagonal_transition() {
     let cfg = config();
-    let first = checked(diagonal_ssm_tick_v1(&cfg, &tick(1, 100), None));
+    let first = checked(diagonal_ssm_tick_v1(
+        &cfg,
+        &tick(/*sequence*/ 1, /*micros*/ 100),
+        /*previous*/ None,
+    ));
     assert_eq!(first.0.temporal_q24()[0], Q / 2);
     assert_eq!(first.1.elapsed_steps, 1);
-    let second = checked(diagonal_ssm_tick_v1(&cfg, &tick(2, 200), Some(&first.0)));
+    let second = checked(diagonal_ssm_tick_v1(
+        &cfg,
+        &tick(/*sequence*/ 2, /*micros*/ 200),
+        Some(&first.0),
+    ));
     assert_eq!(second.0.temporal_q24()[0], 3 * Q / 4);
     assert_eq!(second.1.elapsed_steps, 1);
-    let third = checked(diagonal_ssm_tick_v1(&cfg, &tick(3, 400), Some(&second.0)));
+    let third = checked(diagonal_ssm_tick_v1(
+        &cfg,
+        &tick(/*sequence*/ 3, /*micros*/ 400),
+        Some(&second.0),
+    ));
     assert_eq!(third.1.elapsed_steps, 2);
     assert_eq!(third.0.temporal_q24()[0], 11 * Q / 16);
     assert_eq!(third.1.checkpoint_before, second.0.digest());
@@ -88,13 +100,16 @@ fn regular_and_irregular_intervals_apply_stable_diagonal_transition() {
 #[test]
 fn complete_input_digest_and_config_are_domain_separated() {
     let cfg = config();
-    let input = tick(1, 100);
-    let (state, first) = checked(diagonal_ssm_tick_v1(&cfg, &input, None));
-    assert_eq!(first, checked(diagonal_ssm_tick_v1(&cfg, &input, None)).1);
+    let input = tick(/*sequence*/ 1, /*micros*/ 100);
+    let (state, first) = checked(diagonal_ssm_tick_v1(&cfg, &input, /*previous*/ None));
+    assert_eq!(
+        first,
+        checked(diagonal_ssm_tick_v1(&cfg, &input, /*previous*/ None)).1
+    );
     assert_ne!(state.digest(), state.inner.digest());
     let mut other = input;
     other.temporal_drive_q24[1] = -Q;
-    let other = checked(diagonal_ssm_tick_v1(&cfg, &other, None));
+    let other = checked(diagonal_ssm_tick_v1(&cfg, &other, /*previous*/ None));
     assert_ne!(first.original_input_digest, other.1.original_input_digest);
     assert_ne!(first.checkpoint_after, other.1.checkpoint_after);
     let mut altered = cfg.clone();
@@ -107,12 +122,13 @@ fn zero_retention_unit_gain_matches_exact_v2_downstream() {
     let mut cfg = config();
     cfg.decay_per_step_q24 = vec![0; 2];
     cfg.input_gain_q24 = vec![Q; 2];
-    let input = tick(1, 100);
-    let (state, receipt) = checked(diagonal_ssm_tick_v1(&cfg, &input, None));
+    let input = tick(/*sequence*/ 1, /*micros*/ 100);
+    let (state, receipt) = checked(diagonal_ssm_tick_v1(&cfg, &input, /*previous*/ None));
     let mut baseline = cfg.base;
     baseline.temporal_decay_q24 = 0;
-    let (reference, reference_receipt) =
-        checked(population_sparse_tick_v2(&baseline, &input, None));
+    let (reference, reference_receipt) = checked(population_sparse_tick_v2(
+        &baseline, &input, /*previous*/ None,
+    ));
     assert_eq!(state.inner, reference);
     assert_eq!(receipt.activation_q24, reference_receipt.activation_q24);
 }
@@ -120,23 +136,40 @@ fn zero_retention_unit_gain_matches_exact_v2_downstream() {
 #[test]
 fn maximum_elapsed_steps_and_clock_regression_reject() {
     let cfg = config();
-    let first = checked(diagonal_ssm_tick_v1(&cfg, &tick(1, 100), None));
+    let first = checked(diagonal_ssm_tick_v1(
+        &cfg,
+        &tick(/*sequence*/ 1, /*micros*/ 100),
+        /*previous*/ None,
+    ));
     assert_eq!(
-        diagonal_ssm_tick_v1(&cfg, &tick(2, 100), Some(&first.0)).err(),
+        diagonal_ssm_tick_v1(&cfg, &tick(/*sequence*/ 2, /*micros*/ 100), Some(&first.0)).err(),
         Some(DiagonalSsmErrorV1::InvalidElapsedTime)
     );
     assert_eq!(
-        diagonal_ssm_tick_v1(&cfg, &tick(2, 100 + 100 * 65_536), Some(&first.0)).err(),
+        diagonal_ssm_tick_v1(
+            &cfg,
+            &tick(/*sequence*/ 2, 100 + 100 * 65_536),
+            Some(&first.0)
+        )
+        .err(),
         Some(DiagonalSsmErrorV1::InvalidElapsedTime)
     );
-    let small = checked(diagonal_ssm_tick_v1(&cfg, &tick(2, 101), Some(&first.0)));
+    let small = checked(diagonal_ssm_tick_v1(
+        &cfg,
+        &tick(/*sequence*/ 2, /*micros*/ 101),
+        Some(&first.0),
+    ));
     assert_eq!(small.1.elapsed_steps, 1);
 }
 
 #[test]
 fn scope_sequence_config_generation_and_checkpoint_tampering_reject() {
     let cfg = config();
-    let first = checked(diagonal_ssm_tick_v1(&cfg, &tick(1, 100), None));
+    let first = checked(diagonal_ssm_tick_v1(
+        &cfg,
+        &tick(/*sequence*/ 1, /*micros*/ 100),
+        /*previous*/ None,
+    ));
     let mut invalid = cfg.clone();
     invalid.decay_per_step_q24[0] = Q + 1;
     assert_eq!(
@@ -144,18 +177,23 @@ fn scope_sequence_config_generation_and_checkpoint_tampering_reject() {
         Some(DiagonalSsmErrorV1::InvalidConfig)
     );
     invalid = cfg.clone();
-    invalid.base.generation = checked(Generation::new(102));
+    invalid.base.generation = checked(Generation::new(/*value*/ 102));
     assert_eq!(
-        diagonal_ssm_tick_v1(&invalid, &tick(2, 200), Some(&first.0)).err(),
+        diagonal_ssm_tick_v1(
+            &invalid,
+            &tick(/*sequence*/ 2, /*micros*/ 200),
+            Some(&first.0)
+        )
+        .err(),
         Some(DiagonalSsmErrorV1::ConfigDrift)
     );
     let mut forged = first.0.clone();
     forged.monotonic_micros += 1;
     assert_eq!(
-        diagonal_ssm_tick_v1(&cfg, &tick(2, 200), Some(&forged)).err(),
+        diagonal_ssm_tick_v1(&cfg, &tick(/*sequence*/ 2, /*micros*/ 200), Some(&forged)).err(),
         Some(DiagonalSsmErrorV1::InvalidCheckpoint)
     );
-    let mut cross_scope = tick(2, 200);
+    let mut cross_scope = tick(/*sequence*/ 2, /*micros*/ 200);
     cross_scope.scope_digest = Digest32::of_bytes(b"different-scope");
     assert_eq!(
         diagonal_ssm_tick_v1(&cfg, &cross_scope, Some(&first.0)).err(),
@@ -164,7 +202,7 @@ fn scope_sequence_config_generation_and_checkpoint_tampering_reject() {
         ))
     );
     assert_eq!(
-        diagonal_ssm_tick_v1(&cfg, &tick(3, 200), Some(&first.0)).err(),
+        diagonal_ssm_tick_v1(&cfg, &tick(/*sequence*/ 3, /*micros*/ 200), Some(&first.0)).err(),
         Some(DiagonalSsmErrorV1::Mechanism(
             PopulationSparseError::Sequence
         ))
@@ -176,11 +214,15 @@ fn state_clips_to_q24_envelope_and_replay_is_deterministic() {
     let mut cfg = config();
     cfg.decay_per_step_q24 = vec![Q; 2];
     cfg.input_gain_q24 = vec![Q; 2];
-    let mut first_tick = tick(1, 100);
+    let mut first_tick = tick(/*sequence*/ 1, /*micros*/ 100);
     first_tick.temporal_drive_q24 = vec![8 * Q; 2];
-    let first = checked(diagonal_ssm_tick_v1(&cfg, &first_tick, None));
+    let first = checked(diagonal_ssm_tick_v1(
+        &cfg,
+        &first_tick,
+        /*previous*/ None,
+    ));
     assert_eq!(first.0.temporal_q24(), &[8 * Q; 2]);
-    let mut second_tick = tick(2, 200);
+    let mut second_tick = tick(/*sequence*/ 2, /*micros*/ 200);
     second_tick.temporal_drive_q24 = vec![8 * Q; 2];
     let second = checked(diagonal_ssm_tick_v1(&cfg, &second_tick, Some(&first.0)));
     assert_eq!(second.0.temporal_q24(), &[8 * Q; 2]);
@@ -204,13 +246,13 @@ fn state_clips_to_q24_envelope_and_replay_is_deterministic() {
 
 #[test]
 fn q24_exponent_and_signed_ties_to_even_are_deterministic() {
-    assert_eq!(q24_power(Q, 65_535), Q);
-    assert_eq!(q24_power(0, 5), 0);
-    assert_eq!(q24_power(Q / 2, 2), Q / 4);
-    assert_eq!(mul_q24(1, Q / 2), 0);
-    assert_eq!(mul_q24(3, Q / 2), 2);
-    assert_eq!(mul_q24(-3, Q / 2), -2);
-    assert_eq!(mul_q24(-1, Q / 2), 0);
+    assert_eq!(q24_power(Q, /*exponent*/ 65_535), Q);
+    assert_eq!(q24_power(/*base*/ 0, /*exponent*/ 5), 0);
+    assert_eq!(q24_power(Q / 2, /*exponent*/ 2), Q / 4);
+    assert_eq!(mul_q24(/*left*/ 1, Q / 2), 0);
+    assert_eq!(mul_q24(/*left*/ 3, Q / 2), 2);
+    assert_eq!(mul_q24(/*left*/ -3, Q / 2), -2);
+    assert_eq!(mul_q24(/*left*/ -1, Q / 2), 0);
 }
 
 #[test]
@@ -240,10 +282,10 @@ fn independent_python_diagonal_ssm_q24_golden_is_bit_exact() {
 }
 
 fn ssm_fuzz_splitmix64(state: &mut u64) -> u64 {
-    *state = state.wrapping_add(0x9e37_79b9_7f4a_7c15);
+    *state = state.wrapping_add(/*rhs*/ 0x9e37_79b9_7f4a_7c15);
     let mut value = *state;
-    value = (value ^ (value >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
-    value = (value ^ (value >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+    value = (value ^ (value >> 30)).wrapping_mul(/*rhs*/ 0xbf58_476d_1ce4_e5b9);
+    value = (value ^ (value >> 27)).wrapping_mul(/*rhs*/ 0x94d0_49bb_1331_11eb);
     value ^ (value >> 31)
 }
 

@@ -29,7 +29,7 @@ impl Fixture {
         std::fs::write(&script, b"# pinned fault-injection source\n").expect("script");
         let executable = root.join("transport-fault-executable");
         std::fs::write(&executable, format!("#!/bin/sh\n{executable_body}\n")).expect("executable");
-        std::fs::set_permissions(&executable, std::fs::Permissions::from_mode(0o700))
+        std::fs::set_permissions(&executable, std::fs::Permissions::from_mode(/*mode*/ 0o700))
             .expect("executable mode");
         let durable_root = root.join("store");
         std::fs::create_dir(&durable_root).expect("store");
@@ -49,7 +49,7 @@ impl Fixture {
                 repository_root: root,
                 supervisor_sha256: file_digest(&script).expect("pin source"),
                 durable_root,
-                deadline: Duration::from_secs(2),
+                deadline: Duration::from_secs(/*secs*/ 2),
             },
             _directory: directory,
         }
@@ -137,14 +137,14 @@ fn malformed_oversized_and_nonzero_responses_are_unknown_after_contact() {
 #[test]
 fn timeout_kills_and_reaps_only_the_owned_rpc_child() {
     let mut fixture = Fixture::new("echo $$ > \"$5/rpc.pid\"\nexec sleep 10");
-    fixture.config.deadline = Duration::from_millis(200);
+    fixture.config.deadline = Duration::from_millis(/*millis*/ 200);
     let mut supervisor = HcsnProcessSupervisor::new(fixture.config.clone()).expect("supervisor");
     let started = Instant::now();
     assert_eq!(
         supervisor.exchange(&fixture.command),
         Err(HcsnSupervisorError::Unknown)
     );
-    assert!(started.elapsed() < Duration::from_secs(2));
+    assert!(started.elapsed() < Duration::from_secs(/*secs*/ 2));
     #[cfg(target_os = "linux")]
     {
         let pid =
@@ -162,7 +162,7 @@ fn a_spawn_failure_is_proven_before_contact() {
     let fixture = Fixture::new("exit 0");
     std::fs::set_permissions(
         &fixture.config.python_executable,
-        std::fs::Permissions::from_mode(0o600),
+        std::fs::Permissions::from_mode(/*mode*/ 0o600),
     )
     .expect("remove execute bit");
     let mut supervisor = HcsnProcessSupervisor::new(fixture.config.clone()).expect("supervisor");

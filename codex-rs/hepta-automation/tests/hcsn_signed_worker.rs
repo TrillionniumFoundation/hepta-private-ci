@@ -134,7 +134,7 @@ async fn signed_authority_real_worker_cold_recovery() {
         repository_root: file.repository_root,
         supervisor_sha256: file.supervisor_sha256,
         durable_root: file.durable_root,
-        deadline: Duration::from_secs(10),
+        deadline: Duration::from_secs(/*secs*/ 10),
     };
     let payload = fs::read(root.join("request.json")).expect("exact worker request");
     match std::env::var(PHASE_ENV).as_deref() {

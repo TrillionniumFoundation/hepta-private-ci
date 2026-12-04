@@ -32,7 +32,7 @@ pub(super) async fn recover(
         1
     );
     let pending = store
-        .pending_authorized_taskflow_effects(8)
+        .pending_authorized_taskflow_effects(/*limit*/ 8)
         .await
         .expect("cold pending");
     assert_eq!(pending.len(), 1);
@@ -69,7 +69,7 @@ pub(super) async fn recover(
         driver.lookup(&pending[0], b"substituted request"),
         AuthorizedProviderEffectLookup::Unresolved
     );
-    let deadline = Instant::now() + Duration::from_secs(60);
+    let deadline = Instant::now() + Duration::from_secs(/*secs*/ 60);
     let terminal = loop {
         match driver.lookup(&pending[0], payload) {
             AuthorizedProviderEffectLookup::Observed(receipt) => break receipt,
@@ -78,7 +78,7 @@ pub(super) async fn recover(
                     Instant::now() < deadline,
                     "real worker remains unresolved; retain the existing job, never relaunch"
                 );
-                tokio::time::sleep(Duration::from_millis(50)).await;
+                tokio::time::sleep(Duration::from_millis(/*millis*/ 50)).await;
             }
             AuthorizedProviderEffectLookup::ProvenAbsent { .. } => {
                 panic!("HCSN must never infer absence")
@@ -162,7 +162,7 @@ pub(super) async fn recover(
     );
     assert!(
         store
-            .pending_authorized_taskflow_effects(8)
+            .pending_authorized_taskflow_effects(/*limit*/ 8)
             .await
             .expect("settled scan")
             .is_empty()

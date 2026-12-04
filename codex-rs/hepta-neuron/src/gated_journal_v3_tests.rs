@@ -13,7 +13,7 @@ use crate::population_v2::TemporalProjectionEdgeV2;
 use codex_hepta_types::Generation;
 
 const Q: i64 = 1 << 24;
-static NEXT: AtomicU64 = AtomicU64::new(0);
+static NEXT: AtomicU64 = AtomicU64::new(/*v*/ 0);
 
 fn checked<T, E: fmt::Debug>(value: Result<T, E>) -> T {
     value.unwrap_or_else(|error| panic!("V3 shadow fixture failed: {error:?}"))
@@ -24,7 +24,7 @@ fn config() -> GatedSparseConfigV3 {
         base: PopulationSparseConfigV2 {
             model_digest: Digest32::of_bytes(b"selected-training-artifact"),
             normalization_digest: Digest32::of_bytes(b"selected-normalization"),
-            generation: checked(Generation::new(31)),
+            generation: checked(Generation::new(/*value*/ 31)),
             temporal_width: 2,
             activation_width: 6,
             global_top_k: 1,
@@ -86,7 +86,7 @@ fn tick(sequence: u64) -> PopulationSparseTickV2 {
         monotonic_micros: sequence * 100,
         temporal_drive_q24: vec![
             Q,
-            if sequence.is_multiple_of(2) {
+            if sequence.is_multiple_of(/*rhs*/ 2) {
                 -Q / 2
             } else {
                 Q / 2
@@ -103,7 +103,7 @@ struct Fixture {
 
 impl Fixture {
     fn new() -> Self {
-        let serial = NEXT.fetch_add(1, Ordering::Relaxed);
+        let serial = NEXT.fetch_add(/*val*/ 1, Ordering::Relaxed);
         let root = std::env::temp_dir().join(format!(
             "hepta-gated-v3-journal-{}-{serial}",
             std::process::id()
@@ -131,7 +131,13 @@ impl Fixture {
         &self,
         anchor: JournalAnchor,
     ) -> Result<GatedSparseJournalV3, GatedJournalErrorV3> {
-        GatedSparseJournalV3::open_anchored(self.reopen(), config(), scope(), 16, anchor)
+        GatedSparseJournalV3::open_anchored(
+            self.reopen(),
+            config(),
+            scope(),
+            /*max_records*/ 16,
+            anchor,
+        )
     }
 }
 
@@ -152,11 +158,11 @@ fn committed_fixture() -> (
         fixture.create(),
         config(),
         scope(),
-        16,
+        /*max_records*/ 16,
     ));
-    let first = checked(journal.commit(Digest32::ZERO, &tick(1)));
-    let second = checked(journal.commit(first.checkpoint_after, &tick(2)));
-    let third = checked(journal.commit(second.checkpoint_after, &tick(3)));
+    let first = checked(journal.commit(Digest32::ZERO, &tick(/*sequence*/ 1)));
+    let second = checked(journal.commit(first.checkpoint_after, &tick(/*sequence*/ 2)));
+    let third = checked(journal.commit(second.checkpoint_after, &tick(/*sequence*/ 3)));
     let ack2 = JournalAnchor {
         sequence: 2,
         checkpoint_digest: second.checkpoint_after,
@@ -175,7 +181,7 @@ fn exact_recovery_and_old_retry_preserve_committed_bytes() {
     assert_eq!(checked(journal.current_anchor()), Some(ack3));
     assert!(checked(journal.contains_anchor(ack2)));
     assert_eq!(
-        checked(journal.commit(ack2.checkpoint_digest, &tick(3))),
+        checked(journal.commit(ack2.checkpoint_digest, &tick(/*sequence*/ 3))),
         third
     );
     assert_eq!(
@@ -242,26 +248,47 @@ fn config_generation_drift_and_v1_header_are_rejected() {
     // Nonempty history without a separately held witness MUST be fenced
     // before config/header validation, rather than silently reopened.
     assert_eq!(
-        GatedSparseJournalV3::open(fixture.reopen(), config(), scope(), 16).err(),
+        GatedSparseJournalV3::open(fixture.reopen(), config(), scope(), /*max_records*/ 16).err(),
         Some(GatedJournalErrorV3::ExistingJournalRequiresAnchor)
     );
     let mut changed = config();
     changed.gates[0].bias_q24 += 1;
     assert_eq!(
-        GatedSparseJournalV3::open_anchored(fixture.reopen(), changed, scope(), 16, anchor).err(),
+        GatedSparseJournalV3::open_anchored(
+            fixture.reopen(),
+            changed,
+            scope(),
+            /*max_records*/ 16,
+            anchor
+        )
+        .err(),
         Some(GatedJournalErrorV3::Corrupt)
     );
     changed = config();
-    changed.base.generation = checked(Generation::new(32));
+    changed.base.generation = checked(Generation::new(/*value*/ 32));
     assert_eq!(
-        GatedSparseJournalV3::open_anchored(fixture.reopen(), changed, scope(), 16, anchor).err(),
+        GatedSparseJournalV3::open_anchored(
+            fixture.reopen(),
+            changed,
+            scope(),
+            /*max_records*/ 16,
+            anchor
+        )
+        .err(),
         Some(GatedJournalErrorV3::Corrupt)
     );
     let old = checked(fs::read(&fixture.file));
     assert_eq!(&old[..8], MAGIC);
     checked(fs::write(&fixture.file, b"HPTNSJ01"));
     assert_eq!(
-        GatedSparseJournalV3::open_anchored(fixture.reopen(), config(), scope(), 16, anchor).err(),
+        GatedSparseJournalV3::open_anchored(
+            fixture.reopen(),
+            config(),
+            scope(),
+            /*max_records*/ 16,
+            anchor
+        )
+        .err(),
         Some(GatedJournalErrorV3::Corrupt)
     );
 }
@@ -273,18 +300,20 @@ fn conflicting_retries_and_missing_sequences_cannot_write() {
         fixture.create(),
         config(),
         scope(),
-        16,
+        /*max_records*/ 16,
     ));
-    let first = checked(journal.commit(Digest32::ZERO, &tick(1)));
+    let first = checked(journal.commit(Digest32::ZERO, &tick(/*sequence*/ 1)));
     let before = checked(crate::journal_lock::snapshot_bytes(&mut journal.file));
-    let mut altered = tick(1);
+    let mut altered = tick(/*sequence*/ 1);
     altered.temporal_drive_q24[0] = -Q;
     assert_eq!(
         journal.commit(Digest32::ZERO, &altered).err(),
         Some(GatedJournalErrorV3::Conflict)
     );
     assert_eq!(
-        journal.commit(first.checkpoint_after, &tick(3)).err(),
+        journal
+            .commit(first.checkpoint_after, &tick(/*sequence*/ 3))
+            .err(),
         Some(GatedJournalErrorV3::Mechanism(
             GatedSparseErrorV3::Mechanism(crate::population_v2::PopulationSparseError::Sequence)
         ))
@@ -303,7 +332,7 @@ fn external_witness_is_required_to_detect_full_valid_suffix_loss() {
     checked(f.set_len(len - frame_length(&config()) as u64));
     drop(f);
     assert_eq!(
-        GatedSparseJournalV3::open(fixture.reopen(), config(), scope(), 16).err(),
+        GatedSparseJournalV3::open(fixture.reopen(), config(), scope(), /*max_records*/ 16).err(),
         Some(GatedJournalErrorV3::ExistingJournalRequiresAnchor)
     );
     let weaker = checked(fixture.open_anchored(ack2));
@@ -322,14 +351,16 @@ fn rejects_external_scope_and_bad_capacity_without_writes() {
         fixture.create(),
         config(),
         scope(),
-        1,
+        /*max_records*/ 1,
     ));
-    let first = checked(journal.commit(Digest32::ZERO, &tick(1)));
+    let first = checked(journal.commit(Digest32::ZERO, &tick(/*sequence*/ 1)));
     assert_eq!(
-        journal.commit(first.checkpoint_after, &tick(2)).err(),
+        journal
+            .commit(first.checkpoint_after, &tick(/*sequence*/ 2))
+            .err(),
         Some(GatedJournalErrorV3::Capacity)
     );
-    let mut wrong = tick(2);
+    let mut wrong = tick(/*sequence*/ 2);
     wrong.scope_digest = Digest32::of_bytes(b"cross-scope");
     assert_eq!(
         journal.commit(first.checkpoint_after, &wrong).err(),
@@ -338,7 +369,7 @@ fn rejects_external_scope_and_bad_capacity_without_writes() {
     assert_eq!(checked(journal.remaining_capacity()), 0);
     drop(journal);
     assert_eq!(
-        GatedSparseJournalV3::open(fixture.reopen(), config(), scope(), 0).err(),
+        GatedSparseJournalV3::open(fixture.reopen(), config(), scope(), /*max_records*/ 0).err(),
         Some(GatedJournalErrorV3::InvalidLimit)
     );
 }
@@ -350,7 +381,7 @@ fn bounded_digest_only_history_reconstructs_exact_old_receipt_after_later_ticks(
         fixture.create(),
         config(),
         scope(),
-        1_024,
+        /*max_records*/ 1_024,
     ));
     let mut predecessor = Digest32::ZERO;
     let mut original_receipt = None;
@@ -367,8 +398,8 @@ fn bounded_digest_only_history_reconstructs_exact_old_receipt_after_later_ticks(
         256 * std::mem::size_of::<Digest32>()
     );
     let before = checked(crate::journal_lock::snapshot_bytes(&mut journal.file));
-    let earliest = checked(journal.commit(Digest32::ZERO, &tick(1)));
-    let second = checked(journal.commit(earliest.checkpoint_after, &tick(2)));
+    let earliest = checked(journal.commit(Digest32::ZERO, &tick(/*sequence*/ 1)));
+    let second = checked(journal.commit(earliest.checkpoint_after, &tick(/*sequence*/ 2)));
     assert_eq!(Some(second), original_receipt);
     assert_eq!(
         checked(journal.current_anchor())
@@ -395,7 +426,7 @@ fn historical_idempotent_read_refuses_corrupted_frame_and_poisoned_owner() {
     checked(journal.file.write_all(&bytes));
     checked(journal.file.sync_data());
     assert_eq!(
-        journal.commit(Digest32::ZERO, &tick(1)).err(),
+        journal.commit(Digest32::ZERO, &tick(/*sequence*/ 1)).err(),
         Some(GatedJournalErrorV3::Corrupt),
     );
     assert_eq!(
@@ -403,7 +434,9 @@ fn historical_idempotent_read_refuses_corrupted_frame_and_poisoned_owner() {
         Some(GatedJournalErrorV3::Poisoned),
     );
     assert_eq!(
-        journal.commit(ack3.checkpoint_digest, &tick(4)).err(),
+        journal
+            .commit(ack3.checkpoint_digest, &tick(/*sequence*/ 4))
+            .err(),
         Some(GatedJournalErrorV3::Poisoned),
     );
     drop(journal);
@@ -436,15 +469,15 @@ fn v3_child_commit_then_hard_exit() {
         file,
         config(),
         scope(),
-        16,
+        /*max_records*/ 16,
         anchor,
     ));
-    let second = checked(journal.commit(anchor.checkpoint_digest, &tick(2)));
+    let second = checked(journal.commit(anchor.checkpoint_digest, &tick(/*sequence*/ 2)));
     assert_eq!(second.checkpoint_before, anchor.checkpoint_digest);
     assert_eq!(checked(journal.current_anchor()).unwrap().sequence, 2);
     // Deliberately bypass Rust destructors. The completed sync_data is the
     // durability boundary; this is NOT physical power loss certification.
-    std::process::exit(0);
+    std::process::exit(/*code*/ 0);
 }
 
 #[test]
@@ -454,9 +487,9 @@ fn independent_anchor_recovers_synced_child_commit_after_process_exit() {
         fixture.create(),
         config(),
         scope(),
-        16,
+        /*max_records*/ 16,
     ));
-    let first = checked(journal.commit(Digest32::ZERO, &tick(1)));
+    let first = checked(journal.commit(Digest32::ZERO, &tick(/*sequence*/ 1)));
     let anchor = checked(journal.current_anchor()).expect("first committed tick");
     assert_eq!(anchor.checkpoint_digest, first.checkpoint_after);
     drop(journal);
@@ -485,7 +518,7 @@ fn independent_anchor_recovers_synced_child_commit_after_process_exit() {
     drop(reopened);
     // Existing nonempty V3 history still cannot reopen unanchored.
     assert_eq!(
-        GatedSparseJournalV3::open(fixture.reopen(), config(), scope(), 16).err(),
+        GatedSparseJournalV3::open(fixture.reopen(), config(), scope(), /*max_records*/ 16).err(),
         Some(GatedJournalErrorV3::ExistingJournalRequiresAnchor)
     );
 }

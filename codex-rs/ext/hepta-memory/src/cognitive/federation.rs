@@ -1167,7 +1167,7 @@ mod tests {
 
     #[test]
     fn combined_proposal_accepts_legacy_v2_without_partial_peer_coverage() {
-        let federated = federated_material(OWNER_ID, "federation:v1:legacy-v2", 0);
+        let federated = federated_material(OWNER_ID, "federation:v1:legacy-v2", /*padding*/ 0);
         let content: serde_json::Value =
             serde_json::from_str(&federated.content).expect("V2 material");
         assert!(content["coverage"].get("partial_peers").is_none());
@@ -1184,7 +1184,7 @@ mod tests {
 
     #[test]
     fn combined_proposal_accepts_legacy_v3_without_partial_peer_coverage() {
-        let federated = compact_federated_material_v4(0);
+        let federated = compact_federated_material_v4(/*partial_peers*/ 0);
         let mut content: serde_json::Value =
             serde_json::from_str(&federated.content).expect("compact material");
         content["schema_version"] = serde_json::json!(3);
@@ -1205,7 +1205,7 @@ mod tests {
 
     #[test]
     fn combined_proposal_rejects_missing_v4_and_invalid_partial_peer_counts() {
-        let federated = compact_federated_material_v4(0);
+        let federated = compact_federated_material_v4(/*partial_peers*/ 0);
         let mut content: serde_json::Value =
             serde_json::from_str(&federated.content).expect("V4 material");
         content["coverage"]
@@ -1225,9 +1225,9 @@ mod tests {
                 serde_json::json!({}),
             ] {
                 let federated = if schema == 2 {
-                    federated_material(OWNER_ID, "federation:v1:invalid", 0)
+                    federated_material(OWNER_ID, "federation:v1:invalid", /*padding*/ 0)
                 } else {
-                    compact_federated_material_v4(0)
+                    compact_federated_material_v4(/*partial_peers*/ 0)
                 };
                 let mut content: serde_json::Value =
                     serde_json::from_str(&federated.content).expect("material");
@@ -1253,10 +1253,12 @@ mod tests {
         let workspace = temp.path().canonicalize().expect("workspace");
         let session_store = ExtensionData::new("coverage-session");
         let thread_store = ExtensionData::new(THREAD_ID);
-        thread_store.insert(HeptaMemoryThreadState::for_cognitive_test(true));
+        thread_store.insert(HeptaMemoryThreadState::for_cognitive_test(
+            /*attachment_proposal_enabled*/ true,
+        ));
         let turn_store = ExtensionData::new("coverage-turn");
         let base_logical_request_sha256 =
-            ModelProviderSha256Digest::parse("11".repeat(32)).expect("base digest");
+            ModelProviderSha256Digest::parse("11".repeat(/*n*/ 32)).expect("base digest");
         let input = EphemeralModelInputContext {
             schema_version: EPHEMERAL_MODEL_INPUT_SCHEMA_VERSION,
             session_store: &session_store,
@@ -1276,7 +1278,7 @@ mod tests {
             max_content_bytes: EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES,
             max_content_tokens: EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS,
         };
-        combine_cognitive_materials(&input, local_material(0), federated)
+        combine_cognitive_materials(&input, local_material(/*padding*/ 0), federated)
     }
 
     #[test]

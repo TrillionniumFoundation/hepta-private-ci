@@ -131,8 +131,8 @@ impl ActiveState {
 fn make_configs(width: usize) -> Result<Configs, String> {
     let model_digest = Digest32::of_bytes(b"fixture-untrained-mechanism-model");
     let normalization_digest = Digest32::of_bytes(b"fixture-q24-normalization");
-    let generation = Generation::new(1).map_err(|error| format!("{error:?}"))?;
-    let global_top_k = (width / 10).max(1);
+    let generation = Generation::new(/*value*/ 1).map_err(|error| format!("{error:?}"))?;
+    let global_top_k = (width / 10).max(/*other*/ 1);
     let v1 = SparseConfig {
         model_digest,
         normalization_digest,
@@ -150,8 +150,8 @@ fn make_configs(width: usize) -> Result<Configs, String> {
         eligibility_decay_q24: Q / 2,
     };
     let split = width / 2;
-    let first_k = global_top_k.div_ceil(2);
-    let second_k = (global_top_k / 2).max(1);
+    let first_k = global_top_k.div_ceil(/*rhs*/ 2);
+    let second_k = (global_top_k / 2).max(/*other*/ 1);
     let v2 = PopulationSparseConfigV2 {
         model_digest,
         normalization_digest,
@@ -271,7 +271,7 @@ fn request_for(row: &TraceEvent, cell: usize) -> PopulationSparseTickV2 {
 }
 
 fn percentile(sorted: &[u64], pct: usize) -> u64 {
-    let index = ((sorted.len() * pct).div_ceil(100)).saturating_sub(1);
+    let index = ((sorted.len() * pct).div_ceil(/*rhs*/ 100)).saturating_sub(/*rhs*/ 1);
     sorted[index]
 }
 
@@ -284,7 +284,7 @@ fn process_peak_rss_bytes() -> Option<u64> {
             .next()?
             .parse::<u64>()
             .ok()?
-            .checked_mul(1_024)
+            .checked_mul(/*rhs*/ 1_024)
     })
 }
 
@@ -292,7 +292,7 @@ fn run() -> Result<(), String> {
     let mut arm = None;
     let mut cells = None;
     let mut trace_path = None;
-    let mut args = env::args().skip(1);
+    let mut args = env::args().skip(/*n*/ 1);
     while let Some(flag) = args.next() {
         let value = args
             .next()
@@ -377,7 +377,7 @@ fn run() -> Result<(), String> {
 fn main() {
     if let Err(error) = run() {
         eprintln!("BLOCKED_MECHANISM_PROBE: {error}");
-        std::process::exit(2);
+        std::process::exit(/*code*/ 2);
     }
 }
 

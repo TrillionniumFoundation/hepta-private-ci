@@ -197,7 +197,7 @@ pub fn diagonal_ssm_tick_v1(
     let mut effective = Vec::with_capacity(config.base.temporal_width);
     let mut clamps = 0_u32;
     for (i, drive) in input.temporal_drive_q24.iter().copied().enumerate() {
-        let old = previous.map_or(0, |prior| prior.temporal_q24()[i]);
+        let old = previous.map_or(/*default*/ 0, |prior| prior.temporal_q24()[i]);
         let retention = q24_power(config.decay_per_step_q24[i], steps);
         let raw = mul_q24(retention, old)
             .checked_add(mul_q24(config.input_gain_q24[i], drive))

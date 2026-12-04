@@ -12,7 +12,7 @@ fn config() -> GatedSparseConfigV3 {
     let base = PopulationSparseConfigV2 {
         model_digest: Digest32::of_bytes(b"frozen-gated-head-artifact"),
         normalization_digest: Digest32::of_bytes(b"frozen-normalizer"),
-        generation: checked(Generation::new(7)),
+        generation: checked(Generation::new(/*value*/ 7)),
         temporal_width: 2,
         activation_width: 6,
         global_top_k: 1,
@@ -79,9 +79,12 @@ fn tick(sequence: u64, micros: u64) -> PopulationSparseTickV2 {
 #[test]
 fn deterministic_and_shadow_only_with_v2_competition() {
     let cfg = config();
-    let input = tick(1, 10);
-    let first = checked(gated_sparse_tick_v3(&cfg, &input, None));
-    assert_eq!(first, checked(gated_sparse_tick_v3(&cfg, &input, None)));
+    let input = tick(/*sequence*/ 1, /*micros*/ 10);
+    let first = checked(gated_sparse_tick_v3(&cfg, &input, /*previous*/ None));
+    assert_eq!(
+        first,
+        checked(gated_sparse_tick_v3(&cfg, &input, /*previous*/ None))
+    );
     assert_eq!(first.0.temporal_q24().len(), 2);
     assert_eq!(first.0.activation_q24().len(), 6);
     assert_eq!(first.1.population_candidate_counts, vec![1, 1]);
@@ -102,13 +105,15 @@ fn full_gate_matches_v2_with_zero_temporal_decay() {
             change_gain_q24: 0,
         };
     }
-    let input = tick(1, 10);
-    let (next, receipt) = checked(gated_sparse_tick_v3(&cfg, &input, None));
+    let input = tick(/*sequence*/ 1, /*micros*/ 10);
+    let (next, receipt) = checked(gated_sparse_tick_v3(&cfg, &input, /*previous*/ None));
     assert_eq!(next.temporal_q24(), &input.temporal_drive_q24);
     assert_eq!(receipt.gate_q24, vec![Q; 2]);
     let mut base = cfg.base.clone();
     base.temporal_decay_q24 = 0;
-    let (v2_checkpoint, v2_receipt) = checked(population_sparse_tick_v2(&base, &input, None));
+    let (v2_checkpoint, v2_receipt) = checked(population_sparse_tick_v2(
+        &base, &input, /*previous*/ None,
+    ));
     assert_eq!(next.inner, v2_checkpoint);
     assert_eq!(receipt.activation_q24, v2_receipt.activation_q24);
 }
@@ -123,13 +128,21 @@ fn zero_gate_retains_temporal_state_but_binds_original_input() {
             change_gain_q24: 0,
         };
     }
-    let first = checked(gated_sparse_tick_v3(&cfg, &tick(1, 10), None));
+    let first = checked(gated_sparse_tick_v3(
+        &cfg,
+        &tick(/*sequence*/ 1, /*micros*/ 10),
+        /*previous*/ None,
+    ));
     assert_eq!(first.0.temporal_q24(), &[0, 0]);
-    let second = checked(gated_sparse_tick_v3(&cfg, &tick(2, 20), Some(&first.0)));
+    let second = checked(gated_sparse_tick_v3(
+        &cfg,
+        &tick(/*sequence*/ 2, /*micros*/ 20),
+        Some(&first.0),
+    ));
     assert_eq!(second.0.temporal_q24(), first.0.temporal_q24());
-    let mut altered = tick(1, 10);
+    let mut altered = tick(/*sequence*/ 1, /*micros*/ 10);
     altered.temporal_drive_q24 = vec![Q / 3, -(Q / 3)];
-    let other = checked(gated_sparse_tick_v3(&cfg, &altered, None));
+    let other = checked(gated_sparse_tick_v3(&cfg, &altered, /*previous*/ None));
     assert_eq!(other.0.inner, first.0.inner);
     assert_ne!(other.0.digest(), first.0.digest());
 }
@@ -142,11 +155,20 @@ fn config_digest_changes_for_every_gate_and_generation() {
     changed.gates[0].input_gain_q24 += 1;
     assert_ne!(checked(changed.digest()), baseline);
     changed = cfg.clone();
-    changed.base.generation = checked(Generation::new(8));
+    changed.base.generation = checked(Generation::new(/*value*/ 8));
     assert_ne!(checked(changed.digest()), baseline);
-    let first = checked(gated_sparse_tick_v3(&cfg, &tick(1, 10), None));
+    let first = checked(gated_sparse_tick_v3(
+        &cfg,
+        &tick(/*sequence*/ 1, /*micros*/ 10),
+        /*previous*/ None,
+    ));
     assert_eq!(
-        gated_sparse_tick_v3(&changed, &tick(2, 20), Some(&first.0)).err(),
+        gated_sparse_tick_v3(
+            &changed,
+            &tick(/*sequence*/ 2, /*micros*/ 20),
+            Some(&first.0)
+        )
+        .err(),
         Some(GatedSparseErrorV3::ConfigDrift)
     );
 }
@@ -154,11 +176,15 @@ fn config_digest_changes_for_every_gate_and_generation() {
 #[test]
 fn corrupted_previous_checkpoint_cannot_be_extended() {
     let cfg = config();
-    let first = checked(gated_sparse_tick_v3(&cfg, &tick(1, 10), None));
+    let first = checked(gated_sparse_tick_v3(
+        &cfg,
+        &tick(/*sequence*/ 1, /*micros*/ 10),
+        /*previous*/ None,
+    ));
     let mut forged = first.0;
     forged.gate_q24[0] ^= 1;
     assert_eq!(
-        gated_sparse_tick_v3(&cfg, &tick(2, 20), Some(&forged)).err(),
+        gated_sparse_tick_v3(&cfg, &tick(/*sequence*/ 2, /*micros*/ 20), Some(&forged)).err(),
         Some(GatedSparseErrorV3::InvalidCheckpoint)
     );
 }
@@ -178,14 +204,18 @@ fn rejects_invalid_input_weights_and_replay_order() {
         invalid.digest().err(),
         Some(GatedSparseErrorV3::InvalidGates)
     );
-    let mut out_of_bounds = tick(1, 10);
+    let mut out_of_bounds = tick(/*sequence*/ 1, /*micros*/ 10);
     out_of_bounds.temporal_drive_q24[0] = H + 1;
     assert_eq!(
-        gated_sparse_tick_v3(&cfg, &out_of_bounds, None).err(),
+        gated_sparse_tick_v3(&cfg, &out_of_bounds, /*previous*/ None).err(),
         Some(GatedSparseErrorV3::InvalidInput)
     );
-    let first = checked(gated_sparse_tick_v3(&cfg, &tick(1, 10), None));
-    let mut drift = tick(2, 20);
+    let first = checked(gated_sparse_tick_v3(
+        &cfg,
+        &tick(/*sequence*/ 1, /*micros*/ 10),
+        /*previous*/ None,
+    ));
+    let mut drift = tick(/*sequence*/ 2, /*micros*/ 20);
     drift.scope_digest = Digest32::of_bytes(b"wrong-scope");
     assert_eq!(
         gated_sparse_tick_v3(&cfg, &drift, Some(&first.0)).err(),
@@ -194,13 +224,13 @@ fn rejects_invalid_input_weights_and_replay_order() {
         ))
     );
     assert_eq!(
-        gated_sparse_tick_v3(&cfg, &tick(3, 20), Some(&first.0)).err(),
+        gated_sparse_tick_v3(&cfg, &tick(/*sequence*/ 3, /*micros*/ 20), Some(&first.0)).err(),
         Some(GatedSparseErrorV3::Mechanism(
             PopulationSparseError::Sequence
         ))
     );
     assert_eq!(
-        gated_sparse_tick_v3(&cfg, &tick(2, 10), Some(&first.0)).err(),
+        gated_sparse_tick_v3(&cfg, &tick(/*sequence*/ 2, /*micros*/ 10), Some(&first.0)).err(),
         Some(GatedSparseErrorV3::Mechanism(PopulationSparseError::Clock))
     );
 }
@@ -232,11 +262,11 @@ fn cold_replay_recovers_exact_v3_checkpoint_and_rejects_gaps() {
         Some(GatedSparseErrorV3::ReplayLength)
     );
     assert_eq!(
-        replay_gated_sparse_v3(&cfg, &vec![tick(1, 1); 1_025]).err(),
+        replay_gated_sparse_v3(&cfg, &vec![tick(/*sequence*/ 1, /*micros*/ 1); 1_025]).err(),
         Some(GatedSparseErrorV3::ReplayLength)
     );
     let mut missing_tick = inputs;
-    missing_tick.remove(2);
+    missing_tick.remove(/*index*/ 2);
     assert_eq!(
         replay_gated_sparse_v3(&cfg, &missing_tick).err(),
         Some(GatedSparseErrorV3::Mechanism(
@@ -247,10 +277,10 @@ fn cold_replay_recovers_exact_v3_checkpoint_and_rejects_gaps() {
 
 #[test]
 fn q24_signed_rounding_is_nearest_even() {
-    assert_eq!(mul_q24(1, Q / 2), 0);
-    assert_eq!(mul_q24(3, Q / 2), 2);
-    assert_eq!(mul_q24(-3, Q / 2), -2);
-    assert_eq!(mul_q24(-1, Q / 2), 0);
+    assert_eq!(mul_q24(/*left*/ 1, Q / 2), 0);
+    assert_eq!(mul_q24(/*left*/ 3, Q / 2), 2);
+    assert_eq!(mul_q24(/*left*/ -3, Q / 2), -2);
+    assert_eq!(mul_q24(/*left*/ -1, Q / 2), 0);
     assert_eq!(mul_q24(Q, -Q), -Q);
 }
 
@@ -285,10 +315,10 @@ fn independent_python_q24_golden_temporal_sequence_matches_bit_exactly() {
 }
 
 fn v3_fuzz_splitmix64(state: &mut u64) -> u64 {
-    *state = state.wrapping_add(0x9e37_79b9_7f4a_7c15);
+    *state = state.wrapping_add(/*rhs*/ 0x9e37_79b9_7f4a_7c15);
     let mut value = *state;
-    value = (value ^ (value >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
-    value = (value ^ (value >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+    value = (value ^ (value >> 30)).wrapping_mul(/*rhs*/ 0xbf58_476d_1ce4_e5b9);
+    value = (value ^ (value >> 27)).wrapping_mul(/*rhs*/ 0x94d0_49bb_1331_11eb);
     value ^ (value >> 31)
 }
 

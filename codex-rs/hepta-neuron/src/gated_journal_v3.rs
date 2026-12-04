@@ -87,7 +87,7 @@ impl GatedSparseJournalV3 {
         scope: JournalScope,
         max_records: usize,
     ) -> Result<Self, GatedJournalErrorV3> {
-        Self::open_with_anchor(file, config, scope, max_records, None)
+        Self::open_with_anchor(file, config, scope, max_records, /*anchor*/ None)
     }
 
     /// Requires the exact independently durable acknowledged checkpoint.
@@ -250,7 +250,7 @@ impl GatedSparseJournalV3 {
         }
         if let Some(index) = tick
             .sequence
-            .checked_sub(1)
+            .checked_sub(/*rhs*/ 1)
             .and_then(|seq| usize::try_from(seq).ok())
             && index < self.entries.len()
         {
@@ -402,7 +402,7 @@ impl GatedSparseJournalV3 {
 
     fn anchor_at(&self, sequence: u64) -> Option<JournalAnchor> {
         let index = sequence
-            .checked_sub(1)
+            .checked_sub(/*rhs*/ 1)
             .and_then(|n| usize::try_from(n).ok())?;
         let checkpoint_digest = *self.entries.get(index)?;
         Some(JournalAnchor {

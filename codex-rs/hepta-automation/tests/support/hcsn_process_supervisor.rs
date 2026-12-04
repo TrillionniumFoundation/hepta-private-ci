@@ -27,7 +27,7 @@ use codex_hepta_automation::HcsnSupervisorError;
 
 const MAX_COMMAND_BYTES: usize = 2 * HCSN_MAX_TRAINING_PAYLOAD_BYTES + 64 * 1024;
 const MAX_RESPONSE_BYTES: u64 = 64 * 1024;
-static NEXT_EXCHANGE: AtomicU64 = AtomicU64::new(1);
+static NEXT_EXCHANGE: AtomicU64 = AtomicU64::new(/*v*/ 1);
 
 #[derive(Clone, Debug)]
 pub(super) struct HcsnProcessSupervisorConfig {
@@ -64,7 +64,7 @@ impl HcsnProcessSupervisor {
         let config = &self.config;
         if !config.python_executable.is_absolute()
             || config.deadline.is_zero()
-            || config.deadline > Duration::from_secs(30)
+            || config.deadline > Duration::from_secs(/*secs*/ 30)
         {
             return Err(HcsnSupervisorError::BeforeContact);
         }
@@ -139,10 +139,10 @@ impl HcsnSupervisor for HcsnProcessSupervisor {
         // child we own; the durable runner/worker is reconciled by its owner.
         let deadline = Instant::now() + self.config.deadline;
         let exit = loop {
-            if output
-                .metadata()
-                .map_or(true, |metadata| metadata.len() > MAX_RESPONSE_BYTES)
-            {
+            if output.metadata().map_or(
+                /*default*/ true,
+                |metadata| metadata.len() > MAX_RESPONSE_BYTES,
+            ) {
                 break None;
             }
             match child.try_wait() {
@@ -154,7 +154,8 @@ impl HcsnSupervisor for HcsnProcessSupervisor {
                 break None;
             }
             std::thread::sleep(
-                Duration::from_millis(5).min(deadline.saturating_duration_since(Instant::now())),
+                Duration::from_millis(/*millis*/ 5)
+                    .min(deadline.saturating_duration_since(Instant::now())),
             );
         };
         let Some(exit) = exit else {
@@ -235,7 +236,7 @@ impl ExchangeFiles {
             options.mode(0o600);
         }
         for _ in 0..16 {
-            let serial = NEXT_EXCHANGE.fetch_add(1, Ordering::Relaxed);
+            let serial = NEXT_EXCHANGE.fetch_add(/*val*/ 1, Ordering::Relaxed);
             let name = format!(".hcsn-rpc-{}-{serial}", std::process::id());
             let input_path = root.join(format!("{name}.in"));
             let output_path = root.join(format!("{name}.out"));
