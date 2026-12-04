@@ -1,0 +1,58 @@
+{
+  "arms": [
+    "price_fixed_resting",
+    "phase_fixed_resting",
+    "gru",
+    "transformer"
+  ],
+  "build_wall_cap_seconds": 60,
+  "class_count": 12,
+  "dual_denominator": 4503599627370496,
+  "failure_policy": "Preserve failure/inconclusive result; do not alter head set, gap target, arithmetic precision or work budget after outcomes.",
+  "fractional_bits": 128,
+  "gap_target_rational": [
+    1,
+    10000000
+  ],
+  "head_count": 12,
+  "identity": "wsp-ce-duality-gap-20261204-v1",
+  "max_exp_range_squarings": 20,
+  "model_parameters_may_change": false,
+  "new_model_training": false,
+  "prior_v2_selection_seal": {
+    "bytes": 57066,
+    "path": "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/SELECTION_SEAL.json",
+    "sha256": "55e63d5ccd03fe90dcb8281f795f549c821328d3cc5de028dfb99457e5e61cc9"
+  },
+  "remote_root": "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1",
+  "resource": {
+    "build_supervisor_seconds": 90,
+    "cpu_quota_percent": 100,
+    "executable": "/home/qian-qi/.venvs/rocm10/bin/python",
+    "gpu_allocations": 0,
+    "host": "rog",
+    "memory_max_bytes": 2147483648,
+    "nice": 19,
+    "verify_supervisor_seconds": 300
+  },
+  "schema": "exact_ce_duality_gap_prospective_v1",
+  "scope": "Exact real fixed-feature regularized CE objective at the retained binary64 inputs/weights/lambda; no full-network or held-out-risk guarantee",
+  "seeds": [
+    65003,
+    65017,
+    65029
+  ],
+  "selected_role": "primary; fixed prior v1-selected lambda",
+  "series_terms": 64,
+  "source_sha256": {
+    "THEOREM.md": "22efc44a1d69791854ae2ba935a15c66b73f166f63060e9cec48632ee21330f5",
+    "build_witness.py": "fdf17fc834b948bb64d25df97fbf79a2d85d7cc1edf8b75543d4da1339f22998",
+    "controls.py": "215d6f3ce83cdfb81abd1baa9145e4b584e652396c15d14c370836a316654127",
+    "io_contract.py": "88995e2ac0fa467e54a3d116e7518cd3f7d813e3584a900985ef0656c9b49b18",
+    "outward.py": "2af71682e4f52ecc8d3c415d50f64a8818c1efc8c70f797d97737a58301b3ae3",
+    "verify_gap.py": "0b498e72b3b75c7c488210d357d0a212ebeaee6d072980fa035b51eae90110d4"
+  },
+  "training_rows": 1845,
+  "validation_and_test_arrays_may_be_read": false,
+  "verify_wall_cap_seconds": 240
+}

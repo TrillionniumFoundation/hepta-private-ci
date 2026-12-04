@@ -1,0 +1,892 @@
+{
+  "Q_modified": 0,
+  "all_Q_margins_exact": true,
+  "all_main_intervals_confirmed": true,
+  "arithmetic_dependency": "documented correctly-rounded Decimal exp/ln plus adjacent representable bounds",
+  "controls": {
+    "ambient_context_arithmetic_used": false,
+    "binary64_boundary_controls": 7,
+    "exact_feasible_negative_controls": 4,
+    "exact_feasible_positive_controls": 1,
+    "exp_ln_semantics": "correctly rounded HALF_EVEN then next_minus/next_plus",
+    "negative_controls": 4,
+    "positive_controls": 13,
+    "precision": 150,
+    "uses_research_arrays": false
+  },
+  "cpu_seconds": 50.702866136000004,
+  "decimal_precision": 150,
+  "encoder_calls": 0,
+  "executed_sources": {
+    "audit_ce_dual.py": "886486efcd138914f638a812f8fdfc8d65089f061dee52541951eca9dbe77334",
+    "decimal_bounds.py": "8c437deece5b57c52071550cebd52043f47ad0fe9855924625d0b9162d429f35"
+  },
+  "fresh_blind_claimed": false,
+  "head_count": 12,
+  "inputs": {
+    "main_certificate": {
+      "bytes": 14751,
+      "path": "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/CERTIFIED_GAPS.json",
+      "sha256": "8d20bac15da76e08be6af8c55e8842d85b1a7ff597956e109fbf93b27a1bca71"
+    },
+    "main_plan": {
+      "path": "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/PLAN.json",
+      "sha256": "bda0bd982213e8cfe369f71561a6a8f09c0ed2ab2718f02f29687b3f1f15e4ec"
+    },
+    "v1_seal": {
+      "bytes": 83948,
+      "path": "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/SELECTION_SEAL.json",
+      "sha256": "945a88c397dea983c15c3581f2a0520431b38e9fb188e4719ad81571812ad116"
+    },
+    "witnesses": {
+      "path": "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/WITNESSES.json",
+      "sha256": "ea4750422343f4cebbcd3bb4e6842e4b5cff10396d4950c5b9cbfd09703f5587"
+    }
+  },
+  "models_modified": 0,
+  "optimization_calls": 0,
+  "passed": true,
+  "plan_sha256": "f1f8bd005aac4080e69d9bfc0599509a6a2bd8a5ee94d2667e1a617c1bc211d9",
+  "production_admission": false,
+  "read_files": {
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000061.npy": {
+      "bytes": 14888,
+      "sha256": "fa15122677bbdf30ea04d41c2fd8da8013369d57ad99bcba2d1634d60209e03f"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000090.npy": {
+      "bytes": 1594208,
+      "sha256": "60cff85668e918ba19a73b2ae9e25a638374b744b6d7e5538238e9714f3dcf66"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000317.npy": {
+      "bytes": 1594208,
+      "sha256": "c7cebb06ec76903cfd64cca000d61efb0843662cc8c32f1ae3149c6cfac1e2ad"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000529.npy": {
+      "bytes": 620048,
+      "sha256": "63dd5b620037f12487b3a97f2277abc107d56cd3a2abaf9a9ac1884c86fac9cb"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65003_v1/worker/arrays/000593.npy": {
+      "bytes": 472448,
+      "sha256": "c1f61096ad5689df7f67a88e583e2b5749e38b72b17b767038b215ce7b87f32b"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000061.npy": {
+      "bytes": 14888,
+      "sha256": "fa15122677bbdf30ea04d41c2fd8da8013369d57ad99bcba2d1634d60209e03f"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000214.npy": {
+      "bytes": 472448,
+      "sha256": "b3e5c2da7c7c89ea061de3f5459830484c1bb053010c7695bc3ed6c0cb4c3528"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000251.npy": {
+      "bytes": 620048,
+      "sha256": "6549d0569351d549f8fdf78ebb66cf74dd168f66fdbb6880ab8fdc6b9437a348"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000463.npy": {
+      "bytes": 1594208,
+      "sha256": "69c64f17e28d04d9f710ffe3adf0eb776f0266546dd2184f07f52035a0f48124"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65017_v1/worker/arrays/000695.npy": {
+      "bytes": 1594208,
+      "sha256": "d71bb717ce41608f1406ade2b910b91e1ec709f74e42882d1f0f063a2e069d8d"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000061.npy": {
+      "bytes": 14888,
+      "sha256": "fa15122677bbdf30ea04d41c2fd8da8013369d57ad99bcba2d1634d60209e03f"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000085.npy": {
+      "bytes": 1594208,
+      "sha256": "4c77ddfe83a7aa3e902169096f9d8112f08e2d6a3688411bfead504174dbdefb"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000297.npy": {
+      "bytes": 620048,
+      "sha256": "a8cbde4d0960337a7b28599dbfe53879d3abf4a86b761753c614cee3db8f308f"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000361.npy": {
+      "bytes": 472448,
+      "sha256": "628df0694e07b002d6bc87c40fa5a3e1ae2059fea933fe11ed6ac61f069e6be3"
+    },
+    "/home/qian-qi/.local/state/hcsn-frozen-encoder-comparison-hip-20261204-v1-closure01/training_65029_v1/worker/arrays/000521.npy": {
+      "bytes": 1594208,
+      "sha256": "1093987df8734475252020401d21c434fbb69bcb7812d7c671be9d41c59a4ce1"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/CERTIFIED_GAPS.json": {
+      "bytes": 14751,
+      "sha256": "8d20bac15da76e08be6af8c55e8842d85b1a7ff597956e109fbf93b27a1bca71"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/PLAN.json": {
+      "bytes": 2204,
+      "sha256": "bda0bd982213e8cfe369f71561a6a8f09c0ed2ab2718f02f29687b3f1f15e4ec"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/THEOREM.md": {
+      "bytes": 5528,
+      "sha256": "22efc44a1d69791854ae2ba935a15c66b73f166f63060e9cec48632ee21330f5"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/WITNESSES.json": {
+      "bytes": 26922,
+      "sha256": "ea4750422343f4cebbcd3bb4e6842e4b5cff10396d4950c5b9cbfd09703f5587"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/build_witness.py": {
+      "bytes": 5805,
+      "sha256": "fdf17fc834b948bb64d25df97fbf79a2d85d7cc1edf8b75543d4da1339f22998"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/controls.py": {
+      "bytes": 4021,
+      "sha256": "215d6f3ce83cdfb81abd1baa9145e4b584e652396c15d14c370836a316654127"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/io_contract.py": {
+      "bytes": 1979,
+      "sha256": "88995e2ac0fa467e54a3d116e7518cd3f7d813e3584a900985ef0656c9b49b18"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/outward.py": {
+      "bytes": 4953,
+      "sha256": "2af71682e4f52ecc8d3c415d50f64a8818c1efc8c70f797d97737a58301b3ae3"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/verify_gap.py": {
+      "bytes": 8900,
+      "sha256": "0b498e72b3b75c7c488210d357d0a212ebeaee6d072980fa035b51eae90110d4"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/witness_arrays/65003__gru__native.npz": {
+      "bytes": 177376,
+      "sha256": "25448864ff99806e57c1e5466c66e8cd2ba3cc9811d2e1c4080c9030dd608f97"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/witness_arrays/65003__phase_fixed_resting__native.npz": {
+      "bytes": 177376,
+      "sha256": "a50c00d2440f65e7e11bb55c210d453ca5be0c8c66bcf3b247d90696ee051373"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/witness_arrays/65003__price_fixed_resting__native.npz": {
+      "bytes": 177376,
+      "sha256": "537f2bcb00567a7bb6e5122b9b3804ec6e33ba77fdc0f27fba3a477e8606cceb"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/witness_arrays/65003__transformer__native.npz": {
+      "bytes": 177376,
+      "sha256": "8f23ef9fc99b19982883c051b94a3ff8ad6af4304e819499b3e1517a5c9fb047"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/witness_arrays/65017__gru__native.npz": {
+      "bytes": 177376,
+      "sha256": "c28bee4e58c551c307039e6f6450103ac8189ee960b4ced1d42f7cf76dd1369e"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/witness_arrays/65017__phase_fixed_resting__native.npz": {
+      "bytes": 177376,
+      "sha256": "6b7f00d88b2cc51ccdfefe95bca8362e38d0637184b053faaa2478b569b49065"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/witness_arrays/65017__price_fixed_resting__native.npz": {
+      "bytes": 177376,
+      "sha256": "99126354bcc1c9171aadc7d14cccab4e2066ac2422724cb890e7c032fba8ff53"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/witness_arrays/65017__transformer__native.npz": {
+      "bytes": 177376,
+      "sha256": "be61ea95976cc4b49d3c61f2cffdd5ebfac4b6f6d02c99b4879feeee7549eaf0"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/witness_arrays/65029__gru__native.npz": {
+      "bytes": 177376,
+      "sha256": "5001e62a3b6191cda8850c97fdfa3704f6bbd07f6ed23084045ebb78c696f189"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/witness_arrays/65029__phase_fixed_resting__native.npz": {
+      "bytes": 177376,
+      "sha256": "8b94c1cde091fecee544955f7287729915140841161eaf5229345aba573d5937"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/witness_arrays/65029__price_fixed_resting__native.npz": {
+      "bytes": 177376,
+      "sha256": "c6a0513c3bf9024acfc070f78ced0e4ac3ab19993042e95d1731d5389f875fa0"
+    },
+    "/home/qian-qi/.local/state/hcsn-wsp-ce-dual-certificate-20261204-v1/witness_arrays/65029__transformer__native.npz": {
+      "bytes": 177376,
+      "sha256": "84e522f2f52eaa5075f5a5db971ac829fa5f97d5ac248f613ec1e02030e1ddb8"
+    },
+    "/home/qian-qi/wsp-public-20261204/ce_dual_independent_v1/PLAN.json": {
+      "bytes": 2504,
+      "sha256": "f1f8bd005aac4080e69d9bfc0599509a6a2bd8a5ee94d2667e1a617c1bc211d9"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/FIT_RESULT.json": {
+      "bytes": 5861168,
+      "sha256": "729b53e540cfd0afa6429fa296ea5f53dc2bd5ae5bd4fa7e3d058c3bc076b6cb"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/SELECTION_SEAL.json": {
+      "bytes": 83948,
+      "sha256": "945a88c397dea983c15c3581f2a0520431b38e9fb188e4719ad81571812ad116"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/fit_inputs.json": {
+      "bytes": 375442,
+      "sha256": "46ad0d5851749a384812b2dba05058f546cb5ca60a9ec3a717d9d42134f5ab57"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/FIT_RESULT.json": {
+      "bytes": 3885533,
+      "sha256": "01a567922f1ea189b786180e3c8d8e6c0a195bd82db18307e7fddc6ea613a3b1"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/SELECTION_SEAL.json": {
+      "bytes": 57066,
+      "sha256": "55e63d5ccd03fe90dcb8281f795f549c821328d3cc5de028dfb99457e5e61cc9"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65003__gru__native.npz": {
+      "bytes": 60494,
+      "sha256": "b34dc54e6c3a956e318763618373dace3120b68d05b5e4fba2cb5ad14ccb24b0"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65003__phase_fixed_resting__native.npz": {
+      "bytes": 77542,
+      "sha256": "073c6519d351d6603120e70173ed3cdb0bbdd267cb577bfd6ed2f3151047cddd"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65003__price_fixed_resting__native.npz": {
+      "bytes": 90926,
+      "sha256": "090c60061e6f2ae97f8f6344ec5876583636a1f3e09ad187e8d0827fc4750155"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65003__transformer__native.npz": {
+      "bytes": 39078,
+      "sha256": "c3cfcf19c31224f546a563b64ba88e15a04be51b27575e7dcf774726c2466074"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65017__gru__native.npz": {
+      "bytes": 52374,
+      "sha256": "31826d5c5b5f0d430d996cd961eb82a04222d8487e8187384e622fa5c2684acd"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65017__phase_fixed_resting__native.npz": {
+      "bytes": 88910,
+      "sha256": "1892efe91216092f4607f2f8b8b8cb43c76494f355152c5671270805b141d6b8"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65017__price_fixed_resting__native.npz": {
+      "bytes": 96974,
+      "sha256": "8117d193297a603f27f7c6f8cead724520c50bc0ede5a77e6756553d3fabf66d"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65017__transformer__native.npz": {
+      "bytes": 40366,
+      "sha256": "4c53e3fbdf52e31e4790e86586abd2534d258cb45026eee75474d09ec64bc764"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65029__gru__native.npz": {
+      "bytes": 45654,
+      "sha256": "e771fe683e6703917b8e82305558357f957f028fa53431649ee3f0e5dd67cfd6"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65029__phase_fixed_resting__native.npz": {
+      "bytes": 82918,
+      "sha256": "64ecd64f4348a723da6b939c25bc6e9e48343097d25d4b0a0a46cb0030a4ece6"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65029__price_fixed_resting__native.npz": {
+      "bytes": 87174,
+      "sha256": "3d49f1e711ee9823a52151e3a65123ff1a690727f53bfb65cff3aeb82f04e641"
+    },
+    "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/candidate_arrays/65029__transformer__native.npz": {
+      "bytes": 35158,
+      "sha256": "6c5e23992a3c8dcd0aeec44299c1245bc6f0cf71b39402960ddeac802416419b"
+    }
+  },
+  "rows": [
+    {
+      "bias_dyadic_exponent": 51,
+      "candidate_id": "ce_0",
+      "class_counts": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        145,
+        150,
+        150,
+        168,
+        168,
+        168,
+        56
+      ],
+      "distinct_positive_q_logs": 20761,
+      "dual_decimal": [
+        "0.288580387688458497133112204672356468597990681675682612713519396948481232505374312780195545721101077206264691477739283540090349610472038943474752362367",
+        "0.288580387688458497133112204672356468597990681675682612713519396948481232505374312780195545721101077206264691477739283540090349610472038943474752382019"
+      ],
+      "entire_independent_intervals_inside_main": true,
+      "exact_Q_margins_verified": true,
+      "exact_logit_denominator_exponent": 127,
+      "feature_dyadic_exponent": 66,
+      "gap_decimal": [
+        "3.3544143040167742182178511465735641497764260886493660309852143463100139357336277986386875828124918007559080683674310372953526316715296645188E-11",
+        "3.3544143040167742182178511465735641497764260886493660309852143463100139357336277986386875828124918007559080683674310372953526316715296665635E-11"
+      ],
+      "independent_bound_meets_target": true,
+      "independent_gap_upper_display": 3.3544143040167744e-11,
+      "independent_gap_upper_rational": {
+        "denominator": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator": "33544143040167742182178511465735641497764260886493660309852143463100139357336277986386875828124918007559080683674310372953526316715296665635"
+      },
+      "integer_dot_products": 23436,
+      "key": "65003/price_fixed_resting/native",
+      "main_bound_meets_target": true,
+      "penalty_dyadic": [
+        "7378697629483821",
+        "73786976294838206464"
+      ],
+      "primal_decimal": [
+        "0.288580387722002640173279946854534980063726323173446873600013057258333375968474452137531823707487953034389609485298364223764659983425565260190049027207",
+        "0.288580387722002640173279946854534980063726323173446873600013057258333375968474452137531823707487953034389609485298364223764659983425565260190049028002"
+      ],
+      "python_integer_multiply_add_terms": 4782240,
+      "wall_seconds": 4.415907280985266,
+      "weight_dyadic_exponent": 61
+    },
+    {
+      "bias_dyadic_exponent": 49,
+      "candidate_id": "ce_0",
+      "class_counts": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        145,
+        150,
+        150,
+        168,
+        168,
+        168,
+        56
+      ],
+      "distinct_positive_q_logs": 20577,
+      "dual_decimal": [
+        "0.108624977891182156666593408561485828583702075162058273742667916341946366744766212633750047601600801218286141843427855927339339933013898822666778731959",
+        "0.108624977891182156666593408561485828583702075162058273742667916341946366744766212633750047601600801218286141843427855927339339933013898822666778742119"
+      ],
+      "entire_independent_intervals_inside_main": true,
+      "exact_Q_margins_verified": true,
+      "exact_logit_denominator_exponent": 134,
+      "feature_dyadic_exponent": 70,
+      "gap_decimal": [
+        "5.3108559502844103613536335694418833707291435656819240671390887511336765950119692408893205726887918830654863486756865636469463140417223172020E-11",
+        "5.3108559502844103613536335694418833707291435656819240671390887511336765950119692408893205726887918830654863486756865636469463140417223182339E-11"
+      ],
+      "independent_bound_meets_target": true,
+      "independent_gap_upper_display": 5.31085595028441e-11,
+      "independent_gap_upper_rational": {
+        "denominator": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator": "53108559502844103613536335694418833707291435656819240671390887511336765950119692408893205726887918830654863486756865636469463140417223182339"
+      },
+      "integer_dot_products": 23436,
+      "key": "65003/phase_fixed_resting/native",
+      "main_bound_meets_target": true,
+      "penalty_dyadic": [
+        "7378697629483821",
+        "73786976294838206464"
+      ],
+      "primal_decimal": [
+        "0.108624977944290716169437512175022164278120908869349709399487157013337254256102978583869740010494006945174060674082719414096205569483361963084001914139",
+        "0.108624977944290716169437512175022164278120908869349709399487157013337254256102978583869740010494006945174060674082719414096205569483361963084001914298"
+      ],
+      "python_integer_multiply_add_terms": 4782240,
+      "wall_seconds": 4.289229674963281,
+      "weight_dyadic_exponent": 64
+    },
+    {
+      "bias_dyadic_exponent": 52,
+      "candidate_id": "ce_1",
+      "class_counts": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        145,
+        150,
+        150,
+        168,
+        168,
+        168,
+        56
+      ],
+      "distinct_positive_q_logs": 21989,
+      "dual_decimal": [
+        "0.158839336327880868211944633779620365065093007414421743100197191890090537471041640526391664261161708150338379628333859650374209238973306926643063235787",
+        "0.158839336327880868211944633779620365065093007414421743100197191890090537471041640526391664261161708150338379628333859650374209238973306926643063251918"
+      ],
+      "entire_independent_intervals_inside_main": true,
+      "exact_Q_margins_verified": true,
+      "exact_logit_denominator_exponent": 128,
+      "feature_dyadic_exponent": 68,
+      "gap_decimal": [
+        "8.421811894633285253794436953285702492648381318097973100788999191027071797965556303976514252876761744234317815850978082597587518677496986127E-12",
+        "8.421811894633285253794436953285702492648381318097973100788999191027071797965556303976514252876761744234317815850978082597587518677497002765E-12"
+      ],
+      "independent_bound_meets_target": true,
+      "independent_gap_upper_display": 8.421811894633285e-12,
+      "independent_gap_upper_rational": {
+        "denominator": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator": "8421811894633285253794436953285702492648381318097973100788999191027071797965556303976514252876761744234317815850978082597587518677497002765"
+      },
+      "integer_dot_products": 22644,
+      "key": "65003/gru/native",
+      "main_bound_meets_target": true,
+      "penalty_dyadic": [
+        "1793433451610651",
+        "4611686018427387904"
+      ],
+      "primal_decimal": [
+        "0.158839336336302680106577919033414802018378709907070124418295164990879536662068712324357220565138222403215141372568177466225187321570894445320560238045",
+        "0.158839336336302680106577919033414802018378709907070124418295164990879536662068712324357220565138222403215141372568177466225187321570894445320560238552"
+      ],
+      "python_integer_multiply_add_terms": 1859760,
+      "wall_seconds": 4.320218036009464,
+      "weight_dyadic_exponent": 60
+    },
+    {
+      "bias_dyadic_exponent": 50,
+      "candidate_id": "ce_0",
+      "class_counts": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        145,
+        150,
+        150,
+        168,
+        168,
+        168,
+        56
+      ],
+      "distinct_positive_q_logs": 20743,
+      "dual_decimal": [
+        "0.0819242718729587304436887849549068851371589798994223180133257378914322687276479976076955353361791467544128489767166356402291099875434447674781721252832",
+        "0.0819242718729587304436887849549068851371589798994223180133257378914322687276479976076955353361791467544128489767166356402291099875434447674781721295583"
+      ],
+      "entire_independent_intervals_inside_main": true,
+      "exact_Q_margins_verified": true,
+      "exact_logit_denominator_exponent": 124,
+      "feature_dyadic_exponent": 67,
+      "gap_decimal": [
+        "2.713767971441010236368397819019040754058800029205641338094394141668442895357826189350679572441351771762709630162648712703349467288769464424708E-10",
+        "2.713767971441010236368397819019040754058800029205641338094394141668442895357826189350679572441351771762709630162648712703349467288769464469016E-10"
+      ],
+      "independent_bound_meets_target": true,
+      "independent_gap_upper_display": 2.7137679714410104e-10,
+      "independent_gap_upper_rational": {
+        "denominator": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator": "2713767971441010236368397819019040754058800029205641338094394141668442895357826189350679572441351771762709630162648712703349467288769464469016"
+      },
+      "integer_dot_products": 22524,
+      "key": "65003/transformer/native",
+      "main_bound_meets_target": true,
+      "penalty_dyadic": [
+        "8745123116425269",
+        "295147905179352825856"
+      ],
+      "primal_decimal": [
+        "0.0819242721443355275877898085917466670390630553053023209338898717008716828944922871434781542712471039985480261529875986564939812578783914963551185720291",
+        "0.0819242721443355275877898085917466670390630553053023209338898717008716828944922871434781542712471039985480261529875986564939812578783914963551185721848"
+      ],
+      "python_integer_multiply_add_terms": 1416960,
+      "wall_seconds": 4.075550912995823,
+      "weight_dyadic_exponent": 57
+    },
+    {
+      "bias_dyadic_exponent": 50,
+      "candidate_id": "ce_0",
+      "class_counts": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        145,
+        150,
+        150,
+        168,
+        168,
+        168,
+        56
+      ],
+      "distinct_positive_q_logs": 20563,
+      "dual_decimal": [
+        "0.216459374642176856497950001213791551774967736851617866318275534288567718427205199400795420054693165862151033694174444269183005991593493611655071473284",
+        "0.216459374642176856497950001213791551774967736851617866318275534288567718427205199400795420054693165862151033694174444269183005991593493611655071490465"
+      ],
+      "entire_independent_intervals_inside_main": true,
+      "exact_Q_margins_verified": true,
+      "exact_logit_denominator_exponent": 129,
+      "feature_dyadic_exponent": 67,
+      "gap_decimal": [
+        "1.7227639835622387375485442655943259314566120451911503234536227462843290747991103377426815322259848558969765326538292953415225252872213253202E-11",
+        "1.7227639835622387375485442655943259314566120451911503234536227462843290747991103377426815322259848558969765326538292953415225252872213271052E-11"
+      ],
+      "independent_bound_meets_target": true,
+      "independent_gap_upper_display": 1.7227639835622387e-11,
+      "independent_gap_upper_rational": {
+        "denominator": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator": "17227639835622387375485442655943259314566120451911503234536227462843290747991103377426815322259848558969765326538292953415225252872213271052"
+      },
+      "integer_dot_products": 23436,
+      "key": "65017/price_fixed_resting/native",
+      "main_bound_meets_target": true,
+      "penalty_dyadic": [
+        "7378697629483821",
+        "73786976294838206464"
+      ],
+      "primal_decimal": [
+        "0.216459374659404496333572388589276994430910996166183986770187037523103945890048490148786523432119981184410882253144209595721298945008718864527284743667",
+        "0.216459374659404496333572388589276994430910996166183986770187037523103945890048490148786523432119981184410882253144209595721298945008718864527284744336"
+      ],
+      "python_integer_multiply_add_terms": 4782240,
+      "wall_seconds": 4.360269322001841,
+      "weight_dyadic_exponent": 62
+    },
+    {
+      "bias_dyadic_exponent": 52,
+      "candidate_id": "ce_1",
+      "class_counts": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        145,
+        150,
+        150,
+        168,
+        168,
+        168,
+        56
+      ],
+      "distinct_positive_q_logs": 22138,
+      "dual_decimal": [
+        "0.280146380683299713335076642754958174176944076665604266007150213323646203062390002968672561320767040820017830085558751789722208369478547141247801426492",
+        "0.280146380683299713335076642754958174176944076665604266007150213323646203062390002968672561320767040820017830085558751789722208369478547141247801446454"
+      ],
+      "entire_independent_intervals_inside_main": true,
+      "exact_Q_margins_verified": true,
+      "exact_logit_denominator_exponent": 135,
+      "feature_dyadic_exponent": 71,
+      "gap_decimal": [
+        "9.478901189004682417229214081634745158995658972369180574648212904816857333481719811846176846128770918223487515019588326341913741076336013355E-12",
+        "9.478901189004682417229214081634745158995658972369180574648212904816857333481719811846176846128770918223487515019588326341913741076336034103E-12"
+      ],
+      "independent_bound_meets_target": true,
+      "independent_gap_upper_display": 9.478901189004682e-12,
+      "independent_gap_upper_rational": {
+        "denominator": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator": "9478901189004682417229214081634745158995658972369180574648212904816857333481719811846176846128770918223487515019588326341913741076336034103"
+      },
+      "integer_dot_products": 23436,
+      "key": "65017/phase_fixed_resting/native",
+      "main_bound_meets_target": true,
+      "penalty_dyadic": [
+        "1152921504606847",
+        "1152921504606846976"
+      ],
+      "primal_decimal": [
+        "0.280146380692778614524081325172187388258578821824599924979519393898294415967206860302154281132613217666146601003782239304741796695820460882324137459809",
+        "0.280146380692778614524081325172187388258578821824599924979519393898294415967206860302154281132613217666146601003782239304741796695820460882324137460595"
+      ],
+      "python_integer_multiply_add_terms": 4782240,
+      "wall_seconds": 4.548123347980436,
+      "weight_dyadic_exponent": 64
+    },
+    {
+      "bias_dyadic_exponent": 53,
+      "candidate_id": "ce_1",
+      "class_counts": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        145,
+        150,
+        150,
+        168,
+        168,
+        168,
+        56
+      ],
+      "distinct_positive_q_logs": 22020,
+      "dual_decimal": [
+        "0.162225675810757055171721237780509368266500838607477444689022131879148448800396711699232984346871902359264047552706674977433711481264082620800885795948",
+        "0.162225675810757055171721237780509368266500838607477444689022131879148448800396711699232984346871902359264047552706674977433711481264082620800885812049"
+      ],
+      "entire_independent_intervals_inside_main": true,
+      "exact_Q_margins_verified": true,
+      "exact_logit_denominator_exponent": 128,
+      "feature_dyadic_exponent": 68,
+      "gap_decimal": [
+        "7.934801280923959717372444122576626830792862947920768495702176557917474090842099881653511105059755793887423554948906277525015314859488405429E-12",
+        "7.934801280923959717372444122576626830792862947920768495702176557917474090842099881653511105059755793887423554948906277525015314859488422038E-12"
+      ],
+      "independent_bound_meets_target": true,
+      "independent_gap_upper_display": 7.93480128092396e-12,
+      "independent_gap_upper_rational": {
+        "denominator": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator": "7934801280923959717372444122576626830792862947920768495702176557917474090842099881653511105059755793887423554948906277525015314859488422038"
+      },
+      "integer_dot_products": 22644,
+      "key": "65017/gru/native",
+      "main_bound_meets_target": true,
+      "penalty_dyadic": [
+        "1793433451610651",
+        "4611686018427387904"
+      ],
+      "primal_decimal": [
+        "0.162225675818691856452645197497881812389077465438270307636942900374850625358314185790075084228525413464323803346594098532382617758789097935660374217478",
+        "0.162225675818691856452645197497881812389077465438270307636942900374850625358314185790075084228525413464323803346594098532382617758789097935660374217986"
+      ],
+      "python_integer_multiply_add_terms": 1859760,
+      "wall_seconds": 4.264027604018338,
+      "weight_dyadic_exponent": 60
+    },
+    {
+      "bias_dyadic_exponent": 51,
+      "candidate_id": "ce_0",
+      "class_counts": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        145,
+        150,
+        150,
+        168,
+        168,
+        168,
+        56
+      ],
+      "distinct_positive_q_logs": 19527,
+      "dual_decimal": [
+        "0.128675772062978882313661761920820028155868823671175739176498412123740161023279078374556787238946584071493883822077144971605760945100074018125038681503",
+        "0.128675772062978882313661761920820028155868823671175739176498412123740161023279078374556787238946584071493883822077144971605760945100074018125038693397"
+      ],
+      "entire_independent_intervals_inside_main": true,
+      "exact_Q_margins_verified": true,
+      "exact_logit_denominator_exponent": 126,
+      "feature_dyadic_exponent": 67,
+      "gap_decimal": [
+        "2.6744819143139715043488308134688630994314070309699721733878894993776413958836186895296007397188071672179237424718426559528182190224123227085E-11",
+        "2.6744819143139715043488308134688630994314070309699721733878894993776413958836186895296007397188071672179237424718426559528182190224123239428E-11"
+      ],
+      "independent_bound_meets_target": true,
+      "independent_gap_upper_display": 2.6744819143139714e-11,
+      "independent_gap_upper_rational": {
+        "denominator": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator": "26744819143139715043488308134688630994314070309699721733878894993776413958836186895296007397188071672179237424718426559528182190224123239428"
+      },
+      "integer_dot_products": 22524,
+      "key": "65017/transformer/native",
+      "main_bound_meets_target": true,
+      "penalty_dyadic": [
+        "8745123116425269",
+        "295147905179352825856"
+      ],
+      "primal_decimal": [
+        "0.128675772089723701456801476964308336290557454665489809486198133857619056017055492333392974134242591468681955494256382396324187504628256208349161920482",
+        "0.128675772089723701456801476964308336290557454665489809486198133857619056017055492333392974134242591468681955494256382396324187504628256208349161920931"
+      ],
+      "python_integer_multiply_add_terms": 1416960,
+      "wall_seconds": 3.944736978970468,
+      "weight_dyadic_exponent": 59
+    },
+    {
+      "bias_dyadic_exponent": 50,
+      "candidate_id": "ce_0",
+      "class_counts": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        145,
+        150,
+        150,
+        168,
+        168,
+        168,
+        56
+      ],
+      "distinct_positive_q_logs": 20691,
+      "dual_decimal": [
+        "0.251531159818403543332618063793092445973034412567420345722717667183103609113003754391001545187575431447041137975471760979565397446266998753760948474887",
+        "0.251531159818403543332618063793092445973034412567420345722717667183103609113003754391001545187575431447041137975471760979565397446266998753760948493381"
+      ],
+      "entire_independent_intervals_inside_main": true,
+      "exact_Q_margins_verified": true,
+      "exact_logit_denominator_exponent": 129,
+      "feature_dyadic_exponent": 69,
+      "gap_decimal": [
+        "2.8622138285612758930133247068606017135421336544929605737924784390731020354174994969966030386029584474819340972025587481608708191442640974785E-11",
+        "2.8622138285612758930133247068606017135421336544929605737924784390731020354174994969966030386029584474819340972025587481608708191442640993983E-11"
+      ],
+      "independent_bound_meets_target": true,
+      "independent_gap_upper_display": 2.8622138285612758e-11,
+      "independent_gap_upper_rational": {
+        "denominator": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator": "28622138285612758930133247068606017135421336544929605737924784390731020354174994969966030386029584474819340972025587481608708191442640993983"
+      },
+      "integer_dot_products": 23436,
+      "key": "65029/price_fixed_resting/native",
+      "main_bound_meets_target": true,
+      "penalty_dyadic": [
+        "7378697629483821",
+        "73786976294838206464"
+      ],
+      "primal_decimal": [
+        "0.251531159847025681618230822723225693041640429702841682267647272921028393503734774745176540157541461833070722450291101951590984927875706945203589468166",
+        "0.251531159847025681618230822723225693041640429702841682267647272921028393503734774745176540157541461833070722450291101951590984927875706945203589468870"
+      ],
+      "python_integer_multiply_add_terms": 4782240,
+      "wall_seconds": 4.41460357804317,
+      "weight_dyadic_exponent": 60
+    },
+    {
+      "bias_dyadic_exponent": 49,
+      "candidate_id": "ce_0",
+      "class_counts": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        145,
+        150,
+        150,
+        168,
+        168,
+        168,
+        56
+      ],
+      "distinct_positive_q_logs": 21063,
+      "dual_decimal": [
+        "0.0983946322345798264996009268037066220630956981894929239316749909415544838414721956738035425787293303678096547695560138971500304248938355084311185050423",
+        "0.0983946322345798264996009268037066220630956981894929239316749909415544838414721956738035425787293303678096547695560138971500304248938355084311185121694"
+      ],
+      "entire_independent_intervals_inside_main": true,
+      "exact_Q_margins_verified": true,
+      "exact_logit_denominator_exponent": 132,
+      "feature_dyadic_exponent": 70,
+      "gap_decimal": [
+        "1.84424967997344964862641070203511173522612053787269051456385648184536148929473296581902365539999898301420922064409547047602671100864659310350E-11",
+        "1.84424967997344964862641070203511173522612053787269051456385648184536148929473296581902365539999898301420922064409547047602671100864659383186E-11"
+      ],
+      "independent_bound_meets_target": true,
+      "independent_gap_upper_display": 1.8442496799734498e-11,
+      "independent_gap_upper_rational": {
+        "denominator": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator": "184424967997344964862641070203511173522612053787269051456385648184536148929473296581902365539999898301420922064409547047602671100864659383186"
+      },
+      "integer_dot_products": 23436,
+      "key": "65029/phase_fixed_resting/native",
+      "main_bound_meets_target": true,
+      "penalty_dyadic": [
+        "7378697629483821",
+        "73786976294838206464"
+      ],
+      "primal_decimal": [
+        "0.0983946322530223232993354232899707290834468155417541293104018960871930486599258105667508722369195669218096445996981061035909851296541026185175844432044",
+        "0.0983946322530223232993354232899707290834468155417541293104018960871930486599258105667508722369195669218096445996981061035909851296541026185175844433609"
+      ],
+      "python_integer_multiply_add_terms": 4782240,
+      "wall_seconds": 4.355716885009315,
+      "weight_dyadic_exponent": 62
+    },
+    {
+      "bias_dyadic_exponent": 52,
+      "candidate_id": "ce_0",
+      "class_counts": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        145,
+        150,
+        150,
+        168,
+        168,
+        168,
+        56
+      ],
+      "distinct_positive_q_logs": 18350,
+      "dual_decimal": [
+        "0.0396295419445826598369619582658291415951135366990657236736994487877242295616607217501698169658552898956748675682860008370423853892605087681353619043948",
+        "0.0396295419445826598369619582658291415951135366990657236736994487877242295616607217501698169658552898956748675682860008370423853892605087681353619063883"
+      ],
+      "entire_independent_intervals_inside_main": true,
+      "exact_Q_margins_verified": true,
+      "exact_logit_denominator_exponent": 129,
+      "feature_dyadic_exponent": 69,
+      "gap_decimal": [
+        "4.99191760840305651697186940731476891985961939940003104552055723951113690282543362143156686736664514488904744170303658912354107562045571033101E-11",
+        "4.99191760840305651697186940731476891985961939940003104552055723951113690282543362143156686736664514488904744170303658912354107562045571054433E-11"
+      ],
+      "independent_bound_meets_target": true,
+      "independent_gap_upper_display": 4.991917608403057e-11,
+      "independent_gap_upper_rational": {
+        "denominator": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator": "499191760840305651697186940731476891985961939940003104552055723951113690282543362143156686736664514488904744170303658912354107562045571054433"
+      },
+      "integer_dot_products": 22644,
+      "key": "65029/gru/native",
+      "main_bound_meets_target": true,
+      "penalty_dyadic": [
+        "1434746761288521",
+        "36893488147419103232"
+      ],
+      "primal_decimal": [
+        "0.0396295419945018359209925234355478356682612258976619176676997592429298019567720907784241531801709585693413190171764752540727512804959195243399190096984",
+        "0.0396295419945018359209925234355478356682612258976619176676997592429298019567720907784241531801709585693413190171764752540727512804959195243399190098381"
+      ],
+      "python_integer_multiply_add_terms": 1859760,
+      "wall_seconds": 3.7895131430123,
+      "weight_dyadic_exponent": 60
+    },
+    {
+      "bias_dyadic_exponent": 52,
+      "candidate_id": "ce_0",
+      "class_counts": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        145,
+        150,
+        150,
+        168,
+        168,
+        168,
+        56
+      ],
+      "distinct_positive_q_logs": 19462,
+      "dual_decimal": [
+        "0.117910132880013661959326152751507194504260504048064065591206369245573553809824119207723257405171480656816773178540207346300901938651194535102309541532",
+        "0.117910132880013661959326152751507194504260504048064065591206369245573553809824119207723257405171480656816773178540207346300901938651194535102309552139"
+      ],
+      "entire_independent_intervals_inside_main": true,
+      "exact_Q_margins_verified": true,
+      "exact_logit_denominator_exponent": 127,
+      "feature_dyadic_exponent": 67,
+      "gap_decimal": [
+        "6.5329027540319198501431128663725831548531343019350043848398562022436547177106680159317297698261472504011918075516976926627612940598925131476E-11",
+        "6.5329027540319198501431128663725831548531343019350043848398562022436547177106680159317297698261472504011918075516976926627612940598925142461E-11"
+      ],
+      "independent_bound_meets_target": true,
+      "independent_gap_upper_display": 6.532902754031919e-11,
+      "independent_gap_upper_rational": {
+        "denominator": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator": "65329027540319198501431128663725831548531343019350043848398562022436547177106680159317297698261472504011918075516976926627612940598925142461"
+      },
+      "integer_dot_products": 22524,
+      "key": "65029/transformer/native",
+      "main_bound_meets_target": true,
+      "penalty_dyadic": [
+        "8745123116425269",
+        "295147905179352825856"
+      ],
+      "primal_decimal": [
+        "0.117910132945342689499645351252938323167986335596595408610556413093972115832260666384829937564488778355078245682552125421817878865278807475701234683615",
+        "0.117910132945342689499645351252938323167986335596595408610556413093972115832260666384829937564488778355078245682552125421817878865278807475701234683993"
+      ],
+      "python_integer_multiply_add_terms": 1416960,
+      "wall_seconds": 3.965083696995862,
+      "weight_dyadic_exponent": 60
+    }
+  ],
+  "runtime": {
+    "decimal_version": "1.70",
+    "libmpdec_version": "2.5.1",
+    "numpy": "2.3.5",
+    "python": "3.14.4"
+  },
+  "schema": "independent_directed_decimal_ce_gap_audit_v1",
+  "validation_or_test_arrays_read": 0,
+  "wall_seconds": 50.86753673298517
+}

@@ -1,0 +1,33 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-c",
+      "import sys,json,hashlib,os,runpy;from pathlib import Path;e=json.load(sys.stdin);p=Path(e['root']);p.mkdir(mode=0o700)\nfor name,row in e['files'].items():\n raw=row['source'].encode();assert hashlib.sha256(raw).hexdigest()==row['sha256'];assert '/' not in name\n with os.fdopen(os.open(p/name,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb') as f:f.write(raw);f.flush();os.fsync(f.fileno())\nassert hashlib.sha256((p/'PLAN.json').read_bytes()).hexdigest()==e['plan_sha256'];print(json.dumps({'phase':'deployed','plan_sha256':e['plan_sha256']}),flush=True);sys.path.insert(0,str(p));sys.argv=[str(p/'audit_ce_dual.py'),str(p),e['plan_sha256']];runpy.run_path(sys.argv[0],run_name='__main__')"
+    ],
+    "created_unix_ms": 1796379251038,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2408c115e-e37d-8efc",
+    "idempotency_key": "wsp-ce-dual-independent-v1-f1f8bd005aac",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2408c115e-e37d-8efc",
+    "request_digest": "024aa6d7b3753a6cfe4aac36626fd71d615963f446dea2f59e40bb4763c54d33",
+    "request_fingerprint": 165127781711428200,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2408c115e-e37d-8efc"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2408c115e-e37d-8efc"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
