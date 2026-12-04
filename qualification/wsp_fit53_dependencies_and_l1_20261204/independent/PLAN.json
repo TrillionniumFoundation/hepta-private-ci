@@ -1,0 +1,81 @@
+{
+  "failure_policy": "preserve failure; no changed inputs or arithmetic tolerance",
+  "forbidden": [
+    "import main producer",
+    "SciPy or other optimizer",
+    "candidate LP rerun",
+    "model call",
+    "parameter edit",
+    "native threshold rerun"
+  ],
+  "inputs": {
+    "candidate_head": {
+      "bytes": 392,
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/PROPOSED_HEAD.f64le",
+      "sha256": "be6cd684ca23e16b145ac1776a1bf108780af1045f623dc42418c4ef9e4b1d70"
+    },
+    "constraint_inputs": {
+      "bytes": 880652,
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/CONSTRAINT_INPUTS.json",
+      "sha256": "dca9769c500cd24ebc13d7ccea2a55a1f8a4b72e4f49ff97ba348dcbfe8d727c"
+    },
+    "linear_system": {
+      "bytes": 1035269,
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/LINEAR_SYSTEM.json",
+      "sha256": "7e9233abf28a8fdec127c1eec27d154a96b391a2d49cefb2dee1c6f199b5597a"
+    },
+    "main_plan": {
+      "bytes": 2258,
+      "path": "/workspace/scratch/119312d02645/wsp_belief_l1_bound_20261204/PLAN.json",
+      "sha256": "c582a0a608b70b4426149cfc148174f16569ec5282094cf74c042d6fe9266974"
+    },
+    "main_result": {
+      "bytes": 7197,
+      "path": "/workspace/scratch/119312d02645/wsp_belief_l1_bound_20261204/output/RESULT.json",
+      "sha256": "0625f69f6f68cf650bd3ce66662041ca71c4690bbdc7b49d013c2e27817c5de0"
+    },
+    "new_model": {
+      "bytes": 641536,
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/CANDIDATE_MODEL.json",
+      "sha256": "be7bdcc10f14e755ec68b3223bdd78fe5774c375ae2d1cc9f38f96075fc42fae"
+    },
+    "old_model": {
+      "bytes": 384444,
+      "path": "/workspace/scratch/119312d02645/runtime_wsp/native08-source-recovery/actual-run-20261204-v1/inputs/BASELINE_MODEL.json",
+      "sha256": "d64fe724e54a73aed5ae4bb638e8b2f0ffd2168668016b038cfd57d5b72b8f0c"
+    },
+    "primary_seal": {
+      "bytes": 1415,
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/PRIMARY_SEAL.json",
+      "sha256": "3064182ccf9a1a1825834ea9aa23a923dbe4579db0a7f0ec37c512d0d488c440"
+    },
+    "threshold_probe": {
+      "bytes": 2122,
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/THRESHOLD_PROBE.json",
+      "sha256": "497d3865e69aca0e472b59a0f00f7eeff6fe5060a379d41b87ef82e17fb1c8c9"
+    },
+    "thresholds": {
+      "bytes": 64351,
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/thresholds.jsonl",
+      "sha256": "1b487a3c9b4a39234d57ee51c221b46af92e6e81416186bf072e57f4977a0c41"
+    },
+    "witness": {
+      "bytes": 1298,
+      "path": "/workspace/scratch/119312d02645/wsp_belief_l1_bound_20261204/output/WITNESS.json",
+      "sha256": "2b32a9daf2418c39d603a49b3a5cc731ac449db8d59c1395d1ed3552fce19cb4"
+    }
+  },
+  "method": "direct IEEE integer decode; rebuild original and internal margin domains from existing native threshold words; exact all 1018 affine constraints and actual serialized 49-word differences; corrected weak-duality bound and U-L using Fraction; compare main result exactly",
+  "resource": {
+    "cpu_budget_seconds": 20,
+    "cpu_cores": 1,
+    "provider": "existing cloud executor CPU",
+    "reason": "tiny deterministic exact readback; no GPU, remote allocation, encoder, optimization, or new model necessary",
+    "supervisor_seconds": 30
+  },
+  "schema": "hepta.fit53-b49-independent-l1-gap-audit-plan.v1",
+  "scope": "original exact linear 2^-20 acceptance envelope with L-infinity 16 and L1 128; not all possible native sigmoid decisions or minimum number of changed words",
+  "sealed_unix_ns": 1796381180251656671,
+  "source_sha256": "cb7937cb8d3f58a259bdec9badb3d13ac540818b97b1801c4eee80c366327cde",
+  "timing": "Retrospective independent certificate audit: main result and source already inspected; before this independent arithmetic run. No fresh-blind claim."
+}
