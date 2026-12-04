@@ -1,0 +1,158 @@
+{
+  "schema": "hepta-wsp-formal-freeze-summary-v1",
+  "freeze_verified_unix": 1796181444.051798,
+  "manifest_identity": "4694c055f16298df3a4b81da659824bd5b2e781761d174137f07efc9ecd0cd52",
+  "manifest_file_sha256": "badca2e79535608ae4e6414548978df0bd27fadc66836eb3f726c291ec96fe29",
+  "protocol_sha256": "6e505a0a9c4514d7811c49e0927abd80857f6bb7f7aa5e38228543fc4fee6f08",
+  "stage1_data_sha256": "df7a0a923cf558ab1d4ff5009fea4f57f84ec201dfc4c9105aadea0a10dcf3dc",
+  "settings": {
+    "thinking": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.5,
+    "max_tokens": 32768,
+    "replicates": 4,
+    "master_seed": 0,
+    "kv_quantized": false,
+    "model_quantized": false,
+    "context_truncated": false
+  },
+  "resource_contract": {
+    "max_hours": 24.0,
+    "pair_admission_guard_seconds": 2400,
+    "stop_unit": "complete question pair; interrupted last pair remains explicitly missing",
+    "deadline_persists_across_restarts": true
+  },
+  "scheduled_sample_count": 5082,
+  "scheduled_pair_count": 2541,
+  "math_questions": 500,
+  "ifeval_questions": 541,
+  "model_sha256": {
+    "base": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "candidate": "fd1e42acdd118ac1b300d37500fd2885e75f5a09de3a33010d802bf7f737b553"
+  },
+  "model_auxiliary_sha256": {
+    "models/base/chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "models/base/config.json": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+    "models/base/merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+    "models/base/model.safetensors.index.json": "d8a08838a613b025eb7952ed9db11696213e57e76a375661ef5c12f9dd5dcf4e",
+    "models/base/preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "models/base/tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "models/base/tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+    "models/base/video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "models/base/vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+    "models/candidate/chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "models/candidate/config.json": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+    "models/candidate/merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+    "models/candidate/model.safetensors.index.json": "d8a08838a613b025eb7952ed9db11696213e57e76a375661ef5c12f9dd5dcf4e",
+    "models/candidate/preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "models/candidate/tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "models/candidate/tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+    "models/candidate/video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "models/candidate/vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+  },
+  "source_sha256": {
+    "PROTOCOL.md": "6e505a0a9c4514d7811c49e0927abd80857f6bb7f7aa5e38228543fc4fee6f08",
+    "evidence/runtime_identity.json": "44baf55c6e62b7a4c32bc34edd8ee9da70c1cb65fef8ba353c57e3c8d5c1b70c",
+    "code/campaign_order.py": "cd8c41fe340c326c7473a01d0e61ed641025b6183d7179d53bac853d7893723a",
+    "code/check_adapter.py": "708d2d1562433cf957665c394f8030c3e4309311e20055a20805acdc038ea5c2",
+    "code/check_ifeval.py": "d85f6cbfb9c67272b9601adf739d3e0e5cb87ce1d468d79aeedaf0049127a8f3",
+    "code/exact_mlx.py": "ce5d1b3f25acd7fb5c8ffb8a4dcc7bda87920c6b533f7085540f1fd3220fa7d5",
+    "code/fetch_inputs.py": "f6e46d4d9d478ea15c47abf08292f03539c2992019751cf3b0f55f2a5900a5d0",
+    "code/grader_pin.py": "8ab4cc3cdfa1f4b58f27da595fd409ef4b1772ad03abf5b247660104061703c4",
+    "code/grading.py": "380da0236f85ff4d0c1329b67fa0cf551452708eecd25caf12abe3ab8a52e7ba",
+    "code/prepare_pilot.py": "6ed15b095785cea23e7eb61acc60b762c657c568f938f1186d82fda74bb921f4",
+    "code/rebuild.py": "343cfd6953072d63ff550ddf4b8065f51bebb46b6e76014e536f17d2e494ba73",
+    "code/report.py": "1dd99998cc57b43065ef1e58b4801f974341da0c90d3d2760ae919bc7c2c47da",
+    "code/run.py": "cd191a6d4e3596cec33bd62343dddba2854a43fc57cbfcd127b7e1ab4217c261",
+    "code/runtime_pin.py": "740a557c1752fb628696306b48878d7ed1a493cc23cd5ca6a7b8b09ab00b9582",
+    "code/strict_ifeval.py": "59daaeae8b45dd7f396a7bf1d917d1553a9e72b13807a5ff007409417f568720",
+    "evidence/grader_identity.json": "9f3e721c65f9d5a6db215ca8b68ea6105045a87bef6f5bac51b4e4a9e81f46d4",
+    "evidence/ifeval_admission.json": "0386f276d393c05a952a69f10c98dce1fcbc6f3000f71d934b87aa11df9685ef",
+    "evidence/ifeval_constructor_profile.json": "416608e35a25393d33422a16f6a652e558d0fb97c6b2354f3d2d564d8aba8f8c",
+    "evidence/adapter_checks.json": "8c3fbef118d3ecb170ae7c49323fa4cc68481b486dfcfe66d6c8ee64b760d101",
+    "evidence/ifeval_source_manifest.json": "141b6be74fe8ec86bc26a1cc3b01d3239397c88270943389984d80978ddefa26",
+    "evidence/upstream_manifest.json": "93cb3db2f1eb86bfc5858993ac88d0e477b597e359c3eb6948e6d1b4672b57a2",
+    "evidence/math500_manifest.json": "6916533619c393dc0e578fbdb07d5a27be442cdbf15c18dc68112b7b6f689f76",
+    "evidence/base_download_manifest.json": "26db54d1e2555313c8686e5573e38534b00e5f9eb5323fcbec7535b8a61af863",
+    "upstream/exp8_math/code/apply_edit.py": "d2b627a6cf344f309cca4bcab4ff6ccc6ad1c8f29cabda78d11f99c19d1b1c5d",
+    "upstream/exp8_math/code/evaluate.py": "c93f477c02b3ae0d6b37abe3afad8bb7353e273322ff963eec7ff2270012035d",
+    "upstream/exp8_math/code/mathqa.py": "f0d576a1adc625dede7bff749b3bf8c9a5a8f6bae43d51e2d0ee36d694e89843",
+    "upstream/exp8_math/code/st_numpy.py": "3c4e532fb8edf374e1a4636aa806a04d062f824943eaf4bca0d3af5b0e7dca40",
+    "upstream/google_research/instruction_following_eval/evaluation_lib.py": "35decc06000718487f44d7deafa6d3f48a8ec0886281edf40162c0265b7d248c",
+    "upstream/google_research/instruction_following_eval/instructions.py": "60e086f5342a03ce8e18b64bbcccf86308f523c08aa826707a562150a52f3edf",
+    "upstream/google_research/instruction_following_eval/instructions_registry.py": "ec92d72c264f6d906978613085db262356174300370a3fffe6fefd5969ce9cfc",
+    "upstream/google_research/instruction_following_eval/instructions_util.py": "a73797261eee5bf447e279d82a2b700b1bdd3cb1193412dbab1270a85832bc6b",
+    "models/base/chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "models/base/config.json": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+    "models/base/merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+    "models/base/model.safetensors.index.json": "d8a08838a613b025eb7952ed9db11696213e57e76a375661ef5c12f9dd5dcf4e",
+    "models/base/preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "models/base/tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "models/base/tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+    "models/base/video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "models/base/vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+    "models/candidate/chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "models/candidate/config.json": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+    "models/candidate/merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+    "models/candidate/model.safetensors.index.json": "d8a08838a613b025eb7952ed9db11696213e57e76a375661ef5c12f9dd5dcf4e",
+    "models/candidate/preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "models/candidate/tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "models/candidate/tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c",
+    "models/candidate/video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "models/candidate/vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+  },
+  "first_six_pairs": [
+    {
+      "item_id": "test/number_theory/516.json",
+      "kind": "math",
+      "arms": [
+        "base",
+        "candidate"
+      ]
+    },
+    {
+      "item_id": "test/geometry/226.json",
+      "kind": "math",
+      "arms": [
+        "candidate",
+        "base"
+      ]
+    },
+    {
+      "item_id": "ifeval_3191",
+      "kind": "ifeval",
+      "arms": [
+        "base",
+        "candidate"
+      ]
+    },
+    {
+      "item_id": "test/algebra/733.json",
+      "kind": "math",
+      "arms": [
+        "candidate",
+        "base"
+      ]
+    },
+    {
+      "item_id": "test/intermediate_algebra/102.json",
+      "kind": "math",
+      "arms": [
+        "base",
+        "candidate"
+      ]
+    },
+    {
+      "item_id": "ifeval_3756",
+      "kind": "ifeval",
+      "arms": [
+        "candidate",
+        "base"
+      ]
+    }
+  ],
+  "generation_started": false,
+  "budget_started": false
+}
