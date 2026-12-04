@@ -1,0 +1,71 @@
+{
+  "base_commit": "ca038cae022d5371b6ee0a44c333d221d03c002c",
+  "results": [
+    {
+      "name": "prettier",
+      "command": [
+        "pnpm",
+        "exec",
+        "prettier",
+        "--write",
+        "package.json",
+        "sdk/typescript/tests/dependencySecurity.test.ts"
+      ],
+      "cwd": "/home/qian-qi/hepta-dep-audit-84ee-main",
+      "exit_code": 0
+    },
+    {
+      "name": "sdk-security-and-exec",
+      "command": [
+        "pnpm",
+        "--dir",
+        "sdk/typescript",
+        "exec",
+        "jest",
+        "--runInBand",
+        "tests/dependencySecurity.test.ts",
+        "tests/exec.test.ts"
+      ],
+      "cwd": "/home/qian-qi/hepta-dep-audit-84ee-main",
+      "exit_code": 0
+    },
+    {
+      "name": "sdk-build",
+      "command": [
+        "pnpm",
+        "--dir",
+        "sdk/typescript",
+        "run",
+        "build"
+      ],
+      "cwd": "/home/qian-qi/hepta-dep-audit-84ee-main",
+      "exit_code": 0
+    },
+    {
+      "name": "sdk-lint",
+      "command": [
+        "pnpm",
+        "--dir",
+        "sdk/typescript",
+        "run",
+        "lint"
+      ],
+      "cwd": "/home/qian-qi/hepta-dep-audit-84ee-main",
+      "exit_code": 0
+    },
+    {
+      "name": "workspace-format",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/hepta-dep-audit-84ee-main/codex-rs",
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "package.json": "f2fc0707385ba5353dcb26bc4785745b8c3cfc7a50b71a39e2a6ec3c57b392e6",
+    "pnpm-lock.yaml": "95128c2bd1fcbe60de7f8fb416d2537547be80d9d82f8c2b30b350f95f56e24c",
+    "sdk/typescript/tests/dependencySecurity.test.ts": "23f5227e6a9677beab2b61812074d76622c3f81f6548ff8756c21f4039dab8cd"
+  }
+}
