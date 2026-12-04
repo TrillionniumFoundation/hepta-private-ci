@@ -1,0 +1,29 @@
+{
+  "schema": "agent-lightning-report-v2-independent-review-corrections",
+  "v1_sha256": "ebaa56150f46e5aee2d8ff4bc45a0399a524085e395fbd57f0f6cd9b994f06e6",
+  "v2_sha256": "9f137a6a2ba0799f395b8ef0780de0802d8a7efe8686ff01f171a669b79fba55",
+  "v2_bytes": 22663,
+  "delta_sha256": "9b2897c3b5a236d5faa341a6564a91d3b3d96bd7aaee946333b74dff80abe9af",
+  "independent_review_sha256": "f57f0ba5ea90b4cdcb513de908f16d9608e8217db4824a418a611a7643c5b660",
+  "changes": [
+    {
+      "before": "raw 事件视图仍存在。",
+      "after": "也提供 raw 事件视图，但它不是完整不可变的审计日志：`_drop_superseded_routed_experts` 在可合并条件满足时会移除前一模型事件的路由张量；公开查询默认选择 last_attempt，实际 manager 在读取完成 rollout 后请求删除它。共享服务内的事件写入也不提供独立来源认证。"
+    },
+    {
+      "before": "将同 rollout 的结果合并后再广播，拒绝同组不同标量奖励等不一致情况。",
+      "after": "将同 rollout 的结果合并后再广播，按原 `torch.allclose` 容差检查同组标量奖励，不满足该一致性检查才拒绝；这不是逐 bit 相等要求。"
+    },
+    {
+      "before": "所述配置是 100 次更新、每次 64 个响应；固定历史模式仍生成新的学生响应并进行教师评分，使用 Adam。",
+      "after": "所述 OPD 配置是 100 次更新、每次 64 个学生响应；fixed-history OPD 仍生成新学生响应并进行教师评分，使用 Adam。同文 SFT 分支使用教师响应，不能把这 6400 次学生响应的计数跨用到 SFT 分支。"
+    },
+    {
+      "before": "取消本地等待也不能证明上游已取消。",
+      "after": "取消本地等待也不能证明上游已取消。最后一次超时、传输异常或客户端断开，还可能在 `_capture_event` 前终止控制流；最终没有可查询事件不能证明没有发生上游尝试。"
+    }
+  ],
+  "third_party_code_or_model_rerun": false,
+  "new_native_qualification_claimed": false,
+  "v1_preserved": true
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.visible-trajectory-causal-counterexamples.v1",
+  "fixed_repository": "microsoft/agent-lightning",
+  "fixed_commit": "6d7f272806d0f210f6c98b32081adeccdeb343f7",
+  "identity_files": 20,
+  "identity_bytes": 248730,
+  "default_model_registration_version": {
+    "schema_default": 0,
+    "actual_register_supplies_version": false
+  },
+  "finite_chain": {
+    "horizon": 20,
+    "per_teacher_state_error": "1/20",
+    "full_rollout_success_exact": "37589973457545958193355601/104857600000000000000000000",
+    "full_rollout_success": 0.3584859224085422,
+    "expected_bad_steps_exact": "819067095693373205673756419/104857600000000000000000000",
+    "expected_bad_steps": 7.8112325257623025
+  },
+  "split_rollout_weights": {
+    "naive_row_mean": {
+      "A": "2/3",
+      "B": "1/3"
+    },
+    "two_rollout_token_mean": {
+      "A": "1/2",
+      "B": "1/2"
+    },
+    "source_helper_mass_with_three_trained_rows": {
+      "A": "1/3",
+      "B": "1/3"
+    },
+    "external_verl_reduction_or_training_outcome_claimed": false
+  },
+  "decoded_text_prefix_does_not_prove_token_prefix": true,
+  "unobserved_action_usefulness_not_identifiable_from_same_teacher_log": true,
+  "project_code_imported_or_executed": false,
+  "model_or_gpu_run": false,
+  "performance_or_capability_benchmark": false,
+  "calculation_seconds": 0.014745672000572085
+}

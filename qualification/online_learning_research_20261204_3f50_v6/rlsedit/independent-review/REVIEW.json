@@ -1,0 +1,145 @@
+{
+  "schema": "rlsedit-independent-chain-source-and-proof-review-v1",
+  "status": "SOURCE_AND_MANUAL_PROOF_REVIEW_COMPLETE_WITH_ONE_TIMING_PRECISION_ADVISORY",
+  "reviewed_report": {
+    "path": "RLSEDIT_SOURCE_AND_RECURRENCE_REVIEW.zh-CN.md",
+    "bytes": 14234,
+    "sha256": "e600839c08ea1c15583cbfd88599b207d5ecf0d9af27ab2281da45e1a8e554b8"
+  },
+  "fixed_repository": "Euphoria040201/RLSEdit",
+  "fixed_commit": "6688b89e1ea03a9e788ec8f940f4b658e36d1848",
+  "fixed_tree": "8f39c919e7f89dea829dd21c6279304fc408e81f",
+  "identity_readback": {
+    "path": "/workspace/scratch/3f50abfcc071/rlsedit-independent-chain-review-v1/IDENTITY_READBACK.json",
+    "bytes": 3564,
+    "sha256": "9ba442e732deaf4f4702ecfa0a9739decf884aa874953b04e3812507ef66a13a"
+  },
+  "review_scope": {
+    "full_selected_files": 8,
+    "full_selected_bytes": 69812,
+    "report": "Complete report read",
+    "own_check_script": "Complete source read, never executed",
+    "existing_result": "Read existing EXACT_CHECKS.json, no re-run; elapsed remains author-reported previous execution",
+    "paper": "No new paper retrieval or independent full-paper review; source conclusions do not rely on assuming full-paper coverage",
+    "not_read": "Imported model implementations, layer_stats, repr_tools and remaining repository bodies not independently audited"
+  },
+  "verified_conclusions": [
+    {
+      "id": "R1",
+      "finding": "默认实际评估入口不把 RLSEdit 返回的累计 C 传入下一批。",
+      "source": [
+        "experiments/evaluate.py:213-225",
+        "experiments/evaluate.py:267-277",
+        "experiments/evaluate.py:310-335",
+        "experiments/evaluate.py:418-420",
+        "RLSEdit/RLSEdit_main.py:151-158",
+        "RLSEdit/RLSEdit_main.py:257-285"
+      ],
+      "reason": "RLSEdit 在实际 apply_algo 分支内；四个 ** 展开项分别只含 conserve-memory 参数、cache_template、按四算法条件生成的 seq_args、空 nc_args。四算法列表均不匹配 RLSEdit，因此 seq_args 每批为 {}。接收返回 cache_c 不会改变下一批条件；没有其他 cache_c 关键字。callee 默认 None 导致各层重新 probe、取背景矩并求 C0。模型本体仍通过 model=edited_model 累积。",
+      "limit": "固定默认 evaluate.py 路径的静态事实；不是对所有可能调用者、所有历史提交或作者论文实验的效果判定。"
+    },
+    {
+      "id": "R2",
+      "finding": "最终矩阵更新不包含优化器，但未缓存 latent target 的生成仍使用 BP。",
+      "source": [
+        "RLSEdit/compute_z.py:81-121",
+        "RLSEdit/compute_z.py:123-193",
+        "hparams/RLSEdit/Llama3-8B.json",
+        "hparams/RLSEdit/Qwen2.5-7B.json"
+      ],
+      "reason": "delta requires_grad=True；Adam 仅优化 delta；模型参数冻结不能移除从 loss 到 delta 的计算图。两个配置均 v_num_grad_steps=25；低损失及最后一轮均在 backward 前 break，最多 25 次循环内模型调用、24 次 backward/step。",
+      "limit": "不含模板生成、key/current-representation 等额外前向；缓存命中只是移出本次调用的成本，不证明目标从未用 BP 产生。"
+    },
+    {
+      "id": "R3",
+      "finding": "状态重置与层数阻尼两个标量反例数学正确。",
+      "source": [
+        "RLSEdit/RLSEdit_main.py:362-373",
+        "check_source_and_counterexamples.py",
+        "EXACT_CHECKS.json"
+      ],
+      "manual_proof": {
+        "reset": "C1=w1=1/2；携带 C1 后 C2=(2+1)^(-1)=1/3，w2=1/2-(1/3)(1/2)=1/3。重置 C0=1 后 C2=1/2，w2=1/4。J(1/4)=11/16，J(1/3)=2/3，差=1/48。",
+        "damping": "J=w²+(w-1)²，未阻尼 w=1/2；将同一步增量除 2 得 w=1/4。J(1/4)=5/8、J(1/2)=1/2，差=1/8。"
+      },
+      "limit": "同一固定标量二次目标的手工证明；没有运行 LLM、模型张量或新的 Fraction 检查。它证明相应简化不能直接继承未阻尼累计 RLS 最优性，不证明真实语言任务一定下降。"
+    },
+    {
+      "id": "R4",
+      "finding": "V 的残差语义与 W 的绝对参数语义需要显式合同，报告没有把这个问题冒称已运行的模型失败。",
+      "source": [
+        "RLSEdit/RLSEdit_main.py:329-359",
+        "RLSEdit/RLSEdit_main.py:371-389"
+      ],
+      "reason": "V_t 来自 zs-cur_zs；W_prev 从实际当前完整权重（或其转置）初始化；随后又减 K_t.T@W_prev 并除剩余层数。所执行更新不是自动等同于同一未阻尼 fixed-target RLS 的结论。"
+    },
+    {
+      "id": "R5",
+      "finding": "配置中的 solve_method=qr 不会改变所读主算法。",
+      "source": [
+        "RLSEdit/RLSEdit_hparams.py:48",
+        "hparams/RLSEdit/Llama3-8B.json:28",
+        "RLSEdit/RLSEdit_main.py:118-148",
+        "RLSEdit/RLSEdit_main.py:362-369"
+      ],
+      "reason": "完整主算法不读取 solve_method；初始化为 Cholesky/jitter/pinv，更新小系统为 Cholesky/triangular solve。右三角求解形成 G=F R^(-1)，配合 S=R^T R，G G^T=F S^(-1) F^T；没有把正确的 Woodbury 内核误判为额外矩阵错误。"
+    },
+    {
+      "id": "R6",
+      "finding": "历史缓存与日志成本随历史长度增长；total_all_s 不是总端到端成本。",
+      "source": [
+        "RLSEdit/RLSEdit_main.py:72-111",
+        "RLSEdit/RLSEdit_main.py:169-179",
+        "RLSEdit/RLSEdit_main.py:415-479",
+        "RLSEdit/RLSEdit_main.py:491-508",
+        "experiments/evaluate.py:310-441",
+        "experiments/evaluate.py:549-577"
+      ],
+      "reason": "每层 CPU float32 保存全部 K/V，裸数据 4m(d+q)；torch.cat 复制增长数组，_term1_hist_eval 对当前 W 全历史遍历。RESET_HIST_KV 只清除历史，不是保持全历史语义且零成本。total_all_s 仅三个片段求和，遗漏 probe/背景逆/keys/history 等。exec_time 位于模型加载之后、checkpoint 和后续评价之前；最后每条样本 time 取末批 exec_time。",
+      "timing_advisory": "见 P1；没有根据这些读数或旧报告耗时宣称训练提速。"
+    },
+    {
+      "id": "R7",
+      "finding": "零 lambda 配置、缓存身份与冷恢复边界描述正确。",
+      "source": [
+        "RLSEdit/RLSEdit_main.py:118-148",
+        "RLSEdit/RLSEdit_main.py:204-243",
+        "RLSEdit/RLSEdit_main.py:247-284",
+        "RLSEdit/RLSEdit_main.py:548-582",
+        "experiments/evaluate.py:96-148",
+        "experiments/evaluate.py:247-264",
+        "experiments/evaluate.py:422-445"
+      ],
+      "reason": "lambda_reg=0 时不能直接借严格正 ridge 保证所有输入 SPD；jitter/pinv 会改变求解问题。目标缓存键与 GLOBAL_W0/COV_CACHE/HIST_KV 字符串键未绑定完整实际权重/输入/所有者；save_pretrained 不同时持久化完整递推状态；continue_from_run 读 params/跳结果文件但不自动加载旧模型 checkpoint/C。",
+      "limit": "可由外部调用者另行提供模型与 C，但所读开关本身不构成该保证。"
+    },
+    {
+      "id": "R8",
+      "finding": "报告保留了 Hepta 更窄的无 BP 学习目标，没有把论文局部缺陷推广为所有无 BP 方法不可行。",
+      "source": [
+        "RLSEDIT_SOURCE_AND_RECURRENCE_REVIEW.zh-CN.md:2-7 sections"
+      ],
+      "reason": "真实 one-hot 监督可省 latent-target BP，但需固定表示、实际许可、相同目标/坐标/先验/样本去重、量化后证书与保持门。局部二次最优性不证明未来净效用、全系统学习或奖励资格。"
+    }
+  ],
+  "precision_advisories": [
+    {
+      "id": "P1",
+      "severity": "NARROW_WORDING_PRECISION",
+      "report_location": "第 5 节 wall 计时句",
+      "observation": "wall_elapsed 的起点在可选 HIST_KV reset 和 timing 容器重置之后；终点早于 _log_memory_stats、最后打印与 return。所读主算法也没有显式 CUDA synchronize。",
+      "recommended_wording": "同一函数另报的 wall 覆盖主要函数主体的主机墙钟区间；它仍不是包括函数尾部、加载/保存/评估及完整设备同步的端到端计时。",
+      "effect_on_main_conclusion": "不影响 total_all_s 漏项和未证明总时间优势的主结论；不据此猜测同步遗漏的实际时长。"
+    }
+  ],
+  "execution_and_mutation": {
+    "external_code_imported": false,
+    "external_code_executed": false,
+    "own_existing_AST_or_Fraction_check_rerun": false,
+    "models_GPU_Cargo_rustfmt_tests": false,
+    "network_requests": 0,
+    "source_or_report_modified": false,
+    "performed": "Read selected files and existing evidence; manual algebra; hash/length/Git-blob readback; write these two independent review artifacts only"
+  },
+  "final_scope": "No substantive source/mathematical blocker identified for the report main conclusions within the selected pinned code; one timing wording refinement requested. No whole-repository, independent paper-reproduction, runtime, performance, model-utility or publication qualification is conferred."
+}

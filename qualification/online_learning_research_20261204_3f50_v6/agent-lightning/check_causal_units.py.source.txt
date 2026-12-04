@@ -1,0 +1,127 @@
+"""Source identity and finite counterexamples; never import project/model code.
+
+These calculations test the stated reasoning, not Agent Lightning performance.
+Only Python's standard library is used. No network, environment interaction,
+model sampling, torch, verl or third-party tests run here.
+"""
+import ast
+from fractions import Fraction as F
+import hashlib
+import json
+from pathlib import Path
+import time
+
+ROOT = Path(__file__).resolve().parent
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def main():
+    started = time.perf_counter()
+    identities = json.loads((ROOT / 'SOURCE_IDENTITIES.json').read_text())['files']
+    additions = [
+        ('agentlightning/server/app.py', 3279, '9f94a59e8c688509a2907a4058ba8074afa31eda'),
+        ('agentlightning/server/store.py', 598, 'fcdb3a9f8c7a26aabce1d0949c9d866669c5b782'),
+        ('agentlightning/server/routes/models.py', 850, 'c6ff749960e1b6610958940e32a5e02e870e0b42'),
+    ]
+    for path, size, blob in additions:
+        data = (ROOT / 'source' / path).read_bytes()
+        identities.append({'path': path, 'bytes': size, 'git_blob': blob, 'sha256': digest(data)})
+    for row in identities:
+        data = (ROOT / 'source' / row['path']).read_bytes()
+        assert len(data) == row['bytes'] and digest(data) == row['sha256']
+        assert hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest() == row['git_blob']
+        row['read_scope'] = 'FULL_SELECTED_FILE_READ_SOURCE_ONLY_NO_EXECUTION'
+
+    trees = {}
+    for path in ('agentlightning/schemas.py', 'agentlightning/verl/agl_rollout_manager.py'):
+        trees[path] = ast.parse((ROOT / 'source' / path).read_text())
+    model_class = next(n for n in trees['agentlightning/schemas.py'].body
+                       if isinstance(n, ast.ClassDef) and n.name == 'Model')
+    version = next(n for n in model_class.body if isinstance(n, ast.AnnAssign)
+                   and isinstance(n.target, ast.Name) and n.target.id == 'version')
+    assert isinstance(version.value, ast.Constant) and version.value.value == 0
+    manager = trees['agentlightning/verl/agl_rollout_manager.py']
+    register = next(n for n in ast.walk(manager)
+                    if isinstance(n, ast.FunctionDef) and n.name == 'register_model')
+    constructions = [n for n in ast.walk(register) if isinstance(n, ast.Call)
+                     and isinstance(n.func, ast.Name) and n.func.id == 'Model']
+    assert len(constructions) == 1
+    assert [k.arg for k in constructions[0].keywords] == ['model', 'endpoint']
+
+    # Teacher visits only the good-state chain. An independently sampled student
+    # error at each visited good state enters an absorbing bad state.
+    horizon, error = 20, F(1, 20)
+    success = (1 - error) ** horizon
+    bad_steps = sum((1 - (1 - error) ** t for t in range(1, horizon + 1)), F(0))
+    assert bad_steps == horizon - (1 - error) * (1 - (1 - error) ** horizon) / error
+
+    # Same two physical rollouts, each with three generated tokens. A is split
+    # over two storage rows. Naive row averaging changes A's relative weight.
+    rows = [('A', 2), ('A', 1), ('B', 3)]
+    naive = {r: sum(F(1, len(rows)) for q, _ in rows if q == r) for r in ('A', 'B')}
+    lengths = {r: sum(n for q, n in rows if q == r) for r in ('A', 'B')}
+    rollout_mean = {r: sum(F(n, lengths[r] * 2) for q, n in rows if q == r) for r in ('A', 'B')}
+    observed_source_mass = {r: sum(F(n, lengths[r] * len(rows)) for q, n in rows if q == r)
+                            for r in ('A', 'B')}
+    assert naive == {'A': F(2, 3), 'B': F(1, 3)}
+    assert rollout_mean == {'A': F(1, 2), 'B': F(1, 2)}
+    assert observed_source_mass == {'A': F(1, 3), 'B': F(1, 3)}
+
+    # A deliberately non-injective decoder. Text equality cannot establish
+    # equality of the actual IDs consumed by inference and policy training.
+    pieces = {1: 'hello ', 2: 'world', 3: 'hello world', 4: ' observation'}
+    old = [1, 2]
+    new = [3, 4]
+    decode = lambda ids: ''.join(pieces[i] for i in ids)
+    assert decode(new).startswith(decode(old)) and new[:len(old)] != old
+
+    # Observed teacher action a always returns zero in both worlds. Action b is
+    # never observed and has opposite outcomes. No log-only estimator can
+    # distinguish whether switching to b is a useful improvement.
+    observed = [('a', 0)] * 3
+    world_positive = {'a': 0, 'b': 1}
+    world_negative = {'a': 0, 'b': -1}
+    assert all(world_positive[a] == world_negative[a] == reward for a, reward in observed)
+    assert world_positive['b'] != world_negative['b']
+
+    result = {
+        'schema': 'hepta.visible-trajectory-causal-counterexamples.v1',
+        'fixed_repository': 'microsoft/agent-lightning',
+        'fixed_commit': '6d7f272806d0f210f6c98b32081adeccdeb343f7',
+        'identity_files': len(identities), 'identity_bytes': sum(r['bytes'] for r in identities),
+        'default_model_registration_version': {'schema_default': 0, 'actual_register_supplies_version': False},
+        'finite_chain': {'horizon': horizon, 'per_teacher_state_error': str(error),
+                         'full_rollout_success_exact': str(success), 'full_rollout_success': float(success),
+                         'expected_bad_steps_exact': str(bad_steps), 'expected_bad_steps': float(bad_steps)},
+        'split_rollout_weights': {
+            'naive_row_mean': {k: str(v) for k, v in naive.items()},
+            'two_rollout_token_mean': {k: str(v) for k, v in rollout_mean.items()},
+            'source_helper_mass_with_three_trained_rows': {k: str(v) for k, v in observed_source_mass.items()},
+            'external_verl_reduction_or_training_outcome_claimed': False,
+        },
+        'decoded_text_prefix_does_not_prove_token_prefix': True,
+        'unobserved_action_usefulness_not_identifiable_from_same_teacher_log': True,
+        'project_code_imported_or_executed': False,
+        'model_or_gpu_run': False,
+        'performance_or_capability_benchmark': False,
+        'calculation_seconds': time.perf_counter() - started,
+    }
+    for name, value in [('READ_SCOPE.json', {
+        'schema': 'agent-lightning-actual-selected-full-read-scope.v1',
+        'repository': result['fixed_repository'], 'commit': result['fixed_commit'],
+        'file_count': len(identities), 'bytes': result['identity_bytes'], 'files': identities,
+        'whole_repository_or_verl_dependency_audited': False, 'project_code_executed': False,
+        'paper_scope': 'Selected mathematical/system sections only; no full paper or author experiment reproduction claimed.',
+    }), ('EXACT_CHECKS.json', result)]:
+        target = ROOT / name
+        with target.open('x') as stream:
+            stream.write(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+        print(json.dumps({'path': str(target), 'bytes': target.stat().st_size,
+                          'sha256': digest(target.read_bytes())}))
+
+
+if __name__ == '__main__':
+    main()

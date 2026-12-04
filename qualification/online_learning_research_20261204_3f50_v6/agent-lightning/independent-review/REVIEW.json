@@ -1,0 +1,374 @@
+{
+  "schema": "agent-lightning-independent-chain-review-v1",
+  "reviewer": "chain_audit",
+  "status": "CORE_CONCLUSIONS_SUPPORTED_WITH_TWO_DOCUMENT_PRECISION_CORRECTIONS",
+  "reviewed_report": {
+    "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/VISIBLE_AGENT_TRAJECTORY_AND_ONLINE_LEARNING.zh-CN.md",
+    "size": 21989,
+    "sha256": "ebaa56150f46e5aee2d8ff4bc45a0399a524085e395fbd57f0f6cd9b994f06e6",
+    "git_blob": "712aa9d1110d764bab48a09e1164c6c3594c9157"
+  },
+  "repository": "microsoft/agent-lightning",
+  "commit": "6d7f272806d0f210f6c98b32081adeccdeb343f7",
+  "identity_entities": 20,
+  "identity_bytes": 248730,
+  "source_scope": [
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/LICENSE",
+      "size": 1046,
+      "sha256": "8f71659370c5268d9a1dc962a46232540e8fca63462586d8efaa95aab492a208",
+      "git_blob": "72dc60d84b692387206266939bc34656bcba1e15",
+      "repository_path": "LICENSE",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/README.md",
+      "size": 11992,
+      "sha256": "081e9a6e2f11a88b9989106fb62cc5827fa66540390d330b48b244c90cad08c5",
+      "git_blob": "4af32c7768587ffbf0874962e0aa8b4755249677",
+      "repository_path": "README.md",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/agentlightning/schemas.py",
+      "size": 5280,
+      "sha256": "7bb7eafaba1af249668592042a5de7a0dea191a6dd3160383b8a723ffb15c674",
+      "git_blob": "1b045a4aaa9ff0f8ceee6b2d528da4f517dab98e",
+      "repository_path": "agentlightning/schemas.py",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/agentlightning/server/proxy.py",
+      "size": 10683,
+      "sha256": "6fc6ff8478584c91ed2de08e2e7bb874764441698e1f32ff294ca81c5341baa4",
+      "git_blob": "61910e770d3ef90c4c80347a5a530c691457faed",
+      "repository_path": "agentlightning/server/proxy.py",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/agentlightning/server/routes/proxy.py",
+      "size": 5994,
+      "sha256": "41892d89e1da4ff8af9cf3bc05505b26a4073a395a0b67c2fa65bc024701831f",
+      "git_blob": "9e70b731d3824ad1e32c93bbf0d017f3ef36f758",
+      "repository_path": "agentlightning/server/routes/proxy.py",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/agentlightning/server/routes/events.py",
+      "size": 9618,
+      "sha256": "ae2d9fccef015136267164b8d2fd883a9b11aac062f94f82896ccc11433d0cb6",
+      "git_blob": "35faab72adb2efefa9267b2c46b5de4724e74dc6",
+      "repository_path": "agentlightning/server/routes/events.py",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/agentlightning/verl/rollout_adapter.py",
+      "size": 48141,
+      "sha256": "53262e21ae7900030be307f1896fc2153a46ea0ed39835f4ff090b1d5cad78ed",
+      "git_blob": "36f272cdb9e7251e4a30c2762e31f0618d0a03ca",
+      "repository_path": "agentlightning/verl/rollout_adapter.py",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/agentlightning/verl/rollout_level_advantage.py",
+      "size": 6191,
+      "sha256": "fd5fc06ddf0da69c221f68ea8a097d1cdd5953b61bc4e70a838080b6ae41e898",
+      "git_blob": "2979fb6a16008898a1d2d3d7d58fa28c372ae0ec",
+      "repository_path": "agentlightning/verl/rollout_level_advantage.py",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/agentlightning/verl/per_rollout_loss.py",
+      "size": 5952,
+      "sha256": "e3b727e62c779d9519df741474f60e57cb3a6bdaeead281dc0b01ab7ceee78d1",
+      "git_blob": "447ad6fe9122f1fea58d9e10accd757f3bf00f98",
+      "repository_path": "agentlightning/verl/per_rollout_loss.py",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/agentlightning/verl/trainer.py",
+      "size": 36188,
+      "sha256": "6cfb5d19d373f4338d8300a4c1672e5a1b30cafbb2ac1d121dfbd868955c358d",
+      "git_blob": "7090881a35f9fb26b814551afb11d794b98ea208",
+      "repository_path": "agentlightning/verl/trainer.py",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/agentlightning/verl/agl_rollout_manager.py",
+      "size": 28583,
+      "sha256": "e60755f443d48f9c6a4a396d18499df63a0cefdfe63cb069c9ea5c6f346862ec",
+      "git_blob": "792ecc821963d9a0b9c02de1528c76a7355b42a9",
+      "repository_path": "agentlightning/verl/agl_rollout_manager.py",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/docs/05-basics.md",
+      "size": 5922,
+      "sha256": "69fef59956513385b48154b1e5574650ebcb993df22e846d1ec8d7e1fede7096",
+      "git_blob": "5a1b227195148cca7d7d3ab94298a201de6dfeab",
+      "repository_path": "docs/05-basics.md",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/docs/35-asynchronous-training.md",
+      "size": 3486,
+      "sha256": "dd897abc5e1ea97a89c60717ea0f6e893f142fcc14578c335ef81205034bf1b8",
+      "git_blob": "28e837ae3f4060c62c5ea38f229cadb3ecdbbfbd",
+      "repository_path": "docs/35-asynchronous-training.md",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/docs/20-trainer-configuration.md",
+      "size": 12619,
+      "sha256": "2cda85f56e1c72afaca793cd56c4ddea0cdf46d361df02717662b3602bec5fea",
+      "git_blob": "acb491fdef8f0e89ac863dc3386cbdac3fc8c6cd",
+      "repository_path": "docs/20-trainer-configuration.md",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/tests/verl/test_rollout_adapter.py",
+      "size": 44919,
+      "sha256": "31f7fd6f83a4b60baceb039d03513f63810521cf5be8c4a8190d36a5a47a6b00",
+      "git_blob": "2c589a06712f0edfdc0d6c7938744dbb8a9f86d0",
+      "repository_path": "tests/verl/test_rollout_adapter.py",
+      "semantic_read_scope": "SELECTED_ACTUAL_TEST_BODIES_AND_ALL_TEST_NAME_LOCATIONS",
+      "ranges_read": [
+        "175-318",
+        "494-613",
+        "911-1064"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/tests/verl/test_rollout_level_advantage.py",
+      "size": 4867,
+      "sha256": "f59cf4791109b15c472094953069fbc5ebe8015ea75ceff3baa43192bc4b2b94",
+      "git_blob": "7df15a995951dca8762b4545d6dda43e4e2b2b87",
+      "repository_path": "tests/verl/test_rollout_level_advantage.py",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/tests/verl/test_per_rollout_loss.py",
+      "size": 2522,
+      "sha256": "0c6b57065529996618f8bb062a18a7070a1f9c5f41783c57305c743257d133c2",
+      "git_blob": "5d77c89e202d5465c4ff5090cce77ff1e1c58215",
+      "repository_path": "tests/verl/test_per_rollout_loss.py",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/agentlightning/server/app.py",
+      "size": 3279,
+      "sha256": "30602069cc51fd189f227e8ce03565e3dc0f23c9f0df538306765d7b167caf1d",
+      "git_blob": "9f94a59e8c688509a2907a4058ba8074afa31eda",
+      "repository_path": "agentlightning/server/app.py",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/agentlightning/server/store.py",
+      "size": 598,
+      "sha256": "685c500977a9dfbea2fc1836139a73fd2752082739008ecda8842871ccc44efd",
+      "git_blob": "fcdb3a9f8c7a26aabce1d0949c9d866669c5b782",
+      "repository_path": "agentlightning/server/store.py",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    },
+    {
+      "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/source/agentlightning/server/routes/models.py",
+      "size": 850,
+      "sha256": "1594fc528d57c83cf8274d303f995db038e27468251657bdbef2fa32a6df0cd8",
+      "git_blob": "c6ff749960e1b6610958940e32a5e02e870e0b42",
+      "repository_path": "agentlightning/server/routes/models.py",
+      "semantic_read_scope": "FULL_FILE_SOURCE_ONLY"
+    }
+  ],
+  "root_scope_record": {
+    "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/READ_SCOPE.json",
+    "size": 6451,
+    "sha256": "9f1c051a404d5b3d428382e29179ab438f5ba78af38283983e5661e5194cff3f",
+    "git_blob": "1031ab4c4ea0dd8c57249e571cd3142716f8938f"
+  },
+  "original_retrieval_index_preserved": {
+    "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/SOURCE_IDENTITIES.json",
+    "size": 5071,
+    "sha256": "20ceb820b43383d3de2b92dbec069406d5384ee2f7b49fcdd536db86fac258ee",
+    "git_blob": "e16486645f88301258a20944dfe8d7c5931457da"
+  },
+  "own_script_read_not_executed": {
+    "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/check_causal_units.py",
+    "size": 6929,
+    "sha256": "09249285243084a0cb5f9a74c6079c82cbd9ad00e5ea12b01b85e60483a2208c",
+    "git_blob": "1095f4ca52cd01b14ed3292e3f1eec66a22a3702"
+  },
+  "original_own_result_read_not_reexecuted": {
+    "path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/agent-lightning-v1/EXACT_CHECKS.json",
+    "size": 1352,
+    "sha256": "af3dbdeb122c7674fb09674c579d761c08d0afa0f76344b4f5522aeb3676734c",
+    "git_blob": "d1224e182ece7d4b268f30a16d66027b4aa95c7c"
+  },
+  "supported_claims": [
+    {
+      "id": "S1",
+      "claim": "Registered Model.version defaults to zero; this exact manager does not supply its step during registration. Captured event model_version is copied from server.version.",
+      "evidence": [
+        "schemas.py::Model.version",
+        "agl_rollout_manager.py::register_model",
+        "trainer.py::_make_rollout_manager/_rollout",
+        "server/routes/models.py::register_models",
+        "server/proxy.py::_capture_event"
+      ],
+      "limit": "The distinct ModelRequestData documentation helper has model_version default None. Report correctly refers to registered Model, not every field default. This does not prove weights are constant or every deployment lacks a version override."
+    },
+    {
+      "id": "S2",
+      "claim": "Configured shared-key authentication is real; empty key disables it.",
+      "evidence": [
+        "server/app.py::_build_auth_dependency/create_app"
+      ],
+      "limit": "Health is unauthenticated. Shared bearer/x-api-key is not per-source use, model-update lease, or distributed authority."
+    },
+    {
+      "id": "S3",
+      "claim": "Both train and val rewrite model, temperature, configured sampling and token-ID request; train may request log probabilities/routing/score-centering. Actual capture records prepared body.",
+      "evidence": [
+        "server/proxy.py::ProxyRouter.prepare_body",
+        "server/routes/proxy.py::llm_proxy"
+      ],
+      "limit": "No-streaming and only chat/completions plus completions. A transparent harness interface is not unchanged teacher inference semantics."
+    },
+    {
+      "id": "S4",
+      "claim": "Exact token-prefix comparison controls trajectory merging; intermediate observations are masked zero and generated response tokens one. Diagnostic decoded-text equality never changes merging.",
+      "evidence": [
+        "rollout_adapter.py::ids_startswith/get_train_data_batch",
+        "tests/verl/test_rollout_adapter.py selected bodies"
+      ],
+      "limit": "Transition mode deliberately skips merging. This is a condition on supplied token IDs, not attestation that an adversarial server used those tokens."
+    },
+    {
+      "id": "S5",
+      "claim": "Overlong initial prompts are marked drop and filtered before actor update; response truncation preserves reward on the last generated retained token.",
+      "evidence": [
+        "rollout_adapter.py::append_training_row/token_level_scores",
+        "trainer.py::_train_step"
+      ],
+      "limit": "Not proof that a truncated response completed the task. Mini-batch floor/max-update cap further drops rows and changes which data is trained."
+    },
+    {
+      "id": "S6",
+      "claim": "Per-rollout helper normalizes by retained rollout token count times number of trained rows. Real caller supplies len(batch) after drop/floor.",
+      "evidence": [
+        "per_rollout_loss.py::normalize_advantages_by_rollout",
+        "trainer.py::_train_step lines 639-648",
+        "tests/verl/test_per_rollout_loss.py::test_normalize_advantages_by_rollout"
+      ],
+      "math": "With A rows of 2+1 generated tokens and B row of 3, retained token mass is 1/3 for each; the separately proposed uniform-over-two-rollouts objective gives 1/2 each. The report correctly retains the global-scale distinction.",
+      "limit": "No full optimizer/microbatch/DDP invariance proof; external verl reductions and update state not audited."
+    },
+    {
+      "id": "S7",
+      "claim": "Ordinary response SFT requires student log-probabilities for gradients but not teacher chosen-token log-probabilities; the report does not claim arbitrary off-policy ratios can be reconstructed.",
+      "evidence": [
+        "mathematical cross-entropy definition",
+        "trainer.py score_centering/bypass/ordinary old_log_prob branches",
+        "paper 2611.28618v1 section 3.4 SFT"
+      ],
+      "limit": "This does not claim the captured external-teacher data is on-policy for the shown PPO actor; actual selected trainer remains a verl PPO pipeline."
+    },
+    {
+      "id": "S8",
+      "claim": "The root finite-chain and non-identifiability arguments are logically sound within their explicit hypothetical models.",
+      "evidence": [
+        "check_causal_units.py",
+        "EXACT_CHECKS.json"
+      ],
+      "math": "Survival multiplies the per-step conditional safe probability. Expected bad-state count is the sum of one minus survival at each step. Two observationally identical worlds with opposite unobserved-action rewards prevent identifying that action gain from the same log.",
+      "limit": "Read and hand-derived; root calculation not rerun. No empirical Hepta error rate or performance implication."
+    }
+  ],
+  "document_precision_corrections": [
+    {
+      "id": "P1",
+      "location": "report section 7",
+      "existing_phrase": "固定历史模式仍生成新的学生响应并进行教师评分",
+      "correction": "Specify fixed-history OPD. Matched SFT loads or generates teacher responses; 6,400 student-generated responses are the OPD accounting, while SFT trains on 6,400 teacher-response examples.",
+      "primary": "https://arxiv.org/html/2611.28618v1",
+      "source_locations": [
+        "section 3.4 Fixed-history OPD / Matched teacher-response SFT",
+        "Appendix H table S11",
+        "Algorithm S1 branches 15-20"
+      ],
+      "severity": "DOCUMENT_PRECISION_NO_CODE_CHANGE"
+    },
+    {
+      "id": "P2",
+      "location": "report section 4",
+      "existing_phrase": "拒绝同组不同标量奖励",
+      "correction": "Specify rejection when scalar rewards fail the original torch.allclose tolerance, rather than exact rejection of every unequal float. The scalar-advantage check also uses allclose.",
+      "evidence": [
+        "rollout_level_advantage.py::_validate_same_reward",
+        "rollout_level_advantage.py::_extract_rollout_scalars"
+      ],
+      "severity": "DOCUMENT_PRECISION_NO_CODE_CHANGE"
+    }
+  ],
+  "additional_material_boundaries": [
+    {
+      "id": "B1",
+      "claim": "A raw event view is not an immutable complete physical-attempt ledger.",
+      "evidence": [
+        "server/routes/events.py::_drop_superseded_routed_experts removes the prior routed_experts payload",
+        "server/routes/events.py::_query_events selects last_attempt_id or default only",
+        "agl_rollout_manager.py deletes completed rollout state after readback"
+      ],
+      "scope": "Strengthens the report's existing in-memory/non-authoritative limitation. Does not claim a production security bypass."
+    },
+    {
+      "id": "B2",
+      "claim": "Up to six upstream HTTP attempts are made, not six retries after a first attempt. Final timeout/transport failure or client disconnect may exit before _capture_event; one recorded success/last status and retry_count is not full physical execution/cost evidence.",
+      "evidence": [
+        "server/proxy.py::_UPSTREAM_MAX_ATTEMPTS/_send_upstream_with_retries/forward_request",
+        "server/routes/proxy.py::llm_proxy cancellation"
+      ],
+      "scope": "No exact total wall-time bound asserted: HTTP phase timeout is not an end-to-end episode deadline."
+    },
+    {
+      "id": "B3",
+      "claim": "Missing or mixed rollout log-probability availability is not silently filled as real policy probabilities. Batch rollout_log_probs is omitted unless every row has it; zeros apply to masked observation/padding positions.",
+      "evidence": [
+        "rollout_adapter.py lines 858-892",
+        "trainer.py score_centering/bypass/current old-log-prob branch"
+      ],
+      "scope": "An ordinary recomputed actor probability is not proof of an external teacher behavior policy. Report's SFT/off-policy distinction remains necessary."
+    }
+  ],
+  "paper_read_scope": [
+    {
+      "url": "https://arxiv.org/html/2608.17528v1",
+      "scope": "Selected introduction and sections 2.1-2.3 (token-prefix continuity, advantage, loss equations 14-16); not full paper or experiments.",
+      "retrieval_refs": [
+        "turn778229707view1",
+        "turn618359994view0"
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2611.28618v1",
+      "scope": "Selected sections 3.4/4.1, cost tables and Appendix H/I, Algorithm S1 branches; not full paper or author code.",
+      "retrieval_refs": [
+        "turn947524354view0",
+        "turn947524354view1",
+        "turn827765168view2"
+      ],
+      "summary": "OPD generates student responses and scores them with the frozen teacher. SFT uses teacher responses. The 100-by-64 schedule does not equal four total computations; response token tables omit other costs and are not GPU-hour comparisons."
+    }
+  ],
+  "not_claimed": [
+    "all Agent Lightning repository or external verl/backend review",
+    "third-party test execution",
+    "root own script rerun",
+    "GPU/model/environment calls",
+    "new model performance result",
+    "Hepta A final archive qualification",
+    "all Hepta candidate sources independently reread during this review"
+  ],
+  "project_code_modified": false,
+  "project_code_imported_or_executed": false,
+  "native_or_model_execution": false
+}

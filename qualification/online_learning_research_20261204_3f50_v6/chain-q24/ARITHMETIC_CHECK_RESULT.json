@@ -1,0 +1,116 @@
+{
+  "schema": "hepta-chain-bridge-own-arithmetic-witness-v1",
+  "status": "PASS",
+  "own_finite_check_groups": 6,
+  "elapsed_seconds": 0.0005474999998114072,
+  "script_sha256": "33b4afc85cbcef5e299077617c160a980fc814069fc1943a20635f04d5b5eb37",
+  "checks": [
+    {
+      "name": "general_q24_product_rounding_counterexample",
+      "native_ticks": 1,
+      "pft_then_trunc_ticks": 0,
+      "native_numerator": 16777216,
+      "rounded_product_sum_numerator": 16777215,
+      "outside_actual_finite_projection": true
+    },
+    {
+      "name": "narrow_projection_range_and_cancellation_boundaries",
+      "cases": [
+        {
+          "numerator": 2251799830462463,
+          "ticks": 134217728,
+          "native_output_range_accepts": true
+        },
+        {
+          "numerator": -2251799830462463,
+          "ticks": -134217728,
+          "native_output_range_accepts": true
+        },
+        {
+          "numerator": 2251799830462464,
+          "ticks": 134217729,
+          "native_output_range_accepts": false
+        },
+        {
+          "numerator": -2251799830462464,
+          "ticks": -134217729,
+          "native_output_range_accepts": false
+        },
+        {
+          "numerator": 0,
+          "ticks": 0,
+          "native_output_range_accepts": true
+        },
+        {
+          "numerator": -16777215,
+          "ticks": 0,
+          "native_output_range_accepts": true
+        }
+      ],
+      "maximum_term_numerator": 2251799813685248,
+      "absolute_sum_bound": 146366987889541120
+    },
+    {
+      "name": "downstream_first_max_requires_original_truncation",
+      "ticks": [
+        0,
+        0
+      ],
+      "first_max_of_ticks": 0,
+      "first_max_of_untruncated_values": 1,
+      "not_claimed_as_CellHead_selection_code": true
+    },
+    {
+      "name": "restricted_int257_numeric_embedding_only",
+      "scores": [
+        14,
+        43,
+        -43
+      ],
+      "requires_feature_grid_Q_over_8_and_weight_bias_ticks_multiple_8": true,
+      "actual_byte_value_1_over_256_off_grid": true,
+      "not_a_claim_or_source_profile_conversion": true
+    },
+    {
+      "name": "hmcell_hard_tanh_not_single_affine_bit",
+      "artifact_bytes": 38,
+      "artifact_sha256": "1e1bd80459ba07dd522ff3f238f212a7043d768229cc1fe5fc93c6dbb45e5241",
+      "at_input_q12_minus4096_zero_plus4096": [
+        [
+          [
+            -16777216
+          ],
+          0
+        ],
+        [
+          [
+            16777216
+          ],
+          1
+        ],
+        [
+          [
+            -16777216
+          ],
+          0
+        ]
+      ]
+    },
+    {
+      "name": "hmcell_integer_bounds_rounding_and_pft_shape_boundary",
+      "hidden_round_minus_1_5": -1,
+      "hidden_round_plus_0_5": 1,
+      "first_dot_absolute_bound": 68853694464,
+      "second_dot_absolute_bound": 137573171200,
+      "maximum_second_layer_with_bias_dimension": 1025
+    }
+  ],
+  "scope": {
+    "project_source_imported_or_executed": false,
+    "models_or_data_downloaded": false,
+    "Rust_or_project_tests_run": false,
+    "performance_claim": false,
+    "all_input_machine_proof": false,
+    "authority_or_consensus_claim": false
+  }
+}

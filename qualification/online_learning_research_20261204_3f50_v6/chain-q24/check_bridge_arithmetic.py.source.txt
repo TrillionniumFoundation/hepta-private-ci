@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Own finite arithmetic witnesses; no project import, model, or native tests.
+
+The report proves domain statements separately. These few rational/codec
+checks are counterexamples and boundary witnesses, not exhaustive validation.
+"""
+
+from fractions import Fraction
+import hashlib
+import json
+from pathlib import Path
+import struct
+import time
+
+Q = 1 << 24
+M = 8 * Q
+Q12 = 1 << 12
+
+
+def trunc0(n, d):
+    assert d > 0
+    return n // d if n >= 0 else -((-n) // d)
+
+
+def rne_binary64(value):
+    """Exact normal binary64 RN-even, applied to bounded dyadic rationals."""
+    if not value:
+        return Fraction(0)
+    sign = -1 if value < 0 else 1
+    value = abs(value)
+    n, d = value.numerator, value.denominator
+    exponent = n.bit_length() - d.bit_length()
+    if exponent >= 0:
+        if n < (d << exponent):
+            exponent -= 1
+    elif (n << -exponent) < d:
+        exponent -= 1
+    assert -1022 <= exponent <= 1023
+    shift = 52 - exponent
+    scaled = value * (1 << shift) if shift >= 0 else value / (1 << -shift)
+    significand, rem = divmod(scaled.numerator, scaled.denominator)
+    twice = rem * 2
+    if twice > scaled.denominator or (twice == scaled.denominator and significand & 1):
+        significand += 1
+    result = Fraction(sign * significand)
+    return result / (1 << shift) if shift >= 0 else result * (1 << -shift)
+
+
+def q24_row(weights, features, bias=0):
+    assert len(weights) == len(features) <= 4096
+    assert all(abs(x) <= M for x in weights + features + [bias])
+    numerator = bias * Q + sum(w * x for w, x in zip(weights, features))
+    return numerator, trunc0(numerator, Q)
+
+
+def rounded_product_readout(weights, features, bias=0):
+    terms = [rne_binary64(Fraction(w * x, Q * Q)) for w, x in zip(weights, features)]
+    terms.append(rne_binary64(Fraction(bias, Q)))
+    return rne_binary64(sum(terms, Fraction(0)))
+
+
+def reconstituted_ticks(value):
+    scaled = value * Q
+    return trunc0(scaled.numerator, scaled.denominator)
+
+
+def encode_hmcell(d, hidden, bits, weights):
+    count = (d + 1) * hidden + (hidden + 1) * bits
+    assert len(weights) == count
+    return struct.pack("<8sHHHHII", b"HMCELL3\0", 1, d, hidden, bits, Q12, count) + struct.pack(
+        "<" + "h" * count, *weights
+    )
+
+
+def read_hmcell(raw, inputs):
+    magic, version, d, width, bits, scale, count = struct.unpack("<8sHHHHII", raw[:24])
+    assert magic == b"HMCELL3\0" and version == 1 and scale == Q12
+    assert 1 <= d <= 512 and 1 <= width <= 1024 and 1 <= bits <= 32
+    assert count == (d + 1) * width + (width + 1) * bits
+    assert len(raw) == 24 + 2 * count and len(inputs) == d
+    assert all(-Q12 <= x <= Q12 for x in inputs)
+    weights = struct.unpack("<" + "h" * count, raw[24:])
+    hidden = []
+    for col in range(width):
+        acc = Q12 * weights[d * width + col]
+        acc += sum(x * weights[row * width + col] for row, x in enumerate(inputs))
+        hidden.append(max(-Q12, min(Q12, (acc + Q12 // 2) // Q12)))
+    hidden.append(Q12)
+    second = (d + 1) * width
+    logits = [sum(x * weights[second + row * bits + col] for row, x in enumerate(hidden)) for col in range(bits)]
+    value = sum((1 << col) for col, logit in enumerate(logits) if logit >= 0)
+    return logits, value
+
+
+def main():
+    started = time.perf_counter()
+    checks = []
+
+    # Every scalar is exactly representable, but the first product is not.
+    weights = [M - 1, -(M - 2), 1]
+    features = [M - 1, M, Q - 1]
+    numerator, native = q24_row(weights, features)
+    pft = rounded_product_readout(weights, features)
+    assert numerator == Q and native == 1 and reconstituted_ticks(pft) == 0
+    assert pft == Fraction(Q - 1, Q * Q)
+    checks.append({"name": "general_q24_product_rounding_counterexample", "native_ticks": native, "pft_then_trunc_ticks": reconstituted_ticks(pft), "native_numerator": numerator, "rounded_product_sum_numerator": Q - 1, "outside_actual_finite_projection": True})
+
+    # This is a finite boundary check; the report's bit bound proves all rows
+    # in the explicitly limited 64-coordinate domain, including cancellation.
+    cases = [
+        ([M, 1], [Q, Q - 1], 0),
+        ([-M, -1], [Q, Q - 1], 0),
+        ([M, 1], [Q, Q], 0),
+        ([-M, -1], [Q, Q], 0),
+        ([M - 1, -M, 1], [Q, Q, Q], 0),
+        ([1], [1], -1),
+    ]
+    results = []
+    for w, x, b in cases:
+        assert len(w) <= 64 and all(0 <= t <= Q for t in x)
+        n, native = q24_row(w, x, b)
+        observed = reconstituted_ticks(rounded_product_readout(w, x, b))
+        assert native == observed
+        results.append({"numerator": n, "ticks": native, "native_output_range_accepts": abs(native) <= M})
+    checks.append({"name": "narrow_projection_range_and_cancellation_boundaries", "cases": results, "maximum_term_numerator": M * Q, "absolute_sum_bound": 65 * M * Q})
+
+    # CellHead returns ticks, not a classifier. This only illustrates why an
+    # extra downstream argmax on untruncated floats is a different interface.
+    native = [q24_row([w], [1])[1] for w in [1, 2]]
+    floating = [rounded_product_readout([w], [1]) for w in [1, 2]]
+    assert native == [0, 0] and floating[1] > floating[0]
+    checks.append({"name": "downstream_first_max_requires_original_truncation", "ticks": native, "first_max_of_ticks": 0, "first_max_of_untruncated_values": 1, "not_claimed_as_CellHead_selection_code": True})
+
+    x = [-8, 3, 8]
+    coefficients = [[1, 2, 3, -1], [-2, 1, 1, 2], [3, -1, -2, 0]]
+    exact_scores = []
+    for row in coefficients:
+        int257 = sum(c * v for c, v in zip(row[:-1], x)) + 8 * row[-1]
+        _, q24 = q24_row([8 * c for c in row[:-1]], [Q * v // 8 for v in x], 8 * row[-1])
+        assert int257 == q24
+        exact_scores.append(int257)
+    assert (Q // 256) % (Q // 8) != 0
+    checks.append({"name": "restricted_int257_numeric_embedding_only", "scores": exact_scores, "requires_feature_grid_Q_over_8_and_weight_bias_ticks_multiple_8": True, "actual_byte_value_1_over_256_off_grid": True, "not_a_claim_or_source_profile_conversion": True})
+
+    # Legal one-input/two-hidden/one-bit HMCELL3: positive at zero and negative
+    # at both endpoints. A one-dimensional affine threshold cannot match it.
+    raw = encode_hmcell(1, 2, 1, [8192, -8192, 4096, 4096, 4096, 4096, -4096])
+    points = [read_hmcell(raw, [x]) for x in [-Q12, 0, Q12]]
+    assert points == [([-Q], 0), ([Q], 1), ([-Q], 0)]
+    checks.append({"name": "hmcell_hard_tanh_not_single_affine_bit", "artifact_bytes": len(raw), "artifact_sha256": hashlib.sha256(raw).hexdigest(), "at_input_q12_minus4096_zero_plus4096": points})
+
+    assert (-3 * Q12 // 2 + Q12 // 2) // Q12 == -1
+    assert (Q12 // 2 + Q12 // 2) // Q12 == 1
+    assert rne_binary64(Fraction(3, 2)) == Fraction(3, 2)
+    assert 513 * Q12 * (1 << 15) < (1 << 37)
+    assert 1025 * Q12 * (1 << 15) < (1 << 38)
+    assert 1024 + 1 > 1024
+    checks.append({"name": "hmcell_integer_bounds_rounding_and_pft_shape_boundary", "hidden_round_minus_1_5": -1, "hidden_round_plus_0_5": 1, "first_dot_absolute_bound": 513 * Q12 * (1 << 15), "second_dot_absolute_bound": 1025 * Q12 * (1 << 15), "maximum_second_layer_with_bias_dimension": 1025})
+
+    result = {"schema": "hepta-chain-bridge-own-arithmetic-witness-v1", "status": "PASS", "own_finite_check_groups": len(checks), "elapsed_seconds": time.perf_counter() - started, "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), "checks": checks, "scope": {"project_source_imported_or_executed": False, "models_or_data_downloaded": False, "Rust_or_project_tests_run": False, "performance_claim": False, "all_input_machine_proof": False, "authority_or_consensus_claim": False}}
+    output = Path(__file__).with_name("ARITHMETIC_CHECK_RESULT.json")
+    with output.open("x", encoding="utf-8") as handle:
+        handle.write(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    print(json.dumps({"status": result["status"], "groups": len(checks), "elapsed_seconds": result["elapsed_seconds"], "result": str(output)}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

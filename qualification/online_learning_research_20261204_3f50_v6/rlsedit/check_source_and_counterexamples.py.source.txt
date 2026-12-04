@@ -1,0 +1,114 @@
+"""Own AST/Fraction checks; never import or execute the external model code."""
+import ast
+import hashlib
+import json
+import time
+from fractions import Fraction as F
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / "source"
+
+
+def fraction(x):
+    return f"{x.numerator}/{x.denominator}"
+
+
+def assignments(tree, name):
+    return [n for n in ast.walk(tree) if isinstance(n, ast.Assign)
+            and any(isinstance(t, ast.Name) and t.id == name for t in n.targets)]
+
+
+def rls_step(w, c, x, y, remaining_layers=1):
+    c_new = c - c * x * (1 + x * c * x) ** -1 * x * c
+    w_new = w + c_new * x * (y - x * w) / remaining_layers
+    return w_new, c_new
+
+
+def main():
+    started = time.perf_counter_ns()
+    identity = json.loads((ROOT / "SOURCE_IDENTITIES.json").read_text())
+    for row in identity["files"]:
+        b = (SOURCE / row["path"]).read_bytes()
+        assert len(b) == row["bytes"]
+        assert hashlib.sha256(b).hexdigest() == row["sha256"]
+        assert hashlib.sha1(b"blob " + str(len(b)).encode() + b"\0" + b).hexdigest() == row["git_blob"]
+    evaluate = ast.parse((SOURCE / "experiments/evaluate.py").read_text())
+    editor = ast.parse((SOURCE / "RLSEdit/RLSEdit_main.py").read_text())
+    target = ast.parse((SOURCE / "RLSEdit/compute_z.py").read_text())
+    seq = assignments(evaluate, "seq_args")
+    assert len(seq) == 1 and isinstance(seq[0].value, ast.IfExp)
+    condition = seq[0].value.test
+    assert isinstance(condition, ast.Call) and condition.func.id == "any"
+    gen = condition.args[0]
+    assert isinstance(gen, ast.GeneratorExp)
+    seq_algorithms = ast.literal_eval(gen.generators[0].iter)
+    assert seq_algorithms == ["AlphaEdit", "EvoEdit", "MEMIT_seq", "NSE"]
+    assert all(name not in "RLSEdit" for name in seq_algorithms)
+    editor_function = next(n for n in editor.body if isinstance(n, ast.FunctionDef)
+                           and n.name == "apply_RLSEdit_to_model")
+    assert editor_function.args.args[-1].arg == "cache_c"
+    assert isinstance(editor_function.args.defaults[-1], ast.Constant)
+    assert editor_function.args.defaults[-1].value is None
+    assert len(assignments(evaluate, "cache_c")) == 2  # Shape-specific other-editor initialization.
+    apply_calls = [n for n in ast.walk(evaluate) if isinstance(n, ast.Call)
+                   and isinstance(n.func, ast.Name) and n.func.id == "apply_algo"]
+    rls_call = next(n for n in apply_calls if n.lineno == 312)
+    assert all(k.arg is None for k in rls_call.keywords)
+    assert [k.value.id for k in rls_call.keywords] == [
+        "args_conserve_memory", "etc_args", "seq_args", "nc_args"]
+    backward = [n.lineno for n in ast.walk(target) if isinstance(n, ast.Call)
+                and isinstance(n.func, ast.Attribute) and n.func.attr == "backward"]
+    assert backward == [182]
+    assert not any(isinstance(n, ast.Attribute) and n.attr == "solve_method" for n in ast.walk(editor))
+    w1, c1 = rls_step(F(0), F(1), F(1), F(1))
+    w2, c2 = rls_step(w1, c1, F(1), F(0))
+    reset_w2, reset_c2 = rls_step(w1, F(1), F(1), F(0))
+    assert (w1, c1, w2, c2, reset_w2, reset_c2) == (
+        F(1, 2), F(1, 2), F(1, 3), F(1, 3), F(1, 4), F(1, 2))
+    objective = lambda w: w * w + (w - 1) ** 2 + w * w
+    gap = objective(reset_w2) - objective(w2)
+    assert gap == F(1, 48)
+    damped_w, _ = rls_step(F(0), F(1), F(1), F(1), remaining_layers=2)
+    one_objective = lambda w: w * w + (w - 1) ** 2
+    damped_gap = one_objective(damped_w) - one_objective(w1)
+    assert damped_w == F(1, 4) and damped_gap == F(1, 8)
+    evidence = {
+        "schema": "rlsedit-fixed-source-ast-and-exact-fraction-v1",
+        "commit": identity["commit"],
+        "verified_source_files": len(identity["files"]),
+        "verified_source_bytes": sum(x["bytes"] for x in identity["files"]),
+        "external_source_executed_or_imported": False,
+        "model_gpu_network_requests": 0,
+        "seq_args_condition_algorithms": seq_algorithms,
+        "rlsedit_actual_seq_args_is_empty": True,
+        "rlsedit_apply_call_has_no_other_cache_c_keyword": True,
+        "callee_default_cache_c": None,
+        "compute_z_backward_call_lines": backward,
+        "main_does_not_read_hparams_solve_method": True,
+        "scalar_reset_counterexample": {
+            "scope": "Exact quadratic surrogate, not an executed LLM or author benchmark",
+            "initial_weight": "0/1", "initial_inverse_normal_matrix": "1/1",
+            "two_scalar_pairs": [["1/1", "1/1"], ["1/1", "0/1"]],
+            "first_weight": fraction(w1), "carried_second_weight": fraction(w2),
+            "reset_second_weight": fraction(reset_w2), "reset_objective_gap": fraction(gap),
+        },
+        "scalar_layer_damping_counterexample": {
+            "scope": "Using the same fixed target in the advertised undamped scalar quadratic",
+            "remaining_layers": 2, "undamped_weight": fraction(w1),
+            "damped_weight": fraction(damped_w), "objective_gap": fraction(damped_gap),
+        },
+        "own_check_elapsed_ns": time.perf_counter_ns() - started,
+        "elapsed_is_not_training_or_editor_performance_measurement": True,
+    }
+    output = ROOT / "EXACT_CHECKS.json"
+    with output.open("x") as f:
+        json.dump(evidence, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print(json.dumps({"path": str(output), "bytes": output.stat().st_size,
+                      "sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
+                      "status": "own exact checks passed; no model execution"}))
+
+
+if __name__ == "__main__":
+    main()
