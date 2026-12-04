@@ -115,6 +115,14 @@ fn github_write_hook() -> crate::mitm_hook::MitmHookConfig {
     }
 }
 
+// These cases test hook and method policy after the normal public-IP check.
+// Use the existing DNS seam so external DNS cannot select a different refusal.
+fn policy_state_with_public_dns(config: NetworkProxyConfig) -> Arc<NetworkProxyState> {
+    let mut state = network_proxy_state_for_policy(config);
+    state.set_dns_lookup_for_test(|_, port| Ok(vec![([8, 8, 8, 8], port).into()]));
+    Arc::new(state)
+}
+
 fn policy_ctx(
     app_state: Arc<NetworkProxyState>,
     mode: NetworkMode,
@@ -131,11 +139,11 @@ fn policy_ctx(
 
 #[tokio::test]
 async fn mitm_policy_blocks_disallowed_method_and_records_telemetry() {
-    let app_state = Arc::new(network_proxy_state_for_policy({
+    let app_state = policy_state_with_public_dns({
         let mut network = NetworkProxyConfig::default();
         network.set_allowed_domains(vec!["example.com".to_string()]);
         network
-    }));
+    });
     let ctx = policy_ctx(
         app_state.clone(),
         NetworkMode::Limited,
@@ -357,7 +365,7 @@ async fn mitm_policy_blocks_matching_hooked_write_in_limited_mode() {
         ..NetworkProxyConfig::default()
     };
     network.set_allowed_domains(vec!["api.github.com".to_string()]);
-    let app_state = Arc::new(network_proxy_state_for_policy(network));
+    let app_state = policy_state_with_public_dns(network);
     let ctx = policy_ctx(
         app_state.clone(),
         NetworkMode::Limited,
@@ -405,7 +413,7 @@ async fn mitm_policy_blocks_hook_miss_for_hooked_host_and_records_telemetry_in_f
         ..NetworkProxyConfig::default()
     };
     network.set_allowed_domains(vec!["api.github.com".to_string()]);
-    let app_state = Arc::new(network_proxy_state_for_policy(network));
+    let app_state = policy_state_with_public_dns(network);
     let ctx = policy_ctx(
         app_state.clone(),
         NetworkMode::Full,
