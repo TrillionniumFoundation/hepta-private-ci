@@ -1,0 +1,50 @@
+{
+  "schema": "memory-borrowed-fact-digest-root-source-review-v1",
+  "reviewer": "/root",
+  "status": "SOURCE_REVIEW_ACCEPTABLE_FOR_ORIGINAL_NATIVE_GATES_NOT_QUALIFIED",
+  "source_root": "/tmp/hepta-memory-borrowed-fact-digest-3f50-v1",
+  "source_manifest_sha256": "a286255d0af9c86e4b40f3ea44fc50a4ab5b4afcfda25658320799b24bf9d4a8",
+  "complete_patch_sha256": "57fc1150661782e5e7a43ba2a0b1c01421a62498b05f60e150ab4d01e05853e1",
+  "complete_patch_bytes": 14324,
+  "read_scope": [
+    "Complete three-file natural patch and design note",
+    "Actual patched SQLite str and row modules",
+    "Actual patched SQLite value borrowing, lifetime, UTF-8 and borrow-reset blocks",
+    "Actual sqlx-core checked Row::try_get path",
+    "Full strengthened hard-coded oracle test and both digest call sites"
+  ],
+  "findings": [
+    {
+      "area": "Row ownership and lifetime",
+      "assessment": "The original entity_rows and relation_rows own their SQLite values. Iteration now borrows each row; references are consumed by the synchronous digest comparison before the next reader.next().await. No new unsafe code, cross-transaction cache or conversion of the same borrowed TEXT column to a numeric type is introduced."
+    },
+    {
+      "area": "Checked decoding",
+      "assessment": "The actual patched Decode<&str> uses text_borrowed, preserving UTF-8 validation. Row::try_get preserves column lookup and type compatibility. Integer revision/count fields remain distinct columns. No unchecked decode or error suppression is introduced."
+    },
+    {
+      "area": "Original validation coverage",
+      "assessment": "SQL and transaction shape, legacy branch, negative revisions, fact counts, every stored canonical ID, source citation and final stored fact-set digest comparison remain. Scope-owned parsing and active-shape validation remain. Expected-ID memo checks are still performed on each actual row."
+    },
+    {
+      "area": "Digest wire",
+      "assessment": "The new private generic digest module has one common framing implementation for owned writer facts and borrowed reader arrays. Domain, big-endian revisions/counts, four entity fields and seven relation fields preserve the original order. No sorting, deduplication, omission, changed hash or tolerance is introduced. Trait documentation states the wire obligation."
+    },
+    {
+      "area": "Oracle test",
+      "assessment": "Both original entity-order inputs retain their exact hard-coded SHA oracle. Closing and dropping the pool then opening the actual same layout invokes the cold verifier against that stored digest. This strengthens an existing integration boundary without reproducing the digest implementation in a new test. Original tamper tests remain unchanged."
+    },
+    {
+      "area": "Performance claim",
+      "assessment": "Avoiding duplicated fact String allocations is a plausible targeted improvement. SQLx row materialization, borrowed-vector allocation, hashing, remaining owned scopes and original validation costs persist. No speedup or RSS reduction has been measured for this new candidate."
+    }
+  ],
+  "required_remaining": [
+    "Independent Cell source review",
+    "Original selected formatting and source freeze",
+    "Full original Memory suite, two parent harnesses and unchanged 128-checkpoint/history reopens with original 60-second limits and retry",
+    "Scoped fix and final formatter only if preceding required gates pass; no tests after those final phases"
+  ],
+  "history": "Parent canonical-ID memo default 302 and two parents passed, but both original 60-second history attempts timed out. Those failures remain and are not inherited as a pass for this candidate.",
+  "execution": {"rust": "NOT_RUN", "cargo": "NOT_RUN", "formatter": "NOT_RUN", "model": "NOT_RUN", "performance_benchmark": "NOT_RUN"}
+}

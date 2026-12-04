@@ -1,0 +1,33 @@
+{
+  "schema": "independent-math-review-addendum-v1",
+  "parent_review": "/tmp/circuit-credit-independent-chain-review-v2/REVIEW.json",
+  "parent_review_sha256": "52d4b351d2146582e95ec8924c7df3456d52655b155bcb9396d841232093eda7",
+  "document": "/workspace/scratch/3f50abfcc071/circuit-credit-followup-20261204/POUW_EXECUTION_UTILITY_AND_COST.zh-CN.md",
+  "previous": {
+    "bytes": 6634,
+    "sha256": "ec85e6d310414eddcd41061dddc52071f37b7652a346a133e1855c47b30fa643"
+  },
+  "current": {
+    "bytes": 6743,
+    "sha256": "3bf271d21150cbb8e8e01b7e32f23cb2e335f4d65fc9ee7036ce8268ddab9aa0"
+  },
+  "readback": "Two revised paragraphs read in full. Reversing only those exact one-occurrence substitutions recovers the complete previously reviewed document's exact byte length and SHA256.",
+  "changes": [
+    {
+      "section": 3,
+      "assessment": "The integer domain N>0, 0<=f<=N, 0<=k<=N is now explicit. Hypergeometric numerator/denominator and the zero case retain the original valid meaning."
+    },
+    {
+      "section": 4,
+      "assessment": "The fixed strategy's total expected cost, guaranteed honest reward and absence of honest false penalties are explicit. The expectation difference and p*(R+S)>cost_saving criterion are unchanged and correct under that model."
+    }
+  ],
+  "status": "REVIEWED_DOMAIN_CLARIFICATIONS_ACCEPTED",
+  "limits": "No general security theorem, validator-supply proof or model utility claim follows. Previous source and external empirical-source limitations remain.",
+  "execution": {
+    "source_scripts": "NOT_RUN",
+    "math_checks": "NOT_RERUN",
+    "native": "NOT_RUN",
+    "model": "NOT_RUN"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "schema": "independent-circuit-credit-math-review-v2",
+  "reviewer": "/root/chain_audit",
+  "status": "SOURCE_AND_MATHEMATICS_REVIEW_NO_REMAINING_ERROR_IDENTIFIED_IN_REVIEWED_CLAIMS",
+  "root": "/workspace/scratch/3f50abfcc071/circuit-credit-followup-20261204",
+  "identities": [
+    [
+      "CIRCUIT_CREDIT_AND_BP_BOUNDARIES_V1_RETAINED.zh-CN.md",
+      21725,
+      "493d2ad2b0041c20c699cc4d2fb1f29784bcda0af16ae4297958e603eb7df22d"
+    ],
+    [
+      "CIRCUIT_CREDIT_AND_BP_BOUNDARIES.zh-CN.md",
+      23367,
+      "f68cd801d6a39427dfc6404dfbb94451386aa74a33677f4ddb18d95b8a6349f8"
+    ],
+    [
+      "verify_credit_boundaries.py",
+      9655,
+      "d85043b1a81ab3ac23bb2dc22b3ff1eaee4c0242a34c4f9ebdb162da40f4fd78"
+    ],
+    [
+      "EXACT_ARITHMETIC_RESULTS_V1.json",
+      2639,
+      "7da8d0bdbf07274c5f1ce3331de425119ac51150131f036777c311f7701f4d35"
+    ],
+    [
+      "verify_quantized_modulator_boundary.py",
+      2345,
+      "d5ced9cea874df34b10165b8aa11aa01ba153983204e93b311ae4f8cbeae0812"
+    ],
+    [
+      "QUANTIZED_MODULATOR_BOUNDARY_RESULT.json",
+      953,
+      "659a7d91fd9d7283b3e41b8f0ff189dc6f5af322569d5fe2a71ae5bd120d8040"
+    ],
+    [
+      "POUW_EXECUTION_UTILITY_AND_COST.zh-CN.md",
+      6634,
+      "ec85e6d310414eddcd41061dddc52071f37b7652a346a133e1855c47b30fa643"
+    ],
+    [
+      "SOURCE_IDENTITIES_V3.json",
+      2862,
+      "3015c8e401b15a0f0f7e1689715bbe21f2bd8841f6d1a8f6017927c4ab52b4bd"
+    ]
+  ],
+  "read_scope": {
+    "original_main_document": "Complete V1 read.",
+    "current_document": "Complete preserved-V1-to-current delta read; current and preserved hashes rechecked.",
+    "check_scripts": "Both scripts read as source, neither executed by this reviewer.",
+    "pouw_document": "Complete read; mathematical claims independently checked, cited empirical author claims not re-browsed in this narrow mathematical pass.",
+    "source_manifest": {
+      "commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+      "actual_files": 11,
+      "bytes": 156367,
+      "all_size_sha256_git_blob_match": true
+    },
+    "deep_source_blocks": [
+      "plasticity.rs validation, dot_q24, both mul_q24 operations, clipping and trust-range checks",
+      "sparse.rs legal config bounds and actual tick/Top-K order",
+      "cell_head.rs i128 affine accumulation and truncation toward zero"
+    ],
+    "scope_limit": "Identity verification of all eleven source files is not a claim to have deeply reviewed every line of all eleven modules."
+  },
+  "original_findings_and_resolution": [
+    {
+      "finding": "Rank at most eight was stated for the un-clipped plasticity path without distinguishing real arithmetic from actual Q24 rounding.",
+      "original_status": "V1_TOO_STRONG",
+      "resolution": "Current section 6 explicitly confines linear rank to a real-arithmetic relaxation or zero-rounding-error subprofile. Actual Q24 can leave that real linear subspace even without clipping; the one-modulator outputs (1,0) and (2,1) correctly demonstrate this."
+    },
+    {
+      "finding": "Batch ridge solve cost omitted the separate formation of sufficient statistics.",
+      "original_status": "V1_COST_SCOPE_INCOMPLETE",
+      "resolution": "Current section 3 separately includes O(n*d^2+n*m*d), feature/target acquisition, and O(d^3+m*d^2) solution cost; per-row RLS O(d^2+m*d) is not claimed as all-in end-to-end cost."
+    },
+    {
+      "finding": "Single Sylvester separability requires one common downstream linear operator over every sample column.",
+      "original_status": "PRECONDITION_NEEDED_EXPLICITLY",
+      "resolution": "Current section 4 explicitly requires common G and states the sample-dependent operator sum_j(G_j^T G_j W phi_j phi_j^T)+lambda W; positive definiteness remains but a single A W S factorization generally does not."
+    }
+  ],
+  "mathematical_checks": [
+    {
+      "claim": "Fixed-feature ridge and moments",
+      "reasoning": "For lambda>0, Phi Phi^T+lambda I is positive definite; the stated unique solution and combination of unregularized moments with the common prior added once follow. Different weights, data membership or withdrawals change the statistics. Averaging independently optimized weights is not the same operation."
+    },
+    {
+      "claim": "Hidden-block uniqueness",
+      "reasoning": "For common G, A=G^T G and S=Phi Phi^T. The linear operator L(H)=A H S+lambda H satisfies <H,L(H)>=||G H Phi||_F^2+lambda||H||_F^2>0 for nonzero H. The eigensystem denominator a_i*s_j+lambda is strictly positive. For sample-dependent G_j the corresponding sum of squared norms gives positivity but not the separated formula."
+    },
+    {
+      "claim": "Actual rounding correction",
+      "reasoning": "With Q=2^24, group projections Q and Q/2, eligibility and eta equal Q, modulator integers 1 and 2, signed ties-to-even produces (1,0) and (2,1). Their determinant is one. All operands and the small updates fit the cited numeric bounds, without clipping."
+    },
+    {
+      "claim": "Quantization-independent counting boundary",
+      "reasoning": "With all other inputs fixed, at most eight modulator coordinates in [-Q,Q] give at most (2Q+1)^8 possible deterministic outputs. There are 3^256 distinct ternary unit updates for 256 groups; a suitable legal group/global bound admits their L1 at most 256. Since 2Q+1<2^26, (2Q+1)^8<2^208<2^256<3^256. The statement is single-step and numeric-domain only, not an authenticated-authorization or learning-impossibility claim."
+    },
+    {
+      "claim": "Q24 preservation counterexample",
+      "reasoning": "The real update [2/(3Q),-1/(3Q)] annihilates features [1,2]; nearest-even coordinate quantization gives integer weights [1,0]. The actual head with Q24 features [Q,2Q] then changes its score by one Q24 unit under its original i128 accumulation/truncation. A real null-space guarantee alone does not survive this quantization."
+    },
+    {
+      "claim": "Top-K boundary",
+      "reasoning": "The legal width-five, k-one configuration and first-tick states used in the source-bound argument can exchange the winning coordinate when input integers differ by one while output Q24 activation differs by Q. This concerns a branch boundary and does not establish smoothness or global gradient fidelity."
+    },
+    {
+      "claim": "Communication lower bound",
+      "reasoning": "The stated depth-times-latency plus serialized payload costs are valid within the expressly serialized whole-message dependency model. They are not a universal network lower bound allowing overlap, streaming or cut-through execution."
+    },
+    {
+      "claim": "Existing exact scripts/results",
+      "reasoning": "The four original exact checks and the separate new integer correction have distinct source/result identities. Their recorded elapsed times are not native performance, learning benefit or end-to-end cost measurements. This review did not add another execution."
+    }
+  ],
+  "pouw_math": {
+    "hypergeometric": {
+      "status": "CORRECT_UNDER_STATED_PRECOMMIT_AND_HONEST_FULL_RECHECK_ASSUMPTIONS",
+      "reasoning": "For a fixed detectable-error set of size f among N committed intervals and a uniform size-k subset, exactly binom(N-f,k) of binom(N,k) subsets miss all errors. If k>N-f the probability is zero. For f=1, detection is exactly k/N.",
+      "explicit_domain": "The intended discrete domain is N>0, integers 0<=f<=N and 0<=k<=N.",
+      "does_not_establish": [
+        "Binding of the actual protocol commitment",
+        "Unbiased challenge generation or honest-verifier availability",
+        "Detection of an internally consistent but physically unexecuted transcript",
+        "Model utility, user authenticity or Sybil resistance"
+      ]
+    },
+    "economic": {
+      "status": "ALGEBRA_CORRECT_IN_THE_NARROW_MODEL",
+      "reasoning": "Subtracting honest R-C_h from cheating (1-p)R-C_c-pS yields C_h-C_c-p(R+S). The strict inequality makes that particular fixed strategy strictly worse in risk-neutral expectation.",
+      "implicit_model_conditions": [
+        "Honest completion receives R and suffers no false punishment in this comparison.",
+        "C_c is the fixed cheating strategy's total expected cost; if costs depend on detection, that dependence must be included in C_c.",
+        "S is actually collectible and no external sabotage benefit is included."
+      ],
+      "does_not_establish": "Equilibrium, validator availability, security against all adaptive strategies, uncollectible penalties or profitable external attacks."
+    },
+    "external_source_limit": "The cited Gensyn cost statements and paper abstracts remain the report author's attributed source claims, not independent reproduction or full-paper validation by this mathematical review."
+  },
+  "execution": {
+    "cargo": "NOT_RUN",
+    "rust": "NOT_RUN",
+    "models": "NOT_RUN",
+    "check_scripts": "NOT_RUN_BY_REVIEWER",
+    "proof": "MANUAL_ALGEBRA_AND_SOURCE_READING",
+    "files": "READ_ONLY_HASH_AND_IDENTITY_VERIFICATION"
+  }
+}

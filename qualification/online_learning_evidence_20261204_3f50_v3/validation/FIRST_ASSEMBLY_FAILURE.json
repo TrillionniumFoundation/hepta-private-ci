@@ -1,0 +1,15 @@
+{
+  "schema": "report-assembly-failure-v1",
+  "command": [
+    "python3",
+    "scripts/format.py",
+    "--base",
+    "711ba048245abc155c33ac3ecb7c722f179771da"
+  ],
+  "exit_code": 1,
+  "reason": "Immutable archived Rust source snapshots still ended with .rs and were selected by original formatter; rustfmt executable absent on primary.",
+  "rustfmt_executed": false,
+  "all_109_observed_file_hashes_unchanged": true,
+  "new_commit_or_ref_created": false,
+  "resolution": "Retain failure; present source snapshots as explicit .rs.source.txt data with original-path mapping. Actual candidate or native workspace files remain untouched."
+}

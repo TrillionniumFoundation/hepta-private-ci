@@ -1,0 +1,150 @@
+{
+  "actual_source_input_count": 3699,
+  "candidate_path_count": 22,
+  "fix_and_final_fmt": "NOT_RUN_REQUIRED_HISTORY_GATE_FAILED",
+  "full_readback": {
+    "bytes": 55787,
+    "path": "/tmp/hepta-native-control-3f50/memory-canonical-id-memo-native-control-v1/ACTUAL_GATES_READBACK.json",
+    "sha256": "f8945cf8312c09e803bf4d69b9d1843f5c041dce8d28af3518d2163459fdcf20"
+  },
+  "history": {
+    "last_observed_phases": [
+      {
+        "elapsed_ns": 58241023486,
+        "iteration": 1,
+        "kind": "KG_HISTORY_PHASE",
+        "phase": "post_deletion_reopen_begin"
+      },
+      {
+        "elapsed_ns": 59171830137,
+        "iteration": 2,
+        "kind": "KG_HISTORY_PHASE",
+        "phase": "post_deletion_reopen_begin"
+      }
+    ],
+    "new_required_pass_count": 15,
+    "raw": {
+      "bytes": 91878,
+      "local_path": "/tmp/hepta-native-control-3f50/memory-canonical-id-memo-native-control-v1/HISTORY_STDERR.log",
+      "remote_path": "/home/qian-qi/hepta-memory-readback-replay-native-3f50-evidence-v1/26-memo-test-memory-history/stderr.log",
+      "sha256": "6f82e93dcf1014e51475352f4070363ba86645d0df7fcbee2edffa539e56b155"
+    }
+  },
+  "history_original_recipe_summary": {
+    "filtered_out": 309,
+    "nextest_seconds": 120.047,
+    "passed": 0,
+    "run": 1,
+    "timed_out": 1
+  },
+  "inference_boundary": "Expected-ID computation is locally reduced and actual memo hits observed. Neither gate success nor overall speedup is inferred; correction loop and other canonical work remain substantial, and runs on a shared host are not a controlled speed comparison.",
+  "packet_sha256": "571f72acf215655963c3f9fd79ffb727230d460ca3e26b9e5245c84969209598",
+  "phases": [
+    {
+      "cgroup_cpu_seconds": 2.03784,
+      "cgroup_throttled_seconds": 0.021876,
+      "child_cpu_seconds": 0.7503350000000001,
+      "controller_exit_code": 0,
+      "elapsed_seconds": 0.8017227770760655,
+      "job_id": "1a2408bf5a0-e37d-8ef7",
+      "log_sha256": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outer_command_timed_out": false,
+      "peak_memory_bytes": 53821440,
+      "phase": "fmt-initial",
+      "receipt_sha256": "27757910877924943c2da812b9fa73fcb54f3569628b15b7eed0f0801c9715f0",
+      "recipe_exit_code": 0,
+      "remaining_owned_processes": [],
+      "required_tests_verified": null,
+      "run_directory": "23-memo-fmt-initial",
+      "source_before_and_after": "12b539c64dff61dc905cdded418b7c4c9546d0edb66260f1e3ddd2975bfe6faf",
+      "summary_counts": null
+    },
+    {
+      "cgroup_cpu_seconds": 187.219215,
+      "cgroup_throttled_seconds": 293.701096,
+      "child_cpu_seconds": 185.083963,
+      "controller_exit_code": 0,
+      "elapsed_seconds": 208.7870219501201,
+      "job_id": "1a2408cb4c4-e37d-8f0a",
+      "log_sha256": {
+        "stderr.log": "9c816edaf6fac539d9077c893e2b7ff3a292e54567059c5d3eca6da6526b2a69",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outer_command_timed_out": false,
+      "peak_memory_bytes": 3062116352,
+      "phase": "test-memory-default",
+      "receipt_sha256": "aa592aafe624c9263e9a346b06da480c29ec62acbc642eb6e81867f2a9ad4c9d",
+      "recipe_exit_code": 0,
+      "remaining_owned_processes": [],
+      "required_tests_verified": true,
+      "run_directory": "24-memo-test-memory-default",
+      "source_before_and_after": "12b539c64dff61dc905cdded418b7c4c9546d0edb66260f1e3ddd2975bfe6faf",
+      "summary_counts": [
+        302,
+        302,
+        8
+      ]
+    },
+    {
+      "cgroup_cpu_seconds": 4.640896,
+      "cgroup_throttled_seconds": 0.048866,
+      "child_cpu_seconds": 3.324066,
+      "controller_exit_code": 0,
+      "elapsed_seconds": 4.612069197930396,
+      "job_id": "1a24093e8e4-e37d-8f9e",
+      "log_sha256": {
+        "stderr.log": "29cfc1d76d4efd5626ad29f2f308ec2a3989daccd6c81c1654729315bd89359b",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outer_command_timed_out": false,
+      "peak_memory_bytes": 369213440,
+      "phase": "test-memory-parents",
+      "receipt_sha256": "b967b5b5834d71c7a8b09d9f736acec15f541bff0fed43faa26d65a029cec7f4",
+      "recipe_exit_code": 0,
+      "remaining_owned_processes": [],
+      "required_tests_verified": true,
+      "run_directory": "25-memo-test-memory-parents",
+      "source_before_and_after": "12b539c64dff61dc905cdded418b7c4c9546d0edb66260f1e3ddd2975bfe6faf",
+      "summary_counts": [
+        2,
+        2,
+        308
+      ]
+    },
+    {
+      "cgroup_cpu_seconds": 115.876558,
+      "cgroup_throttled_seconds": 3.696477,
+      "child_cpu_seconds": 114.243055,
+      "controller_exit_code": 1,
+      "elapsed_seconds": 121.97166023496538,
+      "job_id": "1a240959765-e37d-8fc0",
+      "log_sha256": {
+        "stderr.log": "6f82e93dcf1014e51475352f4070363ba86645d0df7fcbee2edffa539e56b155",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outer_command_timed_out": false,
+      "peak_memory_bytes": 236765184,
+      "phase": "test-memory-history",
+      "receipt_sha256": "d60692711434bb734157a54f5f310c689e16a003c4f0cb3767e6bccc9abc8e14",
+      "recipe_exit_code": 100,
+      "remaining_owned_processes": [],
+      "required_tests_verified": false,
+      "run_directory": "26-memo-test-memory-history",
+      "source_before_and_after": "12b539c64dff61dc905cdded418b7c4c9546d0edb66260f1e3ddd2975bfe6faf",
+      "summary_counts": [
+        1,
+        0,
+        309
+      ]
+    }
+  ],
+  "schema": "memory-canonical-id-memo-actual-gates-readback-v1",
+  "source_digest": "12b539c64dff61dc905cdded418b7c4c9546d0edb66260f1e3ddd2975bfe6faf",
+  "source_identity_scope": "Native receipts all report the same before/after3699 digest; this readback independently checks retained receipts and full raw history log, not a new physical3699 scan.",
+  "status": "DEFAULT_AND_ORIGINAL_PARENTS_PASS_HISTORY_TIMEOUT_QUALIFICATION_OPEN",
+  "total_four_phase_cgroup_cpu_seconds": 309.77450899999997,
+  "total_four_phase_wall_seconds": 336.17247416009195
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "circuit-credit-exact-arithmetic-checks-v1",
+  "status": "PASS_ALL_STATED_LEMMAS",
+  "source_sha256": "d85043b1a81ab3ac23bb2dc22b3ff1eaee4c0242a34c4f9ebdb162da40f4fd78",
+  "audited_neuron_manifest_sha256": "3015c8e401b15a0f0f7e1689715bbe21f2bd8841f6d1a8f6017927c4ab52b4bd",
+  "cases": {
+    "hidden_coordinate_solve": {
+      "stationarity_exact": true,
+      "perturbation_identity_checks": 81,
+      "solution": [
+        [
+          "-25264/57761",
+          "63000/57761"
+        ],
+        [
+          "74512/57761",
+          "-55288/57761"
+        ]
+      ],
+      "objective": "170955/115522",
+      "naive_internal_target_counterexample": {
+        "old_loss": "0",
+        "new_loss": "1/2"
+      },
+      "scope": "fixed affine downstream operator G; no claim for changing or nonlinear downstream blocks"
+    },
+    "preservation_boundaries": {
+      "fixed_keys_preserved_exactly": true,
+      "key_drift_leak": "1/8",
+      "full_row_rank_preservation_allows_only_zero_update": true,
+      "q24_weight_rounding": {
+        "weights_q24": [
+          1,
+          0
+        ],
+        "features_q24": [
+          16777216,
+          33554432
+        ],
+        "ideal_change": "0",
+        "actual_head_score_change_q24": 1
+      },
+      "scope": "finite frozen key matrix; no universal knowledge or post-feature-change guarantee"
+    },
+    "projected_modulator_boundary": {
+      "groups": 9,
+      "modulators": 8,
+      "rank": 8,
+      "exact_broadcast_cases": 256,
+      "orthogonal_target": [
+        "-1/8",
+        "-1/8",
+        "-1/8",
+        "-1/8",
+        "-1/8",
+        "-1/8",
+        "-1/8",
+        "-1/8",
+        "1"
+      ],
+      "all_checked_nonzero_updates_increase_this_quadratic_loss": true,
+      "scope": "fixed projections, fixed eligibility, unclipped update; changing traces/maps can change the subspace"
+    },
+    "sparse_topk_boundary": {
+      "width": 5,
+      "top_k": 1,
+      "input_linf_difference_q24": 1,
+      "activation_linf_difference_q24": 16777216,
+      "finite_difference_gain": 16777216,
+      "scope": "source-bound selection equations, not execution of the Rust sparse_tick API"
+    }
+  },
+  "wall_seconds": 0.04591468299986445,
+  "process_cpu_seconds": 0.045914326000000005,
+  "process_peak_rss_kib_linux": 10368,
+  "model_calls": 0,
+  "gpu_work": 0,
+  "native_rust_tests": 0,
+  "limitations": [
+    "No trained-model efficacy, speedup or reward result is established.",
+    "Exact arithmetic examples verify equations under their stated assumptions.",
+    "Source-bound Q24 examples are independent arithmetic controls, not native qualifications."
+  ]
+}

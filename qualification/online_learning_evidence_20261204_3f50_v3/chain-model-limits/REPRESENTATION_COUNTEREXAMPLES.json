@@ -1,0 +1,91 @@
+{
+  "schema": "chain-feature-and-fixed-score-counterexamples-v1",
+  "fixed_main": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "feature_source_git_blob": "f2f877799b42c6b8d86c2cc7ee24192c203c83ed",
+  "feature_source_sha256": "9503b0282adb69b74ed0155763f887da63fb777efd79cbd74ed5575a6b895252",
+  "cases": [
+    {
+      "kind": "ordered_action_alias",
+      "inputs": [
+        "open close",
+        "close open"
+      ],
+      "input_sha256": [
+        "dfe6ca3271087ad8d05db854158a798dc10cf380daa2e1e31fd6db073a32b06e",
+        "a796baacdf1695be06bcd00dada281d3604bc513e91b5d5ecadba4c6f8dafc8b"
+      ],
+      "feature_le_i16_sha256": "29b06ea72c7d2064bdfd3921fb51ce34bf1749b68be9f3a03160a542cc839cd9",
+      "nonzero_features": [
+        [
+          35,
+          1
+        ],
+        [
+          49,
+          -1
+        ],
+        [
+          256,
+          8
+        ]
+      ],
+      "equal_all_257_coordinates": true
+    },
+    {
+      "kind": "count_clipping_alias",
+      "inputs": [
+        "open open open open open open open open",
+        "open open open open open open open open open"
+      ],
+      "input_sha256": [
+        "6cf10586f5d81395d25c602a16d0ee6c5d46bbe144823d07e99907ab6358e921",
+        "c974d2b6c865bd94ec6f9514ae2b300ba038af3cc643f7f9bb151e47a0667232"
+      ],
+      "feature_le_i16_sha256": "5eabcf6bdf6bf4071129b1cf0fadce1cf063c63c21156b3cbc13e4cef8ebfa2a",
+      "nonzero_features": [
+        [
+          35,
+          8
+        ],
+        [
+          256,
+          8
+        ]
+      ],
+      "equal_all_257_coordinates": true
+    },
+    {
+      "kind": "same_signed_hash_bucket",
+      "inputs": [
+        "token9",
+        "token10"
+      ],
+      "input_sha256": [
+        "2e5901c443d2bdeb6120d13d7ab3701238e655e38f88d7daca3ddc391a073b9f",
+        "2e2aaba981b52e7fc2ac2ea6005b52f7ef657592d2a7794a47a7d8e489f00f9e"
+      ],
+      "feature_le_i16_sha256": "ad547357acccef791184d3dc82ccf05c6363294f538abafb8b0c2314713fe6b0",
+      "nonzero_features": [
+        [
+          46,
+          1
+        ],
+        [
+          256,
+          8
+        ]
+      ],
+      "equal_all_257_coordinates": true
+    }
+  ],
+  "score_bound_combinations": 560,
+  "fixed_rows_25_control_19_max_strict_promotions": 6,
+  "hypothetical_balanced_opposite_first_action_labels_max_accuracy": "1/2",
+  "scope": "same feature vector is the only observation; same starting state; no raw-input side channel",
+  "native_executed": false,
+  "model_training_executed": false,
+  "original_rust_test_pass_claim": false,
+  "measured_model_utility_claim": false,
+  "wall_seconds": 0.0016025949989852961,
+  "cpu_seconds": 0.001600617999999998
+}

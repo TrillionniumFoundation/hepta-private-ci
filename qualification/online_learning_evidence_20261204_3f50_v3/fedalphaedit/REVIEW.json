@@ -1,0 +1,142 @@
+{
+  "citation_handoff": [
+    {
+      "supports": "Official README, especially TestB diagnostic-only and missing general-ability/multi-round harnesses. Root must independently open before using subagent web citation.",
+      "url": "https://github.com/soutasuga/FedAlphaEdit",
+      "web_refs": [
+        "turn382648249search0",
+        "turn831096886view2"
+      ]
+    },
+    {
+      "supports": "Exact fixed source of merge operator; fetched through GitHub connector and verified Git blob951ba9fa439b1aac6f96bd196aa114045ed93f15.",
+      "url": "https://github.com/soutasuga/FedAlphaEdit/blob/bc7eecab36c506cfad537cc31a1e083e48fe3cb4/CollabEdit/memit/nsmerge.py"
+    },
+    {
+      "supports": "Actual Adam/backward, base weights frozen, not BP-free target optimization.",
+      "url": "https://github.com/soutasuga/FedAlphaEdit/blob/bc7eecab36c506cfad537cc31a1e083e48fe3cb4/CollabEdit/memit/compute_z.py"
+    },
+    {
+      "supports": "Single-client roundtrip, TestB diagnostics and final verdict.",
+      "url": "https://github.com/soutasuga/FedAlphaEdit/blob/bc7eecab36c506cfad537cc31a1e083e48fe3cb4/CollabEdit/experiments/g2_unittest_oneshot.py"
+    }
+  ],
+  "commit": "bc7eecab36c506cfad537cc31a1e083e48fe3cb4",
+  "commit_date_verified": "2026-10-09T04:45:07Z",
+  "executed": {
+    "exact_fraction_illustrations": 4,
+    "gpu": false,
+    "model_or_tensor_library": false,
+    "native_or_cargo": false,
+    "original_repository_test": false,
+    "performance_or_quality_benchmark": false,
+    "receipt_sha256": "33c966fe942bbeaf605d416651eeaf92d99b3d116e401c09facfeb22bcdc1604",
+    "script_sha256": "74bf77562c366000bdba5cbb34d12a02365a20caaeb6a84491f4c2e5b27b329a",
+    "stdout_sha256": "e6e2af3b023ed9493127ab1a9efffd13e46aac9775d9803f5d9ade021c1ea779"
+  },
+  "findings": [
+    {
+      "finding": "One-shot common-base, common-coordinate, exact shared orthogonal P, beta>0, frozen identical key/residual blocks and consistently counted priors imply pooled-solve equivalence; beta is added once.",
+      "id": "F01",
+      "source": [
+        "CollabEdit/memit/nsmerge.py:43-60",
+        "CollabEdit/memit/alphaedit_collab.py:229-250"
+      ],
+      "status": "PROVED_WITH_EXPLICIT_CONDITIONS"
+    },
+    {
+      "example": "first-layer merge/global=-1/6; second layer=-4/19 versus -5/23; difference3/437",
+      "finding": "Sequential local layer edits recompute upper keys and current residuals on different local models. Same initial base/P/z alone does not give exact centralized equivalence.",
+      "id": "F02",
+      "source": [
+        "CollabEdit/memit/alphaedit_collab.py:209-249,283-289",
+        "CollabEdit/experiments/g2_singleRound.py:126-160"
+      ],
+      "status": "SOURCE_CONFIRMED_AND_EXACT_FINITE_DIMENSIONAL_COUNTEREXAMPLE"
+    },
+    {
+      "finding": "compute_z uses latent-gradient Adam/backward, including chunked path. Final weight solve is closed-form; full edit pipeline is not BP-free.",
+      "id": "F03",
+      "source": [
+        "CollabEdit/memit/compute_z.py:80-118,120-198",
+        "CollabEdit/memit/compute_z.py:_g0_compute_z_chunked"
+      ],
+      "status": "SOURCE_CONFIRMED"
+    },
+    {
+      "finding": "TestA merges one already-computed GLOBAL delta and compares to that same delta; arbitrary delta passes exact roundtrip. TestB is diagnostic-only. Wrong-beta negative control lacks a required same-input positive pair in the final verdict.",
+      "id": "F04",
+      "source": [
+        "CollabEdit/experiments/g2_unittest_oneshot.py:105-175"
+      ],
+      "status": "SOURCE_CONFIRMED_AND_ALGEBRAIC_SCOPE_LIMIT"
+    },
+    {
+      "finding": "Exact nullspace preserves finite frozen protected keys; thresholded covariance projection only bounds empirical squared perturbation. kl_leak is not output-probability KL.",
+      "id": "F05",
+      "source": [
+        "CollabEdit/memit/alphaedit_collab.py:100-121,292-318"
+      ],
+      "status": "CONDITIONAL_PROOF_NOT_GLOBAL_BEHAVIOR_GUARANTEE"
+    },
+    {
+      "finding": "Sequential single-process clients, dense p-by-p math, target optimization and evaluation remain. g0_mem provides CUDA-synchronized phase timing; g2 per-case time=0 and g1 collaborative time is last client. No complete measured quality/time comparison was reproduced.",
+      "id": "F06",
+      "source": [
+        "CollabEdit/experiments/g2_singleRound.py:126-216",
+        "CollabEdit/experiments/g1_singleRound.py",
+        "CollabEdit/util/g0_mem.py:37-78"
+      ],
+      "status": "SOURCE_CONFIRMED_COST_BOUNDARY"
+    },
+    {
+      "finding": "README names Wikipedia20220301.en; actual layer_stats.get_ds selects20200501.en. Cached run provenance remains unknown, not inferred from fallback.",
+      "id": "F07",
+      "source": [
+        "README.md:60-62",
+        "CollabEdit/rome/layer_stats.py:96-100"
+      ],
+      "status": "DEFINITE_DOCUMENTATION_COLD_PATH_MISMATCH"
+    },
+    {
+      "finding": "Reviewed P/z/template cache entrances lack actual full base/data/recipe identity authentication. Trusted experimental reuse is not proof of work by untrusted clients.",
+      "id": "F08",
+      "source": [
+        "CollabEdit/memit/alphaedit_collab.py:90-98,171-201",
+        "CollabEdit/experiments/g2_singleRound.py:112-113",
+        "CollabEdit/memit/memit_main.py:395-427"
+      ],
+      "status": "RESEARCH_CACHE_PROVENANCE_LIMIT"
+    }
+  ],
+  "open": [
+    "Primary paper full text/results",
+    "Actual model reproduction",
+    "Equal-quality full BP timing baseline",
+    "Real distributed communication",
+    "Multi-round dependency/rebase/withdrawal correctness",
+    "Heterogeneous model coordinate mapping",
+    "Untrusted local-computation validity",
+    "Useful-work economic settlement"
+  ],
+  "paper": {
+    "date_independently_verified": false,
+    "id": "2610.11033v1",
+    "limitation": "arXiv abs/v1, HTML/v1, PDF/v1 retrieval failed; official source and README inspected.",
+    "primary_full_text_read": false,
+    "requested_version_date": "2026-10-08"
+  },
+  "read_scope_limit": "Main named functions read fully; relevant blocks of larger g1_singleRound/memit_main/layer_stats read. Fourteen exact file contents retained; not a whole-repository security audit.",
+  "report": {
+    "bytes": 19499,
+    "path": "REVIEW.zh-CN.md",
+    "sha256": "624cf56c06709a750b684fa47697d5af380fe07926a179d7b691760f72da9a05"
+  },
+  "repository": "soutasuga/FedAlphaEdit",
+  "schema": "fedalphaedit-pinned-source-independent-review-v1",
+  "source_bytes": 113959,
+  "source_file_count": 14,
+  "source_pin_sha256": "0f2e8d49c442e6fe38355cd7a3f2e6599e1132b056f3b5a125b15c0e85ddde4f",
+  "status": "PINNED_SOURCE_AND_CONDITIONAL_PROOF_REVIEW_COMPLETE_NO_LLM_REPRODUCTION",
+  "tree": "0083a7dcef71cf821d5e8a38ca1e48cf32519aa4"
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "memory-borrowed-fact-independent-cell-source-review-v1",
+  "status": "SOURCE_ONLY_NO_REMAINING_STATIC_BLOCKER",
+  "reviewer": "/root/cell_audit",
+  "source_root": "/tmp/hepta-memory-borrowed-fact-digest-3f50-v1",
+  "source_manifest_sha256": "a286255d0af9c86e4b40f3ea44fc50a4ab5b4afcfda25658320799b24bf9d4a8",
+  "patch_size": 14324,
+  "patch_sha256": "57fc1150661782e5e7a43ba2a0b1c01421a62498b05f60e150ab4d01e05853e1",
+  "observed_sources": [
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_fact_set_digest.rs",
+      "size": 3051,
+      "sha256": "c4388b18edffbd3f8f992b53e1ca2cfed28de86282fc507d222d3a596caa570f",
+      "git_blob": "0abb9e4bf5f75d29b993677c3878ad0c4c6d3039",
+      "before_sha256": null
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_intelligence_writer.rs",
+      "size": 32182,
+      "sha256": "10e3ffde9366070df3c468eb19d585341dfa0b0fe6be9ccb31ddda9b6fa33bce",
+      "git_blob": "b3a0ceeb9bf3c053a992904f8326cb6523fa249e",
+      "before_sha256": "185f3e301e8d9ca21bfdd9b0598c8998871c8d88c28c6f45c60f0310d6159bf9"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_intelligence_writer_tests.rs",
+      "size": 26702,
+      "sha256": "4013b36f3d7ea90f8c053b625be89b85b84c201d047101f4749355fe4b02f823",
+      "git_blob": "abae2702c47fb03790ffa972fb12c720fb52f005",
+      "before_sha256": "d5a28519bf4253a86265368c4e6642e38223aec389edfb9e5dbfd6931fb953fe"
+    }
+  ],
+  "actual_dependency_references": [
+    {
+      "path": "/tmp/hepta-memory-borrowed-fact-digest-3f50-v1/evidence/actual-patched-sqlite/types__str.rs",
+      "size": 3128,
+      "sha256": "459080e07ea54dca5963dc25a44136816e7d3b5daf8d4293b4cf1ac9952a6227",
+      "git_blob": "05fa6742d6dc447684c2ef0d68a3ab0675d74119"
+    },
+    {
+      "path": "/tmp/hepta-memory-borrowed-fact-digest-3f50-v1/evidence/actual-patched-sqlite/src__row.rs",
+      "size": 2622,
+      "sha256": "33c5d694291c8e033b21966ce0cef569b8a15cb9a887f250482cd5ae6c85b4a3",
+      "git_blob": "53eeb92520fe54646ffdfd097f08580070e9d4fb"
+    },
+    {
+      "path": "/tmp/hepta-memory-borrowed-fact-digest-3f50-v1/evidence/actual-patched-sqlite/src__value.rs",
+      "size": 14026,
+      "sha256": "a8f8d542b0c58bd89f18c485863a96db56f4daf135d7b5e884966d2e64dc2d73",
+      "git_blob": "781dc7353a046942e979c61192da50b7f66a3379"
+    },
+    {
+      "path": "/tmp/hepta-memory-borrowed-fact-digest-3f50-v1/evidence/registry-reference/src__row.rs",
+      "size": 6941,
+      "sha256": "0529a1a6fac5a2c2e610c3ea6ebb265a307ec28d59d2bd29991d721fccfcdede",
+      "git_blob": "6077b9a640dd5f4e5da0a0648865e2b974fa3efd"
+    }
+  ],
+  "independent_checks": {
+    "full_patch_read": true,
+    "full_patch_reconstructed_from_actual_before_after_bytes": true,
+    "all_three_source_and_two_parent_sha_and_git_blobs_match": true,
+    "reexpanded_digest_body_byte_identical": true,
+    "unchanged_active_shapes_and_finish_suffix": true,
+    "original_tests_exact_after_removing_only_six_cold_reopen_lines": true,
+    "hard_coded_golden_digest_preserved": "8139a76f7892fe487fd9f05818ba28180e706bb1715d27b3b98b1e372305e91f"
+  },
+  "findings": [
+    "SqliteRow vectors own the duplicated SQLite values; loops borrow each row by reference. All field views and the digest comparison finish in the same synchronous loop body before the next reader.next().await. No borrowed field is stored in the memo or returned across a transaction.",
+    "The actual patched SQLite Decode<&str> uses text_borrowed with UTF-8 checking and lifetime tied to SqliteValueRef. Row::try_get still checks the column, compatible SQL type and Decode result. String and str have the same TEXT contract. Changed reads never use unchecked getters or reinterpret a borrowed TEXT column as a numeric value.",
+    "Entity array order is key/canonical_entity_id/entity_type/label; relation order is key/canonical_relation_id/from_key/from_id/to_key/to_id/relation. The private trait makes the existing owned write and borrowed verify call the same digest function. Header, framing, length encodings, order and finish are mechanically unchanged.",
+    "Declared counts, each stored ID against pure expected IDs, each source citation, nonnegative revisions, scope, stored digest and active-shape checks all remain. The SQL reader, bounded batching and transaction are outside this delta.",
+    "The existing hard-golden test now really closes and drops its old pool then reopens CognitiveStore for both original input permutations; its independent expected SHA and all old assertions remain. This is a meaningful defined test change, not an executed PASS."
+  ],
+  "limits": [
+    "No Cargo, rustfmt, test, native or model execution was performed by this review.",
+    "No runtime speedup or original 128/three-reopen/60-second history qualification is inferred. The prior memo timeout remains valid and open.",
+    "Borrowed field vectors still allocate and SQLx still materializes rows; this does not establish a total RSS bound or zero allocation.",
+    "A Rust compilation and the actual existing package/history gates remain required on the final formatted source."
+  ],
+  "source_mutated": false,
+  "native_executed": false
+}
