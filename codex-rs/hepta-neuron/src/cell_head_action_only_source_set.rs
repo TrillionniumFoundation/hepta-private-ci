@@ -3,6 +3,7 @@
 use std::collections::BTreeSet;
 use std::time::Instant;
 
+use super::CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1;
 use super::CellHeadActionOnlyStatisticsV1;
 use super::CellHeadEvaluationV1;
 use super::CellHeadFitReceiptV1;
@@ -15,8 +16,10 @@ use super::RowIdentity;
 use super::TargetChannels;
 use super::core::MomentView;
 use super::core::StatisticsObjective;
+use crate::CellActionHeadBindingV1;
 use crate::CellActionHeadTrainingSpecV1;
 use crate::CellHeadArtifactV1;
+use crate::CellScopeV1;
 use codex_hepta_types::Digest32;
 
 pub const CELL_HEAD_ACTION_ONLY_SOURCE_SET_PROFILE_V1: &str =
@@ -175,6 +178,42 @@ impl CellHeadActionOnlySourceSetV1 {
 
     pub fn digest(&self) -> Digest32 {
         self.moments().digest()
+    }
+
+    /// Check the complete original union, preserving the privately constructed
+    /// row-to-source assignment committed by this set. A new assignment is a
+    /// different context even when its aggregate moments happen to be equal.
+    /// This validates content only; the host must admit every original source.
+    pub(crate) fn validate_update_inputs(
+        &self,
+        binding: &CellActionHeadBindingV1,
+        head_scope: &CellScopeV1,
+        parent: &CellHeadArtifactV1,
+        samples: &[CellHeadFitSampleV1],
+    ) -> Result<(), CellHeadRidgeError> {
+        let first = &self.sources[0];
+        if first.parent != *parent.head()
+            || first.binding != *binding
+            || first.head_scope != *head_scope
+        {
+            return Err(CellHeadRidgeError::Binding);
+        }
+        crate::cell_head_ridge::validate_samples_for_targets(
+            parent.head(),
+            samples,
+            TargetChannels::ActionOnlyOneHot,
+        )?;
+        let mut rows: Vec<_> = samples
+            .iter()
+            .map(|sample| {
+                RowIdentity::from_sample(sample, CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1)
+            })
+            .collect();
+        rows.sort_by_key(|row| row.row_id.into_array());
+        if self.rows != rows {
+            return Err(CellHeadRidgeError::Samples);
+        }
+        Ok(())
     }
 
     /// Solve the union objective, adding the common parent's prior once. Value,
