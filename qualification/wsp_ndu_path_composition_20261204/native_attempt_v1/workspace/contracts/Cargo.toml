@@ -1,0 +1,23 @@
+[package]
+name = "codex-hepta-contracts"
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "codex_hepta_contracts"
+path = "../../source/codex-rs/hepta-contracts/src/lib.rs"
+doctest = false
+
+[features]
+default = []
+authbus-local-qualification = []
+
+[dependencies]
+ed25519-dalek = { workspace = true }
+rustix = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+zeroize = { workspace = true }
