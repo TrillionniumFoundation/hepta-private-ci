@@ -247,7 +247,7 @@ fn root_directory_and_actual_unprivileged_process_isolation() {
     let socket = runtime.path().join("issuer.sock");
     let response_dir = tempfile::Builder::new()
         .prefix("hepta-authority-client-")
-        .tempdir_in("/data")
+        .tempdir_in("/run")
         .unwrap();
     rustix::fs::chown(
         response_dir.path(),
