@@ -123,7 +123,10 @@ impl ReplayCacheV1 {
             },
         );
         self.expiries.insert((expires_unix_ms, key));
-        *self.credential_counts.entry(credential_scope).or_insert(0) += 1;
+        *self
+            .credential_counts
+            .entry(credential_scope)
+            .or_insert(/*default*/ 0) += 1;
         Ok(())
     }
 

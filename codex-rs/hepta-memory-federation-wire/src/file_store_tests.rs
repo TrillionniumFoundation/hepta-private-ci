@@ -14,7 +14,7 @@ use codex_hepta_types::StableId;
 use super::*;
 use crate::*;
 
-static NEXT_DIRECTORY: AtomicU64 = AtomicU64::new(0);
+static NEXT_DIRECTORY: AtomicU64 = AtomicU64::new(/*v*/ 0);
 const NOW: u64 = 8_000_000;
 const CHILD_EXIT: i32 = 73;
 
@@ -22,7 +22,7 @@ struct Directory(PathBuf);
 
 impl Directory {
     fn new() -> Self {
-        let nonce = NEXT_DIRECTORY.fetch_add(1, Ordering::Relaxed);
+        let nonce = NEXT_DIRECTORY.fetch_add(/*val*/ 1, Ordering::Relaxed);
         let path = std::env::temp_dir().join(format!(
             "hepta-federation-store-{}-{nonce}",
             std::process::id()
@@ -326,7 +326,7 @@ fn real_process_restart_preserves_host_replay_and_cancellation_fences() {
         .stderr(Stdio::inherit())
         .spawn()
         .expect("child process");
-    let deadline = Instant::now() + Duration::from_secs(20);
+    let deadline = Instant::now() + Duration::from_secs(/*secs*/ 20);
     let status = loop {
         if let Some(status) = child.try_wait().expect("observe child") {
             break status;
@@ -336,7 +336,7 @@ fn real_process_restart_preserves_host_replay_and_cancellation_fences() {
             let _ = child.wait();
             panic!("recovery fixture exceeded bounded process deadline");
         }
-        std::thread::sleep(Duration::from_millis(10));
+        std::thread::sleep(Duration::from_millis(/*millis*/ 10));
     };
     assert_eq!(status.code(), Some(CHILD_EXIT));
     let mut host = host(&directory.0, NOW + 3);

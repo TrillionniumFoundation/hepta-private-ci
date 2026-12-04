@@ -26,7 +26,7 @@ impl SequenceClock {
 
 impl FederationProductClockV1 for SequenceClock {
     fn now_unix_ms(&self) -> Result<u64, FederationProductErrorV1> {
-        Ok(self.next.fetch_add(4, Ordering::SeqCst))
+        Ok(self.next.fetch_add(/*val*/ 4, Ordering::SeqCst))
     }
 }
 
@@ -114,7 +114,7 @@ impl ScriptedClock {
     fn new(observations: Vec<u64>) -> Self {
         Self {
             observations,
-            next: std::sync::atomic::AtomicUsize::new(0),
+            next: std::sync::atomic::AtomicUsize::new(/*v*/ 0),
         }
     }
 }
@@ -122,7 +122,7 @@ impl ScriptedClock {
 impl FederationProductClockV1 for ScriptedClock {
     fn now_unix_ms(&self) -> Result<u64, FederationProductErrorV1> {
         self.observations
-            .get(self.next.fetch_add(1, Ordering::SeqCst))
+            .get(self.next.fetch_add(/*val*/ 1, Ordering::SeqCst))
             .copied()
             .ok_or(FederationProductErrorV1::ClockUnavailable)
     }
@@ -144,7 +144,7 @@ impl FederationProductExchangeV1 for UnavailableExchange {
         _request_packet: Vec<u8>,
         _deadline_unix_ms: u64,
     ) -> FederationProductExchangeFutureV1<'a> {
-        self.calls.fetch_add(1, Ordering::SeqCst);
+        self.calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
         Box::pin(std::future::ready(Err(
             FederationProductExchangeErrorV1::Unavailable,
         )))
@@ -154,7 +154,7 @@ impl FederationProductExchangeV1 for UnavailableExchange {
 #[test]
 fn preparation_crossing_deadline_never_enters_exchange() {
     let query = query();
-    let calls = Arc::new(AtomicU64::new(0));
+    let calls = Arc::new(AtomicU64::new(/*v*/ 0));
     let exchange = UnavailableExchange {
         profile_id: id("authenticated-channel-v1"),
         calls: Arc::clone(&calls),
@@ -184,7 +184,7 @@ fn preparation_crossing_deadline_never_enters_exchange() {
 
 #[test]
 fn preparation_clock_regression_never_enters_exchange() {
-    let calls = Arc::new(AtomicU64::new(0));
+    let calls = Arc::new(AtomicU64::new(/*v*/ 0));
     let exchange = UnavailableExchange {
         profile_id: id("authenticated-channel-v1"),
         calls: Arc::clone(&calls),
@@ -349,7 +349,7 @@ fn wrapped_client_can_reclaim_expired_attempts_without_any_exchange() {
     let mut client = client();
     let query = query();
     client.begin_query(&query, NOW + 1).expect("pending query");
-    let calls = Arc::new(AtomicU64::new(0));
+    let calls = Arc::new(AtomicU64::new(/*v*/ 0));
     let exchange = UnavailableExchange {
         profile_id: id("authenticated-channel-v1"),
         calls: Arc::clone(&calls),

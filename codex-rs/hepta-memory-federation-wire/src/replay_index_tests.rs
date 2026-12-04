@@ -38,7 +38,9 @@ fn check_indexes(cache: &ReplayCacheV1) {
     let mut counts = BTreeMap::new();
     let mut expiries = BTreeSet::new();
     for (key, entry) in &cache.entries {
-        *counts.entry(entry.credential_scope).or_insert(0) += 1;
+        *counts
+            .entry(entry.credential_scope)
+            .or_insert(/*default*/ 0) += 1;
         expiries.insert((entry.expires_unix_ms, *key));
     }
     assert_eq!(cache.credential_counts, counts);

@@ -57,7 +57,7 @@ struct Metrics {
 
 fn main() -> Result<(), Box<dyn Error>> {
     let output = std::env::args_os()
-        .nth(1)
+        .nth(/*n*/ 1)
         .map(PathBuf::from)
         .ok_or("usage: memory_federation_capacity_probe <output.json>")?;
     let local = sid("probe-local")?;
@@ -240,8 +240,10 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     let cancellation_total_nanos = nanos(cancellation_started.elapsed());
     let cancellation_count = attempts.len();
-    let cancellation_average_nanos =
-        cancellation_total_nanos / u64::try_from(cancellation_count).unwrap_or(u64::MAX).max(1);
+    let cancellation_average_nanos = cancellation_total_nanos
+        / u64::try_from(cancellation_count)
+            .unwrap_or(u64::MAX)
+            .max(/*other*/ 1);
 
     let encode_started = Instant::now();
     let snapshot = durable.snapshot_bytes()?;
@@ -287,7 +289,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         ],
     };
     let mut bytes = serde_json::to_vec_pretty(&metrics)?;
-    bytes.push(b'\n');
+    bytes.push(/*value*/ b'\n');
     if let Some(parent) = output.parent() {
         fs::create_dir_all(parent)?;
     }

@@ -159,7 +159,7 @@ fn decode_frame(payload: &[u8]) -> Result<AuthenticatedFederationFrameV1, Federa
 pub(crate) fn encode_message_into(message: &FederationWireMessageV1, bytes: &mut Vec<u8>) {
     match message {
         FederationWireMessageV1::Query(query) => {
-            bytes.push(1);
+            bytes.push(/*value*/ 1);
             push_id_infallible(bytes, &query.query_id);
             push_digest(bytes, query.query_binding_digest);
             push_digest(bytes, query.scope_digest);
@@ -168,7 +168,7 @@ pub(crate) fn encode_message_into(message: &FederationWireMessageV1, bytes: &mut
             bytes.extend_from_slice(&query.maximum_results.to_be_bytes());
         }
         FederationWireMessageV1::Response(response) => {
-            bytes.push(2);
+            bytes.push(/*value*/ 2);
             push_id_infallible(bytes, &response.query_id);
             push_digest(bytes, response.query_binding_digest);
             push_digest(bytes, response.response_digest);
@@ -177,7 +177,7 @@ pub(crate) fn encode_message_into(message: &FederationWireMessageV1, bytes: &mut
             bytes.push(u8::from(response.terminal_observed));
         }
         FederationWireMessageV1::Cancel(cancel) => {
-            bytes.push(3);
+            bytes.push(/*value*/ 3);
             push_id_infallible(bytes, &cancel.query_id);
             push_digest(bytes, cancel.query_binding_digest);
             push_id_infallible(bytes, &cancel.cancellation_id);
@@ -188,7 +188,7 @@ pub(crate) fn encode_message_into(message: &FederationWireMessageV1, bytes: &mut
             });
         }
         FederationWireMessageV1::CancelAck(ack) => {
-            bytes.push(4);
+            bytes.push(/*value*/ 4);
             push_id_infallible(bytes, &ack.query_id);
             push_digest(bytes, ack.query_binding_digest);
             push_id_infallible(bytes, &ack.cancellation_id);

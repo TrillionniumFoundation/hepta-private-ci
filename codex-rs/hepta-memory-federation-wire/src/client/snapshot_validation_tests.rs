@@ -263,9 +263,9 @@ fn outer_encoding_rejects_a_snapshot_that_the_bounded_store_cannot_reopen() {
     let mut attempts = BTreeMap::new();
     for slot in 0..capacity {
         let peer = slot / limits.attempt_per_peer_capacity;
-        let peer_id = id(&format!("peer-{peer:04}-{}", "p".repeat(118)));
-        let query_id = id(&format!("query-{slot:05}-{}", "q".repeat(116)));
-        let cancellation_id = id(&format!("cancel-{slot:05}-{}", "c".repeat(115)));
+        let peer_id = id(&format!("peer-{peer:04}-{}", "p".repeat(/*n*/ 118)));
+        let query_id = id(&format!("query-{slot:05}-{}", "q".repeat(/*n*/ 116)));
+        let cancellation_id = id(&format!("cancel-{slot:05}-{}", "c".repeat(/*n*/ 115)));
         let binding = Digest32::of_bytes(format!("binding-{slot}").as_bytes());
         recovery
             .record_verified_frame(*binding.as_array(), &peer_id, EXPIRES)

@@ -90,7 +90,7 @@ impl FederationAuthenticatedTransportV1 {
     }
 
     fn attestation_payload(&self) -> Result<Vec<u8>, FederationProductErrorV1> {
-        let mut payload = Vec::with_capacity(288);
+        let mut payload = Vec::with_capacity(/*capacity*/ 288);
         append_transport_component(&mut payload, FEDERATION_TRANSPORT_CONTEXT_DOMAIN)?;
         append_transport_component(&mut payload, self.local_peer_id.as_str().as_bytes())?;
         append_transport_component(&mut payload, self.peer_id.as_str().as_bytes())?;

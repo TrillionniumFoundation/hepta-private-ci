@@ -37,7 +37,7 @@ struct TestClock(Arc<AtomicUsize>);
 
 impl FederationProductClockV1 for TestClock {
     fn now_unix_ms(&self) -> Result<u64, FederationProductErrorV1> {
-        self.0.fetch_add(1, Ordering::SeqCst);
+        self.0.fetch_add(/*val*/ 1, Ordering::SeqCst);
         Ok(NOW + 1)
     }
 }
@@ -60,7 +60,7 @@ impl FederationProductExchangeV1 for GatedExchange {
         _request_packet: Vec<u8>,
         _deadline_unix_ms: u64,
     ) -> FederationProductExchangeFutureV1<'a> {
-        self.calls.fetch_add(1, Ordering::SeqCst);
+        self.calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
         Box::pin(std::future::poll_fn(move |_context| {
             if !self.ready.load(Ordering::SeqCst) {
                 return Poll::Pending;
@@ -142,11 +142,11 @@ fn adapter() -> TestAdapter {
         client,
         GatedExchange {
             profile: id("authenticated-channel-v1"),
-            calls: Arc::new(AtomicUsize::new(0)),
-            ready: Arc::new(AtomicBool::new(false)),
+            calls: Arc::new(AtomicUsize::new(/*v*/ 0)),
+            ready: Arc::new(AtomicBool::new(/*v*/ false)),
             response: Mutex::new(Some(response)),
         },
-        TestClock(Arc::new(AtomicUsize::new(0))),
+        TestClock(Arc::new(AtomicUsize::new(/*v*/ 0))),
     )
 }
 
@@ -182,7 +182,7 @@ fn busy_before_preparation_returns_without_dispatch_or_clock_observation() {
         let mut future = worker_adapter.send_once(&query);
         sender.send(poll_once(future.as_mut())).expect("send poll");
     });
-    let observed = receiver.recv_timeout(Duration::from_secs(2));
+    let observed = receiver.recv_timeout(Duration::from_secs(/*secs*/ 2));
     // Always release before joining so reverting try_lock yields a bounded
     // failing test rather than a deadlocked qualification runner.
     drop(owner);
@@ -221,12 +221,15 @@ fn busy_after_exchange_keeps_pending_intent_and_does_not_blindly_replay() {
             .expect("send completion poll");
     });
     started_receiver
-        .recv_timeout(Duration::from_secs(2))
+        .recv_timeout(Duration::from_secs(/*secs*/ 2))
         .expect("prepared before exchange completion");
     let owner = adapter.client.lock().expect("hold terminal owner");
-    adapter.transport.ready.store(true, Ordering::SeqCst);
+    adapter
+        .transport
+        .ready
+        .store(/*val*/ true, Ordering::SeqCst);
     resume_sender.send(()).expect("resume completion");
-    let observed = result_receiver.recv_timeout(Duration::from_secs(2));
+    let observed = result_receiver.recv_timeout(Duration::from_secs(/*secs*/ 2));
     drop(owner);
     worker.join().expect("worker");
     assert!(matches!(
