@@ -710,7 +710,8 @@ jobs:
             # Release-mode compile coverage must use one coherent native ABI
             # for target crates, proc macros, SQLite, and cryptographic code.
             bazel_wrapper_args+=(--windows-msvc-host-platform)
-            bazel_build_args+=(--platforms=//:windows_x86_64_msvc)
+            # Bound concurrent rustc processes to fit the hosted runner memory.
+            bazel_build_args+=(--platforms=//:windows_x86_64_msvc --jobs=2)
           fi
 
           bazel_target_lines="$(bash ./scripts/list-bazel-release-targets.sh)"
