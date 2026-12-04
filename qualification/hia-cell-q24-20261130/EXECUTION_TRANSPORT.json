@@ -1,0 +1,182 @@
+{
+  "schema": "hepta.research.cell-head-hia-transport.v1",
+  "host": "ai395",
+  "job_id": "1a22eaeca80-4d5a-206",
+  "idempotency_key": "hepta-hia-cell-q24-fixture-d965-20261130-ai395-v1",
+  "process_start_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-\"\n    ],\n    \"created_unix_ms\": 1796079536768,\n    \"cwd\": \"/tmp\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"ai395\",\n    \"id\": \"1a22eaeca80-4d5a-206\",\n    \"idempotency_key\": \"hepta-hia-cell-q24-fixture-d965-20261130-ai395-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a22eaeca80-4d5a-206\",\n    \"request_digest\": \"edab4e1f7ea9ecdffe52ef861eac00acdc0d8fa404d5bf4ae5d2513c49630066\",\n    \"request_fingerprint\": 17125867905182461151,\n    \"ssh_target\": \"ai395-lan\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a22eaeca80-4d5a-206\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a22eaeca80-4d5a-206\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "process_status_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796079547863,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a22eaeca80-4d5a-206\",\n  \"launch_nonce\": \"6329b6a8c8d473cf402d18c2e2520573\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1136,\n      \"stored\": 1136\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "stdout_read_attempt": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on ai395-lan failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 22"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "recovery": "Read complete regular evidence files with h_read_multiple_files; all 28 file hashes/sizes checked against original manifest. The failed stdout transport did not reexecute the process.",
+  "file_readback_complete": true,
+  "files": [
+    {
+      "name": "RESULT.json",
+      "sha256": "eeac5737d5c147f3a76be86625c2aced10b41906acfc47e7c8ddd99bb5f25879",
+      "bytes": 1093
+    },
+    {
+      "name": "MANIFEST.json",
+      "sha256": "14fcae5ad62e346846e5d33148d5c5f72ef452780942863d1e2bb9a9d37e87fa",
+      "bytes": 3087
+    },
+    {
+      "name": "CONTRACT_SOURCE_HASHES.json",
+      "sha256": "d87f6bb2441c3cce58098d87932e7c4dc54f21918eea819afd5b1dfe6ae6b8af",
+      "bytes": 268
+    },
+    {
+      "name": "PRIMARY_BUILD.json",
+      "sha256": "9b6d91e8ea9ba99df65b4cf5ed59b1062c482fbfe6011bfc31b81a272b4cbc1a",
+      "bytes": 5224
+    },
+    {
+      "name": "CANCELLATION_BUILD.json",
+      "sha256": "ca91400a17e1b9030eed60bc0d5f486e9e9fac45be971c9a01f6cfd6ca0ed8f9",
+      "bytes": 5201
+    },
+    {
+      "name": "REFUSAL_CONTROLS.json",
+      "sha256": "502f025a8cc5e9ba3200a1164eb5d6ba4b42572132991ee4dfb7cde9670623c6",
+      "bytes": 930
+    },
+    {
+      "name": "CANCELLATION_BINDING.json",
+      "sha256": "60d485f6c020f9e0b01925ad33807cb33985fd75fe339dac4eda15b6c44c9039",
+      "bytes": 849
+    },
+    {
+      "name": "CANCELLATION_HEAD.json",
+      "sha256": "23292c623663cbd1f14ecb86f94f63e2d4d0f7c6e47a9dc29e6e034c99e1c858",
+      "bytes": 368
+    },
+    {
+      "name": "CANCELLATION_NATIVE.json",
+      "sha256": "1fd90e23eb135087d400121a973152eb3e53cb45c9462bc4673a5c10b2a179b2",
+      "bytes": 1261
+    },
+    {
+      "name": "COMMANDS.json",
+      "sha256": "eb7a14a082bae18e8b874aeca94e4542f771f7501ab3de7a6824f282dde8856c",
+      "bytes": 2022
+    },
+    {
+      "name": "ENVIRONMENT.json",
+      "sha256": "bb4640a71c7d1fbb3a7756e54d1ebeee0f6fa59345d2284d5faffeee6dec446c",
+      "bytes": 258
+    },
+    {
+      "name": "LIVE_DISCOVERY.json",
+      "sha256": "7379f5973f1b2c258136ac014f103734c8dcf3616136427f9042ab1bbd4824e1",
+      "bytes": 28451
+    },
+    {
+      "name": "NEGATIVE_1.json",
+      "sha256": "4e21c5b7420d33b59180f9b9cb66628bab1e313308c72357ad3243baaf927974",
+      "bytes": 378
+    },
+    {
+      "name": "NEGATIVE_2.json",
+      "sha256": "7ebf501ac90e560e190900501c105f595097cd668379810020f60d65bd33e493",
+      "bytes": 379
+    },
+    {
+      "name": "NEGATIVE_3.json",
+      "sha256": "e875a0bf9e4d7c229bc955faa8ca4810480cb8d87f0accc3704e41f0d56cdffd",
+      "bytes": 388
+    },
+    {
+      "name": "NEGATIVE_4.json",
+      "sha256": "554025ec326f6da9b5b1beb4147fe8b1e8ea48cb46713b049fa83c4be1e50419",
+      "bytes": 389
+    },
+    {
+      "name": "NEGATIVE_5.json",
+      "sha256": "bbcd943bc6c5181d98111e6ce4361a9a8db02dbdcb85e9c5bde5b1c48e14d523",
+      "bytes": 380
+    },
+    {
+      "name": "NEGATIVE_6.json",
+      "sha256": "19ab2d660f45157862250a335954157df0a7e318140f8e8f1d3ba1f855fab9c5",
+      "bytes": 388
+    },
+    {
+      "name": "NEGATIVE_7.json",
+      "sha256": "18b84b510eae8a3042ddbffa2022cd322db1487e4768fdc40628d7a2bb1efccd",
+      "bytes": 379
+    },
+    {
+      "name": "PRIMARY_BINDING.json",
+      "sha256": "c709c271c9555057526528e24d81c6b529e2d29c3535c390aabc39bca13bae2c",
+      "bytes": 896
+    },
+    {
+      "name": "PRIMARY_HEAD.json",
+      "sha256": "36b9cdb46be75281f06ef73fe08958446285a5a3a3e7b8fb204ffef25f23335c",
+      "bytes": 426
+    },
+    {
+      "name": "PRIMARY_NATIVE.json",
+      "sha256": "c330e916d522d3b64d3ed7fb93aaf5fb5f6e63c50079c8b71352dfb6f4b55f5e",
+      "bytes": 9262
+    },
+    {
+      "name": "PROTOCOL.json",
+      "sha256": "1f1d21f9332a7eb628f6157d310adc57d35888def09ade821cfc11b7aff92a51",
+      "bytes": 5811
+    },
+    {
+      "name": "UPSTREAM_SOURCE_PINS.json",
+      "sha256": "cf75d48c052d811b1134f4366d3eafc0fd52e0bbb790fb287fd3e399ba10a851",
+      "bytes": 51609
+    },
+    {
+      "name": "cancellation.core.json",
+      "sha256": "6ac56eeda5ae1c880b34e74a2ffbc254d82b5b4158f643277f2d30c5e9006a12",
+      "bytes": 11126
+    },
+    {
+      "name": "compile_cell_head_hia.py",
+      "sha256": "9382ce40a316418eef0d62dac86cdb7ed8733b664f51ccf7a3e6257c950694ed",
+      "bytes": 9934
+    },
+    {
+      "name": "primary.core.json",
+      "sha256": "cdee3be2f9956d43f9114a3e852dc032a9919b9203d574be6d0cadbb7ec8104a",
+      "bytes": 14861
+    },
+    {
+      "name": "run_native.py",
+      "sha256": "2b7c962baf00b350403b82446445ba59be28cee4247e2cd45344d90ed9a04e84",
+      "bytes": 14392
+    }
+  ]
+}

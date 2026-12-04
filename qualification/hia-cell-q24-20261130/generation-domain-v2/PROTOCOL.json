@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.research.cell-head-generation-domain.v2",
+  "created_utc": "2026-11-30T23:10:55.666Z",
+  "original_evidence_commit": "96cdb647b89693ccee12a19131db91d91d88ebdb",
+  "identity_source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "revision": "b738c187016371a60165fdf82ca2a57112f5082a",
+    "path": "codex-rs/hepta-types/src/identity.rs",
+    "blob": "d57e5c9d0ebe8dced59c096a3586830d52e3df4f",
+    "rule": "Generation::new accepts 1..u64::MAX; zero returns IdentityError::Zero"
+  },
+  "change": "Only validate_head generation lower bound changes 0 to 1. Original 51/7/11 native results remain immutable; no new native execution.",
+  "inputs": {
+    "compile_cell_head_hia.py": {
+      "sha256": "9382ce40a316418eef0d62dac86cdb7ed8733b664f51ccf7a3e6257c950694ed",
+      "bytes": 9934
+    },
+    "PRIMARY_HEAD.json": {
+      "sha256": "36b9cdb46be75281f06ef73fe08958446285a5a3a3e7b8fb204ffef25f23335c",
+      "bytes": 426
+    },
+    "PRIMARY_BINDING.json": {
+      "sha256": "c709c271c9555057526528e24d81c6b529e2d29c3535c390aabc39bca13bae2c",
+      "bytes": 896
+    },
+    "PRIMARY_NATIVE.json": {
+      "sha256": "c330e916d522d3b64d3ed7fb93aaf5fb5f6e63c50079c8b71352dfb6f4b55f5e",
+      "bytes": 9262
+    },
+    "primary.core.json": {
+      "sha256": "cdee3be2f9956d43f9114a3e852dc032a9919b9203d574be6d0cadbb7ec8104a",
+      "bytes": 14861
+    },
+    "CANCELLATION_HEAD.json": {
+      "sha256": "23292c623663cbd1f14ecb86f94f63e2d4d0f7c6e47a9dc29e6e034c99e1c858",
+      "bytes": 368
+    },
+    "CANCELLATION_BINDING.json": {
+      "sha256": "60d485f6c020f9e0b01925ad33807cb33985fd75fe339dac4eda15b6c44c9039",
+      "bytes": 849
+    },
+    "CANCELLATION_NATIVE.json": {
+      "sha256": "1fd90e23eb135087d400121a973152eb3e53cb45c9462bc4673a5c10b2a179b2",
+      "bytes": 1261
+    },
+    "cancellation.core.json": {
+      "sha256": "6ac56eeda5ae1c880b34e74a2ffbc254d82b5b4158f643277f2d30c5e9006a12",
+      "bytes": 11126
+    }
+  },
+  "case_roster": [
+    "primary_codegen_and_archived_cardinality",
+    "cancellation_codegen_and_archived_cardinality",
+    "zero_generation_recomputed_digest_regression",
+    "generation_one",
+    "generation_u64_max",
+    "negative_generation",
+    "generation_above_u64",
+    "boolean_generation"
+  ],
+  "acceptance": "All eight fixed checks pass. Recompiled generation-7 Core JSON and binding equal original bytes, and all 51 archived observations have exact expected values and complete cardinality. Generation zero with a recomputed canonical digest passes old compiler and is refused by corrected compiler.",
+  "native_execution": false,
+  "rust_crate_execution": false,
+  "training": false,
+  "adoption": false
+}
