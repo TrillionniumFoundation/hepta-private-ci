@@ -1,0 +1,371 @@
+{
+  "current_six_cgroup_cpu_seconds": 859.077374,
+  "current_six_original_recipes": [
+    {
+      "cgroup_cpu_seconds": 2.755614,
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "memory_peak_bytes": 373014528,
+      "phase": "final-format",
+      "qualification_passed": true,
+      "receipt_sha256": "0abc6f43015c8efa7f91d12a9f683f3f32ca4a149258174393c7449343837fd4",
+      "recipe_exit_code": 0,
+      "recipe_seconds": 2.742136026965454,
+      "timed_out": false
+    },
+    {
+      "cgroup_cpu_seconds": 546.52346,
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--offline",
+        "--locked"
+      ],
+      "memory_peak_bytes": 2418409472,
+      "phase": "first-fix-failed",
+      "qualification_passed": false,
+      "receipt_sha256": "134a97c093688b6c38c1f59ee3882949e7fd5a2c8620e1129b77bab3c2d56190",
+      "recipe_exit_code": 143,
+      "recipe_seconds": 600.0521143968217,
+      "timed_out": true
+    },
+    {
+      "cgroup_cpu_seconds": 1.901882,
+      "command": [
+        "cargo",
+        "tree",
+        "-p",
+        "codex-cli",
+        "-p",
+        "codex-code-mode-host",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-core",
+        "-p",
+        "codex-app-server",
+        "-p",
+        "codex-extension-api",
+        "-p",
+        "codex-hepta-agent-protocol",
+        "-p",
+        "codex-hepta-agentd",
+        "--offline",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--prefix",
+        "none",
+        "--format",
+        "{p} features={f}",
+        "--edges",
+        "normal,build,dev"
+      ],
+      "memory_peak_bytes": 503386112,
+      "phase": "graph",
+      "qualification_passed": true,
+      "receipt_sha256": "086d271007e76ab9dfa5e03045f0f2a602eec9aa3b262848f09cd3213d6c0ccb",
+      "recipe_exit_code": 0,
+      "recipe_seconds": 3.117633453104645,
+      "timed_out": false
+    },
+    {
+      "cgroup_cpu_seconds": 2.707188,
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "memory_peak_bytes": 101138432,
+      "phase": "initial-format",
+      "qualification_passed": true,
+      "receipt_sha256": "cd792d649949da90132b6dc76117eeb88f47fb5a794e6203ceda62acb2e9d386",
+      "recipe_exit_code": 0,
+      "recipe_seconds": 3.0163623781409115,
+      "timed_out": false
+    },
+    {
+      "cgroup_cpu_seconds": 217.109079,
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--offline",
+        "--locked"
+      ],
+      "memory_peak_bytes": 2743484416,
+      "phase": "second-fix",
+      "qualification_passed": true,
+      "receipt_sha256": "740bb018149b857c7b2501b15945768435335aa1a52a55395aa497651c62f315",
+      "recipe_exit_code": 0,
+      "recipe_seconds": 231.48874367005192,
+      "timed_out": false
+    },
+    {
+      "cgroup_cpu_seconds": 88.080151,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--offline",
+        "--locked",
+        "--test-threads",
+        "2",
+        "--status-level",
+        "skip"
+      ],
+      "memory_peak_bytes": 3390218240,
+      "phase": "test-worker",
+      "qualification_passed": true,
+      "receipt_sha256": "4d9ca893b8294f040e32de3c7a881becbe4135ce9c745257fc2e1ef978390e80",
+      "recipe_exit_code": 0,
+      "recipe_seconds": 117.63490614900365,
+      "timed_out": false
+    }
+  ],
+  "current_six_recipe_seconds": 958.0518960740883,
+  "earlier_actual_observations": [
+    {
+      "cgroup_cpu_seconds": 601.482443,
+      "cgroup_throttled_seconds": 603.982082,
+      "command": [
+        "cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "-p",
+        "codex-code-mode-host",
+        "--bin",
+        "codex-code-mode-host"
+      ],
+      "controller_exit_code": null,
+      "memory_peak_bytes": 3446521856,
+      "origin": {
+        "archive_key": "binary-01-build-binaries",
+        "sha256": "21ff185468ede42144ba6f8759028b89d8ed7a7b362e1d3a368ee8fa37c4f312"
+      },
+      "original_failure_reclassified": false,
+      "phase": "binary-01-build-binaries",
+      "recipe_exit_code": -15,
+      "recipe_seconds": 600.0907674960326,
+      "runtime_job_wall_seconds_separate_scope": null,
+      "timed_out": true,
+      "unknown_reason": null
+    },
+    {
+      "cgroup_cpu_seconds": 601.356632,
+      "cgroup_throttled_seconds": 599.293168,
+      "command": [
+        "cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "-p",
+        "codex-code-mode-host",
+        "--bin",
+        "codex-code-mode-host"
+      ],
+      "controller_exit_code": null,
+      "memory_peak_bytes": 3818921984,
+      "origin": {
+        "archive_key": "binary-02-build-binaries-explicit-continuation",
+        "sha256": "5e580b618edb737603cc66e9611e1eadd5e39c51c88fd58441dc8008f0db3ba6"
+      },
+      "original_failure_reclassified": false,
+      "phase": "binary-02-build-binaries-explicit-continuation",
+      "recipe_exit_code": -15,
+      "recipe_seconds": 600.2496633208357,
+      "runtime_job_wall_seconds_separate_scope": null,
+      "timed_out": true,
+      "unknown_reason": null
+    },
+    {
+      "cgroup_cpu_seconds": 599.406609,
+      "cgroup_throttled_seconds": 593.351995,
+      "command": [
+        "cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "-p",
+        "codex-code-mode-host",
+        "--bin",
+        "codex-code-mode-host"
+      ],
+      "controller_exit_code": null,
+      "memory_peak_bytes": 4169170944,
+      "origin": {
+        "archive_key": "binary-03-build-binaries-explicit-continuation",
+        "sha256": "7657189382d2e1cfc3e26af273bec5c20b7b48f11ed85f1f0cdb8a70b953d50c"
+      },
+      "original_failure_reclassified": false,
+      "phase": "binary-03-build-binaries-explicit-continuation",
+      "recipe_exit_code": -15,
+      "recipe_seconds": 600.0734305700753,
+      "runtime_job_wall_seconds_separate_scope": null,
+      "timed_out": true,
+      "unknown_reason": null
+    },
+    {
+      "cgroup_cpu_seconds": null,
+      "cgroup_throttled_seconds": null,
+      "command": [
+        "cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "-p",
+        "codex-code-mode-host",
+        "--bin",
+        "codex-code-mode-host"
+      ],
+      "controller_exit_code": 1,
+      "memory_peak_bytes": null,
+      "origin": {
+        "archive_key": "fourth-binary-independent-readback",
+        "sha256": "7deb7c2b8965bc79f2108daf6cab623e72080198c32b17be4b99bc60b7b7784a"
+      },
+      "original_failure_reclassified": false,
+      "phase": "fourth-binary-independent-readback",
+      "recipe_exit_code": 0,
+      "recipe_seconds": null,
+      "runtime_job_wall_seconds_separate_scope": 347.936,
+      "timed_out": null,
+      "unknown_reason": "The original controller failed after successful source verification and before writing its receipt; unknown values are not fabricated."
+    },
+    {
+      "cgroup_cpu_seconds": 516.781001,
+      "cgroup_throttled_seconds": 501.093813,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--offline",
+        "--locked",
+        "--test-threads",
+        "2",
+        "--status-level",
+        "skip"
+      ],
+      "controller_exit_code": null,
+      "memory_peak_bytes": 4072906752,
+      "origin": {
+        "archive_key": "stable-id-compile-failure",
+        "sha256": "166b1a23c26f2d1d379772e24ed18da46dc3c022134bbd3fed7a91d65c7bcbcd"
+      },
+      "original_failure_reclassified": false,
+      "phase": "stable-id-compile-failure",
+      "recipe_exit_code": 101,
+      "recipe_seconds": 521.4216586779803,
+      "runtime_job_wall_seconds_separate_scope": null,
+      "timed_out": false,
+      "unknown_reason": null
+    },
+    {
+      "cgroup_cpu_seconds": 145.987562,
+      "cgroup_throttled_seconds": 524.739445,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--offline",
+        "--locked",
+        "--test-threads",
+        "2",
+        "--status-level",
+        "skip"
+      ],
+      "controller_exit_code": null,
+      "memory_peak_bytes": 4294967296,
+      "origin": {
+        "archive_key": "teacher-fixture-137-of-138-failure",
+        "sha256": "40f232052151318cb70cebaddcbdc55ecdf7ff3b40b9abff4f08a1fb0b78409a"
+      },
+      "original_failure_reclassified": false,
+      "phase": "teacher-fixture-137-of-138-failure",
+      "recipe_exit_code": 100,
+      "recipe_seconds": 160.29025811888278,
+      "runtime_job_wall_seconds_separate_scope": null,
+      "timed_out": false,
+      "unknown_reason": null
+    },
+    {
+      "cgroup_cpu_seconds": 598.844468,
+      "cgroup_throttled_seconds": 595.294688,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--status-level",
+        "skip"
+      ],
+      "controller_exit_code": null,
+      "memory_peak_bytes": 3252027392,
+      "origin": {
+        "container": "earlier/RETAINED_PROOF.json.gz.b64",
+        "decoded_gzip_sha256": "ef0afbe618c413b219ea6ae6e4ae4da645edb92081f5efd7de617d3d6fa52a1b",
+        "json_key": "original_worker_terminal",
+        "original_recorded_sha256": "4e4fa1b5a9df73848c238dc90c1ace298bd4404763444b55158421f3b97aa176"
+      },
+      "original_failure_reclassified": false,
+      "phase": "original-worker-600s-timeout",
+      "recipe_exit_code": 143,
+      "recipe_seconds": 600.1284232710022,
+      "runtime_job_wall_seconds_separate_scope": null,
+      "timed_out": true,
+      "unknown_reason": null
+    }
+  ],
+  "fourth_binary_exact_command_seconds_and_cgroup_usage": null,
+  "fourth_binary_wall_scope": "347.936 seconds covers runtime launch through terminal publication, including startup and post-command readback; it is not substituted for the missing command time.",
+  "known_cgroup_cpu_seconds_subtotal": 3922.936089,
+  "known_recipe_seconds_subtotal_including_failed_attempts": 4040.306097528897,
+  "memory_peaks_are_per_phase_not_summed": true,
+  "original_failures_never_relabelled_success": true,
+  "schema": "hepta.worker-publication-cost-ledger.v1",
+  "subtotals_are_not_whole_project_cost": true,
+  "unknown_or_not_aggregated": [
+    {
+      "scope": "Bazel metadata timeout and whole-workspace dependency failure",
+      "seconds": null,
+      "status": "failure retained by original provenance; precise original costs not yet recovered in this compact publication"
+    },
+    {
+      "scope": "Other preparation, metadata graph queries from earlier cycles, copies, source scans, formatter setup, readback, transport and packaging",
+      "seconds": null,
+      "status": "outside the explicitly enumerated recipe subtotal; not assumed zero"
+    },
+    {
+      "scope": "Wall time awaiting locks, cache reuse and share of existing binary artifact cost attributable to these 138 tests",
+      "seconds": null,
+      "status": "not independently attributable from this evidence"
+    }
+  ]
+}

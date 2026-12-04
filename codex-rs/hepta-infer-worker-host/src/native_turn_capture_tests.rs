@@ -1,5 +1,10 @@
 use super::*;
 
+#[path = "native_passive_output_tests.rs"]
+mod passive_tests;
+#[path = "native_teacher_capture_tests.rs"]
+mod teacher_tests;
+
 fn config() -> NativeWorkerConfig {
     NativeWorkerConfig {
         agentd_socket: std::env::temp_dir().join("native-capture-control.sock"),
@@ -54,6 +59,9 @@ fn pending() -> (PendingNativeTurn, NativeRunOutput) {
             payload,
             binding,
             event,
+            teacher_answer: None,
+            passive_answer: None,
+            plain_without_cognitive_context: false,
         },
         output,
     )

@@ -884,6 +884,7 @@ async fn write_stdin_does_not_expose_default_pre_tool_use_payload() {
 #[test]
 fn post_tool_use_feedback_output_keeps_code_mode_result_typed() {
     let result = AnyToolResult {
+        tool_capture: None,
         call_id: "call-1".to_string(),
         payload: ToolPayload::Function {
             arguments: "{}".to_string(),
@@ -911,6 +912,7 @@ fn post_tool_use_feedback_output_keeps_code_mode_result_typed() {
     );
 
     let result = AnyToolResult {
+        tool_capture: None,
         call_id: "call-1".to_string(),
         payload: ToolPayload::Function {
             arguments: "{}".to_string(),

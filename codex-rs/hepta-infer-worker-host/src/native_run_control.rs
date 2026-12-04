@@ -104,6 +104,9 @@ impl AppServerModelDriver {
                 &self.config.agentd_socket,
                 self.config.timeout.as_millis(),
                 intelligence,
+                self.observation_owner
+                    .as_ref()
+                    .and_then(|owner| owner.teacher_profile()),
             )?,
         };
         let record = control.reserve_native(request, admission.maximum_in_flight)?;
@@ -123,10 +126,12 @@ impl AppServerModelDriver {
                 .as_ref()
                 .filter(|output| output.terminal_observed)
             {
+                self.capture_material_after_settle(control, &record.request.request_id)?;
                 return Ok(output.clone());
             }
             if let Some(reconciled) = self.reconcile_existing(&record, &prompt).await? {
                 let settled = control.settle_native(&record.request.request_id, reconciled)?;
+                self.capture_material_after_settle(control, &record.request.request_id)?;
                 return settled.observation.ok_or_else(|| {
                     "durable reconciliation omitted its normalized observation".into()
                 });
@@ -183,6 +188,7 @@ impl AppServerModelDriver {
                 if let (Some(owner), Some(pending)) = (&self.observation_owner, pending_capture) {
                     owner.publish(&self.config, &request_id, pending, &output)?;
                 }
+                self.capture_material_after_settle(control, &request_id)?;
                 Ok(output)
             }
             Err(error) => {
@@ -193,6 +199,14 @@ impl AppServerModelDriver {
                     // Only Reserved proves turn/start could not have happened.
                     let reason: String = error.to_string().chars().take(1024).collect();
                     control.stop_native_before_dispatch(&request_id, reason)?;
+                }
+                if let Err(material_error) =
+                    self.capture_material_after_settle(control, &request_id)
+                {
+                    return Err(format!(
+                        "{error}; material finalization unavailable: {material_error}"
+                    )
+                    .into());
                 }
                 Err(error)
             }
@@ -206,6 +220,7 @@ fn native_source_payload_digest(
     socket: &std::path::Path,
     timeout_ms: u128,
     intelligence: Option<&NativeIntelligenceRunBinding>,
+    teacher_profile: Option<&super::NativeTeacherProfileV1>,
 ) -> Result<String> {
     let bytes = match intelligence {
         None => serde_json::to_vec(&(
@@ -227,7 +242,15 @@ fn native_source_payload_digest(
             &binding.envelope_digest,
         ))?,
     };
-    Ok(digest(&bytes))
+    let original = digest(&bytes);
+    match teacher_profile {
+        None => Ok(original),
+        Some(profile) => Ok(digest(&serde_json::to_vec(&(
+            "hepta.native-teacher-request.v1",
+            original,
+            profile.digest().to_string(),
+        ))?)),
+    }
 }
 
 pub(super) fn digest(bytes: &[u8]) -> String {

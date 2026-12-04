@@ -1,0 +1,1879 @@
+{
+  "actual_changes": {
+    "added_paths": [
+      "codex-rs/target/nextest/local/junit.xml"
+    ],
+    "changed_paths": [],
+    "missing_paths": []
+  },
+  "actual_local_closure_sha256": null,
+  "automatic_continuation": false,
+  "bazel_timeout_preserved": true,
+  "binary_build_input_digest": "64d1d7223b947b91a1ef27593aa379d599bb93ba6f154cb87f4204d63073801c",
+  "binary_build_receipt_sha256": "7deb7c2b8965bc79f2108daf6cab623e72080198c32b17be4b99bc60b7b7784a",
+  "cgroup_after": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 95997916\nuser_usec 83377017\nsystem_usec 12620898\nnice_usec 83708000\ncore_sched.force_idle_usec 0\nnr_periods 1413\nnr_throttled 412\nthrottled_usec 115529167\nnr_bursts 0\nburst_usec 0",
+    "memory.current": "1214144512",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "4294967296",
+    "memory.peak": "3390218240"
+  },
+  "cgroup_after_readback_error": null,
+  "cgroup_before": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 7917765\nuser_usec 6305771\nsystem_usec 1611993\nnice_usec 6208000\ncore_sched.force_idle_usec 0\nnr_periods 236\nnr_throttled 4\nthrottled_usec 2199\nnr_bursts 0\nburst_usec 0",
+    "memory.current": "189587456",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "4294967296",
+    "memory.peak": "192978944"
+  },
+  "child_system_cpu_seconds": 10.749865,
+  "child_user_cpu_seconds": 76.866414,
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "--offline",
+    "--locked",
+    "--test-threads",
+    "2",
+    "--status-level",
+    "skip"
+  ],
+  "command_seconds": 117.63490614900365,
+  "command_terminal_sha256": "9b7878445e18d9929b1cae492d92030539fea3450e933fd08e2582fc19fb89d6",
+  "complete_worker_qualification_passed": true,
+  "configured_junit_artifact": {
+    "count": 138,
+    "identity": {
+      "git_blob": "64a4008571f9576e055865d08aea15a41ea247d5",
+      "git_mode": "100644",
+      "sha256": "14e6fb4809994390a073a6697cdbbdf98f615b713bdecbb7e83be09548bbb91b",
+      "size": 32531
+    },
+    "mode": "0o600",
+    "nlink": 1,
+    "only_configured_single_path_classified": true,
+    "pairs_sha256": "29986b682d47821644f2fc190daa6448a27fe66897f3137c82f57f91d883e4ef",
+    "path": "codex-rs/target/nextest/local/junit.xml",
+    "profile": "local",
+    "raw_and_xml_unique_pairs_equal": true,
+    "run_id": "7ecdb2c8-d27c-4254-ab17-b0c2e0e78985",
+    "suites": {
+      "codex-hepta-infer-worker-host": 129,
+      "codex-hepta-infer-worker-host::bin/hepta-infer-worker": 4,
+      "codex-hepta-infer-worker-host::final_use_process": 1,
+      "codex-hepta-infer-worker-host::runtime_codex_crash_matrix": 4
+    },
+    "target_glob_excluded": false,
+    "xml_seconds": "69.042"
+  },
+  "controller_sha256": "97017dd370a75a171dc60dd9a7b657cd70e91254f8e61c60e1d3d5b7a5656ed6",
+  "deadline_seconds": 600,
+  "derived_baseline_head_tree": [
+    "0a35b18f06d8e99b93ffc6c8861a2309182eb926",
+    "da3f39baef03ff0eb267038418c6cb4d8985760c"
+  ],
+  "environment": {
+    "CARGO_BIN_EXE_codex": "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/codex",
+    "CARGO_BIN_EXE_codex-code-mode-host": "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/codex-code-mode-host",
+    "CARGO_BIN_EXE_codex_code_mode_host": "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/codex-code-mode-host",
+    "CARGO_BUILD_BUILD_DIR": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_BUILD_TARGET_DIR": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+    "CARGO_HOME": "/home/qian-qi/hepta-isolated-cargo-inputs-3f50-v2/cargo-home",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+    "CARGO_TERM_COLOR": "never",
+    "DOCS_RS": null,
+    "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/codex",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.elan/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/opt/gradle/current/bin:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/opt/android-sdk/build-tools/35.0.1:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+    "RUSTDOCFLAGS": null,
+    "RUSTFLAGS": null,
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "RUSTY_V8_ARCHIVE": "/home/qian-qi/hepta-v8-certified-release-archive-3f50-openai-tail-v1/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+    "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/hepta-v8-certified-binding-3f50-v1/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs",
+    "V8_FROM_SOURCE": null
+  },
+  "exit_code": 0,
+  "fresh_graph_receipt_sha256": "086d271007e76ab9dfa5e03045f0f2a602eec9aa3b262848f09cd3213d6c0ccb",
+  "generated_artifact_observations_after": {
+    "codex": {
+      "both_fds_and_paths_stable": true,
+      "elf_class": 64,
+      "elf_machine": "x86_64",
+      "exact_link_paths": [
+        "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/codex",
+        "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/deps/codex-5ed13a86a93d87c5"
+      ],
+      "link_count": 2,
+      "two_exact_paths_account_for_all_links": true,
+      "version": "2050:49972306:563911592:1796395504703176538:1796395505145161833"
+    },
+    "codex-code-mode-host": {
+      "both_fds_and_paths_stable": true,
+      "elf_class": 64,
+      "elf_machine": "x86_64",
+      "exact_link_paths": [
+        "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/codex-code-mode-host",
+        "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/deps/codex_code_mode_host-e96e94fbed58c3ea"
+      ],
+      "link_count": 2,
+      "two_exact_paths_account_for_all_links": true,
+      "version": "2050:49972346:120702384:1796395464811504176:1796395465118493956"
+    }
+  },
+  "generated_artifact_observations_before": {
+    "codex": {
+      "both_fds_and_paths_stable": true,
+      "elf_class": 64,
+      "elf_machine": "x86_64",
+      "exact_link_paths": [
+        "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/codex",
+        "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/deps/codex-5ed13a86a93d87c5"
+      ],
+      "link_count": 2,
+      "two_exact_paths_account_for_all_links": true,
+      "version": "2050:49972306:563911592:1796395504703176538:1796395505145161833"
+    },
+    "codex-code-mode-host": {
+      "both_fds_and_paths_stable": true,
+      "elf_class": 64,
+      "elf_machine": "x86_64",
+      "exact_link_paths": [
+        "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/codex-code-mode-host",
+        "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/deps/codex_code_mode_host-e96e94fbed58c3ea"
+      ],
+      "link_count": 2,
+      "two_exact_paths_account_for_all_links": true,
+      "version": "2050:49972346:120702384:1796395464811504176:1796395465118493956"
+    }
+  },
+  "host_capacity_before": {
+    "logical_cpus": 48,
+    "mem_available_bytes": 78414966784
+  },
+  "input_manifest_after": {
+    "path": "/home/qian-qi/hepta-worker-teacher-profile-original-3f50-evidence-v1/03-test-worker-v2/inputs.after.json.gz",
+    "sha256": "a876b979845c5d55e8b1a3dd23e2d2eb01aba60981a7d593f4174be3546cae3f",
+    "size": 807279
+  },
+  "input_manifest_before": {
+    "path": "/home/qian-qi/hepta-worker-teacher-profile-original-3f50-evidence-v1/03-test-worker-v2/inputs.before.json.gz",
+    "sha256": "4a3beef45e4059c072dec40a0f1cc84ba4b3f74af8cbcbacdc0c69afa1f66f81",
+    "size": 807176
+  },
+  "logs": {
+    "stderr.log": {
+      "path": "/home/qian-qi/hepta-worker-teacher-profile-original-3f50-evidence-v1/03-test-worker-v2/stderr.log",
+      "sha256": "bdc72634acb97ec61c3f5615c1e8dac0f214f9ab7a317fca8f49080b9fd0282f",
+      "size": 73987
+    },
+    "stdout.log": {
+      "path": "/home/qian-qi/hepta-worker-teacher-profile-original-3f50-evidence-v1/03-test-worker-v2/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    }
+  },
+  "new_binary_build_claimed": false,
+  "normal_cargo_home_used": false,
+  "observed_precompile_io_stop": null,
+  "original_build_controller_failure_preserved": true,
+  "original_worker_failure_preserved": true,
+  "outer_timeout_seconds": 740,
+  "phase": "test-worker",
+  "phase_result": {
+    "complete_default_worker_zero_skip_gate_passed": true,
+    "distinct_pass_names": [
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::attachment_rejects_memory_overflow_without_mutation"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::capacity_is_fail_closed"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::detached_last_cell_releases_encoder"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::encoder_identity_includes_runtime_and_device"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::fanout_rejects_cross_device_cell"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::legacy_model_manifest_bridge_preserves_runtime_identity"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::logical_cell_scale_accounts_for_one_encoder_and_each_head"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::manifest_bridge_binds_base_weights_and_private_head"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::mismatched_shared_bytes_are_rejected"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::shared_encoder_loads_once_and_heads_fan_out"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "final_use_authorizer::tests::connected_issuer_peer_uid_must_match_configured_owner"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "final_use_authorizer::tests::endpoint_denial_updates_head_and_old_head_cannot_roll_back"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "final_use_authorizer::tests::exact_signed_grant_becomes_one_entry_verified_token"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "final_use_authorizer::tests::forged_grant_never_reaches_effect_entry"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "final_use_authorizer::tests::linux_issuer_process_pin_checks_each_field"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "final_use_authorizer::tests::linux_production_open_keeps_legacy_config_and_rejects_an_invalid_pin"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::batch_v1_receipts_are_individually_verified_without_single_backend_calls"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::dispatches_exactly_one_backend_batch_and_returns_ordered_outputs"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::driver_error_after_batch_dispatch_fences_worker_and_releases_slots"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::duplicate_and_payload_drift_fail_before_dispatch"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::incompatible_encoder_and_cancelled_request_fail_before_dispatch"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::malformed_driver_results_are_not_published_and_slots_are_released"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::rejects_token_budget_above_loaded_model_and_reservation"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::reordered_identical_head_outputs_are_rejected_as_payload_mismatch"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::reported_batch_transient_overgrant_fences_every_cell_after_dispatch"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::reported_multi_cell_cohort_memory_fences_before_publishing_any_row"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::whole_batch_output_floor_rejects_before_mutating_slots_or_dispatch"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::a_manifest_without_the_actual_head_catalog_is_not_loadable"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::actual_gated_cpu_batch_runs_independent_heads_and_does_not_fabricate_logits"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::failed_or_empty_legacy_batch_never_counts_as_completed_physical_work"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::failed_shared_arc_batch_does_not_increment_successful_physical_count"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::forbids_two_selected_head_revisions_for_one_cell"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::gated_driver_rejects_insufficient_resident_budget_before_sealing"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::immutable_digest_changes_with_cell_identity_or_learning_proposal"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::native_64_256_1024_4096_cell_gated_cpu_batches_preserve_isolation"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::q24_rounding_is_ties_to_even_in_both_directions"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::rejects_excess_capacity_and_stale_head_before_returning_output"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::shared_feature_arc_executes_two_distinct_cells_without_vec_materialization"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::wrong_cell_head_pair_never_falls_through_to_another_cells_tensor"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::public_q24_tests::archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::public_q24_tests::trained_linear_four_cell_parity_on_pinned_public_q24"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::shared_v2::tests::all_provenance_and_policy_controls_fail_closed"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::shared_v2::tests::batch_output_memory_floor_counts_each_cell_without_cloning_shared_input"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::shared_v2::tests::content_sha256_is_deduplicated_only_for_the_same_physical_arc"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::shared_v2::tests::post_dispatch_shared_transient_overgrant_or_overflow_poison_worker"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::shared_v2::tests::shared_arc_cohort_memory_fences_without_double_charging_input"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::shared_v2::tests::v3_observation_digest_retains_caller_and_cell_identity"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::shared_v2::tests::v3_payload_binds_each_caller_and_cell_identity"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::shared_v2::tests::zero_copy_shared_arc_and_cell_binding_are_in_digest"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::bounded_512d_neuron_request_retains_exact_receipt_semantics_after_move"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::executes_authenticated_neuron_feature_tuple_from_loaded_manifest"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::failed_post_load_cleanup_poison_worker_instead_of_leaking_authority"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::failed_unload_poison_worker_until_owner_reconciliation"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::invalid_loaded_handle_is_cleaned_up_without_leaking_model_owner"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::invalid_provider_observations_fence_without_reusing_the_backend"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::load_passes_aggregate_remaining_budget_and_cleans_up_overreport"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::loads_runs_and_unloads_exact_model_tuple"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::lost_driver_terminality_is_indeterminate"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::multi_model_resident_memory_cannot_exceed_total_worker_grant"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::neuron_feature_never_exposes_failed_driver_logits"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::neuron_feature_path_rejects_payload_drift_and_driver_identity_drift"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::neuron_feature_rejects_token_budget_without_backend_dispatch"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::neuron_feature_worker_projects_exact_inference_control_receipt"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::rejects_changed_tokenizer_model_or_payload_tuple"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::reported_single_feature_memory_fences_after_exceeding_the_grant"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::unknown_load_fences_but_known_capacity_rejection_allows_retry"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::unknown_single_request_fence_preserves_known_safe_rejections_and_terminals"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::unknown_single_request_fences_later_physical_calls"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::control::tests::changed_teacher_profile_conflicts_before_any_physical_replay"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::control::tests::intelligence_handoff_is_committed_to_native_admission_identity"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::control::tests::pre_dispatch_cancellation_and_connection_failure_release_without_usage_claims"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::control::tests::reopened_dispatch_and_completed_duplicate_never_connect_to_provider"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::control::tests::reopened_explicit_dispatch_rejection_never_connects_or_becomes_unknown"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::actual_usage_is_bound_monotonic_and_survives_terminal_failure"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::appended_reconciliation_reason_stays_within_durable_utf8_byte_limit"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::capture_tests::capture_rejects_changed_payload_identity_transport_and_terminal"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::capture_tests::passive_tests::passive_capture_is_opt_in_schema_free_and_counts_encoded_projection_bytes"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::capture_tests::passive_tests::passive_projection_requires_one_explicit_final_at_the_observed_terminal_cut"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::capture_tests::teacher_tests::schema_mismatch_and_added_message_capacity_refuse_capture"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::capture_tests::teacher_tests::teacher_profile_refuses_ambiguous_or_unbounded_action_spaces"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::capture_tests::teacher_tests::visible_label_requires_one_exact_completed_final_message"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::capture_tests::unsuccessful_settlement_and_capacity_never_publish_a_success_sample"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::cell_sample_tests::finite_cell_batch_uses_actual_parent_generation_and_preserves_lexical_collisions"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::cell_sample_tests::finite_cell_budget_retry_and_context_configuration_fail_closed_without_a_target"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::disconnect_event_lag_cancel_and_deadline_have_explicit_boundary_statuses"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::in_progress_is_not_a_terminal_observation"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::late_completed_cannot_upgrade_cancelled_or_timed_out_boundary"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::lexical_input_tests::lexical_default_off_source_binding_and_byte_limits_fail_closed"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::lexical_input_tests::lexical_order_loss_capacity_and_exact_retry_are_explicit"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::lexical_input_tests::lexical_utf8_bytes_have_two_explicit_q24_recipes_and_no_target"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::lost_turn_start_ack_reconciles_only_the_exact_in_progress_thread"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::native_turn_budget_cannot_be_extended_by_wall_clock_rollback"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::only_the_bound_turn_can_complete_the_native_request"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::output_is_observed_bounded_and_never_predeclares_success"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::owner_loss_stays_denied_after_interrupt_grace_observes_completed"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::owner_timeout_and_terminal_first_selection_cannot_authorize_success"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::passive_source_tests::real_passive_final_source_preserves_request_and_current_replay"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::success_requires_both_matching_completion_and_final_ready_owner"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::adversarial_backend_reordering_fails_closed_and_never_commits_metric"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::backend_output_extremes_fail_closed_without_metrics_ack"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::reference_worker_executes_exactly_one_batch_and_commits_metrics"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::rejects_generation_deadline_and_duplicate_reservations_before_backend"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::signed_batch_expiry_must_not_outlive_plan_deadline"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::snapshot_freeze_rejects_non_q24_features_and_accepts_exact_boundaries"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_attempt::tests::exact_typestate_path_binds_owner_and_terminal_identity"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_attempt::tests::owner_dispatch_drift_is_rejected_before_effect_entry"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_attempt::tests::pre_effect_abort_remains_definitively_unsent"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_attempt::tests::unknown_after_entry_is_quarantined_not_aborted"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_quarantine::tests::forged_binding_revision_and_signature_fail_closed"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_quarantine::tests::new_operation_must_be_distinct_and_one_shot"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_quarantine::tests::nonce_reuse_is_rejected_at_a_later_sequence"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_quarantine::tests::terminal_resolution_is_exactly_bound_and_single_use"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_quarantine::tests::unknown_fields_and_empty_evidence_are_rejected"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_thread_lifecycle::tests::connection_shutdown_is_a_bounded_cleanup_fallback"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_thread_lifecycle::tests::drop_classifies_unclosed_threads_by_effect_phase"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_thread_lifecycle::tests::explicit_unsubscribe_closes_without_orphan"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_thread_lifecycle::tests::terminal_and_cleanup_transitions_are_exact"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "tests::payload_drift_is_rejected"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "tests::revoked_lease_is_rejected"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "tests::terminal_success_requires_exact_authority_binding"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "tests::timeout_never_becomes_success"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "tests::token_limit_is_enforced"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "tests::unobserved_terminal_state_is_indeterminate"
+      ],
+      [
+        "codex-hepta-infer-worker-host::bin/hepta-infer-worker",
+        "cli::tests::complete_invocation_is_parsed_before_external_io"
+      ],
+      [
+        "codex-hepta-infer-worker-host::bin/hepta-infer-worker",
+        "cli::tests::every_partial_intelligence_group_is_rejected_before_external_io"
+      ],
+      [
+        "codex-hepta-infer-worker-host::bin/hepta-infer-worker",
+        "cli::tests::independent_context_and_intelligence_cannot_be_combined"
+      ],
+      [
+        "codex-hepta-infer-worker-host::bin/hepta-infer-worker",
+        "cli::tests::missing_required_arguments_and_invalid_flags_fail_during_parsing"
+      ],
+      [
+        "codex-hepta-infer-worker-host::final_use_process",
+        "linux_connected_peer_is_bound_before_and_after_grant_exchange"
+      ],
+      [
+        "codex-hepta-infer-worker-host::runtime_codex_crash_matrix",
+        "all_twenty_two_crash_windows_preserve_global_invariants"
+      ],
+      [
+        "codex-hepta-infer-worker-host::runtime_codex_crash_matrix",
+        "duplicate_owner_stale_revision_and_semantic_drift_do_not_mutate_state"
+      ],
+      [
+        "codex-hepta-infer-worker-host::runtime_codex_crash_matrix",
+        "effect_entry_destroys_abort_authority_and_allows_one_send_only"
+      ],
+      [
+        "codex-hepta-infer-worker-host::runtime_codex_crash_matrix",
+        "exact_cross_owner_abort_is_atomic_and_digest_bound"
+      ]
+    ],
+    "named_skip_lines": [],
+    "pass_records": [
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 1,
+        "name": "composition::tests::attachment_rejects_memory_overflow_without_mutation",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 2,
+        "name": "composition::tests::capacity_is_fail_closed",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 3,
+        "name": "composition::tests::encoder_identity_includes_runtime_and_device",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 4,
+        "name": "composition::tests::detached_last_cell_releases_encoder",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 5,
+        "name": "composition::tests::fanout_rejects_cross_device_cell",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 6,
+        "name": "composition::tests::legacy_model_manifest_bridge_preserves_runtime_identity",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 7,
+        "name": "composition::tests::manifest_bridge_binds_base_weights_and_private_head",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 8,
+        "name": "composition::tests::mismatched_shared_bytes_are_rejected",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 9,
+        "name": "composition::tests::logical_cell_scale_accounts_for_one_encoder_and_each_head",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 10,
+        "name": "composition::tests::shared_encoder_loads_once_and_heads_fan_out",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 11,
+        "name": "final_use_authorizer::tests::connected_issuer_peer_uid_must_match_configured_owner",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 12,
+        "name": "final_use_authorizer::tests::endpoint_denial_updates_head_and_old_head_cannot_roll_back",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 13,
+        "name": "final_use_authorizer::tests::exact_signed_grant_becomes_one_entry_verified_token",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 14,
+        "name": "final_use_authorizer::tests::linux_issuer_process_pin_checks_each_field",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 15,
+        "name": "final_use_authorizer::tests::forged_grant_never_reaches_effect_entry",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 16,
+        "name": "model_worker::batch::tests::batch_v1_receipts_are_individually_verified_without_single_backend_calls",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 17,
+        "name": "model_worker::batch::tests::dispatches_exactly_one_backend_batch_and_returns_ordered_outputs",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 18,
+        "name": "final_use_authorizer::tests::linux_production_open_keeps_legacy_config_and_rejects_an_invalid_pin",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 19,
+        "name": "model_worker::batch::tests::driver_error_after_batch_dispatch_fences_worker_and_releases_slots",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 20,
+        "name": "model_worker::batch::tests::duplicate_and_payload_drift_fail_before_dispatch",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 21,
+        "name": "model_worker::batch::tests::incompatible_encoder_and_cancelled_request_fail_before_dispatch",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 22,
+        "name": "model_worker::batch::tests::malformed_driver_results_are_not_published_and_slots_are_released",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 23,
+        "name": "model_worker::batch::tests::reordered_identical_head_outputs_are_rejected_as_payload_mismatch",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 24,
+        "name": "model_worker::batch::tests::rejects_token_budget_above_loaded_model_and_reservation",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 25,
+        "name": "model_worker::batch::tests::reported_batch_transient_overgrant_fences_every_cell_after_dispatch",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 26,
+        "name": "model_worker::batch::tests::reported_multi_cell_cohort_memory_fences_before_publishing_any_row",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 27,
+        "name": "model_worker::batch::tests::whole_batch_output_floor_rejects_before_mutating_slots_or_dispatch",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 28,
+        "name": "model_worker::gated_cpu::tests::a_manifest_without_the_actual_head_catalog_is_not_loadable",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 29,
+        "name": "model_worker::gated_cpu::tests::failed_or_empty_legacy_batch_never_counts_as_completed_physical_work",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 30,
+        "name": "model_worker::gated_cpu::tests::actual_gated_cpu_batch_runs_independent_heads_and_does_not_fabricate_logits",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 31,
+        "name": "model_worker::gated_cpu::tests::forbids_two_selected_head_revisions_for_one_cell",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 32,
+        "name": "model_worker::gated_cpu::tests::failed_shared_arc_batch_does_not_increment_successful_physical_count",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 33,
+        "name": "model_worker::gated_cpu::tests::gated_driver_rejects_insufficient_resident_budget_before_sealing",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 34,
+        "name": "model_worker::gated_cpu::tests::immutable_digest_changes_with_cell_identity_or_learning_proposal",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 35,
+        "name": "model_worker::gated_cpu::tests::q24_rounding_is_ties_to_even_in_both_directions",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 36,
+        "name": "model_worker::gated_cpu::tests::rejects_excess_capacity_and_stale_head_before_returning_output",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 37,
+        "name": "model_worker::gated_cpu::tests::shared_feature_arc_executes_two_distinct_cells_without_vec_materialization",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 38,
+        "name": "model_worker::gated_cpu::tests::wrong_cell_head_pair_never_falls_through_to_another_cells_tensor",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 39,
+        "name": "model_worker::public_q24_tests::archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 40,
+        "name": "model_worker::public_q24_tests::trained_linear_four_cell_parity_on_pinned_public_q24",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 41,
+        "name": "model_worker::shared_v2::tests::all_provenance_and_policy_controls_fail_closed",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 42,
+        "name": "model_worker::shared_v2::tests::batch_output_memory_floor_counts_each_cell_without_cloning_shared_input",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 43,
+        "name": "model_worker::shared_v2::tests::content_sha256_is_deduplicated_only_for_the_same_physical_arc",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 44,
+        "name": "model_worker::shared_v2::tests::post_dispatch_shared_transient_overgrant_or_overflow_poison_worker",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 45,
+        "name": "model_worker::shared_v2::tests::shared_arc_cohort_memory_fences_without_double_charging_input",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 46,
+        "name": "model_worker::shared_v2::tests::v3_observation_digest_retains_caller_and_cell_identity",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 47,
+        "name": "model_worker::shared_v2::tests::v3_payload_binds_each_caller_and_cell_identity",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 48,
+        "name": "model_worker::shared_v2::tests::zero_copy_shared_arc_and_cell_binding_are_in_digest",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 49,
+        "name": "model_worker::tests::bounded_512d_neuron_request_retains_exact_receipt_semantics_after_move",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 50,
+        "name": "model_worker::tests::executes_authenticated_neuron_feature_tuple_from_loaded_manifest",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 51,
+        "name": "model_worker::tests::failed_post_load_cleanup_poison_worker_instead_of_leaking_authority",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 52,
+        "name": "model_worker::tests::failed_unload_poison_worker_until_owner_reconciliation",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 53,
+        "name": "model_worker::tests::invalid_loaded_handle_is_cleaned_up_without_leaking_model_owner",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 54,
+        "name": "model_worker::tests::invalid_provider_observations_fence_without_reusing_the_backend",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 55,
+        "name": "model_worker::tests::load_passes_aggregate_remaining_budget_and_cleans_up_overreport",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 56,
+        "name": "model_worker::tests::loads_runs_and_unloads_exact_model_tuple",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 57,
+        "name": "model_worker::tests::lost_driver_terminality_is_indeterminate",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 58,
+        "name": "model_worker::tests::multi_model_resident_memory_cannot_exceed_total_worker_grant",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 59,
+        "name": "model_worker::tests::neuron_feature_never_exposes_failed_driver_logits",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 60,
+        "name": "model_worker::tests::neuron_feature_path_rejects_payload_drift_and_driver_identity_drift",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 61,
+        "name": "model_worker::tests::neuron_feature_rejects_token_budget_without_backend_dispatch",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 62,
+        "name": "model_worker::tests::neuron_feature_worker_projects_exact_inference_control_receipt",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 63,
+        "name": "model_worker::tests::rejects_changed_tokenizer_model_or_payload_tuple",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 64,
+        "name": "model_worker::tests::reported_single_feature_memory_fences_after_exceeding_the_grant",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 65,
+        "name": "model_worker::tests::unknown_load_fences_but_known_capacity_rejection_allows_retry",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 66,
+        "name": "model_worker::tests::unknown_single_request_fence_preserves_known_safe_rejections_and_terminals",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 67,
+        "name": "model_worker::tests::unknown_single_request_fences_later_physical_calls",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 68,
+        "name": "native_app_server::control::tests::changed_teacher_profile_conflicts_before_any_physical_replay",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 69,
+        "name": "native_app_server::control::tests::intelligence_handoff_is_committed_to_native_admission_identity",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 70,
+        "name": "native_app_server::control::tests::pre_dispatch_cancellation_and_connection_failure_release_without_usage_claims",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 71,
+        "name": "native_app_server::control::tests::reopened_dispatch_and_completed_duplicate_never_connect_to_provider",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 72,
+        "name": "native_app_server::control::tests::reopened_explicit_dispatch_rejection_never_connects_or_becomes_unknown",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 73,
+        "name": "native_app_server::tests::actual_usage_is_bound_monotonic_and_survives_terminal_failure",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 74,
+        "name": "native_app_server::tests::appended_reconciliation_reason_stays_within_durable_utf8_byte_limit",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 75,
+        "name": "native_app_server::tests::capture_tests::capture_rejects_changed_payload_identity_transport_and_terminal",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 76,
+        "name": "native_app_server::tests::capture_tests::passive_tests::passive_capture_is_opt_in_schema_free_and_counts_encoded_projection_bytes",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 77,
+        "name": "native_app_server::tests::capture_tests::passive_tests::passive_projection_requires_one_explicit_final_at_the_observed_terminal_cut",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 78,
+        "name": "native_app_server::tests::capture_tests::teacher_tests::schema_mismatch_and_added_message_capacity_refuse_capture",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 79,
+        "name": "native_app_server::tests::capture_tests::teacher_tests::teacher_profile_refuses_ambiguous_or_unbounded_action_spaces",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 80,
+        "name": "native_app_server::tests::capture_tests::teacher_tests::visible_label_requires_one_exact_completed_final_message",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 81,
+        "name": "native_app_server::tests::capture_tests::unsuccessful_settlement_and_capacity_never_publish_a_success_sample",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 82,
+        "name": "native_app_server::tests::cell_sample_tests::finite_cell_batch_uses_actual_parent_generation_and_preserves_lexical_collisions",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 83,
+        "name": "native_app_server::tests::cell_sample_tests::finite_cell_budget_retry_and_context_configuration_fail_closed_without_a_target",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 84,
+        "name": "native_app_server::tests::cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 85,
+        "name": "native_app_server::tests::disconnect_event_lag_cancel_and_deadline_have_explicit_boundary_statuses",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 86,
+        "name": "native_app_server::tests::final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 87,
+        "name": "native_app_server::tests::in_progress_is_not_a_terminal_observation",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 88,
+        "name": "native_app_server::tests::late_completed_cannot_upgrade_cancelled_or_timed_out_boundary",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 89,
+        "name": "native_app_server::tests::lexical_input_tests::lexical_default_off_source_binding_and_byte_limits_fail_closed",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 90,
+        "name": "native_app_server::tests::lexical_input_tests::lexical_order_loss_capacity_and_exact_retry_are_explicit",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 91,
+        "name": "native_app_server::tests::lexical_input_tests::lexical_utf8_bytes_have_two_explicit_q24_recipes_and_no_target",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 92,
+        "name": "native_app_server::tests::lost_turn_start_ack_reconciles_only_the_exact_in_progress_thread",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 93,
+        "name": "model_worker::gated_cpu::tests::native_64_256_1024_4096_cell_gated_cpu_batches_preserve_isolation",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 94,
+        "name": "native_app_server::tests::native_turn_budget_cannot_be_extended_by_wall_clock_rollback",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 95,
+        "name": "native_app_server::tests::only_the_bound_turn_can_complete_the_native_request",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 96,
+        "name": "native_app_server::tests::output_is_observed_bounded_and_never_predeclares_success",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 97,
+        "name": "native_app_server::tests::owner_loss_stays_denied_after_interrupt_grace_observes_completed",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 98,
+        "name": "native_app_server::tests::owner_timeout_and_terminal_first_selection_cannot_authorize_success",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 99,
+        "name": "native_app_server::tests::passive_source_tests::real_passive_final_source_preserves_request_and_current_replay",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 100,
+        "name": "native_app_server::tests::success_requires_both_matching_completion_and_final_ready_owner",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 101,
+        "name": "neuron_microbatch::tests::adversarial_backend_reordering_fails_closed_and_never_commits_metric",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 102,
+        "name": "neuron_microbatch::tests::backend_output_extremes_fail_closed_without_metrics_ack",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 103,
+        "name": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 104,
+        "name": "neuron_microbatch::tests::native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 105,
+        "name": "neuron_microbatch::tests::reference_worker_executes_exactly_one_batch_and_commits_metrics",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 106,
+        "name": "neuron_microbatch::tests::rejects_generation_deadline_and_duplicate_reservations_before_backend",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 107,
+        "name": "neuron_microbatch::tests::signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 108,
+        "name": "neuron_microbatch::tests::signed_batch_expiry_must_not_outlive_plan_deadline",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 109,
+        "name": "neuron_microbatch::tests::snapshot_freeze_rejects_non_q24_features_and_accepts_exact_boundaries",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 110,
+        "name": "runtime_codex_attempt::tests::exact_typestate_path_binds_owner_and_terminal_identity",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 111,
+        "name": "runtime_codex_attempt::tests::owner_dispatch_drift_is_rejected_before_effect_entry",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 112,
+        "name": "runtime_codex_attempt::tests::pre_effect_abort_remains_definitively_unsent",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 113,
+        "name": "runtime_codex_attempt::tests::unknown_after_entry_is_quarantined_not_aborted",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 114,
+        "name": "runtime_codex_quarantine::tests::forged_binding_revision_and_signature_fail_closed",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 115,
+        "name": "runtime_codex_quarantine::tests::new_operation_must_be_distinct_and_one_shot",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 116,
+        "name": "runtime_codex_quarantine::tests::nonce_reuse_is_rejected_at_a_later_sequence",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 117,
+        "name": "runtime_codex_quarantine::tests::terminal_resolution_is_exactly_bound_and_single_use",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 118,
+        "name": "runtime_codex_quarantine::tests::unknown_fields_and_empty_evidence_are_rejected",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 119,
+        "name": "runtime_codex_thread_lifecycle::tests::connection_shutdown_is_a_bounded_cleanup_fallback",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 120,
+        "name": "runtime_codex_thread_lifecycle::tests::drop_classifies_unclosed_threads_by_effect_phase",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 121,
+        "name": "runtime_codex_thread_lifecycle::tests::explicit_unsubscribe_closes_without_orphan",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 122,
+        "name": "runtime_codex_thread_lifecycle::tests::terminal_and_cleanup_transitions_are_exact",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 123,
+        "name": "tests::payload_drift_is_rejected",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 124,
+        "name": "tests::revoked_lease_is_rejected",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 125,
+        "name": "tests::terminal_success_requires_exact_authority_binding",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 126,
+        "name": "tests::timeout_never_becomes_success",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 127,
+        "name": "tests::token_limit_is_enforced",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 128,
+        "name": "tests::unobserved_terminal_state_is_indeterminate",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host::final_use_process",
+        "index": 129,
+        "name": "linux_connected_peer_is_bound_before_and_after_grant_exchange",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host::runtime_codex_crash_matrix",
+        "index": 130,
+        "name": "all_twenty_two_crash_windows_preserve_global_invariants",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host::runtime_codex_crash_matrix",
+        "index": 131,
+        "name": "duplicate_owner_stale_revision_and_semantic_drift_do_not_mutate_state",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host::runtime_codex_crash_matrix",
+        "index": 132,
+        "name": "effect_entry_destroys_abort_authority_and_allows_one_send_only",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host::runtime_codex_crash_matrix",
+        "index": 133,
+        "name": "exact_cross_owner_abort_is_atomic_and_digest_bound",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host::bin/hepta-infer-worker",
+        "index": 134,
+        "name": "cli::tests::complete_invocation_is_parsed_before_external_io",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host::bin/hepta-infer-worker",
+        "index": 135,
+        "name": "cli::tests::every_partial_intelligence_group_is_rejected_before_external_io",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host::bin/hepta-infer-worker",
+        "index": 136,
+        "name": "cli::tests::independent_context_and_intelligence_cannot_be_combined",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host::bin/hepta-infer-worker",
+        "index": 137,
+        "name": "cli::tests::missing_required_arguments_and_invalid_flags_fail_during_parsing",
+        "total": 138
+      },
+      {
+        "binary": "codex-hepta-infer-worker-host",
+        "index": 138,
+        "name": "neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend",
+        "total": 138
+      }
+    ],
+    "required_actual_matches": {
+      "changed_teacher_profile_conflicts_before_any_physical_replay": [
+        {
+          "binary": "codex-hepta-infer-worker-host",
+          "index": 68,
+          "name": "native_app_server::control::tests::changed_teacher_profile_conflicts_before_any_physical_replay",
+          "total": 138
+        }
+      ],
+      "finite_cell_batch_uses_actual_parent_generation_and_preserves_lexical_collisions": [
+        {
+          "binary": "codex-hepta-infer-worker-host",
+          "index": 82,
+          "name": "native_app_server::tests::cell_sample_tests::finite_cell_batch_uses_actual_parent_generation_and_preserves_lexical_collisions",
+          "total": 138
+        }
+      ],
+      "finite_cell_budget_retry_and_context_configuration_fail_closed_without_a_target": [
+        {
+          "binary": "codex-hepta-infer-worker-host",
+          "index": 83,
+          "name": "native_app_server::tests::cell_sample_tests::finite_cell_budget_retry_and_context_configuration_fail_closed_without_a_target",
+          "total": 138
+        }
+      ],
+      "lexical_default_off_source_binding_and_byte_limits_fail_closed": [
+        {
+          "binary": "codex-hepta-infer-worker-host",
+          "index": 89,
+          "name": "native_app_server::tests::lexical_input_tests::lexical_default_off_source_binding_and_byte_limits_fail_closed",
+          "total": 138
+        }
+      ],
+      "lexical_order_loss_capacity_and_exact_retry_are_explicit": [
+        {
+          "binary": "codex-hepta-infer-worker-host",
+          "index": 90,
+          "name": "native_app_server::tests::lexical_input_tests::lexical_order_loss_capacity_and_exact_retry_are_explicit",
+          "total": 138
+        }
+      ],
+      "lexical_utf8_bytes_have_two_explicit_q24_recipes_and_no_target": [
+        {
+          "binary": "codex-hepta-infer-worker-host",
+          "index": 91,
+          "name": "native_app_server::tests::lexical_input_tests::lexical_utf8_bytes_have_two_explicit_q24_recipes_and_no_target",
+          "total": 138
+        }
+      ],
+      "passive_capture_is_opt_in_schema_free_and_counts_encoded_projection_bytes": [
+        {
+          "binary": "codex-hepta-infer-worker-host",
+          "index": 76,
+          "name": "native_app_server::tests::capture_tests::passive_tests::passive_capture_is_opt_in_schema_free_and_counts_encoded_projection_bytes",
+          "total": 138
+        }
+      ],
+      "passive_projection_requires_one_explicit_final_at_the_observed_terminal_cut": [
+        {
+          "binary": "codex-hepta-infer-worker-host",
+          "index": 77,
+          "name": "native_app_server::tests::capture_tests::passive_tests::passive_projection_requires_one_explicit_final_at_the_observed_terminal_cut",
+          "total": 138
+        }
+      ],
+      "real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone": [
+        {
+          "binary": "codex-hepta-infer-worker-host",
+          "index": 103,
+          "name": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+          "total": 138
+        }
+      ],
+      "real_passive_final_source_preserves_request_and_current_replay": [
+        {
+          "binary": "codex-hepta-infer-worker-host",
+          "index": 99,
+          "name": "native_app_server::tests::passive_source_tests::real_passive_final_source_preserves_request_and_current_replay",
+          "total": 138
+        }
+      ],
+      "schema_mismatch_and_added_message_capacity_refuse_capture": [
+        {
+          "binary": "codex-hepta-infer-worker-host",
+          "index": 78,
+          "name": "native_app_server::tests::capture_tests::teacher_tests::schema_mismatch_and_added_message_capacity_refuse_capture",
+          "total": 138
+        }
+      ],
+      "teacher_profile_refuses_ambiguous_or_unbounded_action_spaces": [
+        {
+          "binary": "codex-hepta-infer-worker-host",
+          "index": 79,
+          "name": "native_app_server::tests::capture_tests::teacher_tests::teacher_profile_refuses_ambiguous_or_unbounded_action_spaces",
+          "total": 138
+        }
+      ],
+      "visible_label_requires_one_exact_completed_final_message": [
+        {
+          "binary": "codex-hepta-infer-worker-host",
+          "index": 80,
+          "name": "native_app_server::tests::capture_tests::teacher_tests::visible_label_requires_one_exact_completed_final_message",
+          "total": 138
+        }
+      ]
+    },
+    "required_test_functions": [
+      "changed_teacher_profile_conflicts_before_any_physical_replay",
+      "finite_cell_batch_uses_actual_parent_generation_and_preserves_lexical_collisions",
+      "finite_cell_budget_retry_and_context_configuration_fail_closed_without_a_target",
+      "lexical_default_off_source_binding_and_byte_limits_fail_closed",
+      "lexical_order_loss_capacity_and_exact_retry_are_explicit",
+      "lexical_utf8_bytes_have_two_explicit_q24_recipes_and_no_target",
+      "passive_capture_is_opt_in_schema_free_and_counts_encoded_projection_bytes",
+      "passive_projection_requires_one_explicit_final_at_the_observed_terminal_cut",
+      "real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+      "real_passive_final_source_preserves_request_and_current_replay",
+      "schema_mismatch_and_added_message_capacity_refuse_capture",
+      "teacher_profile_refuses_ambiguous_or_unbounded_action_spaces",
+      "visible_label_requires_one_exact_completed_final_message"
+    ],
+    "summary_counts": [
+      138,
+      138,
+      0
+    ],
+    "summary_occurrences": 1
+  },
+  "physical_input_count_after": 10271,
+  "physical_input_digest_after": "d34059a5d4b88d13ca5f0646cfb2be577204bbfe6aa81144d9384db45a174dcc",
+  "postcheck_errors": [],
+  "predecessor": {
+    "actual_local_roots_count": 194,
+    "fresh_graph_closure_sha256": "88782cb0d8c6f76cc884c223d25a1752e28d69f1653fd1c7f7426ba1f4cc04d4",
+    "fresh_graph_receipt_sha256": "086d271007e76ab9dfa5e03045f0f2a602eec9aa3b262848f09cd3213d6c0ccb",
+    "fresh_graph_stdout_sha256": "691a8ef09e060e2333b60bdb307afae91c40cae15bbe3bd89af1906ee07e8d8a",
+    "previous_receipt_sha256": "cd792d649949da90132b6dc76117eeb88f47fb5a794e6203ceda62acb2e9d386"
+  },
+  "provenance": {
+    "all_old_failures_preserved": true,
+    "ancestor_stable_id_provenance": {
+      "ancestor_normalized_provenance": {
+        "binary_build_input_digest": "64d1d7223b947b91a1ef27593aa379d599bb93ba6f154cb87f4204d63073801c",
+        "changed_package_dependency_order": [
+          "codex-app-server"
+        ],
+        "current_input_digest": "38943447190c67b057b69d88e162271cbf1c31f2b44fba7aff3873f2a327c3f0",
+        "exact_lock_bytes": 421173,
+        "new_binary_build_claimed": false,
+        "normalized_lock_sha256": "e3a0e98332ecd6b264de31162a470732c02e6315ca915070b373f171aa7a9218",
+        "old_build_and_worker_controller_failures_preserved": true,
+        "old_worker_readback_sha256": "0d163999c59362a2c0191c87a11a04e4fb2b1bf27dd05b9cbbd8519a73d9bca6",
+        "original_and_normalized_manifest_only_lock_diff": true,
+        "original_lock_sha256": "899f6cefeb8097787adbeff29c06dab2b6f1bf94c917fecfd4f3b723930461aa",
+        "package_records": 1529,
+        "retained_proof_sha256": "ef0afbe618c413b219ea6ae6e4ae4da645edb92081f5efd7de617d3d6fa52a1b",
+        "versions_sources_checksums_dependency_multisets_unchanged": true
+      },
+      "binary_build_input_digest": "64d1d7223b947b91a1ef27593aa379d599bb93ba6f154cb87f4204d63073801c",
+      "binary_dependency_union": {
+        "codex-cli": {
+          "reachable_package_names": 1239,
+          "worker_host_reachable": false
+        },
+        "codex-code-mode-host": {
+          "reachable_package_names": 699,
+          "worker_host_reachable": false
+        }
+      },
+      "binary_dependency_union_receipt_sha256": "b8e7a12a4b474a213721189a9824edd8b99368d685d455c4160f7c69e408e08b",
+      "binary_dependency_union_scope": "All lock edges unioned across every same-name package record; no feature/target pruning.",
+      "binary_dependency_union_script_sha256": "10aedd1ddd41a88a1453e525e02913453ffd6530430dfbc204e8fe27efaa85b8",
+      "changed_from_normalized_paths": [
+        "codex-rs/hepta-infer-worker-host/src/native_passive_output.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_teacher_capture.rs"
+      ],
+      "current_candidate_count": 102,
+      "current_candidate_manifest_sha256": "5fdd0aa8a6d63101c18db361176aa0ae2783b44f0b92e38081cfdd1d74ed90b1",
+      "current_input_digest": "5989b8b02a1343d9fe71a4e8e2896310f6829916423853a18ddec5fe419c3ecd",
+      "new_binary_build_claimed": false,
+      "normalized_ancestor_input_digest": "38943447190c67b057b69d88e162271cbf1c31f2b44fba7aff3873f2a327c3f0",
+      "original_failed_owned_processes_now": [],
+      "original_failed_receipt_sha256": "166b1a23c26f2d1d379772e24ed18da46dc3c022134bbd3fed7a91d65c7bcbcd",
+      "original_failed_recipe_exit_code": 101,
+      "original_failed_terminal_sha256": "6c27cffe9fad83a8d9e8fd6fad2fa340cc66261249302e9b6a3cc5fbca26a781",
+      "original_failed_tests_executed": 0,
+      "original_failure_reclassified": false,
+      "original_lock_ordering_and_all_old_failures_preserved": true,
+      "transition_job_id": "1a2420f4dfb-e37d-ab10",
+      "transition_manifest_after_sha256": "6055817d71329b42dbc86ea31dbbd2cc8690b0b60ad6c012ad2840ff71275761",
+      "transition_observed_terminal": "succeeded",
+      "transition_proof_sha256": "81e193ef2f92dbfda22004ea5785841b0fc25dfe52b8449235d4b348b21873fe",
+      "transition_ready_sha256": "bd51ff858f54ebb93cb863a8501c4666304552bf46d1bb251915f39b4b7fef1b",
+      "two_production_calls_only": true
+    },
+    "binary_build_input_digest": "64d1d7223b947b91a1ef27593aa379d599bb93ba6f154cb87f4204d63073801c",
+    "cfg_test_fixture_only": true,
+    "changed_from_stable_id_paths": [
+      "codex-rs/hepta-infer-worker-host/src/native_teacher_capture_tests.rs"
+    ],
+    "current_candidate_count": 102,
+    "current_candidate_manifest_sha256": "6cc3d7638c79baae07e30fe84905cad4de7e7fc1300e959101ee724ee6de9769",
+    "current_input_digest": "b6e52b4ae9309504937a93665798189be1158411a9185a540dea456a99496253",
+    "exact_old_generated_report_preserved": {
+      "destination": "/home/qian-qi/hepta-worker-teacher-profile-fixture-transition-3f50-evidence-v1/moved-generated/codex-rs/target/nextest/local/junit.xml",
+      "identity": {
+        "git_blob": "aaf2b6a179b67d2e4088ed4bcdc01f0640709c1d",
+        "git_mode": "100644",
+        "sha256": "53ac2ca6253627bcb1f79e93bd7a2db04a7ad00df109d3ee3c26db1f58c76b2f",
+        "size": 35627
+      },
+      "path": "codex-rs/target/nextest/local/junit.xml"
+    },
+    "new_binary_build_claimed": false,
+    "original_failed_owned_processes_now": [],
+    "original_failed_receipt_sha256": "40f232052151318cb70cebaddcbdc55ecdf7ff3b40b9abff4f08a1fb0b78409a",
+    "original_failed_recipe_exit_code": 100,
+    "original_failed_terminal_sha256": "9e37eef536fbf83280dbdc015b9c33b60e9079ea7470886eceef26ef3d075463",
+    "original_failed_test_counts": [
+      138,
+      137,
+      1,
+      0
+    ],
+    "original_failure_reclassified": false,
+    "original_remaining_process_record_count": 4,
+    "production_changed": false,
+    "sealed_original_phase_archive": {
+      "path": "/home/qian-qi/hepta-worker-teacher-profile-fixture-transition-3f50-evidence-v1/ORIGINAL_FAILED_PHASE.tar.xz",
+      "sha256": "275ac5c677a6602bab0c3d60068d909fdedfe98af9ab8fff9075ae19efde3c31",
+      "size": 1158200
+    },
+    "stable_id_ancestor_input_digest": "5989b8b02a1343d9fe71a4e8e2896310f6829916423853a18ddec5fe419c3ecd",
+    "transition_job_id": "1a2422f45bc-e37d-accb",
+    "transition_manifest_after_sha256": "4a3beef45e4059c072dec40a0f1cc84ba4b3f74af8cbcbacdc0c69afa1f66f81",
+    "transition_observed_terminal": "succeeded",
+    "transition_proof_sha256": "bad94c8ad673ebbd623b27178f7cd5f2227cef112d72ad13d7964238b55f13dc",
+    "transition_ready_sha256": "41de2596f585ef11b92839d96a5224698c6fa6035cbafae9515a9d6110f15013"
+  },
+  "qualification_passed": true,
+  "remaining_owned_processes": [],
+  "resource_limits": {
+    "cpu.max": "100000 100000",
+    "leaf": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2423ebc30-e37d-ad94.service",
+    "memory.max": "4294967296"
+  },
+  "runtime_binaries_unchanged": true,
+  "runtime_binary_inputs": {
+    "codex": {
+      "path": "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/codex",
+      "sha256": "66982bda9fbe8eab06df42d4a557a1ffc3ce6ba675ecc586851e997e8bafea36",
+      "size": 563911592
+    },
+    "codex-code-mode-host": {
+      "path": "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/codex-code-mode-host",
+      "sha256": "afef4e09d9b70656fee37dcbe2155d3a0e6bf8053f43c9617d02498e0af78829",
+      "size": 120702384
+    }
+  },
+  "runtime_binary_inputs_after": {
+    "codex": {
+      "path": "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/codex",
+      "sha256": "66982bda9fbe8eab06df42d4a557a1ffc3ce6ba675ecc586851e997e8bafea36",
+      "size": 563911592
+    },
+    "codex-code-mode-host": {
+      "path": "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/codex-code-mode-host",
+      "sha256": "afef4e09d9b70656fee37dcbe2155d3a0e6bf8053f43c9617d02498e0af78829",
+      "size": 120702384
+    }
+  },
+  "schema": "hepta.worker-teacher-fixture-original-phase.v1",
+  "scope": "Fresh selected Linux graph and complete default worker package only; fixed source and generated report separated. No A/B/C/D overlay, external model, training, adoption, or full-workspace qualification.",
+  "source": "/home/qian-qi/hepta-main-native-provider-3f50-source-v2",
+  "source_input_count": 10270,
+  "source_input_digest_after": "b6e52b4ae9309504937a93665798189be1158411a9185a540dea456a99496253",
+  "source_input_digest_before": "b6e52b4ae9309504937a93665798189be1158411a9185a540dea456a99496253",
+  "source_single_link_rule_unchanged": true,
+  "source_unchanged": true,
+  "target": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+  "target_cache_copied": false,
+  "termination_grace_seconds": 10,
+  "timed_out": false,
+  "tools": {
+    "cargo --version": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+    "cargo nextest --version": "cargo-nextest 0.9.137 (75ddba7e9 2026-05-26)\nrelease: 0.9.137\ncommit-hash: 75ddba7e911b44c5c0700dac0415d824403de9bd\ncommit-date: 2026-05-26\nhost: x86_64-unknown-linux-gnu\n",
+    "just --version": "just 1.51.0\n",
+    "rustc --version --verbose": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n"
+  },
+  "upstream_commit_claimed": false,
+  "v8_inputs": {
+    "RUSTY_V8_ARCHIVE": {
+      "path": "/home/qian-qi/hepta-v8-certified-release-archive-3f50-openai-tail-v1/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+      "sha256": "a35c75d1f26e6a983885a45b33490a4ebe54f05050568b32b89cfb421b30b583",
+      "size": 29366352
+    },
+    "RUSTY_V8_SRC_BINDING_PATH": {
+      "path": "/home/qian-qi/hepta-v8-certified-binding-3f50-v1/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs",
+      "sha256": "7727826ae479bdb645e807239fb12d1f8e2e23de7a6cf16f5ee592690d1d8506",
+      "size": 39884
+    }
+  },
+  "wait_control_sha256": "704e3526bcee237011fc695b9bbfcfe8cf9240d5205ad35a7e0c598670a1644a",
+  "whole_workspace_gate_passed": false
+}

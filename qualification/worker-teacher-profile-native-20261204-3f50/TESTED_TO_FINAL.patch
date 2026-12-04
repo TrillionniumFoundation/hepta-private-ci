@@ -1,0 +1,26 @@
+--- tested/codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs
++++ final/codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs
+@@ -652,7 +652,7 @@
+             .map(str::as_bytes),
+         captured
+             .teacher_answer()
+-            .map(|answer| answer.message_payload())
++            .map(super::teacher_capture::NativeVisibleTeacherAnswerV1::message_payload)
+     );
+     assert_eq!(
+         material.authority(),
+--- tested/codex-rs/hepta-infer-worker-host/src/native_cell_input.rs
++++ final/codex-rs/hepta-infer-worker-host/src/native_cell_input.rs
+@@ -229,10 +229,10 @@
+         capacity: NativeCellInputCapacityV1,
+     ) -> Result<Self> {
+         if self.lexical_inputs.is_none()
+-            || !self
++            || self
+                 .teacher_profile
+                 .as_ref()
+-                .is_some_and(|teacher| teacher.action_ids() == profile.teacher.action_ids())
++                .is_none_or(|teacher| teacher.action_ids() != profile.teacher.action_ids())
+             || self.passive_visible_capture
+             || !(1..=256).contains(&capacity.maximum_records)
+             || !(NUMERIC_BYTES_PER_RECORD..=256 * NUMERIC_BYTES_PER_RECORD)

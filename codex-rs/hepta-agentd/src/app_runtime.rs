@@ -111,15 +111,39 @@ pub(crate) fn app_server_runtime_options_for_agent(
         .host()
         .map_err(std::io::Error::other)?;
     let graceful_drain = state.app_server_drain_handle();
-    let writer = qualification_turn_writer_host(identity, state, &cognitive_runtime);
-    app_server_runtime_options_with_writer(
+    let writer = qualification_turn_writer_host(identity, Arc::clone(&state), &cognitive_runtime);
+    let ordinary_memory = match production_cognitive_mutation.as_ref() {
+        Some(capability) => {
+            if capability.owner_agent_id() != &identity.agent_id {
+                return Err(std::io::Error::other(
+                    "ordinary observation writer owner mismatch",
+                ));
+            }
+            Some(Arc::new(codex_app_server::OrdinaryMemoryHostV1::new(
+                Arc::clone(capability),
+            )))
+        }
+        None => None,
+    };
+    let mut options = app_server_runtime_options_with_writer(
         identity,
         cognitive_runtime,
         production_cognitive_mutation,
         writer,
         Some(prompt_runtime_host),
         Some(graceful_drain),
-    )
+    )?;
+    if let Some(host) = ordinary_memory {
+        // This is the same embedding-owned capability in both real runtimes.
+        // It is inert until an authenticated local operator explicitly enables
+        // an existing thread; ordinary startup never manufactures a writer.
+        state
+            .ordinary_memory
+            .set(Arc::clone(&host))
+            .map_err(|_| std::io::Error::other("ordinary observation owner already installed"))?;
+        options.hepta_ordinary_memory_host = Some(host);
+    }
+    Ok(options)
 }
 
 fn app_server_runtime_options_with_writer(

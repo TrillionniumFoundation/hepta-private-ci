@@ -328,3 +328,104 @@ async fn terminal_acknowledgement_wait_is_not_consumer_timeout_driven() {
         Some(Ok(ResponseEvent::Completed { .. }))
     ));
 }
+
+#[tokio::test]
+async fn cancellation_during_terminal_ack_does_not_publish_visible_material() {
+    use crate::visible_provider_capture::ProviderResponseObservation;
+    use crate::visible_provider_capture::VisibleBodyObserver;
+    use crate::visible_provider_capture::VisibleProviderCaptureV1;
+    use codex_api::EncodedRequestBodyObserver;
+    use codex_extension_api::ExtensionData;
+    use codex_extension_api::ModelProviderInvocationInput;
+    use codex_extension_api::ModelProviderRequestKind;
+    use codex_extension_api::ModelProviderTransport;
+    use codex_protocol::ResponseItemId;
+    use codex_protocol::models::MessagePhase;
+
+    let capture_owner = VisibleProviderCaptureV1::new(1).unwrap();
+    let session = ExtensionData::new("session");
+    let thread = ExtensionData::new("thread");
+    let turn = ExtensionData::new("turn");
+    let digest = bytes_sha256(b"authored test binding").unwrap();
+    let invocation = || ModelProviderInvocationInput {
+        schema_version: codex_extension_api::MODEL_PROVIDER_POLICY_INPUT_SCHEMA_VERSION,
+        session_store: &session,
+        thread_store: &thread,
+        turn_store: &turn,
+        attempt_id: "attempt",
+        request_binding_id: "request",
+        thread_id: "thread",
+        turn_id: "turn",
+        request_kind: ModelProviderRequestKind::Turn,
+        provider_id: "provider",
+        provider_config_sha256: &digest,
+        model: "model",
+        transport: ModelProviderTransport::Http,
+        endpoint_sha256: &digest,
+        logical_request_sha256: &digest,
+        wire_semantic_sha256: &digest,
+        ephemeral_input_sha256: None,
+        ephemeral_input_witness_sha256: None,
+        previous_response_id_sha256: None,
+        generate: true,
+    };
+    let submitted: ResponseItem = serde_json::from_value(serde_json::json!({
+        "type":"message","id":"msg_submitted","role":"user",
+        "content":[{"type":"input_text","text":"user"}]
+    }))
+    .unwrap();
+    let request = vec![submitted.clone()];
+    capture_owner.record_submitted_input("thread", "turn", &submitted);
+    let capture = capture_owner.admit(invocation(), &request).unwrap();
+    VisibleBodyObserver { previous: None, capture: std::sync::Arc::clone(&capture) }
+        .observe_encoded_body(br#"{"input":[{"type":"message","id":"msg_submitted","role":"user","content":[{"type":"input_text","text":"user"}]}]}"#)
+        .await.unwrap();
+    let item = ResponseItem::Message {
+        id: Some(ResponseItemId::from_server("visible-item".to_owned())),
+        role: "assistant".to_owned(),
+        content: vec![ContentItem::OutputText {
+            text: "visible final".to_owned(),
+        }],
+        phase: Some(MessagePhase::FinalAnswer),
+        internal_chat_message_metadata_passthrough: None,
+    };
+    let events = futures::stream::iter([
+        Ok(ResponseEvent::OutputItemDone(item)),
+        Ok(ResponseEvent::Completed {
+            response_id: "response".to_owned(),
+            token_usage: None,
+            end_turn: Some(true),
+        }),
+    ]);
+    let (owner, terminal_rx, acknowledge_tx) = gated_owner();
+    let (mut stream, last_response) = map_response_events(
+        /*upstream_request_id*/ None,
+        events,
+        test_telemetry(),
+        InferenceTraceAttempt::disabled(),
+        test_provider(),
+        Some(owner),
+        /*redact_provider_errors*/ false,
+        Some(ProviderResponseObservation {
+            encoded_request_observer: None,
+            visible_capture: Some(capture),
+            tool_capture: None,
+        }),
+    );
+    assert!(matches!(
+        stream.next().await,
+        Some(Ok(ResponseEvent::OutputItemDone(_)))
+    ));
+    assert!(matches!(
+        terminal_rx.await.unwrap(),
+        ModelProviderTerminal::Completed { .. }
+    ));
+    assert_eq!(capture_owner.completed_count(), 0);
+    drop(stream);
+    acknowledge_tx.send(Ok(())).unwrap();
+    // Original provider completion still succeeds; only optional material is
+    // suppressed when cancellation preceded its publication point.
+    assert!(last_response.await.is_ok());
+    assert_eq!(capture_owner.completed_count(), 0);
+    assert!(capture_owner.admit(invocation(), &request).is_some());
+}

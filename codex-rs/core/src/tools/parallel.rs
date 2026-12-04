@@ -102,12 +102,46 @@ impl ToolCallRuntime {
         .in_current_span()
     }
 
+    pub(crate) fn handle_tool_call_with_provider_origin(
+        self,
+        call: ToolCall,
+        cancellation_token: CancellationToken,
+        provider_tool_origin: Option<crate::tool_attempt_capture::ProviderToolTicket>,
+    ) -> impl std::future::Future<Output = Result<ResponseInputItem, CodexErr>> {
+        let error_call = call.clone();
+        let source = call.direct_source();
+        let future = self.handle_tool_call_with_source_and_origin(
+            call,
+            source,
+            cancellation_token,
+            provider_tool_origin,
+        );
+        async move {
+            match future.await {
+                Ok(response) => Ok(response.into_response()),
+                Err(FunctionCallError::Fatal(message)) => Err(CodexErr::Fatal(message)),
+                Err(other) => Ok(Self::failure_response(error_call, other)),
+            }
+        }
+        .in_current_span()
+    }
+
     #[instrument(level = "trace", skip_all)]
     pub(crate) fn handle_tool_call_with_source(
         self,
         call: ToolCall,
         source: ToolCallSource,
         cancellation_token: CancellationToken,
+    ) -> impl std::future::Future<Output = Result<AnyToolResult, FunctionCallError>> {
+        self.handle_tool_call_with_source_and_origin(call, source, cancellation_token, None)
+    }
+
+    fn handle_tool_call_with_source_and_origin(
+        self,
+        call: ToolCall,
+        source: ToolCallSource,
+        cancellation_token: CancellationToken,
+        provider_tool_origin: Option<crate::tool_attempt_capture::ProviderToolTicket>,
     ) -> impl std::future::Future<Output = Result<AnyToolResult, FunctionCallError>> {
         if self
             .step_context
@@ -192,6 +226,7 @@ impl ToolCallRuntime {
                         source.clone(),
                         dispatch_attempt_id,
                         dispatch_terminal_outcome_reached,
+                        provider_tool_origin,
                     )
                     .instrument(dispatch_span.clone())
                     .await
@@ -622,6 +657,7 @@ impl ToolCallRuntime {
 
     fn aborted_response(call: &ToolCall, secs: f32) -> AnyToolResult {
         AnyToolResult {
+            tool_capture: None,
             call_id: call.call_id.clone(),
             payload: call.payload.clone(),
             result: Box::new(AbortedToolOutput {
@@ -633,6 +669,7 @@ impl ToolCallRuntime {
 
     fn policy_result_withheld_response(call: &ToolCall) -> AnyToolResult {
         AnyToolResult {
+            tool_capture: None,
             call_id: call.call_id.clone(),
             payload: call.payload.clone(),
             result: Box::new(AbortedToolOutput {
@@ -736,6 +773,10 @@ impl Drop for ToolCallTimingGuard {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "tool_attempt_capture_tests.rs"]
+mod capture_tests;
 
 #[cfg(test)]
 mod tests {

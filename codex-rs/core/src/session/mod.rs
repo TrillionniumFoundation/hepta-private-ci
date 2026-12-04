@@ -5238,7 +5238,15 @@ impl Session {
         // Persist the user message to history, but emit the turn item from `UserInput` so
         // UI-only `text_elements` are preserved. `ResponseItem::Message` does not carry
         // those spans, and `record_response_item_and_emit_turn_item` would drop them.
-        let response_item = self.response_item_from_user_input(input.to_vec());
+        let capture = self
+            .services
+            .thread_extension_data
+            .get::<crate::visible_provider_capture::VisibleProviderCaptureV1>();
+        let mut response_item = self.response_item_from_user_input(input.to_vec());
+        if capture.is_some() {
+            // The original history helper preserves this already assigned id.
+            Self::assign_missing_response_item_id(&mut response_item);
+        }
         self.record_conversation_items(turn_context, std::slice::from_ref(&response_item))
             .await;
         let mut user_message_item = UserMessageItem::new(input);
@@ -5247,6 +5255,13 @@ impl Session {
         self.emit_turn_item_started(turn_context, &turn_item).await;
         self.emit_turn_item_completed(turn_context, turn_item).await;
         self.ensure_rollout_materialized(persist_context).await;
+        if let Some(capture) = capture {
+            capture.record_submitted_input(
+                &self.thread_id().to_string(),
+                &turn_context.sub_id,
+                &response_item,
+            );
+        }
     }
 
     pub(crate) async fn notify_stream_error(

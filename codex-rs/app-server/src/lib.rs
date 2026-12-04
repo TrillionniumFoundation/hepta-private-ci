@@ -126,8 +126,11 @@ mod mcp_refresh;
 mod message_processor;
 mod models;
 mod models_refresh_worker;
+mod ordinary_memory_bridge;
 mod otel_reloader;
 mod outgoing_message;
+pub use ordinary_memory_bridge::OrdinaryMemoryHostError;
+pub use ordinary_memory_bridge::OrdinaryMemoryHostV1;
 mod request_processors;
 mod request_serialization;
 mod server_request_error;
@@ -545,6 +548,10 @@ pub struct AppServerRuntimeOptions {
     /// Opaque production cognitive mutation capability supplied by the owning runtime.
     pub hepta_cognitive_production_mutation:
         Option<Arc<dyn codex_hepta_memory::ProductionCognitiveMutation>>,
+    /// Inert host owned by an embedding with a real production writer. Only an
+    /// explicit local-operator selection enables observation on an existing thread.
+    /// Ordinary Codex leaves this absent; it is not registered as a model tool.
+    pub hepta_ordinary_memory_host: Option<Arc<OrdinaryMemoryHostV1>>,
     /// Explicit local-development-only turn lifecycle journal capability.
     /// This is false by default and is never inferred from environment or
     /// feature flags.
@@ -615,6 +622,10 @@ impl std::fmt::Debug for AppServerRuntimeOptions {
                 &self.hepta_qualification_turn_writer,
             )
             .field("hepta_prompt_runtime_host", &self.hepta_prompt_runtime_host)
+            .field(
+                "hepta_ordinary_memory_host",
+                &self.hepta_ordinary_memory_host.is_some(),
+            )
             .field("required_feature_states", &self.required_feature_states)
             .finish()
     }
@@ -652,6 +663,14 @@ impl PartialEq for AppServerRuntimeOptions {
                 == other.hepta_qualification_turn_writer_enabled
             && self.hepta_qualification_turn_writer == other.hepta_qualification_turn_writer
             && self.hepta_prompt_runtime_host == other.hepta_prompt_runtime_host
+            && match (
+                &self.hepta_ordinary_memory_host,
+                &other.hepta_ordinary_memory_host,
+            ) {
+                (Some(left), Some(right)) => Arc::ptr_eq(left, right),
+                (None, None) => true,
+                _ => false,
+            }
             && self.required_feature_states == other.required_feature_states
     }
 }
@@ -671,6 +690,7 @@ impl Default for AppServerRuntimeOptions {
             required_thread_store_mode: None,
             hepta_cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Absent,
             hepta_cognitive_production_mutation: None,
+            hepta_ordinary_memory_host: None,
             hepta_local_turn_lifecycle_enabled: false,
             hepta_local_development_policy: None,
             hepta_qualification_turn_writer_enabled: false,
@@ -1173,6 +1193,7 @@ pub async fn run_main_with_transport_options(
                 cognitive_production_mutation: runtime_options
                     .hepta_cognitive_production_mutation
                     .clone(),
+                ordinary_memory_host: runtime_options.hepta_ordinary_memory_host.clone(),
                 local_turn_lifecycle_enabled: runtime_options.hepta_local_turn_lifecycle_enabled,
                 local_development_policy: runtime_options.hepta_local_development_policy,
                 qualification_turn_writer_enabled: runtime_options

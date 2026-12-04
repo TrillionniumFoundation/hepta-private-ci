@@ -208,6 +208,7 @@ pub(crate) struct AnyToolResult {
     pub(crate) payload: ToolPayload,
     pub(crate) result: Box<dyn ToolOutput>,
     pub(crate) post_tool_use_payload: Option<PostToolUsePayload>,
+    pub(crate) tool_capture: Option<crate::tool_attempt_capture::PendingToolAttempt>,
 }
 
 impl AnyToolResult {
@@ -216,9 +217,14 @@ impl AnyToolResult {
             call_id,
             payload,
             result,
+            mut tool_capture,
             ..
         } = self;
-        result.to_response_item(&call_id, &payload)
+        let response = result.to_response_item(&call_id, &payload);
+        if let Some(capture) = &mut tool_capture {
+            capture.model_input_constructed(&response);
+        }
+        response
     }
 
     pub(crate) fn code_mode_result(self) -> serde_json::Value {
@@ -507,15 +513,31 @@ impl ToolRegistry {
         .await
     }
 
+    pub(crate) async fn dispatch_any_with_terminal_outcome_for_attempt(
+        &self,
+        invocation: ToolInvocation,
+        attempt_id: &ToolDispatchAttemptId,
+        terminal_outcome_reached: Option<Arc<AtomicBool>>,
+    ) -> Result<AnyToolResult, FunctionCallError> {
+        self.dispatch_any_with_terminal_outcome_for_attempt_and_capture(
+            invocation,
+            attempt_id,
+            terminal_outcome_reached,
+            None,
+        )
+        .await
+    }
+
     #[expect(
         clippy::await_holding_invalid_type,
         reason = "tool dispatch must keep active-turn accounting atomic"
     )]
-    pub(crate) async fn dispatch_any_with_terminal_outcome_for_attempt(
+    pub(crate) async fn dispatch_any_with_terminal_outcome_for_attempt_and_capture(
         &self,
         mut invocation: ToolInvocation,
         attempt_id: &ToolDispatchAttemptId,
         terminal_outcome_reached: Option<Arc<AtomicBool>>,
+        mut tool_capture: Option<crate::tool_attempt_capture::PendingToolAttempt>,
     ) -> Result<AnyToolResult, FunctionCallError> {
         let tool_name = invocation.tool_name.clone();
         let call_id_owned = invocation.call_id.clone();
@@ -726,6 +748,7 @@ impl ToolRegistry {
         let log_payload = tool_log_payload(&invocation.payload, &invocation.source);
         let policy_terminal_attempt = attempt_id.clone();
         let policy_active = attempt_id.policy_is_active();
+        let mut capture_for_handler = tool_capture.as_mut();
 
         let result = otel
             .log_tool_result_with_tags(
@@ -738,6 +761,9 @@ impl ToolRegistry {
                     let tool = tool.clone();
                     let response_cell = &response_cell;
                     async move {
+                        if let Some(capture) = &mut capture_for_handler {
+                            capture.handler_started(&invocation_for_tool.payload);
+                        }
                         match handle_any_tool(tool.as_ref(), invocation_for_tool).await {
                             Ok(result) => {
                                 if policy_active {
@@ -745,11 +771,17 @@ impl ToolRegistry {
                                 }
                                 let preview = result.result.log_output();
                                 let success = result.result.success_for_logging();
+                                if let Some(capture) = &mut capture_for_handler {
+                                    capture.handler_returned(Some(success));
+                                }
                                 let mut guard = response_cell.lock().await;
                                 *guard = Some(result);
                                 Ok((preview, success))
                             }
                             Err(err) => {
+                                if let Some(capture) = &mut capture_for_handler {
+                                    capture.handler_returned(None);
+                                }
                                 if policy_active {
                                     policy_terminal_attempt.try_begin_handler_terminal();
                                 }
@@ -904,6 +936,7 @@ impl ToolRegistry {
                     &result.payload,
                     result.result.as_ref(),
                 );
+                result.tool_capture = tool_capture.take();
                 Ok(result)
             }
             Err(err) => {
@@ -1041,6 +1074,7 @@ async fn handle_any_tool(
         payload,
         result: output,
         post_tool_use_payload,
+        tool_capture: None,
     })
 }
 

@@ -400,6 +400,9 @@ impl MessageProcessor {
                 None => manager,
             }
         });
+        if let Some(host) = &hepta.ordinary_memory_host {
+            host.bind_thread_manager(&thread_manager);
+        }
         let models_manager = thread_manager.get_models_manager();
         let models_refresh_worker =
             crate::models_refresh_worker::spawn(&models_manager, config.http_client_factory());

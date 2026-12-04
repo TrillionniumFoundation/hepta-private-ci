@@ -1,0 +1,2453 @@
+{
+  "D_Neuron_or_Q3_results_included_as_worker_qualification": false,
+  "all_new_Core_Agentd_or_extension_tests_claimed_passed": false,
+  "bazel_timeout_and_whole_workspace_dependency_failure_preserved": true,
+  "binary_build_cost_unknown_preserved": true,
+  "binary_build_input_digest": "64d1d7223b947b91a1ef27593aa379d599bb93ba6f154cb87f4204d63073801c",
+  "binary_build_receipt_sha256": "7deb7c2b8965bc79f2108daf6cab623e72080198c32b17be4b99bc60b7b7784a",
+  "cost_scope": "These totals are the six pinned recipes, including the failed first fix. They exclude preparation/scans/readbacks and earlier binary-build or failed source cycles; those remain separate recorded costs and are not treated as zero.",
+  "final_candidate_source_bytes_copied_to_publication": 3079551,
+  "final_format_followed_by_test": false,
+  "final_source_digest": "88eaba839ca8119bf6816b55aa5bc92c3c86f479a535f40f1efcbd1e8d38af35",
+  "full_source_tree_or_target_copied": false,
+  "graph": {
+    "actual_local_package_roots": [
+      "codex-rs/agent-graph-store",
+      "codex-rs/agent-identity",
+      "codex-rs/analytics",
+      "codex-rs/ansi-escape",
+      "codex-rs/app-server",
+      "codex-rs/app-server-client",
+      "codex-rs/app-server-daemon",
+      "codex-rs/app-server-protocol",
+      "codex-rs/app-server-protocol-noop-macros",
+      "codex-rs/app-server-test-client",
+      "codex-rs/app-server-transport",
+      "codex-rs/app-server/tests/common",
+      "codex-rs/apply-patch",
+      "codex-rs/arg0",
+      "codex-rs/async-utils",
+      "codex-rs/aws-auth",
+      "codex-rs/backend-client",
+      "codex-rs/chatgpt",
+      "codex-rs/cli",
+      "codex-rs/cloud-config",
+      "codex-rs/cloud-tasks",
+      "codex-rs/cloud-tasks-client",
+      "codex-rs/cloud-tasks-mock-client",
+      "codex-rs/code-mode",
+      "codex-rs/code-mode-host",
+      "codex-rs/code-mode-protocol",
+      "codex-rs/code-mode-runtime",
+      "codex-rs/codex-api",
+      "codex-rs/codex-backend-openapi-models",
+      "codex-rs/codex-client",
+      "codex-rs/codex-experimental-api-macros",
+      "codex-rs/codex-home",
+      "codex-rs/codex-mcp",
+      "codex-rs/collaboration-mode-templates",
+      "codex-rs/config",
+      "codex-rs/connectors",
+      "codex-rs/context-fragments",
+      "codex-rs/core",
+      "codex-rs/core-plugins",
+      "codex-rs/core/tests/common",
+      "codex-rs/diagnostics",
+      "codex-rs/exec",
+      "codex-rs/exec-server",
+      "codex-rs/exec-server-protocol",
+      "codex-rs/exec-server/tests/support",
+      "codex-rs/execpolicy",
+      "codex-rs/ext/agent",
+      "codex-rs/ext/connectors",
+      "codex-rs/ext/extension-api",
+      "codex-rs/ext/git-attribution",
+      "codex-rs/ext/goal",
+      "codex-rs/ext/guardian-v2",
+      "codex-rs/ext/hepta-governance",
+      "codex-rs/ext/hepta-memory",
+      "codex-rs/ext/hepta-prompt",
+      "codex-rs/ext/history-notes",
+      "codex-rs/ext/image-generation",
+      "codex-rs/ext/items",
+      "codex-rs/ext/mcp",
+      "codex-rs/ext/memories",
+      "codex-rs/ext/queue",
+      "codex-rs/ext/skills",
+      "codex-rs/ext/web-search",
+      "codex-rs/external-agent-migration",
+      "codex-rs/features",
+      "codex-rs/feedback",
+      "codex-rs/file-search",
+      "codex-rs/file-system",
+      "codex-rs/file-watcher",
+      "codex-rs/git-utils",
+      "codex-rs/hepta-agent-protocol",
+      "codex-rs/hepta-agentd",
+      "codex-rs/hepta-authbus",
+      "codex-rs/hepta-automation",
+      "codex-rs/hepta-bellman-operator",
+      "codex-rs/hepta-codex-adapter",
+      "codex-rs/hepta-cognitive-read",
+      "codex-rs/hepta-cognitive-store",
+      "codex-rs/hepta-cognitive-types",
+      "codex-rs/hepta-context-compiler",
+      "codex-rs/hepta-contracts",
+      "codex-rs/hepta-control-plane",
+      "codex-rs/hepta-evidence",
+      "codex-rs/hepta-fleet",
+      "codex-rs/hepta-infer-core",
+      "codex-rs/hepta-infer-worker-host",
+      "codex-rs/hepta-intelligence",
+      "codex-rs/hepta-intelligence-eval",
+      "codex-rs/hepta-intuition",
+      "codex-rs/hepta-kg",
+      "codex-rs/hepta-learning-artifacts",
+      "codex-rs/hepta-learning-ledger",
+      "codex-rs/hepta-matrix-protocol",
+      "codex-rs/hepta-memory",
+      "codex-rs/hepta-memory-federation",
+      "codex-rs/hepta-memory-retrieval",
+      "codex-rs/hepta-native-gateway",
+      "codex-rs/hepta-ndu",
+      "codex-rs/hepta-neuron",
+      "codex-rs/hepta-objective",
+      "codex-rs/hepta-operations",
+      "codex-rs/hepta-paths",
+      "codex-rs/hepta-plasticity",
+      "codex-rs/hepta-prompt-optimizer",
+      "codex-rs/hepta-prompt-registry",
+      "codex-rs/hepta-runtime",
+      "codex-rs/hepta-supervisor",
+      "codex-rs/hepta-types",
+      "codex-rs/hepta-wire",
+      "codex-rs/history",
+      "codex-rs/hooks",
+      "codex-rs/http-client",
+      "codex-rs/install-context",
+      "codex-rs/keyring-store",
+      "codex-rs/linux-sandbox",
+      "codex-rs/lmstudio",
+      "codex-rs/login",
+      "codex-rs/mcp-server",
+      "codex-rs/memories/read",
+      "codex-rs/memories/write",
+      "codex-rs/message-history",
+      "codex-rs/model-provider",
+      "codex-rs/model-provider-info",
+      "codex-rs/models-manager",
+      "codex-rs/network-proxy",
+      "codex-rs/ollama",
+      "codex-rs/otel",
+      "codex-rs/plugin",
+      "codex-rs/process-hardening",
+      "codex-rs/prompts",
+      "codex-rs/protocol",
+      "codex-rs/response-debug-context",
+      "codex-rs/responses-api-proxy",
+      "codex-rs/rmcp-client",
+      "codex-rs/rollout",
+      "codex-rs/rollout-trace",
+      "codex-rs/sandboxing",
+      "codex-rs/secrets",
+      "codex-rs/shell-command",
+      "codex-rs/shell-escalation",
+      "codex-rs/skills",
+      "codex-rs/state",
+      "codex-rs/stdio-to-uds",
+      "codex-rs/terminal-detection",
+      "codex-rs/test-binary-support",
+      "codex-rs/third_party/age-0.11.5-i18n",
+      "codex-rs/third_party/aws-config-1.12.0",
+      "codex-rs/third_party/curve25519-dalek-4.1.3",
+      "codex-rs/third_party/getrandom-0.2.17",
+      "codex-rs/third_party/i18n-config-0.4.8",
+      "codex-rs/third_party/oauth2-5.0.0-time",
+      "codex-rs/third_party/pagable-0.4.2-postcard-std",
+      "codex-rs/third_party/rama-crypto-0.3.0-time-backport",
+      "codex-rs/third_party/rmcp-3.9.0-time",
+      "codex-rs/third_party/secret-service-6.0.0",
+      "codex-rs/third_party/serde-saphyr-2.0.0",
+      "codex-rs/third_party/sqlx-sqlite-0.9.0",
+      "codex-rs/third_party/starlark-0.14.2-blake3-backport",
+      "codex-rs/third_party/zbus-secret-service-keyring-store-1.0.1",
+      "codex-rs/third_party/zip-9.1.3",
+      "codex-rs/thread-store",
+      "codex-rs/tools",
+      "codex-rs/tui",
+      "codex-rs/uds",
+      "codex-rs/utils/absolute-path",
+      "codex-rs/utils/approval-presets",
+      "codex-rs/utils/audio",
+      "codex-rs/utils/build-identity",
+      "codex-rs/utils/cache",
+      "codex-rs/utils/cargo-bin",
+      "codex-rs/utils/cli",
+      "codex-rs/utils/elapsed",
+      "codex-rs/utils/fuzzy-match",
+      "codex-rs/utils/home-dir",
+      "codex-rs/utils/image",
+      "codex-rs/utils/json-to-toml",
+      "codex-rs/utils/oss",
+      "codex-rs/utils/output-truncation",
+      "codex-rs/utils/path-uri",
+      "codex-rs/utils/path-utils",
+      "codex-rs/utils/plugins",
+      "codex-rs/utils/pty",
+      "codex-rs/utils/redacted-string",
+      "codex-rs/utils/rustls-provider",
+      "codex-rs/utils/sandbox-summary",
+      "codex-rs/utils/sleep-inhibitor",
+      "codex-rs/utils/stream-parser",
+      "codex-rs/utils/string",
+      "codex-rs/utils/template",
+      "codex-rs/utils/time",
+      "codex-rs/utils/yaml",
+      "codex-rs/websocket-client",
+      "codex-rs/windows-sandbox-rs",
+      "codex-rs/workload-identity"
+    ],
+    "actual_local_packages": {
+      "codex-rs/agent-graph-store": {
+        "name": "codex-agent-graph-store",
+        "root": "codex-rs/agent-graph-store",
+        "version": "0.0.0"
+      },
+      "codex-rs/agent-identity": {
+        "name": "codex-agent-identity",
+        "root": "codex-rs/agent-identity",
+        "version": "0.0.0"
+      },
+      "codex-rs/analytics": {
+        "name": "codex-analytics",
+        "root": "codex-rs/analytics",
+        "version": "0.0.0"
+      },
+      "codex-rs/ansi-escape": {
+        "name": "codex-ansi-escape",
+        "root": "codex-rs/ansi-escape",
+        "version": "0.0.0"
+      },
+      "codex-rs/app-server": {
+        "name": "codex-app-server",
+        "root": "codex-rs/app-server",
+        "version": "0.0.0"
+      },
+      "codex-rs/app-server-client": {
+        "name": "codex-app-server-client",
+        "root": "codex-rs/app-server-client",
+        "version": "0.0.0"
+      },
+      "codex-rs/app-server-daemon": {
+        "name": "codex-app-server-daemon",
+        "root": "codex-rs/app-server-daemon",
+        "version": "0.0.0"
+      },
+      "codex-rs/app-server-protocol": {
+        "name": "codex-app-server-protocol",
+        "root": "codex-rs/app-server-protocol",
+        "version": "0.0.0"
+      },
+      "codex-rs/app-server-protocol-noop-macros": {
+        "name": "codex-app-server-protocol-noop-macros",
+        "root": "codex-rs/app-server-protocol-noop-macros",
+        "version": "0.0.0"
+      },
+      "codex-rs/app-server-test-client": {
+        "name": "codex-app-server-test-client",
+        "root": "codex-rs/app-server-test-client",
+        "version": "0.0.0"
+      },
+      "codex-rs/app-server-transport": {
+        "name": "codex-app-server-transport",
+        "root": "codex-rs/app-server-transport",
+        "version": "0.0.0"
+      },
+      "codex-rs/app-server/tests/common": {
+        "name": "app_test_support",
+        "root": "codex-rs/app-server/tests/common",
+        "version": "0.0.0"
+      },
+      "codex-rs/apply-patch": {
+        "name": "codex-apply-patch",
+        "root": "codex-rs/apply-patch",
+        "version": "0.0.0"
+      },
+      "codex-rs/arg0": {
+        "name": "codex-arg0",
+        "root": "codex-rs/arg0",
+        "version": "0.0.0"
+      },
+      "codex-rs/async-utils": {
+        "name": "codex-async-utils",
+        "root": "codex-rs/async-utils",
+        "version": "0.0.0"
+      },
+      "codex-rs/aws-auth": {
+        "name": "codex-aws-auth",
+        "root": "codex-rs/aws-auth",
+        "version": "0.0.0"
+      },
+      "codex-rs/backend-client": {
+        "name": "codex-backend-client",
+        "root": "codex-rs/backend-client",
+        "version": "0.0.0"
+      },
+      "codex-rs/chatgpt": {
+        "name": "codex-chatgpt",
+        "root": "codex-rs/chatgpt",
+        "version": "0.0.0"
+      },
+      "codex-rs/cli": {
+        "name": "codex-cli",
+        "root": "codex-rs/cli",
+        "version": "0.0.0"
+      },
+      "codex-rs/cloud-config": {
+        "name": "codex-cloud-config",
+        "root": "codex-rs/cloud-config",
+        "version": "0.0.0"
+      },
+      "codex-rs/cloud-tasks": {
+        "name": "codex-cloud-tasks",
+        "root": "codex-rs/cloud-tasks",
+        "version": "0.0.0"
+      },
+      "codex-rs/cloud-tasks-client": {
+        "name": "codex-cloud-tasks-client",
+        "root": "codex-rs/cloud-tasks-client",
+        "version": "0.0.0"
+      },
+      "codex-rs/cloud-tasks-mock-client": {
+        "name": "codex-cloud-tasks-mock-client",
+        "root": "codex-rs/cloud-tasks-mock-client",
+        "version": "0.0.0"
+      },
+      "codex-rs/code-mode": {
+        "name": "codex-code-mode",
+        "root": "codex-rs/code-mode",
+        "version": "0.0.0"
+      },
+      "codex-rs/code-mode-host": {
+        "name": "codex-code-mode-host",
+        "root": "codex-rs/code-mode-host",
+        "version": "0.0.0"
+      },
+      "codex-rs/code-mode-protocol": {
+        "name": "codex-code-mode-protocol",
+        "root": "codex-rs/code-mode-protocol",
+        "version": "0.0.0"
+      },
+      "codex-rs/code-mode-runtime": {
+        "name": "codex-code-mode-runtime",
+        "root": "codex-rs/code-mode-runtime",
+        "version": "0.0.0"
+      },
+      "codex-rs/codex-api": {
+        "name": "codex-api",
+        "root": "codex-rs/codex-api",
+        "version": "0.0.0"
+      },
+      "codex-rs/codex-backend-openapi-models": {
+        "name": "codex-backend-openapi-models",
+        "root": "codex-rs/codex-backend-openapi-models",
+        "version": "0.0.0"
+      },
+      "codex-rs/codex-client": {
+        "name": "codex-client",
+        "root": "codex-rs/codex-client",
+        "version": "0.0.0"
+      },
+      "codex-rs/codex-experimental-api-macros": {
+        "name": "codex-experimental-api-macros",
+        "root": "codex-rs/codex-experimental-api-macros",
+        "version": "0.0.0"
+      },
+      "codex-rs/codex-home": {
+        "name": "codex-home",
+        "root": "codex-rs/codex-home",
+        "version": "0.0.0"
+      },
+      "codex-rs/codex-mcp": {
+        "name": "codex-mcp",
+        "root": "codex-rs/codex-mcp",
+        "version": "0.0.0"
+      },
+      "codex-rs/collaboration-mode-templates": {
+        "name": "codex-collaboration-mode-templates",
+        "root": "codex-rs/collaboration-mode-templates",
+        "version": "0.0.0"
+      },
+      "codex-rs/config": {
+        "name": "codex-config",
+        "root": "codex-rs/config",
+        "version": "0.0.0"
+      },
+      "codex-rs/connectors": {
+        "name": "codex-connectors",
+        "root": "codex-rs/connectors",
+        "version": "0.0.0"
+      },
+      "codex-rs/context-fragments": {
+        "name": "codex-context-fragments",
+        "root": "codex-rs/context-fragments",
+        "version": "0.0.0"
+      },
+      "codex-rs/core": {
+        "name": "codex-core",
+        "root": "codex-rs/core",
+        "version": "0.0.0"
+      },
+      "codex-rs/core-plugins": {
+        "name": "codex-core-plugins",
+        "root": "codex-rs/core-plugins",
+        "version": "0.0.0"
+      },
+      "codex-rs/core/tests/common": {
+        "name": "core_test_support",
+        "root": "codex-rs/core/tests/common",
+        "version": "0.0.0"
+      },
+      "codex-rs/diagnostics": {
+        "name": "codex-diagnostics",
+        "root": "codex-rs/diagnostics",
+        "version": "0.0.0"
+      },
+      "codex-rs/exec": {
+        "name": "codex-exec",
+        "root": "codex-rs/exec",
+        "version": "0.0.0"
+      },
+      "codex-rs/exec-server": {
+        "name": "codex-exec-server",
+        "root": "codex-rs/exec-server",
+        "version": "0.0.0"
+      },
+      "codex-rs/exec-server-protocol": {
+        "name": "codex-exec-server-protocol",
+        "root": "codex-rs/exec-server-protocol",
+        "version": "0.0.0"
+      },
+      "codex-rs/exec-server/tests/support": {
+        "name": "codex-exec-server-test-support",
+        "root": "codex-rs/exec-server/tests/support",
+        "version": "0.0.0"
+      },
+      "codex-rs/execpolicy": {
+        "name": "codex-execpolicy",
+        "root": "codex-rs/execpolicy",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/agent": {
+        "name": "codex-agent-extension",
+        "root": "codex-rs/ext/agent",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/connectors": {
+        "name": "codex-connectors-extension",
+        "root": "codex-rs/ext/connectors",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/extension-api": {
+        "name": "codex-extension-api",
+        "root": "codex-rs/ext/extension-api",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/git-attribution": {
+        "name": "codex-git-attribution",
+        "root": "codex-rs/ext/git-attribution",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/goal": {
+        "name": "codex-goal-extension",
+        "root": "codex-rs/ext/goal",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/guardian-v2": {
+        "name": "codex-guardian-v2",
+        "root": "codex-rs/ext/guardian-v2",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/hepta-governance": {
+        "name": "codex-hepta-governance",
+        "root": "codex-rs/ext/hepta-governance",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/hepta-memory": {
+        "name": "codex-hepta-memory-extension",
+        "root": "codex-rs/ext/hepta-memory",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/hepta-prompt": {
+        "name": "codex-hepta-prompt-extension",
+        "root": "codex-rs/ext/hepta-prompt",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/history-notes": {
+        "name": "codex-history-notes-extension",
+        "root": "codex-rs/ext/history-notes",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/image-generation": {
+        "name": "codex-image-generation-extension",
+        "root": "codex-rs/ext/image-generation",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/items": {
+        "name": "codex-extension-items",
+        "root": "codex-rs/ext/items",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/mcp": {
+        "name": "codex-mcp-extension",
+        "root": "codex-rs/ext/mcp",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/memories": {
+        "name": "codex-memories-extension",
+        "root": "codex-rs/ext/memories",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/queue": {
+        "name": "codex-queue-extension",
+        "root": "codex-rs/ext/queue",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/skills": {
+        "name": "codex-skills-extension",
+        "root": "codex-rs/ext/skills",
+        "version": "0.0.0"
+      },
+      "codex-rs/ext/web-search": {
+        "name": "codex-web-search-extension",
+        "root": "codex-rs/ext/web-search",
+        "version": "0.0.0"
+      },
+      "codex-rs/external-agent-migration": {
+        "name": "codex-external-agent-migration",
+        "root": "codex-rs/external-agent-migration",
+        "version": "0.0.0"
+      },
+      "codex-rs/features": {
+        "name": "codex-features",
+        "root": "codex-rs/features",
+        "version": "0.0.0"
+      },
+      "codex-rs/feedback": {
+        "name": "codex-feedback",
+        "root": "codex-rs/feedback",
+        "version": "0.0.0"
+      },
+      "codex-rs/file-search": {
+        "name": "codex-file-search",
+        "root": "codex-rs/file-search",
+        "version": "0.0.0"
+      },
+      "codex-rs/file-system": {
+        "name": "codex-file-system",
+        "root": "codex-rs/file-system",
+        "version": "0.0.0"
+      },
+      "codex-rs/file-watcher": {
+        "name": "codex-file-watcher",
+        "root": "codex-rs/file-watcher",
+        "version": "0.0.0"
+      },
+      "codex-rs/git-utils": {
+        "name": "codex-git-utils",
+        "root": "codex-rs/git-utils",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-agent-protocol": {
+        "name": "codex-hepta-agent-protocol",
+        "root": "codex-rs/hepta-agent-protocol",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-agentd": {
+        "name": "codex-hepta-agentd",
+        "root": "codex-rs/hepta-agentd",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-authbus": {
+        "name": "codex-hepta-authbus",
+        "root": "codex-rs/hepta-authbus",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-automation": {
+        "name": "codex-hepta-automation",
+        "root": "codex-rs/hepta-automation",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-bellman-operator": {
+        "name": "codex-hepta-bellman-operator",
+        "root": "codex-rs/hepta-bellman-operator",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-codex-adapter": {
+        "name": "codex-hepta-codex-adapter",
+        "root": "codex-rs/hepta-codex-adapter",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-cognitive-read": {
+        "name": "codex-hepta-cognitive-read",
+        "root": "codex-rs/hepta-cognitive-read",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-cognitive-store": {
+        "name": "codex-hepta-cognitive-store",
+        "root": "codex-rs/hepta-cognitive-store",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-cognitive-types": {
+        "name": "codex-hepta-cognitive-types",
+        "root": "codex-rs/hepta-cognitive-types",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-context-compiler": {
+        "name": "codex-hepta-context-compiler",
+        "root": "codex-rs/hepta-context-compiler",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-contracts": {
+        "name": "codex-hepta-contracts",
+        "root": "codex-rs/hepta-contracts",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-control-plane": {
+        "name": "codex-hepta-control-plane",
+        "root": "codex-rs/hepta-control-plane",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-evidence": {
+        "name": "codex-hepta-evidence",
+        "root": "codex-rs/hepta-evidence",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-fleet": {
+        "name": "codex-hepta-fleet",
+        "root": "codex-rs/hepta-fleet",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-infer-core": {
+        "name": "codex-hepta-infer-core",
+        "root": "codex-rs/hepta-infer-core",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-infer-worker-host": {
+        "name": "codex-hepta-infer-worker-host",
+        "root": "codex-rs/hepta-infer-worker-host",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-intelligence": {
+        "name": "codex-hepta-intelligence",
+        "root": "codex-rs/hepta-intelligence",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-intelligence-eval": {
+        "name": "codex-hepta-intelligence-eval",
+        "root": "codex-rs/hepta-intelligence-eval",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-intuition": {
+        "name": "codex-hepta-intuition",
+        "root": "codex-rs/hepta-intuition",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-kg": {
+        "name": "codex-hepta-kg",
+        "root": "codex-rs/hepta-kg",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-learning-artifacts": {
+        "name": "codex-hepta-learning-artifacts",
+        "root": "codex-rs/hepta-learning-artifacts",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-learning-ledger": {
+        "name": "codex-hepta-learning-ledger",
+        "root": "codex-rs/hepta-learning-ledger",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-matrix-protocol": {
+        "name": "codex-hepta-matrix-protocol",
+        "root": "codex-rs/hepta-matrix-protocol",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-memory": {
+        "name": "codex-hepta-memory",
+        "root": "codex-rs/hepta-memory",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-memory-federation": {
+        "name": "codex-hepta-memory-federation",
+        "root": "codex-rs/hepta-memory-federation",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-memory-retrieval": {
+        "name": "codex-hepta-memory-retrieval",
+        "root": "codex-rs/hepta-memory-retrieval",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-native-gateway": {
+        "name": "codex-hepta-native-gateway",
+        "root": "codex-rs/hepta-native-gateway",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-ndu": {
+        "name": "codex-hepta-ndu",
+        "root": "codex-rs/hepta-ndu",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-neuron": {
+        "name": "codex-hepta-neuron",
+        "root": "codex-rs/hepta-neuron",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-objective": {
+        "name": "codex-hepta-objective",
+        "root": "codex-rs/hepta-objective",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-operations": {
+        "name": "codex-hepta-operations",
+        "root": "codex-rs/hepta-operations",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-paths": {
+        "name": "codex-hepta-paths",
+        "root": "codex-rs/hepta-paths",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-plasticity": {
+        "name": "codex-hepta-plasticity",
+        "root": "codex-rs/hepta-plasticity",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-prompt-optimizer": {
+        "name": "codex-hepta-prompt-optimizer",
+        "root": "codex-rs/hepta-prompt-optimizer",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-prompt-registry": {
+        "name": "codex-hepta-prompt-registry",
+        "root": "codex-rs/hepta-prompt-registry",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-runtime": {
+        "name": "codex-hepta-runtime",
+        "root": "codex-rs/hepta-runtime",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-supervisor": {
+        "name": "codex-hepta-supervisor",
+        "root": "codex-rs/hepta-supervisor",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-types": {
+        "name": "codex-hepta-types",
+        "root": "codex-rs/hepta-types",
+        "version": "0.0.0"
+      },
+      "codex-rs/hepta-wire": {
+        "name": "codex-hepta-wire",
+        "root": "codex-rs/hepta-wire",
+        "version": "0.0.0"
+      },
+      "codex-rs/history": {
+        "name": "codex-history",
+        "root": "codex-rs/history",
+        "version": "0.0.0"
+      },
+      "codex-rs/hooks": {
+        "name": "codex-hooks",
+        "root": "codex-rs/hooks",
+        "version": "0.0.0"
+      },
+      "codex-rs/http-client": {
+        "name": "codex-http-client",
+        "root": "codex-rs/http-client",
+        "version": "0.0.0"
+      },
+      "codex-rs/install-context": {
+        "name": "codex-install-context",
+        "root": "codex-rs/install-context",
+        "version": "0.0.0"
+      },
+      "codex-rs/keyring-store": {
+        "name": "codex-keyring-store",
+        "root": "codex-rs/keyring-store",
+        "version": "0.0.0"
+      },
+      "codex-rs/linux-sandbox": {
+        "name": "codex-linux-sandbox",
+        "root": "codex-rs/linux-sandbox",
+        "version": "0.0.0"
+      },
+      "codex-rs/lmstudio": {
+        "name": "codex-lmstudio",
+        "root": "codex-rs/lmstudio",
+        "version": "0.0.0"
+      },
+      "codex-rs/login": {
+        "name": "codex-login",
+        "root": "codex-rs/login",
+        "version": "0.0.0"
+      },
+      "codex-rs/mcp-server": {
+        "name": "codex-mcp-server",
+        "root": "codex-rs/mcp-server",
+        "version": "0.0.0"
+      },
+      "codex-rs/memories/read": {
+        "name": "codex-memories-read",
+        "root": "codex-rs/memories/read",
+        "version": "0.0.0"
+      },
+      "codex-rs/memories/write": {
+        "name": "codex-memories-write",
+        "root": "codex-rs/memories/write",
+        "version": "0.0.0"
+      },
+      "codex-rs/message-history": {
+        "name": "codex-message-history",
+        "root": "codex-rs/message-history",
+        "version": "0.0.0"
+      },
+      "codex-rs/model-provider": {
+        "name": "codex-model-provider",
+        "root": "codex-rs/model-provider",
+        "version": "0.0.0"
+      },
+      "codex-rs/model-provider-info": {
+        "name": "codex-model-provider-info",
+        "root": "codex-rs/model-provider-info",
+        "version": "0.0.0"
+      },
+      "codex-rs/models-manager": {
+        "name": "codex-models-manager",
+        "root": "codex-rs/models-manager",
+        "version": "0.0.0"
+      },
+      "codex-rs/network-proxy": {
+        "name": "codex-network-proxy",
+        "root": "codex-rs/network-proxy",
+        "version": "0.0.0"
+      },
+      "codex-rs/ollama": {
+        "name": "codex-ollama",
+        "root": "codex-rs/ollama",
+        "version": "0.0.0"
+      },
+      "codex-rs/otel": {
+        "name": "codex-otel",
+        "root": "codex-rs/otel",
+        "version": "0.0.0"
+      },
+      "codex-rs/plugin": {
+        "name": "codex-plugin",
+        "root": "codex-rs/plugin",
+        "version": "0.0.0"
+      },
+      "codex-rs/process-hardening": {
+        "name": "codex-process-hardening",
+        "root": "codex-rs/process-hardening",
+        "version": "0.0.0"
+      },
+      "codex-rs/prompts": {
+        "name": "codex-prompts",
+        "root": "codex-rs/prompts",
+        "version": "0.0.0"
+      },
+      "codex-rs/protocol": {
+        "name": "codex-protocol",
+        "root": "codex-rs/protocol",
+        "version": "0.0.0"
+      },
+      "codex-rs/response-debug-context": {
+        "name": "codex-response-debug-context",
+        "root": "codex-rs/response-debug-context",
+        "version": "0.0.0"
+      },
+      "codex-rs/responses-api-proxy": {
+        "name": "codex-responses-api-proxy",
+        "root": "codex-rs/responses-api-proxy",
+        "version": "0.0.0"
+      },
+      "codex-rs/rmcp-client": {
+        "name": "codex-rmcp-client",
+        "root": "codex-rs/rmcp-client",
+        "version": "0.0.0"
+      },
+      "codex-rs/rollout": {
+        "name": "codex-rollout",
+        "root": "codex-rs/rollout",
+        "version": "0.0.0"
+      },
+      "codex-rs/rollout-trace": {
+        "name": "codex-rollout-trace",
+        "root": "codex-rs/rollout-trace",
+        "version": "0.0.0"
+      },
+      "codex-rs/sandboxing": {
+        "name": "codex-sandboxing",
+        "root": "codex-rs/sandboxing",
+        "version": "0.0.0"
+      },
+      "codex-rs/secrets": {
+        "name": "codex-secrets",
+        "root": "codex-rs/secrets",
+        "version": "0.0.0"
+      },
+      "codex-rs/shell-command": {
+        "name": "codex-shell-command",
+        "root": "codex-rs/shell-command",
+        "version": "0.0.0"
+      },
+      "codex-rs/shell-escalation": {
+        "name": "codex-shell-escalation",
+        "root": "codex-rs/shell-escalation",
+        "version": "0.0.0"
+      },
+      "codex-rs/skills": {
+        "name": "codex-skills",
+        "root": "codex-rs/skills",
+        "version": "0.0.0"
+      },
+      "codex-rs/state": {
+        "name": "codex-state",
+        "root": "codex-rs/state",
+        "version": "0.0.0"
+      },
+      "codex-rs/stdio-to-uds": {
+        "name": "codex-stdio-to-uds",
+        "root": "codex-rs/stdio-to-uds",
+        "version": "0.0.0"
+      },
+      "codex-rs/terminal-detection": {
+        "name": "codex-terminal-detection",
+        "root": "codex-rs/terminal-detection",
+        "version": "0.0.0"
+      },
+      "codex-rs/test-binary-support": {
+        "name": "codex-test-binary-support",
+        "root": "codex-rs/test-binary-support",
+        "version": "0.0.0"
+      },
+      "codex-rs/third_party/age-0.11.5-i18n": {
+        "name": "age",
+        "root": "codex-rs/third_party/age-0.11.5-i18n",
+        "version": "0.11.5"
+      },
+      "codex-rs/third_party/aws-config-1.12.0": {
+        "name": "aws-config",
+        "root": "codex-rs/third_party/aws-config-1.12.0",
+        "version": "1.12.0"
+      },
+      "codex-rs/third_party/curve25519-dalek-4.1.3": {
+        "name": "curve25519-dalek",
+        "root": "codex-rs/third_party/curve25519-dalek-4.1.3",
+        "version": "4.1.3"
+      },
+      "codex-rs/third_party/getrandom-0.2.17": {
+        "name": "getrandom",
+        "root": "codex-rs/third_party/getrandom-0.2.17",
+        "version": "0.2.17"
+      },
+      "codex-rs/third_party/i18n-config-0.4.8": {
+        "name": "i18n-config",
+        "root": "codex-rs/third_party/i18n-config-0.4.8",
+        "version": "0.4.8"
+      },
+      "codex-rs/third_party/oauth2-5.0.0-time": {
+        "name": "oauth2",
+        "root": "codex-rs/third_party/oauth2-5.0.0-time",
+        "version": "5.0.0"
+      },
+      "codex-rs/third_party/pagable-0.4.2-postcard-std": {
+        "name": "pagable",
+        "root": "codex-rs/third_party/pagable-0.4.2-postcard-std",
+        "version": "0.4.2"
+      },
+      "codex-rs/third_party/rama-crypto-0.3.0-time-backport": {
+        "name": "rama-crypto",
+        "root": "codex-rs/third_party/rama-crypto-0.3.0-time-backport",
+        "version": "0.3.0"
+      },
+      "codex-rs/third_party/rmcp-3.9.0-time": {
+        "name": "rmcp",
+        "root": "codex-rs/third_party/rmcp-3.9.0-time",
+        "version": "3.9.0"
+      },
+      "codex-rs/third_party/secret-service-6.0.0": {
+        "name": "secret-service",
+        "root": "codex-rs/third_party/secret-service-6.0.0",
+        "version": "6.0.0"
+      },
+      "codex-rs/third_party/serde-saphyr-2.0.0": {
+        "name": "serde-saphyr",
+        "root": "codex-rs/third_party/serde-saphyr-2.0.0",
+        "version": "2.0.0"
+      },
+      "codex-rs/third_party/sqlx-sqlite-0.9.0": {
+        "name": "sqlx-sqlite",
+        "root": "codex-rs/third_party/sqlx-sqlite-0.9.0",
+        "version": "0.9.0"
+      },
+      "codex-rs/third_party/starlark-0.14.2-blake3-backport": {
+        "name": "starlark",
+        "root": "codex-rs/third_party/starlark-0.14.2-blake3-backport",
+        "version": "0.14.2"
+      },
+      "codex-rs/third_party/zbus-secret-service-keyring-store-1.0.1": {
+        "name": "zbus-secret-service-keyring-store",
+        "root": "codex-rs/third_party/zbus-secret-service-keyring-store-1.0.1",
+        "version": "1.0.1"
+      },
+      "codex-rs/third_party/zip-9.1.3": {
+        "name": "zip",
+        "root": "codex-rs/third_party/zip-9.1.3",
+        "version": "9.1.3"
+      },
+      "codex-rs/thread-store": {
+        "name": "codex-thread-store",
+        "root": "codex-rs/thread-store",
+        "version": "0.0.0"
+      },
+      "codex-rs/tools": {
+        "name": "codex-tools",
+        "root": "codex-rs/tools",
+        "version": "0.0.0"
+      },
+      "codex-rs/tui": {
+        "name": "codex-tui",
+        "root": "codex-rs/tui",
+        "version": "0.0.0"
+      },
+      "codex-rs/uds": {
+        "name": "codex-uds",
+        "root": "codex-rs/uds",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/absolute-path": {
+        "name": "codex-utils-absolute-path",
+        "root": "codex-rs/utils/absolute-path",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/approval-presets": {
+        "name": "codex-utils-approval-presets",
+        "root": "codex-rs/utils/approval-presets",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/audio": {
+        "name": "codex-utils-audio",
+        "root": "codex-rs/utils/audio",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/build-identity": {
+        "name": "codex-utils-build-identity",
+        "root": "codex-rs/utils/build-identity",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/cache": {
+        "name": "codex-utils-cache",
+        "root": "codex-rs/utils/cache",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/cargo-bin": {
+        "name": "codex-utils-cargo-bin",
+        "root": "codex-rs/utils/cargo-bin",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/cli": {
+        "name": "codex-utils-cli",
+        "root": "codex-rs/utils/cli",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/elapsed": {
+        "name": "codex-utils-elapsed",
+        "root": "codex-rs/utils/elapsed",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/fuzzy-match": {
+        "name": "codex-utils-fuzzy-match",
+        "root": "codex-rs/utils/fuzzy-match",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/home-dir": {
+        "name": "codex-utils-home-dir",
+        "root": "codex-rs/utils/home-dir",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/image": {
+        "name": "codex-utils-image",
+        "root": "codex-rs/utils/image",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/json-to-toml": {
+        "name": "codex-utils-json-to-toml",
+        "root": "codex-rs/utils/json-to-toml",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/oss": {
+        "name": "codex-utils-oss",
+        "root": "codex-rs/utils/oss",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/output-truncation": {
+        "name": "codex-utils-output-truncation",
+        "root": "codex-rs/utils/output-truncation",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/path-uri": {
+        "name": "codex-utils-path-uri",
+        "root": "codex-rs/utils/path-uri",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/path-utils": {
+        "name": "codex-utils-path",
+        "root": "codex-rs/utils/path-utils",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/plugins": {
+        "name": "codex-utils-plugins",
+        "root": "codex-rs/utils/plugins",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/pty": {
+        "name": "codex-utils-pty",
+        "root": "codex-rs/utils/pty",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/redacted-string": {
+        "name": "codex-utils-redacted-string",
+        "root": "codex-rs/utils/redacted-string",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/rustls-provider": {
+        "name": "codex-utils-rustls-provider",
+        "root": "codex-rs/utils/rustls-provider",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/sandbox-summary": {
+        "name": "codex-utils-sandbox-summary",
+        "root": "codex-rs/utils/sandbox-summary",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/sleep-inhibitor": {
+        "name": "codex-utils-sleep-inhibitor",
+        "root": "codex-rs/utils/sleep-inhibitor",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/stream-parser": {
+        "name": "codex-utils-stream-parser",
+        "root": "codex-rs/utils/stream-parser",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/string": {
+        "name": "codex-utils-string",
+        "root": "codex-rs/utils/string",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/template": {
+        "name": "codex-utils-template",
+        "root": "codex-rs/utils/template",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/time": {
+        "name": "codex-utils-time",
+        "root": "codex-rs/utils/time",
+        "version": "0.0.0"
+      },
+      "codex-rs/utils/yaml": {
+        "name": "codex-utils-yaml",
+        "root": "codex-rs/utils/yaml",
+        "version": "0.0.0"
+      },
+      "codex-rs/websocket-client": {
+        "name": "codex-websocket-client",
+        "root": "codex-rs/websocket-client",
+        "version": "0.0.0"
+      },
+      "codex-rs/windows-sandbox-rs": {
+        "name": "codex-windows-sandbox",
+        "root": "codex-rs/windows-sandbox-rs",
+        "version": "0.0.0"
+      },
+      "codex-rs/workload-identity": {
+        "name": "codex-workload-identity",
+        "root": "codex-rs/workload-identity",
+        "version": "0.0.0"
+      }
+    },
+    "actual_local_roots_count": 194,
+    "all_actual_roots_have_complete_source": true,
+    "complete_local_source_scope": [
+      "codex-rs/agent-graph-store",
+      "codex-rs/agent-identity",
+      "codex-rs/analytics",
+      "codex-rs/ansi-escape",
+      "codex-rs/app-server",
+      "codex-rs/app-server-client",
+      "codex-rs/app-server-daemon",
+      "codex-rs/app-server-protocol",
+      "codex-rs/app-server-protocol-noop-macros",
+      "codex-rs/app-server-test-client",
+      "codex-rs/app-server-transport",
+      "codex-rs/app-server/tests/common",
+      "codex-rs/apply-patch",
+      "codex-rs/arg0",
+      "codex-rs/async-utils",
+      "codex-rs/aws-auth",
+      "codex-rs/backend-client",
+      "codex-rs/build-info",
+      "codex-rs/bwrap",
+      "codex-rs/chatgpt",
+      "codex-rs/cli",
+      "codex-rs/cloud-config",
+      "codex-rs/cloud-tasks",
+      "codex-rs/cloud-tasks-client",
+      "codex-rs/cloud-tasks-mock-client",
+      "codex-rs/code-mode",
+      "codex-rs/code-mode-host",
+      "codex-rs/code-mode-protocol",
+      "codex-rs/code-mode-runtime",
+      "codex-rs/codex-api",
+      "codex-rs/codex-backend-openapi-models",
+      "codex-rs/codex-client",
+      "codex-rs/codex-experimental-api-macros",
+      "codex-rs/codex-home",
+      "codex-rs/codex-mcp",
+      "codex-rs/collaboration-mode-templates",
+      "codex-rs/config",
+      "codex-rs/connectors",
+      "codex-rs/context-fragments",
+      "codex-rs/core",
+      "codex-rs/core-api",
+      "codex-rs/core-plugins",
+      "codex-rs/core/tests/common",
+      "codex-rs/diagnostics",
+      "codex-rs/exec",
+      "codex-rs/exec-server",
+      "codex-rs/exec-server-protocol",
+      "codex-rs/exec-server/tests/support",
+      "codex-rs/execpolicy",
+      "codex-rs/ext/agent",
+      "codex-rs/ext/connectors",
+      "codex-rs/ext/extension-api",
+      "codex-rs/ext/git-attribution",
+      "codex-rs/ext/goal",
+      "codex-rs/ext/guardian-v2",
+      "codex-rs/ext/hepta-governance",
+      "codex-rs/ext/hepta-memory",
+      "codex-rs/ext/hepta-prompt",
+      "codex-rs/ext/history-notes",
+      "codex-rs/ext/image-generation",
+      "codex-rs/ext/items",
+      "codex-rs/ext/mcp",
+      "codex-rs/ext/memories",
+      "codex-rs/ext/queue",
+      "codex-rs/ext/skills",
+      "codex-rs/ext/web-search",
+      "codex-rs/external-agent-migration",
+      "codex-rs/features",
+      "codex-rs/feedback",
+      "codex-rs/file-search",
+      "codex-rs/file-system",
+      "codex-rs/file-watcher",
+      "codex-rs/git-utils",
+      "codex-rs/hepta-agent-protocol",
+      "codex-rs/hepta-agentd",
+      "codex-rs/hepta-authbus",
+      "codex-rs/hepta-authbus-p1-3-qualification",
+      "codex-rs/hepta-automation",
+      "codex-rs/hepta-bao-adapter",
+      "codex-rs/hepta-bellman-operator",
+      "codex-rs/hepta-codex-adapter",
+      "codex-rs/hepta-cognitive-read",
+      "codex-rs/hepta-cognitive-store",
+      "codex-rs/hepta-cognitive-types",
+      "codex-rs/hepta-compact-engine",
+      "codex-rs/hepta-compiled-use",
+      "codex-rs/hepta-context-compiler",
+      "codex-rs/hepta-contracts",
+      "codex-rs/hepta-control-plane",
+      "codex-rs/hepta-evidence",
+      "codex-rs/hepta-fleet",
+      "codex-rs/hepta-infer-core",
+      "codex-rs/hepta-infer-worker-host",
+      "codex-rs/hepta-inferd",
+      "codex-rs/hepta-intelligence",
+      "codex-rs/hepta-intelligence-eval",
+      "codex-rs/hepta-intuition",
+      "codex-rs/hepta-kg",
+      "codex-rs/hepta-learning-artifacts",
+      "codex-rs/hepta-learning-ledger",
+      "codex-rs/hepta-matrix-protocol",
+      "codex-rs/hepta-matrix-sdk",
+      "codex-rs/hepta-matrix-store",
+      "codex-rs/hepta-matrixd",
+      "codex-rs/hepta-memory",
+      "codex-rs/hepta-memory-federation",
+      "codex-rs/hepta-memory-retrieval",
+      "codex-rs/hepta-native-gateway",
+      "codex-rs/hepta-ndu",
+      "codex-rs/hepta-neuron",
+      "codex-rs/hepta-objective",
+      "codex-rs/hepta-operations",
+      "codex-rs/hepta-operator-acceptance",
+      "codex-rs/hepta-paths",
+      "codex-rs/hepta-plasticity",
+      "codex-rs/hepta-prompt-optimizer",
+      "codex-rs/hepta-prompt-registry",
+      "codex-rs/hepta-runtime",
+      "codex-rs/hepta-shadow-qualification",
+      "codex-rs/hepta-supervisor",
+      "codex-rs/hepta-types",
+      "codex-rs/hepta-wire",
+      "codex-rs/history",
+      "codex-rs/hooks",
+      "codex-rs/http-client",
+      "codex-rs/install-context",
+      "codex-rs/keyring-store",
+      "codex-rs/linux-sandbox",
+      "codex-rs/lmstudio",
+      "codex-rs/login",
+      "codex-rs/mcp-server",
+      "codex-rs/mcp-server/tests/common",
+      "codex-rs/memories/read",
+      "codex-rs/memories/write",
+      "codex-rs/message-history",
+      "codex-rs/model-provider",
+      "codex-rs/model-provider-info",
+      "codex-rs/models-manager",
+      "codex-rs/network-proxy",
+      "codex-rs/ollama",
+      "codex-rs/otel",
+      "codex-rs/plugin",
+      "codex-rs/process-hardening",
+      "codex-rs/prompts",
+      "codex-rs/protocol",
+      "codex-rs/response-debug-context",
+      "codex-rs/responses-api-proxy",
+      "codex-rs/rmcp-client",
+      "codex-rs/rollout",
+      "codex-rs/rollout-trace",
+      "codex-rs/sandboxing",
+      "codex-rs/secrets",
+      "codex-rs/shell-command",
+      "codex-rs/shell-escalation",
+      "codex-rs/skills",
+      "codex-rs/state",
+      "codex-rs/stdio-to-uds",
+      "codex-rs/terminal-detection",
+      "codex-rs/test-binary-support",
+      "codex-rs/third_party/age-0.11.5-i18n",
+      "codex-rs/third_party/anymap2-compat",
+      "codex-rs/third_party/aws-config-1.12.0",
+      "codex-rs/third_party/curve25519-dalek-4.1.3",
+      "codex-rs/third_party/getrandom-0.2.17",
+      "codex-rs/third_party/i18n-config-0.4.8",
+      "codex-rs/third_party/matrix-sdk-sqlite-0.19.1",
+      "codex-rs/third_party/oauth2-5.0.0-time",
+      "codex-rs/third_party/pagable-0.4.2-postcard-std",
+      "codex-rs/third_party/rama-crypto-0.3.0-time-backport",
+      "codex-rs/third_party/rmcp-3.9.0-time",
+      "codex-rs/third_party/secret-service-6.0.0",
+      "codex-rs/third_party/serde-saphyr-2.0.0",
+      "codex-rs/third_party/sqlx-sqlite-0.9.0",
+      "codex-rs/third_party/starlark-0.14.2-blake3-backport",
+      "codex-rs/third_party/zbus-secret-service-keyring-store-1.0.1",
+      "codex-rs/third_party/zip-9.1.3",
+      "codex-rs/thread-manager-sample",
+      "codex-rs/thread-store",
+      "codex-rs/tools",
+      "codex-rs/tui",
+      "codex-rs/uds",
+      "codex-rs/utils/absolute-path",
+      "codex-rs/utils/approval-presets",
+      "codex-rs/utils/audio",
+      "codex-rs/utils/build-identity",
+      "codex-rs/utils/cache",
+      "codex-rs/utils/cargo-bin",
+      "codex-rs/utils/cli",
+      "codex-rs/utils/elapsed",
+      "codex-rs/utils/fuzzy-match",
+      "codex-rs/utils/home-dir",
+      "codex-rs/utils/image",
+      "codex-rs/utils/json-to-toml",
+      "codex-rs/utils/oss",
+      "codex-rs/utils/output-truncation",
+      "codex-rs/utils/path-uri",
+      "codex-rs/utils/path-utils",
+      "codex-rs/utils/plugins",
+      "codex-rs/utils/pty",
+      "codex-rs/utils/readiness",
+      "codex-rs/utils/redacted-string",
+      "codex-rs/utils/rustls-provider",
+      "codex-rs/utils/sandbox-summary",
+      "codex-rs/utils/sleep-inhibitor",
+      "codex-rs/utils/stream-parser",
+      "codex-rs/utils/string",
+      "codex-rs/utils/template",
+      "codex-rs/utils/time",
+      "codex-rs/utils/yaml",
+      "codex-rs/v8-poc",
+      "codex-rs/websocket-client",
+      "codex-rs/windows-sandbox-rs",
+      "codex-rs/workload-identity"
+    ],
+    "full_workspace_qualification": false,
+    "selected_packages": [
+      "codex-cli",
+      "codex-code-mode-host",
+      "codex-hepta-infer-worker-host",
+      "codex-core",
+      "codex-app-server",
+      "codex-extension-api",
+      "codex-hepta-agent-protocol",
+      "codex-hepta-agentd"
+    ],
+    "source_command": [
+      "cargo",
+      "tree",
+      "-p",
+      "codex-cli",
+      "-p",
+      "codex-code-mode-host",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "-p",
+      "codex-core",
+      "-p",
+      "codex-app-server",
+      "-p",
+      "codex-extension-api",
+      "-p",
+      "codex-hepta-agent-protocol",
+      "-p",
+      "codex-hepta-agentd",
+      "--offline",
+      "--locked",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "--prefix",
+      "none",
+      "--format",
+      "{p} features={f}",
+      "--edges",
+      "normal,build,dev"
+    ],
+    "source_input_digest": "b6e52b4ae9309504937a93665798189be1158411a9185a540dea456a99496253",
+    "source_stdout_sha256": "691a8ef09e060e2333b60bdb307afae91c40cae15bbe3bd89af1906ee07e8d8a"
+  },
+  "new_binary_build_claimed": false,
+  "original_binary_controller_failure_preserved": true,
+  "original_failed_stable_id_compile_receipt_sha256": "166b1a23c26f2d1d379772e24ed18da46dc3c022134bbd3fed7a91d65c7bcbcd",
+  "original_first_fix_failure_preserved": true,
+  "original_packaging_reader_failure_preserved": {
+    "controller_exit_code": 1,
+    "job_id": "1a2428e3913-e37d-b184",
+    "reason": "The pinned original summary includes (1 slow); v1 incorrectly required no slow marker. Original 138-test qualification is not reclassified."
+  },
+  "original_teacher_fixture_137_of_138_failed_receipt_sha256": "40f232052151318cb70cebaddcbdc55ecdf7ff3b40b9abff4f08a1fb0b78409a",
+  "original_worker_600s_source_gate_failure_preserved": true,
+  "phases": {
+    "final-format": {
+      "actual_changes": {
+        "added_paths": [],
+        "changed_paths": [
+          "codex-rs/hepta-infer-worker-host/src/native_cell_input.rs"
+        ],
+        "missing_paths": []
+      },
+      "cgroup_cpu_seconds": 2.755614,
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "memory_peak_bytes": 373014528,
+      "owned_remaining": [],
+      "postcheck_errors": [],
+      "qualification_passed": true,
+      "receipt_path": "/home/qian-qi/hepta-worker-teacher-profile-finishing-3f50-evidence-v2/05-final-format/receipt.json",
+      "receipt_sha256": "0abc6f43015c8efa7f91d12a9f683f3f32ca4a149258174393c7449343837fd4",
+      "recipe_exit_code": 0,
+      "recipe_seconds": 2.742136026965454,
+      "source_digest_after": "88eaba839ca8119bf6816b55aa5bc92c3c86f479a535f40f1efcbd1e8d38af35",
+      "source_digest_before": "864b28d6cbeaef131d3bdf7807e2f8d1fec950c4c267cacd0820e55d1ea1ce0e",
+      "timed_out": false
+    },
+    "first-fix-failed": {
+      "actual_changes": {
+        "added_paths": [],
+        "changed_paths": [],
+        "missing_paths": []
+      },
+      "cgroup_cpu_seconds": 546.52346,
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--offline",
+        "--locked"
+      ],
+      "memory_peak_bytes": 2418409472,
+      "owned_remaining": [],
+      "postcheck_errors": [],
+      "qualification_passed": false,
+      "receipt_path": "/home/qian-qi/hepta-worker-teacher-profile-finishing-3f50-evidence-v1/04-fix/receipt.json",
+      "receipt_sha256": "134a97c093688b6c38c1f59ee3882949e7fd5a2c8620e1129b77bab3c2d56190",
+      "recipe_exit_code": 143,
+      "recipe_seconds": 600.0521143968217,
+      "source_digest_after": "b6e52b4ae9309504937a93665798189be1158411a9185a540dea456a99496253",
+      "source_digest_before": "b6e52b4ae9309504937a93665798189be1158411a9185a540dea456a99496253",
+      "timed_out": true
+    },
+    "graph": {
+      "actual_changes": {
+        "added_paths": [],
+        "changed_paths": [],
+        "missing_paths": []
+      },
+      "cgroup_cpu_seconds": 1.901882,
+      "command": [
+        "cargo",
+        "tree",
+        "-p",
+        "codex-cli",
+        "-p",
+        "codex-code-mode-host",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-core",
+        "-p",
+        "codex-app-server",
+        "-p",
+        "codex-extension-api",
+        "-p",
+        "codex-hepta-agent-protocol",
+        "-p",
+        "codex-hepta-agentd",
+        "--offline",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--prefix",
+        "none",
+        "--format",
+        "{p} features={f}",
+        "--edges",
+        "normal,build,dev"
+      ],
+      "memory_peak_bytes": 503386112,
+      "owned_remaining": [],
+      "postcheck_errors": [],
+      "qualification_passed": true,
+      "receipt_path": "/home/qian-qi/hepta-worker-teacher-profile-original-3f50-evidence-v1/01-graph/receipt.json",
+      "receipt_sha256": "086d271007e76ab9dfa5e03045f0f2a602eec9aa3b262848f09cd3213d6c0ccb",
+      "recipe_exit_code": 0,
+      "recipe_seconds": 3.117633453104645,
+      "source_digest_after": "b6e52b4ae9309504937a93665798189be1158411a9185a540dea456a99496253",
+      "source_digest_before": "b6e52b4ae9309504937a93665798189be1158411a9185a540dea456a99496253",
+      "timed_out": false
+    },
+    "initial-format": {
+      "actual_changes": {
+        "added_paths": [],
+        "changed_paths": [],
+        "missing_paths": []
+      },
+      "cgroup_cpu_seconds": 2.707188,
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "memory_peak_bytes": 101138432,
+      "owned_remaining": [],
+      "postcheck_errors": [],
+      "qualification_passed": true,
+      "receipt_path": "/home/qian-qi/hepta-worker-teacher-profile-original-3f50-evidence-v1/02-initial-format-v2/receipt.json",
+      "receipt_sha256": "cd792d649949da90132b6dc76117eeb88f47fb5a794e6203ceda62acb2e9d386",
+      "recipe_exit_code": 0,
+      "recipe_seconds": 3.0163623781409115,
+      "source_digest_after": "b6e52b4ae9309504937a93665798189be1158411a9185a540dea456a99496253",
+      "source_digest_before": "b6e52b4ae9309504937a93665798189be1158411a9185a540dea456a99496253",
+      "timed_out": false
+    },
+    "second-fix": {
+      "actual_changes": {
+        "added_paths": [],
+        "changed_paths": [
+          "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+          "codex-rs/hepta-infer-worker-host/src/native_cell_input.rs"
+        ],
+        "missing_paths": []
+      },
+      "cgroup_cpu_seconds": 217.109079,
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--offline",
+        "--locked"
+      ],
+      "memory_peak_bytes": 2743484416,
+      "owned_remaining": [],
+      "postcheck_errors": [],
+      "qualification_passed": true,
+      "receipt_path": "/home/qian-qi/hepta-worker-teacher-profile-finishing-3f50-evidence-v2/04-fix/receipt.json",
+      "receipt_sha256": "740bb018149b857c7b2501b15945768435335aa1a52a55395aa497651c62f315",
+      "recipe_exit_code": 0,
+      "recipe_seconds": 231.48874367005192,
+      "source_digest_after": "864b28d6cbeaef131d3bdf7807e2f8d1fec950c4c267cacd0820e55d1ea1ce0e",
+      "source_digest_before": "b6e52b4ae9309504937a93665798189be1158411a9185a540dea456a99496253",
+      "timed_out": false
+    },
+    "test-worker": {
+      "actual_changes": {
+        "added_paths": [
+          "codex-rs/target/nextest/local/junit.xml"
+        ],
+        "changed_paths": [],
+        "missing_paths": []
+      },
+      "cgroup_cpu_seconds": 88.080151,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--offline",
+        "--locked",
+        "--test-threads",
+        "2",
+        "--status-level",
+        "skip"
+      ],
+      "memory_peak_bytes": 3390218240,
+      "owned_remaining": [],
+      "postcheck_errors": [],
+      "qualification_passed": true,
+      "receipt_path": "/home/qian-qi/hepta-worker-teacher-profile-original-3f50-evidence-v1/03-test-worker-v2/receipt.json",
+      "receipt_sha256": "4d9ca893b8294f040e32de3c7a881becbe4135ce9c745257fc2e1ef978390e80",
+      "recipe_exit_code": 0,
+      "recipe_seconds": 117.63490614900365,
+      "source_digest_after": "b6e52b4ae9309504937a93665798189be1158411a9185a540dea456a99496253",
+      "source_digest_before": "b6e52b4ae9309504937a93665798189be1158411a9185a540dea456a99496253",
+      "timed_out": false
+    }
+  },
+  "post_test_change": "Original clippy replaced a test map closure with the same method reference and negated Option::is_some_and(eq) with Option::is_none_or(ne); original final rustfmt only split the latter method chain onto separate lines.",
+  "post_test_changed_paths": [
+    "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_cell_input.rs"
+  ],
+  "publication": {
+    "branch_or_PR_created_by_this_packager": false,
+    "candidate_paths": [
+      "codex-rs/Cargo.lock",
+      "codex-rs/app-server/Cargo.toml",
+      "codex-rs/app-server/src/extensions.rs",
+      "codex-rs/app-server/src/lib.rs",
+      "codex-rs/app-server/src/message_processor.rs",
+      "codex-rs/app-server/src/ordinary_memory_bridge.rs",
+      "codex-rs/app-server/src/ordinary_memory_bridge_test_support.rs",
+      "codex-rs/app-server/src/ordinary_memory_bridge_tests.rs",
+      "codex-rs/app-server/src/ordinary_memory_document.rs",
+      "codex-rs/core/src/client.rs",
+      "codex-rs/core/src/client_common.rs",
+      "codex-rs/core/src/client_provider_policy_tests.rs",
+      "codex-rs/core/src/compact_remote_v2.rs",
+      "codex-rs/core/src/lib.rs",
+      "codex-rs/core/src/provider_tool_capture.rs",
+      "codex-rs/core/src/provider_tool_slot.rs",
+      "codex-rs/core/src/session/mod.rs",
+      "codex-rs/core/src/session/turn.rs",
+      "codex-rs/core/src/stream_events_utils.rs",
+      "codex-rs/core/src/tool_attempt_capture.rs",
+      "codex-rs/core/src/tools/parallel.rs",
+      "codex-rs/core/src/tools/provider_tool_binding_tests.rs",
+      "codex-rs/core/src/tools/registry.rs",
+      "codex-rs/core/src/tools/registry_tests.rs",
+      "codex-rs/core/src/tools/router.rs",
+      "codex-rs/core/src/tools/tool_attempt_capture_tests.rs",
+      "codex-rs/core/src/visible_provider_bridge_lifecycle_tests.rs",
+      "codex-rs/core/src/visible_provider_capture.rs",
+      "codex-rs/core/src/visible_provider_capture_tests.rs",
+      "codex-rs/core/src/visible_provider_input.rs",
+      "codex-rs/core/src/visible_provider_tool_input.rs",
+      "codex-rs/core/tests/suite/model_provider_policy.rs",
+      "codex-rs/core/tests/suite/provider_tool_binding_tests.rs",
+      "codex-rs/core/tests/suite/visible_provider_capture_tests.rs",
+      "codex-rs/ext/extension-api/src/state.rs",
+      "codex-rs/ext/extension-api/src/state_remove_tests.rs",
+      "codex-rs/hepta-agent-protocol/src/lib.rs",
+      "codex-rs/hepta-agent-protocol/src/ordinary_memory.rs",
+      "codex-rs/hepta-agent-protocol/src/ordinary_memory_tests.rs",
+      "codex-rs/hepta-agent-protocol/src/shared_replay.rs",
+      "codex-rs/hepta-agent-protocol/src/shared_replay_tests.rs",
+      "codex-rs/hepta-agentd/src/app_runtime.rs",
+      "codex-rs/hepta-agentd/src/client.rs",
+      "codex-rs/hepta-agentd/src/client_ordinary_memory.rs",
+      "codex-rs/hepta-agentd/src/client_replay.rs",
+      "codex-rs/hepta-agentd/src/lib.rs",
+      "codex-rs/hepta-agentd/src/state.rs",
+      "codex-rs/hepta-agentd/src/state_control.rs",
+      "codex-rs/hepta-agentd/src/state_ordinary_memory.rs",
+      "codex-rs/hepta-agentd/src/state_ordinary_memory_tests.rs",
+      "codex-rs/hepta-agentd/src/state_replay_control.rs",
+      "codex-rs/hepta-agentd/src/state_replay_control_tests.rs",
+      "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "codex-rs/hepta-infer-core/src/native_capture_journal.rs",
+      "codex-rs/hepta-infer-core/src/native_control.rs",
+      "codex-rs/hepta-infer-core/src/native_control_tests.rs",
+      "codex-rs/hepta-infer-core/src/native_turn_material.rs",
+      "codex-rs/hepta-infer-core/src/native_turn_material_tests.rs",
+      "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_cell_input.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_cell_sample.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_cell_sample_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_lexical_input.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_lexical_input_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_passive_output.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_passive_output_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_passive_source_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_plain_replay.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_plain_replay_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_teacher_capture.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_teacher_capture_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_turn_material.rs",
+      "codex-rs/hepta-memory/migrations/0016_atomic_semantic_commits.sql",
+      "codex-rs/hepta-memory/src/cognitive_canonical_identity_memo.rs",
+      "codex-rs/hepta-memory/src/cognitive_canonical_identity_memo_tests.rs",
+      "codex-rs/hepta-memory/src/cognitive_fact_digest_batch.rs",
+      "codex-rs/hepta-memory/src/cognitive_fact_digest_batch_tests.rs",
+      "codex-rs/hepta-memory/src/cognitive_fact_set_digest.rs",
+      "codex-rs/hepta-memory/src/cognitive_intelligence_writer.rs",
+      "codex-rs/hepta-memory/src/cognitive_intelligence_writer_tests.rs",
+      "codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs",
+      "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+      "codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+      "codex-rs/hepta-memory/src/cognitive_store.rs",
+      "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+      "codex-rs/hepta-memory/src/lib.rs",
+      "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "codex-rs/hepta-memory/src/local_lease_outbox_readback.rs",
+      "codex-rs/hepta-memory/src/production_cognitive_marker.rs",
+      "codex-rs/hepta-memory/src/production_cognitive_marker_tests.rs",
+      "codex-rs/hepta-memory/src/production_cognitive_readback.rs",
+      "codex-rs/hepta-memory/src/production_cognitive_readback_tests.rs",
+      "codex-rs/hepta-memory/src/production_writer.rs",
+      "codex-rs/hepta-memory/src/shared_experience.rs",
+      "codex-rs/hepta-memory/src/shared_experience_control.rs",
+      "codex-rs/hepta-memory/src/shared_experience_control_tests.rs"
+    ],
+    "upstream_parent": null
+  },
+  "retained_provenance": {
+    "all_old_failures_preserved": true,
+    "ancestor_stable_id_provenance": {
+      "ancestor_normalized_provenance": {
+        "binary_build_input_digest": "64d1d7223b947b91a1ef27593aa379d599bb93ba6f154cb87f4204d63073801c",
+        "changed_package_dependency_order": [
+          "codex-app-server"
+        ],
+        "current_input_digest": "38943447190c67b057b69d88e162271cbf1c31f2b44fba7aff3873f2a327c3f0",
+        "exact_lock_bytes": 421173,
+        "new_binary_build_claimed": false,
+        "normalized_lock_sha256": "e3a0e98332ecd6b264de31162a470732c02e6315ca915070b373f171aa7a9218",
+        "old_build_and_worker_controller_failures_preserved": true,
+        "old_worker_readback_sha256": "0d163999c59362a2c0191c87a11a04e4fb2b1bf27dd05b9cbbd8519a73d9bca6",
+        "original_and_normalized_manifest_only_lock_diff": true,
+        "original_lock_sha256": "899f6cefeb8097787adbeff29c06dab2b6f1bf94c917fecfd4f3b723930461aa",
+        "package_records": 1529,
+        "retained_proof_sha256": "ef0afbe618c413b219ea6ae6e4ae4da645edb92081f5efd7de617d3d6fa52a1b",
+        "versions_sources_checksums_dependency_multisets_unchanged": true
+      },
+      "binary_build_input_digest": "64d1d7223b947b91a1ef27593aa379d599bb93ba6f154cb87f4204d63073801c",
+      "binary_dependency_union": {
+        "codex-cli": {
+          "reachable_package_names": 1239,
+          "worker_host_reachable": false
+        },
+        "codex-code-mode-host": {
+          "reachable_package_names": 699,
+          "worker_host_reachable": false
+        }
+      },
+      "binary_dependency_union_receipt_sha256": "b8e7a12a4b474a213721189a9824edd8b99368d685d455c4160f7c69e408e08b",
+      "binary_dependency_union_scope": "All lock edges unioned across every same-name package record; no feature/target pruning.",
+      "binary_dependency_union_script_sha256": "10aedd1ddd41a88a1453e525e02913453ffd6530430dfbc204e8fe27efaa85b8",
+      "changed_from_normalized_paths": [
+        "codex-rs/hepta-infer-worker-host/src/native_passive_output.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_teacher_capture.rs"
+      ],
+      "current_candidate_count": 102,
+      "current_candidate_manifest_sha256": "5fdd0aa8a6d63101c18db361176aa0ae2783b44f0b92e38081cfdd1d74ed90b1",
+      "current_input_digest": "5989b8b02a1343d9fe71a4e8e2896310f6829916423853a18ddec5fe419c3ecd",
+      "new_binary_build_claimed": false,
+      "normalized_ancestor_input_digest": "38943447190c67b057b69d88e162271cbf1c31f2b44fba7aff3873f2a327c3f0",
+      "original_failed_owned_processes_now": [],
+      "original_failed_receipt_sha256": "166b1a23c26f2d1d379772e24ed18da46dc3c022134bbd3fed7a91d65c7bcbcd",
+      "original_failed_recipe_exit_code": 101,
+      "original_failed_terminal_sha256": "6c27cffe9fad83a8d9e8fd6fad2fa340cc66261249302e9b6a3cc5fbca26a781",
+      "original_failed_tests_executed": 0,
+      "original_failure_reclassified": false,
+      "original_lock_ordering_and_all_old_failures_preserved": true,
+      "transition_job_id": "1a2420f4dfb-e37d-ab10",
+      "transition_manifest_after_sha256": "6055817d71329b42dbc86ea31dbbd2cc8690b0b60ad6c012ad2840ff71275761",
+      "transition_observed_terminal": "succeeded",
+      "transition_proof_sha256": "81e193ef2f92dbfda22004ea5785841b0fc25dfe52b8449235d4b348b21873fe",
+      "transition_ready_sha256": "bd51ff858f54ebb93cb863a8501c4666304552bf46d1bb251915f39b4b7fef1b",
+      "two_production_calls_only": true
+    },
+    "binary_build_input_digest": "64d1d7223b947b91a1ef27593aa379d599bb93ba6f154cb87f4204d63073801c",
+    "cfg_test_fixture_only": true,
+    "changed_from_stable_id_paths": [
+      "codex-rs/hepta-infer-worker-host/src/native_teacher_capture_tests.rs"
+    ],
+    "current_candidate_count": 102,
+    "current_candidate_manifest_sha256": "6cc3d7638c79baae07e30fe84905cad4de7e7fc1300e959101ee724ee6de9769",
+    "current_input_digest": "b6e52b4ae9309504937a93665798189be1158411a9185a540dea456a99496253",
+    "exact_old_generated_report_preserved": {
+      "destination": "/home/qian-qi/hepta-worker-teacher-profile-fixture-transition-3f50-evidence-v1/moved-generated/codex-rs/target/nextest/local/junit.xml",
+      "identity": {
+        "git_blob": "aaf2b6a179b67d2e4088ed4bcdc01f0640709c1d",
+        "git_mode": "100644",
+        "sha256": "53ac2ca6253627bcb1f79e93bd7a2db04a7ad00df109d3ee3c26db1f58c76b2f",
+        "size": 35627
+      },
+      "path": "codex-rs/target/nextest/local/junit.xml"
+    },
+    "new_binary_build_claimed": false,
+    "original_failed_owned_processes_now": [],
+    "original_failed_receipt_sha256": "40f232052151318cb70cebaddcbdc55ecdf7ff3b40b9abff4f08a1fb0b78409a",
+    "original_failed_recipe_exit_code": 100,
+    "original_failed_terminal_sha256": "9e37eef536fbf83280dbdc015b9c33b60e9079ea7470886eceef26ef3d075463",
+    "original_failed_test_counts": [
+      138,
+      137,
+      1,
+      0
+    ],
+    "original_failure_reclassified": false,
+    "original_remaining_process_record_count": 4,
+    "production_changed": false,
+    "sealed_original_phase_archive": {
+      "path": "/home/qian-qi/hepta-worker-teacher-profile-fixture-transition-3f50-evidence-v1/ORIGINAL_FAILED_PHASE.tar.xz",
+      "sha256": "275ac5c677a6602bab0c3d60068d909fdedfe98af9ab8fff9075ae19efde3c31",
+      "size": 1158200
+    },
+    "stable_id_ancestor_input_digest": "5989b8b02a1343d9fe71a4e8e2896310f6829916423853a18ddec5fe419c3ecd",
+    "transition_job_id": "1a2422f45bc-e37d-accb",
+    "transition_manifest_after_sha256": "4a3beef45e4059c072dec40a0f1cc84ba4b3f74af8cbcbacdc0c69afa1f66f81",
+    "transition_observed_terminal": "succeeded",
+    "transition_proof_sha256": "bad94c8ad673ebbd623b27178f7cd5f2227cef112d72ad13d7964238b55f13dc",
+    "transition_ready_sha256": "41de2596f585ef11b92839d96a5224698c6fa6035cbafae9515a9d6110f15013"
+  },
+  "runtime_binaries": {
+    "codex": {
+      "path": "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/codex",
+      "sha256": "66982bda9fbe8eab06df42d4a557a1ffc3ce6ba675ecc586851e997e8bafea36",
+      "size": 563911592
+    },
+    "codex-code-mode-host": {
+      "path": "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/codex-code-mode-host",
+      "sha256": "afef4e09d9b70656fee37dcbe2155d3a0e6bf8053f43c9617d02498e0af78829",
+      "size": 120702384
+    }
+  },
+  "schema": "hepta.worker-native-summary.v1",
+  "six_recorded_cgroup_cpu_seconds": 859.077374,
+  "six_recorded_recipe_seconds_including_first_failed_fix": 958.0518960740883,
+  "source_freeze_scope": "Complete original worker package on the composite tested source, followed by original fix/final-format. No claim that all 102 candidate paths received their own package tests.",
+  "status": "ORIGINAL_138_WORKER_TESTS_PASSED_WITH_REVIEWED_POST_TEST_FIX_AND_FINAL_FORMAT",
+  "tested_source_digest": "b6e52b4ae9309504937a93665798189be1158411a9185a540dea456a99496253",
+  "tests": {
+    "failed": 0,
+    "junit_run_id": "7ecdb2c8-d27c-4254-ab17-b0c2e0e78985",
+    "native_scope": "Complete original codex-hepta-infer-worker-host package recipe only.",
+    "passed": 138,
+    "required_exact_names": {
+      "changed_teacher_profile_conflicts_before_any_physical_replay": "native_app_server::control::tests::changed_teacher_profile_conflicts_before_any_physical_replay",
+      "finite_cell_batch_uses_actual_parent_generation_and_preserves_lexical_collisions": "native_app_server::tests::cell_sample_tests::finite_cell_batch_uses_actual_parent_generation_and_preserves_lexical_collisions",
+      "finite_cell_budget_retry_and_context_configuration_fail_closed_without_a_target": "native_app_server::tests::cell_sample_tests::finite_cell_budget_retry_and_context_configuration_fail_closed_without_a_target",
+      "lexical_default_off_source_binding_and_byte_limits_fail_closed": "native_app_server::tests::lexical_input_tests::lexical_default_off_source_binding_and_byte_limits_fail_closed",
+      "lexical_order_loss_capacity_and_exact_retry_are_explicit": "native_app_server::tests::lexical_input_tests::lexical_order_loss_capacity_and_exact_retry_are_explicit",
+      "lexical_utf8_bytes_have_two_explicit_q24_recipes_and_no_target": "native_app_server::tests::lexical_input_tests::lexical_utf8_bytes_have_two_explicit_q24_recipes_and_no_target",
+      "passive_capture_is_opt_in_schema_free_and_counts_encoded_projection_bytes": "native_app_server::tests::capture_tests::passive_tests::passive_capture_is_opt_in_schema_free_and_counts_encoded_projection_bytes",
+      "passive_projection_requires_one_explicit_final_at_the_observed_terminal_cut": "native_app_server::tests::capture_tests::passive_tests::passive_projection_requires_one_explicit_final_at_the_observed_terminal_cut",
+      "real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+      "real_passive_final_source_preserves_request_and_current_replay": "native_app_server::tests::passive_source_tests::real_passive_final_source_preserves_request_and_current_replay",
+      "schema_mismatch_and_added_message_capacity_refuse_capture": "native_app_server::tests::capture_tests::teacher_tests::schema_mismatch_and_added_message_capacity_refuse_capture",
+      "teacher_profile_refuses_ambiguous_or_unbounded_action_spaces": "native_app_server::tests::capture_tests::teacher_tests::teacher_profile_refuses_ambiguous_or_unbounded_action_spaces",
+      "visible_label_requires_one_exact_completed_final_message": "native_app_server::tests::capture_tests::teacher_tests::visible_label_requires_one_exact_completed_final_message"
+    },
+    "run": 138,
+    "skipped": 0,
+    "unique_binary_test_pairs": [
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::attachment_rejects_memory_overflow_without_mutation"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::capacity_is_fail_closed"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::detached_last_cell_releases_encoder"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::encoder_identity_includes_runtime_and_device"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::fanout_rejects_cross_device_cell"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::legacy_model_manifest_bridge_preserves_runtime_identity"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::logical_cell_scale_accounts_for_one_encoder_and_each_head"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::manifest_bridge_binds_base_weights_and_private_head"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::mismatched_shared_bytes_are_rejected"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "composition::tests::shared_encoder_loads_once_and_heads_fan_out"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "final_use_authorizer::tests::connected_issuer_peer_uid_must_match_configured_owner"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "final_use_authorizer::tests::endpoint_denial_updates_head_and_old_head_cannot_roll_back"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "final_use_authorizer::tests::exact_signed_grant_becomes_one_entry_verified_token"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "final_use_authorizer::tests::forged_grant_never_reaches_effect_entry"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "final_use_authorizer::tests::linux_issuer_process_pin_checks_each_field"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "final_use_authorizer::tests::linux_production_open_keeps_legacy_config_and_rejects_an_invalid_pin"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::batch_v1_receipts_are_individually_verified_without_single_backend_calls"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::dispatches_exactly_one_backend_batch_and_returns_ordered_outputs"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::driver_error_after_batch_dispatch_fences_worker_and_releases_slots"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::duplicate_and_payload_drift_fail_before_dispatch"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::incompatible_encoder_and_cancelled_request_fail_before_dispatch"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::malformed_driver_results_are_not_published_and_slots_are_released"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::rejects_token_budget_above_loaded_model_and_reservation"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::reordered_identical_head_outputs_are_rejected_as_payload_mismatch"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::reported_batch_transient_overgrant_fences_every_cell_after_dispatch"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::reported_multi_cell_cohort_memory_fences_before_publishing_any_row"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::batch::tests::whole_batch_output_floor_rejects_before_mutating_slots_or_dispatch"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::a_manifest_without_the_actual_head_catalog_is_not_loadable"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::actual_gated_cpu_batch_runs_independent_heads_and_does_not_fabricate_logits"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::failed_or_empty_legacy_batch_never_counts_as_completed_physical_work"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::failed_shared_arc_batch_does_not_increment_successful_physical_count"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::forbids_two_selected_head_revisions_for_one_cell"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::gated_driver_rejects_insufficient_resident_budget_before_sealing"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::immutable_digest_changes_with_cell_identity_or_learning_proposal"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::native_64_256_1024_4096_cell_gated_cpu_batches_preserve_isolation"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::q24_rounding_is_ties_to_even_in_both_directions"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::rejects_excess_capacity_and_stale_head_before_returning_output"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::shared_feature_arc_executes_two_distinct_cells_without_vec_materialization"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::gated_cpu::tests::wrong_cell_head_pair_never_falls_through_to_another_cells_tensor"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::public_q24_tests::archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::public_q24_tests::trained_linear_four_cell_parity_on_pinned_public_q24"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::shared_v2::tests::all_provenance_and_policy_controls_fail_closed"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::shared_v2::tests::batch_output_memory_floor_counts_each_cell_without_cloning_shared_input"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::shared_v2::tests::content_sha256_is_deduplicated_only_for_the_same_physical_arc"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::shared_v2::tests::post_dispatch_shared_transient_overgrant_or_overflow_poison_worker"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::shared_v2::tests::shared_arc_cohort_memory_fences_without_double_charging_input"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::shared_v2::tests::v3_observation_digest_retains_caller_and_cell_identity"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::shared_v2::tests::v3_payload_binds_each_caller_and_cell_identity"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::shared_v2::tests::zero_copy_shared_arc_and_cell_binding_are_in_digest"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::bounded_512d_neuron_request_retains_exact_receipt_semantics_after_move"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::executes_authenticated_neuron_feature_tuple_from_loaded_manifest"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::failed_post_load_cleanup_poison_worker_instead_of_leaking_authority"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::failed_unload_poison_worker_until_owner_reconciliation"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::invalid_loaded_handle_is_cleaned_up_without_leaking_model_owner"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::invalid_provider_observations_fence_without_reusing_the_backend"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::load_passes_aggregate_remaining_budget_and_cleans_up_overreport"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::loads_runs_and_unloads_exact_model_tuple"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::lost_driver_terminality_is_indeterminate"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::multi_model_resident_memory_cannot_exceed_total_worker_grant"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::neuron_feature_never_exposes_failed_driver_logits"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::neuron_feature_path_rejects_payload_drift_and_driver_identity_drift"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::neuron_feature_rejects_token_budget_without_backend_dispatch"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::neuron_feature_worker_projects_exact_inference_control_receipt"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::rejects_changed_tokenizer_model_or_payload_tuple"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::reported_single_feature_memory_fences_after_exceeding_the_grant"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::unknown_load_fences_but_known_capacity_rejection_allows_retry"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::unknown_single_request_fence_preserves_known_safe_rejections_and_terminals"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "model_worker::tests::unknown_single_request_fences_later_physical_calls"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::control::tests::changed_teacher_profile_conflicts_before_any_physical_replay"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::control::tests::intelligence_handoff_is_committed_to_native_admission_identity"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::control::tests::pre_dispatch_cancellation_and_connection_failure_release_without_usage_claims"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::control::tests::reopened_dispatch_and_completed_duplicate_never_connect_to_provider"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::control::tests::reopened_explicit_dispatch_rejection_never_connects_or_becomes_unknown"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::actual_usage_is_bound_monotonic_and_survives_terminal_failure"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::appended_reconciliation_reason_stays_within_durable_utf8_byte_limit"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::capture_tests::capture_rejects_changed_payload_identity_transport_and_terminal"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::capture_tests::passive_tests::passive_capture_is_opt_in_schema_free_and_counts_encoded_projection_bytes"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::capture_tests::passive_tests::passive_projection_requires_one_explicit_final_at_the_observed_terminal_cut"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::capture_tests::teacher_tests::schema_mismatch_and_added_message_capacity_refuse_capture"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::capture_tests::teacher_tests::teacher_profile_refuses_ambiguous_or_unbounded_action_spaces"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::capture_tests::teacher_tests::visible_label_requires_one_exact_completed_final_message"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::capture_tests::unsuccessful_settlement_and_capacity_never_publish_a_success_sample"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::cell_sample_tests::finite_cell_batch_uses_actual_parent_generation_and_preserves_lexical_collisions"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::cell_sample_tests::finite_cell_budget_retry_and_context_configuration_fail_closed_without_a_target"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::disconnect_event_lag_cancel_and_deadline_have_explicit_boundary_statuses"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::in_progress_is_not_a_terminal_observation"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::late_completed_cannot_upgrade_cancelled_or_timed_out_boundary"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::lexical_input_tests::lexical_default_off_source_binding_and_byte_limits_fail_closed"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::lexical_input_tests::lexical_order_loss_capacity_and_exact_retry_are_explicit"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::lexical_input_tests::lexical_utf8_bytes_have_two_explicit_q24_recipes_and_no_target"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::lost_turn_start_ack_reconciles_only_the_exact_in_progress_thread"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::native_turn_budget_cannot_be_extended_by_wall_clock_rollback"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::only_the_bound_turn_can_complete_the_native_request"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::output_is_observed_bounded_and_never_predeclares_success"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::owner_loss_stays_denied_after_interrupt_grace_observes_completed"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::owner_timeout_and_terminal_first_selection_cannot_authorize_success"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::passive_source_tests::real_passive_final_source_preserves_request_and_current_replay"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "native_app_server::tests::success_requires_both_matching_completion_and_final_ready_owner"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::adversarial_backend_reordering_fails_closed_and_never_commits_metric"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::backend_output_extremes_fail_closed_without_metrics_ack"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::reference_worker_executes_exactly_one_batch_and_commits_metrics"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::rejects_generation_deadline_and_duplicate_reservations_before_backend"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::signed_batch_expiry_must_not_outlive_plan_deadline"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "neuron_microbatch::tests::snapshot_freeze_rejects_non_q24_features_and_accepts_exact_boundaries"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_attempt::tests::exact_typestate_path_binds_owner_and_terminal_identity"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_attempt::tests::owner_dispatch_drift_is_rejected_before_effect_entry"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_attempt::tests::pre_effect_abort_remains_definitively_unsent"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_attempt::tests::unknown_after_entry_is_quarantined_not_aborted"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_quarantine::tests::forged_binding_revision_and_signature_fail_closed"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_quarantine::tests::new_operation_must_be_distinct_and_one_shot"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_quarantine::tests::nonce_reuse_is_rejected_at_a_later_sequence"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_quarantine::tests::terminal_resolution_is_exactly_bound_and_single_use"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_quarantine::tests::unknown_fields_and_empty_evidence_are_rejected"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_thread_lifecycle::tests::connection_shutdown_is_a_bounded_cleanup_fallback"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_thread_lifecycle::tests::drop_classifies_unclosed_threads_by_effect_phase"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_thread_lifecycle::tests::explicit_unsubscribe_closes_without_orphan"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "runtime_codex_thread_lifecycle::tests::terminal_and_cleanup_transitions_are_exact"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "tests::payload_drift_is_rejected"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "tests::revoked_lease_is_rejected"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "tests::terminal_success_requires_exact_authority_binding"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "tests::timeout_never_becomes_success"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "tests::token_limit_is_enforced"
+      ],
+      [
+        "codex-hepta-infer-worker-host",
+        "tests::unobserved_terminal_state_is_indeterminate"
+      ],
+      [
+        "codex-hepta-infer-worker-host::bin/hepta-infer-worker",
+        "cli::tests::complete_invocation_is_parsed_before_external_io"
+      ],
+      [
+        "codex-hepta-infer-worker-host::bin/hepta-infer-worker",
+        "cli::tests::every_partial_intelligence_group_is_rejected_before_external_io"
+      ],
+      [
+        "codex-hepta-infer-worker-host::bin/hepta-infer-worker",
+        "cli::tests::independent_context_and_intelligence_cannot_be_combined"
+      ],
+      [
+        "codex-hepta-infer-worker-host::bin/hepta-infer-worker",
+        "cli::tests::missing_required_arguments_and_invalid_flags_fail_during_parsing"
+      ],
+      [
+        "codex-hepta-infer-worker-host::final_use_process",
+        "linux_connected_peer_is_bound_before_and_after_grant_exchange"
+      ],
+      [
+        "codex-hepta-infer-worker-host::runtime_codex_crash_matrix",
+        "all_twenty_two_crash_windows_preserve_global_invariants"
+      ],
+      [
+        "codex-hepta-infer-worker-host::runtime_codex_crash_matrix",
+        "duplicate_owner_stale_revision_and_semantic_drift_do_not_mutate_state"
+      ],
+      [
+        "codex-hepta-infer-worker-host::runtime_codex_crash_matrix",
+        "effect_entry_destroys_abort_authority_and_allows_one_send_only"
+      ],
+      [
+        "codex-hepta-infer-worker-host::runtime_codex_crash_matrix",
+        "exact_cross_owner_abort_is_atomic_and_digest_bound"
+      ]
+    ]
+  },
+  "two_fix_recipe_seconds": 831.5408580668736
+}

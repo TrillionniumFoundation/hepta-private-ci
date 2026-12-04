@@ -123,6 +123,7 @@ use crate::attestation::AttestationContext;
 use crate::attestation::AttestationProvider;
 use crate::attestation::X_OAI_ATTESTATION_HEADER;
 use crate::client_common::Prompt;
+use crate::client_common::ProviderEventEnvelope;
 use crate::client_common::ResponseEvent;
 use crate::client_common::ResponseStream;
 use crate::context::BaseInstructionsFragment;
@@ -150,6 +151,9 @@ use crate::responses_metadata::CodexResponsesMetadata;
 use crate::responses_metadata::CodexResponsesRequestKind;
 use crate::responses_metadata::subagent_header_value;
 use crate::util::emit_feedback_auth_recovery_tags;
+use crate::visible_provider_capture::ProviderResponseObservation;
+use crate::visible_provider_capture::VisibleBodyObserver;
+use crate::visible_provider_capture::VisibleProviderCaptureV1;
 use codex_feedback::FeedbackRequestTags;
 use codex_feedback::emit_feedback_request_tags_with_auth_env;
 use codex_login::auth::AgentIdentityAuthPolicy;
@@ -1954,6 +1958,8 @@ impl ModelClientSession {
             let mut has_ephemeral_input = false;
             let mut ephemeral_final_use_guard = None;
             let mut recovery_checkpoint_authorized = false;
+            let mut visible_capture = None;
+            let mut tool_capture = None;
             let mut admitted_provider_attempt = if let Some((context, active_policies)) =
                 provider_policy_context
                     .zip(active_provider_policies)
@@ -2056,6 +2062,19 @@ impl ModelClientSession {
                     }
                     ModelProviderPolicyBegin::NoPolicy => None,
                     ModelProviderPolicyBegin::Allow { lease } => {
+                        visible_capture = VisibleProviderCaptureV1::for_turn(Some(context))
+                            .and_then(|owner| {
+                                owner.admit(
+                                    prepared.invocation_input(context),
+                                    &request_for_policy.input,
+                                )
+                            });
+                        if visible_capture.is_some() {
+                            tool_capture = context
+                                .thread_store
+                                .get::<crate::tool_attempt_capture::ToolAttemptCaptureV1>(
+                            );
+                        }
                         let dispatch = provider_http_dispatch_metadata(&options.extra_headers);
                         Some(AdmittedProviderAttempt::new(lease, dispatch))
                     }
@@ -2154,6 +2173,12 @@ impl ModelClientSession {
                 return Err(model_provider_policy_error(error));
             }
 
+            if let Some(capture) = &visible_capture {
+                options.encoded_body_observer = Some(Arc::new(VisibleBodyObserver {
+                    previous: options.encoded_body_observer.take(),
+                    capture: Arc::clone(capture),
+                }));
+            }
             let stream_result = match admitted_provider_attempt.as_ref() {
                 Some(attempt) => {
                     client
@@ -2182,7 +2207,11 @@ impl ModelClientSession {
                             .take()
                             .map(AdmittedProviderAttempt::into_owner),
                         has_ephemeral_input,
-                        self.encoded_request_body_observer.clone(),
+                        Some(ProviderResponseObservation {
+                            encoded_request_observer: self.encoded_request_body_observer.clone(),
+                            visible_capture,
+                            tool_capture,
+                        }),
                     );
                     return Ok(stream);
                 }
@@ -2746,7 +2775,14 @@ impl ModelClientSession {
         if !self.client.responses_websocket_enabled() {
             return Ok(());
         }
-        if self.encoded_request_body_observer.is_some() {
+        if self.encoded_request_body_observer.is_some()
+            || provider_policy_context.is_some_and(|context| {
+                context
+                    .thread_store
+                    .get::<VisibleProviderCaptureV1>()
+                    .is_some()
+            })
+        {
             return Ok(());
         }
         // Turn-input contributors finish preparing their turn-local state before this
@@ -2943,6 +2979,7 @@ impl ModelClientSession {
                 if self.client.responses_websocket_enabled()
                     && !ephemeral_model_input_requires_http
                     && self.encoded_request_body_observer.is_none()
+                    && VisibleProviderCaptureV1::for_turn(provider_policy_context).is_none()
                 {
                     let request_trace = current_span_w3c_trace_context();
                     match self
@@ -3077,7 +3114,7 @@ fn map_response_stream(
     provider: SharedModelProvider,
     provider_attempt: Option<ProviderAttemptOwner>,
     redact_provider_errors: bool,
-    encoded_request_observer: Option<Arc<dyn codex_api::EncodedRequestBodyObserver>>,
+    encoded_request_observer: Option<ProviderResponseObservation>,
 ) -> (ResponseStream, oneshot::Receiver<LastResponse>) {
     let codex_api::ResponseStream {
         rx_event,
@@ -3112,7 +3149,7 @@ fn map_response_events<S>(
     provider: SharedModelProvider,
     provider_attempt: Option<ProviderAttemptOwner>,
     redact_provider_errors: bool,
-    encoded_request_observer: Option<Arc<dyn codex_api::EncodedRequestBodyObserver>>,
+    encoded_request_observer: Option<ProviderResponseObservation>,
 ) -> (ResponseStream, oneshot::Receiver<LastResponse>)
 where
     S: futures::Stream<Item = std::result::Result<ResponseEvent, ApiError>>
@@ -3121,17 +3158,35 @@ where
         + 'static,
 {
     let (tx_event, rx_event) =
-        mpsc::channel::<Result<ResponseEvent>>(RESPONSE_STREAM_CHANNEL_CAPACITY);
+        mpsc::channel::<ProviderEventEnvelope>(RESPONSE_STREAM_CHANNEL_CAPACITY);
     let (tx_last_response, rx_last_response) = oneshot::channel::<LastResponse>();
     let consumer_dropped = CancellationToken::new();
     let consumer_dropped_for_stream = consumer_dropped.clone();
 
+    let ProviderResponseObservation {
+        encoded_request_observer,
+        visible_capture,
+        tool_capture,
+    } = encoded_request_observer.unwrap_or_default();
     tokio::spawn(async move {
         let mut logged_error = false;
         let mut tx_last_response = Some(tx_last_response);
         let mut items_added: Vec<ResponseItem> = Vec::new();
         let (request_start, mut ttft_ms) = (Instant::now(), None);
         let mut api_stream = api_stream;
+        let mut tool_controller = if provider_attempt.is_some() {
+            tool_capture
+                .zip(visible_capture.as_ref())
+                .and_then(|(owner, source)| {
+                    crate::tool_attempt_capture::ProviderToolController::new(
+                        owner,
+                        Arc::clone(source),
+                        consumer_dropped.clone(),
+                    )
+                })
+        } else {
+            None
+        };
         let mut provider_terminal = ProviderResponseTerminal::new(provider_attempt);
         let upstream_request_id = upstream_request_id.as_deref();
         if let Some(upstream_request_id) = upstream_request_id {
@@ -3140,11 +3195,15 @@ where
         loop {
             let event = tokio::select! {
                 _ = consumer_dropped.cancelled() => {
+                    if let Some(capture) = &mut tool_controller {
+                        capture.observed_terminal("consumer_dropped");
+                    }
                     finish_abandoned_provider_response(
                         &mut provider_terminal,
                         "provider_response_consumer_dropped",
                         &items_added,
                         encoded_request_observer.as_ref(),
+                        tool_controller.as_mut(),
                     ).await;
                     inference_trace_attempt.record_cancelled(
                         STREAM_DROPPED_REASON,
@@ -3158,11 +3217,21 @@ where
             let Some(event) = event else {
                 break;
             };
+            if let (Some(capture), Ok(event)) = (&visible_capture, &event) {
+                capture.observe_event(event);
+            }
+            let tool_origin = match (&mut tool_controller, &event) {
+                (Some(capture), Ok(event)) => capture.observe_event(event),
+                _ => None,
+            };
             match event {
                 Ok(ResponseEvent::OutputItemDone(item)) => {
                     items_added.push(item.clone());
                     if tx_event
-                        .send(Ok(ResponseEvent::OutputItemDone(item)))
+                        .send(ProviderEventEnvelope {
+                            event: Ok(ResponseEvent::OutputItemDone(item)),
+                            tool_origin,
+                        })
                         .await
                         .is_err()
                     {
@@ -3171,6 +3240,7 @@ where
                             "provider_response_consumer_dropped",
                             &items_added,
                             encoded_request_observer.as_ref(),
+                            tool_controller.as_mut(),
                         )
                         .await;
                         inference_trace_attempt.record_cancelled(
@@ -3199,10 +3269,15 @@ where
                                 &items_added,
                             );
                             session_telemetry.see_event_completed_failed(&error);
-                            let _ = tx_event.send(Err(error)).await;
+                            let _ = tx_event
+                                .send(ProviderEventEnvelope::plain(Err(error)))
+                                .await;
                             return;
                         }
                     };
+                    if let Some(capture) = &mut tool_controller {
+                        capture.lease_acknowledged(provider_terminal_committed);
+                    }
                     if let Err(error) = observe_encoded_request_terminal(
                         encoded_request_observer.as_ref(),
                         codex_api::EncodedRequestTerminal::Completed {
@@ -3217,8 +3292,22 @@ where
                             &items_added,
                         );
                         session_telemetry.see_event_completed_failed(&error);
-                        let _ = tx_event.send(Err(error)).await;
+                        let _ = tx_event
+                            .send(ProviderEventEnvelope::plain(Err(error)))
+                            .await;
                         return;
+                    }
+                    if let Some(capture) = &mut tool_controller {
+                        capture.observer_succeeded();
+                        if provider_terminal_committed {
+                            capture.seal();
+                        }
+                    }
+                    if provider_terminal_committed
+                        && !consumer_dropped.is_cancelled()
+                        && let Some(capture) = &visible_capture
+                    {
+                        capture.complete(&response_id, end_turn);
                     }
                     feedback_tags!(last_model_response_id = &response_id);
                     if let Some(usage) = &token_usage {
@@ -3237,11 +3326,11 @@ where
                         });
                     }
                     if tx_event
-                        .send(Ok(ResponseEvent::Completed {
+                        .send(ProviderEventEnvelope::plain(Ok(ResponseEvent::Completed {
                             response_id,
                             token_usage,
                             end_turn,
-                        }))
+                        })))
                         .await
                         .is_err()
                     {
@@ -3257,12 +3346,17 @@ where
                             i64::try_from(request_start.elapsed().as_millis()).unwrap_or(i64::MAX),
                         );
                     }
-                    if tx_event.send(Ok(event)).await.is_err() {
+                    if tx_event
+                        .send(ProviderEventEnvelope::plain(Ok(event)))
+                        .await
+                        .is_err()
+                    {
                         finish_abandoned_provider_response(
                             &mut provider_terminal,
                             "provider_response_consumer_dropped",
                             &items_added,
                             encoded_request_observer.as_ref(),
+                            tool_controller.as_mut(),
                         )
                         .await;
                         inference_trace_attempt.record_cancelled(
@@ -3276,6 +3370,13 @@ where
                 Err(err) => {
                     let provider_rejected =
                         api_error_http_status(&err) == Some(StatusCode::UNAUTHORIZED.as_u16());
+                    if let Some(capture) = &mut tool_controller {
+                        capture.observed_terminal(if provider_rejected {
+                            "rejected"
+                        } else {
+                            "indeterminate"
+                        });
+                    }
                     let provider_terminal_result = if provider_rejected {
                         provider_terminal
                             .finish_rejected("provider_response_unauthorized")
@@ -3304,10 +3405,15 @@ where
                                 &items_added,
                             );
                             session_telemetry.see_event_completed_failed(&error);
-                            let _ = tx_event.send(Err(error)).await;
+                            let _ = tx_event
+                                .send(ProviderEventEnvelope::plain(Err(error)))
+                                .await;
                             return;
                         }
                     };
+                    if let Some(capture) = &mut tool_controller {
+                        capture.lease_acknowledged(provider_terminal_committed);
+                    }
                     let observed_terminal = if provider_rejected {
                         codex_api::EncodedRequestTerminal::Rejected {
                             reason_code: "provider_response_unauthorized".to_string(),
@@ -3329,8 +3435,16 @@ where
                             &items_added,
                         );
                         session_telemetry.see_event_completed_failed(&error);
-                        let _ = tx_event.send(Err(error)).await;
+                        let _ = tx_event
+                            .send(ProviderEventEnvelope::plain(Err(error)))
+                            .await;
                         return;
+                    }
+                    if let Some(capture) = &mut tool_controller {
+                        capture.observer_succeeded();
+                        if provider_terminal_committed {
+                            capture.seal();
+                        }
                     }
                     let mapped = redact_ephemeral_provider_error(
                         provider.map_api_error(err),
@@ -3345,7 +3459,11 @@ where
                         session_telemetry.see_event_completed_failed(&mapped);
                         logged_error = true;
                     }
-                    if tx_event.send(Err(mapped)).await.is_err() {
+                    if tx_event
+                        .send(ProviderEventEnvelope::plain(Err(mapped)))
+                        .await
+                        .is_err()
+                    {
                         return;
                     }
                     if provider_terminal_committed {
@@ -3354,15 +3472,27 @@ where
                 }
             }
         }
-        if let Err(error) = provider_terminal
+        if let Some(capture) = &mut tool_controller {
+            capture.observed_terminal("indeterminate");
+        }
+        let terminal_result = provider_terminal
             .finish_indeterminate("provider_response_stream_closed", &items_added)
-            .await
-        {
-            let error = model_provider_policy_error(error);
-            inference_trace_attempt.record_failed(&error, upstream_request_id, &items_added);
-            session_telemetry.see_event_completed_failed(&error);
-            let _ = tx_event.send(Err(error)).await;
-            return;
+            .await;
+        match terminal_result {
+            Ok(acknowledged) => {
+                if let Some(capture) = &mut tool_controller {
+                    capture.lease_acknowledged(acknowledged);
+                }
+            }
+            Err(error) => {
+                let error = model_provider_policy_error(error);
+                inference_trace_attempt.record_failed(&error, upstream_request_id, &items_added);
+                session_telemetry.see_event_completed_failed(&error);
+                let _ = tx_event
+                    .send(ProviderEventEnvelope::plain(Err(error)))
+                    .await;
+                return;
+            }
         }
         if let Err(error) = observe_encoded_request_terminal(
             encoded_request_observer.as_ref(),
@@ -3374,8 +3504,14 @@ where
         {
             inference_trace_attempt.record_failed(&error, upstream_request_id, &items_added);
             session_telemetry.see_event_completed_failed(&error);
-            let _ = tx_event.send(Err(error)).await;
+            let _ = tx_event
+                .send(ProviderEventEnvelope::plain(Err(error)))
+                .await;
             return;
+        }
+        if let Some(capture) = &mut tool_controller {
+            capture.observer_succeeded();
+            capture.seal();
         }
         inference_trace_attempt.record_failed(
             "stream closed before response.completed",
@@ -3412,17 +3548,27 @@ async fn finish_abandoned_provider_response(
     reason_code: &'static str,
     response_items: &[ResponseItem],
     encoded_request_observer: Option<&Arc<dyn codex_api::EncodedRequestBodyObserver>>,
+    mut tool_controller: Option<&mut crate::tool_attempt_capture::ProviderToolController>,
 ) {
-    if let Err(error) = provider_terminal
+    let acknowledged = match provider_terminal
         .finish_indeterminate(reason_code, response_items)
         .await
     {
-        warn!(
-            reason_code = error.reason_code(),
-            detail = error.detail(),
-            "failed to persist abandoned provider response terminal"
-        );
+        Ok(acknowledged) => acknowledged,
+        Err(error) => {
+            warn!(
+                reason_code = error.reason_code(),
+                detail = error.detail(),
+                "failed to persist abandoned provider response terminal"
+            );
+            false
+        }
+    };
+    if let Some(capture) = &mut tool_controller {
+        capture.observed_terminal("indeterminate");
+        capture.lease_acknowledged(acknowledged);
     }
+    let mut observer_succeeded = true;
     if let Some(observer) = encoded_request_observer
         && let Err(error) = observer
             .observe_terminal(codex_api::EncodedRequestTerminal::Abandoned {
@@ -3430,11 +3576,18 @@ async fn finish_abandoned_provider_response(
             })
             .await
     {
+        observer_succeeded = false;
         warn!(
             reason_code,
             error = %error,
             "failed to persist exact-request abandoned terminal observation"
         );
+    }
+    if let Some(capture) = tool_controller {
+        if observer_succeeded {
+            capture.observer_succeeded();
+        }
+        capture.seal();
     }
 }
 

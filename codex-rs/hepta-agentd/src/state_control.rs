@@ -1,4 +1,6 @@
 //! Domain control dispatch kept separate from process lifecycle state.
+#[path = "state_ordinary_memory.rs"]
+mod ordinary_memory;
 
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
@@ -29,6 +31,9 @@ use crate::cognitive_context::CognitiveContextError;
 use super::AgentdState;
 use super::poisoned_state;
 use super::run_error;
+
+#[path = "state_replay_control.rs"]
+mod replay;
 
 const AUTOMATION_UNAVAILABLE_CODE: &str = "automation_unavailable";
 const AUTOMATION_UNAVAILABLE_MESSAGE: &str =
@@ -84,6 +89,10 @@ impl AgentdState {
         // represented by critical_stores_ready, which is frozen only after
         // owner-local startup completes under the generation fence.
         let payload = match method {
+            crate::AgentdMethod::OrdinaryMemory { request } => {
+                self.ordinary_memory_control(current_generation, request)
+                    .await
+            }
             crate::AgentdMethod::Capabilities => {
                 let mut capabilities = vec![
                     crate::AgentdCapability::new(
@@ -93,6 +102,16 @@ impl AgentdState {
                     )
                     .map_err(AgentdError::Protocol)?,
                 ];
+                if self.ordinary_memory.get().is_some() {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            codex_hepta_agent_protocol::ORDINARY_MEMORY_CONTROL_CAPABILITY,
+                            1,
+                            0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
                 if self.automation_effect_host().is_some() {
                     capabilities.push(
                         crate::AgentdCapability::new(
@@ -746,6 +765,68 @@ impl AgentdState {
                         AgentdPayload::AutomationTask,
                     )?,
                     None => automation_unavailable(),
+                }
+            }
+            crate::AgentdMethod::MemoryReplayGrant { request } => {
+                require_cognitive_control_ready(
+                    lifecycle,
+                    app_server_ready,
+                    critical_stores_ready,
+                    revocation_ready,
+                    required_ports_ready,
+                    admission_open,
+                    fenced,
+                )?;
+                let Some(store) = cognitive else {
+                    return self.response_with_payload(
+                        request_id,
+                        current_generation,
+                        cognitive_control_unavailable(),
+                    );
+                };
+                match self
+                    .grant_shared_replay(&store, request, current_generation)
+                    .await
+                {
+                    Ok(ack) => AgentdPayload::MemoryReplayAcknowledged(ack),
+                    Err(error) => {
+                        return self.cognitive_error_response(
+                            request_id,
+                            current_generation,
+                            error,
+                        );
+                    }
+                }
+            }
+            crate::AgentdMethod::MemoryReplayRevoke { request } => {
+                require_cognitive_control_ready(
+                    lifecycle,
+                    app_server_ready,
+                    critical_stores_ready,
+                    revocation_ready,
+                    required_ports_ready,
+                    admission_open,
+                    fenced,
+                )?;
+                let Some(store) = cognitive else {
+                    return self.response_with_payload(
+                        request_id,
+                        current_generation,
+                        cognitive_control_unavailable(),
+                    );
+                };
+                match self
+                    .revoke_shared_replay(&store, request, current_generation)
+                    .await
+                {
+                    Ok(ack) => AgentdPayload::MemoryReplayAcknowledged(ack),
+                    Err(error) => {
+                        return self.cognitive_error_response(
+                            request_id,
+                            current_generation,
+                            error,
+                        );
+                    }
                 }
             }
             crate::AgentdMethod::MemoryFederationGrant {
