@@ -1,0 +1,20 @@
+--- a/codex-rs/hepta-infer-worker-host/src/native_cell_sample_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_cell_sample_tests.rs
+@@ -163,6 +163,17 @@
+         parent(7, "finite-byte64-head", Digest32::of_bytes(b"different encoder recipe"))?,
+         declared.ordered_action_ids().to_vec(), declared.consumer().clone(),
+     ).is_err());
++    // Builder order cannot silently change the context frozen by Cell capture.
++    let _attached = AppServerModelDriver::new(config())?
++        .with_observation_owner(Arc::new(self::owner(1, NUMERIC_BYTES)?))?;
++    let reconfigured = self::owner(1, NUMERIC_BYTES)?.with_teacher_profile(
++        NativeTeacherProfileV1::new(declared.ordered_action_ids().iter().rev().cloned().collect())?,
++    );
++    assert!(AppServerModelDriver::new(config())?
++        .with_observation_owner(Arc::new(reconfigured)).is_err());
++    let passive = self::owner(1, NUMERIC_BYTES)?.with_passive_visible_capture();
++    assert!(AppServerModelDriver::new(config())?
++        .with_observation_owner(Arc::new(passive)).is_err());
+     Ok(())
+ }
+ 

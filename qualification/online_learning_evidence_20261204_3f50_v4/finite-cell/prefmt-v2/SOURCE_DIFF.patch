@@ -1,0 +1,897 @@
+--- a/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
+@@ -76,6 +76,11 @@
+ #[path = "native_run_control.rs"]
+ mod control;
+ pub use capture::NativeLexicalCaptureCapacityV1;
++pub use capture::NativeCellActionSampleV1;
++pub use capture::NativeCellInputCapacityV1;
++pub use capture::NativeFiniteCellProfileV1;
++pub use capture::NativePreTargetCellInputV1;
++pub use capture::native_byte_class64_feature_space_digest_v1;
+ pub use capture::NativeLexicalInputCostV1;
+ pub use capture::NativeLexicalRecipeV1;
+ pub use capture::NativeObservedTurnV1;
+@@ -755,6 +760,7 @@
+                 &adapter_intent,
+                 plain_without_cognitive_context,
+             )?;
++            capture.capture_cell_input_before_send(&adapter_intent, plain_without_cognitive_context);
+         }
+ 
+         if let Some(binding) = intelligence {
+@@ -827,7 +833,10 @@
+             return Err(reason.into());
+         }
+         #[cfg(test)]
+-        if context.is_some() {
++        if context.is_some()
++            || self.observation_owner.as_ref().is_some_and(|capture|
++                capture.has_finite_cell_inputs_for_test())
++        {
+             pause_before_final_revalidation_for_test().await;
+         }
+         if let Some(snapshot) = context.as_ref() {
+--- a/codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs
+@@ -544,6 +544,7 @@
+     .await?;
+     let teacher_profile =
+         NativeTeacherProfileV1::new(vec![StableId::new("read")?, StableId::new("abstain")?])?;
++    let cell_profile = cell_sample_tests::profile()?;
+     let capture = Arc::new(
+         NativeTurnObservationOwnerV1::new(
+             host.agent_id().clone(),
+@@ -555,7 +556,15 @@
+             },
+         )?
+         .with_teacher_profile(teacher_profile.clone())
+-        .with_durable_material_capture(),
++        .with_durable_material_capture()
++        .with_lexical_input_capture(NativeLexicalCaptureCapacityV1 {
++            maximum_records: 1,
++            maximum_feature_bytes: (257 + 64) * 8,
++        })?
++        .with_finite_cell_inputs(cell_profile.clone(), NativeCellInputCapacityV1 {
++            maximum_records: 1,
++            maximum_numeric_bytes: (257 + 64 + 64) * 8,
++        })?,
+     );
+     let driver = AppServerModelDriver::new(NativeWorkerConfig {
+         agentd_socket: host.control_socket().to_path_buf(),
+@@ -600,6 +609,8 @@
+     let captured = capture
+         .get(ACCEPT_REQUEST_ID)?
+         .ok_or("missing observed native turn")?;
++    assert!(capture.pre_target_cell_input(ACCEPT_REQUEST_ID)?.is_none(),
++        "a Cognitive-context request cannot enter the narrow plain Cell profile");
+     assert_eq!(captured.owner(), host.agent_id());
+     assert_eq!(captured.generation(), 1);
+     assert_eq!(
+@@ -933,6 +944,10 @@
+         "journal replay must not synthesize provenance"
+     );
+     assert_eq!(capture.capacity_refusals()?, 1);
++    let unlabelled = capture.take_pre_target_cell_input(full_id)?
++        .ok_or("missing actual pre-target input for the unlabelled turn")?;
++    assert_eq!(unlabelled.batch().generation().get(), 7);
++    capture.take_lexical_input(full_id)?;
+ 
+     // Saving is explicit. A real Cognitive-context turn cannot claim the narrow
+     // plain profile even though its visible final answer is otherwise valid.
+@@ -983,8 +998,15 @@
+             ]),
+         )
+         .await;
+-        let result = driver
+-            .run(
++        let before_send = (!oversized).then(|| Arc::new(FinalRevalidationTestHook {
++            reached: tokio::sync::Notify::new(),
++            release: tokio::sync::Notify::new(),
++        }));
++        if let Some(hook) = &before_send {
++            install_final_revalidation_test_hook(Arc::clone(hook));
++        }
++        let cancellation = CancellationToken::new();
++        let worker = driver.run(
+                 &mut reopened,
+                 NativeAdmission {
+                     request_id: request_id.to_string(),
+@@ -992,9 +1014,28 @@
+                 },
+                 prompt,
+                 None,
+-                &CancellationToken::new(),
+-            )
+-            .await?;
++                &cancellation,
++            );
++        let inspect_before_send = async {
++            let Some(hook) = &before_send else {
++                return Ok::<_, Box<dyn std::error::Error + Send + Sync>>(None);
++            };
++            hook.reached.notified().await;
++            let input = capture.pre_target_cell_input(request_id);
++            let output = capture.get(request_id);
++            let physical_requests = fixture.requests().len();
++            hook.release.notify_one();
++            let input = input?.ok_or("missing real batch before physical teacher send")?;
++            if output?.is_some() || physical_requests != 0 {
++                return Err("pre-target inspection occurred after a teacher request/output".into());
++            }
++            Ok(Some(input))
++        };
++        let (result, pre_target) = tokio::time::timeout(Duration::from_secs(30), async {
++            tokio::join!(worker, inspect_before_send)
++        }).await.map_err(|_| "timed out observing the original pre-send Cell boundary")?;
++        let result = result?;
++        let pre_target = pre_target?;
+         assert!(result.succeeded());
+         assert_eq!(fixture.requests().len(), 1);
+         let actual = capture
+@@ -1003,6 +1044,9 @@
+         assert!(actual.has_plain_visible_input_profile());
+         assert!(actual.teacher_answer().is_some());
+         if oversized {
++            assert!(capture.pre_target_cell_input(request_id)?.is_none());
++            assert_eq!(capture.cell_input_capture_refusals()?, 1,
++                "full optional input storage must not suppress or retry the teacher");
+             // Raw material fits, but serializing the exact request JSON inside
+             // the Memory document expands the quotes past the original bound.
+             let raw_bytes = actual.request_payload().len()
+@@ -1031,6 +1075,9 @@
+             );
+             store.close().await;
+         } else {
++            let pre_target = pre_target.ok_or("missing inspected pre-target batch")?;
++            assert_eq!(capture.pre_target_cell_input(request_id)?.unwrap().digest(), pre_target.digest());
++            cell_sample_tests::exercise_current_cell_sample(&actual, &pre_target, &cell_profile).await?;
+             plain_replay_tests::exercise_current_replay(&actual, &replay_layout).await?;
+         }
+         assert_eq!(
+@@ -1334,5 +1381,8 @@
+ #[path = "native_plain_replay_tests.rs"]
+ mod plain_replay_tests;
+ 
++#[path = "native_cell_sample_tests.rs"]
++mod cell_sample_tests;
++
+ #[path = "native_passive_source_tests.rs"]
+ mod passive_source_tests;
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_cell_input.rs
+@@ -0,0 +1,301 @@
++//! A finite numerical-head profile over this client's actual ByteClass64 input.
++//! This is a fixed lexical baseline, not a learned text encoder or a witnessed
++//! sparse Cell checkpoint. Its immutable batches are created before the teacher
++//! request is sent. Configuration and observation grant no model/source use.
++
++use codex_hepta_memory::FederationConsumerAccess;
++use codex_hepta_memory::SharedExperiencePurposeV1;
++use codex_hepta_neuron::CellHeadArtifactV1;
++use codex_hepta_neuron::SharedEncoderDriver;
++use codex_hepta_neuron::SharedEncoderDriverError;
++use codex_hepta_neuron::SharedEncoderOutputV1;
++use codex_hepta_neuron::SharedEncoderOwnerV1;
++use codex_hepta_neuron::SharedEncoderRequestV1;
++use codex_hepta_neuron::SharedFeatureBatchV1;
++use codex_hepta_neuron::canonical_shared_encoder_feature_digest_v1;
++use codex_hepta_neuron::canonical_shared_encoder_input_digest_v1;
++use codex_hepta_types::StableId;
++
++use super::*;
++
++#[path = "native_cell_sample.rs"]
++mod sample;
++pub use sample::NativeCellActionSampleV1;
++
++const WIDTH: usize = 64;
++// Conservatively charge both retained lexical vectors and the separate batch.
++const NUMERIC_BYTES_PER_RECORD: usize = (257 + 64 + WIDTH) * 8;
++
++/// Fixed coordinate identity for already computed ByteClass64 statistics. No
++/// latent representation, rank, word-order preservation or model grant is implied.
++pub fn native_byte_class64_feature_space_digest_v1() -> Digest32 {
++    Digest32::of_parts(&[
++        b"hepta.native.byte-class64.feature-space.v1\0",
++        NativeLexicalRecipeV1::ByteClass64.feature_schema_digest().as_array(),
++        b"exact-identity-on-64-real-lexical-coordinates;no-parameters;no-generation-input",
++    ])
++}
++
++/// The host explicitly declares the ordered meaning of the parent's numeric
++/// rows. Construction binds that declaration to actual canonical parent bytes;
++/// it does not authenticate an artifact or issue a current model-update grant.
++#[derive(Clone, Debug)]
++pub struct NativeFiniteCellProfileV1 {
++    parent: CellHeadArtifactV1,
++    parent_digest: Digest32,
++    teacher: NativeTeacherProfileV1,
++    consumer: FederationConsumerAccess,
++    digest: Digest32,
++}
++
++impl NativeFiniteCellProfileV1 {
++    pub fn new(
++        parent: CellHeadArtifactV1,
++        ordered_action_ids: Vec<StableId>,
++        consumer: FederationConsumerAccess,
++    ) -> Result<Self> {
++        let teacher = NativeTeacherProfileV1::new(ordered_action_ids)?;
++        let head = parent.head();
++        if head.input_width() != WIDTH
++            || head.encoder_digest() != native_byte_class64_feature_space_digest_v1()
++            || head.action_width() != teacher.action_ids().len()
++        {
++            return Err("finite Cell profile differs from its actual lexical parent".into());
++        }
++        let parent_digest = Digest32::of_bytes(&parent.to_bytes()?);
++        let digest = Digest32::of_parts(&[
++            b"hepta.native.finite-cell-profile.v1\0",
++            parent_digest.as_array(),
++            head.head_digest().as_array(),
++            &head.generation().get().to_be_bytes(),
++            native_byte_class64_feature_space_digest_v1().as_array(),
++            teacher.digest().as_array(),
++            consumer.agent_id().as_str().as_bytes(),
++            consumer.workspace_sha256().as_str().as_bytes(),
++        ]);
++        Ok(Self { parent, parent_digest, teacher, consumer, digest })
++    }
++
++    pub fn parent(&self) -> &CellHeadArtifactV1 { &self.parent }
++    pub fn parent_digest(&self) -> Digest32 { self.parent_digest }
++    pub fn ordered_action_ids(&self) -> &[StableId] { self.teacher.action_ids() }
++    pub fn consumer(&self) -> &FederationConsumerAccess { &self.consumer }
++    pub fn digest(&self) -> Digest32 { self.digest }
++
++    /// A declaration to request from the real source owner, never a grant.
++    /// The exact parent, action order and consumer workspace are domain-bound.
++    pub fn replay_purpose(&self) -> SharedExperiencePurposeV1 {
++        SharedExperiencePurposeV1::Replay {
++            parameter_scope: format!("native.cell.byte64:{}", self.digest),
++            artifact_consumer: self.consumer.agent_id().clone(),
++        }
++    }
++
++    fn matches(&self, other: &Self) -> bool {
++        self.parent == other.parent && self.parent_digest == other.parent_digest
++            && self.teacher.action_ids() == other.teacher.action_ids()
++            && self.consumer == other.consumer && self.digest == other.digest
++    }
++}
++
++/// Numeric payload is charged per record even when its lexical Arc is shared.
++/// The one parent and bounded metadata/allocator overhead are separate. This is
++/// not an RSS bound and excludes copies retained by callers after a read/take.
++#[derive(Clone, Copy, Debug)]
++pub struct NativeCellInputCapacityV1 {
++    pub maximum_records: usize,
++    pub maximum_numeric_bytes: usize,
++}
++
++/// No public constructor/Deserialize. A later target or cold document cannot
++/// supply a batch or replace the context frozen by the original pre-send call.
++#[derive(Clone, Debug)]
++pub struct NativePreTargetCellInputV1 {
++    lexical: NativePreTargetLexicalInputV1,
++    profile: Arc<NativeFiniteCellProfileV1>,
++    request_id: StableId,
++    batch: SharedFeatureBatchV1,
++    digest: Digest32,
++}
++
++impl NativePreTargetCellInputV1 {
++    pub fn lexical_input(&self) -> &NativePreTargetLexicalInputV1 { &self.lexical }
++    pub fn profile(&self) -> &NativeFiniteCellProfileV1 { &self.profile }
++    pub fn batch(&self) -> &SharedFeatureBatchV1 { &self.batch }
++    pub fn digest(&self) -> Digest32 { self.digest }
++    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++
++    fn validate(&self) -> Result<()> {
++        let head = self.profile.parent.head();
++        let values = self.lexical.values_q24(NativeLexicalRecipeV1::ByteClass64);
++        if self.batch.request_id() != &self.request_id
++            || self.batch.generation() != head.generation()
++            || self.batch.encoder_digest() != head.encoder_digest()
++            || self.batch.input_digest() != canonical_shared_encoder_input_digest_v1(values)
++            || self.batch.feature_digest() != canonical_shared_encoder_feature_digest_v1(values)
++            || self.batch.feature_vector_q24() != values
++            || self.batch.cell_ids() != std::slice::from_ref(head.cell_id())
++            || values.len() != head.input_width()
++        {
++            return Err("finite Cell input differs from its frozen parent/feature context".into());
++        }
++        Ok(())
++    }
++}
++
++pub(super) struct CellInputs {
++    profile: Arc<NativeFiniteCellProfileV1>,
++    state: Mutex<CellInputRows>,
++}
++
++struct CellInputRows {
++    encoder: SharedEncoderOwnerV1<ByteClass64Driver>,
++    capacity: NativeCellInputCapacityV1,
++    rows: BTreeMap<String, NativePreTargetCellInputV1>,
++    refusals: u64,
++}
++
++/// This actual, parameter-free backend maps the previously computed statistics
++/// to the exact same coordinates. It is private and is never a hash-as-latent
++/// substitute or a constructor from persisted feature observations.
++struct ByteClass64Driver;
++impl SharedEncoderDriver for ByteClass64Driver {
++    fn encode(&mut self, request: &SharedEncoderRequestV1)
++        -> std::result::Result<SharedEncoderOutputV1, SharedEncoderDriverError>
++    {
++        if request.encoder_digest != native_byte_class64_feature_space_digest_v1()
++            || request.input_features_q24.len() != WIDTH
++            || request.input_features_q24.iter().any(|v| !(0..=(1 << 24)).contains(v))
++        {
++            return Err(SharedEncoderDriverError::Rejected);
++        }
++        Ok(SharedEncoderOutputV1 {
++            request_id: request.request_id.clone(),
++            generation: request.generation,
++            encoder_digest: request.encoder_digest,
++            input_digest: request.input_digest,
++            feature_digest: canonical_shared_encoder_feature_digest_v1(&request.input_features_q24),
++            feature_vector_q24: request.input_features_q24.clone(),
++        })
++    }
++}
++
++impl NativeTurnObservationOwnerV1 {
++    #[cfg(test)]
++    pub(in super::super) fn has_finite_cell_inputs_for_test(&self) -> bool {
++        self.cell_inputs.is_some()
++    }
++
++    /// Explicit, default-off capture for the existing finite teacher profile.
++    /// Both the lexical recipe and this parent/context must be configured before
++    /// attachment to the actual driver. No model execution or grant is installed.
++    pub fn with_finite_cell_inputs(
++        mut self,
++        profile: NativeFiniteCellProfileV1,
++        capacity: NativeCellInputCapacityV1,
++    ) -> Result<Self> {
++        if self.lexical_inputs.is_none()
++            || !self.teacher_profile.as_ref().is_some_and(|teacher|
++                teacher.action_ids() == profile.teacher.action_ids())
++            || self.passive_visible_capture
++            || !(1..=256).contains(&capacity.maximum_records)
++            || !(NUMERIC_BYTES_PER_RECORD..=256 * NUMERIC_BYTES_PER_RECORD)
++                .contains(&capacity.maximum_numeric_bytes)
++        {
++            return Err("finite Cell capture requires its exact lexical/teacher profile and budget".into());
++        }
++        let encoder = SharedEncoderOwnerV1::new(
++            profile.parent.head().encoder_digest(),
++            profile.parent.head().generation(),
++            ByteClass64Driver,
++        )?;
++        self.cell_inputs = Some(CellInputs {
++            profile: Arc::new(profile),
++            state: Mutex::new(CellInputRows { encoder, capacity, rows: BTreeMap::new(), refusals: 0 }),
++        });
++        Ok(self)
++    }
++
++    pub fn pre_target_cell_input(&self, request_id: &str) -> Result<Option<NativePreTargetCellInputV1>> {
++        let Some(inputs) = &self.cell_inputs else { return Ok(None); };
++        Ok(inputs.state.lock().map_err(|_| "finite Cell capture owner poisoned")?
++            .rows.get(request_id).cloned())
++    }
++
++    pub fn take_pre_target_cell_input(&self, request_id: &str) -> Result<Option<NativePreTargetCellInputV1>> {
++        let Some(inputs) = &self.cell_inputs else { return Ok(None); };
++        Ok(inputs.state.lock().map_err(|_| "finite Cell capture owner poisoned")?
++            .rows.remove(request_id))
++    }
++
++    pub fn cell_input_capture_refusals(&self) -> Result<u64> {
++        let Some(inputs) = &self.cell_inputs else { return Ok(0); };
++        Ok(inputs.state.lock().map_err(|_| "finite Cell capture owner poisoned")?.refusals)
++    }
++
++    // Only the real run_once call site calls this, after its exact lexical input
++    // and before transport send. All optional capture refusals leave the original
++    // authorized teacher path unchanged; they create no input/sample and never
++    // retry the teacher. Invalid configuration is rejected earlier at attachment.
++    pub(in super::super) fn capture_cell_input_before_send(
++        &self, intent: &CodexOperationIntent, plain_without_cognitive_context: bool,
++    ) {
++        let Some(inputs) = &self.cell_inputs else { return; };
++        if !plain_without_cognitive_context { return; }
++        let Ok(mut state) = inputs.state.lock() else { return; };
++        let Some(binding) = intent.app_server_binding.as_ref() else {
++            state.refusals = state.refusals.saturating_add(1); return;
++        };
++        let request_id = &binding.client_user_message_id;
++        if let Some(previous) = state.rows.get(request_id.as_str()) {
++            if previous.lexical.request_digest() != codex_hepta_codex_adapter::request_digest(intent) {
++                state.refusals = state.refusals.saturating_add(1);
++            }
++            return;
++        }
++        if state.rows.len() >= state.capacity.maximum_records
++            || (state.rows.len() + 1) * NUMERIC_BYTES_PER_RECORD > state.capacity.maximum_numeric_bytes
++        {
++            state.refusals = state.refusals.saturating_add(1); return;
++        }
++        let made = (|| -> Result<NativePreTargetCellInputV1> {
++            let lexical = self.lexical_input(request_id.as_str())?
++                .ok_or("finite Cell capture has no actual pre-send lexical input")?;
++            if lexical.owner() != &self.agent_id || lexical.generation() != self.generation
++                || lexical.request_digest() != codex_hepta_codex_adapter::request_digest(intent)
++                || lexical.payload_digest() != intent.payload_digest
++            {
++                return Err("finite Cell capture source request changed".into());
++            }
++            let head = inputs.profile.parent.head();
++            let values = lexical.values_q24(NativeLexicalRecipeV1::ByteClass64);
++            let batch = state.encoder.encode_for_cells(&SharedEncoderRequestV1 {
++                request_id: request_id.clone(), generation: head.generation(),
++                encoder_digest: head.encoder_digest(),
++                input_digest: canonical_shared_encoder_input_digest_v1(values),
++                input_features_q24: values.to_vec(),
++            }, std::slice::from_ref(head.cell_id()))?;
++            let digest = Digest32::of_parts(&[
++                b"hepta.native.pre-target-cell-input.v1\0", lexical.digest().as_array(),
++                inputs.profile.digest.as_array(), request_id.as_str().as_bytes(),
++                &batch.generation().get().to_be_bytes(), batch.input_digest().as_array(),
++                batch.feature_digest().as_array(),
++            ]);
++            let input = NativePreTargetCellInputV1 {
++                lexical, profile: Arc::clone(&inputs.profile), request_id: request_id.clone(), batch, digest,
++            };
++            input.validate()?;
++            Ok(input)
++        })();
++        match made {
++            Ok(input) => { state.rows.insert(request_id.to_string(), input); }
++            Err(_) => { state.refusals = state.refusals.saturating_add(1); }
++        }
++    }
++}
++
++impl CellInputs {
++    pub(super) fn matches_teacher(&self, teacher: Option<&NativeTeacherProfileV1>) -> bool {
++        teacher.is_some_and(|teacher| teacher.action_ids() == self.profile.teacher.action_ids())
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_cell_sample.rs
+@@ -0,0 +1,84 @@
++//! Join one immutable pre-target batch with a current permitted, actually
++//! observed finite teacher action. This is source material, not TrainBound.
++
++use codex_hepta_memory::CognitiveStore;
++use codex_hepta_neuron::CellHeadFitSampleV1;
++
++use super::*;
++
++/// A numeric sample plus its physical/context identities and observed Replay
++/// cut. No signature, value target, training/model grant or adoption is minted.
++/// An exported copy cannot be erased by later revocation. Call read_action_sample
++/// again at a later use boundary; this value is not continuing permission.
++#[derive(Clone, Debug)]
++pub struct NativeCellActionSampleV1 {
++    numerical: CellHeadFitSampleV1,
++    profile_digest: Digest32,
++    pre_target_digest: Digest32,
++    observation_digest: Digest32,
++    replay_binding_digest: Digest32,
++}
++
++impl NativeCellActionSampleV1 {
++    pub fn numerical(&self) -> &CellHeadFitSampleV1 { &self.numerical }
++    pub fn profile_digest(&self) -> Digest32 { self.profile_digest }
++    pub fn pre_target_digest(&self) -> Digest32 { self.pre_target_digest }
++    pub fn observation_digest(&self) -> Digest32 { self.observation_digest }
++    pub fn replay_binding_digest(&self) -> Digest32 { self.replay_binding_digest }
++    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++}
++
++impl NativePreTargetCellInputV1 {
++    /// The requested consumer context must be exactly the profile frozen before
++    /// send. This owner-backed read checks current Memory/policy revision, expiry
++    /// and withdrawal. It cannot authorize an update of the selected parent.
++    pub async fn read_action_sample(
++        &self,
++        store: &CognitiveStore,
++        replay: &NativePlainTurnReplayV1,
++        expected_profile: &NativeFiniteCellProfileV1,
++    ) -> Result<NativeCellActionSampleV1> {
++        if !self.profile.matches(expected_profile) {
++            return Err("finite Cell sample parent/action/consumer context changed".into());
++        }
++        self.validate()?;
++        let observed = replay.read_cell_sample_observation(
++            store, self.profile.consumer(), &self.profile.replay_purpose(),
++        ).await?;
++        let answer = observed.teacher_answer().ok_or("finite Cell sample has no actual teacher action")?;
++        if !self.lexical.matches_observation(&observed)?
++            || observed.teacher_profile_digest() != Some(self.profile.teacher.digest())
++            || answer.profile_digest() != self.profile.teacher.digest()
++            || answer.request_digest() != self.lexical.request_digest()
++            || observed.binding().app_server_binding.as_ref()
++                .map(|binding| &binding.client_user_message_id) != Some(&self.request_id)
++        {
++            return Err("finite Cell sample input and observed teacher are not the same request".into());
++        }
++        let action = self.profile.ordered_action_ids().iter().position(|id| id == answer.action_id())
++            .ok_or("finite Cell sample action is outside the frozen ordered profile")?;
++        let mut targets_q24 = vec![0; self.profile.ordered_action_ids().len()];
++        targets_q24[action] = 1 << 24;
++        // Stable physical observation identity: policy changes, another current
++        // read and elapsed capture costs cannot turn this into fresh work.
++        let row_id = Digest32::of_parts(&[
++            b"hepta.native.finite-cell.physical-row.v1\0",
++            observed.owner().as_str().as_bytes(), &observed.generation().to_be_bytes(),
++            self.lexical.request_digest().as_array(), answer.terminal_correlation_digest().as_array(),
++            answer.item_id().as_str().as_bytes(), answer.profile_digest().as_array(),
++            answer.action_id().as_str().as_bytes(),
++        ]);
++        let source_digest = Digest32::of_parts(&[
++            b"hepta.native.finite-cell.sample-source.v1\0", self.digest.as_array(),
++            self.profile.digest.as_array(), observed.digest().as_array(), answer.digest().as_array(),
++            b"action-only;ordered-onehot-Q24;no-value-or-uncertainty-target",
++        ]);
++        Ok(NativeCellActionSampleV1 {
++            numerical: CellHeadFitSampleV1 { row_id, source_digest, features: self.batch.clone(), targets_q24 },
++            profile_digest: self.profile.digest,
++            pre_target_digest: self.digest,
++            observation_digest: observed.digest(),
++            replay_binding_digest: replay.binding_digest(),
++        })
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_cell_sample_tests.rs
+@@ -0,0 +1,273 @@
++//! Authored canonical numeric parents and small DTO controls are not production
++//! grants. The current-Replay helper is called with a private observation from
++//! the real Agentd/App Server transport fixture, whose provider is mocked.
++
++use super::*;
++use codex_hepta_contracts::Sha256Digest;
++use codex_hepta_memory::CognitiveAccess;
++use codex_hepta_memory::CognitiveStore;
++use codex_hepta_memory::FederationConsumerAccess;
++use codex_hepta_memory::SharedExperienceGrantV1;
++use codex_hepta_memory::SharedExperiencePurposeV1;
++use codex_hepta_neuron::CellHeadArtifactV1;
++use codex_hepta_neuron::CellHeadError;
++use codex_hepta_neuron::CellHeadRidgeError;
++use codex_hepta_neuron::CellHeadRidgePlanV1;
++use codex_hepta_neuron::CellHeadV1;
++use codex_hepta_neuron::canonical_cell_head_digest_v1;
++use codex_hepta_neuron::fit_cell_head_action_only_ridge;
++
++const Q: i64 = 1 << 24;
++const NUMERIC_BYTES: usize = (257 + 64 + 64) * 8;
++
++fn parent(generation: u64, cell: &str, encoder: Digest32) -> Result<CellHeadArtifactV1> {
++    let cell = StableId::new(cell)?;
++    let generation = Generation::new(generation)?;
++    let weights = vec![0; 4 * 64];
++    // The parent prefers action 1; the actual teacher fixture chooses action 0.
++    let biases = vec![0, Q, Q / 4, Q / 8];
++    let digest = canonical_cell_head_digest_v1(
++        &cell, generation, encoder, 64, 2, &weights, &biases, Q,
++    );
++    Ok(CellHeadArtifactV1::from_head(CellHeadV1::new(
++        cell, generation, encoder, digest, 64, 2, weights, biases, Q,
++    )?))
++}
++
++pub(super) fn profile() -> Result<NativeFiniteCellProfileV1> {
++    NativeFiniteCellProfileV1::new(
++        parent(7, "finite-byte64-head", native_byte_class64_feature_space_digest_v1())?,
++        vec![StableId::new("read")?, StableId::new("abstain")?],
++        FederationConsumerAccess::new(
++            AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13")?,
++            Sha256Digest::for_bytes(b"finite-byte64-consumer-workspace"),
++        ),
++    )
++}
++
++fn config() -> NativeWorkerConfig {
++    NativeWorkerConfig {
++        agentd_socket: PathBuf::from("/tmp/native-cell-input-test.sock"),
++        agent_id: AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").unwrap(),
++        generation: 1,
++        model: "provider-model".into(),
++        timeout: Duration::from_secs(20),
++    }
++}
++
++fn lexical_owner() -> Result<NativeTurnObservationOwnerV1> {
++    let config = config();
++    NativeTurnObservationOwnerV1::new(
++        config.agent_id, config.generation, config.model,
++        NativeTurnCaptureCapacityV1 { maximum_records: 4, maximum_payload_bytes: 1024 * 1024 },
++    )?
++    .with_teacher_profile(NativeTeacherProfileV1::new(profile()?.ordered_action_ids().to_vec())?)
++    .with_lexical_input_capture(NativeLexicalCaptureCapacityV1 {
++        maximum_records: 4, maximum_feature_bytes: 4 * (257 + 64) * 8,
++    })
++}
++
++fn owner(records: usize, numeric_bytes: usize) -> Result<NativeTurnObservationOwnerV1> {
++    lexical_owner()?.with_finite_cell_inputs(profile()?, NativeCellInputCapacityV1 {
++        maximum_records: records, maximum_numeric_bytes: numeric_bytes,
++    })
++}
++
++fn input(text: &str, id: &str) -> (TurnStartParams, Vec<u8>, CodexOperationIntent) {
++    let mut intent = binding().intent;
++    let request = TurnStartParams {
++        thread_id: intent.thread_id.to_string(),
++        client_user_message_id: Some(id.to_string()),
++        input: vec![UserInput::Text { text: text.into(), text_elements: Vec::new() }],
++        environments: Some(Vec::new()),
++        output_schema: Some(NativeTeacherProfileV1::new(profile().unwrap().ordered_action_ids().to_vec())
++            .unwrap().output_schema().clone()),
++        ..Default::default()
++    };
++    let payload = serde_json::to_vec(&request).unwrap();
++    intent.payload_digest = Digest32::of_bytes(&payload);
++    intent.lease_payload_digest = intent.payload_digest;
++    let binding = intent.app_server_binding.as_mut().unwrap();
++    binding.client_user_message_id = StableId::new(id).unwrap();
++    binding.user_input_digest = Digest32::of_bytes(&serde_json::to_vec(&request.input).unwrap());
++    (request, payload, intent)
++}
++
++fn capture(owner: &NativeTurnObservationOwnerV1, text: &str, id: &str) -> Result<()> {
++    let (request, payload, intent) = input(text, id);
++    owner.capture_lexical_input_before_send(&config(), &request, &payload, &intent, true)?;
++    owner.capture_cell_input_before_send(&intent, true);
++    Ok(())
++}
++
++#[test]
++fn finite_cell_batch_uses_actual_parent_generation_and_preserves_lexical_collisions() -> Result<()> {
++    let owner = owner(2, 2 * NUMERIC_BYTES)?;
++    capture(&owner, "AB", "first")?;
++    capture(&owner, "BA", "second")?;
++    let first = owner.pre_target_cell_input("first")?.unwrap();
++    let second = owner.pre_target_cell_input("second")?.unwrap();
++    assert_eq!(first.lexical_input().generation(), 1);
++    assert_eq!(first.batch().generation().get(), 7);
++    assert_eq!(first.batch().generation(), first.profile().parent().head().generation());
++    assert_eq!(first.batch().request_id().as_str(), "first");
++    assert_eq!(first.batch().cell_ids(), &[StableId::new("finite-byte64-head")?]);
++    assert_eq!(first.batch().feature_vector_q24().len(), 64);
++    assert_eq!(first.batch().feature_vector_q24(),
++        first.lexical_input().values_q24(NativeLexicalRecipeV1::ByteClass64));
++    assert_eq!(first.batch().feature_vector_q24(), second.batch().feature_vector_q24());
++    assert_eq!(first.batch().input_digest(), second.batch().input_digest());
++    assert_ne!(first.lexical_input().request_digest(), second.lexical_input().request_digest());
++    assert_ne!(first.digest(), second.digest());
++    assert_eq!(first.authority(), codex_hepta_types::AuthorityPosture::DENY_ALL);
++    let actual_readout = first.profile().parent().head().evaluate(first.batch())?;
++    assert_eq!(actual_readout.action_logits_q24.as_ref(), &[0, Q]);
++    assert!(owner.get("first")?.is_none(), "input alone is no teacher observation");
++    let next = parent(8, "finite-byte64-head", native_byte_class64_feature_space_digest_v1())?;
++    assert_eq!(next.head().evaluate(first.batch()), Err(CellHeadError::GenerationMismatch));
++    let foreign = parent(7, "another-head", native_byte_class64_feature_space_digest_v1())?;
++    assert_eq!(foreign.head().evaluate(first.batch()), Err(CellHeadError::CellNotInBatch));
++    Ok(())
++}
++
++#[test]
++fn finite_cell_budget_retry_and_context_configuration_fail_closed_without_a_target() -> Result<()> {
++    // A real second slot is available; the independent numeric byte cap refuses it.
++    let owner = owner(2, NUMERIC_BYTES)?;
++    capture(&owner, "AB", "first")?;
++    let first = owner.pre_target_cell_input("first")?.unwrap();
++    capture(&owner, "AB", "first")?;
++    assert_eq!(owner.pre_target_cell_input("first")?.unwrap().digest(), first.digest());
++    let (_, _, changed) = input("AC", "first");
++    owner.capture_cell_input_before_send(&changed, true);
++    assert_eq!(owner.cell_input_capture_refusals()?, 1);
++    assert_eq!(owner.pre_target_cell_input("first")?.unwrap().digest(), first.digest());
++    capture(&owner, "BA", "second")?;
++    assert!(owner.lexical_input("second")?.is_some());
++    assert!(owner.pre_target_cell_input("second")?.is_none());
++    assert_eq!(owner.cell_input_capture_refusals()?, 2);
++    owner.take_pre_target_cell_input("first")?;
++    capture(&owner, "BA", "second")?;
++    assert!(owner.pre_target_cell_input("second")?.is_some());
++
++    let default_off = lexical_owner()?;
++    capture(&default_off, "AB", "default-off")?;
++    assert!(default_off.pre_target_cell_input("default-off")?.is_none());
++    let declared = profile()?;
++    let reversed = NativeFiniteCellProfileV1::new(declared.parent().clone(),
++        declared.ordered_action_ids().iter().rev().cloned().collect(), declared.consumer().clone())?;
++    assert!(lexical_owner()?.with_finite_cell_inputs(reversed, NativeCellInputCapacityV1 {
++        maximum_records: 1, maximum_numeric_bytes: NUMERIC_BYTES,
++    }).is_err());
++    assert!(NativeFiniteCellProfileV1::new(
++        parent(7, "finite-byte64-head", Digest32::of_bytes(b"different encoder recipe"))?,
++        declared.ordered_action_ids().to_vec(), declared.consumer().clone(),
++    ).is_err());
++    // Builder order cannot silently change the context frozen by Cell capture.
++    let _attached = AppServerModelDriver::new(config())?
++        .with_observation_owner(Arc::new(self::owner(1, NUMERIC_BYTES)?))?;
++    let reconfigured = self::owner(1, NUMERIC_BYTES)?.with_teacher_profile(
++        NativeTeacherProfileV1::new(declared.ordered_action_ids().iter().rev().cloned().collect())?,
++    );
++    assert!(AppServerModelDriver::new(config())?
++        .with_observation_owner(Arc::new(reconfigured)).is_err());
++    let passive = self::owner(1, NUMERIC_BYTES)?.with_passive_visible_capture();
++    assert!(AppServerModelDriver::new(config())?
++        .with_observation_owner(Arc::new(passive)).is_err());
++    Ok(())
++}
++
++pub(super) async fn exercise_current_cell_sample(
++    observed: &NativeObservedTurnV1,
++    input: &NativePreTargetCellInputV1,
++    expected: &NativeFiniteCellProfileV1,
++) -> Result<()> {
++    let temporary = tempfile::tempdir()?;
++    let layout = codex_hepta_paths::HeptaFleetRoot::parse(temporary.path().join("fleet"))?
++        .layout().agent(observed.owner());
++    let store = CognitiveStore::open(&layout).await?;
++    let access = CognitiveAccess::agent_private(observed.owner().clone());
++    let now = i64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs())?;
++    let saved = observed.save_plain_for_replay(&store, &access, now).await?;
++    let purpose = expected.replay_purpose();
++    let mut request = SharedExperienceGrantV1 {
++        memory_id: saved.memory().id.memory_id.clone(),
++        memory_revision: saved.memory().id.revision,
++        consumer: expected.consumer().clone(),
++        purpose: purpose.clone(),
++        expires_at_unix_seconds: now + 3600,
++    };
++    assert!(saved.admit_replay(&store, expected.consumer(),
++        &Sha256Digest::for_bytes(b"absent finite-cell policy"), &purpose).await.is_err());
++    let allowed = store.grant_shared_experience(&access, &request, 0).await?;
++    let replay = saved.admit_replay(&store, expected.consumer(), allowed.policy_id(), &purpose).await?;
++    let first = input.read_action_sample(&store, &replay, expected).await?;
++    assert_eq!(first.numerical().targets_q24, vec![Q, 0]);
++    assert_eq!(first.numerical().features.generation(), expected.parent().head().generation());
++    assert_eq!(first.pre_target_digest(), input.digest());
++    assert_eq!(first.observation_digest(), observed.digest());
++    assert_eq!(first.authority(), codex_hepta_types::AuthorityPosture::DENY_ALL);
++    assert_eq!(expected.parent().head().evaluate(input.batch())?.action_logits_q24.as_ref(), &[0, Q]);
++
++    // Each alternate profile is internally canonical, not a corrupted digest.
++    let reversed = NativeFiniteCellProfileV1::new(expected.parent().clone(),
++        expected.ordered_action_ids().iter().rev().cloned().collect(), expected.consumer().clone())?;
++    let next = NativeFiniteCellProfileV1::new(
++        parent(8, "finite-byte64-head", native_byte_class64_feature_space_digest_v1())?,
++        expected.ordered_action_ids().to_vec(), expected.consumer().clone())?;
++    let foreign = NativeFiniteCellProfileV1::new(expected.parent().clone(),
++        expected.ordered_action_ids().to_vec(), FederationConsumerAccess::new(
++            expected.consumer().agent_id().clone(), Sha256Digest::for_bytes(b"foreign workspace")))?;
++    for changed in [reversed, next, foreign] {
++        assert!(input.read_action_sample(&store, &replay, &changed).await.is_err());
++    }
++    let other_input_owner = owner(1, NUMERIC_BYTES)?;
++    capture(&other_input_owner, "different actual request", "other-request")?;
++    let other = other_input_owner.pre_target_cell_input("other-request")?.unwrap();
++    assert!(other.read_action_sample(&store, &replay, expected).await.is_err());
++
++    let wrong_purpose = SharedExperiencePurposeV1::Replay {
++        parameter_scope: "finite-cell-wrong-parameter-scope".into(),
++        artifact_consumer: expected.consumer().agent_id().clone(),
++    };
++    let mut wrong_request = request.clone();
++    wrong_request.purpose = wrong_purpose.clone();
++    let wrong_grant = store.grant_shared_experience(&access, &wrong_request, 0).await?;
++    let wrong_replay = saved.admit_replay(&store, expected.consumer(),
++        wrong_grant.policy_id(), &wrong_purpose).await?;
++    assert!(input.read_action_sample(&store, &wrong_replay, expected).await.is_err());
++
++    request.expires_at_unix_seconds = now + 7200;
++    let renewed = store.grant_shared_experience(&access, &request, allowed.policy_revision()).await?;
++    assert_eq!(renewed.policy_id(), allowed.policy_id());
++    assert!(input.read_action_sample(&store, &replay, expected).await.is_err());
++    let refreshed = saved.admit_replay(&store, expected.consumer(), renewed.policy_id(), &purpose).await?;
++    let second = input.read_action_sample(&store, &refreshed, expected).await?;
++    assert_eq!(first.numerical().row_id, second.numerical().row_id);
++    assert_eq!(first.numerical().source_digest, second.numerical().source_digest);
++    assert_eq!(first.numerical().targets_q24, second.numerical().targets_q24);
++    assert_ne!(first.replay_binding_digest(), second.replay_binding_digest());
++
++    // One small original numerical call verifies the emitted action-only sample
++    // contract. It grants no production fit, publication, credit or efficacy.
++    let plan = CellHeadRidgePlanV1 { ridge: 1.0, maximum_parameter_delta_q24: 2 * Q,
++        maximum_solver_payload_bytes: 128 * 1024, maximum_solver_multiply_adds: 1_000_000 };
++    let fit = fit_cell_head_action_only_ridge(expected.parent().head(), &plan,
++        std::slice::from_ref(first.numerical()))?;
++    assert_eq!(fit.artifact().head().weights_q24()[2 * 64..], expected.parent().head().weights_q24()[2 * 64..]);
++    assert_eq!(fit.artifact().head().bias_q24()[2..], expected.parent().head().bias_q24()[2..]);
++    assert!(matches!(fit_cell_head_action_only_ridge(expected.parent().head(), &plan,
++        &[first.numerical().clone(), second.numerical().clone()]), Err(CellHeadRidgeError::Samples)));
++
++    store.close().await;
++    let store = CognitiveStore::open(&layout).await?;
++    // Only the durable Memory owner is reopened. Both private live capabilities
++    // remain in this process; no cold JSON is promoted into pre-target evidence.
++    let cold_read = input.read_action_sample(&store, &refreshed, expected).await?;
++    assert_eq!(cold_read.numerical().row_id, first.numerical().row_id);
++    store.revoke_shared_experience(&access, &renewed).await?;
++    assert!(input.read_action_sample(&store, &refreshed, expected).await.is_err());
++    assert_eq!(first.numerical().targets_q24, vec![Q, 0], "exported bytes cannot be erased");
++    store.close().await;
++    Ok(())
++}
+--- a/codex-rs/hepta-infer-worker-host/src/native_plain_replay.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_plain_replay.rs
+@@ -313,6 +313,22 @@
+ }
+ 
+ impl NativePlainTurnReplayV1 {
++    // A sibling private producer can narrow an existing live Replay use; it
++    // cannot create one from source hashes, compiled Objective grants or JSON.
++    pub(super) async fn read_cell_sample_observation(
++        &self,
++        store: &CognitiveStore,
++        consumer: &FederationConsumerAccess,
++        purpose: &SharedExperiencePurposeV1,
++    ) -> Result<NativeObservedTurnV1> {
++        if !matches!(self.profile, SourceProfile::FiniteAction)
++            || self.source.consumer() != consumer || self.source.purpose() != purpose
++        {
++            return Err("finite Cell sample requires its exact current Replay context".into());
++        }
++        self.read_observation(store).await
++    }
++
+     pub fn source_profile(&self) -> &'static str {
+         self.profile.document_profile()
+     }
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs
+@@ -43,6 +43,14 @@
+ pub use lexical::NativeLexicalInputCostV1;
+ pub use lexical::NativeLexicalRecipeV1;
+ pub use lexical::NativePreTargetLexicalInputV1;
++
++#[path = "native_cell_input.rs"]
++mod cell_input;
++pub use cell_input::NativeCellActionSampleV1;
++pub use cell_input::NativeCellInputCapacityV1;
++pub use cell_input::NativeFiniteCellProfileV1;
++pub use cell_input::NativePreTargetCellInputV1;
++pub use cell_input::native_byte_class64_feature_space_digest_v1;
+ 
+ const MAX_RECORD_BYTES: usize = 2 * 1024 * 1024;
+ 
+@@ -148,6 +156,7 @@
+     passive_visible_capture: bool,
+     durable_material: bool,
+     lexical_inputs: Option<Mutex<lexical::LexicalInputs>>,
++    cell_inputs: Option<cell_input::CellInputs>,
+     state: Mutex<CapturedTurns>,
+ }
+ 
+@@ -195,6 +204,7 @@
+             passive_visible_capture: false,
+             durable_material: false,
+             lexical_inputs: None,
++            cell_inputs: None,
+             state: Mutex::new(CapturedTurns::default()),
+         })
+     }
+@@ -234,6 +244,11 @@
+     }
+ 
+     pub(super) fn require_config(&self, config: &NativeWorkerConfig) -> Result<()> {
++        if let Some(inputs) = &self.cell_inputs
++            && (self.lexical_inputs.is_none() || !inputs.matches_teacher(self.teacher_profile.as_ref()))
++        {
++            return Err("finite Cell capture teacher/lexical configuration changed".into());
++        }
+         if self.passive_visible_capture && self.teacher_profile.is_some() {
+             return Err("passive capture cannot impose a finite teacher output schema".into());
+         }

@@ -1,0 +1,43 @@
+{
+  "request": {
+    "host": "mac",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "/Users/qianqi/work/hepta-reviewed-publisher-20261203-3f50/batch_tree_memory_combined_driver_v1.py"
+    ],
+    "cwd": "/Users/qianqi/work/hepta-reviewed-publisher-20261203-3f50",
+    "idempotency_key": "root-memory-combined-publication-20261204-3f50-v2-after-terminal-connect-timeout-and-absent-get",
+    "timeout_seconds": 180
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"/Users/qianqi/work/hepta-reviewed-publisher-20261203-3f50/batch_tree_memory_combined_driver_v1.py\"\n    ],\n    \"created_unix_ms\": 1796384637549,\n    \"cwd\": \"/Users/qianqi/work/hepta-reviewed-publisher-20261203-3f50\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"mac\",\n    \"id\": \"1a240de426d-e37d-9562\",\n    \"idempotency_key\": \"root-memory-combined-publication-20261204-3f50-v2-after-terminal-connect-timeout-and-absent-get\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a240de426d-e37d-9562\",\n    \"request_digest\": \"5c6c19f8a80440638f395e247557100f72e68ee7e7f8a38950b843e0e97ddeff\",\n    \"request_fingerprint\": 6659726504735555683,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a240de426d-e37d-9562\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 62258,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a240de426d-e37d-9562\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796384657373,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a240de426d-e37d-9562\",\n  \"launch_nonce\": \"44b5366e7f66472edd9872c3888e4a17\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 598,\n      \"stored\": 598\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "logs": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a240de426d-e37d-9562\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227374616765223a20227472656573222c2022736861223a202236366263323632333431316263393432633230646666663133613162623936613634386239346163227d0a7b227374616765223a2022636f6d6d697473222c2022736861223a202231656533633834396466666537613763663665346637663165323333643339646235653863326435227d0a7b227265706f7369746f7279223a20225472696c6c696f6e6e69756d466f756e646174696f6e2f68657074612d707269766174652d6369222c20226272616e6368223a20226669782f6d656d6f72792d61746f6d69632d726561646261636b2d616e642d636f6c642d686973746f72792d32303236313230342d33663530222c2022636f6d6d6974223a202231656533633834396466666537613763663665346637663165323333643339646235653863326435222c202274726565223a202236366263323632333431316263393432633230646666663133613162623936613634386239346163222c2022706172656e74223a202234393436383964313064646530383833663931343062396564366334326631633937383333666163222c202265786163745f636f6d6d69745f6d61746368223a20747275652c202265786163745f747265655f6d61746368223a20747275652c202266696c655f636f756e74223a2032342c20227075626c69636174696f6e5f6d6574686f64223a20226f6e655f636f6e74656e745f6164647265737365645f757466385f747265655f7468656e5f65786163745f636f6d6d69745f616e645f6372656174655f6f6e6c795f726566227d0a\",\n    \"eof\": true,\n    \"next_offset\": 598,\n    \"offset\": 0,\n    \"size\": 598,\n    \"text\": \"{\\\"stage\\\": \\\"trees\\\", \\\"sha\\\": \\\"66bc2623411bc942c20dfff13a1bb96a648b94ac\\\"}\\n{\\\"stage\\\": \\\"commits\\\", \\\"sha\\\": \\\"1ee3c849dffe7a7cf6e4f7f1e233d39db5e8c2d5\\\"}\\n{\\\"repository\\\": \\\"TrillionniumFoundation/hepta-private-ci\\\", \\\"branch\\\": \\\"fix/memory-atomic-readback-and-cold-history-20261204-3f50\\\", \\\"commit\\\": \\\"1ee3c849dffe7a7cf6e4f7f1e233d39db5e8c2d5\\\", \\\"tree\\\": \\\"66bc2623411bc942c20dfff13a1bb96a648b94ac\\\", \\\"parent\\\": \\\"494689d10dde0883f9140b9ed6c42f1c97833fac\\\", \\\"exact_commit_match\\\": true, \\\"exact_tree_match\\\": true, \\\"file_count\\\": 24, \\\"publication_method\\\": \\\"one_content_addressed_utf8_tree_then_exact_commit_and_create_only_ref\\\"}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

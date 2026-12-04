@@ -1,0 +1,125 @@
+{
+  "cgroup_after": {
+    "cpu.max": "100000 100000\n",
+    "cpu.stat": "usage_usec 523222135\nuser_usec 486831397\nsystem_usec 36390737\nnice_usec 487263000\ncore_sched.force_idle_usec 0\nnr_periods 5327\nnr_throttled 1733\nthrottled_usec 975291\nnr_bursts 0\nburst_usec 0\n",
+    "memory.events": "low 0\nhigh 0\nmax 552\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+    "memory.max": "4294967296\n",
+    "memory.peak": "4294967296\n",
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a24121a35f-e37d-9acf.service"
+  },
+  "cgroup_before": {
+    "cpu.max": "100000 100000\n",
+    "cpu.stat": "usage_usec 136055\nuser_usec 98040\nsystem_usec 38015\nnice_usec 98000\ncore_sched.force_idle_usec 0\nnr_periods 6\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+    "memory.max": "4294967296\n",
+    "memory.peak": "18649088\n",
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a24121a35f-e37d-9acf.service"
+  },
+  "child_pid": 2822671,
+  "command": [
+    "/bin/bash",
+    "scripts/ci/check_canonical_development_plan.sh"
+  ],
+  "command_limit_seconds": 600,
+  "command_timed_out": false,
+  "entry_sources": {
+    "formal/pon-nakamoto-v1/test_reference.py": {
+      "bytes": 8355,
+      "sha256": "ef7989fb5eee5b9e2fe44fce7e39880300c47fdb2b54d80a2d35260dd93ad252"
+    },
+    "scripts/ci/check_canonical_development_plan.sh": {
+      "bytes": 191,
+      "sha256": "341855008473a4bebf57c4b7be839c74356070b4ac0bb1d97127a72433997a7e"
+    },
+    "scripts/ci/check_repository.py": {
+      "bytes": 14135,
+      "sha256": "776cb1a0cb604e9614b6f7d0e7833f95b84507354b2b9a9152e8302e0f732cde"
+    },
+    "scripts/ci/project_boundary.py": {
+      "bytes": 4485,
+      "sha256": "5845b10022c1ce625e864c38a9c69ba1982a1d1efad1dc934cc06f3d8dafda47"
+    },
+    "scripts/ci/test_repository.py": {
+      "bytes": 14671,
+      "sha256": "ae1406e6724865f4af6d5e01f9edcc0187081fabd2976cc4a8d7fa7aefc669d5"
+    },
+    "scripts/ci/verify_ci_source.py": {
+      "bytes": 11231,
+      "sha256": "0ddfd07719eae98913348c82b06d3e4522d721c353d9b01d6deac0dfda619946"
+    },
+    "scripts/project-preflight.sh": {
+      "bytes": 242,
+      "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f"
+    }
+  },
+  "environment": {
+    "GIT_CONFIG_COUNT": "5",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_KEY_0": "core.preloadIndex",
+    "GIT_CONFIG_KEY_1": "core.fsmonitor",
+    "GIT_CONFIG_KEY_2": "core.hooksPath",
+    "GIT_CONFIG_KEY_3": "core.packedGitWindowSize",
+    "GIT_CONFIG_KEY_4": "core.packedGitLimit",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_VALUE_0": "false",
+    "GIT_CONFIG_VALUE_1": "false",
+    "GIT_CONFIG_VALUE_2": "/dev/null",
+    "GIT_CONFIG_VALUE_3": "8m",
+    "GIT_CONFIG_VALUE_4": "64m",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "PATH": "/usr/bin:/bin:/usr/local/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/home/qian-qi/hepta-chain-original-validation-gates-3f50-v1/03-canonical-wrapper/temporary"
+  },
+  "environment_observation": {
+    "configured_rust_toolchains": [
+      "1.93.0-x86_64-unknown-linux-gnu",
+      "1.95-x86_64-unknown-linux-gnu",
+      "1.95.0-x86_64-unknown-linux-gnu",
+      "1.96.0-x86_64-unknown-linux-gnu",
+      "1.96.1-x86_64-unknown-linux-gnu",
+      "1.98.0-x86_64-unknown-linux-gnu",
+      "1.99.0-x86_64-unknown-linux-gnu",
+      "1.99.1-x86_64-unknown-linux-gnu",
+      "nightly-2025-09-18-x86_64-unknown-linux-gnu",
+      "nightly-x86_64-unknown-linux-gnu",
+      "stable-x86_64-unknown-linux-gnu"
+    ],
+    "disk_available_bytes": {
+      "/dev/shm": 37674590208,
+      "/home/qian-qi/hepta-chain-complete-source-3f50-v1/repository": 486641299456,
+      "/tmp": 486641299456
+    },
+    "mem_available_line": "MemAvailable:   78464048 kB",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+  },
+  "files": {
+    "RUNNING.json": {
+      "bytes": 4277,
+      "sha256": "69ea0184e92de45a5bc01eb231dd47f9acfa0f7a635306e3fd4ea80997f587d0"
+    },
+    "stderr.log": {
+      "bytes": 9465,
+      "sha256": "435084fa57d519709e6d49b43e3afa4a4d204fc9d9cea97a76280852d58a1757"
+    },
+    "stdout.log": {
+      "bytes": 307,
+      "sha256": "edcc09c17e4d053cb5f6f79bb230281bf0e4c1076ced177e4a036fb396112e41"
+    }
+  },
+  "head": "7f582fad85d708526a0eb406c35de3378f39e8be",
+  "native_compilation_or_model_requested": false,
+  "original_source_before_receipt_sha256": "cea8502748f7292e0eaa5d3cda12ad4680a64350250f8dd7d50007b3c8d9c966",
+  "original_test_copy_policy": "Unmodified test_repository.py copies its entire ROOT once for RepositoryMutants, excluding only its original .git/target/__pycache__/node_modules rules. No sparse fixture or copy substitution. Any interrupted temporary remains in this own external directory.",
+  "phase": "03-canonical-wrapper",
+  "previous_materialization_is_not_new_source_verifier_result": true,
+  "recipe_exit_code": 0,
+  "recipe_wall_seconds": 533.17704335507,
+  "schema": "hepta.chain-original-validation-gate.v1",
+  "source": "/home/qian-qi/hepta-chain-complete-source-3f50-v1/repository",
+  "status": "ORIGINAL_GATE_PASSED",
+  "total_wall_seconds": 533.4855910551269,
+  "tree": "c8efb89d81be2ddd04ad6d6f586ebc33e5b00d9f"
+}

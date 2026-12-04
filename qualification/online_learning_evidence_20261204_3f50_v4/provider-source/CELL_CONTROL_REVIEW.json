@@ -1,0 +1,65 @@
+{
+  "schema": "provider-whole-workspace-preparer-independent-static-review-v1",
+  "status": "NO_REMAINING_STATIC_BLOCKER_IN_REVIEWED_DELTA; NOT_EXECUTED",
+  "reviewer": "/root/cell_audit",
+  "source": "/tmp/hepta-native-control-3f50/provider-whole-workspace-source-control-v1",
+  "files": [
+    {
+      "path": "/tmp/hepta-native-control-3f50/provider-whole-workspace-source-control-v1/prepare_combined_source.py",
+      "bytes": 31809,
+      "sha256": "63041447769a10e8c85fb056a3494d9723e176d03d6951cd7070bf55fb130fe9"
+    },
+    {
+      "path": "/tmp/hepta-native-control-3f50/provider-whole-workspace-source-control-v1/CONTROL_DELTA.patch",
+      "bytes": 19829,
+      "sha256": "8a038e05a640ce93f4a46edd7ba448cc7957361cffa266fa6ac5beaba4ddf711"
+    },
+    {
+      "path": "/tmp/hepta-native-control-3f50/provider-whole-workspace-source-control-v1/PLAN.json",
+      "bytes": 2478,
+      "sha256": "d8616f1a18d36aab50822cac2e0d82b87a946ca0e64d27b5f78e280e34ed0b08"
+    },
+    {
+      "path": "/tmp/hepta-native-control-3f50/provider-whole-workspace-source-control-v1/source-packet.json.gz",
+      "bytes": 780471,
+      "sha256": "e3c1a02156f3f50b57838fbf5e4ad63337f4b2e5d3817ac33a35b1cd254cb585"
+    }
+  ],
+  "reviewed_scope": [
+    "Complete new delta and all affected helpers/call sites",
+    "Previously reviewed V3 remains the baseline; absolute Git/hooks/fsmonitor/template/environment isolation unchanged",
+    "All 233 additions metadata independently compared with actual fixed-main full Git tree metadata",
+    "Four embedded bodies independently decoded and checked against addition SHA256 and exact fixed-main Git blobs",
+    "Exact generated unified diff equals CONTROL_DELTA.patch",
+    "Syntax-only ast.parse; no controller, Cargo, formatter, Bazel, model, or test execution"
+  ],
+  "checks": [
+    "Old9930 and preserved10034 full actual mode/blob/SHA before-and-after comparisons and original derived HEAD/tree remain checked; old timed-out Bazel readback must remain original124 with zero input changes and no surviving cgroup.",
+    "New source/evidence are create-only 0700 roots, explicit dangling-symlink refusal. Prior source is only read. New derived10227 baseline is explicitly not an upstream commit; reviewed76 overlay produces10267; stripping exact233 additions must equal all original10034 values.",
+    "Exactly one mode120000 path codex-rs/vendor/bubblewrap/LICENSE; target must be case-sensitive literal COPYING,7bytes,predeclaredGitblob/SHA. stable_link uses lstat/readlink/lstat and never reads through it.",
+    "COPYING is independently named in exact fixed-main additions as a regular100644 source, read and rechecked separately; all other symlinks and directory symlinks fail. Both existing and new allowed link must have one link, stable metadata, and distinct inode identities.",
+    "All 228 existing regular additions are exact-source-path reads with O_NOFOLLOW regular/nlink1/stable-fstat and mode/blob/SHA checks; four local payload bodies are pinned, no arbitrary extra payload is accepted.",
+    "names_in rejects directory links and exact file-set drift; allowed file link is accepted only by source_input exact exception and Git baseline must represent every full mode/blob, including120000.",
+    "Source byte bound160MiB; known addition bytes2270594, new total expected107458453. Original bounded one-file reads,180second internal/outer contract,45second maximumGit subprocess and sole owner lock retained.",
+    "No source/cache/target hardlinks or writable shared inodes. Failure may leave a private partial tree; READY is written only after final identity and old-source checks. Does not promise atomic rollback or durability beyond the actual runtime/checkpoint contract.",
+    "99 candidates are exactly prior24 union reviewed76,233 missing fixed-main source files are baseline inputs, not false new patch candidates. Later actual Bazel update/check, formatter, graph and native gates remain mandatory."
+  ],
+  "limits": [
+    "Availability and read stability are assessed only when the actual controller runs; this review creates no SOURCE_PREPARED or native qualification.",
+    "Generic filesystem operations assume the configured source/evidence ancestor directories are operator-controlled, as in reviewedV3; this is not an adversarial filesystem race-proof sandbox.",
+    "The snapshot is verified before and after, not a claim of an atomic whole-tree snapshot or anti-rollback authority.",
+    "Actual external Cargo/Bazel graph and source membership gates remain separate; metadata completeness does not establish a successfully resolved graph."
+  ],
+  "fixed_main": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "all_233_fixed_main_git_matches": true,
+  "all_4_embedded_body_git_matches": true,
+  "diff_exact": true,
+  "execution": {
+    "controller": false,
+    "cargo": false,
+    "formatter": false,
+    "bazel": false,
+    "tests": false,
+    "model": false
+  }
+}

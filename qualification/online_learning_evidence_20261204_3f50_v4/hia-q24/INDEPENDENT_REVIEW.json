@@ -1,0 +1,42 @@
+{
+  "evidence_limits": [
+    "No numerical script was rerun; the reported 14075 normalization checks, 89 vectors and timing are treated as the report's preserved empirical record, not an independent execution by this reviewer.",
+    "This review independently checks the analytic derivation and report boundaries. It does not certify HIA verifier/compiler lowering, external vector ABI, actual native arithmetic, target-machine speed or model efficacy.",
+    "The complete arithmetic theorem is conditional on the documented Cell input/weight/bias bounds and truncation semantics. It does not extend to Ridge FP64 solves or nonlinear/recursive Cells without their own contracts.",
+    "No Rust, HIA, Cargo, formatter, model, benchmark or external teacher execution was performed."
+  ],
+  "fully_read_report": true,
+  "independent_derivation": [
+    {
+      "reasoning": "For each length<=511 block, triangle inequality bounds every prefix by (64*511+8)*Q^2 even when the first block contains bQ. The bound is strictly below i64::MAX. Omitting bQ in subsequent blocks only reduces it; at most ceil(4096/511)=9 blocks are needed.",
+      "topic": "i64 prefix bound"
+    },
+    {
+      "reasoning": "Each A_j=Q*q_j+r_j holds exactly with signed truncation and |r_j|<Q. After t=trunc(sum(r_j)/Q), z=sum(q_j)+t and r=sum(r_j)-Q*t, A/Q=z+r/Q and |r|<Q. Therefore positive z/negative r subtracts one, negative z/positive r adds one, and the other cases including z=0 retain z. No arithmetic-right-shift or separately discarded remainder is substituted.",
+      "topic": "quotient/remainder merge"
+    },
+    {
+      "reasoning": "sum(|q_j|) <= sum(|A_j|)/Q <= (64*d+8)*Q. All quotient prefixes obey this same bound; |sum(r_j)|<9Q and |t|<=8. q_j*Q never exceeds the signed-safe block bound. Thus the remainder normalization and final +/-1 correction also remain within i64.",
+      "topic": "all secondary operations bounded"
+    },
+    {
+      "reasoning": "After exact s=trunc0(A/Q), original output magnitude and uncertainty nonnegativity checks remain required. Input/encoder/head-generation/membership/width checks are independent preconditions, not removed by the numerical proof.",
+      "topic": "original acceptance/rejection"
+    },
+    {
+      "reasoning": "A generic Encoder driver receives generation and may use it in its numerical output, so same encoder digest alone does not prove generation independence. Current owner/request/output/batch/head equality checks must remain. The new private ByteClass64 backend is specifically parameter-free and does not read generation numerically, but its V1 batch is still constructed for and checked against the actual parent generation.",
+      "topic": "generation boundary"
+    },
+    {
+      "reasoning": "The Amdahl expression is a conditional upper bound when other original costs remain and new overhead is nonnegative; compile amortization requires positive net per-call savings. The report supplies no measured f/s or successful HIA compilation, so it correctly avoids an end-to-end speed claim.",
+      "topic": "cost statements"
+    }
+  ],
+  "report": {
+    "bytes": 13291,
+    "path": "/tmp/hepta-hia-runtime-analysis-3f50-v1/HIA_Q24_AND_GENERATION_COST.zh-CN.md",
+    "sha256": "f60ee7338b7bf51980731d77c3a0530dfad7d284c5da1a41bfa7be3b57170a6f"
+  },
+  "schema": "hepta.hia-q24-generation.independent-reasoning-review.v1",
+  "status": "INDEPENDENT_DERIVATION_NO_IDENTIFIED_MATHEMATICAL_ERROR"
+}

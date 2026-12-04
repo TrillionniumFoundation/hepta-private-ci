@@ -1,0 +1,675 @@
+{
+  "schema": "weightcode-fixed-source-audit-index-v1",
+  "status": "SOURCE_ONLY_RESEARCH_NO_MODEL_EXECUTION",
+  "paper": {
+    "id": "2611.25476v2",
+    "url": "https://arxiv.org/html/2611.25476v2",
+    "version_timestamp": "2026-11-26T07:50:25Z",
+    "reviewed_sections": [
+      "3",
+      "4",
+      "A.1",
+      "A.6",
+      "A.8",
+      "A.9",
+      "A.10",
+      "A.11"
+    ],
+    "fulltext_accessible": true,
+    "fulltext_redistributed": false
+  },
+  "repository_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "repository_tree": "554c809685c73b0fad6467cc3ec28968e4b3ca67",
+  "repository_commit_precedes_paper_v2": true,
+  "repository_files": [
+    {
+      "path": "README.md",
+      "size": 23397,
+      "sha256": "9c23ce0c3d102e589e9c5cb745c2e6e3e04cafc0e63134ce142c09a3978ab77a",
+      "git_blob": "a6e3545c7b53ec404ff7015f7015913624c7925a",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/README.md",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "LICENSE",
+      "size": 1065,
+      "sha256": "90ba27dfdbe2a75cfcbf0aeb148b48e521216910c92cba66a5e0c39133f56a86",
+      "git_blob": "8823c03da2731585aba0e69ee34309fa3185008a",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/LICENSE",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "pyproject.toml",
+      "size": 1287,
+      "sha256": "d31aab9fe38bf8aa188383075cc5aa44b9d5f7b9f19397fafdad0bada8711dc5",
+      "git_blob": "80b7b0db8226b4cf1d984f522c8079bb97608b4e",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/pyproject.toml",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/sandbox/program.py",
+      "size": 13265,
+      "sha256": "18dc6e77382b4d8a3df27d281bb5b7b2f53b640db808b161f7b4233e2925405d",
+      "git_blob": "dfdb142a6a5424d62e49627f688779be5ca9500c",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/sandbox/program.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/sandbox/program_driver.py",
+      "size": 9711,
+      "sha256": "c6f5bbc07cf895af3b50fef2af168e56f26dbace2217ad1258932af0b7d7b0cb",
+      "git_blob": "3a204c68266a20fad97351c2d517b0a2c9c2ff39",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/sandbox/program_driver.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/sandbox/host.py",
+      "size": 47970,
+      "sha256": "bb247f7f388670ae253d0ae0288319166e814999e0aea2e8d79f06a7dda574ce",
+      "git_blob": "f731ad048719a79f2a2fd42dbd63be976283acc3",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/sandbox/host.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/harness/program.py",
+      "size": 17266,
+      "sha256": "97274004377a5e74a2f757f43cb804eaa8309d309da00aa741ddc0c499f124de",
+      "git_blob": "6c3fbfc6e531c8b9a905ba05dc7e58c081f9247e",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/harness/program.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/harness/transfer.py",
+      "size": 19573,
+      "sha256": "556d728e9a5b0442043476cea7bf921afe7899aebbf6a386e6b781a3a2f1fc33",
+      "git_blob": "76d6e3cb88858ad7dd9585196b796b6124a6fff3",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/harness/transfer.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/harness/retention.py",
+      "size": 5966,
+      "sha256": "bf5a5a98a8493dafcc3a3a4a3d43df8bed36ffab20d0e8b1d67bf0ab7ae1b82f",
+      "git_blob": "a2291add317ac850fa5cce65d06335fdfc6adfe0",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/harness/retention.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/audit/__init__.py",
+      "size": 15421,
+      "sha256": "b2696b0aed2ccf63ad8fde9c85b956d5d9be3470d935883e30a431e0fc8a6563",
+      "git_blob": "5fd9e24f9d0b93fb7f952df964c261555df43226",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/audit/__init__.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/audit/session.py",
+      "size": 17546,
+      "sha256": "38f8988152b897f2b7a0e420bc409fc58be8f6daaa6dd83c6e7249f2d97cce12",
+      "git_blob": "a8a9a6c08bbec9721fdc34c14a4a3cf7eb017db5",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/audit/session.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/audit/syntactic.py",
+      "size": 10082,
+      "sha256": "9d28f0e25e575fc40fe7454bbe0b9ab39fd7968ec9ad8fe6f84be81819cd6107",
+      "git_blob": "4ac51f54080671063ebd50fa966efe21ec02f96f",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/audit/syntactic.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/harness/prompts/system_LEARN.md",
+      "size": 2973,
+      "sha256": "206fc7e3fd3239825c186bbe9906c046a1d93d11a95454458496603c608623d1",
+      "git_blob": "7b64a5b0bbd2e84f247ba766694260df598e282d",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/harness/prompts/system_LEARN.md",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/harness/prompts/system_LEARN_scan.md",
+      "size": 3488,
+      "sha256": "fce04d7cb21a520f90de52d4264468fb358d8ecec307de36bcb735fe284d0873",
+      "git_blob": "13168007bdd1379604f2365539c9c6f427187fdc",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/harness/prompts/system_LEARN_scan.md",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/harness/prompts/system_LEARN_policyskill.md",
+      "size": 3312,
+      "sha256": "1c3de8ed164d60ce00348d566d3c9e1dd193217d62aa8f995d5a3349de6f6dff",
+      "git_blob": "7ba4d6d5fb3b64d682b5064d945d37ee1cb58b02",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/harness/prompts/system_LEARN_policyskill.md",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/models/train.py",
+      "size": 8741,
+      "sha256": "2eb44265b4da6e3859589c2a0177e23a09db7b581029ef7d21ac04f1d5fd1d9c",
+      "git_blob": "d2704b328947f3b302262c20819ebc0d4336f751",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/models/train.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/models/train_scan.py",
+      "size": 9360,
+      "sha256": "b576bcabf3aa4e779196a79cccdbb898c139e705ba2fb15019fd0c0215c48b8a",
+      "git_blob": "cd9b641138f1538ed54865644b16e066b7c2be6b",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/models/train_scan.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "scripts/train_e14.py",
+      "size": 17502,
+      "sha256": "d1d0f52eb71d86d6cf9fdb871cf9bed29a09c10b7fb54d40a79b0763a84269cc",
+      "git_blob": "3912fadfcdb988b5adfbd35e94b20025470b40ef",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/scripts/train_e14.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "programs/resnet18-ridge-head/program.py",
+      "size": 1688,
+      "sha256": "0e2b94f9cab6bcfa6dca377d40125e028cd6575f78155f77fce118ee814be36f",
+      "git_blob": "fdde089e6bc936c5049a505f2de3e0561f317663",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/programs/resnet18-ridge-head/program.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/data/build.py",
+      "size": 11721,
+      "sha256": "48a07cb937ba61e76cca177ecd93bd9016945e24a2b3f398cf8a21cb9d23b0b5",
+      "git_blob": "f9ab56c0f34d1b2f2b044a01d2bb3e5889311fac",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/data/build.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/data/scan.py",
+      "size": 26693,
+      "sha256": "d13f910391617d353adedb92c02cce5a86a0cf9394c91c407374c7cbbd21007b",
+      "git_blob": "6bd986fa011f40a2d9a757811da78ec2945f8136",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/data/scan.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/data/scan_build.py",
+      "size": 13130,
+      "sha256": "db5624b2cb68a232c06c1144f32eabcdf66d0b940f1941d9268b19cc6a32d960",
+      "git_blob": "350a9609aa3ad6f6cfcaa614dc39a2ca71c47be7",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/data/scan_build.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/data/e14.py",
+      "size": 31726,
+      "sha256": "78ada8b4d2d47b564d1f0a17fb1132efae2e0894e9c15885e8e72fa366473bc2",
+      "git_blob": "5aeb8573d2aeb4d2aea3afa88c96740200c47df8",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/data/e14.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/harness/policyskill.py",
+      "size": 20800,
+      "sha256": "cacfdd0ca24dea677e71edc676a71f4c89b231f5b754bc3646d64e48fd70ecb2",
+      "git_blob": "0085505675c32e223c15eb2719a880373be6c7c6",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/harness/policyskill.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/harness/prompts/task_LEARN_scan.md",
+      "size": 3052,
+      "sha256": "85e2d46547fc02593882ffd0e3b5ba7bed88300b54e61cb04308704113f3dc69",
+      "git_blob": "b95c82262679f166e2ac18de28ada97f1a8b416c",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/harness/prompts/task_LEARN_scan.md",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/harness/prompts/task_LEARN_policyskill.md",
+      "size": 3157,
+      "sha256": "b47a7ca24a2322a0c6742c872395db48b253444ea7d3ff727e5a1b49f3332e73",
+      "git_blob": "2154e04c6d8a2b24638213f992a9d479bbbe9ae7",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/harness/prompts/task_LEARN_policyskill.md",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/harness/finalize.py",
+      "size": 44939,
+      "sha256": "5e480ebd12f141befe16be0e37425181b5f632b5a224eb0989eb303eca286276",
+      "git_blob": "fdcba0fcb609395b9aa304a59efb2b65032a86e9",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/harness/finalize.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/harness/reuse_matrix.py",
+      "size": 26285,
+      "sha256": "feb74e4c79eb9ff73ba1dfc28718f2c3bfcfcd89a820a78035a1d4bf9850b847",
+      "git_blob": "a03ec35135f548e5482bda8a209f0d3108d29bf5",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/harness/reuse_matrix.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/evalkit/sealed.py",
+      "size": 23242,
+      "sha256": "eae4c40e0cdb9e504d82ac30192503b00513a7ec0a54899c6489cd75e99360be",
+      "git_blob": "3e7d517473aaa4309e5d0108dc14e4440fce3f5e",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/evalkit/sealed.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/evalkit/sealed_finals.py",
+      "size": 97416,
+      "sha256": "bc484d985ef0ac02fccc15fdcff92c29db2fcf606ed54f04b0d619630e9ae8bc",
+      "git_blob": "f091baa5f8bb922f3575c467f8d57104a7dda49d",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/evalkit/sealed_finals.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/application/runtime.py",
+      "size": 19164,
+      "sha256": "08b2a11c4d9a94e61c88784ed36af399aca9fc2100f6f90878689f436ae51312",
+      "git_blob": "d275551235ae19fde6b16f5db36ceb9eeccb9a19",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/application/runtime.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/application/resnet.py",
+      "size": 6131,
+      "sha256": "c8e22d1dacab5039cfbd892ef2210ba224dc6eff32f96ca34ee97bf8a4fc32a1",
+      "git_blob": "c5fcee7a19e706f55d08af465826ab7c6478c994",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/application/resnet.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/application/editor.py",
+      "size": 6468,
+      "sha256": "6606c5b9316c0b40ce72453350feb1c4eb6e9ecf667bea728d34b61f28b8e18b",
+      "git_blob": "3ee8f4aca20a62bf61fe1f4e858bc5c623821221",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/application/editor.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/examples/scan.py",
+      "size": 8286,
+      "sha256": "a6590ddb909dbe26b414a3321651dfdf247730bf39d5ab48aa39feadeaff11bd",
+      "git_blob": "b46996b919cb6caa85337628f27ee84d0fa53299",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/examples/scan.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/examples/replay.py",
+      "size": 8438,
+      "sha256": "76c85965728574793434f9c09af01b0d4ac7c89a9b551aef5648fb0186bac02b",
+      "git_blob": "908b0d3c248a182234ba9fd29529fc51ccf11a3d",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/examples/replay.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/examples/fetch.py",
+      "size": 5106,
+      "sha256": "097c377599673444c545428a62f4c807888af2f2e11f4f8f6ecc0995fcc03694",
+      "git_blob": "9d86c517d5950e4f2d4863931e88eef87652daf7",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/examples/fetch.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "scripts/sealed/finals_v6.json",
+      "size": 14608,
+      "sha256": "1bd71878de1bf37dc0320982c9926d004f4b34b728c6ded006c35c7ab6e60e71",
+      "git_blob": "6ba735f002a1b527fc5906d4f654eb712087bfbf",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/scripts/sealed/finals_v6.json",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "scripts/run_editor_session.py",
+      "size": 14470,
+      "sha256": "660b88796d8174c6b17f2e99870155d8f71abb4e1cd2ab748192d7bf5b07d1db",
+      "git_blob": "e8ea0e1bcecaccff37d868060bd5f2564abc8ab8",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/scripts/run_editor_session.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/patch/executor.py",
+      "size": 11501,
+      "sha256": "a546f1235482d936a27a065c149b0e90948a1e4e9ef1c56bdce112ca2e4b267a",
+      "git_blob": "b21d2538af3d1c8851c93d007469b17221f06721",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/patch/executor.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/application/bundles.py",
+      "size": 9439,
+      "sha256": "6978dc38b9e1ba33ee49673fa44ff2beec9c065c30d18edd2e223c68f61d577f",
+      "git_blob": "87a01fb0627ebcf69fe09be2f09a062ed49bfd0b",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/application/bundles.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/harness/experience.py",
+      "size": 82837,
+      "sha256": "edbf2f4bbac3ef33fa4e2daa5ab0aa153f8cdf947f489172fe9d79ab1df9a67b",
+      "git_blob": "efd6a1665e0b259229d725f42434608e6b00a53a",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/harness/experience.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/models/e14_policy.py",
+      "size": 21247,
+      "sha256": "599385fa07fb1b323be7c35fa45495d6b1ce8ab3bbb4ebc8dcaf910ec94e39ce",
+      "git_blob": "042d3963186b8cf028a88df0cd778ea6c6d14248",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/models/e14_policy.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/harness/runner.py",
+      "size": 64067,
+      "sha256": "1d0e687320e40dbdd4146e5647b1e3819e85bc83bf55914cd5447ae2362d2201",
+      "git_blob": "442df758774f599f404552e5f6cc362b7dddc9a1",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/harness/runner.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/models/parity.py",
+      "size": 3246,
+      "sha256": "cb5b3678417bbb972defe88029c87e7b5a18b101866396c3eeabda80716cbc75",
+      "git_blob": "1a503e8c74a1415f0c20c7626aac3638696d0826",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/models/parity.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/models/spec.py",
+      "size": 6095,
+      "sha256": "2bb72ff9dad6cf1fc91e077bd85608fecf5dd959753f49aab969e1a3d8f69fd8",
+      "git_blob": "293f3597882c07363f00b1f05a91e1aacc3823b3",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/models/spec.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/models/templates/forward_vitlite.py.tmpl",
+      "size": 9376,
+      "sha256": "626f87145429cdf5b4f73c3c1dc7402b28d6e39773194878dc183b4da575353e",
+      "git_blob": "4462a127e6f8f4fda8f0ba89bbb1b48c20adf3a8",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/models/templates/forward_vitlite.py.tmpl",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/models/templates/forward_e14_policy.py.tmpl",
+      "size": 7253,
+      "sha256": "985e5df1a931c3329612be73c7616bb8c4b613bdf8227d6d810822efd34ff6cf",
+      "git_blob": "9ac8fb9cb8444c7c3c916b367259ccbe9ecb84f5",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/models/templates/forward_e14_policy.py.tmpl",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/patch/limits.py",
+      "size": 8837,
+      "sha256": "ca0ac521782df526eb3342dd88696e111ea3de63a47cc91d908b6d2b94f7a4c6",
+      "git_blob": "c11f7a88a6c7b1703777af2d250d256a1e95fcad",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/patch/limits.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/harness/launch.py",
+      "size": 14544,
+      "sha256": "8f1555f6a9113b7cdfb23eadf75c810cff5c5e25974b27bb955e452cfbe67f6c",
+      "git_blob": "06d57badccbb948dd9173629cde25b4dc92aee62",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/harness/launch.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "weightcode/audit/report.py",
+      "size": 10695,
+      "sha256": "0d0131ab1cdf6f48ef6b50cbf933007abfe1a0a51f28c5fc3e0ac89d77145280",
+      "git_blob": "f28859f67e66e0322adf89435da61610e6c2d72b",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/weightcode/audit/report.py",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    },
+    {
+      "path": "scripts/sealed/finals_v1.json",
+      "size": 13372,
+      "sha256": "86dd3b3a423b027a1d019e6df392ec8249e3b85b990e17a778242de1d79f51b6",
+      "git_blob": "5fec5e541c722954ea76f1da98f7244761a2d03d",
+      "url": "https://github.com/Gen-Verse/WeightCode/blob/297c24db4b63c09a78d3552ac5f90865eaf95c9a/scripts/sealed/finals_v1.json",
+      "semantic_coverage": "Selected entry points and contracts; not an assertion that every statement in every file was exhaustively audited."
+    }
+  ],
+  "author_dataset_revision": "4c27541829737b8a4c438634d12792043409706d",
+  "author_dataset_sha256sums_sha256": "31edb7a83866bb9950e527a8f2d7d55826089a75552f1a34efa6a8247faba0e4",
+  "programs": [
+    {
+      "path": "centroid_meanrow_floor.py",
+      "upstream_path": "records/sessions/s9be29c2c302e4daa/final/centroid_meanrow_floor.py",
+      "session": "s9be29c2c302e4daa",
+      "size": 6851,
+      "sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320",
+      "semantic_coverage": "Full source read; parsed AST only; not imported or executed.",
+      "url": "https://huggingface.co/datasets/Boom5426/WeightCode/blob/4c27541829737b8a4c438634d12792043409706d/records/sessions/s9be29c2c302e4daa/final/centroid_meanrow_floor.py",
+      "functions": [
+        {
+          "name": "_commands",
+          "start": 27,
+          "end": 41
+        },
+        {
+          "name": "update",
+          "start": 44,
+          "end": 143
+        }
+      ]
+    },
+    {
+      "path": "hf-source/records/sessions/sc918e11dceef637a/final/gate3_lower.py",
+      "upstream_path": "records/sessions/sc918e11dceef637a/final/gate3_lower.py",
+      "session": "sc918e11dceef637a",
+      "size": 15218,
+      "sha256": "3c1cebc35ef05b3bc4552a556319509dfac240a4cce5bdc07acbda6c2f0d5946",
+      "semantic_coverage": "Full source read; parsed AST only; not imported or executed.",
+      "url": "https://huggingface.co/datasets/Boom5426/WeightCode/blob/4c27541829737b8a4c438634d12792043409706d/records/sessions/sc918e11dceef637a/final/gate3_lower.py",
+      "functions": [
+        {
+          "name": "_ln",
+          "start": 33,
+          "end": 35
+        },
+        {
+          "name": "_gelu",
+          "start": 38,
+          "end": 39
+        },
+        {
+          "name": "_ViT",
+          "start": 42,
+          "end": 96
+        },
+        {
+          "name": "_resid_var",
+          "start": 99,
+          "end": 104
+        },
+        {
+          "name": "_shift",
+          "start": 107,
+          "end": 109
+        },
+        {
+          "name": "_softmax",
+          "start": 112,
+          "end": 113
+        },
+        {
+          "name": "_kl",
+          "start": 116,
+          "end": 118
+        },
+        {
+          "name": "_whitened_dir",
+          "start": 121,
+          "end": 126
+        },
+        {
+          "name": "update",
+          "start": 129,
+          "end": 251
+        },
+        {
+          "name": "_run_injected",
+          "start": 254,
+          "end": 270
+        }
+      ]
+    },
+    {
+      "path": "hf-source/records/sessions/s760cb52ce82fb937/final/k145_gated_b2_r6_orig_targets.py",
+      "upstream_path": "records/sessions/s760cb52ce82fb937/final/k145_gated_b2_r6_orig_targets.py",
+      "session": "s760cb52ce82fb937",
+      "size": 15148,
+      "sha256": "207b312d4295895e5fed63699f908c9560015e1a8b9ad362935181148dd8495b",
+      "semantic_coverage": "Full source read; parsed AST only; not imported or executed.",
+      "url": "https://huggingface.co/datasets/Boom5426/WeightCode/blob/4c27541829737b8a4c438634d12792043409706d/records/sessions/s760cb52ce82fb937/final/k145_gated_b2_r6_orig_targets.py",
+      "functions": [
+        {
+          "name": "_parse",
+          "start": 25,
+          "end": 38
+        },
+        {
+          "name": "_ln",
+          "start": 40,
+          "end": 43
+        },
+        {
+          "name": "_gelu",
+          "start": 45,
+          "end": 46
+        },
+        {
+          "name": "_ViT",
+          "start": 48,
+          "end": 89
+        },
+        {
+          "name": "_contrast",
+          "start": 92,
+          "end": 95
+        },
+        {
+          "name": "_augment",
+          "start": 97,
+          "end": 104
+        },
+        {
+          "name": "_whitened_dir",
+          "start": 106,
+          "end": 112
+        },
+        {
+          "name": "_contrast_ratio",
+          "start": 114,
+          "end": 116
+        },
+        {
+          "name": "gated_correction",
+          "start": 119,
+          "end": 188
+        },
+        {
+          "name": "add_flag",
+          "start": 195,
+          "end": 230
+        },
+        {
+          "name": "ac_boost_delta",
+          "start": 232,
+          "end": 236
+        },
+        {
+          "name": "update",
+          "start": 238,
+          "end": 270
+        }
+      ]
+    },
+    {
+      "path": "hf-source/records/sessions/s2502912e3f1b2c04/final/pickup_blockfwd_v2.py",
+      "upstream_path": "records/sessions/s2502912e3f1b2c04/final/pickup_blockfwd_v2.py",
+      "session": "s2502912e3f1b2c04",
+      "size": 24919,
+      "sha256": "aab4dc7a8fc45aab6fdd2a78077315d6f5e5204368ae001688e48f84d2acfbcd",
+      "semantic_coverage": "Full source read; parsed AST only; not imported or executed.",
+      "url": "https://huggingface.co/datasets/Boom5426/WeightCode/blob/4c27541829737b8a4c438634d12792043409706d/records/sessions/s2502912e3f1b2c04/final/pickup_blockfwd_v2.py",
+      "functions": [
+        {
+          "name": "_parse_layout",
+          "start": 33,
+          "end": 47
+        },
+        {
+          "name": "_conv3x3",
+          "start": 53,
+          "end": 62
+        },
+        {
+          "name": "_acts",
+          "start": 65,
+          "end": 90
+        },
+        {
+          "name": "_acts_chunked",
+          "start": 93,
+          "end": 102
+        },
+        {
+          "name": "_Env",
+          "start": 108,
+          "end": 141
+        },
+        {
+          "name": "_rollouts",
+          "start": 144,
+          "end": 184
+        },
+        {
+          "name": "_orth_component",
+          "start": 190,
+          "end": 198
+        },
+        {
+          "name": "_functional",
+          "start": 201,
+          "end": 210
+        },
+        {
+          "name": "update",
+          "start": 214,
+          "end": 470
+        }
+      ]
+    }
+  ],
+  "report": {
+    "path": "WEIGHTCODE_AUDIT.zh-CN.md",
+    "size": 18633,
+    "sha256": "0baf786b9eb14121571f9fcf62a3554b7e12a4efd46a68a9cf4c46c2e9dfbfbe"
+  },
+  "not_performed": [
+    "model/weights/arrays download",
+    "program import/execution",
+    "training",
+    "inference",
+    "benchmark",
+    "GPU",
+    "sealed/private evaluation"
+  ],
+  "critical_source_spans": {
+    "finalize_order": "weightcode/harness/finalize.py:605-731; write_final before run_audit; VIOLATION does not exclude",
+    "audit_contract": "weightcode/audit/__init__.py:1-80; finite static audit and label-score dependency",
+    "transfer_diagnostic": "weightcode/harness/transfer.py:125-136; unbounded readout is explicitly not within_limits",
+    "program_profile": "weightcode/harness/prompts/system_LEARN.md Rules",
+    "SCAN": "data/scan.py grammar/partition plus actual centroid program",
+    "BabyAI": "harness/policyskill.py experience and data/e14.py symbol environment plus actual pickup program"
+  },
+  "limits": [
+    "Four-program inspection is not universal no-BP proof.",
+    "Paper experimental numbers were not independently replicated.",
+    "CLI supervised ridge is compatible with Hepta broad no-BP objective but not main WeightCode experimental protocol.",
+    "Finite clean retention and shape compatibility are not arbitrary model/current-parent compatibility."
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "findings": {
+    "external_reference_verification": "Not performed; this review establishes the equations from the report assumptions and checks only the supplied script/result identities.",
+    "mathematical_blockers_found": [],
+    "source_changes_requested": []
+  },
+  "independent_checks": [
+    {
+      "claim": "Exact conditional Cell updates are block-Jacobi steps for this fixed quadratic objective.",
+      "conclusion": "Correct for the stated frozen features/target and exact real arithmetic; the local exact solve alone does not guarantee global descent when applied concurrently.",
+      "derivation": "With F(w)=1/2||Aw-y||^2+lambda/2||w||^2, lambda>0, H=A^T A+lambda I is positive definite and D=blockdiag(H_ii)>0. The conditional minimizer is w_hat_i=H_ii^{-1}(b_i-sum_{j!=i}H_ij w_j)=w_i-H_ii^{-1}g_i. Simultaneous damping gives w_plus=w-eta D^{-1}g."
+    },
+    {
+      "claim": "The common damping interval is 0<eta<2/L.",
+      "conclusion": "Correct. Strict descent holds for a nonzero gradient inside the interval; boundary values are not silently included.",
+      "derivation": "For e=w-w_star and z=D^{1/2}e, z_plus=(I-eta M)z with M=D^{-1/2} H D^{-1/2}>0. Every mode contracts for every initial state iff |1-eta mu|<1 for every eigenvalue mu, hence 0<eta<2/lambda_max(M). The exact objective identity is Delta F=-eta g^T D^{-1}g+(eta^2/2)g^T D^{-1} H D^{-1}g, bounded above by -eta(1-eta L/2)||g||^2_{D^{-1}}."
+    },
+    {
+      "claim": "Three scalar Cells can each have an exact local solution while full simultaneous updates diverge.",
+      "conclusion": "Correct. The zero-start symmetric error has a nonzero unstable common-mode component, so this is an actual divergence example, not merely an eigenvalue observation disconnected from the chosen initial state.",
+      "derivation": "For A_i=1, y=1 and lambda=1/4, H=J+(1/4)I, D=(5/4)I and M=(4/5)J+(1/5)I. Its eigenvalues are 13/5,1/5,1/5; the undamped error eigenvalues are -8/5,4/5,4/5. From zero, each conditional optimum is 4/5. The initial objective is 1/2; one-cell update gives 1/10, all three give 61/50, and eta=1/2 gives 2/25. The joint minimizer is (4/13,4/13,4/13), objective 1/26."
+    },
+    {
+      "claim": "A block-row norm supplies a conservative implementable step bound.",
+      "conclusion": "Correct. The weaker <=1 statement is valid. The graph must encode the true Hessian interactions, not physical machine links or merely inference edges.",
+      "derivation": "Let r_ij=||H_ii^{-1/2}H_ij H_jj^{-1/2}||_2. Symmetry gives r_ij=r_ji, and the Rayleigh cross terms are bounded using 2||z_i||||z_j||<=||z_i||^2+||z_j||^2. Thus L<=max_i(1+sum_{j!=i}r_ij). With C_i=A_i(A_i^T A_i+lambda I)^{-1/2}, every singular value is sigma/sqrt(sigma^2+lambda)<=1 and the normalized cross block is C_i^T C_j, giving r_ij<=1."
+    },
+    {
+      "claim": "Graph coloring can separate exactly independent concurrent blocks.",
+      "conclusion": "Correct under the stated zero-coupling requirement. The report appropriately leaves approximate coloring and nonlinear interactions unproved.",
+      "derivation": "Within a color, requiring H_ij=0 for every distinct pair makes those conditional objectives independent given the other blocks. Exact conditional updates can run concurrently within that color; later colors must read the updated iterate. Weak or thresholded interactions do not meet this exact independence premise."
+    },
+    {
+      "claim": "One-generation stale scalar gradients have a narrower exact interval.",
+      "conclusion": "Correct. It is a scalar one-delay counterexample, not a universal theorem about arbitrary asynchronous graphs, delays, scheduling or heterogeneous Cell updates.",
+      "derivation": "The recurrence e_(t+1)=e_t-alpha e_(t-1) has characteristic polynomial z^2-z+alpha. For 0<alpha<=1/4 its roots are in (0,1), with the repeated-root case still decaying. For alpha>1/4 the complex-conjugate root modulus is sqrt(alpha). At alpha=0 or 1 strict contraction fails; negative alpha has a root exceeding one. Thus all-initial convergence is exactly 0<alpha<1, compared with synchronous 0<alpha<2. At alpha=3/2 the delayed roots have modulus sqrt(3/2)>1 while the synchronous multiplier is -1/2."
+    },
+    {
+      "claim": "Real linear theory is not automatically a Q24/native or nonlinear system guarantee.",
+      "conclusion": "Scope is accurately limited. No model quality, clinical/financial effect, production training closure or permission grant follows from these calculations.",
+      "derivation": "Changing features, routing, targets or head semantics changes H and the premise of the derivation. Q24 rounding, overflow and runtime rejection alter the exact iteration. The report explicitly retains these qualifications and does not replace source provenance/current authorization with a numerical convergence claim."
+    }
+  ],
+  "original_failure_preservation": "The zero-byte initial report and first-write failure JSON remain unchanged and are identified above.",
+  "precision_note": "There are 13 stored states for each of the undamped and damped schemes, 26 combined. The delayed recurrence separately stores 14 entries (initial times -1 and 0, then 12 updates). The report phrase about 13 states should be read per synchronous scheme; this is a counting clarification, not a mathematical blocker.",
+  "recorded_result_readback": {
+    "gpu_calls": 0,
+    "interpretation": "The original JSON and script are consistent with the displayed rational arithmetic. The finite 27 checks illustrate the identity/bound and do not replace the analytic proof. These are the original parent-run results, not a second run by this reviewer.",
+    "model_calls": 0,
+    "native_cell_calls": 0,
+    "recorded_cpu_seconds": 0.006466961999999993,
+    "recorded_peak_linux_kib": 9984,
+    "recorded_quadratic_identity_and_bound_checks": 27,
+    "recorded_wall_seconds": 0.0064693969979998656,
+    "script_sha256_matches_actual": true,
+    "stored_delayed_error_entries": 14,
+    "stored_parallel_states_per_scheme": {
+      "damped": 13,
+      "undamped": 13
+    }
+  },
+  "reviewer": "cell_audit",
+  "schema": "concurrent-cell-mathematics-independent-source-review-v1",
+  "scope": "Full report, original Fraction script and original JSON result read; independent algebraic derivation of the stated real quadratic conditions. No script import/execution, model/native call, benchmark, or internet lookup.",
+  "source_identities": [
+    {
+      "path": "/tmp/hepta-circuit-concurrency-followup-20261204-3f50/PARALLEL_CELLS_AND_CIRCUIT_STABILITY.zh-CN.md",
+      "sha256": "71d44ec078bf318c6c1a83e5b4d20203edc69c387165313909d4c8ba5842db56",
+      "size": 15175
+    },
+    {
+      "path": "/tmp/hepta-circuit-concurrency-followup-20261204-3f50/verify_parallel_cell_updates.py",
+      "sha256": "8a159342e346a79da25141f016df3b903723b127bf758df5dae0e23417e36a40",
+      "size": 5239
+    },
+    {
+      "path": "/tmp/hepta-circuit-concurrency-followup-20261204-3f50/EXACT_PARALLEL_UPDATE_RESULTS.json",
+      "sha256": "ee3048d8ca16927a930733a3b8b060eb64cc991cddb387dbde8bc8528a1f1ac4",
+      "size": 16637
+    },
+    {
+      "path": "/tmp/hepta-circuit-concurrency-followup-20261204-3f50/PARALLEL_CELLS_AND_CIRCUIT_STABILITY.initial-empty.md",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "/tmp/hepta-circuit-concurrency-followup-20261204-3f50/REPORT_FIRST_WRITE_FAILURE.json",
+      "sha256": "f9417db57ddb7e90bdc696171094b32d5e0fa123cc66c6035244bc8bbf9f685b",
+      "size": 436
+    }
+  ],
+  "status": "ACCEPTED_ANALYTIC_AND_RECORDED_RESULT_REVIEW_NO_EXPERIMENT_RERUN"
+}

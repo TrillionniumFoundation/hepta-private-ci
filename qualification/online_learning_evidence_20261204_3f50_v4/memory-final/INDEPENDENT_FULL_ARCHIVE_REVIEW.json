@@ -1,0 +1,219 @@
+{
+  "schema": "cell-memory-full-archive-independent-review-v1",
+  "decision": "PASS_FOR_EXACT_SCOPED_NATIVE_QUALIFICATION_WITH_PRESERVED_SKIPS_AND_FAILURES",
+  "fixed_main": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "full_archive": {
+    "path": "/home/qian-qi/hepta-memory-readback-replay-native-3f50-evidence-v1/memory-qualified-combined-v1.tar.gz",
+    "size": 30176962,
+    "sha256": "af7a092d1f24dd753f3758c8e1d7ebae39eb6467cdaf5eb960db5d19ef4fccc5",
+    "regular_members": 410,
+    "manifest_nonself_members": 409,
+    "uncompressed_regular_bytes": 52927144
+  },
+  "byte_readback": {
+    "path": "/home/qian-qi/hepta-memory-qualified-independent-readback-cell-3f50-v1/READBACK.json",
+    "size": 592095,
+    "sha256": "33d3ff5534c1fc0714b4124947621d7a704746c068010d04dc709a5c8e690917",
+    "authoritative_job": "1a240cca07b-e37d-9408",
+    "observed_result": "succeeded, exit 0, output complete; full file_info independently reconfirmed"
+  },
+  "original_receipt_readback": {
+    "path": "/home/qian-qi/hepta-memory-qualified-independent-readback-cell-3f50-v1/NATIVE_RECEIPT_READBACK_V4.json",
+    "size": 528516,
+    "sha256": "d324ddb20d6f8e2dd22f9d51349f86ae47074a08b3fffad12584a0757a1ff4bc",
+    "job": "1a240d98f24-e37d-94fa",
+    "authoritative_result": "succeeded, exit 0, no timeout, stdout EOF, stderr empty",
+    "recipe_receipts": 27
+  },
+  "actual_checks": [
+    "Compressed archive SHA-256, all 410 regular member bytes and exact 409-member index independently checked against preserved originals; duplicate/traversal/link/special members rejected.",
+    "All 24 final candidate source files and 11 preserved main-before bodies match size/SHA-256/Git blob in final freeze.",
+    "All 27 retained native-command receipts and their raw stdout/stderr independently reread against archived size/SHA identities; receipt log SHA values independently compared.",
+    "Final original six phases have exit 0, no command timeout, no changed input, no owned process remaining, no OOM, and identical before/after e731f0... input digest.",
+    "Default raw summary is 302 passed plus exactly 8 original named ignored entries; all 16 required changed functions are recorded PASS.",
+    "Two original crash/reopen parent harnesses pass separately, with 308 filtered; the standalone history passes once, with 309 filtered.",
+    "Original successful history JSON records 128 corrections, final generation 130, 3 post-deletion reopens, deletedFactsResurrected=false, activationGranted=false.",
+    "Summed 27 actual recipe wall and cgroup CPU costs exactly equal preserved NATIVE_SUMMARY fields."
+  ],
+  "final_source": {
+    "input_count": 3700,
+    "canonical_sha256": "e731f0a49eb84d9c40e0c17384f2bdc1eaf5e7d10d59598a407a0ccd71ba8073",
+    "candidate_count": 24,
+    "modified_main_paths": 11,
+    "new_paths": 13,
+    "final_source_freeze_sha256": "7f3eec069e0161f06ef3751aef106e45658a54a42e487f0dc250415d0d38002d",
+    "tests_rerun_after_fix_fmt": false,
+    "git_publication_commit": null,
+    "derived_native_git_head_is_not_upstream": true
+  },
+  "final_gates": [
+    {
+      "elapsed_seconds": 1.0021431411150843,
+      "exit_code": 0,
+      "independently_parsed_summary": null,
+      "phase": "fmt-initial"
+    },
+    {
+      "elapsed_seconds": 231.75143168796785,
+      "exit_code": 0,
+      "independently_parsed_summary": {
+        "failed": 0,
+        "passed": 302,
+        "raw": "Summary [ 152.657s] 302 tests run: 302 passed, 8 skipped",
+        "run": 302,
+        "skipped": 8,
+        "timed_out": 0
+      },
+      "phase": "test-memory-default"
+    },
+    {
+      "elapsed_seconds": 5.011626918101683,
+      "exit_code": 0,
+      "independently_parsed_summary": {
+        "failed": 0,
+        "passed": 2,
+        "raw": "Summary [   1.594s] 2 tests run: 2 passed, 308 skipped",
+        "run": 2,
+        "skipped": 308,
+        "timed_out": 0
+      },
+      "phase": "test-memory-parents"
+    },
+    {
+      "elapsed_seconds": 61.49376415601,
+      "exit_code": 0,
+      "independently_parsed_summary": {
+        "failed": 0,
+        "passed": 1,
+        "raw": "Summary [  58.005s] 1 test run: 1 passed (1 slow), 309 skipped",
+        "run": 1,
+        "skipped": 309,
+        "timed_out": 0
+      },
+      "phase": "test-memory-history"
+    },
+    {
+      "elapsed_seconds": 306.2019202320371,
+      "exit_code": 0,
+      "independently_parsed_summary": null,
+      "phase": "fix"
+    },
+    {
+      "elapsed_seconds": 1.6021149000152946,
+      "exit_code": 0,
+      "independently_parsed_summary": null,
+      "phase": "fmt-final"
+    }
+  ],
+  "retained_failed_recipes": [
+    {
+      "exit_code": 143,
+      "path": "raw/03-test-memory-default/receipt.json",
+      "summary": null,
+      "timed_out": true
+    },
+    {
+      "exit_code": 101,
+      "path": "raw/03b-test-memory-default-incremental/receipt.json",
+      "summary": null,
+      "timed_out": false
+    },
+    {
+      "exit_code": 100,
+      "path": "raw/06-test-memory-default-sqlsafe/receipt.json",
+      "summary": {
+        "failed": 2,
+        "passed": 295,
+        "raw": "Summary [ 133.402s] 297 tests run: 295 passed, 2 failed, 8 skipped",
+        "run": 297,
+        "skipped": 8,
+        "timed_out": 0
+      },
+      "timed_out": false
+    },
+    {
+      "exit_code": 100,
+      "path": "raw/11-test-memory-history/receipt.json",
+      "summary": {
+        "failed": 0,
+        "passed": 0,
+        "raw": "Summary [ 120.035s] 1 test run: 0 passed, 1 timed out, 304 skipped",
+        "run": 1,
+        "skipped": 304,
+        "timed_out": 1
+      },
+      "timed_out": false
+    },
+    {
+      "exit_code": 100,
+      "path": "raw/16-schema-test-memory-history/receipt.json",
+      "summary": {
+        "failed": 0,
+        "passed": 0,
+        "raw": "Summary [ 120.027s] 1 test run: 0 passed, 1 timed out, 305 skipped",
+        "run": 1,
+        "skipped": 305,
+        "timed_out": 1
+      },
+      "timed_out": false
+    },
+    {
+      "exit_code": 100,
+      "path": "raw/21-fact-test-memory-history/receipt.json",
+      "summary": {
+        "failed": 0,
+        "passed": 0,
+        "raw": "Summary [ 120.030s] 1 test run: 0 passed, 1 timed out, 306 skipped",
+        "run": 1,
+        "skipped": 306,
+        "timed_out": 1
+      },
+      "timed_out": false
+    },
+    {
+      "exit_code": 100,
+      "path": "raw/26-memo-test-memory-history/receipt.json",
+      "summary": {
+        "failed": 0,
+        "passed": 0,
+        "raw": "Summary [ 120.047s] 1 test run: 0 passed, 1 timed out, 309 skipped",
+        "run": 1,
+        "skipped": 309,
+        "timed_out": 1
+      },
+      "timed_out": false
+    }
+  ],
+  "actual_costs": {
+    "all_retained_recipe_cgroup_cpu_seconds": 2714.849004,
+    "all_retained_recipe_wall_seconds": 2894.4418460717425,
+    "original_six_gate_cgroup_cpu_seconds": 546.595943,
+    "original_six_gate_wall_seconds": 607.063001035247,
+    "peak_memory_bytes": 3052883968
+  },
+  "limitations": [
+    "The eight named SKIP entries are preserved, not called zero-skip. The crash child is exercised only by its original parent harness; capacity/retrieval and 1000-operation soak/stress profiles remain unexecuted as recorded.",
+    "The original history workload, three cold reopens, and 60-second nextest timeout/retry policy are unchanged. A single pass close to the threshold does not establish stable speedup, robustness, or model quality.",
+    "Qualification belongs to this exact final Memory input closure and selected original gates. It does not qualify Provider/Core/AppServer composition or an upstream commit until exact source mapping is established.",
+    "No default production writer bootstrap, current Replay permission, teacher-row join, Cell execution or training authorization is inferred from these storage tests."
+  ],
+  "parser_correction": {
+    "retained_local_programs": [
+      "/tmp/hepta-cell-audit-3f50/memory_qualified_receipt_readback_v2.py",
+      "/tmp/hepta-cell-audit-3f50/memory_qualified_receipt_readback_v3.py",
+      "/tmp/hepta-cell-audit-3f50/memory_qualified_receipt_readback_v4.py"
+    ],
+    "failed_read_only_jobs": [
+      "1a240d7102c-e37d-94c8",
+      "1a240d7f428-e37d-94d7"
+    ],
+    "reason": "Reader initially required the history JSON marker at line start (then after indentation). Original libtest actually prefixes it with `test cognitive_kg_benchmark_tests::history::qualification_kg_history_reopen_no_resurrection ... `. V4 explicitly validates this exact prefix and parses the unchanged JSON. These are reviewer parser failures, not native test reruns or source failures.",
+    "source_target_or_archive_modified": false
+  },
+  "independent_root_cross_readback": {
+    "path": "/tmp/hepta-memory-publication-root-review-3f50-v2/REVIEW.json",
+    "sha256": "90a1b0e2070adeaaa90656d934563908ee8fe7b0e76477758ab6878ddbf06cc5",
+    "scope": "Parent separately checked 63-member publication package, complete 3700 main identity mapping and exact full patch; this review adds full 410-member failure/cost/original receipt verification."
+  },
+  "cargo_or_formatter_or_model_executed_by_this_review": false
+}

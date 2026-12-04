@@ -1,0 +1,48 @@
+{
+  "schema": "chain-original-entry-canonical-independent-root-readback-v1",
+  "reviewer": "/root",
+  "status": "ORIGINAL_ENTRY_CANONICAL_AND_SOURCE_AFTER_VERIFIED_NOT_ALL_CHAIN_LANES",
+  "summary_sha256": "caf9e5fd4051fcc65a9f7dc7138535e8f1e53ccb71b4de7c4cedccc768725f78",
+  "head": "7f582fad85d708526a0eb406c35de3378f39e8be",
+  "tree": "c8efb89d81be2ddd04ad6d6f586ebc33e5b00d9f",
+  "actual_tracked_paths": 42560,
+  "actual_tracked_bytes": 4034972273,
+  "original_named_tests": 87,
+  "repository_test_cases": 58,
+  "formal_reference_cases": 29,
+  "raw_logs_and_final_two_receipts_fully_read": true,
+  "all_four_receipt_digests_checked": true,
+  "original_before_after_verifier_bytes_equal": true,
+  "source_verifier_output_sha256": "c6c0132640828c193f34c77d3442eb9914d3a37b14cf4b00896e45b699ae4fdb",
+  "phases": [
+    {
+      "phase": "preflight",
+      "receipt_sha256": "103cce1ec93bf4e00056a5210b2c572cd247b3a3578cdc33e9619a21106ab3f5",
+      "recipe_seconds": 0.16478750691749156
+    },
+    {
+      "phase": "source-before",
+      "receipt_sha256": "cea8502748f7292e0eaa5d3cda12ad4680a64350250f8dd7d50007b3c8d9c966",
+      "recipe_seconds": 28.995794183108956
+    },
+    {
+      "phase": "canonical-wrapper",
+      "receipt_sha256": "efc1c8963dab72fd7638976b9d6efd4768fc69db264c11d6e960ec3a6a3baebc",
+      "recipe_seconds": 533.17704335507
+    },
+    {
+      "phase": "source-after",
+      "receipt_sha256": "c9fc36ba329cf4c6ffa60f101e501d678fa7bece88404cbf0ded9fd458a144cc",
+      "recipe_seconds": 37.67718851286918
+    }
+  ],
+  "canonical_cgroup_peak_bytes": 4294967296,
+  "canonical_memory_max_events": 552,
+  "canonical_oom_events": 0,
+  "native_cargo_executed": false,
+  "full_semantic_source_audit_claimed": false,
+  "other_original_lanes_qualified": false,
+  "all_blockers_closed": false,
+  "root_readback_correction": "First read-only assertion incorrectly assumed the summary test-name list was globally sorted. Actual set equality is exact, 87 unique names; no gate rerun or summary modification.",
+  "scope": "Unmodified original canonical three-command wrapper and original full source identity gate; no changed fixture/full-copy substitution. This readback did not rerun gates."
+}

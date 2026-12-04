@@ -1,0 +1,82 @@
+{
+  "actual_worker_freeze": {
+    "actual_all_inputs": 9930,
+    "actual_all_inputs_canonical_digest": "0a90f7b12dec22dd69409c44c7954fd699893706f693593702fcf99f64457c73",
+    "derived_baseline_commit": "e60be7dc58425024f6e2812fca692c2454b0c8c2",
+    "derived_baseline_is_not_upstream_commit": true,
+    "path": "/tmp/hepta-native-control-3f50/worker-control-recovered-v1/FINAL_SOURCE_FREEZE.json",
+    "sha256": "a3ad085a9d56b576c5319eb9ce8bee332f24fe2f4d3c179a60255e0bb19517a4",
+    "upstream_base_reference": "e3b801afa2f6d8db3bdef847a99c1c5fa012a3cb"
+  },
+  "correction": "The four parent bytes are exact entries from the actual worker24 freeze whose recorded upstream_base_reference is e3b801afa2f6d8db3bdef847a99c1c5fa012a3cb. Do not label this observed sparse source as an exact main494 Git tree. Its derived baseline is explicitly not the upstream commit. This correction changes no source byte or prior qualification.",
+  "four_parent_matches": [
+    {
+      "actual_before": {
+        "bytes": 69224,
+        "git_blob": "edcde64207d7e3598d9504f47dfe49aef284b4a7",
+        "git_mode": "100644",
+        "sha256": "05011e7f2a4c8f7782cdb55459022dbdda098e9f5c03a640fd1e03ee7cf938e6"
+      },
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "worker24_entry": {
+        "git_blob": "edcde64207d7e3598d9504f47dfe49aef284b4a7",
+        "git_mode": "100644",
+        "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+        "sha256": "05011e7f2a4c8f7782cdb55459022dbdda098e9f5c03a640fd1e03ee7cf938e6",
+        "size": 69224
+      }
+    },
+    {
+      "actual_before": {
+        "bytes": 48429,
+        "git_blob": "06f4d76d257d37e514159506274208ab7f4329f2",
+        "git_mode": "100644",
+        "sha256": "58852283efd1ecd90beb60da6b266c19a0546b632e3443e0d30eff5552da24de"
+      },
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "worker24_entry": {
+        "git_blob": "06f4d76d257d37e514159506274208ab7f4329f2",
+        "git_mode": "100644",
+        "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+        "sha256": "58852283efd1ecd90beb60da6b266c19a0546b632e3443e0d30eff5552da24de",
+        "size": 48429
+      }
+    },
+    {
+      "actual_before": {
+        "bytes": 23164,
+        "git_blob": "4aab99794d6e17bd3dd4a68a6f02ea7c503e3bbc",
+        "git_mode": "100644",
+        "sha256": "9bafb6d34559d0d8ea40a492091090270bb8e042fa7dc6a372f6b39ef5ca29f3"
+      },
+      "path": "codex-rs/hepta-infer-worker-host/src/native_plain_replay.rs",
+      "worker24_entry": {
+        "git_blob": "4aab99794d6e17bd3dd4a68a6f02ea7c503e3bbc",
+        "git_mode": "100644",
+        "path": "codex-rs/hepta-infer-worker-host/src/native_plain_replay.rs",
+        "sha256": "9bafb6d34559d0d8ea40a492091090270bb8e042fa7dc6a372f6b39ef5ca29f3",
+        "size": 23164
+      }
+    },
+    {
+      "actual_before": {
+        "bytes": 19869,
+        "git_blob": "9af3cf74462c07c5e07235aa597978953c730f50",
+        "git_mode": "100644",
+        "sha256": "a48ee7f5de60622cb45964a9243ec0363218b233295436058e62c4c950435fdf"
+      },
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "worker24_entry": {
+        "git_blob": "9af3cf74462c07c5e07235aa597978953c730f50",
+        "git_mode": "100644",
+        "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+        "sha256": "a48ee7f5de60622cb45964a9243ec0363218b233295436058e62c4c950435fdf",
+        "size": 19869
+      }
+    }
+  ],
+  "incorrect_description": "Actual worker24 source bytes (main494 plus finite/passive/plain/lexical layers); actual canonical numeric e3 interfaces referenced. This isolated subset is not a standalone full Git tree. Existing 10034/99 Provider gate source is not modified.",
+  "original_manifest_left_unchanged": true,
+  "original_manifest_sha256": "242283fe8ec7fcdaec1fd5dfde87a5960811db2707de9e4d886d6fedfd7642e1",
+  "schema": "hepta.finite-cell.baseline-metadata-correction.v1"
+}

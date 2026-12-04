@@ -1,0 +1,150 @@
+{
+  "cgroup_after": {
+    "cpu.max": "100000 100000\n",
+    "cpu.stat": "usage_usec 20708557\nuser_usec 13734976\nsystem_usec 6973581\nnice_usec 13464000\ncore_sched.force_idle_usec 0\nnr_periods 380\nnr_throttled 3\nthrottled_usec 11929\nnr_bursts 0\nburst_usec 0\n",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+    "memory.max": "2147483648\n",
+    "memory.peak": "1982742528\n",
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2412abae9-e37d-9b67.service"
+  },
+  "cgroup_before": {
+    "cpu.max": "100000 100000\n",
+    "cpu.stat": "usage_usec 134310\nuser_usec 96375\nsystem_usec 37935\nnice_usec 94000\ncore_sched.force_idle_usec 0\nnr_periods 4\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+    "memory.max": "2147483648\n",
+    "memory.peak": "19116032\n",
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2412abae9-e37d-9b67.service"
+  },
+  "child_pid": 2853211,
+  "command": [
+    "/usr/bin/python3",
+    "scripts/ci/verify_ci_source.py",
+    "--kind",
+    "head",
+    "--expected-head",
+    "7f582fad85d708526a0eb406c35de3378f39e8be",
+    "--output",
+    "/home/qian-qi/hepta-chain-original-validation-gates-3f50-v1/04-source-after/source-after.json"
+  ],
+  "command_limit_seconds": 300,
+  "command_timed_out": false,
+  "entry_sources": {
+    "formal/pon-nakamoto-v1/test_reference.py": {
+      "bytes": 8355,
+      "sha256": "ef7989fb5eee5b9e2fe44fce7e39880300c47fdb2b54d80a2d35260dd93ad252"
+    },
+    "scripts/ci/check_canonical_development_plan.sh": {
+      "bytes": 191,
+      "sha256": "341855008473a4bebf57c4b7be839c74356070b4ac0bb1d97127a72433997a7e"
+    },
+    "scripts/ci/check_repository.py": {
+      "bytes": 14135,
+      "sha256": "776cb1a0cb604e9614b6f7d0e7833f95b84507354b2b9a9152e8302e0f732cde"
+    },
+    "scripts/ci/project_boundary.py": {
+      "bytes": 4485,
+      "sha256": "5845b10022c1ce625e864c38a9c69ba1982a1d1efad1dc934cc06f3d8dafda47"
+    },
+    "scripts/ci/test_repository.py": {
+      "bytes": 14671,
+      "sha256": "ae1406e6724865f4af6d5e01f9edcc0187081fabd2976cc4a8d7fa7aefc669d5"
+    },
+    "scripts/ci/verify_ci_source.py": {
+      "bytes": 11231,
+      "sha256": "0ddfd07719eae98913348c82b06d3e4522d721c353d9b01d6deac0dfda619946"
+    },
+    "scripts/project-preflight.sh": {
+      "bytes": 242,
+      "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f"
+    }
+  },
+  "environment": {
+    "GIT_CONFIG_COUNT": "5",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_KEY_0": "core.preloadIndex",
+    "GIT_CONFIG_KEY_1": "core.fsmonitor",
+    "GIT_CONFIG_KEY_2": "core.hooksPath",
+    "GIT_CONFIG_KEY_3": "core.packedGitWindowSize",
+    "GIT_CONFIG_KEY_4": "core.packedGitLimit",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_VALUE_0": "false",
+    "GIT_CONFIG_VALUE_1": "false",
+    "GIT_CONFIG_VALUE_2": "/dev/null",
+    "GIT_CONFIG_VALUE_3": "8m",
+    "GIT_CONFIG_VALUE_4": "64m",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "PATH": "/usr/bin:/bin:/usr/local/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "environment_observation": {
+    "configured_rust_toolchains": [
+      "1.93.0-x86_64-unknown-linux-gnu",
+      "1.95-x86_64-unknown-linux-gnu",
+      "1.95.0-x86_64-unknown-linux-gnu",
+      "1.96.0-x86_64-unknown-linux-gnu",
+      "1.96.1-x86_64-unknown-linux-gnu",
+      "1.98.0-x86_64-unknown-linux-gnu",
+      "1.99.0-x86_64-unknown-linux-gnu",
+      "1.99.1-x86_64-unknown-linux-gnu",
+      "nightly-2025-09-18-x86_64-unknown-linux-gnu",
+      "nightly-x86_64-unknown-linux-gnu",
+      "stable-x86_64-unknown-linux-gnu"
+    ],
+    "disk_available_bytes": {
+      "/dev/shm": 37674565632,
+      "/home/qian-qi/hepta-chain-complete-source-3f50-v1/repository": 483390054400,
+      "/tmp": 483390054400
+    },
+    "mem_available_line": "MemAvailable:   69945164 kB",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+  },
+  "files": {
+    "RUNNING.json": {
+      "bytes": 4341,
+      "sha256": "cc06b0ec40f46c6d6fb20410e045380c3c8d773669309754aeaab4375ae482f3"
+    },
+    "source-after.json": {
+      "bytes": 423,
+      "sha256": "c6c0132640828c193f34c77d3442eb9914d3a37b14cf4b00896e45b699ae4fdb"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 423,
+      "sha256": "c6c0132640828c193f34c77d3442eb9914d3a37b14cf4b00896e45b699ae4fdb"
+    }
+  },
+  "head": "7f582fad85d708526a0eb406c35de3378f39e8be",
+  "native_compilation_or_model_requested": false,
+  "observed_original_source_verifier": {
+    "base": null,
+    "candidate": "7f582fad85d708526a0eb406c35de3378f39e8be",
+    "kind": "head",
+    "prospective_merge": null,
+    "schema": "trnm-ci-source-v1",
+    "tested_commit": "7f582fad85d708526a0eb406c35de3378f39e8be",
+    "tested_tree": "c8efb89d81be2ddd04ad6d6f586ebc33e5b00d9f",
+    "tests_executed_by_identity_check": false,
+    "tracked_bytes": 4034972273,
+    "tracked_entries": 42560,
+    "tracked_worktree_verified": true
+  },
+  "original_source_before_receipt_sha256": "cea8502748f7292e0eaa5d3cda12ad4680a64350250f8dd7d50007b3c8d9c966",
+  "original_wrapper_receipt_sha256": "efc1c8963dab72fd7638976b9d6efd4768fc69db264c11d6e960ec3a6a3baebc",
+  "original_wrapper_recipe_exit_code": 0,
+  "original_wrapper_status": "ORIGINAL_GATE_PASSED",
+  "phase": "04-source-after",
+  "previous_materialization_is_not_new_source_verifier_result": true,
+  "recipe_exit_code": 0,
+  "recipe_wall_seconds": 37.67718851286918,
+  "schema": "hepta.chain-original-validation-gate.v1",
+  "source": "/home/qian-qi/hepta-chain-complete-source-3f50-v1/repository",
+  "source_verification_cannot_reclassify_wrapper_failure": true,
+  "status": "ORIGINAL_GATE_PASSED",
+  "total_wall_seconds": 37.70198325696401,
+  "tree": "c8efb89d81be2ddd04ad6d6f586ebc33e5b00d9f"
+}

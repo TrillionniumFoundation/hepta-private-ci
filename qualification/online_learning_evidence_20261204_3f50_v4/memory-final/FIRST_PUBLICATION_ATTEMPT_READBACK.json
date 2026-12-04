@@ -1,0 +1,114 @@
+{
+  "request": {
+    "host": "mac",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "/Users/qianqi/work/hepta-reviewed-publisher-20261203-3f50/batch_tree_memory_combined_driver_v1.py"
+    ],
+    "cwd": "/Users/qianqi/work/hepta-reviewed-publisher-20261203-3f50",
+    "idempotency_key": "root-memory-combined-publication-20261204-3f50-v1",
+    "timeout_seconds": 180
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"/Users/qianqi/work/hepta-reviewed-publisher-20261203-3f50/batch_tree_memory_combined_driver_v1.py\"\n    ],\n    \"created_unix_ms\": 1796384520419,\n    \"cwd\": \"/Users/qianqi/work/hepta-reviewed-publisher-20261203-3f50\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"mac\",\n    \"id\": \"1a240dc78e3-e37d-953f\",\n    \"idempotency_key\": \"root-memory-combined-publication-20261204-3f50-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a240dc78e3-e37d-953f\",\n    \"request_digest\": \"5c6c19f8a80440638f395e247557100f72e68ee7e7f8a38950b843e0e97ddeff\",\n    \"request_fingerprint\": 6659726504735555683,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a240dc78e3-e37d-953f\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 59734,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a240dc78e3-e37d-953f\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796384558026,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a240dc78e3-e37d-953f\",\n  \"launch_nonce\": \"3f972ef466d899a873ebf4c8b4d78a3f\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 1012,\n      \"stored\": 1012\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "logs": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a240dc78e3-e37d-953f\",\n  \"stderr\": {\n    \"bytes_hex\": \"54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520222f55736572732f7169616e71692f776f726b2f68657074612d72657669657765642d7075626c69736865722d32303236313230332d336635302f62617463685f747265655f6d656d6f72795f636f6d62696e65645f6472697665725f76312e7079222c206c696e65203136352c20696e203c6d6f64756c653e0a202020207075626c69736865722e656e737572655f6f626a656374287265706f2c20227472656573222c2045585045435445445f545245452c0a202046696c6520222f55736572732f7169616e71692f776f726b2f68657074612d72657669657765642d7075626c69736865722d32303236313230332d336635302f6769746875625f7075626c6973685f6d61636f732e7079222c206c696e652039372c20696e20656e737572655f6f626a6563740a20202020726573756c74203d2061706928227265706f732f22202b207265706f202b20222f6769742f22202b206b696e642c20626f6479290a202046696c6520222f55736572732f7169616e71692f776f726b2f68657074612d72657669657765642d7075626c69736865722d32303236313230332d336635302f62617463685f747265655f6d656d6f72795f636f6d62696e65645f6472697665725f76312e7079222c206c696e652035302c20696e20726561645f72657472795f6170690a2020202072657475726e206f726967696e616c5f61706928706174682c20626f64793d626f64792c206d697373696e673d6d697373696e67290a202046696c6520222f55736572732f7169616e71692f776f726b2f68657074612d72657669657765642d7075626c69736865722d32303236313230332d336635302f6769746875625f7075626c6973685f6d61636f732e7079222c206c696e652035322c20696e206170690a2020202072616973652052756e74696d654572726f7228224769744875622072657175657374206661696c656420666f722022202b2070617468202b20223a2022202b20726573756c742e7374646572725b3a3530305d290a52756e74696d654572726f723a204769744875622072657175657374206661696c656420666f72207265706f732f5472696c6c696f6e6e69756d466f756e646174696f6e2f68657074612d707269766174652d63692f6769742f74726565733a20506f7374202268747470733a2f2f6170692e6769746875622e636f6d2f7265706f732f5472696c6c696f6e6e69756d466f756e646174696f6e2f68657074612d707269766174652d63692f6769742f7472656573223a206469616c20746370203134302e38322e3132312e363a3434333a20692f6f2074696d656f75740a0a\",\n    \"eof\": true,\n    \"next_offset\": 1012,\n    \"offset\": 0,\n    \"size\": 1012,\n    \"text\": \"Traceback (most recent call last):\\n  File \\\"/Users/qianqi/work/hepta-reviewed-publisher-20261203-3f50/batch_tree_memory_combined_driver_v1.py\\\", line 165, in <module>\\n    publisher.ensure_object(repo, \\\"trees\\\", EXPECTED_TREE,\\n  File \\\"/Users/qianqi/work/hepta-reviewed-publisher-20261203-3f50/github_publish_macos.py\\\", line 97, in ensure_object\\n    result = api(\\\"repos/\\\" + repo + \\\"/git/\\\" + kind, body)\\n  File \\\"/Users/qianqi/work/hepta-reviewed-publisher-20261203-3f50/batch_tree_memory_combined_driver_v1.py\\\", line 50, in read_retry_api\\n    return original_api(path, body=body, missing=missing)\\n  File \\\"/Users/qianqi/work/hepta-reviewed-publisher-20261203-3f50/github_publish_macos.py\\\", line 52, in api\\n    raise RuntimeError(\\\"GitHub request failed for \\\" + path + \\\": \\\" + result.stderr[:500])\\nRuntimeError: GitHub request failed for repos/TrillionniumFoundation/hepta-private-ci/git/trees: Post \\\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees\\\": dial tcp 140.82.121.6:443: i/o timeout\\n\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "get_reconciliation": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/trees#get-a-tree\",\"status\":\"404\"}"
+          }
+        ],
+        "structuredContent": {
+          "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/trees#get-a-tree\",\"status\":\"404\"}",
+          "error_code": "NOT_FOUND",
+          "error_data": {
+            "message": "Not Found",
+            "documentation_url": "https://docs.github.com/rest/git/trees#get-a-tree",
+            "status": "404"
+          }
+        },
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/commits#get-a-commit-object\",\"status\":\"404\"}"
+          }
+        ],
+        "structuredContent": {
+          "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/commits#get-a-commit-object\",\"status\":\"404\"}",
+          "error_code": "NOT_FOUND",
+          "error_data": {
+            "message": "Not Found",
+            "documentation_url": "https://docs.github.com/rest/git/commits#get-a-commit-object",
+            "status": "404"
+          }
+        },
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}"
+          }
+        ],
+        "structuredContent": {
+          "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+          "error_code": "NOT_FOUND",
+          "error_data": {
+            "message": "Not Found",
+            "documentation_url": "https://docs.github.com/rest/git/refs#get-a-reference",
+            "status": "404"
+          }
+        },
+        "isError": true
+      }
+    }
+  ]
+}

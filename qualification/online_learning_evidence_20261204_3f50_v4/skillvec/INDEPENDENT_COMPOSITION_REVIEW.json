@@ -1,0 +1,24 @@
+{
+  "schema": "projected-skill-composition-independent-source-review-v1",
+  "status": "SOURCE_AND_HAND_DERIVATION_REVIEW_NO_REEXECUTION",
+  "source_sha256": "60ce5ac2e47be7ef0834c3b1ea8cdbaf01cd4e98db2c3124b34386cfb279e26e",
+  "results_sha256": "0e4e4e62ceb0c9156baf9cee26d7dd2937d8f4eebfab9d855c2d2799147a6ed3",
+  "source_and_results_fully_read": true,
+  "program_executed": false,
+  "model_or_native_executed": false,
+  "hand_derivation": [
+    "R=I-PP^T=diag(0,1,1). First columns of both C are zero, so C_i P=0 and C_i R=C_i.",
+    "C1 has only first output row; C2 only second. Thus Q_i Q_i^T C_i R=C_i and Q1^T Q2=0.",
+    "C1 e2=(1,0)^T and C2 e3=(0,1)^T exactly fit their own one-hot targets.",
+    "C1+C2 maps e2 to (1,3)^T and e3 to (3,1)^T. Both argmax actions reverse. Baseline zero matrix SSE=1+1=2; combined errors (0,3),(3,0) give9+9=18.",
+    "Columns2,3 form [[1,3],[3,1]], determinant1-9=-8. The sum rank is2, so a rank1 matrix cannot equal it on both task basis inputs.",
+    "All weights and nonzero scores are integers at most3; exact Q24 representation and products by0/1 do not invoke nontrivial truncation. This is arithmetic applicability, not native qualification.",
+    "Float32 round-to-nearest-even at2^24 maps (2^24+1)-2^24 to0 while (2^24-2^24)+1 is1."
+  ],
+  "conclusion": "Common-input annihilation and orthogonal output subspaces do not guarantee joint argmax task preservation. They protect the selected P subspace only. This does not assert all learned SkillVec combinations fail.",
+  "limits": [
+    "Constructed counterexample, not the paper data or LLM evaluation.",
+    "Routed positive control is a supplied mathematical selector, not an implemented learned router.",
+    "No independent benchmark timing measurement."
+  ]
+}

@@ -1,0 +1,443 @@
+{
+  "schema": "official-coretab-corewsp-source-audit-v1",
+  "status": "SOURCE_REVIEW_ONLY_NO_THIRD_PARTY_EXECUTION",
+  "repository": "CORE-COgnitive-softwaRE-Labs/corewsp",
+  "commit": "996acb066e45753a0e597afefd0709a8b194ee98",
+  "root_tree": "0cc31e7dfc70c8ae37fdd5de359d47c15671a069",
+  "commit_date": "2026-12-04T12:19:43Z",
+  "paper": {
+    "id": "2612.01168v1",
+    "date": "2026-12-01",
+    "title": "Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by LLMs",
+    "abstract_url": "https://arxiv.org/abs/2612.01168v1",
+    "html_url": "https://arxiv.org/html/2612.01168v1",
+    "read_scope": "official HTML methods, experiments, costs, limitations and relevant appendices; full bibliography not independently audited",
+    "content_redistributed": false
+  },
+  "release": {
+    "id": 464814966,
+    "published_at": "2026-12-01T13:29:29Z",
+    "html_url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/releases/tag/v1.0.0",
+    "assets": [
+      {
+        "name": "check.md",
+        "size": 28456,
+        "digest": "sha256:026fb57d71f2e830c6887c8ab362c448e42e0b5c76da7477083ab6238c5e2357"
+      },
+      {
+        "name": "corewsp-paper-v1.tar.zst",
+        "size": 353270127,
+        "digest": "sha256:c88f7d470a47888b3d4f318b7a09fdca36116efccf12e814ddac956fdadb9d67"
+      },
+      {
+        "name": "corewsp-paper-v1.tar.zst.sha256",
+        "size": 96,
+        "digest": "sha256:dc4c6e7640b90475f5f30d24083e090c75252c53d76781ac1dbe0fbab1e52d8a"
+      },
+      {
+        "name": "test-fixtures-v1.tar.gz",
+        "size": 102006,
+        "digest": "sha256:2517f7035e06ee6b42f914e48fb37c38ccfe469e51699c1bd7f47e5ead531e2a"
+      }
+    ],
+    "metadata_only": true,
+    "asset_downloaded": false,
+    "stale_docs_note": "README/reproducibility pending-release text contradicted by actual published release metadata and pinned bundle checksum"
+  },
+  "source_files": [
+    {
+      "path": "README.md",
+      "git_blob": "d0fd26787723185f73e44703a6ce8e82de765bbd",
+      "sha256": "73b57e1c35dc6c7800ad9751291d626d917cd3f063a3789f3834a4bedd2595f7",
+      "size": 12215,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/README.md",
+      "read_scope": "selected_ranges",
+      "read_line_ranges": [
+        [
+          1,
+          190
+        ]
+      ]
+    },
+    {
+      "path": "LICENSE",
+      "git_blob": "c9fb91c1502b64af3e04ecf34a0c67bdb1f9595f",
+      "sha256": "78c5e86835fb87e5e6c2c38e7e81171ce51b87b871bfe11efe74b9d6a8b58daa",
+      "size": 1118,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/LICENSE",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "LICENSE-DATA",
+      "git_blob": "9d630c2eb0abc1ccfe75fce64c9bc5bb58a233cf",
+      "sha256": "a296d522dca92fb1ce60e9d8851c00119f70b8bb6b86f9eeade43d8d44cf3bcf",
+      "size": 758,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/LICENSE-DATA",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "CITATION.cff",
+      "git_blob": "73e88c56ba6353fc3f14562e33891a84fcc24bad",
+      "sha256": "4d5e21037da3e4484f02a80d46415dae7cb9b71d7c36d2eeeedb95b9509a8447",
+      "size": 1423,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/CITATION.cff",
+      "read_scope": "retrieved_and_identity_verified_not_deep_read"
+    },
+    {
+      "path": "docs/contract.md",
+      "git_blob": "0fdf4bfb7dc99cc256289f3ae76706c8625f74ff",
+      "sha256": "717fb219ce706655a7674fa4568335d368a893e1fdd11810a1e2e54843a6944a",
+      "size": 4335,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/docs/contract.md",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "docs/contract-changes.md",
+      "git_blob": "ac48ca6810cea878f3b1212e86c987dc3a32dbfd",
+      "sha256": "e97d12fc2d9ec531b9f82d5a2b18f0358bc40b957d59f68b2686e863e09b922d",
+      "size": 7807,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/docs/contract-changes.md",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "docs/network-format.md",
+      "git_blob": "38691733ed649056910f662a139ca72cb0c6c608",
+      "sha256": "e0efc21b054e921899157a84661d52bf65ce1bed039b1fee39f26e8e393a9a71",
+      "size": 3638,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/docs/network-format.md",
+      "read_scope": "retrieved_and_identity_verified_not_deep_read"
+    },
+    {
+      "path": "docs/reproducibility.md",
+      "git_blob": "51b8aabf064844991e8eabcd620247e37cd667a8",
+      "sha256": "4957dd7034a90d80eeb2781072148d757ddeb3d9da8de4d007cf1ea3dc04a51b",
+      "size": 12186,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/docs/reproducibility.md",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "configs/paper.yaml",
+      "git_blob": "2cdcd7f42105badd1043ee48584ec596071fc048",
+      "sha256": "d289e3c7e9cbc291fb04992d1dbd046b3b6bef06df54d9c65735519dfd7e4fd7",
+      "size": 1233,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/configs/paper.yaml",
+      "read_scope": "retrieved_and_identity_verified_not_deep_read"
+    },
+    {
+      "path": "src/corewsp/contract.py",
+      "git_blob": "3ddc55af285c416d34d126622f3c08dc3225009a",
+      "sha256": "b2cf56d6e62656a5d1331f20f4e9df591b9c35a44ff0f80fb228208a8065a5e5",
+      "size": 3902,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/src/corewsp/contract.py",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "src/corewsp/docs/CONTRACT.md",
+      "git_blob": "10d9be8694882bdad52c7172fadc281a938c567c",
+      "sha256": "e217903d5faadfdf926c3116c0b70cfdfb886fde130b927f98946a91ea4b07bd",
+      "size": 3381,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/src/corewsp/docs/CONTRACT.md",
+      "read_scope": "retrieved_and_identity_verified_not_deep_read"
+    },
+    {
+      "path": "src/corewsp/network.py",
+      "git_blob": "bcc22b76d505f7c90f57683bf6e1bad0cfe7aebe",
+      "sha256": "e8c97a7edf0902332affc050aec3c1390fc915bb227ac554fa3d621eee25c941",
+      "size": 8243,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/src/corewsp/network.py",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "src/corewsp/predict.py",
+      "git_blob": "1d9b797075f9a6a74ec178f64150a1b593ca8839",
+      "sha256": "e608f8feb71030d1a69d3ad51b44283961fd5868cd1e5b7846ccface87b716f3",
+      "size": 3394,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/src/corewsp/predict.py",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "src/corewsp/fast.py",
+      "git_blob": "af9cf0ab3a5725bfd261d1aeb7f307102d3dae93",
+      "sha256": "6dc33c88a3a7aff5f2d0d92671b19dc28439281807bd4c30694099179c28c877",
+      "size": 7672,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/src/corewsp/fast.py",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "src/corewsp/ledger.py",
+      "git_blob": "2075dd756e93b826c04c88bb8df17385471892a6",
+      "sha256": "d6d7f1b5bf243970e8b51f07c9d76b534937713fbdff8b4375a43d104d84c455",
+      "size": 5680,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/src/corewsp/ledger.py",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "src/corewsp/rounds.py",
+      "git_blob": "6d46574fabd54df8ee64c0610f77e5de5c7120da",
+      "sha256": "172163600e0594817c31636163249c2fa689070906c68bcd5e2268a10a2ed0f3",
+      "size": 3644,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/src/corewsp/rounds.py",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "src/corewsp/run.py",
+      "git_blob": "a69383e7c1ac17c8f14e0c634cb28d44939f779e",
+      "sha256": "149d929e94d99c1c295ea4bac1f43ad8a991f15a6e0b4a37ab18c8bf7795e7ae",
+      "size": 12966,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/src/corewsp/run.py",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "src/corewsp/data.py",
+      "git_blob": "0583549ba92b593b22576b197ceeec73ad33f9c0",
+      "sha256": "04dbc021f342e75a32ad42137f67a5426379180d257b8ea3095f13838d43b132",
+      "size": 6547,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/src/corewsp/data.py",
+      "read_scope": "retrieved_and_identity_verified_not_deep_read"
+    },
+    {
+      "path": "src/corewsp/stats.py",
+      "git_blob": "492b73e59f295df9a1090d6b9b5bb5d57edefead",
+      "sha256": "17cd675b2061bbaef9eb44c536ef3c4cde715b93a40ae6aa29f73595fb6a48d9",
+      "size": 3295,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/src/corewsp/stats.py",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "src/corewsp/agents/claude_code.py",
+      "git_blob": "db822c960a484685d1cee159b1f7b4886cf12112",
+      "sha256": "36666bdd9dae9038f55dee8a9df55224e654c05f2e238dd890661173e6f353b1",
+      "size": 4918,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/src/corewsp/agents/claude_code.py",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "src/corewsp/templates/INSTRUCTIONS.md",
+      "git_blob": "7873ea19c008a5c873c17b7b90ab288de4f1caa0",
+      "sha256": "fbb7f73d4d6906f26c1c9ff18cfce0bc6b8137c2a64cdd8a84761f83c4a54366",
+      "size": 4614,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/src/corewsp/templates/INSTRUCTIONS.md",
+      "read_scope": "retrieved_and_identity_verified_not_deep_read"
+    },
+    {
+      "path": "examples/churn_rounds/round_02.py",
+      "git_blob": "9766d14e3686706a5f7b45828f1d2b6c4931eb70",
+      "sha256": "11d49bf0cc01a89698ab106535f13552cd4ee9aafc7074b6950be6abdc3b8bdf",
+      "size": 4933,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/examples/churn_rounds/round_02.py",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "tests/fixtures/paper_programs/credit-g_split4/program.py",
+      "git_blob": "8cf52569a38e64b8dba254305c8270ef3fcabe44",
+      "sha256": "b8a85f122ea58fb85f2b0a1f87b8de2276bed434c78a502f3a62e8f31fd96635",
+      "size": 2426,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/tests/fixtures/paper_programs/credit-g_split4/program.py",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "tests/fixtures/paper_programs/blood-transfusion-service-center_split4/program.py",
+      "git_blob": "678c8ef8faed925829ccb92d4e90e8bd17566c75",
+      "sha256": "a089963936daabe20e58a626adf1ca225007e62fa11ff919f4efd5f03b636073",
+      "size": 4687,
+      "mode": "100644",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/tests/fixtures/paper_programs/blood-transfusion-service-center_split4/program.py",
+      "read_scope": "complete_text"
+    },
+    {
+      "path": "src/corewsp/bundle.py",
+      "size": 9518,
+      "mode": "100644",
+      "git_blob": "db10fad1f67cd85320e0902166178e0aca665751",
+      "sha256": "65b8ad471c5b38c035775ad2ec47ec3ec6ca0e54d5dbc388d8add11632a4a4de",
+      "read_scope": "selected_ranges",
+      "read_line_ranges": [
+        [
+          1,
+          210
+        ]
+      ],
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/src/corewsp/bundle.py"
+    },
+    {
+      "path": "src/corewsp/reproduce.py",
+      "size": 47739,
+      "mode": "100644",
+      "git_blob": "220bca71cbd76443912b250b7c3dac0e65fff1c3",
+      "sha256": "6a0d054c62199ffa6e4e040fd07cdc2c5804742e05eb9a4ba0381c3c17c88e7d",
+      "read_scope": "selected_ranges",
+      "read_line_ranges": [
+        [
+          1,
+          18
+        ],
+        [
+          41,
+          126
+        ],
+        [
+          569,
+          645
+        ],
+        [
+          841,
+          864
+        ]
+      ],
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/src/corewsp/reproduce.py"
+    },
+    {
+      "path": "tools/export_paper_results.py",
+      "size": 22043,
+      "mode": "100644",
+      "git_blob": "7af9f41037b4e4399bf3d7933a4eb1461cac7314",
+      "sha256": "965f565daea241cbe381290e36a8217c29a772ea5b716e3f367ef2d946db9528",
+      "read_scope": "selected_ranges",
+      "read_line_ranges": [
+        [
+          133,
+          216
+        ],
+        [
+          273,
+          286
+        ]
+      ],
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/tools/export_paper_results.py"
+    },
+    {
+      "path": "src/corewsp/workspace.py",
+      "size": 3124,
+      "mode": "100644",
+      "git_blob": "51c01a1157d5b8485ae048dd202e6fd004097f19",
+      "sha256": "92bf54a0462abb9c3d29ffa308ec376a2bc755440cf8e8bddb09f375e1fcf247",
+      "read_scope": "complete_text",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/src/corewsp/workspace.py"
+    },
+    {
+      "path": "tests/test_contract.py",
+      "size": 2422,
+      "mode": "100644",
+      "git_blob": "4096f07e4836f8fe8a4d21dcbc0a7b1116afb7c2",
+      "sha256": "2a248a1519237b11b91831c4eeb656000cf4b7c096e7ca1d48e7b8d4e057be7f",
+      "read_scope": "complete_text",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/tests/test_contract.py"
+    },
+    {
+      "path": "tests/test_fast.py",
+      "size": 3201,
+      "mode": "100644",
+      "git_blob": "fdfb6a48080e12a4027c4d5d32db0df9c50a6646",
+      "sha256": "d9402260be813a36b5ca71884cd504f17f2eca6d3b23649575f4f3617c5a1fb4",
+      "read_scope": "complete_text",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/tests/test_fast.py"
+    },
+    {
+      "path": "pyproject.toml",
+      "size": 1043,
+      "mode": "100644",
+      "git_blob": "5630bc656ea3874cde7e8c76a4fa2eebc3bc3387",
+      "sha256": "2308e96a206b20eceba37196432d40dedafb3455ec0ca9c3ed803e298acb5736",
+      "read_scope": "complete_text",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/pyproject.toml"
+    },
+    {
+      "path": "docs/release-notes.md",
+      "size": 3862,
+      "mode": "100644",
+      "git_blob": "eef0a386b1af97a08aa7d9c1000e1cdb7efbb530",
+      "sha256": "eef74c39509151068ed65a3e5dbb6dee2d227b10fd07933d257dc436f16784a8",
+      "read_scope": "retrieved_and_identity_verified_not_deep_read",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/docs/release-notes.md"
+    },
+    {
+      "path": "experiments/score_locked.py",
+      "size": 1908,
+      "mode": "100644",
+      "git_blob": "0d28c29707a756fb59fca4b6e936edd7c4217e40",
+      "sha256": "8615621200bdcbbf46a79fa6a95919a950f4c377e018e31620f553f0c0551ae2",
+      "read_scope": "retrieved_and_identity_verified_not_deep_read",
+      "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/blob/996acb066e45753a0e597afefd0709a8b194ee98/experiments/score_locked.py"
+    }
+  ],
+  "source_file_count": 33,
+  "source_total_bytes": 219875,
+  "scope_counts": {
+    "complete_text": 21,
+    "retrieved_and_identity_verified_not_deep_read": 8,
+    "selected_ranges": 4
+  },
+  "report": {
+    "path": "CORETAB_AUDIT.zh-CN.md",
+    "size": 16186,
+    "sha256": "b0cbb3d1995fe9777d0a5fbfffca2681877dfc15076b701e890cd8c38dfbc1b2"
+  },
+  "execution": {
+    "third_party_imports": 0,
+    "model_calls": 0,
+    "dataset_downloads": 0,
+    "third_party_tests": 0,
+    "cargo_or_native": 0,
+    "numeric_counterexample_runs": 0,
+    "performed": "metadata parsing; Git blob/SHA and complete tree-Merkle identity checks; human source/math review"
+  },
+  "source_only_findings": [
+    {
+      "id": "CAT-ALL-MISSING",
+      "path": "src/corewsp/fast.py",
+      "lines": [
+        114,
+        140
+      ],
+      "premise": "nonempty batch with all entries missing in a categorical step; use_na_sentinel=True yields all -1 codes and empty uniques",
+      "observation": "third np.where argument eagerly indexes empty u using nonnegative codes before selection",
+      "comparison": "network.py categorical reference maps all rows to missing/default vector",
+      "status": "STATIC_SEMANTIC_DERIVATION_NOT_EXECUTED",
+      "does_not_claim": "failure occurred in author 120 evaluated batches"
+    },
+    {
+      "id": "BUILD-BUDGET",
+      "path": "src/corewsp/rounds.py",
+      "lines": [
+        56,
+        63
+      ],
+      "observation": "600s checked only after build returns, not a preemptive walltime resource guard",
+      "status": "SOURCE_CONFIRMED"
+    }
+  ],
+  "web_refs_for_root_reopen": [
+    "turn282540191view0",
+    "turn282540191view1",
+    "turn282540191view2",
+    "turn433652918view3",
+    "turn775955561view0",
+    "turn950421623view1",
+    "turn950421623view2",
+    "turn509560331view1"
+  ],
+  "copyright": "33 selected official source/docs retained under original MIT LICENSE; LICENSE-DATA retained; no paper full text or experiment bundle copied"
+}

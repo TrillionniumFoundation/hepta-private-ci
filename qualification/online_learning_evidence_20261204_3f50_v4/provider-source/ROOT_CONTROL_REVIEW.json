@@ -1,0 +1,44 @@
+{
+  "schema": "root-provider-whole-workspace-source-static-review-v1",
+  "reviewer": "/root",
+  "status": "NO_IDENTIFIED_STATIC_BLOCKER_WITHIN_REVIEWED_SOURCE_PREPARATION_SCOPE",
+  "files": {
+    "prepare_combined_source.py": {
+      "bytes": 31809,
+      "sha256": "63041447769a10e8c85fb056a3494d9723e176d03d6951cd7070bf55fb130fe9"
+    },
+    "CONTROL_DELTA.patch": {
+      "bytes": 19829,
+      "sha256": "8a038e05a640ce93f4a46edd7ba448cc7957361cffa266fa6ac5beaba4ddf711"
+    },
+    "PLAN.json": {
+      "bytes": 2478,
+      "sha256": "d8616f1a18d36aab50822cac2e0d82b87a946ca0e64d27b5f78e280e34ed0b08"
+    }
+  },
+  "reviewed": [
+    "Complete controller read across bounded sections; complete delta and plan read",
+    "Original 9930 source, preserved 10034 source, old Bazel124 terminal receipt, and derived HEAD/tree bindings are explicit and re-read before/after",
+    "233 fixed-main additions are disjoint; four exact bodies, 228 exact regular sources, and the sole fixed LICENSE->COPYING Git symlink",
+    "Create-only independent source/evidence, sole runner lock, no shared writable inode, no target/cache copying",
+    "Exact 10227 derived baseline plus reviewed overlay gives 10267 actual files and 99 candidate paths; derived commits explicitly are not upstream commits",
+    "Independent cell review fully read and identity checked"
+  ],
+  "independent_review_sha256": "3d7fcf500130722e7af14cd575ed5dcc8b1004015bd4a0d08ec01f5a9f604e4c",
+  "execution_limits": {
+    "internal_seconds": 180,
+    "outer_seconds": 180,
+    "cpu_percent": 100,
+    "memory_bytes": 1073741824,
+    "partial_tree_is_not_ready": true,
+    "no_cargo_formatter_bazel_tests_models_in_preparer": true
+  },
+  "authorized_next_step": "Sole runner may execute the exact reviewed create-only preparation after its current original Chain source-after gate terminates; reconcile any unknown result with the exact original key. Original formatting, graph, compilation and testing retain separate actual qualification.",
+  "qualification_transferred": false,
+  "old_bazel_failure_reclassified": false,
+  "limits": [
+    "Not an atomic filesystem snapshot or hostile-filesystem sandbox proof",
+    "Original gate failures remain blockers; independent diagnostic compilation may be clearly scoped without asserting those failed gates passed",
+    "No production authority, deployment, reward, merge, or publication permission is created by this review"
+  ]
+}
