@@ -119,27 +119,29 @@ async fn tamper_stored_id(
             RELATION_TRIGGER,
         )
     };
+    let mut transaction = store.pool.begin().await.expect("test fault transaction");
     let actual: String = sqlx::query_scalar(read)
-        .fetch_one(&store.pool)
+        .fetch_one(&mut *transaction)
         .await
         .expect("original guard");
     assert_eq!(actual, restore);
     sqlx::query(drop_trigger)
-        .execute(&store.pool)
+        .execute(&mut *transaction)
         .await
         .expect("test fault window");
     let result = sqlx::query(update)
         .bind(memory)
         .bind(revision)
         .bind(key)
-        .execute(&store.pool)
+        .execute(&mut *transaction)
         .await
         .expect("one real stored ID changes");
     assert_eq!(result.rows_affected(), 1);
     sqlx::query(restore)
-        .execute(&store.pool)
+        .execute(&mut *transaction)
         .await
         .expect("restore original exact guard");
+    transaction.commit().await.expect("commit guarded test fault");
 }
 
 #[tokio::test]
