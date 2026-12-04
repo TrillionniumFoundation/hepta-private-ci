@@ -1,0 +1,92 @@
+{
+  "box_bound": 16,
+  "candidate_solves": 0,
+  "created_ns": 1796421058530580858,
+  "diagnostic_gap_target": "1/1000",
+  "execution": "existing_cloud_executor_cpu_1thread",
+  "expected_nearactive_rows": 47,
+  "expected_nonzero_support": 46,
+  "inputs": {
+    "audit_0000": {
+      "bytes": 1405599,
+      "path": "/workspace/scratch/119312d02645/runtime_wsp/native08-source-recovery/actual-run-20261204-v1/output/01-audit-0000.json",
+      "sha256": "01220459c4159809f8d6928e6ec44bd410462ad1a45582877f9ca10d670b99d9"
+    },
+    "audit_0032": {
+      "bytes": 1109705,
+      "path": "/workspace/scratch/119312d02645/runtime_wsp/native08-source-recovery/actual-run-20261204-v1/output/02-audit-0032.json",
+      "sha256": "91d09152b17daa81e366a7eefdf9203328ecdd5ed47777d06571d48fc8ff0948"
+    },
+    "belief_candidate": {
+      "bytes": 641536,
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/CANDIDATE_MODEL.json",
+      "sha256": "be7bdcc10f14e755ec68b3223bdd78fe5774c375ae2d1cc9f38f96075fc42fae"
+    },
+    "candidate": {
+      "bytes": 641488,
+      "path": "/workspace/scratch/119312d02645/wsp_q147_compiler_20261204/output/CANDIDATE_APPROVED.json",
+      "sha256": "1ef287f2a0bbe286116d85167541371377b3e17a6e18846c4447d5e9d9d109f7"
+    },
+    "constraints": {
+      "bytes": 347543,
+      "path": "/workspace/scratch/119312d02645/wsp_q147_compiler_20261204/output/CONSTRAINTS.json.gz",
+      "sha256": "da94c19f50cda74f8d9d6cdc7131213a0cf458dcb9ebb421f9c748ce416bf546"
+    },
+    "native_reader": {
+      "bytes": 1279461,
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/native_evidence/reader-candidate.response.json",
+      "sha256": "80732f1420a7dea2865688b5655388a3999cc162ecc610784646d9dcade9b145"
+    },
+    "original_model": {
+      "bytes": 384444,
+      "path": "/workspace/scratch/119312d02645/runtime_wsp/native08-source-recovery/actual-run-20261204-v1/inputs/BASELINE_MODEL.json",
+      "sha256": "d64fe724e54a73aed5ae4bb638e8b2f0ffd2168668016b038cfd57d5b72b8f0c"
+    },
+    "producer_math_source": {
+      "bytes": 5856,
+      "path": "/workspace/scratch/119312d02645/wsp_q147_compiler_20261204/exact.py",
+      "sha256": "549abfae8ae1474a5e91f10add739995a8ed3e76f9a5482afe847fa99a5dd1b4"
+    },
+    "producer_plan": {
+      "bytes": 2634,
+      "path": "/workspace/scratch/119312d02645/wsp_q147_compiler_20261204/PLAN.json",
+      "sha256": "cd16cfc34e1cd1de74aaa0f25210911aca797d581bdeba7decd263b9c62eb419"
+    },
+    "producer_result": {
+      "bytes": 6760,
+      "path": "/workspace/scratch/119312d02645/wsp_q147_compiler_20261204/output/RESULT.json",
+      "sha256": "95e0ec35036d485c93bd07a55b900c4182cfad50c037acc508987ff01758c99f"
+    },
+    "producer_source": {
+      "bytes": 14853,
+      "path": "/workspace/scratch/119312d02645/wsp_q147_compiler_20261204/compile.py",
+      "sha256": "912ae7e14171114b5c0093ce40e1b6f68595debc223c891442a2aab6be69eec1"
+    },
+    "targets": {
+      "bytes": 998688,
+      "path": "/workspace/scratch/119312d02645/wsp_q147_compiler_20261204/output/TARGETS.json",
+      "sha256": "b403fca65e2fa9ff11c985c6ab60915a27c97754a5929eaa6433a701778d82df"
+    }
+  },
+  "internal_margin": "1/524288",
+  "l1_cap": 128,
+  "nearactive_threshold": "1/1073741824",
+  "nnls_maxiter": 10000,
+  "no_new_model_or_native_calls": true,
+  "original_margin": "1/1048576",
+  "per_phase_cpu_seconds": 45,
+  "per_phase_memory_bytes": 1073741824,
+  "per_phase_wall_seconds": 60,
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "scale_menu": "{0,1} union exact reciprocal absolute nonzero raw adjoint coordinates; lower ties choose smaller scale",
+  "schema": "hepta-q147-l1-prospective-plan-v1",
+  "source_models_already_exposed": true,
+  "sources": {
+    "PLAN.md": "1f00e8117db5c8dd7c66a131acef4f994f85aebcc6a1959ef40783cb311f83ae",
+    "THEOREM.md": "77d7ef8d8bb9010eebd9e1fef2c7b69cc011c89583c9df276ba006231cddbece",
+    "certify.py": "3a0965576ec1af0192565235506d453a185b4152a7d25ef99d17de9ac1093c0b",
+    "run.py": "2191dcf4ae9a0e7ed157b7da1df9a9cf54d8f0dfd160506b1c9e1ff837c3c427",
+    "verify.py": "f538d7e1ba7b3c0814922ddc0ce5afdd3e5546c01369ee3bc8085132000021b6"
+  },
+  "witness_nnls_calls": 1
+}
