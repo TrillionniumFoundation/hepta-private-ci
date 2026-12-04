@@ -1,0 +1,171 @@
+{
+  "algorithm": "fixed projected FISTA; no restart; step 1/8",
+  "arithmetic_controls": {
+    "gradient_bound": 4.77837158203125e-07,
+    "gradient_max_error": 3.7573832933901485e-12,
+    "passed": true,
+    "projection_cases": 3
+  },
+  "checks_every_iterations": 1000,
+  "effective_delta_l1": 6.1994199529805565,
+  "effective_delta_l1_exact": "228718226556161657019/36893488147419103232",
+  "effective_delta_linf": 0.4716880812241655,
+  "effective_delta_linf_exact": "16994354134690047/36028797018963968",
+  "encoder_or_native_quality_calls": 0,
+  "exact_budgets_pass": true,
+  "exact_frobenius_over_n": "153834017508848277143269443302472881310990101/22170076769632982771565782423394562512781312",
+  "final_delta_constraints_pass": true,
+  "final_delta_violation_count": 0,
+  "final_delta_violations": [],
+  "global_gap_reason": "nonnegative objective lower bound; no assertion of exact zero internal optimum",
+  "global_objective_gap_upper_bound_exact": "0/1",
+  "initialization": "original checkpoint, zero displacement",
+  "input_sha256": "afb133f01b91cfa110683c4f26e99cdfc80ef9370520369ba948bd75f9a65f34",
+  "internal_max_violation": 0.0,
+  "internal_max_violation_exact": "0/1",
+  "internal_squared_hinge_loss": 0.0,
+  "internal_squared_hinge_loss_exact": "0/1",
+  "iterations": 11000,
+  "lp_candidate_used_in_training": false,
+  "max_iterations": 1000000,
+  "max_rss_kib": 33444,
+  "max_training_seconds": 300.0,
+  "native_threadpools": [
+    {
+      "architecture": "SkylakeX",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.30"
+    }
+  ],
+  "numpy": "2.3.5",
+  "plan_sha256": "78bfb1e1bfc8aa383f9feb6fb2e43a1eb9c3ca57cfa90d5c23b6a69da1dedb83",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "preparation_and_controls_seconds": 0.1967147899995325,
+  "private_field_omitted": "serialized_head_f64_le_hex",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "raw_result_sha256": "8ba4b0b7c09f3cefbcf37ca8ef780798addb5132ede41d7275c4943884fe0550",
+  "safe_L_exact": 8,
+  "schema": "hepta.fit53-b49-fixed-gradient.v1",
+  "serialization_and_exact_check_seconds": 0.13342104299954372,
+  "serialized_head_sha256": "60198ccc895b256aa62cf130f6ae54cda2c68be677db643e2720a5af9200157e",
+  "status": "trained_final_candidate_requires_single_native_comparison",
+  "stopping_reason": "fixed_training_residual_threshold",
+  "total_seconds": 0.6969550900030299,
+  "training_cpu_seconds": 0.349569033,
+  "training_seconds": 0.3504312820004998,
+  "trajectory": [
+    {
+      "gradient_linf": 0.016555934036540487,
+      "iteration": 0,
+      "loss": 0.0016247803690455022,
+      "max_positive_violation": 0.31046736855086216,
+      "train_seconds": 6.979900354053825e-05,
+      "working_delta_l1": 0.0,
+      "working_delta_linf": 0.0
+    },
+    {
+      "gradient_linf": 3.947090449036137e-06,
+      "iteration": 1000,
+      "loss": 1.2807823621366385e-06,
+      "max_positive_violation": 0.03383077821301822,
+      "train_seconds": 0.029840711002179887,
+      "working_delta_l1": 3.9581282810908953,
+      "working_delta_linf": 0.26298870279337583
+    },
+    {
+      "gradient_linf": 8.336956648696496e-07,
+      "iteration": 2000,
+      "loss": 1.874524632436406e-07,
+      "max_positive_violation": 0.013825023760679832,
+      "train_seconds": 0.06312689500191482,
+      "working_delta_l1": 5.615290108869602,
+      "working_delta_linf": 0.36756931228586764
+    },
+    {
+      "gradient_linf": 5.684636824173821e-07,
+      "iteration": 3000,
+      "loss": 1.331877468331284e-07,
+      "max_positive_violation": 0.011868680268394018,
+      "train_seconds": 0.09444863200042164,
+      "working_delta_l1": 5.776064049059939,
+      "working_delta_linf": 0.38099889800608655
+    },
+    {
+      "gradient_linf": 2.2969149194518273e-07,
+      "iteration": 4000,
+      "loss": 7.262759579573537e-08,
+      "max_positive_violation": 0.007893488183124922,
+      "train_seconds": 0.1280001830018591,
+      "working_delta_l1": 5.620812654752481,
+      "working_delta_linf": 0.3783183482863349
+    },
+    {
+      "gradient_linf": 3.674271751014053e-07,
+      "iteration": 5000,
+      "loss": 4.361313143108648e-08,
+      "max_positive_violation": 0.005112415994306688,
+      "train_seconds": 0.15987480199692072,
+      "working_delta_l1": 5.470344584057001,
+      "working_delta_linf": 0.36846809590803475
+    },
+    {
+      "gradient_linf": 2.2394583982863675e-07,
+      "iteration": 6000,
+      "loss": 2.5464300150835536e-08,
+      "max_positive_violation": 0.003807343988971298,
+      "train_seconds": 0.1907662209996488,
+      "working_delta_l1": 5.569395907969234,
+      "working_delta_linf": 0.37208344135286464
+    },
+    {
+      "gradient_linf": 1.7609854840504427e-07,
+      "iteration": 7000,
+      "loss": 1.1527525468555244e-08,
+      "max_positive_violation": 0.0034725467715259295,
+      "train_seconds": 0.22336654199898476,
+      "working_delta_l1": 5.767861565900153,
+      "working_delta_linf": 0.4010571365299151
+    },
+    {
+      "gradient_linf": 1.39133201688855e-07,
+      "iteration": 8000,
+      "loss": 4.580482633140415e-09,
+      "max_positive_violation": 0.0024076469225870166,
+      "train_seconds": 0.2549980879994109,
+      "working_delta_l1": 5.926787847693471,
+      "working_delta_linf": 0.4280745939748105
+    },
+    {
+      "gradient_linf": 1.0386479101625526e-07,
+      "iteration": 9000,
+      "loss": 8.789948329095136e-10,
+      "max_positive_violation": 0.0008388209753445765,
+      "train_seconds": 0.2860928430018248,
+      "working_delta_l1": 6.0224015263475055,
+      "working_delta_linf": 0.446970455298603
+    },
+    {
+      "gradient_linf": 3.9705955948308244e-08,
+      "iteration": 10000,
+      "loss": 2.32164588225652e-12,
+      "max_positive_violation": 6.36992800203684e-05,
+      "train_seconds": 0.31832315400242805,
+      "working_delta_l1": 6.12256042462352,
+      "working_delta_linf": 0.46040977045328524
+    },
+    {
+      "gradient_linf": 0.0,
+      "iteration": 11000,
+      "loss": 0.0,
+      "max_positive_violation": 0.0,
+      "train_seconds": 0.3504266780000762,
+      "working_delta_l1": 6.199419952980556,
+      "working_delta_linf": 0.47168808122416545
+    }
+  ]
+}
