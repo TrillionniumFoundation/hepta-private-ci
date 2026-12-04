@@ -1,0 +1,32 @@
+{
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import base64,gzip,hashlib,json,os,pathlib,sys,subprocess\\np=json.load(sys.stdin);r=pathlib.Path(p['root']);r.mkdir(mode=0o700,parents=False,exist_ok=False)\\nfor name,item in p['files'].items():\\n assert '/' not in name and name not in ('.','..')\\n b=gzip.decompress(base64.b64decode(item['data']));assert len(b)==item['bytes'] and hashlib.sha256(b).hexdigest()==item['sha256']\\n with (r/name).open('xb') as f:f.write(b);f.flush();os.fsync(f.fileno())\\n os.chmod(r/name,0o600)\\nassert hashlib.sha256((r/'NATIVE_PLAN.json').read_bytes()).hexdigest()==p['native_plan_sha256']\\nreceipt={'root':str(r),'native_plan_sha256':p['native_plan_sha256'],'files':[{k:v for k,v in x.items() if k!='data'}|{'path':n} for n,x in p['files'].items()]}\\n(r/'STAGE_RECEIPT.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\\\\n')\\nrun=subprocess.run(['/usr/bin/python3',str(r/'native_qualify.py'),str(r),p['native_plan_sha256']],timeout=165)\\nsys.exit(run.returncode)\"\n    ],\n    \"created_unix_ms\": 1796421993612,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a24318448c-e37d-b8e5\",\n    \"idempotency_key\": \"wsp-ndu-guarded-native-execution-successor-20261204-v2\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a24318448c-e37d-b8e5\",\n    \"request_digest\": \"5eae983372d4e97c42f021c1103ee04ac7709aaba9ecfd0ff70c9663065e3ded\",\n    \"request_fingerprint\": 6822557832250190204,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a24318448c-e37d-b8e5\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a24318448c-e37d-b8e5\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796421994940,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a24318448c-e37d-b8e5\",\n  \"launch_nonce\": \"c25f2a0a502a387ba1d1b534e82385b6\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 267,\n      \"stored\": 267\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a24318448c-e37d-b8e5\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22737461747573223a2022657865637574696f6e5f636f6d706c65746564222c20226e61746976655f7175616c6974795f7175616c6966696564223a20747275652c20224234395f726574656e74696f6e5f7175616c6966696564223a20747275652c20227461726765745f616374696f6e735f6d61746368223a20747275652c2022726573756c745f736861323536223a202266613332613239643336376665636162623966393165306537656334613662376334373432316331366638333237313065386362363031353438336132663462222c202277616c6c5f7365636f6e6473223a20302e343331353636383732393833323339362c20226572726f72223a206e756c6c7d0a\",\n    \"eof\": true,\n    \"next_offset\": 267,\n    \"offset\": 0,\n    \"size\": 267,\n    \"text\": \"{\\\"status\\\": \\\"execution_completed\\\", \\\"native_quality_qualified\\\": true, \\\"B49_retention_qualified\\\": true, \\\"target_actions_match\\\": true, \\\"result_sha256\\\": \\\"fa32a29d367fecabb9f91e0e7ec4a6b7c47421c16f832710e8cb6015483a2f4b\\\", \\\"wall_seconds\\\": 0.4315668729832396, \\\"error\\\": null}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}
