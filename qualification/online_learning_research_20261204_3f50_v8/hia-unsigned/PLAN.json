@@ -1,0 +1,81 @@
+{
+  "algorithm": "Validate exact word count and magnitudes first. Encode signed integers modulo 2^64. Use unsigned wrapping multiply/add to accumulate, recover sign and unsigned magnitude, divide magnitude by Q, restore sign modulo 2^64. Caller decodes i64 and applies the original row gate.",
+  "arithmetic_domain": {
+    "Q": 16777216,
+    "caller_range_gate": "abs(score)<=8Q, checked after each row before the next row",
+    "dimension": 64,
+    "input_bytes": 1032,
+    "input_words": 129,
+    "integer_word_bits": 64,
+    "maximum_abs_input_weight_bias": 134217728,
+    "output_bytes": 8,
+    "output_rounding": "one division of the whole signed numerator, truncated toward zero",
+    "row_numerator": "bias*Q + sum(weights[i]*features[i])"
+  },
+  "numeric_proof": "For every legal prefix j<=64, abs(bias*Q+sum_1^j w_i*x_i)<=(8+64*j)*Q^2<2^61. Modular arithmetic has a unique signed representative in this range. Magnitude division then sign restoration equals truncation toward zero.",
+  "own_check_budget": {
+    "gpu": false,
+    "implementation": "Python standard library, integers only",
+    "maximum_evaluated_row_width": 64,
+    "model_training": false,
+    "native_rust_or_hia": false,
+    "negative_inputs": 6,
+    "runs": 1,
+    "timeout_seconds": 30,
+    "valid_rows": 16
+  },
+  "predeclared_comparisons": [
+    "all valid cases: independent unbounded integer numerator and signed-truncation reference versus u64-word emulation; exact output bytes and row acceptance",
+    "all invalid cases: reject before any output write; retained sentinel unchanged",
+    "analytic boundary d=511 below signed64 bound and d=512 exceeds it; do not expand runtime profile"
+  ],
+  "purpose": "Prove a bounded unsigned-only arithmetic implementation of the existing 64D Q24 row; propose a three-buffer ABI without claiming HIA compilation, native execution or real caller integration.",
+  "rejected_cases": [
+    "128_words",
+    "130_words",
+    "positive_magnitude_M_plus_1",
+    "negative_magnitude_M_plus_1",
+    "negative_i64_min",
+    "word_outside_u64"
+  ],
+  "schema": "hepta.hia-unsigned-q24-row-proof-plan.v1",
+  "scope_limits": [
+    "no original HIA UNKNOWN operation reissued or replaced",
+    "unsigned source-algebra proposal does not prove actual compiler lowering/refinement",
+    "no permission or production adoption from numerical equality",
+    "original generic head dimensions up to4096 remain unchanged; this proposal covers64 only",
+    "caller retains original membership, encoder, generation, row order, error and action semantics",
+    "resource/cost benefit needs complete actual measurement including packing and invocation"
+  ],
+  "source_identities": {
+    "fixed_cell_head": {
+      "bytes": 11487,
+      "path": "/tmp/hepta-native-followup-3f50/hia-fixed-implementation-reachability-v1/source-113391/codex-rs/hepta-neuron/src/cell_head.rs",
+      "sha256": "2d61547d8d36cbb19a4972435c2a2ca4e070f43cf4069d91c249c436a42b26fd"
+    },
+    "selfhost_support": {
+      "bytes": 31336,
+      "path": "/tmp/hepta-native-followup-3f50/hia-fixed-implementation-reachability-v1/SELF_HOSTING_SUPPORT.json",
+      "sha256": "69202c3ecc52b0783cd3a73335c91d13adb50f1880390193e5278322c0e472ea"
+    }
+  },
+  "status": "FROZEN_BEFORE_OWN_CHECK",
+  "valid_cases": [
+    "zero",
+    "positive_bias_boundary",
+    "negative_bias_boundary",
+    "max_positive_numerator",
+    "max_negative_numerator",
+    "alternating_cancel",
+    "grouped_cancel",
+    "negative_nonintegral_quotient",
+    "negative_sub_quantum",
+    "positive_sub_quantum",
+    "sum_before_positive_truncation",
+    "sum_before_negative_truncation",
+    "fractional_cancel",
+    "just_above_positive_output_gate",
+    "just_below_negative_output_gate",
+    "mixed_signed_coordinates"
+  ]
+}

@@ -1,0 +1,20 @@
+--- UNSIGNED_Q24_ROW_PROOF.zh-CN.md
++++ UNSIGNED_Q24_ROW_PROOF_V2.zh-CN.md
+@@ -83,7 +83,7 @@
+ 
+ 对 word∈[0,U)，用 word<2⁶³ ? word : 0−wrap word 得 magnitude，要求 magnitude≤M。word=2⁶³ 代表 i64 最小值，所得 magnitude=2⁶³，因而拒绝，不会误认为合法小负数。
+ 
+-合同先验证精确 input/output extent 及全部 129 个 word 的幅度，再发布输出。类型、存活期及无别名要求须由实际 caller/runtime 和 HIA checker 满足；整数范围检查不能证明有效地址。
++合同先验证精确 input/output extent 及全部 129 个 word 的幅度，再发布输出。类型、存活期及无别名要求须由实际 caller/runtime 和 HIA checker 满足；caller 必须保证整个调用期间 input 无并发修改，不能在范围验证后换入另一组数。整数范围检查不能证明有效地址。
+ 
+ 有限 Python 核查额外含等于 2⁶⁴ 的伪 word，用来检查 emulator 的 pre-wire 表示门；它不能由合法 8 字节 wire 表示，不是实际 HIA parser 拒绝证据。
+ 
+@@ -95,7 +95,7 @@
+ | input | 精确 1,032 B；bias 0..7；64 个 weight 在 8..519；64 个 feature 在 520..1031 | caller 先通过原授权、binding、membership、generation、shape 门 |
+ | output | 精确 8 B，成功写 signed raw score 的模 2⁶⁴ 小端表示 | caller 解码 i64，立即执行该行 ±M 范围门 |
+ | workspace | caller 提供存活、私有、不重叠的 mutable allocation；草案算法不读写内容 | 零读取不等于零 runtime/RSS；最小 extent 需核实际 ABI |
+-| Core return | 提案 0=完整结果，1=extent 不符，2=输入幅度不符 | 与 runtime 高 32 位 ABI status 分开，尚未注册或实现 |
++| Core return | 提案 0=完整结果，1=extent 不符，2=输入幅度不符 | 文档 seed profile 的高 32 位 ABI status 与 Core u32 分开；successor 返回 zero-extended Core u32，新内核 decoding 尚待核实 |
+ 
+ 固定 self-hosted compiler 的 f0 另有成功返回 emitted image byte count 的程序合同，编译 workspace 要求 1 MiB。那是编译器程序的合同，不能照搬为此内核返回语义或 scratch 成本。
+ 

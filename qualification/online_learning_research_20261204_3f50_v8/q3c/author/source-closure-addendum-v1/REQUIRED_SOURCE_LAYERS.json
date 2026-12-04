@@ -1,0 +1,907 @@
+{
+  "actual_transport_caller": {
+    "actual_discovery_and_execution": "NOT_RUN_FOR_THIS_NEW_COMPOSITION",
+    "after": {
+      "bytes": 70778,
+      "git_blob": "1ce5c410042733a3263d9bd9279b9488e7945068",
+      "git_mode": "100644",
+      "sha256": "75631c4896f5bced5405c0ee745c2594a9a575fd79c9815a49f38735f80686b0"
+    },
+    "callee": "super::capture::exercise_ordered_finite_distinguishability",
+    "full_test_pass_cannot_be_inferred_from_index_file": true,
+    "layer": "C3 V2",
+    "line_in_exact_source": 1417,
+    "original_test_name": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+    "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+    "physical_mock_requests": 4,
+    "retention_is_not_external_holdout": true,
+    "retention_rows": 2,
+    "source_path": "/workspace/scratch/3f50abfcc071/neuron-dual-action-source-v1/stage-c3-prefmt-v2/source/codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+    "training_rows": 2
+  },
+  "all_layer_before_after_identity_checks": [
+    {
+      "after": {
+        "bytes": 70249,
+        "git_blob": "7633f06c39fe7d86865042efc35a7c79937eabbd",
+        "git_mode": "100644",
+        "sha256": "4cf42f4009dca481c37c03d43432c5e51e651fd44ef78d370e1892acd1758239"
+      },
+      "before": {
+        "bytes": 70197,
+        "git_blob": "0133e815d1950d409c89d2a1aa1efadd73d77430",
+        "git_mode": "100644",
+        "sha256": "67e4a25e498cb7dc3bf1173e18adc5b3d708fbd06b3d5714b0700bb90fa7f62a"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "D3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "previous_layer": "C2"
+    },
+    {
+      "after": {
+        "bytes": 65531,
+        "git_blob": "1a70b0b214391f579ba007548289f314d46fa7e3",
+        "git_mode": "100644",
+        "sha256": "b2a02d53aa17df097cd084556e8ff1cb28f9e7ea734d967b6d10df50b0a31fb8"
+      },
+      "before": {
+        "bytes": 65376,
+        "git_blob": "dd61977da65c99a2ca31a3bc5a46c6e43f0a514b",
+        "git_mode": "100644",
+        "sha256": "b3545a9e14e3b961c9b48154f81b14b7a1c1a24dc6c9b32aacc14443d9d71cfb"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "D3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "previous_layer": "C2"
+    },
+    {
+      "after": {
+        "bytes": 7184,
+        "git_blob": "a7e7f11336adcd07a2f3ba3ecbdde6e7802a630b",
+        "git_mode": "100644",
+        "sha256": "dac8a604e4ed9641861fd42ede3c0957c1016042d8e9ac79823f06a4e45ed9be"
+      },
+      "before": {
+        "bytes": 7173,
+        "git_blob": "509c04de480eb6d80808a673c462589dbcb156d7",
+        "git_mode": "100644",
+        "sha256": "2a023ec8b876fbd75f36bba0b3c76b07a6c4d2542dea4948442f286455c728de"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "D3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_material_tests.rs",
+      "previous_layer": "C2"
+    },
+    {
+      "after": {
+        "bytes": 16880,
+        "git_blob": "ee66e1c943d16cfcbb65b5c312e19354cd262a42",
+        "git_mode": "100644",
+        "sha256": "8be32f6c97cda3468c28efb518f4ef37b606a9502d1dad24ac0cf832c78add55"
+      },
+      "before": {
+        "bytes": 15637,
+        "git_blob": "4f4eb67c3355c8ff65130fc242d4975e380959bb",
+        "git_mode": "100644",
+        "sha256": "ab2f24869bbe1f852aeb637298ed907be180e60132b740ff5f72dfe69c28efd5"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "D3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training.rs",
+      "previous_layer": "C2"
+    },
+    {
+      "after": {
+        "bytes": 3881,
+        "git_blob": "07ccf785acc1b064e1fe3885bd2c8733076fa623",
+        "git_mode": "100644",
+        "sha256": "ede9d44550ee3db3c47842a6fa5b2c711a1cc2c4adbbdfaf9dd1104c749b268d"
+      },
+      "before": {
+        "bytes": 3767,
+        "git_blob": "203e7f7a7b5dfa6f5a646afc5cdcfbb798c43b55",
+        "git_mode": "100644",
+        "sha256": "4fa1d5bc8c39e49b3d6e15db798ddf2b4dbc4e5545003682e4078ca74f0ab311"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "D3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_authorization.rs",
+      "previous_layer": "C2"
+    },
+    {
+      "after": {
+        "bytes": 2374,
+        "git_blob": "b6903532d15628fccc4c6cbdd90883b76365b631",
+        "git_mode": "100644",
+        "sha256": "fbf566f0e21073fc946bab851354661a6d8fe53f6c33ca059afef61037de0463"
+      },
+      "before": null,
+      "exact_before_after_identity_checked": true,
+      "layer": "D3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_dual.rs",
+      "previous_layer": null
+    },
+    {
+      "after": {
+        "bytes": 11532,
+        "git_blob": "fb76e5bfeaddd3586eee9d4d55cbf83d4496d300",
+        "git_mode": "100644",
+        "sha256": "d1c26cb8bf48ca5ef76bd6c07c5cbaa6f1f6ce3dcb96b9e74e01834d5d8a0383"
+      },
+      "before": null,
+      "exact_before_after_identity_checked": true,
+      "layer": "D3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_dual_tests.rs",
+      "previous_layer": null
+    },
+    {
+      "after": {
+        "bytes": 11757,
+        "git_blob": "e7451af69e371b40c248be3be33a88d7d7828ea6",
+        "git_mode": "100644",
+        "sha256": "a17c3feb3401c2b6790cafd8cf82c3ed5c4688853b39456df6e3e2b6b2720c77"
+      },
+      "before": {
+        "bytes": 11711,
+        "git_blob": "b1c4857e9737df0930ecedd1ddc653f3e2a2cc9f",
+        "git_mode": "100644",
+        "sha256": "6e451f3343df358057e81236d5db2c9a77961ed01a5429e95fae4d8705014b24"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "D3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs",
+      "previous_layer": "C2"
+    },
+    {
+      "after": {
+        "bytes": 12251,
+        "git_blob": "ac0429f66c211d7ad939a2a680ee3b6f7bacf262",
+        "git_mode": "100644",
+        "sha256": "22b6313cc479fd1d9d2d0709ede7e02679531450d43c4d046fd273b127f22d61"
+      },
+      "before": {
+        "bytes": 11944,
+        "git_blob": "b3c0c1b48ec938a9b13be65afce98f199b651cc3",
+        "git_mode": "100644",
+        "sha256": "b551a0a793229da518ea42a97a8b4872ed68bbe148919f67505f33423953e5eb"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "D3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs",
+      "previous_layer": "C2"
+    },
+    {
+      "after": {
+        "bytes": 21046,
+        "git_blob": "c15a00a5e622697ed6ccc63a6ff93f8b3ca46dae",
+        "git_mode": "100644",
+        "sha256": "317055045f9a590f4b09d2dc48eda075717a7cbfa9810706758f62c1f71169fd"
+      },
+      "before": {
+        "bytes": 20991,
+        "git_blob": "b7017495087f06491a952399d7ba54bd4dd5041f",
+        "git_mode": "100644",
+        "sha256": "f5e0ab2fa5603a31e9fa669037d59c2fdedd30ae74a3abd756111fe894bfedae"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "D3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "previous_layer": "C2"
+    },
+    {
+      "after": {
+        "bytes": 70778,
+        "git_blob": "1ce5c410042733a3263d9bd9279b9488e7945068",
+        "git_mode": "100644",
+        "sha256": "75631c4896f5bced5405c0ee745c2594a9a575fd79c9815a49f38735f80686b0"
+      },
+      "before": {
+        "bytes": 65531,
+        "git_blob": "1a70b0b214391f579ba007548289f314d46fa7e3",
+        "git_mode": "100644",
+        "sha256": "b2a02d53aa17df097cd084556e8ff1cb28f9e7ea734d967b6d10df50b0a31fb8"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "C3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "previous_layer": "D3 V2"
+    },
+    {
+      "after": {
+        "bytes": 16809,
+        "git_blob": "9e5470a780093d461031c51b727b1b892abf2909",
+        "git_mode": "100644",
+        "sha256": "5a00a488914a468f1f3ec1e8ff412d7dcfeae5c5f987bb592e762038861a9988"
+      },
+      "before": null,
+      "exact_before_after_identity_checked": true,
+      "layer": "C3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_distinguishability_tests.rs",
+      "previous_layer": null
+    },
+    {
+      "after": {
+        "bytes": 17161,
+        "git_blob": "4e2833dbd57a5d743aad116db7456849bf749577",
+        "git_mode": "100644",
+        "sha256": "14078a83112fe7c28c45e0299cea8d873a976acd0e836edb0adcac20a4277854"
+      },
+      "before": {
+        "bytes": 17054,
+        "git_blob": "73f7917288d5cf95ec0a6310ac1cc7481d425359",
+        "git_mode": "100644",
+        "sha256": "7e003fdc93ff0a045a98106bf3950a00fbef04e491ed3a04b2a8aa2be737a07b"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "C3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_input.rs",
+      "previous_layer": "C2"
+    },
+    {
+      "after": {
+        "bytes": 21168,
+        "git_blob": "8e60dd55a58edc0a1f1cbc6e7cda005a87a90c19",
+        "git_mode": "100644",
+        "sha256": "caafe00058343f23942384671668059a20a3ef514dc37da4952ee5ba314c9ae9"
+      },
+      "before": {
+        "bytes": 21046,
+        "git_blob": "c15a00a5e622697ed6ccc63a6ff93f8b3ca46dae",
+        "git_mode": "100644",
+        "sha256": "317055045f9a590f4b09d2dc48eda075717a7cbfa9810706758f62c1f71169fd"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "C3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "previous_layer": "D3 V2"
+    },
+    {
+      "after": {
+        "bytes": 70459,
+        "git_blob": "23400a67c35de45f44994b9f1c952acde34f0964",
+        "git_mode": "100644",
+        "sha256": "6f08a0a239398b683bc40d6be3ef7550772f8d89bd1757be15a5d99d26cd9c45"
+      },
+      "before": {
+        "bytes": 70249,
+        "git_blob": "7633f06c39fe7d86865042efc35a7c79937eabbd",
+        "sha256": "4cf42f4009dca481c37c03d43432c5e51e651fd44ef78d370e1892acd1758239"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "previous_layer": "D3 V2"
+    },
+    {
+      "after": {
+        "bytes": 8844,
+        "git_blob": "8df63e8ad52b54ab0db63983d79d884a56c64ed6",
+        "git_mode": "100644",
+        "sha256": "7812b7d5798d0e2a9adfe5c40c436d9efebdee72bd8f887238173a664ec52e25"
+      },
+      "before": null,
+      "exact_before_after_identity_checked": true,
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_candidate_export.rs",
+      "previous_layer": null
+    },
+    {
+      "after": {
+        "bytes": 7045,
+        "git_blob": "b1a221d6ddbb6ad30c7773cc2245e6af8ebd7d3a",
+        "git_mode": "100644",
+        "sha256": "24b5c327609d07958f9d74e271a0f8927ab006b896ebe81c998a8d7dc8910b26"
+      },
+      "before": null,
+      "exact_before_after_identity_checked": true,
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_candidate_export_tests.rs",
+      "previous_layer": null
+    },
+    {
+      "after": {
+        "bytes": 8958,
+        "git_blob": "d3fcd91102a13f65548c416d97f42364187a231f",
+        "git_mode": "100644",
+        "sha256": "9d1b0878c31da0dd53934e8dae486ed66ea312d2249766231fe262ec21771c86"
+      },
+      "before": null,
+      "exact_before_after_identity_checked": true,
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_candidate_wire.rs",
+      "previous_layer": null
+    },
+    {
+      "after": {
+        "bytes": 21257,
+        "git_blob": "3a80c9c677292580ec740ae21201e6e6bab24c7b",
+        "git_mode": "100644",
+        "sha256": "246758973c84cccaf8eb0f1cc422a1ed5dba76973927ec81e2a31107d815a568"
+      },
+      "before": {
+        "bytes": 16809,
+        "git_blob": "9e5470a780093d461031c51b727b1b892abf2909",
+        "sha256": "5a00a488914a468f1f3ec1e8ff412d7dcfeae5c5f987bb592e762038861a9988"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_distinguishability_tests.rs",
+      "previous_layer": "C3 V2"
+    },
+    {
+      "after": {
+        "bytes": 17193,
+        "git_blob": "271d504c6da7ed40adde4f65db58bee4a4cb9b35",
+        "git_mode": "100644",
+        "sha256": "eb4da122e1c7492b2cac848aa965711ffe45bfa0420b591d7773ee81927f5ea8"
+      },
+      "before": {
+        "bytes": 16880,
+        "git_blob": "ee66e1c943d16cfcbb65b5c312e19354cd262a42",
+        "sha256": "8be32f6c97cda3468c28efb518f4ef37b606a9502d1dad24ac0cf832c78add55"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training.rs",
+      "previous_layer": "D3 V2"
+    },
+    {
+      "after": {
+        "bytes": 12485,
+        "git_blob": "21514ad70e5dad68715e29d329ec0b9db6fc07a7",
+        "git_mode": "100644",
+        "sha256": "e248e7c44860f12ae89a53d685384ec34ba974ecb51beb7ff6a89daba90d0f7e"
+      },
+      "before": {
+        "bytes": 11532,
+        "git_blob": "fb76e5bfeaddd3586eee9d4d55cbf83d4496d300",
+        "sha256": "d1c26cb8bf48ca5ef76bd6c07c5cbaa6f1f6ce3dcb96b9e74e01834d5d8a0383"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_dual_tests.rs",
+      "previous_layer": "D3 V2"
+    },
+    {
+      "after": {
+        "bytes": 12924,
+        "git_blob": "17e6c69fdde47ca41238093d1dbdbbbf3a512fe9",
+        "git_mode": "100644",
+        "sha256": "81085d8b37765662c94d4b6259c0305be86b278b0d305078085f8d33a61c4b19"
+      },
+      "before": {
+        "bytes": 11757,
+        "git_blob": "e7451af69e371b40c248be3be33a88d7d7828ea6",
+        "sha256": "a17c3feb3401c2b6790cafd8cf82c3ed5c4688853b39456df6e3e2b6b2720c77"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs",
+      "previous_layer": "D3 V2"
+    },
+    {
+      "after": {
+        "bytes": 9856,
+        "git_blob": "9de38927456ba192fce0106e9b7c9d862d648492",
+        "git_mode": "100644",
+        "sha256": "66081cf51ba3b0d1d391982b9960db17ac2fda53d10189e391de54df9038a5dc"
+      },
+      "before": {
+        "bytes": 9845,
+        "git_blob": "4201e371dc4357a6d784b907b59a10626e623162",
+        "sha256": "fa8bae0bae98eb0a5bee4510b311deed609c298aaf3dbbf6db0c2668a67cb95c"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_ordered_input.rs",
+      "previous_layer": "C2"
+    },
+    {
+      "after": {
+        "bytes": 21390,
+        "git_blob": "cb5379a41b19f8c6c3244f5857bced5883fff242",
+        "git_mode": "100644",
+        "sha256": "1cfcbcf492e2cd42d496e456df7d9e252ab787ad8001505296d96b5c7590904f"
+      },
+      "before": {
+        "bytes": 21168,
+        "git_blob": "8e60dd55a58edc0a1f1cbc6e7cda005a87a90c19",
+        "sha256": "caafe00058343f23942384671668059a20a3ef514dc37da4952ee5ba314c9ae9"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "previous_layer": "C3 V2"
+    },
+    {
+      "after": {
+        "bytes": 9060,
+        "git_blob": "a67c0a514a5cc3619b90981c7b035b63563b53f1",
+        "git_mode": "100644",
+        "sha256": "89ee517490919f216270fd3c15dc5c96522aabaf7cce70a65ae2b43d50611303"
+      },
+      "before": null,
+      "exact_before_after_identity_checked": true,
+      "layer": "Q3C V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_actual_handoff_tests.rs",
+      "previous_layer": null
+    },
+    {
+      "after": {
+        "bytes": 22085,
+        "git_blob": "4813af58ce4d822be754448b624782a66881a880",
+        "git_mode": "100644",
+        "sha256": "d90714295bb5fe2b8a436b12717f566854b2c073f17440938ea966e1ddfcc025"
+      },
+      "before": {
+        "bytes": 21257,
+        "git_blob": "3a80c9c677292580ec740ae21201e6e6bab24c7b",
+        "git_mode": "100644",
+        "sha256": "246758973c84cccaf8eb0f1cc422a1ed5dba76973927ec81e2a31107d815a568"
+      },
+      "exact_before_after_identity_checked": true,
+      "layer": "Q3C V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_distinguishability_tests.rs",
+      "previous_layer": "Q3A V1"
+    }
+  ],
+  "cargo_formatter_native_or_models_executed": false,
+  "complete_workspace_or_git_tree": false,
+  "inherited_independent_parent_fixtures": [
+    {
+      "after": {
+        "bytes": 17331,
+        "git_blob": "3b2698bdd75ed8b8c4c074ef5e0d50dfeb98f537",
+        "git_mode": "100644",
+        "sha256": "77dbda9b426e507b1660a47f22cc97a005824bd8d29ee78f3b32514af4f6cab2"
+      },
+      "c1_identity": {
+        "bytes": 17331,
+        "git_blob": "3b2698bdd75ed8b8c4c074ef5e0d50dfeb98f537",
+        "git_mode": "100644",
+        "sha256": "77dbda9b426e507b1660a47f22cc97a005824bd8d29ee78f3b32514af4f6cab2"
+      },
+      "c1_source_path": "/workspace/scratch/3f50abfcc071/ordered-utf8-profile-source-v1/source/codex-rs/hepta-infer-worker-host/src/native_cell_sample_tests.rs",
+      "layer": "C2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_sample_tests.rs",
+      "source_path": "/workspace/scratch/3f50abfcc071/ordered-utf8-training-c2-source-v1/source/codex-rs/hepta-infer-worker-host/src/native_cell_sample_tests.rs",
+      "whole_file_exact_c1": true
+    },
+    {
+      "after": {
+        "bytes": 10303,
+        "git_blob": "466af4f206f5c3ae1d475dd0f6c119d94726ac2c",
+        "git_mode": "100644",
+        "sha256": "21bf067d6274fbe1fa5cc0b7bd407bd3c5ea218e69508573990977b9ac874244"
+      },
+      "c1_identity": {
+        "bytes": 10303,
+        "git_blob": "466af4f206f5c3ae1d475dd0f6c119d94726ac2c",
+        "git_mode": "100644",
+        "sha256": "21bf067d6274fbe1fa5cc0b7bd407bd3c5ea218e69508573990977b9ac874244"
+      },
+      "c1_source_path": "/workspace/scratch/3f50abfcc071/ordered-utf8-profile-source-v1/source/codex-rs/hepta-infer-worker-host/src/native_ordered_input_tests.rs",
+      "layer": "C2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_ordered_input_tests.rs",
+      "source_path": "/workspace/scratch/3f50abfcc071/ordered-utf8-training-c2-source-v1/source/codex-rs/hepta-infer-worker-host/src/native_ordered_input_tests.rs",
+      "whole_file_exact_c1": true
+    }
+  ],
+  "inherited_paths_missing_from_original_local_11": [
+    "codex-rs/hepta-infer-worker-host/Cargo.toml",
+    "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_cell_input.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_cell_material_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_cell_sample_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_cell_training_authorization.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_cell_training_dual.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_cell_training_test_support.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_ordered_input_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_plain_replay.rs"
+  ],
+  "neuron_prerequisite": {
+    "all_selected_source_identities_read_back": true,
+    "do_not_copy_old_A_files_from_C2_composition": true,
+    "do_not_replace_current_worker_core_memory_or_workspace_lock_with_A_test_workspace": true,
+    "exact_original_package_commit": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+    "previous_failed_D_is_not_qualification": true,
+    "selected_overlay_count": 23,
+    "selected_overlay_manifest": {
+      "bytes": 17471,
+      "git_blob": "2248acd9606ac1d599c87b0bd844b622b20eeb0e",
+      "git_mode": "100644",
+      "sha256": "d2fcc01b9c7719d1237ee72b59bfa65a44462cca872150d6a60bb8032471646f"
+    },
+    "selected_overlay_manifest_path": "/tmp/hepta-native-followup-3f50/training-stage-d-five-width-author-format-readback-v1/FINAL_SOURCE_FREEZE.json",
+    "status": "SOURCE_ONLY_FORMATTED_NOT_COMPILED_NOT_RUN",
+    "whole_original_package_required": true
+  },
+  "original_q3c_local_composition": {
+    "bytes": 21701,
+    "git_blob": "e4f0562258ff331919cd6458f24aa2d82399e9d0",
+    "git_mode": "100644",
+    "path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3c-prefmt-v1/COMPOSITION_IDENTITIES.json",
+    "sha256": "4303464012f9e75c958a90aff4843945dfa847bc81d8da0123ef941530e96211"
+  },
+  "schema": "hepta-chain.q3c.required-selected-source-layers.v1",
+  "source_changes_by_this_addendum": 0,
+  "source_layers_in_order": [
+    {
+      "complete_workspace": false,
+      "layer": "C2",
+      "manifest": {
+        "bytes": 12703,
+        "git_blob": "da6e0afe2647ad7e4ccd4af7ba88afac1147855a",
+        "git_mode": "100644",
+        "sha256": "b2f15e6c1ad5bf5bf79f5d3cff206a2cab0db55a728ab261b937c8f710128707"
+      },
+      "manifest_path": "/workspace/scratch/3f50abfcc071/ordered-utf8-training-c2-source-v1/COMBINED_SOURCE_IDENTITIES.json",
+      "selected_worker_paths": [
+        "codex-rs/hepta-infer-worker-host/Cargo.toml",
+        "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_input.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_material_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_sample_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_training.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_training_authorization.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_training_test_support.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_ordered_input.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_ordered_input_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_plain_replay.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs"
+      ],
+      "worker_path_count": 15
+    },
+    {
+      "complete_workspace": false,
+      "layer": "D3 V2",
+      "manifest": {
+        "bytes": 8418,
+        "git_blob": "8ec365902b7a6a04e11c1bd43b102f5b6e213a4f",
+        "git_mode": "100644",
+        "sha256": "121c7ce662a8323447a0f6281e83e21ee99d8043d32de4d88ed279f8d034e050"
+      },
+      "manifest_path": "/workspace/scratch/3f50abfcc071/neuron-dual-action-source-v1/stage-d3-prefmt-v2/SOURCE_IDENTITIES.json",
+      "selected_worker_paths": [
+        "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_material_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_training.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_training_authorization.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_training_dual.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_training_dual_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs"
+      ],
+      "worker_path_count": 10
+    },
+    {
+      "complete_workspace": false,
+      "layer": "C3 V2",
+      "manifest": {
+        "bytes": 4575,
+        "git_blob": "7d66932b12986f39d92ca817801435366c4f1f17",
+        "git_mode": "100644",
+        "sha256": "03977c986c7328077e0603389c99613a23e615ca2365a3a3481f0cdeefc3367d"
+      },
+      "manifest_path": "/workspace/scratch/3f50abfcc071/neuron-dual-action-source-v1/stage-c3-prefmt-v2/SOURCE_IDENTITIES.json",
+      "selected_worker_paths": [
+        "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_distinguishability_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_input.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs"
+      ],
+      "worker_path_count": 4
+    },
+    {
+      "complete_workspace": false,
+      "layer": "Q3A V1",
+      "manifest": {
+        "bytes": 6161,
+        "git_blob": "19dbbd670af80a17782c062ca0dc7b742bbd7b0e",
+        "git_mode": "100644",
+        "sha256": "1842ff2c561407c447c103277d279ca5dce6a5d867262ced662ec1613a8f6984"
+      },
+      "manifest_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3a-prefmt-v1/SOURCE_IDENTITIES.json",
+      "selected_worker_paths": [
+        "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_candidate_export.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_candidate_export_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_candidate_wire.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_distinguishability_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_training.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_training_dual_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_ordered_input.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs"
+      ],
+      "worker_path_count": 10
+    },
+    {
+      "complete_workspace": false,
+      "layer": "Q3C V1",
+      "manifest": {
+        "bytes": 6449,
+        "git_blob": "d22af2d0517f61b288adc8d6deb737f56af921fa",
+        "git_mode": "100644",
+        "sha256": "afcd5d92d67140ce3a192fc0de79830cb40fde42d810f0c0ecb4f0c3a993307f"
+      },
+      "manifest_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3c-prefmt-v1/SOURCE_IDENTITIES.json",
+      "selected_worker_paths": [
+        "codex-rs/hepta-infer-worker-host/src/native_cell_actual_handoff_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_cell_distinguishability_tests.rs"
+      ],
+      "worker_path_count": 2
+    }
+  ],
+  "status": "SOURCE_ONLY_METADATA_READBACK_NO_MATERIALIZATION_NO_RUST_EXECUTION",
+  "unchanged_original_notes": {
+    "bytes": 11594,
+    "git_blob": "bd376c9f50cc1bf7f569c43f0f0c7e974d744993",
+    "git_mode": "100644",
+    "path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3c-prefmt-v1/IMPLEMENTATION_NOTES.zh-CN.md",
+    "sha256": "585c116593523f4397b09cba6c858d593588956c2b167ba38a0d00f685c266a6"
+  },
+  "whole_workspace_requirements": [
+    "Retain the sole native owner's exact final worker baseline and its core/material/Memory and original provider layers.",
+    "Review every overlap against the actual final worker source and preserve separately documented finishing fixes; do not infer whole-file compatibility from these selected manifests.",
+    "Replace the Neuron package only from the complete exact 113391 package plus the exact final A/D selected overlay; never substitute a sparse seven-file A view.",
+    "Apply the worker layer identities above in order, including the actual C3 four-request caller and its module declarations.",
+    "The inherited worker Cargo.toml includes the previously explicit Tokio sync feature; perform fresh actual graph and all original dependency/Bazel lock gates. No old Cargo.lock is supplied by this addendum.",
+    "Keep the Chain Q3B V5 complete selected layer and Q3C six-path overlay separate, on its independently verified full fixed parent.",
+    "Verify all new paths are actually absent in the fixed full parent before materialization; failed remote reads are not absence evidence.",
+    "Run original complete suites plus the mandatory current-run handoff before finalfix/finalfmt; no original skip or all-features contract is relaxed."
+  ],
+  "worker_selected_files": [
+    {
+      "after": {
+        "bytes": 1541,
+        "git_blob": "0c8413296fda80783e62512b4d39ee8c6a89cee5",
+        "git_mode": "100644",
+        "sha256": "dfa07f4702a1e19062d8c2924addc7a34a02bd69a255f32637a1d1760b3bba60"
+      },
+      "layer": "C2",
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "source_path": "/workspace/scratch/3f50abfcc071/ordered-utf8-training-c2-source-v1/source/codex-rs/hepta-infer-worker-host/Cargo.toml"
+    },
+    {
+      "after": {
+        "bytes": 70459,
+        "git_blob": "23400a67c35de45f44994b9f1c952acde34f0964",
+        "git_mode": "100644",
+        "sha256": "6f08a0a239398b683bc40d6be3ef7550772f8d89bd1757be15a5d99d26cd9c45"
+      },
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3a-prefmt-v1/source/codex-rs/hepta-infer-worker-host/src/native_app_server.rs"
+    },
+    {
+      "after": {
+        "bytes": 70778,
+        "git_blob": "1ce5c410042733a3263d9bd9279b9488e7945068",
+        "git_mode": "100644",
+        "sha256": "75631c4896f5bced5405c0ee745c2594a9a575fd79c9815a49f38735f80686b0"
+      },
+      "layer": "C3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "source_path": "/workspace/scratch/3f50abfcc071/neuron-dual-action-source-v1/stage-c3-prefmt-v2/source/codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs"
+    },
+    {
+      "after": {
+        "bytes": 9060,
+        "git_blob": "a67c0a514a5cc3619b90981c7b035b63563b53f1",
+        "git_mode": "100644",
+        "sha256": "89ee517490919f216270fd3c15dc5c96522aabaf7cce70a65ae2b43d50611303"
+      },
+      "layer": "Q3C V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_actual_handoff_tests.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3c-prefmt-v1/source/codex-rs/hepta-infer-worker-host/src/native_cell_actual_handoff_tests.rs"
+    },
+    {
+      "after": {
+        "bytes": 8844,
+        "git_blob": "8df63e8ad52b54ab0db63983d79d884a56c64ed6",
+        "git_mode": "100644",
+        "sha256": "7812b7d5798d0e2a9adfe5c40c436d9efebdee72bd8f887238173a664ec52e25"
+      },
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_candidate_export.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3a-prefmt-v1/source/codex-rs/hepta-infer-worker-host/src/native_cell_candidate_export.rs"
+    },
+    {
+      "after": {
+        "bytes": 7045,
+        "git_blob": "b1a221d6ddbb6ad30c7773cc2245e6af8ebd7d3a",
+        "git_mode": "100644",
+        "sha256": "24b5c327609d07958f9d74e271a0f8927ab006b896ebe81c998a8d7dc8910b26"
+      },
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_candidate_export_tests.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3a-prefmt-v1/source/codex-rs/hepta-infer-worker-host/src/native_cell_candidate_export_tests.rs"
+    },
+    {
+      "after": {
+        "bytes": 8958,
+        "git_blob": "d3fcd91102a13f65548c416d97f42364187a231f",
+        "git_mode": "100644",
+        "sha256": "9d1b0878c31da0dd53934e8dae486ed66ea312d2249766231fe262ec21771c86"
+      },
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_candidate_wire.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3a-prefmt-v1/source/codex-rs/hepta-infer-worker-host/src/native_cell_candidate_wire.rs"
+    },
+    {
+      "after": {
+        "bytes": 22085,
+        "git_blob": "4813af58ce4d822be754448b624782a66881a880",
+        "git_mode": "100644",
+        "sha256": "d90714295bb5fe2b8a436b12717f566854b2c073f17440938ea966e1ddfcc025"
+      },
+      "layer": "Q3C V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_distinguishability_tests.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3c-prefmt-v1/source/codex-rs/hepta-infer-worker-host/src/native_cell_distinguishability_tests.rs"
+    },
+    {
+      "after": {
+        "bytes": 17161,
+        "git_blob": "4e2833dbd57a5d743aad116db7456849bf749577",
+        "git_mode": "100644",
+        "sha256": "14078a83112fe7c28c45e0299cea8d873a976acd0e836edb0adcac20a4277854"
+      },
+      "layer": "C3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_input.rs",
+      "source_path": "/workspace/scratch/3f50abfcc071/neuron-dual-action-source-v1/stage-c3-prefmt-v2/source/codex-rs/hepta-infer-worker-host/src/native_cell_input.rs"
+    },
+    {
+      "after": {
+        "bytes": 7184,
+        "git_blob": "a7e7f11336adcd07a2f3ba3ecbdde6e7802a630b",
+        "git_mode": "100644",
+        "sha256": "dac8a604e4ed9641861fd42ede3c0957c1016042d8e9ac79823f06a4e45ed9be"
+      },
+      "layer": "D3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_material_tests.rs",
+      "source_path": "/workspace/scratch/3f50abfcc071/neuron-dual-action-source-v1/stage-d3-prefmt-v2/source/codex-rs/hepta-infer-worker-host/src/native_cell_material_tests.rs"
+    },
+    {
+      "after": {
+        "bytes": 17331,
+        "git_blob": "3b2698bdd75ed8b8c4c074ef5e0d50dfeb98f537",
+        "git_mode": "100644",
+        "sha256": "77dbda9b426e507b1660a47f22cc97a005824bd8d29ee78f3b32514af4f6cab2"
+      },
+      "layer": "C2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_sample_tests.rs",
+      "source_path": "/workspace/scratch/3f50abfcc071/ordered-utf8-training-c2-source-v1/source/codex-rs/hepta-infer-worker-host/src/native_cell_sample_tests.rs"
+    },
+    {
+      "after": {
+        "bytes": 17193,
+        "git_blob": "271d504c6da7ed40adde4f65db58bee4a4cb9b35",
+        "git_mode": "100644",
+        "sha256": "eb4da122e1c7492b2cac848aa965711ffe45bfa0420b591d7773ee81927f5ea8"
+      },
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3a-prefmt-v1/source/codex-rs/hepta-infer-worker-host/src/native_cell_training.rs"
+    },
+    {
+      "after": {
+        "bytes": 3881,
+        "git_blob": "07ccf785acc1b064e1fe3885bd2c8733076fa623",
+        "git_mode": "100644",
+        "sha256": "ede9d44550ee3db3c47842a6fa5b2c711a1cc2c4adbbdfaf9dd1104c749b268d"
+      },
+      "layer": "D3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_authorization.rs",
+      "source_path": "/workspace/scratch/3f50abfcc071/neuron-dual-action-source-v1/stage-d3-prefmt-v2/source/codex-rs/hepta-infer-worker-host/src/native_cell_training_authorization.rs"
+    },
+    {
+      "after": {
+        "bytes": 2374,
+        "git_blob": "b6903532d15628fccc4c6cbdd90883b76365b631",
+        "git_mode": "100644",
+        "sha256": "fbf566f0e21073fc946bab851354661a6d8fe53f6c33ca059afef61037de0463"
+      },
+      "layer": "D3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_dual.rs",
+      "source_path": "/workspace/scratch/3f50abfcc071/neuron-dual-action-source-v1/stage-d3-prefmt-v2/source/codex-rs/hepta-infer-worker-host/src/native_cell_training_dual.rs"
+    },
+    {
+      "after": {
+        "bytes": 12485,
+        "git_blob": "21514ad70e5dad68715e29d329ec0b9db6fc07a7",
+        "git_mode": "100644",
+        "sha256": "e248e7c44860f12ae89a53d685384ec34ba974ecb51beb7ff6a89daba90d0f7e"
+      },
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_dual_tests.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3a-prefmt-v1/source/codex-rs/hepta-infer-worker-host/src/native_cell_training_dual_tests.rs"
+    },
+    {
+      "after": {
+        "bytes": 12924,
+        "git_blob": "17e6c69fdde47ca41238093d1dbdbbbf3a512fe9",
+        "git_mode": "100644",
+        "sha256": "81085d8b37765662c94d4b6259c0305be86b278b0d305078085f8d33a61c4b19"
+      },
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3a-prefmt-v1/source/codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs"
+    },
+    {
+      "after": {
+        "bytes": 8887,
+        "git_blob": "aaaf2ec0b15803c86aa88836b1dc4ba5e2d2ac1a",
+        "git_mode": "100644",
+        "sha256": "1198dc08c51a2d3521d9b239d061729e4a3df29ef342d47e9450e0df022ca01d"
+      },
+      "layer": "C2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_test_support.rs",
+      "source_path": "/workspace/scratch/3f50abfcc071/ordered-utf8-training-c2-source-v1/source/codex-rs/hepta-infer-worker-host/src/native_cell_training_test_support.rs"
+    },
+    {
+      "after": {
+        "bytes": 12251,
+        "git_blob": "ac0429f66c211d7ad939a2a680ee3b6f7bacf262",
+        "git_mode": "100644",
+        "sha256": "22b6313cc479fd1d9d2d0709ede7e02679531450d43c4d046fd273b127f22d61"
+      },
+      "layer": "D3 V2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs",
+      "source_path": "/workspace/scratch/3f50abfcc071/neuron-dual-action-source-v1/stage-d3-prefmt-v2/source/codex-rs/hepta-infer-worker-host/src/native_cell_training_tests.rs"
+    },
+    {
+      "after": {
+        "bytes": 9856,
+        "git_blob": "9de38927456ba192fce0106e9b7c9d862d648492",
+        "git_mode": "100644",
+        "sha256": "66081cf51ba3b0d1d391982b9960db17ac2fda53d10189e391de54df9038a5dc"
+      },
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_ordered_input.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3a-prefmt-v1/source/codex-rs/hepta-infer-worker-host/src/native_ordered_input.rs"
+    },
+    {
+      "after": {
+        "bytes": 10303,
+        "git_blob": "466af4f206f5c3ae1d475dd0f6c119d94726ac2c",
+        "git_mode": "100644",
+        "sha256": "21bf067d6274fbe1fa5cc0b7bd407bd3c5ea218e69508573990977b9ac874244"
+      },
+      "layer": "C2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_ordered_input_tests.rs",
+      "source_path": "/workspace/scratch/3f50abfcc071/ordered-utf8-training-c2-source-v1/source/codex-rs/hepta-infer-worker-host/src/native_ordered_input_tests.rs"
+    },
+    {
+      "after": {
+        "bytes": 24218,
+        "git_blob": "61e2c9c04836483b9ad68324735f313d89ff2b05",
+        "git_mode": "100644",
+        "sha256": "53507142ac54b65643a3f999607bed078cc15d39af84d8a8588e6354659c4731"
+      },
+      "layer": "C2",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_plain_replay.rs",
+      "source_path": "/workspace/scratch/3f50abfcc071/ordered-utf8-training-c2-source-v1/source/codex-rs/hepta-infer-worker-host/src/native_plain_replay.rs"
+    },
+    {
+      "after": {
+        "bytes": 21390,
+        "git_blob": "cb5379a41b19f8c6c3244f5857bced5883fff242",
+        "git_mode": "100644",
+        "sha256": "1cfcbcf492e2cd42d496e456df7d9e252ab787ad8001505296d96b5c7590904f"
+      },
+      "layer": "Q3A V1",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3a-prefmt-v1/source/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs"
+    }
+  ],
+  "worker_selected_path_count": 22
+}

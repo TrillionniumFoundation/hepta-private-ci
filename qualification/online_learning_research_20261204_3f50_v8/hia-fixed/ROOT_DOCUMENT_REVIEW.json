@@ -1,0 +1,72 @@
+{
+  "compiler_implementation_bodies_read": false,
+  "fully_read": [
+    "SELF_HOSTING_GUIDE.md",
+    "SELF_HOSTING_SUPPORT.json",
+    "LOWERING_PROFILE.json",
+    "ORIGINAL_PROOF_EVIDENCE.json",
+    "REACHABILITY_AND_ROW_PORT_DESIGN.zh-CN.md",
+    "prior-report/HIA_TYPED_CIRCUIT_CONTRACT_V1.zh-CN.md",
+    "prior-report/HIA_TYPED_CIRCUIT_CONTRACT_V2.zh-CN.md",
+    "prior-report/V1_TO_V2.patch"
+  ],
+  "identities": {
+    "LOWERING_PROFILE.json": {
+      "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29",
+      "size": 582
+    },
+    "ORIGINAL_PROOF_EVIDENCE.json": {
+      "sha256": "9abb1e5a8f995ede0bce30edcc41f2f7514c17a695022b6cac8b04c809fa4be7",
+      "size": 3224
+    },
+    "REACHABILITY_AND_ROW_PORT_DESIGN.zh-CN.md": {
+      "sha256": "4e03b900019bbee3b7669ea4d17e48c623dd2ec656935f3af2a36527ac96fd7c",
+      "size": 16958
+    },
+    "SELF_HOSTING_GUIDE.md": {
+      "sha256": "dfd8a17190f3c134050030f5f90a425373d94ecd454894c77f88025fdaa174ae",
+      "size": 33427
+    },
+    "SELF_HOSTING_SUPPORT.json": {
+      "sha256": "69202c3ecc52b0783cd3a73335c91d13adb50f1880390193e5278322c0e472ea",
+      "size": 31336
+    },
+    "prior-report/HIA_TYPED_CIRCUIT_CONTRACT_V1.zh-CN.md": {
+      "sha256": "10f5043bda919dfe74a2eea6016ae47376efcda9fca0aab3350e2d05f9a76e39",
+      "size": 19872
+    },
+    "prior-report/HIA_TYPED_CIRCUIT_CONTRACT_V2.zh-CN.md": {
+      "sha256": "94811f2d4615981ffe881d42de17ca8b1ff51d3a21b9c3bb7bb78f53672bc473",
+      "size": 21193
+    },
+    "prior-report/V1_TO_V2.patch": {
+      "sha256": "38f55f0a08c7d6d7002f9d0287573419623099eb61a79819743dc07dfbbe36c6",
+      "size": 7799
+    }
+  },
+  "limits_verified": [
+    "profile support declaration is not execution evidence",
+    "bootstrap fixed point and finite witnesses are not compiler soundness/refinement proofs",
+    "caller supplies live disjoint private buffers; resource guards are not OS sandbox",
+    "direct lowering is fixed slots/registers/order with no profitability passes",
+    "actual retained proof is exact Core admission only"
+  ],
+  "material_corrections": [
+    "SharedFeatureBatchV1 is the actual type",
+    "direct self_hosted=false does not describe independent selfhost v9 profile",
+    "selfhost f0 uses readbuf/mutbuf/mutbuf and scalar u32 result; private functions at most16 parameters; unsigned subset excludes native signed types",
+    "per-row original range check stops before following rows",
+    "new external unknown execution cannot be recast as ordinary pure-Rust arithmetic rejection"
+  ],
+  "new_runtime_or_native_execution": false,
+  "old_unknown_jobs_reclassified": false,
+  "remaining": [
+    "published immutable source locators or authorized installation root for exact compiler/runtime implementation bodies",
+    "reconcile original HIA unknown operations under original identities",
+    "source-bound row lowering/refinement and complete real caller/lease/error lifecycle",
+    "whole-cost actual qualified measurements"
+  ],
+  "result": "READ_SOURCE_IDENTITIES_AND_CORRECTED_PROFILE_DESIGN_ACCEPTED_WITH_IMPLEMENTATION_AND_NATIVE_GAPS",
+  "schema": "hepta.hia-fixed-implementation-root-document-review.v1",
+  "v1_to_v2_exact_delta_reconstructed": true
+}

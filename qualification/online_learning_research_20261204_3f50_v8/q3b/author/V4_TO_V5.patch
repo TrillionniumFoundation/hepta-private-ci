@@ -1,0 +1,119 @@
+--- a/docs/development/specs/pon/LOCAL_Q24_SELECTED_READOUT_V1.md
++++ b/docs/development/specs/pon/LOCAL_Q24_SELECTED_READOUT_V1.md
+@@ -149,11 +149,15 @@
+ via `renameatx_np(RENAME_EXCL)`. Other platforms refuse this new command before
+ opening the owner or writable cache. The original commands are unchanged.
+ Runtime kernel/filesystem refusal has no replacing-rename or hard-link fallback.
+-Canonical output basenames beginning `.trnm-q24-` in any ASCII letter case are
+-reserved and rejected by raw Unix filename bytes before any cache write and
+-again inside the installer.
++Canonical output basenames must be nonempty ASCII letters, digits, dot,
++underscore or hyphen. Within this narrow spelling profile, basenames beginning
++`.trnm-q24-` in any ASCII letter case are reserved. Both checks use raw Unix
++filename bytes before any cache write and again inside the installer.
+ The internal generator uses this same prefix, so canonical and temporary names
+ cannot coincide; no PID/counter secrecy is assumed.
++This restriction applies only to the new output basename, not parent directory
++names, ordinary input text, model payloads or other commands. It avoids relying
++on Unicode normalization/ignorable-character tables for filesystem equality.
+ 
+ A new 0600 temporary is written and synced before the no-replace rename, using
+ relative filenames and the already opened parent directory descriptor. A successful
+@@ -176,9 +180,11 @@
+ an injected post-rename/pre-ACK error, refusal to overwrite an existing target,
+ and unchanged rejection of an explicitly constructed V1 double-link state.
+ The reserved-name controls additionally exercise the real installer with both
+-an exact generated-name form, its uppercase variant and a non-UTF-8 basename,
+-and the actual CLI with
+-unchanged cache row counts and owner snapshot after early refusal.
++an exact generated-name form, its uppercase variant, a non-UTF-8 basename and
++non-ASCII characters before/inside the prefix. The actual CLI controls assert
++unchanged cache row counts and owner snapshot after reserved/non-ASCII refusal.
++These are spelling-profile tests, not an assertion that a particular Unicode
++codepoint was reproduced as an alias on the test host's filesystem.
+ 
+ Successful output includes the historical selected cut, candidate commitment,
+ export checksum and untrusted metadata hash. The original `use_authority`,
+--- a/trillionnium/crates/trnm-data-availability/src/bin/support/cell_q24_candidate_command.rs
++++ b/trillionnium/crates/trnm-data-availability/src/bin/support/cell_q24_candidate_command.rs
+@@ -96,10 +96,16 @@
+     use std::os::unix::ffi::OsStrExt;
+     if !path.is_absolute() { return Err(invalid("absolute Q24 candidate output required")); }
+     let name = path.file_name().ok_or_else(|| invalid("Q24 output filename required"))?;
+-    // Keep canonical outputs disjoint from every possible internal temporary name,
+-    // including non-UTF-8 basenames and ASCII case variants on case-insensitive
+-    // directories. PID/counter unpredictability is not a boundary.
+-    if name.as_bytes().get(..TEMPORARY_PREFIX.len())
++    let bytes = name.as_bytes();
++    // Explicitly narrow only the output basename. Do not attempt filesystem
++    // Unicode normalization or treat ignorable characters as distinct names.
++    if bytes.is_empty() || !bytes.iter().all(|byte| byte.is_ascii_alphanumeric()
++        || matches!(*byte, b'.' | b'_' | b'-')) {
++        return Err(invalid("Q24 candidate output filename must be safe ASCII"));
++    }
++    // Keep canonical outputs disjoint from internal names and their ASCII case
++    // variants. PID/counter unpredictability is not a boundary.
++    if bytes.get(..TEMPORARY_PREFIX.len())
+         .is_some_and(|prefix| prefix.eq_ignore_ascii_case(TEMPORARY_PREFIX.as_bytes())) {
+         return Err(invalid("Q24 candidate output filename is reserved"));
+     }
+--- a/trillionnium/crates/trnm-data-availability/src/bin/support/cell_q24_candidate_output_tests.rs
++++ b/trillionnium/crates/trnm-data-availability/src/bin/support/cell_q24_candidate_output_tests.rs
+@@ -89,10 +89,19 @@
+     let exact_generated_form = OsString::from(format!(".trnm-q24-{}-0.partial", std::process::id()));
+     let case_variant = OsString::from(format!(".TRNM-Q24-{}-0.PARTIAL", std::process::id()));
+     let non_utf8 = OsString::from_vec(b".trnm-q24-\xff.partial".to_vec());
+-    for name in [exact_generated_form, case_variant, non_utf8] {
++    // These test the narrow spelling contract, not any host's Unicode folding table.
++    let non_ascii_prefix = OsString::from("\u{200B}.trnm-q24-output.partial");
++    let non_ascii_middle = OsString::from(".trnm-\u{200B}q24-output.partial");
++    for (name, message) in [
++        (exact_generated_form, "Q24 candidate output filename is reserved"),
++        (case_variant, "Q24 candidate output filename is reserved"),
++        (non_utf8, "Q24 candidate output filename must be safe ASCII"),
++        (non_ascii_prefix, "Q24 candidate output filename must be safe ASCII"),
++        (non_ascii_middle, "Q24 candidate output filename must be safe ASCII"),
++    ] {
+         let output = parent.join(name);
+         let error = install_output(&output, b"must never become visible", deadline()).unwrap_err();
+-        assert!(error.to_string().contains("Q24 candidate output filename is reserved"));
++        assert!(error.to_string().contains(message));
+         assert!(!output.exists());
+         assert_eq!(fs::read_dir(&parent).unwrap().count(), 0);
+     }
+--- a/trillionnium/crates/trnm-data-availability/src/bin/trnm-cell-adoption.rs
++++ b/trillionnium/crates/trnm-data-availability/src/bin/trnm-cell-adoption.rs
+@@ -54,8 +54,9 @@
+ Candidate output installation requires Linux GNU or macOS and filesystem support
+ for atomic no-replace rename. Other platforms refuse before writable cache open;
+ runtime unsupported/error has no hard-link or replacing-rename fallback.
+-Output basenames beginning .trnm-q24- in any ASCII letter case are reserved for
+-internal temporaries and refused before cache writes.
++Output basenames use only ASCII letters, digits, dot, underscore or hyphen;
++the .trnm-q24- prefix in any ASCII letter case is reserved for internal temporaries.
++Invalid basenames refuse before cache writes. Directory and payload UTF-8 is unchanged.
+ Successful preparation grants no ModelUpdate, source-history proof or later use.
+ No command changes the policy, software, consensus, fees or Root; no command grants
+ FinalUse, authenticates an evaluator, confirms a chain event or proves model quality.";
+--- a/trillionnium/crates/trnm-data-availability/tests/support/q24_candidate_cli.rs
++++ b/trillionnium/crates/trnm-data-availability/tests/support/q24_candidate_cli.rs
+@@ -178,9 +178,14 @@
+     let mut f = Candidate::new();
+     let selected = f.cli.adopted();
+     let before = f.status(&selected); let counts = f.counts();
+-    f.output = f.cli.data._directory.path().join(".trnm-q24-operator-name.partial");
+-    bad(&mut f.command(&selected, &selected), "Q24 candidate output filename is reserved");
+-    assert_eq!(f.counts(), counts);
+-    assert_eq!(f.status(&selected)["snapshot"], before["snapshot"]);
+-    assert!(!f.output.exists());
++    for (name, message) in [
++        (".trnm-q24-operator-name.partial", "Q24 candidate output filename is reserved"),
++        ("\u{200B}.trnm-q24-operator-name.partial", "Q24 candidate output filename must be safe ASCII"),
++    ] {
++        f.output = f.cli.data._directory.path().join(name);
++        bad(&mut f.command(&selected, &selected), message);
++        assert_eq!(f.counts(), counts);
++        assert_eq!(f.status(&selected)["snapshot"], before["snapshot"]);
++        assert!(!f.output.exists());
++    }
+ }

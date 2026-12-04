@@ -1,0 +1,18 @@
+--- STATISTICAL_UTILITY_ACCEPTANCE_V2.zh-CN.md
++++ STATISTICAL_UTILITY_ACCEPTANCE_V3.zh-CN.md
+@@ -176,12 +176,12 @@
+ 
+ M=1,000 行只是展示增长成本。原源码有有限 candidate/round 或 local journal 容量，本报告没有授权扩大那些上限。固定原生 public retrospective tasks 的全量有限比较无需支付此随机推断样本数，但也没有由此获得未来分布保证。
+ 
+-设每次父、候选和 K 个 controls 的成本为 C_P、C_Cj、C_k，真实单元评分成本为 C_V，多个候选共用同一挑战集时，总工作近似
++设每次父、候选和 K 个 controls 的执行成本为 C_P、C_Cj、C_k。C_V 是一个挑战上对这里列出的全部臂与 controls 进行独立联合评分的成本，C_score 是所有挑战的实际评分总成本；若各挑战评分成本均为 C_V，则 C_score=nC_V。不能复用评分时按真实调用相加，下面不再另外加一遍 C_V。多个候选共用同一挑战集时，总工作近似
+ 
+ \[
+ C_{register}+C_{sample}+C_{load}
+-n\!\left(C_P+\sum_{j=1}^M C_{Cj}+\sum_{k=1}^K C_k\right)
+-C_{score}+C_{proof/replay}+C_{journal}+C_{review}.
+++ n\!\left(C_P+\sum_{j=1}^M C_{Cj}+\sum_{k=1}^K C_k\right)
+++ C_{score}+C_{proof/replay}+C_{journal}+C_{review}.
+ \]
+ 
+ 只有实际缓存语义与输入/随机源完全匹配，parent/control 的工作才可共享。权重驻留、文本生成长度、工具副作用、数据读取、commit/prove/replay、通信和争议处理都需实际计量。CPU 总工作不能直接除以机器数当 wall time；更多用户提供吞吐容量也不能缩小统计误差。若每次模型执行很便宜，标签取得与独立评分反而可能是主要成本。

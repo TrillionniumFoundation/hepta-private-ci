@@ -1,0 +1,113 @@
+{
+  "schema": "local-memory-transport-independent-read-scope-v1",
+  "reviewer": "/root/chain_audit",
+  "status": "STATIC_MATHEMATICAL_AND_PRIMARY_DOCUMENT_REVIEW_ONLY",
+  "sources": [
+    {
+      "path": "/tmp/hepta-native-followup-3f50/local-memory-circuit-transport-v1/LOCAL_MEMORY_AND_CIRCUIT.zh-CN.md",
+      "bytes": 19952,
+      "sha256": "0b0d5720a4d13e2aff2112311f91fd299f98e82489ba0158f1785b33eff88bda",
+      "read_scope": "complete textual body",
+      "execution_by_reviewer": false
+    },
+    {
+      "path": "/tmp/hepta-native-followup-3f50/local-memory-circuit-transport-v1/PLAN.json",
+      "bytes": 2474,
+      "sha256": "15a641fa98c46701bb71b71e9f24dd162f428d3fb224213d915255cb652baa14",
+      "read_scope": "complete textual body",
+      "execution_by_reviewer": false
+    },
+    {
+      "path": "/tmp/hepta-native-followup-3f50/local-memory-circuit-transport-v1/check_transport.py",
+      "bytes": 9888,
+      "sha256": "96751114d10b961e002514737d6209d1d7b2e047bee5dec56ebc3a64735fbf14",
+      "read_scope": "complete textual body",
+      "execution_by_reviewer": false
+    },
+    {
+      "path": "/tmp/hepta-native-followup-3f50/local-memory-circuit-transport-v1/RESULT.json",
+      "bytes": 5673,
+      "sha256": "60722e073360f63f3281c55121cc49f13afe1ce51e2340fb6529df36583770e4",
+      "read_scope": "complete textual body",
+      "execution_by_reviewer": false
+    }
+  ],
+  "result_plan_and_source_hashes_match": true,
+  "predeclared_cases": [
+    "RLS after three fixed key/value writes equals direct regularized normal equations",
+    "Invertible 2D input-basis transport with transformed prior preserves exact predictions and refit state",
+    "Keeping an isotropic prior after nonorthogonal feature rescaling requires a different refit; explicit one-dimensional objective gap",
+    "Orthogonal basis transport preserves an isotropic prior",
+    "Old affine sufficient statistics and target-square sum cannot recover a new nonlinear-feature fit; three-point opposite residual targets",
+    "One-step stale scalar quadratic gradient has stability interval (0,1) versus (0,2) without delay; exact companion determinant/discriminant at 3/2",
+    "Two-layer identity-network local target update can raise end-to-end target loss; generic implication counterexample, not reproduction or criticism of a paper algorithm"
+  ],
+  "arithmetic_script_rerun": false,
+  "third_party_native_model_or_project_execution": false,
+  "timing_scope": "Result and author report retain elapsed_seconds=0.00254709500586614. Reviewer did not reproduce execution timing, run count or pre-check freeze chronology.",
+  "primary_sources": [
+    {
+      "name": "DeltaNet-PC",
+      "url": "https://arxiv.org/pdf/2610.15185v1",
+      "pages": 32,
+      "read_scope": [
+        "paper beginning and RLS/parameter-learning §§2–3, through p5",
+        "D.4 around p25–27: subset protocol, fixed-codebook control, Table6, local gradients",
+        "G pp28–29: complete Table9, operation and wall-clock paragraphs"
+      ],
+      "refs": [
+        "turn424748520view0",
+        "turn130230916view0",
+        "turn130230916view1"
+      ],
+      "full_paper_read_claimed": false
+    },
+    {
+      "name": "End-to-End Test-Time Training for Long Context",
+      "url": "https://test-time-training.github.io/e2e.pdf",
+      "pages": 29,
+      "read_scope": [
+        "§§2.1–2.2 inner next-token loss and outer gradient-through-gradient",
+        "§3.7 Figure8 and training-latency/checkpoint discussion"
+      ],
+      "refs": [
+        "turn130230916view2",
+        "turn110810251view3"
+      ],
+      "full_paper_read_claimed": false
+    },
+    {
+      "name": "Titans",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/a4ca07aa108036f80cbb5b82285fd4b1-Paper-Conference.pdf",
+      "pages": 38,
+      "read_scope": [
+        "§§2.1–2.2 memory gradient/momentum/decay, associative objective, outer parameters and beginning of chunk condition"
+      ],
+      "refs": [
+        "turn402215643view1",
+        "turn165926626view2"
+      ],
+      "full_paper_read_claimed": false
+    },
+    {
+      "name": "DeltaTTT",
+      "url": "https://arxiv.org/html/2610.08553v1",
+      "read_scope": [
+        "initial methods and serial/parallel discussion",
+        "§5.1 and Appendix C optimizer configuration",
+        "Appendix A Eq13 and Algorithms1–2"
+      ],
+      "refs": [
+        "turn402215643view0",
+        "turn165926626view0",
+        "turn165926626view1"
+      ],
+      "full_paper_read_claimed": false
+    }
+  ],
+  "notes": [
+    "Primary retrieval produced full-source indexes but reviewer only claims the displayed and read ranges above.",
+    "No full paper PDF or full paper text is copied into this review bundle.",
+    "E2 actual cost addendum filename is COST_PRECISION_ADDENDUM.zh-CN.md, not .json."
+  ]
+}

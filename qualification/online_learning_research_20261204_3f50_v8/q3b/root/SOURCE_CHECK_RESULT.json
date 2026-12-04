@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.q24-q3b-root-source-check.v5",
+  "result": "EXACT_SOURCE_RECONSTRUCTION_ONLY",
+  "manifest_sha256": "5e7617d7e99c5cf816e078320dd9b6268a1d3ba889bdd8c3c4d99dfcc9b0bc89",
+  "patches": [
+    {
+      "filename": "SOURCE_DIFF.patch",
+      "added": 1127,
+      "removed": 23,
+      "sha256": "dd524b48553ebd13d3915def35fa4e398259d2ab037454f5cc33cea78a49c6ff"
+    },
+    {
+      "filename": "FULL_SOURCE_DIFF.patch",
+      "added": 2311,
+      "removed": 2,
+      "sha256": "44d03da9e8eed261ffac71d2af352530c8484b33d677e6fea3dd829fb3ac96ca"
+    }
+  ],
+  "stage_source_files": 14,
+  "complete_composed_source_files": 18,
+  "eight_baseline_copies_equal_retained_originals": true,
+  "original_cli_bodies_identical": [
+    "fn observe(",
+    "fn decide(",
+    "fn retain_proposal(",
+    "fn verify(",
+    "fn observe_q24(",
+    "impl Common {",
+    "fn read_operator_file(",
+    "fn check_operator_parent(",
+    "fn check_operator_metadata(",
+    "fn check_operator_identity(",
+    "fn output(",
+    "fn arguments(",
+    "impl<'a> Args<'a> {"
+  ],
+  "original_owner_guard_body_identical": true,
+  "producer_consumer_metadata_field_order_identical": true,
+  "new_test_definitions": [
+    "real_cli_candidate_preparation_requires_separate_observation_and_explicit_adoption",
+    "real_cli_candidate_rejects_recomputed_wrong_parents_bindings_and_frozen_outputs",
+    "real_cli_candidate_keeps_private_files_cache_limits_and_create_only_output",
+    "real_cli_candidate_preserves_actual_protected_base_and_current_read_budgets",
+    "real_cli_candidate_rejects_reserved_output_before_cache_writes"
+  ],
+  "new_bin_unit_definitions": [
+    "late_output_error_keeps_single_link_bytes_for_exact_retry",
+    "no_replace_syscall_preserves_existing_target_and_old_double_links_refuse",
+    "reserved_output_namespace_refuses_before_any_file_creation"
+  ],
+  "v2_unchanged_paths": [
+    "trillionnium/crates/trnm-data-availability/src/cell.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/adoption/store.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/q24_readout.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/q24_readout/candidate.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/q24_readout/candidate_wire.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/q24_readout/codec.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/q24_readout/selected.rs",
+    "trillionnium/crates/trnm-data-availability/tests/cell_q24_cli.rs",
+    "trillionnium/crates/trnm-data-availability/tests/support/q24_candidate_wire.rs"
+  ],
+  "old_four_integration_and_two_bin_unit_bodies_unchanged": true,
+  "native_execution": false,
+  "qualification": "SOURCE_CONTROL_ACCEPTED_ONLY: no-replace rename and safe ASCII output basename; original V1/V2/V4 holds retained, native execution still required",
+  "complete_training_or_cross_repository_history_claimed": false
+}

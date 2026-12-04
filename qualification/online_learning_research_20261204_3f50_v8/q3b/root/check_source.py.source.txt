@@ -1,0 +1,117 @@
+"""Read-only identity and zero-offset patch checks; no Rust execution."""
+import ast
+import hashlib
+import json
+from pathlib import Path
+import re
+
+root = Path('/tmp/hepta-native-followup-3f50')
+base = root / 'chain-q24-q3-source-v1/stage-q3b-prefmt-v5'
+helper = root / 'neuron-dual-action-d2b-root-review-v1/check_source.py'
+nodes = [n for n in ast.parse(helper.read_text()).body if isinstance(n, ast.FunctionDef) and n.name in {'identity', 'block', 'apply_section'}]
+assert len(nodes) == 3
+exec(compile(ast.Module(body=nodes, type_ignores=[]), 'reviewed_exact_patch_helpers', 'exec'))
+raw = (base / 'SOURCE_IDENTITIES.json').read_bytes()
+assert hashlib.sha256(raw).hexdigest() == '5e7617d7e99c5cf816e078320dd9b6268a1d3ba889bdd8c3c4d99dfcc9b0bc89'
+manifest = json.loads(raw)
+composition = json.loads((base / 'COMPOSITION_IDENTITIES.json').read_bytes())
+assert len(manifest['files']) == 14 and len(composition['files']) == 18
+for row in json.loads((base / 'BASELINE.json').read_bytes())['sources']:
+    actual = Path(row['source']).read_bytes()
+    assert (base / 'original' / row['path']).read_bytes() == actual
+    for k in ('bytes', 'sha256', 'git_blob'):
+        assert identity(actual)[k] == row[k]
+for row in manifest['files']:
+    data = (base / 'source' / row['path']).read_bytes()
+    assert identity(data) == row['after']
+    for folder in ('composed-source', 'reconstructed', 'reconstructed-full'):
+        assert (base / folder / row['path']).read_bytes() == data
+for row in composition['files']:
+    data = (base / 'composed-source' / row['path']).read_bytes()
+    assert identity(data) == row['after']
+    assert (base / 'reconstructed-full' / row['path']).read_bytes() == data
+checks = []
+for filename, rows, folder, expected in [
+    ('SOURCE_DIFF.patch', manifest['files'], 'original', manifest['patch']),
+    ('FULL_SOURCE_DIFF.patch', composition['files'], 'fixed-original', composition['full_patch']),
+]:
+    patch = (base / filename).read_bytes()
+    assert identity(patch) == expected
+    lines = patch.decode().splitlines(keepends=True)
+    cursor = added = removed = 0
+    for row in rows:
+        name, before = row['path'], row['before']
+        old = (base / folder / name).read_bytes() if before else b''
+        if before:
+            assert identity(old) == before
+        assert lines[cursor] == ('--- a/' + name + '\n' if before else '--- /dev/null\n')
+        assert lines[cursor + 1] == '+++ b/' + name + '\n'
+        start = cursor + 2
+        cursor = start
+        while cursor < len(lines) and not lines[cursor].startswith('--- '):
+            cursor += 1
+        value, plus, minus = apply_section(old.decode(), lines[start:cursor])
+        assert value.encode() == (base / 'composed-source' / name).read_bytes()
+        added += plus
+        removed += minus
+    assert cursor == len(lines)
+    if filename == 'SOURCE_DIFF.patch':
+        assert (added, removed) == (1127, 23)
+    checks.append({'filename': filename, 'added': added, 'removed': removed, 'sha256': expected['sha256']})
+
+cli = 'trillionnium/crates/trnm-data-availability/src/bin/trnm-cell-adoption.rs'
+old, new = (base / 'original' / cli).read_text(), (base / 'source' / cli).read_text()
+markers = ['fn observe(', 'fn decide(', 'fn retain_proposal(', 'fn verify(', 'fn observe_q24(',
+           'impl Common {', 'fn read_operator_file(', 'fn check_operator_parent(',
+           'fn check_operator_metadata(', 'fn check_operator_identity(', 'fn output(',
+           'fn arguments(', "impl<'a> Args<'a> {"]
+for marker in markers:
+    assert block(old, marker) == block(new, marker), marker
+store = 'trillionnium/crates/trnm-data-availability/src/cell/adoption/store.rs'
+assert block((base / 'original' / store).read_text(), 'fn with_selected_manifest_guard') == block((base / 'source' / store).read_text(), 'fn with_selected_manifest_guard')
+wire_a = root / 'chain-q24-q3-source-v1/stage-q3a-prefmt-v1/source/codex-rs/hepta-infer-worker-host/src/native_cell_candidate_wire.rs'
+wire_b = base / 'source/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/candidate_wire.rs'
+fields = lambda s, n: re.findall(r'^\s*(\w+):', block(s, 'struct ' + n).split('{', 1)[1], re.M)
+for name in ('Metadata', 'HistoricalAuthorization'):
+    assert fields(wire_a.read_text(), name) == fields(wire_b.read_text(), name)
+tests = (base / 'source/trillionnium/crates/trnm-data-availability/tests/support/q24_candidate_cli.rs').read_text()
+names = re.findall(r'#\[test\]\s*fn (\w+)\(', tests)
+assert ['candidate::' + n for n in names] == manifest['declared_new_tests'] and len(names) == 5
+old_v2 = root / 'chain-q24-q3-source-v1/stage-q3b-prefmt-v2'
+old_manifest = json.loads((old_v2 / 'SOURCE_IDENTITIES.json').read_bytes())
+unchanged_paths = []
+for row in old_manifest['files']:
+    name = row['path']
+    if (old_v2 / 'source' / name).read_bytes() == (base / 'source' / name).read_bytes():
+        unchanged_paths.append(name)
+assert len(unchanged_paths) == 9
+assert all(row['path'] in unchanged_paths for row in old_manifest['files'] if '/src/cell' in row['path'])
+helper_path = 'trillionnium/crates/trnm-data-availability/src/bin/support/cell_q24_candidate_command.rs'
+old_helper, new_helper = (old_v2 / 'source' / helper_path).read_text(), (base / 'source' / helper_path).read_text()
+for marker in ('fn require_output_platform(', 'fn rename_output_noreplace('):
+    assert block(old_helper, marker) == block(new_helper, marker)
+unit_path = 'trillionnium/crates/trnm-data-availability/src/bin/support/cell_q24_candidate_output_tests.rs'
+old_units, new_units = (old_v2 / 'source' / unit_path).read_text(), (base / 'source' / unit_path).read_text()
+assert new_units.startswith(old_units)
+old_tests = (old_v2 / 'source/trillionnium/crates/trnm-data-availability/tests/support/q24_candidate_cli.rs').read_text()
+assert tests.startswith(old_tests)
+for marker in ('fn prepare(', 'fn install_output('):
+    assert 'validate_output_path(' in block(new_helper, marker)
+unit_names = re.findall(r'#\[test\]\s*fn (\w+)\(', new_units)
+assert ['unix::candidate::output_tests::' + name for name in unit_names] == manifest['declared_new_bin_unit_tests']
+assert len(unit_names) == 3
+
+result = {'schema': 'hepta.q24-q3b-root-source-check.v5', 'result': 'EXACT_SOURCE_RECONSTRUCTION_ONLY',
+          'manifest_sha256': hashlib.sha256(raw).hexdigest(), 'patches': checks,
+          'stage_source_files': 14, 'complete_composed_source_files': 18,
+          'eight_baseline_copies_equal_retained_originals': True,
+          'original_cli_bodies_identical': markers, 'original_owner_guard_body_identical': True,
+          'producer_consumer_metadata_field_order_identical': True, 'new_test_definitions': names, 'new_bin_unit_definitions': unit_names, 'v2_unchanged_paths': unchanged_paths, 'old_four_integration_and_two_bin_unit_bodies_unchanged': True,
+          'native_execution': False,
+          'qualification': 'SOURCE_CONTROL_ACCEPTED_ONLY: no-replace rename and safe ASCII output basename; original V1/V2/V4 holds retained, native execution still required',
+          'complete_training_or_cross_repository_history_claimed': False}
+out = Path(__file__).with_name('SOURCE_CHECK_RESULT.json')
+with out.open('x') as stream:
+    json.dump(result, stream, ensure_ascii=False, indent=2)
+    stream.write('\n')
+print(json.dumps({'path': str(out), 'size': out.stat().st_size, 'sha256': hashlib.sha256(out.read_bytes()).hexdigest()}))

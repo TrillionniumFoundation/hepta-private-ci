@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.schur-growth-independent-review.v1",
+  "status": "MATHEMATICAL_REVIEW_ACCEPTED_WITH_COST_PRECISION_NOTE",
+  "source_report_sha256": "3be377af63d182cda53f64da634f9fe83b4d04c8e2beb4e34f4e852d66e481ac",
+  "source_result_sha256": "6c5bb7510f0f7163e9a8bcb837022bd177bcc247c8ddb4086a86b061f20c7319",
+  "source_manifest_sha256": "a2caa65d7c6e47ef5c3c753a36fc086f54e539867f1eb44c025bf9d0f8431e65",
+  "review": {
+    "path": "REVIEW.zh-CN.md",
+    "bytes": 9232,
+    "sha256": "26a54720a3dfaec02535a749885be0ba5007d8f69c993539526735e3a29fb8e2"
+  },
+  "accepted": [
+    "positive Schur bound and profiled objective decrease",
+    "rho=lambda dual rank-one identity",
+    "Q12 coefficients/objectives and parameter penalty",
+    "duplicate-feature regularizer effect",
+    "same-old-statistics/new-cross-moments counterexample",
+    "unregularized partition aggregation with lambda/rho applied once"
+  ],
+  "precision_note": {
+    "location": "report section 2, dual core increment",
+    "scope": "O(n^2) is factor/rank-one core. Missing cached K^-1Y costs O(n^2*k); even cached adds O(n*k). Full primal readout update requires O(n*p+p*k) with cached W or O(n*p*k) rebuild. Not a contradiction of current qualified wording."
+  },
+  "not_established": [
+    "new useful feature discovery",
+    "f64/Q24 bit equivalence",
+    "native speed or total training advantage",
+    "population utility",
+    "production permissions/adoption",
+    "reward authority"
+  ],
+  "new_arithmetic_runs": 0,
+  "native_runs": 0,
+  "original_files_modified": false
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "local-memory-transport-independent-review-v1",
+  "status": "CORE_MATHEMATICS_ACCEPTED_DOCUMENT_PRECISION_REVISION_REQUESTED",
+  "reviewer": "/root/chain_audit",
+  "report_source_identity": {
+    "path": "/tmp/hepta-native-followup-3f50/local-memory-circuit-transport-v1/LOCAL_MEMORY_AND_CIRCUIT.zh-CN.md",
+    "bytes": 19952,
+    "sha256": "0b0d5720a4d13e2aff2112311f91fd299f98e82489ba0158f1785b33eff88bda",
+    "read_scope": "complete textual body",
+    "execution_by_reviewer": false
+  },
+  "result_identity": {
+    "path": "/tmp/hepta-native-followup-3f50/local-memory-circuit-transport-v1/RESULT.json",
+    "bytes": 5673,
+    "sha256": "60722e073360f63f3281c55121cc49f13afe1ce51e2340fb6529df36583770e4",
+    "read_scope": "complete textual body",
+    "execution_by_reviewer": false
+  },
+  "review_text": {
+    "path": "/tmp/hepta-native-followup-3f50/local-memory-transport-independent-chain-review-v1/REVIEW.zh-CN.md",
+    "bytes": 11652,
+    "sha256": "5e80192972f36a6150bf69bf7c095dd66e1d0e012de2d9f655170bd63cd9f800"
+  },
+  "read_scope": {
+    "path": "/tmp/hepta-native-followup-3f50/local-memory-transport-independent-chain-review-v1/READ_SCOPE.json",
+    "bytes": 4853,
+    "sha256": "52e546677e8cdfae9ad4af0b333be3374ea4f0557c4fd4e6b2d1d74800bb987f"
+  },
+  "method": "Complete text/source/result reading and independent hand derivation. No arithmetic program rerun. Primary documents read only in declared ranges.",
+  "mathematical_results": [
+    {
+      "case": "fixed_feature_rls",
+      "finding": "A,B,P,S and three denominators correct; objective 188/51 independently obtained as target squares minus trace(BPB^T)."
+    },
+    {
+      "case": "invertible_transport",
+      "finding": "R_prime=T R T^T; P_prime=T^-T P T^-1; S_prime=S T^-1 preserve predictions and whole objective under the same known invertible feature relation."
+    },
+    {
+      "case": "isotropic_prior_counterexample",
+      "finding": "Keeping isotropic prior changes optimum; 1/4 vs2/5 and gap9/80 correct."
+    },
+    {
+      "case": "orthogonal_transport",
+      "finding": "Isotropic prior and stated rotated S/P exactly preserved."
+    },
+    {
+      "case": "nonlinear_state_insufficiency",
+      "finding": "Bias included; same old A/B/P/S/target square sum yet new solutions (-1/2,0,1) and its negative."
+    },
+    {
+      "case": "one_step_delay",
+      "finding": "All-initial-state asymptotic stability iff0<a<1; synchronous iff0<a<2; a=3/2 example correct."
+    },
+    {
+      "case": "local_target_global_counterexample",
+      "finding": "First layer decreases loss, second is zero-gradient at old input, global increase5/8 correct."
+    }
+  ],
+  "conditional_theorems": {
+    "envelope": "Valid for differentiable selected interior optimum and frozen graph/parameters/input; produces reduced-energy gradient, not generic feedforward supervision gradient.",
+    "residual_bound": "Valid on common strong-convexity domain with interior stationary minimizer and L_theta_z Lipschitz mixed gradient; bound L_theta_z/mu times latent gradient norm.",
+    "quantized_production": "No automatic Q24/HIA/profile/authority equivalence asserted."
+  },
+  "requested_precision_changes": [
+    {
+      "id": "P1",
+      "location": "Section4 finite-step sentence",
+      "change": "Finite iteration or nonstationarity does not universally break equality; it removes automatic theorem applicability unless exact stationarity or a separate bound is established.",
+      "kind": "mathematical wording precision"
+    },
+    {
+      "id": "P2",
+      "location": "Section4 local target subsection heading/body",
+      "change": "Use independently applying local-target updates, not every layer strictly improving; second layer remains unchanged at zero old hidden input.",
+      "kind": "counterexample scope"
+    },
+    {
+      "id": "P3",
+      "location": "Section1 DeltaNet-PC cost paragraph",
+      "change": "Distinguish independent training subset size from total observed streams including repeats. Fixed-codebook1024 subset has no separately established matching wall-clock/cumulative count here; Table9 main18s/88s remains author-reported.",
+      "kind": "measurement units"
+    },
+    {
+      "id": "P4",
+      "location": "E2 source filename",
+      "change": "Use COST_PRECISION_ADDENDUM.zh-CN.md, not .json.",
+      "kind": "author-first-reported citation correction"
+    }
+  ],
+  "original_sources_modified": false,
+  "own_math_rerun": false,
+  "third_party_code_or_model_execution": false,
+  "cargo_hia_native_execution": false,
+  "repeated_benchmark_required": false,
+  "parent_acceptance": "Parent has acknowledged all three precision changes and the E2 correction; replacement text not yet read back at this review creation."
+}

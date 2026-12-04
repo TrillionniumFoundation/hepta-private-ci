@@ -1,0 +1,165 @@
+"""One finite, source-planned integer check; not HIA or native execution."""
+from pathlib import Path
+import hashlib
+import json
+import time
+
+Q = 1 << 24
+M = 8 * Q
+MOD = 1 << 64
+MASK = MOD - 1
+SIGN = 1 << 63
+D = 64
+
+
+def encode(value):
+    return value & MASK
+
+
+def decode(word):
+    return word if word < SIGN else word - MOD
+
+
+def unsigned_magnitude(word):
+    return ((0 - word) & MASK) if word >= SIGN else word
+
+
+def unsigned_row(words, output):
+    if len(words) != 129:
+        raise ValueError('exact input word count')
+    if len(output) != 8:
+        raise ValueError('exact output extent')
+    # All validation precedes the sole output publication.
+    for word in words:
+        if not isinstance(word, int) or not (0 <= word < MOD):
+            raise ValueError('u64 word')
+        if unsigned_magnitude(word) > M:
+            raise ValueError('input magnitude')
+    accumulator = (words[0] * Q) & MASK
+    for i in range(D):
+        product = (words[1 + i] * words[65 + i]) & MASK
+        accumulator = (accumulator + product) & MASK
+    negative = accumulator >= SIGN
+    magnitude = unsigned_magnitude(accumulator)
+    quotient = magnitude // Q
+    result_word = ((0 - quotient) & MASK) if negative else quotient
+    result = bytes((result_word // (256 ** i)) % 256 for i in range(8))
+    output[:] = result
+    return {'accumulator_word': accumulator, 'negative_numerator': negative,
+            'magnitude': magnitude, 'quotient_magnitude': quotient,
+            'result_word': result_word, 'output_hex': result.hex()}
+
+
+def reference(bias, weights, features):
+    assert len(weights) == len(features) == D
+    assert all(-M <= value <= M for value in [bias] + weights + features)
+    numerator = bias * Q
+    prefixes = [numerator]
+    for j, (weight, feature) in enumerate(zip(weights, features), 1):
+        numerator += weight * feature
+        prefixes.append(numerator)
+        assert abs(numerator) <= (8 + 64 * j) * Q * Q < (1 << 61)
+    score = abs(numerator) // Q
+    if numerator < 0:
+        score = -score
+    return {'numerator': numerator, 'score': score,
+            'maximum_abs_prefix': max(abs(value) for value in prefixes),
+            'row_range_accepts': -M <= score <= M,
+            'output_hex': score.to_bytes(8, 'little', signed=True).hex()}
+
+
+def pad(values):
+    assert len(values) <= D
+    return list(values) + [0] * (D - len(values))
+
+
+def main():
+    started = time.perf_counter()
+    root = Path(__file__).parent
+    plan_bytes = (root / 'PLAN.json').read_bytes()
+    assert hashlib.sha256(plan_bytes).hexdigest() == '09510645afb125aff5dd47b6e2e0a7f4efce67e9e70d6ff7de5cbc3a5e293449'
+    plan = json.loads(plan_bytes)
+    z = [0] * D
+    cases = [
+        ('zero', 0, z, z),
+        ('positive_bias_boundary', M, z, z),
+        ('negative_bias_boundary', -M, z, z),
+        ('max_positive_numerator', M, [M] * D, [M] * D),
+        ('max_negative_numerator', -M, [-M] * D, [M] * D),
+        ('alternating_cancel', 0, [M, -M] * 32, [M] * D),
+        ('grouped_cancel', Q, [M] * 32 + [-M] * 32, [M] * D),
+        ('negative_nonintegral_quotient', 0, pad([-Q - 1]), pad([1])),
+        ('negative_sub_quantum', 0, pad([-Q + 1]), pad([1])),
+        ('positive_sub_quantum', 0, pad([Q - 1]), pad([1])),
+        ('sum_before_positive_truncation', 0, pad([1, 1]), pad([Q // 2, Q // 2])),
+        ('sum_before_negative_truncation', 0, pad([-1, -1]), pad([Q // 2, Q // 2])),
+        ('fractional_cancel', 0, pad([Q + 1, -Q]), pad([1, 1])),
+        ('just_above_positive_output_gate', M, pad([Q]), pad([1])),
+        ('just_below_negative_output_gate', -M, pad([-Q]), pad([1])),
+        ('mixed_signed_coordinates', 1,
+         [((i % 3) - 1) * (Q + i) for i in range(D)],
+         [(-1 if i % 2 else 1) * (i * Q // D) for i in range(D)]),
+    ]
+    assert [row[0] for row in cases] == plan['valid_cases']
+    results = []
+    for name, bias, weights, features in cases:
+        words = [encode(value) for value in [bias] + weights + features]
+        sentinel = bytearray(b'NO_WRITE')
+        actual = unsigned_row(words, sentinel)
+        expected = reference(bias, weights, features)
+        assert actual['accumulator_word'] == encode(expected['numerator'])
+        assert decode(actual['result_word']) == expected['score']
+        assert sentinel.hex() == actual['output_hex'] == expected['output_hex']
+        assert (unsigned_magnitude(actual['result_word']) <= M) == expected['row_range_accepts']
+        results.append({'name': name, 'bias': bias, 'weights': weights, 'features': features,
+                        'reference': expected, 'unsigned': actual, 'exact_equal': True})
+
+    valid_words = [0] * 129
+    invalid = [('128_words', valid_words[:-1]), ('130_words', valid_words + [0])]
+    for name, bad in [('positive_magnitude_M_plus_1', M + 1),
+                      ('negative_magnitude_M_plus_1', encode(-M - 1)),
+                      ('negative_i64_min', SIGN), ('word_outside_u64', MOD)]:
+        words = valid_words[:]
+        words[0] = bad
+        invalid.append((name, words))
+    assert [row[0] for row in invalid] == plan['rejected_cases']
+    failures = []
+    for name, words in invalid:
+        sentinel = bytearray(b'NO_WRITE')
+        try:
+            unsigned_row(words, sentinel)
+        except ValueError as error:
+            assert sentinel == b'NO_WRITE'
+            failures.append({'name': name, 'error': str(error), 'output_unchanged': True})
+        else:
+            raise AssertionError('invalid input accepted: ' + name)
+
+    maximum = (8 + 64 * D) * Q * Q
+    assert maximum < (1 << 61) < SIGN
+    limit_511 = (8 + 64 * 511) * Q * Q
+    limit_512 = (8 + 64 * 512) * Q * Q
+    assert limit_511 < SIGN < limit_512
+    result = {'schema': 'hepta.hia-unsigned-q24-row-finite-check.v1',
+              'qualification': 'FINITE_INTEGER_EMULATION_ONLY_NOT_HIA_ADMISSION_OR_NATIVE',
+              'plan_sha256': hashlib.sha256(plan_bytes).hexdigest(),
+              'source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              'domain': {'Q': Q, 'M': M, 'dimension': D, 'input_bytes': 1032, 'output_bytes': 8},
+              'valid_cases': results, 'rejected_cases': failures,
+              'analytic_bounds': {'maximum_abs_numerator_d64': maximum,
+                                  'signed64_threshold': SIGN,
+                                  'd511_bound': limit_511, 'd512_bound': limit_512,
+                                  'runtime_domain_expanded': False},
+              'elapsed_seconds': time.perf_counter() - started,
+              'training_or_native_speed_benchmark': False,
+              'hia_or_native_execution': False}
+    raw = (json.dumps(result, sort_keys=True, indent=2) + '\n').encode()
+    destination = root / 'RESULT.json'
+    with destination.open('xb') as stream:
+        stream.write(raw)
+    print(json.dumps({'path': str(destination), 'size': len(raw),
+                      'sha256': hashlib.sha256(raw).hexdigest(),
+                      'elapsed_seconds': result['elapsed_seconds']}))
+
+
+if __name__ == '__main__':
+    main()

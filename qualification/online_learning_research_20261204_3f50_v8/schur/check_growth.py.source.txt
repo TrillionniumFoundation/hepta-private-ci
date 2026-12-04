@@ -1,0 +1,134 @@
+"""One tiny exact arithmetic check of self-authored growth identities."""
+from fractions import Fraction as F
+from hashlib import sha256
+import json
+from pathlib import Path
+import time
+
+BASE = Path(__file__).parent
+
+def dot(a, b):
+    assert len(a) == len(b)
+    return sum((x * y for x, y in zip(a, b)), F(0))
+
+def solve(a, b):
+    n = len(b)
+    rows = [[F(x) for x in row] + [F(y)] for row, y in zip(a, b)]
+    assert len(rows) == n and all(len(r) == n + 1 for r in rows)
+    for j in range(n):
+        i = next(i for i in range(j, n) if rows[i][j])
+        rows[j], rows[i] = rows[i], rows[j]
+        scale = rows[j][j]
+        rows[j] = [x / scale for x in rows[j]]
+        for i in range(n):
+            if i != j:
+                scale = rows[i][j]
+                rows[i] = [x - scale * y for x, y in zip(rows[i], rows[j])]
+    result = [row[-1] for row in rows]
+    assert all(dot(row, result) == y for row, y in zip(a, b))
+    return result
+
+def moments(z, y, u):
+    n, p = len(z), len(z[0])
+    assert len(y) == len(u) == n and all(len(row) == p for row in z)
+    columns = list(zip(*z))
+    return {'gram': [[dot(a, b) for b in columns] for a in columns],
+            'rhs': [dot(col, y) for col in columns],
+            'cross': [dot(col, u) for col in columns],
+            'square': dot(u, u), 'target_cross': dot(u, y), 'target_square': dot(y, y)}
+
+def grow(z, y, u, lam=1, rho=1):
+    m = moments(z, y, u)
+    a = [[v + (F(lam) if i == j else 0) for j, v in enumerate(row)] for i, row in enumerate(m['gram'])]
+    w = solve(a, m['rhs'])
+    v = solve(a, m['cross'])
+    s = m['square'] + rho - dot(m['cross'], v)
+    g = m['target_cross'] - dot(m['cross'], w)
+    assert s >= rho > 0
+    alpha = g / s
+    new = [x - r * alpha for x, r in zip(w, v)] + [alpha]
+    enlarged = [row + [c] for row, c in zip(a, m['cross'])] + [m['cross'] + [m['square'] + rho]]
+    direct = solve(enlarged, m['rhs'] + [m['target_cross']])
+    assert direct == new
+    old_objective = sum((dot(row, w) - target)**2 for row, target in zip(z, y)) + lam * dot(w, w)
+    new_objective = sum((dot(row, new[:-1]) + value * alpha - target)**2 for row, value, target in zip(z, u, y)) + lam * dot(new[:-1], new[:-1]) + rho * alpha**2
+    gain = g * g / s
+    assert old_objective - new_objective == gain
+    return {'moments': m, 'A': a, 'old_weights': w, 'A_inverse_cross': v,
+            's': s, 'g': g, 'alpha': alpha, 'new_weights_old_then_added': new,
+            'old_objective': old_objective, 'new_objective': new_objective, 'gain': gain}
+
+def serialize(value):
+    if isinstance(value, F):
+        return {'numerator': value.numerator, 'denominator': value.denominator}
+    if isinstance(value, dict):
+        return {k: serialize(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [serialize(v) for v in value]
+    return value
+
+def main():
+    started = time.perf_counter()
+    plan_raw = (BASE / 'PLAN.json').read_bytes()
+    addendum_raw = (BASE / 'PLAN_DUAL_ADDENDUM.json').read_bytes()
+    plan = json.loads(plan_raw)
+    case = plan['cases'][0]
+    first = grow(case['Z'], case['y'], case['u'])
+    assert first['s'] == F(*case['expected_s']) and first['g'] == F(*case['expected_g'])
+    assert first['gain'] == F(*case['expected_gain'])
+    ordered = [first['new_weights_old_then_added'][i] for i in [0, 2, 1]]
+    assert ordered == [F(*p) for p in case['expected_new_ordered_weights_hplus_hminus_bias']]
+    old_raw = Path(case['old_result_path']).read_bytes()
+    assert sha256(old_raw).hexdigest() == case['old_result_sha256']
+    prior = json.loads(old_raw)
+    saved = {c['name']: c for c in prior['candidates']}
+    assert serialize(ordered) == saved['two_hinges']['fitted_readout']
+    assert serialize(first['old_weights']) == saved['one_hinge']['fitted_readout']
+    assert serialize(first['old_objective']) == saved['one_hinge']['ridge_objective']
+    assert serialize(first['new_objective']) == saved['two_hinges']['ridge_objective']
+    first['net_training_criterion_gain'] = first['gain'] - F(*case['new_complete_parameter_cost'])
+    assert first['net_training_criterion_gain'] == F(3643, 2856)
+    # No prior decoder, artifact executor or held-out evaluation is imported.
+    parts = [moments(case['Z'][i:i+2], case['y'][i:i+2], case['u'][i:i+2]) for i in (0, 2)]
+    def add(a, b):
+        if isinstance(a, dict):
+            return {k: add(a[k], b[k]) for k in a}
+        if isinstance(a, list):
+            return [add(x, y) for x, y in zip(a, b)]
+        return a + b
+    assert add(*parts) == first['moments']
+    z, u, y = case['Z'], case['u'], case['y']
+    k = [[dot(a, b) + int(i == j) for j, b in enumerate(z)] for i, a in enumerate(z)]
+    ky, ku = solve(k, y), solve(k, u)
+    dual_gain = dot(u, ky)**2 / (1 + dot(u, ku))
+    assert dual_gain == first['gain']
+    duplicate_case = plan['cases'][1]
+    duplicate = grow(duplicate_case['Z'], duplicate_case['y'], duplicate_case['u'])
+    for name in ('gain', 'old_objective', 'new_objective'):
+        assert duplicate[name] == F(*duplicate_case['expected_' + name])
+    ambiguity = plan['cases'][2]
+    a = grow(ambiguity['Z'], ambiguity['y'], ambiguity['u_a'])
+    b = grow(ambiguity['Z'], ambiguity['y'], ambiguity['u_b'])
+    for name in ('gram', 'rhs', 'target_square'):
+        assert a['moments'][name] == b['moments'][name]
+    assert a['gain'] == F(*ambiguity['expected_gain_a']) and b['gain'] == F(*ambiguity['expected_gain_b'])
+    result = {'schema': 'hepta.own-schur-circuit-growth-result.v1',
+              'status': 'EXACT_IDENTITIES_PASS_NOT_NATIVE_OR_POPULATION_VALIDATION',
+              'plan_sha256': sha256(plan_raw).hexdigest(), 'dual_addendum_sha256': sha256(addendum_raw).hexdigest(),
+              'old_q12_result_sha256': sha256(old_raw).hexdigest(), 'q12_growth': first,
+              'dual_gain': dual_gain, 'two_disjoint_partitions_equal_central_moments': True,
+              'duplicate_feature': duplicate, 'same_old_statistics_distinct_new_gain': {'a': a, 'b': b},
+              'new_column_scalars_p65_k2': 68, 'fp64_moment_bytes': 544, 'n31_u_fp64_bytes': 248,
+              'old_model_or_heldout_rerun': False, 'rust_hia_or_network_execution': False,
+              'elapsed_seconds_own_exact_check_not_training_benchmark': time.perf_counter() - started}
+    output = BASE / 'RESULT.json'
+    with output.open('x') as stream:
+        json.dump(serialize(result), stream, ensure_ascii=False, indent=2)
+        stream.write('\n')
+    print(json.dumps({'status': result['status'], 'gain': serialize(first['gain']),
+                      'duplicate_gain': serialize(duplicate['gain']), 'dual_equal': True,
+                      'result_sha256': sha256(output.read_bytes()).hexdigest(),
+                      'seconds': result['elapsed_seconds_own_exact_check_not_training_benchmark']}))
+
+if __name__ == '__main__':
+    main()

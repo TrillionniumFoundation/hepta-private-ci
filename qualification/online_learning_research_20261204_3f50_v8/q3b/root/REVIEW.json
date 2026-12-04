@@ -1,0 +1,44 @@
+{
+  "decision": "SOURCE_ACCEPTED_PENDING_ORIGINAL_NATIVE_QUALIFICATION",
+  "independent_source_check_sha256": "e937f9b66b67ab634b4a48a810dbb7db267aaaff716348ddabad8a36a509a28e",
+  "manifest_sha256": "5e7617d7e99c5cf816e078320dd9b6268a1d3ba889bdd8c3c4d99dfcc9b0bc89",
+  "native_tests_run_by_root": false,
+  "old_failure_versions_preserved": [
+    "v1",
+    "v2",
+    "v3",
+    "v4"
+  ],
+  "primary_document": "https://developer.apple.com/library/archive/technotes/tn/tn1150.html",
+  "read_scope": [
+    "V1 complete candidate/owner/cache/parser and original CLI review retained",
+    "V2 complete changed output helper retained; two new actual syscall unit test bodies fully read",
+    "V2-to-V4 7540-byte delta fully read",
+    "V4-to-V5 7740-byte delta fully read",
+    "all 14 after identities, 8 original identities and 18 composed identities independently matched; both stage/full patches reconstructed at exact offsets",
+    "9 V2 files unchanged, including all 7 library paths",
+    "original four integration and two bin unit bodies are byte-identical prefixes; original CLI bodies and selected-owner guard unchanged",
+    "Apple TN1150 primary FastUnicodeCompare algorithm independently opened and read"
+  ],
+  "remaining": [
+    "full fresh package native tests and original fix/format gates",
+    "platform syscall/linkage/filesystem behavior on actual target",
+    "actual Q3C producer-to-consumer handoff",
+    "production authority, bootstrap, source history and teacher-independent quality"
+  ],
+  "resolved_source_defects": [
+    "V1 link/remove two-link crash window replaced by original-parent-FD no-replace rename",
+    "V2 literal output/internal temporary namespace collision excluded before cache/setup and inside installer",
+    "V4 Unicode-ignorable/case-equivalence gap handled by a nonempty safe-ASCII output basename contract plus ASCII-insensitive reserved prefix rejection"
+  ],
+  "reviewer": "root",
+  "schema": "hepta.q24-q3b-root-review.v5",
+  "unchanged_boundaries": [
+    "old private file and directory checks",
+    "exact-current owner and lease guards",
+    "immutable existing cache quotas",
+    "original metadata does not authenticate training history",
+    "no adoption, action, quality proof, reward, consensus or authority granted by preparation"
+  ],
+  "unicode_alias_case": "Conditional inference from the documented HFS+ comparison; no particular code point or host reproduction claimed. V5 rejects every non-ASCII basename before effects."
+}

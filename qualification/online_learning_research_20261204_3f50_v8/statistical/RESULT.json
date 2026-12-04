@@ -1,0 +1,365 @@
+{
+  "schema": "statistical-utility-admission-own-check-result-v1",
+  "plan_sha256": "62d3de2182e565f61dc916187728df9e35eeafe138b34943ff4e881e15920506",
+  "script_sha256": "b2706d060c318d41a6641cbb4f1ad15308b1622bc9f3b28cd8b1ae5a83cecca0",
+  "elapsed_seconds": 0.0011614279937930405,
+  "case_count": 8,
+  "cases": [
+    {
+      "case": "conservative_log_constant",
+      "partial_exp": {
+        "numerator": "12013",
+        "denominator": "6000",
+        "decimal_display_only": 2.0021666666666667
+      },
+      "argument": "Positive omitted terms imply exp(7/10)>partial_exp>2"
+    },
+    {
+      "case": "unspent_family_error",
+      "five_independent_units_per_policy": true,
+      "distinct_policies": "candidate j reads independent task coordinate j; baseline utility 1/2",
+      "values": [
+        {
+          "candidates": 1,
+          "per_candidate": {
+            "numerator": "1",
+            "denominator": "32",
+            "decimal_display_only": 0.03125
+          },
+          "family_error": {
+            "numerator": "1",
+            "denominator": "32",
+            "decimal_display_only": 0.03125
+          }
+        },
+        {
+          "candidates": 16,
+          "per_candidate": {
+            "numerator": "1",
+            "denominator": "32",
+            "decimal_display_only": 0.03125
+          },
+          "family_error": {
+            "numerator": "481502697867443910877695",
+            "denominator": "1208925819614629174706176",
+            "decimal_display_only": 0.3982896965679277
+          }
+        },
+        {
+          "candidates": 64,
+          "per_candidate": {
+            "numerator": "1",
+            "denominator": "32",
+            "decimal_display_only": 0.03125
+          },
+          "family_error": {
+            "numerator": "1855993241930651846644552956210251901588005479760311653383736104574468139287870545206456552032255",
+            "denominator": "2135987035920910082395021706169552114602704522356652769947041607822219725780640550022962086936576",
+            "decimal_display_only": 0.868915967521525
+          }
+        }
+      ]
+    },
+    {
+      "case": "spent_exact_family_error",
+      "values": [
+        {
+          "candidates": 1,
+          "predeclared_all_win_count": 5,
+          "per_candidate_error": {
+            "numerator": "1",
+            "denominator": "32",
+            "decimal_display_only": 0.03125
+          },
+          "family_error": {
+            "numerator": "1",
+            "denominator": "32",
+            "decimal_display_only": 0.03125
+          },
+          "union_bound": {
+            "numerator": "1",
+            "denominator": "32",
+            "decimal_display_only": 0.03125
+          }
+        },
+        {
+          "candidates": 16,
+          "predeclared_all_win_count": 9,
+          "per_candidate_error": {
+            "numerator": "1",
+            "denominator": "512",
+            "decimal_display_only": 0.001953125
+          },
+          "family_error": {
+            "numerator": "686782274541054191658673585116859087200255",
+            "denominator": "22300745198530623141535718272648361505980416",
+            "decimal_display_only": 0.030796382292476294
+          },
+          "union_bound": {
+            "numerator": "1",
+            "denominator": "32",
+            "decimal_display_only": 0.03125
+          }
+        },
+        {
+          "candidates": 64,
+          "predeclared_all_win_count": 11,
+          "per_candidate_error": {
+            "numerator": "1",
+            "denominator": "2048",
+            "decimal_display_only": 0.00048828125
+          },
+          "family_error": {
+            "numerator": "2590020437670052280465289708893788712386239375868317332948335811734122841528432027778173771156609183295631217795040149729518807117330728526082926513338543344928011119455234077047186034432416153879259271936475135",
+            "denominator": "84162174424773976115855838126082058648805436845170781751972494449099714468753293153818664580441415219631727501698851483408310916002940861810045036330430093599283578738055113571066620126149163476340692027772502016",
+            "decimal_display_only": 0.03077416256616647
+          },
+          "union_bound": {
+            "numerator": "1",
+            "denominator": "32",
+            "decimal_display_only": 0.03125
+          }
+        }
+      ]
+    },
+    {
+      "case": "invalid_optional_restart",
+      "independent_blocks": 16,
+      "error": {
+        "numerator": "481502697867443910877695",
+        "denominator": "1208925819614629174706176",
+        "decimal_display_only": 0.3982896965679277
+      },
+      "not_the_proposed_anytime_rule": true
+    },
+    {
+      "case": "two_axis_alpha_spending",
+      "candidate_weight": {
+        "numerator": "32",
+        "denominator": "33",
+        "decimal_display_only": 0.9696969696969697
+      },
+      "time_weight": {
+        "numerator": "64",
+        "denominator": "65",
+        "decimal_display_only": 0.9846153846153847
+      },
+      "allocated": {
+        "numerator": "512",
+        "denominator": "10725",
+        "decimal_display_only": 0.04773892773892774
+      }
+    },
+    {
+      "case": "pseudoreplication",
+      "genuine_units": 1,
+      "copied_rows": 100,
+      "genuine_gate_pass": false,
+      "naive_copy_gate_pass_on_positive_observation": true,
+      "actual_null_error_of_naive_gate": {
+        "numerator": "1",
+        "denominator": "2",
+        "decimal_display_only": 0.5
+      },
+      "violated_assumption": "Copied rows are not fresh independent draws"
+    },
+    {
+      "case": "conservative_verification_work",
+      "alpha": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "beta": {
+        "numerator": "1",
+        "denominator": "5",
+        "decimal_display_only": 0.2
+      },
+      "values": [
+        {
+          "candidates": 1,
+          "alpha_per_candidate": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "b_acceptance": 5,
+          "b_power": 3,
+          "separation_g": {
+            "numerator": "1",
+            "denominator": "10",
+            "decimal_display_only": 0.1
+          },
+          "units_per_candidate": 2800,
+          "separate_paired_forward_calls": 5600,
+          "all_frozen_shared_baseline_forward_calls": 5600,
+          "claim": "If true mean >= tau+g, acceptance probability >=1-beta under stated assumptions"
+        },
+        {
+          "candidates": 1,
+          "alpha_per_candidate": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "b_acceptance": 5,
+          "b_power": 3,
+          "separation_g": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "units_per_candidate": 11200,
+          "separate_paired_forward_calls": 22400,
+          "all_frozen_shared_baseline_forward_calls": 22400,
+          "claim": "If true mean >= tau+g, acceptance probability >=1-beta under stated assumptions"
+        },
+        {
+          "candidates": 1,
+          "alpha_per_candidate": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "b_acceptance": 5,
+          "b_power": 3,
+          "separation_g": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "units_per_candidate": 280000,
+          "separate_paired_forward_calls": 560000,
+          "all_frozen_shared_baseline_forward_calls": 560000,
+          "claim": "If true mean >= tau+g, acceptance probability >=1-beta under stated assumptions"
+        },
+        {
+          "candidates": 16,
+          "alpha_per_candidate": {
+            "numerator": "1",
+            "denominator": "320",
+            "decimal_display_only": 0.003125
+          },
+          "b_acceptance": 9,
+          "b_power": 3,
+          "separation_g": {
+            "numerator": "1",
+            "denominator": "10",
+            "decimal_display_only": 0.1
+          },
+          "units_per_candidate": 5040,
+          "separate_paired_forward_calls": 161280,
+          "all_frozen_shared_baseline_forward_calls": 85680,
+          "claim": "If true mean >= tau+g, acceptance probability >=1-beta under stated assumptions"
+        },
+        {
+          "candidates": 16,
+          "alpha_per_candidate": {
+            "numerator": "1",
+            "denominator": "320",
+            "decimal_display_only": 0.003125
+          },
+          "b_acceptance": 9,
+          "b_power": 3,
+          "separation_g": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "units_per_candidate": 20160,
+          "separate_paired_forward_calls": 645120,
+          "all_frozen_shared_baseline_forward_calls": 342720,
+          "claim": "If true mean >= tau+g, acceptance probability >=1-beta under stated assumptions"
+        },
+        {
+          "candidates": 16,
+          "alpha_per_candidate": {
+            "numerator": "1",
+            "denominator": "320",
+            "decimal_display_only": 0.003125
+          },
+          "b_acceptance": 9,
+          "b_power": 3,
+          "separation_g": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "units_per_candidate": 504000,
+          "separate_paired_forward_calls": 16128000,
+          "all_frozen_shared_baseline_forward_calls": 8568000,
+          "claim": "If true mean >= tau+g, acceptance probability >=1-beta under stated assumptions"
+        },
+        {
+          "candidates": 1000,
+          "alpha_per_candidate": {
+            "numerator": "1",
+            "denominator": "20000",
+            "decimal_display_only": 5e-05
+          },
+          "b_acceptance": 15,
+          "b_power": 3,
+          "separation_g": {
+            "numerator": "1",
+            "denominator": "10",
+            "decimal_display_only": 0.1
+          },
+          "units_per_candidate": 8400,
+          "separate_paired_forward_calls": 16800000,
+          "all_frozen_shared_baseline_forward_calls": 8408400,
+          "claim": "If true mean >= tau+g, acceptance probability >=1-beta under stated assumptions"
+        },
+        {
+          "candidates": 1000,
+          "alpha_per_candidate": {
+            "numerator": "1",
+            "denominator": "20000",
+            "decimal_display_only": 5e-05
+          },
+          "b_acceptance": 15,
+          "b_power": 3,
+          "separation_g": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "units_per_candidate": 33600,
+          "separate_paired_forward_calls": 67200000,
+          "all_frozen_shared_baseline_forward_calls": 33633600,
+          "claim": "If true mean >= tau+g, acceptance probability >=1-beta under stated assumptions"
+        },
+        {
+          "candidates": 1000,
+          "alpha_per_candidate": {
+            "numerator": "1",
+            "denominator": "20000",
+            "decimal_display_only": 5e-05
+          },
+          "b_acceptance": 15,
+          "b_power": 3,
+          "separation_g": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "units_per_candidate": 840000,
+          "separate_paired_forward_calls": 1680000000,
+          "all_frozen_shared_baseline_forward_calls": 840840000,
+          "claim": "If true mean >= tau+g, acceptance probability >=1-beta under stated assumptions"
+        }
+      ]
+    },
+    {
+      "case": "integer_comparison_bounds",
+      "n_max": 1048576,
+      "score_denominator_max": 16777216,
+      "b_max": 128,
+      "conservative_q_ticks_max": 35184372088832,
+      "lhs_max": 6189700196426901374495621120,
+      "rhs_max": 264452523040700131966976,
+      "signed_i128_fits": true
+    }
+  ],
+  "model_or_third_party_or_project_test_runs": 0,
+  "proof_scope": "Exact fractions for the stated finite construction and sufficient sample bounds; decimal displays are not proof"
+}

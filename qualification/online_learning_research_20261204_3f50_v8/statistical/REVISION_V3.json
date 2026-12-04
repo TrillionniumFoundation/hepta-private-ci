@@ -1,0 +1,46 @@
+{
+  "schema": "text-precision-revision-v1",
+  "prior": {
+    "path": "STATISTICAL_UTILITY_ACCEPTANCE_V2.zh-CN.md",
+    "size": 34606,
+    "sha256": "b904e3a24fea9955eed99892b615b8f58ee0f5708c27ef45e0eb0a869f672e26"
+  },
+  "revised": {
+    "path": "STATISTICAL_UTILITY_ACCEPTANCE_V3.zh-CN.md",
+    "size": 34865,
+    "sha256": "d3e3e52fb395455d7ccaa880ef06b0b098bd8504615cdee8fe06a6bfd05681cd"
+  },
+  "delta": {
+    "path": "V2_TO_V3.patch",
+    "size": 1696,
+    "sha256": "ce024099ba2ea9197a4f0bc8271096da3c4909a901d59e6dec927cd969d8cee6"
+  },
+  "changes": [
+    "Add explicit plus signs in total verification cost equation; line breaks alone did not encode addition.",
+    "Define C_score as total actual scoring cost; C_score=n*C_V only when C_V is the joint score cost per challenge, with no second C_V charge."
+  ],
+  "source_or_check_changed": false,
+  "rerun": false,
+  "prior_v1_retained": {
+    "path": "STATISTICAL_UTILITY_ACCEPTANCE.zh-CN.md",
+    "size": 34099,
+    "sha256": "a37eefa64d385525d138c3f0b38ad684ba962ff97d39eed9cb510259e8ad85e7"
+  },
+  "unchanged_originals": [
+    {
+      "path": "PLAN.json",
+      "size": 2331,
+      "sha256": "62d3de2182e565f61dc916187728df9e35eeafe138b34943ff4e881e15920506"
+    },
+    {
+      "path": "check_acceptance.py",
+      "size": 5965,
+      "sha256": "b2706d060c318d41a6641cbb4f1ad15308b1622bc9f3b28cd8b1ae5a83cecca0"
+    },
+    {
+      "path": "RESULT.json",
+      "size": 12282,
+      "sha256": "cfa5e179c829ec2e8edd1ca31ce316e814be30b50fd40dc2b42ee5b74f2a0186"
+    }
+  ]
+}

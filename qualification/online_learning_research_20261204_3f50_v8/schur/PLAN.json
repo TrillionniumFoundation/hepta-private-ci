@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.own-schur-circuit-growth-plan.v1",
+  "status": "FROZEN_BEFORE_OWN_EXACT_CHECK",
+  "question": "Can one proposed frozen nonlinear feature be admitted using an exact local Schur-complement update, and what prevents ridge-loss gains from being mistaken for useful structural growth?",
+  "method": "Self-authored exact rational arithmetic; no project compiler, neural runtime, model download, differentiation or third-party code execution.",
+  "objective": "||Y-ZW||_F^2 + lambda ||W||_F^2, with regularized bias; adding frozen column u adds rho ||alpha||_2^2.",
+  "theorem": "A=Z^T Z+lambda I, C=Z^T u, d=u^T u+rho, s=d-C^T A^-1 C>0, G=u^T Y-C^T W. alpha=G/s, W_new=W-A^-1 C alpha; minimum objective decrease=||G||_2^2/s.",
+  "cases": [
+    {
+      "name": "existing_q12_one_hinge_to_two_hinges",
+      "Z": [[-1,1],[-1,1],[1,1],[-1,1]],
+      "u": [-1,1,-1,-1],
+      "y": [-1,1,1,-1],
+      "lambda": 1,
+      "rho": 1,
+      "expected_s": [85,21],
+      "expected_g": [50,21],
+      "expected_gain": [500,357],
+      "expected_new_ordered_weights_hplus_hminus_bias": [[10,17],[10,17],[8,17]],
+      "new_complete_parameter_cost": [4,32],
+      "old_result_path": "/tmp/hepta-native-followup-3f50/q12-constructive-circuit-v1/RESULT.json",
+      "old_result_sha256": "5b93a5706cc1edaf93165606c00a8010747d28f367eb13f4b4b55f2c1a793498"
+    },
+    {
+      "name": "duplicate_feature_regularizer_trap",
+      "Z": [[1]],
+      "u": [1],
+      "y": [1],
+      "lambda": 1,
+      "rho": 1,
+      "expected_gain": [1,6],
+      "expected_old_objective": [1,2],
+      "expected_new_objective": [1,3],
+      "function_class_expanded": false
+    },
+    {
+      "name": "old_sufficient_statistics_do_not_determine_new_feature_gain",
+      "Z": [[1],[1]],
+      "y": [1,-1],
+      "u_a": [1,-1],
+      "u_b": [1,1],
+      "lambda": 1,
+      "rho": 1,
+      "expected_gain_a": [4,3],
+      "expected_gain_b": [0,1]
+    }
+  ],
+  "partition_check": "Split the four-row Q12 example into two disjoint two-row partitions. Sum unregularized Gram/rhs/cross moments and add global lambda/rho only once; compare exact centralized and partitioned inputs. No actual network run.",
+  "new_column_payload_accounting": "For p old features and k outputs, moments Z^T u, u^T u and u^T Y contain p+1+k scalars. p=65,k=2 yields 68 scalars or 544 bytes in FP64 before identities, proofs, transport, repeated memberships or privacy; n=31 raw u contains 248 bytes. Neither count is measured latency or a universal communication win.",
+  "limits": [
+    "Proposal features and targets are explicitly supplied. The theorem does not discover a useful nonlinear operator, prove population improvement or authenticate a training history.",
+    "The Q12 readout is checked against the existing frozen exact result; no old model, held-out classifier or previous experiment is rerun.",
+    "A ridge Schur denominator remains positive for duplicated columns; positive objective gain alone cannot certify new information or structural novelty.",
+    "All old encoder, feature order, sample inclusion/weights, target semantics and coordinate scales must be identical to aggregate statistics.",
+    "Changing an upstream feature requires new cross moments from permitted data or fresh samples; old weights and old Gram statistics do not determine them.",
+    "Quantization, range rejection, retained behavior, graph deployment, current authority and useful-work rewards require independent original gates.",
+    "One tiny standard-library exact check is planned. Its duration is incidental and cannot be a BP speed benchmark."
+  ]
+}

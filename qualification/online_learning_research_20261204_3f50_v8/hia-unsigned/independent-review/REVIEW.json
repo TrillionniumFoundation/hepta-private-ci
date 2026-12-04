@@ -1,0 +1,33 @@
+{
+  "schema": "hia-unsigned-row-independent-chain-review-v1",
+  "status": "NO_REMAINING_MATHEMATICAL_OR_SOURCE_SCOPE_BLOCKER_IDENTIFIED_AFTER_V2_PRECISION",
+  "review": {
+    "path": "REVIEW.zh-CN.md",
+    "size": 8112,
+    "sha256": "97d5603e75125e1a004e83c86bca71326943cc9ab17713fbb635ae91081364c0"
+  },
+  "readback": {
+    "path": "READBACK.json",
+    "size": 5958,
+    "sha256": "a4adf51e863d5d86fe2efb989a87f530fc4272a9501506a90b64a911a2be75b7"
+  },
+  "reviewed_author_files": 9,
+  "reference_identity_files": 3,
+  "v1_finding": "ABI high32 status was stated generically; pinned support restricts it to seed profile, successor zero-extends Core u32",
+  "v2_resolution": "Both report and ABI now distinguish profiles; whole-invocation input immutability also explicit",
+  "original_finite_cases": {
+    "valid": 16,
+    "rejected": 6,
+    "reviewer_reruns": 0
+  },
+  "full_domain_proof": "Integer ring induction plus all-prefix signed representability; not finite coverage inference",
+  "actual_hia_or_rust_or_project_execution": false,
+  "old_unknown_jobs_replaced": false,
+  "open": [
+    "Actual Core grammar/program and compiler implementation/refinement",
+    "Artifact/loader/runtime ABI decoding",
+    "New actual typed current-use caller with per-row range and Unknown lifecycle",
+    "Full cost measurement including packing/loading/checking/invocation",
+    "Current-worker whole-source equivalence not established"
+  ]
+}

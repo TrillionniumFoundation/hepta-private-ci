@@ -1,0 +1,77 @@
+{
+  "caller_obligations": [
+    "Preserve original encoder, generation, cell membership, width and resource checks",
+    "Authenticate actual artifact/profile and exact invocation identity",
+    "Preserve each row's immediate range gate, then final uncertainty and abstain semantics",
+    "Hold original current-use scope through actual completion",
+    "Unknown execution requires original-attempt reconciliation/quiescence, not ordinary arithmetic retry"
+  ],
+  "domain": {
+    "arithmetic": "u64 wrapping ring, whole numerator then magnitude division and sign restoration",
+    "dimension": 64,
+    "maximum_input_magnitude": 134217728,
+    "scale": 16777216,
+    "signed_reference": "trunc_toward_zero((bias*Q + sum(weight_i*feature_i))/Q)",
+    "signed_reference_source_sha256": "2d61547d8d36cbb19a4972435c2a2ca4e070f43cf4069d91c249c436a42b26fd"
+  },
+  "entry_shape_proposal": {
+    "compiler_program_image_byte_count_semantics_inherited": false,
+    "name": "f0",
+    "params": [
+      "readbuf",
+      "mutbuf",
+      "mutbuf"
+    ],
+    "real_grammar_or_codegen_verified": false,
+    "return_type": "u32"
+  },
+  "hia_admission_compile_execute": false,
+  "input": {
+    "all_magnitude_validation_before_output_write": true,
+    "bias": {
+      "count": 1,
+      "offset": 0,
+      "word_bytes": 8
+    },
+    "exact_bytes": 1032,
+    "features": {
+      "count": 64,
+      "offset": 520,
+      "word_bytes": 8
+    },
+    "no_concurrent_modification_for_entire_invocation_required": true,
+    "original_wire_or_digest_encoding_changed": false,
+    "weights": {
+      "count": 64,
+      "offset": 8,
+      "word_bytes": 8
+    },
+    "word_encoding": "little-endian two's-complement signed i64 represented by unsigned u64 words"
+  },
+  "old_unknown_operations_reissued": false,
+  "output": {
+    "atomicity_for_unknown_crash_or_partial_native_write_claimed": false,
+    "exact_bytes": 8,
+    "original_caller_range_gate": "decode i64; require abs(score)<=134217728 immediately before the next row",
+    "out_of_range_raw_score_is_kernel_arithmetic_failure": false,
+    "success": "raw signed score encoded as one little-endian u64 word",
+    "unchanged_on_defined_prewritten_input_rejection": true
+  },
+  "production_authority_or_reward_granted": false,
+  "proposed_core_statuses": {
+    "0": "complete successful raw-score output",
+    "1": "input or output extent mismatch before output write",
+    "2": "input magnitude mismatch before output write"
+  },
+  "runtime_abi_status": "Pinned support declares seed_return as u64 high32 ABI status/low32 Core result, while successor_return is zero-extended Core u32. Actual new-kernel ABI decoding and unknown handling remain unresolved.",
+  "rust_caller_modified": false,
+  "schema": "hepta.proposed-unsigned-q24-row-abi-draft.v2",
+  "status": "DESIGN_ONLY_NOT_AN_ADMITTED_HIA_SCHEMA_OR_EXECUTABLE",
+  "workspace": {
+    "algorithm_reads_or_writes": false,
+    "caller_must_own_live_private_disjoint_allocation": true,
+    "compiler_program_1048576_workspace_requirement_inherited": false,
+    "minimum_extent": "UNRESOLVED_REAL_ABI_REQUIRES_VALIDATION",
+    "zero_memory_or_runtime_cost_claimed": false
+  }
+}

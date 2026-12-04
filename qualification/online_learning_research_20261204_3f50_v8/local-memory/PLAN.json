@@ -1,0 +1,36 @@
+{
+  "own_check_budget": {
+    "gpu": false,
+    "maximum_matrix_dimension": 3,
+    "maximum_observations": 3,
+    "native_rust_hia_model_or_network_execution": false,
+    "python": "standard-library Fraction only",
+    "runs": 1,
+    "timeout_seconds": 30
+  },
+  "predeclared_cases": [
+    "RLS after three fixed key/value writes equals direct regularized normal equations",
+    "Invertible 2D input-basis transport with transformed prior preserves exact predictions and refit state",
+    "Keeping an isotropic prior after nonorthogonal feature rescaling requires a different refit; explicit one-dimensional objective gap",
+    "Orthogonal basis transport preserves an isotropic prior",
+    "Old affine sufficient statistics and target-square sum cannot recover a new nonlinear-feature fit; three-point opposite residual targets",
+    "One-step stale scalar quadratic gradient has stability interval (0,1) versus (0,2) without delay; exact companion determinant/discriminant at 3/2",
+    "Two-layer identity-network local target update can raise end-to-end target loss; generic implication counterexample, not reproduction or criticism of a paper algorithm"
+  ],
+  "primary_literature": {
+    "DeltaNet-PC": "https://arxiv.org/pdf/2610.15185v1",
+    "DeltaTTT": "https://arxiv.org/html/2610.08553v1",
+    "End-to-End Test-Time Training": "https://test-time-training.github.io/e2e.pdf",
+    "Titans": "https://proceedings.neurips.cc/paper_files/paper/2025/file/a4ca07aa108036f80cbb5b82285fd4b1-Paper-Conference.pdf"
+  },
+  "proofs_to_write": [
+    "Generalized ridge state transport and regularizer transformation",
+    "Local predictive-coding envelope gradient conditional on exact stationary inference and frozen parameters; finite inference error bound under strong convexity and a mixed-gradient Lipschitz condition",
+    "Delay stability by characteristic polynomial",
+    "Per-cell typed feature/model/graph-version contracts and whole-cost accounting"
+  ],
+  "purpose": "Resolve exact local-state migration and asynchronous predictive-coding assumptions; distinguish local updates from end-to-end useful learning.",
+  "schema": "hepta.local-memory-circuit-transport-plan.v1",
+  "scope": "Author-reported training figures remain external measurements. Exact arithmetic establishes only the predeclared finite cases; symbolic conditions do not prove generalization, automatic circuit growth, production compatibility, or PoUW.",
+  "status": "FROZEN_BEFORE_OWN_CHECK"
+}

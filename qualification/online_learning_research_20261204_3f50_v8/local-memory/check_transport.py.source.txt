@@ -1,0 +1,221 @@
+"""Predeclared exact finite checks. No model, native code, or timing benchmark."""
+from fractions import Fraction as F
+from pathlib import Path
+import hashlib
+import json
+import time
+
+
+def matrix(rows):
+    return [[F(x) for x in row] for row in rows]
+
+
+def transpose(a):
+    return [list(x) for x in zip(*a)]
+
+
+def add(a, b):
+    assert len(a) == len(b) and len(a[0]) == len(b[0])
+    return [[x + y for x, y in zip(r, s)] for r, s in zip(a, b)]
+
+
+def scale(q, a):
+    return [[q * x for x in row] for row in a]
+
+
+def mul(a, b):
+    assert len(a[0]) == len(b)
+    return [[sum((x * y for x, y in zip(row, col)), F(0))
+             for col in transpose(b)] for row in a]
+
+
+def eye(n):
+    return matrix([[int(i == j) for j in range(n)] for i in range(n)])
+
+
+def zeros(n, m):
+    return matrix([[0] * m for _ in range(n)])
+
+
+def inverse(a):
+    n = len(a)
+    assert n <= 3 and all(len(row) == n for row in a)
+    work = [list(row) + e for row, e in zip(a, eye(n))]
+    for j in range(n):
+        pivot = next(i for i in range(j, n) if work[i][j])
+        work[j], work[pivot] = work[pivot], work[j]
+        q = work[j][j]
+        work[j] = [x / q for x in work[j]]
+        for i in range(n):
+            if i != j:
+                q = work[i][j]
+                work[i] = [x - q * y for x, y in zip(work[i], work[j])]
+    assert [row[:n] for row in work] == eye(n)
+    return [row[n:] for row in work]
+
+
+def column(row):
+    return [[F(x)] for x in row]
+
+
+def fit(keys, values, prior):
+    p, q = len(keys[0]), len(values[0])
+    a, b = [row[:] for row in prior], zeros(q, p)
+    for key, value in zip(keys, values):
+        k, v = column(key), column(value)
+        a = add(a, mul(k, transpose(k)))
+        b = add(b, mul(v, transpose(k)))
+    covariance_inverse = inverse(a)
+    return a, b, mul(b, covariance_inverse), covariance_inverse
+
+
+def objective(keys, values, prior, s):
+    total = F(0)
+    for key, value in zip(keys, values):
+        residual = add(column(value), scale(-1, mul(s, column(key))))
+        total += sum((row[0] ** 2 for row in residual), F(0))
+    for row in s:
+        total += mul(mul([row], prior), column(row))[0][0]
+    return total
+
+
+def serial(value):
+    if isinstance(value, F):
+        return str(value)
+    if isinstance(value, dict):
+        return {key: serial(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [serial(item) for item in value]
+    return value
+
+
+def main():
+    started = time.perf_counter()
+    root = Path(__file__).parent
+    plan = (root / 'PLAN.json').read_bytes()
+    assert hashlib.sha256(plan).hexdigest() == '15a641fa98c46701bb71b71e9f24dd162f428d3fb224213d915255cb652baa14'
+    keys = matrix([[1, 0], [1, 1], [0, 2]])
+    values = matrix([[1, -1], [2, 0], [-1, 3]])
+    prior = scale(F(1, 2), eye(2))
+    a, b, direct_s, direct_p = fit(keys, values, prior)
+    s, p = zeros(2, 2), inverse(prior)
+    writes = []
+    for key, value in zip(keys, values):
+        k, v = column(key), column(value)
+        w = mul(p, k)
+        denominator = 1 + mul(transpose(k), w)[0][0]
+        assert denominator > 0
+        gain = 1 / denominator
+        residual = add(v, scale(-1, mul(s, k)))
+        s = add(s, scale(gain, mul(residual, transpose(w))))
+        p = add(p, scale(-gain, mul(w, transpose(w))))
+        writes.append({'denominator': denominator, 'S': s, 'P': p})
+    assert s == direct_s and p == direct_p
+
+    t = matrix([[2, 1], [0, 1]])
+    ti = inverse(t)
+    transformed_keys = [list(row[0] for row in mul(t, column(k))) for k in keys]
+    transformed_prior = mul(mul(t, prior), transpose(t))
+    ap, bp, sp, pp = fit(transformed_keys, values, transformed_prior)
+    transported_s = mul(s, ti)
+    transported_p = mul(mul(transpose(ti), p), ti)
+    assert ap == mul(mul(t, a), transpose(t))
+    assert bp == mul(b, transpose(t))
+    assert sp == transported_s and pp == transported_p
+    for old, new in zip(keys, transformed_keys):
+        assert mul(s, column(old)) == mul(sp, column(new))
+    old_objective = objective(keys, values, prior, s)
+    new_objective = objective(transformed_keys, values, transformed_prior, sp)
+    assert old_objective == new_objective
+
+    rotation = matrix([[0, -1], [1, 0]])
+    assert mul(rotation, transpose(rotation)) == eye(2)
+    assert mul(mul(rotation, prior), transpose(rotation)) == prior
+    rotated_keys = [list(row[0] for row in mul(rotation, column(k))) for k in keys]
+    _, _, rotated_s, rotated_p = fit(rotated_keys, values, prior)
+    assert rotated_s == mul(s, transpose(rotation))
+    assert rotated_p == mul(mul(rotation, p), transpose(rotation))
+
+    scalar_old = F(1, 2)
+    scalar_transport = scalar_old / 2
+    scalar_isotropic_refit = F(2, 5)
+    scalar_loss = lambda coefficient: (1 - 2 * coefficient) ** 2 + coefficient ** 2
+    scalar_gap = scalar_loss(scalar_transport) - scalar_loss(scalar_isotropic_refit)
+    assert scalar_gap == F(9, 80) and scalar_transport != scalar_isotropic_refit
+
+    affine = matrix([[1, -1], [1, 0], [1, 1]])
+    nonlinear = matrix([[1, -1, 1], [1, 0, 0], [1, 1, 1]])
+    plus = matrix([[1], [-2], [1]])
+    minus = scale(-1, plus)
+    old_plus, old_minus = fit(affine, plus, eye(2)), fit(affine, minus, eye(2))
+    assert old_plus == old_minus
+    assert sum(row[0] ** 2 for row in plus) == sum(row[0] ** 2 for row in minus) == 6
+    new_plus, new_minus = fit(nonlinear, plus, eye(3)), fit(nonlinear, minus, eye(3))
+    assert new_plus[2] == matrix([[F(-1, 2), 0, 1]])
+    assert new_minus[2] == scale(-1, new_plus[2])
+    assert new_plus[2] != new_minus[2]
+
+    step_curvature = F(3, 2)
+    synchronized_factor_squared = (1 - step_curvature) ** 2
+    delayed_trace, delayed_determinant = F(1), step_curvature
+    delayed_discriminant = delayed_trace ** 2 - 4 * delayed_determinant
+    assert synchronized_factor_squared == F(1, 4) < 1
+    assert delayed_discriminant == -5 < 0
+    assert delayed_determinant > 1
+
+    first, second, target, x, rate = F(0), F(-1), F(1), F(1), F(1, 2)
+    hidden_before = first * x
+    first_after = first + rate * (target - first * x) * x
+    second_after = second + rate * (target - second * hidden_before) * hidden_before
+    global_before = (target - second * first * x) ** 2 / 2
+    global_after = (target - second_after * first_after * x) ** 2 / 2
+    first_local_before = (target - first * x) ** 2 / 2
+    first_local_after = (target - first_after * x) ** 2 / 2
+    assert first_local_after < first_local_before
+    assert global_after - global_before == F(5, 8) > 0
+
+    result = {'schema': 'hepta.local-memory-circuit-exact-check.v1',
+              'qualification': 'SEVEN_PREDECLARED_FINITE_ARITHMETIC_CASES_ONLY',
+              'plan_sha256': hashlib.sha256(plan).hexdigest(),
+              'source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              'rls': {'keys': keys, 'values': values, 'prior': prior, 'A': a, 'B': b,
+                      'writes': writes, 'direct_S': direct_s, 'direct_P': direct_p, 'exact_equal': True},
+              'invertible_transport': {'T': t, 'prior_after': transformed_prior, 'S_after': sp,
+                                      'P_after': pp, 'old_objective': old_objective,
+                                      'new_objective': new_objective, 'exact_equal': True},
+              'orthogonal_transport': {'T': rotation, 'isotropic_prior_preserved': True,
+                                       'S_after': rotated_s, 'P_after': rotated_p},
+              'isotropic_counterexample': {'old_coefficient': scalar_old,
+                  'transported_coefficient': scalar_transport, 'isotropic_refit_coefficient': scalar_isotropic_refit,
+                  'transported_loss': scalar_loss(scalar_transport), 'optimal_loss': scalar_loss(scalar_isotropic_refit),
+                  'objective_gap': scalar_gap},
+              'nonlinear_information_counterexample': {'old_features': affine, 'new_features': nonlinear,
+                  'targets_plus': plus, 'targets_minus': minus, 'old_A': old_plus[0], 'old_B': old_plus[1],
+                  'old_S': old_plus[2], 'old_P': old_plus[3], 'both_target_square_sums': 6,
+                  'new_S_plus': new_plus[2], 'new_S_minus': new_minus[2]},
+              'one_step_delay': {'step_times_curvature': step_curvature,
+                  'synchronous_multiplier_squared': synchronized_factor_squared,
+                  'companion_matrix': [[1, -step_curvature], [1, 0]], 'trace': delayed_trace,
+                  'determinant': delayed_determinant, 'discriminant': delayed_discriminant,
+                  'conjugate_root_modulus_squared': delayed_determinant,
+                  'stability_intervals_are_proved_in_report_not_sampled': True},
+              'local_target_counterexample': {'activation': 'identity', 'x': x, 'target': target,
+                  'rate': rate, 'first_before': first, 'first_after': first_after,
+                  'second_before': second, 'second_after': second_after,
+                  'first_local_loss_before': first_local_before, 'first_local_loss_after': first_local_after,
+                  'global_loss_before': global_before, 'global_loss_after': global_after,
+                  'global_loss_increase': global_after - global_before,
+                  'paper_algorithm_reproduced': False},
+              'elapsed_seconds': time.perf_counter() - started,
+              'elapsed_is_training_speed_benchmark': False,
+              'native_or_model_or_network_execution': False}
+    raw = (json.dumps(serial(result), ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode()
+    destination = root / 'RESULT.json'
+    with destination.open('xb') as stream:
+        stream.write(raw)
+    print(json.dumps({'path': str(destination), 'size': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(),
+                      'elapsed_seconds': result['elapsed_seconds']}))
+
+
+if __name__ == '__main__':
+    main()

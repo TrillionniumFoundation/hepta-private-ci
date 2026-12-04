@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.proposed-unsigned-q24-row-abi-draft.v1",
+  "status": "DESIGN_ONLY_NOT_AN_ADMITTED_HIA_SCHEMA_OR_EXECUTABLE",
+  "domain": {
+    "dimension": 64,
+    "scale": 16777216,
+    "maximum_input_magnitude": 134217728,
+    "arithmetic": "u64 wrapping ring, whole numerator then magnitude division and sign restoration",
+    "signed_reference": "trunc_toward_zero((bias*Q + sum(weight_i*feature_i))/Q)",
+    "signed_reference_source_sha256": "2d61547d8d36cbb19a4972435c2a2ca4e070f43cf4069d91c249c436a42b26fd"
+  },
+  "entry_shape_proposal": {
+    "name": "f0", "params": ["readbuf", "mutbuf", "mutbuf"], "return_type": "u32",
+    "real_grammar_or_codegen_verified": false,
+    "compiler_program_image_byte_count_semantics_inherited": false
+  },
+  "input": {
+    "exact_bytes": 1032,
+    "word_encoding": "little-endian two's-complement signed i64 represented by unsigned u64 words",
+    "bias": {"offset": 0, "count": 1, "word_bytes": 8},
+    "weights": {"offset": 8, "count": 64, "word_bytes": 8},
+    "features": {"offset": 520, "count": 64, "word_bytes": 8},
+    "all_magnitude_validation_before_output_write": true,
+    "original_wire_or_digest_encoding_changed": false
+  },
+  "output": {
+    "exact_bytes": 8,
+    "success": "raw signed score encoded as one little-endian u64 word",
+    "original_caller_range_gate": "decode i64; require abs(score)<=134217728 immediately before the next row",
+    "out_of_range_raw_score_is_kernel_arithmetic_failure": false,
+    "unchanged_on_defined_prewritten_input_rejection": true,
+    "atomicity_for_unknown_crash_or_partial_native_write_claimed": false
+  },
+  "workspace": {
+    "algorithm_reads_or_writes": false,
+    "minimum_extent": "UNRESOLVED_REAL_ABI_REQUIRES_VALIDATION",
+    "caller_must_own_live_private_disjoint_allocation": true,
+    "zero_memory_or_runtime_cost_claimed": false,
+    "compiler_program_1048576_workspace_requirement_inherited": false
+  },
+  "proposed_core_statuses": {
+    "0": "complete successful raw-score output",
+    "1": "input or output extent mismatch before output write",
+    "2": "input magnitude mismatch before output write"
+  },
+  "runtime_abi_status": "Separate from Core status; actual ABI decoding and unknown handling unresolved",
+  "caller_obligations": [
+    "Preserve original encoder, generation, cell membership, width and resource checks",
+    "Authenticate actual artifact/profile and exact invocation identity",
+    "Preserve each row's immediate range gate, then final uncertainty and abstain semantics",
+    "Hold original current-use scope through actual completion",
+    "Unknown execution requires original-attempt reconciliation/quiescence, not ordinary arithmetic retry"
+  ],
+  "hia_admission_compile_execute": false,
+  "rust_caller_modified": false,
+  "production_authority_or_reward_granted": false,
+  "old_unknown_operations_reissued": false
+}
