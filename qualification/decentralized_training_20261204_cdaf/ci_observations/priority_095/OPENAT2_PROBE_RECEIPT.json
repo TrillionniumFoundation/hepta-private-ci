@@ -1,0 +1,90 @@
+{
+  "schema": "openat2-feature-probe-execution-v1",
+  "source_sha256": "50fede49d9edf9725b92a6537e0e20b3da8e9d9fce6510967406f6fe3191aaad",
+  "binary_sha256": "c03b2e209418e639d052bd86537e25aa6e41dfe32c33e6df34276c4f0db8ed2d",
+  "process_exit": 0,
+  "probe_wall_seconds": 0.0016752849987824447,
+  "including_build_wall_seconds": 0.12660319000133313,
+  "feature_supported_on_this_host": false,
+  "host_is_original_github_ci": false,
+  "original_ci_kernel_support": "unknown",
+  "model_training_or_inference": false,
+  "benchmark_executed": false,
+  "results": {
+    "schema": "openat2-regular-single-host-feature-probe-v1",
+    "host": {
+      "sysname": "Linux",
+      "release": "6.18.64",
+      "machine": "x86_64"
+    },
+    "sys_openat2": 437,
+    "open_how_size": 24,
+    "regular_flag": 4294967296,
+    "records": [
+      {
+        "method": "original_openat_fstat",
+        "kind": "regular",
+        "opened": true,
+        "open_errno": 0,
+        "fstat_errno": 0,
+        "fstat_regular": 1
+      },
+      {
+        "method": "original_openat_fstat",
+        "kind": "fifo",
+        "opened": true,
+        "open_errno": 0,
+        "fstat_errno": 0,
+        "fstat_regular": 0
+      },
+      {
+        "method": "original_openat_fstat",
+        "kind": "symlink",
+        "opened": false,
+        "open_errno": 40,
+        "fstat_errno": 0,
+        "fstat_regular": -1
+      },
+      {
+        "method": "original_openat_fstat",
+        "kind": "device",
+        "opened": true,
+        "open_errno": 0,
+        "fstat_errno": 0,
+        "fstat_regular": 0
+      },
+      {
+        "method": "openat2_regular",
+        "kind": "regular",
+        "opened": false,
+        "open_errno": 22,
+        "fstat_errno": 0,
+        "fstat_regular": -1
+      },
+      {
+        "method": "openat2_regular",
+        "kind": "fifo",
+        "opened": false,
+        "open_errno": 22,
+        "fstat_errno": 0,
+        "fstat_regular": -1
+      },
+      {
+        "method": "openat2_regular",
+        "kind": "symlink",
+        "opened": false,
+        "open_errno": 22,
+        "fstat_errno": 0,
+        "fstat_regular": -1
+      },
+      {
+        "method": "openat2_regular",
+        "kind": "device",
+        "opened": false,
+        "open_errno": 22,
+        "fstat_errno": 0,
+        "fstat_regular": -1
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "retrieved_date": "2026-12-04",
+  "sources": [
+    {
+      "url": "https://man7.org/linux/man-pages/man2/openat2.2.html",
+      "ref": "turn439178404view0",
+      "facts": "Linux7.2 OPENAT2_REGULAR; rejects non-regular files with EFTYPE; flags is an extensible u64 field"
+    },
+    {
+      "url": "https://github.com/torvalds/linux/blob/master/include/uapi/linux/openat2.h",
+      "ref": "turn381053185search2",
+      "facts": "OPENAT2_REGULAR is (__u64)1<<32"
+    },
+    {
+      "url": "https://linux.googlesource.com/linux/kernel/git/tip/tip/+/refs/heads/perf/urgent/tools/testing/selftests/filesystems/openat2/openat2_test.c",
+      "ref": "turn381053185search9",
+      "facts": "Primary kernel selftest refuses /dev/null with EFTYPE; constant134 in fallback selftest definitions"
+    }
+  ]
+}

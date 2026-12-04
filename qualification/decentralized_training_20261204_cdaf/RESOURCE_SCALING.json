@@ -1,0 +1,61 @@
+{
+  "kind": "algebraic-content-sizes-not-performance-or-wire-measurement",
+  "source_commit": "8a555f83d0ce3696ffcd26f7ad24c778a7f9cb22",
+  "formulae": {
+    "single_moments": "16*((d+1)^2+a*(d+1))",
+    "moments_and_row_digests": "(r+1)*single_moments+192*n",
+    "feature_arrays_only": "8*n*d"
+  },
+  "rows": [
+    {
+      "feature_width": 8,
+      "action_width": 10,
+      "total_rows": 256,
+      "normalized_sources": 16,
+      "single_moment_array_bytes": 2736,
+      "all_moment_array_bytes": 46512,
+      "moment_and_row_digest_content_bytes": 95664,
+      "feature_array_only_bytes": 16384
+    },
+    {
+      "feature_width": 16,
+      "action_width": 10,
+      "total_rows": 256,
+      "normalized_sources": 16,
+      "single_moment_array_bytes": 7344,
+      "all_moment_array_bytes": 124848,
+      "moment_and_row_digest_content_bytes": 174000,
+      "feature_array_only_bytes": 32768
+    },
+    {
+      "feature_width": 32,
+      "action_width": 10,
+      "total_rows": 256,
+      "normalized_sources": 16,
+      "single_moment_array_bytes": 22704,
+      "all_moment_array_bytes": 385968,
+      "moment_and_row_digest_content_bytes": 435120,
+      "feature_array_only_bytes": 65536
+    },
+    {
+      "feature_width": 48,
+      "action_width": 10,
+      "total_rows": 256,
+      "normalized_sources": 16,
+      "single_moment_array_bytes": 46256,
+      "all_moment_array_bytes": 786352,
+      "moment_and_row_digest_content_bytes": 835504,
+      "feature_array_only_bytes": 98304
+    },
+    {
+      "feature_width": 64,
+      "action_width": 10,
+      "total_rows": 256,
+      "normalized_sources": 16,
+      "single_moment_array_bytes": 78000,
+      "all_moment_array_bytes": 1326000,
+      "moment_and_row_digest_content_bytes": 1375152,
+      "feature_array_only_bytes": 131072
+    }
+  ]
+}

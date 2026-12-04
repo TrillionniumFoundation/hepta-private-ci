@@ -1,0 +1,72 @@
+--- a/trillionnium/crates/trnm-data-availability/src/cell/discovery/tests.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/discovery/tests.rs
+@@ -143,10 +143,10 @@
+     fn start(path: &Path, providers: &[SocketAddr]) -> Self {
+         Self::start_after_setup(path, providers, || {})
+     }
+-    fn start_after_setup(
++    fn start_after_setup<T: Send + 'static>(
+         path: &Path,
+         providers: &[SocketAddr],
+-        before_initialize: impl FnOnce() + Send + 'static,
++        before_initialize: impl FnOnce() -> T + Send + 'static,
+     ) -> Self {
+         // Only setup waits on this original finite allowance. Drop/join stays
+         // synchronous; readiness cannot bound later serving-thread scheduling.
+@@ -160,7 +160,9 @@
+         let stop = shutdown.clone();
+         let (ready, accepting) = mpsc::sync_channel(1);
+         let handle = thread::spawn(move || {
+-            before_initialize();
++            // Keep optional test-only observation alive through the real serve
++            // loop. Unit setup keeps returning (); no serving boundary moves.
++            let _initialization_scope = before_initialize();
+             super::transport::serve_cell_rendezvous_with_ready(
+                 &listener,
+                 &owned,
+@@ -205,6 +207,12 @@
+ }
+ #[test]
+ fn rendezvous_fixture_waits_for_initialization_before_starting_request_budget() {
++    #[cfg(unix)]
++    let timing = super::timing_probe::Capture::new();
++    #[cfg(unix)]
++    let caller_timing = timing.token().install("caller", None);
++    #[cfg(unix)]
++    let server_timing = timing.token();
+     let temp = tempfile::tempdir().unwrap();
+     let path = temp.path().join("delayed-rendezvous");
+     let endpoint = "127.0.0.1:31234".parse().unwrap();
+@@ -214,10 +222,19 @@
+     let (returned, returning) = mpsc::sync_channel(1);
+     let owner = thread::spawn(move || {
+         let server = Rendezvous::start_after_setup(&path, &[endpoint], move || {
++            #[cfg(unix)]
++            let scope = server_timing.install("server", Some(0));
++            #[cfg(unix)]
++            super::timing_probe::mark("fixture_setup_wait", Some(setup_deadline), 0);
+             entered.send(()).unwrap();
+             released
+                 .recv_timeout(setup_deadline.saturating_duration_since(Instant::now()))
+                 .unwrap();
++            #[cfg(unix)]
++            {
++                super::timing_probe::mark("fixture_setup_released", Some(setup_deadline), 0);
++                scope
++            }
+         });
+         returned.send(server).unwrap();
+     });
+@@ -258,6 +275,12 @@
+     let served = bootstrap.stop();
+     assert_eq!(served.connections, 1);
+     assert_eq!(served.rejected_requests, 0);
++    #[cfg(unix)]
++    {
++        // Buffer output until both original server join and caller work ended.
++        drop(caller_timing);
++        timing.emit();
++    }
+ }
+ 
+ fn fixture(path: &Path) -> (CellStoreV1, CellManifestV1, Vec<u8>, PathBuf) {

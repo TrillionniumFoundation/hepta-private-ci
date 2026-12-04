@@ -1,0 +1,18 @@
+{
+  "locked_utc": "2026-12-04T07:40:05.496975+00:00",
+  "kind": "post_exposure_reproducibility_plan",
+  "new_model_selection": false,
+  "training_steps": 0,
+  "teacher_calls": 0,
+  "network": false,
+  "cpu_budget_seconds": 20,
+  "library_mode": "retained_original",
+  "expected_forward_calls": 16,
+  "compare_uji": "all retained inputs, labels, writer IDs and eight logit arrays bitwise; all retained statistics exactly",
+  "compare_pen": "all retained source mappings/statistics exactly; original full-test output digest; no historical edited per-row logit reference exists",
+  "files": {
+    "offline_replay.py": "422d935c989c9e6edead5f4238476b058eeaad473256e56115e3ea05542c37b0",
+    "REPLAY_INPUTS.zip": "829b08d47013e92bdd973f4ed989f205edc37b137727e8080d05ae4067c4f3a3"
+  },
+  "sealed_evidence_sha256": "79d0a5ae0e1a88274212ef6db13d732de490122b31c476b3808e14a48a374886"
+}

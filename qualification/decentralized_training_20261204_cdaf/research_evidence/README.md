@@ -1,0 +1,5 @@
+# Exact research evidence package
+
+Read each probe README for results and limits. Files larger than 16 KB whose original suffix is `.json` are stored using deterministic gzip. `PACKAGE_MANIFEST.json` records the original and stored sizes and SHA256 values. Decompress a `.json.gz` member to its original `.json` name to check the sealed experiment manifest; do not treat the compressed bytes as the original file. Other files are copied exactly. The historical probe retains its failed first attempt. The UJI probe had one successful locked evaluation. No source files, prior candidate seals or outcomes were rewritten for packaging.
+
+UJI data attribution: D. Llorens, F. Prat, A. Marzal and J. Vilar (2007), UJI Pen Characters, UCI Machine Learning Repository, https://doi.org/10.24432/C5731G, CC BY 4.0. The UJI ZIP is unchanged; selecting digit segments and transforming their coordinates are documented adaptations. PenDigits attribution: E. Alpaydin and F. Alimoglu (1996), Pen-Based Recognition of Handwritten Digits, UCI, https://doi.org/10.24432/C5MG6K, CC BY 4.0.

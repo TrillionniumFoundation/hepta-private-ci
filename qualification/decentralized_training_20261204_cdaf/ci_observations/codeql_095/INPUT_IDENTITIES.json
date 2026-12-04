@@ -1,0 +1,331 @@
+{
+  "base_commit": "0952922ecb156c402fcbe12b502f814e95596b95",
+  "head_merge_results_equal": {
+    "rust": {
+      "exact_ordered_equality": false,
+      "result_multiset_equal_excluding_artifact_table_indexes": true
+    },
+    "python": {
+      "exact_ordered_equality": true,
+      "result_multiset_equal_excluding_artifact_table_indexes": true
+    },
+    "actions": {
+      "exact_ordered_equality": true,
+      "result_multiset_equal_excluding_artifact_table_indexes": true
+    }
+  },
+  "inputs": [
+    {
+      "artifact_id": 15819700320,
+      "language": "rust",
+      "source": "prospective-merge",
+      "zip_sha256": "9dc00eeef6dd5e3a024c5a11c2ac747dc3e1c706cf4d607d8543e2ffa6d6afb1",
+      "zip_bytes": 235303,
+      "sarif_member": "codeql-results/rust/prospective-merge/rust.sarif",
+      "sarif_sha256": "0660201621c2cdf4110357abc9d420da4dd019e426dc3ed8c837b9dd596b5dae",
+      "source_before": {
+        "base": "efe83d0bc7b0d75c222760a248e23dec3e00f2b2",
+        "candidate": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "kind": "prospective-merge",
+        "prospective_merge": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "tested_tree": "9074b5c95f7fc83556b023218f1e69e4fc17dff5",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4035063541,
+        "tracked_entries": 42571,
+        "tracked_worktree_verified": true
+      },
+      "source_after": {
+        "base": "efe83d0bc7b0d75c222760a248e23dec3e00f2b2",
+        "candidate": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "kind": "prospective-merge",
+        "prospective_merge": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "tested_tree": "9074b5c95f7fc83556b023218f1e69e4fc17dff5",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4035063541,
+        "tracked_entries": 42571,
+        "tracked_worktree_verified": true
+      },
+      "result_count": 979,
+      "step_outcomes": {
+        "code_scanning_upload": "never",
+        "event_commit": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "expected_source_commit": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "language": "rust",
+        "outcomes": {
+          "analyze": "success",
+          "initialize": "success",
+          "retention_controls": "success",
+          "sarif_verify": "success",
+          "source_after": "success",
+          "source_before": "success"
+        },
+        "schema": "trnm-codeql-local-evidence-v1",
+        "source_kind": "prospective-merge"
+      }
+    },
+    {
+      "artifact_id": 15818287246,
+      "language": "python",
+      "source": "head",
+      "zip_sha256": "8d57d0cd5d98b45e3e0207f816ab3ab8b77c01fb60d8595b14608859463b308f",
+      "zip_bytes": 119324,
+      "sarif_member": "codeql-results/python/head/python.sarif",
+      "sarif_sha256": "617b327cd6350bf560f3eeb857b91b2cb6d915ee58b745541420b67bbc577a51",
+      "source_before": {
+        "base": null,
+        "candidate": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "kind": "head",
+        "prospective_merge": null,
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "tested_tree": "9074b5c95f7fc83556b023218f1e69e4fc17dff5",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4035063541,
+        "tracked_entries": 42571,
+        "tracked_worktree_verified": true
+      },
+      "source_after": {
+        "base": null,
+        "candidate": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "kind": "head",
+        "prospective_merge": null,
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "tested_tree": "9074b5c95f7fc83556b023218f1e69e4fc17dff5",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4035063541,
+        "tracked_entries": 42571,
+        "tracked_worktree_verified": true
+      },
+      "result_count": 2,
+      "step_outcomes": {
+        "code_scanning_upload": "never",
+        "event_commit": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "expected_source_commit": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "language": "python",
+        "outcomes": {
+          "analyze": "success",
+          "initialize": "success",
+          "retention_controls": "success",
+          "sarif_verify": "success",
+          "source_after": "success",
+          "source_before": "success"
+        },
+        "schema": "trnm-codeql-local-evidence-v1",
+        "source_kind": "head"
+      }
+    },
+    {
+      "artifact_id": 15818272609,
+      "language": "python",
+      "source": "prospective-merge",
+      "zip_sha256": "c1bf2b11577f246f122eac65b04330108573d12ffa29775c100b7847b0995769",
+      "zip_bytes": 119414,
+      "sarif_member": "codeql-results/python/prospective-merge/python.sarif",
+      "sarif_sha256": "938afdddc7193e79019d025f9decf2848be10033ec03857f31865296817c1eb5",
+      "source_before": {
+        "base": "efe83d0bc7b0d75c222760a248e23dec3e00f2b2",
+        "candidate": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "kind": "prospective-merge",
+        "prospective_merge": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "tested_tree": "9074b5c95f7fc83556b023218f1e69e4fc17dff5",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4035063541,
+        "tracked_entries": 42571,
+        "tracked_worktree_verified": true
+      },
+      "source_after": {
+        "base": "efe83d0bc7b0d75c222760a248e23dec3e00f2b2",
+        "candidate": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "kind": "prospective-merge",
+        "prospective_merge": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "tested_tree": "9074b5c95f7fc83556b023218f1e69e4fc17dff5",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4035063541,
+        "tracked_entries": 42571,
+        "tracked_worktree_verified": true
+      },
+      "result_count": 2,
+      "step_outcomes": {
+        "code_scanning_upload": "never",
+        "event_commit": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "expected_source_commit": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "language": "python",
+        "outcomes": {
+          "analyze": "success",
+          "initialize": "success",
+          "retention_controls": "success",
+          "sarif_verify": "success",
+          "source_after": "success",
+          "source_before": "success"
+        },
+        "schema": "trnm-codeql-local-evidence-v1",
+        "source_kind": "prospective-merge"
+      }
+    },
+    {
+      "artifact_id": 15818156186,
+      "language": "actions",
+      "source": "prospective-merge",
+      "zip_sha256": "8eb29c4969ab37904f46f67763677a68cec8fe5144f2abc2a0b1068d99d8635f",
+      "zip_bytes": 18599,
+      "sarif_member": "codeql-results/actions/prospective-merge/actions.sarif",
+      "sarif_sha256": "3078fc10a32c36a1400b4a044f03d6755fa092036e49df6bf4c43dd05f8435a2",
+      "source_before": {
+        "base": "efe83d0bc7b0d75c222760a248e23dec3e00f2b2",
+        "candidate": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "kind": "prospective-merge",
+        "prospective_merge": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "tested_tree": "9074b5c95f7fc83556b023218f1e69e4fc17dff5",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4035063541,
+        "tracked_entries": 42571,
+        "tracked_worktree_verified": true
+      },
+      "source_after": {
+        "base": "efe83d0bc7b0d75c222760a248e23dec3e00f2b2",
+        "candidate": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "kind": "prospective-merge",
+        "prospective_merge": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "tested_tree": "9074b5c95f7fc83556b023218f1e69e4fc17dff5",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4035063541,
+        "tracked_entries": 42571,
+        "tracked_worktree_verified": true
+      },
+      "result_count": 0,
+      "step_outcomes": {
+        "code_scanning_upload": "never",
+        "event_commit": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "expected_source_commit": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "language": "actions",
+        "outcomes": {
+          "analyze": "success",
+          "initialize": "success",
+          "retention_controls": "success",
+          "sarif_verify": "success",
+          "source_after": "success",
+          "source_before": "success"
+        },
+        "schema": "trnm-codeql-local-evidence-v1",
+        "source_kind": "prospective-merge"
+      }
+    },
+    {
+      "artifact_id": 15817654247,
+      "language": "rust",
+      "source": "head",
+      "zip_sha256": "5da982dc74bf1d533512a9497e29b95af86edb038f598054a4d39d15a8b58d0c",
+      "zip_bytes": 235208,
+      "sarif_member": "codeql-results/rust/head/rust.sarif",
+      "sarif_sha256": "b8f7f5af213660f150e059937f551affc590d6c7a6019ba62bb76bb8b68658c2",
+      "source_before": {
+        "base": null,
+        "candidate": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "kind": "head",
+        "prospective_merge": null,
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "tested_tree": "9074b5c95f7fc83556b023218f1e69e4fc17dff5",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4035063541,
+        "tracked_entries": 42571,
+        "tracked_worktree_verified": true
+      },
+      "source_after": {
+        "base": null,
+        "candidate": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "kind": "head",
+        "prospective_merge": null,
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "tested_tree": "9074b5c95f7fc83556b023218f1e69e4fc17dff5",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4035063541,
+        "tracked_entries": 42571,
+        "tracked_worktree_verified": true
+      },
+      "result_count": 979,
+      "step_outcomes": {
+        "code_scanning_upload": "never",
+        "event_commit": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "expected_source_commit": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "language": "rust",
+        "outcomes": {
+          "analyze": "success",
+          "initialize": "success",
+          "retention_controls": "success",
+          "sarif_verify": "success",
+          "source_after": "success",
+          "source_before": "success"
+        },
+        "schema": "trnm-codeql-local-evidence-v1",
+        "source_kind": "head"
+      }
+    },
+    {
+      "artifact_id": 15817582834,
+      "language": "actions",
+      "source": "head",
+      "zip_sha256": "71b52f32e91d65bc4951cd9c23ebf4367556e3aadc6bb8a457e767719f05967d",
+      "zip_bytes": 18078,
+      "sarif_member": "codeql-results/actions/head/actions.sarif",
+      "sarif_sha256": "84246932d2b62cb7a4dc77cad517b805695b512ebd0caea701781643921ab14e",
+      "source_before": {
+        "base": null,
+        "candidate": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "kind": "head",
+        "prospective_merge": null,
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "tested_tree": "9074b5c95f7fc83556b023218f1e69e4fc17dff5",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4035063541,
+        "tracked_entries": 42571,
+        "tracked_worktree_verified": true
+      },
+      "source_after": {
+        "base": null,
+        "candidate": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "kind": "head",
+        "prospective_merge": null,
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "tested_tree": "9074b5c95f7fc83556b023218f1e69e4fc17dff5",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 4035063541,
+        "tracked_entries": 42571,
+        "tracked_worktree_verified": true
+      },
+      "result_count": 0,
+      "step_outcomes": {
+        "code_scanning_upload": "never",
+        "event_commit": "99557de8044901b2f2f7d30c7bc8fc4f638c9396",
+        "expected_source_commit": "0952922ecb156c402fcbe12b502f814e95596b95",
+        "language": "actions",
+        "outcomes": {
+          "analyze": "success",
+          "initialize": "success",
+          "retention_controls": "success",
+          "sarif_verify": "success",
+          "source_after": "success",
+          "source_before": "success"
+        },
+        "schema": "trnm-codeql-local-evidence-v1",
+        "source_kind": "head"
+      }
+    }
+  ]
+}

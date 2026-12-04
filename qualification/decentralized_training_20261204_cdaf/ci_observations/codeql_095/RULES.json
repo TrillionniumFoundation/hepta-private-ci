@@ -1,0 +1,76 @@
+{
+  "rust/hard-coded-cryptographic-value": {
+    "extension_name": "codeql/rust-queries",
+    "extension_version": null,
+    "rule": {
+      "id": "rust/hard-coded-cryptographic-value",
+      "name": "rust/hard-coded-cryptographic-value",
+      "shortDescription": {
+        "text": "Hard-coded cryptographic value"
+      },
+      "fullDescription": {
+        "text": "Using hard-coded keys, passwords, salts or initialization vectors is not secure."
+      },
+      "defaultConfiguration": {
+        "enabled": true,
+        "level": "warning"
+      },
+      "help": {
+        "text": "# Hard-coded cryptographic value\nHard-coded passwords, keys, initialization vectors, and salts should not be used for cryptographic operations.\n\n* Attackers can easily recover hard-coded values if they have access to the source code or compiled executable.\n* Some hard-coded values are easily guessable.\n* Use of hard-coded values may leave cryptographic operations vulnerable to dictionary attacks, rainbow tables, and other forms of cryptanalysis.\n\n## Recommendation\nUse randomly generated key material, initialization vectors, and salts. Use strong passwords that are not hard-coded.\n\n\n## Example\nThe following example shows instantiating a cipher with hard-coded key material, making the encrypted data vulnerable to recovery.\n\n\n```rust\nlet key: [u8;32] = [0;32]; // BAD: Using hard-coded keys for encryption\nlet cipher = Aes256Gcm::new(&key.into());\n\n```\nIn the fixed code below, the key material is randomly generated and not hard-coded, which protects the encrypted data against recovery. A real application would also need a strategy for secure key management after the key has been generated.\n\n\n```rust\nlet key = Aes256Gcm::generate_key(aes_gcm::aead::OsRng); // GOOD: Using randomly generated keys for encryption\nlet cipher = Aes256Gcm::new(&key);\n\n```\n\n## References\n* OWASP: [Use of hard-coded password](https://www.owasp.org/index.php/Use_of_hard-coded_password).\n* OWASP: [Key Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html).\n* O'Reilly: [Using Salts, Nonces, and Initialization Vectors](https://www.oreilly.com/library/view/secure-programming-cookbook/0596003943/ch04s09.html).\n* Common Weakness Enumeration: [CWE-259](https://cwe.mitre.org/data/definitions/259.html).\n* Common Weakness Enumeration: [CWE-321](https://cwe.mitre.org/data/definitions/321.html).\n* Common Weakness Enumeration: [CWE-798](https://cwe.mitre.org/data/definitions/798.html).\n* Common Weakness Enumeration: [CWE-1204](https://cwe.mitre.org/data/definitions/1204.html).\n",
+        "markdown": "# Hard-coded cryptographic value\nHard-coded passwords, keys, initialization vectors, and salts should not be used for cryptographic operations.\n\n* Attackers can easily recover hard-coded values if they have access to the source code or compiled executable.\n* Some hard-coded values are easily guessable.\n* Use of hard-coded values may leave cryptographic operations vulnerable to dictionary attacks, rainbow tables, and other forms of cryptanalysis.\n\n## Recommendation\nUse randomly generated key material, initialization vectors, and salts. Use strong passwords that are not hard-coded.\n\n\n## Example\nThe following example shows instantiating a cipher with hard-coded key material, making the encrypted data vulnerable to recovery.\n\n\n```rust\nlet key: [u8;32] = [0;32]; // BAD: Using hard-coded keys for encryption\nlet cipher = Aes256Gcm::new(&key.into());\n\n```\nIn the fixed code below, the key material is randomly generated and not hard-coded, which protects the encrypted data against recovery. A real application would also need a strategy for secure key management after the key has been generated.\n\n\n```rust\nlet key = Aes256Gcm::generate_key(aes_gcm::aead::OsRng); // GOOD: Using randomly generated keys for encryption\nlet cipher = Aes256Gcm::new(&key);\n\n```\n\n## References\n* OWASP: [Use of hard-coded password](https://www.owasp.org/index.php/Use_of_hard-coded_password).\n* OWASP: [Key Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html).\n* O'Reilly: [Using Salts, Nonces, and Initialization Vectors](https://www.oreilly.com/library/view/secure-programming-cookbook/0596003943/ch04s09.html).\n* Common Weakness Enumeration: [CWE-259](https://cwe.mitre.org/data/definitions/259.html).\n* Common Weakness Enumeration: [CWE-321](https://cwe.mitre.org/data/definitions/321.html).\n* Common Weakness Enumeration: [CWE-798](https://cwe.mitre.org/data/definitions/798.html).\n* Common Weakness Enumeration: [CWE-1204](https://cwe.mitre.org/data/definitions/1204.html).\n"
+      },
+      "properties": {
+        "tags": [
+          "security",
+          "external/cwe/cwe-259",
+          "external/cwe/cwe-321",
+          "external/cwe/cwe-798",
+          "external/cwe/cwe-1204"
+        ],
+        "description": "Using hard-coded keys, passwords, salts or initialization\n              vectors is not secure.",
+        "id": "rust/hard-coded-cryptographic-value",
+        "kind": "path-problem",
+        "name": "Hard-coded cryptographic value",
+        "precision": "high",
+        "problem.severity": "warning",
+        "security-severity": "9.8"
+      }
+    }
+  },
+  "py/redos": {
+    "extension_name": "codeql/python-queries",
+    "extension_version": null,
+    "rule": {
+      "id": "py/redos",
+      "name": "py/redos",
+      "shortDescription": {
+        "text": "Inefficient regular expression"
+      },
+      "fullDescription": {
+        "text": "A regular expression that requires exponential time to match certain inputs can be a performance bottleneck, and may be vulnerable to denial-of-service attacks."
+      },
+      "defaultConfiguration": {
+        "enabled": true,
+        "level": "error"
+      },
+      "help": {
+        "text": "# Inefficient regular expression\nSome regular expressions take a long time to match certain input strings to the point where the time it takes to match a string of length *n* is proportional to *n<sup>k</sup>* or even *2<sup>n</sup>*. Such regular expressions can negatively affect performance, or even allow a malicious user to perform a Denial of Service (\"DoS\") attack by crafting an expensive input string for the regular expression to match.\n\nThe regular expression engine provided by Python uses a backtracking non-deterministic finite automata to implement regular expression matching. While this approach is space-efficient and allows supporting advanced features like capture groups, it is not time-efficient in general. The worst-case time complexity of such an automaton can be polynomial or even exponential, meaning that for strings of a certain shape, increasing the input length by ten characters may make the automaton about 1000 times slower.\n\nTypically, a regular expression is affected by this problem if it contains a repetition of the form `r*` or `r+` where the sub-expression `r` is ambiguous in the sense that it can match some string in multiple ways. More information about the precise circumstances can be found in the references.\n\n\n## Recommendation\nModify the regular expression to remove the ambiguity, or ensure that the strings matched with the regular expression are short enough that the time-complexity does not matter.\n\n\n## Example\nConsider this regular expression:\n\n```python\n\n^_(__|.)+_$\n```\nIts sub-expression `\"(__|.)+?\"` can match the string `\"__\"` either by the first alternative `\"__\"` to the left of the `\"|\"` operator, or by two repetitions of the second alternative `\".\"` to the right. Thus, a string consisting of an odd number of underscores followed by some other character will cause the regular expression engine to run for an exponential amount of time before rejecting the input.\n\nThis problem can be avoided by rewriting the regular expression to remove the ambiguity between the two branches of the alternative inside the repetition:\n\n```python\n\n^_(__|[^_])+_$\n```\n\n## References\n* OWASP: [Regular expression Denial of Service - ReDoS](https://www.owasp.org/index.php/Regular_expression_Denial_of_Service_-_ReDoS).\n* Wikipedia: [ReDoS](https://en.wikipedia.org/wiki/ReDoS).\n* Wikipedia: [Time complexity](https://en.wikipedia.org/wiki/Time_complexity).\n* James Kirrage, Asiri Rathnayake, Hayo Thielecke: [Static Analysis for Regular Expression Denial-of-Service Attack](https://arxiv.org/abs/1301.0849).\n* Common Weakness Enumeration: [CWE-1333](https://cwe.mitre.org/data/definitions/1333.html).\n* Common Weakness Enumeration: [CWE-400](https://cwe.mitre.org/data/definitions/400.html).\n",
+        "markdown": "# Inefficient regular expression\nSome regular expressions take a long time to match certain input strings to the point where the time it takes to match a string of length *n* is proportional to *n<sup>k</sup>* or even *2<sup>n</sup>*. Such regular expressions can negatively affect performance, or even allow a malicious user to perform a Denial of Service (\"DoS\") attack by crafting an expensive input string for the regular expression to match.\n\nThe regular expression engine provided by Python uses a backtracking non-deterministic finite automata to implement regular expression matching. While this approach is space-efficient and allows supporting advanced features like capture groups, it is not time-efficient in general. The worst-case time complexity of such an automaton can be polynomial or even exponential, meaning that for strings of a certain shape, increasing the input length by ten characters may make the automaton about 1000 times slower.\n\nTypically, a regular expression is affected by this problem if it contains a repetition of the form `r*` or `r+` where the sub-expression `r` is ambiguous in the sense that it can match some string in multiple ways. More information about the precise circumstances can be found in the references.\n\n\n## Recommendation\nModify the regular expression to remove the ambiguity, or ensure that the strings matched with the regular expression are short enough that the time-complexity does not matter.\n\n\n## Example\nConsider this regular expression:\n\n```python\n\n^_(__|.)+_$\n```\nIts sub-expression `\"(__|.)+?\"` can match the string `\"__\"` either by the first alternative `\"__\"` to the left of the `\"|\"` operator, or by two repetitions of the second alternative `\".\"` to the right. Thus, a string consisting of an odd number of underscores followed by some other character will cause the regular expression engine to run for an exponential amount of time before rejecting the input.\n\nThis problem can be avoided by rewriting the regular expression to remove the ambiguity between the two branches of the alternative inside the repetition:\n\n```python\n\n^_(__|[^_])+_$\n```\n\n## References\n* OWASP: [Regular expression Denial of Service - ReDoS](https://www.owasp.org/index.php/Regular_expression_Denial_of_Service_-_ReDoS).\n* Wikipedia: [ReDoS](https://en.wikipedia.org/wiki/ReDoS).\n* Wikipedia: [Time complexity](https://en.wikipedia.org/wiki/Time_complexity).\n* James Kirrage, Asiri Rathnayake, Hayo Thielecke: [Static Analysis for Regular Expression Denial-of-Service Attack](https://arxiv.org/abs/1301.0849).\n* Common Weakness Enumeration: [CWE-1333](https://cwe.mitre.org/data/definitions/1333.html).\n* Common Weakness Enumeration: [CWE-400](https://cwe.mitre.org/data/definitions/400.html).\n"
+      },
+      "properties": {
+        "tags": [
+          "security",
+          "external/cwe/cwe-1333",
+          "external/cwe/cwe-400"
+        ],
+        "description": "A regular expression that requires exponential time to match certain inputs\n              can be a performance bottleneck, and may be vulnerable to denial-of-service\n              attacks.",
+        "id": "py/redos",
+        "kind": "problem",
+        "name": "Inefficient regular expression",
+        "precision": "high",
+        "problem.severity": "error",
+        "security-severity": "7.5"
+      }
+    }
+  }
+}

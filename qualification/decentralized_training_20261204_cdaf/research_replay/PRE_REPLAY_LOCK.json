@@ -1,0 +1,24 @@
+{
+  "locked_utc": "2026-12-04T07:40:59.741749+00:00",
+  "kind": "post_exposure_reproducibility_plan",
+  "new_model_selection": false,
+  "training_steps": 0,
+  "teacher_calls": 0,
+  "network": false,
+  "cpu_budget_seconds": 20,
+  "library_mode": "retained_original",
+  "expected_forward_calls": 16,
+  "compare_uji": "all retained inputs, labels, writer IDs and eight logit arrays bitwise; all retained statistics exactly",
+  "compare_pen": "all retained source mappings/statistics exactly; original full-test output digest; no historical edited per-row logit reference exists",
+  "files": {
+    "offline_replay.py": "7a398b5cd45cb832a86c1b87f57a80e4db64e737d546939d4d106a459f7426c6",
+    "REPLAY_INPUTS.zip": "d4fff5a020fd4bff1784f5a7b5cf11ab32be17dc786422cda827fccbcea18a45"
+  },
+  "sealed_evidence_sha256": "79d0a5ae0e1a88274212ef6db13d732de490122b31c476b3808e14a48a374886",
+  "pre_execution_amendment": {
+    "reason": "Include repository LICENSE and NOTICE in standalone dependency archive before any replay",
+    "previous_lock_sha256": "baf75a9fe896676a5b56096f7e13a2b07657785e83d27a90945df85510af2770",
+    "model_executions_before_amendment": 0,
+    "candidate_or_preprocessing_changes": false
+  }
+}

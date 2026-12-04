@@ -1,0 +1,164 @@
+{
+  "schema": "same-thread-w1-retained-trace-bound-v1",
+  "source_commit": "0952922ecb156c402fcbe12b502f814e95596b95",
+  "report_artifact_id": 15818842470,
+  "report_member": "from-zero-native/confirmation/report.json",
+  "report_bytes": 15218463,
+  "report_sha256": "1e484269d057dc3240520a7cdcfc723f76760ba0ab44f6341d499fb5643c2e53",
+  "successful_rows": [
+    {
+      "mode": "attack-free-baseline",
+      "page_index": 0,
+      "work_accepted": true,
+      "work_cpu_ns": 31068184,
+      "work_wall_ns": 92324158,
+      "host_checkpoint_cpu_ns": 29039992,
+      "host_checkpoint_wall_ns": 29029266,
+      "host_checkpoint_completed": 1099,
+      "host_cpu_fraction": 0.9347180382348708,
+      "remaining_nonhost_cpu_ns": 2028192,
+      "fixed_host_cpu_speedup_upper_bound": 1.0698413415540886
+    },
+    {
+      "mode": "attack-free-baseline",
+      "page_index": 1,
+      "work_accepted": true,
+      "work_cpu_ns": 30211187,
+      "work_wall_ns": 133517857,
+      "host_checkpoint_cpu_ns": 28325183,
+      "host_checkpoint_wall_ns": 28291577,
+      "host_checkpoint_completed": 1099,
+      "host_cpu_fraction": 0.9375726614118141,
+      "remaining_nonhost_cpu_ns": 1886004,
+      "fixed_host_cpu_speedup_upper_bound": 1.066584000534083
+    },
+    {
+      "mode": "attack-free-baseline",
+      "page_index": 2,
+      "work_accepted": true,
+      "work_cpu_ns": 30039508,
+      "work_wall_ns": 103930075,
+      "host_checkpoint_cpu_ns": 28140842,
+      "host_checkpoint_wall_ns": 28119524,
+      "host_checkpoint_completed": 1099,
+      "host_cpu_fraction": 0.9367943709331058,
+      "remaining_nonhost_cpu_ns": 1898666,
+      "fixed_host_cpu_speedup_upper_bound": 1.067470120474718
+    },
+    {
+      "mode": "attack-free-baseline",
+      "page_index": 3,
+      "work_accepted": true,
+      "work_cpu_ns": 29966976,
+      "work_wall_ns": 104966720,
+      "host_checkpoint_cpu_ns": 28118411,
+      "host_checkpoint_wall_ns": 28082915,
+      "host_checkpoint_completed": 1099,
+      "host_cpu_fraction": 0.9383132619053721,
+      "remaining_nonhost_cpu_ns": 1848565,
+      "fixed_host_cpu_speedup_upper_bound": 1.0657421573359889
+    },
+    {
+      "mode": "attack-free-baseline",
+      "page_index": 4,
+      "work_accepted": true,
+      "work_cpu_ns": 30001246,
+      "work_wall_ns": 106117713,
+      "host_checkpoint_cpu_ns": 28095543,
+      "host_checkpoint_wall_ns": 28086610,
+      "host_checkpoint_completed": 1099,
+      "host_cpu_fraction": 0.9364792048970233,
+      "remaining_nonhost_cpu_ns": 1905703,
+      "fixed_host_cpu_speedup_upper_bound": 1.0678293706585418
+    },
+    {
+      "mode": "attack-free-baseline",
+      "page_index": 5,
+      "work_accepted": true,
+      "work_cpu_ns": 30029904,
+      "work_wall_ns": 107011651,
+      "host_checkpoint_cpu_ns": 28138661,
+      "host_checkpoint_wall_ns": 28105860,
+      "host_checkpoint_completed": 1099,
+      "host_cpu_fraction": 0.9370213437911756,
+      "remaining_nonhost_cpu_ns": 1891243,
+      "fixed_host_cpu_speedup_upper_bound": 1.0672115492631296
+    },
+    {
+      "mode": "attack-free-baseline",
+      "page_index": 6,
+      "work_accepted": true,
+      "work_cpu_ns": 30474377,
+      "work_wall_ns": 181775655,
+      "host_checkpoint_cpu_ns": 28579462,
+      "host_checkpoint_wall_ns": 28559504,
+      "host_checkpoint_completed": 1099,
+      "host_cpu_fraction": 0.9378194015254192,
+      "remaining_nonhost_cpu_ns": 1894915,
+      "fixed_host_cpu_speedup_upper_bound": 1.0663033824779486
+    },
+    {
+      "mode": "from-zero-pressure",
+      "page_index": 0,
+      "work_accepted": true,
+      "work_cpu_ns": 38890153,
+      "work_wall_ns": 508535184,
+      "host_checkpoint_cpu_ns": 36475704,
+      "host_checkpoint_wall_ns": 39641630,
+      "host_checkpoint_completed": 1099,
+      "host_cpu_fraction": 0.9379161866501271,
+      "remaining_nonhost_cpu_ns": 2414449,
+      "fixed_host_cpu_speedup_upper_bound": 1.0661933488658641
+    },
+    {
+      "mode": "from-zero-pressure",
+      "page_index": 1,
+      "work_accepted": true,
+      "work_cpu_ns": 36473172,
+      "work_wall_ns": 503674743,
+      "host_checkpoint_cpu_ns": 34096317,
+      "host_checkpoint_wall_ns": 37142001,
+      "host_checkpoint_completed": 1099,
+      "host_cpu_fraction": 0.9348327861366157,
+      "remaining_nonhost_cpu_ns": 2376855,
+      "fixed_host_cpu_speedup_upper_bound": 1.069710021759828
+    }
+  ],
+  "failed_prefix_rows": [
+    {
+      "mode": "from-zero-pressure",
+      "page_index": 2,
+      "work_accepted": false,
+      "work_cpu_ns": 14171880,
+      "work_wall_ns": 399568483,
+      "host_checkpoint_cpu_ns": 13149820,
+      "host_checkpoint_wall_ns": 14940591,
+      "host_checkpoint_completed": 373,
+      "host_cpu_fraction": 0.9278811279801974,
+      "remaining_nonhost_cpu_ns": 1022060,
+      "fixed_host_cpu_speedup_upper_bound": 1.0777242578225406
+    }
+  ],
+  "callback_minimum": {
+    "before_replay": 1,
+    "noise": 256,
+    "noise_matrix_rows": 128,
+    "transcript_tiles": 512,
+    "before_product": 1,
+    "product_matrix_rows": 200,
+    "before_verified": 1,
+    "total": 1099,
+    "before_first_transcript_tile": 385
+  },
+  "assumptions": [
+    "N=64,R=8; SHA256 supplies at most eight accepted u32 values per round; rejection sampling can only increase callbacks.",
+    "Mandatory fresh Host checkpoints are synchronous in the same caller as the work-phase thread CPU clock.",
+    "Faster arithmetic leaves recorded Host cost fixed for this conditional CPU-only counterfactual."
+  ],
+  "non_claims": [
+    "No end-to-end latency or throughput bound is inferred.",
+    "No claim that scheduler, Host implementation, I/O or quota competition cannot improve.",
+    "No transfer of these timings to the distinct 4105-page history workload.",
+    "No removal of a native verification boundary or Host check is proposed."
+  ]
+}

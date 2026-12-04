@@ -1,0 +1,80 @@
+{
+  "adaptive_holdout": {
+    "additional_confirmation_queries": 1,
+    "label_vectors_exhausted": 256,
+    "n": 8,
+    "queries_to_recover": 9
+  },
+  "after_40_steps_from_unit_state_decimal_display": {
+    "baseline": "0.0115292150461",
+    "combined": "16.9453124757",
+    "first_edit_only": "0.442002433879",
+    "second_edit_only": "0.442002433879"
+  },
+  "checks": {
+    "aggregate_counts_recover_every_binary_holdout": true,
+    "all_earlier_looks_counted_within_alpha": true,
+    "anytime_two_axis_budget_bounded": true,
+    "asynchronous_invariant_update": true,
+    "attempt_error_budget_telescopes": true,
+    "combined_disjoint_edge_edits_unstable": true,
+    "each_separate_edge_edit_stable": true,
+    "finite_horizon_envelope_exact": true,
+    "minority_source_utility_worsens": true,
+    "null_betting_factor_has_unit_conditional_mean": true,
+    "recurrent_baseline_stable": true,
+    "recurrent_square_identities": true,
+    "same_pooled_onehot_objective_improves": true,
+    "weighted_small_gain_witness": true
+  },
+  "evidence_class": "exact_mathematical_fixtures",
+  "limitations": [
+    "No model, user trajectory, repository runtime, or production verifier is executed.",
+    "Exact finite fixtures illustrate assumptions and do not prove learning utility or security.",
+    "The aggregate-score construction assumes arbitrary predictions on distinct known inputs.",
+    "The anytime guarantee needs the stated conditional null and cannot repair exposed holdout reuse."
+  ],
+  "pooled_objective_vs_per_user_utility": {
+    "new_pooled_objective": "301/102",
+    "new_source_a_loss": "5/10404",
+    "new_source_b_loss": "20201/10404",
+    "old_source_b_loss": 1,
+    "parent": [
+      0,
+      0
+    ],
+    "parent_pooled_objective": 101,
+    "pooled_optimum": [
+      "50/51",
+      "1/102"
+    ],
+    "ridge": 1,
+    "source_rows": {
+      "A": 100,
+      "B": 1
+    }
+  },
+  "recurrent_two_step_factors": {
+    "baseline": "4/5",
+    "combined": "144/125",
+    "first_edit_only": "24/25",
+    "second_edit_only": "24/25"
+  },
+  "schema": "feedback-adaptive-evaluation-math-v1",
+  "script_sha256": "19ceccc471aa2726ac865d588007efd55601204870e89dffcc922eb88c45118b",
+  "sequential_test": {
+    "alpha": "1/20",
+    "exact_crossing_probability": "5541/262144",
+    "horizon": 20,
+    "stake": "1/2",
+    "threshold": "20"
+  },
+  "small_gain_witness": {
+    "delta_weighted_bound": "1/100",
+    "q": "9/10",
+    "w": [
+      "9/4",
+      "1"
+    ]
+  }
+}

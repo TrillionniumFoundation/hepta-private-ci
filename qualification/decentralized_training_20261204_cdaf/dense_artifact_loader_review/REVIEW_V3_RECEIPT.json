@@ -1,0 +1,64 @@
+{
+  "schema": "independent-readonly-dense-loader-v3-review-v1",
+  "base_commit": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+  "base_tree": "1d135473c81fadf42ea8617b2fc6ce8c7de28783",
+  "packet_path": "/workspace/scratch/cdafc81bdfe1/neuron-audit/dense_artifact_packet_v3.json",
+  "packet_sha256": "bb7a7cf6d4905d27d8ed75aa5506ec1c247868d5ebcc0e2450ec18288cc505c8",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/BUILD.bazel",
+      "bytes": 5964,
+      "sha256": "d9e2f73df16bbbdf44ed010c46708c83f24cbf9c23da63e5ce80e65dad180343",
+      "packet_and_worktree_match": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/dense_cell_head_model.rs",
+      "bytes": 9920,
+      "sha256": "caec8c0ba2d7e609add48aea5bdf3ebd5f0a0fbca61595d55327b1498586f521",
+      "packet_and_worktree_match": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/dense_cell_head_profile.rs",
+      "bytes": 9867,
+      "sha256": "06e7ee67cbf00eba14980179a3960eece6131662813da673a9af605dd5c59be3",
+      "packet_and_worktree_match": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/dense_cell_head_test_support.rs",
+      "bytes": 14613,
+      "sha256": "7a4e925a48f22b0f89d8aa1a093e7db0bb3b642467ff708547cbd1170dc58fa0",
+      "packet_and_worktree_match": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/dense_cell_head_time_tests.rs",
+      "bytes": 5025,
+      "sha256": "84f52cebf482ce2dee39bace3582f5facc67edf0f60b600ed024f8873146f0b0",
+      "packet_and_worktree_match": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "bytes": 16494,
+      "sha256": "3b170987ecfa877c5ad82f5d34c1c7b43c96d7cce9aaffcb13b02cc84a0be6f7",
+      "packet_and_worktree_match": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/dense_cell_head_owner.rs",
+      "bytes": 14735,
+      "sha256": "c1acdc43e757bab75670922bdab5854688b8439958529bd452490901d01ea3b8",
+      "packet_and_worktree_match": true
+    }
+  ],
+  "all_7_exact_match": true,
+  "initial_review_sha256": "325dd87c5951badb41bb6606d1fd6bec6c1cfba78fe19d22f21c9227336ac7ed",
+  "initial_receipt_sha256": "61d29b965ce902c70ced701d7dde4976c71237479af651eac4079ae174c41f45",
+  "v3_review_sha256": "a976c71590216c8bd902429e1c554c912587e532377f87961abc16334f43fb2d",
+  "finding": {
+    "id": "DENSE-R1",
+    "status": "source_fixed_in_v3_native_qualification_pending",
+    "reviewer_ran_control": false
+  },
+  "new_independent_blockers": [],
+  "source_edits": 0,
+  "rust_compiles_or_tests": 0,
+  "other_qualification": "strict parent/candidate exact current Replay use; no cross-source/frontier authorization or useful-work qualification"
+}
