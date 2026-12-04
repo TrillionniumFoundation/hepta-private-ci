@@ -25,6 +25,11 @@ const MAX_POLICY_IDENTITIES: i64 = 4096;
 const MAX_POLICY_REVISIONS: i64 = 1024;
 const MAX_LIFETIME_SECONDS: i64 = 31 * 24 * 60 * 60;
 
+#[path = "shared_experience_readback.rs"]
+mod readback;
+pub use readback::MAX_SHARED_EXPERIENCE_READBACK_BYTES_V1;
+pub use readback::SharedExperienceReadbackV1;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum SharedExperiencePurposeV1 {
     Recall,
@@ -360,7 +365,11 @@ impl CognitiveStore {
             ));
         }
         let current = self
-            .read_shared_experience(&receipt.consumer, &receipt.policy_id, &receipt.purpose)
+            .read_shared_experience_pinned(
+                &receipt.consumer,
+                &receipt.purpose,
+                &receipt.readback()?,
+            )
             .await?;
         if current != *receipt {
             return Err(CognitiveStoreError::Conflict(

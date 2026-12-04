@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"systemd-run --user --unit=hepta-owner-readback-7b43-3a1d-prepare-v1 --wait --collect --pipe -p CPUQuota=100% -p CPUQuotaPeriodSec=100ms -p MemoryMax=4G -p Nice=10 -p RuntimeMaxSec=120 -p TimeoutStopSec=5 /usr/bin/python3 /home/qian-qi/hepta-shared-readback-7b43-3a1d-v1.runner.py prepare\"\n    ],\n    \"created_unix_ms\": 1796399483050,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a241c0c8aa-e37d-a59c\",\n    \"idempotency_key\": \"hepta-owner-readback-7b43-3a1d-prepare-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a241c0c8aa-e37d-a59c\",\n    \"request_digest\": \"6b7a9d5162c4fbb0d2b79de4f2f3b153a48123b847e4ef91243bafe424ab77b6\",\n    \"request_fingerprint\": 7744675482091977648,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a241c0c8aa-e37d-a59c\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a241c0c8aa-e37d-a59c\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}
