@@ -1,0 +1,282 @@
+"""Frozen, bounded public WeightCode comparison for Colab/Kaggle.
+
+No credentials, private trading data or model API are required by this payload.
+Original author NumPy inference scores all candidates. Gradient training is
+restricted to the same published 65 experience rows. Public test scores never
+select a candidate. This is a single-checkpoint comparison, not new blind data.
+"""
+from __future__ import annotations
+import hashlib
+import itertools
+import json
+import os
+import platform
+import resource
+import subprocess
+import sys
+import tarfile
+import time
+import traceback
+from datetime import datetime, timezone
+from pathlib import Path
+
+for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ[k] = "2"
+os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+COMMIT = "297c24db4b63c09a78d3552ac5f90865eaf95c9a"
+WORK = Path.cwd() / "scan_compare_work"
+OUT = Path.cwd() / "result.json"
+START = time.perf_counter()
+REPORT = {"schema": "wsp_scan_cloud_comparison_v1", "status": "starting",
+          "started_utc": datetime.now(timezone.utc).isoformat(), "upstream_commit": COMMIT,
+          "candidate_records": [], "training_trajectories": [], "timings": {},
+          "scope": "Public single-checkpoint matched-candidate comparison; no HeptaTrader data",
+          "llm_calls_this_run": 0, "max_adam_steps": 1200, "max_wall_seconds": 3600}
+
+
+def write_report():
+    REPORT["elapsed_seconds"] = time.perf_counter() - START
+    OUT.write_text(json.dumps(REPORT, indent=2) + "\n")
+
+
+def emit(event, **values):
+    print(json.dumps({"event": event, "elapsed": time.perf_counter() - START, **values}), flush=True)
+    write_report()
+
+
+def main():
+    if WORK.exists():
+        raise RuntimeError("Work directory exists; reconcile the existing job rather than rerunning")
+    WORK.mkdir()
+    repo = WORK / "WeightCode"
+    subprocess.run(["git", "clone", "--quiet", "--depth", "1", "https://github.com/Gen-Verse/WeightCode.git", str(repo)], check=True, timeout=180)
+    found = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+    if found != COMMIT:
+        subprocess.run(["git", "fetch", "--quiet", "--depth", "1", "origin", COMMIT], cwd=repo, check=True, timeout=120)
+        subprocess.run(["git", "checkout", "--quiet", COMMIT], cwd=repo, check=True, timeout=30)
+    sys.path.insert(0, str(repo))
+    import numpy as np
+    import torch
+    from weightcode.baselines.instance_io import load_instance
+    from weightcode.baselines.fit.seqgrad import rebuild, seq_parity
+    from weightcode.common.identity import params_sha256, count_changed, save_params
+    from weightcode.data import scan as S
+    from weightcode.evalkit.metrics import rows_right
+    from weightcode.examples.fetch import checked_files, hf_files
+    from weightcode.examples.scan import INSTANCE_ID, SESSION_ID, SESSION_PREFIXES, PROGRAM_SHA256, CHILD_SHA256, TEST_SHA256, SCAN_RAW_URL
+    from weightcode.examples.replay import replay_session
+    from weightcode.harness.seqskill import scan_experience
+    from weightcode.sandbox.program import UnisolatedRunner
+    from weightcode.sandbox import program as program_runner
+    from weightcode.models import transformer as T
+    if not torch.cuda.is_available():
+        raise RuntimeError("Requested GPU is absent; refusing an unbudgeted CPU training fallback")
+    torch.set_num_threads(2)
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    torch.set_float32_matmul_precision("highest")
+    REPORT["environment"] = {"python": sys.version, "numpy": np.__version__, "torch": torch.__version__,
+                             "cuda": torch.version.cuda, "gpu": torch.cuda.get_device_name(0), "platform": platform.platform(),
+                             "cuda_tf32": torch.backends.cuda.matmul.allow_tf32, "threads": torch.get_num_threads()}
+    dl = WORK / "downloads"
+    hf_files([f"weights/instances/{INSTANCE_ID}/", *SESSION_PREFIXES], dl / "hf")
+    checked_files({p: SCAN_RAW_URL.format(commit=S.SCAN_COMMIT, path=p) for p in S.RAW_SHA256}, S.RAW_SHA256, dl / "scan")
+    instance = load_instance(dl / "hf/weights/instances" / INSTANCE_ID)
+    base = instance.params
+    REPORT["parent_sha256"] = instance.params_sha256
+    REPORT["n_params"] = sum(v.size for v in base.values())
+    built = S.build_condition_splits(dl / "scan", "addprim_jump")
+    for split, key in (("V_check", "vcheck_content_sha256"), ("old_check", "oldcheck_content_sha256"),
+                       ("V_select", "vselect_content_sha256"), ("old_select", "oldselect_content_sha256")):
+        if params_sha256(built.private[split]) != instance.private[key]:
+            raise RuntimeError("Published split hash mismatch: " + split)
+    if params_sha256(built.sealed) != TEST_SHA256:
+        raise RuntimeError("Published test hash mismatch")
+    REPORT["test_sha256"] = TEST_SHA256
+    evidence = instance.evidence
+    fitx = np.concatenate([evidence["x_prim"], evidence["x_old"]])
+    fity = np.concatenate([evidence["y_prim"], evidence["y_old"]])
+    if len(fitx) != 65:
+        raise RuntimeError("Expected exactly 65 published experience rows")
+    REPORT["fit_content_sha256"] = params_sha256({"x": fitx, "y": fity})
+    REPORT["timings"]["setup_seconds"] = time.perf_counter() - START
+    emit("setup_complete", environment=REPORT["environment"])
+
+    tick = time.perf_counter()
+    # Infrastructure-only correction after attempt 1: the enclosing Hepta job
+    # hard-limits each file to 128 MiB; the author runner defaults to 256 MiB.
+    # Respect the stricter existing hard limit instead of trying to raise it.
+    outer_file_limit = resource.getrlimit(resource.RLIMIT_FSIZE)[1]
+    original_file_limit = program_runner.FILE_SIZE_LIMIT_BYTES
+    if outer_file_limit != resource.RLIM_INFINITY:
+        program_runner.FILE_SIZE_LIMIT_BYTES = min(original_file_limit, outer_file_limit)
+    REPORT["runner_file_limits"] = {"outer_hard":outer_file_limit,"author_default":original_file_limit,
+                                    "effective":program_runner.FILE_SIZE_LIMIT_BYTES,
+                                    "reason":"Respect existing stricter Hepta hard limit; no numerical protocol change"}
+    # The published hash-checked numerical editor has already been source reviewed.
+    # It receives only staged model/experience, not validation or test labels.
+    replay = replay_session(instance, dl / "hf/records/sessions" / SESSION_ID, PROGRAM_SHA256, CHILD_SHA256,
+                            UnisolatedRunner(Path(sys.executable), 8 * 2**30, 2), WORK / "editor_replay",
+                            experience=scan_experience(instance), wall_s=600)
+    if not replay.exact:
+        raise RuntimeError("Published editor did not reproduce its exact child hash")
+    full = replay.child
+    REPORT["replay"] = replay.record
+    REPORT["timings"]["numerical_editor_replay_seconds"] = time.perf_counter() - tick
+    REPORT["editor_forward_rows_static"] = 15195
+    REPORT["editor_forward_calls_static"] = 10
+    REPORT["editor_synthesis_cost"] = "Not measured; replay excludes original LLM program construction/search"
+    emit("editor_reproduced", changed=replay.n_changed)
+
+    # Check PyTorch rebuild on fit rows before any parameter update.
+    parity_model = rebuild(base)
+    diff, bound = seq_parity(parity_model, base, instance.forward, fitx)
+    with torch.no_grad():
+        reference = instance.forward(base, fitx)
+        gpu = parity_model.cuda()(torch.from_numpy(fitx).cuda()).cpu().numpy()
+    gpu_diff = float(np.max(np.abs(gpu.astype(np.float64) - reference.astype(np.float64))))
+    if gpu_diff > bound:
+        raise RuntimeError(f"CUDA parity {gpu_diff} exceeds {bound}")
+    REPORT["parity"] = {"cpu_max_abs_diff": diff, "gpu_max_abs_diff": gpu_diff, "bound": bound}
+    del parity_model, reference, gpu
+    torch.cuda.empty_cache()
+    emit("forward_parity_passed", parity=REPORT["parity"])
+
+    check_new, check_old = built.private["V_check"], built.private["old_check"]
+    checkx = np.concatenate([check_new["x"], check_old["x"]])
+    checky = np.concatenate([check_new["y"], check_old["y"]])
+    nc = len(check_new["x"])
+    def infer(params, x):
+        return np.concatenate([instance.forward(params, x[i:i+128]).argmax(-1) for i in range(0, len(x), 128)])
+    start_check = time.perf_counter()
+    base_check_pred = infer(base, checkx)
+    base_check_right = rows_right(checky, base_check_pred)
+    REPORT["base_check"] = {"new": int(base_check_right[:nc].sum()), "old": int(base_check_right[nc:].sum()),
+                            "n_new": nc, "n_old": len(checky)-nc}
+    REPORT["timings"]["base_check_seconds"] = time.perf_counter() - start_check
+    candidates = {}
+    families = {}
+    def register(family, cid, candidate, configuration, training_seconds=0.0, reuse_base=False):
+        tick = time.perf_counter()
+        pred = base_check_pred if reuse_base else infer(candidate, checkx)
+        rr = rows_right(checky, pred)
+        rec = {"family": family, "id": cid, "configuration": configuration, "params_sha256": params_sha256(candidate),
+               "changed": count_changed(base, candidate), "training_seconds": training_seconds,
+               "check_evaluation_seconds": time.perf_counter()-tick}
+        for part, sl in (("new", slice(None,nc)), ("old", slice(nc,None))):
+            a, b = rr[sl], base_check_right[sl]
+            rec[part] = {"n": len(a), "correct": int(a.sum()), "fixed": int((a & ~b).sum()), "broken": int((~a & b).sum()),
+                         "score": int(a.sum())-int(b.sum())}
+        rec["joint_score"] = rec["new"]["score"] + rec["old"]["score"]
+        REPORT["candidate_records"].append(rec)
+        candidates[cid] = candidate
+        families.setdefault(family, []).append(rec)
+        emit("candidate_scored", **{k:rec[k] for k in ("family","id","changed","new","old","joint_score")})
+
+    components = ("tok_emb.weight", "head.weight", "head.bias")
+    for bits in itertools.product((0,1), repeat=3):
+        candidate = dict(base)
+        for k, b in zip(components,bits):
+            if b: candidate[k] = full[k]
+        register("wsp_components", "wsp_"+"".join(map(str,bits)), candidate, {"components":list(bits)}, reuse_base=not any(bits))
+
+    for family, lrs in (("adam_same257", (1e-3,1e-2)), ("adam_full", (1e-5,1e-4))):
+        for lr in lrs:
+            torch.manual_seed(0)
+            model = rebuild(base).cuda()
+            named = dict(model.named_parameters())
+            support = {k: torch.from_numpy((full[k] != base[k]).astype(np.float32)).cuda() for k in components}
+            trainable = list(named) if family == "adam_full" else list(components)
+            for name, p in named.items(): p.requires_grad_(name in trainable)
+            optimizer = torch.optim.Adam([named[k] for k in trainable], lr=lr, betas=(.9,.999), eps=1e-8, weight_decay=0, foreach=False)
+            xx = torch.from_numpy(fitx).cuda()
+            yy = torch.from_numpy(fity).cuda()
+            snapshots = []
+            torch.cuda.synchronize()
+            trajectory_start = time.perf_counter()
+            for step in range(1,301):
+                optimizer.zero_grad(set_to_none=True)
+                ll = model(xx)
+                loss = torch.nn.functional.cross_entropy(ll.reshape(-1,ll.shape[-1]), yy.reshape(-1), ignore_index=-1)
+                loss.backward()
+                if family == "adam_same257":
+                    for k in trainable: named[k].grad.mul_(support[k])
+                optimizer.step()
+                if step in (10,30,100,300):
+                    torch.cuda.synchronize()
+                    child = T.export_seq_params(model)
+                    if family == "adam_same257":
+                        for k in base:
+                            allowed = full[k] != base[k] if k in components else np.zeros_like(base[k], dtype=bool)
+                            if not np.array_equal(child[k][~allowed], base[k][~allowed]):
+                                raise RuntimeError("Gradient step modified a coordinate outside the frozen support")
+                    snapshots.append((step, child, time.perf_counter()-trajectory_start, float(loss.detach().cpu())))
+            torch.cuda.synchronize()
+            duration = time.perf_counter()-trajectory_start
+            REPORT["training_trajectories"].append({"family":family,"lr":lr,"steps":300,"seconds":duration,"forward_rows":19500,"backward_rows":19500})
+            del model, optimizer, xx, yy, ll, loss, named, support
+            torch.cuda.empty_cache()
+            emit("trajectory_complete", family=family, lr=lr, seconds=duration)
+            for step, child, elapsed, lossval in snapshots:
+                register(family, f"{family}_lr{lr:g}_step{step}", child, {"lr":lr,"steps":step,"last_pre_step_loss":lossval}, elapsed)
+
+    # Commit selected IDs before any final-test prediction is made.
+    selected = {"base": {"joint":"wsp_000", "retention":"wsp_000"}}
+    base_rec = next(r for r in REPORT["candidate_records"] if r["id"] == "wsp_000")
+    for family, rows in families.items():
+        eligible = [base_rec] + rows
+        joint = max(eligible, key=lambda r:(r["joint_score"],-r["changed"]))
+        retained = [r for r in eligible if r["old"]["score"] >= 0]
+        safe = max(retained, key=lambda r:(r["new"]["score"],-r["changed"]))
+        selected[family] = {"joint":joint["id"],"retention":safe["id"]}
+    REPORT["selections"] = selected
+    REPORT["selection_frozen_before_test_utc"] = datetime.now(timezone.utc).isoformat()
+    (Path.cwd()/"selection_before_test.json").write_text(json.dumps(selected,indent=2)+"\n")
+    emit("selection_frozen", selections=selected)
+
+    ids = list(dict.fromkeys(cid for d in selected.values() for cid in d.values()))
+    test = built.sealed
+    tx, ty = test["x"], test["y"]
+    nt = int((test["part"] == S.PART_NEW).sum())
+    tick = time.perf_counter()
+    baseline_pred = infer(base, tx)
+    baseline_right = rows_right(ty, baseline_pred)
+    predictions = {"targets":ty,"base":baseline_pred}
+    REPORT["test_results"] = []
+    for cid in ids:
+        candidate = candidates[cid]
+        pred = baseline_pred if cid == "wsp_000" else infer(candidate, tx)
+        rr = rows_right(ty,pred)
+        rec = {"id":cid,"params_sha256":params_sha256(candidate),"changed":count_changed(base,candidate)}
+        for part, sl in (("new",slice(None,nt)),("old",slice(nt,None))):
+            a,b = rr[sl],baseline_right[sl]
+            rec[part] = {"n":len(a),"correct":int(a.sum()),"accuracy":float(a.mean()),"fixed":int((a & ~b).sum()),"broken":int((~a & b).sum())}
+        REPORT["test_results"].append(rec)
+        predictions[cid] = pred
+        save_params(Path.cwd()/(cid+".npz"),candidate)
+        emit("final_test_scored", result=rec)
+    np.savez_compressed(Path.cwd()/"selected_test_predictions.npz",**predictions)
+    REPORT["timings"]["final_test_seconds"] = time.perf_counter()-tick
+    REPORT["total_adam_steps"] = 1200
+    REPORT["total_gradient_forward_rows"] = 78000
+    REPORT["total_gradient_backward_rows"] = 78000
+    REPORT["limitations"] = ["One public checkpoint and deterministic seed", "Public test previously observed for WSP; not a newly blind evaluation", "WSP uses semantic grammar/program design; Adam fits only 65 experience labels", "Replay cost excludes original LLM search", "Components are a fixed 8-candidate family, not 8 independently synthesized programs", "No HeptaTrader performance conclusion"]
+    REPORT["completed_utc"] = datetime.now(timezone.utc).isoformat()
+    REPORT["status"] = "completed"
+    emit("completed")
+    with tarfile.open(Path.cwd()/"scan_comparison_artifacts.tar.gz", "w:gz") as bundle:
+        for path in [OUT, Path.cwd()/"selection_before_test.json", Path.cwd()/"selected_test_predictions.npz"] + [Path.cwd()/(cid+".npz") for cid in ids]:
+            bundle.add(path, arcname=path.name)
+
+
+try:
+    main()
+except Exception as exc:
+    REPORT["status"] = "failed"
+    REPORT["error"] = str(exc)
+    REPORT["traceback"] = traceback.format_exc()
+    emit("failed", error=str(exc))
+    raise

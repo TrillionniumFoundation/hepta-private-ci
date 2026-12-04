@@ -1,0 +1,60 @@
+{
+  "schema": "wsp_scan_counterfactual_followup_protocol_v1",
+  "frozen_at_utc": "2026-12-04T06:39:00Z",
+  "status": "exploratory_followup_frozen_before_new_candidate_training",
+  "previous_job_id": "fc7631b3-c105-4fac-9f2b-9534b1e6feb0",
+  "previous_result_sha256": "edf5528d5996eb90f28e46443ba09c152bfae0e2874768c15cf7dbff61c1dd6d",
+  "previous_work": "/content/hepta_jobs/fc7631b3-c105-4fac-9f2b-9534b1e6feb0/work",
+  "upstream_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "author_program_sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320",
+  "objectives": [
+    "Reconstruct the four previous 65-row Adam trajectories and require all 16 snapshot hashes to match; measure primitive and replay exact-match and CE without new test selection",
+    "Compare gradient learning given the counterfactual function-query information available to the published WSP program",
+    "Separate previously queried from unqueried public evaluation commands and expose all overlap"
+  ],
+  "fit_information": {
+    "published_experience": 65,
+    "jump_counterfactual_commands": 964,
+    "reference_replacement_commands": 964,
+    "old_grammar_teacher_queries": 13203,
+    "new_pseudo_targets": "Base reference predictions, replacing the absent known primitive output class with I_JUMP; ignore all non-OUT slots",
+    "old_pseudo_targets": "Base own argmax predictions on all OUT slots; no grammar interpreter targets",
+    "centroid_jump_queries": "Repeat the same 964 centroid-embedding queries used by the editor for a recorded diagnostic; they do not generate labels",
+    "external_oracle_labels": false,
+    "public_test_commands_can_overlap": true
+  },
+  "gradient_protocol": {
+    "same257_learning_rates": [0.001, 0.01],
+    "full_learning_rates": [0.00001, 0.0001],
+    "checkpoints": [100, 300],
+    "trajectories": 4,
+    "new_training_steps": 1200,
+    "diagnostic_reconstruction_steps": 1200,
+    "batch_rows": 128,
+    "batch_mix": {"counterfactual_new": 64, "old_teacher": 56, "published_experience": 8},
+    "row_sampling": "With replacement, numpy default_rng seed 17004, identical index sequence per trajectory",
+    "optimizer": "Adam betas 0.9,0.999 eps 1e-8 weight_decay 0 foreach false",
+    "new_forward_rows": 153600,
+    "new_backward_rows": 153600,
+    "diagnostic_forward_rows": 78000,
+    "diagnostic_backward_rows": 78000,
+    "network_seed": 0
+  },
+  "validation": {
+    "inference": "Author canonical NumPy forward for every model scored",
+    "parity": "Author seq_parity plus GPU logit error <= author F32 tolerance; current candidate diagnostics rechecked",
+    "candidate_count": 8,
+    "primary_selection": "Per family, maximize new unqueried V_check score plus full old_check fixed-minus-broken; include base; tie fewer changed coordinates then stable candidate order",
+    "secondary_selection": "Require nonnegative old_check score, maximize new unqueried V_check score; same ties",
+    "unqueried_new": "An exact input row absent from all new and reference counterfactual/program queries and published experience; old grammar queries also excluded",
+    "test": "Freeze IDs before one final evaluation of unique selected IDs; include fixed base and published WSP. Report all and unqueried new subsets separately. Public test previously observed, not fresh blind."
+  },
+  "resource_budget": {"gpu": "one existing T4", "wall_seconds": 1200, "threads": 2, "model_api_calls": 0, "private_trading_data": false},
+  "limits": [
+    "Same queried function information is not identical optimization information or identical LLM construction cost",
+    "Teacher pseudolabels can contain errors inherited from the base model",
+    "Only fixed finite grids and deterministic seeds; negative results do not establish failure of all gradient learning",
+    "Existing public test exposure forbids a fresh-blind claim",
+    "No conclusion about future trading utility or HeptaTrader adoption follows from SCAN"
+  ]
+}
