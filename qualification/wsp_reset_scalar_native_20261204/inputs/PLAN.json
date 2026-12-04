@@ -1,0 +1,104 @@
+{
+  "schema": "hepta-reset-scalar-global-gap-plan-v1",
+  "created_utc": "2026-12-04T08:51:45.771881+00:00",
+  "profile": "hepta.reset-linear-reward.scalar-envelope.v1",
+  "contract": {
+    "drift": [
+      "-1",
+      "2"
+    ],
+    "sigma": [
+      "1",
+      "1"
+    ],
+    "discount": [
+      "1",
+      "1"
+    ],
+    "running_reward": "x",
+    "reset_cost_constant": [
+      "1",
+      "20"
+    ],
+    "reset_cost_quadratic": [
+      "1",
+      "4"
+    ],
+    "reset_delay": [
+      "0",
+      "1"
+    ],
+    "domain": [
+      [
+        "1",
+        "4"
+      ],
+      [
+        "3",
+        "1"
+      ]
+    ],
+    "baseline": [
+      "1",
+      "2"
+    ],
+    "prior": [
+      {
+        "x": [
+          "1",
+          "4"
+        ],
+        "mass": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "x": [
+          "3",
+          "4"
+        ],
+        "mass": [
+          "1",
+          "2"
+        ]
+      }
+    ],
+    "edit_fee": [
+      "1",
+      "100"
+    ],
+    "units": "declared_unitless_fixture_utility",
+    "real_model_or_market_law_authenticated": false
+  },
+  "epsilon": [
+    "1",
+    "100000000"
+  ],
+  "taylor_order": 32,
+  "maximum_splits": 4096,
+  "work_seconds": 30,
+  "external_hard_seconds": 60,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "output_bytes": 4194304,
+  "sources": [
+    {
+      "path": "generate.py",
+      "bytes": 9240,
+      "sha256": "c01739ea6449af4d739afb135c9447047ba8325d17667a0257160b07ec638303"
+    },
+    {
+      "path": "THEOREM.md",
+      "bytes": 8338,
+      "sha256": "ea19377c1f9b92a5189f2772f00e63eebca141c151ae4094826ef60b50a50505"
+    }
+  ],
+  "prior_renewal_work_reused_not_claimed_new": true,
+  "actual_model_or_market_experiment": false,
+  "no_test_or_validation_labels_used": true,
+  "new_model_forward": 0,
+  "new_backward": 0,
+  "gradient_steps": 0,
+  "scope": "Global certificate for one declared stochastic Reset fixture and serialized scalar; no production admission or observed market value."
+}

@@ -1,0 +1,133 @@
+{
+  "binary": {
+    "bytes": 877960,
+    "sha256": "80d7c5825021cf77fbb2cd91f7a7295a849acbe005823ceef9316340200a1c8d"
+  },
+  "completed_unix": 1796375106.7380345,
+  "effect_authority": false,
+  "elapsed_seconds": 31.676734234963078,
+  "exit_code": 0,
+  "hostname": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+  "input_stage_sha256": "241f2e570a8eedb0707f18313460bb0b9d96ba46aebea6822b4120b2a00c42f8",
+  "machine": "x86_64",
+  "new_producer_search": false,
+  "phases": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "fmt",
+        "--all"
+      ],
+      "exit_code": 0,
+      "name": "fmt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 0.2150296259787865
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "build",
+        "--locked",
+        "--release"
+      ],
+      "exit_code": 0,
+      "name": "build",
+      "stderr": {
+        "bytes": 923,
+        "sha256": "4c65884eff5767ef0161b1b6abeb7c7a1e9226d429448621ab806628817ed3c3"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 16.190185656014364
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--release",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "name": "unit-tests",
+      "stderr": {
+        "bytes": 315,
+        "sha256": "889fad0b0963c0877069c6d7707c15df5f7abaae2ef31a3b7a03521b513974e4"
+      },
+      "stdout": {
+        "bytes": 980,
+        "sha256": "0f0693016737070c96525b33d1c7871f216b71dc864ae454d9645aeadad55b56"
+      },
+      "wall_seconds": 8.877955948992167
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "clippy",
+        "--locked",
+        "--release",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "name": "clippy",
+      "stderr": {
+        "bytes": 739,
+        "sha256": "470821e1c99b3e249eca968a6a6f98e48dfd69d99ea8d555236b53f41e7d30e9"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wall_seconds": 4.520745769958012
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/work/wsp-reset-scalar-20261204-v1/source/qualify.py",
+        "--source",
+        "/home/qian-qi/work/wsp-reset-scalar-20261204-v1/source",
+        "--inputs",
+        "/home/qian-qi/work/wsp-reset-scalar-20261204-v1/inputs",
+        "--binary",
+        "/home/qian-qi/work/wsp-reset-scalar-20261204-v1/target/release/hepta-reset-scalar-checker",
+        "--output",
+        "/home/qian-qi/work/wsp-reset-scalar-20261204-v1/qualification"
+      ],
+      "exit_code": 0,
+      "name": "certificate-controls",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 163,
+        "sha256": "90ba2629e6b008b1edba19a72a90ff6e69fbeab558e41b2fa43795f600c9b71b"
+      },
+      "wall_seconds": 1.8664025039761327
+    }
+  ],
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "production_admission": false,
+  "schema": "hepta.reset-scalar-rust-build-and-qualification.v1",
+  "source_inputs_unchanged_after_format": true,
+  "started_unix": 1796375075.0613437,
+  "status": "PASS"
+}
