@@ -1,0 +1,40 @@
+{
+  "identifier_rename": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs",
+      "before_sha256": "a973334d3e892938241b92e0c52337e4e28de06d4b2e695c5d1531d55b73f94a",
+      "after_sha256": "5113e8fe157177e7c475e2e859cfc82c5d82c338555c06492648db5327bae49b"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_action_only_source_set.rs",
+      "before_sha256": "67ad6d340454802b34077f58827ccc7fd3296b7873fe0f5a419b5014b999aff8",
+      "after_sha256": "647cb0c184c77237e1a11faead3e7c215bb7f16c6ce60aa86eed1a5d3dc114c4"
+    }
+  ],
+  "checks": [
+    {
+      "label": "fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline"
+      ],
+      "returncode": 0,
+      "wall_seconds": 11.984300760086626,
+      "log": "/home/qian-qi/hepta-source-set-cdafc81b-fix-v2.log"
+    },
+    {
+      "label": "fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.4698544929269701,
+      "log": "/home/qian-qi/hepta-source-set-cdafc81b-fmt-v2.log"
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+//! Explicit multi-source algebra, preserving every original source context.
+
+use std::collections::BTreeSet;
+use std::time::Instant;
+
+use super::CellHeadActionOnlyStatisticsV1;
+use super::CellHeadEvaluationV1;
+use super::CellHeadFitReceiptV1;
+use super::CellHeadFitSampleV1;
+use super::CellHeadFitV1;
+use super::CellHeadRidgeError;
+use super::CellHeadRidgePlanV1;
+use super::CellHeadV1;
+use super::RowIdentity;
+use super::TargetChannels;
+use super::core::MomentView;
+use super::core::StatisticsObjective;
+use crate::CellActionHeadTrainingSpecV1;
+use crate::CellHeadArtifactV1;
+use codex_hepta_types::Digest32;
+
+pub const CELL_HEAD_ACTION_ONLY_SOURCE_SET_PROFILE_V1: &str =
+    "cell-head-action-only-onehot-source-set-i128-f64-q24-v1";
+const MAX_SOURCES: usize = 16;
+const MAX_ROWS: usize = 256;
+
+/// Unit-weight SUM-ridge over at most 16 declared source contexts and 256 rows.
+/// Every contribution retains its original source scope. The common parent,
+/// feature ABI, consumer scope, route, action semantics and target recipe must
+/// match exactly. No source identity, consent, independence or label truth is
+/// authenticated here. Re-identifying one event cannot be detected from hashes.
+///
+/// This separate profile never relaxes single-source merge or reuses its
+/// qualification. Construction/aggregation costs precede the fit budget. No
+/// wire format, durable owner, source admission or runtime adoption is provided.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CellHeadActionOnlySourceSetV1 {
+    sources: Vec<CellHeadActionOnlyStatisticsV1>,
+    rows: Vec<RowIdentity>,
+    gram_q48: Vec<i128>,
+    rhs_q48: Vec<i128>,
+    context_digest: Digest32,
+}
+
+impl CellHeadActionOnlySourceSetV1 {
+    /// Accept only privately constructed original contributions, never arbitrary
+    /// matrices or persisted feature vectors. Validate all borrowed identities
+    /// and bounds before cloning any contribution or allocating aggregate moments.
+    /// Shards from the same source are normalized using the original strict merge.
+    pub fn from_contributions(
+        contributions: &[CellHeadActionOnlyStatisticsV1],
+    ) -> Result<Self, CellHeadRidgeError> {
+        if contributions.is_empty() || contributions.len() > MAX_ROWS {
+            return Err(CellHeadRidgeError::Samples);
+        }
+        let first = &contributions[0];
+        let mut contexts = BTreeSet::new();
+        let mut ids = BTreeSet::new();
+        for contribution in contributions {
+            if first.parent != contribution.parent
+                || first.binding != contribution.binding
+                || first.head_scope != contribution.head_scope
+                || first.supervision.route_policy_digest
+                    != contribution.supervision.route_policy_digest
+                || first.supervision.action_semantics_digest
+                    != contribution.supervision.action_semantics_digest
+                || first.supervision.target_recipe_digest
+                    != contribution.supervision.target_recipe_digest
+            {
+                return Err(CellHeadRidgeError::Binding);
+            }
+            contexts.insert(contribution.context_digest.into_array());
+            if contexts.len() > MAX_SOURCES
+                || contribution.rows.len() > MAX_ROWS - ids.len()
+                || contribution
+                    .rows
+                    .iter()
+                    .any(|row| !ids.insert(row.row_id.into_array()))
+            {
+                return Err(CellHeadRidgeError::Samples);
+            }
+        }
+        let mut ordered: Vec<_> = contributions.iter().collect();
+        ordered.sort_by_key(|source| source.context_digest.into_array());
+        let mut sources: Vec<CellHeadActionOnlyStatisticsV1> = Vec::new();
+        for contribution in ordered {
+            if let Some(last) = sources.last_mut()
+                && last.context_digest == contribution.context_digest
+            {
+                last.merge(contribution)?;
+            } else {
+                sources.push(contribution.clone());
+            }
+        }
+        let mut source_bytes = Vec::with_capacity(8 + sources.len() * 64);
+        source_bytes.extend_from_slice(&(sources.len() as u64).to_be_bytes());
+        for source in &sources {
+            source_bytes.extend_from_slice(source.context_digest.as_array());
+            source_bytes.extend_from_slice(source.digest().as_array());
+        }
+        let context_digest = Digest32::of_parts(&[
+            CELL_HEAD_ACTION_ONLY_SOURCE_SET_PROFILE_V1.as_bytes(),
+            &source_bytes,
+        ]);
+        let mut result = Self {
+            rows: sources[0].rows.clone(),
+            gram_q48: sources[0].gram_q48.clone(),
+            rhs_q48: sources[0].rhs_q48.clone(),
+            sources,
+            context_digest,
+        };
+        // Only this explicit profile combines source contexts. Original source
+        // objects and their own context/digest remain unchanged in `sources`.
+        for source in &result.sources[1..] {
+            let data = result.moments().merge(MomentView {
+                objective: StatisticsObjective::SourceSetOneHot { context_digest },
+                ..source.moments()
+            })?;
+            result.rows = data.rows;
+            result.gram_q48 = data.gram_q48;
+            result.rhs_q48 = data.rhs_q48;
+        }
+        Ok(result)
+    }
+
+    /// Canonical source scopes and original declared interpretations. Different
+    /// runs/principals remain distinct; no source is relabeled as the consumer.
+    pub fn source_contexts(&self) -> impl ExactSizeIterator<Item = &CellActionHeadTrainingSpecV1> {
+        self.sources.iter().map(|source| &source.supervision)
+    }
+
+    /// Exact normalized source contributions, retaining their full private row
+    /// ownership and original content commitments for independent host readback.
+    pub fn contributions(&self) -> &[CellHeadActionOnlyStatisticsV1] {
+        &self.sources
+    }
+
+    pub fn context_digest(&self) -> Digest32 {
+        self.context_digest
+    }
+
+    pub fn digest(&self) -> Digest32 {
+        self.moments().digest()
+    }
+
+    /// Solve the union objective, adding the common parent's prior once. Value,
+    /// uncertainty and threshold parameters stay frozen. Numerical equivalence
+    /// to pooled data is not evidence of cross-user benefit or safe adoption.
+    pub fn fit(
+        &self,
+        parent: &CellHeadV1,
+        plan: &CellHeadRidgePlanV1,
+    ) -> Result<CellHeadActionOnlySourceSetFitV1, CellHeadRidgeError> {
+        Ok(CellHeadActionOnlySourceSetFitV1 {
+            inner: self.moments().fit(parent, plan, Instant::now())?,
+            context_digest: self.context_digest,
+        })
+    }
+
+    fn moments(&self) -> MomentView<'_> {
+        MomentView {
+            parent: &self.sources[0].parent,
+            rows: &self.rows,
+            gram_q48: &self.gram_q48,
+            rhs_q48: &self.rhs_q48,
+            objective: StatisticsObjective::SourceSetOneHot {
+                context_digest: self.context_digest,
+            },
+        }
+    }
+}
+
+/// Separate source-set profile, never a single-source qualification receipt.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct CellHeadActionOnlySourceSetFitReceiptV1<'a> {
+    pub profile: &'static str,
+    pub context_digest: Digest32,
+    pub fit: &'a CellHeadFitReceiptV1,
+}
+
+#[derive(Clone, Debug)]
+pub struct CellHeadActionOnlySourceSetFitV1 {
+    inner: CellHeadFitV1,
+    context_digest: Digest32,
+}
+
+impl CellHeadActionOnlySourceSetFitV1 {
+    pub fn artifact(&self) -> &CellHeadArtifactV1 {
+        self.inner.artifact()
+    }
+
+    pub fn receipt(&self) -> CellHeadActionOnlySourceSetFitReceiptV1<'_> {
+        CellHeadActionOnlySourceSetFitReceiptV1 {
+            profile: CELL_HEAD_ACTION_ONLY_SOURCE_SET_PROFILE_V1,
+            context_digest: self.context_digest,
+            fit: self.inner.receipt(),
+        }
+    }
+
+    /// The original held-out evaluator excludes all source rows and inputs.
+    /// Source-population independence is a separate host/evaluation requirement.
+    pub fn evaluate_holdout(
+        &self,
+        head: &CellHeadV1,
+        samples: &[CellHeadFitSampleV1],
+    ) -> Result<CellHeadEvaluationV1, CellHeadRidgeError> {
+        self.inner
+            .evaluate_for_targets(head, samples, TargetChannels::ActionOnlyOneHot)
+    }
+}
