@@ -36,11 +36,7 @@ impl ProductionCognitiveMutationCapability {
         let store = self.writer.store();
         store.authorize(access, scope)?;
         self.writer.verify_current_authority().await?;
-        let mut transaction = store
-            .pool
-            .begin()
-            .await
-            .map_err(unavailable)?;
+        let mut transaction = store.pool.begin().await.map_err(unavailable)?;
         self.revalidate_episodic_bindings_tx(&mut transaction, access, scope, receipt)
             .await?;
         transaction.commit().await.map_err(unavailable)?;

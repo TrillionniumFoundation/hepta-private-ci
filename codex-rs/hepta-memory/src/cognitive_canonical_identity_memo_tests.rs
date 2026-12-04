@@ -141,7 +141,10 @@ async fn tamper_stored_id(
         .execute(&mut *transaction)
         .await
         .expect("restore original exact guard");
-    transaction.commit().await.expect("commit guarded test fault");
+    transaction
+        .commit()
+        .await
+        .expect("commit guarded test fault");
 }
 
 #[tokio::test]
