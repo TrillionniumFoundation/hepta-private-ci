@@ -734,6 +734,16 @@ impl LearningArtifactOwnerHost {
             file_digest: Digest32::of_bytes(&encoded),
             encoded_bytes: encoded.len(),
         };
+        // Validate the full transition before publishing any witness or CURRENT.
+        // Keep the original state until the durable head is read back exactly.
+        let mut staged = transaction.clone();
+        staged.record_witness_durable(
+            &signed.witness,
+            &requirement,
+            expected_receipt,
+            withdrawal_registry,
+            now,
+        )?;
         let relative = PathBuf::from("witnesses").join(format!(
             "{}-{}.witness",
             signed.witness.generation.get(),
@@ -759,6 +769,9 @@ impl LearningArtifactOwnerHost {
             }
             Err(error) => return Err(error.into()),
         };
+        if receipt != expected_receipt {
+            return Err(ArtifactPublicationError::WitnessReceiptMismatch.into());
+        }
         sync_owner_directory(&self.root.join("witnesses"))?;
         self.persist_signed_head_record(signed)?;
         let discovered = self
@@ -767,13 +780,7 @@ impl LearningArtifactOwnerHost {
         if discovered.signed != *signed {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
-        transaction.record_witness_durable(
-            &signed.witness,
-            &requirement,
-            receipt,
-            withdrawal_registry,
-            now,
-        )?;
+        *transaction = staged;
         self.persist_checkpoint(transaction)?;
         Ok(receipt)
     }
@@ -1547,6 +1554,10 @@ impl From<ArtifactRegistryError> for ArtifactOwnerHostError {
         Self::Registry(value)
     }
 }
+
+#[cfg(test)]
+#[path = "owner_host_witness_preflight_tests.rs"]
+mod witness_preflight_tests;
 
 #[cfg(test)]
 mod tests {
