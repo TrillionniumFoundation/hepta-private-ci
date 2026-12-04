@@ -87,7 +87,7 @@ fn adapter() -> TestAdapter {
                 id("peer-a"),
                 id("peer-b"),
                 id("key-a-b"),
-                1,
+                /*generation*/ 1,
                 NOW - 100,
                 NOW + 100_000,
                 [91; FEDERATION_MAC_KEY_BYTES],
@@ -98,8 +98,8 @@ fn adapter() -> TestAdapter {
     let mut wire = FederationWireClientV1::open(
         id("peer-a"),
         credentials,
-        32,
-        8,
+        /*replay_capacity*/ 32,
+        /*replay_per_credential_capacity*/ 8,
         FederationRecoveryLimitsV1 {
             replay_capacity: 32,
             replay_per_peer_capacity: 8,
@@ -112,14 +112,14 @@ fn adapter() -> TestAdapter {
     .expect("wire client");
     wire.bind_outbound_credential(
         id("peer-b"),
-        FederationOutboundCredentialV1::new(id("key-a-b"), 1).expect("selector"),
+        FederationOutboundCredentialV1::new(id("key-a-b"), /*generation*/ 1).expect("selector"),
     )
     .expect("bind outbound");
     let issuer = FederationTransportContextIssuerV1::new(
         id("peer-a"),
         id("authenticated-channel-v1"),
         id("context-key"),
-        1,
+        /*context_key_generation*/ 1,
         [93; FEDERATION_TRANSPORT_CONTEXT_KEY_BYTES],
     )
     .expect("issuer");

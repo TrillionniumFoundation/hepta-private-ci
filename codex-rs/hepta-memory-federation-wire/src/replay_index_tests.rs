@@ -47,14 +47,22 @@ fn check_indexes(cache: &ReplayCacheV1) {
 
 #[test]
 fn bounded_cleanup_reclaims_only_expired_entries_and_exact_partition_counts() {
-    let mut cache = ReplayCacheV1::with_limits(256, 128).expect("cache");
+    let mut cache =
+        ReplayCacheV1::with_limits(/*capacity*/ 256, /*per_credential_capacity*/ 128)
+            .expect("cache");
     for slot in 0..128 {
-        admit(&mut cache, "expired", slot, 20, 10);
+        admit(
+            &mut cache, "expired", slot, /*expiry*/ 20, /*now*/ 10,
+        );
     }
-    admit(&mut cache, "live", 0, 100, 10);
+    admit(
+        &mut cache, "live", /*slot*/ 0, /*expiry*/ 100, /*now*/ 10,
+    );
     let mut removed = 0;
     loop {
-        let count = cache.purge_expired_bounded(20, 7).expect("bounded cleanup");
+        let count = cache
+            .purge_expired_bounded(/*now_unix_ms*/ 20, /*maximum_entries*/ 7)
+            .expect("bounded cleanup");
         assert!(count <= 7);
         removed += count;
         check_indexes(&cache);
@@ -65,33 +73,54 @@ fn bounded_cleanup_reclaims_only_expired_entries_and_exact_partition_counts() {
     assert_eq!(removed, 128);
     assert_eq!(cache.len(), 1);
     assert_eq!(cache.credential_counts.len(), 1);
-    admit(&mut cache, "expired", 200, 50, 21);
+    admit(
+        &mut cache, "expired", /*slot*/ 200, /*expiry*/ 50, /*now*/ 21,
+    );
     check_indexes(&cache);
 }
 
 #[test]
 fn admission_cleanup_is_bounded_and_does_not_scan_away_the_whole_backlog() {
-    let mut cache = ReplayCacheV1::with_limits(512, 256).expect("cache");
+    let mut cache =
+        ReplayCacheV1::with_limits(/*capacity*/ 512, /*per_credential_capacity*/ 256)
+            .expect("cache");
     for slot in 0..200 {
-        admit(&mut cache, "old", slot, 20, 10);
+        admit(&mut cache, "old", slot, /*expiry*/ 20, /*now*/ 10);
     }
-    admit(&mut cache, "live", 0, 100, 10);
-    admit(&mut cache, "new", 0, 100, 20);
+    admit(
+        &mut cache, "live", /*slot*/ 0, /*expiry*/ 100, /*now*/ 10,
+    );
+    admit(
+        &mut cache, "new", /*slot*/ 0, /*expiry*/ 100, /*now*/ 20,
+    );
     assert_eq!(cache.len(), 202 - FEDERATION_REPLAY_CLEANUP_BATCH);
     check_indexes(&cache);
 }
 
 #[test]
 fn cloned_transaction_and_zero_budget_do_not_drop_live_fences() {
-    let mut cache = ReplayCacheV1::with_limits(8, 4).expect("cache");
-    admit(&mut cache, "peer", 0, 20, 10);
+    let mut cache =
+        ReplayCacheV1::with_limits(/*capacity*/ 8, /*per_credential_capacity*/ 4).expect("cache");
+    admit(
+        &mut cache, "peer", /*slot*/ 0, /*expiry*/ 20, /*now*/ 10,
+    );
     let mut staged = cache.clone();
-    assert_eq!(staged.purge_expired_bounded(20, 0).expect("zero budget"), 0);
-    assert_eq!(staged.purge_expired_bounded(20, 1).expect("one record"), 1);
+    assert_eq!(
+        staged
+            .purge_expired_bounded(/*now_unix_ms*/ 20, /*maximum_entries*/ 0)
+            .expect("zero budget"),
+        0
+    );
+    assert_eq!(
+        staged
+            .purge_expired_bounded(/*now_unix_ms*/ 20, /*maximum_entries*/ 1)
+            .expect("one record"),
+        1
+    );
     assert_eq!(cache.len(), 1);
     assert_eq!(cache.last_observed_unix_ms(), 10);
     assert!(matches!(
-        staged.purge_expired_bounded(19, 1),
+        staged.purge_expired_bounded(/*now_unix_ms*/ 19, /*maximum_entries*/ 1),
         Err(ReplayError::ClockRegression)
     ));
     check_indexes(&cache);
@@ -107,7 +136,13 @@ fn architecture_capacity_keeps_all_unexpired_nonces() {
     .expect("architecture limits");
     for peer in 0..16 {
         for slot in 0..1_024 {
-            admit(&mut cache, &format!("peer-{peer}"), slot, 100, 10);
+            admit(
+                &mut cache,
+                &format!("peer-{peer}"),
+                slot,
+                /*expiry*/ 100,
+                /*now*/ 10,
+            );
         }
     }
     assert_eq!(cache.len(), MAX_FEDERATION_REPLAY_ENTRIES);
@@ -121,14 +156,14 @@ fn architecture_capacity_keeps_all_unexpired_nonces() {
                 generation: 1,
                 nonce: &nonce,
             },
-            100,
-            10
+            /*expires_unix_ms*/ 100,
+            /*now_unix_ms*/ 10
         ),
         Err(ReplayError::CapacityExhausted)
     ));
     assert_eq!(
         cache
-            .purge_expired_bounded(99, usize::MAX)
+            .purge_expired_bounded(/*now_unix_ms*/ 99, usize::MAX)
             .expect("no expired records"),
         0
     );

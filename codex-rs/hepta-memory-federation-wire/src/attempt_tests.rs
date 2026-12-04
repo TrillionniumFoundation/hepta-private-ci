@@ -22,23 +22,35 @@ fn cancellation_ack_fences_late_terminal_and_is_idempotent() {
         cancellation_id: id("cancel-1"),
         reason: FederationCancellationReasonV1::CallerCancelled,
     };
-    let mut registry = FederationAttemptRegistryV1::new(4).expect("registry");
+    let mut registry = FederationAttemptRegistryV1::new(/*capacity*/ 4).expect("registry");
     registry
-        .begin(&query_id, query_digest, 10_000, 1_000)
+        .begin(
+            &query_id,
+            query_digest,
+            /*expires_unix_ms*/ 10_000,
+            /*now_unix_ms*/ 1_000,
+        )
         .expect("begin");
-    let first = registry.observe_cancel(&request, 1_100).expect("cancel");
+    let first = registry
+        .observe_cancel(&request, /*observed_unix_ms*/ 1_100)
+        .expect("cancel");
     assert_eq!(
         first.disposition,
         FederationCancellationDispositionV1::ObservedBeforeTerminal
     );
     let repeated = registry
-        .observe_cancel(&request, 1_101)
+        .observe_cancel(&request, /*observed_unix_ms*/ 1_101)
         .expect("idempotent cancellation");
     assert_eq!(repeated.disposition, first.disposition);
     assert_eq!(repeated.observed_unix_ms, first.observed_unix_ms);
     assert!(registry.is_cancelled(&query_id, query_digest));
     assert_eq!(
-        registry.observe_terminal(&query_id, query_digest, terminal_digest, 1_102),
+        registry.observe_terminal(
+            &query_id,
+            query_digest,
+            terminal_digest,
+            /*observed_unix_ms*/ 1_102
+        ),
         Err(AttemptRegistryError::Cancelled)
     );
 }
@@ -48,12 +60,22 @@ fn terminal_before_cancel_is_reported_without_retroactive_undo() {
     let query_id = id("query-terminal");
     let query_digest = Digest32::of_bytes(b"query-terminal-binding");
     let terminal_digest = Digest32::of_bytes(b"terminal");
-    let mut registry = FederationAttemptRegistryV1::new(4).expect("registry");
+    let mut registry = FederationAttemptRegistryV1::new(/*capacity*/ 4).expect("registry");
     registry
-        .begin(&query_id, query_digest, 10_000, 1_000)
+        .begin(
+            &query_id,
+            query_digest,
+            /*expires_unix_ms*/ 10_000,
+            /*now_unix_ms*/ 1_000,
+        )
         .expect("begin");
     registry
-        .observe_terminal(&query_id, query_digest, terminal_digest, 1_100)
+        .observe_terminal(
+            &query_id,
+            query_digest,
+            terminal_digest,
+            /*observed_unix_ms*/ 1_100,
+        )
         .expect("terminal");
     let ack = registry
         .observe_cancel(
@@ -63,7 +85,7 @@ fn terminal_before_cancel_is_reported_without_retroactive_undo() {
                 cancellation_id: id("cancel-after-terminal"),
                 reason: FederationCancellationReasonV1::DeadlineExpired,
             },
-            1_101,
+            /*observed_unix_ms*/ 1_101,
         )
         .expect("ack");
     assert_eq!(
@@ -75,7 +97,7 @@ fn terminal_before_cancel_is_reported_without_retroactive_undo() {
 #[test]
 fn unknown_conflicting_and_overload_states_fail_closed() {
     let query_digest = Digest32::of_bytes(b"query-binding");
-    let mut registry = FederationAttemptRegistryV1::new(1).expect("registry");
+    let mut registry = FederationAttemptRegistryV1::new(/*capacity*/ 1).expect("registry");
     let unknown = registry
         .observe_cancel(
             &FederationCancelMessageV1 {
@@ -84,7 +106,7 @@ fn unknown_conflicting_and_overload_states_fail_closed() {
                 cancellation_id: id("cancel-unknown"),
                 reason: FederationCancellationReasonV1::AuthorityRevoked,
             },
-            1_000,
+            /*observed_unix_ms*/ 1_000,
         )
         .expect("unknown ack");
     assert_eq!(
@@ -94,10 +116,20 @@ fn unknown_conflicting_and_overload_states_fail_closed() {
 
     let query_id = id("query-live");
     registry
-        .begin(&query_id, query_digest, 10_000, 1_000)
+        .begin(
+            &query_id,
+            query_digest,
+            /*expires_unix_ms*/ 10_000,
+            /*now_unix_ms*/ 1_000,
+        )
         .expect("begin");
     assert_eq!(
-        registry.begin(&id("query-overload"), query_digest, 10_000, 1_000),
+        registry.begin(
+            &id("query-overload"),
+            query_digest,
+            /*expires_unix_ms*/ 10_000,
+            /*now_unix_ms*/ 1_000
+        ),
         Err(AttemptRegistryError::CapacityExhausted)
     );
     registry
@@ -108,7 +140,7 @@ fn unknown_conflicting_and_overload_states_fail_closed() {
                 cancellation_id: id("cancel-a"),
                 reason: FederationCancellationReasonV1::CallerCancelled,
             },
-            1_100,
+            /*observed_unix_ms*/ 1_100,
         )
         .expect("first cancel");
     assert_eq!(
@@ -119,7 +151,7 @@ fn unknown_conflicting_and_overload_states_fail_closed() {
                 cancellation_id: id("cancel-b"),
                 reason: FederationCancellationReasonV1::CallerCancelled,
             },
-            1_101,
+            /*observed_unix_ms*/ 1_101,
         ),
         Err(AttemptRegistryError::ConflictingCancellation)
     );
@@ -131,7 +163,7 @@ fn unknown_conflicting_and_overload_states_fail_closed() {
                 cancellation_id: id("cancel-a"),
                 reason: FederationCancellationReasonV1::AuthorityRevoked,
             },
-            1_102,
+            /*observed_unix_ms*/ 1_102,
         ),
         Err(AttemptRegistryError::ConflictingCancellation)
     );
@@ -148,27 +180,42 @@ fn attempt_observation_clock_cannot_regress() {
         cancellation_id: id("cancel-clock"),
         reason: FederationCancellationReasonV1::CallerCancelled,
     };
-    let mut registry = FederationAttemptRegistryV1::new(4).expect("registry");
+    let mut registry = FederationAttemptRegistryV1::new(/*capacity*/ 4).expect("registry");
     assert_eq!(
-        registry.begin(&query_id, query_digest, 10_000, 0),
+        registry.begin(
+            &query_id,
+            query_digest,
+            /*expires_unix_ms*/ 10_000,
+            /*now_unix_ms*/ 0
+        ),
         Err(AttemptRegistryError::ZeroObservationTime)
     );
     registry
-        .begin(&query_id, query_digest, 10_000, 1_000)
+        .begin(
+            &query_id,
+            query_digest,
+            /*expires_unix_ms*/ 10_000,
+            /*now_unix_ms*/ 1_000,
+        )
         .expect("begin");
     assert_eq!(
-        registry.observe_terminal(&query_id, query_digest, terminal_digest, 999),
+        registry.observe_terminal(
+            &query_id,
+            query_digest,
+            terminal_digest,
+            /*observed_unix_ms*/ 999
+        ),
         Err(AttemptRegistryError::ClockRegression)
     );
     assert_eq!(
-        registry.observe_cancel(&cancel, 999),
+        registry.observe_cancel(&cancel, /*observed_unix_ms*/ 999),
         Err(AttemptRegistryError::ClockRegression)
     );
     let first = registry
-        .observe_cancel(&cancel, 1_100)
+        .observe_cancel(&cancel, /*observed_unix_ms*/ 1_100)
         .expect("first cancel");
     assert_eq!(
-        registry.observe_cancel(&cancel, 1_099),
+        registry.observe_cancel(&cancel, /*observed_unix_ms*/ 1_099),
         Err(AttemptRegistryError::ClockRegression)
     );
     assert_eq!(first.observed_unix_ms, 1_100);

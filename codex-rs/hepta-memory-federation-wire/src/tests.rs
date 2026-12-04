@@ -84,14 +84,16 @@ fn seal_query(
 fn registered_codec_round_trips_and_peer_verification_succeeds() {
     let mut registry = PeerCredentialRegistryV1::new();
     registry
-        .enroll(credential("peer-a", "peer-b", "key-a-b", 1, 7))
+        .enroll(credential(
+            "peer-a", "peer-b", "key-a-b", /*generation*/ 1, /*byte*/ 7,
+        ))
         .expect("enroll");
-    let frame = seal_query(&registry, 1, nonce("codec-round-trip"));
+    let frame = seal_query(&registry, /*generation*/ 1, nonce("codec-round-trip"));
     let (schemas, codec) = registered_codec_v1().expect("registered codec");
     let encoded = encode_registered_frame_v1(&schemas, &codec, &frame).expect("encode");
     let decoded = decode_registered_frame_v1(&schemas, &codec, &encoded).expect("decode");
     assert_eq!(decoded, frame);
-    let mut replay = ReplayCacheV1::new(8).expect("replay cache");
+    let mut replay = ReplayCacheV1::new(/*capacity*/ 8).expect("replay cache");
     let verified = decoded
         .verify(&id("peer-b"), NOW + 1, &registry, &mut replay)
         .expect("verify");
@@ -104,15 +106,17 @@ fn registered_codec_round_trips_and_peer_verification_succeeds() {
 fn payload_drift_and_replay_are_rejected() {
     let mut registry = PeerCredentialRegistryV1::new();
     registry
-        .enroll(credential("peer-a", "peer-b", "key-a-b", 1, 8))
+        .enroll(credential(
+            "peer-a", "peer-b", "key-a-b", /*generation*/ 1, /*byte*/ 8,
+        ))
         .expect("enroll");
-    let frame = seal_query(&registry, 1, nonce("payload-drift"));
+    let frame = seal_query(&registry, /*generation*/ 1, nonce("payload-drift"));
     let mut tampered = frame.clone();
     let FederationWireMessageV1::Query(query) = &mut tampered.message else {
         panic!("query")
     };
     query.maximum_results = 5;
-    let mut replay = ReplayCacheV1::new(8).expect("replay cache");
+    let mut replay = ReplayCacheV1::new(/*capacity*/ 8).expect("replay cache");
     assert!(matches!(
         tampered.verify(&id("peer-b"), NOW + 1, &registry, &mut replay),
         Err(FederationProtocolError::MacMismatch)
@@ -131,25 +135,38 @@ fn payload_drift_and_replay_are_rejected() {
 fn rotation_and_revocation_fence_old_generation() {
     let mut registry = PeerCredentialRegistryV1::new();
     registry
-        .enroll(credential("peer-a", "peer-b", "key-a-b", 1, 9))
+        .enroll(credential(
+            "peer-a", "peer-b", "key-a-b", /*generation*/ 1, /*byte*/ 9,
+        ))
         .expect("enroll");
-    let old = seal_query(&registry, 1, nonce("old-generation"));
+    let old = seal_query(&registry, /*generation*/ 1, nonce("old-generation"));
     registry
-        .rotate(credential("peer-a", "peer-b", "key-a-b", 2, 10))
+        .rotate(credential(
+            "peer-a", "peer-b", "key-a-b", /*generation*/ 2, /*byte*/ 10,
+        ))
         .expect("rotate");
-    let mut replay = ReplayCacheV1::new(8).expect("replay cache");
+    let mut replay = ReplayCacheV1::new(/*capacity*/ 8).expect("replay cache");
     assert!(matches!(
         old.verify(&id("peer-b"), NOW + 1, &registry, &mut replay),
         Err(FederationProtocolError::Credential(
             CredentialError::Revoked
         ))
     ));
-    let current = seal_query(&registry, 2, nonce("current-generation"));
+    let current = seal_query(
+        &registry,
+        /*generation*/ 2,
+        nonce("current-generation"),
+    );
     current
         .verify(&id("peer-b"), NOW + 1, &registry, &mut replay)
         .expect("new generation");
     registry
-        .revoke(&id("peer-a"), &id("peer-b"), &id("key-a-b"), 2)
+        .revoke(
+            &id("peer-a"),
+            &id("peer-b"),
+            &id("key-a-b"),
+            /*generation*/ 2,
+        )
         .expect("revoke");
     let later = seal_query_for_revoked_test();
     assert!(matches!(
@@ -161,7 +178,9 @@ fn rotation_and_revocation_fence_old_generation() {
 }
 
 fn seal_query_for_revoked_test() -> AuthenticatedFederationFrameV1 {
-    let credential = credential("peer-a", "peer-b", "key-a-b", 2, 10);
+    let credential = credential(
+        "peer-a", "peer-b", "key-a-b", /*generation*/ 2, /*byte*/ 10,
+    );
     AuthenticatedFederationFrameV1::seal(
         &credential,
         NOW,
@@ -219,7 +238,9 @@ fn authenticated_frontier_rejects_rollback_and_wrong_parent() {
 fn cancellation_ack_is_authenticated_and_schema_bound() {
     let mut registry = PeerCredentialRegistryV1::new();
     registry
-        .enroll(credential("peer-b", "peer-a", "key-b-a", 1, 11))
+        .enroll(credential(
+            "peer-b", "peer-a", "key-b-a", /*generation*/ 1, /*byte*/ 11,
+        ))
         .expect("enroll");
     let ack = FederationWireMessageV1::CancelAck(FederationCancelAckMessageV1 {
         query_id: id("query-1"),
@@ -229,7 +250,13 @@ fn cancellation_ack_is_authenticated_and_schema_bound() {
         observed_unix_ms: NOW + 2,
     });
     let credential = registry
-        .require_current(&id("peer-b"), &id("peer-a"), &id("key-b-a"), 1, NOW)
+        .require_current(
+            &id("peer-b"),
+            &id("peer-a"),
+            &id("key-b-a"),
+            /*generation*/ 1,
+            NOW,
+        )
         .expect("current credential");
     let frame = AuthenticatedFederationFrameV1::seal(
         credential,
@@ -242,7 +269,7 @@ fn cancellation_ack_is_authenticated_and_schema_bound() {
     let (schemas, codec) = registered_codec_v1().expect("registered codec");
     let encoded = encode_registered_frame_v1(&schemas, &codec, &frame).expect("encode");
     let decoded = decode_registered_frame_v1(&schemas, &codec, &encoded).expect("decode");
-    let mut replay = ReplayCacheV1::new(8).expect("replay cache");
+    let mut replay = ReplayCacheV1::new(/*capacity*/ 8).expect("replay cache");
     let verified = decoded
         .verify(&id("peer-a"), NOW + 1, &registry, &mut replay)
         .expect("verify");
@@ -251,7 +278,7 @@ fn cancellation_ack_is_authenticated_and_schema_bound() {
 
 #[test]
 fn overload_fails_closed_without_evicting_unexpired_nonce() {
-    let mut cache = ReplayCacheV1::new(1).expect("cache");
+    let mut cache = ReplayCacheV1::new(/*capacity*/ 1).expect("cache");
     let first_nonce = nonce("capacity-first");
     cache
         .admit(
@@ -286,7 +313,7 @@ fn overload_fails_closed_without_evicting_unexpired_nonce() {
 
 #[test]
 fn replay_cache_rejects_clock_regression_after_expiry_cleanup() {
-    let mut cache = ReplayCacheV1::new(4).expect("cache");
+    let mut cache = ReplayCacheV1::new(/*capacity*/ 4).expect("cache");
     let expired_nonce = nonce("clock-regression-expired");
     cache
         .admit(
@@ -334,7 +361,9 @@ fn replay_cache_rejects_clock_regression_after_expiry_cleanup() {
 
 #[test]
 fn one_directional_credential_cannot_exhaust_the_shared_replay_cache() {
-    let mut cache = ReplayCacheV1::with_limits(4, 2).expect("partitioned cache");
+    let mut cache =
+        ReplayCacheV1::with_limits(/*capacity*/ 4, /*per_credential_capacity*/ 2)
+            .expect("partitioned cache");
     for label in ["partition-a-1", "partition-a-2"] {
         let partition_nonce = nonce(label);
         cache
@@ -387,9 +416,15 @@ fn one_directional_credential_cannot_exhaust_the_shared_replay_cache() {
 fn two_logical_hosts_cover_partition_timeout_and_revoke_during_io() {
     let mut host_b_trust = PeerCredentialRegistryV1::new();
     host_b_trust
-        .enroll(credential("peer-a", "peer-b", "key-a-b", 1, 13))
+        .enroll(credential(
+            "peer-a", "peer-b", "key-a-b", /*generation*/ 1, /*byte*/ 13,
+        ))
         .expect("enroll");
-    let outbound = seal_query(&host_b_trust, 1, nonce("in-flight-revoke"));
+    let outbound = seal_query(
+        &host_b_trust,
+        /*generation*/ 1,
+        nonce("in-flight-revoke"),
+    );
 
     // A partition produces no terminal delivery. The protocol does not turn
     // absence into an empty success; the caller's bounded transport reports a
@@ -400,9 +435,14 @@ fn two_logical_hosts_cover_partition_timeout_and_revoke_during_io() {
     // Revocation while a frame is in flight is observed at the receiver's
     // verification boundary and the old credential cannot authenticate it.
     host_b_trust
-        .revoke(&id("peer-a"), &id("peer-b"), &id("key-a-b"), 1)
+        .revoke(
+            &id("peer-a"),
+            &id("peer-b"),
+            &id("key-a-b"),
+            /*generation*/ 1,
+        )
         .expect("revoke");
-    let mut replay = ReplayCacheV1::new(8).expect("replay cache");
+    let mut replay = ReplayCacheV1::new(/*capacity*/ 8).expect("replay cache");
     assert!(matches!(
         outbound.verify(&id("peer-b"), NOW + 1, &host_b_trust, &mut replay),
         Err(FederationProtocolError::Credential(

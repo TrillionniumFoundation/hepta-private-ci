@@ -36,10 +36,14 @@ fn credential(
 fn host_b_credentials() -> PeerCredentialRegistryV1 {
     let mut registry = PeerCredentialRegistryV1::new();
     registry
-        .enroll(credential("peer-a", "peer-b", "key-a-b", 1, 41))
+        .enroll(credential(
+            "peer-a", "peer-b", "key-a-b", /*generation*/ 1, /*byte*/ 41,
+        ))
         .expect("inbound credential");
     registry
-        .enroll(credential("peer-b", "peer-a", "key-b-a", 1, 42))
+        .enroll(credential(
+            "peer-b", "peer-a", "key-b-a", /*generation*/ 1, /*byte*/ 42,
+        ))
         .expect("outbound credential");
     registry
 }
@@ -47,10 +51,14 @@ fn host_b_credentials() -> PeerCredentialRegistryV1 {
 fn host_a_credentials() -> PeerCredentialRegistryV1 {
     let mut registry = PeerCredentialRegistryV1::new();
     registry
-        .enroll(credential("peer-a", "peer-b", "key-a-b", 1, 41))
+        .enroll(credential(
+            "peer-a", "peer-b", "key-a-b", /*generation*/ 1, /*byte*/ 41,
+        ))
         .expect("outbound credential");
     registry
-        .enroll(credential("peer-b", "peer-a", "key-b-a", 1, 42))
+        .enroll(credential(
+            "peer-b", "peer-a", "key-b-a", /*generation*/ 1, /*byte*/ 42,
+        ))
         .expect("inbound credential");
     registry
 }
@@ -71,8 +79,8 @@ fn open_host_b(
     let mut host = FederationWireHostV1::open(
         id("peer-b"),
         host_b_credentials(),
-        32,
-        8,
+        /*replay_capacity*/ 32,
+        /*replay_per_credential_capacity*/ 8,
         limits(),
         store,
         now_unix_ms,
@@ -80,7 +88,7 @@ fn open_host_b(
     .expect("open host B");
     host.bind_outbound_credential(
         id("peer-a"),
-        FederationOutboundCredentialV1::new(id("key-b-a"), 1).expect("selector"),
+        FederationOutboundCredentialV1::new(id("key-b-a"), /*generation*/ 1).expect("selector"),
     )
     .expect("bind outbound");
     host
@@ -100,7 +108,13 @@ fn query_message() -> FederationQueryMessageV1 {
 fn encode_from_a(message: FederationWireMessageV1, nonce_byte: u8) -> Vec<u8> {
     let registry = host_a_credentials();
     let credential = registry
-        .require_current(&id("peer-a"), &id("peer-b"), &id("key-a-b"), 1, NOW)
+        .require_current(
+            &id("peer-a"),
+            &id("peer-b"),
+            &id("key-a-b"),
+            /*generation*/ 1,
+            NOW,
+        )
         .expect("current A->B credential");
     let frame = AuthenticatedFederationFrameV1::seal(
         credential,
@@ -118,7 +132,7 @@ fn verify_at_a(payload: &[u8], now_unix_ms: u64) -> VerifiedFederationFrameV1 {
     let registry = host_a_credentials();
     let (schemas, codec) = registered_codec_v1().expect("codec");
     let frame = decode_registered_frame_v1(&schemas, &codec, payload).expect("decode");
-    let mut replay = ReplayCacheV1::new(8).expect("replay");
+    let mut replay = ReplayCacheV1::new(/*capacity*/ 8).expect("replay");
     frame
         .verify(&id("peer-a"), now_unix_ms, &registry, &mut replay)
         .expect("verify at A")
@@ -127,7 +141,10 @@ fn verify_at_a(payload: &[u8], now_unix_ms: u64) -> VerifiedFederationFrameV1 {
 #[test]
 fn authenticated_transport_identity_and_owner_cut_form_a_vertical_read_path() {
     let mut host = open_host_b(InMemoryFederationRecoveryStoreV1::default(), NOW);
-    let encoded = encode_from_a(FederationWireMessageV1::Query(query_message()), 51);
+    let encoded = encode_from_a(
+        FederationWireMessageV1::Query(query_message()),
+        /*nonce_byte*/ 51,
+    );
     let admission = host
         .admit(&id("peer-a"), &encoded, NOW + 1)
         .expect("admit query");
@@ -165,7 +182,10 @@ fn authenticated_transport_identity_and_owner_cut_form_a_vertical_read_path() {
 #[test]
 fn secure_transport_peer_must_match_authenticated_frame_sender() {
     let mut host = open_host_b(InMemoryFederationRecoveryStoreV1::default(), NOW);
-    let encoded = encode_from_a(FederationWireMessageV1::Query(query_message()), 52);
+    let encoded = encode_from_a(
+        FederationWireMessageV1::Query(query_message()),
+        /*nonce_byte*/ 52,
+    );
     assert!(matches!(
         host.admit(&id("peer-c"), &encoded, NOW + 1),
         Err(FederationHostError::TransportPeerMismatch)
@@ -175,7 +195,10 @@ fn secure_transport_peer_must_match_authenticated_frame_sender() {
 #[test]
 fn durable_replay_state_survives_host_restart() {
     let mut host = open_host_b(InMemoryFederationRecoveryStoreV1::default(), NOW);
-    let encoded = encode_from_a(FederationWireMessageV1::Query(query_message()), 53);
+    let encoded = encode_from_a(
+        FederationWireMessageV1::Query(query_message()),
+        /*nonce_byte*/ 53,
+    );
     let _ = host
         .admit(&id("peer-a"), &encoded, NOW + 1)
         .expect("first admission");
@@ -193,7 +216,10 @@ fn durable_replay_state_survives_host_restart() {
 fn cancellation_persisted_before_terminal_fences_late_completion_after_restart() {
     let mut host = open_host_b(InMemoryFederationRecoveryStoreV1::default(), NOW);
     let query = query_message();
-    let query_payload = encode_from_a(FederationWireMessageV1::Query(query.clone()), 54);
+    let query_payload = encode_from_a(
+        FederationWireMessageV1::Query(query.clone()),
+        /*nonce_byte*/ 54,
+    );
     let admission = host
         .admit(&id("peer-a"), &query_payload, NOW + 1)
         .expect("query admission");
@@ -207,7 +233,10 @@ fn cancellation_persisted_before_terminal_fences_late_completion_after_restart()
         cancellation_id: id("cancel-host-1"),
         reason: FederationCancellationReasonV1::CallerCancelled,
     };
-    let cancel_payload = encode_from_a(FederationWireMessageV1::Cancel(cancel), 55);
+    let cancel_payload = encode_from_a(
+        FederationWireMessageV1::Cancel(cancel),
+        /*nonce_byte*/ 55,
+    );
     let cancellation = host
         .admit(&id("peer-a"), &cancel_payload, NOW + 2)
         .expect("cancel admission");
@@ -254,8 +283,8 @@ fn recovery_snapshot_rejects_clock_rollback_on_restart() {
         FederationWireHostV1::open(
             id("peer-b"),
             host_b_credentials(),
-            32,
-            8,
+            /*replay_capacity*/ 32,
+            /*replay_per_credential_capacity*/ 8,
             limits(),
             store,
             NOW + 9,
@@ -269,7 +298,10 @@ fn recovery_snapshot_rejects_clock_rollback_on_restart() {
 #[test]
 fn owner_cut_witness_from_another_peer_is_rejected() {
     let mut host = open_host_b(InMemoryFederationRecoveryStoreV1::default(), NOW);
-    let payload = encode_from_a(FederationWireMessageV1::Query(query_message()), 56);
+    let payload = encode_from_a(
+        FederationWireMessageV1::Query(query_message()),
+        /*nonce_byte*/ 56,
+    );
     let FederationHostAdmissionV1::Query(admitted) = host
         .admit(&id("peer-a"), &payload, NOW + 1)
         .expect("query admission")

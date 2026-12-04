@@ -43,7 +43,7 @@ fn transport_issuer_with(
         id(local_peer_id),
         id(transport_profile_id),
         id("transport-context-key-v1"),
-        1,
+        /*context_key_generation*/ 1,
         secret,
     )
     .expect("transport context issuer")
@@ -121,10 +121,14 @@ fn credential(
 fn credentials() -> PeerCredentialRegistryV1 {
     let mut registry = PeerCredentialRegistryV1::new();
     registry
-        .enroll(credential("peer-a", "peer-b", "key-a-b", 1, 91))
+        .enroll(credential(
+            "peer-a", "peer-b", "key-a-b", /*generation*/ 1, /*byte*/ 91,
+        ))
         .expect("A to B credential");
     registry
-        .enroll(credential("peer-b", "peer-a", "key-b-a", 1, 92))
+        .enroll(credential(
+            "peer-b", "peer-a", "key-b-a", /*generation*/ 1, /*byte*/ 92,
+        ))
         .expect("B to A credential");
     registry
 }
@@ -142,8 +146,8 @@ fn client() -> FederationProductClientV1<InMemoryFederationRecoveryStoreV1> {
     let mut wire = FederationWireClientV1::open(
         id("peer-a"),
         credentials(),
-        32,
-        8,
+        /*replay_capacity*/ 32,
+        /*replay_per_credential_capacity*/ 8,
         limits(),
         InMemoryFederationRecoveryStoreV1::default(),
         NOW,
@@ -151,7 +155,7 @@ fn client() -> FederationProductClientV1<InMemoryFederationRecoveryStoreV1> {
     .expect("client");
     wire.bind_outbound_credential(
         id("peer-b"),
-        FederationOutboundCredentialV1::new(id("key-a-b"), 1).expect("selector"),
+        FederationOutboundCredentialV1::new(id("key-a-b"), /*generation*/ 1).expect("selector"),
     )
     .expect("bind client credential");
     FederationProductClientV1::new(wire, profile(), transport_verifier("peer-a"))
@@ -162,8 +166,8 @@ fn server() -> FederationProductHostV1<InMemoryFederationRecoveryStoreV1> {
     let mut wire = FederationWireHostV1::open(
         id("peer-b"),
         credentials(),
-        32,
-        8,
+        /*replay_capacity*/ 32,
+        /*replay_per_credential_capacity*/ 8,
         limits(),
         InMemoryFederationRecoveryStoreV1::default(),
         NOW,
@@ -171,7 +175,7 @@ fn server() -> FederationProductHostV1<InMemoryFederationRecoveryStoreV1> {
     .expect("server");
     wire.bind_outbound_credential(
         id("peer-a"),
-        FederationOutboundCredentialV1::new(id("key-b-a"), 1).expect("selector"),
+        FederationOutboundCredentialV1::new(id("key-b-a"), /*generation*/ 1).expect("selector"),
     )
     .expect("bind server credential");
     FederationProductHostV1::new(wire, profile(), transport_verifier("peer-b"))
@@ -207,7 +211,7 @@ fn response(query: &FederatedQueryV2) -> RemoteFederatedResponseV2 {
         items: vec![FederatedEvidenceItemV2 {
             source_owner_id: id("peer-b"),
             record_id: id("memory-record-1"),
-            record_revision: Revision::new(1).expect("revision"),
+            record_revision: Revision::new(/*value*/ 1).expect("revision"),
             record_digest: digest(b"record"),
             support_digest: digest(b"support"),
             validity_digest: digest(b"validity"),

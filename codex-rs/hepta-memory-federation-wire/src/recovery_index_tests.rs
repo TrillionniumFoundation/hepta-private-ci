@@ -85,13 +85,15 @@ fn shared_cleanup_budget_preserves_live_cancellation_through_restart() {
         .expect("cancel");
     assert_eq!(
         state
-            .purge_expired_bounded(NOW + 5, 0)
+            .purge_expired_bounded(NOW + 5, /*maximum_records*/ 0)
             .expect("zero budget"),
         0
     );
     let mut removed = 0;
     loop {
-        let batch = state.purge_expired_bounded(NOW + 5, 7).expect("cleanup");
+        let batch = state
+            .purge_expired_bounded(NOW + 5, /*maximum_records*/ 7)
+            .expect("cleanup");
         assert!(batch <= 7);
         removed += batch;
         check_indexes(&state);
@@ -121,7 +123,7 @@ fn shared_cleanup_budget_preserves_live_cancellation_through_restart() {
 #[test]
 fn staged_clone_never_installs_a_transition_in_the_live_owner() {
     let mut original = state();
-    add_replay(&mut original, 1, NOW + 100);
+    add_replay(&mut original, /*slot*/ 1, NOW + 100);
     let before = original.snapshot_bytes().expect("before");
     let mut staged = original.stage_at(NOW + 1).expect("stage");
     staged
@@ -220,11 +222,13 @@ fn record_cannot_bypass_capacity_expiry_or_duplicate_checks() {
     ));
     check_indexes(&state);
     assert_eq!(
-        state.purge_expired_bounded(NOW + 10, 1).expect("cleanup"),
+        state
+            .purge_expired_bounded(NOW + 10, /*maximum_records*/ 1)
+            .expect("cleanup"),
         1
     );
     assert!(matches!(
-        state.purge_expired_bounded(NOW + 9, 1),
+        state.purge_expired_bounded(NOW + 9, /*maximum_records*/ 1),
         Err(FederationRecoveryError::ClockRegression)
     ));
 }

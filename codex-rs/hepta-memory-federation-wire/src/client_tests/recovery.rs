@@ -40,7 +40,7 @@ fn failed_inbound_store_can_be_retried_in_same_process_without_replay_poisoning(
         panic!("query admission")
     };
     let response_payload = server
-        .complete_query(admitted, result(403, NOW + 3), NOW + 3)
+        .complete_query(admitted, result(/*frontier*/ 403, NOW + 3), NOW + 3)
         .expect("response");
     let before = client.recovery_snapshot().expect("pending snapshot");
 
@@ -80,7 +80,7 @@ fn failed_inbound_store_can_be_retried_after_restart_without_state_drift() {
         panic!("query admission")
     };
     let response_payload = server
-        .complete_query(admitted, result(404, NOW + 3), NOW + 3)
+        .complete_query(admitted, result(/*frontier*/ 404, NOW + 3), NOW + 3)
         .expect("response");
     let before = client.recovery_snapshot().expect("pending snapshot");
 

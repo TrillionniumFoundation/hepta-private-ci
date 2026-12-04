@@ -18,7 +18,7 @@ fn client_and_server_form_a_correlated_duplex_read_path() {
         panic!("query admission")
     };
     let response_payload = server
-        .complete_query(admitted, result(401, NOW + 3), NOW + 3)
+        .complete_query(admitted, result(/*frontier*/ 401, NOW + 3), NOW + 3)
         .expect("server response");
     let verified = client
         .admit(&id("peer-b"), &response_payload, NOW + 4)
@@ -46,7 +46,7 @@ fn pending_outbound_attempt_survives_client_restart() {
         panic!("query admission")
     };
     let response_payload = server
-        .complete_query(admitted, result(402, NOW + 3), NOW + 3)
+        .complete_query(admitted, result(/*frontier*/ 402, NOW + 3), NOW + 3)
         .expect("response");
 
     let store = client.into_recovery_store();
@@ -106,7 +106,7 @@ fn cancellation_ack_and_late_terminal_fence_survive_restart() {
     );
 
     assert!(matches!(
-        server.complete_query(admitted, result(403, NOW + 7), NOW + 7),
+        server.complete_query(admitted, result(/*frontier*/ 403, NOW + 7), NOW + 7),
         Err(FederationHostError::Recovery(
             FederationRecoveryError::Cancelled
         ))

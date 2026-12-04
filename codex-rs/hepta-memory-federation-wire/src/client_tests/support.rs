@@ -38,10 +38,14 @@ pub(crate) fn credential(
 pub(crate) fn bidirectional_credentials() -> PeerCredentialRegistryV1 {
     let mut registry = PeerCredentialRegistryV1::new();
     registry
-        .enroll(credential("peer-a", "peer-b", "key-a-b", 1, 81))
+        .enroll(credential(
+            "peer-a", "peer-b", "key-a-b", /*generation*/ 1, /*byte*/ 81,
+        ))
         .expect("A->B credential");
     registry
-        .enroll(credential("peer-b", "peer-a", "key-b-a", 1, 82))
+        .enroll(credential(
+            "peer-b", "peer-a", "key-b-a", /*generation*/ 1, /*byte*/ 82,
+        ))
         .expect("B->A credential");
     registry
 }
@@ -62,8 +66,8 @@ where
     let mut client = FederationWireClientV1::open(
         id("peer-a"),
         bidirectional_credentials(),
-        32,
-        8,
+        /*replay_capacity*/ 32,
+        /*replay_per_credential_capacity*/ 8,
         limits(),
         store,
         now_unix_ms,
@@ -72,7 +76,7 @@ where
     client
         .bind_outbound_credential(
             id("peer-b"),
-            FederationOutboundCredentialV1::new(id("key-a-b"), 1).expect("selector"),
+            FederationOutboundCredentialV1::new(id("key-a-b"), /*generation*/ 1).expect("selector"),
         )
         .expect("bind client credential");
     client
@@ -85,8 +89,8 @@ where
     let mut host = FederationWireHostV1::open(
         id("peer-b"),
         bidirectional_credentials(),
-        32,
-        8,
+        /*replay_capacity*/ 32,
+        /*replay_per_credential_capacity*/ 8,
         limits(),
         store,
         now_unix_ms,
@@ -94,7 +98,7 @@ where
     .expect("open server");
     host.bind_outbound_credential(
         id("peer-a"),
-        FederationOutboundCredentialV1::new(id("key-b-a"), 1).expect("selector"),
+        FederationOutboundCredentialV1::new(id("key-b-a"), /*generation*/ 1).expect("selector"),
     )
     .expect("bind server credential");
     host
@@ -134,7 +138,7 @@ pub(crate) fn encode_from_b(message: FederationWireMessageV1, issued_unix_ms: u6
             &id("peer-b"),
             &id("peer-a"),
             &id("key-b-a"),
-            1,
+            /*generation*/ 1,
             issued_unix_ms,
         )
         .expect("current B->A credential");

@@ -38,10 +38,14 @@ fn credential(
 fn credentials() -> PeerCredentialRegistryV1 {
     let mut registry = PeerCredentialRegistryV1::new();
     registry
-        .enroll(credential("peer-a", "peer-b", "key-a-b", 1, 91))
+        .enroll(credential(
+            "peer-a", "peer-b", "key-a-b", /*generation*/ 1, /*byte*/ 91,
+        ))
         .expect("A->B credential");
     registry
-        .enroll(credential("peer-b", "peer-a", "key-b-a", 1, 92))
+        .enroll(credential(
+            "peer-b", "peer-a", "key-b-a", /*generation*/ 1, /*byte*/ 92,
+        ))
         .expect("B->A credential");
     registry
 }
@@ -69,7 +73,13 @@ fn query() -> FederationQueryMessageV1 {
 fn encode_from_a(message: FederationWireMessageV1, nonce_byte: u8) -> Vec<u8> {
     let registry = credentials();
     let credential = registry
-        .require_current(&id("peer-a"), &id("peer-b"), &id("key-a-b"), 1, NOW)
+        .require_current(
+            &id("peer-a"),
+            &id("peer-b"),
+            &id("key-a-b"),
+            /*generation*/ 1,
+            NOW,
+        )
         .expect("current A->B credential");
     let frame = AuthenticatedFederationFrameV1::seal(
         credential,
@@ -139,12 +149,19 @@ impl FederationRecoveryStoreV1 for ControlledStore {
 }
 
 fn open_host(store: ControlledStore) -> FederationWireHostV1<ControlledStore> {
-    let mut host =
-        FederationWireHostV1::open(id("peer-b"), credentials(), 32, 8, limits(), store, NOW)
-            .expect("open host");
+    let mut host = FederationWireHostV1::open(
+        id("peer-b"),
+        credentials(),
+        /*replay_capacity*/ 32,
+        /*replay_per_credential_capacity*/ 8,
+        limits(),
+        store,
+        NOW,
+    )
+    .expect("open host");
     host.bind_outbound_credential(
         id("peer-a"),
-        FederationOutboundCredentialV1::new(id("key-b-a"), 1).expect("selector"),
+        FederationOutboundCredentialV1::new(id("key-b-a"), /*generation*/ 1).expect("selector"),
     )
     .expect("bind outbound credential");
     host
@@ -155,7 +172,10 @@ fn query_store_failure_leaves_recovery_and_replay_retryable() {
     let store = ControlledStore::default();
     let control = store.clone();
     let mut host = open_host(store);
-    let payload = encode_from_a(FederationWireMessageV1::Query(query()), 101);
+    let payload = encode_from_a(
+        FederationWireMessageV1::Query(query()),
+        /*nonce_byte*/ 101,
+    );
     let before = host.recovery_snapshot().expect("before snapshot");
 
     control.fail_next_store();
@@ -182,7 +202,10 @@ fn cancel_store_failure_does_not_install_a_cancellation_fence() {
     let control = store.clone();
     let mut host = open_host(store);
     let query = query();
-    let query_payload = encode_from_a(FederationWireMessageV1::Query(query.clone()), 102);
+    let query_payload = encode_from_a(
+        FederationWireMessageV1::Query(query.clone()),
+        /*nonce_byte*/ 102,
+    );
     let FederationHostAdmissionV1::Query(_) = host
         .admit(&id("peer-a"), &query_payload, NOW + 1)
         .expect("query admission")
@@ -195,7 +218,10 @@ fn cancel_store_failure_does_not_install_a_cancellation_fence() {
         cancellation_id: id("atomic-cancel"),
         reason: FederationCancellationReasonV1::CallerCancelled,
     };
-    let cancel_payload = encode_from_a(FederationWireMessageV1::Cancel(cancel), 103);
+    let cancel_payload = encode_from_a(
+        FederationWireMessageV1::Cancel(cancel),
+        /*nonce_byte*/ 103,
+    );
     let before = host.recovery_snapshot().expect("before cancellation");
 
     control.fail_next_store();
@@ -221,7 +247,10 @@ fn terminal_store_failure_leaves_pending_attempt_retryable() {
     let store = ControlledStore::default();
     let control = store.clone();
     let mut host = open_host(store);
-    let payload = encode_from_a(FederationWireMessageV1::Query(query()), 104);
+    let payload = encode_from_a(
+        FederationWireMessageV1::Query(query()),
+        /*nonce_byte*/ 104,
+    );
     let FederationHostAdmissionV1::Query(admitted) = host
         .admit(&id("peer-a"), &payload, NOW + 1)
         .expect("query admission")
@@ -229,7 +258,7 @@ fn terminal_store_failure_leaves_pending_attempt_retryable() {
         panic!("query admission")
     };
     let before = host.recovery_snapshot().expect("pending snapshot");
-    let terminal = result(501, NOW + 2);
+    let terminal = result(/*frontier*/ 501, NOW + 2);
 
     control.fail_next_store();
     assert!(matches!(
@@ -260,11 +289,17 @@ fn invalid_mac_precedes_recovery_staging_and_preserves_original_packet() {
     };
     host.admit(
         &id("peer-a"),
-        &encode_from_a(FederationWireMessageV1::Query(advanced), 110),
+        &encode_from_a(
+            FederationWireMessageV1::Query(advanced),
+            /*nonce_byte*/ 110,
+        ),
         NOW + 20,
     )
     .expect("advance durable clock");
-    let original = encode_from_a(FederationWireMessageV1::Query(query()), 111);
+    let original = encode_from_a(
+        FederationWireMessageV1::Query(query()),
+        /*nonce_byte*/ 111,
+    );
     let (schemas, codec) = registered_codec_v1().expect("codec");
     let mut frame = decode_registered_frame_v1(&schemas, &codec, &original).expect("decode");
     frame.mac[0] ^= 1;
@@ -304,10 +339,20 @@ fn owner_maintenance_progresses_after_failed_admission_without_replaying_queries
     let store = ControlledStore::default();
     store.state.lock().expect("store").snapshot = Some(state.snapshot_bytes().expect("snapshot"));
     let control = store.clone();
-    let mut host =
-        FederationWireHostV1::open(id("peer-b"), credentials(), 512, 128, limits, store, NOW)
-            .expect("host");
-    let packet = encode_from_a(FederationWireMessageV1::Query(query()), 119);
+    let mut host = FederationWireHostV1::open(
+        id("peer-b"),
+        credentials(),
+        /*replay_capacity*/ 512,
+        /*replay_per_credential_capacity*/ 128,
+        limits,
+        store,
+        NOW,
+    )
+    .expect("host");
+    let packet = encode_from_a(
+        FederationWireMessageV1::Query(query()),
+        /*nonce_byte*/ 119,
+    );
     let before = host.recovery_snapshot().expect("before");
     assert!(matches!(
         host.admit(&id("peer-a"), &packet, NOW + 3_000),

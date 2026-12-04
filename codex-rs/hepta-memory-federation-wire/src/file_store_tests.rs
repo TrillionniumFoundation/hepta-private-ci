@@ -64,7 +64,7 @@ fn second_writer_is_fenced_without_deleting_the_lock_inode() {
     let directory = Directory::new();
     let store = open(&directory.0);
     assert!(matches!(
-        FileFederationRecoveryStoreV1::open(&directory.0, 100),
+        FileFederationRecoveryStoreV1::open(&directory.0, /*maximum_bytes*/ 100),
         Err(FederationRecoveryError::StoreLocked)
     ));
     let inode = fs::metadata(directory.0.join(LOCK))
@@ -83,7 +83,8 @@ fn second_writer_is_fenced_without_deleting_the_lock_inode() {
 #[test]
 fn byte_limit_rejection_does_not_replace_the_old_snapshot() {
     let directory = Directory::new();
-    let mut store = FileFederationRecoveryStoreV1::open(&directory.0, 4).expect("small store");
+    let mut store = FileFederationRecoveryStoreV1::open(&directory.0, /*maximum_bytes*/ 4)
+        .expect("small store");
     store.store(b"old").expect("old value");
     assert_eq!(
         store.store(b"large"),
@@ -143,7 +144,7 @@ fn symlink_and_directory_replacement_fail_closed() {
     let link = directory.0.join("alias");
     symlink(&directory.0, &link).expect("directory symlink");
     assert!(matches!(
-        FileFederationRecoveryStoreV1::open(&link, 100),
+        FileFederationRecoveryStoreV1::open(&link, /*maximum_bytes*/ 100),
         Err(FederationRecoveryError::StoreInvalidPath)
     ));
     fs::remove_file(link).expect("remove symlink");
@@ -207,7 +208,7 @@ fn credentials() -> PeerCredentialRegistryV1 {
                     id(sender),
                     id(receiver),
                     id(key),
-                    1,
+                    /*generation*/ 1,
                     NOW - 100,
                     NOW + 100_000,
                     [byte; FEDERATION_MAC_KEY_BYTES],
@@ -233,7 +234,13 @@ fn query() -> FederationQueryMessageV1 {
 fn frame(message: FederationWireMessageV1, nonce: u8) -> Vec<u8> {
     let registry = credentials();
     let credential = registry
-        .require_current(&id("peer-a"), &id("peer-b"), &id("key-a-b"), 1, NOW)
+        .require_current(
+            &id("peer-a"),
+            &id("peer-b"),
+            &id("key-a-b"),
+            /*generation*/ 1,
+            NOW,
+        )
         .expect("current");
     let frame = AuthenticatedFederationFrameV1::seal(
         credential,
@@ -251,8 +258,8 @@ fn host(directory: &Path, now: u64) -> FederationWireHostV1<FileFederationRecove
     let mut host = FederationWireHostV1::open(
         id("peer-b"),
         credentials(),
-        32,
-        8,
+        /*replay_capacity*/ 32,
+        /*replay_per_credential_capacity*/ 8,
         limits(),
         open(directory),
         now,
@@ -260,7 +267,7 @@ fn host(directory: &Path, now: u64) -> FederationWireHostV1<FileFederationRecove
     .expect("open real file-backed host");
     host.bind_outbound_credential(
         id("peer-a"),
-        FederationOutboundCredentialV1::new(id("key-b-a"), 1).expect("selector"),
+        FederationOutboundCredentialV1::new(id("key-b-a"), /*generation*/ 1).expect("selector"),
     )
     .expect("bind");
     host
@@ -278,7 +285,10 @@ fn recovery_process_worker() {
     assert!(matches!(
         host.admit(
             &id("peer-a"),
-            &frame(FederationWireMessageV1::Query(request.clone()), 31),
+            &frame(
+                FederationWireMessageV1::Query(request.clone()),
+                /*nonce*/ 31
+            ),
             NOW + 1
         )
         .expect("admit query"),
@@ -293,7 +303,7 @@ fn recovery_process_worker() {
     assert!(matches!(
         host.admit(
             &id("peer-a"),
-            &frame(FederationWireMessageV1::Cancel(cancel), 32),
+            &frame(FederationWireMessageV1::Cancel(cancel), /*nonce*/ 32),
             NOW + 2
         )
         .expect("durable cancellation before ACK"),
@@ -333,7 +343,7 @@ fn real_process_restart_preserves_host_replay_and_cancellation_fences() {
     assert!(matches!(
         host.admit(
             &id("peer-a"),
-            &frame(FederationWireMessageV1::Query(query()), 31),
+            &frame(FederationWireMessageV1::Query(query()), /*nonce*/ 31),
             NOW + 4
         ),
         Err(FederationHostError::Recovery(

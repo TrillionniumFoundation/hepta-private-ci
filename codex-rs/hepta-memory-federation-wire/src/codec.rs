@@ -322,7 +322,7 @@ impl<'a> Reader<'a> {
     }
 
     fn read_u8(&mut self) -> Result<u8, FederationCodecError> {
-        Ok(self.take(1)?[0])
+        Ok(self.take(/*length*/ 1)?[0])
     }
 
     fn read_u16(&mut self) -> Result<u16, FederationCodecError> {
