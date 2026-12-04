@@ -8,8 +8,15 @@ use super::*;
 
 #[path = "owner_current_closure_codec.rs"]
 mod codec;
+#[path = "owner_terminal_records.rs"]
+mod terminal_records;
 #[path = "owner_current_closure_validation.rs"]
 mod validation;
+#[path = "owner_withdrawn_current_closure.rs"]
+mod withdrawn;
+
+pub use withdrawn::ArtifactCurrentClosureWithdrawalV1;
+pub use withdrawn::ArtifactWithdrawnCurrentClosureV1;
 
 use super::pending_retirement::write_retirement_atomically_or_exact as write_terminal_record;
 use codec::decode_current_closure;
@@ -40,7 +47,9 @@ impl LearningArtifactOwnerHost {
         &self,
         operation: &StableId,
     ) -> Result<(), ArtifactOwnerHostError> {
-        if self.current_closure_record(operation)?.is_some() {
+        if self.current_closure_record(operation)?.is_some()
+            || self.withdrawn_current_closure_record(operation)?.is_some()
+        {
             return Err(ArtifactOwnerHostError::PublicationClosedWithoutAcknowledgement);
         }
         Ok(())
@@ -58,7 +67,8 @@ impl LearningArtifactOwnerHost {
         if !cfg!(unix) {
             return Err(ArtifactOwnerHostError::CurrentClosureNotPermitted);
         }
-        let writer = self.require_current_writer(now)?;
+        self.require_current_writer(now)?;
+        self.validate_terminal_inventory()?;
         if let Some(existing) = self.current_closure_record(operation)? {
             if &existing.admission != admission || &existing.signed_current_head != signed {
                 return Err(ArtifactOwnerHostError::CurrentClosureMismatch);
@@ -67,6 +77,36 @@ impl LearningArtifactOwnerHost {
             self.persist_current_closure(&existing)?;
             return Ok(existing);
         }
+        let record = self.prepare_current_closure_record(
+            operation,
+            admission,
+            signed,
+            withdrawals,
+            storage_binding,
+            now,
+        )?;
+        // The bound is the actual canonical record size. A legal large manifest
+        // may not fit this small-record profile; refuse without truncating it.
+        encode_current_closure(&record)?;
+        self.validate_current_closure(&record, withdrawals, storage_binding, now)?;
+        self.require_terminal_record_capacity()?;
+        self.persist_current_closure(&record)?;
+        Ok(record)
+    }
+
+    fn prepare_current_closure_record(
+        &self,
+        operation: &StableId,
+        admission: &WithdrawalBoundArtifactAdmissionV3,
+        signed: &SignedCurrentArtifactHeadV1,
+        withdrawals: &DatasetWithdrawalRegistry,
+        storage_binding: Digest32,
+        now: u64,
+    ) -> Result<ArtifactCurrentClosureV1, ArtifactOwnerHostError> {
+        // Both private callers revalidate this Host's immutable signed lease at
+        // `now` before reaching this constructor. Reuse its identical identity;
+        // this helper constructs evidence and performs no publication effect.
+        let writer = &self.verified_lease;
         self.require_unretired_operation(operation)?;
         if admission.validated_manifest.manifest.producer_id != writer.producer_id {
             return Err(ArtifactOwnerHostError::WriterLeaseContext);
@@ -97,7 +137,7 @@ impl LearningArtifactOwnerHost {
             .and_then(|position| u64::try_from(position).ok())
             .ok_or(ArtifactOwnerHostError::CurrentClosureFrontierConflict)?;
         let encoded_witness = encode_head_witness(&signed.witness, storage_binding)?;
-        let record = ArtifactCurrentClosureV1 {
+        Ok(ArtifactCurrentClosureV1 {
             checkpoint,
             admission: admission.clone(),
             signed_current_head: signed.clone(),
@@ -116,13 +156,7 @@ impl LearningArtifactOwnerHost {
             closure_withdrawal_head: frontier.head_digest,
             closed_at: now,
             authority: AuthorityPosture::DENY_ALL,
-        };
-        // The bound is the actual canonical record size. A legal large manifest
-        // may not fit this small-record profile; refuse without truncating it.
-        encode_current_closure(&record)?;
-        self.validate_current_closure(&record, withdrawals, storage_binding, now)?;
-        self.persist_current_closure(&record)?;
-        Ok(record)
+        })
     }
 
     /// Finish historical dispositions under the original lifetime OS lock and
@@ -135,6 +169,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<Vec<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.validate_terminal_inventory()?;
         let mut closed = std::collections::BTreeSet::new();
         for entry in fs::read_dir(self.root.join("transactions"))? {
             let entry = entry?;
@@ -182,6 +217,7 @@ impl LearningArtifactOwnerHost {
             return Err(ArtifactOwnerHostError::CurrentClosureNotPermitted);
         }
         let record = decode_current_closure(&bytes)?;
+        self.require_exclusive_terminal(operation, "current-closed")?;
         if record.checkpoint.operation_id != *operation
             || self.retirement_record(operation)?.is_some()
             || record.checkpoint.withdrawal_scope_digest

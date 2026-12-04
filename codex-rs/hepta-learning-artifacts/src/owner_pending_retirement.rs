@@ -50,6 +50,7 @@ impl LearningArtifactOwnerHost {
         }
         self.require_unclosed_operation(operation)?;
         let writer = self.require_current_writer(now)?;
+        self.validate_terminal_inventory()?;
         if storage_binding.is_zero() {
             return Err(ArtifactOwnerHostError::RetirementMismatch);
         }
@@ -120,6 +121,7 @@ impl LearningArtifactOwnerHost {
             authority: AuthorityPosture::DENY_ALL,
         };
         validate_retirement_frontier(&retirement, withdrawals, storage_binding, now)?;
+        self.require_terminal_record_capacity()?;
         write_retirement_atomically_or_exact(
             &self.retirement_path(operation),
             &encode_retirement(&retirement),
@@ -139,6 +141,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<Vec<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.validate_terminal_inventory()?;
         let pending = self.recovery_required_operations()?;
         let mut retired = std::collections::BTreeSet::new();
         for entry in fs::read_dir(self.root.join("transactions"))? {
@@ -181,6 +184,7 @@ impl LearningArtifactOwnerHost {
                 Err(error) => return Err(error),
             };
         let record = decode_retirement(&bytes)?;
+        self.require_exclusive_terminal(operation, "retired")?;
         let original = self
             .recover_publication(operation)?
             .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;

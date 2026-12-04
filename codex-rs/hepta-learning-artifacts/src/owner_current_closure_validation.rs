@@ -4,6 +4,11 @@
 use super::*;
 use crate::ArtifactPublicationIntentV1;
 
+pub(super) enum ClosureQualification<'a> {
+    Admissible,
+    Withdrawn(&'a ArtifactCurrentClosureWithdrawalV1),
+}
+
 impl LearningArtifactOwnerHost {
     pub(super) fn validate_current_closure(
         &self,
@@ -11,6 +16,23 @@ impl LearningArtifactOwnerHost {
         withdrawals: &DatasetWithdrawalRegistry,
         storage_binding: Digest32,
         now: u64,
+    ) -> Result<ArtifactRegistry, ArtifactOwnerHostError> {
+        self.validate_current_closure_evidence(
+            record,
+            withdrawals,
+            storage_binding,
+            now,
+            ClosureQualification::Admissible,
+        )
+    }
+
+    pub(super) fn validate_current_closure_evidence(
+        &self,
+        record: &ArtifactCurrentClosureV1,
+        withdrawals: &DatasetWithdrawalRegistry,
+        storage_binding: Digest32,
+        now: u64,
+        qualification: ClosureQualification<'_>,
     ) -> Result<ArtifactRegistry, ArtifactOwnerHostError> {
         let checkpoint = &record.checkpoint;
         if record.storage_binding != storage_binding
@@ -49,15 +71,25 @@ impl LearningArtifactOwnerHost {
             checkpoint.withdrawal_scope_digest,
             record.closure_withdrawal_head,
         )?;
-        let admitted = closing_cut
-            .admit_manifest(
-                record.admission.validated_manifest.manifest.clone(),
-                record.closed_at,
-            )
-            .map_err(crate::ArtifactAdmissionError::from)
-            .map_err(ArtifactPublicationError::from)?;
-        if admitted != record.admission.validated_manifest {
-            return Err(ArtifactOwnerHostError::CurrentClosureMismatch);
+        match qualification {
+            ClosureQualification::Admissible => {
+                let admitted = closing_cut
+                    .admit_manifest(
+                        record.admission.validated_manifest.manifest.clone(),
+                        record.closed_at,
+                    )
+                    .map_err(crate::ArtifactAdmissionError::from)
+                    .map_err(ArtifactPublicationError::from)?;
+                if admitted != record.admission.validated_manifest {
+                    return Err(ArtifactOwnerHostError::CurrentClosureMismatch);
+                }
+            }
+            ClosureQualification::Withdrawn(expected) => {
+                let actual = first_closure_withdrawal(record, &closing_cut)?;
+                if &actual != expected {
+                    return Err(ArtifactOwnerHostError::CurrentClosureMismatch);
+                }
+            }
         }
 
         // Discovery consumes every signed record into the one authenticated
@@ -217,6 +249,46 @@ impl LearningArtifactOwnerHost {
         }
         Ok(())
     }
+}
+
+pub(super) fn first_closure_withdrawal(
+    record: &ArtifactCurrentClosureV1,
+    closing_cut: &DatasetWithdrawalRegistry,
+) -> Result<ArtifactCurrentClosureWithdrawalV1, ArtifactOwnerHostError> {
+    // Original admission at W0 is checked separately. At Wc use the exact
+    // dataset predicate: manifest expiry alone is not withdrawal evidence.
+    match closing_cut.check_dataset_eligibility(&record.admission.validated_manifest) {
+        Err(crate::ArtifactClosureError::WithdrawnDataset) => {}
+        Ok(()) => return Err(ArtifactOwnerHostError::CurrentClosureNotPermitted),
+        Err(error) => {
+            return Err(
+                ArtifactPublicationError::from(crate::ArtifactAdmissionError::from(error)).into(),
+            );
+        }
+    }
+    let snapshot = closing_cut.snapshot();
+    let first = snapshot
+        .records()
+        .iter()
+        .find(|entry| {
+            record
+                .admission
+                .validated_manifest
+                .manifest
+                .source_dataset_digests
+                .contains(&entry.notice.dataset_digest)
+        })
+        .ok_or(ArtifactOwnerHostError::CurrentClosureMismatch)?;
+    if first.sequence.get() <= record.original_withdrawal_sequence
+        || first.sequence.get() > record.closure_withdrawal_sequence
+    {
+        return Err(ArtifactOwnerHostError::CurrentClosureMismatch);
+    }
+    Ok(ArtifactCurrentClosureWithdrawalV1 {
+        dataset_digest: first.notice.dataset_digest,
+        sequence: first.sequence.get(),
+        event_digest: first.event_digest,
+    })
 }
 
 fn historical_cut(

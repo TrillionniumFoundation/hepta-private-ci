@@ -67,6 +67,8 @@ pub use pending_retirement::ArtifactPublicationRetirementV1;
 #[path = "owner_current_closure.rs"]
 mod current_closure;
 pub use current_closure::ArtifactCurrentClosureV1;
+pub use current_closure::ArtifactCurrentClosureWithdrawalV1;
+pub use current_closure::ArtifactWithdrawnCurrentClosureV1;
 
 pub use current_reader::ArtifactOwnerCurrentReaderV1;
 use current_reader::ArtifactOwnerStoreReader;

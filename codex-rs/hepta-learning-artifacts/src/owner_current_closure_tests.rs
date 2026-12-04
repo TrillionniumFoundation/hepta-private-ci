@@ -10,6 +10,9 @@ use std::path::Path;
 #[path = "owner_current_closure_recovery_tests.rs"]
 mod recovery_tests;
 
+#[path = "owner_withdrawn_current_closure_tests.rs"]
+mod withdrawn_tests;
+
 struct CurrentPending {
     directory: TestDir,
     config: LearningArtifactOwnerServiceConfigV1,

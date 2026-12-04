@@ -41,6 +41,9 @@ mod retirement;
 #[path = "owner_service_current_closure.rs"]
 mod current_closure;
 
+#[path = "owner_service_withdrawn_current_closure.rs"]
+mod withdrawn_current_closure;
+
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {
     pub root: PathBuf,
@@ -136,6 +139,12 @@ impl LearningArtifactOwnerService {
             config.now,
         )?;
         let recovery = host.reconcile_current_closures(
+            recovery,
+            &config.withdrawal_registry,
+            config.storage_binding,
+            config.now,
+        )?;
+        let recovery = host.reconcile_withdrawn_current_closures(
             recovery,
             &config.withdrawal_registry,
             config.storage_binding,

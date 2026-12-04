@@ -52,7 +52,10 @@ impl LearningArtifactOwnerService {
             now,
         ) {
             Ok(closed) => closed,
-            Err(error @ ArtifactOwnerHostError::PublicationRetired) => {
+            Err(
+                error @ (ArtifactOwnerHostError::PublicationRetired
+                | ArtifactOwnerHostError::PublicationClosedWithoutAcknowledgement),
+            ) => {
                 self.recovery_required = previous_recovery;
                 return Err(error.into());
             }
