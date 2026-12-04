@@ -21,6 +21,10 @@ use crate::test_support::FixtureValue;
 #[path = "owner_pending_retirement_tests.rs"]
 mod retirement_tests;
 
+#[cfg(unix)]
+#[path = "owner_current_closure_tests.rs"]
+mod current_closure_tests;
+
 static NEXT_TEST_DIR: AtomicU64 = AtomicU64::new(1);
 
 struct TestDir(PathBuf);

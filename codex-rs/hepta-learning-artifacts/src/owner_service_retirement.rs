@@ -28,6 +28,7 @@ impl LearningArtifactOwnerService {
                 blocked.clone(),
             ));
         }
+        let previous_recovery = self.recovery_required.clone();
         match self.host.recover_publication(operation) {
             Ok(Some(recovery))
                 if recovery.checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged =>
@@ -43,12 +44,19 @@ impl LearningArtifactOwnerService {
         // On any write/sync/readback failure the uncertainty fence stays set.
         // The Host method requires &mut self for the whole CURRENT-to-terminal
         // interval in addition to the original lifetime cross-process OS lock.
-        let receipt = self.host.retire_unpublished_after_withdrawal(
+        let receipt = match self.host.retire_unpublished_after_withdrawal(
             operation,
             &self.withdrawal_registry,
             self.storage_binding,
             now,
-        )?;
+        ) {
+            Ok(receipt) => receipt,
+            Err(error @ ArtifactOwnerHostError::PublicationClosedWithoutAcknowledgement) => {
+                self.recovery_required = previous_recovery;
+                return Err(error.into());
+            }
+            Err(error) => return Err(error.into()),
+        };
         self.recovery_required = None;
         Ok(receipt)
     }

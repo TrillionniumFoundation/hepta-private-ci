@@ -64,6 +64,10 @@ pub(crate) use pft_sidecars::PublicationPayloadV1;
 mod pending_retirement;
 pub use pending_retirement::ArtifactPublicationRetirementV1;
 
+#[path = "owner_current_closure.rs"]
+mod current_closure;
+pub use current_closure::ArtifactCurrentClosureV1;
+
 pub use current_reader::ArtifactOwnerCurrentReaderV1;
 use current_reader::ArtifactOwnerStoreReader;
 
@@ -1531,6 +1535,10 @@ pub enum ArtifactOwnerHostError {
     RetirementNotPermitted,
     RetirementFrontierConflict,
     RetirementMismatch,
+    PublicationClosedWithoutAcknowledgement,
+    CurrentClosureNotPermitted,
+    CurrentClosureFrontierConflict,
+    CurrentClosureMismatch,
     IdentityConflict,
     PathBoundary,
     Capacity,

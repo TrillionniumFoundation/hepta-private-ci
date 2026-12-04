@@ -33,7 +33,7 @@ impl LearningArtifactOwnerHost {
         if self.retirement_record(operation)?.is_some() {
             return Err(ArtifactOwnerHostError::PublicationRetired);
         }
-        Ok(())
+        self.require_unclosed_operation(operation)
     }
 
     pub(crate) fn retire_unpublished_after_withdrawal(
@@ -48,6 +48,7 @@ impl LearningArtifactOwnerHost {
         if !cfg!(unix) {
             return Err(ArtifactOwnerHostError::RetirementNotPermitted);
         }
+        self.require_unclosed_operation(operation)?;
         let writer = self.require_current_writer(now)?;
         if storage_binding.is_zero() {
             return Err(ArtifactOwnerHostError::RetirementMismatch);
@@ -169,7 +170,7 @@ impl LearningArtifactOwnerHost {
             .collect())
     }
 
-    fn retirement_record(
+    pub(super) fn retirement_record(
         &self,
         operation: &StableId,
     ) -> Result<Option<ArtifactPublicationRetirementV1>, ArtifactOwnerHostError> {
@@ -228,7 +229,7 @@ fn unpublished_phase(phase: ArtifactPublicationPhaseV1) -> bool {
 /// A `.retiring` name is disposable staging, never a retirement or authority.
 /// The hard link installs the final name atomically without replacing anything.
 /// Unsupported filesystems fail closed; there is no overwriting rename fallback.
-fn write_retirement_atomically_or_exact(
+pub(super) fn write_retirement_atomically_or_exact(
     path: &Path,
     bytes: &[u8],
 ) -> Result<(), ArtifactOwnerHostError> {
