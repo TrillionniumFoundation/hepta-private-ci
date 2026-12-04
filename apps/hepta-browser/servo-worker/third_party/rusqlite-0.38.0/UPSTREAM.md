@@ -26,8 +26,9 @@ build; validation uses the repository's pinned Rust 1.96 toolchain.
 `Session::diff` checks the optional error-message pointer returned by SQLite
 before decoding it. An error without an allocated message retains its SQLite
 error code with no message; an allocated message is decoded and freed once.
-The local session regressions cover errors for a missing source schema and an
-incompatible table, and a successful changeset containing the exact row values.
+The local session regressions cover a denied source query without a message,
+errors for a missing source schema and an incompatible table, and a successful
+changeset containing the exact row values.
 
 ## Repository formatting
 
