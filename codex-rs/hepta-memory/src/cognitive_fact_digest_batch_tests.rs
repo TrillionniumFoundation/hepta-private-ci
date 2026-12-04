@@ -227,24 +227,29 @@ async fn paged_facts_match_original_queries_keep_snapshot_and_reject_old_revisio
     let reopened = CognitiveStore::open(&owner_layout)
         .await
         .expect("all 35 revisions verify cold");
+    let mut fault_transaction = reopened.pool.begin().await.expect("fault transaction");
     let trigger: String = sqlx::query_scalar(
         "SELECT sql FROM sqlite_schema WHERE name = 'kg_revision_entities_no_update'",
     )
-    .fetch_one(&reopened.pool)
+    .fetch_one(&mut *fault_transaction)
     .await
     .expect("actual original trigger");
     const ENTITY_TRIGGER: &str = "CREATE TRIGGER kg_revision_entities_no_update\nBEFORE UPDATE ON kg_revision_entities BEGIN\n    SELECT RAISE(ABORT, 'KG revision entities are immutable');\nEND";
     assert_eq!(trigger, ENTITY_TRIGGER);
     sqlx::query("DROP TRIGGER kg_revision_entities_no_update")
-        .execute(&reopened.pool)
+        .execute(&mut *fault_transaction)
         .await
         .expect("fault injection");
     sqlx::query("UPDATE kg_revision_entities SET label = label || ' historical tamper' WHERE memory_id = ? AND memory_revision = 1")
-        .bind(receipt.memory.id.memory_id.as_str()).execute(&reopened.pool).await.expect("tamper only old noncurrent facts");
+        .bind(receipt.memory.id.memory_id.as_str()).execute(&mut *fault_transaction).await.expect("tamper only old noncurrent facts");
     sqlx::query(ENTITY_TRIGGER)
-        .execute(&reopened.pool)
+        .execute(&mut *fault_transaction)
         .await
         .expect("restore exact original guard");
+    fault_transaction
+        .commit()
+        .await
+        .expect("commit tamper with original guard restored");
     reopened.pool.close().await;
     drop(reopened);
     assert!(matches!(CognitiveStore::open(&owner_layout).await,
