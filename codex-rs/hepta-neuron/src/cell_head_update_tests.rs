@@ -578,3 +578,6 @@ fn exact_replay_fingerprint_preserves_the_original_budget_and_proposal_identity(
     assert_eq!(CellUpdatePortV1::propose(&mut learner, &request)?, first);
     Ok(())
 }
+
+#[path = "cell_head_update_dual_tests.rs"]
+mod dual;

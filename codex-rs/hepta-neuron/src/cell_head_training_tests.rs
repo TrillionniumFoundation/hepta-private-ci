@@ -8,6 +8,8 @@ mod support;
 use support::*;
 #[path = "cell_head_training_crash_tests.rs"]
 mod crash;
+#[path = "cell_head_training_preview_tests.rs"]
+mod preview;
 
 #[test]
 fn durable_original_fit_cold_loads_exact_receipt_rows_and_ordinary_artifact() -> TestResult {
@@ -360,3 +362,6 @@ fn acknowledged_completion_cannot_be_rolled_back_or_hidden_by_a_partial_tail() -
     assert_eq!(fs::read(temp.0.join("training"))?, rolled_back);
     Ok(())
 }
+
+#[path = "cell_head_training_dual_tests.rs"]
+mod dual;

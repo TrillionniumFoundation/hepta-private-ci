@@ -21,6 +21,7 @@ const MAX_BYTES: usize = HEADER_BYTES + 2 * (codec::MAX_FRAME_BYTES + 36);
 pub(super) struct Store<W: AnchorWitnessStore> {
     pub(super) owners: CellHeadTrainingOwnerBindingV1,
     pub(super) status: CellHeadTrainingStatusV1,
+    pub(super) dual_evidence: Option<CellHeadTrainingDualEvidenceV1>,
     pub(super) file: LockedFile,
     pub(super) witness: W,
     header: Vec<u8>,
@@ -54,6 +55,7 @@ impl<W: AnchorWitnessStore> Store<W> {
         let mut store = Self {
             owners,
             status: CellHeadTrainingStatusV1::Empty,
+            dual_evidence: None,
             file,
             witness,
             header,
@@ -101,6 +103,7 @@ impl<W: AnchorWitnessStore> Store<W> {
             return Err(E::ContextMismatch);
         }
         let mut status = CellHeadTrainingStatusV1::Empty;
+        let mut dual_evidence = None;
         let mut head = None;
         let mut witnessed = expected.is_none();
         let mut offset = HEADER_BYTES;
@@ -130,7 +133,10 @@ impl<W: AnchorWitnessStore> Store<W> {
                     Box::new(codec::decode_admission(payload, &self.owners)?),
                 ),
                 CellHeadTrainingStatusV1::AdmittedUnknown(admission) => {
-                    let completion = Box::new(super::completion::decode(payload, &admission)?);
+                    let (completion, evidence) =
+                        super::dual_completion::decode(payload, &admission)?;
+                    dual_evidence = evidence;
+                    let completion = Box::new(completion);
                     CellHeadTrainingStatusV1::Completed {
                         admission,
                         completion,
@@ -161,6 +167,7 @@ impl<W: AnchorWitnessStore> Store<W> {
                 .map_err(|_| E::CommitUncertain)?;
         }
         self.status = status;
+        self.dual_evidence = dual_evidence;
         self.head = head;
         self.length = offset as u64;
         self.healthy = true;

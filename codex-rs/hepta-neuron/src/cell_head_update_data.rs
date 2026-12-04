@@ -101,8 +101,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
     ) -> Result<Self, CellExecutionError> {
         let head = parent.head();
         let channels = binding.target_channels;
-        let next = head
-            .generation()
+        head.generation()
             .next()
             .map_err(|_| CellExecutionError::InvalidInput)?;
         let ridge = &plan.ridge;
@@ -130,33 +129,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
         }
         validate_samples_for_targets(head, &data.training, channels)
             .map_err(|_| CellExecutionError::InvalidInput)?;
-        for (index, row) in data.retention.iter().enumerate() {
-            let before = &row.parent_features;
-            let after = &row.candidate_features;
-            if row.row_id.is_zero()
-                || row.source_digest.is_zero()
-                || before.encoder_digest() != head.encoder_digest()
-                || after.encoder_digest() != head.encoder_digest()
-                || before.generation() != head.generation()
-                || after.generation() != next
-                || before.features_for_cell(head.cell_id()).is_none()
-                || after.features_for_cell(head.cell_id()).is_none()
-                || before.feature_vector_q24().len() != head.input_width()
-                || before.input_digest() != after.input_digest()
-                || before.feature_digest() != after.feature_digest()
-                || before.feature_vector_q24() != after.feature_vector_q24()
-                || !channels.accepts(head.action_width(), &row.targets_q24)
-                || data.training.iter().any(|s| {
-                    s.row_id == row.row_id || s.features.input_digest() == before.input_digest()
-                })
-                || data.retention[..index].iter().any(|s| {
-                    s.row_id == row.row_id
-                        || s.parent_features.input_digest() == before.input_digest()
-                })
-            {
-                return Err(CellExecutionError::InvalidInput);
-            }
-        }
+        validate_retention(parent, data, channels)?;
         let d = head.input_width() as u64;
         let p = d + 1;
         let k = channels.count(head.action_width()) as u64;
@@ -253,7 +226,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
         Ok(Self {
             parent,
             data,
-            plan,
+            plan: dual::PlanRef::Legacy(plan),
             target_channels: channels,
             statistics: binding.statistics,
             bundle: binding.proposal_base_digest,
@@ -268,6 +241,47 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
             working_bytes: 524_288 + solver_payload,
             attempt: None,
             artifact: None,
+            dual_fit: None,
         })
     }
+}
+
+// Identical original per-row gates, shared by the two explicit plan branches.
+pub(super) fn validate_retention(
+    parent: &CellHeadArtifactV1,
+    data: &CellHeadUpdateDatasetV1,
+    channels: TargetChannels,
+) -> Result<(), CellExecutionError> {
+    let head = parent.head();
+    let next = head
+        .generation()
+        .next()
+        .map_err(|_| CellExecutionError::InvalidInput)?;
+    for (index, row) in data.retention.iter().enumerate() {
+        let before = &row.parent_features;
+        let after = &row.candidate_features;
+        if row.row_id.is_zero()
+            || row.source_digest.is_zero()
+            || before.encoder_digest() != head.encoder_digest()
+            || after.encoder_digest() != head.encoder_digest()
+            || before.generation() != head.generation()
+            || after.generation() != next
+            || before.features_for_cell(head.cell_id()).is_none()
+            || after.features_for_cell(head.cell_id()).is_none()
+            || before.feature_vector_q24().len() != head.input_width()
+            || before.input_digest() != after.input_digest()
+            || before.feature_digest() != after.feature_digest()
+            || before.feature_vector_q24() != after.feature_vector_q24()
+            || !channels.accepts(head.action_width(), &row.targets_q24)
+            || data.training.iter().any(|s| {
+                s.row_id == row.row_id || s.features.input_digest() == before.input_digest()
+            })
+            || data.retention[..index].iter().any(|s| {
+                s.row_id == row.row_id || s.parent_features.input_digest() == before.input_digest()
+            })
+        {
+            return Err(CellExecutionError::InvalidInput);
+        }
+    }
+    Ok(())
 }

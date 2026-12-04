@@ -33,6 +33,13 @@ type Material = (
 );
 
 pub(super) fn validate(i: &CellHeadTrainingInputsV1) -> Result<usize, E> {
+    if super::dual_material::is_dual(i) {
+        return Ok(super::dual_material::validate(i)?.retention_rows);
+    }
+    validate_legacy(i)
+}
+
+fn validate_legacy(i: &CellHeadTrainingInputsV1) -> Result<usize, E> {
     let bytes = &i.dataset_observations;
     if bytes.is_empty() || bytes.len() > 1_048_576 {
         return Err(E::CapacityExceeded);

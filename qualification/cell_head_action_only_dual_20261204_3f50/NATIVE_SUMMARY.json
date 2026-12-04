@@ -1,0 +1,299 @@
+{
+  "actual_final_source_digest": "e0bb7b9ebe299edc4311d0adcd5cb066cd2ccd2ca57df1b8ca6a56d17f033133",
+  "actual_tested_source_digest": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958",
+  "all_phases_same_source_bytes": false,
+  "cost_scope": "Each figure is the recorded scope only. Recipe CPU/wall totals exclude source verification, preparation, selected formatting, upload and archival; those recorded figures are listed separately. Unknown overhead is not represented as zero.",
+  "current_five_recipe_cpu_seconds_sum": 93.543318,
+  "current_five_recipe_seconds_sum": 170.16852900385857,
+  "exact_selected_parent": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+  "fix_diagnostics_preserved": {
+    "affected_unchanged_test_path": "codex-rs/hepta-neuron/src/cell_head_update_dual_tests.rs",
+    "controller_qualification_passed": true,
+    "drop_non_drop_existing_warning_retained": true,
+    "kind": "Two attempted private-module method-reference substitutions emitted E0603 and were reverted. Original closures and tests remain unchanged; the actual single applied u128 change was independently reviewed.",
+    "recipe_exit_code": 0,
+    "stderr_sha256": "80de7360d8b9232c01f792d0db85efbe51331fc40bce318f4a18abf16fba1cc0",
+    "unchanged_sha256": "a92d9896dd38c9b00afdb53033d534ebddc8fd473a07c949d7ad17c4ca193889"
+  },
+  "phases": {
+    "final-format": {
+      "added_paths": [],
+      "cgroup_command_cpu_seconds": 0.760552,
+      "changed_paths": [
+        "codex-rs/hepta-neuron/src/cell_head_dual_types.rs"
+      ],
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "command_seconds": 0.8469612638000399,
+      "missing_paths": [],
+      "original_controller_qualification_passed": true,
+      "peak_bytes": 93630464,
+      "physical_digest_after": "159b87255e4bd4cb3ee38f68ae5a26bcb1e9f19d13e97a41d96baceaebe01ee8",
+      "physical_digest_before": "c1d17c4113b63605acb1c321900d43fddcb568d65bfb83d73742bf27a0a60889",
+      "receipt_path": "/home/qian-qi/hepta-training-stage-d-selected-3f50-native-v2/05-final-format/receipt.json",
+      "receipt_sha256": "7d999bbba13f18d5a5c1421cad761d9297b15321daf98c7fabdad4c3e642210f",
+      "recipe_exit_code": 0,
+      "source_digest_after": "e0bb7b9ebe299edc4311d0adcd5cb066cd2ccd2ca57df1b8ca6a56d17f033133",
+      "source_digest_before": "42e9e0fae85590b06e5d4650fdffc678aff785814307bd1308957c8bc31fea32"
+    },
+    "fix": {
+      "added_paths": [],
+      "cgroup_command_cpu_seconds": 38.877848,
+      "changed_paths": [
+        "codex-rs/hepta-neuron/src/cell_head_dual_types.rs"
+      ],
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline",
+        "--locked"
+      ],
+      "command_seconds": 55.593995803035796,
+      "missing_paths": [],
+      "original_controller_qualification_passed": true,
+      "peak_bytes": 1004118016,
+      "physical_digest_after": "c1d17c4113b63605acb1c321900d43fddcb568d65bfb83d73742bf27a0a60889",
+      "physical_digest_before": "8d36560e068238fcde88c702e7792e595a986107d31047ce7fe26cc23fc74140",
+      "receipt_path": "/home/qian-qi/hepta-training-stage-d-selected-3f50-native-v2/04-fix/receipt.json",
+      "receipt_sha256": "91026bf17d9386eec6b2e736b152884da0d6bc99dc99b84b6848cbff2ba38d1d",
+      "recipe_exit_code": 0,
+      "source_digest_after": "42e9e0fae85590b06e5d4650fdffc678aff785814307bd1308957c8bc31fea32",
+      "source_digest_before": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958"
+    },
+    "graph": {
+      "added_paths": [],
+      "cgroup_command_cpu_seconds": 1.83889,
+      "changed_paths": [],
+      "command": [
+        "cargo",
+        "tree",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--prefix",
+        "none",
+        "--format",
+        "{p} features={f}",
+        "--edges",
+        "normal,build,dev"
+      ],
+      "command_seconds": 7.674417932983488,
+      "missing_paths": [],
+      "original_controller_qualification_passed": true,
+      "peak_bytes": 480677888,
+      "physical_digest_after": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958",
+      "physical_digest_before": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958",
+      "receipt_path": "/home/qian-qi/hepta-training-stage-d-selected-3f50-native-v2/01-graph/receipt.json",
+      "receipt_sha256": "7cf4ed1db4b13d46dd55d345ff9e0b7d9d3861ae7f3dfd6b200fba6c4c9d70b3",
+      "recipe_exit_code": 0,
+      "source_digest_after": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958",
+      "source_digest_before": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958"
+    },
+    "initial-format": {
+      "added_paths": [],
+      "cgroup_command_cpu_seconds": 0.86599,
+      "changed_paths": [],
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "command_seconds": 1.7607812371570617,
+      "missing_paths": [],
+      "original_controller_qualification_passed": true,
+      "peak_bytes": 268996608,
+      "physical_digest_after": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958",
+      "physical_digest_before": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958",
+      "receipt_path": "/home/qian-qi/hepta-training-stage-d-selected-3f50-native-v2/02-initial-format/receipt.json",
+      "receipt_sha256": "7be14e372e3dbbc228cc373784c2f091d84f4c938c580755bf5954ade8a3c074",
+      "recipe_exit_code": 0,
+      "source_digest_after": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958",
+      "source_digest_before": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958"
+    },
+    "test": {
+      "added_paths": [
+        "codex-rs/target/nextest/local/junit.xml"
+      ],
+      "cgroup_command_cpu_seconds": 51.200038,
+      "changed_paths": [],
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline",
+        "--locked",
+        "--test-threads",
+        "2",
+        "--status-level",
+        "skip"
+      ],
+      "command_seconds": 104.29237276688218,
+      "missing_paths": [],
+      "original_controller_qualification_passed": true,
+      "peak_bytes": 1193947136,
+      "physical_digest_after": "8d36560e068238fcde88c702e7792e595a986107d31047ce7fe26cc23fc74140",
+      "physical_digest_before": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958",
+      "receipt_path": "/home/qian-qi/hepta-training-stage-d-selected-3f50-native-v2/03-test/receipt.json",
+      "receipt_sha256": "afda534f096b50bd6e59c34b1417f1f0bf63cf414f2bbc24a1c77b5de4e9d30f",
+      "recipe_exit_code": 0,
+      "source_digest_after": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958",
+      "source_digest_before": "d26ced615e16b1934e2d6533e577f87b988a35e08a5aee0205a56effff358958"
+    }
+  },
+  "post_test_source_difference": "Only u128 parity detection became is_multiple_of(2) under the original guards; final rustfmt moved the opening brace to the next line. Two invalid private-module suggestions were reverted by Clippy; that test source remains unchanged.",
+  "prior_cycle_recipe_costs": {
+    "graph": {
+      "cgroup_command_cpu_seconds": 1.938886,
+      "command_seconds": 13.324219139060006,
+      "peak_bytes": 412233728,
+      "qualification_passed_as_recorded": true,
+      "receipt_path": "/home/qian-qi/hepta-training-stage-d-selected-3f50-native-v1/01-graph/receipt.json",
+      "receipt_sha256": "a7344a2708ec1bd131b04c99b4e46760dd659e66e9881453037782e0e665426b",
+      "recipe_exit_code": 0
+    },
+    "initial-format": {
+      "cgroup_command_cpu_seconds": 0.85117,
+      "command_seconds": 0.8850943918805569,
+      "peak_bytes": 234110976,
+      "qualification_passed_as_recorded": true,
+      "receipt_path": "/home/qian-qi/hepta-training-stage-d-selected-3f50-native-v1/02-initial-format/receipt.json",
+      "receipt_sha256": "7d531cd967ba76f02cfd43f29b6662f77f127376a6a2a43746c72d24aa5b8172",
+      "recipe_exit_code": 0
+    },
+    "test": {
+      "cgroup_command_cpu_seconds": 51.501732,
+      "command_seconds": 95.8762894491665,
+      "peak_bytes": 1000943616,
+      "qualification_passed_as_recorded": false,
+      "receipt_path": "/home/qian-qi/hepta-training-stage-d-selected-3f50-native-v1/03-test/receipt.json",
+      "receipt_sha256": "41051971c0e856d911c5ed22549573c9b172f5bc7790345869400f9d940db3c7",
+      "recipe_exit_code": 100
+    }
+  },
+  "prior_failed_cycle": {
+    "cause": "Two test fixtures supplied true widths 1/2 below the existing binding minimum 5. Independent corrected fixtures zero-extended actual raw inputs, heads and features to 5; production constraints remained unchanged.",
+    "controller_exit_code": 1,
+    "failed": 4,
+    "failed_names": [
+      "cell_head_ridge::dual::tests::dual_exact_lambda_and_profile_binding_refuse_implicit_reinterpretation",
+      "cell_head_ridge::dual::tests::dual_nonzero_prior_bias_and_frozen_tail_match_exact_quarters_after_cold_load",
+      "cell_head_update::tests::dual::dual_learner_retains_original_fit_and_full_retention_without_a_second_attempt",
+      "cell_head_update::tests::dual::dual_update_budget_profile_and_failed_retention_keep_the_original_gates"
+    ],
+    "old_source_and_junit_preserved": true,
+    "passed": 393,
+    "receipt_sha256": "41051971c0e856d911c5ed22549573c9b172f5bc7790345869400f9d940db3c7",
+    "recipe_exit_code": 100,
+    "reclassified": false,
+    "run": 397,
+    "skipped": 0,
+    "source": "/home/qian-qi/hepta-training-stage-d-selected-3f50-source-v1"
+  },
+  "publication": {
+    "branch_or_pr_created": false,
+    "candidate_count": 23,
+    "candidate_paths": [
+      "codex-rs/hepta-neuron/src/cell_action_head.rs",
+      "codex-rs/hepta-neuron/src/cell_head_dual.rs",
+      "codex-rs/hepta-neuron/src/cell_head_dual_history.rs",
+      "codex-rs/hepta-neuron/src/cell_head_dual_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_head_dual_types.rs",
+      "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+      "codex-rs/hepta-neuron/src/cell_head_ridge_statistics.rs",
+      "codex-rs/hepta-neuron/src/cell_head_training.rs",
+      "codex-rs/hepta-neuron/src/cell_head_training_codec.rs",
+      "codex-rs/hepta-neuron/src/cell_head_training_dual_completion.rs",
+      "codex-rs/hepta-neuron/src/cell_head_training_dual_material.rs",
+      "codex-rs/hepta-neuron/src/cell_head_training_dual_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_head_training_material.rs",
+      "codex-rs/hepta-neuron/src/cell_head_training_preview_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_head_training_storage.rs",
+      "codex-rs/hepta-neuron/src/cell_head_training_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_head_training_types.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update_data.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update_dual.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update_dual_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_head_update_tests.rs",
+      "codex-rs/hepta-neuron/src/lib.rs"
+    ],
+    "new_paths_count": 10,
+    "original_before_count": 13,
+    "parent_selected_packages": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+    "requires_root_upstream_parent_mapping": true,
+    "suggested_branch": "feature/cell-head-action-only-dual-3f50"
+  },
+  "schema": "hepta.training-stage-d-native-summary.v1",
+  "selected_formatter_costs": {
+    "five-width-D": {
+      "format_only_not_package_qualification": true,
+      "format_seconds": 4.884596806019545,
+      "receipt_path": "/home/qian-qi/hepta-training-stage-d-five-width-format-3f50-v1/format-evidence/receipt.json",
+      "receipt_sha256": "f4d090a4838a00aa4bf2390e0ad15b70dece50741dc008028384b1a4ada55e36"
+    },
+    "original-D": {
+      "format_only_not_package_qualification": true,
+      "format_seconds": 1.0553678360302001,
+      "receipt_path": "/home/qian-qi/hepta-training-stage-d-format-3f50-v1/format-evidence/receipt.json",
+      "receipt_sha256": "6f376c2b7b8f5f9df0892a5b3f30248b4181986dde6ff0968cd6807dbaef896f"
+    }
+  },
+  "selected_scope": "Complete original codex-hepta-neuron package with exact selected Neuron/infer-core/types input closure and retained global controls. Unselected workspace sources are explicitly derived; no whole-workspace qualification.",
+  "source": "/home/qian-qi/hepta-training-stage-d-selected-3f50-source-v2",
+  "source_preparation_costs": {
+    "five-width-D": {
+      "not_recipe_or_test_time": true,
+      "preparation_seconds": 336.0208220849745,
+      "ready_path": "/home/qian-qi/hepta-training-stage-d-selected-3f50-preparation-v2/READY.json",
+      "ready_sha256": "5b2599456832b9ad6a3ad9d561bdb9befaf65375ccb7b5c3b0d537918a1598eb"
+    },
+    "original-D": {
+      "not_recipe_or_test_time": true,
+      "preparation_seconds": 130.42038537189364,
+      "ready_path": "/home/qian-qi/hepta-training-stage-d-selected-3f50-preparation-v1/READY.json",
+      "ready_sha256": "35f08c95da05dd129291ec5c84f8413b43d1936135058e9d1e3664fe18141f30"
+    }
+  },
+  "status": "ORIGINAL_397_TESTS_PASSED_THEN_REVIEWED_FIX_AND_FINAL_FORMAT",
+  "tests": {
+    "failed": 0,
+    "nextest_seconds": 44.808,
+    "original_crash_parents_not_replaced_by_child_no_op": true,
+    "passed": 397,
+    "required_names": [
+      "cell_head_training::tests::preview::complete_intent_preview_neither_reads_permissions_nor_admits_or_fits",
+      "cell_head_training::tests::preview::numerical_recipe_is_distinct_and_cannot_replay_legacy_port_or_exact_permission",
+      "cell_head_training::tests::crash::actual_process_exit_preserves_unknown_and_exact_completed_readback",
+      "journal::tests::process_exit_without_destructors_releases_lock_and_keeps_committed_frame",
+      "cell_head_ridge::dual::tests::dual_nonzero_prior_bias_and_frozen_tail_match_exact_quarters_after_cold_load",
+      "cell_head_ridge::dual::tests::dual_kernel_condition_and_exact_gap_are_a_distinct_acceptance_domain",
+      "cell_head_ridge::dual::tests::dual_real_maximum_rows_and_all_five_exact_budget_boundaries_are_enforced",
+      "cell_head_ridge::dual::tests::dual_exact_lambda_and_profile_binding_refuse_implicit_reinterpretation",
+      "cell_head_update::tests::dual::dual_learner_retains_original_fit_and_full_retention_without_a_second_attempt",
+      "cell_head_update::tests::dual::dual_update_budget_profile_and_failed_retention_keep_the_original_gates",
+      "cell_head_training::tests::dual::dual_durable_candidate_binds_exact_intent_certificate_and_original_cold_result",
+      "cell_head_training::tests::dual::dual_durable_no_update_and_failure_distinguish_real_proposal_from_success",
+      "cell_head_training::tests::dual::dual_cold_reader_recomputes_evidence_even_when_original_frames_are_witnessed",
+      "cell_head_training::tests::dual::dual_lost_ack_and_current_revoke_never_restore_a_live_permit_or_refit"
+    ],
+    "run": 397,
+    "run_id": "e35c5063-40b2-45dd-8775-cdcb8a1c669a",
+    "skipped": 0,
+    "suites": {
+      "codex-hepta-neuron": 383,
+      "codex-hepta-neuron::hcsn_pen_phase": 4,
+      "codex-hepta-neuron::hcsn_shadow_readout": 7,
+      "codex-hepta-neuron::plasticity_allocation_probe": 3
+    },
+    "unique_raw_indices_and_pairs_equal_xml": true
+  },
+  "tests_after_fix_or_final_format": false,
+  "whole_workspace_113391_or_qualification_claimed": false
+}
