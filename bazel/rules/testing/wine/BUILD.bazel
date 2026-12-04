@@ -1,5 +1,7 @@
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library")
+load(":initialized_wine_test.bzl", "initialized_wine_test")
 load(":wine.bzl", "wine_rust_test")
+load(":wine_runtime.bzl", "WINE_TEST_TARGET_COMPATIBLE_WITH")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -41,23 +43,14 @@ rust_binary(
 )
 
 wine_rust_test(
-    name = "wine-test-support-unit-tests",
+    name = "wine-test-support-test-body",
     timeout = "short",
     # Emit individual failures before Bazel's deadline so a stalled Wine
     # process cannot hide the earlier failure behind libtest's final summary.
-    args = [
-        "--nocapture",
-        "--exact",
-        "--skip",
-        "tests::pinned_powershell_runs_under_wine_with_a_pty",
-    ],
+    args = ["--nocapture"],
     crate = ":wine_test_support",
-    # Each case initializes an isolated Wine prefix. Keep that filesystem work
-    # separate from local compilation and unrelated tests.
-    tags = [
-        "cpu:4",
-        "exclusive-if-local",
-    ],
+    # The enclosing test runs this same harness and owns the original deadline.
+    tags = ["manual"],
     windows_binaries = {
         "wine-smoke": ":windows-smoke",
     },
@@ -67,27 +60,46 @@ wine_rust_test(
     ],
 )
 
-# PowerShell starts the .NET runtime in a fresh Wine prefix. Give it the same
-# local CPU allocation without competing with the other prefix startups in
-# the support tests; its command, teardown, and Bazel deadlines stay unchanged.
-wine_rust_test(
-    name = "wine-powershell-pty-smoke-test",
-    timeout = "short",
-    args = [
-        "--nocapture",
-        "--exact",
-        "tests::pinned_powershell_runs_under_wine_with_a_pty",
+rust_binary(
+    name = "wine-prefix-runner",
+    testonly = True,
+    srcs = [
+        "src/prefix_runner.rs",
+        "src/prefix_runner_tests.rs",
     ],
-    crate = ":wine_test_support",
+    crate_name = "wine_prefix_runner",
+    crate_root = "src/prefix_runner.rs",
+    edition = "2024",
+    target_compatible_with = WINE_TEST_TARGET_COMPATIBLE_WITH,
+    visibility = ["//visibility:private"],
+    deps = [
+        "//codex-rs/utils/cargo-bin",
+        "@crates//:anyhow",
+        "@crates//:tempfile",
+    ],
+)
+
+initialized_wine_test(
+    name = "wine-test-support-unit-tests",
+    timeout = "short",
+    args = ["--nocapture"],
     tags = [
         "cpu:4",
         "exclusive-if-local",
     ],
-    windows_binaries = {
-        "wine-smoke": ":windows-smoke",
-    },
-    deps = [
-        "@crates//:futures",
-        "@crates//:pretty_assertions",
+    target_compatible_with = WINE_TEST_TARGET_COMPATIBLE_WITH,
+    test = ":wine-test-support-test-body",
+)
+
+wine_rust_test(
+    name = "wine-prefix-runner-unit-tests",
+    timeout = "short",
+    args = ["--nocapture"],
+    crate = ":wine-prefix-runner",
+    tags = [
+        "cpu:4",
+        "exclusive-if-local",
     ],
+    windows_binaries = {},
+    deps = ["@crates//:pretty_assertions"],
 )
