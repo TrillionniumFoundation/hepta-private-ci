@@ -19,10 +19,10 @@ pub const MAX_FEDERATION_RECOVERY_BYTES: usize = 32 * 1024 * 1024;
 /// One cleanup batch spans replay and attempts together, not the live tables.
 pub const FEDERATION_RECOVERY_CLEANUP_BATCH: usize = 64;
 
-#[path = "recovery_index.rs"]
-mod index;
 #[path = "recovery_client.rs"]
 mod client;
+#[path = "recovery_index.rs"]
+mod index;
 
 const SNAPSHOT_SCHEMA: &str = "hepta.memory-federation.host-recovery.v1";
 const SNAPSHOT_DIGEST_DOMAIN: &[u8] = b"hepta.memory-federation.host-recovery.v1";

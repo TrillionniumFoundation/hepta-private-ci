@@ -2,15 +2,21 @@ use codex_hepta_memory_federation_wire::FederationReplayKeyV1;
 use std::error::Error;
 use std::fs;
 use std::path::PathBuf;
-use std::time::{Duration, Instant};
+use std::time::Duration;
+use std::time::Instant;
 
-use codex_hepta_memory_federation_wire::{
-    DurableFederationStateV1, FEDERATION_NONCE_BYTES, FEDERATION_RECOVERY_CLEANUP_BATCH,
-    FEDERATION_REPLAY_CLEANUP_BATCH, FederationCancelMessageV1,
-    FederationCancellationReasonV1, FederationRecoveryError, FederationRecoveryLimitsV1,
-    ReplayCacheV1, ReplayError,
-};
-use codex_hepta_types::{Digest32, StableId};
+use codex_hepta_memory_federation_wire::DurableFederationStateV1;
+use codex_hepta_memory_federation_wire::FEDERATION_NONCE_BYTES;
+use codex_hepta_memory_federation_wire::FEDERATION_RECOVERY_CLEANUP_BATCH;
+use codex_hepta_memory_federation_wire::FEDERATION_REPLAY_CLEANUP_BATCH;
+use codex_hepta_memory_federation_wire::FederationCancelMessageV1;
+use codex_hepta_memory_federation_wire::FederationCancellationReasonV1;
+use codex_hepta_memory_federation_wire::FederationRecoveryError;
+use codex_hepta_memory_federation_wire::FederationRecoveryLimitsV1;
+use codex_hepta_memory_federation_wire::ReplayCacheV1;
+use codex_hepta_memory_federation_wire::ReplayError;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
 use serde::Serialize;
 
 const NOW: u64 = 4_000_000;
@@ -102,8 +108,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let mut live_cleanup_batches = 0;
     let mut live_cleanup_maximum_batch = 0;
     loop {
-        let removed =
-            live.purge_expired_bounded(EXPIRES, FEDERATION_REPLAY_CLEANUP_BATCH)?;
+        let removed = live.purge_expired_bounded(EXPIRES, FEDERATION_REPLAY_CLEANUP_BATCH)?;
         if removed == 0 {
             break;
         }
@@ -202,8 +207,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     let mut durable_cleanup_batches = 0;
     let mut durable_cleanup_maximum_batch = 0;
     loop {
-        let removed = durable_cleanup
-            .purge_expired_bounded(EXPIRES, FEDERATION_RECOVERY_CLEANUP_BATCH)?;
+        let removed =
+            durable_cleanup.purge_expired_bounded(EXPIRES, FEDERATION_RECOVERY_CLEANUP_BATCH)?;
         if removed == 0 {
             break;
         }

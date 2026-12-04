@@ -47,17 +47,24 @@ class NextestProjectionTests(unittest.TestCase):
         self.assertEqual(after["test-groups"], before["test-groups"])
 
     def test_present_graph_preserves_config_bytes(self):
-        self.assertEqual(project_nextest_config(CONFIG, {"present", "absent"}), (CONFIG, []))
+        self.assertEqual(
+            project_nextest_config(CONFIG, {"present", "absent"}), (CONFIG, [])
+        )
 
     def test_removing_the_last_profile_override_preserves_its_other_settings(self):
-        source = CONFIG + """
+        source = (
+            CONFIG
+            + """
 [[profile.local.overrides]]
 filter = 'package(absent) & kind(test)'
 retries = 3
 """
+        )
         text, removed = project_nextest_config(source, {"present"})
         self.assertEqual(len(removed), 2)
-        self.assertEqual(tomllib.loads(text)["profile"]["local"], {"inherits": "default"})
+        self.assertEqual(
+            tomllib.loads(text)["profile"]["local"], {"inherits": "default"}
+        )
 
     def test_leading_absent_conjunction_does_not_hide_a_live_disjunction(self):
         for predicate in (
@@ -68,7 +75,9 @@ retries = 3
         ):
             source = CONFIG.replace("package(absent) & test(unavailable)", predicate)
             with self.subTest(predicate=predicate):
-                self.assertEqual(project_nextest_config(source, {"present"}), (source, []))
+                self.assertEqual(
+                    project_nextest_config(source, {"present"}), (source, [])
+                )
 
     def test_absent_package_applies_to_the_whole_inner_disjunction(self):
         source = CONFIG.replace(
@@ -91,7 +100,9 @@ retries = 3
         ):
             source = CONFIG.replace("package(absent) & test(unavailable)", predicate)
             with self.subTest(predicate=predicate):
-                self.assertEqual(project_nextest_config(source, {"present"}), (source, []))
+                self.assertEqual(
+                    project_nextest_config(source, {"present"}), (source, [])
+                )
 
 
 if __name__ == "__main__":

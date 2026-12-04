@@ -80,7 +80,9 @@ def absent_package_conjunction(predicate: str, package_names: set[str]) -> bool:
     return cursor == len(tokens) and not has_outer_union
 
 
-def project_nextest_config(source: str, package_names: set[str]) -> tuple[str, list[dict]]:
+def project_nextest_config(
+    source: str, package_names: set[str]
+) -> tuple[str, list[dict]]:
     """Drop only provably inapplicable exact-package conjunction overrides."""
     sections: list[str] = []
     for line in source.splitlines(keepends=True):
@@ -145,7 +147,14 @@ def qualify(phase: str, output: Path) -> None:
         raise ValueError("isolated workspace lint policy drifted from codex-rs")
     metadata = json.loads(
         subprocess.check_output(
-            ["cargo", "metadata", "--locked", "--format-version=1", "--manifest-path", manifest_arg],
+            [
+                "cargo",
+                "metadata",
+                "--locked",
+                "--format-version=1",
+                "--manifest-path",
+                manifest_arg,
+            ],
             cwd=CARGO_ROOT,
             text=True,
         )
@@ -167,7 +176,9 @@ def qualify(phase: str, output: Path) -> None:
                     "sourceSha256": hashlib.sha256(source.encode()).hexdigest(),
                     "projectedSha256": hashlib.sha256(projected.encode()).hexdigest(),
                     "metadataSha256": hashlib.sha256(metadata_bytes).hexdigest(),
-                    "metadataPackages": sorted(package["name"] for package in metadata["packages"]),
+                    "metadataPackages": sorted(
+                        package["name"] for package in metadata["packages"]
+                    ),
                     "removedAbsentPackageOverrides": removed,
                     "allOtherSettingsUnchanged": True,
                 },
@@ -177,9 +188,17 @@ def qualify(phase: str, output: Path) -> None:
         )
         run(
             [
-                "just", "test", "--manifest-path", manifest_arg,
-                "--config-file", str(config), "--locked", "--test-threads", "1",
-                "--success-output", "immediate",
+                "just",
+                "test",
+                "--manifest-path",
+                manifest_arg,
+                "--config-file",
+                str(config),
+                "--locked",
+                "--test-threads",
+                "1",
+                "--success-output",
+                "immediate",
             ],
             output,
             "unit-tests",
@@ -189,8 +208,13 @@ def qualify(phase: str, output: Path) -> None:
         # filename glob: missing --extern can falsely satisfy compile_fail.
         build = run(
             [
-                "cargo", "build", "--manifest-path", manifest_arg,
-                "--locked", "--lib", "--message-format=json",
+                "cargo",
+                "build",
+                "--manifest-path",
+                manifest_arg,
+                "--locked",
+                "--lib",
+                "--message-format=json",
             ],
             output,
             "doc-library",
@@ -212,22 +236,40 @@ def qualify(phase: str, output: Path) -> None:
             raise ValueError(f"expected one current library artifact, got {artifacts}")
         result = run(
             [
-                "cargo", "rustdoc", "--manifest-path", manifest_arg, "--locked",
-                "--lib", "--", "--test", "--test-args", "--show-output",
-                "--extern", "codex_hepta_memory_federation_wire=" + artifacts.pop(),
+                "cargo",
+                "rustdoc",
+                "--manifest-path",
+                manifest_arg,
+                "--locked",
+                "--lib",
+                "--",
+                "--test",
+                "--test-args",
+                "--show-output",
+                "--extern",
+                "codex_hepta_memory_federation_wire=" + artifacts.pop(),
             ],
             output,
             "compile-fail-docs",
         )
         for diagnostic in ("E0599", "E0616", "E0451"):
             if diagnostic not in result:
-                raise ValueError(f"compile_fail boundary was not exercised: {diagnostic}")
+                raise ValueError(
+                    f"compile_fail boundary was not exercised: {diagnostic}"
+                )
     if phase in {"all", "capacity"}:
         result_path = output / "capacity.json"
         run(
             [
-                "cargo", "run", "--manifest-path", manifest_arg, "--locked",
-                "--bin", "memory_federation_capacity_probe", "--", str(result_path),
+                "cargo",
+                "run",
+                "--manifest-path",
+                manifest_arg,
+                "--locked",
+                "--bin",
+                "memory_federation_capacity_probe",
+                "--",
+                str(result_path),
             ],
             output,
             "capacity-probe",
@@ -237,12 +279,21 @@ def qualify(phase: str, output: Path) -> None:
             metrics.get("schema") != "hepta.memory-federation.capacity-probe.v1"
             or metrics.get("profile") != "logical-host-candidate-not-production-slo"
         ):
-            raise ValueError("capacity probe did not emit its original qualification profile")
+            raise ValueError(
+                "capacity probe did not emit its original qualification profile"
+            )
     if phase in {"all", "lint"}:
         run(
             [
-                "cargo", "clippy", "--manifest-path", manifest_arg, "--locked",
-                "--all-targets", "--", "-D", "warnings",
+                "cargo",
+                "clippy",
+                "--manifest-path",
+                manifest_arg,
+                "--locked",
+                "--all-targets",
+                "--",
+                "-D",
+                "warnings",
             ],
             output,
             "clippy",
@@ -257,7 +308,9 @@ def qualify(phase: str, output: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--phase", choices=("all", "test", "docs", "capacity", "lint"), default="all")
+    parser.add_argument(
+        "--phase", choices=("all", "test", "docs", "capacity", "lint"), default="all"
+    )
     args = parser.parse_args()
     qualify(args.phase, args.output_dir.resolve())
 

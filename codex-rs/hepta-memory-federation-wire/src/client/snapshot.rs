@@ -9,8 +9,8 @@ use super::FederationClientError;
 use crate::host::MAX_FEDERATION_HOST_PEERS;
 use crate::protocol::AuthenticatedFrontierV1;
 use crate::recovery::DurableFederationStateV1;
-use crate::recovery::FederationRecoveryLimitsV1;
 use crate::recovery::FederationRecoveryError;
+use crate::recovery::FederationRecoveryLimitsV1;
 use crate::recovery::MAX_FEDERATION_RECOVERY_BYTES;
 
 const CLIENT_SNAPSHOT_SCHEMA: &str = "hepta.memory-federation.client-recovery.v1";

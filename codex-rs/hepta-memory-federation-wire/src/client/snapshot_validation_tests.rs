@@ -295,9 +295,8 @@ fn outer_encoding_rejects_a_snapshot_that_the_bounded_store_cannot_reopen() {
     }
     let recovery = recovery.snapshot_bytes().expect("bounded durable snapshot");
     assert!(recovery.len() <= crate::recovery::MAX_FEDERATION_RECOVERY_BYTES);
-    let result =
-        encode_client_snapshot(&local, limits, recovery, &attempts, &BTreeMap::new())
-            .map(|bytes| bytes.len());
+    let result = encode_client_snapshot(&local, limits, recovery, &attempts, &BTreeMap::new())
+        .map(|bytes| bytes.len());
     assert!(
         matches!(
             result,

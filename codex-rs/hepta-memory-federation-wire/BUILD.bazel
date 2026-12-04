@@ -6,13 +6,22 @@ load("//:defs.bzl", "WINDOWS_RUSTC_LINK_FLAGS")
 # Keep the independent Cargo gate as well as these discoverable Bazel targets.
 filegroup(
     name = "package-files",
-    srcs = glob(["**"], exclude = ["BUILD.bazel", "target/**"]),
+    srcs = glob(
+        ["**"],
+        exclude = [
+            "BUILD.bazel",
+            "target/**",
+        ],
+    ),
     visibility = ["//visibility:public"],
 )
 
 rust_library(
     name = "hepta-memory-federation-wire",
-    srcs = glob(["src/**/*.rs"], exclude = ["src/bin/**"]),
+    srcs = glob(
+        ["src/**/*.rs"],
+        exclude = ["src/bin/**"],
+    ),
     crate_name = "codex_hepta_memory_federation_wire",
     crate_root = "src/lib.rs",
     edition = "2024",
