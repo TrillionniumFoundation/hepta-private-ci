@@ -1,0 +1,191 @@
+--- a/codex-rs/hepta-memory/src/cognitive_retrieval.rs
++++ b/codex-rs/hepta-memory/src/cognitive_retrieval.rs
+@@ -211,7 +211,7 @@
+         Ok(citation)
+     }
+ 
+-    async fn read_citation_tx(
++    pub(crate) async fn read_citation_tx(
+         &self,
+         transaction: &mut Transaction<'_, Sqlite>,
+         access: &CognitiveAccess,
+--- a/codex-rs/hepta-memory/src/lib.rs
++++ b/codex-rs/hepta-memory/src/lib.rs
+@@ -400,6 +400,9 @@
+ pub use production_writer::ProductionAuthorityLease;
+ pub use production_writer::ProductionAuthorityToken;
+ pub use production_writer::ProductionAuthorityVerifier;
++pub use production_writer::ProductionCognitiveCommitAcknowledgementV1;
++pub use production_writer::ProductionCognitiveMutationQueryV1;
++pub use production_writer::ProductionCognitiveReadFuture;
+ pub use production_writer::ProductionCognitiveMutation;
+ pub use production_writer::ProductionCognitiveMutationCapability;
+ pub use production_writer::ProductionCognitiveMutationError;
+--- a/codex-rs/hepta-memory/src/local_lease_outbox.rs
++++ b/codex-rs/hepta-memory/src/local_lease_outbox.rs
+@@ -32,6 +32,9 @@
+ use crate::CognitiveStore;
+ use crate::CognitiveStoreError;
+ use crate::framing::frame_part;
++
++#[path = "local_lease_outbox_readback.rs"]
++mod readback;
+ 
+ pub const LOCAL_LEASE_OUTBOX_NAMESPACE: &str = "local_development_only";
+ pub const LOCAL_LEASE_OUTBOX_SCHEMA_VERSION: u32 = 1;
+--- a/codex-rs/hepta-memory/src/production_writer.rs
++++ b/codex-rs/hepta-memory/src/production_writer.rs
+@@ -58,6 +58,12 @@
+ use crate::operation_claims;
+ use crate::operation_claims::DurableDispatchClaim;
+ 
++#[path = "production_cognitive_readback.rs"]
++mod cognitive_readback;
++pub use cognitive_readback::ProductionCognitiveCommitAcknowledgementV1;
++pub use cognitive_readback::ProductionCognitiveMutationQueryV1;
++pub use cognitive_readback::ProductionCognitiveReadFuture;
++
+ #[path = "production_reconciliation_cursor.rs"]
+ mod reconciliation_cursor;
+ #[path = "production_terminal_journal.rs"]
+@@ -364,6 +370,35 @@
+     production_cognitive_mutation_sealed::Sealed + Send + Sync
+ {
+     fn owner_agent_id(&self) -> &AgentId;
++
++    /// Prepare historical query coordinates before committing a remember.
++    /// This grants no permission and does not append any durable record.
++    fn prepare_remember_query<'a>(
++        &'a self,
++        access: &'a CognitiveAccess,
++        source: &'a SourceDraft,
++        draft: &'a MemoryDraft,
++        facts: &'a KgFactSetDraft,
++    ) -> ProductionCognitiveReadFuture<'a, ProductionCognitiveMutationQueryV1>;
++
++    /// Commit only if the exact prepared owner/generation/input still matches.
++    /// An existing committed occurrence retains the original duplicate-write rejection.
++    fn remember_prepared<'a>(
++        &'a self,
++        query: &'a ProductionCognitiveMutationQueryV1,
++        access: &'a CognitiveAccess,
++        source: &'a SourceDraft,
++        draft: &'a MemoryDraft,
++        facts: &'a KgFactSetDraft,
++    ) -> ProductionCognitiveMutationFuture<'a>;
++
++    /// Read a historical commit through the current owner of the same lease.
++    /// None is only this observation cut, never a retry or source-use capability.
++    fn read_remember_commit<'a>(
++        &'a self,
++        access: &'a CognitiveAccess,
++        query: &'a ProductionCognitiveMutationQueryV1,
++    ) -> ProductionCognitiveReadFuture<'a, Option<ProductionCognitiveCommitAcknowledgementV1>>;
+ 
+     fn remember_with_kg<'a>(
+         &'a self,
+@@ -1563,6 +1598,41 @@
+         self.writer.store().owner_agent_id()
+     }
+ 
++    fn prepare_remember_query<'a>(
++        &'a self,
++        access: &'a CognitiveAccess,
++        source: &'a SourceDraft,
++        draft: &'a MemoryDraft,
++        facts: &'a KgFactSetDraft,
++    ) -> ProductionCognitiveReadFuture<'a, ProductionCognitiveMutationQueryV1> {
++        Box::pin(self.prepare_remember_readback(access, source, draft, facts))
++    }
++
++    fn remember_prepared<'a>(
++        &'a self,
++        query: &'a ProductionCognitiveMutationQueryV1,
++        access: &'a CognitiveAccess,
++        source: &'a SourceDraft,
++        draft: &'a MemoryDraft,
++        facts: &'a KgFactSetDraft,
++    ) -> ProductionCognitiveMutationFuture<'a> {
++        Box::pin(async move {
++            let current = self.prepare_remember_readback(access, source, draft, facts).await?;
++            if &current != query {
++                return Err(ProductionWriterError::StaleReceipt.into());
++            }
++            self.remember_with_kg(access, source, draft, facts).await
++        })
++    }
++
++    fn read_remember_commit<'a>(
++        &'a self,
++        access: &'a CognitiveAccess,
++        query: &'a ProductionCognitiveMutationQueryV1,
++    ) -> ProductionCognitiveReadFuture<'a, Option<ProductionCognitiveCommitAcknowledgementV1>> {
++        Box::pin(self.read_remember_readback(access, query))
++    }
++
+     fn remember_with_kg<'a>(
+         &'a self,
+         access: &'a CognitiveAccess,
+@@ -1881,8 +1951,34 @@
+     Ok(Sha256Digest::for_bytes(&bytes))
+ }
+ 
++struct ProductionCognitiveOperationContext<'a> {
++    grant_digest: &'a Sha256Digest,
++    authority_epoch: u64,
++    owner_epoch: u64,
++    lease_id: &'a str,
++    generation: u64,
++}
++
+ fn production_cognitive_operation_digest(
+     writer: &ProductionDurableWriter,
++    mutation_kind: &str,
++    input_payload_sha256: &Sha256Digest,
++    expected_predecessor_revision: Option<u64>,
++) -> Sha256Digest {
++    production_cognitive_operation_digest_for_context(
++        ProductionCognitiveOperationContext {
++            grant_digest: &writer.authority.grant_digest,
++            authority_epoch: writer.authority.authority_epoch,
++            owner_epoch: writer.authority.owner_epoch,
++            lease_id: writer.lease_id(),
++            generation: writer.generation(),
++        },
++        mutation_kind, input_payload_sha256, expected_predecessor_revision,
++    )
++}
++
++fn production_cognitive_operation_digest_for_context(
++    context: ProductionCognitiveOperationContext<'_>,
+     mutation_kind: &str,
+     input_payload_sha256: &Sha256Digest,
+     expected_predecessor_revision: Option<u64>,
+@@ -1893,11 +1989,11 @@
+     digest_framed(
+         b"hepta:production-cognitive-mutation-operation:v1",
+         &[
+-            writer.authority.grant_digest.as_str().as_bytes(),
+-            &writer.authority.authority_epoch.to_be_bytes(),
+-            &writer.authority.owner_epoch.to_be_bytes(),
+-            writer.lease_id().as_bytes(),
+-            &writer.generation().to_be_bytes(),
++            context.grant_digest.as_str().as_bytes(),
++            &context.authority_epoch.to_be_bytes(),
++            &context.owner_epoch.to_be_bytes(),
++            context.lease_id.as_bytes(),
++            &context.generation.to_be_bytes(),
+             mutation_kind.as_bytes(),
+             input_payload_sha256.as_str().as_bytes(),
+             &predecessor,
+@@ -2485,6 +2581,10 @@
+         .map(|duration| duration.as_secs())
+         .map_err(|error| ProductionWriterError::Invalid(format!("system clock failed: {error}")))
+ }
++
++#[cfg(test)]
++#[path = "production_cognitive_readback_tests.rs"]
++mod cognitive_readback_tests;
+ 
+ #[cfg(test)]
+ mod tests {

@@ -1,0 +1,356 @@
+{
+  "archive_is_selected_complete_qualification_evidence_not_all_workspace_files": true,
+  "automatic_continuation": false,
+  "derived_baseline_commit": "a6d089a822d2ebfe0316e7d9a25915e636850f0b",
+  "final_actual_input_sha256": "477b57638c70ea43056e74b9dc70dd617079994dcf7a00d03e38c84c520d302d",
+  "final_files": {
+    "codex-rs/hepta-infer-core/src/durable_control.rs": {
+      "git_blob": "b61d6b1419f5ad182c6eeaf2219f46c491e3043b",
+      "git_mode": "100644",
+      "sha256": "4de58d9ad9efe9c6d8dd93ae20aeee44176dd304b939f9975dca90878935bed8",
+      "size": 31472
+    },
+    "codex-rs/hepta-infer-core/src/native_capture_journal.rs": {
+      "git_blob": "5ff449c6006d7404eb04fe50b91bce50ec2e2e61",
+      "git_mode": "100644",
+      "sha256": "6e9b72a3185d78c2b9e256739a4d0385cde1320d69a63c685dbc6d7940540643",
+      "size": 14948
+    },
+    "codex-rs/hepta-infer-core/src/native_control.rs": {
+      "git_blob": "9faf049adab5878abd85b6e633a17be3a925f9d8",
+      "git_mode": "100644",
+      "sha256": "621f667d64845e9e7ab163060c13fd13c2d2787bfd43fd5b3c269ff91d257a0d",
+      "size": 32790
+    },
+    "codex-rs/hepta-infer-core/src/native_control_tests.rs": {
+      "git_blob": "396dcfea028a44d0dcfcd20cdff5871ae789cb1f",
+      "git_mode": "100644",
+      "sha256": "647a1c325448941283f06b98a94fde71e13db9e226c210c46de6d7ca6613d7c8",
+      "size": 23338
+    },
+    "codex-rs/hepta-infer-core/src/native_turn_material.rs": {
+      "git_blob": "4a608045d746347fe53d337f2f54ef359819f6f0",
+      "git_mode": "100644",
+      "sha256": "0345bc243dac65af59c17c637bf9ab01c248841d66ad5b9ee7397e1892362f14",
+      "size": 17847
+    },
+    "codex-rs/hepta-infer-core/src/native_turn_material_tests.rs": {
+      "git_blob": "e2220cc97439a632a31bc7496bca7aafb02666b4",
+      "git_mode": "100644",
+      "sha256": "0027af7d0cee32f6682d2c5c19c902cdb7c939ebabd9cae78e3807b4a0f6b004",
+      "size": 26188
+    }
+  },
+  "full_suite_counts": [
+    74,
+    74,
+    0
+  ],
+  "input_count": 409,
+  "native_job_logs_kept_in_place": true,
+  "native_provider_or_model_executions": 0,
+  "numeric_parent_recreated_same_tree_reference": "e3b801afa2f6d8db3bdef847a99c1c5fa012a3cb",
+  "observed_existing_ignored_pass_names": [
+    "durable_control::history_tests::bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_curve"
+  ],
+  "observed_new_pass_names": [
+    "durable_control::native::tests::material_tests::both_optional_reservations_survive_real_journal_capacity_pressure",
+    "durable_control::native::tests::material_tests::input_precedes_terminal_and_cold_material_never_becomes_a_live_grant",
+    "durable_control::native::tests::material_tests::late_usage_preserves_the_historical_completion_but_not_a_reordered_cut",
+    "durable_control::native::tests::material_tests::material_io_failure_keeps_dispatch_unknown_and_fences_the_original_writer",
+    "durable_control::native::tests::material_tests::proven_pre_effect_stop_closes_material_space_without_inventing_a_terminal",
+    "durable_control::native::tests::material_tests::refused_or_late_input_cannot_be_completed_and_does_not_poison_the_writer",
+    "durable_control::native::tests::material_tests::typed_digest_material_round_trips_real_journal_and_rejects_noncanonical_wire"
+  ],
+  "original_failures_preserved": [
+    "offline locked-registry archive missing, command 101/0 tests",
+    "Digest32 missing Serde, command101/0 tests",
+    "default suite73/73/1skip command0 but strict zero-skip qualification rejected"
+  ],
+  "original_inputs_and_payloads_kept_in_place": true,
+  "phases": [
+    {
+      "cgroup_after": {
+        "cpu.stat": "usage_usec 1640354\nuser_usec 1013747\nsystem_usec 626607\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 25\nnr_throttled 4\nthrottled_usec 6044\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "64462848",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.peak": "83959808"
+      },
+      "changed": [],
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "a6d089a822d2ebfe0316e7d9a25915e636850f0b"
+      ],
+      "command_exit_code": 0,
+      "elapsed_seconds": 1.2185461390763521,
+      "full_suite_summary_counts": null,
+      "host": "desktop",
+      "inputs_after_sha256": "bdef96536bd66ac9058168b0d9ef23ab0b12a66f92db95daab00f5c4e5630d36",
+      "inputs_before_sha256": "bdef96536bd66ac9058168b0d9ef23ab0b12a66f92db95daab00f5c4e5630d36",
+      "job_id": "1a23b3a0923-e37d-3bcc",
+      "observed_wrapper_exit_code": 0,
+      "receipt_sha256": "bdfebc064cbad87c30e5c47fe5022c142b38d5ecc8a8d6330c79c0c225d8b274",
+      "run_id": "material-core-fmt-v1-01",
+      "strict_test_gate_accepted": null,
+      "version": "native-v1"
+    },
+    {
+      "cgroup_after": {
+        "cpu.stat": "usage_usec 2040887\nuser_usec 1503864\nsystem_usec 537022\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 29\nnr_throttled 1\nthrottled_usec 1511\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "118579200",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.peak": "288948224"
+      },
+      "changed": [],
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-core",
+        "--offline",
+        "--test-threads",
+        "2"
+      ],
+      "command_exit_code": 101,
+      "elapsed_seconds": 2.271335683995858,
+      "full_suite_summary_counts": null,
+      "host": "desktop",
+      "inputs_after_sha256": "bdef96536bd66ac9058168b0d9ef23ab0b12a66f92db95daab00f5c4e5630d36",
+      "inputs_before_sha256": "bdef96536bd66ac9058168b0d9ef23ab0b12a66f92db95daab00f5c4e5630d36",
+      "job_id": "1a23b3b676a-e37d-3bdb",
+      "observed_wrapper_exit_code": 1,
+      "receipt_sha256": "ccb10a9839b11fcaeaae4feee13c9731b9ebaf6346403cbe73f201867a1be39f",
+      "run_id": "material-core-test-v1-01",
+      "strict_test_gate_accepted": false,
+      "version": "native-v1"
+    },
+    {
+      "cgroup_after": {
+        "cpu.stat": "usage_usec 24281665\nuser_usec 20938003\nsystem_usec 3343662\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 258\nnr_throttled 215\nthrottled_usec 19721955\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "358412288",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.peak": "752566272"
+      },
+      "changed": [],
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-core",
+        "--offline",
+        "--test-threads",
+        "2"
+      ],
+      "command_exit_code": 101,
+      "elapsed_seconds": 25.115183444926515,
+      "full_suite_summary_counts": null,
+      "host": "desktop",
+      "inputs_after_sha256": "bdef96536bd66ac9058168b0d9ef23ab0b12a66f92db95daab00f5c4e5630d36",
+      "inputs_before_sha256": "bdef96536bd66ac9058168b0d9ef23ab0b12a66f92db95daab00f5c4e5630d36",
+      "job_id": "1a23b4425e0-e37d-3c82",
+      "observed_wrapper_exit_code": 1,
+      "receipt_sha256": "fec8c041c82bd5db531944a5bedf0b33d2199628472549de436c2e278a2cb438",
+      "run_id": "material-core-test-v1-02",
+      "strict_test_gate_accepted": false,
+      "version": "native-v1"
+    },
+    {
+      "cgroup_after": {
+        "cpu.stat": "usage_usec 1573640\nuser_usec 1014123\nsystem_usec 559516\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 20\nnr_throttled 8\nthrottled_usec 12545\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "26976256",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.peak": "47960064"
+      },
+      "changed": [],
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "a6d089a822d2ebfe0316e7d9a25915e636850f0b"
+      ],
+      "command_exit_code": 0,
+      "elapsed_seconds": 1.1176854860968888,
+      "full_suite_summary_counts": null,
+      "host": "desktop",
+      "inputs_after_sha256": "f2ae5e45b561cba6b28f676125d853a8d5e41b0b688c50aab06828bc4f9c208e",
+      "inputs_before_sha256": "f2ae5e45b561cba6b28f676125d853a8d5e41b0b688c50aab06828bc4f9c208e",
+      "job_id": "1a23b561d98-e37d-3e15",
+      "observed_wrapper_exit_code": 0,
+      "receipt_sha256": "654e41de95737db8dd46a2cbc8e865ab6f7698535b4e9571227ff10e32b01f19",
+      "run_id": "material-core-fmt-v2-01",
+      "strict_test_gate_accepted": null,
+      "version": "native-v2"
+    },
+    {
+      "cgroup_after": {
+        "cpu.stat": "usage_usec 24012592\nuser_usec 21834943\nsystem_usec 2177649\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 256\nnr_throttled 220\nthrottled_usec 19277956\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "200073216",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.peak": "593874944"
+      },
+      "changed": [],
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-core",
+        "--offline",
+        "--test-threads",
+        "2"
+      ],
+      "command_exit_code": 0,
+      "elapsed_seconds": 25.00950034102425,
+      "full_suite_summary_counts": [
+        73,
+        73,
+        1
+      ],
+      "host": "desktop",
+      "inputs_after_sha256": "f2ae5e45b561cba6b28f676125d853a8d5e41b0b688c50aab06828bc4f9c208e",
+      "inputs_before_sha256": "f2ae5e45b561cba6b28f676125d853a8d5e41b0b688c50aab06828bc4f9c208e",
+      "job_id": "1a23b566056-e37d-3e20",
+      "observed_wrapper_exit_code": 1,
+      "receipt_sha256": "adcd20efe21008b2569676d95b62e4bde874bad3ffd462eec2eeecabdd10a7f2",
+      "run_id": "material-core-test-v2-01",
+      "strict_test_gate_accepted": false,
+      "version": "native-v2"
+    },
+    {
+      "cgroup_after": {
+        "cpu.stat": "usage_usec 15919577\nuser_usec 14562574\nsystem_usec 1357003\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 234\nnr_throttled 93\nthrottled_usec 3367381\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "21979136",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.peak": "192036864"
+      },
+      "changed": [],
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-core",
+        "--offline",
+        "--run-ignored",
+        "all",
+        "--test-threads",
+        "2"
+      ],
+      "command_exit_code": 0,
+      "elapsed_seconds": 23.277537785004824,
+      "full_suite_summary_counts": [
+        74,
+        74,
+        0
+      ],
+      "host": "desktop",
+      "inputs_after_sha256": "f2ae5e45b561cba6b28f676125d853a8d5e41b0b688c50aab06828bc4f9c208e",
+      "inputs_before_sha256": "f2ae5e45b561cba6b28f676125d853a8d5e41b0b688c50aab06828bc4f9c208e",
+      "job_id": "1a23b5a25eb-e37d-3e99",
+      "observed_wrapper_exit_code": 0,
+      "receipt_sha256": "a2df3f4e3cadb118e7d6f2808fe448e9667a5fcc132dc3ef6b906e3c4d910da2",
+      "run_id": "material-core-test-v2-02",
+      "strict_test_gate_accepted": true,
+      "version": "native-v2"
+    },
+    {
+      "cgroup_after": {
+        "cpu.stat": "usage_usec 17294953\nuser_usec 15419166\nsystem_usec 1875786\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 178\nnr_throttled 94\nthrottled_usec 6753351\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "70832128",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.peak": "379772928"
+      },
+      "changed": [
+        "codex-rs/hepta-infer-core/src/native_turn_material_tests.rs"
+      ],
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-core",
+        "--offline"
+      ],
+      "command_exit_code": 0,
+      "elapsed_seconds": 17.259184713009745,
+      "full_suite_summary_counts": null,
+      "host": "desktop",
+      "inputs_after_sha256": "fa926a86e11aa01d60164fda91a8f5606877629d40392e0cbe94f0a2360f6164",
+      "inputs_before_sha256": "f2ae5e45b561cba6b28f676125d853a8d5e41b0b688c50aab06828bc4f9c208e",
+      "job_id": "1a23b5b05e8-e37d-3eb5",
+      "observed_wrapper_exit_code": 0,
+      "receipt_sha256": "eb258e6ca93f5851ce1af076f56ac485eb85897704a5cde294eb020afd91d501",
+      "run_id": "material-core-fix-v2-01",
+      "strict_test_gate_accepted": null,
+      "version": "native-v2"
+    },
+    {
+      "cgroup_after": {
+        "cpu.stat": "usage_usec 1514894\nuser_usec 966570\nsystem_usec 548323\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 16\nnr_throttled 11\nthrottled_usec 26221\nnr_bursts 0\nburst_usec 0",
+        "memory.current": "24346624",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.peak": "43880448"
+      },
+      "changed": [
+        "codex-rs/hepta-infer-core/src/native_turn_material_tests.rs"
+      ],
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "a6d089a822d2ebfe0316e7d9a25915e636850f0b"
+      ],
+      "command_exit_code": 0,
+      "elapsed_seconds": 1.1181545739527792,
+      "full_suite_summary_counts": null,
+      "host": "desktop",
+      "inputs_after_sha256": "477b57638c70ea43056e74b9dc70dd617079994dcf7a00d03e38c84c520d302d",
+      "inputs_before_sha256": "fa926a86e11aa01d60164fda91a8f5606877629d40392e0cbe94f0a2360f6164",
+      "job_id": "1a23b5ec3a7-e37d-3efa",
+      "observed_wrapper_exit_code": 0,
+      "receipt_sha256": "9b27ac2f67a6882d675a9499a16683addb1d5059cd3e4ee94e4c69ad8da2125f",
+      "run_id": "material-core-finalfmt-v2-01",
+      "strict_test_gate_accepted": null,
+      "version": "native-v2"
+    }
+  ],
+  "schema": "hepta.material-core-qualified-then-finalized-evidence-v2",
+  "scope": "Complete infer-core package including its existing ignored bounded history test, followed by original fix and final format; content-frozen core only. Worker, CLI, authenticated training rows, cross-user training, numerical learner retest, PoUW and model capability are not qualified.",
+  "source_and_cache_not_copied_for_correction": true,
+  "source_change_after_test": {
+    "after_fix_input_sha256": "fa926a86e11aa01d60164fda91a8f5606877629d40392e0cbe94f0a2360f6164",
+    "changed_paths_after_test": [
+      "codex-rs/hepta-infer-core/src/native_turn_material_tests.rs"
+    ],
+    "exact_fix_line_differences": [
+      {
+        "after": "            .begin_native_turn_material(\"r1\", input, /*teacher_profile_digest*/ None)",
+        "before": "            .begin_native_turn_material(\"r1\", input.clone(), /*teacher_profile_digest*/ None)",
+        "line": 57
+      },
+      {
+        "after": "            input,",
+        "before": "            input.clone(),",
+        "line": 212
+      },
+      {
+        "after": "        \"outputSchema\": schema,",
+        "before": "        \"outputSchema\": schema.clone(),",
+        "line": 548
+      }
+    ],
+    "final_input_sha256": "477b57638c70ea43056e74b9dc70dd617079994dcf7a00d03e38c84c520d302d",
+    "fix_is_three_redundant_clone_removals_in_tests_only": true,
+    "format_is_exact_one_invocation_line_reflow": true,
+    "full_tests_executed_on_final_input_bytes": false,
+    "other_existing_test_file_unchanged": true,
+    "production_four_paths_unchanged": true,
+    "qualification_statement": "74/74/0 skip executed on f2ae input. Final 477b bytes have the retained successful original clippy/fmt sequence and these exact mechanical test-only differences. No assertion was removed and no final-byte full test execution is claimed.",
+    "schema": "core-post-test-exact-source-transition-v1",
+    "tested_input_sha256": "f2ae5e45b561cba6b28f676125d853a8d5e41b0b688c50aab06828bc4f9c208e",
+    "tests_rerun_after_fix_or_finalfmt": false
+  },
+  "source_root": "/home/qian-qi/hepta-main-cell-journal-3f50-source",
+  "source_upstream_git_head_claimed": false,
+  "target": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+  "test_phase_input_sha256": "f2ae5e45b561cba6b28f676125d853a8d5e41b0b688c50aab06828bc4f9c208e"
+}
