@@ -209,3 +209,7 @@ mod tests;
 #[cfg(test)]
 #[path = "production_episodic_regression_tests.rs"]
 mod regression_tests;
+
+#[cfg(test)]
+#[path = "production_episodic_settlement_tests.rs"]
+mod settlement_tests;
