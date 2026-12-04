@@ -1,0 +1,234 @@
+{
+  "schema": "hepta.research.rust-hia-boundary-protocol.v1",
+  "created_utc": "2026-11-30T23:16:44.834Z",
+  "subject_repository": "TrillionniumFoundation/hepta-private-ci",
+  "subject_commit": "a8e9eebbdf37ce9c2d6f0edd4b23f7f536f395b9",
+  "prior_evidence_commit": "844f2272620510b06f08fdc9d5551bb8a65e6fc9",
+  "prior_path": "qualification/hia-cell-q24-20261130",
+  "compiler_repository": "TrillionniumFoundation/Hepta",
+  "compiler_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "corrected_compiler_sha256": "af1a8644f6f8bd9d2fa7e773ed401b5ade69b4bf8ca8c156998ae3ca2bfc1fc9",
+  "fixtures": [
+    "primary",
+    "cancellation"
+  ],
+  "primary_valid": [
+    {
+      "id": "primary-valid-0",
+      "features_q24": [
+        0,
+        0,
+        0
+      ],
+      "mode": "normal"
+    },
+    {
+      "id": "primary-valid-1",
+      "features_q24": [
+        16777216,
+        0,
+        0
+      ],
+      "mode": "normal"
+    },
+    {
+      "id": "primary-valid-2",
+      "features_q24": [
+        0,
+        16777216,
+        0
+      ],
+      "mode": "normal"
+    },
+    {
+      "id": "primary-valid-3",
+      "features_q24": [
+        0,
+        0,
+        16777216
+      ],
+      "mode": "normal"
+    },
+    {
+      "id": "primary-valid-4",
+      "features_q24": [
+        -16777216,
+        0,
+        0
+      ],
+      "mode": "normal"
+    },
+    {
+      "id": "primary-valid-5",
+      "features_q24": [
+        0,
+        -16777216,
+        0
+      ],
+      "mode": "normal"
+    },
+    {
+      "id": "primary-valid-6",
+      "features_q24": [
+        0,
+        0,
+        -16777216
+      ],
+      "mode": "normal"
+    },
+    {
+      "id": "primary-valid-7",
+      "features_q24": [
+        16777216,
+        -16777216,
+        16777216
+      ],
+      "mode": "normal"
+    },
+    {
+      "id": "primary-valid-8",
+      "features_q24": [
+        -16777216,
+        16777216,
+        -16777216
+      ],
+      "mode": "normal"
+    },
+    {
+      "id": "primary-valid-9",
+      "features_q24": [
+        1,
+        -1,
+        1
+      ],
+      "mode": "normal"
+    },
+    {
+      "id": "primary-valid-10",
+      "features_q24": [
+        -1,
+        1,
+        -1
+      ],
+      "mode": "normal"
+    },
+    {
+      "id": "primary-valid-11",
+      "features_q24": [
+        3,
+        -5,
+        7
+      ],
+      "mode": "normal"
+    }
+  ],
+  "native_negative": [
+    {
+      "id": "feature_above_bound",
+      "features_q24": [
+        134217729,
+        0,
+        0
+      ],
+      "mode": "normal",
+      "row": 0
+    },
+    {
+      "id": "feature_below_bound",
+      "features_q24": [
+        -134217729,
+        0,
+        0
+      ],
+      "mode": "normal",
+      "row": 0
+    },
+    {
+      "id": "i64_max_input_guard",
+      "features_q24": [
+        "9223372036854775807",
+        0,
+        0
+      ],
+      "mode": "normal",
+      "row": 0
+    },
+    {
+      "id": "i64_min_input_guard",
+      "features_q24": [
+        "-9223372036854775808",
+        0,
+        0
+      ],
+      "mode": "normal",
+      "row": 0
+    },
+    {
+      "id": "positive_output_range",
+      "features_q24": [
+        134217728,
+        0,
+        0
+      ],
+      "mode": "normal",
+      "row": 0
+    },
+    {
+      "id": "negative_output_range",
+      "features_q24": [
+        -134217728,
+        16777216,
+        0
+      ],
+      "mode": "normal",
+      "row": 0
+    },
+    {
+      "id": "negative_uncertainty",
+      "features_q24": [
+        -83886080,
+        0,
+        0
+      ],
+      "mode": "normal",
+      "row": 3
+    }
+  ],
+  "binding_controls": [
+    "encoder_mismatch",
+    "generation_mismatch",
+    "cell_mismatch",
+    "feature_width_mismatch"
+  ],
+  "codec_controls": [
+    "zero_generation_recomputed_digest",
+    "stale_parameter_digest",
+    "noncanonical_trailing_space",
+    "unknown_field"
+  ],
+  "cold_native": {
+    "warmup": 0,
+    "repetitions": 1
+  },
+  "warm_native": {
+    "warmup": 1,
+    "repetitions": 5
+  },
+  "native_case_timeout_ms": 5000,
+  "native_memory_bytes": 268435456,
+  "expected_exact_first_scalar_returns": 51,
+  "expected_warm_measured_scalar_calls": 255,
+  "expected_negative_native_traps": 7,
+  "expected_binding_refusals": 4,
+  "expected_codec_refusals": 4,
+  "acceptance": "Exact scalar, abstain, input/feature/action digest relationships after real canonical Rust cold load and fresh native HIA execution; all fixed negative and binding controls refuse; no skipped case accepted.",
+  "cost_scope": "Record Cargo dependency/build/link wall+CPU, HIA source preparation and build/link wall+CPU, Rust process and codec/encoder/evaluate times, HIA child and FFI timings, and complete workflow job/setup durations. No speedup claim: Rust full-owner checks and HIA scalar rows have different scopes.",
+  "scope": [
+    "original pinned Rust crate is executed without rewriting its implementation",
+    "3-input bounded deterministic fixture, no trained model",
+    "fresh native HIA explicit direct emitter, not installed MCP nor selfhost compiler",
+    "finite boundary qualification only, no broad semantic proof",
+    "no CellUpdatePlan/Circuit or reward adoption",
+    "no training, no final data scoring"
+  ]
+}
