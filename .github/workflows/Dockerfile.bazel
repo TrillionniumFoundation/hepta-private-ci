@@ -22,6 +22,7 @@ WORKDIR /workspace
 # Supply only the authenticated distribution ssh-keygen file. The complete client
 # package's postinst changes /etc/group for ssh-agent and is intentionally not run.
 USER root
+RUN ["/usr/bin/install", "-d", "-o", "0", "-g", "0", "-m", "0555", "/usr/local/lib/hepta-rbe-openssh"]
 COPY --chmod=0444 .github/rbe-openssh/image_prepare.py .github/rbe-openssh/tool_supply.py /usr/local/lib/hepta-rbe-openssh/
 RUN ["/usr/bin/python3", "-I", "-B", "/usr/local/lib/hepta-rbe-openssh/image_prepare.py", "install"]
 USER ubuntu
