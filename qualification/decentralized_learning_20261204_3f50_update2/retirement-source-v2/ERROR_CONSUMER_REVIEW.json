@@ -1,0 +1,95 @@
+{
+  "body_scope": {
+    "additional_fixed_ref_body": {
+      "git_blob": "3d44ef849f169679db633160dd195e78226e2cb8",
+      "path": "codex-rs/hepta-shadow-qualification/tests/support/tabular_reload.rs",
+      "retrieval": "one read-only GitHub fetch_file at exact main494; complete content read and Git blob OID recomputed",
+      "sha256": "79ed07af6507e41ebc3c82a453e3e515a60feb9bdd1f84f65829f4024feb7ce0",
+      "size": 21084
+    },
+    "error_type_or_direct_crate_pub_reexport_matches": 0,
+    "exact_existing_fixed_main_bodies": 247,
+    "expected_rust_files": 248,
+    "include_code_lines": [
+      {
+        "line": 4,
+        "path": "codex-rs/hepta-agentd/tests/intuition_policy_commit_boundary.rs",
+        "text": "include!(\"intuition_policy_product_v3.rs\");"
+      }
+    ],
+    "include_target": "intuition_policy_product_v3.rs is within the same fixed-main Rust file set; no missing include target inferred",
+    "original_bounded_report": "/home/qian-qi/hepta-artifact-retirement-consumer-review-3f50-v1/REPORT.json",
+    "original_bounded_report_sha256": "7df9e29d715d022a924869dc181c632acb9bdd2ae1e496ffc9b7bdc3d30d38e9",
+    "original_report_preserved_with_one_then_UNKNOWN_file": true,
+    "search_query": "ArtifactOwnerHostError|pub\\s+use\\s+codex_hepta_learning_artifacts"
+  },
+  "candidate_manifest_sha256": "0f73f9c0f761c817a58ab61089e04e5dd3d1132f944f1be7805a236f1b42286f",
+  "existing_parent_reference": "72abf91c14dee2b36ff3eb4708c2e7141982e3f6",
+  "fixed_main_commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "internal_review": [
+    "ArtifactOwnerHostError Display renders Debug and its StdError implementation has no explicit variant match.",
+    "LearningArtifactOwnerServiceError preserves its Host wrapper; Display renders Debug and From<ArtifactOwnerHostError> wraps without inspecting variants.",
+    "Service failure classification uses matches! for Indeterminate or storage Indeterminate plus an outer catch-all; additions do not make an exhaustive match incomplete.",
+    "owner_pft_contract.rs exhaustive conversion consumes the unchanged PftParameterShardStorageErrorV1, not the expanded Host error. Other exact error matches retain catch-all propagation."
+  ],
+  "internal_source_identities": [
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "sha256": "698716231aac1517fe4b723627e2a5b931035cb535926014b8dc8d1745d3bb32"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+      "sha256": "e6ce221a196b6342943bc0a8208d4549d26ad5ec15542e42387f0d0ba3d7538a"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_pft_contract.rs",
+      "sha256": "5e69700d5477639d10609e944bc57be2c1a65ad6da4cc8e57731d532d0347037"
+    }
+  ],
+  "limitations": [
+    "No Cargo, Rust compilation or generated-code execution.",
+    "The negative result covers the three declared direct consumer package roots and the inspected original artifact implementation; it is not a repository-wide or external downstream compatibility proof.",
+    "The full original package gate is still required for B1 against its final formatted source.",
+    "No source changes were necessary from this consumer audit."
+  ],
+  "metadata_scope": {
+    "direct_consumers": [
+      {
+        "alias": "codex-hepta-learning-artifacts",
+        "kind": "dependencies",
+        "manifest": "codex-rs/hepta-agentd/Cargo.toml",
+        "resolved_dependency_root": "codex-rs/hepta-learning-artifacts",
+        "root": "codex-rs/hepta-agentd",
+        "target": "all"
+      },
+      {
+        "alias": "codex-hepta-learning-artifacts",
+        "kind": "dependencies",
+        "manifest": "codex-rs/hepta-intelligence/Cargo.toml",
+        "resolved_dependency_root": "codex-rs/hepta-learning-artifacts",
+        "root": "codex-rs/hepta-intelligence",
+        "target": "all"
+      },
+      {
+        "alias": "codex-hepta-learning-artifacts",
+        "kind": "dev-dependencies",
+        "manifest": "codex-rs/hepta-shadow-qualification/Cargo.toml",
+        "resolved_dependency_root": "codex-rs/hepta-learning-artifacts",
+        "root": "codex-rs/hepta-shadow-qualification",
+        "target": "all"
+      }
+    ],
+    "manifests": 219,
+    "model_sha256": "6f127209c807c263313c8564b15c51e97a711b14c8c172ec9423be0d0f2d2fd9",
+    "resolution": "normal, build, dev and target-specific declarations, workspace inheritance, package rename and normalized local paths",
+    "tree_sha256": "341a35804c30564a68fcce7f1e965d6d8df577d2230f4aa1419dabf774c314b6"
+  },
+  "new_variants": [
+    "PublicationRetired",
+    "RetirementNotPermitted",
+    "RetirementFrontierConflict",
+    "RetirementMismatch"
+  ],
+  "schema": "artifact-owner-public-error-consumer-independent-review-v1",
+  "status": "SOURCE_ONLY_NO_EXHAUSTIVE_MATCH_BLOCKER_IDENTIFIED_IN_REVIEWED_SCOPE"
+}

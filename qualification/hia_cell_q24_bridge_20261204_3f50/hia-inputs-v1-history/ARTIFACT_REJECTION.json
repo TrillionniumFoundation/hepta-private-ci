@@ -1,0 +1,26 @@
+{
+  "schema": "hia-inline-input-rejection-v1",
+  "candidate_sha256": "4725896bc26a91c085535b540ff00d2972b2d17c6e830194835c4738018a8778",
+  "candidate_utf8_characters": 81398,
+  "advertised_inline_utf8_character_limit": 65536,
+  "original_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "McpServerError: HIA input does not match its advertised contract: arguments.source: oneOf constraints are not satisfied"
+      }
+    ],
+    "structuredContent": {
+      "error": "McpServerError: HIA input does not match its advertised contract: arguments.source: oneOf constraints are not satisfied",
+      "error_code": "INVALID_ARGUMENT",
+      "error_data": {
+        "type": "json_rpc_error",
+        "code": -32602,
+        "message": "HIA input does not match its advertised contract: arguments.source: oneOf constraints are not satisfied"
+      }
+    },
+    "isError": true
+  },
+  "no_candidate_admission_or_native_execution": true,
+  "followup": "Factor repeated range validation into a shared Core function in both programs; preserve width64, inputs, expected outcomes, and required claims."
+}

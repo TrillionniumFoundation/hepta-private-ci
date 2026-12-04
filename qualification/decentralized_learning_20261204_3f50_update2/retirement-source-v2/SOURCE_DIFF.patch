@@ -1,0 +1,1153 @@
+diff --git a/codex-rs/hepta-learning-artifacts/src/lib.rs b/codex-rs/hepta-learning-artifacts/src/lib.rs
+--- a/codex-rs/hepta-learning-artifacts/src/lib.rs
++++ b/codex-rs/hepta-learning-artifacts/src/lib.rs
+@@ -132,6 +132,7 @@
+ pub use owner_host::ArtifactOwnerHostError;
+ pub use owner_host::ArtifactOwnerPublicationCheckpointV1;
+ pub use owner_host::ArtifactOwnerRecoveryV1;
++pub use owner_host::ArtifactPublicationRetirementV1;
+ pub use owner_host::ArtifactOwnerTrustV1;
+ pub use owner_host::ArtifactOwnerVerifierV1;
+ pub use owner_host::LearningArtifactOwnerHost;
+diff --git a/codex-rs/hepta-learning-artifacts/src/owner_host.rs b/codex-rs/hepta-learning-artifacts/src/owner_host.rs
+--- a/codex-rs/hepta-learning-artifacts/src/owner_host.rs
++++ b/codex-rs/hepta-learning-artifacts/src/owner_host.rs
+@@ -60,6 +60,10 @@
+ mod pft_sidecars;
+ pub(crate) use pft_sidecars::PublicationPayloadV1;
+ 
++#[path = "owner_pending_retirement.rs"]
++mod pending_retirement;
++pub use pending_retirement::ArtifactPublicationRetirementV1;
++
+ pub use current_reader::ArtifactOwnerCurrentReaderV1;
+ use current_reader::ArtifactOwnerStoreReader;
+ 
+@@ -492,6 +496,7 @@
+         now: u64,
+     ) -> Result<ArtifactPublicationTransactionV1, ArtifactOwnerHostError> {
+         let writer = self.require_current_writer(now)?;
++        self.require_unretired_operation(&operation_id)?;
+         if admission.validated_manifest.manifest.producer_id != writer.producer_id
+             || admission.withdrawal_scope_digest != self.verifier.trust.withdrawal_scope_digest
+             || withdrawal_registry.scope_digest()
+@@ -520,6 +525,7 @@
+         now: u64,
+     ) -> Result<RegistryAppendReceipt, ArtifactOwnerHostError> {
+         let writer = self.require_current_writer(now)?;
++        self.require_unretired_operation(&transaction.intent().operation_id)?;
+         let admission = &transaction.intent().admission;
+         let v2 = &admission.validated_manifest.manifest;
+         if v2.producer_id != writer.producer_id {
+@@ -581,6 +587,7 @@
+         now: u64,
+     ) -> Result<PathBuf, ArtifactOwnerHostError> {
+         self.require_current_writer(now)?;
++        self.require_unretired_operation(&transaction.intent().operation_id)?;
+         let manifest = &transaction.intent().admission.validated_manifest.manifest;
+         let relative = PathBuf::from("payloads").join(format!(
+             "{}-{}.bin",
+@@ -633,6 +640,7 @@
+         now: u64,
+     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
+         self.require_current_writer(now)?;
++        self.require_unretired_operation(&transaction.intent().operation_id)?;
+         let encoded = encode_snapshot(registry, binding)?;
+         let expected = RegistrySnapshotReceipt {
+             binding,
+@@ -687,6 +695,7 @@
+         now: u64,
+     ) -> Result<RegistryHeadWitnessReceipt, ArtifactOwnerHostError> {
+         self.require_current_writer(now)?;
++        self.require_unretired_operation(&transaction.intent().operation_id)?;
+         let current = self.discover_current_head(now)?;
+         let expected_predecessor = transaction.intent().expected_registry_predecessor_head;
+         let requirement = match current.as_ref() {
+@@ -802,6 +811,7 @@
+         now: u64,
+     ) -> Result<crate::ArtifactPublicationReceiptV1, ArtifactOwnerHostError> {
+         self.require_current_writer(now)?;
++        self.require_unretired_operation(&transaction.intent().operation_id)?;
+         let current = self
+             .discover_current_head(now)?
+             .ok_or(ArtifactOwnerHostError::CurrentHeadConflict)?;
+@@ -998,6 +1008,7 @@
+         now: u64,
+     ) -> Result<ArtifactPublicationTransactionV1, ArtifactOwnerHostError> {
+         self.require_current_writer(now)?;
++        self.require_unretired_operation(&snapshot.intent.operation_id)?;
+         let recovery = self
+             .recover_publication(&snapshot.intent.operation_id)?
+             .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
+@@ -1516,6 +1527,10 @@
+     CheckpointMissing,
+     CheckpointGap,
+     CheckpointMismatch,
++    PublicationRetired,
++    RetirementNotPermitted,
++    RetirementFrontierConflict,
++    RetirementMismatch,
+     IdentityConflict,
+     PathBoundary,
+     Capacity,
+diff --git a/codex-rs/hepta-learning-artifacts/src/owner_pft_sidecars.rs b/codex-rs/hepta-learning-artifacts/src/owner_pft_sidecars.rs
+--- a/codex-rs/hepta-learning-artifacts/src/owner_pft_sidecars.rs
++++ b/codex-rs/hepta-learning-artifacts/src/owner_pft_sidecars.rs
+@@ -140,6 +140,7 @@
+         now: u64,
+     ) -> Result<(), ArtifactOwnerHostError> {
+         let writer = self.require_current_writer(now)?;
++        self.require_unretired_operation(&transaction.intent().operation_id)?;
+         let intent = transaction.intent();
+         if intent.admission.validated_manifest.manifest.producer_id != writer.producer_id
+             || intent.admission.withdrawal_scope_digest
+@@ -176,6 +177,7 @@
+         now: u64,
+     ) -> Result<PftSidecarDurabilityV1, ArtifactOwnerHostError> {
+         let writer = self.require_current_writer(now)?;
++        self.require_unretired_operation(&transaction.intent().operation_id)?;
+         let intent = transaction.intent();
+         let recovery = self
+             .recover_publication(&intent.operation_id)?
+@@ -282,6 +284,7 @@
+         now: u64,
+     ) -> Result<(), ArtifactOwnerHostError> {
+         self.require_current_writer(now)?;
++        self.require_unretired_operation(&transaction.intent().operation_id)?;
+         if is_pft_parameter_shards_v1(&self.payload_for_ack(&transaction.intent().admission)?) {
+             return Err(ArtifactOwnerHostError::ShardedPayloadRequired);
+         }
+@@ -293,6 +296,7 @@
+         transaction: &ArtifactPublicationTransactionV1,
+         guard: &PftSidecarDurabilityV1,
+     ) -> Result<(), ArtifactOwnerHostError> {
++        self.require_unretired_operation(&transaction.intent().operation_id)?;
+         if guard.root != self.root
+             || guard.lease_digest != self.writer_lease_digest()
+             || guard.intent_digest != transaction.intent().intent_digest
+diff --git a/codex-rs/hepta-learning-artifacts/src/owner_service.rs b/codex-rs/hepta-learning-artifacts/src/owner_service.rs
+--- a/codex-rs/hepta-learning-artifacts/src/owner_service.rs
++++ b/codex-rs/hepta-learning-artifacts/src/owner_service.rs
+@@ -35,6 +35,9 @@
+ use crate::validate_registry_head_witness;
+ use crate::verify_artifact_admission_v3;
+ 
++#[path = "owner_service_retirement.rs"]
++mod retirement;
++
+ #[derive(Clone, Debug)]
+ pub struct LearningArtifactOwnerServiceConfigV1 {
+     pub root: PathBuf,
+@@ -108,7 +111,7 @@
+         }
+         let trust = config.trust.clone();
+         let lease = config.writer_lease.clone();
+-        let host = match config.required_current_head {
++        let mut host = match config.required_current_head {
+             Some(current) => LearningArtifactOwnerHost::open_with_required_current_head(
+                 &config.root,
+                 config.trust,
+@@ -124,7 +127,11 @@
+             )?,
+         };
+         let registry = host.recover_current_registry(config.now)?;
+-        let recovery = host.recovery_required_operations()?;
++        let recovery = host.reconcile_retired_operations(
++            &config.withdrawal_registry,
++            config.storage_binding,
++            config.now,
++        )?;
+         if recovery.len() > 1 {
+             return Err(LearningArtifactOwnerServiceError::RecoveryConflict);
+         }
+@@ -311,6 +318,15 @@
+             ));
+         }
+         let operation_id = request.operation_id.clone();
++        if let Err(error) = self.host.require_unretired_operation(&operation_id) {
++            self.rejected_requests = self.rejected_requests.saturating_add(1);
++            // A known retirement must not recreate the recovery fence from its
++            // deliberately preserved non-ACK checkpoint. Uncertain reads do.
++            if !matches!(&error, ArtifactOwnerHostError::PublicationRetired) {
++                self.recovery_required = Some(operation_id);
++            }
++            return Err(error.into());
++        }
+         match self.publish_inner(&request, &payload) {
+             Ok(receipt) => {
+                 self.recovery_required = None;
+diff --git a/codex-rs/hepta-learning-artifacts/src/owner_pending_retirement.rs b/codex-rs/hepta-learning-artifacts/src/owner_pending_retirement.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-learning-artifacts/src/owner_pending_retirement.rs
+@@ -0,0 +1,339 @@
++//! Durable refusal of an unpublished operation after its withdrawal cut moved.
++//!
++//! This does not retire a published artifact or acknowledge a publication. The
++//! existing lifetime OS fence and an exclusive Host borrow cover the complete
++//! CURRENT check and terminal write. Raw store mutation and owner downgrade are
++//! outside that contract; original checkpoints and CURRENT are never removed.
++
++use super::*;
++
++const RETIREMENT_MAGIC: &str = "HEPTA-ARTIFACT-UNPUBLISHED-RETIREMENT-V1";
++
++/// Historical owner disposition. It grants no publication, use or reward right.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct ArtifactPublicationRetirementV1 {
++    pub checkpoint: ArtifactOwnerPublicationCheckpointV1,
++    pub owner_trust_digest: Digest32,
++    pub storage_binding: Digest32,
++    pub retiring_writer_lease_digest: Digest32,
++    pub original_withdrawal_sequence: u64,
++    pub retirement_withdrawal_sequence: u64,
++    pub retirement_withdrawal_head: Digest32,
++    pub retired_at: u64,
++    pub authority: AuthorityPosture,
++}
++
++impl LearningArtifactOwnerHost {
++    /// Every effect path checks this before its first write, including PFT mode
++    /// markers. A transaction retained before retirement cannot revive it.
++    pub(crate) fn require_unretired_operation(
++        &self,
++        operation: &StableId,
++    ) -> Result<(), ArtifactOwnerHostError> {
++        if self.retirement_record(operation)?.is_some() {
++            return Err(ArtifactOwnerHostError::PublicationRetired);
++        }
++        Ok(())
++    }
++
++    pub(crate) fn retire_unpublished_after_withdrawal(
++        &mut self,
++        operation: &StableId,
++        withdrawals: &DatasetWithdrawalRegistry,
++        storage_binding: Digest32,
++        now: u64,
++    ) -> Result<ArtifactPublicationRetirementV1, ArtifactOwnerHostError> {
++        // This new profile requires both same-directory atomic hard links and
++        // a real directory sync. Do not inherit the legacy non-Unix sync no-op.
++        if !cfg!(unix) {
++            return Err(ArtifactOwnerHostError::RetirementNotPermitted);
++        }
++        let writer = self.require_current_writer(now)?;
++        if storage_binding.is_zero() {
++            return Err(ArtifactOwnerHostError::RetirementMismatch);
++        }
++        if let Some(existing) = self.retirement_record(operation)? {
++            validate_retirement_frontier(&existing, withdrawals, storage_binding, now)?;
++            // A previous file/directory sync may have failed after creation.
++            // Exact replay must make that same record durable before admission
++            // can reopen. Later legitimate CURRENT heads do not erase history.
++            write_retirement_atomically_or_exact(
++                &self.retirement_path(operation),
++                &encode_retirement(&existing),
++            )?;
++            if self.retirement_record(operation)?.as_ref() != Some(&existing) {
++                return Err(ArtifactOwnerHostError::RetirementMismatch);
++            }
++            return Ok(existing);
++        }
++        let checkpoint = self
++            .recover_publication(operation)?
++            .ok_or(ArtifactOwnerHostError::CheckpointMissing)?
++            .checkpoint;
++        if !unpublished_phase(checkpoint.phase)
++            || checkpoint.witness_receipt.is_some()
++            || checkpoint.acknowledged_at.is_some()
++            || checkpoint.withdrawal_scope_digest != self.verifier.trust.withdrawal_scope_digest
++            || checkpoint.registry_receipt.is_some_and(|receipt| receipt.binding != storage_binding)
++        {
++            return Err(ArtifactOwnerHostError::RetirementNotPermitted);
++        }
++        let frontier = withdrawals.snapshot();
++        if frontier.scope_digest() != Some(checkpoint.withdrawal_scope_digest) {
++            return Err(ArtifactOwnerHostError::RetirementFrontierConflict);
++        }
++        let original_withdrawal_sequence = frontier
++            .records()
++            .iter()
++            .position(|record| record.predecessor_chain_digest == checkpoint.withdrawal_head_digest)
++            .and_then(|position| u64::try_from(position).ok())
++            .ok_or(ArtifactOwnerHostError::RetirementFrontierConflict)?;
++        let retirement_withdrawal_sequence = u64::try_from(frontier.records().len())
++            .map_err(|_| ArtifactOwnerHostError::Capacity)?;
++        // Do not infer absence of publication from a lagging RegistryDurable
++        // checkpoint. The real authenticated head must still be the predecessor.
++        match self.discover_current_head(now)? {
++            Some(current)
++                if current.signed.witness.head_digest == checkpoint.expected_registry_predecessor_head
++                    && current.signed.binding == storage_binding => {}
++            None
++                if checkpoint.expected_registry_predecessor_head.is_zero()
++                    && self.verifier.trust.genesis_predecessor_head_digest.is_zero() => {}
++            Some(_) | None => return Err(ArtifactOwnerHostError::RetirementNotPermitted),
++        }
++        let retirement = ArtifactPublicationRetirementV1 {
++            checkpoint,
++            owner_trust_digest: self.trust_digest(),
++            storage_binding,
++            retiring_writer_lease_digest: writer.lease_digest,
++            original_withdrawal_sequence,
++            retirement_withdrawal_sequence,
++            retirement_withdrawal_head: frontier.head_digest,
++            retired_at: now,
++            authority: AuthorityPosture::DENY_ALL,
++        };
++        validate_retirement_frontier(&retirement, withdrawals, storage_binding, now)?;
++        write_retirement_atomically_or_exact(
++            &self.retirement_path(operation),
++            &encode_retirement(&retirement),
++        )?;
++        if self.retirement_record(operation)?.as_ref() != Some(&retirement) {
++            return Err(ArtifactOwnerHostError::RetirementMismatch);
++        }
++        Ok(retirement)
++    }
++
++    /// Reconcile terminal records under the same exclusive Host borrow at
++    /// Service startup. Reading a visible file alone is not a durability ACK.
++    pub(crate) fn reconcile_retired_operations(
++        &mut self,
++        withdrawals: &DatasetWithdrawalRegistry,
++        storage_binding: Digest32,
++        now: u64,
++    ) -> Result<Vec<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
++        self.require_current_writer(now)?;
++        let pending = self.recovery_required_operations()?;
++        let mut retired = std::collections::BTreeSet::new();
++        for entry in fs::read_dir(self.root.join("transactions"))? {
++            let entry = entry?;
++            if entry.path().extension().and_then(|value| value.to_str()) != Some("retired") {
++                continue;
++            }
++            let record = decode_retirement(&read_small_record(&entry.path(), MAX_SMALL_RECORD_BYTES)?)?;
++            if entry.path() != self.retirement_path(&record.checkpoint.operation_id)
++                || !retired.insert(record.checkpoint.operation_id.clone())
++                || pending.iter().any(|checkpoint| {
++                    checkpoint.operation_id == record.checkpoint.operation_id
++                        && checkpoint != &record.checkpoint
++                })
++            {
++                return Err(ArtifactOwnerHostError::RetirementMismatch);
++            }
++            self.retire_unpublished_after_withdrawal(
++                &record.checkpoint.operation_id,
++                withdrawals,
++                storage_binding,
++                now,
++            )?;
++        }
++        Ok(pending
++            .into_iter()
++            .filter(|checkpoint| !retired.contains(&checkpoint.operation_id))
++            .collect())
++    }
++
++    fn retirement_record(
++        &self,
++        operation: &StableId,
++    ) -> Result<Option<ArtifactPublicationRetirementV1>, ArtifactOwnerHostError> {
++        let bytes = match read_small_record(&self.retirement_path(operation), MAX_SMALL_RECORD_BYTES) {
++            Ok(bytes) => bytes,
++            Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => return Ok(None),
++            Err(error) => return Err(error),
++        };
++        let record = decode_retirement(&bytes)?;
++        let original = self
++            .recover_publication(operation)?
++            .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
++        if record.checkpoint.operation_id != *operation
++            || record.checkpoint != original.checkpoint
++            || !unpublished_phase(record.checkpoint.phase)
++            || record.checkpoint.witness_receipt.is_some()
++            || record.checkpoint.acknowledged_at.is_some()
++            || record.checkpoint.withdrawal_scope_digest != self.verifier.trust.withdrawal_scope_digest
++            || record.owner_trust_digest.is_zero()
++            || record.storage_binding.is_zero()
++            || record.retiring_writer_lease_digest.is_zero()
++            || record.retirement_withdrawal_head.is_zero()
++            || record.retirement_withdrawal_sequence <= record.original_withdrawal_sequence
++            || record.checkpoint.registry_receipt.is_some_and(|receipt| receipt.binding != record.storage_binding)
++        {
++            return Err(ArtifactOwnerHostError::RetirementMismatch);
++        }
++        Ok(Some(record))
++    }
++
++    fn retirement_path(&self, operation: &StableId) -> PathBuf {
++        let operation_digest = Digest32::of_bytes(operation.as_str().as_bytes());
++        self.root.join("transactions").join(format!("{operation_digest}.retired"))
++    }
++}
++
++fn unpublished_phase(phase: ArtifactPublicationPhaseV1) -> bool {
++    match phase {
++        ArtifactPublicationPhaseV1::Prepared
++        | ArtifactPublicationPhaseV1::PayloadDurable
++        | ArtifactPublicationPhaseV1::RegistryDurable => true,
++        ArtifactPublicationPhaseV1::WitnessDurable
++        | ArtifactPublicationPhaseV1::Acknowledged => false,
++    }
++}
++
++/// Install only complete, synced bytes under the original lifetime owner lock.
++/// A `.retiring` name is disposable staging, never a retirement or authority.
++/// The hard link installs the final name atomically without replacing anything.
++/// Unsupported filesystems fail closed; there is no overwriting rename fallback.
++fn write_retirement_atomically_or_exact(
++    path: &Path,
++    bytes: &[u8],
++) -> Result<(), ArtifactOwnerHostError> {
++    if bytes.len() > MAX_SMALL_RECORD_BYTES {
++        return Err(ArtifactOwnerHostError::Capacity);
++    }
++    let parent = path.parent().ok_or(ArtifactOwnerHostError::PathBoundary)?;
++    let temporary = path.with_extension("retiring");
++    match open_small_record(path, MAX_SMALL_RECORD_BYTES) {
++        Ok((file, existing)) => {
++            if existing != bytes {
++                return Err(ArtifactOwnerHostError::IdentityConflict);
++            }
++            sync_recovered_owner_file(&file)?;
++            remove_retirement_staging(&temporary)?;
++            return sync_owner_directory(parent);
++        }
++        Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => {}
++        Err(error) => return Err(error),
++    }
++    // A prior interruption before installation may leave any prefix here.
++    // Only this reserved non-authoritative regular file may be discarded.
++    remove_retirement_staging(&temporary)?;
++    let mut options = OpenOptions::new();
++    options.write(true).create_new(true);
++    #[cfg(unix)]
++    options.mode(0o600);
++    let mut file = options.open(&temporary)?;
++    file.write_all(bytes)
++        .and_then(|()| file.sync_all())
++        .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
++    drop(file);
++    match fs::hard_link(&temporary, path) {
++        Ok(()) => {}
++        Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
++            let (file, existing) = open_small_record(path, MAX_SMALL_RECORD_BYTES)?;
++            if existing != bytes {
++                return Err(ArtifactOwnerHostError::IdentityConflict);
++            }
++            sync_recovered_owner_file(&file)?;
++        }
++        Err(error) => return Err(error.into()),
++    }
++    remove_retirement_staging(&temporary)?;
++    sync_owner_directory(parent)
++}
++
++fn remove_retirement_staging(path: &Path) -> Result<(), ArtifactOwnerHostError> {
++    match fs::symlink_metadata(path) {
++        Ok(metadata) => {
++            if metadata.file_type().is_symlink() || !metadata.is_file() {
++                return Err(ArtifactOwnerHostError::PathBoundary);
++            }
++            fs::remove_file(path)?;
++        }
++        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
++        Err(error) => return Err(error.into()),
++    }
++    Ok(())
++}
++
++fn validate_retirement_frontier(
++    retirement: &ArtifactPublicationRetirementV1,
++    withdrawals: &DatasetWithdrawalRegistry,
++    storage_binding: Digest32,
++    now: u64,
++) -> Result<(), ArtifactOwnerHostError> {
++    let snapshot = withdrawals.snapshot();
++    let original = usize::try_from(retirement.original_withdrawal_sequence)
++        .map_err(|_| ArtifactOwnerHostError::RetirementFrontierConflict)?;
++    let retired = usize::try_from(retirement.retirement_withdrawal_sequence)
++        .map_err(|_| ArtifactOwnerHostError::RetirementFrontierConflict)?;
++    if retirement.storage_binding != storage_binding
++        || retirement.retired_at > now
++        || snapshot.scope_digest() != Some(retirement.checkpoint.withdrawal_scope_digest)
++        || original >= retired
++        || snapshot.records().get(original).map(|record| record.predecessor_chain_digest)
++            != Some(retirement.checkpoint.withdrawal_head_digest)
++        || retired.checked_sub(1).and_then(|index| snapshot.records().get(index)).map(|record| record.chain_digest)
++            != Some(retirement.retirement_withdrawal_head)
++    {
++        return Err(ArtifactOwnerHostError::RetirementFrontierConflict);
++    }
++    Ok(())
++}
++
++fn encode_retirement(record: &ArtifactPublicationRetirementV1) -> Vec<u8> {
++    let mut bytes = format!(
++        "{RETIREMENT_MAGIC}\n{}\n{}\n{}\n{}\n{}\n{}\n{}\n",
++        record.owner_trust_digest,
++        record.storage_binding,
++        record.retiring_writer_lease_digest,
++        record.original_withdrawal_sequence,
++        record.retirement_withdrawal_sequence,
++        record.retirement_withdrawal_head,
++        record.retired_at,
++    ).into_bytes();
++    bytes.extend_from_slice(&encode_checkpoint(&record.checkpoint));
++    bytes
++}
++
++fn decode_retirement(bytes: &[u8]) -> Result<ArtifactPublicationRetirementV1, ArtifactOwnerHostError> {
++    let text = std::str::from_utf8(bytes).map_err(|_| ArtifactOwnerHostError::RetirementMismatch)?;
++    let fields = text.splitn(9, '\n').collect::<Vec<_>>();
++    if fields.len() != 9 || fields[0] != RETIREMENT_MAGIC {
++        return Err(ArtifactOwnerHostError::RetirementMismatch);
++    }
++    let record = ArtifactPublicationRetirementV1 {
++        checkpoint: decode_checkpoint(fields[8].as_bytes())?,
++        owner_trust_digest: parse_digest(fields[1])?,
++        storage_binding: parse_digest(fields[2])?,
++        retiring_writer_lease_digest: parse_digest(fields[3])?,
++        original_withdrawal_sequence: parse_u64(fields[4])?,
++        retirement_withdrawal_sequence: parse_u64(fields[5])?,
++        retirement_withdrawal_head: parse_digest(fields[6])?,
++        retired_at: parse_u64(fields[7])?,
++        authority: AuthorityPosture::DENY_ALL,
++    };
++    if encode_retirement(&record) != bytes {
++        return Err(ArtifactOwnerHostError::RetirementMismatch);
++    }
++    Ok(record)
++}
+diff --git a/codex-rs/hepta-learning-artifacts/src/owner_service_retirement.rs b/codex-rs/hepta-learning-artifacts/src/owner_service_retirement.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-learning-artifacts/src/owner_service_retirement.rs
+@@ -0,0 +1,53 @@
++//! Explicit disposition of the existing sole-owner recovery fence.
++
++use super::*;
++use crate::ArtifactPublicationRetirementV1;
++
++impl LearningArtifactOwnerService {
++    /// Stop only an unpublished pending operation whose exact withdrawal cut
++    /// advanced. This does not acknowledge it or revoke a published artifact.
++    /// The trusted host supplies `now`; no caller-supplied retirement is accepted.
++    /// This profile requires Unix directory sync and same-directory hard links.
++    /// Unsupported hosts or filesystems refuse; existing publication is unchanged.
++    pub fn retire_pending_after_withdrawal(
++        &mut self,
++        operation: &StableId,
++        now: u64,
++    ) -> Result<ArtifactPublicationRetirementV1, LearningArtifactOwnerServiceError> {
++        if self.draining {
++            return Err(LearningArtifactOwnerServiceError::ShuttingDown);
++        }
++        if now < self.last_now {
++            return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);
++        }
++        self.last_now = now;
++        if let Some(blocked) = &self.recovery_required
++            && blocked != operation
++        {
++            return Err(LearningArtifactOwnerServiceError::RecoveryRequired(blocked.clone()));
++        }
++        match self.host.recover_publication(operation) {
++            Ok(Some(recovery))
++                if recovery.checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged =>
++            {
++                self.recovery_required = Some(operation.clone());
++            }
++            Ok(Some(_)) | Ok(None) => {}
++            Err(error) => {
++                self.recovery_required = Some(operation.clone());
++                return Err(error.into());
++            }
++        }
++        // On any write/sync/readback failure the uncertainty fence stays set.
++        // The Host method requires &mut self for the whole CURRENT-to-terminal
++        // interval in addition to the original lifetime cross-process OS lock.
++        let receipt = self.host.retire_unpublished_after_withdrawal(
++            operation,
++            &self.withdrawal_registry,
++            self.storage_binding,
++            now,
++        )?;
++        self.recovery_required = None;
++        Ok(receipt)
++    }
++}
+diff --git a/codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs b/codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs
+--- a/codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs
++++ b/codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs
+@@ -16,6 +16,10 @@
+ use crate::TrustedArtifactSignerV1;
+ use crate::admit_manifest_at_withdrawal_head_v3;
+ use crate::test_support::FixtureValue;
++
++#[cfg(unix)]
++#[path = "owner_pending_retirement_tests.rs"]
++mod retirement_tests;
+ 
+ static NEXT_TEST_DIR: AtomicU64 = AtomicU64::new(1);
+ 
+diff --git a/codex-rs/hepta-learning-artifacts/src/owner_pending_retirement_tests.rs b/codex-rs/hepta-learning-artifacts/src/owner_pending_retirement_tests.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-learning-artifacts/src/owner_pending_retirement_tests.rs
+@@ -0,0 +1,475 @@
++//! Real owner files and original publication phases; no in-memory checkpoint
++//! fabrication or withdrawal rollback is used to release the recovery fence.
++
++use super::*;
++use crate::DatasetWithdrawalNoticeV1;
++use crate::test_support::FixtureError;
++use pretty_assertions::assert_eq;
++use std::collections::BTreeMap;
++use std::path::Path;
++use std::process::Child;
++use std::process::Command;
++use std::time::Duration;
++use std::time::Instant;
++
++struct Pending {
++    directory: TestDir,
++    config: LearningArtifactOwnerServiceConfigV1,
++    service: LearningArtifactOwnerService,
++    request: LearningArtifactPublishRequestV1,
++    transaction: ArtifactPublicationTransactionV1,
++    staged: ArtifactRegistry,
++}
++
++fn pending(phase: ArtifactPublicationPhaseV1) -> Pending {
++    let directory = TestDir::new();
++    let config = configuration(&directory);
++    let service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
++    let request = publish_request(&service);
++    let mut transaction = service.host.begin_publication(
++        request.operation_id.clone(), request.admission.clone(),
++        service.withdrawal_registry(), service.registry(),
++        request.expected_registry_predecessor_head, request.now,
++    ).fixture("actual Prepared checkpoint");
++    let mut staged = service.registry().clone();
++    service.host.stage_compatibility_registration(&transaction, &mut staged, request.now)
++        .fixture("stage original registry transition");
++    match phase {
++        ArtifactPublicationPhaseV1::Prepared => {}
++        ArtifactPublicationPhaseV1::PayloadDurable | ArtifactPublicationPhaseV1::RegistryDurable => {
++            service.host.ensure_payload_durable(&mut transaction, &staged, &request.payload, request.now)
++                .fixture("actual payload checkpoint");
++        }
++        ArtifactPublicationPhaseV1::WitnessDurable | ArtifactPublicationPhaseV1::Acknowledged => {
++            panic!("pending fixture accepts only unpublished phases");
++        }
++    }
++    if phase == ArtifactPublicationPhaseV1::RegistryDurable {
++        service.host.ensure_registry_durable(
++            &mut transaction, &staged, service.withdrawal_registry(),
++            config.storage_binding, request.now,
++        ).fixture("actual registry checkpoint");
++    }
++    assert_eq!(transaction.phase(), phase);
++    Pending { directory, config, service, request, transaction, staged }
++}
++
++fn advance(previous: &DatasetWithdrawalRegistry, dataset: &str, notice: &str) -> DatasetWithdrawalRegistry {
++    let mut next = previous.clone();
++    next.append(DatasetWithdrawalNoticeV1 {
++        notice_id: id(notice), dataset_digest: digest(dataset),
++        source_tombstone_digest: digest(notice), authority_id: id("dataset-authority"),
++        credential_chain_digest: digest("credential"), signing_key_digest: digest("withdrawal-key"),
++        authority_epoch: 1, issued_at: 20,
++    }).fixture("append real withdrawal record");
++    next
++}
++
++fn files(root: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
++    let mut result = BTreeMap::new();
++    let mut directories = vec![root.to_owned()];
++    while let Some(directory) = directories.pop() {
++        for entry in fs::read_dir(directory).fixture("read owner directory") {
++            let entry = entry.fixture("owner entry");
++            let kind = entry.file_type().fixture("owner entry type");
++            assert!(!kind.is_symlink());
++            if kind.is_dir() {
++                directories.push(entry.path());
++            } else {
++                assert!(kind.is_file());
++                result.insert(entry.path().strip_prefix(root).fixture("relative path").to_owned(),
++                    fs::read(entry.path()).fixture("owner bytes"));
++            }
++        }
++    }
++    result
++}
++
++fn retired_path(root: &Path, operation: &StableId) -> PathBuf {
++    let digest = Digest32::of_bytes(operation.as_str().as_bytes());
++    root.join("transactions").join(format!("{digest}.retired"))
++}
++
++fn fresh_request(service: &LearningArtifactOwnerService, template: &LearningArtifactPublishRequestV1)
++    -> LearningArtifactPublishRequestV1
++{
++    let mut request = template.clone();
++    request.operation_id = id("fresh-operation");
++    request.now = 21;
++    let mut candidate = manifest();
++    candidate.artifact_id = id("fresh-candidate");
++    candidate.source_dataset_digests = vec![digest("clean-dataset")];
++    request.admission = admit_manifest_at_withdrawal_head_v3(
++        service.withdrawal_registry(), service.withdrawal_registry().head_digest(), candidate, request.now,
++    ).fixture("fresh admission at actual advanced frontier");
++    request.expected_registry_predecessor_head = service.registry().snapshot().head_digest;
++    let preview = ArtifactPublicationTransactionV1::begin(
++        request.operation_id.clone(), request.admission.clone(), service.withdrawal_registry(),
++        service.registry(), request.expected_registry_predecessor_head, request.now,
++    ).fixture("fresh pure preview");
++    let mut staged = service.registry().clone();
++    service.host.stage_compatibility_registration(&preview, &mut staged, request.now)
++        .fixture("fresh stage");
++    request.signed_current_head.witness.head_digest = staged.snapshot().head_digest;
++    request.signed_current_head.witness.predecessor_head_digest = request.expected_registry_predecessor_head;
++    request.signed_current_head.witness.issued_at = request.now;
++    request.signed_current_head.signature = key().sign(&request.signed_current_head.signing_bytes()).to_bytes();
++    request
++}
++
++fn assert_retired<T>(result: Result<T, ArtifactOwnerHostError>) {
++    assert!(matches!(result, Err(ArtifactOwnerHostError::PublicationRetired)));
++}
++
++#[test]
++fn unpublished_phases_retire_without_rewriting_history_and_reopen_after_new_current() {
++    for phase in [ArtifactPublicationPhaseV1::Prepared, ArtifactPublicationPhaseV1::PayloadDurable,
++        ArtifactPublicationPhaseV1::RegistryDurable]
++    {
++        for dataset in ["dataset", "unrelated-dataset"] {
++            let mut fixture = pending(phase);
++            let operation = fixture.request.operation_id.clone();
++            let original = fixture.service.host.recover_publication(&operation)
++                .fixture("original recovery").fixture("checkpoint").checkpoint;
++            let old_withdrawals = fixture.service.withdrawal_registry().clone();
++            let advanced = advance(&old_withdrawals, dataset, "withdrawal-1");
++            fixture.service.install_withdrawal_frontier(advanced.clone()).fixture("install frontier");
++            assert!(fixture.service.publish(fixture.request.clone()).is_err());
++            assert_eq!(fixture.service.recovery_required(), Some(&operation));
++            let before = files(&fixture.directory.0);
++            let retired = fixture.service.retire_pending_after_withdrawal(&operation, /*now*/ 20)
++                .fixture("durable unpublished retirement");
++            assert_eq!(retired.checkpoint, original);
++            assert_eq!(retired.authority, AuthorityPosture::DENY_ALL);
++            let mut after = files(&fixture.directory.0);
++            let path = retired_path(&fixture.directory.0, &operation);
++            assert!(after.remove(path.strip_prefix(&fixture.directory.0).fixture("relative retirement")).is_some());
++            assert_eq!(after, before);
++            assert_eq!(fixture.service.retire_pending_after_withdrawal(&operation, /*now*/ 20)
++                .fixture("exact retry resyncs same record"), retired);
++            assert_eq!(fixture.service.withdrawal_registry().snapshot(), advanced.snapshot());
++
++            let preserved = files(&fixture.directory.0);
++            let snapshot = fixture.transaction.snapshot();
++            assert_retired(fixture.service.host.resume_publication(snapshot.clone(), /*now*/ 20));
++            assert_retired(fixture.service.host.begin_publication(
++                operation.clone(), fixture.request.admission.clone(), &old_withdrawals,
++                fixture.service.registry(), fixture.request.expected_registry_predecessor_head, /*now*/ 20,
++            ));
++            let mut registry = fixture.staged.clone();
++            assert_retired(fixture.service.host.stage_compatibility_registration(
++                &fixture.transaction, &mut registry, /*now*/ 20));
++            assert_eq!(registry.snapshot(), fixture.staged.snapshot());
++            assert_retired(fixture.service.host.ensure_payload_durable(
++                &mut fixture.transaction, &fixture.staged, &fixture.request.payload, /*now*/ 20));
++            assert_retired(fixture.service.host.ensure_registry_durable(
++                &mut fixture.transaction, &fixture.staged, &old_withdrawals, fixture.config.storage_binding, /*now*/ 20));
++            assert_retired(fixture.service.host.ensure_witness_durable(
++                &mut fixture.transaction, &fixture.request.signed_current_head, &old_withdrawals, /*now*/ 20));
++            assert_retired(fixture.service.host.acknowledge(&mut fixture.transaction, &old_withdrawals, /*now*/ 20));
++            assert_eq!(fixture.transaction.snapshot(), snapshot);
++            assert_eq!(files(&fixture.directory.0), preserved);
++            assert!(matches!(fixture.service.publish(fixture.request.clone()),
++                Err(LearningArtifactOwnerServiceError::Host(ArtifactOwnerHostError::PublicationRetired))));
++            assert_eq!(fixture.service.recovery_required(), None);
++            let fresh = fresh_request(&fixture.service, &fixture.request);
++            let fresh_receipt = fixture.service.publish(fresh.clone()).fixture("new valid operation proceeds");
++            let newer = advance(&advanced, "another-dataset", "withdrawal-2");
++            fixture.config.withdrawal_registry = newer;
++            fixture.config.required_current_head = Some(fresh.signed_current_head.clone());
++            fixture.config.now = 21;
++            drop(fixture.service);
++            let mut reopened = LearningArtifactOwnerService::open(fixture.config).fixture("cold exact retirement reconciliation");
++            assert_eq!(reopened.recovery_required(), None);
++            assert_eq!(reopened.retire_pending_after_withdrawal(&operation, /*now*/ 21)
++                .fixture("history survives later CURRENT and frontier"), retired);
++            assert_eq!(reopened.acknowledged_publication_receipt(&fresh).fixture("historical new ACK"), Some(fresh_receipt));
++            assert_eq!(reopened.host.recover_publication(&operation).fixture("old checkpoint")
++                .fixture("preserved old operation").checkpoint, original);
++        }
++    }
++}
++
++#[test]
++fn retirement_requires_frontier_advance_and_real_file_errors_keep_recovery_fenced() {
++    let mut fixture = pending(ArtifactPublicationPhaseV1::Prepared);
++    let operation = fixture.request.operation_id.clone();
++    let before = files(&fixture.directory.0);
++    assert!(matches!(fixture.service.retire_pending_after_withdrawal(&operation, /*now*/ 20),
++        Err(LearningArtifactOwnerServiceError::Host(ArtifactOwnerHostError::RetirementFrontierConflict))));
++    assert_eq!(files(&fixture.directory.0), before);
++    let next = advance(fixture.service.withdrawal_registry(), "unrelated", "advance");
++    fixture.service.install_withdrawal_frontier(next).fixture("advance");
++    let blocked = retired_path(&fixture.directory.0, &operation);
++    fs::create_dir(&blocked).fixture("real retirement path obstruction");
++    assert!(fixture.service.retire_pending_after_withdrawal(&operation, /*now*/ 20).is_err());
++    assert_eq!(fixture.service.recovery_required(), Some(&operation));
++    let mut other = fixture.request.clone(); other.operation_id = id("unrelated-operation");
++    assert!(matches!(fixture.service.publish(other), Err(LearningArtifactOwnerServiceError::RecoveryRequired(_))));
++    fs::remove_dir(&blocked).fixture("remove only test obstruction");
++    fixture.service.retire_pending_after_withdrawal(&operation, /*now*/ 20).fixture("explicit retry after obstruction removed");
++    assert_eq!(fixture.service.recovery_required(), None);
++}
++
++#[test]
++fn atomic_retirement_recovers_staging_prefixes_and_installed_links() {
++    let mut donor = pending(ArtifactPublicationPhaseV1::Prepared);
++    let advanced = advance(donor.service.withdrawal_registry(), "unrelated", "advance");
++    donor.service.install_withdrawal_frontier(advanced.clone()).fixture("advance donor");
++    donor.service.retire_pending_after_withdrawal(&donor.request.operation_id, /*now*/ 20)
++        .fixture("actual complete source record");
++    let complete = fs::read(retired_path(&donor.directory.0, &donor.request.operation_id))
++        .fixture("real complete retirement bytes");
++    drop(donor.service);
++
++    for prefix in [complete.len() / 2, complete.len()] {
++        let mut fixture = pending(ArtifactPublicationPhaseV1::Prepared);
++        let operation = fixture.request.operation_id.clone();
++        let original = fixture.service.host.recover_publication(&operation)
++            .fixture("actual checkpoint").fixture("pending").checkpoint;
++        fixture.service.install_withdrawal_frontier(advanced.clone()).fixture("advance");
++        let canonical = retired_path(&fixture.directory.0, &operation);
++        let temporary = canonical.with_extension("retiring");
++        fs::write(&temporary, &complete[..prefix]).fixture("uninstalled staging prefix");
++        fs::File::open(&temporary).fixture("staging file").sync_all().fixture("sync staged bytes");
++        assert!(!canonical.exists());
++        fixture.config.withdrawal_registry = advanced.clone();
++        fixture.config.now = 20;
++        drop(fixture.service);
++        let mut reopened = LearningArtifactOwnerService::open(fixture.config.clone())
++            .fixture("staging grants no retirement on cold open");
++        assert_eq!(reopened.recovery_required(), Some(&operation));
++        assert!(!canonical.exists());
++        let retired = reopened.retire_pending_after_withdrawal(&operation, /*now*/ 20)
++            .fixture("revalidate original owner and replace only uninstalled staging");
++        assert_eq!(retired.checkpoint, original);
++        assert_eq!(reopened.recovery_required(), None);
++        assert!(!temporary.exists());
++        let canonical_bytes = fs::read(&canonical).fixture("complete installed record");
++        fs::hard_link(&canonical, &temporary).fixture("post-install interrupted unlink state");
++        drop(reopened);
++        let mut reopened = LearningArtifactOwnerService::open(fixture.config)
++            .fixture("cold exact record resync and stale link cleanup");
++        assert_eq!(reopened.recovery_required(), None);
++        assert!(!temporary.exists());
++        assert_eq!(fs::read(&canonical).fixture("original canonical bytes"), canonical_bytes);
++        assert_eq!(reopened.retire_pending_after_withdrawal(&operation, /*now*/ 20)
++            .fixture("exact historical retry"), retired);
++        assert_eq!(reopened.host.recover_publication(&operation).fixture("preserved prefix")
++            .fixture("checkpoint").checkpoint, original);
++    }
++}
++
++#[test]
++fn retirement_cleanup_failure_stays_fenced_and_partial_canonical_is_never_repaired() {
++    let mut fixture = pending(ArtifactPublicationPhaseV1::Prepared);
++    let operation = fixture.request.operation_id.clone();
++    let advanced = advance(fixture.service.withdrawal_registry(), "unrelated", "advance");
++    fixture.service.install_withdrawal_frontier(advanced.clone()).fixture("advance");
++    let canonical = retired_path(&fixture.directory.0, &operation);
++    let temporary = canonical.with_extension("retiring");
++    let other_file = fixture.directory.0.join("unrelated-file");
++    fs::write(&other_file, b"unrelated bytes").fixture("other inode contents");
++    std::os::unix::fs::symlink(&other_file, &temporary).fixture("staging symlink is forbidden");
++    assert!(fixture.service.retire_pending_after_withdrawal(&operation, /*now*/ 20).is_err());
++    assert_eq!(fixture.service.recovery_required(), Some(&operation));
++    assert!(!canonical.exists());
++    assert!(fs::symlink_metadata(&temporary).fixture("untouched symlink").file_type().is_symlink());
++    assert_eq!(fs::read(&other_file).fixture("not followed"), b"unrelated bytes");
++    fs::remove_file(&temporary).fixture("remove only test symlink");
++    fs::hard_link(&other_file, &temporary).fixture("only the staging name may be unlinked");
++    let retired = fixture.service.retire_pending_after_withdrawal(&operation, /*now*/ 20)
++        .fixture("complete canonical record");
++    assert_eq!(fs::read(&other_file).fixture("other hard link is never truncated"), b"unrelated bytes");
++    assert!(!temporary.exists());
++    let original_bytes = fs::read(&canonical).fixture("original canonical bytes");
++    fs::create_dir(&temporary).fixture("real cleanup obstruction");
++    assert!(fixture.service.retire_pending_after_withdrawal(&operation, /*now*/ 20).is_err());
++    assert_eq!(fixture.service.recovery_required(), Some(&operation));
++    assert_eq!(fs::read(&canonical).fixture("canonical is not replaced"), original_bytes);
++    assert!(temporary.is_dir());
++    fs::remove_dir(&temporary).fixture("remove only test obstruction");
++    assert_eq!(fixture.service.retire_pending_after_withdrawal(&operation, /*now*/ 20)
++        .fixture("explicit exact record and directory resync"), retired);
++    assert_eq!(fixture.service.recovery_required(), None);
++
++    let mut unknown = pending(ArtifactPublicationPhaseV1::Prepared);
++    let operation = unknown.request.operation_id.clone();
++    unknown.service.install_withdrawal_frontier(advanced.clone()).fixture("advance unknown owner");
++    let canonical = retired_path(&unknown.directory.0, &operation);
++    let temporary = canonical.with_extension("retiring");
++    fs::write(&canonical, &original_bytes[..original_bytes.len() / 2])
++        .fixture("partial canonical represents unknown or old-v1 state");
++    fs::write(&temporary, &original_bytes).fixture("complete staging cannot authorize repair");
++    let before = files(&unknown.directory.0);
++    assert!(unknown.service.retire_pending_after_withdrawal(&operation, /*now*/ 20).is_err());
++    assert_eq!(unknown.service.recovery_required(), Some(&operation));
++    assert_eq!(files(&unknown.directory.0), before);
++    unknown.config.withdrawal_registry = advanced;
++    unknown.config.now = 20;
++    drop(unknown.service);
++    assert!(LearningArtifactOwnerService::open(unknown.config).is_err());
++    assert_eq!(files(&unknown.directory.0), before);
++}
++
++#[test]
++fn retired_history_rejects_withdrawal_rollback_fork_storage_drift_and_corruption() {
++    let mut fixture = pending(ArtifactPublicationPhaseV1::Prepared);
++    let original_frontier = fixture.service.withdrawal_registry().clone();
++    let next = advance(&original_frontier, "unrelated", "original-notice");
++    fixture.service.install_withdrawal_frontier(next.clone()).fixture("advance");
++    fixture.service.retire_pending_after_withdrawal(&fixture.request.operation_id, /*now*/ 20).fixture("retire");
++    let before = files(&fixture.directory.0);
++    drop(fixture.service);
++    for frontier in [original_frontier.clone(), advance(&original_frontier, "forked", "different-notice")] {
++        let mut config = fixture.config.clone(); config.withdrawal_registry = frontier;
++        assert!(matches!(LearningArtifactOwnerService::open(config),
++            Err(LearningArtifactOwnerServiceError::Host(ArtifactOwnerHostError::RetirementFrontierConflict))));
++        assert_eq!(files(&fixture.directory.0), before);
++    }
++    fixture.config.withdrawal_registry = next;
++    let mut changed_binding = fixture.config.clone(); changed_binding.storage_binding = digest("different-store-binding");
++    assert!(matches!(LearningArtifactOwnerService::open(changed_binding),
++        Err(LearningArtifactOwnerServiceError::Host(ArtifactOwnerHostError::RetirementFrontierConflict))));
++    let reopened = LearningArtifactOwnerService::open(fixture.config.clone()).fixture("unchanged exact owner");
++    assert!(reopened.status(20).ready);
++    drop(reopened);
++    let path = retired_path(&fixture.directory.0, &fixture.request.operation_id);
++    let mut corrupt = fs::read(&path).fixture("retirement bytes"); corrupt[0] ^= 1;
++    fs::write(&path, &corrupt).fixture("inject malformed terminal record");
++    assert!(LearningArtifactOwnerService::open(fixture.config).is_err());
++    assert_eq!(fs::read(path).fixture("refusal does not repair"), corrupt);
++}
++
++#[test]
++fn already_current_or_acknowledged_operations_cannot_be_retired_as_unpublished() {
++    for phase in [ArtifactPublicationPhaseV1::RegistryDurable,
++        ArtifactPublicationPhaseV1::WitnessDurable, ArtifactPublicationPhaseV1::Acknowledged]
++    {
++        let mut fixture = pending(ArtifactPublicationPhaseV1::RegistryDurable);
++        let digest = Digest32::of_bytes(fixture.request.operation_id.as_str().as_bytes());
++        let blocked = fixture.directory.0.join("transactions").join(format!("{digest}-3.checkpoint"));
++        if phase == ArtifactPublicationPhaseV1::RegistryDurable {
++            fs::create_dir(&blocked).fixture("block only WitnessDurable checkpoint");
++        }
++        let result = fixture.service.host.ensure_witness_durable(
++            &mut fixture.transaction, &fixture.request.signed_current_head,
++            fixture.service.withdrawal_registry(), /*now*/ 20,
++        );
++        if phase == ArtifactPublicationPhaseV1::RegistryDurable {
++            result.fixture_error("CURRENT persisted before checkpoint failure");
++            fs::remove_dir(blocked).fixture("remove test-only obstruction");
++        } else { result.fixture("actual witness durable"); }
++        let receipt = if phase == ArtifactPublicationPhaseV1::Acknowledged {
++            Some(fixture.service.host.acknowledge(&mut fixture.transaction,
++                fixture.service.withdrawal_registry(), /*now*/ 20).fixture("actual ACK"))
++        } else { None };
++        let recovery = fixture.service.host.recover_publication(&fixture.request.operation_id)
++            .fixture("disk checkpoint").fixture("operation");
++        assert_eq!(recovery.checkpoint.phase, phase);
++        assert_eq!(fixture.service.host.discover_current_head(/*now*/ 20).fixture("CURRENT")
++            .fixture("published CURRENT").signed, fixture.request.signed_current_head);
++        let next = advance(fixture.service.withdrawal_registry(), "unrelated", "after-current");
++        fixture.service.install_withdrawal_frontier(next).fixture("advance after CURRENT");
++        let before = files(&fixture.directory.0);
++        assert!(matches!(fixture.service.retire_pending_after_withdrawal(&fixture.request.operation_id, /*now*/ 20),
++            Err(LearningArtifactOwnerServiceError::Host(ArtifactOwnerHostError::RetirementNotPermitted))));
++        assert_eq!(files(&fixture.directory.0), before);
++        assert_eq!(fixture.service.acknowledged_publication_receipt(&fixture.request).fixture("historical receipt remains distinct"), receipt);
++    }
++}
++
++#[test]
++fn retirement_never_hides_a_checkpoint_gap_changed_prefix_or_stray_record() {
++    let mut gap = pending(ArtifactPublicationPhaseV1::RegistryDurable);
++    let next = advance(gap.service.withdrawal_registry(), "unrelated", "gap-advance");
++    gap.service.install_withdrawal_frontier(next).fixture("advance");
++    let operation_digest = Digest32::of_bytes(gap.request.operation_id.as_str().as_bytes());
++    fs::remove_file(gap.directory.0.join("transactions").join(format!("{operation_digest}-1.checkpoint")))
++        .fixture("inject a real middle-checkpoint gap");
++    let before = files(&gap.directory.0);
++    assert!(matches!(gap.service.retire_pending_after_withdrawal(&gap.request.operation_id, /*now*/ 20),
++        Err(LearningArtifactOwnerServiceError::Host(ArtifactOwnerHostError::CheckpointGap))));
++    assert_eq!(gap.service.recovery_required(), Some(&gap.request.operation_id));
++    assert_eq!(files(&gap.directory.0), before);
++
++    for changed_prefix in [false, true] {
++        let mut fixture = pending(ArtifactPublicationPhaseV1::Prepared);
++        let next = advance(fixture.service.withdrawal_registry(), "unrelated", "retirement-advance");
++        fixture.service.install_withdrawal_frontier(next.clone()).fixture("advance");
++        let retired = fixture.service.retire_pending_after_withdrawal(&fixture.request.operation_id, /*now*/ 20)
++            .fixture("retire exact original checkpoint");
++        fixture.config.withdrawal_registry = next;
++        drop(fixture.service);
++        if changed_prefix {
++            let digest = Digest32::of_bytes(fixture.request.operation_id.as_str().as_bytes());
++            let path = fixture.directory.0.join("transactions").join(format!("{digest}-0.checkpoint"));
++            let original = fs::read_to_string(&path).fixture("actual checkpoint encoding");
++            let state = retired.checkpoint.state_digest.to_string();
++            assert_eq!(original.matches(&state).count(), 1);
++            fs::write(path, original.replace(&state, &super::digest("changed-state").to_string()))
++                .fixture("change actual prefix identity without changing its canonical shape");
++        } else {
++            fs::copy(retired_path(&fixture.directory.0, &fixture.request.operation_id),
++                fixture.directory.0.join("transactions").join("stray.retired"))
++                .fixture("inject a terminal record under the wrong operation filename");
++        }
++        let before = files(&fixture.directory.0);
++        assert!(LearningArtifactOwnerService::open(fixture.config).is_err());
++        assert_eq!(files(&fixture.directory.0), before);
++    }
++}
++
++struct OwnedChild(Child);
++impl Drop for OwnedChild {
++    fn drop(&mut self) {
++        if !matches!(self.0.try_wait(), Ok(Some(_))) {
++            let _ = self.0.kill();
++            let _ = self.0.wait();
++        }
++    }
++}
++
++fn check_child_fence(root: &Path, expectation: &str) {
++    let child = Command::new(std::env::current_exe().fixture("test executable"))
++        .arg("--exact").arg("owner_service::tests::retirement_tests::retirement_lock_child")
++        .arg("--ignored").arg("--nocapture")
++        .env("HEPTA_RETIREMENT_LOCK_ROOT", root)
++        .env("HEPTA_RETIREMENT_LOCK_EXPECT", expectation)
++        .spawn().fixture("start owned fence probe");
++    let mut child = OwnedChild(child);
++    let deadline = Instant::now() + Duration::from_secs(5);
++    loop {
++        if let Some(status) = child.0.try_wait().fixture("probe status") {
++            assert!(status.success()); break;
++        }
++        assert!(Instant::now() < deadline, "owned fence probe deadline");
++        std::thread::sleep(Duration::from_millis(10));
++    }
++}
++
++#[test]
++#[ignore = "only the parent process controls the exact owner root and expected fence"]
++fn retirement_lock_child() {
++    let root = std::env::var_os("HEPTA_RETIREMENT_LOCK_ROOT").fixture("parent root");
++    let expected = std::env::var("HEPTA_RETIREMENT_LOCK_EXPECT").fixture("parent expectation");
++    let result = LearningArtifactOwnerHost::open(root, trust(&key(), scope().digest()),
++        lease(&key(), scope().digest()), /*now*/ 20);
++    match expected.as_str() {
++        "busy" => assert!(matches!(result, Err(ArtifactOwnerHostError::WriterFenceBusy))),
++        "open" => { result.fixture("lock released after owner drop"); }
++        _ => panic!("unknown parent expectation"),
++    }
++}
++
++#[test]
++fn retirement_retains_the_original_cross_process_writer_fence() {
++    let mut fixture = pending(ArtifactPublicationPhaseV1::Prepared);
++    check_child_fence(&fixture.directory.0, "busy");
++    let next = advance(fixture.service.withdrawal_registry(), "unrelated", "fence-advance");
++    fixture.service.install_withdrawal_frontier(next).fixture("advance");
++    fixture.service.retire_pending_after_withdrawal(&fixture.request.operation_id, /*now*/ 20).fixture("retire under same lifetime lock");
++    check_child_fence(&fixture.directory.0, "busy");
++    drop(fixture.service);
++    check_child_fence(&fixture.directory.0, "open");
++}
+diff --git a/codex-rs/hepta-learning-artifacts/src/pft_parameter_shards_publication_tests.rs b/codex-rs/hepta-learning-artifacts/src/pft_parameter_shards_publication_tests.rs
+--- a/codex-rs/hepta-learning-artifacts/src/pft_parameter_shards_publication_tests.rs
++++ b/codex-rs/hepta-learning-artifacts/src/pft_parameter_shards_publication_tests.rs
+@@ -1,6 +1,10 @@
+ use super::*;
+ use pretty_assertions::assert_eq;
+ use std::io::Cursor;
++
++#[cfg(unix)]
++#[path = "owner_pending_retirement_pft_tests.rs"]
++mod retirement_tests;
+ 
+ fn shards() -> Vec<PftParameterShardV1> {
+     (0..2)
+diff --git a/codex-rs/hepta-learning-artifacts/src/owner_pending_retirement_pft_tests.rs b/codex-rs/hepta-learning-artifacts/src/owner_pending_retirement_pft_tests.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-learning-artifacts/src/owner_pending_retirement_pft_tests.rs
+@@ -0,0 +1,60 @@
++use super::*;
++use pretty_assertions::assert_eq;
++
++#[test]
++fn retired_pft_operation_cannot_reuse_its_actual_sidecar_guard_or_contract() {
++    let (fixture, proof) = full_fixture();
++    let config = &fixture.config;
++    let mut host = LearningArtifactOwnerHost::open(
++        &fixture.root, config.trust.clone(), config.writer_lease.clone(), /*now*/ 10,
++    ).fixture("actual fenced PFT owner");
++    let empty = ArtifactRegistry::new();
++    let preview = ArtifactPublicationTransactionV1::begin(
++        fixture.request.operation_id.clone(), fixture.request.admission.clone(),
++        &config.withdrawal_registry, &empty, Digest32::ZERO, /*now*/ 10,
++    ).fixture("PFT preview");
++    let mut staged = empty.clone();
++    host.stage_compatibility_registration(&preview, &mut staged, /*now*/ 10).fixture("stage");
++    let payloads = full_payloads();
++    host.record_pft_contract(&preview, &fixture.request.payload, &proof, &payloads, /*now*/ 10)
++        .fixture("real complete shard contract");
++    let mut transaction = host.begin_publication(
++        fixture.request.operation_id.clone(), fixture.request.admission.clone(),
++        &config.withdrawal_registry, &empty, Digest32::ZERO, /*now*/ 10,
++    ).fixture("real Prepared");
++    let guard = host.persist_pft_sidecars(
++        &transaction, &fixture.request.payload, &proof, &payloads, /*now*/ 10,
++    ).fixture("actual retained sidecar durability guard");
++    host.ensure_pft_payload_durable(&mut transaction, &staged, &fixture.request.payload, &guard, /*now*/ 10)
++        .fixture("real sharded PayloadDurable");
++    let mut withdrawals = config.withdrawal_registry.clone();
++    withdrawals.append(DatasetWithdrawalNoticeV1 {
++        notice_id: id("pft-retirement-notice"), dataset_digest: digest("unrelated-dataset"),
++        source_tombstone_digest: digest("tombstone"), authority_id: id("test-authority"),
++        credential_chain_digest: digest("credential"), signing_key_digest: digest("withdrawal-key"),
++        authority_epoch: 1, issued_at: 10,
++    }).fixture("actual frontier extension");
++    host.retire_unpublished_after_withdrawal(
++        &fixture.request.operation_id, &withdrawals, config.storage_binding, /*now*/ 10,
++    ).fixture("durable PFT retirement");
++    let snapshot = transaction.snapshot();
++    let contract = std::fs::read(contract_path(&fixture)).fixture("contract before rejection");
++    let sidecar = std::fs::read(sidecar_path(&fixture)).fixture("sidecar before rejection");
++    assert!(matches!(host.record_pft_contract(&transaction, &fixture.request.payload, &proof, &payloads, /*now*/ 10),
++        Err(ArtifactOwnerHostError::PublicationRetired)));
++    assert!(matches!(host.persist_pft_sidecars(&transaction, &fixture.request.payload, &proof, &payloads, /*now*/ 10),
++        Err(ArtifactOwnerHostError::PublicationRetired)));
++    assert!(matches!(host.ensure_pft_payload_durable(&mut transaction, &staged, &fixture.request.payload, &guard, /*now*/ 10),
++        Err(ArtifactOwnerHostError::PublicationRetired)));
++    assert!(matches!(host.ensure_pft_registry_durable(&mut transaction, &staged,
++        &config.withdrawal_registry, config.storage_binding, &guard, /*now*/ 10),
++        Err(ArtifactOwnerHostError::PublicationRetired)));
++    assert!(matches!(host.ensure_pft_witness_durable(&mut transaction, &fixture.request.signed_current_head,
++        &config.withdrawal_registry, &guard, /*now*/ 10), Err(ArtifactOwnerHostError::PublicationRetired)));
++    assert!(matches!(host.acknowledge_pft(&mut transaction, &guard, &config.withdrawal_registry, /*now*/ 10),
++        Err(ArtifactOwnerHostError::PublicationRetired)));
++    assert_eq!(transaction.snapshot(), snapshot);
++    assert_eq!(std::fs::read(contract_path(&fixture)).fixture("same contract"), contract);
++    assert_eq!(std::fs::read(sidecar_path(&fixture)).fixture("same sidecar"), sidecar);
++    assert!(host.discover_current_head(/*now*/ 10).fixture("CURRENT still absent").is_none());
++}

@@ -1,0 +1,33 @@
+{
+  "actual_manifest_sha256": "5cd38be628414d198217568b888877a3b34408bb4c9a75ef467b6e0967990c6b",
+  "business_source_review_sha256": "dfd4ee3fce78d880419490e71f48cc9a649137db25f990546da8ec61cfbb815e",
+  "format_diff": {
+    "full_delta_read": true,
+    "sha256": "156a8fdc358b22066fa2d156392f787fb27a80223adf80cb9cd96ecaa05844a4",
+    "size": 55577
+  },
+  "formatter_receipt_sha256": "db375b240191f6b245e7923d7edff16968a24a59795e515dc75239ecdcac5d97",
+  "independent_reconstruction": {
+    "all_before_and_after_identities_match": true,
+    "changed": 7,
+    "files": 11,
+    "method": "Apply the exact received format patch to a separate copy of the eleven previously independently verified V4 files; recompute every SHA256, Git blob OID and byte length and compare both sides of the actual manifest.",
+    "source_crate_or_native_workspace_modified": false,
+    "unchanged": 4
+  },
+  "prefmt_manifest_sha256": "77499048121e361b3aa1bd7402220ec46f63a8463851335b62ffeb01ca683a1d",
+  "qualification_limits": [
+    "No Cargo, rustfmt, SQLite execution or test rerun by this reviewer.",
+    "This does not substitute the forthcoming original combined Memory package qualification or claim the seven readback tests passed.",
+    "The previously preserved V3 atomic-provenance counterexample remains a historical finding; it is not erased by formatting."
+  ],
+  "reviewer": "chain_audit",
+  "schema": "production-cognitive-readback-independent-format-review-v1",
+  "semantic_review": [
+    "The lib.rs change only sorts the contiguous public exports; all exported symbols remain.",
+    "Other changes are statement and expression layout, line wrapping and optional trailing commas, including generic type argument lists. SQL string contents, authority predicates, transaction ordering and all authored assertions are preserved.",
+    "The schema migration, schema inventory/oracle change, scope authorization and original outbox module registration files are byte-identical across formatting.",
+    "The private same-transaction marker rule, missing legacy marker refusal, current authority checks and two-await prepare/remember fence retain the prior V4 source review boundary."
+  ],
+  "status": "SOURCE_ONLY_FORMAT_MAPPING_ACCEPTED_NOT_COMPILED_OR_TESTED"
+}

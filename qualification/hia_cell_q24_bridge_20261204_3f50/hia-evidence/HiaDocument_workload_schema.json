@@ -1,0 +1,25 @@
+{
+  "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "complete": true,
+  "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+  "request_sha256": "1411c34a4ec155ee09ee7c767a2f9eb551bba32aeac106c8da03a748e0dd21b7",
+  "response": {
+    "contract_version": "hepta.hia.agent-native.v1",
+    "request_id": "r-fba3979d4b1d58c0ffd03f9a0cbe9ba035cb37fbf160bf3c49fa30b1acd0178a",
+    "result": {
+      "artifact": {
+        "id": "a-887aa5b3975d45e58d602c8e6018693e",
+        "sha256": "5d1954330e2e7a4ed6916155a54889afded19d85d8bfb2cbd6ff2fe8396e7de4",
+        "uri": "hia://artifacts/675145b2ee364650a5d28a3684318f24"
+      },
+      "content": "{\"additionalProperties\":false,\"properties\":{\"cases\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"arguments\":{\"items\":{\"anyOf\":[{\"type\":\"integer\"},{\"type\":\"boolean\"},{\"type\":\"null\"}]},\"maxItems\":128,\"type\":\"array\"},\"expected\":{\"oneOf\":[{\"additionalProperties\":false,\"properties\":{\"status\":{\"const\":\"returned\"},\"values\":{\"items\":{\"anyOf\":[{\"type\":\"integer\"},{\"type\":\"boolean\"},{\"type\":\"null\"}]},\"maxItems\":1,\"type\":\"array\"}},\"required\":[\"status\",\"values\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"status\":{\"const\":\"trapped\"}},\"required\":[\"status\"],\"type\":\"object\"}]},\"function\":{\"maxLength\":128,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"function\",\"arguments\"],\"type\":\"object\"},\"maxItems\":512,\"minItems\":1,\"type\":\"array\"},\"repetitions\":{\"maximum\":10000,\"minimum\":1,\"type\":\"integer\"},\"schema\":{\"const\":\"hepta.hia.agent.workload.v1\"},\"warmup_iterations\":{\"maximum\":100,\"minimum\":0,\"type\":\"integer\"}},\"required\":[\"schema\",\"cases\",\"warmup_iterations\",\"repetitions\"],\"type\":\"object\"}",
+      "encoding": "utf8",
+      "next_cursor": null
+    },
+    "status": "completed"
+  },
+  "schema": "hia-agent-worker-report-v1",
+  "tool": "hia_read",
+  "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+}

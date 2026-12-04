@@ -1,0 +1,96 @@
+{
+  "schema": "artifact-retirement-root-independent-source-review-v2",
+  "status": "SOURCE_ONLY_NO_REMAINING_STATIC_BLOCKER_IDENTIFIED_IN_REVIEWED_SCOPE",
+  "manifest_sha256": "0f73f9c0f761c817a58ab61089e04e5dd3d1132f944f1be7805a236f1b42286f",
+  "published_exact_parent": "72abf91c14dee2b36ff3eb4708c2e7141982e3f6",
+  "original_author_manifest_kept_unchanged": true,
+  "files": [
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/lib.rs",
+      "prefmt_sha256": "84f4a95a789487ce8258352b73920d5b9b4a41ececeae70d52862922bf5acf02",
+      "git_blob": "76a39d221b1a81a8cb63eac0fa39f33d6246d6f1",
+      "base_matches_published_witness_parent": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "prefmt_sha256": "698716231aac1517fe4b723627e2a5b931035cb535926014b8dc8d1745d3bb32",
+      "git_blob": "180ba7bcfd22b523f62058ef356b1444da4fe92c",
+      "base_matches_published_witness_parent": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_pft_sidecars.rs",
+      "prefmt_sha256": "35c8e62f7f1d31dee365ed1a5547a536e06f47418e95293b6373595dc6900c0a",
+      "git_blob": "37a1aaff24d7d49e3e8d2f82eef4438518f1413b",
+      "base_matches_published_witness_parent": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+      "prefmt_sha256": "e6ce221a196b6342943bc0a8208d4549d26ad5ec15542e42387f0d0ba3d7538a",
+      "git_blob": "958c0806ba4e5c9cdb7730a9a04ccebb9f6ca81a",
+      "base_matches_published_witness_parent": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_pending_retirement.rs",
+      "prefmt_sha256": "0ab765c644994d8949cc09a624c5b09ea9fbcf2dedb05619672a0ffcc1114c95",
+      "git_blob": "5b5e4658f151298c91693c281a4e6e836297a444",
+      "base_matches_published_witness_parent": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service_retirement.rs",
+      "prefmt_sha256": "c830cb4566a2647b780ea8d029707686c0253ff71bffc473ed2bd86c9ed52075",
+      "git_blob": "7b16b0d374c7cfffe145c74bbd0ac5ad870c5730",
+      "base_matches_published_witness_parent": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs",
+      "prefmt_sha256": "8f6de034e8e07a23dc72e50745452d115c1f465fa11de7f28aa0960c6f36d4e8",
+      "git_blob": "797e01c703d0d42d6dd3430c09d0898e7ca3e7ac",
+      "base_matches_published_witness_parent": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_pending_retirement_tests.rs",
+      "prefmt_sha256": "5b976e7a220fb54cff8d130ba832608ce2b657fbd32fdb4a54f157dddf417cc2",
+      "git_blob": "6f12a278cbf7e0329f060d406c4d2e9779e4ca68",
+      "base_matches_published_witness_parent": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/pft_parameter_shards_publication_tests.rs",
+      "prefmt_sha256": "781a485883e8d940098b8f6c51700a58b22ebafcfec1183dfb1f7eae7945472e",
+      "git_blob": "432474f21be0784f7808813cf2e808e42da734cd",
+      "base_matches_published_witness_parent": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_pending_retirement_pft_tests.rs",
+      "prefmt_sha256": "5d6a08bb273cbf069390323d6954b812799526e7eab93c588cb622668b2c0d0b",
+      "git_blob": "2fb4d5abf5d8d97b6c20b0e783bc69fbba7ec772",
+      "base_matches_published_witness_parent": true
+    }
+  ],
+  "all_backup_members_verified": 22,
+  "v1_counterexample": "Direct canonical create+write could leave an undecodable partial retired record after interruption. V1 retained as unresolved.",
+  "v2_resolution": "Same-directory disposable regular staging, full write and fsync, atomic create-only hard link, cleanup and directory fsync; original and existing exact record always resynced before releasing fence.",
+  "reviewed_boundaries": [
+    "Current signed head must still be exact predecessor before initial retirement; do not infer this from lagging phase.",
+    "Actual withdrawal prefix strictly advanced; cold reconcile retains old identity and requires actual supplied prefix.",
+    "Original lifetime OS writer fence and exclusive mutable Host borrow cover check/write/readback.",
+    "Known retired operations rejected before any ordinary/PFT effect; retained typed sidecar guard cannot reopen them.",
+    "Partial or different canonical records refuse unchanged; only non-authoritative regular temporary names are unlinked.",
+    "Cleanup/sync/readback failure leaves service recovery fence; explicit exact retry is required.",
+    "Unsupported non-Unix profile refuses; no overwriting rename fallback on unsupported filesystems.",
+    "All newly defined normal and child-only tests read as source; actual parent owns child lifecycle."
+  ],
+  "test_source_review": {
+    "new_normal_functions": 9,
+    "new_child_only_ignored_functions": 1,
+    "executed_by_this_review": 0,
+    "native_qualification": false
+  },
+  "limits": [
+    "No native test, formatter, power-loss injection or deployment performed by this review.",
+    "Assumes original exclusive owner filesystem contract; no defense claimed against an external actor replacing locked inodes or raw store bytes.",
+    "Historical owner trust/lease fields are retained metadata, not new authority or a license to migrate to an unrelated store.",
+    "B2 already-CURRENT unacknowledged recovery remains open and cannot be retired as unpublished.",
+    "Public error enum external consumer review is separate; no whole-workspace build claim."
+  ],
+  "reviewable_change_scope": "The complete recovery state transition and all ordinary/PFT effect guards form one coherent change; the 973+/2\u2212 preformat scope is recorded without hiding or compressing assertions."
+}

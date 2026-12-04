@@ -1,0 +1,206 @@
+{
+  "actual_dependency_local_roots": [
+    "codex-rs/async-utils",
+    "codex-rs/execpolicy",
+    "codex-rs/ext/items",
+    "codex-rs/file-system",
+    "codex-rs/git-utils",
+    "codex-rs/hepta-cognitive-read",
+    "codex-rs/hepta-cognitive-types",
+    "codex-rs/hepta-contracts",
+    "codex-rs/hepta-kg",
+    "codex-rs/hepta-memory",
+    "codex-rs/hepta-memory-federation",
+    "codex-rs/hepta-memory-retrieval",
+    "codex-rs/hepta-operations",
+    "codex-rs/hepta-paths",
+    "codex-rs/hepta-prompt-registry",
+    "codex-rs/hepta-types",
+    "codex-rs/history",
+    "codex-rs/http-client",
+    "codex-rs/network-proxy",
+    "codex-rs/protocol",
+    "codex-rs/state",
+    "codex-rs/third_party/curve25519-dalek-4.1.3",
+    "codex-rs/third_party/getrandom-0.2.17",
+    "codex-rs/third_party/pagable-0.4.2-postcard-std",
+    "codex-rs/third_party/rama-crypto-0.3.0-time-backport",
+    "codex-rs/third_party/sqlx-sqlite-0.9.0",
+    "codex-rs/third_party/starlark-0.14.2-blake3-backport",
+    "codex-rs/utils/absolute-path",
+    "codex-rs/utils/cache",
+    "codex-rs/utils/home-dir",
+    "codex-rs/utils/image",
+    "codex-rs/utils/path-uri",
+    "codex-rs/utils/pty",
+    "codex-rs/utils/redacted-string",
+    "codex-rs/utils/rustls-provider",
+    "codex-rs/utils/string",
+    "codex-rs/utils/time"
+  ],
+  "automatic_continuation": false,
+  "cgroup_after": {
+    "cpu.stat": "usage_usec 213760827\nuser_usec 192860227\nsystem_usec 20900600\nnice_usec 194368000\ncore_sched.force_idle_usec 0\nnr_periods 2153\nnr_throttled 2085\nthrottled_usec 218546559\nnr_bursts 0\nburst_usec 0",
+    "memory.current": "1056391168",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.peak": "2326228992"
+  },
+  "cgroup_before": {
+    "cpu.stat": "usage_usec 1485914\nuser_usec 1300925\nsystem_usec 184989\nnice_usec 1301000\ncore_sched.force_idle_usec 0\nnr_periods 15\nnr_throttled 3\nthrottled_usec 2941\nnr_bursts 0\nburst_usec 0",
+    "memory.current": "30851072",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.peak": "36020224"
+  },
+  "changed": [],
+  "child_system_cpu_seconds_delta": 20.5093,
+  "child_user_cpu_seconds_delta": 189.97399099999998,
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-memory",
+    "--offline",
+    "--test-threads",
+    "2",
+    "--status-level",
+    "skip"
+  ],
+  "command_deadline_seconds": 600,
+  "cwd": "/home/qian-qi/hepta-memory-readback-replay-native-3f50-source/codex-rs",
+  "dependency_preflight_receipt_sha256": "4b9f56fd045fab752e45794cb9886a494da4e8d7ab4e941140932b5b6cc8bda5",
+  "dependency_resolution_identity_count": 223,
+  "dependency_scope_evidence": "Successful same-source selected-target Memory Cargo tree is retained verbatim; actual local roots must be a subset of the complete source roots. The static all-target upper bound and metadata-only discovery inputs remain separately identified, and dependency-resolution configuration is unchanged.",
+  "derived_baseline_commit": "2de3b5aa2f05ebd3f9741e0f5555398e5f65f7ca",
+  "distinct_pass_names": [],
+  "elapsed_seconds": 212.41290178708732,
+  "environment": {
+    "CARGO_BUILD_BUILD_DIR": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_BUILD_TARGET": null,
+    "CARGO_BUILD_TARGET_DIR": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": null,
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+    "CODEX_BUILD_SOURCE_DIRTY": null,
+    "CODEX_BWRAP_SOURCE_DIR": null,
+    "CODEX_RELEASE_SOURCE_SHA": null,
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.elan/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/opt/gradle/current/bin:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/opt/android-sdk/build-tools/35.0.1:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTFLAGS": null,
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "RUSTY_V8_ARCHIVE": null,
+    "RUSTY_V8_SRC_BINDING_PATH": null,
+    "STABLE_GIT_COMMIT": null,
+    "V8_FROM_SOURCE": null
+  },
+  "exit_code": 101,
+  "expected_required_test_functions": [
+    "cold_replay_withdrawal_preserves_cas_and_rejects_foreign_owner",
+    "expired_workspace_policy_can_be_withdrawn_cold_with_exact_scope",
+    "historical_successor_read_does_not_reauthorize_prepared_write_or_cross_lease",
+    "immutable_marker_rejects_changes_and_corrupt_binding_is_not_repaired",
+    "marker_insert_failure_rolls_back_domain_journal_and_allows_explicit_retry",
+    "matching_domain_generic_terminal_and_legacy_upgrade_remain_unproven",
+    "pending_or_forged_terminal_marker_cannot_substitute_for_the_domain_commit",
+    "prepared_readback_survives_response_loss_reopen_and_historical_head_change",
+    "query_binding_and_current_authority_fail_closed_without_another_write",
+    "replay_control_cannot_withdraw_recall"
+  ],
+  "full_suite_summary_counts": null,
+  "host_capacity_before": {
+    "affinity_cpus": 48,
+    "interpretation": "Read-only capacity observation, not reserved memory or exclusive CPU capacity; native cgroup remains capped at 1 CPU and 4 GiB.",
+    "logical_cpus": 48,
+    "mem_available_bytes": 79160623104,
+    "required_host_logical_cpus": 2,
+    "required_mem_available_bytes": 6442450944
+  },
+  "inputs_after": 3695,
+  "inputs_after_sha256": "9e69b06b4229e8da8872a1e22895012fef83fbb7807cabbedf26735244812fbc",
+  "inputs_before": 3695,
+  "inputs_before_sha256": "9e69b06b4229e8da8872a1e22895012fef83fbb7807cabbedf26735244812fbc",
+  "log_sha256": {
+    "stderr.log": "2af7fb55e7d541eff9f071a4effa293898141cf43f97c8ac2263aa04a6f6f5d9",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed_precompile_io_stop": null,
+  "observed_required_pass_functions": [],
+  "observed_skipped_names": [],
+  "owned_unit_lifecycle": {
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a23fd6eed5-e37d-8370.service",
+    "KillMode": "control-group",
+    "SendSIGKILL": "yes"
+  },
+  "packet_sha256": "9a205e94df76f410e1a4ee0373b25214ff21f3a7d8bcf702f9b81f8341c30d2d",
+  "phase": "test-memory-default",
+  "qualification_scope": "Complete default Memory package on the combined 14-file source: ten new functions must PASS, and exactly five original ignored entries remain named SKIP. This is not an all-ignored or capacity benchmark claim.",
+  "qualification_script_sha256": {
+    "native_common.py": "fa1b7abb896c09edce3938949ac20549a20ee86866e1b46c066e75036fdb93a1",
+    "native_runner.py": "56560c0b7584f0cae0f58f5c6c7f9fda5904c2ed3763dc82f6c86fc3e6bc2650",
+    "prepare_source.py": "27827b88b4ca89d0b24066488f4fa88f79a52039f95d1c879553d113d5008f7b",
+    "transition.py": "b9024bfeabb173abb81fa89130949c1ce3856746cc4e990394f81ba346c21899",
+    "wait_control.py": "9d706b41865a7673c89812b9c0ad574b8695407107ad9d9854fe810cdf1c29e0"
+  },
+  "remaining_owned_processes_after_command": [],
+  "repository_input_scope": "Combined-source package qualification. Original ignored benchmark/child contracts are preserved, no default capacity or retrieval benchmark claimed, no separate candidate-stage qualification.",
+  "required_tests_verified": false,
+  "resource_limits": {
+    "effective_cpus_upper_bound": 1.0,
+    "effective_memory_bytes_upper_bound": 4294967296,
+    "leaf": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a23fd6eed5-e37d-8370.service",
+    "limits": [
+      {
+        "cpu.max": "100000 100000",
+        "memory.max": "4294967296",
+        "memory.swap.max": "max",
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a23fd6eed5-e37d-8370.service"
+      },
+      {
+        "cpu.max": "max 100000",
+        "memory.max": "max",
+        "memory.swap.max": "max",
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice"
+      },
+      {
+        "cpu.max": "max 100000",
+        "memory.max": "max",
+        "memory.swap.max": "max",
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service"
+      },
+      {
+        "cpu.max": "max 100000",
+        "memory.max": "max",
+        "memory.swap.max": "max",
+        "path": "/sys/fs/cgroup/user.slice/user-1000.slice"
+      },
+      {
+        "cpu.max": "max 100000",
+        "memory.max": "max",
+        "memory.swap.max": "max",
+        "path": "/sys/fs/cgroup/user.slice"
+      },
+      {
+        "path": "/sys/fs/cgroup"
+      }
+    ]
+  },
+  "retained_seed_repository_closure_digest": "f49ea4c2e629477dfa1a25f14e13887332dfe3ec9f310bcacd68923a184f5347",
+  "reviewed_source_commit": null,
+  "reviewed_source_freeze_sha256": "ad08755fe14089057493bfa96305caf81a5e7c49b8565ef78fd1a07ed42816bc",
+  "reviewed_source_tree": null,
+  "schema": "hepta.native-command-receipt.v1",
+  "source_change_policy_passed": true,
+  "static_source_plan_sha256": "7c209c251c6316eb8d65a387de7426f1cd350c05a9d19e7a45673524da1e7eb1",
+  "termination_grace_seconds": 10,
+  "timed_out": false,
+  "tools": {
+    "cargo --version": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+    "cargo nextest --version": "cargo-nextest 0.9.137 (75ddba7e9 2026-05-26)\nrelease: 0.9.137\ncommit-hash: 75ddba7e911b44c5c0700dac0415d824403de9bd\ncommit-date: 2026-05-26\nhost: x86_64-unknown-linux-gnu\n",
+    "just --version": "just 1.51.0\n",
+    "rustc --version --verbose": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n"
+  },
+  "upstream_head_claimed": false,
+  "upstream_reference": "494689d10dde0883f9140b9ed6c42f1c97833fac"
+}

@@ -1,0 +1,280 @@
+{
+  "actual_dependency_query": {
+    "command": [
+      "cargo",
+      "tree",
+      "-p",
+      "codex-hepta-learning-artifacts",
+      "--offline",
+      "--locked",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "--prefix",
+      "none",
+      "--format",
+      "{p} features={f}",
+      "--edges",
+      "normal,build,dev"
+    ],
+    "elapsed_seconds": 0.9683774029836059,
+    "local_package_roots": [
+      "codex-rs/hepta-learning-artifacts",
+      "codex-rs/hepta-types",
+      "codex-rs/third_party/curve25519-dalek-4.1.3"
+    ],
+    "receipt_sha256": "bb4f6eee6fe6fe391daa738ff7411ebb827931bb6123aefddbbd955c4c831c3e"
+  },
+  "all_six_original_command_cgroup_cpu_seconds": 72.644446,
+  "all_six_original_command_wall_seconds": 76.18534852587618,
+  "candidate_files": {
+    "codex-rs/hepta-learning-artifacts/src/owner_host.rs": {
+      "git_blob": "870021eb8edf82fd425df3298506fb08dee10f07",
+      "git_mode": "100644",
+      "sha256": "7afeb3b5b02cb6482703229543a6a21ac35203695e679ccd4422c87a718f0953",
+      "size": 85147
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_host_witness_preflight_tests.rs": {
+      "git_blob": "b456d4594bd6e06f391dbe96ae77ad88b7ccf91d",
+      "git_mode": "100644",
+      "sha256": "1a5fd3d0cb358414963c6c0dfc2fde67dd4c10ac72a62506df6d65ec34969faa",
+      "size": 10019
+    }
+  },
+  "final_source_equal_to_tested_source": true,
+  "input_canonical_sha256": "5bdf3c4ebcd06e8c520904d239f79083f9870da7db49fcaddb42501e451bf6ac",
+  "input_count": 2318,
+  "limitations": [
+    "The first test failed with E0583 before running tests because the preparation omitted the full local curve25519 patch source. The actual query and corrected input extension are separately retained.",
+    "All three actual local dependency roots are complete; remaining package targets are metadata-only. This does not qualify the whole workspace.",
+    "This is artifact-owner consistency qualification, with no worker, teacher, consensus, cross-user learning or foundation-model capability claim.",
+    "Wall time is measured command cost in this shared-host/cache state, not a training speed benchmark."
+  ],
+  "no_model_or_teacher_call": true,
+  "no_target_cache_copy": true,
+  "packaging_seconds_before_archive": 1.5825453461147845,
+  "peak_memory_bytes": 559325184,
+  "resource_limit_cpu": 1,
+  "resource_limit_memory_bytes": 4294967296,
+  "retained_v1_phases": [
+    {
+      "cgroup_cpu_seconds": 1.039226,
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "53d6a5b78e8415b065671b231810ea5d59ae110f"
+      ],
+      "elapsed_seconds": 0.4019437120296061,
+      "exit_code": 0,
+      "log_sha256": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "peak_memory_bytes": 58429440,
+      "phase": "fmt-initial",
+      "receipt_sha256": "8fa1cc2e6668fbbbf03e38974ab79d7fb591a4b7fd2d0f3da9c75a0ced0c1223",
+      "run_directory": "01-fmt-initial",
+      "source_digest": "b50e29f7d6caa2b59806ae1d55898c1e989127fbf40b97b6e5fe266d02d089b7"
+    },
+    {
+      "cgroup_cpu_seconds": 15.427441,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--status-level",
+        "skip"
+      ],
+      "elapsed_seconds": 15.673340677982196,
+      "exit_code": 101,
+      "log_sha256": {
+        "stderr.log": "a07cc4e6303699a25efcf9c624be505e59491c61d6a4fbe789aa15e6e5a36215",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "peak_memory_bytes": 558362624,
+      "phase": "test-learning-artifacts",
+      "receipt_sha256": "ad904898fd4b1f9766babaad70ade090177f7015029a78233c4356edb3a5e11c",
+      "run_directory": "02-test-learning-artifacts",
+      "source_digest": "b50e29f7d6caa2b59806ae1d55898c1e989127fbf40b97b6e5fe266d02d089b7"
+    }
+  ],
+  "schema": "artifact-witness-native-qualification-summary-v1",
+  "scope": "Original complete default learning-artifacts package. All three local dependency roots from the successful same-source Linux Cargo tree have complete fixed-source inputs. The two candidate files are unchanged; dependency manifests/lock/configuration used by the actual tree are unchanged. Two original child-only entries remain named SKIP and their real parent tests must PASS. No whole-workspace, model or worker qualification claim.",
+  "source_extension": {
+    "actual_dependency_receipt_sha256": "bb4f6eee6fe6fe391daa738ff7411ebb827931bb6123aefddbbd955c4c831c3e",
+    "actual_dependency_stdout_sha256": "31f3d9130fd161b1e405360f8871b94ebe3716e6e37e8c4615621e7ad572b707",
+    "added_root": [
+      "codex-rs/third_party/curve25519-dalek-4.1.3"
+    ],
+    "after_count": 2318,
+    "after_digest": "5bdf3c4ebcd06e8c520904d239f79083f9870da7db49fcaddb42501e451bf6ac",
+    "before_count": 2262,
+    "before_digest": "b50e29f7d6caa2b59806ae1d55898c1e989127fbf40b97b6e5fe266d02d089b7",
+    "candidate_files_unchanged": {
+      "codex-rs/hepta-learning-artifacts/src/owner_host.rs": {
+        "git_blob": "870021eb8edf82fd425df3298506fb08dee10f07",
+        "git_mode": "100644",
+        "sha256": "7afeb3b5b02cb6482703229543a6a21ac35203695e679ccd4422c87a718f0953",
+        "size": 85147
+      },
+      "codex-rs/hepta-learning-artifacts/src/owner_host_witness_preflight_tests.rs": {
+        "git_blob": "b456d4594bd6e06f391dbe96ae77ad88b7ccf91d",
+        "git_mode": "100644",
+        "sha256": "1a5fd3d0cb358414963c6c0dfc2fde67dd4c10ac72a62506df6d65ec34969faa",
+        "size": 10019
+      }
+    },
+    "complete_root_file_count": 60,
+    "control": "/home/qian-qi/hepta-artifact-witness-native-3f50-control-v2",
+    "controller_sha256": "f7e527f31e9bd34cf3040f65fe90e13770c952076d4430194c385b8e4da6944c",
+    "controls": {
+      "native_common.py": {
+        "bytes": 6351,
+        "sha256": "8d5db75412f6cde259a434666805b4dfa2f06de0f40fd44716ffb486d070f6e1"
+      },
+      "native_runner.py": {
+        "bytes": 16936,
+        "sha256": "8bbdb6d436d4859d58fceb21268124464c877e57340453686bb030bb51c6cfcf"
+      },
+      "transition.py": {
+        "bytes": 2427,
+        "sha256": "b9024bfeabb173abb81fa89130949c1ce3856746cc4e990394f81ba346c21899"
+      },
+      "wait_control.py": {
+        "bytes": 6028,
+        "sha256": "5cfd4300fffbdaf5258cf4aac5f01c413d66ac09edacbf5ccbce6425d5bc5eb5"
+      }
+    },
+    "dependency_resolution_inputs_unchanged": 223,
+    "derived_baseline": "dc5a8fd84cc9297eeda695b1f44340a995159ab8",
+    "derived_baseline_tree": "099ddf542a60f8c7a2ea8b46a589b5e51f7d6bec",
+    "elapsed_seconds": 1.9286984479986131,
+    "native_packet_bytes": 202285,
+    "native_packet_sha256": "c290c26222210525420d73799105f8f4214fd7f67c7ab704963be14bd4eddfd5",
+    "native_tests_run": false,
+    "new_bytes": 1157353,
+    "new_files": 56,
+    "no_target_copy": true,
+    "old_baseline": "53d6a5b78e8415b065671b231810ea5d59ae110f",
+    "old_control": "/home/qian-qi/hepta-artifact-witness-native-3f50-control-v1",
+    "old_packet_sha256": "589a081609cdc01b2b6530d4a8cdde4c5baf7c3bd18bc8ebe9413c384b6fcde0",
+    "schema": "artifact-witness-actual-graph-source-extension-v2",
+    "source": "/home/qian-qi/hepta-artifact-witness-native-3f50-source"
+  },
+  "status": "COMPLETE_DEFAULT_PACKAGE_QUALIFIED",
+  "successful_v2_command_wall_seconds": 60.11006413586438,
+  "successful_v2_phases": [
+    {
+      "cgroup_cpu_seconds": 1.070041,
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "dc5a8fd84cc9297eeda695b1f44340a995159ab8"
+      ],
+      "elapsed_seconds": 0.4017714748624712,
+      "exit_code": 0,
+      "log_sha256": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "peak_memory_bytes": 84647936,
+      "phase": "fmt-initial",
+      "receipt_sha256": "1fd0a0f51ed5f932aa0c86c76cdb856753852ae27c51d1461b59b5966c843467",
+      "run_directory": "05-fmt-initial-complete-deps",
+      "source_digest": "5bdf3c4ebcd06e8c520904d239f79083f9870da7db49fcaddb42501e451bf6ac"
+    },
+    {
+      "cgroup_cpu_seconds": 42.684828,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--status-level",
+        "skip"
+      ],
+      "elapsed_seconds": 47.89801891311072,
+      "exit_code": 0,
+      "log_sha256": {
+        "stderr.log": "0422134a86e570e37689189da3a7e1690d745accefb3ca7452b5f61cab57229c",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "peak_memory_bytes": 559325184,
+      "phase": "test-learning-artifacts",
+      "receipt_sha256": "c87a1d1cc80d975cb5852418c904cbaf806f5cb5e25c8983264b7ba725e7b516",
+      "run_directory": "06-test-learning-artifacts-complete-deps",
+      "source_digest": "5bdf3c4ebcd06e8c520904d239f79083f9870da7db49fcaddb42501e451bf6ac"
+    },
+    {
+      "cgroup_cpu_seconds": 11.35923,
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--offline"
+      ],
+      "elapsed_seconds": 11.408731521107256,
+      "exit_code": 0,
+      "log_sha256": {
+        "stderr.log": "5f4e76c93daae8b3fb6415fbe3bf78a36121f27804d6129e365ff37289bd61bb",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "peak_memory_bytes": 504098816,
+      "phase": "fix",
+      "receipt_sha256": "002fa100d327ad8242523d2d1c5b107841eacef4307a8793357cdd442c707ada",
+      "run_directory": "07-fix-complete-deps",
+      "source_digest": "5bdf3c4ebcd06e8c520904d239f79083f9870da7db49fcaddb42501e451bf6ac"
+    },
+    {
+      "cgroup_cpu_seconds": 1.06368,
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "dc5a8fd84cc9297eeda695b1f44340a995159ab8"
+      ],
+      "elapsed_seconds": 0.40154222678393126,
+      "exit_code": 0,
+      "log_sha256": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "peak_memory_bytes": 50270208,
+      "phase": "fmt-final",
+      "receipt_sha256": "e5f4bedaa7c8161e5f2b65f048ad23a6cbf49b48a6d84fb736c5b0ed789094c8",
+      "run_directory": "08-fmt-final-complete-deps",
+      "source_digest": "5bdf3c4ebcd06e8c520904d239f79083f9870da7db49fcaddb42501e451bf6ac"
+    }
+  ],
+  "test": {
+    "distinct_pass_names": 170,
+    "named_skipped_children": [
+      "owner_host::tests::owner_host_process_fault_worker",
+      "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_cold_worker"
+    ],
+    "pass": 170,
+    "required_changed_functions": [
+      "owner_witness_current_before_checkpoint_failure_reconciles_exactly",
+      "owner_witness_io_failure_keeps_the_original_transaction_phase",
+      "owner_witness_rejects_advanced_withdrawal_before_any_store_write",
+      "owner_witness_rejects_validly_signed_receipt_mismatches_before_writes"
+    ],
+    "required_parent_functions": [
+      "owner_host_process_kill_reopen_matrix",
+      "owner_sharded_ack_is_rechecked_in_a_fresh_process"
+    ],
+    "run": 170,
+    "skip": 2,
+    "skip_contract": "Two original child-only ignored entrypoints are executed by their successful parent harnesses; neither is claimed as a standalone PASS."
+  },
+  "tests_rerun_after_fix_fmt": false
+}

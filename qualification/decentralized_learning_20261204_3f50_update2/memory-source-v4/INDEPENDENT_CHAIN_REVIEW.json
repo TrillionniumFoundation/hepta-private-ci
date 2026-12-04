@@ -1,0 +1,184 @@
+{
+  "schema": "hepta-independent-source-review-v1",
+  "reviewer": "chain_audit",
+  "status": "SOURCE_ONLY_NO_REMAINING_STATIC_BLOCKER_IDENTIFIED",
+  "base_commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "input_manifest": {
+    "path": "/workspace/scratch/3f50abfcc071/production-cognitive-readback-independent-chain-review-v4/SOURCE_IDENTITIES.json",
+    "size": 11504,
+    "sha256": "77499048121e361b3aa1bd7402220ec46f63a8463851335b62ffeb01ca683a1d"
+  },
+  "delta": {
+    "path": "/workspace/scratch/3f50abfcc071/production-cognitive-readback-independent-chain-review-v4/V3_TO_V4.patch",
+    "size": 27955,
+    "sha256": "0c9b3a5958517a969f8fe5d49311926fad4c2b2cc295f7865654f04e5e01c7e4"
+  },
+  "notes": {
+    "path": "/workspace/scratch/3f50abfcc071/production-cognitive-readback-independent-chain-review-v4/IMPLEMENTATION_NOTES.md",
+    "size": 6363,
+    "sha256": "8cfa2f877f972b54ea582bb6cb91b1e7727d02cf872efcadb7c588318cb2d73d"
+  },
+  "independent_reconstruction": {
+    "method": "Apply V3_TO_V4.patch to independently recovered exact V3 sources plus fixed-main cognitive_store.rs; verify all eleven actual source bytes against manifest.",
+    "files": [
+      {
+        "path": "codex-rs/hepta-memory/migrations/0016_atomic_semantic_commits.sql",
+        "size": 2546,
+        "sha256": "f335c0b42a578dc00407e7eea7e3a9760501374ea1e0fd7ab0232d62e0f26f99",
+        "git_blob": "b1186c6721b1ab1bbe52058c5519e09f169a0f0c"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+        "size": 45473,
+        "sha256": "2c6ec872f8fc8ceb6333ffa56e6831c13424a29acab448d667da2246d82df57e",
+        "git_blob": "f819d307afb77604cd2a4e62d316c86e3cd2943a"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+        "size": 71173,
+        "sha256": "4c81230210426e84293efbdfbfa5bff5918b261b3998298c41016749c585704f",
+        "git_blob": "2db8e1209ae25bd52a1c1158d4a329f758951efa"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/lib.rs",
+        "size": 24568,
+        "sha256": "c06d1d644782c01d8ce96bbcffa615c82cfebdfcf8825ca6b8fb2a700f3d85c5",
+        "git_blob": "e1c5f3c9a9ca8973558aa90170d7833496f1909b"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+        "size": 207147,
+        "sha256": "c66248752686f676050d8b584907b87b28d3886e72021ea8ad2ff60620023797",
+        "git_blob": "4320a024652d6c82c050fd104aa6891883d2bcf5"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/local_lease_outbox_readback.rs",
+        "size": 2971,
+        "sha256": "ca663c71dd299578f06babbeb6316c06fdad0d20c5b9fef2cc39c0c6d8fb53a9",
+        "git_blob": "8de95afbff390107223e176334804799a192212d"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/production_cognitive_marker.rs",
+        "size": 4229,
+        "sha256": "1e473531c3f5996ddb599f34df7efb1a065c05211f1f1bce645c5a23a6052b73",
+        "git_blob": "c6279cb75d3d1226e6ff14957fa0d2caf3e333ab"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/production_cognitive_marker_tests.rs",
+        "size": 9769,
+        "sha256": "5e6fc4e00392428b95da6e202117b7eb2746f72515fd722d2d323f949e39f0f0",
+        "git_blob": "82146c47e165ea909049da2a4273717334804daa"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/production_cognitive_readback.rs",
+        "size": 14655,
+        "sha256": "d8feae61ced702b65f3c0fc2c10bedb3fcb748e0113ecf814cf1c37d1ccc58b9",
+        "git_blob": "f399107d058a48d84a1cae5ef3560b8a6afb55f2"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/production_cognitive_readback_tests.rs",
+        "size": 13176,
+        "sha256": "48ef8b373e1fef88680f19a1bdafd467691a6302568f8faaa7c6a50fb7266320",
+        "git_blob": "223142b586e01ce3709740e38c573dcda15ebb5e"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/production_writer.rs",
+        "size": 157183,
+        "sha256": "7f98fabf8c00a8ee9c0ca5f5c2c5075541a660296aa257653b5fea9e71f28d41",
+        "git_blob": "835b0ec61f45daa9b250a080b007fa7ede97f413"
+      }
+    ],
+    "all_matched": true
+  },
+  "preserved_prior_finding": {
+    "v3_review_path": "/workspace/scratch/3f50abfcc071/production-cognitive-readback-independent-chain-review-v1/REVIEW.json",
+    "v3_review_sha256": "2acbf4bc04f1bcdc55bcb603df477120831c98da08358ced18cc4d6eaccd8bba",
+    "status": "SOURCE_ONLY_OPEN_ATOMIC_PROVENANCE_COUNTEREXAMPLE",
+    "superseded_claim": "Journal adjacency plus matching real domain rows cannot prove a common commit. V3 remains unchanged."
+  },
+  "checks": [
+    {
+      "name": "unique_production_marker_insertion",
+      "result": "source_checked",
+      "evidence": [
+        "src/production_writer.rs::ProductionCognitiveMutationCapability::finish_prepared_mutation",
+        "src/production_cognitive_marker.rs::insert_in_transaction"
+      ],
+      "finding": "The only new production INSERT is private, after original apply_in_transaction and original full receipt digest construction; remember/correct/forget pass the same BEGIN IMMEDIATE transaction used for domain rows and terminal then commit outside finish. Public generic writer and LocalLeaseOutbox methods use fixed existing table operations and cannot insert this marker."
+    },
+    {
+      "name": "complete_receipt_reconstruction",
+      "result": "source_checked",
+      "evidence": [
+        "src/production_cognitive_readback.rs::read_remember_readback",
+        "src/production_cognitive_marker.rs::verify_in_transaction",
+        "src/production_writer.rs::production_cognitive_receipt_digest"
+      ],
+      "finding": "Historical query owner/lease/generation/input/grant/epochs are bound through original intent/operation and receipt digest; immutable memory/source/projection rows reconstruct original write. All fifteen marker fields are compared and full original receipt digest is recomputed without changing the hash domain. Returned compact ACK grants no Replay or mutation authority."
+    },
+    {
+      "name": "journal_integrity_and_current_authority",
+      "result": "source_checked",
+      "evidence": [
+        "src/local_lease_outbox_readback.rs::read_committed_occurrence_in_transaction",
+        "src/local_lease_outbox.rs::find_transition",
+        "src/local_lease_outbox.rs::current_outcome",
+        "src/local_lease_outbox.rs::verify_occurrence_pair_incremental",
+        "src/local_lease_outbox.rs::ensure_occurrence_readable",
+        "src/production_writer.rs::remember_prepared"
+      ],
+      "finding": "Existing checked event/outbox hashes, owner checks, paired binding, legal outcome and current/historical fence rules remain used. New adjacency is supplementary, not proof alone. prepare/remember both retain original current-authority checks and immutable writer generation/input comparison; this is not a claim of cross-store atomic grant validity."
+    },
+    {
+      "name": "schema_foreign_keys_and_oracle",
+      "result": "source_checked",
+      "evidence": [
+        "migrations/0016_atomic_semantic_commits.sql",
+        "original/migrations/0001_cognitive_plane.sql",
+        "original/migrations/0003_cognitive_kg_revision_facts.sql",
+        "original/migrations/0005_local_lease_outbox.sql",
+        "src/cognitive_store.rs::REQUIRED_SCHEMA_OBJECTS"
+      ],
+      "finding": "All referenced composite columns match existing UNIQUE/PRIMARY KEY definitions. New table and two immutable triggers are included in existing schema inventory/oracle. Previous migrations and meta version are unchanged. The author actual SQL oracle construction is recorded separately, not rerun or promoted to Rust qualification."
+    },
+    {
+      "name": "public_bypass_and_legacy_boundary",
+      "result": "source_checked",
+      "finding": "A real domain mutation followed by the public generic admission/apply sequence cannot manufacture the private marker. Matching historical rows without a marker return UnprovenHistoricalCommit, not None or a capability. Ordinary migration leaves markers empty; no backfill. Raw SQL/file rewrite is explicitly outside this API provenance boundary."
+    },
+    {
+      "name": "rollback_and_recovery_tests",
+      "result": "authored_tests_reviewed_not_executed",
+      "finding": "Seven authored real SQLite tests are present: four preserved readback controls and three marker controls. BEFORE INSERT ABORT exercises domain/journal/projection rollback; fault trigger is removed before comparing schema-inclusive recovery anchor. Matching-domain/legacy tests preserve absence of proof. Restored-schema raw tamper is rejected without repair. Legacy fixture is authored old schema, not execution of old binary."
+    },
+    {
+      "name": "strict_recovery_compatibility",
+      "result": "source_checked",
+      "evidence": [
+        "original/src/cognitive_store.rs::open_with_recovery",
+        "original/src/cognitive_store.rs::verify_migration_ledger",
+        "IMPLEMENTATION_NOTES.md"
+      ],
+      "finding": "Strict recovery performs no migrations and requires compiled schema plus independently expected whole-store anchor. Compiled v16 cannot silently recover an old v15 anchor; legitimate owner upgrade/re-anchoring remains required. Older binaries fail closed on new ledger. Notes state this boundary explicitly."
+    },
+    {
+      "name": "static_rust_interfaces",
+      "result": "source_checked",
+      "finding": "Private parent/child visibility and original error conversions are available; original mutation error enum is unchanged; separate readback error/future exports and all trait/impl uses agree. No compilation performed."
+    }
+  ],
+  "executed": {
+    "rust_formatter": false,
+    "cargo": false,
+    "native_tests": false,
+    "sqlite_schema_check": false,
+    "models": false,
+    "source_modified": false
+  },
+  "remaining": [
+    "Original formatter and full actual Memory package qualification with meaningful original ignore/parent contracts.",
+    "Combined Replay withdrawal A and readback V4 exact source identity must be separately bound.",
+    "No installed ordinary-session writer/Replay/train-row/Cell-model authority is established by this component.",
+    "No arbitrary-database-rewrite attestation or trusted-owner upgrade protocol is introduced."
+  ]
+}

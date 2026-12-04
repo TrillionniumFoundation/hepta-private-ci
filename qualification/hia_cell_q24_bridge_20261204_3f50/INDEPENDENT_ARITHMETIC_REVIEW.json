@@ -1,0 +1,64 @@
+{
+  "files": {
+    "README.zh-CN.md": {
+      "git_blob": "16c558b69ae9132ac86c27738556add2ddc7a19d",
+      "sha256": "f7c41afe28f98bc6bd36b7c11e0e0509b6e20c1cd574c01a1dc4918e6d04db20",
+      "size": 5298
+    },
+    "REFERENCE_CHECK_RESULT.json": {
+      "git_blob": "41e53e224e88ab48748cdc95877667ab5c133d03",
+      "sha256": "5d0e9ef8daba66513bbe95ad88e2c1f9fcbd5223b0eb410edb2e755561b9d8b3",
+      "size": 1556
+    },
+    "check_q24_split.py": {
+      "git_blob": "206b40bce07e02bca4ce1fdc5ccb586e54821b3e",
+      "sha256": "9e2bd8d2201ac955f5efa67af92fe3aa8c224e1fc4f0025ec8a948c35c4bd7a0",
+      "size": 4859
+    },
+    "q24_split_reference.py": {
+      "git_blob": "95a1a731947becd7619e4b36a4cbe2e385c7f2b8",
+      "sha256": "de712cbfcd534f2959528568a9e7e18f0f4e4df25b94e3964b8aa0c0434d4fbf",
+      "size": 2416
+    },
+    "source/cell_head.rs": {
+      "git_blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+      "sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7",
+      "size": 11391
+    }
+  },
+  "limits": [
+    "Reviewed mathematical proof for the stated bounded affine input domain, not all Cell operators.",
+    "Did not re-run reference checks, Rust tests, HIA machine execution or benchmarks.",
+    "Finite raw-score checks do not establish output admission, model utility, compiler refinement or a speed advantage.",
+    "HIA actual signed shift/mask semantics are a declared prerequisite of this proof; this review did not re-audit the entire compiler."
+  ],
+  "original_gate_scope": {
+    "clarification_sent_to_author": "Explicitly name the uncertainty>=0 gate, threshold and action digest in addition to the symmetric output range; current generic statement to preserve original checks is not an algebraic error.",
+    "preserved_by_claim_only_not_new_runtime_execution": [
+      "encoder/head digest and generation binding",
+      "batch Cell membership and feature width",
+      "constructor parameter shape/range/digest",
+      "every output score [-M,M]",
+      "uncertainty >=0",
+      "abstain threshold and original action digest"
+    ]
+  },
+  "proof_checks": [
+    "For each legal product |p|<=2^54, floor(p/2^24) lies in [-2^30,2^30], including the negative boundary.",
+    "Arithmetic right shift and low24 mask give Euclidean quotient/remainder under the stated signed fixed-width HIA semantics.",
+    "For every prefix T=b+sum(q), |T|<=2^27+4096*2^30; 0<=R<=4096*(2^24-1), so checked i64 operations remain within range.",
+    "QF+r equals the original i128 numerator exactly; F<0 and r!=0 requires exactly one +1 to implement truncation toward zero.",
+    "The direct path bound includes worst-case bias*Q=2^51; d<=511 guarantees absolute prefix numerator strictly below2^63.",
+    "The1024-wide cancellation counterexample reaches+2^63 after512 legal positive products and returns final0; it refutes naive checked-i64 full-width accumulation.",
+    "The negative-half and nearest-even examples distinguish floor and nearest-even from the original signed truncating division."
+  ],
+  "reference_receipt_read": {
+    "checked_products": 182813,
+    "checked_rows": 3550,
+    "cpu_seconds": 0.24958662999999998,
+    "status": "PASS_BOUNDED_REFERENCE_CHECKS",
+    "wall_seconds": 0.2596915300018736
+  },
+  "schema": "hia-cell-q24-split-independent-source-proof-review-v1",
+  "status": "SOURCE_PROOF_REVIEW_NO_ALGEBRAIC_BLOCKER"
+}

@@ -1,0 +1,25 @@
+{
+  "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "complete": true,
+  "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+  "request_sha256": "3693779ea670b112ef198ebccf11ed2fe1ce6f10c545b162ac47bdc54001a178",
+  "response": {
+    "contract_version": "hepta.hia.agent-native.v1",
+    "request_id": "r-06ea6717471b09a97171d1d98abda4e278e2fb0b580528b9cfe0719d6dc178a2",
+    "result": {
+      "artifact": {
+        "id": "a-c36842f87f6b4e39bae4e4ae696f4d99",
+        "sha256": "d4a9b4f4db91f673c6ea7456600c7e326f9a9e9f6b76d084917d94d260a72894",
+        "uri": "hia://artifacts/8ceeb2b22b3c4dfa9d822f1eed5c3702"
+      },
+      "content": "{\"additionalProperties\":false,\"properties\":{\"allow_unchanged\":{\"type\":\"boolean\"},\"metric\":{\"enum\":[\"latency_ns\",\"artifact_bytes\"]},\"min_improvement_ratio\":{\"maximum\":1,\"minimum\":0,\"type\":\"number\"},\"require_net_benefit\":{\"type\":\"boolean\"},\"required_claims\":{\"contains\":{\"const\":\"core_admission\"},\"items\":{\"enum\":[\"core_admission\",\"behavior_equivalence\",\"lowering_refinement\",\"encoding_check\"]},\"maxItems\":4,\"minItems\":1,\"type\":\"array\",\"uniqueItems\":true},\"schema\":{\"const\":\"hepta.hia.agent.objective.v1\"}},\"required\":[\"schema\",\"metric\",\"required_claims\",\"allow_unchanged\",\"min_improvement_ratio\"],\"type\":\"object\"}",
+      "encoding": "utf8",
+      "next_cursor": null
+    },
+    "status": "completed"
+  },
+  "schema": "hia-agent-worker-report-v1",
+  "tool": "hia_read",
+  "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+}

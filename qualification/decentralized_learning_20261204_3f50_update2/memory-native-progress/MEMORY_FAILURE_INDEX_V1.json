@@ -1,0 +1,235 @@
+{
+  "schema": "memory-combined-real-native-failure-index-v1",
+  "status": "NOT_QUALIFIED_CURRENT_SOURCE_HAS_TWO_REAL_TEST_FAILURES",
+  "attempts": [
+    {
+      "job_id": "1a23fca66a3-e37d-828f",
+      "host": "desktop",
+      "run_directory": "03-test-memory-default",
+      "recipe_command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-memory",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--status-level",
+        "skip"
+      ],
+      "recipe_exit_code": 143,
+      "controller_exit_code": 1,
+      "observed_runtime_terminal_state": "failed",
+      "internal_command_timed_out": true,
+      "source_input_digest": "9e69b06b4229e8da8872a1e22895012fef83fbb7807cabbedf26735244812fbc",
+      "source_input_digest_after": "9e69b06b4229e8da8872a1e22895012fef83fbb7807cabbedf26735244812fbc",
+      "inputs": 3695,
+      "packet_sha256": "9a205e94df76f410e1a4ee0373b25214ff21f3a7d8bcf702f9b81f8341c30d2d",
+      "raw_summary_counts": null,
+      "observed_tests_run": 0,
+      "observed_pass": 0,
+      "observed_failed": 0,
+      "observed_skipped": null,
+      "tests_not_reached": true,
+      "wall_seconds": 600.1741798350122,
+      "cgroup_cpu_seconds": 601.279617,
+      "peak_memory_bytes": 3565752320,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "remaining_owned_processes": [],
+      "receipt_path": "/home/qian-qi/hepta-memory-readback-replay-native-3f50-evidence-v1/03-test-memory-default/receipt.json",
+      "receipt_sha256": "6685f498651c4fa36e24cedce09b243e7f790806784efcf33273f93ffa6dad15",
+      "stderr_sha256": "dec3add0d3cebe0ace3c70e9e8e0624abc438aa056264b9e9ceae40917ec1abc",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "INTERNAL_COMMAND_DEADLINE"
+    },
+    {
+      "job_id": "1a23fd6eed5-e37d-8370",
+      "host": "desktop",
+      "run_directory": "03b-test-memory-default-incremental",
+      "recipe_command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-memory",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--status-level",
+        "skip"
+      ],
+      "recipe_exit_code": 101,
+      "controller_exit_code": 1,
+      "observed_runtime_terminal_state": "failed",
+      "internal_command_timed_out": false,
+      "source_input_digest": "9e69b06b4229e8da8872a1e22895012fef83fbb7807cabbedf26735244812fbc",
+      "source_input_digest_after": "9e69b06b4229e8da8872a1e22895012fef83fbb7807cabbedf26735244812fbc",
+      "inputs": 3695,
+      "packet_sha256": "9a205e94df76f410e1a4ee0373b25214ff21f3a7d8bcf702f9b81f8341c30d2d",
+      "raw_summary_counts": null,
+      "observed_tests_run": 0,
+      "observed_pass": 0,
+      "observed_failed": 0,
+      "observed_skipped": null,
+      "tests_not_reached": true,
+      "wall_seconds": 212.41290178708732,
+      "cgroup_cpu_seconds": 212.274913,
+      "peak_memory_bytes": 2326228992,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "remaining_owned_processes": [],
+      "receipt_path": "/home/qian-qi/hepta-memory-readback-replay-native-3f50-evidence-v1/03b-test-memory-default-incremental/receipt.json",
+      "receipt_sha256": "9d05c4d9c0d645f7d97a1f0ee044f00cf41fa57b3076ee65425d489298397fe4",
+      "stderr_sha256": "2af7fb55e7d541eff9f071a4effa293898141cf43f97c8ac2263aa04a6f6f5d9",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "COMPILE_E0277_SQLSAFE_TEST_ARGUMENTS"
+    },
+    {
+      "job_id": "1a23fe4e083-e37d-845d",
+      "host": "desktop",
+      "run_directory": "06-test-memory-default-sqlsafe",
+      "recipe_command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-memory",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--status-level",
+        "skip"
+      ],
+      "recipe_exit_code": 100,
+      "controller_exit_code": 1,
+      "observed_runtime_terminal_state": "failed",
+      "internal_command_timed_out": false,
+      "source_input_digest": "b5a070457aa5b6ac7efce6a10ad42a76cc4d27518caf8cfec04fdc919089cbb5",
+      "source_input_digest_after": "b5a070457aa5b6ac7efce6a10ad42a76cc4d27518caf8cfec04fdc919089cbb5",
+      "inputs": 3695,
+      "packet_sha256": "5bf56b02cdf4ef01b32ca950c041e11e020a0ddfdea0dbdfdc76b44d9c1437d8",
+      "raw_summary_counts": [
+        297,
+        295,
+        8
+      ],
+      "observed_tests_run": 297,
+      "observed_pass": 295,
+      "observed_failed": 2,
+      "observed_skipped": 8,
+      "tests_not_reached": false,
+      "wall_seconds": 175.10306257312186,
+      "cgroup_cpu_seconds": 154.148802,
+      "peak_memory_bytes": 1932963840,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "remaining_owned_processes": [],
+      "receipt_path": "/home/qian-qi/hepta-memory-readback-replay-native-3f50-evidence-v1/06-test-memory-default-sqlsafe/receipt.json",
+      "receipt_sha256": "0aaaca29b0f200b89e994e5001a2ba75b086ff27167c2b9a6d642fd73fc60b32",
+      "stderr_sha256": "69064da1f2bd0d14987ff234f15e099afa61a4e5a6f132328d31cf8665c8213d",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "TWO_REAL_TEST_FAILURES_AND_INCOMPLETE_IGNORE_INVENTORY"
+    }
+  ],
+  "total_original_test_command_wall_seconds": 987.6901441952214,
+  "total_original_test_command_cgroup_cpu_seconds": 967.703332,
+  "latest_failed_tests": [
+    {
+      "name": "cognitive_store_tests::v2_fixture_migrates_forward_preserving_memory_and_revoking_legacy_projection",
+      "panic_at": "hepta-memory/src/cognitive_store_tests.rs:1094",
+      "observed": "Migration sequence is actually 1..16; old test expectation is exactly 1..15.",
+      "attempts_seen_in_original_nextest_log": 2
+    },
+    {
+      "name": "production_writer::cognitive_readback_tests::prepared_readback_survives_response_loss_reopen_and_historical_head_change",
+      "panic_at": "hepta-memory/src/production_cognitive_readback_tests.rs:192",
+      "observed": "Store(Invalid(\"source content must exactly bind the product mutation input\"))",
+      "attempts_seen_in_original_nextest_log": 2
+    }
+  ],
+  "latest_required_new_pass": [
+    "cold_replay_withdrawal_preserves_cas_and_rejects_foreign_owner",
+    "expired_workspace_policy_can_be_withdrawn_cold_with_exact_scope",
+    "historical_successor_read_does_not_reauthorize_prepared_write_or_cross_lease",
+    "immutable_marker_rejects_changes_and_corrupt_binding_is_not_repaired",
+    "marker_insert_failure_rolls_back_domain_journal_and_allows_explicit_retry",
+    "matching_domain_generic_terminal_and_legacy_upgrade_remain_unproven",
+    "pending_or_forged_terminal_marker_cannot_substitute_for_the_domain_commit",
+    "query_binding_and_current_authority_fail_closed_without_another_write",
+    "replay_control_cannot_withdraw_recall"
+  ],
+  "latest_named_skips": [
+    "cognitive_kg_benchmark_tests::history::qualification_kg_history_reopen_no_resurrection",
+    "cognitive_kg_benchmark_tests::qualification_knowledge_graph_capacity_receipt",
+    "cognitive_retrieval::observation::tests::target_host_owner_retrieval_reports_latency_percentiles",
+    "cognitive_store_tests::kg_projection_crash_child",
+    "cognitive_store_tests::qualification_kg_projection_crash_windows_restore_exact_predecessor",
+    "local_compact_executor_tests::host_restart_reopen_replay_process_soak",
+    "local_compact_executor_tests::sqlite_1000_operation_seeded_reopen_replay_stress",
+    "local_lease_outbox_tests::qualification_durable_writer_crash_reopen_probe"
+  ],
+  "ignore_inventory": {
+    "old_controller_expected": 5,
+    "actual_named_skips": 8,
+    "status": "Original controller and refusal retained. All eight need explicit correct inventory; this does not erase either real test failure."
+  },
+  "source_transitions": [
+    {
+      "actual_dependency_receipt_sha256": "4b9f56fd045fab752e45794cb9886a494da4e8d7ab4e941140932b5b6cc8bda5",
+      "actual_local_root_count": 37,
+      "after_file": {
+        "git_blob": "564f5a148edcf227b7f281ff53664e2e1557e747",
+        "git_mode": "100644",
+        "sha256": "6efeb61d962fda653d31893951de09d17cc2967eaaadce25dcbe41b6f5e848a6",
+        "size": 11705
+      },
+      "before_file": {
+        "git_blob": "73b7453c5f82858156df2ad8595ca2d996c8ae4c",
+        "git_mode": "100644",
+        "sha256": "467bd9f721e80e8a81335406e430b193a460db36a5dab3447e5cc3e25adf6b2c",
+        "size": 11276
+      },
+      "candidate_freeze_sha256": "57b38ee05d5a8284087c5918bcf431422da179292c8873f8dcf48db8e86426f8",
+      "cargo_or_native_command_executed": false,
+      "changed_paths": [
+        "codex-rs/hepta-memory/src/production_cognitive_marker_tests.rs"
+      ],
+      "controller_sha256": "e48487051046a50a31e00bcf743d0325063d37e408b4f3a5f7a8b6febb5a9c43",
+      "elapsed_seconds": 3.4808759950101376,
+      "freeze_file_sha256": "4019981f2350421cb25ebd64644889127f5712cc36bb99308d4d8a3af370acb2",
+      "inputs_after": 3695,
+      "inputs_after_sha256": "b5a070457aa5b6ac7efce6a10ad42a76cc4d27518caf8cfec04fdc919089cbb5",
+      "inputs_before": 3695,
+      "inputs_before_sha256": "9e69b06b4229e8da8872a1e22895012fef83fbb7807cabbedf26735244812fbc",
+      "new_packet_bytes": 312999,
+      "new_packet_path": "/home/qian-qi/hepta-memory-readback-replay-native-3f50-control-v1/native-packet-sqlsafe-v2.json.gz",
+      "new_packet_sha256": "5bf56b02cdf4ef01b32ca950c041e11e020a0ddfdea0dbdfdc76b44d9c1437d8",
+      "old_packet_sha256": "9a205e94df76f410e1a4ee0373b25214ff21f3a7d8bcf702f9b81f8341c30d2d",
+      "retained_failed_attempts": {
+        "03-test-memory-default": {
+          "elapsed_seconds": 600.1741798350122,
+          "exit_code": 143,
+          "log_sha256": {
+            "stderr.log": "dec3add0d3cebe0ace3c70e9e8e0624abc438aa056264b9e9ceae40917ec1abc",
+            "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "receipt_sha256": "6685f498651c4fa36e24cedce09b243e7f790806784efcf33273f93ffa6dad15",
+          "timed_out": true
+        },
+        "03b-test-memory-default-incremental": {
+          "elapsed_seconds": 212.41290178708732,
+          "exit_code": 101,
+          "log_sha256": {
+            "stderr.log": "2af7fb55e7d541eff9f071a4effa293898141cf43f97c8ac2263aa04a6f6f5d9",
+            "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "receipt_sha256": "9d05c4d9c0d645f7d97a1f0ee044f00cf41fa57b3076ee65425d489298397fe4",
+          "timed_out": false
+        }
+      },
+      "reused_resolution_input_count": 223,
+      "schema": "memory-single-test-source-transition-v1",
+      "target_copied_or_modified": false,
+      "unchanged_other_candidate_count": 13
+    }
+  ],
+  "pending": "Author is correcting only the two failing fixtures while preserving production gates; a distinct new source identity and actual full default suite are required. Original ignored parents/history probes and fix/finalfmt have not run for this candidate.",
+  "no_native_run_in_this_index": true,
+  "prior_active_status_file_unchanged": true
+}

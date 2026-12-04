@@ -1,0 +1,83 @@
+{
+  "schema": "artifact-pending-retirement-independent-cell-review-v2",
+  "status": "SOURCE_ONLY_NO_NEW_STATIC_BLOCKER",
+  "source_manifest_sha256": "0f73f9c0f761c817a58ab61089e04e5dd3d1132f944f1be7805a236f1b42286f",
+  "delta_sha256": "fc19fb379d2f33c78f5c89e3d48c192272ffc6af62b510cbf42a14486e9ab679",
+  "actual_files": [
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/lib.rs",
+      "size": 9700,
+      "sha256": "84f4a95a789487ce8258352b73920d5b9b4a41ececeae70d52862922bf5acf02",
+      "git_blob": "76a39d221b1a81a8cb63eac0fa39f33d6246d6f1"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "size": 85908,
+      "sha256": "698716231aac1517fe4b723627e2a5b931035cb535926014b8dc8d1745d3bb32",
+      "git_blob": "180ba7bcfd22b523f62058ef356b1444da4fe92c"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_pft_sidecars.rs",
+      "size": 13596,
+      "sha256": "35c8e62f7f1d31dee365ed1a5547a536e06f47418e95293b6373595dc6900c0a",
+      "git_blob": "37a1aaff24d7d49e3e8d2f82eef4438518f1413b"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+      "size": 32695,
+      "sha256": "e6ce221a196b6342943bc0a8208d4549d26ad5ec15542e42387f0d0ba3d7538a",
+      "git_blob": "958c0806ba4e5c9cdb7730a9a04ccebb9f6ca81a"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_pending_retirement.rs",
+      "size": 15347,
+      "sha256": "0ab765c644994d8949cc09a624c5b09ea9fbcf2dedb05619672a0ffcc1114c95",
+      "git_blob": "5b5e4658f151298c91693c281a4e6e836297a444"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service_retirement.rs",
+      "size": 2206,
+      "sha256": "c830cb4566a2647b780ea8d029707686c0253ff71bffc473ed2bd86c9ed52075",
+      "git_blob": "7b16b0d374c7cfffe145c74bbd0ac5ad870c5730"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs",
+      "size": 19867,
+      "sha256": "8f6de034e8e07a23dc72e50745452d115c1f465fa11de7f28aa0960c6f36d4e8",
+      "git_blob": "797e01c703d0d42d6dd3430c09d0898e7ca3e7ac"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_pending_retirement_tests.rs",
+      "size": 27849,
+      "sha256": "5b976e7a220fb54cff8d130ba832608ce2b657fbd32fdb4a54f157dddf417cc2",
+      "git_blob": "6f12a278cbf7e0329f060d406c4d2e9779e4ca68"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/pft_parameter_shards_publication_tests.rs",
+      "size": 28210,
+      "sha256": "781a485883e8d940098b8f6c51700a58b22ebafcfec1183dfb1f7eae7945472e",
+      "git_blob": "432474f21be0784f7808813cf2e808e42da734cd"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_pending_retirement_pft_tests.rs",
+      "size": 3934,
+      "sha256": "5d6a08bb273cbf069390323d6954b812799526e7eab93c588cb622668b2c0d0b",
+      "git_blob": "2fb4d5abf5d8d97b6c20b0e783bc69fbba7ec772"
+    }
+  ],
+  "reviewed": [
+    "Full V1 retirement production module, Service and original Host/PFT guard changes; complete V2 delta and all V2 retirement test definitions.",
+    "Original open_small_record permits regular multi-link files while rejecting symlinks/oversize; its shared-lock/read/unlock does not prevent recovery of canonical+staging hard links.",
+    "V2 writes and syncs complete temporary bytes before hard_link create-only canonical installation; never replaces existing canonical and only removes staging names.",
+    "Successful retry re-syncs exact existing canonical and directory; cleanup/IO failure retains recovery_required. Partial canonical is intentionally refused, not repaired from staging.",
+    "Original lifetime OS owner fence and exclusive Host borrow cover CURRENT check through retirement. Unix-only profile explicitly refuses unsupported hosts/filesystems.",
+    "Tests exercise truncated/full uninstalled staging, post-install hard link, symlink cleanup refusal, unlink without truncating foreign hard link, obstruction and partial canonical refusal, alongside original CURRENT/withdrawal/checkpoint/process-fence tests."
+  ],
+  "limitations": [
+    "No Cargo, formatter, native execution or filesystem crash experiment was run by this reviewer.",
+    "Directory fsync failure retains source-level coverage only; do not claim injected kernel fsync failure.",
+    "Raw store mutation, adversarial same-user filesystem replacement and downgrade remain outside the existing lifetime owner-lock contract.",
+    "V1 partial-canonical liveness defect remains preserved as failed source version, not silently overwritten."
+  ],
+  "production_files_modified": false
+}

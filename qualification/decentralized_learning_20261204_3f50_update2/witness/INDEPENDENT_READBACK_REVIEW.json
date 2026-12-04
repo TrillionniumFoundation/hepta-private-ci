@@ -1,0 +1,185 @@
+{
+  "actual_dependency_graph": {
+    "receipt_sha256": "bb4f6eee6fe6fe391daa738ff7411ebb827931bb6123aefddbbd955c4c831c3e",
+    "roots": [
+      "codex-rs/hepta-learning-artifacts",
+      "codex-rs/hepta-types",
+      "codex-rs/third_party/curve25519-dalek-4.1.3"
+    ],
+    "stdout_sha256": "31f3d9130fd161b1e405360f8871b94ebe3716e6e37e8c4615621e7ad572b707"
+  },
+  "archive": {
+    "indexed_members_verified": 91,
+    "path": "/home/qian-qi/hepta-artifact-witness-native-3f50-evidence-v1/witness-qualified-v1.tar.gz",
+    "safe_regular_members": 92,
+    "sha256": "fad7bd841860a572fbc9bc7beb3ce51c53c6b85f727fc1cc2b70cf9c95246503",
+    "size": 4099488
+  },
+  "final_candidate_files": {
+    "codex-rs/hepta-learning-artifacts/src/owner_host.rs": {
+      "git_blob": "870021eb8edf82fd425df3298506fb08dee10f07",
+      "git_mode": "100644",
+      "sha256": "7afeb3b5b02cb6482703229543a6a21ac35203695e679ccd4422c87a718f0953",
+      "size": 85147
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_host_witness_preflight_tests.rs": {
+      "git_blob": "b456d4594bd6e06f391dbe96ae77ad88b7ccf91d",
+      "git_mode": "100644",
+      "sha256": "1a5fd3d0cb358414963c6c0dfc2fde67dd4c10ac72a62506df6d65ec34969faa",
+      "size": 10019
+    }
+  },
+  "final_source_freeze_sha256": "f6943b3a31256e4a0a86146e1e2ac2fe9abf5a08939b03d9e84be8fd3692ed74",
+  "inputs": {
+    "added_real_curve_files": 56,
+    "all_expected_packet_mode_blob_sha_size_equal": true,
+    "all_four_successful_phase_before_after_equal": true,
+    "canonical_sha256": "5bdf3c4ebcd06e8c520904d239f79083f9870da7db49fcaddb42501e451bf6ac",
+    "count": 2318,
+    "old_failed_input_count": 2262,
+    "old_inputs_preserved": true
+  },
+  "limits": [
+    "Readback of the original archive only: no formatter, Cargo, tests, model or performance experiment rerun.",
+    "The derived baseline is not the upstream Git HEAD; final two source bytes match the independently author-reviewed selected formatter identity.",
+    "Two child-only entries are SKIP; their actual parent harnesses PASS. No 0-skip claim.",
+    "No whole-workspace/consensus/teacher/Cell learning/foundation efficacy qualification.",
+    "Reported timings are original shared-host command costs, not speedup evidence."
+  ],
+  "original_failure": {
+    "cause_scope": "Omitted full local curve25519 patch input in initial preparation; candidate source unchanged. Actual graph and 56-file correction preserved.",
+    "diagnostic": "E0583",
+    "exit_code": 101,
+    "stderr_sha256": "a07cc4e6303699a25efcf9c624be505e59491c61d6a4fbe789aa15e6e5a36215",
+    "tests_executed": 0
+  },
+  "phases": [
+    {
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "53d6a5b78e8415b065671b231810ea5d59ae110f"
+      ],
+      "exit_code": 0,
+      "input_sha256": "b50e29f7d6caa2b59806ae1d55898c1e989127fbf40b97b6e5fe266d02d089b7",
+      "inputs": 2262,
+      "receipt_sha256": "8fa1cc2e6668fbbbf03e38974ab79d7fb591a4b7fd2d0f3da9c75a0ced0c1223",
+      "remaining_owned_processes": [],
+      "run_directory": "01-fmt-initial",
+      "wall_seconds": 0.4019437120296061
+    },
+    {
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--status-level",
+        "skip"
+      ],
+      "exit_code": 101,
+      "input_sha256": "b50e29f7d6caa2b59806ae1d55898c1e989127fbf40b97b6e5fe266d02d089b7",
+      "inputs": 2262,
+      "receipt_sha256": "ad904898fd4b1f9766babaad70ade090177f7015029a78233c4356edb3a5e11c",
+      "remaining_owned_processes": [],
+      "run_directory": "02-test-learning-artifacts",
+      "wall_seconds": 15.673340677982196
+    },
+    {
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "dc5a8fd84cc9297eeda695b1f44340a995159ab8"
+      ],
+      "exit_code": 0,
+      "input_sha256": "5bdf3c4ebcd06e8c520904d239f79083f9870da7db49fcaddb42501e451bf6ac",
+      "inputs": 2318,
+      "receipt_sha256": "1fd0a0f51ed5f932aa0c86c76cdb856753852ae27c51d1461b59b5966c843467",
+      "remaining_owned_processes": [],
+      "run_directory": "05-fmt-initial-complete-deps",
+      "wall_seconds": 0.4017714748624712
+    },
+    {
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--status-level",
+        "skip"
+      ],
+      "exit_code": 0,
+      "input_sha256": "5bdf3c4ebcd06e8c520904d239f79083f9870da7db49fcaddb42501e451bf6ac",
+      "inputs": 2318,
+      "receipt_sha256": "c87a1d1cc80d975cb5852418c904cbaf806f5cb5e25c8983264b7ba725e7b516",
+      "remaining_owned_processes": [],
+      "run_directory": "06-test-learning-artifacts-complete-deps",
+      "wall_seconds": 47.89801891311072
+    },
+    {
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-learning-artifacts",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "input_sha256": "5bdf3c4ebcd06e8c520904d239f79083f9870da7db49fcaddb42501e451bf6ac",
+      "inputs": 2318,
+      "receipt_sha256": "002fa100d327ad8242523d2d1c5b107841eacef4307a8793357cdd442c707ada",
+      "remaining_owned_processes": [],
+      "run_directory": "07-fix-complete-deps",
+      "wall_seconds": 11.408731521107256
+    },
+    {
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "dc5a8fd84cc9297eeda695b1f44340a995159ab8"
+      ],
+      "exit_code": 0,
+      "input_sha256": "5bdf3c4ebcd06e8c520904d239f79083f9870da7db49fcaddb42501e451bf6ac",
+      "inputs": 2318,
+      "receipt_sha256": "e5f4bedaa7c8161e5f2b65f048ad23a6cbf49b48a6d84fb736c5b0ed789094c8",
+      "remaining_owned_processes": [],
+      "run_directory": "08-fmt-final-complete-deps",
+      "wall_seconds": 0.40154222678393126
+    }
+  ],
+  "schema": "artifact-witness-independent-native-readback-v1",
+  "status": "PASS_FOR_RECORDED_COMPONENT_SCOPE",
+  "summary_sha256": "ff74b09220c7ddab703e3072555bf59335e86a3130e45cd29fe5107760fd663f",
+  "test_log_recount": {
+    "all_required_observed_once": true,
+    "distinct_pass": 170,
+    "named_skip": [
+      "owner_host::tests::owner_host_process_fault_worker",
+      "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_cold_worker"
+    ],
+    "required_changed_and_parent_functions": [
+      "owner_witness_current_before_checkpoint_failure_reconciles_exactly",
+      "owner_witness_io_failure_keeps_the_original_transaction_phase",
+      "owner_witness_rejects_advanced_withdrawal_before_any_store_write",
+      "owner_witness_rejects_validly_signed_receipt_mismatches_before_writes",
+      "owner_host_process_kill_reopen_matrix",
+      "owner_sharded_ack_is_rechecked_in_a_fresh_process"
+    ],
+    "stderr_sha256": "0422134a86e570e37689189da3a7e1690d745accefb3ca7452b5f61cab57229c",
+    "summary": [
+      170,
+      170,
+      2
+    ],
+    "unique_complete_indices": "1..170"
+  }
+}

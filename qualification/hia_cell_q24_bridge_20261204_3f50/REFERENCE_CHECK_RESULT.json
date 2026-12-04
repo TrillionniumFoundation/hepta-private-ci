@@ -1,0 +1,49 @@
+{
+  "schema": "hia-cell-q24-split-reference-check-v1",
+  "status": "PASS_BOUNDED_REFERENCE_CHECKS",
+  "checked_rows": 3550,
+  "checked_products": 182813,
+  "groups": {
+    "single_product_boundaries": 605,
+    "two_product_sign_and_carry": 2700,
+    "maximum_magnitude": 48,
+    "maximum_residue": 8,
+    "alternating_sign": 8,
+    "deterministic_random_rows": 180,
+    "valid_output_after_wide_cancellation": 1
+  },
+  "i64_intermediate_bounds": {
+    "absolute_product": 18014398509481984,
+    "absolute_quotient_sum": 4398180728832,
+    "residue_sum": 68719472640,
+    "absolute_floor_score_conservative": 4398180732928
+  },
+  "narrow_i64_counterexample": {
+    "width": 1024,
+    "first_512_products": 18014398509481984,
+    "partial_numerator": 9223372036854775808,
+    "final_exact_score": 0,
+    "narrow_accumulator_rejected": true
+  },
+  "negative_floor_requires_correction": {
+    "numerator": -25165824,
+    "floor": -2,
+    "original_truncation": -1
+  },
+  "nearest_even_is_different": {
+    "numerator": 25165824,
+    "nearest_even": 2,
+    "original_truncation": 1
+  },
+  "wall_seconds": 0.2596915300018736,
+  "cpu_seconds": 0.24958662999999998,
+  "peak_rss_platform_units": 10624,
+  "source_sha256": {
+    "check_q24_split.py": "9e2bd8d2201ac955f5efa67af92fe3aa8c224e1fc4f0025ec8a948c35c4bd7a0",
+    "q24_split_reference.py": "de712cbfcd534f2959528568a9e7e18f0f4e4df25b94e3964b8aa0c0434d4fbf"
+  },
+  "model_training": false,
+  "native_hia_execution": false,
+  "rust_cell_test_execution": false,
+  "universal_proof_from_finite_checks": false
+}

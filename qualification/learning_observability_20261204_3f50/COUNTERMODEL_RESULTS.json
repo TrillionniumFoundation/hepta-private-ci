@@ -1,0 +1,84 @@
+{
+  "schema": "observability-and-anytime-finite-countermodels-v1",
+  "source_sha256": "6c70bebe5507caedaba8970d1a2e29ce5730c2ff9c3b29ccbf3dca48e765cd70",
+  "status": "EXACT_FINITE_COUNTERMODELS_CHECKED",
+  "wall_seconds": 0.9592764930021076,
+  "cpu_seconds": 0.958901342,
+  "teacher_calls": 0,
+  "native_compilations": 0,
+  "model_training_claim": false,
+  "reward_or_adoption_performed": false,
+  "results": {
+    "unsupported_counterfactual": {
+      "same_observed_log": [
+        [
+          0,
+          0,
+          "0"
+        ],
+        [
+          1,
+          1,
+          "0"
+        ]
+      ],
+      "candidate_values_in_indistinguishable_worlds": [
+        "-1",
+        "1"
+      ],
+      "logged_policy_probability_of_candidate_action": "0"
+    },
+    "more_rows_not_monotone_utility": [
+      {
+        "additional_negative_rows": 0,
+        "exact_weight": "1/2",
+        "fixed_positive_deployment_squared_loss": "1/4"
+      },
+      {
+        "additional_negative_rows": 1,
+        "exact_weight": "0",
+        "fixed_positive_deployment_squared_loss": "1"
+      },
+      {
+        "additional_negative_rows": 3,
+        "exact_weight": "-2/5",
+        "fixed_positive_deployment_squared_loss": "49/25"
+      },
+      {
+        "additional_negative_rows": 9,
+        "exact_weight": "-8/11",
+        "fixed_positive_deployment_squared_loss": "361/121"
+      }
+    ],
+    "one_step_conditional_null_checks": 12,
+    "independent_fair_signs": [
+      {
+        "strategy": "fixed-half-stake",
+        "enumerated_paths": 4096,
+        "crossing_probability": "1/128",
+        "terminal_expectation": "1"
+      },
+      {
+        "strategy": "past-only-stake",
+        "enumerated_paths": 4096,
+        "crossing_probability": "0",
+        "terminal_expectation": "1"
+      }
+    ],
+    "repeated_single_observation": {
+      "independent_observations": 1,
+      "copied_rows": 12,
+      "incorrect_crossing_probability_if_copies_are_new_evidence": "1/2",
+      "claimed_level": "1/20",
+      "why_invalid": "After the first positive sign, conditional expectation of every copy is +1, not <=0."
+    },
+    "telescoping_candidate_error_budget": {
+      "first_1000_fraction_of_total": "1000/1001",
+      "remaining_fraction": "1/1001"
+    }
+  },
+  "limitations": [
+    "No real trajectory evaluation, model training, speedup or cryptographic utility proof.",
+    "Finite checks illustrate conditions; the accompanying mathematical derivation is separate."
+  ]
+}
