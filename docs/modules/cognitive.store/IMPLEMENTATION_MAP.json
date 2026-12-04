@@ -225,6 +225,86 @@
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "none",
       "sourcePathExists": true
+    },
+    {
+      "operation": "admit_episodic_snapshot",
+      "designOperation": "admit_episodic_snapshot",
+      "nativeSymbol": "pub fn admit(",
+      "sourcePath": "codex-rs/hepta-memory/src/episodic_source.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-memory/src/episodic_source_tests.rs::admits_actual_python_unicode_export_with_exact_original_observations",
+        "codex-rs/hepta-memory/src/episodic_source_tests.rs::a_valid_digest_cannot_replace_missing_or_different_source_admission",
+        "codex-rs/hepta-memory/src/episodic_source_tests.rs::provisional_admission_remains_distinct_from_verified_source_admission"
+      ],
+      "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
+      "authority": "independent_original_host_source_admission_required",
+      "sourcePathExists": true,
+      "sourceSemantics": "Admits a bounded canonical snapshot only with independently supplied original-host observations. Digests and serialized provenance do not replace source custody or upgrade provisional facts to verified facts."
+    },
+    {
+      "operation": "revalidate_episodic_source_admission",
+      "designOperation": "revalidate_episodic_source_admission",
+      "nativeSymbol": "pub fn revalidate(",
+      "sourcePath": "codex-rs/hepta-memory/src/episodic_source.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-memory/src/episodic_source_tests.rs::final_source_check_detects_changed_observation_metadata"
+      ],
+      "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
+      "authority": "none",
+      "sourcePathExists": true,
+      "sourceSemantics": "Rechecks the retained verifier against the exact original snapshot and admission. This read linearization check grants no later external-effect or inference authority."
+    },
+    {
+      "operation": "import_episodic_snapshot",
+      "designOperation": "import_episodic_snapshot",
+      "nativeSymbol": "pub async fn import_episodic_snapshot(",
+      "sourcePath": "codex-rs/hepta-memory/src/production_episodic.rs",
+      "mappingClass": "canonical_capability",
+      "delegatedCallees": [
+        {
+          "symbol": "ProductionCognitiveMutationCapability",
+          "path": "codex-rs/hepta-memory/src/production_writer.rs"
+        },
+        {
+          "symbol": "CognitiveStore",
+          "path": "codex-rs/hepta-memory/src/cognitive_store.rs"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-memory/src/production_episodic_tests.rs::committed_import_reopens_and_reconciles_lost_response_without_rewriting",
+        "codex-rs/hepta-memory/src/production_episodic_regression_tests.rs::update_withdraws_dependent_memory_and_preserves_unrelated_source",
+        "codex-rs/hepta-memory/src/production_episodic_regression_tests.rs::source_and_writer_revocation_roll_back_all_native_changes",
+        "codex-rs/hepta-memory/src/production_episodic_settlement_tests.rs::panic_after_native_writes_fences_existing_connections_and_recovers_original_cut"
+      ],
+      "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
+      "authority": "existing_live_production_mutation_capability_and_source_admission_required",
+      "sourcePathExists": true,
+      "sourceSemantics": "Imports at most 32 lifetime slots in one native transaction using the retained live writer and authority. Corrections and dependent withdrawals are atomic; exact replay reconciles its receipt without another revision. Retired slots cannot be resurrected. An unsettled transition fences the shared generation and existing pool connections."
+    },
+    {
+      "operation": "revalidate_episodic_receipt",
+      "designOperation": "revalidate_episodic_receipt",
+      "nativeSymbol": "pub async fn revalidate_episodic_receipt(",
+      "sourcePath": "codex-rs/hepta-memory/src/production_episodic_read.rs",
+      "mappingClass": "canonical_capability",
+      "delegatedCallees": [
+        {
+          "symbol": "ProductionCognitiveMutationCapability",
+          "path": "codex-rs/hepta-memory/src/production_writer.rs"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-memory/src/production_episodic_regression_tests.rs::historical_or_incoherent_source_states_cannot_overwrite_native_heads",
+        "codex-rs/hepta-memory/src/production_episodic_regression_tests.rs::changed_source_admission_cannot_reuse_an_old_canonical_binding"
+      ],
+      "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
+      "authority": "none",
+      "sourcePathExists": true,
+      "sourceSemantics": "Checks all active and retired bindings of a retained acknowledged receipt against its original native owner without mutating the cut. It does not authenticate an arbitrary supplied receipt, prove roster completeness, authenticate the external source, or grant final-use authority."
     }
   ],
   "repositoryControlledGaps": [
