@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.cell-readout-attempt-audit.v1",
+  "source_commit": "3a001eaa79bdfc149d42afbd3120a327c80a1939",
+  "source_inventory": {
+    "files": 11669,
+    "excluded_paths": "qualification/cell_main_integration_20261204/*",
+    "sha256": "c9763ce4face4d4d6a1d0b4782e1e998756b3d55f6c5426ac41f0d7fb6294bea",
+    "encoding": "sha256(compact JSON sorted [relative_path, git_blob_sha1] pairs)"
+  },
+  "resource_configuration": {
+    "host_alias": "desktop",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 4294967296,
+    "cargo_build_jobs": 1,
+    "independent_source_and_target": true,
+    "gpu_training": false
+  },
+  "native_runs": [
+    {
+      "stage": "baseline",
+      "returncode": 100,
+      "passed": 0,
+      "failed": 2,
+      "filtered_out": 374,
+      "runner_elapsed_seconds": 32.49529383704066
+    },
+    {
+      "stage": "fixed-package",
+      "returncode": 101,
+      "reason": "existing private-field equality assertion required Ok(outcome)",
+      "runner_elapsed_seconds": 27.76047053700313
+    },
+    {
+      "stage": "fixed-package-v2",
+      "returncode": 0,
+      "passed": 376,
+      "failed": 0,
+      "skipped": 0,
+      "runner_elapsed_seconds": 43.65243154205382,
+      "subsequent_review_change": "restore retained clone inside original elapsed cap"
+    },
+    {
+      "stage": "fixed-package-v3",
+      "returncode": 0,
+      "passed": 376,
+      "failed": 0,
+      "skipped": 0,
+      "test_execution_seconds": 13.858,
+      "runner_elapsed_seconds": 43.504110225941986
+    }
+  ],
+  "final_fix_format": {
+    "stages": [
+      {
+        "stage": "fix-v3",
+        "returncode": 0,
+        "elapsed_seconds": 18.237985803978518,
+        "command": [
+          "/home/qian-qi/.cargo/bin/just",
+          "fix",
+          "-p",
+          "codex-hepta-neuron",
+          "--locked",
+          "--offline"
+        ],
+        "utc": "2026-12-04T14:37:00.698426+00:00"
+      },
+      {
+        "stage": "fmt-v3",
+        "returncode": 0,
+        "elapsed_seconds": 0.30840328009799123,
+        "command": [
+          "/home/qian-qi/.cargo/bin/just",
+          "fmt",
+          "--base",
+          "HEAD"
+        ],
+        "utc": "2026-12-04T14:37:01.006953+00:00"
+      }
+    ],
+    "tested_hashes": {
+      "codex-rs/hepta-neuron/src/cell_readout_learner.rs": "82cab7ac813dce7f87c323b77d3a568400b045ed74e7fb3577e5514c0ecdad02",
+      "codex-rs/hepta-neuron/src/cell_readout_tests.rs": "3508298db6968282497b31a70a5714ed5664b19ec59d0afc8c8154a8a958597c"
+    },
+    "formatted_hashes": {
+      "codex-rs/hepta-neuron/src/cell_readout_learner.rs": "82cab7ac813dce7f87c323b77d3a568400b045ed74e7fb3577e5514c0ecdad02",
+      "codex-rs/hepta-neuron/src/cell_readout_tests.rs": "3508298db6968282497b31a70a5714ed5664b19ec59d0afc8c8154a8a958597c"
+    },
+    "tests_repeated_after_formatting": false,
+    "git_diff_name_only": [
+      "codex-rs/hepta-neuron/src/cell_readout_learner.rs",
+      "codex-rs/hepta-neuron/src/cell_readout_tests.rs"
+    ]
+  },
+  "native_archive": {
+    "path": "native_evidence.tar.xz",
+    "bytes": 361600,
+    "sha256": "d1192a965ad8fbffe4b5e339f8be7216e5b6d9726acf8a57235ead23d2e2874b",
+    "files": 34
+  },
+  "scope": {
+    "in_memory_single_attempt": true,
+    "durable_admission": false,
+    "dense_artifact_adoption": false,
+    "cross_user_benefit": false,
+    "whole_workspace_qualification": false,
+    "post_publication_ci": false
+  }
+}

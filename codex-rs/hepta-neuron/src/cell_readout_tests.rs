@@ -305,6 +305,40 @@ fn successful_and_no_update_decisions_replay_only_the_exact_request() {
 }
 
 #[test]
+fn failed_admitted_readout_attempt_cannot_be_replaced_by_a_new_mask() {
+    let mut f = fixture();
+    // Updating channel a fails its retention probe after fitting both channels.
+    f.data.retention_probes[0].features_q24 = vec![Q, 0, 0, 0, 0];
+    let request = f.request();
+    let mut learner = f.learner();
+    let original = learner.propose(&request);
+    assert_eq!(original, Err(CellExecutionError::InvalidInput));
+    assert_eq!(learner.propose(&request), original);
+    assert_eq!(learner.candidate_artifact(), None);
+
+    // This narrower mask is numerically valid, but needs a fresh admission.
+    let mut replacement = request.clone();
+    replacement.trainable_parameters = vec![id("readout.b")];
+    replacement.trainable_mask_digest = mask(&replacement.trainable_parameters);
+    assert!(matches!(
+        f.learner().propose(&replacement),
+        Ok(CellUpdateOutcomeV1::Candidate(_))
+    ));
+    assert_eq!(
+        learner.propose(&replacement),
+        Err(CellExecutionError::CommitConflict)
+    );
+    replacement = request.clone();
+    replacement.budget.maximum_elapsed_micros += 1;
+    assert_eq!(
+        learner.propose(&replacement),
+        Err(CellExecutionError::CommitConflict)
+    );
+    assert_eq!(learner.propose(&request), original);
+    assert_eq!(learner.candidate_artifact(), None);
+}
+
+#[test]
 fn data_shape_extremes_and_train_probe_overlap_are_rejected() {
     let f = fixture();
     let edits: &[fn(&mut CellReadoutDatasetV1)] = &[
@@ -351,7 +385,16 @@ fn retention_drift_weight_limits_and_out_of_range_solution_leave_no_artifact() {
         f.data.fit_profile_digest = checked(f.profile.digest()).into_array();
         let original = f.base.clone();
         let mut learner = f.learner();
-        assert!(learner.propose(&f.request()).is_err());
+        let request = f.request();
+        let failure = learner.propose(&request);
+        assert_eq!(failure, Err(CellExecutionError::InvalidInput));
+        assert_eq!(learner.propose(&request), failure);
+        let mut replacement = request.clone();
+        replacement.proposal_id = id("replacement-after-failure");
+        assert_eq!(
+            learner.propose(&replacement),
+            Err(CellExecutionError::CommitConflict)
+        );
         assert_eq!(learner.candidate_artifact(), None);
         assert_eq!(f.base, original);
     }
@@ -465,7 +508,7 @@ fn request_fingerprint_frames_ids_and_never_owns_request_reservations() {
     assert_eq!(checked(learner.request_fingerprint(&request)), expected);
     let outcome = checked(learner.propose(&request));
     // The retained key is a fixed digest, never a cloned caller request.
-    assert_eq!(learner.decision, Some((expected, outcome.clone())));
+    assert_eq!(learner.decision, Some((expected, Ok(outcome.clone()))));
     assert_eq!(checked(learner.propose(&f.request())), outcome);
     request.trainable_parameters.resize(65, id("a"));
     assert!(learner.propose(&request).is_err());
