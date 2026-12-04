@@ -28,6 +28,7 @@ mod event_buffer;
 mod evidence_frontier;
 mod evidence_host;
 mod evidence_trust;
+mod grant_provider_worker;
 mod hcsn_pen_model;
 mod intelligence_ingress;
 mod intelligence_product;
