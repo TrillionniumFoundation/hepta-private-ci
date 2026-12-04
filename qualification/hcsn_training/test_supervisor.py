@@ -270,13 +270,17 @@ class SupervisorTests(unittest.TestCase):
         script = source/"supervisor.py"
         shutil.copyfile(self.script, script)
         module = source/"supervisor_store.py"
-        trusted = self.script.with_name("supervisor_store.py").read_bytes()
+        source_module = self.script.with_name("supervisor_store.py")
+        source_size = source_module.stat().st_size
         counterfeit = b"raise RuntimeError('stale checkout bytecode executed')\n"
-        module.write_bytes(counterfeit+b" "*(len(trusted)-len(counterfeit)))
+        self.assertLessEqual(len(counterfeit), source_size)
+        module.write_bytes(counterfeit+b" "*(source_size-len(counterfeit)))
         timestamp = int(time.time())
         os.utime(module, (timestamp, timestamp))
-        py_compile.compile(str(module), doraise=True, invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
-        module.write_bytes(trusted)
+        cached = py_compile.compile(str(module), doraise=True, invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
+        self.assertTrue(Path(cached).is_file())
+        shutil.copyfile(source_module, module)
+        self.assertEqual(module.stat().st_size, source_size)
         os.utime(module, (timestamp, timestamp))
         store = self.directory/"bytecode-test-store"
         result = subprocess.run([sys.executable, "-I", "-B", str(script), "--root", str(store), "--initialize"],
