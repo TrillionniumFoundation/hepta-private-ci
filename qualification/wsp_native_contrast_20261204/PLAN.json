@@ -1,0 +1,102 @@
+{
+  "ce_selection": "v2_primary_fixed_v1_lambda",
+  "contrast_widths": [
+    11,
+    32
+  ],
+  "cpu_quota_percent": 100,
+  "cpu_threads": 1,
+  "created_before_materialization": true,
+  "executed_sources": {
+    "contrast_common.py": "dd83d76eb821c3d3f3d2d66cb5d0b6d72e50fd2fdcc1a7b1fef7cd1a87ac5e49",
+    "qualify_contrast.py": "56e91f0e7740f590f6dfe1bef01a0766f293fc78967a4309fadc3fcceb099f7b"
+  },
+  "f32_threshold": {
+    "denominator": "10000",
+    "numerator": "1"
+  },
+  "f64_threshold": {
+    "denominator": "10000000000",
+    "numerator": "1"
+  },
+  "fresh_blind_claimed": false,
+  "heads": 108,
+  "historically_exposed_task": true,
+  "input_dtype": "float64",
+  "inputs": {
+    "fit_inputs": {
+      "bytes": 375442,
+      "path": "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/fit_inputs.json",
+      "sha256": "46ad0d5851749a384812b2dba05058f546cb5ca60a9ec3a717d9d42134f5ab57"
+    },
+    "test_inputs": {
+      "bytes": 57461,
+      "path": "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/test_inputs.json",
+      "sha256": "468183606de8da85477bda4cefe4c783b63d17b63d6c346a62e811d4d53e983b"
+    },
+    "v1_fit": {
+      "bytes": 5861168,
+      "path": "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/FIT_RESULT.json",
+      "sha256": "729b53e540cfd0afa6429fa296ea5f53dc2bd5ae5bd4fa7e3d058c3bc076b6cb"
+    },
+    "v1_seal": {
+      "bytes": 83948,
+      "path": "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/SELECTION_SEAL.json",
+      "sha256": "945a88c397dea983c15c3581f2a0520431b38e9fb188e4719ad81571812ad116"
+    },
+    "v1_test": {
+      "bytes": 2299931,
+      "path": "/home/qian-qi/wsp-public-20261204/frozen_readout_comparison_v1/TEST_RESULT.json",
+      "sha256": "82d235ee3f62f4136d80cbe821c83e527557cb466a55ae4557b968b1de5473d9"
+    },
+    "v2_fit": {
+      "bytes": 3885533,
+      "path": "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/FIT_RESULT.json",
+      "sha256": "01a567922f1ea189b786180e3c8d8e6c0a195bd82db18307e7fddc6ea613a3b1"
+    },
+    "v2_seal": {
+      "bytes": 57066,
+      "path": "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/SELECTION_SEAL.json",
+      "sha256": "55e63d5ccd03fe90dcb8281f795f549c821328d3cc5de028dfb99457e5e61cc9"
+    },
+    "v2_test": {
+      "bytes": 2907075,
+      "path": "/home/qian-qi/wsp-public-20261204/frozen_readout_convergence_v2/TEST_RESULT.json",
+      "sha256": "bc02ec686dc1f1716813bdccfa261201d4c6c69409ae43753632a12540e07146"
+    }
+  },
+  "memory_max_bytes": 2147483648,
+  "methods": [
+    "ridge",
+    "lda",
+    "ce"
+  ],
+  "narrative_sha256": "baa3ad2fe5ca3ef11435bb6a22ac8c4df53b15349a336b1d206aed9a14d7dccb",
+  "nice": 19,
+  "no_labels_arrays": true,
+  "nonclaims": [
+    "no_new_optimization",
+    "no_state_compression",
+    "no_upstream_compute_reduction",
+    "no_absolute_Q_or_NDU_equivalence",
+    "no_universal_machine_proof",
+    "no_production_admission"
+  ],
+  "prior_work_sha256": "2a57b6cbd01383c730ec90e7befcc8f931a6d81c24dccc96db369735a7299774",
+  "reference_class_index": 11,
+  "remote_root": "/home/qian-qi/wsp-public-20261204/native_contrast_projection_v1",
+  "schema": "native_contrast_materialization_plan_v1",
+  "seeds": [
+    65003,
+    65017,
+    65029
+  ],
+  "split_counts": {
+    "fit": 1845,
+    "test": 550,
+    "validation": 275
+  },
+  "supervisor_cap_seconds": 210,
+  "synthetic_arithmetic_check_sha256": "b9d03522b0e3646a284870fe6c4d5d01332bed53747a45801b47828d073ba411",
+  "wall_cap_seconds": 180
+}
