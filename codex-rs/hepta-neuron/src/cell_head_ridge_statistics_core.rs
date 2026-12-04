@@ -8,6 +8,7 @@ use super::super::CellHeadRidgePlanV1;
 use super::super::TargetChannels;
 use super::super::validate_plan;
 use super::super::validate_samples_for_targets;
+use super::CELL_HEAD_ACTION_ONLY_SOURCE_SET_PROFILE_V1;
 use super::CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1;
 use super::CELL_HEAD_RIDGE_STATISTICS_PROFILE_V1;
 use super::MAX_ROWS;
@@ -26,19 +27,23 @@ use std::time::Instant;
 pub(super) enum StatisticsObjective {
     ActionAndValue,
     ActionOnlyOneHot { context_digest: Digest32 },
+    SourceSetOneHot { context_digest: Digest32 },
 }
 
 impl StatisticsObjective {
     pub(super) fn channels(self) -> TargetChannels {
         match self {
             Self::ActionAndValue => TargetChannels::ActionAndValue,
-            Self::ActionOnlyOneHot { .. } => TargetChannels::ActionOnlyOneHot,
+            Self::ActionOnlyOneHot { .. } | Self::SourceSetOneHot { .. } => {
+                TargetChannels::ActionOnlyOneHot
+            }
         }
     }
     fn profile(self) -> &'static str {
         match self {
             Self::ActionAndValue => CELL_HEAD_RIDGE_STATISTICS_PROFILE_V1,
             Self::ActionOnlyOneHot { .. } => CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1,
+            Self::SourceSetOneHot { .. } => CELL_HEAD_ACTION_ONLY_SOURCE_SET_PROFILE_V1,
         }
     }
 }
@@ -239,7 +244,8 @@ impl MomentView<'_> {
             StatisticsObjective::ActionAndValue => {
                 Digest32::of_parts(&[self.objective.profile().as_bytes(), &bytes])
             }
-            StatisticsObjective::ActionOnlyOneHot { context_digest } => Digest32::of_parts(&[
+            StatisticsObjective::ActionOnlyOneHot { context_digest }
+            | StatisticsObjective::SourceSetOneHot { context_digest } => Digest32::of_parts(&[
                 self.objective.profile().as_bytes(),
                 context_digest.as_array(),
                 &bytes,
@@ -354,7 +360,8 @@ impl MomentView<'_> {
                 &plan.maximum_solver_payload_bytes.to_be_bytes(),
                 &plan.maximum_solver_multiply_adds.to_be_bytes(),
             ]),
-            StatisticsObjective::ActionOnlyOneHot { context_digest } => Digest32::of_parts(&[
+            StatisticsObjective::ActionOnlyOneHot { context_digest }
+            | StatisticsObjective::SourceSetOneHot { context_digest } => Digest32::of_parts(&[
                 self.objective.profile().as_bytes(),
                 context_digest.as_array(),
                 &plan.ridge.to_bits().to_be_bytes(),

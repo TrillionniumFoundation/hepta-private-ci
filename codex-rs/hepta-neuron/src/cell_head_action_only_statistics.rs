@@ -26,6 +26,13 @@ mod certificate;
 pub use certificate::CELL_HEAD_ACTION_ONLY_CERTIFICATE_PROFILE_V1;
 pub use certificate::CellHeadActionOnlyCertificateV1;
 
+#[path = "cell_head_action_only_source_set.rs"]
+mod source_set;
+pub use source_set::CELL_HEAD_ACTION_ONLY_SOURCE_SET_PROFILE_V1;
+pub use source_set::CellHeadActionOnlySourceSetFitReceiptV1;
+pub use source_set::CellHeadActionOnlySourceSetFitV1;
+pub use source_set::CellHeadActionOnlySourceSetV1;
+
 pub const CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1: &str =
     "cell-head-action-only-onehot-statistics-i128-f64-q24-v1";
 
