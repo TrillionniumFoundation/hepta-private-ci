@@ -115,6 +115,48 @@ fn moments_binding_refuses_changed_content_context_and_withdrawn_rows() -> TestR
 }
 
 #[test]
+fn withdrawn_source_set_remainder_uses_original_single_source_update_binding() -> TestResult {
+    let mut f = fixture()?;
+    let retained = stats(&f, &f.data.data.training[..2])?;
+    let mut other_supervision = f.supervision.clone();
+    other_supervision.source_scope.run_id = StableId::new("other-source-run")?;
+    other_supervision.source_scope.principal_digest = d("other-source-principal");
+    let removed = crate::CellHeadActionOnlyStatisticsV1::from_samples(
+        &f.binding,
+        &other_supervision,
+        &f.data.data.scope,
+        &f.data.parent,
+        &f.data.data.training[2..],
+    )?;
+    let set = crate::CellHeadActionOnlySourceSetV1::from_contributions(&[
+        retained.clone(),
+        removed.clone(),
+    ])?;
+    let remaining = set.subtract(&removed)?.ok_or("missing retained source")?;
+    assert_eq!(remaining.contributions(), &[retained]);
+    let statistics = &remaining.contributions()[0];
+    // The old admitted data still contains withdrawn rows and must be refused.
+    assert!(learner(&f, statistics).is_err());
+    f.data.data.training.truncate(2);
+    let expected = remaining.fit(f.data.parent.head(), &f.data.plan.ridge)?;
+    let mut learner = learner(&f, statistics)?;
+    let request = request(&f, &learner)?;
+    let result = learner.propose(&request)?;
+    assert!(matches!(result, CellUpdateOutcomeV1::Candidate(_)));
+    assert_eq!(
+        learner
+            .candidate_artifact()
+            .ok_or("missing candidate")?
+            .to_bytes()?,
+        expected.artifact().to_bytes()?
+    );
+    let receipt = learner.attempt_receipt().ok_or("missing attempt")?.clone();
+    assert_eq!(learner.propose(&request)?, result);
+    assert_eq!(learner.attempt_receipt(), Some(&receipt));
+    Ok(())
+}
+
+#[test]
 fn moments_proposal_domain_is_separate_and_replays_only_exact_request() -> TestResult {
     let f = fixture()?;
     let statistics = stats(&f, &f.data.data.training)?;

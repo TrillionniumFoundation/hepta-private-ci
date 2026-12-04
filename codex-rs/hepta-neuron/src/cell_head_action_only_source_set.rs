@@ -135,6 +135,40 @@ impl CellHeadActionOnlySourceSetV1 {
         &self.sources
     }
 
+    /// Remove an exact subset from its original source context. Full source
+    /// removal also removes that context; removing the final source returns
+    /// None. The remaining source commitments and moments are canonically
+    /// rebuilt, so subtraction order cannot relabel or retain withdrawn rows.
+    /// Unknown contexts, changed row content and repeated removal are rejected
+    /// before cloning the retained source set. Neither input is mutated.
+    /// This is numerical withdrawal only: the host must authenticate authority,
+    /// persist the new lineage and invalidate any affected published artifacts.
+    /// The fixed parent prior and encoder are unchanged and can still contain
+    /// earlier influence from that source; this does not establish unlearning.
+    pub fn subtract(
+        &self,
+        contribution: &CellHeadActionOnlyStatisticsV1,
+    ) -> Result<Option<Self>, CellHeadRidgeError> {
+        let index = self
+            .sources
+            .binary_search_by_key(&contribution.context_digest.into_array(), |source| {
+                source.context_digest.into_array()
+            })
+            .map_err(|_| CellHeadRidgeError::Binding)?;
+        let remainder = self.sources[index].subtract(contribution)?;
+        let mut sources = self.sources.clone();
+        if let Some(remainder) = remainder {
+            sources[index] = remainder;
+        } else {
+            sources.remove(index);
+        }
+        if sources.is_empty() {
+            Ok(None)
+        } else {
+            Self::from_contributions(&sources).map(Some)
+        }
+    }
+
     pub fn context_digest(&self) -> Digest32 {
         self.context_digest
     }
