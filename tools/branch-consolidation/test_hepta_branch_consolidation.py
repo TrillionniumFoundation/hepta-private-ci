@@ -92,6 +92,52 @@ class RetirementTests(unittest.TestCase):
             tool.apply_retirement(self.root, self.out, digest, protected_refs=manifest)
         self.assertEqual(tool.remote_heads(self.root), before)
 
+    def test_protected_unmerged_source_is_backed_up_without_merge_preview(self):
+        before = tool.remote_heads(self.root)
+        protected_sha = before["unmerged"]
+        manifest = self.manifest({"unmerged": protected_sha})
+        original_git = tool.git
+        previews = []
+
+        def recording_git(root, *args, **kwargs):
+            if args and args[0] == "merge-tree":
+                previews.append(args)
+            return original_git(root, *args, **kwargs)
+
+        from unittest.mock import patch
+        with patch.object(tool, "git", recording_git):
+            plan, digest = self.prepare(protected_refs=manifest)
+        row = next(row for row in plan["branches"] if row["branch"] == "unmerged")
+        self.assertEqual(row["disposition"], "keep_protected")
+        self.assertFalse(row["ancestorOfMain"])
+        self.assertEqual(row["mergePreviewSkippedReason"], "protected_by_manifest")
+        self.assertNotIn("mergePreview", row)
+        self.assertEqual(previews, [])
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+        recovered = self.home / "protected-recovered"
+        recovered.mkdir()
+        tool.git(recovered, "init")
+        tool.git(recovered, "fetch", str(self.out / "all-branches.bundle"),
+                 "refs/remotes/origin/unmerged:refs/heads/recovered")
+        self.assertEqual(tool.git(recovered, "rev-parse", "recovered").stdout.strip(), protected_sha)
+        self.assertEqual(tool.git(recovered, "show", "recovered:unique.txt").stdout, "must survive\n")
+
+        receipt = tool.apply_retirement(self.root, self.out, digest, protected_refs=manifest)
+        self.assertEqual(receipt["branchesDeleted"], ["merged"])
+        self.assertEqual(tool.remote_heads(self.root), {"main": before["main"], "unmerged": protected_sha})
+
+    def test_unprotected_unmerged_source_retains_real_merge_preview(self):
+        plan, _ = self.prepare()
+        row = next(row for row in plan["branches"] if row["branch"] == "unmerged")
+        self.assertEqual(row["disposition"], "keep_unmerged")
+        self.assertFalse(row["ancestorOfMain"])
+        self.assertNotIn("mergePreviewSkippedReason", row)
+        self.assertEqual(row["changedPaths"], ["unique.txt"])
+        self.assertTrue(row["mergePreviewClean"])
+        tree = row["mergePreview"].splitlines()[0]
+        self.assertEqual(tool.git(self.root, "show", f"{tree}:unique.txt").stdout, "must survive\n")
+
     def test_rehashed_protected_disposition_tampering_is_rejected(self):
         manifest = self.manifest({"merged": tool.remote_heads(self.root)["merged"]})
         plan, _ = self.prepare(protected_refs=manifest)

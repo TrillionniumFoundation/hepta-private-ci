@@ -143,7 +143,9 @@ def plan_retirement(
             "ancestorOfMain": included,
             "disposition": disposition(name, default, included, protected),
         }
-        if not included:
+        if not included and name in protected:
+            row["mergePreviewSkippedReason"] = "protected_by_manifest"
+        elif not included:
             bases = git(root, "merge-base", "--all", heads["main"], sha, check=False)
             if bases.returncode not in (0, 1):
                 raise RefSafetyError("Cannot compute merge bases")
