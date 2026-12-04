@@ -17,6 +17,10 @@ use crate::TrustedArtifactSignerV1;
 use crate::admit_manifest_at_withdrawal_head_v3;
 use crate::test_support::FixtureValue;
 
+#[cfg(unix)]
+#[path = "owner_pending_retirement_tests.rs"]
+mod retirement_tests;
+
 static NEXT_TEST_DIR: AtomicU64 = AtomicU64::new(1);
 
 struct TestDir(PathBuf);

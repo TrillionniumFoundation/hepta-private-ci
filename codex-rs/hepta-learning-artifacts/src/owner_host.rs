@@ -60,6 +60,10 @@ mod current_reader;
 mod pft_sidecars;
 pub(crate) use pft_sidecars::PublicationPayloadV1;
 
+#[path = "owner_pending_retirement.rs"]
+mod pending_retirement;
+pub use pending_retirement::ArtifactPublicationRetirementV1;
+
 pub use current_reader::ArtifactOwnerCurrentReaderV1;
 use current_reader::ArtifactOwnerStoreReader;
 
@@ -492,6 +496,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<ArtifactPublicationTransactionV1, ArtifactOwnerHostError> {
         let writer = self.require_current_writer(now)?;
+        self.require_unretired_operation(&operation_id)?;
         if admission.validated_manifest.manifest.producer_id != writer.producer_id
             || admission.withdrawal_scope_digest != self.verifier.trust.withdrawal_scope_digest
             || withdrawal_registry.scope_digest()
@@ -520,6 +525,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<RegistryAppendReceipt, ArtifactOwnerHostError> {
         let writer = self.require_current_writer(now)?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
         let admission = &transaction.intent().admission;
         let v2 = &admission.validated_manifest.manifest;
         if v2.producer_id != writer.producer_id {
@@ -581,6 +587,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<PathBuf, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
         let manifest = &transaction.intent().admission.validated_manifest.manifest;
         let relative = PathBuf::from("payloads").join(format!(
             "{}-{}.bin",
@@ -633,6 +640,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
         let encoded = encode_snapshot(registry, binding)?;
         let expected = RegistrySnapshotReceipt {
             binding,
@@ -687,6 +695,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<RegistryHeadWitnessReceipt, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
         let current = self.discover_current_head(now)?;
         let expected_predecessor = transaction.intent().expected_registry_predecessor_head;
         let requirement = match current.as_ref() {
@@ -802,6 +811,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<crate::ArtifactPublicationReceiptV1, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
         let current = self
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadConflict)?;
@@ -998,6 +1008,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<ArtifactPublicationTransactionV1, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_unretired_operation(&snapshot.intent.operation_id)?;
         let recovery = self
             .recover_publication(&snapshot.intent.operation_id)?
             .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
@@ -1516,6 +1527,10 @@ pub enum ArtifactOwnerHostError {
     CheckpointMissing,
     CheckpointGap,
     CheckpointMismatch,
+    PublicationRetired,
+    RetirementNotPermitted,
+    RetirementFrontierConflict,
+    RetirementMismatch,
     IdentityConflict,
     PathBoundary,
     Capacity,

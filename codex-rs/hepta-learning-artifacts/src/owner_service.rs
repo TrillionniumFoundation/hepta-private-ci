@@ -35,6 +35,9 @@ use crate::owner_host::PublicationPayloadV1;
 use crate::validate_registry_head_witness;
 use crate::verify_artifact_admission_v3;
 
+#[path = "owner_service_retirement.rs"]
+mod retirement;
+
 #[derive(Clone, Debug)]
 pub struct LearningArtifactOwnerServiceConfigV1 {
     pub root: PathBuf,
@@ -108,7 +111,7 @@ impl LearningArtifactOwnerService {
         }
         let trust = config.trust.clone();
         let lease = config.writer_lease.clone();
-        let host = match config.required_current_head {
+        let mut host = match config.required_current_head {
             Some(current) => LearningArtifactOwnerHost::open_with_required_current_head(
                 &config.root,
                 config.trust,
@@ -124,7 +127,11 @@ impl LearningArtifactOwnerService {
             )?,
         };
         let registry = host.recover_current_registry(config.now)?;
-        let recovery = host.recovery_required_operations()?;
+        let recovery = host.reconcile_retired_operations(
+            &config.withdrawal_registry,
+            config.storage_binding,
+            config.now,
+        )?;
         if recovery.len() > 1 {
             return Err(LearningArtifactOwnerServiceError::RecoveryConflict);
         }
@@ -311,6 +318,15 @@ impl LearningArtifactOwnerService {
             ));
         }
         let operation_id = request.operation_id.clone();
+        if let Err(error) = self.host.require_unretired_operation(&operation_id) {
+            self.rejected_requests = self.rejected_requests.saturating_add(1);
+            // A known retirement must not recreate the recovery fence from its
+            // deliberately preserved non-ACK checkpoint. Uncertain reads do.
+            if !matches!(&error, ArtifactOwnerHostError::PublicationRetired) {
+                self.recovery_required = Some(operation_id);
+            }
+            return Err(error.into());
+        }
         match self.publish_inner(&request, &payload) {
             Ok(receipt) => {
                 self.recovery_required = None;

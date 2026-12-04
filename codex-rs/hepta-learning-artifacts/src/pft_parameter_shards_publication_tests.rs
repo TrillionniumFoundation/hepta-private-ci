@@ -2,6 +2,10 @@ use super::*;
 use pretty_assertions::assert_eq;
 use std::io::Cursor;
 
+#[cfg(unix)]
+#[path = "owner_pending_retirement_pft_tests.rs"]
+mod retirement_tests;
+
 fn shards() -> Vec<PftParameterShardV1> {
     (0..2)
         .map(|owner| PftParameterShardV1 {

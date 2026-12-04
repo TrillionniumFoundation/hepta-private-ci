@@ -1,0 +1,55 @@
+//! Explicit disposition of the existing sole-owner recovery fence.
+
+use super::*;
+use crate::ArtifactPublicationRetirementV1;
+
+impl LearningArtifactOwnerService {
+    /// Stop only an unpublished pending operation whose exact withdrawal cut
+    /// advanced. This does not acknowledge it or revoke a published artifact.
+    /// The trusted host supplies `now`; no caller-supplied retirement is accepted.
+    /// This profile requires Unix directory sync and same-directory hard links.
+    /// Unsupported hosts or filesystems refuse; existing publication is unchanged.
+    pub fn retire_pending_after_withdrawal(
+        &mut self,
+        operation: &StableId,
+        now: u64,
+    ) -> Result<ArtifactPublicationRetirementV1, LearningArtifactOwnerServiceError> {
+        if self.draining {
+            return Err(LearningArtifactOwnerServiceError::ShuttingDown);
+        }
+        if now < self.last_now {
+            return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);
+        }
+        self.last_now = now;
+        if let Some(blocked) = &self.recovery_required
+            && blocked != operation
+        {
+            return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
+                blocked.clone(),
+            ));
+        }
+        match self.host.recover_publication(operation) {
+            Ok(Some(recovery))
+                if recovery.checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged =>
+            {
+                self.recovery_required = Some(operation.clone());
+            }
+            Ok(Some(_)) | Ok(None) => {}
+            Err(error) => {
+                self.recovery_required = Some(operation.clone());
+                return Err(error.into());
+            }
+        }
+        // On any write/sync/readback failure the uncertainty fence stays set.
+        // The Host method requires &mut self for the whole CURRENT-to-terminal
+        // interval in addition to the original lifetime cross-process OS lock.
+        let receipt = self.host.retire_unpublished_after_withdrawal(
+            operation,
+            &self.withdrawal_registry,
+            self.storage_binding,
+            now,
+        )?;
+        self.recovery_required = None;
+        Ok(receipt)
+    }
+}
