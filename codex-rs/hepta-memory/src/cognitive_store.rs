@@ -47,6 +47,13 @@ use crate::cognitive_model::SourceRevisionId;
 use crate::cognitive_path::canonical_path_without_redirection;
 use crate::framing::frame_part;
 
+#[path = "cognitive_store_gate.rs"]
+mod gate;
+use gate::CognitiveCommitGate;
+
+#[path = "cognitive_store_transactions.rs"]
+mod transactions;
+
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
 pub use recovery::CognitiveRecoveryAnchor;
@@ -222,6 +229,7 @@ pub enum CognitiveStoreError {
 #[derive(Clone)]
 pub struct CognitiveStore {
     pub(crate) pool: SqlitePool,
+    pub(crate) commit_gate: CognitiveCommitGate,
     pub(crate) owner_agent_id: AgentId,
     path: PathBuf,
     _open_guard: Option<Arc<CognitiveStoreOpenGuard>>,
@@ -309,6 +317,7 @@ impl CognitiveStore {
             owner_agent_id,
             path,
             _open_guard: None,
+            commit_gate: CognitiveCommitGate::default(),
         }
     }
 
@@ -330,8 +339,10 @@ impl CognitiveStore {
         sqlite_config
             .prepare_private_bootstrap_database(&path)
             .map_err(unavailable)?;
+        let commit_gate = CognitiveCommitGate::default();
+        let pool_gate = commit_gate.clone();
         let pool = sqlite_config
-            .open_durable_evidence_pool(&path)
+            .open_durable_evidence_pool_guarded(&path, move || pool_gate.commit_allowed())
             .await
             .map_err(unavailable)?;
         MIGRATOR.run(&pool).await.map_err(classify_migrate_error)?;
@@ -352,6 +363,7 @@ impl CognitiveStore {
             owner_agent_id: layout.agent_id().clone(),
             path,
             _open_guard: Some(open_guard),
+            commit_gate,
         })
     }
 
@@ -385,11 +397,7 @@ impl CognitiveStore {
         access: &CognitiveAccess,
         draft: &SourceDraft,
     ) -> Result<SourceRevisionId, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let source = self
             .append_source_tx(&mut transaction, access, draft)
             .await?;

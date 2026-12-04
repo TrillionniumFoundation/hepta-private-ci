@@ -96,11 +96,7 @@ impl CognitiveStore {
     /// Capture one coherent bounded owner cut. The host retains/authenticates it
     /// independently; this method does not publish an acknowledgement witness.
     pub async fn recovery_anchor(&self) -> Result<CognitiveRecoveryAnchor, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
         let anchor = capture(&mut transaction, &self.owner_agent_id).await?;
         transaction.commit().await.map_err(unavailable)?;
         Ok(anchor)
@@ -163,9 +159,11 @@ impl CognitiveStore {
             .materialize_identity_bound_recovery_copy(&source_guard, &candidate)
             .map_err(recovery_error)?;
 
+        let commit_gate = super::CognitiveCommitGate::default();
         let result = async {
+            let pool_gate = commit_gate.clone();
             let pool = config
-                .open_durable_evidence_pool(&candidate)
+                .open_durable_evidence_pool_guarded(&candidate, move || pool_gate.commit_allowed())
                 .await
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
             let authenticated = async {
@@ -223,8 +221,9 @@ impl CognitiveStore {
                 .and_then(|directory| directory.sync_all())
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
 
+            let pool_gate = commit_gate.clone();
             let pool = config
-                .open_durable_evidence_pool(&candidate)
+                .open_durable_evidence_pool_guarded(&candidate, move || pool_gate.commit_allowed())
                 .await
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
             let final_check = async {
@@ -266,6 +265,7 @@ impl CognitiveStore {
                 owner_agent_id: layout.agent_id().clone(),
                 path: candidate.clone(),
                 _open_guard: Some(std::sync::Arc::new(exclusive_guard)),
+                commit_gate,
             })
         }
         .await;
