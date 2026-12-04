@@ -63,6 +63,7 @@ impl LedgerWitnessStore {
         header.extend_from_slice(binding.as_array());
         let checksum = Digest32::of_bytes(&header);
         header.extend_from_slice(checksum.as_array());
+        file.seek(SeekFrom::Start(0))?;
         file.write_all(&header)
             .and_then(|()| file.sync_all())
             .map_err(|_| DurableLedgerError::Indeterminate)?;
@@ -76,8 +77,17 @@ impl LedgerWitnessStore {
     }
 
     /// Recover the independently retained witness. Only an incomplete final
-    /// frame can be truncated; complete invalid history is corruption.
+    /// frame can be truncated; complete invalid history is corruption. Sync
+    /// recovered bytes before exposing a frontier, even without truncation.
     pub fn recover(file: File, binding: Digest32) -> Result<Self, DurableLedgerError> {
+        Self::recover_with_sync(file, binding, File::sync_all)
+    }
+
+    fn recover_with_sync(
+        file: File,
+        binding: Digest32,
+        sync_all: impl FnOnce(&File) -> std::io::Result<()>,
+    ) -> Result<Self, DurableLedgerError> {
         validate_binding(binding)?;
         let mut file = LockedFile::acquire(file)?;
         let length = file.metadata()?.len();
@@ -109,9 +119,9 @@ impl LedgerWitnessStore {
         }
         if cursor != length {
             file.set_len(cursor)
-                .and_then(|()| file.sync_all())
                 .map_err(|_| DurableLedgerError::Indeterminate)?;
         }
+        sync_all(&file).map_err(|_| DurableLedgerError::Indeterminate)?;
         file.seek(SeekFrom::Start(cursor))?;
         Ok(Self {
             file,
