@@ -1,0 +1,173 @@
+{
+  "chronology_limit": "OSF API timestamps and frozen hashes authenticate public deposition order, not a machine-verifiable proof of when every inference token was generated; no GPU logs were recreated.",
+  "classification": "CPU statistical replay/regrading of official frozen outputs; no independent model inference reproduction",
+  "code_commit": "d3b6dc171d560e8e7876988b8acc29f457ddc68f",
+  "code_tag": "prereg-v1.0",
+  "component": "https://osf.io/3r9vq",
+  "cpu_reproduction_command": [
+    "venv/bin/python",
+    "recheck_frozen_outputs.py",
+    "--root",
+    "ARCHIVE_DIRECTORY",
+    "--output",
+    "NEW_EMPTY_OUTPUT_DIRECTORY"
+  ],
+  "dataset_pin": "HuggingFaceH4/MATH-500@6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+  "errors_retained": "Initial tool attempts python3 relative executable and symlink /tmp binary-write were rejected before execution; corrected absolute executable and canonical /private/tmp. No model generation or grading retry occurred.",
+  "files_api": "https://api.osf.io/v2/nodes/3r9vq/files/osfstorage/",
+  "full_gpu_run_repeated": false,
+  "input_archives": [
+    {
+      "bytes": 460146,
+      "name": "wsp-check-prereg-v1.0.zip",
+      "sha256": "7c8b8e0e6cb6959b06bfa14bdd49ccb58697ad31937c2a7b69a83f8eaaace085"
+    },
+    {
+      "bytes": 62150462,
+      "name": "wsp-check-outputs-v1.zip",
+      "sha256": "14a7ddc7882661c53824f06fcf796434e1e7fbb9ebc222050f079e87a9d748d1"
+    }
+  ],
+  "jobs": {
+    "official_download": "1a243326926-e37d-bbc9",
+    "pinned_cpu_dependencies": "1a2433ba01b-e37d-bca6",
+    "posthoc_interaction_tokens": "1a243462163-e37d-bd7c",
+    "regrading_and_registered_analysis": "1a2433dfa2d-e37d-bce3"
+  },
+  "model_pins": {
+    "base": "Qwen/Qwen3.5-0.8B@2fc06364715b967f1860aea9cf38778875588b17",
+    "edited": "RikiyaT/Qwen3.5-0.8B-weight-space-programming@d1671a178705bcab7644806d23c535517f35723b"
+  },
+  "official_files": [
+    {
+      "attributes": {
+        "checkout": null,
+        "current_user_can_comment": false,
+        "current_version": 1,
+        "date_created": "2026-11-06T12:58:10.151018Z",
+        "date_modified": "2026-11-06T12:58:10.151018",
+        "extra": {
+          "downloads": 0,
+          "hashes": {
+            "md5": "e854ad412812fe435af29970f111b55e",
+            "sha256": "df31e31c467e7b2e1641b1c6876b03072efecd589641efbee15a2248d15c1281"
+          }
+        },
+        "guid": null,
+        "kind": "file",
+        "last_touched": null,
+        "materialized_path": "/MANIFEST.sha256",
+        "name": "MANIFEST.sha256",
+        "path": "/6aedcee2826e85dfeee2c212",
+        "provider": "osfstorage",
+        "show_as_unviewed": false,
+        "size": 4211,
+        "tags": []
+      },
+      "download": "https://osf.io/download/6aedcee2826e85dfeee2c212/",
+      "name": "MANIFEST.sha256"
+    },
+    {
+      "attributes": {
+        "checkout": null,
+        "current_user_can_comment": false,
+        "current_version": 1,
+        "date_created": "2026-11-06T12:58:19.037058Z",
+        "date_modified": "2026-11-06T12:58:19.037058",
+        "extra": {
+          "downloads": 0,
+          "hashes": {
+            "md5": "153d56d01439da550d827eb2168da97e",
+            "sha256": "7c8b8e0e6cb6959b06bfa14bdd49ccb58697ad31937c2a7b69a83f8eaaace085"
+          }
+        },
+        "guid": null,
+        "kind": "file",
+        "last_touched": null,
+        "materialized_path": "/wsp-check-prereg-v1.0.zip",
+        "name": "wsp-check-prereg-v1.0.zip",
+        "path": "/6aedceeb022370e2ddca3532",
+        "provider": "osfstorage",
+        "show_as_unviewed": false,
+        "size": 460146,
+        "tags": []
+      },
+      "download": "https://osf.io/download/6aedceeb022370e2ddca3532/",
+      "name": "wsp-check-prereg-v1.0.zip"
+    },
+    {
+      "attributes": {
+        "checkout": null,
+        "current_user_can_comment": false,
+        "current_version": 1,
+        "date_created": "2026-11-07T01:54:35.827328Z",
+        "date_modified": "2026-11-07T01:54:35.827328",
+        "extra": {
+          "downloads": 0,
+          "hashes": {
+            "md5": "8d18cfc7a4fda7a76dca492d09c41dbd",
+            "sha256": "fe5ffb6085e2780af86d6a08a3a458d541c90b3ff0cb2a3b9f29699907be0abd"
+          }
+        },
+        "guid": null,
+        "kind": "file",
+        "last_touched": null,
+        "materialized_path": "/wsp-check-exploratory-addendum-1.md",
+        "name": "wsp-check-exploratory-addendum-1.md",
+        "path": "/6aee84db8bc175dbcfe2c1e3",
+        "provider": "osfstorage",
+        "show_as_unviewed": false,
+        "size": 3318,
+        "tags": []
+      },
+      "download": "https://osf.io/download/6aee84db8bc175dbcfe2c1e3/",
+      "name": "wsp-check-exploratory-addendum-1.md"
+    },
+    {
+      "attributes": {
+        "checkout": null,
+        "current_user_can_comment": false,
+        "current_version": 1,
+        "date_created": "2026-11-08T00:43:41.548163Z",
+        "date_modified": "2026-11-08T00:43:41.548163",
+        "extra": {
+          "downloads": 0,
+          "hashes": {
+            "md5": "8dfc35ca5ba97ed53e649494644c8d10",
+            "sha256": "14a7ddc7882661c53824f06fcf796434e1e7fbb9ebc222050f079e87a9d748d1"
+          }
+        },
+        "guid": null,
+        "kind": "file",
+        "last_touched": null,
+        "materialized_path": "/wsp-check-outputs-v1.zip",
+        "name": "wsp-check-outputs-v1.zip",
+        "path": "/6aefc5bdd7a8cc0e81e2c17c",
+        "provider": "osfstorage",
+        "show_as_unviewed": false,
+        "size": 62150462,
+        "tags": []
+      },
+      "download": "https://osf.io/download/6aefc5bdd7a8cc0e81e2c17c/",
+      "name": "wsp-check-outputs-v1.zip"
+    }
+  ],
+  "official_gpu_cost_reported": "26 A40 GPU-hours for the original authors check; not spent by this audit",
+  "original_edit_code_commit": "4d09ba6d6a7e891dd8063974dfe81b3d78e3494f",
+  "paper": "https://arxiv.org/html/2612.05890v1",
+  "paper_submitted_utc": "2026-12-03T15:15:31Z",
+  "posthoc_command": [
+    "venv/bin/python",
+    "recheck_interaction_tokens.py",
+    "--root",
+    "ARCHIVE_DIRECTORY"
+  ],
+  "preregistration": "https://osf.io/w4g7u",
+  "preregistration_known_information": "Registration explicitly discloses thinking-on pilot 100 problems x1 and format-only never-scored thinking-off 5 per model; full four conditions regenerated per authors.",
+  "public_results_known_before_replay": true,
+  "recorded_utc": "2026-12-04T22:57:29.079381+00:00",
+  "registration_api": "https://api.osf.io/v2/registrations/w4g7u/",
+  "registration_created_utc": "2026-11-06T14:19:14.307151",
+  "registration_date_utc": "2026-11-06T14:19:14.279965",
+  "schema": "hepta.cochran-official-frozen-output-audit-provenance.v1"
+}
