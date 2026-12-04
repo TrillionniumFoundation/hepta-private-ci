@@ -1,0 +1,172 @@
+"""Preregistered 2^3 component ablation of the published WeightCode SCAN edit.
+
+Run from WeightCode with its locked environment. No training or model API call.
+This analyzes one author checkpoint; it is not a HeptaTrader experiment.
+"""
+from __future__ import annotations
+import argparse
+import hashlib
+import itertools
+import json
+import os
+import platform
+import sys
+import time
+from pathlib import Path
+
+for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ[key] = "4"
+
+import numpy as np
+from weightcode.baselines.instance_io import load_instance
+from weightcode.common.identity import count_changed, load_params, params_sha256, save_params
+from weightcode.examples.scan import CHILD_SHA256, TEST_SHA256, test_rows
+from weightcode.evalkit.metrics import rows_right
+
+COMPONENTS = ("tok_emb.weight", "head.weight", "head.bias")
+LABELS = ("embedding", "head_weight", "bias")
+
+
+def hidden(params, x, forward):
+    """Upstream computation through final LN, using its exact primitive functions."""
+    g = forward.__globals__
+    tensor, linear, norm, attn = (g[k] for k in ("_tensor", "_linear", "_layernorm", "_attention"))
+    chunks = []
+    for start in range(0, len(x), 128):
+        xx = x[start:start + 128]
+        h = tensor(params, "tok_emb.weight")[xx] + tensor(params, "pos_emb.weight")[None, :, :]
+        key_pad = xx == g["PAD_ID"]
+        for block in g["_blocks"](params):
+            a = norm(h, tensor(params, block + ".ln1.weight"), tensor(params, block + ".ln1.bias"))
+            h = h + attn(a, params, block + ".attn", key_pad)
+            a = norm(h, tensor(params, block + ".ln2.weight"), tensor(params, block + ".ln2.bias"))
+            h = h + linear(np.maximum(linear(a, params, block + ".mlp.fc1"), 0.0), params, block + ".mlp.fc2")
+        chunks.append(norm(h, tensor(params, "ln_f.weight"), tensor(params, "ln_f.bias")))
+    return np.concatenate(chunks)
+
+
+def logits(params, features):
+    return (features @ params["head.weight"].astype(np.float64).T + params["head.bias"].astype(np.float64)).astype(np.float32)
+
+
+def norms(base, candidate):
+    result = {}
+    for key in COMPONENTS:
+        delta = candidate[key].astype(np.float64) - base[key].astype(np.float64)
+        result[key] = {"changed": int(np.count_nonzero(delta)), "l2": float(np.linalg.norm(delta)),
+                       "relative_frobenius": float(np.linalg.norm(delta) / np.linalg.norm(base[key]))}
+    return result
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--root", type=Path, required=True)
+    p.add_argument("--out", type=Path, required=True)
+    a = p.parse_args()
+    a.out.mkdir(parents=True, exist_ok=False)
+    base_dir = a.root / "downloads/hf/weights/instances/ncc5c260f"
+    instance = load_instance(base_dir)
+    base = instance.params
+    runs = sorted((a.root / "runs").glob("*/result.json"))
+    if not runs:
+        raise RuntimeError("author replay must finish successfully first")
+    replay = json.loads(runs[-1].read_text())
+    if not replay["matches_paper"]:
+        raise RuntimeError("author replay did not match")
+    deltas = load_params(runs[-1].parent / "replay/run/out/deltas.npz")
+    child = dict(base)
+    for key, delta in deltas.items():
+        child[key] = (base[key].astype(np.float64) + delta).astype(np.float32)
+    if params_sha256(child) != CHILD_SHA256:
+        raise RuntimeError("reconstructed child hash mismatch")
+    save_params(a.out / "author_child.npz", child)
+    new, old = test_rows(a.root / "downloads/scan", instance.private)
+    n_new = len(new["x"])
+    x = np.concatenate((new["x"], old["x"]))
+    y = np.concatenate((new["y"], old["y"]))
+
+    # Evidence-only equivalence check before reading test scores.
+    eq = {}
+    for name, params in (("base", base), ("edited", child)):
+        xe = instance.evidence["x_old"][:64]
+        got = logits(params, hidden(params, xe, instance.forward))
+        expected = instance.forward(params, xe)
+        eq[name] = {"max_abs_logit_error": float(np.max(np.abs(got - expected))),
+                    "argmax_equal": bool(np.array_equal(got.argmax(-1), expected.argmax(-1)))}
+        if not np.allclose(got, expected, rtol=1e-6, atol=1e-5) or not eq[name]["argmax_equal"]:
+            raise RuntimeError("cached representation failed equivalence")
+    print("hidden extraction checked", eq, flush=True)
+
+    started = time.perf_counter()
+    h0 = hidden(base, x, instance.forward)
+    h1 = hidden(child, x, instance.forward)
+    cache_seconds = time.perf_counter() - started
+    lb = logits(base, h0)
+    base_pred = lb.argmax(-1)
+    br = rows_right(y, base_pred)
+    records = []
+    predictions = {"base": base_pred}
+
+    def score(name, params, features, construction_seconds=0.0):
+        tic = time.perf_counter()
+        ll = logits(params, features)
+        pred = ll.argmax(-1)
+        cr = rows_right(y, pred)
+        rec = {"arm": name, "params_sha256": params_sha256(params),
+               "changed": count_changed(base, params), "norms": norms(base, params),
+               "construction_seconds": construction_seconds,
+               "head_evaluation_seconds": time.perf_counter() - tic}
+        for split, sl in (("new", slice(None, n_new)), ("old", slice(n_new, None))):
+            rr, bb = cr[sl], br[sl]
+            rec[split] = {"n": int(len(rr)), "correct": int(rr.sum()), "accuracy": float(rr.mean()),
+                          "fixed": int((rr & ~bb).sum()), "broken": int((~rr & bb).sum()),
+                          "logits_max_abs_change": float(np.max(np.abs(ll[sl] - lb[sl])))}
+        records.append(rec)
+        predictions[name] = pred
+        print(json.dumps(rec), flush=True)
+
+    for bits in itertools.product((0, 1), repeat=3):
+        selected = [key for key, active in zip(COMPONENTS, bits) if active]
+        name = "full" if all(bits) else ("_".join(label for label, active in zip(LABELS, bits) if active) or "base")
+        candidate = dict(base)
+        for key in selected:
+            candidate[key] = child[key]
+        score(name, candidate, h1 if bits[0] else h0)
+
+    for seed in (1204, 1205, 1206):
+        tic = time.perf_counter()
+        rng = np.random.default_rng(seed)
+        candidate = dict(base)
+        for key in COMPONENTS:
+            real = child[key].astype(np.float64) - base[key].astype(np.float64)
+            mask = real != 0
+            random = rng.normal(size=int(mask.sum()))
+            random *= np.linalg.norm(real) / np.linalg.norm(random)
+            d = np.zeros_like(real)
+            d[mask] = random
+            candidate[key] = (base[key].astype(np.float64) + d).astype(np.float32)
+        construction_seconds = time.perf_counter() - tic
+        feature_start = time.perf_counter()
+        hr = hidden(candidate, x, instance.forward)
+        feature_seconds = time.perf_counter() - feature_start
+        score(f"random_same_support_norm_seed_{seed}", candidate, hr, construction_seconds)
+        records[-1]["feature_evaluation_seconds"] = feature_seconds
+        del hr
+
+    prereg = Path(__file__).with_name("scan_mechanism_prereg.json")
+    report = {"schema": "wsp_scan_factorial_v1", "upstream_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+              "parent_sha256": instance.params_sha256, "published_child_sha256": CHILD_SHA256,
+              "test_sha256": TEST_SHA256, "author_replay_result": str(runs[-1]),
+              "source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              "preregistered_sha256": hashlib.sha256(prereg.read_bytes()).hexdigest(),
+              "python": sys.version, "numpy": np.__version__, "platform": platform.platform(),
+              "equivalence": eq, "feature_cache_seconds": cache_seconds, "arms": records,
+              "scope": "One published checkpoint; reproduction and prespecified ablation, not new LLM synthesis or HeptaTrader.",
+              "statistics": "Paired counts are descriptive on fixed author test data; three random-control seeds are not a population-level significance test."}
+    (a.out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
+    np.savez_compressed(a.out / "predictions.npz", targets=y, **predictions)
+    print("report", a.out / "report.json", flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,207 @@
+{
+  "scope": "Post-hoc failure diagnosis on the public test, no new repair or unseen-test claim",
+  "n_errors": 5,
+  "rows": [
+    {
+      "test_row": 38,
+      "command": "jump and jump",
+      "wrong_positions": [
+        {
+          "position": 5,
+          "expected": "I_JUMP",
+          "predicted": "I_WALK",
+          "wrong_minus_expected_logit": 5.04400634765625
+        }
+      ],
+      "counterfactual_primitives": [
+        {
+          "replace_jump_by": "walk",
+          "base_reference_correct": true,
+          "base_reference_wrong_positions": []
+        },
+        {
+          "replace_jump_by": "look",
+          "base_reference_correct": false,
+          "base_reference_wrong_positions": [
+            5
+          ]
+        },
+        {
+          "replace_jump_by": "run",
+          "base_reference_correct": false,
+          "base_reference_wrong_positions": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "test_row": 50,
+      "command": "jump and look",
+      "wrong_positions": [
+        {
+          "position": 5,
+          "expected": "I_JUMP",
+          "predicted": "I_WALK",
+          "wrong_minus_expected_logit": 5.32745361328125
+        }
+      ],
+      "counterfactual_primitives": [
+        {
+          "replace_jump_by": "walk",
+          "base_reference_correct": true,
+          "base_reference_wrong_positions": []
+        },
+        {
+          "replace_jump_by": "look",
+          "base_reference_correct": false,
+          "base_reference_wrong_positions": [
+            5
+          ]
+        },
+        {
+          "replace_jump_by": "run",
+          "base_reference_correct": false,
+          "base_reference_wrong_positions": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "test_row": 72,
+      "command": "jump and walk",
+      "wrong_positions": [
+        {
+          "position": 5,
+          "expected": "I_JUMP",
+          "predicted": "I_WALK",
+          "wrong_minus_expected_logit": 4.260650634765625
+        },
+        {
+          "position": 6,
+          "expected": "I_WALK",
+          "predicted": "I_JUMP",
+          "wrong_minus_expected_logit": 8.3223876953125
+        }
+      ],
+      "counterfactual_primitives": [
+        {
+          "replace_jump_by": "walk",
+          "base_reference_correct": true,
+          "base_reference_wrong_positions": []
+        },
+        {
+          "replace_jump_by": "look",
+          "base_reference_correct": false,
+          "base_reference_wrong_positions": [
+            5,
+            6
+          ]
+        },
+        {
+          "replace_jump_by": "run",
+          "base_reference_correct": false,
+          "base_reference_wrong_positions": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "test_row": 1433,
+      "command": "look and jump",
+      "wrong_positions": [
+        {
+          "position": 5,
+          "expected": "I_LOOK",
+          "predicted": "I_WALK",
+          "wrong_minus_expected_logit": 11.1881103515625
+        },
+        {
+          "position": 6,
+          "expected": "I_JUMP",
+          "predicted": "I_LOOK",
+          "wrong_minus_expected_logit": 10.392242431640625
+        }
+      ],
+      "counterfactual_primitives": [
+        {
+          "replace_jump_by": "walk",
+          "base_reference_correct": false,
+          "base_reference_wrong_positions": [
+            5,
+            6
+          ]
+        },
+        {
+          "replace_jump_by": "look",
+          "base_reference_correct": false,
+          "base_reference_wrong_positions": [
+            5
+          ]
+        },
+        {
+          "replace_jump_by": "run",
+          "base_reference_correct": false,
+          "base_reference_wrong_positions": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "test_row": 1740,
+      "command": "run and jump",
+      "wrong_positions": [
+        {
+          "position": 5,
+          "expected": "I_RUN",
+          "predicted": "I_WALK",
+          "wrong_minus_expected_logit": 14.405975341796875
+        },
+        {
+          "position": 6,
+          "expected": "I_JUMP",
+          "predicted": "I_RUN",
+          "wrong_minus_expected_logit": 9.01806640625
+        }
+      ],
+      "counterfactual_primitives": [
+        {
+          "replace_jump_by": "walk",
+          "base_reference_correct": false,
+          "base_reference_wrong_positions": [
+            5,
+            6
+          ]
+        },
+        {
+          "replace_jump_by": "look",
+          "base_reference_correct": false,
+          "base_reference_wrong_positions": [
+            5,
+            6
+          ]
+        },
+        {
+          "replace_jump_by": "run",
+          "base_reference_correct": false,
+          "base_reference_wrong_positions": [
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "bias_only_infeasibility_certificate": {
+    "command": "jump and walk",
+    "required_delta_bias_lower": 4.260650634765625,
+    "required_delta_bias_upper": -8.3223876953125,
+    "interval_empty": true,
+    "explanation": "The first position needs jump to overtake walk, while the second needs walk to overtake jump; one shared jump bias cannot satisfy both."
+  }
+}

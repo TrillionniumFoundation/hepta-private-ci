@@ -1,0 +1,14 @@
+{
+  "purpose": "Independent 2026-12-04 replay of the published WeightCode SCAN program and a new mechanistic factorial ablation; not a new LLM synthesis or a HeptaTrader experiment.",
+  "upstream_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "instance": "ncc5c260f",
+  "session": "s9be29c2c302e4daa",
+  "test_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+  "components": ["tok_emb.weight", "head.weight", "head.bias"],
+  "factorial_arms": ["base", "embedding", "head_weight", "bias", "embedding_head_weight", "embedding_bias", "head_weight_bias", "full"],
+  "negative_controls": "Three seeds 1204,1205,1206; random Gaussian edits on exactly the changed entries with matching per-tensor Euclidean norm. No outcome-dependent tuning.",
+  "evaluation": "Every frozen arm is scored once on all 2568 new and 1000 old commands. The public author split is known and is a reproduction test, not a new hidden test. No candidate selection based on these results.",
+  "metrics": ["new exact match", "old exact match", "old fixed and broken count", "new exact-match McNemar discordance vs base", "changed scalar count", "patch Euclidean and relative Frobenius norms", "construction wall time", "evaluation wall time"],
+  "compute": "Local CPU, at most four BLAS threads. Cache final hidden representations when comparing head-only variants. Validate instrumented hidden extraction on first 64 evidence rows against the unchanged upstream forward before using the cache.",
+  "limitations": "Same one trained checkpoint and one fixed test set; no statistical claim about all models, financial returns, independently rediscovered edits, or weight-programming superiority to training. The author program knows grammar and uses forward passes."
+}

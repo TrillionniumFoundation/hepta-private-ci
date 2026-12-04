@@ -1,0 +1,101 @@
+{
+  "schema": "scan_prediction_row_audit_v1",
+  "calculation": "All output slots with target>=0 must exactly match; ignored slots do not participate",
+  "groups": {
+    "experience65": {
+      "archive_sha256": "630c7b14a9c1c0d25229fc5d91d13f84e915bbb619b735a8e6176597078fedd2",
+      "predictions_npz_sha256": "91197cd31cef37e891a1817f7a4bca11657ceefc549e069d15285ad11b85b71e",
+      "targets_shape": [
+        3568,
+        59
+      ],
+      "targets_sha256": "787c83cb374585727bd9e05ac9a06f1978d9d44ff67b4bf9bf830f9ea8d44757",
+      "target_dtype": "int64",
+      "masks": {},
+      "models": {
+        "base": {
+          "prediction_raw_sha256": "507481c4d70b80021995c8f25585764ff8f9fcfcae7d184f57ffe87f06327569",
+          "prediction_dtype": "int64",
+          "correct_rows": 996,
+          "new_correct": 0,
+          "old_correct": 996,
+          "length": 3568,
+          "packed_little_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/3+/////////////////////////////////////3////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8="
+        },
+        "wsp_000": {
+          "prediction_raw_sha256": "507481c4d70b80021995c8f25585764ff8f9fcfcae7d184f57ffe87f06327569",
+          "prediction_dtype": "int64",
+          "correct_rows": 996,
+          "new_correct": 0,
+          "old_correct": 996,
+          "length": 3568,
+          "packed_little_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/3+/////////////////////////////////////3////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8="
+        },
+        "wsp_111": {
+          "prediction_raw_sha256": "1fe1ec1c9000669c3620b44223d9b6f6707449e48e51474380a4a63b36956527",
+          "prediction_dtype": "int64",
+          "correct_rows": 3559,
+          "new_correct": 2563,
+          "old_correct": 996,
+          "length": 3568,
+          "packed_little_base64": "/////7//+////v/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9/////////////////////////////////////////////////+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////f/3+/////////////////////////////////////3////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8="
+        }
+      }
+    },
+    "counterfactual": {
+      "archive_sha256": "5f4e07af3fde7e75ea95ec31026da967c415f18cf6b08fab30eca31776e12c8b",
+      "predictions_npz_sha256": "c7e1e1d15d6b00a215eb72ffe643f1050f1c11faafad8afb97449272605f687e",
+      "targets_shape": [
+        3568,
+        59
+      ],
+      "targets_sha256": "787c83cb374585727bd9e05ac9a06f1978d9d44ff67b4bf9bf830f9ea8d44757",
+      "target_dtype": "int64",
+      "masks": {
+        "new_unqueried_mask": {
+          "count": 2269,
+          "length": 2568,
+          "packed_little_base64": "//////+7cjfN7f/////9+Xddr///////9/f2nv////9/+z3NOf//////P2l+6///////X/u+//////+//v7/////X3953v//////H9/t67f//////393z/7/////fX/a7uf/////lrnf9v///39f+/v/////9Vt93///////vt7W///////jef3/////13m93v//////v29Po+////9/ve+v/////9//8t/7//////lp7/X/f/99///+z/9/9vfs+//v/7///////+v/3f7////Xf9////P/V/9/f/+/+9f/3f/3/n//r//////v/f//j//3//rnr//+b3/+////u3/2d/7//H/79//n9/z//3/3/3//3f793/7nf//9/++f/d/+2//r/t/9+//97//3/79//ff/3//8X/+7f7v/3X/v"
+        }
+      },
+      "models": {
+        "base": {
+          "prediction_raw_sha256": "507481c4d70b80021995c8f25585764ff8f9fcfcae7d184f57ffe87f06327569",
+          "prediction_dtype": "int64",
+          "correct_rows": 996,
+          "new_correct": 0,
+          "old_correct": 996,
+          "length": 3568,
+          "packed_little_base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/3+/////////////////////////////////////3////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8="
+        },
+        "published_wsp": {
+          "prediction_raw_sha256": "1fe1ec1c9000669c3620b44223d9b6f6707449e48e51474380a4a63b36956527",
+          "prediction_dtype": "int64",
+          "correct_rows": 3559,
+          "new_correct": 2563,
+          "old_correct": 996,
+          "length": 3568,
+          "packed_little_base64": "/////7//+////v/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9/////////////////////////////////////////////////+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////f/3+/////////////////////////////////////3////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8="
+        },
+        "adam_same257_cf_lr0.01_step300": {
+          "prediction_raw_sha256": "2c93ecc15212312fd2f6b5b019419d0e97ba362eeb744eb0b223d12e073f1826",
+          "prediction_dtype": "int64",
+          "correct_rows": 3510,
+          "new_correct": 2514,
+          "old_correct": 996,
+          "length": 3568,
+          "packed_little_base64": "fwD1/69/ku///v////////////////////////////////////////////////////////////////////f+////v////////////////////////////////////////////////////////////////////////9////////////////////////////////////////////////////////v+//v/vf/3//////v//6/9//////////////9//////////////////////////////77+/+H///////////////9/////////////////////+v/////f//f//////f///////////////////////////////6P//////////////////////////////////////v//////////f/3+/////////////////////////////////////3////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8="
+        },
+        "adam_full_cf_lr0.0001_step300": {
+          "prediction_raw_sha256": "9855626aec71ca9235cc20b37a6f79aa444cd8adc06cbd8d369a28062795c835",
+          "prediction_dtype": "int64",
+          "correct_rows": 3230,
+          "new_correct": 2234,
+          "old_correct": 996,
+          "length": 3568,
+          "packed_little_base64": "UEY1fwf+/////u3//////////4nv/7///////zf//+f//////+///////////1/wf/u9//9/0b6//////xdwTH7j+P////P////////////D+3///////7X//////////x/o////////v/+///////+//////////0H8///3//////z//v///3/qJn7w/////1n////////////3////////A+DIz/3///+Xhsn54////4/8/6f/W/t//yH4v/+//Pf///9//4n/v//L/wX47b/+/v/+v315/uP//4P8/////4P8n///+/e////7H/Hv/+9/6v//d9///89///+v/vv//2/1/9t//9///v//////9f/v//+v/////ZP//x/5f+X/f8b/tf8//+9/////wf/6/37Cf/v//f///f+5/r//f/3+/////////////////////////////////////3////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8="
+        }
+      }
+    }
+  }
+}
