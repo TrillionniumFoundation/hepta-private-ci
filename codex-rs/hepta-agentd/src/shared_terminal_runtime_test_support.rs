@@ -1,4 +1,6 @@
 //! Synthetic test credentials, actual durable owners and Fleet/Memory stores.
+use std::fs::File;
+use std::fs::OpenOptions;
 use std::path::Path;
 use std::sync::Arc;
 
@@ -82,7 +84,43 @@ pub(super) fn learning(
     mode: WitnessMode,
     now: u64,
 ) -> (Arc<IntuitionPolicyLearningSink>, Signing) {
-    let (writer, signing) = owners::learning(path, mode, now).expect("fixture learning owner");
+    let (writer, signing) = match mode {
+        WitnessMode::Writable => owners::learning(path, mode, now),
+        WitnessMode::ReadOnly => {
+            owners::learning_with_witness(path, now, |writable, witness_path| {
+                let binding = writable.binding();
+                drop(writable);
+                let writable = OpenOptions::new()
+                    .read(true)
+                    .write(true)
+                    .open(witness_path)?;
+                let readonly = File::open(witness_path)?;
+                #[cfg(unix)]
+                {
+                    use std::os::unix::fs::MetadataExt;
+                    let writer = writable.metadata()?;
+                    let reader = readonly.metadata()?;
+                    if (writer.dev(), writer.ino()) != (reader.dev(), reader.ino()) {
+                        return Err("fixture witness handles refer to different files".into());
+                    }
+                }
+                #[cfg(windows)]
+                {
+                    let writer = winapi_util::file::information(&writable)?;
+                    let reader = winapi_util::file::information(&readonly)?;
+                    if (writer.volume_serial_number(), writer.file_index())
+                        != (reader.volume_serial_number(), reader.file_index())
+                    {
+                        return Err("fixture witness handles refer to different files".into());
+                    }
+                }
+                let witness =
+                    codex_hepta_learning_ledger::LedgerWitnessStore::recover(writable, binding)?;
+                Ok(witness.with_append_file_for_qualification(readonly))
+            })
+        }
+    }
+    .expect("fixture learning owner");
     (
         Arc::new(IntuitionPolicyLearningSink::new(writer)),
         Signing(signing),

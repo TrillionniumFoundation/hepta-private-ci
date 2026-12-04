@@ -211,3 +211,44 @@ fn readonly_witness_recovery_rejects_unavailable_file_sync() {
     let recovered = must(LedgerWitnessStore::recover(fixture.file(), binding()));
     assert_eq!(must(recovered.frontier()), LedgerWitnessFrontier::empty());
 }
+
+#[cfg(feature = "qualification-legacy-write")]
+#[test]
+fn readonly_append_after_normal_recovery_preserves_header_and_owner_lock() {
+    let fixture = Fixture::new();
+    drop(must(LedgerWitnessStore::create(fixture.file(), binding())));
+    let header = must(fs::read(fixture.root.join("witness")));
+    let readonly = must(File::open(fixture.root.join("witness")));
+    let mut recovered = must(LedgerWitnessStore::recover(fixture.file(), binding()))
+        .with_append_file_for_qualification(readonly);
+    assert_eq!(must(recovered.frontier()), LedgerWitnessFrontier::empty());
+    assert!(matches!(
+        fixture.file().try_lock(),
+        Err(TryLockError::WouldBlock)
+    ));
+    let one = LedgerWitnessFrontier {
+        anchor: LedgerAnchor {
+            sequence: 1,
+            chain_digest: digest("readonly-append-chain-1"),
+        },
+        segment: None,
+        sealed: false,
+    };
+    assert_eq!(
+        recovered.advance(LedgerWitnessFrontier::empty(), one),
+        Err(DurableLedgerError::Indeterminate)
+    );
+    assert_eq!(recovered.frontier(), Err(DurableLedgerError::Poisoned));
+    assert!(matches!(
+        fixture.file().try_lock(),
+        Err(TryLockError::WouldBlock)
+    ));
+    drop(recovered);
+    assert_eq!(must(fs::read(fixture.root.join("witness"))), header);
+    let contender = fixture.file();
+    must(contender.try_lock());
+    must(contender.unlock());
+    drop(contender);
+    let recovered = must(LedgerWitnessStore::recover(fixture.file(), binding()));
+    assert_eq!(must(recovered.frontier()), LedgerWitnessFrontier::empty());
+}
