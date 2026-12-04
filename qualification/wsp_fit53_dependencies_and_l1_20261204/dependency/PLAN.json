@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.fit53-dependency-probe-plan.v1",
+  "remote_root": "/home/qian-qi/.local/state/hcsn-wsp-dependency-probe-20261204-v1",
+  "source_commit": "1eaaf500e4cbe026ad17dbe411c2ae59ba6ed414",
+  "binary": {
+    "path": "/home/qian-qi/work/wsp-fit53-b49-20261204-v1/native/hepta-runtime",
+    "bytes": 26686544,
+    "sha256": "7bf3ea2506fd580ffd8849f3dfe26ce931578a9a2bb264977584aec5ee95c238"
+  },
+  "checkpoint": {
+    "path": "/home/qian-qi/work/wsp-terminal-permutation-fit53-20261204-v1/inputs/BASELINE_MODEL.json",
+    "bytes": 384444,
+    "sha256": "d64fe724e54a73aed5ae4bb638e8b2f0ffd2168668016b038cfd57d5b72b8f0c"
+  },
+  "public": [
+    {
+      "world": "0000",
+      "path": "/home/qian-qi/work/wsp-terminal-permutation-fit53-20261204-v1/inputs/world_0000_PUBLIC.json",
+      "bytes": 986,
+      "sha256": "1b51c51f450a0c4acea6c8b20750aa0a9dbf89762d505b797952dc96c160caab"
+    },
+    {
+      "world": "0032",
+      "path": "/home/qian-qi/work/wsp-terminal-permutation-fit53-20261204-v1/inputs/world_0032_PUBLIC.json",
+      "bytes": 984,
+      "sha256": "16cf08ada19c85c54116326ec6492119b8e9704a67852dd6c14e31ee04c1ef2d"
+    }
+  ],
+  "core_source_sha256": "2ddf71bb3dd7cb252d0472fdc71c9209cf2e536cb2157643008cb38424343d3d",
+  "target_contract_sha256": "89cd37c30efb431a362480e26246877140ebc04263881d8f142cd4e5bb96c965",
+  "sources": {
+    "probe.py": "ddbad43508bb0faa9a6252982102645dd8a23e6bdf05e633a1b2fe68612c3418",
+    "mcp_transport.py": "d3c3fb76fd3bfb43f243f443d075cb74a10a761e7350d2aeccc06707f1fff824",
+    "THEOREM.md": "7da0121936c0e0a44692405e2b000eea22c7c0b65dc964e65a9cc9669216b38a"
+  },
+  "native_replay_calls": 10,
+  "trace_rows": 80,
+  "training": 0,
+  "holdout": false,
+  "resource": {
+    "host": "rog",
+    "cpu_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 19,
+    "outer_timeout_seconds": 240
+  },
+  "failure_policy": "retain executed prefix, no automatic science retry"
+}
