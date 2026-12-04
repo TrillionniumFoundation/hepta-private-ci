@@ -1,0 +1,49 @@
+{
+  "cgroup_after": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 10193874\nuser_usec 7368273\nsystem_usec 2825600\nnice_usec 7059000\ncore_sched.force_idle_usec 0\nnr_periods 560\nnr_throttled 2\nthrottled_usec 6142\nnr_bursts 0\nburst_usec 0",
+    "memory.current": "263503872",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "4294967296",
+    "memory.peak": "421814272"
+  },
+  "cgroup_before": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 8343381\nuser_usec 6101657\nsystem_usec 2241723\nnice_usec 5852000\ncore_sched.force_idle_usec 0\nnr_periods 462\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "memory.current": "180719616",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "4294967296",
+    "memory.peak": "180748288"
+  },
+  "command": [
+    "cargo",
+    "tree",
+    "-p",
+    "codex-hepta-neuron",
+    "--offline",
+    "--locked",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "--prefix",
+    "none",
+    "--format",
+    "{p} features={f}",
+    "--edges",
+    "normal,build,dev"
+  ],
+  "command_seconds": 9.861191913019866,
+  "cwd": "/home/qian-qi/hepta-training-stage-a-selected-3f50-source-v1/codex-rs",
+  "exit_code": 0,
+  "input_digest_before": "076dfa0facfd7faa7be6505812034f77520b41e0bced800a919ff4a17fb592bb",
+  "io_stop": null,
+  "owned_remaining": [],
+  "phase": "graph",
+  "qualification_not_yet_evaluated": true,
+  "ready_sha256": "c3039d6e88bfc6c950ccdb4234c1d911999ba299e89f9569670b131ae86b8031",
+  "timed_out": false,
+  "total_compilation_cpu_should_use_cgroup_counters": true,
+  "wrapper_child_rusage_delta": {
+    "system_seconds": 0.575607,
+    "user_seconds": 1.21667
+  }
+}

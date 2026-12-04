@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Read original archived qualification evidence; never run native commands."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parent
+FILES = ROOT / 'files'
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+def read(path):
+    return json.loads((FILES / path).read_bytes())
+
+def identity(raw):
+    return {'size': len(raw), 'sha256': sha(raw), 'git_mode': '100644',
+            'git_blob': hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()}
+
+def canonical(value):
+    return sha(json.dumps(value, sort_keys=True, separators=(',', ':')).encode())
+
+def main():
+    members = read('MANIFEST.json')
+    assert len(members['files']) == members['indexed_files'] == 253
+    for path, expected in members['files'].items():
+        raw = (FILES / path).read_bytes()
+        assert {'size': len(raw), 'sha256': sha(raw)} == expected, path
+    summary = read('NATIVE_SUMMARY.json')
+    freeze = read('FINAL_SOURCE_FREEZE.json')
+    phase_directories = [
+        'native-original/01-graph', 'native-original/02-initial-format',
+        'native-original/03-test', 'finishing-v1/04-fix', 'finishing-v2/05-final-format',
+    ]
+    phases = []
+    snapshots = []
+    receipts = []
+    for directory in phase_directories:
+        receipt = read(directory + '/receipt.json')
+        assert receipt['exit_code'] == 0 and receipt['timed_out'] is False
+        assert receipt['owned_remaining'] == [] and receipt['io_stop'] is None
+        assert receipt['automatic_retry'] is False
+        assert receipt['exact_selected_parent'] == freeze['parent']
+        phase = receipt['phase']
+        declared = summary['phases'][phase]
+        assert declared['receipt_sha256'] == sha((FILES / directory / 'receipt.json').read_bytes())
+        assert declared['command'] == receipt['command']
+        terminal_raw = (FILES / directory / 'COMMAND_TERMINAL.json').read_bytes()
+        assert sha(terminal_raw) == receipt['command_terminal']['sha256']
+        terminal = json.loads(terminal_raw)
+        for key in ['command', 'command_seconds', 'exit_code', 'timed_out', 'owned_remaining']:
+            assert terminal[key] == receipt[key]
+        before_after = []
+        for when in ['before', 'after']:
+            raw = (FILES / directory / ('inputs.' + when + '.json.gz')).read_bytes()
+            observed = json.loads(gzip.decompress(raw))
+            assert len(raw) == receipt['input_manifest_' + when]['size']
+            assert sha(raw) == receipt['input_manifest_' + when]['sha256']
+            assert len(observed) == receipt['input_count_' + when]
+            assert canonical(observed) == receipt['input_digest_' + when]
+            before_after.append(observed)
+        before, after = before_after
+        changes = sorted(k for k in before.keys() & after.keys() if before[k] != after[k])
+        added = sorted(after.keys() - before.keys())
+        missing = sorted(before.keys() - after.keys())
+        assert changes == receipt['changed_paths'] and added == receipt['added_paths']
+        assert missing == receipt['missing_paths'] == []
+        if snapshots:
+            assert before == snapshots[-1][1]
+        snapshots.append(before_after)
+        receipts.append(receipt)
+        phases.append({'phase': phase, 'receipt_sha256': sha((FILES / directory / 'receipt.json').read_bytes()),
+                       'command': receipt['command'], 'command_exit_code': 0,
+                       'command_seconds': receipt['command_seconds'],
+                       'before_count': len(before), 'after_count': len(after),
+                       'before_digest': canonical(before), 'after_digest': canonical(after),
+                       'changed_paths': changes, 'added_paths': added,
+                       'original_controller_qualification_passed': receipt['qualification_passed']})
+    junit_path = 'codex-rs/target/nextest/local/junit.xml'
+    changed_test = 'codex-rs/hepta-neuron/src/cell_head_training_preview_tests.rs'
+    assert snapshots[0][0] == snapshots[0][1] == snapshots[1][0] == snapshots[1][1] == snapshots[2][0]
+    assert len(snapshots[2][0]) == 10311 and len(snapshots[2][1]) == 10312
+    assert snapshots[2][0] == {k: v for k, v in snapshots[2][1].items() if k != junit_path}
+    assert identity((FILES / 'GENERATED_JUNIT.xml').read_bytes()) == snapshots[2][1][junit_path]
+    assert receipts[2]['source_gate_passed'] is False and receipts[2]['qualification_passed'] is False
+    assert [r['qualification_passed'] for r in receipts] == [True, True, False, True, True]
+    assert phases[3]['changed_paths'] == [changed_test]
+    assert snapshots[4][0] == snapshots[4][1]
+    assert snapshots[4][1] == {**snapshots[2][1], changed_test: freeze['files'][changed_test]['final']}
+    assert canonical({k: v for k, v in snapshots[4][1].items() if k != junit_path}) == freeze['source_domain_final_digest']
+    assert canonical(snapshots[4][1]) == freeze['physical_final_manifest_digest']
+    failed_before = json.loads(gzip.decompress((FILES / 'finishing-v1/05-final-format/inputs.before.json.gz').read_bytes()))
+    assert failed_before == snapshots[3][1]
+    failed_status = read('local-checkpoint/recovery-20261204/training-stage-a-finishing-control-v1/FINAL_FORMAT_FAILED_STATUS.json')
+    assert 'assert set(changed) == set(candidate) and len(changed) == 7, changed' in (FILES / 'local-checkpoint/recovery-20261204/training-stage-a-finishing-control-v1/FINAL_FORMAT_ORIGINAL_STDERR.log').read_text()
+    assert summary['failed_final_scope_check_rustfmt_started'] is False
+    selected = receipts[4]['original_format_selection']
+    assert sorted(selected['changed_paths']) == sorted(list(freeze['files']) + [junit_path])
+    assert len(selected['commands']) == 7
+    assert sorted(c['argv'][-1].removeprefix(receipts[4]['source'] + '/') for c in selected['commands']) == sorted(freeze['files'])
+    source_checks = []
+    for path, row in freeze['files'].items():
+        actual = (FILES / 'publication/actual' / path).read_bytes()
+        assert identity(actual) == row['final'] == snapshots[4][1][path]
+        tested = (FILES / 'finishing-v1/04-fix/source-before' / path).read_bytes() if path == changed_test else actual
+        assert identity(tested) == row['tested'] == snapshots[2][0][path]
+        if path == changed_test:
+            assert tested.count(b'let mut old_port_request = request.clone();') == 1
+            assert actual == tested.replace(b'let mut old_port_request = request.clone();', b'let mut old_port_request = request;')
+        if row['before_original113391'] is not None:
+            assert identity((FILES / 'publication/before' / path).read_bytes()) == row['before_original113391']
+        source_checks.append({'path': path, **row})
+    stderr = (FILES / 'native-original/03-test/stderr.log').read_bytes()
+    assert sha(stderr) == receipts[2]['logs']['stderr']['sha256']
+    raw_pass = []
+    for match in re.finditer(r'^\s*PASS\s+\[\s*[0-9.]+s\]\s+\(\s*(\d+)/(\d+)\)\s+(\S+)\s+(\S+)\s*$', stderr.decode(), re.M):
+        raw_pass.append({'index': int(match[1]), 'total': int(match[2]), 'binary': match[3], 'name': match[4]})
+    assert len(raw_pass) == 387
+    assert sorted(v['index'] for v in raw_pass) == list(range(1, 388))
+    assert all(v['total'] == 387 for v in raw_pass)
+    pairs = {(v['binary'], v['name']) for v in raw_pass}
+    assert len(pairs) == 387 and raw_pass == receipts[2]['tests']['pass_records']
+    assert re.findall(r'Summary\s+\[\s*[0-9.]+s\]\s+(\d+) tests run: (\d+) passed, (\d+) skipped', stderr.decode()) == [('387', '387', '0')]
+    xml = ET.parse(FILES / 'GENERATED_JUNIT.xml').getroot()
+    assert xml.attrib['uuid'] == summary['tests']['run_id'] and xml.attrib['uuid'] in stderr.decode()
+    assert (xml.attrib['tests'], xml.attrib['failures'], xml.attrib['errors']) == ('387', '0', '0')
+    cases = list(xml.iter('testcase'))
+    assert len(cases) == 387 and all(not any(c.tag in ['failure', 'error', 'skipped'] for c in v) for v in cases)
+    assert {(v.attrib['classname'], v.attrib['name']) for v in cases} == pairs
+    required = list(summary['tests']['required_exact_matches'])
+    assert len(required) == 4 and all(sum(name == required_name for _, name in pairs) == 1 for required_name in required)
+    assert len(summary['tests']['real_crash_parents_required_and_present']) == 2
+    result = {
+        'schema': 'hepta-stage-a-independent-root-original-evidence-review-v1',
+        'status': 'PASS_ARCHIVED_COMMAND_SOURCE_AND_TEST_READBACK_WITH_ORIGINAL_FAILURES_PRESERVED',
+        'archive_sha256': '33c4bd4526c8bf451de2947a0befcc521490e811271ab544642a162f822e3fce',
+        'indexed_members_verified': 253, 'regular_archive_members': 254,
+        'complete_manifest_pairs_read': 5, 'complete_phase_continuity': True,
+        'extra_failed_final_precheck_manifest_read': True, 'phases': phases,
+        'distinct_pass_pairs': len(pairs), 'raw_xml_all_pairs_and_run_id_equal': True,
+        'summary': [387, 387, 0], 'required_original_tests': required,
+        'junit_only_exact_identity_classified': True, 'target_glob_exclusion': False,
+        'original_test_controller_result': 'FAIL',
+        'original_final_formatter_precheck_result': 'FAIL_BEFORE_FORMATTER',
+        'failed_status_original': failed_status,
+        'read_only_checker_v1_failure_retained': json.loads((ROOT / 'CHECKER_FAILURE_V1.json').read_text()),
+        'read_only_checker_v2_failure_retained': json.loads((ROOT / 'CHECKER_FAILURE_V2.json').read_text()),
+        'source_files': source_checks, 'only_post_test_change': 'One redundant last-use clone in one test removed; assertions and all production bytes unchanged.',
+        'final_format_changed_bytes': False, 'tests_after_fix_or_final_format_run': False,
+        'scope': {
+            'native_commands_or_models_run_by_review': False,
+            'original_host_physical_source_rescanned_by_review': False,
+            'all_10311_archived_original_input_rows_compared': True,
+            'selected_complete_roots': summary['selected_complete_roots'],
+            'unselected_source_provenance': summary['unselected_source_provenance'],
+            'whole_workspace_113391_qualified': False,
+            'B_C_D_worker_profiles_qualified_by_A': False,
+            'all_blockers_closed': False,
+        },
+    }
+    path = ROOT / 'REVIEW.json'
+    with path.open('x') as output:
+        json.dump(result, output, ensure_ascii=False, indent=2)
+        output.write('\n')
+    print(json.dumps({'status': result['status'], 'bytes': path.stat().st_size, 'sha256': sha(path.read_bytes())}))
+
+if __name__ == '__main__':
+    main()

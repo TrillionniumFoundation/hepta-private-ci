@@ -136,25 +136,32 @@ fn decode_inputs(w: InputsWire) -> Result<CellHeadTrainingInputsV1, E> {
     let request = request::decode(w.request.as_bytes())?;
     let parent =
         CellHeadArtifactV1::from_bytes(w.parent.as_bytes()).map_err(|_| E::JournalCorrupt)?;
-    let binding = CellActionHeadBindingV1::for_head(
-        CellActionHeadSpecV1 {
-            artifact_digest: Digest32::from_array(w.binding.artifact_digest),
-            source_profile_digest: Digest32::from_array(w.binding.source_profile_digest),
-            source_input_width: w.binding.source_input_width,
-            candidate_ids: w
-                .binding
-                .candidate_ids
-                .into_iter()
-                .map(id)
-                .collect::<Result<_, _>>()?,
-        },
-        parent.head(),
-        parent.head().generation(),
-    )
-    .map_err(|_| E::JournalCorrupt)?;
-    if binding.binding_digest.as_array() != &w.binding.binding_digest {
-        return Err(E::JournalCorrupt);
-    }
+    let spec = CellActionHeadSpecV1 {
+        artifact_digest: Digest32::from_array(w.binding.artifact_digest),
+        source_profile_digest: Digest32::from_array(w.binding.source_profile_digest),
+        source_input_width: w.binding.source_input_width,
+        candidate_ids: w
+            .binding
+            .candidate_ids
+            .into_iter()
+            .map(id)
+            .collect::<Result<_, _>>()?,
+    };
+    let legacy =
+        CellActionHeadBindingV1::for_head(spec.clone(), parent.head(), parent.head().generation())
+            .map_err(|_| E::JournalCorrupt)?;
+    let numerical = CellActionHeadBindingV1::for_numerical_shared_features(spec, &parent)
+        .map_err(|_| E::JournalCorrupt)?;
+    // The existing wire already commits the complete binding digest. Identify
+    // exactly one rederived domain; never guess a recipe or rebuild a batch.
+    let binding = match (
+        legacy.binding_digest.as_array() == &w.binding.binding_digest,
+        numerical.binding_digest.as_array() == &w.binding.binding_digest,
+    ) {
+        (true, false) => legacy,
+        (false, true) => numerical,
+        _ => return Err(E::JournalCorrupt),
+    };
     let [agent, cell, run] = w.supervision.scope;
     let supervision = CellActionHeadTrainingSpecV1 {
         source_scope: CellScopeV1 {

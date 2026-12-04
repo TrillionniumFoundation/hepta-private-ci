@@ -1,0 +1,441 @@
+--- a/codex-rs/hepta-neuron/src/cell_action_head.rs
++++ b/codex-rs/hepta-neuron/src/cell_action_head.rs
+@@ -51,6 +51,73 @@
+ }
+ 
+ impl CellActionHeadBindingV1 {
++    /// Explicit numerical profile. It makes no sparse-checkpoint/source-owner
++    /// assertion and cannot be used by the legacy sparse input request port.
++    pub const NUMERICAL_INPUT_RECIPE_V1: &'static str =
++        "owner-produced-shared-feature-batch-q24-v1";
++
++    /// Bind the actual parent and declared action meaning for numerical inputs.
++    /// A private SharedFeatureBatch and separate current source/model authority
++    /// are still required at execution/training; this is not either capability.
++    pub fn for_numerical_shared_features(
++        spec: CellActionHeadSpecV1,
++        parent: &CellHeadArtifactV1,
++    ) -> Result<Self, CellActionHeadErrorV1> {
++        let bytes = parent.to_bytes().map_err(CellActionHeadErrorV1::Artifact)?;
++        if Digest32::of_bytes(&bytes) != spec.artifact_digest {
++            return Err(CellActionHeadErrorV1::Binding);
++        }
++        let mut binding = Self::for_head(spec, parent.head(), parent.head().generation())?;
++        binding.binding_digest = binding.digest_for_recipe(Self::NUMERICAL_INPUT_RECIPE_V1)?;
++        Ok(binding)
++    }
++
++    /// Identify the unique complete canonical domain, not just a caller label.
++    /// Consumers must compare this with their expected recipe; accepting either
++    /// domain is not proof that an input came from the expected producer.
++    pub fn input_recipe(&self) -> Result<&'static str, CellActionHeadErrorV1> {
++        validate_spec(&self.spec)?;
++        let legacy =
++            self.binding_digest == self.digest_for_recipe(CELL_ACTION_HEAD_INPUT_RECIPE_V1)?;
++        let numerical =
++            self.binding_digest == self.digest_for_recipe(Self::NUMERICAL_INPUT_RECIPE_V1)?;
++        match (legacy, numerical) {
++            (true, false) => Ok(CELL_ACTION_HEAD_INPUT_RECIPE_V1),
++            (false, true) => Ok(Self::NUMERICAL_INPUT_RECIPE_V1),
++            _ => Err(CellActionHeadErrorV1::Binding),
++        }
++    }
++
++    fn digest_for_recipe(&self, recipe: &'static str) -> Result<Digest32, CellActionHeadErrorV1> {
++        let profile = if recipe == CELL_ACTION_HEAD_INPUT_RECIPE_V1 {
++            CELL_ACTION_HEAD_PROFILE_V1
++        } else if recipe == Self::NUMERICAL_INPUT_RECIPE_V1 {
++            "cell-action-head-numerical-shared-features-q24-v1"
++        } else {
++            return Err(CellActionHeadErrorV1::Binding);
++        };
++        let bytes = serde_json::to_vec(&(
++            profile,
++            recipe,
++            self.spec.artifact_digest.into_array(),
++            self.spec.source_profile_digest.into_array(),
++            self.spec.source_input_width,
++            self.spec
++                .candidate_ids
++                .iter()
++                .map(StableId::as_str)
++                .collect::<Vec<_>>(),
++            self.head_cell_id.as_str(),
++            self.head_generation.get(),
++            self.feature_generation.get(),
++            self.feature_space_digest.into_array(),
++            self.head_digest.into_array(),
++            self.feature_width,
++        ))
++        .map_err(|_| CellActionHeadErrorV1::Encoding)?;
++        Ok(Digest32::of_bytes(&bytes))
++    }
++
+     /// Recheck public binding data against the actual immutable artifact.
+     /// Consistency is not source authentication or an Encoder capability.
+     pub(crate) fn validate_parent(
+@@ -59,9 +126,13 @@
+     ) -> Result<(), CellActionHeadErrorV1> {
+         validate_spec(&self.spec)?;
+         let bytes = parent.to_bytes().map_err(CellActionHeadErrorV1::Artifact)?;
+-        if Digest32::of_bytes(&bytes) != self.spec.artifact_digest
+-            || *self != Self::for_head(self.spec.clone(), parent.head(), self.feature_generation)?
+-        {
++        let recipe = self.input_recipe()?;
++        let expected = if recipe == CELL_ACTION_HEAD_INPUT_RECIPE_V1 {
++            Self::for_head(self.spec.clone(), parent.head(), self.feature_generation)?
++        } else {
++            Self::for_numerical_shared_features(self.spec.clone(), parent)?
++        };
++        if Digest32::of_bytes(&bytes) != self.spec.artifact_digest || *self != expected {
+             return Err(CellActionHeadErrorV1::Binding);
+         }
+         Ok(())
+@@ -147,6 +218,7 @@
+     ) -> Result<Digest32, CellActionHeadErrorV1> {
+         if self.binding_digest.is_zero()
+             || self.binding_digest != binding.binding_digest
++            || binding.input_recipe()? != CELL_ACTION_HEAD_INPUT_RECIPE_V1
+             || self.source_profile_digest != binding.spec.source_profile_digest
+             || self.source_evidence_digest.is_zero()
+             || !(5..=256).contains(&self.input_q24.len())
+--- a/codex-rs/hepta-neuron/src/cell_head_training.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_training.rs
+@@ -87,6 +87,40 @@
+         Ok(self.store.status.clone())
+     }
+ 
++    /// Inspect the complete actual learner intent without reading authority,
++    /// writing admission, fitting or creating a permit. The external issuer may
++    /// use this exact digest when deciding whether to issue a lease; a matching
++    /// preview does not establish that any permission exists or remains current.
++    pub fn preview(
++        &mut self,
++        learner: &CellHeadUpdateLearnerV1<'_>,
++        request: &CellUpdateRequestV1,
++    ) -> Result<CellHeadTrainingPreviewV1, E> {
++        self.store.require_healthy()?;
++        if self.store.status != CellHeadTrainingStatusV1::Empty {
++            return Err(E::AttemptAlreadyAdmitted);
++        }
++        if learner.attempt_receipt().is_some() {
++            return Err(E::AttemptAlreadyAdmitted);
++        }
++        learner.check_request(request)?;
++        let (parent, observations, binding, supervision) = learner.training_admission_material()?;
++        let inputs = CellHeadTrainingInputsV1 {
++            request: request.clone(),
++            parent: parent.clone(),
++            binding: binding.clone(),
++            supervision: supervision.clone(),
++            dataset_observations: observations.to_vec(),
++        };
++        codec::validate_inputs(&self.store.owners, &inputs)?;
++        let use_digest = codec::use_digest(&self.store.owners, &inputs)?;
++        Ok(CellHeadTrainingPreviewV1 {
++            owners: self.store.owners.clone(),
++            inputs,
++            use_digest,
++        })
++    }
++
+     /// Retain the complete canonical actual learner inputs before numerical
+     /// entry. This first profile accepts ordinary per-row action-only learners;
+     /// a moments-backed learner needs its own complete durable input admission.
+@@ -98,24 +132,11 @@
+         request: &CellUpdateRequestV1,
+         authorization: &'a mut A,
+     ) -> Result<CellHeadTrainingPermitV1<'a, 'data, W, A>, E> {
+-        self.store.require_healthy()?;
+-        if self.store.status != CellHeadTrainingStatusV1::Empty {
+-            return Err(E::AttemptAlreadyAdmitted);
+-        }
+-        if learner.attempt_receipt().is_some() {
+-            return Err(E::AttemptAlreadyAdmitted);
+-        }
+-        learner.check_request(request)?;
+-        let (parent, observations, binding, supervision) = learner.training_admission_material()?;
+-        let inputs = CellHeadTrainingInputsV1 {
+-            request: request.clone(),
+-            parent: parent.clone(),
+-            binding: binding.clone(),
+-            supervision: supervision.clone(),
+-            dataset_observations: observations.to_vec(),
+-        };
+-        codec::validate_inputs(&self.store.owners, &inputs)?;
+-        let use_digest = codec::use_digest(&self.store.owners, &inputs)?;
++        // Rebuild from the actual learner. No caller-supplied preview or digest
++        // bypasses these original checks or either current authorization read.
++        let preview = self.preview(learner, request)?;
++        let inputs = preview.inputs;
++        let use_digest = preview.use_digest;
+         let usage = CellHeadTrainingUseV1 {
+             owners: &self.store.owners,
+             inputs: &inputs,
+--- a/codex-rs/hepta-neuron/src/cell_head_training_codec.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_training_codec.rs
+@@ -136,25 +136,32 @@
+     let request = request::decode(w.request.as_bytes())?;
+     let parent =
+         CellHeadArtifactV1::from_bytes(w.parent.as_bytes()).map_err(|_| E::JournalCorrupt)?;
+-    let binding = CellActionHeadBindingV1::for_head(
+-        CellActionHeadSpecV1 {
+-            artifact_digest: Digest32::from_array(w.binding.artifact_digest),
+-            source_profile_digest: Digest32::from_array(w.binding.source_profile_digest),
+-            source_input_width: w.binding.source_input_width,
+-            candidate_ids: w
+-                .binding
+-                .candidate_ids
+-                .into_iter()
+-                .map(id)
+-                .collect::<Result<_, _>>()?,
+-        },
+-        parent.head(),
+-        parent.head().generation(),
+-    )
+-    .map_err(|_| E::JournalCorrupt)?;
+-    if binding.binding_digest.as_array() != &w.binding.binding_digest {
+-        return Err(E::JournalCorrupt);
+-    }
++    let spec = CellActionHeadSpecV1 {
++        artifact_digest: Digest32::from_array(w.binding.artifact_digest),
++        source_profile_digest: Digest32::from_array(w.binding.source_profile_digest),
++        source_input_width: w.binding.source_input_width,
++        candidate_ids: w
++            .binding
++            .candidate_ids
++            .into_iter()
++            .map(id)
++            .collect::<Result<_, _>>()?,
++    };
++    let legacy =
++        CellActionHeadBindingV1::for_head(spec.clone(), parent.head(), parent.head().generation())
++            .map_err(|_| E::JournalCorrupt)?;
++    let numerical = CellActionHeadBindingV1::for_numerical_shared_features(spec, &parent)
++        .map_err(|_| E::JournalCorrupt)?;
++    // The existing wire already commits the complete binding digest. Identify
++    // exactly one rederived domain; never guess a recipe or rebuild a batch.
++    let binding = match (
++        legacy.binding_digest.as_array() == &w.binding.binding_digest,
++        numerical.binding_digest.as_array() == &w.binding.binding_digest,
++    ) {
++        (true, false) => legacy,
++        (false, true) => numerical,
++        _ => return Err(E::JournalCorrupt),
++    };
+     let [agent, cell, run] = w.supervision.scope;
+     let supervision = CellActionHeadTrainingSpecV1 {
+         source_scope: CellScopeV1 {
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_training_preview_tests.rs
+@@ -0,0 +1,143 @@
++use super::*;
++use pretty_assertions::assert_eq;
++
++#[test]
++fn complete_intent_preview_neither_reads_permissions_nor_admits_or_fits() -> TestResult {
++    let temp = Temp::new()?;
++    let (numerical, mut authorization) = numerical(&temp, "candidate")?;
++    let mut learner = numerical.learner()?;
++    let request = numerical.request(&learner)?;
++    let mut journal = temp.open()?;
++    let before = crate::journal_lock::snapshot_bytes(&mut journal.store.file)?;
++    let witness = journal.store.witness.current()?;
++    let preview = journal.preview(&learner, &request)?;
++    assert_eq!(preview.owners(), &owners());
++    assert_eq!(preview.inputs().request, request);
++    assert_eq!(preview.inputs().parent, numerical.parent);
++    assert_eq!(preview.authority(), AuthorityPosture::DENY_ALL);
++    assert_eq!(
++        preview.use_digest(),
++        codec::use_digest(&owners(), preview.inputs())?
++    );
++    assert_eq!(authorization.reads, (0, 0));
++    assert!(learner.attempt_receipt().is_none());
++    assert_eq!(journal.readback(&request)?, CellHeadTrainingStatusV1::Empty);
++    assert_eq!(
++        crate::journal_lock::snapshot_bytes(&mut journal.store.file)?,
++        before
++    );
++    assert_eq!(journal.store.witness.current()?, witness);
++
++    // A preview survives as historical intent, but cannot replace a new current
++    // owner read or a permission that was withdrawn after it was inspected.
++    temp.change_policy(false, 0)?;
++    assert_eq!(journal.preview(&learner, &request)?, preview);
++    assert!(matches!(
++        journal.admit(&mut learner, &request, &mut authorization),
++        Err(E::ModelUpdateDenied)
++    ));
++    assert_eq!(authorization.reads, (1, 1));
++    assert!(learner.attempt_receipt().is_none());
++    assert_eq!(journal.readback(&request)?, CellHeadTrainingStatusV1::Empty);
++    assert_eq!(
++        crate::journal_lock::snapshot_bytes(&mut journal.store.file)?,
++        before
++    );
++    let mut changed = request.clone();
++    changed.budget.maximum_steps -= 1;
++    assert!(journal.preview(&learner, &changed).is_err());
++    Ok(())
++}
++
++#[test]
++fn numerical_recipe_is_distinct_and_cannot_replay_legacy_port_or_exact_permission() -> TestResult {
++    let temp = Temp::new()?;
++    let (numerical, mut authorization) = numerical(&temp, "candidate")?;
++    let legacy = numerical.learner()?;
++    let legacy_request = numerical.request(&legacy)?;
++    let mut journal = temp.open()?;
++    let old = journal.preview(&legacy, &legacy_request)?;
++    let binding = CellActionHeadBindingV1::for_numerical_shared_features(
++        old.inputs().binding.spec.clone(),
++        &numerical.parent,
++    )?;
++    assert_eq!(
++        old.inputs().binding.input_recipe()?,
++        CELL_ACTION_HEAD_INPUT_RECIPE_V1
++    );
++    assert_eq!(
++        binding.input_recipe()?,
++        CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1
++    );
++    assert_ne!(binding.binding_digest, old.inputs().binding.binding_digest);
++    binding.validate_parent(&numerical.parent)?;
++    old.inputs().binding.validate_parent(&numerical.parent)?;
++    let row = &numerical.data.training[0];
++    let request = CellActionHeadRequestV1 {
++        request_id: crate::cell_test_support::id("recipe-is-not-a-label"),
++        binding_digest: binding.binding_digest,
++        source_cell_id: old.inputs().supervision.source_scope.cell_id.clone(),
++        source_evidence_digest: row.source_digest,
++        source_profile_digest: binding.spec.source_profile_digest,
++        input_digest: row.features.input_digest(),
++        input_q24: row.features.feature_vector_q24().to_vec(),
++    };
++    assert_eq!(
++        request.digest_for(&binding),
++        Err(CellActionHeadErrorV1::Request)
++    );
++    let mut old_port_request = request;
++    old_port_request.binding_digest = old.inputs().binding.binding_digest;
++    assert!(old_port_request.digest_for(&old.inputs().binding).is_ok());
++
++    // Actual private batches may be inspected numerically under an explicit new
++    // declaration. The old full-use authorization does not cover that new domain.
++    let mut learner = CellHeadUpdateLearnerV1::new_for_action_only(
++        &binding,
++        &old.inputs().supervision,
++        &numerical.parent,
++        &numerical.data,
++        &numerical.plan,
++    )?;
++    let request = numerical.request(&learner)?;
++    let new = journal.preview(&learner, &request)?;
++    assert_ne!(new.use_digest(), old.use_digest());
++    assert_ne!(
++        new.inputs().request.dataset_digest,
++        old.inputs().request.dataset_digest
++    );
++    assert!(matches!(
++        journal.admit(&mut learner, &request, &mut authorization),
++        Err(E::AuthorizationChanged)
++    ));
++    assert!(learner.attempt_receipt().is_none());
++    assert_eq!(journal.readback(&request)?, CellHeadTrainingStatusV1::Empty);
++    let mut forged = binding.clone();
++    forged.feature_generation = forged.feature_generation.next()?;
++    assert!(forged.input_recipe().is_err());
++    assert!(forged.validate_parent(&numerical.parent).is_err());
++
++    // The pre-existing qualification fixture's independent administrator now
++    // approves the exact new intent. This is not a production issuer. The new
++    // binding must survive the real admission/completion codec and cold reopen.
++    let mut policy: serde_json::Value =
++        serde_json::from_slice(&fs::read(temp.0.join("fixture-authority-policy"))?)?;
++    policy["complete_use"] = serde_json::json!(new.use_digest().into_array());
++    temp.write("fixture-authority-policy", &serde_json::to_vec(&policy)?)?;
++    journal
++        .admit(&mut learner, &request, &mut authorization)?
++        .run()?;
++    let original = journal.readback(&request)?;
++    drop(journal);
++    let restored = temp.open()?.readback(&request)?;
++    assert_eq!(restored, original);
++    let CellHeadTrainingStatusV1::Completed { admission, .. } = restored else {
++        return Err("missing original numerical-domain completion".into());
++    };
++    assert_eq!(admission.inputs.binding, binding);
++    assert_eq!(
++        admission.inputs.binding.input_recipe()?,
++        CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1
++    );
++    Ok(())
++}
+--- a/codex-rs/hepta-neuron/src/cell_head_training_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_training_tests.rs
+@@ -8,6 +8,8 @@
+ use support::*;
+ #[path = "cell_head_training_crash_tests.rs"]
+ mod crash;
++#[path = "cell_head_training_preview_tests.rs"]
++mod preview;
+ 
+ #[test]
+ fn durable_original_fit_cold_loads_exact_receipt_rows_and_ordinary_artifact() -> TestResult {
+--- a/codex-rs/hepta-neuron/src/cell_head_training_types.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_training_types.rs
+@@ -3,6 +3,7 @@
+ use std::error::Error;
+ use std::fmt;
+ 
++use codex_hepta_types::AuthorityPosture;
+ use codex_hepta_types::Digest32;
+ use codex_hepta_types::StableId;
+ 
+@@ -35,6 +36,35 @@
+     pub binding: CellActionHeadBindingV1,
+     pub supervision: CellActionHeadTrainingSpecV1,
+     pub dataset_observations: Vec<u8>,
++}
++
++/// Complete, validated intent for an external owner to review before issuing an
++/// exact lease. This contains observations only: no authority read, admission,
++/// numerical attempt or live permit occurs when it is constructed. It cannot be
++/// submitted in place of the authorization owner required by `admit`.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadTrainingPreviewV1 {
++    pub(crate) owners: CellHeadTrainingOwnerBindingV1,
++    pub(crate) inputs: CellHeadTrainingInputsV1,
++    pub(crate) use_digest: Digest32,
++}
++
++impl CellHeadTrainingPreviewV1 {
++    pub fn owners(&self) -> &CellHeadTrainingOwnerBindingV1 {
++        &self.owners
++    }
++
++    pub fn inputs(&self) -> &CellHeadTrainingInputsV1 {
++        &self.inputs
++    }
++
++    pub fn use_digest(&self) -> Digest32 {
++        self.use_digest
++    }
++
++    pub fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
++    }
+ }
+ 
+ /// A direct observation returned by the authenticated original owner's adapter.
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -173,6 +173,7 @@
+ pub use cell_head_training::CellHeadTrainingJournalV1;
+ pub use cell_head_training::CellHeadTrainingOwnerBindingV1;
+ pub use cell_head_training::CellHeadTrainingPermitV1;
++pub use cell_head_training::CellHeadTrainingPreviewV1;
+ pub use cell_head_training::CellHeadTrainingStatusV1;
+ pub use cell_head_training::CellHeadTrainingUseV1;
+ pub use cell_head_update::CELL_HEAD_ACTION_ONLY_STATISTICS_UPDATE_PROFILE_V1;

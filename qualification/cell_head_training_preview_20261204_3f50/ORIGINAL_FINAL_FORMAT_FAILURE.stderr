@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/hepta-training-stage-a-selected-3f50-finishing-control-v1/run_phase.py", line 491, in <module>
+    main()
+  File "/home/qian-qi/hepta-training-stage-a-selected-3f50-finishing-control-v1/run_phase.py", line 392, in main
+    format_query = format_selection(candidate) if phase == 'final-format' else None
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/hepta-training-stage-a-selected-3f50-finishing-control-v1/run_phase.py", line 189, in format_selection
+    assert set(changed) == set(candidate) and len(changed) == 7, changed
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['codex-rs/hepta-neuron/src/cell_action_head.rs', 'codex-rs/hepta-neuron/src/cell_head_training.rs', 'codex-rs/hepta-neuron/src/cell_head_training_codec.rs', 'codex-rs/hepta-neuron/src/cell_head_training_preview_tests.rs', 'codex-rs/hepta-neuron/src/cell_head_training_tests.rs', 'codex-rs/hepta-neuron/src/cell_head_training_types.rs', 'codex-rs/hepta-neuron/src/lib.rs', 'codex-rs/target/nextest/local/junit.xml']

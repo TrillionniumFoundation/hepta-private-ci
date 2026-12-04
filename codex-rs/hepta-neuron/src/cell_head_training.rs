@@ -87,17 +87,15 @@ impl<W: AnchorWitnessStore> CellHeadTrainingJournalV1<W> {
         Ok(self.store.status.clone())
     }
 
-    /// Retain the complete canonical actual learner inputs before numerical
-    /// entry. This first profile accepts ordinary per-row action-only learners;
-    /// a moments-backed learner needs its own complete durable input admission.
-    /// Authorization, validation, allocation and disk costs are outside the
-    /// fitter's numerical receipt and must be metered by the enclosing host.
-    pub fn admit<'a, 'data, A: CellHeadTrainingAuthorizationOwnerV1>(
-        &'a mut self,
-        learner: &'a mut CellHeadUpdateLearnerV1<'data>,
+    /// Inspect the complete actual learner intent without reading authority,
+    /// writing admission, fitting or creating a permit. The external issuer may
+    /// use this exact digest when deciding whether to issue a lease; a matching
+    /// preview does not establish that any permission exists or remains current.
+    pub fn preview(
+        &mut self,
+        learner: &CellHeadUpdateLearnerV1<'_>,
         request: &CellUpdateRequestV1,
-        authorization: &'a mut A,
-    ) -> Result<CellHeadTrainingPermitV1<'a, 'data, W, A>, E> {
+    ) -> Result<CellHeadTrainingPreviewV1, E> {
         self.store.require_healthy()?;
         if self.store.status != CellHeadTrainingStatusV1::Empty {
             return Err(E::AttemptAlreadyAdmitted);
@@ -116,6 +114,29 @@ impl<W: AnchorWitnessStore> CellHeadTrainingJournalV1<W> {
         };
         codec::validate_inputs(&self.store.owners, &inputs)?;
         let use_digest = codec::use_digest(&self.store.owners, &inputs)?;
+        Ok(CellHeadTrainingPreviewV1 {
+            owners: self.store.owners.clone(),
+            inputs,
+            use_digest,
+        })
+    }
+
+    /// Retain the complete canonical actual learner inputs before numerical
+    /// entry. This first profile accepts ordinary per-row action-only learners;
+    /// a moments-backed learner needs its own complete durable input admission.
+    /// Authorization, validation, allocation and disk costs are outside the
+    /// fitter's numerical receipt and must be metered by the enclosing host.
+    pub fn admit<'a, 'data, A: CellHeadTrainingAuthorizationOwnerV1>(
+        &'a mut self,
+        learner: &'a mut CellHeadUpdateLearnerV1<'data>,
+        request: &CellUpdateRequestV1,
+        authorization: &'a mut A,
+    ) -> Result<CellHeadTrainingPermitV1<'a, 'data, W, A>, E> {
+        // Rebuild from the actual learner. No caller-supplied preview or digest
+        // bypasses these original checks or either current authorization read.
+        let preview = self.preview(learner, request)?;
+        let inputs = preview.inputs;
+        let use_digest = preview.use_digest;
         let usage = CellHeadTrainingUseV1 {
             owners: &self.store.owners,
             inputs: &inputs,

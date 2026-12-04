@@ -1,0 +1,196 @@
+{
+  "all_archived_original_input_rows_equal": true,
+  "archived_physical_input_count_after": 10312,
+  "archived_physical_input_digest_after": "e59bec33f4f33b0316ca51094dd12b0ab8cbf6265b0ea4baca64b154cca8ec83",
+  "archived_source_domain_digest_before_and_after": "076dfa0facfd7faa7be6505812034f77520b41e0bced800a919ff4a17fb592bb",
+  "archived_source_domain_input_count": 10311,
+  "cgroup_after": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 69101489\nuser_usec 59469557\nsystem_usec 9631932\nnice_usec 60038000\ncore_sched.force_idle_usec 0\nnr_periods 842\nnr_throttled 556\nthrottled_usec 57247475\nnr_bursts 0\nburst_usec 0",
+    "memory.current": "349782016",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "4294967296",
+    "memory.peak": "1078706176"
+  },
+  "cgroup_before": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 3917681\nuser_usec 2921488\nsystem_usec 996193\nnice_usec 2874000\ncore_sched.force_idle_usec 0\nnr_periods 63\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "memory.current": "190394368",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "4294967296",
+    "memory.peak": "190423040"
+  },
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-neuron",
+    "--offline",
+    "--locked",
+    "--test-threads",
+    "2",
+    "--status-level",
+    "skip"
+  ],
+  "command_seconds": 78.10843330086209,
+  "evidence": {
+    "after": {
+      "path": "/home/qian-qi/hepta-training-stage-a-selected-3f50-native-v1/03-test/inputs.after.json.gz",
+      "sha256": "d894731bd1d7464cfdbca79aa6d3aeac43510b4d43080a46be75656ed9b74ca3",
+      "size": 810469
+    },
+    "before": {
+      "path": "/home/qian-qi/hepta-training-stage-a-selected-3f50-native-v1/03-test/inputs.before.json.gz",
+      "sha256": "09bafc229185bd32673dc7aa00ccd0a0d6a8e68797ebb8f927e7b613700a0e27",
+      "size": 810368
+    },
+    "graph": {
+      "path": "/home/qian-qi/hepta-training-stage-a-selected-3f50-native-v1/01-graph/receipt.json",
+      "sha256": "0a442879b8dd066209eb13791344e9daab907a364a264dd45a810f4e43e5ec7d",
+      "size": 6753
+    },
+    "initial_format": {
+      "path": "/home/qian-qi/hepta-training-stage-a-selected-3f50-native-v1/02-initial-format/receipt.json",
+      "sha256": "4691654ece1a8faf681f74de6a3082d66bd35cdf26e485aa7f7fc7f501e43c78",
+      "size": 9262
+    },
+    "junit": {
+      "path": "/home/qian-qi/hepta-training-stage-a-selected-3f50-source-v1/codex-rs/target/nextest/local/junit.xml",
+      "sha256": "da79b9267450dda49a4181df3d88d0e30271805fdb53f1b8d4dda48d3827f007",
+      "size": 86154
+    },
+    "justfile": {
+      "path": "/home/qian-qi/hepta-training-stage-a-selected-3f50-source-v1/justfile",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "size": 7838
+    },
+    "nextest_config": {
+      "path": "/home/qian-qi/hepta-training-stage-a-selected-3f50-source-v1/codex-rs/.config/nextest.toml",
+      "sha256": "21c130811b0127df646540429006b71dc802903e688e9a804efdd9f8e6d2ea85",
+      "size": 5086
+    },
+    "ready": {
+      "path": "/home/qian-qi/hepta-training-stage-a-selected-3f50-preparation-v2/READY.json",
+      "sha256": "c3039d6e88bfc6c950ccdb4234c1d911999ba299e89f9569670b131ae86b8031",
+      "size": 11170
+    },
+    "run_nextest": {
+      "path": "/home/qian-qi/hepta-training-stage-a-selected-3f50-source-v1/scripts/run-nextest.py",
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "size": 10206
+    },
+    "stderr": {
+      "path": "/home/qian-qi/hepta-training-stage-a-selected-3f50-native-v1/03-test/stderr.log",
+      "sha256": "269d1a3a763c7738b6f410465cc5df74bbf879ced0858ed9a006265e4d1611f2",
+      "size": 57873
+    },
+    "stdout": {
+      "path": "/home/qian-qi/hepta-training-stage-a-selected-3f50-native-v1/03-test/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "terminal": {
+      "path": "/home/qian-qi/hepta-training-stage-a-selected-3f50-native-v1/03-test/COMMAND_TERMINAL.json",
+      "sha256": "65f476f692d599c9da2664bead3d178a754c80b064f73ab77a56251e6f8acb2a",
+      "size": 1727
+    },
+    "test": {
+      "path": "/home/qian-qi/hepta-training-stage-a-selected-3f50-native-v1/03-test/receipt.json",
+      "sha256": "3dd51f9b253b13adb88d1a887f83073c32421f694c5854e7917ce0d745fff786",
+      "size": 87987
+    }
+  },
+  "generated_artifact": {
+    "configured_junit_path": "junit.xml",
+    "configured_profile": "local",
+    "expected_identity": {
+      "git_blob": "a0350b88873017e7b323d14a6037cd8a87e66392",
+      "git_mode": "100644",
+      "sha256": "da79b9267450dda49a4181df3d88d0e30271805fdb53f1b8d4dda48d3827f007",
+      "size": 86154
+    },
+    "observed_mode": "0o600",
+    "observed_nlink": 1,
+    "only_exact_path_and_identity_classified": true,
+    "path": "codex-rs/target/nextest/local/junit.xml",
+    "target_glob_exclusion": false
+  },
+  "independent_controller_sha256": "ffb69b5ce276689d5ed137d99549bc7e7436ffdb85c64f0d9d03325705ffc226",
+  "independent_qualification_passed": true,
+  "original_controller_failure_preserved": true,
+  "original_controller_qualification_passed": false,
+  "original_controller_sha256": "f7cb09b6a9e553e9cdc20c3f0600d9253b90125c9dbe7be8b9f0afb05f42c661",
+  "original_recipe_exit_code": 0,
+  "original_test_receipt_sha256": "3dd51f9b253b13adb88d1a887f83073c32421f694c5854e7917ce0d745fff786",
+  "readback_seconds": 0.18740085698664188,
+  "ready_sha256": "c3039d6e88bfc6c950ccdb4234c1d911999ba299e89f9569670b131ae86b8031",
+  "schema": "hepta.training-stage-a-junit-independent-qualification.v1",
+  "scope": {
+    "current_all_source_physically_rescanned": false,
+    "current_config_and_junit_physically_rehashed": true,
+    "future_fix_or_final_format_already_qualified": false,
+    "next_finishing_phase_must_fully_enumerate_and_hash_10312_inputs": true,
+    "original_evidence_modified": false,
+    "project_or_cargo_code_executed": false,
+    "source_modified": false,
+    "tests_rerun": false
+  },
+  "source": "/home/qian-qi/hepta-training-stage-a-selected-3f50-source-v1",
+  "tests": {
+    "pairs_sha256": "8f2dfa68f7071e8ff11d683f831b46aa977061ad44dfd8967d8afcebee16c2e4",
+    "raw_and_xml_pairs_equal": true,
+    "real_crash_parents_required_and_present": [
+      "cell_head_training::tests::crash::actual_process_exit_preserves_unknown_and_exact_completed_readback",
+      "journal::tests::process_exit_without_destructors_releases_lock_and_keeps_committed_frame"
+    ],
+    "required_exact_matches": {
+      "cell_head_training::tests::crash::actual_process_exit_preserves_unknown_and_exact_completed_readback": [
+        {
+          "binary": "codex-hepta-neuron",
+          "index": 102,
+          "name": "cell_head_training::tests::crash::actual_process_exit_preserves_unknown_and_exact_completed_readback",
+          "total": 387
+        }
+      ],
+      "cell_head_training::tests::preview::complete_intent_preview_neither_reads_permissions_nor_admits_or_fits": [
+        {
+          "binary": "codex-hepta-neuron",
+          "index": 109,
+          "name": "cell_head_training::tests::preview::complete_intent_preview_neither_reads_permissions_nor_admits_or_fits",
+          "total": 387
+        }
+      ],
+      "cell_head_training::tests::preview::numerical_recipe_is_distinct_and_cannot_replay_legacy_port_or_exact_permission": [
+        {
+          "binary": "codex-hepta-neuron",
+          "index": 111,
+          "name": "cell_head_training::tests::preview::numerical_recipe_is_distinct_and_cannot_replay_legacy_port_or_exact_permission",
+          "total": 387
+        }
+      ],
+      "journal::tests::process_exit_without_destructors_releases_lock_and_keeps_committed_frame": [
+        {
+          "binary": "codex-hepta-neuron",
+          "index": 235,
+          "name": "journal::tests::process_exit_without_destructors_releases_lock_and_keeps_committed_frame",
+          "total": 387
+        }
+      ]
+    },
+    "run_id": "2a699c9b-85e3-43f8-b854-2e251f472115",
+    "standalone_crash_children_not_substituted_for_parents": true,
+    "suites": {
+      "codex-hepta-neuron": 373,
+      "codex-hepta-neuron::hcsn_pen_phase": 4,
+      "codex-hepta-neuron::hcsn_shadow_readout": 7,
+      "codex-hepta-neuron::plasticity_allocation_probe": 3
+    },
+    "summary": [
+      387,
+      387,
+      0
+    ],
+    "unique_pairs": 387,
+    "xml_seconds": "23.375"
+  }
+}

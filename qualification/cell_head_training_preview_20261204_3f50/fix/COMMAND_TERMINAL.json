@@ -1,0 +1,43 @@
+{
+  "cgroup_after": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 46657187\nuser_usec 42393256\nsystem_usec 4263930\nnice_usec 42377000\ncore_sched.force_idle_usec 0\nnr_periods 500\nnr_throttled 198\nthrottled_usec 7946838\nnr_bursts 0\nburst_usec 0",
+    "memory.current": "253833216",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "4294967296",
+    "memory.peak": "931078144"
+  },
+  "cgroup_before": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 3976216\nuser_usec 2947030\nsystem_usec 1029186\nnice_usec 2908000\ncore_sched.force_idle_usec 0\nnr_periods 64\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "memory.current": "191709184",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "4294967296",
+    "memory.peak": "191737856"
+  },
+  "command": [
+    "just",
+    "fix",
+    "-p",
+    "codex-hepta-neuron",
+    "--offline",
+    "--locked"
+  ],
+  "command_seconds": 43.558694880921394,
+  "cwd": "/home/qian-qi/hepta-training-stage-a-selected-3f50-source-v1/codex-rs",
+  "exit_code": 0,
+  "independent_test_readback_sha256": "4104a783a9b1cc480597b8e8f4fc3ca7bd563cc4a2b36ad5f147495e3ed270d6",
+  "input_digest_before": "e59bec33f4f33b0316ca51094dd12b0ab8cbf6265b0ea4baca64b154cca8ec83",
+  "io_stop": null,
+  "original_test_controller_failure_preserved": true,
+  "owned_remaining": [],
+  "phase": "fix",
+  "qualification_not_yet_evaluated": true,
+  "ready_sha256": "c3039d6e88bfc6c950ccdb4234c1d911999ba299e89f9569670b131ae86b8031",
+  "timed_out": false,
+  "total_compilation_cpu_should_use_cgroup_counters": true,
+  "wrapper_child_rusage_delta": {
+    "system_seconds": 3.224449,
+    "user_seconds": 39.308639
+  }
+}

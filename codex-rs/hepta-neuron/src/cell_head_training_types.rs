@@ -3,6 +3,7 @@
 use std::error::Error;
 use std::fmt;
 
+use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
@@ -35,6 +36,35 @@ pub struct CellHeadTrainingInputsV1 {
     pub binding: CellActionHeadBindingV1,
     pub supervision: CellActionHeadTrainingSpecV1,
     pub dataset_observations: Vec<u8>,
+}
+
+/// Complete, validated intent for an external owner to review before issuing an
+/// exact lease. This contains observations only: no authority read, admission,
+/// numerical attempt or live permit occurs when it is constructed. It cannot be
+/// submitted in place of the authorization owner required by `admit`.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CellHeadTrainingPreviewV1 {
+    pub(crate) owners: CellHeadTrainingOwnerBindingV1,
+    pub(crate) inputs: CellHeadTrainingInputsV1,
+    pub(crate) use_digest: Digest32,
+}
+
+impl CellHeadTrainingPreviewV1 {
+    pub fn owners(&self) -> &CellHeadTrainingOwnerBindingV1 {
+        &self.owners
+    }
+
+    pub fn inputs(&self) -> &CellHeadTrainingInputsV1 {
+        &self.inputs
+    }
+
+    pub fn use_digest(&self) -> Digest32 {
+        self.use_digest
+    }
+
+    pub fn authority(&self) -> AuthorityPosture {
+        AuthorityPosture::DENY_ALL
+    }
 }
 
 /// A direct observation returned by the authenticated original owner's adapter.

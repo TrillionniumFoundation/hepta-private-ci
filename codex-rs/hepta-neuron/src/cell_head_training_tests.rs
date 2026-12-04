@@ -8,6 +8,8 @@ mod support;
 use support::*;
 #[path = "cell_head_training_crash_tests.rs"]
 mod crash;
+#[path = "cell_head_training_preview_tests.rs"]
+mod preview;
 
 #[test]
 fn durable_original_fit_cold_loads_exact_receipt_rows_and_ordinary_artifact() -> TestResult {

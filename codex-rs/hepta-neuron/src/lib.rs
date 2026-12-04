@@ -173,6 +173,7 @@ pub use cell_head_training::CellHeadTrainingInputsV1;
 pub use cell_head_training::CellHeadTrainingJournalV1;
 pub use cell_head_training::CellHeadTrainingOwnerBindingV1;
 pub use cell_head_training::CellHeadTrainingPermitV1;
+pub use cell_head_training::CellHeadTrainingPreviewV1;
 pub use cell_head_training::CellHeadTrainingStatusV1;
 pub use cell_head_training::CellHeadTrainingUseV1;
 pub use cell_head_update::CELL_HEAD_ACTION_ONLY_STATISTICS_UPDATE_PROFILE_V1;
