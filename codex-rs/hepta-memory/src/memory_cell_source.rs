@@ -151,7 +151,7 @@ impl ProductionDurableWriter {
         let provenance = &event.provenance[0];
         let observed_ms = u64::try_from(receipt.source_observed_at_unix_seconds)
             .ok()
-            .and_then(|seconds| seconds.checked_mul(1000))
+            .and_then(|seconds| seconds.checked_mul(/*rhs*/ 1000))
             .ok_or_else(|| reject("source time"))?;
         let span = &event.modality_spans[0];
         if provenance.source_id.as_str() != receipt.write.source.source_id.as_str()
