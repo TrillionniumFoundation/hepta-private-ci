@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 from datetime_calendar_oracle.custody import require
-from external_clock_platform_sources import PATHS as PLATFORM_PATHS, history as platform_history, project as platform_project
+from external_clock_platform_sources import PATHS as PLATFORM_PATHS, history as platform_history, project as platform_project, identity
 
 ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = "756f7a31ad4373809a00da65a91ba1ca4571f6cb"
@@ -69,6 +69,47 @@ def inverse(path, text):
     return replace_once(text, NATIVE_RESPONSE + DEFAULT_RESPONSE, ORIGINAL_RESPONSE)
 
 
+# PR #7674's reviewed lifecycle fixture edits must be reversed exactly, not
+# accepted as an arbitrary replacement for an original clock source.
+FORK_SOURCE_COMMIT = "0bf3422c22e842225e37c4b02eddc0ca3e00c244"
+FORK_PROJECTIONS = {
+    "codex-rs/app-server/tests/common/test_app_server.rs": (
+        "580a86559855f33d6aba083a8146ad3735c892db",
+        "c4f4e1e76bdd0c00cda9b942b4884b1e9acf4e1a",
+        (
+            ("    /// Reads the next message relevant to lifecycle ordering while retaining global\n    /// skills watcher notifications for later inspection. All other messages,\n    /// including lifecycle notifications, retain their original order.\n    pub async fn read_next_message_except_skills_changed(\n        &mut self,\n    ) -> anyhow::Result<JSONRPCMessage> {\n        self.read_stream_until_message(|message| {\n            !matches!(message, JSONRPCMessage::Notification(notification) if notification.method == \"skills/changed\")\n        })\n        .await\n    }\n\n",
+             ""),
+        ),
+    ),
+    "codex-rs/app-server/tests/suite/v2/projects.rs": (
+        "d1d3c77026865a132fd35f56490b1ff6bf6eff3d",
+        "9b84ee2bf4d02407f5ed7149fc94a60ba1e9ee49",
+        (
+            ("    let JSONRPCMessage::Response(response) =\n        server.read_next_message_except_skills_changed().await?\n    else {\n        panic!(\"thread/fork must respond before lifecycle notifications\");\n",
+             "    let JSONRPCMessage::Response(response) = server.read_next_message().await? else {\n        panic!(\"thread/fork must respond before lifecycle notifications\");\n"),
+            ("    let JSONRPCMessage::Response(response) =\n        server.read_next_message_except_skills_changed().await?\n    else {\n        panic!(\"ephemeral thread/fork must respond before lifecycle notifications\");\n",
+             "    let JSONRPCMessage::Response(response) = server.read_next_message().await? else {\n        panic!(\"ephemeral thread/fork must respond before lifecycle notifications\");\n"),
+        ),
+    ),
+}
+
+
+def fork_project(path, data):
+    if path not in FORK_PROJECTIONS:
+        return data, None
+    before, after, edits = FORK_PROJECTIONS[path]
+    physical = identity(data)
+    require(physical["git_blob"] == after, "unreviewed physical fork source: " + path)
+    restored = data.decode()
+    for postimage, preimage in edits:
+        restored = replace_once(restored, postimage, preimage)
+    restored = restored.encode()
+    historical = identity(restored)
+    require(historical["git_blob"] == before, "fork source inverse identity changed: " + path)
+    return restored, {"path": path, "physical": physical, "historical_projection": historical,
+                      "source_commit": FORK_SOURCE_COMMIT}
+
+
 def source_custody(original_repo, platform_report=None):
     scopes = ['codex-rs/app-server/src', 'codex-rs/app-server/tests']
     raw = subprocess.check_output(['git', '-C', str(original_repo), 'ls-tree', '-rz', REFERENCE, '--', *scopes])
@@ -89,8 +130,11 @@ def source_custody(original_repo, platform_report=None):
         require(source.is_file() and not source.is_symlink() and source.stat().st_mode & 0o111 == 0,
                 'original app-server source is not a regular non-executable file: ' + path)
         data, platform = platform_project(path, source.read_bytes())
-        if platform is not None and platform_report is not None:
-            platform_report.append(platform)
+        data, fork = fork_project(path, data)
+        if platform_report is not None:
+            for projection in (platform, fork):
+                if projection is not None:
+                    platform_report.append(projection)
         original = inverse(path, data.decode()).encode()
         require(hashlib.sha1(f'blob {len(original)}\0'.encode() + original).hexdigest() == blob,
                 'complete original app-server projection differs: ' + path)
@@ -169,6 +213,11 @@ def source_controls(original_repo):
                 before = platform_history()['files'][relative]['before_text'].encode()
                 changes.extend([('platform_byte_drift_' + Path(relative).name, relative, after + b'\n'),
                                 ('platform_historical_input_' + Path(relative).name, relative, before)])
+            for relative in sorted(FORK_PROJECTIONS):
+                after = (root / relative).read_bytes()
+                before, _ = fork_project(relative, after)
+                changes.extend([('fork_byte_drift_' + Path(relative).name, relative, after + b'\n'),
+                                ('fork_historical_input_' + Path(relative).name, relative, before)])
             for name, relative, changed in changes:
                 path = root / relative
                 old = path.read_bytes() if path.exists() else None
