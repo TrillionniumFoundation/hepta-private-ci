@@ -306,20 +306,25 @@ END";
     .await
     .unwrap();
     assert_eq!(trigger, NO_UPDATE_TRIGGER_SQL);
+    // Keep the fault's drop, corruption, and exact trigger restoration on one
+    // connection and in one transaction. Pool checkout between schema changes
+    // must not turn this fixture into a stale-schema statement-cache test.
+    let mut fault = writer.store().pool.begin().await.unwrap();
     sqlx::query("DROP TRIGGER cognitive_atomic_semantic_commits_no_update")
-        .execute(&writer.store().pool)
+        .execute(&mut *fault)
         .await
         .unwrap();
     let changed = Sha256Digest::for_bytes(b"different original receipt");
     sqlx::query("UPDATE cognitive_atomic_semantic_commits SET receipt_sha256 = ?")
         .bind(changed.as_str())
-        .execute(&writer.store().pool)
+        .execute(&mut *fault)
         .await
         .unwrap();
     sqlx::query(NO_UPDATE_TRIGGER_SQL)
-        .execute(&writer.store().pool)
+        .execute(&mut *fault)
         .await
         .unwrap();
+    fault.commit().await.unwrap();
     drop(capability);
     drop(writer);
     let writer = open(
