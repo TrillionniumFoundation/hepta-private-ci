@@ -1,0 +1,34 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/.venvs/rocm10/bin/python",
+  "args": [
+    "-B",
+    "-u",
+    "/home/qian-qi/.local/state/hcsn-reset-diagnostic-postcontrol-20261204-v1/candidate_v1/postcontrol.py",
+    "--original-root",
+    "/home/qian-qi/.local/state/hcsn-moving-boundary-reset-kernel-qualification-20261204-v1",
+    "--output",
+    "/home/qian-qi/.local/state/hcsn-reset-diagnostic-postcontrol-20261204-v1/run_v1",
+    "--manifest-sha256",
+    "7d946ad94cb9ef2c822318bc6a74de75334979577b5f674646de75f3a15020bd"
+  ],
+  "env": {
+    "MPMATH_NOGMPY": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0",
+    "PYTHONPYCACHEPREFIX": "/home/qian-qi/.local/state/hcsn-moving-boundary-reset-kernel-qualification-20261204-v1/resources/pycache",
+    "TMPDIR": "/home/qian-qi/.local/state/hcsn-reset-diagnostic-postcontrol-20261204-v1/resources/tmp",
+    "TMP": "/home/qian-qi/.local/state/hcsn-reset-diagnostic-postcontrol-20261204-v1/resources/tmp",
+    "TEMP": "/home/qian-qi/.local/state/hcsn-reset-diagnostic-postcontrol-20261204-v1/resources/tmp",
+    "XDG_CACHE_HOME": "/home/qian-qi/.local/state/hcsn-reset-diagnostic-postcontrol-20261204-v1/resources/cache"
+  },
+  "cwd": "/home/qian-qi/.local/state/hcsn-reset-diagnostic-postcontrol-20261204-v1/candidate_v1",
+  "idempotency_key": "wsp-reset-postcontrol-execute-20261204-v1",
+  "timeout_seconds": 150,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 1073741824,
+  "nice": 10
+}
