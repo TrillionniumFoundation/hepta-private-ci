@@ -1,0 +1,29 @@
+{
+  "schema": "hepta-root-independent-generated-artifact-control-review-v1",
+  "status": "REVIEWED_OK_FOR_BOUNDED_READ_ONLY_EXECUTION",
+  "read_scope": "Complete readback.py, complete request and captured original state; no project/model/native execution by this review",
+  "files": {
+    "readback.py": {
+      "bytes": 17046,
+      "sha256": "0faa8105dfb83203b894a667e913f4b5716dfab65883ca010b6193177cf07a3b"
+    },
+    "CAPTURE.json": {
+      "bytes": 7468,
+      "sha256": "1b3479525c20fe21cdc868c2b3760777d04c4772d6a606a95a761d4b76239b69"
+    },
+    "START_REQUEST.json": {
+      "bytes": 440,
+      "sha256": "da753f6169ca409c693e3671539b00d429e140b4eeb1ff15f5e2f874617c27c0"
+    }
+  },
+  "original_failed_controller_preserved": true,
+  "original_absent_receipt_not_recreated": true,
+  "original_command_seconds_and_cgroup_endpoints_unknown": true,
+  "generated_artifact_rule": "Exactly two regular same-inode links, top-level plus a single exact-named deps alias inside the same target, both descriptors and paths stable around streaming hash; source single-link rule remains unchanged",
+  "source_qualification_scope": "Only retained before/after manifests in original successful Cargo stage; no claim of a new physical source scan",
+  "required_following_gate": "Future original worker recipe must revalidate all physical source inputs and these exact artifacts before use",
+  "commands": "No Cargo, no model, no tests. The sole subprocess is bounded systemctl show for retained original invocation counters.",
+  "side_effects": "Create-only review evidence directory and existing runner lock; no source/target/cache edits",
+  "qualification_claim": "Successful future readback may qualify existing ELF identity; never reclassify original controller exit 1",
+  "native_or_network_benchmark": false
+}

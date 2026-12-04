@@ -1,0 +1,255 @@
+"""Qualify existing generated ELF artifacts by readback; never rerun or reclassify the failed controller."""
+import fcntl
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import time
+
+CAPTURE = Path('/home/qian-qi/hepta-provider-finite-build-artifact-readback-3f50-v1-control/CAPTURE.json')
+CAPTURE_SHA256 = '1b3479525c20fe21cdc868c2b3760777d04c4772d6a606a95a761d4b76239b69'
+OUT = Path('/home/qian-qi/hepta-provider-finite-build-artifact-readback-3f50-v1')
+ORIGINAL = Path('/home/qian-qi/hepta-provider-finite-native-3f50-evidence-v1/04-build-binaries-explicit-continuation')
+CONTROL = Path('/home/qian-qi/hepta-provider-finite-native-3f50-control-v4')
+TARGET = Path('/home/qian-qi/hepta-cell-history-3f50-cold-target')
+SOURCE = '/home/qian-qi/hepta-main-native-provider-3f50-source-v2'
+SOURCE_DIGEST = '64d1d7223b947b91a1ef27593aa379d599bb93ba6f154cb87f4204d63073801c'
+INPUT_GZIP_SHA256 = '660126779e39e615bcf34ed879d7995cb35cd6dc005def8012c50220fb333e3c'
+JOB = '1a2417f23d6-e37d-9fec'
+COMMAND = ['cargo', 'build', '--offline', '--locked', '-p', 'codex-cli', '--bin', 'codex',
+           '-p', 'codex-code-mode-host', '--bin', 'codex-code-mode-host']
+EXPECTED = {
+    'codex': {'size': 563911592, 'sha256': '66982bda9fbe8eab06df42d4a557a1ffc3ce6ba675ecc586851e997e8bafea36',
+              'version': '2050:49972306:563911592:1796395504703176538:1796395505145161833'},
+    'codex-code-mode-host': {'size': 120702384, 'sha256': 'afef4e09d9b70656fee37dcbe2155d3a0e6bf8053f43c9617d02498e0af78829',
+                           'version': '2050:49972346:120702384:1796395464811504176:1796395465118493956'},
+}
+STARTED = time.monotonic()
+
+def budget():
+    assert time.monotonic() - STARTED < 45, 'cooperative readback deadline'
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(',', ':')).encode()
+
+def fields(info):
+    return tuple(getattr(info, key) for key in ('st_dev', 'st_ino', 'st_mode', 'st_nlink', 'st_size', 'st_mtime_ns', 'st_ctime_ns'))
+
+def version(info):
+    return ':'.join(str(getattr(info, key)) for key in ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns'))
+
+def read_regular(path, expected_sha=None, cap=16 * 1024**2):
+    budget()
+    before = path.lstat()
+    assert stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and before.st_size <= cap, str(path)
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        assert fields(os.fstat(fd)) == fields(before)
+        with os.fdopen(os.dup(fd), 'rb') as stream:
+            data = stream.read(cap + 1)
+        after = os.fstat(fd)
+    finally:
+        os.close(fd)
+    assert fields(before) == fields(after) == fields(path.lstat()) and len(data) == before.st_size
+    if expected_sha is not None:
+        assert sha(data) == expected_sha, str(path)
+    return data
+
+def save(path, value):
+    data = (json.dumps(value, sort_keys=True, indent=2) + '\n').encode()
+    with path.open('xb') as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+    return sha(data)
+
+def inspect_binary(name, expected, debug_fd, deps_fd, start_ms, end_ms):
+    budget()
+    fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=debug_fd)
+    try:
+        before = os.fstat(fd)
+        assert stat.S_ISREG(before.st_mode) and before.st_nlink == 2 and before.st_mode & 0o111
+        assert version(before) == expected['version'] and before.st_size == expected['size']
+        assert start_ms * 1_000_000 <= before.st_mtime_ns <= end_ms * 1_000_000
+        matches = []
+        entries = 0
+        scan_fd = os.open('.', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=deps_fd)
+        try:
+            with os.scandir(scan_fd) as iterator:
+                for entry in iterator:
+                    entries += 1
+                    assert entries <= 20000, 'exact deps metadata bound'
+                    if entries % 256 == 0:
+                        budget()
+                    info = entry.stat(follow_symlinks=False)
+                    if (info.st_dev, info.st_ino) == (before.st_dev, before.st_ino):
+                        assert stat.S_ISREG(info.st_mode) and fields(info) == fields(before)
+                        matches.append(entry.name)
+        finally:
+            os.close(scan_fd)
+        assert len(matches) == 1, (name, matches)
+        alias = matches[0]
+        assert re.fullmatch('(?:' + re.escape(name) + '|' + re.escape(name.replace('-', '_')) + r')-[0-9a-f]{16}', alias), alias
+        alias_fd = os.open(alias, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=deps_fd)
+        try:
+            assert fields(os.fstat(alias_fd)) == fields(before)
+            digest = hashlib.sha256()
+            size = 0
+            header = b''
+            while True:
+                budget()
+                chunk = os.read(fd, 8 * 1024**2)
+                if not chunk:
+                    break
+                if size == 0:
+                    header = chunk[:64]
+                size += len(chunk)
+                assert size <= expected['size']
+                digest.update(chunk)
+            assert size == expected['size'] and digest.hexdigest() == expected['sha256']
+            assert header[:6] == b'\x7fELF\x02\x01' and int.from_bytes(header[18:20], 'little') == 62
+            top_after = os.stat(name, dir_fd=debug_fd, follow_symlinks=False)
+            alias_after = os.stat(alias, dir_fd=deps_fd, follow_symlinks=False)
+            assert fields(before) == fields(os.fstat(fd)) == fields(os.fstat(alias_fd)) == fields(top_after) == fields(alias_after)
+        finally:
+            os.close(alias_fd)
+    finally:
+        os.close(fd)
+    return {'path': str(TARGET / 'debug' / name), 'size': size, 'sha256': digest.hexdigest(),
+            'version': version(before), 'dev': before.st_dev, 'inode': before.st_ino,
+            'mode': stat.S_IMODE(before.st_mode), 'link_count': before.st_nlink,
+            'exact_link_paths': [str(TARGET / 'debug' / name), str(TARGET / 'debug' / 'deps' / alias)],
+            'all_links_accounted_for_inside_this_target': True, 'fd_and_both_paths_stable_before_after': True,
+            'mtime_inside_original_job_interval': True, 'elf_class': 64, 'elf_machine': 'x86_64',
+            'deps_entries_examined': entries}
+
+def main():
+    owner = Path('/home/qian-qi/hepta-cell-history-3f50-evidence/runner.lock').open('r+b')
+    fcntl.flock(owner.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    capture = json.loads(read_regular(CAPTURE, CAPTURE_SHA256))
+    status = capture['original_status']
+    start = capture['original_start']['job']
+    assert status['job_id'] == start['id'] == JOB and start['host'] == 'desktop'
+    assert status['state'] == 'failed' and status['exit_code'] == 1 and status['timed_out'] is False
+    assert status['terminal_publication_confirmed'] and status['output_complete'] and status['output_durable']
+    assert status['launch_nonce'] == '40808803dfcbce843d9027c66778f782'
+    assert start['idempotency_key'] == 'hepta-provider-finite-runtime-binaries-build-3f50-attempt4'
+    runtime = capture['original_runtime_output']
+    assert runtime['job_id'] == JOB and runtime['stdout']['eof'] and runtime['stderr']['eof']
+    assert runtime['stdout']['size'] == 0 and runtime['stderr']['size'] == 896
+    assert 'line 296, in main' in runtime['stderr']['text'] and 'line 47, in stable_read' in runtime['stderr']['text']
+    assert runtime['stderr']['text'].endswith('AssertionError\n')
+    for name, expected in EXPECTED.items():
+        observed = capture['independent_artifact_file_info'][name]
+        assert observed['sha256'] == expected['sha256'] and observed['size'] == expected['size'] and observed['version'] == expected['version']
+        assert observed['metadata']['link_count'] == 2 and observed['path'] == str(TARGET / 'debug' / name)
+    OUT.mkdir(parents=True, exist_ok=False)
+    save(OUT / 'CAPTURE_READBACK.json', {'capture_sha256': CAPTURE_SHA256, 'original_controller_state': status['state'],
+         'original_controller_exit_code': 1, 'readback_started': True, 'cargo_invoked': False})
+    assert not (ORIGINAL / 'receipt.json').exists(), 'original receipt absence is retained; never overwrite it'
+    original_script = read_regular(CONTROL / 'build_binaries.py', '77ae85a713da3838c38a0e5a251e1d8cdaa0e27f817edc239cf388d4cad09964')
+    read_regular(CONTROL / 'wait_control.py', '567e26d9e4daea90365c0bc4c85746d561124cc6de94bfbf4b43dadf058a26e9')
+    running_raw = read_regular(ORIGINAL / 'RUNNING.json', '91ca0d9fc244c88ed753d59387ee21618f491e586cea45f9234150754695e43a')
+    running = json.loads(running_raw)
+    assert running['command'] == COMMAND and running['source'] == SOURCE and running['target'] == str(TARGET)
+    assert running['input_digest'] == SOURCE_DIGEST and running['deadline_seconds'] == 1200 and running['termination_grace_seconds'] == 10
+    reconciled_raw = read_regular(ORIGINAL / 'OWNED_PROCESS_RECONCILIATION.json', 'a39175499f6c74838a05bb20d2e32ab5c51ebeda20b6a0c31b8b1180db8b3a18')
+    reconciled = json.loads(reconciled_raw)
+    assert reconciled['original_exit_code'] == 0 and reconciled['remaining_or_unknown'] == []
+    cgroup_path = '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-' + JOB + '.service'
+    assert reconciled['cgroup'] == cgroup_path
+    lifecycle = json.loads(read_regular(ORIGINAL / 'OWNED_UNIT_LIFECYCLE.json', 'e75abf7b7e145e60f13fb57b9f50b35637a8dedc6282b8a4c9ec7a164d7313fb'))
+    assert lifecycle['exit_code'] == 0 and lifecycle['properties']['KillMode'] == 'control-group' and lifecycle['properties']['SendSIGKILL'] == 'yes'
+    stderr = read_regular(ORIGINAL / 'stderr.log', '47a4b90f8369e8a44b27da30957fda0cbe436f513971805e5262c9646f09d65b')
+    stdout = read_regular(ORIGINAL / 'stdout.log', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')
+    assert stdout == b'' and not re.findall(rb'^error(?:\[[^\]]+\])?:.*$', stderr, re.M)
+    finished = re.findall(rb'^\s*Finished `dev` profile \[unoptimized\] target\(s\) in .+$', stderr, re.M)
+    assert len(finished) == 1
+    retained_manifests = []
+    for side in ('before', 'after'):
+        raw = read_regular(ORIGINAL / ('inputs.' + side + '.json.gz'), INPUT_GZIP_SHA256)
+        manifest = json.loads(gzip.decompress(raw))
+        assert len(manifest) == 10270 and sha(canonical(manifest)) == SOURCE_DIGEST
+        retained_manifests.append(manifest)
+    assert retained_manifests[0] == retained_manifests[1]
+    prior_raw = read_regular(Path('/home/qian-qi/hepta-provider-finite-native-3f50-evidence-v1/03-build-binaries-explicit-continuation/receipt.json'),
+                             '7657189382d2e1cfc3e26af273bec5c20b7b48f11ed85f1f0cdb8a70b953d50c')
+    prior = json.loads(prior_raw)
+    assert prior['source'] == SOURCE and prior['target'] == str(TARGET) and prior['command'] == COMMAND
+    assert prior['input_digest_after'] == SOURCE_DIGEST
+    cache = json.loads(read_regular(Path('/home/qian-qi/hepta-provider-finite-build-three-attempts-readback-3f50-v1/READBACK.json'),
+                                    '0e6611b5b7dfee477d133595d564abf393ce3c5f2e4767e493a218b51cf810db'))
+    assert cache['binaries'] == {'codex': {'exists': False}, 'codex-code-mode-host': {'exists': False}}
+    start_ms, end_ms = start['created_unix_ms'], status['at_unix_ms']
+    for path in (TARGET, TARGET / 'debug', TARGET / 'debug' / 'deps'):
+        info = path.lstat()
+        assert stat.S_ISDIR(info.st_mode) and not stat.S_ISLNK(info.st_mode)
+    debug_fd = os.open(TARGET / 'debug', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    deps_fd = os.open('deps', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=debug_fd)
+    try:
+        artifacts = {name: inspect_binary(name, expected, debug_fd, deps_fd, start_ms, end_ms) for name, expected in EXPECTED.items()}
+    finally:
+        os.close(deps_fd)
+        os.close(debug_fd)
+    owned_now = {'path': cgroup_path, 'exists': Path(cgroup_path).exists()}
+    if owned_now['exists']:
+        owned_now['pids'] = (Path(cgroup_path) / 'cgroup.procs').read_text().split()
+        assert owned_now['pids'] == []
+    show_command = ['systemctl', '--user', 'show', 'hepta-runtime-job-' + JOB + '.service',
+        '--property=LoadState', '--property=ActiveState', '--property=SubState', '--property=Result',
+        '--property=ExecMainStatus', '--property=InvocationID', '--property=ControlGroup',
+        '--property=CPUUsageNSec', '--property=MemoryPeak', '--property=MemorySwapPeak', '--property=TasksCurrent',
+        '--property=ExecMainStartTimestampMonotonic', '--property=ExecMainExitTimestampMonotonic']
+    try:
+        show = subprocess.run(show_command, capture_output=True, text=True, timeout=10)
+    except subprocess.TimeoutExpired:
+        systemd = {'timed_out': True, 'matched_original_invocation': False}
+    else:
+        props = dict(line.split('=', 1) for line in show.stdout.splitlines() if '=' in line)
+        systemd = {'exit_code': show.returncode, 'stdout': show.stdout, 'stderr': show.stderr,
+                   'matched_original_invocation': props.get('InvocationID') == '271f4c12b66b4e9b82773f4801c2dd1b'}
+        if props.get('LoadState') == 'loaded' and props.get('InvocationID'):
+            assert systemd['matched_original_invocation'], 'do not attribute another unit invocation'
+    systemd['scope'] = 'Retained original whole-unit counters only if invocation matches; never reconstructed command-only counters.'
+    save(OUT / 'ORIGINAL_SYSTEMD_READBACK.json', systemd)
+    receipt = {'schema': 'hepta.provider-finite-independent-generated-binary-readback.v1',
+        'original_job_id': JOB, 'original_controller_state': 'failed', 'original_controller_exit_code': 1,
+        'original_controller_result_reclassified': False, 'original_receipt_absence_preserved': True,
+        'original_cargo_exit_code': 0, 'original_cargo_exit_code_evidence_sha256': sha(reconciled_raw),
+        'original_finish_banner': finished[0].decode().strip(), 'banner_is_rounded_not_exact_command_time': True,
+        'original_exact_command_seconds': None, 'original_cgroup_before': None, 'original_cgroup_after': None,
+        'missing_original_fields_reason': 'The original controller failed after successful source verification and before writing its receipt; unknown values are not fabricated.',
+        'original_total_runtime_job_wall_seconds': (end_ms - start_ms) / 1000,
+        'original_total_runtime_wall_scope': 'Launch metadata through authoritative terminal publication; includes startup and post-command readback.',
+        'command': COMMAND, 'source': SOURCE, 'target': str(TARGET),
+        'input_count': 10270, 'input_digest_before': SOURCE_DIGEST, 'input_digest_after': SOURCE_DIGEST,
+        'source_unchanged_in_original_retained_manifests': True, 'retained_before_after_gzip_sha256': INPUT_GZIP_SHA256,
+        'current_physical_source_rehashed_by_this_readback': False, 'future_worker_must_revalidate_all_source_inputs': True,
+        'derived_baseline_head_tree': prior['derived_baseline_head_tree'], 'upstream_commit_claimed': False,
+        'source_freeze_sha256': prior['source_freeze_sha256'], 'actual_dependency_receipt_sha256': prior['actual_dependency_receipt_sha256'],
+        'actual_local_roots_count': prior['actual_local_roots_count'], 'dependency_graph_scope': prior['dependency_graph_scope'],
+        'environment': prior['environment'], 'environment_provenance': 'Exact original v4 code requires equality to the retained attempt3 environment before spawning the same command.',
+        'v8_inputs': prior['v8_inputs'], 'original_control_sha256': sha(original_script),
+        'binary_build_input_digest': SOURCE_DIGEST, 'binaries': {name: {key: row[key] for key in ('path', 'size', 'sha256')} for name, row in artifacts.items()},
+        'generated_artifact_alias_contract': artifacts, 'remaining_original_owned_processes_readback': owned_now,
+        'independent_generated_binary_gate_passed': True, 'original_source_input_single_link_rule_changed': False,
+        'cargo_started_by_readback': False, 'fifth_cargo_attempt_started': False,
+        'source_or_target_or_normal_cache_mutated': False, 'tests_executed': False,
+        'whole_workspace_gate_passed': False, 'bazel_timeout_preserved': True,
+        'capture_sha256': CAPTURE_SHA256, 'readback_script_sha256': sha(read_regular(Path(__file__))),
+        'readback_seconds': time.monotonic() - STARTED}
+    digest = save(OUT / 'receipt.json', receipt)
+    print(json.dumps({'status': 'INDEPENDENT_GENERATED_BINARY_READBACK_PASSED', 'original_controller_state': 'failed',
+                      'original_cargo_exit_code': 0, 'original_result_reclassified': False, 'cargo_started': False,
+                      'readback_seconds': receipt['readback_seconds'], 'receipt_sha256': digest,
+                      'receipt_path': str(OUT / 'receipt.json'), 'binaries': receipt['binaries']}, sort_keys=True), flush=True)
+
+if __name__ == '__main__':
+    main()

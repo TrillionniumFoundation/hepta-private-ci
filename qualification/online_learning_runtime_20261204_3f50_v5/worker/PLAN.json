@@ -1,0 +1,80 @@
+{
+  "bazel_timeout_preserved": true,
+  "binary_readback_receipt": {
+    "actual_exit_code": 0,
+    "actual_status": "succeeded",
+    "job_id": "1a241903daf-e37d-a129",
+    "path": "/home/qian-qi/hepta-provider-finite-build-artifact-readback-3f50-v1/receipt.json",
+    "sha256": "7deb7c2b8965bc79f2108daf6cab623e72080198c32b17be4b99bc60b7b7784a"
+  },
+  "candidate_paths": 102,
+  "command_terminal_before_postchecks": true,
+  "control_files": {
+    "CONTROL_PACKET.json.gz": {
+      "sha256": "58d6100d6f0ace7e67e6c82c144c1c0a159c9fcfb65e2cc0291564586bd43ac3",
+      "size": 18396
+    },
+    "CONTROL_V1_TO_V2.patch": {
+      "sha256": "669997edfc604a38ba951ec6a631b599a52b64eff89884d692150f66f2ea36ee",
+      "size": 15058
+    },
+    "LAUNCHER.py": {
+      "sha256": "dc463627c6925317bd94225ac293cf18a51f0bc7a4179a18390624f0604ce6f9",
+      "size": 1222
+    },
+    "test_worker.py": {
+      "sha256": "a411c13300c28eba152d61585963e3dcf22db35bd1f5a7af3d1e6b5679a2a9e7",
+      "size": 30707
+    },
+    "wait_control.py": {
+      "sha256": "704e3526bcee237011fc695b9bbfcfe8cf9240d5205ad35a7e0c598670a1644a",
+      "size": 6064
+    }
+  },
+  "cpu_quota_percent": 100,
+  "execution_ready": false,
+  "full_default_package": true,
+  "generated_artifact_contract": "only exact two runtime paths plus each one pinned Cargo deps alias; both fds and paths stable with full SHA and exact inode/version; no source nlink change",
+  "inner_seconds": 600,
+  "memory_max_bytes": 4294967296,
+  "no_auto_retry": true,
+  "no_fix_or_finalfmt_in_this_controller": true,
+  "no_new_binary_build": true,
+  "old_draft_preserved": "/workspace/scratch/3f50abfcc071/recovery-20261204/provider-finite-worker-test-control-v1",
+  "original_build_controller_result": "failed1; original Cargo exit0 separately qualified; original receipt absent and exact command/cgroup costs unknown",
+  "original_default_package_recipe": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "--offline",
+    "--test-threads",
+    "2",
+    "--status-level",
+    "skip"
+  ],
+  "outer_seconds": 740,
+  "pending": "Root full updated control/request review; upload create-only and independent SHA readback",
+  "required_functions": 13,
+  "save_durability_change": "create-only file fsync followed by output-directory fsync",
+  "schema": "provider-finite-worker-test-gate-plan-v2",
+  "source_digest": "64d1d7223b947b91a1ef27593aa379d599bb93ba6f154cb87f4204d63073801c",
+  "source_helpers_ast_identical": [
+    "sha",
+    "canon",
+    "stable_read",
+    "input_identity",
+    "snapshot",
+    "ambient_configs",
+    "environment",
+    "git_identity",
+    "counters",
+    "owned_remaining",
+    "parse_worker_results"
+  ],
+  "source_inputs": 10270,
+  "status_level_is_output_only": true,
+  "term_grace_seconds": 10,
+  "whole_workspace_gate_passed": false,
+  "zero_skips": true
+}

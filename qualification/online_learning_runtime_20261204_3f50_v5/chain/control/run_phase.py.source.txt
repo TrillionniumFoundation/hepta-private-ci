@@ -1,0 +1,317 @@
+"""Run one unmodified Chain Python entry; full exact-source gates bookend the queue."""
+import fcntl
+import hashlib
+import json
+import os
+import re
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+import traceback
+
+SOURCE = Path('/home/qian-qi/hepta-chain-complete-source-3f50-recovered-v2/repository')
+ROOT = Path('/home/qian-qi/hepta-chain-original-python-gates-3f50-v2')
+HEAD = '7f582fad85d708526a0eb406c35de3378f39e8be'
+TREE = 'c8efb89d81be2ddd04ad6d6f586ebc33e5b00d9f'
+PHASE = sys.argv[1]
+PHASES = ('00-project-preflight', '01-source-before', '02-source-integrity', '03-selected-four-modules', '04-pq-current-reader', '05-pq-current-tests', '06-source-after')
+assert PHASE in PHASES
+OUT = ROOT / PHASE
+OUT.mkdir(parents=True, mode=0o700, exist_ok=False)
+STARTED = time.monotonic()
+REFERENCES = {'AGENTS.md': '082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631',
+ 'PROJECT_BOUNDARY.json': '3ba7894e49ab212718bcf4876affc0db931fa33a0d38d8ba0529c6b164a26ae9',
+ 'PROJECT_ID': '67555b51a147a066d333e4290feac768b851affb9ba970973f1555061b8fc9c9',
+ 'config/pon/pq-corpus-current-source-v2.json': 'f6adec65512774df317f168b5659563c5f4428e991cebe7b1b5ac75365037f9d',
+ 'config/pon/pq-cross-branch-corpus-v1.json': 'ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176',
+ 'config/portability-inventory-v1.json': 'e766e17c0b85a79066f09ba609beca4439e91bc66b3039fa7b10f3b00fa0b390',
+ 'docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md': 'dd4bcda79556d05f9d41e6facd0e6162b8c661851794fd443e3d91c3dec77f07',
+ 'formal/pon-nakamoto-v1/bounded_process.py': '16fa98206e75db5e925a31508e889df9d1968c32f518554f52c2a0711047b356',
+ 'scripts/cell_adoption_readback.py': '883226d303ee23613b7580e3549653db160175c473c51a49b3e49409426bdf17',
+ 'scripts/cell_learning_business_economics.py': 'b7cb87ce511bc5d87a379c7b2eae4036e81bedd0222f18d252869ebb900cb507',
+ 'scripts/ci/check_pq_research_integration.py': '912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f',
+ 'scripts/ci/ci_observation.py': '389154c792fd3c734621278fb4188e9863ff599efb0c9b863316f540a94eab4a',
+ 'scripts/ci/pq_corpus_current_v2.py': '92603e8a4a1079ce498044f24c49b2e239025d0293ddc4f205deff1a0c09317c',
+ 'scripts/ci/pq_source_reader.py': 'b3eb3f23b42c012dc1a5a07daa479db5e2982b2a20006f047552c9f13e1a65cb',
+ 'scripts/ci/project_boundary.py': '5845b10022c1ce625e864c38a9c69ba1982a1d1efad1dc934cc06f3d8dafda47',
+ 'scripts/ci/run_fuzz_smoke.py': '7de4c8111796eb5cde023fb4cbd699d610daab543cd90d4209ada44b8d3921d9',
+ 'scripts/ci/run_supply_chain.py': '3ba25e784966e4d52efe22d400ddb73657a02550a8d7ac955c2968b652d839f6',
+ 'scripts/ci/test_ci_source_integrity.py': 'd46d92b789dc95798e5406a0ccd685e4449dbc38ab040d8035621268fa4f5f6e',
+ 'scripts/ci/test_pq_corpus_current_v2.py': '057af8fca8a6acf4f8f52516e5f2c160df7db03054b235624910e6e2fa0b32e1',
+ 'scripts/ci/verify_ci_source.py': '0ddfd07719eae98913348c82b06d3e4522d721c353d9b01d6deac0dfda619946',
+ 'scripts/dev_circuit_bundle_readback.py': 'f6ef97675e8fb0aae5ecec51f936b22ae12b559ce680870e7e1790499f4f0210',
+ 'scripts/dev_circuit_evaluation.py': '9d915432ba0da831147aa22f08a404ceeee1d993818a294b969c0e825a22640f',
+ 'scripts/dev_evaluation_payment.py': 'f5e64346bbd8ca440bbe1d6ea2e3137f8d5cbd76cdac5abeac19d7b0c0dcb0cb',
+ 'scripts/dev_intake_evaluation.py': 'e21736455ea114e23708ff756d571ca757fc28c76e16d022ac8786e211c10155',
+ 'scripts/dev_loop_identity.py': '0c5250bf78f61b7eb9cfdfbac1177c9f6c008f11086bd2b57f2edf840e61c4ad',
+ 'scripts/project-preflight.sh': '08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f',
+ 'scripts/test_dev_circuit_evaluation.py': 'a8a28473462a8bc3e3b979a5e4cf240a622af3fbcc61dd5a2f1869a4153a9ab3',
+ 'scripts/test_dev_evaluation_payment.py': 'cfd94443a9f4d0b95be292c0a25c747ac7c5d854aa90d73ed0d02fd51497ec33',
+ 'scripts/test_dev_intake_evaluation.py': '7571db68e561a3fb30d96758e9e21644744844d16dc5fa3b8778978b09c4ebdb',
+ 'scripts/test_dev_loop_identity.py': '6c33dbd2b9eadd428f19c8312e4ddc4ebdfcd465f221ad4469352c533b74ccf8',
+ 'trillionnium/Cargo.toml': '97991c11716c0c7216fad54239e897016ef1ceeb614ef2c5bfb46a6841e11032',
+ 'trillionnium/crates/trnm-audit-events/Cargo.toml': '3b3ea395d825949d15125b2de9ebb3f3a1f737ea2fba1f6655123bfe0bc94b81',
+ 'trillionnium/crates/trnm-bench/Cargo.toml': 'cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3',
+ 'trillionnium/crates/trnm-checkpoint-store/Cargo.toml': 'be08a5d633f6f5be655738a4e1579fe31a135b50633ad15a4f02fa272aba936c',
+ 'trillionnium/crates/trnm-checkpoint-types/Cargo.toml': 'fb881e814d9837952b0e291edbbb3bcfa498b8281e139321c556420cf313df15',
+ 'trillionnium/crates/trnm-control-plane/Cargo.toml': '680461e37dc91dfac8c9eff9a3e713922fc117f88e0291f0e7fdf4cc735a9adf',
+ 'trillionnium/crates/trnm-crypto-primitives/Cargo.toml': '5ab0c24b08430a326f58c9ce3aa4a85eef538c4b11b2cb08287e5201b41892de',
+ 'trillionnium/crates/trnm-data-availability/Cargo.toml': '885c85345ad8cd5454c3f801945661f10a8e5ca861fa37a0280fdb1729bd6cf9',
+ 'trillionnium/crates/trnm-escrow-vault/Cargo.toml': 'd7d15fe56bffccf5035e99702fbff36f19cde68adb978cddcb99cc81c909283e',
+ 'trillionnium/crates/trnm-executor/Cargo.toml': '56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3',
+ 'trillionnium/crates/trnm-governance-guard/Cargo.toml': '0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf',
+ 'trillionnium/crates/trnm-mempool/Cargo.toml': 'a10979af23378c55c2709057f28e1e52c72f76b5092a4d037e33b37444e0d624',
+ 'trillionnium/crates/trnm-mvcc-fee/Cargo.toml': '7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b',
+ 'trillionnium/crates/trnm-oracle/Cargo.toml': '550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004',
+ 'trillionnium/crates/trnm-peer-lease/Cargo.toml': 'b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f',
+ 'trillionnium/crates/trnm-pon-node/Cargo.toml': '9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012',
+ 'trillionnium/crates/trnm-protocol/Cargo.toml': '8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc',
+ 'trillionnium/crates/trnm-release-bundle/Cargo.toml': '5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e',
+ 'trillionnium/crates/trnm-research-protocol/Cargo.toml': '141e0e26e82b4f655698de913d7f5fbaddff49a1dfeca76f108e38f7b4b91f4b',
+ 'trillionnium/crates/trnm-service-settlement/Cargo.toml': 'd03746a3a0e9f5449b3f5641276221bde996b0f93d3160ad72f975879900649e',
+ 'trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml': '30a55f3a808da3eef0a0f3d73083955edf39fedcb06ebe8ccbc3d483d73cc986',
+ 'trillionnium/crates/trnm-state-import/Cargo.toml': '202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04',
+ 'trillionnium/crates/trnm-task-kernel/Cargo.toml': '91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738',
+ 'trillionnium/crates/trnm-transport/Cargo.toml': '720d1ac4ca279d52da65eb63ecbbea94d9b880f2befc1d873ab2a9b654a71ed7',
+ 'trillionnium/crates/trnm-types/Cargo.toml': 'a1575bd0372e63bdc5f733a8754ec2ec03caf288d43a74f7383e7953c9657538',
+ 'trillionnium/crates/trnm-verification-profiles/Cargo.toml': 'a834c59008c5f2ff6c131cba6ed73d7c7ef61ead7ad9eeb154eedae31dc21155',
+ 'trillionnium/crates/trnm-worker-agent/Cargo.toml': 'e1b14fd7b321e47f46e61ce1ac229a62720370b1b022d8017a1f16d88629105f'}
+RECIPES = {'00-project-preflight': {'argv': ['/usr/bin/bash', 'scripts/project-preflight.sh'],
+                              'cwd': '.', 'limit': 60},
+ '02-source-integrity': {'argv': ['/usr/bin/python3', 'scripts/ci/test_ci_source_integrity.py'],
+                         'cwd': '.',
+                         'limit': 300,
+                         'expected_unittest_methods': 43},
+ '03-selected-four-modules': {'argv': ['/usr/bin/python3',
+                                       '-B',
+                                       '-m',
+                                       'unittest',
+                                       '-v',
+                                       'test_dev_circuit_evaluation',
+                                       'test_dev_intake_evaluation',
+                                       'test_dev_evaluation_payment',
+                                       'test_dev_loop_identity'],
+                              'cwd': 'scripts',
+                              'limit': 120,
+                              'expected_unittest_methods': 96},
+ '04-pq-current-reader': {'argv': ['/usr/bin/python3', 'scripts/ci/pq_corpus_current_v2.py'],
+                          'cwd': '.',
+                          'limit': 120},
+ '05-pq-current-tests': {'argv': ['/usr/bin/python3', 'scripts/ci/test_pq_corpus_current_v2.py'],
+                         'cwd': '.',
+                         'limit': 120,
+                         'expected_unittest_methods': 18}}
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def save(name, value):
+    data = (json.dumps(value, sort_keys=True, indent=2) + '\n').encode()
+    path = OUT / name
+    with path.open('xb') as handle:
+        handle.write(data)
+    return {'path': str(path), 'bytes': len(data), 'sha256': sha(data)}
+
+
+def cgroup():
+    binding = Path('/proc/self/cgroup').read_text()
+    relative = next(line[3:] for line in binding.splitlines() if line.startswith('0::'))
+    assert 'hepta-runtime-job-' in relative
+    root = Path('/sys/fs/cgroup') / relative.lstrip('/')
+    result = {'path': str(root)}
+    for name in ('cpu.stat', 'cpu.max', 'memory.peak', 'memory.max', 'memory.events'):
+        result[name] = (root / name).read_text()
+    return result
+
+
+receipt = {
+    'schema': 'hepta.chain-original-python-gate.v2', 'phase': PHASE,
+    'status': 'PREPARING', 'source': str(SOURCE), 'head': HEAD, 'tree': TREE,
+    'native_compilation_or_model_requested': False,
+    'previous_materialization_is_not_new_source_verifier_result': True,
+    'previous_canonical_or_selected_test_pass_not_inherited': True,
+    'full_repository_lane_qualification_claimed': False,
+}
+try:
+    owner = Path('/home/qian-qi/hepta-cell-history-3f50-evidence/runner.lock').open('a+b')
+    fcntl.flock(owner.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    environment = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    environment.update(
+        PATH='/usr/bin:/bin:/usr/local/bin', PYTHONDONTWRITEBYTECODE='1',
+        GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL='/dev/null',
+        GIT_NO_REPLACE_OBJECTS='1', GIT_NO_LAZY_FETCH='1', GIT_TERMINAL_PROMPT='0',
+        GIT_CONFIG_COUNT='5', GIT_CONFIG_KEY_0='core.preloadIndex', GIT_CONFIG_VALUE_0='false',
+        GIT_CONFIG_KEY_1='core.fsmonitor', GIT_CONFIG_VALUE_1='false',
+        GIT_CONFIG_KEY_2='core.hooksPath', GIT_CONFIG_VALUE_2='/dev/null',
+        GIT_CONFIG_KEY_3='core.packedGitWindowSize', GIT_CONFIG_VALUE_3='8m',
+        GIT_CONFIG_KEY_4='core.packedGitLimit', GIT_CONFIG_VALUE_4='64m',
+    )
+    def git(*args):
+        return subprocess.check_output(['/usr/bin/git', *args], cwd=SOURCE,
+                                       env=environment, timeout=15).decode().strip()
+    assert git('rev-parse', 'HEAD') == HEAD
+    assert git('rev-parse', HEAD + '^{tree}') == TREE
+    receipt['entry_sources'] = {}
+    for name, expected in REFERENCES.items():
+        path = SOURCE / name
+        assert path.is_file() and not path.is_symlink()
+        data = path.read_bytes()
+        assert sha(data) == expected, name
+        receipt['entry_sources'][name] = {'sha256': sha(data), 'bytes': len(data)}
+    receipt['environment'] = {k: environment[k] for k in environment
+                              if k.startswith('GIT_') or k in ('PATH', 'PYTHONDONTWRITEBYTECODE')}
+    receipt['environment_observation'] = {
+        'python': sys.version,
+        'configured_rust_toolchains': sorted(p.name for p in Path('/home/qian-qi/.rustup/toolchains').iterdir()),
+        'mem_available_line': next((line for line in Path('/proc/meminfo').read_text().splitlines()
+                                    if line.startswith('MemAvailable:')), None),
+        'disk_available_bytes': {str(path): os.statvfs(path).f_bavail * os.statvfs(path).f_frsize
+                                 for path in (SOURCE, Path('/tmp'), Path('/dev/shm'))},
+    }
+    command_cwd = SOURCE
+    if PHASE != '00-project-preflight':
+        preflight_bytes = (ROOT / '00-project-preflight/receipt.json').read_bytes()
+        preflight = json.loads(preflight_bytes)
+        assert preflight['status'] == 'ORIGINAL_GATE_PASSED'
+        assert preflight['schema'] == receipt['schema'] and preflight['phase'] == '00-project-preflight'
+        assert preflight['source'] == str(SOURCE) and preflight['head'] == HEAD and preflight['tree'] == TREE
+        assert preflight['observed_original_preflight']['result'] == 'PASS'
+        receipt['new_queue_preflight_receipt_sha256'] = sha(preflight_bytes)
+    if PHASE == '00-project-preflight':
+        command = RECIPES[PHASE]['argv']
+        limit = RECIPES[PHASE]['limit']
+        receipt['new_queue_source_before_and_after_still_required'] = True
+    elif PHASE == '01-source-before':
+        command = ['/usr/bin/python3', 'scripts/ci/verify_ci_source.py', '--kind', 'head',
+                   '--expected-head', HEAD, '--output', str(OUT / 'source-before.json')]
+        limit = 300
+    else:
+        before_path = ROOT / '01-source-before/receipt.json'
+        before_bytes = before_path.read_bytes()
+        before = json.loads(before_bytes)
+        assert before['status'] == 'ORIGINAL_GATE_PASSED'
+        assert before['schema'] == receipt['schema'] and before['phase'] == '01-source-before'
+        assert before['source'] == str(SOURCE) and before['head'] == HEAD and before['tree'] == TREE
+        observation = before['observed_original_source_verifier']
+        assert observation['tested_commit'] == HEAD and observation['tested_tree'] == TREE
+        assert observation['tracked_entries'] == 42560 and observation['tracked_bytes'] == 4034972273
+        assert observation['tracked_worktree_verified'] is True
+        receipt['new_queue_source_before_receipt_sha256'] = sha(before_bytes)
+        if PHASE == '06-source-after':
+            receipt['individual_original_gate_results'] = {}
+            for name in RECIPES:
+                previous_path = ROOT / name / 'receipt.json'
+                if not previous_path.exists():
+                    receipt['individual_original_gate_results'][name] = {'status': 'NOT_RUN'}
+                    continue
+                previous_bytes = previous_path.read_bytes()
+                previous = json.loads(previous_bytes)
+                assert previous['schema'] == receipt['schema'] and previous['phase'] == name
+                assert previous['source'] == str(SOURCE) and previous['head'] == HEAD and previous['tree'] == TREE
+                receipt['individual_original_gate_results'][name] = {
+                    'status': previous['status'], 'receipt_sha256': sha(previous_bytes),
+                    'recipe_exit_code': previous.get('recipe_exit_code'),
+                    'command_timed_out': previous.get('command_timed_out'),
+                    'observed_unittest_methods': previous.get('observed_unittest_methods'),
+                }
+            receipt['all_selected_recipes_passed'] = all(
+                row['status'] == 'ORIGINAL_GATE_PASSED'
+                for row in receipt['individual_original_gate_results'].values())
+            receipt['source_verification_cannot_reclassify_gate_failure'] = True
+            command = ['/usr/bin/python3', 'scripts/ci/verify_ci_source.py', '--kind', 'head',
+                       '--expected-head', HEAD, '--output', str(OUT / 'source-after.json')]
+            limit = 300
+        else:
+            recipe = RECIPES[PHASE]
+            command, command_cwd, limit = recipe['argv'], SOURCE / recipe['cwd'], recipe['limit']
+            receipt['expected_unittest_methods'] = recipe.get('expected_unittest_methods')
+            receipt['new_queue_source_after_still_required'] = True
+            temporary = OUT / 'temporary'
+            temporary.mkdir(mode=0o700, exist_ok=False)
+            environment['TMPDIR'] = str(temporary)
+            receipt['environment']['TMPDIR'] = str(temporary)
+            receipt['original_fixture_copy_policy'] = (
+                'Unmodified entrypoints. Source-integrity tests use fresh five-entry Git fixtures; '
+                'the only copied directory belongs to that tiny fixture. Selected evaluation tests '
+                'copy original capture directories excluding node and *.sqlite by their existing rules. '
+                'No test_repository/RepositoryMutants entry, native model, Cargo, fetch or network request.')
+    receipt['command_cwd'] = str(command_cwd)
+    receipt.update(command=command, command_limit_seconds=limit,
+                   cgroup_before=cgroup(), status='RUNNING_ORIGINAL_RECIPE')
+    save('RUNNING.json', receipt)
+    print(json.dumps({'status': receipt['status'], 'phase': PHASE, 'command': command}), flush=True)
+    start = time.monotonic()
+    with (OUT / 'stdout.log').open('xb') as out, (OUT / 'stderr.log').open('xb') as err:
+        child = subprocess.Popen(command, cwd=command_cwd, env=environment,
+                                 stdout=out, stderr=err, start_new_session=True)
+        receipt['child_pid'] = child.pid
+        try:
+            receipt['recipe_exit_code'] = child.wait(timeout=limit)
+            receipt['command_timed_out'] = False
+        except subprocess.TimeoutExpired:
+            receipt['command_timed_out'] = True
+            os.killpg(child.pid, signal.SIGTERM)
+            try:
+                receipt['recipe_exit_code'] = child.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                os.killpg(child.pid, signal.SIGKILL)
+                receipt['recipe_exit_code'] = child.wait(timeout=5)
+    receipt['recipe_wall_seconds'] = time.monotonic() - start
+    receipt['cgroup_after'] = cgroup()
+    assert receipt['recipe_exit_code'] == 0 and not receipt['command_timed_out']
+    assert git('rev-parse', 'HEAD') == HEAD and git('rev-parse', HEAD + '^{tree}') == TREE
+    if PHASE == '00-project-preflight':
+        observed = json.loads((OUT / 'stdout.log').read_bytes())
+        assert observed == {
+            'result': 'PASS', 'mode': '--dev', 'project': 'trillionnium-chain',
+            'packages': 26, 'branch': 'fix/chain-circuit-bundle-readback-20261204-3f50',
+            'remote_policy_mutated': False,
+        }
+        receipt['observed_original_preflight'] = observed
+    elif PHASE in ('01-source-before', '06-source-after'):
+        source_record = 'source-before.json' if PHASE == '01-source-before' else 'source-after.json'
+        observed = json.loads((OUT / source_record).read_bytes())
+        assert observed['tested_commit'] == HEAD and observed['tested_tree'] == TREE
+        assert observed['tracked_worktree_verified'] is True
+        assert observed['tracked_entries'] == 42560 and observed['tracked_bytes'] == 4034972273
+        assert observed['tests_executed_by_identity_check'] is False
+        receipt['observed_original_source_verifier'] = observed
+    elif receipt.get('expected_unittest_methods') is not None:
+        stderr = (OUT / 'stderr.log').read_text()
+        summaries = re.findall(r'^Ran (\d+) tests? in [^\n]+$', stderr, flags=re.MULTILINE)
+        assert len(summaries) == 1 and int(summaries[0]) == receipt['expected_unittest_methods']
+        assert stderr.rstrip().endswith('\nOK'), 'original unittest summary is not an unskipped success'
+        receipt['observed_unittest_methods'] = int(summaries[0])
+        receipt['observed_unittest_skip_count'] = 0
+    elif PHASE == '04-pq-current-reader':
+        observed = json.loads((OUT / 'stdout.log').read_bytes())
+        assert observed['schema'] == 'trnm-pq-corpus-current-source-result-v2'
+        assert observed['status'] == 'HOLD' and observed['current_source_correspondence_checked'] is True
+        assert observed['source_revision_bound'] is False
+        assert observed['frozen_declared_path_count'] == 2613 and observed['current_declared_path_count'] == 2647
+        assert len(observed['changed_from_frozen_paths']) == 65 and len(observed['added_current_paths']) == 34
+        for name in ('frozen_source_accepted', 'native_cryptography_qualified', 'whole_chain_pq_qualified',
+                     'production_activation', 'complete_dependency_coverage_proved',
+                     'theorem_applicability_verified', 'old_campaign_qualification_transferred'):
+            assert observed[name] is False
+        assert observed['actual_lifetime_failure_bound'] is None
+        receipt['observed_original_current_source_report'] = observed
+    receipt['status'] = 'ORIGINAL_GATE_PASSED'
+except Exception as error:
+    receipt.update(status='FAILED_NOT_QUALIFIED', error_type=type(error).__name__,
+                   error=str(error), traceback=traceback.format_exc())
+finally:
+    receipt['total_wall_seconds'] = time.monotonic() - STARTED
+    receipt['files'] = {p.name: {'bytes': p.stat().st_size, 'sha256': sha(p.read_bytes())}
+                        for p in sorted(OUT.iterdir()) if p.is_file()}
+    identity = save('receipt.json', receipt)
+    print(json.dumps({'status': receipt['status'], 'phase': PHASE,
+                      'recipe_exit_code': receipt.get('recipe_exit_code'),
+                      'command_timed_out': receipt.get('command_timed_out'),
+                      'total_wall_seconds': receipt['total_wall_seconds'],
+                      'receipt': identity}), flush=True)
+sys.exit(0 if receipt['status'] == 'ORIGINAL_GATE_PASSED' else 1)

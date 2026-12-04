@@ -1,0 +1,17 @@
+{
+  "args": [
+    "-c",
+    "import base64,gzip,hashlib,json,os,runpy,sys\nfrom pathlib import Path\nb=Path('/home/qian-qi/hepta-provider-finite-worker-test-control-packet-3f50-v2.json.gz').read_bytes()\nassert hashlib.sha256(b).hexdigest()=='58d6100d6f0ace7e67e6c82c144c1c0a159c9fcfb65e2cc0291564586bd43ac3'\nd=json.loads(gzip.decompress(b));assert d['schema']=='provider-finite-worker-test-control-install-v2'\np=Path('/home/qian-qi/hepta-provider-finite-worker-test-3f50-control-v2');p.mkdir(mode=0o700,exist_ok=False)\nassert set(d['files'])=={'test_worker.py','wait_control.py'}\nfor name,row in d['files'].items():\n v=base64.b64decode(row['data_base64'],validate=True);assert hashlib.sha256(v).hexdigest()==row['sha256']\n with (p/name).open('xb')as f:f.write(v);f.flush();os.fsync(f.fileno())\nwith (p/'INSTALL_RECEIPT.json').open('x')as f:\n json.dump({'packet_sha256':hashlib.sha256(b).hexdigest(),'files':{k:v['sha256']for k,v in d['files'].items()}},f,sort_keys=True,indent=2);f.flush();os.fsync(f.fileno())\nsys.dont_write_bytecode=True;sys.path.insert(0,str(p));sys.argv=['test_worker.py','--binary-build-receipt-sha256','7deb7c2b8965bc79f2108daf6cab623e72080198c32b17be4b99bc60b7b7784a']\nrunpy.run_path(str(p/'test_worker.py'),run_name='__main__')\n"
+  ],
+  "cpu_quota_percent": 100,
+  "cwd": "/home/qian-qi",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "executable": "/usr/bin/python3",
+  "host": "desktop",
+  "idempotency_key": "hepta-provider-finite-original-worker-test-3f50-v2",
+  "memory_max_bytes": 4294967296,
+  "nice": 10,
+  "timeout_seconds": 740
+}

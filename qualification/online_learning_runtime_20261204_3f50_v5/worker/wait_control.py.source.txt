@@ -1,0 +1,122 @@
+"""Observe this command's own cgroup; stop only a directly recorded precompile wait."""
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import time
+
+def identity(pid):
+    p = Path("/proc") / str(pid)
+    try:
+        raw = (p / "stat").read_text()
+        tail = raw[raw.rfind(")") + 2:].split()
+        r = {"pid": pid, "state": tail[0], "start_ticks": int(tail[19]), "comm": (p / "comm").read_text().strip(), "wchan": (p / "wchan").read_text().strip(), "cgroup": (p / "cgroup").read_text().strip()}
+        r["cwd"] = os.readlink(p / "cwd")
+        return r
+    except (OSError, ValueError):
+        return {"pid": pid, "gone_or_unreadable": True}
+
+def scan_logs(run_dir, state):
+    sizes = {}
+    for name in ("stdout.log", "stderr.log"):
+        row = state.setdefault(name, {"offset": 0, "tail": b""})
+        try:
+            p = run_dir / name
+            size = p.stat().st_size
+            sizes[name] = size
+            unread = size - row["offset"]
+            if unread < 0 or unread > 1024 * 1024 or state["bytes_read"] + unread > 4 * 1024 * 1024:
+                state["unknown"] = True
+                continue
+            with p.open("rb") as f:
+                f.seek(row["offset"])
+                data = f.read(unread)
+            if len(data) != unread:
+                state["unknown"] = True
+                continue
+            state["bytes_read"] += len(data)
+            combined = row["tail"] + data
+            combined = re.sub(rb"\x1b\[[0-?]*[ -/]*[@-~]", b"", combined)
+            state["marker_seen"] |= bool(re.search(rb"Compiling |Checking |Finished [^\n]*target|Starting [^\n]*tests|\bPASS\b", combined))
+            row["tail"] = combined[-256:]
+            row["offset"] = size
+        except OSError:
+            state["unknown"] = True
+    return sizes
+
+def sample(leaf, run_dir, elapsed, logs):
+    rows = []
+    try:
+        pids = [int(x) for x in (leaf / "cgroup.procs").read_text().split()]
+    except OSError:
+        pids = []
+    for pid in pids:
+        r = identity(pid)
+        if r.get("comm") not in ("cargo", "cargo-nextest", "rustc", "clippy-driver"):
+            continue
+        fds = []
+        if r["comm"] in ("cargo", "cargo-nextest"):
+            try:
+                paths = sorted((Path("/proc") / str(pid) / "fd").iterdir(), key=lambda p: int(p.name))
+            except OSError:
+                paths = []
+            for p in paths[:96]:
+                try:
+                    value = os.readlink(p)
+                except OSError:
+                    continue
+                if value.startswith("/home/qian-qi/hepta-isolated-cargo-inputs-3f50-v2/cargo-home/"):
+                    fds.append({"fd": p.name, "path": value})
+        r["cargo_fds"] = fds
+        rows.append(r)
+    log_sizes = scan_logs(run_dir, logs)
+    record = {"elapsed_seconds": elapsed, "owned_cgroup": str(leaf), "processes": rows, "log_sizes": log_sizes, "compile_or_test_marker_seen_ever": logs["marker_seen"], "log_scan_complete_from_start": not logs["unknown"], "log_bytes_scanned": logs["bytes_read"], "rustc_or_clippy_observed": any(r.get("comm") in ("rustc", "clippy-driver") for r in rows)}
+    with (run_dir / "owned-process-observations.jsonl").open("a") as f:
+        f.write(json.dumps(record, sort_keys=True) + "\n")
+    return record
+
+def wait_owned_command(child, phase, run_dir, limits, started):
+    leaf = Path(limits["leaf"])
+    points, records, next_sample = [1, 5, 10], [], 1.0
+    logs = {"unknown": False, "marker_seen": False, "bytes_read": 0}
+    timed_out, io_stop, compile_started = False, None, False
+    while child.poll() is None:
+        elapsed = time.monotonic() - started
+        if phase == "test-worker" and elapsed >= next_sample:
+            record = sample(leaf, run_dir, elapsed, logs)
+            records.append(record)
+            compile_started |= record["compile_or_test_marker_seen_ever"] or record["rustc_or_clippy_observed"]
+            while points and points[0] <= elapsed:
+                points.pop(0)
+            next_sample = points[0] if points else time.monotonic() - started + 10.0
+            recent = records[-3:]
+            if not compile_started and not logs["unknown"] and len(recent) == 3 and recent[-1]["elapsed_seconds"] - recent[0]["elapsed_seconds"] >= 20.0:
+                stalled = []
+                for item in recent:
+                    stalled.append({(r["pid"], r["start_ticks"]) for r in item["processes"] if r.get("comm") in ("cargo", "cargo-nextest") and (r.get("state") == "D" and any("/cargo-home/git/" in f["path"] or "/cargo-home/registry/" in f["path"] for f in r.get("cargo_fds", [])) or "locks_lock_inode" in r.get("wchan", ""))})
+                stable = set.intersection(*stalled) if all(stalled) else set()
+                if stable and recent[-1]["log_sizes"] == recent[-2]["log_sizes"] == recent[-3]["log_sizes"]:
+                    io_stop = {"reason": "Same owned Cargo PID/start observed at three actual times spanning at least 20 seconds in D state with a dependency FD, or in a kernel file-lock wait, with unchanged logs and complete incremental log scan showing no compiler/test marker. An open dependency FD does not identify the actual blocking file.", "owned_processes": [list(x) for x in sorted(stable)], "actual_observation_seconds": [r["elapsed_seconds"] for r in recent], "observations_path": str(run_dir / "owned-process-observations.jsonl"), "qualification_passed": False}
+                    break
+        if elapsed >= 600:
+            timed_out = True
+            break
+        time.sleep(0.2)
+    if child.poll() is None:
+        try:
+            os.killpg(child.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        try:
+            code = child.wait(timeout=10)
+        except __import__("subprocess").TimeoutExpired:
+            try:
+                os.killpg(child.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            code = child.wait()
+    else:
+        code = child.wait()
+    return code, timed_out, io_stop
+

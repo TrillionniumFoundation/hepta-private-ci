@@ -1,0 +1,219 @@
+--- worker-control-v1/test_worker.py
++++ worker-control-v2/test_worker.py
+@@ -17,7 +17,7 @@
+ FREEZE = Path('/home/qian-qi/hepta-main-native-provider-finite-3f50-preparation-v1')
+ GRAPH = Path('/home/qian-qi/hepta-provider-finite-selected-dependency-preflight-3f50-v1')
+ OUT = Path('/home/qian-qi/hepta-provider-finite-native-3f50-evidence-v1/05-test-worker')
+-BINARY_BUILD_RECEIPT = Path('/home/qian-qi/hepta-provider-finite-native-3f50-evidence-v1/04-build-binaries-explicit-continuation/receipt.json')
++BINARY_BUILD_RECEIPT = Path('/home/qian-qi/hepta-provider-finite-build-artifact-readback-3f50-v1/receipt.json')
+ TARGET = Path('/home/qian-qi/hepta-cell-history-3f50-cold-target')
+ CARGO_HOME = Path('/home/qian-qi/hepta-isolated-cargo-inputs-3f50-v2/cargo-home')
+ OWNER = Path('/home/qian-qi/hepta-cell-history-3f50-evidence/runner.lock')
+@@ -42,6 +42,13 @@
+     data = (json.dumps(value, sort_keys=True, indent=2) + '\n').encode()
+     with (OUT / name).open('xb') as stream:
+         stream.write(data)
++        stream.flush()
++        os.fsync(stream.fileno())
++    directory = os.open(OUT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++    try:
++        os.fsync(directory)
++    finally:
++        os.close(directory)
+     return sha(data)
+ 
+ def stable_read(path, cap=64 * 1024**2):
+@@ -169,6 +176,75 @@
+         remaining.append(row)
+     return remaining
+ 
++
++def read_generated_binary(name, expected, contract):
++    """Accept only the two pinned Cargo output links; source stable_read stays single-link."""
++    assert name in ('codex', 'codex-code-mode-host')
++    top = TARGET / 'debug' / name
++    paths = contract['exact_link_paths']
++    assert len(paths) == 2 and paths[0] == str(top) and expected['path'] == str(top)
++    alias = Path(paths[1])
++    assert alias.parent == TARGET / 'debug' / 'deps'
++    assert re.fullmatch('(?:' + re.escape(name) + '|' + re.escape(name.replace('-', '_')) + r')-[0-9a-f]{16}', alias.name)
++    assert contract['all_links_accounted_for_inside_this_target'] is True
++    assert contract['fd_and_both_paths_stable_before_after'] is True
++    assert contract['link_count'] == 2
++    assert {key: contract[key] for key in ('path', 'size', 'sha256')} == expected
++    fields = lambda info: tuple(getattr(info, key) for key in
++        ('st_dev', 'st_ino', 'st_mode', 'st_nlink', 'st_size', 'st_mtime_ns', 'st_ctime_ns'))
++    version = lambda info: ':'.join(str(getattr(info, key)) for key in
++        ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns'))
++    directory_paths = (TARGET, TARGET / 'debug', TARGET / 'debug' / 'deps')
++    for path in directory_paths:
++        assert stat.S_ISDIR(path.lstat().st_mode), str(path)
++    opened = []
++    try:
++        target_fd = os.open(TARGET, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++        opened.append(target_fd)
++        debug_fd = os.open('debug', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=target_fd)
++        opened.append(debug_fd)
++        deps_fd = os.open('deps', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=debug_fd)
++        opened.append(deps_fd)
++        top_fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=debug_fd)
++        opened.append(top_fd)
++        alias_fd = os.open(alias.name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=deps_fd)
++        opened.append(alias_fd)
++        before = os.fstat(top_fd)
++        assert stat.S_ISREG(before.st_mode) and before.st_nlink == 2
++        assert before.st_mode & 0o111 and stat.S_IMODE(before.st_mode) == contract['mode']
++        assert (before.st_dev, before.st_ino) == (contract['dev'], contract['inode'])
++        assert version(before) == contract['version'] and before.st_size == expected['size']
++        assert fields(before) == fields(os.fstat(alias_fd))
++        assert fields(before) == fields(os.stat(name, dir_fd=debug_fd, follow_symlinks=False))
++        assert fields(before) == fields(os.stat(alias.name, dir_fd=deps_fd, follow_symlinks=False))
++        digest, size, header = hashlib.sha256(), 0, b''
++        while True:
++            chunk = os.read(top_fd, 8 * 1024**2)
++            if not chunk:
++                break
++            if size == 0:
++                header = chunk[:64]
++            size += len(chunk)
++            assert size <= expected['size']
++            digest.update(chunk)
++        assert size == expected['size'] and digest.hexdigest() == expected['sha256']
++        assert header[:6] == b'\x7fELF\x02\x01' and int.from_bytes(header[18:20], 'little') == 62
++        for info in (os.fstat(top_fd), os.fstat(alias_fd),
++                     os.stat(name, dir_fd=debug_fd, follow_symlinks=False),
++                     os.stat(alias.name, dir_fd=deps_fd, follow_symlinks=False)):
++            assert fields(info) == fields(before)
++        for path, fd in zip(directory_paths, (target_fd, debug_fd, deps_fd)):
++            current, actual = path.lstat(), os.fstat(fd)
++            assert stat.S_ISDIR(current.st_mode)
++            assert (current.st_dev, current.st_ino) == (actual.st_dev, actual.st_ino)
++    finally:
++        for fd in reversed(opened):
++            os.close(fd)
++    return {'path': str(top), 'size': size, 'sha256': digest.hexdigest()}, {
++        'version': version(before), 'exact_link_paths': paths, 'link_count': 2,
++        'two_exact_paths_account_for_all_links': True, 'both_fds_and_paths_stable': True,
++        'elf_class': 64, 'elf_machine': 'x86_64'}
++
+ def parse_worker_results(logs):
+     logs = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]', '', logs)
+     passes = []
+@@ -202,15 +278,25 @@
+     build_raw, _ = stable_read(BINARY_BUILD_RECEIPT)
+     assert sha(build_raw) == args.binary_build_receipt_sha256
+     built = json.loads(build_raw)
+-    assert built['schema'] == 'provider-finite-original-runtime-binary-build-v4'
++    assert args.binary_build_receipt_sha256 == '7deb7c2b8965bc79f2108daf6cab623e72080198c32b17be4b99bc60b7b7784a'
++    assert built['schema'] == 'hepta.provider-finite-independent-generated-binary-readback.v1'
+     assert built['command'] == BUILD_COMMAND and built['source'] == str(ROOT) and built['target'] == str(TARGET)
+-    assert built['exit_code'] == 0 and built['timed_out'] is False and built['same_source_binary_build_passed'] is True
+-    assert built['remaining_owned_processes'] == [] and built['observed_precompile_io_stop'] is None
+-    assert built['input_count'] == 10270 and built['source_unchanged'] is True
++    assert built['original_job_id'] == '1a2417f23d6-e37d-9fec'
++    assert built['original_controller_state'] == 'failed' and built['original_controller_exit_code'] == 1
++    assert built['original_controller_result_reclassified'] is False and built['original_receipt_absence_preserved'] is True
++    assert built['original_cargo_exit_code'] == 0 and built['independent_generated_binary_gate_passed'] is True
++    assert built['original_cargo_exit_code_evidence_sha256'] == 'a39175499f6c74838a05bb20d2e32ab5c51ebeda20b6a0c31b8b1180db8b3a18'
++    assert built['original_control_sha256'] == '77ae85a713da3838c38a0e5a251e1d8cdaa0e27f817edc239cf388d4cad09964'
++    assert built['readback_script_sha256'] == '0faa8105dfb83203b894a667e913f4b5716dfab65883ca010b6193177cf07a3b'
++    assert built['capture_sha256'] == '1b3479525c20fe21cdc868c2b3760777d04c4772d6a606a95a761d4b76239b69'
++    assert built['input_count'] == 10270 and built['source_unchanged_in_original_retained_manifests'] is True
+     assert built['input_digest_before'] == built['input_digest_after'] == built['binary_build_input_digest'] == SOURCE_DIGEST
+-    assert built['scripts'] == {'build_binaries.py': '77ae85a713da3838c38a0e5a251e1d8cdaa0e27f817edc239cf388d4cad09964',
+-                                'wait_control.py': '567e26d9e4daea90365c0bc4c85746d561124cc6de94bfbf4b43dadf058a26e9'}
+-    assert set(built['binaries']) == {'codex', 'codex-code-mode-host'}
++    assert built['original_source_input_single_link_rule_changed'] is False
++    assert built['current_physical_source_rehashed_by_this_readback'] is False
++    assert built['future_worker_must_revalidate_all_source_inputs'] is True
++    assert built['cargo_started_by_readback'] is False and built['fifth_cargo_attempt_started'] is False
++    assert built['source_or_target_or_normal_cache_mutated'] is False
++    assert set(built['binaries']) == set(built['generated_artifact_alias_contract']) == {'codex', 'codex-code-mode-host'}
+     raw, _ = stable_read(FREEZE / 'READY.json')
+     assert sha(raw) == built['source_freeze_sha256'] == 'a97c9387aaf09a1e2d231838fcb5c617aef9702673ef26003b26b1e2d16d0e6b'
+     frozen = json.loads(raw)
+@@ -239,16 +325,12 @@
+     assert ambient_configs() == graph['ambient_cargo_configuration_file_identities']
+     git_before = git_identity(env)
+     before = snapshot(expected)
+-    binary_inputs = {}
++    binary_inputs, artifact_observations_before = {}, {}
+     for name, row in built['binaries'].items():
+-        path = TARGET / 'debug' / name
+-        assert row['path'] == str(path)
+-        data, meta = stable_read(path, 1024 * 1024**2)
+-        assert data.startswith(b'\x7fELF') and len(data) == row['size'] and sha(data) == row['sha256']
+-        assert meta.st_mode & 0o111, 'actual runtime must be executable'
+-        binary_inputs[name] = dict(row)
+-        env['CARGO_BIN_EXE_' + name] = str(path)
+-        env['CARGO_BIN_EXE_' + name.replace('-', '_')] = str(path)
++        observed, artifact_observations_before[name] = read_generated_binary(name, row, built['generated_artifact_alias_contract'][name])
++        binary_inputs[name] = observed
++        env['CARGO_BIN_EXE_' + name] = observed['path']
++        env['CARGO_BIN_EXE_' + name.replace('-', '_')] = observed['path']
+     env['HEPTA_COGNITIVE_TEST_CODEX_EXE'] = str(TARGET / 'debug' / 'codex')
+     leaf = Path('/sys/fs/cgroup') / next(line[3:] for line in Path('/proc/self/cgroup').read_text().splitlines() if line.startswith('0::')).lstrip('/')
+     limits = {'leaf': str(leaf), 'cpu.max': (leaf / 'cpu.max').read_text().strip(), 'memory.max': (leaf / 'memory.max').read_text().strip()}
+@@ -293,21 +375,40 @@
+         code, timed_out, io_stop = wait_owned_command(child, 'test-worker', OUT, limits, started)
+     elapsed = time.monotonic() - started
+     usage_after = resource.getrusage(resource.RUSAGE_CHILDREN)
++    try:
++        c1 = counters(leaf)
++        cgroup_readback_error = None
++    except OSError as error:
++        c1, cgroup_readback_error = None, type(error).__name__
++    terminal = {'schema': 'hepta.original-worker-command-terminal.v1', 'command': COMMAND,
++                'source': str(ROOT), 'target': str(TARGET), 'exit_code': code,
++                'timed_out': timed_out, 'observed_precompile_io_stop': io_stop,
++                'command_seconds': elapsed, 'deadline_seconds': 600, 'termination_grace_seconds': 10,
++                'outer_timeout_seconds': 740, 'resource_limits': limits,
++                'input_digest_before': SOURCE_DIGEST, 'input_count_before': len(before),
++                'binary_build_receipt_sha256': sha(build_raw), 'runtime_binary_inputs': binary_inputs,
++                'cgroup_before': c0, 'cgroup_after': c1, 'cgroup_after_readback_error': cgroup_readback_error,
++                'child_user_cpu_seconds': usage_after.ru_utime - usage_before.ru_utime,
++                'child_system_cpu_seconds': usage_after.ru_stime - usage_before.ru_stime,
++                'post_command_source_and_artifact_checks_started': False,
++                'qualification_not_yet_decided': True, 'automatic_continuation': False}
++    terminal_sha256 = save('COMMAND_TERMINAL.json', terminal)
+     remaining = owned_remaining(leaf)
+     save('OWNED_PROCESS_RECONCILIATION.json', {'remaining_or_unknown': remaining, 'cgroup': str(leaf), 'original_exit_code': code})
+     after = snapshot(expected)
+     assert ambient_configs() == graph['ambient_cargo_configuration_file_identities'] and git_identity(env) == git_before
+     (OUT / 'inputs.after.json.gz').write_bytes(gzip.compress(canon(after), mtime=0))
+-    binary_after = {}
++    binary_after, artifact_observations_after = {}, {}
+     for name, row in binary_inputs.items():
+-        data, _ = stable_read(Path(row['path']), 1024 * 1024**2)
+-        binary_after[name] = {'path': row['path'], 'size': len(data), 'sha256': sha(data)}
+-    binaries_unchanged = binary_after == binary_inputs
++        binary_after[name], artifact_observations_after[name] = read_generated_binary(
++            name, row, built['generated_artifact_alias_contract'][name])
++    binaries_unchanged = binary_after == binary_inputs and artifact_observations_after == artifact_observations_before
+     logs = '\n'.join((OUT / name).read_text(errors='replace') for name in ('stdout.log', 'stderr.log'))
+     results = parse_worker_results(logs)
+     passed = (code == 0 and not timed_out and io_stop is None and not remaining and before == after
++              and cgroup_readback_error is None
+               and binaries_unchanged and results['complete_default_worker_zero_skip_gate_passed'])
+-    receipt = {'schema': 'provider-finite-original-complete-worker-test-v1', 'command': COMMAND,
++    receipt = {'schema': 'provider-finite-original-complete-worker-test-v2', 'command': COMMAND,
+                'source': str(ROOT), 'target': str(TARGET), 'exit_code': code, 'timed_out': timed_out,
+                'observed_precompile_io_stop': io_stop, 'remaining_owned_processes': remaining,
+                'command_seconds': elapsed, 'deadline_seconds': 600, 'termination_grace_seconds': 10,
+@@ -317,9 +418,15 @@
+                'source_freeze_sha256': sha(raw), 'actual_dependency_receipt_sha256': sha(graph_bytes),
+                'actual_local_roots_count': len(actual_roots), 'dependency_graph_scope': PACKAGES,
+                'binary_build_receipt_sha256': sha(build_raw), 'runtime_binary_inputs': binary_inputs,
++               'independent_build_readback_job': '1a241903daf-e37d-a129',
++               'original_build_controller_failure_preserved': True,
++               'command_terminal_sha256': terminal_sha256,
++               'generated_artifact_observations_before': artifact_observations_before,
++               'generated_artifact_observations_after': artifact_observations_after,
++               'source_single_link_rule_unchanged': True,
+                'runtime_binary_inputs_after': binary_after, 'runtime_binaries_unchanged': binaries_unchanged,
+                'whole_workspace_gate_passed': False, 'bazel_timeout_preserved': True, 'v8_inputs': v8,
+-               'host_capacity_before': capacity, 'resource_limits': limits, 'cgroup_before': c0, 'cgroup_after': counters(leaf),
++               'host_capacity_before': capacity, 'resource_limits': limits, 'cgroup_before': c0, 'cgroup_after': c1, 'cgroup_after_readback_error': cgroup_readback_error,
+                'child_user_cpu_seconds': usage_after.ru_utime - usage_before.ru_utime,
+                'child_system_cpu_seconds': usage_after.ru_stime - usage_before.ru_stime,
+                'tools': tools, 'stdout_sha256': sha((OUT / 'stdout.log').read_bytes()),

@@ -1,0 +1,135 @@
+{
+  "actual_dependency_receipt_sha256": "438527683d21dc348059b5a9dc44d5b7ffa73a98c3f08b25e37b60ce5e9a5fd4",
+  "actual_local_roots_count": 194,
+  "automatic_continuation": false,
+  "bazel_timeout_preserved": true,
+  "cgroup_after": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 605413090\nuser_usec 533518947\nsystem_usec 71894142\nnice_usec 538245000\ncore_sched.force_idle_usec 0\nnr_periods 6094\nnr_throttled 5943\nthrottled_usec 599293168\nnr_bursts 0\nburst_usec 0",
+    "memory.current": "2715598848",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "4294967296",
+    "memory.peak": "3818921984"
+  },
+  "cgroup_before": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 4056458\nuser_usec 2964100\nsystem_usec 1092357\nnice_usec 2917000\ncore_sched.force_idle_usec 0\nnr_periods 61\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "memory.current": "258662400",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "4294967296",
+    "memory.peak": "258662400"
+  },
+  "child_system_cpu_seconds": 69.71924600000001,
+  "child_user_cpu_seconds": 521.474485,
+  "command": [
+    "cargo",
+    "build",
+    "--offline",
+    "--locked",
+    "-p",
+    "codex-cli",
+    "--bin",
+    "codex",
+    "-p",
+    "codex-code-mode-host",
+    "--bin",
+    "codex-code-mode-host"
+  ],
+  "command_seconds": 600.2496633208357,
+  "continuation": {
+    "cache_readback_sha256": "66f9c484b931b03d41179505325729f0e162d523bdcf291096fba690480b54fc",
+    "explicit_attempt_number": 2,
+    "not_original_job_resume": true,
+    "previous_receipt_sha256": "21ff185468ede42144ba6f8759028b89d8ed7a7b362e1d3a368ee8fa37c4f312",
+    "previous_result_preserved": true,
+    "previous_terminal_job": "1a241482240-e37d-9cf2",
+    "same_source_same_target": true,
+    "third_attempt_authorized": false
+  },
+  "deadline_seconds": 600,
+  "dependency_graph_scope": [
+    "codex-cli",
+    "codex-code-mode-host",
+    "codex-hepta-infer-worker-host",
+    "codex-core",
+    "codex-app-server",
+    "codex-extension-api",
+    "codex-hepta-agent-protocol",
+    "codex-hepta-agentd"
+  ],
+  "derived_baseline_head_tree": [
+    "0a35b18f06d8e99b93ffc6c8861a2309182eb926",
+    "da3f39baef03ff0eb267038418c6cb4d8985760c"
+  ],
+  "environment": {
+    "CARGO_BUILD_BUILD_DIR": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_BUILD_TARGET_DIR": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+    "CARGO_HOME": "/home/qian-qi/hepta-isolated-cargo-inputs-3f50-v2/cargo-home",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+    "CARGO_TERM_COLOR": "never",
+    "DOCS_RS": null,
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.elan/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/opt/gradle/current/bin:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/opt/android-sdk/build-tools/35.0.1:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+    "RUSTDOCFLAGS": null,
+    "RUSTFLAGS": null,
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "RUSTY_V8_ARCHIVE": "/home/qian-qi/hepta-v8-certified-release-archive-3f50-openai-tail-v1/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+    "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/hepta-v8-certified-binding-3f50-v1/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs",
+    "V8_FROM_SOURCE": null
+  },
+  "exit_code": -15,
+  "host_capacity_before": {
+    "logical_cpus": 48,
+    "mem_available_bytes": 74197512192
+  },
+  "input_count": 10270,
+  "input_digest_after": "64d1d7223b947b91a1ef27593aa379d599bb93ba6f154cb87f4204d63073801c",
+  "input_digest_before": "64d1d7223b947b91a1ef27593aa379d599bb93ba6f154cb87f4204d63073801c",
+  "new_CARGO_HOME_or_workspace_path_may_invalidate_prior_fingerprints": true,
+  "normal_cargo_home_used": false,
+  "observed_precompile_io_stop": null,
+  "outer_timeout_seconds": 740,
+  "remaining_owned_processes": [],
+  "resource_limits": {
+    "cpu.max": "100000 100000",
+    "leaf": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a241545777-e37d-9d64.service",
+    "memory.max": "4294967296"
+  },
+  "same_source_binary_build_passed": false,
+  "schema": "provider-finite-original-runtime-binary-build-v2",
+  "scripts": {
+    "build_binaries.py": "4d276705468d32f26591ce0b9ca204ba272e28893fef8254a364bafb9b0ffe62",
+    "wait_control.py": "aced0b2df619fcd41bfa03c6995b89a1f10a569f3886c97537e5ed4837be06f8"
+  },
+  "source": "/home/qian-qi/hepta-main-native-provider-3f50-source-v2",
+  "source_freeze_sha256": "a97c9387aaf09a1e2d231838fcb5c617aef9702673ef26003b26b1e2d16d0e6b",
+  "source_unchanged": true,
+  "stderr_sha256": "98fc1778e583ad27a7f4a3061f7fcafbf4bb92e11086de1a0f47f07574e867c7",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "target": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+  "target_cache_copied": false,
+  "termination_grace_seconds": 10,
+  "tests_executed": false,
+  "timed_out": true,
+  "tools": {
+    "cargo --version": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+    "just --version": "just 1.51.0\n",
+    "rustc --version --verbose": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n"
+  },
+  "upstream_commit_claimed": false,
+  "v8_inputs": {
+    "RUSTY_V8_ARCHIVE": {
+      "path": "/home/qian-qi/hepta-v8-certified-release-archive-3f50-openai-tail-v1/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+      "sha256": "a35c75d1f26e6a983885a45b33490a4ebe54f05050568b32b89cfb421b30b583",
+      "size": 29366352
+    },
+    "RUSTY_V8_SRC_BINDING_PATH": {
+      "path": "/home/qian-qi/hepta-v8-certified-binding-3f50-v1/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs",
+      "sha256": "7727826ae479bdb645e807239fb12d1f8e2e23de7a6cf16f5ee592690d1d8506",
+      "size": 39884
+    }
+  },
+  "whole_workspace_gate_passed": false
+}

@@ -1,0 +1,170 @@
+{
+  "automatic_retry": false,
+  "cargo_or_models": false,
+  "controller_sha256": "0ed5d2b0162602fb59c0a1daa2d9a9a527f4f9b2d32181aec217dd0afd477181",
+  "evidence_root": "/home/qian-qi/hepta-chain-original-python-gates-3f50-v2",
+  "execution_status": "NOT_RUN",
+  "full_lane_pass_claimed": false,
+  "head": "7f582fad85d708526a0eb406c35de3378f39e8be",
+  "historical_canonical_evidence": {
+    "RepositoryMutants_copy_requested": false,
+    "commit": "7f582fad85d708526a0eb406c35de3378f39e8be",
+    "formal_tests": 29,
+    "new_queue_executes_these": false,
+    "old_results_reclassified": false,
+    "repository_tests": 58
+  },
+  "latest_source_location_readback": "Old v1 repository lstat FileNotFound remains true historical evidence. New recovered-v2 materialization and its terminal receipt are pending; this prepared queue does not establish new source availability.",
+  "network_requested": false,
+  "parent_controller_sha256": "5ad0e53d430dc9bd1ec6d86a94798f4825b54d3e54111c7a48c13e9b56f75c56",
+  "phases": [
+    {
+      "cpu": 1,
+      "cwd": ".",
+      "expected_unittest_methods": null,
+      "internal_seconds": 60,
+      "memory_bytes": 2147483648,
+      "original_command": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh"
+      ],
+      "outer_seconds": 120,
+      "phase": "00-project-preflight",
+      "required_before": null,
+      "run_source_after_even_if_a_recipe_fails": false
+    },
+    {
+      "cpu": 1,
+      "cwd": ".",
+      "expected_unittest_methods": null,
+      "internal_seconds": 300,
+      "memory_bytes": 2147483648,
+      "original_command": [
+        "/usr/bin/python3",
+        "scripts/ci/verify_ci_source.py",
+        "--kind",
+        "head",
+        "--expected-head",
+        "7f582fad85d708526a0eb406c35de3378f39e8be",
+        "--output",
+        "<this phase/source-before-or-after.json>"
+      ],
+      "outer_seconds": 360,
+      "phase": "01-source-before",
+      "required_before": "00-project-preflight",
+      "run_source_after_even_if_a_recipe_fails": false
+    },
+    {
+      "cpu": 1,
+      "cwd": ".",
+      "expected_unittest_methods": 43,
+      "internal_seconds": 300,
+      "memory_bytes": 2147483648,
+      "original_command": [
+        "/usr/bin/python3",
+        "scripts/ci/test_ci_source_integrity.py"
+      ],
+      "outer_seconds": 360,
+      "phase": "02-source-integrity",
+      "required_before": "01-source-before",
+      "run_source_after_even_if_a_recipe_fails": false
+    },
+    {
+      "cpu": 1,
+      "cwd": "scripts",
+      "expected_unittest_methods": 96,
+      "internal_seconds": 120,
+      "memory_bytes": 2147483648,
+      "original_command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_dev_circuit_evaluation",
+        "test_dev_intake_evaluation",
+        "test_dev_evaluation_payment",
+        "test_dev_loop_identity"
+      ],
+      "outer_seconds": 180,
+      "phase": "03-selected-four-modules",
+      "required_before": "01-source-before",
+      "run_source_after_even_if_a_recipe_fails": false
+    },
+    {
+      "cpu": 1,
+      "cwd": ".",
+      "expected_unittest_methods": null,
+      "internal_seconds": 120,
+      "memory_bytes": 2147483648,
+      "original_command": [
+        "/usr/bin/python3",
+        "scripts/ci/pq_corpus_current_v2.py"
+      ],
+      "outer_seconds": 180,
+      "phase": "04-pq-current-reader",
+      "required_before": "01-source-before",
+      "run_source_after_even_if_a_recipe_fails": false
+    },
+    {
+      "cpu": 1,
+      "cwd": ".",
+      "expected_unittest_methods": 18,
+      "internal_seconds": 120,
+      "memory_bytes": 2147483648,
+      "original_command": [
+        "/usr/bin/python3",
+        "scripts/ci/test_pq_corpus_current_v2.py"
+      ],
+      "outer_seconds": 180,
+      "phase": "05-pq-current-tests",
+      "required_before": "01-source-before",
+      "run_source_after_even_if_a_recipe_fails": false
+    },
+    {
+      "cpu": 1,
+      "cwd": ".",
+      "expected_unittest_methods": null,
+      "internal_seconds": 300,
+      "memory_bytes": 2147483648,
+      "original_command": [
+        "/usr/bin/python3",
+        "scripts/ci/verify_ci_source.py",
+        "--kind",
+        "head",
+        "--expected-head",
+        "7f582fad85d708526a0eb406c35de3378f39e8be",
+        "--output",
+        "<this phase/source-before-or-after.json>"
+      ],
+      "outer_seconds": 360,
+      "phase": "06-source-after",
+      "required_before": "01-source-before",
+      "run_source_after_even_if_a_recipe_fails": true
+    }
+  ],
+  "prior_results_inherited": false,
+  "recovery_prerequisite": {
+    "controller_sha256": "52c14bbfb5c4bebfbdf4e2c19101417dc90e25e2e6e5ef18f78fe16f6c377fe4",
+    "outer_request_sha256": "478bd974791b21f07b3df9c939369742198cba1369d5b28778d349168b3c352d",
+    "required_status": "EXACT_EXISTING_COMMIT_RECOVERED_REQUIRES_NEW_ORIGINAL_GATES",
+    "same_head_tree_required": true
+  },
+  "schema": "chain-original-python-queue-v2",
+  "shared_owner_lock": "/home/qian-qi/hepta-cell-history-3f50-evidence/runner.lock",
+  "source": "/home/qian-qi/hepta-chain-complete-source-3f50-recovered-v2/repository",
+  "source_existence_reconciliation": {
+    "previous_successful_qualification_reclassified": false,
+    "sha256": "c2528fc47c40f33df27f24d54d3fa61084883d150899d00159a9e81dfec14d39",
+    "source": "/tmp/hepta-native-control-3f50/provider-finite-binary-build-control-v1/queue-readback/CHAIN_EXACT_SOURCE_EXISTENCE.json"
+  },
+  "source_guard_bytes_per_full_pass": 4034972273,
+  "source_guard_count": 42560,
+  "status": "PREPARED_REQUIRES_EXACT_SOURCE_RECOVERY",
+  "tree": "c8efb89d81be2ddd04ad6d6f586ebc33e5b00d9f",
+  "v1_queue_unchanged": {
+    "execution_status": "NOT_RUN",
+    "path": "/tmp/chain-python-qualification-queue-3f50-v1",
+    "status": "SOURCE_LOCATION_UNAVAILABLE"
+  }
+}

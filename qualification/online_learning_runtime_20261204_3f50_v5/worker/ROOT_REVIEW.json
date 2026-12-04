@@ -1,0 +1,66 @@
+{
+  "schema": "hepta-root-original-worker-control-review-v2",
+  "status": "REVIEWED_OK_FOR_ONE_FROZEN_ORIGINAL_PACKAGE_GATE",
+  "read_scope": "Complete 30707-byte test_worker.py, complete wait_control.py, launcher, request, plan and freeze. AST comparison of original retained v1 helpers and exact packet bytes.",
+  "files": {
+    "test_worker.py": {
+      "bytes": 30707,
+      "sha256": "a411c13300c28eba152d61585963e3dcf22db35bd1f5a7af3d1e6b5679a2a9e7"
+    },
+    "wait_control.py": {
+      "bytes": 6064,
+      "sha256": "704e3526bcee237011fc695b9bbfcfe8cf9240d5205ad35a7e0c598670a1644a"
+    },
+    "START_REQUEST.json": {
+      "bytes": 1584,
+      "sha256": "93eab87e52e585cd355d7f8b5d2dd620d265d7b9f865277871cbae84d587f269"
+    },
+    "CONTROL_PACKET.json.gz": {
+      "bytes": 18396,
+      "sha256": "58d6100d6f0ace7e67e6c82c144c1c0a159c9fcfb65e2cc0291564586bd43ac3"
+    },
+    "LAUNCHER.py": {
+      "bytes": 1222,
+      "sha256": "dc463627c6925317bd94225ac293cf18a51f0bc7a4179a18390624f0604ce6f9"
+    },
+    "PLAN.json": {
+      "bytes": 2842,
+      "sha256": "ad0f7b4723045d0d23e24dd9e26845d3a2f94a711484342f71ff855f1303b859"
+    }
+  },
+  "independently_confirmed_unchanged_helpers": [
+    "sha",
+    "canon",
+    "stable_read",
+    "input_identity",
+    "snapshot",
+    "ambient_configs",
+    "environment",
+    "git_identity",
+    "counters",
+    "owned_remaining",
+    "parse_worker_results"
+  ],
+  "original_command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "--offline",
+    "--test-threads",
+    "2",
+    "--status-level",
+    "skip"
+  ],
+  "new_filter_or_test_relaxation": false,
+  "required_actual_names": 13,
+  "zero_skip_required": true,
+  "parser_checks": "One real summary, unique complete PASS records with actual indices and required names; no fabricated test result.",
+  "source_before_after": "Exact physical 10270-input snapshot, full file modes/blobs/SHA, derived HEAD/tree and ambient Cargo config rechecked. Source nlink==1 unchanged.",
+  "runtime_artifacts": "Two exact separately qualified ELF files, full streaming hashes, both pinned links/inode/version stable before and after. No fifth binary build.",
+  "bounds": "600 seconds inner plus 10 cleanup; 740 seconds outer; one CPU/4GiB; no automatic continuation.",
+  "command_terminal": "Actual command exit, timeout, wall/CPU and cgroup before/after are fsynced before post-command source/artifact validation; original output files retained separately.",
+  "remaining_gates": "This is original worker package only. Original fix/finalfmt, other packages, whole-workspace and Bazel gates are not inferred. A/B training and new authority/onehot candidates are not part of this source.",
+  "old_fourth_build_failure_preserved": true,
+  "root_executed_native_or_model": false
+}

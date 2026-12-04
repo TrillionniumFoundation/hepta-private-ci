@@ -1,0 +1,65 @@
+{
+  "automatic_continuation": false,
+  "binary_build_receipt_sha256": "7deb7c2b8965bc79f2108daf6cab623e72080198c32b17be4b99bc60b7b7784a",
+  "cgroup_after": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 604804213\nuser_usec 551213929\nsystem_usec 53590284\nnice_usec 556971000\ncore_sched.force_idle_usec 0\nnr_periods 6079\nnr_throttled 5963\nthrottled_usec 595298235\nnr_bursts 0\nburst_usec 0",
+    "memory.current": "3208466432",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "4294967296",
+    "memory.peak": "3252027392"
+  },
+  "cgroup_after_readback_error": null,
+  "cgroup_before": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 5959745\nuser_usec 4904278\nsystem_usec 1055466\nnice_usec 4851000\ncore_sched.force_idle_usec 0\nnr_periods 77\nnr_throttled 6\nthrottled_usec 3547\nnr_bursts 0\nburst_usec 0",
+    "memory.current": "278204416",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "4294967296",
+    "memory.peak": "283656192"
+  },
+  "child_system_cpu_seconds": 0.021500999999999996,
+  "child_user_cpu_seconds": 0.035374,
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-infer-worker-host",
+    "--offline",
+    "--test-threads",
+    "2",
+    "--status-level",
+    "skip"
+  ],
+  "command_seconds": 600.1284232710022,
+  "deadline_seconds": 600,
+  "exit_code": 143,
+  "input_count_before": 10270,
+  "input_digest_before": "64d1d7223b947b91a1ef27593aa379d599bb93ba6f154cb87f4204d63073801c",
+  "observed_precompile_io_stop": null,
+  "outer_timeout_seconds": 740,
+  "post_command_source_and_artifact_checks_started": false,
+  "qualification_not_yet_decided": true,
+  "resource_limits": {
+    "cpu.max": "100000 100000",
+    "leaf": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a241983432-e37d-a1cb.service",
+    "memory.max": "4294967296"
+  },
+  "runtime_binary_inputs": {
+    "codex": {
+      "path": "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/codex",
+      "sha256": "66982bda9fbe8eab06df42d4a557a1ffc3ce6ba675ecc586851e997e8bafea36",
+      "size": 563911592
+    },
+    "codex-code-mode-host": {
+      "path": "/home/qian-qi/hepta-cell-history-3f50-cold-target/debug/codex-code-mode-host",
+      "sha256": "afef4e09d9b70656fee37dcbe2155d3a0e6bf8053f43c9617d02498e0af78829",
+      "size": 120702384
+    }
+  },
+  "schema": "hepta.original-worker-command-terminal.v1",
+  "source": "/home/qian-qi/hepta-main-native-provider-3f50-source-v2",
+  "target": "/home/qian-qi/hepta-cell-history-3f50-cold-target",
+  "termination_grace_seconds": 10,
+  "timed_out": true
+}

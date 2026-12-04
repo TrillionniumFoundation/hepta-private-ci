@@ -1,0 +1,135 @@
+{
+  "automatic_retry": false,
+  "cgroup_after": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 119290387\nuser_usec 95631702\nsystem_usec 23658684\nnice_usec 94388000\ncore_sched.force_idle_usec 0\nnr_periods 2009\nnr_throttled 296\nthrottled_usec 1498618\nnr_bursts 0\nburst_usec 0",
+    "memory.events": "low 0\nhigh 0\nmax 5191\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "4294967296",
+    "memory.peak": "4294967296",
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2415ee1c7-e37d-9db8.service"
+  },
+  "cgroup_before": {
+    "cpu.max": "100000 100000",
+    "cpu.stat": "usage_usec 129480\nuser_usec 103976\nsystem_usec 25503\nnice_usec 106000\ncore_sched.force_idle_usec 0\nnr_periods 2\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory.max": "4294967296",
+    "memory.peak": "18464768",
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a2415ee1c7-e37d-9db8.service"
+  },
+  "composed_source_manifest_gzip_sha256": "2ad83b1cdd0031f14c653edf20718de6abf0e0884626055c7bfab7d6397b51b6",
+  "composed_source_manifest_sha256": "836f611878cf202d18d2d36475d2b1817584624c5429919366516982e83c7227",
+  "fresh_original_full_source_verifier_required": true,
+  "full_repository_qualification_claimed": false,
+  "head": "7f582fad85d708526a0eb406c35de3378f39e8be",
+  "input_identities": {
+    "packet_gzip_sha256": "644c390f8d720ee03df71925af6b62db3c3626e55194b2a9dd22bdf9f6c6c30d",
+    "packet_sha256": "c104a9efff93c21bb737b203e34009816640ea9423ae45a0fbf2501e675e77d9",
+    "parent_script_sha256": "3495764ea9a19020078fc96de86ad246f3ea50da3e2ffda1dc1ce216177b0439"
+  },
+  "mem_available_before": "MemAvailable:   77998812 kB",
+  "network_requested": false,
+  "old_failure_or_success_evidence_changed": false,
+  "old_source_path": "/home/qian-qi/hepta-chain-complete-source-3f50-v1/repository",
+  "old_source_still_absent_before_recovery": true,
+  "original_parent_full_materialization_seconds": 202.82867529219948,
+  "original_project_code_executed": false,
+  "original_raw_commit_sha256": "9dc3912d51fb561b2ccb3a2c93ade27293803f6b8cfaa6aefe86046edbc12878",
+  "parent": "efe83d0bc7b0d75c222760a248e23dec3e00f2b2",
+  "parent_materialization_ready_sha256": "e33ff696fe19cf082a1c83026f09eec7413c503d1d19ab36bf37603557a530c0",
+  "recovered_files": [
+    {
+      "after": {
+        "bytes": 59920,
+        "git_blob": "cf1631729f403473ba995e0bab341621abd25f9f",
+        "mode": "100644",
+        "sha256": "9d915432ba0da831147aa22f08a404ceeee1d993818a294b969c0e825a22640f"
+      },
+      "before": {
+        "bytes": 50896,
+        "git_blob": "ec5e42ea8bcffaf7cc95953f562dafb0935970c6",
+        "mode": "100644",
+        "sha256": "ec698f9eb62bb2cf104c7a9ac79bc583f2c021c65f71cfa40e3ad1e0c6cdcdd6"
+      },
+      "path": "scripts/dev_circuit_evaluation.py"
+    },
+    {
+      "after": {
+        "bytes": 11936,
+        "git_blob": "135885a6d2effe675173c97cb31667c93dc23e6c",
+        "mode": "100644",
+        "sha256": "f6ef97675e8fb0aae5ecec51f936b22ae12b559ce680870e7e1790499f4f0210"
+      },
+      "before": null,
+      "path": "scripts/dev_circuit_bundle_readback.py"
+    },
+    {
+      "after": {
+        "bytes": 62441,
+        "git_blob": "eb83d6b8fa5614c30854fd8a5bdb29793ea6fcba",
+        "mode": "100644",
+        "sha256": "a8a28473462a8bc3e3b979a5e4cf240a622af3fbcc61dd5a2f1869a4153a9ab3"
+      },
+      "before": {
+        "bytes": 34769,
+        "git_blob": "868a9c27733e6905841c8271cfbd0e7c4f521638",
+        "mode": "100644",
+        "sha256": "82f020d0a7118b74609011e4912ac0c92fad0e4dc41f23c42a0362b47736cbde"
+      },
+      "path": "scripts/test_dev_circuit_evaluation.py"
+    },
+    {
+      "after": {
+        "bytes": 1285700,
+        "git_blob": "a0bc9bc9f4d548cfb44e7db79f8cdb7d1d2b71b9",
+        "mode": "100644",
+        "sha256": "dd4bcda79556d05f9d41e6facd0e6162b8c661851794fd443e3d91c3dec77f07"
+      },
+      "before": {
+        "bytes": 1283585,
+        "git_blob": "62442ccb59e34f5b5fb1183c473bc94e085d95ac",
+        "mode": "100644",
+        "sha256": "e6dc427da578057ad64692cff8aec7571eaede50e6baed7b447b1eb8eda5f778"
+      },
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    },
+    {
+      "after": {
+        "bytes": 28754,
+        "git_blob": "c0a31bdc0c1ea52fd19bb01dc43b40ae2717b517",
+        "mode": "100644",
+        "sha256": "f6adec65512774df317f168b5659563c5f4428e991cebe7b1b5ac75365037f9d"
+      },
+      "before": {
+        "bytes": 28754,
+        "git_blob": "7dd3ddb979b22eeb2bc0546439ec0bb869274505",
+        "mode": "100644",
+        "sha256": "88c05ea82f066856427d8700f99e2b6310665b6a4a8444885bd8996cc5850d92"
+      },
+      "path": "config/pon/pq-corpus-current-source-v2.json"
+    },
+    {
+      "after": {
+        "bytes": 17166,
+        "git_blob": "bfc23af66c8868f451028bff04737408051a70a7",
+        "mode": "100644",
+        "sha256": "92603e8a4a1079ce498044f24c49b2e239025d0293ddc4f205deff1a0c09317c"
+      },
+      "before": {
+        "bytes": 17166,
+        "git_blob": "24dfebb3275b9469b7dbc9f433cff32a248a2249",
+        "mode": "100644",
+        "sha256": "84b10ded23fb9ba1a5f7cea4da7c38cfdf0f8b706af79059a8f1ef72a4238a55"
+      },
+      "path": "scripts/ci/pq_corpus_current_v2.py"
+    }
+  ],
+  "schema": "chain-exact-committed-source-recovery-v1",
+  "source": "/home/qian-qi/hepta-chain-complete-source-3f50-recovered-v2/repository",
+  "source_bytes": 4034972273,
+  "source_count": 42560,
+  "status": "EXACT_EXISTING_COMMIT_RECOVERED_REQUIRES_NEW_ORIGINAL_GATES",
+  "tests_executed": false,
+  "total_wall_seconds": 209.79033812088892,
+  "tree": "c8efb89d81be2ddd04ad6d6f586ebc33e5b00d9f",
+  "unchanged_parent_bodies_reread_after_overlay": false
+}

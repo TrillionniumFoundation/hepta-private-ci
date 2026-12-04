@@ -1,0 +1,448 @@
+"""One original complete worker package gate after a verified same-source runtime build."""
+import argparse
+import fcntl
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import resource
+import stat
+import subprocess
+import time
+from wait_control import wait_owned_command
+
+ROOT = Path('/home/qian-qi/hepta-main-native-provider-3f50-source-v2')
+FREEZE = Path('/home/qian-qi/hepta-main-native-provider-finite-3f50-preparation-v1')
+GRAPH = Path('/home/qian-qi/hepta-provider-finite-selected-dependency-preflight-3f50-v1')
+OUT = Path('/home/qian-qi/hepta-provider-finite-native-3f50-evidence-v1/05-test-worker')
+BINARY_BUILD_RECEIPT = Path('/home/qian-qi/hepta-provider-finite-build-artifact-readback-3f50-v1/receipt.json')
+TARGET = Path('/home/qian-qi/hepta-cell-history-3f50-cold-target')
+CARGO_HOME = Path('/home/qian-qi/hepta-isolated-cargo-inputs-3f50-v2/cargo-home')
+OWNER = Path('/home/qian-qi/hepta-cell-history-3f50-evidence/runner.lock')
+SOURCE_DIGEST = '64d1d7223b947b91a1ef27593aa379d599bb93ba6f154cb87f4204d63073801c'
+HEAD = '0a35b18f06d8e99b93ffc6c8861a2309182eb926'
+TREE = 'da3f39baef03ff0eb267038418c6cb4d8985760c'
+LINK = 'codex-rs/vendor/bubblewrap/LICENSE'
+PACKAGES = ['codex-cli', 'codex-code-mode-host', 'codex-hepta-infer-worker-host', 'codex-core',
+            'codex-app-server', 'codex-extension-api', 'codex-hepta-agent-protocol', 'codex-hepta-agentd']
+BUILD_COMMAND = ['cargo', 'build', '--offline', '--locked', '-p', 'codex-cli', '--bin', 'codex',
+           '-p', 'codex-code-mode-host', '--bin', 'codex-code-mode-host']
+COMMAND = ['just', 'test', '-p', 'codex-hepta-infer-worker-host', '--offline', '--test-threads', '2', '--status-level', 'skip']
+REQUIRED = ['changed_teacher_profile_conflicts_before_any_physical_replay', 'finite_cell_batch_uses_actual_parent_generation_and_preserves_lexical_collisions', 'finite_cell_budget_retry_and_context_configuration_fail_closed_without_a_target', 'lexical_default_off_source_binding_and_byte_limits_fail_closed', 'lexical_order_loss_capacity_and_exact_retry_are_explicit', 'lexical_utf8_bytes_have_two_explicit_q24_recipes_and_no_target', 'passive_capture_is_opt_in_schema_free_and_counts_encoded_projection_bytes', 'passive_projection_requires_one_explicit_final_at_the_observed_terminal_cut', 'real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone', 'real_passive_final_source_preserves_request_and_current_replay', 'schema_mismatch_and_added_message_capacity_refuse_capture', 'teacher_profile_refuses_ambiguous_or_unbounded_action_spaces', 'visible_label_requires_one_exact_completed_final_message']
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def canon(value):
+    return json.dumps(value, sort_keys=True, separators=(',', ':')).encode()
+
+def save(name, value):
+    data = (json.dumps(value, sort_keys=True, indent=2) + '\n').encode()
+    with (OUT / name).open('xb') as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+    directory = os.open(OUT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+    return sha(data)
+
+def stable_read(path, cap=64 * 1024**2):
+    before = path.lstat()
+    assert stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and before.st_size <= cap
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        opened = os.fstat(fd)
+        assert (opened.st_dev, opened.st_ino) == (before.st_dev, before.st_ino)
+        with os.fdopen(os.dup(fd), 'rb') as stream:
+            data = stream.read(cap + 1)
+        after = os.fstat(fd)
+    finally:
+        os.close(fd)
+    fields = ('st_dev', 'st_ino', 'st_mode', 'st_nlink', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+    assert all(getattr(before, key) == getattr(after, key) for key in fields)
+    assert len(data) == before.st_size
+    return data, before
+
+def input_identity(name):
+    path = ROOT / name
+    if path.is_symlink():
+        before = path.lstat()
+        assert name == LINK and os.readlink(path) == 'COPYING' and before.st_nlink == 1
+        data, mode = b'COPYING', '120000'
+        after = path.lstat()
+        assert (before.st_ino, before.st_ctime_ns, before.st_mtime_ns) == (after.st_ino, after.st_ctime_ns, after.st_mtime_ns)
+    else:
+        data, before = stable_read(path, 32 * 1024**2)
+        mode = '100755' if before.st_mode & 0o111 else '100644'
+    return {'git_mode': mode, 'git_blob': hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest(),
+            'sha256': sha(data), 'size': len(data)}
+
+def snapshot(expected):
+    names = set()
+    for parent, directories, files in os.walk(ROOT, followlinks=False):
+        if Path(parent) == ROOT:
+            directories[:] = [name for name in directories if name != '.git']
+        for name in directories:
+            assert not (Path(parent) / name).is_symlink()
+        names.update((Path(parent) / name).relative_to(ROOT).as_posix() for name in files)
+    assert names == set(expected), {'extra': sorted(names - set(expected)), 'missing': sorted(set(expected) - names)}
+    actual = {name: input_identity(name) for name in sorted(names)}
+    assert actual == expected and len(actual) == 10270 and sha(canon(actual)) == SOURCE_DIGEST
+    return actual
+
+def ambient_configs():
+    roots = [ROOT / 'codex-rs', ROOT, *ROOT.parents]
+    paths = sorted({str(p / '.cargo' / name) for p in roots for name in ('config', 'config.toml')} |
+                   {str(CARGO_HOME / name) for name in ('config', 'config.toml')})
+    return {path: {'sha256': sha(Path(path).read_bytes()), 'size': Path(path).stat().st_size}
+            if Path(path).is_file() else None for path in paths}
+
+def environment():
+    env = {key: value for key, value in os.environ.items() if not key.startswith('GIT_')}
+    for key in ('CODEX_RELEASE_SOURCE_SHA', 'CODEX_BUILD_SOURCE_DIRTY', 'STABLE_GIT_COMMIT',
+                'RUSTY_V8_ARCHIVE', 'RUSTY_V8_SRC_BINDING_PATH', 'CARGO_BIN_EXE_codex',
+                'CARGO_BIN_EXE_codex-code-mode-host', 'CARGO_BIN_EXE_codex_code_mode_host', 'HEPTA_COGNITIVE_TEST_CODEX_EXE'):
+        env.pop(key, None)
+    for key in ('RUSTFLAGS', 'RUSTDOCFLAGS', 'CARGO_ENCODED_RUSTFLAGS', 'CARGO_ENCODED_RUSTDOCFLAGS',
+                'RUSTC', 'RUSTDOC', 'RUSTC_WRAPPER', 'RUSTC_WORKSPACE_WRAPPER', 'CARGO_BUILD_RUSTFLAGS',
+                'CARGO_BUILD_RUSTDOCFLAGS', 'CARGO_BUILD_RUSTC', 'CARGO_BUILD_RUSTDOC', 'CARGO_BUILD_RUSTC_WRAPPER',
+                'CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER', 'CARGO_BUILD_TARGET', 'CODEX_BWRAP_SOURCE_DIR',
+                'V8_FROM_SOURCE', 'DOCS_RS', 'RUNFILES_MANIFEST_ONLY'):
+        assert not env.get(key), ('unreviewed environment override', key)
+    for key, value in env.items():
+        if re.fullmatch(r'CARGO_TARGET_.+_(RUSTFLAGS|LINKER|RUNNER)', key):
+            assert not value, key
+        if key.startswith('CARGO_PROFILE_') and key != 'CARGO_PROFILE_DEV_DEBUG':
+            assert not value, key
+        if key.startswith(('CARGO_REGISTRIES_', 'CARGO_SOURCE_')):
+            assert not value, ('unreviewed SourceId override', key)
+    env.update(PATH='/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/.cargo/bin:' + env['PATH'],
+               RUSTUP_TOOLCHAIN='1.96.0', CARGO_HOME=str(CARGO_HOME), CARGO_TARGET_DIR=str(TARGET),
+               CARGO_BUILD_BUILD_DIR=str(TARGET), CARGO_BUILD_TARGET_DIR=str(TARGET), CARGO_BUILD_JOBS='2',
+               CARGO_INCREMENTAL='0', CARGO_PROFILE_DEV_DEBUG='0', CARGO_TERM_COLOR='never', PYTHONDONTWRITEBYTECODE='1',
+               GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_NOSYSTEM='1', GIT_NO_REPLACE_OBJECTS='1',
+               GIT_NO_LAZY_FETCH='1', GIT_TERMINAL_PROMPT='0', GIT_OPTIONAL_LOCKS='0')
+    inputs = {
+      'RUSTY_V8_ARCHIVE': {'path': '/home/qian-qi/hepta-v8-certified-release-archive-3f50-openai-tail-v1/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz',
+                         'size': 29366352, 'sha256': 'a35c75d1f26e6a983885a45b33490a4ebe54f05050568b32b89cfb421b30b583'},
+      'RUSTY_V8_SRC_BINDING_PATH': {'path': '/home/qian-qi/hepta-v8-certified-binding-3f50-v1/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs',
+                                  'size': 39884, 'sha256': '7727826ae479bdb645e807239fb12d1f8e2e23de7a6cf16f5ee592690d1d8506'}}
+    for key, row in inputs.items():
+        data, meta = stable_read(Path(row['path']))
+        assert len(data) == row['size'] and sha(data) == row['sha256']
+        env[key] = row['path']
+    return env, inputs
+
+def git_identity(env):
+    args = ['/usr/bin/git', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', '-c', 'core.preloadIndex=false',
+            'rev-parse', 'HEAD', 'HEAD^{tree}']
+    values = subprocess.check_output(args, cwd=ROOT, env=env, timeout=20).decode().splitlines()
+    assert values == [HEAD, TREE]
+    return values
+
+def counters(leaf):
+    return {name: (leaf / name).read_text().strip() for name in ('cpu.max', 'cpu.stat', 'memory.max', 'memory.current', 'memory.peak', 'memory.events') if (leaf / name).exists()}
+
+def owned_remaining(leaf):
+    from wait_control import identity
+    ancestors, pid = set(), os.getpid()
+    while pid > 0 and pid not in ancestors:
+        ancestors.add(pid)
+        try:
+            row = (Path('/proc') / str(pid) / 'stat').read_text()
+            pid = int(row[row.rfind(')') + 2:].split()[1])
+        except (OSError, ValueError):
+            break
+    remaining = []
+    for raw in (leaf / 'cgroup.procs').read_text().split():
+        pid = int(raw)
+        if pid in ancestors:
+            continue
+        row = identity(pid)
+        if row.get('gone_or_unreadable'):
+            try:
+                (Path('/proc') / str(pid)).stat()
+            except FileNotFoundError:
+                continue
+            except OSError as error:
+                row['liveness_unknown'] = type(error).__name__
+            else:
+                row['unreadable_process_still_present'] = True
+        remaining.append(row)
+    return remaining
+
+
+def read_generated_binary(name, expected, contract):
+    """Accept only the two pinned Cargo output links; source stable_read stays single-link."""
+    assert name in ('codex', 'codex-code-mode-host')
+    top = TARGET / 'debug' / name
+    paths = contract['exact_link_paths']
+    assert len(paths) == 2 and paths[0] == str(top) and expected['path'] == str(top)
+    alias = Path(paths[1])
+    assert alias.parent == TARGET / 'debug' / 'deps'
+    assert re.fullmatch('(?:' + re.escape(name) + '|' + re.escape(name.replace('-', '_')) + r')-[0-9a-f]{16}', alias.name)
+    assert contract['all_links_accounted_for_inside_this_target'] is True
+    assert contract['fd_and_both_paths_stable_before_after'] is True
+    assert contract['link_count'] == 2
+    assert {key: contract[key] for key in ('path', 'size', 'sha256')} == expected
+    fields = lambda info: tuple(getattr(info, key) for key in
+        ('st_dev', 'st_ino', 'st_mode', 'st_nlink', 'st_size', 'st_mtime_ns', 'st_ctime_ns'))
+    version = lambda info: ':'.join(str(getattr(info, key)) for key in
+        ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns'))
+    directory_paths = (TARGET, TARGET / 'debug', TARGET / 'debug' / 'deps')
+    for path in directory_paths:
+        assert stat.S_ISDIR(path.lstat().st_mode), str(path)
+    opened = []
+    try:
+        target_fd = os.open(TARGET, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        opened.append(target_fd)
+        debug_fd = os.open('debug', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=target_fd)
+        opened.append(debug_fd)
+        deps_fd = os.open('deps', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=debug_fd)
+        opened.append(deps_fd)
+        top_fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=debug_fd)
+        opened.append(top_fd)
+        alias_fd = os.open(alias.name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=deps_fd)
+        opened.append(alias_fd)
+        before = os.fstat(top_fd)
+        assert stat.S_ISREG(before.st_mode) and before.st_nlink == 2
+        assert before.st_mode & 0o111 and stat.S_IMODE(before.st_mode) == contract['mode']
+        assert (before.st_dev, before.st_ino) == (contract['dev'], contract['inode'])
+        assert version(before) == contract['version'] and before.st_size == expected['size']
+        assert fields(before) == fields(os.fstat(alias_fd))
+        assert fields(before) == fields(os.stat(name, dir_fd=debug_fd, follow_symlinks=False))
+        assert fields(before) == fields(os.stat(alias.name, dir_fd=deps_fd, follow_symlinks=False))
+        digest, size, header = hashlib.sha256(), 0, b''
+        while True:
+            chunk = os.read(top_fd, 8 * 1024**2)
+            if not chunk:
+                break
+            if size == 0:
+                header = chunk[:64]
+            size += len(chunk)
+            assert size <= expected['size']
+            digest.update(chunk)
+        assert size == expected['size'] and digest.hexdigest() == expected['sha256']
+        assert header[:6] == b'\x7fELF\x02\x01' and int.from_bytes(header[18:20], 'little') == 62
+        for info in (os.fstat(top_fd), os.fstat(alias_fd),
+                     os.stat(name, dir_fd=debug_fd, follow_symlinks=False),
+                     os.stat(alias.name, dir_fd=deps_fd, follow_symlinks=False)):
+            assert fields(info) == fields(before)
+        for path, fd in zip(directory_paths, (target_fd, debug_fd, deps_fd)):
+            current, actual = path.lstat(), os.fstat(fd)
+            assert stat.S_ISDIR(current.st_mode)
+            assert (current.st_dev, current.st_ino) == (actual.st_dev, actual.st_ino)
+    finally:
+        for fd in reversed(opened):
+            os.close(fd)
+    return {'path': str(top), 'size': size, 'sha256': digest.hexdigest()}, {
+        'version': version(before), 'exact_link_paths': paths, 'link_count': 2,
+        'two_exact_paths_account_for_all_links': True, 'both_fds_and_paths_stable': True,
+        'elf_class': 64, 'elf_machine': 'x86_64'}
+
+def parse_worker_results(logs):
+    logs = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]', '', logs)
+    passes = []
+    for line in logs.splitlines():
+        match = re.fullmatch(r'\s*PASS\s+\[[^\]\n]+\]\s+\(\s*(\d+)\s*/\s*(\d+)\s*\)\s+(\S+)\s+(\S+)\s*', line)
+        if match:
+            index, total, binary, name = match.groups()
+            passes.append({'index': int(index), 'total': int(total), 'binary': binary, 'name': name})
+    summaries = re.findall(r'^\s*Summary[^\n]*?\b(\d+) tests? run:\s*(\d+) passed[^\n]*?,\s*(\d+) skipped[^\n]*$', logs, re.M)
+    count = tuple(map(int, summaries[0])) if len(summaries) == 1 else None
+    names = [(row['binary'], row['name']) for row in passes]
+    required_matches = {name: [row for row in passes if row['name'].split('::')[-1] == name] for name in REQUIRED}
+    skip_lines = [line for line in logs.splitlines() if re.match(r'^\s*SKIP\s+\[', line)]
+    passed = (count is not None and count[0] == count[1] == len(names) == len(set(names))
+              and count[0] > 0 and count[2] == 0 and not skip_lines
+              and sorted(row['index'] for row in passes) == list(range(1, count[0] + 1))
+              and all(row['total'] == count[0] for row in passes)
+              and all(len(rows) == 1 for rows in required_matches.values()))
+    return {'complete_default_worker_zero_skip_gate_passed': passed, 'summary_counts': count,
+            'summary_occurrences': len(summaries), 'pass_records': passes,
+            'distinct_pass_names': sorted(set(names)), 'named_skip_lines': skip_lines,
+            'required_test_functions': REQUIRED, 'required_actual_matches': required_matches}
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--binary-build-receipt-sha256', required=True)
+    args = parser.parse_args()
+    assert re.fullmatch(r'[a-f0-9]{64}', args.binary_build_receipt_sha256)
+    owner = OWNER.open('r+b')
+    fcntl.flock(owner.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    build_raw, _ = stable_read(BINARY_BUILD_RECEIPT)
+    assert sha(build_raw) == args.binary_build_receipt_sha256
+    built = json.loads(build_raw)
+    assert args.binary_build_receipt_sha256 == '7deb7c2b8965bc79f2108daf6cab623e72080198c32b17be4b99bc60b7b7784a'
+    assert built['schema'] == 'hepta.provider-finite-independent-generated-binary-readback.v1'
+    assert built['command'] == BUILD_COMMAND and built['source'] == str(ROOT) and built['target'] == str(TARGET)
+    assert built['original_job_id'] == '1a2417f23d6-e37d-9fec'
+    assert built['original_controller_state'] == 'failed' and built['original_controller_exit_code'] == 1
+    assert built['original_controller_result_reclassified'] is False and built['original_receipt_absence_preserved'] is True
+    assert built['original_cargo_exit_code'] == 0 and built['independent_generated_binary_gate_passed'] is True
+    assert built['original_cargo_exit_code_evidence_sha256'] == 'a39175499f6c74838a05bb20d2e32ab5c51ebeda20b6a0c31b8b1180db8b3a18'
+    assert built['original_control_sha256'] == '77ae85a713da3838c38a0e5a251e1d8cdaa0e27f817edc239cf388d4cad09964'
+    assert built['readback_script_sha256'] == '0faa8105dfb83203b894a667e913f4b5716dfab65883ca010b6193177cf07a3b'
+    assert built['capture_sha256'] == '1b3479525c20fe21cdc868c2b3760777d04c4772d6a606a95a761d4b76239b69'
+    assert built['input_count'] == 10270 and built['source_unchanged_in_original_retained_manifests'] is True
+    assert built['input_digest_before'] == built['input_digest_after'] == built['binary_build_input_digest'] == SOURCE_DIGEST
+    assert built['original_source_input_single_link_rule_changed'] is False
+    assert built['current_physical_source_rehashed_by_this_readback'] is False
+    assert built['future_worker_must_revalidate_all_source_inputs'] is True
+    assert built['cargo_started_by_readback'] is False and built['fifth_cargo_attempt_started'] is False
+    assert built['source_or_target_or_normal_cache_mutated'] is False
+    assert set(built['binaries']) == set(built['generated_artifact_alias_contract']) == {'codex', 'codex-code-mode-host'}
+    raw, _ = stable_read(FREEZE / 'READY.json')
+    assert sha(raw) == built['source_freeze_sha256'] == 'a97c9387aaf09a1e2d231838fcb5c617aef9702673ef26003b26b1e2d16d0e6b'
+    frozen = json.loads(raw)
+    assert frozen['original_initial_format_exit_code'] == 0 and frozen['original_initial_format_changed_paths'] == []
+    assert frozen['source_inputs'] == 10270 and frozen['candidate_count'] == 102
+    observed_bytes, _ = stable_read(FREEZE / 'inputs.after-format.json.gz')
+    assert sha(observed_bytes) == frozen['inputs']['sha256'] == '660126779e39e615bcf34ed879d7995cb35cd6dc005def8012c50220fb333e3c'
+    expected = json.loads(gzip.decompress(observed_bytes))
+    graph_bytes, _ = stable_read(GRAPH / 'receipt.json')
+    assert sha(graph_bytes) == built['actual_dependency_receipt_sha256'] == '438527683d21dc348059b5a9dc44d5b7ffa73a98c3f08b25e37b60ce5e9a5fd4'
+    graph = json.loads(graph_bytes)
+    expected_query = ['cargo', 'tree'] + [item for package in PACKAGES for item in ('-p', package)] + ['--offline', '--locked', '--target', 'x86_64-unknown-linux-gnu', '--prefix', 'none', '--format', '{p} features={f}', '--edges', 'normal,build,dev']
+    assert graph['command'] == expected_query and graph['source'] == str(ROOT) and graph['exit_code'] == 0 and not graph['timed_out']
+    assert graph['input_digest_before_after'] == SOURCE_DIGEST and graph['full_10270_physical_source_before_after_verified']
+    output, _ = stable_read(GRAPH / 'stdout.log')
+    assert len(output) == graph['stdout_bytes'] == 414220 and sha(output) == graph['stdout_sha256'] == '691a8ef09e060e2333b60bdb307afae91c40cae15bbe3bd89af1906ee07e8d8a'
+    closure_bytes, _ = stable_read(GRAPH / 'ACTUAL_LOCAL_CLOSURE.json')
+    assert sha(closure_bytes) == graph['actual_local_closure_sha256'] == '11654853b5405ea0941ff4b4a9b9e3b996df7c07f683195b5283f9c334a02507'
+    closure = json.loads(closure_bytes)
+    assert closure['source_command'] == expected_query and closure['source_stdout_sha256'] == sha(output)
+    actual_roots = sorted({line.split(' (' + str(ROOT) + '/', 1)[1].split(')', 1)[0] for line in output.decode().splitlines() if ' (' + str(ROOT) + '/' in line})
+    assert actual_roots == closure['actual_local_package_roots'] == graph['actual_local_package_roots'] and len(actual_roots) == 194
+    assert set(actual_roots) <= set(closure['complete_local_source_scope'])
+    env, v8 = environment()
+    assert all(env.get(key) == value for key, value in built['environment'].items()), 'same reviewed build environment required'
+    assert ambient_configs() == graph['ambient_cargo_configuration_file_identities']
+    git_before = git_identity(env)
+    before = snapshot(expected)
+    binary_inputs, artifact_observations_before = {}, {}
+    for name, row in built['binaries'].items():
+        observed, artifact_observations_before[name] = read_generated_binary(name, row, built['generated_artifact_alias_contract'][name])
+        binary_inputs[name] = observed
+        env['CARGO_BIN_EXE_' + name] = observed['path']
+        env['CARGO_BIN_EXE_' + name.replace('-', '_')] = observed['path']
+    env['HEPTA_COGNITIVE_TEST_CODEX_EXE'] = str(TARGET / 'debug' / 'codex')
+    leaf = Path('/sys/fs/cgroup') / next(line[3:] for line in Path('/proc/self/cgroup').read_text().splitlines() if line.startswith('0::')).lstrip('/')
+    limits = {'leaf': str(leaf), 'cpu.max': (leaf / 'cpu.max').read_text().strip(), 'memory.max': (leaf / 'memory.max').read_text().strip()}
+    assert limits['cpu.max'] == '100000 100000' and limits['memory.max'] == '4294967296'
+    OUT.mkdir(parents=True, exist_ok=False)
+    lifecycle = subprocess.run(['systemctl', '--user', 'show', leaf.name, '--property=KillMode', '--property=SendSIGKILL', '--property=ControlGroup'], capture_output=True, text=True, timeout=10)
+    properties = dict(line.split('=', 1) for line in lifecycle.stdout.splitlines() if '=' in line)
+    save('OWNED_UNIT_LIFECYCLE.json', {'exit_code': lifecycle.returncode, 'properties': properties, 'stderr': lifecycle.stderr})
+    assert lifecycle.returncode == 0 and properties.get('KillMode') == 'control-group' and properties.get('SendSIGKILL') == 'yes'
+    assert properties.get('ControlGroup') == '/' + str(leaf.relative_to('/sys/fs/cgroup'))
+    memory = dict(line.split(':', 1) for line in Path('/proc/meminfo').read_text().splitlines())
+    capacity = {'logical_cpus': os.cpu_count(), 'mem_available_bytes': int(memory['MemAvailable'].split()[0]) * 1024}
+    assert capacity['logical_cpus'] and capacity['mem_available_bytes'] >= 6 * 1024**3
+    locks = {}
+    for path in (CARGO_HOME / '.package-cache', TARGET / 'debug/.cargo-build-lock', TARGET / 'debug/.cargo-artifact-lock'):
+        if not path.exists():
+            locks[str(path)] = None
+            continue
+        with path.open('r+b') as stream:
+            try:
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                locks[str(path)] = False
+            else:
+                locks[str(path)] = True
+                fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+    save('PRECOMMAND_LOCK_OBSERVATIONS.json', {'observations': locks, 'reservation': False})
+    assert all(value is not False for value in locks.values()), 'actual lock busy; do not launch Cargo'
+    tools = {}
+    for command in (['rustc', '--version', '--verbose'], ['cargo', '--version'], ['cargo', 'nextest', '--version'], ['just', '--version']):
+        tools[' '.join(command)] = subprocess.check_output(command, env=env, timeout=20).decode()
+    assert tools['rustc --version --verbose'].startswith('rustc 1.96.0 ') and 'host: x86_64-unknown-linux-gnu' in tools['rustc --version --verbose']
+    (OUT / 'inputs.before.json.gz').write_bytes(gzip.compress(canon(before), mtime=0))
+    usage_before = resource.getrusage(resource.RUSAGE_CHILDREN)
+    c0 = counters(leaf)
+    started = time.monotonic()
+    with (OUT / 'stdout.log').open('xb') as stdout, (OUT / 'stderr.log').open('xb') as stderr:
+        child = subprocess.Popen(COMMAND, cwd=ROOT / 'codex-rs', env=env, stdout=stdout, stderr=stderr, start_new_session=True)
+        save('RUNNING.json', {'command': COMMAND, 'pid': child.pid, 'source': str(ROOT), 'deadline_seconds': 600,
+                             'termination_grace_seconds': 10, 'target': str(TARGET), 'input_digest': SOURCE_DIGEST,
+                             'binary_build_receipt_sha256': sha(build_raw), 'runtime_binary_inputs': binary_inputs})
+        code, timed_out, io_stop = wait_owned_command(child, 'test-worker', OUT, limits, started)
+    elapsed = time.monotonic() - started
+    usage_after = resource.getrusage(resource.RUSAGE_CHILDREN)
+    try:
+        c1 = counters(leaf)
+        cgroup_readback_error = None
+    except OSError as error:
+        c1, cgroup_readback_error = None, type(error).__name__
+    terminal = {'schema': 'hepta.original-worker-command-terminal.v1', 'command': COMMAND,
+                'source': str(ROOT), 'target': str(TARGET), 'exit_code': code,
+                'timed_out': timed_out, 'observed_precompile_io_stop': io_stop,
+                'command_seconds': elapsed, 'deadline_seconds': 600, 'termination_grace_seconds': 10,
+                'outer_timeout_seconds': 740, 'resource_limits': limits,
+                'input_digest_before': SOURCE_DIGEST, 'input_count_before': len(before),
+                'binary_build_receipt_sha256': sha(build_raw), 'runtime_binary_inputs': binary_inputs,
+                'cgroup_before': c0, 'cgroup_after': c1, 'cgroup_after_readback_error': cgroup_readback_error,
+                'child_user_cpu_seconds': usage_after.ru_utime - usage_before.ru_utime,
+                'child_system_cpu_seconds': usage_after.ru_stime - usage_before.ru_stime,
+                'post_command_source_and_artifact_checks_started': False,
+                'qualification_not_yet_decided': True, 'automatic_continuation': False}
+    terminal_sha256 = save('COMMAND_TERMINAL.json', terminal)
+    remaining = owned_remaining(leaf)
+    save('OWNED_PROCESS_RECONCILIATION.json', {'remaining_or_unknown': remaining, 'cgroup': str(leaf), 'original_exit_code': code})
+    after = snapshot(expected)
+    assert ambient_configs() == graph['ambient_cargo_configuration_file_identities'] and git_identity(env) == git_before
+    (OUT / 'inputs.after.json.gz').write_bytes(gzip.compress(canon(after), mtime=0))
+    binary_after, artifact_observations_after = {}, {}
+    for name, row in binary_inputs.items():
+        binary_after[name], artifact_observations_after[name] = read_generated_binary(
+            name, row, built['generated_artifact_alias_contract'][name])
+    binaries_unchanged = binary_after == binary_inputs and artifact_observations_after == artifact_observations_before
+    logs = '\n'.join((OUT / name).read_text(errors='replace') for name in ('stdout.log', 'stderr.log'))
+    results = parse_worker_results(logs)
+    passed = (code == 0 and not timed_out and io_stop is None and not remaining and before == after
+              and cgroup_readback_error is None
+              and binaries_unchanged and results['complete_default_worker_zero_skip_gate_passed'])
+    receipt = {'schema': 'provider-finite-original-complete-worker-test-v2', 'command': COMMAND,
+               'source': str(ROOT), 'target': str(TARGET), 'exit_code': code, 'timed_out': timed_out,
+               'observed_precompile_io_stop': io_stop, 'remaining_owned_processes': remaining,
+               'command_seconds': elapsed, 'deadline_seconds': 600, 'termination_grace_seconds': 10,
+               'outer_timeout_seconds': 740, 'automatic_continuation': False,
+               'input_count': len(before), 'input_digest_before': sha(canon(before)), 'input_digest_after': sha(canon(after)),
+               'source_unchanged': before == after, 'derived_baseline_head_tree': git_before, 'upstream_commit_claimed': False,
+               'source_freeze_sha256': sha(raw), 'actual_dependency_receipt_sha256': sha(graph_bytes),
+               'actual_local_roots_count': len(actual_roots), 'dependency_graph_scope': PACKAGES,
+               'binary_build_receipt_sha256': sha(build_raw), 'runtime_binary_inputs': binary_inputs,
+               'independent_build_readback_job': '1a241903daf-e37d-a129',
+               'original_build_controller_failure_preserved': True,
+               'command_terminal_sha256': terminal_sha256,
+               'generated_artifact_observations_before': artifact_observations_before,
+               'generated_artifact_observations_after': artifact_observations_after,
+               'source_single_link_rule_unchanged': True,
+               'runtime_binary_inputs_after': binary_after, 'runtime_binaries_unchanged': binaries_unchanged,
+               'whole_workspace_gate_passed': False, 'bazel_timeout_preserved': True, 'v8_inputs': v8,
+               'host_capacity_before': capacity, 'resource_limits': limits, 'cgroup_before': c0, 'cgroup_after': c1, 'cgroup_after_readback_error': cgroup_readback_error,
+               'child_user_cpu_seconds': usage_after.ru_utime - usage_before.ru_utime,
+               'child_system_cpu_seconds': usage_after.ru_stime - usage_before.ru_stime,
+               'tools': tools, 'stdout_sha256': sha((OUT / 'stdout.log').read_bytes()),
+               'stderr_sha256': sha((OUT / 'stderr.log').read_bytes()),
+               'normal_cargo_home_used': False, 'target_cache_copied': False,
+               'scripts': {path.name: sha(path.read_bytes()) for path in sorted(Path(__file__).parent.glob('*.py'))},
+               'environment': {key: env.get(key) for key in (*built['environment'], 'CARGO_BIN_EXE_codex',
+                   'CARGO_BIN_EXE_codex-code-mode-host', 'CARGO_BIN_EXE_codex_code_mode_host', 'HEPTA_COGNITIVE_TEST_CODEX_EXE')},
+               'test_result_readback': results, 'complete_worker_qualification_passed': passed,
+               'scope': 'Complete default-feature Linux worker package and its bounded local mock transports; no external model experiment or signed-training/adoption claim.'}
+    digest = save('receipt.json', receipt)
+    print(json.dumps({'status': 'passed' if passed else 'failed', 'exit_code': code, 'timed_out': timed_out,
+                      'command_seconds': elapsed, 'input_digest': SOURCE_DIGEST, 'summary_counts': results['summary_counts'],
+                      'required_test_functions': len(REQUIRED), 'receipt_sha256': digest,
+                      'receipt_path': str(OUT / 'receipt.json')}, sort_keys=True), flush=True)
+    raise SystemExit(0 if passed else 1)
+
+if __name__ == '__main__':
+    main()

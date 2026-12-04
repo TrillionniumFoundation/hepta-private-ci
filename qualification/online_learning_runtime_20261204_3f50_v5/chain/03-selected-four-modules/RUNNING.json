@@ -1,0 +1,311 @@
+{
+  "cgroup_before": {
+    "cpu.max": "100000 100000\n",
+    "cpu.stat": "usage_usec 145789\nuser_usec 116831\nsystem_usec 28958\nnice_usec 117000\ncore_sched.force_idle_usec 0\nnr_periods 1\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0\n",
+    "memory.max": "2147483648\n",
+    "memory.peak": "20430848\n",
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a24166c9d5-e37d-9e13.service"
+  },
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_dev_circuit_evaluation",
+    "test_dev_intake_evaluation",
+    "test_dev_evaluation_payment",
+    "test_dev_loop_identity"
+  ],
+  "command_cwd": "/home/qian-qi/hepta-chain-complete-source-3f50-recovered-v2/repository/scripts",
+  "command_limit_seconds": 120,
+  "entry_sources": {
+    "AGENTS.md": {
+      "bytes": 1416,
+      "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
+    },
+    "PROJECT_BOUNDARY.json": {
+      "bytes": 2002,
+      "sha256": "3ba7894e49ab212718bcf4876affc0db931fa33a0d38d8ba0529c6b164a26ae9"
+    },
+    "PROJECT_ID": {
+      "bytes": 19,
+      "sha256": "67555b51a147a066d333e4290feac768b851affb9ba970973f1555061b8fc9c9"
+    },
+    "config/pon/pq-corpus-current-source-v2.json": {
+      "bytes": 28754,
+      "sha256": "f6adec65512774df317f168b5659563c5f4428e991cebe7b1b5ac75365037f9d"
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "bytes": 525351,
+      "sha256": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176"
+    },
+    "config/portability-inventory-v1.json": {
+      "bytes": 30218,
+      "sha256": "e766e17c0b85a79066f09ba609beca4439e91bc66b3039fa7b10f3b00fa0b390"
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "bytes": 1285700,
+      "sha256": "dd4bcda79556d05f9d41e6facd0e6162b8c661851794fd443e3d91c3dec77f07"
+    },
+    "formal/pon-nakamoto-v1/bounded_process.py": {
+      "bytes": 8627,
+      "sha256": "16fa98206e75db5e925a31508e889df9d1968c32f518554f52c2a0711047b356"
+    },
+    "scripts/cell_adoption_readback.py": {
+      "bytes": 30156,
+      "sha256": "883226d303ee23613b7580e3549653db160175c473c51a49b3e49409426bdf17"
+    },
+    "scripts/cell_learning_business_economics.py": {
+      "bytes": 17691,
+      "sha256": "b7cb87ce511bc5d87a379c7b2eae4036e81bedd0222f18d252869ebb900cb507"
+    },
+    "scripts/ci/check_pq_research_integration.py": {
+      "bytes": 114309,
+      "sha256": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f"
+    },
+    "scripts/ci/ci_observation.py": {
+      "bytes": 8837,
+      "sha256": "389154c792fd3c734621278fb4188e9863ff599efb0c9b863316f540a94eab4a"
+    },
+    "scripts/ci/pq_corpus_current_v2.py": {
+      "bytes": 17166,
+      "sha256": "92603e8a4a1079ce498044f24c49b2e239025d0293ddc4f205deff1a0c09317c"
+    },
+    "scripts/ci/pq_source_reader.py": {
+      "bytes": 5569,
+      "sha256": "b3eb3f23b42c012dc1a5a07daa479db5e2982b2a20006f047552c9f13e1a65cb"
+    },
+    "scripts/ci/project_boundary.py": {
+      "bytes": 4485,
+      "sha256": "5845b10022c1ce625e864c38a9c69ba1982a1d1efad1dc934cc06f3d8dafda47"
+    },
+    "scripts/ci/run_fuzz_smoke.py": {
+      "bytes": 6446,
+      "sha256": "7de4c8111796eb5cde023fb4cbd699d610daab543cd90d4209ada44b8d3921d9"
+    },
+    "scripts/ci/run_supply_chain.py": {
+      "bytes": 4476,
+      "sha256": "3ba25e784966e4d52efe22d400ddb73657a02550a8d7ac955c2968b652d839f6"
+    },
+    "scripts/ci/test_ci_source_integrity.py": {
+      "bytes": 25907,
+      "sha256": "d46d92b789dc95798e5406a0ccd685e4449dbc38ab040d8035621268fa4f5f6e"
+    },
+    "scripts/ci/test_pq_corpus_current_v2.py": {
+      "bytes": 13481,
+      "sha256": "057af8fca8a6acf4f8f52516e5f2c160df7db03054b235624910e6e2fa0b32e1"
+    },
+    "scripts/ci/verify_ci_source.py": {
+      "bytes": 11231,
+      "sha256": "0ddfd07719eae98913348c82b06d3e4522d721c353d9b01d6deac0dfda619946"
+    },
+    "scripts/dev_circuit_bundle_readback.py": {
+      "bytes": 11936,
+      "sha256": "f6ef97675e8fb0aae5ecec51f936b22ae12b559ce680870e7e1790499f4f0210"
+    },
+    "scripts/dev_circuit_evaluation.py": {
+      "bytes": 59920,
+      "sha256": "9d915432ba0da831147aa22f08a404ceeee1d993818a294b969c0e825a22640f"
+    },
+    "scripts/dev_evaluation_payment.py": {
+      "bytes": 9826,
+      "sha256": "f5e64346bbd8ca440bbe1d6ea2e3137f8d5cbd76cdac5abeac19d7b0c0dcb0cb"
+    },
+    "scripts/dev_intake_evaluation.py": {
+      "bytes": 12319,
+      "sha256": "e21736455ea114e23708ff756d571ca757fc28c76e16d022ac8786e211c10155"
+    },
+    "scripts/dev_loop_identity.py": {
+      "bytes": 10536,
+      "sha256": "0c5250bf78f61b7eb9cfdfbac1177c9f6c008f11086bd2b57f2edf840e61c4ad"
+    },
+    "scripts/project-preflight.sh": {
+      "bytes": 242,
+      "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f"
+    },
+    "scripts/test_dev_circuit_evaluation.py": {
+      "bytes": 62441,
+      "sha256": "a8a28473462a8bc3e3b979a5e4cf240a622af3fbcc61dd5a2f1869a4153a9ab3"
+    },
+    "scripts/test_dev_evaluation_payment.py": {
+      "bytes": 10779,
+      "sha256": "cfd94443a9f4d0b95be292c0a25c747ac7c5d854aa90d73ed0d02fd51497ec33"
+    },
+    "scripts/test_dev_intake_evaluation.py": {
+      "bytes": 7750,
+      "sha256": "7571db68e561a3fb30d96758e9e21644744844d16dc5fa3b8778978b09c4ebdb"
+    },
+    "scripts/test_dev_loop_identity.py": {
+      "bytes": 7774,
+      "sha256": "6c33dbd2b9eadd428f19c8312e4ddc4ebdfcd465f221ad4469352c533b74ccf8"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2845,
+      "sha256": "97991c11716c0c7216fad54239e897016ef1ceeb614ef2c5bfb46a6841e11032"
+    },
+    "trillionnium/crates/trnm-audit-events/Cargo.toml": {
+      "bytes": 273,
+      "sha256": "3b3ea395d825949d15125b2de9ebb3f3a1f737ea2fba1f6655123bfe0bc94b81"
+    },
+    "trillionnium/crates/trnm-bench/Cargo.toml": {
+      "bytes": 341,
+      "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/Cargo.toml": {
+      "bytes": 1076,
+      "sha256": "be08a5d633f6f5be655738a4e1579fe31a135b50633ad15a4f02fa272aba936c"
+    },
+    "trillionnium/crates/trnm-checkpoint-types/Cargo.toml": {
+      "bytes": 331,
+      "sha256": "fb881e814d9837952b0e291edbbb3bcfa498b8281e139321c556420cf313df15"
+    },
+    "trillionnium/crates/trnm-control-plane/Cargo.toml": {
+      "bytes": 333,
+      "sha256": "680461e37dc91dfac8c9eff9a3e713922fc117f88e0291f0e7fdf4cc735a9adf"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
+      "bytes": 1016,
+      "sha256": "5ab0c24b08430a326f58c9ce3aa4a85eef538c4b11b2cb08287e5201b41892de"
+    },
+    "trillionnium/crates/trnm-data-availability/Cargo.toml": {
+      "bytes": 1261,
+      "sha256": "885c85345ad8cd5454c3f801945661f10a8e5ca861fa37a0280fdb1729bd6cf9"
+    },
+    "trillionnium/crates/trnm-escrow-vault/Cargo.toml": {
+      "bytes": 347,
+      "sha256": "d7d15fe56bffccf5035e99702fbff36f19cde68adb978cddcb99cc81c909283e"
+    },
+    "trillionnium/crates/trnm-executor/Cargo.toml": {
+      "bytes": 184,
+      "sha256": "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3"
+    },
+    "trillionnium/crates/trnm-governance-guard/Cargo.toml": {
+      "bytes": 351,
+      "sha256": "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf"
+    },
+    "trillionnium/crates/trnm-mempool/Cargo.toml": {
+      "bytes": 157,
+      "sha256": "a10979af23378c55c2709057f28e1e52c72f76b5092a4d037e33b37444e0d624"
+    },
+    "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
+      "bytes": 998,
+      "sha256": "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b"
+    },
+    "trillionnium/crates/trnm-oracle/Cargo.toml": {
+      "bytes": 251,
+      "sha256": "550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004"
+    },
+    "trillionnium/crates/trnm-peer-lease/Cargo.toml": {
+      "bytes": 2011,
+      "sha256": "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 2357,
+      "sha256": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012"
+    },
+    "trillionnium/crates/trnm-protocol/Cargo.toml": {
+      "bytes": 684,
+      "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+    },
+    "trillionnium/crates/trnm-release-bundle/Cargo.toml": {
+      "bytes": 673,
+      "sha256": "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e"
+    },
+    "trillionnium/crates/trnm-research-protocol/Cargo.toml": {
+      "bytes": 442,
+      "sha256": "141e0e26e82b4f655698de913d7f5fbaddff49a1dfeca76f108e38f7b4b91f4b"
+    },
+    "trillionnium/crates/trnm-service-settlement/Cargo.toml": {
+      "bytes": 630,
+      "sha256": "d03746a3a0e9f5449b3f5641276221bde996b0f93d3160ad72f975879900649e"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml": {
+      "bytes": 594,
+      "sha256": "30a55f3a808da3eef0a0f3d73083955edf39fedcb06ebe8ccbc3d483d73cc986"
+    },
+    "trillionnium/crates/trnm-state-import/Cargo.toml": {
+      "bytes": 408,
+      "sha256": "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04"
+    },
+    "trillionnium/crates/trnm-task-kernel/Cargo.toml": {
+      "bytes": 563,
+      "sha256": "91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738"
+    },
+    "trillionnium/crates/trnm-transport/Cargo.toml": {
+      "bytes": 395,
+      "sha256": "720d1ac4ca279d52da65eb63ecbbea94d9b880f2befc1d873ab2a9b654a71ed7"
+    },
+    "trillionnium/crates/trnm-types/Cargo.toml": {
+      "bytes": 254,
+      "sha256": "a1575bd0372e63bdc5f733a8754ec2ec03caf288d43a74f7383e7953c9657538"
+    },
+    "trillionnium/crates/trnm-verification-profiles/Cargo.toml": {
+      "bytes": 336,
+      "sha256": "a834c59008c5f2ff6c131cba6ed73d7c7ef61ead7ad9eeb154eedae31dc21155"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 577,
+      "sha256": "e1b14fd7b321e47f46e61ce1ac229a62720370b1b022d8017a1f16d88629105f"
+    }
+  },
+  "environment": {
+    "GIT_CONFIG_COUNT": "5",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_KEY_0": "core.preloadIndex",
+    "GIT_CONFIG_KEY_1": "core.fsmonitor",
+    "GIT_CONFIG_KEY_2": "core.hooksPath",
+    "GIT_CONFIG_KEY_3": "core.packedGitWindowSize",
+    "GIT_CONFIG_KEY_4": "core.packedGitLimit",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_VALUE_0": "false",
+    "GIT_CONFIG_VALUE_1": "false",
+    "GIT_CONFIG_VALUE_2": "/dev/null",
+    "GIT_CONFIG_VALUE_3": "8m",
+    "GIT_CONFIG_VALUE_4": "64m",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "PATH": "/usr/bin:/bin:/usr/local/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/home/qian-qi/hepta-chain-original-python-gates-3f50-v2/03-selected-four-modules/temporary"
+  },
+  "environment_observation": {
+    "configured_rust_toolchains": [
+      "1.93.0-x86_64-unknown-linux-gnu",
+      "1.95-x86_64-unknown-linux-gnu",
+      "1.95.0-x86_64-unknown-linux-gnu",
+      "1.96.0-x86_64-unknown-linux-gnu",
+      "1.96.1-x86_64-unknown-linux-gnu",
+      "1.98.0-x86_64-unknown-linux-gnu",
+      "1.99.0-x86_64-unknown-linux-gnu",
+      "1.99.1-x86_64-unknown-linux-gnu",
+      "nightly-2025-09-18-x86_64-unknown-linux-gnu",
+      "nightly-x86_64-unknown-linux-gnu",
+      "stable-x86_64-unknown-linux-gnu"
+    ],
+    "disk_available_bytes": {
+      "/dev/shm": 37674590208,
+      "/home/qian-qi/hepta-chain-complete-source-3f50-recovered-v2/repository": 535798153216,
+      "/tmp": 535798153216
+    },
+    "mem_available_line": "MemAvailable:   78088072 kB",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+  },
+  "expected_unittest_methods": 96,
+  "full_repository_lane_qualification_claimed": false,
+  "head": "7f582fad85d708526a0eb406c35de3378f39e8be",
+  "native_compilation_or_model_requested": false,
+  "new_queue_preflight_receipt_sha256": "bc3afd19971d8d35324f81e3422f8222451e93ece7ed22f732cf8a2e92f7298d",
+  "new_queue_source_after_still_required": true,
+  "new_queue_source_before_receipt_sha256": "013aa3514a2d3029f9e45ea7a367e4bdcc38b06a80accd5208a5bf5bb6eaf337",
+  "original_fixture_copy_policy": "Unmodified entrypoints. Source-integrity tests use fresh five-entry Git fixtures; the only copied directory belongs to that tiny fixture. Selected evaluation tests copy original capture directories excluding node and *.sqlite by their existing rules. No test_repository/RepositoryMutants entry, native model, Cargo, fetch or network request.",
+  "phase": "03-selected-four-modules",
+  "previous_canonical_or_selected_test_pass_not_inherited": true,
+  "previous_materialization_is_not_new_source_verifier_result": true,
+  "schema": "hepta.chain-original-python-gate.v2",
+  "source": "/home/qian-qi/hepta-chain-complete-source-3f50-recovered-v2/repository",
+  "status": "RUNNING_ORIGINAL_RECIPE",
+  "tree": "c8efb89d81be2ddd04ad6d6f586ebc33e5b00d9f"
+}
