@@ -1,0 +1,550 @@
+{
+  "base_commit": "113391e5bb2a6e11f70c9f3fd8f470ab622f3acc",
+  "main_commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "first_qualified_source_commit": "444b72a1947184c1250dbaa112cf790780e79927",
+  "first_qualified_source_tree": "54e6f3fef1c9ae233fc335e5417ce11f0d13b714",
+  "final_qualified_source_commit": "7f7d88f20d56955c16ebd35790dc51aa56bd7385",
+  "final_qualified_source_tree": "c4335cb06662506ab46a753002eee630c2bc1036",
+  "followup_changed_paths": [
+    "codex-rs/hepta-agentd/src/native_capture_preflight.rs",
+    "codex-rs/hepta-agentd/src/native_capture_process_server.rs",
+    "codex-rs/hepta-agentd/tests/native_capture_run_incarnation_process.rs"
+  ],
+  "stages": {
+    "final-native-v1": {
+      "receipts": [
+        {
+          "name": "neuron-package",
+          "command": [
+            "just",
+            "test",
+            "-p",
+            "codex-hepta-neuron",
+            "--locked",
+            "--offline",
+            "--test-threads",
+            "2"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 63.68559265136719,
+          "started_unix": 1796376942.4610841,
+          "finished_unix": 1796377006.1466768,
+          "source_tree": "54e6f3fef1c9ae233fc335e5417ce11f0d13b714",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 57399,
+          "stderr_sha256": "0682791f7e60176165d862b9ab70be78f1a5e6ed4c9fb7d24119be2ab366061e",
+          "nextest_summary": [
+            "     Summary [   9.491s] 385 tests run: 385 passed, 0 skipped"
+          ]
+        },
+        {
+          "name": "agentd-capture-run-dense-time",
+          "command": [
+            "just",
+            "test",
+            "-p",
+            "codex-hepta-agentd",
+            "--lib",
+            "-E",
+            "test(shared_terminal_runtime_tests::capture::) or test(lane_b_runtime::tests::) or test(dense_cell_head_model::time_tests::)",
+            "--locked",
+            "--offline",
+            "--test-threads",
+            "2"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 224.70444679260254,
+          "started_unix": 1796377007.3566945,
+          "finished_unix": 1796377232.0611413,
+          "source_tree": "54e6f3fef1c9ae233fc335e5417ce11f0d13b714",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 61503,
+          "stderr_sha256": "8d36b1d31a6b51052c61f334c327fcdde56fc41be0dfbd629d0566ae4ff3ffb6",
+          "nextest_summary": [
+            "     Summary [  15.400s] 22 tests run: 22 passed, 242 skipped"
+          ]
+        },
+        {
+          "name": "memory-existing-reader",
+          "command": [
+            "just",
+            "test",
+            "-p",
+            "codex-hepta-memory",
+            "--lib",
+            "existing_read_only",
+            "--locked",
+            "--offline",
+            "--test-threads",
+            "2"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 58.46530508995056,
+          "started_unix": 1796377235.6406522,
+          "finished_unix": 1796377294.1059573,
+          "source_tree": "54e6f3fef1c9ae233fc335e5417ce11f0d13b714",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 36320,
+          "stderr_sha256": "ea07f4064de729e0461b87adc3585da12db5fd69c4ecb49e3be543bb653df119",
+          "nextest_summary": [
+            "     Summary [   1.011s] 3 tests run: 3 passed, 295 skipped"
+          ]
+        },
+        {
+          "name": "worker-product-build",
+          "command": [
+            "cargo",
+            "build",
+            "-p",
+            "codex-hepta-infer-worker-host",
+            "--bin",
+            "hepta-infer-worker",
+            "--locked",
+            "--offline"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 149.30532503128052,
+          "started_unix": 1796377295.2411456,
+          "finished_unix": 1796377444.5464706,
+          "source_tree": "54e6f3fef1c9ae233fc335e5417ce11f0d13b714",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 40697,
+          "stderr_sha256": "320cd6281b86076cf186302b620995e23ae898c7b5893ce7d406719ec609ae8a",
+          "nextest_summary": []
+        },
+        {
+          "name": "actual-capture-decision-incarnation-and-dense",
+          "command": [
+            "just",
+            "test",
+            "-p",
+            "codex-hepta-agentd",
+            "--test",
+            "native_terminal_capture_process",
+            "--test",
+            "native_capture_decision_process",
+            "--test",
+            "native_capture_run_incarnation_process",
+            "--test",
+            "dense_cell_head_owner",
+            "--locked",
+            "--offline",
+            "--test-threads",
+            "2"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 107.87985014915466,
+          "started_unix": 1796377447.967981,
+          "finished_unix": 1796377555.8478312,
+          "source_tree": "54e6f3fef1c9ae233fc335e5417ce11f0d13b714",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 62566,
+          "stderr_sha256": "2231c5ecd07a930a65fb1427367397b02f7e847b432a0de579d30c782b8041ab",
+          "nextest_summary": [
+            "     Summary [  28.958s] 15 tests run: 15 passed, 0 skipped"
+          ]
+        },
+        {
+          "name": "worker-cli",
+          "command": [
+            "just",
+            "test",
+            "-p",
+            "codex-hepta-infer-worker-host",
+            "--bin",
+            "hepta-infer-worker",
+            "--locked",
+            "--offline",
+            "--test-threads",
+            "2"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 52.83190035820007,
+          "started_unix": 1796377559.6422434,
+          "finished_unix": 1796377612.4741437,
+          "source_tree": "54e6f3fef1c9ae233fc335e5417ce11f0d13b714",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 53747,
+          "stderr_sha256": "9d66ea16b714c9f655d5625e762510987374f65cf1f5ce8b799df1b97a0b81a4",
+          "nextest_summary": [
+            "     Summary [   0.046s] 4 tests run: 4 passed, 0 skipped"
+          ]
+        },
+        {
+          "name": "codex-product-build",
+          "command": [
+            "cargo",
+            "build",
+            "-p",
+            "codex-cli",
+            "--bin",
+            "codex",
+            "--locked",
+            "--offline"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 215.3268918991089,
+          "started_unix": 1796377613.678129,
+          "finished_unix": 1796377829.0050209,
+          "source_tree": "54e6f3fef1c9ae233fc335e5417ce11f0d13b714",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 38835,
+          "stderr_sha256": "0beefb10b0c833763003a1701a74c3db3af2b437250cf664b9e14b23fb1bb32b",
+          "nextest_summary": []
+        },
+        {
+          "name": "legacy-local-durability",
+          "command": [
+            "just",
+            "test",
+            "-p",
+            "codex-hepta-agentd",
+            "--test",
+            "native_terminal_capture_durable_driver",
+            "--test",
+            "native_terminal_capture_durable_history",
+            "--locked",
+            "--offline",
+            "--test-threads",
+            "2"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 64.44693112373352,
+          "started_unix": 1796377832.7527285,
+          "finished_unix": 1796377897.1996596,
+          "source_tree": "54e6f3fef1c9ae233fc335e5417ce11f0d13b714",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 57490,
+          "stderr_sha256": "a0ebc75cee819142f47c8a2de636a788b64e95cc50fd69c8213545d52659207b",
+          "nextest_summary": [
+            "     Summary [   7.788s] 2 tests run: 2 passed, 0 skipped"
+          ]
+        }
+      ],
+      "input_files": 11727,
+      "source_before_equals_after": true,
+      "input_manifest_sha256": "28443c0d06291b9612d8be2a51a81b337e1641bafa240a85445d38b59e9ba828"
+    },
+    "preflight-followup-fix-v1": {
+      "receipts": [
+        {
+          "name": "scoped-fix",
+          "command": [
+            "just",
+            "fix",
+            "-p",
+            "codex-hepta-agentd",
+            "--locked",
+            "--offline"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 143.74024629592896,
+          "input_tree": "cc397c1079717e0dcdb85a963acfdc5d77246b17",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 65563,
+          "stderr_sha256": "140d91aff175d2e935e71d69f9f3f410a70a29d8851c20e454f55bb552278416",
+          "nextest_summary": []
+        },
+        {
+          "name": "format",
+          "command": [
+            "just",
+            "fmt"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 4.155091762542725,
+          "input_tree": "cc397c1079717e0dcdb85a963acfdc5d77246b17",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "nextest_summary": []
+        }
+      ]
+    },
+    "preflight-followup-native-v1": {
+      "receipts": [
+        {
+          "name": "worker-product-build",
+          "command": [
+            "cargo",
+            "build",
+            "-p",
+            "codex-hepta-infer-worker-host",
+            "--bin",
+            "hepta-infer-worker",
+            "--locked",
+            "--offline"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 61.72453451156616,
+          "started_unix": 1796378256.3117356,
+          "finished_unix": 1796378318.0362701,
+          "source_tree": "c4335cb06662506ab46a753002eee630c2bc1036",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 39619,
+          "stderr_sha256": "ca59a41a4dc92e9e1aaff5e0279e60255e6c12b2e09016ca9a111db8b905ca04",
+          "nextest_summary": []
+        },
+        {
+          "name": "actual-preflight-capture-decision-incarnation",
+          "command": [
+            "just",
+            "test",
+            "-p",
+            "codex-hepta-agentd",
+            "--test",
+            "native_terminal_capture_process",
+            "--test",
+            "native_capture_decision_process",
+            "--test",
+            "native_capture_run_incarnation_process",
+            "--locked",
+            "--offline",
+            "--test-threads",
+            "2"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 120.43809628486633,
+          "started_unix": 1796378321.0314803,
+          "finished_unix": 1796378441.4695766,
+          "source_tree": "c4335cb06662506ab46a753002eee630c2bc1036",
+          "stdout_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_bytes": 61286,
+          "stderr_sha256": "603b50273083748b45f520428da080f1cb08b6ab7163c89d5a508c5d795ae745",
+          "nextest_summary": [
+            "     Summary [  18.534s] 5 tests run: 5 passed, 0 skipped"
+          ]
+        }
+      ],
+      "input_files": 11727,
+      "source_before_equals_after": true,
+      "input_manifest_sha256": "bc646789e2f9f5af539af5b42e9ffd75ad0335aca0f0e7ae78daa4711cc05bb8"
+    }
+  },
+  "job_exit_records": {
+    "1a240579324-e37d-8ab3": {
+      "at_unix_ms": 1796376584248,
+      "cancelled": false,
+      "exit_code": 2,
+      "job_id": "1a240579324-e37d-8ab3",
+      "launch_nonce": "c60e52a01b2048d04504a8915acfc759",
+      "log_bytes": {
+        "stderr": {
+          "seen": 101519,
+          "stored": 101519
+        },
+        "stdout": {
+          "seen": 738,
+          "stored": 738
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "1a24065f3e6-e37d-8ba8": {
+      "at_unix_ms": 1796376759613,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a24065f3e6-e37d-8ba8",
+      "launch_nonce": "37ed7b76d5ba1ef351362629e3f7025a",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 3167,
+          "stored": 3167
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "1a2406748ac-e37d-8bcd": {
+      "at_unix_ms": 1796376842492,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2406748ac-e37d-8bcd",
+      "launch_nonce": "6a12b1fd21973bbd3f01c0454a28be2e",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 361,
+          "stored": 361
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "1a24068c297-e37d-8bfc": {
+      "at_unix_ms": 1796377900838,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a24068c297-e37d-8bfc",
+      "launch_nonce": "798fa16a1d9c4f578f8c450a67314650",
+      "log_bytes": {
+        "stderr": {
+          "seen": 408557,
+          "stored": 408557
+        },
+        "stdout": {
+          "seen": 9081,
+          "stored": 9081
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "1a24079627a-e37d-8d54": {
+      "at_unix_ms": 1796378177256,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a24079627a-e37d-8d54",
+      "launch_nonce": "78c47e8806cc0fe9ed810545292acc45",
+      "log_bytes": {
+        "stderr": {
+          "seen": 65563,
+          "stored": 65563
+        },
+        "stdout": {
+          "seen": 1742,
+          "stored": 1742
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "1a2407ccf1e-e37d-8dab": {
+      "at_unix_ms": 1796378445410,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2407ccf1e-e37d-8dab",
+      "launch_nonce": "c6b96449234568d1e41d807ac7f6623f",
+      "log_bytes": {
+        "stderr": {
+          "seen": 100905,
+          "stored": 100905
+        },
+        "stdout": {
+          "seen": 2888,
+          "stored": 2888
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "resource_limits": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 4294967296,
+    "cargo_jobs": 2,
+    "toolchain": "1.96.0",
+    "incremental": false,
+    "dev_debug": 0
+  },
+  "archive": {
+    "path": "qualification/native-capture-process-20261204/final-native-evidence.tar.xz",
+    "bytes": 562192,
+    "sha256": "3116bfcf783a464c64c3c20e4af1970bc600d2979d37292595d8d949a0b8fec2"
+  },
+  "qualification_boundary": "54e ran 431 tests; only three capture files then changed; c433 ran the five affected actual-process cases. The fresh post-read deadline branch has source review, not an injected-clock timing experiment. Real binary fixtures use explicit local signing identities and mock provider responses; no production user capture or training authority is inferred."
+}

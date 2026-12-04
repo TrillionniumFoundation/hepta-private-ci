@@ -40,6 +40,8 @@ pub(crate) struct Signing {
     pub now: u64,
     pub verifier: Arc<LearningEvidenceVerifierV1>,
     pub principals: Vec<AuthenticatedPrincipalV1>,
+    pub trust_root: LearningTrustRootV1,
+    pub distribution: SignedLearningTrustDistributionV1,
     keys: [SigningKey; 3],
 }
 
@@ -172,7 +174,7 @@ pub(crate) fn learning(
         signature: [0; 64],
     };
     distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
-    let activated = activate_learning_trust(&root, distribution, None, now)?;
+    let activated = activate_learning_trust(&root, distribution.clone(), None, now)?;
     let verifier = Arc::new(activated.verifier().clone());
     let create = |name: &str| {
         OpenOptions::new()
@@ -199,6 +201,8 @@ pub(crate) fn learning(
             now,
             verifier,
             principals,
+            trust_root: root,
+            distribution,
             keys,
         },
     ))

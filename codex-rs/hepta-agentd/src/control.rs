@@ -171,7 +171,7 @@ fn bounded_message(message: &str) -> String {
     message.chars().take(512).collect()
 }
 
-async fn prepare_socket(socket_path: &Path) -> Result<(), AgentdError> {
+pub(crate) async fn prepare_socket(socket_path: &Path) -> Result<(), AgentdError> {
     let parent = socket_path.parent().ok_or_else(|| {
         AgentdError::Invalid("agentd control socket has no parent directory".to_string())
     })?;
@@ -232,7 +232,7 @@ async fn prepare_socket(socket_path: &Path) -> Result<(), AgentdError> {
 }
 
 #[cfg(unix)]
-async fn set_owner_only(path: &Path) -> Result<(), AgentdError> {
+pub(crate) async fn set_owner_only(path: &Path) -> Result<(), AgentdError> {
     use std::os::unix::fs::PermissionsExt;
 
     tokio::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600))
@@ -248,7 +248,7 @@ async fn set_owner_only(path: &Path) -> Result<(), AgentdError> {
 }
 
 #[cfg(not(unix))]
-async fn set_owner_only(_path: &Path) -> Result<(), AgentdError> {
+pub(crate) async fn set_owner_only(_path: &Path) -> Result<(), AgentdError> {
     Ok(())
 }
 

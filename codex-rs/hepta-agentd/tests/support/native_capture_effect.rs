@@ -26,16 +26,37 @@ pub(super) async fn start(
     UnixFinalUseAuthorizer,
     tokio::task::JoinHandle<TestResult<()>>,
 )> {
+    start_named(
+        root,
+        agent,
+        expected_claims,
+        "capture-fixture-effect-authority",
+        [79; 32],
+    )
+    .await
+}
+
+pub(super) async fn start_named(
+    root: &Path,
+    agent: String,
+    expected_claims: u8,
+    signer_id: &str,
+    signing_seed: [u8; 32],
+) -> TestResult<(
+    UnixFinalUseAuthorizer,
+    tokio::task::JoinHandle<TestResult<()>>,
+)> {
     std::fs::create_dir(root)?;
     std::fs::set_permissions(root, std::fs::Permissions::from_mode(0o700))?;
     let socket = root.join("issuer.sock");
     let listener = tokio::net::UnixListener::bind(&socket)?;
     std::fs::set_permissions(&socket, std::fs::Permissions::from_mode(0o660))?;
-    let signer = SigningKey::from_bytes(&[79; 32]);
+    let signer = SigningKey::from_bytes(&signing_seed);
+    let signer_id = signer_id.to_owned();
     let authorizer = UnixFinalUseAuthorizer::from_config(FinalUseAuthorizerConfig {
         issuer_socket: socket,
         issuer_uid: std::fs::metadata(root)?.uid(),
-        signer_id: "capture-fixture-effect-authority".to_string(),
+        signer_id: signer_id.clone(),
         verifying_key: signer.verifying_key().to_bytes(),
         authority_state_dir: root.join("verifier"),
         authority_epoch: 9,
@@ -68,7 +89,7 @@ pub(super) async fn start(
                 let now = super::owners::now_ms()?;
                 let grant = FinalUseGrant {
                     schema_version: 1,
-                    signer_id: "capture-fixture-effect-authority".to_string(),
+                    signer_id: signer_id.clone(),
                     authority_epoch: 9,
                     grant_id: format!("capture-fixture-effect-{nonce}"),
                     nonce: [nonce; 32],

@@ -69,16 +69,22 @@ impl SharedTerminalRuntimeBootstrapV1 {
             ));
         }
         let (sender, receiver) = mpsc::channel(capacity);
+        let identity = Arc::new(());
         Ok((
             Self {
                 owner: SharedTerminalRuntimeOwnerV1 {
                     agent_id,
                     spawn_generation,
+                    capture: NativeTerminalCaptureOwnerV1::new(
+                        replay.clone(),
+                        Arc::clone(&learning),
+                        Arc::clone(&identity),
+                    ),
                     replay,
                     learning,
                     artifacts,
                     receiver,
-                    identity: Arc::new(()),
+                    identity,
                     models: Vec::new(),
                 },
             },
@@ -108,6 +114,7 @@ pub(crate) struct SharedTerminalRuntimeOwnerV1 {
     spawn_generation: u64,
     replay: AgentdSharedReplayHostV1,
     learning: Arc<IntuitionPolicyLearningSink>,
+    capture: NativeTerminalCaptureOwnerV1,
     artifacts: LearningArtifactOwnerService,
     receiver: mpsc::Receiver<Command>,
     identity: Arc<()>,
@@ -229,11 +236,7 @@ impl SharedTerminalRuntimeOwnerV1 {
         state: &AgentdState,
         cancellation: &CancellationToken,
     ) -> Result<(), SharedTerminalRuntimeErrorV1> {
-        if state.automation_admission_ready()? && !cancellation.is_cancelled() {
-            Ok(())
-        } else {
-            Err(SharedTerminalRuntimeErrorV1::NotReady)
-        }
+        NativeTerminalCaptureOwnerV1::require_admission(state, cancellation)
     }
 
     async fn execute(
@@ -262,17 +265,19 @@ impl SharedTerminalRuntimeOwnerV1 {
                 observation,
                 decision,
             } => Reply::NativeTerminalPrepared(Box::new(
-                self.prepare_native_terminal(
-                    policy_id,
-                    *observation,
-                    *decision,
-                    state,
-                    cancellation,
-                )
-                .await?,
+                self.capture
+                    .prepare_native_terminal(
+                        policy_id,
+                        *observation,
+                        *decision,
+                        state,
+                        cancellation,
+                    )
+                    .await?,
             )),
             Request::CommitNativeTerminal { prepared, signed } => Reply::Append(Box::new(
-                self.commit_native_terminal(*prepared, *signed, state, cancellation)
+                self.capture
+                    .commit_native_terminal(*prepared, *signed, state, cancellation)
                     .await?,
             )),
             Request::Snapshot => {

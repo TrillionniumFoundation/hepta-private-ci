@@ -200,7 +200,7 @@ impl AppServerModelDriver {
     }
 }
 
-fn native_source_payload_digest(
+pub(super) fn native_source_payload_digest(
     prompt: &str,
     context_query: &Option<String>,
     socket: &std::path::Path,

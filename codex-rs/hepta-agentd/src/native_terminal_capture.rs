@@ -15,12 +15,14 @@ use codex_hepta_learning_ledger::outcome_signing_payload_v2;
 use codex_hepta_memory::SharedExperiencePurposeV1;
 use codex_hepta_memory::SharedExperienceUseV1;
 use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
 use tokio_util::sync::CancellationToken;
 
 use super::SharedTerminalRuntimeErrorV1 as Error;
-use super::SharedTerminalRuntimeOwnerV1;
 use super::SharedTerminalRuntimeRecoveryV1;
+use crate::AgentdSharedReplayHostV1;
 use crate::AgentdState;
+use crate::IntuitionPolicyLearningSink;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
 
 #[path = "native_terminal_capture_protocol.rs"]
@@ -32,8 +34,46 @@ mod wire;
 pub use wire::NativeTerminalSignedOutcomeWireV1;
 pub use wire::decode_native_terminal_capture_payload_v1;
 
-impl SharedTerminalRuntimeOwnerV1 {
-    pub(super) async fn prepare_native_terminal(
+#[path = "native_capture_preflight.rs"]
+mod preflight;
+pub(crate) use preflight::NativeCaptureAdmissionV1;
+
+#[path = "native_capture_decision_admission.rs"]
+mod decision_admission;
+
+/// Capture borrows the same single ledger writer as its enclosing host. The
+/// opaque identity is never reconstructed from wire data or a matching digest.
+pub(crate) struct NativeTerminalCaptureOwnerV1 {
+    replay: AgentdSharedReplayHostV1,
+    learning: Arc<IntuitionPolicyLearningSink>,
+    identity: Arc<()>,
+}
+
+impl NativeTerminalCaptureOwnerV1 {
+    pub(crate) fn new(
+        replay: AgentdSharedReplayHostV1,
+        learning: Arc<IntuitionPolicyLearningSink>,
+        identity: Arc<()>,
+    ) -> Self {
+        Self {
+            replay,
+            learning,
+            identity,
+        }
+    }
+
+    pub(crate) fn require_admission(
+        state: &AgentdState,
+        cancellation: &CancellationToken,
+    ) -> Result<(), Error> {
+        if state.automation_admission_ready()? && !cancellation.is_cancelled() {
+            Ok(())
+        } else {
+            Err(Error::NotReady)
+        }
+    }
+
+    pub(crate) async fn prepare_native_terminal(
         &self,
         policy_id: Sha256Digest,
         observation: NativeTerminalObservationV1,
@@ -41,25 +81,52 @@ impl SharedTerminalRuntimeOwnerV1 {
         state: &AgentdState,
         cancellation: &CancellationToken,
     ) -> Result<PreparedNativeTerminalCaptureV1, Error> {
+        self.prepare_native_terminal_with_run(
+            policy_id,
+            observation,
+            decision,
+            /*admitted_run*/ None,
+            state,
+            cancellation,
+        )
+        .await
+    }
+
+    async fn prepare_native_terminal_with_run(
+        &self,
+        policy_id: Sha256Digest,
+        observation: NativeTerminalObservationV1,
+        decision: NativeTerminalDecisionV1,
+        admitted_run: Option<crate::lane_b_runtime::RunSnapshotPinV1>,
+        state: &AgentdState,
+        cancellation: &CancellationToken,
+    ) -> Result<PreparedNativeTerminalCaptureV1, Error> {
         let source = self.replay.read_source(&policy_id).await?;
         self.learning.with_writer(|writer| {
             Self::require_admission(state, cancellation)?;
-            let run = state.native_terminal_capture_run(&observation)?;
+            let run_guard =
+                state.native_terminal_capture_run(&observation, admitted_run.as_ref())?;
+            let run = run_guard.binding().clone();
             let (event, ledger_binding_digest) =
-                require_original_decision(writer, &observation, &decision)?;
+                require_original_decision(writer, &observation.run_id, &decision)?;
+            require_source_time(&source, SharedTerminalClockV1::NativeMilliseconds.now()?)?;
             let binding = bind_current_source(&source, observation, &decision, event, run)?;
-            Ok(PreparedNativeTerminalCaptureV1 {
+            let prepared = PreparedNativeTerminalCaptureV1 {
                 owner: Arc::clone(&self.identity),
                 ledger_binding_digest,
                 binding,
                 decision,
                 predecessor: writer.snapshot()?.head_digest,
                 policy_id,
-            })
+                admission_deadline_ms: None,
+                admitted_run,
+            };
+            drop(run_guard);
+            Ok(prepared)
         })?
     }
 
-    pub(super) async fn commit_native_terminal(
+    pub(crate) async fn commit_native_terminal(
         &self,
         prepared: PreparedNativeTerminalCaptureV1,
         signed: SignedNativeTerminalOutcomeV1,
@@ -77,12 +144,19 @@ impl SharedTerminalRuntimeOwnerV1 {
         let append = self
             .learning
             .with_writer(|writer| -> Result<AppendReceipt, Error> {
-                let admission = (|| -> Result<u64, Error> {
+                let run_guard = (|| -> Result<_, Error> {
                     Self::require_admission(state, cancellation)?;
-                    let run = state.native_terminal_capture_run(&prepared.binding.observation)?;
+                    Ok(state.native_terminal_capture_run(
+                        &prepared.binding.observation,
+                        prepared.admitted_run.as_ref(),
+                    )?)
+                })()
+                .map_err(|error| Error::CaptureRefused(Box::new(error)))?;
+                let admission = (|| -> Result<u64, Error> {
+                    let run = run_guard.binding().clone();
                     let (event, ledger_binding_digest) = require_original_decision(
                         writer,
-                        &prepared.binding.observation,
+                        &prepared.binding.observation.run_id,
                         &prepared.decision,
                     )?;
                     if ledger_binding_digest != prepared.ledger_binding_digest {
@@ -103,6 +177,15 @@ impl SharedTerminalRuntimeOwnerV1 {
                     // Both signatures are checked using the same live owner's trust.
                     // Sample after Memory I/O, writer acquisition and witness reads.
                     let now = SharedTerminalClockV1::NativeMilliseconds.now()?;
+                    require_source_time(&source, now)?;
+                    if prepared
+                        .admission_deadline_ms
+                        .is_some_and(|deadline| now >= deadline)
+                    {
+                        return Err(Error::Binding(
+                            "native capture preflight expired before append",
+                        ));
+                    }
                     let verifier = writer.verifier();
                     let observer = verifier
                         .verify(
@@ -128,12 +211,14 @@ impl SharedTerminalRuntimeOwnerV1 {
                     Ok(now)
                 })();
                 let now = admission.map_err(|error| Error::CaptureRefused(Box::new(error)))?;
-                Ok(writer.append_outcome(
+                let append = writer.append_outcome(
                     prepared.predecessor,
                     signed.outcome,
                     &signed.outcome_evidence,
                     now,
-                )?)
+                )?;
+                drop(run_guard);
+                Ok(append)
             })
             .map_err(|error| Error::CaptureRefused(Box::new(error.into())))??;
 
@@ -163,12 +248,23 @@ impl SharedTerminalRuntimeOwnerV1 {
     }
 }
 
+// Fresh Memory reads remain necessary for revocation/revision. This additional
+// check covers the already known receipt window after writer-lock waiting.
+fn require_source_time(source: &SharedExperienceUseV1, now_ms: u64) -> Result<(), Error> {
+    let seconds = i64::try_from(now_ms / 1_000)
+        .map_err(|_| Error::Binding("native capture source clock overflow"))?;
+    source
+        .revalidate_time_window(seconds)
+        .map_err(crate::SharedTerminalCellError::from)?;
+    Ok(())
+}
+
 fn require_original_decision(
     writer: &LedgerWriter,
-    observation: &NativeTerminalObservationV1,
+    run_id: &StableId,
     original: &NativeTerminalDecisionV1,
 ) -> Result<(Digest32, Digest32), Error> {
-    if original.decision.episode_id != observation.run_id {
+    if &original.decision.episode_id != run_id {
         return Err(Error::Binding("native run original Decision episode"));
     }
     let historical = writer

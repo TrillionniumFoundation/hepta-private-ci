@@ -91,6 +91,7 @@ pub struct AgentdConfig {
     cognitive_retrieval_learning: Option<std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
     plasticity_bootstrap: Option<crate::PlasticityRuntimeBootstrapV1>,
     shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
+    native_capture_bootstrap: Option<crate::NativeCaptureProcessBootstrapV1>,
     intuition_policy_host: Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>>,
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
@@ -216,6 +217,7 @@ impl AgentdConfig {
             cognitive_retrieval_learning: None,
             plasticity_bootstrap: None,
             shared_terminal_bootstrap: None,
+            native_capture_bootstrap: None,
             intuition_policy_host: None,
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
@@ -477,6 +479,11 @@ impl AgentdConfig {
         mut self,
         bootstrap: crate::SharedTerminalRuntimeBootstrapV1,
     ) -> Result<Self, AgentdError> {
+        if self.native_capture_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "capture-only owner already configured".into(),
+            ));
+        }
         bootstrap.require_identity(&self.identity)?;
         let host = self.intuition_policy_host.as_ref().ok_or_else(|| {
             AgentdError::Invalid(
@@ -501,6 +508,31 @@ impl AgentdConfig {
             .map(crate::SharedTerminalRuntimeBootstrapV1::into_owner)
     }
 
+    /// Explicit capture-only process composition. It cannot coexist with a
+    /// separately assembled intuition/shared-terminal learning writer.
+    pub fn with_native_capture_process(
+        mut self,
+        bootstrap: crate::NativeCaptureProcessBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        if self.native_capture_bootstrap.is_some()
+            || self.shared_terminal_bootstrap.is_some()
+            || self.intuition_policy_host.is_some()
+        {
+            return Err(AgentdError::Invalid(
+                "learning owner already configured".into(),
+            ));
+        }
+        self.native_capture_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_native_capture_process(
+        &mut self,
+    ) -> Option<crate::NativeCaptureProcessBootstrapV1> {
+        self.native_capture_bootstrap.take()
+    }
+
     /// Attach the authenticated current intuition-policy product caller.
     /// The caller is pinned to this exact Agentd identity/generation and owns
     /// no model, scorer, RNG or learning facts itself.
@@ -508,6 +540,11 @@ impl AgentdConfig {
         mut self,
         host: std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>,
     ) -> Result<Self, AgentdError> {
+        if self.native_capture_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "capture-only owner already configured".into(),
+            ));
+        }
         host.require_identity(&self.identity.agent_id, self.identity.spawn_generation)
             .map_err(|error| AgentdError::Invalid(error.to_string()))?;
         if self.intuition_policy_host.is_some() {

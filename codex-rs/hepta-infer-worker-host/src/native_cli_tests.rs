@@ -68,6 +68,7 @@ fn complete_invocation_is_parsed_before_external_io() {
             maximum_in_flight: 2,
             context_query: None,
             final_use_authority_config: PathBuf::from("/authority.json"),
+            native_capture_config: None,
             intelligence: Some(IntelligenceCliOptions {
                 run_id: "run-1".into(),
                 expected_revision: 3,

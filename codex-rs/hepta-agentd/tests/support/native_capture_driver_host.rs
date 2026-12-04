@@ -360,7 +360,7 @@ async fn admit(
     ))
 }
 
-async fn seed_replay(
+pub(super) async fn seed_replay(
     source: &CognitiveStore,
     consumer: &FederationConsumerAccess,
 ) -> TestResult<Sha256Digest> {
