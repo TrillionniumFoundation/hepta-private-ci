@@ -1,0 +1,185 @@
+{
+  "schema": "hepta.research.hia-canonical-cauchy64.v1",
+  "frozen_before_numerical_execution": true,
+  "subject_commit": "af4784cdbdc057e9664c48dc3033f961f758d154",
+  "subject_encoder_path": "codex-rs/hepta-neuron/examples/digits_kernel_router/encoder.rs",
+  "compiler_repository": "TrillionniumFoundation/Hepta",
+  "compiler_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "abi": "hepta.hia.agent.borrowed-byte-snapshots.v1",
+  "original_evidence_commit": "544d1246e1835ca5a9ed9cc5aacbc2d056fd32b4",
+  "original_archive": {
+    "sha256": "bc5dcff3d1933ca6b22327bae5ec2bf0624d49dd1b7fc7abde4c9393369e8442",
+    "bytes": 3170924,
+    "manifest_entries": 2257
+  },
+  "original_execution_manifest_sha256": "9e7b58fd429c6d929396228bb0be20b8705b40782072bb6906e82c0746e006fe",
+  "inputs": {
+    "encoder": {
+      "file": "encoder.json",
+      "bytes": 32795,
+      "sha256": "1e5d0a0afa6304a31c80ba987717e9b547578ac8b02db1252a43dc0ba11a20e2"
+    },
+    "training_prefix": {
+      "file": "TRAINING_PREFIX.json",
+      "bytes": 11081,
+      "sha256": "aec7e9856e825f589840a41eef4405a1013501aa1ed73365d3c516fa073a444c"
+    },
+    "original_training_sha256": "b86e7f441f4cfd76dfb0aae2b167e33979a3965faa4ab032f2cf12579ce11fa9"
+  },
+  "domain": {
+    "input_width": 64,
+    "feature_width": 64,
+    "centers": 64,
+    "training_rows": 160,
+    "owner_generation": 2,
+    "input_q24_grid": 1048576,
+    "pixel_integers": [
+      0,
+      16
+    ],
+    "exact_common_factor": "1099511627776",
+    "scale_pixel_squared": [
+      1,
+      16384
+    ],
+    "distance_pixel_squared": [
+      0,
+      16384
+    ],
+    "max_denominator": 32768,
+    "max_numerator": "274877906944"
+  },
+  "source_selection": "First64 of the previous 160 training rows in unchanged array order; no labels in the new prefix. Existing canonical encoder is reused, never prepared/refitted.",
+  "synthetic_cases": [
+    "all_zero",
+    "all_sixteen",
+    "alternating_zero_sixteen",
+    "first_canonical_center"
+  ],
+  "batches": [
+    {
+      "name": "train-1",
+      "role": "training",
+      "rows": 1
+    },
+    {
+      "name": "train-8",
+      "role": "training",
+      "rows": 8
+    },
+    {
+      "name": "train-32",
+      "role": "training",
+      "rows": 32
+    },
+    {
+      "name": "train-64",
+      "role": "training",
+      "rows": 64
+    },
+    {
+      "name": "synthetic-4",
+      "role": "synthetic",
+      "rows": 4
+    }
+  ],
+  "phases": [
+    {
+      "name": "cold",
+      "warmup": 0,
+      "repetitions": 1
+    },
+    {
+      "name": "warm",
+      "warmup": 1,
+      "repetitions": 5
+    }
+  ],
+  "expected": {
+    "hia_first_calls": 5,
+    "hia_warm_measured_calls": 25,
+    "hia_warmup_calls": 5,
+    "rust_measured_encoder_forwards": 654,
+    "rust_warmup_encoder_forwards": 109,
+    "all_positive_encoder_forwards_per_implementation": 763,
+    "observed_feature_words_per_snapshot_phase": 6976,
+    "all_positive_feature_words_per_implementation": 48832,
+    "encoder_distance_terms_per_forward": 4096,
+    "integer_divisions_per_forward": 64,
+    "centers_native_word_bytes": 32768,
+    "centers_packed_pixel_bytes": 4096
+  },
+  "native_negatives": [
+    "pixel_above16",
+    "center_above16",
+    "scale_zero",
+    "scale_above16384",
+    "short_centers",
+    "short_pixels",
+    "short_output",
+    "zero_batch",
+    "batch_above64",
+    "late_invalid_pixel"
+  ],
+  "rust_owner_negatives": [
+    "wrong_encoder",
+    "wrong_generation",
+    "wrong_input_digest",
+    "nongrid",
+    "negative",
+    "above_q",
+    "short_width",
+    "empty_input"
+  ],
+  "ingress_refusals": [
+    "wrong_encoder",
+    "wrong_generation",
+    "wrong_layout",
+    "wrong_input_digest",
+    "nongrid",
+    "negative",
+    "above_q",
+    "short_width"
+  ],
+  "cold_artifact_refusals": [
+    "noncanonical_bytes",
+    "wrong_median",
+    "center_nongrid"
+  ],
+  "unit_controls": [
+    "exact_cancellation_and_rounding",
+    "canonical_encoder_refusals",
+    "input_identity_and_lattice_refusals"
+  ],
+  "partial_output_rule": "A trap rejects the entire batch. The late invalid-pixel control must retain exactly the first complete row of Rust-equal features and untouched fill bytes thereafter; those bytes have no successful-batch authority.",
+  "criterion": "Exact complete feature words, native input/feature digests, encoder digest/generation and case order/cardinality; read-only snapshots unchanged; all named traps/refusals; no performance selection threshold.",
+  "cost_scope": {
+    "preparation": "Source acquisition, original-byte verification, strict canonical ingress, 2016 center-pair median validation, Q24-to-u8 packing, argument snapshots and expected-output hashing.",
+    "build": "Rust original-workspace build separately; HIA Core verification, direct machine emission and ld linkage with actual source/tool identities.",
+    "cold": "Fresh native child, ELF load, allocations, encoding, snapshots and checked readback reported as child/outer scopes.",
+    "warm": "One warmup plus five measured calls; FFI ns omit mapping reset/hash and process startup, which remain in child/outer cost. Rust full-owner time and original driver arithmetic counter are separate.",
+    "head": "No CellHead is evaluated in this encoder-only stage; head time is not reported as zero or mixed into encoder timing.",
+    "scope_limits": "Different compiler, FFI, owner validation and snapshot boundaries remain explicit. No training-speed or statistical-speedup claim."
+  },
+  "budgets": {
+    "max_batch": 64,
+    "max_buffer_bytes": 65536,
+    "native_timeout_ms": 3000,
+    "native_address_space_bytes": 268435456,
+    "build_timeout_seconds": 1200,
+    "workflow_minutes": 35
+  },
+  "authority": "DENY_ALL",
+  "training": false,
+  "new_fit": false,
+  "development_scoring": false,
+  "final_source_read": false,
+  "final_scoring": false,
+  "threshold_change": false,
+  "adoption": false,
+  "reward": false,
+  "whole_model_equivalence": false,
+  "bp_replacement": false,
+  "subject_encoder_sha256": "81b26f8d29ca99dce407f2b8c2c1bcb1774c6881ba34f91f7fc9828001b6919f"
+}
+
