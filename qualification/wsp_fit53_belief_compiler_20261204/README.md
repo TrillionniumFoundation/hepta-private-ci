@@ -1,8 +1,14 @@
 # fit53: compile a terminal-direction repair into existing Belief weights
 
+**Checkpoint provenance correction:** this input was already edited in an earlier
+continuation least-squares study. The untouched trained model is `608e4f54...`;
+all reported B49 gains in this package are relative to the fixed derived
+`d64fe724...` input. See [the byte-verified correction](provenance_erratum/README.md).
+Frozen scientific plans and raw receipts remain unchanged.
+
 ## Observed result
 
-An existing trained fit53 network admits a small, strictly bounded **weight-only**
+The frozen derived fit53 research baseline `d64fe724...` admits a small, strictly bounded **weight-only**
 repair that reproduces a previously qualified terminal-permutation program on
 all 792 complete causal States of two disclosed worlds. The compiler was allowed
 to change 49 existing Belief readout words. Its accepted candidate changes only
@@ -36,8 +42,8 @@ tree `8b40f74b46b2b8f57223d60f6bf1d7e63cbccc1f`.
 
 | Object | Bytes or words | SHA256 |
 | --- | ---: | --- |
-| Original checkpoint JSON | 384444 bytes | `d64fe724e54a73aed5ae4bb638e8b2f0ffd2168668016b038cfd57d5b72b8f0c` |
-| Original lossless model container | 419464 bytes | `e860929c532186787327fd4ce9a259db823d07726ff7f678e8f316f8a14fa5b5` |
+| Frozen derived research checkpoint JSON | 384444 bytes | `d64fe724e54a73aed5ae4bb638e8b2f0ffd2168668016b038cfd57d5b72b8f0c` |
+| Lossless derived-baseline container | 419464 bytes | `e860929c532186787327fd4ce9a259db823d07726ff7f678e8f316f8a14fa5b5` |
 | Actual `network.f64` payload | 4324 F64 words / 34592 bytes | Byte-for-byte equal to the decoded four network arrays |
 | Accepted 49-word head | 392 bytes | `be6cd684ca23e16b145ac1776a1bf108780af1045f623dc42418c4ef9e4b1d70` |
 | Accepted full candidate JSON | See private evidence manifest | `be7bdcc10f14e755ec68b3223bdd78fe5774c375ae2d1cc9f38f96075fc42fae` |
@@ -164,7 +170,7 @@ structural qualification before accepting target-action equality.
 | Fixed variant | Native rows read | Target mismatches | Changes from baseline | Observed native value outcome |
 | --- | ---: | ---: | ---: | --- |
 | Accepted weight candidate | 792 | 0 | 90 | Full cohort and all-State gross guard accepted |
-| No-op original head | 792 | 90 | 0 | All-State gross equality, exact zero root gain, no strict gain |
+| No-op derived-baseline head | 792 | 90 | 0 | All-State gross equality, exact zero root gain, no strict gain |
 | Negated candidate head | 792 | 566 | 476 | Certified negative policy value; IID root delta approximately -0.73021547 |
 
 The negated reader evaluated both complete worlds separately. The original
@@ -219,12 +225,12 @@ not represented by the LP solve time. There was no GPU or encoder training in
 this experiment. Colab/Kaggle training slots were not consumed for these small
 CPU operations.
 
-This experiment compares the original trained checkpoint, its previously
+This experiment compares the frozen derived research checkpoint, its previously
 qualified structural repair, a true parameter edit, no-op and a fixed harmful
 control. It does not yet supply an information-matched gradient-training
 baseline on these same 792 constraints. Pen or public frozen-readout CE results
 cannot fill that gap. A separately frozen projected-gradient comparison must
-start from the original head, use the same targets/domain/budgets and preserve
+start from the frozen derived input head, use the same targets/domain/budgets and preserve
 the exact final checks; it cannot use the LP candidate as a warm start.
 
 ## Why end-to-end optimization remains unfinished

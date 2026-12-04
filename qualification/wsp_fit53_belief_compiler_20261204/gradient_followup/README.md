@@ -1,8 +1,13 @@
 # Actual fit53: information-matched gradient training equals the LP edit's native quality
 
+**Provenance correction:** the input already contains the historical 147-word Q
+edit; it is not the untouched trained endpoint. See
+[the exact reconstruction audit](../provenance_erratum/README.md). The frozen
+gradient plan, candidate, native comparison and raw receipts are unchanged.
+
 The fixed projected-gradient comparator reproduced every one of the LP edit's
 792 target actions and the same native policy-value interval. It trained only
-the same 49 allowed Belief-head words, starting from the original checkpoint.
+the same 49 allowed Belief-head words, starting from the frozen derived `d64fe724...` research checkpoint.
 Its serialized F64 endpoint satisfies every exact acceptance constraint and
 both parameter budgets. The identical rounded internal squared-hinge objective
 is exactly zero, so its objective suboptimality is rigorously zero for this
@@ -100,7 +105,7 @@ satisfied. Nothing was refit, relaxed or replaced to obtain this comparison.
 | L-infinity displacement | 1.0096545247576265 | 0.4716880812241655 |
 | Original-delta exact action violations | 0 | 0 |
 | Native target actions matched | 792 / 792 | 792 / 792 |
-| Actions changed from original checkpoint | 90 | 90 |
+| Actions changed from frozen derived checkpoint | 90 | 90 |
 | Stop/continuation actions changed | 0 | 0 |
 | Native negative/unresolved states | 0 / 0 | 0 / 0 |
 | IID root gross gain | exactly 0 | exactly 0 |
