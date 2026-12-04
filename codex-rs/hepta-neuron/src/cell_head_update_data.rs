@@ -4,6 +4,7 @@ use super::*;
 use crate::CellDefinitionV1;
 use crate::CellHeadFitSampleV1;
 use crate::CellHeadRidgePlanV1;
+use crate::CellScopeV1;
 use crate::MAX_CELL_HEAD_Q24_V1;
 use crate::SharedFeatureBatchV1;
 use crate::canonical_shared_encoder_space_digest_v1;
@@ -258,6 +259,8 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
             bundle: binding.proposal_base_digest,
             dataset_digest: Digest32::of_bytes(&bytes),
             dataset_bytes: bytes.len() as u64,
+            admission_material: bytes,
+            action_context: None,
             parameters,
             // Full inference still computes both frozen readouts in ActionOnly.
             steps: solver_terms

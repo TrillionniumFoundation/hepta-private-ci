@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::CellActionHeadBindingV1;
+use crate::CellScopeV1;
 
 /// Admitted interpretation of the observed source and action/value targets.
 /// Digests bind assertions, not teacher truth, consent, fresh tasks or adoption.
@@ -112,7 +113,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
             TargetChannels::ActionAndValue => "hepta.cell.action-head.update-dataset.v1",
             TargetChannels::ActionOnlyOneHot => "hepta.cell.action-only-onehot.update-dataset.v1",
         };
-        Self::build_bound(
+        let mut learner = Self::build_bound(
             data::UpdateDatasetBinding {
                 target_channels: channels,
                 domain: dataset_domain,
@@ -124,6 +125,8 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
             parent,
             data,
             plan,
-        )
+        )?;
+        learner.action_context = Some((binding.clone(), supervision.clone()));
+        Ok(learner)
     }
 }
