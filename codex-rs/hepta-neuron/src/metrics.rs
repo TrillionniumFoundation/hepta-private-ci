@@ -146,6 +146,8 @@ pub struct NeuronMetricsGroupCommitWriterV1 {
 }
 
 impl NeuronMetricsGroupCommitWriterV1 {
+    /// Adopt a host-owned file. The caller owns secure path resolution, private
+    /// creation permissions, and durability of any new directory entry.
     pub fn open(
         file: File,
         scope_digest: Digest32,
@@ -154,8 +156,16 @@ impl NeuronMetricsGroupCommitWriterV1 {
         if scope_digest.is_zero() {
             return Err(NeuronMetricsErrorV1::ScopeMismatch);
         }
-        if !file.metadata()?.is_file() {
+        let metadata = file.metadata()?;
+        if !metadata.is_file() {
             return Err(NeuronMetricsErrorV1::NotRegular);
+        }
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::MetadataExt;
+            if metadata.nlink() > 1 {
+                return Err(NeuronMetricsErrorV1::NotRegular);
+            }
         }
         match file.try_lock() {
             Ok(()) => {}
