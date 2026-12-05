@@ -1,9 +1,9 @@
 use crate::PluginGitMode;
+use crate::git_command_output::run_git_command_with_timeout;
 use std::path::Path;
 use std::path::PathBuf;
 use std::process::Command;
 use std::process::Output;
-use std::process::Stdio;
 use std::time::Duration;
 
 pub(super) fn git_remote_revision(
@@ -180,49 +180,6 @@ fn strip_windows_verbatim_path_prefix(path: &str) -> Option<String> {
     Some(stripped)
 }
 
-fn run_git_command_with_timeout(
-    command: &mut Command,
-    context: &str,
-    timeout: Duration,
-) -> Result<Output, String> {
-    let mut child = command
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .map_err(|err| format!("failed to run {context}: {err}"))?;
-    let start = std::time::Instant::now();
-    loop {
-        match child.try_wait() {
-            Ok(Some(_)) => {
-                return child
-                    .wait_with_output()
-                    .map_err(|err| format!("failed to wait for {context}: {err}"));
-            }
-            Ok(None) => {}
-            Err(err) => return Err(format!("failed to poll {context}: {err}")),
-        }
-
-        if start.elapsed() >= timeout {
-            let _ = child.kill();
-            let output = child
-                .wait_with_output()
-                .map_err(|err| format!("failed to wait for {context} after timeout: {err}"))?;
-            let stderr = String::from_utf8_lossy(&output.stderr).trim().to_string();
-            return if stderr.is_empty() {
-                Err(format!("{context} timed out after {}s", timeout.as_secs()))
-            } else {
-                Err(format!(
-                    "{context} timed out after {}s: {stderr}",
-                    timeout.as_secs()
-                ))
-            };
-        }
-
-        std::thread::sleep(Duration::from_millis(100));
-    }
-}
-
 fn ensure_git_success(output: &Output, context: &str) -> Result<(), String> {
     if output.status.success() {
         return Ok(());
@@ -237,6 +194,10 @@ fn ensure_git_success(output: &Output, context: &str) -> Result<(), String> {
         ))
     }
 }
+
+#[cfg(test)]
+#[path = "git_output_tests.rs"]
+mod output_tests;
 
 #[cfg(test)]
 mod tests {
