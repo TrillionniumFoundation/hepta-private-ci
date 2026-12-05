@@ -1,12 +1,51 @@
 """Compare real complete original and actual Cargo owner public APIs byte for byte."""
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
+import time
 
 from .common import BASE, bind, DRIVER_SHA, snapshot
 from .corpus import prepare_cases
 from .original import extract_original, original_args, options
 from file_update_oracle import dependency_domain, historical_dependencies
+
+
+def capture_historical_policies(context):
+    """Build two independent original graphs without changing either invocation."""
+    assert context.args.dependency_domain == dependency_domain.CURRENT
+    target_root = context.args.historical_target_dir or context.output / 'historical-targets'
+    for mode in (0, 1):
+        (context.output / f'policy-{mode}').mkdir()
+
+    def construct(mode):
+        started = time.monotonic_ns()
+        captured = historical_dependencies.capture(
+            context.args.original_root, context.repo, context.rustc,
+            target_root / f'policy-{mode}',
+            context.output / f'policy-{mode}' / 'historical-dependencies',
+            context.env, policy_mode=mode)
+        assert captured['receipt']['similar_policy_modes_qualified'] == [mode]
+        return captured, {'mode': mode, 'started_monotonic_ns': started,
+                          'finished_monotonic_ns': time.monotonic_ns()}
+
+    started = time.monotonic_ns()
+    # Each capture owns its Commands instance, Cargo target, staged libraries,
+    # receipt, and arithmetic probes. Both source checkouts remain read-only.
+    # The existing per-capture CARGO_BUILD_JOBS and all compiler argv stay intact.
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        pending = {mode: executor.submit(construct, mode) for mode in (0, 1)}
+        completed = {mode: pending[mode].result() for mode in (0, 1)}
+    context.report['historical_dependency_capture_schedule'] = {
+        'parallel_workers': 2, 'policies': [0, 1],
+        'elapsed_ns': time.monotonic_ns() - started,
+        'per_capture_cargo_build_jobs': context.env.get('CARGO_BUILD_JOBS'),
+        'all_original_capture_commands_preserved': True,
+        'separate_targets_stages_and_receipts': True,
+        'both_captures_joined_before_public_observations': True,
+        'timings': [completed[mode][1] for mode in (0, 1)],
+    }
+    return {mode: completed[mode][0] for mode in (0, 1)}
 
 
 def verify(context):
@@ -33,9 +72,12 @@ def verify(context):
     helper, cfg = context.helper, context.helper_cfg
     all_outputs = []
     historical_captures = []
+    captured_by_mode = (capture_historical_policies(context)
+                        if context.args.dependency_domain == dependency_domain.CURRENT else {})
     for mode in (0, 1):
         directory = OUT / f'policy-{mode}'
-        directory.mkdir()
+        if context.args.dependency_domain != dependency_domain.CURRENT:
+            directory.mkdir()
         positive = positive_report['policies'][str(mode)]
         assert positive['passed']
         for dependency in positive['actual_owner_extern_inputs'].values():
@@ -92,10 +134,7 @@ def verify(context):
         owners = [('original', original_library, dependency_paths, direct, env),
                   ('native', native_library, dependency_paths, direct, env)]
         if context.args.dependency_domain == dependency_domain.CURRENT:
-            target_root = context.args.historical_target_dir or OUT / 'historical-targets'
-            historical = historical_dependencies.capture(
-                context.args.original_root, REPO, RUSTC, target_root / f'policy-{mode}',
-                directory / 'historical-dependencies', env, policy_mode=mode)
+            historical = captured_by_mode[mode]
             assert historical['receipt']['original']['head'] == BASE
             historical_captures.append(historical)
             graph = historical['graph']
