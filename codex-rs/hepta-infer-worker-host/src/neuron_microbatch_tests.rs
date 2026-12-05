@@ -210,9 +210,8 @@ fn worker_and_scope_drift_refuse_before_backend_or_metric_commit() {
             .expect("other worker plan");
     let mut identity = snapshot().identity().clone();
     identity.scope_digest = Digest32::of_bytes(b"other scope");
-    let other_snapshot = Arc::new(
-        NeuronFrozenFeatureV1::freeze(identity, vec![11, 22, 33]).expect("other scope"),
-    );
+    let other_snapshot =
+        Arc::new(NeuronFrozenFeatureV1::freeze(identity, vec![11, 22, 33]).expect("other scope"));
     let other_scope =
         NeuronMicrobatchPlanV1::freeze(id("worker.1"), other_snapshot, 2_000, heads())
             .expect("other scope plan");

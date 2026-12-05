@@ -404,7 +404,9 @@ def validate_report(report: dict[str, Any]) -> None:
             or not observer["observerId"].strip()
         ):
             raise ValueError("observer metrics or identity binding mismatch")
-        receipt = {key: value for key, value in observer.items() if key != "receiptDigest"}
+        receipt = {
+            key: value for key, value in observer.items() if key != "receiptDigest"
+        }
         if observer.get("receiptDigest") != digest(receipt):
             raise ValueError("observer receipt digest mismatch")
     else:

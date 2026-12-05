@@ -166,4 +166,3 @@ fn push_candidate_utility(bytes: &mut Vec<u8>, candidate: &CandidateUtility) {
         None => bytes.push(0),
     }
 }
-

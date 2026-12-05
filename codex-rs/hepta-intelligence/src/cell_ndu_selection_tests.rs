@@ -180,7 +180,7 @@ fn selector_rejects_receipt_role_generation_and_ndu_digest_drift() {
         Err(CellNduSelectionErrorV1::GenerationMismatch)
     );
 
-    let mut ndu_drift = request.ndu.clone();
+    let mut ndu_drift = request.ndu;
     ndu_drift.evaluation_digest_v2 = digest("other-evaluation");
     assert_eq!(
         select_cell_ndu_v1(&receipt, &ndu_drift, digest("artifact-1")),
@@ -202,7 +202,7 @@ fn evaluator_rejects_generation_mismatch_without_dropping_evidence() {
 fn selector_rejects_recommendation_rewrite_even_when_v2_digest_is_reused() {
     let request = request(Some("cell-1"));
     let receipt = evaluate_cell_ndu_v1(request.clone()).expect("evaluation");
-    let mut rewritten = request.ndu.clone();
+    let mut rewritten = request.ndu;
     // Keep evaluation_digest_v2 unchanged while changing only the recommendation.
     // The selector must bind the complete NDU projection, not trust that digest
     // as if it authenticated the recommendation by itself.
