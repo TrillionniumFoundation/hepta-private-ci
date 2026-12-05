@@ -427,6 +427,8 @@ impl LearningArtifactOwnerHost {
     ) -> Result<Self, ArtifactOwnerHostError> {
         fs::create_dir_all(root.as_ref())?;
         let root = fs::canonicalize(root)?;
+        crate::owner::require_restore_complete(&root)
+            .map_err(|_| ArtifactOwnerHostError::RestoreIncomplete)?;
         for directory in [
             "writer",
             "transactions",
@@ -450,6 +452,8 @@ impl LearningArtifactOwnerHost {
             Err(TryLockError::WouldBlock) => return Err(ArtifactOwnerHostError::WriterFenceBusy),
             Err(TryLockError::Error(error)) => return Err(error.into()),
         }
+        crate::owner::require_restore_complete(&root)
+            .map_err(|_| ArtifactOwnerHostError::RestoreIncomplete)?;
         Ok(Self {
             root,
             writer_fence,
@@ -1500,6 +1504,7 @@ pub enum ArtifactOwnerHostError {
     SignerRevoked,
     WriterLeaseContext,
     WriterFenceBusy,
+    RestoreIncomplete,
     RegistryPredecessorMismatch,
     CurrentHeadContext,
     CurrentHeadConflict,
