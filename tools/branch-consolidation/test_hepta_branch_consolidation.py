@@ -138,6 +138,51 @@ class RetirementTests(unittest.TestCase):
         tree = row["mergePreview"].splitlines()[0]
         self.assertEqual(tool.git(self.root, "show", f"{tree}:unique.txt").stdout, "must survive\n")
 
+    def test_replacement_ancestry_cannot_authorize_branch_retirement(self):
+        (self.root / "source.txt").write_text("main-only change\n")
+        tool.git(self.root, "commit", "-am", "advance main without unique source")
+        tool.git(self.root, "push", "origin", "main")
+        before = tool.remote_heads(self.root)
+        tool.git(self.root, "replace", "--graft", before["main"], before["unmerged"])
+        replaced = subprocess.run(
+            ["git", "-C", str(self.root), "merge-base", "--is-ancestor",
+             before["unmerged"], before["main"]],
+            capture_output=True, timeout=30,
+        )
+        self.assertEqual(replaced.returncode, 0, "fixture must forge local ancestry")
+        plan, digest = self.prepare()
+        unmerged = next(row for row in plan["branches"] if row["branch"] == "unmerged")
+        self.assertEqual(
+            (unmerged["ancestorOfMain"], unmerged["disposition"]),
+            (False, "keep_unmerged"),
+        )
+        receipt = tool.apply_retirement(self.root, self.out, digest)
+        self.assertEqual(receipt["branchesDeleted"], ["merged"])
+        self.assertEqual(
+            tool.remote_heads(self.root),
+            {"main": before["main"], "unmerged": before["unmerged"]},
+        )
+
+    def test_legacy_grafts_cannot_authorize_branch_retirement(self):
+        (self.root / "source.txt").write_text("main-only change\n")
+        tool.git(self.root, "commit", "-am", "advance main without unique source")
+        tool.git(self.root, "push", "origin", "main")
+        before = tool.remote_heads(self.root)
+        grafts = self.root / ".git" / "info" / "grafts"
+        grafts.write_text(f"{before['main']} {before['unmerged']}\n")
+        plan, digest = self.prepare()
+        unmerged = next(row for row in plan["branches"] if row["branch"] == "unmerged")
+        self.assertEqual(
+            (unmerged["ancestorOfMain"], unmerged["disposition"]),
+            (False, "keep_unmerged"),
+        )
+        receipt = tool.apply_retirement(self.root, self.out, digest)
+        self.assertEqual(receipt["branchesDeleted"], ["merged"])
+        self.assertEqual(
+            tool.remote_heads(self.root),
+            {"main": before["main"], "unmerged": before["unmerged"]},
+        )
+
     def test_rehashed_protected_disposition_tampering_is_rejected(self):
         manifest = self.manifest({"merged": tool.remote_heads(self.root)["merged"]})
         plan, _ = self.prepare(protected_refs=manifest)

@@ -12,6 +12,8 @@ deletion. Protected branches retain their exact tip, tree and ancestry inventory
 their source is not processed into speculative merge previews.
 Only a frozen, unchanged head already retained by `main` is eligible. An explicit
 per-ref lease and an atomic push reject races or server protection failures.
+All Git commands ignore replacement refs and legacy graft files, so eligibility
+is determined by the stored commit graph rather than local ancestry overlays.
 Unmerged, newly created, or advanced branches remain for content-level review.
 The program never replaces source trees, resolves conflicts, changes protection,
 or treats ancestry, a successful cleanup, or a CI job as source qualification.

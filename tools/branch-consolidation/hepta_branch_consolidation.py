@@ -25,8 +25,10 @@ class RefSafetyError(RuntimeError):
 
 def git(root: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
     result = subprocess.run(
-        ["git", "-C", str(root), *args], capture_output=True, text=True,
+        ["git", "--no-replace-objects", "-C", str(root), *args],
+        capture_output=True, text=True,
         encoding="utf-8", errors="surrogateescape", timeout=300,
+        env={**os.environ, "GIT_NO_REPLACE_OBJECTS": "1", "GIT_GRAFT_FILE": os.devnull},
     )
     if check and result.returncode:
         raise RefSafetyError(f"git {args[0]} failed: {result.stderr[-4000:]}")
