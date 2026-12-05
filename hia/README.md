@@ -2,96 +2,107 @@
 
 ## Current implementation
 
-Published implementation: `b4b6af33079862b9dd2592e8c750abf421a13aad`, tree
-`2e5e97a6596fc2c3b553150d45861a84b4008cb2`.
-The current change moves assistant text composition into
-[assistant_text.hepta](assistant_text.hepta) under the existing `hia-native`
-feature. HIA chooses citation/plan child-call order, plan-mode routing,
-empty results and final-tail handling. Rust keeps the original child parsers,
-owned strings and vectors and executes validated native commands.
+Published implementation: `c5e39f6076089bdac824f0207d9a2db15bd719b8`, tree
+`3b386ac18e38033720f3e07438fb3c075e265bf4`.
+The current change adds [stream_text_helpers.hepta](stream_text_helpers.hepta)
+under the existing `hia-native` feature. HIA owns generic empty queries,
+complete citation and plan collection phases, last-plan extraction decisions,
+and plan-segment mapping. Rust retains original parser instances and owned
+containers and executes checked native commands. The original eager
+push/finish iterator expression remains in place.
 
-The [ABI contract](assistant_text_buffer_contract.json) defines an exact
-64-byte request and 96-byte reply. The complete u64 return, request echo,
-command and advancing phase are checked before caller effects. Invalid frames
-and insufficient capacity leave output untouched. Empty visible text does not
-discard extracted citations or plan segments. Reusing a parser after finish
-retains the original behavior.
+The [ABI contract](stream_text_helpers_buffer_contract.json) defines a 64-byte
+request and a 96-byte reply. The full u64 return, complete request echo,
+reserved fields, command domain and collector phases are checked before
+effects. Invalid input and short output leave output unchanged. Logical
+counts remain full u64; large public text is processed by the original
+containers and child parsers. Allocation-failure timing is not qualified.
 
-[toolchain.json](toolchain.json) configures **38 build modules**, including
-35 opt-in caller kernels and three retained oracle-only kernels. There are
-36 borrowed-buffer profiles and two scalar profiles. Eight build owners
-configure 35 links (9 + 7 + 3 + 8 + 1 + 1 + 5 + 1). The installed CLI gate
-requires 32 symbols; `uuid_find`, `utf8_stream` and `inline_hidden_tag`
-remain library-only. These counts describe build and link membership, not
-whole-product implementation coverage.
+[toolchain.json](toolchain.json) configures **39 build modules**: 36 opt-in
+caller kernels and three retained oracle-only kernels. There are 37
+borrowed-buffer profiles and two scalar profiles. Eight build owners contain
+36 links (9 + 7 + 3 + 8 + 1 + 1 + 6 + 1). The installed CLI gate now
+requires 33 symbols; `uuid_find`, `utf8_stream` and `inline_hidden_tag`
+remain library-only. These counts describe build membership and do not
+measure whole-product coverage.
 
 ## Observed current results
 
 The compiler remains pinned to Hepta
 `0de5657a80f96b138525ac7ee9ce11712a83a10d`; Rust is 1.96.1.
-The complete current record is
-[verification.json](verification.json#current_qualification).
+[verification.json](verification.json#current_qualification) binds each result
+to the exact source above.
 
 | Gate | Observed result and scope |
 | --- | --- |
-| Fresh native-selfhost build | All 38 configured modules built; B1/B2/B3 share SHA256 `76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273` |
-| Current raw ABI suites | Nine suites, 4,196 calls passed; 1,016 belong to assistant composition |
-| Complete original Rust assistant oracle | 190 streams and 30 empty cases; 916 public calls and 1,433 actual child calls matched, including ordered traces |
-| Public stream-parser crate | Native 93 passed, default 70 passed; zero skipped in both selections |
-| Stream-parser strict Clippy | Both selections passed with all targets and warnings denied |
-| Original foundation script | Fresh/cached receipt admission and 205 selected tests passed after the cache correction below |
-| Original caller and installed scripts | Separate 24-step campaign; completed selections are recorded individually, without claiming the whole campaign passed |
+| Fresh native-selfhost build | All 39 modules built; B1/B2/B3 SHA256 `76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273` |
+| Current raw ABI suites | Ten suites, 5,140 calls passed; 944 belong to the new helper |
+| Complete original Rust helper oracle | 170 text inputs and 16 generic empty cases; 526 public results matched |
+| Original Rust assistant oracle | 916 public results and 1,433 ordered child calls matched on the new build |
+| Public stream-parser crate | Native 100 passed, default 74 passed; zero skipped in both |
+| Strict Clippy | Both feature selections passed with all targets and warnings denied |
+| Independent source/build custody | 352 input identities, all 39 HIA sources, 117 namespaced artifacts, three compiler images and eight build owners verified |
 
-These test selections overlap and are not added into a workspace total.
-The first component campaign failed because an existing `similar` build
-artifact lacked its defining-crate receipt for the new native38 policy.
-The failure remains recorded. After that campaign ended, only that package
-in the owned build cache was cleaned; the unmodified original foundation
-script rebuilt it and passed. No synthetic receipt or relaxed admission was
-used.
+The selections overlap and are not added into a workspace total.
+The first build failed because checked arithmetic lacked an explicit
+`trap` effect. That failure remains recorded. The declaration was corrected
+and a fresh output directory produced the qualified build. No test
+expectation, compiler admission or time budget was weakened.
 
 The build report SHA256 is
-`99560f738bcb4238ecdf3bcb48f609c42bd99c3972440fb5880c185e3cb19d4a`.
-The first campaign report, including its failed foundation checks and passed
-component checks, is
-`b87897dee0bb00bdbe3910f8e7337316c9eb6f53bf1984bcb646ad1cd01a2eaa`.
-The assistant raw/original-oracle report is
-`a63b8527af2513dbd7a1883a7ead1f393b8f511f158144910519cc095ca92056`.
+`7738dfe4fca471c79bf8968a140c301e8181477026ac9f5fcae32ea2f885a65b`.
+The successful 19-step component report is
+`30ac5ecf8e48e89cb27834a6a6ff2a0099a7e205d4828ef7dbf651cca71e4d23`.
+The helper raw/original-oracle report is
+`c33ad7f8646e7b910ef53e6344caa9b23f976fa107452262093584a5e361bf80`.
 
-## Build, compatibility and retained oracles
+## Original caller campaign retained separately
+
+The preceding native38 implementation completed all 24 original caller
+scripts within the original 60-minute budget: 23 steps passed, including the
+installed CLI gate requiring 32 symbols. The full CLI/arg0/TUI selection
+reported 4,469 passed, three failed and one timed out, with six original
+skips; the whole campaign therefore failed.
+
+The three failures involve absolute versus home-abbreviated paths when
+temporary files are under the home directory. The queue timeout was traced
+to a real CLI child exiting before its daemon probe after SQLite returned
+code 778 on `/tmp`. The original source and assertions were unchanged.
+The failures and their source-bound report remain in the verification
+record. They do not qualify current native39 callers or its 33-symbol
+installed gate.
+
+## Build and retained oracles
 
 Use the existing [native workflow](../.github/workflows/codex-hia-native.yml)
-and its original budgets. A current build must bind the exact source,
-toolchain lock, build driver, Cargo helper, images and link receipts.
-Previous receipts do not qualify a changed input.
+with its original budgets. Every current raw gate binds the exact toolchain
+lock, source files, builder, Cargo helper, compiler images and link receipts.
+Historical profile membership and defaults remain intact; current workflow
+steps explicitly select `full-native39`. Observer imports and libraries
+follow that selected profile.
 
-The current template renderer uses the v9 parse/render ABI. The shared
-historical `codex_hia_template_render` symbol has a different v8 protocol.
-The separate historical job checks out exact
-`74d1c0ebeced1b72a0ee74e375a0ace623762b01`; it must use that revision's
-library and harness. Current v9 execution cannot qualify the historical v8
-wire format.
+The current template renderer uses a v9 protocol. Its historical shared
+symbol has a different v8 protocol and is checked in a separate job at
+exact `74d1c0ebeced1b72a0ee74e375a0ace623762b01`. The historical job's
+bytes are unchanged. Current v9 results do not qualify the old wire format.
 
-`utf8_boundaries`, `uuid_matches` and `template_parser` are retained
-oracle-only kernels. Their current caller replacements are respectively
-`utf8_prefix`, `uuid_find` and `template_parse`.
-[joint_module_roles.json](joint_module_roles.json) records source identities,
-roles and link sites. Immutable owner histories and the existing original
-fixtures remain available. Earlier per-increment narratives are accessible
-in Git history; earlier CI and local measurements retain their exact source
-scope in the verification record.
+`utf8_boundaries`, `uuid_matches` and `template_parser` remain oracle-only.
+[joint_module_roles.json](joint_module_roles.json) records their original
+identities and replacements. Required original fixtures and immutable
+owner histories remain available; earlier increment descriptions are in
+Git history.
 
 ## Remaining work and retirement
 
 All fifteen capability groups in [migration.json](migration.json) remain
-unclosed. Thirteen are pending and two have partial opt-in callers.
-Current component results do not qualify complete Core/UI/installed behavior,
-the full current and historical workflows, the mandatory three-baseline
-network gate, all required platforms and host combinations, complete
-workspace/product behavior, integrated performance or the default release.
+unclosed: thirteen pending and two with partial opt-in callers. Complete
+current/historical workflows, original consumers and installation,
+the mandatory three-baseline network gate, platforms and host combinations,
+workspace/product behavior, integrated performance and the default release
+still need qualification.
 
-The default Rust dispatch remains active. Existing implementations and
-required regression assets can be removed only when their corresponding HIA
+The default Rust dispatch remains active. Superseded implementations and
+required regression assets can be removed after their corresponding HIA
 replacement and required consumer, installation and platform checks pass.
-The current source and evidence do not establish whole-Codex replacement or
-legacy retirement readiness.
+Current evidence does not establish whole-Codex replacement or retirement
+readiness.

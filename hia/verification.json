@@ -22,14 +22,14 @@
       "produced_sha256": "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273"
     }
   ],
-  "build_report_sha256": "99560f738bcb4238ecdf3bcb48f609c42bd99c3972440fb5880c185e3cb19d4a",
-  "native_module_count": 38,
-  "current_opt_in_linked_kernel_count": 35,
+  "build_report_sha256": "7738dfe4fca471c79bf8968a140c301e8181477026ac9f5fcae32ea2f885a65b",
+  "native_module_count": 39,
+  "current_opt_in_linked_kernel_count": 36,
   "retained_oracle_only_kernel_count": 3,
-  "borrowed_module_count": 36,
+  "borrowed_module_count": 37,
   "scalar_module_count": 2,
   "production_algorithm_group_count": null,
-  "module_count_scope": "38 configured modules, 35 opt-in links across eight build owners (9+7+3+8+1+1+5+1), 36 borrowed-buffer and two scalar profiles. Installed CLI requires 32 symbols but remains pending; uuid_find, utf8_stream and inline_hidden_tag are library-only. Three modules remain oracle-only. Counts are not whole-product coverage.",
+  "module_count_scope": "39 configured modules, 36 opt-in links across eight build owners (9+7+3+8+1+1+6+1), 37 borrowed-buffer and two scalar profiles. Current installed CLI requires 33 symbols and remains pending; uuid_find, utf8_stream and inline_hidden_tag are library-only. Three modules remain oracle-only. These are build memberships, not product coverage.",
   "whole_codex_rewritten": false,
   "production_dispatch_migrated": false,
   "default_release_migrated": false,
@@ -39,60 +39,81 @@
   "legacy_source_retired": false,
   "legacy_retirement_ready": false,
   "opt_in_production_callers_verified": false,
-  "scope": "Fresh Linux x86-64 GNU native-selfhost 38-module build, nine raw ABI suites and selected current public crate gates. All implementation bytes equal published b4b6af33079862b9dd2592e8c750abf421a13aad/tree2e5e97a6596fc2c3b553150d45861a84b4008cb2. Original caller scripts and complete current/historical workflows remain separately unqualified.",
+  "scope": "Fresh Linux x86-64 GNU native-selfhost 39-module build and ten raw ABI suites; complete original Rust helper and assistant differential observers; stream-parser public tests and strict Clippy. Qualified implementation is c5e39f6076089bdac824f0207d9a2db15bd719b8/tree3b386ac18e38033720f3e07438fb3c075e265bf4. Prior native38 full-caller failures and exact-source evidence remain separate; no complete workflow, product or default-release claim.",
   "module_roles": "hia/joint_module_roles.json",
   "current_qualification": {
-    "status": "native38_component_passed_callers_and_full_workflow_pending",
-    "qualification_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
-    "qualification_tree": "2e5e97a6596fc2c3b553150d45861a84b4008cb2",
-    "scope": "Fresh Linux x86-64 GNU native-selfhost 38-module build, nine raw ABI suites and selected current public crate gates. All implementation bytes equal published b4b6af33079862b9dd2592e8c750abf421a13aad/tree2e5e97a6596fc2c3b553150d45861a84b4008cb2. Original caller scripts and complete current/historical workflows remain separately unqualified.",
+    "status": "native39_component_passed_full_callers_and_workflow_pending",
+    "qualification_revision": "c5e39f6076089bdac824f0207d9a2db15bd719b8",
+    "qualification_tree": "3b386ac18e38033720f3e07438fb3c075e265bf4",
+    "scope": "Fresh Linux x86-64 GNU native-selfhost 39-module build and ten raw ABI suites; complete original Rust helper and assistant differential observers; stream-parser public tests and strict Clippy. Qualified implementation is c5e39f6076089bdac824f0207d9a2db15bd719b8/tree3b386ac18e38033720f3e07438fb3c075e265bf4. Prior native38 full-caller failures and exact-source evidence remain separate; no complete workflow, product or default-release claim.",
     "native_build_executed": true,
     "compiler_generations_executed": true,
     "compiler_fixed_point": true,
     "compiler_sha256": "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273",
-    "build_report_sha256": "99560f738bcb4238ecdf3bcb48f609c42bd99c3972440fb5880c185e3cb19d4a",
-    "toolchain_lock_sha256": "8c84d1b40438c6cf08d38a77c4418b70b85099a5f0c82fb7863214c9ba2a5e6b",
-    "new_source_module": "assistant_text",
-    "kernel_source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
-    "kernel_source_git_blob": "b2776c361809ac045b7805be9d069ecfb0040c01",
-    "kernel_source_sha256": "849d40266d15d7b0c92a6be427b4806f515eff347006d08bacd567845f6171df",
+    "build_report_sha256": "7738dfe4fca471c79bf8968a140c301e8181477026ac9f5fcae32ea2f885a65b",
+    "toolchain_lock_sha256": "755a0e842c92f7bed81f77cc8a610c4a3648eb4899a33c89127aa8d9966cb869",
+    "new_source_module": "stream_text_helpers",
+    "kernel_source_revision": "c5e39f6076089bdac824f0207d9a2db15bd719b8",
+    "kernel_source_git_blob": "8e7153941770317e4a05ba2cea46ba6cc67ac63b",
+    "kernel_source_sha256": "716545f02d5e68e86fadd56442c2ca8285d07198c86182b29d703ec3cf3ffce9",
     "raw_abi_harness_executed": true,
-    "raw_abi_suites": 9,
-    "executed_raw_native_calls": 4196,
+    "raw_abi_suites": 10,
+    "executed_raw_native_calls": 5140,
+    "helper_raw_native_calls": 944,
+    "helper_original_public_calls": 526,
+    "helper_complete_input_texts": 170,
+    "helper_original_is_empty_cases": 16,
     "assistant_raw_native_calls": 1016,
     "assistant_original_public_calls": 916,
-    "assistant_original_public_streams": 190,
-    "assistant_original_is_empty_cases": 30,
     "assistant_observed_child_calls": 1433,
     "original_behavior_equal": true,
     "child_call_trace_equal": true,
-    "native_owner_tests_passed": 93,
-    "default_owner_tests_passed": 70,
+    "original_behavior_scope": "526 complete-helper calls and 916 assistant public calls; ordered child traces are separately observed for the assistant oracle.",
+    "native_owner_tests_passed": 100,
+    "default_owner_tests_passed": 74,
     "owner_tests_skipped": 0,
-    "owner_tests_scope": "codex-utils-stream-parser crate, original just test commands; native/default counts overlap.",
+    "owner_tests_scope": "Complete codex-utils-stream-parser crate using original just test commands; native/default selections overlap.",
     "strict_clippy_both_features_passed": true,
-    "first_component_campaign_passed": false,
-    "first_component_campaign_sha256": "b87897dee0bb00bdbe3910f8e7337316c9eb6f53bf1984bcb646ad1cd01a2eaa",
-    "first_failure": "The existing similar build artifact lacked its defining-crate receipt for the new native38 policy. Original admission rejected it. No source, expected value or admission rule was weakened.",
-    "failure_resolution": "After that campaign terminated, only package similar in the owned target cache was cleaned. The exact original foundation script then recompiled it under the current policy, passed fresh/cached receipt checks and all 205 selected tests.",
-    "first_manual_default_environment_scope": "The first component runner removed the native library, RUSTC_WRAPPER and policy config for default tests. The subsequent original-script campaign preserves each workflow run block and its own env -u semantics.",
+    "component_campaign": {
+      "path": "native39-component-gates-v2/RESULT.json",
+      "bytes": 22361,
+      "sha256": "30ac5ecf8e48e89cb27834a6a6ff2a0099a7e205d4828ef7dbf651cca71e4d23",
+      "passed": true,
+      "steps": 19,
+      "elapsed_seconds": 40.653293774987105,
+      "source_unchanged": true
+    },
+    "first_build_failure": {
+      "path": "native39-build-v1/RESULT.json",
+      "bytes": 411,
+      "sha256": "38de56bad9bc262fa150e7bf091952dfc84c7fad1d1cbea979eeb454ee959d65",
+      "returncode": 1,
+      "reason": "The original compiler rejected checked arithmetic in decision() without effects(trap). The effect declaration was corrected; the first failed build output remains separate from the fresh successful build."
+    },
+    "launch_reconciliation": {
+      "unknown_job_id": "1a245c5d9c8-e37d-f0c6",
+      "authoritative_remote_lookup": "original process_status reached ROG and returned FileNotFoundError for the original private job directory",
+      "replacement_job_id": "1a245cfd352-e37d-f18b",
+      "fresh_output_directory": "native39-component-gates-v2",
+      "no_uncertain_execution_replayed": true
+    },
     "public_library_owner_verified_locally": true,
     "current_tree_qualified": false,
     "documentation_successor_exact_head_qualified": false,
     "complete_current_workflow_passed": false,
     "historical_exact17_job_passed_this_run": false,
     "installed_cli_qualified": false,
-    "installed_cli_required_symbols": 32,
+    "installed_cli_required_symbols": 33,
     "installed_cli_reachability_claimed": false,
     "mandatory_owner_baselines": [
       "original",
       "native16",
-      "native38"
+      "native39"
     ],
     "mandatory_predecessor16_gate_executed": false,
     "network_owner_workflow_baselines": [
       "original",
-      "native38"
+      "native39"
     ],
     "per_job_budget_minutes": 60,
     "performance_qualified": false,
@@ -104,212 +125,129 @@
     "legacy_source_retired": false,
     "retirement_requirements_satisfied": false,
     "build_report_payload_independently_read": true,
-    "current_build_artifact_custody_sha256": "c08acb442574f3c37143eabb761acbf4cab4d09c6453f1933d195a680453a735",
+    "current_build_artifact_custody_sha256": "a0e50bfc952fef04dd30fa78c058b8ae6a70544ad374caea2d2ec4f00a356602",
+    "current_build_artifact_custody": {
+      "path": "publication-native39-code/BUILD_CUSTODY.json",
+      "bytes": 80234,
+      "verified_inputs": 352,
+      "source_modules": 39,
+      "namespaced_artifacts": 117,
+      "compiler_images": 3,
+      "opt_in_link_owners": 8,
+      "opt_in_links": 36
+    },
     "raw_abi_reports": [
       {
         "module": "output_lines",
-        "sha256": "5fc4ff48cf306d79c9c307b218dee6e29772e35e142f9fb505f0b26c6e3d3a29",
+        "sha256": "fd0f5d38653fd6fbccf4ee0644119247eef626fe9411fca5b07d1d9850e7e40f",
         "native_calls": 309,
-        "scope": "Normal native-selfhost B3 namespaced borrowed-buffers-u32-v1 only."
+        "public_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null
       },
       {
         "module": "output_item_budget",
-        "sha256": "e2ee6141b594f865ebee060582f508a5092fa13df60e510925a4c603cf365bdf",
+        "sha256": "b747be25fd9e3578e50af4bb8cc71c2f0ffe1b5d62a71c0e22783222422da768",
         "native_calls": 143,
-        "scope": "Normal native-selfhost B3 namespaced borrowed-buffers-u32-v1 only."
+        "public_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null
       },
       {
         "module": "format_env_display",
-        "sha256": "7e67247f62c4dbf993488f96fb2331c0f4cdc84f351f6f47052d8ac2055554f6",
+        "sha256": "621920c16d323f9d9253c117df2981e73d468411144852a7d26e4b8bf24dae68",
         "native_calls": 231,
-        "scope": "Normal native-selfhost B3 namespaced borrowed-buffers-u32-v1 only."
+        "public_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null
       },
       {
         "module": "citation_stream_parser",
-        "sha256": "f5eb54f76c63f62399b7cda3b3c334fe28ebe6ce763bc547d3bdb3725bd0af3e",
+        "sha256": "1b4386e34eb8d577711807978f5d08fd8b0b2d89b4b9ed5f889c15f2829cca76",
         "native_calls": 742,
-        "scope": "Normal native-selfhost B3 namespaced borrowed-buffers-u32-v1 only."
+        "public_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null
       },
       {
         "module": "proposed_plan_parser",
-        "sha256": "8b06c6c3d7c9ca3bad6ebc5d2c071d2e6b494433f6de6d568e11f494f8b88c95",
+        "sha256": "ecc42a727bef5a4c3bd9e0198484013d91a4595af48cf39299c21a4ca7bb32ff",
         "native_calls": 713,
-        "scope": "Normal native-selfhost B3 namespaced borrowed-buffers-u32-v1 only."
+        "public_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null
       },
       {
         "module": "fuzzy_match",
-        "sha256": "88f36355245aa8e0120aea842e67b231a989ead04ee4aa62ad9754a454dc51b0",
+        "sha256": "478aa3731975658eec4f984f8f802486d1acf0a94767fd202248449fc8e50dd5",
         "native_calls": 242,
-        "scope": "Normal native-selfhost B3 namespaced borrowed-buffers-u32-v1 only."
+        "public_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null
       },
       {
         "module": "utf8_stream",
-        "sha256": "90975eef7add8c3aba004ef1c81d1411c76fd4c2cbc1b3e2622ce2bd1bf42816",
+        "sha256": "b99c60d3e3017a3ac678f33e170504b2283d5273b6578c294bcb03d60a2980ff",
         "native_calls": 200,
-        "scope": "Native admission and literal UTF-8 buffers; public Rust tests are separate."
+        "public_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null
       },
       {
         "module": "inline_hidden_tag",
-        "sha256": "07a8ee775dd0cf85f02be16962ca503264e705aff6679586300837cd04a0a0c8",
+        "sha256": "250262ff42abca2efbdffcceab4e4c0a033f2559ab0c5431af3c2e1bd4b368a0",
         "native_calls": 600,
-        "scope": "Exact admitted build, literal states, capacities and guards; original public owner tests are separate."
+        "public_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null
       },
       {
         "module": "assistant_text",
-        "sha256": "a63b8527af2513dbd7a1883a7ead1f393b8f511f158144910519cc095ca92056",
+        "sha256": "e7d65883743a080da0fc80555ecc684b338eeaf55c5329389fa3d97778d59dfa",
         "native_calls": 1016,
-        "scope": "Native frame admission/atomicity, complete original Rust composition and actual child call order. Cargo owner tests and Core integration are separate."
+        "public_calls": 916,
+        "observed_child_calls": 1433,
+        "original_behavior_equal": true
+      },
+      {
+        "module": "stream_text_helpers",
+        "sha256": "c33ad7f8646e7b910ef53e6344caa9b23f976fa107452262093584a5e361bf80",
+        "native_calls": 944,
+        "public_calls": 526,
+        "observed_child_calls": null,
+        "original_behavior_equal": true
       }
     ],
-    "original_caller_campaign_snapshot": {
-      "complete_campaign_qualified": false,
-      "planned_steps": 24,
-      "completed_steps": 10,
-      "snapshot_sha256": "63a33d3c3eeb2f875287a1b45fa2d41ca2c4a99a2ce0b17ad3902fd84ec67702",
-      "original_run_blocks_unchanged": true,
+    "prior_native38_original_caller_campaign": {
+      "qualification_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+      "qualification_tree": "2e5e97a6596fc2c3b553150d45861a84b4008cb2",
+      "path": "native38-original-callers-v1/RESULT.json",
+      "sha256": "01b213c5df7120623c070e09ee33564b3e5d6a6c70e61f356ae65fd44a8a9155",
+      "passed": false,
+      "all_selected_steps_executed": true,
+      "steps": 24,
+      "passed_steps": 23,
+      "source_unchanged": true,
+      "elapsed_seconds": 3114.0011508949683,
       "original_budget_seconds": 3600,
-      "steps": [
-        {
-          "name": "Test all four production crates with HIA enabled",
-          "index": 0,
-          "script_sha256": "6714ebacb24c8a1813d0be35fee853175bea256d3c758cd27f8cb46950c6e7a0",
-          "script": "00-test-all-four-production-crates-with-hia-enabled.sh",
-          "returncode": 0,
-          "error": null,
-          "elapsed_seconds": 20.298787708976306,
-          "nextest_summaries": [
-            "     Summary [   0.551s] 205 tests run: 205 passed, 0 skipped"
-          ],
-          "stdout_sha256": "8860187b225695a0c788d54ebb358d1fd2e8232bafbb75f2ee66bac1ef1c3145",
-          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "name": "Test environment display public oracles with HIA enabled",
-          "index": 1,
-          "script_sha256": "97f85053954b6fd2878b8fcc67ac3c2439870626c7a2792ce807421751476b75",
-          "script": "01-test-environment-display-public-oracles-with-hia-enabled.sh",
-          "returncode": 0,
-          "error": null,
-          "elapsed_seconds": 0.7653006790205836,
-          "nextest_summaries": [
-            "     Summary [   0.046s] 28 tests run: 28 passed, 0 skipped"
-          ],
-          "stdout_sha256": "e511b3b64ad03afeb6971d3f7f41ff096021d9ceb6b3540949d849fde723c885",
-          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "name": "Test environment display public oracles with default Rust",
-          "index": 2,
-          "script_sha256": "bffe94a4908dd7414f17e0a01b6cd29c4bdd2b5c0450e2982a55be422ee71af6",
-          "script": "02-test-environment-display-public-oracles-with-default-rust.sh",
-          "returncode": 0,
-          "error": null,
-          "elapsed_seconds": 0.9655952079920098,
-          "nextest_summaries": [
-            "     Summary [   0.024s] 28 tests run: 28 passed, 0 skipped"
-          ],
-          "stdout_sha256": "e98b09e14d0f75a9cd5ed1ac167628b38dcabf4a811c80981e8805d783ede46f",
-          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "name": "Test citation and proposed plan public oracles with HIA enabled",
-          "index": 3,
-          "script_sha256": "c89ae7b24f88c53a5a9211e823c973581a7399402822c51e6d3ece84aacedfe3",
-          "script": "03-test-citation-and-proposed-plan-public-oracles-with-hia-enabled.sh",
-          "returncode": 0,
-          "error": null,
-          "elapsed_seconds": 0.8151898510404862,
-          "nextest_summaries": [
-            "     Summary [   0.369s] 93 tests run: 93 passed, 0 skipped"
-          ],
-          "stdout_sha256": "f51e16d3f5fcbdf75c562fc9bea368ce4d15eafdc4f807b5ca97ef738cfff4a7",
-          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "name": "Test citation and proposed plan public oracles with default Rust",
-          "index": 4,
-          "script_sha256": "ab2abeb06e4208197ca0ef1703a11e1e812f1415c74f332c055f5cf1066e4559",
-          "script": "04-test-citation-and-proposed-plan-public-oracles-with-default-rust.sh",
-          "returncode": 0,
-          "error": null,
-          "elapsed_seconds": 0.5147310519823804,
-          "nextest_summaries": [
-            "     Summary [   0.025s] 70 tests run: 70 passed, 0 skipped"
-          ],
-          "stdout_sha256": "0fc5c040411c93951bad61ecd8af8f0a17768085eda7f30992b40a2e99d534df",
-          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "name": "Test fuzzy match public and decoder oracles with HIA enabled",
-          "index": 5,
-          "script_sha256": "eef79946795b46570fabc89e7a86e043971f334b33f9f1c87c26553799a68edf",
-          "script": "05-test-fuzzy-match-public-and-decoder-oracles-with-hia-enabled.sh",
-          "returncode": 0,
-          "error": null,
-          "elapsed_seconds": 2.31749512598617,
-          "nextest_summaries": [
-            "     Summary [   1.842s] 24 tests run: 24 passed, 0 skipped"
-          ],
-          "stdout_sha256": "95fbe3fa2981e4dacf2287edeeebd9fe0d41ff5b8e75934348d05163c53ea9e2",
-          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "name": "Test fuzzy match original public oracles with default Rust",
-          "index": 6,
-          "script_sha256": "f3e356e48b99c4092fa47f749e7d57f1f414f07935036d2ee8f772d09f1b8cb8",
-          "script": "06-test-fuzzy-match-original-public-oracles-with-default-rust.sh",
-          "returncode": 0,
-          "error": null,
-          "elapsed_seconds": 0.46486270398600027,
-          "nextest_summaries": [
-            "     Summary [   0.003s] 9 tests run: 9 passed, 0 skipped"
-          ],
-          "stdout_sha256": "6ad7594c1f5e2378c27b2686e230325c4f567c237d43f1c412364ae4fbb7bbcc",
-          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "name": "Test existing fuzzy ranking and highlight callers with HIA enabled",
-          "index": 7,
-          "script_sha256": "23452f3f6b3ded7826756fd67d64020705b0833cbc28fdd99484ff0244d45489",
-          "script": "07-test-existing-fuzzy-ranking-and-highlight-callers-with-hia-enabled.sh",
-          "returncode": 0,
-          "error": null,
-          "elapsed_seconds": 1309.8837397330208,
-          "nextest_summaries": [
-            "     Summary [   0.059s] 31 tests run: 31 passed, 3774 skipped"
-          ],
-          "stdout_sha256": "98ee7074d84ab71deb162e8a5980ac36fb8c1c04a4beb0cff1f1f0133734a3cb",
-          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "name": "Test existing fuzzy ranking and highlight callers with default Rust",
-          "index": 8,
-          "script_sha256": "cb276b5bd805428bd25fbd1492b2f7de31313f9c4d519d35159d35d1031ec15d",
-          "script": "08-test-existing-fuzzy-ranking-and-highlight-callers-with-default-rust.sh",
-          "returncode": 0,
-          "error": null,
-          "elapsed_seconds": 179.72836629400263,
-          "nextest_summaries": [
-            "     Summary [   0.061s] 31 tests run: 31 passed, 3774 skipped"
-          ],
-          "stdout_sha256": "43e30017de7ab98beb2a5b6a0331c2f6e55c1d35ede1faa285a4026dd5a76866",
-          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        {
-          "name": "Test consumers of native truncation and token budgets",
-          "index": 9,
-          "script_sha256": "66591e3c8ab5da5246a787416379c4fb7959d32a22c278882e91a36183df7e85",
-          "script": "09-test-consumers-of-native-truncation-and-token-budgets.sh",
-          "returncode": 0,
-          "error": null,
-          "elapsed_seconds": 1.8682966050109826,
-          "nextest_summaries": [
-            "     Summary [   0.197s] 328 tests run: 328 passed, 0 skipped"
-          ],
-          "stdout_sha256": "ace97585954dcb0146395a0055fecac811e9dcf13d6d7a698ec738c27c2e9701",
-          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        }
-      ]
+      "failed_step": {
+        "index": 15,
+        "name": "Test full Codex owners with HIA enabled",
+        "returncode": 100,
+        "run": 4473,
+        "passed": 4469,
+        "failed": 3,
+        "timed_out": 1,
+        "skipped": 6,
+        "original_timeouts_unchanged": true
+      },
+      "installed_cli_passed": true,
+      "installed_cli_required_symbols": 32,
+      "failure_observations": [
+        "Three original status path assertions differ when the temporary directory is below the user's home: absolute path versus home abbreviation.",
+        "The original queue override test waits for a daemon probe after CLI initialization fails. A separate actual installed CLI diagnosis observed exit 1, zero probes and SQLite code 778 I/O error on /tmp; production and test sources were unchanged."
+      ],
+      "current_native39_qualification": false
     }
   },
   "source_owner_histories": {
@@ -369,7 +307,7 @@
     "Keep exact74d1 v8 renderer evidence separate from current v9 evidence; retain original owner histories and earlier failing CI runs.",
     "This three-document successor has no new exact-head CI result; the recorded qualification belongs only to revision 48324e2e75f2ebf46540e8db667b3f33fc7b3a7c."
   ],
-  "qualification_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+  "qualification_revision": "c5e39f6076089bdac824f0207d9a2db15bd719b8",
   "build_report_payload_independently_read": true,
   "platform_qualified": false,
   "full_independent_artifact_qualified": false,
@@ -667,16 +605,16 @@
     "retirement_authorized": false
   },
   "pending_gates_context": {
-    "scope": "Historical pending arrays and previous_source_increment records retain their exact source contexts. Current native38 work is in current_pending_gates and current_qualification.",
+    "scope": "Historical pending arrays and previous source records retain their exact source contexts. Current native39 work is in current_pending_gates and current_qualification.",
     "historical_qualification_revision": "48324e2e75f2ebf46540e8db667b3f33fc7b3a7c",
     "current_increment_gates": "See current_pending_gates and current_qualification. Historical passes, report hashes and module counts are not transferred."
   },
   "current_pending_gates": [
-    "Complete the original native38 workflow and separately checked-out exact74d1 historical job within the unchanged 60-minute budgets.",
-    "Complete the selected original Core/UI/default/native/installed consumer scripts; a passed filtered selection is not a whole-crate or whole-workspace pass. Installed CLI admission now requires 32 symbols.",
+    "Complete the original native39 workflow and separately checked-out exact74d1 historical job within their unchanged 60-minute budgets.",
+    "Resolve the retained native38 CLI/TUI environment failures and run the complete current original caller/installed scripts; the native39 installed CLI gate requires 33 symbols.",
     "Complete the mandatory original/native16/current network owner gate; the two-baseline current workflow does not replace it.",
     "Qualify required platforms and app/exec host combinations, complete product/workspace behavior, integrated performance and the default release.",
-    "Finish exact-source artifact and report custody and retire a superseded implementation only after its replacement and required consumers pass."
+    "Complete exact-source workflow artifact custody and retire a superseded implementation only after its replacement and required consumers pass."
   ],
   "previous_source_increment": {
     "source_revision": "00a7d0f06fe62fa513ce6e4c4f80212e488e9e0b",
@@ -1155,132 +1093,117 @@
     "qualification_transferred_to_current36": false
   },
   "local_component_evidence": {
-    "host": "ai395",
-    "directory": "/home/qq/codex-hia-work/codex-utf8-owner-20261126-d0d2",
+    "host": "rog",
+    "directory": "/home/qian-qi/hia-rewrite-20261205-2c241863-codex",
     "build_report": {
-      "path": "native37-v1/build.json",
-      "sha256": "5e2662712dffd52b014a4c844035fdd331a4a7e9c92109dea9b7385a45672a12",
-      "bytes": 300017
+      "path": "native39-stream-helpers-v2/build.json",
+      "bytes": 313299,
+      "sha256": "7738dfe4fca471c79bf8968a140c301e8181477026ac9f5fcae32ea2f885a65b"
     },
+    "execution": {
+      "path": "native39-component-gates-v2/RESULT.json",
+      "bytes": 22361,
+      "sha256": "30ac5ecf8e48e89cb27834a6a6ff2a0099a7e205d4828ef7dbf651cca71e4d23",
+      "passed": true,
+      "steps": 19,
+      "elapsed_seconds": 40.653293774987105,
+      "source_unchanged": true
+    },
+    "source_commit": "c5e39f6076089bdac824f0207d9a2db15bd719b8",
+    "source_tree": "3b386ac18e38033720f3e07438fb3c075e265bf4",
+    "build_artifact_custody": {
+      "path": "publication-native39-code/BUILD_CUSTODY.json",
+      "bytes": 80234,
+      "verified_inputs": 352,
+      "source_modules": 39,
+      "namespaced_artifacts": 117,
+      "compiler_images": 3,
+      "opt_in_link_owners": 8,
+      "opt_in_links": 36
+    },
+    "current_build_artifact_custody_sha256": "a0e50bfc952fef04dd30fa78c058b8ae6a70544ad374caea2d2ec4f00a356602",
     "raw_reports": [
       {
-        "name": "inline_hidden_tag",
-        "path": "inline-raw37-inline_hidden_tag-v1.json",
-        "sha256": "31acd4b817c66bced5ad0b35c77757660f673bb5fee005d580bb196a208034b5",
-        "bytes": 97741,
-        "passed": true,
-        "full37": true
+        "module": "output_lines",
+        "sha256": "fd0f5d38653fd6fbccf4ee0644119247eef626fe9411fca5b07d1d9850e7e40f",
+        "native_calls": 309,
+        "public_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null
       },
       {
-        "name": "utf8_stream",
-        "path": "inline-raw37-utf8_stream-v1.json",
-        "sha256": "e477094c225d3e4004eba9585d8102a0034579758ea0c8dfc1950ea1fa75345a",
-        "bytes": 80555,
-        "passed": true,
-        "full37": true
+        "module": "output_item_budget",
+        "sha256": "b747be25fd9e3578e50af4bb8cc71c2f0ffe1b5d62a71c0e22783222422da768",
+        "native_calls": 143,
+        "public_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null
       },
       {
-        "name": "output_lines",
-        "path": "inline-raw37-output_lines-v1.json",
-        "sha256": "029cd26bc6d5612f12c3cd67d7610854c167cb2896a071df75d3dbdeea7fbb5c",
-        "bytes": 347416,
-        "passed": true,
-        "full37": true
+        "module": "format_env_display",
+        "sha256": "621920c16d323f9d9253c117df2981e73d468411144852a7d26e4b8bf24dae68",
+        "native_calls": 231,
+        "public_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null
       },
       {
-        "name": "output_item_budget",
-        "path": "inline-raw37-output_item_budget-v1.json",
-        "sha256": "3ad7c9d932f24e4ecd83b60725819c75bd08ca3cab66bc8b9b831072abba4d90",
-        "bytes": 203940,
-        "passed": true,
-        "full37": true
+        "module": "citation_stream_parser",
+        "sha256": "1b4386e34eb8d577711807978f5d08fd8b0b2d89b4b9ed5f889c15f2829cca76",
+        "native_calls": 742,
+        "public_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null
       },
       {
-        "name": "format_env_display",
-        "path": "inline-raw37-format_env_display-v1.json",
-        "sha256": "dd37d46b9aaa2776928e69d6494e1afd0ce42f2400a45effe3e1eb3b0ed439d0",
-        "bytes": 353971,
-        "passed": true,
-        "full37": true
+        "module": "proposed_plan_parser",
+        "sha256": "ecc42a727bef5a4c3bd9e0198484013d91a4595af48cf39299c21a4ca7bb32ff",
+        "native_calls": 713,
+        "public_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null
       },
       {
-        "name": "citation_stream_parser",
-        "path": "inline-raw37-citation_stream_parser-v1.json",
-        "sha256": "4aed8c9629fb6508548dca668a4134397572ccd778e5be79c4bec5b61ea8eb27",
-        "bytes": 776153,
-        "passed": true,
-        "full37": true
+        "module": "fuzzy_match",
+        "sha256": "478aa3731975658eec4f984f8f802486d1acf0a94767fd202248449fc8e50dd5",
+        "native_calls": 242,
+        "public_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null
       },
       {
-        "name": "proposed_plan_parser",
-        "path": "inline-raw37-proposed_plan_parser-v1.json",
-        "sha256": "bdbd34c3b9be3235b0e4b46b24464a4d310b1388e9eb766a1d837175e0b57b67",
-        "bytes": 746076,
-        "passed": true,
-        "full37": true
+        "module": "utf8_stream",
+        "sha256": "b99c60d3e3017a3ac678f33e170504b2283d5273b6578c294bcb03d60a2980ff",
+        "native_calls": 200,
+        "public_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null
       },
       {
-        "name": "fuzzy_match",
-        "path": "inline-raw37-fuzzy_match-v1.json",
-        "sha256": "c91e5dd3ab18151625b3af32b7686dc1642178c4fd5349d2028cf2cca44bb656",
-        "bytes": 297869,
-        "passed": true,
-        "full37": true
+        "module": "inline_hidden_tag",
+        "sha256": "250262ff42abca2efbdffcceab4e4c0a033f2559ab0c5431af3c2e1bd4b368a0",
+        "native_calls": 600,
+        "public_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null
+      },
+      {
+        "module": "assistant_text",
+        "sha256": "e7d65883743a080da0fc80555ecc684b338eeaf55c5329389fa3d97778d59dfa",
+        "native_calls": 1016,
+        "public_calls": 916,
+        "observed_child_calls": 1433,
+        "original_behavior_equal": true
+      },
+      {
+        "module": "stream_text_helpers",
+        "sha256": "c33ad7f8646e7b910ef53e6344caa9b23f976fa107452262093584a5e361bf80",
+        "native_calls": 944,
+        "public_calls": 526,
+        "observed_child_calls": null,
+        "original_behavior_equal": true
       }
-    ],
-    "owner_and_raw_results": {
-      "path": "inline-validation-results-v2.json",
-      "sha256": "bb8b5fc1781b0cab5e418c4e9cfdbd00ea2bc3ecef7692093bbd596e98daf894",
-      "bytes": 4493
-    },
-    "final_native_owner_and_strict_clippy_results": {
-      "path": "inline-native-quality-v3.json",
-      "sha256": "a694ab862424eacc27baec29dc41c1a52119aaa8fc1a1b3c794ce779d37c5a6b",
-      "bytes": 645
-    },
-    "default_strict_clippy_results": {
-      "path": "inline-clippy-results-v1.json",
-      "sha256": "13cffc3ddfb0a2bf3b06c7e275c2a5d8141b0099760e4c60345f64aef1564e49",
-      "bytes": 650,
-      "scope": "Only the default entry passed here; native v1 failed and was corrected in v3."
-    },
-    "maintenance_results": {
-      "path": "inline-maintenance-results-v1.json",
-      "sha256": "42c3a1fb2fcf2f65ed3d56eead20bb1cddf53b6e116dd817916b9bb18f3e9d3c",
-      "bytes": 4274
-    },
-    "native_test_log": {
-      "path": "inline-owner-native-v3.log",
-      "sha256": "ab28eef647bfe2598f2541a1ae69ea543c34d49b11350852c1092103c11acf5e",
-      "bytes": 12884
-    },
-    "default_test_log": {
-      "path": "inline-owner-default-v2.log",
-      "sha256": "76e6a24076da0e40297fef1a87c774e9bf41c08417d4cfdaf03ff74f23953833",
-      "bytes": 9835
-    },
-    "execution_checkout_base_revision": "d0bc89fcb84449459292ea8775c04492f4d5a333",
-    "execution_worktree_had_uncommitted_source_changes": true,
-    "verified_source_content_commit": "38ec028a5b45bfd6c91da67b85225701988eb8c1",
-    "commits_created_after_execution_preserve_verified_source_bytes": true,
-    "initial_failures_retained": [
-      {
-        "reports": [
-          "inline-owner-results-v1.json",
-          "inline-owner-native-v1.log",
-          "inline-owner-default-v1.log"
-        ],
-        "reason": "One new fixture incorrectly treated tail as fully visible. Both original and native open a new a-delimited tag in tail. The expected visible text became 0t and a new EOF assertion checks extracted il. No parser behavior changed."
-      },
-      {
-        "reports": [
-          "inline-clippy-results-v1.json",
-          "inline-clippy-native-v1.log"
-        ],
-        "reason": "Three new expect() calls violated the existing lint. Explicit error/panic branches replaced them; the complete native owner suite and strict Clippy then passed."
-      }
-    ],
-    "sources_and_artifacts_are_not_repository_files": true
+    ]
   },
   "previous_source_increment_36": {
     "source_revision": "d0bc89fcb84449459292ea8775c04492f4d5a333",
@@ -1476,44 +1399,13 @@
     "qualification_transferred_to_current37": false
   },
   "local_gitdata_publication": {
-    "base_revision": "d0bc89fcb84449459292ea8775c04492f4d5a333",
-    "local_reviewed_history_head": "0e917ed43bdf241bd11cce7d9dcf97f4961cab4c",
-    "local_verified_source_tree": "12ceb185f33f94aad67c015e110653060ec4e71e",
-    "published_verified_source_tree": "12ceb185f33f94aad67c015e110653060ec4e71e",
+    "base_revision": "524fc7fe114358a1761ab946c62060cef0005003",
+    "published_verified_source_commit": "c5e39f6076089bdac824f0207d9a2db15bd719b8",
+    "published_verified_source_tree": "3b386ac18e38033720f3e07438fb3c075e265bf4",
+    "source_files": 28,
+    "source_bytes": 406292,
     "source_and_tests_byte_identical": true,
-    "metadata_revision_refs_only_updated": true,
-    "first_four_trees_identical": true,
-    "commit_mapping": [
-      {
-        "local_commit": "5061abbdc48e1fd4d3c9ecbf7f97e86720b8b6e4",
-        "published_commit": "4ec37e6c48e457278579d97bc6bd15a5040e3194",
-        "tree": "ab3be02c74ba3cdbba5959ba7feebc4c0c76e013",
-        "changed_files": 3,
-        "tree_identical": true
-      },
-      {
-        "local_commit": "9d87fb2bc57ed86b60bb27bc8bc218338f487dc0",
-        "published_commit": "27e6ddd7f86ebcc64e2715c57fb10aa4835dd749",
-        "tree": "ad3778a6da8178ebc19ba6f89a03e2483f41b659",
-        "changed_files": 5,
-        "tree_identical": true
-      },
-      {
-        "local_commit": "94c2acc8cd4d923930f4847099a4c5f367a25467",
-        "published_commit": "7e355e2b4c323b0ad0ff88d3bbf22fb25d7df523",
-        "tree": "72b4c98440c8fa7ec6bce955ea98a9eba8f839c2",
-        "changed_files": 2,
-        "tree_identical": true
-      },
-      {
-        "local_commit": "2d6864e80dda2ff3e8ba9a262ee2ec61d2062d9b",
-        "published_commit": "38ec028a5b45bfd6c91da67b85225701988eb8c1",
-        "tree": "12ceb185f33f94aad67c015e110653060ec4e71e",
-        "changed_files": 12,
-        "tree_identical": true
-      }
-    ],
-    "scope": "GitData publication preserves all verified implementation, test, build-profile and workflow file bytes. Commit identifiers differ because the API creates commits with the connected author and current timestamps. Original local execution receipts and their SHA256 values are retained; this is not a complete workflow, installed or whole-product qualification."
+    "scope": "GitData source tree equals the exact qualified source tree. The metadata successor is not separately executed."
   },
   "previous_inline_450f_source_record": {
     "source_revision": "450f22e370ce8db88a53ca6bbbae55262cbdab6e",
@@ -1602,5 +1494,173 @@
       "mandatory_predecessor16_gate_executed": false,
       "scope": "The exact native37 source was built locally through fresh B1/B2/B3 and all 37 module/link bindings. The generic inline-tag public library owner passed all 85 native and 65 default stream-parser tests, zero skipped, and both strict Clippy selections. The new 344-call literal raw gate and seven retained raw suites passed. This is Linux x86-64 GNU component evidence; complete current/historical CI, other owners, Core/UI consumers, installed CLI, required platforms, whole product behavior, performance and retirement remain unqualified."
     }
+  },
+  "historical_inline_component_evidence": {
+    "host": "ai395",
+    "directory": "/home/qq/codex-hia-work/codex-utf8-owner-20261126-d0d2",
+    "build_report": {
+      "path": "native37-v1/build.json",
+      "sha256": "5e2662712dffd52b014a4c844035fdd331a4a7e9c92109dea9b7385a45672a12",
+      "bytes": 300017
+    },
+    "raw_reports": [
+      {
+        "name": "inline_hidden_tag",
+        "path": "inline-raw37-inline_hidden_tag-v1.json",
+        "sha256": "31acd4b817c66bced5ad0b35c77757660f673bb5fee005d580bb196a208034b5",
+        "bytes": 97741,
+        "passed": true,
+        "full37": true
+      },
+      {
+        "name": "utf8_stream",
+        "path": "inline-raw37-utf8_stream-v1.json",
+        "sha256": "e477094c225d3e4004eba9585d8102a0034579758ea0c8dfc1950ea1fa75345a",
+        "bytes": 80555,
+        "passed": true,
+        "full37": true
+      },
+      {
+        "name": "output_lines",
+        "path": "inline-raw37-output_lines-v1.json",
+        "sha256": "029cd26bc6d5612f12c3cd67d7610854c167cb2896a071df75d3dbdeea7fbb5c",
+        "bytes": 347416,
+        "passed": true,
+        "full37": true
+      },
+      {
+        "name": "output_item_budget",
+        "path": "inline-raw37-output_item_budget-v1.json",
+        "sha256": "3ad7c9d932f24e4ecd83b60725819c75bd08ca3cab66bc8b9b831072abba4d90",
+        "bytes": 203940,
+        "passed": true,
+        "full37": true
+      },
+      {
+        "name": "format_env_display",
+        "path": "inline-raw37-format_env_display-v1.json",
+        "sha256": "dd37d46b9aaa2776928e69d6494e1afd0ce42f2400a45effe3e1eb3b0ed439d0",
+        "bytes": 353971,
+        "passed": true,
+        "full37": true
+      },
+      {
+        "name": "citation_stream_parser",
+        "path": "inline-raw37-citation_stream_parser-v1.json",
+        "sha256": "4aed8c9629fb6508548dca668a4134397572ccd778e5be79c4bec5b61ea8eb27",
+        "bytes": 776153,
+        "passed": true,
+        "full37": true
+      },
+      {
+        "name": "proposed_plan_parser",
+        "path": "inline-raw37-proposed_plan_parser-v1.json",
+        "sha256": "bdbd34c3b9be3235b0e4b46b24464a4d310b1388e9eb766a1d837175e0b57b67",
+        "bytes": 746076,
+        "passed": true,
+        "full37": true
+      },
+      {
+        "name": "fuzzy_match",
+        "path": "inline-raw37-fuzzy_match-v1.json",
+        "sha256": "c91e5dd3ab18151625b3af32b7686dc1642178c4fd5349d2028cf2cca44bb656",
+        "bytes": 297869,
+        "passed": true,
+        "full37": true
+      }
+    ],
+    "owner_and_raw_results": {
+      "path": "inline-validation-results-v2.json",
+      "sha256": "bb8b5fc1781b0cab5e418c4e9cfdbd00ea2bc3ecef7692093bbd596e98daf894",
+      "bytes": 4493
+    },
+    "final_native_owner_and_strict_clippy_results": {
+      "path": "inline-native-quality-v3.json",
+      "sha256": "a694ab862424eacc27baec29dc41c1a52119aaa8fc1a1b3c794ce779d37c5a6b",
+      "bytes": 645
+    },
+    "default_strict_clippy_results": {
+      "path": "inline-clippy-results-v1.json",
+      "sha256": "13cffc3ddfb0a2bf3b06c7e275c2a5d8141b0099760e4c60345f64aef1564e49",
+      "bytes": 650,
+      "scope": "Only the default entry passed here; native v1 failed and was corrected in v3."
+    },
+    "maintenance_results": {
+      "path": "inline-maintenance-results-v1.json",
+      "sha256": "42c3a1fb2fcf2f65ed3d56eead20bb1cddf53b6e116dd817916b9bb18f3e9d3c",
+      "bytes": 4274
+    },
+    "native_test_log": {
+      "path": "inline-owner-native-v3.log",
+      "sha256": "ab28eef647bfe2598f2541a1ae69ea543c34d49b11350852c1092103c11acf5e",
+      "bytes": 12884
+    },
+    "default_test_log": {
+      "path": "inline-owner-default-v2.log",
+      "sha256": "76e6a24076da0e40297fef1a87c774e9bf41c08417d4cfdaf03ff74f23953833",
+      "bytes": 9835
+    },
+    "execution_checkout_base_revision": "d0bc89fcb84449459292ea8775c04492f4d5a333",
+    "execution_worktree_had_uncommitted_source_changes": true,
+    "verified_source_content_commit": "38ec028a5b45bfd6c91da67b85225701988eb8c1",
+    "commits_created_after_execution_preserve_verified_source_bytes": true,
+    "initial_failures_retained": [
+      {
+        "reports": [
+          "inline-owner-results-v1.json",
+          "inline-owner-native-v1.log",
+          "inline-owner-default-v1.log"
+        ],
+        "reason": "One new fixture incorrectly treated tail as fully visible. Both original and native open a new a-delimited tag in tail. The expected visible text became 0t and a new EOF assertion checks extracted il. No parser behavior changed."
+      },
+      {
+        "reports": [
+          "inline-clippy-results-v1.json",
+          "inline-clippy-native-v1.log"
+        ],
+        "reason": "Three new expect() calls violated the existing lint. Explicit error/panic branches replaced them; the complete native owner suite and strict Clippy then passed."
+      }
+    ],
+    "sources_and_artifacts_are_not_repository_files": true
+  },
+  "historical_inline_gitdata_publication": {
+    "base_revision": "d0bc89fcb84449459292ea8775c04492f4d5a333",
+    "local_reviewed_history_head": "0e917ed43bdf241bd11cce7d9dcf97f4961cab4c",
+    "local_verified_source_tree": "12ceb185f33f94aad67c015e110653060ec4e71e",
+    "published_verified_source_tree": "12ceb185f33f94aad67c015e110653060ec4e71e",
+    "source_and_tests_byte_identical": true,
+    "metadata_revision_refs_only_updated": true,
+    "first_four_trees_identical": true,
+    "commit_mapping": [
+      {
+        "local_commit": "5061abbdc48e1fd4d3c9ecbf7f97e86720b8b6e4",
+        "published_commit": "4ec37e6c48e457278579d97bc6bd15a5040e3194",
+        "tree": "ab3be02c74ba3cdbba5959ba7feebc4c0c76e013",
+        "changed_files": 3,
+        "tree_identical": true
+      },
+      {
+        "local_commit": "9d87fb2bc57ed86b60bb27bc8bc218338f487dc0",
+        "published_commit": "27e6ddd7f86ebcc64e2715c57fb10aa4835dd749",
+        "tree": "ad3778a6da8178ebc19ba6f89a03e2483f41b659",
+        "changed_files": 5,
+        "tree_identical": true
+      },
+      {
+        "local_commit": "94c2acc8cd4d923930f4847099a4c5f367a25467",
+        "published_commit": "7e355e2b4c323b0ad0ff88d3bbf22fb25d7df523",
+        "tree": "72b4c98440c8fa7ec6bce955ea98a9eba8f839c2",
+        "changed_files": 2,
+        "tree_identical": true
+      },
+      {
+        "local_commit": "2d6864e80dda2ff3e8ba9a262ee2ec61d2062d9b",
+        "published_commit": "38ec028a5b45bfd6c91da67b85225701988eb8c1",
+        "tree": "12ceb185f33f94aad67c015e110653060ec4e71e",
+        "changed_files": 12,
+        "tree_identical": true
+      }
+    ],
+    "scope": "GitData publication preserves all verified implementation, test, build-profile and workflow file bytes. Commit identifiers differ because the API creates commits with the connected author and current timestamps. Original local execution receipts and their SHA256 values are retained; this is not a complete workflow, installed or whole-product qualification."
   }
 }
