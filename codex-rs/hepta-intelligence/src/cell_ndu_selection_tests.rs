@@ -262,3 +262,68 @@ fn evaluator_keeps_ndu_rejected_candidate_in_complete_partition() {
     assert_eq!(receipt.eligible_candidate_ids, vec![id("cell-0")]);
     assert_eq!(receipt.rejected_candidate_ids, vec![id("cell-1")]);
 }
+
+fn rebind_public_receipt_digest(
+    receipt: &mut CellNduEvaluationReceiptV1,
+    ndu: &NduEvaluationReceiptV2,
+) {
+    // The digest is public consistency data, not an evaluator signature.
+    receipt.candidate_set_digest = canonical_candidate_set_digest(
+        ndu,
+        &receipt.baseline_id,
+        receipt.baseline_artifact_digest,
+        receipt.generation,
+        &receipt.candidate_evidence,
+        &receipt.eligible_candidate_ids,
+        &receipt.rejected_candidate_ids,
+    );
+}
+
+#[test]
+fn selector_revalidates_rehashed_negative_utility_partition() {
+    let request = request(Some("cell-1"));
+    let mut receipt = evaluate_cell_ndu_v1(request.clone()).expect("evaluation");
+    receipt
+        .candidate_evidence
+        .get_mut(&id("cell-1"))
+        .expect("candidate")
+        .utility_delta_q32 = -1;
+    rebind_public_receipt_digest(&mut receipt, &request.ndu);
+    assert_eq!(
+        select_cell_ndu_v1(&receipt, &request.ndu, digest("artifact-1")),
+        Err(CellNduSelectionErrorV1::NduBinding)
+    );
+}
+
+#[test]
+fn selector_revalidates_rehashed_baseline_evidence() {
+    let request = request(Some("cell-1"));
+    let mut receipt = evaluate_cell_ndu_v1(request.clone()).expect("evaluation");
+    receipt
+        .candidate_evidence
+        .get_mut(&id("cell-0"))
+        .expect("baseline")
+        .utility_delta_q32 = 1;
+    rebind_public_receipt_digest(&mut receipt, &request.ndu);
+    assert_eq!(
+        select_cell_ndu_v1(&receipt, &request.ndu, digest("artifact-1")),
+        Err(CellNduSelectionErrorV1::BaselineBinding)
+    );
+}
+
+#[test]
+fn selector_revalidates_rehashed_penalty_overflow() {
+    let request = request(Some("cell-1"));
+    let mut receipt = evaluate_cell_ndu_v1(request.clone()).expect("evaluation");
+    let candidate = receipt
+        .candidate_evidence
+        .get_mut(&id("cell-1"))
+        .expect("candidate");
+    candidate.resource_cost_q32 = i64::MAX;
+    candidate.negative_migration_q32 = 1;
+    rebind_public_receipt_digest(&mut receipt, &request.ndu);
+    assert_eq!(
+        select_cell_ndu_v1(&receipt, &request.ndu, digest("artifact-1")),
+        Err(CellNduSelectionErrorV1::ResourceCost)
+    );
+}
