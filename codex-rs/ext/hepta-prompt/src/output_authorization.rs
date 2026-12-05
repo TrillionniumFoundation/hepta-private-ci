@@ -2,7 +2,6 @@ use super::ModelProviderOutputBatch;
 use super::ModelProviderOutputDecision;
 use super::ModelProviderPolicyError;
 use super::PromptRuntimeAttemptLease;
-use super::PromptRuntimePrepareRequest;
 use super::current_unix_ms;
 use super::runtime_policy_error;
 
@@ -25,15 +24,7 @@ impl PromptRuntimeAttemptLease {
             ));
         }
         self.extension
-            .verify_current_attachment(
-                &self.turn_state,
-                PromptRuntimePrepareRequest {
-                    thread_id: self.thread_id.clone(),
-                    turn_id: self.turn_id.clone(),
-                    model_context_window: None,
-                },
-                &self.attachment,
-            )
+            .verify_output_attachment(&self.turn_state, self.dispatch_record(), &self.attachment)
             .await
             .map_err(|error| {
                 ModelProviderPolicyError::new(

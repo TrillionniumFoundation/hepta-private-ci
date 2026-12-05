@@ -193,6 +193,7 @@ pub struct PromptRuntimePrepareRequest {
 pub struct PromptRuntimeHostError {
     reason_code: String,
     detail: String,
+    retry_owner_recheck: bool,
 }
 
 impl PromptRuntimeHostError {
@@ -200,6 +201,7 @@ impl PromptRuntimeHostError {
         Self {
             reason_code: reason_code.into(),
             detail: detail.into(),
+            retry_owner_recheck: false,
         }
     }
 
@@ -245,6 +247,7 @@ type PromptRuntimeRecordFn =
 pub struct PromptRuntimeHost {
     capability_id: Arc<str>,
     prepare: Arc<PromptRuntimePrepareFn>,
+    prepare_output: Arc<owner_recheck::PromptRuntimeOutputPrepareFn>,
     dispatch: Arc<PromptRuntimeDispatchFn>,
     record: Arc<PromptRuntimeRecordFn>,
 }
@@ -264,9 +267,11 @@ impl PromptRuntimeHost {
         let capability_id = capability_id.into();
         StableId::new(capability_id.clone())
             .map_err(|_| PromptRuntimeError::InvalidAttachment("capability id"))?;
+        let prepare: Arc<PromptRuntimePrepareFn> = Arc::new(prepare);
         Ok(Self {
             capability_id: Arc::from(capability_id),
-            prepare: Arc::new(prepare),
+            prepare_output: owner_recheck::output_recheck_from_prepare(Arc::clone(&prepare)),
+            prepare,
             dispatch: Arc::new(dispatch),
             record: Arc::new(record),
         })
@@ -307,6 +312,7 @@ impl PartialEq for PromptRuntimeHost {
     fn eq(&self, other: &Self) -> bool {
         self.capability_id == other.capability_id
             && Arc::ptr_eq(&self.prepare, &other.prepare)
+            && Arc::ptr_eq(&self.prepare_output, &other.prepare_output)
             && Arc::ptr_eq(&self.dispatch, &other.dispatch)
             && Arc::ptr_eq(&self.record, &other.record)
     }
@@ -540,23 +546,7 @@ impl PromptRuntimeExtension {
         if let Some(error) = state.owner_refusal.get() {
             return Err(error.clone());
         }
-        // The provider send must use the same attachment that was assembled.
-        // An observed withdrawal or replacement closes this turn permanently.
-        let error = match self.host.prepare(request).await {
-            Ok(Some(current)) if &current == attachment => {
-                return state.owner_refusal.get().cloned().map_or(Ok(()), Err);
-            }
-            Ok(Some(_)) => PromptRuntimeHostError::new(
-                "prompt_runtime_cached_binding_changed",
-                "an injected attachment changed; recompile in a fresh turn",
-            ),
-            Ok(None) => PromptRuntimeHostError::new(
-                "prompt_runtime_cached_attachment_removed",
-                "the owner no longer exposes the injected attachment",
-            ),
-            Err(error) => error,
-        };
-        Err(state.owner_refusal.get_or_init(|| error).clone())
+        self.verify_rechecked_attachment(state, attachment, self.host.prepare(request).await)
     }
 }
 
@@ -717,6 +707,7 @@ impl ModelProviderPolicyContributor for PromptRuntimeExtension {
                     provider_request_digest,
                     dispatch_unix_ms,
                     last_output_sequence: 0,
+                    output_refusal: None,
                 }),
             })
         })
@@ -745,16 +736,27 @@ struct PromptRuntimeAttemptLease {
     provider_request_digest: Digest32,
     dispatch_unix_ms: u64,
     last_output_sequence: u64,
+    output_refusal: Option<ModelProviderPolicyError>,
 }
 
 mod output_authorization;
+mod owner_recheck;
 
 impl ModelProviderAttemptLease for PromptRuntimeAttemptLease {
     fn authorize_output<'a>(
         &'a mut self,
         batch: ModelProviderOutputBatch,
     ) -> ModelProviderPolicyFuture<'a, ModelProviderOutputDecision> {
-        Box::pin(self.authorize_current_output(batch))
+        Box::pin(async move {
+            if let Some(error) = &self.output_refusal {
+                return Err(error.clone());
+            }
+            let result = self.authorize_current_output(batch).await;
+            if let Err(error) = &result {
+                self.output_refusal = Some(error.clone());
+            }
+            result
+        })
     }
 
     fn finish(
