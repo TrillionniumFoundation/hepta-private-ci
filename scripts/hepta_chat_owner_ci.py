@@ -69,10 +69,12 @@ def digest(path: Path) -> str:
 
 
 def passed_names(log: str) -> set[tuple[str, str]]:
+    """Keep each named PASS on one line, with or without nextest's counter."""
     text = re.sub(r"\x1b\[[0-9;]*m", "", log)
     return set(
         re.findall(
-            r"^\s*(?:TRY \d+\s+)?PASS\s+\[[^\]]+\]\s+\([^)]*\)\s+(\S+)\s+(\S+)\s*$",
+            r"^[ \t]*(?:TRY \d+[ \t]+)?PASS[ \t]+\[[^\]\r\n]+\][ \t]+"
+            r"(?:\([ \t]*\d+/\d+\)[ \t]+)?([^\s()]+)[ \t]+(\S+)[ \t]*\r?$",
             text,
             re.MULTILINE,
         )
@@ -129,7 +131,9 @@ def run(output: Path, targets: Path) -> int:
     output = output.resolve()
     targets = targets.resolve()
     if output.is_relative_to(root) or targets.is_relative_to(root):
-        raise ValueError("qualification output and build targets must be outside source")
+        raise ValueError(
+            "qualification output and build targets must be outside source"
+        )
     output.mkdir(parents=True, exist_ok=False)
     os.chdir(root)
     source = hepta_ci_exec.identity()
@@ -168,10 +172,15 @@ def run(output: Path, targets: Path) -> int:
         ("genuine-cli", "codex-cli", "codex"),
         ("stdio-host", "codex-hepta-matrixd", "hepta-agent-chat-host"),
     ):
-        if not gate(name, ["cargo", "build", "--locked", "-p", package, "--bin", binary]):
+        if not gate(
+            name, ["cargo", "build", "--locked", "-p", package, "--bin", binary]
+        ):
             return 1
     binaries = {
-        name: {"path": str(targets / "debug" / name), "sha256": digest(targets / "debug" / name)}
+        name: {
+            "path": str(targets / "debug" / name),
+            "sha256": digest(targets / "debug" / name),
+        }
         for name in ("codex", "hepta-agent-chat-host")
     }
     (output / "binaries.json").write_text(
@@ -186,20 +195,36 @@ def run(output: Path, targets: Path) -> int:
     gate(
         "complete-control-core",
         [
-            just, "test", "--locked", "--manifest-path",
-            "../apps/hepta-control-ui/rust/Cargo.toml", "--config-file",
-            ".config/nextest.toml", "-p", "hepta-control-core", "--no-capture",
+            just,
+            "test",
+            "--locked",
+            "--manifest-path",
+            "../apps/hepta-control-ui/rust/Cargo.toml",
+            "--config-file",
+            ".config/nextest.toml",
+            "-p",
+            "hepta-control-core",
+            "--no-capture",
         ],
         WIRE_TESTS,
     )
     gate(
         "real-queue-core",
         [
-            just, "test", "--locked", "-p", "codex-queue-extension", "--test",
-            "queue_service", "-E", " | ".join(f"test(={name})" for name in sorted(QUEUE_TESTS)),
+            just,
+            "test",
+            "--locked",
+            "-p",
+            "codex-queue-extension",
+            "--test",
+            "queue_service",
+            "-E",
+            " | ".join(f"test(={name})" for name in sorted(QUEUE_TESTS)),
             "--no-capture",
         ],
-        frozenset(("codex-queue-extension::queue_service", name) for name in QUEUE_TESTS),
+        frozenset(
+            ("codex-queue-extension::queue_service", name) for name in QUEUE_TESTS
+        ),
         exact=True,
     )
     os.chdir(root)

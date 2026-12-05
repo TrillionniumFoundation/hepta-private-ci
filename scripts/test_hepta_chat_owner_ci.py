@@ -16,6 +16,55 @@ from scripts.hepta_chat_owner_ci import passed_names, verify_result
 from scripts.hepta_ci_scope import select
 
 
+class PassedNamesTests(unittest.TestCase):
+    def test_accepts_actual_nextest_capture_and_no_capture_lines(self):
+        cases = (
+            (
+                "        PASS [   0.016s] (    1/20428) codex-agent-identity "
+                "tests::agent_identity_jwks_url_uses_agent_identity_jwt_route",
+                (
+                    "codex-agent-identity",
+                    "tests::agent_identity_jwks_url_uses_agent_identity_jwt_route",
+                ),
+            ),
+            (
+                "        PASS [   0.862s] codex-hepta-matrix-store::durable_core "
+                "cursor_retention_tests::cursor_retention_preserves_gaps_and_deleted_tail_across_reopen",
+                (
+                    "codex-hepta-matrix-store::durable_core",
+                    "cursor_retention_tests::cursor_retention_preserves_gaps_and_deleted_tail_across_reopen",
+                ),
+            ),
+        )
+        for line, expected in cases:
+            for retry in (False, True):
+                for ending in ("\n", "\r\n"):
+                    with self.subTest(line=line, retry=retry, ending=ending):
+                        sample = line.replace("PASS", "TRY 2 PASS") if retry else line
+                        self.assertEqual(passed_names(sample + ending), {expected})
+                        self.assertEqual(
+                            passed_names("\x1b[32m" + sample + "\x1b[0m" + ending),
+                            {expected},
+                        )
+
+    def test_ignores_incomplete_prefixed_and_nested_output(self):
+        for counter in ("", "(1/1) "):
+            line = f"PASS [0.001s] {counter}fixture-owner case"
+            for sample in (
+                "nested output: " + line,
+                "test output: " + line,
+                line + " unexpected-suffix",
+                line.replace("fixture-owner case", "fixture-owner\ncase"),
+                line.replace("[0.001s]", "[0.\n001s]"),
+                "PASS [0.001s] (not-a-counter) fixture-owner case",
+                "PASS [0.001s] (1/missing) fixture-owner case",
+                "test case ... ok\ntest result: ok. 1 passed; 0 failed; 0 ignored;\n",
+                "Summary [0.1s] 1 test run: 1 passed, 0 skipped\n",
+            ):
+                with self.subTest(sample=sample):
+                    self.assertEqual(passed_names(sample), set())
+
+
 class ReceiptTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
@@ -52,7 +101,12 @@ class ReceiptTests(unittest.TestCase):
 
     def verify(self, *, exact=True):
         verify_result(
-            self.record, self.output, self.command, self.source, self.required, exact=exact
+            self.record,
+            self.output,
+            self.command,
+            self.source,
+            self.required,
+            exact=exact,
         )
 
     def test_accepts_complete_bound_fixture_and_retry_pass_names(self):
@@ -61,11 +115,62 @@ class ReceiptTests(unittest.TestCase):
             passed_names(self.log.replace("PASS", "TRY 2 PASS")), set(self.required)
         )
 
+    def test_accepts_no_capture_with_nested_libtest_counted_once(self):
+        self.write_log(
+            "running 1 test\ntest case ... ok\n"
+            "test result: ok. 1 passed; 0 failed; 0 ignored;\n"
+            + self.log.replace("(1/1) ", "")
+        )
+        self.verify()
+
+    def test_package_and_case_names_remain_exact_in_both_formats(self):
+        for counter in ("", "(1/1) "):
+            for names in (
+                "fixture-owner-other case",
+                "fixture-owner case_other",
+                "fixture-owner other_case",
+                "fixture-owner::other-binary case",
+            ):
+                with self.subTest(counter=counter, names=names):
+                    self.write_log(
+                        f"PASS [0.001s] {counter}{names}\n"
+                        "Summary [0.1s] 1 test run: 1 passed, 0 skipped\n"
+                    )
+                    with self.assertRaises(ValueError):
+                        self.verify()
+
+    def test_nested_success_cannot_replace_required_runner_pass(self):
+        self.write_log(
+            "test case ... ok\n"
+            "test result: ok. 1 passed; 0 failed; 0 ignored;\n"
+            "Summary [0.1s] 1 test run: 1 passed, 0 skipped\n"
+        )
+        with self.assertRaises(ValueError):
+            self.verify()
+
+    def test_terminal_runner_failure_overrides_nested_success(self):
+        for nested in (
+            "test result: ok. 1 passed; 0 failed; 0 ignored;\n",
+            "Summary [0.001s] 1 test run: 1 passed, 0 skipped\n",
+        ):
+            with self.subTest(nested=nested):
+                self.write_log(
+                    nested
+                    + self.log.replace("(1/1) ", "")
+                    + "Summary [0.2s] 2 tests run: 1 passed, 1 timed out, 0 skipped\n"
+                )
+                with self.assertRaises(ValueError):
+                    self.verify()
+
     def test_rejects_every_nonpassing_execution_state(self):
         for key, value in (
-            ("status", "running"), ("exit_code", 100), ("command_exit_code", None),
-            ("timed_out", True), ("output_limit_exceeded", True),
-            ("observed_failed_tests", 1), ("command", ["true"]),
+            ("status", "running"),
+            ("exit_code", 100),
+            ("command_exit_code", None),
+            ("timed_out", True),
+            ("output_limit_exceeded", True),
+            ("observed_failed_tests", 1),
+            ("command", ["true"]),
             ("tested_sha", "d" * 40),
         ):
             with self.subTest(field=key):
@@ -76,7 +181,11 @@ class ReceiptTests(unittest.TestCase):
                 self.record[key] = previous
 
     def test_rejects_tree_or_parent_changes_and_dirty_source(self):
-        for field, replacement in (("tree", "d" * 40), ("parents", []), ("dirty", True)):
+        for field, replacement in (
+            ("tree", "d" * 40),
+            ("parents", []),
+            ("dirty", True),
+        ):
             with self.subTest(field=field):
                 original = self.record["after"][field]
                 self.record["after"][field] = replacement
@@ -163,8 +272,11 @@ class RequiredGateTests(unittest.TestCase):
             env.update({key.upper(): "false" for key in select([])})
             env["CHAT_OWNER"] = selected
             policy = subprocess.run(
-                [sys.executable, "-c", textwrap.dedent(inline)], env=env, text=True,
-                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                [sys.executable, "-c", textwrap.dedent(inline)],
+                env=env,
+                text=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
             )
             if selected not in {"true", "false"}:
                 self.assertNotEqual(policy.returncode, 0)
@@ -174,7 +286,11 @@ class RequiredGateTests(unittest.TestCase):
             env.update(
                 NEEDS=json.dumps(
                     {
-                        name: {"result": "skipped" if name == "hepta-chat-owner" else "success"}
+                        name: {
+                            "result": "skipped"
+                            if name == "hepta-chat-owner"
+                            else "success"
+                        }
                         for name in dependencies
                     }
                 ),
@@ -183,7 +299,10 @@ class RequiredGateTests(unittest.TestCase):
             )
             result = subprocess.run(
                 [sys.executable, str(root / ".github/scripts/check_ci_results.py")],
-                env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                env=env,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
             )
             self.assertEqual(result.returncode == 0, selected == "false", result.stdout)
 
