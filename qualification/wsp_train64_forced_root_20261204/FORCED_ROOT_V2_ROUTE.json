@@ -1,0 +1,10 @@
+{
+  "old_job_id": "1a2436b6115-e37d-c17e",
+  "old_request_digest": "7c996f6b9eae7889d8e7241b90d49ae72ea2807959bd673fd65cf426dcb23e0e",
+  "old_staging_script": "import pathlib,hashlib,base64,json,io,tarfile,datetime,os,sys\nos.umask(0o077)\nb=base64.b64decode(sys.stdin.read(),validate=True);assert len(b)==5252 and hashlib.sha256(b).hexdigest()=='73235da80c118089ab5b97717413926e4d19609d35c24af14fa344c918312d11'\nr=pathlib.Path('/home/qian-qi/.local/state/wsp-train64-forced-root-20261204-v1');r.mkdir(mode=0o700,exist_ok=False)\nwith tarfile.open(fileobj=io.BytesIO(b),mode='r:xz') as t:\n for m in t.getmembers():\n  assert m.isfile() and m.name in ['FORCED_ROOT_PLAN.md','forced_root.py']\n  with (r/m.name).open('xb') as f:f.write(t.extractfile(m).read())\ndef pin(p):\n b=p.read_bytes();return {'path':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}\nn=pathlib.Path('/home/qian-qi/.local/state/wsp-train64-native-domain-20261204-v1');old=json.loads((n/'PLAN.json').read_text());inputs=old['inputs']+old['sources'];inputs.extend(pin(n/x) for x in ['PLAN.json','output/RESULT.json'])\nseen=set();inputs=[x for x in inputs if not (x['path'] in seen or seen.add(x['path']))]\nfor e in inputs:assert pin(pathlib.Path(e['path']))==e\nplan={'schema':'hepta.train64.forced-root-plan.v1','created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':[pin(r/x) for x in ['FORCED_ROOT_PLAN.md','forced_root.py']],'inputs':inputs,'limits':{'cpu_seconds':90,'wall_seconds':120,'memory_bytes':1073741824,'threads':1,'optimizer_calls':1},'model_calls':0,'new_draws':0,'fresh64_accessed':False}\n(r/'PLAN.json').write_text(json.dumps(plan,sort_keys=True,indent=2)+'\\n');print(json.dumps({'status':'FROZEN','plan':pin(r/'PLAN.json'),'input_files':len(inputs)}))\n",
+  "old_archive_sha256": "73235da80c118089ab5b97717413926e4d19609d35c24af14fa344c918312d11",
+  "old_staging_root": "/home/qian-qi/.local/state/wsp-train64-forced-root-20261204-v1",
+  "new_science_root": "/home/qian-qi/.local/state/wsp-train64-forced-root-science-20261204-v2",
+  "historical_launch_unknown_preserved": true,
+  "scientific_execution_previously_dispatched": false
+}
