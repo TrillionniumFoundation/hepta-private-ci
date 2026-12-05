@@ -49,13 +49,22 @@ fn pending_migration_requires_valid_readback_and_never_reexecutes_after_lost_ack
         fail_observe_once: Some(CellSplitStepV1::StateMigration),
         ..Default::default()
     };
-    assert_eq!(owner.drive(&mut owners), Err(CellSplitErrorV1::Indeterminate));
+    assert_eq!(
+        owner.drive(&mut owners),
+        Err(CellSplitErrorV1::Indeterminate)
+    );
     assert_eq!(owner.progress().accepted_steps, 1);
     assert!(!owner.progress().completed);
-    let attempts = vec![CellSplitStepV1::ArtifactCas, CellSplitStepV1::StateMigration];
+    let attempts = vec![
+        CellSplitStepV1::ArtifactCas,
+        CellSplitStepV1::StateMigration,
+    ];
     assert_eq!(owners.attempts, attempts);
     let anchor = owner.anchor();
-    assert_eq!(owners.anchors.get(&anchor.sequence), Some(&anchor.head_digest));
+    assert_eq!(
+        owners.anchors.get(&anchor.sequence),
+        Some(&anchor.head_digest)
+    );
     drop(owner);
 
     let mut recovered =
@@ -79,16 +88,26 @@ fn pending_migration_requires_valid_readback_and_never_reexecutes_after_lost_ack
     owners
         .actual
         .insert(CellSplitStepV1::StateMigration as u8, wrong_readback);
-    assert_eq!(recovered.drive(&mut owners), Err(CellSplitErrorV1::Conflict));
+    assert_eq!(
+        recovered.drive(&mut owners),
+        Err(CellSplitErrorV1::Conflict)
+    );
     assert_eq!(owners.attempts, attempts);
     assert_eq!(recovered.progress().accepted_steps, 1);
     assert!(!recovered.progress().completed);
     assert_eq!(recovered.anchor(), anchor);
 
-    owners.actual.insert(CellSplitStepV1::StateMigration as u8, authentic);
+    owners
+        .actual
+        .insert(CellSplitStepV1::StateMigration as u8, authentic);
     owners.install(&p, CellSplitStepV1::IndependentSelection);
     owners.install(&p, CellSplitStepV1::FinalUseReady);
-    assert!(recovered.drive(&mut owners).expect("verified readback").completed);
+    assert!(
+        recovered
+            .drive(&mut owners)
+            .expect("verified readback")
+            .completed
+    );
     assert_eq!(
         owners.attempts,
         vec![
