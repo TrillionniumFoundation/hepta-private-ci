@@ -159,11 +159,8 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         file.write_all(&[0_u8, 0_u8])?;
         file.sync_data()?;
         drop(file);
-        let recovered = NeuronMetricsGroupCommitWriterV1::open(
-            metrics_file.reopen()?,
-            scope,
-            generation,
-        )?;
+        let recovered =
+            NeuronMetricsGroupCommitWriterV1::open(metrics_file.reopen()?, scope, generation)?;
         let recovered_count = recovered.recorded_sequence();
         let tail_recovered = recovered.recovered_partial_tail();
         if !tail_recovered || recovered_count != commits {
