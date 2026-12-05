@@ -25,11 +25,15 @@ fn owner(maximum_payload_bytes: usize) -> NativeTurnObservationOwnerV1 {
 }
 
 fn pending() -> (PendingNativeTurn, NativeRunOutput) {
+    pending_with_text("bounded fixture input", "fixture observed output")
+}
+
+fn pending_with_text(input_text: &str, output_text: &str) -> (PendingNativeTurn, NativeRunOutput) {
     let params = TurnStartParams {
         thread_id: "thread-a".into(),
         client_user_message_id: Some("message-a".into()),
         input: vec![UserInput::Text {
-            text: "bounded fixture input".into(),
+            text: input_text.into(),
             text_elements: vec![],
         }],
         ..Default::default()
@@ -48,7 +52,7 @@ fn pending() -> (PendingNativeTurn, NativeRunOutput) {
     let mut output = output();
     assert!(observe_event(&mut output, &event, &binding).unwrap());
     output.owner_authority = NativeOwnerAuthority::ObservedReady;
-    output.output = "fixture observed output".into();
+    output.output = output_text.into();
     (
         PendingNativeTurn {
             payload,
@@ -57,6 +61,17 @@ fn pending() -> (PendingNativeTurn, NativeRunOutput) {
         },
         output,
     )
+}
+
+// Shared authored transport fixture; production integration uses the actual
+// captured object from real_agentd_worker_accepts_fresh_context below instead.
+pub(super) fn captured_turn(input_text: &str, output_text: &str) -> NativeObservedTurnV1 {
+    let available = owner(/*maximum_payload_bytes*/ 1024 * 1024);
+    let (pending, output) = pending_with_text(input_text, output_text);
+    available
+        .publish(&config(), "message-a", pending, &output)
+        .unwrap();
+    available.take("message-a").unwrap().unwrap()
 }
 
 #[test]

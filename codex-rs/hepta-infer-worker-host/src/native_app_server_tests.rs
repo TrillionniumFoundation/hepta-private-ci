@@ -621,6 +621,10 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
             .as_str()
     );
 
+    // Reuse this exact physical capture; the helper only writes test Memory
+    // and performs current Replay reads, without another provider request.
+    memory_tests::assert_capture_memory_round_trip(&captured).await?;
+
     assert_eq!(
         response_mock.requests().len(),
         1,
@@ -946,3 +950,6 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
 
 #[path = "native_turn_capture_tests.rs"]
 mod capture_tests;
+
+#[path = "native_turn_memory_tests.rs"]
+mod memory_tests;
