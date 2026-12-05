@@ -4,11 +4,19 @@ use codex_protocol::models::FunctionCallOutputContentItem;
 pub use codex_utils_string::approx_bytes_for_tokens;
 pub use codex_utils_string::approx_token_count;
 pub use codex_utils_string::approx_tokens_from_byte_count;
+#[cfg(not(feature = "hia-native"))]
 use codex_utils_string::truncate_middle_chars;
+#[cfg(not(feature = "hia-native"))]
 use codex_utils_string::truncate_middle_with_token_budget;
 
 pub use codex_protocol::protocol::TruncationPolicy;
 
+#[cfg(feature = "hia-native")]
+pub fn formatted_truncate_text(content: &str, policy: TruncationPolicy) -> String {
+    hia_native_text::formatted_truncate_text(content, policy)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn formatted_truncate_text(content: &str, policy: TruncationPolicy) -> String {
     if content.len() <= policy.byte_budget() {
         return content.to_string();
@@ -22,6 +30,12 @@ pub fn formatted_truncate_text(content: &str, policy: TruncationPolicy) -> Strin
     )
 }
 
+#[cfg(feature = "hia-native")]
+pub fn truncate_text(content: &str, policy: TruncationPolicy) -> String {
+    hia_native_text::truncate_text(content, policy)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn truncate_text(content: &str, policy: TruncationPolicy) -> String {
     match policy {
         TruncationPolicy::Bytes(bytes) => truncate_middle_chars(content, bytes),
@@ -29,6 +43,15 @@ pub fn truncate_text(content: &str, policy: TruncationPolicy) -> String {
     }
 }
 
+#[cfg(feature = "hia-native")]
+pub fn formatted_truncate_text_content_items_with_policy(
+    items: &[FunctionCallOutputContentItem],
+    policy: TruncationPolicy,
+) -> (Vec<FunctionCallOutputContentItem>, Option<usize>) {
+    hia_native_text::formatted_items(items, policy)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn formatted_truncate_text_content_items_with_policy(
     items: &[FunctionCallOutputContentItem],
     policy: TruncationPolicy,
@@ -182,6 +205,12 @@ pub fn truncate_function_output_items_with_policy(
     out
 }
 
+#[cfg(feature = "hia-native")]
+pub fn approx_tokens_from_byte_count_i64(bytes: i64) -> i64 {
+    hia_native_text::approx_tokens_from_byte_count_i64(bytes)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn approx_tokens_from_byte_count_i64(bytes: i64) -> i64 {
     if bytes <= 0 {
         return 0;
@@ -199,3 +228,9 @@ mod output_item_budget_tests;
 
 #[cfg(test)]
 mod truncate_tests;
+
+#[cfg(feature = "hia-native")]
+mod hia_native_text;
+
+#[cfg(feature = "hia-native")]
+mod hia_native_text_wire;

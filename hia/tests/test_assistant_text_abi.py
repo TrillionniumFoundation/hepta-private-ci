@@ -214,7 +214,7 @@ def original_replay(args, directory, authority, corpus, observer, report):
     for label, root, native in (("original", snapshot, False), ("native", source, True)):
         rust = work / (label + ".rs")
         rust.write_text(prefix(root, source, include_stream_helpers=(
-            args.build_profile == "full-native39")) + observer)
+            args.build_profile in ("full-native39", "full-native40"))) + observer)
         binary = work / label
         command = [rustc, "--edition=2024", "--crate-name", "assistant_observer",
                    "-Awarnings", "-C", "opt-level=1", str(rust), "-o", str(binary)]
@@ -224,7 +224,7 @@ def original_replay(args, directory, authority, corpus, observer, report):
                 "assistant_text", "citation_stream_parser",
                 "proposed_plan_parser", "inline_hidden_tag",
             ]
-            if args.build_profile == "full-native39":
+            if args.build_profile in ("full-native39", "full-native40"):
                 native_modules.append("stream_text_helpers")
             for module in native_modules:
                 command += ["-l", "static=codex_hia_" + module]
@@ -262,6 +262,7 @@ def verify(args, report):
     verified, count = {
         "full-native38": ("full38_manifest_verified", 38),
         "full-native39": ("full39_manifest_verified", 39),
+        "full-native40": ("full40_manifest_verified", 40),
     }[args.build_profile]
     require(report["native_build"][verified] is True
             and report["native_build"]["module_count"] == count,
@@ -292,7 +293,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--library-dir", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
-    parser.add_argument("--build-profile", choices=["full-native38", "full-native39"], default="full-native38")
+    parser.add_argument("--build-profile", choices=["full-native38", "full-native39", "full-native40"], default="full-native38")
     parser.add_argument("--rustc", default=os.environ.get("RUSTC", "rustc"))
     args = parser.parse_args()
     args.report = args.report.resolve()

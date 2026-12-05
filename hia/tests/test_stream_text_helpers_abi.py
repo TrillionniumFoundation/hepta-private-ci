@@ -105,9 +105,13 @@ def verify(args, report):
     directory = args.library_dir.resolve(strict=True)
     native_inputs(directory / "network_host.so", ROOT / "hia/network_host.hepta",
                   args.build_profile, report)
-    require(report["native_build"]["full39_manifest_verified"] is True
-            and report["native_build"]["module_count"] == 39,
-            "stream helper ABI requires the complete native39 build")
+    verified, count = {
+        "full-native39": ("full39_manifest_verified", 39),
+        "full-native40": ("full40_manifest_verified", 40),
+    }[args.build_profile]
+    require(report["native_build"][verified] is True
+            and report["native_build"]["module_count"] == count,
+            "stream helper ABI requires the requested complete native build")
     bind(Path(__file__), report)
     bind(ROOT / "hia/tests/test_assistant_text_abi.py", report)
     contract = json.loads(bind(ROOT / "hia/stream_text_helpers_buffer_contract.json", report))
@@ -134,7 +138,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--library-dir", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
-    parser.add_argument("--build-profile", choices=["full-native39"], default="full-native39")
+    parser.add_argument("--build-profile", choices=["full-native39", "full-native40"], default="full-native39")
     parser.add_argument("--rustc", default=os.environ.get("RUSTC", "rustc"))
     args = parser.parse_args()
     args.report = args.report.resolve()
