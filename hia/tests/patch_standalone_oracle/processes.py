@@ -10,6 +10,7 @@ import stat
 import subprocess
 import time
 
+from file_update_oracle import historical_prerequisite as custody
 from .abi_admission import require
 from .process_corpus import categories
 from .process_corpus import CASE_COUNT
@@ -159,11 +160,14 @@ def validate_mode_case(case, observation):
             "the complete original environment-selection fixture did not distinguish exact Unicode 1")
 
 
-def run(binaries, output):
+def run(binaries, output, *, baseline="original", candidate="native"):
+    require((baseline, candidate) in {("original", "native"), ("historical_original", "current_original")}
+            and set(binaries) == {baseline, candidate}, "unknown complete-program comparison domain")
     require(not output.exists(), "process observations require a new external directory")
     output.mkdir(parents=True)
     cases = matrix()
     save(output / "cases.json", cases)
+    summary_evidence = custody.freeze_paths([output / "cases.json"])
     report = {"schema": "codex.hia.patch-standalone-process-observations.v1", "passed": False,
               "case_count": len(cases), "categories": categories(cases), "compared_pairs": 0,
               "actual_processes": 0, "launch_attempts": 0, "observed_terminal_processes": 0,
@@ -174,21 +178,22 @@ def run(binaries, output):
               "stdout_write_syscall_trace_qualified": False,
               "runtime_initialization_failure_qualified": False,
               "stdout_flush_failure_qualified": False,
-              "runtime_shutdown_and_cancellation_qualified": False}
+              "runtime_shutdown_and_cancellation_qualified": False,
+              "baseline": baseline, "candidate": candidate}
     codes = Counter()
     try:
         for case in cases:
             folder = output / ("case-" + str(case["id"]).zfill(4))
             folder.mkdir()
             fixture = folder / "fixture"
-            original = run_one(binaries["original"], case, fixture, folder, "original", report)
+            original = run_one(binaries[baseline], case, fixture, folder, baseline, report)
             validate_mode_case(case, original)
             # The same absolute fixture path and exact initial content are used
             # for both binaries. Its complete original after-state was saved.
             require(fixture.parent == folder and fixture.name == "fixture" and not fixture.is_symlink(),
                     "refuse cleanup outside this exact newly owned fixture")
             shutil.rmtree(fixture)
-            native = run_one(binaries["native"], case, fixture, folder, "native", report)
+            native = run_one(binaries[candidate], case, fixture, folder, candidate, report)
             validate_mode_case(case, native)
             left, right = comparable(original), comparable(native)
             if left != right:
@@ -197,15 +202,19 @@ def run(binaries, output):
             report["compared_pairs"] += 1
             codes[str(original["returncode"])] += 1
             report["cases"].append({"id": case["id"], "returncode": original["returncode"],
-                "original_record": str(folder / "original.json"), "native_record": str(folder / "native.json"),
-                "original_record_sha256": digest((folder / "original.json").read_bytes()),
-                "native_record_sha256": digest((folder / "native.json").read_bytes()),
-                "exact_comparable_sha256": digest(json.dumps(left, sort_keys=True).encode())})
+                baseline + "_record": str(folder / (baseline + ".json")),
+                candidate + "_record": str(folder / (candidate + ".json")),
+                baseline + "_record_sha256": digest((folder / (baseline + ".json")).read_bytes()),
+                candidate + "_record_sha256": digest((folder / (candidate + ".json")).read_bytes()),
+                "exact_comparable_sha256": digest(json.dumps(left, sort_keys=True).encode()),
+                "retained_evidence": custody.freeze_case(folder, excluded=("fixture",))})
         require(report["compared_pairs"] == CASE_COUNT and report["actual_processes"] == 2 * CASE_COUNT,
                 "the fixed whole-process corpus is incomplete")
         require(report["launch_attempts"] == report["observed_terminal_processes"] == 2 * CASE_COUNT,
                 "the fixed whole-process launches or terminal statuses are incomplete")
         require(all(str(code) in codes for code in (0, 1, 2)), "required success and error exits were not exercised")
+        report["retained_summary_evidence"] = summary_evidence
+        verify_evidence(report)
         report["passed"] = True
     except Exception as error:
         report["error"] = type(error).__name__ + ": " + str(error)
@@ -214,3 +223,12 @@ def run(binaries, output):
         report["observed_returncodes"] = dict(codes)
         save(output / "report.json", report)
     return report
+
+
+def verify_evidence(report):
+    for row in report["cases"]:
+        custody.recheck_case(row["retained_evidence"])
+        observed = json.loads(Path(row[report["candidate"] + "_record"]).read_bytes())
+        require(tree(Path(row["retained_evidence"]["root"]) / "fixture") == observed["after_tree"],
+                "a retained complete-program fixture changed after observation")
+    custody.recheck_paths(report["retained_summary_evidence"])

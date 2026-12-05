@@ -1062,6 +1062,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B codex/hia/tests/test_native_patch_standalone_caller.py \
+            --dependency-domain current-lock-20261205 \
             --producer "$GITHUB_WORKSPACE/codex" \
             --library-dir "$RUNNER_TEMP/hia-native" \
             --effects-report "$RUNNER_TEMP/hia-patch-effects-caller.json" \
@@ -1076,6 +1077,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B codex/hia/tests/test_native_patch_application_caller.py \
+            --dependency-domain current-lock-20261205 \
             --producer "$GITHUB_WORKSPACE/codex" \
             --library-dir "$RUNNER_TEMP/hia-native" \
             --effects-report "$RUNNER_TEMP/hia-patch-effects-caller.json" \
@@ -1089,6 +1091,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B codex/hia/tests/test_native_patch_summary_caller.py \
+            --dependency-domain current-lock-20261205 \
             --producer "$GITHUB_WORKSPACE/codex" \
             --library-dir "$RUNNER_TEMP/hia-native" \
             --effects-report "$RUNNER_TEMP/hia-patch-effects-caller.json" \
