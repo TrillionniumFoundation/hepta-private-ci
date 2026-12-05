@@ -167,3 +167,7 @@ impl ReferenceBackendBatchV1 {
         ))
     }
 }
+
+#[cfg(test)]
+#[path = "bound_tests.rs"]
+mod tests;
