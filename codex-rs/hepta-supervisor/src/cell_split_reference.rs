@@ -8,7 +8,6 @@
 //! This retained file/descriptor qualification is limited to Unix hosts.
 //! The original CanonicalOwnerRequired guard and DENY_ALL receipts are retained.
 
-
 use std::error::Error as StdError;
 use std::fmt;
 use std::fs;

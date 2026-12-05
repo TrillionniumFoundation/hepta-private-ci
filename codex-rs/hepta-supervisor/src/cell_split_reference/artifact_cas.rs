@@ -48,7 +48,7 @@ impl FileCellSplitArtifactCasV1 {
                 // name. Never follow that symlink on the idempotent retry
                 // path: a mutable CAS directory must not redirect a
                 // content-addressed read to an arbitrary host file.
-                let (mut file, existing) = read_existing_cas_object(&path)?;
+                let (file, existing) = read_existing_cas_object(&path)?;
                 if existing != bytes {
                     return Err(CellSplitExecutionErrorV1::ArtifactDigestMismatch);
                 }
@@ -140,7 +140,7 @@ impl FileCellSplitArtifactCasV1 {
                         }
                         Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {
                             let _ = fs::remove_file(temporary);
-                            let (mut existing_file, existing) = read_existing_cas_object(path)?;
+                            let (existing_file, existing) = read_existing_cas_object(path)?;
                             if existing != bytes {
                                 return Err(CellSplitExecutionErrorV1::ArtifactDigestMismatch);
                             }
@@ -156,7 +156,7 @@ impl FileCellSplitArtifactCasV1 {
                 }
                 Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {
                     match read_existing_cas_object(temporary) {
-                        Ok((mut temporary_file, existing)) if existing == bytes => {
+                        Ok((temporary_file, existing)) if existing == bytes => {
                             temporary_file.sync_all()?;
                             drop(temporary_file);
                             match fs::hard_link(temporary, path) {
@@ -167,8 +167,7 @@ impl FileCellSplitArtifactCasV1 {
                                 }
                                 Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {
                                     let _ = fs::remove_file(temporary);
-                                    let (mut existing_file, existing) =
-                                        read_existing_cas_object(path)?;
+                                    let (existing_file, existing) = read_existing_cas_object(path)?;
                                     if existing != bytes {
                                         return Err(
                                             CellSplitExecutionErrorV1::ArtifactDigestMismatch,
@@ -206,11 +205,11 @@ fn open_existing_cas_object(path: &Path) -> Result<File, CellSplitExecutionError
     {
         use std::os::unix::fs::OpenOptionsExt;
 
-        return OpenOptions::new()
+        OpenOptions::new()
             .read(true)
             .custom_flags(libc::O_NOFOLLOW)
             .open(path)
-            .map_err(CellSplitExecutionErrorV1::from);
+            .map_err(CellSplitExecutionErrorV1::from)
     }
 
     #[cfg(not(unix))]
@@ -241,4 +240,3 @@ fn read_existing_cas_object(path: &Path) -> Result<(File, Vec<u8>), CellSplitExe
     }
     Ok((file, bytes))
 }
-

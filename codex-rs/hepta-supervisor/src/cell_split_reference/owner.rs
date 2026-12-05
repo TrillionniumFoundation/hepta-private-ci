@@ -331,12 +331,12 @@ impl CellSplitExecutionOwnerV1 {
                 to: CellSplitPhaseV1::RoutePublished,
             });
         }
-        if let Some(expected) = self.migration_receipt_digest {
-            if expected != migration_digest {
-                return Err(CellSplitExecutionErrorV1::InvalidReceipt(
-                    "replayed state migration",
-                ));
-            }
+        if let Some(expected) = self.migration_receipt_digest
+            && expected != migration_digest
+        {
+            return Err(CellSplitExecutionErrorV1::InvalidReceipt(
+                "replayed state migration",
+            ));
         }
         if self.phase == CellSplitPhaseV1::StateMigrated {
             self.last_migration = Some(migration.clone());
@@ -420,4 +420,3 @@ impl CellSplitMigrationReceiptV1 {
         Ok(self.digest())
     }
 }
-

@@ -424,4 +424,3 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
     bytes.extend_from_slice(&(raw.len() as u32).to_be_bytes());
     bytes.extend_from_slice(raw);
 }
-

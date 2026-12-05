@@ -37,4 +37,3 @@ pub trait CellSplitGenerationFenceOwnerV1 {
         route: &CellSplitRouteCutoverReceiptV1,
     ) -> Result<CellSplitGenerationFenceReceiptV1, CellSplitExecutionErrorV1>;
 }
-

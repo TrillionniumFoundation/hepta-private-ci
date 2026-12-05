@@ -46,5 +46,8 @@ fn complete_staging_recovery_publishes_exact_bytes_and_removes_staging() {
             .unwrap_or_else(|error| panic!("published object: {error:?}")),
         bytes.to_vec()
     );
-    assert!(!temporary.exists(), "published staging must be removed before success");
+    assert!(
+        !temporary.exists(),
+        "published staging must be removed before success"
+    );
 }
