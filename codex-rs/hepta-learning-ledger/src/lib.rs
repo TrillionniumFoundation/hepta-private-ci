@@ -18,6 +18,10 @@ mod durable;
 mod durable_codec;
 mod durable_lock;
 mod error;
+mod input_reservation;
+#[cfg(test)]
+#[path = "input_reservation_tests.rs"]
+mod input_reservation_tests;
 mod journal;
 mod ledger;
 mod model;
@@ -85,6 +89,8 @@ pub use durable::LedgerAnchor;
 pub use durable::LedgerRecovery;
 pub use durable::inspect_ledger;
 pub use error::LedgerError;
+pub use input_reservation::AuthenticatedInputReservationRecordV1;
+pub use input_reservation::InputReservationContextV1;
 pub use journal::DurableLearningJournal;
 pub use ledger::LearningLedger;
 pub use model::AppendDisposition;
