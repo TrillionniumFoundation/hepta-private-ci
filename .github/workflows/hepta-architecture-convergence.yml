@@ -197,6 +197,8 @@ jobs:
           set -euo pipefail
           # Cell Split uses mock ports here; this does not qualify production effects.
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-journal-recovery.json" --minimum-tests 22 -- just test --locked -p codex-hepta-agentd --lib -E 'test(cell_split_owner::tests::)'
+          # The historical Supervisor file/descriptor reference is Unix-only and non-authorizing.
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-supervisor-reference.json" --minimum-tests 14 -- just test --locked -p codex-hepta-supervisor --lib -E 'test(cell_split_reference::tests::)'
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/scope-lane-incremental-wal.json" --minimum-tests 6 -- just test --locked -p codex-hepta-control-plane --lib -E 'test(scope_lane_wal::tests::)'
       - name: Module lifecycle generations and migration rollback
         if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.lifecycle == 'true'
