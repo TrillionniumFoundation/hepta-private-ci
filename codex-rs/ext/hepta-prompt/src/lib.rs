@@ -27,6 +27,8 @@ use codex_extension_api::ExtensionFuture;
 use codex_extension_api::ExtensionRegistryBuilder;
 use codex_extension_api::ModelProviderAttemptLease;
 use codex_extension_api::ModelProviderInvocationInput;
+use codex_extension_api::ModelProviderOutputBatch;
+use codex_extension_api::ModelProviderOutputDecision;
 use codex_extension_api::ModelProviderPolicyContributor;
 use codex_extension_api::ModelProviderPolicyDecision;
 use codex_extension_api::ModelProviderPolicyError;
@@ -705,7 +707,8 @@ impl ModelProviderPolicyContributor for PromptRuntimeExtension {
             })?;
             Ok(ModelProviderPolicyDecision::Allow {
                 lease: Box::new(PromptRuntimeAttemptLease {
-                    host: self.host.clone(),
+                    extension: self.clone(),
+                    turn_state: state,
                     attachment,
                     thread_id: input.thread_id.to_owned(),
                     turn_id: input.turn_id.to_owned(),
@@ -713,6 +716,7 @@ impl ModelProviderPolicyContributor for PromptRuntimeExtension {
                     request_binding_id: input.request_binding_id.to_owned(),
                     provider_request_digest,
                     dispatch_unix_ms,
+                    last_output_sequence: 0,
                 }),
             })
         })
@@ -731,7 +735,8 @@ impl ModelProviderAttemptLease for PromptRuntimeNoopLease {
 }
 
 struct PromptRuntimeAttemptLease {
-    host: PromptRuntimeHost,
+    extension: PromptRuntimeExtension,
+    turn_state: Arc<PromptRuntimeTurnState>,
     attachment: PromptRuntimeAttachmentV1,
     thread_id: String,
     turn_id: String,
@@ -739,9 +744,19 @@ struct PromptRuntimeAttemptLease {
     request_binding_id: String,
     provider_request_digest: Digest32,
     dispatch_unix_ms: u64,
+    last_output_sequence: u64,
 }
 
+mod output_authorization;
+
 impl ModelProviderAttemptLease for PromptRuntimeAttemptLease {
+    fn authorize_output<'a>(
+        &'a mut self,
+        batch: ModelProviderOutputBatch,
+    ) -> ModelProviderPolicyFuture<'a, ModelProviderOutputDecision> {
+        Box::pin(self.authorize_current_output(batch))
+    }
+
     fn finish(
         self: Box<Self>,
         terminal: ModelProviderTerminal,
@@ -771,7 +786,7 @@ impl ModelProviderAttemptLease for PromptRuntimeAttemptLease {
                 observed_unix_ms,
             };
             record.validate().map_err(runtime_policy_error)?;
-            self.host.record(record).await.map_err(|error| {
+            self.extension.host.record(record).await.map_err(|error| {
                 ModelProviderPolicyError::new(
                     error.reason_code().to_owned(),
                     error.detail().to_owned(),

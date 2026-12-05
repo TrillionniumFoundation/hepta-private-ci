@@ -1,5 +1,8 @@
 use super::*;
 
+#[path = "output_authorization_tests.rs"]
+mod output_authorization_tests;
+
 use std::sync::Arc;
 use std::sync::Mutex as StdMutex;
 

@@ -9,6 +9,7 @@
 mod admission;
 mod delivery;
 mod durable;
+mod governance;
 mod protocol;
 mod v2;
 
@@ -37,6 +38,13 @@ pub use delivery::MAX_REALIZATION_PAYLOAD_BYTES;
 pub use delivery::RealizationDeliveryV2;
 pub use durable::DurablePromptRegistry;
 pub use durable::DurableRegistryError;
+pub use governance::AUTHORITY_FENCE_VERSION_V1;
+pub use governance::AuthorityFenceV1;
+pub use governance::GovernanceError;
+pub use governance::PhysicalDisposalStateV1;
+pub use governance::RETENTION_POLICY_VERSION_V1;
+pub use governance::RetentionDecisionV1;
+pub use governance::RetentionPolicyV1;
 pub use protocol::PromptFactorV1;
 pub use protocol::PromptRealizationV1;
 pub use protocol::ProtocolCodecError;
