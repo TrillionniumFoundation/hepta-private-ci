@@ -14,6 +14,9 @@
 /// Compatibility exports for the MatrixDurableStore-owned dispatch ledger.
 pub mod send_observer;
 
+/// Scoped ordinary App Server conversations through the same Agentd ingress.
+pub mod chat;
+
 mod config;
 mod control;
 mod final_use;
@@ -704,6 +707,13 @@ pub struct ConnectedMatrixAppServer {
 pub async fn connect_via_agentd(
     args: MatrixAgentdConnectArgs,
 ) -> Result<ConnectedMatrixAppServer, MatrixBridgeError> {
+    connect_agent_session(args, "hepta-matrixd").await
+}
+
+async fn connect_agent_session(
+    args: MatrixAgentdConnectArgs,
+    client_name: &'static str,
+) -> Result<ConnectedMatrixAppServer, MatrixBridgeError> {
     if args.client_version.is_empty()
         || args.command_channel_capacity == 0
         || args.event_channel_capacity == 0
@@ -734,7 +744,7 @@ pub async fn connect_via_agentd(
     let client = RemoteAppServerClient::connect_with_bounded_events(
         RemoteAppServerConnectArgs {
             endpoint: RemoteAppServerEndpoint::UnixSocket { socket_path },
-            client_name: "hepta-matrixd".to_string(),
+            client_name: client_name.to_string(),
             client_version: args.client_version,
             experimental_api: true,
             mcp_server_openai_form_elicitation: false,
