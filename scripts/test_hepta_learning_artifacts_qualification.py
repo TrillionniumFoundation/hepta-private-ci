@@ -340,13 +340,27 @@ class LearningReceiptTests(unittest.TestCase):
         self.git("commit", "-qm", "actual Python execution recorder fixture")
         self.bind_context()
 
+    def run_python_fixture(self, output):
+        actual_run = subprocess.run
+
+        def retain_nested_output(*args, **kwargs):
+            # The recorder retains the child's full log. Do not echo its nested
+            # unittest summary as if it were another test in this outer suite.
+            if not kwargs.get("capture_output"):
+                kwargs.setdefault("stdout", subprocess.PIPE)
+                kwargs.setdefault("stderr", subprocess.STDOUT)
+            return actual_run(*args, **kwargs)
+
+        with patch.object(qualification.subprocess, "run", side_effect=retain_nested_output):
+            return qualification.run(self.root, output, self.context)
+
     def test_actual_harmless_python_execution_binds_source_and_complete_log(self):
         self.install_actual_recorder()
         code = "import unittest; exec('class Fixture(unittest.TestCase):\\n def test_actual_assertion(self): self.assertEqual(2+2,4)'); unittest.main()"
         spec = qualification.CommandSpec("fixture-python", (sys.executable, "-c", code), 30, 1)
         output = self.root.parent / "actual-python/qualification.json"
         with patch.object(qualification, "command_plan", return_value=(spec,)):
-            self.assertEqual(qualification.run(self.root, output, self.context), 0)
+            self.assertEqual(self.run_python_fixture(output), 0)
             qualification.verify_receipt(self.root, output, self.context)
         value = json.loads(output.read_text())
         record = json.loads((output.parent / value["commands"][0]["record"]["path"]).read_text())
@@ -364,7 +378,7 @@ class LearningReceiptTests(unittest.TestCase):
         )
         output = self.root.parent / "actual-zero/qualification.json"
         with patch.object(qualification, "command_plan", return_value=plan):
-            self.assertEqual(qualification.run(self.root, output, self.context), 1)
+            self.assertEqual(self.run_python_fixture(output), 1)
             with self.assertRaises(EvidenceError):
                 qualification.verify_receipt(self.root, output, self.context)
         value = json.loads(output.read_text())
@@ -379,7 +393,7 @@ class LearningReceiptTests(unittest.TestCase):
         plan = (qualification.CommandSpec("fixture-dirty", (sys.executable, "-c", code), 30),)
         output = self.root.parent / "actual-dirty/qualification.json"
         with patch.object(qualification, "command_plan", return_value=plan):
-            self.assertEqual(qualification.run(self.root, output, self.context), 1)
+            self.assertEqual(self.run_python_fixture(output), 1)
         value = json.loads(output.read_text())
         self.assertEqual(value["status"], "failed")
         self.assertTrue(value["after"]["dirty"])
