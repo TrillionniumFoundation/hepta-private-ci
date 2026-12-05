@@ -6,7 +6,7 @@ Run `python3 verify_archive.py` in this directory. It requires only the standard
 
 ## Actual complete native and independent execution
 
-The executed sources are `execution/run_native_v3.py` and `execution/independent_readback_v3.py`, sealed by `execution/EXECUTION_PLAN_v3.json`. The native reader source is `reader/FORMATTED_SOURCE.tar.gz`; its 16 files are bound by `reader/build_v2/FORMATTED_SOURCE_FREEZE.json`. Original candidate construction, all input files and the pre-format staging are retained in `source_inputs.tar.xz`. **Do not confuse the prepared source inside that original transport with the actual formatted compiled-source archive.**
+The executed sources are `execution/run_native_v3.py` and `execution/independent_readback_v3.py`, sealed by `execution/EXECUTION_PLAN_v3.json`. The native reader source is `reader/FORMATTED_SOURCE.tar.gz`; its 16 files are bound by `reader/build_v2/FORMATTED_SOURCE_FREEZE.json`. Original candidate construction, all input files and the pre-format staging are retained as 116 byte-identical `source_members/` files. `python3 reconstruct_sources.py --output /new/empty/path` restores the original files and, on the qualified compression runtime, the exact historical `source_inputs.tar.xz`. **Do not confuse the prepared source inside that original transport with the actual formatted compiled-source archive.**
 
 Original durable root:
 

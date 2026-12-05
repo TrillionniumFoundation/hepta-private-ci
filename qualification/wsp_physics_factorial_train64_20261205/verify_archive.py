@@ -5,6 +5,8 @@ import gzip
 import hashlib
 import json
 import tarfile
+import io
+import runpy
 
 ROOT = Path(__file__).resolve().parent
 manifest = json.loads((ROOT/'MANIFEST.json').read_text())
@@ -50,11 +52,13 @@ assert hashlib.sha256((ROOT/'execution/EXECUTION_PLAN_v3.json').read_bytes()).he
 assert hashlib.sha256((ROOT/'execution/run_native_v3.py').read_bytes()).hexdigest() == plan['run_native_sha256']
 assert hashlib.sha256((ROOT/'execution/independent_readback_v3.py').read_bytes()).hexdigest() == plan['independent_readback_sha256']
 menu = json.loads((ROOT/'construction/physics_menu.json').read_bytes())
-with tarfile.open(ROOT/'source_inputs.tar.xz', 'r:xz') as archive:
+reconstructed, raw_tar, _, storage_receipt = runpy.run_path(str(ROOT/'reconstruct_sources.py'))['reconstruct']()
+with tarfile.open(fileobj=io.BytesIO(raw_tar), mode='r:') as archive:
     for row in menu['candidates']:
         name = "inputs/TRAINED_MODEL.json" if row["arm"] == "original" else f"proposals/{row['arm']}.json"
         b = archive.extractfile(name).read()
         assert len(b) == row['bytes'] and hashlib.sha256(b).hexdigest() == row['sha256']
 print(json.dumps({'status':'PASS','archived_files':len(manifest['files']),
  'scope':'checksums and exact aggregate arithmetic only; no model or full trace replay',
+ 'source_storage_reconstruction':storage_receipt,
  'native_requests_recorded':128,'candidate_worlds_recorded':256,'new_model_calls':0}, sort_keys=True))
