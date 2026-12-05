@@ -3,7 +3,9 @@
 //! It is not a production execution port and is never installed at startup.
 //!
 //! The historical route-before-fence order is preserved solely as reference
-//! behavior. Production uses the independently authenticated Agentd owner.
+//! behavior. Production requires independently authenticated real owners;
+//! the current Agentd seam has no execution port installed at startup.
+//! This retained file/descriptor qualification is limited to Unix hosts.
 //! The original CanonicalOwnerRequired guard and DENY_ALL receipts are retained.
 
 

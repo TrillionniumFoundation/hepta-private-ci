@@ -3,7 +3,7 @@
 //! The supervisor does not execute turns or forward messages, models, or tokens.
 
 mod authority_signer;
-#[cfg(test)]
+#[cfg(all(test, unix))]
 mod cell_split_reference;
 mod control;
 mod daemon;
