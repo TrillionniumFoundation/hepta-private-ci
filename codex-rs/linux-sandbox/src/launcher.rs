@@ -35,7 +35,9 @@ struct SystemBwrapCapabilities {
     supports_ro_bind_fd: bool,
 }
 
-pub(crate) fn exec_bwrap(mut argv: Vec<String>, preserved_files: Vec<File>) -> ! {
+pub(crate) fn exec_bwrap(mut argv: Vec<String>, mut preserved_files: Vec<File>) -> ! {
+    crate::parent_lifetime::bind_parent_lifetime(&mut argv, &mut preserved_files)
+        .unwrap_or_else(|error| panic!("failed to bind sandbox parent lifetime: {error}"));
     argv.insert(1, "--as-pid-1".to_string());
 
     match preferred_bwrap_launcher() {
