@@ -80,29 +80,28 @@
     "borrowed_buffer_capacity": 1048576,
     "default_build": "Python B0 seed; native HIA B1/B2/B3 fixed point; B3 ELF; namespaced deterministic static archives.",
     "development_build": "--seed-only uses the Python direct machine emitter and does not perform the native compiler generations.",
-    "qualification_status": "source_only_inline_followup_current_tree_pending",
+    "qualification_status": "native38_component_passed_callers_and_full_workflow_pending",
     "remaining_work": [
-      "Fresh exact-source B1/B2/B3, all 37 bindings, all retained raw gates including 75 planned inline literal cases (600 calls), native/default owners, Core/UI/installed and full workflow gates. Prior local native37 passes are historical.",
-      "Independently acquire and audit the complete current29 and exact74d1 CI artifact payloads; API metadata and original logs do not substitute for whole-file/member/source custody.",
-      "Bind any later source or lock change to its own build, receipts and qualification; the recorded CI applies to 48324e2e75f2ebf46540e8db667b3f33fc7b3a7c.",
-      "Qualify supported production platforms and full product behavior before enabling a default or deleting a legacy kernel.",
-      "native host interfaces required by the capability matrix",
-      "platform and architecture coverage required by Codex",
-      "complete compiler and runtime ownership closure beyond the bootstrap/component profile"
+      "Complete the original native38 workflow and separately checked-out exact74d1 historical job within the unchanged 60-minute budgets.",
+      "Complete the selected original Core/UI/default/native/installed consumer scripts; a passed filtered selection is not a whole-crate or whole-workspace pass. Installed CLI admission now requires 32 symbols.",
+      "Complete the mandatory original/native16/current network owner gate; the two-baseline current workflow does not replace it.",
+      "Qualify required platforms and app/exec host combinations, complete product/workspace behavior, integrated performance and the default release.",
+      "Finish exact-source artifact and report custody and retire a superseded implementation only after its replacement and required consumers pass.",
+      "Native host interfaces and complete compiler/runtime ownership required by the capability matrix."
     ],
-    "native_compiler_generations_reproduced": false,
-    "qualification_scope": "Linux x86-64 GNU, opt-in hia-native. At revision 48324e2e75f2ebf46540e8db667b3f33fc7b3a7c, run 43805537036 completed the current29 job (104 API steps) and separately checked-out exact74d1 historical17 job (54 API steps), within their unchanged 60-minute budgets. Original logs report a fresh 29-module B1/B2/B3 build, both scalar profiles, current/default selected owners, public/raw/installed gates and final strict/maintenance success. The nine nextest groups overlap and are not a full-workspace count. The two artifact ZIPs remain metadata-only; detailed report and binary payloads have not received independent complete custody. The documentation successor, all15 full capabilities, historical198 inventory, required platforms, default release, whole-product performance and retirement remain unqualified.",
+    "native_compiler_generations_reproduced": true,
+    "qualification_scope": "Fresh Linux x86-64 GNU native-selfhost 38-module build, nine raw ABI suites and selected current public crate gates. All implementation bytes equal published b4b6af33079862b9dd2592e8c750abf421a13aad/tree2e5e97a6596fc2c3b553150d45861a84b4008cb2. Original caller scripts and complete current/historical workflows remain separately unqualified.",
     "compiler_generation_sha256": "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273",
     "complete_compiler_runtime_qualified": false,
     "report": "hia/history/owner19-d2fb9ecd/verification.json#template_render_increment",
     "borrowed_buffer_capacity_scope": "Seed-wrapper/compiler profile, not the production input size.",
-    "scope": "Linux x86-64 GNU, opt-in hia-native. At revision 48324e2e75f2ebf46540e8db667b3f33fc7b3a7c, run 43805537036 completed the current29 job (104 API steps) and separately checked-out exact74d1 historical17 job (54 API steps), within their unchanged 60-minute budgets. Original logs report a fresh 29-module B1/B2/B3 build, both scalar profiles, current/default selected owners, public/raw/installed gates and final strict/maintenance success. The nine nextest groups overlap and are not a full-workspace count. The two artifact ZIPs remain metadata-only; detailed report and binary payloads have not received independent complete custody. The documentation successor, all15 full capabilities, historical198 inventory, required platforms, default release, whole-product performance and retirement remain unqualified.",
+    "scope": "Fresh Linux x86-64 GNU native-selfhost 38-module build, nine raw ABI suites and selected current public crate gates. All implementation bytes equal published b4b6af33079862b9dd2592e8c750abf421a13aad/tree2e5e97a6596fc2c3b553150d45861a84b4008cb2. Original caller scripts and complete current/historical workflows remain separately unqualified.",
     "current_report": "hia/verification.json#current_qualification",
     "report_scope": "The existing report points to immutable exact19 template history; current revision-bound CI evidence is in current_report.",
     "previous_qualification_status": "ci_success_at_483_independent_artifact_audit_pending",
-    "current_source_module_count": 37,
-    "current_lock_build_qualified": false,
-    "current_lock_build_scope": "Configured 37-module lock unchanged; fresh build and raw input admission pending for changed kernel."
+    "current_source_module_count": 38,
+    "current_lock_build_qualified": true,
+    "current_lock_build_scope": "Fresh Linux x86-64 GNU native-selfhost 38-module build, nine raw ABI suites and selected current public crate gates. All implementation bytes equal published b4b6af33079862b9dd2592e8c750abf421a13aad/tree2e5e97a6596fc2c3b553150d45861a84b4008cb2. Original caller scripts and complete current/historical workflows remain separately unqualified."
   },
   "candidate_modules": [
     {
@@ -145,7 +144,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "utf8_boundaries",
@@ -184,7 +189,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "retained_oracle_only"
+      "current_role": "retained_oracle_only",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "utf8_prefix",
@@ -218,7 +229,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "metric_tag",
@@ -264,7 +281,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "markdown_location",
@@ -310,7 +333,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "ascii_json_fragment",
@@ -356,7 +385,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "truncate",
@@ -414,7 +449,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "token_budget",
@@ -457,7 +498,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "source_file",
@@ -549,7 +596,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "file_update",
@@ -613,7 +666,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "parser",
@@ -689,7 +748,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "patch_effects",
@@ -746,7 +811,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "unified_diff",
@@ -788,7 +859,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "patch_summary",
@@ -829,7 +906,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "patch_application",
@@ -877,7 +960,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "patch_standalone",
@@ -922,7 +1011,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "uuid_find",
@@ -964,7 +1059,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "template_parse",
@@ -1008,7 +1109,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "template_render",
@@ -1051,7 +1158,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "template_index",
@@ -1095,7 +1208,13 @@
         "historical_evidence_is_not_current_qualification": true
       },
       "current_role": "current_opt_in_production",
-      "current_scope": "The v9 render frame keeps its original ranges; old Index query ABI is retained only in cfg(test)."
+      "current_scope": "The v9 render frame keeps its original ranges; old Index query ABI is retained only in cfg(test).",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "uuid_matches",
@@ -1138,7 +1257,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "retained_oracle_only"
+      "current_role": "retained_oracle_only",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "template_parser",
@@ -1181,7 +1306,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "retained_oracle_only"
+      "current_role": "retained_oracle_only",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "prefix_match",
@@ -1230,7 +1361,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "prefix_admission",
@@ -1280,7 +1417,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "policy_summary",
@@ -1340,7 +1483,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "network_domains",
@@ -1391,7 +1540,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "allowed_prefixes",
@@ -1446,7 +1601,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "command_dispatch",
@@ -1500,7 +1661,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "network_host",
@@ -1567,7 +1734,13 @@
         "status": "ci_gate_success_at_483_independent_payload_audit_pending",
         "historical_evidence_is_not_current_qualification": true
       },
-      "current_role": "current_opt_in_production"
+      "current_role": "current_opt_in_production",
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": false,
+        "full_runtime_qualified": false
+      }
     },
     {
       "id": "output_lines",
@@ -1608,6 +1781,12 @@
         "original_public_qualified": false,
         "historical_ci_does_not_qualify_new_source": true,
         "performance_closed": false
+      },
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": true,
+        "full_runtime_qualified": false
       }
     },
     {
@@ -1652,6 +1831,12 @@
         "original_public_qualified": false,
         "historical_ci_does_not_qualify_new_source": true,
         "performance_closed": false
+      },
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": true,
+        "full_runtime_qualified": false
       }
     },
     {
@@ -1696,6 +1881,12 @@
         "original_public_qualified": false,
         "historical_ci_does_not_qualify_new_source": true,
         "performance_closed": false
+      },
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": true,
+        "full_runtime_qualified": false
       }
     },
     {
@@ -1745,6 +1936,12 @@
         "original_public_qualified": false,
         "historical_ci_does_not_qualify_new_source": true,
         "performance_closed": false
+      },
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": true,
+        "full_runtime_qualified": false
       }
     },
     {
@@ -1808,6 +2005,12 @@
         "added_native_only_large_public_methods": 2,
         "added_native_decoder_methods": 11,
         "large_default_execution_claimed": false
+      },
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": true,
+        "full_runtime_qualified": false
       }
     },
     {
@@ -1886,6 +2089,12 @@
         "focused_original_UI_regression_group_count": 5,
         "large_default_execution_claimed": false,
         "whole_default_TUI_qualified": false
+      },
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": true,
+        "full_runtime_qualified": false
       }
     },
     {
@@ -1935,6 +2144,12 @@
         "skipped": null,
         "previous_validation_source_revision": "450f22e370ce8db88a53ca6bbbae55262cbdab6e",
         "previous_validation_transferred": false
+      },
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": true,
+        "full_runtime_qualified": false
       }
     },
     {
@@ -1987,6 +2202,68 @@
         "literal_cases_planned": 75,
         "native_calls_planned": 600,
         "literal_cases_passed": null
+      },
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": true,
+        "full_runtime_qualified": false
+      }
+    },
+    {
+      "id": "assistant_text",
+      "current_role": "current_opt_in_production",
+      "source_path": "codex-rs/utils/stream-parser/src/assistant_text.rs",
+      "source_function": "AssistantTextParser::push_str/finish and AssistantTextChunk::is_empty",
+      "source_revision": "5c07ad6792d73357f3678a27874d0565a479d474",
+      "source_git_blob": "019c5e0b4b389298d5a000c9a1837cbfb9613a00",
+      "hia_source": "hia/assistant_text.hepta",
+      "hia_source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+      "hia_source_git_blob": "b2776c361809ac045b7805be9d069ecfb0040c01",
+      "hia_source_sha256": "849d40266d15d7b0c92a6be427b4806f515eff347006d08bacd567845f6171df",
+      "interface": {
+        "contract": "hia/assistant_text_buffer_contract.json",
+        "core_schema": "hepta.hia.program.v8",
+        "entry": "codex_hia_assistant_text",
+        "entry_profile": "borrowed-buffers-u32-v1",
+        "transport": "Exact 64-byte input and 96-byte request-bound reply; all counts are full u64."
+      },
+      "behavior": {
+        "hia_owns": "Citation/plan child-call order, plan-mode routing, empty result classification and finish-tail inclusion.",
+        "rust_retains": "Original child parsers, fields, String/Vec storage, checked response decoding and commanded mechanical effects.",
+        "no_new_semantic_total_limit": true,
+        "original_rust_oracle_executed": true,
+        "child_call_trace_equal": true
+      },
+      "tests": [
+        "hia/tests/test_assistant_text_abi.py",
+        "hia/tests/assistant_text_oracle.rs",
+        "codex-rs/utils/stream-parser/src/assistant_text_additional_tests.rs",
+        "codex-rs/utils/stream-parser/src/hia_native_assistant_text_wire_tests.rs"
+      ],
+      "implementation_status": "opt_in_component_qualified_required_consumers_pending",
+      "qualification_status": "native38_component_passed_callers_and_full_workflow_pending",
+      "production_dispatch_migrated": false,
+      "retire_legacy": false,
+      "library_only": false,
+      "installed_cli_reachability_claimed": false,
+      "validation": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "raw_native_calls_passed": 1016,
+        "original_public_calls": 916,
+        "observed_child_calls": 1433,
+        "native_owner_tests_passed": 93,
+        "default_owner_tests_passed": 70,
+        "public_library_verified_locally": true,
+        "skipped": 0,
+        "source_only": false,
+        "performance_closed": false
+      },
+      "current_component_qualification": {
+        "source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "native_build_passed": true,
+        "raw_abi_passed": true,
+        "full_runtime_qualified": false
       }
     }
   ],
@@ -2192,7 +2469,7 @@
         "line ending modes and file effects",
         "Unicode context matching and search ordering"
       ],
-      "next_implementation": "Qualify the sixteen-module composition through actual native/default Cargo, complete original effects/application/standalone/summary/unified observations, compiler-policy negatives, installed executables and strict lint/fix. Then complete filesystem/search, OS/runtime and writer host boundaries, release/LTO, default dispatch and required platforms.",
+      "next_implementation": "Complete native38 original effect/application/standalone/summary/unified observations, compiler-policy negatives, installed executables and strict maintenance; then complete host boundaries, default dispatch and required platforms.",
       "candidate_modules": [
         "seek_sequence",
         "source_file",
@@ -2223,9 +2500,10 @@
         "Per-item text/audio budget decisions with original callbacks, opaque items and omission-summary order",
         "Unicode17 haystack scalar lowercase and needle Final_Sigma lowercase, greedy matching, original-scalar indices with deduplication, prefix preference and original i32 score/panic-policy behavior",
         "Streaming UTF-8 complete/invalid/incomplete classification with original whole-call rollback, pending bytes and EOF behavior",
-        "Generic inline hidden tags with arbitrary nonempty Unicode delimiters, earliest/longest/first-spec ties, non-nesting, proper-prefix buffering and exact generic effects"
+        "Generic inline hidden tags with arbitrary nonempty Unicode delimiters, earliest/longest/first-spec ties, non-nesting, proper-prefix buffering and exact generic effects",
+        "Assistant citation/plan composition with original per-call outputs, child invocation order and finish reuse."
       ],
-      "next_implementation": "Complete remaining assistant-text composition and other Rust-owned string/UUID/JSON/truncation boundaries while preserving public calls. Complete retained owner/Core/UI/installed and performance gates on native37; the two local public library passes do not qualify the whole capability.",
+      "next_implementation": "Complete remaining complete-string extraction/composition, UUID/JSON/truncation owners and required current public/Core/UI/installed/performance gates. Native38 component passes do not qualify the whole capability.",
       "candidate_modules": [
         "utf8_boundaries",
         "utf8_prefix",
@@ -2238,7 +2516,8 @@
         "output_item_budget",
         "fuzzy_match",
         "utf8_stream",
-        "inline_hidden_tag"
+        "inline_hidden_tag",
+        "assistant_text"
       ]
     },
     {
@@ -3753,7 +4032,7 @@
     "helper": "hia/cargo_build.rs",
     "builder": "hia/build.py",
     "tests": "hia/tests/test_build_receipt.py",
-    "status": "source_only_inline_followup_current_tree_pending",
+    "status": "native38_component_passed_callers_and_full_workflow_pending",
     "accepted_build_modules": [
       "seek_sequence",
       "utf8_boundaries",
@@ -3791,11 +4070,13 @@
       "proposed_plan_parser",
       "fuzzy_match",
       "utf8_stream",
-      "inline_hidden_tag"
+      "inline_hidden_tag",
+      "assistant_text"
     ],
     "actual_opt_in_link_modules": [
       "allowed_prefixes",
       "ascii_json_fragment",
+      "assistant_text",
       "citation_stream_parser",
       "command_dispatch",
       "file_update",
@@ -3836,34 +4117,30 @@
     "feature_off_requires_artifacts": false,
     "unsupported_native_targets": "build_error",
     "runtime_shared_library_requirement": false,
-    "build_report_sha256": null,
+    "build_report_sha256": "99560f738bcb4238ecdf3bcb48f609c42bd99c3972440fb5880c185e3cb19d4a",
     "checks_passed": null,
     "existing_link_or_build_reports_reusable_without_regeneration": false,
-    "build_report_payload_independently_read": false,
+    "build_report_payload_independently_read": true,
     "current_report": "hia/verification.json#current_qualification",
     "previous_status": "ci_gate_success_at_483_independent_payload_audit_pending",
     "previous_build_report_sha256": "a202bd9d62e8778651d5bc6a27896ee76ce64919a39c6a5f670c7bfb22d986b7"
   },
   "current_qualification": {
-    "status": "source_only_inline_followup_current_tree_pending",
-    "qualification_revision": null,
-    "report": "hia/verification.json#current_qualification",
-    "documentation_successor_exact_head_qualified": false,
+    "status": "native38_component_passed_callers_and_full_workflow_pending",
+    "qualification_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+    "qualification_tree": "2e5e97a6596fc2c3b553150d45861a84b4008cb2",
     "current_tree_qualified": false,
-    "locally_verified_public_library_modules": [],
-    "pending_modules": [
-      "output_lines",
-      "output_item_budget",
-      "format_env_display",
+    "documentation_successor_exact_head_qualified": false,
+    "report": "hia/verification.json#current_qualification",
+    "locally_verified_public_library_modules": [
       "citation_stream_parser",
       "proposed_plan_parser",
-      "fuzzy_match",
       "utf8_stream",
-      "inline_hidden_tag"
+      "inline_hidden_tag",
+      "assistant_text"
     ],
-    "new_kernel_source_revision": "99e46153d4db235c00a14056d5e50735c3c69f47",
-    "new_kernel_source_git_blob": "b0a2502a5c95dbe1f888b8ef82412a8445d7a257",
-    "new_kernel_source_sha256": "4170045f784ac4c9ffd1f48e0d6ae78b82d49a092863afc28499598c7289d879"
+    "pending_modules": [],
+    "pending_scope": "Remaining complete current/historical workflow, caller, installed, platform, product, performance and default-release gates are recorded in verification.current_pending_gates."
   },
   "source_owner_histories": {
     "17": {

@@ -6,17 +6,30 @@
   "hepta_revision": "0de5657a80f96b138525ac7ee9ce11712a83a10d",
   "target": "x86_64-unknown-linux-gnu",
   "build_mode": "native-selfhost",
-  "build_status": "source_only_inline_followup_current_tree_pending",
-  "compiler_fixed_point": false,
-  "compiler_generations": [],
-  "build_report_sha256": null,
-  "native_module_count": 37,
-  "current_opt_in_linked_kernel_count": 34,
+  "build_status": "built_component_scope",
+  "compiler_fixed_point": true,
+  "compiler_generations": [
+    {
+      "case": "B1",
+      "produced_sha256": "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273"
+    },
+    {
+      "case": "B2",
+      "produced_sha256": "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273"
+    },
+    {
+      "case": "B3",
+      "produced_sha256": "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273"
+    }
+  ],
+  "build_report_sha256": "99560f738bcb4238ecdf3bcb48f609c42bd99c3972440fb5880c185e3cb19d4a",
+  "native_module_count": 38,
+  "current_opt_in_linked_kernel_count": 35,
   "retained_oracle_only_kernel_count": 3,
-  "borrowed_module_count": 35,
+  "borrowed_module_count": 36,
   "scalar_module_count": 2,
   "production_algorithm_group_count": null,
-  "module_count_scope": "37 configured build modules, 34 opt-in caller kernels across eight build entries (9+7+3+8+1+1+4+1), 35 borrowed-buffer and two scalar profiles. The installed CLI still requires 31 symbols; uuid_find, utf8_stream and inline_hidden_tag are library-only, and three modules are retained oracle-only. Counts do not establish algorithms or whole-production coverage.",
+  "module_count_scope": "38 configured modules, 35 opt-in links across eight build owners (9+7+3+8+1+1+5+1), 36 borrowed-buffer and two scalar profiles. Installed CLI requires 32 symbols but remains pending; uuid_find, utf8_stream and inline_hidden_tag are library-only. Three modules remain oracle-only. Counts are not whole-product coverage.",
   "whole_codex_rewritten": false,
   "production_dispatch_migrated": false,
   "default_release_migrated": false,
@@ -26,64 +39,278 @@
   "legacy_source_retired": false,
   "legacy_retirement_ready": false,
   "opt_in_production_callers_verified": false,
-  "scope": "Source-only follow-up at 99e46153d4db235c00a14056d5e50735c3c69f47. Prior 450f native37 local component results and predecessor 4468d5e CI observations are historical and not transferred. No fresh compiler generation, native build, raw ABI execution, public owner test, installed consumer test, performance measurement or full workflow qualification is claimed for this source.",
+  "scope": "Fresh Linux x86-64 GNU native-selfhost 38-module build, nine raw ABI suites and selected current public crate gates. All implementation bytes equal published b4b6af33079862b9dd2592e8c750abf421a13aad/tree2e5e97a6596fc2c3b553150d45861a84b4008cb2. Original caller scripts and complete current/historical workflows remain separately unqualified.",
   "module_roles": "hia/joint_module_roles.json",
   "current_qualification": {
-    "status": "source_only_inline_followup_current_tree_pending",
-    "qualification_revision": null,
-    "source_composed": true,
-    "new_source_module": "inline_hidden_tag",
-    "kernel_source_revision": "99e46153d4db235c00a14056d5e50735c3c69f47",
-    "kernel_source_git_blob": "b0a2502a5c95dbe1f888b8ef82412a8445d7a257",
-    "kernel_source_sha256": "4170045f784ac4c9ffd1f48e0d6ae78b82d49a092863afc28499598c7289d879",
-    "owner_source_revision": "27e6ddd7f86ebcc64e2715c57fb10aa4835dd749",
-    "public_oracle_source_revision": "7e355e2b4c323b0ad0ff88d3bbf22fb25d7df523",
-    "integration_source_revision": "38ec028a5b45bfd6c91da67b85225701988eb8c1",
-    "raw_abi_harness_authored": true,
-    "rust_public_oracles_authored": true,
-    "raw_abi_harness_executed": false,
-    "rust_public_oracles_executed": false,
-    "native_build_executed": false,
-    "compiler_generations_executed": false,
-    "full_native37_admission": false,
-    "public_library_owner_verified_locally": false,
-    "opt_in_production_callers_verified": false,
+    "status": "native38_component_passed_callers_and_full_workflow_pending",
+    "qualification_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+    "qualification_tree": "2e5e97a6596fc2c3b553150d45861a84b4008cb2",
+    "scope": "Fresh Linux x86-64 GNU native-selfhost 38-module build, nine raw ABI suites and selected current public crate gates. All implementation bytes equal published b4b6af33079862b9dd2592e8c750abf421a13aad/tree2e5e97a6596fc2c3b553150d45861a84b4008cb2. Original caller scripts and complete current/historical workflows remain separately unqualified.",
+    "native_build_executed": true,
+    "compiler_generations_executed": true,
+    "compiler_fixed_point": true,
+    "compiler_sha256": "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273",
+    "build_report_sha256": "99560f738bcb4238ecdf3bcb48f609c42bd99c3972440fb5880c185e3cb19d4a",
+    "toolchain_lock_sha256": "8c84d1b40438c6cf08d38a77c4418b70b85099a5f0c82fb7863214c9ba2a5e6b",
+    "new_source_module": "assistant_text",
+    "kernel_source_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+    "kernel_source_git_blob": "b2776c361809ac045b7805be9d069ecfb0040c01",
+    "kernel_source_sha256": "849d40266d15d7b0c92a6be427b4806f515eff347006d08bacd567845f6171df",
+    "raw_abi_harness_executed": true,
+    "raw_abi_suites": 9,
+    "executed_raw_native_calls": 4196,
+    "assistant_raw_native_calls": 1016,
+    "assistant_original_public_calls": 916,
+    "assistant_original_public_streams": 190,
+    "assistant_original_is_empty_cases": 30,
+    "assistant_observed_child_calls": 1433,
+    "original_behavior_equal": true,
+    "child_call_trace_equal": true,
+    "native_owner_tests_passed": 93,
+    "default_owner_tests_passed": 70,
+    "owner_tests_skipped": 0,
+    "owner_tests_scope": "codex-utils-stream-parser crate, original just test commands; native/default counts overlap.",
+    "strict_clippy_both_features_passed": true,
+    "first_component_campaign_passed": false,
+    "first_component_campaign_sha256": "b87897dee0bb00bdbe3910f8e7337316c9eb6f53bf1984bcb646ad1cd01a2eaa",
+    "first_failure": "The existing similar build artifact lacked its defining-crate receipt for the new native38 policy. Original admission rejected it. No source, expected value or admission rule was weakened.",
+    "failure_resolution": "After that campaign terminated, only package similar in the owned target cache was cleaned. The exact original foundation script then recompiled it under the current policy, passed fresh/cached receipt checks and all 205 selected tests.",
+    "first_manual_default_environment_scope": "The first component runner removed the native library, RUSTC_WRAPPER and policy config for default tests. The subsequent original-script campaign preserves each workflow run block and its own env -u semantics.",
+    "public_library_owner_verified_locally": true,
+    "current_tree_qualified": false,
+    "documentation_successor_exact_head_qualified": false,
     "complete_current_workflow_passed": false,
     "historical_exact17_job_passed_this_run": false,
-    "joint_job_runtime_cost_verified": false,
-    "per_job_budget_minutes": 60,
-    "new_native_artifacts_created": false,
-    "complete_independent_artifact_custody": false,
-    "documentation_successor_exact_head_qualified": false,
-    "retirement_authorized": false,
-    "configured_raw_literal_cases": 75,
-    "executed_raw_native_calls": 0,
-    "original_inline_public_methods_preserved": 5,
-    "added_public_methods_both_features": 11,
-    "added_native_decoder_methods": 2,
-    "native_owner_tests_passed": null,
-    "default_owner_tests_passed": null,
-    "owner_tests_skipped": null,
-    "strict_clippy_both_features_passed": false,
-    "just_fix_both_features_and_just_fmt_passed": false,
-    "maintenance_left_rust_sources_unchanged": null,
-    "aggregate_input_or_spec_count_cap_introduced": false,
-    "large_default_and_native_public_execution": false,
-    "original_generic_clone_eq_effect_and_container_semantics_preserved": null,
+    "installed_cli_qualified": false,
+    "installed_cli_required_symbols": 32,
     "installed_cli_reachability_claimed": false,
-    "search_performance_qualified": false,
-    "network_owner_workflow_baselines": [
-      "original",
-      "native37"
-    ],
     "mandatory_owner_baselines": [
       "original",
       "native16",
-      "native37"
+      "native38"
     ],
     "mandatory_predecessor16_gate_executed": false,
-    "scope": "Source-only follow-up at 99e46153d4db235c00a14056d5e50735c3c69f47. Prior 450f native37 local component results and predecessor 4468d5e CI observations are historical and not transferred. No fresh compiler generation, native build, raw ABI execution, public owner test, installed consumer test, performance measurement or full workflow qualification is claimed for this source.",
-    "planned_raw_native_calls": 600
+    "network_owner_workflow_baselines": [
+      "original",
+      "native38"
+    ],
+    "per_job_budget_minutes": 60,
+    "performance_qualified": false,
+    "complete_independent_artifact_custody": false,
+    "whole_codex_rewritten": false,
+    "production_dispatch_migrated": false,
+    "default_release_migrated": false,
+    "workspace_qualified": false,
+    "legacy_source_retired": false,
+    "retirement_requirements_satisfied": false,
+    "build_report_payload_independently_read": true,
+    "current_build_artifact_custody_sha256": "c08acb442574f3c37143eabb761acbf4cab4d09c6453f1933d195a680453a735",
+    "raw_abi_reports": [
+      {
+        "module": "output_lines",
+        "sha256": "5fc4ff48cf306d79c9c307b218dee6e29772e35e142f9fb505f0b26c6e3d3a29",
+        "native_calls": 309,
+        "scope": "Normal native-selfhost B3 namespaced borrowed-buffers-u32-v1 only."
+      },
+      {
+        "module": "output_item_budget",
+        "sha256": "e2ee6141b594f865ebee060582f508a5092fa13df60e510925a4c603cf365bdf",
+        "native_calls": 143,
+        "scope": "Normal native-selfhost B3 namespaced borrowed-buffers-u32-v1 only."
+      },
+      {
+        "module": "format_env_display",
+        "sha256": "7e67247f62c4dbf993488f96fb2331c0f4cdc84f351f6f47052d8ac2055554f6",
+        "native_calls": 231,
+        "scope": "Normal native-selfhost B3 namespaced borrowed-buffers-u32-v1 only."
+      },
+      {
+        "module": "citation_stream_parser",
+        "sha256": "f5eb54f76c63f62399b7cda3b3c334fe28ebe6ce763bc547d3bdb3725bd0af3e",
+        "native_calls": 742,
+        "scope": "Normal native-selfhost B3 namespaced borrowed-buffers-u32-v1 only."
+      },
+      {
+        "module": "proposed_plan_parser",
+        "sha256": "8b06c6c3d7c9ca3bad6ebc5d2c071d2e6b494433f6de6d568e11f494f8b88c95",
+        "native_calls": 713,
+        "scope": "Normal native-selfhost B3 namespaced borrowed-buffers-u32-v1 only."
+      },
+      {
+        "module": "fuzzy_match",
+        "sha256": "88f36355245aa8e0120aea842e67b231a989ead04ee4aa62ad9754a454dc51b0",
+        "native_calls": 242,
+        "scope": "Normal native-selfhost B3 namespaced borrowed-buffers-u32-v1 only."
+      },
+      {
+        "module": "utf8_stream",
+        "sha256": "90975eef7add8c3aba004ef1c81d1411c76fd4c2cbc1b3e2622ce2bd1bf42816",
+        "native_calls": 200,
+        "scope": "Native admission and literal UTF-8 buffers; public Rust tests are separate."
+      },
+      {
+        "module": "inline_hidden_tag",
+        "sha256": "07a8ee775dd0cf85f02be16962ca503264e705aff6679586300837cd04a0a0c8",
+        "native_calls": 600,
+        "scope": "Exact admitted build, literal states, capacities and guards; original public owner tests are separate."
+      },
+      {
+        "module": "assistant_text",
+        "sha256": "a63b8527af2513dbd7a1883a7ead1f393b8f511f158144910519cc095ca92056",
+        "native_calls": 1016,
+        "scope": "Native frame admission/atomicity, complete original Rust composition and actual child call order. Cargo owner tests and Core integration are separate."
+      }
+    ],
+    "original_caller_campaign_snapshot": {
+      "complete_campaign_qualified": false,
+      "planned_steps": 24,
+      "completed_steps": 10,
+      "snapshot_sha256": "63a33d3c3eeb2f875287a1b45fa2d41ca2c4a99a2ce0b17ad3902fd84ec67702",
+      "original_run_blocks_unchanged": true,
+      "original_budget_seconds": 3600,
+      "steps": [
+        {
+          "name": "Test all four production crates with HIA enabled",
+          "index": 0,
+          "script_sha256": "6714ebacb24c8a1813d0be35fee853175bea256d3c758cd27f8cb46950c6e7a0",
+          "script": "00-test-all-four-production-crates-with-hia-enabled.sh",
+          "returncode": 0,
+          "error": null,
+          "elapsed_seconds": 20.298787708976306,
+          "nextest_summaries": [
+            "     Summary [   0.551s] 205 tests run: 205 passed, 0 skipped"
+          ],
+          "stdout_sha256": "8860187b225695a0c788d54ebb358d1fd2e8232bafbb75f2ee66bac1ef1c3145",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "Test environment display public oracles with HIA enabled",
+          "index": 1,
+          "script_sha256": "97f85053954b6fd2878b8fcc67ac3c2439870626c7a2792ce807421751476b75",
+          "script": "01-test-environment-display-public-oracles-with-hia-enabled.sh",
+          "returncode": 0,
+          "error": null,
+          "elapsed_seconds": 0.7653006790205836,
+          "nextest_summaries": [
+            "     Summary [   0.046s] 28 tests run: 28 passed, 0 skipped"
+          ],
+          "stdout_sha256": "e511b3b64ad03afeb6971d3f7f41ff096021d9ceb6b3540949d849fde723c885",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "Test environment display public oracles with default Rust",
+          "index": 2,
+          "script_sha256": "bffe94a4908dd7414f17e0a01b6cd29c4bdd2b5c0450e2982a55be422ee71af6",
+          "script": "02-test-environment-display-public-oracles-with-default-rust.sh",
+          "returncode": 0,
+          "error": null,
+          "elapsed_seconds": 0.9655952079920098,
+          "nextest_summaries": [
+            "     Summary [   0.024s] 28 tests run: 28 passed, 0 skipped"
+          ],
+          "stdout_sha256": "e98b09e14d0f75a9cd5ed1ac167628b38dcabf4a811c80981e8805d783ede46f",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "Test citation and proposed plan public oracles with HIA enabled",
+          "index": 3,
+          "script_sha256": "c89ae7b24f88c53a5a9211e823c973581a7399402822c51e6d3ece84aacedfe3",
+          "script": "03-test-citation-and-proposed-plan-public-oracles-with-hia-enabled.sh",
+          "returncode": 0,
+          "error": null,
+          "elapsed_seconds": 0.8151898510404862,
+          "nextest_summaries": [
+            "     Summary [   0.369s] 93 tests run: 93 passed, 0 skipped"
+          ],
+          "stdout_sha256": "f51e16d3f5fcbdf75c562fc9bea368ce4d15eafdc4f807b5ca97ef738cfff4a7",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "Test citation and proposed plan public oracles with default Rust",
+          "index": 4,
+          "script_sha256": "ab2abeb06e4208197ca0ef1703a11e1e812f1415c74f332c055f5cf1066e4559",
+          "script": "04-test-citation-and-proposed-plan-public-oracles-with-default-rust.sh",
+          "returncode": 0,
+          "error": null,
+          "elapsed_seconds": 0.5147310519823804,
+          "nextest_summaries": [
+            "     Summary [   0.025s] 70 tests run: 70 passed, 0 skipped"
+          ],
+          "stdout_sha256": "0fc5c040411c93951bad61ecd8af8f0a17768085eda7f30992b40a2e99d534df",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "Test fuzzy match public and decoder oracles with HIA enabled",
+          "index": 5,
+          "script_sha256": "eef79946795b46570fabc89e7a86e043971f334b33f9f1c87c26553799a68edf",
+          "script": "05-test-fuzzy-match-public-and-decoder-oracles-with-hia-enabled.sh",
+          "returncode": 0,
+          "error": null,
+          "elapsed_seconds": 2.31749512598617,
+          "nextest_summaries": [
+            "     Summary [   1.842s] 24 tests run: 24 passed, 0 skipped"
+          ],
+          "stdout_sha256": "95fbe3fa2981e4dacf2287edeeebd9fe0d41ff5b8e75934348d05163c53ea9e2",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "Test fuzzy match original public oracles with default Rust",
+          "index": 6,
+          "script_sha256": "f3e356e48b99c4092fa47f749e7d57f1f414f07935036d2ee8f772d09f1b8cb8",
+          "script": "06-test-fuzzy-match-original-public-oracles-with-default-rust.sh",
+          "returncode": 0,
+          "error": null,
+          "elapsed_seconds": 0.46486270398600027,
+          "nextest_summaries": [
+            "     Summary [   0.003s] 9 tests run: 9 passed, 0 skipped"
+          ],
+          "stdout_sha256": "6ad7594c1f5e2378c27b2686e230325c4f567c237d43f1c412364ae4fbb7bbcc",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "Test existing fuzzy ranking and highlight callers with HIA enabled",
+          "index": 7,
+          "script_sha256": "23452f3f6b3ded7826756fd67d64020705b0833cbc28fdd99484ff0244d45489",
+          "script": "07-test-existing-fuzzy-ranking-and-highlight-callers-with-hia-enabled.sh",
+          "returncode": 0,
+          "error": null,
+          "elapsed_seconds": 1309.8837397330208,
+          "nextest_summaries": [
+            "     Summary [   0.059s] 31 tests run: 31 passed, 3774 skipped"
+          ],
+          "stdout_sha256": "98ee7074d84ab71deb162e8a5980ac36fb8c1c04a4beb0cff1f1f0133734a3cb",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "Test existing fuzzy ranking and highlight callers with default Rust",
+          "index": 8,
+          "script_sha256": "cb276b5bd805428bd25fbd1492b2f7de31313f9c4d519d35159d35d1031ec15d",
+          "script": "08-test-existing-fuzzy-ranking-and-highlight-callers-with-default-rust.sh",
+          "returncode": 0,
+          "error": null,
+          "elapsed_seconds": 179.72836629400263,
+          "nextest_summaries": [
+            "     Summary [   0.061s] 31 tests run: 31 passed, 3774 skipped"
+          ],
+          "stdout_sha256": "43e30017de7ab98beb2a5b6a0331c2f6e55c1d35ede1faa285a4026dd5a76866",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "Test consumers of native truncation and token budgets",
+          "index": 9,
+          "script_sha256": "66591e3c8ab5da5246a787416379c4fb7959d32a22c278882e91a36183df7e85",
+          "script": "09-test-consumers-of-native-truncation-and-token-budgets.sh",
+          "returncode": 0,
+          "error": null,
+          "elapsed_seconds": 1.8682966050109826,
+          "nextest_summaries": [
+            "     Summary [   0.197s] 328 tests run: 328 passed, 0 skipped"
+          ],
+          "stdout_sha256": "ace97585954dcb0146395a0055fecac811e9dcf13d6d7a698ec738c27c2e9701",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
   },
   "source_owner_histories": {
     "17": {
@@ -142,8 +369,8 @@
     "Keep exact74d1 v8 renderer evidence separate from current v9 evidence; retain original owner histories and earlier failing CI runs.",
     "This three-document successor has no new exact-head CI result; the recorded qualification belongs only to revision 48324e2e75f2ebf46540e8db667b3f33fc7b3a7c."
   ],
-  "qualification_revision": null,
-  "build_report_payload_independently_read": false,
+  "qualification_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+  "build_report_payload_independently_read": true,
   "platform_qualified": false,
   "full_independent_artifact_qualified": false,
   "ci_qualification_at_revision": {
@@ -440,17 +667,16 @@
     "retirement_authorized": false
   },
   "pending_gates_context": {
-    "scope": "Historical pending arrays and previous_source_increment snapshots retain their own contexts. Current37 pending work is in current_pending_gates; local execution is limited by current_qualification.",
+    "scope": "Historical pending arrays and previous_source_increment records retain their exact source contexts. Current native38 work is in current_pending_gates and current_qualification.",
     "historical_qualification_revision": "48324e2e75f2ebf46540e8db667b3f33fc7b3a7c",
     "current_increment_gates": "See current_pending_gates and current_qualification. Historical passes, report hashes and module counts are not transferred."
   },
   "current_pending_gates": [
-    "Qualify the new inline source, with all original 43 literal cases, 20 earlier added cases and 12 new head/tail cases; 600 native calls planned, none executed for this follow-up.",
-    "Run the complete native37 and separately checked-out exact74d1 historical CI jobs within their unchanged 60-minute budgets; local component passes do not qualify complete workflows.",
-    "Complete every retained original/default/native owner and selected Core/UI consumer gate, including all fuzzy-match owner and five focused UI groups and the installed31-symbol CLI gate. The three library-only symbols remain outside installed reachability claims.",
-    "Complete the separate mandatory original/native16/current network owner gate; the current two-baseline workflow cannot replace it.",
-    "Preserve exact source, lock, build/helper and artifact bindings for any later change. The fresh native37 report is bound to the recorded local inputs and is not transferable to a changed lock or kernel.",
-    "Independently receive and verify complete exact-source artifact/report payloads. Required platforms, workspace/product behavior, performance, default release and retirement remain separately unqualified."
+    "Complete the original native38 workflow and separately checked-out exact74d1 historical job within the unchanged 60-minute budgets.",
+    "Complete the selected original Core/UI/default/native/installed consumer scripts; a passed filtered selection is not a whole-crate or whole-workspace pass. Installed CLI admission now requires 32 symbols.",
+    "Complete the mandatory original/native16/current network owner gate; the two-baseline current workflow does not replace it.",
+    "Qualify required platforms and app/exec host combinations, complete product/workspace behavior, integrated performance and the default release.",
+    "Finish exact-source artifact and report custody and retire a superseded implementation only after its replacement and required consumers pass."
   ],
   "previous_source_increment": {
     "source_revision": "00a7d0f06fe62fa513ce6e4c4f80212e488e9e0b",
