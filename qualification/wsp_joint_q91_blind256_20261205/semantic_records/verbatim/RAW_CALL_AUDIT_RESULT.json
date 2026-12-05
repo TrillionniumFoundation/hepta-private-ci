@@ -1,0 +1,659 @@
+{
+  "call_records": 1152,
+  "check_count": 113121,
+  "checks": {
+    "actual_native_input_bytes": 3456,
+    "actual_native_schedule": 2304,
+    "actual_pre_forward_binding": 1,
+    "all_call_records": 1,
+    "all_evaluation_bytes": 1,
+    "all_fixed_call_counts": 1,
+    "all_state_predicate": 2048,
+    "all_world_retention": 16,
+    "all_world_totals": 64,
+    "binding_precedes_calls": 1,
+    "call_manifest_binding": 3456,
+    "complete_call_artifacts": 5760,
+    "complete_candidate_set": 256,
+    "complete_cost_closure": 1024,
+    "complete_native_pair": 1152,
+    "complete_prespecified_contrasts": 4,
+    "complete_result": 1,
+    "complete_sign_partition": 2048,
+    "complete_unique_manifest": 1,
+    "complete_worlds": 1,
+    "completed_ordered_calls": 1152,
+    "conditional_missing_history_bound": 1,
+    "create_only_result": 1,
+    "decompressed_body_identity": 2304,
+    "display_is_not_source_of_truth": 8504,
+    "domain_sample_size": 2,
+    "exact_familywise_interval": 28,
+    "exact_finite_mean": 28,
+    "exact_hoeffding_upper_bounds": 1,
+    "exact_independent_ndu_gain": 1024,
+    "exact_native_ndu_gain": 1024,
+    "exact_scalar_encoding": 2048,
+    "final_readback_unchanged": 5767,
+    "fixed_law_graph_identity": 2048,
+    "fixed_model_order": 1,
+    "fixed_world_order": 1,
+    "independent_linear_inside_native": 1024,
+    "independent_ndu_native_identity": 8192,
+    "input_sha256": 5767,
+    "known_history_scope": 1,
+    "native_call_record_identity": 1152,
+    "native_response_schedule": 2304,
+    "native_source_implementation": 1152,
+    "native_world_identity": 2048,
+    "ndu_pair_coverage": 512,
+    "ndu_sign_counts": 1024,
+    "no_missing_or_extra_evaluation_artifact": 1,
+    "no_native_effect": 1152,
+    "no_native_stderr": 1152,
+    "no_post_draw_adaptation": 1,
+    "no_unsupported_external_claims": 2048,
+    "nonnegative_counts": 2048,
+    "nonnegative_partition": 2048,
+    "ordered_interval": 10552,
+    "population_claim": 28,
+    "pre_forward_binding": 3,
+    "prespecified_familywise_constants": 1,
+    "raw_file_size": 5760,
+    "raw_graph_size": 1280,
+    "raw_native_graph_pair": 640,
+    "raw_native_quality_equals_retained_result": 2048,
+    "regular_input": 5767,
+    "request_profile": 1152,
+    "result_bindings": 1,
+    "result_size_accounted": 1,
+    "retention_predicate": 2048,
+    "root_sign_partition": 28,
+    "same_native_state_graph_size": 1024,
+    "same_selected_actions": 1024,
+    "started_order": 1152,
+    "started_request_response_identity": 1152,
+    "state_count": 2048,
+    "world_identity": 256
+  },
+  "cpu_seconds": 11.324100898000001,
+  "fits": 0,
+  "full_evaluation_files_reopened": true,
+  "full_policy_DP_repeated": false,
+  "market_or_population_gain_certified": false,
+  "model_forwards": 0,
+  "new_entropy": 0,
+  "peak_rss_kib": 92760,
+  "post_result_audit": true,
+  "raw_calls_reopened": 1152,
+  "raw_calls_requested": true,
+  "raw_request_bytes": 1407519724,
+  "raw_response_bytes": 1330802368,
+  "remote_hash_manifest_records": 5762,
+  "schema": "hepta.joint-q91.blind256.independent-result-audit.v1",
+  "source_sha256": "a924c385fdec42ea231f03381db21d1dcb6a387c3795b4241853cb45fe71c6f7",
+  "status": "PASS",
+  "summaries": [
+    {
+      "baseline": "original",
+      "candidate": "joint_q91",
+      "ci": [
+        -0.9124252197619543,
+        0.937366127184
+      ],
+      "domain": "iid",
+      "mean": [
+        0.01247045371004567,
+        0.012470453712000014
+      ],
+      "objective": "linear",
+      "root_signs": [
+        32,
+        21,
+        72,
+        3
+      ]
+    },
+    {
+      "baseline": "original",
+      "candidate": "linear_q79",
+      "ci": [
+        -0.9239010401505027,
+        0.9258903067949542
+      ],
+      "domain": "iid",
+      "mean": [
+        0.0009946333214973157,
+        0.0009946333229541712
+      ],
+      "objective": "linear",
+      "root_signs": [
+        25,
+        17,
+        84,
+        2
+      ]
+    },
+    {
+      "baseline": "original",
+      "candidate": "joint_fista",
+      "ci": [
+        -0.9192993855713526,
+        0.9304919613740255
+      ],
+      "domain": "iid",
+      "mean": [
+        0.005596287900647384,
+        0.005596287902025454
+      ],
+      "objective": "linear",
+      "root_signs": [
+        26,
+        18,
+        84,
+        0
+      ]
+    },
+    {
+      "baseline": "original",
+      "candidate": "joint_adam",
+      "ci": [
+        -0.9147693504819535,
+        0.9350219964635537
+      ],
+      "domain": "iid",
+      "mean": [
+        0.01012632299004646,
+        0.01012632299155364
+      ],
+      "objective": "linear",
+      "root_signs": [
+        29,
+        19,
+        78,
+        2
+      ]
+    },
+    {
+      "baseline": "linear_q79",
+      "candidate": "joint_q91",
+      "ci": [
+        -0.9134198530849085,
+        0.9363714938625027
+      ],
+      "domain": "iid",
+      "mean": [
+        0.011475820387091497,
+        0.011475820390502697
+      ],
+      "objective": "linear",
+      "root_signs": [
+        24,
+        15,
+        63,
+        26
+      ]
+    },
+    {
+      "baseline": "joint_fista",
+      "candidate": "joint_q91",
+      "ci": [
+        -0.9180215076639798,
+        0.9317698392833527
+      ],
+      "domain": "iid",
+      "mean": [
+        0.006874165808020215,
+        0.006874165811352629
+      ],
+      "objective": "linear",
+      "root_signs": [
+        18,
+        13,
+        65,
+        32
+      ]
+    },
+    {
+      "baseline": "joint_adam",
+      "candidate": "joint_q91",
+      "ci": [
+        -0.9225515427535079,
+        0.9272398041939536
+      ],
+      "domain": "iid",
+      "mean": [
+        0.0023441307184920287,
+        0.0023441307219535528
+      ],
+      "objective": "linear",
+      "root_signs": [
+        17,
+        17,
+        63,
+        31
+      ]
+    },
+    {
+      "baseline": "original",
+      "candidate": "joint_q91",
+      "ci": [
+        -0.6948890618789674,
+        0.7193245061228576
+      ],
+      "domain": "iid",
+      "mean": [
+        0.012217722121032577,
+        0.012217722122857537
+      ],
+      "objective": "ndu",
+      "root_signs": [
+        34,
+        21,
+        72,
+        1
+      ]
+    },
+    {
+      "baseline": "original",
+      "candidate": "linear_q79",
+      "ci": [
+        -0.7046249823181014,
+        0.7095885856832588
+      ],
+      "domain": "iid",
+      "mean": [
+        0.002481801681898589,
+        0.0024818016832587305
+      ],
+      "objective": "ndu",
+      "root_signs": [
+        25,
+        18,
+        84,
+        1
+      ]
+    },
+    {
+      "baseline": "original",
+      "candidate": "joint_fista",
+      "ci": [
+        -0.7031901065678036,
+        0.7110234614334955
+      ],
+      "domain": "iid",
+      "mean": [
+        0.00391667743219646,
+        0.003916677433495528
+      ],
+      "objective": "ndu",
+      "root_signs": [
+        26,
+        18,
+        84,
+        0
+      ]
+    },
+    {
+      "baseline": "original",
+      "candidate": "joint_adam",
+      "ci": [
+        -0.6990176932889984,
+        0.7151958747124147
+      ],
+      "domain": "iid",
+      "mean": [
+        0.008089090711001596,
+        0.008089090712414749
+      ],
+      "objective": "ndu",
+      "root_signs": [
+        30,
+        20,
+        78,
+        0
+      ]
+    },
+    {
+      "baseline": "linear_q79",
+      "candidate": "joint_q91",
+      "ci": [
+        -0.6973708635622261,
+        0.716842704440959
+      ],
+      "domain": "iid",
+      "mean": [
+        0.009735920437773845,
+        0.009735920440958949
+      ],
+      "objective": "ndu",
+      "root_signs": [
+        26,
+        14,
+        63,
+        25
+      ]
+    },
+    {
+      "baseline": "joint_fista",
+      "candidate": "joint_q91",
+      "ci": [
+        -0.6988057393124629,
+        0.7154078286906611
+      ],
+      "domain": "iid",
+      "mean": [
+        0.008301044687537049,
+        0.008301044690661077
+      ],
+      "objective": "ndu",
+      "root_signs": [
+        20,
+        13,
+        65,
+        30
+      ]
+    },
+    {
+      "baseline": "joint_adam",
+      "candidate": "joint_q91",
+      "ci": [
+        -0.7029781525913822,
+        0.711235415411856
+      ],
+      "domain": "iid",
+      "mean": [
+        0.004128631408617828,
+        0.004128631411855941
+      ],
+      "objective": "ndu",
+      "root_signs": [
+        19,
+        16,
+        63,
+        30
+      ]
+    },
+    {
+      "baseline": "original",
+      "candidate": "joint_q91",
+      "ci": [
+        -1.1333707093411478,
+        1.1300781062443062
+      ],
+      "domain": "ood",
+      "mean": [
+        -0.0016463015491477524,
+        -0.0016463015476937562
+      ],
+      "objective": "linear",
+      "root_signs": [
+        21,
+        14,
+        91,
+        2
+      ]
+    },
+    {
+      "baseline": "original",
+      "candidate": "linear_q79",
+      "ci": [
+        -1.139684501226603,
+        1.1237643143583407
+      ],
+      "domain": "ood",
+      "mean": [
+        -0.007960093434602921,
+        -0.007960093433659337
+      ],
+      "objective": "linear",
+      "root_signs": [
+        13,
+        14,
+        101,
+        0
+      ]
+    },
+    {
+      "baseline": "original",
+      "candidate": "joint_fista",
+      "ci": [
+        -1.1312985866906229,
+        1.1321502288943521
+      ],
+      "domain": "ood",
+      "mean": [
+        0.00042582110137717077,
+        0.0004258211023520756
+      ],
+      "objective": "linear",
+      "root_signs": [
+        14,
+        11,
+        103,
+        0
+      ]
+    },
+    {
+      "baseline": "original",
+      "candidate": "joint_adam",
+      "ci": [
+        -1.13167434178164,
+        1.1317744738035629
+      ],
+      "domain": "ood",
+      "mean": [
+        5.006601035997034e-05,
+        5.0066011562776864e-05
+      ],
+      "objective": "linear",
+      "root_signs": [
+        17,
+        15,
+        95,
+        1
+      ]
+    },
+    {
+      "baseline": "linear_q79",
+      "candidate": "joint_q91",
+      "ci": [
+        -1.1254106159074884,
+        1.138038199678909
+      ],
+      "domain": "ood",
+      "mean": [
+        0.006313791884511585,
+        0.006313791886909164
+      ],
+      "objective": "linear",
+      "root_signs": [
+        18,
+        11,
+        89,
+        10
+      ]
+    },
+    {
+      "baseline": "joint_fista",
+      "candidate": "joint_q91",
+      "ci": [
+        -1.1337965304434998,
+        1.1296522851429291
+      ],
+      "domain": "ood",
+      "mean": [
+        -0.002072122651499828,
+        -0.002072122649070927
+      ],
+      "objective": "linear",
+      "root_signs": [
+        10,
+        12,
+        90,
+        16
+      ]
+    },
+    {
+      "baseline": "joint_adam",
+      "candidate": "joint_q91",
+      "ci": [
+        -1.1334207753527106,
+        1.1300280402339462
+      ],
+      "domain": "ood",
+      "mean": [
+        -0.0016963675607105293,
+        -0.0016963675580537266
+      ],
+      "objective": "linear",
+      "root_signs": [
+        12,
+        11,
+        88,
+        17
+      ]
+    },
+    {
+      "baseline": "original",
+      "candidate": "joint_q91",
+      "ci": [
+        -0.7184227817315669,
+        0.6957907862697206
+      ],
+      "domain": "ood",
+      "mean": [
+        -0.011315997731566938,
+        -0.011315997730279475
+      ],
+      "objective": "ndu",
+      "root_signs": [
+        20,
+        15,
+        91,
+        2
+      ]
+    },
+    {
+      "baseline": "original",
+      "candidate": "linear_q79",
+      "ci": [
+        -0.7182056592148014,
+        0.6960079087860355
+      ],
+      "domain": "ood",
+      "mean": [
+        -0.011098875214801405,
+        -0.011098875213964488
+      ],
+      "objective": "ndu",
+      "root_signs": [
+        13,
+        14,
+        101,
+        0
+      ]
+    },
+    {
+      "baseline": "original",
+      "candidate": "joint_fista",
+      "ci": [
+        -0.7143801494660141,
+        0.6998334185348555
+      ],
+      "domain": "ood",
+      "mean": [
+        -0.007273365466014142,
+        -0.007273365465144561
+      ],
+      "objective": "ndu",
+      "root_signs": [
+        14,
+        11,
+        103,
+        0
+      ]
+    },
+    {
+      "baseline": "original",
+      "candidate": "joint_adam",
+      "ci": [
+        -0.7123882706044125,
+        0.7018252973966527
+      ],
+      "domain": "ood",
+      "mean": [
+        -0.005281486604412431,
+        -0.0052814866033473835
+      ],
+      "objective": "ndu",
+      "root_signs": [
+        16,
+        16,
+        95,
+        1
+      ]
+    },
+    {
+      "baseline": "linear_q79",
+      "candidate": "joint_q91",
+      "ci": [
+        -0.7073239065176025,
+        0.7068896614845219
+      ],
+      "domain": "ood",
+      "mean": [
+        -0.00021712251760244963,
+        -0.000217122515478069
+      ],
+      "objective": "ndu",
+      "root_signs": [
+        18,
+        11,
+        89,
+        10
+      ]
+    },
+    {
+      "baseline": "joint_fista",
+      "candidate": "joint_q91",
+      "ci": [
+        -0.7111494162664224,
+        0.7030641517357347
+      ],
+      "domain": "ood",
+      "mean": [
+        -0.004042632266422376,
+        -0.004042632264265333
+      ],
+      "objective": "ndu",
+      "root_signs": [
+        10,
+        12,
+        90,
+        16
+      ]
+    },
+    {
+      "baseline": "joint_adam",
+      "candidate": "joint_q91",
+      "ci": [
+        -0.7131412951282196,
+        0.701072272874133
+      ],
+      "domain": "ood",
+      "mean": [
+        -0.006034511128219554,
+        -0.006034511125867044
+      ],
+      "objective": "ndu",
+      "root_signs": [
+        11,
+        12,
+        88,
+        17
+      ]
+    }
+  ],
+  "wall_seconds": 12.641074540035333
+}
