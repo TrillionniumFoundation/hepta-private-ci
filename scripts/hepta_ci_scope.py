@@ -114,6 +114,7 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
     full_repo = force_full
     pon_pair = force_full
     runtime_codex = force_full
+    chat_owner = force_full
 
     for path in paths:
         parts = PurePosixPath(path).parts
@@ -137,6 +138,25 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
             path.startswith("docs/modules/runtime.codex/")
             or path == "qualification/module-execution-dossiers/detail/runtime.codex.md"
         )
+        if path.startswith(
+            (
+                "codex-rs/hepta-matrixd/",
+                "codex-rs/hepta-matrix-store/",
+                "codex-rs/hepta-agentd/",
+                "codex-rs/queue-extension/",
+                "codex-rs/app-server-client/",
+                "codex-rs/app-server-protocol/",
+                "codex-rs/core/",
+                "codex-rs/state/",
+                "codex-rs/protocol/",
+                "apps/hepta-ui-shared/",
+                "apps/hepta-control-ui/rust/",
+            )
+        ) or path in {
+            "scripts/hepta_chat_owner_ci.py",
+            "scripts/test_hepta_chat_owner_ci.py",
+        }:
+            chat_owner = True
 
         if path in DERIVED_ONLY_DOCS or path.startswith(
             "qualification/module-execution-dossiers/detail/"
@@ -239,6 +259,7 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
         # Any native owner can reach the runtime through reverse/dev edges.
         # Keep its source and deterministic-merge qualification conservative.
         "runtime_codex": runtime_codex or bool(selected) or full_repo,
+        "chat_owner": chat_owner or full_repo,
     }
 
 

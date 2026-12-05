@@ -28,6 +28,7 @@ jobs:
       full_repo: ${{ steps.scope.outputs.full_repo }}
       pon_pair: ${{ steps.scope.outputs.pon_pair }}
       runtime_codex: ${{ steps.scope.outputs.runtime_codex }}
+      chat_owner: ${{ steps.scope.outputs.chat_owner }}
     steps:
       - name: Checkout exact candidate
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -91,6 +92,12 @@ jobs:
     with:
       profile: development
     secrets: inherit
+
+  hepta-chat-owner:
+    name: Hepta chat owner and real queue
+    needs: scope
+    if: needs.scope.outputs.chat_owner == 'true'
+    uses: ./.github/workflows/hepta-chat-owner-qualification.yml
 
   bazel:
     name: Bazel
@@ -295,6 +302,7 @@ jobs:
       - scope
       - runtime-codex
       - hepta-contract-gate
+      - hepta-chat-owner
       - bazel
       - blob-size-policy
       - cargo-deny
@@ -318,6 +326,7 @@ jobs:
           FULL_REPO: ${{ needs.scope.outputs.full_repo }}
           PON_PAIR: ${{ needs.scope.outputs.pon_pair }}
           RUNTIME_CODEX: ${{ needs.scope.outputs.runtime_codex }}
+          CHAT_OWNER: ${{ needs.scope.outputs.chat_owner }}
         shell: bash
         run: |
           set -euo pipefail
@@ -337,6 +346,8 @@ jobs:
               allowed.append("runtime-codex")
           if not (native or full):
               allowed.append("hepta-contract-gate")
+          if os.environ["CHAT_OWNER"] != "true":
+              allowed.append("hepta-chat-owner")
           if not full:
               allowed += ["bazel", "cargo-deny", "repo-checks", "rust-ci", "sdk"]
           if not (native and not full):
