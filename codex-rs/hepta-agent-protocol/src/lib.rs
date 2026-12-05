@@ -3,6 +3,8 @@
 #![forbid(unsafe_code)]
 
 mod authbus;
+mod automation_effect_chain;
+mod automation_pon_packet;
 mod capabilities;
 mod evidence;
 pub mod frozen_credit;
@@ -14,7 +16,12 @@ pub use authbus::AuthBusTextState;
 pub use authbus::AuthBusTextStatus;
 pub use authbus::ObjectiveRunAdmission;
 pub use authbus::ObjectiveStartOutcome;
+pub use automation_effect_chain::AutomationEffectChainObservationV3;
+pub use automation_effect_chain::AutomationEffectChainSnapshotV1;
+pub use automation_pon_packet::AGENTD_CAPABILITY_AUTOMATION_PON_PACKET_V1;
+pub use automation_pon_packet::AutomationPonPacketV1;
 pub use capabilities::AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2;
+pub use capabilities::AGENTD_CAPABILITY_AUTOMATION_EFFECT_CHAIN_OBSERVATION_V1;
 pub use capabilities::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT;
 pub use capabilities::AGENTD_CAPABILITY_CANONICAL_INTELLIGENCE_V1;
 pub use capabilities::AGENTD_CAPABILITY_SCHEMA_VERSION;
@@ -734,6 +741,17 @@ pub enum AgentdMethod {
         step_id: String,
         attempt: u32,
     },
+    AutomationResumePonPacketV1 {
+        intent: AuthorizedEffectIntent,
+        packet: AutomationPonPacketV1,
+        signed_grant: Box<SignedFinalUseGrant>,
+        command_id: String,
+    },
+    AutomationObserveEffectChainV1 {
+        run_id: String,
+        step_id: String,
+        attempt: u32,
+    },
     AutomationList {
         limit: u16,
     },
@@ -833,6 +851,7 @@ pub enum AgentdPayload {
     AutomationTask(AutomationTask),
     AutomationEffect(AutomationEffectSnapshot),
     AutomationEffectReconcile(AutomationEffectReconcileSnapshot),
+    AutomationEffectChainV1(AutomationEffectChainSnapshotV1),
     AutomationTasks {
         tasks: Vec<AutomationTask>,
     },

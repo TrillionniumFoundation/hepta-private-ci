@@ -13,6 +13,10 @@ use sqlx::Row;
 use crate::AutomationStore;
 use crate::TaskFlowError;
 
+/// Maximum exact provider payload retained by the durable dispatch owner.
+/// Packet transports use this same bound before allocating or accepting bytes.
+pub const MAX_EFFECT_RECONCILIATION_PAYLOAD_BYTES: usize = 1024 * 1024;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(crate) enum EffectDispatchObservationKind {
     ProvenAbsent,
@@ -51,7 +55,7 @@ pub(crate) struct EffectDispatchObservation {
     pub(crate) observed_at_ms: u64,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Eq, PartialEq)]
 pub(crate) struct EffectDispatchAttempt {
     pub(crate) run_id: String,
     pub(crate) step_id: String,
@@ -59,6 +63,7 @@ pub(crate) struct EffectDispatchAttempt {
     pub(crate) intent_digest: Sha256Digest,
     pub(crate) payload_digest: Sha256Digest,
     pub(crate) provider_effect_key: Option<ProviderEffectKey>,
+    pub(crate) wire_payload: Option<Vec<u8>>,
     pub(crate) binding_digest: Sha256Digest,
     pub(crate) destination_id: String,
     pub(crate) authority_epoch: u64,
@@ -67,6 +72,24 @@ pub(crate) struct EffectDispatchAttempt {
     pub(crate) record_command_id: String,
     pub(crate) started_at_ms: u64,
     pub(crate) observation: Option<EffectDispatchObservation>,
+}
+
+impl std::fmt::Debug for EffectDispatchAttempt {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter
+            .debug_struct("EffectDispatchAttempt")
+            .field("run_id", &self.run_id)
+            .field("step_id", &self.step_id)
+            .field("attempt", &self.attempt)
+            .field("provider_effect_key", &self.provider_effect_key)
+            .field("payload_digest", &self.payload_digest)
+            .field(
+                "wire_payload_bytes",
+                &self.wire_payload.as_ref().map(Vec::len),
+            )
+            .field("observation", &self.observation)
+            .finish_non_exhaustive()
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -85,6 +108,7 @@ impl AutomationStore {
         intent_digest: &Sha256Digest,
         payload_digest: &Sha256Digest,
         provider_effect_key: Option<&ProviderEffectKey>,
+        wire_payload: Option<&[u8]>,
         binding_digest: &Sha256Digest,
         destination_id: &str,
         authority_epoch: u64,
@@ -93,13 +117,14 @@ impl AutomationStore {
         record_command_id: &str,
         started_at_ms: u64,
     ) -> Result<EffectDispatchStart, TaskFlowError> {
+        validate_reconciliation_payload(provider_effect_key, payload_digest, wire_payload)?;
         let inserted = sqlx::query(
             "INSERT INTO taskflow_effect_dispatch_attempts (
                 owner_agent_id, run_id, step_id, attempt, intent_digest,
                 payload_digest, binding_digest, destination_id, authority_epoch,
                 grant_id, grant_nonce_digest, record_command_id, started_at_ms,
-                provider_effect_key
-             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                provider_effect_key, wire_payload
+             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         )
         .bind(self.taskflow_owner_agent_id().as_str())
         .bind(run_id)
@@ -115,6 +140,7 @@ impl AutomationStore {
         .bind(record_command_id)
         .bind(to_i64(started_at_ms)?)
         .bind(provider_effect_key.map(ProviderEffectKey::as_str))
+        .bind(wire_payload)
         .execute(self.taskflow_pool())
         .await;
 
@@ -142,6 +168,7 @@ impl AutomationStore {
                 if existing.intent_digest != *intent_digest
                     || existing.payload_digest != *payload_digest
                     || existing.provider_effect_key.as_ref() != provider_effect_key
+                    || existing.wire_payload.as_deref() != wire_payload
                     || existing.binding_digest != *binding_digest
                     || existing.destination_id != destination_id
                     || existing.record_command_id != record_command_id
@@ -381,8 +408,23 @@ fn effect_attempt_from_row(
         .map(ProviderEffectKey::parse)
         .transpose()
         .map_err(|_| TaskFlowError::Corrupt("effect provider identity".to_string()))?;
+    let payload_digest = Sha256Digest::parse(
+        row.try_get::<String, _>("payload_digest")
+            .map_err(|_| TaskFlowError::Corrupt("effect payload digest".to_string()))?,
+    )
+    .map_err(|_| TaskFlowError::Corrupt("effect payload digest".to_string()))?;
+    let wire_payload = row
+        .try_get::<Option<Vec<u8>>, _>("wire_payload")
+        .map_err(|_| TaskFlowError::Corrupt("effect recovery payload column".to_string()))?;
+    validate_reconciliation_payload(
+        provider_effect_key.as_ref(),
+        &payload_digest,
+        wire_payload.as_deref(),
+    )
+    .map_err(|_| TaskFlowError::Corrupt("effect recovery payload binding".to_string()))?;
     Ok(EffectDispatchAttempt {
         provider_effect_key,
+        wire_payload,
         run_id: row
             .try_get("run_id")
             .map_err(|_| TaskFlowError::Corrupt("effect run id".to_string()))?,
@@ -399,11 +441,7 @@ fn effect_attempt_from_row(
                 .map_err(|_| TaskFlowError::Corrupt("effect intent digest".to_string()))?,
         )
         .map_err(|_| TaskFlowError::Corrupt("effect intent digest".to_string()))?,
-        payload_digest: Sha256Digest::parse(
-            row.try_get::<String, _>("payload_digest")
-                .map_err(|_| TaskFlowError::Corrupt("effect payload digest".to_string()))?,
-        )
-        .map_err(|_| TaskFlowError::Corrupt("effect payload digest".to_string()))?,
+        payload_digest,
         binding_digest: Sha256Digest::parse(
             row.try_get::<String, _>("binding_digest")
                 .map_err(|_| TaskFlowError::Corrupt("effect binding digest".to_string()))?,
@@ -433,6 +471,26 @@ fn effect_attempt_from_row(
         )?,
         observation,
     })
+}
+
+pub(crate) fn validate_reconciliation_payload(
+    provider_effect_key: Option<&ProviderEffectKey>,
+    payload_digest: &Sha256Digest,
+    wire_payload: Option<&[u8]>,
+) -> Result<(), TaskFlowError> {
+    // v20/v22 key-only rows are valid. Only newly opted-in payloads require
+    // the durable identity, nonempty bound and exact signed payload digest.
+    if let Some(bytes) = wire_payload
+        && (provider_effect_key.is_none()
+            || bytes.is_empty()
+            || bytes.len() > MAX_EFFECT_RECONCILIATION_PAYLOAD_BYTES
+            || Sha256Digest::for_bytes(bytes) != *payload_digest)
+    {
+        return Err(TaskFlowError::Invalid(
+            "effect recovery payload is not bound to the provider identity/digest".to_string(),
+        ));
+    }
+    Ok(())
 }
 
 fn to_u64(value: i64) -> Result<u64, TaskFlowError> {
@@ -556,6 +614,7 @@ mod tests {
                 &intent,
                 &payload,
                 Some(&provider_effect_key),
+                None,
                 &binding,
                 "provider:test",
                 7,
@@ -569,6 +628,7 @@ mod tests {
         let EffectDispatchStart::Inserted(attempt) = started else {
             panic!("expected a new effect attempt");
         };
+        assert_eq!(attempt.wire_payload, None);
         assert_eq!(
             attempt.provider_effect_key.as_ref(),
             Some(&provider_effect_key)
@@ -607,6 +667,7 @@ mod tests {
             .expect("pending after reopen");
         assert_eq!(pending.len(), 1);
         assert_eq!(pending[0].grant_id, "grant-1");
+        assert_eq!(pending[0].wire_payload, None);
         assert_eq!(
             pending[0].provider_effect_key.as_ref(),
             Some(&provider_effect_key)
@@ -669,5 +730,144 @@ mod tests {
             Err(TaskFlowError::Conflict(_))
         ));
         reopened.close().await;
+    }
+    async fn begin_recovery_payload(
+        store: &AutomationStore,
+        key: Option<&ProviderEffectKey>,
+        digest: &Sha256Digest,
+        payload: Option<&[u8]>,
+    ) -> Result<EffectDispatchStart, TaskFlowError> {
+        store
+            .begin_effect_dispatch_attempt(
+                "effect-run",
+                "work",
+                1,
+                &Sha256Digest::for_bytes(b"effect-intent"),
+                digest,
+                key,
+                payload,
+                &Sha256Digest::for_bytes(b"effect-binding"),
+                "provider:test",
+                7,
+                "grant-payload",
+                &Sha256Digest::for_bytes(b"payload-nonce"),
+                "payload-command",
+                30,
+            )
+            .await
+    }
+
+    #[tokio::test]
+    async fn exact_recovery_payload_survives_restart_without_mutating_legacy_key_only_rows() {
+        const WIRE: &[u8] = b"private exact recovery packet";
+        for stored in [None, Some(WIRE)] {
+            let (_temp, layout, store, _fence) = prepared_store().await;
+            let key = ProviderEffectKey::for_operation("provider:test", "effect-run", "work")
+                .expect("key");
+            let digest = Sha256Digest::for_bytes(WIRE);
+            let first = begin_recovery_payload(&store, Some(&key), &digest, stored)
+                .await
+                .expect("first barrier");
+            let EffectDispatchStart::Inserted(first) = first else {
+                panic!("new barrier required")
+            };
+            assert_eq!(first.wire_payload.as_deref(), stored);
+            assert!(!format!("{first:?}").contains("wire_payload:"));
+            store.close().await;
+            let reopened = AutomationStore::open(&layout).await.expect("reopen");
+            let pending = reopened
+                .authorized_taskflow_effect_attempt("effect-run", "work", 1)
+                .await
+                .expect("read pending")
+                .expect("retained pending");
+            assert_eq!(pending.provider_effect_key.as_ref(), Some(&key));
+            assert_eq!(pending.wire_payload.as_deref(), stored);
+            assert!(!format!("{pending:?}").contains("wire_payload:"));
+            assert!(matches!(
+                begin_recovery_payload(&reopened, Some(&key), &digest, stored)
+                    .await
+                    .expect("same barrier"),
+                EffectDispatchStart::Existing(_)
+            ));
+            let changed = if stored.is_some() { None } else { Some(WIRE) };
+            assert!(matches!(
+                begin_recovery_payload(&reopened, Some(&key), &digest, changed).await,
+                Err(TaskFlowError::Conflict(_))
+            ));
+            assert!(sqlx::query("UPDATE taskflow_effect_dispatch_attempts SET wire_payload = ? WHERE run_id = 'effect-run'")
+                .bind(b"rewrite".as_slice()).execute(reopened.taskflow_pool()).await.is_err());
+            let retained = reopened
+                .authorized_taskflow_effect_attempt("effect-run", "work", 1)
+                .await
+                .expect("unchanged pending")
+                .expect("present");
+            assert_eq!(retained.wire_payload.as_deref(), stored);
+            reopened.close().await;
+        }
+    }
+
+    #[tokio::test]
+    async fn invalid_recovery_bytes_cannot_cross_the_durable_dispatch_barrier() {
+        const WIRE: &[u8] = b"exact packet";
+        let (_temp, _layout, store, _fence) = prepared_store().await;
+        let key =
+            ProviderEffectKey::for_operation("provider:test", "effect-run", "work").expect("key");
+        let digest = Sha256Digest::for_bytes(WIRE);
+        let oversized = vec![0_u8; MAX_EFFECT_RECONCILIATION_PAYLOAD_BYTES + 1];
+        for (identity, bytes) in [
+            (Some(&key), b"".as_slice()),
+            (Some(&key), b"other packet".as_slice()),
+            (Some(&key), oversized.as_slice()),
+            (None, WIRE),
+        ] {
+            assert!(matches!(
+                begin_recovery_payload(&store, identity, &digest, Some(bytes)).await,
+                Err(TaskFlowError::Invalid(_))
+            ));
+            assert!(
+                store
+                    .effect_dispatch_attempt("effect-run", "work", 1)
+                    .await
+                    .expect("barrier read")
+                    .is_none()
+            );
+        }
+        store.close().await;
+    }
+
+    #[tokio::test]
+    async fn corrupt_durable_recovery_payload_is_not_returned_to_a_provider() {
+        const WIRE: &[u8] = b"exact packet";
+        let (_temp, _layout, store, _fence) = prepared_store().await;
+        let key =
+            ProviderEffectKey::for_operation("provider:test", "effect-run", "work").expect("key");
+        begin_recovery_payload(
+            &store,
+            Some(&key),
+            &Sha256Digest::for_bytes(WIRE),
+            Some(WIRE),
+        )
+        .await
+        .expect("barrier");
+        // Explicit storage-corruption injection bypasses the immutable owner
+        // trigger; the reader must still recheck the signed digest binding.
+        sqlx::query("DROP TRIGGER taskflow_effect_dispatch_attempts_no_update")
+            .execute(store.taskflow_pool())
+            .await
+            .expect("fault injection only");
+        sqlx::query("UPDATE taskflow_effect_dispatch_attempts SET wire_payload = ?")
+            .bind(b"corrupt packet".as_slice())
+            .execute(store.taskflow_pool())
+            .await
+            .expect("corrupt storage");
+        assert!(matches!(
+            store
+                .authorized_taskflow_effect_attempt("effect-run", "work", 1)
+                .await,
+            Err(crate::AuthorizedEffectError::TaskFlow(
+                TaskFlowError::Corrupt(_)
+            ))
+        ));
+        store.close().await;
     }
 }

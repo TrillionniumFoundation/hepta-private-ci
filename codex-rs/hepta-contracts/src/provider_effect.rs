@@ -1205,6 +1205,12 @@ pub trait ProviderEffectAdapter: Send + Sync {
         ProviderEffectIdempotencyCapability::Unsupported
     }
 
+    /// Whether recovery needs the original bytes in the private durable owner.
+    /// Existing transports retain digest/key-only storage unless they opt in.
+    fn requires_reconciliation_payload(&self) -> bool {
+        false
+    }
+
     fn dispatch<'a>(
         &'a self,
         intent: &'a ProviderEffectIntent,
@@ -1245,6 +1251,17 @@ pub trait ProviderEffectAdapter: Send + Sync {
         intent: &'a ProviderEffectIntent,
     ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
         self.lookup(&intent.key)
+    }
+
+    /// Recover using exact durable bytes when the provider requires them.
+    /// Missing bytes never authorize a coordinator to reconstruct or resend a
+    /// request. Legacy transports keep their intent-bound lookup unchanged.
+    fn lookup_for_reconciliation<'a>(
+        &'a self,
+        intent: &'a ProviderEffectIntent,
+        _wire_payload: Option<&'a [u8]>,
+    ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
+        self.lookup_for_intent(intent)
     }
 }
 
@@ -2416,6 +2433,35 @@ mod tests {
                 .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
             self.lookup(&intent.key)
         }
+    }
+
+    #[tokio::test]
+    async fn optional_recovery_payload_keeps_legacy_intent_lookup_without_dispatch() {
+        let adapter = ScriptedAdapter::default();
+        let intent = intent(b"payload-a");
+        assert!(!adapter.requires_reconciliation_payload());
+        for payload in [None, Some(b"payload-a".as_slice())] {
+            assert_eq!(
+                adapter.lookup_for_reconciliation(&intent, payload).await,
+                ProviderEffectLookup::Unknown
+            );
+        }
+        assert_eq!(
+            adapter
+                .intent_lookups
+                .load(std::sync::atomic::Ordering::Relaxed),
+            2
+        );
+        assert_eq!(
+            adapter.lookups.load(std::sync::atomic::Ordering::Relaxed),
+            2
+        );
+        assert_eq!(
+            adapter
+                .dispatches
+                .load(std::sync::atomic::Ordering::Relaxed),
+            0
+        );
     }
 
     #[tokio::test]

@@ -69,6 +69,7 @@ pub use circuit_v2::CircuitPlanV2;
 pub use circuit_v2::CircuitPortV2;
 pub use circuit_v2::CircuitRunStateV2;
 pub use circuit_v2::CircuitRunV2;
+pub use effect_dispatch_ledger::MAX_EFFECT_RECONCILIATION_PAYLOAD_BYTES;
 pub use hcsn_job::HCSN_MAX_TRAINING_PAYLOAD_BYTES;
 pub use hcsn_job::HCSN_SUPERVISOR_SCHEMA_VERSION;
 pub use hcsn_job::HcsnJobEvidenceV1;
@@ -183,4 +184,4 @@ pub use taskflow_step::TaskFlowStepState;
 pub use timer_lifecycle::TimerDrainStatus;
 pub use timer_lifecycle::TimerPhase;
 
-pub const AUTOMATION_SCHEMA_VERSION: u32 = 22;
+pub const AUTOMATION_SCHEMA_VERSION: u32 = 23;

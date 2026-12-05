@@ -45,6 +45,11 @@ use crate::MemoryFederationScopeKind;
 use crate::ObjectiveStartOutcome;
 use crate::SessionIngress;
 
+#[path = "client_effect_chain.rs"]
+mod effect_chain;
+#[path = "client_pon_packet.rs"]
+mod pon_packet;
+
 pub struct AgentdClient {
     socket_path: PathBuf,
     expected_agent_id: AgentId,
@@ -767,6 +772,11 @@ impl AgentdClient {
 
     async fn send(&self, request: AgentdRequest) -> Result<AgentdResponse, AgentdError> {
         let expected_request_id = request.request_id;
+        let read_timeout = request
+            .method
+            .pon_packet_control_timeout_ms()
+            .map(|millis| Duration::from_millis(millis) + self.timeout)
+            .unwrap_or(self.timeout);
         let stream = timeout(self.timeout, UnixStream::connect(&self.socket_path))
             .await
             .map_err(|_| AgentdError::Protocol("agentd control connect timed out".to_string()))??;
@@ -783,7 +793,7 @@ impl AgentdClient {
             .map_err(|_| AgentdError::Protocol("agentd control write timed out".to_string()))??;
         let mut reader = BufReader::new(reader).take(MAX_CONTROL_FRAME_BYTES + 1);
         let mut response_bytes = Vec::new();
-        let count = timeout(self.timeout, reader.read_until(b'\n', &mut response_bytes))
+        let count = timeout(read_timeout, reader.read_until(b'\n', &mut response_bytes))
             .await
             .map_err(|_| AgentdError::Protocol("agentd control read timed out".to_string()))??;
         if count == 0 || count as u64 > MAX_CONTROL_FRAME_BYTES || !response_bytes.ends_with(b"\n")

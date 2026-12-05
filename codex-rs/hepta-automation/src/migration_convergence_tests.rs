@@ -307,3 +307,138 @@ async fn circuit_v20_owner_reopens_without_rewriting_either_checksum() {
         store.close().await;
     }
 }
+
+#[tokio::test]
+async fn v22_provider_identity_only_attempt_upgrades_without_rewriting_history_or_payload() {
+    use crate::TaskFlowDefinition;
+    use crate::TaskFlowEdgeSpec;
+    use crate::TaskFlowFence;
+    use crate::TaskFlowNodeKind;
+    use crate::TaskFlowNodeSpec;
+    use codex_hepta_contracts::ProviderEffectKey;
+
+    // Build the actual prior schema from its unchanged migration bytes.
+    let (pool, history_home) = historical_pool(false).await;
+    let mut connection = pool.acquire().await.expect("v22 connection");
+    for migration in MIGRATOR
+        .iter()
+        .filter(|migration| (6..=22).contains(&migration.version))
+    {
+        connection
+            .apply("_sqlx_migrations", migration)
+            .await
+            .expect("v22 migration");
+    }
+    drop(connection);
+    let before: Vec<(i64, Vec<u8>)> =
+        sqlx::query_as("SELECT version, checksum FROM _sqlx_migrations ORDER BY version")
+            .fetch_all(&pool)
+            .await
+            .expect("exact v22 checksums");
+    assert_eq!(before.len(), 22);
+    let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("owner");
+    let legacy = AutomationStore {
+        pool: pool.clone(),
+        owner_agent_id: owner.clone(),
+        path: history_home.path().join("historical.sqlite3"),
+        timer_epoch: sqlx::query_scalar(
+            "SELECT writer_epoch FROM automation_timer_lifecycle WHERE singleton = 1",
+        )
+        .fetch_one(&pool)
+        .await
+        .expect("legacy timer"),
+    };
+    let fence =
+        TaskFlowFence::new(owner.clone(), "effect-owner", 1, 1, "effect-fence").expect("fence");
+    let definition = TaskFlowDefinition::new(
+        "effect-recovery",
+        1,
+        "work",
+        vec![
+            TaskFlowNodeSpec::new("work", TaskFlowNodeKind::Activity),
+            TaskFlowNodeSpec::new("success", TaskFlowNodeKind::TerminalSuccess),
+            TaskFlowNodeSpec::new("failure", TaskFlowNodeKind::TerminalFailure),
+        ],
+        vec![
+            TaskFlowEdgeSpec::new("work", "success"),
+            TaskFlowEdgeSpec::new("work", "failure"),
+        ],
+        Vec::new(),
+        Sha256Digest::for_bytes(b"effect-policy"),
+    )
+    .expect("definition");
+    legacy
+        .register_taskflow_definition(&definition, &fence, 10)
+        .await
+        .expect("legacy definition");
+    legacy
+        .create_taskflow_run(
+            "retained-effect",
+            &definition.workflow_id,
+            definition.version,
+            definition.definition_digest(),
+            "effect-thread",
+            10,
+        )
+        .await
+        .expect("legacy run");
+    let key =
+        ProviderEffectKey::for_operation("provider:test", "retained-effect", "work").expect("key");
+    let digest = Sha256Digest::for_bytes(b"legacy wire is not recoverable");
+    sqlx::query("INSERT INTO taskflow_effect_dispatch_attempts (
+        owner_agent_id, run_id, step_id, attempt, intent_digest, payload_digest,
+        binding_digest, destination_id, authority_epoch, grant_id, grant_nonce_digest,
+        record_command_id, started_at_ms, provider_effect_key
+    ) VALUES (?, 'retained-effect', 'work', 1, ?, ?, ?, 'provider:test', 7, 'legacy-grant', ?, 'legacy-command', 30, ?)")
+        .bind(owner.as_str()).bind(digest.as_str()).bind(digest.as_str()).bind(digest.as_str())
+        .bind(Sha256Digest::for_bytes(b"legacy-nonce").as_str()).bind(key.as_str())
+        .execute(&pool).await.expect("exact old key-only row");
+
+    let root = tempfile::tempdir().expect("reopen destination");
+    let destination = root.path().canonicalize().expect("canonical destination");
+    sqlx::query("VACUUM INTO ?")
+        .bind(
+            destination
+                .join(AUTOMATION_DB_FILENAME)
+                .to_str()
+                .expect("path"),
+        )
+        .execute(&pool)
+        .await
+        .expect("persist exact old schema");
+    legacy.close().await;
+
+    for _ in 0..2 {
+        let store = AutomationStore::open_root(destination.clone(), owner.clone())
+            .await
+            .expect("public upgrade/reopen");
+        let pending = store
+            .authorized_taskflow_effect_attempt("retained-effect", "work", 1)
+            .await
+            .expect("compatible key-only row")
+            .expect("retained");
+        assert_eq!(pending.provider_effect_key.as_ref(), Some(&key));
+        assert_eq!(pending.payload_digest, digest);
+        assert_eq!(pending.wire_payload, None);
+        let after: Vec<(i64, Vec<u8>)> = sqlx::query_as(
+            "SELECT version, checksum FROM _sqlx_migrations WHERE version <= 22 ORDER BY version",
+        )
+        .fetch_all(&store.pool)
+        .await
+        .expect("unchanged checksums");
+        assert_eq!(after, before);
+        let schema: i64 = sqlx::query_scalar("SELECT schema_version FROM automation_meta")
+            .fetch_one(&store.pool)
+            .await
+            .expect("current schema");
+        assert_eq!(schema, i64::from(AUTOMATION_SCHEMA_VERSION));
+        assert!(
+            sqlx::query("UPDATE taskflow_effect_dispatch_attempts SET wire_payload = ?")
+                .bind(b"manufactured recovery bytes".as_slice())
+                .execute(&store.pool)
+                .await
+                .is_err()
+        );
+        store.close().await;
+    }
+}

@@ -81,6 +81,24 @@ BAZEL_SENSITIVE_TESTS = frozenset(
     }
 )
 
+# These packages own PoN's executable, TaskFlow attempt, control RPC, signed
+# capability, and final-use boundaries. Shared/unknown build inputs also retain
+# the paired qualification through full_repo below.
+PON_PACKAGES = frozenset(
+    {
+        "hepta-agentd",
+        "hepta-agent-protocol",
+        "hepta-automation",
+        "hepta-fleet",
+        "hepta-authbus",
+        "hepta-contracts",
+        "hepta-types",
+        "hepta-control-plane",
+        "hepta-evidence",
+        "hepta-paths",
+    }
+)
+
 
 CANONICAL_DOC_GROUPS = {
     "docs/modules/MODULES.json": {"lifecycle"},
@@ -94,6 +112,7 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
     selected = set(GROUPS) if force_full else set()
     derived = force_full
     full_repo = force_full
+    pon_pair = force_full
 
     for path in paths:
         parts = PurePosixPath(path).parts
@@ -105,6 +124,14 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
             or "\x00" in path
         ):
             raise ValueError(f"invalid repository path: {path!r}")
+
+        if len(parts) > 2 and parts[0] == "codex-rs" and parts[1] in PON_PACKAGES:
+            pon_pair = True
+        if path in {
+            "scripts/hepta_pon_pair_ci.py",
+            "scripts/test_hepta_pon_pair_ci.py",
+        }:
+            pon_pair = True
 
         if path in DERIVED_ONLY_DOCS or path.startswith(
             "qualification/module-execution-dossiers/detail/"
@@ -203,6 +230,7 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
         "native": bool(selected),
         "derived": derived,
         "full_repo": full_repo,
+        "pon_pair": pon_pair or full_repo,
     }
 
 
