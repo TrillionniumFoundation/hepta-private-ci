@@ -177,14 +177,16 @@ fn verify_backup(
     if metadata.file_type().is_symlink() || !metadata.is_dir() {
         return Err(ArtifactOwnerReconciliationError::PathBoundary);
     }
-    let complete = decode_complete(&read_bounded_file(
+    let (complete_file, complete_bytes) = read_bounded_open_file(
         &destination.join("BACKUP.complete"),
         16 * 1024,
-    )?)?;
+    )?;
+    let complete = decode_complete(&complete_bytes)?;
     if complete.backup_id != *expected_backup_id {
         return Err(ArtifactOwnerReconciliationError::CorruptBackup);
     }
-    let manifest_bytes = read_bounded_file(&destination.join("BACKUP.manifest"), 8 * 1024 * 1024)?;
+    let (manifest_file, manifest_bytes) =
+        read_bounded_open_file(&destination.join("BACKUP.manifest"), 8 * 1024 * 1024)?;
     if Digest32::of_bytes(&manifest_bytes) != complete.manifest_digest {
         return Err(ArtifactOwnerReconciliationError::CorruptBackup);
     }
@@ -197,6 +199,12 @@ fn verify_backup(
         return Err(ArtifactOwnerReconciliationError::CorruptBackup);
     }
     verify_manifest_files(destination, &manifest)?;
+    // Completion bytes can be visible after their original file or directory
+    // synchronization failed. Reconcile the same validated handles before
+    // returning a durable receipt; hashing visible bytes alone is insufficient.
+    manifest_file.sync_all()?;
+    complete_file.sync_all()?;
+    sync_directory_v1(destination).map_err(ArtifactOwnerReconciliationError::Durability)?;
     Ok((
         ArtifactOwnerBackupReceiptV1 {
             backup_id: complete.backup_id,
@@ -412,18 +420,24 @@ fn read_bounded_file(
     path: &Path,
     maximum: u64,
 ) -> Result<Vec<u8>, ArtifactOwnerReconciliationError> {
+    read_bounded_open_file(path, maximum).map(|(_, bytes)| bytes)
+}
+
+fn read_bounded_open_file(
+    path: &Path,
+    maximum: u64,
+) -> Result<(File, Vec<u8>), ArtifactOwnerReconciliationError> {
     let metadata = fs::symlink_metadata(path)?;
     if metadata.file_type().is_symlink() || !metadata.is_file() || metadata.len() > maximum {
         return Err(ArtifactOwnerReconciliationError::PathBoundary);
     }
     let mut bytes = Vec::with_capacity(metadata.len() as usize);
-    File::open(path)?
-        .take(maximum + 1)
-        .read_to_end(&mut bytes)?;
+    let mut file = File::open(path)?;
+    (&mut file).take(maximum + 1).read_to_end(&mut bytes)?;
     if bytes.len() as u64 > maximum {
         return Err(ArtifactOwnerReconciliationError::Capacity);
     }
-    Ok(bytes)
+    Ok((file, bytes))
 }
 
 fn ensure_parent_directories(
