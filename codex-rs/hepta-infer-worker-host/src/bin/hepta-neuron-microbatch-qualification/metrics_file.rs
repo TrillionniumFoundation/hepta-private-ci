@@ -29,3 +29,7 @@ impl QualificationMetricsFile {
         Ok(std::fs::metadata(&self.path)?.len())
     }
 }
+
+#[cfg(test)]
+#[path = "metrics_file_tests.rs"]
+mod tests;
