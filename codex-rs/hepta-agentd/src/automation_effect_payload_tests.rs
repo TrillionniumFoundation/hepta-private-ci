@@ -92,7 +92,8 @@ fn open_effect_host(
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn plain_host_rejects_skill_envelopes_before_claim_or_provider_contact() -> anyhow::Result<()> {
+async fn plain_host_rejects_skill_envelopes_before_claim_or_provider_contact() -> anyhow::Result<()>
+{
     // These are the original ActionSkillInvocationV1 wire fields. This fixture
     // compiles before the missing Action Skill contract and guard are restored.
     let contract_digest = Sha256Digest::for_bytes(b"act1-host-rejection-contract");
@@ -106,9 +107,21 @@ async fn plain_host_rejects_skill_envelopes_before_claim_or_provider_contact() -
     let mut variants = vec![("typed_v1", wire.clone())];
     for (name, field, replacement) in [
         ("future_version", "schema_version", serde_json::json!(2)),
-        ("wrong_version_type", "schema_version", serde_json::json!("1")),
-        ("invalid_contract_digest", "contract_digest", serde_json::Value::Null),
-        ("invalid_destination_type", "destination_id", serde_json::json!(7)),
+        (
+            "wrong_version_type",
+            "schema_version",
+            serde_json::json!("1"),
+        ),
+        (
+            "invalid_contract_digest",
+            "contract_digest",
+            serde_json::Value::Null,
+        ),
+        (
+            "invalid_destination_type",
+            "destination_id",
+            serde_json::json!(7),
+        ),
         ("invalid_body_type", "body", serde_json::json!("opaque")),
     ] {
         let mut changed = value.clone();
@@ -182,7 +195,11 @@ async fn plain_host_rejects_skill_envelopes_before_claim_or_provider_contact() -
                 now_ms + 5,
             )
             .await;
-        let provider_contacts = server.received_requests().await.context("HTTP requests")?.len();
+        let provider_contacts = server
+            .received_requests()
+            .await
+            .context("HTTP requests")?
+            .len();
         eprintln!("{name}: provider_contacts={provider_contacts}, result={result:?}");
         assert!(
             matches!(result, Err(AgentdError::Invalid(ref reason))
@@ -191,7 +208,11 @@ async fn plain_host_rejects_skill_envelopes_before_claim_or_provider_contact() -
         );
         assert_eq!(host.authority.capacity()?, before_capacity, "{name}");
         assert_eq!(host.authority.frontier()?, before_frontier, "{name}");
-        assert_eq!(fixture.store.taskflow_run(&intent.run_id).await?, run_before, "{name}");
+        assert_eq!(
+            fixture.store.taskflow_run(&intent.run_id).await?,
+            run_before,
+            "{name}"
+        );
         assert_eq!(
             fixture.store.authorized_taskflow_effect_attempt(
                 &intent.run_id,
@@ -202,10 +223,10 @@ async fn plain_host_rejects_skill_envelopes_before_claim_or_provider_contact() -
             "{name}"
         );
         assert_eq!(
-            fixture.store.read_authorized_taskflow_effect_receipt(
-                &intent,
-                "agentd-product-effect-dispatch",
-            ).await?,
+            fixture
+                .store
+                .read_authorized_taskflow_effect_receipt(&intent, "agentd-product-effect-dispatch",)
+                .await?,
             None,
             "{name}"
         );
@@ -256,13 +277,34 @@ async fn plain_host_preserves_opaque_payloads_outside_skill_identity() -> anyhow
         let (host, signer, _) = open_effect_host(&fixture, &server, &scope)?;
         let grant = signed_final_use(&intent, now_ms, &signer)?;
         let first = host
-            .execute(&fixture.store, &intent, wire, &grant, "agentd-product-effect-dispatch", now_ms + 5)
+            .execute(
+                &fixture.store,
+                &intent,
+                wire,
+                &grant,
+                "agentd-product-effect-dispatch",
+                now_ms + 5,
+            )
             .await?;
         let replay = host
-            .execute(&fixture.store, &intent, wire, &grant, "agentd-product-effect-dispatch", now_ms + 6)
+            .execute(
+                &fixture.store,
+                &intent,
+                wire,
+                &grant,
+                "agentd-product-effect-dispatch",
+                now_ms + 6,
+            )
             .await?;
         assert_eq!(replay, first);
-        assert_eq!(server.received_requests().await.context("HTTP requests")?.len(), 1);
+        assert_eq!(
+            server
+                .received_requests()
+                .await
+                .context("HTTP requests")?
+                .len(),
+            1
+        );
         server.verify().await;
     }
     Ok(())
