@@ -1,0 +1,42 @@
+{
+  "profile": "circuit-heldout-v3-native-input-composition-v1",
+  "base_commit": "61361a05ab7e5f57e301d2472ac258a83ff66c62",
+  "base_tree": "56200b8084bbf7c3db77c147102a39553fc69ccb",
+  "author_base_commit": "7b43fe820cd4c4498faf31cbe0d0b3a69c7d37d4",
+  "author_manifest_sha256": "d8387bbe7a58f5e00fc2f68c6891f1c07f07c925411709719c335dd6f5135623",
+  "sources": {
+    "codex-rs/hepta-neuron/src/cell_edge_heldout.rs": "61139ead8229d8bed0545b6f6266e913a6abbe27b9ab261ede09496c9827d69e",
+    "codex-rs/hepta-neuron/src/cell_edge_heldout_types.rs": "8bd78ac52006341242f3eb20f6154dbc6a240a0ae7ea3f36fc19f2613589d209",
+    "codex-rs/hepta-neuron/src/cell_edge_heldout_tests.rs": "2f5cba1b7d1f7915e9fc921356afbe1d8fe289d2b0a16f33106d134432f8a30b",
+    "codex-rs/hepta-neuron/src/lib.rs": "dc7f78a9464d12b44962d960bdd39f65d1ebc0535567ee86bd63e4df9ee10878"
+  },
+  "lib_integration": "Apply only the 15 additive module/export lines to exact 61361 lib. Never replace it with author 7b43 lib. All nine non-lib dependency blobs listed by author exactly match 61361.",
+  "expected_test_names": [
+    "cell_edge::tests::absent_mismatched_and_oversized_sources_refuse_before_encoding",
+    "cell_edge::tests::direct_path_does_not_call_the_upstream_that_would_refuse",
+    "cell_edge::tests::real_cold_upstream_relu_feeds_the_original_downstream_head",
+    "cell_edge::tests::selection::an_unused_real_edge_is_removed_by_the_declared_exact_tie_rule",
+    "cell_edge::tests::selection::invalid_late_rows_are_rejected_before_any_factory_or_encoder_work",
+    "cell_edge::tests::selection::missing_source_and_failed_fits_keep_all_attempts_and_never_select_partial_success",
+    "cell_edge::tests::selection::original_ridge_and_integer_heads_choose_both_structures_under_declared_prices",
+    "cell_edge::tests::selection::original_row_budget_and_exact_ridge_coefficient_are_checked_before_factory_work",
+    "cell_edge::tests::selection::oversized_upstream_artifact_is_refused_before_factory_and_copy",
+    "cell_edge::tests::wrong_base_width_and_abstaining_upstream_retain_failed_call_costs",
+    "cell_edge_heldout::tests::actual_abstentions_retain_full_outputs_but_never_complete_metrics",
+    "cell_edge_heldout::tests::actual_driver_request_ids_bind_path_row_and_scope_without_changing_predictions",
+    "cell_edge_heldout::tests::cold_three_path_execution_matches_independent_ridge_predictions_and_costs",
+    "cell_edge_heldout::tests::complete_preflight_rejects_late_invalid_rows_overlap_and_frozen_identity_before_factory",
+    "cell_edge_heldout::tests::complete_scope_order_targets_sources_and_exclusions_change_input_binding",
+    "cell_edge_heldout::tests::late_real_backend_failures_keep_every_path_row_and_failed_cost_without_partial_metrics",
+    "cell_edge_heldout::tests::replaced_upstream_and_failed_factory_keep_other_real_attempts_and_not_run_slots",
+    "cell_edge_heldout::tests::same_declared_encoder_with_actual_base_prefix_drift_cannot_form_a_comparison",
+    "cell_edge_objective::tests::exact_objective_uses_declared_sum_units_without_hidden_normalization",
+    "cell_edge_objective::tests::unrepresentable_objective_and_out_of_budget_rows_are_refused",
+    "cell_edge_objective::tests::zero_extra_work_and_declared_coefficient_boundaries_are_exact"
+  ],
+  "selection_test_module": "Six original selection tests are nested under cell_edge::tests::selection::, not a top-level cell_edge_selection::tests module.",
+  "native_tests": "not_run",
+  "independent_review": "root review of this new recovery/test-v3 required before compilation",
+  "previous_stage4_tests_not_inherited": true,
+  "baseline_note": "This is an independent Circuit branch on 61361; it does not claim the later strict SourceSet journal/Agentd composition was exercised."
+}
