@@ -191,3 +191,7 @@ impl NeuronMicrobatchBackendV1 for WeightedNeuronBatchBackendV1 {
         Ok(results)
     }
 }
+
+#[cfg(test)]
+#[path = "weighted_tests.rs"]
+mod tests;
