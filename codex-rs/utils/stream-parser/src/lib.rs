@@ -1,6 +1,10 @@
 mod assistant_text;
 mod citation;
 #[cfg(feature = "hia-native")]
+mod hia_native_assistant_text;
+#[cfg(feature = "hia-native")]
+mod hia_native_assistant_text_wire;
+#[cfg(feature = "hia-native")]
 mod hia_native_citation_stream_parser;
 #[cfg(feature = "hia-native")]
 mod hia_native_citation_stream_parser_wire;
