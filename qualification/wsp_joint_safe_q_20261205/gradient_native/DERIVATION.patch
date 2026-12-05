@@ -1,0 +1,108 @@
+--- qualified_joint91/native_once.py
++++ joint_gradients/single_compare.py
+@@ -1,4 +1,4 @@
+-"""One complete native comparison of the already frozen safe-action proposal."""
++"""Complete dual-native comparison of one fixed final joint gradient iterate."""
+ from collections import Counter
+ from datetime import datetime, timezone
+ from fractions import Fraction as Q
+@@ -24,13 +24,14 @@
+ import joint_ndu
+ from owned_cleanup import cleanup_owned
+ 
+-HERE = Path(__file__).resolve().parent
++HERE = Path(sys.argv[1]).resolve()
+ FEATURE = Path('/home/qian-qi/.local/state/wsp-train64-features-20261204-v3')
+-COMPILED = Path('/home/qian-qi/.local/state/wsp-train64-joint-target-map-20261205-v2')
++TRAINING = Path('/home/qian-qi/.local/state/wsp-joint-q-gradient-20261205-v1')
++TARGET = Path('/home/qian-qi/.local/state/wsp-train64-joint-target-map-20261205-v2/output/01.TARGET.json')
+ PRIMARY = Path('/home/qian-qi/.local/state/wsp-train64-joint-safe-q-20261205-v1')
+ BINARY = Path('/home/qian-qi/work/wsp-fit53-fixed-reference-20261204-v1/target/release/fit53-fixed-reference-native-reader')
+ MODEL_SHA = '608e4f54ebf89d85f9778a26034144c6c7cc3f5f8e0b988cbcd9a5ac57dcb937'
+-CANDIDATE_SHA = '1baf14262fae5adb2bfdbfe4e8dca6332492b644612ac4f97cf29fd1b6ed1ead'
++CANDIDATE_SHA = None
+ REFERENCE_SHA = '776d8403bf00e8ed36c9b9d64a4826818e8f37c455b6f364b40ecdc87edcb6b7'
+ IMPLEMENTATION = '67213cb881d05ba45abe67b4384d359c095f91f305aed69e54e414d873dba24b'
+ BINARY_SHA = '136cff88894084be49d93dbe04dfc296f7c86a5f8ad5fdd5a67f862793b44adf'
+@@ -169,6 +170,7 @@
+ 
+ 
+ def main():
++    global CANDIDATE_SHA
+     start=time.monotonic();os.umask(0o077)
+     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
+     resource.setrlimit(resource.RLIMIT_AS,(2*1024**3,)*2)
+@@ -177,28 +179,36 @@
+     def expired(signum,frame): raise TimeoutError('fixed native qualification budget')
+     signal.signal(signal.SIGALRM,expired);signal.signal(signal.SIGXCPU,expired);signal.setitimer(signal.ITIMER_REAL,450)
+     plan_raw=(HERE/'PLAN.json').read_bytes();plan=json.loads(plan_raw)
+-    check(len(sys.argv)==2 and sha(plan_raw)==sys.argv[1],'explicit_final_plan')
++    check(len(sys.argv)==3 and sha(plan_raw)==sys.argv[2],'explicit_final_plan')
++    CANDIDATE_SHA=plan['candidate_sha256']
+     check(shutil.disk_usage(HERE).free>=512*1024**2,'initial_free_headroom')
+     deadline=time.monotonic()+420
+     PINS.update({p['path']:p for p in plan['inputs']+plan['sources']})
+     check(len(PINS)==len(plan['inputs'])+len(plan['sources']),'unique_input_pins')
+     out=HERE/'output';out.mkdir(mode=0o700,exist_ok=False)
+     save(out/'NATIVE_STARTED.json',{'plan_sha256':sha(plan_raw),'utc':datetime.now(timezone.utc).isoformat()})
+-    report={'schema':'hepta.train64.joint-safe-native-qualification.v1','status':'RUNNING',
++    report={'schema':'hepta.train64.joint-gradient-dual-native-comparison.v1','method':plan['method'],'status':'RUNNING',
+             'plan_sha256':sha(plan_raw),'started_utc':datetime.now(timezone.utc).isoformat(),
+             'native_model_calls':0,'linear_model_calls':0,'ndu_model_calls':0,'optimizer_calls':0,'new_draws':0,'fresh64_accessed':False,'blind256_accessed':False,
+             'original_sha256':MODEL_SHA,'candidate_sha256':CANDIDATE_SHA,'environment_reference_sha256':REFERENCE_SHA,
+             'production_adoption':False,'reference_edit_fee':0,'calls':[],'worlds':[]}
+     try:
+         for path in PINS: read(path)
+-        compilation=json.loads(read(COMPILED/'output/RESULT.json'))
+-        check(compilation['status']=='COMPLETE_EXACT_PROPOSAL_REQUIRES_NATIVE' and compilation['native_eligible'] is True and
+-              compilation['inputs_unchanged'] is True and len(compilation['targets'])==25 and compilation['new_optimizer_calls']==24,'complete_exact_target_map')
+-        selection=json.loads(read(compilation['selection']['path']))
+-        selected=compilation['targets'][compilation['selected_target_index']]
+-        passing=[t for t in compilation['targets'] if t['status']=='EXACT_PROPOSAL_REQUIRES_NATIVE']
+-        check(passing and selected==passing[0]==selection['selected'] and selected['exact_gate']['pass'] and
+-              selected['candidate']==compilation['selected_candidate'],'preselected_after_complete_map')
++        training=json.loads(read(TRAINING/'output/RESULT.json'))
++        check(training['status']=='COMPLETED_REQUIRES_DUAL_NATIVE_COMPARISON' and training['inputs_unchanged']
++              and set(training['methods'])=={'fista','adam'},'fixed_completed_training')
++        method=plan['method'];check(method in ('fista','adam'),'fixed_method')
++        measured=training['methods'][method]['serialized_exact_check']
++        check(measured['budget_exact'] and measured['eligible_for_readonly_native_comparison']
++              and measured['exact_constraints']==31797,'fixed_final_budget_admissibility')
++        target_record=json.loads(read(TARGET))
++        check(target_record['index']==1 and target_record['target']['ordinal']==7
++              and target_record['target']['state']==3164 and target_record['target']['action']==4,'same_joint_target')
++        selected={'candidate':measured['candidate'],'target':target_record['target'],
++                  'target_constraints':{'path':str(TARGET)},
++                  'exact_gate':{'changed_indices':measured['changed_indices'],'constraints':31797}}
++        report['serialized_margin_gate_passed']=measured['final_exact_gate']
++        report['serialized_margin_violations']=measured['exact_violations']
+         source_raw=read(FEATURE/'artifacts/TRAINED_MODEL.json');candidate_raw=read(selected['candidate']['path'])
+         reference_raw=read(FEATURE/'artifacts/ENVIRONMENT_REFERENCE.json')
+         check(sha(source_raw)==MODEL_SHA and sha(candidate_raw)==CANDIDATE_SHA and sha(reference_raw)==REFERENCE_SHA,'fixed_model_reference_bytes')
+@@ -377,9 +387,15 @@
+             ndu_zero_cost_negative_states=ndu_zero_negative,ndu_zero_cost_unresolved_states=ndu_zero_unresolved,
+             ndu_mean_gain=list(map(str,ndu_mean)),ndu_mean_display=list(map(float,ndu_mean)),
+             selected_root_ndu_gain=list(map(str,target_ndu_gain)),ndu_improvement_lower_bound_verified=ndu_lower_claim,
+-            full_runtime_owner_qualified=False,candidate_selection_changed=False)
++            full_runtime_owner_qualified=False,candidate_selection_changed=False,
++            fixed_training_final_iterate=True,
++            linear_value_guard_qualified=bool(native_all and native_mean[0]>0 and not independent_negative and not independent_unresolved),
++            ndu_value_guard_qualified=bool(ndu_all and ndu_mean[0]>0 and not ndu_negative and not ndu_unresolved),
++            value_guards_qualified=bool(native_all and native_mean[0]>0 and not independent_negative and not independent_unresolved
++                                       and ndu_all and ndu_mean[0]>0 and not ndu_negative and not ndu_unresolved),
++            external_sufficient_certificate_distinct_from_native_value_guards=True)
+     except BaseException as error:
+-        report.update(status='FAILED',error=repr(error),traceback=traceback.format_exc(),native_quality_qualified=False,joint_finite_TRAIN_reference_qualified=False)
++        report.update(status='FAILED',error=repr(error),traceback=traceback.format_exc(),native_quality_qualified=False,joint_finite_TRAIN_reference_qualified=False,linear_value_guard_qualified=False,ndu_value_guard_qualified=False,value_guards_qualified=False)
+     finally:
+         signal.setitimer(signal.ITIMER_REAL,0)
+         try:
+@@ -387,7 +403,7 @@
+             check((HERE/'PLAN.json').read_bytes()==plan_raw,'native_plan_unchanged')
+             report['inputs_unchanged']=True
+         except BaseException as error:
+-            report.update(status='FAILED_INPUT_RECHECK',inputs_unchanged=False,input_recheck_error=repr(error),native_quality_qualified=False,joint_finite_TRAIN_reference_qualified=False)
++            report.update(status='FAILED_INPUT_RECHECK',inputs_unchanged=False,input_recheck_error=repr(error),native_quality_qualified=False,joint_finite_TRAIN_reference_qualified=False,linear_value_guard_qualified=False,ndu_value_guard_qualified=False,value_guards_qualified=False)
+         report.update(finished_utc=datetime.now(timezone.utc).isoformat(),wall_seconds=time.monotonic()-start,
+                       parent_cpu_seconds=time.process_time(),child_cpu_seconds=resource.getrusage(resource.RUSAGE_CHILDREN).ru_utime+resource.getrusage(resource.RUSAGE_CHILDREN).ru_stime,
+                       peak_parent_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,

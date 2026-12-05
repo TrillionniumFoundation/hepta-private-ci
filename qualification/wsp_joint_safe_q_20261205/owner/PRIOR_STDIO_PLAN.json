@@ -1,0 +1,143 @@
+{
+  "binary_bytes": 125827928,
+  "binary_path": "/home/alex/.local/state/wsp-fit53-reference-ndu-owner-20261205-v1/edition-v3/qualified-cli/hepta-runtime",
+  "binary_sha256": "f2785415f806b4c68bf94678026b8e42eb03ff0d16669332cd97570d2ad805d5",
+  "build_result_path": "/home/alex/.local/state/wsp-fit53-reference-ndu-owner-20261205-v1/edition-v3/build-qualification/RESULT.json",
+  "build_result_sha256": "918c60f104a146dd485de486c09f2904dc07ced54bafba326b0a5e98a623748c",
+  "cpu_quota_percent": 100,
+  "execution_sources": {
+    "mcp_transport.py": {
+      "bytes": 5658,
+      "sha256": "d5f65b27fed20ba79b4829f6e2422756bfc2eae542f108006de3759b0ef02d31"
+    },
+    "owned_cleanup.py": {
+      "bytes": 2125,
+      "sha256": "e8f7d4e07f0b42c089458207c85eee4873d099cddac391cb5f172044ea1c9c4c"
+    },
+    "owner_stdio.py": {
+      "bytes": 14875,
+      "sha256": "fa2149fe61bf46994c3635e2aba61ac1b5303b58df181f06648255fe6cc379d6"
+    }
+  },
+  "host": "pocket4",
+  "implementation_sha256": "85ad412d355ebed5767683da66705bfb1789a807145e5cef4a506ae0c07fe977",
+  "inputs": {
+    "combined.json": {
+      "bytes": 641488,
+      "sha256": "1ef287f2a0bbe286116d85167541371377b3e17a6e18846c4447d5e9d9d109f7"
+    },
+    "derived.json": {
+      "bytes": 384444,
+      "sha256": "d64fe724e54a73aed5ae4bb638e8b2f0ffd2168668016b038cfd57d5b72b8f0c"
+    },
+    "disclosed_0.public.json": {
+      "bytes": 986,
+      "sha256": "1b51c51f450a0c4acea6c8b20750aa0a9dbf89762d505b797952dc96c160caab"
+    },
+    "disclosed_32.public.json": {
+      "bytes": 984,
+      "sha256": "16cf08ada19c85c54116326ec6492119b8e9704a67852dd6c14e31ee04c1ef2d"
+    },
+    "environment.json": {
+      "bytes": 435016,
+      "sha256": "776d8403bf00e8ed36c9b9d64a4826818e8f37c455b6f364b40ecdc87edcb6b7"
+    },
+    "expected_negative_quality.json": {
+      "bytes": 21325,
+      "sha256": "7e46ad3061ea7b66331d7108155c0b1adaa892b53acd943c35e750fc3abce324"
+    },
+    "expected_positive_mean_negative_quality.json": {
+      "bytes": 21885,
+      "sha256": "adb8d67fcd1db9042e8ae4095a603e1c533dbe28a3928a5115a9d95022734402"
+    },
+    "expected_positive_quality.json": {
+      "bytes": 19763,
+      "sha256": "03da3f5282ef52ceda8dab4b0db244f9846b9c37ed9b372deb3018662a856f5a"
+    },
+    "safe79.json": {
+      "bytes": 384440,
+      "sha256": "325a1392ac45edc45319a6640c38d3257ecba695388550850fb529d6a618d747"
+    },
+    "train_28.public.json": {
+      "bytes": 1237,
+      "sha256": "78c0061b9b031e1163a344f92cb5ddd2570ea14bab297319a871e2264cfd36a2"
+    },
+    "train_29.public.json": {
+      "bytes": 1235,
+      "sha256": "5fe0cdb2c820a79748e189e844111ceaa058ff9be179d353e15d64503dace6dd"
+    },
+    "trained.json": {
+      "bytes": 384440,
+      "sha256": "608e4f54ebf89d85f9778a26034144c6c7cc3f5f8e0b988cbcd9a5ac57dcb937"
+    }
+  },
+  "latest_effect_start_elapsed_seconds": 120,
+  "memory_max_bytes": 2147483648,
+  "native_math_deadline_seconds": 30,
+  "new_draws": 0,
+  "new_fits": 0,
+  "nice": 19,
+  "outer_timeout_seconds": 660,
+  "per_rpc_maximum_seconds": 420,
+  "pre_effect_rollback_disk_reserve_bytes": 67108864,
+  "prior_safe79_train64_result_sha256": "a08557127b4fac0558bf01df70d2c4232f2c848cbe2bc0a22be98ee4b5ebd935",
+  "prior_small_reader_result_sha256": "c871cbb248bddba8b1c5e60e70678f969429e57ab16695a08c31f3f4278b164f",
+  "production_effects": false,
+  "remote": "/home/alex/.local/state/wsp-fit53-reference-ndu-owner-20261205-v1/stdio-qualification-v1",
+  "roundtrips": [
+    {
+      "accepted": true,
+      "candidate_file": "combined.json",
+      "expected_quality_file": "expected_positive_quality.json",
+      "label": "old_disclosed_pair_positive",
+      "world_files": [
+        "disclosed_0.public.json",
+        "disclosed_32.public.json"
+      ]
+    },
+    {
+      "accepted": true,
+      "candidate_file": "combined.json",
+      "expected_quality_file": "expected_positive_quality.json",
+      "label": "completed_request_replay",
+      "replay_of": "old_disclosed_pair_positive",
+      "world_files": [
+        "disclosed_0.public.json",
+        "disclosed_32.public.json"
+      ]
+    },
+    {
+      "accepted": false,
+      "candidate_file": "derived.json",
+      "expected_quality_file": "expected_positive_mean_negative_quality.json",
+      "label": "positive_mean_local_loss_rejected",
+      "negative_state_required": true,
+      "positive_mean_required": true,
+      "world_files": [
+        "disclosed_0.public.json",
+        "disclosed_32.public.json"
+      ]
+    },
+    {
+      "accepted": false,
+      "candidate_file": "safe79.json",
+      "expected_quality_file": "expected_negative_quality.json",
+      "label": "safe79_first_bad_train_pair_rejected",
+      "negative_state_required": true,
+      "world_files": [
+        "train_28.public.json",
+        "train_29.public.json"
+      ]
+    }
+  ],
+  "runtime_env": {
+    "RUST_MIN_STACK": "16777216",
+    "TOKIO_WORKER_THREADS": "2"
+  },
+  "schema": "hepta.fit53-reference-ndu-owner-stdio-plan.v1",
+  "scope": "Actual existing native transaction owns patch, actual artifact readback, fixed-reference cost-only Q32 NDU guard, durable completion and whole-artifact inverse. No standalone patch/restore tool calls, no incumbent adoption, no all-real-C or full production NDU claim. Prior78lib tests include retained cancellation, inverse failure and5 actual SIGKILL boundaries; this stdio plan does not repeat those crashes.",
+  "selection": "Original disclosed pair is a prior positive implementation control; derived is the prior positive-mean/negative-state control; [28,29] is the first pair containing a negative in the complete preexisting safe79 TRAIN64 NDU result, never the worst pair. No blind data.",
+  "source_manifest_path": "/home/alex/.local/state/wsp-fit53-reference-ndu-owner-20261205-v1/edition-v3/SOURCE_MANIFEST.json",
+  "source_manifest_sha256": "f1baa72c053f75c2ef252edcf2e004c3ffa46739a4680566b6ce8e86b60568d1",
+  "source_root": "/home/alex/.local/state/wsp-fit53-reference-ndu-owner-20261205-v1/edition-v3/source"
+}

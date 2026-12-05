@@ -1,0 +1,15 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-B",
+    "-c",
+    "import os,sys,base64,gzip,io,tarfile,hashlib,pathlib\nos.umask(0o077)\nraw=base64.b64decode(sys.stdin.buffer.read(),validate=True)\nassert len(raw)==129386 and hashlib.sha256(raw).hexdigest()=='3f419531f908e07d3a12e0e4fe9b48a97138d826a60e76603858adc7a485aaac'\nroot=pathlib.Path('/home/qian-qi/.local/state/wsp-joint-q-gradient-native-20261205-v1');root.mkdir(mode=0o700,exist_ok=False)\nwith tarfile.open(fileobj=io.BytesIO(gzip.decompress(raw))) as t:\n members=t.getmembers();assert len(members)==15 and len({m.name for m in members})==15\n for x in members:\n  p=pathlib.PurePosixPath(x.name);assert x.isfile() and not p.is_absolute() and '..' not in p.parts and len(p.parts)<=2\n  fpath=root/x.name;fpath.parent.mkdir(mode=0o700,parents=True,exist_ok=True)\n  with fpath.open('xb') as f:f.write(t.extractfile(x).read());f.flush();os.fsync(f.fileno())\nassert hashlib.sha256((root/'RUN_PLAN.json').read_bytes()).hexdigest()=='7c2e66b3532729eec7b3e9bc6ee9828b68af0354ae1d2d03f03d14d91e22ce95'\nos.execv('/usr/bin/python3',['/usr/bin/python3','-B',str(root/'run_both.py'),'7c2e66b3532729eec7b3e9bc6ee9828b68af0354ae1d2d03f03d14d91e22ce95'])\n"
+  ],
+  "stdin": "__exact_semantic_component_000__",
+  "idempotency_key": "wsp-joint-q-gradient-native-20261205-v1-once",
+  "timeout_seconds": 960,
+  "nice": 19,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648
+}
