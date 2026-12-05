@@ -22,7 +22,10 @@ fn invalid_later_quantile_cannot_commit_any_part_of_a_group() {
         Err(NeuronMetricsErrorV1::InvalidEvent)
     );
     assert_eq!(writer.recorded_sequence(), sequence);
-    assert_eq!(std::fs::read(&fixture.0).expect("bytes after rejection"), before);
+    assert_eq!(
+        std::fs::read(&fixture.0).expect("bytes after rejection"),
+        before
+    );
     assert!(!writer.contains_recorded_plan(later.plan_digest));
     assert!(!writer.contains_recorded_plan(invalid.plan_digest));
 
@@ -32,7 +35,11 @@ fn invalid_later_quantile_cannot_commit_any_part_of_a_group() {
         .append_group(&[later.clone(), invalid.clone()])
         .expect("validation rejection must neither poison nor consume the group");
     assert_eq!(
-        (committed.first_sequence, committed.final_sequence, committed.committed_events),
+        (
+            committed.first_sequence,
+            committed.final_sequence,
+            committed.committed_events
+        ),
         (sequence + 1, sequence + 2, 2)
     );
     drop(writer);
@@ -55,7 +62,9 @@ fn wrong_generation_cannot_repair_a_torn_frame_or_retain_the_lock() {
     writer
         .append_group(std::slice::from_ref(&first))
         .expect("commit the complete predecessor");
-    let committed_length = std::fs::metadata(&fixture.0).expect("predecessor size").len();
+    let committed_length = std::fs::metadata(&fixture.0)
+        .expect("predecessor size")
+        .len();
     writer
         .append_group(std::slice::from_ref(&second))
         .expect("write a real second frame");
@@ -66,14 +75,20 @@ fn wrong_generation_cannot_repair_a_torn_frame_or_retain_the_lock() {
     let partial_frame = (full_length - committed_length) / 2;
     assert!(partial_frame > 4);
     let file = fixture.file();
-    file.set_len(committed_length + partial_frame).expect("tear the second frame");
+    file.set_len(committed_length + partial_frame)
+        .expect("tear the second frame");
     file.sync_data().expect("persist the torn frame");
-    let observer = file.try_clone().expect("retain the shared file description");
+    let observer = file
+        .try_clone()
+        .expect("retain the shared file description");
     let before = std::fs::read(&fixture.0).expect("torn bytes before rejected recovery");
     let different_generation = Generation::new(generation().get() + 1).expect("other generation");
     let rejected = NeuronMetricsGroupCommitWriterV1::open(file, scope(), different_generation);
     assert!(matches!(rejected, Err(NeuronMetricsErrorV1::ScopeMismatch)));
-    assert_eq!(std::fs::read(&fixture.0).expect("bytes after wrong generation"), before);
+    assert_eq!(
+        std::fs::read(&fixture.0).expect("bytes after wrong generation"),
+        before
+    );
 
     // The retained clone makes a leaked lock observable to a fresh opener.
     let recovered = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
@@ -82,6 +97,9 @@ fn wrong_generation_cannot_repair_a_torn_frame_or_retain_the_lock() {
     assert_eq!(recovered.recorded_sequence(), 1);
     assert!(recovered.contains_committed_plan(first.plan_digest));
     assert!(!recovered.contains_recorded_plan(second.plan_digest));
-    assert_eq!(std::fs::metadata(&fixture.0).expect("repaired size").len(), committed_length);
+    assert_eq!(
+        std::fs::metadata(&fixture.0).expect("repaired size").len(),
+        committed_length
+    );
     drop(observer);
 }
