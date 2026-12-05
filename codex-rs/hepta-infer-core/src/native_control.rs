@@ -12,6 +12,14 @@ use super::Error;
 use super::validate_digest;
 use super::validate_identity;
 
+#[path = "native_pre_effect_abort.rs"]
+mod pre_effect_abort;
+pub use pre_effect_abort::NativeAbortOwnerAttempt;
+pub use pre_effect_abort::NativeCancelledOwnerPredecessor;
+pub use pre_effect_abort::NativeOwnerDispatchBinding;
+pub use pre_effect_abort::NativePreEffectAbortToken;
+pub use pre_effect_abort::NativePreparedAbortProof;
+
 pub(super) const JOURNAL_PREFIX: &str = "native-v1|";
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -161,22 +169,20 @@ pub struct NativeDispatch {
     /// revocation head witness claimed for this dispatch before physical turn/start.
     #[serde(default)]
     pub codex_authority_witness_sha256: Option<String>,
-}
-
-/// In-memory proof that this live process has durably prepared one dispatch but
-/// has not crossed the external App Server effect boundary.
-///
-/// The token is deliberately non-cloneable and non-serializable. Recovery can
-/// never recreate it, so a recovered Dispatching record remains reconcile-only.
-pub struct NativePreEffectAbortToken {
-    request_id: String,
-    dispatch_revision: u64,
-}
-
-impl std::fmt::Debug for NativePreEffectAbortToken {
-    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        formatter.write_str("NativePreEffectAbortToken([LOCAL ONLY])")
-    }
+    /// Digest of the one-shot pre-effect token's random nonce. The live nonce
+    /// is never persisted in Dispatch. Only an irreversible abort intent may
+    /// retain the spent proof so recovery can finish that exact compensation.
+    #[serde(default)]
+    pub pre_effect_abort_digest: Option<String>,
+    /// Optional exact Agentd intelligence run paired with this dispatch.
+    #[serde(default)]
+    pub agent_run_id: Option<String>,
+    /// The request digest Agentd records for the same physical effect.
+    #[serde(default)]
+    pub agent_dispatch_binding_digest: Option<String>,
+    /// Agentd revision expected before the `Dispatched` transition.
+    #[serde(default)]
+    pub agent_expected_dispatch_revision: Option<u64>,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -205,11 +211,26 @@ pub struct NativeRunRecord {
     pub revision: u64,
     pub state: NativeReservationState,
     pub dispatch: Option<NativeDispatch>,
+    /// Exact lifecycle owner retained before any owner dispatch RPC.
+    #[serde(default)]
+    pub owner_dispatch: Option<NativeOwnerDispatchBinding>,
     pub turn_id: Option<String>,
     pub cancel_requested: bool,
     /// A locally proven pre-dispatch stop releases a slot without pretending
     /// to have observed a provider terminal event or zero token consumption.
     pub pre_dispatch_stop: Option<String>,
+    /// Once set, no effect-entry or observation transition may resume this run.
+    #[serde(default)]
+    pub pre_effect_abort_pending: bool,
+    /// Spent proof retained only after durable abort intent, never a live token.
+    #[serde(default)]
+    pub pre_effect_abort_proof: Option<NativePreparedAbortProof>,
+    /// The exact current owner revision and reason bound before an abort RPC.
+    #[serde(default)]
+    pub pre_effect_abort_owner: Option<NativeAbortOwnerAttempt>,
+    /// Separate owner evidence that ordinary cancellation won before dispatch.
+    #[serde(default)]
+    pub pre_effect_abort_owner_predecessor: Option<NativeCancelledOwnerPredecessor>,
     #[serde(default)]
     pub dispatch_rejection: Option<NativeDispatchRejection>,
     pub observation: Option<NativeRunOutput>,
@@ -231,6 +252,8 @@ enum Event {
     Dispatch {
         request_id: String,
         dispatch: NativeDispatch,
+        #[serde(default)]
+        owner_dispatch: Option<NativeOwnerDispatchBinding>,
     },
     Started {
         request_id: String,
@@ -250,6 +273,22 @@ enum Event {
     AbortBeforeEffect {
         request_id: String,
         reason: String,
+    },
+    PrepareAbortBeforeEffect {
+        request_id: String,
+        reason: String,
+        proof: NativePreparedAbortProof,
+    },
+    CompleteAbortBeforeEffect {
+        request_id: String,
+    },
+    BindAbortOwner {
+        request_id: String,
+        attempt: NativeAbortOwnerAttempt,
+    },
+    CompleteAbortBeforeOwnerDispatch {
+        request_id: String,
+        predecessor: NativeCancelledOwnerPredecessor,
     },
     Observe {
         request_id: String,
@@ -316,54 +355,7 @@ impl DurableInferenceControl {
             Event::Dispatch {
                 request_id: request_id.to_string(),
                 dispatch,
-            },
-        )
-    }
-
-    /// Commit the write-ahead dispatch while issuing a one-shot local proof
-    /// that this exact process can still prove the external effect was not sent.
-    pub fn dispatch_native_with_pre_effect_abort(
-        &mut self,
-        request_id: &str,
-        dispatch: NativeDispatch,
-    ) -> Result<(NativeRunRecord, NativePreEffectAbortToken), Error> {
-        let record = self.dispatch_native(request_id, dispatch)?;
-        Ok((
-            record.clone(),
-            NativePreEffectAbortToken {
-                request_id: request_id.to_string(),
-                dispatch_revision: record.revision,
-            },
-        ))
-    }
-
-    /// Release a prepared dispatch only while the same live process still owns
-    /// the exact one-shot pre-effect proof. If the process died, this proof is
-    /// gone and recovery must reconcile instead of declaring the effect unsent.
-    pub fn abort_native_before_effect(
-        &mut self,
-        token: NativePreEffectAbortToken,
-        reason: String,
-    ) -> Result<NativeRunRecord, Error> {
-        let record = self
-            .native
-            .records
-            .get(&token.request_id)
-            .ok_or(Error::RequestNotFound)?;
-        if record.state != NativeReservationState::Dispatching
-            || record.revision != token.dispatch_revision
-            || record.turn_id.is_some()
-            || record.observation.is_some()
-            || record.dispatch_rejection.is_some()
-            || record.cancel_requested
-        {
-            return Err(Error::InvalidTransition);
-        }
-        self.commit_native(
-            &token.request_id,
-            Event::AbortBeforeEffect {
-                request_id: token.request_id.clone(),
-                reason,
+                owner_dispatch: None,
             },
         )
     }
@@ -546,9 +538,14 @@ impl NativeJournal {
                     revision: 1,
                     state: NativeReservationState::Reserved,
                     dispatch: None,
+                    owner_dispatch: None,
                     turn_id: None,
                     cancel_requested: false,
                     pre_dispatch_stop: None,
+                    pre_effect_abort_pending: false,
+                    pre_effect_abort_proof: None,
+                    pre_effect_abort_owner: None,
+                    pre_effect_abort_owner_predecessor: None,
                     dispatch_rejection: None,
                     observation: None,
                 },
@@ -563,12 +560,20 @@ impl NativeJournal {
             | Event::Cancel { request_id }
             | Event::Stop { request_id, .. }
             | Event::AbortBeforeEffect { request_id, .. }
+            | Event::PrepareAbortBeforeEffect { request_id, .. }
+            | Event::CompleteAbortBeforeEffect { request_id }
+            | Event::BindAbortOwner { request_id, .. }
+            | Event::CompleteAbortBeforeOwnerDispatch { request_id, .. }
             | Event::Observe { request_id, .. } => request_id,
         };
         let record = self.records.get_mut(id).ok_or(Error::RequestNotFound)?;
         match event {
             Event::Reserve { .. } => return Err(Error::InvalidTransition),
-            Event::Dispatch { dispatch, .. } => {
+            Event::Dispatch {
+                dispatch,
+                owner_dispatch,
+                ..
+            } => {
                 if record.state != NativeReservationState::Reserved {
                     return Err(Error::InvalidTransition);
                 }
@@ -661,11 +666,39 @@ impl NativeJournal {
                 if let Some(digest) = &dispatch.codex_authority_witness_sha256 {
                     validate_digest(digest, "native codex authority witness")?;
                 }
+                if let Some(digest) = &dispatch.pre_effect_abort_digest {
+                    validate_digest(digest, "native pre-effect abort proof")?;
+                }
+                let agent_fields = [
+                    dispatch.agent_run_id.is_some(),
+                    dispatch.agent_dispatch_binding_digest.is_some(),
+                    dispatch.agent_expected_dispatch_revision.is_some(),
+                ];
+                if agent_fields.iter().any(|present| *present)
+                    && (!agent_fields.iter().all(|present| *present)
+                        || dispatch.pre_effect_abort_digest.is_none())
+                {
+                    return Err(Error::InvalidIdentity("native Agentd dispatch binding"));
+                }
+                if let Some(run_id) = &dispatch.agent_run_id {
+                    validate_identity(run_id, "native Agentd run")?;
+                }
+                if let Some(digest) = &dispatch.agent_dispatch_binding_digest {
+                    validate_digest(digest, "native Agentd dispatch")?;
+                }
+                if dispatch.agent_expected_dispatch_revision == Some(0) {
+                    return Err(Error::InvalidIdentity("native Agentd dispatch revision"));
+                }
+                if let Some(binding) = &owner_dispatch {
+                    binding.validate(&dispatch)?;
+                }
                 record.dispatch = Some(dispatch);
+                record.owner_dispatch = owner_dispatch;
                 record.state = NativeReservationState::Dispatching;
             }
             Event::Started { turn_id, .. } => {
                 if record.state != NativeReservationState::Dispatching
+                    || record.pre_effect_abort_pending
                     || record.dispatch_rejection.is_some()
                 {
                     return Err(Error::InvalidTransition);
@@ -676,6 +709,7 @@ impl NativeJournal {
             }
             Event::RejectBeforeStart { rejection, .. } => {
                 if record.state != NativeReservationState::Dispatching
+                    || record.pre_effect_abort_pending
                     || record.turn_id.is_some()
                     || record.observation.is_some()
                     || rejection.reason.is_empty()
@@ -702,7 +736,8 @@ impl NativeJournal {
                 };
             }
             Event::Cancel { .. } => {
-                if record.state == NativeReservationState::Released
+                if record.pre_effect_abort_pending
+                    || record.state == NativeReservationState::Released
                     || record.state == NativeReservationState::Reserved
                 {
                     return Err(Error::InvalidTransition);
@@ -723,6 +758,8 @@ impl NativeJournal {
             }
             Event::AbortBeforeEffect { reason, .. } => {
                 if record.state != NativeReservationState::Dispatching
+                    || record.pre_effect_abort_pending
+                    || record.pre_effect_abort_proof.is_some()
                     || record.turn_id.is_some()
                     || record.observation.is_some()
                     || record.dispatch_rejection.is_some()
@@ -733,6 +770,90 @@ impl NativeJournal {
                     return Err(Error::InvalidTransition);
                 }
                 record.pre_dispatch_stop = Some(reason);
+                record.state = NativeReservationState::Released;
+            }
+            Event::PrepareAbortBeforeEffect { reason, proof, .. } => {
+                if record.state != NativeReservationState::Dispatching
+                    || record.pre_effect_abort_pending
+                    || record.pre_effect_abort_proof.is_some()
+                    || record.turn_id.is_some()
+                    || record.observation.is_some()
+                    || record.dispatch_rejection.is_some()
+                    || record.cancel_requested
+                    || reason.is_empty()
+                    || reason.len() > 4096
+                {
+                    return Err(Error::InvalidTransition);
+                }
+                proof.validate(record.dispatch.as_ref().ok_or(Error::InvalidTransition)?)?;
+                record.pre_dispatch_stop = Some(reason);
+                record.pre_effect_abort_proof = Some(proof);
+                record.pre_effect_abort_pending = true;
+            }
+            Event::CompleteAbortBeforeEffect { .. } => {
+                if record.state != NativeReservationState::Dispatching
+                    || !record.pre_effect_abort_pending
+                    || record.pre_effect_abort_proof.is_none()
+                    || record.pre_dispatch_stop.is_none()
+                    || (record.owner_dispatch.is_some() && record.pre_effect_abort_owner.is_none())
+                    || record.turn_id.is_some()
+                    || record.observation.is_some()
+                    || record.dispatch_rejection.is_some()
+                    || record.cancel_requested
+                {
+                    return Err(Error::InvalidTransition);
+                }
+                record.pre_effect_abort_pending = false;
+                record.state = NativeReservationState::Released;
+            }
+            Event::BindAbortOwner { attempt, .. } => {
+                if record.state != NativeReservationState::Dispatching
+                    || !record.pre_effect_abort_pending
+                    || record.pre_effect_abort_proof.is_none()
+                {
+                    return Err(Error::InvalidTransition);
+                }
+                let owner = record
+                    .owner_dispatch
+                    .as_ref()
+                    .ok_or(Error::InvalidTransition)?;
+                attempt.validate(owner)?;
+                if record
+                    .pre_effect_abort_owner
+                    .as_ref()
+                    .is_some_and(|previous| attempt.expected_revision <= previous.expected_revision)
+                {
+                    return Err(Error::Conflict);
+                }
+                record.pre_effect_abort_owner = Some(attempt);
+            }
+            Event::CompleteAbortBeforeOwnerDispatch { predecessor, .. } => {
+                if record.state != NativeReservationState::Dispatching
+                    || !record.pre_effect_abort_pending
+                    || record.pre_effect_abort_proof.is_none()
+                    || record.pre_dispatch_stop.is_none()
+                    || record.pre_effect_abort_owner_predecessor.is_some()
+                    || record.turn_id.is_some()
+                    || record.observation.is_some()
+                    || record.dispatch_rejection.is_some()
+                    || record.cancel_requested
+                {
+                    return Err(Error::InvalidTransition);
+                }
+                let owner = record
+                    .owner_dispatch
+                    .as_ref()
+                    .ok_or(Error::InvalidTransition)?;
+                predecessor.validate(owner)?;
+                if record
+                    .pre_effect_abort_owner
+                    .as_ref()
+                    .is_some_and(|attempt| attempt.expected_revision != owner.pre_dispatch_revision)
+                {
+                    return Err(Error::Conflict);
+                }
+                record.pre_effect_abort_owner_predecessor = Some(predecessor);
+                record.pre_effect_abort_pending = false;
                 record.state = NativeReservationState::Released;
             }
             Event::Observe { output, .. } => {
@@ -754,6 +875,9 @@ fn apply_observation(
     record: &mut NativeRunRecord,
     mut output: NativeRunOutput,
 ) -> Result<(), Error> {
+    if record.pre_effect_abort_pending || record.pre_dispatch_stop.is_some() {
+        return Err(Error::InvalidTransition);
+    }
     let dispatch = record.dispatch.as_ref().ok_or(Error::AssignmentMismatch)?;
     if output.thread_id != dispatch.thread_id
         || output.model_provider != dispatch.model_provider

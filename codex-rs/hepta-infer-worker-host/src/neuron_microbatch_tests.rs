@@ -622,6 +622,7 @@ fn full_metrics_wal_rejects_batch_before_backend() {
     let fixture = Fixture::new();
     let mut metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
         .expect("metrics");
+    let execution_digest = Digest32::of_bytes(b"capacity-test-observed-execution");
     let mut sequence = 0_u64;
     // Fill the real ledger through its public, durable group-append API.
     // Large groups keep fsync bounded; single events fill the final tail.
@@ -630,7 +631,7 @@ fn full_metrics_wal_rejects_batch_before_backend() {
             let events = (0..group_size)
                 .map(|index| NeuronBatchMetricV1 {
                     plan_digest: Digest32::of_bytes(&(sequence + index as u64 + 1).to_be_bytes()),
-                    execution_digest: Digest32::of_bytes(b"capacity-test-observed-execution"),
+                    execution_digest,
                     request_count: 1,
                     elapsed_micros: 1,
                     observed_cpu_micros: 0,

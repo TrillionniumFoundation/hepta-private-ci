@@ -37,6 +37,9 @@ use codex_app_server_protocol::TurnStartParams;
 use codex_app_server_protocol::TurnStartResponse;
 use codex_app_server_protocol::TurnStatus;
 use codex_app_server_protocol::UserInput;
+use codex_hepta_agentd::AGENTD_RUN_LIFECYCLE_CAPABILITY_ID;
+use codex_hepta_agentd::AGENTD_RUN_LIFECYCLE_CAPABILITY_MAJOR;
+use codex_hepta_agentd::AGENTD_RUN_LIFECYCLE_CAPABILITY_MINOR;
 use codex_hepta_agentd::AgentRunPhase;
 use codex_hepta_agentd::AgentdClient;
 use codex_hepta_agentd::AgentdError;
@@ -63,6 +66,7 @@ use codex_hepta_infer_core::durable_control::native::NativeDispatch;
 use codex_hepta_infer_core::durable_control::native::NativeDispatchRejection;
 use codex_hepta_infer_core::durable_control::native::NativeDispatchRejectionStatus;
 pub use codex_hepta_infer_core::durable_control::native::NativeOwnerAuthority;
+use codex_hepta_infer_core::durable_control::native::NativeOwnerDispatchBinding;
 pub use codex_hepta_infer_core::durable_control::native::NativeRunOutput;
 use codex_hepta_infer_core::durable_control::native::NativeRunRecord;
 pub use codex_hepta_infer_core::durable_control::native::NativeRunStatus;
@@ -75,12 +79,16 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 mod capture;
 #[path = "native_run_control.rs"]
 mod control;
+#[path = "native_pre_effect_abort.rs"]
+mod pre_effect_abort;
 pub use capture::NativeObservedTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
+use pre_effect_abort::BoundOwnerDispatch;
+use pre_effect_abort::commit_bound_owner_dispatch;
 
 #[path = "native_terminal_learning.rs"]
 mod learning;
@@ -506,14 +514,26 @@ impl AppServerModelDriver {
         if !health.ready || health.fenced {
             return Err("Agent is not ready".into());
         }
-        if context_query.is_some() {
+        if context_query.is_some() || intelligence.is_some() {
             let capabilities = owner.capabilities().await?;
             let supports_revalidation = capabilities.capabilities.iter().any(|capability| {
                 capability.id == COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY && capability.major == 1
             });
-            if !supports_revalidation {
+            if context_query.is_some() && !supports_revalidation {
                 return Err(
                     "owning Agent does not support final-use cognitive revalidation".into(),
+                );
+            }
+            let supports_bound_pre_effect_abort =
+                capabilities.capabilities.iter().any(|capability| {
+                    capability.id == AGENTD_RUN_LIFECYCLE_CAPABILITY_ID
+                        && capability.major == AGENTD_RUN_LIFECYCLE_CAPABILITY_MAJOR
+                        && capability.minor >= AGENTD_RUN_LIFECYCLE_CAPABILITY_MINOR
+                });
+            if intelligence.is_some() && !supports_bound_pre_effect_abort {
+                return Err(
+                    "owning Agent does not support exact runtime.codex pre-effect compensation"
+                        .into(),
                 );
             }
         }
@@ -688,13 +708,14 @@ impl AppServerModelDriver {
             Digest32::from_array(verified_use.claimed_revocation_head_sha256()).to_string();
         let authority_witness = Digest32::from_array(verified_use.witness_sha256()).to_string();
 
-        let expected_dispatch = NativeDispatch {
+        let dispatch_binding_digest = request_receipt.request_digest.to_string();
+        let mut expected_dispatch = NativeDispatch {
             thread_id: started.thread.id.clone(),
             model_provider: started.model_provider.clone(),
             context_digest: control::digest(&serde_json::to_vec(&turn_params.additional_context)?),
             owner_context_digest,
             codex_payload_digest: Some(payload_digest.to_string()),
-            codex_request_digest: Some(request_receipt.request_digest.to_string()),
+            codex_request_digest: Some(dispatch_binding_digest.clone()),
             app_server_version: Some(app_server_version.clone()),
             protocol_id: Some(APP_SERVER_V2_PROTOCOL_ID.to_string()),
             codex_source_admission_digest: Some(source_admission_digest.to_string()),
@@ -706,55 +727,93 @@ impl AppServerModelDriver {
             codex_revocation_revision: Some(revocation_revision),
             codex_revocation_head_sha256: Some(revocation_head_digest),
             codex_authority_witness_sha256: Some(authority_witness),
+            pre_effect_abort_digest: None,
+            agent_run_id: intelligence.map(|binding| binding.run_id.clone()),
+            agent_dispatch_binding_digest: intelligence.map(|_| dispatch_binding_digest.clone()),
+            agent_expected_dispatch_revision: intelligence.map(|binding| binding.expected_revision),
         };
-        let (_, pre_effect_abort) =
-            control.dispatch_native_with_pre_effect_abort(request_id, expected_dispatch.clone())?;
+        let owner_dispatch = if let Some(binding) = intelligence {
+            Some(NativeOwnerDispatchBinding {
+                run_id: binding.run_id.clone(),
+                pre_dispatch_revision: binding.expected_revision,
+                dispatch_digest: dispatch_binding_digest.clone(),
+                generation: intelligence_handoff
+                    .ok_or("Agentd intelligence handoff missing at durable dispatch")?
+                    .generation,
+                context_digest: binding.context_digest.clone(),
+                compilation_receipt_digest: binding.envelope_digest.clone(),
+            })
+        } else {
+            None
+        };
+        let (_, pre_effect_abort) = match &owner_dispatch {
+            Some(binding) => control.dispatch_native_with_pre_effect_abort_bound(
+                request_id,
+                expected_dispatch.clone(),
+                binding.clone(),
+            )?,
+            None => control
+                .dispatch_native_with_pre_effect_abort(request_id, expected_dispatch.clone())?,
+        };
+        let pre_effect_abort_digest = pre_effect_abort.proof_digest();
+        expected_dispatch.pre_effect_abort_digest = Some(pre_effect_abort_digest.clone());
         verify_persisted_dispatch_binding(control, request_id, &expected_dispatch)?;
+        let bound_dispatch = BoundOwnerDispatch {
+            owner: &owner,
+            binding: owner_dispatch.as_ref(),
+        };
 
         if let Some(binding) = intelligence {
-            let dispatched = match owner
-                .run_mark_dispatched(binding.run_id.clone(), binding.expected_revision)
-                .await
-            {
-                Ok(receipt) => receipt,
+            let owner_commit = commit_bound_owner_dispatch(
+                &owner,
+                binding,
+                &dispatch_binding_digest,
+                &pre_effect_abort_digest,
+                intelligence_handoff
+                    .ok_or("Agentd intelligence handoff missing at bound dispatch")?
+                    .generation,
+            )
+            .await;
+            let owner_commit = match owner_commit {
+                Ok(commit) => commit,
                 Err(error) => {
-                    let reason: String = format!(
-                        "Agentd dispatch acknowledgement unknown before physical send: {error}"
-                    )
-                    .chars()
-                    .take(1024)
-                    .collect();
-                    control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                    // The live token still proves this process has not sent
+                    // the effect. Persist its irreversible abort intent before
+                    // reconciling the unknown owner commit acknowledgement.
+                    let reason = format!(
+                        "Agentd exact dispatch acknowledgement unresolved before physical send: {error}"
+                    );
+                    let compensation = bound_dispatch
+                        .abort_before_effect(control, pre_effect_abort, reason.clone())
+                        .await;
                     let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                    compensation?;
                     return Err(reason.into());
                 }
             };
-            // Idempotent acknowledgement is reconciliation, not a second
-            // physical-send permit. A competing worker must not redispatch.
-            if dispatched.phase != AgentRunPhase::Dispatched
-                || dispatched.idempotent
-                || Some(dispatched.generation)
-                    != intelligence_handoff.map(|handoff| handoff.generation)
-                || dispatched.terminal_observed
-                || dispatched.context_digest.as_deref() != Some(binding.context_digest.as_str())
-                || dispatched.compilation_receipt_digest.as_deref()
-                    != Some(binding.envelope_digest.as_str())
-            {
+            intelligence_revision = Some(owner_commit.receipt.revision);
+            if owner_commit.receipt.idempotent && !owner_commit.reconciled_after_transport_error {
                 let reason =
-                    "Agentd did not newly commit this exact intelligence dispatch".to_string();
-                control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                    "Agentd reported a pre-existing exact dispatch to a fresh worker attempt"
+                        .to_string();
+                // This fresh attempt lost ownership. Its live proof releases
+                // only its local slot and must never cancel the remote winner.
+                let stopped = control.abort_native_before_effect(pre_effect_abort, reason.clone());
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                stopped?;
                 return Err(reason.into());
             }
-            intelligence_revision = Some(dispatched.revision);
         }
 
         let post_health = match owner.health().await {
             Ok(health) => health,
             Err(error) => {
                 let reason = format!("owner health failed before final-use entry: {error}");
-                control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                let stopped = bound_dispatch
+                    .abort_before_effect(control, pre_effect_abort, reason.clone())
+                    .await;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                stopped?;
                 return Err(reason.into());
             }
         };
@@ -762,8 +821,11 @@ impl AppServerModelDriver {
             Ok(ingress) => ingress,
             Err(error) => {
                 let reason = format!("owner ingress failed before final-use entry: {error}");
-                control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                let stopped = bound_dispatch
+                    .abort_before_effect(control, pre_effect_abort, reason.clone())
+                    .await;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                stopped?;
                 return Err(reason.into());
             }
         };
@@ -776,8 +838,11 @@ impl AppServerModelDriver {
             adapter_intent.deadline_ms,
         ) {
             let reason: String = error.to_string().chars().take(1024).collect();
-            control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+            let stopped = bound_dispatch
+                .abort_before_effect(control, pre_effect_abort, reason.clone())
+                .await;
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+            stopped?;
             return Err(reason.into());
         }
         #[cfg(test)]
@@ -793,7 +858,9 @@ impl AppServerModelDriver {
                             .chars()
                             .take(1024)
                             .collect();
-                    let stopped = control.abort_native_before_effect(pre_effect_abort, reason);
+                    let stopped = bound_dispatch
+                        .abort_before_effect(control, pre_effect_abort, reason)
+                        .await;
                     let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                     stopped?;
                     return Err(error.into());
@@ -803,10 +870,14 @@ impl AppServerModelDriver {
                 || revalidated.read_digest != snapshot.read_digest
                 || usize::from(revalidated.verified_item_count) != snapshot.items.len()
             {
-                let stopped = control.abort_native_before_effect(
-                    pre_effect_abort,
-                    "cognitive final-use revalidation returned a mismatched receipt".to_string(),
-                );
+                let stopped = bound_dispatch
+                    .abort_before_effect(
+                        control,
+                        pre_effect_abort,
+                        "cognitive final-use revalidation returned a mismatched receipt"
+                            .to_string(),
+                    )
+                    .await;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 stopped?;
                 return Err(
@@ -815,10 +886,13 @@ impl AppServerModelDriver {
             }
         }
         if cancellation.is_cancelled() {
-            let stopped = control.abort_native_before_effect(
-                pre_effect_abort,
-                "cancelled before model dispatch".to_string(),
-            );
+            let stopped = bound_dispatch
+                .abort_before_effect(
+                    control,
+                    pre_effect_abort,
+                    "cancelled before model dispatch".to_string(),
+                )
+                .await;
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             stopped?;
             return Err("cancelled before model dispatch".into());
@@ -827,8 +901,9 @@ impl AppServerModelDriver {
         let send_budget = match remaining_before(adapter_intent.deadline_ms, monotonic_deadline) {
             Ok(budget) => budget.min(RPC_TIMEOUT),
             Err(error) => {
-                let stopped =
-                    control.abort_native_before_effect(pre_effect_abort, error.to_string());
+                let stopped = bound_dispatch
+                    .abort_before_effect(control, pre_effect_abort, error.to_string())
+                    .await;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 stopped?;
                 return Err(error);
@@ -838,14 +913,20 @@ impl AppServerModelDriver {
             Ok(entered) if entered.matches(&authority_binding) => entered,
             Ok(_) => {
                 let reason = "kernel.authority final-use binding mismatch at entry".to_string();
-                control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                let stopped = bound_dispatch
+                    .abort_before_effect(control, pre_effect_abort, reason.clone())
+                    .await;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                stopped?;
                 return Err(reason.into());
             }
             Err(error) => {
                 let reason = format!("kernel.authority final-use entry denied: {error}");
-                control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                let stopped = bound_dispatch
+                    .abort_before_effect(control, pre_effect_abort, reason.clone())
+                    .await;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                stopped?;
                 return Err(reason.into());
             }
         };
