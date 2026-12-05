@@ -113,6 +113,7 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
     derived = force_full
     full_repo = force_full
     pon_pair = force_full
+    runtime_codex = force_full
 
     for path in paths:
         parts = PurePosixPath(path).parts
@@ -132,6 +133,10 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
             "scripts/test_hepta_pon_pair_ci.py",
         }:
             pon_pair = True
+        runtime_codex |= (
+            path.startswith("docs/modules/runtime.codex/")
+            or path == "qualification/module-execution-dossiers/detail/runtime.codex.md"
+        )
 
         if path in DERIVED_ONLY_DOCS or path.startswith(
             "qualification/module-execution-dossiers/detail/"
@@ -231,6 +236,9 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
         "derived": derived,
         "full_repo": full_repo,
         "pon_pair": pon_pair or full_repo,
+        # Any native owner can reach the runtime through reverse/dev edges.
+        # Keep its source and deterministic-merge qualification conservative.
+        "runtime_codex": runtime_codex or bool(selected) or full_repo,
     }
 
 
