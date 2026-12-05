@@ -195,3 +195,7 @@ source and matched their complete candidate JSON hashes. The reconstructor
 writes a new file exclusively and checks all old words, all protected words,
 finite values, exact norms and final bytes. See
 `RECONSTRUCTION_VERIFICATION.json` and `MANIFEST.json`.
+
+## Publication format update
+
+The original experiment records are reconstructed exactly from smaller semantic files; see [PUBLICATION_FORMAT_V2.md](PUBLICATION_FORMAT_V2.md). The first CI failures and original manifest are retained in `publication_history/`. Scientific plans, weights, outcomes and their original SHA256 digests are unchanged.

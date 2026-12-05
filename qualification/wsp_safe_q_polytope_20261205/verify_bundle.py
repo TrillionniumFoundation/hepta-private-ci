@@ -9,6 +9,8 @@ import math
 import struct
 import subprocess
 import sys
+import tempfile
+from reconstruct_artifacts import artifact_bytes
 
 HERE = Path(__file__).resolve().parent
 ALLOW = set(range(4128, 4272)) | {4320, 4321, 4322}
@@ -33,7 +35,7 @@ def check(condition):
 
 
 def read(name):
-    return json.loads((HERE / name).read_bytes())
+    return json.loads(artifact_bytes(name))
 
 
 def sha(raw):
@@ -161,7 +163,18 @@ def main():
         patch_check(gp, 147)
         check(gp['candidate_reconstructed_byte_exact'] and not gp['native_all_state_retention'])
         check(gp['candidate']['sha256'] == training['methods'][name]['serialized_exact_check']['candidate']['sha256'])
-    subprocess.run([sys.executable, str(HERE / 'gradient/verify_results.py')], check=True, capture_output=True, text=True)
+    # The frozen gradient verifier and all four of its inputs retain their
+    # original bytes. Reconstruct the publication split in an isolated tree.
+    with tempfile.TemporaryDirectory(prefix='hepta-safe-q-records-') as temporary:
+        root = Path(temporary)
+        names = ('verify_results.py', 'training_evidence/PLAN.json',
+                 'training_evidence/RESULT.json', 'native_evidence/PLAN.json',
+                 'native_evidence/RESULT.json')
+        for name in names:
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(artifact_bytes('gradient/' + name))
+        subprocess.run([sys.executable, '-B', str(root / 'verify_results.py')], check=True, capture_output=True, text=True)
     check(True)
 
     raw = gzip.decompress((HERE / 'head_readback/COMPLETE_RESULT.json.gz').read_bytes())
