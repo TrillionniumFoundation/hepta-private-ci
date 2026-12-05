@@ -52,7 +52,20 @@ def verify_row_scoring(row, expected, selected, status, category):
             "answerability scoring changed")
 
 
-def audit(source, directory):
+def verify_producer_source(plan, producer_source=None):
+    """Bind all producer bytes without importing or executing the snapshot."""
+    names = {"memory_retrieval_probe.py", "memory_retrieval_data.py",
+             "memory_retrieval_scoring.py"}
+    require(type(plan["code_sha256"]) is dict
+            and set(plan["code_sha256"]) == names, "producer source census")
+    code_root = (Path(__file__).parent if producer_source is None
+                 else Path(producer_source))
+    for name, expected in plan["code_sha256"].items():
+        require(digest((code_root / name).read_bytes()) == expected,
+                "generating source changed")
+
+
+def audit(source, directory, *, producer_source=None):
     root = Path(directory)
     plan = json.loads((root / "plan.json").read_bytes())
     selection = json.loads((root / "selection.json").read_bytes())
@@ -62,8 +75,7 @@ def audit(source, directory):
     require(digest((root / "plan.json").read_bytes()) == selection["plan_sha256"] == report["plan_sha256"], "plan binding")
     require(digest((root / "selection.json").read_bytes()) == report["selection_sha256"], "selection binding")
     require(plan["created_unix_ns"] < selection["frozen_unix_ns"], "plan was not frozen before selection")
-    for name, expected in plan["code_sha256"].items():
-        require(digest((Path(__file__).parent / name).read_bytes()) == expected, "generating source changed")
+    verify_producer_source(plan, producer_source)
     original = json.loads(data)
     source_groups = {row["sample_id"] for row in original}
     split_groups = [group for groups in plan["partitions"].values() for group in groups]
@@ -126,6 +138,8 @@ def audit(source, directory):
     return {"schema": "hepta.locomo-source-retrieval-independent-audit.v1", "passed": True,
             "source_sha256": digest(data), "report_sha256": digest((root / "report.json").read_bytes()),
             "audit_source_sha256": digest(Path(__file__).read_bytes()),
+            "producer_source_mode": "live" if producer_source is None else "explicit_frozen_bytes",
+            "producer_source_sha256": dict(plan["code_sha256"]),
             "questions_verified": len(query_map), "question_arm_rows_verified": len(rows),
             "contexts_reconstructed_from_original_turns": len(rows), "max_turns": max(r["selected_turns"] for r in rows),
             "max_context_bytes": max(r["context_bytes"] for r in rows),
@@ -139,8 +153,10 @@ if __name__ == "__main__":
     parser.add_argument("--source", required=True)
     parser.add_argument("--directory", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--producer-source", type=Path,
+                        help="explicit frozen producer bytes; never imported or executed")
     args = parser.parse_args()
-    result = audit(args.source, args.directory)
+    result = audit(args.source, args.directory, producer_source=args.producer_source)
     with Path(args.output).open("x") as stream:
         json.dump(result, stream, sort_keys=True, indent=2)
         stream.write("\n")
