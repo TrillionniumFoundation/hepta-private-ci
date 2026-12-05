@@ -1,0 +1,26 @@
+{
+  "schema": "hepta-belief-fixed-graph-all-cost-post-execution-verification-v1",
+  "created_utc": "2026-12-05 00:51:01 UTC",
+  "sources": {
+    "verify_all_cost.py": "91b7ce542d532a2ddc4a6fd57275c379a3d4af91037ce122a4f1fe33463316ff",
+    "build_all_cost.py": "e267c08347728c79d9172f671c85f9f26dbf17991e57778ee43dc0361d19d309"
+  },
+  "endpoint_result_sha256": "c7a24c9f046c5712e534872193616da912e51505992bf52026a7ae7f839c3899",
+  "scope": "Post-outcome exact formal verification of the fixed native state/action graphs and utility-only all-real-extra-cost extension. No new model execution, model editing, optimizer or world.",
+  "native_calls": 0,
+  "optimizer_calls": 0,
+  "new_worlds": 0,
+  "limits": {
+    "cpu": 1,
+    "memory_bytes": 1073741824,
+    "supervisor_seconds": 60,
+    "internal_cpu_seconds": 55
+  },
+  "checks": [
+    "All eight original native response hashes and shared graph/input identities",
+    "All 792 state keys and actual F64 score argmax witnesses for the baseline and all four candidates",
+    "Strict tick DAG, nonnegative common fees, exact Q32 conversion and nonempty normalized probability simplex boxes",
+    "Only 90 terminal sign changes, certified simultaneously by both admitted endpoint bands",
+    "Four deliberate corruption rejection controls"
+  ]
+}
