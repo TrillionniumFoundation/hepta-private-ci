@@ -1,0 +1,50 @@
+--- a/codex-rs/hepta-infer-worker-host/src/native_local_source_persistence.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_source_persistence.rs
+@@ -136,20 +136,7 @@
+ fn bounded(reason: String) -> String { reason.chars().take(512).collect() }
+ 
+ #[cfg(test)]
+-pub(super) struct AfterPreparePause {
+-    pub(super) entered: tokio::sync::Notify,
+-    release: tokio::sync::Notify,
+-}
++#[path = "native_local_source_persistence_support_tests.rs"]
++mod test_support;
+ #[cfg(test)]
+-impl AfterPreparePause {
+-    pub(super) fn new() -> Arc<Self> {
+-        Arc::new(Self { entered: tokio::sync::Notify::new(), release: tokio::sync::Notify::new() })
+-    }
+-}
+-#[cfg(test)]
+-impl NativeLocalSourcePersistenceV1 {
+-    pub(super) fn with_after_prepare_pause(mut self, pause: Arc<AfterPreparePause>) -> Self {
+-        self.after_prepare = Some(pause);
+-        self
+-    }
+-}
++pub(super) use test_support::AfterPreparePause;
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_source_persistence_support_tests.rs
+@@ -0,0 +1,21 @@
++//! Test-only pause support for the existing real persistence lifecycle fixture.
++
++use std::sync::Arc;
++
++use super::NativeLocalSourcePersistenceV1;
++
++pub(in crate::native_app_server) struct AfterPreparePause {
++    pub(in crate::native_app_server) entered: tokio::sync::Notify,
++    pub(super) release: tokio::sync::Notify,
++}
++impl AfterPreparePause {
++    pub(in crate::native_app_server) fn new() -> Arc<Self> {
++        Arc::new(Self { entered: tokio::sync::Notify::new(), release: tokio::sync::Notify::new() })
++    }
++}
++impl NativeLocalSourcePersistenceV1 {
++    pub(in crate::native_app_server) fn with_after_prepare_pause(mut self, pause: Arc<AfterPreparePause>) -> Self {
++        self.after_prepare = Some(pause);
++        self
++    }
++}

@@ -1,0 +1,22 @@
+--- a/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/candidate.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/candidate.rs
+@@ -140,7 +140,7 @@
+             (current.binding_bytes, current.head_bytes, current.head.generation)
+         }
+         Profile::LocalRead => {
+-            let current = selected::load_local_selected(selected, read, limits)?;
++            let current = super::local_read_selected::load_local_selected(selected, read, limits)?;
+             (current.binding_bytes, current.head_bytes, current.head.generation)
+         }
+     };
+--- a/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/local_candidate_tests.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/local_candidate_tests.rs
+@@ -213,7 +213,7 @@
+     assert_eq!(owner.snapshot().unwrap().encode(), selected.encode());
+     assert_eq!(prepared.parent_snapshot().encode(), selected.encode());
+     assert_ne!(prepared.version().commitment(), anchor.commitment());
+-    let payload = super::super::selected::load_local_selected(prepared.version(), &f.read_only_cache, limits()).unwrap();
++    let payload = super::super::local_read_selected::load_local_selected(prepared.version(), &f.read_only_cache, limits()).unwrap();
+     assert_eq!(payload.binding_bytes, packet.binding);
+     assert_eq!(payload.head_bytes, packet.candidate);
+     drop(owner);

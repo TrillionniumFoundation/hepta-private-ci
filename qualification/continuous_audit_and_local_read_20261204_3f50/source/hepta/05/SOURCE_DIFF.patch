@@ -1,0 +1,1583 @@
+--- a/codex-rs/hepta-agentd/src/test_support.rs
++++ b/codex-rs/hepta-agentd/src/test_support.rs
+@@ -79,6 +79,29 @@
+         provider_base_url: &str,
+         codex_executable: &Path,
+     ) -> TestResult<Self> {
++        Self::start_inner(root, agent_id, model, provider_base_url, codex_executable, false).await
++    }
++
++    /// Opt into the same real LocalRead owner/host used by production startup.
++    /// This adds no tool, provider, Memory or training authorization.
++    pub async fn start_with_local_cell(
++        root: PathBuf,
++        agent_id: AgentId,
++        model: &str,
++        provider_base_url: &str,
++        codex_executable: &Path,
++    ) -> TestResult<Self> {
++        Self::start_inner(root, agent_id, model, provider_base_url, codex_executable, true).await
++    }
++
++    async fn start_inner(
++        root: PathBuf,
++        agent_id: AgentId,
++        model: &str,
++        provider_base_url: &str,
++        codex_executable: &Path,
++        local_cell: bool,
++    ) -> TestResult<Self> {
+         validate_config_scalar(model, "model")?;
+         validate_config_scalar(provider_base_url, "provider base URL")?;
+         // Resolve a real CLI fixture explicitly; neither PATH nor the test
+@@ -124,6 +147,11 @@
+             registry.clone(),
+             EVENT_CAPACITY,
+         )?);
++        if local_cell {
++            state.local_cell
++                .set(Arc::new(crate::local_cell_episode::LocalCellEpisodeOwnerV1::new()))
++                .map_err(|_| "test LocalRead owner was already installed")?;
++        }
+         let store = Arc::new(CognitiveStore::open(&identity.layout).await?);
+         state.attach_cognitive_store(Arc::clone(&store))?;
+         registry.compare_and_transition(&agent_id, 1, AgentLifecycle::Running)?;
+--- a/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs
++++ b/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs
+@@ -2,6 +2,8 @@
+ use std::time::Duration;
+ 
+ use codex_hepta_contracts::AgentId;
++use codex_hepta_contracts::Sha256Digest;
++use codex_hepta_agentd::AgentdClient;
+ use codex_hepta_infer_core::durable_control::DurableInferenceControl;
+ use codex_hepta_infer_worker_host::final_use_authorizer::UnixFinalUseAuthorizer;
+ use codex_hepta_infer_worker_host::native_app_server::AppServerModelDriver;
+@@ -21,6 +23,9 @@
+             println!(
+                 "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N]\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch.\n--context-query and --intelligence-* are mutually exclusive until the owner provides a combined final-use port."
+             );
++            println!(
++                "LocalRead: --profile native-local-cell-label with --local-selection-id HEX --local-state-version 1|2 --local-label-id HEX [--local-label-source reserve|query]. Uses the actual Agentd state; does not read stdin."
++            );
+             return Ok(());
+         }
+         cli::Invocation::Run(options) => *options,
+@@ -36,8 +41,8 @@
+     let agent_id = AgentId::parse(options.agent_id)?;
+     let final_use_authorizer = UnixFinalUseAuthorizer::open(&options.final_use_authority_config)?;
+     let driver = AppServerModelDriver::new(NativeWorkerConfig {
+-        agentd_socket: options.agentd_socket,
+-        agent_id,
++        agentd_socket: options.agentd_socket.clone(),
++        agent_id: agent_id.clone(),
+         generation: options.generation,
+         model: options.model,
+         timeout: Duration::from_millis(options.timeout_ms),
+@@ -48,11 +53,30 @@
+         request_id: options.request_id,
+         maximum_in_flight: options.maximum_in_flight,
+     };
++    let local_source = match options.local_label {
++        Some(local) => {
++            let owner = AgentdClient::new(options.agentd_socket, agent_id, options.generation)?;
++            let selection_id = Sha256Digest::parse(local.selection_id)?;
++            let label_id = Sha256Digest::parse(local.label_id)?;
++            let source = if local.query_only {
++                owner.query_local_state_label(selection_id, label_id).await?
++            } else {
++                owner.reserve_local_state_label(selection_id, local.state_version, label_id).await?
++            };
++            if source.state_version() != local.state_version {
++                return Err("queried LocalRead state version differs from the requested version".into());
++            }
++            Some(source)
++        }
++        None => None,
++    };
+     let mut prompt = String::new();
+-    tokio::io::stdin()
+-        .take(32 * 1024 + 1)
+-        .read_to_string(&mut prompt)
+-        .await?;
++    if local_source.is_none() {
++        tokio::io::stdin()
++            .take(32 * 1024 + 1)
++            .read_to_string(&mut prompt)
++            .await?;
++    }
+     let cancellation = CancellationToken::new();
+     let signal = cancellation.clone();
+     let signal_task = tokio::spawn(async move {
+@@ -60,7 +84,26 @@
+             signal.cancel();
+         }
+     });
+-    let result = match intelligence {
++    let mut local_details = None;
++    let result = if let Some(source) = local_source {
++        driver.run_local_state_label(&mut control, admission, source, &cancellation).await.map(|run| {
++            let join = run.join().map(|join| serde_json::json!({
++                "digest": join.digest().to_string(),
++                "source_digest": join.pre_target().source_digest().to_string(),
++                "input_digest": join.pre_target().batch().input_digest().to_string(),
++                "feature_digest": join.pre_target().batch().feature_digest().to_string(),
++                "profile_digest": join.pre_target().profile_digest().to_string(),
++                "action_id": join.action_id().as_str(),
++                "action_index": join.action_index(),
++                "authority": "deny_all",
++            }));
++            local_details = Some(serde_json::json!({
++                "status": run.status, "close": run.close, "join": join,
++            }));
++            run.output
++        })
++    } else {
++        match intelligence {
+         Some(binding) => {
+             driver
+                 .run_intelligence(
+@@ -84,10 +127,17 @@
+                 )
+                 .await
+         }
++        }
+     };
+     signal_task.abort();
+     let output = result?;
+-    println!("{}", serde_json::to_string(&output)?);
++    if let Some(local_label) = local_details {
++        println!("{}", serde_json::to_string(&serde_json::json!({
++            "output": &output, "local_label": local_label,
++        }))?);
++    } else {
++        println!("{}", serde_json::to_string(&output)?);
++    }
+     if !output.terminal_observed {
+         return Err("model outcome is indeterminate; this request was not replayed".into());
+     }
+--- a/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
+@@ -75,6 +75,16 @@
+ mod capture;
+ #[path = "native_run_control.rs"]
+ mod control;
++#[path = "native_local_state_input.rs"]
++mod local_state_input;
++#[path = "native_local_label.rs"]
++mod local_label;
++pub use local_state_input::NativeLocalPreTargetInputV1;
++pub use local_label::NativeLocalLabelCloseV1;
++pub use local_label::NativeLocalLabelRunOutputV1;
++pub use local_label::NativeLocalLabelStatusV1;
++pub use local_label::NativeLocalStateTeacherJoinV1;
++use local_label::NativeLocalLabelRun;
+ pub use capture::MAX_NATIVE_ORDERED_CANDIDATE_EXPORT_BYTES_V1;
+ pub use capture::NativeCandidateExportReadbackV1;
+ pub use capture::NativeCandidateExportStatusV1;
+@@ -245,6 +255,30 @@
+     observation_owner: Option<Arc<NativeTurnObservationOwnerV1>>,
+ }
+ 
++// Only facts actually returned by original ThreadStart or the real LocalRead
++// host startup. No synthetic protocol ThreadStartResponse is constructed.
++struct NativeStartedThreadIds {
++    id: String,
++    session_id: String,
++}
++struct NativeStartedThread {
++    thread: NativeStartedThreadIds,
++    model: String,
++    model_provider: String,
++}
++impl From<ThreadStartResponse> for NativeStartedThread {
++    fn from(started: ThreadStartResponse) -> Self {
++        Self {
++            thread: NativeStartedThreadIds {
++                id: started.thread.id,
++                session_id: started.thread.session_id,
++            },
++            model: started.model,
++            model_provider: started.model_provider,
++        }
++    }
++}
++
+ #[derive(Clone)]
+ struct CodexTurnBinding {
+     intent: CodexOperationIntent,
+@@ -535,6 +569,7 @@
+         prompt: String,
+         context_query: Option<String>,
+         intelligence: Option<&NativeIntelligenceRunBinding>,
++        local_label: Option<&NativeLocalLabelRun>,
+         cancellation: &CancellationToken,
+         pending_capture: &mut Option<PendingNativeTurn>,
+     ) -> Result<NativeRunOutput> {
+@@ -602,9 +637,12 @@
+             .server_version()
+             .ok_or("App Server initialize response omitted server version")?
+             .to_string();
+-        let started: ThreadStartResponse = timeout(
+-            RPC_TIMEOUT,
+-            client.request_typed(ClientRequest::ThreadStart {
++        let started = if let Some(local) = local_label {
++            local.start_after_connect(&owner).await?
++        } else {
++            let response: ThreadStartResponse = timeout(
++                RPC_TIMEOUT,
++                client.request_typed(ClientRequest::ThreadStart {
+                 request_id: RequestId::Integer(1),
+                 params: ThreadStartParams {
+                     model: Some(self.config.model.clone()),
+@@ -617,7 +655,9 @@
+                 },
+             }),
+         )
+-        .await??;
++            .await??;
++            NativeStartedThread::from(response)
++        };
+         if started.model != self.config.model {
+             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+             return Err("provider substituted the requested model".into());
+@@ -683,6 +723,9 @@
+             environments: Some(Vec::new()),
+             ..Default::default()
+         };
++        if let Some(local) = local_label {
++            local.require_payload(&turn_params)?;
++        }
+         let turn_payload = serde_json::to_vec(&turn_params)?;
+         let payload_digest = Digest32::of_bytes(&turn_payload);
+         let user_input_digest = Digest32::of_bytes(&serde_json::to_vec(&turn_params.input)?);
+@@ -852,6 +895,7 @@
+         }
+         #[cfg(test)]
+         if context.is_some()
++            || local_label.is_some()
+             || self
+                 .observation_owner
+                 .as_ref()
+@@ -888,6 +932,14 @@
+                     "cognitive final-use revalidation returned a mismatched receipt".into(),
+                 );
+             }
++        }
++        if let Some(local) = local_label
++            && let Err(error) = local.require_current(&owner).await
++        {
++            let reason: String = error.to_string().chars().take(1024).collect();
++            control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
++            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
++            return Err(reason.into());
+         }
+         if cancellation.is_cancelled() {
+             let stopped = control.abort_native_before_effect(
+@@ -1352,7 +1404,8 @@
+     u64::try_from(elapsed.as_millis()).map_err(|_| "system clock milliseconds overflow".into())
+ }
+ 
+-fn indeterminate_start_output(started: ThreadStartResponse, reason: String) -> NativeRunOutput {
++fn indeterminate_start_output(started: impl Into<NativeStartedThread>, reason: String) -> NativeRunOutput {
++    let started = started.into();
+     NativeRunOutput {
+         thread_id: started.thread.id,
+         turn_id: String::new(),
+--- a/codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs
+@@ -1975,3 +1975,6 @@
+ 
+ #[path = "native_passive_source_tests.rs"]
+ mod passive_source_tests;
++
++#[path = "native_local_label_tests.rs"]
++mod local_label;
+--- a/codex-rs/hepta-infer-worker-host/src/native_cli.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_cli.rs
+@@ -24,7 +24,16 @@
+     pub context_query: Option<String>,
+     pub final_use_authority_config: PathBuf,
+     pub intelligence: Option<IntelligenceCliOptions>,
++    pub local_label: Option<LocalLabelCliOptions>,
+     pub timeout_ms: u64,
++}
++
++#[derive(Debug, Eq, PartialEq)]
++pub(super) struct LocalLabelCliOptions {
++    pub selection_id: String,
++    pub state_version: u8,
++    pub label_id: String,
++    pub query_only: bool,
+ }
+ 
+ #[derive(Debug, Eq, PartialEq)]
+@@ -50,6 +59,11 @@
+     let mut intelligence_context_digest = None;
+     let mut intelligence_envelope_digest = None;
+     let mut native_profile_selected = false;
++    let mut local_profile_selected = false;
++    let mut local_selection_id = None;
++    let mut local_state_version = None;
++    let mut local_label_id = None;
++    let mut local_source = None;
+     let mut timeout_ms = 120_000_u64;
+     let mut args = arguments.into_iter();
+     while let Some(flag) = args.next() {
+@@ -59,7 +73,12 @@
+         let value = args.next().ok_or("missing argument value")?;
+         match flag.as_str() {
+             "--profile" if value == "native-app-server" => native_profile_selected = true,
++            "--profile" if value == "native-local-cell-label" => local_profile_selected = true,
+             "--profile" => return Err(format!("unsupported worker profile: {value}").into()),
++            "--local-selection-id" => local_selection_id = Some(value),
++            "--local-state-version" => local_state_version = Some(value.parse::<u8>()?),
++            "--local-label-id" => local_label_id = Some(value),
++            "--local-label-source" => local_source = Some(value),
+             "--agentd-socket" => socket = Some(PathBuf::from(value)),
+             "--agent-id" => agent_id = Some(value),
+             "--generation" => generation = Some(value.parse()?),
+@@ -79,8 +98,8 @@
+             _ => return Err(format!("unknown argument: {flag}").into()),
+         }
+     }
+-    if !native_profile_selected {
+-        return Err("--profile native-app-server must be selected explicitly".into());
++    if native_profile_selected == local_profile_selected {
++        return Err("exactly one supported --profile must be selected explicitly".into());
+     }
+     let intelligence = match (
+         intelligence_run_id,
+@@ -105,6 +124,32 @@
+                 .into(),
+         );
+     }
++    let local_flags_present = local_selection_id.is_some()
++        || local_state_version.is_some() || local_label_id.is_some() || local_source.is_some();
++    let local_label = if local_profile_selected {
++        if context_query.is_some() || intelligence.is_some() {
++            return Err("local state label cannot mix cognitive or intelligence input".into());
++        }
++        let selection_id = local_selection_id.ok_or("--local-selection-id is required")?;
++        let label_id = local_label_id.ok_or("--local-label-id is required")?;
++        codex_hepta_contracts::Sha256Digest::parse(selection_id.clone())?;
++        codex_hepta_contracts::Sha256Digest::parse(label_id.clone())?;
++        let state_version = local_state_version.ok_or("--local-state-version is required")?;
++        if !(1..=2).contains(&state_version) {
++            return Err("local state labels require observed version 1 or 2".into());
++        }
++        let query_only = match local_source.as_deref() {
++            None | Some("reserve") => false,
++            Some("query") => true,
++            _ => return Err("--local-label-source must be reserve or query".into()),
++        };
++        Some(LocalLabelCliOptions { selection_id, state_version, label_id, query_only })
++    } else {
++        if local_flags_present {
++            return Err("local label arguments require --profile native-local-cell-label".into());
++        }
++        None
++    };
+     let journal = journal.ok_or("--journal is required")?;
+     if !journal.is_absolute() {
+         return Err("--journal must be absolute".into());
+@@ -121,6 +166,7 @@
+         final_use_authority_config: final_use_authority_config
+             .ok_or("--final-use-authority-config is required")?,
+         intelligence,
++        local_label,
+         timeout_ms,
+     })))
+ }
+--- a/codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_cli_tests.rs
+@@ -74,6 +74,7 @@
+                 context_digest: "context-digest".into(),
+                 envelope_digest: "envelope-digest".into(),
+             }),
++            local_label: None,
+             timeout_ms: 5000,
+         }))
+     );
+@@ -167,3 +168,73 @@
+     assert!(parse(["--unknown".to_string(), "value".to_string()]).is_err());
+     assert_eq!(parse(["--help".to_string()]).unwrap(), Invocation::Help);
+ }
++
++fn local_arguments() -> Vec<String> {
++    let mut arguments = required_arguments();
++    arguments[1] = "native-local-cell-label".to_string();
++    arguments.extend([
++        "--local-selection-id".to_string(), "1".repeat(64),
++        "--local-state-version".to_string(), "1".to_string(),
++        "--local-label-id".to_string(), "2".repeat(64),
++    ]);
++    arguments
++}
++
++#[test]
++fn local_label_profile_is_explicit_and_query_is_not_a_second_reservation() {
++    let Invocation::Run(options) = parse(local_arguments()).unwrap() else {
++        panic!("explicit local profile");
++    };
++    assert_eq!(options.context_query, None);
++    assert_eq!(options.intelligence, None);
++    assert_eq!(options.local_label, Some(super::LocalLabelCliOptions {
++        selection_id: "1".repeat(64), state_version: 1,
++        label_id: "2".repeat(64), query_only: false,
++    }));
++    let mut arguments = local_arguments();
++    arguments.extend(["--local-label-source".to_string(), "query".to_string()]);
++    let Invocation::Run(options) = parse(arguments).unwrap() else { panic!("query profile"); };
++    assert!(options.local_label.unwrap().query_only);
++}
++
++#[test]
++fn local_label_parser_rejects_ambiguous_input_and_non_observed_states() {
++    let mut arguments = required_arguments();
++    arguments.extend(["--local-label-id".to_string(), "2".repeat(64)]);
++    assert!(parse(arguments).is_err());
++    for missing in ["--local-selection-id", "--local-state-version", "--local-label-id"] {
++        let mut arguments = local_arguments();
++        let i = arguments.iter().position(|value| value == missing).unwrap();
++        arguments.drain(i..i + 2);
++        assert!(parse(arguments).is_err());
++    }
++    for version in ["0", "3", "256"] {
++        let mut arguments = local_arguments();
++        let i = arguments.iter().position(|value| value == "--local-state-version").unwrap();
++        arguments[i + 1] = version.to_string();
++        assert!(parse(arguments).is_err());
++    }
++    for field in ["--local-selection-id", "--local-label-id"] {
++        let mut arguments = local_arguments();
++        let i = arguments.iter().position(|value| value == field).unwrap();
++        arguments[i + 1] = "not-a-sha256".to_string();
++        assert!(parse(arguments).is_err());
++    }
++    let mut arguments = local_arguments();
++    arguments.extend(["--context-query".to_string(), "extra context".to_string()]);
++    assert!(parse(arguments).is_err());
++    let mut arguments = local_arguments();
++    arguments.extend([
++        "--intelligence-run-id", "run",
++        "--intelligence-revision", "1",
++        "--intelligence-context-digest", "context",
++        "--intelligence-envelope-digest", "envelope",
++    ].map(str::to_string));
++    assert!(parse(arguments).is_err());
++    let mut arguments = local_arguments();
++    arguments.extend(["--profile".to_string(), "native-app-server".to_string()]);
++    assert!(parse(arguments).is_err());
++    let mut arguments = local_arguments();
++    arguments.extend(["--local-label-source".to_string(), "retry".to_string()]);
++    assert!(parse(arguments).is_err());
++}
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_label.rs
+@@ -0,0 +1,338 @@
++//! Live LocalRead state to one fresh, durably settled teacher observation.
++//! These process-local values grant no Replay, ModelUpdate or reward authority.
++
++use std::sync::Arc;
++use std::sync::OnceLock;
++
++use codex_app_server_protocol::TurnStartParams;
++use codex_app_server_protocol::UserInput;
++use codex_hepta_agentd::LocalCellLabelPhaseV1;
++use codex_hepta_agentd::LocalCellLabelSessionV1;
++use codex_hepta_agentd::LocalCellTeacherBindingV1;
++use codex_hepta_agentd::AgentdClient;
++use codex_hepta_agentd::LocalLabelSourceV1;
++use codex_hepta_contracts::Sha256Digest;
++use codex_hepta_infer_core::durable_control::DurableInferenceControl;
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++use serde::Serialize;
++use tokio_util::sync::CancellationToken;
++
++use super::local_state_input::LocalStateProfile;
++use super::local_state_input::NativeLocalPreTargetInputV1;
++use super::AppServerModelDriver;
++use super::NativeAdmission;
++use super::NativeObservedTurnV1;
++use super::NativeRunOutput;
++use super::NativeStartedThread;
++use super::NativeStartedThreadIds;
++use super::NativeTurnCaptureCapacityV1;
++use super::NativeTurnObservationOwnerV1;
++use super::NativeWorkerConfig;
++use super::Result;
++
++pub(super) struct NativeLocalLabelRun {
++    source: LocalLabelSourceV1,
++    profile: LocalStateProfile,
++    input: NativeLocalPreTargetInputV1,
++    params: TurnStartParams,
++    binding: LocalCellTeacherBindingV1,
++    session: OnceLock<LocalCellLabelSessionV1>,
++}
++
++impl NativeLocalLabelRun {
++    fn new(source: LocalLabelSourceV1, request_id: &str) -> Result<Self> {
++        let profile = LocalStateProfile::from_source(&source)?;
++        let params = TurnStartParams {
++            thread_id: source.fresh_thread_id().to_string(),
++            client_user_message_id: Some(request_id.to_string()),
++            input: vec![UserInput::Text {
++                text: source.canonical_state().to_string(),
++                text_elements: Vec::new(),
++            }],
++            output_schema: Some(profile.teacher().output_schema().clone()),
++            environments: Some(Vec::new()),
++            ..Default::default()
++        };
++        // The real encoder operation precedes any thread binding or teacher call.
++        let input = NativeLocalPreTargetInputV1::prepare(&source, &profile, &params)?;
++        let binding = LocalCellTeacherBindingV1 {
++            request_id: request_id.to_string(),
++            state_sha256: source.state_sha256().clone(),
++            turn_start_sha256: Sha256Digest::for_bytes(&serde_json::to_vec(&params)?),
++            action_schema_sha256: Sha256Digest::for_bytes(
++                &serde_json::to_vec(profile.teacher().output_schema())?,
++            ),
++        };
++        Ok(Self { source, profile, input, params, binding, session: OnceLock::new() })
++    }
++
++    pub(super) fn digest(&self) -> Digest32 { self.input.digest() }
++
++    pub(super) fn require_invocation(
++        &self,
++        config: &NativeWorkerConfig,
++        request_id: &str,
++        prompt: &str,
++    ) -> Result<()> {
++        if self.source.agent_id() != &config.agent_id
++            || self.source.selection_generation() != config.generation
++            || self.binding.request_id != request_id
++            || self.source.canonical_state() != prompt
++        {
++            return Err("local label source does not match the actual Native invocation".into());
++        }
++        Ok(())
++    }
++
++    /// Called only after the original AppServer initialize/owner-home check.
++    pub(super) async fn start_after_connect(
++        &self,
++        owner: &AgentdClient,
++    ) -> Result<NativeStartedThread> {
++        let cut = owner.bind_local_state_label(&self.source, self.binding.clone()).await?;
++        if !cut.current()
++            || cut.phase() != LocalCellLabelPhaseV1::ThreadReady
++            || cut.binding() != Some(&self.binding)
++        {
++            return Err("local label startup did not establish this exact current binding".into());
++        }
++        let session = cut.session().ok_or("local label startup omitted real session metadata")?;
++        if !session.marker_installed {
++            return Err("local label startup has no actual input seal".into());
++        }
++        self.session.set(session.clone()).map_err(|_| "local label startup already observed")?;
++        Ok(NativeStartedThread {
++            thread: NativeStartedThreadIds {
++                id: self.source.fresh_thread_id().to_string(),
++                session_id: session.session_id.clone(),
++            },
++            model: session.model.clone(),
++            model_provider: session.model_provider.clone(),
++        })
++    }
++
++    pub(super) fn require_payload(&self, params: &TurnStartParams) -> Result<()> {
++        let bytes = serde_json::to_vec(params)?;
++        if bytes != serde_json::to_vec(&self.params)?
++            || Digest32::of_bytes(&bytes) != self.input.payload_digest()
++            || Sha256Digest::for_bytes(&bytes) != self.binding.turn_start_sha256
++        {
++            return Err("physical local label payload differs from its pre-target binding".into());
++        }
++        Ok(())
++    }
++
++    pub(super) async fn require_current(&self, owner: &AgentdClient) -> Result<()> {
++        let expected = self.session.get().ok_or("local label has no observed startup")?;
++        let cut = owner.read_local_state_label(&self.source).await?;
++        if !cut.current()
++            || cut.phase() != LocalCellLabelPhaseV1::ThreadReady
++            || cut.binding() != Some(&self.binding)
++            || cut.session() != Some(expected)
++            || !expected.marker_installed
++        {
++            return Err("local label source/session/binding is no longer current".into());
++        }
++        Ok(())
++    }
++
++    fn join(
++        &self,
++        observation: NativeObservedTurnV1,
++        output: &NativeRunOutput,
++    ) -> Result<NativeLocalStateTeacherJoinV1> {
++        let session = self.session.get().ok_or("local join has no actual startup")?;
++        let params: TurnStartParams = serde_json::from_slice(observation.request_payload())?;
++        self.require_payload(&params)?;
++        let intent = observation.binding();
++        let binding = intent.app_server_binding.as_ref()
++            .ok_or("local observation omitted its actual AppServer binding")?;
++        let answer = observation.teacher_answer().ok_or("local teacher final answer is absent")?;
++        let terminal_digest: Digest32 = output.codex_terminal_correlation_digest.as_ref()
++            .ok_or("local output lacks terminal correlation")?.parse()?;
++        if !output.succeeded()
++            || observation.owner() != self.source.agent_id()
++            || observation.generation() != self.source.selection_generation()
++            || !observation.has_plain_visible_input_profile()
++            || observation.teacher_profile_digest() != Some(self.profile.teacher().digest())
++            || intent.thread_id.as_str() != self.source.fresh_thread_id()
++            || intent.method_id.as_str() != super::TURN_START_METHOD_ID
++            || intent.payload_digest != self.input.payload_digest()
++            || binding.agent_generation.get() != self.source.selection_generation()
++            || binding.session_id.as_str() != session.session_id
++            || binding.client_user_message_id != *self.input.request_id()
++            || binding.user_input_digest != self.input.user_input_digest()
++            || output.thread_id != self.source.fresh_thread_id()
++            || output.model != session.model
++            || output.model_provider != session.model_provider
++            || observation.output_payload() != serde_json::to_vec(output)?.as_slice()
++            || answer.profile_digest() != self.profile.teacher().digest()
++            || answer.request_digest() != super::codex_request_digest(intent)?
++            || answer.terminal_correlation_digest() != terminal_digest
++        {
++            return Err("fresh local teacher observation differs from its complete bound source".into());
++        }
++        let action_index = self.profile.teacher().action_ids().iter()
++            .position(|id| id == answer.action_id())
++            .ok_or("teacher action is outside the frozen LocalRead order")?;
++        let action_id = answer.action_id().clone();
++        let digest = Digest32::of_parts(&[
++            b"hepta.native.local-read-state-teacher-join.v1\0",
++            self.input.source_digest().as_array(),
++            self.input.digest().as_array(),
++            observation.digest().as_array(),
++            answer.digest().as_array(),
++            Digest32::of_bytes(&serde_json::to_vec(session)?).as_array(),
++        ]);
++        Ok(NativeLocalStateTeacherJoinV1 {
++            source: self.source.clone(),
++            pre_target: self.input.clone(),
++            session: session.clone(),
++            observation,
++            action_id,
++            action_index,
++            digest,
++        })
++    }
++
++    async fn close_after_terminal(
++        &self,
++        owner: &AgentdClient,
++        output: &NativeRunOutput,
++    ) -> NativeLocalLabelCloseV1 {
++        if !output.terminal_observed
++            || output.thread_id != self.source.fresh_thread_id()
++            || self.session.get().is_none()
++        {
++            return NativeLocalLabelCloseV1::Retained;
++        }
++        match owner.close_local_state_label(&self.source).await {
++            Ok(cut) if cut.phase() == LocalCellLabelPhaseV1::Closed => NativeLocalLabelCloseV1::Closed,
++            _ => NativeLocalLabelCloseV1::Unknown,
++        }
++    }
++}
++
++/// Immutable history, privately constructed after one fresh original settlement.
++/// No Deserialize/public constructor. JSON summaries cannot restore this value.
++#[derive(Clone)]
++pub struct NativeLocalStateTeacherJoinV1 {
++    source: LocalLabelSourceV1,
++    pre_target: NativeLocalPreTargetInputV1,
++    session: LocalCellLabelSessionV1,
++    observation: NativeObservedTurnV1,
++    action_id: StableId,
++    action_index: usize,
++    digest: Digest32,
++}
++impl NativeLocalStateTeacherJoinV1 {
++    pub fn source(&self) -> &LocalLabelSourceV1 { &self.source }
++    pub fn pre_target(&self) -> &NativeLocalPreTargetInputV1 { &self.pre_target }
++    pub fn session(&self) -> &LocalCellLabelSessionV1 { &self.session }
++    pub fn observation(&self) -> &NativeObservedTurnV1 { &self.observation }
++    pub fn action_id(&self) -> &StableId { &self.action_id }
++    pub fn action_index(&self) -> usize { self.action_index }
++    pub fn digest(&self) -> Digest32 { self.digest }
++    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++}
++
++#[derive(Clone, Debug, Serialize, Eq, PartialEq)]
++#[serde(tag = "status", rename_all = "snake_case")]
++pub enum NativeLocalLabelStatusV1 {
++    Joined,
++    NoFreshObservation,
++    NoValidTeacherAnswer,
++    Rejected { reason: String },
++}
++
++#[derive(Clone, Copy, Debug, Serialize, Eq, PartialEq)]
++#[serde(rename_all = "snake_case")]
++pub enum NativeLocalLabelCloseV1 { Closed, Unknown, Retained }
++
++pub struct NativeLocalLabelRunOutputV1 {
++    pub output: NativeRunOutput,
++    pub status: NativeLocalLabelStatusV1,
++    pub close: NativeLocalLabelCloseV1,
++    join: Option<NativeLocalStateTeacherJoinV1>,
++}
++impl NativeLocalLabelRunOutputV1 {
++    pub fn join(&self) -> Option<&NativeLocalStateTeacherJoinV1> { self.join.as_ref() }
++}
++
++impl AppServerModelDriver {
++    /// Observe one real finite teacher answer for this real LocalRead state.
++    /// Cold original journal results return no fresh join and never bind/send again.
++    pub async fn run_local_state_label(
++        &self,
++        control: &mut DurableInferenceControl,
++        admission: NativeAdmission,
++        source: LocalLabelSourceV1,
++        cancellation: &CancellationToken,
++    ) -> Result<NativeLocalLabelRunOutputV1> {
++        if self.observation_owner.is_some() || self.turn_start_authorizer.is_none() {
++            return Err("local label needs its own capture and the original FinalUse port".into());
++        }
++        let local = NativeLocalLabelRun::new(source, &admission.request_id)?;
++        local.require_invocation(&self.config, &admission.request_id, local.source.canonical_state())?;
++        let capture = Arc::new(NativeTurnObservationOwnerV1::new(
++            self.config.agent_id.clone(),
++            self.config.generation,
++            self.config.model.clone(),
++            NativeTurnCaptureCapacityV1 {
++                maximum_records: 1,
++                maximum_payload_bytes: 2 * 1024 * 1024,
++            },
++        )?.with_teacher_profile(local.profile.teacher().clone()));
++        let driver = AppServerModelDriver {
++            config: NativeWorkerConfig {
++                agentd_socket: self.config.agentd_socket.clone(),
++                agent_id: self.config.agent_id.clone(),
++                generation: self.config.generation,
++                model: self.config.model.clone(),
++                timeout: self.config.timeout,
++            },
++            turn_start_authorizer: self.turn_start_authorizer.clone(),
++            observation_owner: Some(Arc::clone(&capture)),
++        };
++        let request_id = admission.request_id.clone();
++        let output = driver.run_bound(
++            control,
++            admission,
++            local.source.canonical_state().to_string(),
++            None,
++            None,
++            Some(&local),
++            cancellation,
++        ).await?;
++        let owner = AgentdClient::new(
++            self.config.agentd_socket.clone(),
++            self.config.agent_id.clone(),
++            self.config.generation,
++        )?;
++        // The original Native outcome is preserved even if optional join/current
++        // checking fails. A newly allocated capture owner cannot contain cold rows.
++        let joined = match capture.get(&request_id) {
++            Ok(None) => (NativeLocalLabelStatusV1::NoFreshObservation, None),
++            Ok(Some(observation)) if observation.teacher_answer().is_none() =>
++                (NativeLocalLabelStatusV1::NoValidTeacherAnswer, None),
++            Ok(Some(observation)) => {
++                match local.require_current(&owner).await {
++                    Ok(()) => match local.join(observation, &output) {
++                        Ok(join) => (NativeLocalLabelStatusV1::Joined, Some(join)),
++                        Err(error) => (rejected(error.to_string()), None),
++                    },
++                    Err(error) => (rejected(error.to_string()), None),
++                }
++            }
++            Err(error) => (rejected(error.to_string()), None),
++        };
++        let close = local.close_after_terminal(&owner, &output).await;
++        Ok(NativeLocalLabelRunOutputV1 { output, status: joined.0, close, join: joined.1 })
++    }
++}
++
++fn rejected(reason: String) -> NativeLocalLabelStatusV1 {
++    NativeLocalLabelStatusV1::Rejected { reason: reason.chars().take(512).collect() }
++}
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_label_tests.rs
+@@ -0,0 +1,443 @@
++//! Actual Agentd -> LocalRead tool -> fresh sealed teacher Session -> original
++//! Native settlement. Authored mock labels test provenance, not task utility.
++//! This successor is SOURCE_ONLY until the original native gates are run.
++#![cfg(unix)]
++
++use super::*;
++use codex_app_server_protocol::TurnEnvironmentParams;
++use codex_hepta_agent_protocol::LocalCellControlV1;
++use codex_hepta_agent_protocol::LocalCellFileV1;
++use codex_hepta_agent_protocol::LocalCellLabelPhaseV1;
++use codex_hepta_agent_protocol::LocalCellPhaseV1;
++use codex_hepta_agent_protocol::LocalCellSelectionV1;
++use codex_hepta_agentd::LocalLabelSourceV1;
++use codex_hepta_agentd::test_support::CognitiveTestHost;
++use codex_hepta_contracts::Sha256Digest;
++use codex_hepta_infer_core::durable_control::native::NativeReservationState;
++use codex_hepta_neuron::CellHeadArtifactV1;
++use codex_hepta_neuron::CellHeadV1;
++use codex_hepta_neuron::LocalReadStateKindV1;
++use codex_hepta_neuron::LocalReadStateTextV1;
++use codex_hepta_neuron::canonical_cell_head_digest_v1;
++use codex_hepta_neuron::local_read_state_feature_space_digest_v1;
++use codex_hepta_types::AuthorityPosture;
++use core_test_support::responses;
++use std::os::unix::fs::PermissionsExt;
++use std::path::Path;
++use std::sync::Arc;
++
++const Q: i64 = 1 << 24;
++const MODEL: &str = "mock-model";
++
++fn actual_selected_parent() -> Result<CellHeadArtifactV1> {
++    let cell = StableId::new("cell:local-read-worker")?;
++    let generation = Generation::new(7)?;
++    let encoder = local_read_state_feature_space_digest_v1();
++    let weights = vec![0; 5 * 64];
++    // The selected student reads Primary; the independent teacher may disagree.
++    let bias = vec![Q, 0, 0, 0, 0];
++    let digest = canonical_cell_head_digest_v1(
++        &cell, generation, encoder, 64, 3, &weights, &bias, Q,
++    );
++    Ok(CellHeadArtifactV1::from_head(CellHeadV1::new(
++        cell, generation, encoder, digest, 64, 3, weights, bias, Q,
++    )?))
++}
++
++fn actual_codex_executable() -> Result<PathBuf> {
++    if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
++        return Ok(PathBuf::from(path));
++    }
++    if codex_utils_cargo_bin::runfiles_available() {
++        let name = format!("codex{}", std::env::consts::EXE_SUFFIX);
++        return Ok(codex_utils_cargo_bin::resolve_bazel_runfile(
++            Some("codex-rs/cli"), Path::new(&name),
++        )?);
++    }
++    Ok(codex_utils_cargo_bin::cargo_bin("codex")?)
++}
++
++/// No synthetic LocalCellSnapshot or public construction of a source capsule:
++/// the actual operator selects a head, the original read-only tool runs, and
++/// Agentd alone returns the private source after its observed state transition.
++async fn observed_source(
++    owner: &AgentdClient,
++    client: &mut RemoteAppServerClient,
++    cwd: &Path,
++    parent: &CellHeadArtifactV1,
++    case: usize,
++) -> Result<LocalLabelSourceV1> {
++    let marker = format!("local-label-observed-body-{case}");
++    let file = cwd.join("primary.txt");
++    std::fs::write(&file, format!("{marker}\n"))?;
++    std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o600))?;
++    let local_environment = core_test_support::test_codex::local(
++        codex_utils_absolute_path::AbsolutePathBuf::from_absolute_path(cwd.to_path_buf())?,
++    );
++    let started: ThreadStartResponse = timeout(
++        RPC_TIMEOUT,
++        client.request_typed(ClientRequest::ThreadStart {
++            request_id: RequestId::Integer(case as i64 + 1),
++            params: ThreadStartParams {
++                model: Some(MODEL.to_owned()),
++                cwd: Some(cwd.to_str().ok_or("fixture cwd is not UTF-8")?.to_owned()),
++                approval_policy: Some(AskForApproval::Never),
++                sandbox: Some(SandboxMode::ReadOnly),
++                ephemeral: Some(true),
++                environments: Some(vec![TurnEnvironmentParams {
++                    environment_id: local_environment.environment_id,
++                    cwd: local_environment.cwd.into(),
++                    runtime_workspace_roots: Some(
++                        local_environment.workspace_roots.into_iter().map(Into::into).collect(),
++                    ),
++                }]),
++                ..Default::default()
++            },
++        }),
++    ).await??;
++    assert_eq!(started.model, MODEL);
++    let selection_id = Sha256Digest::for_bytes(format!("actual-local-label-selection-{case}").as_bytes());
++    let label_id = Sha256Digest::for_bytes(format!("actual-local-label-reservation-{case}").as_bytes());
++    let selected = owner.local_cell_control(LocalCellControlV1::Select {
++        selection: LocalCellSelectionV1 {
++            selection_id: selection_id.clone(),
++            thread_id: started.thread.id.clone(),
++            cwd: cwd.to_path_buf(),
++            preferred: LocalCellFileV1::Primary,
++            head_json: String::from_utf8(parent.to_bytes()?)?,
++        },
++    }).await?;
++    assert!(selected.current);
++    assert_eq!(selected.phase, LocalCellPhaseV1::Ready);
++    assert_eq!(selected.state_version, 0);
++    assert!(selected.execution.is_none());
++    assert!(
++        owner.reserve_local_state_label(
++            selection_id.clone(), 0,
++            Sha256Digest::for_bytes(format!("initial-is-not-observed-{case}").as_bytes()),
++        ).await.is_err(),
++        "an initial state must not become a teacher source",
++    );
++
++    owner.local_cell_control(LocalCellControlV1::Step {
++        selection_id: selection_id.clone(), expected_version: 0,
++    }).await?;
++    let observed = timeout(Duration::from_secs(20), async {
++        loop {
++            let snapshot = owner.local_cell_control(LocalCellControlV1::Query {
++                selection_id: selection_id.clone(),
++            }).await?;
++            if snapshot.phase == LocalCellPhaseV1::Observed {
++                return Ok::<_, Box<dyn std::error::Error + Send + Sync>>(snapshot);
++            }
++            if matches!(snapshot.phase, LocalCellPhaseV1::Unknown | LocalCellPhaseV1::Cancelled
++                | LocalCellPhaseV1::Declined | LocalCellPhaseV1::Stopped) {
++                return Err(format!("actual local read did not produce an observation: {:?}", snapshot.phase).into());
++            }
++            tokio::time::sleep(Duration::from_millis(10)).await;
++        }
++    }).await??;
++    assert!(observed.current);
++    assert_eq!(observed.state_version, 1);
++    let execution = observed.execution.as_ref().ok_or("missing actual exec observation")?;
++    assert_eq!(execution.thread_id, started.thread.id);
++    assert_eq!(execution.action, LocalCellFileV1::Primary);
++    assert_eq!(execution.exit_code, 0);
++    assert!(!execution.turn_id.is_empty());
++    assert!(!execution.attempt_id.is_empty());
++    let state = LocalReadStateTextV1::from_canonical_text(&observed.canonical_state)?;
++    assert_eq!(state.kind(), LocalReadStateKindV1::Observed);
++    assert_eq!(state.values_q24().len(), 64);
++    assert_eq!(state.values_q24().iter().filter(|value| **value == Q).count(), 1);
++    assert!(state.values_q24().iter().all(|value| *value == 0 || *value == Q));
++    assert!(state.text().contains(&marker));
++
++    let source = owner.reserve_local_state_label(selection_id.clone(), 1, label_id.clone()).await?;
++    assert_eq!(source.selection_id(), &selection_id);
++    assert_eq!(source.label_id(), &label_id);
++    assert_eq!(source.selection_generation(), 1);
++    assert_eq!(source.state_version(), 1);
++    assert_eq!(source.canonical_state(), observed.canonical_state);
++    assert_eq!(source.state_sha256(), &observed.state_sha256);
++    assert_eq!(source.execution(), execution);
++    assert_ne!(source.fresh_thread_id(), source.execution().thread_id);
++    assert!(
++        owner.reserve_local_state_label(
++            selection_id, 1, Sha256Digest::for_bytes(format!("duplicate-version-{case}").as_bytes()),
++        ).await.is_err(),
++        "the same observed version cannot reserve another label",
++    );
++    Ok(source)
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn real_agentd_local_state_teacher_keeps_fresh_join_and_refuses_revoked_source_before_send() -> Result<()> {
++    const AGENT: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13";
++    let server = responses::start_mock_server().await;
++    let temporary = tempfile::tempdir()?;
++    let executable = actual_codex_executable()?;
++    let host = CognitiveTestHost::start_with_local_cell(
++        temporary.path().join("h"),
++        codex_hepta_contracts::AgentId::parse(AGENT)?,
++        MODEL,
++        &format!("{}/v1", server.uri()),
++        &executable,
++    ).await?;
++    let owner = AgentdClient::new(host.control_socket().to_path_buf(), host.agent_id().clone(), 1)?;
++    let health = owner.health().await?;
++    assert!(health.ready && !health.fenced);
++    std::fs::set_permissions(&health.workspace, std::fs::Permissions::from_mode(0o700))?;
++    let parent = actual_selected_parent()?;
++    let parent_bytes = parent.to_bytes()?;
++    let ingress = owner.session_ingress().await?;
++    let mut student_client = timeout(
++        RPC_TIMEOUT,
++        RemoteAppServerClient::connect_with_bounded_events(
++            RemoteAppServerConnectArgs {
++                endpoint: RemoteAppServerEndpoint::UnixSocket {
++                    socket_path: AbsolutePathBuf::from_absolute_path(ingress.socket_path)?,
++                },
++                client_name: "hepta-local-state-worker-test".to_owned(),
++                client_version: env!("CARGO_PKG_VERSION").to_owned(),
++                experimental_api: true,
++                mcp_server_openai_form_elicitation: false,
++                opt_out_notification_methods: Vec::new(),
++                channel_capacity: 32,
++            },
++            256,
++        ),
++    ).await??;
++    assert_eq!(student_client.codex_home(), health.home_root.to_str());
++
++    let authority_directory = tempfile::tempdir()?;
++    // Real original issuer transport, including the fourth pre-send claim.
++    // These fixture grants are not a production issuer installation.
++    let (authorizer, issuer) =
++        crate::final_use_authorizer::tests::independent_test_authorizer(authority_directory.path(), 4).await?;
++    let driver = AppServerModelDriver::new(NativeWorkerConfig {
++        agentd_socket: host.control_socket().to_path_buf(),
++        agent_id: host.agent_id().clone(),
++        generation: 1,
++        model: MODEL.to_owned(),
++        timeout: Duration::from_secs(20),
++    })?.with_turn_start_authorizer(Arc::new(authorizer));
++    let journal = temporary.path().join("journal");
++    let mut durable = DurableInferenceControl::open(&journal, 8)
++        .map_err(|e| format!("open local-label journal: {e}"))?;
++    let mut joins = Vec::new();
++    let mut history = Vec::new();
++
++    // The third response is valid action JSON in commentary, not final_answer.
++    // A real completed Native output must survive, without manufacturing a label.
++    for (case, answer, has_final) in [
++        (0, "read_backup", true),
++        (1, "stop", true),
++        (2, "read_primary", false),
++    ] {
++        let source = observed_source(&owner, &mut student_client, &health.workspace, &parent, case).await?;
++        let before = server.received_requests().await.ok_or("mock requests unavailable")?;
++        assert_eq!(before.iter().filter(|r| r.url.path().ends_with("/responses")).count(), case);
++        let response_id = format!("local-label-response-{case}");
++        let item_id = format!("local-label-answer-{case}");
++        let answer_json = serde_json::json!({"action_id": answer}).to_string();
++        let phase = if has_final { "final_answer" } else { "commentary" };
++        let mut added = responses::ev_message_item_added(&item_id, "");
++        added["item"]["phase"] = serde_json::json!(phase);
++        let mut completed_item = responses::ev_assistant_message(&item_id, &answer_json);
++        completed_item["item"]["phase"] = serde_json::json!(phase);
++        let response = responses::mount_sse_once(
++            &server,
++            responses::sse(vec![
++                responses::ev_response_created(&response_id),
++                added,
++                responses::ev_output_text_delta(&answer_json),
++                completed_item,
++                responses::ev_completed(&response_id),
++            ]),
++        ).await;
++        let request_id = format!("local-state-label-{case}");
++        let result = driver.run_local_state_label(
++            &mut durable,
++            NativeAdmission { request_id: request_id.clone(), maximum_in_flight: 1 },
++            source.clone(),
++            &CancellationToken::new(),
++        ).await?;
++        assert!(result.output.succeeded());
++        assert!(result.output.terminal_observed);
++        assert_eq!(result.output.thread_id, source.fresh_thread_id());
++        assert_eq!(result.output.model, MODEL);
++        assert!(result.output.output.contains(&answer_json));
++        assert_eq!(result.close, NativeLocalLabelCloseV1::Closed);
++        assert_eq!(response.requests().len(), 1);
++        assert!(response.single_request().body_contains_text(source.canonical_state()));
++
++        let record = durable.native_record(&request_id).ok_or("missing original Native record")?;
++        assert_eq!(record.state, NativeReservationState::Released);
++        assert!(record.dispatch.is_some());
++        assert!(record.turn_id.is_some());
++        assert_eq!(record.observation.as_ref(), Some(&result.output));
++        assert!(record.pre_dispatch_stop.is_none());
++
++        if has_final {
++            assert_eq!(result.status, NativeLocalLabelStatusV1::Joined);
++            let join = result.join().ok_or("missing fresh actual teacher join")?;
++            let input = join.pre_target();
++            let observed = join.observation();
++            assert_eq!(join.authority(), AuthorityPosture::DENY_ALL);
++            assert_eq!(input.authority(), AuthorityPosture::DENY_ALL);
++            assert_eq!(observed.authority(), AuthorityPosture::DENY_ALL);
++            assert_eq!(join.source().label_id(), source.label_id());
++            assert_eq!(join.source().execution(), source.execution());
++            assert_eq!(input.state().text(), source.canonical_state());
++            assert_eq!(input.parent().to_bytes()?, parent_bytes);
++            assert_eq!(input.parent_digest(), Digest32::of_bytes(&parent_bytes));
++            assert_eq!(input.batch().generation().get(), 7);
++            assert_eq!(input.batch().feature_vector_q24(), input.state().values_q24());
++            assert_eq!(input.batch().input_digest(), input.state().input_digest());
++            assert_eq!(input.parent().head().evaluate(input.batch())?.action_logits_q24.as_ref(), &[Q, 0, 0]);
++            assert_eq!(input.request_id().as_str(), request_id);
++            assert_eq!(observed.owner(), host.agent_id());
++            assert_eq!(observed.generation(), 1);
++            assert!(observed.has_plain_visible_input_profile());
++            assert_eq!(join.session().model, result.output.model);
++            assert_eq!(join.session().model_provider, result.output.model_provider);
++            assert!(join.session().marker_installed);
++            let binding = observed.binding().app_server_binding.as_ref().ok_or("actual AppServer binding missing")?;
++            assert_eq!(binding.session_id.as_str(), join.session().session_id);
++            let submitted: TurnStartParams = serde_json::from_slice(observed.request_payload())?;
++            assert_eq!(submitted.thread_id, source.fresh_thread_id());
++            assert_eq!(submitted.client_user_message_id.as_deref(), Some(request_id.as_str()));
++            match submitted.input.as_slice() {
++                [UserInput::Text { text, text_elements }] => {
++                    assert_eq!(text, source.canonical_state());
++                    assert!(text_elements.is_empty());
++                }
++                _ => return Err("local label did not submit the one exact state Text".into()),
++            }
++            assert!(submitted.additional_context.is_none());
++            assert_eq!(submitted.environments, Some(Vec::new()));
++            assert_eq!(Digest32::of_bytes(observed.request_payload()), input.payload_digest());
++            assert_eq!(Digest32::of_bytes(&serde_json::to_vec(&submitted.input)?), input.user_input_digest());
++            assert_eq!(observed.output_payload(), serde_json::to_vec(&result.output)?.as_slice());
++            assert_eq!(join.action_id().as_str(), answer);
++            assert_eq!(join.action_index(), if case == 0 { 1 } else { 2 });
++            assert_eq!(observed.teacher_answer().ok_or("missing visible final answer")?.action_id(), join.action_id());
++            joins.push(join.clone());
++        } else {
++            assert_eq!(result.status, NativeLocalLabelStatusV1::NoValidTeacherAnswer);
++            assert!(result.join().is_none());
++        }
++        let closed = owner.read_local_state_label(&source).await?;
++        assert_eq!(closed.phase(), LocalCellLabelPhaseV1::Closed);
++        assert!(owner.query_local_state_label(source.selection_id().clone(), source.label_id().clone()).await.is_err());
++        history.push((request_id.clone(), source.clone(), result.output.clone()));
++
++        // Same durable request returns the original observation, not a second
++        // fresh join. Reopening a journal below is likewise not source decoding.
++        let repeated = driver.run_local_state_label(
++            &mut durable,
++            NativeAdmission { request_id, maximum_in_flight: 1 },
++            source.clone(),
++            &CancellationToken::new(),
++        ).await?;
++        assert_eq!(repeated.output, result.output);
++        assert_eq!(repeated.status, NativeLocalLabelStatusV1::NoFreshObservation);
++        assert_eq!(repeated.close, NativeLocalLabelCloseV1::Retained);
++        assert!(repeated.join().is_none());
++        assert_eq!(response.requests().len(), 1);
++        if case == 0 {
++            assert!(driver.run_local_state_label(
++                &mut durable,
++                NativeAdmission { request_id: "local-label-source-already-claimed".to_owned(), maximum_in_flight: 1 },
++                source,
++                &CancellationToken::new(),
++            ).await.is_err());
++            assert_eq!(response.requests().len(), 1);
++        }
++    }
++
++    assert_eq!(joins.len(), 2);
++    let first = joins[0].pre_target();
++    let second = joins[1].pre_target();
++    assert_eq!(first.batch().input_digest(), second.batch().input_digest());
++    assert_eq!(first.batch().feature_digest(), second.batch().feature_digest());
++    assert_eq!(first.batch().feature_vector_q24(), second.batch().feature_vector_q24());
++    assert_ne!(first.state().text(), second.state().text());
++    assert_ne!(first.source_digest(), second.source_digest());
++    assert_ne!(first.digest(), second.digest());
++    assert_ne!(joins[0].observation().digest(), joins[1].observation().digest());
++    assert_ne!(joins[0].action_id(), joins[1].action_id());
++
++    let revoked_source = observed_source(
++        &owner, &mut student_client, &health.workspace, &parent, 3,
++    ).await?;
++    let hook = Arc::new(FinalRevalidationTestHook {
++        reached: tokio::sync::Notify::new(), release: tokio::sync::Notify::new(),
++    });
++    install_final_revalidation_test_hook(Arc::clone(&hook));
++    let cancellation = CancellationToken::new();
++    let worker = driver.run_local_state_label(
++        &mut durable,
++        NativeAdmission { request_id: "local-label-revoked-before-send".to_owned(), maximum_in_flight: 1 },
++        revoked_source.clone(),
++        &cancellation,
++    );
++    let revoke = async {
++        hook.reached.notified().await;
++        let before = server.received_requests().await;
++        let result = owner.local_cell_control(LocalCellControlV1::Cancel {
++            selection_id: revoked_source.selection_id().clone(),
++        }).await;
++        // Release even when the real control call fails; do not strand the
++        // original waiter or disguise a failed cancellation as a provider test.
++        hook.release.notify_one();
++        (before, result)
++    };
++    let (worker_result, (before, cancellation_result)) =
++        timeout(Duration::from_secs(30), async { tokio::join!(worker, revoke) }).await?;
++    let cancelled = cancellation_result?;
++    assert_eq!(cancelled.phase, LocalCellPhaseV1::Cancelled);
++    assert!(!cancelled.current);
++    assert_eq!(before.ok_or("mock requests unavailable at actual cut")?.iter()
++        .filter(|r| r.url.path().ends_with("/responses")).count(), 3);
++    assert!(worker_result.is_err());
++    let stopped = durable.native_record("local-label-revoked-before-send")
++        .ok_or("missing durable pre-send rejection")?;
++    assert_eq!(stopped.state, NativeReservationState::Released);
++    assert!(stopped.dispatch.is_some());
++    assert!(stopped.turn_id.is_none());
++    assert!(stopped.observation.is_none());
++    assert!(stopped.pre_dispatch_stop.as_deref().is_some_and(|reason| reason.contains("local label")));
++    let cancelled_cut = owner.read_local_state_label(&revoked_source).await?;
++    assert!(!cancelled_cut.current());
++    assert_eq!(cancelled_cut.phase(), LocalCellLabelPhaseV1::Closed);
++
++    drop(durable);
++    let mut reopened = DurableInferenceControl::open(&journal, 8)
++        .map_err(|e| format!("reopen original local-label journal: {e}"))?;
++    for (request_id, source, original_output) in history {
++        // This is a retained in-process capsule plus an actual journal reopen;
++        // no JSON/public constructor recreates a live source from cold evidence.
++        let replay = driver.run_local_state_label(
++            &mut reopened,
++            NativeAdmission { request_id, maximum_in_flight: 1 },
++            source,
++            &CancellationToken::new(),
++        ).await?;
++        assert_eq!(replay.output, original_output);
++        assert_eq!(replay.status, NativeLocalLabelStatusV1::NoFreshObservation);
++        assert_eq!(replay.close, NativeLocalLabelCloseV1::Retained);
++        assert!(replay.join().is_none());
++    }
++    let final_requests = server.received_requests().await.ok_or("mock requests unavailable at completion")?;
++    assert_eq!(final_requests.iter().filter(|r| r.url.path().ends_with("/responses")).count(), 3);
++    assert_eq!(parent.to_bytes()?, parent_bytes);
++    for join in joins {
++        assert_eq!(join.authority(), AuthorityPosture::DENY_ALL);
++        assert_eq!(join.pre_target().parent().to_bytes()?, parent_bytes);
++    }
++    issuer.await??;
++    let _ = timeout(RPC_TIMEOUT, student_client.shutdown()).await;
++    host.shutdown().await;
++    Ok(())
++}
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_state_input.rs
+@@ -0,0 +1,233 @@
++//! A distinct LocalRead feature space over an actual Agentd source capsule.
++//! This is not a lexical projection, a learned encoder, Replay, or ModelUpdate.
++
++use std::sync::Arc;
++
++use codex_app_server_protocol::TurnStartParams;
++use codex_app_server_protocol::UserInput;
++use codex_hepta_agentd::LocalLabelSourceV1;
++use codex_hepta_neuron::CellHeadArtifactV1;
++use codex_hepta_neuron::LOCAL_READ_STATE_WIDTH_V1;
++use codex_hepta_neuron::LocalReadStateKindV1;
++use codex_hepta_neuron::LocalReadStateTextV1;
++use codex_hepta_neuron::SharedEncoderDriver;
++use codex_hepta_neuron::SharedEncoderDriverError;
++use codex_hepta_neuron::SharedEncoderOutputV1;
++use codex_hepta_neuron::SharedEncoderOwnerV1;
++use codex_hepta_neuron::SharedEncoderRequestV1;
++use codex_hepta_neuron::SharedFeatureBatchV1;
++use codex_hepta_neuron::canonical_shared_encoder_feature_digest_v1;
++use codex_hepta_neuron::canonical_shared_encoder_input_digest_v1;
++use codex_hepta_neuron::local_read_state_feature_schema_digest_v1;
++use codex_hepta_neuron::local_read_state_feature_space_digest_v1;
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++
++use super::NativeTeacherProfileV1;
++use super::Result;
++
++const ACTIONS: [&str; 3] = ["read_primary", "read_backup", "stop"];
++const MAX_PARENT_BYTES: usize = 16 * 1024;
++
++#[derive(Clone, Debug)]
++pub(super) struct LocalStateProfile {
++    parent: Arc<CellHeadArtifactV1>,
++    parent_digest: Digest32,
++    teacher: NativeTeacherProfileV1,
++    digest: Digest32,
++}
++
++impl LocalStateProfile {
++    pub(super) fn from_source(source: &LocalLabelSourceV1) -> Result<Self> {
++        if source.head_json().is_empty()
++            || source.head_json().len() > MAX_PARENT_BYTES
++            || !source.ordered_actions().iter().map(String::as_str).eq(ACTIONS)
++            || source.feature_schema_digest()
++                != local_read_state_feature_schema_digest_v1().to_string()
++            || source.feature_space_digest()
++                != local_read_state_feature_space_digest_v1().to_string()
++        {
++            return Err("local state profile differs from its actual source".into());
++        }
++        let parent = CellHeadArtifactV1::from_bytes(source.head_json().as_bytes())?;
++        let head = parent.head();
++        if head.input_width() != LOCAL_READ_STATE_WIDTH_V1
++            || head.action_width() != ACTIONS.len()
++            || head.encoder_digest() != local_read_state_feature_space_digest_v1()
++        {
++            return Err("local state parent has a different feature/action meaning".into());
++        }
++        let teacher = NativeTeacherProfileV1::new(
++            ACTIONS
++                .into_iter()
++                .map(StableId::new)
++                .collect::<std::result::Result<Vec<_>, _>>()?,
++        )?;
++        let parent_digest = Digest32::of_bytes(&parent.to_bytes()?);
++        let digest = Digest32::of_parts(&[
++            b"hepta.native.local-read-profile.v1\0",
++            parent_digest.as_array(),
++            head.head_digest().as_array(),
++            &head.generation().get().to_be_bytes(),
++            local_read_state_feature_schema_digest_v1().as_array(),
++            local_read_state_feature_space_digest_v1().as_array(),
++            teacher.digest().as_array(),
++        ]);
++        Ok(Self {
++            parent: Arc::new(parent),
++            parent_digest,
++            teacher,
++            digest,
++        })
++    }
++
++    pub(super) fn parent(&self) -> &CellHeadArtifactV1 { &self.parent }
++    pub(super) fn parent_digest(&self) -> Digest32 { self.parent_digest }
++    pub(super) fn teacher(&self) -> &NativeTeacherProfileV1 { &self.teacher }
++    pub(super) fn digest(&self) -> Digest32 { self.digest }
++}
++
++/// One real batch created before this label's physical teacher request.
++/// It cannot be decoded from a cold document or built by an external caller.
++#[derive(Clone)]
++pub struct NativeLocalPreTargetInputV1 {
++    profile: LocalStateProfile,
++    source_digest: Digest32,
++    state: LocalReadStateTextV1,
++    request_id: StableId,
++    payload_digest: Digest32,
++    user_input_digest: Digest32,
++    batch: SharedFeatureBatchV1,
++    digest: Digest32,
++}
++
++impl NativeLocalPreTargetInputV1 {
++    pub(super) fn prepare(
++        source: &LocalLabelSourceV1,
++        profile: &LocalStateProfile,
++        params: &TurnStartParams,
++    ) -> Result<Self> {
++        let state = LocalReadStateTextV1::from_canonical_text(source.canonical_state())?;
++        if state.kind() != LocalReadStateKindV1::Observed
++            || source.state_version() == 0
++            || source.state_version() > 2
++            || Digest32::of_bytes(state.text().as_bytes()).to_string()
++                != source.state_sha256().as_str()
++            || params.thread_id != source.fresh_thread_id()
++            || params.additional_context.is_some()
++            || params.output_schema.as_ref() != Some(profile.teacher().output_schema())
++            || params.environments.as_ref().is_none_or(|items| !items.is_empty())
++        {
++            return Err("local pre-target state/teacher request is not exact".into());
++        }
++        match params.input.as_slice() {
++            [UserInput::Text { text, text_elements }]
++                if text == state.text() && text_elements.is_empty() => {}
++            _ => return Err("local label must use the one exact state Text".into()),
++        }
++        let request_id = StableId::new(
++            params.client_user_message_id.as_ref()
++                .ok_or("local label request identity is absent")?.clone(),
++        )?;
++        let payload_digest = Digest32::of_bytes(&serde_json::to_vec(params)?);
++        let user_input_digest = Digest32::of_bytes(&serde_json::to_vec(&params.input)?);
++        let source_digest = source_digest(source, profile)?;
++        let head = profile.parent().head();
++        let mut encoder = SharedEncoderOwnerV1::new(
++            head.encoder_digest(), head.generation(), LocalReadDriver,
++        )?;
++        let batch = encoder.encode_for_cells(
++            &SharedEncoderRequestV1 {
++                request_id: request_id.clone(),
++                generation: head.generation(),
++                encoder_digest: head.encoder_digest(),
++                input_digest: state.input_digest(),
++                input_features_q24: state.values_q24().to_vec(),
++            },
++            std::slice::from_ref(head.cell_id()),
++        )?;
++        if batch.feature_vector_q24() != state.values_q24()
++            || batch.input_digest() != state.input_digest()
++            || batch.feature_digest()
++                != canonical_shared_encoder_feature_digest_v1(state.values_q24())
++        {
++            return Err("local pre-target batch changed actual state coordinates".into());
++        }
++        let digest = Digest32::of_parts(&[
++            b"hepta.native.local-read-pre-target.v1\0",
++            source_digest.as_array(),
++            profile.digest().as_array(),
++            request_id.as_str().as_bytes(),
++            payload_digest.as_array(),
++            user_input_digest.as_array(),
++            batch.input_digest().as_array(),
++            batch.feature_digest().as_array(),
++            &batch.generation().get().to_be_bytes(),
++        ]);
++        Ok(Self {
++            profile: profile.clone(), source_digest, state, request_id,
++            payload_digest, user_input_digest, batch, digest,
++        })
++    }
++
++    pub fn parent(&self) -> &CellHeadArtifactV1 { self.profile.parent() }
++    pub fn parent_digest(&self) -> Digest32 { self.profile.parent_digest() }
++    pub fn profile_digest(&self) -> Digest32 { self.profile.digest() }
++    pub fn state(&self) -> &LocalReadStateTextV1 { &self.state }
++    pub fn request_id(&self) -> &StableId { &self.request_id }
++    pub fn payload_digest(&self) -> Digest32 { self.payload_digest }
++    pub fn user_input_digest(&self) -> Digest32 { self.user_input_digest }
++    pub fn source_digest(&self) -> Digest32 { self.source_digest }
++    pub fn batch(&self) -> &SharedFeatureBatchV1 { &self.batch }
++    pub fn digest(&self) -> Digest32 { self.digest }
++    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++}
++
++pub(super) fn source_digest(
++    source: &LocalLabelSourceV1,
++    profile: &LocalStateProfile,
++) -> Result<Digest32> {
++    let execution = serde_json::to_vec(source.execution())?;
++    Ok(Digest32::of_parts(&[
++        b"hepta.native.local-read-source.v1\0",
++        source.agent_id().to_string().as_bytes(),
++        &source.selection_generation().to_be_bytes(),
++        source.selection_id().as_str().as_bytes(),
++        source.label_id().as_str().as_bytes(),
++        &[source.state_version()],
++        source.state_sha256().as_str().as_bytes(),
++        source.fresh_thread_id().as_bytes(),
++        &execution,
++        profile.digest().as_array(),
++    ]))
++}
++
++/// The original Encoder owner performs a real, bounded identity operation on
++/// the declared LocalRead one-hot coordinates. No target enters this driver.
++struct LocalReadDriver;
++impl SharedEncoderDriver for LocalReadDriver {
++    fn encode(
++        &mut self,
++        request: &SharedEncoderRequestV1,
++    ) -> std::result::Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++        let values = &request.input_features_q24;
++        if request.encoder_digest != local_read_state_feature_space_digest_v1()
++            || values.len() != LOCAL_READ_STATE_WIDTH_V1
++            || values[..18].iter().filter(|&&v| v == (1_i64 << 24)).count() != 1
++            || values[..18].iter().any(|&v| v != 0 && v != (1_i64 << 24))
++            || values[18..].iter().any(|&v| v != 0)
++            || request.input_digest != canonical_shared_encoder_input_digest_v1(values)
++        {
++            return Err(SharedEncoderDriverError::Rejected);
++        }
++        Ok(SharedEncoderOutputV1 {
++            request_id: request.request_id.clone(),
++            generation: request.generation,
++            encoder_digest: request.encoder_digest,
++            input_digest: request.input_digest,
++            feature_digest: canonical_shared_encoder_feature_digest_v1(values),
++            feature_vector_q24: values.clone(),
++        })
++    }
++}
+--- a/codex-rs/hepta-infer-worker-host/src/native_run_control.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_run_control.rs
+@@ -48,6 +48,7 @@
+             prompt,
+             context_query,
+             /*intelligence*/ None,
++            /*local_label*/ None,
+             cancellation,
+         )
+         .await
+@@ -70,18 +71,20 @@
+             prompt,
+             context_query,
+             Some(&intelligence),
++            /*local_label*/ None,
+             cancellation,
+         )
+         .await
+     }
+ 
+-    async fn run_bound(
++    pub(super) async fn run_bound(
+         &self,
+         control: &mut DurableInferenceControl,
+         admission: NativeAdmission,
+         prompt: String,
+         context_query: Option<String>,
+         intelligence: Option<&NativeIntelligenceRunBinding>,
++        local_label: Option<&super::NativeLocalLabelRun>,
+         cancellation: &CancellationToken,
+     ) -> Result<NativeRunOutput> {
+         if prompt.is_empty() || prompt.len() > super::MAX_PROMPT_BYTES {
+@@ -93,21 +96,34 @@
+         {
+             return Err("context query must contain 1..2048 bytes".into());
+         }
++        if let Some(local) = local_label {
++            if context_query.is_some() || intelligence.is_some() {
++                return Err("local state label cannot mix cognitive or intelligence input".into());
++            }
++            local.require_invocation(&self.config, &admission.request_id, &prompt)?;
++        }
++        let original_payload_digest = native_source_payload_digest(
++            &prompt,
++            &context_query,
++            &self.config.agentd_socket,
++            self.config.timeout.as_millis(),
++            intelligence,
++            self.observation_owner.as_ref().and_then(|owner| owner.teacher_profile()),
++        )?;
++        let payload_digest = match local_label {
++            None => original_payload_digest,
++            Some(local) => digest(&serde_json::to_vec(&(
++                "hepta.native.local-read-request.v1",
++                original_payload_digest,
++                local.digest().to_string(),
++            ))?),
++        };
+         let request = NativeRequest {
+             request_id: admission.request_id,
+             principal_id: self.config.agent_id.to_string(),
+             worker_generation: self.config.generation,
+             model: self.config.model.clone(),
+-            payload_digest: native_source_payload_digest(
+-                &prompt,
+-                &context_query,
+-                &self.config.agentd_socket,
+-                self.config.timeout.as_millis(),
+-                intelligence,
+-                self.observation_owner
+-                    .as_ref()
+-                    .and_then(|owner| owner.teacher_profile()),
+-            )?,
++            payload_digest,
+         };
+         let record = control.reserve_native(request, admission.maximum_in_flight)?;
+         if let Some(reason) = &record.pre_dispatch_stop {
+@@ -172,6 +188,7 @@
+                 prompt,
+                 context_query,
+                 intelligence,
++                local_label,
+                 cancellation,
+                 &mut pending_capture,
+             )

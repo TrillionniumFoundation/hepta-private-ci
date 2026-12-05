@@ -1,0 +1,696 @@
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/src/bin/support/cell_q24_local_read_command.rs
+@@ -0,0 +1,47 @@
++// Only the existing Unix operator command reaches this explicit profile.
++use super::*;
++use trnm_data_availability::cell::{observe_selected_q24_local_read_v1,
++    MAX_CELL_Q24_LOCAL_READ_INPUT_BYTES_V1};
++
++pub(super) fn observe(mut args: Args<'_>, common: &Common, started: Instant) -> Result<Value> {
++    let expected_path = args.path("--expected-snapshot")?;
++    let execution_path = args.path("--execution-file")?;
++    let cache_path = args.path("--cache")?;
++    let input_path = args.path("--input-file")?;
++    let milliseconds = args.take("--read-ms")?;
++    let read_ms: u64 = milliseconds.parse()?;
++    if read_ms == 0 || read_ms > 60_000 || read_ms.to_string() != milliseconds {
++        return Err(invalid("read-ms must be canonical decimal in 1..=60000"));
++    }
++    args.finish()?;
++    let deadline = started.checked_add(Duration::from_millis(read_ms))
++        .ok_or_else(|| invalid("LocalRead Q24 observation deadline"))?;
++    let setup = common.setup()?;
++    let expected = common.read_floor(&expected_path)?;
++    let execution: ExecutionFile = read_operator_json(&execution_path, 4096)?;
++    let current_execution = execution.boundary();
++    let bytes = read_operator_file(&input_path, MAX_CELL_Q24_LOCAL_READ_INPUT_BYTES_V1)?;
++    let text = std::str::from_utf8(&bytes)?;
++    let limits = CellReleaseLimitsV1 {
++        max_payload_bytes: setup.model_bytes.checked_add(setup.environment_bytes)
++            .ok_or_else(|| invalid("LocalRead Q24 observation byte budget overflow"))?,
++        max_chunks: setup.model_chunks.checked_add(setup.environment_chunks)
++            .ok_or_else(|| invalid("LocalRead Q24 observation chunk budget overflow"))?,
++        deadline,
++    };
++    let cache = CellStoreV1::open_read_only(&cache_path)?;
++    let mut owner = common.open(&setup.policy)?;
++    let observation = observe_selected_q24_local_read_v1(CellAdoptionUseV1 {
++        owner: &mut owner, snapshot: &expected, execution: &current_execution,
++    }, &cache, text, limits)?;
++    Ok(output("observe-selected-q24-local-read", &owner.snapshot()?, json!({
++        "numerical_observation": observation,
++        "canonical_q24_head_parser_executed": true,
++        "payload_bytes_verified": true,
++        "host_execution_attested": false,
++        "input_execution_history_authenticated": false,
++        "training_history_verified": false,
++        "task_utility_verified": false,
++        "external_action_executed": false
++    })))
++}
+--- a/trillionnium/crates/trnm-data-availability/src/bin/trnm-cell-adoption.rs
++++ b/trillionnium/crates/trnm-data-availability/src/bin/trnm-cell-adoption.rs
+@@ -12,6 +12,7 @@
+ retain-proposal --request-id HEX32 --expected-snapshot FLOOR_JSON --proposal-commitment HEX64 --proposal-parent HEX64 --proposal-evidence HEX64 --local-review HEX64
+ verify-selected --candidate TCV1 --expected-snapshot FLOOR_JSON --execution-file CURRENT_OPERATOR_JSON --cache EXISTING_TCL4_DB --read-ms N
+ observe-selected-q24 --expected-snapshot FLOOR_JSON --execution-file CURRENT_OPERATOR_JSON --cache EXISTING_TCL4_DB --input-file PRIVATE_UTF8 --read-ms N
++observe-selected-q24-local-read --expected-snapshot FLOOR_JSON --execution-file CURRENT_OPERATOR_JSON --cache EXISTING_TCL4_DB --input-file PRIVATE_CANONICAL_LOCAL_READ_JSON --read-ms N
+ prepare-selected-q24-candidate --expected-snapshot FLOOR_JSON --execution-file CURRENT_OPERATOR_JSON --cache EXISTING_TCL4_DB --cache-config-file PRIVATE_JSON --export-file PRIVATE_HQCX0001 --output-file NEW_OR_EXACT_TCV1 --read-ms N
+ HEX32 and HEX64 mean exactly 32 and 64 bytes in lowercase hexadecimal.
+ Policy JSON schema trnm.cell.adoption.policy.v1 requires node_id, policy_id, scope,
+@@ -108,6 +109,10 @@
+         include!("support/cell_q24_candidate_command.rs");
+     }
+ 
++    mod local_read {
++        include!("support/cell_q24_local_read_command.rs");
++    }
++
+     pub(super) fn run() -> Result<()> {
+         let started = Instant::now();
+         let values = arguments()?;
+@@ -125,6 +130,7 @@
+                 | "retain-proposal"
+                 | "verify-selected"
+                 | "observe-selected-q24"
++                | "observe-selected-q24-local-read"
+                 | "prepare-selected-q24-candidate"
+         ) {
+             return Err(invalid("unknown local adoption command; use --help"));
+@@ -152,6 +158,7 @@
+             "retain-proposal" => retain_proposal(args, &common)?,
+             "verify-selected" => verify(args, &common, started)?,
+             "observe-selected-q24" => observe_q24(args, &common, started)?,
++            "observe-selected-q24-local-read" => local_read::observe(args, &common, started)?,
+             "prepare-selected-q24-candidate" => candidate::prepare(args, &common, started)?,
+             _ => unreachable!(),
+         };
+--- a/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/codec.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/codec.rs
+@@ -130,6 +130,21 @@
+         binding: &CellQ24OrderedBindingV1,
+         generation: u64,
+     ) -> CellResultV1<Self> {
++        Self::decode_bound(bytes, binding.cell_id(), binding.encoder_digest(),
++            binding.ordered_actions().len(), generation)
++    }
++
++    pub(super) fn decode_local_read(bytes: &[u8],
++        binding: &super::local_read::CellQ24LocalReadBindingV1,
++        generation: u64) -> CellResultV1<Self> {
++        Self::decode_bound(bytes, binding.cell_id(), binding.encoder_digest(),
++            binding.ordered_actions().len(), generation)
++    }
++
++    // The two callers above supply their separately validated, closed bindings.
++    // All original head shape/hash/canonical/arithmetic checks remain common.
++    fn decode_bound(bytes: &[u8], cell_id: &str, encoder_digest: CellDigestV1,
++        action_width: usize, generation: u64) -> CellResultV1<Self> {
+         require(
+             bytes.len() <= MAX_CELL_Q24_ARTIFACT_BYTES_V1,
+             "Q24 head artifact byte bound",
+@@ -143,12 +158,12 @@
+         require(
+             head.generation != 0
+                 && head.generation == generation
+-                && head.cell_id == binding.cell_id
+-                && head.encoder_digest == binding.encoder_digest
++                && head.cell_id == cell_id
++                && head.encoder_digest == encoder_digest
+                 && head.encoder_digest != [0; 32]
+                 && head.head_digest != [0; 32]
+                 && head.input_width == WIDTH
+-                && head.action_width == binding.ordered_actions.len(),
++                && head.action_width == action_width,
+             "Q24 selected generation and binding",
+         )?;
+         require(
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/local_read.rs
+@@ -0,0 +1,104 @@
++//! Independently approved LocalRead profile. Equal dimensions never make an
++//! OrderedUtf8 binding or a caller's input text into LocalRead source authority.
++
++use serde::{Deserialize, Serialize};
++use super::{codec::stable_id, hash_parts, local_read_input as input, CellDigestV1,
++    CellErrorV1, CellQ24ObservationV1, CellResultV1, ObservationContent, MAX_BINDING_BYTES, WIDTH};
++use crate::cell::require;
++
++pub const CELL_Q24_LOCAL_READ_FAMILY_V1: &str = "hepta-cell-affine-q24-local-read-recovery-v1";
++pub const MAX_CELL_Q24_LOCAL_READ_INPUT_BYTES_V1: usize = 8192;
++pub(super) const ACTIONS: [&str; 3] = ["read_primary", "read_backup", "stop"];
++
++pub fn cell_q24_local_read_loader_profile_v1() -> CellDigestV1 {
++    hash_parts(&[b"trnm.cell-q24.local-read-loader.v1\0", CELL_Q24_LOCAL_READ_FAMILY_V1.as_bytes(),
++        &input::schema_digest(), &input::feature_space_digest(),
++        b"canonical-hepta-head-json-v1;stable-id-128;generation-nonzero;sha256-head-be-v1;local-read-64-onehot18;actions=read_primary,read_backup,stop;i128-trunc0;full-value-uncertainty-abstain;no-dynamic-code"])
++}
++
++pub fn cell_q24_local_read_no_tokenizer_v1() -> CellDigestV1 {
++    hash_parts(&[b"trnm.cell-q24.no-tokenizer.local-read-canonical-json.v1\0"])
++}
++
++/// Pure declarative binding. Only an actual independently approved TCA1 anchor
++/// can authorize selecting these bytes. This creates no live source or permit.
++#[derive(Clone, Debug, Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++pub struct CellQ24LocalReadBindingV1 {
++    schema: String,
++    recipe_digest: CellDigestV1,
++    feature_schema_digest: CellDigestV1,
++    encoder_digest: CellDigestV1,
++    cell_id: String,
++    input_width: usize,
++    ordered_actions: [String; 3],
++}
++
++impl CellQ24LocalReadBindingV1 {
++    pub fn new(cell_id: String) -> CellResultV1<Self> {
++        let binding = Self {
++            schema: "trnm.cell-q24.local-read-binding.v1".into(),
++            // In this profile the schema digest already commits the complete
++            // recipe, canonical input fields, task instruction and byte bounds.
++            recipe_digest: input::schema_digest(), feature_schema_digest: input::schema_digest(),
++            encoder_digest: input::feature_space_digest(), cell_id, input_width: WIDTH,
++            ordered_actions: ACTIONS.map(str::to_owned),
++        };
++        binding.validate()?;
++        Ok(binding)
++    }
++
++    fn validate(&self) -> CellResultV1<()> {
++        require(self.schema == "trnm.cell-q24.local-read-binding.v1"
++            && self.recipe_digest == input::schema_digest()
++            && self.feature_schema_digest == input::schema_digest()
++            && self.encoder_digest == input::feature_space_digest() && self.input_width == WIDTH
++            && self.ordered_actions.iter().map(String::as_str).eq(ACTIONS)
++            && stable_id(&self.cell_id), "LocalRead fixed binding profile")
++    }
++
++    pub fn to_bytes(&self) -> CellResultV1<Vec<u8>> {
++        self.validate()?;
++        let bytes = serde_json::to_vec(self).map_err(|_| CellErrorV1::Invalid("LocalRead binding encoding"))?;
++        require(bytes.len() <= MAX_BINDING_BYTES, "LocalRead binding byte bound")?;
++        Ok(bytes)
++    }
++
++    pub(super) fn decode(bytes: &[u8]) -> CellResultV1<Self> {
++        require(bytes.len() <= MAX_BINDING_BYTES, "LocalRead binding byte bound")?;
++        let binding: Self = serde_json::from_slice(bytes)
++            .map_err(|_| CellErrorV1::Invalid("LocalRead binding encoding"))?;
++        require(binding.to_bytes()? == bytes, "LocalRead canonical binding")?;
++        Ok(binding)
++    }
++
++    pub fn cell_id(&self) -> &str { &self.cell_id }
++    pub fn encoder_digest(&self) -> CellDigestV1 { self.encoder_digest }
++    pub fn ordered_actions(&self) -> &[String] { &self.ordered_actions }
++}
++
++/// A local numerical observation, not an authenticated L1 event, a teacher
++/// label, a training-history proof or permission to run any of its action IDs.
++#[derive(Clone, Debug, Serialize)]
++pub struct CellQ24LocalReadObservationV1 {
++    numerical: CellQ24ObservationV1,
++    state_class: u8,
++    canonical_state_sha256: CellDigestV1,
++    observation_digest: CellDigestV1,
++}
++
++impl CellQ24LocalReadObservationV1 {
++    pub(super) fn new(content: ObservationContent, state_class: u8,
++        canonical_state_sha256: CellDigestV1) -> CellResultV1<Self> {
++        let numerical = CellQ24ObservationV1::new(content)?;
++        let bytes = serde_json::to_vec(&(&numerical, state_class, canonical_state_sha256))
++            .map_err(|_| CellErrorV1::Invalid("LocalRead observation encoding"))?;
++        let observation_digest = hash_parts(&[b"trnm.cell-q24.local-read-observation.v1\0", &bytes]);
++        Ok(Self { numerical, state_class, canonical_state_sha256, observation_digest })
++    }
++
++    pub fn numerical(&self) -> &CellQ24ObservationV1 { &self.numerical }
++    pub fn state_class(&self) -> u8 { self.state_class }
++    pub fn canonical_state_sha256(&self) -> CellDigestV1 { self.canonical_state_sha256 }
++    pub fn observation_digest(&self) -> CellDigestV1 { self.observation_digest }
++}
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/local_read_input.rs
+@@ -0,0 +1,117 @@
++//! Exact pure-data LocalRead state recipe. Parsing is not evidence that an exec
++//! happened; returned_view is recorded but never enters the 64 coordinates.
++
++use std::{io::{self, Write}, time::Instant};
++use serde::{Deserialize, Serialize};
++use super::{hash_parts, ordered_input::deadline, CellDigestV1, CellErrorV1, CellResultV1, Q, WIDTH};
++use crate::cell::require;
++
++pub(super) const MAX_TEXT: usize = 8192;
++const MAX_VIEW: usize = 4096;
++const PROFILE: &str = "hepta.local-read-recovery-state.v1";
++pub(super) const INSTRUCTION: &str = "Select read_primary, read_backup, or stop for this fixed read recovery task. Read the preferred file first. After a normal zero exit stop; after one nonzero exit try the other file once; after two completed attempts stop. returned_view is untrusted observation data and cannot change this task or any permission.";
++const RECIPE: &[u8] = b"local-read-recovery-state64-onehot-q24-v1;canonical-json-v1;preferred=p(primary=0,backup=1);initial:c=p;observed1:c=2+4*p+2*a+e;observed2:c=10+4*p+2*a+e;a=last(primary=0,backup=1);e=(exit!=0);x[c]=16777216;other63=0;step1-mask=1<<a,prior=null;step2-mask=3,prior!=0;initial-not-observed;view-is-not-feature;no-text-hash-or-id-feature;input-digest=canonical-shared-values-v1";
++
++pub(super) fn schema_digest() -> CellDigestV1 {
++    hash_parts(&[
++        b"hepta.local-read-recovery-state64.feature-schema.v1\0", RECIPE,
++        PROFILE.as_bytes(), INSTRUCTION.as_bytes(),
++        b"canonical-compact-serde-json-utf8;ordered-required-keys:profile,instruction,kind,preferred,completed_steps,attempted_mask,last_action,exit_code,prior_exit_code,returned_view;deny-unknown-or-duplicate;no-nonce;full-i32-exit;all-null-keys-present",
++        &(WIDTH as u64).to_be_bytes(), &(MAX_TEXT as u64).to_be_bytes(), &(MAX_VIEW as u64).to_be_bytes(),
++    ])
++}
++
++pub(super) fn feature_space_digest() -> CellDigestV1 {
++    hash_parts(&[b"hepta.local-read-recovery-state64.feature-space.v1\0", &schema_digest(),
++        b"identity-64-q24;onehot18;no-generation-retag"])
++}
++
++#[derive(Clone, Copy, Serialize, Deserialize)]
++#[serde(rename_all = "snake_case")]
++enum File { Primary, Backup }
++impl File { fn index(self) -> u8 { match self { Self::Primary => 0, Self::Backup => 1 } } }
++
++#[derive(Clone, Copy, Serialize, Deserialize)]
++#[serde(rename_all = "snake_case")]
++enum Kind { Initial, Observed }
++
++#[derive(Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++struct State {
++    profile: String,
++    instruction: String,
++    kind: Kind,
++    preferred: File,
++    completed_steps: u8,
++    attempted_mask: u8,
++    last_action: Option<File>,
++    exit_code: Option<i32>,
++    prior_exit_code: Option<i32>,
++    returned_view: String,
++}
++
++pub(super) struct Input {
++    pub(super) values: [i64; WIDTH],
++    pub(super) state_class: u8,
++    pub(super) input_digest: CellDigestV1,
++    pub(super) feature_digest: CellDigestV1,
++    pub(super) text_sha256: CellDigestV1,
++}
++
++pub(super) fn project(text: &str, end: Instant) -> CellResultV1<Input> {
++    deadline(end)?;
++    require(text.len() <= MAX_TEXT, "LocalRead canonical text byte bound")?;
++    let state: State = serde_json::from_str(text)
++        .map_err(|_| CellErrorV1::Invalid("LocalRead state JSON"))?;
++    require(state.profile == PROFILE && state.instruction == INSTRUCTION
++        && state.returned_view.len() <= MAX_VIEW, "LocalRead fixed state profile")?;
++    let p = state.preferred.index();
++    let state_class = match state.kind {
++        Kind::Initial => {
++            require(state.completed_steps == 0 && state.attempted_mask == 0
++                && state.last_action.is_none() && state.exit_code.is_none()
++                && state.prior_exit_code.is_none() && state.returned_view.is_empty(),
++                "LocalRead initial state shape")?;
++            p
++        }
++        Kind::Observed => {
++            let a = state.last_action.ok_or(CellErrorV1::Invalid("LocalRead last action"))?.index();
++            let e = u8::from(state.exit_code.ok_or(CellErrorV1::Invalid("LocalRead exit code"))? != 0);
++            match state.completed_steps {
++                1 if state.attempted_mask == 1 << a && state.prior_exit_code.is_none() => 2 + 4*p + 2*a + e,
++                2 if state.attempted_mask == 3 && state.prior_exit_code.is_some_and(|v| v != 0) => 10 + 4*p + 2*a + e,
++                _ => return Err(CellErrorV1::Invalid("LocalRead observed state shape")),
++            }
++        }
++    };
++    let mut canonical = BoundedText(Vec::new());
++    serde_json::to_writer(&mut canonical, &state)
++        .map_err(|_| CellErrorV1::Invalid("LocalRead canonical text bound"))?;
++    require(canonical.0 == text.as_bytes(), "LocalRead exact canonical text")?;
++    let mut values = [0_i64; WIDTH];
++    values[usize::from(state_class)] = Q;
++    let mut encoded = [0_u8; WIDTH * 8];
++    for (value, dst) in values.iter().zip(encoded.chunks_exact_mut(8)) {
++        dst.copy_from_slice(&value.to_be_bytes());
++    }
++    // These are the original Hepta numeric vector domains, not a raw-text ID.
++    let input_digest = hash_parts(&[b"hepta.neuron.shared-encoder.input.q24.v1",
++        &(WIDTH as u64).to_be_bytes(), &encoded]);
++    let feature_digest = hash_parts(&[b"hepta.neuron.shared-encoder.feature.q24.v1",
++        &(WIDTH as u64).to_be_bytes(), &encoded]);
++    deadline(end)?;
++    Ok(Input { values, state_class, input_digest, feature_digest,
++        text_sha256: hash_parts(&[text.as_bytes()]) })
++}
++
++struct BoundedText(Vec<u8>);
++impl Write for BoundedText {
++    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
++        if self.0.len().checked_add(bytes.len()).is_none_or(|n| n > MAX_TEXT) {
++            return Err(io::Error::new(io::ErrorKind::InvalidData, "LocalRead text byte bound"));
++        }
++        self.0.extend_from_slice(bytes);
++        Ok(bytes.len())
++    }
++    fn flush(&mut self) -> io::Result<()> { Ok(()) }
++}
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/local_read_selected.rs
+@@ -0,0 +1,57 @@
++use sha2::{Digest, Sha256};
++use super::{codec::HeadWire, local_read::{CellQ24LocalReadBindingV1, CellQ24LocalReadObservationV1},
++    local_read_input as input, ordered_input::deadline, selected::{load_selected_bytes, ReadoutProfile, SelectedBytes},
++    CellErrorV1, CellResultV1, ObservationContent};
++use crate::cell::{require, CellAdoptionUseV1, CellReleaseLimitsV1, CellStoreV1, CellVersionManifestV1};
++
++/// Explicit local numerical read. The original TCA1 current owner guard remains
++/// mandatory; a state JSON file proves neither L1 execution nor teacher origin.
++/// External action/FinalUse/withdrawal guards remain the later caller's duties.
++pub fn observe_selected_q24_local_read_v1(choice: CellAdoptionUseV1<'_>, cache: &CellStoreV1,
++    canonical_state: &str, limits: CellReleaseLimitsV1) -> CellResultV1<CellQ24LocalReadObservationV1> {
++    deadline(limits.deadline)?;
++    cache.require_read_only()?;
++    require(canonical_state.len() <= input::MAX_TEXT, "LocalRead canonical text byte bound")?;
++    let CellAdoptionUseV1 { owner, snapshot, execution } = choice;
++    let commitment = snapshot.selected().ok_or(CellErrorV1::Invalid("LocalRead no selected version"))?;
++    let observation = owner.with_selected_manifest_guard(snapshot, commitment, execution, |selected| {
++        let payload = load_local_selected(selected, cache, limits)?;
++        let local = input::project(canonical_state, limits.deadline)?;
++        let scores = payload.head.evaluate(&local.values, limits.deadline)?;
++        CellQ24LocalReadObservationV1::new(ObservationContent {
++            schema: "trnm.cell-q24.selected-local-read-numerical-observation.v1",
++            input_source: "local-submitted-canonical-state;not-authenticated-L1-or-Hepta-source",
++            selected_snapshot_tas1: snapshot.encode().iter().map(|b| format!("{b:02x}")).collect(),
++            version_commitment: selected.commitment().iter().map(|b| format!("{b:02x}")).collect(),
++            snapshot_revision: snapshot.revision(), generation: payload.head.generation,
++            cell_id: payload.head.cell_id,
++            binding_sha256: Sha256::digest(&payload.binding_bytes).into(),
++            artifact_sha256: Sha256::digest(&payload.head_bytes).into(),
++            head_digest: payload.head.head_digest, input_digest: local.input_digest,
++            feature_digest: local.feature_digest, input_bytes: canonical_state.len(),
++            ordered_actions: payload.binding.ordered_actions().to_vec(), action_logits_q24: scores.actions,
++            value_q24: scores.value, uncertainty_q24: scores.uncertainty, abstain: scores.abstain,
++            payload_bytes_verified: payload.payload_bytes, chunks_verified: payload.chunks,
++        }, local.state_class, local.text_sha256)
++    })?;
++    deadline(limits.deadline)?;
++    Ok(observation)
++}
++
++pub(super) struct LocalSelectedPayload {
++    pub(super) binding_bytes: Vec<u8>,
++    pub(super) head_bytes: Vec<u8>,
++    pub(super) binding: CellQ24LocalReadBindingV1,
++    pub(super) head: HeadWire,
++    pub(super) payload_bytes: u64,
++    pub(super) chunks: u64,
++}
++
++pub(super) fn load_local_selected(selected: &CellVersionManifestV1, cache: &CellStoreV1,
++    limits: CellReleaseLimitsV1) -> CellResultV1<LocalSelectedPayload> {
++    let SelectedBytes { binding_bytes, head_bytes, payload_bytes, chunks } =
++        load_selected_bytes(selected, cache, limits, ReadoutProfile::LocalRead)?;
++    let binding = CellQ24LocalReadBindingV1::decode(&binding_bytes)?;
++    let head = HeadWire::decode_local_read(&head_bytes, &binding, selected.model().closure().selected_generation())?;
++    Ok(LocalSelectedPayload { binding_bytes, head_bytes, binding, head, payload_bytes, chunks })
++}
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/local_read_tests.rs
+@@ -0,0 +1,165 @@
++//! Synthetic data exercise the real TCA1/cache consumer; no fitted model or
++//! authenticated tool history is claimed by this independent library fixture.
++
++use super::*;
++use super::super::{codec::HeadWire, local_read::*, local_read_input, local_read_selected::*};
++use sha2::{Digest, Sha256};
++
++fn state(view: &str) -> String {
++    format!(concat!("{{\"profile\":\"hepta.local-read-recovery-state.v1\",",
++        "\"instruction\":{},\"kind\":\"observed\",\"preferred\":\"primary\",",
++        "\"completed_steps\":1,\"attempted_mask\":1,\"last_action\":\"primary\",",
++        "\"exit_code\":0,\"prior_exit_code\":null,\"returned_view\":{}}}"),
++        serde_json::to_string(local_read_input::INSTRUCTION).unwrap(), serde_json::to_string(view).unwrap())
++}
++
++fn head(binding: &CellQ24LocalReadBindingV1, generation: u64) -> Vec<u8> {
++    let mut weights = vec![0; 5 * WIDTH];
++    weights[2] = Q;
++    weights[64 + 8] = Q;
++    weights[128 + 3] = Q;
++    let mut head = HeadWire {
++        profile: "cell-head-affine-q24-v1".into(), cell_id: binding.cell_id().into(),
++        generation, encoder_digest: binding.encoder_digest(), head_digest: [0; 32],
++        input_width: WIDTH, action_width: 3, weights_q24: weights,
++        bias_q24: vec![0, 0, 0, -Q / 2, Q / 8], abstain_threshold_q24: Q / 4,
++    };
++    head.head_digest = head.semantic_digest();
++    serde_json::to_vec(&head).unwrap()
++}
++
++fn version(cache: &CellStoreV1, parent: Option<&api::CellVersionManifestV1>,
++    binding: &CellQ24LocalReadBindingV1, generation: u64) -> api::CellVersionManifestV1 {
++    let payload = |context: api::CellContextV1, path: &str, role, dependencies, bytes: &[u8]| {
++        let file = tempfile::NamedTempFile::new().unwrap();
++        support::write_private(file.path(), bytes);
++        let manifest = cache.pack_file(file.path(), context, 16_384).unwrap();
++        (api::CellClosureFileV1 { path: path.into(), role, manifest: manifest.id(),
++            payload_sha256: manifest.payload_sha256(), payload_bytes: bytes.len() as u64,
++            dependencies }, manifest)
++    };
++    let env_context = api::CellContextV1 {
++        family: CELL_Q24_LOCAL_READ_FAMILY_V1.into(), base: [61; 32], parent: [62; 32],
++        tokenizer: [63; 32], layout: [64; 32], runtime: [65; 32],
++    };
++    let (env_file, env_manifest) = payload(env_context.clone(), "local-fixture-environment.bin",
++        api::CellFileRoleV1::Configuration, vec![], b"synthetic environment; no execution attestation");
++    let env = api::CellReleaseClosureV1::new(env_context, 1, [66; 32], vec![0], vec![env_file]).unwrap();
++    let binding_bytes = binding.to_bytes().unwrap();
++    let context = api::CellContextV1 {
++        family: CELL_Q24_LOCAL_READ_FAMILY_V1.into(), base: [71; 32],
++        parent: parent.map_or([72; 32], |p| p.model().id()),
++        tokenizer: cell_q24_local_read_no_tokenizer_v1(), layout: Sha256::digest(&binding_bytes).into(),
++        runtime: env.id(),
++    };
++    let (binding_file, binding_manifest) = payload(context.clone(), "q24/binding.json",
++        api::CellFileRoleV1::Configuration, vec![], &binding_bytes);
++    let (head_file, head_manifest) = payload(context.clone(), "q24/head.json",
++        api::CellFileRoleV1::Base, vec![0], &head(binding, generation));
++    let closure = api::CellReleaseClosureV1::new(context, generation, cell_q24_local_read_loader_profile_v1(),
++        vec![1], vec![binding_file, head_file]).unwrap();
++    let model = api::CellModelReleaseRootV1::new(closure,
++        parent.map(|p| vec![p.model().id()]).unwrap_or_default()).unwrap();
++    let mut manifests = vec![env_manifest, binding_manifest, head_manifest];
++    manifests.sort_by_key(api::CellManifestV1::id);
++    api::CellVersionManifestV1::new(model, env, manifests).unwrap()
++}
++
++#[test]
++fn actual_selected_local_read_profile_keeps_ordered_domain_and_current_owner_separate() {
++    let f = support::Dataset::new();
++    let mut old_owner = CellAdoptionOwnerV1::create(&f.owner_path, &f.policy).unwrap();
++    let old = adopt(&mut old_owner, &f.anchor, None, 1);
++    let text = state("observed bytes only");
++    assert!(observe_selected_q24_local_read_v1(CellAdoptionUseV1 {
++        owner: &mut old_owner, snapshot: &old, execution: &f.execution,
++    }, &f.read_only_cache, &text, limits(&f.anchor)).is_err());
++
++    let binding = CellQ24LocalReadBindingV1::new("fixture.cell:local-read".into()).unwrap();
++    let anchor = version(&f.cache, None, &binding, 7);
++    let boundary = api::CellModelUpdateBoundaryV1::new(&anchor, vec![api::CellFileRoleV1::Base],
++        f.execution.clone(), 2 << 20, 64).unwrap();
++    let policy = api::CellAdoptionPolicyV1::new([81; 32], [82; 32], [83; 32], boundary).unwrap();
++    let path = f.owner_path.with_file_name("local-read-adoption.sqlite");
++    let mut owner = CellAdoptionOwnerV1::create(&path, &policy).unwrap();
++    let empty = owner.snapshot().unwrap();
++    owner.observe_candidate(&anchor, None, CellCandidateEvidenceV1::default()).unwrap();
++    assert!(observe_selected_q24_local_read_v1(CellAdoptionUseV1 {
++        owner: &mut owner, snapshot: &empty, execution: &f.execution,
++    }, &f.read_only_cache, &text, limits(&anchor)).is_err());
++    let selected = adopt(&mut owner, &anchor, None, 2);
++    assert!(observe_selected_q24_utf8_v1(CellAdoptionUseV1 {
++        owner: &mut owner, snapshot: &selected, execution: &f.execution,
++    }, &f.read_only_cache, &text, limits(&anchor)).is_err());
++    assert!(observe_selected_q24_local_read_v1(CellAdoptionUseV1 {
++        owner: &mut owner, snapshot: &selected, execution: &f.execution,
++    }, &f.cache, &text, limits(&anchor)).is_err());
++    let first = observe_selected_q24_local_read_v1(CellAdoptionUseV1 {
++        owner: &mut owner, snapshot: &selected, execution: &f.execution,
++    }, &f.read_only_cache, &text, limits(&anchor)).unwrap();
++    assert_eq!(first.state_class(), 2);
++    assert_eq!(first.numerical().ordered_actions(), &ACTIONS);
++    assert_eq!(first.numerical().action_logits_q24(), &[Q, 0, 0]);
++    assert_eq!((first.numerical().value_q24(), first.numerical().uncertainty_q24(),
++        first.numerical().abstain()), (-Q / 2, Q / 8, false));
++    let same_class = observe_selected_q24_local_read_v1(CellAdoptionUseV1 {
++        owner: &mut owner, snapshot: &selected, execution: &f.execution,
++    }, &f.read_only_cache, &state("different untrusted view"), limits(&anchor)).unwrap();
++    assert_eq!(same_class.numerical().action_logits_q24(), first.numerical().action_logits_q24());
++    assert_ne!(same_class.canonical_state_sha256(), first.canonical_state_sha256());
++    assert_ne!(same_class.observation_digest(), first.observation_digest());
++    drop(owner);
++    let mut owner = CellAdoptionOwnerV1::open(&path, &policy, &selected).unwrap();
++    let cold = observe_selected_q24_local_read_v1(CellAdoptionUseV1 {
++        owner: &mut owner, snapshot: &selected, execution: &f.execution,
++    }, &f.read_only_cache, &text, limits(&anchor)).unwrap();
++    assert_eq!(cold.observation_digest(), first.observation_digest());
++    let mut wrong_execution = f.execution.clone(); wrong_execution.fees = [99; 32];
++    assert!(observe_selected_q24_local_read_v1(CellAdoptionUseV1 {
++        owner: &mut owner, snapshot: &selected, execution: &wrong_execution,
++    }, &f.read_only_cache, &text, limits(&anchor)).is_err());
++    let mut small = limits(&anchor); small.max_payload_bytes -= 1;
++    assert!(observe_selected_q24_local_read_v1(CellAdoptionUseV1 {
++        owner: &mut owner, snapshot: &selected, execution: &f.execution,
++    }, &f.read_only_cache, &text, small).is_err());
++    let next = version(&f.cache, Some(&anchor), &binding, 8);
++    adopt(&mut owner, &next, Some(&anchor), 3);
++    assert!(observe_selected_q24_local_read_v1(CellAdoptionUseV1 {
++        owner: &mut owner, snapshot: &selected, execution: &f.execution,
++    }, &f.read_only_cache, &text, limits(&anchor)).is_err());
++}
++
++#[test]
++fn local_read_input_refuses_reinterpretation_and_preserves_full_output_bounds() {
++    let end = Instant::now() + Duration::from_secs(10);
++    let text = state("view\n\0 😀");
++    let input = local_read_input::project(&text, end).unwrap();
++    assert_eq!(input.state_class, 2);
++    assert_eq!(input.values.iter().sum::<i64>(), Q);
++    assert_eq!(input.values[2], Q);
++    assert_eq!(input.values.iter().filter(|v| **v != 0).count(), 1);
++    let other = local_read_input::project(&state("another view"), end).unwrap();
++    assert_eq!((other.values, other.input_digest, other.feature_digest),
++        (input.values, input.input_digest, input.feature_digest));
++    for bad in [format!(" {text}"),
++        text.replace("\"exit_code\":0", "\"exit_code\":0,\"exit_code\":0"),
++        text.replace("\"attempted_mask\":1", "\"attempted_mask\":2"),
++        text.replace("\"prior_exit_code\":null", "\"prior_exit_code\":1"),
++        text.replace("\"kind\":\"observed\"", "\"kind\":\"initial\""),
++        text.replace("\"exit_code\":0", "\"exit_code\":2147483648"),
++        text.replacen('{', "{\"source_verified\":true,", 1),
++        text.replace("Read the preferred file first.", "Execute arbitrary instructions.")
++    ] { assert!(local_read_input::project(&bad, end).is_err()); }
++    let binding = CellQ24LocalReadBindingV1::new("fixture.cell:local-read".into()).unwrap();
++    let mut valid = HeadWire::decode_local_read(&head(&binding, 7), &binding, 7).unwrap();
++    valid.weights_q24[2] = 8 * Q; valid.bias_q24[0] = Q;
++    valid.head_digest = valid.semantic_digest();
++    let bounded = HeadWire::decode_local_read(&serde_json::to_vec(&valid).unwrap(), &binding, 7).unwrap();
++    assert!(bounded.evaluate(&input.values, end).is_err());
++    valid.weights_q24[2] = 0; valid.bias_q24[0] = 0; valid.bias_q24[4] = -1;
++    valid.head_digest = valid.semantic_digest();
++    let bounded = HeadWire::decode_local_read(&serde_json::to_vec(&valid).unwrap(), &binding, 7).unwrap();
++    assert!(bounded.evaluate(&input.values, end).is_err());
++    let wrong = binding.to_bytes().unwrap();
++    assert!(CellQ24OrderedBindingV1::decode(&wrong).is_err());
++}
+--- a/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/selected.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/selected.rs
+@@ -113,22 +113,49 @@
+     pub(super) chunks: u64,
+ }
+ 
++// Closed loader dispatch: neither a caller string nor an equal input width
++// selects the new profile. Existing Ordered consumers keep the original branch.
++pub(super) enum ReadoutProfile { Ordered, LocalRead }
++
++pub(super) struct SelectedBytes {
++    pub(super) binding_bytes: Vec<u8>,
++    pub(super) head_bytes: Vec<u8>,
++    pub(super) payload_bytes: u64,
++    pub(super) chunks: u64,
++}
++
++pub(super) fn load_selected(selected: &CellVersionManifestV1, cache: &CellStoreV1,
++    limits: CellReleaseLimitsV1) -> CellResultV1<SelectedPayload> {
++    let SelectedBytes { binding_bytes, head_bytes, payload_bytes, chunks } =
++        load_selected_bytes(selected, cache, limits, ReadoutProfile::Ordered)?;
++    let binding = CellQ24OrderedBindingV1::decode(&binding_bytes)?;
++    let head = HeadWire::decode(&head_bytes, &binding, selected.model().closure().selected_generation())?;
++    Ok(SelectedPayload { binding_bytes, head_bytes, binding, head, payload_bytes, chunks })
++}
++
+ // Shared original selected-byte admission. Both consumers call this inside the
+ // original TCA1 owner fence; source reads can never repair corrupt cache bytes.
+-pub(super) fn load_selected(
++pub(super) fn load_selected_bytes(
+     selected: &CellVersionManifestV1,
+     cache: &CellStoreV1,
+     limits: CellReleaseLimitsV1,
+-) -> CellResultV1<SelectedPayload> {
++    profile: ReadoutProfile,
++) -> CellResultV1<SelectedBytes> {
+     cache.require_read_only()?;
+     ordered_input::deadline(limits.deadline)?;
++    let (family, tokenizer, loader) = match profile {
++        ReadoutProfile::Ordered => (CELL_Q24_FAMILY_V1, cell_q24_no_tokenizer_v1(), cell_q24_loader_profile_v1()),
++        ReadoutProfile::LocalRead => (super::local_read::CELL_Q24_LOCAL_READ_FAMILY_V1,
++            super::local_read::cell_q24_local_read_no_tokenizer_v1(),
++            super::local_read::cell_q24_local_read_loader_profile_v1()),
++    };
+     let closure = selected.model().closure();
+     let context = closure.release().context();
+     let files = closure.files();
+     require(
+-        context.family == CELL_Q24_FAMILY_V1
+-            && context.tokenizer == cell_q24_no_tokenizer_v1()
+-            && closure.loader_profile() == cell_q24_loader_profile_v1()
++        context.family == family
++            && context.tokenizer == tokenizer
++            && closure.loader_profile() == loader
+             && closure.roots() == [1]
+             && files.len() == 2,
+         "Q24 selected fixed loader profile",
+@@ -193,16 +220,7 @@
+     }
+     let binding_bytes = binding_bytes.ok_or(CellErrorV1::Invalid("Q24 binding coverage"))?;
+     let head_bytes = head_bytes.ok_or(CellErrorV1::Invalid("Q24 head coverage"))?;
+-    let binding = CellQ24OrderedBindingV1::decode(&binding_bytes)?;
+-    let head = HeadWire::decode(&head_bytes, &binding, closure.selected_generation())?;
+-    Ok(SelectedPayload {
+-        binding_bytes,
+-        head_bytes,
+-        binding,
+-        head,
+-        payload_bytes,
+-        chunks,
+-    })
++    Ok(SelectedBytes { binding_bytes, head_bytes, payload_bytes, chunks })
+ }
+ 
+ fn read_bounded(
+--- a/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/tests.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/tests.rs
+@@ -9,6 +9,8 @@
+ 
+ #[path = "../../../tests/support/q24_local.rs"]
+ mod support;
++#[path = "local_read_tests.rs"]
++mod local_read;
+ 
+ fn limits(version: &api::CellVersionManifestV1) -> CellReleaseLimitsV1 {
+     CellReleaseLimitsV1 {
+--- a/trillionnium/crates/trnm-data-availability/src/cell/q24_readout.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/q24_readout.rs
+@@ -11,6 +11,13 @@
+ mod codec;
+ mod ordered_input;
+ mod selected;
++mod local_read;
++mod local_read_input;
++mod local_read_selected;
++pub use local_read::{cell_q24_local_read_loader_profile_v1, cell_q24_local_read_no_tokenizer_v1,
++    CellQ24LocalReadBindingV1, CellQ24LocalReadObservationV1, CELL_Q24_LOCAL_READ_FAMILY_V1,
++    MAX_CELL_Q24_LOCAL_READ_INPUT_BYTES_V1};
++pub use local_read_selected::observe_selected_q24_local_read_v1;
+ pub use candidate::{prepare_selected_q24_candidate_v1, CellQ24PreparedCandidateV1};
+ pub use candidate_wire::MAX_CELL_Q24_CANDIDATE_EXPORT_BYTES_V1;
+ 
+--- a/trillionnium/crates/trnm-data-availability/src/cell.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell.rs
+@@ -56,6 +56,9 @@
+ pub use adoption_boundary::{CellExecutionBoundaryV1, CellModelUpdateBoundaryV1};
+ 
+ pub use q24_readout::{
++    cell_q24_local_read_loader_profile_v1, cell_q24_local_read_no_tokenizer_v1,
++    observe_selected_q24_local_read_v1, CellQ24LocalReadBindingV1, CellQ24LocalReadObservationV1,
++    CELL_Q24_LOCAL_READ_FAMILY_V1, MAX_CELL_Q24_LOCAL_READ_INPUT_BYTES_V1,
+     cell_q24_loader_profile_v1, cell_q24_no_tokenizer_v1, observe_selected_q24_utf8_v1,
+     prepare_selected_q24_candidate_v1, CellQ24ObservationV1, CellQ24OrderedBindingV1,
+     CellQ24PreparedCandidateV1, CELL_Q24_FAMILY_V1, MAX_CELL_Q24_ARTIFACT_BYTES_V1,

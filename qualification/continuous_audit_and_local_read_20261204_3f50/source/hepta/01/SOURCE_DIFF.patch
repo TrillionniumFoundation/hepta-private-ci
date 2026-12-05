@@ -1,0 +1,36 @@
+--- a/codex-rs/Cargo.lock
++++ b/codex-rs/Cargo.lock
+@@ -3770,6 +3770,7 @@
+  "core_test_support",
+  "ed25519-dalek 2.2.0",
+  "libc",
++ "pretty_assertions",
+  "rustix 1.1.6",
+  "serde",
+  "serde_json",
+--- a/codex-rs/hepta-infer-worker-host/Cargo.toml
++++ b/codex-rs/hepta-infer-worker-host/Cargo.toml
+@@ -42,6 +42,7 @@
+ codex-hepta-paths = { workspace = true }
+ codex-utils-cargo-bin = { workspace = true }
+ core_test_support = { workspace = true }
++pretty_assertions = { workspace = true }
+ tokio = { workspace = true, features = ["process"] }
+ 
+ codex-app-server-client = { workspace = true, features = ["test-support"] }
+--- a/codex-rs/hepta-infer-worker-host/src/native_cell_distinguishability_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_cell_distinguishability_tests.rs
+@@ -5,10 +5,10 @@
+ use super::*;
+ use codex_hepta_contracts::AuthorityClock;
+ use codex_hepta_contracts::AuthorityFrontierStore;
+-use codex_hepta_contracts::AuthorityLease;
+-use codex_hepta_contracts::AuthorityLeaseFrontier;
+-use codex_hepta_contracts::AuthorityLeaseRegistry;
+ use codex_hepta_contracts::AuthorityTrustError;
++use codex_hepta_contracts::authority_lease::AuthorityLease;
++use codex_hepta_contracts::authority_lease::AuthorityLeaseFrontier;
++use codex_hepta_contracts::authority_lease::AuthorityLeaseRegistry;
+ use codex_hepta_memory::CognitiveAccess;
+ use codex_hepta_memory::CognitiveStore;
+ use codex_hepta_memory::SharedExperienceGrantV1;

@@ -1,0 +1,1773 @@
+diff --git a/codex-rs/core/src/codex_delegate.rs b/codex-rs/core/src/codex_delegate.rs
+--- a/codex-rs/core/src/codex_delegate.rs
++++ b/codex-rs/core/src/codex_delegate.rs
+@@ -25,6 +25,7 @@
+ use crate::session::GitEnrichmentPolicy;
+ use crate::session::SUBMISSION_CHANNEL_CAPACITY;
+ use crate::session::SessionIo;
++use crate::session::SessionSubmission;
+ use crate::session::SessionSpawnArgs;
+ use crate::session::emit_subagent_session_started;
+ use crate::session::session::Session;
+@@ -244,13 +245,13 @@
+             let _ = tx_bridge.send(event).await;
+             if should_shutdown {
+                 let _ = ops_tx
+-                    .send(Submission {
++                    .send(SessionSubmission::Protocol(Submission {
+                         id: "shutdown".to_string(),
+                         op: Op::Shutdown {},
+                         trace: None,
+                         parent_turn_id: None,
+                         root_turn_id: None,
+-                    })
++                    }))
+                     .await;
+                 child_cancel.cancel();
+                 break;
+@@ -351,7 +352,7 @@
+ /// Forward ops from a caller to a sub-agent, respecting cancellation.
+ async fn forward_ops(
+     io: Arc<SessionIo>,
+-    rx_ops: Receiver<Submission>,
++    rx_ops: Receiver<SessionSubmission>,
+     cancel_token_ops: CancellationToken,
+ ) {
+     loop {
+@@ -359,7 +360,15 @@
+             Ok(Ok(submission)) => submission,
+             Ok(Err(_)) | Err(_) => break,
+         };
+-        let _ = io.submit_with_id(submission).await;
++        match submission {
++            SessionSubmission::Protocol(submission) => {
++                let _ = io.submit_with_id(submission).await;
++            }
++            SessionSubmission::LocalRead(submission) => {
++                // Forward the same private operation; a failed send drops it as Unknown.
++                let _ = io.tx_sub.send(SessionSubmission::LocalRead(submission)).await;
++            }
++        }
+     }
+ }
+ 
+diff --git a/codex-rs/core/src/codex_delegate_tests.rs b/codex-rs/core/src/codex_delegate_tests.rs
+--- a/codex-rs/core/src/codex_delegate_tests.rs
++++ b/codex-rs/core/src/codex_delegate_tests.rs
+@@ -116,6 +116,7 @@
+ 
+     let mut ops = Vec::new();
+     while let Ok(sub) = rx_sub.try_recv() {
++        let SessionSubmission::Protocol(sub) = sub else { panic!("expected protocol submission"); };
+         ops.push(sub.op);
+     }
+     assert!(
+@@ -155,13 +156,14 @@
+         parent_turn_id: Some("parent-turn".to_string()),
+         root_turn_id: Some("root-turn".to_string()),
+     };
+-    tx_ops.send(submission).await.unwrap();
++    tx_ops.send(SessionSubmission::Protocol(submission)).await.unwrap();
+     drop(tx_ops);
+ 
+     let forwarded = timeout(Duration::from_secs(1), rx_sub.recv())
+         .await
+         .expect("forward_ops hung")
+         .expect("forwarded submission missing");
++    let SessionSubmission::Protocol(forwarded) = forwarded else { panic!("expected protocol submission"); };
+     assert_eq!("sub-1", forwarded.id);
+     assert!(matches!(forwarded.op, Op::Interrupt));
+     assert_eq!(
+diff --git a/codex-rs/core/src/codex_thread.rs b/codex-rs/core/src/codex_thread.rs
+--- a/codex-rs/core/src/codex_thread.rs
++++ b/codex-rs/core/src/codex_thread.rs
+@@ -745,13 +745,13 @@
+         let (reply, result) = oneshot::channel();
+         self.io
+             .tx_sub
+-            .send(Submission {
++            .send(crate::session::SessionSubmission::Protocol(Submission {
+                 id: new_submission_id(),
+                 op: Op::SuspendTurnAndShutdown { reply },
+                 trace: current_span_w3c_trace_context(),
+                 parent_turn_id: None,
+                 root_turn_id: None,
+-            })
++            }))
+             .await
+             .map_err(|_| CodexErr::Fatal("thread session has stopped".to_string()))?;
+         let outcome = result
+diff --git a/codex-rs/core/src/guardian/review_session.rs b/codex-rs/core/src/guardian/review_session.rs
+--- a/codex-rs/core/src/guardian/review_session.rs
++++ b/codex-rs/core/src/guardian/review_session.rs
+@@ -1545,7 +1545,7 @@
+     use codex_protocol::openai_models::AutoReviewMessages;
+     use codex_protocol::protocol::AgentStatus;
+     use codex_protocol::protocol::ErrorEvent;
+-    use codex_protocol::protocol::Submission;
++    use crate::session::SessionSubmission;
+     use codex_protocol::protocol::TurnAbortReason;
+     use codex_protocol::protocol::TurnAbortedEvent;
+     use codex_protocol::protocol::TurnCompleteEvent;
+@@ -1553,7 +1553,7 @@
+     async fn test_review_session() -> (
+         GuardianReviewSession,
+         async_channel::Sender<Event>,
+-        async_channel::Receiver<Submission>,
++        async_channel::Receiver<SessionSubmission>,
+     ) {
+         let (session, _turn, _rx) = crate::session::tests::make_session_and_context_with_rx().await;
+         let (tx_sub, rx_sub) = async_channel::bounded(4);
+@@ -2235,6 +2235,7 @@
+             .await
+         });
+         let submission = rx_sub.recv().await.expect("guardian submission");
++        let SessionSubmission::Protocol(submission) = submission else { panic!("expected protocol submission"); };
+         let id = submission.id;
+         let Op::TurnInput { reply, .. } = submission.op else {
+             panic!("expected turn-input submission");
+@@ -2287,6 +2288,7 @@
+         let manager_for_review = Arc::clone(&manager);
+         let review = tokio::spawn(async move { manager_for_review.run_review(params).await });
+         let submission = rx_sub.recv().await.expect("guardian submission");
++        let SessionSubmission::Protocol(submission) = submission else { panic!("expected protocol submission"); };
+         let id = submission.id;
+         let Op::TurnInput { reply, .. } = submission.op else {
+             panic!("expected turn-input submission");
+@@ -2459,6 +2461,7 @@
+         let tx_interrupt_event = tx_event.clone();
+         let interrupt_response = tokio::spawn(async move {
+             let submission = rx_sub.recv().await.expect("interrupt submission");
++            let SessionSubmission::Protocol(submission) = submission else { panic!("expected protocol interrupt"); };
+             assert!(matches!(submission.op, Op::Interrupt));
+             tx_interrupt_event
+                 .send(turn_aborted_event("current-turn"))
+@@ -2494,6 +2497,7 @@
+         let tx_interrupt_event = tx_event.clone();
+         let interrupt_response = tokio::spawn(async move {
+             let submission = rx_sub.recv().await.expect("interrupt submission");
++            let SessionSubmission::Protocol(submission) = submission else { panic!("expected protocol interrupt"); };
+             assert!(matches!(submission.op, Op::Interrupt));
+             tx_interrupt_event
+                 .send(turn_aborted_event("current-turn"))
+diff --git a/codex-rs/core/src/lib.rs b/codex-rs/core/src/lib.rs
+--- a/codex-rs/core/src/lib.rs
++++ b/codex-rs/core/src/lib.rs
+@@ -80,6 +80,7 @@
+ mod environment_selection;
+ pub mod exec;
+ pub mod exec_env;
++pub mod local_cell_step;
+ mod exec_policy;
+ #[cfg(test)]
+ mod git_info_tests;
+diff --git a/codex-rs/core/src/local_cell_step/files.rs b/codex-rs/core/src/local_cell_step/files.rs
+--- /dev/null
++++ b/codex-rs/core/src/local_cell_step/files.rs
+@@ -0,0 +1,119 @@
++//! A narrow host-local read profile. This is not a filesystem snapshot or grant.
++
++use std::path::Path;
++use std::path::PathBuf;
++
++use codex_protocol::error::CodexErr;
++use codex_protocol::error::Result as CodexResult;
++
++use super::LocalReadActionV1;
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++struct FileIdentity {
++    device: u64,
++    inode: u64,
++    owner: u32,
++    mode: u32,
++    bytes: u64,
++    modified_seconds: i64,
++    modified_nanoseconds: i64,
++}
++
++#[derive(Clone, Debug)]
++pub(super) struct ReadonlyFiles {
++    pub(super) cwd: PathBuf,
++    pub(super) action: LocalReadActionV1,
++    directory: FileIdentity,
++    file: Option<FileIdentity>,
++}
++
++impl ReadonlyFiles {
++    pub(super) fn prepare(cwd: &Path, action: LocalReadActionV1) -> CodexResult<Self> {
++        if !cwd.is_absolute() || cwd.as_os_str().len() > 4096 {
++            return Err(invalid("local read requires a bounded absolute directory"));
++        }
++        let cwd = std::fs::canonicalize(cwd)
++            .map_err(|_| invalid("local read directory cannot be resolved"))?;
++        if cwd.to_str().is_none_or(|text| text.len() > 4096) {
++            return Err(invalid("local read directory must be bounded UTF-8"));
++        }
++        let (directory, file) = inspect(&cwd, action)?;
++        Ok(Self { cwd, action, directory, file })
++    }
++
++    pub(super) fn verify(&self, actual_cwd: &Path) -> CodexResult<()> {
++        let canonical = std::fs::canonicalize(actual_cwd)
++            .map_err(|_| invalid("local read directory is no longer available"))?;
++        if canonical != self.cwd || inspect(&canonical, self.action)? != (self.directory.clone(), self.file.clone()) {
++            return Err(invalid("local read directory or file identity changed"));
++        }
++        Ok(())
++    }
++
++    pub(super) fn command(&self) -> &'static str {
++        match self.action {
++            LocalReadActionV1::Primary => "/bin/cat -- primary.txt",
++            LocalReadActionV1::Backup => "/bin/cat -- backup.txt",
++        }
++    }
++
++    pub(super) fn arguments(&self) -> serde_json::Value {
++        serde_json::json!({
++            "cmd": self.command(),
++            "shell": "/bin/sh",
++            "login": false,
++            "tty": false,
++            "workdir": self.cwd.to_str().expect("validated UTF-8 directory"),
++            "yield_time_ms": 10000,
++            "max_output_tokens": 2048,
++        })
++    }
++}
++
++fn invalid(message: &'static str) -> CodexErr {
++    CodexErr::InvalidRequest(message.to_owned())
++}
++
++#[cfg(unix)]
++fn inspect(cwd: &Path, action: LocalReadActionV1) -> CodexResult<(FileIdentity, Option<FileIdentity>)> {
++    use std::os::unix::fs::MetadataExt;
++
++    // SAFETY: geteuid has no arguments, does not mutate memory, and is available on Unix.
++    let owner = unsafe { libc::geteuid() };
++    let directory = std::fs::symlink_metadata(cwd)
++        .map_err(|_| invalid("local read directory metadata unavailable"))?;
++    if !directory.is_dir() || directory.uid() != owner || directory.mode() & 0o077 != 0 {
++        return Err(invalid("local read requires a private directory owned by this user"));
++    }
++    let name = match action {
++        LocalReadActionV1::Primary => "primary.txt",
++        LocalReadActionV1::Backup => "backup.txt",
++    };
++    let file = match std::fs::symlink_metadata(cwd.join(name)) {
++        Ok(file) => {
++            if !file.is_file() || file.uid() != owner || file.nlink() != 1
++                || file.mode() & 0o022 != 0 || file.len() > 4096 {
++                return Err(invalid("local read requires a bounded owned regular file without aliases"));
++            }
++            Some(identity(&file))
++        }
++        Err(error) if error.kind() == std::io::ErrorKind::NotFound => None,
++        Err(_) => return Err(invalid("local read file metadata unavailable")),
++    };
++    Ok((identity(&directory), file))
++}
++
++#[cfg(unix)]
++fn identity(metadata: &std::fs::Metadata) -> FileIdentity {
++    use std::os::unix::fs::MetadataExt;
++    FileIdentity {
++        device: metadata.dev(), inode: metadata.ino(), owner: metadata.uid(),
++        mode: metadata.mode(), bytes: metadata.len(), modified_seconds: metadata.mtime(),
++        modified_nanoseconds: metadata.mtime_nsec(),
++    }
++}
++
++#[cfg(not(unix))]
++fn inspect(_cwd: &Path, _action: LocalReadActionV1) -> CodexResult<(FileIdentity, Option<FileIdentity>)> {
++    Err(invalid("the local read profile currently requires a Unix host environment"))
++}
+diff --git a/codex-rs/core/src/local_cell_step/slot.rs b/codex-rs/core/src/local_cell_step/slot.rs
+--- /dev/null
++++ b/codex-rs/core/src/local_cell_step/slot.rs
+@@ -0,0 +1,286 @@
++use std::path::Path;
++use std::sync::Arc;
++use std::sync::Mutex;
++
++use codex_protocol::error::CodexErr;
++use codex_protocol::error::Result as CodexResult;
++use codex_protocol::models::FunctionCallOutputBody;
++use codex_protocol::models::FunctionCallOutputContentItem;
++use codex_protocol::models::ResponseInputItem;
++use codex_tools::ToolName;
++use sha2::Digest;
++use tokio::sync::Notify;
++use tokio_util::sync::CancellationToken;
++
++use super::LocalReadObservationV1;
++use super::LocalReadStepStatusV1;
++use super::files::ReadonlyFiles;
++use crate::function_tool::FunctionCallError;
++use crate::session::session::Session;
++use crate::session::step_context::StepContext;
++use crate::tools::context::ExecCommandToolOutput;
++use crate::tools::context::ToolInvocation;
++use crate::tools::context::ToolPayload;
++use crate::tools::lifecycle::ToolDispatchAttemptId;
++use crate::tools::lifecycle::ToolPolicyTerminalPhase;
++use crate::tools::router::ToolCall;
++use crate::tools::router::ToolCallSource;
++
++/// Constructed only by the host entry point; inserted into this exact StepContext.
++/// No call-id lookup, provider ticket, deserializer, or public constructor exists.
++#[derive(Clone)]
++pub(crate) struct LocalStepSlot(Arc<Inner>);
++
++struct Inner {
++    thread_id: String,
++    turn_id: String,
++    call_id: String,
++    files: ReadonlyFiles,
++    submitted_text: Arc<str>,
++    cancellation: CancellationToken,
++    state: Mutex<State>,
++    changed: Notify,
++}
++
++struct State {
++    status: LocalReadStepStatusV1,
++    attempt: Option<ToolDispatchAttemptId>,
++    effective_arguments_checked: bool,
++    exec_started: bool,
++    runtime_attempt_entered: bool,
++    runtime_launch_checked: bool,
++    cancel_requested: bool,
++    raw: Option<(String, i32)>,
++    observation: Option<Arc<LocalReadObservationV1>>,
++}
++
++impl LocalStepSlot {
++    pub(super) fn new(thread_id: String, turn_id: String, files: ReadonlyFiles, submitted_text: Arc<str>) -> Self {
++        Self(Arc::new(Inner {
++            thread_id, turn_id, call_id: uuid::Uuid::new_v4().to_string(), files, submitted_text,
++            cancellation: CancellationToken::new(), changed: Notify::new(),
++            state: Mutex::new(State {
++                status: LocalReadStepStatusV1::Prepared, attempt: None,
++                effective_arguments_checked: false, exec_started: false,
++                runtime_attempt_entered: false, runtime_launch_checked: false,
++                cancel_requested: false, raw: None, observation: None,
++            }),
++        }))
++    }
++
++    pub(crate) fn turn_id(&self) -> &str { &self.0.turn_id }
++    pub(crate) fn submitted_text(&self) -> &str { &self.0.submitted_text }
++    pub(crate) fn cancellation(&self) -> &CancellationToken { &self.0.cancellation }
++    pub(crate) fn status(&self) -> LocalReadStepStatusV1 { self.lock().status }
++    pub(super) fn observation(&self) -> Option<Arc<LocalReadObservationV1>> { self.lock().observation.clone() }
++
++    pub(super) fn claim_submission(&self) -> CodexResult<()> {
++        let mut state = self.lock();
++        if state.status != LocalReadStepStatusV1::Prepared || state.cancel_requested {
++            return Err(CodexErr::InvalidRequest("local read handle cannot be submitted again".to_owned()));
++        }
++        state.status = LocalReadStepStatusV1::Submitted;
++        drop(state);
++        self.0.changed.notify_waiters();
++        Ok(())
++    }
++
++    pub(crate) fn begin(&self) -> CodexResult<()> {
++        let mut state = self.lock();
++        if state.status != LocalReadStepStatusV1::Submitted || state.cancel_requested {
++            return Err(CodexErr::TurnAborted);
++        }
++        state.status = LocalReadStepStatusV1::Running;
++        drop(state);
++        self.0.changed.notify_waiters();
++        Ok(())
++    }
++
++    pub(crate) fn call(&self) -> ToolCall {
++        ToolCall {
++            tool_name: ToolName::plain("exec_command"), call_id: self.0.call_id.clone(),
++            payload: ToolPayload::Function { arguments: self.0.files.arguments().to_string() },
++            encrypted_function_args: None,
++        }
++    }
++
++    pub(crate) fn bind_attempt(
++        &self, session: &Session, step: &StepContext, call: &ToolCall,
++        source: &ToolCallSource, attempt: &ToolDispatchAttemptId,
++    ) -> Result<(), FunctionCallError> {
++        let mut state = self.lock();
++        if state.status != LocalReadStepStatusV1::Running || state.cancel_requested
++            || state.attempt.is_some() || !attempt.policy_is_active()
++            || session.thread_id.to_string() != self.0.thread_id || step.turn.sub_id != self.0.turn_id
++            || call.tool_name != ToolName::plain("exec_command") || call.call_id != self.0.call_id
++            || *source != ToolCallSource::Direct || !self.matches_arguments(&call.payload) {
++            return Err(rejected());
++        }
++        state.attempt = Some(attempt.clone());
++        Ok(())
++    }
++
++    /// Called after actual PreToolUse rewriting and original authorization.
++    pub(crate) fn before_handler(&self, invocation: &ToolInvocation, attempt: &ToolDispatchAttemptId) -> Result<(), FunctionCallError> {
++        let mut state = self.lock();
++        if state.status != LocalReadStepStatusV1::Running || state.cancel_requested
++            || invocation.cancellation_token.is_cancelled() || state.effective_arguments_checked
++            || !state.attempt.as_ref().is_some_and(|bound| bound.same_attempt(attempt))
++            || invocation.call_id != self.0.call_id || invocation.tool_name != ToolName::plain("exec_command")
++            || invocation.source != ToolCallSource::Direct || !self.matches_arguments(&invocation.payload) {
++            return Err(rejected());
++        }
++        state.effective_arguments_checked = true;
++        Ok(())
++    }
++
++    pub(crate) fn verify_files(&self, cwd: &Path) -> Result<(), FunctionCallError> {
++        self.0.files.verify(cwd).map_err(|_| rejected())
++    }
++
++    pub(crate) fn command_matches(&self, command: &[String]) -> bool {
++        matches!(command, [shell, option, body] if shell == "/bin/sh" && option == "-c" && body == self.0.files.command())
++    }
++
++    pub(crate) fn before_exec(&self) -> Result<(), FunctionCallError> {
++        let mut state = self.lock();
++        if state.status != LocalReadStepStatusV1::Running || state.cancel_requested
++            || !state.effective_arguments_checked || state.exec_started {
++            return Err(rejected());
++        }
++        state.exec_started = true;
++        Ok(())
++    }
++
++    pub(crate) fn before_runtime_attempt(&self) -> Result<(), FunctionCallError> {
++        let mut state = self.lock();
++        if state.status != LocalReadStepStatusV1::Running || state.cancel_requested
++            || !state.exec_started || state.runtime_attempt_entered {
++            return Err(rejected());
++        }
++        // The orchestrator may ask for a retry; this profile never starts a second process.
++        state.runtime_attempt_entered = true;
++        Ok(())
++    }
++
++    pub(crate) fn before_runtime_spawn(&self) -> Result<(), FunctionCallError> {
++        let mut state = self.lock();
++        if state.status != LocalReadStepStatusV1::Running || state.cancel_requested
++            || !state.runtime_attempt_entered || state.runtime_launch_checked {
++            return Err(rejected());
++        }
++        state.runtime_launch_checked = true;
++        Ok(())
++    }
++
++    /// Only the normal manager.exec_command Ok branch can call this method.
++    /// Collection loss and model-facing truncation are tested independently.
++    pub(crate) fn normal_exec_returned(&self, output: &ExecCommandToolOutput, cwd: &Path) {
++        let raw = if output.raw_output.len() <= 4096 && output.process_id.is_none()
++            && output.output_omitted_bytes.is_none() && output.event_call_id == self.0.call_id
++            && self.verify_files(cwd).is_ok() && output.local_read_output_is_complete() {
++            output.exit_code.and_then(|exit| std::str::from_utf8(&output.raw_output).ok().map(|raw| (raw.to_owned(), exit)))
++        } else { None };
++        let mut state = self.lock();
++        if state.status == LocalReadStepStatusV1::Running && !state.cancel_requested
++            && state.exec_started && state.runtime_launch_checked && state.raw.is_none() {
++            state.raw = raw;
++        }
++    }
++
++    /// Publishes only after the original terminal ACK and final return conversion.
++    /// A post-hook view may differ from raw exec bytes; both identities are retained.
++    pub(crate) fn finish(&self, response: ResponseInputItem) {
++        let view = match response {
++            ResponseInputItem::FunctionCallOutput { call_id, output } if call_id == self.0.call_id => match output.body {
++                FunctionCallOutputBody::Text(text) => Some(text),
++                FunctionCallOutputBody::ContentItems(items) => match items.as_slice() {
++                    [FunctionCallOutputContentItem::InputText { text }] => Some(text.clone()),
++                    _ => None,
++                },
++            },
++            _ => None,
++        }.filter(|text| text.len() <= 4096);
++        let mut state = self.lock();
++        if state.status != LocalReadStepStatusV1::Running || state.cancel_requested { return; }
++        let committed_attempt = state.attempt.as_ref().filter(|attempt| attempt.host_accepted()
++            && attempt.policy_is_active() && attempt.policy_terminal_phase() == ToolPolicyTerminalPhase::HandlerCommitted)
++            .map(|attempt| attempt.as_str().to_owned());
++        match (committed_attempt, state.raw.take(), view) {
++            (Some(attempt_id), Some((raw_output, exit_code)), Some(returned_view)) => {
++                state.observation = Some(Arc::new(LocalReadObservationV1 {
++                    thread_id: self.0.thread_id.clone(), turn_id: self.0.turn_id.clone(), attempt_id,
++                    action: self.0.files.action, cwd: self.0.files.cwd.clone(),
++                    submitted_text: Arc::clone(&self.0.submitted_text),
++                    raw_sha256: digest(b"hepta:local-read:raw:v1", raw_output.as_bytes()),
++                    view_sha256: digest(b"hepta:local-read:returned-view:v1", returned_view.as_bytes()),
++                    raw_output, returned_view, exit_code,
++                }));
++                state.status = LocalReadStepStatusV1::Observed;
++            }
++            _ => state.status = LocalReadStepStatusV1::Unknown,
++        }
++        drop(state);
++        self.0.changed.notify_waiters();
++    }
++
++    pub(crate) fn decline(&self) {
++        let mut state = self.lock();
++        if matches!(state.status, LocalReadStepStatusV1::Prepared | LocalReadStepStatusV1::Submitted) {
++            state.status = LocalReadStepStatusV1::Declined;
++        }
++        drop(state);
++        self.0.changed.notify_waiters();
++    }
++
++    pub(crate) fn unknown(&self) {
++        let mut state = self.lock();
++        if !terminal(state.status) { state.status = LocalReadStepStatusV1::Unknown; state.raw.take(); }
++        drop(state);
++        self.0.changed.notify_waiters();
++    }
++
++    pub(super) fn cancel(&self) {
++        let mut state = self.lock();
++        state.cancel_requested = true;
++        if !terminal(state.status) { state.status = LocalReadStepStatusV1::Unknown; state.raw.take(); }
++        drop(state);
++        self.0.cancellation.cancel();
++        self.0.changed.notify_waiters();
++    }
++
++    pub(super) async fn wait(&self) -> LocalReadStepStatusV1 {
++        loop {
++            let changed = self.0.changed.notified();
++            tokio::pin!(changed);
++            changed.as_mut().enable();
++            let status = self.status();
++            if terminal(status) { return status; }
++            changed.await;
++        }
++    }
++
++    fn matches_arguments(&self, payload: &ToolPayload) -> bool {
++        match payload {
++            ToolPayload::Function { arguments } if arguments.len() <= 8192 =>
++                serde_json::from_str::<serde_json::Value>(arguments).is_ok_and(|value| value == self.0.files.arguments()),
++            _ => false,
++        }
++    }
++
++    fn lock(&self) -> std::sync::MutexGuard<'_, State> { self.0.state.lock().unwrap_or_else(std::sync::PoisonError::into_inner) }
++}
++
++fn terminal(status: LocalReadStepStatusV1) -> bool {
++    matches!(status, LocalReadStepStatusV1::Observed | LocalReadStepStatusV1::Declined | LocalReadStepStatusV1::Unknown)
++}
++
++pub(crate) fn rejected() -> FunctionCallError {
++    FunctionCallError::RespondToModel("local read execution did not match its private step binding".to_owned())
++}
++
++fn digest(domain: &[u8], bytes: &[u8]) -> String {
++    let mut hash = sha2::Sha256::new();
++    for part in [domain, bytes] { hash.update((part.len() as u64).to_be_bytes()); hash.update(part); }
++    format!("{:x}", hash.finalize())
++}
+diff --git a/codex-rs/core/src/local_cell_step.rs b/codex-rs/core/src/local_cell_step.rs
+--- /dev/null
++++ b/codex-rs/core/src/local_cell_step.rs
+@@ -0,0 +1,185 @@
++//! Explicit host-local, single-tool steps. These are not provider observations.
++//!
++//! A caller retains the handle before enqueueing. Losing an admission reply or
++//! cancelling a waiter never authorizes resubmission: query that same handle.
++//! The profile restricts an existing execution authority; it does not grant one.
++
++mod files;
++mod slot;
++
++use std::path::Path;
++use std::path::PathBuf;
++use std::sync::Arc;
++use std::sync::Weak;
++
++use codex_protocol::error::CodexErr;
++use codex_protocol::error::Result as CodexResult;
++use codex_protocol::turn_input::StartIfIdleSubmission;
++use codex_protocol::turn_input::TurnInputSubmission;
++use tokio::sync::oneshot;
++
++use crate::codex_thread::CodexThread;
++use crate::session::SessionSubmission;
++use crate::session::new_submission_id;
++use crate::session::session::Session;
++
++pub(crate) use slot::LocalStepSlot;
++pub(crate) use slot::rejected;
++
++/// Inspect the authoritative permissions, without lossy legacy conversion.
++pub(crate) fn is_read_only(profile: &codex_protocol::models::PermissionProfile) -> bool {
++    let policy = profile.file_system_sandbox_policy();
++    policy.kind == codex_protocol::permissions::FileSystemSandboxKind::Restricted
++        && policy.entries.iter().all(|entry| !entry.access.can_write())
++        && profile.network_sandbox_policy() == codex_protocol::permissions::NetworkSandboxPolicy::Restricted
++}
++
++/// The two fixed commands in the initial Unix read-only profile.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum LocalReadActionV1 {
++    Primary,
++    Backup,
++}
++
++/// Historical observation state, not a tool permission or retry instruction.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum LocalReadStepStatusV1 {
++    Prepared,
++    Submitted,
++    Running,
++    Observed,
++    Declined,
++    /// The step has no eligible complete observation; an effect may have occurred.
++    Unknown,
++}
++
++/// A normal, terminal exec result and its separately identified returned view.
++/// Nonzero exit codes are observed failures, not sandbox-denial observations.
++#[derive(Debug)]
++pub struct LocalReadObservationV1 {
++    thread_id: String,
++    turn_id: String,
++    attempt_id: String,
++    action: LocalReadActionV1,
++    cwd: PathBuf,
++    submitted_text: Arc<str>,
++    raw_output: String,
++    returned_view: String,
++    exit_code: i32,
++    raw_sha256: String,
++    view_sha256: String,
++}
++
++impl LocalReadObservationV1 {
++    pub fn thread_id(&self) -> &str { &self.thread_id }
++    pub fn turn_id(&self) -> &str { &self.turn_id }
++    pub fn attempt_id(&self) -> &str { &self.attempt_id }
++    pub fn action(&self) -> LocalReadActionV1 { self.action }
++    pub fn cwd(&self) -> &Path { &self.cwd }
++    pub fn submitted_text(&self) -> &str { &self.submitted_text }
++    pub fn raw_output(&self) -> &str { &self.raw_output }
++    pub fn returned_view(&self) -> &str { &self.returned_view }
++    pub fn exit_code(&self) -> i32 { self.exit_code }
++    pub fn raw_sha256(&self) -> &str { &self.raw_sha256 }
++    pub fn view_sha256(&self) -> &str { &self.view_sha256 }
++}
++
++/// An in-process handle. It cannot be decoded from a caller-supplied receipt.
++/// Each handle retains at most one 4 KiB raw body and one 4 KiB returned view;
++/// this is a payload bound, not a total process-memory or host-admission bound.
++#[derive(Clone)]
++pub struct LocalReadStepV1 {
++    session: Weak<Session>,
++    slot: LocalStepSlot,
++}
++
++impl LocalReadStepV1 {
++    pub fn turn_id(&self) -> &str { self.slot.turn_id() }
++    pub fn status(&self) -> LocalReadStepStatusV1 { self.slot.status() }
++    pub fn observation(&self) -> Option<Arc<LocalReadObservationV1>> { self.slot.observation() }
++
++    /// Cancellation does not retract a queued operation or undo an executed command.
++    pub fn cancel(&self) { self.slot.cancel(); }
++
++    /// Dropping this future leaves the same operation queryable through this handle.
++    pub async fn wait(&self) -> LocalReadStepStatusV1 { self.slot.wait().await }
++}
++
++impl CodexThread {
++    /// Prepares an explicit local read, without enqueueing or executing it.
++    /// The private directory/file identity is checked again at the actual handler.
++    pub fn prepare_local_read_step(
++        &self,
++        action: LocalReadActionV1,
++        cwd: &Path,
++        submitted_text: &str,
++    ) -> CodexResult<LocalReadStepV1> {
++        if submitted_text.is_empty() || submitted_text.len() > 2048 {
++            return Err(CodexErr::InvalidRequest("local read input must contain 1..2048 UTF-8 bytes".to_owned()));
++        }
++        let files = files::ReadonlyFiles::prepare(cwd, action)?;
++        Ok(LocalReadStepV1 {
++            session: Arc::downgrade(&self.session),
++            slot: LocalStepSlot::new(self.session.thread_id.to_string(), new_submission_id(), files, submitted_text.into()),
++        })
++    }
++
++    /// Uses the original ordered submission queue and start-if-idle reservation.
++    /// A handle is single submission even if the caller loses this reply.
++    pub async fn start_local_read_step_if_idle(
++        &self,
++        step: &LocalReadStepV1,
++    ) -> CodexResult<StartIfIdleSubmission> {
++        if !Weak::ptr_eq(&step.session, &Arc::downgrade(&self.session)) {
++            return Err(CodexErr::InvalidRequest("local read handle belongs to another thread".to_owned()));
++        }
++        step.slot.claim_submission()?;
++        let mut enqueue_guard = LocalSubmissionGuard::new(step.slot.clone());
++        if let Some(reason) = self.session.services.agent_control
++            .check_execution_capacity_for_turn_start(self).await? {
++            step.slot.decline();
++            return Ok(StartIfIdleSubmission::NotSubmitted { reason });
++        }
++        let (reply, receiver) = oneshot::channel();
++        self.io.tx_sub.send(SessionSubmission::LocalRead(LocalStepSubmission {
++            slot: step.slot.clone(), reply: Some(reply), transferred: false,
++        })).await.map_err(|_| CodexErr::InternalAgentDied)?;
++        enqueue_guard.disarm();
++        match receiver.await.unwrap_or(Err(CodexErr::InternalAgentDied))? {
++            TurnInputSubmission::Started { turn_id } => Ok(StartIfIdleSubmission::Started { turn_id }),
++            TurnInputSubmission::NotSubmitted { reason } => Ok(StartIfIdleSubmission::NotSubmitted { reason }),
++            TurnInputSubmission::Steered { .. } => Err(CodexErr::Fatal("local read start unexpectedly steered".to_owned())),
++        }
++    }
++}
++
++pub(crate) struct LocalStepSubmission {
++    slot: LocalStepSlot,
++    reply: Option<oneshot::Sender<CodexResult<TurnInputSubmission>>>,
++    transferred: bool,
++}
++
++impl LocalStepSubmission {
++    pub(crate) async fn dispatch(mut self, session: &Arc<Session>) {
++        let result = crate::session::turn_input::handle_local_step(session, self.slot.clone()).await;
++        match &result {
++            Ok(TurnInputSubmission::Started { .. }) => self.transferred = true,
++            Ok(TurnInputSubmission::NotSubmitted { .. }) => self.slot.decline(),
++            Ok(TurnInputSubmission::Steered { .. }) | Err(_) => self.slot.unknown(),
++        }
++        if let Some(reply) = self.reply.take() { let _ = reply.send(result); }
++    }
++}
++
++impl Drop for LocalStepSubmission {
++    fn drop(&mut self) { if !self.transferred { self.slot.unknown(); } }
++}
++
++struct LocalSubmissionGuard(Option<LocalStepSlot>);
++impl LocalSubmissionGuard {
++    fn new(slot: LocalStepSlot) -> Self { Self(Some(slot)) }
++    fn disarm(&mut self) { self.0.take(); }
++}
++impl Drop for LocalSubmissionGuard {
++    fn drop(&mut self) { if let Some(slot) = self.0.take() { slot.unknown(); } }
++}
+diff --git a/codex-rs/core/src/session/handlers.rs b/codex-rs/core/src/session/handlers.rs
+--- a/codex-rs/core/src/session/handlers.rs
++++ b/codex-rs/core/src/session/handlers.rs
+@@ -632,11 +632,18 @@
+ pub(super) async fn submission_loop(
+     sess: Arc<Session>,
+     config: Arc<Config>,
+-    rx_sub: Receiver<Submission>,
++    rx_sub: Receiver<super::SessionSubmission>,
+ ) {
+     // To break out of this loop, send Op::Shutdown.
+     let mut shutdown_received = false;
+-    while let Ok(sub) = rx_sub.recv().await {
++    while let Ok(submission) = rx_sub.recv().await {
++        let sub = match submission {
++            super::SessionSubmission::Protocol(sub) => sub,
++            super::SessionSubmission::LocalRead(local) => {
++                Box::pin(local.dispatch(&sess)).await;
++                continue;
++            }
++        };
+         debug!(?sub, "Submission");
+         let dispatch_span = submission_dispatch_span(&sub);
+         let should_exit = async {
+diff --git a/codex-rs/core/src/session/mod.rs b/codex-rs/core/src/session/mod.rs
+--- a/codex-rs/core/src/session/mod.rs
++++ b/codex-rs/core/src/session/mod.rs
+@@ -236,7 +236,7 @@
+ mod token_budget;
+ pub(crate) mod turn;
+ pub(crate) mod turn_context;
+-mod turn_input;
++pub(crate) mod turn_input;
+ mod turn_suspension;
+ mod world_state;
+ use self::code_mode_warning::unsupported_code_mode_warning;
+@@ -378,13 +378,26 @@
+ #[cfg(test)]
+ use codex_utils_stream_parser::ProposedPlanSegment;
+ 
++/// In-process queue payload. The public protocol Submission stays unchanged.
++pub(crate) enum SessionSubmission {
++    Protocol(Submission),
++    LocalRead(crate::local_cell_step::LocalStepSubmission),
++}
++
++impl std::fmt::Debug for SessionSubmission {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        // Do not disclose submitted text, tool arguments, or captured output.
++        f.write_str(match self { Self::Protocol(_) => "ProtocolSubmission", Self::LocalRead(_) => "LocalReadSubmission" })
++    }
++}
++
+ /// Queue and lifecycle endpoints for a running [`Session`].
+ ///
+ /// Runtime state lives on `Session`; keeping these endpoints separate lets all
+ /// submission senders be dropped to terminate the session loop. The shared
+ /// completion future observes that shutdown.
+ pub(crate) struct SessionIo {
+-    pub(crate) tx_sub: Sender<Submission>,
++    pub(crate) tx_sub: Sender<SessionSubmission>,
+     pub(crate) rx_event: Receiver<Event>,
+     // Last known status of the agent.
+     pub(crate) agent_status: watch::Receiver<AgentStatus>,
+@@ -855,7 +868,7 @@
+             sub.trace = current_span_w3c_trace_context();
+         }
+         self.tx_sub
+-            .send(sub)
++            .send(SessionSubmission::Protocol(sub))
+             .await
+             .map_err(|_| CodexErr::InternalAgentDied)?;
+         Ok(())
+diff --git a/codex-rs/core/src/session/tests.rs b/codex-rs/core/src/session/tests.rs
+--- a/codex-rs/core/src/session/tests.rs
++++ b/codex-rs/core/src/session/tests.rs
+@@ -7929,6 +7929,7 @@
+     .await;
+ 
+     let submitted = rx_sub.recv().await.expect("submission");
++    let SessionSubmission::Protocol(submitted) = submitted else { panic!("expected protocol submission"); };
+     assert_eq!(submitted.trace, Some(expected_trace));
+ }
+ 
+@@ -8633,10 +8634,11 @@
+ #[tokio::test]
+ async fn shutdown_and_wait_allows_multiple_waiters() {
+     let (_session, _turn_context) = make_session_and_context().await;
+-    let (tx_sub, rx_sub) = async_channel::bounded::<Submission>(4);
++    let (tx_sub, rx_sub) = async_channel::bounded::<SessionSubmission>(4);
+     let (_tx_event, rx_event) = async_channel::unbounded();
+     let session_loop_handle = tokio::spawn(async move {
+         let shutdown = rx_sub.recv().await.expect("shutdown submission");
++        let SessionSubmission::Protocol(shutdown) = shutdown else { panic!("expected protocol shutdown"); };
+         assert!(matches!(shutdown.op, Op::Shutdown));
+         tokio::time::sleep(StdDuration::from_millis(50)).await;
+     });
+@@ -8720,7 +8722,7 @@
+     };
+ 
+     let (child_session, _child_turn_context) = make_session_and_context().await;
+-    let (child_tx_sub, child_rx_sub) = async_channel::bounded::<Submission>(4);
++    let (child_tx_sub, child_rx_sub) = async_channel::bounded::<SessionSubmission>(4);
+     let (_child_tx_event, child_rx_event) = async_channel::unbounded();
+     let (child_shutdown_tx, child_shutdown_rx) = tokio::sync::oneshot::channel();
+     let child_session_loop_handle = tokio::spawn(async move {
+@@ -8728,6 +8730,7 @@
+             .recv()
+             .await
+             .expect("child shutdown submission");
++        let SessionSubmission::Protocol(shutdown) = shutdown else { panic!("expected protocol shutdown"); };
+         assert!(matches!(shutdown.op, Op::Shutdown));
+         child_shutdown_tx
+             .send(())
+@@ -8805,7 +8808,7 @@
+     };
+ 
+     let (child_session, _child_turn_context) = make_session_and_context().await;
+-    let (child_tx_sub, child_rx_sub) = async_channel::bounded::<Submission>(4);
++    let (child_tx_sub, child_rx_sub) = async_channel::bounded::<SessionSubmission>(4);
+     let (_child_tx_event, child_rx_event) = async_channel::unbounded();
+     let (child_shutdown_tx, child_shutdown_rx) = tokio::sync::oneshot::channel();
+     let child_session_loop_handle = tokio::spawn(async move {
+@@ -8813,6 +8816,7 @@
+             .recv()
+             .await
+             .expect("child shutdown submission");
++        let SessionSubmission::Protocol(shutdown) = shutdown else { panic!("expected protocol shutdown"); };
+         assert!(matches!(shutdown.op, Op::Shutdown));
+         child_shutdown_tx
+             .send(())
+diff --git a/codex-rs/core/src/session/turn_input.rs b/codex-rs/core/src/session/turn_input.rs
+--- a/codex-rs/core/src/session/turn_input.rs
++++ b/codex-rs/core/src/session/turn_input.rs
+@@ -208,6 +208,7 @@
+                 submission_id,
+                 /*recovery_epoch*/ None,
+                 TurnRunOrigin::NewTurn,
++                /*local_step*/ None,
+             ))
+             .await
+         }
+@@ -230,8 +231,24 @@
+         submission_id,
+         Some(expected_epoch),
+         TurnRunOrigin::Recovery,
++        /*local_step*/ None,
+     )
+     .await
++}
++
++pub(crate) async fn handle_local_step(
++    session: &Arc<Session>,
++    slot: crate::local_cell_step::LocalStepSlot,
++) -> CodexResult<TurnInputSubmission> {
++    if slot.status() != crate::local_cell_step::LocalReadStepStatusV1::Submitted
++        || slot.cancellation().is_cancelled() {
++        return Err(CodexErr::TurnAborted);
++    }
++    let request = TurnInputRequest::user_input(vec![UserInput::Text {
++        text: slot.submitted_text().to_owned(), text_elements: Vec::new(),
++    }]);
++    start_if_idle(session, request, slot.turn_id().to_owned(), /*recovery_epoch*/ None,
++        TurnRunOrigin::NewTurn, Some(slot)).await
+ }
+ 
+ #[expect(
+@@ -400,6 +417,7 @@
+     submission_id: String,
+     recovery_epoch: Option<u64>,
+     run_origin: TurnRunOrigin,
++    local_step: Option<crate::local_cell_step::LocalStepSlot>,
+ ) -> CodexResult<TurnInputSubmission> {
+     if run_origin == TurnRunOrigin::Recovery && !session.enabled(Feature::HeptaTurnRecovery) {
+         return Err(CodexErr::InvalidRequest(
+@@ -687,28 +705,35 @@
+             )
+             .await;
+     }
+-    let regular_task = match recovery_restart {
+-        Some((request_fingerprint_sha256, consumed_generation, _source_generation, _replay)) => {
+-            RegularTask::for_recovery(request_fingerprint_sha256, consumed_generation)
+-        }
+-        None => RegularTask::new(run_origin),
+-    };
+     let recovery_history_transition = if let Some(install) = recovery_history_to_install {
+         let restore = session.clone_history().await;
+         Some(RecoveryHistoryTransition { install, restore })
+     } else {
+         None
+     };
+-    let start_outcome = session
+-        .start_task_with_recovery_owned(
+-            Arc::clone(&turn_context),
+-            task_input,
+-            regular_task,
+-            MailboxParentProvenance::Ignore,
+-            recovery_history_transition,
+-            start_reservation_owner.handle().clone(),
+-        )
+-        .await;
++    let start_outcome = match local_step {
++        Some(slot) => {
++            turn_context.extension_data.insert(slot.clone());
++            session.start_task_with_recovery_owned(
++                Arc::clone(&turn_context), task_input, crate::tasks::LocalCellReadTask::new(slot),
++                MailboxParentProvenance::Ignore, /*recovery_history_transition*/ None,
++                start_reservation_owner.handle().clone(),
++            ).await
++        }
++        None => {
++            let regular_task = match recovery_restart {
++                Some((request_fingerprint_sha256, consumed_generation, _source_generation, _replay)) => {
++                    RegularTask::for_recovery(request_fingerprint_sha256, consumed_generation)
++                }
++                None => RegularTask::new(run_origin),
++            };
++            session.start_task_with_recovery_owned(
++                Arc::clone(&turn_context), task_input, regular_task,
++                MailboxParentProvenance::Ignore, recovery_history_transition,
++                start_reservation_owner.handle().clone(),
++            ).await
++        }
++    };
+     if start_outcome != StartTaskOutcome::Stale {
+         start_reservation_owner.disarm();
+     }
+@@ -956,6 +981,10 @@
+             });
+         }
+ 
++        if active_task.turn_context.extension_data.get::<crate::local_cell_step::LocalStepSlot>().is_some() {
++            // This one-step host task cannot consume steered input or sample it later.
++            return Err(NotSubmittedReason::NotIdle);
++        }
+         match active_task.kind {
+             crate::state::TaskKind::Regular => {}
+             crate::state::TaskKind::Review => {
+diff --git a/codex-rs/core/src/tasks/local_cell_step.rs b/codex-rs/core/src/tasks/local_cell_step.rs
+--- /dev/null
++++ b/codex-rs/core/src/tasks/local_cell_step.rs
+@@ -0,0 +1,98 @@
++//! One explicit host step through the ordinary tool runtime, without a provider.
++
++use std::sync::Arc;
++
++use codex_protocol::error::CodexErr;
++use codex_protocol::protocol::EventMsg;
++use codex_protocol::protocol::TurnStartedEvent;
++use codex_thread_store::PersistContext;
++use tokio_util::sync::CancellationToken;
++
++use super::SessionTask;
++use super::SessionTaskResult;
++use crate::function_tool::FunctionCallError;
++use crate::hook_runtime::run_pending_session_start_hooks;
++use crate::local_cell_step::LocalStepSlot;
++use crate::session::TurnInput;
++use crate::session::session::Session;
++use crate::session::turn::run_hooks_and_record_inputs;
++use crate::session::turn_context::TurnContext;
++use crate::state::TaskKind;
++use crate::tools::parallel::ToolCallRuntime;
++use crate::tools::router::ToolCallSource;
++use crate::turn_diff_tracker::TurnDiffTracker;
++
++pub(crate) struct LocalCellReadTask {
++    slot: LocalStepSlot,
++}
++
++impl LocalCellReadTask {
++    pub(crate) fn new(slot: LocalStepSlot) -> Self { Self { slot } }
++
++    async fn run_step(
++        &self, session: Arc<Session>, context: Arc<TurnContext>, input: Vec<TurnInput>,
++        cancellation: CancellationToken,
++    ) -> SessionTaskResult {
++        if let Some(gate) = context.extension_data.get::<codex_extension_api::TurnStartGate>()
++            && !gate.is_allowed() {
++            return Err(CodexErr::TurnAborted);
++        }
++        self.slot.begin()?;
++        session.send_event(context.as_ref(), EventMsg::TurnStarted(TurnStartedEvent {
++            turn_id: context.sub_id.clone(), trace_id: context.trace_id.clone(),
++            started_at: context.turn_timing_state.started_at_unix_secs().await,
++            model_context_window: context.model_context_window(), collaboration_mode_kind: context.mode,
++        })).await;
++        if run_pending_session_start_hooks(&session, &context).await
++            || run_hooks_and_record_inputs(&session, &context, &input, PersistContext::TurnStart).await {
++            return Ok(None);
++        }
++        if cancellation.is_cancelled() || self.slot.cancellation().is_cancelled() {
++            return Err(CodexErr::TurnAborted);
++        }
++        let step = session.capture_step_context(Arc::clone(&context), &cancellation).await?;
++        step.step_store.insert(self.slot.clone());
++        let runtime = ToolCallRuntime::new(Arc::clone(&session), step,
++            Arc::new(tokio::sync::Mutex::new(TurnDiffTracker::new())));
++        let result = runtime.handle_tool_call_with_source(self.slot.call(), ToolCallSource::Direct,
++            cancellation.child_token());
++        tokio::pin!(result);
++        let result = tokio::select! {
++            result = &mut result => result,
++            _ = self.slot.cancellation().cancelled() => {
++                cancellation.cancel();
++                // Let the original runtime own terminal ACK/cleanup. Never resend.
++                result.await
++            }
++        };
++        if cancellation.is_cancelled() || self.slot.cancellation().is_cancelled() {
++            return Err(CodexErr::TurnAborted);
++        }
++        match result {
++            Ok(result) => self.slot.finish(result.into_response()),
++            Err(FunctionCallError::Fatal(message)) => return Err(CodexErr::Fatal(message)),
++            Err(_) => self.slot.unknown(),
++        }
++        Ok(None)
++    }
++}
++
++impl SessionTask for LocalCellReadTask {
++    fn kind(&self) -> TaskKind { TaskKind::Regular }
++    fn span_name(&self) -> &'static str { "session_task.local_cell_read" }
++
++    async fn run(self: Arc<Self>, session: Arc<Session>, context: Arc<TurnContext>,
++        input: Vec<TurnInput>, cancellation_token: CancellationToken) -> SessionTaskResult {
++        let result = self.run_step(session, context, input, cancellation_token.child_token()).await;
++        self.slot.unknown();
++        result
++    }
++
++    async fn abort(&self, _session: Arc<Session>, _context: Arc<TurnContext>) {
++        self.slot.unknown();
++    }
++}
++
++impl Drop for LocalCellReadTask {
++    fn drop(&mut self) { self.slot.unknown(); }
++}
+diff --git a/codex-rs/core/src/tasks/mod.rs b/codex-rs/core/src/tasks/mod.rs
+--- a/codex-rs/core/src/tasks/mod.rs
++++ b/codex-rs/core/src/tasks/mod.rs
+@@ -2,6 +2,7 @@
+ mod compact;
+ mod idle_work;
+ mod lifecycle;
++mod local_cell_step;
+ mod regular;
+ mod review;
+ mod user_shell;
+@@ -82,6 +83,7 @@
+ use codex_protocol::error::Result as CodexResult;
+ pub(crate) use compact::CompactTask;
+ pub use idle_work::IdleWorkPriority;
++pub(crate) use local_cell_step::LocalCellReadTask;
+ pub(crate) use regular::RegularTask;
+ pub(crate) use review::ReviewTask;
+ pub(crate) use user_shell::UserShellCommandMode;
+diff --git a/codex-rs/core/src/tools/context.rs b/codex-rs/core/src/tools/context.rs
+--- a/codex-rs/core/src/tools/context.rs
++++ b/codex-rs/core/src/tools/context.rs
+@@ -410,6 +410,14 @@
+ }
+ 
+ impl ExecCommandToolOutput {
++    /// A bounded normal-exec observation must survive this output's own rendering.
++    /// This checks the raw body, not equality with a later post-hook returned view.
++    pub(crate) fn local_read_output_is_complete(&self) -> bool {
++        if self.raw_output.len() > 4096 || self.output_omitted_bytes.is_some() { return false; }
++        let Ok(raw) = std::str::from_utf8(&self.raw_output) else { return false; };
++        self.response_text().strip_prefix(&format!("{}\n", self.response_header())) == Some(raw)
++    }
++
+     fn model_output_policy(&self) -> TruncationPolicy {
+         let requested_policy = TruncationPolicy::Tokens(resolve_max_tokens(self.max_output_tokens));
+         if requested_policy.byte_budget() < self.truncation_policy.byte_budget() {
+diff --git a/codex-rs/core/src/tools/handlers/unified_exec/exec_command.rs b/codex-rs/core/src/tools/handlers/unified_exec/exec_command.rs
+--- a/codex-rs/core/src/tools/handlers/unified_exec/exec_command.rs
++++ b/codex-rs/core/src/tools/handlers/unified_exec/exec_command.rs
+@@ -194,6 +194,15 @@
+                 parse_arguments(&arguments)?
+             }
+         };
++        let local_step = step_context.step_store.get::<crate::local_cell_step::LocalStepSlot>();
++        if let Some(slot) = local_step.as_ref() {
++            let Some(native_cwd) = native_cwd.as_ref() else { return Err(crate::local_cell_step::rejected()); };
++            if environment.is_remote() || !requires_host_native_cwd
++                || !crate::local_cell_step::is_read_only(turn_environment.permission_profile()) {
++                return Err(crate::local_cell_step::rejected());
++            }
++            slot.verify_files(native_cwd.as_path())?;
++        }
+         let sandbox_permissions =
+             resolve_sandbox_permissions(args.sandbox_permissions, args.justification.as_deref())?;
+         let hook_command = args.cmd.clone();
+@@ -243,6 +252,11 @@
+         )
+         .map_err(FunctionCallError::RespondToModel)?;
+         let command = resolved_command.command;
++        if let Some(slot) = local_step.as_ref()
++            && !slot.command_matches(&command) {
++            manager.release_process_id(process_id).await;
++            return Err(crate::local_cell_step::rejected());
++        }
+         let shell_type = resolved_command.shell_type;
+         let command_for_display = codex_shell_command::parse_command::shlex_join(&command);
+ 
+@@ -318,6 +332,12 @@
+             }
+         };
+ 
++        if local_step.is_some() && (effective_additional_permissions.sandbox_permissions.requests_sandbox_override()
++            || normalized_additional_permissions.is_some()) {
++            manager.release_process_id(process_id).await;
++            return Err(crate::local_cell_step::rejected());
++        }
++
+         let intercepted_patch = intercept_apply_patch(
+             &command,
+             &cwd,
+@@ -353,6 +373,11 @@
+             }));
+         }
+ 
++        if let Some(slot) = local_step.as_ref()
++            && let Err(error) = slot.before_exec() {
++            manager.release_process_id(process_id).await;
++            return Err(error);
++        }
+         emit_unified_exec_tty_metric(&turn.session_telemetry, tty);
+         match manager
+             .exec_command(
+@@ -380,7 +405,13 @@
+             )
+             .await
+         {
+-            Ok(response) => Ok(boxed_tool_output(response)),
++            Ok(response) => {
++                if let Some(slot) = local_step.as_ref()
++                    && let Some(native_cwd) = native_cwd.as_ref() {
++                    slot.normal_exec_returned(&response, native_cwd.as_path());
++                }
++                Ok(boxed_tool_output(response))
++            }
+             Err(UnifiedExecError::SandboxDenied {
+                 output,
+                 original_token_count,
+diff --git a/codex-rs/core/src/tools/lifecycle.rs b/codex-rs/core/src/tools/lifecycle.rs
+--- a/codex-rs/core/src/tools/lifecycle.rs
++++ b/codex-rs/core/src/tools/lifecycle.rs
+@@ -58,6 +58,10 @@
+ 
+     pub(crate) fn as_str(&self) -> &str {
+         self.0.id.as_str()
++    }
++
++    pub(crate) fn same_attempt(&self, other: &Self) -> bool {
++        Arc::ptr_eq(&self.0, &other.0)
+     }
+ 
+     pub(crate) fn mark_host_accepted(&self) {
+diff --git a/codex-rs/core/src/tools/parallel.rs b/codex-rs/core/src/tools/parallel.rs
+--- a/codex-rs/core/src/tools/parallel.rs
++++ b/codex-rs/core/src/tools/parallel.rs
+@@ -183,6 +183,8 @@
+         if has_active_tool_policy(session.as_ref()) {
+             attempt_id.activate_policy();
+         }
++        let local_step_binding = step_context.step_store.get::<crate::local_cell_step::LocalStepSlot>()
++            .map(|slot| slot.bind_attempt(session.as_ref(), step_context.as_ref(), &call, &source, &attempt_id));
+         let dispatch_attempt_id = attempt_id.clone();
+         let terminal_outcome_reached = Arc::new(AtomicBool::new(false));
+         let dispatch_terminal_outcome_reached = Arc::clone(&terminal_outcome_reached);
+@@ -199,6 +201,7 @@
+ 
+         let mut dispatch_handle: AbortOnDropHandle<Result<AnyToolResult, FunctionCallError>> =
+             AbortOnDropHandle::new(tokio::spawn(async move {
++                if let Some(binding) = local_step_binding { binding?; }
+                 if let Some(tool_runtime) = tool_runtime
+                     && let Some(readiness) = tool_runtime.wait_until_ready(&session)
+                 {
+diff --git a/codex-rs/core/src/tools/registry.rs b/codex-rs/core/src/tools/registry.rs
+--- a/codex-rs/core/src/tools/registry.rs
++++ b/codex-rs/core/src/tools/registry.rs
+@@ -727,6 +727,14 @@
+             return Err(err);
+         }
+ 
++        if let Some(slot) = invocation.step_context.step_store.get::<crate::local_cell_step::LocalStepSlot>()
++            && let Err(error) = slot.before_handler(&invocation, attempt_id) {
++            dispatch_trace.record_failed(&error);
++            notify_tool_finish_if_unclaimed(&invocation, attempt_id,
++                terminal_outcome_reached.as_deref(), ToolCallOutcome::Blocked).await?;
++            return Err(error);
++        }
++
+         if let Some(command) = shell_script_for_invocation(&invocation) {
+             let parsed = parse_shell_script(&command);
+             let mut categories = parsed.iter().map(|command| match command {
+diff --git a/codex-rs/core/src/tools/runtimes/unified_exec.rs b/codex-rs/core/src/tools/runtimes/unified_exec.rs
+--- a/codex-rs/core/src/tools/runtimes/unified_exec.rs
++++ b/codex-rs/core/src/tools/runtimes/unified_exec.rs
+@@ -255,6 +255,23 @@
+         attempt: &SandboxAttempt<'_>,
+         ctx: &ToolCtx,
+     ) -> Result<UnifiedExecAttempt, ToolError> {
++        let local_step = ctx.step_context.step_store.get::<crate::local_cell_step::LocalStepSlot>();
++        if let Some(slot) = local_step.as_ref() {
++            slot.before_runtime_attempt().map_err(|error| ToolError::Rejected(error.to_string()))?;
++            if ctx.cancellation_token.is_cancelled() || req.turn_environment.environment.is_remote()
++                || attempt.sandbox == codex_sandboxing::SandboxType::None || !attempt.sandbox_requested
++                || !crate::local_cell_step::is_read_only(attempt.permissions)
++                || !crate::local_cell_step::is_read_only(attempt.exec_server_permissions)
++                || req.network.is_some() || req.turn_environment.config().network_policy.is_some()
++                || attempt.enforce_managed_network || attempt.network_proxy(None).is_some()
++                || req.sandbox_permissions.requests_sandbox_override() || req.additional_permissions.is_some()
++                || req.shell_snapshot.is_some() || !matches!(self.shell_mode, UnifiedExecShellMode::Direct)
++                || !slot.command_matches(&req.command) {
++                return Err(ToolError::Rejected("local read requires the actual read-only sandbox attempt".to_owned()));
++            }
++            let cwd = req.cwd.to_abs_path().map_err(|error| ToolError::Rejected(error.to_string()))?;
++            slot.verify_files(cwd.as_path()).map_err(|error| ToolError::Rejected(error.to_string()))?;
++        }
+         let base_command = &req.command;
+         let windows_sandbox_proxy_settings_mode = ctx.session.windows_sandbox_proxy_settings_mode;
+         let session_shell = ctx.session.user_shell();
+@@ -414,6 +431,15 @@
+             req.additional_permissions.as_ref(),
+             sidecar_permissions.as_ref(),
+         );
++
++        if let Some(slot) = local_step.as_ref() {
++            if additional_permissions.is_some() || managed_network.is_some()
++                || managed_network_context.is_some() || network_proxy_launch.is_some()
++                || !slot.command_matches(&command) {
++                return Err(ToolError::Rejected("local read launch changed after runtime preparation".to_owned()));
++            }
++            slot.before_runtime_spawn().map_err(|error| ToolError::Rejected(error.to_string()))?;
++        }
+ 
+         if let UnifiedExecShellMode::ZshFork(zsh_fork_config) = &self.shell_mode {
+             let command = build_unified_exec_sandbox_command(
+diff --git a/codex-rs/core/tests/suite/local_cell_step.rs b/codex-rs/core/tests/suite/local_cell_step.rs
+--- /dev/null
++++ b/codex-rs/core/tests/suite/local_cell_step.rs
+@@ -0,0 +1,449 @@
++//! Real Session queue, tool policy, hook, sandbox and exec boundaries; no provider replies.
++
++use std::fs;
++use std::os::unix::fs::PermissionsExt;
++use std::path::Path;
++use std::sync::Arc;
++use std::sync::Mutex;
++use std::sync::atomic::AtomicBool;
++use std::sync::atomic::Ordering;
++use std::time::Duration;
++
++use anyhow::Context;
++use anyhow::Result;
++use codex_core::CodexThreadSettingsOverrides;
++use codex_core::config::Config;
++use codex_core::config::NetworkProxySpec;
++use codex_core::local_cell_step::LocalReadActionV1;
++use codex_core::local_cell_step::LocalReadStepStatusV1;
++use codex_core::local_cell_step::LocalReadStepV1;
++use codex_extension_api::ExtensionRegistryBuilder;
++use codex_extension_api::ExtensionFuture;
++use codex_extension_api::ToolCallOutcome;
++use codex_extension_api::ToolCallSource;
++use codex_extension_api::ToolPolicyContributor;
++use codex_extension_api::ToolPolicyDecision;
++use codex_extension_api::ToolPolicyError;
++use codex_extension_api::ToolPolicyFuture;
++use codex_extension_api::ToolPolicyInput;
++use codex_extension_api::ToolPolicyTerminalInput;
++use codex_extension_api::TurnLifecycleContributor;
++use codex_extension_api::TurnStartInput;
++use codex_network_proxy::NetworkProxyConfig;
++use codex_protocol::models::PermissionProfile;
++use codex_protocol::protocol::AskForApproval;
++use codex_protocol::protocol::EventMsg;
++use codex_protocol::turn_input::StartIfIdleSubmission;
++use core_test_support::TempDirExt;
++use core_test_support::hooks::trust_discovered_hooks;
++use core_test_support::responses::start_mock_server;
++use core_test_support::test_codex::TestCodex;
++use core_test_support::test_codex::local_selections;
++use core_test_support::test_codex::test_codex;
++use core_test_support::test_codex::turn_permission_fields;
++use pretty_assertions::assert_eq;
++use serde_json::Value;
++use serde_json::json;
++use tokio::sync::Notify;
++use tokio::sync::Semaphore;
++use tokio::time::timeout;
++use wiremock::MockServer;
++
++#[derive(Clone, Debug)]
++struct Gate {
++    phase: &'static str,
++    turn: String,
++    call: String,
++    attempt: String,
++    direct: bool,
++    payload: Option<Value>,
++    terminal: Option<ToolCallOutcome>,
++    accepted: bool,
++}
++
++struct TerminalHold {
++    first: AtomicBool,
++    entered: Notify,
++    release: Semaphore,
++}
++
++impl TerminalHold {
++    fn new() -> Self {
++        Self { first: AtomicBool::new(true), entered: Notify::new(), release: Semaphore::new(0) }
++    }
++}
++
++#[derive(Default)]
++struct Policy {
++    records: Mutex<Vec<Gate>>,
++    block_authorize: bool,
++    terminal_hold: Option<Arc<TerminalHold>>,
++    start_hold: Option<Arc<TerminalHold>>,
++}
++
++impl Policy {
++    fn input(&self, phase: &'static str, input: &ToolPolicyInput<'_>) {
++        self.records.lock().unwrap().push(Gate {
++            phase, turn: input.turn_id.to_owned(), call: input.call_id.to_owned(),
++            attempt: input.attempt_id.to_owned(), direct: matches!(input.source, ToolCallSource::Direct),
++            payload: serde_json::from_str(&input.payload.log_payload()).ok(), terminal: None,
++            accepted: false,
++        });
++    }
++
++    fn records(&self) -> Vec<Gate> { self.records.lock().unwrap().clone() }
++}
++
++impl ToolPolicyContributor for Policy {
++    fn admit<'a>(&'a self, input: ToolPolicyInput<'a>) -> ToolPolicyFuture<'a, ToolPolicyDecision> {
++        self.input("admit", &input);
++        Box::pin(std::future::ready(Ok(ToolPolicyDecision::Allow)))
++    }
++
++    fn authorize<'a>(&'a self, input: ToolPolicyInput<'a>) -> ToolPolicyFuture<'a, ToolPolicyDecision> {
++        self.input("authorize", &input);
++        Box::pin(std::future::ready(Ok(if self.block_authorize {
++            ToolPolicyDecision::Block { reason_code: "local-test-deny".into(), message: "not authorized".into() }
++        } else { ToolPolicyDecision::Allow })))
++    }
++
++    fn on_terminal<'a>(&'a self, input: ToolPolicyTerminalInput<'a>) -> ToolPolicyFuture<'a, ()> {
++        self.records.lock().unwrap().push(Gate {
++            phase: "terminal", turn: input.turn_id.to_owned(), call: input.call_id.to_owned(),
++            attempt: input.attempt_id.to_owned(), direct: matches!(input.source, ToolCallSource::Direct),
++            payload: None, terminal: Some(input.outcome), accepted: input.host_accepted,
++        });
++        Box::pin(async move {
++            if let Some(hold) = &self.terminal_hold
++                && hold.first.swap(false, Ordering::SeqCst) {
++                hold.entered.notify_one();
++                hold.release.acquire().await.map_err(|_| ToolPolicyError::new("closed", "test release closed"))?.forget();
++            }
++            Ok(())
++        })
++    }
++}
++
++impl TurnLifecycleContributor for Policy {
++    fn on_turn_start<'a>(&'a self, _input: TurnStartInput<'a>) -> ExtensionFuture<'a, ()> {
++        Box::pin(async move {
++            if let Some(hold) = &self.start_hold
++                && hold.first.swap(false, Ordering::SeqCst) {
++                hold.entered.notify_one();
++                hold.release.acquire().await.expect("test start release remains open").forget();
++            }
++        })
++    }
++}
++
++fn write_hook(home: &Path, event: &str, output: &Value) -> Result<()> {
++    let script = home.join("local_read_hook.py");
++    let output = serde_json::to_string(output)?;
++    fs::write(&script, format!("import json\nimport sys\njson.load(sys.stdin)\nprint({output:?})\n"))?;
++    let mut events = serde_json::Map::new();
++    events.insert(event.to_owned(), json!([{
++        "matcher": "^Bash$", "hooks": [{ "type": "command", "command": format!("python3 {}", script.display()) }]
++    }]));
++    fs::write(home.join("hooks.json"), json!({ "hooks": events }).to_string())?;
++    Ok(())
++}
++
++async fn fixture(server: &MockServer, policy: Arc<Policy>, hook: Option<(&'static str, Value)>) -> Result<TestCodex> {
++    fixture_with_network(server, policy, hook, false).await
++}
++
++async fn fixture_with_network(
++    server: &MockServer, policy: Arc<Policy>, hook: Option<(&'static str, Value)>, managed_network: bool,
++) -> Result<TestCodex> {
++    let mut extensions = ExtensionRegistryBuilder::<Config>::new();
++    extensions.turn_lifecycle_contributor(policy.clone());
++    extensions.tool_policy_contributor(policy);
++    let mut builder = test_codex().with_model("test-gpt-5-codex").with_extensions(Arc::new(extensions.build()));
++    if let Some((event, output)) = hook {
++        builder = builder.with_pre_build_hook(move |home| {
++            write_hook(home, event, &output).expect("write real hook fixture");
++        }).with_config(trust_discovered_hooks);
++    }
++    if managed_network {
++        builder = builder.with_config(|config| {
++            config.permissions.set_permission_profile(PermissionProfile::read_only())
++                .expect("set the actual read-only profile before starting the proxy");
++            config.permissions.network = Some(NetworkProxySpec::from_config_and_constraints(
++                NetworkProxyConfig {
++                    enabled: true, allow_local_binding: true,
++                    proxy_url: "http://127.0.0.1:0".into(), socks_url: "http://127.0.0.1:0".into(),
++                    ..NetworkProxyConfig::default()
++                },
++                None, config.permissions.permission_profile(),
++            ).expect("build the original managed proxy controller"));
++        });
++    }
++    // Intentionally local: this profile cannot borrow remote/sandbox-disabled authority.
++    let test = builder.build(server).await?;
++    fs::set_permissions(test.cwd_path(), fs::Permissions::from_mode(0o700))?;
++    permissions(&test, PermissionProfile::read_only()).await?;
++    Ok(test)
++}
++
++async fn permissions(test: &TestCodex, profile: PermissionProfile) -> Result<()> {
++    let cwd = test.cwd.abs();
++    let (sandbox_policy, permission_profile) = turn_permission_fields(profile, cwd.as_path());
++    test.codex.restore_thread_settings(CodexThreadSettingsOverrides {
++        environments: Some(local_selections(cwd)), approval_policy: Some(AskForApproval::Never),
++        sandbox_policy: Some(sandbox_policy), permission_profile, ..Default::default()
++    }).await?;
++    Ok(())
++}
++
++fn file(test: &TestCodex, name: &str, bytes: &[u8]) -> Result<()> {
++    let path = test.cwd_path().join(name);
++    fs::write(&path, bytes)?;
++    fs::set_permissions(path, fs::Permissions::from_mode(0o600))?;
++    Ok(())
++}
++
++async fn start(test: &TestCodex, step: &LocalReadStepV1) -> Result<()> {
++    let result = test.codex.start_local_read_step_if_idle(step).await?;
++    assert!(matches!(result, StartIfIdleSubmission::Started { ref turn_id } if turn_id == step.turn_id()));
++    Ok(())
++}
++
++async fn done(test: &TestCodex, step: &LocalReadStepV1) -> Result<(LocalReadStepStatusV1, usize)> {
++    let status = timeout(Duration::from_secs(20), step.wait()).await?;
++    let begins = timeout(Duration::from_secs(20), async {
++        let mut begins = 0;
++        loop {
++            let event = test.codex.next_event().await?;
++            if event.id != step.turn_id() { continue; }
++            match event.msg {
++                EventMsg::ExecCommandBegin(_) => begins += 1,
++                EventMsg::TurnComplete(_) | EventMsg::TurnAborted(_) => return Ok::<_, anyhow::Error>(begins),
++                _ => {}
++            }
++        }
++    }).await??;
++    // A terminal event precedes the original finish-owner fence release.
++    // Waiting for that owner does not replace the next StartIfIdle admission.
++    if let Some(completion) = test.codex.pending_admission_fence_completion() {
++        timeout(Duration::from_secs(20), completion).await?;
++    }
++    Ok((status, begins))
++}
++
++async fn no_provider_request(server: &MockServer) -> Result<()> {
++    let requests = server.received_requests().await.context("mock request recording")?;
++    assert!(requests.iter().all(|request| !request.url.path().ends_with("/responses")));
++    Ok(())
++}
++
++fn exact_gates(records: &[Gate], step: &LocalReadStepV1) {
++    assert_eq!(records.iter().map(|record| record.phase).collect::<Vec<_>>(), ["admit", "authorize", "terminal"]);
++    assert!(records.iter().all(|record| record.turn == step.turn_id() && record.direct
++        && record.call == records[0].call && record.attempt == records[0].attempt));
++    assert!(records[2].accepted);
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn local_reads_reach_two_real_states_without_a_provider_attempt() -> Result<()> {
++    let server = start_mock_server().await;
++    let policy = Arc::new(Policy::default());
++    let test = fixture(&server, Arc::clone(&policy), None).await?;
++    file(&test, "backup.txt", b"backup is readable\n")?;
++    let missing = test.codex.prepare_local_read_step(LocalReadActionV1::Primary, test.cwd_path(), "read the primary state")?;
++    start(&test, &missing).await?;
++    assert_eq!(done(&test, &missing).await?, (LocalReadStepStatusV1::Observed, 1));
++    let failed = missing.observation().context("normal nonzero exit is an observed failure")?;
++    assert_ne!(failed.exit_code(), 0);
++    assert!(failed.raw_output().contains("primary.txt"));
++    assert_ne!(failed.raw_output(), failed.returned_view());
++    assert!(test.codex.start_local_read_step_if_idle(&missing).await.is_err());
++
++    let backup = test.codex.prepare_local_read_step(LocalReadActionV1::Backup, test.cwd_path(), "read the backup after primary failed")?;
++    start(&test, &backup).await?;
++    assert_eq!(done(&test, &backup).await?, (LocalReadStepStatusV1::Observed, 1));
++    let observed = backup.observation().context("normal backup result")?;
++    assert_eq!(observed.raw_output(), "backup is readable\n");
++    assert_eq!(observed.exit_code(), 0);
++    assert!(observed.returned_view().contains("Process exited with code 0"));
++    assert_ne!(observed.raw_sha256(), observed.view_sha256());
++    assert_ne!(failed.attempt_id(), observed.attempt_id());
++    let gates = policy.records();
++    exact_gates(&gates[..3], &missing);
++    exact_gates(&gates[3..], &backup);
++    assert_eq!(gates[0].attempt, failed.attempt_id());
++    assert_eq!(gates[3].attempt, observed.attempt_id());
++    assert_eq!(gates[2].terminal, Some(ToolCallOutcome::Completed { success: false }));
++    assert_eq!(gates[5].terminal, Some(ToolCallOutcome::Completed { success: true }));
++    no_provider_request(&server).await
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn local_read_rechecks_actual_hook_arguments_and_tool_authorization() -> Result<()> {
++    for rewrite in [true, false] {
++        let server = start_mock_server().await;
++        let policy = Arc::new(Policy { block_authorize: !rewrite, ..Default::default() });
++        let hook = rewrite.then(|| ("PreToolUse", json!({ "hookSpecificOutput": {
++            "hookEventName": "PreToolUse", "permissionDecision": "allow",
++            "updatedInput": { "command": "/bin/cat -- backup.txt" }
++        }})));
++        let test = fixture(&server, Arc::clone(&policy), hook).await?;
++        file(&test, "primary.txt", b"primary\n")?;
++        file(&test, "backup.txt", b"backup\n")?;
++        let step = test.codex.prepare_local_read_step(LocalReadActionV1::Primary, test.cwd_path(), "fixed primary read")?;
++        start(&test, &step).await?;
++        assert_eq!(done(&test, &step).await?, (LocalReadStepStatusV1::Unknown, 0));
++        assert!(step.observation().is_none());
++        let gates = policy.records();
++        exact_gates(&gates, &step);
++        assert_eq!(gates[0].payload.as_ref().unwrap()["cmd"], "/bin/cat -- primary.txt");
++        assert_eq!(gates[1].payload.as_ref().unwrap()["cmd"], if rewrite { "/bin/cat -- backup.txt" } else { "/bin/cat -- primary.txt" });
++        assert_eq!(gates[2].terminal, Some(ToolCallOutcome::Blocked));
++        no_provider_request(&server).await?;
++    }
++    Ok(())
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn local_read_keeps_raw_and_post_hook_view_separate_and_rejects_blocked_view() -> Result<()> {
++    for blocked in [false, true] {
++        let server = start_mock_server().await;
++        let policy = Arc::new(Policy::default());
++        let output = if blocked { json!({ "decision": "block", "reason": "do not expose this result" }) }
++            else { json!({ "continue": false, "stopReason": "trusted hook returned view" }) };
++        let test = fixture(&server, Arc::clone(&policy), Some(("PostToolUse", output))).await?;
++        file(&test, "primary.txt", b"actual raw execution\n")?;
++        let step = test.codex.prepare_local_read_step(LocalReadActionV1::Primary, test.cwd_path(), "read primary once")?;
++        start(&test, &step).await?;
++        let (status, begins) = done(&test, &step).await?;
++        assert_eq!(begins, 1);
++        exact_gates(&policy.records(), &step);
++        assert_eq!(policy.records()[2].terminal, Some(ToolCallOutcome::Completed { success: true }));
++        if blocked {
++            assert_eq!(status, LocalReadStepStatusV1::Unknown);
++            assert!(step.observation().is_none());
++        } else {
++            assert_eq!(status, LocalReadStepStatusV1::Observed);
++            let observation = step.observation().context("post-hook observation")?;
++            assert_eq!(observation.raw_output(), "actual raw execution\n");
++            assert_eq!(observation.returned_view(), "trusted hook returned view");
++            assert_ne!(observation.raw_sha256(), observation.view_sha256());
++        }
++        no_provider_request(&server).await?;
++    }
++    Ok(())
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn local_read_cancel_during_terminal_ack_cannot_resubmit_or_remove_the_next_step() -> Result<()> {
++    let server = start_mock_server().await;
++    let hold = Arc::new(TerminalHold::new());
++    let policy = Arc::new(Policy { terminal_hold: Some(Arc::clone(&hold)), ..Default::default() });
++    let test = fixture(&server, Arc::clone(&policy), None).await?;
++    file(&test, "primary.txt", b"primary\n")?;
++    file(&test, "backup.txt", b"backup\n")?;
++    let first = test.codex.prepare_local_read_step(LocalReadActionV1::Primary, test.cwd_path(), "first step")?;
++    start(&test, &first).await?;
++    timeout(Duration::from_secs(20), hold.entered.notified()).await?;
++    assert_eq!(first.status(), LocalReadStepStatusV1::Running);
++    assert!(first.observation().is_none());
++    let busy = test.codex.prepare_local_read_step(LocalReadActionV1::Backup, test.cwd_path(), "must not displace first")?;
++    assert!(matches!(test.codex.start_local_read_step_if_idle(&busy).await?, StartIfIdleSubmission::NotSubmitted { .. }));
++    assert_eq!(busy.status(), LocalReadStepStatusV1::Declined);
++    first.cancel();
++    assert_eq!(first.status(), LocalReadStepStatusV1::Unknown);
++    assert!(test.codex.start_local_read_step_if_idle(&first).await.is_err());
++    hold.release.add_permits(1);
++    assert_eq!(done(&test, &first).await?, (LocalReadStepStatusV1::Unknown, 1));
++    assert!(first.observation().is_none());
++    let next = test.codex.prepare_local_read_step(LocalReadActionV1::Backup, test.cwd_path(), "new step after original cleanup")?;
++    start(&test, &next).await?;
++    drop(first);
++    drop(busy);
++    assert_eq!(done(&test, &next).await?, (LocalReadStepStatusV1::Observed, 1));
++    assert_eq!(next.observation().context("new step observation")?.raw_output(), "backup\n");
++    assert_eq!(policy.records().len(), 6);
++    no_provider_request(&server).await
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn local_read_lost_admission_reply_keeps_the_original_operation_queryable() -> Result<()> {
++    let server = start_mock_server().await;
++    let hold = Arc::new(TerminalHold::new());
++    let policy = Arc::new(Policy { start_hold: Some(Arc::clone(&hold)), ..Default::default() });
++    let test = fixture(&server, Arc::clone(&policy), None).await?;
++    file(&test, "primary.txt", b"one actual execution\n")?;
++    let step = test.codex.prepare_local_read_step(LocalReadActionV1::Primary, test.cwd_path(), "query this same handle")?;
++    let worker = Arc::clone(&test.codex);
++    let submitted = step.clone();
++    let waiter = tokio::spawn(async move { worker.start_local_read_step_if_idle(&submitted).await });
++    timeout(Duration::from_secs(20), hold.entered.notified()).await?;
++    assert_eq!(step.status(), LocalReadStepStatusV1::Submitted);
++    assert!(policy.records().is_empty());
++    waiter.abort();
++    assert!(waiter.await.expect_err("the admission reply waiter was cancelled").is_cancelled());
++    assert!(test.codex.start_local_read_step_if_idle(&step).await.is_err());
++    hold.release.add_permits(1);
++    assert_eq!(done(&test, &step).await?, (LocalReadStepStatusV1::Observed, 1));
++    assert_eq!(step.observation().context("query the original completed operation")?.raw_output(), "one actual execution\n");
++    exact_gates(&policy.records(), &step);
++    no_provider_request(&server).await
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn local_read_refuses_invalid_utf8_and_a_returned_view_over_four_kib() -> Result<()> {
++    let server = start_mock_server().await;
++    let policy = Arc::new(Policy::default());
++    let test = fixture(&server, Arc::clone(&policy), None).await?;
++    file(&test, "primary.txt", &[0xff])?;
++    file(&test, "backup.txt", &vec![b'x'; 4096])?;
++    for action in [LocalReadActionV1::Primary, LocalReadActionV1::Backup] {
++        let step = test.codex.prepare_local_read_step(action, test.cwd_path(), "bounded complete text only")?;
++        start(&test, &step).await?;
++        assert_eq!(done(&test, &step).await?, (LocalReadStepStatusV1::Unknown, 1));
++        assert!(step.observation().is_none());
++    }
++    let gates = policy.records();
++    assert_eq!(gates.len(), 6);
++    assert_eq!(gates[2].terminal, Some(ToolCallOutcome::Completed { success: true }));
++    assert_eq!(gates[5].terminal, Some(ToolCallOutcome::Completed { success: true }));
++    no_provider_request(&server).await
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn local_read_refuses_changed_file_identity_and_sandbox_disabled_execution() -> Result<()> {
++    for changed in [true, false] {
++        let server = start_mock_server().await;
++        let policy = Arc::new(Policy::default());
++        let test = fixture(&server, Arc::clone(&policy), None).await?;
++        file(&test, "primary.txt", b"first\n")?;
++        let step = test.codex.prepare_local_read_step(LocalReadActionV1::Primary, test.cwd_path(), "no rebinding")?;
++        if changed { file(&test, "primary.txt", b"different length\n")?; }
++        else { permissions(&test, PermissionProfile::Disabled).await?; }
++        start(&test, &step).await?;
++        assert_eq!(done(&test, &step).await?, (LocalReadStepStatusV1::Unknown, 0));
++        assert!(step.observation().is_none());
++        assert!(test.codex.start_local_read_step_if_idle(&step).await.is_err());
++        no_provider_request(&server).await?;
++    }
++    Ok(())
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn local_read_refuses_a_real_managed_proxy_even_with_restricted_network_permissions() -> Result<()> {
++    let server = start_mock_server().await;
++    let policy = Arc::new(Policy::default());
++    let test = fixture_with_network(&server, Arc::clone(&policy), None, true).await?;
++    assert_eq!(test.config.permissions.permission_profile(), &PermissionProfile::read_only());
++    assert!(test.config.permissions.network.is_some());
++    let proxy = test.session_configured.network_proxy.as_ref().context("the original owner started a real proxy")?;
++    assert_ne!(proxy.http_addr.parse::<std::net::SocketAddr>()?.port(), 0);
++    assert_ne!(proxy.socks_addr.parse::<std::net::SocketAddr>()?.port(), 0);
++    file(&test, "primary.txt", b"must not reach exec under a managed proxy\n")?;
++    let step = test.codex.prepare_local_read_step(LocalReadActionV1::Primary, test.cwd_path(), "no managed network in this profile")?;
++    start(&test, &step).await?;
++    assert_eq!(done(&test, &step).await?, (LocalReadStepStatusV1::Unknown, 0));
++    assert!(step.observation().is_none());
++    exact_gates(&policy.records(), &step);
++    assert_eq!(policy.records()[2].terminal, Some(ToolCallOutcome::Failed { handler_executed: true }));
++    no_provider_request(&server).await
++}
+diff --git a/codex-rs/core/tests/suite/tool_harness.rs b/codex-rs/core/tests/suite/tool_harness.rs
+--- a/codex-rs/core/tests/suite/tool_harness.rs
++++ b/codex-rs/core/tests/suite/tool_harness.rs
+@@ -1,4 +1,8 @@
+ #![cfg(not(target_os = "windows"))]
++
++#[cfg(any(target_os = "linux", target_os = "macos"))]
++#[path = "local_cell_step.rs"]
++mod local_cell_step;
+ 
+ use codex_core::TurnInputRequest;
+ use core_test_support::test_codex::local_selections;

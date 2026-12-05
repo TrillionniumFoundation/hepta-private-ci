@@ -1,0 +1,157 @@
+"""Root rehash of actual Chain objects and three exact source layers; no native run."""
+from pathlib import Path
+import difflib
+import hashlib
+import json
+import re
+
+ROOT = Path('/tmp/hepta-native-followup-3f50')
+OUT = Path(__file__).parent
+OBJECTS = ROOT / 'circuit-pouw-production-gap-plan-v1/git-objects'
+TREE = '9920486393462e161498322731b566fd3b1eb71b'
+COMMIT = '1966d20f49ba03bec19faa52c93a76f590f9de96'
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def git(kind, b):
+    return hashlib.sha1(kind.encode() + b' ' + str(len(b)).encode() + b'\0' + b).hexdigest()
+
+
+def identity(b):
+    return {'size': len(b), 'sha256': sha(b), 'git_mode': '100644', 'git_blob': git('blob', b)}
+
+
+trees = {}
+for p in sorted(OBJECTS.glob('*.raw')):
+    encoded = p.read_bytes()
+    header, body = encoded.split(b'\0', 1)
+    assert header == b'tree ' + str(len(body)).encode()
+    assert hashlib.sha1(encoded).hexdigest() == p.stem == git('tree', body)
+    entries = {}
+    i = 0
+    while i < len(body):
+        space = body.index(b' ', i)
+        zero = body.index(b'\0', space)
+        name = body[space + 1:zero].decode()
+        assert name not in entries
+        oid = body[zero + 1:zero + 21]
+        assert len(oid) == 20
+        entries[name] = (body[i:space].decode(), oid.hex())
+        i = zero + 21
+    assert i == len(body)
+    trees[p.stem] = entries
+assert len(trees) == 10
+record = json.loads((OBJECTS / 'PRIVATE_COMMIT_OBJECT.json').read_bytes())
+raw_commit = record['raw_commit_utf8'].encode()
+assert git('commit', raw_commit) == COMMIT
+assert raw_commit.splitlines()[0] == ('tree ' + TREE).encode()
+
+
+def lookup(path):
+    current = TREE
+    parts = path.split('/')
+    for i, part in enumerate(parts):
+        if part not in trees[current]:
+            return None
+        mode, current = trees[current][part]
+        if i < len(parts) - 1:
+            assert mode == '40000'
+        else:
+            return mode, current
+
+
+current = {}
+sources = {}
+records = []
+base = ROOT / 'local-read-chain-profile-source-v1'
+for name, expected, expected_count in [
+    ('chain-selected-stage-v1', '24142a03c277a1a1a6e8585a9496a415916ba5a3c742ed322efbe619898724fa', 11),
+    ('chain-candidate-stage-v1', '7fe17eba03aa29e729b39173e4e36d8c20e662057862059f6082469e347e6ace', 8),
+    ('chain-candidate-module-correction-v1', '8def457af8982c1a7c0c1fd9015f22e6d098aaf0f90a8d9aea974b0038b817b4', 2),
+]:
+    d = base / name
+    raw = (d / 'SOURCE_IDENTITIES.json').read_bytes()
+    assert sha(raw) == expected
+    manifest = json.loads(raw)
+    rows = manifest['paths']
+    assert len(rows) == expected_count
+    chunks = []
+    for row in rows:
+        path = row['path']
+        before = b'' if row['before'] is None else (d / 'original' / path).read_bytes()
+        if row['before'] is not None:
+            assert identity(before) == row['before']
+        if path in current:
+            assert row['before'] == current[path]
+            assert before == sources[path]
+        else:
+            assert lookup(path) == (None if row['before'] is None else (row['before']['git_mode'], row['before']['git_blob']))
+        after = (d / 'source' / path).read_bytes()
+        assert identity(after) == row['after']
+        if 'inverse_replace' in row:
+            inverse = row['inverse_replace']
+            assert after.count(inverse['from'].encode()) == 1
+            assert after.replace(inverse['from'].encode(), inverse['to'].encode()) == before
+        chunks.extend(difflib.unified_diff(before.decode().splitlines(keepends=True), after.decode().splitlines(keepends=True),
+            fromfile='a/' + path if before else '/dev/null', tofile='b/' + path))
+        current[path] = row['after']
+        sources[path] = after
+    patch = ''.join(chunks).encode()
+    assert patch == (d / 'SOURCE_DIFF.patch').read_bytes()
+    records.append({'directory': name, 'manifest': identity(raw), 'paths': rows, 'patch': identity(patch)})
+assert len(current) == 15
+q = 'trillionnium/crates/trnm-data-availability/src/'
+candidate_old = (base / 'chain-candidate-stage-v1/original' / (q + 'cell/q24_readout/candidate.rs')).read_bytes()
+candidate = sources[q + 'cell/q24_readout/candidate.rs']
+tail = b'    let closure = selected.model().closure();'
+assert candidate_old[candidate_old.index(tail):] == candidate[candidate.index(tail):]
+command_old = (base / 'chain-candidate-stage-v1/original' / (q + 'bin/support/cell_q24_candidate_command.rs')).read_bytes()
+command = sources[q + 'bin/support/cell_q24_candidate_command.rs']
+tail2 = b'\nfn check_deadline('
+assert command_old[command_old.index(tail2):] == command[command.index(tail2):]
+local_selected = sources[q + 'cell/q24_readout/local_read_selected.rs']
+assert b'pub(super) fn load_local_selected(' in local_selected
+assert b'fn load_local_selected(' not in sources[q + 'cell/q24_readout/selected.rs']
+assert b'super::local_read_selected::load_local_selected(' in candidate
+tests = sources[q + 'cell/q24_readout/local_candidate_tests.rs']
+assert b'super::super::local_read_selected::load_local_selected(' in tests
+wire = sources[q + 'cell/q24_readout/local_candidate_wire.rs'].decode()
+hepta_path = base / 'hepta-export-stage-v1/source/codex-rs/hepta-infer-worker-host/src/native_local_candidate_wire.rs'
+hepta = hepta_path.read_text()
+
+
+def fields(text, name):
+    body = re.search(r'struct ' + name + r"(?:<'a>)?\s*\{(.*?)\n\}", text, re.S).group(1)
+    return re.findall(r'^\s+(\w+):', body, re.M)
+
+
+assert fields(wire, 'Metadata') == fields(hepta, 'Metadata')
+assert len(fields(wire, 'Metadata')) == 37
+assert fields(wire, 'HistoricalAuthorization') == fields(hepta, 'HistoricalAuthorization')
+assert 8 + 4 * 4 + 16384 + 8192 + 2 * 1048576 + 32 == 2121784
+assert 'const DOMAIN: &[u8] = b"hepta.native.local-read-candidate-export.v1\\0";' in wire
+assert 'const DOMAIN: &[u8] = b"hepta.native.local-read-candidate-export.v1\\0";' in hepta
+assert 'cell-head-action-only-dual-k-f64-exact-gap-q24-v1' in wire
+assert 'cell-head-local-read-onehot-schur-f64-exact-gap-q24-v1' not in wire
+combined = json.loads((base / 'chain-candidate-module-correction-v1/COMBINED_CHAIN_SOURCE_IDENTITIES.json').read_bytes())
+assert {r['path']: r['identity'] for r in combined['paths']} == current
+result = {'schema': 'hepta.root.chain-local-read-candidate-and-f1-review.v1',
+    'status': 'F1_SOURCE_LEVEL_CLOSED_NATIVE_NOT_RUN', 'parent_commit': COMMIT, 'parent_tree': TREE,
+    'tree_raw_objects_independently_rehashed': 10, 'layers': records, 'final_paths': current,
+    'original_candidate_closure_cache_boundary_tail_byte_equal': True,
+    'original_cli_all_output_platform_path_noreplace_retry_helpers_byte_equal': True,
+    'f1_original_cut_retained_hold': True, 'f1_two_inverse_replacements_equal_complete_preimages': True,
+    'hepta_wire_source_identity': identity(hepta_path.read_bytes()),
+    'metadata_field_order_count': 37, 'metadata_field_order': fields(wire, 'Metadata'),
+    'historical_authorization_field_order_equal': True, 'frame_maximum_bytes': 2121784,
+    'onehot_profile_not_accepted': True, 'candidate_tests': 'TWO_DEFINITIONS_NOT_RUN',
+    'cross_repository_actual_training_packet_handoff': 'NOT_RUN',
+    'native_execution': False, 'qualification': 'NOT_RUN',
+    'complete_repository_or_current_remote_installation_not_asserted': True}
+raw = (json.dumps(result, sort_keys=True, indent=2) + '\n').encode()
+with (OUT / 'ROOT_SOURCE_READBACK.json').open('xb') as f:
+    f.write(raw)
+print(json.dumps({'file': str(OUT / 'ROOT_SOURCE_READBACK.json'), **identity(raw)}, indent=2))

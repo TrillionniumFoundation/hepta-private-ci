@@ -1,0 +1,2514 @@
+--- a/codex-rs/app-server/src/extensions.rs
++++ b/codex-rs/app-server/src/extensions.rs
+@@ -43,6 +43,7 @@
+     pub(crate) cognitive_production_mutation:
+         Option<Arc<dyn codex_hepta_memory::ProductionCognitiveMutation>>,
+     pub(crate) ordinary_memory_host: Option<Arc<crate::OrdinaryMemoryHostV1>>,
++    pub(crate) local_cell_host: Option<Arc<crate::LocalCellHostV1>>,
+     pub(crate) local_turn_lifecycle_enabled: bool,
+     pub(crate) local_development_policy:
+         Option<codex_hepta_memory::LocalDevelopmentLifecyclePolicy>,
+@@ -58,6 +59,7 @@
+             cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Absent,
+             cognitive_production_mutation: None,
+             ordinary_memory_host: None,
++            local_cell_host: None,
+             local_turn_lifecycle_enabled: false,
+             local_development_policy: None,
+             qualification_turn_writer_enabled: false,
+@@ -141,6 +143,7 @@
+         cognitive_runtime: hepta_cognitive_runtime,
+         cognitive_production_mutation: hepta_cognitive_production_mutation,
+         ordinary_memory_host: _,
++        local_cell_host,
+         local_turn_lifecycle_enabled: hepta_local_turn_lifecycle_enabled,
+         local_development_policy: hepta_local_development_policy,
+         qualification_turn_writer_enabled: hepta_qualification_turn_writer_enabled,
+@@ -148,6 +151,9 @@
+         prompt_runtime_host: hepta_prompt_runtime_host,
+     } = hepta.validated();
+     let mut builder = ExtensionRegistryBuilder::<Config>::with_event_sink(Arc::clone(&event_sink));
++    if local_cell_host.is_some() {
++        crate::local_cell_host::label::install(&mut builder);
++    }
+     if let Some(queue_service) = queue_service {
+         codex_queue_extension::install(&mut builder, queue_service);
+     }
+--- a/codex-rs/app-server/src/lib.rs
++++ b/codex-rs/app-server/src/lib.rs
+@@ -127,6 +127,18 @@
+ mod models;
+ mod models_refresh_worker;
+ mod ordinary_memory_bridge;
++mod local_cell_host;
++pub use local_cell_host::LocalCellHostError;
++pub use local_cell_host::LocalCellHostV1;
++pub use local_cell_host::LocalCellThreadV1;
++pub use local_cell_host::LocalReadActionV1;
++pub use local_cell_host::LocalReadObservationV1;
++pub use local_cell_host::LocalReadStepStatusV1;
++pub use local_cell_host::LocalReadStepV1;
++pub use local_cell_host::label::LocalCellLabelThreadStatusV1;
++pub use local_cell_host::label::LocalCellLabelThreadV1;
++pub use local_cell_host::label::LocalCellLabelSessionV1;
++pub use local_cell_host::label::LocalCellLabelTurnBindingV1;
+ mod otel_reloader;
+ mod outgoing_message;
+ pub use ordinary_memory_bridge::OrdinaryMemoryHostError;
+@@ -552,6 +564,8 @@
+     /// explicit local-operator selection enables observation on an existing thread.
+     /// Ordinary Codex leaves this absent; it is not registered as a model tool.
+     pub hepta_ordinary_memory_host: Option<Arc<OrdinaryMemoryHostV1>>,
++    /// Explicit local-operator capability. Grants no execution or model authority.
++    pub hepta_local_cell_host: Option<Arc<LocalCellHostV1>>,
+     /// Explicit local-development-only turn lifecycle journal capability.
+     /// This is false by default and is never inferred from environment or
+     /// feature flags.
+@@ -627,6 +641,7 @@
+                 &self.hepta_ordinary_memory_host.is_some(),
+             )
+             .field("required_feature_states", &self.required_feature_states)
++            .field("hepta_local_cell_host", &self.hepta_local_cell_host.is_some())
+             .finish()
+     }
+ }
+@@ -672,6 +687,11 @@
+                 _ => false,
+             }
+             && self.required_feature_states == other.required_feature_states
++            && match (&self.hepta_local_cell_host, &other.hepta_local_cell_host) {
++                (Some(left), Some(right)) => Arc::ptr_eq(left, right),
++                (None, None) => true,
++                _ => false,
++            }
+     }
+ }
+ 
+@@ -691,6 +711,7 @@
+             hepta_cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Absent,
+             hepta_cognitive_production_mutation: None,
+             hepta_ordinary_memory_host: None,
++            hepta_local_cell_host: None,
+             hepta_local_turn_lifecycle_enabled: false,
+             hepta_local_development_policy: None,
+             hepta_qualification_turn_writer_enabled: false,
+@@ -1194,6 +1215,7 @@
+                     .hepta_cognitive_production_mutation
+                     .clone(),
+                 ordinary_memory_host: runtime_options.hepta_ordinary_memory_host.clone(),
++                local_cell_host: runtime_options.hepta_local_cell_host.clone(),
+                 local_turn_lifecycle_enabled: runtime_options.hepta_local_turn_lifecycle_enabled,
+                 local_development_policy: runtime_options.hepta_local_development_policy,
+                 qualification_turn_writer_enabled: runtime_options
+--- /dev/null
++++ b/codex-rs/app-server/src/local_cell_host.rs
+@@ -0,0 +1,109 @@
++//! Optional local-operator bridge to the original ThreadManager and L1 handles.
++//! This host grants no tool, provider, Replay, or ModelUpdate authority.
++
++use std::path::Path;
++use std::sync::Arc;
++use std::sync::OnceLock;
++use std::sync::Weak;
++use std::sync::atomic::{AtomicBool, Ordering};
++
++use codex_core::CodexThread;
++use codex_core::ThreadManager;
++use codex_core::config::Config;
++use codex_protocol::ThreadId;
++
++pub use codex_core::local_cell_step::LocalReadActionV1;
++pub use codex_core::local_cell_step::LocalReadObservationV1;
++pub use codex_core::local_cell_step::LocalReadStepStatusV1;
++pub use codex_core::local_cell_step::LocalReadStepV1;
++
++#[path = "local_cell_label_policy.rs"]
++pub(crate) mod label;
++
++#[derive(Clone, Copy, Debug, thiserror::Error)]
++pub enum LocalCellHostError {
++    #[error("local Cell host is unavailable")]
++    Unavailable,
++    #[error("local Cell thread does not belong to this runtime")]
++    ThreadMismatch,
++    #[error("local Cell step preparation was rejected")]
++    Rejected,
++    #[error("local Cell operation was submitted; query its original handle")]
++    Unknown,
++}
++
++/// Inert until the actual App Server binds its one manager. The Agentd episode
++/// owner retains bounded selections/handles; this host has no raw wire input.
++pub struct LocalCellHostV1 {
++    manager: OnceLock<(Weak<ThreadManager>, Arc<Config>)>,
++    unavailable: AtomicBool,
++}
++
++/// A real in-process thread. Neither this nor a L1 observation is deserializable.
++#[derive(Clone)]
++pub struct LocalCellThreadV1 {
++    host: Weak<LocalCellHostV1>,
++    thread: Arc<CodexThread>,
++    id: ThreadId,
++}
++
++impl std::fmt::Debug for LocalCellHostV1 {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        f.debug_struct("LocalCellHostV1").finish_non_exhaustive()
++    }
++}
++
++impl Default for LocalCellHostV1 { fn default() -> Self { Self::new() } }
++impl LocalCellHostV1 {
++    pub fn new() -> Self {
++        Self { manager: OnceLock::new(), unavailable: AtomicBool::new(false) }
++    }
++
++    pub(crate) fn bind_thread_manager(&self, manager: &Arc<ThreadManager>, config: &Arc<Config>) {
++        let candidate = Arc::downgrade(manager);
++        let current = self.manager.get_or_init(|| (candidate.clone(), Arc::clone(config)));
++        if !Weak::ptr_eq(&current.0, &candidate) {
++            self.unavailable.store(true, Ordering::Release);
++        }
++    }
++
++    fn manager(&self) -> Result<Arc<ThreadManager>, LocalCellHostError> {
++        if self.unavailable.load(Ordering::Acquire) { return Err(LocalCellHostError::Unavailable); }
++        self.manager.get().and_then(|v| v.0.upgrade()).ok_or(LocalCellHostError::Unavailable)
++    }
++
++    pub async fn select_thread(self: &Arc<Self>, id: ThreadId) -> Result<LocalCellThreadV1, LocalCellHostError> {
++        let manager = self.manager()?;
++        let thread = manager.get_thread(id).await.map_err(|_| LocalCellHostError::ThreadMismatch)?;
++        // A label-only thread can never be selected as the student's exec thread.
++        if thread.has_local_label_input_seal() || label::is_label_thread(thread.thread_extension_data()) {
++            return Err(LocalCellHostError::ThreadMismatch);
++        }
++        Ok(LocalCellThreadV1 { host: Arc::downgrade(self), thread, id })
++    }
++
++    fn check(&self, thread: &LocalCellThreadV1) -> Result<(), LocalCellHostError> {
++        self.manager()?;
++        if !std::ptr::eq(self, thread.host.as_ptr()) || thread.thread.has_local_label_input_seal()
++            || label::is_label_thread(thread.thread.thread_extension_data()) {
++            return Err(LocalCellHostError::ThreadMismatch);
++        }
++        Ok(())
++    }
++
++    pub fn prepare_step(&self, thread: &LocalCellThreadV1, action: LocalReadActionV1, cwd: &Path, text: &str)
++        -> Result<LocalReadStepV1, LocalCellHostError> {
++        self.check(thread)?;
++        thread.thread.prepare_local_read_step(action, cwd, text).map_err(|_| LocalCellHostError::Rejected)
++    }
++
++    /// The caller must retain `step` before awaiting. No error permits a retry.
++    pub async fn start_step(&self, thread: &LocalCellThreadV1, step: &LocalReadStepV1)
++        -> Result<(), LocalCellHostError> {
++        self.check(thread)?;
++        thread.thread.start_local_read_step_if_idle(step).await.map_err(|_| LocalCellHostError::Unknown)?;
++        Ok(())
++    }
++}
++
++impl LocalCellThreadV1 { pub fn thread_id(&self) -> ThreadId { self.id } }
+--- /dev/null
++++ b/codex-rs/app-server/src/local_cell_label_policy.rs
+@@ -0,0 +1,189 @@
++//! Label roles are attached in fresh Session construction, never to an existing
++//! thread. Their tool denial lasts for that thread's entire in-process lifetime.
++
++use std::sync::Arc;
++use std::sync::Mutex;
++use std::sync::Weak;
++use std::sync::OnceLock;
++use std::sync::atomic::{AtomicBool, Ordering};
++
++use codex_core::CodexThread;
++use codex_core::StartThreadOptions;
++use codex_extension_api::ExtensionData;
++use codex_extension_api::ExtensionRegistryBuilder;
++use codex_extension_api::ToolPolicyContributor;
++use codex_extension_api::ToolPolicyDecision;
++use codex_extension_api::ToolPolicyFuture;
++use codex_extension_api::ToolPolicyInput;
++use codex_protocol::ThreadId;
++
++use super::{LocalCellHostError, LocalCellHostV1};
++
++#[derive(Debug)]
++struct LabelRole {
++    binding: OnceLock<LocalCellLabelTurnBindingV1>,
++    session: OnceLock<LocalCellLabelSessionV1>,
++    claimed: AtomicBool,
++    closed: AtomicBool,
++    input_owner: OnceLock<codex_core::local_label_input::LocalLabelInputOwnerV1>,
++}
++
++#[path = "local_cell_label_turn.rs"]
++mod turn;
++pub(crate) use turn::claim_turn;
++pub(crate) use turn::reject_other_input;
++
++/// Exact local operator binding, installed before Session creation. Not authority.
++#[derive(Clone, Debug)]
++pub struct LocalCellLabelTurnBindingV1 {
++    pub request_id: String,
++    pub canonical_state: String,
++    pub state_sha256: String,
++    pub turn_start_sha256: String,
++    pub action_schema_sha256: String,
++}
++
++pub(crate) fn is_label_thread(data: &ExtensionData) -> bool { data.get::<LabelRole>().is_some() }
++
++struct LabelPolicy;
++impl ToolPolicyContributor for LabelPolicy {
++    fn is_active(&self, data: &ExtensionData) -> bool { is_label_thread(data) }
++    fn admit<'a>(&'a self, _: ToolPolicyInput<'a>) -> ToolPolicyFuture<'a, ToolPolicyDecision> {
++        Box::pin(std::future::ready(Ok(denied())))
++    }
++    fn authorize<'a>(&'a self, _: ToolPolicyInput<'a>) -> ToolPolicyFuture<'a, ToolPolicyDecision> {
++        Box::pin(std::future::ready(Ok(denied())))
++    }
++}
++fn denied() -> ToolPolicyDecision {
++    ToolPolicyDecision::Block { reason_code: "local_cell_label_only".into(), message: "This label thread cannot execute tools.".into() }
++}
++
++pub(crate) fn install(builder: &mut ExtensionRegistryBuilder<codex_core::config::Config>) {
++    builder.tool_policy_contributor(Arc::new(LabelPolicy));
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum LocalCellLabelThreadStatusV1 { Prepared, Submitted, Ready, Unknown }
++
++/// Startup facts read from the actual SessionConfigured event, never caller data.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct LocalCellLabelSessionV1 {
++    pub session_id: String,
++    pub model: String,
++    pub model_provider: String,
++}
++
++struct Startup {
++    options: Option<StartThreadOptions>,
++    phase: LocalCellLabelThreadStatusV1,
++    thread: Option<Weak<CodexThread>>,
++    session: Option<LocalCellLabelSessionV1>,
++}
++
++/// A retained single startup, not a provider-send or FinalUse capability.
++pub struct LocalCellLabelThreadV1 {
++    host: Weak<LocalCellHostV1>,
++    thread_id: ThreadId,
++    role: Arc<LabelRole>,
++    startup: Mutex<Startup>,
++}
++
++impl LocalCellHostV1 {
++    /// No existing thread identifier is accepted. The marker is immutable
++    /// initial extension data of this one newly reserved Session.
++    pub fn prepare_label_thread(self: &Arc<Self>) -> Result<Arc<LocalCellLabelThreadV1>, LocalCellHostError> {
++        let manager = self.manager()?;
++        let mut config = self.manager.get().ok_or(LocalCellHostError::Unavailable)?.1.as_ref().clone();
++        // No persisted thread can be resumed without its process-local marker.
++        config.ephemeral = true;
++        let mut options = StartThreadOptions::new(config);
++        let thread_id = manager.reserve_thread_id();
++        options.reserved_thread_id = Some(thread_id);
++        options.thread_extension_init.insert(LabelRole { binding: OnceLock::new(), session: OnceLock::new(),
++            claimed: AtomicBool::new(false), closed: AtomicBool::new(false), input_owner: OnceLock::new() });
++        let role = options.thread_extension_init.get::<LabelRole>().ok_or(LocalCellHostError::Unavailable)?;
++        Ok(Arc::new(LocalCellLabelThreadV1 { host: Arc::downgrade(self), thread_id, role,
++            startup: Mutex::new(Startup { options: Some(options), phase: LocalCellLabelThreadStatusV1::Prepared, thread: None, session: None }) }))
++    }
++}
++
++impl LocalCellLabelThreadV1 {
++    pub fn thread_id(&self) -> ThreadId { self.thread_id }
++
++    pub fn session(&self) -> Option<LocalCellLabelSessionV1> {
++        self.startup.lock().ok()?.session.clone()
++    }
++
++    pub fn status(&self) -> LocalCellLabelThreadStatusV1 {
++        if self.role.closed.load(Ordering::Acquire)
++            || self.role.input_owner.get().is_some_and(|owner| owner.is_closed()) {
++            return LocalCellLabelThreadStatusV1::Unknown;
++        }
++        let Ok(state) = self.startup.lock() else { return LocalCellLabelThreadStatusV1::Unknown; };
++        if state.phase == LocalCellLabelThreadStatusV1::Ready {
++            let matches = state.thread.as_ref().and_then(Weak::upgrade)
++                .and_then(|t| t.thread_extension_data().get::<LabelRole>())
++                .is_some_and(|role| Arc::ptr_eq(&role, &self.role));
++            if !matches { return LocalCellLabelThreadStatusV1::Unknown; }
++        }
++        state.phase
++    }
++
++    pub fn marker_installed(&self) -> bool {
++        let Ok(state) = self.startup.lock() else { return false; };
++        state.thread.as_ref().and_then(Weak::upgrade)
++            .and_then(|t| t.thread_extension_data().get::<LabelRole>())
++            .is_some_and(|role| Arc::ptr_eq(&role, &self.role))
++    }
++
++    pub fn cancel(&self) {
++        self.role.closed.store(true, Ordering::Release);
++        if let Some(owner) = self.role.input_owner.get() { owner.close(); }
++        if let Ok(mut state) = self.startup.lock() { state.phase = LocalCellLabelThreadStatusV1::Unknown; }
++        // Do not remove the marker, reverse startup, or release a retry permit.
++    }
++
++    pub async fn start(self: &Arc<Self>, binding: LocalCellLabelTurnBindingV1) -> Result<(), LocalCellHostError> {
++        let host = self.host.upgrade().ok_or(LocalCellHostError::Unavailable)?;
++        let manager = host.manager()?;
++        let options = {
++            let mut state = self.startup.lock().map_err(|_| LocalCellHostError::Unavailable)?;
++            if state.phase != LocalCellLabelThreadStatusV1::Prepared { return Err(LocalCellHostError::Unknown); }
++            let mut options = state.options.take().ok_or(LocalCellHostError::Unknown)?;
++            let input_owner = codex_core::local_label_input::LocalLabelInputOwnerV1::install(
++                &mut options.thread_extension_init, self.thread_id, &binding.request_id, &binding.canonical_state,
++            ).map_err(|_| LocalCellHostError::Unknown)?;
++            self.role.input_owner.set(input_owner).map_err(|_| LocalCellHostError::Unknown)?;
++            self.role.binding.set(binding).map_err(|_| LocalCellHostError::Unknown)?;
++            state.phase = LocalCellLabelThreadStatusV1::Submitted;
++            options
++        };
++        let mut guard = StartupGuard(Some(Arc::clone(self)));
++        let created = manager.start_thread(options).await.map_err(|_| LocalCellHostError::Unknown)?;
++        let marker = created.thread.thread_extension_data().get::<LabelRole>()
++            .ok_or(LocalCellHostError::Unknown)?;
++        if created.thread_id != self.thread_id || !Arc::ptr_eq(&marker, &self.role) {
++            return Err(LocalCellHostError::Unknown);
++        }
++        let mut state = self.startup.lock().map_err(|_| LocalCellHostError::Unavailable)?;
++        state.thread = Some(Arc::downgrade(&created.thread));
++        let session = LocalCellLabelSessionV1 {
++            session_id: created.session_configured.session_id.to_string(),
++            model: created.session_configured.model,
++            model_provider: created.session_configured.model_provider_id,
++        };
++        self.role.session.set(session.clone()).map_err(|_| LocalCellHostError::Unknown)?;
++        state.session = Some(session);
++        if state.phase == LocalCellLabelThreadStatusV1::Submitted { state.phase = LocalCellLabelThreadStatusV1::Ready; }
++        guard.0.take();
++        Ok(())
++    }
++}
++
++struct StartupGuard(Option<Arc<LocalCellLabelThreadV1>>);
++impl Drop for StartupGuard { fn drop(&mut self) { if let Some(startup) = self.0.take() { startup.cancel(); } } }
++
++#[cfg(test)]
++#[path = "local_cell_label_tests.rs"]
++mod tests;
+--- /dev/null
++++ b/codex-rs/app-server/src/local_cell_label_tests.rs
+@@ -0,0 +1,271 @@
++//! Real fresh Session, original idle admission, tool routing and hook fixtures.
++//! These tests author no FinalUse, Memory, Replay or ModelUpdate permission.
++use super::*;
++use anyhow::{Context, Result};
++use codex_app_server_protocol::TurnStartParams;
++use codex_core::InjectIfRunningError;
++use codex_core::config::Config;
++use codex_core::context::{ContextualUserFragment, InternalContextSource, InternalModelContextFragment};
++use codex_protocol::protocol::{EventMsg, Op, ThreadSettingsOverrides, TurnEnvironmentSelections};
++use codex_protocol::turn_input::{TurnInput, TurnInputRequest, TurnInputSubmission, TurnStartOptions};
++use core_test_support::hooks::trust_discovered_hooks;
++use core_test_support::responses::{ev_assistant_message, ev_completed, ev_function_call, ev_response_created,
++    mount_sse_once, sse, start_mock_server};
++use core_test_support::test_codex::{TestCodex, test_codex};
++use pretty_assertions::assert_eq;
++use serde_json::{Value, json};
++use sha2::{Digest, Sha256};
++use std::path::Path;
++use std::time::Duration;
++use tokio::time::timeout;
++use wiremock::MockServer;
++
++const STATE: &str = "local-read-recovery fixture: observed step 1; primary failed; backup unread";
++const FORBIDDEN: &str = "l2b-unsubmitted-context-sentinel";
++
++fn sha(bytes: &[u8]) -> String {
++    Sha256::digest(bytes).iter().map(|byte| format!("{byte:02x}")).collect()
++}
++
++fn params(thread: ThreadId, request: &str, state: &str) -> Result<TurnStartParams> {
++    Ok(TurnStartParams {
++        thread_id: thread.to_string(), client_user_message_id: Some(request.to_owned()),
++        input: vec![codex_app_server_protocol::UserInput::Text { text: state.to_owned(), text_elements: Vec::new() }],
++        environments: Some(Vec::new()),
++        output_schema: Some(json!({"type":"object", "properties":{"action":{"type":"string",
++            "enum":["read_primary","read_backup","stop"]}}, "required":["action"], "additionalProperties":false})),
++        ..Default::default()
++    })
++}
++
++fn binding(params: &TurnStartParams) -> Result<LocalCellLabelTurnBindingV1> {
++    let codex_app_server_protocol::UserInput::Text { text, .. } = &params.input[0] else {
++        anyhow::bail!("fixture requires text")
++    };
++    Ok(LocalCellLabelTurnBindingV1 {
++        request_id: params.client_user_message_id.clone().context("fixture message id")?,
++        canonical_state: text.clone(), state_sha256: sha(text.as_bytes()),
++        turn_start_sha256: sha(&serde_json::to_vec(params)?),
++        action_schema_sha256: sha(&serde_json::to_vec(params.output_schema.as_ref().context("fixture schema")?)?),
++    })
++}
++
++fn request(test: &TestCodex, params: &TurnStartParams) -> TurnInputRequest {
++    let content = params.input.iter().cloned().map(codex_app_server_protocol::UserInput::into_core).collect();
++    TurnInputRequest::new(TurnInput::UserInput { content, client_id: params.client_user_message_id.clone() })
++        .with_thread_settings(ThreadSettingsOverrides {
++            environments: Some(TurnEnvironmentSelections::new(test.config.cwd.clone(), Vec::new())),
++            ..Default::default()
++        })
++        .on_start(TurnStartOptions { final_output_json_schema: params.output_schema.clone(), ..Default::default() })
++}
++
++fn injected() -> codex_protocol::models::ResponseItem {
++    ContextualUserFragment::into(InternalModelContextFragment::new(
++        InternalContextSource::from_static("local-label-fixture"), FORBIDDEN,
++    ))
++}
++
++fn final_answer() -> Value {
++    let mut event = ev_assistant_message("label-answer", r#"{"action":"read_backup"}"#);
++    event["item"]["phase"] = json!("final_answer");
++    event
++}
++
++fn write_stop_hook(home: &Path) -> Result<()> {
++    let script = home.join("label_stop.py");
++    let marker = home.join("label_stop_ran");
++    std::fs::write(&script, format!(
++        "import json,sys\njson.load(sys.stdin)\nopen({:?},'w').write('ran')\nprint(json.dumps({{\"decision\":\"block\",\"reason\":\"append forbidden label continuation\"}}))\n",
++        marker.to_str().context("fixture path")?,
++    ))?;
++    std::fs::write(home.join("hooks.json"), json!({"hooks":{"Stop":[{"hooks":[{
++        "type":"command", "command":format!("python3 {}",script.display())
++    }]}]}}).to_string())?;
++    Ok(())
++}
++
++async fn fixture(server: &MockServer, stop_hook: bool) -> Result<(TestCodex, Arc<LocalCellHostV1>)> {
++    let mut extensions = ExtensionRegistryBuilder::<Config>::new();
++    install(&mut extensions);
++    let mut builder = test_codex().with_model("test-gpt-5-codex")
++        .with_extensions(Arc::new(extensions.build()));
++    if stop_hook {
++        builder = builder.with_pre_build_hook(|home| write_stop_hook(home).expect("write actual Stop hook"))
++            .with_config(trust_discovered_hooks);
++    }
++    let test = builder.build(server).await?;
++    let host = Arc::new(LocalCellHostV1::new());
++    host.bind_thread_manager(&test.thread_manager, &Arc::new(test.config.clone()));
++    Ok((test, host))
++}
++
++async fn label(test: &TestCodex, host: &Arc<LocalCellHostV1>, id: &str)
++    -> Result<(Arc<LocalCellLabelThreadV1>, Arc<CodexThread>, TurnStartParams)> {
++    let handle = host.prepare_label_thread()?;
++    let params = params(handle.thread_id(), id, STATE)?;
++    handle.start(binding(&params)?).await?;
++    let thread = test.thread_manager.get_thread(handle.thread_id()).await?;
++    assert!(thread.has_local_label_input_seal());
++    assert!(handle.marker_installed());
++    assert_eq!(handle.status(), LocalCellLabelThreadStatusV1::Ready);
++    assert!(thread.rollout_path().is_none());
++    let facts = handle.session().context("actual SessionConfigured facts")?;
++    assert!(!facts.session_id.is_empty());
++    assert_eq!(facts.model, test.session_configured.model);
++    assert_eq!(facts.model_provider, test.session_configured.model_provider_id);
++    Ok((handle, thread, params))
++}
++
++async fn submit(test: &TestCodex, thread: &CodexThread, params: &TurnStartParams) -> Result<String> {
++    let permit = claim_turn(thread.thread_extension_data(), params).map_err(anyhow::Error::msg)?
++        .context("actual label permit")?;
++    match thread.start_local_label_turn_if_idle(permit, request(test, params)).await? {
++        TurnInputSubmission::Started { turn_id } => Ok(turn_id),
++        other => anyhow::bail!("original idle gate rejected: {other:?}"),
++    }
++}
++
++async fn terminal(thread: &CodexThread, id: &str) -> Result<Vec<EventMsg>> {
++    let events = timeout(Duration::from_secs(20), async {
++        let mut events = Vec::new();
++        loop {
++            let event = thread.next_event().await?;
++            if event.id != id { continue; }
++            let done = matches!(&event.msg, EventMsg::TurnComplete(_) | EventMsg::TurnAborted(_));
++            events.push(event.msg);
++            if done { return Ok::<_, anyhow::Error>(events); }
++        }
++    }).await??;
++    if let Some(completion) = thread.pending_admission_fence_completion() {
++        timeout(Duration::from_secs(20), completion).await?;
++    }
++    Ok(events)
++}
++
++async fn provider_count(server: &MockServer) -> Result<usize> {
++    Ok(server.received_requests().await.context("recorded mock requests")?.iter()
++        .filter(|request| request.url.path().ends_with("/responses")).count())
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn fresh_label_accepts_one_exact_turn_and_rejects_core_input_before_context_mutation() -> Result<()> {
++    let server = start_mock_server().await;
++    let (test, host) = fixture(&server, false).await?;
++    let (handle, thread, params) = label(&test, &host, "label-exact").await?;
++    assert!(host.select_thread(handle.thread_id()).await.is_err());
++    let mut wrong = params.clone();
++    wrong.input = vec![codex_app_server_protocol::UserInput::Text { text: FORBIDDEN.into(), text_elements: Vec::new() }];
++    assert!(claim_turn(thread.thread_extension_data(), &wrong).is_err());
++    wrong = params.clone();
++    wrong.output_schema = Some(json!({"type":"string"}));
++    assert!(claim_turn(thread.thread_extension_data(), &wrong).is_err());
++    assert!(thread.start_or_steer_turn(request(&test, &params)).await.is_err());
++    assert!(thread.restore_thread_settings(codex_core::CodexThreadSettingsOverrides {
++        model: Some("unbound-model".to_owned()), ..Default::default()
++    }).await.is_err());
++    assert!(thread.submit(Op::Compact).await.is_err());
++    assert!(thread.submit(Op::RunUserShellCommand { command: "echo forbidden".into() }).await.is_err());
++    assert!(thread.inject_response_items(vec![injected()]).await.is_err());
++    assert!(matches!(thread.inject_if_running(vec![injected()]).await,
++        Err(InjectIfRunningError::InputSealed(items)) if items.len() == 1));
++    assert_eq!(provider_count(&server).await?, 0);
++    let response = mount_sse_once(&server, sse(vec![ev_response_created("label-response"), final_answer(), ev_completed("label-response")])).await;
++    let turn = submit(&test, &thread, &params).await?;
++    terminal(&thread, &turn).await?;
++    assert_eq!(response.requests().len(), 1);
++    assert_eq!(provider_count(&server).await?, 1);
++    assert!(response.single_request().body_contains_text(STATE));
++    assert!(!response.single_request().body_contains_text(FORBIDDEN));
++    assert!(claim_turn(thread.thread_extension_data(), &params).is_err());
++    assert!(handle.start(binding(&params)?).await.is_err());
++    assert_eq!(handle.status(), LocalCellLabelThreadStatusV1::Ready);
++    // Ordinary threads retain their original input route and have no label claim.
++    assert!(claim_turn(test.codex.thread_extension_data(), &params).map_err(anyhow::Error::msg)?.is_none());
++    let ordinary = mount_sse_once(&server, sse(vec![ev_response_created("ordinary"), final_answer(), ev_completed("ordinary")])).await;
++    test.submit_text_turn("ordinary control").await?;
++    assert_eq!(ordinary.requests().len(), 1);
++    Ok(())
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn label_permit_drop_and_foreign_session_are_terminal_and_marker_removal_cannot_unseal_core() -> Result<()> {
++    let server = start_mock_server().await;
++    let (test, host) = fixture(&server, false).await?;
++    let (handle, thread, params) = label(&test, &host, "label-drop").await?;
++    let permit = claim_turn(thread.thread_extension_data(), &params).map_err(anyhow::Error::msg)?.context("permit")?;
++    drop(permit);
++    assert_eq!(handle.status(), LocalCellLabelThreadStatusV1::Unknown);
++    assert!(claim_turn(thread.thread_extension_data(), &params).is_err());
++    handle.cancel();
++    assert!(handle.marker_installed());
++    assert!(LabelPolicy.is_active(thread.thread_extension_data()));
++    let marker = thread.thread_extension_data().get::<LabelRole>().context("same marker")?;
++    assert!(thread.thread_extension_data().remove_if_same(&marker).is_some());
++    assert!(thread.has_local_label_input_seal());
++    assert!(host.select_thread(handle.thread_id()).await.is_err());
++    assert!(thread.start_or_steer_turn(request(&test, &params)).await.is_err());
++    assert!(thread.inject_response_items(vec![injected()]).await.is_err());
++    let (foreign_handle, foreign, params) = label(&test, &host, "label-foreign").await?;
++    let permit = claim_turn(foreign.thread_extension_data(), &params).map_err(anyhow::Error::msg)?.context("permit")?;
++    assert!(test.codex.start_local_label_turn_if_idle(permit, request(&test, &params)).await.is_err());
++    assert_eq!(foreign_handle.status(), LocalCellLabelThreadStatusV1::Unknown);
++    assert!(claim_turn(foreign.thread_extension_data(), &params).is_err());
++    assert_eq!(provider_count(&server).await?, 0);
++    Ok(())
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn label_interrupt_keeps_the_core_seal_and_never_restores_an_input_claim() -> Result<()> {
++    let server = start_mock_server().await;
++    let (test, host) = fixture(&server, false).await?;
++    let (handle, thread, params) = label(&test, &host, "label-interrupt").await?;
++    let permit = claim_turn(thread.thread_extension_data(), &params).map_err(anyhow::Error::msg)?.context("permit")?;
++    thread.submit(Op::Interrupt).await?;
++    assert!(thread.start_local_label_turn_if_idle(permit, request(&test, &params)).await.is_err());
++    assert_eq!(handle.status(), LocalCellLabelThreadStatusV1::Unknown);
++    assert!(handle.marker_installed());
++    assert!(thread.submit(Op::Compact).await.is_err());
++    assert_eq!(provider_count(&server).await?, 0);
++    Ok(())
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn actual_label_tool_response_is_blocked_and_cannot_create_a_second_sampling_round() -> Result<()> {
++    let server = start_mock_server().await;
++    let (test, host) = fixture(&server, false).await?;
++    let (handle, thread, params) = label(&test, &host, "label-tool").await?;
++    let mut completed = ev_completed("tool-response");
++    completed["response"]["end_turn"] = json!(false);
++    let response = mount_sse_once(&server, sse(vec![ev_response_created("tool-response"),
++        ev_function_call("blocked-plan", "update_plan", r#"{"plan":[{"step":"forbidden","status":"in_progress"}]}"#),
++        completed])).await;
++    let turn = submit(&test, &thread, &params).await?;
++    let events = terminal(&thread, &turn).await?;
++    assert_eq!(response.requests().len(), 1);
++    assert_eq!(provider_count(&server).await?, 1);
++    assert!(!events.iter().any(|event| matches!(event, EventMsg::PlanUpdate(_))));
++    assert!(events.iter().any(|event| matches!(event, EventMsg::Error(_))));
++    assert_eq!(handle.status(), LocalCellLabelThreadStatusV1::Unknown);
++    assert!(handle.marker_installed());
++    assert!(claim_turn(thread.thread_extension_data(), &params).is_err());
++    Ok(())
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn actual_stop_hook_continuation_closes_label_without_another_provider_round() -> Result<()> {
++    let server = start_mock_server().await;
++    let (test, host) = fixture(&server, true).await?;
++    let (handle, thread, params) = label(&test, &host, "label-stop-hook").await?;
++    let response = mount_sse_once(&server, sse(vec![ev_response_created("stop-response"), final_answer(), ev_completed("stop-response")])).await;
++    let turn = submit(&test, &thread, &params).await?;
++    let events = terminal(&thread, &turn).await?;
++    assert_eq!(std::fs::read_to_string(test.codex_home_path().join("label_stop_ran"))?, "ran");
++    assert!(events.iter().any(|event| matches!(event, EventMsg::Error(_))));
++    assert_eq!(response.requests().len(), 1);
++    assert_eq!(provider_count(&server).await?, 1);
++    assert_eq!(handle.status(), LocalCellLabelThreadStatusV1::Unknown);
++    assert!(handle.marker_installed());
++    assert!(claim_turn(thread.thread_extension_data(), &params).is_err());
++    Ok(())
++}
+--- /dev/null
++++ b/codex-rs/app-server/src/local_cell_label_turn.rs
+@@ -0,0 +1,68 @@
++//! Exact first-turn input gate for the private label role.
++use std::io::Write;
++use std::sync::atomic::Ordering;
++use codex_app_server_protocol::{TurnStartParams, UserInput};
++use codex_extension_api::ExtensionData;
++use sha2::{Digest, Sha256};
++use super::LabelRole;
++
++pub(crate) fn reject_other_input(data: &ExtensionData) -> Result<(), &'static str> {
++    if data.get::<LabelRole>().is_some() { return Err("label-only thread rejects input mutation"); }
++    Ok(())
++}
++
++/// None is the unchanged ordinary path. A matching label turn atomically
++/// consumes its sole claim. Cancellation or any later error never restores it.
++/// Nonmatching requests cannot consume the legitimate caller's claim.
++pub(crate) fn claim_turn(data: &ExtensionData, params: &TurnStartParams)
++    -> Result<Option<codex_core::local_label_input::LocalLabelInputPermitV1>, &'static str> {
++    let Some(role) = data.get::<LabelRole>() else { return Ok(None); };
++    let fail = "local label turn binding rejected";
++    if role.closed.load(Ordering::Acquire) { return Err(fail); }
++    let binding = role.binding.get().ok_or(fail)?;
++    let session = role.session.get().ok_or(fail)?;
++    if params.client_user_message_id.as_deref() != Some(binding.request_id.as_str())
++        || params.input.len() != 1 || params.additional_context.is_some()
++        || params.responsesapi_client_metadata.is_some()
++        || params.environments.as_ref().is_none_or(|v| !v.is_empty())
++        || params.runtime_workspace_roots.is_some() || params.collaboration_mode.is_some()
++        || params.multi_agent_mode.is_some() || params.personality.is_some()
++        || params.model.as_deref().is_some_and(|m| m != session.model) {
++        return Err(fail);
++    }
++    match &params.input[0] {
++        UserInput::Text { text, text_elements } if text == &binding.canonical_state && text_elements.is_empty() => {}
++        _ => return Err(fail),
++    }
++    if hex(Sha256::digest(binding.canonical_state.as_bytes()).as_slice()) != binding.state_sha256 { return Err(fail); }
++    let schema = params.output_schema.as_ref().ok_or(fail)?;
++    if digest_bounded(schema, 4096)? != binding.action_schema_sha256 { return Err(fail); }
++    // Match the existing Worker's serde_json::to_vec(&TurnStartParams) bytes;
++    // do not convert through Value or change its original FinalUse digest domain.
++    if digest_bounded(params, 32768)? != binding.turn_start_sha256 { return Err(fail); }
++    role.claimed.compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire).map_err(|_| fail)?;
++    let permit = role.input_owner.get().ok_or(fail)?.claim().map_err(|_| fail)?;
++    // A concurrent Close remains fail-closed; the claim remains spent.
++    if role.closed.load(Ordering::Acquire) { return Err(fail); }
++    Ok(Some(permit))
++}
++
++fn digest_bounded(value: &impl serde::Serialize, limit: usize) -> Result<String, &'static str> {
++    struct HashWriter { hash: Sha256, bytes: usize, limit: usize }
++    impl Write for HashWriter {
++        fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
++            let next = self.bytes.checked_add(bytes.len()).filter(|v| *v <= self.limit)
++                .ok_or_else(|| std::io::Error::other("local label serialization bound"))?;
++            self.hash.update(bytes); self.bytes = next; Ok(bytes.len())
++        }
++        fn flush(&mut self) -> std::io::Result<()> { Ok(()) }
++    }
++    let mut writer = HashWriter { hash: Sha256::new(), bytes: 0, limit };
++    serde_json::to_writer(&mut writer, value).map_err(|_| "local label serialization bound")?;
++    Ok(hex(writer.hash.finalize().as_slice()))
++}
++fn hex(bytes: &[u8]) -> String {
++    let mut out = String::with_capacity(bytes.len() * 2);
++    for byte in bytes { use std::fmt::Write; let _ = write!(out, "{byte:02x}"); }
++    out
++}
+--- a/codex-rs/app-server/src/message_processor.rs
++++ b/codex-rs/app-server/src/message_processor.rs
+@@ -403,6 +403,9 @@
+         if let Some(host) = &hepta.ordinary_memory_host {
+             host.bind_thread_manager(&thread_manager);
+         }
++        if let Some(host) = &hepta.local_cell_host {
++            host.bind_thread_manager(&thread_manager, &config);
++        }
+         let models_manager = thread_manager.get_models_manager();
+         let models_refresh_worker =
+             crate::models_refresh_worker::spawn(&models_manager, config.http_client_factory());
+--- a/codex-rs/app-server/src/request_processors/thread_processor.rs
++++ b/codex-rs/app-server/src/request_processors/thread_processor.rs
+@@ -2344,6 +2344,7 @@
+         } = params;
+         let (thread_id, thread) = self.load_thread(&thread_id).await?;
+         ensure_direct_input_allowed(thread.as_ref()).await?;
++        crate::local_cell_host::label::reject_other_input(thread.thread_extension_data()).map_err(invalid_request)?;
+         let config_snapshot = thread.config_snapshot().await;
+         if !matches!(config_snapshot.history_mode, ThreadHistoryMode::Paginated) {
+             return Err(invalid_request(
+@@ -2563,6 +2564,7 @@
+ 
+         let (thread_id, thread) = self.load_thread(&thread_id).await?;
+         ensure_direct_input_allowed(thread.as_ref()).await?;
++        crate::local_cell_host::label::reject_other_input(thread.thread_extension_data()).map_err(invalid_request)?;
+         if matches!(
+             thread.config_snapshot().await.history_mode,
+             ThreadHistoryMode::Paginated
+@@ -2617,6 +2619,7 @@
+ 
+         let (_, thread) = self.load_thread(&thread_id).await?;
+         ensure_direct_input_allowed(thread.as_ref()).await?;
++        crate::local_cell_host::label::reject_other_input(thread.thread_extension_data()).map_err(invalid_request)?;
+         self.submit_core_op(request_id, thread.as_ref(), Op::Compact)
+             .await
+             .map_err(|err| internal_error(format!("failed to start compaction: {err}")))?;
+@@ -2700,6 +2703,7 @@
+ 
+         let (_, thread) = self.load_thread(&thread_id).await?;
+         ensure_direct_input_allowed(thread.as_ref()).await?;
++        crate::local_cell_host::label::reject_other_input(thread.thread_extension_data()).map_err(invalid_request)?;
+ 
+         // `thread/shellCommand` is app-server's local-host shell escape hatch,
+         // not the normal turn-selected shell tool path.
+@@ -2732,6 +2736,7 @@
+             .map_err(|err| invalid_request(format!("invalid Guardian denial event: {err}")))?;
+         let (_, thread) = self.load_thread(&thread_id).await?;
+         ensure_direct_input_allowed(thread.as_ref()).await?;
++        crate::local_cell_host::label::reject_other_input(thread.thread_extension_data()).map_err(invalid_request)?;
+ 
+         self.submit_core_op(
+             request_id,
+--- a/codex-rs/app-server/src/request_processors/turn_processor.rs
++++ b/codex-rs/app-server/src/request_processors/turn_processor.rs
+@@ -482,6 +482,18 @@
+                 })?;
+         self.ensure_direct_input_allowed(&request_id, thread.as_ref())
+             .await?;
++        // Fresh local-label Sessions are created by the embedding host, not by
++        // the public thread/start RPC. Attach this actual connection before the
++        // first provider dispatch; the thread-created broadcast is best effort.
++        let local_label_permit = crate::local_cell_host::label::claim_turn(thread.thread_extension_data(), &params).map_err(invalid_request)?;
++        if local_label_permit.is_some() {
++            match self.ensure_conversation_listener(thread_id, request_id.connection_id, false).await? {
++                EnsureConversationListenerResult::Attached => {}
++                EnsureConversationListenerResult::ConnectionClosed => {
++                    return Err(invalid_request("local label connection closed before dispatch"));
++                }
++            }
++        }
+         if let Err(error) = Self::validate_v2_input_limit(&params.input) {
+             self.track_error_response(
+                 &request_id,
+@@ -549,7 +561,7 @@
+                     .as_ref()
+                     .map(PermissionProfile::from_legacy_sandbox_policy)
+             });
+-        let should_capture_memory_policy = if turn_has_input {
++        let should_capture_memory_policy = if local_label_permit.is_none() && turn_has_input {
+             let config = thread.config().await;
+             let config_snapshot = thread.config_snapshot().await;
+             codex_memories_write::memories_startup_eligible(
+@@ -575,7 +587,14 @@
+ 
+         // Eligible memory startup uses Core's exact admission result. A steered,
+         // queued, recovered, or rejected input must never start detached Memory.
+-        let turn_id = if should_capture_memory_policy {
++        let turn_id = if let Some(permit) = local_label_permit {
++            let submission = thread.start_local_label_turn_if_idle(permit, turn_input_request).await
++                .map_err(|error| internal_error(format!("failed to submit sealed label input: {error}")))?;
++            match submission {
++                TurnInputSubmission::Started { turn_id } => turn_id,
++                other => return Err(internal_error(format!("sealed label input was not started: {other:?}"))),
++            }
++        } else if should_capture_memory_policy {
+             let submission = thread
+                 .start_or_steer_turn_and_capture_memory_policy(turn_input_request)
+                 .await
+@@ -860,6 +879,7 @@
+         params: ThreadSettingsUpdateParams,
+     ) -> Result<ThreadSettingsUpdateResponse, JSONRPCErrorError> {
+         let (_, thread) = self.load_thread(&params.thread_id).await?;
++        crate::local_cell_host::label::reject_other_input(thread.thread_extension_data()).map_err(invalid_request)?;
+         self.ensure_direct_input_allowed(request_id, thread.as_ref())
+             .await?;
+         let cwd = resolve_request_cwd(params.cwd)?;
+@@ -910,6 +930,7 @@
+         params: ThreadInjectItemsParams,
+     ) -> Result<ThreadInjectItemsResponse, JSONRPCErrorError> {
+         let (_, thread) = self.load_thread(&params.thread_id).await?;
++        crate::local_cell_host::label::reject_other_input(thread.thread_extension_data()).map_err(invalid_request)?;
+         self.ensure_direct_input_allowed(request_id, thread.as_ref())
+             .await?;
+ 
+@@ -965,6 +986,7 @@
+             .inspect_err(|error| {
+                 self.track_error_response(request_id, error, /*error_type*/ None);
+             })?;
++        crate::local_cell_host::label::reject_other_input(thread.thread_extension_data()).map_err(invalid_request)?;
+         self.ensure_direct_input_allowed(request_id, thread.as_ref())
+             .await?;
+ 
+@@ -1101,6 +1123,7 @@
+         thread_id: &str,
+     ) -> Result<Option<(ThreadId, Arc<CodexThread>)>, JSONRPCErrorError> {
+         let (thread_id, thread) = self.load_thread(thread_id).await?;
++        crate::local_cell_host::label::reject_other_input(thread.thread_extension_data()).map_err(invalid_request)?;
+         self.ensure_direct_input_allowed(request_id, thread.as_ref())
+             .await?;
+ 
+@@ -1490,6 +1513,7 @@
+         } = params;
+ 
+         let (_, parent_thread) = self.load_thread(&thread_id).await?;
++        crate::local_cell_host::label::reject_other_input(parent_thread.thread_extension_data()).map_err(invalid_request)?;
+         self.ensure_direct_input_allowed(request_id, parent_thread.as_ref())
+             .await?;
+         let (review_request, display_text, target_prompt) =
+@@ -1602,6 +1626,7 @@
+         let (thread_uuid, thread) = self.load_thread(&thread_id).await.inspect_err(|error| {
+             self.track_error_response(request_id, error, /*error_type*/ None);
+         })?;
++        crate::local_cell_host::label::reject_other_input(thread.thread_extension_data()).map_err(invalid_request)?;
+         self.ensure_direct_input_allowed(request_id, thread.as_ref())
+             .await?;
+         if !thread.enabled(Feature::HeptaTurnRecovery) {
+--- a/codex-rs/core/src/codex_thread.rs
++++ b/codex-rs/core/src/codex_thread.rs
+@@ -92,6 +92,9 @@
+     /// Durable recovery authority could not be revoked. The items were not
+     /// enqueued and callers must surface the fatal persistence error.
+     RecoveryRevocation(CodexErr),
++    /// A fresh label Session permanently rejects injected input. Returned items
++    /// must not be routed through an idle fallback or retried on this Session.
++    InputSealed(Vec<ResponseItem>),
+ }
+ 
+ #[derive(Clone, Debug)]
+@@ -264,6 +267,7 @@
+     }
+ 
+     pub async fn submit(&self, op: Op) -> CodexResult<String> {
++        crate::local_label_input::check_protocol(&self.session, &op)?;
+         self.io.submit(op).await
+     }
+ 
+@@ -365,6 +369,7 @@
+         op: Op,
+         trace: Option<W3cTraceContext>,
+     ) -> CodexResult<String> {
++        crate::local_label_input::check_protocol(&self.session, &op)?;
+         self.io
+             .submit_with_trace(
+                 op, trace, /*parent_turn_id*/ None, /*root_turn_id*/ None,
+@@ -410,6 +415,8 @@
+         state: PendingUserMessageAdmissionState,
+         mode: TurnInputMode,
+     ) -> Result<(TurnInputSubmission, Option<AdmittedUserMessage>), UserMessageAdmissionError> {
++        crate::local_label_input::reject_injection(&self.session)
++            .map_err(UserMessageAdmissionError::Admission)?;
+         let client_user_message_id = match &request.input {
+             SubmittedTurnInput::UserInput { client_id, .. } => client_id.clone(),
+             _ => {
+@@ -678,6 +685,7 @@
+     /// The returned epoch must be passed back in [`RecoverTurnRequest`]. Core
+     /// revalidates it atomically when reserving the recovery task.
+     pub async fn recovery_epoch_if_idle(&self, turn_id: &str) -> Option<u64> {
++        if self.session.local_label_input.is_some() { return None; }
+         self.session.recovery_epoch_if_idle(turn_id).await
+     }
+ 
+@@ -689,6 +697,7 @@
+         &self,
+         request: RecoverTurnRequest,
+     ) -> CodexResult<StartIfIdleSubmission> {
++        crate::local_label_input::reject_injection(&self.session)?;
+         if !self.enabled(Feature::HeptaTurnRecovery) {
+             return Err(CodexErr::InvalidRequest(
+                 "turn recovery requires features.hepta_turn_recovery=true".to_string(),
+@@ -734,6 +743,7 @@
+     /// Callers must not transfer ownership until suspension succeeds, which
+     /// requires stopping execution, flushing history, and closing its writer.
+     pub async fn suspend_turn_and_shutdown(&self) -> CodexResult<SuspendTurnOutcome> {
++        crate::local_label_input::reject_injection(&self.session)?;
+         if self.session_source.is_non_root_agent() {
+             return Err(CodexErr::UnsupportedOperation(
+                 "turn suspension requires the owning root thread".to_string(),
+@@ -788,6 +798,7 @@
+         request: TurnInputRequest,
+         mode: TurnInputMode,
+     ) -> CodexResult<TurnInputSubmission> {
++        crate::local_label_input::reject_injection(&self.session)?;
+         if !matches!(mode, TurnInputMode::Steer { .. }) {
+             self.session
+                 .services
+@@ -800,6 +811,7 @@
+ 
+     /// Persist whether this thread is eligible for future memory generation.
+     pub async fn set_thread_memory_mode(&self, mode: ThreadMemoryMode) -> anyhow::Result<()> {
++        crate::local_label_input::reject_injection(&self.session)?;
+         self.session.set_thread_memory_mode(mode).await
+     }
+ 
+@@ -847,6 +859,14 @@
+         &self,
+         settings: CodexThreadSettingsOverrides,
+     ) -> ConstraintResult<()> {
++        if self.session.local_label_input.is_some() {
++            return Err(crate::config::ConstraintError::InvalidValue {
++                field_name: "local_label_input",
++                candidate: "restore_thread_settings".to_owned(),
++                allowed: "only settings from the original sealed turn request".to_owned(),
++                requirement_source: codex_config::RequirementSource::Unknown,
++            });
++        }
+         let updates = self.thread_settings_update(settings).await;
+         self.session.update_settings(updates).await
+     }
+@@ -950,6 +970,9 @@
+         &self,
+         items: Vec<ResponseItem>,
+     ) -> CodexResult<()> {
++        // Reject before constructing/capturing the initial context, not only
++        // at the downstream write that would append the client items.
++        crate::local_label_input::reject_injection(&self.session)?;
+         if items.is_empty() {
+             return Err(CodexErr::InvalidRequest(
+                 "items must not be empty".to_string(),
+--- a/codex-rs/core/src/hook_runtime.rs
++++ b/codex-rs/core/src/hook_runtime.rs
+@@ -714,6 +714,9 @@
+                     // model request to extend, so leave the stale result out.
+                 }
+                 Err(InjectIfRunningError::RecoveryRevocation(err)) => return Err(err),
++                Err(InjectIfRunningError::InputSealed(_)) => {
++                    return Err(crate::local_label_input::close_for_continuation(sess));
++                }
+             }
+         }
+ 
+--- a/codex-rs/core/src/lib.rs
++++ b/codex-rs/core/src/lib.rs
+@@ -81,6 +81,7 @@
+ pub mod exec;
+ pub mod exec_env;
+ pub mod local_cell_step;
++pub use session::local_label_input;
+ mod exec_policy;
+ #[cfg(test)]
+ mod git_info_tests;
+--- /dev/null
++++ b/codex-rs/core/src/local_label_input.rs
+@@ -0,0 +1,231 @@
++//! One exact in-process input for a fresh ephemeral label Session.
++//! This restricts existing input routes; it grants no provider or tool authority.
++
++use std::sync::Arc;
++use std::sync::Mutex;
++use codex_extension_api::ExtensionDataInit;
++use codex_protocol::ThreadId;
++use codex_protocol::error::{CodexErr, Result as CodexResult};
++use codex_protocol::protocol::{Op, Submission};
++use codex_protocol::turn_input::{TurnInput, TurnInputMode, TurnInputRequest, TurnInputSubmission};
++use codex_protocol::user_input::UserInput;
++use tokio::sync::oneshot;
++use tracing::Instrument;
++use crate::CodexThread;
++use crate::session::SessionSubmission;
++use crate::session::new_submission_id;
++use crate::session::session::Session;
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++enum Phase { Prepared, Attached, Claimed, Dispatched, Sampling, Closed }
++
++pub(crate) struct LabelInputSeal {
++    thread_id: ThreadId,
++    client_id: String,
++    text: String,
++    phase: Mutex<Phase>,
++}
++
++// This type is private: reading public ExtensionData cannot recover an issuer.
++struct InitialLabelInput(Arc<LabelInputSeal>);
++
++/// A non-serializable issuer retained only by the host that creates the thread.
++/// It cannot be recovered from a digest, a wire request, or an existing Session.
++pub struct LocalLabelInputOwnerV1(Arc<LabelInputSeal>);
++
++impl std::fmt::Debug for LocalLabelInputOwnerV1 {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { f.write_str("LocalLabelInputOwnerV1") }
++}
++
++/// One move-only input claim. Dropping it never restores another attempt.
++pub struct LocalLabelInputPermitV1 {
++    seal: Arc<LabelInputSeal>,
++    active: bool,
++}
++
++pub(crate) fn rejected() -> CodexErr {
++    CodexErr::InvalidRequest("label-only Session rejects unsealed input".to_owned())
++}
++
++impl LocalLabelInputOwnerV1 {
++    /// Call only while constructing a fresh thread's initial extension data.
++    /// Session::new independently requires New history, ephemeral mode, and this
++    /// exact reserved thread identity before permanently capturing the seal.
++    pub fn install(
++        init: &mut ExtensionDataInit,
++        thread_id: ThreadId,
++        client_id: &str,
++        text: &str,
++    ) -> CodexResult<Self> {
++        if init.get::<InitialLabelInput>().is_some() || client_id.is_empty()
++            || client_id.len() > 128 || !client_id.bytes().all(|v| v.is_ascii_graphic())
++            || text.is_empty() || text.len() > 8192 {
++            return Err(rejected());
++        }
++        let seal = Arc::new(LabelInputSeal { thread_id, client_id: client_id.into(),
++            text: text.into(), phase: Mutex::new(Phase::Prepared) });
++        init.insert(InitialLabelInput(Arc::clone(&seal)));
++        Ok(Self(seal))
++    }
++
++    /// The caller must first validate its complete typed TurnStart contract.
++    /// This capability is only an input restriction, never FinalUse permission.
++    pub fn claim(&self) -> CodexResult<LocalLabelInputPermitV1> {
++        let mut phase = self.0.phase.lock().map_err(|_| rejected())?;
++        if *phase != Phase::Attached { return Err(rejected()); }
++        *phase = Phase::Claimed;
++        Ok(LocalLabelInputPermitV1 { seal: Arc::clone(&self.0), active: true })
++    }
++
++    pub fn close(&self) { self.0.close(); }
++    pub fn is_closed(&self) -> bool {
++        self.0.phase.lock().map_or(true, |v| *v == Phase::Closed)
++    }
++}
++
++impl LabelInputSeal {
++    pub(crate) fn close(&self) { if let Ok(mut phase) = self.phase.lock() { *phase = Phase::Closed; } }
++
++    fn matches_request(&self, request: &TurnInputRequest) -> bool {
++        if !request.additional_context.is_empty() || request.responsesapi_client_metadata.is_some()
++            || request.start.parent_turn_id.is_some() || request.start.root_turn_id.is_some() {
++            return false;
++        }
++        matches!(&request.input, TurnInput::UserInput { content, client_id }
++            if client_id.as_deref() == Some(self.client_id.as_str()) && content.len() == 1
++            && matches!(&content[0], UserInput::Text { text, text_elements }
++                if text == &self.text && text_elements.is_empty()))
++    }
++}
++
++/// Capture before extension callbacks. The retained Session field is not
++/// removable through ExtensionData and is never reconstructed from storage.
++pub(crate) fn capture_initial(
++    init: &ExtensionDataInit,
++    thread_id: ThreadId,
++    is_new: bool,
++    ephemeral: bool,
++) -> CodexResult<Option<Arc<LabelInputSeal>>> {
++    let Some(initial) = init.get::<InitialLabelInput>() else { return Ok(None); };
++    if !is_new || !ephemeral || initial.0.thread_id != thread_id { return Err(rejected()); }
++    let mut phase = initial.0.phase.lock().map_err(|_| rejected())?;
++    if *phase != Phase::Prepared { return Err(rejected()); }
++    *phase = Phase::Attached;
++    Ok(Some(Arc::clone(&initial.0)))
++}
++
++pub(crate) fn check_protocol(session: &Session, op: &Op) -> CodexResult<()> {
++    if let Some(seal) = &session.local_label_input {
++        if !matches!(op, Op::Interrupt | Op::Shutdown) { return Err(rejected()); }
++        // Cancellation remains available, but never leaves a label claim
++        // eligible for later delivery or retries.
++        seal.close();
++    }
++    Ok(())
++}
++
++pub(crate) fn reject_injection(session: &Session) -> CodexResult<()> {
++    if session.local_label_input.is_some() { return Err(rejected()); }
++    Ok(())
++}
++
++/// A logical sampling round, not an HTTP request count. Transport-level retries
++/// inside the unchanged provider client retain their original semantics.
++pub(crate) fn begin_sampling(session: &Session) -> CodexResult<()> {
++    let Some(seal) = &session.local_label_input else { return Ok(()); };
++    let mut phase = seal.phase.lock().map_err(|_| rejected())?;
++    if *phase != Phase::Dispatched { *phase = Phase::Closed; return Err(rejected()); }
++    *phase = Phase::Sampling;
++    Ok(())
++}
++
++pub(crate) fn close_for_continuation(session: &Session) -> CodexErr {
++    if let Some(seal) = &session.local_label_input { seal.close(); }
++    CodexErr::InvalidRequest("label-only Session cannot add a continuation or compact its context".to_owned())
++}
++
++impl LocalLabelInputPermitV1 {
++    fn check(&self, session: &Session, request: &TurnInputRequest) -> CodexResult<()> {
++        let expected = session.local_label_input.as_ref().ok_or_else(rejected)?;
++        if !Arc::ptr_eq(expected, &self.seal) || session.thread_id != self.seal.thread_id
++            || !self.seal.matches_request(request)
++            || *self.seal.phase.lock().map_err(|_| rejected())? != Phase::Claimed {
++            return Err(rejected());
++        }
++        Ok(())
++    }
++
++    fn consume(&mut self, session: &Session, request: &TurnInputRequest) -> CodexResult<()> {
++        self.check(session, request)?;
++        let mut phase = self.seal.phase.lock().map_err(|_| rejected())?;
++        if *phase != Phase::Claimed { return Err(rejected()); }
++        *phase = Phase::Dispatched;
++        self.active = false;
++        Ok(())
++    }
++}
++
++impl Drop for LocalLabelInputPermitV1 {
++    fn drop(&mut self) { if self.active { self.seal.close(); } }
++}
++
++pub(crate) struct LabelInputSubmission {
++    permit: LocalLabelInputPermitV1,
++    submission: Submission,
++}
++
++impl LabelInputSubmission {
++    pub(crate) async fn dispatch(mut self, session: &Arc<Session>) {
++        let span = crate::session::handlers::submission_dispatch_span(&self.submission);
++        let Submission { id, op, .. } = self.submission;
++        let Op::TurnInput { request, mode, reply } = op else { return; };
++        let result = async {
++            if mode != TurnInputMode::StartIfIdle { return Err(rejected()); }
++            self.permit.consume(session, &request)?;
++            Box::pin(crate::session::turn_input::handle(session, *request, mode, id)).await
++        }.instrument(span).await;
++        if !matches!(&result, Ok(TurnInputSubmission::Started { .. })) {
++            self.permit.seal.close();
++        }
++        let _ = reply.send(result);
++    }
++}
++
++impl CodexThread {
++    /// Submits the exact permit through the original Session queue and idle
++    /// admission path. Once enqueued, losing the reply never authorizes retry.
++    pub async fn start_local_label_turn_if_idle(
++        &self,
++        permit: LocalLabelInputPermitV1,
++        mut request: TurnInputRequest,
++    ) -> CodexResult<TurnInputSubmission> {
++        permit.check(&self.session, &request)?;
++        self.session.services.agent_control.ensure_execution_capacity_for_turn_start(self).await?;
++        let (reply, receiver) = oneshot::channel();
++        let trace = request.trace.take().or_else(codex_otel::current_span_w3c_trace_context);
++        self.io.tx_sub.send(SessionSubmission::LocalLabel(LabelInputSubmission {
++            permit,
++            submission: Submission { id: new_submission_id(),
++                op: Op::TurnInput { request: Box::new(request), mode: TurnInputMode::StartIfIdle, reply },
++                trace, parent_turn_id: None, root_turn_id: None },
++        })).await.map_err(|_| CodexErr::InternalAgentDied)?;
++        receiver.await.unwrap_or(Err(CodexErr::InternalAgentDied))
++    }
++
++    pub fn has_local_label_input_seal(&self) -> bool { self.session.local_label_input.is_some() }
++}
++
++/// Reject queued public operations with their original reply mechanism, without
++/// accepting input or changing the role. Interrupt/Shutdown remain available.
++pub(crate) async fn reject_queued(session: &Session, sub: Submission) {
++    use codex_protocol::protocol::{CodexErrorInfo, ErrorEvent, Event, EventMsg};
++    match sub.op {
++        Op::TurnInput { reply, .. } | Op::RecoverTurn { reply, .. } => { let _ = reply.send(Err(rejected())); }
++        Op::SuspendTurnAndShutdown { reply } => { let _ = reply.send(Err(rejected())); }
++        _ => {
++            session.send_event_raw(Event { id: sub.id, msg: EventMsg::Error(ErrorEvent {
++                message: rejected().to_string(), codex_error_info: Some(CodexErrorInfo::Other),
++            }) }).await;
++        }
++    }
++}
+--- a/codex-rs/core/src/session/handlers.rs
++++ b/codex-rs/core/src/session/handlers.rs
+@@ -640,10 +640,19 @@
+         let sub = match submission {
+             super::SessionSubmission::Protocol(sub) => sub,
+             super::SessionSubmission::LocalRead(local) => {
++                if sess.local_label_input.is_some() { drop(local); continue; }
+                 Box::pin(local.dispatch(&sess)).await;
+                 continue;
+             }
++            super::SessionSubmission::LocalLabel(label) => {
++                Box::pin(label.dispatch(&sess)).await;
++                continue;
++            }
+         };
++        if crate::local_label_input::check_protocol(&sess, &sub.op).is_err() {
++            crate::local_label_input::reject_queued(&sess, sub).await;
++            continue;
++        }
+         debug!(?sub, "Submission");
+         let dispatch_span = submission_dispatch_span(&sub);
+         let should_exit = async {
+--- a/codex-rs/core/src/session/inject.rs
++++ b/codex-rs/core/src/session/inject.rs
+@@ -27,6 +27,7 @@
+         parent_turn_id: Option<String>,
+         root_turn_id: Option<String>,
+     ) -> CodexResult<()> {
++        crate::local_label_input::reject_injection(self)?;
+         if !self.enabled(Feature::HeptaTurnRecovery) {
+             let active = self.active_turn.lock().await;
+             if self.shutdown_started()
+@@ -98,6 +99,7 @@
+         &self,
+         input: Vec<ResponseItem>,
+     ) -> Result<(), InjectIfRunningError> {
++        if self.local_label_input.is_some() { return Err(InjectIfRunningError::InputSealed(input)); }
+         let mut active = self.active_turn.lock().await;
+         match active.as_mut() {
+             Some(active_turn) => {
+@@ -144,6 +146,7 @@
+         items: Vec<ResponseItem>,
+         turn_context: &TurnContext,
+     ) -> CodexResult<()> {
++        crate::local_label_input::reject_injection(self)?;
+         let items = items
+             .into_iter()
+             .map(|item| self.annotate_client_response_item(item))
+@@ -306,6 +309,10 @@
+         items: Vec<ResponseItem>,
+         current_turn_context: Option<&TurnContext>,
+     ) -> Option<Vec<ResponseItem>> {
++        if self.local_label_input.is_some() {
++            tracing::debug!("label-only Session rejected implicit context injection");
++            return None;
++        }
+         let items = match self.inject_if_running(items).await {
+             Ok(()) => return None,
+             Err(InjectIfRunningError::NoActiveTurn(items)) => items,
+@@ -313,6 +320,7 @@
+                 tracing::error!(%err, "failed to revoke turn recovery before injecting context");
+                 return None;
+             }
++            Err(InjectIfRunningError::InputSealed(_)) => return None,
+         };
+         if self.has_pending_task_terminalization() && !self.shutdown_started() {
+             return Some(items);
+@@ -439,6 +447,7 @@
+                             panic!("test turn should still be active")
+                         }
+                         InjectIfRunningError::RecoveryRevocation(err) => err,
++                        InjectIfRunningError::InputSealed(_) => crate::local_label_input::rejected(),
+                     })
+             }
+             InjectionPath::Client => {
+--- a/codex-rs/core/src/session/input_queue.rs
++++ b/codex-rs/core/src/session/input_queue.rs
+@@ -75,6 +75,7 @@
+ 
+ /// Session-scoped pending input storage and active-turn mailbox delivery coordination.
+ pub(crate) struct InputQueue {
++    sealed_label: bool,
+     activity_tx: watch::Sender<InputQueueActivity>,
+     mailbox_pending_mails: Mutex<VecDeque<PendingMailboxCommunication>>,
+ }
+@@ -90,9 +91,15 @@
+     pub(crate) fn new() -> Self {
+         let (activity_tx, _) = watch::channel(InputQueueActivity::Mailbox);
+         Self {
++            sealed_label: false,
+             activity_tx,
+             mailbox_pending_mails: Mutex::new(VecDeque::new()),
+         }
++    }
++
++    /// No mailbox or pending injection can become an implicit second label turn.
++    pub(crate) fn sealed_label() -> Self {
++        Self { sealed_label: true, ..Self::new() }
+     }
+ 
+     pub(crate) async fn subscribe_activity(
+@@ -124,6 +131,7 @@
+         parent_turn_id: Option<String>,
+         root_turn_id: Option<String>,
+     ) {
++        if self.sealed_label { return; }
+         self.mailbox_pending_mails
+             .lock()
+             .await
+@@ -259,6 +267,7 @@
+         turn_state: &Mutex<TurnState>,
+         input: Vec<TurnInput>,
+     ) {
++        if self.sealed_label { return; }
+         {
+             let mut turn_state = turn_state.lock().await;
+             turn_state.pending_input.items.extend(input);
+@@ -272,6 +281,7 @@
+         turn_state: &Mutex<TurnState>,
+         input: Vec<TurnInput>,
+     ) {
++        if self.sealed_label { return; }
+         turn_state.lock().await.pending_input.items.extend(input);
+     }
+ 
+--- a/codex-rs/core/src/session/mod.rs
++++ b/codex-rs/core/src/session/mod.rs
+@@ -220,6 +220,8 @@
+ mod handlers;
+ mod inject;
+ mod input_queue;
++#[path = "../local_label_input.rs"]
++pub mod local_label_input;
+ mod mcp;
+ mod mcp_prewarm;
+ mod mcp_refresh;
+@@ -382,12 +384,13 @@
+ pub(crate) enum SessionSubmission {
+     Protocol(Submission),
+     LocalRead(crate::local_cell_step::LocalStepSubmission),
++    LocalLabel(crate::local_label_input::LabelInputSubmission),
+ }
+ 
+ impl std::fmt::Debug for SessionSubmission {
+     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+         // Do not disclose submitted text, tool arguments, or captured output.
+-        f.write_str(match self { Self::Protocol(_) => "ProtocolSubmission", Self::LocalRead(_) => "LocalReadSubmission" })
++        f.write_str(match self { Self::Protocol(_) => "ProtocolSubmission", Self::LocalRead(_) => "LocalReadSubmission", Self::LocalLabel(_) => "LocalLabelSubmission" })
+     }
+ }
+ 
+@@ -1997,6 +2000,12 @@
+     }
+ 
+     pub(crate) async fn refresh_runtime_config(&self, next_config: Config) {
++        if let Some(seal) = &self.local_label_input {
++            // This legacy notification has no error reply. Keep the fixed
++            // configuration and invalidate delivery of the pending label.
++            seal.close();
++            return;
++        }
+         // Refresh only the user layer from the incoming snapshot. Preserve thread-local
+         // layers such as request/session overrides that were present when this session
+         // was created.
+@@ -2054,6 +2063,10 @@
+     }
+ 
+     pub(crate) async fn refresh_mcp_config(&self, next_config: Config) {
++        if let Some(seal) = &self.local_label_input {
++            seal.close();
++            return;
++        }
+         let mut state = self.state.lock().await;
+         let mut config = (*state.session_configuration.original_config_do_not_use).clone();
+         config.config_layer_stack = next_config
+--- a/codex-rs/core/src/session/session.rs
++++ b/codex-rs/core/src/session/session.rs
+@@ -59,6 +59,9 @@
+ /// A session has at most 1 running task at a time, and can be interrupted by user input.
+ pub(crate) struct Session {
+     pub(crate) thread_id: ThreadId,
++    /// Captured from fresh initial data before lifecycle callbacks; removing
++    /// extension data cannot remove this input restriction.
++    pub(crate) local_label_input: Option<Arc<crate::local_label_input::LabelInputSeal>>,
+     pub(crate) installation_id: String,
+     pub(super) tx_event: Sender<Event>,
+     pub(super) agent_status: watch::Sender<AgentStatus>,
+@@ -838,6 +841,9 @@
+                 ));
+             }
+         };
++        let local_label_input = crate::local_label_input::capture_initial(
++            &thread_extension_init, thread_id, matches!(&initial_history, InitialHistory::New), config.ephemeral,
++        )?;
+         let resumed_session_id = match &initial_history {
+             InitialHistory::Resumed(resumed) => {
+                 resumed.history.iter().find_map(|item| match item {
+@@ -1549,8 +1555,14 @@
+                 turn_environments: Arc::clone(&turn_environments),
+             };
+             let (mcp_prewarm_tx, mcp_prewarm_rx) = async_channel::bounded(1);
++            let input_queue = if local_label_input.is_some() {
++                InputQueue::sealed_label()
++            } else {
++                InputQueue::new()
++            };
+             let sess = Arc::new(Session {
+                 thread_id,
++                local_label_input,
+                 installation_id,
+                 tx_event: tx_event.clone(),
+                 agent_status,
+@@ -1578,7 +1590,7 @@
+                 #[cfg(test)]
+                 rollout_persistence_faults: Mutex::new(std::collections::VecDeque::new()),
+                 async_hook_results,
+-                input_queue: InputQueue::new(),
++                input_queue,
+                 pending_user_message_admissions: Default::default(),
+                 guardian_review_session: GuardianReviewSessionManager::default(),
+                 services,
+--- a/codex-rs/core/src/session/tests.rs
++++ b/codex-rs/core/src/session/tests.rs
+@@ -6855,6 +6855,7 @@
+ 
+     let session = Session {
+         thread_id,
++        local_label_input: None,
+         installation_id: "11111111-1111-4111-8111-111111111111".to_string(),
+         tx_event,
+         agent_status: agent_status_tx,
+@@ -9082,6 +9083,7 @@
+ 
+     let session = Arc::new(Session {
+         thread_id,
++        local_label_input: None,
+         installation_id: "11111111-1111-4111-8111-111111111111".to_string(),
+         tx_event,
+         agent_status: agent_status_tx,
+--- a/codex-rs/core/src/session/turn.rs
++++ b/codex-rs/core/src/session/turn.rs
+@@ -636,6 +636,9 @@
+                     needs_follow_up: model_needs_follow_up,
+                     last_agent_message: sampling_request_last_agent_message,
+                 } = sampling_request_output;
++                if model_needs_follow_up && sess.local_label_input.is_some() {
++                    return Err(crate::local_label_input::close_for_continuation(&sess));
++                }
+                 if model_needs_follow_up {
+                     sess.input_queue
+                         .accept_mailbox_delivery_for_current_turn(
+@@ -661,6 +664,9 @@
+                 .instrument(trace_span!("run_turn.collect_post_sampling_state"))
+                 .await;
+                 let needs_follow_up = model_needs_follow_up || has_pending_input;
++                if needs_follow_up && sess.local_label_input.is_some() {
++                    return Err(crate::local_label_input::close_for_continuation(&sess));
++                }
+                 let token_limit_reached = token_status.token_limit_reached;
+ 
+                 trace!(
+@@ -748,6 +754,10 @@
+                         last_agent_message.clone(),
+                     )
+                     .await;
++                    if sess.local_label_input.is_some()
++                        && (stop_outcome.should_block || !stop_outcome.continuation_fragments.is_empty()) {
++                        return Err(crate::local_label_input::close_for_continuation(&sess));
++                    }
+                     if stop_outcome.should_block {
+                         if let Some(hook_prompt_message) =
+                             build_hook_prompt_message(&stop_outcome.continuation_fragments)
+@@ -1499,6 +1509,9 @@
+     reason: CompactionReason,
+     phase: CompactionPhase,
+ ) -> BoxFuture<'a, CodexResult<()>> {
++    if sess.local_label_input.is_some() {
++        return futures::future::ready(Err(crate::local_label_input::close_for_continuation(sess))).boxed();
++    }
+     if hepta_turn_recovery_blocks_auto_compact(
+         step_context
+             .turn
+@@ -1755,6 +1768,7 @@
+     recovery_dispatch_arm: Option<Arc<RecoveryDispatchArm>>,
+     cancellation_token: CancellationToken,
+ ) -> CodexResult<(SamplingRequestResult, Vec<ResponseItem>)> {
++    crate::local_label_input::begin_sampling(&sess)?;
+     let turn_context = Arc::clone(&step_context.turn);
+     let base_instructions = sess.get_base_instructions().await;
+ 
+@@ -1845,6 +1859,13 @@
+ 
+         if original_input.is_none() {
+             original_input = Some(prompt.input);
++        }
++
++        // This is the logical response-stream retry loop, which can rebuild
++        // prompt history. It is distinct from lower-level HTTP transport retries.
++        if sess.local_label_input.is_some() {
++            let _ = crate::local_label_input::close_for_continuation(&sess);
++            return Err(err);
+         }
+ 
+         if !err.is_retryable() {
+--- a/codex-rs/core/src/tasks/mod.rs
++++ b/codex-rs/core/src/tasks/mod.rs
+@@ -2127,6 +2127,8 @@
+         input: Vec<TurnInput>,
+         task: T,
+     ) -> CodexResult<()> {
++        // Reject before aborting any legitimate in-flight label task.
++        crate::local_label_input::reject_injection(self)?;
+         if self.shutdown_started() {
+             return Err(CodexErr::InvalidRequest(
+                 "cannot start a task while the session is shutting down".to_string(),
+@@ -2731,6 +2733,9 @@
+         sub_id: String,
+         terminalization_owner: Option<Arc<()>>,
+     ) {
++        // The private input permit is the only source of a label turn. Mailbox
++        // wakeups and durable-sleep continuations cannot mint another permit.
++        if self.local_label_input.is_some() { return; }
+         if self.shutdown_started()
+             || self.has_pending_admission_fence_except(terminalization_owner.as_ref())
+         {
+--- a/codex-rs/core/src/tools/code_mode/delegate.rs
++++ b/codex-rs/core/src/tools/code_mode/delegate.rs
+@@ -320,6 +320,9 @@
+             Err(crate::codex_thread::InjectIfRunningError::RecoveryRevocation(err)) => Err(
+                 format!("failed to inject exec notify message for cell {cell_id}: {err}"),
+             ),
+-        }
+-    }
+-}
++            Err(crate::codex_thread::InjectIfRunningError::InputSealed(_)) => Err(format!(
++                "failed to inject exec notify message for cell {cell_id}: label input is sealed"
++            )),
++        }
++    }
++}
+--- a/codex-rs/hepta-agent-protocol/src/lib.rs
++++ b/codex-rs/hepta-agent-protocol/src/lib.rs
+@@ -6,6 +6,8 @@
+ mod capabilities;
+ mod evidence;
+ mod ordinary_memory;
++mod local_cell;
++pub use local_cell::*;
+ pub use ordinary_memory::MAX_ORDINARY_MEMORY_QUERY_BYTES;
+ pub use ordinary_memory::ORDINARY_MEMORY_CONTROL_CAPABILITY;
+ pub use ordinary_memory::OrdinaryMemoryControlV1;
+@@ -585,6 +587,7 @@
+ #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+ #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+ pub enum AgentdMethod {
++    LocalCell { request: LocalCellControlV1 },
+     OrdinaryMemory {
+         request: OrdinaryMemoryControlV1,
+     },
+@@ -757,6 +760,7 @@
+ #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+ #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+ pub enum AgentdPayload {
++    LocalCell(LocalCellResponseV1),
+     OrdinaryMemory(OrdinaryMemoryResponseV1),
+     Capabilities(AgentdCapabilitySet),
+     Health(HealthSnapshot),
+--- /dev/null
++++ b/codex-rs/hepta-agent-protocol/src/local_cell.rs
+@@ -0,0 +1,157 @@
++//! Local-operator data protocol. No wire value is a tool/provider/training grant.
++
++use std::path::PathBuf;
++use codex_hepta_contracts::Sha256Digest;
++use serde::{Deserialize, Serialize};
++
++pub const LOCAL_CELL_CONTROL_CAPABILITY_V1: &str = "local.cell.read-recovery.v1";
++pub const MAX_LOCAL_CELL_HEAD_BYTES_V1: usize = 16 * 1024;
++
++#[derive(Clone, Copy, Debug, Deserialize, Serialize, Eq, PartialEq)]
++#[serde(rename_all = "snake_case")]
++pub enum LocalCellFileV1 { Primary, Backup }
++
++#[derive(Clone, Debug, Deserialize, Serialize, Eq, PartialEq)]
++#[serde(deny_unknown_fields)]
++pub struct LocalCellSelectionV1 {
++    /// Client-chosen exact query key, not an authorization or a retry permit.
++    pub selection_id: Sha256Digest,
++    pub thread_id: String,
++    pub cwd: PathBuf,
++    pub preferred: LocalCellFileV1,
++    /// Complete canonical CellHeadArtifactV1 JSON, not a bare CellHeadV1.
++    pub head_json: String,
++}
++
++/// Bound only after the host has reserved a fresh thread identifier. The caller
++/// hashes its actual later TurnStart payload, not an invented provider response.
++#[derive(Clone, Debug, Deserialize, Serialize, Eq, PartialEq)]
++#[serde(deny_unknown_fields)]
++pub struct LocalCellTeacherBindingV1 {
++    pub request_id: String,
++    pub state_sha256: Sha256Digest,
++    /// SHA256 of serde_json::to_vec(&TurnStartParams), without JSON-RPC framing.
++    /// The host checks these typed bytes before consuming its one-use claim.
++    pub turn_start_sha256: Sha256Digest,
++    /// SHA256 of serde_json::to_vec(&the_actual_output_schema_Value).
++    pub action_schema_sha256: Sha256Digest,
++}
++
++#[derive(Clone, Debug, Deserialize, Serialize, Eq, PartialEq)]
++#[serde(tag = "operation", rename_all = "snake_case", deny_unknown_fields)]
++pub enum LocalCellControlV1 {
++    Select { selection: LocalCellSelectionV1 },
++    Step { selection_id: Sha256Digest, expected_version: u8 },
++    Query { selection_id: Sha256Digest },
++    Cancel { selection_id: Sha256Digest },
++    ReserveLabel { selection_id: Sha256Digest, expected_version: u8, label_id: Sha256Digest },
++    /// Starts only the fresh thread already reserved by ReserveLabel. Never
++    /// attaches a marker to an existing thread and never dispatches a provider.
++    BindLabelThread { selection_id: Sha256Digest, label_id: Sha256Digest, binding: LocalCellTeacherBindingV1 },
++    ReadLabelCut { selection_id: Sha256Digest, label_id: Sha256Digest },
++    CloseLabel { selection_id: Sha256Digest, label_id: Sha256Digest },
++}
++
++impl LocalCellControlV1 {
++    pub fn validate(&self) -> Result<(), &'static str> {
++        match self {
++            Self::Select { selection } => {
++                if selection.thread_id.is_empty() || selection.thread_id.len() > 128
++                    || !selection.cwd.is_absolute()
++                    || selection.cwd.as_os_str().len() > 4096
++                    || selection.head_json.is_empty() || selection.head_json.len() > MAX_LOCAL_CELL_HEAD_BYTES_V1 {
++                    return Err("local Cell selection bounds");
++                }
++            }
++            Self::Step { expected_version, .. } | Self::ReserveLabel { expected_version, .. } => {
++                if *expected_version > 2 { return Err("local Cell state version"); }
++            }
++            Self::BindLabelThread { binding, .. } => {
++                if binding.request_id.is_empty() || binding.request_id.len() > 128
++                    || !binding.request_id.bytes().all(|b| b.is_ascii_graphic()) {
++                    return Err("local Cell teacher request identity");
++                }
++            }
++            _ => {}
++        }
++        Ok(())
++    }
++}
++
++#[derive(Clone, Copy, Debug, Deserialize, Serialize, Eq, PartialEq)]
++#[serde(rename_all = "snake_case")]
++pub enum LocalCellPhaseV1 { Ready, Submitted, Running, Observed, Stopped, Declined, Unknown, Cancelled }
++
++#[derive(Clone, Debug, Deserialize, Serialize, Eq, PartialEq)]
++#[serde(deny_unknown_fields)]
++pub struct LocalCellExecutionV1 {
++    pub thread_id: String,
++    pub turn_id: String,
++    pub attempt_id: String,
++    pub action: LocalCellFileV1,
++    pub exit_code: i32,
++    pub raw_sha256: Sha256Digest,
++    pub view_sha256: Sha256Digest,
++}
++
++#[derive(Clone, Copy, Debug, Deserialize, Serialize, Eq, PartialEq)]
++#[serde(rename_all = "snake_case")]
++pub enum LocalCellLabelPhaseV1 { Reserved, Submitted, ThreadReady, Unknown, Closed }
++
++/// Historical startup facts. Marker presence is rechecked on the live same-Arc
++/// Session for ThreadReady; none of these fields is a provider authorization.
++#[derive(Clone, Debug, Deserialize, Serialize, Eq, PartialEq)]
++#[serde(deny_unknown_fields)]
++pub struct LocalCellLabelSessionV1 {
++    pub session_id: String,
++    pub model: String,
++    pub model_provider: String,
++    pub marker_installed: bool,
++}
++
++#[derive(Clone, Debug, Deserialize, Serialize, Eq, PartialEq)]
++#[serde(deny_unknown_fields)]
++pub struct LocalCellLabelV1 {
++    pub label_id: Sha256Digest,
++    pub state_version: u8,
++    pub state_sha256: Sha256Digest,
++    pub canonical_state: String,
++    pub execution: LocalCellExecutionV1,
++    /// Complete canonical CellHeadArtifactV1 JSON for the immutable selected
++    /// parent; neither a ModelUpdate nor adoption grant.
++    pub head_json: String,
++    pub feature_schema_digest: String,
++    pub feature_space_digest: String,
++    pub ordered_actions: Vec<String>,
++    pub fresh_thread_id: String,
++    pub session: Option<LocalCellLabelSessionV1>,
++    pub phase: LocalCellLabelPhaseV1,
++    pub binding: Option<LocalCellTeacherBindingV1>,
++}
++
++#[derive(Clone, Debug, Deserialize, Serialize, Eq, PartialEq)]
++#[serde(deny_unknown_fields)]
++pub struct LocalCellSnapshotV1 {
++    pub selection_id: Sha256Digest,
++    pub student_thread_id: String,
++    pub selection_generation: u64,
++    /// A read cut, never a continuing authorization or a cross-owner transaction.
++    pub current: bool,
++    pub state_version: u8,
++    pub phase: LocalCellPhaseV1,
++    pub canonical_state: String,
++    pub state_sha256: Sha256Digest,
++    pub execution: Option<LocalCellExecutionV1>,
++    pub label: Option<LocalCellLabelV1>,
++}
++
++#[derive(Clone, Copy, Debug, Deserialize, Serialize, Eq, PartialEq)]
++#[serde(rename_all = "snake_case")]
++pub enum LocalCellRefusalV1 { Unavailable, Invalid, Capacity, NotCurrent, NotFound, Conflict, NotObserved, LabelPending }
++
++#[derive(Clone, Debug, Deserialize, Serialize, Eq, PartialEq)]
++#[serde(tag = "outcome", rename_all = "snake_case", deny_unknown_fields)]
++pub enum LocalCellResponseV1 {
++    Snapshot { snapshot: LocalCellSnapshotV1 },
++    Refused { reason: LocalCellRefusalV1 },
++}
+--- a/codex-rs/hepta-agentd/src/app_runtime.rs
++++ b/codex-rs/hepta-agentd/src/app_runtime.rs
+@@ -143,6 +143,7 @@
+             .map_err(|_| std::io::Error::other("ordinary observation owner already installed"))?;
+         options.hepta_ordinary_memory_host = Some(host);
+     }
++    options.hepta_local_cell_host = state.local_cell.get().map(|owner| Arc::clone(&owner.host));
+     Ok(options)
+ }
+ 
+--- a/codex-rs/hepta-agentd/src/client.rs
++++ b/codex-rs/hepta-agentd/src/client.rs
+@@ -1,6 +1,8 @@
+ use std::path::PathBuf;
+ #[path = "client_ordinary_memory.rs"]
+ mod ordinary_memory;
++#[path = "client_local_cell.rs"]
++pub(crate) mod local_cell;
+ use std::sync::atomic::AtomicU64;
+ use std::sync::atomic::Ordering;
+ use std::time::Duration;
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/client_local_cell.rs
+@@ -0,0 +1,191 @@
++//! Capsules are made only after the real bounded Agentd response checks. Their
++//! authority is local transport provenance, not a remote execution attestation,
++//! provider-send permit, Replay grant, or ModelUpdate authorization.
++
++use std::sync::{Arc, OnceLock};
++use codex_hepta_agent_protocol::*;
++use codex_hepta_contracts::{AgentId, Sha256Digest};
++use codex_hepta_neuron::{LocalReadStateKindV1, LocalReadStateTextV1};
++use super::AgentdClient;
++use crate::AgentdError;
++
++struct Source {
++    agent_id: AgentId,
++    generation: u64,
++    selection_id: Sha256Digest,
++    label: LocalCellLabelV1,
++    submitted_binding: OnceLock<LocalCellTeacherBindingV1>,
++}
++
++/// No Deserialize and no public constructor. Clones share the one local bind
++/// claim. The actual Agentd owner independently enforces its one startup.
++#[derive(Clone)]
++pub struct LocalLabelSourceV1(Arc<Source>);
++
++impl LocalLabelSourceV1 {
++    pub fn agent_id(&self) -> &AgentId { &self.0.agent_id }
++    pub fn selection_generation(&self) -> u64 { self.0.generation }
++    pub fn selection_id(&self) -> &Sha256Digest { &self.0.selection_id }
++    pub fn label_id(&self) -> &Sha256Digest { &self.0.label.label_id }
++    pub fn state_version(&self) -> u8 { self.0.label.state_version }
++    pub fn canonical_state(&self) -> &str { &self.0.label.canonical_state }
++    pub fn state_sha256(&self) -> &Sha256Digest { &self.0.label.state_sha256 }
++    pub fn fresh_thread_id(&self) -> &str { &self.0.label.fresh_thread_id }
++    pub fn execution(&self) -> &LocalCellExecutionV1 { &self.0.label.execution }
++    pub fn head_json(&self) -> &str { &self.0.label.head_json }
++    pub fn feature_schema_digest(&self) -> &str { &self.0.label.feature_schema_digest }
++    pub fn feature_space_digest(&self) -> &str { &self.0.label.feature_space_digest }
++    pub fn ordered_actions(&self) -> &[String] { &self.0.label.ordered_actions }
++}
++
++/// A historical response and a current read cut. It never permits a second
++/// physical teacher request after an unknown ACK or a lost Worker waiter.
++pub struct LocalLabelThreadCutV1 {
++    source: LocalLabelSourceV1,
++    current: bool,
++    phase: LocalCellLabelPhaseV1,
++    binding: Option<LocalCellTeacherBindingV1>,
++    session: Option<LocalCellLabelSessionV1>,
++}
++impl LocalLabelThreadCutV1 {
++    pub fn source(&self) -> &LocalLabelSourceV1 { &self.source }
++    pub fn current(&self) -> bool { self.current }
++    pub fn phase(&self) -> LocalCellLabelPhaseV1 { self.phase }
++    pub fn binding(&self) -> Option<&LocalCellTeacherBindingV1> { self.binding.as_ref() }
++    pub fn session(&self) -> Option<&LocalCellLabelSessionV1> { self.session.as_ref() }
++}
++
++fn invalid() -> AgentdError { AgentdError::Protocol("local Cell source binding".into()) }
++
++impl AgentdClient {
++    pub async fn local_cell_control(&self, request: LocalCellControlV1) -> Result<LocalCellSnapshotV1, AgentdError> {
++        request.validate().map_err(|e| AgentdError::Invalid(e.into()))?;
++        let response = self.send(AgentdRequest {
++            schema_version: AGENTD_CONTROL_SCHEMA_VERSION, request_id: self.request_id(),
++            spawn_generation: self.spawn_generation, method: AgentdMethod::LocalCell { request },
++        }).await?;
++        match response.payload {
++            AgentdPayload::LocalCell(LocalCellResponseV1::Snapshot { snapshot }) => Ok(snapshot),
++            AgentdPayload::LocalCell(LocalCellResponseV1::Refused { reason }) =>
++                Err(AgentdError::Protocol(format!("local Cell refused: {reason:?}"))),
++            other => super::unexpected(other),
++        }
++    }
++
++    pub async fn reserve_local_state_label(&self, selection_id: Sha256Digest, expected_version: u8,
++        label_id: Sha256Digest) -> Result<LocalLabelSourceV1, AgentdError> {
++        let snapshot = self.local_cell_control(LocalCellControlV1::ReserveLabel {
++            selection_id: selection_id.clone(), expected_version, label_id: label_id.clone(),
++        }).await?;
++        self.source_from_response(snapshot, &selection_id, &label_id)
++    }
++
++    /// Query-only recovery of an existing reservation. It does not reserve a
++    /// second label, start a Session, or retry any provider/tool operation.
++    pub async fn query_local_state_label(&self, selection_id: Sha256Digest, label_id: Sha256Digest)
++        -> Result<LocalLabelSourceV1, AgentdError> {
++        let snapshot = self.local_cell_control(LocalCellControlV1::ReadLabelCut {
++            selection_id: selection_id.clone(), label_id: label_id.clone(),
++        }).await?;
++        self.source_from_response(snapshot, &selection_id, &label_id)
++    }
++
++    fn source_from_response(&self, snapshot: LocalCellSnapshotV1, selection_id: &Sha256Digest,
++        label_id: &Sha256Digest) -> Result<LocalLabelSourceV1, AgentdError> {
++        if snapshot.selection_id != *selection_id || snapshot.selection_generation != self.spawn_generation
++            || !snapshot.current { return Err(invalid()); }
++        let label = snapshot.label.ok_or_else(invalid)?;
++        validate_session(&label)?;
++        let state = LocalReadStateTextV1::from_canonical_text(&label.canonical_state).map_err(|_| invalid())?;
++        if label.label_id != *label_id || label.state_version == 0 || label.state_version > 2
++            || label.state_version != snapshot.state_version
++            || label.state_sha256 != Sha256Digest::for_bytes(label.canonical_state.as_bytes())
++            || label.state_sha256 != snapshot.state_sha256 || label.canonical_state != snapshot.canonical_state
++            || state.kind() != LocalReadStateKindV1::Observed
++            || label.execution.thread_id != snapshot.student_thread_id
++            || snapshot.execution.as_ref() != Some(&label.execution)
++            || label.fresh_thread_id.is_empty() || label.fresh_thread_id.len() > 128
++            || codex_protocol::ThreadId::from_string(&label.fresh_thread_id).is_err()
++            || label.head_json.len() > MAX_LOCAL_CELL_HEAD_BYTES_V1
++            || label.ordered_actions != ["read_primary", "read_backup", "stop"]
++            || label.feature_schema_digest != codex_hepta_neuron::local_read_state_feature_schema_digest_v1().to_string()
++            || label.feature_space_digest != codex_hepta_neuron::local_read_state_feature_space_digest_v1().to_string()
++            || !matches!(label.phase, LocalCellLabelPhaseV1::Reserved | LocalCellLabelPhaseV1::Submitted | LocalCellLabelPhaseV1::ThreadReady) {
++            return Err(invalid());
++        }
++        let submitted_binding = OnceLock::new();
++        if let Some(binding) = label.binding.clone() { let _ = submitted_binding.set(binding); }
++        Ok(LocalLabelSourceV1(Arc::new(Source { agent_id: self.expected_agent_id.clone(),
++            generation: snapshot.selection_generation, selection_id: selection_id.clone(), label, submitted_binding })))
++    }
++
++    fn check_source(&self, source: &LocalLabelSourceV1) -> Result<(), AgentdError> {
++        if source.agent_id() != &self.expected_agent_id || source.selection_generation() != self.spawn_generation {
++            return Err(invalid());
++        }
++        Ok(())
++    }
++
++    pub async fn bind_local_state_label(&self, source: &LocalLabelSourceV1, binding: LocalCellTeacherBindingV1)
++        -> Result<LocalLabelThreadCutV1, AgentdError> {
++        self.check_source(source)?;
++        if binding.state_sha256 != *source.state_sha256() { return Err(invalid()); }
++        let request = LocalCellControlV1::BindLabelThread { selection_id: source.selection_id().clone(),
++            label_id: source.label_id().clone(), binding: binding.clone() };
++        request.validate().map_err(|_| invalid())?;
++        source.0.submitted_binding.set(binding).map_err(|_| AgentdError::Protocol("label bind already claimed; query only".into()))?;
++        let snapshot = self.local_cell_control(request).await?;
++        self.cut_from_response(source, snapshot)
++    }
++
++    pub async fn read_local_state_label(&self, source: &LocalLabelSourceV1) -> Result<LocalLabelThreadCutV1, AgentdError> {
++        self.check_source(source)?;
++        let snapshot = self.local_cell_control(LocalCellControlV1::ReadLabelCut {
++            selection_id: source.selection_id().clone(), label_id: source.label_id().clone(),
++        }).await?;
++        self.cut_from_response(source, snapshot)
++    }
++
++    pub async fn close_local_state_label(&self, source: &LocalLabelSourceV1) -> Result<LocalLabelThreadCutV1, AgentdError> {
++        self.check_source(source)?;
++        let snapshot = self.local_cell_control(LocalCellControlV1::CloseLabel {
++            selection_id: source.selection_id().clone(), label_id: source.label_id().clone(),
++        }).await?;
++        self.cut_from_response(source, snapshot)
++    }
++
++    fn cut_from_response(&self, source: &LocalLabelSourceV1, snapshot: LocalCellSnapshotV1)
++        -> Result<LocalLabelThreadCutV1, AgentdError> {
++        let label = snapshot.label.ok_or_else(invalid)?;
++        validate_session(&label)?;
++        if snapshot.selection_id != *source.selection_id() || snapshot.selection_generation != source.selection_generation()
++            || label.label_id != *source.label_id() || label.state_version != source.state_version()
++            || label.state_sha256 != *source.state_sha256() || label.canonical_state != source.canonical_state()
++            || label.fresh_thread_id != source.fresh_thread_id() || label.head_json != source.head_json()
++            || label.execution != *source.execution()
++            || label.feature_schema_digest != source.feature_schema_digest()
++            || label.feature_space_digest != source.feature_space_digest()
++            || label.ordered_actions != source.ordered_actions()
++            || (snapshot.current && (snapshot.state_version != source.state_version()
++                || snapshot.state_sha256 != *source.state_sha256()
++                || snapshot.canonical_state != source.canonical_state()
++                || snapshot.execution.as_ref() != Some(source.execution())))
++            || (label.binding.as_ref() != source.0.submitted_binding.get()
++                && source.0.submitted_binding.get().is_some()) { return Err(invalid()); }
++        Ok(LocalLabelThreadCutV1 { source: source.clone(), current: snapshot.current,
++            phase: label.phase, binding: label.binding, session: label.session })
++    }
++}
++
++fn validate_session(label: &LocalCellLabelV1) -> Result<(), AgentdError> {
++    if label.phase == LocalCellLabelPhaseV1::ThreadReady {
++        let Some(session) = &label.session else { return Err(invalid()); };
++        if !session.marker_installed || session.session_id.is_empty() || session.session_id.len() > 128
++            || codex_protocol::ThreadId::from_string(&session.session_id).is_err()
++            || session.model.is_empty() || session.model.len() > 256
++            || session.model_provider.is_empty() || session.model_provider.len() > 256 {
++            return Err(invalid());
++        }
++    }
++    Ok(())
++}
+--- a/codex-rs/hepta-agentd/src/config.rs
++++ b/codex-rs/hepta-agentd/src/config.rs
+@@ -18,6 +18,7 @@
+ pub const HEPTA_AGENT_HOME_ENV: &str = "HEPTA_AGENT_HOME";
+ pub const HEPTA_AGENT_RUN_ROOT_ENV: &str = "HEPTA_AGENT_RUN_ROOT";
+ pub const HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV: &str = "HEPTA_COGNITIVE_RETRIEVAL_MODE";
++pub const HEPTA_LOCAL_READ_RECOVERY_ENV: &str = "HEPTA_LOCAL_READ_RECOVERY";
+ 
+ #[derive(Clone, Debug, Eq, PartialEq)]
+ pub struct AgentdIdentity {
+@@ -72,6 +73,7 @@
+ }
+ 
+ pub struct AgentdConfig {
++    local_read_recovery: bool,
+     identity: AgentdIdentity,
+     registry: FleetRegistry,
+     _writer_lock: File,
+@@ -98,7 +100,16 @@
+ }
+ 
+ impl AgentdConfig {
++    /// Explicit installation only; no new tool/provider/source authority.
++    pub fn with_local_read_recovery(mut self, enabled: bool) -> Self { self.local_read_recovery = enabled; self }
++    pub(crate) fn local_read_recovery(&self) -> bool { self.local_read_recovery }
++
+     pub fn from_process_environment() -> Result<Self, AgentdError> {
++        let local_read_recovery = match std::env::var_os(HEPTA_LOCAL_READ_RECOVERY_ENV) {
++            None => false,
++            Some(value) if value == "enabled-v1" => true,
++            Some(_) => return Err(AgentdError::Invalid(format!("{HEPTA_LOCAL_READ_RECOVERY_ENV} must be absent or enabled-v1"))),
++        };
+         let cognitive_retrieval_mode = cognitive_retrieval_mode_from_process_environment()?;
+         let fleet_root = required_path(codex_hepta_paths::HEPTA_FLEET_ROOT_ENV)?;
+         let agent_id = required_utf8(HEPTA_AGENT_ID_ENV)?;
+@@ -122,7 +133,7 @@
+             codex_home,
+             current_dir,
+         )
+-        .map(|config| config.with_cognitive_retrieval_mode(cognitive_retrieval_mode))
++        .map(|config| config.with_cognitive_retrieval_mode(cognitive_retrieval_mode).with_local_read_recovery(local_read_recovery))
+     }
+ 
+     #[allow(clippy::too_many_arguments)]
+@@ -186,6 +197,7 @@
+         let app_server_socket = layout.app_server_socket().to_path_buf();
+ 
+         Ok(Self {
++            local_read_recovery: false,
+             identity: AgentdIdentity {
+                 agent_id,
+                 layout,
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -15,6 +15,17 @@
+ mod browser_servo;
+ pub mod cell_split_owner;
+ mod client;
++mod local_cell_episode;
++pub use client::local_cell::LocalLabelSourceV1;
++pub use client::local_cell::LocalLabelThreadCutV1;
++pub use codex_hepta_agent_protocol::LocalCellControlV1;
++pub use codex_hepta_agent_protocol::LocalCellFileV1;
++pub use codex_hepta_agent_protocol::LocalCellPhaseV1;
++pub use codex_hepta_agent_protocol::LocalCellLabelPhaseV1;
++pub use codex_hepta_agent_protocol::LocalCellLabelSessionV1;
++pub use codex_hepta_agent_protocol::LocalCellSelectionV1;
++pub use codex_hepta_agent_protocol::LocalCellSnapshotV1;
++pub use codex_hepta_agent_protocol::LocalCellTeacherBindingV1;
+ pub use codex_hepta_agent_protocol::OrdinaryMemoryControlV1;
+ pub use codex_hepta_agent_protocol::OrdinaryMemoryQueryV1;
+ pub use codex_hepta_agent_protocol::OrdinaryMemoryReadOutcomeV1;
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/local_cell_decision.rs
+@@ -0,0 +1,46 @@
++//! Numerical evaluation of the same private state projection held by the episode.
++
++use codex_hepta_neuron::*;
++use codex_hepta_types::StableId;
++
++struct StateDriver(LocalReadStateTextV1);
++impl SharedEncoderDriver for StateDriver {
++    fn encode(&mut self, request: &SharedEncoderRequestV1) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++        if request.encoder_digest != local_read_state_feature_space_digest_v1()
++            || request.input_digest != self.0.input_digest()
++            || request.input_features_q24.as_slice() != self.0.values_q24() {
++            return Err(SharedEncoderDriverError::Rejected);
++        }
++        Ok(SharedEncoderOutputV1 { request_id: request.request_id.clone(), generation: request.generation,
++            encoder_digest: request.encoder_digest, input_digest: request.input_digest,
++            feature_digest: canonical_shared_encoder_feature_digest_v1(self.0.values_q24()),
++            feature_vector_q24: self.0.values_q24().to_vec() })
++    }
++}
++
++pub(super) fn head(bytes: &[u8]) -> Result<CellHeadV1, ()> {
++    let artifact = CellHeadArtifactV1::from_bytes(bytes).map_err(|_| ())?;
++    if artifact.to_bytes().map_err(|_| ())? != bytes { return Err(()); }
++    let head = artifact.into_head();
++    if head.input_width() != LOCAL_READ_STATE_WIDTH_V1 || head.action_width() != 3
++        || head.encoder_digest() != local_read_state_feature_space_digest_v1() { return Err(()); }
++    Ok(head)
++}
++
++/// None is the original uncertainty abstention. Index 2 is the named stop action.
++/// Neither is a successful exec observation or a teacher label.
++pub(super) fn action(head: &CellHeadV1, state: &LocalReadStateTextV1, version: u8) -> Result<Option<usize>, ()> {
++    let mut encoder = SharedEncoderOwnerV1::new(head.encoder_digest(), head.generation(), StateDriver(state.clone()))
++        .map_err(|_| ())?;
++    let request = SharedEncoderRequestV1 { request_id: StableId::new(format!("local-state-{version}")).map_err(|_| ())?,
++        generation: head.generation(), encoder_digest: head.encoder_digest(), input_digest: state.input_digest(),
++        input_features_q24: state.values_q24().to_vec() };
++    let batch = encoder.encode_for_cells(&request, std::slice::from_ref(head.cell_id())).map_err(|_| ())?;
++    let output = head.evaluate(&batch).map_err(|_| ())?;
++    if output.abstain { return Ok(None); }
++    let mut best = 0;
++    for index in 1..output.action_logits_q24.len() {
++        if output.action_logits_q24[index] > output.action_logits_q24[best] { best = index; }
++    }
++    Ok(Some(best))
++}
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/local_cell_episode.rs
+@@ -0,0 +1,298 @@
++//! One bounded, process-local episode owner. Unknown handles and closed labels
++//! retain their exact identities; no retry/eviction turns uncertainty into work.
++
++#[path = "local_cell_decision.rs"]
++mod decision;
++
++use std::collections::BTreeMap;
++use std::sync::{Arc, Mutex};
++use codex_app_server::{LocalCellHostV1, LocalCellThreadV1, LocalReadActionV1, LocalReadObservationV1,
++    LocalReadStepV1, LocalReadStepStatusV1, LocalCellLabelThreadV1, LocalCellLabelThreadStatusV1};
++use codex_hepta_agent_protocol::*;
++use codex_hepta_contracts::Sha256Digest;
++use codex_hepta_neuron::{CellHeadV1, LocalReadFileV1, LocalReadStateTextV1, LocalReadObservedStateDataV1,
++    local_read_state_feature_schema_digest_v1, local_read_state_feature_space_digest_v1};
++use codex_protocol::ThreadId;
++
++const MAX_RESIDENT_EPISODES: usize = 4;
++const STEP_TEXT: &str = "Execute the selected fixed local read-recovery action under the original tool policy.";
++type Refusal = LocalCellRefusalV1;
++
++pub(crate) struct LocalCellEpisodeOwnerV1 {
++    pub(crate) host: Arc<LocalCellHostV1>,
++    episodes: Mutex<BTreeMap<String, Arc<Mutex<Episode>>>>,
++}
++
++struct Episode {
++    selection: LocalCellSelectionV1,
++    generation: u64,
++    thread: LocalCellThreadV1,
++    head: CellHeadV1,
++    state: LocalReadStateTextV1,
++    version: u8,
++    attempted: u8,
++    phase: LocalCellPhaseV1,
++    steps: Vec<LocalReadStepV1>,
++    pending: Option<(usize, LocalReadActionV1)>,
++    observation: Option<Arc<LocalReadObservationV1>>,
++    labels: Vec<Label>,
++}
++
++struct Label {
++    id: Sha256Digest,
++    version: u8,
++    state: LocalReadStateTextV1,
++    observation: Arc<LocalReadObservationV1>,
++    startup: Arc<LocalCellLabelThreadV1>,
++    phase: LocalCellLabelPhaseV1,
++    binding: Option<LocalCellTeacherBindingV1>,
++}
++
++impl LocalCellEpisodeOwnerV1 {
++    pub(crate) fn new() -> Self {
++        Self { host: Arc::new(LocalCellHostV1::new()), episodes: Mutex::new(BTreeMap::new()) }
++    }
++
++    fn find(&self, id: &Sha256Digest) -> Result<Arc<Mutex<Episode>>, Refusal> {
++        self.episodes.lock().map_err(|_| Refusal::Unavailable)?.get(id.as_str()).cloned().ok_or(Refusal::NotFound)
++    }
++
++    pub(crate) async fn control(&self, generation: u64, request: LocalCellControlV1, current: impl Fn() -> bool)
++        -> LocalCellResponseV1 {
++        let result = self.control_inner(generation, request, &current).await;
++        match result {
++            Ok(mut snapshot) => { snapshot.current &= current(); LocalCellResponseV1::Snapshot { snapshot } }
++            Err(reason) => LocalCellResponseV1::Refused { reason },
++        }
++    }
++
++    async fn control_inner(&self, generation: u64, request: LocalCellControlV1, current: &impl Fn() -> bool)
++        -> Result<LocalCellSnapshotV1, Refusal> {
++        request.validate().map_err(|_| Refusal::Invalid)?;
++        if let LocalCellControlV1::Select { selection } = request {
++            if !current() { return Err(Refusal::NotCurrent); }
++            return self.select(generation, selection, current).await;
++        }
++        let id = match &request {
++            LocalCellControlV1::Select { .. } => unreachable!(),
++            LocalCellControlV1::Step { selection_id, .. } | LocalCellControlV1::Query { selection_id }
++            | LocalCellControlV1::Cancel { selection_id } | LocalCellControlV1::ReserveLabel { selection_id, .. }
++            | LocalCellControlV1::BindLabelThread { selection_id, .. } | LocalCellControlV1::ReadLabelCut { selection_id, .. }
++            | LocalCellControlV1::CloseLabel { selection_id, .. } => selection_id,
++        };
++        let episode = self.find(id)?;
++        match request {
++            LocalCellControlV1::Step { expected_version, .. } => {
++                if !current() { return Err(Refusal::NotCurrent); }
++                self.step(&episode, generation, expected_version, current).await
++            }
++            LocalCellControlV1::BindLabelThread { label_id, binding, .. } => {
++                if !current() { return Err(Refusal::NotCurrent); }
++                self.bind(&episode, generation, &label_id, binding, current).await
++            }
++            other => {
++                let mut e = episode.lock().map_err(|_| Refusal::Unavailable)?;
++                e.reconcile()?;
++                let mut label_index = None;
++                match other {
++                    LocalCellControlV1::Query { .. } => {}
++                    LocalCellControlV1::Cancel { .. } => {
++                        e.phase = LocalCellPhaseV1::Cancelled;
++                        if let Some((index, _)) = e.pending { e.steps[index].cancel(); }
++                        for label in &mut e.labels { label.startup.cancel(); label.phase = LocalCellLabelPhaseV1::Closed; }
++                    }
++                    LocalCellControlV1::ReserveLabel { expected_version, label_id, .. } => {
++                        if !current() || e.generation != generation { return Err(Refusal::NotCurrent); }
++                        if e.version != expected_version || e.phase != LocalCellPhaseV1::Observed { return Err(Refusal::NotObserved); }
++                        if e.labels.len() >= 2 || e.labels.iter().any(|l| l.version == e.version || l.id == label_id) {
++                            return Err(Refusal::Conflict);
++                        }
++                        if e.labels.iter().any(|l| l.phase != LocalCellLabelPhaseV1::Closed) { return Err(Refusal::LabelPending); }
++                        let observation = Arc::clone(e.observation.as_ref().ok_or(Refusal::NotObserved)?);
++                        let startup = self.host.prepare_label_thread().map_err(|_| Refusal::Unavailable)?;
++                        let label = Label { id: label_id, version: e.version, state: e.state.clone(), observation,
++                            startup, phase: LocalCellLabelPhaseV1::Reserved, binding: None };
++                        e.labels.push(label);
++                    }
++                    LocalCellControlV1::ReadLabelCut { label_id, .. } => {
++                        label_index = Some(e.labels.iter().position(|l| l.id == label_id).ok_or(Refusal::NotFound)?);
++                    }
++                    LocalCellControlV1::CloseLabel { label_id, .. } => {
++                        let index = e.labels.iter().position(|l| l.id == label_id).ok_or(Refusal::NotFound)?;
++                        e.labels[index].startup.cancel();
++                        e.labels[index].phase = LocalCellLabelPhaseV1::Closed;
++                        label_index = Some(index);
++                    }
++                    _ => return Err(Refusal::Invalid),
++                }
++                e.snapshot(generation, current(), label_index)
++            }
++        }
++    }
++
++    async fn select(&self, generation: u64, selection: LocalCellSelectionV1, current: &impl Fn() -> bool)
++        -> Result<LocalCellSnapshotV1, Refusal> {
++        let head = decision::head(selection.head_json.as_bytes()).map_err(|_| Refusal::Invalid)?;
++        let id = ThreadId::from_string(&selection.thread_id).map_err(|_| Refusal::Invalid)?;
++        if std::fs::canonicalize(&selection.cwd).map_err(|_| Refusal::Invalid)? != selection.cwd { return Err(Refusal::Invalid); }
++        let thread = self.host.select_thread(id).await.map_err(|_| Refusal::Unavailable)?;
++        if !current() { return Err(Refusal::NotCurrent); }
++        let mut entries = self.episodes.lock().map_err(|_| Refusal::Unavailable)?;
++        if entries.contains_key(selection.selection_id.as_str()) { return Err(Refusal::Conflict); }
++        // Closed/unknown entries remain resident and queryable. This first bounded
++        // profile has no eviction/restart-recovery API; capacity is per host life.
++        if entries.len() >= MAX_RESIDENT_EPISODES { return Err(Refusal::Capacity); }
++        for old in entries.values() {
++            if old.lock().map_err(|_| Refusal::Unavailable)?.selection.thread_id == selection.thread_id {
++                return Err(Refusal::Conflict);
++            }
++        }
++        let state = LocalReadStateTextV1::initial(neuron_file(selection.preferred)).map_err(|_| Refusal::Invalid)?;
++        let e = Episode { selection, generation, thread, head, state, version: 0, attempted: 0,
++            phase: LocalCellPhaseV1::Ready, steps: Vec::new(), pending: None, observation: None, labels: Vec::new() };
++        let snapshot = e.snapshot(generation, true, None)?;
++        entries.insert(e.selection.selection_id.as_str().to_owned(), Arc::new(Mutex::new(e)));
++        Ok(snapshot)
++    }
++
++    async fn step(&self, owner: &Arc<Mutex<Episode>>, generation: u64, expected_version: u8, current: &impl Fn() -> bool)
++        -> Result<LocalCellSnapshotV1, Refusal> {
++        let (thread, step) = {
++            let mut e = owner.lock().map_err(|_| Refusal::Unavailable)?;
++            e.reconcile()?;
++            if e.generation != generation || !current() { return Err(Refusal::NotCurrent); }
++            if e.version != expected_version || e.pending.is_some() || !matches!(e.phase, LocalCellPhaseV1::Ready | LocalCellPhaseV1::Observed) {
++                return Err(Refusal::Conflict);
++            }
++            if e.labels.iter().any(|l| l.phase != LocalCellLabelPhaseV1::Closed) { return Err(Refusal::LabelPending); }
++            if e.version >= 2 || e.observation.as_ref().is_some_and(|o| o.exit_code() == 0) { return Err(Refusal::Conflict); }
++            let action = decision::action(&e.head, &e.state, e.version).map_err(|_| Refusal::Invalid)?;
++            let Some(index @ 0..=1) = action else {
++                e.phase = LocalCellPhaseV1::Stopped;
++                return e.snapshot(generation, current(), None);
++            };
++            if e.attempted & (1 << index) != 0 { e.phase = LocalCellPhaseV1::Declined; return e.snapshot(generation, current(), None); }
++            let action = if index == 0 { LocalReadActionV1::Primary } else { LocalReadActionV1::Backup };
++            let step = self.host.prepare_step(&e.thread, action, &e.selection.cwd, STEP_TEXT).map_err(|_| Refusal::Invalid)?;
++            let index = e.steps.len();
++            e.steps.push(step.clone());
++            e.pending = Some((index, action));
++            e.phase = LocalCellPhaseV1::Submitted;
++            (e.thread.clone(), step)
++        };
++        let mut guard = StepGuard(Some(step.clone()));
++        if !current() { step.cancel(); }
++        else if self.host.start_step(&thread, &step).await.is_err() { step.cancel(); }
++        guard.0.take();
++        let mut e = owner.lock().map_err(|_| Refusal::Unavailable)?;
++        e.reconcile()?;
++        e.snapshot(generation, current(), None)
++    }
++
++    async fn bind(&self, owner: &Arc<Mutex<Episode>>, generation: u64, label_id: &Sha256Digest,
++        binding: LocalCellTeacherBindingV1, current: &impl Fn() -> bool) -> Result<LocalCellSnapshotV1, Refusal> {
++        let (index, startup, state_text) = {
++            let mut e = owner.lock().map_err(|_| Refusal::Unavailable)?;
++            e.reconcile()?;
++            if e.generation != generation || !current() || e.phase != LocalCellPhaseV1::Observed { return Err(Refusal::NotCurrent); }
++            let index = e.labels.iter().position(|l| &l.id == label_id).ok_or(Refusal::NotFound)?;
++            let label = &mut e.labels[index];
++            if label.phase != LocalCellLabelPhaseV1::Reserved || label.binding.is_some() { return Err(Refusal::Conflict); }
++            if binding.state_sha256 != Sha256Digest::for_bytes(label.state.text().as_bytes()) { return Err(Refusal::Invalid); }
++            label.binding = Some(binding.clone());
++            label.phase = LocalCellLabelPhaseV1::Submitted;
++            (index, Arc::clone(&label.startup), label.state.text().to_owned())
++        };
++        let host_binding = codex_app_server::LocalCellLabelTurnBindingV1 {
++            request_id: binding.request_id, state_sha256: binding.state_sha256.as_str().to_owned(),
++            canonical_state: state_text, turn_start_sha256: binding.turn_start_sha256.as_str().to_owned(),
++            action_schema_sha256: binding.action_schema_sha256.as_str().to_owned(),
++        };
++        if !current() { startup.cancel(); }
++        else if startup.start(host_binding).await.is_err() { startup.cancel(); }
++        let mut e = owner.lock().map_err(|_| Refusal::Unavailable)?;
++        e.reconcile()?;
++        e.snapshot(generation, current(), Some(index))
++    }
++}
++
++impl Episode {
++    fn reconcile(&mut self) -> Result<(), Refusal> {
++        if let Some((index, action)) = self.pending
++            && self.phase != LocalCellPhaseV1::Cancelled {
++            let step = &self.steps[index];
++            match step.status() {
++                LocalReadStepStatusV1::Prepared | LocalReadStepStatusV1::Submitted => {}
++                LocalReadStepStatusV1::Running => self.phase = LocalCellPhaseV1::Running,
++                LocalReadStepStatusV1::Declined => self.phase = LocalCellPhaseV1::Declined,
++                LocalReadStepStatusV1::Unknown => self.phase = LocalCellPhaseV1::Unknown,
++                LocalReadStepStatusV1::Observed => {
++                    let o = step.observation().ok_or(Refusal::Unavailable)?;
++                    if o.thread_id() != self.selection.thread_id || o.turn_id() != step.turn_id()
++                        || o.action() != action || o.cwd() != self.selection.cwd || o.submitted_text() != STEP_TEXT {
++                        self.phase = LocalCellPhaseV1::Unknown; return Err(Refusal::Invalid);
++                    }
++                    let bit = if action == LocalReadActionV1::Primary { 1 } else { 2 };
++                    let state = LocalReadStateTextV1::observed_data(LocalReadObservedStateDataV1 {
++                        preferred: neuron_file(self.selection.preferred), completed_steps: self.version + 1,
++                        attempted_mask: self.attempted | bit, last_action: neuron_action(action), exit_code: o.exit_code(),
++                        prior_exit_code: self.observation.as_ref().map(|v| v.exit_code()), returned_view: o.returned_view().to_owned(),
++                    });
++                    match state {
++                        Ok(state) => { self.state = state; self.version += 1; self.attempted |= bit;
++                            self.observation = Some(o); self.pending = None; self.phase = LocalCellPhaseV1::Observed; }
++                        Err(_) => { self.phase = LocalCellPhaseV1::Unknown; }
++                    }
++                }
++            }
++        }
++        for label in &mut self.labels {
++            if label.phase == LocalCellLabelPhaseV1::Closed { continue; }
++            match label.startup.status() {
++                LocalCellLabelThreadStatusV1::Prepared => {}
++                LocalCellLabelThreadStatusV1::Submitted => label.phase = LocalCellLabelPhaseV1::Submitted,
++                LocalCellLabelThreadStatusV1::Ready => label.phase = LocalCellLabelPhaseV1::ThreadReady,
++                LocalCellLabelThreadStatusV1::Unknown => label.phase = LocalCellLabelPhaseV1::Unknown,
++            }
++        }
++        Ok(())
++    }
++
++    fn snapshot(&self, generation: u64, current: bool, label_index: Option<usize>) -> Result<LocalCellSnapshotV1, Refusal> {
++        let label = match label_index {
++            Some(index) => self.labels.get(index),
++            None => self.labels.last().filter(|label| label.version == self.version),
++        };
++        let current = current && generation == self.generation && self.phase != LocalCellPhaseV1::Cancelled
++            && label.is_none_or(|l| l.version == self.version);
++        let label = label.map(|l| Ok(LocalCellLabelV1 {
++            label_id: l.id.clone(), state_version: l.version, state_sha256: Sha256Digest::for_bytes(l.state.text().as_bytes()),
++            canonical_state: l.state.text().to_owned(), execution: execution(&l.observation)?,
++            head_json: self.selection.head_json.clone(), feature_schema_digest: local_read_state_feature_schema_digest_v1().to_string(),
++            feature_space_digest: local_read_state_feature_space_digest_v1().to_string(),
++            ordered_actions: ["read_primary", "read_backup", "stop"].into_iter().map(str::to_owned).collect(),
++            fresh_thread_id: l.startup.thread_id().to_string(), phase: l.phase, binding: l.binding.clone(),
++            session: l.startup.session().map(|s| LocalCellLabelSessionV1 { session_id: s.session_id, model: s.model,
++                model_provider: s.model_provider, marker_installed: l.startup.marker_installed() }),
++        })).transpose()?;
++        Ok(LocalCellSnapshotV1 { selection_id: self.selection.selection_id.clone(), student_thread_id: self.selection.thread_id.clone(),
++            selection_generation: self.generation, current, state_version: self.version, phase: self.phase,
++            canonical_state: self.state.text().to_owned(), state_sha256: Sha256Digest::for_bytes(self.state.text().as_bytes()),
++            execution: self.observation.as_ref().map(|o| execution(o)).transpose()?, label })
++    }
++}
++
++fn neuron_file(file: LocalCellFileV1) -> LocalReadFileV1 {
++    match file { LocalCellFileV1::Primary => LocalReadFileV1::Primary, LocalCellFileV1::Backup => LocalReadFileV1::Backup }
++}
++fn neuron_action(action: LocalReadActionV1) -> LocalReadFileV1 {
++    match action { LocalReadActionV1::Primary => LocalReadFileV1::Primary, LocalReadActionV1::Backup => LocalReadFileV1::Backup }
++}
++fn execution(o: &LocalReadObservationV1) -> Result<LocalCellExecutionV1, Refusal> {
++    Ok(LocalCellExecutionV1 { thread_id: o.thread_id().to_owned(), turn_id: o.turn_id().to_owned(), attempt_id: o.attempt_id().to_owned(),
++        action: if o.action() == LocalReadActionV1::Primary { LocalCellFileV1::Primary } else { LocalCellFileV1::Backup }, exit_code: o.exit_code(),
++        raw_sha256: Sha256Digest::parse(o.raw_sha256().to_owned()).map_err(|_| Refusal::Invalid)?,
++        view_sha256: Sha256Digest::parse(o.view_sha256().to_owned()).map_err(|_| Refusal::Invalid)? })
++}
++struct StepGuard(Option<LocalReadStepV1>);
++impl Drop for StepGuard { fn drop(&mut self) { if let Some(step) = self.0.take() { step.cancel(); } } }
+--- a/codex-rs/hepta-agentd/src/runtime.rs
++++ b/codex-rs/hepta-agentd/src/runtime.rs
+@@ -81,6 +81,7 @@
+     let intelligence_product = config.intelligence_product_runner();
+     let intelligence_invocation = config.intelligence_invocation_provider();
+     let objective_input_owner = config.objective_input_owner();
++    let local_read_recovery = config.local_read_recovery();
+     let (identity, registry, writer_lock) = config.into_parts();
+     let _writer_lock = writer_lock;
+     let federation_owner_layouts = registry
+@@ -95,6 +96,10 @@
+         registry,
+         EVENT_CAPACITY,
+     )?);
++    if local_read_recovery {
++        state.local_cell.set(Arc::new(crate::local_cell_episode::LocalCellEpisodeOwnerV1::new()))
++            .map_err(|_| AgentdError::Invalid("local Cell owner already installed".into()))?;
++    }
+     let plasticity_runtime =
+         crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, plasticity_bootstrap)?;
+     if let Some(host) = intuition_policy_host {
+--- a/codex-rs/hepta-agentd/src/state.rs
++++ b/codex-rs/hepta-agentd/src/state.rs
+@@ -45,6 +45,7 @@
+     pub(crate) authbus: std::sync::OnceLock<Arc<crate::authbus_ingress::TextIngress>>,
+     pub(crate) production_operations: std::sync::OnceLock<Arc<crate::AgentdProductionWriterHost>>,
+     pub(crate) ordinary_memory: std::sync::OnceLock<Arc<codex_app_server::OrdinaryMemoryHostV1>>,
++    pub(crate) local_cell: std::sync::OnceLock<Arc<crate::local_cell_episode::LocalCellEpisodeOwnerV1>>,
+     pub(crate) evidence: std::sync::OnceLock<Arc<crate::evidence_host::EvidenceHost>>,
+     pub(crate) automation_effect:
+         std::sync::OnceLock<Arc<crate::automation_effect_host::AgentdAutomationEffectHost>>,
+@@ -201,6 +202,7 @@
+             cognitive_ranker: std::sync::OnceLock::new(),
+             production_operations: std::sync::OnceLock::new(),
+             ordinary_memory: std::sync::OnceLock::new(),
++            local_cell: std::sync::OnceLock::new(),
+             cognitive_retrieval_context: std::sync::OnceLock::new(),
+             cognitive_retrieval_learning: std::sync::OnceLock::new(),
+             plasticity_runtime: std::sync::OnceLock::new(),
+--- a/codex-rs/hepta-agentd/src/state_control.rs
++++ b/codex-rs/hepta-agentd/src/state_control.rs
+@@ -1,6 +1,8 @@
+ //! Domain control dispatch kept separate from process lifecycle state.
+ #[path = "state_ordinary_memory.rs"]
+ mod ordinary_memory;
++#[path = "state_local_cell.rs"]
++mod local_cell;
+ 
+ use std::time::SystemTime;
+ use std::time::UNIX_EPOCH;
+@@ -89,6 +91,7 @@
+         // represented by critical_stores_ready, which is frozen only after
+         // owner-local startup completes under the generation fence.
+         let payload = match method {
++            crate::AgentdMethod::LocalCell { request } => self.local_cell_control(current_generation, request).await,
+             crate::AgentdMethod::OrdinaryMemory { request } => {
+                 self.ordinary_memory_control(current_generation, request)
+                     .await
+@@ -111,6 +114,11 @@
+                         )
+                         .map_err(AgentdError::Protocol)?,
+                     );
++                }
++                if self.local_cell.get().is_some() {
++                    capabilities.push(crate::AgentdCapability::new(
++                        codex_hepta_agent_protocol::LOCAL_CELL_CONTROL_CAPABILITY_V1, 1, 0,
++                    ).map_err(AgentdError::Protocol)?);
+                 }
+                 if self.automation_effect_host().is_some() {
+                     capabilities.push(
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/state_local_cell.rs
+@@ -0,0 +1,20 @@
++//! Ordered current owner reads, not a transaction spanning Fleet and exec/provider.
++use super::*;
++use codex_hepta_agent_protocol::{LocalCellControlV1, LocalCellRefusalV1, LocalCellResponseV1};
++
++impl AgentdState {
++    fn local_cell_current(&self, generation: u64) -> bool {
++        if self.refresh_generation().is_err() { return false; }
++        let Ok(runtime) = self.runtime.lock() else { return false; };
++        runtime.current_generation == generation && generation == self.identity.spawn_generation
++            && require_cognitive_control_ready(runtime.lifecycle, runtime.app_server_ready, runtime.critical_stores_ready,
++                runtime.revocation_ready, runtime.required_ports_ready, runtime.admission_open, runtime.fenced).is_ok()
++    }
++    pub(super) async fn local_cell_control(&self, generation: u64, request: LocalCellControlV1) -> AgentdPayload {
++        let Some(owner) = self.local_cell.get() else {
++            return AgentdPayload::LocalCell(LocalCellResponseV1::Refused { reason: LocalCellRefusalV1::Unavailable });
++        };
++        if !cfg!(unix) { return AgentdPayload::LocalCell(LocalCellResponseV1::Refused { reason: LocalCellRefusalV1::Unavailable }); }
++        AgentdPayload::LocalCell(owner.control(generation, request, || self.local_cell_current(generation)).await)
++    }
++}

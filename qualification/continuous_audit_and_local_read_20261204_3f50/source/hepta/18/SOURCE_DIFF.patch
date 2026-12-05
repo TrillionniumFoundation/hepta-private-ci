@@ -1,0 +1,92 @@
+diff --git a/codex-rs/hepta-neuron/src/cell_head_onehot.rs b/codex-rs/hepta-neuron/src/cell_head_onehot.rs
+--- a/codex-rs/hepta-neuron/src/cell_head_onehot.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_onehot.rs
+@@ -16,6 +16,7 @@
+ use crate::LOCAL_READ_STATE_WIDTH_V1;
+ use crate::MAX_CELL_HEAD_Q24_V1;
+ use crate::canonical_cell_head_digest_v1;
++use crate::canonical_shared_encoder_input_digest_v1;
+ use crate::local_read_state_feature_space_digest_v1;
+ use codex_hepta_types::AuthorityPosture;
+ use codex_hepta_types::Digest32;
+@@ -136,9 +137,13 @@
+ pub(crate) enum LocalReadOneHotRowKind { ObservedTraining, Retention }
+ 
+ pub(crate) fn local_read_onehot_class(
+-    features: &[i64], kind: LocalReadOneHotRowKind,
++    input_digest: Digest32, features: &[i64], kind: LocalReadOneHotRowKind,
+ ) -> Result<usize, CellHeadRidgeError> {
+-    if features.len() != WIDTH { return Err(CellHeadRidgeError::Binding); }
++    if features.len() != WIDTH
++        || input_digest != canonical_shared_encoder_input_digest_v1(features)
++    {
++        return Err(CellHeadRidgeError::Binding);
++    }
+     let mut selected = None;
+     for (column, value) in features.iter().enumerate() {
+         if *value == Q && selected.is_none() { selected = Some(column); }
+@@ -158,7 +163,8 @@
+     let mut counts = [0_u64; WIDTH];
+     let mut targets = [[0_u64; ACTIONS]; WIDTH];
+     for sample in samples {
+-        let column = local_read_onehot_class(sample.features.feature_vector_q24(),
++        let column = local_read_onehot_class(sample.features.input_digest(),
++            sample.features.feature_vector_q24(),
+             LocalReadOneHotRowKind::ObservedTraining)?;
+         let action = sample.targets_q24.iter().position(|value| *value == Q)
+             .ok_or(CellHeadRidgeError::Samples)?;
+diff --git a/codex-rs/hepta-neuron/src/cell_head_onehot_types.rs b/codex-rs/hepta-neuron/src/cell_head_onehot_types.rs
+--- a/codex-rs/hepta-neuron/src/cell_head_onehot_types.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_onehot_types.rs
+@@ -14,8 +14,10 @@
+ /// Independent scalar counts and logical numerical-array bounds. Products may
+ /// be integer or floating point; divisions and feature inspections stay in
+ /// separate bins. None of these is a FLOP, wall-time, charge, or RSS estimate.
+-/// Caller-held batches, identity encoding, allocator overhead and scalar stack
+-/// locals are outside the array bound, as in the original statistics profile.
++/// Caller-held batches, identity encoding, digest serialization/hash buffers,
++/// allocator overhead and scalar stack locals are outside the array bound,
++/// as in the original statistics profile. The 64n feature bin counts the one-hot
++/// shape check only; it does not include hashing time or byte processing.
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+ pub struct CellHeadActionOnlyOneHotCostV1 {
+     pub feature_values_checked: u64,
+@@ -111,7 +113,7 @@
+         Ok(Digest32::of_parts(&[
+             CELL_HEAD_ACTION_ONLY_ONEHOT_PROFILE_V1.as_bytes(),
+             local_read_state_feature_space_digest_v1().as_array(),
+-            b"unit-rows;sum;parent-centered-all-action-weights-and-bias;observed-columns=2..17;one-final-round;no-fallback",
++            b"unit-rows;sum;parent-centered-all-action-weights-and-bias;observed-columns=2..17;canonical-identity-input-digest;one-final-round;no-fallback",
+             &self.ridge_q24.to_be_bytes(),
+             &self.maximum_gap.mantissa().to_be_bytes(),
+             &self.maximum_gap.binary_exponent().to_be_bytes(),
+diff --git a/codex-rs/hepta-neuron/src/cell_head_training_onehot_material.rs b/codex-rs/hepta-neuron/src/cell_head_training_onehot_material.rs
+--- a/codex-rs/hepta-neuron/src/cell_head_training_onehot_material.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_training_onehot_material.rs
+@@ -99,7 +99,7 @@
+     let mut row = |id: Hash, source: Hash, encoder: Hash, input: Hash, feature: Hash,
+         values: &[i64], targets: &[i64], kind: LocalReadOneHotRowKind| -> Result<(), E> {
+         let new_input = inputs.insert(input);
+-        let column = local_read_onehot_class(values, kind).map_err(|_| E::ContextMismatch)?;
++        let column = local_read_onehot_class(Digest32::from_array(input), values, kind).map_err(|_| E::ContextMismatch)?;
+         if matches!(kind, LocalReadOneHotRowKind::ObservedTraining) {
+             observed_columns[column] = true;
+         }
+diff --git a/codex-rs/hepta-neuron/src/cell_head_update_onehot.rs b/codex-rs/hepta-neuron/src/cell_head_update_onehot.rs
+--- a/codex-rs/hepta-neuron/src/cell_head_update_onehot.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_update_onehot.rs
+@@ -124,12 +124,12 @@
+             .map_err(|_| CellExecutionError::InvalidInput)?;
+         data::validate_retention(parent, data, TargetChannels::ActionOnlyOneHot)?;
+         for row in &data.training {
+-            local_read_onehot_class(row.features.feature_vector_q24(), LocalReadOneHotRowKind::ObservedTraining)
++            local_read_onehot_class(row.features.input_digest(), row.features.feature_vector_q24(), LocalReadOneHotRowKind::ObservedTraining)
+                 .map_err(|_| CellExecutionError::InvalidInput)?;
+         }
+         for row in &data.retention {
+             // The original validator proved parent/candidate vectors equal.
+-            local_read_onehot_class(row.parent_features.feature_vector_q24(), LocalReadOneHotRowKind::Retention)
++            local_read_onehot_class(row.parent_features.input_digest(), row.parent_features.feature_vector_q24(), LocalReadOneHotRowKind::Retention)
+                 .map_err(|_| CellExecutionError::InvalidInput)?;
+         }
+         let mut parameters = Vec::new();

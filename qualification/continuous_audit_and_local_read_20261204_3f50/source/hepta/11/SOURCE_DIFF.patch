@@ -1,0 +1,63 @@
+--- a/codex-rs/app-server/src/local_cell_epoch.rs
++++ b/codex-rs/app-server/src/local_cell_epoch.rs
+@@ -95,30 +95,5 @@
+ }
+ 
+ #[cfg(test)]
+-mod tests {
+-    use super::*;
+-
+-    #[test]
+-    fn actual_host_gate_retains_old_arc_and_unknown_seal_fences() {
+-        let host = Arc::new(LocalCellHostV1::new());
+-        let old = Arc::clone(&host);
+-        let operation = old.begin_local_cell_operation().unwrap();
+-        assert!(host.check_local_cell_epoch_for_seal().is_err());
+-        drop(operation);
+-        // No durable transition began during the failed preflight.
+-        assert!(old.begin_local_cell_operation().is_ok());
+-        let seal = host.check_local_cell_epoch_for_seal().unwrap().begin(&[], &[]).unwrap();
+-        drop(seal); // persistence not acknowledged
+-        assert!(!old.local_cell_epoch_is_open());
+-        assert!(old.begin_local_cell_operation().is_err());
+-        assert!(host.check_local_cell_epoch_for_seal().is_err());
+-    }
+-
+-    #[test]
+-    fn committed_empty_epoch_closes_original_host_without_a_reopen_api() {
+-        let host = LocalCellHostV1::new();
+-        host.check_local_cell_epoch_for_seal().unwrap().begin(&[], &[]).unwrap().commit();
+-        assert!(!host.local_cell_epoch_is_open());
+-        assert!(host.begin_local_cell_operation().is_err());
+-    }
+-}
++#[path = "local_cell_epoch_tests.rs"]
++mod tests;
+--- /dev/null
++++ b/codex-rs/app-server/src/local_cell_epoch_tests.rs
+@@ -0,0 +1,25 @@
++    use super::*;
++
++    #[test]
++    fn actual_host_gate_retains_old_arc_and_unknown_seal_fences() {
++        let host = Arc::new(LocalCellHostV1::new());
++        let old = Arc::clone(&host);
++        let operation = old.begin_local_cell_operation().unwrap();
++        assert!(host.check_local_cell_epoch_for_seal().is_err());
++        drop(operation);
++        // No durable transition began during the failed preflight.
++        assert!(old.begin_local_cell_operation().is_ok());
++        let seal = host.check_local_cell_epoch_for_seal().unwrap().begin(&[], &[]).unwrap();
++        drop(seal); // persistence not acknowledged
++        assert!(!old.local_cell_epoch_is_open());
++        assert!(old.begin_local_cell_operation().is_err());
++        assert!(host.check_local_cell_epoch_for_seal().is_err());
++    }
++
++    #[test]
++    fn committed_empty_epoch_closes_original_host_without_a_reopen_api() {
++        let host = LocalCellHostV1::new();
++        host.check_local_cell_epoch_for_seal().unwrap().begin(&[], &[]).unwrap().commit();
++        assert!(!host.local_cell_epoch_is_open());
++        assert!(host.begin_local_cell_operation().is_err());
++    }

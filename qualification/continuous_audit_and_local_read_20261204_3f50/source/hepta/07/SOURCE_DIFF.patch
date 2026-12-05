@@ -1,0 +1,840 @@
+--- a/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
+@@ -103,6 +103,11 @@
+ pub use capture::NativeLexicalCaptureCapacityV1;
+ pub use capture::NativeLexicalInputCostV1;
+ pub use capture::NativeLexicalRecipeV1;
++pub use capture::NativeLocalReplaySourceV1;
++pub use capture::NativeLocalSourceOwnerV1;
++pub use capture::NativeLocalSourcePhaseV1;
++pub use capture::NativeLocalSourceV1;
++pub use capture::NativeLocalStoredSourceV1;
+ pub use capture::NativeObservedTurnV1;
+ pub use capture::NativeOrderedCandidateExportV1;
+ pub use capture::NativeOrderedInputCostV1;
+--- a/codex-rs/hepta-infer-worker-host/src/native_local_label_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_label_tests.rs
+@@ -25,6 +25,9 @@
+ use std::os::unix::fs::PermissionsExt;
+ use std::path::Path;
+ use std::sync::Arc;
++
++#[path = "native_local_memory_tests.rs"]
++mod memory_tests;
+ 
+ const Q: i64 = 1 << 24;
+ const MODEL: &str = "mock-model";
+@@ -431,6 +434,7 @@
+     }
+     let final_requests = server.received_requests().await.ok_or("mock requests unavailable at completion")?;
+     assert_eq!(final_requests.iter().filter(|r| r.url.path().ends_with("/responses")).count(), 3);
++    memory_tests::exercise(&joins).await?;
+     assert_eq!(parent.to_bytes()?, parent_bytes);
+     for join in joins {
+         assert_eq!(join.authority(), AuthorityPosture::DENY_ALL);
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_memory.rs
+@@ -0,0 +1,243 @@
++//! Explicit same-writer persistence of a real private LocalRead teacher join.
++//! Submission uncertainty is retained; no save retry or policy grant is inferred.
++
++use std::collections::BTreeMap;
++use std::sync::{Arc, Mutex};
++use std::time::{SystemTime, UNIX_EPOCH};
++
++use codex_hepta_contracts::AgentId;
++use codex_hepta_contracts::Sha256Digest;
++use codex_hepta_memory::CognitiveAccess;
++use codex_hepta_memory::CognitiveScope;
++use codex_hepta_memory::KgFactSetDraft;
++use codex_hepta_memory::LedgerSourceKind;
++use codex_hepta_memory::MemoryDraft;
++use codex_hepta_memory::MemoryLifecycleState;
++use codex_hepta_memory::MemoryRevisionDraft;
++use codex_hepta_memory::MemoryVerification;
++use codex_hepta_memory::ProductionCognitiveCommitAcknowledgementV1;
++use codex_hepta_memory::ProductionCognitiveMutation;
++use codex_hepta_memory::ProductionCognitiveMutationQueryV1;
++use codex_hepta_memory::SourceDraft;
++use codex_hepta_memory::SourceEventId;
++use codex_hepta_memory::SourceRevisionId;
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++
++use super::Result;
++use super::super::NativeLocalStateTeacherJoinV1;
++
++#[path = "native_local_memory_document.rs"]
++mod document;
++#[path = "native_local_memory_replay.rs"]
++mod replay;
++pub use replay::NativeLocalReplaySourceV1;
++
++struct Owner {
++    writer: Arc<dyn ProductionCognitiveMutation>,
++    maximum_resident: usize,
++    entries: Mutex<BTreeMap<Digest32, Arc<Entry>>>,
++}
++
++struct Entry {
++    join: NativeLocalStateTeacherJoinV1,
++    document: document::Material,
++    source: SourceDraft,
++    memory: MemoryDraft,
++    facts: KgFactSetDraft,
++    state: Mutex<Submission>,
++}
++
++#[derive(Default)]
++struct Submission {
++    query: Option<ProductionCognitiveMutationQueryV1>,
++    submitted: bool,
++    acknowledgement: Option<ProductionCognitiveCommitAcknowledgementV1>,
++}
++
++/// Explicit embedding only. The supplied sealed capability retains its real
++/// live verifier/store; this constructor creates no writer, issuer or policy.
++/// Clones share 1..=32 resident physical identities. No terminal/unknown eviction.
++/// Independent owner instances remain an embedding obligation, not a global cap.
++#[derive(Clone)]
++pub struct NativeLocalSourceOwnerV1(Arc<Owner>);
++
++/// Private live material, never reconstructed from query/document JSON.
++#[derive(Clone)]
++pub struct NativeLocalSourceV1 {
++    owner: Arc<Owner>,
++    entry: Arc<Entry>,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum NativeLocalSourcePhaseV1 {
++    Prepared,
++    SubmittedUnknown,
++    CommitObserved,
++}
++
++/// Historical commit plus the original retained private join. Saving does not
++/// grant Recall, Replay, ModelUpdate, model adoption or reward authority.
++#[derive(Clone)]
++pub struct NativeLocalStoredSourceV1 {
++    live: NativeLocalSourceV1,
++    acknowledgement: ProductionCognitiveCommitAcknowledgementV1,
++}
++
++impl NativeLocalSourceOwnerV1 {
++    pub fn new(writer: Arc<dyn ProductionCognitiveMutation>, maximum_resident: usize) -> Result<Self> {
++        if !(1..=32).contains(&maximum_resident) {
++            return Err("local source resident capacity must be within 1..=32".into());
++        }
++        Ok(Self(Arc::new(Owner { writer, maximum_resident, entries: Mutex::new(BTreeMap::new()) })))
++    }
++
++    pub fn owner_agent_id(&self) -> &AgentId { self.0.writer.owner_agent_id() }
++
++    /// Freeze complete actual material and the recording clock before any await.
++    /// Repeated staging of this same physical observation returns the same entry.
++    pub fn stage(&self, join: NativeLocalStateTeacherJoinV1) -> Result<NativeLocalSourceV1> {
++        if self.owner_agent_id() != join.observation().owner() {
++            return Err("local source writer differs from the actual observation owner".into());
++        }
++        let material = document::material(&join)?;
++        let mut entries = self.0.entries.lock().map_err(|_| "local source owner poisoned")?;
++        if let Some(entry) = entries.get(&material.row_id) {
++            if entry.document.content != material.content || entry.join.digest() != join.digest() {
++                return Err("same physical teacher identity has different source material".into());
++            }
++            return Ok(NativeLocalSourceV1 { owner: Arc::clone(&self.0), entry: Arc::clone(entry) });
++        }
++        if entries.len() >= self.0.maximum_resident {
++            return Err("local source resident capacity exhausted; unknown identities are retained".into());
++        }
++        let recorded_at = i64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs())?;
++        if recorded_at <= 0 { return Err("local source recording clock unavailable".into()); }
++        let key = format!("native-local-read:{}", material.row_id);
++        let source = SourceDraft {
++            scope: CognitiveScope::AgentPrivate,
++            kind: LedgerSourceKind::TurnSummary,
++            event_key: key.clone(),
++            content: material.content.as_bytes().to_vec(),
++            observed_at_unix_seconds: recorded_at,
++        };
++        let memory = MemoryDraft {
++            stable_key: key,
++            revision: MemoryRevisionDraft {
++                scope: CognitiveScope::AgentPrivate,
++                content: material.content.clone(),
++                // Verified here means the retained observation relationship;
++                // correctness and usefulness of the teacher answer stay unknown.
++                verification: MemoryVerification::Verified,
++                lifecycle: MemoryLifecycleState::Active,
++                valid_from_unix_seconds: recorded_at,
++                valid_to_unix_seconds: None,
++                citations: Vec::new(),
++            },
++        };
++        let entry = Arc::new(Entry { join, document: material, source, memory,
++            facts: KgFactSetDraft::default(), state: Mutex::new(Submission::default()) });
++        entries.insert(entry.document.row_id, Arc::clone(&entry));
++        Ok(NativeLocalSourceV1 { owner: Arc::clone(&self.0), entry })
++    }
++}
++
++impl NativeLocalSourceV1 {
++    pub fn row_id(&self) -> Digest32 { self.entry.document.row_id }
++    pub fn document_sha256(&self) -> &Sha256Digest { &self.entry.document.content_sha256 }
++    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++
++    pub fn phase(&self) -> Result<NativeLocalSourcePhaseV1> {
++        let state = self.entry.state.lock().map_err(|_| "local source state poisoned")?;
++        Ok(if state.acknowledgement.is_some() { NativeLocalSourcePhaseV1::CommitObserved }
++            else if state.submitted { NativeLocalSourcePhaseV1::SubmittedUnknown }
++            else { NativeLocalSourcePhaseV1::Prepared })
++    }
++
++    /// Read-only preparation. Cancellation cannot replace the retained bytes,
++    /// timestamp or physical identity. Concurrent preparation may only agree.
++    pub async fn prepare(&self) -> Result<ProductionCognitiveMutationQueryV1> {
++        let known = { self.entry.state.lock().map_err(|_| "local source state poisoned")?.query.clone() };
++        if let Some(query) = known { return Ok(query); }
++        let query = self.owner.writer.prepare_remember_query(
++            &self.access(), &self.entry.source, &self.entry.memory, &self.entry.facts,
++        ).await?;
++        if query.owner_agent_id != *self.owner.writer.owner_agent_id()
++            || query.source_content_sha256 != self.entry.document.content_sha256
++            || query.source_observed_at_unix_seconds != self.entry.source.observed_at_unix_seconds
++        { return Err("local source preparation differs from the fixed actual material".into()); }
++        let mut state = self.entry.state.lock().map_err(|_| "local source state poisoned")?;
++        if let Some(known) = &state.query {
++            if known != &query { return Err("local source concurrent query changed".into()); }
++        } else { state.query = Some(query.clone()); }
++        Ok(query)
++    }
++
++    /// At most one remember_prepared invocation per retained entry. After the
++    /// Submitted cut, any error/cancellation leaves only readback as recovery.
++    pub async fn save(&self) -> Result<NativeLocalStoredSourceV1> {
++        let query = self.prepare().await?;
++        {
++            let mut state = self.entry.state.lock().map_err(|_| "local source state poisoned")?;
++            if let Some(acknowledgement) = &state.acknowledgement {
++                return Ok(NativeLocalStoredSourceV1 { live: self.clone(), acknowledgement: acknowledgement.clone() });
++            }
++            if state.submitted {
++                return Err("local source already submitted; query the original commit, never resubmit".into());
++            }
++            if state.query.as_ref() != Some(&query) { return Err("local source query changed".into()); }
++            state.submitted = true;
++        }
++        let receipt = self.owner.writer.remember_prepared(
++            &query, &self.access(), &self.entry.source, &self.entry.memory, &self.entry.facts,
++        ).await?;
++        if receipt.operation_digest != query.operation_digest
++            || receipt.input_payload_sha256 != query.input_payload_sha256
++            || receipt.source_content_sha256 != query.source_content_sha256
++        { return Err("local source write response does not match its original query".into()); }
++        self.observe_commit(ProductionCognitiveCommitAcknowledgementV1 {
++            query,
++            memory: receipt.write.memory.id,
++            source: receipt.write.source,
++            provenance_event_id: receipt.provenance_event_id,
++            provenance_outbox_id: receipt.provenance_outbox_id,
++            provenance_commit_event_id: receipt.provenance_commit_event_id,
++            write_digest: receipt.write_digest,
++            projection_output_sha256: receipt.write.projection.output_sha256,
++        })
++    }
++
++    /// A missing row is one observed cut, not proof that an in-flight operation
++    /// cannot commit later. This never clears Submitted or restores a cold join.
++    pub async fn query(&self) -> Result<Option<NativeLocalStoredSourceV1>> {
++        let query = self.prepare().await?;
++        let observed = self.owner.writer.read_remember_commit(&self.access(), &query).await?;
++        observed.map(|acknowledgement| self.observe_commit(acknowledgement)).transpose()
++    }
++
++    fn access(&self) -> CognitiveAccess {
++        CognitiveAccess::agent_private(self.owner.writer.owner_agent_id().clone())
++    }
++
++    fn observe_commit(&self, acknowledgement: ProductionCognitiveCommitAcknowledgementV1)
++        -> Result<NativeLocalStoredSourceV1> {
++        let mut state = self.entry.state.lock().map_err(|_| "local source state poisoned")?;
++        let query = state.query.as_ref().ok_or("local source has no original query")?;
++        let expected_source = SourceRevisionId::new(SourceEventId::parse(query.source_id.clone())?);
++        if &acknowledgement.query != query
++            || acknowledgement.memory.memory_id.as_str() != query.memory_id
++            || acknowledgement.memory.revision != 1
++            || acknowledgement.source != expected_source
++            || state.acknowledgement.as_ref().is_some_and(|known| known != &acknowledgement)
++        { return Err("local source commit differs from its original physical operation".into()); }
++        state.acknowledgement = Some(acknowledgement.clone());
++        Ok(NativeLocalStoredSourceV1 { live: self.clone(), acknowledgement })
++    }
++}
++
++impl NativeLocalStoredSourceV1 {
++    pub fn row_id(&self) -> Digest32 { self.live.row_id() }
++    pub fn acknowledgement(&self) -> &ProductionCognitiveCommitAcknowledgementV1 { &self.acknowledgement }
++    pub fn document_sha256(&self) -> &Sha256Digest { self.live.document_sha256() }
++    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++}
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_memory_document.rs
+@@ -0,0 +1,182 @@
++//! Complete bounded history from a privately joined LocalRead observation.
++//! Cold JSON is data; it cannot reconstruct the join, batch or any permission.
++
++use std::io::Write;
++
++use codex_hepta_contracts::Sha256Digest;
++use codex_hepta_neuron::LOCAL_READ_STATE_WIDTH_V1;
++use codex_hepta_neuron::LocalReadStateKindV1;
++use codex_hepta_neuron::local_read_state_feature_schema_digest_v1;
++use codex_hepta_neuron::local_read_state_feature_space_digest_v1;
++use codex_hepta_types::Digest32;
++use serde::Serialize;
++
++use super::NativeLocalStateTeacherJoinV1;
++use super::Result;
++use super::super::replay::finite_document;
++
++const MAX_DOCUMENT_BYTES: usize = 64 * 1024;
++pub(super) const PROFILE: &str = "hepta.native.local-read-teacher-source.v1";
++
++pub(super) struct Material {
++    pub(super) row_id: Digest32,
++    pub(super) content: String,
++    pub(super) content_sha256: Sha256Digest,
++}
++
++#[derive(Serialize)]
++struct Document<'a> {
++    profile: &'static str,
++    assertion: &'static str,
++    physical_row_id: [u8; 32],
++    owner: &'a str,
++    agent_generation: u64,
++    selection_id: &'a str,
++    label_id: &'a str,
++    state_version: u8,
++    state_sha256: &'a str,
++    canonical_state: &'a str,
++    student_execution_json: &'a str,
++    fresh_teacher_thread_id: &'a str,
++    actual_teacher_session_json: &'a str,
++    canonical_parent_artifact_json: &'a str,
++    parent_artifact_digest: [u8; 32],
++    head_digest: [u8; 32],
++    head_generation: u64,
++    cell_id: &'a str,
++    feature_schema_digest: &'a str,
++    feature_space_digest: &'a str,
++    ordered_actions: &'a [String],
++    source_digest: [u8; 32],
++    profile_digest: [u8; 32],
++    pretarget_digest: [u8; 32],
++    request_id: &'a str,
++    payload_digest: [u8; 32],
++    user_input_digest: [u8; 32],
++    batch_request_id: &'a str,
++    batch_generation: u64,
++    batch_encoder_digest: [u8; 32],
++    batch_cell_ids: Vec<&'a str>,
++    batch_input_digest: [u8; 32],
++    batch_feature_digest: [u8; 32],
++    batch_values_q24: &'a [i64],
++    complete_finite_teacher_document_json: &'a str,
++    join_digest: [u8; 32],
++    teacher_action_id: &'a str,
++    teacher_action_index: usize,
++    authority_mask: u8,
++}
++
++pub(super) fn material(join: &NativeLocalStateTeacherJoinV1) -> Result<Material> {
++    let source = join.source();
++    let input = join.pre_target();
++    let batch = input.batch();
++    let head = input.parent().head();
++    let observation = join.observation();
++    let binding = observation.binding().app_server_binding.as_ref()
++        .ok_or("local source lacks its actual AppServer transport binding")?;
++    let parent_json = String::from_utf8(input.parent().to_bytes()?)?;
++    if source.agent_id() != observation.owner()
++        || source.selection_generation() != observation.generation()
++        || source.canonical_state() != input.state().text()
++        || source.state_sha256() != &Sha256Digest::for_bytes(source.canonical_state().as_bytes())
++        || input.state().kind() != LocalReadStateKindV1::Observed
++        || parent_json != source.head_json()
++        || Digest32::of_bytes(parent_json.as_bytes()) != input.parent_digest()
++        || source.feature_schema_digest() != local_read_state_feature_schema_digest_v1().to_string()
++        || source.feature_space_digest() != local_read_state_feature_space_digest_v1().to_string()
++        || !source.ordered_actions().iter().map(String::as_str)
++            .eq(["read_primary", "read_backup", "stop"])
++        || batch.request_id() != input.request_id()
++        || batch.generation() != head.generation()
++        || batch.encoder_digest() != head.encoder_digest()
++        || batch.encoder_digest() != local_read_state_feature_space_digest_v1()
++        || batch.cell_ids() != std::slice::from_ref(head.cell_id())
++        || batch.feature_vector_q24().len() != LOCAL_READ_STATE_WIDTH_V1
++        || batch.feature_vector_q24() != input.state().values_q24()
++        || batch.input_digest() != input.state().input_digest()
++        || source.ordered_actions().get(join.action_index()).map(String::as_str)
++            != Some(join.action_id().as_str())
++        || binding.session_id.as_str() != join.session().session_id
++        || binding.client_user_message_id != *input.request_id()
++        || join.authority().flags().wire_mask() != 0
++    {
++        return Err("local source no longer matches its complete private joined material".into());
++    }
++    // Physical teacher observation coordinates, independent of a later policy,
++    // training run, use context or model-update lease revision.
++    // Digest32::of_parts does not frame variable-length fields. A typed tuple
++    // provides unambiguous field boundaries; none of these IDs is assumed fixed.
++    let row_id = Digest32::of_bytes(&serde_json::to_vec(&(
++        "hepta.native.local-read-physical-row.v1",
++        observation.owner().as_str(),
++        observation.generation(),
++        observation.binding().operation_id.as_str(),
++        observation.binding().thread_id.as_str(),
++        binding.session_id.as_str(),
++        binding.client_user_message_id.as_str(),
++    ))?);
++    let execution_json = serde_json::to_string(source.execution())?;
++    let session_json = serde_json::to_string(join.session())?;
++    // Existing exhaustive finite observation serialization; its old body and
++    // independent 64 KiB rejection remain unchanged.
++    let teacher_json = finite_document(observation)?;
++    let value = Document {
++        profile: PROFILE,
++        assertion: "observed byte relationships; teacher correctness, utility and current use/update permission are not established",
++        physical_row_id: row_id.into_array(),
++        owner: observation.owner().as_str(),
++        agent_generation: observation.generation(),
++        selection_id: source.selection_id().as_str(),
++        label_id: source.label_id().as_str(),
++        state_version: source.state_version(),
++        state_sha256: source.state_sha256().as_str(),
++        canonical_state: source.canonical_state(),
++        student_execution_json: &execution_json,
++        fresh_teacher_thread_id: source.fresh_thread_id(),
++        actual_teacher_session_json: &session_json,
++        canonical_parent_artifact_json: &parent_json,
++        parent_artifact_digest: input.parent_digest().into_array(),
++        head_digest: head.head_digest().into_array(),
++        head_generation: head.generation().get(),
++        cell_id: head.cell_id().as_str(),
++        feature_schema_digest: source.feature_schema_digest(),
++        feature_space_digest: source.feature_space_digest(),
++        ordered_actions: source.ordered_actions(),
++        source_digest: input.source_digest().into_array(),
++        profile_digest: input.profile_digest().into_array(),
++        pretarget_digest: input.digest().into_array(),
++        request_id: input.request_id().as_str(),
++        payload_digest: input.payload_digest().into_array(),
++        user_input_digest: input.user_input_digest().into_array(),
++        batch_request_id: batch.request_id().as_str(),
++        batch_generation: batch.generation().get(),
++        batch_encoder_digest: batch.encoder_digest().into_array(),
++        batch_cell_ids: batch.cell_ids().iter().map(|id| id.as_str()).collect(),
++        batch_input_digest: batch.input_digest().into_array(),
++        batch_feature_digest: batch.feature_digest().into_array(),
++        batch_values_q24: batch.feature_vector_q24(),
++        complete_finite_teacher_document_json: &teacher_json,
++        join_digest: join.digest().into_array(),
++        teacher_action_id: join.action_id().as_str(),
++        teacher_action_index: join.action_index(),
++        authority_mask: join.authority().flags().wire_mask(),
++    };
++    let mut output = BoundedDocument(Vec::with_capacity(MAX_DOCUMENT_BYTES));
++    serde_json::to_writer(&mut output, &value)?;
++    let content = String::from_utf8(output.0)?;
++    let content_sha256 = Sha256Digest::for_bytes(content.as_bytes());
++    Ok(Material { row_id, content, content_sha256 })
++}
++
++struct BoundedDocument(Vec<u8>);
++impl Write for BoundedDocument {
++    fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
++        if bytes.len() > MAX_DOCUMENT_BYTES - self.0.len() {
++            return Err(std::io::Error::other("complete LocalRead source exceeds 64 KiB"));
++        }
++        self.0.extend_from_slice(bytes);
++        Ok(bytes.len())
++    }
++    fn flush(&mut self) -> std::io::Result<()> { Ok(()) }
++}
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_memory_replay.rs
+@@ -0,0 +1,96 @@
++//! Current Replay reads through the exact same retained production writer.
++
++use codex_hepta_memory::FederationConsumerAccess;
++use codex_hepta_memory::SharedExperiencePurposeV1;
++use codex_hepta_memory::SharedExperienceUseV1;
++
++use super::*;
++
++const LOCAL_REPLAY_PREFIX: &str = "hepta.native.local-read.use.v1:";
++
++/// Retained original join and an observed use cut, not a ModelUpdate permit.
++/// No Deserialize or public raw receipt/join constructor is provided.
++#[derive(Clone)]
++pub struct NativeLocalReplaySourceV1 {
++    stored: NativeLocalStoredSourceV1,
++    source: SharedExperienceUseV1,
++    binding_digest: Digest32,
++}
++
++impl NativeLocalStoredSourceV1 {
++    /// The embedding authenticates consumer identity; a parameter string is not
++    /// authentication. The eventual trainer separately fixes its full context
++    /// digest and must require this exact scope, not any digest in this namespace.
++    pub async fn read_replay(
++        &self,
++        consumer: &FederationConsumerAccess,
++        policy_id: &Sha256Digest,
++        purpose: &SharedExperiencePurposeV1,
++    ) -> Result<NativeLocalReplaySourceV1> {
++        let SharedExperiencePurposeV1::Replay { parameter_scope, artifact_consumer } = purpose else {
++            return Err("LocalRead source requires explicit Replay".into());
++        };
++        let context: Digest32 = parameter_scope.strip_prefix(LOCAL_REPLAY_PREFIX)
++            .ok_or("LocalRead Replay has a different use domain")?.parse()?;
++        if context.is_zero() || parameter_scope != &format!("{LOCAL_REPLAY_PREFIX}{context}")
++            || artifact_consumer != consumer.agent_id() {
++            return Err("LocalRead Replay scope/recipient is not exact".into());
++        }
++        let source = self.live.owner.writer.read_shared_replay(consumer, policy_id, purpose).await?;
++        self.require_source(&source)?;
++        let binding_digest = Digest32::of_bytes(&serde_json::to_vec(&(
++            "hepta.native.local-read-current-source.v1",
++            self.row_id().into_array(),
++            self.live.entry.join.digest().into_array(),
++            self.document_sha256().as_str(),
++            source.source_support_digest().as_str(),
++            source.consumer().agent_id().as_str(),
++            source.consumer().workspace_sha256().as_str(),
++            parameter_scope,
++            artifact_consumer.as_str(),
++            source.policy_id().as_str(),
++            source.policy_revision(),
++            source.expires_at_unix_seconds(),
++        ))?);
++        self.live.owner.writer.revalidate_shared_replay(&source).await?;
++        Ok(NativeLocalReplaySourceV1 { stored: self.clone(), source, binding_digest })
++    }
++
++    fn require_source(&self, source: &SharedExperienceUseV1) -> Result<()> {
++        let entry = &self.live.entry;
++        let material = document::material(&entry.join)?;
++        let memory = source.memory();
++        if material.row_id != self.row_id()
++            || material.content != entry.document.content
++            || material.content_sha256 != *self.document_sha256()
++            || source.owner_id() != self.live.owner.writer.owner_agent_id()
++            || source.owner_id() != entry.join.observation().owner()
++            || memory.id != self.acknowledgement.memory
++            || memory.content != material.content
++            || memory.content_sha256 != material.content_sha256
++            || memory.scope != CognitiveScope::AgentPrivate
++            || memory.verification != MemoryVerification::Verified
++            || memory.lifecycle != MemoryLifecycleState::Active
++            || memory.valid_from_unix_seconds != entry.source.observed_at_unix_seconds
++            || memory.valid_to_unix_seconds.is_some()
++            || memory.citations.first() != Some(&self.acknowledgement.source)
++        { return Err("LocalRead Replay differs from the original committed complete source".into()); }
++        Ok(())
++    }
++}
++
++impl NativeLocalReplaySourceV1 {
++    pub fn row_id(&self) -> Digest32 { self.stored.row_id() }
++    pub fn binding_digest(&self) -> Digest32 { self.binding_digest }
++    pub fn source_support_digest(&self) -> Sha256Digest { self.source.source_support_digest() }
++    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++
++    /// Both owner reads and elapsed-time checks remain necessary at later use.
++    /// This does not retroactively authorize earlier or cross-owner operations.
++    pub async fn read_join(&self) -> Result<NativeLocalStateTeacherJoinV1> {
++        self.stored.require_source(&self.source)?;
++        self.stored.live.owner.writer.revalidate_shared_replay(&self.source).await?;
++        Ok(self.stored.live.entry.join.clone())
++    }
++
++}
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_memory_tests.rs
+@@ -0,0 +1,245 @@
++//! Reuses the actual two privately joined teacher observations from the parent
++//! transport test. This fixture issues only explicit test Memory credentials;
++//! it neither constructs a join nor makes additional teacher/tool requests.
++
++use super::*;
++use codex_hepta_contracts::AgentId;
++use codex_hepta_memory::CognitiveAccess;
++use codex_hepta_memory::CognitiveStore;
++use codex_hepta_memory::FederationConsumerAccess;
++use codex_hepta_memory::ProductionAuthorityLease;
++use codex_hepta_memory::ProductionAuthorityToken;
++use codex_hepta_memory::ProductionAuthorityVerifier;
++use codex_hepta_memory::ProductionCognitiveMutation;
++use codex_hepta_memory::ProductionCognitiveMutationError;
++use codex_hepta_memory::ProductionCognitiveMutationQueryV1;
++use codex_hepta_memory::ProductionDurableWriter;
++use codex_hepta_memory::ProductionWriterError;
++use codex_hepta_memory::SharedExperienceGrantV1;
++use codex_hepta_memory::SharedExperiencePurposeV1;
++use codex_hepta_paths::HeptaFleetRoot;
++use std::assert_eq;
++use std::assert_ne;
++use std::sync::atomic::{AtomicBool, Ordering};
++use std::time::{SystemTime, UNIX_EPOCH};
++
++struct Fixture {
++    temp: tempfile::TempDir,
++    writer: Arc<ProductionDurableWriter>,
++    admin: CognitiveStore,
++    capability: Arc<dyn ProductionCognitiveMutation>,
++    revoked: Arc<AtomicBool>,
++    authority: ProductionAuthorityLease,
++    access: CognitiveAccess,
++}
++
++impl Fixture {
++    async fn new(owner: &AgentId) -> Result<Self> {
++        let temp = tempfile::tempdir()?;
++        let store = open_store(temp.path(), owner).await?;
++        let admin = store.clone();
++        let revoked = Arc::new(AtomicBool::new(false));
++        let authority = ProductionAuthorityLease::from_verified_parts(
++            owner.clone(), Sha256Digest::for_bytes(b"explicit-local-read-memory-fixture"),
++            10, 5, now()? as u64 + 3600,
++            ProductionAuthorityToken::from_verified_bytes(b"local-read-test-token".to_vec())?,
++        )?;
++        let writer = Arc::new(ProductionDurableWriter::open_with_live_verifier(
++            store, authority.clone(), verifier(Arc::clone(&revoked)), "local-read-memory-test", 1,
++        ).await?);
++        let capability: Arc<dyn ProductionCognitiveMutation> =
++            Arc::new(writer.cognitive_mutation_capability()?);
++        Ok(Self { temp, writer, admin, capability, revoked, authority,
++            access: CognitiveAccess::agent_private(owner.clone()) })
++    }
++}
++
++fn now() -> Result<i64> {
++    Ok(i64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs())?)
++}
++
++fn verifier(revoked: Arc<AtomicBool>) -> Arc<dyn ProductionAuthorityVerifier> {
++    Arc::new(move |_: &ProductionAuthorityLease, _: &AgentId| {
++        if revoked.load(Ordering::SeqCst) {
++            Err("explicit test-only Memory authority withdrawn".to_owned())
++        } else {
++            Ok(())
++        }
++    })
++}
++
++async fn open_store(root: &Path, owner: &AgentId) -> Result<CognitiveStore> {
++    let fleet = root.join("fleet");
++    std::fs::create_dir_all(&fleet)?;
++    let fleet = HeptaFleetRoot::parse(fleet.canonicalize()?)?;
++    Ok(CognitiveStore::open(&fleet.layout().agent(owner)).await?)
++}
++
++fn purpose(consumer: &FederationConsumerAccess) -> SharedExperiencePurposeV1 {
++    SharedExperiencePurposeV1::Replay {
++        // Explicit source-read fixture scope; this is not a fit context/grant.
++        parameter_scope: format!("hepta.native.local-read.use.v1:{}",
++            Digest32::of_bytes(b"actual-local-read-source-fixture")),
++        artifact_consumer: consumer.agent_id().clone(),
++    }
++}
++
++pub(super) async fn exercise(joins: &[NativeLocalStateTeacherJoinV1]) -> Result<()> {
++    assert_eq!(joins.len(), 2);
++    assert_ne!(joins[0].observation().digest(), joins[1].observation().digest());
++    assert_eq!(joins[0].pre_target().batch().input_digest(), joins[1].pre_target().batch().input_digest(),
++        "these two real rows are intentionally unsuitable as disjoint train/retention");
++    persisted_current_and_historical(joins).await?;
++    submitted_unknown_never_resubmits(&joins[0]).await
++}
++
++async fn persisted_current_and_historical(joins: &[NativeLocalStateTeacherJoinV1]) -> Result<()> {
++    let f = Fixture::new(joins[0].observation().owner()).await?;
++    let (query, acknowledgement, grant, policy_id, anchor) = {
++        assert!(NativeLocalSourceOwnerV1::new(Arc::clone(&f.capability), 0).is_err());
++        assert!(NativeLocalSourceOwnerV1::new(Arc::clone(&f.capability), 33).is_err());
++        let bounded = NativeLocalSourceOwnerV1::new(Arc::clone(&f.capability), 1)?;
++        let source = bounded.stage(joins[0].clone())?;
++        let repeated = bounded.clone().stage(joins[0].clone())?;
++        assert_eq!(source.row_id(), repeated.row_id());
++        assert_eq!(source.document_sha256(), repeated.document_sha256());
++        assert!(bounded.stage(joins[1].clone()).is_err());
++        assert_eq!(source.authority(), AuthorityPosture::DENY_ALL);
++        assert_eq!(source.phase()?, NativeLocalSourcePhaseV1::Prepared);
++        let before = f.writer.recovery_anchor().await?;
++        let query = source.prepare().await?;
++        assert_eq!(query, repeated.prepare().await?);
++        assert!(source.query().await?.is_none());
++        assert_eq!(source.phase()?, NativeLocalSourcePhaseV1::Prepared);
++        assert_eq!(f.writer.recovery_anchor().await?, before);
++
++        let saved = source.save().await?;
++        let acknowledgement = saved.acknowledgement().clone();
++        let written = f.writer.recovery_anchor().await?;
++        assert_ne!(written, before);
++        assert_eq!(source.phase()?, NativeLocalSourcePhaseV1::CommitObserved);
++        assert_eq!(repeated.phase()?, NativeLocalSourcePhaseV1::CommitObserved);
++        assert_eq!(repeated.save().await?.acknowledgement(), &acknowledgement);
++        assert_eq!(repeated.query().await?.ok_or("missing actual commit")?.acknowledgement(), &acknowledgement);
++        assert_eq!(f.writer.recovery_anchor().await?, written);
++        assert_eq!(saved.authority(), AuthorityPosture::DENY_ALL);
++        let actual = f.admin.latest_memory(&f.access, &acknowledgement.memory.memory_id).await?;
++        assert!(actual.content.len() <= 64 * 1024);
++        assert_eq!(&actual.content_sha256, saved.document_sha256());
++        let document: serde_json::Value = serde_json::from_str(&actual.content)?;
++        assert_eq!(document["profile"], "hepta.native.local-read-teacher-source.v1");
++        assert_eq!(document["physical_row_id"], serde_json::to_value(saved.row_id().into_array())?);
++        assert_eq!(document["canonical_state"], joins[0].source().canonical_state());
++        assert_eq!(document["canonical_parent_artifact_json"], joins[0].source().head_json());
++        assert_eq!(document["batch_values_q24"], serde_json::to_value(joins[0].pre_target().batch().feature_vector_q24())?);
++        assert_eq!(document["teacher_action_id"], joins[0].action_id().as_str());
++        let finite: serde_json::Value = serde_json::from_str(document["complete_finite_teacher_document_json"]
++            .as_str().ok_or("missing complete original finite document")?)?;
++        let observation = joins[0].observation();
++        assert_eq!(finite["request_json"], std::str::from_utf8(observation.request_payload())?);
++        assert_eq!(finite["terminal_json"], std::str::from_utf8(observation.terminal_payload())?);
++        assert_eq!(finite["output_json"], std::str::from_utf8(observation.output_payload())?);
++        assert_eq!(finite["teacher_message_json"], std::str::from_utf8(
++            observation.teacher_answer().ok_or("missing actual final answer")?.message_payload(),
++        )?);
++        assert_eq!(document["student_execution_json"], serde_json::to_string(joins[0].source().execution())?);
++
++        let consumer = FederationConsumerAccess::new(
++            AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c42")?,
++            Sha256Digest::for_bytes(b"actual-local-read-consumer-fixture"),
++        );
++        let grant = SharedExperienceGrantV1 {
++            memory_id: acknowledgement.memory.memory_id.clone(), memory_revision: 1,
++            consumer: consumer.clone(), purpose: purpose(&consumer),
++            expires_at_unix_seconds: now()? + 3600,
++        };
++        // Only this explicit test administrator installs policy. The source
++        // writer/read handles never grant Replay or ModelUpdate themselves.
++        let policy = f.admin.grant_shared_experience(&f.access, &grant, 0).await?;
++        let replay = saved.read_replay(&consumer, policy.policy_id(), &grant.purpose).await?;
++        assert_eq!(replay.authority(), AuthorityPosture::DENY_ALL);
++        assert_eq!(replay.row_id(), saved.row_id());
++        assert_eq!(replay.read_join().await?.digest(), joins[0].digest());
++        assert!(saved.read_replay(&consumer, policy.policy_id(), &SharedExperiencePurposeV1::Recall).await.is_err());
++        let other = FederationConsumerAccess::new(consumer.agent_id().clone(), Sha256Digest::for_bytes(b"other-workspace"));
++        assert!(saved.read_replay(&other, policy.policy_id(), &grant.purpose).await.is_err());
++        let wrong_scope = SharedExperiencePurposeV1::Replay {
++            parameter_scope: format!("hepta.native.local-read.use.v1:{}", Digest32::of_bytes(b"other-context")),
++            artifact_consumer: consumer.agent_id().clone(),
++        };
++        assert!(saved.read_replay(&consumer, policy.policy_id(), &wrong_scope).await.is_err());
++        f.revoked.store(true, Ordering::SeqCst);
++        assert!(f.admin.read_shared_experience(&consumer, policy.policy_id(), &grant.purpose).await.is_ok());
++        assert!(replay.read_join().await.is_err(), "the same writer's live verifier is still required");
++        f.revoked.store(false, Ordering::SeqCst);
++
++        // A different actual physical observation has another row, despite
++        // equal numerical features; even an active policy cannot swap its data.
++        let second_owner = NativeLocalSourceOwnerV1::new(Arc::clone(&f.capability), 1)?;
++        let second = second_owner.stage(joins[1].clone())?.save().await?;
++        assert_ne!(second.row_id(), saved.row_id());
++        let second_grant = SharedExperienceGrantV1 {
++            memory_id: second.acknowledgement().memory.memory_id.clone(), ..grant.clone()
++        };
++        let second_policy = f.admin.grant_shared_experience(&f.access, &second_grant, 0).await?;
++        assert!(saved.read_replay(&consumer, second_policy.policy_id(), &second_grant.purpose).await.is_err());
++        assert_eq!(second.read_replay(&consumer, second_policy.policy_id(), &second_grant.purpose)
++            .await?.read_join().await?.digest(), joins[1].digest());
++
++        let renewed_grant = SharedExperienceGrantV1 { expires_at_unix_seconds: grant.expires_at_unix_seconds + 1, ..grant.clone() };
++        let renewed = f.admin.grant_shared_experience(&f.access, &renewed_grant, 1).await?;
++        assert_eq!(renewed.policy_id(), policy.policy_id());
++        assert!(replay.read_join().await.is_err());
++        let current = saved.read_replay(&consumer, renewed.policy_id(), &renewed_grant.purpose).await?;
++        assert_eq!(current.row_id(), replay.row_id(), "policy revisions never mint another physical row");
++        assert_ne!(current.binding_digest(), replay.binding_digest());
++        assert_eq!(bounded.stage(joins[0].clone())?.row_id(), source.row_id());
++        f.admin.revoke_shared_replay_policy(&f.access, renewed.policy_id(), renewed.policy_revision()).await?;
++        assert!(current.read_join().await.is_err());
++        assert!(saved.read_replay(&consumer, renewed.policy_id(), &renewed_grant.purpose).await.is_err());
++        assert_eq!(source.query().await?.ok_or("missing historical commit")?.acknowledgement(), &acknowledgement);
++        (query, acknowledgement, renewed_grant, renewed.policy_id().clone(), f.writer.recovery_anchor().await?)
++    };
++    let Fixture { temp, writer, admin, capability, revoked, authority, access } = f;
++    drop(capability);
++    drop(writer);
++    drop(admin);
++    let store = open_store(temp.path(), joins[0].observation().owner()).await?;
++    let writer = Arc::new(ProductionDurableWriter::open_with_live_verifier(
++        store, authority, verifier(revoked), "local-read-memory-test", 1,
++    ).await?);
++    let capability = writer.cognitive_mutation_capability()?;
++    let cold_query: ProductionCognitiveMutationQueryV1 = serde_json::from_slice(&serde_json::to_vec(&query)?)?;
++    assert_eq!(capability.read_remember_commit(&access, &cold_query).await?, Some(acknowledgement));
++    assert!(capability.read_shared_replay(&grant.consumer, &policy_id, &grant.purpose).await.is_err());
++    assert_eq!(writer.recovery_anchor().await?, anchor);
++    // Only history was decoded. No API reconstructs a stored/live join from it.
++    Ok(())
++}
++
++async fn submitted_unknown_never_resubmits(join: &NativeLocalStateTeacherJoinV1) -> Result<()> {
++    let f = Fixture::new(join.observation().owner()).await?;
++    let owner = NativeLocalSourceOwnerV1::new(Arc::clone(&f.capability), 1)?;
++    let source = owner.stage(join.clone())?;
++    let query = source.prepare().await?;
++    let before = f.writer.recovery_anchor().await?;
++    f.revoked.store(true, Ordering::SeqCst);
++    let error = match source.save().await {
++        Err(error) => error,
++        Ok(_) => return Err("revoked actual Memory writer unexpectedly saved".into()),
++    };
++    assert!(matches!(error.downcast_ref::<ProductionCognitiveMutationError>(),
++        Some(ProductionCognitiveMutationError::Authority(ProductionWriterError::AuthorityRejected(reason)))
++            if reason == "explicit test-only Memory authority withdrawn"));
++    assert_eq!(source.phase()?, NativeLocalSourcePhaseV1::SubmittedUnknown);
++    f.revoked.store(false, Ordering::SeqCst);
++    assert!(source.query().await?.is_none());
++    assert_eq!(source.phase()?, NativeLocalSourcePhaseV1::SubmittedUnknown);
++    assert!(source.save().await.is_err());
++    assert!(owner.stage(join.clone())?.save().await.is_err());
++    assert_eq!(source.prepare().await?, query);
++    assert_eq!(f.writer.recovery_anchor().await?, before);
++    // This isolates an actual authority error after Submitted. It is not a
++    // native cancellation/late-commit scheduling experiment.
++    Ok(())
++}
+--- a/codex-rs/hepta-infer-worker-host/src/native_plain_replay.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_plain_replay.rs
+@@ -403,7 +403,7 @@
+     }
+ }
+ 
+-fn finite_document(observation: &NativeObservedTurnV1) -> Result<String> {
++pub(super) fn finite_document(observation: &NativeObservedTurnV1) -> Result<String> {
+     // Exhaustive construction binds every current retained observation field;
+     // a future field must be consciously included or the read API narrowed.
+     let NativeObservedTurnV1 {
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs
+@@ -36,6 +36,14 @@
+ pub use replay::NativePlainTurnSaveFailureV1;
+ pub use replay::NativePlainTurnSavePhaseV1;
+ pub use replay::NativeStoredPlainTurnV1;
++
++#[path = "native_local_memory.rs"]
++mod local_memory;
++pub use local_memory::NativeLocalReplaySourceV1;
++pub use local_memory::NativeLocalSourceOwnerV1;
++pub use local_memory::NativeLocalSourcePhaseV1;
++pub use local_memory::NativeLocalSourceV1;
++pub use local_memory::NativeLocalStoredSourceV1;
+ 
+ #[path = "native_lexical_input.rs"]
+ mod lexical;

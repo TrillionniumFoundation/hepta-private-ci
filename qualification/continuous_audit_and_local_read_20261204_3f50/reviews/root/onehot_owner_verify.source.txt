@@ -1,0 +1,112 @@
+"""Root source-only checks, including exact predecessor and complete patch bytes."""
+from pathlib import Path
+import difflib
+import gzip
+import hashlib
+import json
+import re
+
+ROOT = Path('/tmp/hepta-native-followup-3f50')
+OUT = Path(__file__).parent
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def identity(b):
+    return {'size': len(b), 'sha256': sha(b), 'git_mode': '100644',
+            'git_blob': hashlib.sha1(b'blob ' + str(len(b)).encode() + b'\0' + b).hexdigest()}
+
+
+def canon(v):
+    return json.dumps(v, sort_keys=True, separators=(',', ':')).encode()
+
+
+current = json.loads(gzip.decompress((ROOT / 'local-learning-composition-root-v4/inputs.projected.json.gz').read_bytes()))
+assert sha(canon(current)) == 'fe3d74b192bcbe1f81ba93452fc0260c031866a8e4fe9fc65303bde57a1214c7'
+layers = [
+    ('local-read-onehot-proposal-source-v1/prefmt-v1', 'e4f52b7158d25d7335aaa7ad800add1b0cb53b7a47dac5c0cfb7c51fe88ab110'),
+    ('local-read-onehot-owner-source-v1/stage-b1-prefmt-v1', '0d83b7e5e9ac0d0b418faf59004785532833f4266a0eb25d7d660c6413d749aa'),
+    ('local-read-onehot-owner-source-v1/stage-b2-production-prefmt-v1', '65b86237d3407461e864df11093fb7eb756835a126ed0e034b1864ec6427d3dd'),
+    ('local-read-onehot-owner-source-v1/stage-b3-tests-prefmt-v1', '2684107b17381e29e527829c1a7d577f9db00503aa80d653979d4df707b6ce8a'),
+    ('local-read-onehot-owner-source-v1/stage-b4-input-binding-prefmt-v1', 'fe7f10fc9300305777abf4f276232be9adb317b32bc2ab8e0a19cf6987000546'),
+]
+records = []
+sources = {}
+new_tests = []
+for name, expected in layers:
+    d = ROOT / name
+    raw = (d / 'SOURCE_IDENTITIES.json').read_bytes()
+    assert sha(raw) == expected
+    manifest = json.loads(raw)
+    rows = manifest['files']
+    chunks = []
+    before_digest = sha(canon(current))
+    for row in rows:
+        p = row['path']
+        assert current.get(p) == row['before'], (name, p)
+        before = b'' if row['before'] is None else (d / 'original' / p).read_bytes()
+        if before:
+            assert identity(before) == row['before']
+        after = (d / 'source' / p).read_bytes()
+        assert identity(after) == row['after']
+        if name != 'local-read-onehot-proposal-source-v1/prefmt-v1':
+            chunks.append('diff --git a/' + p + ' b/' + p + '\n')
+        chunks.extend(difflib.unified_diff(before.decode().splitlines(keepends=True),
+            after.decode().splitlines(keepends=True), fromfile='a/' + p if before else '/dev/null', tofile='b/' + p))
+        current[p] = row['after']
+        sources[p] = after
+        if 'stage-b3-' in name:
+            old_names = set(re.findall(rb'#\[test\]\s*fn\s+(\w+)', before))
+            names = re.findall(rb'#\[test\]\s*fn\s+(\w+)', after)
+            assert old_names.issubset(set(names))
+            new_tests.extend({'path': p, 'name': n.decode(), 'status': 'NOT_DISCOVERED_NOT_RUN'} for n in names if n not in old_names)
+    patch = ''.join(chunks).encode()
+    assert patch == (d / 'SOURCE_DIFF.patch').read_bytes()
+    counts = {'added': sum(s.startswith('+') and not s.startswith('+++') for s in patch.decode().splitlines()),
+              'deleted': sum(s.startswith('-') and not s.startswith('---') for s in patch.decode().splitlines())}
+    if 'stage-b3-' in name:
+        assert counts == {'added': 375, 'deleted': 0}
+    if 'stage-b4-' in name:
+        assert counts == {'added': 17, 'deleted': 9}
+    records.append({'directory': name, 'manifest': identity(raw), 'paths': rows,
+        'complete_patch': identity(patch), 'line_counts': counts, 'before_map_digest': before_digest,
+        'after_map_digest': sha(canon(current))})
+assert len(new_tests) == 6
+p = 'codex-rs/hepta-neuron/src/'
+onehot = sources[p + 'cell_head_onehot.rs'].decode()
+live = sources[p + 'cell_head_update_onehot.rs'].decode()
+cold = sources[p + 'cell_head_training_onehot_material.rs'].decode()
+types = sources[p + 'cell_head_onehot_types.rs'].decode()
+assert 'input_digest != canonical_shared_encoder_input_digest_v1(features)' in onehot
+assert 'local_read_onehot_class(sample.features.input_digest(),' in onehot
+assert 'local_read_onehot_class(row.features.input_digest(),' in live
+assert 'local_read_onehot_class(row.parent_features.input_digest(),' in live
+assert 'local_read_onehot_class(Digest32::from_array(input), values, kind)' in cold
+assert 'canonical-identity-input-digest' in types
+assert 'does not include hashing time or byte processing' in types
+old_live_tests = (ROOT / layers[3][0] / 'original' / (p + 'cell_head_update_onehot_tests.rs')).read_bytes()
+assert sources[p + 'cell_head_update_onehot_tests.rs'].startswith(old_live_tests)
+retention = sources[p + 'cell_head_update_data.rs'].decode()
+assert 'let before = &row.parent_features;' in retention
+assert 'let after = &row.candidate_features;' in retention
+for contract in ['before.input_digest() != after.input_digest()',
+                 'before.feature_digest() != after.feature_digest()',
+                 'before.feature_vector_q24() != after.feature_vector_q24()']:
+    assert contract in retention
+result = {'schema': 'hepta.root.onehot-b3-b4-source-review.v1',
+    'status': 'IDENTITY64_01_SOURCE_LEVEL_CLOSED_NATIVE_NOT_RUN',
+    'layers': records, 'b3_new_test_definitions': new_tests,
+    'four_calls_share_canonical_identity_input_gate': True,
+    'retention_parent_candidate_input_feature_and_values_equal_in_original_gate': True,
+    'prior_b1_test_body_preserved_as_exact_prefix': True,
+    'plan_semantics_commits_identity_contract': True,
+    'shape_bin_does_not_claim_hash_time_or_buffers': True,
+    'historical_original_finding_and_open_reviews_retained': True,
+    'native_execution': False, 'qualification': 'NOT_RUN',
+    'does_not_claim_worker_profile_installation_or_chain_onehot_export': True}
+raw = (json.dumps(result, sort_keys=True, indent=2) + '\n').encode()
+with (OUT / 'ROOT_SOURCE_READBACK.json').open('xb') as f:
+    f.write(raw)
+print(json.dumps({'file': str(OUT / 'ROOT_SOURCE_READBACK.json'), **identity(raw)}, indent=2))

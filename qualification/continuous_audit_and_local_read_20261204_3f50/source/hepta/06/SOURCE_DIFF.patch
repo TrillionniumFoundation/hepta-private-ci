@@ -1,0 +1,352 @@
+--- a/codex-rs/hepta-memory/src/lib.rs
++++ b/codex-rs/hepta-memory/src/lib.rs
+@@ -410,6 +410,8 @@
+ pub use production_writer::ProductionCognitiveQueryFuture;
+ pub use production_writer::ProductionCognitiveReadFuture;
+ pub use production_writer::ProductionCognitiveReadbackError;
++pub use production_writer::ProductionCognitiveReplayReadFuture;
++pub use production_writer::ProductionCognitiveReplayRevalidationFuture;
+ pub use production_writer::ProductionDispatchFuture;
+ pub use production_writer::ProductionDispatchReceipt;
+ pub use production_writer::ProductionDispatchRequest;
+--- a/codex-rs/hepta-memory/src/production_cognitive_readback_tests.rs
++++ b/codex-rs/hepta-memory/src/production_cognitive_readback_tests.rs
+@@ -434,3 +434,6 @@
+ 
+ #[path = "production_cognitive_marker_tests.rs"]
+ mod marker_tests;
++
++#[path = "production_cognitive_replay_tests.rs"]
++mod replay_tests;
+--- /dev/null
++++ b/codex-rs/hepta-memory/src/production_cognitive_replay_tests.rs
+@@ -0,0 +1,219 @@
++//! Actual production-writer/SQLite reads with test-admin credentials. These
++//! fixtures are not a production issuer, external anchor or teacher source.
++
++use super::*;
++use crate::SharedExperienceGrantV1;
++use crate::cognitive_test_support::agent_id;
++use crate::cognitive_test_support::layout;
++use crate::cognitive_test_support::workspace;
++use std::assert_eq;
++
++struct Fixture {
++    temp: TempDir,
++    writer: Arc<ProductionDurableWriter>,
++    capability: Arc<dyn ProductionCognitiveMutation>,
++    revoked: Arc<AtomicBool>,
++    access: CognitiveAccess,
++    query: ProductionCognitiveMutationQueryV1,
++    acknowledgement: ProductionCognitiveCommitAcknowledgementV1,
++    grant: SharedExperienceGrantV1,
++    replay: SharedExperienceUseV1,
++}
++
++impl Fixture {
++    async fn new(lease: &str) -> Self {
++        let temp = TempDir::new().unwrap();
++        let revoked = Arc::new(AtomicBool::new(false));
++        let verifier: Arc<dyn ProductionAuthorityVerifier> =
++            Arc::new(TestVerifier(Arc::clone(&revoked)));
++        let writer = open(&temp, authority(1), verifier, lease, 1).await;
++        let capability: Arc<dyn ProductionCognitiveMutation> =
++            Arc::new(writer.cognitive_mutation_capability().unwrap());
++        let (access, source, draft, facts) = drafts();
++        let query = capability.prepare_remember_query(&access, &source, &draft, &facts)
++            .await.unwrap();
++        let written = capability.remember_prepared(&query, &access, &source, &draft, &facts)
++            .await.unwrap();
++        let acknowledgement = acknowledged(query.clone(), &written);
++        let consumer = FederationConsumerAccess::new(agent_id(42), workspace("sealed-replay"));
++        let grant = SharedExperienceGrantV1 {
++            memory_id: written.write.memory.id.memory_id,
++            memory_revision: 1,
++            consumer: consumer.clone(),
++            purpose: SharedExperiencePurposeV1::Replay {
++                parameter_scope: "local-read.fixture-only".into(),
++                artifact_consumer: consumer.agent_id().clone(),
++            },
++            expires_at_unix_seconds: i64::try_from(now_unix_seconds().unwrap()).unwrap() + 3600,
++        };
++        // A separate explicit test-admin policy operation. The mutation/read
++        // capability itself never grants Replay.
++        let replay = writer.store().grant_shared_experience(&access, &grant, 0).await.unwrap();
++        Self { temp, writer, capability, revoked, access, query, acknowledgement, grant, replay }
++    }
++}
++
++#[tokio::test]
++async fn sealed_replay_reader_requires_exact_existing_purpose_and_consumer_without_writing() {
++    let f = Fixture::new("sealed-replay-read").await;
++    let recall_grant = SharedExperienceGrantV1 {
++        purpose: SharedExperiencePurposeV1::Recall,
++        ..f.grant.clone()
++    };
++    let recall = f.writer.store().grant_shared_experience(&f.access, &recall_grant, 0)
++        .await.unwrap();
++    let before = f.writer.recovery_anchor().await.unwrap();
++    let actual = f.capability.read_shared_replay(&f.grant.consumer, f.replay.policy_id(), &f.grant.purpose)
++        .await.unwrap();
++    assert_eq!(actual, f.replay);
++    assert_eq!(actual, f.writer.store().read_shared_experience(
++        &f.grant.consumer, f.replay.policy_id(), &f.grant.purpose).await.unwrap());
++    f.capability.revalidate_shared_replay(&actual).await.unwrap();
++    assert_eq!(f.writer.store().read_shared_experience(
++        &recall_grant.consumer, recall.policy_id(), &recall_grant.purpose).await.unwrap(), recall);
++    assert!(matches!(f.capability.read_shared_replay(
++        &recall_grant.consumer, recall.policy_id(), &recall_grant.purpose).await,
++        Err(ProductionCognitiveMutationError::Store(CognitiveStoreError::AccessDenied(_)))));
++    assert!(matches!(f.capability.revalidate_shared_replay(&recall).await,
++        Err(ProductionCognitiveMutationError::Store(CognitiveStoreError::AccessDenied(_)))));
++    for consumer in [
++        FederationConsumerAccess::new(agent_id(43), f.grant.consumer.workspace_sha256().clone()),
++        FederationConsumerAccess::new(f.grant.consumer.agent_id().clone(), workspace("other")),
++    ] {
++        assert!(matches!(f.capability.read_shared_replay(
++            &consumer, f.replay.policy_id(), &f.grant.purpose).await,
++            Err(ProductionCognitiveMutationError::Store(CognitiveStoreError::AccessDenied(_)))));
++    }
++    for purpose in [
++        SharedExperiencePurposeV1::Replay {
++            parameter_scope: "different-parameter-scope".into(),
++            artifact_consumer: f.grant.consumer.agent_id().clone(),
++        },
++        SharedExperiencePurposeV1::Replay {
++            parameter_scope: "local-read.fixture-only".into(),
++            artifact_consumer: agent_id(43),
++        },
++    ] {
++        assert!(matches!(f.capability.read_shared_replay(
++            &f.grant.consumer, f.replay.policy_id(), &purpose).await,
++            Err(ProductionCognitiveMutationError::Store(CognitiveStoreError::AccessDenied(_)))));
++    }
++    let missing = Sha256Digest::for_bytes(b"no such source policy");
++    assert!(f.capability.read_shared_replay(&f.grant.consumer, &missing, &f.grant.purpose)
++        .await.is_err());
++    assert_eq!(f.writer.recovery_anchor().await.unwrap(), before);
++}
++
++#[tokio::test]
++async fn sealed_replay_reader_retains_live_authority_and_its_own_store() {
++    let f = Fixture::new("sealed-replay-authority").await;
++    let empty_temp = TempDir::new().unwrap();
++    let verifier: Arc<dyn ProductionAuthorityVerifier> =
++        Arc::new(TestVerifier(Arc::new(AtomicBool::new(false))));
++    let empty = open(&empty_temp, authority(1), verifier, "sealed-replay-empty", 1).await;
++    let empty_capability = empty.cognitive_mutation_capability().unwrap();
++    assert_eq!(empty_capability.owner_agent_id(), f.capability.owner_agent_id());
++    assert!(empty_capability.read_shared_replay(
++        &f.grant.consumer, f.replay.policy_id(), &f.grant.purpose).await.is_err(),
++        "equal owner text cannot redirect the capability to another store");
++    assert!(empty_capability.revalidate_shared_replay(&f.replay).await.is_err());
++    f.capability.revalidate_shared_replay(&f.replay).await.unwrap();
++    f.revoked.store(true, Ordering::SeqCst);
++    assert_eq!(f.writer.store().read_shared_experience(
++        &f.grant.consumer, f.replay.policy_id(), &f.grant.purpose).await.unwrap(), f.replay,
++        "the policy itself is still active, isolating the live writer check");
++    assert!(matches!(f.capability.read_shared_replay(
++        &f.grant.consumer, f.replay.policy_id(), &f.grant.purpose).await,
++        Err(ProductionCognitiveMutationError::Authority(ProductionWriterError::AuthorityRejected(_)))));
++    assert!(matches!(f.capability.revalidate_shared_replay(&f.replay).await,
++        Err(ProductionCognitiveMutationError::Authority(ProductionWriterError::AuthorityRejected(_)))));
++
++    let legacy_temp = TempDir::new().unwrap();
++    let store = CognitiveStore::open(&layout(&legacy_temp, &owner())).await.unwrap();
++    let verifier = TestVerifier(Arc::new(AtomicBool::new(false)));
++    let legacy = Arc::new(ProductionDurableWriter::open(
++        store, authority(1), &verifier, "sealed-replay-legacy", 1).await.unwrap());
++    assert!(matches!(legacy.cognitive_mutation_capability(),
++        Err(ProductionWriterError::LiveVerifierRequired)));
++}
++
++#[tokio::test]
++async fn sealed_replay_revalidation_observes_policy_revision_and_explicit_withdrawal() {
++    let f = Fixture::new("sealed-replay-policy").await;
++    let changed = SharedExperienceGrantV1 {
++        expires_at_unix_seconds: f.grant.expires_at_unix_seconds + 1,
++        ..f.grant.clone()
++    };
++    let renewed = f.writer.store().grant_shared_experience(&f.access, &changed, 1)
++        .await.unwrap();
++    assert_eq!(renewed.policy_id(), f.replay.policy_id());
++    assert_eq!(renewed.policy_revision(), 2);
++    assert!(matches!(f.capability.revalidate_shared_replay(&f.replay).await,
++        Err(ProductionCognitiveMutationError::Store(CognitiveStoreError::Conflict(_)))));
++    assert_eq!(f.capability.read_shared_replay(
++        &changed.consumer, renewed.policy_id(), &changed.purpose).await.unwrap(), renewed);
++    f.capability.revalidate_shared_replay(&renewed).await.unwrap();
++    assert_eq!(f.writer.store().revoke_shared_replay_policy(
++        &f.access, renewed.policy_id(), renewed.policy_revision()).await.unwrap(), 3);
++    assert!(f.capability.read_shared_replay(
++        &changed.consumer, renewed.policy_id(), &changed.purpose).await.is_err());
++    assert!(f.capability.revalidate_shared_replay(&renewed).await.is_err());
++    assert_eq!(f.capability.read_remember_commit(&f.access, &f.query).await.unwrap(),
++        Some(f.acknowledgement), "historical commit does not renew the withdrawn Replay");
++}
++
++#[tokio::test]
++async fn sealed_replay_current_memory_and_cold_readback_keep_history_separate() {
++    let f = Fixture::new("sealed-replay-history").await;
++    let now = i64::try_from(now_unix_seconds().unwrap()).unwrap();
++    let content = "updated authored observation; not a teacher trace";
++    let correction = SourceDraft {
++        scope: CognitiveScope::AgentPrivate,
++        kind: LedgerSourceKind::TurnSummary,
++        event_key: "sealed-replay-correction".into(),
++        content: content.as_bytes().to_vec(),
++        observed_at_unix_seconds: now,
++    };
++    f.capability.correct_with_kg(
++        &f.access, &f.grant.memory_id, 1, &correction,
++        &MemoryRevisionDraft {
++            scope: CognitiveScope::AgentPrivate, content: content.into(),
++            verification: MemoryVerification::Verified, lifecycle: MemoryLifecycleState::Active,
++            valid_from_unix_seconds: now, valid_to_unix_seconds: None, citations: Vec::new(),
++        }, &KgFactSetDraft::default()).await.unwrap();
++    assert!(matches!(f.capability.read_shared_replay(
++        &f.grant.consumer, f.replay.policy_id(), &f.grant.purpose).await,
++        Err(ProductionCognitiveMutationError::Store(CognitiveStoreError::Conflict(_)))));
++    assert!(f.capability.revalidate_shared_replay(&f.replay).await.is_err());
++    let current_grant = SharedExperienceGrantV1 { memory_revision: 2, ..f.grant.clone() };
++    let current = f.writer.store().grant_shared_experience(&f.access, &current_grant, 0)
++        .await.unwrap();
++    f.capability.revalidate_shared_replay(&current).await.unwrap();
++    let reason = "actual source withdrawal fixture";
++    let withdrawal = SourceDraft {
++        event_key: "sealed-replay-forget".into(),
++        content: reason.as_bytes().to_vec(),
++        ..correction
++    };
++    f.capability.forget_with_kg(
++        &f.access, &f.grant.memory_id, 2, &withdrawal,
++        &ForgetMemoryDraft {
++            scope: CognitiveScope::AgentPrivate, reason: reason.into(),
++            valid_from_unix_seconds: now, citations: Vec::new(),
++        }).await.unwrap();
++    assert!(f.capability.revalidate_shared_replay(&current).await.is_err());
++    let anchor = f.writer.recovery_anchor().await.unwrap();
++    let auth = f.writer.authority().clone();
++    let Fixture { temp, writer, capability, revoked, access, query, acknowledgement, .. } = f;
++    drop(capability);
++    drop(writer);
++    let verifier: Arc<dyn ProductionAuthorityVerifier> = Arc::new(TestVerifier(revoked));
++    let writer = open(&temp, auth, verifier, "sealed-replay-history", 1).await;
++    let capability = writer.cognitive_mutation_capability().unwrap();
++    assert_eq!(capability.read_remember_commit(&access, &query).await.unwrap(),
++        Some(acknowledgement));
++    assert!(capability.read_shared_replay(
++        &current_grant.consumer, current.policy_id(), &current_grant.purpose).await.is_err());
++    assert!(capability.revalidate_shared_replay(&current).await.is_err());
++    assert_eq!(writer.recovery_anchor().await.unwrap(), anchor);
++}
+--- a/codex-rs/hepta-memory/src/production_writer.rs
++++ b/codex-rs/hepta-memory/src/production_writer.rs
+@@ -34,6 +34,7 @@
+ use crate::CognitiveStore;
+ use crate::CognitiveStoreError;
+ use crate::CognitiveWriteReceipt;
++use crate::FederationConsumerAccess;
+ use crate::ForgetMemoryDraft;
+ use crate::KgFactSetDraft;
+ use crate::LocalAdmission;
+@@ -48,6 +49,8 @@
+ use crate::MemoryDraft;
+ use crate::MemoryRevisionDraft;
+ use crate::QueuedReceipt;
++use crate::SharedExperiencePurposeV1;
++use crate::SharedExperienceUseV1;
+ use crate::SourceDraft;
+ use crate::StableMemoryId;
+ use crate::cognitive_intelligence_writer::CorrectionTarget;
+@@ -366,6 +369,22 @@
+     pub trait Sealed {}
+ }
+ 
++/// A current Replay read through the same live-verified production owner.
++/// The result is an observed use cut, not ModelUpdate or an enduring grant.
++pub type ProductionCognitiveReplayReadFuture<'a> = Pin<
++    Box<
++        dyn Future<Output = Result<SharedExperienceUseV1, ProductionCognitiveMutationError>>
++            + Send
++            + 'a,
++    >,
++>;
++
++pub type ProductionCognitiveReplayRevalidationFuture<'a> = Pin<
++    Box<
++        dyn Future<Output = Result<(), ProductionCognitiveMutationError>> + Send + 'a,
++    >,
++>;
++
+ /// Opaque production mutation capability. Consumers can request canonical
+ /// semantic mutations, but cannot open the durable owner, mint authority, or
+ /// manufacture a current-cut witness through this interface. The trait is
+@@ -404,6 +423,25 @@
+         access: &'a CognitiveAccess,
+         query: &'a ProductionCognitiveMutationQueryV1,
+     ) -> ProductionCognitiveReadFuture<'a>;
++
++    /// Read an existing exact Replay policy from this capability's own store.
++    /// Recall is refused. The authenticated consumer context is supplied by the
++    /// embedding, never inferred from source text. Original policy, current
++    /// Memory revision, revocation and actual-clock checks remain in force.
++    /// This neither grants use nor makes it atomic with another owner or fit.
++    fn read_shared_replay<'a>(
++        &'a self,
++        consumer: &'a FederationConsumerAccess,
++        policy_id: &'a Sha256Digest,
++        purpose: &'a SharedExperiencePurposeV1,
++    ) -> ProductionCognitiveReplayReadFuture<'a>;
++
++    /// Re-read through the same live owner and require the complete original
++    /// Replay receipt to remain equal. A cold receipt alone is no capability.
++    fn revalidate_shared_replay<'a>(
++        &'a self,
++        receipt: &'a SharedExperienceUseV1,
++    ) -> ProductionCognitiveReplayRevalidationFuture<'a>;
+ 
+     fn remember_with_kg<'a>(
+         &'a self,
+@@ -1640,6 +1678,41 @@
+         Box::pin(self.read_remember_readback(access, query))
+     }
+ 
++    fn read_shared_replay<'a>(
++        &'a self,
++        consumer: &'a FederationConsumerAccess,
++        policy_id: &'a Sha256Digest,
++        purpose: &'a SharedExperiencePurposeV1,
++    ) -> ProductionCognitiveReplayReadFuture<'a> {
++        Box::pin(async move {
++            if !matches!(purpose, SharedExperiencePurposeV1::Replay { .. }) {
++                return Err(CognitiveStoreError::AccessDenied(
++                    "production source reader requires an explicit Replay purpose".into(),
++                ).into());
++            }
++            self.writer.verify_current_authority().await?;
++            Ok(self.writer.store()
++                .read_shared_experience(consumer, policy_id, purpose)
++                .await?)
++        })
++    }
++
++    fn revalidate_shared_replay<'a>(
++        &'a self,
++        receipt: &'a SharedExperienceUseV1,
++    ) -> ProductionCognitiveReplayRevalidationFuture<'a> {
++        Box::pin(async move {
++            if !matches!(receipt.purpose(), SharedExperiencePurposeV1::Replay { .. }) {
++                return Err(CognitiveStoreError::AccessDenied(
++                    "production source reader requires an explicit Replay purpose".into(),
++                ).into());
++            }
++            self.writer.verify_current_authority().await?;
++            self.writer.store().revalidate_shared_experience(receipt).await?;
++            Ok(())
++        })
++    }
++
+     fn remember_with_kg<'a>(
+         &'a self,
+         access: &'a CognitiveAccess,

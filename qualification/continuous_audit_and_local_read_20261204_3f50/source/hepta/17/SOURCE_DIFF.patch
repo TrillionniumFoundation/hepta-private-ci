@@ -1,0 +1,400 @@
+diff --git a/codex-rs/hepta-neuron/src/cell_head_training_onehot_test_support.rs b/codex-rs/hepta-neuron/src/cell_head_training_onehot_test_support.rs
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_training_onehot_test_support.rs
+@@ -0,0 +1,128 @@
++use super::*;
++use crate::cell_test_support::d;
++use crate::cell_test_support::id;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++struct Identity;
++impl SharedEncoderDriver for Identity {
++    fn encode(&mut self, r: &SharedEncoderRequestV1)
++        -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++        Ok(SharedEncoderOutputV1 {
++            request_id: r.request_id.clone(), generation: r.generation,
++            encoder_digest: r.encoder_digest, input_digest: r.input_digest,
++            feature_digest: canonical_shared_encoder_feature_digest_v1(&r.input_features_q24),
++            feature_vector_q24: r.input_features_q24.clone(),
++        })
++    }
++}
++
++fn batch(head: &CellHeadV1, generation: Generation, column: usize)
++    -> TestResult<SharedFeatureBatchV1> {
++    let mut values = vec![0; 64]; values[column] = Q;
++    let mut owner = SharedEncoderOwnerV1::new(head.encoder_digest(), generation, Identity)?;
++    Ok(owner.encode_for_cells(&SharedEncoderRequestV1 {
++        request_id: id("explicit-onehot-owner-fixture"), generation,
++        encoder_digest: head.encoder_digest(),
++        input_digest: canonical_shared_encoder_input_digest_v1(&values),
++        input_features_q24: values,
++    }, std::slice::from_ref(head.cell_id()))?)
++}
++
++pub(super) struct OneHotNumerical {
++    pub(super) numerical: Numerical,
++    binding: CellActionHeadBindingV1,
++    supervision: CellActionHeadTrainingSpecV1,
++    plan: CellHeadOneHotUpdatePlanV1,
++}
++
++impl OneHotNumerical {
++    pub(super) fn new(temp: &Temp, mode: &str) -> TestResult<(Self, FixtureAuthority)> {
++        let (mut numerical, authority) = numerical(temp, "candidate")?;
++        let old = numerical.learner()?;
++        let (_, _, _, supervision) = old.training_admission_material()?;
++        let mut supervision = supervision.clone();
++        drop(old);
++        // Keep the original witnessed fixture source and authority owner. Its
++        // explicit administrator separately approves this controlled feature/
++        // label law; it is not a production Core observation or permission.
++        supervision.action_semantics_digest = d("explicit-read-primary-read-backup-stop");
++        supervision.target_recipe_digest = d("controlled-local-read-onehot-target-fixture");
++        let h = numerical.parent.head();
++        let cell = h.cell_id().clone();
++        let generation = h.generation();
++        let encoder = local_read_state_feature_space_digest_v1();
++        let mut weights = vec![0; 5 * 64];
++        match mode {
++            "no-update" => weights[2] = Q,
++            "retention-refusal" => weights[3] = Q / 4,
++            "candidate" | "fitter-refusal" => {}
++            _ => return Err("unknown controlled fixture mode".into()),
++        }
++        let bias = vec![0, 0, 0, Q / 7, Q / 2];
++        let digest = canonical_cell_head_digest_v1(&cell, generation, encoder,
++            /*input_width*/ 64, /*action_width*/ 3, &weights, &bias, /*abstain_threshold_q24*/ Q);
++        numerical.parent = CellHeadArtifactV1::from_head(CellHeadV1::new(
++            cell, generation, encoder, digest, /*input_width*/ 64, /*action_width*/ 3,
++            weights, bias, /*abstain_threshold_q24*/ Q,
++        )?);
++        let head = numerical.parent.head();
++        numerical.data.training.truncate(1);
++        numerical.data.training[0].features = batch(head, generation, /*column*/ 2)?;
++        numerical.data.training[0].targets_q24 = if mode == "retention-refusal" {
++            vec![0, Q, 0]
++        } else { vec![Q, 0, 0] };
++        numerical.data.retention.truncate(1);
++        numerical.data.retention[0].parent_features = batch(head, generation, /*column*/ 3)?;
++        numerical.data.retention[0].candidate_features = batch(head, generation.next()?, /*column*/ 3)?;
++        numerical.data.retention[0].targets_q24 = vec![Q, 0, 0];
++        let binding = CellActionHeadBindingV1::for_numerical_shared_features(
++            CellActionHeadSpecV1 {
++                artifact_digest: Digest32::of_bytes(&numerical.parent.to_bytes()?),
++                source_profile_digest: d("explicit-onehot-owner-interpretation"),
++                source_input_width: 64,
++                candidate_ids: LOCAL_READ_STATE_ACTION_IDS_V1.into_iter()
++                    .map(StableId::new).collect::<Result<_, _>>()?,
++            }, &numerical.parent,
++        )?;
++        let c = CellHeadActionOnlyOneHotCostV1::for_rows(1)?;
++        let plan = CellHeadOneHotUpdatePlanV1 {
++            numerical: CellHeadActionOnlyOneHotPlanV1 {
++                ridge_q24: Q as u64,
++                maximum_gap: CellHeadDualGapThresholdV1::from_canonical(1, -20)?,
++                maximum_parameter_delta_q24: if mode == "fitter-refusal" { 0 } else { 16 * Q },
++                budget: CellHeadActionOnlyOneHotBudgetV1 {
++                    maximum_feature_values_checked: c.feature_values_checked,
++                    maximum_proposal_product_terms: c.proposal_product_terms,
++                    maximum_proposal_divisions: c.proposal_divisions,
++                    maximum_statistics_products: c.statistics_products,
++                    maximum_certificate_products: c.certificate_products,
++                    maximum_bound_squares: c.bound_squares,
++                    maximum_numerical_payload_bytes: c.numerical_payload_bytes,
++                },
++            },
++            maximum_completion_verification_products:
++                c.statistics_products + c.certificate_products + c.bound_squares,
++            maximum_completion_feature_values:
++                CellHeadOneHotUpdatePlanV1::completion_feature_values_bound(
++                    /*training*/ 1, /*retention*/ 1)?,
++            maximum_retention_error_increase_q48: 8 * (Q as u128).pow(2),
++            maximum_retention_output_delta_q24: 16 * Q as u64,
++        };
++        Ok((Self { numerical, binding, supervision, plan }, authority))
++    }
++
++    pub(super) fn learner(&self) -> TestResult<CellHeadUpdateLearnerV1<'_>> {
++        Ok(CellHeadUpdateLearnerV1::new_for_local_read_onehot(
++            &self.binding, &self.supervision, &self.numerical.parent,
++            &self.numerical.data, &self.plan,
++        )?)
++    }
++}
++
++pub(super) fn approve_exact_fixture_intent(temp: &Temp, p: &CellHeadTrainingPreviewV1) -> TestResult {
++    let mut policy: serde_json::Value =
++        serde_json::from_slice(&fs::read(temp.0.join("fixture-authority-policy"))?)?;
++    policy["complete_use"] = serde_json::json!(p.use_digest().into_array());
++    temp.write("fixture-authority-policy", &serde_json::to_vec(&policy)?)
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_head_training_onehot_tests.rs b/codex-rs/hepta-neuron/src/cell_head_training_onehot_tests.rs
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_training_onehot_tests.rs
+@@ -0,0 +1,191 @@
++use super::*;
++use pretty_assertions::assert_eq;
++
++#[path = "cell_head_training_onehot_test_support.rs"]
++mod onehot_fixture;
++use onehot_fixture::*;
++
++#[test]
++fn onehot_durable_candidate_has_distinct_intent_and_exact_original_cold_readback() -> TestResult {
++    let temp = Temp::new()?;
++    let (f, mut authority) = OneHotNumerical::new(&temp, "candidate")?;
++    let parent_bytes = f.numerical.parent.to_bytes()?;
++    let mut learner = f.learner()?;
++    let r = f.numerical.request(&learner)?;
++    let mut journal = temp.open()?;
++    let preview = journal.preview(&learner, &r)?;
++    assert_eq!(preview.fit_profile(), CELL_HEAD_ACTION_ONLY_ONEHOT_PROFILE_V1);
++    assert_ne!(preview.use_digest(), codec::use_digest(&owners(), preview.inputs())?);
++    assert_eq!(preview.authority(), AuthorityPosture::DENY_ALL);
++    assert!(matches!(journal.admit(&mut learner, &r, &mut authority), Err(E::AuthorizationChanged)));
++    assert!(learner.attempt_receipt().is_none());
++    approve_exact_fixture_intent(&temp, &preview)?;
++    let completed = journal.admit(&mut learner, &r, &mut authority)?.run()?;
++    assert!(matches!(&completed.attempt.result, Ok(CellUpdateOutcomeV1::Candidate(_))));
++    assert_eq!((completed.attempt.parent_retention_evaluations_attempted,
++        completed.attempt.candidate_retention_evaluations_attempted), (1, 1));
++    let actual = learner.onehot_fit_observation().ok_or("missing actual OneHot fit")?;
++    let evidence = journal.readback_onehot_evidence(&r)?.ok_or("missing numerical record")?;
++    assert_eq!(evidence.proposed_artifact(), actual.artifact());
++    assert_eq!(evidence.numerical_receipt(), actual.receipt());
++    assert_eq!(evidence.authority(), AuthorityPosture::DENY_ALL);
++    assert_eq!(completed.artifact.as_ref(), Some(evidence.proposed_artifact()));
++    assert!(journal.readback_dual_evidence(&r)?.is_none());
++    assert_eq!(authority.reads, (3, 2));
++    let original = journal.readback(&r)?;
++    drop(journal);
++    let mut cold = temp.open()?;
++    assert_eq!(cold.readback(&r)?, original);
++    assert_eq!(cold.readback_onehot_evidence(&r)?, Some(evidence));
++    assert!(cold.readback_dual_evidence(&r)?.is_none());
++    assert_eq!(authority.reads, (3, 2));
++    assert_eq!(f.numerical.parent.to_bytes()?, parent_bytes);
++    let mut fresh = f.learner()?;
++    assert!(matches!(cold.admit(&mut fresh, &r, &mut authority), Err(E::AttemptAlreadyAdmitted)));
++    assert!(fresh.attempt_receipt().is_none());
++    let mut other = r.clone(); other.budget.maximum_steps += 1;
++    assert_eq!(cold.readback_onehot_evidence(&other), Err(E::ContextMismatch));
++    Ok(())
++}
++
++#[test]
++fn onehot_durable_no_update_and_failures_preserve_actual_attempt_not_success() -> TestResult {
++    for mode in ["no-update", "fitter-refusal", "retention-refusal"] {
++        let temp = Temp::new()?;
++        let (f, mut authority) = OneHotNumerical::new(&temp, mode)?;
++        let mut learner = f.learner()?;
++        let r = f.numerical.request(&learner)?;
++        let mut journal = temp.open()?;
++        approve_exact_fixture_intent(&temp, &journal.preview(&learner, &r)?)?;
++        let c = journal.admit(&mut learner, &r, &mut authority)?.run()?;
++        assert_eq!(c.attempt.result, if mode == "no-update" {
++            Ok(CellUpdateOutcomeV1::NoUpdate)
++        } else { Err(CellExecutionError::InvalidInput) });
++        assert!(c.artifact.is_none());
++        let evidence = journal.readback_onehot_evidence(&r)?;
++        assert_eq!(evidence.is_some(), mode != "fitter-refusal");
++        assert_eq!(c.attempt.parent_retention_evaluations_attempted,
++            if mode == "fitter-refusal" { 0 } else { 1 });
++        let original = journal.readback(&r)?;
++        drop(journal);
++        let mut cold = temp.open()?;
++        assert_eq!(cold.readback(&r)?, original);
++        assert_eq!(cold.readback_onehot_evidence(&r)?, evidence);
++        assert_eq!(authority.reads, (2, 2));
++    }
++    Ok(())
++}
++
++#[test]
++fn onehot_witnessed_cold_records_still_require_exact_cost_profile_gap_and_retention() -> TestResult {
++    let temp = Temp::new()?;
++    let (f, mut authority) = OneHotNumerical::new(&temp, "no-update")?;
++    let mut learner = f.learner()?;
++    let r = f.numerical.request(&learner)?;
++    let mut journal = temp.open()?;
++    approve_exact_fixture_intent(&temp, &journal.preview(&learner, &r)?)?;
++    let completed = journal.admit(&mut learner, &r, &mut authority)?.run()?;
++    let CellHeadTrainingStatusV1::Completed { admission, .. } = journal.readback(&r)? else {
++        return Err("missing actual admission".into());
++    };
++    let evidence = journal.readback_onehot_evidence(&r)?.ok_or("missing actual evidence")?;
++    let original = onehot_completion::encode(&completed, &admission, None, Some(&evidence))?;
++    for edit in ["unchanged", "missing", "cost", "gap", "statistics", "profile",
++        "fake-dual-diagnostic", "retention-count", "legacy-completion", "legacy-admission"] {
++        let mut wire: serde_json::Value = serde_json::from_slice(&original)?;
++        match edit {
++            "unchanged" | "legacy-completion" | "legacy-admission" => {}
++            "missing" => wire["numerical_evidence"] = serde_json::Value::Null,
++            "cost" => wire["numerical_evidence"]["cost"][0] = serde_json::json!(63),
++            "gap" => wire["numerical_evidence"]["gap"] = serde_json::json!([1, 0]),
++            "statistics" => wire["numerical_evidence"]["statistics"] = serde_json::json!([0_u8; 32]),
++            "profile" => wire["numerical_evidence"]["numerical_profile"] =
++                serde_json::json!(CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1),
++            "fake-dual-diagnostic" => wire["numerical_evidence"]["kernel_diagnostics"] =
++                serde_json::json!([1.0_f64.to_bits(), 0]),
++            "retention-count" => {
++                let mut attempt: serde_json::Value = serde_json::from_str(
++                    wire["original_attempt"].as_str().ok_or("missing attempt wire")?)?;
++                attempt["parent_retention"] = serde_json::json!(0);
++                attempt["candidate_retention"] = serde_json::json!(0);
++                wire["original_attempt"] = serde_json::json!(serde_json::to_string(&attempt)?);
++            }
++            _ => unreachable!(),
++        }
++        let bytes = match edit {
++            "unchanged" | "legacy-admission" => original.clone(),
++            "legacy-completion" => completion::encode(&completed)?,
++            _ => serde_json::to_vec(&wire)?,
++        };
++        let mut admission_bytes = String::from_utf8(codec::encode_admission(&admission)?)?;
++        if edit == "legacy-admission" {
++            admission_bytes = admission_bytes.replacen(
++                "hepta.cell-head-training.local-read-onehot-admission.v1",
++                "hepta.cell-head-training.admission.v1", 1);
++        }
++        // The real private writer witnesses both complete frames. Failure must
++        // therefore come from semantic decoding, not a missing/checksum frame.
++        let isolated = Temp::new()?;
++        let mut raw = isolated.open()?;
++        raw.store.persist(admission_bytes.as_bytes())?;
++        raw.store.persist(&bytes)?;
++        drop(raw);
++        if edit == "unchanged" {
++            let mut cold = isolated.open()?;
++            assert_eq!(cold.readback_onehot_evidence(&r)?, Some(evidence.clone()));
++        } else {
++            assert!(isolated.open().is_err(), "{edit}");
++        }
++    }
++    Ok(())
++}
++
++#[test]
++fn onehot_changed_original_authority_leaves_unknown_without_fit_or_cold_permit() -> TestResult {
++    let temp = Temp::new()?;
++    let (f, mut authority) = OneHotNumerical::new(&temp, "candidate")?;
++    let mut learner = f.learner()?;
++    let r = f.numerical.request(&learner)?;
++    let mut journal = temp.open()?;
++    approve_exact_fixture_intent(&temp, &journal.preview(&learner, &r)?)?;
++    let permit = journal.admit(&mut learner, &r, &mut authority)?;
++    temp.change_policy(/*source*/ false, /*revision*/ 2)?;
++    assert_eq!(permit.run(), Err(E::AuthorizationChanged));
++    assert!(learner.attempt_receipt().is_none());
++    assert!(learner.onehot_fit_observation().is_none());
++    let original = journal.readback(&r)?;
++    assert!(matches!(&original, CellHeadTrainingStatusV1::AdmittedUnknown(_)));
++    drop(journal);
++    let mut cold = temp.open()?;
++    assert_eq!(cold.readback(&r)?, original);
++    assert!(cold.readback_onehot_evidence(&r)?.is_none());
++    assert!(matches!(cold.admit(&mut learner, &r, &mut authority), Err(E::AttemptAlreadyAdmitted)));
++    assert_eq!(authority.reads, (2, 2));
++    Ok(())
++}
++
++#[test]
++fn onehot_cold_material_refuses_changed_input_hash_for_identity_coordinates() -> TestResult {
++    let temp = Temp::new()?;
++    let (f, authority) = OneHotNumerical::new(&temp, "candidate")?;
++    let learner = f.learner()?;
++    let request = f.numerical.request(&learner)?;
++    let mut journal = temp.open()?;
++    let preview = journal.preview(&learner, &request)?;
++    for rows in [8, 9] {
++        let mut input = preview.inputs().clone();
++        let mut material: serde_json::Value = serde_json::from_slice(&input.dataset_observations)?;
++        assert_ne!(material[rows][0][4], serde_json::json!([9_u8; 32]));
++        material[rows][0][4] = serde_json::json!([9_u8; 32]);
++        input.dataset_observations = serde_json::to_vec(&material)?;
++        input.request.dataset_digest = Digest32::of_bytes(&input.dataset_observations);
++        input.request.dataset_bytes = input.dataset_observations.len() as u64;
++        input.request.budget.maximum_dataset_bytes = input.request.dataset_bytes;
++        // Keep the exact feature vector, feature hash, nonzero/disjoint input
++        // hash, row/source/parent and plan. Only identity input binding is false.
++        assert_eq!(codec::validate_inputs(&owners(), &input), Err(E::ContextMismatch));
++    }
++    assert_eq!(authority.reads, (0, 0));
++    assert!(learner.attempt_receipt().is_none());
++    Ok(())
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_head_training_tests.rs b/codex-rs/hepta-neuron/src/cell_head_training_tests.rs
+--- a/codex-rs/hepta-neuron/src/cell_head_training_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_training_tests.rs
+@@ -10,6 +10,9 @@
+ mod crash;
+ #[path = "cell_head_training_preview_tests.rs"]
+ mod preview;
++
++#[path = "cell_head_training_onehot_tests.rs"]
++mod onehot;
+ 
+ #[test]
+ fn durable_original_fit_cold_loads_exact_receipt_rows_and_ordinary_artifact() -> TestResult {
+diff --git a/codex-rs/hepta-neuron/src/cell_head_update_onehot_tests.rs b/codex-rs/hepta-neuron/src/cell_head_update_onehot_tests.rs
+--- a/codex-rs/hepta-neuron/src/cell_head_update_onehot_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_update_onehot_tests.rs
+@@ -159,3 +159,56 @@
+     assert_eq!(initial.learner().err(), Some(CellExecutionError::InvalidInput));
+     Ok(())
+ }
++
++fn projected_batch(head: &CellHeadV1, generation: Generation, output_column: usize)
++    -> TestResult<SharedFeatureBatchV1> {
++    struct Projection(Vec<i64>);
++    impl SharedEncoderDriver for Projection {
++        fn encode(&mut self, r: &SharedEncoderRequestV1)
++            -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++            Ok(SharedEncoderOutputV1 {
++                request_id: r.request_id.clone(), generation: r.generation,
++                encoder_digest: r.encoder_digest, input_digest: r.input_digest,
++                feature_digest: canonical_shared_encoder_feature_digest_v1(&self.0),
++                feature_vector_q24: self.0.clone(),
++            })
++        }
++    }
++    let mut input = vec![0; 64]; input[4] = Q;
++    let mut output = vec![0; 64]; output[output_column] = Q;
++    // A real generic owner accepts this nonidentity backend. The explicitly
++    // identity64 profile must independently refuse the resulting live batch.
++    let mut owner = SharedEncoderOwnerV1::new(head.encoder_digest(), generation, Projection(output))?;
++    Ok(owner.encode_for_cells(&SharedEncoderRequestV1 {
++        request_id: id("real-nonidentity-owner"), generation,
++        encoder_digest: head.encoder_digest(),
++        input_digest: canonical_shared_encoder_input_digest_v1(&input),
++        input_features_q24: input,
++    }, std::slice::from_ref(head.cell_id()))?)
++}
++
++#[test]
++fn onehot_identity_profile_refuses_real_nonidentity_owner_in_all_live_entries() -> TestResult {
++    for placement in ["training", "retention"] {
++        let mut f = OneHotFixture::for_action(/*training_action*/ 0, &[])?;
++        let head = f.original.parent.head();
++        let generation = head.generation();
++        if placement == "training" {
++            let batch = projected_batch(head, generation, /*output_column*/ 2)?;
++            assert_ne!(batch.input_digest(),
++                canonical_shared_encoder_input_digest_v1(batch.feature_vector_q24()));
++            f.original.data.training[0].features = batch;
++            assert_eq!(fit_cell_head_action_only_onehot(
++                &f.binding, &f.supervision, &f.original.data.scope, &f.original.parent,
++                &f.plan.numerical, &f.original.data.training,
++            ).err(), Some(CellHeadRidgeError::Binding));
++        } else {
++            f.original.data.retention[0].parent_features =
++                projected_batch(head, generation, /*output_column*/ 3)?;
++            f.original.data.retention[0].candidate_features =
++                projected_batch(head, generation.next()?, /*output_column*/ 3)?;
++        }
++        assert_eq!(f.learner().err(), Some(CellExecutionError::InvalidInput));
++    }
++    Ok(())
++}

@@ -1,0 +1,304 @@
+from pathlib import Path
+import base64
+import difflib
+import gzip
+import hashlib
+import json
+import re
+
+ROOT = Path('/tmp/hepta-native-followup-3f50')
+OUT = ROOT / 'local-learning-complete-source-projection-runner-v1'
+FORMAT = ROOT / 'local-learning-selected-format-input-runner-v3'
+V4 = ROOT / 'local-learning-composition-root-v4'
+OWNER = ROOT / 'local-read-onehot-owner-source-v1'
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+def canon(x):
+    return json.dumps(x, sort_keys=True, separators=(',', ':')).encode()
+
+def identity(b, mode='100644'):
+    return {'size': len(b), 'sha256': sha(b), 'git_mode': mode,
+            'git_blob': hashlib.sha1(b'blob ' + str(len(b)).encode() + b'\0' + b).hexdigest()}
+
+def read(p):
+    assert p.is_file() and not p.is_symlink(), str(p)
+    return p.read_bytes()
+
+def write(p, b):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open('xb') as f:
+        f.write(b)
+
+def js(p, v):
+    write(p, (json.dumps(v, indent=2, sort_keys=True) + '\n').encode())
+
+def check_patch(raw, pairs):
+    """Apply each retained hunk at its declared old/new coordinates, no search."""
+    lines = raw.decode().splitlines(keepends=True)
+    index = 0
+    checked = []
+    while index < len(lines):
+        line = lines[index]
+        if not line.startswith('--- '):
+            assert line.startswith(('diff --git ', 'new file mode ', 'index ')), ('patch header', line)
+            index += 1
+            continue
+        old_name = line[4:].rstrip('\n')
+        index += 1
+        assert lines[index].startswith('+++ b/')
+        name = lines[index][6:].rstrip('\n')
+        index += 1
+        before, after = pairs[name]
+        assert old_name == ('a/' + name if before is not None else '/dev/null'), name
+        old_lines = (before or b'').decode().splitlines(keepends=True)
+        output = []
+        cursor = 0
+        hunks = 0
+        while index < len(lines) and lines[index].startswith('@@ '):
+            h = re.match(r'@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@', lines[index])
+            assert h, lines[index]
+            old_start, old_n, new_start, new_n = int(h[1]), int(h[2] or '1'), int(h[3]), int(h[4] or '1')
+            at = old_start if old_n == 0 else old_start - 1
+            assert cursor <= at <= len(old_lines), (name, cursor, at)
+            output.extend(old_lines[cursor:at])
+            assert len(output) == (new_start if new_n == 0 else new_start - 1), (name, 'new coordinate')
+            index += 1
+            consumed = 0
+            produced = 0
+            while index < len(lines) and not lines[index].startswith(('@@ ', '--- ', 'diff --git ')):
+                row = lines[index]
+                assert row and row[0] in ' +-'; sign, value = row[0], row[1:]
+                if sign in ' -':
+                    assert at + consumed < len(old_lines) and old_lines[at + consumed] == value, (name, 'exact old body', at + consumed)
+                    consumed += 1
+                if sign in ' +':
+                    output.append(value)
+                    produced += 1
+                index += 1
+            assert consumed == old_n and produced == new_n, (name, 'hunk length')
+            cursor = at + consumed
+            hunks += 1
+        output.extend(old_lines[cursor:])
+        assert ''.join(output).encode() == after, (name, 'exact patch reconstruction')
+        checked.append({'path': name, 'hunks': hunks})
+    expected = {name for name, (before, after) in pairs.items() if before != after}
+    assert {x['path'] for x in checked} == expected and len(checked) == len(expected)
+    return {'size': len(raw), 'sha256': sha(raw), 'exact_coordinates_zero_fuzz_zero_offset': True,
+            'files': checked}
+
+base_path = ROOT / 'q3-authority-import-source-transition-control-v1/inputs.projected.json.gz'
+base_raw = read(base_path)
+base = json.loads(gzip.decompress(base_raw))
+assert sha(canon(base)) == '652ab2c60a85ccb949bd7a509fa5545f4de25bf3a6ddf65bcf5a932611a70529'
+v4_raw = read(V4 / 'COMPOSITION_READBACK.json')
+v4 = json.loads(v4_raw)
+v4_map_raw = read(V4 / 'inputs.projected.json.gz')
+v4_map = json.loads(gzip.decompress(v4_map_raw))
+v4_overlay = json.loads(read(V4 / 'FINAL_OVERLAY_PATHS.json'))
+assert sha(canon(v4_map)) == v4['composed_input_digest'] == 'fe3d74b192bcbe1f81ba93452fc0260c031866a8e4fe9fc65303bde57a1214c7'
+assert len(v4['layers']) == 12 and v4['layer_rows'] == 132
+specs = []
+for old in v4['layers']:
+    directory = Path(old['manifest']).parent
+    body = directory
+    original = directory
+    if old['layer'] == 'Q3-test-import-dependency-formatted':
+        original = ROOT / 'q3-worker-test-import-dependency-fix-v1/prefmt-v1'
+    if old['layer'] == 'L2a':
+        body = original = directory.parent
+    specs.append((old['layer'], directory, body, original, old['manifest_sha256'], old))
+specs.append(('Contracts-CAS', ROOT / 'authority-lease-cas-current-layer-v1/source-layer-v1', None, None,
+    'a8e136abafc5024a20c95dc7146bb84944f02b66fafe19a39ae6cfcc501f421c', None))
+for tag, relative, pin in [
+    ('OneHot-numeric', 'local-read-onehot-proposal-source-v1/prefmt-v1', 'e4f52b7158d25d7335aaa7ad800add1b0cb53b7a47dac5c0cfb7c51fe88ab110'),
+    ('OneHot-B1', 'local-read-onehot-owner-source-v1/stage-b1-prefmt-v1', '0d83b7e5e9ac0d0b418faf59004785532833f4266a0eb25d7d660c6413d749aa'),
+    ('OneHot-B2', 'local-read-onehot-owner-source-v1/stage-b2-production-prefmt-v1', '65b86237d3407461e864df11093fb7eb756835a126ed0e034b1864ec6427d3dd'),
+    ('OneHot-B3', 'local-read-onehot-owner-source-v1/stage-b3-tests-prefmt-v1', '2684107b17381e29e527829c1a7d577f9db00503aa80d653979d4df707b6ce8a'),
+    ('OneHot-B4', 'local-read-onehot-owner-source-v1/stage-b4-input-binding-prefmt-v1', 'fe7f10fc9300305777abf4f276232be9adb317b32bc2ab8e0a19cf6987000546'),
+    ('LocalRead-Hepta-export', 'local-read-chain-profile-source-v1/hepta-export-stage-v1', 'db7531b63682ba7dda09ecd1867fe182fff879c42b4e4ed1c6bf0eaaedc62552'),
+]:
+    specs.append((tag, ROOT / relative, None, None, pin, None))
+
+current = dict(base)
+overlay = {}
+layers = []
+body_bytes = 0
+for tag, directory, body, original, pin, prior in specs:
+    body = body or directory
+    original = original or directory
+    manifest_raw = read(directory / 'SOURCE_IDENTITIES.json')
+    assert sha(manifest_raw) == pin, (tag, 'manifest')
+    manifest = json.loads(manifest_raw)
+    rows = manifest['files'] if 'files' in manifest else manifest['paths']
+    assert len({row['path'] for row in rows}) == len(rows)
+    pairs = {}
+    checked = []
+    for row in rows:
+        name = row['path']
+        assert current.get(name) == row['before'], (tag, name, 'full current preimage')
+        before = None
+        if row['before'] is not None:
+            before_path = original / 'original' / name
+            if not before_path.exists() and row.get('before_source'):
+                before_path = Path(row['before_source'])
+            before = read(before_path)
+            assert identity(before, row['before']['git_mode']) == row['before'], (tag, name, 'before')
+            if name in overlay:
+                assert read(Path(overlay[name]['source_path'])) == before, (tag, name, 'prior actual body')
+        source = body / 'source' / name
+        after = read(source)
+        assert identity(after, row['after']['git_mode']) == row['after'], (tag, name, 'after')
+        body_bytes += len(before or b'') + len(after)
+        pairs[name] = (before, after)
+        checked.append({'path': name, 'previous_layer': overlay.get(name, {}).get('layer', 'verified-652ab'),
+                        'before': row['before'], 'after': row['after']})
+        current[name] = row['after']
+        overlay[name] = {'identity': row['after'], 'source_path': str(source), 'layer': tag}
+    patch_readback = check_patch(read(directory / 'SOURCE_DIFF.patch'), pairs)
+    layer = {'layer': tag, 'manifest': str(directory / 'SOURCE_IDENTITIES.json'),
+             'manifest_size': len(manifest_raw), 'manifest_sha256': sha(manifest_raw),
+             'row_count': len(rows), 'files': checked, 'patch_check': patch_readback,
+             'after_input_digest': sha(canon(current))}
+    if prior is not None:
+        assert [{k: row[k] for k in ('path', 'before', 'after')} for row in prior['files']] == [
+            {k: row[k] for k in ('path', 'before', 'after')} for row in checked], (tag, 'old row retention')
+        assert layer['after_input_digest'] == prior['after_input_digest'], tag
+        layer['original_v4_layer_record'] = prior
+    layers.append(layer)
+    if len(layers) == 12:
+        assert current == v4_map
+        assert set(overlay) == set(v4_overlay)
+        for name, row in overlay.items():
+            assert row['identity'] == v4_overlay[name]['identity']
+            assert read(Path(row['source_path'])) == read(Path(v4_overlay[name]['source_path']))
+
+assert len(layers) == 19 and sum(x['row_count'] for x in layers) == 174
+assert len(current) == 10389 and len(overlay) == 119
+assert sum(name.endswith('.rs') for name in overlay) == 117
+assert all(current[name] == value for name, value in base.items() if name not in overlay)
+assert current['codex-rs/Cargo.lock']['sha256'] == '334629d5d50269bdcf9ae7f8679d6c2e7890279fa1d9bf3ecaac693f400c1170'
+assert current['codex-rs/hepta-infer-worker-host/Cargo.toml']['sha256'] == 'b9afb13b30b0df41a97c0d57e7ec1970ab005cad0d9780c98f3fc41d61fe5a13'
+record = {
+    'schema': 'local-learning-complete-layer-projection-runner-v1',
+    'status': 'SOURCE_ONLY_COMPLETE_PROJECTION_NOT_MATERIALIZED_NOT_FORMATTED_NOT_COMPILED_NOT_RUN',
+    'last_fully_verified_base_digest': sha(canon(base)), 'base_count': len(base),
+    'base_projection_raw': {'path': str(base_path), 'size': len(base_raw), 'sha256': sha(base_raw)},
+    'parent_v4_record': {'path': str(V4 / 'COMPOSITION_READBACK.json'), 'size': len(v4_raw), 'sha256': sha(v4_raw)},
+    'all_original_v4_layers_and_rows_retained': True, 'all_19_patches_exact_coordinates': True,
+    'layer_rows': sum(x['row_count'] for x in layers), 'layers': layers,
+    'unique_overlay_paths': len(overlay), 'selected_rust_paths': 117,
+    'selected_rust_bytes': sum(row['identity']['size'] for name, row in overlay.items() if name.endswith('.rs')),
+    'new_paths': sorted(set(current) - set(base)), 'composed_count': len(current),
+    'composed_bytes': sum(x['size'] for x in current.values()), 'composed_input_digest': sha(canon(current)),
+    'source_body_bytes_read_for_declared_before_after': body_bytes,
+    'current_remote_source_after_unknown_launches': 'UNKNOWN_NOT_ASSERTED',
+    'complete_workspace_materialized': False, 'native_or_formatter_execution': False,
+    'qualification_inherited': False, 'unknown_original_jobs_retried': False,
+    'old_failures_preserved': True, 'B1_B2_identity_assumption_superseded_only_by_explicit_B4': True,
+    'Hepta_export_profile': 'Original Dual only; new OneHot is not a Worker FitPlan or export profile',
+    'original_onehot_13_test_declarations': 'Included exactly as source declarations; not a discovery or execution result',
+    'discovery_reader_corrections': [
+        'Root V4 actual overlay filename is FINAL_OVERLAY_PATHS.json; exploratory FINAL_OVERLAY.json read failed without writes.',
+        'Export9 manifest uses paths array; exploratory files lookup raised KeyError without writes.',
+    ],
+}
+
+# Reuse already authenticated formatter support bodies; add Contracts Cargo.
+previous_path = ROOT / 'local-learning-selected-format-input-root-v2/INPUT_PACKET.json.gz'
+previous_raw = read(previous_path)
+previous = json.loads(gzip.decompress(previous_raw))
+support = {}
+support_origins = {}
+for name, value in previous['support'].items():
+    b = base64.b64decode(value['data_base64'], validate=True)
+    assert identity(b) == value['identity'], (name, 'previous support actual bytes')
+    if name in overlay:
+        b = read(Path(overlay[name]['source_path']))
+        support_origins[name] = overlay[name]['source_path']
+    else:
+        support_origins[name] = str(previous_path) + '#/support/' + name
+    assert identity(b) == current[name], (name, 'final support')
+    support[name] = {'identity': identity(b), 'data_base64': base64.b64encode(b).decode()}
+contracts = 'codex-rs/hepta-contracts/Cargo.toml'
+contracts_path = ROOT / 'authority-lease-cas-current-layer-v1/source-layer-v1/support' / contracts
+b = read(contracts_path)
+assert identity(b) == current[contracts]
+support[contracts] = {'identity': identity(b), 'data_base64': base64.b64encode(b).decode()}
+support_origins[contracts] = str(contracts_path)
+selected = {}
+flat = []
+non_rust = []
+for name, row in sorted(overlay.items()):
+    b = read(Path(row['source_path']))
+    assert identity(b, row['identity']['git_mode']) == current[name] == row['identity']
+    entry = {'path': name, 'before': base.get(name), 'after': row['identity'], 'last_layer': row['layer']}
+    if name.endswith('.rs'):
+        selected[name] = {'identity': row['identity'], 'data_base64': base64.b64encode(b).decode()}
+        flat.append(entry)
+    else:
+        non_rust.append(entry)
+assert len(selected) == 117 and len(non_rust) == 2 and len(support) == 13
+assert set(support) == {'AGENTS.md', 'scripts/format.py', 'codex-rs/Cargo.toml',
+    'codex-rs/rust-toolchain.toml', 'codex-rs/rustfmt.toml'} | {
+    'codex-rs/' + name.split('/')[1] + '/Cargo.toml' for name in selected}
+manifest = {
+    'schema': 'local-learning-complete-flattened-selected-source-runner-v3',
+    'status': 'INPUT_ONLY_NOT_INSTALLED_NOT_FORMATTED_NOT_RUN',
+    'last_fully_verified_base_digest': sha(canon(base)),
+    'projected_complete_source_digest': sha(canon(current)),
+    'projected_complete_source_count': len(current),
+    'projected_complete_source_bytes': sum(x['size'] for x in current.values()),
+    'selected_count': len(selected), 'support_count': len(support), 'files': flat,
+    'non_rust_overlay_context': non_rust,
+    'selection_is_frozen_candidate_input_not_actual_formatter_discovery': True,
+    'actual_formatter_changed_paths_commands_and_full_source_initial_fmt_still_required': True,
+    'complete_workspace': False, 'project_execution': False,
+}
+manifest_bytes = (json.dumps(manifest, sort_keys=True, indent=2) + '\n').encode()
+packet = {'schema': 'local-learning-selected-formatter-input-runner-v3',
+    'selected': selected, 'support': support,
+    'source_manifest_base64': base64.b64encode(manifest_bytes).decode()}
+packet_raw = (json.dumps(packet, sort_keys=True, indent=2) + '\n').encode()
+packet_gz = gzip.compress(packet_raw, mtime=0)
+onehot_tests_path = OWNER / 'combined-prefmt-v1/REQUIRED_TEST_DECLARATIONS.json'
+onehot_tests_raw = read(onehot_tests_path)
+onehot_tests = json.loads(onehot_tests_raw)
+assert len(onehot_tests['tests']) == 13
+for row in onehot_tests['tests']:
+    assert row['source_identity'] == current[row['path']]
+
+OUT.mkdir(exist_ok=False)
+FORMAT.mkdir(exist_ok=False)
+js(OUT / 'COMPOSITION_READBACK.json', record)
+js(OUT / 'FINAL_OVERLAY.json', overlay)
+write(OUT / 'inputs.projected.json.gz', gzip.compress(canon(current), mtime=0))
+write(OUT / 'ONEHOT_REQUIRED_TEST_DECLARATIONS.json', onehot_tests_raw)
+write(OUT / 'compose_learning_successor.py', read(Path(__file__)))
+pieces = []
+for i, offset in enumerate(range(0, len(packet_gz), 900000)):
+    piece = packet_gz[offset:offset + 900000]
+    name = 'INPUT_PACKET.json.gz.part-' + str(i).zfill(2)
+    write(FORMAT / name, piece)
+    pieces.append({'name': name, 'offset': offset, 'size': len(piece), 'sha256': sha(piece)})
+write(FORMAT / 'INPUT_PACKET.json.gz', packet_gz)
+write(FORMAT / 'SOURCE_IDENTITIES.json', manifest_bytes)
+js(FORMAT / 'INPUT_READBACK.json', {
+    'schema': 'local-learning-selected-format-input-readback-runner-v3',
+    'status': 'INPUT_ONLY_NO_INSTALLATION_OR_FORMATTER_EXECUTION',
+    'selected_count': len(selected), 'selected_bytes': record['selected_rust_bytes'],
+    'selected_paths': sorted(selected),
+    'support': {name: {'identity': row['identity'], 'source_path': support_origins[name]} for name, row in support.items()},
+    'packet': {'size': len(packet_gz), 'sha256': sha(packet_gz), 'uncompressed_size': len(packet_raw), 'uncompressed_sha256': sha(packet_raw)},
+    'packet_parts': pieces, 'manifest': {'size': len(manifest_bytes), 'sha256': sha(manifest_bytes)},
+    'previous_formatter_input': {'path': str(previous_path), 'size': len(previous_raw), 'sha256': sha(previous_raw)},
+    'source_projection': {'count': len(current), 'logical_digest': sha(canon(current))},
+    'unknown_original_source_jobs_preserved': True, 'native_execution': False,
+})
+print(json.dumps({k: record[k] for k in ['layer_rows', 'unique_overlay_paths', 'selected_rust_paths',
+    'selected_rust_bytes', 'composed_count', 'composed_bytes', 'composed_input_digest']}, indent=2))
+for p in [OUT / 'COMPOSITION_READBACK.json', OUT / 'FINAL_OVERLAY.json', OUT / 'inputs.projected.json.gz',
+          FORMAT / 'SOURCE_IDENTITIES.json', FORMAT / 'INPUT_PACKET.json.gz', FORMAT / 'INPUT_READBACK.json']:
+    print(str(p), json.dumps(identity(read(p))))
+print(json.dumps({'parts': pieces, 'support_count': len(support), 'native_execution': False}, indent=2))

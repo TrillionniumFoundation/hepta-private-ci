@@ -1,0 +1,651 @@
+{
+  "limits": [
+    "Seven selected build/Worker command intervals, including failures; not seven successful qualifications.",
+    "Not the complete >20-hour wall interval, not all task or system CPU, not billed cost, not training performance.",
+    "Controller elapsed includes source/tool/postchecks and must not be added to its contained command wall time.",
+    "cgroup CPU deltas and wrapper child rusage have different descendant/termination accounting; neither replaces the other.",
+    "Memory peaks are per recorded cgroup observation, not additive memory allocation or a speedup claim.",
+    "Graph/format/source preparation/Chain/Bazel and older native commands are outside this seven-record subtotal.",
+    "Two current source/fence launch UNKNOWNs and cancel_unknown remain excluded from an invented known cost or terminal.",
+    "Second build full raw receipt is a local recovery gap; its pinned remote identity and exact actual successor fields are retained."
+  ],
+  "operation": "LOCAL_EXISTING_RECEIPT_FIELD_AND_IDENTITY_READBACK_ONLY",
+  "recorded_seven_command_wall_seconds": 2128.632183474954,
+  "recorded_three_worker_command_wall_seconds": 822.692668071948,
+  "records": [
+    {
+      "cgroup_command_cpu_seconds": 546.95378,
+      "cgroup_command_throttled_seconds": 411.385352,
+      "cgroup_cpu_max": "100000 100000",
+      "cgroup_memory_max": "4294967296",
+      "cgroup_observed_memory_peak_bytes": 3849170944,
+      "command": [
+        "cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "-p",
+        "codex-code-mode-host",
+        "--bin",
+        "codex-code-mode-host"
+      ],
+      "command_exit_code": -15,
+      "command_timed_out": true,
+      "command_wall_seconds": 600.1515807439573,
+      "controller_seconds_until_receipt": 642.9073144700378,
+      "label": "build-1",
+      "local_command_terminal": {
+        "path": "/tmp/hepta-native-followup-3f50/v10-fixed-mac-archive-recovery-v1/model-update/q3-hepta-same-source-binary-build-control-v1/01-build-binaries/COMMAND_TERMINAL.json",
+        "sha256": "369a42218c99965c13da683d0151a0029081a0887e6d0b7b58cc341d9c8e9a27",
+        "size": 1012
+      },
+      "local_raw_stderr": {
+        "path": "/tmp/hepta-native-followup-3f50/v10-fixed-mac-archive-recovery-v1/model-update/q3-hepta-same-source-binary-build-control-v1/01-build-binaries/stderr.log",
+        "sha256": "0ec9f7e931358afd4f663dd0f43357c191e94877eb8f8501352eb68c258764b5",
+        "size": 48600
+      },
+      "local_receipt": {
+        "path": "/tmp/hepta-native-followup-3f50/v10-fixed-mac-archive-recovery-v1/model-update/q3-hepta-same-source-binary-build-control-v1/01-build-binaries/receipt.json",
+        "sha256": "0cbc4d8f326b77c9c59cc7e39718c8faab4f95ea349ae9a79bc5a5dc75a42bc1",
+        "size": 12718
+      },
+      "log_identities_as_recorded": {
+        "stderr": {
+          "sha256": "0ec9f7e931358afd4f663dd0f43357c191e94877eb8f8501352eb68c258764b5",
+          "size": 48600
+        },
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      },
+      "memory_events_delta": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "sock_throttled": 0
+      },
+      "native_tests_run": 0,
+      "original_child_rusage_fields": {
+        "wrapper_child_rusage_delta": {
+          "system_seconds": 45.908017,
+          "user_seconds": 485.049714
+        }
+      },
+      "original_job_id": "1a243307ce6-e37d-bb97",
+      "original_remote_command_terminal": {
+        "path": "/home/qian-qi/hepta-q3-same-source-binary-build-3f50-evidence-v1/01-build-binaries/COMMAND_TERMINAL.json",
+        "sha256": "369a42218c99965c13da683d0151a0029081a0887e6d0b7b58cc341d9c8e9a27",
+        "size": 1012
+      },
+      "original_remote_receipt": "/home/qian-qi/hepta-q3-same-source-binary-build-3f50-evidence-v1/01-build-binaries/receipt.json",
+      "owned_remaining_at_recorded_cut": [],
+      "postcheck_errors": [],
+      "qualification_passed": false,
+      "receipt_body_available_locally": true,
+      "rust_error_code_line_count": 0,
+      "rust_error_code_lines": [],
+      "source_digest": null,
+      "source_gate_passed": true,
+      "test_count_basis": "Build command does not run tests"
+    },
+    {
+      "cgroup_command_cpu_seconds": 547.245053,
+      "cgroup_command_throttled_seconds": 460.744447,
+      "cgroup_observed_memory_peak_bytes": 4294967296,
+      "command": [
+        "cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "-p",
+        "codex-code-mode-host",
+        "--bin",
+        "codex-code-mode-host"
+      ],
+      "command_exit_code": null,
+      "command_exit_code_note": "Not copied into retained successor summary; original known failed outcome remains, exact exit code not invented",
+      "command_timed_out": true,
+      "command_wall_seconds": 600.2552729919553,
+      "controller_seconds_until_receipt": 698.639453802025,
+      "label": "build-2",
+      "local_receipt": null,
+      "memory_events_as_recorded": {
+        "high": "0",
+        "low": "0",
+        "max": "709",
+        "oom": "0",
+        "oom_group_kill": "0",
+        "oom_kill": "0",
+        "sock_throttled": "0"
+      },
+      "native_tests_run": 0,
+      "original_job_id": "1a2435b8a5a-e37d-bfc8",
+      "original_receipt_sha256": "bf2f5e19c0f585225aaf31e5afa86f932d6caa011e47424c1f544318325b85dd",
+      "original_remote_command_terminal": {
+        "path": "/home/qian-qi/hepta-q3-same-source-binary-build-3f50-evidence-v2/01-build-binaries/COMMAND_TERMINAL.json",
+        "sha256": "95a879e4a734e064bc788d1164ee1c31a5718c9ecfcd600e8159213cd101aa05"
+      },
+      "original_remote_receipt": "/home/qian-qi/hepta-q3-same-source-binary-build-3f50-evidence-v2/01-build-binaries/receipt.json",
+      "owned_remaining_at_recorded_cut": [],
+      "postcheck_errors": [
+        {
+          "binary": "codex-code-mode-host",
+          "check": "generated_elf_after",
+          "message": "",
+          "type": "AssertionError"
+        }
+      ],
+      "qualification_passed": false,
+      "receipt_body_available_locally": false,
+      "remaining_basis": {
+        "cgroup_absent": true,
+        "not_reclassified": true
+      },
+      "retained_actual_successor_summary": {
+        "json_pointer": "/second_failed_attempt",
+        "path": "/tmp/hepta-native-followup-3f50/q3-authority-import-fresh-graph-format-control-v1/old-successful-build-v3/receipt.json",
+        "sha256": "96b52b190fce851d7ce6ae39259034b63cf738100856b2edf0303c8541178519",
+        "size": 19035
+      },
+      "retained_controller_with_remote_path_pin": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-hepta-same-source-binary-build-control-v3/run_build.py",
+        "sha256": "e9820ec647faa420c2766aa13fd3fff2e37cc79e112ce54ace40c1cb644ffb9d",
+        "size": 61926
+      },
+      "retained_original_failure_binding": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-hepta-same-source-binary-build-control-v3/SECOND_FAILED_BUILD_BINDING.json",
+        "sha256": "fb61e03756850524261733b665affad180ba3aca836add2425c10d71794f9c3b",
+        "size": 4966
+      },
+      "source_digest": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+      "source_scope_note": "Full V2 receipt is not locally present in this recovered cut; fields come from the successful V3 controller's actual bound predecessor readback and original binding. No remote reread performed."
+    },
+    {
+      "cgroup_command_cpu_seconds": 111.651567,
+      "cgroup_command_throttled_seconds": 48.679838,
+      "cgroup_cpu_max": "200000 100000",
+      "cgroup_memory_max": "8589934592",
+      "cgroup_observed_memory_peak_bytes": 5338959872,
+      "command": [
+        "cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "-p",
+        "codex-code-mode-host",
+        "--bin",
+        "codex-code-mode-host"
+      ],
+      "command_exit_code": 0,
+      "command_timed_out": false,
+      "command_wall_seconds": 101.24357622512616,
+      "controller_seconds_until_receipt": 119.75643246085383,
+      "label": "build-3",
+      "local_command_terminal": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-authority-import-fresh-graph-format-control-v1/old-successful-build-v3/COMMAND_TERMINAL.json",
+        "sha256": "6133dbeb0e5d79597c61c37d1d5a4b097f32e5fbed4bd73eeb6d137c7a708e4e",
+        "size": 1372
+      },
+      "local_raw_stderr": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-authority-import-fresh-graph-format-control-v1/old-successful-build-v3/stderr.log",
+        "sha256": "6b1f8132f192002b4bc72346607d6d8bf7051322594b80829ffb1bad389ac440",
+        "size": 38289
+      },
+      "local_receipt": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-authority-import-fresh-graph-format-control-v1/old-successful-build-v3/receipt.json",
+        "sha256": "96b52b190fce851d7ce6ae39259034b63cf738100856b2edf0303c8541178519",
+        "size": 19035
+      },
+      "log_identities_as_recorded": {
+        "stderr": {
+          "sha256": "6b1f8132f192002b4bc72346607d6d8bf7051322594b80829ffb1bad389ac440",
+          "size": 38289
+        },
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      },
+      "memory_events_delta": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "sock_throttled": 0
+      },
+      "native_tests_run": 0,
+      "original_child_rusage_fields": {
+        "wrapper_child_rusage_delta": {
+          "system_seconds": 13.181103,
+          "user_seconds": 98.15047700000001
+        }
+      },
+      "original_job_id": "1a2437c7321-e37d-c2ea",
+      "original_remote_command_terminal": {
+        "path": "/home/qian-qi/hepta-q3-same-source-binary-build-3f50-evidence-v3/01-build-binaries/COMMAND_TERMINAL.json",
+        "sha256": "6133dbeb0e5d79597c61c37d1d5a4b097f32e5fbed4bd73eeb6d137c7a708e4e",
+        "size": 1372
+      },
+      "original_remote_receipt": "/home/qian-qi/hepta-q3-same-source-binary-build-3f50-evidence-v3/01-build-binaries/receipt.json",
+      "owned_remaining_at_recorded_cut": [],
+      "postcheck_errors": [],
+      "qualification_passed": true,
+      "receipt_body_available_locally": true,
+      "rust_error_code_line_count": 0,
+      "rust_error_code_lines": [],
+      "source_digest": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+      "source_gate_passed": true,
+      "test_count_basis": "Build command does not run tests"
+    },
+    {
+      "cgroup_command_cpu_seconds": 588.473505,
+      "cgroup_command_throttled_seconds": 535.516238,
+      "cgroup_cpu_max": "100000 100000",
+      "cgroup_memory_max": "4294967296",
+      "cgroup_observed_memory_peak_bytes": 4143316992,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--offline",
+        "--locked",
+        "--test-threads",
+        "2",
+        "--status-level",
+        "skip"
+      ],
+      "command_exit_code": 143,
+      "command_timed_out": true,
+      "command_wall_seconds": 600.1784578450024,
+      "complete_worker_test_gate_passed": false,
+      "controller_seconds_until_receipt": 621.0748288778123,
+      "label": "worker-1",
+      "local_command_terminal": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-hepta-original-worker-current-bundle-control-v3/01-test-worker/COMMAND_TERMINAL.json",
+        "sha256": "da7d3ddef982e07a15037c4425e3afb5a654c0e48cbfa744b75b0a61955a2a2f",
+        "size": 1042
+      },
+      "local_raw_stderr": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-hepta-original-worker-current-bundle-control-v3/01-test-worker/stderr.log",
+        "sha256": "b5281f0477e6de2c4266696cd18fa572e527f67d9ca12ee3395aef93c8c117f6",
+        "size": 60723
+      },
+      "local_receipt": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-hepta-original-worker-current-bundle-control-v3/01-test-worker/receipt.json",
+        "sha256": "5e40983aeed48b1f5875622f484e866fa0cb65a15b3268b23c32d7e44b2954d2",
+        "size": 19127
+      },
+      "log_identities_as_recorded": {
+        "stderr": {
+          "sha256": "b5281f0477e6de2c4266696cd18fa572e527f67d9ca12ee3395aef93c8c117f6",
+          "size": 60723
+        },
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      },
+      "memory_events_delta": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "sock_throttled": 0
+      },
+      "native_tests_run": 0,
+      "original_child_rusage_fields": {
+        "child_system_cpu_seconds": 0.018508,
+        "child_user_cpu_seconds": 0.038193000000000005
+      },
+      "original_job_id": "1a243829c44-e37d-c391",
+      "original_remote_command_terminal": {
+        "path": "/home/qian-qi/hepta-q3-original-worker-3f50-evidence-v3/01-test-worker/COMMAND_TERMINAL.json",
+        "sha256": "da7d3ddef982e07a15037c4425e3afb5a654c0e48cbfa744b75b0a61955a2a2f",
+        "size": 1042
+      },
+      "original_remote_receipt": "/home/qian-qi/hepta-q3-original-worker-3f50-evidence-v3/01-test-worker/receipt.json",
+      "owned_remaining_at_recorded_cut": [],
+      "postcheck_errors": [
+        {
+          "check": "full_source_after",
+          "message": "",
+          "type": "AssertionError"
+        },
+        {
+          "check": "original_test_and_junit",
+          "message": "",
+          "type": "AssertionError"
+        },
+        {
+          "check": "actual_current_bundle",
+          "message": "",
+          "type": "AssertionError"
+        }
+      ],
+      "postchecks_after_absent_junit_assertion": "NOT_REACHED; false source_gate is retained even where original input rows were equal",
+      "qualification_passed": false,
+      "receipt_body_available_locally": true,
+      "rust_error_code_line_count": 0,
+      "rust_error_code_lines": [],
+      "source_digest": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+      "source_gate_passed": false,
+      "test_count_basis": "Original raw report has no test summary or pass records; compiler/timeout before test execution"
+    },
+    {
+      "cgroup_command_cpu_seconds": 354.223459,
+      "cgroup_command_throttled_seconds": 0.948457,
+      "cgroup_cpu_max": "200000 100000",
+      "cgroup_memory_max": "8589934592",
+      "cgroup_observed_memory_peak_bytes": 4934189056,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--offline",
+        "--locked",
+        "--test-threads",
+        "2",
+        "--status-level",
+        "skip"
+      ],
+      "command_exit_code": 101,
+      "command_timed_out": false,
+      "command_wall_seconds": 189.03638735902496,
+      "complete_worker_test_gate_passed": false,
+      "controller_seconds_until_receipt": 205.15601177304052,
+      "label": "worker-2",
+      "local_command_terminal": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-hepta-original-worker-current-bundle-control-v4/01-test-worker/COMMAND_TERMINAL.json",
+        "sha256": "d3e567039b6eedf02c3fdb8930858ac4137f89c366ad7dfe26913db8f046f936",
+        "size": 1035
+      },
+      "local_raw_stderr": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-hepta-original-worker-current-bundle-control-v4/01-test-worker/stderr.log",
+        "sha256": "feadf983de0b3205227cef234169ddd7fbce789ad36977c00cabe6cd60a029ea",
+        "size": 60767
+      },
+      "local_receipt": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-hepta-original-worker-current-bundle-control-v4/01-test-worker/receipt.json",
+        "sha256": "5c4f78bdff4969a3cc78e7fb90563c1ce803ed71234d3b6cd5711cb32f4acfbc",
+        "size": 24189
+      },
+      "log_identities_as_recorded": {
+        "stderr": {
+          "sha256": "feadf983de0b3205227cef234169ddd7fbce789ad36977c00cabe6cd60a029ea",
+          "size": 60767
+        },
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      },
+      "memory_events_delta": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "sock_throttled": 0
+      },
+      "native_tests_run": 0,
+      "original_child_rusage_fields": {
+        "child_system_cpu_seconds": 27.769931,
+        "child_user_cpu_seconds": 325.894135
+      },
+      "original_job_id": "1a2439fcb0a-e37d-c6b5",
+      "original_remote_command_terminal": {
+        "path": "/home/qian-qi/hepta-q3-original-worker-3f50-evidence-v4/01-test-worker/COMMAND_TERMINAL.json",
+        "sha256": "d3e567039b6eedf02c3fdb8930858ac4137f89c366ad7dfe26913db8f046f936",
+        "size": 1035
+      },
+      "original_remote_receipt": "/home/qian-qi/hepta-q3-original-worker-3f50-evidence-v4/01-test-worker/receipt.json",
+      "owned_remaining_at_recorded_cut": [],
+      "postcheck_errors": [
+        {
+          "check": "full_source_after",
+          "message": "",
+          "type": "AssertionError"
+        },
+        {
+          "check": "original_test_and_junit",
+          "message": "",
+          "type": "AssertionError"
+        },
+        {
+          "check": "actual_current_bundle",
+          "message": "",
+          "type": "AssertionError"
+        }
+      ],
+      "postchecks_after_absent_junit_assertion": "NOT_REACHED; false source_gate is retained even where original input rows were equal",
+      "qualification_passed": false,
+      "receipt_body_available_locally": true,
+      "rust_error_code_line_count": 2,
+      "rust_error_code_lines": [
+        "E0432",
+        "E0432"
+      ],
+      "source_digest": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+      "source_gate_passed": false,
+      "test_count_basis": "Original raw report has no test summary or pass records; compiler/timeout before test execution"
+    },
+    {
+      "cgroup_command_cpu_seconds": 2.500834,
+      "cgroup_command_throttled_seconds": 0.0,
+      "cgroup_cpu_max": "200000 100000",
+      "cgroup_memory_max": "8589934592",
+      "cgroup_observed_memory_peak_bytes": 1271336960,
+      "command": [
+        "cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "-p",
+        "codex-code-mode-host",
+        "--bin",
+        "codex-code-mode-host"
+      ],
+      "command_exit_code": 0,
+      "command_timed_out": false,
+      "command_wall_seconds": 4.289085441967472,
+      "controller_seconds_until_receipt": 21.560805785935372,
+      "label": "build-corrected-imports",
+      "local_command_terminal": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-authority-import-same-source-binary-build-control-v2/01-build-binaries/COMMAND_TERMINAL.json",
+        "sha256": "c0bfa3460ca1e54c0a16a716055bfa08da539b35de94db08ad700fcaed7aacb1",
+        "size": 1179
+      },
+      "local_raw_stderr": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-authority-import-same-source-binary-build-control-v2/01-build-binaries/stderr.log",
+        "sha256": "f3570e7d5aa710fab5cd5feccdf8e2dcf4d2c28af053016c494fe7e338a06da9",
+        "size": 37882
+      },
+      "local_receipt": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-authority-import-same-source-binary-build-control-v2/01-build-binaries/receipt.json",
+        "sha256": "c245df4ffae158556ff3672ebb5ee93412c63e22aec2cf5ee125d601dec1d850",
+        "size": 22919
+      },
+      "log_identities_as_recorded": {
+        "stderr": {
+          "sha256": "f3570e7d5aa710fab5cd5feccdf8e2dcf4d2c28af053016c494fe7e338a06da9",
+          "size": 37882
+        },
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      },
+      "memory_events_delta": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "sock_throttled": 0
+      },
+      "native_tests_run": 0,
+      "original_child_rusage_fields": {
+        "wrapper_child_rusage_delta": {
+          "system_seconds": 0.629722,
+          "user_seconds": 1.758186
+        }
+      },
+      "original_job_id": "1a243e0cbe3-e37d-cb8b",
+      "original_remote_command_terminal": {
+        "path": "/home/qian-qi/hepta-q3-authority-import-binary-build-3f50-evidence-v2/01-build-binaries/COMMAND_TERMINAL.json",
+        "sha256": "c0bfa3460ca1e54c0a16a716055bfa08da539b35de94db08ad700fcaed7aacb1",
+        "size": 1179
+      },
+      "original_remote_receipt": "/home/qian-qi/hepta-q3-authority-import-binary-build-3f50-evidence-v2/01-build-binaries/receipt.json",
+      "owned_remaining_at_recorded_cut": [],
+      "postcheck_errors": [],
+      "qualification_passed": true,
+      "receipt_body_available_locally": true,
+      "rust_error_code_line_count": 0,
+      "rust_error_code_lines": [],
+      "source_digest": "652ab2c60a85ccb949bd7a509fa5545f4de25bf3a6ddf65bcf5a932611a70529",
+      "source_gate_passed": true,
+      "test_count_basis": "Build command does not run tests"
+    },
+    {
+      "cgroup_command_cpu_seconds": 28.423539,
+      "cgroup_command_throttled_seconds": 9.585912,
+      "cgroup_cpu_max": "200000 100000",
+      "cgroup_memory_max": "8589934592",
+      "cgroup_observed_memory_peak_bytes": 3754516480,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--offline",
+        "--locked",
+        "--test-threads",
+        "2",
+        "--status-level",
+        "skip"
+      ],
+      "command_exit_code": 101,
+      "command_timed_out": false,
+      "command_wall_seconds": 33.47782286792062,
+      "complete_worker_test_gate_passed": false,
+      "controller_seconds_until_receipt": 45.35704187187366,
+      "label": "worker-corrected-imports",
+      "local_command_terminal": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-authority-import-full-worker-control-v1/01-test-worker/COMMAND_TERMINAL.json",
+        "sha256": "193dd4b4c3baad953c7fb11ff09198028fe941adc32fdb1f586a0ac534443f81",
+        "size": 1032
+      },
+      "local_raw_stderr": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-authority-import-full-worker-control-v1/01-test-worker/stderr.log",
+        "sha256": "5989f9e5a36f1f6477be1a635e28ac7714163daf741166b0c331614928acb6ca",
+        "size": 57159
+      },
+      "local_receipt": {
+        "path": "/tmp/hepta-native-followup-3f50/q3-authority-import-full-worker-control-v1/01-test-worker/receipt.json",
+        "sha256": "810a880a28bb0a0912a3667862b295ac86087a54c1353d40d4b47817b56cabd5",
+        "size": 30952
+      },
+      "log_identities_as_recorded": {
+        "stderr": {
+          "sha256": "5989f9e5a36f1f6477be1a635e28ac7714163daf741166b0c331614928acb6ca",
+          "size": 57159
+        },
+        "stdout": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        }
+      },
+      "memory_events_delta": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0,
+        "sock_throttled": 0
+      },
+      "native_tests_run": 0,
+      "original_child_rusage_fields": {
+        "child_system_cpu_seconds": 5.942543,
+        "child_user_cpu_seconds": 22.363784
+      },
+      "original_job_id": "1a243e7b068-e37d-cbee",
+      "original_remote_command_terminal": {
+        "path": "/home/qian-qi/hepta-q3-authority-import-worker-3f50-evidence-v1/01-test-worker/COMMAND_TERMINAL.json",
+        "sha256": "193dd4b4c3baad953c7fb11ff09198028fe941adc32fdb1f586a0ac534443f81",
+        "size": 1032
+      },
+      "original_remote_receipt": "/home/qian-qi/hepta-q3-authority-import-worker-3f50-evidence-v1/01-test-worker/receipt.json",
+      "owned_remaining_at_recorded_cut": [],
+      "postcheck_errors": [
+        {
+          "check": "full_source_after",
+          "message": "",
+          "type": "AssertionError"
+        },
+        {
+          "check": "original_test_and_junit",
+          "message": "",
+          "type": "AssertionError"
+        },
+        {
+          "check": "actual_current_bundle",
+          "message": "",
+          "type": "AssertionError"
+        }
+      ],
+      "postchecks_after_absent_junit_assertion": "NOT_REACHED; false source_gate is retained even where original input rows were equal",
+      "qualification_passed": false,
+      "receipt_body_available_locally": true,
+      "rust_error_code_line_count": 8,
+      "rust_error_code_lines": [
+        "E0432",
+        "E0432",
+        "E0432",
+        "E0432",
+        "E0432",
+        "E0432",
+        "E0432",
+        "E0432"
+      ],
+      "source_digest": "652ab2c60a85ccb949bd7a509fa5545f4de25bf3a6ddf65bcf5a932611a70529",
+      "source_gate_passed": false,
+      "test_count_basis": "Original raw report has no test summary or pass records; compiler/timeout before test execution"
+    }
+  ],
+  "remote_execution": false,
+  "schema": "seven-existing-q3-native-command-receipts-cost-index-v1",
+  "source_or_gate_rerun": false,
+  "sum_seven_command_wall_seconds_recomputed": 2128.632183474954,
+  "sum_seven_scoped_cgroup_cpu_seconds": 2179.471737,
+  "sum_three_worker_command_wall_seconds_recomputed": 822.692668071948
+}

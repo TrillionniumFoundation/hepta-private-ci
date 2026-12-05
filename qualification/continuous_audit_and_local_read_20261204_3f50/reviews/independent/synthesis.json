@@ -1,0 +1,58 @@
+{
+  "schema": "v11-synthesis-independent-chain-review-v1",
+  "status": "DRAFT_REQUIRES_FOUR_ACCEPTED_PRECISION_CORRECTIONS_AND_FINAL_SUCCESSOR_IDENTITY",
+  "reviewed_report": {
+    "size": 25442,
+    "sha256": "93dc5021b6e80276a6938da73a9e6a949b46bc9e842289b493daa280fb6dbbac",
+    "git_blob": "8167867e5ca09390b0cb8ddba0c952909392372c"
+  },
+  "review_body": {
+    "size": 11098,
+    "sha256": "9afcf1b5ef38b3b9ece63d3262d82bccb9f60d5f735a6b7f063e05b49f81b487",
+    "git_blob": "94f354adba69e85a23966fe134cddd3f40991cce"
+  },
+  "read_scope": {
+    "size": 7587,
+    "sha256": "342ef6077374649416fe4928854ddbfb5f734825bba80c59e4f6df220e2b828b",
+    "git_blob": "491c5eda705c89b3d015b026c8e5e2fc628e1758"
+  },
+  "actual_facts": {
+    "size": 7500,
+    "sha256": "20f851be6a4966bde26fa92bb8fbfde5bd01c69a369df24f2e945bd9bbbfc353",
+    "git_blob": "87d559b40398003dc0c9ea430dc9d7e4a9d54335"
+  },
+  "required_corrections": [
+    {
+      "id": "R1",
+      "range": "section 3.6, line 77",
+      "issue": "source certificate path must not be phrased as executed certificate PASS"
+    },
+    {
+      "id": "R2",
+      "range": "section 5, line 114",
+      "issue": "circuit information bound requires fixed snapshot/same state-history/no extra information"
+    },
+    {
+      "id": "R3",
+      "range": "section 7, line 161",
+      "issue": "unobserved weight correction zero does not freeze shared bias or scores"
+    },
+    {
+      "id": "R4",
+      "range": "section 6, line 130",
+      "issue": "b and T finite nonnegative, not b/T"
+    }
+  ],
+  "root_acceptance_observed_in_team_message": true,
+  "final_revision_readback_pending": true,
+  "additional_status_boundaries": [
+    "HQLX export/Chain currently original Dual only; OneHot Worker/export/consumer not inferred",
+    "candidate8 F1 retained; two-path static correction NOT_RUN",
+    "epoch gate is local-cell scope, first generation create-only initialization distinguished"
+  ],
+  "native_runs": 0,
+  "project_scripts_run": 0,
+  "math_experiments_run": 0,
+  "github_writes": 0,
+  "whole_workspace_or_e2e_qualification": false
+}

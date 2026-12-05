@@ -1,0 +1,408 @@
+{
+  "schema": "hepta.local-read.production-bootstrap.source-scope.v2",
+  "status": "SOURCE_AUDIT_AND_PLAN_ONLY",
+  "base": {
+    "logical": "652ab2c60a85ccb949bd7a509fa5545f4de25bf3a6ddf65bcf5a932611a70529",
+    "files": 10337
+  },
+  "comparison_projection": {
+    "logical": "fe3d74b192bcbe1f81ba93452fc0260c031866a8e4fe9fc65303bde57a1214c7",
+    "files": 10376,
+    "installed_or_native_claim": false
+  },
+  "source_count": 34,
+  "source_bytes": 714170,
+  "sources": [
+    {
+      "id": "S01",
+      "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-production-bootstrap-source-audit-v1/source/codex-rs/hepta-agentd/src/production_writer_host.rs",
+      "read_scope": "FULL_BODY; reread production open/recovery and capability accessors",
+      "binding": "V4_EXACT",
+      "size": 21266,
+      "sha256": "786f55ce2a77e8e990e1d8ca5a78e4731bf5df4cc4fe936feae32b92a6c13515",
+      "git_blob": "dbf3f0729e336ed0a4d4ce3ce1ec90eced4f5c91",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S02",
+      "path": "codex-rs/hepta-agentd/src/state_replay_control.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-production-bootstrap-source-audit-v1/source/codex-rs/hepta-agentd/src/state_replay_control.rs",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 7194,
+      "sha256": "6b0f935da1dbb085eed44843650c9ae7e2833ab974860714b14c865d457c94f2",
+      "git_blob": "1c65d2661b03be41a4db0c54b5ff27a5752626b6",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S03",
+      "path": "codex-rs/hepta-authbus/src/authority.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-production-bootstrap-source-audit-v1/source/codex-rs/hepta-authbus/src/authority.rs",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 6833,
+      "sha256": "3d904fecf0785eff0d038ba00fe33316e3a71407e871c828980051cb6ec503d9",
+      "git_blob": "a7db14c60eec2ebd5d57d8d28896c1a4642dd493",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S04",
+      "path": "codex-rs/hepta-supervisor/src/authority_signer.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-production-bootstrap-source-audit-v1/source/codex-rs/hepta-supervisor/src/authority_signer.rs",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 18861,
+      "sha256": "5f68e4c1498149fe58f12ce19c7505557d1733f77a8b5f120ce603b58b8df452",
+      "git_blob": "aaab6e572b5663e9948da731a25eb708a227bdbc",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S05",
+      "path": "codex-rs/hepta-agentd/src/control.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-production-bootstrap-source-audit-v1/source/codex-rs/hepta-agentd/src/control.rs",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 10141,
+      "sha256": "cac1d5b5436e9bc2b2755d234c1baac288b96f15d284d2a8ffc4cf84366b0cfe",
+      "git_blob": "7042273c675606b9a3cb478737234ec43aaa62a1",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S06",
+      "path": "codex-rs/hepta-agentd/src/main.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-production-bootstrap-source-audit-v1/source/codex-rs/hepta-agentd/src/main.rs",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 9303,
+      "sha256": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319",
+      "git_blob": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S07",
+      "path": "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-production-bootstrap-source-audit-v1/source/codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
+      "read_scope": "SELECTED_BLOCKS: lines 1-454; remainder not claimed read",
+      "binding": "V4_EXACT",
+      "size": 34348,
+      "sha256": "af6719de095d777c5ea83552cb0db612127735fa7102c82f5cb15caba7f9bf60",
+      "git_blob": "9916ec5ab7751b981738d993bd441480fd672b29",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S08",
+      "path": "codex-rs/hepta-fleet/src/authority_port.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-production-bootstrap-source-audit-v1/source/codex-rs/hepta-fleet/src/authority_port.rs",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 10144,
+      "sha256": "facce95af4b9c36e8366d1eb34ec7ad6f6544bbefbe4ee08cffc589620518851",
+      "git_blob": "df19813d35ba74f80583aa550c702e7728579d47",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S09",
+      "path": "codex-rs/hepta-agentd/examples/h4_persistent_writer.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-production-bootstrap-source-audit-v1/source/codex-rs/hepta-agentd/examples/h4_persistent_writer.rs",
+      "read_scope": "SELECTED_BLOCKS: 1-260,430-565,680-760; qualification boundary only",
+      "binding": "V4_EXACT",
+      "size": 28856,
+      "sha256": "e8e8bede46d115a9d0336a5997b4be99ac671407ef195974d52fd8f169783b5d",
+      "git_blob": "72d7262b40fe7970ae0cead431aae5d32f68295f",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S10",
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-production-bootstrap-source-audit-v1/source/codex-rs/hepta-agentd/Cargo.toml",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 4764,
+      "sha256": "1c28135ab6f032e422c83be5be66b5ab4d51ca22bca931e95f576813f70907e0",
+      "git_blob": "62071ab0c14f22e0aef3224efdcd5842ca599251",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S11",
+      "path": "codex-rs/hepta-supervisor/Cargo.toml",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-production-bootstrap-source-audit-v1/source/codex-rs/hepta-supervisor/Cargo.toml",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 2755,
+      "sha256": "16c8f5bb4a0f8681198c35a14970f918a716f48d89d305d0dade7d0496df0a5c",
+      "git_blob": "3a5c9f790aca3e0ee660d69d6d8f592b28e76abc",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S12",
+      "path": "codex-rs/hepta-agentd/src/app_runtime.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-production-bootstrap-source-audit-v1/source/codex-rs/hepta-agentd/src/app_runtime.rs",
+      "read_scope": "FULL_BODY_Q3_REFERENCE; current overlay separately indexed",
+      "binding": "Q3_652_REFERENCE_SUPERSEDED_IN_V4",
+      "size": 11828,
+      "sha256": "cb822c662ea8cf88d242e356feecd359222918f5ea614a80a5a576409cd6a15c",
+      "git_blob": "282bc6104b435e5863dcb1230b2a7bf167a6b187",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S13",
+      "path": "codex-rs/hepta-contracts/src/authority_trust.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-production-bootstrap-source-audit-v1/source/codex-rs/hepta-contracts/src/authority_trust.rs",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 2313,
+      "sha256": "7d468026631ae10908c084c66a4bd49f2caac67ed96ae1a4d3572df886cde352",
+      "git_blob": "043ffd75a20c42935959a98d37f40e3d7229c407",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S14",
+      "path": "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-production-bootstrap-source-audit-v1/source/codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+      "read_scope": "SELECTED_BLOCKS: 1-260; anchor/current recovery contract",
+      "binding": "V4_EXACT",
+      "size": 26555,
+      "sha256": "2e67b829daa050c0f8d0594290380a95d0b12495c44124e4a2a8e3f56355e60d",
+      "git_blob": "f246bcc9df6cf2beeeace5f0f332d68018e75c71",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S15",
+      "path": "codex-rs/hepta-authbus/src/authority_store.rs",
+      "source_path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/model-update-issuer-v1/source/codex-rs/hepta-authbus/src/authority_store.rs",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 18349,
+      "sha256": "a953850c3bad81d72f753fbae3c16a6f882b4a9e0c728de0af2b79accf98d476",
+      "git_blob": "1ba2599b4fd1b4b8a2c784330e2d7caeabe03f79",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S16",
+      "path": "codex-rs/hepta-supervisor/src/bin/hepta-authority-signer.rs",
+      "source_path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/model-update-issuer-v1/source/codex-rs/hepta-supervisor/src/bin/hepta-authority-signer.rs",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 4134,
+      "sha256": "f9c9db09693f76b20f5f058cc6d0bc8afb0dc9394d64bf85b16db87c2e39ee2c",
+      "git_blob": "9ee951bf3959ff44fd7677a3cf800ed3e3b6cd15",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S17",
+      "path": "codex-rs/hepta-supervisor/src/signed_authority.rs",
+      "source_path": "/workspace/scratch/3f50abfcc071/recovery-20261204/checkpoints-20261204/model-update-issuer-v1/source/codex-rs/hepta-supervisor/src/signed_authority.rs",
+      "read_scope": "SELECTED_BLOCKS: 1-230; independent signer domain only",
+      "binding": "V4_EXACT",
+      "size": 37334,
+      "sha256": "60ef5ef631161a245f04a44a3153344b6d159ab29e6ee835219a3f98fe7a30bc",
+      "git_blob": "f5767f7bd1b55df0a04317b444a7b40e114c5e35",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S18",
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-l2b-host-source-v1/in-progress-cut-03/source/codex-rs/hepta-agentd/src/config.rs",
+      "read_scope": "SELECTED_BLOCKS: production host installation, 330-405 and relevant fields",
+      "binding": "V4_EXACT",
+      "size": 25772,
+      "sha256": "2a1ac6b6130f974a668a508549c77cd9ab53ecf9c17b83dcc49fa22352e6b1bd",
+      "git_blob": "8ea42016de5d65090f138862fe899b0c6672d09a",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S19",
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-quiescent-epoch-source-v1/prefmt-v1/source/codex-rs/hepta-agentd/src/runtime.rs",
+      "read_scope": "SELECTED_BLOCKS: 40-180,185-305; actual epoch successor startup",
+      "binding": "V4_EXACT",
+      "size": 22405,
+      "sha256": "254e22071390dbcbff8bc98f7a7e16b1c313e2a6ae8f7e96ca0cefcc71baa86c",
+      "git_blob": "7aa67a449476c2419470775ae93627e03ba19af2",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S20",
+      "path": "codex-rs/hepta-agentd/src/app_runtime.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-l2b-host-source-v1/in-progress-cut-03/source/codex-rs/hepta-agentd/src/app_runtime.rs",
+      "read_scope": "SELECTED_BLOCKS: exact production capability handoff; Q3 before full body also read",
+      "binding": "V4_EXACT",
+      "size": 11925,
+      "sha256": "36a22d6454315ca2d00defe4a6f850e721e46c4d4ea25d984f690c10277cfa00",
+      "git_blob": "b0955ce50bc346a3c213577a2f10f145cdab66e0",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S21",
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-l2b-host-source-v1/in-progress-cut-03/source/codex-rs/hepta-agentd/src/lib.rs",
+      "read_scope": "SELECTED_BLOCKS: exports/public runtime entry and production host exports",
+      "binding": "V4_EXACT",
+      "size": 17331,
+      "sha256": "0b1171aa7e6e9448492b932b52e352f9d7771246df7e2ec228cb45e02c8864dd",
+      "git_blob": "73a69e7e1a4ff3e3e024cd689171d304222ccb6e",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S22",
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-l2c-worker-successor-v2/reviewed-source-cut-02/source/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 6502,
+      "sha256": "e1d6bc1158acb941cb02d692cc5fb78e663797fecd2d45dd5bf4b69e86b50f25",
+      "git_blob": "421ca060b82cdcc59fc11d10856d6f20d5405f30",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S23",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-l2c-worker-successor-v2/reviewed-source-cut-02/source/codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 7358,
+      "sha256": "88276684fa0110dfc630b1c2de13dbfcb8ed6d4832f8a9c58131b1b90d102304",
+      "git_blob": "1983ce916fa963c54c4769d8616c89b4a23c2afa",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S24",
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "source_path": "/tmp/hepta-native-followup-3f50/q3-worker-test-import-dependency-fix-v1/formatted-v1/source/codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 1582,
+      "sha256": "b9afb13b30b0df41a97c0d57e7ec1970ab005cad0d9780c98f3fc41d61fe5a13",
+      "git_blob": "26fbbcd26a59a86829db45e1f719f1067b5577b0",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S25",
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-l2d-da-source-v1/prefmt-v1/source/codex-rs/hepta-memory/src/production_writer.rs",
+      "read_scope": "SELECTED_BLOCKS: 130-450,640-790; actual lease/verifier and sealed capability, earlier Da review scope separate",
+      "binding": "V4_EXACT",
+      "size": 160198,
+      "sha256": "821c448200e83425fcb10bac55c6b02d086b539ecc210716c4e1642cfd86c13e",
+      "git_blob": "4edc59774974b283260751f2e178f52ad2307310",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S26",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_local_training.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-l2d-dc-source-v1/prefmt-cut-02/source/codex-rs/hepta-infer-worker-host/src/native_local_training.rs",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 8635,
+      "sha256": "467c2a002d5d5dd43095d0b92c73e7f458a43845464a35a38e8de9eeb4a7ccf0",
+      "git_blob": "652820d63bd3acd4d699b454f75704dfbe570aa1",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S27",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_local_training_sources.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-l2d-dc-source-v1/prefmt-cut-02/source/codex-rs/hepta-infer-worker-host/src/native_local_training_sources.rs",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 7531,
+      "sha256": "468d746e2d56fe0e6ab02d85ff7c7c79b8e09ebcce1bd9aaa833027d8e082709",
+      "git_blob": "56e7713b5926fd65924cf39f258c05a641654adf",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S28",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-l2d-dc-source-v1/prefmt-cut-02/source/codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs",
+      "read_scope": "SELECTED_BLOCKS: 1-260 and existing prepare/run ownership dispatch",
+      "binding": "V4_EXACT",
+      "size": 14629,
+      "sha256": "f2b256bcd13acd71b1c95675f3dc563fe28414a59c3d91aecf956d87195ecdd1",
+      "git_blob": "4333517318de389c256c7073840bb26dc383c372",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S29",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_training_authorization.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-l2d-dc-source-v1/prefmt-cut-02/source/codex-rs/hepta-infer-worker-host/src/native_cell_training_authorization.rs",
+      "read_scope": "FULL_BODY",
+      "binding": "V4_EXACT",
+      "size": 4483,
+      "sha256": "c1e64761892b664c7fe6e46e2ccc728cc407edb8e2c622932d21b4ecc1230ee0",
+      "git_blob": "436393f6a0518928a36236b14122fe4ccc1274cd",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S30",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_local_memory.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-e1-persistence-source-v1/full-cut-01/source/codex-rs/hepta-infer-worker-host/src/native_local_memory.rs",
+      "read_scope": "FULL_BODY_FROM_E1_AUTHORING_AND_REVIEW; new/reserve/stage/save/query reread",
+      "binding": "V4_EXACT",
+      "size": 18027,
+      "sha256": "9708af328ac656a6608489a4bd14e4b4ce815dcc99491c9b89e722e044ed4dbf",
+      "git_blob": "4789ec8b57eab45c8a0775acbf3e7a8355bdcfdd",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S31",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_local_source_persistence.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/local-cell-e1-test-support-correction-v1/prefmt-v1/source/codex-rs/hepta-infer-worker-host/src/native_local_source_persistence.rs",
+      "read_scope": "FULL_BODY; V4 only mechanical helper layout correction, old E1 full implementation read",
+      "binding": "V4_EXACT",
+      "size": 6227,
+      "sha256": "398fe1890b9db9610ef438bcb1c881648bfe93b858b250bac6137a9a2a5af46e",
+      "git_blob": "887dd6d9bb0f90af257f4869499e5218ee8cb42d",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S32",
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/v10-fixed-mac-archive-recovery-v1/model-update/model-update-consumption-independent-review-v1/source/codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+      "read_scope": "SELECTED_BLOCKS: 1-245; typed final-use issuer config and exact turn/start domain",
+      "binding": "V4_EXACT",
+      "size": 20205,
+      "sha256": "10f58a0d05aea618fc54f14300053b94dd8a3ac7f8cf070a02aa53a9fcea3857",
+      "git_blob": "1a59a211111a8cc62743ee505384f942116c5fcc",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S33",
+      "path": "codex-rs/hepta-contracts/src/authority_lease.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/authority-lease-cas-current-layer-v1/source-layer-v1/original/codex-rs/hepta-contracts/src/authority_lease.rs",
+      "read_scope": "SELECTED_BLOCKS: 1-580 plus original/current CAS methods and full original independent review; not all original 63KB body",
+      "binding": "V4_EXACT",
+      "size": 63110,
+      "sha256": "c3864e57fa413723d99a3bc69fc741d78aa460f3f30668b2c4fc17b6414d790c",
+      "git_blob": "2de127a11228844d2ef0f446c84399830b1983cc",
+      "git_mode": "100644"
+    },
+    {
+      "id": "S34",
+      "path": "codex-rs/hepta-contracts/src/authority_lease.rs",
+      "source_path": "/tmp/hepta-native-followup-3f50/authority-lease-cas-current-layer-v1/source-layer-v1/source/codex-rs/hepta-contracts/src/authority_lease.rs",
+      "read_scope": "SELECTED_BLOCKS: complete 9429B patch, current put/revoke/3 tests; new after full hash only",
+      "binding": "CAS_INDEPENDENT_LAYER_NOT_IN_V4",
+      "size": 63272,
+      "sha256": "cae6cc42c6aad624ffaf281beac3870732f5eb221ed595a822039be894a58ff1",
+      "git_blob": "bac309d41c48a67d7eb4508b3f626189ceb52654",
+      "git_mode": "100644"
+    }
+  ],
+  "report": {
+    "size": 17910,
+    "sha256": "ee32204a5781759a174d6c28b4474e1f86766b859f91e74e4a9dd1cebbb5db00",
+    "git_blob": "5f4163e31c482e943523fc37f4b7803a180a1dd8"
+  },
+  "scope_limits": [
+    "Full SHA/Git hash does not mean full semantic reading; read_scope is authoritative.",
+    "V4 is an offline source composition; remote repair installation remains UNKNOWN.",
+    "Agentd selected source search timed out before search id, preserved UNKNOWN; no absence claim.",
+    "Earlier broad source searches hit entry/result limits; not whole-workspace evidence.",
+    "Completed supervisor search covers only selected 61 Rust files, not repository-wide absence.",
+    "CAS after is an independent candidate, not deployed and not yet part of V4.",
+    "No new bootstrap implementation, issuer or platform trust provider was authored in this cut."
+  ],
+  "project_commands_executed": false,
+  "native_or_model_executed": false,
+  "capabilities_granted": false
+}

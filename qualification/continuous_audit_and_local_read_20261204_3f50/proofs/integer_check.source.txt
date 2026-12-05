@@ -1,0 +1,209 @@
+"""One bounded integer check; no HIA/native/project qualification."""
+import argparse
+from fractions import Fraction
+import hashlib
+import json
+from pathlib import Path
+import random
+import resource
+import time
+
+MASK = (1 << 64) - 1
+LOW = (1 << 32) - 1
+BIAS = 1 << 31
+MAX_L = 1_000_000 * (1 << 24)
+MAX_M = 1 << 28
+
+
+def u64(value):
+    assert type(value) is int and 0 <= value <= MASK
+    return value
+
+
+def product_words(l, m):
+    s = u64(m * m)
+    l0, l1, s0, s1 = l & LOW, l >> 32, s & LOW, s >> 32
+    p00, p01, p10, p11 = (u64(l0 * s0), u64(l0 * s1),
+                         u64(l1 * s0), u64(l1 * s1))
+    d0 = p00 & LOW
+    t1 = u64(u64((p00 >> 32) + (p01 & LOW)) + (p10 & LOW))
+    d1 = t1 & LOW
+    t2 = u64(u64(u64((p01 >> 32) + (p10 >> 32)) + p11) + (t1 >> 32))
+    d2, d3 = t2 & LOW, t2 >> 32
+    return u64(d2 | (d3 << 32)), u64(d0 | (d1 << 32))
+
+
+def word_length(word):
+    count = 0
+    while word:
+        word >>= 1
+        count += 1
+        assert count <= 64
+    return count
+
+
+def pair_length(pair):
+    hi, lo = pair
+    return 64 + word_length(hi) if hi else word_length(lo)
+
+
+def word_shl(word, shift):
+    assert 0 < shift < 64
+    return (word << shift) & MASK
+
+
+def pair_shl(pair, shift):
+    hi, lo = pair
+    assert 0 <= shift <= 127 and pair_length(pair) + shift <= 128
+    if shift == 0:
+        return pair
+    if shift < 64:
+        return word_shl(hi, shift) | (lo >> (64 - shift)), word_shl(lo, shift)
+    assert hi == 0
+    if shift == 64:
+        return lo, 0
+    return word_shl(lo, shift - 64), 0
+
+
+def pair_less(left, right):
+    return left[0] < right[0] or (left[0] == right[0] and left[1] < right[1])
+
+
+def candidate(case):
+    l, m, hi, lo, exponent = (case[x] for x in ('l', 'm', 'n_hi', 'n_lo', 'e_bias'))
+    if (any(type(v) is not int for v in (l, m, hi, lo, exponent))
+            or not 1 <= l <= MAX_L or not 1 <= m <= MAX_M
+            or not 0 <= hi <= MASK or not 0 <= lo <= MASK
+            or not 0 <= exponent <= LOW
+            or ((hi == 0 and lo == 0) and exponent != BIAS)
+            or ((hi != 0 or lo != 0) and not lo & 1)):
+        raise ValueError('invalid declared integer domain or noncanonical gap')
+    a = product_words(l, m)
+    if hi == 0 and lo == 0:
+        return True, a
+    n = (hi, lo)
+    bn, ba = pair_length(n), pair_length(a)
+    nt, at = u64(exponent + bn), u64(BIAS - 74 + ba)
+    if nt != at:
+        return nt < at, a
+    if bn < ba:
+        n = pair_shl(n, ba - bn)
+    elif ba < bn:
+        a_aligned = pair_shl(a, bn - ba)
+        return pair_less(n, a_aligned), a
+    return pair_less(n, a), a
+
+
+def reference(case):
+    n = case['n_hi'] * (1 << 64) + case['n_lo']
+    e = case['e_bias'] - BIAS
+    a = case['l'] * case['m'] ** 2
+    if n == 0:
+        return True, a
+    if e < -256:
+        # N<2^128 gives G<2^-128; A>=1 gives threshold>=2^-74.
+        return True, a
+    if e > 256:
+        # N>=1 gives G>2^256; A<2^100 gives threshold<2^26.
+        return False, a
+    gap = Fraction(n << e) if e >= 0 else Fraction(n, 1 << -e)
+    return gap < Fraction(a, 1 << 74), a
+
+
+def canonical_case(name, l, m, n, e):
+    if n == 0:
+        e = 0
+    else:
+        while n % 2 == 0:
+            n //= 2
+            e += 1
+    assert 0 <= n < 1 << 128 and -(1 << 31) <= e < 1 << 31
+    return {'name': name, 'l': l, 'm': m, 'n_hi': n >> 64,
+            'n_lo': n & MASK, 'e_bias': e + BIAS}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--plan-sha256', required=True)
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parent
+    plan_bytes = (root / 'PLAN.json').read_bytes()
+    assert hashlib.sha256(plan_bytes).hexdigest() == args.plan_sha256
+    plan = json.loads(plan_bytes)
+    assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest() == plan['script_sha256']
+    for row in plan['sources']:
+        raw = Path(row['path']).read_bytes()
+        assert len(raw) == row['size'] and hashlib.sha256(raw).hexdigest() == row['sha256']
+    resource.setrlimit(resource.RLIMIT_CPU, (2, 2))
+    resource.setrlimit(resource.RLIMIT_AS, (128 * 1024**2, 128 * 1024**2))
+    started, cpu_started = time.perf_counter(), time.process_time()
+    cases = []
+    for l in (1, 1 << 24, MAX_L):
+        for m in (1, 2, 1 << 24, MAX_M):
+            a = l * m * m
+            for name, n, e in [('zero', 0, 0), ('equal', a, -74),
+                                ('half', a, -75), ('double', a, -73),
+                                ('just_below', 2 * a - 1, -75),
+                                ('just_above', 2 * a + 1, -75)]:
+                cases.append(canonical_case(f'{l}:{m}:{name}', l, m, n, e))
+            for e in (-(1 << 31), -300, -256, -128, -74, 0, 128, 256, 300, (1 << 31) - 1):
+                cases.append(canonical_case(f'{l}:{m}:wide:{e}', l, m, (1 << 127) | 1, e))
+            for bits in (1, 2, 33, 64, 65, 100, 127, 128):
+                n = (1 << (bits - 1)) | 1
+                e = a.bit_length() - bits - 74
+                cases.append(canonical_case(f'{l}:{m}:equal_top:{bits}', l, m, n, e))
+    rng = random.Random(2026120501)
+    for i in range(160):
+        l, m = rng.randint(1, MAX_L), rng.randint(1, MAX_M)
+        n, e = rng.getrandbits(128) | 1, rng.randint(-250, 250)
+        cases.append(canonical_case(f'random:{i}', l, m, n, e))
+    assert len(cases) == plan['valid_cases'] == 448
+    records = []
+    for case in cases:
+        got, pair = candidate(case)
+        expected, a = reference(case)
+        product_matches = pair[0] * (1 << 64) + pair[1] == a
+        records.append({'case': case, 'candidate': got, 'reference': expected,
+                        'a_hi': pair[0], 'a_lo': pair[1], 'product_matches': product_matches,
+                        'passed': got == expected and product_matches})
+    base = canonical_case('invalid-base', 1, 1, 1, 0)
+    invalid_changes = [('l', 0), ('l', MAX_L + 1), ('m', 0), ('m', MAX_M + 1),
+                       ('n_hi', -1), ('n_hi', 1 << 64), ('n_lo', -1), ('n_lo', 1 << 64),
+                       ('e_bias', -1), ('e_bias', 1 << 32), ('n_lo', 2), ('l', True)]
+    invalid = []
+    for field, value in invalid_changes:
+        case = dict(base, **{field: value})
+        try:
+            candidate(case)
+            rejected = False
+        except ValueError:
+            rejected = True
+        invalid.append({'case': case, 'rejected': rejected})
+    zero_noncanonical = dict(base, n_hi=0, n_lo=0, e_bias=BIAS + 1)
+    try:
+        candidate(zero_noncanonical)
+        rejected = False
+    except ValueError:
+        rejected = True
+    invalid.append({'case': zero_noncanonical, 'rejected': rejected})
+    assert len(invalid) == plan['invalid_cases'] == 13
+    passed = all(x['passed'] for x in records) and all(x['rejected'] for x in invalid)
+    result = {'schema': 'hepta.hia-u64-strict-margin-finite-integer-check.v1',
+              'plan_sha256': args.plan_sha256, 'script_sha256': plan['script_sha256'],
+              'result': 'PASS_FINITE_INTEGER_EMULATION' if passed else 'FAILED_PRESERVED',
+              'valid_cases': records, 'invalid_cases': invalid,
+              'wall_seconds': time.perf_counter() - started,
+              'process_cpu_seconds': time.process_time() - cpu_started,
+              'hia_native_or_project_commands': False, 'algorithmic_speedup_claimed': False,
+              'full_domain_coverage_basis': 'Algebraic proof; finite cases are implementation cross-check only.'}
+    raw = (json.dumps(result, sort_keys=True, indent=2) + '\n').encode()
+    with (root / 'RESULT.json').open('xb') as stream:
+        stream.write(raw)
+    print(json.dumps({'result': result['result'], 'valid': len(records), 'invalid': len(invalid),
+                      'result_bytes': len(raw), 'result_sha256': hashlib.sha256(raw).hexdigest(),
+                      'wall_seconds': result['wall_seconds'], 'cpu_seconds': result['process_cpu_seconds']}))
+    raise SystemExit(0 if passed else 1)
+
+
+if __name__ == '__main__':
+    main()

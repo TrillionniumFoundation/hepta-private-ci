@@ -1,0 +1,60 @@
+{
+  "clarification": "Original INDEX source_digest used the qualification binary_build_input_digest for build records. Its null in failed build1 means no qualified binary source, not unknown input bytes; precise source inputs are given below. Original V2 full receipt is still absent locally, but exact exit -15 is bound by retained executed successful V3 predecessor assertions.",
+  "cost_sums_unchanged": true,
+  "original_index_sha256": "4adfc6f186bcfd01f4010ff7e00becd6b6c6a431d8475356fe0de35b3c2fe9ad",
+  "original_preserved": true,
+  "schema": "seven-command-source-field-clarification-v1",
+  "source_fields": [
+    {
+      "binary_build_input_digest_qualification_field": null,
+      "input_digest_after": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+      "input_digest_before": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+      "label": "build-1",
+      "source_gate_passed": true
+    },
+    {
+      "basis": "Successful V3 run_build.py retained second_failed_predecessor asserts original V2 exit -15/timed_out/source_gate and both full map digests before producing the bound successor summary; no new original V2 body retrieval.",
+      "command_exit_code": -15,
+      "input_digest_after": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+      "input_digest_before": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+      "label": "build-2",
+      "source_gate_passed": true,
+      "timed_out": true
+    },
+    {
+      "binary_build_input_digest_qualification_field": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+      "input_digest_after": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+      "input_digest_before": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+      "label": "build-3",
+      "source_gate_passed": true
+    },
+    {
+      "binary_build_input_digest_qualification_field": null,
+      "input_digest_after": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+      "input_digest_before": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+      "label": "worker-1",
+      "source_gate_passed": false
+    },
+    {
+      "binary_build_input_digest_qualification_field": null,
+      "input_digest_after": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+      "input_digest_before": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+      "label": "worker-2",
+      "source_gate_passed": false
+    },
+    {
+      "binary_build_input_digest_qualification_field": "652ab2c60a85ccb949bd7a509fa5545f4de25bf3a6ddf65bcf5a932611a70529",
+      "input_digest_after": "652ab2c60a85ccb949bd7a509fa5545f4de25bf3a6ddf65bcf5a932611a70529",
+      "input_digest_before": "652ab2c60a85ccb949bd7a509fa5545f4de25bf3a6ddf65bcf5a932611a70529",
+      "label": "build-corrected-imports",
+      "source_gate_passed": true
+    },
+    {
+      "binary_build_input_digest_qualification_field": null,
+      "input_digest_after": "652ab2c60a85ccb949bd7a509fa5545f4de25bf3a6ddf65bcf5a932611a70529",
+      "input_digest_before": "652ab2c60a85ccb949bd7a509fa5545f4de25bf3a6ddf65bcf5a932611a70529",
+      "label": "worker-corrected-imports",
+      "source_gate_passed": false
+    }
+  ]
+}

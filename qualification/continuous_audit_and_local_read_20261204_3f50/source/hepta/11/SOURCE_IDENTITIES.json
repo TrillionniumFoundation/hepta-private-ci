@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.local-cell-epoch-test-layout-correction.v1",
+  "status": "SOURCE_ONLY_PREFMT_NOT_RUN",
+  "parent_manifest": {
+    "path": "/tmp/hepta-native-followup-3f50/local-cell-quiescent-epoch-source-v1/prefmt-v1/SOURCE_IDENTITIES.json",
+    "size": 11664,
+    "sha256": "d529f17e6407abf7bf5a7f5af0d94c2208c7d29c31957c178cc3ccb87f4afc09",
+    "git_blob": "22e894daa1b74898ae8e4ea15bd5adebb049e9b4",
+    "git_mode": "100644"
+  },
+  "parent_epoch_source_untouched": true,
+  "files": [
+    {
+      "path": "codex-rs/app-server/src/local_cell_epoch.rs",
+      "change": "modified",
+      "before": {
+        "size": 5547,
+        "sha256": "c13f1092cc45d689072f683a958449183dd61630cd86807b361334bd01302cfb",
+        "git_blob": "e4f8be6ae98a23fbc1c5af7559b19e6fe85d9d5c",
+        "git_mode": "100644"
+      },
+      "after": {
+        "size": 4441,
+        "sha256": "0e2be7ca8634603555169baf3bd131984e611636a257d87c7de771b2a0e95ee4",
+        "git_blob": "e8af21feb8ce9d40e52edce731df3e7290a52d02",
+        "git_mode": "100644"
+      }
+    },
+    {
+      "path": "codex-rs/app-server/src/local_cell_epoch_tests.rs",
+      "change": "new",
+      "before": null,
+      "after": {
+        "size": 1141,
+        "sha256": "6f21cb9ea29eab6d69714da892b0f6ba66c6ac178b0a2829d577b67930477803",
+        "git_blob": "06edcbf4d49c5b3359b4ca1e94aa5937d5acfca2",
+        "git_mode": "100644"
+      }
+    }
+  ],
+  "changed_files": 2,
+  "modified": 1,
+  "new": 1,
+  "patch": {
+    "size": 2624,
+    "sha256": "d41fae62abeffa6e01b06e17f74a049c3a5080e759f16679b24e7dcd2bd6250e",
+    "git_blob": "ee41e85d56de0a0198b0312a04da396c58db55ce",
+    "git_mode": "100644"
+  },
+  "execution": {
+    "rustfmt": false,
+    "cargo": false,
+    "project_tests": false,
+    "rust_parser": false
+  }
+}

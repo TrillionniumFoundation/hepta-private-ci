@@ -1,0 +1,633 @@
+--- a/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
+@@ -118,6 +118,11 @@
+ pub use capture::NativeLocalStoredSourceV1;
+ pub use capture::NativeObservedTurnV1;
+ pub use capture::NativeOrderedCandidateExportV1;
++pub use capture::MAX_NATIVE_LOCAL_READ_CANDIDATE_EXPORT_BYTES_V1;
++pub use capture::NativeLocalCandidateExportContextV1;
++pub use capture::NativeLocalCandidateExportReadbackV1;
++pub use capture::NativeLocalCandidateExportStatusV1;
++pub use capture::NativeLocalReadCandidateExportV1;
+ pub use capture::NativeOrderedInputCostV1;
+ pub use capture::NativePlainTurnReplayV1;
+ pub use capture::NativePlainTurnSaveFailureV1;
+--- a/codex-rs/hepta-infer-worker-host/src/native_cell_training.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_cell_training.rs
+@@ -46,6 +46,14 @@
+ pub use candidate_export::NativeCandidateExportReadbackV1;
+ pub use candidate_export::NativeCandidateExportStatusV1;
+ pub use candidate_export::NativeOrderedCandidateExportV1;
++
++#[path = "native_local_candidate_export.rs"]
++mod local_candidate_export;
++pub use local_candidate_export::MAX_NATIVE_LOCAL_READ_CANDIDATE_EXPORT_BYTES_V1;
++pub use local_candidate_export::NativeLocalCandidateExportContextV1;
++pub use local_candidate_export::NativeLocalCandidateExportReadbackV1;
++pub use local_candidate_export::NativeLocalCandidateExportStatusV1;
++pub use local_candidate_export::NativeLocalReadCandidateExportV1;
+ 
+ type TrainingResult<T> = std::result::Result<T, E>;
+ const MAX_ROWS: usize = 32;
+--- a/codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs
+@@ -39,6 +39,17 @@
+ }
+ 
+ impl<W: AnchorWitnessStore> NativeFiniteTrainingAttemptV1<W> {
++    /// Retain this exact LocalRead preview for later historical export. Finite
++    /// ByteClass/Ordered inputs cannot mint this domain. This reads no authority
++    /// and retains no source capability beyond the original attempt.
++    pub fn local_read_candidate_export_context(&self)
++        -> TrainingResult<NativeLocalCandidateExportContextV1> {
++        match &self.material.sources {
++            MaterialSources::Local(s) => s.candidate_export_context(&self.preview),
++            MaterialSources::Finite(_) => Err(E::ContextMismatch),
++        }
++    }
++
+     /// Complete reviewable observations. This is not an issued lease or permit.
+     pub fn preview(&self) -> &CellHeadTrainingPreviewV1 {
+         &self.preview
+@@ -159,6 +170,22 @@
+             })
+             .await
+             .map_err(|_| E::OwnerUnavailable)
++    }
++
++    /// Read the separate LocalRead export under the same actual executor slot.
++    /// This only queries the supplied original journal/witness. No current grant,
++    /// fit, replacement journal or Chain adoption is created. A dropped await
++    /// may detach this read; its slot/journal remain held until it really ends.
++    pub async fn read_local_read_candidate_export<W: AnchorWitnessStore + Send + 'static>(
++        &self, context: NativeLocalCandidateExportContextV1,
++        journal: CellHeadTrainingJournalV1<W>,
++    ) -> TrainingResult<NativeLocalCandidateExportReadbackV1<W>> {
++        let slot = Arc::clone(&self.slots).try_acquire_owned().map_err(|_| E::CapacityExceeded)?;
++        let runtime = tokio::runtime::Handle::try_current().map_err(|_| E::OwnerUnavailable)?;
++        runtime.spawn_blocking(move || {
++            let _slot = slot;
++            local_candidate_export::read(&context, journal)
++        }).await.map_err(|_| E::OwnerUnavailable)
+     }
+ 
+     /// Starts at most one original attempt. Missing/changed permissions reject
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_candidate_export.rs
+@@ -0,0 +1,154 @@
++//! Original LocalRead journal data in its own transport domain. Neither a
++//! retained preview nor an exported byte string grants current authority.
++
++use super::*;
++use codex_hepta_neuron::AnchorWitnessStore;
++use codex_hepta_neuron::CELL_HEAD_ACTION_ONLY_CERTIFICATE_PROFILE_V1;
++use codex_hepta_neuron::CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1;
++use codex_hepta_neuron::CellHeadTrainingAdmissionV1;
++use codex_hepta_neuron::CellHeadTrainingCompletionV1;
++use codex_hepta_neuron::CellHeadTrainingJournalV1;
++use codex_hepta_neuron::CellHeadTrainingStatusV1;
++use codex_hepta_neuron::CellUpdateOutcomeV1;
++
++#[path = "native_local_candidate_wire.rs"]
++mod wire;
++
++pub const MAX_NATIVE_LOCAL_READ_CANDIDATE_EXPORT_BYTES_V1: usize = 2_121_784;
++
++/// Created only from an actual LocalRead attempt's validated original preview.
++/// The complete canonical rows/plan remain observations, not reconstructed
++/// SharedFeatureBatch capabilities. Each clone can retain up to the original
++/// 1 MiB dataset bound plus the bounded head/identity data; no global RSS cap is
++/// implied. Cold callers may retain this context but cannot deserialize one.
++#[derive(Clone)]
++pub struct NativeLocalCandidateExportContextV1 {
++    pub(super) preview: CellHeadTrainingPreviewV1,
++    pub(super) source_cut: SourceCut,
++    pub(super) consumer_workspace: String,
++}
++
++impl NativeLocalCandidateExportContextV1 {
++    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++}
++
++#[derive(Debug, Eq, PartialEq)]
++pub struct NativeLocalReadCandidateExportV1 {
++    bytes: Vec<u8>,
++    packet_digest: Digest32,
++}
++
++impl NativeLocalReadCandidateExportV1 {
++    pub fn as_bytes(&self) -> &[u8] { &self.bytes }
++    pub fn packet_digest(&self) -> Digest32 { self.packet_digest }
++    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++}
++
++#[derive(Debug)]
++pub enum NativeLocalCandidateExportStatusV1 {
++    Empty,
++    AdmittedUnknown,
++    NoCandidate { completion: Box<CellHeadTrainingCompletionV1> },
++    Candidate(NativeLocalReadCandidateExportV1),
++}
++
++/// Inner refusal preserves the exact supplied journal. An outer executor error
++/// or dropped future is not proof that this original journal was rolled back.
++pub struct NativeLocalCandidateExportReadbackV1<W: AnchorWitnessStore> {
++    journal: Option<CellHeadTrainingJournalV1<W>>,
++    result: TrainingResult<NativeLocalCandidateExportStatusV1>,
++}
++
++impl<W: AnchorWitnessStore> NativeLocalCandidateExportReadbackV1<W> {
++    pub fn result(&self) -> &TrainingResult<NativeLocalCandidateExportStatusV1> { &self.result }
++    pub fn take_original_journal(&mut self) -> Option<CellHeadTrainingJournalV1<W>> {
++        self.journal.take()
++    }
++}
++
++pub(super) fn read<W: AnchorWitnessStore>(
++    context: &NativeLocalCandidateExportContextV1,
++    mut journal: CellHeadTrainingJournalV1<W>,
++) -> NativeLocalCandidateExportReadbackV1<W> {
++    let result = read_inner(context, &mut journal);
++    NativeLocalCandidateExportReadbackV1 { journal: Some(journal), result }
++}
++
++fn read_inner<W: AnchorWitnessStore>(
++    context: &NativeLocalCandidateExportContextV1,
++    journal: &mut CellHeadTrainingJournalV1<W>,
++) -> TrainingResult<NativeLocalCandidateExportStatusV1> {
++    let request = &context.preview.inputs().request;
++    let (admission, completion) = match journal.readback(request)? {
++        CellHeadTrainingStatusV1::Empty => return Ok(NativeLocalCandidateExportStatusV1::Empty),
++        CellHeadTrainingStatusV1::AdmittedUnknown(admission) => {
++            require_context(context, &admission)?;
++            return Ok(NativeLocalCandidateExportStatusV1::AdmittedUnknown);
++        }
++        CellHeadTrainingStatusV1::Completed { admission, completion } => (admission, completion),
++    };
++    require_context(context, &admission)?;
++    let candidate = match &completion.attempt.result {
++        Ok(CellUpdateOutcomeV1::Candidate(candidate)) => candidate,
++        Ok(CellUpdateOutcomeV1::NoUpdate) | Err(_) => {
++            if completion.artifact.is_some() { return Err(E::ContextMismatch); }
++            return Ok(NativeLocalCandidateExportStatusV1::NoCandidate { completion });
++        }
++    };
++    let artifact = completion.artifact.as_ref().ok_or(E::ContextMismatch)?;
++    let evidence = journal.readback_dual_evidence(request)?.ok_or(E::ContextMismatch)?;
++    let receipt = evidence.numerical_receipt();
++    let parent_artifact = &context.preview.inputs().parent;
++    let parent = parent_artifact.head();
++    let next = artifact.head();
++    if evidence.proposed_artifact() != artifact
++        || receipt.profile != CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1
++        || receipt.certificate.profile != CELL_HEAD_ACTION_ONLY_CERTIFICATE_PROFILE_V1
++        || receipt.parent_head_digest != parent.head_digest()
++        || receipt.candidate_head_digest != next.head_digest()
++        || evidence.authority().grants_any() || receipt.authority.grants_any()
++        || receipt.certificate.authority.grants_any() || candidate.authority.grants_any()
++        || parent.input_width() != 64 || parent.action_width() != 3
++        || next.input_width() != 64 || next.action_width() != 3
++        || next.cell_id() != parent.cell_id() || next.encoder_digest() != parent.encoder_digest()
++        || next.generation() != parent.generation().next().map_err(|_| E::ContextMismatch)?
++        || next.abstain_threshold_q24() != parent.abstain_threshold_q24()
++        || next.weights_q24()[192..] != parent.weights_q24()[192..]
++        || next.bias_q24()[3..] != parent.bias_q24()[3..]
++        || (next.weights_q24() == parent.weights_q24() && next.bias_q24() == parent.bias_q24())
++    { return Err(E::ContextMismatch); }
++    let parent_bytes = parent_artifact.to_bytes().map_err(|_| E::ContextMismatch)?;
++    let candidate_bytes = artifact.to_bytes().map_err(|_| E::ContextMismatch)?;
++    if parent_bytes.len() > wire::MAX_HEAD_BYTES || candidate_bytes.len() > wire::MAX_HEAD_BYTES {
++        return Err(E::CapacityExceeded);
++    }
++    if Digest32::of_bytes(&parent_bytes) != admission.inputs.binding.spec.artifact_digest
++        || Digest32::of_bytes(&candidate_bytes) != candidate.candidate_artifact_digest
++    { return Err(E::ContextMismatch); }
++    let bytes = wire::encode(context, &admission, &completion, receipt, &parent_bytes, &candidate_bytes)?;
++    let packet_digest = wire::digest(&bytes[..bytes.len() - 32]);
++    Ok(NativeLocalCandidateExportStatusV1::Candidate(NativeLocalReadCandidateExportV1 {
++        bytes, packet_digest,
++    }))
++}
++
++fn require_context(context: &NativeLocalCandidateExportContextV1,
++    admission: &CellHeadTrainingAdmissionV1) -> TrainingResult<()> {
++    let source = &admission.source_use;
++    let model = &admission.model_update;
++    let owners = context.preview.owners();
++    // Complete dataset bytes include the original numerical plan, all observed
++    // rows/roles and targets. No digest-only replacement of those inputs occurs.
++    if admission.inputs != *context.preview.inputs()
++        || admission.use_digest != context.preview.use_digest()
++        || source.owner_id != context.source_cut.owner
++        || source.authorization_id != context.source_cut.authorization
++        || source.revision != context.source_cut.revision
++        || source.current_frontier != context.source_cut.frontier
++        || source.authorization_digest != context.source_cut.authorization_digest
++        || source.use_digest != admission.use_digest
++        || model.owner_id != owners.update_owner_id
++        || model.authorization_id != owners.update_authorization_id
++        || model.use_digest != admission.use_digest || model.revision == 0
++    { Err(E::ContextMismatch) } else { Ok(()) }
++}
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_candidate_export_tests.rs
+@@ -0,0 +1,55 @@
++//! Called only by the original two-real-episode LocalRead training scenario.
++//! Decode returned transport data; no test constructs the private export type.
++
++use super::*;
++
++pub(super) fn candidate_bytes(
++    result: &std::result::Result<NativeLocalCandidateExportStatusV1, TrainingError>,
++    parent: &CellHeadArtifactV1,
++    candidate: &CellHeadArtifactV1,
++) -> Result<Vec<u8>> {
++    let NativeLocalCandidateExportStatusV1::Candidate(export) = result.as_ref()
++        .map_err(|e| format!("actual LocalRead export refused: {e}"))? else {
++        return Err("actual completed LocalRead Candidate was not exported".into());
++    };
++    assert_eq!(export.authority(), AuthorityPosture::DENY_ALL);
++    let bytes = export.as_bytes();
++    assert!(bytes.len() <= MAX_NATIVE_LOCAL_READ_CANDIDATE_EXPORT_BYTES_V1);
++    assert_eq!(&bytes[..8], b"HQLX0001");
++    let end = bytes.len() - 32;
++    assert_eq!(&bytes[end..], export.packet_digest().as_array());
++    assert_eq!(export.packet_digest(), Digest32::of_parts(&[
++        b"hepta.native.local-read-candidate-export.v1\0", &bytes[..end],
++    ]));
++    assert_ne!(export.packet_digest(), Digest32::of_parts(&[
++        b"hepta.native.ordered-candidate-export.v1\0", &bytes[..end],
++    ]));
++    let mut cursor = 8;
++    let mut sections = Vec::new();
++    for _ in 0..4 {
++        let len = u32::from_be_bytes(bytes[cursor..cursor + 4].try_into()?) as usize;
++        cursor += 4;
++        sections.push(&bytes[cursor..cursor + len]);
++        cursor += len;
++    }
++    assert_eq!(cursor, end);
++    assert_eq!(sections[2], parent.to_bytes()?);
++    assert_eq!(sections[3], candidate.to_bytes()?);
++    let binding: serde_json::Value = serde_json::from_slice(sections[1])?;
++    assert_eq!(binding, serde_json::json!({
++        "schema": "trnm.cell-q24.local-read-binding.v1",
++        "recipe_digest": codex_hepta_neuron::local_read_state_feature_schema_digest_v1().into_array(),
++        "feature_schema_digest": codex_hepta_neuron::local_read_state_feature_schema_digest_v1().into_array(),
++        "encoder_digest": parent.head().encoder_digest().into_array(),
++        "cell_id": parent.head().cell_id().as_str(), "input_width": 64,
++        "ordered_actions": ["read_primary", "read_backup", "stop"],
++    }));
++    let metadata: serde_json::Value = serde_json::from_slice(sections[0])?;
++    assert_eq!(metadata["schema"], "hepta.native.local-read-candidate-export.metadata.v1");
++    assert_eq!(metadata["training_rows"], 1);
++    assert_eq!(metadata["retention_evaluations"], serde_json::json!([1, 1]));
++    for field in ["current_authority", "adoption_permission", "transported_training_history_verified", "task_utility_verified"] {
++        assert_eq!(metadata[field], false);
++    }
++    Ok(bytes.to_vec())
++}
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_candidate_wire.rs
+@@ -0,0 +1,241 @@
++//! HQLX0001: four bounded canonical sections and a domain-separated checksum.
++//! Neither this checksum nor the historical metadata authenticates the exporter.
++
++use super::*;
++use codex_hepta_neuron::CellHeadActionOnlyDualReceiptV1;
++use serde::Serialize;
++use std::io::Write;
++use std::io::{self};
++
++pub(super) const MAX_HEAD_BYTES: usize = 1_048_576;
++const MAX_METADATA_BYTES: usize = 16_384;
++const MAX_BINDING_BYTES: usize = 8_192;
++const MAGIC: &[u8; 8] = b"HQLX0001";
++const DOMAIN: &[u8] = b"hepta.native.local-read-candidate-export.v1\0";
++
++#[derive(Serialize)]
++struct Binding<'a> {
++    schema: &'static str,
++    recipe_digest: [u8; 32],
++    feature_schema_digest: [u8; 32],
++    encoder_digest: [u8; 32],
++    cell_id: &'a str,
++    input_width: usize,
++    ordered_actions: Vec<&'a str>,
++}
++
++#[derive(Serialize)]
++struct HistoricalAuthorization<'a> {
++    owner_id: &'a str,
++    authorization_id: &'a str,
++    revision: u64,
++    current_frontier: [u8; 32],
++    authorization_digest: [u8; 32],
++    use_digest: [u8; 32],
++}
++
++impl<'a> From<&'a CellHeadTrainingAuthorizationReadbackV1> for HistoricalAuthorization<'a> {
++    fn from(r: &'a CellHeadTrainingAuthorizationReadbackV1) -> Self {
++        Self {
++            owner_id: r.owner_id.as_str(),
++            authorization_id: r.authorization_id.as_str(),
++            revision: r.revision,
++            current_frontier: r.current_frontier.into_array(),
++            authorization_digest: r.authorization_digest.into_array(),
++            use_digest: r.use_digest.into_array(),
++        }
++    }
++}
++
++#[derive(Serialize)]
++struct Metadata<'a> {
++    schema: &'static str,
++    fact: &'static str,
++    numerical_profile: &'static str,
++    projection_recipe: [u8; 32],
++    proposal_id: &'a str,
++    consumer_agent: &'a str,
++    consumer_workspace: &'a str,
++    run_id: &'a str,
++    principal_digest: [u8; 32],
++    use_digest: [u8; 32],
++    dataset_digest: [u8; 32],
++    dataset_bytes: u64,
++    source_frontier: [u8; 32],
++    credit_profile_digest: [u8; 32],
++    trainable_mask_digest: [u8; 32],
++    trainable_parameter_count: usize,
++    budget: [u64; 4],
++    source_profile_digest: [u8; 32],
++    source_use_context_digest: [u8; 32],
++    numerical_binding_digest: [u8; 32],
++    action_semantics_digest: [u8; 32],
++    target_recipe_digest: [u8; 32],
++    binding_sha256: [u8; 32],
++    parent_artifact_sha256: [u8; 32],
++    candidate_artifact_sha256: [u8; 32],
++    parent_head_digest: [u8; 32],
++    candidate_head_digest: [u8; 32],
++    from_generation: u64,
++    candidate_generation: u64,
++    training_rows: usize,
++    retention_evaluations: [u32; 2],
++    source_authorization: HistoricalAuthorization<'a>,
++    model_authorization: HistoricalAuthorization<'a>,
++    current_authority: bool,
++    adoption_permission: bool,
++    transported_training_history_verified: bool,
++    task_utility_verified: bool,
++}
++
++struct BoundedJson {
++    bytes: Vec<u8>,
++    maximum: usize,
++    exceeded: bool,
++}
++impl Write for BoundedJson {
++    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
++        if self
++            .bytes
++            .len()
++            .checked_add(bytes.len())
++            .is_none_or(|n| n > self.maximum)
++        {
++            self.exceeded = true;
++            return Err(io::Error::other("candidate export section capacity"));
++        }
++        self.bytes.extend_from_slice(bytes);
++        Ok(bytes.len())
++    }
++    fn flush(&mut self) -> io::Result<()> {
++        Ok(())
++    }
++}
++
++fn json(value: &impl Serialize, maximum: usize) -> TrainingResult<Vec<u8>> {
++    let mut out = BoundedJson {
++        bytes: Vec::new(),
++        maximum,
++        exceeded: false,
++    };
++    let result = serde_json::to_writer(&mut out, value);
++    if out.exceeded {
++        return Err(E::CapacityExceeded);
++    }
++    result.map_err(|_| E::InvalidInput)?;
++    Ok(out.bytes)
++}
++
++pub(super) fn digest(framed: &[u8]) -> Digest32 {
++    Digest32::of_parts(&[DOMAIN, framed])
++}
++
++fn frame(sections: [&[u8]; 4]) -> TrainingResult<Vec<u8>> {
++    let limits = [
++        MAX_METADATA_BYTES,
++        MAX_BINDING_BYTES,
++        MAX_HEAD_BYTES,
++        MAX_HEAD_BYTES,
++    ];
++    let mut size = MAGIC.len() + 32;
++    for (section, maximum) in sections.iter().zip(limits) {
++        if section.is_empty() || section.len() > maximum {
++            return Err(E::CapacityExceeded);
++        }
++        size = size
++            .checked_add(4)
++            .and_then(|n| n.checked_add(section.len()))
++            .ok_or(E::CapacityExceeded)?;
++    }
++    if size > MAX_NATIVE_LOCAL_READ_CANDIDATE_EXPORT_BYTES_V1 {
++        return Err(E::CapacityExceeded);
++    }
++    let mut out = Vec::with_capacity(size);
++    out.extend_from_slice(MAGIC);
++    for section in sections {
++        let length = u32::try_from(section.len()).map_err(|_| E::CapacityExceeded)?;
++        out.extend_from_slice(&length.to_be_bytes());
++        out.extend_from_slice(section);
++    }
++    let checksum = digest(&out);
++    out.extend_from_slice(checksum.as_array());
++    Ok(out)
++}
++
++pub(super) fn encode(
++    context: &NativeLocalCandidateExportContextV1,
++    a: &CellHeadTrainingAdmissionV1,
++    completion: &CellHeadTrainingCompletionV1,
++    receipt: &CellHeadActionOnlyDualReceiptV1,
++    parent: &[u8],
++    candidate: &[u8],
++) -> TrainingResult<Vec<u8>> {
++    let binding = json(
++        &Binding {
++            schema: "trnm.cell-q24.local-read-binding.v1",
++            recipe_digest: codex_hepta_neuron::local_read_state_feature_schema_digest_v1().into_array(),
++            feature_schema_digest: codex_hepta_neuron::local_read_state_feature_schema_digest_v1().into_array(),
++            encoder_digest: a.inputs.parent.head().encoder_digest().into_array(),
++            cell_id: a.inputs.parent.head().cell_id().as_str(),
++            input_width: WIDTH,
++            ordered_actions: a.inputs.binding.spec.candidate_ids
++                .iter()
++                .map(StableId::as_str)
++                .collect(),
++        },
++        MAX_BINDING_BYTES,
++    )?;
++    let r = &a.inputs.request;
++    let metadata = json(
++        &Metadata {
++            schema: "hepta.native.local-read-candidate-export.metadata.v1",
++            fact: "original-journal-completed-candidate;historical-data-only",
++            numerical_profile: receipt.profile,
++            projection_recipe: codex_hepta_neuron::local_read_state_feature_schema_digest_v1()
++                .into_array(),
++            proposal_id: r.proposal_id.as_str(),
++            consumer_agent: r.scope.agent_id.as_str(),
++            consumer_workspace: &context.consumer_workspace,
++            run_id: r.scope.run_id.as_str(),
++            principal_digest: r.scope.principal_digest.into_array(),
++            use_digest: a.use_digest.into_array(),
++            dataset_digest: r.dataset_digest.into_array(),
++            dataset_bytes: r.dataset_bytes,
++            source_frontier: r.source_frontier.into_array(),
++            credit_profile_digest: r.credit_profile_digest.into_array(),
++            trainable_mask_digest: r.trainable_mask_digest.into_array(),
++            trainable_parameter_count: r.trainable_parameters.len(),
++            budget: [
++                r.budget.maximum_dataset_bytes,
++                r.budget.maximum_steps,
++                r.budget.maximum_elapsed_micros,
++                r.budget.maximum_working_bytes,
++            ],
++            source_profile_digest: a.inputs.binding.spec.source_profile_digest.into_array(),
++            source_use_context_digest: a.inputs.supervision.route_policy_digest.into_array(),
++            numerical_binding_digest: a.inputs.binding.binding_digest.into_array(),
++            action_semantics_digest: a.inputs.supervision.action_semantics_digest.into_array(),
++            target_recipe_digest: a.inputs.supervision.target_recipe_digest.into_array(),
++            binding_sha256: Digest32::of_bytes(&binding).into_array(),
++            parent_artifact_sha256: Digest32::of_bytes(parent).into_array(),
++            candidate_artifact_sha256: Digest32::of_bytes(candidate).into_array(),
++            parent_head_digest: receipt.parent_head_digest.into_array(),
++            candidate_head_digest: receipt.candidate_head_digest.into_array(),
++            from_generation: r.from_generation.get(),
++            candidate_generation: r.candidate_generation.get(),
++            training_rows: receipt.certificate.training_rows,
++            retention_evaluations: [
++                completion.attempt.parent_retention_evaluations_attempted,
++                completion.attempt.candidate_retention_evaluations_attempted,
++            ],
++            source_authorization: (&a.source_use).into(),
++            model_authorization: (&a.model_update).into(),
++            current_authority: false,
++            adoption_permission: false,
++            transported_training_history_verified: false,
++            task_utility_verified: false,
++        },
++        MAX_METADATA_BYTES,
++    )?;
++    frame([&metadata, &binding, parent, candidate])
++}
+--- a/codex-rs/hepta-infer-worker-host/src/native_local_training_sources.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_training_sources.rs
+@@ -88,6 +88,23 @@
+ }
+ 
+ impl LocalSources {
++    pub(in super::super) fn candidate_export_context(&self,
++        preview: &CellHeadTrainingPreviewV1) -> TrainingResult<NativeLocalCandidateExportContextV1> {
++        self.require_preview(preview)?;
++        let head = preview.inputs().parent.head();
++        if self.fit_profile != CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1
++            || head.input_width() != LOCAL_READ_STATE_WIDTH_V1 || head.action_width() != 3
++            || head.encoder_digest() != local_read_state_feature_space_digest_v1()
++            || self.profile.teacher.action_ids().iter().map(StableId::as_str)
++                .ne(codex_hepta_neuron::LOCAL_READ_STATE_ACTION_IDS_V1)
++            || preview.inputs().dataset_observations.len() > 1_048_576
++        { return Err(E::ContextMismatch); }
++        Ok(NativeLocalCandidateExportContextV1 {
++            preview: preview.clone(), source_cut: self.cut.clone(),
++            consumer_workspace: self.profile.consumer.workspace_sha256().to_string(),
++        })
++    }
++
+     fn require_preview(&self, preview: &CellHeadTrainingPreviewV1) -> TrainingResult<()> {
+         let inputs = preview.inputs();
+         if preview.fit_profile() != self.fit_profile
+--- a/codex-rs/hepta-infer-worker-host/src/native_local_training_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_training_tests.rs
+@@ -21,6 +21,8 @@
+ 
+ #[path = "native_local_training_test_support.rs"]
+ mod model;
++#[path = "native_local_candidate_export_tests.rs"]
++mod export;
+ 
+ struct SavedFixture {
+     memory: Fixture,
+@@ -156,6 +158,7 @@
+     assert_ne!(original.digest(), reversed.digest());
+     assert_eq!(reversed.prepare(policies).await.err(), Some(TrainingError::SourceUseDenied));
+ 
++    let mut other_export_context = None;
+     for (name, issue_old_domain, error) in [
+         ("local-missing-model", false, TrainingError::ModelUpdateDenied),
+         ("local-old-finite-model", true, TrainingError::AuthorizationChanged),
+@@ -163,6 +166,7 @@
+         let (material, _, _) = f.material(name).await?;
+         let prepared = model.prepare(&executor, material, name).await?;
+         assert_eq!(prepared.attempt.required_model_lease().operation_class, "cell.local-read.action-only.dual-fit.v1");
++        other_export_context = Some(prepared.attempt.local_read_candidate_export_context()?);
+         if issue_old_domain { model.issue(&prepared, true)?; }
+         let mut handle = executor.start(prepared.attempt)?;
+         let actual = finished(handle.wait(&prepared.request).await?)?;
+@@ -182,6 +186,8 @@
+     let (material, policies, context_digest) = f.material(name).await?;
+     assert_eq!(material.authority(), AuthorityPosture::DENY_ALL);
+     let prepared = model.prepare(&executor, material, name).await?;
++    let export_context = prepared.attempt.local_read_candidate_export_context()?;
++    assert_eq!(export_context.authority(), AuthorityPosture::DENY_ALL);
+     let preview = prepared.attempt.preview();
+     assert_eq!(preview.fit_profile(), CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1);
+     assert_eq!(preview.inputs().parent, *joins[0].pre_target().parent());
+@@ -241,11 +247,22 @@
+     assert_eq!(handle.query(&prepared.request).await?, first);
+     assert_eq!(handle.wait(&prepared.request).await?, first);
+     model.registry.revoke(prepared.owners.update_authorization_id.as_str(), 1, [8; 32])?;
+-    drop(handle.take_original_journal());
++    let journal = handle.take_original_journal().ok_or("original LocalRead journal unavailable")?;
++    let mut wrong = executor.read_local_read_candidate_export(
++        other_export_context.ok_or("missing actual other-request context")?, journal,
++    ).await?;
++    assert_eq!(wrong.result().as_ref().err(), Some(&TrainingError::ContextMismatch));
++    let journal = wrong.take_original_journal().ok_or("refused read lost original journal")?;
++    let mut exported = executor.read_local_read_candidate_export(export_context.clone(), journal).await?;
++    let packet = export::candidate_bytes(exported.result(), parent, artifact)?;
++    drop(exported.take_original_journal());
+     let before = std::fs::read(model.root.path().join(format!("{name}.journal")))?;
+     let mut cold = model.open(&prepared.stem, &prepared.owners)?;
+     assert_eq!(cold.readback(&prepared.request)?, outcome.history?);
+     assert_eq!(std::fs::read(model.root.path().join(format!("{name}.journal")))?, before);
++    let mut cold_export = executor.read_local_read_candidate_export(export_context, cold).await?;
++    assert_eq!(export::candidate_bytes(cold_export.result(), parent, artifact)?, packet);
++    let cold = cold_export.take_original_journal().ok_or("cold read lost original journal")?;
+     let same_material = f.context(name)?.prepare(policies).await?;
+     let refusal = executor.prepare(same_material, cold, model.registry.verifier()).await;
+     assert!(matches!(refusal, Err(TrainingError::AttemptAlreadyAdmitted)));
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs
+@@ -72,6 +72,11 @@
+ pub use cell_input::NativeLocalTrainingContextV1;
+ pub use cell_input::NativeLocalTrainingSelectionV1;
+ pub use cell_input::NativeOrderedCandidateExportV1;
++pub use cell_input::MAX_NATIVE_LOCAL_READ_CANDIDATE_EXPORT_BYTES_V1;
++pub use cell_input::NativeLocalCandidateExportContextV1;
++pub use cell_input::NativeLocalCandidateExportReadbackV1;
++pub use cell_input::NativeLocalCandidateExportStatusV1;
++pub use cell_input::NativeLocalReadCandidateExportV1;
+ pub use cell_input::NativeOrderedInputCostV1;
+ pub use cell_input::NativePreTargetCellInputV1;
+ #[cfg(test)]

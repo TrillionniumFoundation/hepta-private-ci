@@ -1,0 +1,1435 @@
+--- a/codex-rs/app-server/src/lib.rs
++++ b/codex-rs/app-server/src/lib.rs
+@@ -130,6 +130,9 @@
+ mod local_cell_host;
+ pub use local_cell_host::LocalCellHostError;
+ pub use local_cell_host::LocalCellHostV1;
++pub use local_cell_host::LocalCellOperationGuardV1;
++pub use local_cell_host::LocalCellEpochCheckV1;
++pub use local_cell_host::LocalCellEpochSealV1;
+ pub use local_cell_host::LocalCellThreadV1;
+ pub use local_cell_host::LocalReadActionV1;
+ pub use local_cell_host::LocalReadObservationV1;
+--- /dev/null
++++ b/codex-rs/app-server/src/local_cell_epoch.rs
+@@ -0,0 +1,124 @@
++//! A process-local dispatch fence shared by the existing host and its old Arcs.
++//! Durability belongs to the Agentd owner. This gate never grants tool/provider
++//! permission and never claims quiescence for a started teacher Session.
++
++use std::sync::{Arc, Mutex, MutexGuard};
++
++use super::{LocalCellHostError, LocalCellHostV1, LocalCellThreadV1, LocalReadStepV1};
++use super::label::LocalCellLabelThreadV1;
++
++#[derive(Clone, Copy, Eq, PartialEq)]
++enum Phase { Open, Sealing, Sealed, Hold }
++
++pub(super) struct Gate { phase: Phase, active: usize }
++
++impl Gate { pub(super) fn new() -> Self { Self { phase: Phase::Open, active: 0 } } }
++
++/// Keeps the existing async operation counted until its original return/drop.
++/// It cannot reopen the gate or establish that a detached task has finished.
++pub struct LocalCellOperationGuardV1 { gate: Arc<Mutex<Gate>> }
++
++impl Drop for LocalCellOperationGuardV1 {
++    fn drop(&mut self) {
++        let Ok(mut gate) = self.gate.lock() else { return; };
++        match gate.active.checked_sub(1) {
++            Some(active) => gate.active = active,
++            None => gate.phase = Phase::Hold,
++        }
++    }
++}
++
++/// A locked preflight. Dropping before begin has made no seal or durable write.
++pub struct LocalCellEpochCheckV1<'a> {
++    host: &'a LocalCellHostV1,
++    gate: MutexGuard<'a, Gate>,
++}
++
++/// After begin, all old dispatch paths remain closed even when persistence fails
++/// or its reply is lost. Only the Agentd same-owner durable ACK calls commit.
++pub struct LocalCellEpochSealV1<'a> { gate: MutexGuard<'a, Gate>, committed: bool }
++
++impl LocalCellHostV1 {
++    pub fn begin_local_cell_operation(&self) -> Result<LocalCellOperationGuardV1, LocalCellHostError> {
++        let mut gate = self.epoch_gate.lock().map_err(|_| LocalCellHostError::Unavailable)?;
++        if gate.phase != Phase::Open { return Err(LocalCellHostError::Unavailable); }
++        gate.active = gate.active.checked_add(1).ok_or(LocalCellHostError::Unavailable)?;
++        Ok(LocalCellOperationGuardV1 { gate: Arc::clone(&self.epoch_gate) })
++    }
++
++    pub fn local_cell_epoch_is_open(&self) -> bool {
++        self.epoch_gate.lock().is_ok_and(|gate| gate.phase == Phase::Open)
++    }
++
++    /// Startup recovery can only tighten this existing host, never reopen it.
++    pub fn hold_local_cell_epoch(&self) {
++        if let Ok(mut gate) = self.epoch_gate.lock() { gate.phase = Phase::Hold; }
++    }
++
++    /// Agentd holds this exact lock while enumerating its complete bounded
++    /// episode map. Current operation guards prevent a mixed admission snapshot.
++    pub fn check_local_cell_epoch_for_seal(&self) -> Result<LocalCellEpochCheckV1<'_>, LocalCellHostError> {
++        let gate = self.epoch_gate.lock().map_err(|_| LocalCellHostError::Unavailable)?;
++        if gate.phase != Phase::Open || gate.active != 0 { return Err(LocalCellHostError::Unknown); }
++        Ok(LocalCellEpochCheckV1 { host: self, gate })
++    }
++}
++
++impl<'a> LocalCellEpochCheckV1<'a> {
++    /// Actual non-deserializable operations, supplied by the sole complete
++    /// Agentd owner enumeration. A status bool or a parsed receipt cannot enter.
++    pub fn begin(mut self, reads: &[(LocalCellThreadV1, LocalReadStepV1)],
++        labels: &[Arc<LocalCellLabelThreadV1>]) -> Result<LocalCellEpochSealV1<'a>, LocalCellHostError> {
++        if reads.len() > 8 || labels.len() > 8 { return Err(LocalCellHostError::Rejected); }
++        for (thread, step) in reads {
++            self.host.check(thread)?;
++            if !thread.thread.local_read_step_quiescent(step) { return Err(LocalCellHostError::Unknown); }
++        }
++        for label in labels {
++            if !label.never_started_for(self.host) { return Err(LocalCellHostError::Unknown); }
++        }
++        // The same lock excludes begin/start/claim through every old host Arc.
++        // No storage call has yet begun. Every later error keeps this cut shut.
++        self.gate.phase = Phase::Sealing;
++        for label in labels { label.cancel(); }
++        Ok(LocalCellEpochSealV1 { gate: self.gate, committed: false })
++    }
++}
++
++impl LocalCellEpochSealV1<'_> {
++    /// A historical durable seal ACK, not permission for a new epoch or effect.
++    pub fn commit(mut self) { self.gate.phase = Phase::Sealed; self.committed = true; }
++}
++
++impl Drop for LocalCellEpochSealV1<'_> {
++    fn drop(&mut self) { if !self.committed { self.gate.phase = Phase::Hold; } }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn actual_host_gate_retains_old_arc_and_unknown_seal_fences() {
++        let host = Arc::new(LocalCellHostV1::new());
++        let old = Arc::clone(&host);
++        let operation = old.begin_local_cell_operation().unwrap();
++        assert!(host.check_local_cell_epoch_for_seal().is_err());
++        drop(operation);
++        // No durable transition began during the failed preflight.
++        assert!(old.begin_local_cell_operation().is_ok());
++        let seal = host.check_local_cell_epoch_for_seal().unwrap().begin(&[], &[]).unwrap();
++        drop(seal); // persistence not acknowledged
++        assert!(!old.local_cell_epoch_is_open());
++        assert!(old.begin_local_cell_operation().is_err());
++        assert!(host.check_local_cell_epoch_for_seal().is_err());
++    }
++
++    #[test]
++    fn committed_empty_epoch_closes_original_host_without_a_reopen_api() {
++        let host = LocalCellHostV1::new();
++        host.check_local_cell_epoch_for_seal().unwrap().begin(&[], &[]).unwrap().commit();
++        assert!(!host.local_cell_epoch_is_open());
++        assert!(host.begin_local_cell_operation().is_err());
++    }
++}
+--- a/codex-rs/app-server/src/local_cell_host.rs
++++ b/codex-rs/app-server/src/local_cell_host.rs
+@@ -4,6 +4,7 @@
+ use std::path::Path;
+ use std::sync::Arc;
+ use std::sync::OnceLock;
++use std::sync::Mutex;
+ use std::sync::Weak;
+ use std::sync::atomic::{AtomicBool, Ordering};
+ 
+@@ -19,6 +20,9 @@
+ 
+ #[path = "local_cell_label_policy.rs"]
+ pub(crate) mod label;
++#[path = "local_cell_epoch.rs"]
++mod epoch;
++pub use epoch::{LocalCellEpochCheckV1, LocalCellEpochSealV1, LocalCellOperationGuardV1};
+ 
+ #[derive(Clone, Copy, Debug, thiserror::Error)]
+ pub enum LocalCellHostError {
+@@ -37,6 +41,7 @@
+ pub struct LocalCellHostV1 {
+     manager: OnceLock<(Weak<ThreadManager>, Arc<Config>)>,
+     unavailable: AtomicBool,
++    epoch_gate: Arc<Mutex<epoch::Gate>>,
+ }
+ 
+ /// A real in-process thread. Neither this nor a L1 observation is deserializable.
+@@ -56,7 +61,7 @@
+ impl Default for LocalCellHostV1 { fn default() -> Self { Self::new() } }
+ impl LocalCellHostV1 {
+     pub fn new() -> Self {
+-        Self { manager: OnceLock::new(), unavailable: AtomicBool::new(false) }
++        Self { manager: OnceLock::new(), unavailable: AtomicBool::new(false), epoch_gate: Arc::new(Mutex::new(epoch::Gate::new())) }
+     }
+ 
+     pub(crate) fn bind_thread_manager(&self, manager: &Arc<ThreadManager>, config: &Arc<Config>) {
+@@ -73,6 +78,7 @@
+     }
+ 
+     pub async fn select_thread(self: &Arc<Self>, id: ThreadId) -> Result<LocalCellThreadV1, LocalCellHostError> {
++        let _operation = self.begin_local_cell_operation()?;
+         let manager = self.manager()?;
+         let thread = manager.get_thread(id).await.map_err(|_| LocalCellHostError::ThreadMismatch)?;
+         // A label-only thread can never be selected as the student's exec thread.
+@@ -93,6 +99,7 @@
+ 
+     pub fn prepare_step(&self, thread: &LocalCellThreadV1, action: LocalReadActionV1, cwd: &Path, text: &str)
+         -> Result<LocalReadStepV1, LocalCellHostError> {
++        let _operation = self.begin_local_cell_operation()?;
+         self.check(thread)?;
+         thread.thread.prepare_local_read_step(action, cwd, text).map_err(|_| LocalCellHostError::Rejected)
+     }
+@@ -100,6 +107,7 @@
+     /// The caller must retain `step` before awaiting. No error permits a retry.
+     pub async fn start_step(&self, thread: &LocalCellThreadV1, step: &LocalReadStepV1)
+         -> Result<(), LocalCellHostError> {
++        let _operation = self.begin_local_cell_operation()?;
+         self.check(thread)?;
+         thread.thread.start_local_read_step_if_idle(step).await.map_err(|_| LocalCellHostError::Unknown)?;
+         Ok(())
+--- a/codex-rs/app-server/src/local_cell_label_policy.rs
++++ b/codex-rs/app-server/src/local_cell_label_policy.rs
+@@ -21,6 +21,7 @@
+ 
+ #[derive(Debug)]
+ struct LabelRole {
++    host: Weak<LocalCellHostV1>,
+     binding: OnceLock<LocalCellLabelTurnBindingV1>,
+     session: OnceLock<LocalCellLabelSessionV1>,
+     claimed: AtomicBool,
+@@ -93,6 +94,7 @@
+     /// No existing thread identifier is accepted. The marker is immutable
+     /// initial extension data of this one newly reserved Session.
+     pub fn prepare_label_thread(self: &Arc<Self>) -> Result<Arc<LocalCellLabelThreadV1>, LocalCellHostError> {
++        let _operation = self.begin_local_cell_operation()?;
+         let manager = self.manager()?;
+         let mut config = self.manager.get().ok_or(LocalCellHostError::Unavailable)?.1.as_ref().clone();
+         // No persisted thread can be resumed without its process-local marker.
+@@ -100,7 +102,7 @@
+         let mut options = StartThreadOptions::new(config);
+         let thread_id = manager.reserve_thread_id();
+         options.reserved_thread_id = Some(thread_id);
+-        options.thread_extension_init.insert(LabelRole { binding: OnceLock::new(), session: OnceLock::new(),
++        options.thread_extension_init.insert(LabelRole { host: Arc::downgrade(self), binding: OnceLock::new(), session: OnceLock::new(),
+             claimed: AtomicBool::new(false), closed: AtomicBool::new(false), input_owner: OnceLock::new() });
+         let role = options.thread_extension_init.get::<LabelRole>().ok_or(LocalCellHostError::Unavailable)?;
+         Ok(Arc::new(LocalCellLabelThreadV1 { host: Arc::downgrade(self), thread_id, role,
+@@ -109,6 +111,16 @@
+ }
+ 
+ impl LocalCellLabelThreadV1 {
++    /// Positive absence of this startup: its owned options were never consumed.
++    /// Any started Session remains outside the first quiescent-read profile.
++    pub(super) fn never_started_for(&self, host: &LocalCellHostV1) -> bool {
++        if !std::ptr::eq(host, self.host.as_ptr()) { return false; }
++        self.startup.lock().is_ok_and(|state| state.options.is_some()
++            && state.thread.is_none() && state.session.is_none()
++            && self.role.binding.get().is_none() && self.role.input_owner.get().is_none()
++            && matches!(state.phase, LocalCellLabelThreadStatusV1::Prepared | LocalCellLabelThreadStatusV1::Unknown))
++    }
++
+     pub fn thread_id(&self) -> ThreadId { self.thread_id }
+ 
+     pub fn session(&self) -> Option<LocalCellLabelSessionV1> {
+@@ -146,6 +158,7 @@
+ 
+     pub async fn start(self: &Arc<Self>, binding: LocalCellLabelTurnBindingV1) -> Result<(), LocalCellHostError> {
+         let host = self.host.upgrade().ok_or(LocalCellHostError::Unavailable)?;
++        let _operation = host.begin_local_cell_operation()?;
+         let manager = host.manager()?;
+         let options = {
+             let mut state = self.startup.lock().map_err(|_| LocalCellHostError::Unavailable)?;
+--- a/codex-rs/app-server/src/local_cell_label_tests.rs
++++ b/codex-rs/app-server/src/local_cell_label_tests.rs
+@@ -153,6 +153,7 @@
+     let server = start_mock_server().await;
+     let (test, host) = fixture(&server, false).await?;
+     let (handle, thread, params) = label(&test, &host, "label-exact").await?;
++    assert!(host.check_local_cell_epoch_for_seal()?.begin(&[], &[Arc::clone(&handle)]).is_err());
+     assert!(host.select_thread(handle.thread_id()).await.is_err());
+     let mut wrong = params.clone();
+     wrong.input = vec![codex_app_server_protocol::UserInput::Text { text: FORBIDDEN.into(), text_elements: Vec::new() }];
+@@ -185,6 +186,9 @@
+     let ordinary = mount_sse_once(&server, sse(vec![ev_response_created("ordinary"), final_answer(), ev_completed("ordinary")])).await;
+     test.submit_text_turn("ordinary control").await?;
+     assert_eq!(ordinary.requests().len(), 1);
++    handle.cancel();
++    assert!(host.check_local_cell_epoch_for_seal()?.begin(&[], &[Arc::clone(&handle)]).is_err());
++    assert!(host.local_cell_epoch_is_open()); // refusal made no seal/write
+     Ok(())
+ }
+ 
+@@ -269,3 +273,60 @@
+     assert!(claim_turn(thread.thread_extension_data(), &params).is_err());
+     Ok(())
+ }
++
++#[cfg(unix)]
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn actual_read_finish_can_close_old_host_arcs_but_prepared_work_cannot_reenter() -> Result<()> {
++    use std::os::unix::fs::PermissionsExt;
++    use codex_protocol::models::PermissionProfile;
++    use codex_protocol::protocol::AskForApproval;
++    use core_test_support::TempDirExt;
++    use core_test_support::test_codex::{local_selections, turn_permission_fields};
++    struct ReadPolicy;
++    impl ToolPolicyContributor for ReadPolicy {
++        fn admit<'a>(&'a self, _: ToolPolicyInput<'a>) -> ToolPolicyFuture<'a, ToolPolicyDecision> {
++            Box::pin(std::future::ready(Ok(ToolPolicyDecision::Allow)))
++        }
++        fn authorize<'a>(&'a self, _: ToolPolicyInput<'a>) -> ToolPolicyFuture<'a, ToolPolicyDecision> {
++            Box::pin(std::future::ready(Ok(ToolPolicyDecision::Allow)))
++        }
++    }
++    let server = start_mock_server().await;
++    let mut extensions = ExtensionRegistryBuilder::<Config>::new();
++    install(&mut extensions);
++    extensions.tool_policy_contributor(Arc::new(ReadPolicy));
++    let test = test_codex().with_model("test-gpt-5-codex")
++        .with_extensions(Arc::new(extensions.build())).build(&server).await?;
++    let host = Arc::new(LocalCellHostV1::new());
++    host.bind_thread_manager(&test.thread_manager, &Arc::new(test.config.clone()));
++    std::fs::set_permissions(test.cwd_path(), std::fs::Permissions::from_mode(0o700))?;
++    let path = test.cwd_path().join("primary.txt");
++    std::fs::write(&path, b"actual bounded read before epoch seal\n")?;
++    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600))?;
++    let cwd = test.cwd.abs();
++    let (sandbox_policy, permission_profile) = turn_permission_fields(PermissionProfile::read_only(), cwd.as_path());
++    test.codex.restore_thread_settings(codex_core::CodexThreadSettingsOverrides {
++        environments: Some(local_selections(cwd)), approval_policy: Some(AskForApproval::Never),
++        sandbox_policy: Some(sandbox_policy), permission_profile, ..Default::default()
++    }).await?;
++    let thread = host.select_thread(test.session_configured.session_id).await?;
++    let step = host.prepare_step(&thread, super::super::LocalReadActionV1::Primary, test.cwd_path(), "epoch read")?;
++    assert!(host.check_local_cell_epoch_for_seal()?.begin(&[(thread.clone(), step.clone())], &[]).is_err());
++    host.start_step(&thread, &step).await?;
++    assert_eq!(timeout(Duration::from_secs(20), step.wait()).await?, super::super::LocalReadStepStatusV1::Observed);
++    terminal(&test.codex, step.turn_id()).await?;
++    timeout(Duration::from_secs(20), async {
++        while !test.codex.local_read_step_quiescent(&step) { tokio::task::yield_now().await; }
++    }).await?;
++    let unstarted = host.prepare_label_thread()?;
++    let prepared = host.prepare_step(&thread, super::super::LocalReadActionV1::Primary, test.cwd_path(), "not admitted before seal")?;
++    let old = Arc::clone(&host);
++    host.check_local_cell_epoch_for_seal()?.begin(&[(thread.clone(), step)], &[Arc::clone(&unstarted)])?.commit();
++    assert!(!old.local_cell_epoch_is_open());
++    assert!(old.start_step(&thread, &prepared).await.is_err());
++    assert!(old.select_thread(thread.thread_id()).await.is_err());
++    let unstarted_params = params(unstarted.thread_id(), "never-started-label", STATE)?;
++    assert!(unstarted.start(binding(&unstarted_params)?).await.is_err());
++    assert_eq!(provider_count(&server).await?, 0);
++    Ok(())
++}
+--- a/codex-rs/app-server/src/local_cell_label_turn.rs
++++ b/codex-rs/app-server/src/local_cell_label_turn.rs
+@@ -18,6 +18,8 @@
+     -> Result<Option<codex_core::local_label_input::LocalLabelInputPermitV1>, &'static str> {
+     let Some(role) = data.get::<LabelRole>() else { return Ok(None); };
+     let fail = "local label turn binding rejected";
++    let host = role.host.upgrade().ok_or(fail)?;
++    let _operation = host.begin_local_cell_operation().map_err(|_| fail)?;
+     if role.closed.load(Ordering::Acquire) { return Err(fail); }
+     let binding = role.binding.get().ok_or(fail)?;
+     let session = role.session.get().ok_or(fail)?;
+--- a/codex-rs/core/src/local_cell_step/slot.rs
++++ b/codex-rs/core/src/local_cell_step/slot.rs
+@@ -52,6 +52,7 @@
+     cancel_requested: bool,
+     raw: Option<(String, i32)>,
+     observation: Option<Arc<LocalReadObservationV1>>,
++    normal_terminalization_finished: bool,
+ }
+ 
+ impl LocalStepSlot {
+@@ -63,7 +64,7 @@
+                 status: LocalReadStepStatusV1::Prepared, attempt: None,
+                 effective_arguments_checked: false, exec_started: false,
+                 runtime_attempt_entered: false, runtime_launch_checked: false,
+-                cancel_requested: false, raw: None, observation: None,
++                cancel_requested: false, raw: None, observation: None, normal_terminalization_finished: false,
+             }),
+         }))
+     }
+@@ -73,6 +74,20 @@
+     pub(crate) fn cancellation(&self) -> &CancellationToken { &self.0.cancellation }
+     pub(crate) fn status(&self) -> LocalReadStepStatusV1 { self.lock().status }
+     pub(super) fn observation(&self) -> Option<Arc<LocalReadObservationV1>> { self.lock().observation.clone() }
++
++    /// Set only by the exact normal task's completed Core terminalizer. The
++    /// earlier exec observation, cancellation and a vanished task do not set it.
++    pub(crate) fn mark_normal_terminalization_finished(&self) {
++        let Ok(mut state) = self.0.state.lock() else { return; };
++        if state.status == LocalReadStepStatusV1::Observed && !state.cancel_requested {
++            state.normal_terminalization_finished = true;
++        }
++    }
++
++    pub(super) fn normal_terminalization_finished(&self) -> bool {
++        self.0.state.lock().is_ok_and(|state| state.status == LocalReadStepStatusV1::Observed
++            && state.normal_terminalization_finished)
++    }
+ 
+     pub(super) fn claim_submission(&self) -> CodexResult<()> {
+         let mut state = self.lock();
+--- a/codex-rs/core/src/local_cell_step.rs
++++ b/codex-rs/core/src/local_cell_step.rs
+@@ -106,6 +106,13 @@
+ }
+ 
+ impl CodexThread {
++    /// A same-Session, same private operation fact. This does not prove an idle
++    /// Session, global absence of effects, or permission for another operation.
++    pub fn local_read_step_quiescent(&self, step: &LocalReadStepV1) -> bool {
++        step.session.upgrade().is_some_and(|session| Arc::ptr_eq(&session, &self.session))
++            && step.slot.normal_terminalization_finished()
++    }
++
+     /// Prepares an explicit local read, without enqueueing or executing it.
+     /// The private directory/file identity is checked again at the actual handler.
+     pub fn prepare_local_read_step(
+--- a/codex-rs/core/src/tasks/local_cell_step.rs
++++ b/codex-rs/core/src/tasks/local_cell_step.rs
+@@ -81,6 +81,10 @@
+     fn kind(&self) -> TaskKind { TaskKind::Regular }
+     fn span_name(&self) -> &'static str { "session_task.local_cell_read" }
+ 
++    fn mark_local_read_terminalization_finished(&self) {
++        self.slot.mark_normal_terminalization_finished();
++    }
++
+     async fn run(self: Arc<Self>, session: Arc<Session>, context: Arc<TurnContext>,
+         input: Vec<TurnInput>, cancellation_token: CancellationToken) -> SessionTaskResult {
+         let result = self.run_step(session, context, input, cancellation_token.child_token()).await;
+--- a/codex-rs/core/src/tasks/mod.rs
++++ b/codex-rs/core/src/tasks/mod.rs
+@@ -951,13 +951,14 @@
+         &self,
+         identity: &Arc<()>,
+         completion: &Arc<StartTransitionCompletion>,
+-    ) {
++    ) -> bool {
+         let mut pending = self
+             .pending_task_terminalization_completions
+             .lock()
+             .unwrap_or_else(|error| {
+                 panic!("task terminalization completion registry mutex poisoned: {error:?}")
+             });
++        let before = pending.len();
+         pending.retain(
+             |(
+                 current_identity,
+@@ -972,8 +973,10 @@
+                     && Arc::ptr_eq(current_completion, completion))
+             },
+         );
++        let retired_exactly_one = before.checked_sub(pending.len()) == Some(1);
+         drop(pending);
+         completion.complete();
++        retired_exactly_one
+     }
+ 
+     fn pending_task_terminalization_completions_except(
+@@ -1368,6 +1371,10 @@
+         None
+     }
+ 
++    /// Records only an exact local-read task after normal terminalization.
++    /// Ordinary tasks have no local-read receipt and leave this inert.
++    fn mark_local_read_terminalization_finished(&self) {}
++
+     /// Returns the tracing name for a spawned task span.
+     fn span_name(&self) -> &'static str;
+ 
+@@ -1421,6 +1428,8 @@
+ 
+     fn recovery_authority(&self) -> Option<Arc<TurnRecoveryAuthority>>;
+ 
++    fn mark_local_read_terminalization_finished(&self) {}
++
+     fn span_name(&self) -> &'static str;
+ 
+     fn turn_start_origin(&self) -> codex_extension_api::TurnStartOrigin;
+@@ -1450,6 +1459,10 @@
+ 
+     fn recovery_authority(&self) -> Option<Arc<TurnRecoveryAuthority>> {
+         SessionTask::recovery_authority(self)
++    }
++
++    fn mark_local_read_terminalization_finished(&self) {
++        SessionTask::mark_local_read_terminalization_finished(self);
+     }
+ 
+     fn span_name(&self) -> &'static str {
+@@ -3290,6 +3303,7 @@
+             .task_result
+             .take()
+             .unwrap_or_else(|| panic!("claimed finish handoff has task result"));
++        let normal_local_read_result = task_result.is_ok();
+         let (last_agent_message, abort_reason) = match task_result {
+             Ok(last_agent_message) => (last_agent_message, None),
+             Err(err) if matches!(err.details(), CodexErrorDetails::TurnAborted) => {
+@@ -3494,6 +3508,8 @@
+         } else {
+             ThreadIdleCause::Completed
+         };
++        let publish_local_read_completion = normal_local_read_result
++            && matches!(idle_cause, ThreadIdleCause::Completed);
+         handoff.phase = TaskFinishHandoffPhase::LifecyclePublishing;
+         let event = if let Some(reason) = abort_reason {
+             self.emit_turn_abort_lifecycle(reason.clone(), turn_context.extension_data.as_ref())
+@@ -3568,7 +3584,13 @@
+                 &handoff.terminalization_identity,
+             ))
+             .await;
+-            self.finish_task_terminalization(&handoff.terminalization_identity, completion);
++            let retired_exactly_one = self.finish_task_terminalization(&handoff.terminalization_identity, completion);
++            // All original identity checks and post-terminal side effects have
++            // completed. A panic, failed owner or interrupted task never reaches
++            // this exact success path and cannot mint the same-slot fact.
++            if publish_local_read_completion && retired_exactly_one {
++                task_identity.mark_local_read_terminalization_finished();
++            }
+             handoff.phase = TaskFinishHandoffPhase::Complete;
+             handoff.task.take();
+         }
+--- a/codex-rs/core/tests/suite/local_cell_step.rs
++++ b/codex-rs/core/tests/suite/local_cell_step.rs
+@@ -79,6 +79,7 @@
+     block_authorize: bool,
+     terminal_hold: Option<Arc<TerminalHold>>,
+     start_hold: Option<Arc<TerminalHold>>,
++    finish_hold: Option<Arc<TerminalHold>>,
+ }
+ 
+ impl Policy {
+@@ -124,6 +125,18 @@
+     }
+ }
+ 
++impl codex_extension_api::ThreadLifecycleContributor<Config> for Policy {
++    fn on_thread_idle<'a>(&'a self, _input: codex_extension_api::ThreadIdleInput<'a>) -> ExtensionFuture<'a, ()> {
++        Box::pin(async move {
++            if let Some(hold) = &self.finish_hold
++                && hold.first.swap(false, Ordering::SeqCst) {
++                hold.entered.notify_one();
++                hold.release.acquire().await.expect("test finish release remains open").forget();
++            }
++        })
++    }
++}
++
+ impl TurnLifecycleContributor for Policy {
+     fn on_turn_start<'a>(&'a self, _input: TurnStartInput<'a>) -> ExtensionFuture<'a, ()> {
+         Box::pin(async move {
+@@ -157,6 +170,7 @@
+ ) -> Result<TestCodex> {
+     let mut extensions = ExtensionRegistryBuilder::<Config>::new();
+     extensions.turn_lifecycle_contributor(policy.clone());
++    extensions.thread_lifecycle_contributor(policy.clone());
+     extensions.tool_policy_contributor(policy);
+     let mut builder = test_codex().with_model("test-gpt-5-codex").with_extensions(Arc::new(extensions.build()));
+     if let Some((event, output)) = hook {
+@@ -355,6 +369,7 @@
+     hold.release.add_permits(1);
+     assert_eq!(done(&test, &first).await?, (LocalReadStepStatusV1::Unknown, 1));
+     assert!(first.observation().is_none());
++    assert!(!test.codex.local_read_step_quiescent(&first));
+     let next = test.codex.prepare_local_read_step(LocalReadActionV1::Backup, test.cwd_path(), "new step after original cleanup")?;
+     start(&test, &next).await?;
+     drop(first);
+@@ -447,3 +462,30 @@
+     assert_eq!(policy.records()[2].terminal, Some(ToolCallOutcome::Failed { handler_executed: true }));
+     no_provider_request(&server).await
+ }
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn local_read_observation_is_not_its_exact_finish_latch() -> Result<()> {
++    let server = start_mock_server().await;
++    let hold = Arc::new(TerminalHold::new());
++    hold.first.store(false, Ordering::SeqCst); // startup idle is not the target turn
++    let policy = Arc::new(Policy { finish_hold: Some(Arc::clone(&hold)), ..Default::default() });
++    let test = fixture(&server, Arc::clone(&policy), None).await?;
++    file(&test, "primary.txt", b"normal read before lifecycle completion\n")?;
++    let step = test.codex.prepare_local_read_step(LocalReadActionV1::Primary, test.cwd_path(), "one exact task")?;
++    assert!(!test.codex.local_read_step_quiescent(&step));
++    hold.first.store(true, Ordering::SeqCst);
++    start(&test, &step).await?;
++    timeout(Duration::from_secs(20), hold.entered.notified()).await?;
++    assert_eq!(step.status(), LocalReadStepStatusV1::Observed);
++    assert!(step.observation().is_some());
++    assert!(!test.codex.local_read_step_quiescent(&step));
++    hold.release.add_permits(1);
++    assert_eq!(done(&test, &step).await?, (LocalReadStepStatusV1::Observed, 1));
++    timeout(Duration::from_secs(20), async {
++        while !test.codex.local_read_step_quiescent(&step) { tokio::task::yield_now().await; }
++    }).await?;
++    let unrelated = fixture(&server, Arc::new(Policy::default()), None).await?;
++    assert!(!unrelated.codex.local_read_step_quiescent(&step));
++    assert!(test.codex.start_local_read_step_if_idle(&step).await.is_err());
++    no_provider_request(&server).await
++}
+--- a/codex-rs/hepta-agent-protocol/src/local_cell.rs
++++ b/codex-rs/hepta-agent-protocol/src/local_cell.rs
+@@ -5,6 +5,7 @@
+ use serde::{Deserialize, Serialize};
+ 
+ pub const LOCAL_CELL_CONTROL_CAPABILITY_V1: &str = "local.cell.read-recovery.v1";
++pub const LOCAL_CELL_QUIESCENT_EPOCH_CAPABILITY_V1: &str = "local.cell.read-quiescent-epoch.v1";
+ pub const MAX_LOCAL_CELL_HEAD_BYTES_V1: usize = 16 * 1024;
+ 
+ #[derive(Clone, Copy, Debug, Deserialize, Serialize, Eq, PartialEq)]
+@@ -40,6 +41,11 @@
+ #[derive(Clone, Debug, Deserialize, Serialize, Eq, PartialEq)]
+ #[serde(tag = "operation", rename_all = "snake_case", deny_unknown_fields)]
+ pub enum LocalCellControlV1 {
++    /// Historical owner status. No response field is an execution grant.
++    EpochStatus,
++    /// Explicit local-operator retirement of a no-teacher, quiescent read epoch.
++    /// A different registered spawn generation is required for a later epoch.
++    SealEpoch { expected_generation: u64 },
+     Select { selection: LocalCellSelectionV1 },
+     Step { selection_id: Sha256Digest, expected_version: u8 },
+     Query { selection_id: Sha256Digest },
+@@ -55,6 +61,7 @@
+ impl LocalCellControlV1 {
+     pub fn validate(&self) -> Result<(), &'static str> {
+         match self {
++            Self::SealEpoch { expected_generation } if *expected_generation == 0 => return Err("local Cell epoch generation"),
+             Self::Select { selection } => {
+                 if selection.thread_id.is_empty() || selection.thread_id.len() > 128
+                     || !selection.cwd.is_absolute()
+@@ -152,6 +159,22 @@
+ #[derive(Clone, Debug, Deserialize, Serialize, Eq, PartialEq)]
+ #[serde(tag = "outcome", rename_all = "snake_case", deny_unknown_fields)]
+ pub enum LocalCellResponseV1 {
++    Epoch { snapshot: LocalCellEpochSnapshotV1 },
+     Snapshot { snapshot: LocalCellSnapshotV1 },
+     Refused { reason: LocalCellRefusalV1 },
+ }
++
++/// A durable local lifecycle observation, never cross-process authority or a
++/// claim that arbitrary teacher/Memory/ModelUpdate work has been retired.
++#[derive(Clone, Copy, Debug, Deserialize, Serialize, Eq, PartialEq)]
++#[serde(rename_all = "snake_case")]
++pub enum LocalCellEpochPhaseV1 { Open, Hold, Sealed }
++
++#[derive(Clone, Debug, Deserialize, Serialize, Eq, PartialEq)]
++#[serde(deny_unknown_fields)]
++pub struct LocalCellEpochSnapshotV1 {
++    pub owner_generation: u64,
++    pub stored_generation: u64,
++    pub phase: LocalCellEpochPhaseV1,
++    pub seal_digest: Option<Sha256Digest>,
++}
+--- a/codex-rs/hepta-agentd/src/client_local_cell.rs
++++ b/codex-rs/hepta-agentd/src/client_local_cell.rs
+@@ -58,6 +58,36 @@
+ fn invalid() -> AgentdError { AgentdError::Protocol("local Cell source binding".into()) }
+ 
+ impl AgentdClient {
++    pub async fn local_cell_epoch_status(&self) -> Result<LocalCellEpochSnapshotV1, AgentdError> {
++        self.local_cell_epoch_request(LocalCellControlV1::EpochStatus).await
++    }
++
++    /// Explicit operator request. A refusal/unknown result is never permission
++    /// to retry effects or start another generation; query the same frontier.
++    pub async fn seal_local_cell_read_epoch(&self) -> Result<LocalCellEpochSnapshotV1, AgentdError> {
++        self.local_cell_epoch_request(LocalCellControlV1::SealEpoch { expected_generation: self.spawn_generation }).await
++    }
++
++    async fn local_cell_epoch_request(&self, request: LocalCellControlV1) -> Result<LocalCellEpochSnapshotV1, AgentdError> {
++        let response = self.send(AgentdRequest { schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
++            request_id: self.request_id(), spawn_generation: self.spawn_generation,
++            method: AgentdMethod::LocalCell { request } }).await?;
++        match response.payload {
++            AgentdPayload::LocalCell(LocalCellResponseV1::Epoch { snapshot }) => {
++                if snapshot.owner_generation != self.spawn_generation || snapshot.stored_generation == 0
++                    || snapshot.stored_generation > snapshot.owner_generation
++                    || (snapshot.phase == LocalCellEpochPhaseV1::Open && snapshot.stored_generation != snapshot.owner_generation)
++                    || (snapshot.phase == LocalCellEpochPhaseV1::Sealed) != snapshot.seal_digest.is_some() {
++                    return Err(invalid());
++                }
++                Ok(snapshot)
++            }
++            AgentdPayload::LocalCell(LocalCellResponseV1::Refused { reason }) =>
++                Err(AgentdError::Protocol(format!("local Cell epoch refused: {reason:?}"))),
++            other => super::unexpected(other),
++        }
++    }
++
+     pub async fn local_cell_control(&self, request: LocalCellControlV1) -> Result<LocalCellSnapshotV1, AgentdError> {
+         request.validate().map_err(|e| AgentdError::Invalid(e.into()))?;
+         let response = self.send(AgentdRequest {
+--- a/codex-rs/hepta-agentd/src/local_cell_episode.rs
++++ b/codex-rs/hepta-agentd/src/local_cell_episode.rs
+@@ -3,9 +3,12 @@
+ 
+ #[path = "local_cell_decision.rs"]
+ mod decision;
++#[path = "local_cell_epoch.rs"]
++mod epoch;
+ 
+ use std::collections::BTreeMap;
+ use std::sync::{Arc, Mutex};
++use sha2::{Digest, Sha256};
+ use codex_app_server::{LocalCellHostV1, LocalCellThreadV1, LocalReadActionV1, LocalReadObservationV1,
+     LocalReadStepV1, LocalReadStepStatusV1, LocalCellLabelThreadV1, LocalCellLabelThreadStatusV1};
+ use codex_hepta_agent_protocol::*;
+@@ -21,6 +24,8 @@
+ pub(crate) struct LocalCellEpisodeOwnerV1 {
+     pub(crate) host: Arc<LocalCellHostV1>,
+     episodes: Mutex<BTreeMap<String, Arc<Mutex<Episode>>>>,
++    generation: u64,
++    epoch: Mutex<epoch::EpochStore>,
+ }
+ 
+ struct Episode {
+@@ -49,8 +54,84 @@
+ }
+ 
+ impl LocalCellEpisodeOwnerV1 {
+-    pub(crate) fn new() -> Self {
+-        Self { host: Arc::new(LocalCellHostV1::new()), episodes: Mutex::new(BTreeMap::new()) }
++    pub(crate) fn open(identity: &crate::AgentdIdentity, writer_lock: &std::fs::File) -> Result<Self, crate::AgentdError> {
++        let epoch = epoch::EpochStore::open(identity, writer_lock)?;
++        let host = Arc::new(LocalCellHostV1::new());
++        if !epoch.is_open() { host.hold_local_cell_epoch(); }
++        Ok(Self { host, episodes: Mutex::new(BTreeMap::new()), generation: identity.spawn_generation,
++            epoch: Mutex::new(epoch) })
++    }
++
++    fn epoch_snapshot(&self) -> Result<LocalCellEpochSnapshotV1, Refusal> {
++        let mut snapshot = self.epoch.lock().map_err(|_| Refusal::Unavailable)?
++            .snapshot().map_err(|_| Refusal::Unavailable)?;
++        // Do not hold the store lock while taking the shared dispatch gate.
++        if snapshot.phase == LocalCellEpochPhaseV1::Open && !self.host.local_cell_epoch_is_open() {
++            snapshot.phase = LocalCellEpochPhaseV1::Hold;
++        }
++        Ok(snapshot)
++    }
++
++    fn seal_epoch(&self, generation: u64, current: &impl Fn() -> bool) -> Result<LocalCellEpochSnapshotV1, Refusal> {
++        if generation != self.generation || !current() { return Err(Refusal::NotCurrent); }
++        let previous = self.epoch_snapshot()?;
++        if previous.phase == LocalCellEpochPhaseV1::Sealed { return Ok(previous); }
++        let check = self.host.check_local_cell_epoch_for_seal().map_err(|_| Refusal::Conflict)?;
++        let entries = self.episodes.lock().map_err(|_| Refusal::Unavailable)?;
++        let mut reads = Vec::new();
++        let mut labels = Vec::new();
++        let mut hash = Sha256::new();
++        frame(&mut hash, b"hepta:local-cell:complete-quiescent-read-owner:v1");
++        frame(&mut hash, &generation.to_be_bytes());
++        frame(&mut hash, &(entries.len() as u64).to_be_bytes());
++        for episode in entries.values() {
++            let mut e = episode.lock().map_err(|_| Refusal::Unavailable)?;
++            e.reconcile()?;
++            if e.generation != generation || e.pending.is_some() { return Err(Refusal::Conflict); }
++            let phase = match e.phase {
++                LocalCellPhaseV1::Ready => 1_u8, LocalCellPhaseV1::Observed => 2,
++                LocalCellPhaseV1::Stopped => 3, _ => return Err(Refusal::Conflict),
++            };
++            frame(&mut hash, e.selection.selection_id.as_str().as_bytes());
++            frame(&mut hash, e.selection.thread_id.as_bytes());
++            frame(&mut hash, e.selection.head_json.as_bytes());
++            frame(&mut hash, e.state.text().as_bytes());
++            frame(&mut hash, &[phase, e.version, e.attempted]);
++            frame(&mut hash, &(e.steps.len() as u64).to_be_bytes());
++            for step in &e.steps {
++                let observation = step.observation().ok_or(Refusal::Conflict)?;
++                frame(&mut hash, step.turn_id().as_bytes());
++                frame(&mut hash, observation.attempt_id().as_bytes());
++                frame(&mut hash, observation.raw_sha256().as_bytes());
++                frame(&mut hash, observation.view_sha256().as_bytes());
++                reads.push((e.thread.clone(), step.clone()));
++            }
++            frame(&mut hash, &(e.labels.len() as u64).to_be_bytes());
++            for label in &e.labels {
++                if label.binding.is_some() || !matches!(label.phase,
++                    LocalCellLabelPhaseV1::Reserved | LocalCellLabelPhaseV1::Closed) {
++                    return Err(Refusal::Conflict);
++                }
++                frame(&mut hash, label.id.as_str().as_bytes());
++                frame(&mut hash, &[label.version]);
++                frame(&mut hash, label.state.text().as_bytes());
++                frame(&mut hash, label.startup.thread_id().to_string().as_bytes());
++                labels.push(Arc::clone(&label.startup));
++            }
++        }
++        if !current() { return Err(Refusal::NotCurrent); }
++        // Core checks the actual same-Session terminal latch for each read and
++        // positive never-started ownership for every label. Started teachers,
++        // missing completion, Unknown and panic cannot cross this boundary.
++        let seal = check.begin(&reads, &labels).map_err(|_| Refusal::Conflict)?;
++        let digest = Sha256Digest::parse(format!("{:x}", hash.finalize())).map_err(|_| Refusal::Invalid)?;
++        let mut epoch = self.epoch.lock().map_err(|_| Refusal::Unavailable)?;
++        epoch.seal(&digest).map_err(|_| Refusal::Unavailable)?;
++        let snapshot = epoch.snapshot().map_err(|_| Refusal::Unavailable)?;
++        seal.commit();
++        // Keep the entire old hot history queryable. Only a separately started,
++        // registered newer generation may create the next bounded owner.
++        Ok(snapshot)
+     }
+ 
+     fn find(&self, id: &Sha256Digest) -> Result<Arc<Mutex<Episode>>, Refusal> {
+@@ -59,9 +140,31 @@
+ 
+     pub(crate) async fn control(&self, generation: u64, request: LocalCellControlV1, current: impl Fn() -> bool)
+         -> LocalCellResponseV1 {
++        if generation != self.generation || request.validate().is_err() {
++            return LocalCellResponseV1::Refused { reason: Refusal::Invalid };
++        }
++        let epoch_result = match &request {
++            LocalCellControlV1::EpochStatus => Some(self.epoch_snapshot()),
++            LocalCellControlV1::SealEpoch { expected_generation } if *expected_generation == generation =>
++                Some(self.seal_epoch(generation, &current)),
++            LocalCellControlV1::SealEpoch { .. } => Some(Err(Refusal::NotCurrent)),
++            _ => None,
++        };
++        if let Some(result) = epoch_result {
++            return match result { Ok(snapshot) => LocalCellResponseV1::Epoch { snapshot },
++                Err(reason) => LocalCellResponseV1::Refused { reason } };
++        }
++        let _operation = if matches!(&request, LocalCellControlV1::Query { .. } | LocalCellControlV1::ReadLabelCut { .. }) {
++            None
++        } else {
++            match self.host.begin_local_cell_operation() {
++                Ok(operation) => Some(operation),
++                Err(_) => return LocalCellResponseV1::Refused { reason: Refusal::NotCurrent },
++            }
++        };
+         let result = self.control_inner(generation, request, &current).await;
+         match result {
+-            Ok(mut snapshot) => { snapshot.current &= current(); LocalCellResponseV1::Snapshot { snapshot } }
++            Ok(mut snapshot) => { snapshot.current &= current() && self.host.local_cell_epoch_is_open(); LocalCellResponseV1::Snapshot { snapshot } }
+             Err(reason) => LocalCellResponseV1::Refused { reason },
+         }
+     }
+@@ -74,7 +177,8 @@
+             return self.select(generation, selection, current).await;
+         }
+         let id = match &request {
+-            LocalCellControlV1::Select { .. } => unreachable!(),
++            LocalCellControlV1::Select { .. } | LocalCellControlV1::EpochStatus
++            | LocalCellControlV1::SealEpoch { .. } => return Err(Refusal::Invalid),
+             LocalCellControlV1::Step { selection_id, .. } | LocalCellControlV1::Query { selection_id }
+             | LocalCellControlV1::Cancel { selection_id } | LocalCellControlV1::ReserveLabel { selection_id, .. }
+             | LocalCellControlV1::BindLabelThread { selection_id, .. } | LocalCellControlV1::ReadLabelCut { selection_id, .. }
+@@ -296,3 +400,7 @@
+ }
+ struct StepGuard(Option<LocalReadStepV1>);
+ impl Drop for StepGuard { fn drop(&mut self) { if let Some(step) = self.0.take() { step.cancel(); } } }
++
++fn frame(hash: &mut Sha256, bytes: &[u8]) {
++    hash.update((bytes.len() as u64).to_be_bytes()); hash.update(bytes);
++}
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/local_cell_epoch.rs
+@@ -0,0 +1,220 @@
++//! Private Agentd purpose state under the actual registered per-agent home.
++//! The Config writer lock remains owned by run_agentd while this file is live.
++//! A complete sealed predecessor can advance only at a newer registered spawn
++//! generation. Open, partial, missing or indeterminate history never reopens.
++
++use std::fs::{File, OpenOptions};
++use std::io::{Read, Seek, SeekFrom, Write};
++use std::path::Path;
++use codex_hepta_agent_protocol::{LocalCellEpochPhaseV1, LocalCellEpochSnapshotV1};
++use codex_hepta_contracts::Sha256Digest;
++use sha2::{Digest, Sha256};
++use crate::{AgentdError, AgentdIdentity};
++
++const MAGIC: &[u8; 8] = b"HLCQE001";
++const RECORD_BYTES: usize = 145;
++const DIRECTORY: &str = "local-cell-quiescent-epoch-v1";
++const FILE: &str = "frontier";
++
++#[derive(Clone, Copy, Eq, PartialEq)]
++enum Phase { Open = 1, Sealing = 2, Sealed = 3 }
++
++#[derive(Clone, Copy)]
++struct Record {
++    binding: [u8; 32], generation: u64, phase: Phase,
++    predecessor: [u8; 32], seal: [u8; 32],
++}
++
++pub(super) struct EpochStore {
++    file: File,
++    owner_generation: u64,
++    record: Record,
++    usable_open: bool,
++    #[cfg(test)]
++    fail_after_write: bool,
++}
++
++impl EpochStore {
++    /// This private constructor is called only by actual runtime startup after
++    /// Config validated Fleet registration, roots and its acquired writer lock.
++    pub(super) fn open(identity: &AgentdIdentity, writer_lock: &File) -> Result<Self, AgentdError> {
++        #[cfg(unix)]
++        {
++            use std::os::unix::ffi::OsStrExt;
++            use std::os::unix::fs::MetadataExt;
++            let home = std::fs::symlink_metadata(&identity.home_root).map_err(io_error)?;
++            let writer = writer_lock.metadata().map_err(io_error)?;
++            let writer_path = std::fs::symlink_metadata(identity.layout.writer_lock()).map_err(io_error)?;
++            if identity.spawn_generation == 0 || !home.is_dir() || home.file_type().is_symlink()
++                || home.mode() & 0o077 != 0 || !writer.is_file() || writer.nlink() != 1
++                || writer.uid() != home.uid() || writer.dev() != writer_path.dev()
++                || writer.ino() != writer_path.ino() || writer_path.file_type().is_symlink()
++                || identity.home_root.as_path() != identity.layout.home_root() {
++                return Err(invalid("registered home/writer identity"));
++            }
++            let mut hash = Sha256::new();
++            for part in [b"hepta:local-cell:quiescent-epoch:v1".as_slice(),
++                identity.agent_id.as_str().as_bytes(), identity.home_root.as_os_str().as_bytes()] {
++                hash.update((part.len() as u64).to_be_bytes()); hash.update(part);
++            }
++            Self::open_owned(&identity.home_root, home.uid(), identity.spawn_generation, hash.finalize().into())
++        }
++        #[cfg(not(unix))]
++        { let _ = (identity, writer_lock); Err(invalid("quiescent epoch requires the Unix owner profile")) }
++    }
++
++    #[cfg(unix)]
++    fn open_owned(home: &Path, uid: u32, generation: u64, binding: [u8; 32]) -> Result<Self, AgentdError> {
++        use std::os::unix::fs::{DirBuilderExt, MetadataExt, OpenOptionsExt};
++        let directory = home.join(DIRECTORY);
++        if generation != 1 && matches!(std::fs::symlink_metadata(&directory),
++            Err(error) if error.kind() == std::io::ErrorKind::NotFound) {
++            return Err(invalid("missing epoch history on a previously started Agent"));
++        }
++        let created = match std::fs::DirBuilder::new().mode(0o700).create(&directory) {
++            Ok(()) => true,
++            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => false,
++            Err(error) => return Err(io_error(error)),
++        };
++        // Only a genuinely new Agent's first Starting generation can create
++        // this profile. Old V1 history is not silently migrated from absence.
++        if created && generation != 1 { return Err(invalid("epoch initialization generation")); }
++        let metadata = std::fs::symlink_metadata(&directory).map_err(io_error)?;
++        if !metadata.is_dir() || metadata.file_type().is_symlink() || metadata.uid() != uid
++            || metadata.mode() & 0o077 != 0 { return Err(invalid("private epoch directory")); }
++        let directory_handle = File::open(&directory).map_err(io_error)?;
++        let opened_directory = directory_handle.metadata().map_err(io_error)?;
++        if metadata.dev() != opened_directory.dev() || metadata.ino() != opened_directory.ino() {
++            return Err(invalid("epoch directory changed"));
++        }
++        let path = directory.join(FILE);
++        let mut options = OpenOptions::new();
++        options.read(true).write(true).mode(0o600)
++            .custom_flags(rustix::fs::OFlags::NOFOLLOW.bits() as i32);
++        if created { options.create_new(true); }
++        // An existing empty directory is not evidence of a fresh scope. There
++        // is deliberately no create(true), truncation or missing-file fallback.
++        let mut file = options.open(&path).map_err(io_error)?;
++        let file_metadata = file.metadata().map_err(io_error)?;
++        let named_metadata = std::fs::symlink_metadata(&path).map_err(io_error)?;
++        if !file_metadata.is_file() || file_metadata.uid() != uid || file_metadata.nlink() != 1
++            || file_metadata.mode() & 0o077 != 0 || named_metadata.file_type().is_symlink()
++            || file_metadata.dev() != named_metadata.dev() || file_metadata.ino() != named_metadata.ino() {
++            return Err(invalid("private epoch file"));
++        }
++        file.try_lock().map_err(|error| invalid(format!("epoch writer unavailable: {error}")))?;
++        let record = if created {
++            if file_metadata.len() != 0 { return Err(invalid("new epoch file not empty")); }
++            let record = Record { binding, generation, phase: Phase::Open, predecessor: [0; 32], seal: [0; 32] };
++            write_record(&mut file, record)?;
++            directory_handle.sync_all().map_err(io_error)?;
++            File::open(home).and_then(|file| file.sync_all()).map_err(io_error)?;
++            record
++        } else {
++            if file_metadata.len() != RECORD_BYTES as u64 { return Err(invalid("epoch record is incomplete")); }
++            let mut bytes = [0; RECORD_BYTES];
++            file.read_exact(&mut bytes).map_err(io_error)?;
++            let record = decode(&bytes)?;
++            if record.binding != binding || generation < record.generation { return Err(invalid("epoch binding/frontier")); }
++            record
++        };
++        let mut store = Self { file, owner_generation: generation, record, usable_open: created,
++            #[cfg(test)] fail_after_write: false };
++        if !created && record.phase == Phase::Sealed && generation > record.generation {
++            // This is a complete, same-purpose seal, not query(None). Re-sync it
++            // before the next Open; any uncertainty leaves startup unavailable.
++            store.file.sync_all().map_err(io_error)?;
++            let predecessor = Sha256::digest(encode(record)).into();
++            let next = Record { binding, generation, phase: Phase::Open, predecessor, seal: [0; 32] };
++            write_record(&mut store.file, next)?;
++            store.record = next;
++            store.usable_open = true;
++        }
++        // A cold Open/Sealing is HOLD even if a larger generation was supplied.
++        // A same-generation Sealed remains closed; only actual startup advances.
++        Ok(store)
++    }
++
++    pub(super) fn is_open(&self) -> bool { self.usable_open }
++
++    pub(super) fn snapshot(&self) -> Result<LocalCellEpochSnapshotV1, AgentdError> {
++        let phase = if self.usable_open { LocalCellEpochPhaseV1::Open }
++            else if self.record.phase == Phase::Sealed { LocalCellEpochPhaseV1::Sealed }
++            else { LocalCellEpochPhaseV1::Hold };
++        let seal_digest = if self.record.phase == Phase::Sealed {
++            Some(Sha256Digest::parse(hex(&self.record.seal)).map_err(|_| invalid("epoch seal digest"))?)
++        } else { None };
++        Ok(LocalCellEpochSnapshotV1 { owner_generation: self.owner_generation,
++            stored_generation: self.record.generation, phase, seal_digest })
++    }
++
++    /// Caller already owns the same gate used by every real dispatch. Poison
++    /// memory before the first write; every I/O error/unknown keeps HOLD. No
++    /// method retries this transition or changes this handle back to Open.
++    pub(super) fn seal(&mut self, digest: &Sha256Digest) -> Result<(), AgentdError> {
++        if !self.usable_open { return Err(invalid("epoch not open")); }
++        let mut seal = [0; 32];
++        for (index, byte) in seal.iter_mut().enumerate() {
++            *byte = u8::from_str_radix(&digest.as_str()[2 * index..2 * index + 2], 16)
++                .map_err(|_| invalid("canonical epoch seal digest"))?;
++        }
++        if seal == [0; 32] { return Err(invalid("empty epoch seal digest")); }
++        self.usable_open = false;
++        let mut next = Record { phase: Phase::Sealing, seal, ..self.record };
++        self.write(next)?;
++        self.record = next;
++        next.phase = Phase::Sealed;
++        self.write(next)?;
++        self.record = next;
++        Ok(())
++    }
++
++    fn write(&mut self, record: Record) -> Result<(), AgentdError> {
++        #[cfg(test)]
++        if self.fail_after_write {
++            self.file.seek(SeekFrom::Start(0)).map_err(io_error)?;
++            self.file.write_all(&encode(record)).map_err(io_error)?;
++            return Err(invalid("test-injected ACK unknown after write"));
++        }
++        write_record(&mut self.file, record)
++    }
++}
++
++impl Drop for EpochStore { fn drop(&mut self) { let _ = self.file.unlock(); } }
++
++fn write_record(file: &mut File, record: Record) -> Result<(), AgentdError> {
++    file.seek(SeekFrom::Start(0)).map_err(io_error)?;
++    file.write_all(&encode(record)).map_err(io_error)?;
++    file.set_len(RECORD_BYTES as u64).map_err(io_error)?;
++    file.sync_all().map_err(io_error)
++}
++
++fn encode(record: Record) -> [u8; RECORD_BYTES] {
++    let mut bytes = [0; RECORD_BYTES];
++    bytes[..8].copy_from_slice(MAGIC); bytes[8..40].copy_from_slice(&record.binding);
++    bytes[40..48].copy_from_slice(&record.generation.to_be_bytes()); bytes[48] = record.phase as u8;
++    bytes[49..81].copy_from_slice(&record.predecessor); bytes[81..113].copy_from_slice(&record.seal);
++    let checksum = Sha256::digest(&bytes[..113]); bytes[113..].copy_from_slice(&checksum);
++    bytes
++}
++
++fn decode(bytes: &[u8; RECORD_BYTES]) -> Result<Record, AgentdError> {
++    if &bytes[..8] != MAGIC || Sha256::digest(&bytes[..113]).as_slice() != &bytes[113..] {
++        return Err(invalid("epoch checksum/schema"));
++    }
++    let generation = u64::from_be_bytes(bytes[40..48].try_into().map_err(|_| invalid("epoch generation"))?);
++    let phase = match bytes[48] { 1 => Phase::Open, 2 => Phase::Sealing, 3 => Phase::Sealed,
++        _ => return Err(invalid("epoch phase")) };
++    let seal: [u8; 32] = bytes[81..113].try_into().map_err(|_| invalid("epoch seal"))?;
++    if generation == 0 || (phase == Phase::Open) != (seal == [0; 32]) { return Err(invalid("epoch state")); }
++    Ok(Record { binding: bytes[8..40].try_into().map_err(|_| invalid("epoch binding"))?, generation, phase,
++        predecessor: bytes[49..81].try_into().map_err(|_| invalid("epoch predecessor"))?, seal })
++}
++
++fn hex(bytes: &[u8]) -> String { bytes.iter().map(|b| format!("{b:02x}")).collect() }
++fn invalid(message: impl Into<String>) -> AgentdError { AgentdError::Invalid(message.into()) }
++fn io_error(error: std::io::Error) -> AgentdError { invalid(format!("local Cell epoch I/O: {error}")) }
++
++#[cfg(all(test, unix))]
++#[path = "local_cell_epoch_tests.rs"]
++mod tests;
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/local_cell_epoch_tests.rs
+@@ -0,0 +1,85 @@
++//! Real file/lock/codec boundary tests. These private store tests do not mint a
++//! product quiescence receipt; the actual owner obtains that from Core handles.
++use super::*;
++use std::os::unix::fs::{MetadataExt, PermissionsExt};
++
++fn home() -> tempfile::TempDir {
++    let home = tempfile::tempdir().unwrap();
++    std::fs::set_permissions(home.path(), std::fs::Permissions::from_mode(0o700)).unwrap();
++    home
++}
++fn open(home: &Path, generation: u64) -> Result<EpochStore, AgentdError> {
++    EpochStore::open_owned(home, std::fs::metadata(home).unwrap().uid(), generation, [7; 32])
++}
++fn seal_digest() -> Sha256Digest { Sha256Digest::for_bytes(b"private store fixture: not a production receipt") }
++
++#[test]
++fn cold_open_never_becomes_fresh_even_at_a_larger_generation() {
++    let home = home();
++    let first = open(home.path(), 1).unwrap();
++    assert!(first.is_open());
++    assert!(open(home.path(), 1).is_err());
++    drop(first);
++    let mut cold = open(home.path(), 5).unwrap();
++    assert!(!cold.is_open());
++    assert_eq!(cold.snapshot().unwrap().phase, LocalCellEpochPhaseV1::Hold);
++    assert_eq!(cold.snapshot().unwrap().stored_generation, 1);
++    assert!(cold.seal(&seal_digest()).is_err());
++}
++
++#[test]
++fn complete_seal_advances_once_at_a_new_generation_and_retains_predecessor() {
++    let home = home();
++    let mut first = open(home.path(), 1).unwrap();
++    first.seal(&seal_digest()).unwrap();
++    assert_eq!(first.snapshot().unwrap().seal_digest, Some(seal_digest()));
++    let predecessor: [u8; 32] = Sha256::digest(encode(first.record)).into();
++    drop(first);
++    let same = open(home.path(), 1).unwrap();
++    assert!(!same.is_open());
++    assert_eq!(same.snapshot().unwrap().phase, LocalCellEpochPhaseV1::Sealed);
++    drop(same);
++    assert!(open(home.path(), 0).is_err());
++    let next = open(home.path(), 5).unwrap();
++    assert!(next.is_open());
++    assert_eq!(next.record.predecessor, predecessor);
++    assert_eq!(next.record.generation, 5);
++    drop(next);
++    assert!(!open(home.path(), 9).unwrap().is_open());
++}
++
++#[test]
++fn unknown_seal_ack_poison_is_not_query_none_or_retry_permission() {
++    let home = home();
++    let mut store = open(home.path(), 1).unwrap();
++    store.fail_after_write = true;
++    assert!(store.seal(&seal_digest()).is_err());
++    assert!(!store.is_open());
++    store.fail_after_write = false;
++    assert!(store.seal(&seal_digest()).is_err());
++    drop(store);
++    let cold = open(home.path(), 5).unwrap();
++    assert!(!cold.is_open());
++    assert_eq!(cold.snapshot().unwrap().phase, LocalCellEpochPhaseV1::Hold);
++}
++
++#[test]
++fn missing_partial_corrupt_or_linked_history_never_initializes_a_scope() {
++    let legacy = home();
++    assert!(open(legacy.path(), 5).is_err());
++    assert!(!legacy.path().join(DIRECTORY).exists());
++    for mode in [0, 1, 2, 3] {
++        let home = home();
++        let store = open(home.path(), 1).unwrap();
++        drop(store);
++        let path = home.path().join(DIRECTORY).join(FILE);
++        match mode {
++            0 => std::fs::remove_file(&path).unwrap(),
++            1 => { let file = OpenOptions::new().write(true).open(&path).unwrap(); file.set_len(71).unwrap(); }
++            2 => { let mut bytes = std::fs::read(&path).unwrap(); bytes[48] ^= 1; std::fs::write(&path, bytes).unwrap(); }
++            3 => std::fs::hard_link(&path, home.path().join("unexpected-alias")).unwrap(),
++            _ => unreachable!(),
++        }
++        assert!(open(home.path(), 2).is_err());
++    }
++}
+--- a/codex-rs/hepta-agentd/src/runtime.rs
++++ b/codex-rs/hepta-agentd/src/runtime.rs
+@@ -97,7 +97,10 @@
+         EVENT_CAPACITY,
+     )?);
+     if local_read_recovery {
+-        state.local_cell.set(Arc::new(crate::local_cell_episode::LocalCellEpisodeOwnerV1::new()))
++        state.refresh_generation()?;
++        let owner = crate::local_cell_episode::LocalCellEpisodeOwnerV1::open(&identity, &_writer_lock)?;
++        state.refresh_generation()?;
++        state.local_cell.set(Arc::new(owner))
+             .map_err(|_| AgentdError::Invalid("local Cell owner already installed".into()))?;
+     }
+     let plasticity_runtime =
+--- a/codex-rs/hepta-agentd/src/state_control.rs
++++ b/codex-rs/hepta-agentd/src/state_control.rs
+@@ -91,7 +91,7 @@
+         // represented by critical_stores_ready, which is frozen only after
+         // owner-local startup completes under the generation fence.
+         let payload = match method {
+-            crate::AgentdMethod::LocalCell { request } => self.local_cell_control(current_generation, request).await,
++            crate::AgentdMethod::LocalCell { request } => self.local_cell_control(spawn_generation, request).await,
+             crate::AgentdMethod::OrdinaryMemory { request } => {
+                 self.ordinary_memory_control(current_generation, request)
+                     .await
+@@ -118,6 +118,9 @@
+                 if self.local_cell.get().is_some() {
+                     capabilities.push(crate::AgentdCapability::new(
+                         codex_hepta_agent_protocol::LOCAL_CELL_CONTROL_CAPABILITY_V1, 1, 0,
++                    ).map_err(AgentdError::Protocol)?);
++                    capabilities.push(crate::AgentdCapability::new(
++                        codex_hepta_agent_protocol::LOCAL_CELL_QUIESCENT_EPOCH_CAPABILITY_V1, 1, 0,
+                     ).map_err(AgentdError::Protocol)?);
+                 }
+                 if self.automation_effect_host().is_some() {
+--- a/codex-rs/hepta-agentd/src/state_local_cell.rs
++++ b/codex-rs/hepta-agentd/src/state_local_cell.rs
+@@ -6,7 +6,10 @@
+     fn local_cell_current(&self, generation: u64) -> bool {
+         if self.refresh_generation().is_err() { return false; }
+         let Ok(runtime) = self.runtime.lock() else { return false; };
+-        runtime.current_generation == generation && generation == self.identity.spawn_generation
++        // The request/capsule identifies the process launch. Fleet lifecycle
++        // Running is the next registered generation, not the same integer.
++        generation == self.identity.spawn_generation
++            && generation.checked_add(1) == Some(runtime.current_generation)
+             && require_cognitive_control_ready(runtime.lifecycle, runtime.app_server_ready, runtime.critical_stores_ready,
+                 runtime.revocation_ready, runtime.required_ports_ready, runtime.admission_open, runtime.fenced).is_ok()
+     }
+@@ -18,3 +21,7 @@
+         AgentdPayload::LocalCell(owner.control(generation, request, || self.local_cell_current(generation)).await)
+     }
+ }
++
++#[cfg(all(test, unix))]
++#[path = "state_local_cell_tests.rs"]
++mod tests;
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/state_local_cell_tests.rs
+@@ -0,0 +1,144 @@
++//! Actual Registry/Config/state/control tests. Readiness uses the original
++//! internal startup callbacks; this unit fixture does not claim that an App
++//! Server, exec command or provider ran. It never assigns runtime generations.
++
++use super::*;
++use std::fs::File;
++use std::sync::Arc;
++use codex_hepta_contracts::{AgentId, Sha256Digest};
++use codex_hepta_fleet::{AgentLifecycle, AgentManifest, FleetRegistry, ResourceBudget, WorkspaceBinding};
++use codex_hepta_memory::CognitiveStore;
++use codex_hepta_paths::{HeptaAgentLayout, HeptaFleetRoot};
++use codex_hepta_agent_protocol::{LocalCellEpochPhaseV1, LocalCellEpochSnapshotV1};
++use crate::{AgentdConfig, AgentdMethod};
++
++struct Fixture {
++    _root: tempfile::TempDir,
++    registry: FleetRegistry,
++    fleet: std::path::PathBuf,
++    workspace: std::path::PathBuf,
++    agent: AgentId,
++    layout: HeptaAgentLayout,
++}
++
++impl Fixture {
++    fn new() -> Self {
++        let root = tempfile::tempdir().unwrap();
++        let path = root.path().canonicalize().unwrap();
++        let fleet = path.join("fleet");
++        let typed = HeptaFleetRoot::parse(fleet.clone()).unwrap();
++        let registry = FleetRegistry::initialize(typed.clone()).unwrap();
++        let workspace = path.join("workspace");
++        std::fs::create_dir(&workspace).unwrap();
++        let agent = AgentId::parse("quiescent-epoch-test").unwrap();
++        let manifest = AgentManifest::new(agent.clone(), WorkspaceBinding::new(&workspace, &typed).unwrap(),
++            ResourceBudget::local_default()).unwrap();
++        let record = registry.register(manifest).unwrap();
++        assert_eq!(record.lifecycle.generation, 0);
++        assert_eq!(record.lifecycle.lifecycle, AgentLifecycle::Stopped);
++        Self { _root: root, registry, fleet, workspace, agent, layout: record.layout }
++    }
++
++    fn transition(&self, expected: u64, next: AgentLifecycle) -> u64 {
++        self.registry.compare_and_transition(&self.agent, expected, next).unwrap().generation
++    }
++
++    fn config(&self, spawn: u64) -> Result<AgentdConfig, AgentdError> {
++        AgentdConfig::load(self.fleet.clone(), self.agent.clone(), spawn,
++            self.layout.home_root().to_path_buf(), self.layout.run_root().to_path_buf(),
++            self.layout.home_root().to_path_buf(), self.workspace.clone())
++    }
++
++    async fn state(&self, spawn: u64) -> (AgentdState, File) {
++        let (identity, registry, writer_lock) = self.config(spawn).unwrap().into_parts();
++        let state = AgentdState::new(identity.clone(), registry, 32).unwrap();
++        let owner = Arc::new(crate::local_cell_episode::LocalCellEpisodeOwnerV1::open(&identity, &writer_lock).unwrap());
++        assert!(state.local_cell.set(owner).is_ok());
++        state.attach_cognitive_store(Arc::new(CognitiveStore::open(&identity.layout).await.unwrap())).unwrap();
++        state.mark_runtime_prerequisites_ready().unwrap();
++        state.mark_app_server_ready().unwrap();
++        (state, writer_lock)
++    }
++}
++
++fn epoch(payload: AgentdPayload) -> LocalCellEpochSnapshotV1 {
++    match payload {
++        AgentdPayload::LocalCell(LocalCellResponseV1::Epoch { snapshot }) => snapshot,
++        _ => panic!("expected an actual epoch response"),
++    }
++}
++
++#[tokio::test]
++async fn registered_running_generation_and_wire_spawn_remain_distinct() {
++    let f = Fixture::new();
++    assert_eq!(f.transition(0, AgentLifecycle::Starting), 1);
++    let (first, first_writer) = f.state(1).await;
++    assert!(!first.local_cell_current(1));
++    assert_eq!(f.transition(1, AgentLifecycle::Running), 2);
++    assert!(first.local_cell_current(1));
++    assert!(!first.local_cell_current(2));
++    assert!(!first.local_cell_current(u64::MAX));
++    assert!(first.response(1, 2, AgentdMethod::LocalCell { request: LocalCellControlV1::EpochStatus }).await.is_err());
++    let open = epoch(first.response(2, 1, AgentdMethod::LocalCell {
++        request: LocalCellControlV1::EpochStatus,
++    }).await.unwrap().payload);
++    assert_eq!(open.owner_generation, 1);
++    assert_eq!(open.phase, LocalCellEpochPhaseV1::Open);
++    let old_host = Arc::clone(&first.local_cell.get().unwrap().host);
++    let sealed = epoch(first.response(3, 1, AgentdMethod::LocalCell {
++        request: LocalCellControlV1::SealEpoch { expected_generation: 1 },
++    }).await.unwrap().payload);
++    assert_eq!(sealed.phase, LocalCellEpochPhaseV1::Sealed);
++    assert!(sealed.seal_digest.is_some());
++    assert!(old_host.begin_local_cell_operation().is_err());
++    assert!(matches!(first.response(4, 1, AgentdMethod::LocalCell {
++        request: LocalCellControlV1::Cancel { selection_id: Sha256Digest::for_bytes(b"old V1 effect entry") },
++    }).await.unwrap().payload, AgentdPayload::LocalCell(LocalCellResponseV1::Refused { reason: LocalCellRefusalV1::NotCurrent })));
++    assert_eq!(f.transition(2, AgentLifecycle::Draining), 3);
++    assert!(!first.local_cell_current(1));
++    assert_eq!(f.transition(3, AgentLifecycle::Stopped), 4);
++    assert!(first.refresh_generation().is_err());
++    drop(first);
++    drop(first_writer);
++    assert_eq!(f.transition(4, AgentLifecycle::Starting), 5);
++    assert!(f.config(1).is_err());
++    let (next, _next_writer) = f.state(5).await;
++    assert!(!next.local_cell_current(5));
++    assert_eq!(f.transition(5, AgentLifecycle::Running), 6);
++    assert!(next.local_cell_current(5));
++    assert!(!next.local_cell_current(1));
++    assert!(next.response(5, 1, AgentdMethod::LocalCell { request: LocalCellControlV1::EpochStatus }).await.is_err());
++    let open = epoch(next.response(6, 5, AgentdMethod::LocalCell {
++        request: LocalCellControlV1::EpochStatus,
++    }).await.unwrap().payload);
++    assert_eq!((open.owner_generation, open.stored_generation), (5, 5));
++    assert_eq!(open.phase, LocalCellEpochPhaseV1::Open);
++    assert!(old_host.begin_local_cell_operation().is_err());
++}
++
++#[test]
++fn config_identity_and_cold_unknown_history_cannot_become_a_new_epoch() {
++    let f = Fixture::new();
++    assert_eq!(f.transition(0, AgentLifecycle::Starting), 1);
++    assert!(f.config(u64::MAX).is_err());
++    assert!(AgentdConfig::load(f.fleet.clone(), AgentId::parse("not-this-agent").unwrap(), 1,
++        f.layout.home_root().to_path_buf(), f.layout.run_root().to_path_buf(),
++        f.layout.home_root().to_path_buf(), f.workspace.clone()).is_err());
++    assert!(AgentdConfig::load(f.fleet.clone(), f.agent.clone(), 1,
++        f.workspace.clone(), f.layout.run_root().to_path_buf(),
++        f.layout.home_root().to_path_buf(), f.workspace.clone()).is_err());
++    let (identity, _, writer) = f.config(1).unwrap().into_parts();
++    let owner = crate::local_cell_episode::LocalCellEpisodeOwnerV1::open(&identity, &writer).unwrap();
++    assert!(owner.host.local_cell_epoch_is_open());
++    assert!(f.config(1).is_err()); // the actual Config writer lock is retained
++    drop(owner); // no seal: this is cold/unknown, not proof of no work
++    drop(writer);
++    assert_eq!(f.transition(1, AgentLifecycle::Running), 2);
++    assert_eq!(f.transition(2, AgentLifecycle::Draining), 3);
++    assert_eq!(f.transition(3, AgentLifecycle::Stopped), 4);
++    assert_eq!(f.transition(4, AgentLifecycle::Starting), 5);
++    let (identity, _, writer) = f.config(5).unwrap().into_parts();
++    let held = crate::local_cell_episode::LocalCellEpisodeOwnerV1::open(&identity, &writer).unwrap();
++    assert!(!held.host.local_cell_epoch_is_open());
++    assert!(held.host.begin_local_cell_operation().is_err());
++}
+--- a/codex-rs/hepta-agentd/src/test_support.rs
++++ b/codex-rs/hepta-agentd/src/test_support.rs
+@@ -66,6 +66,7 @@
+     agent_id: AgentId,
+     layout: HeptaAgentLayout,
+     store: Arc<CognitiveStore>,
++    _local_writer_lock: Option<Arc<std::fs::File>>,
+     cancellation: CancellationToken,
+     control_task: Option<JoinHandle<Result<(), crate::AgentdError>>>,
+     app_server_task: Option<JoinHandle<std::io::Result<()>>>,
+@@ -142,14 +143,25 @@
+             control_socket: record.layout.agentd_control_socket().to_path_buf(),
+             app_server_socket: record.layout.app_server_socket().to_path_buf(),
+         };
++        let local_writer_lock = if local_cell {
++            let config = crate::AgentdConfig::load(
++                identity.fleet_root.clone(), identity.agent_id.clone(), identity.spawn_generation,
++                identity.home_root.clone(), identity.run_root.clone(), identity.home_root.clone(),
++                identity.workspace.clone(),
++            )?;
++            let (validated_identity, _, writer_lock) = config.into_parts();
++            if validated_identity != identity { return Err("test LocalRead Config identity changed".into()); }
++            Some(Arc::new(writer_lock))
++        } else { None };
+         let state = Arc::new(AgentdState::new(
+             identity.clone(),
+             registry.clone(),
+             EVENT_CAPACITY,
+         )?);
+         if local_cell {
++            let writer_lock = local_writer_lock.as_ref().ok_or("test LocalRead writer lock missing")?;
+             state.local_cell
+-                .set(Arc::new(crate::local_cell_episode::LocalCellEpisodeOwnerV1::new()))
++                .set(Arc::new(crate::local_cell_episode::LocalCellEpisodeOwnerV1::open(&identity, writer_lock.as_ref())?))
+                 .map_err(|_| "test LocalRead owner was already installed")?;
+         }
+         let store = Arc::new(CognitiveStore::open(&identity.layout).await?);
+@@ -173,17 +185,28 @@
+             cancellation.clone(),
+         )
+         .await?;
+-        let control_task = tokio::spawn(control.run());
+-        let app_server_task = tokio::spawn(run_app_server(
+-            identity.clone(),
+-            Arg0DispatchPaths {
+-                codex_self_exe: Some(executable),
+-                ..Arg0DispatchPaths::default()
+-            },
+-            CognitiveRuntime::Available(Arc::clone(&store)),
+-            Arc::clone(&state),
+-            /*production_writer_host*/ None,
+-        ));
++        let control_writer_lock = local_writer_lock.clone();
++        let control_task = tokio::spawn(async move {
++            let _writer_lock = control_writer_lock;
++            control.run().await
++        });
++        let app_identity = identity.clone();
++        let app_store = Arc::clone(&store);
++        let app_state = Arc::clone(&state);
++        let app_writer_lock = local_writer_lock.clone();
++        let app_server_task = tokio::spawn(async move {
++            let _writer_lock = app_writer_lock;
++            run_app_server(
++                app_identity,
++                Arg0DispatchPaths {
++                    codex_self_exe: Some(executable),
++                    ..Arg0DispatchPaths::default()
++                },
++                CognitiveRuntime::Available(app_store),
++                app_state,
++                /*production_writer_host*/ None,
++            ).await
++        });
+ 
+         let deadline = Instant::now() + READY_TIMEOUT;
+         while !identity.app_server_socket.exists() {
+@@ -217,6 +240,7 @@
+             agent_id,
+             layout: identity.layout,
+             store,
++            _local_writer_lock: local_writer_lock,
+             cancellation,
+             control_task: Some(control_task),
+             app_server_task: Some(app_server_task),

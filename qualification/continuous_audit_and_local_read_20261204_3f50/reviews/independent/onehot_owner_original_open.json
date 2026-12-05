@@ -1,0 +1,63 @@
+{
+  "schema": "independent-onehot-B1-B2-original-review-v1",
+  "status": "SOURCE_ONLY_OPEN_IDENTITY64_01",
+  "original_frozen_cuts_preserved": true,
+  "cuts": [
+    {
+      "name": "B1",
+      "root": "/tmp/hepta-native-followup-3f50/local-read-onehot-owner-source-v1/stage-b1-prefmt-v1",
+      "manifest": {
+        "size": 8397,
+        "sha256": "0d83b7e5e9ac0d0b418faf59004785532833f4266a0eb25d7d660c6413d749aa",
+        "git_blob": "9f176be612a028a9b1d78b32526734b9db5fb12d"
+      },
+      "patch": {
+        "size": 29910,
+        "sha256": "f7165fe3fc56b5eb9f905b32effc4af9d8745860dfa8b779bdba4f1a2a3f65e5",
+        "git_blob": "250c022735a3b9d814d59c10ee7d7547859912ad"
+      },
+      "added": 461,
+      "removed": 24
+    },
+    {
+      "name": "B2-production",
+      "root": "/tmp/hepta-native-followup-3f50/local-read-onehot-owner-source-v1/stage-b2-production-prefmt-v1",
+      "manifest": {
+        "size": 5862,
+        "sha256": "65b86237d3407461e864df11093fb7eb756835a126ed0e034b1864ec6427d3dd",
+        "git_blob": "40af9eda766fa8a603f6c107978e0f867d090076"
+      },
+      "patch": {
+        "size": 27700,
+        "sha256": "9f24f7cf05132a2908b30417a35f066f87e187eb6ee7e18a52a59c0f1afbb831",
+        "git_blob": "4a2eab956ffab27f53379d11273252b2831379f9"
+      },
+      "added": 526,
+      "removed": 7
+    }
+  ],
+  "body": {
+    "path": "REVIEW.zh-CN.md",
+    "size": 12134,
+    "sha256": "1990960478314a3ecd569a41a6e655812c92b9c362e0e3e11b2e6d10e62caf8f"
+  },
+  "identities_and_reconstruction": {
+    "path": "SOURCE_READBACK.json",
+    "size": 18130,
+    "sha256": "80b0000290cf9f7e677da39cd4fe05bd92f53ef4788d354a663c07cd87ce0b48"
+  },
+  "finding": {
+    "id": "IDENTITY64-01",
+    "status": "OPEN_IN_THESE_ORIGINAL_CUTS",
+    "summary": "Generic SharedEncoderOwner authenticates request-input and output-feature hashes separately; the new identity64 entry must also bind its actual feature values to its input digest.",
+    "scope": "New OneHot numerical/live/cold identity promise; not a finding against generic Legacy/Dual, and not a demonstrated forged Worker capability or native exploit."
+  },
+  "otherwise": "NO_ADDITIONAL_IDENTIFIED_STATIC_BLOCKER_IN_READ_SCOPE",
+  "qualification": {
+    "formatter": "NOT_RUN",
+    "compiler": "NOT_RUN",
+    "project_tests": "NOT_RUN",
+    "models": "NOT_RUN"
+  },
+  "later_closure_is_separate": "B3_B4_CLOSURE.json"
+}

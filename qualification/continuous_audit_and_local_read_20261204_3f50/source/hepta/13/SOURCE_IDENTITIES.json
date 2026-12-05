@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.authority-lease-cas-current-layer.v1",
+  "status": "SOURCE_ONLY_EXACT_OLD_BYTES_NOT_REBASED",
+  "original_parent_commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "original_manifest_sha256": "d970925323c56d9635ff724b23a4b6aa9b600acadc3deccb66e13180d4f61864",
+  "original_patch_sha256": "038848c1eefe96962b214e12ded6c8716dbb52ab5b6d70ad1eb0cbd3b959f8fe",
+  "original_independent_review": {
+    "bytes": 6917,
+    "sha256": "acc9e1f66f03fe2e71b009eba8b3f3bdd8e6fe35330160b12c2254eb6281072b",
+    "recovered_exactly_from_existing_publication_payload": true
+  },
+  "before_map": {
+    "path": "/tmp/hepta-native-followup-3f50/local-learning-composition-root-v4/inputs.projected.json.gz",
+    "logical_digest": "fe3d74b192bcbe1f81ba93452fc0260c031866a8e4fe9fc65303bde57a1214c7",
+    "files": 10376,
+    "installed": false
+  },
+  "base_652_before_also_matches": true,
+  "files": [
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_lease.rs",
+      "before": {
+        "size": 63110,
+        "sha256": "c3864e57fa413723d99a3bc69fc741d78aa460f3f30668b2c4fc17b6414d790c",
+        "git_blob": "2de127a11228844d2ef0f446c84399830b1983cc",
+        "git_mode": "100644"
+      },
+      "after": {
+        "size": 63272,
+        "sha256": "cae6cc42c6aad624ffaf281beac3870732f5eb221ed595a822039be894a58ff1",
+        "git_blob": "bac309d41c48a67d7eb4508b3f626189ceb52654",
+        "git_mode": "100644"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/authority_lease_retry_tests.rs",
+      "before": null,
+      "after": {
+        "size": 7548,
+        "sha256": "3d84fd70478bce67e00611c921d780a9ed2fc447e60b3eb900d74fb8c2eb93ec",
+        "git_blob": "eeb6adcaa97a640bbaeb649b74b2c2ddfa78cf5c",
+        "git_mode": "100644"
+      }
+    }
+  ],
+  "patch": {
+    "bytes": 9429,
+    "sha256": "038848c1eefe96962b214e12ded6c8716dbb52ab5b6d70ad1eb0cbd3b959f8fe",
+    "hunks": 4,
+    "added_lines": 203,
+    "removed_lines": 4
+  },
+  "rebase_or_source_edit_performed": false,
+  "project_execution": false,
+  "required_tests": [
+    "authority_lease::retry_tests::exact_lease_retry_requires_its_predecessor_after_creation_replacement_and_reopen",
+    "authority_lease::retry_tests::maximal_lease_revision_rejects_saturated_replacement_without_changing_state",
+    "authority_lease::retry_tests::maximal_revocation_retry_keeps_the_original_predecessor"
+  ],
+  "tests_status": "NOT_RUN",
+  "formatter_support_addition": "codex-rs/hepta-contracts/Cargo.toml",
+  "after_projection": {
+    "files": 10377,
+    "bytes": 108623912,
+    "logical_digest": "c092cfedcdadf90d5ed4de607220890389afb1e53c97c78621fb079a3f5754ba"
+  },
+  "scope": "Same two frozen source bodies, unchanged patch and recovered prior full independent review. CAS repair creates no issuer, bootstrap or authority grant."
+}

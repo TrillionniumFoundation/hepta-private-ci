@@ -1,0 +1,582 @@
+--- a/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
+@@ -79,6 +79,12 @@
+ mod local_state_input;
+ #[path = "native_local_label.rs"]
+ mod local_label;
++#[path = "native_local_source_persistence.rs"]
++mod local_source_persistence;
++pub use local_source_persistence::NativeLocalPersistedLabelRunV1;
++pub use local_source_persistence::NativeLocalPersistenceInterruptionV1;
++pub use local_source_persistence::NativeLocalPersistenceStatusV1;
++pub use local_source_persistence::NativeLocalSourcePersistenceV1;
+ pub use local_state_input::NativeLocalPreTargetInputV1;
+ pub use local_label::NativeLocalLabelCloseV1;
+ pub use local_label::NativeLocalLabelRunOutputV1;
+--- a/codex-rs/hepta-infer-worker-host/src/native_local_memory.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_memory.rs
+@@ -25,6 +25,8 @@
+ use codex_hepta_types::Digest32;
+ 
+ use super::Result;
++use super::super::NativeLocalLabelRunOutputV1;
++use super::super::NativeLocalLabelStatusV1;
+ use super::super::NativeLocalStateTeacherJoinV1;
+ 
+ #[path = "native_local_memory_document.rs"]
+@@ -36,7 +38,29 @@
+ struct Owner {
+     writer: Arc<dyn ProductionCognitiveMutation>,
+     maximum_resident: usize,
+-    entries: Mutex<BTreeMap<Digest32, Arc<Entry>>>,
++    residents: Mutex<Residents>,
++}
++
++#[derive(Default)]
++struct Residents {
++    entries: BTreeMap<Digest32, Arc<Entry>>,
++    reserved: usize,
++}
++
++enum StageOrigin {
++    Join(NativeLocalStateTeacherJoinV1),
++    Settled(Arc<NativeLocalLabelRunOutputV1>),
++}
++
++enum StageAdmission<'a> {
++    Direct,
++    Reserved(&'a mut bool),
++}
++
++/// A resident budget claim owned by this exact SourceOwner, never authority.
++pub(in crate::native_app_server) struct LocalSourceReservation {
++    owner: Arc<Owner>,
++    active: bool,
+ }
+ 
+ struct Entry {
+@@ -53,6 +77,7 @@
+     query: Option<ProductionCognitiveMutationQueryV1>,
+     submitted: bool,
+     acknowledgement: Option<ProductionCognitiveCommitAcknowledgementV1>,
++    native_outcome: Option<Arc<NativeLocalLabelRunOutputV1>>,
+ }
+ 
+ /// Explicit embedding only. The supplied sealed capability retains its real
+@@ -89,26 +114,84 @@
+         if !(1..=32).contains(&maximum_resident) {
+             return Err("local source resident capacity must be within 1..=32".into());
+         }
+-        Ok(Self(Arc::new(Owner { writer, maximum_resident, entries: Mutex::new(BTreeMap::new()) })))
++        Ok(Self(Arc::new(Owner { writer, maximum_resident, residents: Mutex::new(Residents::default()) })))
+     }
+ 
+     pub fn owner_agent_id(&self) -> &AgentId { self.0.writer.owner_agent_id() }
++
++    /// Only this owner's retained process-local entries. The list is bounded by
++    /// its original 32-row ceiling; it cannot recover a capability from cold JSON.
++    pub fn retained_sources(&self) -> Result<Vec<NativeLocalSourceV1>> {
++        let residents = self.0.residents.lock().map_err(|_| "local source owner poisoned")?;
++        Ok(residents.entries.values().map(|entry| NativeLocalSourceV1 {
++            owner: Arc::clone(&self.0), entry: Arc::clone(entry),
++        }).collect())
++    }
++
++    pub(in crate::native_app_server) fn reserve(&self, owner: &AgentId)
++        -> Result<LocalSourceReservation> {
++        if self.owner_agent_id() != owner {
++            return Err("local persistence writer differs from the actual Native owner".into());
++        }
++        let mut residents = self.0.residents.lock().map_err(|_| "local source owner poisoned")?;
++        if residents.entries.len() + residents.reserved >= self.0.maximum_resident {
++            return Err("local source resident capacity exhausted; unknown identities are retained".into());
++        }
++        residents.reserved += 1;
++        Ok(LocalSourceReservation { owner: Arc::clone(&self.0), active: true })
++    }
+ 
+     /// Freeze complete actual material and the recording clock before any await.
+     /// Repeated staging of this same physical observation returns the same entry.
+     pub fn stage(&self, join: NativeLocalStateTeacherJoinV1) -> Result<NativeLocalSourceV1> {
++        self.stage_origin(StageOrigin::Join(join), StageAdmission::Direct)
++    }
++
++    fn stage_origin(&self, origin: StageOrigin, admission: StageAdmission<'_>)
++        -> Result<NativeLocalSourceV1> {
++        let (join, native_outcome) = match origin {
++            StageOrigin::Join(join) => (join, None),
++            StageOrigin::Settled(native) => {
++                let join = native.join().ok_or("settled Native outcome has no private join")?.clone();
++                if native.status != NativeLocalLabelStatusV1::Joined
++                    || serde_json::to_vec(&native.output)?.as_slice() != join.observation().output_payload()
++                { return Err("retained Native result differs from its original private observation".into()); }
++                (join, Some(native))
++            }
++        };
+         if self.owner_agent_id() != join.observation().owner() {
+             return Err("local source writer differs from the actual observation owner".into());
+         }
+         let material = document::material(&join)?;
+-        let mut entries = self.0.entries.lock().map_err(|_| "local source owner poisoned")?;
+-        if let Some(entry) = entries.get(&material.row_id) {
++        let mut residents = self.0.residents.lock().map_err(|_| "local source owner poisoned")?;
++        if let StageAdmission::Reserved(active) = &admission {
++            if !**active || residents.reserved == 0 {
++                return Err("local source reservation is not active".into());
++            }
++        }
++        if let Some(entry) = residents.entries.get(&material.row_id).cloned() {
+             if entry.document.content != material.content || entry.join.digest() != join.digest() {
+                 return Err("same physical teacher identity has different source material".into());
+             }
+-            return Ok(NativeLocalSourceV1 { owner: Arc::clone(&self.0), entry: Arc::clone(entry) });
+-        }
+-        if entries.len() >= self.0.maximum_resident {
++            if let Some(native) = native_outcome {
++                let mut state = entry.state.lock().map_err(|_| "local source state poisoned")?;
++                if let Some(known) = &state.native_outcome {
++                    if known.join().map(NativeLocalStateTeacherJoinV1::digest) != Some(join.digest())
++                        || known.status != native.status || known.close != native.close
++                        || serde_json::to_vec(&known.output)? != serde_json::to_vec(&native.output)?
++                    { return Err("physical source already retains a different settled Native result".into()); }
++                } else {
++                    state.native_outcome = Some(native);
++                }
++            }
++            if let StageAdmission::Reserved(active) = admission {
++                residents.reserved -= 1;
++                *active = false;
++            }
++            return Ok(NativeLocalSourceV1 { owner: Arc::clone(&self.0), entry });
++        }
++        if matches!(&admission, StageAdmission::Direct)
++            && residents.entries.len() + residents.reserved >= self.0.maximum_resident {
+             return Err("local source resident capacity exhausted; unknown identities are retained".into());
+         }
+         let recorded_at = i64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs())?;
+@@ -136,9 +219,38 @@
+             },
+         };
+         let entry = Arc::new(Entry { join, document: material, source, memory,
+-            facts: KgFactSetDraft::default(), state: Mutex::new(Submission::default()) });
+-        entries.insert(entry.document.row_id, Arc::clone(&entry));
++            facts: KgFactSetDraft::default(), state: Mutex::new(Submission {
++                native_outcome, ..Submission::default()
++            }) });
++        residents.entries.insert(entry.document.row_id, Arc::clone(&entry));
++        if let StageAdmission::Reserved(active) = admission {
++            residents.reserved -= 1;
++            *active = false;
++        }
+         Ok(NativeLocalSourceV1 { owner: Arc::clone(&self.0), entry })
++    }
++}
++
++impl LocalSourceReservation {
++    pub(in crate::native_app_server) fn stage(mut self, outcome: Arc<NativeLocalLabelRunOutputV1>)
++        -> Result<NativeLocalSourceV1> {
++        NativeLocalSourceOwnerV1(Arc::clone(&self.owner))
++            .stage_origin(StageOrigin::Settled(outcome), StageAdmission::Reserved(&mut self.active))
++    }
++}
++
++impl Drop for LocalSourceReservation {
++    fn drop(&mut self) {
++        if self.active {
++            if let Ok(mut residents) = self.owner.residents.lock() {
++                // Every active reservation contributes exactly one count. A
++                // poisoned owner remains unavailable rather than evicting data.
++                if let Some(remaining) = residents.reserved.checked_sub(1) {
++                    residents.reserved = remaining;
++                    self.active = false;
++                }
++            }
++        }
+     }
+ }
+ 
+@@ -146,6 +258,24 @@
+     pub fn row_id(&self) -> Digest32 { self.entry.document.row_id }
+     pub fn document_sha256(&self) -> &Sha256Digest { &self.entry.document.content_sha256 }
+     pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++
++    /// The original completed Native result retained before a persistence await.
++    /// Direct stage(join) entries have none until the real E1 caller attaches it.
++    pub fn native_outcome(&self) -> Result<Option<Arc<NativeLocalLabelRunOutputV1>>> {
++        Ok(self.entry.state.lock().map_err(|_| "local source state poisoned")?.native_outcome.clone())
++    }
++
++    pub(in crate::native_app_server) fn persistence_readback(&self)
++        -> Result<(NativeLocalSourcePhaseV1, Option<NativeLocalStoredSourceV1>)> {
++        let state = self.entry.state.lock().map_err(|_| "local source state poisoned")?;
++        let committed = state.acknowledgement.as_ref().map(|acknowledgement| NativeLocalStoredSourceV1 {
++            live: self.clone(), acknowledgement: acknowledgement.clone(),
++        });
++        let phase = if committed.is_some() { NativeLocalSourcePhaseV1::CommitObserved }
++            else if state.submitted { NativeLocalSourcePhaseV1::SubmittedUnknown }
++            else { NativeLocalSourcePhaseV1::Prepared };
++        Ok((phase, committed))
++    }
+ 
+     pub fn phase(&self) -> Result<NativeLocalSourcePhaseV1> {
+         let state = self.entry.state.lock().map_err(|_| "local source state poisoned")?;
+--- a/codex-rs/hepta-infer-worker-host/src/native_local_memory_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_memory_tests.rs
+@@ -25,6 +25,8 @@
+ 
+ #[path = "native_local_training_tests.rs"]
+ mod training;
++#[path = "native_local_source_persistence_tests.rs"]
++pub(super) mod persistence;
+ 
+ pub(super) async fn exercise_distinct_training(joins: &[NativeLocalStateTeacherJoinV1]) -> Result<()> {
+     training::positive(joins).await
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_source_persistence.rs
+@@ -0,0 +1,155 @@
++//! Explicit real teacher settlement -> same sealed SourceOwner persistence.
++//! This does not install a production writer in the CLI or issue source/model use.
++
++use std::sync::Arc;
++use std::time::Duration;
++
++use codex_hepta_agentd::LocalLabelSourceV1;
++use codex_hepta_infer_core::durable_control::DurableInferenceControl;
++use tokio_util::sync::CancellationToken;
++
++use super::AppServerModelDriver;
++use super::NativeAdmission;
++use super::NativeLocalLabelRunOutputV1;
++use super::NativeLocalSourceOwnerV1;
++use super::NativeLocalSourcePhaseV1;
++use super::NativeLocalSourceV1;
++use super::NativeLocalStoredSourceV1;
++use super::Result;
++
++/// Explicit embedding configuration. The existing SourceOwner already contains
++/// its real sealed writer. No constructor here mints authority or opens a store.
++#[derive(Clone)]
++pub struct NativeLocalSourcePersistenceV1 {
++    owner: NativeLocalSourceOwnerV1,
++    write_timeout: Duration,
++    #[cfg(test)]
++    after_prepare: Option<Arc<AfterPreparePause>>,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub enum NativeLocalPersistenceInterruptionV1 {
++    Cancelled,
++    TimedOut,
++    Rejected { reason: String },
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub enum NativeLocalPersistenceStatusV1 {
++    NoFreshJoin,
++    StagingRejected { reason: String },
++    CommitObserved,
++    Interrupted {
++        phase: Option<NativeLocalSourcePhaseV1>,
++        reason: NativeLocalPersistenceInterruptionV1,
++    },
++}
++
++/// The original teacher outcome is independent of the subsequent write result.
++/// Dropping this wrapper cannot remove its staged source from the supplied owner.
++pub struct NativeLocalPersistedLabelRunV1 {
++    pub native: Arc<NativeLocalLabelRunOutputV1>,
++    pub status: NativeLocalPersistenceStatusV1,
++    source: Option<NativeLocalSourceV1>,
++    committed: Option<NativeLocalStoredSourceV1>,
++}
++impl NativeLocalPersistedLabelRunV1 {
++    pub fn source(&self) -> Option<&NativeLocalSourceV1> { self.source.as_ref() }
++    pub fn committed(&self) -> Option<&NativeLocalStoredSourceV1> { self.committed.as_ref() }
++}
++
++impl NativeLocalSourcePersistenceV1 {
++    /// Independent cooperative write deadline, not the Native inference timeout.
++    pub fn new(owner: NativeLocalSourceOwnerV1, write_timeout: Duration) -> Result<Self> {
++        if write_timeout.is_zero() || write_timeout > Duration::from_secs(60) {
++            return Err("local source write timeout must be within (0, 60s]".into());
++        }
++        Ok(Self { owner, write_timeout, #[cfg(test)] after_prepare: None })
++    }
++
++    pub fn source_owner(&self) -> &NativeLocalSourceOwnerV1 { &self.owner }
++
++    async fn write(&self, source: &NativeLocalSourceV1, cancellation: &CancellationToken)
++        -> (NativeLocalPersistenceStatusV1, Option<NativeLocalStoredSourceV1>) {
++        let operation = async {
++            source.prepare().await?;
++            #[cfg(test)]
++            if let Some(pause) = &self.after_prepare {
++                pause.entered.notify_one();
++                pause.release.notified().await;
++            }
++            source.save().await
++        };
++        let reason = tokio::select! {
++            biased;
++            _ = cancellation.cancelled() => NativeLocalPersistenceInterruptionV1::Cancelled,
++            value = tokio::time::timeout(self.write_timeout, operation) => match value {
++                Ok(Ok(committed)) => return (NativeLocalPersistenceStatusV1::CommitObserved, Some(committed)),
++                Ok(Err(error)) => NativeLocalPersistenceInterruptionV1::Rejected { reason: bounded(error.to_string()) },
++                Err(_) => NativeLocalPersistenceInterruptionV1::TimedOut,
++            },
++        };
++        // A concurrently observed commit wins over a cancellation/deadline
++        // label. Phase and ACK are read together under the original entry lock.
++        match source.persistence_readback() {
++            Ok((_, Some(committed))) => (NativeLocalPersistenceStatusV1::CommitObserved, Some(committed)),
++            Ok((phase, None)) => (NativeLocalPersistenceStatusV1::Interrupted { phase: Some(phase), reason }, None),
++            Err(_) => (NativeLocalPersistenceStatusV1::Interrupted { phase: None, reason }, None),
++        }
++    }
++
++    pub(super) async fn persist_staged(&self, native: Arc<NativeLocalLabelRunOutputV1>,
++        source: NativeLocalSourceV1,
++        cancellation: &CancellationToken) -> NativeLocalPersistedLabelRunV1 {
++        // The Entry now owns this exact Arc before the first persistence await.
++        let (status, committed) = self.write(&source, cancellation).await;
++        NativeLocalPersistedLabelRunV1 { native, status, source: Some(source), committed }
++    }
++}
++
++impl AppServerModelDriver {
++    /// Opt in with an actual same-owner writer. The default CLI and original
++    /// run_local_state_label remain unchanged and do not acquire this capability.
++    pub async fn run_local_state_label_and_save(&self, control: &mut DurableInferenceControl,
++        admission: NativeAdmission, source: LocalLabelSourceV1,
++        persistence: &NativeLocalSourcePersistenceV1, cancellation: &CancellationToken)
++        -> Result<NativeLocalPersistedLabelRunV1> {
++        let reservation = persistence.owner.reserve(&self.config.agent_id)?;
++        let native = Arc::new(self.run_local_state_label(control, admission, source, cancellation).await?);
++        if native.join().is_none() {
++            return Ok(NativeLocalPersistedLabelRunV1 {
++                native, status: NativeLocalPersistenceStatusV1::NoFreshJoin,
++                source: None, committed: None,
++            });
++        }
++        let staged = match reservation.stage(Arc::clone(&native)) {
++            Ok(source) => source,
++            Err(error) => return Ok(NativeLocalPersistedLabelRunV1 {
++                native, status: NativeLocalPersistenceStatusV1::StagingRejected { reason: bounded(error.to_string()) },
++                source: None, committed: None,
++            }),
++        };
++        Ok(persistence.persist_staged(native, staged, cancellation).await)
++    }
++}
++
++fn bounded(reason: String) -> String { reason.chars().take(512).collect() }
++
++#[cfg(test)]
++pub(super) struct AfterPreparePause {
++    pub(super) entered: tokio::sync::Notify,
++    release: tokio::sync::Notify,
++}
++#[cfg(test)]
++impl AfterPreparePause {
++    pub(super) fn new() -> Arc<Self> {
++        Arc::new(Self { entered: tokio::sync::Notify::new(), release: tokio::sync::Notify::new() })
++    }
++}
++#[cfg(test)]
++impl NativeLocalSourcePersistenceV1 {
++    pub(super) fn with_after_prepare_pause(mut self, pause: Arc<AfterPreparePause>) -> Self {
++        self.after_prepare = Some(pause);
++        self
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_source_persistence_tests.rs
+@@ -0,0 +1,132 @@
++//! Uses the existing two real teacher outcomes. No extra provider/tool call,
++//! decoded join, synthetic writer, or production issuer is introduced here.
++
++use super::*;
++use crate::native_app_server::local_source_persistence::AfterPreparePause;
++use pretty_assertions::assert_eq;
++use std::time::Duration;
++use tokio::time::timeout;
++use tokio_util::sync::CancellationToken;
++
++pub(crate) struct PersistenceFixture {
++    memory: Fixture,
++    owner: NativeLocalSourceOwnerV1,
++    persistence: NativeLocalSourcePersistenceV1,
++}
++
++impl PersistenceFixture {
++    pub(crate) async fn new(agent: &AgentId) -> Result<Self> {
++        let memory = Fixture::new(agent).await?;
++        let owner = NativeLocalSourceOwnerV1::new(Arc::clone(&memory.capability), 2)?;
++        let persistence = NativeLocalSourcePersistenceV1::new(owner.clone(), Duration::from_secs(5))?;
++        Ok(Self { memory, owner, persistence })
++    }
++
++    pub(crate) fn configuration(&self) -> &NativeLocalSourcePersistenceV1 { &self.persistence }
++
++    pub(crate) async fn committed(&self, run: &NativeLocalPersistedLabelRunV1, count: usize) -> Result<()> {
++        assert_eq!(run.status, NativeLocalPersistenceStatusV1::CommitObserved);
++        assert!(run.native.output.succeeded());
++        let source = run.source().ok_or("persisting driver omitted original source")?;
++        let saved = run.committed().ok_or("persisting driver omitted original ACK")?;
++        assert_eq!(source.phase()?, NativeLocalSourcePhaseV1::CommitObserved);
++        assert_eq!(self.owner.retained_sources()?.len(), count);
++        assert!(Arc::ptr_eq(&source.native_outcome()?.ok_or("original Native Arc was not retained")?, &run.native));
++        assert_eq!(source.query().await?.ok_or("missing actual Memory commit")?.acknowledgement(), saved.acknowledgement());
++        let actual = self.memory.admin.latest_memory(&self.memory.access, &saved.acknowledgement().memory.memory_id).await?;
++        assert_eq!(&actual.content_sha256, saved.document_sha256());
++        let document: serde_json::Value = serde_json::from_str(&actual.content)?;
++        let finite: serde_json::Value = serde_json::from_str(document["complete_finite_teacher_document_json"]
++            .as_str().ok_or("missing original finite document")?)?;
++        assert_eq!(finite["output_json"], serde_json::to_string(&run.native.output)?);
++        assert_eq!(document["teacher_action_id"], run.native.join().ok_or("missing actual join")?.action_id().as_str());
++        let before = self.memory.writer.recovery_anchor().await?;
++        let cancelled = CancellationToken::new();
++        cancelled.cancel();
++        let observed = self.persistence.persist_staged(Arc::clone(&run.native), source.clone(), &cancelled).await;
++        // Cancellation is already ready, but the same locked entry contains a
++        // real ACK. It must not be relabeled Prepared or SubmittedUnknown.
++        assert_eq!(observed.status, NativeLocalPersistenceStatusV1::CommitObserved);
++        assert_eq!(observed.committed().ok_or("cancel hid existing commit")?.acknowledgement(), saved.acknowledgement());
++        assert_eq!(self.memory.writer.recovery_anchor().await?, before);
++        Ok(())
++    }
++
++    pub(crate) async fn retained_and_drop_boundaries(&self,
++        natives: &[Arc<NativeLocalLabelRunOutputV1>]) -> Result<()> {
++        assert_eq!(natives.len(), 2);
++        let retained = self.owner.retained_sources()?;
++        assert_eq!(retained.len(), 2);
++        for native in natives {
++            assert!(retained.iter().any(|entry| entry.native_outcome().ok().flatten()
++                .is_some_and(|known| Arc::ptr_eq(&known, native))));
++        }
++        let bounded = NativeLocalSourceOwnerV1::new(Arc::clone(&self.memory.capability), 2)?;
++        let first = bounded.reserve(self.memory.capability.owner_agent_id())?;
++        let second = bounded.reserve(self.memory.capability.owner_agent_id())?;
++        let join0 = natives[0].join().ok_or("missing first actual join")?.clone();
++        let join1 = natives[1].join().ok_or("missing second actual join")?.clone();
++        assert!(bounded.stage(join0.clone()).is_err());
++        drop(first);
++        let explicit = bounded.stage(join0.clone())?;
++        assert!(explicit.native_outcome()?.is_none());
++        assert!(bounded.stage(join1.clone()).is_err());
++        let attached = second.stage(Arc::clone(&natives[0]))?;
++        assert_eq!(attached.row_id(), explicit.row_id());
++        assert!(Arc::ptr_eq(&explicit.native_outcome()?.ok_or("old entry did not retain Native")?, &natives[0]));
++        let repeated = bounded.reserve(self.memory.capability.owner_agent_id())?.stage(Arc::clone(&natives[0]))?;
++        assert_eq!(repeated.row_id(), explicit.row_id());
++        assert!(Arc::ptr_eq(&repeated.native_outcome()?.ok_or("repeated entry lost original Arc")?, &natives[0]));
++        bounded.reserve(self.memory.capability.owner_agent_id())?.stage(Arc::clone(&natives[1]))?;
++        assert!(bounded.reserve(self.memory.capability.owner_agent_id()).is_err());
++        assert_eq!(bounded.stage(join0)?.row_id(), explicit.row_id());
++        assert_eq!(bounded.retained_sources()?.len(), 2);
++
++        // A separate actual Memory store isolates this write lifecycle from
++        // the two successful writes and the old D-c training fixture.
++        let interrupted = Fixture::new(natives[0].join().ok_or("missing real observation")?.observation().owner()).await?;
++        let owner = NativeLocalSourceOwnerV1::new(Arc::clone(&interrupted.capability), 1)?;
++        let source = owner.reserve(interrupted.capability.owner_agent_id())?.stage(Arc::clone(&natives[0]))?;
++        let row = source.row_id();
++        let pause = AfterPreparePause::new();
++        let policy = NativeLocalSourcePersistenceV1::new(owner.clone(), Duration::from_secs(5))?;
++        let paused = policy.clone().with_after_prepare_pause(Arc::clone(&pause));
++        let cancellation = CancellationToken::new();
++        let mut future = Box::pin(paused.persist_staged(Arc::clone(&natives[0]), source, &cancellation));
++        timeout(Duration::from_secs(5), async {
++            tokio::select! {
++                _ = pause.entered.notified() => Ok(()),
++                _ = &mut future => Err("save did not pause after real preparation"),
++            }
++        }).await??;
++        drop(future);
++        // The future and its source argument are gone. Only owner entries can
++        // return this exact original live handle and completed Native result.
++        let source = owner.retained_sources()?.into_iter().find(|entry| entry.row_id() == row)
++            .ok_or("dropped persistence future lost original source")?;
++        assert!(Arc::ptr_eq(&source.native_outcome()?.ok_or("dropped future lost Native")?, &natives[0]));
++        assert_eq!(source.phase()?, NativeLocalSourcePhaseV1::Prepared);
++        let query = source.prepare().await?;
++        let before = interrupted.writer.recovery_anchor().await?;
++        interrupted.revoked.store(true, Ordering::SeqCst);
++        // No save had run before the pause. This is the first real write call;
++        // the actual sealed verifier now rejects it after the Submitted cut.
++        let failed = policy.persist_staged(Arc::clone(&natives[0]), source.clone(), &CancellationToken::new()).await;
++        assert!(matches!(&failed.status, NativeLocalPersistenceStatusV1::Interrupted {
++            phase: Some(NativeLocalSourcePhaseV1::SubmittedUnknown),
++            reason: NativeLocalPersistenceInterruptionV1::Rejected { .. },
++        }));
++        assert!(Arc::ptr_eq(&failed.native, &natives[0]));
++        assert!(failed.native.output.succeeded());
++        assert!(failed.committed().is_none());
++        interrupted.revoked.store(false, Ordering::SeqCst);
++        assert!(source.query().await?.is_none());
++        assert_eq!(source.phase()?, NativeLocalSourcePhaseV1::SubmittedUnknown);
++        assert!(source.save().await.is_err());
++        assert_eq!(source.prepare().await?, query);
++        assert_eq!(interrupted.writer.recovery_anchor().await?, before);
++        // This proves the prepare-await drop and real authority-error cuts,
++        // not a crash or a transaction that committed after cancellation.
++        Ok(())
++    }
++}
+--- a/codex-rs/hepta-infer-worker-host/src/native_local_training_transport_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_training_transport_tests.rs
+@@ -124,12 +124,25 @@
+         agentd_socket: host.control_socket().to_path_buf(), agent_id: host.agent_id().clone(),
+         generation: 1, model: MODEL.into(), timeout: Duration::from_secs(20),
+     })?.with_turn_start_authorizer(Arc::new(authorizer));
++    let persistence = memory_tests::persistence::PersistenceFixture::new(host.agent_id()).await?;
++    let foreign_writer = memory_tests::persistence::PersistenceFixture::new(
++        &codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c47")?,
++    ).await?;
+     let journal_path = temporary.path().join("native.journal");
+     let mut durable = DurableInferenceControl::open(&journal_path, 8)
+         .map_err(|e| format!("open actual local-fit native journal: {e}"))?;
+     let mut joins = Vec::new();
++    let mut native_outcomes = Vec::new();
+     for (case, preferred) in [LocalCellFileV1::Primary, LocalCellFileV1::Backup].into_iter().enumerate() {
+         let source = observed_preferred_source(&owner, &mut client, &health.workspace, &parent, case, preferred).await?;
++        if case == 0 {
++            let refused = "local-fit-foreign-writer";
++            assert!(driver.run_local_state_label_and_save(&mut durable,
++                NativeAdmission { request_id: refused.into(), maximum_in_flight: 1 },
++                source.clone(), foreign_writer.configuration(), &CancellationToken::new(),
++            ).await.is_err());
++            assert!(durable.native_record(refused).is_none());
++        }
+         let before = server.received_requests().await.ok_or("mock requests unavailable")?;
+         assert_eq!(before.iter().filter(|r| r.url.path().ends_with("/responses")).count(), case);
+         let response_id = format!("local-fit-response-{case}");
+@@ -144,10 +157,13 @@
+             responses::ev_output_text_delta(&answer), item, responses::ev_completed(&response_id),
+         ])).await;
+         let request_id = format!("actual-local-fit-teacher-{case}");
+-        let result = driver.run_local_state_label(&mut durable,
++        let persisted = driver.run_local_state_label_and_save(&mut durable,
+             NativeAdmission { request_id: request_id.clone(), maximum_in_flight: 1 },
+-            source.clone(), &CancellationToken::new(),
++            source.clone(), persistence.configuration(), &CancellationToken::new(),
+         ).await?;
++        persistence.committed(&persisted, case + 1).await?;
++        let result = Arc::clone(&persisted.native);
++        drop(persisted);
+         assert!(result.output.succeeded() && result.output.terminal_observed);
+         assert_eq!(result.status, NativeLocalLabelStatusV1::Joined);
+         assert_eq!(result.close, NativeLocalLabelCloseV1::Closed);
+@@ -174,9 +190,11 @@
+         assert_eq!(record.observation.as_ref(), Some(&result.output));
+         assert_eq!(join.authority(), AuthorityPosture::DENY_ALL);
+         joins.push(join.clone());
++        native_outcomes.push(result);
+         assert_eq!(owner.read_local_state_label(&source).await?.phase(), LocalCellLabelPhaseV1::Closed);
+     }
+     assert_ne!(joins[0].pre_target().batch().input_digest(), joins[1].pre_target().batch().input_digest());
++    persistence.retained_and_drop_boundaries(&native_outcomes).await?;
+     memory_tests::exercise_distinct_training(&joins).await?;
+     assert_eq!(parent.to_bytes()?, parent_bytes, "a candidate never replaces the selected live parent");
+     let requests = server.received_requests().await.ok_or("mock requests unavailable")?;

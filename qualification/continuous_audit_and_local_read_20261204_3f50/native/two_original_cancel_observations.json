@@ -1,0 +1,106 @@
+{
+  "ACTUAL_CANCEL_READBACK.json": {
+    "FENCE_CANCEL_REQUEST.json": {
+      "grace_seconds": 5,
+      "host": "desktop",
+      "job_id": "1a24408283e-e37d-cda2"
+    },
+    "FENCE_CANCEL_RESPONSE.json": {
+      "content": [
+        {
+          "text": "{\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"job_id\": \"1a24408283e-e37d-cda2\",\n  \"outcome\": \"unknown\",\n  \"reconcile_via\": \"process_status\",\n  \"result\": \"cancel_unknown\",\n  \"status_authoritative\": false,\n  \"termination_confirmed\": false\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    },
+    "SOURCE_CANCEL_REQUEST.json": {
+      "grace_seconds": 5,
+      "host": "desktop",
+      "job_id": "1a24401c64b-e37d-cd2f"
+    },
+    "SOURCE_CANCEL_RESPONSE.json": {
+      "content": [
+        {
+          "text": "{\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"job_id\": \"1a24401c64b-e37d-cd2f\",\n  \"outcome\": \"unknown\",\n  \"reconcile_via\": \"process_status\",\n  \"result\": \"cancel_unknown\",\n  \"status_authoritative\": false,\n  \"termination_confirmed\": false\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    },
+    "conclusion": {
+      "cancellation_confirmed": false,
+      "fence_job": "UNKNOWN",
+      "new_launch_or_source_write": false,
+      "reason": "both official runtime cancellation calls returned missing original private-job metadata",
+      "source_fence_confirmed": false,
+      "source_job": "UNKNOWN"
+    }
+  },
+  "FENCE_CANCEL_REQUEST.json": {
+    "grace_seconds": 5,
+    "host": "desktop",
+    "job_id": "1a24408283e-e37d-cda2"
+  },
+  "FENCE_CANCEL_RESPONSE.json": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"job_id\": \"1a24408283e-e37d-cda2\",\n  \"outcome\": \"unknown\",\n  \"reconcile_via\": \"process_status\",\n  \"result\": \"cancel_unknown\",\n  \"status_authoritative\": false,\n  \"termination_confirmed\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "FENCE_POST_CANCEL_STATUS.json": {
+    "content": [
+      {
+        "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a24408283e-e37d-cda2'",
+        "type": "text"
+      }
+    ],
+    "isError": true,
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    }
+  },
+  "SOURCE_CANCEL_REQUEST.json": {
+    "grace_seconds": 5,
+    "host": "desktop",
+    "job_id": "1a24401c64b-e37d-cd2f"
+  },
+  "SOURCE_CANCEL_RESPONSE.json": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"job_id\": \"1a24401c64b-e37d-cd2f\",\n  \"outcome\": \"unknown\",\n  \"reconcile_via\": \"process_status\",\n  \"result\": \"cancel_unknown\",\n  \"status_authoritative\": false,\n  \"termination_confirmed\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "SOURCE_POST_CANCEL_STATUS.json": {
+    "content": [
+      {
+        "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a24401c64b-e37d-cd2f'",
+        "type": "text"
+      }
+    ],
+    "isError": true,
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    }
+  },
+  "conclusion": {
+    "cancel_response_facts": "both returned cancel_unknown, audit_recorded true, status_authoritative false, termination_confirmed false; no reason code",
+    "cancellation_confirmed": false,
+    "fence_job": "UNKNOWN",
+    "local_reader_correction": "V1 combined explanation inferred missing metadata as cause of cancellation; raw cancel response did not state cause. V1 retained; this V2 reports only distinct actual responses.",
+    "new_launch_or_source_write": false,
+    "source_fence_confirmed": false,
+    "source_job": "UNKNOWN",
+    "subsequent_status_facts": "both original private job directories still FileNotFoundError"
+  }
+}

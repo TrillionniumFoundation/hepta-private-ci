@@ -1,0 +1,104 @@
+{
+  "schema": "independent-onehot-B3-B4-closure-v1",
+  "status": "SOURCE_LEVEL_CLOSED_PENDING_ORIGINAL_NATIVE_GATES",
+  "finding": {
+    "id": "IDENTITY64-01",
+    "original_B1_B2": "OPEN_UNCHANGED",
+    "new_B4": "SOURCE_LEVEL_CLOSED"
+  },
+  "body": {
+    "path": "B3_B4_CLOSURE.zh-CN.md",
+    "size": 10353,
+    "sha256": "dc96fe83f18a6f3b22a77f7e2f38d72eef79bab9aa0458475d06531815f90428"
+  },
+  "source_readback": {
+    "path": "B3_B4_SOURCE_READBACK.json",
+    "size": 12926,
+    "sha256": "1271e795df966deed90fc37c8d893eb6cf0737dbfd79516d37f123ba7971a24f"
+  },
+  "cuts": [
+    {
+      "name": "stage-b3-tests-prefmt-v1",
+      "root": "/tmp/hepta-native-followup-3f50/local-read-onehot-owner-source-v1/stage-b3-tests-prefmt-v1",
+      "manifest": {
+        "size": 3027,
+        "sha256": "2684107b17381e29e527829c1a7d577f9db00503aa80d653979d4df707b6ce8a",
+        "git_blob": "03d214dba7cc82c62f33cc437a6c5e15ec24c89b"
+      },
+      "patch": {
+        "size": 20808,
+        "sha256": "923de86d002eaec124cf963b6c18b84555bfc54054e2d61d1f7c523f204049af",
+        "git_blob": "bcccd549b8ca689adb42abfb58332d94ea4871f9"
+      },
+      "added": 375,
+      "removed": 0
+    },
+    {
+      "name": "stage-b4-input-binding-prefmt-v1",
+      "root": "/tmp/hepta-native-followup-3f50/local-read-onehot-owner-source-v1/stage-b4-input-binding-prefmt-v1",
+      "manifest": {
+        "size": 3428,
+        "sha256": "fe7f10fc9300305777abf4f276232be9adb317b32bc2ab8e0a19cf6987000546",
+        "git_blob": "724e6f3bd0d5c81dea84745c6094028a27a0f127"
+      },
+      "patch": {
+        "size": 5669,
+        "sha256": "dfe9f63fdf40231710e3603fd89d2748cdac0165077f2dc283ee491ab87d1746",
+        "git_blob": "eaf8c65aea6cdde6f7f12b5e7c72e98272570147"
+      },
+      "added": 17,
+      "removed": 9
+    }
+  ],
+  "checked": [
+    "Canonical actual feature values -> exact input digest in numerical, live training, paired retention and cold material.",
+    "Original paired-retention input/feature/values equality binds both generations.",
+    "New plan digest explicitly commits canonical identity input interpretation.",
+    "Real generic SharedEncoderOwner nonidentity fixture; no private batch fabrication.",
+    "Canonical cold dataset input replacement updates outer bytes/hash/budget, preserving features.",
+    "Original journal writer/witness, authority rereads, Candidate/NoUpdate/error/Unknown and exact-key cold no-refit tests.",
+    "Old test bodies and original production policy paths retained; no generic-domain weakening.",
+    "Hash cost explicitly outside named onehot shape/product bins; no wall-time or RSS claim."
+  ],
+  "B3_new_test_definitions": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_training_onehot_tests.rs",
+      "name": "onehot_durable_candidate_has_distinct_intent_and_exact_original_cold_readback"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_training_onehot_tests.rs",
+      "name": "onehot_durable_no_update_and_failures_preserve_actual_attempt_not_success"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_training_onehot_tests.rs",
+      "name": "onehot_witnessed_cold_records_still_require_exact_cost_profile_gap_and_retention"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_training_onehot_tests.rs",
+      "name": "onehot_changed_original_authority_leaves_unknown_without_fit_or_cold_permit"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_training_onehot_tests.rs",
+      "name": "onehot_cold_material_refuses_changed_input_hash_for_identity_coordinates"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_update_onehot_tests.rs",
+      "name": "onehot_identity_profile_refuses_real_nonidentity_owner_in_all_live_entries"
+    }
+  ],
+  "test_status": "SOURCE_DECLARATIONS_ONLY_NOT_DISCOVERED_NOT_RUN",
+  "numeric5_plus_B1_2_plus_B3_6": 13,
+  "qualification": {
+    "formatter": "NOT_RUN",
+    "compiler": "NOT_RUN",
+    "project_tests": "NOT_RUN",
+    "models": "NOT_RUN"
+  },
+  "limitations": [
+    "No whole workspace compile or unobserved remote caller completeness claim.",
+    "Cold integer evidence does not rerun FP/retention or establish current authority/adoption.",
+    "The existing LocalRead export/Chain consumer remains Dual-only; OneHot cannot be relabelled as Dual.",
+    "Production bootstrap and issuer remain open; fixture administrator is explicit test-only authority."
+  ],
+  "own_verifier_first_failure_preserved": "B3_B4_VERIFIER_FIRST_FAILURE.json"
+}

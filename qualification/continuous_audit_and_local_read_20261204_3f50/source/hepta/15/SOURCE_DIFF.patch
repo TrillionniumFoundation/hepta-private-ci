@@ -1,0 +1,629 @@
+diff --git a/codex-rs/hepta-neuron/src/cell_head_onehot.rs b/codex-rs/hepta-neuron/src/cell_head_onehot.rs
+--- a/codex-rs/hepta-neuron/src/cell_head_onehot.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_onehot.rs
+@@ -74,18 +74,7 @@
+     let cost = CellHeadActionOnlyOneHotCostV1::for_rows(samples.len())?;
+     plan.budget.admit(cost)?;
+     let head = parent.head();
+-    if head.input_width() != WIDTH || head.action_width() != ACTIONS
+-        || head.encoder_digest() != local_read_state_feature_space_digest_v1()
+-        || head_scope.principal_digest.is_zero()
+-        || binding.spec.source_input_width != WIDTH
+-        || binding.spec.candidate_ids.len() != ACTIONS
+-        || binding.spec.candidate_ids.iter().zip(LOCAL_READ_STATE_ACTION_IDS_V1)
+-            .any(|(actual, expected)| actual.as_str() != expected)
+-        || binding.input_recipe().map_err(|_| CellHeadRidgeError::Binding)?
+-            != CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1
+-    {
+-        return Err(CellHeadRidgeError::Binding);
+-    }
++    validate_local_read_onehot_binding(binding, head_scope, parent)?;
+     let context_digest = supervision.context_digest(
+         binding, head_scope, parent, TargetChannels::ActionOnlyOneHot,
+     ).map_err(|_| CellHeadRidgeError::Binding)?;
+@@ -121,6 +110,44 @@
+     })
+ }
+ 
++/// Numeric content checks only, shared by the live proposal and durable input parser.
++pub(crate) fn validate_local_read_onehot_binding(
++    binding: &CellActionHeadBindingV1,
++    head_scope: &CellScopeV1,
++    parent: &CellHeadArtifactV1,
++) -> Result<(), CellHeadRidgeError> {
++    let head = parent.head();
++    if head.input_width() != WIDTH || head.action_width() != ACTIONS
++        || head.encoder_digest() != local_read_state_feature_space_digest_v1()
++        || head_scope.principal_digest.is_zero()
++        || binding.spec.source_input_width != WIDTH
++        || binding.spec.candidate_ids.len() != ACTIONS
++        || binding.spec.candidate_ids.iter().zip(LOCAL_READ_STATE_ACTION_IDS_V1)
++            .any(|(actual, expected)| actual.as_str() != expected)
++        || binding.input_recipe().map_err(|_| CellHeadRidgeError::Binding)?
++            != CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1
++    {
++        return Err(CellHeadRidgeError::Binding);
++    }
++    Ok(())
++}
++
++#[derive(Clone, Copy)]
++pub(crate) enum LocalReadOneHotRowKind { ObservedTraining, Retention }
++
++pub(crate) fn local_read_onehot_class(
++    features: &[i64], kind: LocalReadOneHotRowKind,
++) -> Result<usize, CellHeadRidgeError> {
++    if features.len() != WIDTH { return Err(CellHeadRidgeError::Binding); }
++    let mut selected = None;
++    for (column, value) in features.iter().enumerate() {
++        if *value == Q && selected.is_none() { selected = Some(column); }
++        else if *value != 0 { return Err(CellHeadRidgeError::Samples); }
++    }
++    let first = match kind { LocalReadOneHotRowKind::ObservedTraining => 2, LocalReadOneHotRowKind::Retention => 0 };
++    selected.filter(|c| (first..=17).contains(c)).ok_or(CellHeadRidgeError::Samples)
++}
++
+ /// Return before allocating the original dense moment/certificate arrays.
+ fn propose(
+     head: &CellHeadV1,
+@@ -131,15 +158,8 @@
+     let mut counts = [0_u64; WIDTH];
+     let mut targets = [[0_u64; ACTIONS]; WIDTH];
+     for sample in samples {
+-        let mut selected = None;
+-        let features = sample.features.feature_vector_q24();
+-        if features.len() != WIDTH { return Err(CellHeadRidgeError::Binding); }
+-        for (column, value) in features.iter().enumerate() {
+-            if *value == Q && selected.is_none() { selected = Some(column); }
+-            else if *value != 0 { return Err(CellHeadRidgeError::Samples); }
+-        }
+-        let column = selected.filter(|c| (2..=17).contains(c))
+-            .ok_or(CellHeadRidgeError::Samples)?;
++        let column = local_read_onehot_class(sample.features.feature_vector_q24(),
++            LocalReadOneHotRowKind::ObservedTraining)?;
+         let action = sample.targets_q24.iter().position(|value| *value == Q)
+             .ok_or(CellHeadRidgeError::Samples)?;
+         counts[column] += 1;
+diff --git a/codex-rs/hepta-neuron/src/cell_head_onehot_types.rs b/codex-rs/hepta-neuron/src/cell_head_onehot_types.rs
+--- a/codex-rs/hepta-neuron/src/cell_head_onehot_types.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_onehot_types.rs
+@@ -70,7 +70,7 @@
+ }
+ 
+ impl CellHeadActionOnlyOneHotBudgetV1 {
+-    pub(super) fn admit(&self, c: CellHeadActionOnlyOneHotCostV1) -> Result<(), E> {
++    pub(crate) fn admit(&self, c: CellHeadActionOnlyOneHotCostV1) -> Result<(), E> {
+         if c.feature_values_checked > self.maximum_feature_values_checked
+             || c.proposal_product_terms > self.maximum_proposal_product_terms
+             || c.proposal_divisions > self.maximum_proposal_divisions
+diff --git a/codex-rs/hepta-neuron/src/cell_head_ridge.rs b/codex-rs/hepta-neuron/src/cell_head_ridge.rs
+--- a/codex-rs/hepta-neuron/src/cell_head_ridge.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_ridge.rs
+@@ -36,6 +36,9 @@
+ pub use onehot::CellHeadActionOnlyOneHotPlanV1;
+ pub use onehot::CellHeadActionOnlyOneHotReceiptV1;
+ pub use onehot::fit_cell_head_action_only_onehot;
++pub(crate) use onehot::LocalReadOneHotRowKind;
++pub(crate) use onehot::local_read_onehot_class;
++pub(crate) use onehot::validate_local_read_onehot_binding;
+ #[path = "cell_head_ridge_statistics.rs"]
+ mod statistics;
+ pub use dual::CELL_HEAD_ACTION_ONLY_DUAL_DATASET_V1;
+diff --git a/codex-rs/hepta-neuron/src/cell_head_update.rs b/codex-rs/hepta-neuron/src/cell_head_update.rs
+--- a/codex-rs/hepta-neuron/src/cell_head_update.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_update.rs
+@@ -21,6 +21,11 @@
+ #[path = "cell_head_update_dual.rs"]
+ pub(crate) mod dual;
+ pub use dual::CellHeadDualUpdatePlanV1;
++
++#[path = "cell_head_update_onehot.rs"]
++pub(crate) mod onehot;
++pub use onehot::CellHeadOneHotUpdatePlanV1;
++pub use onehot::CELL_HEAD_LOCAL_READ_ONEHOT_DATASET_V1;
+ 
+ #[path = "cell_head_update_data.rs"]
+ mod data;
+@@ -91,6 +96,7 @@
+     attempt: Option<CellHeadUpdateAttemptReceiptV1>,
+     artifact: Option<CellHeadArtifactV1>,
+     dual_fit: Option<crate::CellHeadActionOnlyDualFitV1>,
++    onehot_fit: Option<crate::CellHeadActionOnlyOneHotFitV1>,
+ }
+ 
+ impl CellHeadUpdateLearnerV1<'_> {
+@@ -110,8 +116,8 @@
+     pub fn trainable_parameters(&self) -> &[StableId] {
+         &self.parameters
+     }
+-    /// Legacy solver terms or dual proposal + reserved integer completion check,
+-    /// plus both retention heads' affine products. Separate dual receipt bins
++    /// Legacy solver terms or the selected proposal's reserved completion work,
++    /// plus both retention heads' affine products. Separate numerical receipt bins
+     /// remain authoritative; this sum is not a physical work meter. Excludes
+     /// construction, hashing, allocation and comparison overhead.
+     pub fn steps_bound(&self) -> u64 {
+@@ -126,6 +132,10 @@
+     /// retention or elapsed limits. It grants no artifact adoption or fresh use.
+     pub fn dual_fit_observation(&self) -> Option<&crate::CellHeadActionOnlyDualFitV1> {
+         self.dual_fit.as_ref()
++    }
++    /// Explicit numerical observation, never a source-use or update grant.
++    pub fn onehot_fit_observation(&self) -> Option<&crate::CellHeadActionOnlyOneHotFitV1> {
++        self.onehot_fit.as_ref()
+     }
+     pub fn candidate_artifact(&self) -> Option<&CellHeadArtifactV1> {
+         self.artifact.as_ref()
+@@ -251,6 +261,17 @@
+                 self.dual_fit = Some(fit);
+                 encoded
+             }
++            dual::PlanRef::OneHot(plan) => {
++                let (binding, supervision) = self.action_context.as_ref()
++                    .ok_or(CellExecutionError::InvalidInput)?;
++                let fit = crate::fit_cell_head_action_only_onehot(
++                    binding, supervision, &self.data.scope, self.parent,
++                    &plan.numerical, &self.data.training,
++                ).map_err(|_| CellExecutionError::InvalidInput)?;
++                let encoded = encode(fit.artifact());
++                self.onehot_fit = Some(fit);
++                encoded
++            }
+         }?;
+         let (retention_error, retention_delta) = self.plan.retention_limits();
+         let artifact = CellHeadArtifactV1::from_bytes(&encoded)
+diff --git a/codex-rs/hepta-neuron/src/cell_head_update_data.rs b/codex-rs/hepta-neuron/src/cell_head_update_data.rs
+--- a/codex-rs/hepta-neuron/src/cell_head_update_data.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_update_data.rs
+@@ -242,6 +242,7 @@
+             attempt: None,
+             artifact: None,
+             dual_fit: None,
++            onehot_fit: None,
+         })
+     }
+ }
+diff --git a/codex-rs/hepta-neuron/src/cell_head_update_dual.rs b/codex-rs/hepta-neuron/src/cell_head_update_dual.rs
+--- a/codex-rs/hepta-neuron/src/cell_head_update_dual.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_update_dual.rs
+@@ -97,6 +97,7 @@
+ pub(super) enum PlanRef<'a> {
+     Legacy(&'a CellHeadUpdatePlanV1),
+     Dual(&'a CellHeadDualUpdatePlanV1),
++    OneHot(&'a CellHeadOneHotUpdatePlanV1),
+ }
+ 
+ impl PlanRef<'_> {
+@@ -107,6 +108,10 @@
+                 p.maximum_retention_output_delta_q24,
+             ),
+             Self::Dual(p) => (
++                p.maximum_retention_error_increase_q48,
++                p.maximum_retention_output_delta_q24,
++            ),
++            Self::OneHot(p) => (
+                 p.maximum_retention_error_increase_q48,
+                 p.maximum_retention_output_delta_q24,
+             ),
+@@ -241,6 +246,7 @@
+             attempt: None,
+             artifact: None,
+             dual_fit: None,
++            onehot_fit: None,
+         })
+     }
+ }
+diff --git a/codex-rs/hepta-neuron/src/cell_head_update_onehot.rs b/codex-rs/hepta-neuron/src/cell_head_update_onehot.rs
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_update_onehot.rs
+@@ -0,0 +1,220 @@
++//! Explicit LocalRead numerical plan through the original learner/retention tail.
++
++use super::*;
++use crate::CellActionHeadBindingV1;
++use crate::CellHeadActionOnlyOneHotCostV1;
++use crate::CellHeadActionOnlyOneHotPlanV1;
++use crate::MAX_CELL_HEAD_Q24_V1;
++use crate::cell_head_ridge::LocalReadOneHotRowKind;
++use crate::cell_head_ridge::local_read_onehot_class;
++use crate::cell_head_ridge::validate_local_read_onehot_binding;
++use crate::cell_head_ridge::validate_samples_for_targets;
++
++pub const CELL_HEAD_LOCAL_READ_ONEHOT_DATASET_V1: &str =
++    "hepta.cell.local-read-onehot-exact-gap.update-dataset.v1";
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadOneHotUpdatePlanV1 {
++    pub numerical: CellHeadActionOnlyOneHotPlanV1,
++    pub maximum_completion_verification_products: u64,
++    /// Three material scans bound the explicit live completion path. A single
++    /// cold decode needs at most two. These are value inspections, not FLOPs.
++    pub maximum_completion_feature_values: u64,
++    pub maximum_retention_error_increase_q48: u128,
++    pub maximum_retention_output_delta_q24: u64,
++}
++
++pub(crate) type PlanWire = (u64, (u128, i32), i64, [u64; 7], u64, u64, u128, u64);
++
++impl CellHeadOneHotUpdatePlanV1 {
++    pub(crate) fn wire(&self) -> PlanWire {
++        let p = &self.numerical;
++        let b = &p.budget;
++        (p.ridge_q24, (p.maximum_gap.mantissa(), p.maximum_gap.binary_exponent()),
++            p.maximum_parameter_delta_q24,
++            [b.maximum_feature_values_checked, b.maximum_proposal_product_terms,
++                b.maximum_proposal_divisions, b.maximum_statistics_products,
++                b.maximum_certificate_products, b.maximum_bound_squares,
++                b.maximum_numerical_payload_bytes],
++            self.maximum_completion_verification_products,
++            self.maximum_completion_feature_values,
++            self.maximum_retention_error_increase_q48,
++            self.maximum_retention_output_delta_q24)
++    }
++
++    pub fn completion_feature_values_bound(training: usize, retention: usize)
++        -> Result<u64, CellExecutionError> {
++        CellHeadActionOnlyOneHotCostV1::for_rows(training)
++            .map_err(|_| CellExecutionError::InvalidInput)?;
++        if !(1..=256).contains(&retention) { return Err(CellExecutionError::InvalidInput); }
++        Ok(3 * 64 * (training + retention) as u64)
++    }
++
++    pub(crate) fn cost(&self, training: usize, retention: usize)
++        -> Result<CellHeadActionOnlyOneHotCostV1, CellExecutionError> {
++        self.numerical.validate().map_err(|_| CellExecutionError::InvalidInput)?;
++        if self.maximum_retention_output_delta_q24 > 2 * MAX_CELL_HEAD_Q24_V1 as u64 {
++            return Err(CellExecutionError::InvalidInput);
++        }
++        let c = CellHeadActionOnlyOneHotCostV1::for_rows(training)
++            .map_err(|_| CellExecutionError::InvalidInput)?;
++        self.numerical.budget.admit(c).map_err(|_| CellExecutionError::CapacityExceeded)?;
++        let checks = Self::completion_feature_values_bound(training, retention)?;
++        if verification_products(c) > self.maximum_completion_verification_products
++            || checks > self.maximum_completion_feature_values {
++            return Err(CellExecutionError::CapacityExceeded);
++        }
++        Ok(c)
++    }
++}
++
++pub(crate) fn verification_products(c: CellHeadActionOnlyOneHotCostV1) -> u64 {
++    c.statistics_products + c.certificate_products + c.bound_squares
++}
++
++/// Conservative named scalar bins, not an elapsed or physical instruction cap.
++/// Admission, encoder, permission and disk work remain outside this receipt.
++pub(crate) fn owner_bounds(c: CellHeadActionOnlyOneHotCostV1, retention: usize) -> (u64, u64) {
++    let completion_checks = 3 * (c.feature_values_checked + 64 * retention as u64);
++    (c.feature_values_checked + c.proposal_product_terms + c.proposal_divisions
++        + 2 * verification_products(c) + completion_checks + 640 * retention as u64,
++        524_288 + c.numerical_payload_bytes + 8 * 5 * 65)
++}
++
++impl<'a> CellHeadUpdateLearnerV1<'a> {
++    /// Real shared-owner rows, one exact LocalRead plan, and the ordinary retention
++    /// gate. The numerical recipe is required; legacy sparse bindings refuse.
++    /// This constructor has no source-use or model-update authorization power.
++    pub fn new_for_local_read_onehot(
++        binding: &CellActionHeadBindingV1,
++        supervision: &CellActionHeadTrainingSpecV1,
++        parent: &'a CellHeadArtifactV1,
++        data: &'a CellHeadUpdateDatasetV1,
++        plan: &'a CellHeadOneHotUpdatePlanV1,
++    ) -> Result<Self, CellExecutionError> {
++        let head = parent.head();
++        let cost = plan.cost(data.training.len(), data.retention.len())?;
++        validate_local_read_onehot_binding(binding, &data.scope, parent)
++            .map_err(|_| CellExecutionError::IncompatibleBundle)?;
++        if binding
++            .input_recipe()
++            .map_err(|_| CellExecutionError::IncompatibleBundle)?
++            != CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1
++            || data.scope.cell_id != *head.cell_id()
++            || data.scope.principal_digest.is_zero()
++            || [
++                data.source_frontier,
++                data.source_receipt_digest,
++                data.credit_profile_digest,
++            ]
++            .into_iter()
++            .any(Digest32::is_zero)
++            || data.retention.is_empty()
++            || data.retention.len() > 256
++        {
++            return Err(CellExecutionError::InvalidInput);
++        }
++        let context = supervision.context_digest(
++            binding,
++            &data.scope,
++            parent,
++            TargetChannels::ActionOnlyOneHot,
++        )?;
++        validate_samples_for_targets(head, &data.training, TargetChannels::ActionOnlyOneHot)
++            .map_err(|_| CellExecutionError::InvalidInput)?;
++        data::validate_retention(parent, data, TargetChannels::ActionOnlyOneHot)?;
++        for row in &data.training {
++            local_read_onehot_class(row.features.feature_vector_q24(), LocalReadOneHotRowKind::ObservedTraining)
++                .map_err(|_| CellExecutionError::InvalidInput)?;
++        }
++        for row in &data.retention {
++            // The original validator proved parent/candidate vectors equal.
++            local_read_onehot_class(row.parent_features.feature_vector_q24(), LocalReadOneHotRowKind::Retention)
++                .map_err(|_| CellExecutionError::InvalidInput)?;
++        }
++        let mut parameters = Vec::new();
++        for row in 0..head.action_width() {
++            for column in 0..head.input_width() {
++                parameters.push(
++                    StableId::new(format!("head:row:{row}:weight:{column}"))
++                        .map_err(|_| CellExecutionError::InvalidInput)?,
++                );
++            }
++            parameters.push(
++                StableId::new(format!("head:row:{row}:bias"))
++                    .map_err(|_| CellExecutionError::InvalidInput)?,
++            );
++        }
++        let training: Vec<_> = data
++            .training
++            .iter()
++            .map(|s| {
++                (
++                    s.row_id.into_array(),
++                    s.source_digest.into_array(),
++                    s.features.encoder_digest().into_array(),
++                    s.features.generation().get(),
++                    s.features.input_digest().into_array(),
++                    s.features.feature_digest().into_array(),
++                    s.features.feature_vector_q24(),
++                    &s.targets_q24,
++                )
++            })
++            .collect();
++        let retention: Vec<_> = data
++            .retention
++            .iter()
++            .map(|s| {
++                (
++                    s.row_id.into_array(),
++                    s.source_digest.into_array(),
++                    s.parent_features.encoder_digest().into_array(),
++                    [
++                        s.parent_features.generation().get(),
++                        s.candidate_features.generation().get(),
++                    ],
++                    s.parent_features.input_digest().into_array(),
++                    s.parent_features.feature_digest().into_array(),
++                    s.parent_features.feature_vector_q24(),
++                    &s.targets_q24,
++                )
++            })
++            .collect();
++        let bytes = serde_json::to_vec(&(
++            CELL_HEAD_LOCAL_READ_ONEHOT_DATASET_V1,
++            context.into_array(),
++            binding.spec.artifact_digest.into_array(),
++            data.scope.digest().into_array(),
++            data.source_frontier.into_array(),
++            data.source_receipt_digest.into_array(),
++            data.credit_profile_digest.into_array(),
++            plan.wire(),
++            training,
++            retention,
++        ))
++        .map_err(|_| CellExecutionError::InvalidInput)?;
++        if bytes.len() > 1_048_576 {
++            return Err(CellExecutionError::CapacityExceeded);
++        }
++        let (steps, working_bytes) = owner_bounds(cost, data.retention.len());
++        Ok(Self {
++            parent,
++            data,
++            plan: dual::PlanRef::OneHot(plan),
++            target_channels: TargetChannels::ActionOnlyOneHot,
++            statistics: None,
++            bundle: context,
++            dataset_digest: Digest32::of_bytes(&bytes),
++            dataset_bytes: bytes.len() as u64,
++            admission_material: bytes,
++            action_context: Some((binding.clone(), supervision.clone())),
++            parameters,
++            steps,
++            working_bytes,
++            attempt: None,
++            artifact: None,
++            dual_fit: None,
++            onehot_fit: None,
++        })
++    }
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_head_update_onehot_tests.rs b/codex-rs/hepta-neuron/src/cell_head_update_onehot_tests.rs
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_update_onehot_tests.rs
+@@ -0,0 +1,161 @@
++use super::*;
++use pretty_assertions::assert_eq;
++
++struct OneHotFixture {
++    original: Fixture,
++    binding: CellActionHeadBindingV1,
++    supervision: CellActionHeadTrainingSpecV1,
++    plan: CellHeadOneHotUpdatePlanV1,
++}
++
++impl OneHotFixture {
++    fn for_action(training_action: usize, prior: &[(usize, usize, i64)]) -> TestResult<Self> {
++        let mut original = Fixture::new()?;
++        let cell = original.data.scope.cell_id.clone();
++        let generation = original.parent.head().generation();
++        let encoder = local_read_state_feature_space_digest_v1();
++        let mut weights = vec![0; 5 * 64];
++        for &(action, column, value) in prior { weights[action * 64 + column] = value; }
++        let bias = vec![0; 5];
++        let digest = canonical_cell_head_digest_v1(
++            &cell, generation, encoder, /*input_width*/ 64, /*action_width*/ 3,
++            &weights, &bias, /*abstain_threshold_q24*/ Q,
++        );
++        original.parent = CellHeadArtifactV1::from_head(CellHeadV1::new(
++            cell, generation, encoder, digest, /*input_width*/ 64, /*action_width*/ 3,
++            weights, bias, /*abstain_threshold_q24*/ Q,
++        )?);
++        let head = original.parent.head();
++        let mut train = vec![0; 64]; train[2] = Q;
++        let mut retained = vec![0; 64]; retained[3] = Q;
++        let mut target = vec![0; 3]; target[training_action] = Q;
++        original.data.training = vec![CellHeadFitSampleV1 {
++            row_id: d("explicit-onehot-training-row"),
++            source_digest: d("explicit-onehot-training-source-not-a-grant"),
++            features: features(head, generation, train)?, targets_q24: target,
++        }];
++        original.data.retention = vec![CellHeadRetentionSampleV1 {
++            row_id: d("explicit-onehot-retention-row"),
++            source_digest: d("explicit-onehot-retention-source-not-a-grant"),
++            parent_features: features(head, generation, retained.clone())?,
++            candidate_features: features(head, generation.next()?, retained)?,
++            targets_q24: vec![Q, 0, 0],
++        }];
++        let binding = CellActionHeadBindingV1::for_numerical_shared_features(
++            CellActionHeadSpecV1 {
++                artifact_digest: Digest32::of_bytes(&original.parent.to_bytes()?),
++                source_profile_digest: d("explicit-onehot-owner-source-profile"),
++                source_input_width: 64,
++                candidate_ids: LOCAL_READ_STATE_ACTION_IDS_V1.into_iter()
++                    .map(StableId::new).collect::<Result<_, _>>()?,
++            }, &original.parent,
++        )?;
++        let supervision = CellActionHeadTrainingSpecV1 {
++            source_scope: original.data.scope.clone(),
++            route_policy_digest: d("onehot-route-policy"),
++            action_semantics_digest: d("read-primary-read-backup-stop"),
++            target_recipe_digest: d("explicit-onehot-target-recipe"),
++        };
++        let c = CellHeadActionOnlyOneHotCostV1::for_rows(1)?;
++        let plan = CellHeadOneHotUpdatePlanV1 {
++            numerical: CellHeadActionOnlyOneHotPlanV1 {
++                ridge_q24: Q as u64,
++                maximum_gap: CellHeadDualGapThresholdV1::from_canonical(1, -20)?,
++                maximum_parameter_delta_q24: 16 * Q,
++                budget: CellHeadActionOnlyOneHotBudgetV1 {
++                    maximum_feature_values_checked: c.feature_values_checked,
++                    maximum_proposal_product_terms: c.proposal_product_terms,
++                    maximum_proposal_divisions: c.proposal_divisions,
++                    maximum_statistics_products: c.statistics_products,
++                    maximum_certificate_products: c.certificate_products,
++                    maximum_bound_squares: c.bound_squares,
++                    maximum_numerical_payload_bytes: c.numerical_payload_bytes,
++                },
++            },
++            maximum_completion_verification_products:
++                c.statistics_products + c.certificate_products + c.bound_squares,
++            maximum_completion_feature_values:
++                CellHeadOneHotUpdatePlanV1::completion_feature_values_bound(
++                    /*training*/ 1, /*retention*/ 1)?,
++            maximum_retention_error_increase_q48: u128::MAX,
++            maximum_retention_output_delta_q24: 16 * Q as u64,
++        };
++        Ok(Self { original, binding, supervision, plan })
++    }
++
++    fn learner(&self) -> Result<CellHeadUpdateLearnerV1<'_>, CellExecutionError> {
++        CellHeadUpdateLearnerV1::new_for_local_read_onehot(
++            &self.binding, &self.supervision, &self.original.parent,
++            &self.original.data, &self.plan,
++        )
++    }
++
++    fn request(&self, learner: &CellHeadUpdateLearnerV1<'_>) -> TestResult<CellUpdateRequestV1> {
++        let mut request = self.original.request(learner)?;
++        request.base_bundle_digest = learner.proposal_base_digest();
++        Ok(request)
++    }
++}
++
++#[test]
++fn onehot_update_uses_original_candidate_retention_and_single_attempt_replay() -> TestResult {
++    let f = OneHotFixture::for_action(/*training_action*/ 0, &[])?;
++    let before = f.original.parent.to_bytes()?;
++    let mut learner = f.learner()?;
++    let request = f.request(&learner)?;
++    let outcome = learner.propose(&request)?;
++    let CellUpdateOutcomeV1::Candidate(candidate) = &outcome else { panic!("expected Candidate") };
++    assert_eq!(candidate.changed_parameters, vec![id("head:row:0:weight:2"), id("head:row:0:bias")]);
++    assert_eq!(candidate.authority, AuthorityPosture::DENY_ALL);
++    let actual = learner.candidate_artifact().ok_or("missing original Candidate artifact")?.to_bytes()?;
++    assert_eq!(CellHeadArtifactV1::from_bytes(&actual)?.to_bytes()?, actual);
++    let attempt = learner.attempt_receipt().ok_or("missing attempt")?.clone();
++    assert_eq!((attempt.fit_attempted, attempt.parent_retention_evaluations_attempted,
++        attempt.candidate_retention_evaluations_attempted), (true, 1, 1));
++    let observation = learner.onehot_fit_observation().ok_or("missing OneHot fit")?.receipt().clone();
++    assert!(learner.dual_fit_observation().is_none());
++    assert_eq!(learner.propose(&request)?, outcome);
++    assert_eq!(learner.attempt_receipt(), Some(&attempt));
++    assert_eq!(learner.onehot_fit_observation().map(CellHeadActionOnlyOneHotFitV1::receipt), Some(&observation));
++    assert_eq!(f.original.parent.to_bytes()?, before);
++
++    let no_update = OneHotFixture::for_action(/*training_action*/ 0, &[(0, 2, Q)])?;
++    let mut stable = no_update.learner()?;
++    let request = no_update.request(&stable)?;
++    assert_eq!(stable.propose(&request)?, CellUpdateOutcomeV1::NoUpdate);
++    assert!(stable.candidate_artifact().is_none());
++    assert!(stable.onehot_fit_observation().is_some());
++    Ok(())
++}
++
++#[test]
++fn onehot_update_refuses_original_retention_regression_and_completion_underbudget() -> TestResult {
++    let f = OneHotFixture::for_action(/*training_action*/ 1, &[(0, 3, Q / 4)])?;
++    let mut learner = f.learner()?;
++    let request = f.request(&learner)?;
++    // Shared bias changes this retained class from correct action 0 to action 1.
++    // Even the loose aggregate loss allowance cannot bypass the original guard.
++    assert_eq!(learner.propose(&request), Err(CellExecutionError::InvalidInput));
++    assert!(learner.onehot_fit_observation().is_some());
++    assert!(learner.candidate_artifact().is_none());
++    let original_attempt = learner.attempt_receipt().ok_or("missing failed attempt")?.clone();
++    assert_eq!((original_attempt.parent_retention_evaluations_attempted,
++        original_attempt.candidate_retention_evaluations_attempted), (1, 1));
++    assert_eq!(learner.propose(&request), Err(CellExecutionError::InvalidInput));
++    assert_eq!(learner.attempt_receipt(), Some(&original_attempt));
++    for below in ["integer verification", "feature inspection"] {
++        let mut f = OneHotFixture::for_action(/*training_action*/ 0, &[])?;
++        match below {
++            "integer verification" => f.plan.maximum_completion_verification_products -= 1,
++            "feature inspection" => f.plan.maximum_completion_feature_values -= 1,
++            _ => unreachable!(),
++        }
++        assert_eq!(f.learner().err(), Some(CellExecutionError::CapacityExceeded));
++    }
++    let mut initial = OneHotFixture::for_action(/*training_action*/ 0, &[])?;
++    let mut values = vec![0; 64]; values[0] = Q;
++    initial.original.data.training[0].features = features(initial.original.parent.head(),
++        initial.original.parent.head().generation(), values)?;
++    assert_eq!(initial.learner().err(), Some(CellExecutionError::InvalidInput));
++    Ok(())
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_head_update_tests.rs b/codex-rs/hepta-neuron/src/cell_head_update_tests.rs
+--- a/codex-rs/hepta-neuron/src/cell_head_update_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_update_tests.rs
+@@ -13,6 +13,9 @@
+ 
+ #[path = "cell_head_update_action_tests.rs"]
+ mod action_head;
++
++#[path = "cell_head_update_onehot_tests.rs"]
++mod onehot;
+ 
+ struct IdentityEncoder;
+ impl SharedEncoderDriver for IdentityEncoder {
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -197,6 +197,8 @@
+ pub use cell_head_update::CELL_HEAD_ACTION_ONLY_STATISTICS_UPDATE_PROFILE_V1;
+ pub use cell_head_update::CellActionHeadTrainingSpecV1;
+ pub use cell_head_update::CellHeadDualUpdatePlanV1;
++pub use cell_head_update::CellHeadOneHotUpdatePlanV1;
++pub use cell_head_update::CELL_HEAD_LOCAL_READ_ONEHOT_DATASET_V1;
+ pub use cell_head_update::CellHeadRetentionSampleV1;
+ pub use cell_head_update::CellHeadUpdateAttemptReceiptV1;
+ pub use cell_head_update::CellHeadUpdateDatasetV1;

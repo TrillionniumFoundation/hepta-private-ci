@@ -1,0 +1,1363 @@
+--- a/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_app_server.rs
+@@ -100,6 +100,8 @@
+ pub use capture::NativeFiniteTrainingReadbackV1;
+ pub use capture::NativeFiniteTrainingRequestV1;
+ pub use capture::NativeFiniteTrainingSelectionV1;
++pub use capture::NativeLocalTrainingContextV1;
++pub use capture::NativeLocalTrainingSelectionV1;
+ pub use capture::NativeLexicalCaptureCapacityV1;
+ pub use capture::NativeLexicalInputCostV1;
+ pub use capture::NativeLexicalRecipeV1;
+--- a/codex-rs/hepta-infer-worker-host/src/native_cell_training.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_cell_training.rs
+@@ -27,6 +27,11 @@
+ use dual::FitPlan;
+ pub use dual::NativeFiniteDualTrainingRequestV1;
+ 
++#[path = "native_local_training.rs"]
++mod local;
++pub use local::NativeLocalTrainingContextV1;
++pub use local::NativeLocalTrainingSelectionV1;
++
+ #[path = "native_cell_training_owner.rs"]
+ mod owner;
+ pub use owner::NativeFiniteTrainingAttemptV1;
+@@ -80,6 +85,29 @@
+     expected_samples: Vec<NativeCellActionSampleV1>,
+     cut: SourceCut,
+     fit_profile: &'static str,
++}
++
++// The variants can only be constructed from their actual retained private
++// sources. Equal dimensions or a caller-supplied digest cannot select a domain.
++enum MaterialSources {
++    Finite(LiveSources),
++    Local(local::LocalSources),
++}
++
++#[derive(Clone, Copy)]
++enum ModelSourceKind { Finite, LocalRead }
++
++impl MaterialSources {
++    fn cut(&self) -> &SourceCut {
++        match self { Self::Finite(s) => &s.cut, Self::Local(s) => &s.cut }
++    }
++    fn model_kind(&self) -> ModelSourceKind {
++        match self { Self::Finite(_) => ModelSourceKind::Finite, Self::Local(_) => ModelSourceKind::LocalRead }
++    }
++    async fn read(&self, preview: &CellHeadTrainingPreviewV1)
++        -> TrainingResult<CellHeadTrainingAuthorizationReadbackV1> {
++        match self { Self::Finite(s) => s.read(preview).await, Self::Local(s) => s.read(preview).await }
++    }
+ }
+ 
+ #[derive(Clone, Debug, Eq, PartialEq)]
+@@ -124,23 +152,24 @@
+     }
+ }
+ 
+-/// Bounded live source material, not a training permit. Up to 32 retained plain
+-/// documents are each already subject to the original 64 KiB serialization
+-/// bound. Shared Arc backing/metadata and caller copies are not an RSS claim.
++/// Bounded live source material, not a training permit. The closed finite/Local
++/// variants each retain at most 32 source documents, individually bounded by
++/// their original 64 KiB serialization gates. Shared Arc backing/metadata and
++/// caller copies are not an RSS claim. LocalRead has a separate full use context.
+ /// Numeric observations retain the original learner's 1 MiB bound.
+ /// This is a per-material bound, not a process-wide cap on caller-held copies.
+ pub struct NativeFiniteTrainingMaterialV1 {
+-    sources: LiveSources,
++    sources: MaterialSources,
+     numerical: NumericalInputs,
+     request: CellUpdateRequestV1,
+ }
+ 
+ impl NativeFiniteTrainingMaterialV1 {
+     pub fn source_owner_id(&self) -> &StableId {
+-        &self.sources.cut.owner
++        &self.sources.cut().owner
+     }
+     pub fn source_authorization_id(&self) -> &StableId {
+-        &self.sources.cut.authorization
++        &self.sources.cut().authorization
+     }
+     pub fn request(&self) -> &CellUpdateRequestV1 {
+         &self.request
+@@ -337,14 +366,14 @@
+         };
+         drop(learner);
+         Ok(NativeFiniteTrainingMaterialV1 {
+-            sources: LiveSources {
++            sources: MaterialSources::Finite(LiveSources {
+                 store,
+                 profile,
+                 rows,
+                 expected_samples: samples,
+                 cut,
+                 fit_profile,
+-            },
++            }),
+             numerical,
+             request: update,
+         })
+--- a/codex-rs/hepta-infer-worker-host/src/native_cell_training_authorization.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_cell_training_authorization.rs
+@@ -38,10 +38,21 @@
+     preview: &CellHeadTrainingPreviewV1,
+     verifier: &AuthorityLeaseVerifier,
+     expected: &AuthorityLeaseBinding,
++    source: ModelSourceKind,
+ ) -> TrainingResult<CellHeadTrainingAuthorizationReadbackV1> {
++    let (operation_class, readback_domain) = match source {
++        ModelSourceKind::Finite => (
++            dual::lease_domains(preview.fit_profile())?.1,
++            "hepta.native.finite-cell.model-lease-read.v1",
++        ),
++        ModelSourceKind::LocalRead => (
++            local::lease_domains(preview.fit_profile())?.1,
++            "hepta.native.local-read.model-lease-read.v1",
++        ),
++    };
+     if preview.owners().update_owner_id.as_str() != verifier.owner_id()
+         || expected.payload_sha256 != preview.use_digest().into_array()
+-        || expected.operation_class != dual::lease_domains(preview.fit_profile())?.1
++        || expected.operation_class != operation_class
+         || expected.destination_id != "hepta-neuron.cell-head-training"
+         || preview
+             .inputs()
+@@ -81,7 +92,7 @@
+         return Err(E::AuthorizationChanged);
+     }
+     let encoded = serde_json::to_vec(&(
+-        "hepta.native.finite-cell.model-lease-read.v1",
++        readback_domain,
+         verifier.owner_id(),
+         &observed.lease,
+     ))
+--- a/codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_cell_training_owner.rs
+@@ -109,19 +109,20 @@
+                 let _slot = slot;
+                 let learner = material.numerical.learner()?;
+                 let preview = journal.preview(&learner, &material.request)?;
+-                if preview.owners().source_owner_id != material.sources.cut.owner
++                if preview.owners().source_owner_id != material.sources.cut().owner
+                     || preview.owners().source_authorization_id
+-                        != material.sources.cut.authorization
++                        != material.sources.cut().authorization
+                     || preview.owners().update_owner_id.as_str() != verifier.owner_id()
+-                    || preview.inputs().request.source_frontier != material.sources.cut.frontier
++                    || preview.inputs().request.source_frontier != material.sources.cut().frontier
+                 {
+                     return Err(E::ContextMismatch);
+                 }
+-                let lease_binding = authorization::required_binding(
+-                    &preview,
+-                    &material.sources.profile,
+-                    material.sources.fit_profile,
+-                )?;
++                let lease_binding = match &material.sources {
++                    MaterialSources::Finite(s) => authorization::required_binding(
++                        &preview, &s.profile, s.fit_profile,
++                    )?,
++                    MaterialSources::Local(s) => s.required_model_binding(&preview)?,
++                };
+                 drop(learner);
+                 Ok(NativeFiniteTrainingAttemptV1 {
+                     journal,
+@@ -186,6 +187,7 @@
+             request,
+         } = material;
+         let expected = preview.clone();
++        let model_source = sources.model_kind();
+         let (send, mut receive) = tokio::sync::mpsc::channel::<SourceRead>(1);
+         // This independent task is scheduled before the worker. It holds no
+         // capture/journal/Authority mutex and performs the actual async owner read.
+@@ -217,6 +219,7 @@
+                 send,
+                 verifier,
+                 lease_binding,
++                model_source,
+             };
+             let completion = (|| {
+                 let mut learner = numerical.learner()?;
+@@ -327,6 +330,7 @@
+     send: tokio::sync::mpsc::Sender<SourceRead>,
+     verifier: AuthorityLeaseVerifier,
+     lease_binding: AuthorityLeaseBinding,
++    model_source: ModelSourceKind,
+ }
+ 
+ impl NativeAuthorization {
+@@ -368,6 +372,6 @@
+         usage: &CellHeadTrainingUseV1<'_>,
+     ) -> TrainingResult<CellHeadTrainingAuthorizationReadbackV1> {
+         self.require_use(usage)?;
+-        authorization::read_model(&self.preview, &self.verifier, &self.lease_binding)
+-    }
+-}
++        authorization::read_model(&self.preview, &self.verifier, &self.lease_binding, self.model_source)
++    }
++}
+--- a/codex-rs/hepta-infer-worker-host/src/native_local_label_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_label_tests.rs
+@@ -28,6 +28,9 @@
+ 
+ #[path = "native_local_memory_tests.rs"]
+ mod memory_tests;
++
++#[path = "native_local_training_transport_tests.rs"]
++mod fit_transport;
+ 
+ const Q: i64 = 1 << 24;
+ const MODEL: &str = "mock-model";
+--- a/codex-rs/hepta-infer-worker-host/src/native_local_memory.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_memory.rs
+@@ -240,4 +240,13 @@
+     pub fn acknowledgement(&self) -> &ProductionCognitiveCommitAcknowledgementV1 { &self.acknowledgement }
+     pub fn document_sha256(&self) -> &Sha256Digest { self.live.document_sha256() }
+     pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
+-}
++
++    // Only descendants of the actual capture module can inspect the retained
++    // join or compare its same-writer owner. Neither method mints a new source.
++    pub(super) fn retained_join(&self) -> &NativeLocalStateTeacherJoinV1 {
++        &self.live.entry.join
++    }
++    pub(super) fn same_source_owner(&self, other: &Self) -> bool {
++        Arc::ptr_eq(&self.live.owner, &other.live.owner)
++    }
++}
+--- a/codex-rs/hepta-infer-worker-host/src/native_local_memory_replay.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_memory_replay.rs
+@@ -85,6 +85,10 @@
+     pub fn source_support_digest(&self) -> Sha256Digest { self.source.source_support_digest() }
+     pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
+ 
++    pub(in super::super) fn retained_use(&self) -> &SharedExperienceUseV1 {
++        &self.source
++    }
++
+     /// Both owner reads and elapsed-time checks remain necessary at later use.
+     /// This does not retroactively authorize earlier or cross-owner operations.
+     pub async fn read_join(&self) -> Result<NativeLocalStateTeacherJoinV1> {
+--- a/codex-rs/hepta-infer-worker-host/src/native_local_memory_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_memory_tests.rs
+@@ -23,6 +23,13 @@
+ use std::sync::atomic::{AtomicBool, Ordering};
+ use std::time::{SystemTime, UNIX_EPOCH};
+ 
++#[path = "native_local_training_tests.rs"]
++mod training;
++
++pub(super) async fn exercise_distinct_training(joins: &[NativeLocalStateTeacherJoinV1]) -> Result<()> {
++    training::positive(joins).await
++}
++
+ struct Fixture {
+     temp: tempfile::TempDir,
+     writer: Arc<ProductionDurableWriter>,
+@@ -90,6 +97,7 @@
+     assert_eq!(joins[0].pre_target().batch().input_digest(), joins[1].pre_target().batch().input_digest(),
+         "these two real rows are intentionally unsuitable as disjoint train/retention");
+     persisted_current_and_historical(joins).await?;
++    training::collision(joins).await?;
+     submitted_unknown_never_resubmits(&joins[0]).await
+ }
+ 
+--- a/codex-rs/hepta-infer-worker-host/src/native_local_state_input.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_state_input.rs
+@@ -182,6 +182,28 @@
+     pub fn batch(&self) -> &SharedFeatureBatchV1 { &self.batch }
+     pub fn digest(&self) -> Digest32 { self.digest }
+     pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++
++    /// Re-encode the exact retained coordinates with the original private
++    /// LocalRead driver at the adjacent generation. No public vector/batch or
++    /// generation override is accepted, and the pre-target batch is unchanged.
++    pub(super) fn encode_retention_candidate(&self) -> Result<SharedFeatureBatchV1> {
++        let head = self.parent().head();
++        let generation = head.generation().next()
++            .map_err(|_| "local retention candidate generation exhausted")?;
++        let mut encoder = SharedEncoderOwnerV1::new(
++            head.encoder_digest(), generation, LocalReadDriver,
++        )?;
++        Ok(encoder.encode_for_cells(
++            &SharedEncoderRequestV1 {
++                request_id: self.request_id.clone(),
++                generation,
++                encoder_digest: head.encoder_digest(),
++                input_digest: self.state.input_digest(),
++                input_features_q24: self.state.values_q24().to_vec(),
++            },
++            std::slice::from_ref(head.cell_id()),
++        )?)
++    }
+ }
+ 
+ pub(super) fn source_digest(
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_training.rs
+@@ -0,0 +1,189 @@
++//! Explicit LocalRead use context over saved private joins. A context/purpose
++//! is a request for authorization, never a Replay or ModelUpdate grant.
++
++use codex_hepta_contracts::Sha256Digest;
++use codex_hepta_memory::FederationConsumerAccess;
++use codex_hepta_memory::SharedExperiencePurposeV1;
++use codex_hepta_neuron::CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1;
++use codex_hepta_neuron::CELL_HEAD_ACTION_ONLY_RIDGE_PROFILE_V1;
++use codex_hepta_neuron::LOCAL_READ_STATE_WIDTH_V1;
++use codex_hepta_neuron::LocalReadStateKindV1;
++use codex_hepta_neuron::local_read_state_feature_schema_digest_v1;
++use codex_hepta_neuron::local_read_state_feature_space_digest_v1;
++
++use super::*;
++use super::super::super::NativeLocalReplaySourceV1;
++use super::super::super::NativeLocalStoredSourceV1;
++use super::super::super::super::NativeLocalStateTeacherJoinV1;
++
++#[path = "native_local_training_material.rs"]
++mod material;
++#[path = "native_local_training_sources.rs"]
++mod sources;
++pub(super) use sources::LocalSources;
++
++/// Only committed handles retaining the actual private join are accepted.
++/// Numeric input identity, rather than row identity, separates retention.
++pub struct NativeLocalTrainingSelectionV1 {
++    pub training: Vec<NativeLocalStoredSourceV1>,
++    pub retention: Vec<NativeLocalStoredSourceV1>,
++}
++
++struct SelectedRow {
++    stored: NativeLocalStoredSourceV1,
++    retention: bool,
++}
++
++struct LocalProfile {
++    owner: StableId,
++    consumer: FederationConsumerAccess,
++    parent: CellHeadArtifactV1,
++    parent_digest: Digest32,
++    profile_digest: Digest32,
++    teacher: NativeTeacherProfileV1,
++    binding: CellActionHeadBindingV1,
++}
++
++/// Bounded intent, not a permit. The full ordered row/role, consumer, parent,
++/// representation, plan and budget context is fixed before requesting Replay.
++/// It has no Deserialize or public raw-source/batch constructor.
++pub struct NativeLocalTrainingContextV1 {
++    profile: Arc<LocalProfile>,
++    rows: Vec<SelectedRow>,
++    request: PreparationRequest,
++    digest: Digest32,
++}
++
++impl NativeLocalTrainingContextV1 {
++    pub fn new(
++        selection: NativeLocalTrainingSelectionV1,
++        consumer: FederationConsumerAccess,
++        request: NativeFiniteTrainingRequestV1,
++    ) -> TrainingResult<Self> {
++        Self::build(selection, consumer, PreparationRequest {
++            attempt_id: request.attempt_id, run_id: request.run_id,
++            budget: request.budget, plan: FitPlan::Legacy(request.plan),
++        })
++    }
++
++    pub fn new_dual(
++        selection: NativeLocalTrainingSelectionV1,
++        consumer: FederationConsumerAccess,
++        request: NativeFiniteDualTrainingRequestV1,
++    ) -> TrainingResult<Self> {
++        Self::build(selection, consumer, PreparationRequest {
++            attempt_id: request.attempt_id, run_id: request.run_id,
++            budget: request.budget, plan: FitPlan::Dual(request.plan),
++        })
++    }
++
++    fn build(
++        selection: NativeLocalTrainingSelectionV1,
++        consumer: FederationConsumerAccess,
++        request: PreparationRequest,
++    ) -> TrainingResult<Self> {
++        let count = selection.training.len().checked_add(selection.retention.len())
++            .ok_or(E::CapacityExceeded)?;
++        if selection.training.is_empty() || selection.retention.is_empty()
++            || count > MAX_ROWS || request.budget.maximum_dataset_bytes > 1_048_576
++        { return Err(E::InvalidInput); }
++        let first = selection.training[0].clone();
++        let join = first.retained_join();
++        let input = join.pre_target();
++        let parent = input.parent().clone();
++        let parent_digest = input.parent_digest();
++        let profile_digest = input.profile_digest();
++        let teacher = NativeTeacherProfileV1::new(join.source().ordered_actions().iter()
++            .map(|id| StableId::new(id.clone())).collect::<std::result::Result<Vec<_>, _>>()
++            .map_err(|_| E::ContextMismatch)?).map_err(|_| E::ContextMismatch)?;
++        let binding = CellActionHeadBindingV1::for_numerical_shared_features(
++            CellActionHeadSpecV1 {
++                artifact_digest: parent_digest, source_profile_digest: profile_digest,
++                source_input_width: LOCAL_READ_STATE_WIDTH_V1,
++                candidate_ids: teacher.action_ids().to_vec(),
++            }, &parent,
++        ).map_err(|_| E::ContextMismatch)?;
++        let profile = Arc::new(LocalProfile {
++            owner: StableId::new(join.observation().owner().as_str()).map_err(|_| E::ContextMismatch)?,
++            consumer, parent, parent_digest, profile_digest, teacher, binding,
++        });
++        let mut ids = BTreeSet::new();
++        let mut rows = Vec::with_capacity(count);
++        for (retention, selected) in [(false, selection.training), (true, selection.retention)] {
++            for stored in selected {
++                if !first.same_source_owner(&stored) || !ids.insert(stored.row_id()) {
++                    return Err(E::ContextMismatch);
++                }
++                profile.require_join(stored.retained_join())?;
++                rows.push(SelectedRow { stored, retention });
++            }
++        }
++        let digest = material::context_digest(&profile, &rows, &request)?;
++        Ok(Self { profile, rows, request, digest })
++    }
++
++    pub fn digest(&self) -> Digest32 { self.digest }
++    pub fn source_owner_id(&self) -> &StableId { &self.profile.owner }
++    pub fn consumer(&self) -> &FederationConsumerAccess { &self.profile.consumer }
++    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++    pub fn required_replay_purpose(&self) -> SharedExperiencePurposeV1 {
++        SharedExperiencePurposeV1::Replay {
++            parameter_scope: format!("hepta.native.local-read.use.v1:{}", self.digest),
++            artifact_consumer: self.profile.consumer.agent_id().clone(),
++        }
++    }
++
++    /// Policies are ordered training first, retention second, exactly as selected.
++    /// Authenticated embedding must issue them separately; this reads the real
++    /// same writer and current Memory policies, without fitting or granting use.
++    pub async fn prepare(self, policy_ids: Vec<Sha256Digest>)
++        -> TrainingResult<NativeFiniteTrainingMaterialV1> {
++        material::prepare(self, policy_ids).await
++    }
++}
++
++impl LocalProfile {
++    fn require_join(&self, join: &NativeLocalStateTeacherJoinV1) -> TrainingResult<()> {
++        let input = join.pre_target();
++        let head = self.parent.head();
++        let batch = input.batch();
++        if join.observation().owner().as_str() != self.owner.as_str()
++            || input.parent() != &self.parent || input.parent_digest() != self.parent_digest
++            || input.profile_digest() != self.profile_digest
++            || input.state().kind() != LocalReadStateKindV1::Observed
++            || head.input_width() != LOCAL_READ_STATE_WIDTH_V1 || head.action_width() != 3
++            || head.encoder_digest() != local_read_state_feature_space_digest_v1()
++            || !join.source().ordered_actions().iter().map(String::as_str)
++                .eq(["read_primary", "read_backup", "stop"])
++            || self.teacher.action_ids().get(join.action_index()) != Some(join.action_id())
++            || input.state().text() != join.source().canonical_state()
++            || batch.request_id() != input.request_id()
++            || batch.generation() != head.generation()
++            || batch.encoder_digest() != head.encoder_digest()
++            || batch.cell_ids() != std::slice::from_ref(head.cell_id())
++            || batch.input_digest() != input.state().input_digest()
++            || batch.feature_vector_q24() != input.state().values_q24()
++        { return Err(E::ContextMismatch); }
++        Ok(())
++    }
++}
++
++// This closed dispatch is selected by the actual private material variant.
++// A matching profile string alone cannot enter a different source domain.
++pub(super) fn lease_domains(profile: &str) -> TrainingResult<(&'static str, &'static str)> {
++    match profile {
++        CELL_HEAD_ACTION_ONLY_RIDGE_PROFILE_V1 => Ok((
++            "hepta.native.local-read.model-update-scope.v1", "cell.local-read.action-only.fit.v1",
++        )),
++        CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1 => Ok((
++            "hepta.native.local-read.dual-model-update-scope.v1", "cell.local-read.action-only.dual-fit.v1",
++        )),
++        _ => Err(E::ContextMismatch),
++    }
++}
++
++fn framed_digest<T: serde::Serialize + ?Sized>(value: &T) -> TrainingResult<Digest32> {
++    let mut output = BoundedPayload { bytes: Vec::new(), maximum: 64 * 1024, exceeded: false };
++    serde_json::to_writer(&mut output, value).map_err(|_| E::CapacityExceeded)?;
++    Ok(Digest32::of_bytes(&output.bytes))
++}
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_training_material.rs
+@@ -0,0 +1,136 @@
++//! Construct the existing action-only learner's inputs from actual private
++//! LocalRead batches and current same-writer Replay. No numerical solver here.
++
++use super::*;
++
++pub(super) fn context_digest(
++    profile: &LocalProfile,
++    rows: &[SelectedRow],
++    request: &PreparationRequest,
++) -> TrainingResult<Digest32> {
++    let plan = match &request.plan {
++        FitPlan::Legacy(p) => serde_json::to_vec(&(
++            request.plan.profile(), p.ridge.ridge.to_bits(),
++            p.ridge.maximum_parameter_delta_q24, p.ridge.maximum_solver_payload_bytes,
++            p.ridge.maximum_solver_multiply_adds,
++            p.maximum_retention_error_increase_q48, p.maximum_retention_output_delta_q24,
++        )),
++        FitPlan::Dual(p) => {
++            let n = &p.numerical;
++            let b = &n.budget;
++            serde_json::to_vec(&(
++                request.plan.profile(), n.ridge_q24,
++                (n.maximum_gap.mantissa(), n.maximum_gap.binary_exponent()),
++                n.maximum_parameter_delta_q24,
++                [b.maximum_fp_proposal_products, b.maximum_statistics_products,
++                    b.maximum_certificate_products, b.maximum_bound_squares,
++                    b.maximum_numerical_payload_bytes],
++                p.maximum_completion_verification_products,
++                p.maximum_retention_error_increase_q48, p.maximum_retention_output_delta_q24,
++            ))
++        }
++    }.map_err(|_| E::InvalidInput)?;
++    let budget = &request.budget;
++    let row_keys: Vec<_> = rows.iter().map(|row| (
++        row.retention, row.stored.row_id().into_array(),
++        row.stored.document_sha256().as_str(), row.stored.acknowledgement(),
++    )).collect();
++    // JSON tuple framing includes every variable-length field. Policies are
++    // deliberately absent: their issuer needs this context before issuing them.
++    framed_digest(&(
++        "hepta.native.local-read.training-use-context.v1",
++        (profile.owner.as_str(), profile.consumer.agent_id().as_str(),
++            profile.consumer.workspace_sha256().as_str()),
++        (profile.parent_digest.into_array(), profile.profile_digest.into_array(),
++            profile.binding.binding_digest.into_array(),
++            local_read_state_feature_schema_digest_v1().into_array(),
++            local_read_state_feature_space_digest_v1().into_array(),
++            profile.teacher.action_ids().iter().map(StableId::as_str).collect::<Vec<_>>(),
++            CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1),
++        (request.attempt_id.as_str(), request.run_id.as_str(),
++            budget.maximum_dataset_bytes, budget.maximum_steps,
++            budget.maximum_elapsed_micros, budget.maximum_working_bytes, plan),
++        row_keys,
++    ))
++}
++
++pub(super) async fn prepare(
++    context: NativeLocalTrainingContextV1,
++    policy_ids: Vec<Sha256Digest>,
++) -> TrainingResult<NativeFiniteTrainingMaterialV1> {
++    if policy_ids.len() != context.rows.len() { return Err(E::ContextMismatch); }
++    if context_digest(&context.profile, &context.rows, &context.request)? != context.digest {
++        return Err(E::ContextMismatch);
++    }
++    tokio::runtime::Handle::try_current().map_err(|_| E::OwnerUnavailable)?;
++    let purpose = context.required_replay_purpose();
++    let NativeLocalTrainingContextV1 { profile, rows, request, digest } = context;
++    let rows: Vec<_> = rows.into_iter().zip(policy_ids).map(|(selected, policy_id)|
++        sources::SourceRow { selected, policy_id }).collect();
++    let (samples, cut) = tokio::time::timeout(
++        SOURCE_READ_TIMEOUT, sources::read_current(&profile, &rows, &purpose, digest),
++    ).await.map_err(|_| E::AuthorizationUnavailable)??;
++    let head = profile.parent.head();
++    let scope = CellScopeV1 {
++        agent_id: StableId::new(profile.consumer.agent_id().as_str()).map_err(|_| E::InvalidInput)?,
++        cell_id: head.cell_id().clone(), run_id: request.run_id.clone(),
++        principal_digest: framed_digest(&(
++            "hepta.native.local-read.consumer-principal.v1",
++            profile.consumer.agent_id().as_str(), profile.consumer.workspace_sha256().as_str(),
++        ))?,
++    };
++    let supervision = CellActionHeadTrainingSpecV1 {
++        source_scope: CellScopeV1 { agent_id: cut.owner.clone(), ..scope.clone() },
++        route_policy_digest: digest,
++        action_semantics_digest: profile.teacher.digest(),
++        target_recipe_digest: Digest32::of_bytes(b"hepta.native.local-read.actual-action.onehot-q24.v1"),
++    };
++    let mut data = CellHeadUpdateDatasetV1 {
++        scope, source_frontier: cut.frontier, source_receipt_digest: cut.authorization_digest,
++        credit_profile_digest: Digest32::of_bytes(b"hepta.native.local-read.no-utility-credit.v1"),
++        training: Vec::new(), retention: Vec::new(),
++    };
++    for (row, sample) in rows.iter().zip(&samples) {
++        if row.selected.retention {
++            let candidate_features = row.selected.stored.retained_join().pre_target()
++                .encode_retention_candidate().map_err(|_| E::ContextMismatch)?;
++            data.retention.push(CellHeadRetentionSampleV1 {
++                row_id: sample.row_id, source_digest: sample.source_digest,
++                parent_features: sample.features.clone(), candidate_features,
++                targets_q24: sample.targets_q24.clone(),
++            });
++        } else { data.training.push(sample.clone()); }
++    }
++    let fit_profile = request.plan.profile();
++    let numerical = NumericalInputs {
++        parent: profile.parent.clone(), binding: profile.binding.clone(),
++        supervision: supervision.clone(), data, plan: request.plan,
++    };
++    // This is the original learner's validation, including exact action mask,
++    // train/retention numeric-input disjointness and all numerical plan limits.
++    let learner = numerical.learner()?;
++    let mut mask = b"hepta.cell.trainable-mask.v1".to_vec();
++    for parameter in learner.trainable_parameters() {
++        mask.extend_from_slice(&(parameter.as_str().len() as u32).to_be_bytes());
++        mask.extend_from_slice(parameter.as_str().as_bytes());
++    }
++    let update = CellUpdateRequestV1 {
++        proposal_id: request.attempt_id, scope: numerical.data.scope.clone(),
++        base_bundle_digest: learner.proposal_base_digest(), source_frontier: cut.frontier,
++        dataset_digest: learner.dataset_digest(), dataset_bytes: learner.dataset_bytes(),
++        credit_profile_digest: numerical.data.credit_profile_digest,
++        trainable_mask_digest: Digest32::of_bytes(&mask),
++        trainable_parameters: learner.trainable_parameters().to_vec(),
++        from_generation: head.generation(),
++        candidate_generation: head.generation().next().map_err(|_| E::InvalidInput)?,
++        budget: request.budget,
++    };
++    drop(learner);
++    Ok(NativeFiniteTrainingMaterialV1 {
++        sources: MaterialSources::Local(LocalSources {
++            profile, rows, purpose, context_digest: digest, expected_samples: samples,
++            cut, fit_profile, request: update.clone(), supervision,
++        }),
++        numerical, request: update,
++    })
++}
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_training_sources.rs
+@@ -0,0 +1,147 @@
++//! Sequential actual owner reads. A retained cut is neither a global Memory
++//! snapshot nor an atomic promise covering the later numerical fit/commit.
++
++use codex_hepta_contracts::authority_lease::AuthorityLeaseBinding;
++
++use super::*;
++
++pub(super) struct SourceRow {
++    pub(super) selected: SelectedRow,
++    pub(super) policy_id: Sha256Digest,
++}
++
++pub(in super::super) struct LocalSources {
++    pub(super) profile: Arc<LocalProfile>,
++    pub(super) rows: Vec<SourceRow>,
++    pub(super) purpose: SharedExperiencePurposeV1,
++    pub(super) context_digest: Digest32,
++    pub(super) expected_samples: Vec<CellHeadFitSampleV1>,
++    pub(in super::super) cut: SourceCut,
++    pub(super) fit_profile: &'static str,
++    pub(super) request: CellUpdateRequestV1,
++    pub(super) supervision: CellActionHeadTrainingSpecV1,
++}
++
++pub(super) async fn read_current(
++    profile: &LocalProfile,
++    rows: &[SourceRow],
++    purpose: &SharedExperiencePurposeV1,
++    context: Digest32,
++) -> TrainingResult<(Vec<CellHeadFitSampleV1>, SourceCut)> {
++    let expected = SharedExperiencePurposeV1::Replay {
++        parameter_scope: format!("hepta.native.local-read.use.v1:{context}"),
++        artifact_consumer: profile.consumer.agent_id().clone(),
++    };
++    if purpose != &expected { return Err(E::ContextMismatch); }
++    let mut identities = Vec::with_capacity(rows.len());
++    let mut frontiers = Vec::with_capacity(rows.len());
++    let mut samples = Vec::with_capacity(rows.len());
++    let mut revision = 0;
++    for row in rows {
++        let selected = &row.selected;
++        let replay: NativeLocalReplaySourceV1 = selected.stored.read_replay(
++            &profile.consumer, &row.policy_id, purpose,
++        ).await.map_err(|_| E::SourceUseDenied)?;
++        let join = replay.read_join().await.map_err(|_| E::SourceUseDenied)?;
++        profile.require_join(&join)?;
++        let source = replay.retained_use();
++        if source.owner_id().as_str() != profile.owner.as_str()
++            || source.consumer() != &profile.consumer || source.purpose() != purpose
++            || source.policy_id() != &row.policy_id || source.policy_revision() == 0
++            || replay.row_id() != selected.stored.row_id()
++        { return Err(E::SourceUseDenied); }
++        let mut targets = vec![0; profile.parent.head().action_width()];
++        *targets.get_mut(join.action_index()).ok_or(E::ContextMismatch)? = 1_i64 << 24;
++        let source_digest = framed_digest(&(
++            "hepta.native.local-read.actual-fit-sample.v1", context.into_array(),
++            selected.stored.row_id().into_array(), selected.stored.document_sha256().as_str(),
++            join.digest().into_array(), join.pre_target().digest().into_array(),
++            join.observation().digest().into_array(), replay.binding_digest().into_array(),
++            replay.source_support_digest().as_str(),
++        ))?;
++        identities.push((selected.retention, selected.stored.row_id().into_array(),
++            row.policy_id.as_str()));
++        frontiers.push((selected.retention, replay.binding_digest().into_array(),
++            source_digest.into_array(), source.policy_revision()));
++        revision = revision.max(source.policy_revision());
++        samples.push(CellHeadFitSampleV1 {
++            row_id: selected.stored.row_id(), source_digest,
++            features: join.pre_target().batch().clone(), targets_q24: targets,
++        });
++    }
++    let identity = framed_digest(&(
++        "hepta.native.local-read.replay-policy-set.v1", profile.owner.as_str(),
++        context.into_array(), identities,
++    ))?;
++    let frontier = framed_digest(&(
++        "hepta.native.local-read.current-source-set.v1", identity.into_array(), frontiers,
++    ))?;
++    Ok((samples, SourceCut {
++        owner: profile.owner.clone(),
++        authorization: StableId::new(format!("local-replay-set:{identity}")).map_err(|_| E::InvalidInput)?,
++        revision, frontier,
++        authorization_digest: framed_digest(&(
++            "hepta.native.local-read.current-source-authorization.v1",
++            identity.into_array(), frontier.into_array(),
++        ))?,
++    }))
++}
++
++impl LocalSources {
++    fn require_preview(&self, preview: &CellHeadTrainingPreviewV1) -> TrainingResult<()> {
++        let inputs = preview.inputs();
++        if preview.fit_profile() != self.fit_profile
++            || inputs.request != self.request || inputs.parent != self.profile.parent
++            || inputs.binding != self.profile.binding || inputs.supervision != self.supervision
++            || inputs.binding.input_recipe().map_err(|_| E::ContextMismatch)?
++                != CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1
++            || inputs.supervision.route_policy_digest != self.context_digest
++            || preview.owners().source_owner_id != self.cut.owner
++            || preview.owners().source_authorization_id != self.cut.authorization
++        { return Err(E::ContextMismatch); }
++        Ok(())
++    }
++
++    pub(in super::super) fn required_model_binding(&self, preview: &CellHeadTrainingPreviewV1)
++        -> TrainingResult<AuthorityLeaseBinding> {
++        self.require_preview(preview)?;
++        let (scope_domain, operation_class) = lease_domains(self.fit_profile)?;
++        let scope = framed_digest(&(
++            scope_domain, preview.owners().training_owner_id.as_str(),
++            self.profile.consumer.agent_id().as_str(), self.profile.consumer.workspace_sha256().as_str(),
++            self.request.scope.digest().into_array(), self.context_digest.into_array(),
++            self.profile.parent_digest.into_array(), self.profile.profile_digest.into_array(),
++            self.profile.binding.binding_digest.into_array(),
++            CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1,
++        ))?;
++        Ok(AuthorityLeaseBinding {
++            principal_id: self.profile.consumer.agent_id().to_string(),
++            operation_class: operation_class.into(),
++            destination_id: "hepta-neuron.cell-head-training".into(),
++            scope_sha256: scope.into_array(), payload_sha256: preview.use_digest().into_array(),
++        })
++    }
++
++    pub(in super::super) async fn read(&self, preview: &CellHeadTrainingPreviewV1)
++        -> TrainingResult<CellHeadTrainingAuthorizationReadbackV1> {
++        self.require_preview(preview)?;
++        let (actual, cut) = read_current(&self.profile, &self.rows, &self.purpose, self.context_digest).await?;
++        if cut != self.cut || actual.len() != self.expected_samples.len()
++            || actual.iter().zip(&self.expected_samples).any(|(x, y)| {
++                x.row_id != y.row_id || x.source_digest != y.source_digest || x.targets_q24 != y.targets_q24
++                    || x.features.request_id() != y.features.request_id()
++                    || x.features.generation() != y.features.generation()
++                    || x.features.encoder_digest() != y.features.encoder_digest()
++                    || x.features.input_digest() != y.features.input_digest()
++                    || x.features.feature_digest() != y.features.feature_digest()
++                    || x.features.cell_ids() != y.features.cell_ids()
++                    || x.features.feature_vector_q24() != y.features.feature_vector_q24()
++            })
++        { return Err(E::AuthorizationChanged); }
++        Ok(CellHeadTrainingAuthorizationReadbackV1 {
++            owner_id: cut.owner, authorization_id: cut.authorization,
++            revision: cut.revision, current_frontier: cut.frontier,
++            authorization_digest: cut.authorization_digest, use_digest: preview.use_digest(),
++        })
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_training_test_support.rs
+@@ -0,0 +1,121 @@
++//! Explicit test administrator around the original lease registry and file
++//! witness. No test permission implementation is installed in production.
++
++use super::*;
++use codex_hepta_contracts::AuthorityClock;
++use codex_hepta_contracts::AuthorityFrontierStore;
++use codex_hepta_contracts::AuthorityTrustError;
++use codex_hepta_contracts::authority_lease::AuthorityLease;
++use codex_hepta_contracts::authority_lease::AuthorityLeaseFrontier;
++use codex_hepta_contracts::authority_lease::AuthorityLeaseRegistry;
++use codex_hepta_neuron::CellHeadTrainingJournalV1;
++use codex_hepta_neuron::CellHeadTrainingOwnerBindingV1;
++use codex_hepta_neuron::CellUpdateRequestV1;
++use codex_hepta_neuron::FileAnchorWitnessStore;
++use codex_hepta_neuron::JournalScope;
++use std::fs::File;
++use std::fs::OpenOptions;
++use std::io::Write;
++use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
++use std::sync::Mutex;
++
++const UPDATE_OWNER: &str = "fixture-local-read-update-owner";
++
++struct Clock;
++impl AuthorityClock for Clock {
++    fn now_unix_ms(&self) -> std::result::Result<u64, AuthorityTrustError> { Ok(2_000) }
++}
++
++struct Frontier { path: PathBuf, lock: Mutex<()> }
++impl AuthorityFrontierStore<AuthorityLeaseFrontier> for Frontier {
++    fn load(&self, owner: &str) -> std::result::Result<AuthorityLeaseFrontier, AuthorityTrustError> {
++        if owner != UPDATE_OWNER { return Err(AuthorityTrustError::Invalid); }
++        let _guard = self.lock.lock().map_err(|_| AuthorityTrustError::Unavailable)?;
++        serde_json::from_slice(&std::fs::read(&self.path).map_err(|_| AuthorityTrustError::Unavailable)?)
++            .map_err(|_| AuthorityTrustError::Invalid)
++    }
++    fn compare_and_set(&self, owner: &str, expected: &AuthorityLeaseFrontier, next: &AuthorityLeaseFrontier)
++        -> std::result::Result<(), AuthorityTrustError> {
++        if owner != UPDATE_OWNER { return Err(AuthorityTrustError::Invalid); }
++        let _guard = self.lock.lock().map_err(|_| AuthorityTrustError::Unavailable)?;
++        let actual: AuthorityLeaseFrontier = serde_json::from_slice(
++            &std::fs::read(&self.path).map_err(|_| AuthorityTrustError::Unavailable)?,
++        ).map_err(|_| AuthorityTrustError::Invalid)?;
++        if actual != *expected { return Err(AuthorityTrustError::Conflict); }
++        let bytes = serde_json::to_vec(next).map_err(|_| AuthorityTrustError::Invalid)?;
++        let mut file = OpenOptions::new().write(true).truncate(true).open(&self.path)
++            .map_err(|_| AuthorityTrustError::Unavailable)?;
++        file.write_all(&bytes).and_then(|()| file.sync_all())
++            .map_err(|_| AuthorityTrustError::Unavailable)
++    }
++}
++
++pub(super) struct Prepared {
++    pub(super) attempt: NativeFiniteTrainingAttemptV1<FileAnchorWitnessStore>,
++    pub(super) owners: CellHeadTrainingOwnerBindingV1,
++    pub(super) request: CellUpdateRequestV1,
++    pub(super) stem: String,
++}
++
++pub(super) struct ModelFixture {
++    pub(super) root: tempfile::TempDir,
++    pub(super) registry: AuthorityLeaseRegistry,
++}
++impl ModelFixture {
++    pub(super) fn new() -> Result<Self> {
++        let root = tempfile::tempdir()?;
++        let directory = root.path().join("model-authority");
++        std::fs::create_dir(&directory)?;
++        std::fs::set_permissions(&directory, std::fs::Permissions::from_mode(0o700))?;
++        let path = root.path().join("external-frontier");
++        let mut file = OpenOptions::new().write(true).create_new(true).mode(0o600).open(&path)?;
++        file.write_all(&serde_json::to_vec(&AuthorityLeaseFrontier::for_empty_epoch(7)?)?)?;
++        file.sync_all()?;
++        let registry = AuthorityLeaseRegistry::open_state_dir_with_trust(
++            &directory, UPDATE_OWNER.into(), Arc::new(Clock), Arc::new(Frontier { path, lock: Mutex::new(()) }),
++        )?;
++        Ok(Self { root, registry })
++    }
++
++    pub(super) async fn prepare(&self, executor: &NativeFiniteTrainingExecutorV1,
++        material: NativeFiniteTrainingMaterialV1, stem: &str) -> Result<Prepared> {
++        let request = material.request().clone();
++        let owners = CellHeadTrainingOwnerBindingV1 {
++            training_owner_id: StableId::new("explicit-local-read-training-owner")?,
++            attempt_id: request.proposal_id.clone(), source_owner_id: material.source_owner_id().clone(),
++            source_authorization_id: material.source_authorization_id().clone(),
++            update_owner_id: StableId::new(self.registry.owner_id())?,
++            update_authorization_id: StableId::new(format!("local-model-{stem}"))?,
++        };
++        let journal = self.open(stem, &owners)?;
++        let attempt = executor.prepare(material, journal, self.registry.verifier()).await?;
++        Ok(Prepared { attempt, owners, request, stem: stem.into() })
++    }
++
++    pub(super) fn open(&self, stem: &str, owners: &CellHeadTrainingOwnerBindingV1)
++        -> Result<CellHeadTrainingJournalV1<FileAnchorWitnessStore>> {
++        let file = |suffix: &str| -> Result<File> {
++            Ok(OpenOptions::new().read(true).write(true).create(true).truncate(false).mode(0o600)
++                .open(self.root.path().join(format!("{stem}.{suffix}")))?)
++        };
++        let owners_bytes = serde_json::to_vec(&(
++            owners.training_owner_id.as_str(), owners.attempt_id.as_str(), owners.source_owner_id.as_str(),
++            owners.source_authorization_id.as_str(), owners.update_owner_id.as_str(), owners.update_authorization_id.as_str(),
++        ))?;
++        let witness = FileAnchorWitnessStore::open(file("witness")?, JournalScope {
++            scope_digest: Digest32::of_bytes(&owners_bytes),
++            objective_digest: Digest32::of_bytes(b"actual-local-read-training-fixture"),
++        }, Generation::new(1)?, 2)?;
++        Ok(CellHeadTrainingJournalV1::open(file("journal")?, witness, owners.clone())?)
++    }
++
++    pub(super) fn issue(&self, prepared: &Prepared, old_finite_purpose: bool) -> Result<()> {
++        let mut binding = prepared.attempt.required_model_lease().clone();
++        if old_finite_purpose { binding.operation_class = "cell.action-only.dual-fit.v1".into(); }
++        self.registry.put_lease(AuthorityLease {
++            schema_version: 1, lease_id: prepared.attempt.required_model_lease_id().into(),
++            authority_epoch: 7, revision: 1, binding, issued_at_unix_ms: 1_000, expires_at_unix_ms: 30_000,
++        }, 0)?;
++        Ok(())
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_training_tests.rs
+@@ -0,0 +1,254 @@
++//! Actual saved joins/current Replay -> original source and model owners ->
++//! original dual fit/retention/journal. No public DTO reconstructs a live batch.
++
++use super::*;
++use codex_hepta_neuron::CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1;
++use codex_hepta_neuron::CellActionHeadBindingV1;
++use codex_hepta_neuron::CellExecutionError;
++use codex_hepta_neuron::CellHeadActionOnlyDualBudgetV1;
++use codex_hepta_neuron::CellHeadActionOnlyDualCostV1;
++use codex_hepta_neuron::CellHeadActionOnlyDualPlanV1;
++use codex_hepta_neuron::CellHeadDualGapThresholdV1;
++use codex_hepta_neuron::CellHeadDualUpdatePlanV1;
++use codex_hepta_neuron::CellHeadError;
++use codex_hepta_neuron::CellHeadRidgePlanV1;
++use codex_hepta_neuron::CellHeadTrainingErrorV1 as TrainingError;
++use codex_hepta_neuron::CellHeadTrainingStatusV1;
++use codex_hepta_neuron::CellHeadUpdatePlanV1;
++use codex_hepta_neuron::CellUpdateBudgetV1;
++use codex_hepta_neuron::CellUpdateOutcomeV1;
++use std::{assert_eq, assert_ne};
++
++#[path = "native_local_training_test_support.rs"]
++mod model;
++
++struct SavedFixture {
++    memory: Fixture,
++    rows: Vec<NativeLocalStoredSourceV1>,
++    consumer: FederationConsumerAccess,
++}
++impl SavedFixture {
++    async fn new(joins: &[NativeLocalStateTeacherJoinV1]) -> Result<Self> {
++        assert_eq!(joins.len(), 2);
++        let memory = Fixture::new(joins[0].observation().owner()).await?;
++        // Both real rows use this SAME retained owner, not two cap-1 owners.
++        let owner = NativeLocalSourceOwnerV1::new(Arc::clone(&memory.capability), 2)?;
++        let mut rows = Vec::new();
++        for join in joins { rows.push(owner.stage(join.clone())?.save().await?); }
++        assert_ne!(rows[0].row_id(), rows[1].row_id());
++        let consumer = FederationConsumerAccess::new(
++            AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c45")?,
++            Sha256Digest::for_bytes(b"actual-local-read-training-consumer"),
++        );
++        Ok(Self { memory, rows, consumer })
++    }
++    fn selection(&self) -> NativeLocalTrainingSelectionV1 {
++        NativeLocalTrainingSelectionV1 {
++            training: vec![self.rows[0].clone()], retention: vec![self.rows[1].clone()],
++        }
++    }
++    fn context(&self, name: &str) -> Result<NativeLocalTrainingContextV1> {
++        Ok(NativeLocalTrainingContextV1::new_dual(self.selection(), self.consumer.clone(), dual_request(name)?)?)
++    }
++    async fn grants(&self, context: &NativeLocalTrainingContextV1) -> Result<Vec<Sha256Digest>> {
++        let mut ids = Vec::new();
++        for row in &self.rows {
++            let grant = SharedExperienceGrantV1 {
++                memory_id: row.acknowledgement().memory.memory_id.clone(), memory_revision: 1,
++                consumer: context.consumer().clone(), purpose: context.required_replay_purpose(),
++                expires_at_unix_seconds: now()? + 3600,
++            };
++            let policy = self.memory.admin.grant_shared_experience(&self.memory.access, &grant, 0).await?;
++            assert_eq!(policy.policy_revision(), 1);
++            ids.push(policy.policy_id().clone());
++        }
++        Ok(ids)
++    }
++    async fn material(&self, name: &str)
++        -> Result<(NativeFiniteTrainingMaterialV1, Vec<Sha256Digest>, Digest32)> {
++        let context = self.context(name)?;
++        let digest = context.digest();
++        let ids = self.grants(&context).await?;
++        Ok((context.prepare(ids.clone()).await?, ids, digest))
++    }
++}
++
++fn budget(steps: u64) -> CellUpdateBudgetV1 {
++    CellUpdateBudgetV1 { maximum_dataset_bytes: 1_048_576, maximum_steps: steps,
++        maximum_elapsed_micros: 5_000_000, maximum_working_bytes: 1_048_576 }
++}
++fn dual_request(name: &str) -> Result<NativeFiniteDualTrainingRequestV1> {
++    let c = CellHeadActionOnlyDualCostV1::for_shape(1, 64, 3)?;
++    let verification = c.statistics_products + c.certificate_products + c.bound_squares;
++    Ok(NativeFiniteDualTrainingRequestV1 {
++        attempt_id: StableId::new(name)?, run_id: StableId::new("actual-local-read-training")?,
++        budget: budget(c.total_product_terms() + verification + 2 * 5 * 64),
++        plan: CellHeadDualUpdatePlanV1 {
++            numerical: CellHeadActionOnlyDualPlanV1 {
++                ridge_q24: Q as u64, maximum_gap: CellHeadDualGapThresholdV1::from_canonical(1, -20)?,
++                maximum_parameter_delta_q24: 2 * Q,
++                budget: CellHeadActionOnlyDualBudgetV1 {
++                    maximum_fp_proposal_products: c.fp_proposal_products,
++                    maximum_statistics_products: c.statistics_products,
++                    maximum_certificate_products: c.certificate_products,
++                    maximum_bound_squares: c.bound_squares,
++                    maximum_numerical_payload_bytes: c.numerical_payload_bytes,
++                },
++            },
++            maximum_completion_verification_products: verification,
++            maximum_retention_error_increase_q48: 0,
++            maximum_retention_output_delta_q24: Q as u64,
++        },
++    })
++}
++
++pub(super) async fn collision(joins: &[NativeLocalStateTeacherJoinV1]) -> Result<()> {
++    let f = SavedFixture::new(joins).await?;
++    assert_eq!(joins[0].pre_target().batch().input_digest(), joins[1].pre_target().batch().input_digest());
++    let context = NativeLocalTrainingContextV1::new(f.selection(), f.consumer.clone(), NativeFiniteTrainingRequestV1 {
++        attempt_id: StableId::new("actual-local-read-collision")?, run_id: StableId::new("local-collision")?,
++        budget: budget(100_000_000), plan: CellHeadUpdatePlanV1 {
++            ridge: CellHeadRidgePlanV1 { ridge: 1.0, maximum_parameter_delta_q24: 2 * Q,
++                maximum_solver_payload_bytes: 1_048_576, maximum_solver_multiply_adds: 100_000_000 },
++            maximum_retention_error_increase_q48: 0, maximum_retention_output_delta_q24: Q as u64,
++        },
++    })?;
++    let policies = f.grants(&context).await?;
++    // Exact fresh Replay succeeds for both real rows before the original learner
++    // refuses numeric overlap. A same-owner or policy rejection is not this test.
++    for (row, policy) in f.rows.iter().zip(&policies) {
++        row.read_replay(context.consumer(), policy, &context.required_replay_purpose())
++            .await?.read_join().await?;
++    }
++    let result = context.prepare(policies).await;
++    assert_eq!(result.err(), Some(TrainingError::Learner(CellExecutionError::InvalidInput)));
++    Ok(())
++}
++
++fn finished(value: NativeFiniteTrainingReadbackV1) -> Result<NativeFiniteTrainingOutcomeV1> {
++    match value {
++        NativeFiniteTrainingReadbackV1::Finished(value) => Ok(value),
++        NativeFiniteTrainingReadbackV1::Running => Err("original local training is still running".into()),
++    }
++}
++
++pub(super) async fn positive(joins: &[NativeLocalStateTeacherJoinV1]) -> Result<()> {
++    let f = SavedFixture::new(joins).await?;
++    assert_eq!(joins.iter().map(|j| j.pre_target().state().state_class()).collect::<Vec<_>>(), [2, 8]);
++    assert_ne!(joins[0].pre_target().batch().input_digest(), joins[1].pre_target().batch().input_digest());
++    assert!(joins.iter().all(|j| j.action_id().as_str() == "stop" && j.action_index() == 2));
++    assert_eq!(joins[0].pre_target().parent(), joins[1].pre_target().parent());
++    let executor = NativeFiniteTrainingExecutorV1::new(1)?;
++    let model = model::ModelFixture::new()?;
++
++    // A valid namespace with another exact plan/budget/run/row order is still
++    // not this request's current Replay permission.
++    let original = f.context("local-context-control")?;
++    let policies = f.grants(&original).await?;
++    let mut changed = dual_request("local-context-control")?;
++    changed.budget.maximum_steps += 1;
++    let changed = NativeLocalTrainingContextV1::new_dual(f.selection(), f.consumer.clone(), changed)?;
++    assert_ne!(original.digest(), changed.digest());
++    assert_eq!(changed.prepare(policies.clone()).await.err(), Some(TrainingError::SourceUseDenied));
++    let reversed = NativeLocalTrainingContextV1::new_dual(NativeLocalTrainingSelectionV1 {
++        training: vec![f.rows[1].clone()], retention: vec![f.rows[0].clone()],
++    }, f.consumer.clone(), dual_request("local-context-control")?)?;
++    assert_ne!(original.digest(), reversed.digest());
++    assert_eq!(reversed.prepare(policies).await.err(), Some(TrainingError::SourceUseDenied));
++
++    for (name, issue_old_domain, error) in [
++        ("local-missing-model", false, TrainingError::ModelUpdateDenied),
++        ("local-old-finite-model", true, TrainingError::AuthorizationChanged),
++    ] {
++        let (material, _, _) = f.material(name).await?;
++        let prepared = model.prepare(&executor, material, name).await?;
++        assert_eq!(prepared.attempt.required_model_lease().operation_class, "cell.local-read.action-only.dual-fit.v1");
++        if issue_old_domain { model.issue(&prepared, true)?; }
++        let mut handle = executor.start(prepared.attempt)?;
++        let actual = finished(handle.wait(&prepared.request).await?)?;
++        assert_eq!(actual.completion, Err(error));
++        assert_eq!(actual.history, Ok(CellHeadTrainingStatusV1::Empty));
++    }
++    let (material, policies, _) = f.material("local-replay-withdrawn") .await?;
++    let prepared = model.prepare(&executor, material, "local-replay-withdrawn").await?;
++    model.issue(&prepared, false)?;
++    f.memory.admin.revoke_shared_replay_policy(&f.memory.access, &policies[0], 1).await?;
++    let mut denied = executor.start(prepared.attempt)?;
++    let denied = finished(denied.wait(&prepared.request).await?)?;
++    assert_eq!(denied.completion, Err(TrainingError::SourceUseDenied));
++    assert_eq!(denied.history, Ok(CellHeadTrainingStatusV1::Empty));
++
++    let name = "local-original-fit";
++    let (material, policies, context_digest) = f.material(name).await?;
++    assert_eq!(material.authority(), AuthorityPosture::DENY_ALL);
++    let prepared = model.prepare(&executor, material, name).await?;
++    let preview = prepared.attempt.preview();
++    assert_eq!(preview.fit_profile(), CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1);
++    assert_eq!(preview.inputs().parent, *joins[0].pre_target().parent());
++    assert_eq!(preview.inputs().binding.input_recipe()?, CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1);
++    assert_eq!(preview.inputs().binding.spec.source_profile_digest, joins[0].pre_target().profile_digest());
++    assert_eq!(preview.inputs().supervision.route_policy_digest, context_digest);
++    assert_eq!(preview.inputs().binding.spec.candidate_ids.iter().map(StableId::as_str).collect::<Vec<_>>(),
++        ["read_primary", "read_backup", "stop"]);
++    assert_eq!(prepared.attempt.required_model_lease().payload_sha256, preview.use_digest().into_array());
++    model.issue(&prepared, false)?;
++    let mut handle = executor.start(prepared.attempt)?;
++    let outcome = finished(handle.wait(&prepared.request).await?)?;
++    let completion = outcome.completion.as_ref().map_err(Clone::clone)?;
++    assert!(completion.attempt.fit_attempted);
++    assert_eq!(completion.attempt.parent_retention_evaluations_attempted, 1);
++    assert_eq!(completion.attempt.candidate_retention_evaluations_attempted, 1);
++    let CellUpdateOutcomeV1::Candidate(candidate) = completion.attempt.result.as_ref()
++        .map_err(|_| "actual LocalRead fit did not pass the original retention gate")? else {
++        return Err("LocalRead expected a numerical Candidate, not NoUpdate".into());
++    };
++    let artifact = completion.artifact.as_ref().ok_or("missing actual LocalRead candidate")?;
++    let parent = joins[0].pre_target().parent();
++    assert_ne!(artifact.to_bytes()?, parent.to_bytes()?);
++    assert_ne!((&artifact.head().weights_q24()[..192], &artifact.head().bias_q24()[..3]),
++        (&parent.head().weights_q24()[..192], &parent.head().bias_q24()[..3]));
++    assert_eq!(candidate.candidate_artifact_digest, Digest32::of_bytes(&artifact.to_bytes()?));
++    assert_eq!(artifact.head().generation(), prepared.request.candidate_generation);
++    assert_eq!(artifact.head().weights_q24()[192..], parent.head().weights_q24()[192..]);
++    assert_eq!(artifact.head().bias_q24()[3..], parent.head().bias_q24()[3..]);
++    assert_eq!(artifact.head().abstain_threshold_q24(), parent.head().abstain_threshold_q24());
++    assert_eq!(candidate.authority, AuthorityPosture::DENY_ALL);
++    for (index, join) in joins.iter().enumerate() {
++        assert_eq!(artifact.head().evaluate(join.pre_target().batch()), Err(CellHeadError::GenerationMismatch));
++        let next = join.pre_target().encode_retention_candidate()?;
++        assert_eq!(next.generation(), prepared.request.candidate_generation);
++        assert_eq!(next.input_digest(), join.pre_target().batch().input_digest());
++        assert_eq!(next.feature_vector_q24(), join.pre_target().batch().feature_vector_q24());
++        let before = parent.head().evaluate(join.pre_target().batch())?;
++        let after = artifact.head().evaluate(&next)?;
++        let loss = |logits: &[i64]| -> u128 {
++            logits.iter().enumerate().map(|(i, value)| {
++                let difference = i128::from(*value) - if i == join.action_index() { i128::from(Q) } else { 0 };
++                (difference * difference) as u128
++            }).sum()
++        };
++        assert_eq!(loss(&before.action_logits_q24), 2 * (Q as u128) * (Q as u128));
++        assert!(loss(&after.action_logits_q24) < loss(&before.action_logits_q24));
++        if index == 0 {
++            assert!(after.action_logits_q24[2] > after.action_logits_q24[0]);
++        } else {
++            // Loss improves; this retention label is STILL NOT the argmax.
++            assert!(after.action_logits_q24[0] > after.action_logits_q24[2]);
++        }
++    }
++    assert!(matches!(outcome.history, Ok(CellHeadTrainingStatusV1::Completed { .. })));
++    let first = NativeFiniteTrainingReadbackV1::Finished(outcome.clone());
++    assert_eq!(handle.query(&prepared.request).await?, first);
++    assert_eq!(handle.wait(&prepared.request).await?, first);
++    model.registry.revoke(prepared.owners.update_authorization_id.as_str(), 1, [8; 32])?;
++    drop(handle.take_original_journal());
++    let before = std::fs::read(model.root.path().join(format!("{name}.journal")))?;
++    let mut cold = model.open(&prepared.stem, &prepared.owners)?;
++    assert_eq!(cold.readback(&prepared.request)?, outcome.history?);
++    assert_eq!(std::fs::read(model.root.path().join(format!("{name}.journal")))?, before);
++    let same_material = f.context(name)?.prepare(policies).await?;
++    let refusal = executor.prepare(same_material, cold, model.registry.verifier()).await;
++    assert!(matches!(refusal, Err(TrainingError::AttemptAlreadyAdmitted)));
++    assert_eq!(std::fs::read(model.root.path().join(format!("{name}.journal")))?, before);
++    Ok(())
++}
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/native_local_training_transport_tests.rs
+@@ -0,0 +1,188 @@
++//! Independent two-episode scenario. Both labels follow actual authorized
++//! transport; the later retention-loss improvement is not task success.
++
++use super::*;
++use std::{assert_eq, assert_ne};
++
++fn preferred_parent() -> Result<CellHeadArtifactV1> {
++    let cell = StableId::new("cell:local-read-fit")?;
++    let generation = Generation::new(7)?;
++    let encoder = local_read_state_feature_space_digest_v1();
++    let mut weights = vec![0; 5 * 64];
++    // Actual immutable operator selection: Initial(Primary)=class0 chooses
++    // Primary; Initial(Backup)=class1 chooses Backup. These are NOT fit weights.
++    weights[64 + 1] = 2 * Q;
++    let bias = vec![Q, 0, 0, 0, 0];
++    let digest = canonical_cell_head_digest_v1(&cell, generation, encoder, 64, 3, &weights, &bias, Q);
++    Ok(CellHeadArtifactV1::from_head(CellHeadV1::new(
++        cell, generation, encoder, digest, 64, 3, weights, bias, Q,
++    )?))
++}
++
++async fn observed_preferred_source(owner: &AgentdClient, client: &mut RemoteAppServerClient,
++    cwd: &Path, parent: &CellHeadArtifactV1, case: usize, preferred: LocalCellFileV1)
++    -> Result<LocalLabelSourceV1> {
++    let marker = format!("local-training-actual-body-{case}");
++    let file = cwd.join(match preferred { LocalCellFileV1::Primary => "primary.txt", LocalCellFileV1::Backup => "backup.txt" });
++    std::fs::write(&file, format!("{marker}\n"))?;
++    std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o600))?;
++    let local = core_test_support::test_codex::local(
++        codex_utils_absolute_path::AbsolutePathBuf::from_absolute_path(cwd.to_path_buf())?,
++    );
++    let started: ThreadStartResponse = timeout(RPC_TIMEOUT, client.request_typed(ClientRequest::ThreadStart {
++        request_id: RequestId::Integer(case as i64 + 1),
++        params: ThreadStartParams {
++            model: Some(MODEL.to_owned()), cwd: Some(cwd.to_str().ok_or("fixture cwd is not UTF-8")?.to_owned()),
++            approval_policy: Some(AskForApproval::Never), sandbox: Some(SandboxMode::ReadOnly), ephemeral: Some(true),
++            environments: Some(vec![TurnEnvironmentParams {
++                environment_id: local.environment_id, cwd: local.cwd.into(),
++                runtime_workspace_roots: Some(local.workspace_roots.into_iter().map(Into::into).collect()),
++            }]),
++            ..Default::default()
++        },
++    })).await??;
++    let selection_id = Sha256Digest::for_bytes(format!("actual-local-fit-selection-{case}").as_bytes());
++    let label_id = Sha256Digest::for_bytes(format!("actual-local-fit-label-{case}").as_bytes());
++    let selected = owner.local_cell_control(LocalCellControlV1::Select { selection: LocalCellSelectionV1 {
++        selection_id: selection_id.clone(), thread_id: started.thread.id.clone(), cwd: cwd.to_path_buf(),
++        preferred, head_json: String::from_utf8(parent.to_bytes()?)?,
++    }}).await?;
++    assert!(selected.current);
++    assert_eq!(selected.phase, LocalCellPhaseV1::Ready);
++    assert_eq!(selected.state_version, 0);
++    assert!(selected.execution.is_none());
++    let initial = LocalReadStateTextV1::from_canonical_text(&selected.canonical_state)?;
++    assert_eq!(initial.state_class(), if preferred == LocalCellFileV1::Primary { 0 } else { 1 });
++    assert!(owner.reserve_local_state_label(selection_id.clone(), 0,
++        Sha256Digest::for_bytes(format!("no-initial-fit-label-{case}").as_bytes())).await.is_err());
++    owner.local_cell_control(LocalCellControlV1::Step { selection_id: selection_id.clone(), expected_version: 0 }).await?;
++    let observed = timeout(Duration::from_secs(20), async {
++        loop {
++            let snapshot = owner.local_cell_control(LocalCellControlV1::Query { selection_id: selection_id.clone() }).await?;
++            if snapshot.phase == LocalCellPhaseV1::Observed {
++                return Ok::<_, Box<dyn std::error::Error + Send + Sync>>(snapshot);
++            }
++            if matches!(snapshot.phase, LocalCellPhaseV1::Unknown | LocalCellPhaseV1::Cancelled
++                | LocalCellPhaseV1::Declined | LocalCellPhaseV1::Stopped) {
++                return Err(format!("actual preferred read did not produce an observation: {:?}", snapshot.phase).into());
++            }
++            tokio::time::sleep(Duration::from_millis(10)).await;
++        }
++    }).await??;
++    assert!(observed.current);
++    assert_eq!(observed.state_version, 1);
++    let execution = observed.execution.as_ref().ok_or("missing actual preferred exec")?;
++    assert_eq!(execution.thread_id, started.thread.id);
++    assert_eq!(execution.action, preferred);
++    assert_eq!(execution.exit_code, 0);
++    assert!(!execution.turn_id.is_empty() && !execution.attempt_id.is_empty());
++    let state = LocalReadStateTextV1::from_canonical_text(&observed.canonical_state)?;
++    assert_eq!(state.kind(), LocalReadStateKindV1::Observed);
++    assert_eq!(state.state_class(), if preferred == LocalCellFileV1::Primary { 2 } else { 8 });
++    assert!(state.text().contains(&marker));
++    let source = owner.reserve_local_state_label(selection_id.clone(), 1, label_id.clone()).await?;
++    assert_eq!(source.execution(), execution);
++    assert_eq!(source.canonical_state(), observed.canonical_state);
++    assert_eq!(source.state_sha256(), &observed.state_sha256);
++    assert_eq!(source.selection_id(), &selection_id);
++    assert_eq!(source.label_id(), &label_id);
++    assert_ne!(source.fresh_thread_id(), source.execution().thread_id);
++    assert!(owner.reserve_local_state_label(selection_id, 1,
++        Sha256Digest::for_bytes(format!("no-duplicate-fit-label-{case}").as_bytes())).await.is_err());
++    Ok(source)
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn actual_two_local_states_reach_original_dual_fit_with_exact_source_and_model_use() -> Result<()> {
++    const AGENT: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c46";
++    let server = responses::start_mock_server().await;
++    let temporary = tempfile::tempdir()?;
++    let executable = actual_codex_executable()?;
++    let host = CognitiveTestHost::start_with_local_cell(temporary.path().join("h"),
++        codex_hepta_contracts::AgentId::parse(AGENT)?, MODEL, &format!("{}/v1", server.uri()), &executable,
++    ).await?;
++    let owner = AgentdClient::new(host.control_socket().to_path_buf(), host.agent_id().clone(), 1)?;
++    let health = owner.health().await?;
++    assert!(health.ready && !health.fenced);
++    std::fs::set_permissions(&health.workspace, std::fs::Permissions::from_mode(0o700))?;
++    let ingress = owner.session_ingress().await?;
++    let mut client = timeout(RPC_TIMEOUT, RemoteAppServerClient::connect_with_bounded_events(
++        RemoteAppServerConnectArgs {
++            endpoint: RemoteAppServerEndpoint::UnixSocket { socket_path: AbsolutePathBuf::from_absolute_path(ingress.socket_path)? },
++            client_name: "hepta-local-fit-test".into(), client_version: env!("CARGO_PKG_VERSION").into(),
++            experimental_api: true, mcp_server_openai_form_elicitation: false,
++            opt_out_notification_methods: Vec::new(), channel_capacity: 32,
++        }, 256,
++    )).await??;
++    let parent = preferred_parent()?;
++    let parent_bytes = parent.to_bytes()?;
++    let authority_directory = tempfile::tempdir()?;
++    let (authorizer, issuer) = crate::final_use_authorizer::tests::independent_test_authorizer(
++        authority_directory.path(), 2,
++    ).await?;
++    let driver = AppServerModelDriver::new(NativeWorkerConfig {
++        agentd_socket: host.control_socket().to_path_buf(), agent_id: host.agent_id().clone(),
++        generation: 1, model: MODEL.into(), timeout: Duration::from_secs(20),
++    })?.with_turn_start_authorizer(Arc::new(authorizer));
++    let journal_path = temporary.path().join("native.journal");
++    let mut durable = DurableInferenceControl::open(&journal_path, 8)
++        .map_err(|e| format!("open actual local-fit native journal: {e}"))?;
++    let mut joins = Vec::new();
++    for (case, preferred) in [LocalCellFileV1::Primary, LocalCellFileV1::Backup].into_iter().enumerate() {
++        let source = observed_preferred_source(&owner, &mut client, &health.workspace, &parent, case, preferred).await?;
++        let before = server.received_requests().await.ok_or("mock requests unavailable")?;
++        assert_eq!(before.iter().filter(|r| r.url.path().ends_with("/responses")).count(), case);
++        let response_id = format!("local-fit-response-{case}");
++        let item_id = format!("local-fit-answer-{case}");
++        let answer = serde_json::json!({"action_id": "stop"}).to_string();
++        let mut added = responses::ev_message_item_added(&item_id, "");
++        added["item"]["phase"] = serde_json::json!("final_answer");
++        let mut item = responses::ev_assistant_message(&item_id, &answer);
++        item["item"]["phase"] = serde_json::json!("final_answer");
++        let response = responses::mount_sse_once(&server, responses::sse(vec![
++            responses::ev_response_created(&response_id), added,
++            responses::ev_output_text_delta(&answer), item, responses::ev_completed(&response_id),
++        ])).await;
++        let request_id = format!("actual-local-fit-teacher-{case}");
++        let result = driver.run_local_state_label(&mut durable,
++            NativeAdmission { request_id: request_id.clone(), maximum_in_flight: 1 },
++            source.clone(), &CancellationToken::new(),
++        ).await?;
++        assert!(result.output.succeeded() && result.output.terminal_observed);
++        assert_eq!(result.status, NativeLocalLabelStatusV1::Joined);
++        assert_eq!(result.close, NativeLocalLabelCloseV1::Closed);
++        assert_eq!(result.output.thread_id, source.fresh_thread_id());
++        assert_eq!(response.requests().len(), 1);
++        assert!(response.single_request().body_contains_text(source.canonical_state()));
++        let join = result.join().ok_or("missing actual LocalRead fit join")?;
++        assert_eq!(join.pre_target().parent().to_bytes()?, parent_bytes);
++        assert_eq!(join.pre_target().request_id().as_str(), request_id);
++        assert_eq!(join.pre_target().state().state_class(), if case == 0 { 2 } else { 8 });
++        assert_eq!(join.pre_target().batch().generation().get(), 7);
++        assert_eq!(join.action_id().as_str(), "stop");
++        assert_eq!(join.action_index(), 2);
++        assert_eq!(join.observation().teacher_answer().ok_or("missing actual visible final answer")?.action_id(), join.action_id());
++        let submitted: TurnStartParams = serde_json::from_slice(join.observation().request_payload())?;
++        assert_eq!(submitted.environments, Some(Vec::new()));
++        assert!(submitted.additional_context.is_none());
++        match submitted.input.as_slice() {
++            [UserInput::Text { text, text_elements }] if text == source.canonical_state() && text_elements.is_empty() => {}
++            _ => return Err("actual teacher did not receive the exact state Text".into()),
++        }
++        let record = durable.native_record(&request_id).ok_or("missing actual Native settlement")?;
++        assert_eq!(record.state, NativeReservationState::Released);
++        assert_eq!(record.observation.as_ref(), Some(&result.output));
++        assert_eq!(join.authority(), AuthorityPosture::DENY_ALL);
++        joins.push(join.clone());
++        assert_eq!(owner.read_local_state_label(&source).await?.phase(), LocalCellLabelPhaseV1::Closed);
++    }
++    assert_ne!(joins[0].pre_target().batch().input_digest(), joins[1].pre_target().batch().input_digest());
++    memory_tests::exercise_distinct_training(&joins).await?;
++    assert_eq!(parent.to_bytes()?, parent_bytes, "a candidate never replaces the selected live parent");
++    let requests = server.received_requests().await.ok_or("mock requests unavailable")?;
++    assert_eq!(requests.iter().filter(|r| r.url.path().ends_with("/responses")).count(), 2);
++    issuer.await??;
++    let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
++    host.shutdown().await;
++    Ok(())
++}
+--- a/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs
++++ b/codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs
+@@ -69,6 +69,8 @@
+ pub use cell_input::NativeFiniteTrainingReadbackV1;
+ pub use cell_input::NativeFiniteTrainingRequestV1;
+ pub use cell_input::NativeFiniteTrainingSelectionV1;
++pub use cell_input::NativeLocalTrainingContextV1;
++pub use cell_input::NativeLocalTrainingSelectionV1;
+ pub use cell_input::NativeOrderedCandidateExportV1;
+ pub use cell_input::NativeOrderedInputCostV1;
+ pub use cell_input::NativePreTargetCellInputV1;

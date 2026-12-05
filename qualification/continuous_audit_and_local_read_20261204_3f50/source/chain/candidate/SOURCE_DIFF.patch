@@ -1,0 +1,732 @@
+--- a/trillionnium/crates/trnm-data-availability/src/bin/support/cell_q24_candidate_command.rs
++++ b/trillionnium/crates/trnm-data-availability/src/bin/support/cell_q24_candidate_command.rs
+@@ -3,6 +3,7 @@
+ use super::*;
+ use std::sync::atomic::{AtomicU64, Ordering};
+ use trnm_data_availability::cell::{prepare_selected_q24_candidate_v1,
++    prepare_selected_q24_local_read_candidate_v1, MAX_CELL_Q24_LOCAL_READ_CANDIDATE_EXPORT_BYTES_V1,
+     CellCacheConfigV4, MAX_CELL_Q24_CANDIDATE_EXPORT_BYTES_V1};
+ 
+ const TEMPORARY_PREFIX: &str = ".trnm-q24-";
+@@ -17,7 +18,19 @@
+     max_manifest_rows: u64,
+ }
+ 
+-pub(super) fn prepare(mut args: Args<'_>, common: &Common, started: Instant) -> Result<Value> {
++pub(super) fn prepare(args: Args<'_>, common: &Common, started: Instant) -> Result<Value> {
++    prepare_profile(args, common, started, CandidateProfile::Ordered)
++}
++
++pub(super) fn prepare_local_read(args: Args<'_>, common: &Common, started: Instant) -> Result<Value> {
++    prepare_profile(args, common, started, CandidateProfile::LocalRead)
++}
++
++#[derive(Clone, Copy)]
++enum CandidateProfile { Ordered, LocalRead }
++
++fn prepare_profile(mut args: Args<'_>, common: &Common, started: Instant,
++    profile: CandidateProfile) -> Result<Value> {
+     let expected_path = args.path("--expected-snapshot")?;
+     let execution_path = args.path("--execution-file")?;
+     let cache_path = args.path("--cache")?;
+@@ -43,7 +56,11 @@
+     if config.schema != "trnm.cell-q24.existing-cache.v1" {
+         return Err(invalid("Q24 existing cache configuration schema"));
+     }
+-    let exported = read_operator_file(&export_path, MAX_CELL_Q24_CANDIDATE_EXPORT_BYTES_V1)?;
++    let maximum_export_bytes = match profile {
++        CandidateProfile::Ordered => MAX_CELL_Q24_CANDIDATE_EXPORT_BYTES_V1,
++        CandidateProfile::LocalRead => MAX_CELL_Q24_LOCAL_READ_CANDIDATE_EXPORT_BYTES_V1,
++    };
++    let exported = read_operator_file(&export_path, maximum_export_bytes)?;
+     // This first open refuses a missing cache. The original write-capable open
+     // then verifies all four immutable limits; it cannot enlarge this cache.
+     let read = CellStoreV1::open_read_only(&cache_path)?;
+@@ -53,22 +70,25 @@
+     })?;
+     check_deadline(deadline)?;
+     let mut owner = common.open(&setup.policy)?;
+-    let prepared = prepare_selected_q24_candidate_v1(
+-        CellAdoptionUseV1 { owner: &mut owner, snapshot: &expected, execution: &execution.boundary() },
+-        &read, &write, &exported, CellReleaseLimitsV1 {
+-            max_payload_bytes: setup.model_bytes.checked_add(setup.environment_bytes)
+-                .ok_or_else(|| invalid("Q24 candidate byte budget overflow"))?,
+-            max_chunks: setup.model_chunks.checked_add(setup.environment_chunks)
+-                .ok_or_else(|| invalid("Q24 candidate chunk budget overflow"))?,
+-            deadline,
+-        },
+-    )?;
++    let execution = execution.boundary();
++    let choice = CellAdoptionUseV1 { owner: &mut owner, snapshot: &expected, execution: &execution };
++    let limits = CellReleaseLimitsV1 {
++        max_payload_bytes: setup.model_bytes.checked_add(setup.environment_bytes)
++            .ok_or_else(|| invalid("Q24 candidate byte budget overflow"))?,
++        max_chunks: setup.model_chunks.checked_add(setup.environment_chunks)
++            .ok_or_else(|| invalid("Q24 candidate chunk budget overflow"))?,
++        deadline,
++    };
++    let prepared = match profile {
++        CandidateProfile::Ordered => prepare_selected_q24_candidate_v1(choice, &read, &write, &exported, limits)?,
++        CandidateProfile::LocalRead => prepare_selected_q24_local_read_candidate_v1(choice, &read, &write, &exported, limits)?,
++    };
+     // The guard above finished successfully. Installing these data bytes is
+     // not observe/decide, nor a claim the same version is still selected now.
+     let bytes = prepared.version().encode();
+     install_output(&output_path, &bytes, deadline)?;
+     check_deadline(deadline)?;
+-    Ok(output("prepare-selected-q24-candidate", &owner.snapshot()?, json!({
++    let mut details = json!({
+         "prepared_parent_snapshot": snapshot_json(prepared.parent_snapshot()),
+         "candidate": hex(&prepared.version().commitment()),
+         "model_root": hex(&prepared.version().model().id()),
+@@ -77,7 +97,15 @@
+         "candidate_prepared": true, "candidate_observation_performed": false,
+         "adoption_performed": false, "training_history_verified": false,
+         "current_model_update_verified": false, "external_action_executed": false
+-    })))
++    });
++    let command = match profile {
++        CandidateProfile::Ordered => "prepare-selected-q24-candidate",
++        CandidateProfile::LocalRead => {
++            details["task_utility_verified"] = json!(false);
++            "prepare-selected-q24-local-read-candidate"
++        }
++    };
++    Ok(output(command, &owner.snapshot()?, details))
+ }
+ 
+ fn check_deadline(deadline: Instant) -> Result<()> {
+--- a/trillionnium/crates/trnm-data-availability/src/bin/trnm-cell-adoption.rs
++++ b/trillionnium/crates/trnm-data-availability/src/bin/trnm-cell-adoption.rs
+@@ -14,6 +14,7 @@
+ observe-selected-q24 --expected-snapshot FLOOR_JSON --execution-file CURRENT_OPERATOR_JSON --cache EXISTING_TCL4_DB --input-file PRIVATE_UTF8 --read-ms N
+ observe-selected-q24-local-read --expected-snapshot FLOOR_JSON --execution-file CURRENT_OPERATOR_JSON --cache EXISTING_TCL4_DB --input-file PRIVATE_CANONICAL_LOCAL_READ_JSON --read-ms N
+ prepare-selected-q24-candidate --expected-snapshot FLOOR_JSON --execution-file CURRENT_OPERATOR_JSON --cache EXISTING_TCL4_DB --cache-config-file PRIVATE_JSON --export-file PRIVATE_HQCX0001 --output-file NEW_OR_EXACT_TCV1 --read-ms N
++prepare-selected-q24-local-read-candidate --expected-snapshot FLOOR_JSON --execution-file CURRENT_OPERATOR_JSON --cache EXISTING_TCL4_DB --cache-config-file PRIVATE_JSON --export-file PRIVATE_HQLX0001 --output-file NEW_OR_EXACT_TCV1 --read-ms N
+ HEX32 and HEX64 mean exactly 32 and 64 bytes in lowercase hexadecimal.
+ Policy JSON schema trnm.cell.adoption.policy.v1 requires node_id, policy_id, scope,
+ execution {network,consensus,fees,root_authority,node_software,protocol_configuration},
+@@ -132,6 +133,7 @@
+                 | "observe-selected-q24"
+                 | "observe-selected-q24-local-read"
+                 | "prepare-selected-q24-candidate"
++                | "prepare-selected-q24-local-read-candidate"
+         ) {
+             return Err(invalid("unknown local adoption command; use --help"));
+         }
+@@ -160,6 +162,7 @@
+             "observe-selected-q24" => observe_q24(args, &common, started)?,
+             "observe-selected-q24-local-read" => local_read::observe(args, &common, started)?,
+             "prepare-selected-q24-candidate" => candidate::prepare(args, &common, started)?,
++            "prepare-selected-q24-local-read-candidate" => candidate::prepare_local_read(args, &common, started)?,
+             _ => unreachable!(),
+         };
+         let mut stdout = std::io::stdout().lock();
+--- a/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/candidate.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/candidate.rs
+@@ -1,7 +1,7 @@
+ //! Explicit preparation of untrusted candidate data under the current owner.
+ //! This writes only the disposable cache, never observes/adopts a TCA1 version.
+ 
+-use super::{candidate_wire, ordered_input, selected, CellDigestV1};
++use super::{candidate_wire, local_candidate_wire, ordered_input, selected, CellDigestV1};
+ use crate::cell::{
+     require, CellAdoptionSnapshotV1, CellAdoptionUseV1, CellChunkV1, CellClosureFileV1,
+     CellContextV1, CellErrorV1, CellFileRoleV1, CellManifestV1, CellModelReleaseRootV1,
+@@ -49,6 +49,35 @@
+     exported: &[u8],
+     limits: CellReleaseLimitsV1,
+ ) -> CellResultV1<CellQ24PreparedCandidateV1> {
++    prepare_selected(choice, selected_cache, destination_cache, exported, limits, Profile::Ordered)
++}
++
++/// Prepare only an explicitly approved LocalRead-family candidate. HQLX0001
++/// retains historical data but supplies no Chain authority or utility result.
++/// Cache/owner/late-error semantics are identical to the existing prepare API.
++pub fn prepare_selected_q24_local_read_candidate_v1(
++    choice: CellAdoptionUseV1<'_>,
++    selected_cache: &CellStoreV1,
++    destination_cache: &CellStoreV1,
++    exported: &[u8],
++    limits: CellReleaseLimitsV1,
++) -> CellResultV1<CellQ24PreparedCandidateV1> {
++    prepare_selected(choice, selected_cache, destination_cache, exported, limits, Profile::LocalRead)
++}
++
++#[derive(Clone, Copy)]
++enum Profile { Ordered, LocalRead }
++
++struct CandidateInput<'a> { bytes: &'a [u8], profile: Profile }
++
++fn prepare_selected(
++    choice: CellAdoptionUseV1<'_>,
++    selected_cache: &CellStoreV1,
++    destination_cache: &CellStoreV1,
++    exported: &[u8],
++    limits: CellReleaseLimitsV1,
++    profile: Profile,
++) -> CellResultV1<CellQ24PreparedCandidateV1> {
+     ordered_input::deadline(limits.deadline)?;
+     selected_cache.require_read_only()?;
+     require(
+@@ -57,7 +86,10 @@
+         "Q24 same existing cache configuration",
+     )?;
+     require(
+-        exported.len() <= candidate_wire::MAX_CELL_Q24_CANDIDATE_EXPORT_BYTES_V1,
++        exported.len() <= match profile {
++            Profile::Ordered => candidate_wire::MAX_CELL_Q24_CANDIDATE_EXPORT_BYTES_V1,
++            Profile::LocalRead => local_candidate_wire::MAX_CELL_Q24_LOCAL_READ_CANDIDATE_EXPORT_BYTES_V1,
++        },
+         "Q24 candidate export byte bound",
+     )?;
+     let CellAdoptionUseV1 {
+@@ -79,7 +111,7 @@
+                 snapshot,
+                 selected_cache,
+                 destination_cache,
+-                exported,
++                CandidateInput { bytes: exported, profile },
+                 limits,
+             )
+         },
+@@ -94,15 +126,28 @@
+     snapshot: &CellAdoptionSnapshotV1,
+     read: &CellStoreV1,
+     write: &CellStoreV1,
+-    exported: &[u8],
+-    limits: CellReleaseLimitsV1,
+-) -> CellResultV1<CellQ24PreparedCandidateV1> {
+-    let packet = candidate_wire::decode(exported, limits.deadline)?;
+-    let current = selected::load_selected(selected, read, limits)?;
+-    require(
+-        packet.binding_bytes == current.binding_bytes
+-            && packet.parent_bytes == current.head_bytes
+-            && packet.parent_generation == current.head.generation,
++    input: CandidateInput<'_>,
++    limits: CellReleaseLimitsV1,
++) -> CellResultV1<CellQ24PreparedCandidateV1> {
++    let CandidateInput { bytes: exported, profile } = input;
++    let packet = match profile {
++        Profile::Ordered => candidate_wire::decode(exported, limits.deadline)?,
++        Profile::LocalRead => local_candidate_wire::decode(exported, limits.deadline)?,
++    };
++    let (binding_bytes, head_bytes, generation) = match profile {
++        Profile::Ordered => {
++            let current = selected::load_selected(selected, read, limits)?;
++            (current.binding_bytes, current.head_bytes, current.head.generation)
++        }
++        Profile::LocalRead => {
++            let current = selected::load_local_selected(selected, read, limits)?;
++            (current.binding_bytes, current.head_bytes, current.head.generation)
++        }
++    };
++    require(
++        packet.binding_bytes == binding_bytes
++            && packet.parent_bytes == head_bytes
++            && packet.parent_generation == generation,
+         "Q24 exported parent and immutable configuration differ from actual selection",
+     )?;
+     let closure = selected.model().closure();
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/local_candidate_tests.rs
+@@ -0,0 +1,230 @@
++//! Synthetic transport exercises the actual TCA1 owner and cache. It does not
++//! claim a training run, an authenticated history, a useful model or a grant.
++
++use super::*;
++use crate::cell as api;
++use api::{CellAdoptionOwnerV1, CellAdoptionUseV1, CellReleaseLimitsV1, CellStoreV1};
++use std::time::Duration;
++
++use super::super::tests::support;
++
++struct Packet {
++    metadata: Metadata,
++    binding: Vec<u8>,
++    parent: Vec<u8>,
++    candidate: Vec<u8>,
++}
++
++impl Packet {
++    fn new(cell_id: &str) -> Self {
++        let binding = CellQ24LocalReadBindingV1::new(cell_id.into()).unwrap();
++        let mut weights = vec![0; 5 * WIDTH];
++        weights[2] = support::Q;
++        let mut head = HeadWire {
++            profile: "cell-head-affine-q24-v1".into(), cell_id: cell_id.into(),
++            generation: 7, encoder_digest: binding.encoder_digest(), head_digest: [0; 32],
++            input_width: WIDTH, action_width: 3, weights_q24: weights,
++            bias_q24: vec![0, 0, 0, -support::Q / 2, support::Q / 8],
++            abstain_threshold_q24: support::Q / 4,
++        };
++        head.head_digest = head.semantic_digest();
++        let parent_head = head.head_digest;
++        let parent = serde_json::to_vec(&head).unwrap();
++        head.generation = 8;
++        head.weights_q24[2] += 1;
++        head.head_digest = head.semantic_digest();
++        let candidate = serde_json::to_vec(&head).unwrap();
++        let binding = binding.to_bytes().unwrap();
++        let historical = || HistoricalAuthorization {
++            owner_id: "declared.owner".into(), authorization_id: "declared.use".into(),
++            revision: 1, current_frontier: [11; 32], authorization_digest: [12; 32],
++            use_digest: [13; 32],
++        };
++        let workspace = "ab".repeat(32);
++        let principal = sha(&serde_json::to_vec(&(
++            "hepta.native.local-read.consumer-principal.v1", "declared.agent", &workspace,
++        )).unwrap());
++        let source_profile = super::super::hash_parts(&[
++            b"hepta.native.local-read-profile.v1\0", &sha(&parent), &parent_head,
++            &7_u64.to_be_bytes(), &local_read_input::schema_digest(),
++            &local_read_input::feature_space_digest(), &[14; 32],
++        ]);
++        let metadata = Metadata {
++            schema: "hepta.native.local-read-candidate-export.metadata.v1".into(),
++            fact: "original-journal-completed-candidate;historical-data-only".into(),
++            numerical_profile: NUMERICAL_PROFILE.into(), projection_recipe: local_read_input::schema_digest(),
++            proposal_id: "declared.proposal".into(), consumer_agent: "declared.agent".into(),
++            consumer_workspace: workspace, run_id: "declared.run".into(),
++            principal_digest: principal, use_digest: [13; 32], dataset_digest: [15; 32],
++            dataset_bytes: 512, source_frontier: [11; 32],
++            credit_profile_digest: sha(b"hepta.native.local-read.no-utility-credit.v1"),
++            trainable_mask_digest: [16; 32], trainable_parameter_count: 195,
++            budget: [512, 10000, 1000000, 65536], source_profile_digest: source_profile,
++            source_use_context_digest: [17; 32], numerical_binding_digest: [18; 32],
++            action_semantics_digest: [14; 32],
++            target_recipe_digest: sha(b"hepta.native.local-read.actual-action.onehot-q24.v1"),
++            binding_sha256: sha(&binding), parent_artifact_sha256: sha(&parent),
++            candidate_artifact_sha256: sha(&candidate), parent_head_digest: parent_head,
++            candidate_head_digest: head.head_digest, from_generation: 7, candidate_generation: 8,
++            training_rows: 1, retention_evaluations: [1, 1],
++            source_authorization: historical(), model_authorization: historical(),
++            current_authority: false, adoption_permission: false,
++            transported_training_history_verified: false, task_utility_verified: false,
++        };
++        Self { metadata, binding, parent, candidate }
++    }
++
++    fn encode(&self) -> Vec<u8> {
++        let metadata = serde_json::to_vec(&self.metadata).unwrap();
++        let mut bytes = b"HQLX0001".to_vec();
++        for section in [&metadata, &self.binding, &self.parent, &self.candidate] {
++            bytes.extend_from_slice(&(section.len() as u32).to_be_bytes());
++            bytes.extend_from_slice(section);
++        }
++        let checksum = super::super::hash_parts(&[DOMAIN, &bytes]);
++        bytes.extend_from_slice(&checksum);
++        bytes
++    }
++}
++
++fn anchor(cache: &CellStoreV1, packet: &Packet) -> api::CellVersionManifestV1 {
++    let payload = |context: api::CellContextV1, path: &str, role, dependencies, bytes: &[u8]| {
++        let file = tempfile::NamedTempFile::new().unwrap();
++        support::write_private(file.path(), bytes);
++        let manifest = cache.pack_file(file.path(), context, 16_384).unwrap();
++        (api::CellClosureFileV1 { path: path.into(), role, manifest: manifest.id(),
++            payload_sha256: manifest.payload_sha256(), payload_bytes: bytes.len() as u64,
++            dependencies }, manifest)
++    };
++    let context = api::CellContextV1 {
++        family: api::CELL_Q24_LOCAL_READ_FAMILY_V1.into(), base: [61; 32], parent: [62; 32],
++        tokenizer: [63; 32], layout: [64; 32], runtime: [65; 32],
++    };
++    let (environment_file, environment_manifest) = payload(context.clone(), "environment.bin",
++        api::CellFileRoleV1::Configuration, vec![], b"independent synthetic environment");
++    let environment = api::CellReleaseClosureV1::new(context, 1, [66; 32], vec![0],
++        vec![environment_file]).unwrap();
++    let context = api::CellContextV1 {
++        family: api::CELL_Q24_LOCAL_READ_FAMILY_V1.into(), base: [71; 32], parent: [72; 32],
++        tokenizer: api::cell_q24_local_read_no_tokenizer_v1(), layout: sha(&packet.binding),
++        runtime: environment.id(),
++    };
++    let (binding_file, binding_manifest) = payload(context.clone(), "q24/binding.json",
++        api::CellFileRoleV1::Configuration, vec![], &packet.binding);
++    let (head_file, head_manifest) = payload(context.clone(), "q24/head.json",
++        api::CellFileRoleV1::Base, vec![0], &packet.parent);
++    let closure = api::CellReleaseClosureV1::new(context, 7,
++        api::cell_q24_local_read_loader_profile_v1(), vec![1], vec![binding_file, head_file]).unwrap();
++    let model = api::CellModelReleaseRootV1::new(closure, vec![]).unwrap();
++    let mut manifests = vec![environment_manifest, binding_manifest, head_manifest];
++    manifests.sort_by_key(api::CellManifestV1::id);
++    api::CellVersionManifestV1::new(model, environment, manifests).unwrap()
++}
++
++fn limits() -> CellReleaseLimitsV1 {
++    CellReleaseLimitsV1 { max_payload_bytes: 2 << 20, max_chunks: 64,
++        deadline: Instant::now() + Duration::from_secs(10) }
++}
++
++fn adopt(owner: &mut CellAdoptionOwnerV1, version: &api::CellVersionManifestV1,
++    parent: Option<&api::CellVersionManifestV1>, request: u8) -> api::CellAdoptionSnapshotV1 {
++    owner.observe_candidate(version, parent.map(|v| v.commitment()),
++        api::CellCandidateEvidenceV1::default()).unwrap();
++    let before = owner.snapshot().unwrap();
++    owner.decide([request; 32], &before, api::CellAdoptionActionV1::Adopt,
++        version.commitment(), [request; 64]).unwrap().after().clone()
++}
++
++fn choice<'a>(owner: &'a mut CellAdoptionOwnerV1, snapshot: &'a api::CellAdoptionSnapshotV1,
++    execution: &'a api::CellExecutionBoundaryV1) -> CellAdoptionUseV1<'a> {
++    CellAdoptionUseV1 { owner, snapshot, execution }
++}
++
++#[test]
++fn local_read_candidate_wire_refuses_other_profiles_and_authority_claims() {
++    let packet = Packet::new("synthetic.local-cell");
++    let encoded = packet.encode();
++    let decoded = decode(&encoded, limits().deadline).unwrap();
++    assert_eq!(decoded.parent_bytes, packet.parent);
++    assert_eq!(decoded.candidate_bytes, packet.candidate);
++    assert!(super::super::candidate_wire::decode(&encoded, limits().deadline).is_err());
++    for variant in 0..11 {
++        let mut bad = Packet::new("synthetic.local-cell");
++        match variant {
++            0 => bad.metadata.current_authority = true,
++            1 => bad.metadata.adoption_permission = true,
++            2 => bad.metadata.transported_training_history_verified = true,
++            3 => bad.metadata.task_utility_verified = true,
++            4 => bad.metadata.numerical_profile = "other-numerical-profile".into(),
++            5 => bad.metadata.schema = "hepta.native.ordered-candidate-export.metadata.v1".into(),
++            6 => bad.metadata.projection_recipe = [99; 32],
++            7 => bad.metadata.credit_profile_digest = [99; 32],
++            8 => bad.metadata.target_recipe_digest = [99; 32],
++            9 => bad.metadata.source_profile_digest = [99; 32],
++            _ => bad.metadata.principal_digest = super::super::hash_parts(&[
++                b"hepta.native.finite-cell.consumer-principal.v1\0", b"declared.agent",
++                bad.metadata.consumer_workspace.as_bytes()]),
++        }
++        assert!(decode(&bad.encode(), limits().deadline).is_err(), "variant {variant}");
++    }
++    let mut bad = encoded.clone(); bad[0] = b'X';
++    assert!(decode(&bad, limits().deadline).is_err());
++    let mut bad = encoded.clone(); bad.push(0);
++    assert!(decode(&bad, limits().deadline).is_err());
++    assert!(decode(&encoded[..encoded.len() - 1], limits().deadline).is_err());
++    let mut frozen = Packet::new("synthetic.local-cell");
++    let binding = CellQ24LocalReadBindingV1::decode(&frozen.binding).unwrap();
++    let mut changed = HeadWire::decode_local_read(&frozen.candidate, &binding, 8).unwrap();
++    changed.bias_q24[3] += 1;
++    changed.head_digest = changed.semantic_digest();
++    frozen.candidate = serde_json::to_vec(&changed).unwrap();
++    frozen.metadata.candidate_artifact_sha256 = sha(&frozen.candidate);
++    frozen.metadata.candidate_head_digest = changed.head_digest;
++    assert!(decode(&frozen.encode(), limits().deadline).is_err());
++}
++
++#[test]
++fn actual_local_read_candidate_prepare_checks_selected_parent_without_adopting() {
++    let f = support::Dataset::new();
++    let packet = Packet::new("synthetic.local-cell");
++    let exported = packet.encode();
++    let anchor = anchor(&f.cache, &packet);
++    let boundary = api::CellModelUpdateBoundaryV1::new(&anchor,
++        vec![api::CellFileRoleV1::Base], f.execution.clone(), 2 << 20, 64).unwrap();
++    let policy = api::CellAdoptionPolicyV1::new([81; 32], [82; 32], [83; 32], boundary).unwrap();
++    let mut owner = CellAdoptionOwnerV1::create(&f.owner_path, &policy).unwrap();
++    let selected = adopt(&mut owner, &anchor, None, 1);
++    assert!(api::prepare_selected_q24_candidate_v1(choice(&mut owner, &selected, &f.execution), &f.read_only_cache,
++        &f.cache, &exported, limits()).is_err());
++    assert!(api::prepare_selected_q24_local_read_candidate_v1(choice(&mut owner, &selected, &f.execution), &f.cache,
++        &f.cache, &exported, limits()).is_err());
++    let other = Packet::new("synthetic.other-cell").encode();
++    assert!(api::prepare_selected_q24_local_read_candidate_v1(choice(&mut owner, &selected, &f.execution), &f.read_only_cache,
++        &f.cache, &other, limits()).is_err());
++    let mut wrong = f.execution.clone(); wrong.fees = [99; 32];
++    assert!(api::prepare_selected_q24_local_read_candidate_v1(CellAdoptionUseV1 {
++        owner: &mut owner, snapshot: &selected, execution: &wrong,
++    }, &f.read_only_cache, &f.cache, &exported, limits()).is_err());
++    let mut small = limits(); small.max_payload_bytes = 1;
++    assert!(api::prepare_selected_q24_local_read_candidate_v1(choice(&mut owner, &selected, &f.execution), &f.read_only_cache,
++        &f.cache, &exported, small).is_err());
++    let prepared = api::prepare_selected_q24_local_read_candidate_v1(choice(&mut owner, &selected, &f.execution),
++        &f.read_only_cache, &f.cache, &exported, limits()).unwrap();
++    assert_eq!(owner.snapshot().unwrap().encode(), selected.encode());
++    assert_eq!(prepared.parent_snapshot().encode(), selected.encode());
++    assert_ne!(prepared.version().commitment(), anchor.commitment());
++    let payload = super::super::selected::load_local_selected(prepared.version(), &f.read_only_cache, limits()).unwrap();
++    assert_eq!(payload.binding_bytes, packet.binding);
++    assert_eq!(payload.head_bytes, packet.candidate);
++    drop(owner);
++    let mut owner = CellAdoptionOwnerV1::open(&f.owner_path, &policy, &selected).unwrap();
++    let cold = api::prepare_selected_q24_local_read_candidate_v1(CellAdoptionUseV1 {
++        owner: &mut owner, snapshot: &selected, execution: &f.execution,
++    }, &f.read_only_cache, &f.cache, &exported, limits()).unwrap();
++    assert_eq!(cold.version().encode(), prepared.version().encode());
++    // Only this explicit, separate fixture operator decision adopts the data.
++    adopt(&mut owner, prepared.version(), Some(&anchor), 2);
++    assert!(api::prepare_selected_q24_local_read_candidate_v1(CellAdoptionUseV1 {
++        owner: &mut owner, snapshot: &selected, execution: &f.execution,
++    }, &f.read_only_cache, &f.cache, &exported, limits()).is_err());
++}
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/local_candidate_wire.rs
+@@ -0,0 +1,221 @@
++//! HQLX0001 is a separate LocalRead, original-Dual-only data profile.
++//! Declared metadata is never a witness, source grant, utility result or lease.
++
++use super::{
++    codec::{stable_id, HeadWire},
++    candidate_wire::{sha, Decoded}, local_read::CellQ24LocalReadBindingV1, local_read_input,
++    ordered_input, CellErrorV1, CellResultV1, WIDTH,
++};
++use crate::cell::require;
++use serde::{Deserialize, Serialize};
++use std::time::Instant;
++
++pub const MAX_CELL_Q24_LOCAL_READ_CANDIDATE_EXPORT_BYTES_V1: usize = 2_121_784;
++const DOMAIN: &[u8] = b"hepta.native.local-read-candidate-export.v1\0";
++const NUMERICAL_PROFILE: &str = "cell-head-action-only-dual-k-f64-exact-gap-q24-v1";
++
++#[derive(Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++struct HistoricalAuthorization {
++    owner_id: String,
++    authorization_id: String,
++    revision: u64,
++    current_frontier: [u8; 32],
++    authorization_digest: [u8; 32],
++    use_digest: [u8; 32],
++}
++
++#[derive(Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Metadata {
++    schema: String,
++    fact: String,
++    numerical_profile: String,
++    projection_recipe: [u8; 32],
++    proposal_id: String,
++    consumer_agent: String,
++    consumer_workspace: String,
++    run_id: String,
++    principal_digest: [u8; 32],
++    use_digest: [u8; 32],
++    dataset_digest: [u8; 32],
++    dataset_bytes: u64,
++    source_frontier: [u8; 32],
++    credit_profile_digest: [u8; 32],
++    trainable_mask_digest: [u8; 32],
++    trainable_parameter_count: usize,
++    budget: [u64; 4],
++    source_profile_digest: [u8; 32],
++    source_use_context_digest: [u8; 32],
++    numerical_binding_digest: [u8; 32],
++    action_semantics_digest: [u8; 32],
++    target_recipe_digest: [u8; 32],
++    binding_sha256: [u8; 32],
++    parent_artifact_sha256: [u8; 32],
++    candidate_artifact_sha256: [u8; 32],
++    parent_head_digest: [u8; 32],
++    candidate_head_digest: [u8; 32],
++    from_generation: u64,
++    candidate_generation: u64,
++    training_rows: usize,
++    retention_evaluations: [u32; 2],
++    source_authorization: HistoricalAuthorization,
++    model_authorization: HistoricalAuthorization,
++    current_authority: bool,
++    adoption_permission: bool,
++    transported_training_history_verified: bool,
++    task_utility_verified: bool,
++}
++
++pub(super) fn decode(bytes: &[u8], end: Instant) -> CellResultV1<Decoded<'_>> {
++    ordered_input::deadline(end)?;
++    require(
++        bytes.len() <= MAX_CELL_Q24_LOCAL_READ_CANDIDATE_EXPORT_BYTES_V1 && bytes.len() >= 60,
++        "Q24 candidate export byte bound",
++    )?;
++    require(&bytes[..8] == b"HQLX0001", "Q24 candidate export version")?;
++    let signed_end = bytes.len() - 32;
++    let packet_digest = super::hash_parts(&[DOMAIN, &bytes[..signed_end]]);
++    require(
++        bytes[signed_end..] == packet_digest,
++        "Q24 candidate transport checksum",
++    )?;
++    let mut cursor = 8_usize;
++    let mut sections = [&[][..]; 4];
++    for (index, maximum) in [16384, 8192, 1048576, 1048576].into_iter().enumerate() {
++        ordered_input::deadline(end)?;
++        let length_end = cursor
++            .checked_add(4)
++            .ok_or(CellErrorV1::Invalid("Q24 export length"))?;
++        require(length_end <= signed_end, "Q24 export truncated length")?;
++        let length = u32::from_be_bytes(
++            bytes[cursor..length_end]
++                .try_into()
++                .map_err(|_| CellErrorV1::Invalid("Q24 export length"))?,
++        ) as usize;
++        require(length > 0 && length <= maximum, "Q24 export section bound")?;
++        let next = length_end
++            .checked_add(length)
++            .ok_or(CellErrorV1::Invalid("Q24 export section end"))?;
++        require(next <= signed_end, "Q24 export truncated section")?;
++        sections[index] = &bytes[length_end..next];
++        cursor = next;
++    }
++    require(cursor == signed_end, "Q24 export trailing bytes")?;
++    let [metadata, binding_bytes, parent_bytes, candidate_bytes] = sections;
++    let m: Metadata = serde_json::from_slice(metadata)
++        .map_err(|_| CellErrorV1::Invalid("Q24 export metadata"))?;
++    let canonical =
++        serde_json::to_vec(&m).map_err(|_| CellErrorV1::Invalid("Q24 export metadata encoding"))?;
++    require(canonical == metadata, "Q24 export canonical metadata")?;
++    let binding = CellQ24LocalReadBindingV1::decode(binding_bytes)?;
++    let parent = HeadWire::decode_local_read(parent_bytes, &binding, m.from_generation)?;
++    let candidate = HeadWire::decode_local_read(candidate_bytes, &binding, m.candidate_generation)?;
++    require(
++        m.schema == "hepta.native.local-read-candidate-export.metadata.v1"
++            && m.fact == "original-journal-completed-candidate;historical-data-only"
++            && m.numerical_profile == NUMERICAL_PROFILE
++            && m.projection_recipe == local_read_input::schema_digest()
++            && !m.current_authority
++            && !m.adoption_permission
++            && !m.transported_training_history_verified
++            && !m.task_utility_verified,
++        "Q24 export historical data profile",
++    )?;
++    require(
++        m.binding_sha256 == sha(binding_bytes)
++            && m.parent_artifact_sha256 == sha(parent_bytes)
++            && m.candidate_artifact_sha256 == sha(candidate_bytes)
++            && m.parent_head_digest == parent.head_digest
++            && m.candidate_head_digest == candidate.head_digest,
++        "Q24 export actual section identities",
++    )?;
++    require(
++        m.from_generation.checked_add(1) == Some(m.candidate_generation)
++            && parent.action_width == 3
++            && parent.cell_id == candidate.cell_id
++            && parent.encoder_digest == candidate.encoder_digest
++            && parent.action_width == candidate.action_width
++            && parent.abstain_threshold_q24 == candidate.abstain_threshold_q24,
++        "Q24 exported action-only next head",
++    )?;
++    let split = parent.action_width * WIDTH;
++    require(
++        parent.weights_q24[split..] == candidate.weights_q24[split..]
++            && parent.bias_q24[parent.action_width..] == candidate.bias_q24[parent.action_width..]
++            && (parent.weights_q24 != candidate.weights_q24
++                || parent.bias_q24 != candidate.bias_q24),
++        "Q24 exported frozen value uncertainty and changed actions",
++    )?;
++    require(
++        [
++            &m.proposal_id,
++            &m.consumer_agent,
++            &m.run_id,
++            &m.source_authorization.owner_id,
++            &m.source_authorization.authorization_id,
++            &m.model_authorization.owner_id,
++            &m.model_authorization.authorization_id,
++        ]
++        .into_iter()
++        .all(|id| stable_id(id))
++            && m.consumer_workspace.len() == 64
++            && m.consumer_workspace
++                .bytes()
++                .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)),
++        "Q24 export bounded declared identities",
++    )?;
++    // Original LocalRead consumer uses a framed JSON tuple, not the Ordered
++    // finite-cell byte concatenation. This only checks declared consistency.
++    let principal_bytes = serde_json::to_vec(&(
++        "hepta.native.local-read.consumer-principal.v1",
++        &m.consumer_agent, &m.consumer_workspace,
++    )).map_err(|_| CellErrorV1::Invalid("LocalRead principal encoding"))?;
++    let principal = sha(&principal_bytes);
++    let source_profile = super::hash_parts(&[
++        b"hepta.native.local-read-profile.v1\0", &sha(parent_bytes),
++        &parent.head_digest, &parent.generation.to_be_bytes(),
++        &local_read_input::schema_digest(), &local_read_input::feature_space_digest(),
++        &m.action_semantics_digest,
++    ]);
++    require(
++        m.principal_digest == principal
++            && m.source_profile_digest == source_profile
++            && m.source_use_context_digest != [0; 32]
++            && m.action_semantics_digest != [0; 32]
++            && m.numerical_binding_digest != [0; 32]
++            && m.credit_profile_digest == sha(b"hepta.native.local-read.no-utility-credit.v1")
++            && m.target_recipe_digest == sha(b"hepta.native.local-read.actual-action.onehot-q24.v1")
++            && m.use_digest != [0; 32]
++            && m.source_authorization.use_digest == m.use_digest
++            && m.model_authorization.use_digest == m.use_digest
++            && m.source_authorization.current_frontier == m.source_frontier
++            && m.source_authorization.revision > 0
++            && m.model_authorization.revision > 0
++            && (1..=1_048_576).contains(&m.dataset_bytes)
++            && m.budget[0] >= m.dataset_bytes
++            && m.budget.into_iter().all(|n| n > 0)
++            && m.trainable_parameter_count == parent.action_width * (WIDTH + 1)
++            && m.training_rows > 0
++            && m.retention_evaluations[0] > 0
++            && m.retention_evaluations[0] == m.retention_evaluations[1]
++            && m.training_rows
++                .checked_add(m.retention_evaluations[0] as usize)
++                .is_some_and(|n| n <= 32),
++        "Q24 export internal historical observations",
++    )?;
++    ordered_input::deadline(end)?;
++    Ok(Decoded {
++        binding_bytes,
++        parent_bytes,
++        candidate_bytes,
++        parent_generation: parent.generation,
++        candidate_generation: candidate.generation,
++        packet_digest,
++        metadata_sha256: sha(metadata),
++    })
++}
++
++#[cfg(test)]
++#[path = "local_candidate_tests.rs"]
++mod tests;
+--- a/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/tests.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/tests.rs
+@@ -8,7 +8,7 @@
+ };
+ 
+ #[path = "../../../tests/support/q24_local.rs"]
+-mod support;
++pub(super) mod support;
+ #[path = "local_read_tests.rs"]
+ mod local_read;
+ 
+--- a/trillionnium/crates/trnm-data-availability/src/cell/q24_readout.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/q24_readout.rs
+@@ -8,6 +8,7 @@
+ 
+ mod candidate;
+ mod candidate_wire;
++mod local_candidate_wire;
+ mod codec;
+ mod ordered_input;
+ mod selected;
+@@ -18,7 +19,8 @@
+     CellQ24LocalReadBindingV1, CellQ24LocalReadObservationV1, CELL_Q24_LOCAL_READ_FAMILY_V1,
+     MAX_CELL_Q24_LOCAL_READ_INPUT_BYTES_V1};
+ pub use local_read_selected::observe_selected_q24_local_read_v1;
+-pub use candidate::{prepare_selected_q24_candidate_v1, CellQ24PreparedCandidateV1};
++pub use candidate::{prepare_selected_q24_candidate_v1, prepare_selected_q24_local_read_candidate_v1, CellQ24PreparedCandidateV1};
++pub use local_candidate_wire::MAX_CELL_Q24_LOCAL_READ_CANDIDATE_EXPORT_BYTES_V1;
+ pub use candidate_wire::MAX_CELL_Q24_CANDIDATE_EXPORT_BYTES_V1;
+ 
+ pub use codec::CellQ24OrderedBindingV1;
+--- a/trillionnium/crates/trnm-data-availability/src/cell.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell.rs
+@@ -60,9 +60,9 @@
+     observe_selected_q24_local_read_v1, CellQ24LocalReadBindingV1, CellQ24LocalReadObservationV1,
+     CELL_Q24_LOCAL_READ_FAMILY_V1, MAX_CELL_Q24_LOCAL_READ_INPUT_BYTES_V1,
+     cell_q24_loader_profile_v1, cell_q24_no_tokenizer_v1, observe_selected_q24_utf8_v1,
+-    prepare_selected_q24_candidate_v1, CellQ24ObservationV1, CellQ24OrderedBindingV1,
++    prepare_selected_q24_candidate_v1, prepare_selected_q24_local_read_candidate_v1, CellQ24ObservationV1, CellQ24OrderedBindingV1,
+     CellQ24PreparedCandidateV1, CELL_Q24_FAMILY_V1, MAX_CELL_Q24_ARTIFACT_BYTES_V1,
+-    MAX_CELL_Q24_CANDIDATE_EXPORT_BYTES_V1, MAX_CELL_Q24_INPUT_BYTES_V1,
++    MAX_CELL_Q24_CANDIDATE_EXPORT_BYTES_V1, MAX_CELL_Q24_LOCAL_READ_CANDIDATE_EXPORT_BYTES_V1, MAX_CELL_Q24_INPUT_BYTES_V1,
+ };
+ 
+ pub use archive::{

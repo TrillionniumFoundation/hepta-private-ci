@@ -1,0 +1,629 @@
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_onehot.rs
+@@ -0,0 +1,212 @@
++//! Explicit finite LocalRead proposal with the original quantized-head bound.
++//! A valid numeric Observed column does not establish an actual observation.
++
++use super::CellHeadRidgeError;
++use super::TargetChannels;
++use super::validate_samples_for_targets;
++use crate::CellActionHeadBindingV1;
++use crate::CellActionHeadTrainingSpecV1;
++use crate::CellHeadActionOnlyCertificateV1;
++use crate::CellHeadActionOnlyStatisticsV1;
++use crate::CellHeadArtifactV1;
++use crate::CellHeadFitSampleV1;
++use crate::CellHeadV1;
++use crate::CellScopeV1;
++use crate::LOCAL_READ_STATE_ACTION_IDS_V1;
++use crate::LOCAL_READ_STATE_WIDTH_V1;
++use crate::MAX_CELL_HEAD_Q24_V1;
++use crate::canonical_cell_head_digest_v1;
++use crate::local_read_state_feature_space_digest_v1;
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use std::time::Instant;
++
++#[path = "cell_head_onehot_types.rs"]
++mod types;
++pub use types::*;
++
++const Q: i64 = 1 << 24;
++const WIDTH: usize = LOCAL_READ_STATE_WIDTH_V1;
++const ACTIONS: usize = 3;
++
++#[derive(Clone, Debug, PartialEq)]
++pub struct CellHeadActionOnlyOneHotReceiptV1 {
++    pub profile: &'static str,
++    pub context_digest: Digest32,
++    pub plan_digest: Digest32,
++    pub parent_head_digest: Digest32,
++    pub candidate_head_digest: Digest32,
++    pub cost: CellHeadActionOnlyOneHotCostV1,
++    pub certificate: CellHeadActionOnlyCertificateV1,
++    pub fp_proposal_elapsed_nanos: u128,
++    pub statistics_elapsed_nanos: u128,
++    pub certificate_elapsed_nanos: u128,
++    pub elapsed_nanos: u128,
++    pub authority: AuthorityPosture,
++}
++
++/// A numerical artifact and evidence, not an original learner Candidate or a
++/// journal completion. There is no conversion into a legacy Dual fit/receipt.
++#[derive(Clone, Debug)]
++pub struct CellHeadActionOnlyOneHotFitV1 {
++    artifact: CellHeadArtifactV1,
++    receipt: CellHeadActionOnlyOneHotReceiptV1,
++}
++
++impl CellHeadActionOnlyOneHotFitV1 {
++    pub fn artifact(&self) -> &CellHeadArtifactV1 { &self.artifact }
++    pub fn receipt(&self) -> &CellHeadActionOnlyOneHotReceiptV1 { &self.receipt }
++}
++
++/// Fit one independently named, fixed feature-domain proposal. Bad domain or
++/// budget refuses; no adaptive ridge, clamp, alternative solver, or retry runs.
++/// Source/Replay/ModelUpdate authority must still be established by the owner.
++pub fn fit_cell_head_action_only_onehot(
++    binding: &CellActionHeadBindingV1,
++    supervision: &CellActionHeadTrainingSpecV1,
++    head_scope: &CellScopeV1,
++    parent: &CellHeadArtifactV1,
++    plan: &CellHeadActionOnlyOneHotPlanV1,
++    samples: &[CellHeadFitSampleV1],
++) -> Result<CellHeadActionOnlyOneHotFitV1, CellHeadRidgeError> {
++    let started = Instant::now();
++    plan.validate()?;
++    let cost = CellHeadActionOnlyOneHotCostV1::for_rows(samples.len())?;
++    plan.budget.admit(cost)?;
++    let head = parent.head();
++    if head.input_width() != WIDTH || head.action_width() != ACTIONS
++        || head.encoder_digest() != local_read_state_feature_space_digest_v1()
++        || head_scope.principal_digest.is_zero()
++        || binding.spec.source_input_width != WIDTH
++        || binding.spec.candidate_ids.len() != ACTIONS
++        || binding.spec.candidate_ids.iter().zip(LOCAL_READ_STATE_ACTION_IDS_V1)
++            .any(|(actual, expected)| actual.as_str() != expected)
++        || binding.input_recipe().map_err(|_| CellHeadRidgeError::Binding)?
++            != CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1
++    {
++        return Err(CellHeadRidgeError::Binding);
++    }
++    let context_digest = supervision.context_digest(
++        binding, head_scope, parent, TargetChannels::ActionOnlyOneHot,
++    ).map_err(|_| CellHeadRidgeError::Binding)?;
++    validate_samples_for_targets(head, samples, TargetChannels::ActionOnlyOneHot)?;
++    let plan_digest = plan.digest()?;
++    let fp_started = Instant::now();
++    let artifact = propose(head, plan, samples)?;
++    let fp_proposal_elapsed_nanos = fp_started.elapsed().as_nanos();
++    let stats_started = Instant::now();
++    let statistics = CellHeadActionOnlyStatisticsV1::from_samples(
++        binding, supervision, head_scope, parent, samples,
++    )?;
++    let statistics_elapsed_nanos = stats_started.elapsed().as_nanos();
++    let certificate_started = Instant::now();
++    let certificate = statistics.certify_affine_gap(&artifact, plan.ridge_q24)?;
++    if !certificate.gap_upper_bound.is_at_most(
++        plan.maximum_gap.mantissa(), plan.maximum_gap.binary_exponent(),
++    ) {
++        return Err(CellHeadRidgeError::Numerical);
++    }
++    let certificate_elapsed_nanos = certificate_started.elapsed().as_nanos();
++    Ok(CellHeadActionOnlyOneHotFitV1 {
++        receipt: CellHeadActionOnlyOneHotReceiptV1 {
++            profile: CELL_HEAD_ACTION_ONLY_ONEHOT_PROFILE_V1,
++            context_digest, plan_digest,
++            parent_head_digest: head.head_digest(),
++            candidate_head_digest: artifact.head().head_digest(),
++            cost, certificate, fp_proposal_elapsed_nanos, statistics_elapsed_nanos,
++            certificate_elapsed_nanos, elapsed_nanos: started.elapsed().as_nanos(),
++            authority: AuthorityPosture::DENY_ALL,
++        },
++        artifact,
++    })
++}
++
++/// Return before allocating the original dense moment/certificate arrays.
++fn propose(
++    head: &CellHeadV1,
++    plan: &CellHeadActionOnlyOneHotPlanV1,
++    samples: &[CellHeadFitSampleV1],
++) -> Result<CellHeadArtifactV1, CellHeadRidgeError> {
++    let generation = head.generation().next().map_err(|_| CellHeadRidgeError::Generation)?;
++    let mut counts = [0_u64; WIDTH];
++    let mut targets = [[0_u64; ACTIONS]; WIDTH];
++    for sample in samples {
++        let mut selected = None;
++        let features = sample.features.feature_vector_q24();
++        if features.len() != WIDTH { return Err(CellHeadRidgeError::Binding); }
++        for (column, value) in features.iter().enumerate() {
++            if *value == Q && selected.is_none() { selected = Some(column); }
++            else if *value != 0 { return Err(CellHeadRidgeError::Samples); }
++        }
++        let column = selected.filter(|c| (2..=17).contains(c))
++            .ok_or(CellHeadRidgeError::Samples)?;
++        let action = sample.targets_q24.iter().position(|value| *value == Q)
++            .ok_or(CellHeadRidgeError::Samples)?;
++        counts[column] += 1;
++        targets[column][action] += 1;
++    }
++    let mut denominators = [0_f64; WIDTH];
++    let mut schur = 1.0;
++    for column in 2..=17 {
++        if counts[column] != 0 {
++            let n_q24 = counts[column] * Q as u64;
++            denominators[column] = (n_q24 + plan.ridge_q24) as f64;
++            schur += n_q24 as f64 / denominators[column];
++        }
++    }
++    let mut weights = head.weights_q24().to_vec();
++    let mut bias = head.bias_q24().to_vec();
++    for action in 0..ACTIONS {
++        let mut residual_counts = [0_f64; WIDTH];
++        let mut numerator = 0.0;
++        for column in 2..=17 {
++            if counts[column] != 0 {
++                // |R|<2^34 and D<2^44 under the admitted rows/parent/L bounds.
++                // These integer formations and their f64 conversions are exact.
++                let r = Q * targets[column][action] as i64
++                    - counts[column] as i64
++                        * (head.weights_q24()[action * WIDTH + column] + head.bias_q24()[action]);
++                residual_counts[column] = r as f64;
++                numerator += residual_counts[column] / denominators[column];
++            }
++        }
++        let bias_delta = (numerator / schur) * Q as f64;
++        bias[action] = freeze(head.bias_q24()[action] as f64 + bias_delta,
++            head.bias_q24()[action], plan.maximum_parameter_delta_q24)?;
++        for column in 2..=17 {
++            if counts[column] != 0 {
++                // Keep bias_delta unrounded. Quantize only the complete final
++                // parent-plus-correction, never an intermediate or the delta.
++                let delta = ((residual_counts[column] - counts[column] as f64 * bias_delta)
++                    / denominators[column]) * Q as f64;
++                let old = head.weights_q24()[action * WIDTH + column];
++                weights[action * WIDTH + column] = freeze(
++                    old as f64 + delta, old, plan.maximum_parameter_delta_q24,
++                )?;
++            }
++        }
++    }
++    let digest = canonical_cell_head_digest_v1(
++        head.cell_id(), generation, head.encoder_digest(), WIDTH, ACTIONS,
++        &weights, &bias, head.abstain_threshold_q24(),
++    );
++    let candidate = CellHeadV1::new(
++        head.cell_id().clone(), generation, head.encoder_digest(), digest,
++        WIDTH, ACTIONS, weights, bias, head.abstain_threshold_q24(),
++    ).map_err(CellHeadRidgeError::Head)?;
++    Ok(CellHeadArtifactV1::from_head(candidate))
++}
++
++fn freeze(value: f64, parent: i64, maximum_delta: i64) -> Result<i64, CellHeadRidgeError> {
++    let rounded = value.round();
++    if !rounded.is_finite() || rounded.abs() > MAX_CELL_HEAD_Q24_V1 as f64 {
++        return Err(CellHeadRidgeError::Parameter);
++    }
++    let result = rounded as i64;
++    if result.abs_diff(parent) > maximum_delta as u64 { return Err(CellHeadRidgeError::Delta); }
++    Ok(result)
++}
++
++#[cfg(test)]
++#[path = "cell_head_onehot_tests.rs"]
++mod tests;
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_onehot_tests.rs
+@@ -0,0 +1,246 @@
++use super::*;
++use crate::*;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++use pretty_assertions::assert_eq;
++
++type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
++
++struct Identity;
++impl SharedEncoderDriver for Identity {
++    fn encode(&mut self, r: &SharedEncoderRequestV1)
++        -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++        Ok(SharedEncoderOutputV1 {
++            request_id: r.request_id.clone(), generation: r.generation,
++            encoder_digest: r.encoder_digest, input_digest: r.input_digest,
++            feature_digest: canonical_shared_encoder_feature_digest_v1(&r.input_features_q24),
++            feature_vector_q24: r.input_features_q24.clone(),
++        })
++    }
++}
++
++struct Fixture {
++    parent: CellHeadArtifactV1,
++    binding: CellActionHeadBindingV1,
++    supervision: CellActionHeadTrainingSpecV1,
++    scope: CellScopeV1,
++}
++
++impl Fixture {
++    fn new(prior: &[(usize, usize, i64)], action_bias: [i64; 3], encoder: Digest32)
++        -> TestResult<Self> {
++        let mut weights = vec![0; 5 * WIDTH];
++        for &(action, column, value) in prior { weights[action * WIDTH + column] = value; }
++        weights[3 * WIDTH + 63] = Q / 8;
++        let bias = vec![action_bias[0], action_bias[1], action_bias[2], Q / 4, Q / 4];
++        let cell = StableId::new("cell:onehot")?;
++        let generation = Generation::new(1)?;
++        let digest = canonical_cell_head_digest_v1(
++            &cell, generation, encoder, WIDTH, ACTIONS, &weights, &bias, Q,
++        );
++        let parent = CellHeadArtifactV1::from_head(CellHeadV1::new(
++            cell.clone(), generation, encoder, digest, WIDTH, ACTIONS, weights, bias, Q,
++        )?);
++        let binding = CellActionHeadBindingV1::for_numerical_shared_features(
++            CellActionHeadSpecV1 {
++                artifact_digest: Digest32::of_bytes(&parent.to_bytes()?),
++                source_profile_digest: Digest32::of_bytes(b"onehot-controlled-owner-test-not-authority"),
++                source_input_width: WIDTH,
++                candidate_ids: LOCAL_READ_STATE_ACTION_IDS_V1.into_iter()
++                    .map(StableId::new).collect::<Result<_, _>>()?,
++            }, &parent,
++        )?;
++        let scope = CellScopeV1 {
++            agent_id: StableId::new("agent:onehot")?, cell_id: cell,
++            run_id: StableId::new("run:onehot")?,
++            principal_digest: Digest32::of_bytes(b"onehot-test-principal"),
++        };
++        let supervision = CellActionHeadTrainingSpecV1 {
++            source_scope: scope.clone(), route_policy_digest: Digest32::of_bytes(b"route"),
++            action_semantics_digest: Digest32::of_bytes(b"read-primary-read-backup-stop"),
++            target_recipe_digest: Digest32::of_bytes(b"controlled-onehot-target"),
++        };
++        Ok(Self { parent, binding, supervision, scope })
++    }
++    fn ordinary() -> TestResult<Self> {
++        Self::new(&[], [0; 3], local_read_state_feature_space_digest_v1())
++    }
++    fn fit(&self, plan: &CellHeadActionOnlyOneHotPlanV1, rows: &[CellHeadFitSampleV1])
++        -> Result<CellHeadActionOnlyOneHotFitV1, CellHeadRidgeError> {
++        fit_cell_head_action_only_onehot(
++            &self.binding, &self.supervision, &self.scope, &self.parent, plan, rows,
++        )
++    }
++    fn row(&self, id: usize, values: Vec<i64>, action: usize) -> TestResult<CellHeadFitSampleV1> {
++        let h = self.parent.head();
++        // This is a real SharedEncoderOwner batch, with deliberately controlled
++        // test input. It does not fabricate a Core observation or source grant.
++        let mut owner = SharedEncoderOwnerV1::new(h.encoder_digest(), h.generation(), Identity)?;
++        let features = owner.encode_for_cells(&SharedEncoderRequestV1 {
++            request_id: StableId::new(format!("onehot-row:{id}"))?,
++            generation: h.generation(), encoder_digest: h.encoder_digest(),
++            input_digest: canonical_shared_encoder_input_digest_v1(&values),
++            input_features_q24: values,
++        }, std::slice::from_ref(h.cell_id()))?;
++        let mut targets_q24 = vec![0; ACTIONS]; targets_q24[action] = Q;
++        Ok(CellHeadFitSampleV1 {
++            row_id: Digest32::of_bytes(&id.to_be_bytes()),
++            source_digest: Digest32::of_bytes(b"controlled-test-source-not-a-grant"),
++            features, targets_q24,
++        })
++    }
++}
++
++fn values(column: usize) -> Vec<i64> { let mut x = vec![0; WIDTH]; x[column] = Q; x }
++fn plan(rows: usize, ridge_q24: u64) -> TestResult<CellHeadActionOnlyOneHotPlanV1> {
++    let c = CellHeadActionOnlyOneHotCostV1::for_rows(rows)?;
++    Ok(CellHeadActionOnlyOneHotPlanV1 {
++        ridge_q24, maximum_gap: CellHeadDualGapThresholdV1::from_canonical(1, -20)?,
++        maximum_parameter_delta_q24: 16 * Q,
++        budget: CellHeadActionOnlyOneHotBudgetV1 {
++            maximum_feature_values_checked: c.feature_values_checked,
++            maximum_proposal_product_terms: c.proposal_product_terms,
++            maximum_proposal_divisions: c.proposal_divisions,
++            maximum_statistics_products: c.statistics_products,
++            maximum_certificate_products: c.certificate_products,
++            maximum_bound_squares: c.bound_squares,
++            maximum_numerical_payload_bytes: c.numerical_payload_bytes,
++        },
++    })
++}
++fn dual_plan(rows: usize, p: &CellHeadActionOnlyOneHotPlanV1) -> TestResult<CellHeadActionOnlyDualPlanV1> {
++    let c = CellHeadActionOnlyDualCostV1::for_shape(rows, WIDTH, ACTIONS)?;
++    Ok(CellHeadActionOnlyDualPlanV1 {
++        ridge_q24: p.ridge_q24, maximum_gap: p.maximum_gap,
++        maximum_parameter_delta_q24: p.maximum_parameter_delta_q24,
++        budget: CellHeadActionOnlyDualBudgetV1 {
++            maximum_fp_proposal_products: c.fp_proposal_products,
++            maximum_statistics_products: c.statistics_products,
++            maximum_certificate_products: c.certificate_products,
++            maximum_bound_squares: c.bound_squares,
++            maximum_numerical_payload_bytes: c.numerical_payload_bytes,
++        },
++    })
++}
++fn rational_ticks(numerator: i64, denominator: i64) -> i64 {
++    numerator.signum() * ((numerator.abs() * Q + denominator / 2) / denominator)
++}
++
++#[test]
++fn onehot_quantizes_complete_parent_once_and_preserves_auxiliary_rows() -> TestResult {
++    let f = Fixture::new(&[(0, 63, Q / 2)], [0; 3], local_read_state_feature_space_digest_v1())?;
++    let text = LocalReadStateTextV1::observed_data(LocalReadObservedStateDataV1 {
++        preferred: LocalReadFileV1::Primary, completed_steps: 1, attempted_mask: 1,
++        last_action: LocalReadFileV1::Primary, exit_code: 0,
++        prior_exit_code: None, returned_view: "controlled fixture".into(),
++    })?;
++    assert_eq!(text.state_class(), 2);
++    let rows = [f.row(0, text.values_q24().to_vec(), 0)?];
++    let p = plan(1, Q as u64)?;
++    let fit = f.fit(&p, &rows)?;
++    let h = fit.artifact().head();
++    assert_eq!((h.weights_q24()[2], h.bias_q24()[0]), (5_592_405, 5_592_405));
++    assert_eq!(h.weights_q24()[63], Q / 2);
++    assert_eq!(&h.weights_q24()[3 * WIDTH..], &f.parent.head().weights_q24()[3 * WIDTH..]);
++    assert_eq!(&h.bias_q24()[3..], &f.parent.head().bias_q24()[3..]);
++    assert_eq!(h.abstain_threshold_q24(), f.parent.head().abstain_threshold_q24());
++    assert_eq!(h.generation(), f.parent.head().generation().next()?);
++    assert_eq!(fit.receipt().authority, AuthorityPosture::DENY_ALL);
++    assert_eq!(fit.receipt().certificate.authority, AuthorityPosture::DENY_ALL);
++    let bytes = fit.artifact().to_bytes()?;
++    assert_eq!(CellHeadArtifactV1::from_bytes(&bytes)?.to_bytes()?, bytes);
++    let dual = fit_cell_head_action_only_dual(&f.binding, &f.supervision, &f.scope,
++        &f.parent, &dual_plan(1, &p)?, &rows)?;
++    assert_eq!(dual.artifact().to_bytes()?, bytes);
++    assert_ne!(fit.receipt().profile, dual.receipt().profile);
++
++    let half = Fixture::new(&[(0, 2, 1)], [1, 0, 0], local_read_state_feature_space_digest_v1())?;
++    let half_fit = half.fit(&plan(1, 2 * Q as u64)?, &[half.row(1, values(2), 1)?])?;
++    // The full coefficient is +0.5 tick, rounded to +1. Rounding the negative
++    // correction first would instead produce 0 and violates this profile.
++    assert_eq!((half_fit.artifact().head().weights_q24()[2],
++        half_fit.artifact().head().bias_q24()[0]), (1, 1));
++    Ok(())
++}
++
++#[test]
++fn onehot_nonzero_parent_and_shared_bias_match_unequal_class_rationals() -> TestResult {
++    let f = Fixture::new(&[(0, 2, Q / 2), (0, 3, -Q / 4)],
++        [Q / 4, 0, 0], local_read_state_feature_space_digest_v1())?;
++    let rows = [f.row(0, values(2), 0)?, f.row(1, values(2), 0)?, f.row(2, values(3), 1)?];
++    let fit = f.fit(&plan(3, Q as u64)?, &rows)?;
++    let h = fit.artifact().head();
++    assert_eq!((h.weights_q24()[2], h.weights_q24()[3], h.bias_q24()[0]),
++        (rational_ticks(8, 13), rational_ticks(-15, 52), rational_ticks(17, 52)));
++    assert_eq!((h.weights_q24()[WIDTH + 2], h.weights_q24()[WIDTH + 3], h.bias_q24()[1]),
++        (rational_ticks(-2, 13), rational_ticks(5, 13), rational_ticks(3, 13)));
++    assert_eq!(fit.receipt().certificate.training_rows, 3);
++    Ok(())
++}
++
++#[test]
++fn onehot_new_acceptance_domain_still_requires_original_integer_certificate() -> TestResult {
++    let f = Fixture::ordinary()?;
++    let rows = [f.row(0, values(2), 0)?, f.row(1, values(2), 0)?];
++    let mut p = plan(2, 1)?;
++    p.maximum_gap = CellHeadDualGapThresholdV1::from_canonical(1, -24)?;
++    assert_eq!(fit_cell_head_action_only_dual(&f.binding, &f.supervision, &f.scope,
++        &f.parent, &dual_plan(2, &p)?, &rows).err(), Some(CellHeadRidgeError::Condition));
++    let fit = f.fit(&p, &rows)?;
++    assert_eq!((fit.artifact().head().weights_q24()[2], fit.artifact().head().bias_q24()[0]),
++        (Q / 2, Q / 2));
++    let gap = &fit.receipt().certificate.gap_upper_bound;
++    assert_eq!((gap.mantissa(), gap.binary_exponent()), (1, -25));
++    p.maximum_gap = CellHeadDualGapThresholdV1::from_canonical(1, -26)?;
++    assert_eq!(f.fit(&p, &rows).err(), Some(CellHeadRidgeError::Numerical));
++    Ok(())
++}
++
++#[test]
++fn onehot_rejects_foreign_numeric_domain_and_invalid_rows_without_fallback() -> TestResult {
++    let f = Fixture::ordinary()?;
++    let p = plan(1, Q as u64)?;
++    let mut two_hot = values(2); two_hot[3] = Q;
++    let mut wrong_scale = values(2); wrong_scale[2] = Q / 2;
++    for input in [values(0), values(1), values(18), values(63), vec![0; WIDTH], two_hot, wrong_scale] {
++        assert_eq!(f.fit(&p, &[f.row(0, input, 0)?]).err(), Some(CellHeadRidgeError::Samples));
++    }
++    let foreign = Fixture::new(&[], [0; 3], Digest32::of_bytes(b"foreign-feature-space"))?;
++    assert_eq!(foreign.fit(&p, &[foreign.row(0, values(2), 0)?]).err(), Some(CellHeadRidgeError::Binding));
++    assert_eq!(f.fit(&p, &[]).err(), Some(CellHeadRidgeError::Samples));
++    let row = f.row(0, values(2), 0)?;
++    assert_eq!(f.fit(&p, &vec![row.clone(); 32]).err(), Some(CellHeadRidgeError::Samples));
++    assert_eq!(f.fit(&plan(2, Q as u64)?, &[row.clone(), row.clone()]).err(), Some(CellHeadRidgeError::Samples));
++    let mut soft = row; soft.targets_q24 = vec![Q / 2, Q / 2, 0];
++    assert_eq!(f.fit(&p, &[soft]).err(), Some(CellHeadRidgeError::Samples));
++    Ok(())
++}
++
++#[test]
++fn onehot_respects_each_budget_and_original_parameter_limits() -> TestResult {
++    let f = Fixture::ordinary()?;
++    let rows = [f.row(0, values(2), 0)?];
++    let p = plan(1, Q as u64)?;
++    for bin in 0..7 {
++        let mut short = p.clone();
++        match bin {
++            0 => short.budget.maximum_feature_values_checked -= 1,
++            1 => short.budget.maximum_proposal_product_terms -= 1,
++            2 => short.budget.maximum_proposal_divisions -= 1,
++            3 => short.budget.maximum_statistics_products -= 1,
++            4 => short.budget.maximum_certificate_products -= 1,
++            5 => short.budget.maximum_bound_squares -= 1,
++            _ => short.budget.maximum_numerical_payload_bytes -= 1,
++        }
++        assert_eq!(f.fit(&short, &rows).err(), Some(CellHeadRidgeError::Budget));
++    }
++    let mut no_delta = p.clone(); no_delta.maximum_parameter_delta_q24 = 0;
++    assert_eq!(f.fit(&no_delta, &rows).err(), Some(CellHeadRidgeError::Delta));
++    let mut zero_ridge = p.clone(); zero_ridge.ridge_q24 = 0;
++    assert_eq!(f.fit(&zero_ridge, &rows).err(), Some(CellHeadRidgeError::Plan));
++    let overflowing = Fixture::new(&[(0, 2, 8 * Q)], [-8 * Q, 0, 0],
++        local_read_state_feature_space_digest_v1())?;
++    assert_eq!(overflowing.fit(&p, &[overflowing.row(0, values(2), 0)?]).err(),
++        Some(CellHeadRidgeError::Parameter));
++    Ok(())
++}
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_head_onehot_types.rs
+@@ -0,0 +1,128 @@
++//! Independent bounds for the explicit finite LocalRead one-hot proposal.
++
++use super::CellHeadRidgeError as E;
++use crate::CellHeadActionOnlyDualCostV1;
++use crate::CellHeadDualGapThresholdV1;
++use crate::LOCAL_READ_STATE_WIDTH_V1;
++use crate::MAX_CELL_HEAD_Q24_V1;
++use crate::local_read_state_feature_space_digest_v1;
++use codex_hepta_types::Digest32;
++
++pub const CELL_HEAD_ACTION_ONLY_ONEHOT_PROFILE_V1: &str =
++    "cell-head-local-read-onehot-schur-f64-exact-gap-q24-v1";
++
++/// Independent scalar counts and logical numerical-array bounds. Products may
++/// be integer or floating point; divisions and feature inspections stay in
++/// separate bins. None of these is a FLOP, wall-time, charge, or RSS estimate.
++/// Caller-held batches, identity encoding, allocator overhead and scalar stack
++/// locals are outside the array bound, as in the original statistics profile.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct CellHeadActionOnlyOneHotCostV1 {
++    pub feature_values_checked: u64,
++    pub proposal_product_terms: u64,
++    pub proposal_divisions: u64,
++    pub statistics_products: u64,
++    pub certificate_products: u64,
++    pub bound_squares: u64,
++    pub proposal_payload_bytes: u64,
++    pub statistics_payload_bytes: u64,
++    pub certificate_payload_bytes: u64,
++    pub numerical_payload_bytes: u64,
++}
++
++impl CellHeadActionOnlyOneHotCostV1 {
++    /// Admission is based on the row count, before allocating proposal arrays.
++    /// At most min(rows,16) distinct Observed classes enter this fixed profile.
++    pub fn for_rows(rows: usize) -> Result<Self, E> {
++        let original = CellHeadActionOnlyDualCostV1::for_shape(
++            rows, LOCAL_READ_STATE_WIDTH_V1, 3,
++        )?;
++        let classes = (rows as u64).min(16);
++        let width = LOCAL_READ_STATE_WIDTH_V1 as u64;
++        let head_arrays = 8 * 5 * (width + 1);
++        // Counts, three target counts, denominators, one action's residual
++        // counts, and the complete candidate including both frozen tail rows.
++        let proposal_payload_bytes = 8 * width * (1 + 3 + 1 + 1) + head_arrays;
++        Ok(Self {
++            feature_values_checked: rows as u64 * width,
++            proposal_product_terms: classes + 3 * (4 * classes + 1),
++            proposal_divisions: classes + 3 * (2 * classes + 1),
++            statistics_products: original.statistics_products,
++            certificate_products: original.certificate_products,
++            bound_squares: original.bound_squares,
++            proposal_payload_bytes,
++            statistics_payload_bytes: original.statistics_payload_bytes,
++            certificate_payload_bytes: original.certificate_payload_bytes,
++            numerical_payload_bytes: proposal_payload_bytes.max(original.certificate_payload_bytes),
++        })
++    }
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadActionOnlyOneHotBudgetV1 {
++    pub maximum_feature_values_checked: u64,
++    pub maximum_proposal_product_terms: u64,
++    pub maximum_proposal_divisions: u64,
++    pub maximum_statistics_products: u64,
++    pub maximum_certificate_products: u64,
++    pub maximum_bound_squares: u64,
++    pub maximum_numerical_payload_bytes: u64,
++}
++
++impl CellHeadActionOnlyOneHotBudgetV1 {
++    pub(super) fn admit(&self, c: CellHeadActionOnlyOneHotCostV1) -> Result<(), E> {
++        if c.feature_values_checked > self.maximum_feature_values_checked
++            || c.proposal_product_terms > self.maximum_proposal_product_terms
++            || c.proposal_divisions > self.maximum_proposal_divisions
++            || c.statistics_products > self.maximum_statistics_products
++            || c.certificate_products > self.maximum_certificate_products
++            || c.bound_squares > self.maximum_bound_squares
++            || c.numerical_payload_bytes > self.maximum_numerical_payload_bytes
++        {
++            return Err(E::Budget);
++        }
++        Ok(())
++    }
++}
++
++/// Explicit unit-weight SUM objective, including bias regularization around the
++/// actual parent. This plan is neither a Dual plan nor an update authorization.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellHeadActionOnlyOneHotPlanV1 {
++    pub ridge_q24: u64,
++    pub maximum_gap: CellHeadDualGapThresholdV1,
++    pub maximum_parameter_delta_q24: i64,
++    pub budget: CellHeadActionOnlyOneHotBudgetV1,
++}
++
++impl CellHeadActionOnlyOneHotPlanV1 {
++    pub(crate) fn validate(&self) -> Result<(), E> {
++        if !(1..=1_000_000 * (1_u64 << 24)).contains(&self.ridge_q24)
++            || !(0..=2 * MAX_CELL_HEAD_Q24_V1).contains(&self.maximum_parameter_delta_q24)
++        {
++            return Err(E::Plan);
++        }
++        Ok(())
++    }
++
++    pub fn digest(&self) -> Result<Digest32, E> {
++        self.validate()?;
++        let b = &self.budget;
++        Ok(Digest32::of_parts(&[
++            CELL_HEAD_ACTION_ONLY_ONEHOT_PROFILE_V1.as_bytes(),
++            local_read_state_feature_space_digest_v1().as_array(),
++            b"unit-rows;sum;parent-centered-all-action-weights-and-bias;observed-columns=2..17;one-final-round;no-fallback",
++            &self.ridge_q24.to_be_bytes(),
++            &self.maximum_gap.mantissa().to_be_bytes(),
++            &self.maximum_gap.binary_exponent().to_be_bytes(),
++            &self.maximum_parameter_delta_q24.to_be_bytes(),
++            &b.maximum_feature_values_checked.to_be_bytes(),
++            &b.maximum_proposal_product_terms.to_be_bytes(),
++            &b.maximum_proposal_divisions.to_be_bytes(),
++            &b.maximum_statistics_products.to_be_bytes(),
++            &b.maximum_certificate_products.to_be_bytes(),
++            &b.maximum_bound_squares.to_be_bytes(),
++            &b.maximum_numerical_payload_bytes.to_be_bytes(),
++        ]))
++    }
++}
+--- a/codex-rs/hepta-neuron/src/cell_head_ridge.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_ridge.rs
+@@ -27,6 +27,15 @@
+ 
+ #[path = "cell_head_dual.rs"]
+ mod dual;
++#[path = "cell_head_onehot.rs"]
++mod onehot;
++pub use onehot::CELL_HEAD_ACTION_ONLY_ONEHOT_PROFILE_V1;
++pub use onehot::CellHeadActionOnlyOneHotBudgetV1;
++pub use onehot::CellHeadActionOnlyOneHotCostV1;
++pub use onehot::CellHeadActionOnlyOneHotFitV1;
++pub use onehot::CellHeadActionOnlyOneHotPlanV1;
++pub use onehot::CellHeadActionOnlyOneHotReceiptV1;
++pub use onehot::fit_cell_head_action_only_onehot;
+ #[path = "cell_head_ridge_statistics.rs"]
+ mod statistics;
+ pub use dual::CELL_HEAD_ACTION_ONLY_DUAL_DATASET_V1;
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -172,6 +172,13 @@
+ pub use cell_head_ridge::CellHeadRidgePlanV1;
+ pub use cell_head_ridge::CellHeadRidgeStatisticsV1;
+ pub use cell_head_ridge::fit_cell_head_action_only_dual;
++pub use cell_head_ridge::CELL_HEAD_ACTION_ONLY_ONEHOT_PROFILE_V1;
++pub use cell_head_ridge::CellHeadActionOnlyOneHotBudgetV1;
++pub use cell_head_ridge::CellHeadActionOnlyOneHotCostV1;
++pub use cell_head_ridge::CellHeadActionOnlyOneHotFitV1;
++pub use cell_head_ridge::CellHeadActionOnlyOneHotPlanV1;
++pub use cell_head_ridge::CellHeadActionOnlyOneHotReceiptV1;
++pub use cell_head_ridge::fit_cell_head_action_only_onehot;
+ pub use cell_head_ridge::fit_cell_head_action_only_ridge;
+ pub use cell_head_ridge::fit_cell_head_ridge;
+ pub use cell_head_training::CellHeadTrainingAdmissionV1;

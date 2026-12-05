@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.local-cell-e1-test-support-correction.source.v1",
+  "status": "SOURCE_ONLY_NOT_FORMATTED_NOT_COMPILED_NOT_RUN",
+  "parent": {
+    "path": "/tmp/hepta-native-followup-3f50/local-cell-e1-persistence-source-v1/full-cut-01",
+    "manifest_sha256": "174a150c13245034950e294053f97eeeab47ccc84f39524b89f43420786e95f7"
+  },
+  "composition_base": {
+    "path": "/tmp/hepta-native-followup-3f50/local-learning-composition-root-v3",
+    "logical_digest": "3221fe7e0554359602d8f97193e57e308e9e1ea1a0e93d604f366f7601d2b5a4",
+    "installed": false,
+    "three_file_remote_transition": "UNKNOWN"
+  },
+  "files": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_local_source_persistence.rs",
+      "before": {
+        "size": 6599,
+        "sha256": "680d6db4fc9450c031958b5d0136a277e5ee4c635864265fd7f5147943ac8e8a",
+        "git_blob": "12369509a2ce74572a0613e84d99db744f3372e5",
+        "git_mode": "100644"
+      },
+      "after": {
+        "size": 6227,
+        "sha256": "398fe1890b9db9610ef438bcb1c881648bfe93b858b250bac6137a9a2a5af46e",
+        "git_blob": "887dd6d9bb0f90af257f4869499e5218ee8cb42d",
+        "git_mode": "100644"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_local_source_persistence_support_tests.rs",
+      "before": null,
+      "after": {
+        "size": 732,
+        "sha256": "decb8f323e71e15ae2eacb3676cae2fba714cff3aa66d988b0dabe4f71392191",
+        "git_blob": "36f6929f04fd38471d8828ba4c7c36d241ec6159",
+        "git_mode": "100644"
+      }
+    }
+  ],
+  "patch": {
+    "bytes": 1805,
+    "sha256": "91a2da50ea5121207ce49cf3bc6fd8cdd366a2a9955de2718765d9eafc45a72e",
+    "added_lines": 24,
+    "removed_lines": 16
+  },
+  "original_production_function_bodies_preserved": true,
+  "existing_test_original_lines_preserved": true,
+  "existing_test_body_byte_identical": true,
+  "new_test_cases": 0,
+  "original_pause_function_bodies_preserved": true,
+  "project_execution": false,
+  "new_path_absence_scope": "Absent in complete recorded v3 projection and this selected preimage, not a remote filesystem scan."
+}

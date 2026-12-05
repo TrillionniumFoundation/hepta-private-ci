@@ -1,0 +1,71 @@
+{
+  "schema": "local-read-candidate-module-path-correction-v1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "finding": "F1: wrong qualified module in production and test; stage-v1 retained HOLD, no native attempt",
+  "parent_manifest": {
+    "size": 6330,
+    "sha256": "7fe17eba03aa29e729b39173e4e36d8c20e662057862059f6082469e347e6ace",
+    "git_blob": "836318bf5ffe617a56cb02c2c027b2785201dd7a",
+    "git_mode": "100644"
+  },
+  "definition": {
+    "path": "/tmp/hepta-native-followup-3f50/local-read-chain-profile-source-v1/chain-selected-stage-v1/source/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/local_read_selected.rs",
+    "identity": {
+      "size": 3677,
+      "sha256": "813b0158bf432e0dfebebdd718fd52cfe986249f4fff9b25bc39f260c2984bae",
+      "git_blob": "a1c1caff2110167404c203b4ac83f29315bc3aad",
+      "git_mode": "100644"
+    },
+    "module": "cell::q24_readout::local_read_selected",
+    "visibility": "pub(super)"
+  },
+  "paths": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/q24_readout/candidate.rs",
+      "before": {
+        "size": 10544,
+        "sha256": "6928b742d32a36474176b146f295a854de9272da06b3dabdd5d8bb693b283ebc",
+        "git_blob": "057243f5a7ceef27962544b14004e4a8063e494f",
+        "git_mode": "100644"
+      },
+      "after": {
+        "size": 10562,
+        "sha256": "0ce923cdeb847808fa9be9474c52a2421391f36fc24960da703ec2a156a02a9d",
+        "git_blob": "037793a7d0933dd710ee05793c2e48f0b84fcabf",
+        "git_mode": "100644"
+      },
+      "parent_source": "/tmp/hepta-native-followup-3f50/local-read-chain-profile-source-v1/chain-candidate-stage-v1/source/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/candidate.rs",
+      "inverse_replace": {
+        "from": "super::local_read_selected::load_local_selected",
+        "to": "selected::load_local_selected"
+      }
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/q24_readout/local_candidate_tests.rs",
+      "before": {
+        "size": 13036,
+        "sha256": "b3f971433e0f385f52832cd23e677fb1f1abfd22d1aa536e5099d0412b8cd8c9",
+        "git_blob": "e24fbaf69895f65a3a517a569bf0f1e4242df71c",
+        "git_mode": "100644"
+      },
+      "after": {
+        "size": 13047,
+        "sha256": "720207c93e54697725eb845e9dc58fe27e604bdeff2afab43295b34d40628d96",
+        "git_blob": "ec81c3effb5536a37e8d28df4b083b4f202bd3bf",
+        "git_mode": "100644"
+      },
+      "parent_source": "/tmp/hepta-native-followup-3f50/local-read-chain-profile-source-v1/chain-candidate-stage-v1/source/trillionnium/crates/trnm-data-availability/src/cell/q24_readout/local_candidate_tests.rs",
+      "inverse_replace": {
+        "from": "super::super::local_read_selected::load_local_selected",
+        "to": "super::super::selected::load_local_selected"
+      }
+    }
+  ],
+  "patch": {
+    "size": 1409,
+    "sha256": "c7b201cc5f91149cd1b22860ac50a95c4d6b146c8ab324c890f1078636b2a79d",
+    "git_blob": "60fb3fb2208cc6e005901b972e8629b2b89908e8",
+    "git_mode": "100644"
+  },
+  "native_runs": 0
+}

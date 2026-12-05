@@ -1,0 +1,70 @@
+{
+  "schema": "worker-test-import-dependency-author-formatted-v1",
+  "status": "ACTUAL_SELECTED_FORMAT_ACCEPTED_SOURCE_ONLY",
+  "base_commit": null,
+  "base_input_logical_digest": "652ab2c60a85ccb949bd7a509fa5545f4de25bf3a6ddf65bcf5a932611a70529",
+  "files": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "before": {
+        "git_blob": "0737c6c2ed9531b585294e2f4450b0034acc0887",
+        "git_mode": "100644",
+        "sha256": "e3a0e98332ecd6b264de31162a470732c02e6315ca915070b373f171aa7a9218",
+        "size": 421173
+      },
+      "after": {
+        "size": 421195,
+        "sha256": "334629d5d50269bdcf9ae7f8679d6c2e7890279fa1d9bf3ecaac693f400c1170",
+        "git_blob": "02fd812c2c714af934eb362d52a854a245df0ab8",
+        "git_mode": "100644"
+      },
+      "source_path": "/tmp/hepta-native-followup-3f50/q3-worker-test-import-dependency-fix-v1/formatted-v1/source/codex-rs/Cargo.lock"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "before": {
+        "git_blob": "0c8413296fda80783e62512b4d39ee8c6a89cee5",
+        "git_mode": "100644",
+        "sha256": "dfa07f4702a1e19062d8c2924addc7a34a02bd69a255f32637a1d1760b3bba60",
+        "size": 1541
+      },
+      "after": {
+        "size": 1582,
+        "sha256": "b9afb13b30b0df41a97c0d57e7ec1970ab005cad0d9780c98f3fc41d61fe5a13",
+        "git_blob": "26fbbcd26a59a86829db45e1f719f1067b5577b0",
+        "git_mode": "100644"
+      },
+      "source_path": "/tmp/hepta-native-followup-3f50/q3-worker-test-import-dependency-fix-v1/formatted-v1/source/codex-rs/hepta-infer-worker-host/Cargo.toml"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cell_distinguishability_tests.rs",
+      "before": {
+        "git_blob": "9b6b84ded1f42922c67e7e7996659fe35d385bb7",
+        "git_mode": "100644",
+        "sha256": "b0b5c8883ce410402f0fca2dcc4069e13a2068236c082d646ee52a5169b4947d",
+        "size": 26023
+      },
+      "after": {
+        "size": 26074,
+        "sha256": "c6f94e37de4b46e07a2bd5a4dd5f36eb5fd8fffff297e9a8269c67f7eff2e83f",
+        "git_blob": "286f8f003d57d35eb73a5bd6ca04cd60ec516cd8",
+        "git_mode": "100644"
+      },
+      "source_path": "/tmp/hepta-native-followup-3f50/q3-worker-test-import-dependency-fix-v1/formatted-v1/source/codex-rs/hepta-infer-worker-host/src/native_cell_distinguishability_tests.rs"
+    }
+  ],
+  "prefmt_source_manifest_sha256": "3a38bb86725f4dceda75275e9abcadf64617b14efd7aae08f584c4b12c42ccdb",
+  "actual_source_manifest_sha256": "b475699f887e7e052fe6de3e1bf988f4b110dce409a82aea6f95bef5003df49f",
+  "actual_formatter_receipt_sha256": "b49a13b6637d73949a0e3d69572f041ceb568dc3163ba684fe17e86f77a1f4b5",
+  "actual_format_diff_sha256": "85f64f8b311b38ce657e2e3832b3981c0e2fe37e20b4d7eb3a7fc767358e559a",
+  "source_diff": {
+    "size": 1447,
+    "sha256": "16082b9bca5babc49dc99869adf3d0b31f85e914885329c526088b46b81f0cc3",
+    "git_blob": "bbb3f33f9f7711f7eacac9f4464683649d1a474d",
+    "git_mode": "100644"
+  },
+  "original_all_test_function_body_bytes_unchanged": true,
+  "only_formatter_change": "Move the unchanged AuthorityTrustError import before authority_lease module imports.",
+  "Bazel_update_and_check": "OPEN_NOT_RUN",
+  "Cargo_tests": "NOT_RUN_ON_NEW_SOURCE"
+}
