@@ -380,3 +380,6 @@ fn failed_open_releases_its_lock_while_a_cloned_handle_is_alive() {
     // Keep the cloned description alive through the independent owner's reopen.
     drop(observer);
 }
+
+#[path = "metrics_semantic_tests.rs"]
+mod semantic_tests;
