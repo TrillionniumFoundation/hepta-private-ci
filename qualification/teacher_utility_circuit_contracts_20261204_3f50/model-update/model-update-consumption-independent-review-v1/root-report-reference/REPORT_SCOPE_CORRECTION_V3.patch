@@ -1,0 +1,11 @@
+--- MODEL_UPDATE_ISSUER_AND_TRUST.zh-CN.md
++++ MODEL_UPDATE_ISSUER_AND_TRUST_V3.zh-CN.md
+@@ -105,7 +105,7 @@
+ 
+ 本地控制的状态必须来自原实际 L1 handle/observation 或单独定义的受信 initial-task 状态。teacher 标签必须来自真实 FinalUse 路径后的私有 final producer。Wire 上的 action JSON、exit code、state digest 和 Agentd 当前 cut 都不足以单独构造原 `NativeObservedTurnV1`。
+ 
+-当前 Worker CLI 缺少真实 CognitiveStore/Access、training journal、独立 witness 与 ModelUpdate verifier 的安装路径。Agentd 有自己的 Memory owner，而 Worker 的私有观察在另一个进程；必须接真实 typed producer / owner bridge，不能倒置生产 crate 依赖形成 Worker↔Agentd 环，不能用冷 JSON 冒充已有 live Replay。
++本次已定位的生产装配尚未确认真实 CognitiveStore/Access、training journal、独立 witness 与 ModelUpdate verifier 的完整安装链。这里记录的是尚缺装配证据，不能据本轮 25 个正文的限定阅读范围宣称已经证明所有 CLI/bootstrap 都没有这条路径。已冻结的 L2 分片设计另外列明了 Agentd Memory owner 与 Worker 私有观察跨进程的接线问题；应沿实际 typed producer / owner bridge 完成验证，避免倒置生产 crate 依赖形成 Worker↔Agentd 环，也不能用冷 JSON 冒充已有 live Replay。
+ 
+ ### 6.2 再接当前政策到独立行政 owner
+ 

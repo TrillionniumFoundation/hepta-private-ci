@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.circuit-service-contracts.independent-v2-delta.v1",
+  "status": "EXACT_DELTA_MATCH_ACCEPT_CONDITIONAL_PROOF",
+  "original": {
+    "path": "/tmp/hepta-native-followup-3f50/circuit-service-contracts-v1/CIRCUIT_SERVICE_CONTRACTS.zh-CN.md",
+    "size": 23221,
+    "sha256": "ceb5b9dd2fe72a6f7ada6942792be41617440f3c60704c03021bd21a1d80ee17"
+  },
+  "revised": {
+    "path": "/tmp/hepta-native-followup-3f50/circuit-service-contracts-v1/CIRCUIT_SERVICE_CONTRACTS_V2.zh-CN.md",
+    "size": 24975,
+    "sha256": "a257602a589b876a5319fcd6c02ba69e960b13f63bb06c9da69b6145ef669ce6"
+  },
+  "patch": {
+    "path": "/tmp/hepta-native-followup-3f50/circuit-service-contracts-v1/V1_TO_V2_CONDITIONS.patch",
+    "size": 5862,
+    "sha256": "2af1636836fc9587bada31b74266e0ca8a168d399c6d72d32a86b80fc8515296"
+  },
+  "exact_unified_diff_reproduction": true,
+  "hunks": 2,
+  "unchanged_inputs": [
+    {
+      "path": "/tmp/hepta-native-followup-3f50/circuit-service-contracts-v1/PLAN.json",
+      "size": 3115,
+      "sha256": "a55f7be0c6e8576a781e86149e6106a6186529a14354b5559f61f1e7021ca593"
+    },
+    {
+      "path": "/tmp/hepta-native-followup-3f50/circuit-service-contracts-v1/PRIMARY_READ_SCOPE.json",
+      "size": 2419,
+      "sha256": "031d4ca018ed53c2fd9c36a935a3c9f742eaf68aad5fdf049f379c3c9b0718ec"
+    },
+    {
+      "path": "/tmp/hepta-native-followup-3f50/circuit-service-contracts-v1/SOURCE_READ_SCOPE.json",
+      "size": 2608,
+      "sha256": "ff92b45ef9bce9075b4c0260299cb9efcf6f83d48fcb82e1e524e318987bca54"
+    },
+    {
+      "path": "/tmp/hepta-native-followup-3f50/circuit-service-contracts-v1/source/codex-rs/hepta-automation/src/circuit_v2.rs",
+      "size": 71172,
+      "sha256": "13a6c3b082710655e0317e77db679416a113f3adc4d9ee00c0e19799f88f24bf"
+    },
+    {
+      "path": "/tmp/hepta-native-followup-3f50/circuit-service-contracts-v1/source/codex-rs/hepta-automation/src/neural_circuit.rs",
+      "size": 22208,
+      "sha256": "228984f2072e97f19db0d135390f9f67f8fc28b9c0c92088fb9c0017edbdd9e5"
+    },
+    {
+      "path": "/tmp/hepta-native-followup-3f50/circuit-service-contracts-v1/source/codex-rs/hepta-automation/migrations/0021_neural_circuit_v2.sql",
+      "size": 3175,
+      "sha256": "c39dcad3308f08cc1afcf5f955b62c0578b17862d681529e025445672f5b06ad"
+    }
+  ],
+  "findings_closed": [
+    "F1 work-completion C separated from verified-success D with actual bounded lag L",
+    "F2 inequality limited to declared simultaneous static-capacity slices, not general service-curve necessity"
+  ],
+  "own_formula_script_or_project_execution": false
+}

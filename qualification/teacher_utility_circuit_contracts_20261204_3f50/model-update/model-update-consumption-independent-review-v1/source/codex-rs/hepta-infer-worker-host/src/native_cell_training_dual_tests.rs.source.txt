@@ -1,0 +1,394 @@
+//! The original two transport observations, with explicit new fit authority.
+//! Same-label AB/BA still tests this pipeline, not learned discrimination.
+
+use super::*;
+use codex_hepta_contracts::AuthorityLease;
+use codex_hepta_neuron::CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1;
+use codex_hepta_neuron::CellExecutionError;
+use codex_hepta_neuron::CellHeadActionOnlyDualBudgetV1;
+use codex_hepta_neuron::CellHeadActionOnlyDualCostV1;
+use codex_hepta_neuron::CellHeadActionOnlyDualPlanV1;
+use codex_hepta_neuron::CellHeadDualGapThresholdV1;
+use codex_hepta_neuron::CellHeadDualUpdatePlanV1;
+use codex_hepta_neuron::CellHeadTrainingOwnerBindingV1;
+use codex_hepta_neuron::CellUpdateBudgetV1;
+use pretty_assertions::assert_eq;
+
+const Q: i64 = 1 << 24;
+
+fn request(name: &str) -> Result<NativeFiniteDualTrainingRequestV1> {
+    let c = CellHeadActionOnlyDualCostV1::for_shape(1, 64, 2)?;
+    Ok(NativeFiniteDualTrainingRequestV1 {
+        attempt_id: StableId::new(name)?,
+        run_id: StableId::new("real-finite-dual-source-test")?,
+        budget: CellUpdateBudgetV1 {
+            maximum_dataset_bytes: 1_048_576,
+            maximum_steps: 100_000_000,
+            maximum_elapsed_micros: 5_000_000,
+            maximum_working_bytes: 1_048_576,
+        },
+        plan: CellHeadDualUpdatePlanV1 {
+            numerical: CellHeadActionOnlyDualPlanV1 {
+                ridge_q24: Q as u64,
+                maximum_gap: CellHeadDualGapThresholdV1::from_canonical(1, 0)?,
+                maximum_parameter_delta_q24: 2 * Q,
+                budget: CellHeadActionOnlyDualBudgetV1 {
+                    maximum_fp_proposal_products: c.fp_proposal_products,
+                    maximum_statistics_products: c.statistics_products,
+                    maximum_certificate_products: c.certificate_products,
+                    maximum_bound_squares: c.bound_squares,
+                    maximum_numerical_payload_bytes: c.numerical_payload_bytes,
+                },
+            },
+            maximum_completion_verification_products: c.statistics_products
+                + c.certificate_products
+                + c.bound_squares,
+            maximum_retention_error_increase_q48: 0,
+            maximum_retention_output_delta_q24: (4 * Q) as u64,
+        },
+    })
+}
+
+impl Fixture<'_> {
+    async fn dual_material(&self, name: &str) -> Result<NativeFiniteTrainingMaterialV1> {
+        Ok(self
+            .source
+            .capture
+            .prepare_finite_dual_training_material(
+                self.source.store.clone(),
+                self.source.selection(),
+                request(name)?,
+            )
+            .await?)
+    }
+
+    async fn prepare_dual(
+        &self,
+        executor: &NativeFiniteTrainingExecutorV1,
+        name: &str,
+        gate: Option<Arc<Gate>>,
+    ) -> Result<Prepared> {
+        let material = self.dual_material(name).await?;
+        assert_eq!(
+            material.fit_profile(),
+            CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1
+        );
+        assert_eq!(
+            material.authority(),
+            codex_hepta_types::AuthorityPosture::DENY_ALL
+        );
+        let request = material.request().clone();
+        let owners = CellHeadTrainingOwnerBindingV1 {
+            training_owner_id: StableId::new("explicit-test-training-owner")?,
+            attempt_id: request.proposal_id.clone(),
+            source_owner_id: material.source_owner_id().clone(),
+            source_authorization_id: material.source_authorization_id().clone(),
+            update_owner_id: StableId::new(self.registry.owner_id())?,
+            update_authorization_id: StableId::new(format!("model-{name}"))?,
+        };
+        let calls = Arc::new(AtomicUsize::new(0));
+        let journal = self.open(name, &owners, gate, Arc::clone(&calls))?;
+        let attempt = executor
+            .prepare(material, journal, self.registry.verifier())
+            .await?;
+        Ok(Prepared {
+            attempt,
+            owners,
+            request,
+            stem: name.into(),
+            calls,
+        })
+    }
+}
+
+pub(super) async fn exercise(
+    capture: &NativeTurnObservationOwnerV1,
+    observed: &[NativeObservedTurnV1],
+    profile: &NativeFiniteCellProfileV1,
+) -> Result<()> {
+    let fixture = Fixture::new(capture, observed, profile).await?;
+    let executor = NativeFiniteTrainingExecutorV1::new(1)?;
+    let mut cap = request("dual-verification-cap")?;
+    cap.plan.maximum_completion_verification_products -= 1;
+    assert!(matches!(
+        capture
+            .prepare_finite_dual_training_material(
+                fixture.source.store.clone(),
+                fixture.source.selection(),
+                cap,
+            )
+            .await,
+        Err(TrainingError::Learner(CellExecutionError::CapacityExceeded))
+    ));
+
+    for (name, old_purpose, error) in [
+        ("dual-no-lease", false, TrainingError::ModelUpdateDenied),
+        (
+            "dual-legacy-purpose",
+            true,
+            TrainingError::AuthorizationChanged,
+        ),
+    ] {
+        let prepared = fixture.prepare_dual(&executor, name, None).await?;
+        assert_eq!(
+            prepared.attempt.preview().fit_profile(),
+            CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1
+        );
+        assert_eq!(
+            prepared.attempt.required_model_lease().operation_class,
+            "cell.action-only.dual-fit.v1"
+        );
+        assert_eq!(
+            prepared.attempt.required_model_lease().payload_sha256,
+            prepared.attempt.preview().use_digest().into_array()
+        );
+        if old_purpose {
+            let mut binding = prepared.attempt.required_model_lease().clone();
+            binding.operation_class = "cell.action-only.fit.v1".into();
+            fixture.registry.put_lease(
+                AuthorityLease {
+                    schema_version: 1,
+                    lease_id: prepared.attempt.required_model_lease_id().into(),
+                    authority_epoch: 7,
+                    revision: 1,
+                    binding,
+                    issued_at_unix_ms: 1_000,
+                    expires_at_unix_ms: 30_000,
+                },
+                0,
+            )?;
+        }
+        let mut handle = executor.start(prepared.attempt)?;
+        let outcome = finished(handle.wait(&prepared.request).await?)?;
+        assert_eq!(outcome.completion, Err(error));
+        assert_eq!(outcome.history, Ok(CellHeadTrainingStatusV1::Empty));
+        assert_eq!(prepared.calls.load(Ordering::SeqCst), 0);
+        let mut journal = handle
+            .take_original_journal()
+            .ok_or("missing original refused journal")?;
+        assert_eq!(journal.readback_dual_evidence(&prepared.request)?, None);
+        if profile.parent().head().encoder_digest()
+            == NativeFiniteCellProfileV1::ordered_utf8_feature_space_digest_v1()
+        {
+            let mut readback = executor
+                .read_ordered_candidate_export(profile.clone(), journal, prepared.request.clone())
+                .await?;
+            assert!(matches!(
+                readback.result(),
+                Ok(NativeCandidateExportStatusV1::Empty)
+            ));
+            drop(readback.take_original_journal());
+            assert_eq!(prepared.calls.load(Ordering::SeqCst), 0);
+        }
+    }
+
+    // The same original journal records a real proposal and exact integer
+    // evidence; a canceled wait cannot turn this into another attempt.
+    let gate = Gate::new();
+    let _release = ReleaseOnDrop(Arc::clone(&gate));
+    let prepared = fixture
+        .prepare_dual(&executor, "dual-one-original-fit", Some(Arc::clone(&gate)))
+        .await?;
+    assert_eq!(
+        prepared.attempt.preview().inputs().binding.input_recipe()?,
+        CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1
+    );
+    assert_eq!(
+        prepared.attempt.preview().inputs().parent,
+        *profile.parent()
+    );
+    assert_eq!(
+        prepared
+            .attempt
+            .preview()
+            .inputs()
+            .binding
+            .spec
+            .source_profile_digest,
+        profile.digest()
+    );
+    assert_eq!(
+        prepared
+            .attempt
+            .preview()
+            .inputs()
+            .binding
+            .spec
+            .candidate_ids
+            .as_slice(),
+        profile.ordered_action_ids()
+    );
+    fixture.issue(&prepared, false)?;
+    let mut handle = executor.start(prepared.attempt)?;
+    tokio::time::timeout(Duration::from_secs(5), gate.reached.notified()).await?;
+    assert!(
+        tokio::time::timeout(Duration::from_millis(5), handle.wait(&prepared.request))
+            .await
+            .is_err()
+    );
+    assert_eq!(
+        handle.query(&prepared.request).await?,
+        NativeFiniteTrainingReadbackV1::Running
+    );
+    let capacity = fixture
+        .prepare_dual(&executor, "dual-slot-full", None)
+        .await;
+    assert!(capacity.as_ref().err().is_some_and(
+        |e| e.downcast_ref::<TrainingError>() == Some(&TrainingError::CapacityExceeded)
+    ));
+    gate.release();
+    let outcome = finished(handle.wait(&prepared.request).await?)?;
+    let completion = outcome.completion.as_ref().map_err(Clone::clone)?;
+    let CellUpdateOutcomeV1::Candidate(candidate) = completion
+        .attempt
+        .result
+        .as_ref()
+        .map_err(|_| "dual numerical/retention gate refused the fixture")?
+    else {
+        return Err("dual fixture produced NoUpdate instead of a changed candidate".into());
+    };
+    let artifact = completion
+        .artifact
+        .as_ref()
+        .ok_or("missing actual dual artifact")?;
+    assert!(!candidate.changed_parameters.is_empty());
+    assert_ne!(
+        (artifact.head().weights_q24(), artifact.head().bias_q24()),
+        (
+            profile.parent().head().weights_q24(),
+            profile.parent().head().bias_q24()
+        )
+    );
+    assert_eq!(completion.attempt.parent_retention_evaluations_attempted, 1);
+    assert_eq!(
+        completion.attempt.candidate_retention_evaluations_attempted,
+        1
+    );
+    assert_eq!(prepared.calls.load(Ordering::SeqCst), 2);
+    let mut journal = handle
+        .take_original_journal()
+        .ok_or("missing completed original journal")?;
+    let evidence = journal
+        .readback_dual_evidence(&prepared.request)?
+        .ok_or("missing real numerical evidence")?;
+    assert_eq!(evidence.proposed_artifact(), artifact);
+    assert_eq!(
+        evidence.numerical_receipt().profile,
+        CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1
+    );
+    assert_eq!(evidence.numerical_receipt().certificate.training_rows, 1);
+    assert_eq!(evidence.numerical_receipt().certificate.trained_outputs, 2);
+    assert!(
+        evidence
+            .numerical_receipt()
+            .certificate
+            .gap_upper_bound
+            .is_at_most(1, 0)
+    );
+    assert_eq!(
+        evidence.authority(),
+        codex_hepta_types::AuthorityPosture::DENY_ALL
+    );
+    let first = NativeFiniteTrainingReadbackV1::Finished(outcome.clone());
+    assert_eq!(handle.query(&prepared.request).await?, first);
+    let mut wrong = prepared.request.clone();
+    wrong.budget.maximum_steps -= 1;
+    assert_eq!(
+        handle.query(&wrong).await,
+        Err(TrainingError::ContextMismatch)
+    );
+    fixture
+        .registry
+        .revoke(prepared.owners.update_authorization_id.as_str(), 1, [7; 32])?;
+    drop(journal);
+    let mut cold = fixture.open(
+        &prepared.stem,
+        &prepared.owners,
+        None,
+        Arc::clone(&prepared.calls),
+    )?;
+    assert_eq!(cold.readback(&prepared.request)?, outcome.history?);
+    assert_eq!(
+        cold.readback_dual_evidence(&prepared.request)?,
+        Some(evidence)
+    );
+    let material = fixture.dual_material(&prepared.stem).await?;
+    assert!(matches!(
+        executor
+            .prepare(material, cold, fixture.registry.verifier())
+            .await,
+        Err(TrainingError::AttemptAlreadyAdmitted)
+    ));
+    assert_eq!(prepared.calls.load(Ordering::SeqCst), 2);
+
+    // Both real owners are reread after the witness commits admission, before
+    // the actual numerical call. A retained source grant is not current consent.
+    for source_revoke in [false, true] {
+        let name = if source_revoke {
+            "dual-source-revoke"
+        } else {
+            "dual-model-revoke"
+        };
+        let gate = Gate::new();
+        let _release = ReleaseOnDrop(Arc::clone(&gate));
+        let prepared = fixture
+            .prepare_dual(&executor, name, Some(Arc::clone(&gate)))
+            .await?;
+        fixture.issue(&prepared, false)?;
+        let mut handle = executor.start(prepared.attempt)?;
+        tokio::time::timeout(Duration::from_secs(5), gate.reached.notified()).await?;
+        if source_revoke {
+            fixture
+                .source
+                .store
+                .revoke_shared_experience(&fixture.source.access, &fixture.source.grants[0])
+                .await?;
+        } else {
+            fixture.registry.revoke(
+                prepared.owners.update_authorization_id.as_str(),
+                1,
+                [6; 32],
+            )?;
+        }
+        gate.release();
+        let outcome = finished(handle.wait(&prepared.request).await?)?;
+        assert_eq!(
+            outcome.completion,
+            Err(if source_revoke {
+                TrainingError::SourceUseDenied
+            } else {
+                TrainingError::ModelUpdateDenied
+            })
+        );
+        assert!(matches!(
+            outcome.history,
+            Ok(CellHeadTrainingStatusV1::AdmittedUnknown(_))
+        ));
+        assert_eq!(prepared.calls.load(Ordering::SeqCst), 1);
+        drop(handle.take_original_journal());
+        let mut cold = fixture.open(
+            &prepared.stem,
+            &prepared.owners,
+            None,
+            Arc::clone(&prepared.calls),
+        )?;
+        assert_eq!(cold.readback(&prepared.request)?, outcome.history?);
+        assert_eq!(cold.readback_dual_evidence(&prepared.request)?, None);
+        if profile.parent().head().encoder_digest()
+            == NativeFiniteCellProfileV1::ordered_utf8_feature_space_digest_v1()
+        {
+            let mut readback = executor
+                .read_ordered_candidate_export(profile.clone(), cold, prepared.request.clone())
+                .await?;
+            assert!(matches!(
+                readback.result(),
+                Ok(NativeCandidateExportStatusV1::AdmittedUnknown)
+            ));
+            drop(readback.take_original_journal());
+            assert_eq!(prepared.calls.load(Ordering::SeqCst), 1);
+        }
+    }
+    assert!(fixture.dual_material("dual-withdrawn-input").await.is_err());
+    fixture.source.store.close().await;
+    Ok(())
+}

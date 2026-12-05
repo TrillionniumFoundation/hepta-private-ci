@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.q3-two-elf-second-build-independent-review.v1",
+  "status": "SOURCE_ONLY_NO_NEW_STATIC_BLOCKER_IDENTIFIED",
+  "controller": {
+    "path": "/tmp/hepta-native-followup-3f50/q3-hepta-same-source-binary-build-control-v2/run_build.py",
+    "size": 48891,
+    "sha256": "1c08575434d67492ee6b1fc86fcad01bc53ab61a7fadc6dddfe965dd91941788"
+  },
+  "delta": {
+    "path": "/tmp/hepta-native-followup-3f50/q3-hepta-same-source-binary-build-control-v2/CONTROL_DELTA.patch",
+    "size": 14028,
+    "sha256": "11a0218bbee11b672ddbcfb2e831906362e83c85efb1c72fecc328ea4d4597cf"
+  },
+  "all_control_identities_verified": 10,
+  "unchanged_helper_ASTs": [
+    "ambient_configs",
+    "cache_observation",
+    "canon",
+    "counters",
+    "environment",
+    "git_identity",
+    "graph_results",
+    "input_identity",
+    "inspect_generated_binary",
+    "original_format_selection",
+    "predecessor",
+    "ready_inputs",
+    "remaining",
+    "save",
+    "sha",
+    "snapshot",
+    "stable_read",
+    "v8_environment",
+    "write"
+  ],
+  "all_existing_module_assignments_except_new_output_equal": true,
+  "new_function": "failed_predecessor",
+  "full_delta_new_helper_and_reachable_main_read": true,
+  "wait_bytes_equal": true,
+  "first_failure": {
+    "receipt": {
+      "path": "/tmp/hepta-native-followup-3f50/q3-hepta-same-source-binary-build-control-v1/01-build-binaries/receipt.json",
+      "size": 12718,
+      "sha256": "0cbc4d8f326b77c9c59cc7e39718c8faab4f95ea349ae9a79bc5a5dc75a42bc1"
+    },
+    "terminal": {
+      "path": "/tmp/hepta-native-followup-3f50/q3-hepta-same-source-binary-build-control-v1/01-build-binaries/COMMAND_TERMINAL.json",
+      "size": 1012,
+      "sha256": "369a42218c99965c13da683d0151a0029081a0887e6d0b7b58cc341d9c8e9a27"
+    },
+    "owned_reconciliation": {
+      "path": "/tmp/hepta-native-followup-3f50/q3-hepta-same-source-binary-build-control-v1/01-build-binaries/OWNED_PROCESS_RECONCILIATION.json",
+      "size": 166,
+      "sha256": "904871a087802ed8bb597abbd194da0b3dabd15fc83e5b5795f6cb1b98115a9c"
+    },
+    "raw_logs_full_hash_matched": true,
+    "compile_labels": 173,
+    "compile_labels_are_not_completed_crates": true,
+    "command_seconds": 600.1515807439573,
+    "controller_seconds_until_receipt": 642.9073144700378,
+    "source_before_after_maps": [
+      {
+        "when": "before",
+        "status": "LOCAL_BODY_NOT_PRESENT_REMOTE_RUNTIME_GUARD_REQUIRED",
+        "expected_identity": {
+          "path": "/home/qian-qi/hepta-q3-same-source-binary-build-3f50-evidence-v1/01-build-binaries/inputs.before.json.gz",
+          "sha256": "4d6929c1ad09b9219c59614137c9114909d54567a5696c99513bda7d59b47ffb",
+          "size": 812317
+        }
+      },
+      {
+        "when": "after",
+        "status": "LOCAL_BODY_NOT_PRESENT_REMOTE_RUNTIME_GUARD_REQUIRED",
+        "expected_identity": {
+          "path": "/home/qian-qi/hepta-q3-same-source-binary-build-3f50-evidence-v1/01-build-binaries/inputs.after.json.gz",
+          "sha256": "4d6929c1ad09b9219c59614137c9114909d54567a5696c99513bda7d59b47ffb",
+          "size": 812317
+        }
+      }
+    ],
+    "original_failed_status_preserved": true
+  },
+  "checks": [
+    "Previous runtime failed/exit1/durable terminal, original request/controller, command timeout/exit-15, raw logs and full source maps must all match.",
+    "Old exact cgroup must be absent or empty; no PID signal or unrelated target/cache cleanup.",
+    "Fresh10337 before/after body identities unchanged; exact original fresh graph/format predecessors still revalidated.",
+    "Original offline locked two-binary Cargo argv, environment/tool versions/ambient config/certified V8 identities and original target are retained.",
+    "Both old ELF before records and after-first-failure records must match, excluding only directory-entry count; new invocation success remains required.",
+    "Source nlink1 unchanged; exact target top+one matching deps hardlink nlink2 contract unchanged.",
+    "600 command+10 cleanup /740 outer,1CPU4GiB,sole lock and command-terminal-before-postchecks unchanged.",
+    "Second command cost and cumulative first-two command cost recorded; no automatic third attempt or tests/handoff/fix action."
+  ],
+  "execution_by_reviewer": false,
+  "earlier_success_inherited": false,
+  "whole_workspace_or_worker_test_qualification_claimed": false,
+  "trusted_cooperating_host_scope": true
+}

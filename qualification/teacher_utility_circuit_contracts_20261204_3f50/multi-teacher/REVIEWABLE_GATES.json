@@ -1,0 +1,88 @@
+{
+  "schema": "multi-teacher-reviewable-gates-design-v1",
+  "status": "DESIGN_ONLY_UNIMPLEMENTED",
+  "not_an_authority_or_runtime_receipt": true,
+  "source_or_model_permissions_issued": false,
+  "production_changes": false,
+  "new_numeric_or_model_experiments": 0,
+  "first_implementation_slice": "A real caller that selects an existing private one-hot observation by independently obtained task feedback, then passes its original request ID to the existing current-source preparation owner.",
+  "gates": [
+    {
+      "id": "G01",
+      "purpose": "Freeze the problem before using teacher feedback.",
+      "existing_anchor": ["S01 NativeTeacherProfileV1", "S02 NativeFiniteCellProfileV1"],
+      "required_real_material": ["logical task and state version", "ordered action schema", "action-to-tool semantics", "teacher pool/version", "selection rule", "query and verification budget"],
+      "remaining_gap": "Teacher pool registration, task clustering and competence feedback are not supplied by the action schema digest.",
+      "reject_or_hold": ["unbound action meaning", "selection using future evaluation answers", "model name presented as verified weight identity"]
+    },
+    {
+      "id": "G02",
+      "purpose": "Keep teacher labels attached to actual visible requests.",
+      "existing_anchor": ["S01 TeacherAnswerCapture", "S02 actual pre-send SharedEncoderOwnerV1", "S03 read_action_sample"],
+      "required_real_material": ["actual request/terminal/item observations", "private pre-target batch", "exact profile and parent", "current Replay"],
+      "remaining_gap": "No arbitrary soft-logit teacher oracle, cross-owner batch aggregator or hidden-reasoning transcript is available through these labels.",
+      "reject_or_hold": ["fabricated final action", "cold JSON capability", "different owner/profile relabeled by hash", "Replay renewal counted as new work"]
+    },
+    {
+      "id": "G03",
+      "purpose": "Get an independent task signal before claiming teacher quality.",
+      "existing_anchor": ["S05 action context explicitly binds declarations, not teacher truth"],
+      "required_real_material": ["actual fixed task verifier or authorized external outcome", "complete/unknown/censored status", "feedback time and source", "comparison scope"],
+      "remaining_gap": "A current task-feedback owner and real caller must be implemented or provided; a receipt hash cannot manufacture correctness.",
+      "reject_or_hold": ["teacher self-score used as task utility", "consensus used as truth", "eligible answer treated as proof of later critique", "unexecuted action assigned fabricated reward"]
+    },
+    {
+      "id": "G04",
+      "purpose": "Select or decline an existing genuine one-hot label.",
+      "existing_anchor": ["S03 observed one-hot action", "S04 TargetChannels::ActionOnlyOneHot", "S11 new_for_action_only_dual"],
+      "required_real_material": ["all actually available teacher observations", "conflict record", "independent selection decision", "original selected request IDs"],
+      "remaining_gap": "Soft-target or weighted-task fitting requires a separate target/plan/cold-readback profile; it is not accepted by either current ActionOnly entry.",
+      "reject_or_hold": ["soft mean supplied to one-hot profile", "arbitrary rounding called the same objective", "duplication used to hide changes in SUM task weights"]
+    },
+    {
+      "id": "G05",
+      "purpose": "Use the existing bounded candidate owner.",
+      "existing_anchor": ["S07 prepare_finite_material", "S08 NativeFiniteTrainingExecutorV1", "S09 read_model", "S10 explicit legacy/dual purpose"],
+      "required_real_material": ["same-owner/profile rows", "nonempty training and retention totaling at most 32", "complete original plan and numerical budget", "external actual ModelUpdate verifier", "original journal/witness/attempt"],
+      "remaining_gap": "Q3A/D3 are source-only worker layers; this design does not confer their native qualification or create a multi-owner atomic authorization transaction.",
+      "reject_or_hold": ["changed current source cut", "wrong model-use purpose or owner", "unknown attempt automatically refit", "retention failure recast as Candidate"]
+    },
+    {
+      "id": "G06",
+      "purpose": "Use only the feedback regime actually observed.",
+      "existing_anchor": ["report equations 9–14", "P4 full-loss-vector protocol"],
+      "required_real_material": ["fixed expert identities", "predictions frozen before feedback", "complete bounded loss vector for full-information update", "real ordered weight history"],
+      "remaining_gap": "No durable teacher-weight owner or contextual/bandit router is implemented by this report.",
+      "reject_or_hold": ["chosen-action feedback called full information", "unknown loss filled with zero", "teacher/version swap inheriting old comparator", "actual-state regret called counterfactual policy regret"]
+    },
+    {
+      "id": "G07",
+      "purpose": "Evaluate the actual final candidate rather than its teacher or numerical objective.",
+      "existing_anchor": ["S06 actual integer holdout readout", "E1 statistical utility admission design and existing paired evaluator dedup boundary"],
+      "required_real_material": ["frozen final candidate/parent/encoder", "independent challenge", "predeclared task and input overlap checks", "multiplicity budget", "actual evaluation and unknown outcomes"],
+      "remaining_gap": "The independent sampler and durable statistical budget owner still need their own actual caller. Retention is not a substitute for this utility comparison.",
+      "reject_or_hold": ["reused future answers", "renamed repeated task", "new draw used to replace unknown old execution", "same checkpoint replay counted as new benefit"]
+    },
+    {
+      "id": "G08",
+      "purpose": "Keep current adoption and economics with their actual owners.",
+      "existing_anchor": ["S08 historical completion/readback semantics", "existing separately reviewed Chain claim/adoption families"],
+      "required_real_material": ["actual current adoption decision if any", "appropriate existing claim family and authorization", "separate work/cost/contribution accounting"],
+      "remaining_gap": "This report issues no Chain admission, credit, reward, settlement or deployment permission.",
+      "reject_or_hold": ["historical export used as current source grant", "training success used as reward proof", "low regret used as absolute usefulness certificate"]
+    }
+  ],
+  "cost_categories_to_keep_separate": [
+    "teacher pretraining and specialty-training investment or explicit exclusion",
+    "pool calibration",
+    "physical answer and feedback generation",
+    "task verification and real tool feedback",
+    "source/current permission reads",
+    "encoding, numerical proposal, quantization, certificate and retention",
+    "journal and unknown-attempt reconciliation",
+    "independent held-out/challenge evaluation",
+    "review and actual adoption",
+    "logical task coverage and work-contribution deduplication"
+  ],
+  "acceptance_tests_status": "DESCRIBED_IN_REPORT_NOT_AUTHORED_OR_RUN"
+}

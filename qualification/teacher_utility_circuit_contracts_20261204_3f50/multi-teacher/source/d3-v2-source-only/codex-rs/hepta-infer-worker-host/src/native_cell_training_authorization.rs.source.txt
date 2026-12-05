@@ -1,0 +1,73 @@
+//! Verification only: the real external authority owner issues/revokes leases.
+
+use super::*;
+
+pub(super) fn required_binding(
+    preview: &CellHeadTrainingPreviewV1,
+    profile: &NativeFiniteCellProfileV1,
+    expected_fit_profile: &str,
+) -> TrainingResult<AuthorityLeaseBinding> {
+    let inputs = preview.inputs();
+    require_profile_binding(preview, profile, expected_fit_profile)?;
+    let (scope_domain, operation_class) = dual::lease_domains(expected_fit_profile)?;
+    let scope = &inputs.request.scope;
+    let bytes = serde_json::to_vec(&(
+        scope_domain,
+        preview.owners().training_owner_id.as_str(),
+        scope.agent_id.as_str(), scope.cell_id.as_str(), scope.run_id.as_str(), scope.principal_digest.into_array(),
+        profile.consumer.workspace_sha256().as_str(), profile.parent_digest.into_array(),
+        profile.digest.into_array(), inputs.binding.binding_digest.into_array(),
+        CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1,
+    )).map_err(|_| E::InvalidInput)?;
+    Ok(AuthorityLeaseBinding {
+        principal_id: profile.consumer.agent_id().to_string(),
+        operation_class: operation_class.into(),
+        destination_id: "hepta-neuron.cell-head-training".into(),
+        scope_sha256: Digest32::of_bytes(&bytes).into_array(),
+        payload_sha256: preview.use_digest().into_array(),
+    })
+}
+
+pub(super) fn read_model(
+    preview: &CellHeadTrainingPreviewV1,
+    verifier: &AuthorityLeaseVerifier,
+    expected: &AuthorityLeaseBinding,
+) -> TrainingResult<CellHeadTrainingAuthorizationReadbackV1> {
+    if preview.owners().update_owner_id.as_str() != verifier.owner_id()
+        || expected.payload_sha256 != preview.use_digest().into_array()
+        || expected.operation_class != dual::lease_domains(preview.fit_profile())?.1
+        || expected.destination_id != "hepta-neuron.cell-head-training"
+        || preview.inputs().binding.input_recipe().map_err(|_| E::ContextMismatch)?
+            != CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1
+    {
+        return Err(E::ModelUpdateDenied);
+    }
+    let before = verifier.frontier().map_err(|_| E::AuthorizationUnavailable)?;
+    let observed = verifier.read_lease(preview.owners().update_authorization_id.as_str())
+        .map_err(|_| E::AuthorizationUnavailable)?.ok_or(E::ModelUpdateDenied)?;
+    if observed.store_revision != before.store_revision
+        || observed.lease.authority_epoch != before.authority_epoch
+        || &observed.lease.binding != expected
+    {
+        return Err(E::AuthorizationChanged);
+    }
+    let token = verifier.verify_use(&observed.lease.lease_id, observed.lease.revision, expected)
+        .map_err(|_| E::ModelUpdateDenied)?;
+    // The original verifier checks its actual clock/revocation again, and
+    // releases the owner mutex before the empty local consumer returns. It does
+    // not hold that mutex over Memory awaits, disk commits or the numerical fit.
+    verifier.with_verified_use(token, expected, || ()).map_err(|_| E::ModelUpdateDenied)?;
+    let after = verifier.frontier().map_err(|_| E::AuthorizationUnavailable)?;
+    if after != before { return Err(E::AuthorizationChanged); }
+    let encoded = serde_json::to_vec(&("hepta.native.finite-cell.model-lease-read.v1", verifier.owner_id(), &observed.lease))
+        .map_err(|_| E::AuthorizationUnavailable)?;
+    Ok(CellHeadTrainingAuthorizationReadbackV1 {
+        owner_id: StableId::new(verifier.owner_id()).map_err(|_| E::ModelUpdateDenied)?,
+        authorization_id: StableId::new(&observed.lease.lease_id).map_err(|_| E::ModelUpdateDenied)?,
+        revision: observed.lease.revision,
+        current_frontier: Digest32::from_array(after.state_sha256),
+        // Actual now is checked each time but is not part of stable equality.
+        authorization_digest: Digest32::of_bytes(&encoded),
+        use_digest: preview.use_digest(),
+    })
+}

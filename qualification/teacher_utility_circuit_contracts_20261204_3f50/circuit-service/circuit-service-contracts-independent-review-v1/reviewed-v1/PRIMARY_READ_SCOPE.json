@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.circuit-service-contracts.primary-read-scope.v1",
+  "primary_source": {
+    "authors": ["Jean-Yves Le Boudec", "Patrick Thiran"],
+    "title": "Network Calculus",
+    "author_page": "https://leboudec.github.io/netcal/",
+    "book_url": "https://leboudec.github.io/netcal/latex/netCalBook.pdf",
+    "scope": "Foundational deterministic queueing mathematics; not a current Hepta implementation or measured benchmark.",
+    "author_page_read": "All 36 rendered lines, including official book attribution and source link.",
+    "book_read": [
+      "Definition 1.3.1: rendered lines 1298-1325, PDF page 36, service curve and relation to busy-period assumptions.",
+      "Definition 1.3.2 / Proposition 1.3.5: lines 1551-1557, PDF pages 38-39, strict service versus general service.",
+      "Theorems 1.4.1-1.4.3: lines 1585-1628, PDF pages 39-40, backlog, virtual delay and output-arrival bounds.",
+      "Theorem 1.4.6 and rate-latency example: lines 1894-1969, PDF pages 45-46, tandem composition and burst accounting.",
+      "Theorem 1.4.7 excerpt: lines 1970-1992, busy-period duration; not the full subsequent proof.",
+      "Lines 807-892, PDF pages 25-27, cumulative/arrival conventions and fixed-packet distinctions."
+    ],
+    "not_read": "The whole 265-page book, all of Chapter 2, and general arbitrary-DAG/stochastic-network results were not read or claimed.",
+    "root_web_refs": ["turn742194234view0", "turn742194234view1", "turn480120998view0", "turn480120998view1", "turn480120998view2"],
+    "search_verification": "Author/EPFL sources were checked with both search engines; technical claims rely on the author-hosted source."
+  },
+  "attribution": "The service-curve definitions and standard queue/tandem bounds are attributed to the book. The finite Cell identity conditions, failure counterexamples, typed contract proposal, source mapping and worked hypothetical values are analysis for this audit, not claims that the book tested Hepta.",
+  "quotes_used": 0,
+  "limitations": [
+    "The first combined web/source tool output was truncated. The stored actual web text was subsequently read in two bounded parts, and the service-curve definition was retrieved again before drafting.",
+    "The report does not reproduce the book's proofs, figures or code. No numerical result is represented as an observation of Hepta."
+  ],
+  "new_model_simulation_or_native_execution": false
+}

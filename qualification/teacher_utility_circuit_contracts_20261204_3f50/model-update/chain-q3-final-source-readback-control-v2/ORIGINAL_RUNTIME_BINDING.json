@@ -1,0 +1,91 @@
+{
+  "request": {
+    "args": [
+      "-B",
+      "/home/qian-qi/hepta-chain-q3-source-format-3f50-control-v3/prepare_and_format.py"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/hepta-chain-q3-source-format-3f50-control-v3",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3",
+    "host": "desktop",
+    "idempotency_key": "hepta-chain-q3-source-and-full-format-3f50-v3",
+    "memory_max_bytes": 2147483648,
+    "nice": 10,
+    "timeout_seconds": 740
+  },
+  "start_response": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-B",
+        "/home/qian-qi/hepta-chain-q3-source-format-3f50-control-v3/prepare_and_format.py"
+      ],
+      "created_unix_ms": 1796422697733,
+      "cwd": "/home/qian-qi/hepta-chain-q3-source-format-3f50-control-v3",
+      "env_keys": [
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "desktop",
+      "id": "1a243230305-e37d-ba03",
+      "idempotency_key": "hepta-chain-q3-source-and-full-format-3f50-v3",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a243230305-e37d-ba03",
+      "request_digest": "a22f493726266074a1c1aff35041e008394056bfdd8e6fec279d4a35a70982a2",
+      "request_fingerprint": 11686640059261804660,
+      "ssh_target": "desktop-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a243230305-e37d-ba03"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a243230305-e37d-ba03"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal_status": {
+    "at_unix_ms": 1796423299070,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a243230305-e37d-ba03",
+    "launch_nonce": "7f08a2422501e27920c78080426be02d",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 263,
+        "stored": 263
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

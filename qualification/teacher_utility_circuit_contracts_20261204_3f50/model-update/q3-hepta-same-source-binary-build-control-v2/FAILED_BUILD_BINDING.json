@@ -1,0 +1,108 @@
+{
+  "automatic_retry_authorized": false,
+  "original_controller_sha256": "1a56f431e951c5bcf79b28ca577bbd180052efa0fbe47da4b59a18623ca719f4",
+  "original_failure_preserved": true,
+  "original_owned_reconciliation_sha256": "904871a087802ed8bb597abbd194da0b3dabd15fc83e5b5795f6cb1b98115a9c",
+  "original_receipt_sha256": "0cbc4d8f326b77c9c59cc7e39718c8faab4f95ea349ae9a79bc5a5dc75a42bc1",
+  "original_request": {
+    "args": [
+      "-B",
+      "/home/qian-qi/hepta-q3-same-source-binary-build-3f50-control-v1/run_build.py",
+      "build-binaries",
+      "--ready-sha256",
+      "a027bd28b835e2c3211a58911863fbef69f3db67ca68000f9a4705512bb2074d",
+      "--previous-receipt-sha256",
+      "2ff7aa6b0ba73a14255f7ad72254a2c34e65cfe4fb958f1e4c5910116f3c0fd1"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/hepta-q3-same-source-binary-build-3f50-control-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3",
+    "host": "desktop",
+    "idempotency_key": "hepta-q3-original-two-runtime-binaries-3f50-v1",
+    "memory_max_bytes": 4294967296,
+    "nice": 10,
+    "timeout_seconds": 740
+  },
+  "original_request_sha256": "e4ca3a77a89545e60c81617f716094ea654b9070fa367e9a6acd19022c72879a",
+  "schema": "hepta.q3-binary-first-failure-binding.v1",
+  "start_response": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-B",
+        "/home/qian-qi/hepta-q3-same-source-binary-build-3f50-control-v1/run_build.py",
+        "build-binaries",
+        "--ready-sha256",
+        "a027bd28b835e2c3211a58911863fbef69f3db67ca68000f9a4705512bb2074d",
+        "--previous-receipt-sha256",
+        "2ff7aa6b0ba73a14255f7ad72254a2c34e65cfe4fb958f1e4c5910116f3c0fd1"
+      ],
+      "created_unix_ms": 1796423580902,
+      "cwd": "/home/qian-qi/hepta-q3-same-source-binary-build-3f50-control-v1",
+      "env_keys": [
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "desktop",
+      "id": "1a243307ce6-e37d-bb97",
+      "idempotency_key": "hepta-q3-original-two-runtime-binaries-3f50-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a243307ce6-e37d-bb97",
+      "request_digest": "2aa7cb91bad22f6ea08b14cba8b3a66c6b6bd8addd20943f500f1eb594a64ed1",
+      "request_fingerprint": 3073649097468686190,
+      "ssh_target": "desktop-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a243307ce6-e37d-bb97"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a243307ce6-e37d-bb97"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal_status": {
+    "at_unix_ms": 1796424224868,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a243307ce6-e37d-bb97",
+    "launch_nonce": "20cf963728715343818a262693e019db",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 779,
+        "stored": 779
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

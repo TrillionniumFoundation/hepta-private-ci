@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.model-update-consumption-independent-review.v1",
+  "status": "SOURCE_ONLY_NO_NEW_STATIC_CONSUMPTION_CONTRACT_VIOLATION_IDENTIFIED_IN_REVIEWED_SCOPE",
+  "report": {
+    "path": "/tmp/hepta-native-followup-3f50/model-update-consumption-independent-review-v1/MODEL_UPDATE_CONSUMPTION.zh-CN.md",
+    "size": 20490,
+    "sha256": "ed4487b8011582871381fd57cd4585fbae9b6d0a2b6da802d4eb4de050470ebd"
+  },
+  "source_identities": {
+    "path": "/tmp/hepta-native-followup-3f50/model-update-consumption-independent-review-v1/SOURCE_IDENTITIES.json",
+    "size": 29681,
+    "sha256": "4f14e1383e4837949af61046caf6a3ebce37dbd3fc675f28853559912eaa87b7"
+  },
+  "root_report_delta": {
+    "path": "/tmp/hepta-native-followup-3f50/model-update-consumption-independent-review-v1/ROOT_REPORT_DELTA_READBACK.json",
+    "size": 1110,
+    "sha256": "19f9a1b77c696fdc13fdbc873045c7ecf801fda57a84a1a0ececb6bc135000d6"
+  },
+  "current_input_digest": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+  "independent_source_count": 24,
+  "independent_source_bytes": 391904,
+  "root_25_body_identities_independently_matched": true,
+  "root_25_bodies_all_semantically_read_by_this_reviewer": false,
+  "findings": [
+    "Actual Worker checks exact separate Replay and ModelUpdate owners at admission and again before original propose.",
+    "Original authorization trait explicitly promises only start admission and states sequential reads are not an atomic revocation transaction.",
+    "with_verified_use releases owner mutex before the actual empty callback; no dispatch/effect fence is held across fit. This is not called a new vulnerability under the documented contract.",
+    "Generic AuthorizationOwner is a trusted host interface; cold records are not cross-host signed execution proof.",
+    "Unknown may mean no numerical entry or an executed fit without durable completion; recovery never mints a permit or refits.",
+    "Completed candidate, historical numerical evidence, current adoption authority and independent utility remain distinct.",
+    "Actual FinalUse from_config/feed bootstrap use compatibility constructor without protected clock/external frontier; stronger constructors exist.",
+    "Fixture clock/frontier and administrative put_lease are test infrastructure, not a production issuer.",
+    "Root original strong CLI-absence wording corrected in preserved V3 single-hunk delta."
+  ],
+  "search_limits": [
+    "Root 55-second literal scan remains FAILED; separate namespace observation is separate evidence.",
+    "No global issuer absence inferred; one nonce module remains unclassified in root locator scope."
+  ],
+  "test_reading": "Actual Worker legacy/dual helper definitions and genuine Registry/witness fixture read; prepared.calls counts witness CAS, not solver calls; no tests executed here.",
+  "project_native_formatter_cargo_hia_model_arithmetic_executions": 0,
+  "production_authority_or_source_mutations": 0,
+  "native_qualification_inherited": false
+}

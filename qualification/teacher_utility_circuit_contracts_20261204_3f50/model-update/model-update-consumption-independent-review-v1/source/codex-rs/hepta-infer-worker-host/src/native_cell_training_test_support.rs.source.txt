@@ -1,0 +1,305 @@
+//! Actual Memory, lease registry, journal and independent witness fixtures.
+//! The test administrator supplies authority; this is not a production issuer.
+
+use super::*;
+use codex_hepta_contracts::AuthorityClock;
+use codex_hepta_contracts::AuthorityFrontierStore;
+use codex_hepta_contracts::AuthorityLease;
+use codex_hepta_contracts::AuthorityLeaseFrontier;
+use codex_hepta_contracts::AuthorityLeaseRegistry;
+use codex_hepta_contracts::AuthorityTrustError;
+use codex_hepta_neuron::AnchorWitnessStore;
+use codex_hepta_neuron::CellHeadTrainingJournalV1;
+use codex_hepta_neuron::CellHeadTrainingOwnerBindingV1;
+use codex_hepta_neuron::CellUpdateRequestV1;
+use codex_hepta_neuron::FileAnchorWitnessStore;
+use codex_hepta_neuron::JournalAnchor;
+use codex_hepta_neuron::JournalScope;
+use codex_hepta_neuron::WitnessStoreError;
+use std::fs::File;
+use std::fs::OpenOptions;
+use std::io::Write;
+use std::sync::Condvar;
+use std::sync::Mutex;
+use std::sync::atomic::AtomicUsize;
+use std::sync::atomic::Ordering;
+
+use super::super::cell_material_tests::SourceFixture;
+
+const UPDATE_OWNER: &str = "fixture-model-update-owner";
+
+struct Clock;
+impl AuthorityClock for Clock {
+    fn now_unix_ms(&self) -> std::result::Result<u64, AuthorityTrustError> {
+        Ok(2_000)
+    }
+}
+
+// Separate from the authority state directory. The original owner calls this
+// real compare-and-set; no readback boolean or adapter-owned permission is used.
+struct Frontier {
+    path: PathBuf,
+    lock: Mutex<()>,
+}
+impl AuthorityFrontierStore<AuthorityLeaseFrontier> for Frontier {
+    fn load(
+        &self,
+        owner: &str,
+    ) -> std::result::Result<AuthorityLeaseFrontier, AuthorityTrustError> {
+        if owner != UPDATE_OWNER {
+            return Err(AuthorityTrustError::Invalid);
+        }
+        let _guard = self
+            .lock
+            .lock()
+            .map_err(|_| AuthorityTrustError::Unavailable)?;
+        serde_json::from_slice(
+            &std::fs::read(&self.path).map_err(|_| AuthorityTrustError::Unavailable)?,
+        )
+        .map_err(|_| AuthorityTrustError::Invalid)
+    }
+    fn compare_and_set(
+        &self,
+        owner: &str,
+        expected: &AuthorityLeaseFrontier,
+        next: &AuthorityLeaseFrontier,
+    ) -> std::result::Result<(), AuthorityTrustError> {
+        if owner != UPDATE_OWNER {
+            return Err(AuthorityTrustError::Invalid);
+        }
+        let _guard = self
+            .lock
+            .lock()
+            .map_err(|_| AuthorityTrustError::Unavailable)?;
+        let actual: AuthorityLeaseFrontier = serde_json::from_slice(
+            &std::fs::read(&self.path).map_err(|_| AuthorityTrustError::Unavailable)?,
+        )
+        .map_err(|_| AuthorityTrustError::Invalid)?;
+        if actual != *expected {
+            return Err(AuthorityTrustError::Conflict);
+        }
+        let bytes = serde_json::to_vec(next).map_err(|_| AuthorityTrustError::Invalid)?;
+        let mut file = OpenOptions::new()
+            .write(true)
+            .truncate(true)
+            .open(&self.path)
+            .map_err(|_| AuthorityTrustError::Unavailable)?;
+        file.write_all(&bytes)
+            .and_then(|()| file.sync_all())
+            .map_err(|_| AuthorityTrustError::Unavailable)
+    }
+}
+
+pub(super) struct Gate {
+    pub(super) reached: tokio::sync::Notify,
+    released: Mutex<bool>,
+    wake: Condvar,
+}
+impl Gate {
+    pub(super) fn new() -> Arc<Self> {
+        Arc::new(Self {
+            reached: tokio::sync::Notify::new(),
+            released: Mutex::new(false),
+            wake: Condvar::new(),
+        })
+    }
+    pub(super) fn release(&self) {
+        if let Ok(mut value) = self.released.lock() {
+            *value = true;
+            self.wake.notify_all();
+        }
+    }
+}
+pub(super) struct ReleaseOnDrop(pub(super) Arc<Gate>);
+impl Drop for ReleaseOnDrop {
+    fn drop(&mut self) {
+        self.0.release();
+    }
+}
+
+pub(super) struct Witness {
+    inner: FileAnchorWitnessStore,
+    gate: Option<Arc<Gate>>,
+    pub(super) calls: Arc<AtomicUsize>,
+}
+impl AnchorWitnessStore for Witness {
+    fn current(&self) -> std::result::Result<Option<JournalAnchor>, WitnessStoreError> {
+        self.inner.current()
+    }
+    fn compare_and_swap(
+        &mut self,
+        expected: Option<JournalAnchor>,
+        next: JournalAnchor,
+    ) -> std::result::Result<(), WitnessStoreError> {
+        self.inner.compare_and_swap(expected, next)?;
+        self.calls.fetch_add(1, Ordering::SeqCst);
+        if next.sequence == 1
+            && let Some(gate) = self.gate.take()
+        {
+            let released = gate
+                .released
+                .lock()
+                .map_err(|_| WitnessStoreError::Unavailable)?;
+            gate.reached.notify_one();
+            let (released, _) = gate
+                .wake
+                .wait_timeout_while(released, Duration::from_secs(10), |value| !*value)
+                .map_err(|_| WitnessStoreError::Unavailable)?;
+            if !*released {
+                return Err(WitnessStoreError::Unavailable);
+            }
+        }
+        Ok(())
+    }
+}
+
+pub(super) struct Prepared {
+    pub(super) attempt: NativeFiniteTrainingAttemptV1<Witness>,
+    pub(super) owners: CellHeadTrainingOwnerBindingV1,
+    pub(super) request: CellUpdateRequestV1,
+    pub(super) stem: String,
+    pub(super) calls: Arc<AtomicUsize>,
+}
+
+pub(super) struct Fixture<'a> {
+    pub(super) source: SourceFixture<'a>,
+    pub(super) registry: AuthorityLeaseRegistry,
+    pub(super) root: tempfile::TempDir,
+}
+impl<'a> Fixture<'a> {
+    pub(super) async fn new(
+        capture: &'a NativeTurnObservationOwnerV1,
+        observed: &[NativeObservedTurnV1],
+        profile: &NativeFiniteCellProfileV1,
+    ) -> Result<Self> {
+        let source = SourceFixture::new(capture, observed, profile).await?;
+        let root = tempfile::tempdir()?;
+        let directory = root.path().join("model-authority");
+        std::fs::create_dir(&directory)?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&directory, std::fs::Permissions::from_mode(0o700))?;
+        }
+        let frontier = root.path().join("external-authority-frontier");
+        let mut file = OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&frontier)?;
+        file.write_all(&serde_json::to_vec(
+            &AuthorityLeaseFrontier::for_empty_epoch(7)?,
+        )?)?;
+        file.sync_all()?;
+        let registry = AuthorityLeaseRegistry::open_state_dir_with_trust(
+            &directory,
+            UPDATE_OWNER.into(),
+            Arc::new(Clock),
+            Arc::new(Frontier {
+                path: frontier,
+                lock: Mutex::new(()),
+            }),
+        )?;
+        Ok(Self {
+            root,
+            source,
+            registry,
+        })
+    }
+
+    pub(super) async fn material(&self, name: &str) -> Result<NativeFiniteTrainingMaterialV1> {
+        self.source.material(name).await
+    }
+
+    pub(super) async fn prepare(
+        &self,
+        executor: &NativeFiniteTrainingExecutorV1,
+        name: &str,
+        gate: Option<Arc<Gate>>,
+    ) -> Result<Prepared> {
+        let material = self.material(name).await?;
+        assert_eq!(
+            material.authority(),
+            codex_hepta_types::AuthorityPosture::DENY_ALL
+        );
+        let request = material.request().clone();
+        let owners = CellHeadTrainingOwnerBindingV1 {
+            training_owner_id: StableId::new("explicit-test-training-owner")?,
+            attempt_id: request.proposal_id.clone(),
+            source_owner_id: material.source_owner_id().clone(),
+            source_authorization_id: material.source_authorization_id().clone(),
+            update_owner_id: StableId::new(self.registry.owner_id())?,
+            update_authorization_id: StableId::new(format!("model-{name}"))?,
+        };
+        let calls = Arc::new(AtomicUsize::new(0));
+        let journal = self.open(name, &owners, gate, Arc::clone(&calls))?;
+        let attempt = executor
+            .prepare(material, journal, self.registry.verifier())
+            .await?;
+        Ok(Prepared {
+            attempt,
+            owners,
+            request,
+            stem: name.into(),
+            calls,
+        })
+    }
+
+    pub(super) fn open(
+        &self,
+        stem: &str,
+        owners: &CellHeadTrainingOwnerBindingV1,
+        gate: Option<Arc<Gate>>,
+        calls: Arc<AtomicUsize>,
+    ) -> Result<CellHeadTrainingJournalV1<Witness>> {
+        let file = |suffix: &str| -> Result<File> {
+            Ok(OpenOptions::new()
+                .read(true)
+                .write(true)
+                .create(true)
+                .truncate(false)
+                .open(self.root.path().join(format!("{stem}.{suffix}")))?)
+        };
+        let owners_bytes = serde_json::to_vec(&(
+            owners.training_owner_id.as_str(),
+            owners.attempt_id.as_str(),
+            owners.source_owner_id.as_str(),
+            owners.source_authorization_id.as_str(),
+            owners.update_owner_id.as_str(),
+            owners.update_authorization_id.as_str(),
+        ))?;
+        let inner = FileAnchorWitnessStore::open(
+            file("witness")?,
+            JournalScope {
+                scope_digest: Digest32::of_bytes(&owners_bytes),
+                objective_digest: Digest32::of_bytes(b"actual finite training fixture"),
+            },
+            Generation::new(1)?,
+            2,
+        )?;
+        Ok(CellHeadTrainingJournalV1::open(
+            file("journal")?,
+            Witness { inner, gate, calls },
+            owners.clone(),
+        )?)
+    }
+
+    pub(super) fn issue(&self, prepared: &Prepared, wrong_purpose: bool) -> Result<()> {
+        let mut binding = prepared.attempt.required_model_lease().clone();
+        if wrong_purpose {
+            binding.operation_class = "fleet.allocate".into();
+        }
+        self.registry.put_lease(
+            AuthorityLease {
+                schema_version: 1,
+                lease_id: prepared.attempt.required_model_lease_id().into(),
+                authority_epoch: 7,
+                revision: 1,
+                binding,
+                issued_at_unix_ms: 1_000,
+                expires_at_unix_ms: 30_000,
+            },
+            0,
+        )?;
+        Ok(())
+    }
+}

@@ -1,0 +1,797 @@
+"""Second explicit bounded locked build of the same two current Q3 binaries.
+The first timeout is an immutable failed predecessor. No third attempt, tests,
+handoff, fix, final format, downloads or automatic continuation is available.
+"""
+import argparse
+import base64
+import difflib
+import fcntl
+import gzip
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import resource
+import stat
+import subprocess
+import sys
+import time
+import tomllib
+import traceback
+from wait_control import wait_owned_command, identity as process_identity
+
+ROOT = Path('/home/qian-qi/hepta-q3-complete-3f50-source-v1')
+PREP = Path('/home/qian-qi/hepta-q3-complete-3f50-preparation-v1')
+OUT = Path('/home/qian-qi/hepta-q3-same-source-binary-build-3f50-evidence-v2')
+TARGET = Path('/home/qian-qi/hepta-cell-history-3f50-cold-target')
+CARGO_HOME = Path('/home/qian-qi/hepta-isolated-cargo-inputs-3f50-v2/cargo-home')
+OWNER = Path('/home/qian-qi/hepta-cell-history-3f50-evidence/runner.lock')
+LINK = 'codex-rs/vendor/bubblewrap/LICENSE'
+JUNIT = 'codex-rs/target/nextest/local/junit.xml'
+READY_SHA = 'a027bd28b835e2c3211a58911863fbef69f3db67ca68000f9a4705512bb2074d'
+INPUT_DIGEST = '6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba'
+INPUT_MANIFEST_SHA = '4d6929c1ad09b9219c59614137c9114909d54567a5696c99513bda7d59b47ffb'
+WAIT_SHA = 'f877f5467911ccc2dc593f6f533ab0b2835b005065fa4025803487a6ae86b68e'
+PACKET_SHA = 'c7a3ed43741a6ff1cbb48144eaf62a6af3f6c606a32e4447cd40aae5b8da24ca'
+DIRECTORY = None
+PHASES = ('build-binaries',)
+LIMITS = {'build-binaries': 600}
+OUTER_LIMITS = {'build-binaries': 740}
+PREPARATION_STATUS_SHA = '3a549dcb135ff643e7ba83d0c574d106d48a1141f8120eacff670fd9c802a9c3'
+SCOPE_SHA = 'd8f53fd6b8484f0e44afcf9ee278c01021bcb49c6081a4b889ce78a2309380db'
+PACKAGES = ['codex-cli', 'codex-code-mode-host', 'codex-hepta-infer-worker-host', 'codex-core', 'codex-app-server', 'codex-extension-api', 'codex-hepta-agent-protocol', 'codex-hepta-agentd']
+COMMANDS = {'graph': ['cargo', 'tree'] + [item for p in PACKAGES for item in ('-p', p)] + ['--offline', '--locked', '--target', 'x86_64-unknown-linux-gnu', '--prefix', 'none', '--format', '{p} features={f}', '--edges', 'normal,build,dev'], 'initial-format': ['just', 'fmt']}
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def canon(value):
+    return json.dumps(value, sort_keys=True, separators=(',', ':')).encode()
+
+def stable_read(path, cap=32 * 1024**2):
+    before = path.lstat()
+    assert stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and before.st_size <= cap, str(path)
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        opened = os.fstat(fd)
+        assert (opened.st_dev, opened.st_ino) == (before.st_dev, before.st_ino)
+        with os.fdopen(os.dup(fd), 'rb') as stream:
+            data = stream.read(cap + 1)
+        after = os.fstat(fd)
+    finally:
+        os.close(fd)
+    current = path.lstat()
+    fields = ('st_dev', 'st_ino', 'st_mode', 'st_nlink', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+    assert all(getattr(before, k) == getattr(opened, k) == getattr(after, k) == getattr(current, k) for k in fields)
+    assert len(data) == before.st_size
+    return data, before
+
+def input_identity(name):
+    path = ROOT / name
+    if path.is_symlink():
+        first = path.lstat()
+        assert name == LINK and os.readlink(path) == 'COPYING' and first.st_nlink == 1
+        last = path.lstat()
+        assert (first.st_ino, first.st_mtime_ns, first.st_ctime_ns) == (last.st_ino, last.st_mtime_ns, last.st_ctime_ns)
+        data, mode = b'COPYING', '120000'
+    else:
+        data, meta = stable_read(path)
+        mode = '100755' if meta.st_mode & 0o111 else '100644'
+    return {'git_mode': mode, 'git_blob': hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest(),
+            'sha256': sha(data), 'size': len(data)}
+
+def snapshot():
+    names = set()
+    for parent, dirs, files in os.walk(ROOT, followlinks=False):
+        if Path(parent) == ROOT:
+            dirs[:] = [name for name in dirs if name != '.git']
+        for name in dirs:
+            assert not (Path(parent) / name).is_symlink(), str(Path(parent) / name)
+        names.update((Path(parent) / name).relative_to(ROOT).as_posix() for name in files)
+    assert len(names) <= 12000, 'unexpected source expansion'
+    return {name: input_identity(name) for name in sorted(names)}
+
+def write(path, data):
+    with path.open('xb') as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+    fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    return {'path': str(path), 'size': len(data), 'sha256': sha(data)}
+
+def save(path, value):
+    return write(path, (json.dumps(value, sort_keys=True, indent=2) + '\n').encode())
+
+def environment():
+    env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+    for key in ('CODEX_RELEASE_SOURCE_SHA', 'CODEX_BUILD_SOURCE_DIRTY', 'STABLE_GIT_COMMIT',
+                'RUSTY_V8_ARCHIVE', 'RUSTY_V8_SRC_BINDING_PATH', 'CARGO_BIN_EXE_codex',
+                'CARGO_BIN_EXE_codex-code-mode-host', 'CARGO_BIN_EXE_codex_code_mode_host', 'HEPTA_COGNITIVE_TEST_CODEX_EXE'):
+        env.pop(key, None)
+    rejected = ('RUSTFLAGS', 'RUSTDOCFLAGS', 'CARGO_ENCODED_RUSTFLAGS', 'CARGO_ENCODED_RUSTDOCFLAGS',
+                'RUSTC', 'RUSTDOC', 'RUSTC_WRAPPER', 'RUSTC_WORKSPACE_WRAPPER', 'CARGO_BUILD_RUSTFLAGS',
+                'CARGO_BUILD_RUSTDOCFLAGS', 'CARGO_BUILD_RUSTC', 'CARGO_BUILD_RUSTDOC', 'CARGO_BUILD_RUSTC_WRAPPER',
+                'CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER', 'CARGO_BUILD_TARGET', 'CODEX_BWRAP_SOURCE_DIR',
+                'V8_FROM_SOURCE', 'DOCS_RS', 'RUNFILES_MANIFEST_ONLY', 'RUSTFMT',
+                'HEPTA_TRAINING_CRASH_FIXTURE_DIRECTORY', 'HEPTA_TRAINING_CRASH_FIXTURE_PHASE', 'HEPTA_JOURNAL_TEST_CHILD')
+    for key in rejected:
+        assert not env.get(key), ('unreviewed environment override', key)
+    for key, value in env.items():
+        if re.fullmatch(r'CARGO_TARGET_.+_(RUSTFLAGS|LINKER|RUNNER)', key):
+            assert not value, key
+        if key.startswith('CARGO_PROFILE_') and key != 'CARGO_PROFILE_DEV_DEBUG':
+            assert not value, key
+        if key.startswith(('CARGO_REGISTRIES_', 'CARGO_SOURCE_', 'RUSTFMT_', 'NEXTEST_')):
+            assert not value, key
+    env.update(PATH='/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/.cargo/bin:' + env['PATH'],
+               RUSTUP_TOOLCHAIN='1.96.0', CARGO_HOME=str(CARGO_HOME), CARGO_TARGET_DIR=str(TARGET),
+               CARGO_BUILD_BUILD_DIR=str(TARGET), CARGO_BUILD_TARGET_DIR=str(TARGET), CARGO_BUILD_JOBS='2',
+               CARGO_INCREMENTAL='0', CARGO_PROFILE_DEV_DEBUG='0', CARGO_TERM_COLOR='never', PYTHONDONTWRITEBYTECODE='1',
+               GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_NOSYSTEM='1', GIT_NO_REPLACE_OBJECTS='1',
+               GIT_NO_LAZY_FETCH='1', GIT_TERMINAL_PROMPT='0', GIT_OPTIONAL_LOCKS='0')
+    return env
+
+def ambient_configs():
+    roots = [ROOT / 'codex-rs', ROOT, *ROOT.parents]
+    paths = sorted({str(p / '.cargo' / name) for p in roots for name in ('config', 'config.toml')} |
+                   {str(CARGO_HOME / name) for name in ('config', 'config.toml')})
+    result = {}
+    for p in paths:
+        path = Path(p)
+        if not path.exists():
+            result[p] = None
+        else:
+            data, _ = stable_read(path)
+            assert path == ROOT / 'codex-rs/.cargo/config.toml', ('unreviewed ambient Cargo config', p)
+            result[p] = {'sha256': sha(data), 'size': len(data)}
+    return result
+
+def git_identity(ready, env):
+    cmd = ['/usr/bin/git', '-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false',
+           '-c', 'core.preloadIndex=false', 'rev-parse', 'HEAD', 'HEAD^{tree}']
+    values = subprocess.check_output(cmd, cwd=ROOT, env=env, timeout=20).decode().splitlines()
+    assert values == [ready['private_git_baseline_head'], ready['private_git_baseline_tree']]
+    return values
+
+def counters(leaf):
+    return {n: (leaf / n).read_text().strip() for n in
+            ('cpu.max', 'cpu.stat', 'memory.max', 'memory.current', 'memory.peak', 'memory.events')}
+
+def remaining(leaf):
+    ancestors, pid = set(), os.getpid()
+    while pid > 0 and pid not in ancestors:
+        ancestors.add(pid)
+        try:
+            text = (Path('/proc') / str(pid) / 'stat').read_text()
+            pid = int(text[text.rfind(')') + 2:].split()[1])
+        except (OSError, ValueError):
+            break
+    result = []
+    for raw in (leaf / 'cgroup.procs').read_text().split():
+        pid = int(raw)
+        if pid in ancestors:
+            continue
+        item = process_identity(pid)
+        if item.get('gone_or_unreadable'):
+            try:
+                (Path('/proc') / str(pid)).stat()
+            except FileNotFoundError:
+                continue
+            except OSError as error:
+                item['liveness_unknown'] = type(error).__name__
+            else:
+                item['unreadable_process_still_present'] = True
+        result.append(item)
+    return result
+
+
+def ready_inputs():
+    raw, _ = stable_read(PREP / 'READY.json')
+    assert sha(raw) == READY_SHA
+    ready = json.loads(raw)
+    assert ready['schema'] == 'hepta.q3-complete-source-preparation.v1'
+    assert ready['status'] == 'SOURCE_READY_FRESH_GRAPH_AND_NATIVE_PENDING'
+    assert ready['source'] == str(ROOT) and ready['native_enabled'] is False
+    assert ready['full_candidate_equals_expected'] and ready['source_count'] == 10337
+    assert ready['source_bytes'] == 108201729 and ready['candidate_count'] == 45
+    assert ready['private_git_baseline_head'] == 'a704bc72b693075a1b88d0fd1cb95de8f7253680'
+    assert ready['private_git_baseline_tree'] == '8aeb0133f6065b64b7f29e65372f991c917ed307'
+    assert ready['worker_or_D_qualification_inherited'] is False and ready['bazel_failure_waived'] is False
+    assert ready['original_neuron_parent'] == '113391e5bb2a6e11f70c9f3fd8f470ab622f3acc'
+    assert ready['final_neuron_count'] == 175 and ready['copied_worker_outside_neuron_count'] == 10147
+    assert ready['worker_global11_preserved'] and ready['q3_manifest_change_only_tokio_sync']
+    assert ready['all_copied_worker_files_have_independent_single_link_inodes'] and not ready['target_or_cache_copied']
+    assert ready['old_generated_junit_copied_into_new_source'] is False
+    status_raw, _ = stable_read(Path(__file__).parent / 'PREPARATION_STATUS.json')
+    assert sha(status_raw) == PREPARATION_STATUS_SHA
+    status = json.loads(status_raw)
+    assert status['job_id'] == '1a242da3c0a-e37d-b4b7' and status['state'] == 'succeeded' and status['exit_code'] == 0
+    assert status['terminal_publication_confirmed'] and status['output_complete'] and status['output_durable'] and not status['timed_out']
+    packed, _ = stable_read(Path('/home/qian-qi/hepta-q3-complete-source-input-3f50-v1.json.gz'))
+    assert sha(packed) == ready['packet_sha256'] == PACKET_SHA
+    packet = json.loads(gzip.decompress(packed))
+    gz, _ = stable_read(PREP / 'inputs.json.gz')
+    assert sha(gz) == ready['manifest_gzip_sha256'] == INPUT_MANIFEST_SHA
+    expected = json.loads(gzip.decompress(gz))
+    assert len(expected) == 10337 and sha(canon(expected)) == INPUT_DIGEST == ready['input_digest']
+    assert JUNIT not in expected and sum(n.startswith('codex-rs/hepta-neuron/') for n in expected) == 175
+    assert expected['codex-rs/Cargo.lock']['sha256'] == ready['global_lock_sha256'] == 'e3a0e98332ecd6b264de31162a470732c02e6315ca915070b373f171aa7a9218'
+    candidate = ready['candidate_paths']
+    assert len(candidate) == len(set(candidate)) == 45 and sorted(candidate) == sorted(packet['candidate'])
+    for name in candidate:
+        item = packet['candidate'][name]
+        data = base64.b64decode(item['data_base64'], validate=True)
+        assert item['identity'] == expected[name]
+        assert len(data) == expected[name]['size'] and sha(data) == expected[name]['sha256']
+        assert hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest() == expected[name]['git_blob']
+    for root, info in ready['preserved_roots'].items():
+        rows = {n: r for n, r in expected.items() if n.startswith(root + '/')}
+        assert info['all_rows_equal_qualified_worker'] and len(rows) == info['count'] and sha(canon(rows)) == info['sha256']
+    scope_raw, _ = stable_read(Path(__file__).parent / 'SOURCE_SCOPE.json')
+    assert sha(scope_raw) == SCOPE_SHA
+    scope = json.loads(scope_raw)
+    assert scope['schema'] == 'hepta.q3-current-complete-local-source-scope.v1' and scope['input_digest'] == INPUT_DIGEST
+    assert scope['selected_packages'] == PACKAGES and not scope['old_graph_pass_inherited']
+    roots = scope['complete_local_source_scope']
+    assert len(roots) == len(set(roots)) == 213
+    assert scope['scope_manifest_identities'] == {r: expected[r + '/Cargo.toml'] for r in roots}
+    actual_resolution = {n: r for n, r in expected.items() if n.endswith(('Cargo.toml', 'Cargo.lock')) or '/.cargo/' in n or n.endswith('rust-toolchain.toml')}
+    assert scope['resolution_inputs'] == actual_resolution
+    selection_raw, _ = stable_read(PREP / 'ORIGINAL_FORMAT_SELECTION.json')
+    assert sha(selection_raw) == ready['original_format_selection']['sha256'] == '8b8712c1acf8ae51099d70ecad33a2913cbce3d544557a0bcbfb218724cf4df6'
+    selection = json.loads(selection_raw)
+    assert sorted(selection['changed_paths']) == sorted(candidate) and len(selection['commands']) == 44
+    assert not selection['cargo_invoked'] and not selection['formatter_executed']
+    return ready, expected, candidate, roots, selection
+
+
+def graph_results(log, expected, scope):
+    local = {}
+    for line in log.splitlines():
+        match = re.fullmatch(r'([^ ]+) v([^ ]+)(?: \(proc-macro\))? \((/[^)]*)\)(?: \(proc-macro\))? features=.*', line)
+        if match is None:
+            assert ' (/' not in line, ('unrecognized absolute local Cargo row', line)
+            continue
+        name, version, absolute = match.groups()
+        path = Path(absolute)
+        assert path.is_relative_to(ROOT) and '..' not in path.parts
+        relative = path.relative_to(ROOT).as_posix()
+        assert relative in scope and relative + '/Cargo.toml' in expected
+        row = {'name': name, 'version': version, 'root': relative}
+        assert relative not in local or local[relative] == row
+        local[relative] = row
+    assert local and set(PACKAGES) <= {row['name'] for row in local.values()}
+    return {'actual_local_package_roots': sorted(local), 'actual_local_roots_count': len(local),
+            'actual_local_packages': local, 'all_actual_roots_have_complete_source': True,
+            'complete_local_source_scope': scope, 'source_command': COMMANDS['graph'],
+            'selected_packages': PACKAGES, 'source_input_digest': INPUT_DIGEST,
+            'source_stdout_sha256': sha(log.encode()), 'full_workspace_qualification': False,
+            'old_graph_result_inherited': False}
+
+
+def original_format_selection(candidate, expected, preparation_selection):
+    sys.dont_write_bytecode = True
+    path = ROOT / 'scripts/format.py'
+    raw, _ = stable_read(path)
+    assert sha(raw) == '40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5'
+    spec = importlib.util.spec_from_file_location('original_q3_initial_format', path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    assert module.tomllib is not None
+    changed = module.changed_paths()
+    assert len(changed) == 45 and set(changed) == set(candidate)
+    groups = module.scoped_formatter_groups(changed, check=False)
+    assert len(groups) == 1 and groups[0].name == 'Rust' and len(groups[0].commands) == 44
+    commands = [{'argv': list(command.args), 'cwd': str(command.cwd)} for command in groups[0].commands]
+    assert commands == preparation_selection['commands']
+    rust_names = {n for n in candidate if n.endswith('.rs')}
+    assert len(rust_names) == 44 and {c['argv'][-1] for c in commands} == {str(ROOT / n) for n in rust_names}
+    for command in commands:
+        assert command['argv'][:-1] == ['rustfmt', '--edition', '2024', '--config', 'imports_granularity=Item,skip_children=true', '--']
+        name = Path(command['argv'][-1]).relative_to(ROOT).as_posix()
+        crate = 'codex-rs/hepta-neuron' if name.startswith('codex-rs/hepta-neuron/') else 'codex-rs/hepta-infer-worker-host'
+        assert command['cwd'] == str(ROOT / crate)
+    observed = {name: input_identity(name) for name in changed}
+    assert observed == {name: expected[name] for name in changed}
+    return {'changed_paths': changed, 'commands': commands, 'command_count': 44,
+            'selected_current_identities': observed, 'target_glob_excluded': False,
+            'formatter_not_yet_executed': True, 'complete_original_selector_used': True}
+
+
+COMMANDS['build-binaries'] = ['cargo', 'build', '--offline', '--locked', '-p', 'codex-cli', '--bin', 'codex', '-p', 'codex-code-mode-host', '--bin', 'codex-code-mode-host']
+PREDECESSOR_STATUSES_SHA = '8752189dbef7ae91ba9a1fac513560df77af64507a9c0557050cd019695d4587'
+
+FRESH = Path('/home/qian-qi/hepta-q3-fresh-graph-format-3f50-evidence-v1')
+FRESH_CONTROL_SHA = 'b4f0596e2519aa153ed42f7843376e814bd14764cfd06161b9f9cd491663798d'
+GRAPH_RECEIPT_SHA = '05fd97360e67e31d11bbf519bc67818c4e204b5d83ab99c2837f8e6f9faddf3a'
+FORMAT_RECEIPT_SHA = '2ff7aa6b0ba73a14255f7ad72254a2c34e65cfe4fb958f1e4c5910116f3c0fd1'
+BINARY_NAMES = ('codex', 'codex-code-mode-host')
+
+FAILED_CONTROL = Path('/home/qian-qi/hepta-q3-same-source-binary-build-3f50-control-v1')
+FAILED_DIRECTORY = Path('/home/qian-qi/hepta-q3-same-source-binary-build-3f50-evidence-v1/01-build-binaries')
+FAILED_CONTROL_SHA = '1a56f431e951c5bcf79b28ca577bbd180052efa0fbe47da4b59a18623ca719f4'
+FAILED_RECEIPT_SHA = '0cbc4d8f326b77c9c59cc7e39718c8faab4f95ea349ae9a79bc5a5dc75a42bc1'
+FAILED_TERMINAL_SHA = '369a42218c99965c13da683d0151a0029081a0887e6d0b7b58cc341d9c8e9a27'
+FAILED_REQUEST_SHA = 'e4ca3a77a89545e60c81617f716094ea654b9070fa367e9a6acd19022c72879a'
+FAILED_BINDING_SHA = '9fd7b14b4ba904ace866ff7ecf44cbc7658b7b992e6f241155bf373f8f2b3dfb'
+FAILED_OWNED_SHA = '904871a087802ed8bb597abbd194da0b3dabd15fc83e5b5795f6cb1b98115a9c'
+V8_INPUTS = {
+    'RUSTY_V8_ARCHIVE': {
+        'path': '/home/qian-qi/hepta-v8-certified-release-archive-3f50-openai-tail-v1/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz',
+        'size': 29366352, 'sha256': 'a35c75d1f26e6a983885a45b33490a4ebe54f05050568b32b89cfb421b30b583'},
+    'RUSTY_V8_SRC_BINDING_PATH': {
+        'path': '/home/qian-qi/hepta-v8-certified-binding-3f50-v1/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs',
+        'size': 39884, 'sha256': '7727826ae479bdb645e807239fb12d1f8e2e23de7a6cf16f5ee592690d1d8506'},
+}
+
+
+def predecessor(digest, expected, scope, preparation_selection):
+    assert digest == FORMAT_RECEIPT_SHA
+    status_raw, _ = stable_read(Path(__file__).parent / 'PREDECESSOR_STATUSES.json')
+    assert sha(status_raw) == PREDECESSOR_STATUSES_SHA
+    statuses = json.loads(status_raw)
+    result = {}
+    for phase, directory_name, receipt_sha, job in (
+        ('graph', '01-graph', GRAPH_RECEIPT_SHA, '1a243127e4b-e37d-b7fa'),
+        ('initial-format', '02-initial-format', FORMAT_RECEIPT_SHA, '1a2431473ba-e37d-b85a'),
+    ):
+        status = statuses[phase]['status']
+        assert status['job_id'] == job and status['state'] == 'succeeded' and status['exit_code'] == 0
+        assert status['terminal_publication_confirmed'] and status['output_complete'] and status['output_durable']
+        assert not status['timed_out']
+        directory = FRESH / directory_name
+        raw, _ = stable_read(directory / 'receipt.json')
+        assert sha(raw) == receipt_sha
+        receipt = json.loads(raw)
+        assert receipt['schema'] == 'hepta.q3-fresh-graph-format-phase.v1' and receipt['phase'] == phase
+        assert receipt['qualification_passed'] and receipt['exit_code'] == 0 and not receipt['timed_out']
+        assert receipt['io_stop'] is None and receipt['owned_remaining'] == [] and receipt['postcheck_errors'] == []
+        assert receipt['ready_sha256'] == READY_SHA and receipt['source'] == str(ROOT)
+        assert receipt['controller_sha256'] == FRESH_CONTROL_SHA and receipt['wait_control_sha256'] == WAIT_SHA
+        assert receipt['command'] == COMMANDS[phase] and receipt['limit_seconds'] == {'graph': 30, 'initial-format': 120}[phase]
+        assert receipt['input_digest_before'] == receipt['input_digest_after'] == INPUT_DIGEST
+        assert receipt['changed_paths'] == receipt['added_paths'] == receipt['missing_paths'] == []
+        for when in ('before', 'after'):
+            gz, _ = stable_read(directory / ('inputs.' + when + '.json.gz'))
+            assert sha(gz) == INPUT_MANIFEST_SHA == receipt['input_manifest_' + when]['sha256']
+            assert json.loads(gzip.decompress(gz)) == expected
+        terminal_raw, _ = stable_read(directory / 'COMMAND_TERMINAL.json')
+        assert sha(terminal_raw) == receipt['command_terminal']['sha256']
+        terminal = json.loads(terminal_raw)
+        assert terminal['command'] == COMMANDS[phase] and terminal['exit_code'] == 0
+        assert not terminal['timed_out'] and terminal['io_stop'] is None
+        assert terminal['command_seconds'] == receipt['command_seconds']
+        raw_logs = {}
+        for name in ('stdout', 'stderr'):
+            data, _ = stable_read(directory / (name + '.log'))
+            assert sha(data) == receipt['logs'][name]['sha256'] and len(data) == receipt['logs'][name]['size']
+            raw_logs[name] = data
+        if phase == 'graph':
+            assert graph_results(raw_logs['stdout'].decode(errors='strict'), expected, scope) == receipt['graph']
+            assert receipt['graph']['actual_local_roots_count'] == 194
+            assert receipt['previous_receipt_sha256'] is None
+        else:
+            assert receipt['previous_receipt_sha256'] == GRAPH_RECEIPT_SHA
+            selection = receipt['original_format_selection']
+            assert selection['commands'] == preparation_selection['commands'] and selection['command_count'] == 44
+            assert sorted(selection['changed_paths']) == sorted(preparation_selection['changed_paths'])
+            assert selection['selected_current_identities'] == {n: expected[n] for n in selection['changed_paths']}
+            assert len(selection['changed_paths']) == 45 and selection['complete_original_selector_used']
+        result[phase] = {'receipt_sha256': receipt_sha, 'job_id': job, 'command_seconds': receipt['command_seconds'],
+                         'input_digest': INPUT_DIGEST, 'actual_receipt_revalidated': True}
+    return result
+
+
+def failed_predecessor(digest, expected):
+    assert digest == FAILED_RECEIPT_SHA
+    def bound(path, expected_sha):
+        raw, _ = stable_read(path)
+        assert sha(raw) == expected_sha, str(path)
+        return raw
+    binding = json.loads(bound(Path(__file__).parent / 'FAILED_BUILD_BINDING.json', FAILED_BINDING_SHA))
+    status, start = binding['terminal_status'], binding['start_response']
+    assert status['job_id'] == start['job']['id'] == '1a243307ce6-e37d-bb97'
+    assert status['state'] == 'failed' and status['exit_code'] == 1 and not status['timed_out']
+    assert status['terminal_publication_confirmed'] and status['output_complete'] and status['output_durable']
+    assert not status['automatic_retry']
+    assert start['job']['idempotency_key'] == 'hepta-q3-original-two-runtime-binaries-3f50-v1'
+    request = json.loads(bound(FAILED_CONTROL / 'START_REQUEST.json', FAILED_REQUEST_SHA))
+    assert request == binding['original_request'] and request['idempotency_key'] == start['job']['idempotency_key']
+    assert request['cpu_quota_percent'] == 100 and request['memory_max_bytes'] == 4294967296 and request['timeout_seconds'] == 740
+    bound(FAILED_CONTROL / 'run_build.py', FAILED_CONTROL_SHA)
+    raw = bound(FAILED_DIRECTORY / 'receipt.json', FAILED_RECEIPT_SHA)
+    old = json.loads(raw)
+    assert old['schema'] == 'hepta.q3-same-source-binary-build.v1' and old['phase'] == 'build-binaries'
+    assert old['controller_sha256'] == FAILED_CONTROL_SHA and old['wait_control_sha256'] == WAIT_SHA
+    assert old['source'] == str(ROOT) and old['ready_sha256'] == READY_SHA and old['scope_sha256'] == SCOPE_SHA
+    assert old['command'] == COMMANDS['build-binaries'] and old['cwd'] == str(ROOT / 'codex-rs')
+    assert old['limit_seconds'] == 600 and old['grace_seconds'] == 10 and old['outer_timeout_seconds'] == 740
+    assert old['exit_code'] == -15 and old['timed_out'] and old['io_stop'] is None
+    assert not old['qualification_passed'] and not old['same_source_binary_build_passed']
+    assert old['postcheck_errors'] == [] and old['owned_remaining'] == [] and old['source_gate_passed']
+    assert old['changed_paths'] == old['added_paths'] == old['missing_paths'] == []
+    assert old['input_count_before'] == old['input_count_after'] == 10337
+    assert old['input_digest_before'] == old['input_digest_after'] == INPUT_DIGEST
+    assert old['previous_receipt_sha256'] == FORMAT_RECEIPT_SHA and old['binary_build_input_digest'] is None
+    assert not old['tests_run'] and old['binary_build_run'] and not old['automatic_retry']
+    for when in ('before', 'after'):
+        gz = bound(FAILED_DIRECTORY / ('inputs.' + when + '.json.gz'), INPUT_MANIFEST_SHA)
+        assert len(gz) == old['input_manifest_' + when]['size']
+        assert old['input_manifest_' + when]['sha256'] == INPUT_MANIFEST_SHA
+        assert json.loads(gzip.decompress(gz)) == expected
+    terminal_raw = bound(FAILED_DIRECTORY / 'COMMAND_TERMINAL.json', FAILED_TERMINAL_SHA)
+    assert old['command_terminal']['sha256'] == FAILED_TERMINAL_SHA and len(terminal_raw) == old['command_terminal']['size']
+    terminal = json.loads(terminal_raw)
+    for key in ('phase', 'command', 'cwd', 'exit_code', 'timed_out', 'io_stop', 'command_seconds',
+                'limit_seconds', 'grace_seconds', 'outer_timeout_seconds', 'input_digest_before', 'ready_sha256'):
+        assert terminal[key] == old[key]
+    owned_raw = bound(FAILED_DIRECTORY / 'OWNED_PROCESS_RECONCILIATION.json', FAILED_OWNED_SHA)
+    owned = json.loads(owned_raw)
+    assert owned['remaining_or_unknown'] == [] and owned['cgroup'] == terminal['owned_cgroup']
+    old_leaf = Path(owned['cgroup'])
+    assert str(old_leaf) == '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a243307ce6-e37d-bb97.service'
+    try:
+        leaf_meta = old_leaf.lstat()
+    except FileNotFoundError:
+        actual_old_processes = {'cgroup_absent': True, 'not_reclassified': True}
+    else:
+        assert stat.S_ISDIR(leaf_meta.st_mode)
+        observed = remaining(old_leaf)
+        assert observed == [], ('old build cgroup not empty', observed)
+        actual_old_processes = {'cgroup_absent': False, 'remaining': observed}
+    previous_dir = DIRECTORY / 'previous-attempt'
+    previous_dir.mkdir(mode=0o700, exist_ok=False)
+    write(previous_dir / 'receipt.json', raw)
+    write(previous_dir / 'COMMAND_TERMINAL.json', terminal_raw)
+    write(previous_dir / 'OWNED_PROCESS_RECONCILIATION.json', owned_raw)
+    logs = {}
+    for name in ('stdout', 'stderr'):
+        data = bound(FAILED_DIRECTORY / (name + '.log'), old['logs'][name]['sha256'])
+        assert len(data) == old['logs'][name]['size']
+        logs[name] = data
+        write(previous_dir / (name + '.log'), data)
+    stderr = logs['stderr'].decode()
+    compile_labels = re.findall(r'^\s*Compiling (.+)$', stderr, flags=re.M)
+    assert len(compile_labels) == len(set(compile_labels)) == 173
+    assert re.findall(r'^\s*error(?:\[[A-Z][0-9]+\])?:.*$', stderr, flags=re.M) == []
+    memory_events = dict(line.split() for line in old['cgroup_after_command']['memory.events'].splitlines())
+    assert memory_events['oom'] == memory_events['oom_kill'] == memory_events['oom_group_kill'] == '0'
+    for name in BINARY_NAMES:
+        before = old['cached_binaries_before']['binaries'][name]['readback']
+        after = old['generated_artifact_alias_contract'][name]
+        assert {k: v for k, v in before.items() if k != 'deps_entries_examined'} == {k: v for k, v in after.items() if k != 'deps_entries_examined'}
+    cpu0 = dict(line.split() for line in old['cgroup_before']['cpu.stat'].splitlines())
+    cpu1 = dict(line.split() for line in old['cgroup_after_command']['cpu.stat'].splitlines())
+    summary = {'job_id': status['job_id'], 'receipt_sha256': FAILED_RECEIPT_SHA,
+        'command_terminal_sha256': FAILED_TERMINAL_SHA, 'source_digest': INPUT_DIGEST,
+        'state': 'failed', 'qualification_passed': False, 'old_actual_processes': actual_old_processes,
+        'command_seconds': old['command_seconds'], 'controller_seconds_until_receipt': old['controller_seconds_until_receipt'],
+        'cgroup_command_cpu_seconds': (int(cpu1['usage_usec']) - int(cpu0['usage_usec'])) / 1e6,
+        'cgroup_command_throttled_seconds': (int(cpu1['throttled_usec']) - int(cpu0['throttled_usec'])) / 1e6,
+        'memory_peak_bytes': int(old['cgroup_after_command']['memory.peak']),
+        'compile_label_count': 173, 'compile_labels_are_not_completed_crate_count': True,
+        'all_previous_failures_preserved': True, 'automatic_retry': False}
+    save(DIRECTORY / 'FAILED_PREDECESSOR_READBACK.json', summary)
+    return old, summary
+
+
+def v8_environment(env):
+    observed = {}
+    for key, row in V8_INPUTS.items():
+        data, meta = stable_read(Path(row['path']))
+        assert len(data) == row['size'] and sha(data) == row['sha256']
+        observed[key] = dict(row, version=':'.join(str(getattr(meta, k)) for k in
+            ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns')))
+        env[key] = row['path']
+    return observed
+
+
+def inspect_generated_binary(name):
+    """Stream a Cargo-generated ELF; only two actual target-local links are accepted.
+
+    This is separate from source stable_read, whose nlink == 1 rule is unchanged.
+    Cache reuse may preserve an old mtime. Successful current locked Cargo execution,
+    not a fabricated relink timestamp, binds the result to the current source.
+    """
+    assert name in BINARY_NAMES
+    fields = lambda info: tuple(getattr(info, k) for k in
+        ('st_dev', 'st_ino', 'st_mode', 'st_nlink', 'st_size', 'st_mtime_ns', 'st_ctime_ns'))
+    version = lambda info: ':'.join(str(getattr(info, k)) for k in
+        ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns'))
+    directory_paths = (TARGET, TARGET / 'debug', TARGET / 'debug/deps')
+    for path in directory_paths:
+        assert stat.S_ISDIR(path.lstat().st_mode), str(path)
+    fds = []
+    try:
+        target_fd = os.open(TARGET, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        fds.append(target_fd)
+        debug_fd = os.open('debug', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=target_fd)
+        fds.append(debug_fd)
+        deps_fd = os.open('deps', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=debug_fd)
+        fds.append(deps_fd)
+        top_fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=debug_fd)
+        fds.append(top_fd)
+        before = os.fstat(top_fd)
+        assert stat.S_ISREG(before.st_mode) and before.st_nlink == 2 and before.st_mode & 0o111
+        assert 64 <= before.st_size <= 2 * 1024**3
+        assert fields(os.stat(name, dir_fd=debug_fd, follow_symlinks=False)) == fields(before)
+        scan_fd = os.open('.', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=deps_fd)
+        matches, entries = [], 0
+        try:
+            with os.scandir(scan_fd) as iterator:
+                for entry in iterator:
+                    entries += 1
+                    assert entries <= 20000, 'exact target deps metadata bound'
+                    info = entry.stat(follow_symlinks=False)
+                    if (info.st_dev, info.st_ino) == (before.st_dev, before.st_ino):
+                        assert fields(info) == fields(before) and stat.S_ISREG(info.st_mode)
+                        matches.append(entry.name)
+        finally:
+            os.close(scan_fd)
+        assert len(matches) == 1, (name, matches)
+        alias = matches[0]
+        assert re.fullmatch('(?:' + re.escape(name) + '|' + re.escape(name.replace('-', '_')) + r')-[0-9a-f]{16}', alias)
+        alias_fd = os.open(alias, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=deps_fd)
+        fds.append(alias_fd)
+        assert fields(os.fstat(alias_fd)) == fields(before)
+        digest, size, header = hashlib.sha256(), 0, b''
+        while True:
+            chunk = os.read(top_fd, 8 * 1024**2)
+            if not chunk:
+                break
+            if size == 0:
+                header = chunk[:64]
+            size += len(chunk)
+            assert size <= before.st_size
+            digest.update(chunk)
+        assert size == before.st_size
+        assert header[:6] == b'\x7fELF\x02\x01' and int.from_bytes(header[18:20], 'little') == 62
+        for info in (os.fstat(top_fd), os.fstat(alias_fd),
+                     os.stat(name, dir_fd=debug_fd, follow_symlinks=False),
+                     os.stat(alias, dir_fd=deps_fd, follow_symlinks=False)):
+            assert fields(info) == fields(before)
+        for path, fd in zip(directory_paths, (target_fd, debug_fd, deps_fd)):
+            current, actual = path.lstat(), os.fstat(fd)
+            assert stat.S_ISDIR(current.st_mode) and (current.st_dev, current.st_ino) == (actual.st_dev, actual.st_ino)
+        return {'path': str(TARGET / 'debug' / name), 'size': size, 'sha256': digest.hexdigest(),
+            'version': version(before), 'dev': before.st_dev, 'inode': before.st_ino,
+            'mode': stat.S_IMODE(before.st_mode), 'link_count': 2,
+            'exact_link_paths': [str(TARGET / 'debug' / name), str(TARGET / 'debug/deps' / alias)],
+            'all_links_accounted_for_inside_this_target': True, 'fd_and_both_paths_stable_before_after': True,
+            'elf_class': 64, 'elf_machine': 'x86_64', 'deps_entries_examined': entries,
+            'mtime_inside_this_command_required': False}
+    finally:
+        for fd in reversed(fds):
+            os.close(fd)
+
+
+def cache_observation():
+    binaries = {}
+    for name in BINARY_NAMES:
+        path = TARGET / 'debug' / name
+        try:
+            path.lstat()
+        except FileNotFoundError:
+            binaries[name] = {'exists': False}
+        else:
+            try:
+                binaries[name] = {'exists': True, 'readback': inspect_generated_binary(name)}
+            except Exception as error:
+                binaries[name] = {'exists': True, 'readback_status': 'UNKNOWN',
+                    'error_type': type(error).__name__, 'error': str(error)}
+    return {'binaries': binaries, 'old_binary_qualification_inherited': False,
+            'readback_is_not_a_build': True, 'target': str(TARGET)}
+
+
+def main():
+    global DIRECTORY
+    controller_started = time.monotonic()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('phase', choices=PHASES)
+    parser.add_argument('--ready-sha256', required=True)
+    parser.add_argument('--previous-receipt-sha256', required=True)
+    args = parser.parse_args()
+    assert args.ready_sha256 == READY_SHA and args.previous_receipt_sha256 == FAILED_RECEIPT_SHA
+    phase = args.phase
+    owner = OWNER.open('r+b')
+    fcntl.flock(owner.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    DIRECTORY = OUT / '01-build-binaries'
+    DIRECTORY.mkdir(parents=True, mode=0o700, exist_ok=False)
+    control_sha = sha(Path(__file__).read_bytes())
+    assert sha((Path(__file__).parent / 'wait_control.py').read_bytes()) == WAIT_SHA
+    save(DIRECTORY / 'BEGIN.json', {'phase': phase, 'controller_sha256': control_sha, 'ready_sha256': READY_SHA,
+        'source': str(ROOT), 'command_started': False, 'automatic_retry': False,
+        'current_source_build': True, 'older_build_failures_or_qualification_reclassified': False,
+        'explicit_attempt_number': 2, 'first_failed_receipt_sha256': FAILED_RECEIPT_SHA})
+    ready, expected, candidate, scope, preparation_selection = ready_inputs()
+    previous = predecessor(FORMAT_RECEIPT_SHA, expected, scope, preparation_selection)
+    failed, failed_summary = failed_predecessor(args.previous_receipt_sha256, expected)
+    env = environment()
+    for name in ('HEPTA_Q24_HANDOFF_DIR', 'HEPTA_Q24_HANDOFF_RUN_ID'):
+        assert not env.get(name), ('handoff not part of binary build', name)
+    v8_before = v8_environment(env)
+    assert v8_before == failed['v8_inputs']
+    assert {name: env.get(name) for name in failed['environment']} == failed['environment']
+    os.environ.clear()
+    os.environ.update(env)
+    git_before = git_identity(ready, env)
+    ambient_before = ambient_configs()
+    assert ambient_before == failed['ambient_configs']
+    before = snapshot()
+    before_manifest = write(DIRECTORY / 'inputs.before.json.gz', gzip.compress(canon(before), mtime=0))
+    assert before == expected and len(before) == 10337 and JUNIT not in before
+    saved_before = {}
+    for name in sorted(set(candidate) | {'codex-rs/Cargo.lock', 'codex-rs/Cargo.toml'}):
+        data, _ = stable_read(ROOT / name)
+        assert sha(data) == before[name]['sha256']
+        saved_before[name] = data
+        path = DIRECTORY / 'source-before' / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write(path, data)
+    cg = next(line[3:] for line in Path('/proc/self/cgroup').read_text().splitlines() if line.startswith('0::'))
+    leaf = Path('/sys/fs/cgroup') / cg.lstrip('/')
+    first_counters = counters(leaf)
+    assert first_counters['cpu.max'] == '100000 100000' and first_counters['memory.max'] == '4294967296'
+    assert remaining(leaf) == [], 'preexisting owned processes'
+    lifecycle = subprocess.run(['systemctl', '--user', 'show', leaf.name, '--property=KillMode', '--property=SendSIGKILL', '--property=ControlGroup'], capture_output=True, text=True, timeout=10)
+    properties = dict(line.split('=', 1) for line in lifecycle.stdout.splitlines() if '=' in line)
+    save(DIRECTORY / 'OWNED_UNIT_LIFECYCLE.json', {'exit_code': lifecycle.returncode, 'properties': properties, 'stderr': lifecycle.stderr})
+    assert lifecycle.returncode == 0 and properties.get('KillMode') == 'control-group' and properties.get('SendSIGKILL') == 'yes'
+    assert properties.get('ControlGroup') == '/' + str(leaf.relative_to('/sys/fs/cgroup'))
+    versions = {}
+    for command in (['rustc', '--version', '--verbose'], ['cargo', '--version'], ['just', '--version']):
+        versions[' '.join(command)] = subprocess.check_output(command, env=env, timeout=20).decode()
+    assert versions['rustc --version --verbose'].startswith('rustc 1.96.0 ') and 'host: x86_64-unknown-linux-gnu' in versions['rustc --version --verbose']
+    assert versions == failed['tools']
+    cached = cache_observation()
+    for name in BINARY_NAMES:
+        observed = cached['binaries'][name]['readback']
+        prior = failed['generated_artifact_alias_contract'][name]
+        assert {k: v for k, v in observed.items() if k != 'deps_entries_examined'} == {k: v for k, v in prior.items() if k != 'deps_entries_examined'}
+    save(DIRECTORY / 'CACHED_BINARIES_BEFORE.json', cached)
+    locks = {}
+    for path in (CARGO_HOME / '.package-cache', TARGET / 'debug/.cargo-build-lock', TARGET / 'debug/.cargo-artifact-lock'):
+        if not path.exists():
+            locks[str(path)] = None
+            continue
+        with path.open('r+b') as stream:
+            try:
+                fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                locks[str(path)] = False
+            else:
+                locks[str(path)] = True
+                fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
+    save(DIRECTORY / 'PRECOMMAND_LOCK_OBSERVATIONS.json', {'observations': locks, 'reservation': False})
+    assert all(value is not False for value in locks.values()), 'actual lock busy; do not launch Cargo'
+    command = COMMANDS[phase]
+    raw_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    c0 = counters(leaf)
+    started = time.monotonic()
+    with (DIRECTORY / 'stdout.log').open('xb') as stdout, (DIRECTORY / 'stderr.log').open('xb') as stderr:
+        child = subprocess.Popen(command, cwd=ROOT / 'codex-rs', env=env, stdout=stdout, stderr=stderr, start_new_session=True)
+        save(DIRECTORY / 'RUNNING.json', {'phase': phase, 'command': command, 'cwd': str(ROOT / 'codex-rs'),
+            'pid': child.pid, 'pid_identity': process_identity(child.pid), 'owned_cgroup': str(leaf),
+            'source_digest': sha(canon(before)), 'limit_seconds': LIMITS[phase], 'outer_timeout_seconds': OUTER_LIMITS[phase],
+            'ready_sha256': READY_SHA, 'previous_receipt_sha256': args.previous_receipt_sha256,
+            'cached_binaries_before_sha256': sha(stable_read(DIRECTORY / 'CACHED_BINARIES_BEFORE.json')[0])})
+        code, timed_out, io_stop = wait_owned_command(child, phase, DIRECTORY, {'leaf': str(leaf)}, started, LIMITS[phase])
+    elapsed = time.monotonic() - started
+    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    terminal = {'phase': phase, 'command': command, 'cwd': str(ROOT / 'codex-rs'), 'exit_code': code,
+        'timed_out': timed_out, 'io_stop': io_stop, 'command_seconds': elapsed,
+        'limit_seconds': LIMITS[phase], 'grace_seconds': 10, 'outer_timeout_seconds': OUTER_LIMITS[phase],
+        'input_digest_before': sha(canon(before)), 'ready_sha256': READY_SHA, 'owned_cgroup': str(leaf),
+        'wrapper_child_rusage_delta': {'user_seconds': usage.ru_utime - raw_usage.ru_utime,
+                                      'system_seconds': usage.ru_stime - raw_usage.ru_stime},
+        'postchecks_started': False, 'qualification_not_yet_evaluated': True, 'automatic_retry': False}
+    terminal_record = save(DIRECTORY / 'COMMAND_TERMINAL.json', terminal)
+    errors, remaining_after, c1 = [], None, None
+    try:
+        remaining_after = remaining(leaf)
+        save(DIRECTORY / 'OWNED_PROCESS_RECONCILIATION.json', {'remaining_or_unknown': remaining_after, 'cgroup': str(leaf)})
+    except Exception as error:
+        errors.append({'check': 'owned_processes', 'type': type(error).__name__, 'message': str(error)})
+    try:
+        c1 = counters(leaf)
+    except Exception as error:
+        errors.append({'check': 'cgroup_after', 'type': type(error).__name__, 'message': str(error)})
+    after, after_manifest, source_ok, diff_sha = None, None, False, None
+    changes, added, missing = [], [], []
+    try:
+        after = snapshot()
+        after_manifest = write(DIRECTORY / 'inputs.after.json.gz', gzip.compress(canon(after), mtime=0))
+        added, missing = sorted(set(after) - set(before)), sorted(set(before) - set(after))
+        changes = sorted(n for n in before.keys() & after.keys() if before[n] != after[n])
+        diff = []
+        for name in changes:
+            data, _ = stable_read(ROOT / name)
+            assert sha(data) == after[name]['sha256']
+            path = DIRECTORY / 'source-after' / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            write(path, data)
+            if name in saved_before:
+                diff.extend(difflib.unified_diff(saved_before[name].decode().splitlines(keepends=True), data.decode().splitlines(keepends=True), fromfile='before/' + name, tofile='after/' + name))
+        diff_sha = write(DIRECTORY / 'SOURCE_CHANGES.patch', ''.join(diff).encode())['sha256']
+        assert before == after == expected and len(after) == 10337 and not changes and not added and not missing
+        assert git_identity(ready, env) == git_before and ambient_configs() == ambient_before
+        assert v8_environment(env) == v8_before
+        source_ok = True
+    except Exception as error:
+        errors.append({'check': 'full_source_and_dependencies_after', 'type': type(error).__name__, 'message': str(error)})
+    logs, raw_logs = {}, {}
+    try:
+        for name in ('stdout', 'stderr'):
+            raw, _ = stable_read(DIRECTORY / (name + '.log'))
+            raw_logs[name] = raw
+            logs[name] = {'size': len(raw), 'sha256': sha(raw)}
+    except Exception as error:
+        errors.append({'check': 'complete_logs', 'type': type(error).__name__, 'message': str(error)})
+    artifacts = {}
+    for name in BINARY_NAMES:
+        try:
+            artifacts[name] = inspect_generated_binary(name)
+        except Exception as error:
+            errors.append({'check': 'generated_elf_after', 'binary': name, 'type': type(error).__name__, 'message': str(error)})
+    phase_ok = set(artifacts) == set(BINARY_NAMES)
+    passed = bool(code == 0 and not timed_out and io_stop is None and remaining_after == [] and source_ok and phase_ok and not errors)
+    receipt = {'schema': 'hepta.q3-same-source-binary-build.v2', 'phase': phase, 'source': str(ROOT),
+        'command': command, 'cwd': str(ROOT / 'codex-rs'), 'exit_code': code, 'timed_out': timed_out,
+        'io_stop': io_stop, 'command_seconds': elapsed, 'qualification_passed': passed,
+        'same_source_binary_build_passed': passed,
+        'limit_seconds': LIMITS[phase], 'grace_seconds': 10, 'outer_timeout_seconds': OUTER_LIMITS[phase],
+        'ready_sha256': READY_SHA, 'previous_receipt_sha256': args.previous_receipt_sha256,
+        'predecessors': previous, 'controller_sha256': control_sha, 'wait_control_sha256': WAIT_SHA,
+        'explicit_attempt_number': 2, 'first_failed_attempt': failed_summary,
+        'cumulative_command_seconds_first_two_attempts': failed_summary['command_seconds'] + elapsed,
+        'automatic_third_attempt_available': False,
+        'scope_sha256': SCOPE_SHA, 'input_count_before': len(before),
+        'input_count_after': len(after) if after is not None else None,
+        'input_digest_before': sha(canon(before)), 'input_digest_after': sha(canon(after)) if after is not None else None,
+        'input_manifest_before': before_manifest, 'input_manifest_after': after_manifest,
+        'changed_paths': changes, 'added_paths': added, 'missing_paths': missing, 'source_gate_passed': source_ok,
+        'source_diff_sha256': diff_sha, 'postcheck_errors': errors, 'command_terminal': terminal_record, 'logs': logs,
+        'owned_remaining': remaining_after, 'cgroup_before': c0, 'cgroup_after_command': c1,
+        'controller_seconds_until_receipt': time.monotonic() - controller_started,
+        'wrapper_child_rusage_delta': terminal['wrapper_child_rusage_delta'],
+        'ambient_configs': ambient_before, 'tools': versions, 'v8_inputs': v8_before,
+        'cached_binaries_before': cached,
+        'binaries': {n: {k: r[k] for k in ('path', 'size', 'sha256')} for n, r in artifacts.items()},
+        'generated_artifact_alias_contract': artifacts,
+        'binary_build_input_digest': INPUT_DIGEST if passed else None,
+        'environment': {name: env.get(name) for name in ('PATH', 'RUSTUP_TOOLCHAIN', 'CARGO_HOME', 'CARGO_TARGET_DIR',
+            'CARGO_BUILD_BUILD_DIR', 'CARGO_BUILD_TARGET_DIR', 'CARGO_BUILD_JOBS', 'CARGO_INCREMENTAL', 'CARGO_PROFILE_DEV_DEBUG',
+            'CARGO_TERM_COLOR', 'RUSTY_V8_ARCHIVE', 'RUSTY_V8_SRC_BINDING_PATH')},
+        'target_glob_excluded': False, 'source_single_link_rule_unchanged': True,
+        'tests_run': False, 'binary_build_run': True, 'fix_or_final_format_available': False,
+        'worker_or_D_qualification_inherited': False, 'whole_workspace_qualification_claimed': False,
+        'older_binary_qualification_inherited': False, 'all_previous_failures_preserved': True,
+        'bazel_failure_waived': False, 'automatic_retry': False, 'normal_cargo_home_used': False,
+        'new_source_path_may_invalidate_warm_fingerprints': True,
+        'later_full_tests_and_actual_handoff_required_before_fix': True}
+    record = save(DIRECTORY / 'receipt.json', receipt)
+    print(json.dumps({'phase': phase, 'qualification_passed': passed, 'exit_code': code,
+        'command_seconds': elapsed, 'receipt': record, 'changed_paths': changes, 'postcheck_errors': errors,
+        'binaries': receipt['binaries']}, sort_keys=True), flush=True)
+    raise SystemExit(0 if passed else 1)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as error:
+        if DIRECTORY is not None and DIRECTORY.exists():
+            try:
+                save(DIRECTORY / 'CONTROLLER_EXCEPTION.json', {'type': type(error).__name__, 'message': str(error),
+                    'traceback': traceback.format_exc(), 'command_terminal_exists': (DIRECTORY / 'COMMAND_TERMINAL.json').exists(),
+                    'qualification_passed': False, 'automatic_retry': False})
+            except Exception:
+                pass
+        raise

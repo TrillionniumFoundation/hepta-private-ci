@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.circuit-service-contracts.source-read-scope.v1",
+  "plan_sha256": "a55f7be0c6e8576a781e86149e6106a6186529a14354b5559f61f1e7021ca593",
+  "current_q3_input_count": 10337,
+  "current_q3_input_digest": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+  "current_q3_manifest": {
+    "size": 812317,
+    "sha256": "4d6929c1ad09b9219c59614137c9114909d54567a5696c99513bda7d59b47ffb"
+  },
+  "sources": [
+    {
+      "path": "codex-rs/hepta-automation/src/circuit_v2.rs",
+      "size": 71172,
+      "sha256": "13a6c3b082710655e0317e77db679416a113f3adc4d9ee00c0e19799f88f24bf",
+      "git_blob": "c519558a37ebf595cd0a537de3441f6a58de18a8",
+      "git_mode": "100644",
+      "current_q3_mapping_exact": true,
+      "prior_read_scope": "Production lines1-1789, prior actual root reads plus continued complete owner/shape/helper reads. Tests1790 onward not audited as execution here.",
+      "current_reread_scope": "Lines 1-180, 235-355, 715-815, 1195-1475 read; prior production full reading retained. Relevant actual plan, one-next-activation path and Join reference validation reread."
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/neural_circuit.rs",
+      "size": 22208,
+      "sha256": "228984f2072e97f19db0d135390f9f67f8fc28b9c0c92088fb9c0017edbdd9e5",
+      "git_blob": "e9a492aad2a5caf4d72ea73cee3f947f4c505843",
+      "git_mode": "100644",
+      "current_q3_mapping_exact": true,
+      "prior_read_scope": "Full610lines including test source; no tests executed.",
+      "current_reread_scope": "Prior complete reading and current body identity only; not newly reread in full."
+    },
+    {
+      "path": "codex-rs/hepta-automation/migrations/0021_neural_circuit_v2.sql",
+      "size": 3175,
+      "sha256": "c39dcad3308f08cc1afcf5f955b62c0578b17862d681529e025445672f5b06ad",
+      "git_blob": "8e2dbcc138ba16dceb6de78e805533b1fa7d1b88",
+      "git_mode": "100644",
+      "current_q3_mapping_exact": true,
+      "prior_read_scope": "Full77lines.",
+      "current_reread_scope": "All 77 lines reread."
+    }
+  ],
+  "source_body_total": 96555,
+  "source_or_native_execution": false,
+  "limitations": [
+    "Only the stated three Circuit source bodies are covered, not a whole-workspace absence proof.",
+    "An earlier combined source/web tool output was truncated. Relevant source passages were reissued and read; no claim relies on the unread truncated output.",
+    "The current source has bounded control-flow activations and reference-shaped Join evidence. No general parallel operator-DAG scheduler or actual per-flow service guarantee is inferred."
+  ]
+}

@@ -1,0 +1,201 @@
+--- v1/run_build.py
++++ v2/run_build.py
+@@ -1,5 +1,6 @@
+-"""One original locked build of both runtime ELF binaries on current Q3 source.
+-No tests, handoff, fix, final format, downloads or automatic continuation.
++"""Second explicit bounded locked build of the same two current Q3 binaries.
++The first timeout is an immutable failed predecessor. No third attempt, tests,
++handoff, fix, final format, downloads or automatic continuation is available.
+ """
+ import argparse
+ import base64
+@@ -23,7 +24,7 @@
+ 
+ ROOT = Path('/home/qian-qi/hepta-q3-complete-3f50-source-v1')
+ PREP = Path('/home/qian-qi/hepta-q3-complete-3f50-preparation-v1')
+-OUT = Path('/home/qian-qi/hepta-q3-same-source-binary-build-3f50-evidence-v1')
++OUT = Path('/home/qian-qi/hepta-q3-same-source-binary-build-3f50-evidence-v2')
+ TARGET = Path('/home/qian-qi/hepta-cell-history-3f50-cold-target')
+ CARGO_HOME = Path('/home/qian-qi/hepta-isolated-cargo-inputs-3f50-v2/cargo-home')
+ OWNER = Path('/home/qian-qi/hepta-cell-history-3f50-evidence/runner.lock')
+@@ -312,6 +313,15 @@
+ GRAPH_RECEIPT_SHA = '05fd97360e67e31d11bbf519bc67818c4e204b5d83ab99c2837f8e6f9faddf3a'
+ FORMAT_RECEIPT_SHA = '2ff7aa6b0ba73a14255f7ad72254a2c34e65cfe4fb958f1e4c5910116f3c0fd1'
+ BINARY_NAMES = ('codex', 'codex-code-mode-host')
++
++FAILED_CONTROL = Path('/home/qian-qi/hepta-q3-same-source-binary-build-3f50-control-v1')
++FAILED_DIRECTORY = Path('/home/qian-qi/hepta-q3-same-source-binary-build-3f50-evidence-v1/01-build-binaries')
++FAILED_CONTROL_SHA = '1a56f431e951c5bcf79b28ca577bbd180052efa0fbe47da4b59a18623ca719f4'
++FAILED_RECEIPT_SHA = '0cbc4d8f326b77c9c59cc7e39718c8faab4f95ea349ae9a79bc5a5dc75a42bc1'
++FAILED_TERMINAL_SHA = '369a42218c99965c13da683d0151a0029081a0887e6d0b7b58cc341d9c8e9a27'
++FAILED_REQUEST_SHA = 'e4ca3a77a89545e60c81617f716094ea654b9070fa367e9a6acd19022c72879a'
++FAILED_BINDING_SHA = '9fd7b14b4ba904ace866ff7ecf44cbc7658b7b992e6f241155bf373f8f2b3dfb'
++FAILED_OWNED_SHA = '904871a087802ed8bb597abbd194da0b3dabd15fc83e5b5795f6cb1b98115a9c'
+ V8_INPUTS = {
+     'RUSTY_V8_ARCHIVE': {
+         'path': '/home/qian-qi/hepta-v8-certified-release-archive-3f50-openai-tail-v1/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz',
+@@ -377,6 +387,99 @@
+         result[phase] = {'receipt_sha256': receipt_sha, 'job_id': job, 'command_seconds': receipt['command_seconds'],
+                          'input_digest': INPUT_DIGEST, 'actual_receipt_revalidated': True}
+     return result
++
++
++def failed_predecessor(digest, expected):
++    assert digest == FAILED_RECEIPT_SHA
++    def bound(path, expected_sha):
++        raw, _ = stable_read(path)
++        assert sha(raw) == expected_sha, str(path)
++        return raw
++    binding = json.loads(bound(Path(__file__).parent / 'FAILED_BUILD_BINDING.json', FAILED_BINDING_SHA))
++    status, start = binding['terminal_status'], binding['start_response']
++    assert status['job_id'] == start['job']['id'] == '1a243307ce6-e37d-bb97'
++    assert status['state'] == 'failed' and status['exit_code'] == 1 and not status['timed_out']
++    assert status['terminal_publication_confirmed'] and status['output_complete'] and status['output_durable']
++    assert not status['automatic_retry']
++    assert start['job']['idempotency_key'] == 'hepta-q3-original-two-runtime-binaries-3f50-v1'
++    request = json.loads(bound(FAILED_CONTROL / 'START_REQUEST.json', FAILED_REQUEST_SHA))
++    assert request == binding['original_request'] and request['idempotency_key'] == start['job']['idempotency_key']
++    assert request['cpu_quota_percent'] == 100 and request['memory_max_bytes'] == 4294967296 and request['timeout_seconds'] == 740
++    bound(FAILED_CONTROL / 'run_build.py', FAILED_CONTROL_SHA)
++    raw = bound(FAILED_DIRECTORY / 'receipt.json', FAILED_RECEIPT_SHA)
++    old = json.loads(raw)
++    assert old['schema'] == 'hepta.q3-same-source-binary-build.v1' and old['phase'] == 'build-binaries'
++    assert old['controller_sha256'] == FAILED_CONTROL_SHA and old['wait_control_sha256'] == WAIT_SHA
++    assert old['source'] == str(ROOT) and old['ready_sha256'] == READY_SHA and old['scope_sha256'] == SCOPE_SHA
++    assert old['command'] == COMMANDS['build-binaries'] and old['cwd'] == str(ROOT / 'codex-rs')
++    assert old['limit_seconds'] == 600 and old['grace_seconds'] == 10 and old['outer_timeout_seconds'] == 740
++    assert old['exit_code'] == -15 and old['timed_out'] and old['io_stop'] is None
++    assert not old['qualification_passed'] and not old['same_source_binary_build_passed']
++    assert old['postcheck_errors'] == [] and old['owned_remaining'] == [] and old['source_gate_passed']
++    assert old['changed_paths'] == old['added_paths'] == old['missing_paths'] == []
++    assert old['input_count_before'] == old['input_count_after'] == 10337
++    assert old['input_digest_before'] == old['input_digest_after'] == INPUT_DIGEST
++    assert old['previous_receipt_sha256'] == FORMAT_RECEIPT_SHA and old['binary_build_input_digest'] is None
++    assert not old['tests_run'] and old['binary_build_run'] and not old['automatic_retry']
++    for when in ('before', 'after'):
++        gz = bound(FAILED_DIRECTORY / ('inputs.' + when + '.json.gz'), INPUT_MANIFEST_SHA)
++        assert len(gz) == old['input_manifest_' + when]['size']
++        assert old['input_manifest_' + when]['sha256'] == INPUT_MANIFEST_SHA
++        assert json.loads(gzip.decompress(gz)) == expected
++    terminal_raw = bound(FAILED_DIRECTORY / 'COMMAND_TERMINAL.json', FAILED_TERMINAL_SHA)
++    assert old['command_terminal']['sha256'] == FAILED_TERMINAL_SHA and len(terminal_raw) == old['command_terminal']['size']
++    terminal = json.loads(terminal_raw)
++    for key in ('phase', 'command', 'cwd', 'exit_code', 'timed_out', 'io_stop', 'command_seconds',
++                'limit_seconds', 'grace_seconds', 'outer_timeout_seconds', 'input_digest_before', 'ready_sha256'):
++        assert terminal[key] == old[key]
++    owned_raw = bound(FAILED_DIRECTORY / 'OWNED_PROCESS_RECONCILIATION.json', FAILED_OWNED_SHA)
++    owned = json.loads(owned_raw)
++    assert owned['remaining_or_unknown'] == [] and owned['cgroup'] == terminal['owned_cgroup']
++    old_leaf = Path(owned['cgroup'])
++    assert str(old_leaf) == '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a243307ce6-e37d-bb97.service'
++    try:
++        leaf_meta = old_leaf.lstat()
++    except FileNotFoundError:
++        actual_old_processes = {'cgroup_absent': True, 'not_reclassified': True}
++    else:
++        assert stat.S_ISDIR(leaf_meta.st_mode)
++        observed = remaining(old_leaf)
++        assert observed == [], ('old build cgroup not empty', observed)
++        actual_old_processes = {'cgroup_absent': False, 'remaining': observed}
++    previous_dir = DIRECTORY / 'previous-attempt'
++    previous_dir.mkdir(mode=0o700, exist_ok=False)
++    write(previous_dir / 'receipt.json', raw)
++    write(previous_dir / 'COMMAND_TERMINAL.json', terminal_raw)
++    write(previous_dir / 'OWNED_PROCESS_RECONCILIATION.json', owned_raw)
++    logs = {}
++    for name in ('stdout', 'stderr'):
++        data = bound(FAILED_DIRECTORY / (name + '.log'), old['logs'][name]['sha256'])
++        assert len(data) == old['logs'][name]['size']
++        logs[name] = data
++        write(previous_dir / (name + '.log'), data)
++    stderr = logs['stderr'].decode()
++    compile_labels = re.findall(r'^\s*Compiling (.+)$', stderr, flags=re.M)
++    assert len(compile_labels) == len(set(compile_labels)) == 173
++    assert re.findall(r'^\s*error(?:\[[A-Z][0-9]+\])?:.*$', stderr, flags=re.M) == []
++    memory_events = dict(line.split() for line in old['cgroup_after_command']['memory.events'].splitlines())
++    assert memory_events['oom'] == memory_events['oom_kill'] == memory_events['oom_group_kill'] == '0'
++    for name in BINARY_NAMES:
++        before = old['cached_binaries_before']['binaries'][name]['readback']
++        after = old['generated_artifact_alias_contract'][name]
++        assert {k: v for k, v in before.items() if k != 'deps_entries_examined'} == {k: v for k, v in after.items() if k != 'deps_entries_examined'}
++    cpu0 = dict(line.split() for line in old['cgroup_before']['cpu.stat'].splitlines())
++    cpu1 = dict(line.split() for line in old['cgroup_after_command']['cpu.stat'].splitlines())
++    summary = {'job_id': status['job_id'], 'receipt_sha256': FAILED_RECEIPT_SHA,
++        'command_terminal_sha256': FAILED_TERMINAL_SHA, 'source_digest': INPUT_DIGEST,
++        'state': 'failed', 'qualification_passed': False, 'old_actual_processes': actual_old_processes,
++        'command_seconds': old['command_seconds'], 'controller_seconds_until_receipt': old['controller_seconds_until_receipt'],
++        'cgroup_command_cpu_seconds': (int(cpu1['usage_usec']) - int(cpu0['usage_usec'])) / 1e6,
++        'cgroup_command_throttled_seconds': (int(cpu1['throttled_usec']) - int(cpu0['throttled_usec'])) / 1e6,
++        'memory_peak_bytes': int(old['cgroup_after_command']['memory.peak']),
++        'compile_label_count': 173, 'compile_labels_are_not_completed_crate_count': True,
++        'all_previous_failures_preserved': True, 'automatic_retry': False}
++    save(DIRECTORY / 'FAILED_PREDECESSOR_READBACK.json', summary)
++    return old, summary
+ 
+ 
+ def v8_environment(env):
+@@ -495,7 +598,7 @@
+     parser.add_argument('--ready-sha256', required=True)
+     parser.add_argument('--previous-receipt-sha256', required=True)
+     args = parser.parse_args()
+-    assert args.ready_sha256 == READY_SHA and args.previous_receipt_sha256 == FORMAT_RECEIPT_SHA
++    assert args.ready_sha256 == READY_SHA and args.previous_receipt_sha256 == FAILED_RECEIPT_SHA
+     phase = args.phase
+     owner = OWNER.open('r+b')
+     fcntl.flock(owner.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+@@ -505,17 +608,22 @@
+     assert sha((Path(__file__).parent / 'wait_control.py').read_bytes()) == WAIT_SHA
+     save(DIRECTORY / 'BEGIN.json', {'phase': phase, 'controller_sha256': control_sha, 'ready_sha256': READY_SHA,
+         'source': str(ROOT), 'command_started': False, 'automatic_retry': False,
+-        'current_source_build': True, 'older_build_failures_or_qualification_reclassified': False})
++        'current_source_build': True, 'older_build_failures_or_qualification_reclassified': False,
++        'explicit_attempt_number': 2, 'first_failed_receipt_sha256': FAILED_RECEIPT_SHA})
+     ready, expected, candidate, scope, preparation_selection = ready_inputs()
+-    previous = predecessor(args.previous_receipt_sha256, expected, scope, preparation_selection)
++    previous = predecessor(FORMAT_RECEIPT_SHA, expected, scope, preparation_selection)
++    failed, failed_summary = failed_predecessor(args.previous_receipt_sha256, expected)
+     env = environment()
+     for name in ('HEPTA_Q24_HANDOFF_DIR', 'HEPTA_Q24_HANDOFF_RUN_ID'):
+         assert not env.get(name), ('handoff not part of binary build', name)
+     v8_before = v8_environment(env)
++    assert v8_before == failed['v8_inputs']
++    assert {name: env.get(name) for name in failed['environment']} == failed['environment']
+     os.environ.clear()
+     os.environ.update(env)
+     git_before = git_identity(ready, env)
+     ambient_before = ambient_configs()
++    assert ambient_before == failed['ambient_configs']
+     before = snapshot()
+     before_manifest = write(DIRECTORY / 'inputs.before.json.gz', gzip.compress(canon(before), mtime=0))
+     assert before == expected and len(before) == 10337 and JUNIT not in before
+@@ -541,7 +649,12 @@
+     for command in (['rustc', '--version', '--verbose'], ['cargo', '--version'], ['just', '--version']):
+         versions[' '.join(command)] = subprocess.check_output(command, env=env, timeout=20).decode()
+     assert versions['rustc --version --verbose'].startswith('rustc 1.96.0 ') and 'host: x86_64-unknown-linux-gnu' in versions['rustc --version --verbose']
++    assert versions == failed['tools']
+     cached = cache_observation()
++    for name in BINARY_NAMES:
++        observed = cached['binaries'][name]['readback']
++        prior = failed['generated_artifact_alias_contract'][name]
++        assert {k: v for k, v in observed.items() if k != 'deps_entries_examined'} == {k: v for k, v in prior.items() if k != 'deps_entries_examined'}
+     save(DIRECTORY / 'CACHED_BINARIES_BEFORE.json', cached)
+     locks = {}
+     for path in (CARGO_HOME / '.package-cache', TARGET / 'debug/.cargo-build-lock', TARGET / 'debug/.cargo-artifact-lock'):
+@@ -629,13 +742,16 @@
+             errors.append({'check': 'generated_elf_after', 'binary': name, 'type': type(error).__name__, 'message': str(error)})
+     phase_ok = set(artifacts) == set(BINARY_NAMES)
+     passed = bool(code == 0 and not timed_out and io_stop is None and remaining_after == [] and source_ok and phase_ok and not errors)
+-    receipt = {'schema': 'hepta.q3-same-source-binary-build.v1', 'phase': phase, 'source': str(ROOT),
++    receipt = {'schema': 'hepta.q3-same-source-binary-build.v2', 'phase': phase, 'source': str(ROOT),
+         'command': command, 'cwd': str(ROOT / 'codex-rs'), 'exit_code': code, 'timed_out': timed_out,
+         'io_stop': io_stop, 'command_seconds': elapsed, 'qualification_passed': passed,
+         'same_source_binary_build_passed': passed,
+         'limit_seconds': LIMITS[phase], 'grace_seconds': 10, 'outer_timeout_seconds': OUTER_LIMITS[phase],
+         'ready_sha256': READY_SHA, 'previous_receipt_sha256': args.previous_receipt_sha256,
+         'predecessors': previous, 'controller_sha256': control_sha, 'wait_control_sha256': WAIT_SHA,
++        'explicit_attempt_number': 2, 'first_failed_attempt': failed_summary,
++        'cumulative_command_seconds_first_two_attempts': failed_summary['command_seconds'] + elapsed,
++        'automatic_third_attempt_available': False,
+         'scope_sha256': SCOPE_SHA, 'input_count_before': len(before),
+         'input_count_after': len(after) if after is not None else None,
+         'input_digest_before': sha(canon(before)), 'input_digest_after': sha(canon(after)) if after is not None else None,

@@ -1,0 +1,82 @@
+"""Metadata-only frozen source binding. Does not import or execute project code."""
+import hashlib
+import json
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parent
+WORKER = Path('/tmp/hepta-native-followup-3f50/worker-native-publication-root-v1/extracted')
+EXACT = Path('/workspace/scratch/3f50abfcc071/recovery-20261204/training-stage-a-native-preparation-v1/retained/exact-baseline/source')
+DROOT = Path('/tmp/hepta-native-followup-3f50/training-stage-d-publication-parent-readback-v1')
+Q3 = Path('/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3a-prefmt-v1')
+D3 = Path('/workspace/scratch/3f50abfcc071/neuron-dual-action-source-v1/stage-d3-prefmt-v2')
+
+def identity(data):
+    return {'size':len(data), 'sha256':hashlib.sha256(data).hexdigest(),
+            'git_blob':hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()}
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('xb') as f:
+        f.write(data)
+    assert path.read_bytes() == data
+
+def load(path):
+    raw=path.read_bytes()
+    return json.loads(raw), {'path':str(path), **identity(raw)}
+
+wf,wid=load(WORKER/'FINAL_SOURCE_FREEZE.json')
+ex,eid=load(DROOT/'verification-v2/ORIGINAL_SELECTED_222.json')
+qf,qid=load(Q3/'SOURCE_IDENTITIES.json')
+df,did=load(D3/'SOURCE_IDENTITIES.json')
+nf,nid=load(DROOT/'package/FINAL_SOURCE_FREEZE.json')
+qrows={x['path']:x['after'] for x in qf['sources']}
+drows={x['path']:x['after'] for x in df['files']}
+wp='codex-rs/hepta-infer-worker-host/src/'
+np='codex-rs/hepta-neuron/src/'
+specs=[]
+for name in ['native_teacher_capture.rs','native_cell_input.rs','native_cell_sample.rs']:
+    p=wp+name
+    specs.append((p,WORKER/'actual'/p,'worker-final',wf['files'][p]['final'],wid,
+                  wf['files'][p]['tested']==wf['files'][p]['final']))
+for name in ['cell_head_ridge_targets.rs','cell_head_update_action.rs','cell_head_ridge.rs']:
+    p=np+name
+    specs.append((p,EXACT/p,'exact-113391',ex[p],eid,None))
+for name in ['native_cell_training.rs','native_cell_training_owner.rs']:
+    p=wp+name
+    specs.append((p,Q3/'source'/p,'q3a-source-only',qrows[p],qid,None))
+for name in ['native_cell_training_authorization.rs','native_cell_training_dual.rs']:
+    p=wp+name
+    specs.append((p,D3/'source'/p,'d3-v2-source-only',drows[p],did,None))
+p=np+'cell_head_update_dual.rs'
+specs.append((p,DROOT/'package/actual'/p,'d-published-final',nf['files'][p]['final'],nid,
+              nf['files'][p]['tested']==nf['files'][p]['final']))
+
+rows=[]
+for i,(repo_path,path,layer,expected,manifest,tested_same) in enumerate(specs,1):
+    data=path.read_bytes()
+    actual=identity(data)
+    assert actual['size']==expected.get('size',expected.get('bytes'))
+    assert actual['sha256']==expected['sha256'] and actual['git_blob']==expected['git_blob']
+    dest=Path('source')/layer/repo_path
+    save(OUT/dest,data)
+    assert path.read_bytes()==data
+    rows.append({'id':f'S{i:02d}','repo_path':repo_path,'layer':layer,'original_path':str(path),
+                 'retained_path':str(dest),'identity':actual,'frozen_manifest':manifest,
+                 'manifest_git_mode':expected.get('git_mode','100644'),
+                 'read_scope':'complete source text read; no project execution',
+                 'tested_bytes_equal_this_final_file':tested_same})
+
+scope={'schema':'source-bound-multi-teacher-read-scope-v1','status':'SOURCE_AND_PROOF_ONLY',
+       'zero_new_arithmetic_script_runs':True,'zero_project_model_native_runs':True,
+       'source_count':len(rows),'source_bytes':sum(x['identity']['size'] for x in rows),'sources':rows,
+       'version_boundaries':[
+           'worker-final is the actual published Worker source family; native_cell_input final differs from its tested predecessor; no new retest claimed',
+           'exact-113391 is three original numerical source files matched against the fully reconstructed selected-222 mapping, not a whole-workspace snapshot',
+           'Q3A and inherited D3 V2 are frozen source-only worker candidate layers; neither inherits Worker or Neuron native qualification',
+           'D cell_head_update_dual is one exact final source in published d75244207f05d3e6fd2e80a794c299ab7ae2888f; this file equals its tested bytes, which does not imply all final D bytes were retested',
+           'the eleven source files are evidence from distinct explicitly named layers, not a new compiled composite checkout'
+       ]}
+save(OUT/'SOURCE_READ_SCOPE.json',(json.dumps(scope,ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode())
+print(json.dumps({'source_count':len(rows),'source_bytes':scope['source_bytes'],
+                  'scope':identity((OUT/'SOURCE_READ_SCOPE.json').read_bytes()),
+                  'sources':[{k:x[k] for k in ['id','repo_path','identity']} for x in rows]},ensure_ascii=False))

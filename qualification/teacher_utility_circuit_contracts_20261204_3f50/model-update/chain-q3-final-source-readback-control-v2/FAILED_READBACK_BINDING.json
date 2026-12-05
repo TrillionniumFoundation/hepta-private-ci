@@ -1,0 +1,109 @@
+{
+  "controller_sha256": "e312847ac27b75845d26f25af98c833dace0abc9a388aae5331b695c83815733",
+  "job_id": "1a2433fe3cb-e37d-bd0a",
+  "observed_receipt": {
+    "automatic_retry": false,
+    "base_head": "7f582fad85d708526a0eb406c35de3378f39e8be",
+    "base_tree": "c8efb89d81be2ddd04ad6d6f586ebc33e5b00d9f",
+    "cgroup_after": {
+      "cpu.max": "100000 100000",
+      "cpu.stat": "usage_usec 1094563\nuser_usec 670827\nsystem_usec 423735\nnice_usec 638000\ncore_sched.force_idle_usec 0\nnr_periods 297\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+      "memory.current": "111050752",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.max": "2147483648",
+      "memory.peak": "114847744"
+    },
+    "cgroup_before": {
+      "cpu.max": "100000 100000",
+      "cpu.stat": "usage_usec 151110\nuser_usec 124742\nsystem_usec 26368\nnice_usec 123000\ncore_sched.force_idle_usec 0\nnr_periods 8\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+      "memory.current": "21778432",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.max": "2147483648",
+      "memory.peak": "21835776"
+    },
+    "compilation_or_tests_executed": false,
+    "cooperative_deadline_seconds": 360,
+    "elapsed_seconds": 43.064108197111636,
+    "exception": {
+      "message": "Command '['/usr/bin/git', '--no-replace-objects', 'ls-tree', '-r', '-l', '-z', '--full-tree', '7f582fad85d708526a0eb406c35de3378f39e8be']' timed out after 30 seconds",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/hepta-chain-q3-final-source-readback-3f50-control-v1/finish_readback.py\", line 283, in main\n    assert C.tracked_rows()[0] == baseline\n           ^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/hepta-chain-q3-source-format-3f50-control-v3/prepare_and_format.py\", line 157, in tracked_rows\n    raw = git('ls-tree', '-r', '-l', '-z', '--full-tree', HEAD)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/hepta-chain-q3-source-format-3f50-control-v3/prepare_and_format.py\", line 146, in git\n    return subprocess.check_output(['/usr/bin/git', '--no-replace-objects', *args],\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 466, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 550, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1209, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 2116, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/usr/lib/python3.12/subprocess.py\", line 1253, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['/usr/bin/git', '--no-replace-objects', 'ls-tree', '-r', '-l', '-z', '--full-tree', '7f582fad85d708526a0eb406c35de3378f39e8be']' timed out after 30 seconds\n",
+      "type": "TimeoutExpired"
+    },
+    "full_source_is_per_file_stable_not_simultaneous_snapshot": true,
+    "new_candidate_commit_created": false,
+    "original_cgroup_reconciliation": {
+      "cgroup_absent": true,
+      "not_a_reclassification_of_original_job": true
+    },
+    "original_controller_failure_preserved": true,
+    "original_failed_job": "1a243230305-e37d-ba03",
+    "original_failed_receipt_sha256": "88d3ba60fb3a013295613551227bf030f335a3f296a98db1e78a2fd09871a1ca",
+    "original_recipes_reexecuted": false,
+    "outer_supervision_seconds": 420,
+    "qualification_claimed": false,
+    "remaining": [],
+    "schema": "hepta.chain-q3-final-source-readback.v1",
+    "source": "/home/qian-qi/hepta-chain-complete-source-3f50-recovered-v2/repository",
+    "source_modified_by_this_operation": false,
+    "status": "FAILED_OR_INCOMPLETE"
+  },
+  "original_request": {
+    "args": [
+      "-B",
+      "/home/qian-qi/hepta-chain-q3-final-source-readback-3f50-control-v1/finish_readback.py"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/hepta-chain-q3-final-source-readback-3f50-control-v1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3",
+    "host": "desktop",
+    "idempotency_key": "hepta-chain-q3-final-source-readback-3f50-v1",
+    "memory_max_bytes": 2147483648,
+    "nice": 10,
+    "timeout_seconds": 420
+  },
+  "original_request_sha256": "7120b8f00020b4fa5ccfb660757a2b2a4e676955bc78494062e41582c685738a",
+  "original_status_not_reclassified": true,
+  "receipt_sha256": "08919f53b6195430b70216a1099744ff426b16891a6d166d89359e4d66c8a291",
+  "receipt_size": 4023,
+  "schema": "hepta.chain-q3-failed-readback-binding.v1",
+  "terminal_status": {
+    "at_unix_ms": 1796424637422,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2433fe3cb-e37d-bd0a",
+    "launch_nonce": "c5a0b5678553e8fb1c97ec5b9647d873",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 271,
+        "stored": 271
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

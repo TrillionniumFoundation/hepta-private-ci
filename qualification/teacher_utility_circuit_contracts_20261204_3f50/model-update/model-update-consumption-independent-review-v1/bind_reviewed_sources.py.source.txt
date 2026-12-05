@@ -1,0 +1,132 @@
+"""Own metadata-only readback; does not import or execute project code."""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parent
+TOP = Path('/tmp/hepta-native-followup-3f50')
+MAP = TOP / 'q3-hepta-full-source-composition-v1/inputs.projected.json.gz'
+MAP_SHA = '4d6929c1ad09b9219c59614137c9114909d54567a5696c99513bda7d59b47ffb'
+LOGICAL = '6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba'
+WORKER = TOP / 'q3-hepta-worker-author-format-readback-v1/source'
+QUALIFIED = TOP / 'worker-native-publication-root-v1/extracted/actual'
+NEURON = TOP / 'training-stage-d-final-qualified-source-inputs-v1/source'
+BASE = Path('/tmp/hepta-cell-audit-3f50/neuron-113391-exact-baseline-recovery-v1/source')
+ISSUER = TOP / 'model-update-issuer-source-audit-v2'
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+def identity(b, mode):
+    return dict(size=len(b), sha256=sha(b), git_mode=mode,
+                git_blob=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest())
+
+def canonical(o):
+    return json.dumps(o, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()
+
+compressed = MAP.read_bytes()
+assert sha(compressed) == MAP_SHA
+inputs = json.loads(gzip.decompress(compressed))
+assert len(inputs) == 10337 and sha(canonical(inputs)) == LOGICAL
+
+entries = []
+def add(root, crate, filename, scope):
+    p = f'codex-rs/{crate}/src/{filename}'
+    entries.append((p, root/p, scope))
+
+for name in [
+    'native_cell_training_authorization.rs', 'native_cell_training_owner.rs',
+    'native_cell_training.rs', 'native_cell_training_dual.rs',
+    'native_cell_candidate_export.rs', 'native_plain_replay.rs',
+    'native_cell_training_tests.rs', 'native_cell_training_dual_tests.rs',
+    'native_cell_training_test_support.rs',
+]:
+    add(WORKER, 'hepta-infer-worker-host', name, 'complete body read')
+add(WORKER, 'hepta-infer-worker-host', 'native_cell_input.rs',
+    'lines 1-220 read; remaining producer not claimed fully reread in this review')
+add(QUALIFIED, 'hepta-infer-worker-host', 'native_cell_sample.rs', 'complete body read')
+for name in [
+    'cell_head_training.rs', 'cell_head_training_types.rs',
+    'cell_head_training_storage.rs', 'cell_head_training_material.rs',
+    'cell_head_training_dual_material.rs', 'cell_head_training_dual_completion.rs',
+    'cell_head_update.rs',
+]:
+    add(NEURON, 'hepta-neuron', name, 'complete body read')
+add(NEURON, 'hepta-neuron', 'cell_head_training_codec.rs',
+    'lines 1-380 read; use/input/auth/admission codec, no unlisted tail claim')
+add(BASE, 'hepta-neuron', 'cell_head_training_completion.rs', 'complete body read')
+
+root_scope_bytes = (ISSUER/'SOURCE_READ_SCOPE.json').read_bytes()
+root_scope = json.loads(root_scope_bytes)
+root_by_path = {r['path']: r for r in root_scope['files']}
+for path, scope in [
+    ('codex-rs/hepta-contracts/src/authority_lease.rs',
+     'production lines 1-912 and test lines 1330-1425 read; no complete 63110 B test-body claim'),
+    ('codex-rs/hepta-contracts/src/final_use.rs',
+     'lines 330-475 and 655-825 read: compatibility/strong constructors and delivery/effect/dispatch'),
+    ('codex-rs/hepta-contracts/src/final_use_control.rs',
+     'lines 555-615 read: fresh feed authentication, compatibility bootstrap and exact head'),
+    ('codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs',
+     'lines 70-180 read: actual config/from_config, request intent; no full consumer body claim'),
+]:
+    entries.append((path, Path(root_by_path[path]['physical']), scope))
+
+# Validate all source bodies before creating review copies.
+prepared = []
+for path, physical, scope in entries:
+    b = physical.read_bytes()
+    row = inputs[path]
+    observed = identity(b, row['git_mode'])
+    assert observed == row, (path, observed, row)
+    assert row['git_mode'] == '100644'
+    prepared.append((path, physical, scope, b, observed))
+assert len({p for p, *_ in prepared}) == len(prepared)
+
+# Independently bind root's 25 source identities; this is not a claim to have
+# semantically read all 25 bodies. Own semantic scope is the entries above.
+root_bindings = []
+for row in root_scope['files']:
+    b = Path(row['physical']).read_bytes()
+    observed = identity(b, inputs[row['path']]['git_mode'])
+    assert observed == row['identity'] == inputs[row['path']], row['path']
+    root_bindings.append(dict(path=row['path'], identity=observed,
+                              root_declared_scope=row['read_scope']))
+
+root_report = (ISSUER/'MODEL_UPDATE_ISSUER_AND_TRUST.zh-CN.md').read_bytes()
+assert sha(root_report) == '8700887003aab21b15c5eefd042efa27a2e03bcd1a88eb69817c34963bf1c686'
+
+records = []
+for path, physical, scope, b, observed in prepared:
+    target = OUT/'source'/path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open('xb') as f:
+        f.write(b)
+    assert target.read_bytes() == b
+    records.append(dict(path=path, physical=str(physical), copy=str(target),
+                        identity=observed, lines=len(b.splitlines()), read_scope=scope))
+
+result = dict(
+    schema='hepta.model-update-consumption-source-readback.v1',
+    status='ALL_REVIEWED_BODIES_MATCH_CURRENT_Q3_INPUTS',
+    input_manifest=dict(path=str(MAP), size=len(compressed), sha256=MAP_SHA,
+                        count=len(inputs), logical_digest=LOGICAL),
+    source_count=len(records), source_bytes=sum(r['identity']['size'] for r in records),
+    files=records,
+    root_report=dict(path=str(ISSUER/'MODEL_UPDATE_ISSUER_AND_TRUST.zh-CN.md'),
+                     size=len(root_report), sha256=sha(root_report), complete_text_read=True),
+    root_source_scope=dict(path=str(ISSUER/'SOURCE_READ_SCOPE.json'),
+                           size=len(root_scope_bytes), sha256=sha(root_scope_bytes),
+                           count=len(root_bindings),
+                           bytes=sum(r['identity']['size'] for r in root_bindings),
+                           independent_body_identity_checks=root_bindings,
+                           all_25_bodies_semantically_read_by_this_reviewer=False),
+    no_project_test_formatter_native_model_hia_or_arithmetic_execution=True,
+    entire_10337_physical_input_set_reread=False,
+    current_native_qualification_inherited=False,
+)
+with (OUT/'SOURCE_IDENTITIES.json').open('xb') as f:
+    f.write((json.dumps(result, indent=2, ensure_ascii=False)+'\n').encode())
+print(json.dumps(dict(status=result['status'], source_count=len(records),
+                      source_bytes=result['source_bytes'], root_sources=len(root_bindings),
+                      result_sha256=sha((OUT/'SOURCE_IDENTITIES.json').read_bytes()))))

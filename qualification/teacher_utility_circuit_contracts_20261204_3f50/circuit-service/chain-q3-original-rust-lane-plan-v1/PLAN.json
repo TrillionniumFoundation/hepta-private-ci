@@ -1,0 +1,466 @@
+{
+  "schema": "hepta.chain-q3-original-rust-lane.static-plan.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "inputs": {
+    "ci_job": {
+      "path": "/tmp/hepta-native-followup-3f50/chain-q3c-original-target-contract-readback-v1/actual/ci_job.sh",
+      "size": 46670,
+      "sha256": "8e2b041dcd467bc53c43854a18afb780ca8c7b5eefdad449cbe63b977740751e",
+      "git_blob": "d018d6edf3e86e5667f17fe0f33e9b11040e372e"
+    },
+    "toolchain": {
+      "path": "/tmp/hepta-native-followup-3f50/chain-fixed-metadata-rust-configuration-readback-v1/rust-toolchain.toml",
+      "size": 86,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+      "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f"
+    },
+    "q3c_manifest_source_definition": {
+      "path": "/tmp/hepta-native-followup-3f50/chain-q24-q3-source-v1/stage-q3c-prefmt-v1/source/trillionnium/crates/trnm-data-availability/Cargo.toml",
+      "size": 1384,
+      "sha256": "16cdb29539747be78065737d7ab85652be53bed8bbc16af774a45fe587f29b25",
+      "git_blob": "f867298357587ceb00b90d9f328d1bea816f1f4f"
+    }
+  },
+  "read_scope": {
+    "ci_job_header": [
+      1,
+      5
+    ],
+    "complete_rust_baseline_case": [
+      379,
+      501
+    ],
+    "other_lanes_not_newly_audited": true,
+    "source_metadata_bodies_read_not_whole_head_verification": true
+  },
+  "original_entry": {
+    "argv": [
+      "bash",
+      "scripts/ci/ci_job.sh",
+      "rust-baseline"
+    ],
+    "cwd": "actual frozen clean Chain repository root",
+    "shell": "bash; set -euo pipefail",
+    "rust_test_threads": "${RUST_TEST_THREADS:-1}",
+    "toolchain": "1.95.0; minimal; clippy and rustfmt",
+    "rustfmt_configuration": "Prior pinned complete 47218-record metadata readback found no rustfmt.toml or .rustfmt.toml; not rescanned here."
+  },
+  "ordered_groups": [
+    {
+      "order": 1,
+      "name": "format_check",
+      "lines": [
+        380,
+        380
+      ]
+    },
+    {
+      "order": 2,
+      "name": "supply_chain",
+      "lines": [
+        381,
+        381
+      ]
+    },
+    {
+      "order": 3,
+      "name": "fresh_export_setup_and_workspace_all_targets_all_features",
+      "lines": [
+        385,
+        433
+      ]
+    },
+    {
+      "order": 4,
+      "name": "all_original_export_oracles_and_readers",
+      "lines": [
+        434,
+        467
+      ]
+    },
+    {
+      "order": 5,
+      "name": "four_exact_release_ignored_tests_and_readers",
+      "lines": [
+        468,
+        498
+      ]
+    },
+    {
+      "order": 6,
+      "name": "workspace_doc_all_features",
+      "lines": [
+        499,
+        499
+      ]
+    },
+    {
+      "order": 7,
+      "name": "workspace_clippy_all_targets_all_features_Dwarnings",
+      "lines": [
+        500,
+        500
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "source_line": 380,
+      "phase": "format_check",
+      "shell": "cargo fmt --manifest-path trillionnium/Cargo.toml --all -- --check",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 381,
+      "phase": "supply_chain",
+      "shell": "python3 scripts/ci/run_supply_chain.py",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 433,
+      "phase": "workspace_test",
+      "shell": "cargo test --locked --manifest-path trillionnium/Cargo.toml --workspace --all-targets --all-features 2>&1 | tee \"$trnm_model_receipt_root/workspace-tests.log\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 435,
+      "phase": "workspace_export_readback",
+      "shell": "python3 scripts/pon_daa_schedule_reader.py --raw-dir \"$TRNM_DAA_EVIDENCE_DIR\" --expected-report-sha256 \"$(sha256sum \"$TRNM_DAA_EVIDENCE_DIR/daa-bounds.json\" | cut -d ' ' -f 1)\" > \"$trnm_model_receipt_root/daa-bounds-python.json\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 436,
+      "phase": "workspace_export_readback",
+      "shell": "python3 scripts/ci/test_pon_daa_schedule_reader.py --raw-dir \"$TRNM_DAA_EVIDENCE_DIR\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 441,
+      "phase": "workspace_export_readback",
+      "shell": "python3 scripts/pon_branch_work_schedule_reader.py --raw-dir \"$trnm_schedule_dir\" --report-sha256 \"$trnm_schedule_digest\" > \"$trnm_model_receipt_root/branch-work-schedule-$trnm_schedule_backend.json\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 442,
+      "phase": "workspace_export_readback",
+      "shell": "python3 scripts/ci/test_pon_branch_work_schedule_reader.py --raw-dir \"$trnm_schedule_dir\" --report-sha256 \"$trnm_schedule_digest\" -v",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 445,
+      "phase": "workspace_export_readback",
+      "shell": "python3 scripts/pon_joint_daa_reader.py --raw-dir \"$TRNM_JOINT_DAA_EVIDENCE_DIR/pnh1-authenticated\" --expected-report-sha256 \"$(sha256sum \"$TRNM_JOINT_DAA_EVIDENCE_DIR/pnh1-authenticated/joint-daa.json\" | cut -d ' ' -f 1)\" > \"$trnm_model_receipt_root/joint-daa-pnh1-python.json\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 446,
+      "phase": "workspace_export_readback",
+      "shell": "python3 scripts/ci/test_pon_joint_daa_reader.py --raw-dir \"$TRNM_JOINT_DAA_EVIDENCE_DIR/pnh1-authenticated\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 447,
+      "phase": "workspace_export_readback",
+      "shell": "python3 scripts/pon_joint_daa_reader.py --raw-dir \"$TRNM_JOINT_DAA_EVIDENCE_DIR/pgh2-growth\" --expected-report-sha256 \"$(sha256sum \"$TRNM_JOINT_DAA_EVIDENCE_DIR/pgh2-growth/joint-daa.json\" | cut -d ' ' -f 1)\" > \"$trnm_model_receipt_root/joint-daa-pgh2-python.json\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 448,
+      "phase": "workspace_export_readback",
+      "shell": "python3 scripts/ci/test_pon_joint_daa_reader.py --raw-dir \"$TRNM_JOINT_DAA_EVIDENCE_DIR/pgh2-growth\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 450,
+      "phase": "workspace_export_readback",
+      "shell": "python3 scripts/pon_monotone_daa_reader.py --raw-dir \"$TRNM_MONOTONE_DAA_EVIDENCE_DIR/pnh1-authenticated\" --expected-report-sha256 \"$(sha256sum \"$TRNM_MONOTONE_DAA_EVIDENCE_DIR/pnh1-authenticated/monotone-daa.json\" | cut -d ' ' -f 1)\" > \"$trnm_model_receipt_root/monotone-daa-pnh1-python.json\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 451,
+      "phase": "workspace_export_readback",
+      "shell": "python3 scripts/ci/test_pon_monotone_daa_reader.py --raw-dir \"$TRNM_MONOTONE_DAA_EVIDENCE_DIR/pnh1-authenticated\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 452,
+      "phase": "workspace_export_readback",
+      "shell": "python3 scripts/pon_monotone_daa_reader.py --raw-dir \"$TRNM_MONOTONE_DAA_EVIDENCE_DIR/pgh2-growth\" --expected-report-sha256 \"$(sha256sum \"$TRNM_MONOTONE_DAA_EVIDENCE_DIR/pgh2-growth/monotone-daa.json\" | cut -d ' ' -f 1)\" > \"$trnm_model_receipt_root/monotone-daa-pgh2-python.json\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 453,
+      "phase": "workspace_export_readback",
+      "shell": "python3 scripts/ci/test_pon_monotone_daa_reader.py --raw-dir \"$TRNM_MONOTONE_DAA_EVIDENCE_DIR/pgh2-growth\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 455,
+      "phase": "workspace_export_readback",
+      "shell": "python3 formal/pon-nakamoto-v1/test_zero_work.py --verify-prefix-export \"$trnm_model_receipt_root/zero-paired-prefix\" --output \"$trnm_model_receipt_root/zero-paired-prefix-python\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 456,
+      "phase": "workspace_export_readback",
+      "shell": "python3 formal/pon-nakamoto-v1/test_model_composition_oracle.py -v",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 457,
+      "phase": "workspace_export_readback",
+      "shell": "python3 formal/pon-nakamoto-v1/test_model_composition.py -v",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 458,
+      "phase": "workspace_export_readback",
+      "shell": "python3 formal/pon-nakamoto-v1/test_authenticated_state_archive_oracle.py -v",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 459,
+      "phase": "workspace_export_readback",
+      "shell": "python3 formal/pon-nakamoto-v1/authenticated_state_archive_oracle.py \"$TRNM_AUTHENTICATED_STATE_VECTORS\" \"$trnm_model_receipt_root/authenticated-state/native.sqlite\" --output \"$trnm_model_receipt_root/authenticated-state/oracle.json\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 460,
+      "phase": "workspace_export_readback",
+      "shell": "python3 formal/pon-nakamoto-v1/test_native_authenticated_storage_oracle.py -v",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 461,
+      "phase": "workspace_export_readback",
+      "shell": "python3 formal/pon-nakamoto-v1/native_authenticated_storage_oracle.py \"$TRNM_NATIVE_AUTHENTICATED_STATE_EXPORT_DIR/native.json\" \"$TRNM_NATIVE_AUTHENTICATED_STATE_EXPORT_DIR/native.sqlite\" --output \"$TRNM_NATIVE_AUTHENTICATED_STATE_EXPORT_DIR/oracle.json\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 462,
+      "phase": "workspace_export_readback",
+      "shell": "python3 formal/pon-nakamoto-v1/native_authenticated_storage_oracle.py \"$TRNM_AUTHENTICATED_MIGRATION_EXPORT/native.json\" \"$TRNM_AUTHENTICATED_MIGRATION_EXPORT/native.sqlite\" --migration-source \"$TRNM_AUTHENTICATED_MIGRATION_EXPORT/source.sqlite\" --output \"$TRNM_AUTHENTICATED_MIGRATION_EXPORT/oracle.json\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 463,
+      "phase": "workspace_export_readback",
+      "shell": "python3 formal/pon-nakamoto-v1/test_account_multiproof_oracle.py -v",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 464,
+      "phase": "workspace_export_readback",
+      "shell": "python3 formal/pon-nakamoto-v1/account_multiproof_oracle.py \"$TRNM_ACCOUNT_MULTIPROOF_VECTORS\" --output \"$trnm_model_receipt_root/account-multiproof/oracle.json\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 465,
+      "phase": "workspace_export_readback",
+      "shell": "python3 formal/pon-nakamoto-v1/test_obligation_range_oracle.py -v",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 466,
+      "phase": "workspace_export_readback",
+      "shell": "python3 formal/pon-nakamoto-v1/obligation_range_oracle.py \"$TRNM_OBLIGATION_RANGE_VECTORS\" --output \"$trnm_model_receipt_root/obligation-range/oracle.json\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 473,
+      "phase": "release_ignored",
+      "shell": "cargo test --offline --locked --release --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib account_archive_prototype::native_store::batch_tests::native_authenticated_full_capacity_refund_entry_and_pending_reorganization_recover -- --exact --ignored --nocapture --test-threads=1 2>&1 | tee \"$trnm_native_receipt_root/native-capacity-release.log\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 474,
+      "phase": "release_ignored",
+      "shell": "python3 scripts/ci/check_required_native_test.py \"$trnm_native_receipt_root/native-capacity-release.log\" --test account_archive_prototype::native_store::batch_tests::native_authenticated_full_capacity_refund_entry_and_pending_reorganization_recover",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 479,
+      "phase": "release_ignored",
+      "shell": "TRNM_NATIVE_GROWTH_EXPORT_DIRECTORY=\"$trnm_native_receipt_root/native-growth-reference\" cargo test --offline --locked --release --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib store::growth_reference::tests::native_growth_reference_65537_signed_accounts_and_cold_reopen -- --exact --ignored --nocapture --test-threads=1 2>&1 | tee \"$trnm_native_receipt_root/native-growth-reference-release.log\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 480,
+      "phase": "release_ignored",
+      "shell": "python3 scripts/ci/check_required_native_test.py \"$trnm_native_receipt_root/native-growth-reference-release.log\" --test store::growth_reference::tests::native_growth_reference_65537_signed_accounts_and_cold_reopen",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 483,
+      "phase": "release_ignored",
+      "shell": "python3 -B formal/pon-nakamoto-v1/check_gsc2_native_readback.py --artifact-dir \"$trnm_native_receipt_root/native-growth-reference\" --source-root \"$(pwd -P)\" --minimum-accounts 65537 > \"$trnm_native_receipt_root/native-growth-reference/readback.json\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 488,
+      "phase": "release_ignored",
+      "shell": "TRNM_NATIVE_GROWTH_V2_EXPORT_DIR=\"$trnm_native_receipt_root/native-growth-v2\" cargo test --offline --locked --release --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib store::growth::tests::native_growth_v2_signed_cross_65536_bounded_io_zero_nonce_and_reopen -- --exact --ignored --nocapture --test-threads=1 2>&1 | tee \"$trnm_native_receipt_root/native-growth-v2-release.log\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 489,
+      "phase": "release_ignored",
+      "shell": "python3 scripts/ci/check_required_native_test.py \"$trnm_native_receipt_root/native-growth-v2-release.log\" --test store::growth::tests::native_growth_v2_signed_cross_65536_bounded_io_zero_nonce_and_reopen",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 496,
+      "phase": "release_ignored",
+      "shell": "TRNM_NATIVE_ACCOUNT_VERIFY_COST_DIRECTORY=\"$trnm_native_receipt_root/native-account-verification-cost\" cargo test --offline --locked --release --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib account_archive_prototype::native_primitive_tests::native_complete_account_verification_cost -- --exact --ignored --nocapture --test-threads=1 2>&1 | tee \"$trnm_native_receipt_root/native-account-verification-cost.log\"",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 497,
+      "phase": "release_ignored",
+      "shell": "python3 scripts/ci/check_required_native_test.py \"$trnm_native_receipt_root/native-account-verification-cost.log\" --test account_archive_prototype::native_primitive_tests::native_complete_account_verification_cost",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 499,
+      "phase": "doc_test",
+      "shell": "cargo test --locked --manifest-path trillionnium/Cargo.toml --workspace --doc --all-features",
+      "requires_original_scope_environment": true
+    },
+    {
+      "source_line": 500,
+      "phase": "clippy",
+      "shell": "cargo clippy --locked --manifest-path trillionnium/Cargo.toml --workspace --all-targets --all-features -- -D warnings",
+      "requires_original_scope_environment": true
+    }
+  ],
+  "export_environment_events": [
+    {
+      "source_line": 390,
+      "shell": "export TRNM_CI_RECEIPT_DIR=\"$trnm_model_receipt_root\""
+    },
+    {
+      "source_line": 391,
+      "shell": "export TRNM_MODEL_COMPOSITION_VECTORS=\"$trnm_model_receipt_root/model-composition\""
+    },
+    {
+      "source_line": 395,
+      "shell": "export TRNM_MODEL_COMPOSITION_RUN_ID=\"$(python3 -c 'import secrets; print(secrets.token_hex(32))')\""
+    },
+    {
+      "source_line": 398,
+      "shell": "export TRNM_AUTHENTICATED_STATE_VECTORS=\"$trnm_model_receipt_root/authenticated-state/native.json\""
+    },
+    {
+      "source_line": 402,
+      "shell": "export TRNM_NATIVE_AUTHENTICATED_STATE_EXPORT_DIR=\"$trnm_model_receipt_root/native-authenticated-state\""
+    },
+    {
+      "source_line": 405,
+      "shell": "export TRNM_AUTHENTICATED_MIGRATION_EXPORT=\"$trnm_model_receipt_root/authenticated-migration\""
+    },
+    {
+      "source_line": 408,
+      "shell": "export TRNM_ACCOUNT_MULTIPROOF_VECTORS=\"$trnm_model_receipt_root/account-multiproof/native.json\""
+    },
+    {
+      "source_line": 412,
+      "shell": "export TRNM_OBLIGATION_RANGE_VECTORS=\"$trnm_model_receipt_root/obligation-range/native.json\""
+    },
+    {
+      "source_line": 416,
+      "shell": "export TRNM_ZERO_PAIRED_PREFIX_OUTPUT=\"$trnm_model_receipt_root/zero-paired-prefix\""
+    },
+    {
+      "source_line": 419,
+      "shell": "export TRNM_DAA_EVIDENCE_DIR=\"$trnm_model_receipt_root/daa-bounds\""
+    },
+    {
+      "source_line": 422,
+      "shell": "export TRNM_JOINT_DAA_EVIDENCE_DIR=\"$trnm_model_receipt_root/joint-daa\""
+    },
+    {
+      "source_line": 425,
+      "shell": "export TRNM_MONOTONE_DAA_EVIDENCE_DIR=\"$trnm_model_receipt_root/monotone-daa\""
+    },
+    {
+      "source_line": 428,
+      "shell": "export TRNM_WORK_SCHEDULE_RESEARCH_DIR=\"$trnm_model_receipt_root/branch-work-schedule\""
+    },
+    {
+      "source_line": 434,
+      "shell": "unset TRNM_ZERO_PAIRED_PREFIX_OUTPUT"
+    },
+    {
+      "source_line": 437,
+      "shell": "unset TRNM_DAA_EVIDENCE_DIR"
+    },
+    {
+      "source_line": 438,
+      "shell": "for trnm_schedule_backend in pnh1-authenticated pgh2-growth; do"
+    },
+    {
+      "source_line": 444,
+      "shell": "unset TRNM_WORK_SCHEDULE_RESEARCH_DIR"
+    },
+    {
+      "source_line": 449,
+      "shell": "unset TRNM_JOINT_DAA_EVIDENCE_DIR"
+    },
+    {
+      "source_line": 454,
+      "shell": "unset TRNM_MONOTONE_DAA_EVIDENCE_DIR"
+    }
+  ],
+  "release_ignored_exact_tests": [
+    {
+      "test": "account_archive_prototype::native_store::batch_tests::native_authenticated_full_capacity_refund_entry_and_pending_reorganization_recover",
+      "source_line": 473,
+      "shell": "cargo test --offline --locked --release --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib account_archive_prototype::native_store::batch_tests::native_authenticated_full_capacity_refund_entry_and_pending_reorganization_recover -- --exact --ignored --nocapture --test-threads=1 2>&1 | tee \"$trnm_native_receipt_root/native-capacity-release.log\"",
+      "required_log_check": "python3 scripts/ci/check_required_native_test.py \"$trnm_native_receipt_root/native-capacity-release.log\" --test account_archive_prototype::native_store::batch_tests::native_authenticated_full_capacity_refund_entry_and_pending_reorganization_recover"
+    },
+    {
+      "test": "store::growth_reference::tests::native_growth_reference_65537_signed_accounts_and_cold_reopen",
+      "source_line": 479,
+      "shell": "TRNM_NATIVE_GROWTH_EXPORT_DIRECTORY=\"$trnm_native_receipt_root/native-growth-reference\" cargo test --offline --locked --release --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib store::growth_reference::tests::native_growth_reference_65537_signed_accounts_and_cold_reopen -- --exact --ignored --nocapture --test-threads=1 2>&1 | tee \"$trnm_native_receipt_root/native-growth-reference-release.log\"",
+      "required_log_check": "python3 scripts/ci/check_required_native_test.py \"$trnm_native_receipt_root/native-growth-reference-release.log\" --test store::growth_reference::tests::native_growth_reference_65537_signed_accounts_and_cold_reopen"
+    },
+    {
+      "test": "store::growth::tests::native_growth_v2_signed_cross_65536_bounded_io_zero_nonce_and_reopen",
+      "source_line": 488,
+      "shell": "TRNM_NATIVE_GROWTH_V2_EXPORT_DIR=\"$trnm_native_receipt_root/native-growth-v2\" cargo test --offline --locked --release --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib store::growth::tests::native_growth_v2_signed_cross_65536_bounded_io_zero_nonce_and_reopen -- --exact --ignored --nocapture --test-threads=1 2>&1 | tee \"$trnm_native_receipt_root/native-growth-v2-release.log\"",
+      "required_log_check": "python3 scripts/ci/check_required_native_test.py \"$trnm_native_receipt_root/native-growth-v2-release.log\" --test store::growth::tests::native_growth_v2_signed_cross_65536_bounded_io_zero_nonce_and_reopen"
+    },
+    {
+      "test": "account_archive_prototype::native_primitive_tests::native_complete_account_verification_cost",
+      "source_line": 496,
+      "shell": "TRNM_NATIVE_ACCOUNT_VERIFY_COST_DIRECTORY=\"$trnm_native_receipt_root/native-account-verification-cost\" cargo test --offline --locked --release --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib account_archive_prototype::native_primitive_tests::native_complete_account_verification_cost -- --exact --ignored --nocapture --test-threads=1 2>&1 | tee \"$trnm_native_receipt_root/native-account-verification-cost.log\"",
+      "required_log_check": "python3 scripts/ci/check_required_native_test.py \"$trnm_native_receipt_root/native-account-verification-cost.log\" --test account_archive_prototype::native_primitive_tests::native_complete_account_verification_cost"
+    }
+  ],
+  "q3_handoff": {
+    "example": "cell_q24_actual_handoff",
+    "manifest_test": true,
+    "manifest_harness": true,
+    "original_all_targets_selects_example_harness": "Compile and run its self-contained Rust test harness; not the example main implementing the extra actual 17 CLI calls.",
+    "separate_original_main_handoff": "Explicit current-run handoff after required original testing and before any mutating fix; preserve distinct receipt and actual producer input identities.",
+    "not_in_original_ci_job": true,
+    "exact_additional_command_and_native_target_discovery": "Sole runner must bind the current compiled example and actual producer bundle in its separate approved control."
+  },
+  "preserve": [
+    "Do not replace this lane by a bare workspace cargo test.",
+    "Do not omit Python export readers or their exact fresh environment and raw logs.",
+    "Both pnh1-authenticated and pgh2-growth branches remain selected in schedule/joint/monotone readers.",
+    "Keep all four exact release ignored tests and required native-test log readers.",
+    "Original workspace test/doc/clippy are --locked, not --offline; original four release tests also use --offline. Any stronger offline restriction is a separate execution condition, not an original copied flag.",
+    "No duplicate evaluation_sync_observation pre-run: original case explicitly places those tests within the full matrix.",
+    "Original Clippy has no --fix. An extra mutating fix is not a substitute.",
+    "No unbounded retry, scope filtering, ignored inventory change or authority elevation follows from this static table."
+  ],
+  "unclosed": [
+    "Fresh actual Chain dependency graph and tool availability in intended isolated CARGO_HOME/target; Hepta graph does not establish Chain closure.",
+    "Actual complete clean source freeze and all input identities before/after each native phase.",
+    "Per-phase resource/timeout controls and complete results. ci_job.sh contains no command deadlines; its historical hosted-job comment is not a new budget.",
+    "Runtime discovery/execution of Q3 example, original Rust lane and actual 17-call handoff; none run here."
+  ],
+  "new_native_project_or_math_execution": false
+}

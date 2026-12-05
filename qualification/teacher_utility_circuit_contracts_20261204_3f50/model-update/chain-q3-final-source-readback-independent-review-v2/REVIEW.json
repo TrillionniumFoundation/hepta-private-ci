@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.chain-q3-readonly-finish-v2-independent-review.v1",
+  "status": "SOURCE_ONLY_NO_NEW_STATIC_BLOCKER_IDENTIFIED",
+  "controller": {
+    "path": "/tmp/hepta-native-followup-3f50/chain-q3-final-source-readback-control-v2/finish_readback.py",
+    "size": 25519,
+    "sha256": "d54af5e05a7eee8385999c13bcabf32a6cb9305d646cbb9bad923f49c8d2e176"
+  },
+  "delta": {
+    "path": "/tmp/hepta-native-followup-3f50/chain-q3-final-source-readback-control-v2/CONTROL_DELTA.patch",
+    "size": 7406,
+    "sha256": "5470ed0ae336e6a0a4301e4473dee6fc6fc02c5d486e26de57b04ba1055b327b"
+  },
+  "control_identities_all_verified": 8,
+  "seven_existing_helper_ASTs_equal": [
+    "bound_file",
+    "collect_verified_diffs",
+    "index_readback",
+    "load_helpers",
+    "read_control",
+    "verify_original_terminal",
+    "verify_pq"
+  ],
+  "new_functions": [
+    "verify_failed_finish",
+    "tree_metadata_readback"
+  ],
+  "main_full_read": true,
+  "wait_bytes_unchanged": true,
+  "original_failure_receipt": {
+    "path": "/tmp/hepta-native-followup-3f50/chain-q3-final-source-readback-control-v1/RECEIPT.json",
+    "size": 4023,
+    "sha256": "08919f53b6195430b70216a1099744ff426b16891a6d166d89359e4d66c8a291"
+  },
+  "actual_failure_not_reclassified": true,
+  "checks": [
+    "Exact prior failed job/status/request/controller/receipt and timeout text pinned; original four recipe results remain separate.",
+    "Only ls-tree blob-size option removed: all 42560 canonical unique paths, regular Git modes and OIDs must equal pinned original baseline before and after.",
+    "All original baseline sizes remain pinned; once full 42579 regular/nlink1/stable source snapshot still verifies size, SHA256, Git blob, mode and exact total/logical/gzip identity.",
+    "Full PQ and 28-path exact diff checks unchanged; HEAD/index/tool hashes retained.",
+    "Only new evidence writes, no project commands/CAS/PQ edits/commit.",
+    "360 cooperative/420 outer, one CPU,2GiB,sole lock,remaining fail gate and explicit new key retained."
+  ],
+  "limitations": [
+    "No execution by reviewer; cooperation/trusted host scope unchanged.",
+    "Per-file stable whole source scan is not an atomic all-file snapshot.",
+    "Author source review now exists separately; controller pending-author label remains conservative."
+  ],
+  "counts": {
+    "baseline": 42560,
+    "final": 42579,
+    "final_bytes": 4035155702
+  },
+  "final_logical_digest": "98441a1fc6e88b88a4cf9b152c18fa5ffa44eb017b87d04d521b2bd930deba41"
+}

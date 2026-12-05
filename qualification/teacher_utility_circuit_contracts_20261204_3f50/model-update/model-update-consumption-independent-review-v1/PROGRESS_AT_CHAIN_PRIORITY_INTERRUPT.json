@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.model-update-consumption-review-progress.v1",
+  "status": "INCOMPLETE_READ_ONLY_REVIEW_PAUSED_FOR_ACTUAL_CHAIN_FORMAT_EVIDENCE",
+  "current_manifest_full_gzip_read": {
+    "path": "/tmp/hepta-native-followup-3f50/q3-hepta-full-source-composition-v1/inputs.projected.json.gz",
+    "size": 812317,
+    "sha256": "4d6929c1ad09b9219c59614137c9114909d54567a5696c99513bda7d59b47ffb",
+    "rows": 10337,
+    "canonical_digest_without_newline": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba"
+  },
+  "production_read_complete_current_bodies": [
+    "Worker native_cell_training_authorization.rs (4111 B, 5aa0833c1d2c88752548dedd301371fa1c5491dfa31a7b3b6eec2395418c1ad2)",
+    "Worker native_cell_training_owner.rs (14337 B, 89bd737be390a36fa8231a9fcef36526b551c5e69b2eb68afe3b73b4aec23c4c)",
+    "Worker native_cell_training.rs (19209 B, 19dc54562e2249e0467406308133f851df9a624d9340d4838a86cba02402ee16)",
+    "Worker native_cell_training_dual.rs (current Q3 formatted source)",
+    "Neuron cell_head_training.rs (10271 B, aea89679a19f181ab062fbe0e1c7789f425437bbae21e445e50f2adc1439c5f0)",
+    "Neuron cell_head_training_types.rs, cell_head_training_storage.rs, cell_head_training_codec.rs, cell_head_update.rs (current D final bodies used by Q3)",
+    "Neuron inherited cell_head_training_completion.rs from exact113391 baseline; current-map body binding still to record formally"
+  ],
+  "production_partial_ranges_read": {
+    "authority_lease.rs": "1-912 plus tests 1330-1425; no claim all 63110 B semantically reread",
+    "final_use.rs": "655-825, actual delivery/effect/dispatch distinctions",
+    "native_cell_training_tests.rs": "1-190 and 300-410",
+    "native_cell_training_dual_tests.rs": "names/selected search hits only, full bodies pending"
+  },
+  "observed_sequence": [
+    "Worker builds material from actual private pre-send rows plus live Replay reads; retains at most32 combined training/retention rows.",
+    "Executor.prepare builds preview with supplied original journal/witness and read-only AuthorityLeaseVerifier; it neither reads/creates permission nor fits/admit.",
+    "Executor.start uses a shared bounded slot held until both async Memory reader and blocking worker finish; original journal.admit reads source and ModelUpdate, validates exact full usage and persists AdmittedUnknown.",
+    "Permit.run rereads both current authorization observations, requires exact equality, then proposes once and persists actual completion; changed/unavailable permission leaves unknown and never produces a cold permit.",
+    "read_model uses verify_use then with_verified_use(token, || ()), then frontier equality. It does not hold a ModelUpdate revocation mutex across Memory, disk or fit and does not call with_dispatch_boundary.",
+    "Neuron authorization trait explicitly states sequential owner reads are not an atomic revocation transaction; later revocation is possible and original attempt history must remain. Completion/adoption/use permissions are separate.",
+    "Ordinary AuthorityLease.with_verified_use releases owner mutex before consumer; with_dispatch_boundary holds it only across the bounded local callback. Existing test definitions intentionally distinguish the two.",
+    "NoUpdate/error cannot carry candidate artifact in canonical completion; candidate/attempt authority remains DENY_ALL. Readback recovers history, not permission or refit."
+  ],
+  "not_a_new_vulnerability_claim": true,
+  "remaining": [
+    "Formally copy and bind each reviewed actual body to current full input map; record exact read ranges and inherited body identities.",
+    "Finish relevant real tests and source/sample/export context; do not claim tests were executed.",
+    "Read any existing notes defining admission linearization and summarize explicit business-issuer/bootstrap gap without all-repository negative inference.",
+    "Write source-bound conclusion and only conditional, semantically distinct stronger dispatch-interface options; no production changes."
+  ],
+  "root_locator_evidence": {
+    "stdout_bytes": 18904,
+    "stdout_sha256": "b402b989e36587ffcaee4eec43cfb5d09c3d6e7c97b19aa5456aede502819ec2",
+    "processed_source_files": 6580,
+    "processed_source_bytes": 92145091,
+    "matches": 63,
+    "matching_files": 10,
+    "actual_job": "1a24322be01-e37d-ba01",
+    "actual_status": "failed",
+    "actual_exit": 1,
+    "cooperative_deadline_exception": true,
+    "namespace_aftercheck_complete": false,
+    "overall_pass_claimed": false
+  },
+  "new_project_native_model_or_arithmetic_execution": false
+}

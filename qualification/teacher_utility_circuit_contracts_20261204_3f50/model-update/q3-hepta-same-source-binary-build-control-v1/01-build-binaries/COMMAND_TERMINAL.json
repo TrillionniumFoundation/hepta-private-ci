@@ -1,0 +1,35 @@
+{
+  "automatic_retry": false,
+  "command": [
+    "cargo",
+    "build",
+    "--offline",
+    "--locked",
+    "-p",
+    "codex-cli",
+    "--bin",
+    "codex",
+    "-p",
+    "codex-code-mode-host",
+    "--bin",
+    "codex-code-mode-host"
+  ],
+  "command_seconds": 600.1515807439573,
+  "cwd": "/home/qian-qi/hepta-q3-complete-3f50-source-v1/codex-rs",
+  "exit_code": -15,
+  "grace_seconds": 10,
+  "input_digest_before": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+  "io_stop": null,
+  "limit_seconds": 600,
+  "outer_timeout_seconds": 740,
+  "owned_cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a243307ce6-e37d-bb97.service",
+  "phase": "build-binaries",
+  "postchecks_started": false,
+  "qualification_not_yet_evaluated": true,
+  "ready_sha256": "a027bd28b835e2c3211a58911863fbef69f3db67ca68000f9a4705512bb2074d",
+  "timed_out": true,
+  "wrapper_child_rusage_delta": {
+    "system_seconds": 45.908017,
+    "user_seconds": 485.049714
+  }
+}

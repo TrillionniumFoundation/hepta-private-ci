@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.circuit-service-contracts.independent-review.v1",
+  "status": "ACCEPT_V2_CONDITIONAL_PROOFS_SOURCE_ONLY",
+  "v1_status": "PRESERVED_TWO_PRECISE_CONDITION_FINDINGS",
+  "v1": {
+    "path": "/tmp/hepta-native-followup-3f50/circuit-service-contracts-v1/CIRCUIT_SERVICE_CONTRACTS.zh-CN.md",
+    "size": 23221,
+    "sha256": "ceb5b9dd2fe72a6f7ada6942792be41617440f3c60704c03021bd21a1d80ee17"
+  },
+  "v2": {
+    "path": "/tmp/hepta-native-followup-3f50/circuit-service-contracts-v1/CIRCUIT_SERVICE_CONTRACTS_V2.zh-CN.md",
+    "size": 24975,
+    "sha256": "a257602a589b876a5319fcd6c02ba69e960b13f63bb06c9da69b6145ef669ce6"
+  },
+  "v1_full_review": {
+    "path": "/tmp/hepta-native-followup-3f50/circuit-service-contracts-independent-review-v1/REVIEW_V1.zh-CN.md",
+    "size": 12379,
+    "sha256": "dad84ff197594a6a016e37d04ec05f65bb62d3f46780e565cb8454962bdc9cc7"
+  },
+  "v2_addendum": {
+    "path": "/tmp/hepta-native-followup-3f50/circuit-service-contracts-independent-review-v1/V2_ADDENDUM.zh-CN.md",
+    "size": 3022,
+    "sha256": "63462b115a5749bd4bb8c7b82fa3dfc404a61220b0e0ff81e560bbe451a17f4d"
+  },
+  "v2_delta_readback": {
+    "path": "/tmp/hepta-native-followup-3f50/circuit-service-contracts-independent-review-v1/V2_DELTA_READBACK.json",
+    "size": 2583,
+    "sha256": "8147fd1d87da5f2908e6bc1087d9f14ca8e0967f982decf29905827b35edcd43"
+  },
+  "source_identity_readback": {
+    "path": "/tmp/hepta-native-followup-3f50/circuit-service-contracts-independent-review-v1/SOURCE_IDENTITY_READBACK.json",
+    "size": 4504,
+    "sha256": "ae14e8fc89d41b11917ba6425834a0e3dfa299db072048a80f037ae48cf176dc"
+  },
+  "primary_read_scope": {
+    "path": "/tmp/hepta-native-followup-3f50/circuit-service-contracts-independent-review-v1/PRIMARY_READ_SCOPE.json",
+    "size": 1386,
+    "sha256": "9942b8cb7edc0ba2ccfbc882a6fecfcd4e35b86211b0a670f5b02e91cd63991c"
+  },
+  "independent_findings": [
+    {
+      "id": "F1",
+      "location": "section4",
+      "issue": "A bounded external postprocessing delay cannot be omitted from verified-success service curve.",
+      "resolution": "V2 strict-work C stage plus D(t)>=C([t-L]+) and T+L+wmax/c."
+    },
+    {
+      "id": "F2",
+      "location": "section7",
+      "issue": "Service-curve slopes under constrained arrivals are not automatically simultaneous capacity slices.",
+      "resolution": "V2 limits sum R*wmax to explicit static capacity-slice admission design and retains counterexample."
+    }
+  ],
+  "checked_hand_derivations": [
+    "FIFO identity versus virtual counts",
+    "backlog b+rho*T and virtual delay T+b/R for rho<=R",
+    "strict-service busy period and rho=R distinction",
+    "tandem min rate and latency sum",
+    "hypothetical values 1.039 seconds, 4.078 units, and 2.2215 seconds",
+    "same-request-prefix finite fork/join min-inf interchange and join latency",
+    "CPU completion vs verified-success counterexample",
+    "two one-job flows invalidate universal service-slope capacity necessity"
+  ],
+  "source_bindings": {
+    "actual_sources": 3,
+    "bytes": 96555,
+    "current_q3_map_rows": 10337,
+    "logical_identity": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+    "whole_map_bodies_not_rescanned": true
+  },
+  "open": [
+    "Actual runtime scheduler/reservations and per-flow successful service",
+    "Actual admission/work-ready/postprocessing endpoints and measured worst-case cost",
+    "Typed branch result authentication and same-request join",
+    "Finite lifecycle and Unknown retention plus fault-epoch semantics",
+    "Original HIA UNKNOWN, native gates and project qualification unaffected"
+  ],
+  "no_arithmetic_rerun": true,
+  "no_project_native_model_execution": true,
+  "no_production_modification": true
+}

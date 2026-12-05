@@ -1,0 +1,373 @@
+//! One bounded blocking owner and an independently scheduled async Memory reader.
+//! No actor that waits for this worker is required to service its source reads.
+
+use std::sync::mpsc;
+use std::time::Duration;
+
+use codex_hepta_contracts::AuthorityLeaseBinding;
+use codex_hepta_contracts::AuthorityLeaseVerifier;
+use codex_hepta_neuron::AnchorWitnessStore;
+use codex_hepta_neuron::CellHeadTrainingAuthorizationOwnerV1;
+use codex_hepta_neuron::CellHeadTrainingCompletionV1;
+use codex_hepta_neuron::CellHeadTrainingJournalV1;
+use codex_hepta_neuron::CellHeadTrainingStatusV1;
+use codex_hepta_neuron::CellHeadTrainingUseV1;
+use tokio::sync::Semaphore;
+use tokio::task::JoinHandle;
+
+use super::*;
+
+#[path = "native_cell_training_authorization.rs"]
+mod authorization;
+
+const REPLY_TIMEOUT: Duration = Duration::from_secs(6);
+
+/// Explicit host configuration, default uninstalled. Clones share the same
+/// 1..=4 slots; full capacity refuses before spawning work, without a queue.
+/// Process CPU limits and the original numerical budget remain host obligations.
+#[derive(Clone)]
+pub struct NativeFiniteTrainingExecutorV1 {
+    slots: Arc<Semaphore>,
+}
+
+pub struct NativeFiniteTrainingAttemptV1<W: AnchorWitnessStore> {
+    journal: CellHeadTrainingJournalV1<W>,
+    material: NativeFiniteTrainingMaterialV1,
+    preview: CellHeadTrainingPreviewV1,
+    verifier: AuthorityLeaseVerifier,
+    lease_binding: AuthorityLeaseBinding,
+}
+
+impl<W: AnchorWitnessStore> NativeFiniteTrainingAttemptV1<W> {
+    /// Complete reviewable observations. This is not an issued lease or permit.
+    pub fn preview(&self) -> &CellHeadTrainingPreviewV1 {
+        &self.preview
+    }
+    pub fn required_model_lease(&self) -> &AuthorityLeaseBinding {
+        &self.lease_binding
+    }
+    pub fn required_model_lease_id(&self) -> &str {
+        self.preview.owners().update_authorization_id.as_str()
+    }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct NativeFiniteTrainingOutcomeV1 {
+    pub completion: TrainingResult<CellHeadTrainingCompletionV1>,
+    /// Exact original journal observation after the attempt. It is historical,
+    /// not a current source-use, activation or model-adoption permission.
+    pub history: TrainingResult<CellHeadTrainingStatusV1>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum NativeFiniteTrainingReadbackV1 {
+    Running,
+    Finished(NativeFiniteTrainingOutcomeV1),
+}
+
+struct WorkerResult<W: AnchorWitnessStore> {
+    journal: Option<CellHeadTrainingJournalV1<W>>,
+    outcome: NativeFiniteTrainingOutcomeV1,
+}
+
+/// Waiting borrows this handle: dropping a wait future does not cancel/refit the
+/// worker. Dropping the handle itself may detach work already admitted. The host
+/// must then reopen the original file/owners/independent witness and query this
+/// exact request, never create a replacement permit from cold observations.
+pub struct NativeFiniteTrainingHandleV1<W: AnchorWitnessStore> {
+    request: CellUpdateRequestV1,
+    worker: Option<JoinHandle<WorkerResult<W>>>,
+    reader: Option<JoinHandle<()>>,
+    finished: Option<WorkerResult<W>>,
+    unavailable: bool,
+}
+
+impl NativeFiniteTrainingExecutorV1 {
+    pub fn new(maximum_in_flight: usize) -> TrainingResult<Self> {
+        if !(1..=4).contains(&maximum_in_flight) {
+            return Err(E::CapacityExceeded);
+        }
+        Ok(Self {
+            slots: Arc::new(Semaphore::new(maximum_in_flight)),
+        })
+    }
+
+    /// Keep the supplied original journal/witness. No store or authority is
+    /// created here. Preview work is off the async thread and cannot fit/admit.
+    pub async fn prepare<W: AnchorWitnessStore + Send + 'static>(
+        &self,
+        material: NativeFiniteTrainingMaterialV1,
+        mut journal: CellHeadTrainingJournalV1<W>,
+        verifier: AuthorityLeaseVerifier,
+    ) -> TrainingResult<NativeFiniteTrainingAttemptV1<W>> {
+        let slot = Arc::clone(&self.slots)
+            .try_acquire_owned()
+            .map_err(|_| E::CapacityExceeded)?;
+        let runtime = tokio::runtime::Handle::try_current().map_err(|_| E::OwnerUnavailable)?;
+        runtime
+            .spawn_blocking(move || {
+                let _slot = slot;
+                let learner = material.numerical.learner()?;
+                let preview = journal.preview(&learner, &material.request)?;
+                if preview.owners().source_owner_id != material.sources.cut.owner
+                    || preview.owners().source_authorization_id
+                        != material.sources.cut.authorization
+                    || preview.owners().update_owner_id.as_str() != verifier.owner_id()
+                    || preview.inputs().request.source_frontier != material.sources.cut.frontier
+                {
+                    return Err(E::ContextMismatch);
+                }
+                let lease_binding = authorization::required_binding(
+                    &preview,
+                    &material.sources.profile,
+                    material.sources.fit_profile,
+                )?;
+                drop(learner);
+                Ok(NativeFiniteTrainingAttemptV1 {
+                    journal,
+                    material,
+                    preview,
+                    verifier,
+                    lease_binding,
+                })
+            })
+            .await
+            .map_err(|_| E::OwnerUnavailable)?
+    }
+
+    /// Read historical export data under the same bounded executor capacity.
+    /// No authority is issued/read, no fit is admitted/retried, and no replacement
+    /// journal is opened. The supplied original witness is checked by readback.
+    /// Dropping this await may detach its blocking read; that task retains its
+    /// slot and original journal until it actually ends. The host may then only
+    /// reopen the original files/witness. There is no transfer of adoption rights.
+    pub async fn read_ordered_candidate_export<W: AnchorWitnessStore + Send + 'static>(
+        &self,
+        profile: NativeFiniteCellProfileV1,
+        journal: CellHeadTrainingJournalV1<W>,
+        request: CellUpdateRequestV1,
+    ) -> TrainingResult<NativeCandidateExportReadbackV1<W>> {
+        let slot = Arc::clone(&self.slots)
+            .try_acquire_owned()
+            .map_err(|_| E::CapacityExceeded)?;
+        let runtime = tokio::runtime::Handle::try_current().map_err(|_| E::OwnerUnavailable)?;
+        runtime
+            .spawn_blocking(move || {
+                let _slot = slot;
+                candidate_export::read(&profile, journal, &request)
+            })
+            .await
+            .map_err(|_| E::OwnerUnavailable)
+    }
+
+    /// Starts at most one original attempt. Missing/changed permissions reject
+    /// through the original journal. No retry, new teacher call or auto-grant is
+    /// performed. All synchronous waiting happens in the blocking worker only.
+    pub fn start<W: AnchorWitnessStore + Send + 'static>(
+        &self,
+        attempt: NativeFiniteTrainingAttemptV1<W>,
+    ) -> TrainingResult<NativeFiniteTrainingHandleV1<W>> {
+        let slot = Arc::new(
+            Arc::clone(&self.slots)
+                .try_acquire_owned()
+                .map_err(|_| E::CapacityExceeded)?,
+        );
+        let runtime = tokio::runtime::Handle::try_current().map_err(|_| E::OwnerUnavailable)?;
+        let NativeFiniteTrainingAttemptV1 {
+            mut journal,
+            material,
+            preview,
+            verifier,
+            lease_binding,
+        } = attempt;
+        let NativeFiniteTrainingMaterialV1 {
+            sources,
+            numerical,
+            request,
+        } = material;
+        let expected = preview.clone();
+        let (send, mut receive) = tokio::sync::mpsc::channel::<SourceRead>(1);
+        // This independent task is scheduled before the worker. It holds no
+        // capture/journal/Authority mutex and performs the actual async owner read.
+        // Retain the same slot until BOTH tasks have released their material.
+        // A stalled async runtime cannot leave uncharged detached source copies
+        // while the blocking reader times out and another attempt is started.
+        let reader_slot = Arc::clone(&slot);
+        let reader = runtime.spawn(async move {
+            let _slot = reader_slot;
+            let mut reads = 0;
+            while let Some(message) = receive.recv().await {
+                reads += 1;
+                let result = if reads <= 2 {
+                    tokio::time::timeout(SOURCE_READ_TIMEOUT, sources.read(&expected))
+                        .await
+                        .unwrap_or(Err(E::AuthorizationUnavailable))
+                } else {
+                    Err(E::AuthorizationUnavailable)
+                };
+                // The worker may have timed out; that never permits another fit.
+                let _ = message.reply.try_send(result);
+            }
+        });
+        let exact_request = request.clone();
+        let worker = runtime.spawn_blocking(move || {
+            let _slot = slot;
+            let mut authority = NativeAuthorization {
+                preview,
+                send,
+                verifier,
+                lease_binding,
+            };
+            let completion = (|| {
+                let mut learner = numerical.learner()?;
+                journal.admit(&mut learner, &request, &mut authority)?.run()
+            })();
+            let history = journal.readback(&request);
+            WorkerResult {
+                journal: Some(journal),
+                outcome: NativeFiniteTrainingOutcomeV1 {
+                    completion,
+                    history,
+                },
+            }
+        });
+        Ok(NativeFiniteTrainingHandleV1 {
+            request: exact_request,
+            worker: Some(worker),
+            reader: Some(reader),
+            finished: None,
+            unavailable: false,
+        })
+    }
+}
+
+impl<W: AnchorWitnessStore + Send + 'static> NativeFiniteTrainingHandleV1<W> {
+    pub fn request(&self) -> &CellUpdateRequestV1 {
+        &self.request
+    }
+
+    /// Nonblocking inspection of this original operation, with exact-key checks.
+    /// A finished result is the original historical observation, not a fresh
+    /// filesystem audit. The original journal can be recovered separately below.
+    pub async fn query(
+        &mut self,
+        request: &CellUpdateRequestV1,
+    ) -> TrainingResult<NativeFiniteTrainingReadbackV1> {
+        self.require_request(request)?;
+        if self
+            .worker
+            .as_ref()
+            .is_some_and(|worker| !worker.is_finished())
+            || self
+                .reader
+                .as_ref()
+                .is_some_and(|reader| !reader.is_finished())
+        {
+            return Ok(NativeFiniteTrainingReadbackV1::Running);
+        }
+        self.wait(request).await
+    }
+
+    /// Safe to wrap in a caller timeout. A canceled wait leaves this same handle
+    /// usable; it does not mean the durable operation did not happen.
+    pub async fn wait(
+        &mut self,
+        request: &CellUpdateRequestV1,
+    ) -> TrainingResult<NativeFiniteTrainingReadbackV1> {
+        self.require_request(request)?;
+        if let Some(worker) = self.worker.as_mut() {
+            let result = worker.await;
+            self.worker = None;
+            match result {
+                Ok(finished) => self.finished = Some(finished),
+                Err(_) => self.unavailable = true,
+            }
+        }
+        if let Some(reader) = self.reader.as_mut() {
+            let result = reader.await;
+            self.reader = None;
+            if result.is_err() {
+                self.unavailable = true;
+            }
+        }
+        if self.unavailable {
+            return Err(E::OwnerUnavailable);
+        }
+        let finished = self.finished.as_ref().ok_or(E::OwnerUnavailable)?;
+        Ok(NativeFiniteTrainingReadbackV1::Finished(
+            finished.outcome.clone(),
+        ))
+    }
+
+    /// Transfer the same original owner after it stops running. `recover` and
+    /// cold readback remain the original journal API and never reissue a permit.
+    /// Recovery may need to run on the host's bounded blocking executor too.
+    pub fn take_original_journal(&mut self) -> Option<CellHeadTrainingJournalV1<W>> {
+        if self.worker.is_some() || self.reader.is_some() {
+            return None;
+        }
+        self.finished.as_mut()?.journal.take()
+    }
+
+    fn require_request(&self, request: &CellUpdateRequestV1) -> TrainingResult<()> {
+        if &self.request != request {
+            Err(E::ContextMismatch)
+        } else {
+            Ok(())
+        }
+    }
+}
+
+struct SourceRead {
+    reply: mpsc::SyncSender<TrainingResult<CellHeadTrainingAuthorizationReadbackV1>>,
+}
+
+struct NativeAuthorization {
+    preview: CellHeadTrainingPreviewV1,
+    send: tokio::sync::mpsc::Sender<SourceRead>,
+    verifier: AuthorityLeaseVerifier,
+    lease_binding: AuthorityLeaseBinding,
+}
+
+impl NativeAuthorization {
+    fn require_use(&self, usage: &CellHeadTrainingUseV1<'_>) -> TrainingResult<()> {
+        if usage.owners() != self.preview.owners()
+            || usage.inputs() != self.preview.inputs()
+            || usage.digest() != self.preview.use_digest()
+            || usage
+                .inputs()
+                .binding
+                .input_recipe()
+                .map_err(|_| E::ContextMismatch)?
+                != CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1
+        {
+            Err(E::ContextMismatch)
+        } else {
+            Ok(())
+        }
+    }
+}
+
+impl CellHeadTrainingAuthorizationOwnerV1 for NativeAuthorization {
+    fn read_source_use(
+        &mut self,
+        usage: &CellHeadTrainingUseV1<'_>,
+    ) -> TrainingResult<CellHeadTrainingAuthorizationReadbackV1> {
+        self.require_use(usage)?;
+        let (reply, receive) = mpsc::sync_channel(1);
+        self.send
+            .try_send(SourceRead { reply })
+            .map_err(|_| E::AuthorizationUnavailable)?;
+        receive
+            .recv_timeout(REPLY_TIMEOUT)
+            .map_err(|_| E::AuthorizationUnavailable)?
+    }
+
+    fn read_model_update(
+        &mut self,
+        usage: &CellHeadTrainingUseV1<'_>,
+    ) -> TrainingResult<CellHeadTrainingAuthorizationReadbackV1> {
+        self.require_use(usage)?;
+        authorization::read_model(&self.preview, &self.verifier, &self.lease_binding)
+    }
+}

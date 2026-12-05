@@ -1,0 +1,123 @@
+{
+  "schema": "multi-teacher-primary-read-scope-v1",
+  "status": "PRIMARY_DOCUMENT_READS_ONLY_NO_THIRD_PARTY_EXECUTION",
+  "paper_full_text_claim": false,
+  "report_rule": "Each of the three new papers receives only a short paraphrased source note; the main report consists of independent finite derivations and actual local source constraints.",
+  "sources": [
+    {
+      "id": "P1",
+      "title": "Distill What You Trust: Reliability-Aware Multi-Teacher On-Policy Distillation",
+      "version": "arXiv:2609.23697v4",
+      "url": "https://arxiv.org/html/2609.23697v4",
+      "retrieval_refs": [
+        "turn403360360view0",
+        "turn633318044view0",
+        "turn804372304view0",
+        "turn559775726view3",
+        "turn804372304view2",
+        "turn633318044view1"
+      ],
+      "read_scope": [
+        "Sections 2 and 3.1–3.4, lines 136–189",
+        "Appendix A.1 and A.2 assumptions and optimal-policy derivation, lines 372–422",
+        "Appendix A.5, lines 518–525",
+        "Appendix D, lines 889–911"
+      ],
+      "not_read_or_verified": [
+        "author implementation",
+        "models",
+        "full experimental reproduction",
+        "entire paper"
+      ],
+      "analysis_location": "MULTI_TEACHER_SELECTION_AND_UTILITY.zh-CN.md section 9, P1",
+      "cost_scope_recorded_in_analysis": true
+    },
+    {
+      "id": "P2",
+      "title": "Composing What Each Teacher Learned: Delta Distillation for Multi-Teacher On-Policy Learning",
+      "version": "arXiv:2610.10460v2",
+      "url": "https://arxiv.org/html/2610.10460v2",
+      "retrieval_refs": [
+        "turn291754267view0",
+        "turn633318044view2",
+        "turn804372304view3",
+        "turn559775726view2"
+      ],
+      "read_scope": [
+        "Sections 2, 3.1 and 3.2, lines 109–153",
+        "Appendix E and E.1, lines 420–447",
+        "Appendix F opening and explicit token-overlap projection, lines 448–460"
+      ],
+      "access_failures_preserved": [
+        {
+          "url": "https://arxiv.org/pdf/2610.10460v2",
+          "ref": "turn403360360view1",
+          "status": "direct PDF inaccessible in this retrieval; versioned official HTML subsequently read"
+        }
+      ],
+      "not_read_or_verified": [
+        "author implementation",
+        "model weights",
+        "a full cross-tokenizer implementation",
+        "entire paper"
+      ],
+      "analysis_location": "MULTI_TEACHER_SELECTION_AND_UTILITY.zh-CN.md section 9, P2",
+      "cost_scope_recorded_in_analysis": true
+    },
+    {
+      "id": "P3",
+      "title": "Learn from Whoever Is Right: Answer-Verified Multi-Teacher Distillation for Multi-Domain LLMs",
+      "version": "arXiv:2609.02548v1",
+      "url": "https://arxiv.org/html/2609.02548v1",
+      "retrieval_refs": [
+        "turn403360360view2",
+        "turn804372304view1",
+        "turn559775726view0",
+        "turn559775726view1"
+      ],
+      "read_scope": [
+        "Section 4.2 ending, 4.3 and 4.4, lines 171–217",
+        "Appendix B Algorithm 1, B.1, and B.2, lines 414–493"
+      ],
+      "not_read_or_verified": [
+        "author implementation",
+        "the private-answer manifest",
+        "actual teacher outputs",
+        "entire paper"
+      ],
+      "analysis_location": "MULTI_TEACHER_SELECTION_AND_UTILITY.zh-CN.md section 9, P3",
+      "cost_scope_recorded_in_analysis": true
+    },
+    {
+      "id": "P4",
+      "title": "A decision-theoretic generalization of on-line learning and an application to boosting",
+      "authors": "Yoav Freund and Robert E. Schapire",
+      "url": "https://www.schapire.net/papers/FreundSc95.pdf",
+      "author_index_url": "https://www.schapire.net/publist.html",
+      "version_scope": "Author-hosted 35-page PDF dated December 19, 1996; its first-page note identifies the 1997 JCSS publication. No byte identity to a publisher typeset PDF is claimed.",
+      "retrieval_refs": [
+        "turn633318044view3",
+        "turn804372304view4",
+        "turn559775726view4",
+        "turn737365695view0",
+        "turn737365695view1",
+        "turn737365695view2",
+        "turn505796865view0"
+      ],
+      "read_scope": [
+        "PDF pages 0–1: bounded loss and best-fixed comparator setup",
+        "PDF pages 3–6: actual full-loss-vector update, potential proof and comparator bound",
+        "PDF pages 7–9 passages returned by find: expert decisions and convex mixture extension"
+      ],
+      "supported_scope": "The original allocation protocol receives the full loss vector after choosing weights and compares against a fixed expert on the same sequence. Our report derives its own exp-weight bound and constants using a bounded log-moment argument; it is not a quotation of the paper's beta-parameter bound.",
+      "not_read_or_verified": [
+        "the entire 35-page paper",
+        "bandit implementation",
+        "contextual-policy implementation"
+      ]
+    }
+  ],
+  "reproduction_claim": false,
+  "new_numeric_or_simulation_runs": 0,
+  "new_project_or_model_runs": 0
+}

@@ -1,0 +1,232 @@
+//! Historical data read from the supplied original journal, never a permission.
+//! Transported metadata is not a signature or proof of the independent witness.
+
+use codex_hepta_neuron::AnchorWitnessStore;
+use codex_hepta_neuron::CELL_HEAD_ACTION_ONLY_CERTIFICATE_PROFILE_V1;
+use codex_hepta_neuron::CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1;
+use codex_hepta_neuron::CellHeadTrainingAdmissionV1;
+use codex_hepta_neuron::CellHeadTrainingCompletionV1;
+use codex_hepta_neuron::CellHeadTrainingJournalV1;
+use codex_hepta_neuron::CellHeadTrainingStatusV1;
+use codex_hepta_neuron::CellUpdateOutcomeV1;
+use codex_hepta_types::AuthorityPosture;
+
+use super::*;
+
+#[path = "native_cell_candidate_wire.rs"]
+mod wire;
+
+/// Maximum framed transport bytes, not an RSS or numerical workspace limit.
+/// The two original canonical head buffers are separately bounded to 1 MiB
+/// each while framing. Caller-held copies and the journal remain separate.
+pub const MAX_NATIVE_ORDERED_CANDIDATE_EXPORT_BYTES_V1: usize = 2_121_784;
+
+/// Only this module's actual owner read constructs this value. Copies of the
+/// bytes are untrusted data to another process, not a recovered live capability.
+#[derive(Debug, Eq, PartialEq)]
+pub struct NativeOrderedCandidateExportV1 {
+    bytes: Vec<u8>,
+    packet_digest: Digest32,
+}
+
+impl NativeOrderedCandidateExportV1 {
+    pub fn as_bytes(&self) -> &[u8] {
+        &self.bytes
+    }
+    pub fn packet_digest(&self) -> Digest32 {
+        self.packet_digest
+    }
+    pub fn authority(&self) -> AuthorityPosture {
+        AuthorityPosture::DENY_ALL
+    }
+}
+
+#[derive(Debug)]
+pub enum NativeCandidateExportStatusV1 {
+    Empty,
+    /// No claim that numerical work did not start. No artifact is exported.
+    AdmittedUnknown,
+    /// Preserve NoUpdate or the original failure, including work already done.
+    NoCandidate {
+        completion: Box<CellHeadTrainingCompletionV1>,
+    },
+    Candidate(NativeOrderedCandidateExportV1),
+}
+
+/// A failed read still returns the supplied original journal. This never opens
+/// a replacement file or reruns a fit. An outer spawn/capacity error is distinct
+/// from this inner read result; it does not imply a write was rolled back.
+pub struct NativeCandidateExportReadbackV1<W: AnchorWitnessStore> {
+    journal: Option<CellHeadTrainingJournalV1<W>>,
+    result: TrainingResult<NativeCandidateExportStatusV1>,
+}
+
+impl<W: AnchorWitnessStore> NativeCandidateExportReadbackV1<W> {
+    pub fn result(&self) -> &TrainingResult<NativeCandidateExportStatusV1> {
+        &self.result
+    }
+    pub fn take_original_journal(&mut self) -> Option<CellHeadTrainingJournalV1<W>> {
+        self.journal.take()
+    }
+}
+
+pub(super) fn read<W: AnchorWitnessStore>(
+    profile: &NativeFiniteCellProfileV1,
+    mut journal: CellHeadTrainingJournalV1<W>,
+    request: &CellUpdateRequestV1,
+) -> NativeCandidateExportReadbackV1<W> {
+    let result = read_inner(profile, &mut journal, request);
+    NativeCandidateExportReadbackV1 {
+        journal: Some(journal),
+        result,
+    }
+}
+
+fn read_inner<W: AnchorWitnessStore>(
+    profile: &NativeFiniteCellProfileV1,
+    journal: &mut CellHeadTrainingJournalV1<W>,
+    request: &CellUpdateRequestV1,
+) -> TrainingResult<NativeCandidateExportStatusV1> {
+    if profile.projection != InputProjection::OrderedUtf8 {
+        return Err(E::ContextMismatch);
+    }
+    // This verifies the original healthy owner/witness and the complete exact
+    // request fingerprint. The public request is never accepted as a receipt.
+    let status = journal.readback(request)?;
+    let (admission, completion) = match status {
+        CellHeadTrainingStatusV1::Empty => return Ok(NativeCandidateExportStatusV1::Empty),
+        CellHeadTrainingStatusV1::AdmittedUnknown(admission) => {
+            require_profile(profile, &admission)?;
+            return Ok(NativeCandidateExportStatusV1::AdmittedUnknown);
+        }
+        CellHeadTrainingStatusV1::Completed {
+            admission,
+            completion,
+        } => (admission, completion),
+    };
+    require_profile(profile, &admission)?;
+    let candidate = match &completion.attempt.result {
+        Ok(CellUpdateOutcomeV1::Candidate(candidate)) => candidate,
+        Ok(CellUpdateOutcomeV1::NoUpdate) | Err(_) => {
+            if completion.artifact.is_some() {
+                return Err(E::ContextMismatch);
+            }
+            return Ok(NativeCandidateExportStatusV1::NoCandidate { completion });
+        }
+    };
+    let artifact = completion.artifact.as_ref().ok_or(E::ContextMismatch)?;
+    // Only the actual dual evidence read through the same original journal is
+    // acceptable. Legacy or merely proposed/retention-refused heads do not pass.
+    let evidence = journal
+        .readback_dual_evidence(request)?
+        .ok_or(E::ContextMismatch)?;
+    let receipt = evidence.numerical_receipt();
+    if evidence.proposed_artifact() != artifact
+        || receipt.profile != CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1
+        || receipt.certificate.profile != CELL_HEAD_ACTION_ONLY_CERTIFICATE_PROFILE_V1
+        || receipt.parent_head_digest != profile.parent.head().head_digest()
+        || receipt.candidate_head_digest != artifact.head().head_digest()
+        || evidence.authority().grants_any()
+        || receipt.authority.grants_any()
+        || receipt.certificate.authority.grants_any()
+        || candidate.authority.grants_any()
+    {
+        return Err(E::ContextMismatch);
+    }
+    let parent = profile.parent.head();
+    let next = artifact.head();
+    let actions = parent.action_width();
+    let split = actions.checked_mul(WIDTH).ok_or(E::CapacityExceeded)?;
+    if parent.input_width() != WIDTH
+        || !(2..=15).contains(&actions)
+        || next.input_width() != WIDTH
+        || next.action_width() != actions
+        || next.cell_id() != parent.cell_id()
+        || next.encoder_digest() != parent.encoder_digest()
+        || next.generation() != parent.generation().next().map_err(|_| E::ContextMismatch)?
+        || next.abstain_threshold_q24() != parent.abstain_threshold_q24()
+        || next.weights_q24().get(split..) != parent.weights_q24().get(split..)
+        || next.bias_q24().get(actions..) != parent.bias_q24().get(actions..)
+        || (next.weights_q24() == parent.weights_q24() && next.bias_q24() == parent.bias_q24())
+    {
+        return Err(E::ContextMismatch);
+    }
+    // Canonical original head encoding and domains remain untouched. Shape was
+    // checked before either serialization; each resulting buffer has its cap.
+    let parent_bytes = profile.parent.to_bytes().map_err(|_| E::ContextMismatch)?;
+    let candidate_bytes = artifact.to_bytes().map_err(|_| E::ContextMismatch)?;
+    if parent_bytes.len() > wire::MAX_HEAD_BYTES || candidate_bytes.len() > wire::MAX_HEAD_BYTES {
+        return Err(E::CapacityExceeded);
+    }
+    if Digest32::of_bytes(&parent_bytes) != profile.parent_digest
+        || Digest32::of_bytes(&candidate_bytes) != candidate.candidate_artifact_digest
+    {
+        return Err(E::ContextMismatch);
+    }
+    let bytes = wire::encode(
+        profile,
+        &admission,
+        &completion,
+        receipt,
+        &parent_bytes,
+        &candidate_bytes,
+    )?;
+    let packet_digest = wire::digest(&bytes[..bytes.len() - 32]);
+    Ok(NativeCandidateExportStatusV1::Candidate(
+        NativeOrderedCandidateExportV1 {
+            bytes,
+            packet_digest,
+        },
+    ))
+}
+
+fn require_profile(
+    profile: &NativeFiniteCellProfileV1,
+    admission: &CellHeadTrainingAdmissionV1,
+) -> TrainingResult<()> {
+    let inputs = &admission.inputs;
+    let request = &inputs.request;
+    let head = profile.parent.head();
+    let principal = Digest32::of_parts(&[
+        b"hepta.native.finite-cell.consumer-principal.v1\0",
+        profile.consumer.agent_id().as_str().as_bytes(),
+        profile.consumer.workspace_sha256().as_str().as_bytes(),
+    ]);
+    let supervision = CellActionHeadTrainingSpecV1 {
+        source_scope: CellScopeV1 {
+            agent_id: admission.source_use.owner_id.clone(),
+            ..request.scope.clone()
+        },
+        route_policy_digest: profile.digest,
+        action_semantics_digest: profile.teacher.digest(),
+        target_recipe_digest: Digest32::of_bytes(
+            b"hepta.native.finite.actual-action.onehot-q24.v1",
+        ),
+    };
+    if inputs.parent != profile.parent
+        || inputs.binding != numerical_binding(profile)?
+        || inputs
+            .binding
+            .input_recipe()
+            .map_err(|_| E::ContextMismatch)?
+            != CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1
+        || inputs.supervision != supervision
+        || request.scope.agent_id.as_str() != profile.consumer.agent_id().as_str()
+        || request.scope.cell_id != *head.cell_id()
+        || request.scope.principal_digest != principal
+        || request.from_generation != head.generation()
+        || request.candidate_generation
+            != head.generation().next().map_err(|_| E::ContextMismatch)?
+        || request.source_frontier != admission.source_use.current_frontier
+        || admission.source_use.use_digest != admission.use_digest
+        || admission.model_update.use_digest != admission.use_digest
+    {
+        Err(E::ContextMismatch)
+    } else {
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+#[path = "native_cell_candidate_export_tests.rs"]
+mod tests;

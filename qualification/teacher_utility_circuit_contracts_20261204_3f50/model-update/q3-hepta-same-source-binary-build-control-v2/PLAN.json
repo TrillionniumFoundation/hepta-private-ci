@@ -1,0 +1,108 @@
+{
+  "all_prior_failures_and_unknowns_retained": true,
+  "automatic_retry": false,
+  "automatic_third_attempt_available": false,
+  "binary_contract": "Two current same-source Cargo build outputs; stream full SHA/ELF and prove exact top + one deps alias exhaust nlink2. Source nlink1 unchanged. Current successful locked Cargo may reuse valid cached output; no relink timestamp fabrication.",
+  "budget": {
+    "cleanup_seconds": 10,
+    "cpu_quota_percent": 100,
+    "inner_seconds": 600,
+    "memory_max_bytes": 4294967296,
+    "nice": 10,
+    "outer_seconds": 740
+  },
+  "command": [
+    "cargo",
+    "build",
+    "--offline",
+    "--locked",
+    "-p",
+    "codex-cli",
+    "--bin",
+    "codex",
+    "-p",
+    "codex-code-mode-host",
+    "--bin",
+    "codex-code-mode-host"
+  ],
+  "controller": {
+    "sha256": "1c08575434d67492ee6b1fc86fcad01bc53ab61a7fadc6dddfe965dd91941788",
+    "size": 48891
+  },
+  "cost": "Keep first command/controller/cgroup costs and memory peak in first_failed_attempt; record second command separately and cumulative command seconds. No unobserved completed-crate or timing claims.",
+  "exact_delta": {
+    "sha256": "11a0218bbee11b672ddbcfb2e831906362e83c85efb1c72fecc328ea4d4597cf",
+    "size": 14028
+  },
+  "explicit_attempt_number": 2,
+  "first_attempt": {
+    "command_exit_code": -15,
+    "command_seconds": 600.1515807439573,
+    "command_timed_out": true,
+    "controller_seconds_until_receipt": 642.9073144700378,
+    "exit_code": 1,
+    "job_id": "1a243307ce6-e37d-bb97",
+    "old_two_ELF_unchanged_and_not_qualified": true,
+    "owned_remaining": [],
+    "postcheck_errors": [],
+    "receipt_sha256": "0cbc4d8f326b77c9c59cc7e39718c8faab4f95ea349ae9a79bc5a5dc75a42bc1",
+    "source_unchanged_count": 10337,
+    "state": "failed",
+    "terminal_sha256": "369a42218c99965c13da683d0151a0029081a0887e6d0b7b58cc341d9c8e9a27"
+  },
+  "first_failure_binding": {
+    "sha256": "9fd7b14b4ba904ace866ff7ecf44cbc7658b7b992e6f241155bf373f8f2b3dfb",
+    "size": 3593
+  },
+  "input_count": 10337,
+  "input_digest": "6d8ff1fb6bcc2399fc290a8a98d0620e881df517fccf429c658866d9b174adba",
+  "later_sequence": "Full original Worker with current bundle env, Neuron, Core/AppServer/extension-api --lib/protocol/Agentd retained full package gates; same-cycle Chain full gates and actual 17-call handoff before any fix/finalfmt.",
+  "later_worker_control": "Current Worker V1 cannot consume the failed build. Bind a new Worker control to an actual successful V2 build and review that delta separately.",
+  "original_command_preserved": true,
+  "precommand_guard": "Original fresh full10337 physical snapshot, same environment/tool versions/ambient config/certified V8, exact old ELF aliases and fixed locks. No source rewrite or additional download.",
+  "previous_initial_format_receipt": "2ff7aa6b0ba73a14255f7ad72254a2c34e65cfe4fb958f1e4c5910116f3c0fd1",
+  "previous_receipt_sha256": "0cbc4d8f326b77c9c59cc7e39718c8faab4f95ea349ae9a79bc5a5dc75a42bc1",
+  "prior_binary_scope": "Pre-build observed cache and old qualifications are evidence only; neither authorizes the new build or new tests.",
+  "reason": "173 distinct compiling labels, no captured Rust error lines or OOM, complete current source and both old ELF identities unchanged. Warm cache may be reused; this is one explicit new bounded attempt, not automatic retry or inherited success.",
+  "resources": {
+    "deps_metadata_scan_cap": 20000,
+    "new_source_path_may_recompile": true,
+    "old_ELF_before_and_actual_after_streamed": true,
+    "per_ELF_acceptance_cap_bytes": 2147483648,
+    "warm_target_reused": true
+  },
+  "runtime_predecessor_guard": "Re-read first failed receipt/terminal/complete logs/two full maps and original controller/request, then exact old cgroup absent or empty; unchanged graph/format predecessors are also fully revalidated.",
+  "schema": "hepta.q3-same-source-binary-build-control-plan.v2",
+  "source": "/home/qian-qi/hepta-q3-complete-3f50-source-v1",
+  "source_guards": "Actual READY/packet/full expected map and two successful fresh receipts/raw logs/manifests revalidated, then full 10337 physical before/after snapshots; unchanged private HEAD/tree and ambient configuration.",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "terminal_protocol": "Create-only COMMAND_TERMINAL immediately after original command, before any source/ELF/postcheck; receipt retains postcheck errors instead of changing command result.",
+  "test_or_handoff_available": false,
+  "unchanged_helper_ast_names": [
+    "ambient_configs",
+    "cache_observation",
+    "canon",
+    "counters",
+    "environment",
+    "git_identity",
+    "graph_results",
+    "input_identity",
+    "inspect_generated_binary",
+    "original_format_selection",
+    "predecessor",
+    "ready_inputs",
+    "remaining",
+    "save",
+    "sha",
+    "snapshot",
+    "stable_read",
+    "v8_environment",
+    "write"
+  ],
+  "v8": "Both exact already certified original files read fully before/after; fixed version/SourceId/features/checksums and normal cache unchanged; no download.",
+  "wait": {
+    "sha256": "f877f5467911ccc2dc593f6f533ab0b2835b005065fa4025803487a6ae86b68e",
+    "size": 6088
+  },
+  "whole_workspace_qualification": false
+}

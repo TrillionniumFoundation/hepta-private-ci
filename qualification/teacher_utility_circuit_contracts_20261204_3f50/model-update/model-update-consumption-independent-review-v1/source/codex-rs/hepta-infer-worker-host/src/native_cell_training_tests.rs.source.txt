@@ -1,0 +1,391 @@
+//! Called by the existing real Agentd/App Server transport fixture. These
+//! controls consume its two actual private observations; they never synthesize
+//! a provider event, numerical batch, Replay capability or production issuer.
+
+use super::*;
+use codex_hepta_neuron::CellActionHeadBindingV1;
+use codex_hepta_neuron::CellHeadError;
+use codex_hepta_neuron::CellHeadTrainingErrorV1 as TrainingError;
+use codex_hepta_neuron::CellHeadTrainingStatusV1;
+use codex_hepta_neuron::CellUpdateOutcomeV1;
+use std::sync::atomic::AtomicUsize;
+use std::sync::atomic::Ordering;
+
+#[path = "native_cell_training_test_support.rs"]
+mod support;
+use support::*;
+
+#[path = "native_cell_training_dual_tests.rs"]
+mod dual;
+
+pub(super) async fn exercise_actual_dual_training(
+    capture: &NativeTurnObservationOwnerV1,
+    observed: &[NativeObservedTurnV1],
+    profile: &NativeFiniteCellProfileV1,
+) -> Result<()> {
+    dual::exercise(capture, observed, profile).await
+}
+
+fn finished(value: NativeFiniteTrainingReadbackV1) -> Result<NativeFiniteTrainingOutcomeV1> {
+    match value {
+        NativeFiniteTrainingReadbackV1::Finished(value) => Ok(value),
+        NativeFiniteTrainingReadbackV1::Running => {
+            Err("wait returned before the original worker stopped".into())
+        }
+    }
+}
+
+pub(super) async fn exercise_actual_finite_training(
+    capture: &NativeTurnObservationOwnerV1,
+    observed: &[NativeObservedTurnV1],
+    profile: &NativeFiniteCellProfileV1,
+) -> Result<()> {
+    let fixture = Fixture::new(capture, observed, profile).await?;
+    let [training_observation, retention_observation] = observed else {
+        return Err("training controls require the two actual transport observations".into());
+    };
+    let training_id = &training_observation
+        .binding()
+        .app_server_binding
+        .as_ref()
+        .ok_or("missing actual training request binding")?
+        .client_user_message_id;
+    let retention_id = &retention_observation
+        .binding()
+        .app_server_binding
+        .as_ref()
+        .ok_or("missing actual retention request binding")?
+        .client_user_message_id;
+    let training_input = capture
+        .pre_target_cell_input(training_id.as_str())?
+        .unwrap();
+    let retention_input = capture
+        .pre_target_cell_input(retention_id.as_str())?
+        .unwrap();
+    assert_ne!(
+        training_input.batch().input_digest(),
+        retention_input.batch().input_digest()
+    );
+    for input in [&training_input, &retention_input] {
+        assert_eq!(
+            input.batch().generation(),
+            profile.parent().head().generation()
+        );
+        assert_eq!(
+            input.batch().encoder_digest(),
+            profile.parent().head().encoder_digest()
+        );
+        assert_eq!(
+            input.batch().cell_ids(),
+            std::slice::from_ref(profile.parent().head().cell_id())
+        );
+    }
+    let executor = NativeFiniteTrainingExecutorV1::new(1)?;
+
+    // Saving and Replay do not supply ModelUpdate. An actual foreign-purpose
+    // lease is also refused, without writing an admission or completion frame.
+    for (name, issue_wrong, expected) in [
+        (
+            "missing-model-grant",
+            false,
+            TrainingError::ModelUpdateDenied,
+        ),
+        (
+            "wrong-model-purpose",
+            true,
+            TrainingError::AuthorizationChanged,
+        ),
+    ] {
+        let prepared = fixture.prepare(&executor, name, None).await?;
+        assert_eq!(
+            prepared.attempt.preview().authority(),
+            codex_hepta_types::AuthorityPosture::DENY_ALL
+        );
+        assert_eq!(
+            prepared.attempt.required_model_lease().operation_class,
+            "cell.action-only.fit.v1"
+        );
+        assert_eq!(
+            prepared.attempt.required_model_lease().payload_sha256,
+            prepared.attempt.preview().use_digest().into_array()
+        );
+        let path = fixture.root.path().join(format!("{name}.journal"));
+        let witness = fixture.root.path().join(format!("{name}.witness"));
+        let before = (std::fs::read(&path)?, std::fs::read(&witness)?);
+        if issue_wrong {
+            fixture.issue(&prepared, true)?;
+        }
+        let mut handle = executor.start(prepared.attempt)?;
+        let outcome = finished(handle.wait(&prepared.request).await?)?;
+        assert_eq!(outcome.completion, Err(expected));
+        assert_eq!(outcome.history, Ok(CellHeadTrainingStatusV1::Empty));
+        assert_eq!(prepared.calls.load(Ordering::SeqCst), 0);
+        assert_eq!((std::fs::read(path)?, std::fs::read(witness)?), before);
+        drop(handle.take_original_journal());
+    }
+
+    // The original witness commits admission, then pauses its acknowledgement.
+    // Revocation before permit.run is checked through the actual registry. The
+    // durable admission remains Unknown; no replacement permit is constructed.
+    let gate = Gate::new();
+    let _release = ReleaseOnDrop(Arc::clone(&gate));
+    let prepared = fixture
+        .prepare(&executor, "revoked-before-fit", Some(Arc::clone(&gate)))
+        .await?;
+    fixture.issue(&prepared, false)?;
+    let mut handle = executor.start(prepared.attempt)?;
+    tokio::time::timeout(Duration::from_secs(5), gate.reached.notified()).await?;
+    fixture
+        .registry
+        .revoke(prepared.owners.update_authorization_id.as_str(), 1, [9; 32])?;
+    gate.release();
+    let outcome = finished(handle.wait(&prepared.request).await?)?;
+    assert_eq!(outcome.completion, Err(TrainingError::ModelUpdateDenied));
+    assert!(matches!(
+        outcome.history,
+        Ok(CellHeadTrainingStatusV1::AdmittedUnknown(_))
+    ));
+    assert_eq!(prepared.calls.load(Ordering::SeqCst), 1);
+    drop(handle.take_original_journal());
+    let mut cold = fixture.open(
+        &prepared.stem,
+        &prepared.owners,
+        None,
+        Arc::clone(&prepared.calls),
+    )?;
+    assert_eq!(cold.readback(&prepared.request)?, outcome.history?);
+    drop(cold);
+
+    // Cancellation of a caller's wait does not detach the owned handle or
+    // declare the original fit absent. Capacity remains occupied by that worker.
+    let gate = Gate::new();
+    let _release = ReleaseOnDrop(Arc::clone(&gate));
+    let prepared = fixture
+        .prepare(&executor, "one-exact-fit", Some(Arc::clone(&gate)))
+        .await?;
+    assert_eq!(
+        prepared.attempt.preview().inputs().binding.input_recipe()?,
+        CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1
+    );
+    assert_eq!(
+        prepared.attempt.preview().inputs().parent,
+        *profile.parent()
+    );
+    assert_eq!(
+        prepared
+            .attempt
+            .preview()
+            .inputs()
+            .binding
+            .spec
+            .source_profile_digest,
+        profile.digest()
+    );
+    assert_eq!(
+        prepared
+            .attempt
+            .preview()
+            .inputs()
+            .binding
+            .spec
+            .candidate_ids
+            .as_slice(),
+        profile.ordered_action_ids()
+    );
+    assert_eq!(
+        prepared
+            .attempt
+            .preview()
+            .inputs()
+            .binding
+            .feature_space_digest,
+        profile.parent().head().encoder_digest()
+    );
+    assert_eq!(
+        prepared
+            .attempt
+            .preview()
+            .inputs()
+            .binding
+            .feature_generation,
+        profile.parent().head().generation()
+    );
+    fixture.issue(&prepared, false)?;
+    let mut handle = executor.start(prepared.attempt)?;
+    tokio::time::timeout(Duration::from_secs(5), gate.reached.notified()).await?;
+    assert!(
+        tokio::time::timeout(Duration::from_millis(5), handle.wait(&prepared.request))
+            .await
+            .is_err()
+    );
+    assert_eq!(
+        handle.query(&prepared.request).await?,
+        NativeFiniteTrainingReadbackV1::Running
+    );
+    let mut wrong = prepared.request.clone();
+    wrong.budget.maximum_steps -= 1;
+    assert_eq!(
+        handle.query(&wrong).await,
+        Err(TrainingError::ContextMismatch)
+    );
+    let capacity = fixture.prepare(&executor, "capacity-refused", None).await;
+    assert!(capacity.as_ref().err().is_some_and(
+        |error| error.downcast_ref::<TrainingError>() == Some(&TrainingError::CapacityExceeded)
+    ));
+    gate.release();
+    let outcome = finished(handle.wait(&prepared.request).await?)?;
+    let completion = outcome.completion.as_ref().map_err(Clone::clone)?;
+    assert!(completion.attempt.fit_attempted);
+    assert_eq!(completion.attempt.parent_retention_evaluations_attempted, 1);
+    assert_eq!(
+        completion.attempt.candidate_retention_evaluations_attempted,
+        1
+    );
+    assert_eq!(
+        completion.attempt.authority,
+        codex_hepta_types::AuthorityPosture::DENY_ALL
+    );
+    // The original fitter emits Candidate only after its full retention gate;
+    // entering fit or durably recording an error/NoUpdate is insufficient here.
+    let CellUpdateOutcomeV1::Candidate(candidate) = completion
+        .attempt
+        .result
+        .as_ref()
+        .map_err(|_| "expected an actual fitted candidate after the original retention gate")?
+    else {
+        return Err("expected a changed fitted candidate, not NoUpdate".into());
+    };
+    let artifact = completion
+        .artifact
+        .as_ref()
+        .ok_or("missing actual fitted artifact")?;
+    let bytes = artifact.to_bytes()?;
+    let parent = profile.parent().head();
+    let head = artifact.head();
+    let action_weights = parent.action_width() * parent.input_width();
+    assert!(!candidate.changed_parameters.is_empty());
+    assert_ne!(
+        (
+            &head.weights_q24()[..action_weights],
+            &head.bias_q24()[..parent.action_width()]
+        ),
+        (
+            &parent.weights_q24()[..action_weights],
+            &parent.bias_q24()[..parent.action_width()]
+        ),
+        "a new generation or digest alone is not a numerical parameter update",
+    );
+    assert_ne!(bytes, profile.parent().to_bytes()?);
+    assert_eq!(
+        candidate.candidate_artifact_digest,
+        Digest32::of_bytes(&bytes)
+    );
+    assert_eq!(
+        candidate.candidate_generation,
+        prepared.request.candidate_generation
+    );
+    assert_eq!(head.generation(), prepared.request.candidate_generation);
+    assert_eq!(
+        head.encoder_digest(),
+        profile.parent().head().encoder_digest()
+    );
+    // The unchanged original retention gate used a newly produced next-gen
+    // batch. Merely relabeling the retained parent batch is not an alternative.
+    assert_eq!(
+        head.evaluate(retention_input.batch()),
+        Err(CellHeadError::GenerationMismatch)
+    );
+    assert_eq!(
+        head.weights_q24()[action_weights..],
+        parent.weights_q24()[action_weights..]
+    );
+    assert_eq!(
+        head.bias_q24()[parent.action_width()..],
+        parent.bias_q24()[parent.action_width()..]
+    );
+    assert_eq!(head.abstain_threshold_q24(), parent.abstain_threshold_q24());
+    assert_eq!(
+        candidate.authority,
+        codex_hepta_types::AuthorityPosture::DENY_ALL
+    );
+    assert!(matches!(
+        outcome.history,
+        Ok(CellHeadTrainingStatusV1::Completed { .. })
+    ));
+    assert_eq!(prepared.calls.load(Ordering::SeqCst), 2);
+    let first = NativeFiniteTrainingReadbackV1::Finished(outcome.clone());
+    assert_eq!(handle.query(&prepared.request).await?, first);
+    assert_eq!(handle.wait(&prepared.request).await?, first);
+    assert_eq!(
+        prepared.calls.load(Ordering::SeqCst),
+        2,
+        "queries cannot append another original attempt"
+    );
+    // Later revocation blocks future permission, but cannot erase the original
+    // numerical receipt or already exported parameter information.
+    fixture
+        .registry
+        .revoke(prepared.owners.update_authorization_id.as_str(), 1, [8; 32])?;
+    assert_eq!(handle.query(&prepared.request).await?, first);
+    drop(handle.take_original_journal());
+    let mut cold = fixture.open(
+        &prepared.stem,
+        &prepared.owners,
+        None,
+        Arc::clone(&prepared.calls),
+    )?;
+    assert_eq!(cold.readback(&prepared.request)?, outcome.history?);
+    let material = fixture.material(&prepared.stem).await?;
+    assert!(matches!(
+        executor
+            .prepare(material, cold, fixture.registry.verifier())
+            .await,
+        Err(TrainingError::AttemptAlreadyAdmitted)
+    ));
+    assert_eq!(prepared.calls.load(Ordering::SeqCst), 2);
+
+    // The same two-owner sequence also rereads Memory after witnessed admission.
+    // A real owner policy revocation must reject at that cut, keeping history.
+    let gate = Gate::new();
+    let _release = ReleaseOnDrop(Arc::clone(&gate));
+    let prepared = fixture
+        .prepare(
+            &executor,
+            "source-withdrawn-before-fit",
+            Some(Arc::clone(&gate)),
+        )
+        .await?;
+    fixture.issue(&prepared, false)?;
+    let mut handle = executor.start(prepared.attempt)?;
+    tokio::time::timeout(Duration::from_secs(5), gate.reached.notified()).await?;
+    fixture
+        .source
+        .store
+        .revoke_shared_experience(&fixture.source.access, &fixture.source.grants[0])
+        .await?;
+    gate.release();
+    let outcome = finished(handle.wait(&prepared.request).await?)?;
+    assert_eq!(outcome.completion, Err(TrainingError::SourceUseDenied));
+    assert!(matches!(
+        outcome.history,
+        Ok(CellHeadTrainingStatusV1::AdmittedUnknown(_))
+    ));
+    assert_eq!(prepared.calls.load(Ordering::SeqCst), 1);
+    assert!(
+        fixture
+            .material("cannot-use-withdrawn-source")
+            .await
+            .is_err()
+    );
+    drop(handle.take_original_journal());
+    let mut cold = fixture.open(
+        &prepared.stem,
+        &prepared.owners,
+        None,
+        Arc::new(AtomicUsize::new(0)),
+    )?;
+    assert_eq!(cold.readback(&prepared.request)?, outcome.history?);
+    drop(cold);
+    fixture.source.store.close().await;
+    Ok(())
+}

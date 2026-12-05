@@ -1,0 +1,69 @@
+//! Explicit new fit selection. A profile name or preview never issues a lease.
+
+use super::*;
+use codex_hepta_neuron::CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1;
+use codex_hepta_neuron::CELL_HEAD_ACTION_ONLY_RIDGE_PROFILE_V1;
+use codex_hepta_neuron::CellHeadDualUpdatePlanV1;
+
+/// Exact dual proposal/certificate/retention budgets. This is a separate request
+/// type: existing callers continue to select the unchanged legacy plan.
+pub struct NativeFiniteDualTrainingRequestV1 {
+    pub attempt_id: StableId,
+    pub run_id: StableId,
+    pub budget: CellUpdateBudgetV1,
+    pub plan: CellHeadDualUpdatePlanV1,
+}
+
+pub(super) enum FitPlan {
+    Legacy(CellHeadUpdatePlanV1),
+    Dual(CellHeadDualUpdatePlanV1),
+}
+
+impl FitPlan {
+    pub(super) fn profile(&self) -> &'static str {
+        match self {
+            Self::Legacy(_) => CELL_HEAD_ACTION_ONLY_RIDGE_PROFILE_V1,
+            Self::Dual(_) => CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1,
+        }
+    }
+}
+
+/// Closed numerical profile dispatch; no arbitrary caller tag is an authority.
+pub(super) fn lease_domains(profile: &str) -> TrainingResult<(&'static str, &'static str)> {
+    match profile {
+        CELL_HEAD_ACTION_ONLY_RIDGE_PROFILE_V1 => Ok((
+            "hepta.native.finite-cell.model-update-scope.v1",
+            "cell.action-only.fit.v1",
+        )),
+        CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1 => Ok((
+            "hepta.native.finite-cell.dual-model-update-scope.v1",
+            "cell.action-only.dual-fit.v1",
+        )),
+        _ => Err(E::ContextMismatch),
+    }
+}
+
+impl NativeTurnObservationOwnerV1 {
+    /// Consume the same owner's actual private inputs/final observations and
+    /// current Replay handles. This performs no fit, new teacher request, grant,
+    /// adoption or installation. Source/retention still share the 32-row cap;
+    /// nonempty retention leaves at most 31 actual training rows for the dual.
+    pub async fn prepare_finite_dual_training_material(
+        &self,
+        store: CognitiveStore,
+        selection: NativeFiniteTrainingSelectionV1,
+        request: NativeFiniteDualTrainingRequestV1,
+    ) -> TrainingResult<NativeFiniteTrainingMaterialV1> {
+        self.prepare_finite_material(
+            store,
+            selection,
+            PreparationRequest {
+                attempt_id: request.attempt_id,
+                run_id: request.run_id,
+                budget: request.budget,
+                plan: FitPlan::Dual(request.plan),
+            },
+        )
+        .await
+    }
+}

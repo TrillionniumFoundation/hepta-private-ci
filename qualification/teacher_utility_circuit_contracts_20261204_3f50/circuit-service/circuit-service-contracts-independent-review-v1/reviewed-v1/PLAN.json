@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.circuit-service-contracts.plan.v1",
+  "status": "PROOF_AND_SOURCE_DESIGN_ONLY",
+  "purpose": "Close the specific sufficient queueing-contract gap left open by the earlier additive placement and necessary utilization analysis. Do not replace the active native Q3/L1/L2 work.",
+  "prior_report": {
+    "path": "/tmp/hepta-native-followup-3f50/circuit-placement-and-throughput-v1/CIRCUIT_PLACEMENT.zh-CN.md",
+    "sha256": "e7cef4ed71fc26fa35616eabf435296f51596b7632bc935dcb9aebd28273cae8"
+  },
+  "source_scope": "Rebind the same three already read Circuit V2/V1/migration bodies to actual current Q3 10337 input mapping. Reread relevant current plan/runtime/FIFO-admission distinctions; no whole-repository absence inference.",
+  "primary": {
+    "author_page": "https://leboudec.github.io/netcal/",
+    "book": "https://leboudec.github.io/netcal/latex/netCalBook.pdf",
+    "edition_scope": "Author-hosted online version August 23 2022 of the 2001 Network Calculus book; foundational deterministic mathematics, not a latest-model benchmark.",
+    "sections": "Arrival/service definitions, backlog/delay/output bounds and concatenation in chapter 1; read actual passages and record scope."
+  },
+  "proofs": [
+    "A long-run average load or free-capacity observation alone does not bound per-request delay; construct a deterministic burst/starvation counterexample.",
+    "For a declared token-bucket input and genuine per-flow FIFO rate-latency service, derive backlog and delay bounds, including equal-rate edge case and separate robustness margin.",
+    "Derive an exact conservative tandem service curve with minimum reserved rate and summed latency; do not add the original burst at every stage without explaining looseness.",
+    "State nonpreemptive packet/job, variable-cost and units assumptions before applying a fluid bound to Cell requests.",
+    "Scope fork/join to separately reserved branches and actually correlated request IDs; max branch bound plus a separately bounded join, not an arbitrary DAG stability theorem.",
+    "Separate scheduler reservations and healthy-epoch assumptions from a signature, observed benchmark, timeout or Byzantine/failure guarantee.",
+    "Apply the explicit bottleneck and admission inequalities to foreground inference, teacher calls, fitting and verification without conflating them with useful-learning monotonicity."
+  ],
+  "illustrations": {
+    "measured": false,
+    "single_flow": {"burst_jobs": 4, "sustained_jobs_per_second": 2, "stage_reserved_rates_jobs_per_second": [8, 6, 4], "stage_latencies_seconds": ["1/250", "1/40", "1/100"]},
+    "no_new_arithmetic_script": true,
+    "no_simulation_or_model": true
+  },
+  "prohibited": ["native/project execution", "new resource reservation", "long-running experiment", "production effect or scheduling changes", "claiming hypothetical quantities as measurements", "rerunning any existing UNKNOWN HIA operation"],
+  "deliverables": ["Chinese proof and integration contract", "exact source and primary read scopes", "independent static review when available", "explicit implementation gates"]
+}

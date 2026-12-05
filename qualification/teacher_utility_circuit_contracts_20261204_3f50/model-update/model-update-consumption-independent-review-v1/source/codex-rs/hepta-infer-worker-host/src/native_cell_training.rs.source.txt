@@ -1,0 +1,505 @@
+//! Explicit finite-source material for one original action-only fit. Current
+//! Replay and ModelUpdate are separate. No policy, authority registry, journal,
+//! witness, external teacher call or default training installation is created.
+
+use std::collections::BTreeSet;
+
+use codex_hepta_memory::CognitiveStore;
+use codex_hepta_neuron::CellActionHeadBindingV1;
+use codex_hepta_neuron::CellActionHeadSpecV1;
+use codex_hepta_neuron::CellActionHeadTrainingSpecV1;
+use codex_hepta_neuron::CellHeadFitSampleV1;
+use codex_hepta_neuron::CellHeadRetentionSampleV1;
+use codex_hepta_neuron::CellHeadTrainingAuthorizationReadbackV1;
+use codex_hepta_neuron::CellHeadTrainingErrorV1 as E;
+use codex_hepta_neuron::CellHeadTrainingPreviewV1;
+use codex_hepta_neuron::CellHeadUpdateDatasetV1;
+use codex_hepta_neuron::CellHeadUpdateLearnerV1;
+use codex_hepta_neuron::CellHeadUpdatePlanV1;
+use codex_hepta_neuron::CellScopeV1;
+use codex_hepta_neuron::CellUpdateBudgetV1;
+use codex_hepta_neuron::CellUpdateRequestV1;
+
+use super::*;
+
+#[path = "native_cell_training_dual.rs"]
+mod dual;
+use dual::FitPlan;
+pub use dual::NativeFiniteDualTrainingRequestV1;
+
+#[path = "native_cell_training_owner.rs"]
+mod owner;
+pub use owner::NativeFiniteTrainingAttemptV1;
+pub use owner::NativeFiniteTrainingExecutorV1;
+pub use owner::NativeFiniteTrainingHandleV1;
+pub use owner::NativeFiniteTrainingOutcomeV1;
+pub use owner::NativeFiniteTrainingReadbackV1;
+
+#[path = "native_cell_candidate_export.rs"]
+mod candidate_export;
+pub use candidate_export::MAX_NATIVE_ORDERED_CANDIDATE_EXPORT_BYTES_V1;
+pub use candidate_export::NativeCandidateExportReadbackV1;
+pub use candidate_export::NativeCandidateExportStatusV1;
+pub use candidate_export::NativeOrderedCandidateExportV1;
+
+type TrainingResult<T> = std::result::Result<T, E>;
+const MAX_ROWS: usize = 32;
+const SOURCE_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(5);
+
+/// Explicit selection of private live Replay handles and this capture owner's
+/// actual pre-send request IDs. Caller-provided numeric rows are not accepted.
+pub struct NativeFiniteTrainingSelectionV1 {
+    pub training: Vec<(StableId, NativePlainTurnReplayV1)>,
+    pub retention: Vec<(StableId, NativePlainTurnReplayV1)>,
+}
+
+pub struct NativeFiniteTrainingRequestV1 {
+    pub attempt_id: StableId,
+    pub run_id: StableId,
+    pub budget: CellUpdateBudgetV1,
+    pub plan: CellHeadUpdatePlanV1,
+}
+
+struct PreparationRequest {
+    attempt_id: StableId,
+    run_id: StableId,
+    budget: CellUpdateBudgetV1,
+    plan: FitPlan,
+}
+
+struct LiveRow {
+    input: NativePreTargetCellInputV1,
+    replay: NativePlainTurnReplayV1,
+    retention: bool,
+}
+
+struct LiveSources {
+    store: CognitiveStore,
+    profile: Arc<NativeFiniteCellProfileV1>,
+    rows: Vec<LiveRow>,
+    expected_samples: Vec<NativeCellActionSampleV1>,
+    cut: SourceCut,
+    fit_profile: &'static str,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+struct SourceCut {
+    owner: StableId,
+    authorization: StableId,
+    // Maximum of the actual constituent policy revisions, not a global Memory
+    // revision. The complete ordered set is committed by frontier/digest too.
+    revision: u64,
+    // Ordered individual current-read cuts, not a global Memory checkpoint or
+    // a simultaneous multi-policy transaction. Later revocation stays possible.
+    frontier: Digest32,
+    authorization_digest: Digest32,
+}
+
+struct NumericalInputs {
+    parent: CellHeadArtifactV1,
+    binding: CellActionHeadBindingV1,
+    supervision: CellActionHeadTrainingSpecV1,
+    data: CellHeadUpdateDatasetV1,
+    plan: FitPlan,
+}
+
+impl NumericalInputs {
+    fn learner(&self) -> TrainingResult<CellHeadUpdateLearnerV1<'_>> {
+        Ok(match &self.plan {
+            FitPlan::Legacy(plan) => CellHeadUpdateLearnerV1::new_for_action_only(
+                &self.binding,
+                &self.supervision,
+                &self.parent,
+                &self.data,
+                plan,
+            )?,
+            FitPlan::Dual(plan) => CellHeadUpdateLearnerV1::new_for_action_only_dual(
+                &self.binding,
+                &self.supervision,
+                &self.parent,
+                &self.data,
+                plan,
+            )?,
+        })
+    }
+}
+
+/// Bounded live source material, not a training permit. Up to 32 retained plain
+/// documents are each already subject to the original 64 KiB serialization
+/// bound. Shared Arc backing/metadata and caller copies are not an RSS claim.
+/// Numeric observations retain the original learner's 1 MiB bound.
+/// This is a per-material bound, not a process-wide cap on caller-held copies.
+pub struct NativeFiniteTrainingMaterialV1 {
+    sources: LiveSources,
+    numerical: NumericalInputs,
+    request: CellUpdateRequestV1,
+}
+
+impl NativeFiniteTrainingMaterialV1 {
+    pub fn source_owner_id(&self) -> &StableId {
+        &self.sources.cut.owner
+    }
+    pub fn source_authorization_id(&self) -> &StableId {
+        &self.sources.cut.authorization
+    }
+    pub fn request(&self) -> &CellUpdateRequestV1 {
+        &self.request
+    }
+    pub fn fit_profile(&self) -> &'static str {
+        self.numerical.plan.profile()
+    }
+    pub fn authority(&self) -> AuthorityPosture {
+        AuthorityPosture::DENY_ALL
+    }
+}
+
+impl NativeTurnObservationOwnerV1 {
+    /// Explicit consumer of this owner's real pre-send inputs. The default run
+    /// path never calls this or grants permission. A failure cannot retry the
+    /// teacher: all selected targets must already be private observed evidence.
+    /// The ordered per-policy reads do not form an atomic multi-policy snapshot.
+    /// Subsequent use repeats them; withdrawal can still race the last read.
+    pub async fn prepare_finite_training_material(
+        &self,
+        store: CognitiveStore,
+        selection: NativeFiniteTrainingSelectionV1,
+        request: NativeFiniteTrainingRequestV1,
+    ) -> TrainingResult<NativeFiniteTrainingMaterialV1> {
+        self.prepare_finite_material(
+            store,
+            selection,
+            PreparationRequest {
+                attempt_id: request.attempt_id,
+                run_id: request.run_id,
+                budget: request.budget,
+                plan: FitPlan::Legacy(request.plan),
+            },
+        )
+        .await
+    }
+
+    async fn prepare_finite_material(
+        &self,
+        store: CognitiveStore,
+        selection: NativeFiniteTrainingSelectionV1,
+        request: PreparationRequest,
+    ) -> TrainingResult<NativeFiniteTrainingMaterialV1> {
+        let count = selection
+            .training
+            .len()
+            .checked_add(selection.retention.len())
+            .ok_or(E::CapacityExceeded)?;
+        if selection.training.is_empty()
+            || selection.retention.is_empty()
+            || count > MAX_ROWS
+            || request.budget.maximum_dataset_bytes > 1_048_576
+            || store.owner_agent_id() != &self.agent_id
+        {
+            return Err(E::InvalidInput);
+        }
+        let inputs = self.cell_inputs.as_ref().ok_or(E::SourceUseDenied)?;
+        let profile = Arc::clone(&inputs.profile);
+        let rows = {
+            let state = inputs.state.lock().map_err(|_| E::OwnerUnavailable)?;
+            let mut ids = BTreeSet::new();
+            let mut rows = Vec::with_capacity(count);
+            for (retention, selected) in [(false, selection.training), (true, selection.retention)]
+            {
+                for (id, replay) in selected {
+                    if !ids.insert(id.clone()) {
+                        return Err(E::ContextMismatch);
+                    }
+                    let input = state
+                        .rows
+                        .get(id.as_str())
+                        .ok_or(E::SourceUseDenied)?
+                        .clone();
+                    if !input.profile.matches(&profile) {
+                        return Err(E::ContextMismatch);
+                    }
+                    rows.push(LiveRow {
+                        input,
+                        replay,
+                        retention,
+                    });
+                }
+            }
+            rows
+        }; // No capture owner lock is held over an asynchronous Memory read.
+        tokio::runtime::Handle::try_current().map_err(|_| E::OwnerUnavailable)?;
+        let (samples, cut) = tokio::time::timeout(
+            SOURCE_READ_TIMEOUT,
+            read_current_sources(&store, &profile, &rows),
+        )
+        .await
+        .map_err(|_| E::AuthorizationUnavailable)??;
+        let head = profile.parent.head();
+        let binding = numerical_binding(&profile)?;
+        let principal = Digest32::of_parts(&[
+            b"hepta.native.finite-cell.consumer-principal.v1\0",
+            profile.consumer.agent_id().as_str().as_bytes(),
+            profile.consumer.workspace_sha256().as_str().as_bytes(),
+        ]);
+        let scope = CellScopeV1 {
+            agent_id: StableId::new(profile.consumer.agent_id().as_str())
+                .map_err(|_| E::InvalidInput)?,
+            cell_id: head.cell_id().clone(),
+            run_id: request.run_id,
+            principal_digest: principal,
+        };
+        // This is the named numerical source context of the same head. It does
+        // not assert an earlier sparse Cell step, checkpoint or CellJournal.
+        let supervision = CellActionHeadTrainingSpecV1 {
+            source_scope: CellScopeV1 {
+                agent_id: cut.owner.clone(),
+                ..scope.clone()
+            },
+            route_policy_digest: profile.digest,
+            action_semantics_digest: profile.teacher.digest(),
+            target_recipe_digest: Digest32::of_bytes(
+                b"hepta.native.finite.actual-action.onehot-q24.v1",
+            ),
+        };
+        let mut candidate_encoder = SharedEncoderOwnerV1::new(
+            head.encoder_digest(),
+            head.generation().next().map_err(|_| E::InvalidInput)?,
+            profile.projection,
+        )
+        .map_err(|_| E::ContextMismatch)?;
+        let mut data = CellHeadUpdateDatasetV1 {
+            scope,
+            source_frontier: cut.frontier,
+            source_receipt_digest: cut.authorization_digest,
+            credit_profile_digest: Digest32::of_bytes(
+                b"hepta.native.finite-cell.no-utility-credit.v1",
+            ),
+            training: Vec::new(),
+            retention: Vec::new(),
+        };
+        for (row, sample) in rows.iter().zip(&samples) {
+            let s = sample.numerical();
+            if row.retention {
+                let candidate = candidate_encoder
+                    .encode_for_cells(
+                        &SharedEncoderRequestV1 {
+                            request_id: s.features.request_id().clone(),
+                            generation: head.generation().next().map_err(|_| E::InvalidInput)?,
+                            encoder_digest: head.encoder_digest(),
+                            input_digest: s.features.input_digest(),
+                            input_features_q24: s.features.feature_vector_q24().to_vec(),
+                        },
+                        std::slice::from_ref(head.cell_id()),
+                    )
+                    .map_err(|_| E::ContextMismatch)?;
+                data.retention.push(CellHeadRetentionSampleV1 {
+                    row_id: s.row_id,
+                    source_digest: s.source_digest,
+                    parent_features: s.features.clone(),
+                    candidate_features: candidate,
+                    targets_q24: s.targets_q24.clone(),
+                });
+            } else {
+                data.training.push(s.clone());
+            }
+        }
+        let fit_profile = request.plan.profile();
+        let numerical = NumericalInputs {
+            parent: profile.parent.clone(),
+            binding,
+            supervision,
+            data,
+            plan: request.plan,
+        };
+        let learner = numerical.learner()?;
+        let mut mask = b"hepta.cell.trainable-mask.v1".to_vec();
+        for parameter in learner.trainable_parameters() {
+            mask.extend_from_slice(&(parameter.as_str().len() as u32).to_be_bytes());
+            mask.extend_from_slice(parameter.as_str().as_bytes());
+        }
+        let update = CellUpdateRequestV1 {
+            proposal_id: request.attempt_id,
+            scope: numerical.data.scope.clone(),
+            base_bundle_digest: learner.proposal_base_digest(),
+            source_frontier: cut.frontier,
+            dataset_digest: learner.dataset_digest(),
+            dataset_bytes: learner.dataset_bytes(),
+            credit_profile_digest: numerical.data.credit_profile_digest,
+            trainable_mask_digest: Digest32::of_bytes(&mask),
+            trainable_parameters: learner.trainable_parameters().to_vec(),
+            from_generation: numerical.parent.head().generation(),
+            candidate_generation: numerical
+                .parent
+                .head()
+                .generation()
+                .next()
+                .map_err(|_| E::InvalidInput)?,
+            budget: request.budget,
+        };
+        drop(learner);
+        Ok(NativeFiniteTrainingMaterialV1 {
+            sources: LiveSources {
+                store,
+                profile,
+                rows,
+                expected_samples: samples,
+                cut,
+                fit_profile,
+            },
+            numerical,
+            request: update,
+        })
+    }
+}
+
+async fn read_current_sources(
+    store: &CognitiveStore,
+    profile: &NativeFiniteCellProfileV1,
+    rows: &[LiveRow],
+) -> TrainingResult<(Vec<NativeCellActionSampleV1>, SourceCut)> {
+    let owner = StableId::new(store.owner_agent_id().as_str()).map_err(|_| E::SourceUseDenied)?;
+    let mut identity = Digest32::of_parts(&[
+        b"hepta.native.finite-cell.replay-policy-set.v1\0",
+        owner.as_str().as_bytes(),
+        profile.digest.as_array(),
+    ]);
+    let mut frontier = Digest32::of_parts(&[
+        b"hepta.native.finite-cell.current-source-set.v1\0",
+        identity.as_array(),
+    ]);
+    let mut samples = Vec::with_capacity(rows.len());
+    let mut revision = 0;
+    for row in rows {
+        let sample = row
+            .input
+            .read_action_sample(store, &row.replay, profile)
+            .await
+            .map_err(|_| E::SourceUseDenied)?;
+        let source = row.replay.retained_cell_source();
+        if source.owner_id() != store.owner_agent_id() || source.policy_revision() == 0 {
+            return Err(E::SourceUseDenied);
+        }
+        revision = revision.max(source.policy_revision());
+        let role = [u8::from(row.retention)];
+        identity = Digest32::of_parts(&[
+            identity.as_array(),
+            &role,
+            source.policy_id().as_str().as_bytes(),
+        ]);
+        frontier = Digest32::of_parts(&[
+            frontier.as_array(),
+            &role,
+            sample.replay_binding_digest().as_array(),
+            sample.pre_target_digest().as_array(),
+            sample.numerical().row_id.as_array(),
+            sample.numerical().source_digest.as_array(),
+        ]);
+        samples.push(sample);
+    }
+    let authorization =
+        StableId::new(format!("finite-replay-set:{identity}")).map_err(|_| E::InvalidInput)?;
+    let authorization_digest = Digest32::of_parts(&[
+        b"hepta.native.finite-cell.current-source-authorization.v1\0",
+        identity.as_array(),
+        frontier.as_array(),
+    ]);
+    Ok((
+        samples,
+        SourceCut {
+            owner,
+            authorization,
+            revision,
+            frontier,
+            authorization_digest,
+        },
+    ))
+}
+
+impl LiveSources {
+    async fn read(
+        &self,
+        preview: &CellHeadTrainingPreviewV1,
+    ) -> TrainingResult<CellHeadTrainingAuthorizationReadbackV1> {
+        require_profile_binding(preview, &self.profile, self.fit_profile)?;
+        let (actual, cut) = read_current_sources(&self.store, &self.profile, &self.rows).await?;
+        if cut != self.cut
+            || actual.len() != self.expected_samples.len()
+            || actual
+                .iter()
+                .zip(&self.expected_samples)
+                .any(|(a, b)| !same_sample(a, b))
+        {
+            return Err(E::AuthorizationChanged);
+        }
+        Ok(CellHeadTrainingAuthorizationReadbackV1 {
+            owner_id: cut.owner,
+            authorization_id: cut.authorization,
+            revision: cut.revision,
+            current_frontier: cut.frontier,
+            authorization_digest: cut.authorization_digest,
+            use_digest: preview.use_digest(),
+        })
+    }
+}
+
+fn numerical_binding(
+    profile: &NativeFiniteCellProfileV1,
+) -> TrainingResult<CellActionHeadBindingV1> {
+    CellActionHeadBindingV1::for_numerical_shared_features(
+        CellActionHeadSpecV1 {
+            artifact_digest: profile.parent_digest,
+            source_profile_digest: profile.digest,
+            source_input_width: WIDTH,
+            candidate_ids: profile.ordered_action_ids().to_vec(),
+        },
+        &profile.parent,
+    )
+    .map_err(|_| E::ContextMismatch)
+}
+
+// Both source and model consumers require the complete binding reconstructed
+// from the real frozen profile, not membership in a set of accepted digest tags.
+fn require_profile_binding(
+    preview: &CellHeadTrainingPreviewV1,
+    profile: &NativeFiniteCellProfileV1,
+    expected_fit_profile: &str,
+) -> TrainingResult<()> {
+    let inputs = preview.inputs();
+    let head = profile.parent.head();
+    if preview.fit_profile() != expected_fit_profile
+        || inputs.binding != numerical_binding(profile)?
+        || inputs.parent != profile.parent
+        || inputs
+            .binding
+            .input_recipe()
+            .map_err(|_| E::ContextMismatch)?
+            != CellActionHeadBindingV1::NUMERICAL_INPUT_RECIPE_V1
+        || inputs.request.scope.agent_id.as_str() != profile.consumer.agent_id().as_str()
+        || inputs.request.scope.cell_id != *head.cell_id()
+        || inputs.request.from_generation != head.generation()
+        || inputs.request.candidate_generation
+            != head.generation().next().map_err(|_| E::ContextMismatch)?
+    {
+        Err(E::ContextMismatch)
+    } else {
+        Ok(())
+    }
+}
+
+fn same_sample(a: &NativeCellActionSampleV1, b: &NativeCellActionSampleV1) -> bool {
+    let x: &CellHeadFitSampleV1 = a.numerical();
+    let y = b.numerical();
+    a.profile_digest() == b.profile_digest()
+        && a.pre_target_digest() == b.pre_target_digest()
+        && a.observation_digest() == b.observation_digest()
+        && a.replay_binding_digest() == b.replay_binding_digest()
+        && x.row_id == y.row_id
+        && x.source_digest == y.source_digest
+        && x.targets_q24 == y.targets_q24
+        && x.features.request_id() == y.features.request_id()
+        && x.features.generation() == y.features.generation()
+        && x.features.encoder_digest() == y.features.encoder_digest()
+        && x.features.input_digest() == y.features.input_digest()
+        && x.features.feature_digest() == y.features.feature_digest()
+        && x.features.cell_ids() == y.features.cell_ids()
+        && x.features.feature_vector_q24() == y.features.feature_vector_q24()
+}

@@ -1,0 +1,425 @@
+"""Read-only completion of the exact failed Chain Q3 preparation.
+
+No source replacement, original recipe, formatter, test, build, PQ update or
+commit is available. The old failed receipt is an immutable predecessor.
+Only a new evidence directory is written. Full source reads are per-file
+stable observations, not a simultaneous filesystem snapshot.
+"""
+import ast
+import base64
+import difflib
+import fcntl
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import sys
+import time
+import traceback
+from types import ModuleType
+
+CONTROL = Path(__file__).parent
+ORIGINAL_CONTROL = Path('/home/qian-qi/hepta-chain-q3-source-format-3f50-control-v3')
+ORIGINAL_EVIDENCE = Path('/home/qian-qi/hepta-chain-q3-source-format-3f50-evidence-v3')
+OUT = Path('/home/qian-qi/hepta-chain-q3-final-source-readback-3f50-evidence-v2')
+ORIGINAL_CONTROL_SHA = 'e3ce78ef540dba2da6b58ca17f87ff207b4dfaa99e6f76b96cfcc64441e76982'
+WAIT_SHA = 'f877f5467911ccc2dc593f6f533ab0b2835b005065fa4025803487a6ae86b68e'
+ORIGINAL_RECEIPT_SHA = '88d3ba60fb3a013295613551227bf030f335a3f296a98db1e78a2fd09871a1ca'
+ORIGINAL_REQUEST_SHA = '77c892a4638d8aa6b4cf6decc36f987790190b097535fc9f27ddd8b82b8a0cca'
+BASELINE_GZIP_SHA = '99202e32a16aa892d2096f46bdcb0208d990ee4f484ddad1825f59109b47369f'
+POSTFORMAT_GZIP_SHA = '67b36810089abf018bf728054ce16994fe3fdc41649e51fca37926108288b17d'
+PQ_READBACK_SHA = '44e5166d926250898d6f10e989dde71c83889fa1ff36ba482df68ba6c19a506a'
+FORMAT_DIFF_SHA = 'ac12d4d881e113ce6ffbf5be2997b701786b686926908847330197a81c024493'
+FINAL_PROJECTED_DIGEST = '98441a1fc6e88b88a4cf9b152c18fa5ffa44eb017b87d04d521b2bd930deba41'
+FINAL_PROJECTED_GZIP_SHA = '8fa978f4b91366d2dac420d8d42f9cbd01c3fbb17459a97d1805a4f64fc591e5'
+RUNTIME_SHA = '025c6aa3f4fb2227532dba8b262f569c86e6d716e8ad14cb87f4be2abfc52681'
+ORIGINAL_JOB = '1a243230305-e37d-ba03'
+ORIGINAL_KEY = 'hepta-chain-q3-source-and-full-format-3f50-v3'
+FAILED_FINISH_CONTROL = Path('/home/qian-qi/hepta-chain-q3-final-source-readback-3f50-control-v1')
+FAILED_FINISH_EVIDENCE = Path('/home/qian-qi/hepta-chain-q3-final-source-readback-3f50-evidence-v1')
+FAILED_FINISH_CONTROL_SHA = 'e312847ac27b75845d26f25af98c833dace0abc9a388aae5331b695c83815733'
+FAILED_FINISH_RECEIPT_SHA = '08919f53b6195430b70216a1099744ff426b16891a6d166d89359e4d66c8a291'
+FAILED_FINISH_REQUEST_SHA = '7120b8f00020b4fa5ccfb660757a2b2a4e676955bc78494062e41582c685738a'
+FAILED_FINISH_BINDING_SHA = '8a0f4a819550499c25751d1e0f1682c29998ca023e917ca428b178c5e703843a'
+C = None
+
+
+def read_control(path, cap=64 * 1024**2):
+    before = path.lstat()
+    assert stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and before.st_size <= cap
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    try:
+        first = os.fstat(fd)
+        with os.fdopen(os.dup(fd), 'rb') as stream:
+            body = stream.read(cap + 1)
+        last = os.fstat(fd)
+    finally:
+        os.close(fd)
+    current = path.lstat()
+    keys = ('st_dev', 'st_ino', 'st_mode', 'st_nlink', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+    assert all(len({getattr(row, key) for row in (before, first, last, current)}) == 1 for key in keys)
+    assert len(body) == before.st_size
+    return body
+
+
+def load_helpers():
+    raw = read_control(ORIGINAL_CONTROL / 'prepare_and_format.py')
+    assert hashlib.sha256(raw).hexdigest() == ORIGINAL_CONTROL_SHA
+    wait = read_control(CONTROL / 'wait_control.py')
+    assert hashlib.sha256(wait).hexdigest() == WAIT_SHA
+    assert wait == read_control(ORIGINAL_CONTROL / 'wait_control.py')
+    module = ModuleType('wait_control')
+    module.__file__ = str(CONTROL / 'wait_control.py')
+    exec(compile(wait, module.__file__, 'exec'), module.__dict__)
+    sys.modules['wait_control'] = module
+    helper = ModuleType('original_chain_preparation_readonly_helpers')
+    helper.__file__ = str(ORIGINAL_CONTROL / 'prepare_and_format.py')
+    exec(compile(raw, helper.__file__, 'exec'), helper.__dict__)
+    # Exact reviewed helper definitions; the original __main__ branch is false.
+    helper.OUT = OUT
+    return helper
+
+
+def bound_file(path, expected_sha):
+    body, _ = C.stable_read(path)
+    assert C.sha(body) == expected_sha, str(path)
+    return body
+
+
+def verify_original_terminal():
+    raw = bound_file(CONTROL / 'ORIGINAL_RUNTIME_BINDING.json', RUNTIME_SHA)
+    binding = json.loads(raw)
+    request = bound_file(ORIGINAL_CONTROL / 'START_REQUEST.json', ORIGINAL_REQUEST_SHA)
+    assert binding['request'] == json.loads(request)
+    assert binding['request']['idempotency_key'] == ORIGINAL_KEY
+    start, status = binding['start_response'], binding['terminal_status']
+    assert start['job']['id'] == status['job_id'] == ORIGINAL_JOB
+    assert start['job']['idempotency_key'] == ORIGINAL_KEY
+    assert status['state'] == 'failed' and status['exit_code'] == 1
+    assert status['terminal_publication_confirmed'] and status['output_complete'] and status['output_durable']
+    assert not status['timed_out']
+    raw = bound_file(ORIGINAL_EVIDENCE / 'RECEIPT.json', ORIGINAL_RECEIPT_SHA)
+    old = json.loads(raw)
+    assert old['schema'] == 'hepta.chain-q3-source-format-preparation.v3'
+    assert old['source'] == str(C.ROOT) and old['base_head'] == C.HEAD and old['base_tree'] == C.TREE
+    assert old['status'] == 'FAILED_OR_INCOMPLETE' and old['remaining'] == []
+    assert old['exception']['type'] == 'AssertionError'
+    assert old['exception']['message'] == 'cooperative total preparation deadline reached'
+    assert 'final = snapshot(expected_names)' in old['exception']['traceback']
+    assert old['unexpected_format_paths'] == [] and not old['compilation_or_tests_executed']
+    phases = list(C.COMMANDS)
+    assert [row['phase'] for row in old['commands']] == phases
+    for row in old['commands']:
+        phase = row['phase']
+        assert row['argv'] == C.COMMANDS[phase] and row['cwd'] == str(C.ROOT)
+        assert row['exit_code'] == 0 and not row['timed_out'] and row['io_stop'] is None
+        assert row['remaining'] == [] and row['command_terminal_before_postchecks']
+        terminal = bound_file(ORIGINAL_EVIDENCE / phase / 'COMMAND_TERMINAL.json',
+                              row['terminal_record']['sha256'])
+        assert len(terminal) == row['terminal_record']['size']
+        parsed = json.loads(terminal)
+        for field in ('phase', 'argv', 'cwd', 'exit_code', 'timed_out', 'io_stop', 'elapsed_seconds'):
+            assert parsed[field] == row[field]
+        C.write(OUT / 'original-recipes' / phase / 'COMMAND_TERMINAL.json', terminal)
+        for name, pin in row['logs'].items():
+            body = bound_file(ORIGINAL_EVIDENCE / phase / name, pin['sha256'])
+            assert C.identity(body) == pin
+            C.write(OUT / 'original-recipes' / phase / name, body)
+    original = json.loads(C.stable_read(ORIGINAL_EVIDENCE / '01-source-before/original-result.json')[0])
+    assert original['tested_commit'] == C.HEAD and original['tested_tree'] == C.TREE
+    assert original['tracked_worktree_verified'] and original['tracked_entries'] == 42560
+    assert original['tracked_bytes'] == 4034972273 and not original['tests_executed_by_identity_check']
+    assert C.sha(C.canon(original)) == C.sha(C.canon(json.loads(
+        C.stable_read(ORIGINAL_EVIDENCE / '01-source-before/stdout.log')[0])))
+    owned = json.loads(C.stable_read(ORIGINAL_EVIDENCE / '03-full-rust-format/OWNED_CHILD.json')[0])
+    old_leaf = Path('/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice'
+                    '/hepta-runtime-job-1a243230305-e37d-ba03.service')
+    assert owned['cgroup'] == str(old_leaf)
+    try:
+        old_info = old_leaf.lstat()
+    except FileNotFoundError:
+        old_processes = {'cgroup_absent': True, 'not_a_reclassification_of_original_job': True}
+    else:
+        assert stat.S_ISDIR(old_info.st_mode)
+        processes = C.remaining(old_leaf)
+        assert processes == []
+        old_processes = {'cgroup_absent': False, 'remaining': processes}
+    C.write(OUT / 'original-failed-receipt.json', raw)
+    return old, old_processes
+
+
+def verify_failed_finish():
+    binding = json.loads(bound_file(CONTROL / 'FAILED_READBACK_BINDING.json', FAILED_FINISH_BINDING_SHA))
+    status = binding['terminal_status']
+    assert status['job_id'] == binding['job_id'] == '1a2433fe3cb-e37d-bd0a'
+    assert status['state'] == 'failed' and status['exit_code'] == 1
+    assert status['terminal_publication_confirmed'] and status['output_complete'] and status['output_durable']
+    assert not status['timed_out'] and not status['automatic_retry']
+    request = bound_file(FAILED_FINISH_CONTROL / 'START_REQUEST.json', FAILED_FINISH_REQUEST_SHA)
+    assert json.loads(request) == binding['original_request']
+    assert binding['original_request']['idempotency_key'] == 'hepta-chain-q3-final-source-readback-3f50-v1'
+    bound_file(FAILED_FINISH_CONTROL / 'finish_readback.py', FAILED_FINISH_CONTROL_SHA)
+    raw = bound_file(FAILED_FINISH_EVIDENCE / 'RECEIPT.json', FAILED_FINISH_RECEIPT_SHA)
+    old = json.loads(raw)
+    assert old == binding['observed_receipt'] and len(raw) == binding['receipt_size'] == 4023
+    assert old['schema'] == 'hepta.chain-q3-final-source-readback.v1'
+    assert old['status'] == 'FAILED_OR_INCOMPLETE' and old['remaining'] == []
+    assert old['source'] == str(C.ROOT) and old['base_head'] == C.HEAD and old['base_tree'] == C.TREE
+    assert old['original_failed_receipt_sha256'] == ORIGINAL_RECEIPT_SHA
+    assert old['elapsed_seconds'] == 43.064108197111636
+    assert old['exception']['type'] == 'TimeoutExpired'
+    assert "'ls-tree', '-r', '-l', '-z', '--full-tree'" in old['exception']['message']
+    assert old['exception']['message'].endswith('timed out after 30 seconds')
+    assert not old['source_modified_by_this_operation'] and not old['original_recipes_reexecuted']
+    assert not old['compilation_or_tests_executed'] and not old['qualification_claimed']
+    C.write(OUT / 'previous-readback-failed-receipt.json', raw)
+    return {'job_id': status['job_id'], 'receipt_sha256': FAILED_FINISH_RECEIPT_SHA,
+        'elapsed_seconds': old['elapsed_seconds'], 'reported_remaining': [],
+        'original_failed_status_preserved': True, 'error_type': old['exception']['type'],
+        'error_message': old['exception']['message']}
+
+
+def tree_metadata_readback(baseline):
+    # Request only tree path/mode/OID. Blob size/SHA remains checked by the full snapshot.
+    C.git_identity()
+    raw = C.git('ls-tree', '-r', '-z', '--full-tree', C.HEAD)
+    rows = {}
+    for item in raw.split(b'\0'):
+        if not item:
+            continue
+        fields, path = item.split(b'\t', 1)
+        mode, kind, oid = fields.split()
+        name = C.canonical_path(path.decode())
+        assert kind == b'blob' and mode in (b'100644', b'100755')
+        assert re.fullmatch(rb'[0-9a-f]{40}', oid) and name not in rows
+        rows[name] = {'git_mode': mode.decode(), 'git_blob': oid.decode()}
+    expected = {name: {k: row[k] for k in ('git_mode', 'git_blob')} for name, row in baseline.items()}
+    assert rows == expected and len(rows) == 42560
+    return {'tracked_tree_count': len(rows), 'raw_sha256': C.sha(raw),
+        'tree_equals_original_baseline_path_mode_blob_map': True,
+        'object_sizes_not_requested_from_git': True, 'full_source_size_sha_blob_check_still_required': True}
+
+
+def index_readback(baseline):
+    C.git_identity()
+    raw = C.git('ls-files', '--stage', '-z')
+    rows = {}
+    for item in raw.split(b'\0'):
+        if not item:
+            continue
+        fields, path = item.split(b'\t', 1)
+        mode, blob, stage = fields.split()
+        name = path.decode()
+        assert stage == b'0' and name not in rows
+        rows[name] = {'git_mode': mode.decode(), 'git_blob': blob.decode()}
+    expected = {name: {k: row[k] for k in ('git_mode', 'git_blob')} for name, row in baseline.items()}
+    assert rows == expected and len(rows) == 42560
+    return {'tracked_index_count': len(rows), 'raw_sha256': C.sha(raw),
+            'index_equals_original_HEAD_mode_blob_map': True}
+
+
+def verify_pq(packet, archived, expected, pq):
+    frozen_raw, _ = C.stable_read(C.ROOT / C.FROZEN_PATH)
+    assert C.sha(frozen_raw) == packet['source_pins'][C.FROZEN_PATH]['sha256']
+    frozen = json.loads(frozen_raw)
+    original = json.loads(archived[C.MAP_PATH])
+    mapping = json.loads(archived[C.MAP_PATH])
+    pins = frozen['pinned_blobs']
+    assert len(pins) == 2613 and len(mapping['replacements']) == 65 and len(mapping['additions']) == 34
+    assert set(C.EXTRA_REPLACEMENTS).isdisjoint(mapping['replacements'])
+    for name in C.FIVE_BINDINGS:
+        row = expected[name]
+        assert row == pq['five_final_source_rows'][name] and row['git_blob'] != pins[name]
+        mapping['replacements'][name] = {'frozen_git_blob': pins[name],
+            'current_git_blob': row['git_blob'], 'current_sha256': row['sha256']}
+    assert len(mapping['replacements']) == 68 and mapping['additions'] == original['additions']
+    for name, row in original['replacements'].items():
+        if name not in C.FIVE_BINDINGS:
+            assert mapping['replacements'][name] == row
+    current = dict(pins)
+    for name, row in {**mapping['replacements'], **mapping['additions']}.items():
+        current[name] = row['current_git_blob']
+        assert expected[name]['sha256'] == row['current_sha256']
+    assert len(current) == 2647
+    assert all(expected[name]['git_blob'] == oid for name, oid in current.items())
+    mapping['current_git_blob_map_sha256'] = C.sha(C.canon(current))
+    assert mapping['status'] == 'HOLD'
+    for key in ('schema', 'scope', 'status', 'qualification', 'frozen_inputs_sha256'):
+        assert mapping[key] == original[key]
+    map_raw = (json.dumps(mapping, sort_keys=True, indent=2) + '\n').encode()
+    assert C.identity(map_raw) == pq['map_identity']
+    assert C.stable_read(C.ROOT / C.MAP_PATH)[0] == map_raw
+    source = archived[C.READER_PATH].decode()
+    anchor = '    "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",\n'
+    assert source.count(anchor) == 1
+    changed = source.replace(anchor, anchor + ''.join('    ' + json.dumps(n) + ',\n' for n in C.EXTRA_REPLACEMENTS))
+    for key, value in {'EXPECTED_MAP_SHA256': C.sha(map_raw),
+                       'EXPECTED_CURRENT_BLOBS_SHA256': mapping['current_git_blob_map_sha256']}.items():
+        changed, count = re.subn(r'^' + key + r' = "[0-9a-f]{64}"$', key + ' = "' + value + '"', changed, flags=re.M)
+        assert count == 1
+    allowed = {'EXPECTED_REPLACEMENT_PATHS', 'EXPECTED_MAP_SHA256', 'EXPECTED_CURRENT_BLOBS_SHA256'}
+    def unaffected(tree):
+        return [ast.dump(n, include_attributes=False) for n in tree.body
+                if not (isinstance(n, ast.Assign) and len(n.targets) == 1
+                        and isinstance(n.targets[0], ast.Name) and n.targets[0].id in allowed)]
+    assert unaffected(ast.parse(source)) == unaffected(ast.parse(changed))
+    after = changed.encode()
+    assert C.identity(after) == pq['reader_identity'] and C.stable_read(C.ROOT / C.READER_PATH)[0] == after
+    return {'five_rows_exact': True, 'old_65_to_exact_68_replacements': True,
+        'unchanged_additions': 34, 'all_2647_declared_actual_rows_bound': True,
+        'reader_only_roster_and_two_hash_constants': True, 'qualification_status': 'HOLD',
+        'full_Q3_PQ_coverage_or_qualification_claimed': False}
+
+
+def collect_verified_diffs(baseline, actual, selected, archived):
+    changes, patches, total = [], [], 0
+    for name, row in sorted(actual.items()):
+        old_row = baseline.get(name)
+        if old_row and all(row[k] == old_row[k] for k in old_row):
+            continue
+        current, meta = C.stable_read(C.ROOT / name)
+        assert C.identity(current, '100755' if meta.st_mode & 0o111 else '100644') == row
+        old = archived[name] if name in archived else b''
+        assert old_row is None or name in archived, ('unapproved source difference', name)
+        if old_row:
+            assert all(C.identity(old, old_row['git_mode'])[k] == old_row[k] for k in old_row)
+        total += len(old) + len(current)
+        assert total <= C.FORMAT_OUTPUT_LIMIT
+        C.write(OUT / 'actual' / name, current)
+        if old_row:
+            C.write(OUT / 'original' / name, old)
+        patches.append(''.join(difflib.unified_diff(old.decode().splitlines(True), current.decode().splitlines(True),
+            fromfile='a/' + name if old_row else '/dev/null', tofile='b/' + name)))
+        changes.append({'path': name, 'before': C.identity(old, old_row['git_mode']) if old_row else None,
+            'after': row, 'selected_Q3_path': name in selected})
+    C.write(OUT / 'SOURCE_DIFF.patch', ''.join(patches).encode())
+    C.save(OUT / 'CHANGED_SOURCE_IDENTITIES.json', changes)
+    return changes
+
+
+def main():
+    global C
+    started = time.monotonic()
+    os.umask(0o077)
+    C = load_helpers()
+    C.STARTED, C.DEADLINE = started, started + 360
+    with C.OWNER.open('r+b') as owner:
+        fcntl.flock(owner.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        OUT.mkdir(mode=0o700, exist_ok=False)
+        receipt = {'schema': 'hepta.chain-q3-final-source-readback.v2', 'status': 'READING',
+            'source': str(C.ROOT), 'base_head': C.HEAD, 'base_tree': C.TREE,
+            'original_failed_job': ORIGINAL_JOB, 'original_failed_receipt_sha256': ORIGINAL_RECEIPT_SHA,
+            'original_controller_failure_preserved': True, 'source_modified_by_this_operation': False,
+            'original_recipes_reexecuted': False, 'new_candidate_commit_created': False,
+            'compilation_or_tests_executed': False, 'qualification_claimed': False,
+            'automatic_retry': False, 'full_source_is_per_file_stable_not_simultaneous_snapshot': True}
+        leaf = None
+        try:
+            relative = next(line[3:] for line in Path('/proc/self/cgroup').read_text().splitlines() if line.startswith('0::'))
+            assert 'hepta-runtime-job-' in relative
+            leaf = Path('/sys/fs/cgroup') / relative.lstrip('/')
+            receipt['cgroup_before'] = C.counters(leaf)
+            assert receipt['cgroup_before']['cpu.max'] == '100000 100000'
+            assert receipt['cgroup_before']['memory.max'] == '2147483648' and C.remaining(leaf) == []
+            C.ENV = C.environment()
+            receipt['previous_readback_failure'] = verify_failed_finish()
+            original, old_processes = verify_original_terminal()
+            receipt['original_cgroup_reconciliation'] = old_processes
+            packet = json.loads(gzip.decompress(bound_file(ORIGINAL_CONTROL / 'INPUT.json.gz', C.PACKET_SHA)))
+            assert packet['head'] == C.HEAD and packet['tree'] == C.TREE and len(packet['selected']) == 24
+            selected = packet['selected']
+            for name, row in selected.items():
+                C.canonical_path(name)
+                assert C.identity(base64.b64decode(row['data_base64'], validate=True)) == row['after']
+            baseline = json.loads(gzip.decompress(bound_file(ORIGINAL_EVIDENCE / 'baseline.git-inputs.json.gz', BASELINE_GZIP_SHA)))
+            postformat = json.loads(gzip.decompress(bound_file(ORIGINAL_EVIDENCE / 'post-format.inputs.json.gz', POSTFORMAT_GZIP_SHA)))
+            assert len(baseline) == 42560 and sum(row['size'] for row in baseline.values()) == 4034972273
+            assert len(postformat) == 42579 and set(postformat) == set(baseline) | set(selected)
+            assert len(set(postformat) - set(baseline)) == 19
+            receipt['tree_before'] = tree_metadata_readback(baseline)
+            receipt['index_before'] = index_readback(baseline)
+            archived = {}
+            old_names = {n for n, r in selected.items() if r['before'] is not None}
+            old_names |= {C.PLAN_PATH, C.MAP_PATH, C.READER_PATH, C.INVENTORY_PATH}
+            assert len(old_names) == 9
+            for name in sorted(old_names):
+                body, _ = C.stable_read(ORIGINAL_EVIDENCE / 'before-source' / name)
+                assert all(C.identity(body, baseline[name]['git_mode'])[k] == baseline[name][k] for k in baseline[name])
+                archived[name] = body
+            for name, pin in packet['source_pins'].items():
+                body = archived[name] if name in archived else C.stable_read(C.ROOT / name)[0]
+                assert C.sha(body) == pin['sha256'] and len(body) == pin['size']
+            for name, pin in packet['tool_pins'].items():
+                body, meta = C.stable_read(C.TOOLCHAIN / name)
+                assert C.sha(body) == pin['sha256'] and len(body) == pin['size'] and meta.st_mode & 0o111
+            assert postformat[C.PLAN_PATH] == C.identity(archived[C.PLAN_PATH] + packet['canonical_plan_append'].encode())
+            allowed = set(selected) | {C.PLAN_PATH, C.MAP_PATH, C.READER_PATH, C.INVENTORY_PATH}
+            changed = {n for n, row in postformat.items() if n not in baseline or any(row[k] != baseline[n][k] for k in baseline[n])}
+            assert changed <= set(selected) | {C.PLAN_PATH, C.INVENTORY_PATH}
+            for name, row in selected.items():
+                if not name.endswith('.rs'):
+                    assert postformat[name] == row['after']
+            pq = json.loads(bound_file(ORIGINAL_EVIDENCE / 'PQ_BINDING_READBACK.json', PQ_READBACK_SHA))
+            expected = dict(postformat)
+            expected[C.MAP_PATH], expected[C.READER_PATH] = pq['map_identity'], pq['reader_identity']
+            assert C.sha(C.canon(expected)) == FINAL_PROJECTED_DIGEST
+            assert sum(row['size'] for row in expected.values()) == 4035155702
+            receipt['pq_binding'] = verify_pq(packet, archived, expected, pq)
+            patch = bound_file(ORIGINAL_EVIDENCE / 'FORMAT_DIFF.patch', FORMAT_DIFF_SHA)
+            C.write(OUT / 'FORMAT_DIFF.patch', patch)
+            C.save(OUT / 'FULL_SNAPSHOT_STARTED.json', {'expected_count': len(expected),
+                'expected_bytes': sum(row['size'] for row in expected.values()), 'expected_digest': FINAL_PROJECTED_DIGEST,
+                'elapsed_seconds': time.monotonic() - started, 'original_recipes_reexecuted': False})
+            actual = C.snapshot(expected)
+            assert actual == expected and len(actual) == 42579
+            compressed = gzip.compress(C.canon(actual), mtime=0)
+            assert C.sha(compressed) == FINAL_PROJECTED_GZIP_SHA
+            manifest = C.write(OUT / 'inputs.after.json.gz', compressed)
+            C.save(OUT / 'FULL_SNAPSHOT_COMPLETED.json', {'manifest': manifest,
+                'elapsed_seconds': time.monotonic() - started})
+            changed = {n for n, row in actual.items() if n not in baseline or any(row[k] != baseline[n][k] for k in baseline[n])}
+            assert changed <= allowed
+            changes = collect_verified_diffs(baseline, actual, selected, archived)
+            assert {row['path'] for row in changes} == changed
+            receipt['tree_after'] = tree_metadata_readback(baseline)
+            assert receipt['tree_after'] == receipt['tree_before']
+            receipt['index_after'] = index_readback(baseline)
+            assert receipt['index_after'] == receipt['index_before']
+            C.save(OUT / 'GIT_STATUS_AFTER.json', {'porcelain': C.git('status', '--porcelain=v1', '-z', '--untracked-files=all').decode()})
+            assert C.source_names() == set(actual)
+            for name, pin in packet['tool_pins'].items():
+                body, _ = C.stable_read(C.TOOLCHAIN / name)
+                assert C.sha(body) == pin['sha256'] and len(body) == pin['size']
+            receipt.update(status='FORMATTED_SOURCE_PENDING_AUTHOR_REVIEW_FROM_FAILED_PREPARATION',
+                source_count=len(actual), source_bytes=sum(row['size'] for row in actual.values()),
+                source_digest=C.sha(C.canon(actual)), final_manifest=manifest,
+                final_selected={n: actual[n] for n in selected}, changed_paths=sorted(changed),
+                actual_full_snapshot_equals_postformat_plus_exact_PQ_pair=True,
+                original_four_command_exit_codes=[row['exit_code'] for row in original['commands']],
+                original_four_command_seconds=[row['elapsed_seconds'] for row in original['commands']],
+                original_total_failed_seconds=original['elapsed_seconds'],
+                actual_full_format_author_acceptance_pending=True,
+                original_full_format_check_committed_source_and_native_gates_pending=True)
+        except BaseException as error:
+            receipt.update(status='FAILED_OR_INCOMPLETE', exception={'type': type(error).__name__,
+                'message': str(error), 'traceback': traceback.format_exc()})
+        finally:
+            receipt['elapsed_seconds'] = time.monotonic() - started
+            receipt['cooperative_deadline_seconds'] = 360
+            receipt['outer_supervision_seconds'] = 420
+            if leaf is not None:
+                receipt['cgroup_after'] = C.counters(leaf)
+                receipt['remaining'] = C.remaining(leaf)
+                if receipt['remaining']:
+                    receipt['status'] = 'FAILED_OR_INCOMPLETE'
+            record = C.save(OUT / 'RECEIPT.json', receipt)
+            print(json.dumps({'status': receipt['status'], 'receipt': record,
+                'elapsed_seconds': receipt['elapsed_seconds']}, sort_keys=True), flush=True)
+        return 0 if receipt['status'] == 'FORMATTED_SOURCE_PENDING_AUTHOR_REVIEW_FROM_FAILED_PREPARATION' else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

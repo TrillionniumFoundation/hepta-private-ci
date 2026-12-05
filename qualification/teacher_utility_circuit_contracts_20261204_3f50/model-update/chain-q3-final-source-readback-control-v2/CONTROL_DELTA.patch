@@ -1,0 +1,118 @@
+--- v1/finish_readback.py
++++ v2/finish_readback.py
+@@ -24,7 +24,7 @@
+ CONTROL = Path(__file__).parent
+ ORIGINAL_CONTROL = Path('/home/qian-qi/hepta-chain-q3-source-format-3f50-control-v3')
+ ORIGINAL_EVIDENCE = Path('/home/qian-qi/hepta-chain-q3-source-format-3f50-evidence-v3')
+-OUT = Path('/home/qian-qi/hepta-chain-q3-final-source-readback-3f50-evidence-v1')
++OUT = Path('/home/qian-qi/hepta-chain-q3-final-source-readback-3f50-evidence-v2')
+ ORIGINAL_CONTROL_SHA = 'e3ce78ef540dba2da6b58ca17f87ff207b4dfaa99e6f76b96cfcc64441e76982'
+ WAIT_SHA = 'f877f5467911ccc2dc593f6f533ab0b2835b005065fa4025803487a6ae86b68e'
+ ORIGINAL_RECEIPT_SHA = '88d3ba60fb3a013295613551227bf030f335a3f296a98db1e78a2fd09871a1ca'
+@@ -38,6 +38,12 @@
+ RUNTIME_SHA = '025c6aa3f4fb2227532dba8b262f569c86e6d716e8ad14cb87f4be2abfc52681'
+ ORIGINAL_JOB = '1a243230305-e37d-ba03'
+ ORIGINAL_KEY = 'hepta-chain-q3-source-and-full-format-3f50-v3'
++FAILED_FINISH_CONTROL = Path('/home/qian-qi/hepta-chain-q3-final-source-readback-3f50-control-v1')
++FAILED_FINISH_EVIDENCE = Path('/home/qian-qi/hepta-chain-q3-final-source-readback-3f50-evidence-v1')
++FAILED_FINISH_CONTROL_SHA = 'e312847ac27b75845d26f25af98c833dace0abc9a388aae5331b695c83815733'
++FAILED_FINISH_RECEIPT_SHA = '08919f53b6195430b70216a1099744ff426b16891a6d166d89359e4d66c8a291'
++FAILED_FINISH_REQUEST_SHA = '7120b8f00020b4fa5ccfb660757a2b2a4e676955bc78494062e41582c685738a'
++FAILED_FINISH_BINDING_SHA = '8a0f4a819550499c25751d1e0f1682c29998ca023e917ca428b178c5e703843a'
+ C = None
+ 
+ 
+@@ -145,6 +151,58 @@
+     return old, old_processes
+ 
+ 
++def verify_failed_finish():
++    binding = json.loads(bound_file(CONTROL / 'FAILED_READBACK_BINDING.json', FAILED_FINISH_BINDING_SHA))
++    status = binding['terminal_status']
++    assert status['job_id'] == binding['job_id'] == '1a2433fe3cb-e37d-bd0a'
++    assert status['state'] == 'failed' and status['exit_code'] == 1
++    assert status['terminal_publication_confirmed'] and status['output_complete'] and status['output_durable']
++    assert not status['timed_out'] and not status['automatic_retry']
++    request = bound_file(FAILED_FINISH_CONTROL / 'START_REQUEST.json', FAILED_FINISH_REQUEST_SHA)
++    assert json.loads(request) == binding['original_request']
++    assert binding['original_request']['idempotency_key'] == 'hepta-chain-q3-final-source-readback-3f50-v1'
++    bound_file(FAILED_FINISH_CONTROL / 'finish_readback.py', FAILED_FINISH_CONTROL_SHA)
++    raw = bound_file(FAILED_FINISH_EVIDENCE / 'RECEIPT.json', FAILED_FINISH_RECEIPT_SHA)
++    old = json.loads(raw)
++    assert old == binding['observed_receipt'] and len(raw) == binding['receipt_size'] == 4023
++    assert old['schema'] == 'hepta.chain-q3-final-source-readback.v1'
++    assert old['status'] == 'FAILED_OR_INCOMPLETE' and old['remaining'] == []
++    assert old['source'] == str(C.ROOT) and old['base_head'] == C.HEAD and old['base_tree'] == C.TREE
++    assert old['original_failed_receipt_sha256'] == ORIGINAL_RECEIPT_SHA
++    assert old['elapsed_seconds'] == 43.064108197111636
++    assert old['exception']['type'] == 'TimeoutExpired'
++    assert "'ls-tree', '-r', '-l', '-z', '--full-tree'" in old['exception']['message']
++    assert old['exception']['message'].endswith('timed out after 30 seconds')
++    assert not old['source_modified_by_this_operation'] and not old['original_recipes_reexecuted']
++    assert not old['compilation_or_tests_executed'] and not old['qualification_claimed']
++    C.write(OUT / 'previous-readback-failed-receipt.json', raw)
++    return {'job_id': status['job_id'], 'receipt_sha256': FAILED_FINISH_RECEIPT_SHA,
++        'elapsed_seconds': old['elapsed_seconds'], 'reported_remaining': [],
++        'original_failed_status_preserved': True, 'error_type': old['exception']['type'],
++        'error_message': old['exception']['message']}
++
++
++def tree_metadata_readback(baseline):
++    # Request only tree path/mode/OID. Blob size/SHA remains checked by the full snapshot.
++    C.git_identity()
++    raw = C.git('ls-tree', '-r', '-z', '--full-tree', C.HEAD)
++    rows = {}
++    for item in raw.split(b'\0'):
++        if not item:
++            continue
++        fields, path = item.split(b'\t', 1)
++        mode, kind, oid = fields.split()
++        name = C.canonical_path(path.decode())
++        assert kind == b'blob' and mode in (b'100644', b'100755')
++        assert re.fullmatch(rb'[0-9a-f]{40}', oid) and name not in rows
++        rows[name] = {'git_mode': mode.decode(), 'git_blob': oid.decode()}
++    expected = {name: {k: row[k] for k in ('git_mode', 'git_blob')} for name, row in baseline.items()}
++    assert rows == expected and len(rows) == 42560
++    return {'tracked_tree_count': len(rows), 'raw_sha256': C.sha(raw),
++        'tree_equals_original_baseline_path_mode_blob_map': True,
++        'object_sizes_not_requested_from_git': True, 'full_source_size_sha_blob_check_still_required': True}
++
++
+ def index_readback(baseline):
+     C.git_identity()
+     raw = C.git('ls-files', '--stage', '-z')
+@@ -251,7 +309,7 @@
+     with C.OWNER.open('r+b') as owner:
+         fcntl.flock(owner.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+         OUT.mkdir(mode=0o700, exist_ok=False)
+-        receipt = {'schema': 'hepta.chain-q3-final-source-readback.v1', 'status': 'READING',
++        receipt = {'schema': 'hepta.chain-q3-final-source-readback.v2', 'status': 'READING',
+             'source': str(C.ROOT), 'base_head': C.HEAD, 'base_tree': C.TREE,
+             'original_failed_job': ORIGINAL_JOB, 'original_failed_receipt_sha256': ORIGINAL_RECEIPT_SHA,
+             'original_controller_failure_preserved': True, 'source_modified_by_this_operation': False,
+@@ -267,6 +325,7 @@
+             assert receipt['cgroup_before']['cpu.max'] == '100000 100000'
+             assert receipt['cgroup_before']['memory.max'] == '2147483648' and C.remaining(leaf) == []
+             C.ENV = C.environment()
++            receipt['previous_readback_failure'] = verify_failed_finish()
+             original, old_processes = verify_original_terminal()
+             receipt['original_cgroup_reconciliation'] = old_processes
+             packet = json.loads(gzip.decompress(bound_file(ORIGINAL_CONTROL / 'INPUT.json.gz', C.PACKET_SHA)))
+@@ -280,7 +339,7 @@
+             assert len(baseline) == 42560 and sum(row['size'] for row in baseline.values()) == 4034972273
+             assert len(postformat) == 42579 and set(postformat) == set(baseline) | set(selected)
+             assert len(set(postformat) - set(baseline)) == 19
+-            assert C.tracked_rows()[0] == baseline
++            receipt['tree_before'] = tree_metadata_readback(baseline)
+             receipt['index_before'] = index_readback(baseline)
+             archived = {}
+             old_names = {n for n, r in selected.items() if r['before'] is not None}
+@@ -325,6 +384,8 @@
+             assert changed <= allowed
+             changes = collect_verified_diffs(baseline, actual, selected, archived)
+             assert {row['path'] for row in changes} == changed
++            receipt['tree_after'] = tree_metadata_readback(baseline)
++            assert receipt['tree_after'] == receipt['tree_before']
+             receipt['index_after'] = index_readback(baseline)
+             assert receipt['index_after'] == receipt['index_before']
+             C.save(OUT / 'GIT_STATUS_AFTER.json', {'porcelain': C.git('status', '--porcelain=v1', '-z', '--untracked-files=all').decode()})
