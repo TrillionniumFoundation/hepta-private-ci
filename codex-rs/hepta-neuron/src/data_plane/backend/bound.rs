@@ -9,13 +9,13 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
-use super::ReferenceBackendBatchV1;
 use super::super::DataPlaneError;
 use super::super::MAX_BATCH_ITEMS;
 use super::super::NEURON_WIRE_MAX_FEATURES_V1;
 use super::super::append_stable_id;
 use super::super::models::ModelDescriptor;
 use super::super::validate_features;
+use super::ReferenceBackendBatchV1;
 
 /// Immutable identity produced from the actual registered model contents.
 ///
@@ -71,7 +71,8 @@ impl ReferenceBackendBatchV1 {
         model_id: &StableId,
     ) -> Result<WeightedModelBindingV1, DataPlaneError> {
         self.retired_ids.validate_against(&self.models)?;
-        self.checked_weighted_model(model_id).map(|(binding, _)| binding)
+        self.checked_weighted_model(model_id)
+            .map(|(binding, _)| binding)
     }
 
     /// Compute one bounded batch over the same borrowed feature vector.
@@ -112,8 +113,8 @@ impl ReferenceBackendBatchV1 {
         for (binding, model) in bindings.iter().zip(models) {
             let began = Instant::now();
             let output_q24 = model.head.execute(features_q24)?;
-            let elapsed_micros =
-                u64::try_from(began.elapsed().as_micros()).map_err(|_| DataPlaneError::Arithmetic)?;
+            let elapsed_micros = u64::try_from(began.elapsed().as_micros())
+                .map_err(|_| DataPlaneError::Arithmetic)?;
             outputs.push(WeightedModelOutputV1 {
                 binding: binding.clone(),
                 output_q24,
@@ -130,7 +131,10 @@ impl ReferenceBackendBatchV1 {
         if self.retired_ids.is_retired(model_id) {
             return Err(DataPlaneError::ModelRetired);
         }
-        let model = self.models.get(model_id).ok_or(DataPlaneError::ModelNotFound)?;
+        let model = self
+            .models
+            .get(model_id)
+            .ok_or(DataPlaneError::ModelNotFound)?;
         model.head.validate_neuron_wire_compatibility()?;
         let domain = b"hepta.neuron.weighted-model-content.v1";
         let mut bytes = Vec::new();
