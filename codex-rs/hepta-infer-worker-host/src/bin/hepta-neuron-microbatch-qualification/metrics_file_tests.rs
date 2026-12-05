@@ -3,6 +3,8 @@ use codex_hepta_neuron::NeuronMetricsGroupCommitWriterV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use pretty_assertions::assert_eq;
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt;
 
 use super::QualificationMetricsFile;
 
@@ -40,8 +42,6 @@ fn original_qualification_metrics_reopen_the_durable_record() -> TestResult {
 #[cfg(unix)]
 #[test]
 fn qualification_metrics_are_created_with_private_file_permissions() -> TestResult {
-    use std::os::unix::fs::PermissionsExt;
-
     let directory = tempfile::tempdir()?;
     let (_owned, file) = QualificationMetricsFile::create(directory.path())?;
     assert_eq!(file.metadata()?.permissions().mode() & 0o077, 0);
@@ -56,6 +56,7 @@ fn qualification_metrics_reject_a_replacement_inode_before_header_writes() -> Te
     drop(file);
     std::fs::rename(&owned.path, directory.path().join("original.metrics"))?;
     std::fs::write(&owned.path, [])?;
+    std::fs::set_permissions(&owned.path, std::fs::Permissions::from_mode(0o600))?;
     let attempt = owned.reopen().map(|file| {
         NeuronMetricsGroupCommitWriterV1::open(
             file,
@@ -80,6 +81,7 @@ fn qualification_metrics_reject_a_symlink_before_external_header_writes() -> Tes
     let outside = tempfile::tempdir()?;
     let target = outside.path().join("external.metrics");
     std::fs::write(&target, [])?;
+    std::fs::set_permissions(&target, std::fs::Permissions::from_mode(0o600))?;
     let (owned, file) = QualificationMetricsFile::create(directory.path())?;
     drop(file);
     std::fs::rename(&owned.path, directory.path().join("original.metrics"))?;
