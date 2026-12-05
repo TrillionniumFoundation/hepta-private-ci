@@ -53,9 +53,9 @@ def pack(values):
     return struct.pack("<" + "Q" * len(values), *(int(v) for v in values))
 
 
-def raw_frames(directory, corpus, report):
-    library = ctypes.CDLL(str(directory / "libcodex_hia_assistant_text.so"))
-    function = library.codex_hia_assistant_text
+def raw_frames(directory, corpus, report, *, module="assistant_text"):
+    library = ctypes.CDLL(str(directory / ("libcodex_hia_" + module + ".so")))
+    function = getattr(library, "codex_hia_" + module)
     function.argtypes = [ctypes.c_void_p, ctypes.c_uint64] * 3
     function.restype = ctypes.c_uint64
     cases = []
@@ -138,7 +138,7 @@ def payload(corpus):
     return ("\n".join(lines) + "\n").encode(), calls
 
 
-def prefix(source, native_source):
+def prefix(source, native_source, *, include_stream_helpers=False):
     modules = [
         ("stream_text", source / "stream_text.rs"),
         ("inline_hidden_tag", source / "inline_hidden_tag.rs"),
@@ -150,9 +150,15 @@ def prefix(source, native_source):
     lines = []
     for name, path in modules:
         lines.append(f"#[path = {json.dumps(str(path))}] mod {name};")
-    for name in ("hia_native_citation_stream_parser",
-                 "hia_native_citation_stream_parser_wire",
-                 "hia_native_assistant_text", "hia_native_assistant_text_wire"):
+    native_modules = [
+        "hia_native_citation_stream_parser", "hia_native_citation_stream_parser_wire",
+        "hia_native_assistant_text", "hia_native_assistant_text_wire",
+    ]
+    if include_stream_helpers:
+        native_modules.extend([
+            "hia_native_stream_text_helpers", "hia_native_stream_text_helpers_wire",
+        ])
+    for name in native_modules:
         lines.append('#[cfg(feature = "hia-native")]')
         lines.append(f"#[path = {json.dumps(str(native_source / (name + '.rs')))}] mod {name};")
     lines.extend([
@@ -207,14 +213,20 @@ def original_replay(args, directory, authority, corpus, observer, report):
     invocations = []
     for label, root, native in (("original", snapshot, False), ("native", source, True)):
         rust = work / (label + ".rs")
-        rust.write_text(prefix(root, source) + observer)
+        rust.write_text(prefix(root, source, include_stream_helpers=(
+            args.build_profile == "full-native39")) + observer)
         binary = work / label
         command = [rustc, "--edition=2024", "--crate-name", "assistant_observer",
                    "-Awarnings", "-C", "opt-level=1", str(rust), "-o", str(binary)]
         if native:
             command += ["--cfg", 'feature="hia-native"', "-L", "native=" + str(directory)]
-            for module in ("assistant_text", "citation_stream_parser",
-                           "proposed_plan_parser", "inline_hidden_tag"):
+            native_modules = [
+                "assistant_text", "citation_stream_parser",
+                "proposed_plan_parser", "inline_hidden_tag",
+            ]
+            if args.build_profile == "full-native39":
+                native_modules.append("stream_text_helpers")
+            for module in native_modules:
                 command += ["-l", "static=codex_hia_" + module]
         with (work / (label + "-compile.stdout")).open("wb") as out, \
                 (work / (label + "-compile.stderr")).open("wb") as err:
@@ -247,9 +259,13 @@ def verify(args, report):
     directory = args.library_dir.resolve(strict=True)
     native_inputs(directory / "network_host.so", ROOT / "hia/network_host.hepta",
                   args.build_profile, report)
-    require(report["native_build"]["full38_manifest_verified"] is True
-            and report["native_build"]["module_count"] == 38,
-            "assistant ABI requires the complete native38 build")
+    verified, count = {
+        "full-native38": ("full38_manifest_verified", 38),
+        "full-native39": ("full39_manifest_verified", 39),
+    }[args.build_profile]
+    require(report["native_build"][verified] is True
+            and report["native_build"]["module_count"] == count,
+            "assistant ABI requires the requested complete native build")
     bind(Path(__file__), report)
     contract = json.loads(bind(ROOT / "hia/assistant_text_buffer_contract.json", report))
     source = bind(ROOT / contract["source_path"], report, contract["source_sha256"])
@@ -276,7 +292,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--library-dir", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
-    parser.add_argument("--build-profile", choices=["full-native38"], default="full-native38")
+    parser.add_argument("--build-profile", choices=["full-native38", "full-native39"], default="full-native38")
     parser.add_argument("--rustc", default=os.environ.get("RUSTC", "rustc"))
     args = parser.parse_args()
     args.report = args.report.resolve()

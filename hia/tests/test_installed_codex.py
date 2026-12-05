@@ -38,6 +38,7 @@ NATIVE_SYMBOLS = (
     "codex_hia_citation_stream_parser",
     "codex_hia_proposed_plan_parser",
     "codex_hia_assistant_text",
+    "codex_hia_stream_text_helpers",
     "codex_hia_source_file",
     "codex_hia_file_update",
     "codex_hia_parser",
