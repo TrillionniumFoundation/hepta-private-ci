@@ -1,0 +1,72 @@
+{
+  "apt_snapshot": {
+    "releases": {
+      "noble": {
+        "bytes": 255850,
+        "sha256": "cdb2f31d809f589719a53c6ad15f255b27569c4059542ada282aaa21b8e164b0",
+        "signature_envelope": true,
+        "url": "https://snapshot.ubuntu.com/ubuntu/20261204T000000Z/dists/noble/InRelease"
+      },
+      "noble-security": {
+        "bytes": 126127,
+        "sha256": "53e09a0dfc55270fcac09ed24215db99bf193be960175ddd4cf2293fc39d7032",
+        "signature_envelope": true,
+        "url": "https://snapshot.ubuntu.com/ubuntu/20261204T000000Z/dists/noble-security/InRelease"
+      },
+      "noble-updates": {
+        "bytes": 126125,
+        "sha256": "482167f0189225ec0619e5d3cc8d931278321c7babcfe4c592df52ffc357e3b5",
+        "signature_envelope": true,
+        "url": "https://snapshot.ubuntu.com/ubuntu/20261204T000000Z/dists/noble-updates/InRelease"
+      }
+    },
+    "timestamp": "20261204T000000Z",
+    "uri": "https://snapshot.ubuntu.com/ubuntu/20261204T000000Z/"
+  },
+  "architectures": {
+    "amd64": {
+      "dotslash": {
+        "archive_bytes": 773032,
+        "archive_sha256": "3905bd406a0b4cc5fbe69843dca96fc7937fed6109164a6d56335fbf61187120",
+        "executable_bytes": 1646408,
+        "executable_sha256": "ff444143d03355b14fc52c473f5423d7c52ac188f1f984c167f6ebad0145ba93",
+        "url": "https://github.com/meta/dotslash/releases/download/v0.5.8/dotslash-ubuntu-22.04.x86_64.tar.gz"
+      },
+      "ubuntu_config_digest": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+      "ubuntu_manifest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486"
+    },
+    "arm64": {
+      "dotslash": {
+        "archive_bytes": 690570,
+        "archive_sha256": "70aeb5c4642f3887e17252ef140b80c5bad95e697899cca5beadef40abdf4bec",
+        "executable_bytes": 1371800,
+        "executable_sha256": "90b85f10b1a439048234b8608486317b2d2e4e8417608f9a1415283b126a8a4e",
+        "url": "https://github.com/meta/dotslash/releases/download/v0.5.8/dotslash-ubuntu-22.04.aarch64.tar.gz"
+      },
+      "ubuntu_config_digest": "sha256:10e4e5c703ae64f9436e671f066cbd14bafc78b668f2ccc74d7ca2a24a2aa9f4",
+      "ubuntu_manifest": "sha256:0441d7a15b4d567b3e581c598cea45bd2f38cb2834c3b706550c8bebf075064f"
+    }
+  },
+  "baseline_id": "ubuntu2404-snapshot20261204-dotslash058-sshsig-v2",
+  "bootstrap_ca": {
+    "bytes": 131432,
+    "index_sha256": "7e3bc339d79299d600e3158f072e73afe52a5439bc18738e708d9d1f0b236b40",
+    "sha256": "6feae1120bdccd6ed2c8895b965f83868e6d9bbe02ea95a37c1546ac86608364",
+    "url": "https://snapshot.ubuntu.com/ubuntu/20261204T000000Z/pool/main/c/ca-certificates/ca-certificates_20261130ubuntu0.24.04.1_all.deb",
+    "version": "20261130ubuntu0.24.04.1"
+  },
+  "buildkit": {
+    "image": "docker.io/moby/buildkit@sha256:c5f8862f52499773af85bc07695b2379ef08e8002352b0df2c4864c91d78dabe",
+    "provenance": "Original native run42005064778 image receipt; no builder digest invented"
+  },
+  "original_baseline_equivalence": false,
+  "original_consumer_pins_changed": false,
+  "publication_policy": {
+    "activation": "reviewed-dedicated-branch-push-or-explicit-dispatch",
+    "package_acl_changes": false,
+    "package_visibility_changes": false,
+    "reader_job_permission": "packages:read",
+    "registry_repository": "trillionniumfoundation/hepta-rbe-openssh"
+  },
+  "schema": "hepta.rbe-new-baseline.inputs.v1"
+}
