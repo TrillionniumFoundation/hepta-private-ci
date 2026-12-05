@@ -72,6 +72,72 @@ fn terminal() -> OwnerStoredResultV1 {
 }
 
 #[test]
+fn maximum_terminal_response_survives_cold_journal_replay() {
+    let directory = TestDir::new();
+    let root =
+        crate::provision_private_root_v1(directory.0.join("journal")).fixture("private journal");
+    let journal = OwnerRequestJournalV1::new(Arc::new(
+        FsOwnerDurableStoreV1::open(&root).fixture("real store"),
+    ));
+    let request = id("maximum-response");
+    let client = id("operator");
+    let digest = digest("signed maximum response request");
+    let result = OwnerStoredResultV1 {
+        response: vec![b'x'; 1024 * 1024],
+        should_shutdown: false,
+        outcome: OwnerCommandOutcomeV1::Success,
+    };
+    journal
+        .prepare(&request, digest, &client, "status")
+        .fixture("prepared");
+    assert_eq!(
+        journal
+            .complete(&request, digest, &client, "status", 20, result.clone())
+            .fixture("maximum response accepted"),
+        result
+    );
+    drop(journal);
+
+    let reopened = OwnerRequestJournalV1::new(Arc::new(
+        FsOwnerDurableStoreV1::open(&root).fixture("reopened real store"),
+    ));
+    assert_eq!(
+        reopened
+            .lookup_terminal(&request, digest, &client, "status")
+            .fixture("accepted completion remains readable after reopening"),
+        Some(result.clone())
+    );
+    assert_eq!(
+        reopened
+            .prepare(&request, digest, &client, "status")
+            .fixture("terminal retry cannot execute again"),
+        OwnerRequestDispositionV1::ReturnStored(result)
+    );
+
+    let oversized = id("oversized-response");
+    reopened
+        .prepare(&oversized, digest, &client, "status")
+        .fixture("oversized request prepared");
+    assert!(matches!(
+        reopened.complete(
+            &oversized,
+            digest,
+            &client,
+            "status",
+            20,
+            OwnerStoredResultV1 {
+                response: vec![b'x'; 1024 * 1024 + 1],
+                should_shutdown: false,
+                outcome: OwnerCommandOutcomeV1::Success,
+            },
+        ),
+        Err(OwnerJournalError::Capacity)
+    ));
+    assert!(!root.join("host/results/oversized-response.result").exists());
+    assert!(!root.join("host/audit/oversized-response.audit").exists());
+}
+
+#[test]
 fn visible_terminal_requires_resync_and_missing_audit_is_repaired_without_execute() {
     for cut in ["after_result", "before_audit", "after_audit"] {
         let directory = TestDir::new();
