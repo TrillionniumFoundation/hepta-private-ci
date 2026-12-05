@@ -1033,6 +1033,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B codex/hia/tests/test_native_file_update_caller.py \
+            --dependency-domain current-lock-20261205 \
             --original-root "$GITHUB_WORKSPACE/codex-file-update-original" \
             --library-dir "$RUNNER_TEMP/hia-native" \
             --rustc "$RUSTC" \
@@ -1046,6 +1047,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B codex/hia/tests/test_native_patch_effects_caller.py \
+            --dependency-domain current-lock-20261205 \
             --producer "$GITHUB_WORKSPACE/codex" \
             --original-root "$GITHUB_WORKSPACE/codex-file-update-original" \
             --library-dir "$RUNNER_TEMP/hia-native" \
@@ -1122,6 +1124,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B codex/hia/tests/test_native_unified_diff_caller.py \
+            --dependency-domain current-lock-20261205 \
             --library-dir "$RUNNER_TEMP/hia-native" --rustc "$RUSTC" \
             --original-root "$GITHUB_WORKSPACE/codex-unified-original" \
             --policy-report "$RUNNER_TEMP/unified-policy-report.json" \

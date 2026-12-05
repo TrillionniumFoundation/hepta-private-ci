@@ -242,21 +242,33 @@ def _exec_server_test_projection(relative, expected, actual, listing):
     }
 
 
-def producer_inputs(producer, original_root, original_manifest):
+def producer_inputs(producer, original_root, original_manifest, *, dependency_domain="original"):
     current = clean_identity(producer)
     # Equality to immutable originals rejects manifest/default-feature changes even
     # if an attacker updates a self-reported manifest SHA to match that change.
-    matched = {}
-    for path in ("codex-rs/Cargo.toml", "codex-rs/Cargo.lock", CRATE + "/Cargo.toml", *TYPE_SOURCES):
-        if sha(producer / path) != sha(original_root / path):
-            raise RuntimeError(f"original dependency/type declaration changed: {path}")
-        matched[path] = sha(producer / path)
+    from .dependency_domain import CURRENT, FILES, admit, source_inputs, type_inputs
+    declarations = admit(producer, {path: (original_root / path).read_bytes() for path in FILES},
+                         dependency_domain)
+    matched = {path: row["current"]["sha256"] for path, row in declarations["declarations"].items()
+               if row["equal"]}
+    source_domain = source_inputs(producer, original_manifest["commit"]) if dependency_domain == CURRENT else None
+    type_records = {}
+    for path in TYPE_SOURCES:
+        type_records[path] = type_inputs(producer, original_root, path, dependency_domain)
+        if type_records[path]["equal"]:
+            matched[path] = type_records[path]["current"]["sha256"]
     # The producing Actions checkout may be shallow. Baseline trees came from
     # the separate immutable original checkout, never from assumed local history.
     path_trees = {}
     projections = {}
     for relative, expected in original_manifest["path_dependency_trees"].items():
         actual = git(producer, "rev-parse", f"HEAD:{relative}").decode().strip()
+        if source_domain is not None:
+            pair = source_domain["path_packages"].get(relative)
+            if pair is None or (pair["original_tree"], pair["current_tree"]) != (expected, actual):
+                raise RuntimeError("complete original/current direct path source pair changed: " + relative)
+            path_trees[relative] = actual
+            continue
         if actual != expected:
             pin = _EXEC_SERVER_TEST_PROJECTION
             if (relative, expected, actual) != (
@@ -266,10 +278,14 @@ def producer_inputs(producer, original_root, original_manifest):
                 relative, expected, actual, git(producer, "ls-tree", "-r", "-z", actual))
         path_trees[relative] = actual
     result = {**current, "matched_original_files": matched, "path_dependency_trees": path_trees,
+              "dependency_domain": declarations,
+              "dependency_type_inputs": type_records,
               "original_source_manifest": original_manifest["crate_tree"],
               "exact_routing_inverse": recover_owner(producer)}
     if projections:
         result["path_dependency_projections"] = projections
+    if source_domain is not None:
+        result["complete_dependency_source_domain"] = source_domain
     return result
 
 
@@ -292,3 +308,4 @@ def native_inputs(producer, library_dir):
                          "symbol": abi["symbol"]}
     return {"build_report_sha256": sha(report_path), "modules": modules,
             "compiler_sha256": build["compiler_sha256"]}
+

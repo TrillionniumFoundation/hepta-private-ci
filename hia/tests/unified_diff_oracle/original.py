@@ -4,10 +4,16 @@ import subprocess
 from .common import BASE as COMMIT, CRATE_TREE
 
 def extract_original(context):
+    from file_update_oracle import dependency_domain
     OUT, REPO, REPORT, common = context.output, context.args.original_root.resolve(strict=True), context.report, context
     assert subprocess.check_output(['git', '-C', REPO, 'rev-parse', f'{COMMIT}:codex-rs/apply-patch']).decode().strip() == CRATE_TREE
-    for relative in ('codex-rs/Cargo.toml', 'codex-rs/Cargo.lock', 'codex-rs/apply-patch/Cargo.toml'):
-        assert subprocess.check_output(['git', '-C', REPO, 'show', f'{COMMIT}:{relative}']) == (context.repo / relative).read_bytes()
+    REPORT['dependency_domain'] = dependency_domain.admit(context.repo,
+        {relative: subprocess.check_output(['git', '-C', REPO, 'show', f'{COMMIT}:{relative}'])
+         for relative in dependency_domain.FILES}, context.args.dependency_domain)
+    if context.args.dependency_domain == dependency_domain.CURRENT:
+        assert subprocess.check_output(['git', '-C', REPO, 'rev-parse', 'HEAD']).decode().strip() == COMMIT, \
+            'the historical unified owner must use the exact aeb88 checkout'
+        REPORT['dependency_source_domain'] = dependency_domain.source_inputs(context.repo, COMMIT)
     root = OUT / 'original-source'
     root.mkdir()
     rows = []
@@ -65,3 +71,4 @@ def original_args(receipt, root, directory):
 
 def options(argv, name):
     return [argv[i + 1] for i, value in enumerate(argv) if value == name]
+

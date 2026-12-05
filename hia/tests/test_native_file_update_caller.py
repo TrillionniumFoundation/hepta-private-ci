@@ -13,6 +13,10 @@ import sys
 
 from file_update_oracle import cargo
 from file_update_oracle import corpus
+from file_update_oracle import dependency_domain
+from file_update_oracle import evidence
+from file_update_oracle import historical_dependencies
+from file_update_oracle import historical_owner
 from file_update_oracle import identity
 from file_update_oracle import wire
 
@@ -49,7 +53,8 @@ def verify(args, report):
     original_manifest = identity.snapshot(original, snapshot)
     report["original_inputs"] = original_manifest
     (output / "original-source-manifest.json").write_text(json.dumps(original_manifest, indent=2) + "\n")
-    producer = identity.producer_inputs(ROOT, snapshot, original_manifest)
+    producer = identity.producer_inputs(ROOT, snapshot, original_manifest,
+                                       dependency_domain=args.dependency_domain)
     report["producer"] = producer
     native_inputs = identity.native_inputs(ROOT, library)
     report["native_inputs"] = native_inputs
@@ -70,6 +75,20 @@ def verify(args, report):
         (output / (name + "-dependency-manifest.json")).write_text(json.dumps(receipt, indent=2) + "\n")
     binaries = cargo.build_drivers(rustc, snapshot, ROOT, SUPPORT / "driver.rs",
                                    default, native, env, commands, output)
+    historical = None
+    if args.dependency_domain == dependency_domain.CURRENT:
+        historical_target = args.historical_target_dir or output / "historical-target"
+        historical = historical_dependencies.capture(original, ROOT, rustc,
+            historical_target, output / "historical-dependencies", env)
+        binary, receipt = historical_owner.build(rustc, snapshot, ROOT, historical["graph"],
+            SUPPORT / "driver.rs", historical["environment"], commands,
+            output / "historical-owner", suite="file_update")
+        binaries["historical_original"] = binary
+        report["historical_dependency_domain"] = {"capture": historical["receipt"], "owner": receipt,
+            "capture_receipt_file": historical["receipt_file"],
+            "current_original_uses_current_dependencies": True,
+            "historical_original_uses_original_dependencies": True,
+            "complete_public_matrix_compared": False}
     report["original_tests"] = {"passed": 5, "skipped": 0,
         "scope": "The five unchanged file_update tests inside the complete original library test binary; not the entire crate suite."}
     binary_hashes = {name: identity.sha(path) for name, path in binaries.items()}
@@ -108,6 +127,21 @@ def verify(args, report):
                                       for filename in ("normalized.stdout", "normalized.stderr"))
                 item["matches"] &= (item["original"]["independent_file_state"] ==
                                     item["native"]["independent_file_state"])
+        if historical is not None:
+            item["historical_dependency_matches"] = False
+            if item["original"].get("valid") and item["historical_original"].get("valid"):
+                if case["precondition"]:
+                    item["historical_dependency_matches"] = (
+                        item["original"]["outcome"] == item["historical_original"]["outcome"] == "panic")
+                else:
+                    item["historical_dependency_matches"] = all(
+                        (directory / "original" / filename).read_bytes() ==
+                        (directory / "historical_original" / filename).read_bytes()
+                        for filename in ("normalized.stdout", "normalized.stderr"))
+                    item["historical_dependency_matches"] &= (
+                        item["original"]["independent_file_state"] ==
+                        item["historical_original"]["independent_file_state"])
+        item["retained_evidence"] = evidence.capture(directory)
         results.append(item)
         (observed / "report.json").write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n")
     report["actual"] = {
@@ -116,16 +150,33 @@ def verify(args, report):
         "separate_preconditions_observed": sum(r["matches"] and r["precondition"] for r in results),
         "mismatches": [r["case"] for r in results if not r["matches"]],
     }
+    report["retained_summary_evidence"] = evidence.files([
+        output / "cases.json", observed / "report.json", logs / "commands.json"])
     if report["actual"] != {"paired_process_inputs": 159, "semantic_comparisons_passed": 157,
                              "separate_preconditions_observed": 2, "mismatches": []}:
         raise RuntimeError("the complete original/native public result matrix did not pass")
+    if historical is not None:
+        historical_actual = {
+            "paired_process_inputs": len(results),
+            "semantic_comparisons_passed": sum(r["historical_dependency_matches"] and not r["precondition"] for r in results),
+            "separate_preconditions_observed": sum(r["historical_dependency_matches"] and r["precondition"] for r in results),
+            "mismatches": [r["case"] for r in results if not r["historical_dependency_matches"]],
+        }
+        report["historical_dependency_domain"]["actual"] = historical_actual
+        if historical_actual != {"paired_process_inputs": 159, "semantic_comparisons_passed": 157,
+                                 "separate_preconditions_observed": 2, "mismatches": []}:
+            raise RuntimeError("the complete original-lock/current-lock original owner matrix did not pass")
+        historical_dependencies.recheck(historical)
+        historical_owner.recheck(report["historical_dependency_domain"]["owner"])
+        report["historical_dependency_domain"]["complete_public_matrix_compared"] = True
     for name, path in binaries.items():
         if identity.sha(path) != binary_hashes[name]:
             raise RuntimeError("an executed binary changed during observation")
     cargo.verify_graph(default)
     cargo.verify_graph(native)
     identity.verify_sources(snapshot, original_manifest)
-    if identity.producer_inputs(ROOT, snapshot, original_manifest) != producer:
+    if identity.producer_inputs(ROOT, snapshot, original_manifest,
+                               dependency_domain=args.dependency_domain) != producer:
         raise RuntimeError("the actual producing source changed")
     if identity.native_inputs(ROOT, library) != native_inputs:
         raise RuntimeError("the actual native source/archive changed")
@@ -137,6 +188,10 @@ def verify(args, report):
     for relative, digest in report["test_inputs"].items():
         if identity.sha(ROOT / relative) != digest:
             raise RuntimeError("a harness input changed during the gate")
+    for item in results:
+        evidence.recheck(item["retained_evidence"])
+    evidence.recheck_files(report["retained_summary_evidence"])
+    report["complete_public_evidence_unchanged"] = True
     report["passed"] = True
 
 
@@ -147,6 +202,9 @@ def main():
     parser.add_argument("--rustc", required=True, type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--report", required=True, type=Path)
+    parser.add_argument("--dependency-domain", choices=dependency_domain.CHOICES,
+                        default=dependency_domain.ORIGINAL)
+    parser.add_argument("--historical-target-dir", type=Path)
     args = parser.parse_args()
     report_path = identity.outside(args.report, (ROOT, args.original_root.resolve()))
     if report_path.exists():
@@ -156,7 +214,7 @@ def main():
         "normalization": "Only exact supplied per-process fixture-root bytes and the emitted actual Rust Debug spelling are replaced in path/diagnostic fields; all raw streams and independent post-exit file state are retained.",
         "original_private_planner_transcripts_observed": False,
         "unsafe_abi_qualified_by_this_report": False,
-        "whole_product_qualification": False}
+        "whole_product_qualification": False, "dependency_domain": args.dependency_domain}
     try:
         verify(args, report)
     except Exception as error:
@@ -171,3 +229,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
