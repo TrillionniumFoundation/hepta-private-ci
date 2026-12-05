@@ -61,6 +61,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     fig.savefig(out / "original_price_reset.png", dpi=180)
     fig.savefig(out / "original_price_reset.svg")
+    svg = out / "original_price_reset.svg"
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
 
 
 if __name__ == "__main__":

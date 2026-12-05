@@ -33,4 +33,3 @@ The full-phase source packages three modules whose original hashes were independ
 The eight arms are plain_exact, plain_RK4, additive_native_RK4, price_conjugate_exact, plain_exact_short, plain_exact_even, tanh_tied_bias, and tanh_full_bias. Each planned seed used 128 Adam updates, batch size 192, and the historical PenDigits development split. Most arms have 2194 parameters; tanh_full_bias has 2230. All train through BP. The preflight budget gate must pass before training; actual CUDA availability is checked even earlier. The protocol hash is `8fcfd3eb6f2a2ffaa0f8a4d40f879e21c6d0c0ec75614069669dc76f1649e584`.
 
 These failures supplement the existing six-arm, 18-run negative results. They neither supersede those results nor provide an eight-arm accuracy result. The new reset-mixture identification study is a separate task and must preserve its own source, provider request, actual device verification, and result lineage.
-
