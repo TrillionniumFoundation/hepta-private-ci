@@ -22,14 +22,14 @@
       "produced_sha256": "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273"
     }
   ],
-  "build_report_sha256": "7738dfe4fca471c79bf8968a140c301e8181477026ac9f5fcae32ea2f885a65b",
-  "native_module_count": 39,
-  "current_opt_in_linked_kernel_count": 36,
+  "build_report_sha256": "4e609c2cba9de2d9e603a683ffaf00cbe9b40aec0295769fcfa4d97170b6671a",
+  "native_module_count": 40,
+  "current_opt_in_linked_kernel_count": 37,
   "retained_oracle_only_kernel_count": 3,
-  "borrowed_module_count": 37,
+  "borrowed_module_count": 38,
   "scalar_module_count": 2,
   "production_algorithm_group_count": null,
-  "module_count_scope": "39 configured modules, 36 opt-in links across eight build owners (9+7+3+8+1+1+6+1), 37 borrowed-buffer and two scalar profiles. Current installed CLI requires 33 symbols and remains pending; uuid_find, utf8_stream and inline_hidden_tag are library-only. Three modules remain oracle-only. These are build memberships, not product coverage.",
+  "module_count_scope": "40 configured modules, 37 opt-in links across eight build owners (9+8+3+7+2+1+6+1), 38 borrowed-buffer and two scalar profiles. Current installed CLI requires 34 symbols and remains pending; uuid_find, utf8_stream and inline_hidden_tag are library-only. Three modules remain oracle-only. These are build memberships, not product coverage.",
   "whole_codex_rewritten": false,
   "production_dispatch_migrated": false,
   "default_release_migrated": false,
@@ -39,83 +39,100 @@
   "legacy_source_retired": false,
   "legacy_retirement_ready": false,
   "opt_in_production_callers_verified": false,
-  "scope": "Fresh Linux x86-64 GNU native-selfhost 39-module build and ten raw ABI suites; complete original Rust helper and assistant differential observers; stream-parser public tests and strict Clippy. Qualified implementation is c5e39f6076089bdac824f0207d9a2db15bd719b8/tree3b386ac18e38033720f3e07438fb3c075e265bf4. Prior native38 full-caller failures and exact-source evidence remain separate; no complete workflow, product or default-release claim.",
+  "scope": "Published implementation f24dab2d7ac19b098087713863f4cf9a1802fb67, tree e2a386604a2b7061118ccdd879ecb1284b1e7793. Complete original output-text helper/default-token qualification passed on the frozen 13-file component increment; a separately extended full-native40 source build passed all eleven existing raw/profile suites. All 26 publication files and the complete 10,215-file producing tree were physically reconciled. These source-qualified component and build results do not qualify the complete current/historical workflow, installed CLI, product, platforms, performance or default release.",
   "module_roles": "hia/joint_module_roles.json",
   "current_qualification": {
-    "status": "native39_component_passed_full_callers_and_workflow_pending",
-    "qualification_revision": "c5e39f6076089bdac824f0207d9a2db15bd719b8",
-    "qualification_tree": "3b386ac18e38033720f3e07438fb3c075e265bf4",
-    "scope": "Fresh Linux x86-64 GNU native-selfhost 39-module build and ten raw ABI suites; complete original Rust helper and assistant differential observers; stream-parser public tests and strict Clippy. Qualified implementation is c5e39f6076089bdac824f0207d9a2db15bd719b8/tree3b386ac18e38033720f3e07438fb3c075e265bf4. Prior native38 full-caller failures and exact-source evidence remain separate; no complete workflow, product or default-release claim.",
+    "status": "native40_components_and_extended_profile_passed_complete_workflow_pending",
+    "qualification_revision": "f24dab2d7ac19b098087713863f4cf9a1802fb67",
+    "qualification_tree": "e2a386604a2b7061118ccdd879ecb1284b1e7793",
+    "scope": "Published implementation f24dab2d7ac19b098087713863f4cf9a1802fb67, tree e2a386604a2b7061118ccdd879ecb1284b1e7793. Complete original output-text helper/default-token qualification passed on the frozen 13-file component increment; a separately extended full-native40 source build passed all eleven existing raw/profile suites. All 26 publication files and the complete 10,215-file producing tree were physically reconciled. These source-qualified component and build results do not qualify the complete current/historical workflow, installed CLI, product, platforms, performance or default release.",
     "native_build_executed": true,
-    "compiler_generations_executed": true,
+    "compiler_generations_executed": [
+      "B1",
+      "B2",
+      "B3"
+    ],
     "compiler_fixed_point": true,
     "compiler_sha256": "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273",
-    "build_report_sha256": "7738dfe4fca471c79bf8968a140c301e8181477026ac9f5fcae32ea2f885a65b",
-    "toolchain_lock_sha256": "755a0e842c92f7bed81f77cc8a610c4a3648eb4899a33c89127aa8d9966cb869",
-    "new_source_module": "stream_text_helpers",
-    "kernel_source_revision": "c5e39f6076089bdac824f0207d9a2db15bd719b8",
-    "kernel_source_git_blob": "8e7153941770317e4a05ba2cea46ba6cc67ac63b",
-    "kernel_source_sha256": "716545f02d5e68e86fadd56442c2ca8285d07198c86182b29d703ec3cf3ffce9",
+    "build_report_sha256": "4e609c2cba9de2d9e603a683ffaf00cbe9b40aec0295769fcfa4d97170b6671a",
+    "toolchain_lock_sha256": "bf00f720ecc6457d4b0583354d42a31a4aee48b4ef7facc7c2606d223f78a24e",
+    "new_source_module": "output_text_helpers",
+    "kernel_source_revision": "f24dab2d7ac19b098087713863f4cf9a1802fb67",
+    "kernel_source_git_blob": "08617fe4dde98dd7c0ee59b36e8e5430acaad417",
+    "kernel_source_sha256": "4ce1c6f9608a0c10fe55a4b06caebc960d8965e2d9590429b1e2f5f183a0007d",
     "raw_abi_harness_executed": true,
-    "raw_abi_suites": 10,
-    "executed_raw_native_calls": 5140,
-    "helper_raw_native_calls": 944,
-    "helper_original_public_calls": 526,
-    "helper_complete_input_texts": 170,
-    "helper_original_is_empty_cases": 16,
-    "assistant_raw_native_calls": 1016,
-    "assistant_original_public_calls": 916,
-    "assistant_observed_child_calls": 1433,
+    "existing_raw_abi_suites": 11,
+    "executed_raw_native_calls": null,
+    "helper_raw_native_calls": 1224,
+    "helper_original_public_calls": 1547,
+    "helper_original_observations": 1037,
+    "helper_original_output_bytes": 39986746,
+    "helper_original_output_sha256": "1f87b86b3039667bad5554e90b2b0abf104c51b5ba3ec15500c2e4b6262f0c0e",
     "original_behavior_equal": true,
-    "child_call_trace_equal": true,
-    "original_behavior_scope": "526 complete-helper calls and 916 assistant public calls; ordered child traces are separately observed for the assistant oracle.",
-    "native_owner_tests_passed": 100,
-    "default_owner_tests_passed": 74,
+    "original_behavior_scope": "Complete original/default and actual native output-text helper owners; 1,547 public calls and 1,037 observations, byte-exact complete output.",
+    "native_owner_tests_passed": 332,
+    "default_owner_tests_passed": 328,
     "owner_tests_skipped": 0,
-    "owner_tests_scope": "Complete codex-utils-stream-parser crate using original just test commands; native/default selections overlap.",
+    "owner_tests_scope": "Complete output-truncation, protocol and context-fragments original just test selection; feature selections overlap.",
     "strict_clippy_both_features_passed": true,
+    "original_fix_and_fmt_both_features_passed": true,
     "component_campaign": {
-      "path": "native39-component-gates-v2/RESULT.json",
-      "bytes": 22361,
-      "sha256": "30ac5ecf8e48e89cb27834a6a6ff2a0099a7e205d4828ef7dbf651cca71e4d23",
+      "path": "native40-owner-gates-v4/RESULT.json",
+      "bytes": 16800,
+      "sha256": "65a044ea33c327d336b4317438a9cc41bd6643e2f64233bc03455428adf94a01",
       "passed": true,
-      "steps": 19,
-      "elapsed_seconds": 40.653293774987105,
-      "source_unchanged": true
+      "steps": 9,
+      "elapsed_seconds": 1247.4638740648516,
+      "original_budget_seconds": 3600,
+      "source_unchanged": true,
+      "source_inventory_sha256": "6f6d5fcd887cbbcf24b85059f877b70356bbefb38afeb51c65ad41514f06af4b",
+      "qualified_source_files": 13,
+      "scope": "Frozen component increment; full40 harness/profile extensions were separately built and checked."
     },
-    "first_build_failure": {
-      "path": "native39-build-v1/RESULT.json",
-      "bytes": 411,
-      "sha256": "38de56bad9bc262fa150e7bf091952dfc84c7fad1d1cbea979eeb454ee959d65",
-      "returncode": 1,
-      "reason": "The original compiler rejected checked arithmetic in decision() without effects(trap). The effect declaration was corrected; the first failed build output remains separate from the fresh successful build."
+    "extended_profile_campaign": {
+      "path": "native40-integration-raw-v1/RESULT.json",
+      "bytes": 27111,
+      "sha256": "4c97bfee4a4809afbd7020346b34d31988edb26a71031150a9d536d4574cca4e",
+      "passed": true,
+      "existing_raw_suites": 11,
+      "normal_native_build": true,
+      "source_tree": "e2a386604a2b7061118ccdd879ecb1284b1e7793"
     },
-    "launch_reconciliation": {
-      "unknown_job_id": "1a245c5d9c8-e37d-f0c6",
-      "authoritative_remote_lookup": "original process_status reached ROG and returned FileNotFoundError for the original private job directory",
-      "replacement_job_id": "1a245cfd352-e37d-f18b",
-      "fresh_output_directory": "native39-component-gates-v2",
-      "no_uncertain_execution_replayed": true
+    "public_report": {
+      "bytes": 2577504,
+      "path": "native40-owner-gates-v4/output-text-helpers.json",
+      "sha256": "6d022dc63c0e40b90aaf5dd355dbf56e9bea5c09422ea46803f486cb094f58ee"
     },
+    "public_summary": {
+      "bytes": 2147,
+      "sha256": "ffe68f2fcc089508c553eed354ff1e132dccaa802e07f100fa56920e634e2448",
+      "path": "native40-publication-readback-v1/PUBLIC_SUMMARY.json"
+    },
+    "default_production_token_count": 1134,
+    "default_production_tokens_sha256": "f5f8359e2a3c4a7cff243662990a5ab3d8bea9152a5ecd9b0ead96848c3d432b",
+    "allocation_failure_timing_qualified": false,
     "public_library_owner_verified_locally": true,
     "current_tree_qualified": false,
     "documentation_successor_exact_head_qualified": false,
     "complete_current_workflow_passed": false,
     "historical_exact17_job_passed_this_run": false,
     "installed_cli_qualified": false,
-    "installed_cli_required_symbols": 33,
+    "installed_cli_required_symbols": 34,
     "installed_cli_reachability_claimed": false,
     "mandatory_owner_baselines": [
       "original",
       "native16",
-      "native39"
+      "native40"
     ],
     "mandatory_predecessor16_gate_executed": false,
     "network_owner_workflow_baselines": [
       "original",
-      "native39"
+      "native40"
     ],
     "per_job_budget_minutes": 60,
+    "workflow_steps": 124,
+    "workflow_run_blocks": 118,
+    "workflow_validation_blocks": 116,
     "performance_qualified": false,
     "complete_independent_artifact_custody": false,
     "whole_codex_rewritten": false,
@@ -125,129 +142,302 @@
     "legacy_source_retired": false,
     "retirement_requirements_satisfied": false,
     "build_report_payload_independently_read": true,
-    "current_build_artifact_custody_sha256": "a0e50bfc952fef04dd30fa78c058b8ae6a70544ad374caea2d2ec4f00a356602",
+    "current_build_artifact_custody_sha256": "6cd1db01f90f2e2b0a2c21b5b6125ed5f4214ed87758e3ec73e2deb6625a890b",
     "current_build_artifact_custody": {
-      "path": "publication-native39-code/BUILD_CUSTODY.json",
-      "bytes": 80234,
-      "verified_inputs": 352,
-      "source_modules": 39,
-      "namespaced_artifacts": 117,
+      "path": "native40-publication-readback-v1/RESULT.json",
+      "bytes": 65439,
+      "verified_inputs": 328,
+      "source_modules": 40,
       "compiler_images": 3,
       "opt_in_link_owners": 8,
-      "opt_in_links": 36
+      "opt_in_links": 37,
+      "owners": [
+        {
+          "bytes": 668,
+          "modules": [
+            "seek_sequence",
+            "source_file",
+            "file_update",
+            "parser",
+            "patch_effects",
+            "unified_diff",
+            "patch_summary",
+            "patch_application",
+            "patch_standalone"
+          ],
+          "path": "codex-rs/apply-patch/build.rs",
+          "sha256": "549d1e3a34c33021552ab5932c9a397cd7f5de9b194cb7fff0634e7355b1caa5"
+        },
+        {
+          "bytes": 322,
+          "modules": [
+            "utf8_prefix",
+            "metric_tag",
+            "markdown_location",
+            "ascii_json_fragment",
+            "truncate",
+            "token_budget",
+            "output_lines",
+            "uuid_find"
+          ],
+          "path": "codex-rs/utils/string/build.rs",
+          "sha256": "54f0564dafa58f20e6ee012ab74f8146e2488c17c94276a5c5f78838273903a7"
+        },
+        {
+          "bytes": 162,
+          "modules": [
+            "template_parse",
+            "template_render",
+            "template_index"
+          ],
+          "path": "codex-rs/utils/template/build.rs",
+          "sha256": "cc89403cc1e890ec574fff222ab79498753c095f7b41658af6a2ffa26643484f"
+        },
+        {
+          "bytes": 301,
+          "modules": [
+            "prefix_match",
+            "prefix_admission",
+            "policy_summary",
+            "network_domains",
+            "allowed_prefixes",
+            "command_dispatch",
+            "network_host"
+          ],
+          "path": "codex-rs/execpolicy/build.rs",
+          "sha256": "adc1a1911a74d09df3e2eef5f4b4c140d55204695b79fd7924befed39b49d423"
+        },
+        {
+          "bytes": 135,
+          "modules": [
+            "output_item_budget",
+            "output_text_helpers"
+          ],
+          "path": "codex-rs/utils/output-truncation/build.rs",
+          "sha256": "d7c5a3e0be96ae7107fe5dbde6cf19a479240efecf46d7a94c7ea9a422b2c973"
+        },
+        {
+          "bytes": 95,
+          "modules": [
+            "format_env_display"
+          ],
+          "path": "codex-rs/utils/cli/build.rs",
+          "sha256": "888e3b954e41387d246761db73db835876e6acbe41d08cfa2a22929fb2fffbb6"
+        },
+        {
+          "bytes": 285,
+          "modules": [
+            "assistant_text",
+            "stream_text_helpers",
+            "citation_stream_parser",
+            "proposed_plan_parser",
+            "utf8_stream",
+            "inline_hidden_tag"
+          ],
+          "path": "codex-rs/utils/stream-parser/build.rs",
+          "sha256": "2893bd5834095ee9f4d45c4373f1b9cd4e7e4e05837d7e53c667f65368c0ae19"
+        },
+        {
+          "bytes": 88,
+          "modules": [
+            "fuzzy_match"
+          ],
+          "path": "codex-rs/utils/fuzzy-match/build.rs",
+          "sha256": "ae1dfc3fad479c926a0d3ecccbdc4cc7d7d6bb128444167d6c96aa27577ab96a"
+        }
+      ],
+      "source_tree": "e2a386604a2b7061118ccdd879ecb1284b1e7793"
     },
     "raw_abi_reports": [
       {
+        "bytes": 354213,
+        "counts": null,
         "module": "output_lines",
-        "sha256": "fd0f5d38653fd6fbccf4ee0644119247eef626fe9411fca5b07d1d9850e7e40f",
-        "native_calls": 309,
-        "public_calls": null,
+        "native_calls": null,
         "observed_child_calls": null,
-        "original_behavior_equal": null
+        "original_behavior_equal": null,
+        "public_calls": null,
+        "sha256": "fd321d810d0a0f339877bd5562a5b23630ac0766975693f96deb1accbe5ed363"
       },
       {
+        "bytes": 210736,
+        "counts": null,
         "module": "output_item_budget",
-        "sha256": "b747be25fd9e3578e50af4bb8cc71c2f0ffe1b5d62a71c0e22783222422da768",
-        "native_calls": 143,
-        "public_calls": null,
+        "native_calls": null,
         "observed_child_calls": null,
-        "original_behavior_equal": null
+        "original_behavior_equal": null,
+        "public_calls": null,
+        "sha256": "81c1e17a6164723a2628d55a5615cf1ed6415b4c9f971c8035bf6c49c094418b"
       },
       {
+        "bytes": 360769,
+        "counts": null,
         "module": "format_env_display",
-        "sha256": "621920c16d323f9d9253c117df2981e73d468411144852a7d26e4b8bf24dae68",
-        "native_calls": 231,
-        "public_calls": null,
+        "native_calls": null,
         "observed_child_calls": null,
-        "original_behavior_equal": null
+        "original_behavior_equal": null,
+        "public_calls": null,
+        "sha256": "fc22332c68a31fb9380e311adf17b6a704f6dca54d2554c1db415ac3a328267e"
       },
       {
+        "bytes": 782951,
+        "counts": null,
         "module": "citation_stream_parser",
-        "sha256": "1b4386e34eb8d577711807978f5d08fd8b0b2d89b4b9ed5f889c15f2829cca76",
-        "native_calls": 742,
-        "public_calls": null,
+        "native_calls": null,
         "observed_child_calls": null,
-        "original_behavior_equal": null
+        "original_behavior_equal": null,
+        "public_calls": null,
+        "sha256": "d137ad901a38b799d180babe1ff0e61f36875227baa841a6097fcb03f59b5611"
       },
       {
+        "bytes": 752880,
+        "counts": null,
         "module": "proposed_plan_parser",
-        "sha256": "ecc42a727bef5a4c3bd9e0198484013d91a4595af48cf39299c21a4ca7bb32ff",
-        "native_calls": 713,
-        "public_calls": null,
+        "native_calls": null,
         "observed_child_calls": null,
-        "original_behavior_equal": null
+        "original_behavior_equal": null,
+        "public_calls": null,
+        "sha256": "845446b6caaa101f5bfc20545ab95a86c2f69178feaad1e11efe2076aa9ff570"
       },
       {
+        "bytes": 304680,
+        "counts": null,
         "module": "fuzzy_match",
-        "sha256": "478aa3731975658eec4f984f8f802486d1acf0a94767fd202248449fc8e50dd5",
-        "native_calls": 242,
-        "public_calls": null,
+        "native_calls": null,
         "observed_child_calls": null,
-        "original_behavior_equal": null
+        "original_behavior_equal": null,
+        "public_calls": null,
+        "sha256": "d5f7637cdb2f0087cbf78ce481b222f4202c84c5d30a16eeadc7842ca1dac3af"
       },
       {
+        "bytes": 87347,
+        "counts": null,
         "module": "utf8_stream",
-        "sha256": "b99c60d3e3017a3ac678f33e170504b2283d5273b6578c294bcb03d60a2980ff",
         "native_calls": 200,
-        "public_calls": null,
         "observed_child_calls": null,
-        "original_behavior_equal": null
+        "original_behavior_equal": null,
+        "public_calls": null,
+        "sha256": "8a899110703fcf3edb2e7d2829a68b2b49d7bcbac20fe8ce9e776ae066736620"
       },
       {
+        "bytes": 140272,
+        "counts": null,
         "module": "inline_hidden_tag",
-        "sha256": "250262ff42abca2efbdffcceab4e4c0a033f2559ab0c5431af3c2e1bd4b368a0",
         "native_calls": 600,
+        "observed_child_calls": null,
+        "original_behavior_equal": null,
         "public_calls": null,
-        "observed_child_calls": null,
-        "original_behavior_equal": null
+        "sha256": "bc22e2c980cd02dce7314b4931ca9a0008fb1d651f2824883fa2df2951a85439"
       },
       {
+        "bytes": 401951,
+        "counts": null,
         "module": "assistant_text",
-        "sha256": "e7d65883743a080da0fc80555ecc684b338eeaf55c5329389fa3d97778d59dfa",
         "native_calls": 1016,
-        "public_calls": 916,
         "observed_child_calls": 1433,
-        "original_behavior_equal": true
+        "original_behavior_equal": true,
+        "public_calls": 916,
+        "sha256": "4121423644ed7aeb929a9c923f3331e68b54312322f2abc1b0bac4604b74a96a"
       },
       {
+        "bytes": 373901,
+        "counts": null,
         "module": "stream_text_helpers",
-        "sha256": "c33ad7f8646e7b910ef53e6344caa9b23f976fa107452262093584a5e361bf80",
         "native_calls": 944,
-        "public_calls": 526,
         "observed_child_calls": null,
-        "original_behavior_equal": true
+        "original_behavior_equal": true,
+        "public_calls": 526,
+        "sha256": "278bdf6dd024ff1c38243777a34bcd9881a3fd6505f0ef4ab42f89fefdf3ee96"
+      },
+      {
+        "bytes": 58987,
+        "counts": {
+          "calls": 13501,
+          "concurrent": 448,
+          "enumerated": 9310,
+          "large": 7,
+          "literal": 48,
+          "malformed-control": 1080,
+          "malformed-utf8": 1136,
+          "output-boundary": 140,
+          "random": 1049,
+          "returned_error": 2334,
+          "returned_success": 11167,
+          "revalidated-run": 5,
+          "unicode": 278
+        },
+        "module": "network_host",
+        "native_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null,
+        "public_calls": null,
+        "sha256": "4d3bf7dd6447e63425e37b78b474561e7c32285f4b5f7f7eb68bf54a7ea2e498"
       }
     ],
-    "prior_native38_original_caller_campaign": {
-      "qualification_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
-      "qualification_tree": "2e5e97a6596fc2c3b553150d45861a84b4008cb2",
-      "path": "native38-original-callers-v1/RESULT.json",
-      "sha256": "01b213c5df7120623c070e09ee33564b3e5d6a6c70e61f356ae65fd44a8a9155",
-      "passed": false,
-      "all_selected_steps_executed": true,
-      "steps": 24,
-      "passed_steps": 23,
-      "source_unchanged": true,
-      "elapsed_seconds": 3114.0011508949683,
-      "original_budget_seconds": 3600,
-      "failed_step": {
-        "index": 15,
-        "name": "Test full Codex owners with HIA enabled",
-        "returncode": 100,
-        "run": 4473,
-        "passed": 4469,
-        "failed": 3,
-        "timed_out": 1,
-        "skipped": 6,
-        "original_timeouts_unchanged": true
+    "source_physical_reconciliation": {
+      "path": "publication-native40-code-reconciliation-v1/RESULT.json",
+      "bytes": 1099,
+      "sha256": "ec3e7e09d8b804d93523effa6f9066af3c8422c80b2e95e39b10deba9b2100af",
+      "tracked_physical_files": 10215,
+      "published_files": 26,
+      "all_bytes_and_modes_equal": true,
+      "clean": true
+    },
+    "failed_attempts_retained": [
+      {
+        "attempt": "native40-owner-gates-v1",
+        "reason": "Complete owner Cargo dependency capture was ambiguous."
       },
-      "installed_cli_passed": true,
-      "installed_cli_required_symbols": 32,
-      "failure_observations": [
-        "Three original status path assertions differ when the temporary directory is below the user's home: absolute path versus home abbreviation.",
-        "The original queue override test waits for a daemon probe after CLI initialization fails. A separate actual installed CLI diagnosis observed exit 1, zero probes and SQLite code 778 I/O error on /tmp; production and test sources were unchanged."
+      {
+        "attempt": "native40-owner-gates-v2",
+        "reason": "Captured dependency metadata and library did not belong to the same Cargo unit."
+      },
+      {
+        "attempt": "native40-owner-gates-v3",
+        "reason": "Original and native aliases shared an output directory and one artifact was overwritten."
+      },
+      {
+        "attempt": "publication-native40-code-v1",
+        "reason": "Local Git author was absent; commit failed with no HEAD change."
+      },
+      {
+        "attempt": "publication-native40-code-v2",
+        "job_id": "1a246581259-e37d-fc3a",
+        "reason": "Authoritative effect_unknown after child exit zero and stdout drain timeout. No replay occurred; a separate complete physical source reconciliation established concrete effects.",
+        "original_job_success_claimed": false
+      }
+    ],
+    "prior_native39_original_workflow": {
+      "source_revision": "9d39adc19706a8aa8c35ee578d4d7c65f972e740",
+      "source_tree": "b220706c9d15df7e3db22b7db5f8fcfc012c7779",
+      "path": "native39-original-workflow-v1/RESULT.json",
+      "bytes": 249578,
+      "sha256": "143f5f491e20cc7001ec45ca5f9e21501fd53ee83c20ab6abf8b79366969fc50",
+      "passed": false,
+      "elapsed_seconds": 3471.153,
+      "original_budget_seconds": 3600,
+      "total_workflow_steps": 123,
+      "validation_blocks": 115,
+      "validation_blocks_executed": 112,
+      "failed_steps": [
+        33,
+        85,
+        86,
+        92,
+        115
       ],
-      "current_native39_qualification": false
+      "required_conditions_preserved": true,
+      "complete_cli_arg0_tui": {
+        "passed": 4473,
+        "failed": 0,
+        "original_skips": 6
+      },
+      "failures": [
+        "Parser and file-update caller scripts rejected lexical symlink workspace paths relative to a resolved physical root.",
+        "Effects and unified-diff original dependency checks rejected genuine current Cargo.toml/Cargo.lock changes; a distinct current dependency qualification is required, preserving exact old declarations.",
+        "Original Core exec-policy initialization hit unchanged timeouts. Actual startup-binary tracing separately found 49.531266 seconds in 34 completed fsync calls before the original 60-second deadline; that observation does not qualify a replacement storage domain."
+      ],
+      "success_not_transferred_to_current_native40": true
     }
   },
   "source_owner_histories": {
@@ -307,7 +497,7 @@
     "Keep exact74d1 v8 renderer evidence separate from current v9 evidence; retain original owner histories and earlier failing CI runs.",
     "This three-document successor has no new exact-head CI result; the recorded qualification belongs only to revision 48324e2e75f2ebf46540e8db667b3f33fc7b3a7c."
   ],
-  "qualification_revision": "c5e39f6076089bdac824f0207d9a2db15bd719b8",
+  "qualification_revision": "f24dab2d7ac19b098087713863f4cf9a1802fb67",
   "build_report_payload_independently_read": true,
   "platform_qualified": false,
   "full_independent_artifact_qualified": false,
@@ -605,16 +795,17 @@
     "retirement_authorized": false
   },
   "pending_gates_context": {
-    "scope": "Historical pending arrays and previous source records retain their exact source contexts. Current native39 work is in current_pending_gates and current_qualification.",
+    "scope": "Historical pending arrays and previous source records retain their exact source contexts. Current native40 work is in current_pending_gates and current_qualification.",
     "historical_qualification_revision": "48324e2e75f2ebf46540e8db667b3f33fc7b3a7c",
     "current_increment_gates": "See current_pending_gates and current_qualification. Historical passes, report hashes and module counts are not transferred."
   },
   "current_pending_gates": [
-    "Complete the original native39 workflow and separately checked-out exact74d1 historical job within their unchanged 60-minute budgets.",
-    "Resolve the retained native38 CLI/TUI environment failures and run the complete current original caller/installed scripts; the native39 installed CLI gate requires 33 symbols.",
-    "Complete the mandatory original/native16/current network owner gate; the two-baseline current workflow does not replace it.",
+    "Complete the original full-native40 workflow and separately checked-out exact74d1 historical job within their unchanged 60-minute budgets; the extended current workflow contains 124 steps, 118 run blocks and 116 validation blocks.",
+    "Close the retained native39 original-workflow failures: physical producer path resolution, complete original versus current Cargo dependency domains, and actual original Core policy initialization within its unchanged timeouts. Requalify the whole successor; do not splice earlier partial passes.",
+    "Run the complete current original caller and installed scripts; the native40 installed CLI gate requires 34 symbols and has not yet passed.",
+    "Complete the mandatory original/native16/current network owner gate with independently verified predecessor custody. The two-baseline workflow does not replace it.",
     "Qualify required platforms and app/exec host combinations, complete product/workspace behavior, integrated performance and the default release.",
-    "Complete exact-source workflow artifact custody and retire a superseded implementation only after its replacement and required consumers pass."
+    "Complete exact-source workflow artifact custody. Retire a superseded implementation only after its replacement and required consumers pass."
   ],
   "previous_source_increment": {
     "source_revision": "00a7d0f06fe62fa513ce6e4c4f80212e488e9e0b",
@@ -1093,117 +1284,278 @@
     "qualification_transferred_to_current36": false
   },
   "local_component_evidence": {
-    "host": "rog",
-    "directory": "/home/qian-qi/hia-rewrite-20261205-2c241863-codex",
+    "host": "ai395",
+    "directory": "/home/qq/hia-rewrite-20261205-2c241863-codex",
     "build_report": {
-      "path": "native39-stream-helpers-v2/build.json",
-      "bytes": 313299,
-      "sha256": "7738dfe4fca471c79bf8968a140c301e8181477026ac9f5fcae32ea2f885a65b"
+      "path": "native40-integration-native-v1/build.json",
+      "bytes": 318412,
+      "sha256": "4e609c2cba9de2d9e603a683ffaf00cbe9b40aec0295769fcfa4d97170b6671a"
     },
     "execution": {
-      "path": "native39-component-gates-v2/RESULT.json",
-      "bytes": 22361,
-      "sha256": "30ac5ecf8e48e89cb27834a6a6ff2a0099a7e205d4828ef7dbf651cca71e4d23",
+      "path": "native40-owner-gates-v4/RESULT.json",
+      "bytes": 16800,
+      "sha256": "65a044ea33c327d336b4317438a9cc41bd6643e2f64233bc03455428adf94a01",
       "passed": true,
-      "steps": 19,
-      "elapsed_seconds": 40.653293774987105,
-      "source_unchanged": true
+      "steps": 9,
+      "elapsed_seconds": 1247.4638740648516,
+      "original_budget_seconds": 3600,
+      "source_unchanged": true,
+      "source_inventory_sha256": "6f6d5fcd887cbbcf24b85059f877b70356bbefb38afeb51c65ad41514f06af4b",
+      "qualified_source_files": 13,
+      "scope": "Frozen component increment; full40 harness/profile extensions were separately built and checked."
     },
-    "source_commit": "c5e39f6076089bdac824f0207d9a2db15bd719b8",
-    "source_tree": "3b386ac18e38033720f3e07438fb3c075e265bf4",
+    "extended_profile_execution": {
+      "path": "native40-integration-raw-v1/RESULT.json",
+      "bytes": 27111,
+      "sha256": "4c97bfee4a4809afbd7020346b34d31988edb26a71031150a9d536d4574cca4e",
+      "passed": true,
+      "existing_raw_suites": 11,
+      "normal_native_build": true,
+      "source_tree": "e2a386604a2b7061118ccdd879ecb1284b1e7793"
+    },
+    "source_commit": "f24dab2d7ac19b098087713863f4cf9a1802fb67",
+    "source_tree": "e2a386604a2b7061118ccdd879ecb1284b1e7793",
     "build_artifact_custody": {
-      "path": "publication-native39-code/BUILD_CUSTODY.json",
-      "bytes": 80234,
-      "verified_inputs": 352,
-      "source_modules": 39,
-      "namespaced_artifacts": 117,
+      "path": "native40-publication-readback-v1/RESULT.json",
+      "bytes": 65439,
+      "verified_inputs": 328,
+      "source_modules": 40,
       "compiler_images": 3,
       "opt_in_link_owners": 8,
-      "opt_in_links": 36
+      "opt_in_links": 37,
+      "owners": [
+        {
+          "bytes": 668,
+          "modules": [
+            "seek_sequence",
+            "source_file",
+            "file_update",
+            "parser",
+            "patch_effects",
+            "unified_diff",
+            "patch_summary",
+            "patch_application",
+            "patch_standalone"
+          ],
+          "path": "codex-rs/apply-patch/build.rs",
+          "sha256": "549d1e3a34c33021552ab5932c9a397cd7f5de9b194cb7fff0634e7355b1caa5"
+        },
+        {
+          "bytes": 322,
+          "modules": [
+            "utf8_prefix",
+            "metric_tag",
+            "markdown_location",
+            "ascii_json_fragment",
+            "truncate",
+            "token_budget",
+            "output_lines",
+            "uuid_find"
+          ],
+          "path": "codex-rs/utils/string/build.rs",
+          "sha256": "54f0564dafa58f20e6ee012ab74f8146e2488c17c94276a5c5f78838273903a7"
+        },
+        {
+          "bytes": 162,
+          "modules": [
+            "template_parse",
+            "template_render",
+            "template_index"
+          ],
+          "path": "codex-rs/utils/template/build.rs",
+          "sha256": "cc89403cc1e890ec574fff222ab79498753c095f7b41658af6a2ffa26643484f"
+        },
+        {
+          "bytes": 301,
+          "modules": [
+            "prefix_match",
+            "prefix_admission",
+            "policy_summary",
+            "network_domains",
+            "allowed_prefixes",
+            "command_dispatch",
+            "network_host"
+          ],
+          "path": "codex-rs/execpolicy/build.rs",
+          "sha256": "adc1a1911a74d09df3e2eef5f4b4c140d55204695b79fd7924befed39b49d423"
+        },
+        {
+          "bytes": 135,
+          "modules": [
+            "output_item_budget",
+            "output_text_helpers"
+          ],
+          "path": "codex-rs/utils/output-truncation/build.rs",
+          "sha256": "d7c5a3e0be96ae7107fe5dbde6cf19a479240efecf46d7a94c7ea9a422b2c973"
+        },
+        {
+          "bytes": 95,
+          "modules": [
+            "format_env_display"
+          ],
+          "path": "codex-rs/utils/cli/build.rs",
+          "sha256": "888e3b954e41387d246761db73db835876e6acbe41d08cfa2a22929fb2fffbb6"
+        },
+        {
+          "bytes": 285,
+          "modules": [
+            "assistant_text",
+            "stream_text_helpers",
+            "citation_stream_parser",
+            "proposed_plan_parser",
+            "utf8_stream",
+            "inline_hidden_tag"
+          ],
+          "path": "codex-rs/utils/stream-parser/build.rs",
+          "sha256": "2893bd5834095ee9f4d45c4373f1b9cd4e7e4e05837d7e53c667f65368c0ae19"
+        },
+        {
+          "bytes": 88,
+          "modules": [
+            "fuzzy_match"
+          ],
+          "path": "codex-rs/utils/fuzzy-match/build.rs",
+          "sha256": "ae1dfc3fad479c926a0d3ecccbdc4cc7d7d6bb128444167d6c96aa27577ab96a"
+        }
+      ],
+      "source_tree": "e2a386604a2b7061118ccdd879ecb1284b1e7793"
     },
-    "current_build_artifact_custody_sha256": "a0e50bfc952fef04dd30fa78c058b8ae6a70544ad374caea2d2ec4f00a356602",
+    "current_build_artifact_custody_sha256": "6cd1db01f90f2e2b0a2c21b5b6125ed5f4214ed87758e3ec73e2deb6625a890b",
     "raw_reports": [
       {
+        "bytes": 354213,
+        "counts": null,
         "module": "output_lines",
-        "sha256": "fd0f5d38653fd6fbccf4ee0644119247eef626fe9411fca5b07d1d9850e7e40f",
-        "native_calls": 309,
-        "public_calls": null,
+        "native_calls": null,
         "observed_child_calls": null,
-        "original_behavior_equal": null
+        "original_behavior_equal": null,
+        "public_calls": null,
+        "sha256": "fd321d810d0a0f339877bd5562a5b23630ac0766975693f96deb1accbe5ed363"
       },
       {
+        "bytes": 210736,
+        "counts": null,
         "module": "output_item_budget",
-        "sha256": "b747be25fd9e3578e50af4bb8cc71c2f0ffe1b5d62a71c0e22783222422da768",
-        "native_calls": 143,
-        "public_calls": null,
+        "native_calls": null,
         "observed_child_calls": null,
-        "original_behavior_equal": null
+        "original_behavior_equal": null,
+        "public_calls": null,
+        "sha256": "81c1e17a6164723a2628d55a5615cf1ed6415b4c9f971c8035bf6c49c094418b"
       },
       {
+        "bytes": 360769,
+        "counts": null,
         "module": "format_env_display",
-        "sha256": "621920c16d323f9d9253c117df2981e73d468411144852a7d26e4b8bf24dae68",
-        "native_calls": 231,
-        "public_calls": null,
+        "native_calls": null,
         "observed_child_calls": null,
-        "original_behavior_equal": null
+        "original_behavior_equal": null,
+        "public_calls": null,
+        "sha256": "fc22332c68a31fb9380e311adf17b6a704f6dca54d2554c1db415ac3a328267e"
       },
       {
+        "bytes": 782951,
+        "counts": null,
         "module": "citation_stream_parser",
-        "sha256": "1b4386e34eb8d577711807978f5d08fd8b0b2d89b4b9ed5f889c15f2829cca76",
-        "native_calls": 742,
-        "public_calls": null,
+        "native_calls": null,
         "observed_child_calls": null,
-        "original_behavior_equal": null
+        "original_behavior_equal": null,
+        "public_calls": null,
+        "sha256": "d137ad901a38b799d180babe1ff0e61f36875227baa841a6097fcb03f59b5611"
       },
       {
+        "bytes": 752880,
+        "counts": null,
         "module": "proposed_plan_parser",
-        "sha256": "ecc42a727bef5a4c3bd9e0198484013d91a4595af48cf39299c21a4ca7bb32ff",
-        "native_calls": 713,
-        "public_calls": null,
+        "native_calls": null,
         "observed_child_calls": null,
-        "original_behavior_equal": null
+        "original_behavior_equal": null,
+        "public_calls": null,
+        "sha256": "845446b6caaa101f5bfc20545ab95a86c2f69178feaad1e11efe2076aa9ff570"
       },
       {
+        "bytes": 304680,
+        "counts": null,
         "module": "fuzzy_match",
-        "sha256": "478aa3731975658eec4f984f8f802486d1acf0a94767fd202248449fc8e50dd5",
-        "native_calls": 242,
-        "public_calls": null,
+        "native_calls": null,
         "observed_child_calls": null,
-        "original_behavior_equal": null
+        "original_behavior_equal": null,
+        "public_calls": null,
+        "sha256": "d5f7637cdb2f0087cbf78ce481b222f4202c84c5d30a16eeadc7842ca1dac3af"
       },
       {
+        "bytes": 87347,
+        "counts": null,
         "module": "utf8_stream",
-        "sha256": "b99c60d3e3017a3ac678f33e170504b2283d5273b6578c294bcb03d60a2980ff",
         "native_calls": 200,
-        "public_calls": null,
         "observed_child_calls": null,
-        "original_behavior_equal": null
+        "original_behavior_equal": null,
+        "public_calls": null,
+        "sha256": "8a899110703fcf3edb2e7d2829a68b2b49d7bcbac20fe8ce9e776ae066736620"
       },
       {
+        "bytes": 140272,
+        "counts": null,
         "module": "inline_hidden_tag",
-        "sha256": "250262ff42abca2efbdffcceab4e4c0a033f2559ab0c5431af3c2e1bd4b368a0",
         "native_calls": 600,
+        "observed_child_calls": null,
+        "original_behavior_equal": null,
         "public_calls": null,
-        "observed_child_calls": null,
-        "original_behavior_equal": null
+        "sha256": "bc22e2c980cd02dce7314b4931ca9a0008fb1d651f2824883fa2df2951a85439"
       },
       {
+        "bytes": 401951,
+        "counts": null,
         "module": "assistant_text",
-        "sha256": "e7d65883743a080da0fc80555ecc684b338eeaf55c5329389fa3d97778d59dfa",
         "native_calls": 1016,
-        "public_calls": 916,
         "observed_child_calls": 1433,
-        "original_behavior_equal": true
+        "original_behavior_equal": true,
+        "public_calls": 916,
+        "sha256": "4121423644ed7aeb929a9c923f3331e68b54312322f2abc1b0bac4604b74a96a"
       },
       {
+        "bytes": 373901,
+        "counts": null,
         "module": "stream_text_helpers",
-        "sha256": "c33ad7f8646e7b910ef53e6344caa9b23f976fa107452262093584a5e361bf80",
         "native_calls": 944,
-        "public_calls": 526,
         "observed_child_calls": null,
-        "original_behavior_equal": true
+        "original_behavior_equal": true,
+        "public_calls": 526,
+        "sha256": "278bdf6dd024ff1c38243777a34bcd9881a3fd6505f0ef4ab42f89fefdf3ee96"
+      },
+      {
+        "bytes": 58987,
+        "counts": {
+          "calls": 13501,
+          "concurrent": 448,
+          "enumerated": 9310,
+          "large": 7,
+          "literal": 48,
+          "malformed-control": 1080,
+          "malformed-utf8": 1136,
+          "output-boundary": 140,
+          "random": 1049,
+          "returned_error": 2334,
+          "returned_success": 11167,
+          "revalidated-run": 5,
+          "unicode": 278
+        },
+        "module": "network_host",
+        "native_calls": null,
+        "observed_child_calls": null,
+        "original_behavior_equal": null,
+        "public_calls": null,
+        "sha256": "4d3bf7dd6447e63425e37b78b474561e7c32285f4b5f7f7eb68bf54a7ea2e498"
       }
-    ]
+    ],
+    "source_reconciliation": {
+      "path": "publication-native40-code-reconciliation-v1/RESULT.json",
+      "bytes": 1099,
+      "sha256": "ec3e7e09d8b804d93523effa6f9066af3c8422c80b2e95e39b10deba9b2100af",
+      "tracked_physical_files": 10215,
+      "published_files": 26,
+      "all_bytes_and_modes_equal": true,
+      "clean": true
+    }
   },
   "previous_source_increment_36": {
     "source_revision": "d0bc89fcb84449459292ea8775c04492f4d5a333",
@@ -1399,13 +1751,13 @@
     "qualification_transferred_to_current37": false
   },
   "local_gitdata_publication": {
-    "base_revision": "524fc7fe114358a1761ab946c62060cef0005003",
-    "published_verified_source_commit": "c5e39f6076089bdac824f0207d9a2db15bd719b8",
-    "published_verified_source_tree": "3b386ac18e38033720f3e07438fb3c075e265bf4",
-    "source_files": 28,
-    "source_bytes": 406292,
+    "base_revision": "9d39adc19706a8aa8c35ee578d4d7c65f972e740",
+    "published_verified_source_commit": "f24dab2d7ac19b098087713863f4cf9a1802fb67",
+    "published_verified_source_tree": "e2a386604a2b7061118ccdd879ecb1284b1e7793",
+    "source_files": 26,
+    "source_bytes": 429140,
     "source_and_tests_byte_identical": true,
-    "scope": "GitData source tree equals the exact qualified source tree. The metadata successor is not separately executed."
+    "scope": "GitData tree equals the exact reconciled publication tree. The component and extended-profile qualifications have their own complete source bindings; the full workflow and metadata successor were not separately qualified."
   },
   "previous_inline_450f_source_record": {
     "source_revision": "450f22e370ce8db88a53ca6bbbae55262cbdab6e",
@@ -1662,5 +2014,341 @@
       }
     ],
     "scope": "GitData publication preserves all verified implementation, test, build-profile and workflow file bytes. Commit identifiers differ because the API creates commits with the connected author and current timestamps. Original local execution receipts and their SHA256 values are retained; this is not a complete workflow, installed or whole-product qualification."
+  },
+  "previous_source_increment_39": {
+    "qualification_revision": "c5e39f6076089bdac824f0207d9a2db15bd719b8",
+    "qualification_tree": "3b386ac18e38033720f3e07438fb3c075e265bf4",
+    "metadata_revision": "9d39adc19706a8aa8c35ee578d4d7c65f972e740",
+    "component_qualification": {
+      "status": "native39_component_passed_full_callers_and_workflow_pending",
+      "qualification_revision": "c5e39f6076089bdac824f0207d9a2db15bd719b8",
+      "qualification_tree": "3b386ac18e38033720f3e07438fb3c075e265bf4",
+      "scope": "Fresh Linux x86-64 GNU native-selfhost 39-module build and ten raw ABI suites; complete original Rust helper and assistant differential observers; stream-parser public tests and strict Clippy. Qualified implementation is c5e39f6076089bdac824f0207d9a2db15bd719b8/tree3b386ac18e38033720f3e07438fb3c075e265bf4. Prior native38 full-caller failures and exact-source evidence remain separate; no complete workflow, product or default-release claim.",
+      "native_build_executed": true,
+      "compiler_generations_executed": true,
+      "compiler_fixed_point": true,
+      "compiler_sha256": "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273",
+      "build_report_sha256": "7738dfe4fca471c79bf8968a140c301e8181477026ac9f5fcae32ea2f885a65b",
+      "toolchain_lock_sha256": "755a0e842c92f7bed81f77cc8a610c4a3648eb4899a33c89127aa8d9966cb869",
+      "new_source_module": "stream_text_helpers",
+      "kernel_source_revision": "c5e39f6076089bdac824f0207d9a2db15bd719b8",
+      "kernel_source_git_blob": "8e7153941770317e4a05ba2cea46ba6cc67ac63b",
+      "kernel_source_sha256": "716545f02d5e68e86fadd56442c2ca8285d07198c86182b29d703ec3cf3ffce9",
+      "raw_abi_harness_executed": true,
+      "raw_abi_suites": 10,
+      "executed_raw_native_calls": 5140,
+      "helper_raw_native_calls": 944,
+      "helper_original_public_calls": 526,
+      "helper_complete_input_texts": 170,
+      "helper_original_is_empty_cases": 16,
+      "assistant_raw_native_calls": 1016,
+      "assistant_original_public_calls": 916,
+      "assistant_observed_child_calls": 1433,
+      "original_behavior_equal": true,
+      "child_call_trace_equal": true,
+      "original_behavior_scope": "526 complete-helper calls and 916 assistant public calls; ordered child traces are separately observed for the assistant oracle.",
+      "native_owner_tests_passed": 100,
+      "default_owner_tests_passed": 74,
+      "owner_tests_skipped": 0,
+      "owner_tests_scope": "Complete codex-utils-stream-parser crate using original just test commands; native/default selections overlap.",
+      "strict_clippy_both_features_passed": true,
+      "component_campaign": {
+        "path": "native39-component-gates-v2/RESULT.json",
+        "bytes": 22361,
+        "sha256": "30ac5ecf8e48e89cb27834a6a6ff2a0099a7e205d4828ef7dbf651cca71e4d23",
+        "passed": true,
+        "steps": 19,
+        "elapsed_seconds": 40.653293774987105,
+        "source_unchanged": true
+      },
+      "first_build_failure": {
+        "path": "native39-build-v1/RESULT.json",
+        "bytes": 411,
+        "sha256": "38de56bad9bc262fa150e7bf091952dfc84c7fad1d1cbea979eeb454ee959d65",
+        "returncode": 1,
+        "reason": "The original compiler rejected checked arithmetic in decision() without effects(trap). The effect declaration was corrected; the first failed build output remains separate from the fresh successful build."
+      },
+      "launch_reconciliation": {
+        "unknown_job_id": "1a245c5d9c8-e37d-f0c6",
+        "authoritative_remote_lookup": "original process_status reached ROG and returned FileNotFoundError for the original private job directory",
+        "replacement_job_id": "1a245cfd352-e37d-f18b",
+        "fresh_output_directory": "native39-component-gates-v2",
+        "no_uncertain_execution_replayed": true
+      },
+      "public_library_owner_verified_locally": true,
+      "current_tree_qualified": false,
+      "documentation_successor_exact_head_qualified": false,
+      "complete_current_workflow_passed": false,
+      "historical_exact17_job_passed_this_run": false,
+      "installed_cli_qualified": false,
+      "installed_cli_required_symbols": 33,
+      "installed_cli_reachability_claimed": false,
+      "mandatory_owner_baselines": [
+        "original",
+        "native16",
+        "native39"
+      ],
+      "mandatory_predecessor16_gate_executed": false,
+      "network_owner_workflow_baselines": [
+        "original",
+        "native39"
+      ],
+      "per_job_budget_minutes": 60,
+      "performance_qualified": false,
+      "complete_independent_artifact_custody": false,
+      "whole_codex_rewritten": false,
+      "production_dispatch_migrated": false,
+      "default_release_migrated": false,
+      "workspace_qualified": false,
+      "legacy_source_retired": false,
+      "retirement_requirements_satisfied": false,
+      "build_report_payload_independently_read": true,
+      "current_build_artifact_custody_sha256": "a0e50bfc952fef04dd30fa78c058b8ae6a70544ad374caea2d2ec4f00a356602",
+      "current_build_artifact_custody": {
+        "path": "publication-native39-code/BUILD_CUSTODY.json",
+        "bytes": 80234,
+        "verified_inputs": 352,
+        "source_modules": 39,
+        "namespaced_artifacts": 117,
+        "compiler_images": 3,
+        "opt_in_link_owners": 8,
+        "opt_in_links": 36
+      },
+      "raw_abi_reports": [
+        {
+          "module": "output_lines",
+          "sha256": "fd0f5d38653fd6fbccf4ee0644119247eef626fe9411fca5b07d1d9850e7e40f",
+          "native_calls": 309,
+          "public_calls": null,
+          "observed_child_calls": null,
+          "original_behavior_equal": null
+        },
+        {
+          "module": "output_item_budget",
+          "sha256": "b747be25fd9e3578e50af4bb8cc71c2f0ffe1b5d62a71c0e22783222422da768",
+          "native_calls": 143,
+          "public_calls": null,
+          "observed_child_calls": null,
+          "original_behavior_equal": null
+        },
+        {
+          "module": "format_env_display",
+          "sha256": "621920c16d323f9d9253c117df2981e73d468411144852a7d26e4b8bf24dae68",
+          "native_calls": 231,
+          "public_calls": null,
+          "observed_child_calls": null,
+          "original_behavior_equal": null
+        },
+        {
+          "module": "citation_stream_parser",
+          "sha256": "1b4386e34eb8d577711807978f5d08fd8b0b2d89b4b9ed5f889c15f2829cca76",
+          "native_calls": 742,
+          "public_calls": null,
+          "observed_child_calls": null,
+          "original_behavior_equal": null
+        },
+        {
+          "module": "proposed_plan_parser",
+          "sha256": "ecc42a727bef5a4c3bd9e0198484013d91a4595af48cf39299c21a4ca7bb32ff",
+          "native_calls": 713,
+          "public_calls": null,
+          "observed_child_calls": null,
+          "original_behavior_equal": null
+        },
+        {
+          "module": "fuzzy_match",
+          "sha256": "478aa3731975658eec4f984f8f802486d1acf0a94767fd202248449fc8e50dd5",
+          "native_calls": 242,
+          "public_calls": null,
+          "observed_child_calls": null,
+          "original_behavior_equal": null
+        },
+        {
+          "module": "utf8_stream",
+          "sha256": "b99c60d3e3017a3ac678f33e170504b2283d5273b6578c294bcb03d60a2980ff",
+          "native_calls": 200,
+          "public_calls": null,
+          "observed_child_calls": null,
+          "original_behavior_equal": null
+        },
+        {
+          "module": "inline_hidden_tag",
+          "sha256": "250262ff42abca2efbdffcceab4e4c0a033f2559ab0c5431af3c2e1bd4b368a0",
+          "native_calls": 600,
+          "public_calls": null,
+          "observed_child_calls": null,
+          "original_behavior_equal": null
+        },
+        {
+          "module": "assistant_text",
+          "sha256": "e7d65883743a080da0fc80555ecc684b338eeaf55c5329389fa3d97778d59dfa",
+          "native_calls": 1016,
+          "public_calls": 916,
+          "observed_child_calls": 1433,
+          "original_behavior_equal": true
+        },
+        {
+          "module": "stream_text_helpers",
+          "sha256": "c33ad7f8646e7b910ef53e6344caa9b23f976fa107452262093584a5e361bf80",
+          "native_calls": 944,
+          "public_calls": 526,
+          "observed_child_calls": null,
+          "original_behavior_equal": true
+        }
+      ],
+      "prior_native38_original_caller_campaign": {
+        "qualification_revision": "b4b6af33079862b9dd2592e8c750abf421a13aad",
+        "qualification_tree": "2e5e97a6596fc2c3b553150d45861a84b4008cb2",
+        "path": "native38-original-callers-v1/RESULT.json",
+        "sha256": "01b213c5df7120623c070e09ee33564b3e5d6a6c70e61f356ae65fd44a8a9155",
+        "passed": false,
+        "all_selected_steps_executed": true,
+        "steps": 24,
+        "passed_steps": 23,
+        "source_unchanged": true,
+        "elapsed_seconds": 3114.0011508949683,
+        "original_budget_seconds": 3600,
+        "failed_step": {
+          "index": 15,
+          "name": "Test full Codex owners with HIA enabled",
+          "returncode": 100,
+          "run": 4473,
+          "passed": 4469,
+          "failed": 3,
+          "timed_out": 1,
+          "skipped": 6,
+          "original_timeouts_unchanged": true
+        },
+        "installed_cli_passed": true,
+        "installed_cli_required_symbols": 32,
+        "failure_observations": [
+          "Three original status path assertions differ when the temporary directory is below the user's home: absolute path versus home abbreviation.",
+          "The original queue override test waits for a daemon probe after CLI initialization fails. A separate actual installed CLI diagnosis observed exit 1, zero probes and SQLite code 778 I/O error on /tmp; production and test sources were unchanged."
+        ],
+        "current_native39_qualification": false
+      }
+    },
+    "local_component_evidence": {
+      "host": "rog",
+      "directory": "/home/qian-qi/hia-rewrite-20261205-2c241863-codex",
+      "build_report": {
+        "path": "native39-stream-helpers-v2/build.json",
+        "bytes": 313299,
+        "sha256": "7738dfe4fca471c79bf8968a140c301e8181477026ac9f5fcae32ea2f885a65b"
+      },
+      "execution": {
+        "path": "native39-component-gates-v2/RESULT.json",
+        "bytes": 22361,
+        "sha256": "30ac5ecf8e48e89cb27834a6a6ff2a0099a7e205d4828ef7dbf651cca71e4d23",
+        "passed": true,
+        "steps": 19,
+        "elapsed_seconds": 40.653293774987105,
+        "source_unchanged": true
+      },
+      "source_commit": "c5e39f6076089bdac824f0207d9a2db15bd719b8",
+      "source_tree": "3b386ac18e38033720f3e07438fb3c075e265bf4",
+      "build_artifact_custody": {
+        "path": "publication-native39-code/BUILD_CUSTODY.json",
+        "bytes": 80234,
+        "verified_inputs": 352,
+        "source_modules": 39,
+        "namespaced_artifacts": 117,
+        "compiler_images": 3,
+        "opt_in_link_owners": 8,
+        "opt_in_links": 36
+      },
+      "current_build_artifact_custody_sha256": "a0e50bfc952fef04dd30fa78c058b8ae6a70544ad374caea2d2ec4f00a356602",
+      "raw_reports": [
+        {
+          "module": "output_lines",
+          "sha256": "fd0f5d38653fd6fbccf4ee0644119247eef626fe9411fca5b07d1d9850e7e40f",
+          "native_calls": 309,
+          "public_calls": null,
+          "observed_child_calls": null,
+          "original_behavior_equal": null
+        },
+        {
+          "module": "output_item_budget",
+          "sha256": "b747be25fd9e3578e50af4bb8cc71c2f0ffe1b5d62a71c0e22783222422da768",
+          "native_calls": 143,
+          "public_calls": null,
+          "observed_child_calls": null,
+          "original_behavior_equal": null
+        },
+        {
+          "module": "format_env_display",
+          "sha256": "621920c16d323f9d9253c117df2981e73d468411144852a7d26e4b8bf24dae68",
+          "native_calls": 231,
+          "public_calls": null,
+          "observed_child_calls": null,
+          "original_behavior_equal": null
+        },
+        {
+          "module": "citation_stream_parser",
+          "sha256": "1b4386e34eb8d577711807978f5d08fd8b0b2d89b4b9ed5f889c15f2829cca76",
+          "native_calls": 742,
+          "public_calls": null,
+          "observed_child_calls": null,
+          "original_behavior_equal": null
+        },
+        {
+          "module": "proposed_plan_parser",
+          "sha256": "ecc42a727bef5a4c3bd9e0198484013d91a4595af48cf39299c21a4ca7bb32ff",
+          "native_calls": 713,
+          "public_calls": null,
+          "observed_child_calls": null,
+          "original_behavior_equal": null
+        },
+        {
+          "module": "fuzzy_match",
+          "sha256": "478aa3731975658eec4f984f8f802486d1acf0a94767fd202248449fc8e50dd5",
+          "native_calls": 242,
+          "public_calls": null,
+          "observed_child_calls": null,
+          "original_behavior_equal": null
+        },
+        {
+          "module": "utf8_stream",
+          "sha256": "b99c60d3e3017a3ac678f33e170504b2283d5273b6578c294bcb03d60a2980ff",
+          "native_calls": 200,
+          "public_calls": null,
+          "observed_child_calls": null,
+          "original_behavior_equal": null
+        },
+        {
+          "module": "inline_hidden_tag",
+          "sha256": "250262ff42abca2efbdffcceab4e4c0a033f2559ab0c5431af3c2e1bd4b368a0",
+          "native_calls": 600,
+          "public_calls": null,
+          "observed_child_calls": null,
+          "original_behavior_equal": null
+        },
+        {
+          "module": "assistant_text",
+          "sha256": "e7d65883743a080da0fc80555ecc684b338eeaf55c5329389fa3d97778d59dfa",
+          "native_calls": 1016,
+          "public_calls": 916,
+          "observed_child_calls": 1433,
+          "original_behavior_equal": true
+        },
+        {
+          "module": "stream_text_helpers",
+          "sha256": "c33ad7f8646e7b910ef53e6344caa9b23f976fa107452262093584a5e361bf80",
+          "native_calls": 944,
+          "public_calls": 526,
+          "observed_child_calls": null,
+          "original_behavior_equal": true
+        }
+      ]
+    },
+    "local_gitdata_publication": {
+      "base_revision": "524fc7fe114358a1761ab946c62060cef0005003",
+      "published_verified_source_commit": "c5e39f6076089bdac824f0207d9a2db15bd719b8",
+      "published_verified_source_tree": "3b386ac18e38033720f3e07438fb3c075e265bf4",
+      "source_files": 28,
+      "source_bytes": 406292,
+      "source_and_tests_byte_identical": true,
+      "scope": "GitData source tree equals the exact qualified source tree. The metadata successor is not separately executed."
+    }
   }
 }
