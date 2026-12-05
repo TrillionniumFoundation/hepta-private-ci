@@ -2,7 +2,6 @@ use codex_hepta_neuron::NeuronBatchMetricV1;
 use codex_hepta_neuron::NeuronMetricsGroupCommitWriterV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
-use pretty_assertions::assert_eq;
 #[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 
