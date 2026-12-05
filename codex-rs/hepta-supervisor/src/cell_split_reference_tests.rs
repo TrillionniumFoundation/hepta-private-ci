@@ -135,3 +135,4 @@ include!("cell_split_reference/lifecycle_tests.rs");
 include!("cell_split_reference/journal_recovery_tests.rs");
 include!("cell_split_reference/rollback_tests.rs");
 include!("cell_split_reference/artifact_cas_race_tests.rs");
+include!("cell_split_reference/journal_safety_tests.rs");

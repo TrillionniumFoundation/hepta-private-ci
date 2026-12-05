@@ -41,6 +41,7 @@ const MAX_STATE_SNAPSHOT_BYTES: usize = 8 * 1024 * 1024;
 include!("cell_split_reference/contracts.rs");
 include!("cell_split_reference/artifact_cas.rs");
 include!("cell_split_reference/ports.rs");
+include!("cell_split_reference/journal_read.rs");
 include!("cell_split_reference/ledger.rs");
 include!("cell_split_reference/owner.rs");
 

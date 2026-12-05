@@ -87,11 +87,7 @@ impl CellSplitLedgerV1 {
         let plan_digest = plan.validate()?;
         let mut file = OpenOptions::new().read(true).write(true).open(path)?;
         acquire_lock(&file)?;
-        let mut bytes = Vec::new();
-        file.read_to_end(&mut bytes)?;
-        if bytes.len() as u64 > MAX_JOURNAL_BYTES {
-            return Err(CellSplitExecutionErrorV1::JournalTooLarge);
-        }
+        let mut bytes = read_journal_bytes(&mut file)?;
         let complete_length = bytes
             .iter()
             .rposition(|byte| *byte == b'\n')
