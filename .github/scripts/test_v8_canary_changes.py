@@ -60,6 +60,11 @@ version = "149.2.0"
                     windows_source_required(changed_files, "149.2.0", "149.2.0")
                 )
 
+    def test_bazel_cache_preparation_changes_require_canary_only(self) -> None:
+        paths = {".github/actions/prepare-bazel-ci/action.yml"}
+        self.assertTrue(canary_required(paths, "150.4.0", "150.4.0"))
+        self.assertFalse(windows_source_required(paths, "150.4.0", "150.4.0"))
+
     def test_v8_poc_bazel_sandbox_feature_change_requires_both_matrices(self) -> None:
         paths = {"codex-rs/v8-poc/BUILD.bazel"}
         self.assertTrue(canary_required(paths, "149.2.0", "149.2.0"))
