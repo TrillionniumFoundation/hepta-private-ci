@@ -7,6 +7,8 @@ only after the workload emits measured metrics and an independent observer
 returns a receipt binding the case, source commit, workload and metric digest.
 This harness never grants execution authority; the report is DENY_ALL evidence
 for a later human/host gate.
+The caller must provision trusted workload and observer commands. Receipt
+digests check consistency, not authentication or observer independence.
 """
 
 from __future__ import annotations
@@ -317,47 +319,77 @@ def run_matrix(
 
 
 def validate_report(report: dict[str, Any]) -> None:
-    if report.get("schema") != SCHEMA or report.get("authority") != AUTHORITY:
-        raise ValueError("invalid report schema or authority posture")
-    cases = report.get("cases")
-    expected = {case["caseId"] for case in matrix_cases()}
     if (
-        not isinstance(cases, list)
-        or {case.get("caseId") for case in cases} != expected
+        not isinstance(report, dict)
+        or report.get("schema") != SCHEMA
+        or report.get("authority") != AUTHORITY
     ):
-        raise ValueError("report must contain exactly the sixteen matrix cases")
+        raise ValueError("invalid report schema or authority posture")
+    status = report.get("status")
+    if status not in {"qualified", "blocked"}:
+        raise ValueError("invalid report status")
     workload = report.get("workloadDigest")
     source = report.get("sourceCommit")
+    if not isinstance(source, str) or not re.fullmatch(r"[0-9a-f]{40}", source):
+        raise ValueError("invalid source commit identity")
+    if (
+        not isinstance(workload, str)
+        or not re.fullmatch(r"[0-9a-f]{64}", workload)
+        or report.get("workloadSourceDigest") != workload
+    ):
+        raise ValueError("invalid frozen workload identity")
+    cases = report.get("cases")
+    expected = {case["caseId"]: case for case in matrix_cases()}
+    if (
+        not isinstance(cases, list)
+        or len(cases) != len(expected)
+        or any(not isinstance(case, dict) for case in cases)
+        or any(not isinstance(case.get("caseId"), str) for case in cases)
+        or {case["caseId"] for case in cases} != set(expected)
+    ):
+        raise ValueError("report must contain exactly the sixteen matrix cases")
+    blocked = set()
     for case in cases:
+        identity = expected[case["caseId"]]
+        if {key: case.get(key) for key in identity} != identity:
+            raise ValueError("case factor identity mismatch")
         if case.get("workloadDigest") != workload:
             raise ValueError("case workload binding mismatch")
         if case.get("status") == "measured":
+            if not isinstance(case.get("metrics"), dict):
+                raise ValueError("measured case lacks metrics")
             metrics = validate_metrics(case.get("metrics", {}))
             if case.get("metricsDigest") != digest(metrics):
                 raise ValueError("metric digest mismatch")
-    if report.get("status") == "qualified":
-        if any(case.get("status") != "measured" for case in cases):
-            raise ValueError("qualified report contains an unmeasured case")
-        observer = report.get("observer")
-        if not isinstance(observer, dict) or observer.get("verified") is not True:
-            raise ValueError("qualified report lacks an independent observer receipt")
+        elif case.get("status") == "blocked":
+            blocked.add(case["caseId"])
+        else:
+            raise ValueError("invalid case status")
+    if not isinstance(report.get("host"), dict):
+        raise ValueError("report lacks a host fingerprint")
+    provisional = {
+        key: report[key]
+        for key in (
+            "schema",
+            "authority",
+            "sourceCommit",
+            "workloadDigest",
+            "workloadSourceDigest",
+            "host",
+            "cases",
+        )
+    }
+    observer = report.get("observer")
+    if observer is not None and (
+        not isinstance(observer, dict) or not isinstance(observer.get("verified"), bool)
+    ):
+        raise ValueError("invalid observer receipt")
+    if isinstance(observer, dict) and observer.get("verified") is True:
         if (
             observer.get("sourceCommit") != source
             or observer.get("workloadDigest") != workload
         ):
             raise ValueError("observer binding mismatch")
-        provisional = {
-            key: report[key]
-            for key in (
-                "schema",
-                "authority",
-                "sourceCommit",
-                "workloadDigest",
-                "workloadSourceDigest",
-                "host",
-                "cases",
-            )
-        }
         if observer.get("reportDigest") != digest(provisional):
             raise ValueError("observer report digest mismatch")
         metrics_digest = digest(
@@ -372,6 +404,17 @@ def validate_report(report: dict[str, Any]) -> None:
             or not observer["observerId"].strip()
         ):
             raise ValueError("observer metrics or identity binding mismatch")
+        receipt = {key: value for key, value in observer.items() if key != "receiptDigest"}
+        if observer.get("receiptDigest") != digest(receipt):
+            raise ValueError("observer receipt digest mismatch")
+    else:
+        blocked.add("independent-observer")
+    if report.get("blockingCases") != sorted(blocked) or (status == "qualified") != (
+        not blocked
+    ):
+        raise ValueError("report status does not match its blocking cases")
+    if report.get("reportDigest") != digest({**provisional, "observer": observer}):
+        raise ValueError("report digest mismatch")
 
 
 def main() -> int:
