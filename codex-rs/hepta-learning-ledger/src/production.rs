@@ -60,6 +60,8 @@ use crate::verify_dataset_snapshot_receipt_v3;
 mod historical_append;
 pub use historical_append::HistoricalAppendReceiptV1;
 pub use historical_append::HistoricalAppendStateV1;
+pub use historical_append::ProductionReservedDecisionV3;
+pub use historical_append::reserved_decision_signing_payload_v3;
 
 #[path = "input_reservation_writer.rs"]
 mod input_reservation_writer;

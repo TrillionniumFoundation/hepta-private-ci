@@ -6,6 +6,9 @@ use crate::InputReservationContextV1;
 use crate::Revocation;
 use pretty_assertions::assert_eq;
 
+#[path = "reserved_decision_writer_tests.rs"]
+mod reserved_decision_writer_tests;
+
 fn reservation(writer: &LedgerWriter) -> ProductionInputReservationV1 {
     ProductionInputReservationV1 {
         record_id: id("reservation-record"),

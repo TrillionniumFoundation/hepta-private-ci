@@ -32,6 +32,11 @@ use super::signed_evidence_digest;
 use super::validate_production_completeness;
 use super::validate_witness_state;
 
+#[path = "reserved_decision_writer.rs"]
+mod reserved_decision_writer;
+pub use reserved_decision_writer::ProductionReservedDecisionV3;
+pub use reserved_decision_writer::reserved_decision_signing_payload_v3;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum HistoricalAppendStateV1 {
     WitnessAcknowledged,
