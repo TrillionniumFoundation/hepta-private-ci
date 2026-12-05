@@ -131,10 +131,20 @@ pub struct NeuronMetricsCommitV1 {
     pub recovered_partial_tail: bool,
 }
 
+// Construction can fail while a caller retains a cloned file description.
+// Own the acquired lock immediately so those errors release it as well.
+struct LockedMetricFile(File);
+
+impl Drop for LockedMetricFile {
+    fn drop(&mut self) {
+        let _ = self.0.unlock();
+    }
+}
+
 /// One live writer owns the file lock for its lifetime. After any uncertain
 /// write/sync, the owner poisons itself instead of acknowledging or retrying.
 pub struct NeuronMetricsGroupCommitWriterV1 {
-    file: File,
+    file: LockedMetricFile,
     scope_digest: Digest32,
     generation: Generation,
     length: usize,
@@ -172,9 +182,10 @@ impl NeuronMetricsGroupCommitWriterV1 {
             Err(TryLockError::WouldBlock) => return Err(NeuronMetricsErrorV1::Busy),
             Err(TryLockError::Error(error)) => return Err(error.into()),
         }
+        let file = LockedMetricFile(file);
 
-        let size =
-            usize::try_from(file.metadata()?.len()).map_err(|_| NeuronMetricsErrorV1::Capacity)?;
+        let size = usize::try_from(file.0.metadata()?.len())
+            .map_err(|_| NeuronMetricsErrorV1::Capacity)?;
         if size > MAX_LEDGER_BYTES {
             return Err(NeuronMetricsErrorV1::Capacity);
         }
@@ -183,8 +194,8 @@ impl NeuronMetricsGroupCommitWriterV1 {
             header.extend_from_slice(MAGIC);
             header.extend_from_slice(scope_digest.as_array());
             header.extend_from_slice(&generation.get().to_be_bytes());
-            file_io::write_all_at(&file, &header, /*offset*/ 0)?;
-            file.sync_data()?;
+            file_io::write_all_at(&file.0, &header, /*offset*/ 0)?;
+            file.0.sync_data()?;
             return Ok(Self {
                 file,
                 scope_digest,
@@ -199,8 +210,8 @@ impl NeuronMetricsGroupCommitWriterV1 {
         }
 
         let mut data = vec![0; size];
-        file_io::read_exact_at(&file, &mut data, /*offset*/ 0)?;
-        if file.metadata()?.len() != size as u64
+        file_io::read_exact_at(&file.0, &mut data, /*offset*/ 0)?;
+        if file.0.metadata()?.len() != size as u64
             || size < HEADER_LEN
             || &data[..8] != MAGIC
             || &data[8..40] != scope_digest.as_array()
@@ -281,8 +292,8 @@ impl NeuronMetricsGroupCommitWriterV1 {
 
         let recovered = offset < size;
         if recovered {
-            file.set_len(offset as u64)?;
-            file.sync_data()?;
+            file.0.set_len(offset as u64)?;
+            file.0.sync_data()?;
         }
         Ok(Self {
             file,
@@ -388,11 +399,11 @@ impl NeuronMetricsGroupCommitWriterV1 {
             previous = checksum;
         }
         let result = (|| -> Result<(), std::io::Error> {
-            if self.file.metadata()?.len() != self.length as u64 {
+            if self.file.0.metadata()?.len() != self.length as u64 {
                 return Err(std::io::Error::other("metrics length drift"));
             }
-            file_io::write_all_at(&self.file, &buffer, self.length as u64)?;
-            self.file.sync_data()
+            file_io::write_all_at(&self.file.0, &buffer, self.length as u64)?;
+            self.file.0.sync_data()
         })();
         if result.is_err() {
             self.poisoned = true;
@@ -465,12 +476,6 @@ impl NeuronMetricsGroupCommitWriterV1 {
 
     pub fn recovered_partial_tail(&self) -> bool {
         self.recovered_partial_tail
-    }
-}
-
-impl Drop for NeuronMetricsGroupCommitWriterV1 {
-    fn drop(&mut self) {
-        let _ = self.file.unlock();
     }
 }
 
