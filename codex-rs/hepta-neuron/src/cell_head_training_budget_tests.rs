@@ -50,23 +50,36 @@ impl SharedEncoderDriver for SignedOffset {
 /// Actual owner-produced batches, not fabricated persisted feature capabilities.
 /// These controlled rows are only a byte-budget witness, without source grants.
 fn large_numerical() -> TestResult<Numerical> {
+    large_numerical_for_shape(63, 16)
+}
+
+pub(in crate::cell_head_training) fn large_numerical_for_shape(
+    input_width: usize,
+    action_width: usize,
+) -> TestResult<Numerical> {
     let generation = Generation::new(1)?;
     let cell = id("large-budget-head");
     let space = d("bounded-signed-offset-feature-recipe");
-    let weights = vec![0; 18 * 63];
-    let mut bias = vec![0; 18];
-    bias[17] = Q / 2;
+    let weights = vec![0; (action_width + 2) * input_width];
+    let mut bias = vec![0; action_width + 2];
+    bias[action_width + 1] = Q / 2;
     let digest = canonical_cell_head_digest_v1(
-        &cell, generation, space, /*input_width*/ 63, /*action_width*/ 16, &weights,
-        &bias, Q,
+        &cell,
+        generation,
+        space,
+        input_width,
+        action_width,
+        &weights,
+        &bias,
+        Q,
     );
     let parent = CellHeadArtifactV1::from_head(CellHeadV1::new(
         cell.clone(),
         generation,
         space,
         digest,
-        /*input_width*/ 63,
-        /*action_width*/ 16,
+        input_width,
+        action_width,
         weights,
         bias,
         Q,
@@ -77,8 +90,10 @@ fn large_numerical() -> TestResult<Numerical> {
         CellActionHeadSpecV1 {
             artifact_digest: Digest32::of_bytes(&bytes),
             source_profile_digest: d("controlled-large-source"),
-            source_input_width: 63,
-            candidate_ids: (0..16).map(|i| id(&format!("action-{i}"))).collect(),
+            source_input_width: input_width,
+            candidate_ids: (0..action_width)
+                .map(|i| id(&format!("action-{i}")))
+                .collect(),
         },
         SharedEncoderOwnerV1::new(space, generation, SignedOffset)?,
     )?;
@@ -88,7 +103,7 @@ fn large_numerical() -> TestResult<Numerical> {
     let mut training = Vec::new();
     let mut retention = Vec::new();
     for index in 0..512 {
-        let mut values = vec![0; 63];
+        let mut values = vec![0; input_width];
         values[0] = index;
         let mut request = SharedEncoderRequestV1 {
             request_id: id(&format!("large-feature-{index}")),
@@ -98,8 +113,8 @@ fn large_numerical() -> TestResult<Numerical> {
             input_features_q24: values,
         };
         let features = before.encode_for_cells(&request, std::slice::from_ref(&cell))?;
-        let mut targets = vec![0; 16];
-        targets[index as usize % 16] = Q;
+        let mut targets = vec![0; action_width];
+        targets[index as usize % action_width] = Q;
         let row_id = d(&format!("large-row-{index}"));
         if index < 256 {
             training.push(CellHeadFitSampleV1 {

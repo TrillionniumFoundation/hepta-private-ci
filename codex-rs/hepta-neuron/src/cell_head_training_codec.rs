@@ -54,7 +54,7 @@ struct SupervisionWire {
 
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct AuthorizationWire {
+pub(super) struct AuthorizationWire {
     owner: String,
     authorization: String,
     revision: u64,
@@ -276,7 +276,7 @@ pub(super) fn validate_inputs(
     Ok(())
 }
 
-fn auth_wire(a: &CellHeadTrainingAuthorizationReadbackV1) -> AuthorizationWire {
+pub(super) fn auth_wire(a: &CellHeadTrainingAuthorizationReadbackV1) -> AuthorizationWire {
     AuthorizationWire {
         owner: a.owner_id.as_str().to_owned(),
         authorization: a.authorization_id.as_str().to_owned(),
@@ -287,7 +287,9 @@ fn auth_wire(a: &CellHeadTrainingAuthorizationReadbackV1) -> AuthorizationWire {
     }
 }
 
-fn decode_auth(w: AuthorizationWire) -> Result<CellHeadTrainingAuthorizationReadbackV1, E> {
+pub(super) fn decode_auth(
+    w: AuthorizationWire,
+) -> Result<CellHeadTrainingAuthorizationReadbackV1, E> {
     Ok(CellHeadTrainingAuthorizationReadbackV1 {
         owner_id: id(w.owner)?,
         authorization_id: id(w.authorization)?,

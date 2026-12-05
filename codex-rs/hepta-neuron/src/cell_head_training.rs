@@ -24,10 +24,16 @@ mod budget;
 mod codec;
 #[path = "cell_head_training_completion.rs"]
 mod completion;
+#[path = "cell_head_training_frame_store.rs"]
+mod frame_store;
 #[path = "cell_head_training_material.rs"]
 mod material;
 #[path = "cell_head_training_storage.rs"]
 mod storage;
+
+#[path = "cell_head_source_set_training.rs"]
+mod source_set_training;
+pub use source_set_training::*;
 
 use CellHeadTrainingErrorV1 as E;
 

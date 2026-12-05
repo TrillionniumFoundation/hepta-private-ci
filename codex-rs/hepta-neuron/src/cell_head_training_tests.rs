@@ -4,12 +4,12 @@ use pretty_assertions::assert_eq;
 use std::fs;
 
 #[path = "cell_head_training_test_support.rs"]
-mod support;
+pub(super) mod support;
 use support::*;
 #[path = "cell_head_training_boundary_tests.rs"]
 mod boundary;
 #[path = "cell_head_training_budget_tests.rs"]
-mod budgets;
+pub(super) mod budgets;
 #[path = "cell_head_training_crash_tests.rs"]
 mod crash;
 #[path = "cell_head_training_lock_tests.rs"]

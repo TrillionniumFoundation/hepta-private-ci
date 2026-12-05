@@ -138,6 +138,48 @@ impl CellHeadActionOnlySourceSetV1 {
         &self.sources
     }
 
+    /// Descriptive export from the complete actual normalized private object.
+    /// Consumers must cold-validate these values; no inverse constructor exists.
+    pub(crate) fn observations(
+        &self,
+    ) -> crate::cell_head_source_set_observations::SourceSetObservation {
+        use crate::cell_head_source_set_observations::SourceObservation;
+        use crate::cell_head_source_set_observations::SourceSetObservation;
+        use crate::cell_head_source_set_observations::source_spec;
+        let rows = |values: &[RowIdentity]| {
+            values
+                .iter()
+                .map(|row| {
+                    (
+                        row.row_id.into_array(),
+                        row.input_digest.into_array(),
+                        row.content_digest.into_array(),
+                    )
+                })
+                .collect()
+        };
+        SourceSetObservation {
+            profile: CELL_HEAD_ACTION_ONLY_SOURCE_SET_PROFILE_V1.to_owned(),
+            context: self.context_digest.into_array(),
+            digest: self.digest().into_array(),
+            sources: self
+                .sources
+                .iter()
+                .map(|source| SourceObservation {
+                    context: source.context_digest.into_array(),
+                    digest: source.digest().into_array(),
+                    supervision: source_spec(&source.supervision),
+                    rows: rows(&source.rows),
+                    gram_q48: source.gram_q48.clone(),
+                    rhs_q48: source.rhs_q48.clone(),
+                })
+                .collect(),
+            rows: rows(&self.rows),
+            gram_q48: self.gram_q48.clone(),
+            rhs_q48: self.rhs_q48.clone(),
+        }
+    }
+
     /// Remove an exact subset from its original source context. Full source
     /// removal also removes that context; removing the final source returns
     /// None. The remaining source commitments and moments are canonically

@@ -55,7 +55,7 @@ pub(super) struct SourceRetentionPartition {
     pub(super) source_count: usize,
 }
 
-fn row_digest(row: &CellHeadRetentionSampleV1) -> Result<Digest32, CellExecutionError> {
+pub(super) fn row_digest(row: &CellHeadRetentionSampleV1) -> Result<Digest32, CellExecutionError> {
     let before = &row.parent_features;
     let after = &row.candidate_features;
     if row.row_id.is_zero()
@@ -67,8 +67,7 @@ fn row_digest(row: &CellHeadRetentionSampleV1) -> Result<Digest32, CellExecution
     {
         return Err(CellExecutionError::InvalidInput);
     }
-    let bytes = serde_json::to_vec(&(
-        "hepta.cell.source-retention.paired-row.v1",
+    crate::cell_head_source_set_observations::paired_row_digest(
         row.row_id.into_array(),
         row.source_digest.into_array(),
         [before, after].map(|features| {
@@ -81,9 +80,7 @@ fn row_digest(row: &CellHeadRetentionSampleV1) -> Result<Digest32, CellExecution
             )
         }),
         &row.targets_q24,
-    ))
-    .map_err(|_| CellExecutionError::InvalidInput)?;
-    Ok(Digest32::of_bytes(&bytes))
+    )
 }
 
 impl<'a> CellHeadUpdateLearnerV1<'a> {
@@ -162,14 +159,11 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
             }
             row_sources.push(index);
         }
-        let bytes = serde_json::to_vec(&(
-            CELL_HEAD_ACTION_ONLY_SOURCE_RETENTION_UPDATE_PROFILE_V1,
+        let context_digest = crate::cell_head_source_set_observations::strict_context(
             sources.context_digest().into_array(),
             sources.digest().into_array(),
-            canonical,
-        ))
-        .map_err(|_| CellExecutionError::InvalidInput)?;
-        let context_digest = Digest32::of_bytes(&bytes);
+            &canonical,
+        )?;
         let mut learner = Self::build_bound(
             data::UpdateDatasetBinding {
                 target_channels: TargetChannels::ActionOnlyOneHot,

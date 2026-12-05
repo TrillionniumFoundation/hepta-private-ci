@@ -50,6 +50,24 @@ struct CompletionWire {
 }
 
 pub(super) fn encode(c: &CellHeadTrainingCompletionV1, maximum: u64) -> Result<Vec<u8>, E> {
+    if maximum == 0 || maximum > super::budget::MAX_FRAME_BYTES as u64 {
+        return Err(E::CapacityExceeded);
+    }
+    encode_for(
+        "hepta.cell-head-training.budgeted-raw.completion.v1",
+        c,
+        maximum,
+    )
+}
+
+pub(super) fn encode_for(
+    profile: &str,
+    c: &CellHeadTrainingCompletionV1,
+    maximum: u64,
+) -> Result<Vec<u8>, E> {
+    if maximum == 0 || maximum > 64 * 1_048_576 {
+        return Err(E::CapacityExceeded);
+    }
     let a = &c.attempt;
     let result = match &a.result {
         Ok(CellUpdateOutcomeV1::NoUpdate) => OutcomeWire::NoUpdate,
@@ -77,9 +95,9 @@ pub(super) fn encode(c: &CellHeadTrainingCompletionV1, maximum: u64) -> Result<V
                 .map_err(|_| E::InvalidInput)
         })
         .transpose()?;
-    super::budget::encode(
+    crate::cell_head_update::observations::encode_json(
         &CompletionWire {
-            profile: "hepta.cell-head-training.budgeted-raw.completion.v1".to_owned(),
+            profile: profile.to_owned(),
             request_digest: a.request_digest.into_array(),
             dataset_digest: a.dataset_digest.into_array(),
             parent_head_digest: a.parent_head_digest.into_array(),
@@ -90,8 +108,12 @@ pub(super) fn encode(c: &CellHeadTrainingCompletionV1, maximum: u64) -> Result<V
             result,
             artifact,
         },
-        maximum,
+        usize::try_from(maximum).map_err(|_| E::CapacityExceeded)?,
     )
+    .map_err(|error| match error {
+        CellExecutionError::CapacityExceeded => E::CapacityExceeded,
+        _ => E::InvalidInput,
+    })
 }
 
 pub(super) fn decode(
@@ -102,11 +124,32 @@ pub(super) fn decode(
     if bytes.len() as u64 > admission.inputs.owner_budget.maximum_frame_payload_bytes {
         return Err(E::CapacityExceeded);
     }
+    let rows = super::material::validate(&admission.inputs)?;
+    decode_for(
+        "hepta.cell-head-training.budgeted-raw.completion.v1",
+        bytes,
+        &admission.inputs.request,
+        &admission.inputs.parent,
+        rows,
+        admission.inputs.owner_budget.maximum_frame_payload_bytes,
+    )
+}
+
+pub(super) fn decode_for(
+    profile: &str,
+    bytes: &[u8],
+    r: &crate::CellUpdateRequestV1,
+    parent: &CellHeadArtifactV1,
+    rows: usize,
+    maximum: u64,
+) -> Result<CellHeadTrainingCompletionV1, E> {
+    if bytes.len() as u64 > maximum {
+        return Err(E::CapacityExceeded);
+    }
     let w: CompletionWire = serde_json::from_slice(bytes).map_err(|_| E::JournalCorrupt)?;
-    if w.profile != "hepta.cell-head-training.budgeted-raw.completion.v1" {
+    if w.profile != profile {
         return Err(E::JournalCorrupt);
     }
-    let r = &admission.inputs.request;
     let result = match w.result {
         OutcomeWire::NoUpdate => Ok(CellUpdateOutcomeV1::NoUpdate),
         OutcomeWire::Candidate(c) => Ok(CellUpdateOutcomeV1::Candidate(Box::new(
@@ -153,12 +196,8 @@ pub(super) fn decode(
         },
         artifact,
     };
-    validate(&c, admission)?;
-    if encode(
-        &c,
-        admission.inputs.owner_budget.maximum_frame_payload_bytes,
-    )? != bytes
-    {
+    validate_bound(&c, r, parent, rows)?;
+    if encode_for(profile, &c, maximum)? != bytes {
         return Err(E::JournalCorrupt);
     }
     Ok(c)
@@ -168,10 +207,19 @@ pub(super) fn validate(
     c: &CellHeadTrainingCompletionV1,
     a: &CellHeadTrainingAdmissionV1,
 ) -> Result<(), E> {
-    let r = &a.inputs.request;
-    let parent = a.inputs.parent.head();
+    let rows = super::material::validate(&a.inputs)?;
+    validate_bound(c, &a.inputs.request, &a.inputs.parent, rows)
+}
+
+pub(super) fn validate_bound(
+    c: &CellHeadTrainingCompletionV1,
+    r: &crate::CellUpdateRequestV1,
+    artifact: &CellHeadArtifactV1,
+    rows: usize,
+) -> Result<(), E> {
+    let parent = artifact.head();
     let attempt = &c.attempt;
-    let rows = super::material::validate(&a.inputs)? as u32;
+    let rows = u32::try_from(rows).map_err(|_| E::ContextMismatch)?;
     let before = attempt.parent_retention_evaluations_attempted;
     let after = attempt.candidate_retention_evaluations_attempted;
     if attempt.authority.grants_any()

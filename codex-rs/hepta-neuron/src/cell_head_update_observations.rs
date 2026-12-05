@@ -173,3 +173,90 @@ impl CellHeadUpdateLearnerV1<'_> {
         Ok((self.parent, bytes))
     }
 }
+
+impl CellHeadUpdateLearnerV1<'_> {
+    /// Export the actual normalized sources and retained strict partition. No
+    /// replacement groups, persisted matrices or caller row labels are accepted.
+    pub(crate) fn source_set_training_material(
+        &self,
+        binding: &CellActionHeadBindingV1,
+        maximum_bytes: usize,
+    ) -> Result<(&CellHeadArtifactV1, Vec<u8>), CellExecutionError> {
+        use crate::cell_head_source_set_observations::StrictMaterial;
+        use crate::cell_head_source_set_observations::strict_context;
+        let Some(UpdateStatistics::SourceSet(sources)) = self.statistics else {
+            return Err(CellExecutionError::InvalidInput);
+        };
+        let Some(partition) = &self.source_retention else {
+            return Err(CellExecutionError::InvalidInput);
+        };
+        if self.target_channels != TargetChannels::ActionOnlyOneHot
+            || partition.source_count != sources.contributions().len()
+            || partition.row_sources.len() != self.data.retention.len()
+        {
+            return Err(CellExecutionError::InvalidInput);
+        }
+        sources
+            .validate_update_inputs(binding, &self.data.scope, self.parent, &self.data.training)
+            .map_err(|_| CellExecutionError::InvalidInput)?;
+        let mut groups: Vec<_> = sources
+            .contributions()
+            .iter()
+            .map(|source| {
+                (
+                    source.context_digest().into_array(),
+                    source.digest().into_array(),
+                    Vec::new(),
+                )
+            })
+            .collect();
+        for (row, &index) in self.data.retention.iter().zip(partition.row_sources.iter()) {
+            let group = groups
+                .get_mut(index as usize)
+                .ok_or(CellExecutionError::InvalidInput)?;
+            group.2.push((
+                row.row_id.into_array(),
+                source_retention::row_digest(row)?.into_array(),
+            ));
+        }
+        for (_, _, rows) in &mut groups {
+            if rows.is_empty() {
+                return Err(CellExecutionError::InvalidInput);
+            }
+            rows.sort_by_key(|row| row.0);
+        }
+        let context = strict_context(
+            sources.context_digest().into_array(),
+            sources.digest().into_array(),
+            &groups,
+        )?;
+        if context != self.bundle {
+            return Err(CellExecutionError::InvalidInput);
+        }
+        let dataset = encode_dataset(
+            &data::UpdateDatasetBinding {
+                target_channels: TargetChannels::ActionOnlyOneHot,
+                domain: "hepta.cell.action-only-onehot.source-retention-dataset.v1",
+                context_digest: context,
+                parent_artifact_digest: binding.spec.artifact_digest,
+                proposal_base_digest: context,
+                statistics: Some(UpdateStatistics::SourceSet(sources)),
+            },
+            self.data,
+            self.plan,
+            self.dataset_bytes as usize,
+        )?;
+        if dataset.len() as u64 != self.dataset_bytes
+            || Digest32::of_bytes(&dataset) != self.dataset_digest
+        {
+            return Err(CellExecutionError::InvalidInput);
+        }
+        let material = StrictMaterial {
+            profile: crate::CELL_HEAD_STRICT_SOURCE_SET_TRAINING_PROFILE_V1.to_owned(),
+            dataset: std::str::from_utf8(&dataset).map_err(|_| CellExecutionError::InvalidInput)?,
+            sources: sources.observations(),
+            groups,
+        };
+        Ok((self.parent, encode_json(&material, maximum_bytes)?))
+    }
+}
