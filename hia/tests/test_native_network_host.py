@@ -21,6 +21,9 @@ import tomllib
 from network_host_predecessor16 import load_predecessor16
 from network_host_predecessor16 import predecessor_output_guard
 from network_host_predecessor16 import verify_predecessor16_inputs
+from network_host_predecessor16_source_qualified import load_rebuilt_predecessor16
+from network_host_predecessor16_source_qualified import rebuilt_predecessor_output_guard
+from network_host_predecessor16_source_qualified import verify_rebuilt_predecessor16_inputs
 from test_native_command_dispatch import original_sources as dispatch_original_sources
 from test_native_execpolicy_caller import TOKEN
 from test_network_host_abi import native_inputs as bind_native_inputs
@@ -88,6 +91,7 @@ def source_hashes():
         "hia/tests/test_native_policy_summary.py", "hia/tests/test_native_command_dispatch.py")]
     paths += list((ROOT / "hia").glob("*.hepta"))
     paths += list((ROOT / "hia/tests").glob("*network_host*"))
+    paths += [ROOT / "hia/tests/source_qualified_predecessor16_evidence.py"]
     paths += list((ROOT / "codex-rs/utils/absolute-path").rglob("*.rs"))
     return {str(path.relative_to(ROOT)): sha(path) for path in sorted(set(paths))}
 
@@ -317,7 +321,9 @@ def verify(args, report):
         return streams["stdout"].decode()
 
     report["rustc"] = run("rustc-version", [rustc, "--version", "--verbose"], environment)
-    predecessor = load_predecessor16(args, report, target, rustc, report["rustc"])
+    predecessor = (load_rebuilt_predecessor16(args, report, target, rustc, report["rustc"])
+                   if args.rebuilt_predecessor_manifest is not None
+                   else load_predecessor16(args, report, target, rustc, report["rustc"]))
     if predecessor is not None and report["predecessor"]["rustc"] != report["rustc"]:
         raise RuntimeError("predecessor and current owners use different compiler identities")
     edition = tomllib.loads((ROOT / "codex-rs/Cargo.toml").read_text())["workspace"]["package"]["edition"]
@@ -354,7 +360,10 @@ def verify(args, report):
         raise RuntimeError("native artifacts changed during public verification")
     if not recheck_native_inputs(native_admission):
         raise RuntimeError(f"complete {args.build_profile} admitted artifacts changed during public verification")
-    verify_predecessor16_inputs(report)
+    if args.rebuilt_predecessor_manifest is not None:
+        verify_rebuilt_predecessor16_inputs(report)
+    else:
+        verify_predecessor16_inputs(report)
     report.update(passed=True, full_policy_migration=False, performance_qualification=False,
         passed_scope="complete normalization public/effect/error gates and listed allocation/timing observations",
         profile="real dev crate owners; opt-level=3 external harnesses; one diagnostic timing observation per case")
@@ -368,12 +377,17 @@ def main():
     parser.add_argument("--target-dir", type=Path, default=os.environ.get("CARGO_TARGET_DIR"))
     parser.add_argument("--rustc", default=os.environ.get("RUSTC", "rustc"))
     parser.add_argument("--cargo", default="cargo")
-    parser.add_argument("--predecessor-manifest", type=Path, help="Published owner16 promotion descriptor for the exact immutable link bundle")
+    predecessor_group = parser.add_mutually_exclusive_group()
+    predecessor_group.add_argument("--predecessor-manifest", type=Path, help="Published owner16 promotion descriptor for the exact immutable link bundle")
+    predecessor_group.add_argument("--rebuilt-predecessor-manifest", type=Path, help="Explicitly approved new source-qualified owner16 package; a separate domain from the original frozen bundle")
     parser.add_argument("--predecessor-manifest-sha256", help="SHA256 of the separately reviewed owner16 promotion descriptor")
+    parser.add_argument("--rebuilt-predecessor-manifest-sha256", help="Exact digest of the independently reviewed source-qualified descriptor")
     parser.add_argument("--require-predecessor", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     args.report = args.report.resolve()
+    if args.rebuilt_predecessor_manifest_sha256 is not None and args.rebuilt_predecessor_manifest is None:
+        parser.error("--rebuilt-predecessor-manifest-sha256 requires --rebuilt-predecessor-manifest")
     if args.target_dir is None:
         parser.error("--target-dir or CARGO_TARGET_DIR is required")
     if args.report.exists() or args.report == ROOT or ROOT in args.report.parents:
@@ -383,7 +397,10 @@ def main():
         "three_baselines_required": args.require_predecessor, "three_baselines_executed": False,
         "performance_qualification": False, "full_policy_migration": False}
     try:
-        predecessor_output_guard(args, args.target_dir, args.report.with_name(args.report.stem + "-artifacts"))
+        if args.rebuilt_predecessor_manifest is not None:
+            rebuilt_predecessor_output_guard(args, args.target_dir, args.report.with_name(args.report.stem + "-artifacts"))
+        else:
+            predecessor_output_guard(args, args.target_dir, args.report.with_name(args.report.stem + "-artifacts"))
     except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
         parser.error(str(error))
     args.report.parent.mkdir(parents=True, exist_ok=True)
