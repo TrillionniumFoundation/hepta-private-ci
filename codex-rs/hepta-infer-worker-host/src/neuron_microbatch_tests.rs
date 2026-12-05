@@ -200,6 +200,67 @@ fn rejects_generation_deadline_and_duplicate_reservations_before_backend() {
     ));
 }
 
+#[test]
+fn worker_and_scope_drift_refuse_before_backend_or_metric_commit() {
+    let fixture = Fixture::new();
+    let mut worker = make_worker(&fixture);
+    let mut backend = ReferenceNeuronBatchBackendV1::default();
+    let other_worker =
+        NeuronMicrobatchPlanV1::freeze(id("worker.other"), snapshot(), 2_000, heads())
+            .expect("other worker plan");
+    let mut identity = snapshot().identity().clone();
+    identity.scope_digest = Digest32::of_bytes(b"other scope");
+    let other_snapshot = Arc::new(
+        NeuronFrozenFeatureV1::freeze(identity, vec![11, 22, 33]).expect("other scope"),
+    );
+    let other_scope =
+        NeuronMicrobatchPlanV1::freeze(id("worker.1"), other_snapshot, 2_000, heads())
+            .expect("other scope plan");
+    for (plan, error) in [
+        (other_worker, NeuronMicrobatchErrorV1::WorkerMismatch),
+        (other_scope, NeuronMicrobatchErrorV1::ScopeMismatch),
+    ] {
+        assert_eq!(
+            worker.run_reference(
+                1_000,
+                &plan,
+                &mut backend,
+                NeuronHostResourceSampleV1::default(),
+            ),
+            Err(error)
+        );
+    }
+    assert_eq!(backend.batch_invocations, 0);
+    assert_eq!(worker.metrics.recorded_sequence(), 0);
+    worker
+        .run_reference(
+            1_000,
+            &plan(),
+            &mut backend,
+            NeuronHostResourceSampleV1::default(),
+        )
+        .expect("rejected plans do not consume or poison the valid plan");
+    assert_eq!(backend.batch_invocations, 1);
+}
+
+#[test]
+fn planner_rejects_empty_and_oversized_head_batches() {
+    let oversized = (0..=MAX_BATCH)
+        .map(|index| NeuronBatchHeadV1 {
+            request_id: id(&format!("request.{index}")),
+            reservation_id: id(&format!("reservation.{index}")),
+            head_digest: Digest32::of_bytes(&index.to_be_bytes()),
+            expected_width: 3,
+        })
+        .collect();
+    for heads in [Vec::new(), oversized] {
+        assert!(matches!(
+            NeuronMicrobatchPlanV1::freeze(id("worker.1"), snapshot(), 2_000, heads),
+            Err(NeuronMicrobatchErrorV1::InvalidPlan)
+        ));
+    }
+}
+
 struct BadBackend {
     invocations: usize,
 }
