@@ -1,0 +1,175 @@
+--- qualified_T61/native_once.py
++++ terminal_gradients/single_compare.py
+@@ -1,4 +1,4 @@
+-"""One complete native comparison of the already frozen safe-action proposal."""
++"""Complete linear/all-cost comparison of one fixed final terminal-gradient iterate."""
+ from collections import Counter
+ from datetime import datetime, timezone
+ from fractions import Fraction as Q
+@@ -25,13 +25,14 @@
+ import joint_ndu
+ from owned_cleanup import cleanup_owned
+ 
+-HERE = Path(__file__).resolve().parent
++HERE = Path(sys.argv[1]).resolve()
+ FEATURE = Path('/home/qian-qi/.local/state/wsp-train64-features-20261204-v3')
+ COMPILED = Path('/home/qian-qi/.local/state/wsp-terminal-preserving-compiler-20261205-v1')
+-PRIMARY = Path('/home/qian-qi/.local/state/wsp-train64-joint-safe-q-20261205-v1')
++TRAINING = Path('/home/qian-qi/.local/state/wsp-terminal-q-gradient-20261205-v1')
++TARGET = COMPILED / 'output/02.TARGET.json'
+ BINARY = Path('/home/qian-qi/work/wsp-fit53-fixed-reference-20261204-v1/target/release/fit53-fixed-reference-native-reader')
+ MODEL_SHA = '608e4f54ebf89d85f9778a26034144c6c7cc3f5f8e0b988cbcd9a5ac57dcb937'
+-CANDIDATE_SHA = 'b30172388ef98765eb05e4859b71cb851086a91ded18acaacc225280c1f8f921'
++CANDIDATE_SHA = None
+ REFERENCE_SHA = '776d8403bf00e8ed36c9b9d64a4826818e8f37c455b6f364b40ecdc87edcb6b7'
+ IMPLEMENTATION = '67213cb881d05ba45abe67b4384d359c095f91f305aed69e54e414d873dba24b'
+ BINARY_SHA = '136cff88894084be49d93dbe04dfc296f7c86a5f8ad5fdd5a67f862793b44adf'
+@@ -170,6 +171,7 @@
+ 
+ 
+ def main():
++    global CANDIDATE_SHA
+     start=time.monotonic();os.umask(0o077)
+     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
+     resource.setrlimit(resource.RLIMIT_AS,(2*1024**3,)*2)
+@@ -178,7 +180,8 @@
+     def expired(signum,frame): raise TimeoutError('fixed native qualification budget')
+     signal.signal(signal.SIGALRM,expired);signal.signal(signal.SIGXCPU,expired);signal.setitimer(signal.ITIMER_REAL,450)
+     plan_raw=(HERE/'PLAN.json').read_bytes();plan=json.loads(plan_raw)
+-    check(len(sys.argv)==2 and sha(plan_raw)==sys.argv[1],'explicit_final_plan')
++    check(len(sys.argv)==3 and sha(plan_raw)==sys.argv[2],'explicit_final_plan')
++    CANDIDATE_SHA=plan['candidate_sha256']
+     check(shutil.disk_usage(HERE).free>=512*1024**2,'initial_free_headroom')
+     available=int(next(r.split()[1] for r in Path('/proc/meminfo').read_text().splitlines() if r.startswith('MemAvailable:')))*1024
+     check(available>=4*1024**3,'initial_memory_headroom')
+@@ -187,24 +190,28 @@
+     check(len(PINS)==len(plan['inputs'])+len(plan['sources']),'unique_input_pins')
+     out=HERE/'output';out.mkdir(mode=0o700,exist_ok=False)
+     save(out/'NATIVE_STARTED.json',{'plan_sha256':sha(plan_raw),'utc':datetime.now(timezone.utc).isoformat()})
+-    report={'schema':'hepta.train64.terminal-preserving-native-qualification.v1','status':'RUNNING',
++    report={'schema':'hepta.train64.terminal-gradient-all-cost-native-comparison.v1','method':plan['method'],'status':'RUNNING',
+             'plan_sha256':sha(plan_raw),'started_utc':datetime.now(timezone.utc).isoformat(),
+             'native_model_calls':0,'linear_model_calls':0,'ndu_model_calls':0,'optimizer_calls':0,'new_draws':0,'fresh64_accessed':False,'blind256_accessed':False,
+             'original_sha256':MODEL_SHA,'candidate_sha256':CANDIDATE_SHA,'environment_reference_sha256':REFERENCE_SHA,
+             'production_adoption':False,'reference_edit_fee':0,'calls':[],'worlds':[]}
+     try:
+         for path in PINS: read(path)
+-        compilation=json.loads(read(COMPILED/'output/RESULT.json'))
+-        check(compilation['status']=='COMPLETE_EXACT_PROPOSAL_REQUIRES_NATIVE' and compilation['native_eligible'] is True and
+-              compilation['inputs_unchanged'] is True and len(compilation['targets'])==25 and compilation['candidate_optimizer_calls']==19 and compilation['certificate_optimizer_calls']==5,'complete_exact_terminal_target_map')
+-        check(compilation['target_status_counts']=={'EXACT_FIXED_TARGET_INFEASIBLE':5,
+-              'EXACT_PROPOSAL_REQUIRES_NATIVE':14,'EXCLUDED_NON_SUBMIT_TARGET':6},'complete_25_target_outcomes')
+-        selection=json.loads(read(compilation['selection']['path']))
+-        selected=compilation['targets'][compilation['selected_target_index']]
+-        passing=[t for t in compilation['targets'] if t['status']=='EXACT_PROPOSAL_REQUIRES_NATIVE']
+-        check(passing and selected==passing[0]==selection['selected'] and selected['exact_gate']['pass'] and
+-              compilation['selected_target_index']==2 and selected['exact_gate']['changed_words']==61 and
+-              selected['candidate']==compilation['selected_candidate'],'preselected_after_complete_map')
++        training=json.loads(read(TRAINING/'output/RESULT.json'))
++        check(training['status']=='COMPLETED_REQUIRES_DUAL_NATIVE_COMPARISON' and training['inputs_unchanged']
++              and set(training['methods'])=={'fista','adam'},'fixed_completed_training')
++        method=plan['method'];check(method in ('fista','adam'),'fixed_method')
++        measured=training['methods'][method]['serialized_exact_check']
++        check(measured['budget_exact'] and measured['eligible_for_readonly_native_comparison']
++              and measured['exact_constraints']==34878,'fixed_final_budget_admissibility')
++        target_record=json.loads(read(TARGET))
++        check(target_record['index']==2 and target_record['target']['ordinal']==43
++              and target_record['target']['state']==19506 and target_record['target']['action']==5,'same_terminal_target')
++        selected={'candidate':measured['candidate'],'target':target_record['target'],
++                  'target_constraints':{'path':str(TARGET)},
++                  'exact_gate':{'changed_indices':measured['changed_indices'],'constraints':34878}}
++        report['serialized_margin_gate_passed']=measured['final_exact_gate']
++        report['serialized_margin_violations']=measured['exact_violations']
+         source_raw=read(FEATURE/'artifacts/TRAINED_MODEL.json');candidate_raw=read(selected['candidate']['path'])
+         reference_raw=read(FEATURE/'artifacts/ENVIRONMENT_REFERENCE.json')
+         check(sha(source_raw)==MODEL_SHA and sha(candidate_raw)==CANDIDATE_SHA and sha(reference_raw)==REFERENCE_SHA,'fixed_model_reference_bytes')
+@@ -222,9 +229,9 @@
+         check(sum(displacement)<=128 and max(displacement)<=16 and max(abs(new_values[i]) for i in allow)<17,'exact_budget_and_roundoff_domain')
+         check([i for i,(a,b) in enumerate(zip(old_words,new_words)) if a!=b]==selected['exact_gate']['changed_indices'],'exact_changed_words')
+         theta=[tuple(Q.from_float(x) for x in candidate['network']['w2'][a]+[candidate['network']['b2'][a]]) for a in range(3)]
+-        target_seal=json.loads(read(compilation['construction_seal']['path']))
++        target_seal=json.loads(read(COMPILED/'output/CONSTRUCTION_SEAL.json'))
+         check(len(target_seal['safe_actions'])==64,'all_frozen_terminal_masks')
+-        check(target_seal['safe_action_digest']==compilation['safe_action_digest'],'mask_digest_identity')
++        check(target_seal['safe_action_digest']=='9250b8ef34ffb07cc6edf87217322a3fa53ac8069c94b2c3ce6280a13b2dca32','mask_digest_identity')
+         mask_digest=hashlib.sha256(b'hepta.terminal-preserving.action-mask.v1\0');global_state=0;original_closure_count=0
+         allcost_build=json.loads(read(plan['all_cost_qualification']['build_receipt']['path']))
+         check(allcost_build['status']=='PASS' and allcost_build['reader_identity']['implementation_sha256']==NDU_IMPLEMENTATION,
+@@ -236,8 +243,8 @@
+         target=selected['target'];target_hit=False;target_gain=None;target_ndu_gain=None
+         target_constraints=json.loads(read(selected['target_constraints']['path']))
+         check(target_constraints['target']==target,'selected_target_constraints')
+-        expected_variable=compilation['common_action_constraints']+len(target_constraints['action_comparisons'])
+-        expected_fixed=compilation['constant_preservation_constraints']+len(target_constraints['constant_comparisons'])
++        expected_variable=34876+len(target_constraints['action_comparisons'])
++        expected_fixed=38212+len(target_constraints['constant_comparisons'])
+         check(expected_variable==34878 and expected_fixed==38214,'frozen_full_comparison_counts')
+         check(target['ordinal']==43 and target['action']==5 and target['state']==19506,'frozen_target_identity')
+         extraction=json.loads(read(FEATURE/'extraction/RESULT.json'))
+@@ -257,6 +264,7 @@
+             request_raw,response,call=invoke(out,f'{batch:02d}.linear','linear',request,BINARY,BINARY_SHA,report)
+             call['ordinals']=[2*batch,2*batch+1]
+             check(response['request_sha256']==sha(request_raw) and response['original_sha256']==MODEL_SHA and response['candidate_sha256']==CANDIDATE_SHA,'actual_native_model_request_binding')
++            check(response['profile']==request['profile'],'actual_linear_profile')
+             check(response['source_identity']['implementation_sha256']==IMPLEMENTATION and response['environment_reference_sha256']==REFERENCE_SHA,'actual_native_source_reference')
+             check(response['quality']['complete_requested_cohort_evaluated'] and len(response['worlds'])==len(response['quality']['worlds'])==2,'complete_native_pair')
+             ndu_request=dict(request)
+@@ -451,7 +459,13 @@
+             selected_root_ndu_gain=list(map(str,target_ndu_gain)),ndu_improvement_lower_bound_verified=ndu_lower_claim,
+             full_runtime_owner_qualified=False,candidate_selection_changed=False,
+             original_C0_mask_closure_count=original_closure_count,all_nonnegative_real_costs_certified=ndu_qualified,
+-            changed_actions_terminal_only=total_membership_failures==0,edit_cost_included=False)
++            changed_actions_terminal_only=total_membership_failures==0,edit_cost_included=False,
++            fixed_training_final_iterate=True,
++            linear_value_guard_qualified=bool(native_all and native_mean[0]>0 and not independent_negative and not independent_unresolved),
++            ndu_value_guard_qualified=bool(ndu_all and ndu_mean[0]>0 and not ndu_negative and not ndu_unresolved),
++            value_guards_qualified=bool(native_all and native_mean[0]>0 and not independent_negative and not independent_unresolved
++                                       and ndu_all and ndu_mean[0]>0 and not ndu_negative and not ndu_unresolved),
++            external_sufficient_certificate_distinct_from_native_value_guards=True)
+     except BaseException as error:
+         report.update(status='FAILED',error=repr(error),traceback=traceback.format_exc(),native_quality_qualified=False,joint_all_cost_TRAIN_reference_qualified=False)
+     finally:
+@@ -464,16 +478,40 @@
+             report.update(status='FAILED_INPUT_RECHECK',inputs_unchanged=False,input_recheck_error=repr(error),native_quality_qualified=False,joint_all_cost_TRAIN_reference_qualified=False)
+         if report['status']!='COMPARISON_COMPLETED':
+             report.update(native_quality_qualified=False,joint_all_cost_TRAIN_reference_qualified=False,
+-                          all_nonnegative_real_costs_certified=False)
++                          all_nonnegative_real_costs_certified=False,linear_native_quality_qualified=False,
++                          ndu_native_quality_qualified=False,external_safe_policy_certificate=False,
++                          linear_value_guard_qualified=False,ndu_value_guard_qualified=False,value_guards_qualified=False)
+         report.update(finished_utc=datetime.now(timezone.utc).isoformat(),wall_seconds=time.monotonic()-start,
+                       parent_cpu_seconds=time.process_time(),child_cpu_seconds=resource.getrusage(resource.RUSAGE_CHILDREN).ru_utime+resource.getrusage(resource.RUSAGE_CHILDREN).ru_stime,
+                       peak_parent_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                       checks=dict(COUNTS),check_count=sum(COUNTS.values()))
++        # Decide the final artifact budget before publishing any qualified result.
++        projected=(json.dumps(report,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
++        used=sum(p.stat().st_size for p in out.iterdir() if p.is_file())
++        if used+len(projected)>OUTPUT_CAP:
++            report.update(status='FAILED_EVIDENCE_BUDGET',error='projected final RESULT exceeds the frozen evidence cap',
++                          native_quality_qualified=False,joint_all_cost_TRAIN_reference_qualified=False,
++                          all_nonnegative_real_costs_certified=False,linear_native_quality_qualified=False,
++                          ndu_native_quality_qualified=False,external_safe_policy_certificate=False,
++                          linear_value_guard_qualified=False,ndu_value_guard_qualified=False,value_guards_qualified=False,
++                          evidence_bytes_before_result=used,unwritten_full_result_bytes=len(projected),
++                          unwritten_full_result_sha256=sha(projected))
++            failed=(json.dumps(report,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
++            if used+len(failed)>OUTPUT_CAP:
++                # The full raw streams remain retained; use the reserved final
++                # receipt space instead of publishing an oversized success.
++                report.pop('worlds',None);report.pop('calls',None)
++                report['large_summaries_omitted_due_to_budget']=True
++        final_raw=(json.dumps(report,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
++        if used+len(final_raw)>OUTPUT_CAP:
++            print(json.dumps({'status':'FAILED_EVIDENCE_BUDGET','plan_sha256':sha(plan_raw),
++                  'native_quality_qualified':False,'unwritten_result_sha256':sha(final_raw),
++                  'existing_evidence_bytes':used,'result_bytes':len(final_raw)}),flush=True)
++            raise RuntimeError('no reserved space remains for the final failure receipt')
+         receipt=save(out/'RESULT.json',report)
+-        check(sum(p.stat().st_size for p in out.iterdir() if p.is_file())<=OUTPUT_CAP,'final_evidence_budget')
+         print(json.dumps({'status':report['status'],'native_quality_qualified':report.get('native_quality_qualified',False),
+                           'receipt':receipt,'native_calls':report['native_model_calls'],'wall_seconds':report['wall_seconds'],'error':report.get('error')}),flush=True)
+-        if report['status'] in ('FAILED','FAILED_INPUT_RECHECK'):raise SystemExit(1)
++        if report['status'].startswith('FAILED'):raise SystemExit(1)
+ 
+ 
+ if __name__=='__main__':main()

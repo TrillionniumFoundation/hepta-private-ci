@@ -1,0 +1,20 @@
+{
+  "args": [
+    "-u",
+    "-c",
+    "import base64,gzip,hashlib,io,json,os,pathlib,sys,tarfile\np=json.loads(sys.stdin.read());raw=base64.b64decode(p['base64'],validate=True)\nassert len(raw)==p['bytes'] and hashlib.sha256(raw).hexdigest()==p['sha256']\nroot=pathlib.Path(p['remote']);os.umask(0o077);root.mkdir(mode=0o700,exist_ok=False)\nwith tarfile.open(fileobj=io.BytesIO(gzip.decompress(raw)),mode='r:') as t:\n members=t.getmembers();assert [x.name for x in members]==p['files']\n for m in members:\n  assert m.isfile() and '/' not in m.name and m.name not in ('.','..')\n  b=t.extractfile(m).read();assert len(b)==m.size\n  with (root/m.name).open('xb') as f:f.write(b);f.flush();os.fsync(f.fileno())\nplan=(root/'PLAN.json').read_bytes();assert hashlib.sha256(plan).hexdigest()==p['plan_sha256']\nfor x in json.loads(plan)['sources']:\n b=pathlib.Path(x['path']).read_bytes();assert len(b)==x['bytes'] and hashlib.sha256(b).hexdigest()==x['sha256']\nprint(json.dumps({'staged':str(root),'plan_sha256':p['plan_sha256'],'archive_sha256':p['sha256'],'new_model_calls_before_exec':0}),flush=True)\nos.execv('/usr/bin/python3',['/usr/bin/python3','-B',str(root/'native_once.py'),p['plan_sha256']])\n"
+  ],
+  "cpu_quota_percent": 100,
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "RAYON_NUM_THREADS": "1"
+  },
+  "executable": "/usr/bin/python3",
+  "host": "rog",
+  "idempotency_key": "neuron-terminal-preserving-native-20261205-v1-35c13567",
+  "memory_max_bytes": 2147483648,
+  "nice": 19,
+  "stdin": "__exact_semantic_component_000__",
+  "timeout_seconds": 480
+}

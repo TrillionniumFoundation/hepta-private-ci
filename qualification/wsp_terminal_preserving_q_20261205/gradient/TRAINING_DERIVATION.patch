@@ -1,0 +1,86 @@
+--- prior_train_joint_once.py
++++ train_terminal_once.py
+@@ -1,4 +1,4 @@
+-"""Reuse fixed gradient algorithms on exactly the joint91 action halfspaces."""
++"""Reuse fixed gradient algorithms on exactly the terminal-preserving action halfspaces."""
+ import os
+ for name in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):
+     os.environ[name]='1'
+@@ -23,10 +23,11 @@
+ import prior_train_once as fixed
+ 
+ HERE=Path(__file__).resolve().parent
+-PRIMARY=Path('/home/qian-qi/.local/state/wsp-train64-joint-safe-q-20261205-v1')
+-TARGET=Path('/home/qian-qi/.local/state/wsp-train64-joint-target-map-20261205-v2/output/01.TARGET.json')
++PRIMARY=Path('/home/qian-qi/.local/state/wsp-terminal-preserving-compiler-20261205-v1')
++HIDDEN=Path('/home/qian-qi/.local/state/wsp-train64-joint-safe-q-20261205-v1/output/HIDDEN.f64le')
++TARGET=Path('/home/qian-qi/.local/state/wsp-terminal-preserving-compiler-20261205-v1/output/02.TARGET.json')
+ FEATURE=Path('/home/qian-qi/.local/state/wsp-train64-features-20261204-v3')
+-M=31797
++M=34878
+ 
+ 
+ def main():
+@@ -34,7 +35,7 @@
+     cpus=sorted(os.sched_getaffinity(0));os.sched_setaffinity(0,{cpus[min(1,len(cpus)-1)]})
+     resource.setrlimit(resource.RLIMIT_CPU,(450,465));resource.setrlimit(resource.RLIMIT_AS,(2*1024**3,)*2)
+     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+-    def timeout(signum,frame):raise TimeoutError('frozen joint gradient job budget')
++    def timeout(signum,frame):raise TimeoutError('frozen terminal gradient job budget')
+     signal.signal(signal.SIGALRM,timeout);signal.signal(signal.SIGXCPU,timeout);signal.setitimer(signal.ITIMER_REAL,600)
+     started,cpu=time.perf_counter(),time.process_time()
+     plan_raw=(HERE/'PLAN.json').read_bytes();assert len(sys.argv)==2 and fixed.sha(plan_raw)==sys.argv[1]
+@@ -45,7 +46,7 @@
+     assert not any(any(bad in name for bad in ['CANDIDATE','SOLVER','EXACT_SLACKS','blind','fresh64']) for name in pins)
+     fixed.PINS.update(pins);fixed.M=M
+     out=HERE/'output';out.mkdir(mode=0o700,exist_ok=False)
+-    result={'schema':'hepta.joint-q.matched-gradient-comparison.v1','status':'RUNNING',
++    result={'schema':'hepta.terminal-preserving-q.matched-gradient-comparison.v1','status':'RUNNING',
+             'plan_sha256':fixed.sha(plan_raw),'started_utc':datetime.now(timezone.utc).isoformat(),
+             'new_model_calls':0,'new_draws':0,'lp_calls':0,'fresh64_accessed':False,'blind256_accessed':False,
+             'lp_candidate_or_solution_or_duals_read':False,'methods':{}}
+@@ -56,24 +57,24 @@
+         assert fixed.sha(model_raw)=='608e4f54ebf89d85f9778a26034144c6c7cc3f5f8e0b988cbcd9a5ac57dcb937'
+         model=json.loads(model_raw)
+         target=json.loads(fixed.read(TARGET))
+-        assert target['index']==1 and target['target']['ordinal']==7 and target['target']['state']==3164 and target['target']['action']==4
+-        with np.load(io.BytesIO(fixed.read(PRIMARY/'output/NUMERICAL_LP.npz')),allow_pickle=False) as data:
++        assert target['index']==2 and target['target']['ordinal']==43 and target['target']['state']==19506 and target['target']['action']==5
++        with np.load(io.BytesIO(fixed.read(PRIMARY/'output/COMMON_LP.npz')),allow_pickle=False) as data:
+             full=csr_matrix((data['data'],data['indices'],data['indptr']),shape=tuple(data['shape']))
+-            assert full.shape==(32094,294) and full[:31795,147:].nnz==0
+-            common=full[:31795,:147].tocsr();common_b=data['b'][:31795].copy()
++            assert full.shape==(34876,294) and full[:,147:].nnz==0
++            common=full[:,:147].tocsr();common_b=data['b'].copy()
+         matrix=target['target_matrix']
+         new=csr_matrix((matrix['data'],matrix['indices'],matrix['indptr']),shape=tuple(matrix['shape']))
+         assert new.shape==(2,294) and new[:,147:].nnz==0
+         A=vstack((common,new[:,:147]),format='csr');b=np.r_[common_b,np.asarray(matrix['b'])]
+         assert A.shape==(M,147) and b.shape==(M,) and np.isfinite(A.data).all() and np.isfinite(b).all()
+-        descriptions=json.loads(gzip.decompress(fixed.read(PRIMARY/'output/CONSTRAINT_DESCRIPTIONS.json.gz')))
+-        assert len(descriptions['rows'])==31799 and len(descriptions['fixed_comparisons'])==38210
+-        assert all(x['kind']=='preservation' for x in descriptions['rows'][:31795])
+-        assert all(x['kind']=='improvement' for x in descriptions['rows'][31795:])
+-        descriptions['rows']=descriptions['rows'][:31795]+target['action_comparisons']
++        descriptions=json.loads(gzip.decompress(fixed.read(PRIMARY/'output/PRESERVATION_DESCRIPTIONS.json.gz')))
++        assert len(descriptions['rows'])==34876 and len(descriptions['fixed_comparisons'])==38212
++        assert all(x['kind']=='preservation' for x in descriptions['rows'])
++        assert all(x['kind']=='improvement' for x in target['action_comparisons'])
++        descriptions['rows']=descriptions['rows']+target['action_comparisons']
+         descriptions['fixed_comparisons']+=target['constant_comparisons']
+-        assert len(descriptions['rows'])==M and len(descriptions['fixed_comparisons'])==38212
+-        hidden=np.frombuffer(fixed.read(PRIMARY/'output/HIDDEN.f64le'),dtype='<f8').reshape(29215,48)
++        assert len(descriptions['rows'])==M and len(descriptions['fixed_comparisons'])==38214
++        hidden=np.frombuffer(fixed.read(HIDDEN),dtype='<f8').reshape(29215,48)
+         assert np.isfinite(hidden).all() and np.abs(hidden).max()<=1
+         # This helper is unchanged from the already qualified prior comparator.
+         # It reconstructs every exact coefficient and every fixed terminal order.
+@@ -88,7 +89,7 @@
+         result['construction_seconds']=time.perf_counter()-started
+         result['matrix']=fixed.pin(out/'ASSEMBLED_TRAINING_MATRIX.npz')
+         result['descriptions']=description_pin
+-        result['constraint_rows']=M;result['fixed_comparisons']=38212
++        result['constraint_rows']=M;result['fixed_comparisons']=38214
+         displacements={}
+         for method in fixed.METHODS:
+             displacement,record=fixed.train(A,b,method,out/method)
