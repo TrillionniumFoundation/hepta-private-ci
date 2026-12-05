@@ -201,7 +201,7 @@ def run(output: Path, targets: Path) -> int:
             "--manifest-path",
             "../apps/hepta-control-ui/rust/Cargo.toml",
             "--config-file",
-            ".config/nextest.toml",
+            "../apps/hepta-control-ui/rust/.config/nextest.toml",
             "-p",
             "hepta-control-core",
             "--no-capture",
