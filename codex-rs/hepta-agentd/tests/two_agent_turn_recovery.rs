@@ -38,7 +38,7 @@ use codex_hepta_fleet::AgentLifecycle;
 use core_test_support::responses;
 use core_test_support::streaming_sse::StreamingSseChunk;
 use core_test_support::streaming_sse::StreamingSseServer;
-use core_test_support::streaming_sse::start_streaming_sse_server;
+use core_test_support::streaming_sse::start_response_gated_sse_server;
 use serde_json::Value;
 use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
@@ -455,7 +455,7 @@ async fn start_queued_if_pending(
 #[tokio::test]
 async fn held_response_keeps_physical_capture_and_following_requests_live() -> Result<()> {
     let (release, gate) = oneshot::channel();
-    let (server, mut completions) = start_streaming_sse_server(vec![
+    let (server, mut completions) = start_response_gated_sse_server(vec![
         vec![StreamingSseChunk {
             gate: Some(gate),
             body: final_sse("held-response"),
@@ -514,6 +514,17 @@ async fn held_response_keeps_physical_capture_and_following_requests_live() -> R
                 .collect::<Vec<_>>()
     );
 
+    let mut first_header_byte = [0_u8; 1];
+    ensure!(
+        timeout(
+            STABLE_REQUEST_WINDOW,
+            first.read_exact(&mut first_header_byte),
+        )
+        .await
+        .is_err(),
+        "held response exposed HTTP headers before explicit release"
+    );
+
     release
         .send(())
         .map_err(|()| anyhow!("response gate closed before explicit release"))?;
@@ -540,11 +551,12 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
     let agent_a = fleet.register(AGENT_A, "workspace-a")?;
     let agent_b = fleet.register(AGENT_B, "workspace-b")?;
 
-    // Withhold each first response until its observed lifecycle boundary.
+    // Withhold each first response, including its HTTP headers, until its
+    // observed lifecycle boundary.
     // These gates await asynchronously, so a held provider cannot occupy a
     // runtime worker or complete early when the host is busy.
     let (hold_a, gate_a) = oneshot::channel();
-    let (model_a, _) = start_streaming_sse_server(vec![
+    let (model_a, _) = start_response_gated_sse_server(vec![
         vec![StreamingSseChunk {
             gate: Some(gate_a),
             body: final_sse("agent-a-killed-response"),
@@ -560,7 +572,7 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
     ])
     .await;
     let (release_b, gate_b) = oneshot::channel();
-    let (model_b, _) = start_streaming_sse_server(vec![
+    let (model_b, _) = start_response_gated_sse_server(vec![
         vec![StreamingSseChunk {
             gate: Some(gate_b),
             body: final_sse("agent-b-original-response"),
