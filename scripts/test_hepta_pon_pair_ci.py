@@ -526,6 +526,7 @@ class AggregateGateTests(unittest.TestCase):
                 NATIVE="true",
                 FULL_REPO="true",
                 PON_PAIR=flag,
+                LEARNING="true",
             )
             completed = subprocess.run(
                 ["bash", "-c", shell],

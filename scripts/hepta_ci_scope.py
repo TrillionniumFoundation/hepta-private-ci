@@ -127,6 +127,23 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
         ):
             raise ValueError(f"invalid repository path: {path!r}")
 
+        if (
+            path.startswith("qualification/learning-artifacts/")
+            or path.startswith("docs/modules/learning.artifacts/")
+            or path in {
+                "scripts/hepta-learning-artifacts-qualification.py",
+                "scripts/hepta_learning_artifacts_qualification.py",
+                "scripts/hepta_learning_artifacts_claims.py",
+                "scripts/hepta-lane-e-closure.py",
+                "scripts/test_hepta_learning_artifacts_qualification.py",
+                "scripts/test_hepta_learning_artifacts_claims.py",
+                "scripts/test_hepta_learning_artifacts_ci.py",
+            }
+        ):
+            selected.add("learning")
+            derived = True
+            continue
+
         if len(parts) > 2 and parts[0] == "codex-rs" and parts[1] in PON_PACKAGES:
             pon_pair = True
         if path in {

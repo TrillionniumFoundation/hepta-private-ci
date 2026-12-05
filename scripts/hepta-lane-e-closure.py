@@ -10,9 +10,10 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-
-from hepta_workflow_commands import workflow_commands
 from typing import Any
+
+from hepta_learning_artifacts_claims import verify_artifact_claim_state
+from hepta_workflow_commands import workflow_commands
 
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX_PATH = ROOT / "docs/lane-e/LANE_E_IMPLEMENTATION_MATRIX.json"
@@ -832,6 +833,7 @@ def verify() -> Findings:
     verify_product_writer_exclusivity(findings)
     verify_authority_posture(findings)
     verify_workflow(findings)
+    verify_artifact_claim_state(ROOT, findings)
     return findings
 
 
