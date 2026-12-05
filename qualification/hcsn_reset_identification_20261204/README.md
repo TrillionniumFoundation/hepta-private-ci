@@ -29,6 +29,14 @@ The audit baseline is `494689d10dde0883f9140b9ed6c42f1c97833fac`. Subsequent res
 
 The fullphase source-recovery package under `reports/fullphase_replay_20261204/` is separate from reset-mixture training. Its final lifecycle and independent scientific outcome must be read from actual execution records when present; a recovered source or queued job is not a completed experiment.
 
+## Moving-boundary and direct-kernel follow-up
+
+- [Moving-boundary contract](normalized_flux/MOVING_BOUNDARY_CONTRACT.md), [complete reverse-chain review](normalized_flux/MOVING_EULER_ADJOINT_REVIEW.md), and [actual forty-parameter qualification](moving_boundary_qualification/REPORT.zh.md): 9/9 predeclared gates; zero training steps.
+- [Indexed-cashflow exact price subfamily](normalized_flux/INDEXED_MOVING_BOUNDARY_EXACT_SUBCASE.md) and [frozen independent oracle](indexed_boundary_oracle/PROTOCOL.md).
+- [FPT boundary regularity](normalized_flux/FPT_BOUNDARY_REGULARITY.md): continuous default-event probability need not be C1 at the wall.
+- [Direct positive-kernel editing](normalized_flux/DIRECT_POSITIVE_KERNEL_EDITING.md) and [complete-state memory theorem](normalized_flux/MINIMAL_MEMORY_THEOREM.md), with [independent static review](normalized_flux/NEW_KERNEL_AND_MEMORY_STATIC_REVIEW.md).
+- [Compression v1 failure](normalized_compression/REPORT.zh.md) is retained in full. [Constructive v2](normalized_compression_v2/PROTOCOL.md) has separate frozen sources and a declared reuse of the unchanged independent interval checker.
+
 ## Restore split original evidence
 
 The original arrays and large raw results listed in `SPLIT_ARTIFACTS.json` exceed the repository's per-blob limit. Their exact bytes are stored in numbered parts. Run from this package directory:

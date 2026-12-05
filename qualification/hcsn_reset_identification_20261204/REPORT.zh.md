@@ -110,6 +110,20 @@ dX_i=b_i(X_i,u_i,A_i,L_i)\,dt+\sigma_i\,dW_i.
 新[动态梯度资格](dynamic_flux_qualification/PROTOCOL.md)在ROG CPU完成：两单元、104主动节点、确定delay queue、18个参数，七个预设门通过。完整adjoint与中心差分最大误差3.793309e-13；删掉反馈链或初态导数时，误差分别7.335836e-5、6.182196e-4。主函数3.718131秒、训练步数零；这是同一个固定离散forward的BP正确性证据，不是免BP训练或连续方程误差证书。
 
 
+### 真正移动的神经阈值、可保留闭式的金融子族与记忆限制
+
+[移动边界合同](normalized_flux/MOVING_BOUNDARY_CONTRACT.md) 明确 x=log V−log B 的漂移必须含 −d log B/dt，不能只在静态价格中换 B。固定相对 reset/reflecting domain、正噪声和完整初态时，线性 boundary filter 与有界期望反馈具有有限时域 law-level 唯一性和局部可微性；[独立反向链推导](normalized_flux/MOVING_EULER_ADJOINT_REVIEW.md) 包含 boundary velocity、level 和初态全部信用。
+
+已按封存协议完成[40参数动态边界资格](moving_boundary_qualification/REPORT.zh.md)：9/9预定门通过，完整梯度对主有限差分最大差2.513328e-10，漏速度链和漏level状态链的误差为7.853580e-4与1.175993e-3。log边界实际移动.0097692，质量误差7.77e-15。原三网格轨迹和完整active/age历史已恢复；CPU主段8.790225秒、训练步数零，不作为任务或训练速度证据。
+
+另一个可严格保留原金融闭式的[指数化现金流子族](normalized_flux/INDEXED_MOVING_BOUNDARY_EXACT_SUBCASE.md) 要求所有存续 coupon/principal 按同一确定性 exp(ct) 指数化，完整债价/equity/default可映射到 rate=r−c 的原模型，B(t)=exp(ct)b*(r−c)。这不适用于任意神经反馈边界；其完整现金流、PDE、首达和两类参数导数的[独立oracle](indexed_boundary_oracle/PROTOCOL.md)已先封存，数值结果另报。
+
+[跨壁正则性](normalized_flux/FPT_BOUNDARY_REGULARITY.md) 证明自然延拓 default-event CDF 在壁上一般连续但非C1；equity smooth pasting不会自动使另一通道也C1。通常的分段梯度/BP仍可用，但不能称处处有唯一经典导数。
+
+[动态记忆命题](normalized_flux/MINIMAL_MEMORY_THEOREM.md) 则对当前有限正birth-death+delay queue解析证明：完整refractory质量时间序列可以区分全部初态，而三个即时读出不能作为完整Markov状态。104+5状态的simplex在全初态、精确、连续编码合同下需要至少108实自由度；这不是单路径或实际任务的维度下界，不排除近似或受限可达族。正核求积压缩也不会自动压缩这份动态记忆。
+
+压缩[v1](normalized_compression/REPORT.zh.md)唯一LP返回status4、零迭代、无候选，独立检查器保留缺字段失败，没有压缩或速度结论。新[正nullspace构造v2](normalized_compression_v2/PROTOCOL.md)使用独立预先声明的算法和原样复用的严格区间检查器，候选/结果不得覆盖v1失败。
+
 ## 3. 仓库实验不能跳过的正负证据
 
 下表均为已有研究记录，不是本轮重新运行。不同任务、预算和分割的数字不能横向当成单一排行榜。
@@ -251,6 +265,9 @@ dX=[.48-H(X)]dt+\sqrt{.008}\,dW.
 
 对可消去读出的 profile objective，包络定理免去 `dW*/dθ`，但仍保留特征 Jacobian `Dθφ`。局部头的最优目标差，可以在明确正则和 Jacobian 控制下传播成梯度误差界；没有这些条件，极小的读出 gap 不能证明隐藏网络稳定或训练完成。完整推导和可编辑方向覆盖诊断见 [独立综述](reports/review/REVIEW_AND_SOURCES.md)。
 
+
+[正核内部直接编辑](normalized_flux/DIRECT_POSITIVE_KERNEL_EDITING.md)进一步给出无BP的明确正面子问题：当输入固定且模块三通道目标已知，z确定公共分母，因此非负核权重拟合及保留条件成为线性等式/不等式，可作凸的最小改动QP；两权重例子有显式解。同时logit(z)必须单调凹、两个active特征须落入固定凸包，不能任意指定目标。保持真实reset-mixture物理的较小子族也有同类线性接口。它不提供隐藏层任务目标，也不把未知输入矩阵的整网优化变成同一个凸问题。
+
 ### 已用实际33状态参考完成一个隐藏信用的精确子问题
 
 [可观察性研究](fit53_observability/REPORT.zh.md) 使用原 fit53 的真实 READ 发射合同和固定参考表，没有另造一个 reset bridge。设同一未知初始信念 p 可被重复制备，选定12种受控的单次 READ 条件分布，以 O 表示其观察矩阵。未来某个固定任务概率 rᵀp 能对所有信念由 Op 唯一确定，当且仅当 r 属于常数行与 O 的行空间。
@@ -293,7 +310,9 @@ dX=[.48-H(X)]dt+\sqrt{.008}\,dW.
 | 原八臂 missing result | 65003、65017实际T4完成并核验，原raw完整恢复 | 65029提交效果UNKNOWN且原resume403；三seed聚合未完成 |
 | 实际48维隐藏层是否丢失自身belief | 给定完整public下，理想实数映射单射有精确证书 | 有限精度、真实环境belief、后续任务读出与保持 |
 | 正核稳态函数与梯度 | 12输入独立函数值/导数门与Torch门通过；旧物理残差门保留失败 | 全域误差、逆映射条件数、可训练物理参数 |
-| 有界反馈动态模型 | 条件适定性证明；有限离散18参adjoint七门通过 | 时空保真、移动壁、状态压缩与任务收益 |
+| 有界反馈及移动阈值 | 条件适定/可微性证明；18参七门与移动壁40参九门通过 | 时空保真、受限任务下的近似状态压缩、任务收益 |
+| 正核求积压缩 | v1求解器失败与独立拒绝完整保留；新v2封存 | 实际正候选、全区间函数/导数误差、原始计时 |
+| 全初态动态记忆 | 固定有限正链下的精确可观测性与连续编码下界已证明 | 实际可达族与有误差界的低维近似 |
 | 全模态/大模型优势 | 未获证明；目前原八臂tanh更快且分数更高 | 强基线、未暴露任务、相同质量与生命周期预算 |
 | 整网免 BP | 局部解析拟合和 #8030 有限域安全编辑是正例，完整替代未获证明 | 隐藏层信用分配、目标可表示性、未暴露域和总成本 |
 | 新模型生产接入 | 本轮保持独立研究 | 新模型族、学习收据、完整采用/恢复/消费链 |
