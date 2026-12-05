@@ -1,0 +1,242 @@
+hia-asm.v1 hepta.hia.program.v8 codex_assistant_text
+fn f0(b1_source:readbuf,b1_output:mutbuf,b1_workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(b1_source:readbuf,b1_output:mutbuf,b1_workspace:mutbuf)
+  b1_size:usize = buffer.len(b1_source)
+  b1_required:usize = const() {"value":64}
+  b1_exact:bool = compare.eq(b1_size,b1_required)
+  branch b1_exact header(b1_source,b1_output) invalid()
+block header(b2_h_source:readbuf,b2_h_output:mutbuf)
+  b2_h_0:usize = const() {"value":0}
+  b2_h_8:usize = const() {"value":8}
+  b2_h_16:usize = const() {"value":16}
+  b2_h_24:usize = const() {"value":24}
+  b2_h_32:usize = const() {"value":32}
+  b2_h_40:usize = const() {"value":40}
+  b2_h_48:usize = const() {"value":48}
+  b2_h_56:usize = const() {"value":56}
+  b2_version:u64 = call(b2_h_source,b2_h_0) {"function":"read_word"}
+  b2_operation:u64 = call(b2_h_source,b2_h_8) {"function":"read_word"}
+  b2_mode:u64 = call(b2_h_source,b2_h_16) {"function":"read_word"}
+  b2_phase:u64 = call(b2_h_source,b2_h_24) {"function":"read_word"}
+  b2_visible:u64 = call(b2_h_source,b2_h_32) {"function":"read_word"}
+  b2_citations:u64 = call(b2_h_source,b2_h_40) {"function":"read_word"}
+  b2_segments:u64 = call(b2_h_source,b2_h_48) {"function":"read_word"}
+  b2_reserved:u64 = call(b2_h_source,b2_h_56) {"function":"read_word"}
+  b2_frame_ok:bool = call(b2_version,b2_operation,b2_mode,b2_phase,b2_visible,b2_citations,b2_segments,b2_reserved) {"function":"valid_frame"}
+  branch b2_frame_ok capacity(b2_h_source,b2_h_output,b2_operation,b2_mode,b2_phase,b2_visible,b2_citations,b2_segments) invalid()
+block capacity(b3_c_source:readbuf,b3_c_output:mutbuf,b3_c_op:u64,b3_c_mode:u64,b3_c_phase:u64,b3_c_visible:u64,b3_c_citations:u64,b3_c_segments:u64)
+  b3_c_required:usize = const() {"value":96}
+  b3_c_available:usize = buffer.len(b3_c_output)
+  b3_c_fits:bool = compare.ge(b3_c_available,b3_c_required)
+  branch b3_c_fits decide(b3_c_source,b3_c_output,b3_c_op,b3_c_mode,b3_c_phase,b3_c_visible,b3_c_citations,b3_c_segments) short_output()
+block decide(b4_d_source:readbuf,b4_d_output:mutbuf,b4_d_op:u64,b4_d_mode:u64,b4_d_phase:u64,b4_d_visible:u64,b4_d_citations:u64,b4_d_segments:u64)
+  b4_action:u64,b4_next:u64,b4_value:u64 = call(b4_d_op,b4_d_mode,b4_d_phase,b4_d_visible,b4_d_citations,b4_d_segments) {"function":"decision"}
+  _ = call(b4_d_source,b4_d_output,b4_action,b4_next,b4_value) {"function":"write_reply"}
+  b4_written:u32 = const() {"value":96}
+  ret(b4_written)
+block invalid()
+  b5_invalid_code:u32 = const() {"value":4294967295}
+  ret(b5_invalid_code)
+block short_output()
+  b6_short_code:u32 = const() {"value":4294967294}
+  ret(b6_short_code)
+end
+fn valid_frame(b1_version:u64,b1_operation:u64,b1_mode:u64,b1_phase:u64,b1_visible:u64,b1_citations:u64,b1_segments:u64,b1_reserved:u64) -> (bool) effects() entry(entry)
+block entry(b1_version:u64,b1_operation:u64,b1_mode:u64,b1_phase:u64,b1_visible:u64,b1_citations:u64,b1_segments:u64,b1_reserved:u64)
+  b1_zero:u64 = const() {"value":0}
+  b1_one:u64 = const() {"value":1}
+  b1_two:u64 = const() {"value":2}
+  b1_three:u64 = const() {"value":3}
+  b1_version_ok:bool = compare.eq(b1_version,b1_one)
+  b1_operation_ok:bool = compare.le(b1_operation,b1_two)
+  b1_mode_ok:bool = compare.le(b1_mode,b1_one)
+  b1_phase_ok:bool = compare.le(b1_phase,b1_three)
+  b1_reserved_ok:bool = compare.eq(b1_reserved,b1_zero)
+  b1_pair_a:bool = bool.and(b1_version_ok,b1_operation_ok)
+  b1_pair_b:bool = bool.and(b1_mode_ok,b1_phase_ok)
+  b1_pair_c:bool = bool.and(b1_pair_a,b1_pair_b)
+  b1_basic_ok:bool = bool.and(b1_pair_c,b1_reserved_ok)
+  branch b1_basic_ok operation(b1_operation,b1_mode,b1_phase,b1_visible,b1_citations,b1_segments) invalid()
+block operation(b2_o_op:u64,b2_o_mode:u64,b2_o_phase:u64,b2_o_visible:u64,b2_o_citations:u64,b2_o_segments:u64)
+  b2_o_two:u64 = const() {"value":2}
+  b2_is_empty:bool = compare.eq(b2_o_op,b2_o_two)
+  branch b2_is_empty empty(b2_o_mode,b2_o_phase) stream(b2_o_op,b2_o_mode,b2_o_phase,b2_o_visible,b2_o_citations,b2_o_segments)
+block empty(b3_e_mode:u64,b3_e_phase:u64)
+  b3_e_zero:u64 = const() {"value":0}
+  b3_mode_zero:bool = compare.eq(b3_e_mode,b3_e_zero)
+  b3_phase_zero:bool = compare.eq(b3_e_phase,b3_e_zero)
+  b3_empty_ok:bool = bool.and(b3_mode_zero,b3_phase_zero)
+  ret(b3_empty_ok)
+block stream(b4_s_op:u64,b4_s_mode:u64,b4_s_phase:u64,b4_s_visible:u64,b4_s_citations:u64,b4_s_segments:u64)
+  b4_s_zero:u64 = const() {"value":0}
+  b4_is_begin:bool = compare.eq(b4_s_phase,b4_s_zero)
+  branch b4_is_begin begin(b4_s_visible,b4_s_citations,b4_s_segments) result(b4_s_op,b4_s_mode,b4_s_phase,b4_s_citations,b4_s_segments)
+block begin(b5_b_visible:u64,b5_b_citations:u64,b5_b_segments:u64)
+  b5_b_zero:u64 = const() {"value":0}
+  b5_no_visible:bool = compare.eq(b5_b_visible,b5_b_zero)
+  b5_no_citations:bool = compare.eq(b5_b_citations,b5_b_zero)
+  b5_no_segments:bool = compare.eq(b5_b_segments,b5_b_zero)
+  b5_first_empty:bool = bool.and(b5_no_visible,b5_no_citations)
+  b5_begin_ok:bool = bool.and(b5_first_empty,b5_no_segments)
+  ret(b5_begin_ok)
+block result(b6_r_op:u64,b6_r_mode:u64,b6_r_phase:u64,b6_r_citations:u64,b6_r_segments:u64)
+  b6_r_one:u64 = const() {"value":1}
+  b6_is_citation:bool = compare.eq(b6_r_phase,b6_r_one)
+  branch b6_is_citation citation(b6_r_segments) plan(b6_r_op,b6_r_mode,b6_r_phase,b6_r_citations)
+block citation(b7_c_segments:u64)
+  b7_c_zero:u64 = const() {"value":0}
+  b7_citation_ok:bool = compare.eq(b7_c_segments,b7_c_zero)
+  ret(b7_citation_ok)
+block plan(b8_p_op:u64,b8_p_mode:u64,b8_p_phase:u64,b8_p_citations:u64)
+  b8_p_zero:u64 = const() {"value":0}
+  b8_p_one:u64 = const() {"value":1}
+  b8_p_two:u64 = const() {"value":2}
+  b8_plan_enabled:bool = compare.eq(b8_p_mode,b8_p_one)
+  b8_no_citations:bool = compare.eq(b8_p_citations,b8_p_zero)
+  b8_plan_shape:bool = bool.and(b8_plan_enabled,b8_no_citations)
+  b8_is_push_result:bool = compare.eq(b8_p_phase,b8_p_two)
+  b8_is_finish:bool = compare.eq(b8_p_op,b8_p_one)
+  b8_stage_allowed:bool = bool.or(b8_is_push_result,b8_is_finish)
+  b8_plan_ok:bool = bool.and(b8_plan_shape,b8_stage_allowed)
+  ret(b8_plan_ok)
+block invalid()
+  b9_invalid_result:bool = const() {"value":false}
+  ret(b9_invalid_result)
+end
+fn decision(b1_operation:u64,b1_mode:u64,b1_phase:u64,b1_visible:u64,b1_citations:u64,b1_segments:u64) -> (u64,u64,u64) effects() entry(entry)
+block entry(b1_operation:u64,b1_mode:u64,b1_phase:u64,b1_visible:u64,b1_citations:u64,b1_segments:u64)
+  b1_two:u64 = const() {"value":2}
+  b1_is_empty:bool = compare.eq(b1_operation,b1_two)
+  branch b1_is_empty empty(b1_visible,b1_citations,b1_segments) stream(b1_operation,b1_mode,b1_phase,b1_visible,b1_segments)
+block empty(b2_e_visible:u64,b2_e_citations:u64,b2_e_segments:u64)
+  b2_e_zero:u64 = const() {"value":0}
+  b2_e_one:u64 = const() {"value":1}
+  b2_e_four:u64 = const() {"value":4}
+  b2_e_nine:u64 = const() {"value":9}
+  b2_no_visible:bool = compare.eq(b2_e_visible,b2_e_zero)
+  b2_no_citations:bool = compare.eq(b2_e_citations,b2_e_zero)
+  b2_no_segments:bool = compare.eq(b2_e_segments,b2_e_zero)
+  b2_first_empty:bool = bool.and(b2_no_visible,b2_no_citations)
+  b2_all_empty:bool = bool.and(b2_first_empty,b2_no_segments)
+  b2_empty_value:u64 = select(b2_all_empty,b2_e_one,b2_e_zero)
+  ret(b2_e_nine,b2_e_four,b2_empty_value)
+block stream(b3_s_op:u64,b3_s_mode:u64,b3_s_phase:u64,b3_s_visible:u64,b3_s_segments:u64)
+  b3_s_zero:u64 = const() {"value":0}
+  b3_is_begin:bool = compare.eq(b3_s_phase,b3_s_zero)
+  branch b3_is_begin begin(b3_s_op) after_citation(b3_s_op,b3_s_mode,b3_s_phase,b3_s_visible,b3_s_segments)
+block begin(b4_b_op:u64)
+  b4_b_zero:u64 = const() {"value":0}
+  b4_b_one:u64 = const() {"value":1}
+  b4_b_two:u64 = const() {"value":2}
+  b4_is_push:bool = compare.eq(b4_b_op,b4_b_zero)
+  b4_citation_action:u64 = select(b4_is_push,b4_b_one,b4_b_two)
+  ret(b4_citation_action,b4_b_one,b4_b_zero)
+block after_citation(b5_c_op:u64,b5_c_mode:u64,b5_c_phase:u64,b5_c_visible:u64,b5_c_segments:u64)
+  b5_c_one:u64 = const() {"value":1}
+  b5_is_citation:bool = compare.eq(b5_c_phase,b5_c_one)
+  branch b5_is_citation citation(b5_c_mode) after_plan(b5_c_op,b5_c_phase,b5_c_visible,b5_c_segments)
+block citation(b6_c_mode:u64)
+  b6_c_zero:u64 = const() {"value":0}
+  b6_c_one:u64 = const() {"value":1}
+  b6_c_two:u64 = const() {"value":2}
+  b6_c_three:u64 = const() {"value":3}
+  b6_c_four:u64 = const() {"value":4}
+  b6_plan_enabled:bool = compare.eq(b6_c_mode,b6_c_one)
+  b6_citation_action:u64 = select(b6_plan_enabled,b6_c_four,b6_c_three)
+  b6_citation_next:u64 = select(b6_plan_enabled,b6_c_two,b6_c_four)
+  ret(b6_citation_action,b6_citation_next,b6_c_zero)
+block after_plan(b7_p_op:u64,b7_p_phase:u64,b7_p_visible:u64,b7_p_segments:u64)
+  b7_p_two:u64 = const() {"value":2}
+  b7_is_push_result:bool = compare.eq(b7_p_phase,b7_p_two)
+  branch b7_is_push_result plan(b7_p_op) tail(b7_p_visible,b7_p_segments)
+block plan(b8_p_op:u64)
+  b8_p_zero:u64 = const() {"value":0}
+  b8_p_three:u64 = const() {"value":3}
+  b8_p_four:u64 = const() {"value":4}
+  b8_p_five:u64 = const() {"value":5}
+  b8_p_six:u64 = const() {"value":6}
+  b8_is_push:bool = compare.eq(b8_p_op,b8_p_zero)
+  b8_plan_action:u64 = select(b8_is_push,b8_p_five,b8_p_six)
+  b8_plan_next:u64 = select(b8_is_push,b8_p_four,b8_p_three)
+  ret(b8_plan_action,b8_plan_next,b8_p_zero)
+block tail(b9_t_visible:u64,b9_t_segments:u64)
+  b9_t_zero:u64 = const() {"value":0}
+  b9_t_four:u64 = const() {"value":4}
+  b9_t_seven:u64 = const() {"value":7}
+  b9_t_eight:u64 = const() {"value":8}
+  b9_no_visible:bool = compare.eq(b9_t_visible,b9_t_zero)
+  b9_no_segments:bool = compare.eq(b9_t_segments,b9_t_zero)
+  b9_tail_empty:bool = bool.and(b9_no_visible,b9_no_segments)
+  b9_tail_action:u64 = select(b9_tail_empty,b9_t_eight,b9_t_seven)
+  ret(b9_tail_action,b9_t_four,b9_t_zero)
+end
+fn write_reply(b1_source:readbuf,b1_output:mutbuf,b1_action:u64,b1_next:u64,b1_value:u64) -> () effects(read,write,trap) entry(entry)
+block entry(b1_source:readbuf,b1_output:mutbuf,b1_action:u64,b1_next:u64,b1_value:u64)
+  b1_zero:usize = const() {"value":0}
+  jump copy(b1_source,b1_output,b1_action,b1_next,b1_value,b1_zero)
+block copy(b2_c_source:readbuf,b2_c_output:mutbuf,b2_c_action:u64,b2_c_next:u64,b2_c_value:u64,b2_c_index:usize)
+  b2_limit:usize = const() {"value":64}
+  b2_more:bool = compare.lt(b2_c_index,b2_limit)
+  branch b2_more byte(b2_c_source,b2_c_output,b2_c_action,b2_c_next,b2_c_value,b2_c_index) suffix(b2_c_output,b2_c_action,b2_c_next,b2_c_value)
+block byte(b3_b_source:readbuf,b3_b_output:mutbuf,b3_b_action:u64,b3_b_next:u64,b3_b_value:u64,b3_b_index:usize)
+  b3_octet:u8 = buffer.load(b3_b_source,b3_b_index)
+  _ = buffer.store(b3_b_output,b3_b_index,b3_octet)
+  b3_one:usize = const() {"value":1}
+  b3_next_index:usize = int.add.checked(b3_b_index,b3_one)
+  jump copy(b3_b_source,b3_b_output,b3_b_action,b3_b_next,b3_b_value,b3_next_index)
+block suffix(b4_s_output:mutbuf,b4_s_action:u64,b4_s_next:u64,b4_s_value:u64)
+  b4_s_64:usize = const() {"value":64}
+  b4_s_72:usize = const() {"value":72}
+  b4_s_80:usize = const() {"value":80}
+  b4_s_88:usize = const() {"value":88}
+  b4_reserved:u64 = const() {"value":0}
+  _ = call(b4_s_output,b4_s_64,b4_s_action) {"function":"write_word"}
+  _ = call(b4_s_output,b4_s_72,b4_s_next) {"function":"write_word"}
+  _ = call(b4_s_output,b4_s_80,b4_s_value) {"function":"write_word"}
+  _ = call(b4_s_output,b4_s_88,b4_reserved) {"function":"write_word"}
+  ret()
+end
+fn read_word(b1_source:readbuf,b1_position:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(b1_source:readbuf,b1_position:usize)
+  b1_first:usize = const() {"value":0}
+  b1_initial:u64 = const() {"value":0}
+  jump loop(b1_source,b1_position,b1_first,b1_initial)
+block loop(b2_l_source:readbuf,b2_l_position:usize,b2_l_index:usize,b2_l_value:u64)
+  b2_limit:usize = const() {"value":8}
+  b2_more:bool = compare.lt(b2_l_index,b2_limit)
+  branch b2_more byte(b2_l_source,b2_l_position,b2_l_index,b2_l_value) done(b2_l_value)
+block byte(b3_b_source:readbuf,b3_b_position:usize,b3_b_index:usize,b3_b_value:u64)
+  b3_at:usize = int.add.checked(b3_b_position,b3_b_index)
+  b3_octet:u8 = buffer.load(b3_b_source,b3_at)
+  b3_word:u64 = int.cast(b3_octet) {"mode":"checked"}
+  b3_index_word:u64 = int.cast(b3_b_index) {"mode":"checked"}
+  b3_eight:u64 = const() {"value":8}
+  b3_shift:u64 = int.mul.checked(b3_index_word,b3_eight)
+  b3_shifted:u64 = int.shl.checked(b3_word,b3_shift)
+  b3_combined:u64 = bit.or(b3_b_value,b3_shifted)
+  b3_one:usize = const() {"value":1}
+  b3_next:usize = int.add.checked(b3_b_index,b3_one)
+  jump loop(b3_b_source,b3_b_position,b3_next,b3_combined)
+block done(b4_d_value:u64)
+  ret(b4_d_value)
+end
+fn write_word(b1_output:mutbuf,b1_position:usize,b1_value:u64) -> () effects(write,trap) entry(entry)
+block entry(b1_output:mutbuf,b1_position:usize,b1_value:u64)
+  b1_first:usize = const() {"value":0}
+  jump loop(b1_output,b1_position,b1_value,b1_first)
+block loop(b2_l_output:mutbuf,b2_l_position:usize,b2_l_value:u64,b2_l_index:usize)
+  b2_limit:usize = const() {"value":8}
+  b2_more:bool = compare.lt(b2_l_index,b2_limit)
+  branch b2_more byte(b2_l_output,b2_l_position,b2_l_value,b2_l_index) done()
+block byte(b3_b_output:mutbuf,b3_b_position:usize,b3_b_value:u64,b3_b_index:usize)
+  b3_octet:u8 = int.cast(b3_b_value) {"mode":"wrap"}
+  b3_at:usize = int.add.checked(b3_b_position,b3_b_index)
+  _ = buffer.store(b3_b_output,b3_at,b3_octet)
+  b3_eight:u64 = const() {"value":8}
+  b3_next_value:u64 = int.shr.checked(b3_b_value,b3_eight)
+  b3_one:usize = const() {"value":1}
+  b3_next_index:usize = int.add.checked(b3_b_index,b3_one)
+  jump loop(b3_b_output,b3_b_position,b3_next_value,b3_next_index)
+block done()
+  ret()
+end

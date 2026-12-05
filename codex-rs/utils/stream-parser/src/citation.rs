@@ -78,6 +78,12 @@ impl StreamTextParser for CitationStreamParser {
 ///
 /// This uses [`CitationStreamParser`] internally, so it inherits the same semantics:
 /// literal, non-nested matching and auto-closing unterminated citations at EOF.
+#[cfg(feature = "hia-native")]
+pub fn strip_citations(text: &str) -> (String, Vec<String>) {
+    crate::hia_native_stream_text_helpers::strip_citations(text)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn strip_citations(text: &str) -> (String, Vec<String>) {
     let mut parser = CitationStreamParser::new();
     let mut out = parser.push_str(text);
