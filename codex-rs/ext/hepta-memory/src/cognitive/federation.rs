@@ -21,11 +21,14 @@ use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_memory::CognitiveRuntime;
 use codex_hepta_memory::CognitiveStoreError;
 use codex_hepta_memory::FederatedCoverageV2;
+use codex_hepta_memory::FederatedDiagnosticLedgerV2;
 use codex_hepta_memory::FederatedMemoryExplanation;
 use codex_hepta_memory::FederatedMemoryRevalidationBinding;
+use codex_hepta_memory::FederatedProductReadV2;
 use codex_hepta_memory::FederatedRetrievalBatch;
 use codex_hepta_memory::FederatedRevalidationStatus;
 use codex_hepta_memory::FederationConsumerAccess;
+use codex_hepta_memory::FederationProductControl;
 use codex_hepta_memory::MemoryLifecycleState;
 use codex_hepta_memory::MemoryVerification;
 use codex_hepta_memory::RetrievalRequest;
@@ -48,6 +51,12 @@ use crate::framing::workspace_digest;
 mod combined_digest_table;
 
 use combined_digest_table::intern_combined_digests;
+
+#[path = "federation_control.rs"]
+mod control;
+use control::CancelFederationOnDrop;
+use control::FederatedReadBinding;
+use control::require_uncancelled;
 
 const FEDERATED_COGNITIVE_SOURCE: &str = "hepta_cognitive_federation_v1";
 const COMBINED_COGNITIVE_SOURCE: &str = "hepta_cognitive_combined_v1";
@@ -108,9 +117,12 @@ struct PreparedFederatedAttachment {
     source_binding_sha256: Sha256Digest,
     content_sha256: Sha256Digest,
     claimed_token_count: u32,
+    diagnostics_sha256: Sha256Digest,
+    control: FederationProductControl,
 }
 
 struct FederatedFinalUseGuard {
+    control: FederationProductControl,
     runtime: CognitiveRuntime,
     access: FederationConsumerAccess,
     bindings: Vec<FederatedMemoryRevalidationBinding>,
@@ -119,6 +131,7 @@ struct FederatedFinalUseGuard {
 impl EphemeralModelInputFinalUseGuard for FederatedFinalUseGuard {
     fn revalidate(self: Box<Self>) -> ModelProviderPolicyFuture<'static, ()> {
         Box::pin(async move {
+            require_uncancelled(&self.control)?;
             let now = now_unix_seconds().ok_or_else(|| {
                 ModelProviderPolicyError::new(
                     "federated_memory_final_use_clock_unavailable",
@@ -127,7 +140,12 @@ impl EphemeralModelInputFinalUseGuard for FederatedFinalUseGuard {
             })?;
             let statuses = self
                 .runtime
-                .revalidate_product_federated_batch(&self.access, &self.bindings, now)
+                .revalidate_product_federated_batch_with_control(
+                    &self.access,
+                    &self.bindings,
+                    now,
+                    &self.control,
+                )
                 .await
                 .map_err(|error| {
                     ModelProviderPolicyError::new(
@@ -171,6 +189,7 @@ impl EphemeralModelInputFinalUseGuard for FederatedFinalUseGuard {
                     "federated memory capability expired or the clock regressed before provider dispatch",
                 ));
             }
+            require_uncancelled(&self.control)?;
             Ok(())
         })
     }
@@ -193,12 +212,11 @@ impl FederatedCognitiveExtension {
         &self,
         access: &FederationConsumerAccess,
         request: &RetrievalRequest,
-    ) -> Result<(FederatedRetrievalBatch, FederatedAttachmentCoverage), CognitiveStoreError> {
-        let (batch, coverage) = self
-            .runtime
-            .retrieve_product_federated(access, request)
-            .await?;
-        Ok((batch, FederatedAttachmentCoverage::from(&coverage)))
+        control: &FederationProductControl,
+    ) -> Result<FederatedProductReadV2, CognitiveStoreError> {
+        self.runtime
+            .retrieve_product_federated_with_control(access, request, control)
+            .await
     }
 
     async fn revalidate_many(
@@ -206,9 +224,15 @@ impl FederatedCognitiveExtension {
         access: &FederationConsumerAccess,
         bindings: &[FederatedMemoryRevalidationBinding],
         now_unix_seconds: i64,
+        control: &FederationProductControl,
     ) -> Result<Vec<FederatedRevalidationStatus>, CognitiveStoreError> {
         self.runtime
-            .revalidate_product_federated_batch(access, bindings, now_unix_seconds)
+            .revalidate_product_federated_batch_with_control(
+                access,
+                bindings,
+                now_unix_seconds,
+                control,
+            )
             .await
     }
 
@@ -241,6 +265,9 @@ impl FederatedCognitiveExtension {
             return None;
         }
         let prepared = input.turn_store.get::<PreparedFederatedAttachment>()?;
+        if prepared.control.is_cancelled() {
+            return None;
+        }
         if prepared.thread_id != input.thread_id
             || prepared.turn_id != input.turn_id
             || path_identity_bytes(prepared.workspace.as_path()) != path_identity_bytes(input.cwd)
@@ -259,7 +286,10 @@ impl FederatedCognitiveExtension {
         let now = now_unix_seconds()?;
         let access =
             FederationConsumerAccess::new(self.consumer_agent_id()?, workspace_digest(input.cwd));
-        let Ok(statuses) = self.revalidate_many(&access, &prepared.bindings, now).await else {
+        let Ok(statuses) = self
+            .revalidate_many(&access, &prepared.bindings, now, &prepared.control)
+            .await
+        else {
             return None;
         };
         if statuses.len() != prepared.bindings.len() {
@@ -285,11 +315,20 @@ impl FederatedCognitiveExtension {
         }
         let content = compile_explanations(&explanations, &prepared.coverage)?;
         let content_sha256 = Sha256Digest::for_bytes(content.as_bytes());
+        let diagnostics = input.turn_store.get::<FederatedDiagnosticLedgerV2>()?;
+        if diagnostics.binding_sha256().ok()? != prepared.diagnostics_sha256
+            || prepared.control.is_cancelled()
+        {
+            return None;
+        }
         let source_binding_sha256 = federation_source_binding(
             input.thread_id,
             input.turn_id,
             input.cwd,
-            &prepared.query_sha256,
+            &FederatedReadBinding {
+                query_sha256: &prepared.query_sha256,
+                diagnostics_sha256: &prepared.diagnostics_sha256,
+            },
             &prepared.coverage,
             &prepared.bindings,
             &content_sha256,
@@ -305,6 +344,7 @@ impl FederatedCognitiveExtension {
             return None;
         }
         let final_use_guard = Box::new(FederatedFinalUseGuard {
+            control: prepared.control.clone(),
             runtime: self.runtime.clone(),
             access,
             bindings: prepared.bindings.clone(),
@@ -376,6 +416,8 @@ impl TurnInputContributor for FederatedCognitiveExtension {
     ) -> ExtensionFuture<'a, Vec<Box<dyn codex_extension_api::ContextualUserFragment + Send>>> {
         Box::pin(async move {
             turn_store.remove::<PreparedFederatedAttachment>();
+            turn_store.remove::<FederationProductControl>();
+            turn_store.remove::<FederatedDiagnosticLedgerV2>();
             if input.turn_id != turn_store.level_id() {
                 return Vec::new();
             }
@@ -416,12 +458,22 @@ impl TurnInputContributor for FederatedCognitiveExtension {
                 consumer_agent_id,
                 workspace_digest(workspace.as_path()),
             );
-            let Ok((batch, coverage)) = self
-                .retrieve(&access, &RetrievalRequest::new(query, now))
-                .await
-            else {
+            let control = FederationProductControl::new();
+            turn_store.insert(control.clone());
+            let mut cancel_on_drop = CancelFederationOnDrop::new(control.clone());
+            let retrieval = self
+                .retrieve(&access, &RetrievalRequest::new(query, now), &control)
+                .await;
+            cancel_on_drop.disarm();
+            let Ok(read) = retrieval else {
                 return Vec::new();
             };
+            let Ok(diagnostics_sha256) = read.diagnostics.binding_sha256() else {
+                return Vec::new();
+            };
+            turn_store.insert(read.diagnostics.clone());
+            let batch = read.batch;
+            let coverage = FederatedAttachmentCoverage::from(&read.coverage);
             let byte_budget = usize::try_from(
                 thread_state
                     .limits
@@ -441,7 +493,10 @@ impl TurnInputContributor for FederatedCognitiveExtension {
                 thread_store.level_id(),
                 input.turn_id.as_str(),
                 workspace.as_path(),
-                &batch.query_sha256,
+                &FederatedReadBinding {
+                    query_sha256: &batch.query_sha256,
+                    diagnostics_sha256: &diagnostics_sha256,
+                },
                 &coverage,
                 &bindings,
                 &content_sha256,
@@ -461,6 +516,8 @@ impl TurnInputContributor for FederatedCognitiveExtension {
                 source_binding_sha256,
                 content_sha256,
                 claimed_token_count,
+                diagnostics_sha256,
+                control,
             });
             Vec::new()
         })
@@ -853,7 +910,7 @@ fn federation_source_binding(
     thread_id: &str,
     turn_id: &str,
     workspace: &Path,
-    query_sha256: &Sha256Digest,
+    read: &FederatedReadBinding<'_>,
     coverage: &FederatedAttachmentCoverage,
     bindings: &[FederatedMemoryRevalidationBinding],
     content_sha256: &Sha256Digest,
@@ -861,14 +918,15 @@ fn federation_source_binding(
     let serialized = serde_json::to_vec(bindings).ok()?;
     let serialized_coverage = serde_json::to_vec(coverage).ok()?;
     Some(digest_many(
-        b"hepta:cognitive:federated-ephemeral-source-binding:v2",
+        b"hepta:cognitive:federated-ephemeral-source-binding:v3",
         &[
             thread_id.as_bytes(),
             turn_id.as_bytes(),
             path_identity_bytes(workspace).as_slice(),
-            query_sha256.as_str().as_bytes(),
+            read.query_sha256.as_str().as_bytes(),
             serialized_coverage.as_slice(),
             serialized.as_slice(),
+            read.diagnostics_sha256.as_str().as_bytes(),
             content_sha256.as_str().as_bytes(),
         ],
     ))
@@ -930,6 +988,7 @@ mod tests {
     use super::FederatedAttachmentCoverage;
     use super::FederatedAttachmentFailureCoverage;
     use super::FederatedCognitiveExtension;
+    use super::FederatedReadBinding;
     use super::combine_cognitive_materials;
     use super::federation_source_binding;
     use super::final_use_capability_window_current;
@@ -971,7 +1030,10 @@ mod tests {
             "thread",
             "turn",
             &workspace,
-            &query_sha256,
+            &FederatedReadBinding {
+                query_sha256: &query_sha256,
+                diagnostics_sha256: &Sha256Digest::for_bytes(b"test diagnostics"),
+            },
             &complete_coverage,
             &[],
             &content_sha256,
@@ -991,7 +1053,10 @@ mod tests {
             "thread",
             "turn",
             &workspace,
-            &query_sha256,
+            &FederatedReadBinding {
+                query_sha256: &query_sha256,
+                diagnostics_sha256: &Sha256Digest::for_bytes(b"test diagnostics"),
+            },
             &partial_coverage,
             &[],
             &content_sha256,

@@ -3,15 +3,12 @@ use std::fmt;
 use std::str::FromStr;
 use std::sync::Arc;
 use std::sync::Mutex;
-use std::sync::atomic::AtomicU64;
-use std::sync::atomic::Ordering;
 use std::time::Duration;
 use std::time::Instant;
-use std::time::SystemTime;
-use std::time::UNIX_EPOCH;
 
 use futures::StreamExt;
 use futures::stream;
+use rand::rngs::OsRng;
 
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
@@ -22,13 +19,10 @@ use codex_hepta_memory_federation::FederatedFailureCoverageV2;
 use codex_hepta_memory_federation::FederatedLeaseV2;
 use codex_hepta_memory_federation::FederatedQueryV2;
 use codex_hepta_memory_federation::FederatedValidityV2;
-use codex_hepta_memory_federation::FederationAttemptControlV2;
 use codex_hepta_memory_federation::FederationAuthorityFuture;
 use codex_hepta_memory_federation::FederationAuthorityObservationV2;
 use codex_hepta_memory_federation::FederationAuthorityStateV2;
 use codex_hepta_memory_federation::FederationAuthorityV2;
-use codex_hepta_memory_federation::FederationStopFuture;
-use codex_hepta_memory_federation::FederationStopReasonV2;
 use codex_hepta_memory_federation::FederationTransportFuture;
 use codex_hepta_memory_federation::FederationTransportResultV2;
 use codex_hepta_memory_federation::FederationTransportV2;
@@ -63,6 +57,31 @@ use crate::RetrievalRequest;
 
 #[path = "cognitive_runtime_identity.rs"]
 mod identity;
+
+#[path = "cognitive_runtime_nonce.rs"]
+mod nonce;
+use nonce::product_attempt_nonce_digest;
+
+#[path = "cognitive_runtime_control.rs"]
+mod control;
+pub use control::FederationCancellationEvidenceV2;
+pub use control::FederationProductControl;
+pub use control::MAX_FEDERATION_CANCELLATION_RECEIPTS_V2;
+use control::ProductAttemptControl;
+use control::ProductReadContext;
+
+#[path = "cognitive_runtime_diagnostics.rs"]
+mod diagnostics;
+
+pub use diagnostics::FederatedDiagnosticLedgerV2;
+pub use diagnostics::FederatedPeerDiagnosticV2;
+pub use diagnostics::FederatedProductReadV2;
+pub use diagnostics::FederationProductDispositionV2;
+pub use diagnostics::FederationProductFailureV2;
+pub use diagnostics::FederationProductPhaseV2;
+pub use diagnostics::MAX_FEDERATION_DIAGNOSTICS_V2;
+use diagnostics::classify_product_failure;
+use diagnostics::peer_digest;
 
 pub const MAX_PRODUCT_FEDERATION_TOTAL_BUDGET: Duration = Duration::from_secs(30);
 pub const MAX_PRODUCT_FEDERATION_OWNER_LAYOUTS: usize = 128;
@@ -196,8 +215,6 @@ impl Default for MemoryFederationHostProfile {
         }
     }
 }
-
-static PRODUCT_FEDERATION_ATTEMPT_SEQUENCE: AtomicU64 = AtomicU64::new(1);
 
 /// Sanitized reason why an owning runtime could not open its Cognitive Plane.
 ///
@@ -519,6 +536,7 @@ impl CognitiveRuntime {
                     access,
                     bindings,
                     now_unix_seconds,
+                    &FederationProductControl::new(),
                 )
                 .await
             }
@@ -638,9 +656,45 @@ async fn retrieve_federated_product(
     request: &RetrievalRequest,
     budget: Duration,
 ) -> Result<(FederatedRetrievalBatch, FederatedCoverageV2), CognitiveStoreError> {
+    let control = FederationProductControl::new();
+    let read = retrieve_federated_product_with_control(
+        consumer_agent_id,
+        owner_layouts,
+        omitted_owner_candidates,
+        host_profile,
+        budget,
+        ProductReadContext {
+            access,
+            request,
+            control: &control,
+        },
+    )
+    .await?;
+    Ok((read.batch, read.coverage))
+}
+
+async fn retrieve_federated_product_with_control(
+    consumer_agent_id: &AgentId,
+    owner_layouts: &[HeptaAgentLayout],
+    omitted_owner_candidates: u32,
+    host_profile: &MemoryFederationHostProfile,
+    budget: Duration,
+    read: ProductReadContext<'_>,
+) -> Result<FederatedProductReadV2, CognitiveStoreError> {
+    let ProductReadContext {
+        access,
+        request,
+        control,
+    } = read;
     if access.agent_id() != consumer_agent_id {
         return Err(CognitiveStoreError::AccessDenied(
             "memory federation caller does not match the product consumer".to_string(),
+        ));
+    }
+
+    if control.is_cancelled() {
+        return Err(CognitiveStoreError::Unavailable(
+            "memory federation read was cancelled".to_string(),
         ));
     }
 
@@ -664,8 +718,22 @@ async fn retrieve_federated_product(
                 (owner_layout, outcome)
             })
             .buffer_unordered(host_profile.discovery_concurrency());
-        collect_discovery_outcomes(discovery, owner_layouts.len(), discovery_deadline).await
+        collect_discovery_outcomes(discovery, owner_layouts.len(), discovery_deadline, control)
+            .await
     };
+    let mut diagnostics = FederatedDiagnosticLedgerV2::default();
+    let observed_owners = outcomes
+        .iter()
+        .map(|(owner, _)| owner.agent_id())
+        .collect::<BTreeSet<_>>();
+    for owner in owner_layouts {
+        if !observed_owners.contains(owner.agent_id()) {
+            diagnostics.failure(
+                owner.agent_id().as_str(),
+                FederationProductFailureV2::DiscoveryUnavailable,
+            );
+        }
+    }
     let mut readers = Vec::new();
     let mut discovery_failures = timed_out_discoveries;
     for (owner_layout, outcome) in outcomes {
@@ -682,6 +750,10 @@ async fn retrieve_federated_product(
             }
             Err(_) => {
                 discovery_failures = discovery_failures.saturating_add(1);
+                diagnostics.failure(
+                    owner_layout.agent_id().as_str(),
+                    FederationProductFailureV2::DiscoveryUnavailable,
+                );
             }
         }
     }
@@ -695,7 +767,25 @@ async fn retrieve_federated_product(
     readers.dedup_by(|(_, left), (_, right)| left.capability().id() == right.capability().id());
     let observable_peer_slots = readers.len().saturating_add(discovery_failures);
     let truncated_peers = observable_peer_slots.saturating_sub(host_profile.max_admitted_peers());
+    for (_, reader) in readers.iter().skip(host_profile.max_admitted_peers()) {
+        diagnostics.push(FederatedPeerDiagnosticV2 {
+            peer_digest: peer_digest(reader.capability().owner_agent_id().as_str()),
+            phase: FederationProductPhaseV2::Discovery,
+            disposition: FederationProductDispositionV2::Truncated,
+            failure: None,
+            cancellation_receipt_digest: None,
+        });
+    }
     readers.truncate(host_profile.max_admitted_peers());
+    if omitted_owner_candidates > 0 {
+        diagnostics.push(FederatedPeerDiagnosticV2 {
+            peer_digest: peer_digest("omitted-owner-candidates"),
+            phase: FederationProductPhaseV2::Discovery,
+            disposition: FederationProductDispositionV2::Truncated,
+            failure: None,
+            cancellation_receipt_digest: None,
+        });
+    }
 
     let discovery_failure_slots = discovery_failures.min(
         host_profile
@@ -721,59 +811,89 @@ async fn retrieve_federated_product(
 
     let attempts = stream::iter(readers)
         .map(|(owner_layout, reader)| async move {
-            if elapsed_logical_ms(logical_start_ms, started_at) >= global_deadline_ms {
-                return Ok((
-                    Err(FederationV2Error::DeadlineExpired),
-                    Arc::new(Mutex::new(None)),
-                ));
+            let peer = reader.capability().owner_agent_id().as_str().to_string();
+            let attempt = async {
+                if control.is_cancelled() {
+                    return Ok((
+                        Err(FederationV2Error::AttemptCancelled),
+                        Arc::new(Mutex::new(None)),
+                    ));
+                }
+                if elapsed_logical_ms(logical_start_ms, started_at) >= global_deadline_ms {
+                    return Ok((
+                        Err(FederationV2Error::DeadlineExpired),
+                        Arc::new(Mutex::new(None)),
+                    ));
+                }
+                let captured = Arc::new(Mutex::new(None));
+                let (query, lease) = build_product_query_and_lease(
+                    &reader,
+                    access,
+                    request,
+                    logical_start_ms,
+                    global_deadline_ms,
+                )?;
+                let registration = control.register_query(&query)?;
+                let transport = ProductReaderTransport {
+                    reader: &reader,
+                    access,
+                    request,
+                    captured: Arc::clone(&captured),
+                };
+                let authority = ProductReaderAuthority {
+                    owner_layout: &owner_layout,
+                    consumer_agent_id,
+                    expected_capability: reader.capability(),
+                    logical_start_ms,
+                    started_at,
+                };
+                let attempt_control = ProductAttemptControl {
+                    logical_start_ms,
+                    started_at,
+                    product: control,
+                };
+                let result = execute_once(
+                    &transport,
+                    &authority,
+                    &attempt_control,
+                    logical_start_ms,
+                    query,
+                    &lease,
+                )
+                .await;
+                if matches!(
+                    &result,
+                    Err(FederationV2Error::AttemptCancelled | FederationV2Error::DeadlineExpired)
+                ) || result
+                    .as_ref()
+                    .is_ok_and(|result| result.coverage.failures.deadline_or_cancelled > 0)
+                {
+                    drop(registration);
+                } else {
+                    registration.complete()?;
+                }
+                Ok::<_, CognitiveStoreError>((result, captured))
             }
-            let captured = Arc::new(Mutex::new(None));
-            let (query, lease) = build_product_query_and_lease(
-                &reader,
-                access,
-                request,
-                logical_start_ms,
-                global_deadline_ms,
-            )?;
-            let transport = ProductReaderTransport {
-                reader: &reader,
-                access,
-                request,
-                captured: Arc::clone(&captured),
-            };
-            let authority = ProductReaderAuthority {
-                owner_layout: &owner_layout,
-                consumer_agent_id,
-                expected_capability: reader.capability(),
-                logical_start_ms,
-                started_at,
-            };
-            let control = ProductAttemptControl {
-                logical_start_ms,
-                started_at,
-            };
-            let result = execute_once(
-                &transport,
-                &authority,
-                &control,
-                logical_start_ms,
-                query,
-                &lease,
-            )
             .await;
-            Ok::<_, CognitiveStoreError>((result, captured))
+            (peer, attempt)
         })
         .buffer_unordered(host_profile.attempt_concurrency())
         .collect::<Vec<_>>()
         .await;
 
-    for attempt in attempts {
+    if control.is_cancelled() {
+        return Err(CognitiveStoreError::Unavailable(
+            "memory federation read was cancelled".to_string(),
+        ));
+    }
+    for (peer, attempt) in attempts {
         let (result, captured) = match attempt {
             Ok(value) => value,
             Err(_) => {
                 coverage.failed_peers = coverage.failed_peers.saturating_add(1);
                 coverage.failures.integrity_rejected =
                     coverage.failures.integrity_rejected.saturating_add(1);
+                diagnostics.failure(&peer, FederationProductFailureV2::QueryBuildRejected);
                 continue;
             }
         };
@@ -782,10 +902,12 @@ async fn retrieve_federated_product(
             Err(error) => {
                 coverage.failed_peers = coverage.failed_peers.saturating_add(1);
                 record_product_failure(&mut coverage.failures, &error);
+                diagnostics.failure(&peer, classify_product_failure(&error));
                 continue;
             }
         };
         merge_product_coverage(&mut coverage, &result.coverage, result.validity);
+        diagnostics.result(&peer, &result);
         if result.validity != FederatedValidityV2::Valid {
             continue;
         }
@@ -845,19 +967,42 @@ async fn retrieve_federated_product(
         u32::try_from(before_truncation.saturating_sub(candidates.len())).unwrap_or(u32::MAX),
     );
 
-    Ok((
-        FederatedRetrievalBatch {
+    if before_truncation > candidates.len() {
+        diagnostics.push(FederatedPeerDiagnosticV2 {
+            peer_digest: peer_digest("aggregate"),
+            phase: FederationProductPhaseV2::Aggregation,
+            disposition: FederationProductDispositionV2::Truncated,
+            failure: None,
+            cancellation_receipt_digest: None,
+        });
+    }
+    let cancellations = control.cancellation_diagnostics()?;
+    diagnostics.omitted_entries = diagnostics
+        .omitted_entries
+        .saturating_add(cancellations.omitted_entries);
+    for entry in cancellations.entries {
+        diagnostics.push(entry);
+    }
+    if control.is_cancelled() {
+        return Err(CognitiveStoreError::Unavailable(
+            "memory federation read was cancelled".to_string(),
+        ));
+    }
+    Ok(FederatedProductReadV2 {
+        batch: FederatedRetrievalBatch {
             query_sha256,
             candidates,
         },
         coverage,
-    ))
+        diagnostics,
+    })
 }
 
 async fn collect_discovery_outcomes<S, T>(
     discovery: S,
     expected_outcomes: usize,
     deadline: tokio::time::Instant,
+    control: &FederationProductControl,
 ) -> (Vec<T>, usize)
 where
     S: futures::Stream<Item = T>,
@@ -865,7 +1010,15 @@ where
     futures::pin_mut!(discovery);
     let mut outcomes = Vec::with_capacity(expected_outcomes);
     loop {
-        match tokio::time::timeout_at(deadline, discovery.next()).await {
+        let next = tokio::select! {
+            biased;
+            () = control.cancelled() => break,
+            next = tokio::time::timeout_at(deadline, discovery.next()) => next,
+        };
+        if control.is_cancelled() {
+            break;
+        }
+        match next {
             Ok(Some(outcome)) => outcomes.push(outcome),
             Ok(None) => break,
             Err(_) => break,
@@ -983,6 +1136,7 @@ async fn revalidate_federated_product(
         access,
         std::slice::from_ref(binding),
         now_unix_seconds,
+        &FederationProductControl::new(),
     )
     .await?
     .pop()
@@ -1000,7 +1154,9 @@ async fn revalidate_federated_product_batch(
     access: &FederationConsumerAccess,
     bindings: &[FederatedMemoryRevalidationBinding],
     now_unix_seconds: i64,
+    control: &FederationProductControl,
 ) -> Result<Vec<FederatedRevalidationStatus>, CognitiveStoreError> {
+    control.require_uncancelled()?;
     if bindings.is_empty() {
         return Ok(Vec::new());
     }
@@ -1048,6 +1204,7 @@ async fn revalidate_federated_product_batch(
             let access = access.clone();
             let consumer_agent_id = consumer_agent_id.clone();
             async move {
+                control.require_uncancelled()?;
                 let group_indices = indexed_bindings
                     .iter()
                     .map(|(index, _)| *index)
@@ -1057,12 +1214,14 @@ async fn revalidate_federated_product_batch(
                     .map(|(_, binding)| binding)
                     .collect::<Vec<_>>();
                 let operation = async {
+                    control.require_uncancelled()?;
                     let readers = FederatedMemoryReader::discover(
                         &owner_layout,
                         &consumer_agent_id,
                         now_unix_seconds,
                     )
                     .await?;
+                    control.require_uncancelled()?;
                     let Some(reader) = readers
                         .iter()
                         .find(|reader| reader.capability().id().as_str() == capability_id)
@@ -1099,16 +1258,20 @@ async fn revalidate_federated_product_batch(
                         group_indices.len()
                     ],
                 };
-                group_indices.into_iter().zip(statuses).collect::<Vec<_>>()
+                control.require_uncancelled()?;
+                Ok::<_, CognitiveStoreError>(
+                    group_indices.into_iter().zip(statuses).collect::<Vec<_>>(),
+                )
             }
         })
         .buffer_unordered(host_profile.revalidation_concurrency())
         .collect::<Vec<_>>()
         .await;
 
+    control.require_uncancelled()?;
     let mut statuses = vec![None; bindings.len()];
     for outcome in outcomes {
-        for (index, status) in outcome {
+        for (index, status) in outcome? {
             statuses[index] = Some(status);
         }
     }
@@ -1237,29 +1400,6 @@ impl FederationAuthorityV2 for ProductReaderAuthority<'_> {
     }
 }
 
-struct ProductAttemptControl {
-    logical_start_ms: u64,
-    started_at: Instant,
-}
-
-impl FederationAttemptControlV2 for ProductAttemptControl {
-    fn wait_for_stop<'a>(
-        &'a self,
-        query: &'a FederatedQueryV2,
-        lease: &'a FederatedLeaseV2,
-    ) -> FederationStopFuture<'a> {
-        let current = elapsed_logical_ms(self.logical_start_ms, self.started_at);
-        let authority_deadline = query.deadline_unix_ms.min(lease.expires_unix_ms);
-        let remaining = authority_deadline.saturating_sub(current);
-        Box::pin(async move {
-            if remaining > 0 {
-                tokio::time::sleep(Duration::from_millis(remaining)).await;
-            }
-            FederationStopReasonV2::DeadlineExpired
-        })
-    }
-}
-
 fn build_product_query_and_lease(
     reader: &FederatedMemoryReader,
     access: &FederationConsumerAccess,
@@ -1287,8 +1427,12 @@ fn build_product_query_and_lease(
         ],
     );
     let query_digest = Digest32::of_bytes(request.query().as_bytes());
-    let nonce_digest =
-        product_attempt_nonce_digest(query_digest, capability.id().as_str(), logical_start_ms)?;
+    let nonce_digest = product_attempt_nonce_digest(
+        &mut OsRng,
+        query_digest,
+        capability.id().as_str(),
+        logical_start_ms,
+    )?;
     let query_id_digest = domain_digest32(
         b"hepta.memory-federation.product-query-id.v2",
         &[nonce_digest.as_array(), peer_id.as_str().as_bytes()],
@@ -1350,38 +1494,6 @@ fn product_evidence_item(
             &[&binding],
         ),
     })
-}
-
-fn product_attempt_nonce_digest(
-    query_digest: Digest32,
-    capability_id: &str,
-    logical_start_ms: u64,
-) -> Result<Digest32, CognitiveStoreError> {
-    let attempt_sequence = PRODUCT_FEDERATION_ATTEMPT_SEQUENCE
-        .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |value| {
-            value.checked_add(1)
-        })
-        .map_err(|_| {
-            CognitiveStoreError::Unavailable(
-                "memory federation attempt sequence exhausted".to_string(),
-            )
-        })?;
-    let wall_clock_nanos = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|duration| duration.as_nanos())
-        .unwrap_or(0);
-    let process_id = u64::from(std::process::id());
-    Ok(domain_digest32(
-        b"hepta.memory-federation.product-nonce.v2",
-        &[
-            query_digest.as_array(),
-            capability_id.as_bytes(),
-            &logical_start_ms.to_be_bytes(),
-            &attempt_sequence.to_be_bytes(),
-            &wall_clock_nanos.to_be_bytes(),
-            &process_id.to_be_bytes(),
-        ],
-    ))
 }
 
 fn capability_expiry_ms(capability: &FederationCapability) -> Result<u64, CognitiveStoreError> {
@@ -1556,6 +1668,7 @@ mod product_nonce_tests {
             discovery,
             2,
             tokio::time::Instant::now() + profile.discovery_budget(),
+            &FederationProductControl::new(),
         )
         .await;
         assert_eq!(outcomes, vec![7]);
@@ -1583,6 +1696,7 @@ mod product_nonce_tests {
                 discovery,
                 3,
                 tokio::time::Instant::now() + Duration::from_secs(60),
+                &FederationProductControl::new(),
             ),
         )
         .await
@@ -1593,10 +1707,20 @@ mod product_nonce_tests {
     #[test]
     fn repeated_product_attempts_receive_distinct_nonce_digests() {
         let query_digest = Digest32::of_bytes(b"same-query");
-        let first = product_attempt_nonce_digest(query_digest, "federation:v1:test", 123_000)
-            .expect("first nonce");
-        let second = product_attempt_nonce_digest(query_digest, "federation:v1:test", 123_000)
-            .expect("second nonce");
+        let first = product_attempt_nonce_digest(
+            &mut OsRng,
+            query_digest,
+            "federation:v1:test",
+            /*logical_start_ms*/ 123_000,
+        )
+        .expect("first nonce");
+        let second = product_attempt_nonce_digest(
+            &mut OsRng,
+            query_digest,
+            "federation:v1:test",
+            /*logical_start_ms*/ 123_000,
+        )
+        .expect("second nonce");
         assert_ne!(first, second);
     }
 }
