@@ -43,7 +43,6 @@ jobs:
       CARGO_INCREMENTAL: "0"
       CARGO_PROFILE_DEV_DEBUG: "0"
       CARGO_PROFILE_TEST_DEBUG: "0"
-      CARGO_TARGET_DIR: ${{ runner.temp }}/hepta-chat-targets
       RUSTUP_TOOLCHAIN: "1.96.0"
     steps:
       - name: Checkout exact source without persisted credentials
@@ -76,6 +75,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$TESTED_SHA"
           printf 'TESTED_SHA=%s\n' "$TESTED_SHA" >> "$GITHUB_ENV"
+          printf 'CARGO_TARGET_DIR=%s\n' "$RUNNER_TEMP/hepta-chat-targets" >> "$GITHUB_ENV"
       - name: Admit build capacity for the exact candidate
         env:
           SOURCE_SHA: ${{ steps.merge.outputs.sha || env.SOURCE_SHA }}

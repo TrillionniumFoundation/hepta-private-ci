@@ -109,7 +109,12 @@ class LearningCiTests(unittest.TestCase):
         retain = self.step("Retain complete command records and logs")
         self.assertEqual(retain["if"], "always()")
         self.assertEqual(retain["with"]["if-no-files-found"], "error")
-        self.assertIn("${{ env.EVIDENCE_ROOT }}/", retain["with"]["path"])
+        self.assertEqual(
+            retain["with"]["path"],
+            "${{ runner.temp }}/learning-artifacts-exact-head-"
+            "${{ github.event.pull_request.head.sha || github.sha }}-"
+            "${{ github.run_id }}-${{ github.run_attempt }}/",
+        )
         self.assertIn(
             "${{ github.run_id }}-${{ github.run_attempt }}", retain["with"]["name"]
         )
