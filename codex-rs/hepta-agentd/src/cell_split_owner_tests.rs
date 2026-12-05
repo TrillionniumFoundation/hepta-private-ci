@@ -754,3 +754,6 @@ fn recovery_rejects_oversized_journal_without_mutating_it() {
         MAX_LEDGER_SIZE as u64 + 1
     );
 }
+
+#[path = "cell_split_owner_recovery_properties_tests.rs"]
+mod recovery_properties;
