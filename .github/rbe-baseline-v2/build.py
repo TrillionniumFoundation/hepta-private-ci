@@ -23,6 +23,18 @@ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
 BRANCH = "refs/heads/codex/rbe-baseline-v2-20261205"
 WORKFLOW = ".github/workflows/hepta-rbe-baseline-v2.yml"
 PACKAGE = ".github/rbe-baseline-v2"
+# The task's native ARM VZ route reset Go registry token requests while verified
+# HTTPS requests succeeded. Keep this compatibility policy explicit in source
+# for both buildx's auth session and BuildKit, without disabling TLS validation.
+GO_TRANSPORT = "http2client=0,tlsmlkem=0"
+
+
+def check_builder_transport(container):
+    require(
+        [value for value in container["Config"]["Env"] if value.startswith("GODEBUG=")]
+        == ["GODEBUG=" + GO_TRANSPORT],
+        "builder Go transport differs from the reviewed source",
+    )
 
 
 class Attempt:
@@ -65,7 +77,9 @@ class Attempt:
         ):
             self.environment.pop(key, None)
         self.environment.update(
-            DOCKER_CONFIG=str(self.docker_config), PYTHONDONTWRITEBYTECODE="1"
+            DOCKER_CONFIG=str(self.docker_config),
+            PYTHONDONTWRITEBYTECODE="1",
+            GODEBUG=GO_TRANSPORT,
         )
         self.builder = (
             "hepta-new-base-"
@@ -281,6 +295,9 @@ class Attempt:
                 "--driver-opt",
                 "env.BUILDKIT_STEP_LOG_MAX_SPEED=-1",
                 "--driver-opt",
+                # buildx parses each driver option as CSV, including one argv.
+                '"env.GODEBUG=' + GO_TRANSPORT + '"',
+                "--driver-opt",
                 "memory=2g",
                 "--driver-opt",
                 "memory-swap=2g",
@@ -297,6 +314,7 @@ class Attempt:
         )
         require(len(containers) == 1, "builder container identity is ambiguous")
         container = containers[0]
+        check_builder_transport(container)
         limits = container["HostConfig"]
         require(
             limits["Memory"] == limits["MemorySwap"] == 2 * 1024**3
@@ -391,6 +409,11 @@ class Attempt:
         )
         self.remaining()
         result.update(
+            verified_go_transport={
+                "docker_client": self.environment["GODEBUG"],
+                "buildkit_container": GO_TRANSPORT,
+                "tls_certificate_verification_policy_changed": False,
+            },
             verifier_regressions_passed=True,
             ubuntu_baseline_file_sha256=sha_file(
                 self.root / "ubuntu-baseline-image.json"
@@ -450,6 +473,7 @@ def main():
             "new-baseline-image-only-qualified" if success else "failed-not-qualified"
         ),
         "architecture": attempt.arch,
+        "requested_go_transport": GO_TRANSPORT,
         "started_unix": attempt.started_unix,
         "deadline_unix": attempt.deadline_unix,
         "elapsed_seconds": time.monotonic() - attempt.started,

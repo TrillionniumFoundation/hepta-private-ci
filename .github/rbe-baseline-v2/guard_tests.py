@@ -18,6 +18,24 @@ import build
 from registry_flow import REFERENCE, check_pulled_image, handoff_budget
 
 
+class BuilderTransportTests(unittest.TestCase):
+    def test_recorded_transport_is_checked_against_actual_container_environment(self):
+        container = {
+            "Config": {"Env": ["PATH=/usr/bin", "GODEBUG=" + build.GO_TRANSPORT]}
+        }
+        build.check_builder_transport(container)
+        for environment in (
+            ["PATH=/usr/bin"],
+            ["GODEBUG=http2client=1,tlsmlkem=1"],
+            ["GODEBUG=" + build.GO_TRANSPORT, "GODEBUG=http2client=1"],
+        ):
+            with (
+                self.subTest(environment=environment),
+                self.assertRaisesRegex(RuntimeError, "Go transport"),
+            ):
+                build.check_builder_transport({"Config": {"Env": environment}})
+
+
 class WorkflowIdentityTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
