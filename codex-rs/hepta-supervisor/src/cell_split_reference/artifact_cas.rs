@@ -145,7 +145,6 @@ impl FileCellSplitArtifactCasV1 {
                                 return Err(CellSplitExecutionErrorV1::ArtifactDigestMismatch);
                             }
                             existing_file.sync_all()?;
-                            fs::remove_file(temporary)?;
                             self.root_file()?.sync_all()?;
                             return Ok(());
                         }
@@ -162,6 +161,7 @@ impl FileCellSplitArtifactCasV1 {
                             drop(temporary_file);
                             match fs::hard_link(temporary, path) {
                                 Ok(()) => {
+                                    fs::remove_file(temporary)?;
                                     self.root_file()?.sync_all()?;
                                     return Ok(());
                                 }

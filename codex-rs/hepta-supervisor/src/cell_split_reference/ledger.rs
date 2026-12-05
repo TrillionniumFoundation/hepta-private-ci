@@ -95,11 +95,8 @@ impl CellSplitLedgerV1 {
         if complete_length == 0 {
             return Err(CellSplitExecutionErrorV1::CorruptJournal);
         }
-        if complete_length != bytes.len() {
-            file.set_len(complete_length as u64)?;
-            file.sync_all()?;
-            bytes.truncate(complete_length);
-        }
+        let original_length = bytes.len();
+        bytes.truncate(complete_length);
         let mut lines = bytes.split(|byte| *byte == b'\n');
         let header = lines
             .next()
@@ -146,6 +143,10 @@ impl CellSplitLedgerV1 {
             if record.phase == CellSplitPhaseV1::StateMigrated {
                 migration_receipt_digest = Some(record.receipt_digest);
             }
+        }
+        if complete_length != original_length {
+            file.set_len(complete_length as u64)?;
+            file.sync_all()?;
         }
         file.seek(SeekFrom::End(0))?;
         Ok(Self {
