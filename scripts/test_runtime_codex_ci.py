@@ -91,6 +91,7 @@ class QualificationWorkflowTests(unittest.TestCase):
                 [sys.executable, "-c", policy],
                 env={
                     **os.environ,
+                    **{name.upper(): "false" for name in select([])},
                     "NATIVE": "false",
                     "FULL_REPO": "false",
                     "RUNTIME_CODEX": selected,

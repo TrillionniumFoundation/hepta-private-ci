@@ -346,7 +346,10 @@ jobs:
               allowed.append("runtime-codex")
           if not (native or full):
               allowed.append("hepta-contract-gate")
-          if os.environ["CHAT_OWNER"] != "true":
+          chat_owner = os.environ["CHAT_OWNER"]
+          if chat_owner not in {"true", "false"}:
+              raise SystemExit("chat owner scope is missing or invalid")
+          if chat_owner == "false":
               allowed.append("hepta-chat-owner")
           if not full:
               allowed += ["bazel", "cargo-deny", "repo-checks", "rust-ci", "sdk"]

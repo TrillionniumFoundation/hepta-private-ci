@@ -519,8 +519,9 @@ class AggregateGateTests(unittest.TestCase):
         ):
             needs = {name: {"result": "success"} for name in names}
             needs["pon-native-pair"]["result"] = result
-            env = dict(
-                os.environ,
+            env = dict(os.environ)
+            env.update({name.upper(): "true" for name in select([])})
+            env.update(
                 NEEDS=json.dumps(needs),
                 NATIVE="true",
                 FULL_REPO="true",

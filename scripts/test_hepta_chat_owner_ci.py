@@ -158,13 +158,19 @@ class RequiredGateTests(unittest.TestCase):
             r"^\s+- ([a-z][a-z0-9-]*)$", block.split("    runs-on:", 1)[0], re.M
         )
         inline = re.search(r"python3 - <<'PY'\n(.*?)\n\s*PY\n", block, re.S)[1]
-        for selected in ("true", "false"):
+        for selected in ("true", "false", "", "unknown"):
             env = dict(os.environ)
             env.update({key.upper(): "false" for key in select([])})
             env["CHAT_OWNER"] = selected
-            allowed = subprocess.check_output(
-                [sys.executable, "-c", textwrap.dedent(inline)], env=env, text=True
-            ).strip()
+            policy = subprocess.run(
+                [sys.executable, "-c", textwrap.dedent(inline)], env=env, text=True,
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            )
+            if selected not in {"true", "false"}:
+                self.assertNotEqual(policy.returncode, 0)
+                continue
+            self.assertEqual(policy.returncode, 0, policy.stderr)
+            allowed = policy.stdout.strip()
             env.update(
                 NEEDS=json.dumps(
                     {
