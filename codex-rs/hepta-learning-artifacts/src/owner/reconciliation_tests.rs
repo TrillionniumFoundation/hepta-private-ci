@@ -1,0 +1,129 @@
+use super::*;
+use crate::test_support::FixtureValue;
+use std::sync::atomic::AtomicU64;
+use std::sync::atomic::Ordering;
+
+static NEXT: AtomicU64 = AtomicU64::new(1);
+struct Directory(PathBuf);
+impl Directory {
+    fn new() -> Self {
+        let path = std::env::temp_dir().join(format!(
+            "learning-backup-{}-{}",
+            std::process::id(),
+            NEXT.fetch_add(1, Ordering::Relaxed)
+        ));
+        let path = provision_private_root_v1(path).fixture("private backup fixture");
+        Self(path)
+    }
+}
+impl Drop for Directory {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
+fn id(value: &str) -> StableId {
+    StableId::new(value.to_owned()).fixture("fixture id")
+}
+
+#[test]
+fn restore_retains_verified_manifest_membership_across_replacement() {
+    let directory = Directory::new();
+    let backup = directory.0.join("backup");
+    create_directory(&backup).fixture("backup root");
+    let original = b"original owner bytes";
+    let original_record = BackupRecordV1 {
+        relative: PathBuf::from("payload.bin"),
+        bytes: original.len() as u64,
+        digest: Digest32::of_bytes(original),
+    };
+    durable_write_new_v1(backup.join("payload.bin"), original).fixture("original payload");
+    let manifest = encode_manifest(
+        &id("backup"),
+        Digest32::of_bytes(b"owner"),
+        &[original_record],
+        original.len() as u64,
+    )
+    .fixture("original manifest");
+    let manifest_digest = Digest32::of_bytes(&manifest);
+    let owner_identity = Digest32::of_bytes(b"owner");
+    durable_write_new_v1(backup.join("BACKUP.manifest"), &manifest).fixture("manifest");
+    durable_write_new_v1(
+        backup.join("BACKUP.complete"),
+        format!(
+            "{BACKUP_COMPLETE_MAGIC}\nbackup\n{owner_identity}\n{manifest_digest}\n1\n{}\n",
+            original.len()
+        )
+        .as_bytes(),
+    )
+    .fixture("completion");
+    let (receipt, verified) =
+        verify_backup(&backup, &id("backup")).fixture("actual complete verification");
+    let other = b"different bytes";
+    durable_write_new_v1(backup.join("different.bin"), other).fixture("replacement payload");
+    let altered = encode_manifest(
+        &id("backup"),
+        owner_identity,
+        &[BackupRecordV1 {
+            relative: PathBuf::from("different.bin"),
+            bytes: other.len() as u64,
+            digest: Digest32::of_bytes(other),
+        }],
+        other.len() as u64,
+    )
+    .fixture("different manifest");
+    fs::write(backup.join("BACKUP.manifest"), altered)
+        .fixture("replace manifest after exact verification");
+    let target = directory.0.join("restored");
+    let restored = restore_verified_backup(&backup, &target, receipt.clone(), verified)
+        .fixture("restore exact retained records");
+    assert_eq!(restored, receipt);
+    assert_eq!(
+        fs::read(target.join("payload.bin")).fixture("original membership restored"),
+        original
+    );
+    assert!(!target.join("different.bin").exists());
+    assert!(restore_owner_root_v1(&backup, directory.0.join("fresh-verify")).is_err());
+}
+
+#[test]
+fn manifest_lengths_are_individually_bounded_and_never_wrap_total() {
+    let digest = Digest32::of_bytes(b"fixture");
+    let encoded = format!(
+        "{BACKUP_MANIFEST_MAGIC}\nbackup\n{digest}\n2\n1\na|{}|{digest}\nb|2|{digest}\n",
+        u64::MAX
+    );
+    assert!(matches!(
+        decode_manifest(encoded.as_bytes()),
+        Err(ArtifactOwnerReconciliationError::Capacity)
+    ));
+    let valid = format!("{BACKUP_MANIFEST_MAGIC}\nbackup\n{digest}\n1\n1\na|1|{digest}\n");
+    assert!(decode_manifest(valid.as_bytes()).is_ok());
+    let above_file = format!(
+        "{BACKUP_MANIFEST_MAGIC}\nbackup\n{digest}\n1\n{}\na|{}|{digest}\n",
+        MAX_BACKUP_FILE_BYTES + 1,
+        MAX_BACKUP_FILE_BYTES + 1
+    );
+    assert!(matches!(
+        decode_manifest(above_file.as_bytes()),
+        Err(ArtifactOwnerReconciliationError::Capacity)
+    ));
+}
+
+#[test]
+fn copied_files_must_validate_before_a_completion_record_can_be_published() {
+    let directory = Directory::new();
+    let manifest = BackupManifestV1 {
+        backup_id: id("backup"),
+        owner_identity_digest: Digest32::of_bytes(b"owner"),
+        total_bytes: 4,
+        records: vec![BackupRecordV1 {
+            relative: PathBuf::from("payload"),
+            bytes: 4,
+            digest: Digest32::of_bytes(b"good"),
+        }],
+    };
+    durable_write_new_v1(directory.0.join("payload"), b"bad!").fixture("corrupt copy fixture");
+    assert!(verify_manifest_files(&directory.0, &manifest).is_err());
+    assert!(!directory.0.join("BACKUP.complete").exists());
+}
