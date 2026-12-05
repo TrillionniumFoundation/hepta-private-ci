@@ -246,6 +246,19 @@ async fn packet_rpc_reopens_without_file_and_never_redispatches_original_attempt
             .observation,
         crate::AutomationEffectObservation::Succeeded
     );
+    let durable_terminal = fixture
+        .base
+        .store
+        .read_authorized_taskflow_effect_receipt(&fixture.intent, "packet-command")
+        .await?
+        .context("verified terminal history")?;
+    assert_eq!(
+        (durable_terminal.observation, durable_terminal.final_outcome),
+        (
+            Some(TaskFlowStepObservation::Indeterminate),
+            Some(codex_hepta_automation::TaskFlowReconcileOutcome::Succeeded),
+        )
+    );
     let run = fixture
         .base
         .store

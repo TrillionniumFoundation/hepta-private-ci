@@ -2,12 +2,15 @@
 
 #[path = "state_control_pon_packet.rs"]
 mod pon_packet;
+#[path = "state_control_effect_snapshot.rs"]
+mod effect_snapshot;
+
+use effect_snapshot::effect_snapshot;
 
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
 use codex_hepta_automation::AutomationError;
-use codex_hepta_automation::TaskFlowStepObservation;
 use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_memory::CognitiveAccess;
 use codex_hepta_memory::CognitiveScope;
@@ -1220,31 +1223,6 @@ fn automation_effect_unavailable() -> AgentdPayload {
         code: AUTOMATION_EFFECT_UNAVAILABLE_CODE.to_string(),
         message: AUTOMATION_EFFECT_UNAVAILABLE_MESSAGE.to_string(),
     }
-}
-
-fn effect_snapshot(
-    receipt: codex_hepta_automation::TaskFlowStepReceipt,
-) -> Result<crate::AutomationEffectSnapshot, AgentdError> {
-    let observation = match receipt.observation {
-        Some(TaskFlowStepObservation::Succeeded) => crate::AutomationEffectObservation::Succeeded,
-        Some(TaskFlowStepObservation::Failed) => crate::AutomationEffectObservation::Failed,
-        Some(TaskFlowStepObservation::Indeterminate) => {
-            crate::AutomationEffectObservation::Indeterminate
-        }
-        None => {
-            return Err(AgentdError::Protocol(
-                "automation effect receipt has no provider observation".to_string(),
-            ));
-        }
-    };
-    Ok(crate::AutomationEffectSnapshot {
-        run_id: receipt.run_id,
-        step_id: receipt.step_id,
-        attempt: receipt.attempt,
-        event_seq: receipt.event_seq,
-        receipt_digest: receipt.receipt_digest,
-        observation,
-    })
 }
 
 fn decode_effect_wire_hex(value: &str) -> Result<Vec<u8>, AgentdError> {
