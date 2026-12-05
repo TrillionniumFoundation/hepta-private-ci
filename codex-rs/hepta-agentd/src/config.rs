@@ -82,6 +82,7 @@ pub struct AgentdConfig {
     evidence_recovery_frontier_trust_file: Option<PathBuf>,
     objective_profile_file: Option<PathBuf>,
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
+    predecision_input_owner: Option<std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
@@ -207,6 +208,7 @@ impl AgentdConfig {
             evidence_recovery_frontier_trust_file: None,
             objective_profile_file: None,
             objective_input_owner: None,
+            predecision_input_owner: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
             production_operations: None,
@@ -588,6 +590,30 @@ impl AgentdConfig {
         &self,
     ) -> Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>> {
         self.objective_input_owner.clone()
+    }
+
+    /// Require durable structured input capture before the canonical runner.
+    /// Original objective capture must also be attached; no sharing is granted.
+    pub fn with_predecision_input_owner(
+        mut self,
+        owner: std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>,
+    ) -> Result<Self, AgentdError> {
+        owner
+            .require_identity(&self.identity)
+            .map_err(|e| AgentdError::Invalid(e.to_string()))?;
+        if self.predecision_input_owner.is_some() {
+            return Err(AgentdError::Invalid(
+                "predecision input owner already configured".into(),
+            ));
+        }
+        self.predecision_input_owner = Some(owner);
+        Ok(self)
+    }
+
+    pub(crate) fn predecision_input_owner(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>> {
+        self.predecision_input_owner.clone()
     }
 
     pub fn identity(&self) -> &AgentdIdentity {
