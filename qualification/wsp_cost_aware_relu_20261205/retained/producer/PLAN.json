@@ -1,0 +1,205 @@
+{
+  "candidate_sha256": "1baf14262fae5adb2bfdbfe4e8dca6332492b644612ac4f97cf29fd1b6ed1ead",
+  "cost_domain": "all real C>=0; exact partition [0,2], analytic saturated tail",
+  "environment_graph_sha256": "f4f0e3f1b6b2bee1dd584206184ac555fa8ecc0e1210bc7df11f47adbfc8e03a",
+  "environment_reference_sha256": "776d8403bf00e8ed36c9b9d64a4826818e8f37c455b6f364b40ecdc87edcb6b7",
+  "failure_rule": "retain partial evidence; no truncation/retry/reselection after a scientific attempt",
+  "finite_certificate_expanded": {
+    "bytes": 523533,
+    "sha256": "d218ac0ea3fc0d6e943300370a9ff0d02c49f1e79a215ad1114f671bfe13610d"
+  },
+  "floating_point_model_qualified": false,
+  "fresh_holdout": false,
+  "input_native_states": 312,
+  "inputs": {
+    "cost_conflict": {
+      "bytes": 4742,
+      "path": "/home/qian-qi/.local/state/wsp-cost-aware-cpwl-20261205-v1/COST_CONFLICT.json",
+      "sha256": "8b69c5a52fd19b4962c879a3604a5d8f73a58bdd6d82dc995b68fa38b72779f1"
+    },
+    "finite_bellman_result": {
+      "bytes": 260218,
+      "path": "/home/qian-qi/.local/state/wsp-ndu-bellman-envelope-20261205-v1/output/RESULT.json",
+      "sha256": "91867e50ee82168deb42055fe9f142cec2c26a5e1e5962136bdd5a8c7ec40d78"
+    },
+    "finite_certificate": {
+      "bytes": 82632,
+      "path": "/home/qian-qi/.local/state/wsp-ndu-bellman-envelope-20261205-v1/output/03.certificate.jsonl.gz",
+      "sha256": "ac850237da7e57d9749cf49f4331fd2707ed75320dc8e39e1cc2122d4c4852a1"
+    },
+    "prior_native_result": {
+      "bytes": 780935,
+      "path": "/home/qian-qi/.local/state/wsp-train64-joint-safe-native-20261205-v1/output/RESULT.json",
+      "sha256": "71fa3d4f2cf6638cdf159a0f0c9ade65f633e760d1ce024b593e9ea0d285f9c9"
+    },
+    "request": {
+      "bytes": 1222471,
+      "path": "/home/qian-qi/.local/state/wsp-train64-joint-safe-native-20261205-v1/output/01.linear.request.json",
+      "sha256": "40f8bfe6c75f763310d5822b0677c7538709427b6741131aaf29bf09507e2716"
+    },
+    "response": {
+      "bytes": 1448515,
+      "path": "/home/qian-qi/.local/state/wsp-train64-joint-safe-native-20261205-v1/output/01.linear.response.json",
+      "sha256": "f7f441b66a07628ea544b405262fb1d893f28651ff4eb28b7bb6052cac1c84db"
+    }
+  },
+  "market_profit_claimed": false,
+  "native_owner_qualified": false,
+  "no_LP": true,
+  "no_draw": true,
+  "no_gradient": true,
+  "no_new_native_forward": true,
+  "observation": "exact one-hot full native State from 62-state successor closure plus additional C",
+  "ordinal": 3,
+  "original_neural_words_edited": 0,
+  "original_sha256": "608e4f54ebf89d85f9778a26034144c6c7cc3f5f8e0b988cbcd9a5ac57dcb937",
+  "owned_root": "/home/qian-qi/.local/state/wsp-cost-aware-cpwl-20261205-v1",
+  "phase": "FROZEN_BEFORE_ONE_SCIENTIFIC_CONSTRUCTION",
+  "policy_optimization_performed": "exact lower/upper cost-aware Bellman CPWL",
+  "public_sha256": "0827af39c2c6c787cc97f5d0ce9081bbdb33551e03103f7ab95c18e99660ba9e",
+  "reachable_native_indices": [
+    6,
+    14,
+    15,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270
+  ],
+  "reader_implementation_sha256": "67213cb881d05ba45abe67b4384d359c095f91f305aed69e54e414d873dba24b",
+  "resources": {
+    "candidate_intervals": 1000000,
+    "cleanup_wall_seconds": 20,
+    "cpu_hard_seconds": 135,
+    "cpu_quota_percent": 100,
+    "curve_segments": 8192,
+    "final_reserve_bytes": 8388608,
+    "generated_segments": 250000,
+    "memory_bytes": 1073741824,
+    "minimum_disk_free_bytes": 268435456,
+    "minimum_mem_available_bytes": 2147483648,
+    "nice": 19,
+    "outer_seconds": 200,
+    "owned_scope_bytes": 67108864,
+    "rational_bits": 4096,
+    "scientific_cpu_seconds": 120,
+    "scientific_wall_seconds": 150
+  },
+  "schema": "hepta.train-cost-cpwl-prospective-plan.v1",
+  "science_key": "wsp-cost-aware-cpwl-ord3-state6-science-20261205-v1",
+  "sources": [
+    {
+      "bytes": 9047,
+      "path": "THEOREM.md",
+      "sha256": "502d0f92f1ddab7814b346c4e0f77950bc1c01f09288b03f6349b674e1b60990"
+    },
+    {
+      "bytes": 5549,
+      "path": "PLAN.md",
+      "sha256": "47078da6a2c4653a9b27b93916bbb00b2dad9632fdbf6dab3d5ec50c04e0829a"
+    },
+    {
+      "bytes": 11613,
+      "path": "cpwl.py",
+      "sha256": "3826aca7edfa19c398bec4ee754e7994bb16c0d5b175b9fccb3704ea9135c2d6"
+    },
+    {
+      "bytes": 23436,
+      "path": "run_once.py",
+      "sha256": "e56ca7616da1dcf5c2be8b12798ef081150f51ef64240a12491d8c847e49a08b"
+    },
+    {
+      "bytes": 2802,
+      "path": "controls.py",
+      "sha256": "674a0697f0a683305b2096123eda1adb3946e26f715ca5c300a19b569e12a708"
+    },
+    {
+      "bytes": 488,
+      "path": "CONTROL_RESULT.json",
+      "sha256": "789cbb9b26e28e17bf8530bc5bc21cbe2890897a8f01ea90fe8f18655b781a68"
+    },
+    {
+      "bytes": 5511,
+      "path": "prepare_plan.py",
+      "sha256": "8625031bdfbb1e6e83e1899d38af014466504d1edfef2d308248ab29986116e7"
+    },
+    {
+      "bytes": 8343,
+      "path": "PREFLIGHT.json",
+      "sha256": "5784cab0acb12386e395962d323424c6d881881e290c2ad6c9990d7bd8787d6f"
+    },
+    {
+      "bytes": 11632,
+      "path": "independent_all_cost.py",
+      "sha256": "5179d11dc5341d3e1c0b23de41d3c3cd6d389facc73c624378bd683eb17592d4"
+    },
+    {
+      "bytes": 11828,
+      "path": "independent_finite_primitives.py",
+      "sha256": "19cc4348ec76466f1ceb364d64d3dcf4081f8b946357789671fb4b621fbde49c"
+    },
+    {
+      "bytes": 4742,
+      "path": "COST_CONFLICT.json",
+      "sha256": "8b69c5a52fd19b4962c879a3604a5d8f73a58bdd6d82dc995b68fa38b72779f1"
+    }
+  ],
+  "target_native_state_index": 6,
+  "target_state_sha256": "0d24fe274b9d64987b8befe3f3c2e55c2c39b504e013489f1daf2601047c0918",
+  "world_id": "train_fit53_0003"
+}

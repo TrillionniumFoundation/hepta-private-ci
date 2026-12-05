@@ -1,0 +1,158 @@
+--- independent/check.py
++++ portable_curve_check.py
+@@ -1,4 +1,3 @@
+-from __future__ import annotations
+ from collections import Counter
+ from fractions import Fraction as F
+ from itertools import combinations, product
+@@ -21,6 +20,8 @@
+ START = time.monotonic()
+ CELLS = 0
+ NEW_BYTES = 0
++REBASE_FROM = Path("/home/qian-qi/.local/state/wsp-cost-aware-cpwl-20261205-v1")
++REBASE_TO = None
+ 
+ 
+ def need(ok, name):
+@@ -42,6 +43,8 @@
+ def read(path, pin=None, new=False):
+     global NEW_BYTES
+     path=Path(path)
++    if REBASE_TO is not None and path.is_relative_to(REBASE_FROM):
++        path=REBASE_TO/path.relative_to(REBASE_FROM)
+     need(path.is_file() and not path.is_symlink(), 'regular_input')
+     size=path.stat().st_size
+     need(size <= 64*1024**2, 'individual_input_cap')
+@@ -150,57 +153,46 @@
+                 need(difference>=ZERO if maximize else difference<=ZERO,'whole_interval_affine_dominance')
+ 
+ 
+-def full_graph(response,request,prior,plan):
+-    audit=response['worlds'][1];rows=audit['rows'];native=prior['worlds'][3]['ndu_native_quality']
+-    need(len(rows)==312 and native['native_states']==312,'full_original_state_count')
+-    graph=hashlib.sha256(b'hepta.fit53.reference-law-full-state-graph.v1\0')
+-    fees=hashlib.sha256(b'hepta.ndu-cost-only.actual-fee-words.v1\0')
+-    scores=hashlib.sha256(b'hepta.ndu-cost-only.policy-score-action-words.v1\0')
+-    all_edges={};endpoints={};max_error=ZERO
+-    for i,row in enumerate(rows):
+-        need(row['native_state_index']==i and 0<=row['state']['tick']<=6,'native_row_order')
++def published_graph(view,plan):
++    rows={r['native_state_index']:r for r in view['rows']}
++    need(len(rows)==len(view['rows'])==62 and sorted(rows)==plan['reachable_native_indices'],'published_complete_state_set')
++    need(view['environment_graph_sha256']==plan['environment_graph_sha256'] and view['public_sha256']==plan['public_sha256'] and view['world_id']==plan['world_id'],'declared_source_graph_identity')
++    edges={};endpoints={}
++    for i,row in rows.items():
+         key=bytes.fromhex(row['state_key_hex'])
+-        need(sha(key)==row['state_sha256'] and json.loads(key)==row['state'],'full_state_key')
+-        graph.update(struct.pack('<QQ',i,len(key))+key)
+-        graph.update(bytes.fromhex(row['reference_endpoint_f64_le_hex']))
++        need(sha(key)==row['state_sha256'] and json.loads(key)==row['state'],'published_state_key')
++        need(0<=row['state']['tick']<=6,'tick_range')
+         endpoints[i]=probability(row['reference_endpoint_f64_le_hex'])
+         legal=row['legal'];need(len(legal)==6 and all(type(x)is bool for x in legal),'legal_mask')
+-        scores.update(struct.pack('<Q',i))
+-        for name,word_name in [('baseline_action','baseline_scores_f64_le_hex'),('candidate_action','candidate_scores_f64_le_hex')]:
+-            action=row[name];values=f64_words(row[word_name],6)
+-            need(action==max([a for a in range(6) if legal[a]],key=lambda a:(values[a],-a)),'original_action_tie_rule')
+-            scores.update(bytes.fromhex(row[word_name]))
+-        scores.update(struct.pack('<QQ',row['baseline_action'],row['candidate_action']))
+-        all_edges[i]={}
++        for action_name,word_name in [('baseline_action','baseline_scores_f64_le_hex'),('candidate_action','candidate_scores_f64_le_hex')]:
++            scores=f64_words(row[word_name],6)
++            need(row[action_name]==max([a for a in range(6) if legal[a]],key=lambda a:(scores[a],-a)),'retained_native_action_tie_rule')
+         need(all(e['action'] in (1,2,3) for e in row['branches']),'branch_action_grammar')
++        edges[i]={}
+         for action in [1,2,3]:
+             group=[e for e in row['branches'] if e['action']==action]
+-            need(bool(group)==legal[action] and len(group)<=3,'complete_legal_edges')
+-            graph.update(struct.pack('<QQ',action,len(group)));converted=[]
++            need(bool(group)==legal[action] and len(group)<=3,'all_legal_edges')
++            converted=[]
+             for edge in group:
+-                child=edge['next_native_state_index'];need(0<=child<312 and rows[child]['state']['tick']>row['state']['tick'],'causal_child')
++                child=edge['next_native_state_index'];need(child in rows and rows[child]['state']['tick']>row['state']['tick'],'closed_causal_successor')
+                 mass=probability(edge['normalized_probability_f64_le_hex'])
+-                cost,integer,error=fee(edge['fee_f64_le_hex']);max_error=max(max_error,error)
+-                graph.update(struct.pack('<Q',child)+bytes.fromhex(edge['normalized_probability_f64_le_hex'])+bytes.fromhex(edge['fee_f64_le_hex']))
+-                fees.update(struct.pack('<QQQ',i,action,child)+bytes.fromhex(edge['fee_f64_le_hex'])+struct.pack('<Q',integer))
++                cost,_,error=fee(edge['fee_f64_le_hex']);need(error<=F(1,2*S),'fee_rounding_error')
+                 converted.append((child,cost,mass))
+             if converted:vertices([m for _,_,m in converted])
+-            all_edges[i][action]=converted
+-    need(graph.hexdigest()==plan['environment_graph_sha256']==audit['environment_graph_sha256']==native['environment_graph_sha256'],'complete_graph_digest')
+-    need(fees.hexdigest()==native['fee_conversion_sha256'],'complete_fee_digest')
+-    need(scores.hexdigest()==native['policy_score_action_words_sha256'],'complete_score_digest')
+-    need(max_error==exact_report(native['maximum_individual_fee_conversion_error']) and max_error<=F(1,2*S),'individual_fee_error')
++            edges[i][action]=converted
+     seen={6};queue=[6]
+-    for index in queue:
+-        for group in all_edges[index].values():
++    for i in queue:
++        for group in edges[i].values():
+             for child,_,_ in group:
+                 if child not in seen:seen.add(child);queue.append(child)
+-    need(sorted(seen)==plan['reachable_native_indices'] and len(seen)==62,'independent_complete_successor_closure')
+-    return rows,endpoints,all_edges,sorted(seen),native
++    need(seen==set(rows),'whole_published_successor_closure')
++    return rows,endpoints,edges,sorted(rows)
+ 
+ 
+ def main(source,output,expected_plan,expected_checker):
+-    global START
++    global START, REBASE_TO
++    REBASE_TO=source.resolve()
++    source=REBASE_TO
+     START=time.monotonic()
+     resource.setrlimit(resource.RLIMIT_AS,(1024**3,)*2)
+     resource.setrlimit(resource.RLIMIT_CPU,(120,125))
+@@ -213,21 +205,10 @@
+     need(sha(own)==expected_checker,'explicit_checker_identity')
+     plan_raw=read(source/'PLAN.json');need(sha(plan_raw)==expected_plan,'producer_plan')
+     plan=json.loads(plan_raw)
+-    inputs={name:read(pin['path'],pin) for name,pin in plan['inputs'].items()}
+-    request,response,prior=[json.loads(inputs[n]) for n in ['request','response','prior_native_result']]
+-    need(response['request_sha256']==sha(inputs['request']),'request_raw_identity')
+-    need(response['source_identity']['implementation_sha256']==plan['reader_implementation_sha256']==request['expected_implementation_sha256'],'original_reader_identity')
+-    for field,key in [('original_sha256','original_json'),('candidate_sha256','candidate_json'),('environment_reference_sha256','environment_reference_json')]:
+-        need(response[field]==plan[field]==sha(request[key].encode()),'original_model_reference_identity')
+-    need(len(request['worlds'])==len(response['worlds'])==2 and response['quality']['complete_requested_cohort_evaluated'] is True,'original_complete_cohort')
+-    public=request['worlds'][1];audit=response['worlds'][1]
+-    need(sha(public['public_json'].encode())==plan['public_sha256']==public['expected_public_sha256']==audit['public_sha256'],'original_public_world')
+-    need(audit['world_id']==plan['world_id']=='train_fit53_0003','original_world_id')
+-    rows,endpoints,edges,reachable,native=full_graph(response,request,prior,plan)
+     result=json.loads(read(source/'output/RESULT.json',new=True))
+     need(result['status']=='EXACT_CONSTRUCTION_COMPLETED' and result['inputs_unchanged'] is True and result['plan_sha256']==expected_plan,'producer_complete_identity')
+     graph_slice=json.loads(read(result['graph_slice']['path'],result['graph_slice'],new=True))
+-    need(graph_slice['rows']==[rows[i] for i in reachable] and graph_slice['native_ndu_digest_record']==native,'slice_matches_complete_original')
++    rows,endpoints,edges,reachable=published_graph(graph_slice,plan)
+     manifest=json.loads(read(result['state_curves_manifest']['path'],result['state_curves_manifest'],new=True))
+     need(len(manifest['states'])==62,'state_curve_file_count')
+     curves={};records={};seen=set()
+@@ -332,23 +313,14 @@
+         for a,b in zip(interior,interior[1:]):
+             cell();need(action==choose((a+b)/2),'whole_open_cell_action')
+     need(previous==TWO and q(policy['tail_from_cost'])==TWO and policy['tail_action']==min(options),'saturated_tail_tie_policy')
+-    expanded=gzip.decompress(inputs['finite_certificate']);need(len(expanded)==plan['finite_certificate_expanded']['bytes'] and sha(expanded)==plan['finite_certificate_expanded']['sha256'],'finite_certificate_expansion')
+-    finite_rows=expanded.splitlines();need(len(finite_rows)==2172,'complete_old_finite_certificate')
+-    count=0
+-    for line in finite_rows[1:]:
+-        i,cost,action,lo,hi,_,_=json.loads(line)
+-        if i not in curves:continue
+-        c=F(cost,S);need(curves[i][12].value(c)==F(lo) and curves[i][13].value(c)==F(hi),'old_finite_value_parity')
+-        legal=[a for a in range(6) if rows[i]['legal'][a]]
+-        need(action==max(legal,key=lambda a:(curves[i][a].value(c),-a)),'old_finite_policy_parity');count+=1
+-    need(count==result['finite_certificate_parity_rows'],'complete_scoped_finite_parity_count')
++    count=None
+     for path,pin in list(PINS.items()):
+         raw=Path(path).read_bytes();need(len(raw)==pin['bytes'] and sha(raw)==pin['sha256'],'final_consumed_byte_identity')
+-    summary={'schema':'hepta.independent-cost-relu-certificate.v1','status':'PASS','checks':sum(COUNTS.values()),'check_counts':dict(COUNTS),'verified_affine_cells':CELLS,
++    summary={'schema':'hepta.portable-cost-relu-certificate.v1','status':'PASS','checks':sum(COUNTS.values()),'check_counts':dict(COUNTS),'verified_affine_cells':CELLS,
+              'source_sha256':sha(Path(__file__).read_bytes()),'producer_plan_sha256':expected_plan,'producer_result_sha256':PINS[str(source/'output/RESULT.json')]['sha256'],
+-             'original_graph_states':312,'successor_states':62,'network_hidden_units':len(hidden),'network_sparse_output_weights':sparse_count,'complete_finite_parity_rows':count,
++             'original_full_graph_revalidated':False,'old_finite_certificate_revalidated':False,'published_graph_states':62,'successor_states':62,'network_hidden_units':len(hidden),'network_sparse_output_weights':sparse_count,'complete_finite_parity_rows':count,
+              'target_uniform_regret_upper':str(all_widths[6]),'closure_uniform_regret_upper':str(max(all_widths.values())),
+-             'independent_method':'box-simplex vertex enumeration, exact whole-interval affine dominance and coefficient identities, independent IEEE words/digests',
++             'verification_method':'reuse the published independent affine/vertex kernel on the authenticated 62-state graph slice; full original provenance was qualified separately',
+              'imports_producer':False,'new_original_model_forwards':0,'new_policy_optimization':False,'new_gradients':0,'floating_point_or_native_owner_qualified':False,
+              'wall_seconds':time.monotonic()-START,'inputs':PINS}
+     output.parent.mkdir(parents=True,exist_ok=True)
