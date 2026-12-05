@@ -84,8 +84,8 @@ def run():
    check(len(row)==7,'complete row fields');i,c,act=row[:3]
    check(type(i) is int and 0<=i<w['native_states'] and type(c) is int and c>=0 and type(act) is int and 0<=act<6,'row integer domain')
    key=(i,c);check(previous is None or previous<key,'ordered distinct domain');previous=key
-   vals=tuple(F(x) for x in row[3:]);gl,gu,bl,bu=vals
-   check(-1<=gl<=gu<=1 and -1<=bl<=bu<=1,'bounded ordered certificate intervals')
+   vals=tuple(F(x) for x in row[3:]);gl,gu,bl,baseline_upper=vals
+   check(-1<=gl<=gu<=1 and -1<=bl<=baseline_upper<=1,'bounded ordered certificate intervals')
    table[key]=(act,*vals);counts[i][act]+=1
    if c==0:zero.add(i)
   check(len(rows)==len(table)==w['augmented_states']==aw['augmented_states'],'complete rows')
