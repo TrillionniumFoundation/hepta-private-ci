@@ -22,7 +22,11 @@ use records::TerminalRecord;
 pub use store::FsOwnerDurableStoreV1;
 
 const MAX_REQUEST_RECORD_BYTES: usize = 64 * 1024;
-const MAX_RESULT_BYTES: usize = 2 * 1024 * 1024;
+const MAX_RESULT_BYTES: usize = 1024 * 1024;
+// Terminal records hex-encode the response and also retain request identity,
+// typed fields and a checksum. Every accepted completion must fit the replay
+// read budget, including its envelope rather than only its response bytes.
+const MAX_RESULT_RECORD_BYTES: usize = MAX_RESULT_BYTES * 2 + MAX_REQUEST_RECORD_BYTES;
 
 /// Private-root durability adapter. `sync_exact` must validate and synchronize
 /// the same open file, then its parent directory; merely reading visible bytes
@@ -102,7 +106,10 @@ impl OwnerRequestJournalV1 {
         action: &str,
     ) -> Result<Option<OwnerStoredResultV1>, OwnerJournalError> {
         let result_path = result_path(request_id);
-        let Some(bytes) = self.store.read_optional(&result_path, MAX_RESULT_BYTES)? else {
+        let Some(bytes) = self
+            .store
+            .read_optional(&result_path, MAX_RESULT_RECORD_BYTES)?
+        else {
             return Ok(None);
         };
         let terminal = TerminalRecord::decode(&bytes)?;
@@ -125,7 +132,7 @@ impl OwnerRequestJournalV1 {
         occurred_at: u64,
         result: OwnerStoredResultV1,
     ) -> Result<OwnerStoredResultV1, OwnerJournalError> {
-        if result.response.len() > MAX_RESULT_BYTES / 2 {
+        if result.response.len() > MAX_RESULT_BYTES {
             return Err(OwnerJournalError::Capacity);
         }
         let identity = RequestIdentity::new(request_id, request_digest, client_id, action)?;
@@ -136,6 +143,9 @@ impl OwnerRequestJournalV1 {
             result,
         };
         let encoded = terminal.encode();
+        if encoded.len() > MAX_RESULT_RECORD_BYTES {
+            return Err(OwnerJournalError::Capacity);
+        }
         TerminalRecord::decode(&encoded)?;
         self.ensure_new_or_exact(&result_path(request_id), &encoded)?;
         self.ensure_new_or_exact(&audit_path(request_id), &terminal.audit_bytes())?;
