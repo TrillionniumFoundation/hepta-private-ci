@@ -433,10 +433,17 @@ async fn success_requires_both_matching_completion_and_final_ready_owner() {
 
 #[test]
 fn cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start() {
-    let source = include_str!("native_app_server.rs");
+    // Ordering is significant for both durable dispatch routes; rustfmt's
+    // placement of the receiver and method call on separate lines is not.
+    let source = include_str!("native_app_server.rs")
+        .split_whitespace()
+        .collect::<String>();
     let durable_dispatch = source
         .find("control.dispatch_native_with_pre_effect_abort(")
         .expect("durable native dispatch");
+    let bound_durable_dispatch = source
+        .find("control.dispatch_native_with_pre_effect_abort_bound(")
+        .expect("owner-bound durable native dispatch");
     let revalidation = source
         .find("owner.revalidate_cognitive_context(snapshot).await")
         .expect("final-use cognitive revalidation");
@@ -444,19 +451,20 @@ fn cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_s
         .find("verified_use.enter(&authority_binding)")
         .expect("final-use permit entry");
     let turn_start = source
-        .find("send_authorized_turn_start(&mut client, entered_use, turn_params)")
+        .find("send_authorized_turn_start(&mutclient,entered_use,turn_params)")
         .expect("physical turn start");
     let durable_stop = source[revalidation..]
         .find(".abort_before_effect(")
         .map(|position| revalidation + position)
         .expect("durable stop after failed revalidation");
     let (run, authorized_sender) = source
-        .split_once("async fn send_authorized_turn_start(")
+        .split_once("asyncfnsend_authorized_turn_start(")
         .expect("authorized turn start helper");
     let physical_request = ".request_typed_observed(ClientRequest::TurnStart";
     assert!(!run.contains(physical_request));
     assert!(authorized_sender.contains(physical_request));
     assert!(durable_dispatch < revalidation);
+    assert!(bound_durable_dispatch < revalidation);
     assert!(revalidation < durable_stop);
     assert!(durable_stop < final_use_entry);
     assert!(final_use_entry < turn_start);
