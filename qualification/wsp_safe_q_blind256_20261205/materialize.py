@@ -5,7 +5,7 @@ import gzip
 import hashlib
 import importlib.util
 import json
-import zipfile
+from reconstruct_evidence import reconstruct
 
 
 def sha(b):
@@ -17,18 +17,8 @@ def main():
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
     here = Path(__file__).parent
-    raw = (here / 'COMPACT_EVIDENCE.zip').read_bytes()
-    assert len(raw) == 1834342 and sha(raw) == 'a23c68ebf30bf04e72150cd0e59e30043432d3b7e8229b6944d5f1b98ba1dcd1'
     args.output.mkdir(exist_ok=False)
-    with zipfile.ZipFile(here / 'COMPACT_EVIDENCE.zip') as z:
-        assert len(z.infolist()) == 23 and sum(i.file_size for i in z.infolist()) == 7576785
-        for info in z.infolist():
-            rel = Path(info.filename)
-            assert not rel.is_absolute() and '..' not in rel.parts
-            target = args.output / 'evidence' / rel
-            target.parent.mkdir(parents=True, exist_ok=True)
-            with target.open('xb') as f:
-                f.write(z.read(info))
+    restored = reconstruct(here / 'semantic_records', args.output / 'evidence')
     models = args.output / 'models'
     models.mkdir()
     pins = {'TRAINED_MODEL.json': '608e4f54ebf89d85f9778a26034144c6c7cc3f5f8e0b988cbcd9a5ac57dcb937',
@@ -49,7 +39,7 @@ def main():
         with (models / (label + '.json')).open('xb') as f:
             f.write(b)
         reconstructed[label] = {'sha256': sha(b), 'bytes': len(b), 'changed_words': patch['changed_words']}
-    print(json.dumps({'status': 'MATERIALIZED_BYTE_EXACT', 'models': reconstructed,
+    print(json.dumps({'status': 'MATERIALIZED_BYTE_EXACT', 'models': reconstructed, 'evidence': restored,
                       'model_calls': 0, 'optimizer_calls': 0, 'input_modified': False}, indent=2))
 
 

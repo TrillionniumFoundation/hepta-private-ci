@@ -58,7 +58,7 @@ The native result is 4,226,103 bytes, SHA256 `c7a6685248c32abe99e8579b615b689168
 
 ## Evidence and replay
 
-`COMPACT_EVIDENCE.zip` contains 23 files: full native aggregate/per-world results, exact sealed sources, plan, draw, input menus/history and the 2,582-file remote manifest. The full remote retained footprint was 411,984,347 bytes; raw request/response archives remain at the recorded ROG scope. They are represented by exact compressed/raw hashes in the compact result and remote manifest, rather than falsely claimed to be inside this 1,834,342-byte compact ZIP.
+`semantic_records/` stores the complete contents of the original 23 compact-evidence files: full native aggregate/per-world results, exact sealed sources, plan, draw, input menus/history and the 2,582-file remote manifest. Hash histories use 16 hexadecimal-prefix buckets; per-world records preserve the original domain and ordinal order in 16-world groups, alongside all 512 complete call receipts. `reconstruct_evidence.py` checks every record and reconstructs all 23 original file bytes, including the exact pre-draw plan and native result SHA256 identities. The full remote retained footprint was 411,984,347 bytes; raw request/response archives remain at the recorded ROG scope and are represented by exact compressed/raw hashes here.
 
 To inspect locally without running any model:
 
@@ -67,7 +67,7 @@ python materialize.py /tmp/q79-blind256-evidence
 python verify_compact.py /tmp/q79-blind256-evidence/evidence
 ```
 
-The first command requires a new output directory, checks the ZIP and original JSON hashes, and reconstructs all three complete candidate JSON files byte-for-byte from their exact patches. It does not alter its inputs. The second audits the frozen draw and reported statistics. The sealed runner uses the exact remote source/input/executable paths in the plan; recreating native evaluation elsewhere requires qualifying those same source identities and binding new paths explicitly. Simply changing the reader admission contract is not a reproduction.
+The first command requires a new output directory, checks every semantic-record hash and all 23 reconstructed original file hashes, and reconstructs all three complete candidate JSON files byte-for-byte from their exact patches. It does not alter its inputs. The second audits the frozen draw and reported statistics. The sealed runner uses the exact remote source/input/executable paths in the plan; recreating native evaluation elsewhere requires qualifying those same source identities and binding new paths explicitly. Simply changing the reader admission contract is not a reproduction.
 
 V1 preparation preceded peer review and performed no entropy or model calls. Review increased the per-request reserve from 32 to 64 MiB and added explicit end-of-run draw/entropy rechecks before the V2 draw. Both versions and receipts are retained. A version-pinned download read returned `INVALID_ARGUMENT`; the same file version was read again successfully. This was a read-only transport retry, with no new draw, fit or scientific evaluation.
 
@@ -76,3 +76,9 @@ V1 preparation preceded peer review and performed no entropy or model calls. Rev
 The direct compiler establishes a useful TRAIN64 result under a finite fixed law, but its safe-action inequalities do not automatically constrain unseen schedules. The current blind result demonstrates that boundary concretely. The NDU counterexample in the separate qualification also shows that linear-value safety does not imply safety after accumulating and clipping costs.
 
 No model in this batch has a production, market-profit, authenticated external-law or NDU generalization certificate. The joint linear/NDU successor is being constructed from the original TRAIN64 closure; it is deliberately isolated from this batch's quality results. No live HeptaTrader checkpoint, trading service, broker state or adoption decision is changed by this evidence PR.
+
+## Publication validation and retained failures
+
+The first publication at `8a4aac248bd492da1275683da859c013015fc8b5` retained a 1,834,342-byte ZIP. The actual repository blob-size job rejected it under the unchanged 512,000-byte limit. This successor replaces that ZIP with complete semantic records and a byte-exact reconstruction step; it changes no scientific input, draw, result, parameter, statistic, acceptance condition, CI configuration or allowlist. The original archive identity and failure remain in `PACKAGING_HISTORY.json` and the earlier commit. All 23 original files and all three candidate JSON files were reconstructed and verified again; the independent 19,629-check audit was rerun with zero model, optimizer or entropy calls.
+
+The first head also has nine separately observed SDK/Bazel failures: their retained logs show remote execution failed while pulling fixed OCI images from Docker Hub with HTTP 401, before those build/test commands could complete. This is a concrete infrastructure failure, not a green validation result. No credential or runner setting was changed. Other jobs, including spelling and native platform conformance jobs, passed at that head; the publication successor must still be assessed from its own CI results.
