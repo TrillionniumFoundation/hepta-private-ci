@@ -289,3 +289,62 @@ fn dispatch_intent_survives_reopen_and_accepts_one_matching_terminal_receipt() {
         Err(NeuronMetricsErrorV1::DuplicatePlan)
     );
 }
+
+#[cfg(unix)]
+#[test]
+fn empty_hardlinked_file_is_rejected_before_header_initialization() {
+    let fixture = Fixture::new();
+    let file = fixture.file();
+    let alias = Fixture::new();
+    std::fs::hard_link(&fixture.0, &alias.0).expect("create an alias to the empty file");
+    let before_len = file.metadata().expect("metadata before open").len();
+    let before = std::fs::read(&fixture.0).expect("bytes before open");
+
+    let result = NeuronMetricsGroupCommitWriterV1::open(file, scope(), generation());
+    let rejected = matches!(&result, Err(NeuronMetricsErrorV1::NotRegular));
+    drop(result);
+
+    assert_eq!(
+        (
+            rejected,
+            std::fs::metadata(&fixture.0)
+                .expect("metadata after open")
+                .len(),
+            std::fs::read(&alias.0).expect("aliased bytes after open"),
+        ),
+        (true, before_len, before),
+        "an aliased inode must be rejected before initializing the ledger",
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn existing_hardlinked_ledger_is_rejected_without_modifying_committed_bytes() {
+    let fixture = Fixture::new();
+    let mut writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+        .expect("initialize an unaliased ledger");
+    writer.append_group(&[event(1), event(2)]).expect("commit");
+    drop(writer);
+
+    let alias = Fixture::new();
+    std::fs::hard_link(&fixture.0, &alias.0).expect("alias the committed ledger");
+    let file = alias.file();
+    let before_len = file.metadata().expect("metadata before reopen").len();
+    let before = std::fs::read(&fixture.0).expect("committed bytes before reopen");
+
+    let result = NeuronMetricsGroupCommitWriterV1::open(file, scope(), generation());
+    let rejected = matches!(&result, Err(NeuronMetricsErrorV1::NotRegular));
+    drop(result);
+
+    assert_eq!(
+        (
+            rejected,
+            std::fs::metadata(&fixture.0)
+                .expect("metadata after reopen")
+                .len(),
+            std::fs::read(&alias.0).expect("committed aliased bytes after reopen"),
+        ),
+        (true, before_len, before),
+        "a complete ledger must retain its bytes when alias enrollment is rejected",
+    );
+}
