@@ -1,0 +1,267 @@
+{
+  "schema": "hepta.train64.charge-audit.metadata-recovery.v1",
+  "old_read_only_job_id": "1a2436cce42-e37d-c19e",
+  "old_job_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import pathlib,json,hashlib,gzip,base64\\nr=pathlib.Path('/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1');files={}\\nfor n in ['EXECUTION_FREEZE.json','output/RESULT.json']:\\n b=(r/n).read_bytes();files[n]={'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'content':b.decode()}\\nassert files['output/RESULT.json']['sha256']=='c42abc6458900aa773cfaa43ba687c06963dc38018f2aff3ed37a3772ef84b49'\\nx=json.loads(files['output/RESULT.json']['content']);assert x['freeze_sha256']==files['EXECUTION_FREEZE.json']['sha256']\\nb=json.dumps(files,sort_keys=True,separators=(',',':')).encode();print(json.dumps({'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'gzip_base64':base64.b64encode(gzip.compress(b,mtime=0)).decode()}))\\n\"\n    ],\n    \"created_unix_ms\": 1796427533890,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2436cce42-e37d-c19e\",\n    \"idempotency_key\": \"wsp-train64-charge-evidence-readonly-20261204-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2436cce42-e37d-c19e\",\n    \"request_digest\": \"3a938c7c7ad7eb202a4965295fdc0ff2e367182b73fd5b7bfad7e15deb26f3eb\",\n    \"request_fingerprint\": 4220871742041090848,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2436cce42-e37d-c19e\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a2436cce42-e37d-c19e\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "old_read_failure": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\n{\"attempts\": [{\"address\": \"10.77.0.1\", \"check_ssh_banner\": true, \"elapsed_ms\": 851.588, \"errno\": null, \"error\": \"timed out\", \"interface\": \"bridge0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"10.77.0.3\", \"status\": \"failed\", \"timeout\": 0.85, \"transport\": \"usb4\"}, {\"address\": \"192.168.0.10\", \"check_ssh_banner\": true, \"elapsed_ms\": 1201.505, \"errno\": null, \"error\": \"timed out\", \"interface\": \"en0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"192.168.0.12\", \"status\": \"failed\", \"timeout\": 1.2, \"transport\": \"wifi\"}, {\"address\": \"100.118.166.22\", \"check_ssh_banner\": true, \"elapsed_ms\": 3001.874, \"errno\": null, \"error\": \"timed out\", \"interface\": \"utun4\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"100.77.61.24\", \"status\": \"failed\", \"timeout\": 3.0, \"transport\": \"tailscale\"}], \"elapsed_ms\": 5055.053, \"error\": \"no eligible reachable endpoint\", \"peer\": \"rog\", \"selected\": null}\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "root_report_after_recovery": "Parent independently observed remote jobdir absent after transport restoration; historical execution remains unknown. This read-only metadata job was not resubmitted.",
+  "direct_infos": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/EXECUTION_FREEZE.json\",\"sha256\":\"cd6cf99b8f56f11fe5416a47c391357e27a243c481ba106d438de47512fe2161\",\"size\":35580,\"version\":\"66306:36323605:35580:1796427132477356754:1796427132477356754\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json\",\"sha256\":\"c42abc6458900aa773cfaa43ba687c06963dc38018f2aff3ed37a3772ef84b49\",\"size\":1405805,\"version\":\"66306:36324370:1405805:1796427160792660557:1796427160792660557\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_sha256": "cd6cf99b8f56f11fe5416a47c391357e27a243c481ba106d438de47512fe2161",
+      "eof": true,
+      "next_offset": 35580,
+      "offset": 0,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/EXECUTION_FREEZE.json",
+      "size": 35580,
+      "version": "66306:36323605:35580:1796427132477356754:1796427132477356754"
+    },
+    {
+      "chunk_sha256": "930018fdf2fdc35225c93c20db5cff26e74033d87da2bede7a00f62a7bc6f18b",
+      "eof": false,
+      "next_offset": 65536,
+      "offset": 0,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "2acee00d8e693c007a8641a7b7410ea84bb4fd0e0aef5552ff09329209a2d5d4",
+      "eof": false,
+      "next_offset": 131072,
+      "offset": 65536,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "18260ba4a0e58d40063e3b86b47ae72997c51478a0ec9677ff96d12b4c59e202",
+      "eof": false,
+      "next_offset": 196608,
+      "offset": 131072,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "341abe1333f0ae4600b3d85392e4e04f2f8d809818b8f923f0ce4086193dee57",
+      "eof": false,
+      "next_offset": 262144,
+      "offset": 196608,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "866b516fde7db6f38b81f59fe682060cf8accbf862e1084860ba1e5e74328d37",
+      "eof": false,
+      "next_offset": 327680,
+      "offset": 262144,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "d03ec129085159ee4c16ff08370d31926022d860d500a11621ff3dbc279e2827",
+      "eof": false,
+      "next_offset": 393216,
+      "offset": 327680,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "f2caae9728587020a96d62dc258189ad1d74d5308fa58b39e715ad92c3bf7afe",
+      "eof": false,
+      "next_offset": 458752,
+      "offset": 393216,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "0133f43a6f6277aa8f24b3bb358c8a5c3f2d77a1187e3519618e640111afa7f0",
+      "eof": false,
+      "next_offset": 524288,
+      "offset": 458752,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "a074430452430e8e9419d248ea2f6680b1e64ce492afea4f73bda903d2494184",
+      "eof": false,
+      "next_offset": 589824,
+      "offset": 524288,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "05707960bdc1e13471647792ad7f8b50b98694654e2665cc219cad3448ccfbe0",
+      "eof": false,
+      "next_offset": 655360,
+      "offset": 589824,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "33ba9d2d8439d2aba99ba148caa7365ee1b1a9a7c53c2c58d3559e52748b7d41",
+      "eof": false,
+      "next_offset": 720896,
+      "offset": 655360,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "e540f26d7c36afb1b3238f7b60b175d3d6351f4c0fc907911c351c5f84d2cc4c",
+      "eof": false,
+      "next_offset": 786432,
+      "offset": 720896,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "17c7e799670fbd61ef08bae13488b736ed2ef58f3ce1371649c93dbcd13c929a",
+      "eof": false,
+      "next_offset": 851968,
+      "offset": 786432,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "72b2b9eb093459addda9449e3cc7a693fb47aea8b6fbd9cd080a4ccade088bcf",
+      "eof": false,
+      "next_offset": 917504,
+      "offset": 851968,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "fcb39d692d72f7bda014829c51074d05509a6e021f1da40f9e21568bb7384fb3",
+      "eof": false,
+      "next_offset": 983040,
+      "offset": 917504,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "94202f1f4c7d428b6d87f53a926d7020063fbc3579ea3a42b3295da25648955a",
+      "eof": false,
+      "next_offset": 1048576,
+      "offset": 983040,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "0bc1111735056a2eedcc38b16673f4da578c0ad5e5ff0d54e29d672a6f3962bf",
+      "eof": false,
+      "next_offset": 1114112,
+      "offset": 1048576,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "a844f51f3a80ae3e9326ca16aec1802c865194872c761909947481ceee9db947",
+      "eof": false,
+      "next_offset": 1179648,
+      "offset": 1114112,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "f00fb783e18b32223bbe535ba1fa13872496146325b0ed10d8c1ba06d18e6b38",
+      "eof": false,
+      "next_offset": 1245184,
+      "offset": 1179648,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "8e7c11b6c4b284dc47cdbd9a7dc983fadf5eaf81d8ebc947d48e6d8014f4b927",
+      "eof": false,
+      "next_offset": 1310720,
+      "offset": 1245184,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "c1cb3dd2a4185e7968c97107018040d23383c570244dad4787dcb0b29b088342",
+      "eof": false,
+      "next_offset": 1376256,
+      "offset": 1310720,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    },
+    {
+      "chunk_sha256": "48dbe05f550a9bfce24b07b1c86e9e87eb86f29d13f3517758e5cf10c5fd5c36",
+      "eof": true,
+      "next_offset": 1405805,
+      "offset": 1376256,
+      "path": "/home/qian-qi/.local/state/wsp-train64-charge-ablation-20261204-v1/output/RESULT.json",
+      "size": 1405805,
+      "version": "66306:36324370:1405805:1796427160792660557:1796427160792660557"
+    }
+  ],
+  "whole_freeze_sha256": "cd6cf99b8f56f11fe5416a47c391357e27a243c481ba106d438de47512fe2161",
+  "whole_result_sha256": "c42abc6458900aa773cfaa43ba687c06963dc38018f2aff3ed37a3772ef84b49",
+  "scientific_calls_repeated": 0
+}
