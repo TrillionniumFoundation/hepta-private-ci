@@ -23,6 +23,8 @@ mod snapshot;
 
 pub use backend::HeadExecutionOutputV1;
 pub use backend::ReferenceBackendBatchV1;
+pub use backend::WeightedModelBindingV1;
+pub use backend::WeightedModelOutputV1;
 pub use microbatch::HeadExecutionRequestV1;
 pub use microbatch::MicrobatchPlanV1;
 pub use microbatch::plan_microbatch_v1;
