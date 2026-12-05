@@ -275,10 +275,10 @@
         }
       ],
       "tests": [
-        "codex-rs/hepta-memory/src/production_episodic_tests.rs::committed_import_reopens_and_reconciles_lost_response_without_rewriting",
+        "codex-rs/hepta-memory/src/production_episodic_tests.rs::committed_import_preserves_replay_and_enforces_recovery_backend",
         "codex-rs/hepta-memory/src/production_episodic_regression_tests.rs::update_withdraws_dependent_memory_and_preserves_unrelated_source",
         "codex-rs/hepta-memory/src/production_episodic_regression_tests.rs::source_and_writer_revocation_roll_back_all_native_changes",
-        "codex-rs/hepta-memory/src/production_episodic_settlement_tests.rs::panic_after_native_writes_fences_existing_connections_and_recovers_original_cut"
+        "codex-rs/hepta-memory/src/production_episodic_settlement_tests.rs::panic_after_native_writes_fences_connections_and_enforces_recovery_backend"
       ],
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "existing_live_production_mutation_capability_and_source_admission_required",

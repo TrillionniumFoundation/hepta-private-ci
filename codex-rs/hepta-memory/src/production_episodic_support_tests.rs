@@ -77,3 +77,43 @@ pub(super) async fn fixture() -> Result<Fixture, Box<dyn std::error::Error>> {
         access: CognitiveAccess::agent_private(owner),
     })
 }
+
+#[cfg(not(unix))]
+#[derive(Debug, Eq, PartialEq)]
+pub(super) struct RecoverySourceImage {
+    directory_modified: SystemTime,
+    files: std::collections::BTreeMap<std::ffi::OsString, RecoverySourceFile>,
+}
+
+#[cfg(not(unix))]
+#[derive(Debug, Eq, PartialEq)]
+struct RecoverySourceFile {
+    bytes: Vec<u8>,
+    readonly: bool,
+    modified: SystemTime,
+}
+
+#[cfg(not(unix))]
+pub(super) fn recovery_source_image(
+    root: &std::path::Path,
+) -> std::io::Result<RecoverySourceImage> {
+    let directory_modified = std::fs::symlink_metadata(root)?.modified()?;
+    let mut files = std::collections::BTreeMap::new();
+    for entry in std::fs::read_dir(root)? {
+        let entry = entry?;
+        let metadata = std::fs::symlink_metadata(entry.path())?;
+        assert!(metadata.is_file() && !metadata.file_type().is_symlink());
+        files.insert(
+            entry.file_name(),
+            RecoverySourceFile {
+                bytes: std::fs::read(entry.path())?,
+                readonly: metadata.permissions().readonly(),
+                modified: metadata.modified()?,
+            },
+        );
+    }
+    Ok(RecoverySourceImage {
+        directory_modified,
+        files,
+    })
+}

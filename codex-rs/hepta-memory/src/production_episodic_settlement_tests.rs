@@ -27,8 +27,8 @@ impl EpisodicSnapshotVerifier for PanicAtFinalSourceCheck {
 }
 
 #[tokio::test]
-async fn panic_after_native_writes_fences_existing_connections_and_recovers_original_cut()
--> TestResult {
+async fn panic_after_native_writes_fences_connections_and_enforces_recovery_backend() -> TestResult
+{
     let Fixture {
         directory,
         store,
@@ -78,13 +78,33 @@ async fn panic_after_native_writes_fences_existing_connections_and_recovers_orig
     drop(writer);
 
     let layout = cognitive_test_support::layout(&directory, &authority.agent_id);
-    let recovered = CognitiveStore::open_with_recovery(
+    #[cfg(not(unix))]
+    let before = super::test_support::recovery_source_image(layout.cognitive_root())?;
+    let recovery = CognitiveStore::open_with_recovery(
         &layout,
         CognitiveRecoveryRequirement::ExactCurrentCut(&original_cut),
         &authority,
         verifier.as_ref(),
     )
-    .await?;
-    assert_eq!(recovered.recovery_anchor().await?, original_cut);
+    .await;
+    #[cfg(unix)]
+    {
+        let recovered = recovery?;
+        assert_eq!(recovered.recovery_anchor().await?, original_cut);
+    }
+    #[cfg(not(unix))]
+    {
+        // Keep the uncertain import fenced when no retained-descriptor backend
+        // exists; refusal cannot rewrite or publish a recovered generation.
+        assert!(matches!(
+            recovery,
+            Err(crate::CognitiveRecoveryError::Indeterminate(message))
+                if message == codex_state::SqliteRecoveryError::Indeterminate.to_string()
+        ));
+        assert_eq!(
+            super::test_support::recovery_source_image(layout.cognitive_root())?,
+            before
+        );
+    }
     Ok(())
 }

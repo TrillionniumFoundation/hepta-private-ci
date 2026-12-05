@@ -1,11 +1,6 @@
 #![cfg(unix)]
 
 use std::path::Path;
-use std::sync::Arc;
-use std::sync::Mutex;
-use std::sync::atomic::AtomicBool;
-use std::sync::atomic::AtomicUsize;
-use std::sync::atomic::Ordering;
 use std::time::Duration;
 use std::time::Instant;
 
@@ -41,15 +36,16 @@ use codex_hepta_agentd::AgentdClient;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentLifecycle;
 use core_test_support::responses;
+use core_test_support::streaming_sse::StreamingSseChunk;
+use core_test_support::streaming_sse::StreamingSseServer;
+use core_test_support::streaming_sse::start_streaming_sse_server;
 use serde_json::Value;
+use tokio::io::AsyncReadExt;
+use tokio::io::AsyncWriteExt;
+use tokio::net::TcpStream;
+use tokio::sync::oneshot;
 use tokio::time::sleep;
 use tokio::time::timeout;
-use wiremock::Mock;
-use wiremock::Request;
-use wiremock::Respond;
-use wiremock::ResponseTemplate;
-use wiremock::matchers::method;
-use wiremock::matchers::path_regex;
 
 mod support;
 
@@ -456,140 +452,84 @@ async fn start_queued_if_pending(
     .context("timed out waiting to start the durable queued submission")?
 }
 
-#[derive(Default)]
-struct SequenceState {
-    requests: Mutex<Vec<Request>>,
-    calls: AtomicUsize,
-    capture_failed: AtomicBool,
-}
-
-impl SequenceState {
-    fn capture_request(&self, request: &Request) -> Result<()> {
-        self.requests
-            .lock()
-            .map_err(|_| {
-                self.capture_failed.store(/*val*/ true, Ordering::Release);
-                anyhow!("request capture lock poisoned")
-            })?
-            .push(request.clone());
-        Ok(())
-    }
-
-    fn request_count(&self) -> Result<usize> {
-        ensure!(
-            !self.capture_failed.load(Ordering::Acquire),
-            "request capture failed"
-        );
-        Ok(self.calls.load(Ordering::Acquire))
-    }
-}
-
-struct DelayedFirstSequence {
-    state: Arc<SequenceState>,
-    bodies: Vec<String>,
-}
-
-impl Respond for DelayedFirstSequence {
-    fn respond(&self, request: &Request) -> ResponseTemplate {
-        if self.state.capture_request(request).is_err() {
-            return ResponseTemplate::new(/*s*/ 500);
-        }
-        let index = self.state.calls.fetch_add(1, Ordering::AcqRel);
-        let body = self
-            .bodies
-            .get(index)
-            .unwrap_or_else(|| panic!("unexpected model request {index}"));
-        let response = ResponseTemplate::new(200)
-            .insert_header("content-type", "text/event-stream")
-            .set_body_string(body.clone());
-        if index == 0 {
-            // The request has crossed the physical-send boundary, but the old
-            // process cannot receive a terminal model response before SIGKILL.
-            // Keep enough time for the harness to enqueue work and SIGKILL
-            // the old Agent, while allowing the mock server to service the
-            // post-restart recovery request without a two-minute queue.
-            response.set_delay(Duration::from_secs(8))
-        } else {
-            response
-        }
-    }
-}
-
-struct GatedFirstSequence {
-    state: Arc<SequenceState>,
-    bodies: Vec<String>,
-}
-
-impl Respond for GatedFirstSequence {
-    fn respond(&self, request: &Request) -> ResponseTemplate {
-        if self.state.capture_request(request).is_err() {
-            return ResponseTemplate::new(/*s*/ 500);
-        }
-        let index = self.state.calls.fetch_add(1, Ordering::AcqRel);
-        let body = self
-            .bodies
-            .get(index)
-            .unwrap_or_else(|| panic!("unexpected gated model request {index}"));
-        let response = ResponseTemplate::new(200)
-            .insert_header("content-type", "text/event-stream")
-            .set_body_string(body.clone())
-            // Keep the first peer turn in flight while the other Agent is
-            // killed/restarted.  A finite HTTP delay is deliberately used
-            // instead of blocking `Respond::respond` on a condition variable:
-            // wiremock may execute responders on the test runtime, and a
-            // blocking gate can starve the supervisor and make the test
-            // deadlock before the release point.
-            ;
-        if index == 0 {
-            response.set_delay(Duration::from_secs(15))
-        } else {
-            response
-        }
-    }
-}
-
 #[tokio::test]
-async fn poisoned_request_capture_is_reported_without_counting_a_send() -> Result<()> {
-    let request = Request {
-        url: "http://localhost/responses".parse()?,
-        method: "POST".parse()?,
-        headers: Default::default(),
-        body: Vec::new(),
-    };
-    for gated in [false, true] {
-        let state = Arc::new(SequenceState::default());
-        let poisoned = std::panic::catch_unwind(|| {
-            let _guard = state.requests.lock();
-            panic!("injected request capture failure");
-        });
-        ensure!(poisoned.is_err() && state.requests.is_poisoned());
-        let _response = if gated {
-            GatedFirstSequence {
-                state: Arc::clone(&state),
-                bodies: Vec::new(),
-            }
-            .respond(&request)
-        } else {
-            DelayedFirstSequence {
-                state: Arc::clone(&state),
-                bodies: Vec::new(),
-            }
-            .respond(&request)
-        };
-        ensure!(state.capture_failed.load(Ordering::Acquire) && state.requests.is_poisoned());
-        ensure!(state.calls.load(Ordering::Acquire) == 0);
-        ensure!(state.request_count().is_err());
-        ensure!(
-            wait_for_request_count(&state, /*expected*/ 0)
-                .await
-                .is_err()
+async fn held_response_keeps_physical_capture_and_following_requests_live() -> Result<()> {
+    let (release, gate) = oneshot::channel();
+    let (server, mut completions) = start_streaming_sse_server(vec![
+        vec![StreamingSseChunk {
+            gate: Some(gate),
+            body: final_sse("held-response"),
+        }],
+        vec![StreamingSseChunk {
+            gate: None,
+            body: final_sse("following-response"),
+        }],
+    ])
+    .await;
+    let address = server
+        .uri()
+        .strip_prefix("http://")
+        .context("streaming fixture omitted its HTTP address")?;
+    let request_bodies = [r#"{"client":"held"}"#, r#"{"client":"following"}"#];
+    let mut streams = Vec::new();
+    for body in request_bodies {
+        let mut stream = TcpStream::connect(address).await?;
+        let body_len = body.len();
+        let request = format!(
+            "POST /v1/responses HTTP/1.1\r\nHost: {address}\r\nContent-Length: {body_len}\r\n\r\n{body}"
         );
-        ensure!(
-            assert_request_count_stable(&state, /*expected*/ 0, "poisoned capture")
-                .await
-                .is_err()
-        );
+        stream.write_all(request.as_bytes()).await?;
+        streams.push(stream);
+        wait_for_request_count(&server, streams.len()).await?;
     }
+    let mut first = streams.remove(/*index*/ 0);
+    let mut following = streams.remove(/*index*/ 0);
+    let mut first_completion = completions.remove(/*index*/ 0);
+    let following_completion = completions.remove(/*index*/ 0);
+    let mut following_response = String::new();
+    timeout(
+        EVENT_TIMEOUT,
+        following.read_to_string(&mut following_response),
+    )
+    .await
+    .context("held response blocked the following request")??;
+    ensure!(
+        following_response
+            .split_once("\r\n\r\n")
+            .map(|(_, body)| body)
+            == Some(final_sse("following-response").as_str())
+    );
+    timeout(EVENT_TIMEOUT, following_completion)
+        .await
+        .context("following response did not complete")??;
+    ensure!(matches!(
+        first_completion.try_recv(),
+        Err(oneshot::error::TryRecvError::Empty)
+    ));
+    ensure!(
+        server.requests().await
+            == request_bodies
+                .iter()
+                .map(|body| body.as_bytes().to_vec())
+                .collect::<Vec<_>>()
+    );
+
+    release
+        .send(())
+        .map_err(|()| anyhow!("response gate closed before explicit release"))?;
+    let mut first_response = String::new();
+    timeout(EVENT_TIMEOUT, first.read_to_string(&mut first_response))
+        .await
+        .context("released response did not finish")??;
+    ensure!(
+        first_response.split_once("\r\n\r\n").map(|(_, body)| body)
+            == Some(final_sse("held-response").as_str())
+    );
+    timeout(EVENT_TIMEOUT, first_completion)
+        .await
+        .context("released response did not complete")??;
+    assert_request_count_stable(&server, /*expected*/ 2, "gate fixture").await?;
+    server.shutdown().await;
     Ok(())
 }
 
@@ -600,36 +540,39 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
     let agent_a = fleet.register(AGENT_A, "workspace-a")?;
     let agent_b = fleet.register(AGENT_B, "workspace-b")?;
 
-    let model_a = responses::start_mock_server().await;
-    let model_b = responses::start_mock_server().await;
-    MockResponsesConfig::new(&model_a.uri()).write(agent_a.layout.home_root())?;
-    MockResponsesConfig::new(&model_b.uri()).write(agent_b.layout.home_root())?;
-
-    let model_a_state = Arc::new(SequenceState::default());
-    Mock::given(method("POST"))
-        .and(path_regex(".*/responses$"))
-        .respond_with(DelayedFirstSequence {
-            state: Arc::clone(&model_a_state),
-            bodies: vec![
-                final_sse("agent-a-killed-response"),
-                final_sse("agent-a-recovered-response"),
-                final_sse("agent-a-queued-response"),
-            ],
-        })
-        .mount(&model_a)
-        .await;
-    let model_b_state = Arc::new(SequenceState::default());
-    Mock::given(method("POST"))
-        .and(path_regex(".*/responses$"))
-        .respond_with(GatedFirstSequence {
-            state: Arc::clone(&model_b_state),
-            bodies: vec![
-                final_sse("agent-b-original-response"),
-                final_sse("agent-b-queued-response"),
-            ],
-        })
-        .mount(&model_b)
-        .await;
+    // Withhold each first response until its observed lifecycle boundary.
+    // These gates await asynchronously, so a held provider cannot occupy a
+    // runtime worker or complete early when the host is busy.
+    let (hold_a, gate_a) = oneshot::channel();
+    let (model_a, _) = start_streaming_sse_server(vec![
+        vec![StreamingSseChunk {
+            gate: Some(gate_a),
+            body: final_sse("agent-a-killed-response"),
+        }],
+        vec![StreamingSseChunk {
+            gate: None,
+            body: final_sse("agent-a-recovered-response"),
+        }],
+        vec![StreamingSseChunk {
+            gate: None,
+            body: final_sse("agent-a-queued-response"),
+        }],
+    ])
+    .await;
+    let (release_b, gate_b) = oneshot::channel();
+    let (model_b, _) = start_streaming_sse_server(vec![
+        vec![StreamingSseChunk {
+            gate: Some(gate_b),
+            body: final_sse("agent-b-original-response"),
+        }],
+        vec![StreamingSseChunk {
+            gate: None,
+            body: final_sse("agent-b-queued-response"),
+        }],
+    ])
+    .await;
+    MockResponsesConfig::new(model_a.uri()).write(agent_a.layout.home_root())?;
+    MockResponsesConfig::new(model_b.uri()).write(agent_b.layout.home_root())?;
 
     fleet.start(&agent_a)?;
     fleet.start(&agent_b)?;
@@ -652,7 +595,7 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
         .await?;
     let original_turn_id = original.turn.id.clone();
     ensure!(original.turn.status == TurnStatus::InProgress);
-    wait_for_request_count(&model_a_state, 1).await?;
+    wait_for_request_count(&model_a, 1).await?;
 
     let queued = queue_a
         .add(&thread_a.id, QUEUED_CLIENT_ID, QUEUED_TEXT)
@@ -675,14 +618,15 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
         .await
         .expect_err("Agent B must not recover Agent A's private turn");
     assert_cross_agent_thread_not_found(&cross_agent_recover, "recovery")?;
-    ensure!(model_a_state.request_count()? == 1);
-    ensure!(model_b_state.request_count()? == 0);
+    ensure!(model_a.requests().await.len() == 1);
+    ensure!(model_b.requests().await.is_empty());
 
     // A gated provider response must not block the request that starts the
     // turn: the test needs a second control connection to observe the
     // persisted in-progress turn and queue work while the first HTTP request
     // is intentionally held open.  The previous single-connection form could
-    // deadlock in the provider mock before the test reached `gate.release()`.
+    // deadlock in the provider mock before the test reached the explicit
+    // response release.
     let mut b_turn_starter = QualificationClient::connect(&agent_b, &control_b).await?;
     let b_thread_id = thread_b.id.clone();
     let b_turn_task = tokio::spawn(async move {
@@ -690,7 +634,7 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
             .start_turn(&b_thread_id, B_CLIENT_ID, B_TEXT)
             .await
     });
-    wait_for_request_count(&model_b_state, 1).await?;
+    wait_for_request_count(&model_b, 1).await?;
     let b_turn_id = client_b
         .wait_for_user_turn(&thread_b.id, B_CLIENT_ID, B_TEXT)
         .await?;
@@ -720,6 +664,9 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
 
     fleet.supervisor.kill(&agent_a.agent_id)?;
     wait_inactive(&mut fleet, &agent_a.agent_id).await?;
+    // Cancel the old provider response only after the original process is
+    // confirmed inactive. It must never receive a terminal response.
+    drop(hold_a);
     drop(client_a);
     drop(queue_a);
 
@@ -735,7 +682,7 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
         TurnStatus::InProgress,
     )?;
     assert_user_item_once(&b_during_failure.thread.turns, B_CLIENT_ID, B_TEXT)?;
-    ensure!(model_b_state.request_count()? == 1);
+    ensure!(model_b.requests().await.len() == 1);
 
     fleet
         .supervisor
@@ -757,7 +704,7 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
         TurnStatus::InProgress,
     )?;
     assert_user_item_once(&b_after_restart.thread.turns, B_CLIENT_ID, B_TEXT)?;
-    ensure!(model_b_state.request_count()? == 1);
+    ensure!(model_b.requests().await.len() == 1);
 
     let mut restarted_a = QualificationClient::connect(&agent_a, &restarted_control_a).await?;
     let mut restarted_queue_a = QueueAdapter::connect(&agent_a, &restarted_control_a).await?;
@@ -777,7 +724,7 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
         "cold normalization dispatched or lost the durable queue before turn/recover; \
          queue={:?}; model_calls={}; turns={:?}",
         queue_after_resume.data,
-        model_a_state.request_count()?,
+        model_a.requests().await.len(),
         resumed
             .thread
             .turns
@@ -828,7 +775,7 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
         TurnStatus::Completed,
     )?;
 
-    wait_for_request_count(&model_a_state, 3).await?;
+    wait_for_request_count(&model_a, 3).await?;
     let b_before_release = control_b.health().await?;
     ensure!(b_before_release.ready);
     ensure!(b_before_release.process_id == initial_health_b.process_id);
@@ -841,8 +788,11 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
         TurnStatus::InProgress,
     )?;
     assert_user_item_once(&b_before_release.thread.turns, B_CLIENT_ID, B_TEXT)?;
-    ensure!(model_b_state.request_count()? == 1);
+    ensure!(model_b.requests().await.len() == 1);
 
+    release_b
+        .send(())
+        .map_err(|()| anyhow!("Agent B response gate closed before explicit release"))?;
     let b_turn = b_turn_task
         .await
         .context("gated Agent B turn task panicked")??;
@@ -855,7 +805,7 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
         .wait_turn_then_queue(&thread_b.id, &b_turn_id, B_QUEUED_CLIENT_ID)
         .await?;
     ensure!(b_queued_turn_id != b_turn_id);
-    wait_for_request_count(&model_b_state, 2).await?;
+    wait_for_request_count(&model_b, 2).await?;
 
     let final_health_b = control_b.health().await?;
     ensure!(final_health_b.ready);
@@ -872,17 +822,13 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
     assert_user_item_once(&persisted_b.thread.turns, B_CLIENT_ID, B_TEXT)?;
     assert_user_item_once(&persisted_b.thread.turns, B_QUEUED_CLIENT_ID, B_QUEUED_TEXT)?;
 
-    assert_request_count_stable(&model_a_state, 3, "Agent A").await?;
-    assert_request_count_stable(&model_b_state, 2, "Agent B").await?;
-    let requests_a = model_a_state
-        .requests
-        .lock()
-        .map_err(|_| anyhow!("request capture lock poisoned"))?
-        .clone();
+    assert_request_count_stable(&model_a, 3, "Agent A").await?;
+    assert_request_count_stable(&model_b, 2, "Agent B").await?;
+    let requests_a = model_a.requests().await;
     ensure!(requests_a.len() == 3);
     let bodies_a = requests_a
         .iter()
-        .map(Request::body_json::<Value>)
+        .map(|body| serde_json::from_slice::<Value>(body))
         .collect::<Result<Vec<_>, _>>()?;
     ensure!(
         bodies_a
@@ -904,15 +850,11 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
             .all(|body| request_user_text_count(body, QUEUED_TEXT) <= 1),
         "queued user message was duplicated within a physical request"
     );
-    let requests_b = model_b_state
-        .requests
-        .lock()
-        .map_err(|_| anyhow!("request capture lock poisoned"))?
-        .clone();
+    let requests_b = model_b.requests().await;
     ensure!(requests_b.len() == 2);
     let bodies_b = requests_b
         .iter()
-        .map(Request::body_json::<Value>)
+        .map(|body| serde_json::from_slice::<Value>(body))
         .collect::<Result<Vec<_>, _>>()?;
     ensure!(request_user_text_count(&bodies_b[0], B_TEXT) == 1);
     ensure!(
@@ -935,15 +877,17 @@ async fn killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_s
             .all(|body| request_user_text_count(body, B_QUEUED_TEXT) <= 1),
         "Agent B queued user message was duplicated within a physical request"
     );
-    ensure!(model_a_state.request_count()? == 3);
-    ensure!(model_b_state.request_count()? == 2);
+    ensure!(model_a.requests().await.len() == 3);
+    ensure!(model_b.requests().await.len() == 2);
 
     restarted_a.inner.shutdown().await?;
     restarted_queue_a.inner.shutdown().await?;
     client_b.inner.shutdown().await?;
     queue_b.inner.shutdown().await?;
-    ensure!(model_a_state.request_count()? == 3);
-    ensure!(model_b_state.request_count()? == 2);
+    ensure!(model_a.requests().await.len() == 3);
+    ensure!(model_b.requests().await.len() == 2);
+    model_a.shutdown().await;
+    model_b.shutdown().await;
     Ok(())
 }
 
@@ -962,25 +906,20 @@ fn final_sse(response_id: &str) -> String {
     ])
 }
 
-async fn wait_for_request_count(state: &SequenceState, expected: usize) -> Result<()> {
-    timeout(EVENT_TIMEOUT, async {
-        while state.request_count()? < expected {
-            tokio::time::sleep(Duration::from_millis(20)).await;
-        }
-        Ok::<(), anyhow::Error>(())
-    })
-    .await
-    .with_context(|| format!("model did not receive {expected} physical requests"))?
+async fn wait_for_request_count(server: &StreamingSseServer, expected: usize) -> Result<()> {
+    timeout(EVENT_TIMEOUT, server.wait_for_request_count(expected))
+        .await
+        .with_context(|| format!("model did not receive {expected} physical requests"))
 }
 
 async fn assert_request_count_stable(
-    state: &SequenceState,
+    server: &StreamingSseServer,
     expected: usize,
     agent: &str,
 ) -> Result<()> {
     let deadline = Instant::now() + STABLE_REQUEST_WINDOW;
     loop {
-        let observed = state.request_count()?;
+        let observed = server.requests().await.len();
         ensure!(
             observed == expected,
             "{agent} physical request count changed during the stable window: expected {expected}, found {observed}"
