@@ -1,9 +1,9 @@
 //! Domain control dispatch kept separate from process lifecycle state.
 
-#[path = "state_control_pon_packet.rs"]
-mod pon_packet;
 #[path = "state_control_effect_snapshot.rs"]
 mod effect_snapshot;
+#[path = "state_control_pon_packet.rs"]
+mod pon_packet;
 
 use effect_snapshot::effect_snapshot;
 

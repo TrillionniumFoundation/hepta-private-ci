@@ -24,7 +24,11 @@ fn context_environment_selector_rejects_delivery_and_unreviewed_pins() {
         "main",
         "",
     ] {
-        assert!(ChainSourceSet::ContextEnvironment.require_source(source).is_err());
+        assert!(
+            ChainSourceSet::ContextEnvironment
+                .require_source(source)
+                .is_err()
+        );
     }
 }
 
@@ -36,7 +40,11 @@ fn source_pins_are_not_normalized_or_accepted_as_prefixes() {
         "4FD3705D86BD8A7B44CD87917E07DF5B7B854130",
         "4fd3705",
     ] {
-        assert!(ChainSourceSet::ContextEnvironment.require_source(source).is_err());
+        assert!(
+            ChainSourceSet::ContextEnvironment
+                .require_source(source)
+                .is_err()
+        );
         assert!(ChainSourceSet::Delivery.require_source(source).is_err());
     }
 }
