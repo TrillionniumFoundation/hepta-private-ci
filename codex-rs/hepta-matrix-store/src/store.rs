@@ -1283,7 +1283,9 @@ impl MatrixDurableStore {
         {
             return Err(MatrixDurableError::AccessDenied);
         }
-        require_current_binding(
+        // Preserve the tombstone-before-binding error order. BEGIN IMMEDIATE
+        // keeps that result current while the binding identity is checked.
+        require_binding_identity(
             &mut transaction,
             &self.owner_agent_id,
             &draft.room_id,
@@ -2647,7 +2649,7 @@ impl MatrixDurableStore {
         txn_id: Option<&MatrixTransactionId>,
         recorded_at_ms: u64,
     ) -> Result<(), MatrixDurableError> {
-        sqlx::query(
+        let inserted = sqlx::query(
             "INSERT INTO change_log (kind, room_id, event_id, txn_id, recorded_at_ms)
              VALUES (?, ?, ?, ?, ?)",
         )
@@ -2659,14 +2661,18 @@ impl MatrixDurableStore {
         .execute(&mut **transaction)
         .await
         .map_err(unavailable)?;
-        sqlx::query(
-            "DELETE FROM change_log
-             WHERE cursor <= (SELECT COALESCE(MAX(cursor), 0) - ? FROM change_log)",
-        )
-        .bind(to_i64(self.config.event_capacity as u64)?)
-        .execute(&mut **transaction)
-        .await
-        .map_err(unavailable)?;
+        // This single-row INSERT owns the maximum cursor: change_log uses an
+        // AUTOINCREMENT primary key and has no insert triggers. The returned
+        // rowid also preserves the high-water mark after gaps or tail deletion.
+        let cursor = inserted.last_insert_rowid();
+        let capacity = to_i64(self.config.event_capacity as u64)?;
+        if cursor > capacity {
+            sqlx::query("DELETE FROM change_log WHERE cursor <= ?")
+                .bind(cursor - capacity)
+                .execute(&mut **transaction)
+                .await
+                .map_err(unavailable)?;
+        }
         Ok(())
     }
 
@@ -2764,6 +2770,20 @@ async fn require_current_binding(
     revision: u64,
     generation: u64,
 ) -> Result<(), MatrixDurableError> {
+    require_binding_identity(transaction, owner_agent_id, room_id, revision, generation).await?;
+    if sync_v2_tombstone::is_room_tombstoned_tx(transaction, room_id, revision, generation).await? {
+        return Err(MatrixDurableError::AccessDenied);
+    }
+    Ok(())
+}
+
+async fn require_binding_identity(
+    transaction: &mut Transaction<'_, Sqlite>,
+    owner_agent_id: &AgentId,
+    room_id: &MatrixRoomId,
+    revision: u64,
+    generation: u64,
+) -> Result<(), MatrixDurableError> {
     let row = sqlx::query(
         "SELECT owner_agent_id, revision, generation FROM room_bindings WHERE room_id = ?",
     )
@@ -2779,9 +2799,6 @@ async fn require_current_binding(
         || stored_revision != revision
         || stored_generation != generation
     {
-        return Err(MatrixDurableError::AccessDenied);
-    }
-    if sync_v2_tombstone::is_room_tombstoned_tx(transaction, room_id, revision, generation).await? {
         return Err(MatrixDurableError::AccessDenied);
     }
     Ok(())
