@@ -1,7 +1,6 @@
 //! Canonical advisory evidence binding for Cell NDU selection.
 
 use std::collections::BTreeMap;
-use std::collections::BTreeSet;
 
 use codex_hepta_ndu::CandidateRejectionReason;
 use codex_hepta_ndu::CandidateUtility;
@@ -13,14 +12,13 @@ use codex_hepta_types::StableId;
 
 use super::CellNduCandidateEvidenceV1;
 use super::CellNduEvaluationReceiptV1;
+use super::CellNduEvaluationRequestV1;
 use super::CellNduSelectionErrorV1;
-use super::require_digest;
+use super::evaluate_cell_ndu_v1;
 
-/// Validate the evaluator receipt against the exact NDU receipt consumed by
-/// the selector.  The receipt is caller-visible data, so checking only its
-/// authority posture or only the V2 digest is insufficient: roles, generation,
-/// candidate coverage and the no-change claim must all agree before any
-/// caller-supplied artifact digest is considered.
+/// Reevaluate the complete caller-visible evidence before selecting a candidate.
+/// A caller can recompute the public digest after changing evidence, so digest
+/// consistency alone cannot establish baseline validity or candidate eligibility.
 pub(super) fn validate_selector_binding(
     receipt: &CellNduEvaluationReceiptV1,
     ndu: &NduEvaluationReceiptV2,
@@ -28,124 +26,20 @@ pub(super) fn validate_selector_binding(
     if receipt.authority != AuthorityPosture::DENY_ALL {
         return Err(CellNduSelectionErrorV1::NduBinding);
     }
-    if receipt.evaluator_id == receipt.selector_id
-        || receipt.evaluator_id == receipt.executor_id
-        || receipt.selector_id == receipt.executor_id
-    {
-        return Err(CellNduSelectionErrorV1::RoleCollision);
-    }
     if receipt.generation.get() == 0 || ndu.base.generation.get() == 0 {
         return Err(CellNduSelectionErrorV1::InvalidGeneration);
     }
-    if receipt.generation != ndu.base.generation {
-        return Err(CellNduSelectionErrorV1::GenerationMismatch);
-    }
-    if receipt.ndu_evaluation_digest.is_zero()
-        || ndu.base.objective_digest.is_zero()
-        || ndu.base.utility_profile_digest.is_zero()
-        || ndu.base.evaluation_digest.is_zero()
-        || ndu.evaluation_policy_digest.is_zero()
-        || ndu.evaluation_digest_v2.is_zero()
-        || receipt.ndu_evaluation_digest != ndu.evaluation_digest_v2
-        || receipt.candidate_set_digest.is_zero()
-    {
-        return Err(CellNduSelectionErrorV1::NduBinding);
-    }
-    require_digest(receipt.baseline_artifact_digest, "baseline artifact")?;
-
-    let ndu_ids: BTreeSet<_> = ndu
-        .base
-        .evaluated_candidates
-        .iter()
-        .map(|candidate| candidate.candidate_id.clone())
-        .collect();
-    if ndu
-        .base
-        .evaluated_candidates
-        .iter()
-        .any(|candidate| candidate.support_digest.is_zero())
-    {
-        return Err(CellNduSelectionErrorV1::NduBinding);
-    }
-    let mut ndu_rejected_ids = BTreeSet::new();
-    for rejected in &ndu.base.rejected_candidates {
-        if rejected.reasons.is_empty()
-            || !ndu_rejected_ids.insert(rejected.candidate_id.clone())
-            || ndu_ids.contains(&rejected.candidate_id)
-        {
-            return Err(CellNduSelectionErrorV1::NduBinding);
-        }
-    }
-    let all_ndu_ids = ndu_ids
-        .union(&ndu_rejected_ids)
-        .cloned()
-        .collect::<BTreeSet<_>>();
-    if ndu_ids.len() != ndu.base.evaluated_candidates.len()
-        || receipt.candidate_artifact_digests.len() != all_ndu_ids.len()
-        || receipt.candidate_evidence.len() != all_ndu_ids.len()
-        || all_ndu_ids.iter().any(|candidate_id| {
-            !receipt
-                .candidate_artifact_digests
-                .contains_key(candidate_id)
-                || !receipt.candidate_evidence.contains_key(candidate_id)
-        })
-    {
-        return Err(CellNduSelectionErrorV1::NduBinding);
-    }
-    if receipt
-        .candidate_artifact_digests
-        .iter()
-        .any(|(_, digest)| digest.is_zero())
-    {
-        return Err(CellNduSelectionErrorV1::NduBinding);
-    }
-    if receipt.candidate_artifact_digests.get(&receipt.baseline_id)
-        != Some(&receipt.baseline_artifact_digest)
-        || ndu_rejected_ids.contains(&receipt.baseline_id)
-    {
-        return Err(CellNduSelectionErrorV1::BaselineBinding);
-    }
-
-    for (candidate_id, evidence) in &receipt.candidate_evidence {
-        if &evidence.candidate_id != candidate_id
-            || receipt.candidate_artifact_digests.get(candidate_id)
-                != Some(&evidence.artifact_digest)
-            || evidence.future_window_digest.is_zero()
-            || evidence.resource_cost_q32 < 0
-            || evidence.negative_migration_q32 < 0
-        {
-            return Err(CellNduSelectionErrorV1::NduBinding);
-        }
-    }
-
-    let eligible: BTreeSet<_> = receipt.eligible_candidate_ids.iter().cloned().collect();
-    let rejected: BTreeSet<_> = receipt.rejected_candidate_ids.iter().cloned().collect();
-    if eligible.len() != receipt.eligible_candidate_ids.len()
-        || rejected.len() != receipt.rejected_candidate_ids.len()
-        || eligible.intersection(&rejected).next().is_some()
-        || eligible.union(&rejected).cloned().collect::<BTreeSet<_>>() != all_ndu_ids
-        || !eligible.contains(&receipt.baseline_id)
-    {
-        return Err(CellNduSelectionErrorV1::NduBinding);
-    }
-    let expected_no_change_only = ndu
-        .base
-        .advisory_recommendation
-        .as_ref()
-        .is_none_or(|candidate_id| candidate_id == &receipt.baseline_id);
-    if receipt.no_change_only != expected_no_change_only {
-        return Err(CellNduSelectionErrorV1::NduBinding);
-    }
-    let expected_digest = canonical_candidate_set_digest(
-        ndu,
-        &receipt.baseline_id,
-        receipt.baseline_artifact_digest,
-        receipt.generation,
-        &receipt.candidate_evidence,
-        &receipt.eligible_candidate_ids,
-        &receipt.rejected_candidate_ids,
-    );
-    if expected_digest != receipt.candidate_set_digest {
+    let expected = evaluate_cell_ndu_v1(CellNduEvaluationRequestV1 {
+        evaluator_id: receipt.evaluator_id.clone(),
+        selector_id: receipt.selector_id.clone(),
+        executor_id: receipt.executor_id.clone(),
+        baseline_id: receipt.baseline_id.clone(),
+        baseline_artifact_digest: receipt.baseline_artifact_digest,
+        generation: receipt.generation,
+        ndu: ndu.clone(),
+        candidates: receipt.candidate_evidence.values().cloned().collect(),
+    })?;
+    if &expected != receipt {
         return Err(CellNduSelectionErrorV1::NduBinding);
     }
     Ok(())
