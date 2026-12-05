@@ -78,15 +78,15 @@ The first analysis consumed **1.67666022 CPU seconds / 1.725936831 wall seconds*
 | Analysis v2 full result | `84a60b3f1bff94f7d87adf507383e2e80b4a45bea9fb3ec3c38ee7e1a071f29a` |
 | Analysis v2 10,000 compact records | `653e29d7f55453c38d38988585999d65553b9292750029a945c50752795ca803` |
 | Independent compact-ledger audit result | `2861a2aaa6171f34595aaee9f3e2453ba8767ab5f4561a3bd4eb29120a8266cb` |
-| Complete thin evidence ZIP, 996,746 bytes | `013956ef6e03fad3e60c6fb6f2999c9c9cc99f36f14d05daf7ce5254af16d793` |
+| Historical thin evidence ZIP, exactly reconstructable, 996,746 bytes | `013956ef6e03fad3e60c6fb6f2999c9c9cc99f36f14d05daf7ce5254af16d793` |
 
-The evidence ZIP contains 45 source/plan/result/dependency-manifest/provenance members plus its own complete manifest. It includes both compact ledgers, all per-problem correct counts, original grader code with its upstream MIT notice, and author analysis scripts used for inspection only. The 62 MiB source-output ZIP and installed Python package files are intentionally not duplicated. Their exact published URLs, hashes, versions and package manifests are recorded for replay.
+The original evidence ZIP contained 45 source/plan/result/dependency-manifest/provenance members plus its own complete manifest. The initial PR failed the unchanged 512,000-byte blob-size policy. A storage-only successor now retains those exact bytes as individual evidence files and five complete 2,000-record condition ledgers, with lossless reconstruction; see `STORAGE_SUCCESSOR.md` and the preserved CI failure. It includes both compact ledgers, all per-problem correct counts, original grader code with its upstream MIT notice, and author analysis scripts used for inspection only. The 62 MiB source-output ZIP and installed Python package files are intentionally not duplicated. Their exact published URLs, hashes, versions and package manifests are recorded for replay.
 
 The final analysis H job is `1a243e8c91b-e37d-cbf9`; the independent audit job is `1a243ebbfb1-e37d-cc12`. Both actually terminated with exit code 0 and durable complete output. Full tool receipts preserve the earlier failures as well.
 
 ## Replaying without changing frozen evidence
 
-First run `python verify_bundle.py` in this directory. It checks the complete evidence ZIP, every inner member, readable copies and the outer publication manifest, using only the standard library.
+First run `python verify_bundle.py` in this directory. It checks the outer publication manifest, all storage files, every reconstructed original scientific member and readable copies, using only the standard library. It separately reports byte-exact reconstruction of the historical ZIP. `python reconstruct_evidence.py --output /new/empty/path` materializes all original evidence files. The storage repair runs zero new grading calls and leaves all frozen scientific plans and results unchanged.
 
 For a new full regrading, obtain the two exact public ZIPs from the URLs in the evidence manifest. Install the recorded versions in an isolated environment: Math-Verify 0.9.0, latex2sympy2_extended 1.11.0, antlr4-python3-runtime 4.13.2, SymPy 1.14.0 and mpmath 1.3.0; the executed NumPy/SciPy versions were 2.3.5/1.16.3. Use the unchanged included grader. The source chooses its data root from its parent directory, while the frozen plans contain original absolute input paths. A replay on another machine therefore requires a **new execution plan with relocated paths and identical input hashes**, preserving the original plan and linking its SHA. Do not overwrite the frozen result or present a replay as a new independent model sample.
 
