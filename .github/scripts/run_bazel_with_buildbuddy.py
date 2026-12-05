@@ -10,6 +10,8 @@ from collections.abc import Sequence
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+import buildbuddy_private_registry as private_registry
+
 
 OPENAI_REPOSITORY = "openai/codex"
 # Remote configurations select cache/BES/download endpoints. Their -rbe forms
@@ -236,6 +238,8 @@ def bazel_args_without_remote_execution(
 def bazel_args_with_remote_config(
     args: Sequence[str], env: Mapping[str, str]
 ) -> list[str]:
+    if private_registry.enabled(env):
+        private_registry.validate(args, env)
     command_idx = next(
         (idx for idx, arg in enumerate(args) if not arg.startswith("-")),
         None,
@@ -276,11 +280,13 @@ def bazel_args_with_remote_config(
             # as keyless builds; credentialed RBE configurations stay unchanged.
             args = bazel_args_without_remote_execution(args, env)
         # `remote_config()` returns a configuration only when this key is present.
-        api_key = env["BUILDBUDDY_API_KEY"]
-        remote_args = [
-            f"--config={config}",
-            f"--remote_header=x-buildbuddy-api-key={api_key}",
-        ]
+        remote_args = [f"--config={config}"]
+        if private_registry.enabled(env):
+            remote_args.append(private_registry.helper_argument(args, env))
+        else:
+            remote_args.append(
+                f"--remote_header=x-buildbuddy-api-key={env['BUILDBUDDY_API_KEY']}"
+            )
 
         # Insert immediately after the Bazel command. This keeps wrapper-added
         # options out of positional payloads and lets later CI configs override
@@ -389,6 +395,17 @@ def windows_target_patterns(args: Sequence[str], env: Mapping[str, str]):
 
 def main() -> None:
     args = invocation_args(sys.argv[1:])
+    if private_registry.enabled(os.environ):
+        try:
+            with private_registry.credential_environment(
+                args, os.environ
+            ) as environment:
+                status = private_registry.run_bazel(bazel_command(*args), environment)
+        except (OSError, ValueError, subprocess.SubprocessError):
+            print("Private RBE credential request refused.", file=sys.stderr)
+            raise SystemExit(1) from None
+        raise SystemExit(status)
+
     config = remote_config(args, os.environ)
     if config is None:
         print(
