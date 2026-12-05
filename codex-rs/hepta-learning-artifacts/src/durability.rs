@@ -35,6 +35,19 @@ use std::time::UNIX_EPOCH;
 #[cfg(unix)]
 static NEXT_TEMPORARY: AtomicU64 = AtomicU64::new(1);
 
+#[cfg(all(test, unix))]
+thread_local! {
+    static DIRECTORY_SYNC_FAILURE: std::cell::RefCell<Option<(PathBuf, PathBuf)>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+#[cfg(all(test, unix))]
+pub(crate) fn fail_directory_sync_once_after_file_exists(directory: &Path, marker: &Path) {
+    DIRECTORY_SYNC_FAILURE.with(|failure| {
+        *failure.borrow_mut() = Some((directory.to_path_buf(), marker.to_path_buf()));
+    });
+}
+
 use crate::DirectoryDurabilityProfileV1;
 use crate::directory_durability_profile_v1;
 
@@ -90,6 +103,23 @@ pub fn sync_directory_v1(path: impl AsRef<Path>) -> Result<(), HostDurabilityErr
         let metadata = fs::symlink_metadata(path)?;
         if metadata.file_type().is_symlink() || !metadata.is_dir() {
             return Err(HostDurabilityError::InvalidPath);
+        }
+        #[cfg(test)]
+        if DIRECTORY_SYNC_FAILURE.with(|failure| {
+            let mut failure = failure.borrow_mut();
+            if failure
+                .as_ref()
+                .is_some_and(|(directory, marker)| directory == path && marker.is_file())
+            {
+                failure.take();
+                true
+            } else {
+                false
+            }
+        }) {
+            return Err(HostDurabilityError::Indeterminate(io::Error::other(
+                "injected directory synchronization failure after marker creation",
+            )));
         }
         File::open(path)
             .and_then(|directory| directory.sync_all())
