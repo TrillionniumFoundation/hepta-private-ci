@@ -1,5 +1,7 @@
 use super::*;
 
+use pretty_assertions::assert_eq;
+
 #[test]
 fn invalid_later_quantile_cannot_commit_any_part_of_a_group() {
     let fixture = Fixture::new();
