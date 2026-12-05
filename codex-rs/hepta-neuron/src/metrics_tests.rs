@@ -348,3 +348,35 @@ fn existing_hardlinked_ledger_is_rejected_without_modifying_committed_bytes() {
         "a complete ledger must retain its bytes when alias enrollment is rejected",
     );
 }
+
+#[test]
+fn failed_open_releases_its_lock_while_a_cloned_handle_is_alive() {
+    let fixture = Fixture::new();
+    let mut writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+        .expect("initialize the ledger");
+    let committed = writer.append_group(&[event(1)]).expect("commit");
+    drop(writer);
+
+    let file = fixture.file();
+    let observer = file.try_clone().expect("retain an independent observer");
+    let before = std::fs::read(&fixture.0).expect("committed bytes");
+    assert!(matches!(
+        NeuronMetricsGroupCommitWriterV1::open(
+            file,
+            Digest32::of_bytes(b"wrong owner scope"),
+            generation(),
+        ),
+        Err(NeuronMetricsErrorV1::ScopeMismatch)
+    ));
+
+    let recovered = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+        .expect("a rejected constructor must release its lock before returning");
+    assert_eq!(recovered.recorded_sequence(), committed.final_sequence);
+    assert!(recovered.contains_committed_plan(event(1).plan_digest));
+    assert_eq!(
+        std::fs::read(&fixture.0).expect("bytes after retry"),
+        before
+    );
+    // Keep the cloned description alive through the independent owner's reopen.
+    drop(observer);
+}
