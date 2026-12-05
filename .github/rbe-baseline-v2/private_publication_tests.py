@@ -1,0 +1,273 @@
+#!/usr/bin/python3
+"""Prove private-package and activation failures fence actual publisher calls."""
+
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import registry_flow as flow
+from package_metadata import METADATA_URL, PackageMetadata, validate_package_metadata
+
+
+def package(visibility="private"):
+    return {
+        "id": 17,
+        "name": "hepta-rbe-openssh",
+        "package_type": "container",
+        "visibility": visibility,
+        "owner": {"login": "TrillionniumFoundation"},
+        "repository": {"full_name": flow.REPOSITORY},
+    }
+
+
+class MetadataTests(unittest.TestCase):
+    def test_private_package_is_bound_to_exact_repository_and_id(self):
+        result = validate_package_metadata(200, package(), allow_missing=False)
+        self.assertEqual(result["state"], "private")
+        self.assertEqual(result["package_id"], 17)
+        self.assertTrue(result["visibility_confirmed"])
+        for change in (
+            {"visibility": "public"},
+            {"visibility": "internal"},
+            {"name": "different"},
+            {"owner": {"login": "someone"}},
+            {"repository": None},
+            {"repository": {"full_name": "someone/else"}},
+            {"id": True},
+            {"id": 0},
+        ):
+            with self.subTest(change=change), self.assertRaises(RuntimeError):
+                validate_package_metadata(
+                    200, {**package(), **change}, allow_missing=False
+                )
+
+    def test_first_publication_404_is_unconfirmed_and_reader_rejects_it(self):
+        result = validate_package_metadata(
+            404, {"message": "Package not found."}, allow_missing=True
+        )
+        self.assertEqual(result["state"], "not-found")
+        self.assertFalse(result["visibility_confirmed"])
+        with self.assertRaises(RuntimeError):
+            validate_package_metadata(
+                404, {"message": "Package not found."}, allow_missing=False
+            )
+
+    def test_authorization_failure_or_redirect_never_means_new_private_package(self):
+        for status in (301, 307, 401, 403, 429, 500):
+            with self.subTest(status=status), self.assertRaises(RuntimeError):
+                validate_package_metadata(
+                    status, {"message": "Not Found"}, allow_missing=True
+                )
+        with self.assertRaises(RuntimeError):
+            validate_package_metadata(
+                404, {"message": "Unknown upstream error"}, allow_missing=True
+            )
+
+    def test_http_metadata_check_never_retains_its_authorization_value(self):
+        token = "synthetic-package-test-token-never-retain"
+        attempt = SimpleNamespace(state={}, remaining=lambda: 60)
+        response = io.BytesIO(json.dumps(package()).encode())
+        response.status, response.headers = 200, {}
+        opener = Mock()
+        opener.open.return_value = response
+        with (
+            patch.dict(os.environ, {"GITHUB_TOKEN": token}),
+            patch("package_metadata.urllib.request.build_opener", return_value=opener),
+        ):
+            result = PackageMetadata(attempt).read(
+                purpose="fixture", allow_missing=False
+            )
+        request = opener.open.call_args.args[0]
+        self.assertEqual(request.full_url, METADATA_URL)
+        self.assertEqual(request.get_method(), "GET")
+        self.assertEqual(request.get_header("Authorization"), "Bearer " + token)
+        self.assertTrue(result["visibility_confirmed"])
+        self.assertNotIn(token, json.dumps(attempt.state))
+        self.assertNotIn("Authorization", json.dumps(attempt.state))
+
+    def test_post_publication_404_cannot_be_a_success_receipt(self):
+        attempt = SimpleNamespace(state={}, remaining=lambda: 60)
+        metadata = PackageMetadata(attempt)
+        metadata.read = Mock(
+            return_value={"state": "not-found", "visibility_confirmed": False}
+        )
+        with (
+            patch("package_metadata.time.sleep"),
+            self.assertRaisesRegex(RuntimeError, "not confirmed"),
+        ):
+            metadata.confirm_after_publication()
+        self.assertEqual(metadata.read.call_count, 3)
+
+
+class PublicationBoundaryTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.attempt = SimpleNamespace(
+            root=self.root, state={}, arch="amd64", remaining=lambda: 60, run=Mock()
+        )
+        self.identity = {
+            "kind": "github-workflow",
+            "repository": flow.REPOSITORY,
+            "github_commit": "1" * 40,
+            "github_run_id": "123",
+            "github_run_attempt": "1",
+        }
+        self.config_digest = "sha256:" + "b" * 64
+        self.manifest = {"config": {"digest": self.config_digest}, "layers": []}
+        self.raw = json.dumps(self.manifest).encode()
+        self.digest = "sha256:" + hashlib.sha256(self.raw).hexdigest()
+        (self.root / "platform-manifest.json").write_bytes(self.raw)
+        self.qualification = {
+            "platform_manifest": {"digest": self.digest},
+            "image_config_digest": self.config_digest,
+            "deadline_unix": 2200,
+        }
+
+    def test_existing_public_package_stops_before_any_registry_operation(self):
+        with (
+            patch.object(flow, "PackageMetadata") as metadata,
+            patch.object(flow, "Registry") as registry,
+        ):
+            metadata.return_value.read.side_effect = lambda **kwargs: (
+                validate_package_metadata(
+                    200, package("public"), allow_missing=kwargs["allow_missing"]
+                )
+            )
+            with self.assertRaisesRegex(RuntimeError, "not private"):
+                flow.publish(self.attempt, self.qualification, self.identity)
+            registry.assert_not_called()
+        self.assertNotIn("registry_write_attempted", self.attempt.state)
+
+    def test_first_publish_requires_real_post_publication_private_check(self):
+        with (
+            patch.object(flow, "PackageMetadata") as metadata,
+            patch.object(flow, "Registry") as registry,
+        ):
+            metadata.return_value.read.return_value = {
+                "state": "not-found",
+                "visibility_confirmed": False,
+            }
+            metadata.return_value.confirm_after_publication.side_effect = RuntimeError(
+                "private visibility not confirmed"
+            )
+            registry.return_value.prefix = (
+                "/v2/trillionniumfoundation/hepta-rbe-openssh/"
+            )
+            registry.return_value.manifest.side_effect = [
+                None,
+                None,
+                self.raw,
+                self.raw,
+            ]
+            registry.return_value.request.return_value = (
+                201,
+                {"docker-content-digest": self.digest},
+                b"",
+            )
+            with self.assertRaisesRegex(RuntimeError, "not confirmed"):
+                flow.publish(self.attempt, self.qualification, self.identity)
+        self.assertTrue(self.attempt.state["registry_publication_confirmed"])
+        self.assertFalse((self.root / "published-manifest.json").exists())
+
+    def test_success_receipt_contains_observed_package_identity(self):
+        actual = validate_package_metadata(200, package(), allow_missing=False)
+        with (
+            patch.object(flow, "PackageMetadata") as metadata,
+            patch.object(flow, "Registry") as registry,
+        ):
+            metadata.return_value.read.return_value = actual
+            metadata.return_value.confirm_after_publication.return_value = actual
+            registry.return_value.manifest.return_value = self.raw
+            result = flow.publish(self.attempt, self.qualification, self.identity)
+        receipt = json.loads((self.root / "published-manifest.json").read_bytes())
+        self.assertEqual(result, "published-private-not-original-tests-qualified")
+        self.assertEqual(receipt["package"], actual)
+        self.assertTrue(receipt["private_metadata_confirmed"])
+
+    def test_independent_reader_checks_private_metadata_before_registry_pull(self):
+        actual = validate_package_metadata(200, package(), allow_missing=False)
+        publication = {
+            "schema": "hepta.rbe-new-baseline.private-publication.v1",
+            "identity": self.identity,
+            "architecture": "amd64",
+            "manifest_digest": self.digest,
+            "config_digest": self.config_digest,
+            "image": flow.REFERENCE + "@" + self.digest,
+            "deadline_unix": 2200,
+            "registry_publication_confirmed": True,
+            "package_visibility_changed": False,
+            "package_acl_changed": False,
+            "private_metadata_confirmed": True,
+            "package": actual,
+        }
+        (self.root / "published-manifest.json").write_text(json.dumps(publication))
+        with (
+            patch.object(flow, "PackageMetadata") as metadata,
+            patch.object(flow, "Registry") as registry,
+        ):
+            metadata.return_value.read.side_effect = lambda **kwargs: (
+                validate_package_metadata(
+                    200, package("public"), allow_missing=kwargs["allow_missing"]
+                )
+            )
+            with self.assertRaisesRegex(RuntimeError, "not private"):
+                flow.consume(self.attempt, self.qualification, self.identity, self.root)
+            registry.assert_not_called()
+        self.attempt.run.assert_not_called()
+
+
+class ActivationTests(unittest.TestCase):
+    def setUp(self):
+        self.environment = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": flow.REPOSITORY,
+            "GITHUB_REF": flow.BRANCH,
+            "GITHUB_SHA": "1" * 40,
+            "GITHUB_EVENT_NAME": "push",
+        }
+        self.event = {"ref": flow.BRANCH, "after": "1" * 40, "deleted": False}
+
+    def test_exact_dedicated_branch_push_needs_no_dispatch_registration(self):
+        flow.validate_activation(self.environment, self.event)
+
+    def test_other_branch_deleted_ref_or_wrong_commit_cannot_publish(self):
+        for change in (
+            {"ref": "refs/heads/main"},
+            {"ref": "refs/heads/hia-new"},
+            {"after": "2" * 40},
+            {"deleted": True},
+        ):
+            with self.subTest(change=change), self.assertRaises(RuntimeError):
+                flow.validate_activation(self.environment, {**self.event, **change})
+        for change in (
+            {"GITHUB_REF": "refs/heads/main"},
+            {"GITHUB_REPOSITORY": "someone/else"},
+            {"GITHUB_ACTIONS": "false"},
+            {"GITHUB_EVENT_NAME": "pull_request"},
+        ):
+            with self.subTest(change=change), self.assertRaises(RuntimeError):
+                flow.validate_activation({**self.environment, **change}, self.event)
+
+    def test_optional_dispatch_requires_explicit_private_opt_in_for_exact_sha(self):
+        environment = {**self.environment, "GITHUB_EVENT_NAME": "workflow_dispatch"}
+        event = {"inputs": {"source_sha": "1" * 40, "publish_private": "true"}}
+        flow.validate_activation(environment, event)
+        for change in ({"publish_private": "false"}, {"source_sha": "2" * 40}):
+            with self.subTest(change=change), self.assertRaises(RuntimeError):
+                flow.validate_activation(
+                    environment, {"inputs": {**event["inputs"], **change}}
+                )
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
