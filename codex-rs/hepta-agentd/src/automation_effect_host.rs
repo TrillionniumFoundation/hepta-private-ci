@@ -835,6 +835,10 @@ fn hex_nibble(value: u8) -> Option<u8> {
 }
 
 #[cfg(all(test, unix))]
+#[path = "automation_effect_payload_tests.rs"]
+mod action_skill_tests;
+
+#[cfg(all(test, unix))]
 mod tests {
     use std::collections::BTreeSet;
     use std::os::unix::fs::PermissionsExt;
