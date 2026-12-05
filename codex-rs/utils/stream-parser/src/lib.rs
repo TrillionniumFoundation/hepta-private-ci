@@ -1,6 +1,10 @@
 mod assistant_text;
 mod citation;
 #[cfg(feature = "hia-native")]
+mod hia_native_assistant_text;
+#[cfg(feature = "hia-native")]
+mod hia_native_assistant_text_wire;
+#[cfg(feature = "hia-native")]
 mod hia_native_citation_stream_parser;
 #[cfg(feature = "hia-native")]
 mod hia_native_citation_stream_parser_wire;
@@ -31,3 +35,12 @@ pub use stream_text::StreamTextChunk;
 pub use stream_text::StreamTextParser;
 pub use utf8_stream::Utf8StreamParser;
 pub use utf8_stream::Utf8StreamParserError;
+
+#[cfg(feature = "hia-native")]
+mod hia_native_stream_text_helpers;
+#[cfg(feature = "hia-native")]
+mod hia_native_stream_text_helpers_wire;
+
+#[cfg(test)]
+#[path = "stream_text_helpers_additional_tests.rs"]
+mod stream_text_helpers_additional_tests;

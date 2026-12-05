@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import subprocess
 
+from file_update_oracle import historical_prerequisite as custody
+
 HEADER = b'Success. Updated the following files:\n'
 UNLIMITED = (1 << 64) - 1
 GROUPS = ('added', 'modified', 'deleted')
@@ -185,22 +187,27 @@ def validate(values, row, *, native):
             'callback_errors': dict(write_errors)}
 
 
-def run(binaries, producer, env, output):
+def run(binaries, producer, env, output, *, baseline="original", candidate="native"):
+    require((baseline, candidate) in {("original", "native"), ("historical_original", "current_original")}
+            and set(binaries) == {baseline, candidate}, 'unknown complete-summary comparison domain')
     output.mkdir()
     cases = output / 'cases'
     cases.mkdir()
     rows = matrix()
     require(len(rows) == 1002, 'the reviewed fixed writer corpus changed')
     save(output / 'matrix.json', rows)
+    summary_evidence = custody.freeze_paths([output / 'matrix.json'])
     identities = {name: sha(binary) for name, binary in binaries.items()}
     report = {'passed': False, 'planned_pairs': len(rows), 'skipped': 0, 'mismatches': 0,
-              'matrix_sha256': sha(output / 'matrix.json'), 'results': []}
+              'matrix_sha256': sha(output / 'matrix.json'), 'results': [],
+              'baseline': baseline, 'candidate': candidate}
     totals, callbacks = collections.Counter(), collections.Counter()
     total_calls = 0
     with (output / 'observations.jsonl').open('x') as journal:
         for row in rows:
             observations, raw_results, artifacts = {}, {}, {}
-            for name, binary in binaries.items():
+            for name in (baseline, candidate):
+                binary = binaries[name]
                 stdout = cases / f'{row["id"]:04d}-{name}.stdout'
                 stderr = cases / f'{row["id"]:04d}-{name}.stderr'
                 argv = [str(binary)] + [str(row[key]) for key in
@@ -217,9 +224,9 @@ def run(binaries, producer, env, output):
                 artifacts[name] = {'argv': argv, 'returncode': result.returncode,
                     'stdout': str(stdout), 'stdout_bytes': len(raw), 'stdout_sha256': sha(stdout),
                     'stderr': str(stderr), 'stderr_sha256': sha(stderr)}
-            require(raw_results['original'] == raw_results['native'],
+            require(raw_results[baseline] == raw_results[candidate],
                     'public writer transcript mismatch: ' + str(row['id']))
-            observation = observations['native']
+            observation = observations[candidate]
             totals[observation['status']] += 1
             callbacks.update(observation['callback_errors'])
             total_calls += observation['native_calls']
@@ -227,16 +234,29 @@ def run(binaries, producer, env, output):
                 'observation': observation, 'artifacts': artifacts,
                 'equal_except_final_native_counter': True}, sort_keys=True) + '\n')
             journal.flush()
-            report['results'].append({'id': row['id'], **observation})
+            report['results'].append({'id': row['id'], **observation,
+                'retained_evidence': custody.freeze_paths([Path(record[stream])
+                    for record in artifacts.values() for stream in ('stdout', 'stderr')])})
+    summary_evidence.extend(custody.freeze_paths([output / 'observations.jsonl']))
     for name, binary in binaries.items():
         require(sha(binary) == identities[name], 'an executed writer observer changed')
     require(set(totals) == {'ok', 'BrokenPipe', 'WriteZero', 'Other', 'Interrupted'},
             'the matrix did not exercise every required writer outcome')
     require(callbacks['BrokenPipe'] > 0 and callbacks['Interrupted'] > 0,
             'writer callback errors were not actually exercised')
-    report.update(passed=True, compared_pairs=len(rows), actual_processes=2 * len(rows),
+    require(candidate == 'native' or total_calls == 0, 'an original dependency-domain summary called HIA')
+    report.update(compared_pairs=len(rows), actual_processes=2 * len(rows),
                   native_forwarded_calls=total_calls, outcomes=dict(totals),
                   callback_errors=dict(callbacks),
                   observation_journal_sha256=sha(output / 'observations.jsonl'))
+    report['retained_summary_evidence'] = summary_evidence
+    verify_evidence(report)
+    report['passed'] = True
     save(output / 'report.json', report)
     return report
+
+
+def verify_evidence(report):
+    for row in report['results']:
+        custody.recheck_paths(row['retained_evidence'])
+    custody.recheck_paths(report['retained_summary_evidence'])

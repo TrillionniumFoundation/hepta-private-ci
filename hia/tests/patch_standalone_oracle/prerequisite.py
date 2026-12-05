@@ -5,6 +5,7 @@ import re
 
 from file_update_oracle import cargo
 from file_update_oracle import identity
+from file_update_oracle import historical_prerequisite
 from patch_effects_oracle import admission
 from .abi_admission import admit
 from .abi_admission import require
@@ -65,7 +66,7 @@ def prepare(args, report):
     require(original_tests["passed"] == 13 and original_tests["skipped"] == 0 and
             set(original_tests["names"]) == {"tests::" + name for name in admission.ORIGINAL_TESTS},
             "the prerequisite did not execute the 13 unchanged original root tests")
-    producing = identity.producer_inputs(producer, snapshot, manifest)
+    producing = identity.producer_inputs(producer, snapshot, manifest, dependency_domain=args.dependency_domain)
     producing["complete_lib_inverse"] = admission.recover_lib(producer)
     require(producing["complete_lib_inverse"]["exact_routing_rewrites"] == 33,
             "standalone requires the complete reviewed 33-rewrite lib inverse")
@@ -142,6 +143,8 @@ def prepare(args, report):
     rustc, _, env, compiler = cargo.compiler(args.rustc, commands, producer)
     require(compiler == parent["toolchain"], "the process compiler differs from its actual owner prerequisite")
     env.update(PYTHONDONTWRITEBYTECODE="1", RUST_BACKTRACE="0")
+    historical = historical_prerequisite.admit(parent, producer, snapshot, manifest,
+        args.dependency_domain, rustc, env, bind)
     binaries = {side: work / ("standalone-" + side) for side in ("original", "native")}
     for side, owner in (("original", original), ("native", native)):
         graph = graphs["default" if side == "original" else "native"]
@@ -158,7 +161,13 @@ def prepare(args, report):
             ["nm", "--defined-only", binaries[side]], cwd=producer, env=env).read_text()
         count = len(re.findall(r"\b[Tt] codex_hia_patch_standalone$", symbols, re.MULTILINE))
         require(count == int(side == "native"), "the complete executable has a wrong native owner symbol inventory")
+        if side == "original":
+            historical_prerequisite.no_native_symbols(symbols)
         bind(binaries[side])
+    historical_binary = historical_prerequisite.build(historical, rustc,
+        snapshot / identity.CRATE / "src/main.rs", producer, commands,
+        work / "standalone-historical-original", bind, suite="standalone")
+    historical_prerequisite.finalize_commands(commands, logs, bind)
     report.update(prerequisite={"path": str(parent_path), "sha256": identity.sha(parent_path),
         "actual_cargo_builds": parent["actual_cargo_builds"], "original_tests": original_tests},
         producing_source=producing, original_source_manifest_sha256=identity.sha(parent_work / "original-source-manifest.json"),
@@ -169,7 +178,9 @@ def prepare(args, report):
         commands_file=str(logs / "commands.json"))
     return {"producer": producer, "library": library, "work": work, "binaries": binaries,
             "bound": bound, "graphs": graphs, "serde": parent["actual_serde_identity"],
-            "snapshot": snapshot, "manifest": manifest, "producing": producing, "binding": binding}
+            "snapshot": snapshot, "manifest": manifest, "producing": producing, "binding": binding,
+            "dependency_domain": args.dependency_domain, "historical": historical,
+            "historical_binary": historical_binary, "bind": bind}
 
 
 def unchanged(context):
@@ -178,11 +189,13 @@ def unchanged(context):
     for receipt in context["serde"].values():
         admission.verify_fingerprints(receipt)
     identity.verify_sources(context["snapshot"], context["manifest"])
-    current = identity.producer_inputs(context["producer"], context["snapshot"], context["manifest"])
+    current = identity.producer_inputs(context["producer"], context["snapshot"], context["manifest"],
+                                      dependency_domain=context["dependency_domain"])
     current["complete_lib_inverse"] = admission.recover_lib(context["producer"])
     require(current == context["producing"] and
             admission.native_inputs(context["producer"], context["library"]) == context["binding"],
             "source or native owner changed during process qualification")
+    historical_prerequisite.recheck(context["historical"])
     for filename, expected in context["bound"].items():
         path = Path(filename)
         require(identity.sha(path) == expected["sha256"] and path.stat().st_size == expected["bytes"],

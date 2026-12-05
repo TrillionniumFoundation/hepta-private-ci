@@ -21,7 +21,7 @@ def verify(args, report):
     library = args.library_dir.resolve(strict=True)
     parent_path = args.effects_report.resolve(strict=True)
     sys.path.insert(0, str(producer / "hia/tests"))
-    from file_update_oracle import cargo, identity
+    from file_update_oracle import cargo, identity, historical_prerequisite
     from patch_effects_oracle import admission
     from patch_application_oracle import observations
 
@@ -66,7 +66,7 @@ def verify(args, report):
     require(original_tests["passed"] == 13 and original_tests["skipped"] == 0 and
             set(original_tests["names"]) == {"tests::" + name for name in admission.ORIGINAL_TESTS},
             "the complete-original prerequisite did not run the exact 13 root tests")
-    producing = identity.producer_inputs(producer, snapshot, manifest)
+    producing = identity.producer_inputs(producer, snapshot, manifest, dependency_domain=args.dependency_domain)
     producing["complete_lib_inverse"] = admission.recover_lib(producer)
     require(producing == parent["producer"], "the producing source changed after the effects gate")
     binding = admission.native_inputs(producer, library)
@@ -141,6 +141,8 @@ def verify(args, report):
     rustc, _, env, compiler = cargo.compiler(args.rustc, commands, producer)
     require(compiler == parent["toolchain"], "public writer compiler differs from its prerequisite")
     env.update(PYTHONDONTWRITEBYTECODE="1", RUST_BACKTRACE="0")
+    historical = historical_prerequisite.admit(parent, producer, snapshot, manifest,
+        args.dependency_domain, rustc, env, bind)
     binaries = {side: work / ("application-" + side) for side in ("original", "native")}
     for side, owner in (("original", original), ("native", native)):
         graph = graphs["default" if side == "original" else "native"]
@@ -163,7 +165,12 @@ def verify(args, report):
         for symbol in ("codex_hia_patch_application", "__wrap_codex_hia_patch_application"):
             count = len(re.findall(r"\b[Tt] " + symbol + r"$", symbols, re.MULTILINE))
             require(count == int(side == "native"), "wrong real patch-application symbol inventory")
+        if side == "original":
+            historical_prerequisite.no_native_symbols(symbols)
         bind(binaries[side])
+    historical_binary = historical_prerequisite.build(historical, rustc, support / "driver.rs",
+        producer, commands, work / "application-historical-original", bind, suite="application")
+    historical_prerequisite.finalize_commands(commands, logs, bind)
     report.update(prerequisite={"path": str(parent_path), "sha256": identity.sha(parent_path),
         "actual_cargo_builds": parent["actual_cargo_builds"],
         "original_tests": parent["original_tests"]}, producing_source=producing,
@@ -175,22 +182,41 @@ def verify(args, report):
     public = observations.run(binaries, producer, env, work / "public-observations", contract)
     report["public_observations"] = {key: value for key, value in public.items() if key != "cases"}
     report["public_observations"]["report_path"] = str(work / "public-observations/report.json")
+    bind(work / "public-observations/report.json")
     require(public["passed"] and public["compared_pairs"] == 1470 and
             public["actual_processes"] == 2940 and public["skipped"] == public["mismatches"] == 0,
             "the complete public writer corpus did not pass")
+    historical_public = None
+    if historical is not None:
+        output = work / "historical-public-observations"
+        historical_public = observations.run({"historical_original": historical_binary,
+            "current_original": binaries["original"]}, producer, historical["environment"], output, contract,
+            baseline="historical_original", candidate="current_original")
+        bind(output / "report.json")
+        require(historical_public["passed"] and historical_public["compared_pairs"] == 1470
+                and historical_public["actual_processes"] == 2940
+                and historical_public["skipped"] == historical_public["mismatches"] == 0,
+                "the complete old-lock/current-lock application matrix did not pass")
+        report["historical_dependency_domain"] = historical_prerequisite.summary(
+            historical, historical_public, output / "report.json")
     for graph in graphs.values():
         cargo.verify_graph(graph)
     for receipt in serde.values():
         admission.verify_fingerprints(receipt)
     identity.verify_sources(snapshot, manifest)
-    final = identity.producer_inputs(producer, snapshot, manifest)
+    final = identity.producer_inputs(producer, snapshot, manifest, dependency_domain=args.dependency_domain)
     final["complete_lib_inverse"] = admission.recover_lib(producer)
     require(final == producing and admission.native_inputs(producer, library) == binding,
             "production sources or native artifacts changed during writer qualification")
+    historical_prerequisite.recheck(historical)
+    observations.verify_evidence(public)
+    if historical_public is not None:
+        observations.verify_evidence(historical_public)
     for path, record in bound.items():
         require(identity.sha(path) == record["sha256"] and
                 Path(path).stat().st_size == record["bytes"], "a bound writer input changed")
     report["source_and_artifacts_unchanged"] = True
+    report["complete_public_evidence_unchanged"] = True
     report["passed"] = True
 
 
@@ -198,12 +224,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("producer", "library-dir", "effects-report", "rustc", "work-dir", "report"):
         parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--dependency-domain", choices=("original", "current-lock-20261205"),
+                        default="original")
     args = parser.parse_args()
     path = args.report.resolve()
     if path.exists() or any(path.is_relative_to(root.resolve())
                             for root in (args.producer, args.library_dir)):
         raise RuntimeError("report must be new and outside source/artifact directories")
     report = {"schema": "codex.hia.native-patch-application-caller.v1", "passed": False,
+        "dependency_domain": args.dependency_domain,
         "scope": "Complete original and actual Cargo owner apply_patch_with_options/apply_patch/apply_hunks; exact public errors/deltas, natural filesystem results and real Write/write_fmt behavior.",
         "cargo_compilation_executed_by_this_gate": False,
         "filesystem_operations_executed_by_this_gate": True,

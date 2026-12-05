@@ -34,7 +34,8 @@ def verify(args, report):
     original = args.original_root.resolve(strict=True)
     library = args.library_dir.resolve(strict=True)
     sys.path.insert(0, str(producer / "hia/tests"))
-    from file_update_oracle import cargo, identity
+    from file_update_oracle import cargo, identity, dependency_domain
+    from file_update_oracle import evidence, historical_dependencies, historical_owner
     from patch_effects_oracle import admission, observations
 
     require = admission.require
@@ -65,6 +66,9 @@ def verify(args, report):
         Path(__file__).resolve(),
         *support.glob("*.py"), support / "driver.rs", support / "observed_fs.rs",
         Path(cargo.__file__).resolve(), Path(identity.__file__).resolve(),
+        Path(dependency_domain.__file__).resolve(), Path(historical_dependencies.__file__).resolve(),
+        Path(historical_owner.__file__).resolve(),
+        Path(evidence.__file__).resolve(),
         transport_path, transport_path.with_name("transport_error_driver.rs"),
     }
     input_hashes = {str(path): identity.sha(path) for path in sorted(inputs)}
@@ -79,7 +83,8 @@ def verify(args, report):
     original_manifest = identity.snapshot(original, snapshot)
     admission.original_lib(snapshot, original_manifest)
     write_json(work / "original-source-manifest.json", original_manifest)
-    producing = identity.producer_inputs(producer, snapshot, original_manifest)
+    producing = identity.producer_inputs(producer, snapshot, original_manifest,
+                                        dependency_domain=args.dependency_domain)
     producing["complete_lib_inverse"] = admission.recover_lib(producer)
     native_binding = admission.native_inputs(producer, library)
     report.update(original_inputs=original_manifest, producer=producing,
@@ -137,6 +142,35 @@ def verify(args, report):
     require(public["passed"] and public["semantic_pairs"] == 360 and
             public["actual_processes"] == 720 and public["skipped"] == 0 and
             public["mismatches"] == 0, "the complete natural public matrix did not pass")
+    historical = None
+    historical_serde = None
+    historical_public = None
+    if args.dependency_domain == dependency_domain.CURRENT:
+        historical_target = args.historical_target_dir or work / "historical-target"
+        historical = historical_dependencies.capture(original, producer, rustc,
+            historical_target, work / "historical-dependencies", env)
+        historical_serde = admission.shared_serde(historical["graph"], historical["packages"])
+        historical_binary, historical_receipt = historical_owner.build(
+            rustc, snapshot, producer, historical["graph"], support / "driver.rs",
+            historical["environment"], commands, work / "historical-owner",
+            suite="effects", serde=historical_serde)
+        historical_public = observations.run(
+            {"historical_original": historical_binary, "current_original": binaries["original"]},
+            producer, historical["environment"], work / "historical-public-observations",
+            baseline="historical_original", candidate="current_original")
+        require(historical_public["passed"] and historical_public["semantic_pairs"] == 360 and
+                historical_public["actual_processes"] == 720 and historical_public["skipped"] == 0 and
+                historical_public["mismatches"] == 0,
+                "the complete original-lock/current-lock original owner matrix did not pass")
+        report["historical_dependency_domain"] = {
+            "capture": historical["receipt"], "owner": historical_receipt,
+            "capture_receipt_file": historical["receipt_file"],
+            "serde": historical_serde,
+            "historical_original_uses_original_dependencies": True,
+            "current_original_uses_current_dependencies": True,
+            "public_observations": {key: value for key, value in historical_public.items() if key != "cases"},
+            "public_report": str(work / "historical-public-observations/report.json"),
+            "complete_public_matrix_compared": True}
     transport_receipt = transport.verify(
         rustc, graphs["native"], env, commands, library, producer, work / "native-transport")
     require(transport_receipt["passed"] and
@@ -146,6 +180,17 @@ def verify(args, report):
             "the existing native transport regression gate did not pass")
     report["native_transport_error_regression"] = transport_receipt
     write_json(work / "native-transport-report.json", transport_receipt)
+    summary_paths = [logs / "commands.json", work / "native-transport-report.json",
+                     work / "public-observations/cases.json", work / "public-observations/report.json"]
+    if historical_public is not None:
+        summary_paths += [work / "historical-public-observations/cases.json",
+                          work / "historical-public-observations/report.json"]
+    report["retained_summary_evidence"] = evidence.files(summary_paths)
+
+    if historical is not None:
+        historical_dependencies.recheck(historical)
+        historical_owner.recheck(report["historical_dependency_domain"]["owner"])
+        admission.verify_fingerprints(historical_serde)
 
     for side, binary in binaries.items():
         require(identity.sha(binary) == report["binaries"][side]["sha256"],
@@ -162,7 +207,8 @@ def verify(args, report):
                 manifest_path.stat().st_size == manifest_record["bytes"],
                 "an admitted actual Cargo graph manifest changed")
     identity.verify_sources(snapshot, original_manifest)
-    final_producer = identity.producer_inputs(producer, snapshot, original_manifest)
+    final_producer = identity.producer_inputs(producer, snapshot, original_manifest,
+                                            dependency_domain=args.dependency_domain)
     final_producer["complete_lib_inverse"] = admission.recover_lib(producer)
     require(final_producer == producing, "the actual producing source changed")
     require(admission.native_inputs(producer, library) == native_binding,
@@ -174,6 +220,11 @@ def verify(args, report):
                 "an actual Cargo package manifest changed")
     for path, digest in input_hashes.items():
         require(identity.sha(path) == digest, "a qualification source input changed")
+    observations.verify_evidence(public)
+    if historical_public is not None:
+        observations.verify_evidence(historical_public)
+    evidence.recheck_files(report["retained_summary_evidence"])
+    report["complete_public_evidence_unchanged"] = True
     report["source_and_artifacts_unchanged"] = True
     report["passed"] = True
 
@@ -182,6 +233,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("library-dir", "original-root", "producer", "rustc", "work-dir", "report"):
         parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--dependency-domain", choices=("original", "current-lock-20261205"),
+                        default="original")
+    parser.add_argument("--historical-target-dir", type=Path)
     args = parser.parse_args()
     report_path = args.report.resolve()
     roots = (args.producer.resolve(), args.original_root.resolve(),
@@ -199,7 +253,7 @@ def main():
         "configured_os_sandbox_qualified_by_this_report": False,
         "entire_crate_test_suite_qualified_by_this_report": False,
         "whole_product_qualification": False,
-        "legacy_retirement_qualification": False,
+        "legacy_retirement_qualification": False, "dependency_domain": args.dependency_domain,
     }
     try:
         verify(args, report)
@@ -216,3 +270,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

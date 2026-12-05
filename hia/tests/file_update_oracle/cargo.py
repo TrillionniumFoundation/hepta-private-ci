@@ -129,7 +129,9 @@ def capture(cargo, producer, env, native, commands):
     return result
 
 
-def admit(path, packages, owner, dependencies, target_dir, stage, *, native):
+def admit(path, packages, owner, dependencies, target_dir, stage, *, native, arithmetic_policy=0):
+    if type(arithmetic_policy) is not int or arithmetic_policy not in (0, 1):
+        raise RuntimeError("unknown actual dependency arithmetic policy")
     messages = [json.loads(line) for line in path.read_text().splitlines()]
     endings = [m for m in messages if m.get("reason") == "build-finished"]
     if len(endings) != 1 or endings[0].get("success") is not True or messages[-1] != endings[0]:
@@ -201,6 +203,8 @@ def admit(path, packages, owner, dependencies, target_dir, stage, *, native):
             rlibs = [f for f in library_files if f.suffix == ".rlib"]
             expected = {"opt_level": "0", "debuginfo": 0, "debug_assertions": True,
                         "overflow_checks": True, "test": False}
+            if arithmetic_policy == 1 and name in {"similar", "codex_apply_patch"}:
+                expected["overflow_checks"] = False
             if len(rlibs) != 1 or any(profile.get(k) != v for k, v in expected.items()):
                 raise RuntimeError(f"wrong actual direct-library profile: {name}")
             direct[name].append({"path": str(stage / rlibs[0].name), "unit": unit})
@@ -283,3 +287,4 @@ def build_drivers(rustc, original_root, producer, driver, default, native, env, 
             if found != (name == "native"):
                 raise RuntimeError(f"{name} executable has wrong real HIA linkage for {module}")
     return binaries
+

@@ -299,7 +299,16 @@ def observe(binary, case, request, directory, producer, env):
         save(directory / "process.json", process)
 
 
-def run(binaries, producer, env, output):
+def verify_evidence(report):
+    from file_update_oracle import evidence
+    for case in report["cases"]:
+        evidence.recheck(case["retained_evidence"])
+
+
+def run(binaries, producer, env, output, *, baseline="original", candidate="native"):
+    from file_update_oracle import evidence
+    require(baseline != candidate and set(binaries) == {baseline, candidate},
+            "public comparison must identify exactly two actual owners")
     output.mkdir()
     cases = matrix()
     require(len(cases) == 360 and len({(c["context"], c["mode"],
@@ -309,6 +318,7 @@ def run(binaries, producer, env, output):
             "duplicate executable requests in the complete input matrix")
     save(output / "cases.json", cases)
     report = {"passed": False, "defined_pairs": 360, "cases": [], "skipped": 0,
+              "baseline": baseline, "candidate": candidate,
               "context_scope": {
                   "none": "No context.",
                   "present_disabled": "Actual typed context, same borrowed reference.",
@@ -330,9 +340,10 @@ def run(binaries, producer, env, output):
                                                   producer, env)
                 pair["observations"][side] = result
                 save(output / "report.json", report)
-            pair["matched"] = canonical["original"] == canonical["native"]
+            pair["matched"] = canonical[baseline] == canonical[candidate]
             require(pair["matched"], "complete public observation mismatch: " + str(case))
-            original = pair["observations"]["original"]
+            original = pair["observations"][baseline]
+            pair["retained_evidence"] = evidence.capture(directory)
             operations.update(original["filesystem_operations"])
             outcomes[(case["context"], original["status"], original["delta_exact"])] += 1
         require(len(report["cases"]) == 360, "missing actual public observations")
@@ -346,3 +357,4 @@ def run(binaries, producer, env, output):
         raise
     finally:
         save(output / "report.json", report)
+

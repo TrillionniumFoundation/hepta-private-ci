@@ -1,7 +1,9 @@
 use crate::CitationStreamParser;
 use crate::ProposedPlanParser;
 use crate::ProposedPlanSegment;
+#[cfg(not(feature = "hia-native"))]
 use crate::StreamTextChunk;
+#[cfg(not(feature = "hia-native"))]
 use crate::StreamTextParser;
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -12,6 +14,12 @@ pub struct AssistantTextChunk {
 }
 
 impl AssistantTextChunk {
+    #[cfg(feature = "hia-native")]
+    pub fn is_empty(&self) -> bool {
+        crate::hia_native_assistant_text::is_empty(self)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub fn is_empty(&self) -> bool {
         self.visible_text.is_empty() && self.citations.is_empty() && self.plan_segments.is_empty()
     }
@@ -35,6 +43,18 @@ impl AssistantTextStreamParser {
         }
     }
 
+    #[cfg(feature = "hia-native")]
+    pub fn push_str(&mut self, chunk: &str) -> AssistantTextChunk {
+        crate::hia_native_assistant_text::run(
+            &mut self.citations,
+            &mut self.plan,
+            self.plan_mode,
+            crate::hia_native_assistant_text_wire::Operation::Push,
+            chunk,
+        )
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub fn push_str(&mut self, chunk: &str) -> AssistantTextChunk {
         let citation_chunk = self.citations.push_str(chunk);
         let mut out = self.parse_visible_text(citation_chunk.visible_text);
@@ -42,6 +62,18 @@ impl AssistantTextStreamParser {
         out
     }
 
+    #[cfg(feature = "hia-native")]
+    pub fn finish(&mut self) -> AssistantTextChunk {
+        crate::hia_native_assistant_text::run(
+            &mut self.citations,
+            &mut self.plan,
+            self.plan_mode,
+            crate::hia_native_assistant_text_wire::Operation::Finish,
+            "",
+        )
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub fn finish(&mut self) -> AssistantTextChunk {
         let citation_chunk = self.citations.finish();
         let mut out = self.parse_visible_text(citation_chunk.visible_text);
@@ -56,6 +88,7 @@ impl AssistantTextStreamParser {
         out
     }
 
+    #[cfg(not(feature = "hia-native"))]
     fn parse_visible_text(&mut self, visible_text: String) -> AssistantTextChunk {
         if !self.plan_mode {
             return AssistantTextChunk {
@@ -128,3 +161,7 @@ mod tests {
         assert!(finish.is_empty());
     }
 }
+
+#[cfg(test)]
+#[path = "assistant_text_additional_tests.rs"]
+mod additional_tests;

@@ -22,12 +22,27 @@ def verify(args, report):
     sys.path.insert(0, str(producer / "hia/tests"))
     from patch_standalone_oracle import prerequisite
     from patch_standalone_oracle import processes
+    from file_update_oracle import historical_prerequisite
 
     context = prerequisite.prepare(args, report)
     public = processes.run(context["binaries"], context["work"] / "process-observations")
     report["process_observations"] = {key: value for key, value in public.items() if key != "cases"}
     report["process_observations"]["report_path"] = str(context["work"] / "process-observations/report.json")
+    context["bind"](context["work"] / "process-observations/report.json")
+    historical_public = None
+    if context["historical"] is not None:
+        output = context["work"] / "historical-process-observations"
+        historical_public = processes.run({"historical_original": context["historical_binary"],
+            "current_original": context["binaries"]["original"]}, output,
+            baseline="historical_original", candidate="current_original")
+        context["bind"](output / "report.json")
+        report["historical_dependency_domain"] = historical_prerequisite.summary(
+            context["historical"], historical_public, output / "report.json")
     prerequisite.unchanged(context)
+    processes.verify_evidence(public)
+    if historical_public is not None:
+        processes.verify_evidence(historical_public)
+    report["complete_public_evidence_unchanged"] = True
     report["source_and_artifacts_unchanged"] = True
     report["passed"] = True
 
@@ -36,12 +51,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("producer", "library-dir", "effects-report", "rustc", "work-dir", "report"):
         parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--dependency-domain", choices=("original", "current-lock-20261205"),
+                        default="original")
     args = parser.parse_args()
     path = args.report.resolve()
     if path.exists() or any(path.is_relative_to(root.resolve()) for root in (args.producer, args.library_dir)):
         raise RuntimeError("report must be new and outside source/artifact directories")
     report = {
         "schema": "codex.hia.native-patch-standalone-caller.v1", "passed": False,
+        "dependency_domain": args.dependency_domain,
         "scope": "Actual argv/stdin/environment/cwd/stdout/stderr/status/filesystem observations of complete original and native programs, with identical paths and no result normalization.",
         "cargo_compilation_executed_by_this_gate": False,
         "whole_original_program_execution": False,

@@ -70,9 +70,13 @@ def arguments(description, *, public=False):
     parser.add_argument("--target-dir", type=Path)
     parser.add_argument("--offline", action="store_true")
     if public:
+        from file_update_oracle import dependency_domain
         parser.add_argument("--original-root", type=Path, required=True,
                             help="Git repository containing the exact aeb88 original object")
         parser.add_argument("--policy-report", type=Path, required=True)
+        parser.add_argument("--dependency-domain", choices=dependency_domain.CHOICES,
+                            default=dependency_domain.ORIGINAL)
+        parser.add_argument("--historical-target-dir", type=Path)
     return parser.parse_args()
 
 
@@ -180,6 +184,17 @@ class Context:
 
     def finish(self, failure=None):
         try:
+            retained_commands = self.output / "commands.json"
+            if self.report["commands"]:
+                require(json.loads(retained_commands.read_bytes()) == self.report["commands"],
+                        "retained complete command record changed")
+                self.report["retained_commands"] = bind(retained_commands)
+            for command in self.report["commands"]:
+                for name in ("stdout", "stderr", "stdin"):
+                    if name in command:
+                        require(bind(command[name]["path"]) == command[name],
+                                "retained command evidence changed: " + command["name"] + "/" + name)
+            self.report["complete_command_evidence_unchanged"] = True
             self.report["source_unchanged"] = snapshot(self.repo) == self.before
             self.report["native_inputs_unchanged"] = self.native_inputs() == self.native_before
         except Exception as error:
@@ -193,3 +208,4 @@ class Context:
         create(self.report_path, self.report)
         print(json.dumps({"passed": self.report["passed"], "report": bind(self.report_path)}), flush=True)
         return 0 if self.report["passed"] else 1
+
