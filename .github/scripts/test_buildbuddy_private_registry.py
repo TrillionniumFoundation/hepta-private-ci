@@ -20,6 +20,7 @@ import buildbuddy_private_registry as PRIVATE
 import run_bazel_with_buildbuddy as WRAPPER
 
 
+@unittest.skipUnless(os.name == "posix", "POSIX process and private-file qualification")
 class PrivateRegistryWrapperTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix="hepta-private-wrapper-test-")

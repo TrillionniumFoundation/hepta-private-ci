@@ -30,6 +30,7 @@ CREDENTIALS = {
 REQUEST = {"uri": "https://remote.buildbuddy.io" + HELPER.EXECUTION_SERVICE}
 
 
+@unittest.skipUnless(os.name == "posix", "POSIX private-file qualification")
 class CredentialTransportTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="hepta-helper-test-")
