@@ -979,6 +979,11 @@ fn derive_dataset(
     let active = ledger.active_records();
     let mut episodes = BTreeSet::new();
     for record in &active {
+        if let LedgerEvent::AuthenticatedDecisionV3(decision) = &record.event
+            && decision.decision.objective_digest == plan.objective_digest
+        {
+            return Err(LedgerError::ReservedDecisionProfileRequired.into());
+        }
         if let LedgerEvent::AuthenticatedDecisionV2(decision) = &record.event
             && decision.objective_digest == plan.objective_digest
         {

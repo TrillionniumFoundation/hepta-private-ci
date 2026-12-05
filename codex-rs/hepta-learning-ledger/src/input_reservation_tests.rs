@@ -42,6 +42,9 @@ use crate::freeze_dataset_from_ledger;
 use crate::inspect_ledger;
 use crate::verify_ledger_index_checkpoint;
 
+#[path = "reserved_decision_tests.rs"]
+mod reserved_decision_tests;
+
 fn id(s: &str) -> StableId {
     StableId::new(s).expect("valid fixture id")
 }

@@ -25,6 +25,8 @@ pub enum LedgerError {
     InputReservationAlreadyExists(String),
     InputReservationBinding,
     InputReservationCapacity,
+    ReservedDecisionBinding,
+    ReservedDecisionProfileRequired,
     EpisodeNotFound(String),
     EpisodeRevoked(String),
     AuthenticatedDecisionRequired(String),
@@ -96,6 +98,7 @@ impl LedgerError {
             Self::EpisodeNotFound(_)
             | Self::EpisodeRevoked(_)
             | Self::AuthenticatedDecisionRequired(_)
+            | Self::ReservedDecisionProfileRequired
             | Self::OutcomeNotFound(_)
             | Self::AuthenticatedOutcomeRequired(_)
             | Self::OutcomeRevoked(_)
@@ -128,6 +131,7 @@ impl LedgerError {
             | Self::InvalidAuthorityEpoch
             | Self::InternalInvariant
             | Self::InputReservationBinding
+            | Self::ReservedDecisionBinding
             | Self::InputReservationCapacity => "LRN-E012",
         }
     }
@@ -139,6 +143,12 @@ impl fmt::Display for LedgerError {
             Self::RecordLimitExceeded => {
                 formatter.write_str("learning ledger record limit exceeded")
             }
+            Self::ReservedDecisionBinding => {
+                formatter.write_str("reserved decision does not bind the original reservation")
+            }
+            Self::ReservedDecisionProfileRequired => formatter.write_str(
+                "reserved decision requires a profile that preserves reservation ancestry",
+            ),
             Self::EmptyCandidateSet => formatter.write_str("candidate set must not be empty"),
             Self::CandidateLimitExceeded => {
                 formatter.write_str("candidate set exceeds 128 entries")
