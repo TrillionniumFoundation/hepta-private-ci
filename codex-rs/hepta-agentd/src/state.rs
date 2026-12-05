@@ -48,6 +48,8 @@ pub(crate) struct AgentdState {
     pub(crate) automation_effect:
         std::sync::OnceLock<Arc<crate::automation_effect_host::AgentdAutomationEffectHost>>,
     pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
+    pub(crate) predecision_input_owner:
+        std::sync::OnceLock<Arc<crate::AgentdPredecisionInputOwnerV1>>,
     pub(crate) objective_runtime:
         std::sync::OnceLock<Arc<crate::objective_runtime::ObjectiveRuntimeHost>>,
     plasticity_runtime: std::sync::OnceLock<
@@ -197,6 +199,7 @@ impl AgentdState {
             automation_effect: std::sync::OnceLock::new(),
             objective_runtime: std::sync::OnceLock::new(),
             objective_input_owner: std::sync::OnceLock::new(),
+            predecision_input_owner: std::sync::OnceLock::new(),
             cognitive_ranker: std::sync::OnceLock::new(),
             production_operations: std::sync::OnceLock::new(),
             cognitive_retrieval_context: std::sync::OnceLock::new(),
@@ -684,6 +687,17 @@ impl AgentdState {
         } = invocation;
         let episode_id = request.run_id.clone();
         let run_snapshot_digest = request.snapshot.digest();
+
+        if self.predecision_input_owner.get().is_some() {
+            crate::predecision_input::capture_canonical_input(
+                self,
+                record,
+                &request,
+                &inputs.intuition_request,
+            )
+            .await?;
+            self.require_current_run_start(record)?;
+        }
         let intuition_request = inputs.intuition_request.clone();
 
         // Carry the current, authenticated durable generation and fence into both

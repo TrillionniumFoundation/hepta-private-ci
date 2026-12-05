@@ -81,6 +81,12 @@ pub async fn run(
     let intelligence_product = config.intelligence_product_runner();
     let intelligence_invocation = config.intelligence_invocation_provider();
     let objective_input_owner = config.objective_input_owner();
+    let predecision_input_owner = config.predecision_input_owner();
+    if predecision_input_owner.is_some() && objective_input_owner.is_none() {
+        return Err(AgentdError::Invalid(
+            "predecision requires original objective capture".into(),
+        ));
+    }
     let (identity, registry, writer_lock) = config.into_parts();
     let _writer_lock = writer_lock;
     let federation_owner_layouts = registry
@@ -123,6 +129,15 @@ pub async fn run(
         state.objective_input_owner.set(owner).map_err(|_| {
             AgentdError::Invalid("objective input owner already attached".to_string())
         })?;
+    }
+    if let Some(owner) = predecision_input_owner {
+        owner
+            .require_identity(&identity)
+            .map_err(|e| AgentdError::Invalid(e.to_string()))?;
+        state
+            .predecision_input_owner
+            .set(owner)
+            .map_err(|_| AgentdError::Invalid("predecision input owner already attached".into()))?;
     }
     if let Some(current) = retrieval_context {
         state
