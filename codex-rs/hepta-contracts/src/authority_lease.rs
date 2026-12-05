@@ -366,7 +366,8 @@ impl AuthorityLeaseRegistry {
     /// Create or replace one lease using owner CAS. New leases use
     /// `expected_revision == 0` and `lease.revision == 1`. Replacements must
     /// advance the existing lease revision by exactly one. Revoked lease IDs
-    /// cannot be resurrected inside the same authority epoch.
+    /// cannot be resurrected inside the same authority epoch. Identical retries
+    /// must retain the original expected predecessor revision.
     pub fn put_lease(
         &self,
         lease: AuthorityLease,
@@ -397,6 +398,9 @@ impl AuthorityLeaseRegistry {
             }
             Some(current) => {
                 if current == &lease {
+                    if lease.revision.checked_sub(1) != Some(expected_revision) {
+                        return Err(AuthorityLeaseError::RevisionMismatch);
+                    }
                     return Ok(AuthorityLeaseReadV1 {
                         lease,
                         store_revision: state.store_revision,
@@ -1739,3 +1743,7 @@ mod tests {
 #[cfg(all(test, any(unix, windows)))]
 #[path = "authority_lease_entry_clock_tests.rs"]
 mod entry_clock_tests;
+
+#[cfg(all(test, any(unix, windows)))]
+#[path = "authority_lease_cas_retry_tests.rs"]
+mod cas_retry_tests;

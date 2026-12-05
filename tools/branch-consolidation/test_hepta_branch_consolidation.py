@@ -1,6 +1,7 @@
 """Real local Git remotes exercise backup, ancestry, races and atomic deletion."""
 from pathlib import Path
 import json
+import subprocess
 import tempfile
 import unittest
 
@@ -35,9 +36,167 @@ class RetirementTests(unittest.TestCase):
         tool.git(self.root, "switch", "main")
         self.out = self.home / "backup"
 
-    def prepare(self):
-        plan = tool.plan_retirement(self.root, self.out)
+    def prepare(self, **kwargs):
+        plan = tool.plan_retirement(self.root, self.out, **kwargs)
         return plan, tool.sha256(self.out / "plan.json")
+
+    def manifest(self, branches):
+        path = self.home / "protected.json"
+        path.write_text(json.dumps({
+            "schema": "hepta.protected-refs.v1", "repository": tool.REPOSITORY,
+            "branches": branches,
+        }))
+        return path
+
+    def test_protected_names_survive_ancestry_and_external_advance(self):
+        base = tool.remote_heads(self.root)["main"]
+        tool.git(self.root, "merge", "--ff-only", "unmerged")
+        tool.git(self.root, "push", "origin", "main")
+        names = ["hia/already-merged", "research/hcsn-boundary-transfer-20261126-a620"]
+        for name in names:
+            tool.git(self.remote, "update-ref", f"refs/heads/{name}", base)
+        manifest = self.manifest(dict.fromkeys(names, base))
+        plan, digest = self.prepare(protected_refs=manifest)
+        self.assertEqual(
+            {row["branch"]: (row["disposition"], row["ancestorOfMain"])
+             for row in plan["branches"] if row["branch"] in names},
+            dict.fromkeys(names, ("keep_protected", True)),
+        )
+        before = tool.remote_heads(self.root)
+        (self.root / "external.txt").write_text("external protected advance\n")
+        tool.git(self.root, "add", ".")
+        tool.git(self.root, "commit", "-m", "advance protected branch only")
+        tool.git(self.root, "push", "origin", f"HEAD:refs/heads/{names[0]}")
+        advanced = tool.remote_heads(self.root)[names[0]]
+        receipt = tool.apply_retirement(self.root, self.out, digest, protected_refs=manifest)
+        self.assertEqual(receipt["branchesDeleted"], ["merged", "unmerged"])
+        self.assertEqual(tool.remote_heads(self.root), {
+            "main": before["main"], names[0]: advanced, names[1]: base,
+        })
+        self.assertTrue(receipt["mainAndProtectedRefsVerified"])
+        self.assertFalse(receipt["singleMainRefVerified"])
+
+    def test_protected_manifest_is_required_and_bound_to_plan(self):
+        manifest = self.manifest({"merged": tool.remote_heads(self.root)["merged"]})
+        _, digest = self.prepare(protected_refs=manifest)
+        before = tool.remote_heads(self.root)
+        with self.assertRaises(tool.RefSafetyError):
+            tool.apply_retirement(self.root, self.out, digest)
+        original = manifest.read_bytes()
+        manifest.write_bytes(original + b" ")
+        with self.assertRaises(tool.RefSafetyError):
+            tool.apply_retirement(self.root, self.out, digest, protected_refs=manifest)
+        manifest.write_bytes(original)
+        (self.out / "protected-refs.json").write_bytes(original + b" ")
+        with self.assertRaises(tool.RefSafetyError):
+            tool.apply_retirement(self.root, self.out, digest, protected_refs=manifest)
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_protected_unmerged_source_is_backed_up_without_merge_preview(self):
+        before = tool.remote_heads(self.root)
+        protected_sha = before["unmerged"]
+        manifest = self.manifest({"unmerged": protected_sha})
+        original_git = tool.git
+        previews = []
+
+        def recording_git(root, *args, **kwargs):
+            if args and args[0] == "merge-tree":
+                previews.append(args)
+            return original_git(root, *args, **kwargs)
+
+        from unittest.mock import patch
+        with patch.object(tool, "git", recording_git):
+            plan, digest = self.prepare(protected_refs=manifest)
+        row = next(row for row in plan["branches"] if row["branch"] == "unmerged")
+        self.assertEqual(row["disposition"], "keep_protected")
+        self.assertFalse(row["ancestorOfMain"])
+        self.assertEqual(row["mergePreviewSkippedReason"], "protected_by_manifest")
+        self.assertNotIn("mergePreview", row)
+        self.assertEqual(previews, [])
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+        recovered = self.home / "protected-recovered"
+        recovered.mkdir()
+        tool.git(recovered, "init")
+        tool.git(recovered, "fetch", str(self.out / "all-branches.bundle"),
+                 "refs/remotes/origin/unmerged:refs/heads/recovered")
+        self.assertEqual(tool.git(recovered, "rev-parse", "recovered").stdout.strip(), protected_sha)
+        self.assertEqual(tool.git(recovered, "show", "recovered:unique.txt").stdout, "must survive\n")
+
+        receipt = tool.apply_retirement(self.root, self.out, digest, protected_refs=manifest)
+        self.assertEqual(receipt["branchesDeleted"], ["merged"])
+        self.assertEqual(tool.remote_heads(self.root), {"main": before["main"], "unmerged": protected_sha})
+
+    def test_unprotected_unmerged_source_retains_real_merge_preview(self):
+        plan, _ = self.prepare()
+        row = next(row for row in plan["branches"] if row["branch"] == "unmerged")
+        self.assertEqual(row["disposition"], "keep_unmerged")
+        self.assertFalse(row["ancestorOfMain"])
+        self.assertNotIn("mergePreviewSkippedReason", row)
+        self.assertEqual(row["changedPaths"], ["unique.txt"])
+        self.assertTrue(row["mergePreviewClean"])
+        tree = row["mergePreview"].splitlines()[0]
+        self.assertEqual(tool.git(self.root, "show", f"{tree}:unique.txt").stdout, "must survive\n")
+
+    def test_rehashed_protected_disposition_tampering_is_rejected(self):
+        manifest = self.manifest({"merged": tool.remote_heads(self.root)["merged"]})
+        plan, _ = self.prepare(protected_refs=manifest)
+        before = tool.remote_heads(self.root)
+        next(row for row in plan["branches"] if row["branch"] == "merged")["disposition"] = "eligible_merged"
+        (self.out / "plan.json").write_text(json.dumps(plan))
+        with self.assertRaises(tool.RefSafetyError):
+            tool.apply_retirement(
+                self.root, self.out, tool.sha256(self.out / "plan.json"), protected_refs=manifest,
+            )
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_rehashed_unmerged_disposition_cannot_use_later_main(self):
+        plan, _ = self.prepare()
+        tool.git(self.root, "merge", "--ff-only", "unmerged")
+        tool.git(self.root, "push", "origin", "main")
+        before = tool.remote_heads(self.root)
+        next(row for row in plan["branches"] if row["branch"] == "unmerged")["disposition"] = "eligible_merged"
+        (self.out / "plan.json").write_text(json.dumps(plan))
+        with self.assertRaises(tool.RefSafetyError):
+            tool.apply_retirement(self.root, self.out, tool.sha256(self.out / "plan.json"))
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_more_than_1000_refs_obey_inventory_limit(self):
+        sha = tool.remote_heads(self.root)["main"]
+        updates = "".join(f"create refs/heads/bulk/{i} {sha}\n" for i in range(1001))
+        subprocess.run(
+            ["git", "-C", str(self.remote), "update-ref", "--stdin"], input=updates,
+            text=True, capture_output=True, check=True, timeout=30,
+        )
+        heads = tool.remote_heads(self.root)
+        self.assertEqual(len(heads), 1004)
+        self.assertEqual(tool.remote_heads(self.root, 1004), heads)
+        with self.assertRaises(tool.RefSafetyError):
+            tool.remote_heads(self.root, 1003)
+
+    def test_frozen_branch_limit_cannot_be_bypassed(self):
+        plan, digest = self.prepare()
+        before = tool.remote_heads(self.root)
+        with self.assertRaises(tool.RefSafetyError):
+            tool.apply_retirement(self.root, self.out, digest, max_branches=9999)
+        for limit in (0, -1, 100001, 2, 10000.0):
+            with self.subTest(limit=limit):
+                plan["maxBranches"] = limit
+                (self.out / "plan.json").write_text(json.dumps(plan))
+                with self.assertRaises(tool.RefSafetyError):
+                    tool.apply_retirement(self.root, self.out, tool.sha256(self.out / "plan.json"))
+                self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_invalid_or_ambiguous_protected_manifest_is_rejected(self):
+        sha = tool.remote_heads(self.root)["main"]
+        for branches in ({"bad..name": sha}, {"refs/heads/merged": sha}, {"merged": "not-a-sha"}):
+            manifest = self.manifest(branches)
+            with self.subTest(branches=branches), self.assertRaises(tool.RefSafetyError):
+                self.prepare(protected_refs=manifest)
+        manifest = self.manifest({"merged": sha})
+        manifest.write_text(manifest.read_text().replace('"branches":', '"branches": {}, "branches":'))
+        with self.assertRaises(tool.RefSafetyError):
+            self.prepare(protected_refs=manifest)
 
     def test_only_merged_ref_is_deleted_and_source_is_unchanged(self):
         before = tool.remote_heads(self.root)
@@ -165,11 +324,14 @@ class RetirementTests(unittest.TestCase):
         self.assertEqual(receipt["branchesDeleted"], [])
 
     def test_branch_created_after_plan_is_not_touched(self):
+        tool.git(self.root, "merge", "--ff-only", "unmerged")
+        tool.git(self.root, "push", "origin", "main")
         _, digest = self.prepare()
         tool.git(self.root, "branch", "brand-new")
         tool.git(self.root, "push", "origin", "brand-new")
-        tool.apply_retirement(self.root, self.out, digest)
-        self.assertIn("brand-new", tool.remote_heads(self.root))
+        receipt = tool.apply_retirement(self.root, self.out, digest)
+        self.assertEqual(set(tool.remote_heads(self.root)), {"main", "brand-new"})
+        self.assertFalse(receipt["mainAndProtectedRefsVerified"])
 
 
 if __name__ == "__main__":

@@ -1079,21 +1079,11 @@ fn extract_zipball_to_dir(bytes: &[u8], destination: &Path) -> Result<(), String
             .map_err(|err| format!("failed to read curated plugins zip entry: {err}"))?;
         let Some(relative_path) = entry.enclosed_name() else {
             return Err(format!(
-                "curated plugins zip entry `{}` escapes extraction root",
-                entry
-                    .name()
-                    .map(std::borrow::Cow::into_owned)
-                    .unwrap_or_else(|_| "<invalid>".to_string())
+                "curated plugins zip entry {index} escapes extraction root"
             ));
         };
         if entry.is_symlink() {
-            return Err(format!(
-                "curated plugins zip entry `{}` is a symlink",
-                entry
-                    .name()
-                    .map(std::borrow::Cow::into_owned)
-                    .unwrap_or_else(|_| "<invalid>".to_string())
-            ));
+            return Err(format!("curated plugins zip entry {index} is a symlink"));
         }
         let is_directory = entry.is_dir();
         let unix_mode = entry.unix_mode();

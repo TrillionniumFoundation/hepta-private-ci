@@ -74,6 +74,29 @@ if errorlevel 1 (
   exit /b 1
 )
 
+rem Libtest uses literal substring skips. Retain listing so benchmarks keep
+rem the existing path: --test alone would smoke-run them as tests.
+rem Bound and validate native arguments before bypassing PowerShell quoting.
+set "unsharded_skip_tail=!CODEX_BAZEL_TEST_SKIP_FILTERS:~1024,1!!test_bin:~1024,1!"
+if not defined HAS_SHARDS if not defined unsharded_skip_tail (
+  set "unsharded_skip_unsupported=!CODEX_BAZEL_TEST_SKIP_FILTERS:,=!"
+  for %%C in (a b c d e f g h i j k l m n o p q r s t u v w x y z A B C D E F G H I J K L M N O P Q R S T U V W X Y Z 0 1 2 3 4 5 6 7 8 9 _ :) do if defined unsharded_skip_unsupported set "unsharded_skip_unsupported=!unsharded_skip_unsupported:%%C=!"
+  if not defined unsharded_skip_unsupported (
+    findstr /L /C:": benchmark" "!TEMP_LIST!" >nul
+    if errorlevel 1 if not errorlevel 2 (
+      set "unsharded_skip_args="
+      for %%F in ("!CODEX_BAZEL_TEST_SKIP_FILTERS:,=" "!") do (
+        if not "%%~F"=="" set "unsharded_skip_args=!unsharded_skip_args! --skip %%~F"
+      )
+      "%test_bin%" --test !unsharded_skip_args!
+      set "TEST_EXIT=!ERRORLEVEL!"
+      if not "!TEST_EXIT!"=="0" set "TEST_EXIT=1"
+      rmdir /s /q "!TEMP_DIR!" 2>nul
+      exit /b !TEST_EXIT!
+    )
+  )
+)
+
 powershell.exe -NoProfile -ExecutionPolicy Bypass -Command ^
   "$ErrorActionPreference = 'Stop';" ^
   "$tests = @(Get-Content -LiteralPath $env:TEMP_LIST | Where-Object { $_.EndsWith(': test') } | ForEach-Object { $_.Substring(0, $_.Length - 6) });" ^

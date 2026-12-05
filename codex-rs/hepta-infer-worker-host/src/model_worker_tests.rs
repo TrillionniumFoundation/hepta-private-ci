@@ -1,5 +1,8 @@
 use super::*;
 
+#[path = "model_worker_residency_tests.rs"]
+mod residency_tests;
+
 #[derive(Debug, Default)]
 struct Driver {
     fail_terminal: bool,
@@ -7,6 +10,7 @@ struct Driver {
     indeterminate: bool,
     corrupt_neuron_head: bool,
     feature_transient_bytes: Option<u64>,
+    feature_resident_bytes: Option<u64>,
     load_error: Option<Error>,
     run_observation: Option<DriverRunObservation>,
     invalid_handle: bool,
@@ -129,7 +133,7 @@ impl NeuronFeatureDriver for Driver {
             } else {
                 vec![0; request.expected_output_width]
             },
-            observed_memory_bytes: 1_024,
+            observed_memory_bytes: self.feature_resident_bytes.unwrap_or(1_024),
             transient_allocation_bytes: self.feature_transient_bytes.unwrap_or(2_048),
             queue_age_micros: 11,
             latency_micros: 17,
@@ -516,8 +520,11 @@ fn neuron_feature_worker_projects_exact_inference_control_receipt() {
 
 #[test]
 fn bounded_512d_neuron_request_retains_exact_receipt_semantics_after_move() {
+    let mut budget = grant();
+    // 1024 resident + 4096 retained source input + 2048 reported transient.
+    budget.maximum_memory_bytes = 7_168;
     let mut worker =
-        InferenceWorker::new(100, "worker.512".to_string(), 3, grant(), Driver::default())
+        InferenceWorker::new(100, "worker.512".to_string(), 3, budget, Driver::default())
             .expect("worker");
     worker.load_model(100, manifest()).expect("load");
     let mut request = neuron_feature_request();
@@ -621,8 +628,100 @@ fn unknown_single_request_fences_later_physical_calls() {
 }
 
 #[test]
+fn single_cell_source_and_output_floor_rejects_before_physical_dispatch() {
+    let mut budget = grant();
+    // Loaded model 1024 + 16 retained Q24 input + 80 output = 1120.
+    budget.maximum_memory_bytes = 1_119;
+    let mut worker = InferenceWorker::new(
+        /*now_ms*/ 100,
+        "worker.single-floor".into(),
+        /*generation*/ 3,
+        budget,
+        Driver::default(),
+    )
+    .expect("worker");
+    worker.load_model(/*now_ms*/ 100, manifest()).expect("load");
+    assert_eq!(
+        worker.run_neuron_features(/*now_ms*/ 100, "model.1", neuron_feature_request()),
+        Err(Error::ModelCapacity)
+    );
+    assert_eq!(worker.driver.neuron_calls, 0);
+    assert!(!worker.poisoned);
+    assert!(worker.active_requests.is_empty());
+    assert_eq!(worker.models["model.1"].active_requests, 0);
+}
+
+#[test]
+fn other_loaded_model_residency_is_charged_on_single_cell_execution() {
+    let mut worker = InferenceWorker::new(
+        /*now_ms*/ 100,
+        "worker.other-resident".into(),
+        /*generation*/ 3,
+        grant(),
+        Driver::default(),
+    )
+    .expect("worker");
+    worker
+        .load_model(/*now_ms*/ 100, manifest())
+        .expect("selected load");
+    let mut second = manifest();
+    second.model_id = "model.2".into();
+    second.model_digest = "9".repeat(64);
+    worker
+        .load_model(/*now_ms*/ 100, second)
+        .expect("other resident model");
+    // 2048 total resident + 16 retained input + 2048 transient exceeds 4096.
+    assert_eq!(
+        worker.run_neuron_features(/*now_ms*/ 100, "model.1", neuron_feature_request()),
+        Err(Error::ModelCapacity)
+    );
+    assert!(worker.poisoned);
+    assert!(worker.active_requests.is_empty());
+    assert_eq!(worker.models["model.1"].active_requests, 0);
+    assert_eq!(worker.models["model.2"].active_requests, 0);
+    assert_eq!(
+        worker.run_neuron_features(/*now_ms*/ 100, "model.1", neuron_feature_request()),
+        Err(Error::IndeterminateLifecycle)
+    );
+    assert_eq!(worker.driver.neuron_calls, 1);
+}
+
+#[test]
+fn bounded_512d_neuron_request_charges_retained_input_after_dispatch() {
+    let mut budget = grant();
+    // One byte below the complete envelope used by the positive receipt test.
+    budget.maximum_memory_bytes = 7_167;
+    let mut worker = InferenceWorker::new(
+        /*now_ms*/ 100,
+        "worker.512-overgrant".into(),
+        /*generation*/ 3,
+        budget,
+        Driver::default(),
+    )
+    .expect("worker");
+    worker.load_model(/*now_ms*/ 100, manifest()).expect("load");
+    let mut request = neuron_feature_request();
+    request.feature_vector_q24 = vec![1 << 22; 512];
+    request.authorization.payload_digest = canonical_neuron_feature_payload_digest(&request);
+    request.authorization.lease_payload_digest = request.authorization.payload_digest.clone();
+    assert_eq!(
+        worker.run_neuron_features_receipt(/*now_ms*/ 100, "model.1", request),
+        Err(Error::ModelCapacity)
+    );
+    assert!(worker.poisoned);
+    assert!(worker.active_requests.is_empty());
+    assert_eq!(worker.models["model.1"].active_requests, 0);
+    assert_eq!(
+        worker.run_neuron_features(/*now_ms*/ 100, "model.1", neuron_feature_request()),
+        Err(Error::IndeterminateLifecycle)
+    );
+    assert_eq!(worker.driver.neuron_calls, 1);
+}
+
+#[test]
 fn reported_single_feature_memory_fences_after_exceeding_the_grant() {
-    for (transient, permitted) in [(3072, true), (3073, false), (u64::MAX, false)] {
+    // 1024 resident + 16 retained source input + 3056 transient = 4096.
+    for (transient, permitted) in [(3056, true), (3057, false), (79, false), (u64::MAX, false)] {
         let driver = Driver {
             feature_transient_bytes: Some(transient),
             ..Driver::default()

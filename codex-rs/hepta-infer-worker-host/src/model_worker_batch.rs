@@ -151,14 +151,8 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
         // the backend receives just one batch call. Reject a batch whose
         // minimum simultaneous output footprint exceeds the worker grant
         // before reserving request slots or invoking the driver.
-        let loaded_selected_bytes = selected.handle.observed_memory_bytes;
-        let resident_bytes = self
-            .models
-            .values()
-            .try_fold(0_u64, |total, loaded| {
-                total.checked_add(loaded.handle.observed_memory_bytes)
-            })
-            .ok_or(Error::ArithmeticOverflow)?;
+        let loaded_selected_bytes = selected.resident_memory_bytes;
+        let resident_bytes = self.retained_model_memory_bytes()?;
         let input_bytes = minimum_neuron_batch_input_bytes(&requests)?;
         let minimum_bytes = resident_bytes
             .checked_add(minimum_neuron_batch_output_bytes(&requests)?)
@@ -199,6 +193,11 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
                 return Err(error);
             }
         };
+        loaded.resident_memory_bytes = observations
+            .iter()
+            .fold(loaded.resident_memory_bytes, |retained, item| {
+                retained.max(item.feature.observed_memory_bytes)
+            });
         if observations.len() != requests.len() {
             self.poisoned = true;
             return Err(Error::FeatureOutputMismatch);
@@ -207,7 +206,6 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
             observations.iter().map(|item| &item.feature),
             minimum_bytes,
             loaded_selected_bytes,
-            input_width,
             output_width,
             self.grant.maximum_memory_bytes,
         ) {
@@ -681,12 +679,10 @@ mod tests {
 
     #[test]
     fn reported_multi_cell_cohort_memory_fences_before_publishing_any_row() {
-        // Each reported 2048 resident + 1025 transient row fits in 4096,
-        // but two disjoint Q24 input/output floors and the two additional
-        // scratch charges together exceed the physical cohort grant.
-        // A driver claiming only 63 bytes cannot even represent one
-        // 64-byte Q24 input/drive/prediction row and must also fail closed.
-        for (transient, permitted) in [(1024_u64, true), (1025_u64, false), (63, false)] {
+        // 2048 resident + 32 retained input + 2 * 1008 transient = 4096.
+        // Each 1009-byte report fits alone but exceeds the cohort grant.
+        // A 47-byte report cannot cover the row's 48-byte output buffers.
+        for (transient, permitted) in [(1008_u64, true), (1009_u64, false), (47, false)] {
             let mut worker = worker(BatchMock {
                 reported_transient_bytes: Some(transient),
                 ..BatchMock::default()
@@ -723,9 +719,9 @@ mod tests {
 
     #[test]
     fn reported_batch_transient_overgrant_fences_every_cell_after_dispatch() {
-        // 2048 reported resident bytes + 2048 transient exactly fits.
+        // 2048 resident + 16 retained input + 2032 transient exactly fits.
         let mut exact = worker(BatchMock {
-            reported_transient_bytes: Some(2048),
+            reported_transient_bytes: Some(2032),
             ..BatchMock::default()
         });
         assert!(
@@ -735,7 +731,7 @@ mod tests {
         );
         assert!(!exact.poisoned);
 
-        for transient in [2049_u64, u64::MAX] {
+        for transient in [2033_u64, u64::MAX] {
             let mut worker = worker(BatchMock {
                 reported_transient_bytes: Some(transient),
                 ..BatchMock::default()

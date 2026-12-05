@@ -82,6 +82,10 @@ fn physical(owner: &mut DurableInferenceControl, id: &str) -> TestResult<NativeR
             codex_revocation_revision: None,
             codex_revocation_head_sha256: None,
             codex_authority_witness_sha256: None,
+            pre_effect_abort_digest: None,
+            agent_run_id: None,
+            agent_dispatch_binding_digest: None,
+            agent_expected_dispatch_revision: None,
         },
     )?;
     owner.native_started(id, "fixture-turn".to_string())?;

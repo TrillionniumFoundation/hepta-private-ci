@@ -278,3 +278,55 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
     host.shutdown().await;
     Ok(())
 }
+
+#[test]
+fn later_admission_signs_fresh_evidence_within_the_existing_principal() -> TestResult<()> {
+    let directory = tempfile::tempdir()?;
+    let now = 100_000;
+    let (_writer, signing) = owners::learning(
+        &directory.path().join("learning"),
+        owners::WitnessMode::Writable,
+        now,
+    )?;
+    let role = codex_hepta_learning_ledger::LearningEvidenceRoleV1::Generator;
+    let first = owners::decision("initial-admission")?;
+    let first_payload = codex_hepta_learning_ledger::decision_signing_payload_v2(&first)?;
+    let first_evidence = signing.sign(role, &first_payload)?;
+    signing
+        .verifier
+        .verify(role, &first_evidence, &first_payload, now)?;
+
+    let admitted_at = now + 30_001;
+    assert!(matches!(
+        signing
+            .verifier
+            .verify(role, &first_evidence, &first_payload, admitted_at),
+        Err(codex_hepta_learning_ledger::SignedEvidenceError::ValidityWindow)
+    ));
+    let later = owners::decision("later-admission")?;
+    let later_payload = codex_hepta_learning_ledger::decision_signing_payload_v2(&later)?;
+    let later_evidence = signing.sign_at(role, &later_payload, admitted_at)?;
+    signing
+        .verifier
+        .verify(role, &later_evidence, &later_payload, admitted_at)?;
+    assert_eq!(later_evidence.issued_at, admitted_at);
+    assert_eq!(later_evidence.expires_at, signing.principals[0].expires_at);
+    assert!(matches!(
+        signing
+            .verifier
+            .verify(role, &first_evidence, &first_payload, admitted_at),
+        Err(codex_hepta_learning_ledger::SignedEvidenceError::ValidityWindow)
+    ));
+    assert!(
+        signing
+            .verifier
+            .verify(
+                role,
+                &later_evidence,
+                &later_payload,
+                signing.principals[0].expires_at + 1,
+            )
+            .is_err()
+    );
+    Ok(())
+}

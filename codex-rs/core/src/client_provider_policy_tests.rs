@@ -1,5 +1,8 @@
 use std::time::Duration;
 
+#[path = "client_provider_output_tests.rs"]
+mod output_tests;
+
 use codex_api::ApiError;
 use codex_api::RequestDispatchMetadata;
 use codex_api::ResponseEvent;

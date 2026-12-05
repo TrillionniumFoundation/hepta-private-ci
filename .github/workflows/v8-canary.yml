@@ -16,6 +16,11 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # Build and staging both use the shared wrapper. Keep this repository's
+  # POSIX actions on their runner while retaining authenticated remote caches.
+  CODEX_BAZEL_CI_RUNNER_EXECUTION: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 'true' || 'false' }}
+
 jobs:
   metadata:
     timeout-minutes: 30
@@ -77,7 +82,9 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build:
-    timeout-minutes: 30
+    # Give cold native V8 compilation its own budget before smoke validation.
+    # Keep the Cargo smoke step bounded independently below.
+    timeout-minutes: 180
     name: Build ${{ matrix.variant }} ${{ matrix.target }}
     needs: metadata
     # Metadata always runs; only relevant changes pay for the large matrix.
@@ -182,10 +189,12 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Bazel
-        uses: ./.github/actions/setup-bazel-ci
+      - name: Prepare Bazel with repository cache
+        id: prepare_bazel
+        uses: ./.github/actions/prepare-bazel-ci
         with:
           target: ${{ matrix.target }}
+          cache-scope: v8-${{ matrix.variant }}-${{ matrix.platform }}
 
       - name: Set up Python
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
@@ -263,6 +272,14 @@ jobs:
             shutdown || true
           run_v8_bazel
 
+      - name: Save V8 Bazel repository cache
+        if: always() && !cancelled() && steps.prepare_bazel.outputs.repository-cache-key != '' && steps.prepare_bazel.outputs.repository-cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ steps.prepare_bazel.outputs.repository-cache-path }}
+          key: ${{ steps.prepare_bazel.outputs.repository-cache-key }}
+
       - name: Stage release pair
         env:
           BAZEL_CONFIG: ${{ matrix.bazel_config }}
@@ -291,6 +308,7 @@ jobs:
           python3 .github/scripts/rusty_v8_bazel.py stage-release-pair "${stage_args[@]}"
 
       - name: Smoke test staged artifact with Cargo
+        timeout-minutes: 30
         env:
           SANDBOX: ${{ matrix.sandbox }}
           TARGET: ${{ matrix.target }}
@@ -315,7 +333,7 @@ jobs:
             exit 1
           fi
 
-          cargo_args=(test -p codex-v8-poc)
+          cargo_args=(test -p codex-v8-poc --no-default-features)
           if [[ "${SANDBOX}" == "true" ]]; then
             cargo_args+=(--features sandbox)
           fi
@@ -342,7 +360,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build-windows-source:
-    timeout-minutes: 30
+    # A cold upstream sandbox build must finish before its artifacts can be cached.
+    timeout-minutes: 180
     name: Build ptrcomp-sandbox ${{ matrix.target }} from source
     needs: metadata
     if: ${{ needs.metadata.outputs.windows_source_required == 'true' }}
@@ -460,6 +479,7 @@ jobs:
             --sandbox
 
       - name: Smoke link staged artifact with Cargo
+        timeout-minutes: 30
         env:
           TARGET: ${{ matrix.target }}
         shell: bash

@@ -276,6 +276,8 @@ fn clear_sixel_area(writer: &mut impl Write, area: SixelClearArea) -> std::io::R
 
 #[cfg(test)]
 mod tests {
+    use base64::Engine;
+    use base64::engine::general_purpose::STANDARD;
     use std::error::Error as _;
     use std::io;
     use std::path::PathBuf;
@@ -347,30 +349,48 @@ mod tests {
     #[test]
     fn kitty_local_file_pet_image_uses_file_reference_without_inline_payload() {
         let dir = tempfile::tempdir().unwrap();
-        let frame = dir.path().join("frame.png");
-        std::fs::write(&frame, b"png").unwrap();
-        let request = AmbientPetDraw {
-            frame,
-            protocol: ImageProtocol::KittyLocalFile,
-            x: 2,
-            y: 3,
-            clear_top_y: 3,
-            columns: 4,
-            rows: 2,
-            height_px: 75,
-            sixel_dir: PathBuf::new(),
-        };
-        let mut output = Vec::new();
-        let mut state = PetImageRenderState::default();
+        let mut path_contains_inline_marker = false;
 
-        render_ambient_pet_image(&mut output, &mut state, Some(request)).unwrap();
+        // Exercise all Base64 alignments: a filename's PNG suffix may itself
+        // contain the marker that represents the fixture's inline image bytes.
+        for filename in ["frame.png", "frame1.png", "frame12.png"] {
+            let frame = dir.path().join(filename);
+            std::fs::write(&frame, b"png").unwrap();
+            let expected_path = frame.canonicalize().unwrap();
+            let request = AmbientPetDraw {
+                frame,
+                protocol: ImageProtocol::KittyLocalFile,
+                x: 2,
+                y: 3,
+                clear_top_y: 3,
+                columns: 4,
+                rows: 2,
+                height_px: 75,
+                sixel_dir: PathBuf::new(),
+            };
+            let mut output = Vec::new();
+            let mut state = PetImageRenderState::default();
 
-        let output = String::from_utf8(output).unwrap();
-        assert!(output.contains("a=d,d=I,i=49374,q=2;"));
-        assert!(output.contains("\x1b[4;3H"));
-        assert!(output.contains("a=T,t=f,f=100,c=4,r=2,q=2,i=49374;"));
-        assert!(!output.contains("cG5n"));
-        assert!(output.contains("\x1b8"));
+            render_ambient_pet_image(&mut output, &mut state, Some(request)).unwrap();
+
+            let output = String::from_utf8(output).unwrap();
+            assert!(output.contains("a=d,d=I,i=49374,q=2;"));
+            assert!(output.contains("\x1b[4;3H"));
+            assert_eq!(output.matches("a=T,").count(), 1);
+            let (_, encoded_frame) = output
+                .split_once("a=T,t=f,f=100,c=4,r=2,q=2,i=49374;")
+                .expect("transmits one file reference");
+            let (payload, terminator) = encoded_frame
+                .split_once('\x1b')
+                .expect("terminates the file-reference payload");
+            assert!(terminator.starts_with('\\') || terminator.starts_with("\x1b\\"));
+            let decoded_path = STANDARD.decode(payload).unwrap();
+            assert_eq!(decoded_path, expected_path.to_string_lossy().as_bytes());
+            path_contains_inline_marker |= payload.contains("cG5n");
+            assert!(output.contains("\x1b8"));
+        }
+
+        assert!(path_contains_inline_marker);
     }
 
     #[test]

@@ -934,6 +934,18 @@ impl ModelClient {
                             .take()
                             .map(AdmittedProviderAttempt::into_owner),
                     );
+                    if let Err(error) = terminal.authorize_response_event(&output).await {
+                        let error = match terminal
+                            .finish_indeterminate("provider_output_authorization_failed", &[])
+                            .await
+                        {
+                            Ok(_) => error,
+                            Err(terminal_error) => terminal_error,
+                        };
+                        let error = model_provider_policy_error(error);
+                        trace_attempt.record_failed(&error);
+                        return Err(error);
+                    }
                     if let Err(error) = terminal.finish_completed_unary(&output).await {
                         let error = model_provider_policy_error(error);
                         trace_attempt.record_failed(&error);
@@ -3158,6 +3170,31 @@ where
             let Some(event) = event else {
                 break;
             };
+            if let Ok(provider_event) = &event
+                && let Err(error) = provider_terminal
+                    .authorize_response_event(provider_event)
+                    .await
+            {
+                let provider_terminal_result = provider_terminal
+                    .finish_indeterminate("provider_output_authorization_failed", &items_added)
+                    .await;
+                let observed_terminal_result = observe_encoded_request_terminal(
+                    encoded_request_observer.as_ref(),
+                    codex_api::EncodedRequestTerminal::Indeterminate {
+                        reason_code: "provider_output_authorization_failed".to_owned(),
+                    },
+                )
+                .await;
+                let error = match (provider_terminal_result, observed_terminal_result) {
+                    (Err(error), _) => model_provider_policy_error(error),
+                    (_, Err(error)) => error,
+                    _ => model_provider_policy_error(error),
+                };
+                inference_trace_attempt.record_failed(&error, upstream_request_id, &items_added);
+                session_telemetry.see_event_completed_failed(&error);
+                let _ = tx_event.send(Err(error)).await;
+                return;
+            }
             match event {
                 Ok(ResponseEvent::OutputItemDone(item)) => {
                     items_added.push(item.clone());

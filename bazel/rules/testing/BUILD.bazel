@@ -1,6 +1,24 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
+
 package(default_visibility = ["//visibility:public"])
 
 exports_files([
     "foreign_platform_binary.bzl",
     "rust_test_dependencies.bzl",
 ])
+
+# Built explicitly by the native Windows launcher contract, not the full suite.
+rust_test(
+    name = "workspace_root_test_probe",
+    srcs = ["workspace_root_test_probe_tests.rs"],
+    crate_root = "workspace_root_test_probe_tests.rs",
+    edition = "2024",
+    tags = ["manual"],
+)
+
+rust_binary(
+    name = "workspace_root_test_list_probe",
+    srcs = ["workspace_root_test_list_probe.rs"],
+    edition = "2024",
+    tags = ["manual"],
+)

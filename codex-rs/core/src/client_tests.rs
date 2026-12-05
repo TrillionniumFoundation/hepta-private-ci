@@ -1,3 +1,6 @@
+#[path = "client_compaction_policy_tests.rs"]
+mod compaction_policy_tests;
+
 use super::AuthRequestTelemetryContext;
 use super::CompactConversationRequestSettings;
 use super::ModelClient;

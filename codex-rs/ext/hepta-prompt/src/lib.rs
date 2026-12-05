@@ -14,6 +14,7 @@ use std::future::Future;
 use std::pin::Pin;
 use std::str::FromStr;
 use std::sync::Arc;
+use std::sync::OnceLock;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering;
 use std::time::SystemTime;
@@ -26,6 +27,8 @@ use codex_extension_api::ExtensionFuture;
 use codex_extension_api::ExtensionRegistryBuilder;
 use codex_extension_api::ModelProviderAttemptLease;
 use codex_extension_api::ModelProviderInvocationInput;
+use codex_extension_api::ModelProviderOutputBatch;
+use codex_extension_api::ModelProviderOutputDecision;
 use codex_extension_api::ModelProviderPolicyContributor;
 use codex_extension_api::ModelProviderPolicyDecision;
 use codex_extension_api::ModelProviderPolicyError;
@@ -190,6 +193,7 @@ pub struct PromptRuntimePrepareRequest {
 pub struct PromptRuntimeHostError {
     reason_code: String,
     detail: String,
+    retry_owner_recheck: bool,
 }
 
 impl PromptRuntimeHostError {
@@ -197,6 +201,7 @@ impl PromptRuntimeHostError {
         Self {
             reason_code: reason_code.into(),
             detail: detail.into(),
+            retry_owner_recheck: false,
         }
     }
 
@@ -242,6 +247,7 @@ type PromptRuntimeRecordFn =
 pub struct PromptRuntimeHost {
     capability_id: Arc<str>,
     prepare: Arc<PromptRuntimePrepareFn>,
+    prepare_output: Arc<owner_recheck::PromptRuntimeOutputPrepareFn>,
     dispatch: Arc<PromptRuntimeDispatchFn>,
     record: Arc<PromptRuntimeRecordFn>,
 }
@@ -261,9 +267,11 @@ impl PromptRuntimeHost {
         let capability_id = capability_id.into();
         StableId::new(capability_id.clone())
             .map_err(|_| PromptRuntimeError::InvalidAttachment("capability id"))?;
+        let prepare: Arc<PromptRuntimePrepareFn> = Arc::new(prepare);
         Ok(Self {
             capability_id: Arc::from(capability_id),
-            prepare: Arc::new(prepare),
+            prepare_output: owner_recheck::output_recheck_from_prepare(Arc::clone(&prepare)),
+            prepare,
             dispatch: Arc::new(dispatch),
             record: Arc::new(record),
         })
@@ -304,6 +312,7 @@ impl PartialEq for PromptRuntimeHost {
     fn eq(&self, other: &Self) -> bool {
         self.capability_id == other.capability_id
             && Arc::ptr_eq(&self.prepare, &other.prepare)
+            && Arc::ptr_eq(&self.prepare_output, &other.prepare_output)
             && Arc::ptr_eq(&self.dispatch, &other.dispatch)
             && Arc::ptr_eq(&self.record, &other.record)
     }
@@ -480,6 +489,7 @@ enum ResolvedAttachment {
 #[derive(Default)]
 struct PromptRuntimeTurnState {
     resolved: OnceCell<ResolvedAttachment>,
+    owner_refusal: OnceLock<PromptRuntimeHostError>,
     injected: AtomicBool,
 }
 
@@ -525,6 +535,18 @@ impl PromptRuntimeExtension {
             })
             .await
             .clone()
+    }
+
+    async fn verify_current_attachment(
+        &self,
+        state: &PromptRuntimeTurnState,
+        request: PromptRuntimePrepareRequest,
+        attachment: &PromptRuntimeAttachmentV1,
+    ) -> Result<(), PromptRuntimeHostError> {
+        if let Some(error) = state.owner_refusal.get() {
+            return Err(error.clone());
+        }
+        self.verify_rechecked_attachment(state, attachment, self.host.prepare(request).await)
     }
 }
 
@@ -622,6 +644,22 @@ impl ModelProviderPolicyContributor for PromptRuntimeExtension {
                     "prompt attachment does not match the physical provider attempt",
                 ));
             }
+            self.verify_current_attachment(
+                &state,
+                PromptRuntimePrepareRequest {
+                    thread_id: input.thread_id.to_owned(),
+                    turn_id: input.turn_id.to_owned(),
+                    model_context_window: None,
+                },
+                &attachment,
+            )
+            .await
+            .map_err(|error| {
+                ModelProviderPolicyError::new(
+                    error.reason_code().to_owned(),
+                    error.detail().to_owned(),
+                )
+            })?;
             let dispatch_unix_ms = current_unix_ms().map_err(runtime_policy_error)?;
             if dispatch_unix_ms >= attachment.deadline_ms {
                 return Ok(ModelProviderPolicyDecision::Block {
@@ -659,7 +697,8 @@ impl ModelProviderPolicyContributor for PromptRuntimeExtension {
             })?;
             Ok(ModelProviderPolicyDecision::Allow {
                 lease: Box::new(PromptRuntimeAttemptLease {
-                    host: self.host.clone(),
+                    extension: self.clone(),
+                    turn_state: state,
                     attachment,
                     thread_id: input.thread_id.to_owned(),
                     turn_id: input.turn_id.to_owned(),
@@ -667,6 +706,8 @@ impl ModelProviderPolicyContributor for PromptRuntimeExtension {
                     request_binding_id: input.request_binding_id.to_owned(),
                     provider_request_digest,
                     dispatch_unix_ms,
+                    last_output_sequence: 0,
+                    output_refusal: None,
                 }),
             })
         })
@@ -685,7 +726,8 @@ impl ModelProviderAttemptLease for PromptRuntimeNoopLease {
 }
 
 struct PromptRuntimeAttemptLease {
-    host: PromptRuntimeHost,
+    extension: PromptRuntimeExtension,
+    turn_state: Arc<PromptRuntimeTurnState>,
     attachment: PromptRuntimeAttachmentV1,
     thread_id: String,
     turn_id: String,
@@ -693,9 +735,30 @@ struct PromptRuntimeAttemptLease {
     request_binding_id: String,
     provider_request_digest: Digest32,
     dispatch_unix_ms: u64,
+    last_output_sequence: u64,
+    output_refusal: Option<ModelProviderPolicyError>,
 }
 
+mod output_authorization;
+mod owner_recheck;
+
 impl ModelProviderAttemptLease for PromptRuntimeAttemptLease {
+    fn authorize_output<'a>(
+        &'a mut self,
+        batch: ModelProviderOutputBatch,
+    ) -> ModelProviderPolicyFuture<'a, ModelProviderOutputDecision> {
+        Box::pin(async move {
+            if let Some(error) = &self.output_refusal {
+                return Err(error.clone());
+            }
+            let result = self.authorize_current_output(batch).await;
+            if let Err(error) = &result {
+                self.output_refusal = Some(error.clone());
+            }
+            result
+        })
+    }
+
     fn finish(
         self: Box<Self>,
         terminal: ModelProviderTerminal,
@@ -725,7 +788,7 @@ impl ModelProviderAttemptLease for PromptRuntimeAttemptLease {
                 observed_unix_ms,
             };
             record.validate().map_err(runtime_policy_error)?;
-            self.host.record(record).await.map_err(|error| {
+            self.extension.host.record(record).await.map_err(|error| {
                 ModelProviderPolicyError::new(
                     error.reason_code().to_owned(),
                     error.detail().to_owned(),

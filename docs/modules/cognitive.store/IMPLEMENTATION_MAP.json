@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "a218f469530f9afc53fbd6758109f79a29912548",
-    "tree": "d3f608c46ac02909112609d7c065c0958200ad29"
+    "commit": "598886ca4543bbc6ebc0e8127396760034dd79f3",
+    "tree": "5305a33108abcdd3d9e601b6f79a7c53ed213bf6"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "cognitive.store",
@@ -225,6 +225,86 @@
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "none",
       "sourcePathExists": true
+    },
+    {
+      "operation": "admit_episodic_snapshot",
+      "designOperation": "admit_episodic_snapshot",
+      "nativeSymbol": "pub fn admit(",
+      "sourcePath": "codex-rs/hepta-memory/src/episodic_source.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-memory/src/episodic_source_tests.rs::admits_actual_python_unicode_export_with_exact_original_observations",
+        "codex-rs/hepta-memory/src/episodic_source_tests.rs::a_valid_digest_cannot_replace_missing_or_different_source_admission",
+        "codex-rs/hepta-memory/src/episodic_source_tests.rs::provisional_admission_remains_distinct_from_verified_source_admission"
+      ],
+      "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
+      "authority": "independent_original_host_source_admission_required",
+      "sourcePathExists": true,
+      "sourceSemantics": "Admits a bounded canonical snapshot only with independently supplied original-host observations. Digests and serialized provenance do not replace source custody or upgrade provisional facts to verified facts."
+    },
+    {
+      "operation": "revalidate_episodic_source_admission",
+      "designOperation": "revalidate_episodic_source_admission",
+      "nativeSymbol": "pub fn revalidate(",
+      "sourcePath": "codex-rs/hepta-memory/src/episodic_source.rs",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-memory/src/episodic_source_tests.rs::final_source_check_detects_changed_observation_metadata"
+      ],
+      "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
+      "authority": "none",
+      "sourcePathExists": true,
+      "sourceSemantics": "Rechecks the retained verifier against the exact original snapshot and admission. This read linearization check grants no later external-effect or inference authority."
+    },
+    {
+      "operation": "import_episodic_snapshot",
+      "designOperation": "import_episodic_snapshot",
+      "nativeSymbol": "pub async fn import_episodic_snapshot(",
+      "sourcePath": "codex-rs/hepta-memory/src/production_episodic.rs",
+      "mappingClass": "canonical_capability",
+      "delegatedCallees": [
+        {
+          "symbol": "ProductionCognitiveMutationCapability",
+          "path": "codex-rs/hepta-memory/src/production_writer.rs"
+        },
+        {
+          "symbol": "CognitiveStore",
+          "path": "codex-rs/hepta-memory/src/cognitive_store.rs"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-memory/src/production_episodic_tests.rs::committed_import_preserves_replay_and_enforces_recovery_backend",
+        "codex-rs/hepta-memory/src/production_episodic_regression_tests.rs::update_withdraws_dependent_memory_and_preserves_unrelated_source",
+        "codex-rs/hepta-memory/src/production_episodic_regression_tests.rs::source_and_writer_revocation_roll_back_all_native_changes",
+        "codex-rs/hepta-memory/src/production_episodic_settlement_tests.rs::panic_after_native_writes_fences_connections_and_enforces_recovery_backend"
+      ],
+      "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
+      "authority": "existing_live_production_mutation_capability_and_source_admission_required",
+      "sourcePathExists": true,
+      "sourceSemantics": "Imports at most 32 lifetime slots in one native transaction using the retained live writer and authority. Corrections and dependent withdrawals are atomic; exact replay reconciles its receipt without another revision. Retired slots cannot be resurrected. An unsettled transition fences the shared generation and existing pool connections."
+    },
+    {
+      "operation": "revalidate_episodic_receipt",
+      "designOperation": "revalidate_episodic_receipt",
+      "nativeSymbol": "pub async fn revalidate_episodic_receipt(",
+      "sourcePath": "codex-rs/hepta-memory/src/production_episodic_read.rs",
+      "mappingClass": "canonical_capability",
+      "delegatedCallees": [
+        {
+          "symbol": "ProductionCognitiveMutationCapability",
+          "path": "codex-rs/hepta-memory/src/production_writer.rs"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-memory/src/production_episodic_regression_tests.rs::historical_or_incoherent_source_states_cannot_overwrite_native_heads",
+        "codex-rs/hepta-memory/src/production_episodic_regression_tests.rs::changed_source_admission_cannot_reuse_an_old_canonical_binding"
+      ],
+      "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
+      "authority": "none",
+      "sourcePathExists": true,
+      "sourceSemantics": "Checks all active and retired bindings of a retained acknowledged receipt against its original native owner without mutating the cut. It does not authenticate an arbitrary supplied receipt, prove roster completeness, authenticate the external source, or grant final-use authority."
     }
   ],
   "repositoryControlledGaps": [
@@ -293,15 +373,15 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
-      "object": "dbf3f0729e336ed0a4d4ce3ce1ec90eced4f5c91"
+      "object": "e105cc033d50ce30cabc643d4e65418175b8b2c9"
     },
     {
       "path": "codex-rs/hepta-agentd/src/runtime.rs",
-      "object": "b3d9131f5b07c7f3d1f61c82657512985e7033ad"
+      "object": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs",
-      "object": "4ca370fcc2760aa21f9abd3582cbf34532083fe8"
+      "object": "347a3882185e117d150ac6526b1f09174cd66f61"
     },
     {
       "path": "codex-rs/hepta-cognitive-store",
@@ -321,19 +401,27 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
-      "object": "b52e3a1aa275c178a075677f5df9faa832173b41"
+      "object": "5a02a3fc65eb3c80227eb92630808ac9b3c62ff4"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
-      "object": "b04217a0de797501c61262b20b8c52d2bd1b1822"
+      "object": "4c99782149e87b3899baa1c826a350ff9f631819"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
-      "object": "72eaa499826321a2564614706a38d91dff149b72"
+      "object": "de6299899119f748aa78a005052e0e51e2ce1e90"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
-      "object": "b5462745d335c2115144ddc161d242b3205fdc06"
+      "object": "97ee5e63a5e382f515a00515fc1f4fb0380a6384"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/episodic_source.rs",
+      "object": "4589b4d5607d118f822a1d384f1cdd5a599721fc"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/episodic_source_tests.rs",
+      "object": "d94e1b72c5d04998680147100390fc70e2820e2a"
     },
     {
       "path": "codex-rs/hepta-memory/src/lane_c_snapshot.rs",
@@ -341,23 +429,43 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/lane_c_snapshot_tests.rs",
-      "object": "94422ac7f6ac92064608f178d4a6b7879bd8c9ba"
+      "object": "68f023de83eb31c8f32e5e84094d0b7797229920"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_episodic.rs",
+      "object": "a1582151c60aa295e3c3ba701ff14c14b766f5a6"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_episodic_read.rs",
+      "object": "2e18e8ec9efd1c6329462f8bc85122ebfca30942"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_episodic_regression_tests.rs",
+      "object": "d657588ccc28bf1639155fb3fa7f889b27df30dd"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_episodic_settlement_tests.rs",
+      "object": "92385b1b9cddbb3c8960c9d497d6cd2f160a0014"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_episodic_tests.rs",
+      "object": "245dc875742fb5e645859bd1cfe8c370e4189f12"
     },
     {
       "path": "codex-rs/hepta-memory/src/production_writer.rs",
-      "object": "90fe5b7dd422e02587a5a812ea7a8ac5736dda02"
+      "object": "7a042d70fd997b0a5628ed47e943fbf1ef3c274a"
     },
     {
       "path": "codex-rs/hepta-memory/src/shared_experience.rs",
-      "object": "e1dc7dda1084a83a3c7110984568c0be224c297f"
+      "object": "8d30cdf47f2b6ba3da4c707705f01526221e8521"
     },
     {
       "path": "codex-rs/hepta-memory/src/shared_experience_tests.rs",
-      "object": "44519863c30d7ad5067b50a371c932441f302e7a"
+      "object": "301fd1e8f94d29f8cf661cd192be4c737f85fd5b"
     },
     {
       "path": "codex-rs/state/src/sqlite_recovery_tests.rs",
-      "object": "1d7a466d80bb7056ccccd60340bcf33d9eac39ef"
+      "object": "c039a1b56cfbb53ff4d90d0fe1fbd6018f4be370"
     },
     {
       "path": "docs/modules/cognitive.store/TECHNICAL.md",

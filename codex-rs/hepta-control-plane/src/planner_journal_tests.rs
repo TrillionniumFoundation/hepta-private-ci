@@ -294,3 +294,31 @@ fn reopen_rejects_noncanonical_snapshot_and_decision_records() {
         PlannerJournalError::InvalidDecisionRecord
     );
 }
+
+#[test]
+fn idempotent_selection_replay_rechecks_revocation_after_reopen() {
+    let mut journal = PlannerJournalV1::new();
+    let (_, receipt) = snapshot_and_receipt();
+    must(journal.record_decision(&receipt));
+    let selection = digest("original-selection");
+    let selected = must(journal.select_plan(selection, &receipt));
+    assert_eq!(must(journal.select_plan(selection, &receipt)), selected);
+    let revocation = digest("revocation");
+    let revoked = must(journal.revoke(revocation, receipt.receipt_digest()));
+    // Replaying the revocation itself remains idempotent.
+    assert_eq!(
+        must(journal.revoke(revocation, receipt.receipt_digest())),
+        revoked
+    );
+    let before = journal.export_bytes();
+    for mut current in [journal, must(PlannerJournalV1::reopen(&before))] {
+        for identity in [selection, digest("new-selection")] {
+            assert_eq!(
+                current.select_plan(identity, &receipt),
+                Err(PlannerJournalError::RevokedPlan)
+            );
+        }
+        assert_eq!(current.export_bytes(), before);
+        assert_eq!(current.selected_plan_digest(), None);
+    }
+}

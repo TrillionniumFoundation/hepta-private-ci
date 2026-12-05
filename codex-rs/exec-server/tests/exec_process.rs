@@ -33,6 +33,8 @@ use codex_network_proxy::RemoteNetworkProxyConfig;
 #[cfg(unix)]
 use codex_network_proxy::RemoteNetworkProxyLaunchConfig;
 #[cfg(unix)]
+use codex_protocol::config_types::ShellEnvironmentPolicy;
+#[cfg(unix)]
 use codex_protocol::config_types::ShellEnvironmentPolicyInherit;
 use codex_protocol::config_types::WindowsSandboxLevel;
 #[cfg(unix)]
@@ -50,6 +52,8 @@ use codex_protocol::permissions::FileSystemSpecialPath;
 #[cfg(unix)]
 use codex_protocol::permissions::NetworkSandboxPolicy;
 use codex_protocol::protocol::SandboxPolicy;
+#[cfg(unix)]
+use codex_protocol::shell_environment::create_env;
 use codex_utils_path_uri::PathUri;
 use pretty_assertions::assert_eq;
 use tempfile::TempDir;
@@ -717,37 +721,61 @@ async fn remote_process_preserves_empty_workspace_roots() -> Result<()> {
     let file = tmp.path().join("excluded.txt");
     std::fs::write(&file, b"excluded")?;
     let cwd = PathUri::from_host_native_path(tmp.path())?;
-    let policy = FileSystemSandboxPolicy::restricted(vec![FileSystemSandboxEntry {
-        path: FileSystemPath::Special {
-            value: FileSystemSpecialPath::project_roots(/*subpath*/ None),
+    let policy = FileSystemSandboxPolicy::restricted(vec![
+        FileSystemSandboxEntry {
+            path: FileSystemPath::Special {
+                value: FileSystemSpecialPath::Minimal,
+            },
+            access: FileSystemAccessMode::Read,
+            missing_path_behavior: None,
         },
-        access: FileSystemAccessMode::Read,
-        missing_path_behavior: None,
-    }]);
+        FileSystemSandboxEntry {
+            path: FileSystemPath::Special {
+                value: FileSystemSpecialPath::project_roots(/*subpath*/ None),
+            },
+            access: FileSystemAccessMode::Read,
+            missing_path_behavior: None,
+        },
+    ]);
     let mut sandbox = FileSystemSandboxContext::from_permission_profile_with_cwd(
         PermissionProfile::from_runtime_permissions(&policy, NetworkSandboxPolicy::Restricted),
         cwd.clone(),
     );
-    sandbox.workspace_roots.clear();
+    let mut params = ExecParams {
+        process_id: ProcessId::from("proc-nonempty-workspace-roots"),
+        argv: vec!["/bin/cat".to_string(), file.to_string_lossy().into_owned()],
+        cwd,
+        shell_snapshot: None,
+        env_policy: None,
+        // Keep PATH and Bazel runfiles available to the sandbox launcher.
+        env: create_env(
+            &ShellEnvironmentPolicy {
+                ignore_default_excludes: false,
+                ..Default::default()
+            },
+            /*thread_id*/ None,
+        ),
+        tty: false,
+        pipe_stdin: false,
+        arg0: None,
+        sandbox: Some(sandbox.clone()),
+        enforce_managed_network: false,
+        managed_network: None,
+        network_proxy: None,
+    };
 
-    let session = context
-        .backend
-        .start(ExecParams {
-            process_id: ProcessId::from("proc-empty-workspace-roots"),
-            argv: vec!["/bin/cat".to_string(), file.to_string_lossy().into_owned()],
-            cwd,
-            shell_snapshot: None,
-            env_policy: None,
-            env: HashMap::new(),
-            tty: false,
-            pipe_stdin: false,
-            arg0: None,
-            sandbox: Some(sandbox),
-            enforce_managed_network: false,
-            managed_network: None,
-            network_proxy: None,
-        })
-        .await?;
+    // Verify the same command can run and read the file before removing its workspace access.
+    let session = context.backend.start(params.clone()).await?;
+    let output = collect_process_output_from_events(session.process).await?;
+    assert_eq!(
+        output,
+        ("excluded".to_string(), String::new(), Some(0), true)
+    );
+
+    sandbox.workspace_roots.clear();
+    params.process_id = ProcessId::from("proc-empty-workspace-roots");
+    params.sandbox = Some(sandbox);
+    let session = context.backend.start(params).await?;
     let (stdout, _stderr, exit_code, closed) =
         collect_process_output_from_events(session.process).await?;
 

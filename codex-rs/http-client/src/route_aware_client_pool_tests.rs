@@ -687,7 +687,10 @@ async fn disabled_pool_logging_does_not_expose_request_or_response_data() {
         "failure-password-secret-value",
         "failure-query-secret-value",
     ] {
-        assert!(!logs.contains(secret), "logs exposed {secret}:\n{logs}");
+        assert!(
+            !logs.contains(secret),
+            "captured logs contained sensitive test data"
+        );
     }
 }
 

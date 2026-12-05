@@ -342,6 +342,7 @@ fi
 # Bazel's default 800 remote jobs can exhaust native threads on a hosted Mac
 # during release-build cache lookups as well as before a full test run.
 if [[ "${RUNNER_OS:-}" == "macOS" && -n "${BUILDBUDDY_API_KEY:-}" &&
+      ( "${GITHUB_ACTIONS:-}" != "true" || "${CODEX_BAZEL_CI_RUNNER_EXECUTION:-}" != "true" ) &&
       ( "${bazel_args[0]}" == "build" ||
         ( "${bazel_args[0]}" == "test" && " ${bazel_targets[*]} " == *" //... "* ) ) ]]; then
   has_jobs_override=0
@@ -455,7 +456,11 @@ trap 'rm -f "$bazel_console_log"' EXIT
 bazel_run_args=(
   "${bazel_args[@]}"
 )
-if [[ -n "${BUILDBUDDY_API_KEY:-}" ]]; then
+if [[ "${GITHUB_ACTIONS:-}" == "true" &&
+      ( "${RUNNER_OS:-}" == "Linux" || "${RUNNER_OS:-}" == "macOS" ) &&
+      "${CODEX_BAZEL_CI_RUNNER_EXECUTION:-}" == "true" ]]; then
+  echo "Using the POSIX CI runner for Bazel actions; authenticated cache use is unchanged."
+elif [[ -n "${BUILDBUDDY_API_KEY:-}" ]]; then
   echo "BuildBuddy API key is available; using remote Bazel configuration."
 else
   echo "BuildBuddy API key is not available; using local Bazel configuration."

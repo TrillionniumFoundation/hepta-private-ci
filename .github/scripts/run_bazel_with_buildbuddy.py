@@ -114,12 +114,21 @@ def uses_remote_execution(args: Sequence[str]) -> bool:
     return any(arg in REMOTE_EXECUTION_CONFIGS for arg in args[:separator_idx])
 
 
+def uses_ci_runner_execution(env: Mapping[str, str]) -> bool:
+    """Use the existing POSIX CI runner without changing cache authentication."""
+    return (
+        env.get("GITHUB_ACTIONS") == "true"
+        and env.get("RUNNER_OS") in {"Linux", "macOS"}
+        and env.get("CODEX_BAZEL_CI_RUNNER_EXECUTION") == "true"
+    )
+
+
 def remote_config(args: Sequence[str], env: Mapping[str, str]) -> str | None:
     if not env.get("BUILDBUDDY_API_KEY"):
         return None
 
     config = OPENAI_REMOTE_CONFIG if uses_openai_host(env) else GENERIC_REMOTE_CONFIG
-    if uses_remote_execution(args):
+    if uses_remote_execution(args) and not uses_ci_runner_execution(env):
         config += "-rbe"
     return config
 
@@ -287,6 +296,20 @@ def bazel_args_with_remote_config(
     except ValueError:
         separator_idx = len(configured_args)
 
+    platform_args = []
+    ci_configuration_args = configured_args[:separator_idx]
+    if (
+        env.get("RUNNER_OS") == "Linux"
+        and uses_ci_runner_execution(env)
+        and option_contains_value(ci_configuration_args, "--config", "ci-linux")
+        and not option_contains_value(
+            ci_configuration_args, "--extra_execution_platforms", "//:rbe"
+        )
+    ):
+        # The Linux CI target uses clang and GNU constraints from this platform.
+        # Register its toolchains without starting the remote executor.
+        platform_args.append("--extra_execution_platforms=//:rbe")
+
     cache_args = [
         f"{option_prefix}{env[env_name]}"
         for env_name, option_prefix in (
@@ -300,6 +323,7 @@ def bazel_args_with_remote_config(
     ]
     return [
         *configured_args[:separator_idx],
+        *platform_args,
         *cache_args,
         *configured_args[separator_idx:],
     ]

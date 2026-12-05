@@ -58,6 +58,22 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
           "symbol": "missing_resource_axis_is_unavailable_not_zero_cost"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_boundary_tests.rs",
+          "symbol": "raw_candidate_bounds_precede_duplicate_normalization"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_boundary_tests.rs",
+          "symbol": "abstention_cannot_hide_an_effect_payload"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_boundary_tests.rs",
+          "symbol": "owner_age_is_rechecked_at_prepare_finalize_and_grant_boundaries"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_boundary_tests.rs",
+          "symbol": "clock_rollback_rejects_at_every_planning_boundary"
         }
       ],
       "designOperation": "prepare_plan",
@@ -82,6 +98,14 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
           "symbol": "tampered_ndu_binding_is_rejected"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_boundary_tests.rs",
+          "symbol": "oversized_ndu_projection_rejects_before_duplicate_normalization"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_boundary_tests.rs",
+          "symbol": "evaluated_and_rejected_projections_share_one_capacity_bound"
         }
       ],
       "designOperation": "bind_ndu_plan_evaluation_v1",
@@ -116,6 +140,14 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
           "symbol": "evaluation_policy_is_frozen_before_ndu_evaluation"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_boundary_tests.rs",
+          "symbol": "owner_age_is_rechecked_at_prepare_finalize_and_grant_boundaries"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_boundary_tests.rs",
+          "symbol": "clock_rollback_rejects_at_every_planning_boundary"
         }
       ],
       "designOperation": "finalize_plan",
@@ -155,6 +187,14 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
           "symbol": "grant_request_revalidates_snapshot_masks_and_digest"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_boundary_tests.rs",
+          "symbol": "owner_age_is_rechecked_at_prepare_finalize_and_grant_boundaries"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_boundary_tests.rs",
+          "symbol": "clock_rollback_rejects_at_every_planning_boundary"
         }
       ],
       "designOperation": "request_execution_grants",
@@ -188,6 +228,10 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
           "symbol": "revocation_clears_selection_and_prevents_reselection"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+          "symbol": "idempotent_selection_replay_rechecks_revocation_after_reopen"
         }
       ],
       "designOperation": "PlannerJournalV1",
@@ -240,8 +284,8 @@
     "implementedOperationMappingComplete": true
   },
   "sourceBase": {
-    "commit": "8914a46dfc5984532f03dd2d559bf547ca4f1e69",
-    "tree": "1bd6444d2d980a9fdf06358dbee973b34722f0e1"
+    "commit": "ac88bdf8195530f76f41dc74fb7d81cf73be1169",
+    "tree": "844c27767a7ce4d5c475f26b376811a6d7a42399"
   },
   "repositoryControlledGaps": [
     "Bind every operation to an authenticated consumer callsite and owner store.",

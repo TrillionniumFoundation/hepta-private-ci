@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -14,6 +15,8 @@ from typing import Any
 REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
 REMOTE_URL = f"https://github.com/{REPOSITORY}.git"
 SCHEMA = "hepta.branch-retirement.v1"
+DEFAULT_MAX_BRANCHES = 10000
+MAX_BRANCHES = 100000
 
 
 class RefSafetyError(RuntimeError):
@@ -45,14 +48,63 @@ def ancestor(root: Path, older: str, newer: str) -> bool:
     return result.returncode == 0
 
 
-def remote_heads(root: Path) -> dict[str, str]:
+def branch_limit(value: int) -> int:
+    if type(value) is not int or not 1 <= value <= MAX_BRANCHES:
+        raise RefSafetyError(f"Branch limit must be between 1 and {MAX_BRANCHES}")
+    return value
+
+
+def unique_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise RefSafetyError("Duplicate JSON key")
+    return result
+
+
+def protected_manifest(
+    root: Path, path: Path | None, max_branches: int,
+) -> tuple[dict[str, str], bytes | None]:
+    if path is None:
+        return {}, None
+    with path.open("rb") as stream:
+        raw = stream.read(32 * 1024 * 1024 + 1)
+    if len(raw) > 32 * 1024 * 1024:
+        raise RefSafetyError("Protected manifest exceeds 32 MiB")
+    document = json.loads(raw, object_pairs_hook=unique_keys)
+    if (not isinstance(document, dict)
+            or document.get("schema") != "hepta.protected-refs.v1"
+            or document.get("repository") != REPOSITORY):
+        raise RefSafetyError("Wrong protected manifest schema or repository")
+    branches = document.get("branches")
+    if not isinstance(branches, dict) or len(branches) > max_branches:
+        raise RefSafetyError("Invalid protected branch inventory")
+    for name, sha in branches.items():
+        if (not name or name.startswith("refs/")
+                or git(root, "check-ref-format", f"refs/heads/{name}", check=False).returncode
+                or not isinstance(sha, str) or re.fullmatch(r"[0-9a-f]{40}", sha) is None):
+            raise RefSafetyError("Invalid protected branch name or snapshot SHA")
+    return branches, raw
+
+
+def disposition(name: str, default: str, included: bool, protected: dict[str, str]) -> str:
+    if name == "main":
+        return "keep_main"
+    if name in protected:
+        return "keep_protected"
+    if name == default:
+        return "keep_default"
+    return "eligible_merged" if included else "keep_unmerged"
+
+
+def remote_heads(root: Path, max_branches: int = DEFAULT_MAX_BRANCHES) -> dict[str, str]:
+    branch_limit(max_branches)
     result: dict[str, str] = {}
     for line in git(root, "ls-remote", "--heads", "origin").stdout.splitlines():
         sha, ref = line.split("\t", 1)
         if not ref.startswith("refs/heads/") or len(sha) != 40:
             raise RefSafetyError("Unexpected remote ref encoding")
         result[ref.removeprefix("refs/heads/")] = sha
-    if "main" not in result or len(result) > 1000:
+    if "main" not in result or len(result) > max_branches:
         raise RefSafetyError("Missing main or excessive branch count")
     return result
 
@@ -68,10 +120,15 @@ def fetch_heads(root: Path) -> None:
     git(root, "fetch", "--no-tags", "origin", "+refs/heads/*:refs/remotes/origin/*")
 
 
-def plan_retirement(root: Path, output: Path) -> dict[str, Any]:
+def plan_retirement(
+    root: Path, output: Path, *, protected_refs: Path | None = None,
+    max_branches: int = DEFAULT_MAX_BRANCHES,
+) -> dict[str, Any]:
+    branch_limit(max_branches)
+    protected, raw_manifest = protected_manifest(root, protected_refs, max_branches)
     output.mkdir(parents=True, exist_ok=False)
     fetch_heads(root)
-    heads = remote_heads(root)
+    heads = remote_heads(root, max_branches)
     default = remote_default(root)
     rows = []
     for name, sha in sorted(heads.items()):
@@ -84,13 +141,11 @@ def plan_retirement(root: Path, output: Path) -> dict[str, Any]:
             "branch": name, "sha": sha,
             "tree": git(root, "rev-parse", f"{sha}^{{tree}}").stdout.strip(),
             "ancestorOfMain": included,
-            "disposition": "keep_main" if name == "main" else (
-                "keep_default" if name == default else (
-                    "eligible_merged" if included else "keep_unmerged"
-                )
-            ),
+            "disposition": disposition(name, default, included, protected),
         }
-        if not included:
+        if not included and name in protected:
+            row["mergePreviewSkippedReason"] = "protected_by_manifest"
+        elif not included:
             bases = git(root, "merge-base", "--all", heads["main"], sha, check=False)
             if bases.returncode not in (0, 1):
                 raise RefSafetyError("Cannot compute merge bases")
@@ -105,7 +160,7 @@ def plan_retirement(root: Path, output: Path) -> dict[str, Any]:
                 row["mergePreviewClean"] = preview.returncode == 0
                 row["mergePreview"] = preview.stdout
         rows.append(row)
-    if remote_heads(root) != heads or remote_default(root) != default:
+    if remote_heads(root, max_branches) != heads or remote_default(root) != default:
         raise RefSafetyError("Remote changed before backup; no cleanup authorized")
     bundle = output / "all-branches.bundle"
     git(root, "bundle", "create", str(bundle.resolve()), "--all")
@@ -117,7 +172,13 @@ def plan_retirement(root: Path, output: Path) -> dict[str, Any]:
     for name, sha in heads.items():
         if bundled.get(f"refs/remotes/origin/{name}") != sha:
             raise RefSafetyError("Backup does not contain every frozen branch")
+    if raw_manifest is not None:
+        (output / "protected-refs.json").write_bytes(raw_manifest)
     plan = {
+        "maxBranches": max_branches,
+        "protectedRefsSha256": (
+            hashlib.sha256(raw_manifest).hexdigest() if raw_manifest is not None else None
+        ),
         "schema": SCHEMA, "repository": REPOSITORY,
         "remoteUrl": git(root, "remote", "get-url", "origin").stdout.strip(),
         "main": heads["main"], "defaultBranch": default, "branches": rows,
@@ -132,11 +193,27 @@ def plan_retirement(root: Path, output: Path) -> dict[str, Any]:
     return plan
 
 
-def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dict[str, Any]:
+def apply_retirement(
+    root: Path, output: Path, expected_plan_sha256: str, *,
+    protected_refs: Path | None = None, max_branches: int | None = None,
+) -> dict[str, Any]:
     path = output / "plan.json"
     if sha256(path) != expected_plan_sha256:
         raise RefSafetyError("Plan digest mismatch")
-    plan = json.loads(path.read_text())
+    plan = json.loads(path.read_text(), object_pairs_hook=unique_keys)
+    frozen_limit = branch_limit(plan.get("maxBranches", DEFAULT_MAX_BRANCHES))
+    if max_branches is not None and branch_limit(max_branches) != frozen_limit:
+        raise RefSafetyError("Branch limit differs from frozen plan")
+    max_branches = frozen_limit
+    protected, raw_manifest = protected_manifest(root, protected_refs, max_branches)
+    manifest_digest = hashlib.sha256(raw_manifest).hexdigest() if raw_manifest is not None else None
+    if manifest_digest != plan.get("protectedRefsSha256"):
+        raise RefSafetyError("Protected manifest missing or changed")
+    if manifest_digest is not None and sha256(output / "protected-refs.json") != manifest_digest:
+        raise RefSafetyError("Frozen protected manifest changed")
+    if (len(plan["branches"]) > max_branches
+            or len({row["branch"] for row in plan["branches"]}) != len(plan["branches"])):
+        raise RefSafetyError("Invalid frozen branch inventory")
     bundle = output / "all-branches.bundle"
     if plan.get("schema") != SCHEMA or plan.get("repository") != REPOSITORY:
         raise RefSafetyError("Wrong plan schema or repository")
@@ -146,7 +223,7 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
         raise RefSafetyError("Remote changed after planning")
     git(root, "bundle", "verify", str(bundle.resolve()))
     fetch_heads(root)
-    current = remote_heads(root)
+    current = remote_heads(root, max_branches)
     default = remote_default(root)
     if not ancestor(root, plan["main"], current["main"]):
         raise RefSafetyError("Main history was replaced; abort all deletions")
@@ -154,7 +231,13 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
     skipped = []
     for row in plan["branches"]:
         name, sha = row["branch"], row["sha"]
-        if name in ("main", default):
+        included = ancestor(root, sha, plan["main"])
+        if (row["ancestorOfMain"] is not included
+                or row["disposition"] != disposition(name, plan["defaultBranch"], included, protected)):
+            raise RefSafetyError("Frozen branch disposition changed")
+        if name in protected:
+            skipped.append({"branch": name, "reason": "protected_by_manifest"})
+        elif name in ("main", default):
             skipped.append({"branch": name, "reason": "main_or_live_default"})
         elif row["disposition"] != "eligible_merged":
             skipped.append({"branch": name, "reason": "not_approved_in_frozen_plan"})
@@ -167,6 +250,7 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
     receipt: dict[str, Any] = {
         "schema": "hepta.branch-retirement-receipt.v1", "planSha256": expected_plan_sha256,
         "main": current["main"], "defaultBranch": default,
+        "protectedRefsSha256": manifest_digest, "maxBranches": max_branches,
         "requestedDeletions": [name for name, _ in deletions], "skipped": skipped,
         "branchesDeleted": [], "sourceChangesMade": False, "singleMainRefVerified": False,
     }
@@ -177,14 +261,17 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
         result = git(root, *args, check=False)
         receipt["pushExitCode"] = result.returncode
         receipt["pushOutput"] = result.stdout + result.stderr
-        after = remote_heads(root)
+        after = remote_heads(root, max_branches)
         receipt["branchesDeleted"] = [name for name, _ in deletions if name not in after]
         if result.returncode:
             receipt["error"] = "Atomic deletion rejected; no permissions or protection bypass attempted"
     else:
         after = current
     receipt["remainingHeads"] = after
-    receipt["singleMainRefVerified"] = list(after) == ["main"] and remote_default(root) == "main"
+    live_default = remote_default(root)
+    receipt["singleMainRefVerified"] = list(after) == ["main"] and live_default == "main"
+    kept = {"main"} | {row["branch"] for row in plan["branches"] if row["branch"] in protected}
+    receipt["mainAndProtectedRefsVerified"] = set(after) == kept and live_default == "main"
     (output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     if receipt.get("error"):
         raise RefSafetyError(receipt["error"])
@@ -197,11 +284,16 @@ def main() -> int:
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--expected-plan-sha256")
+    parser.add_argument("--protected-refs", type=Path, help="Reviewed protected-ref JSON manifest")
+    parser.add_argument("--max-branches", type=int, help="Plan cap (default 10000, at most 100000); frozen for apply")
     args = parser.parse_args()
     if git(args.root, "remote", "get-url", "origin").stdout.strip() not in (REMOTE_URL, REMOTE_URL.removesuffix(".git")):
         raise RefSafetyError("CLI is restricted to the user-selected repository")
     if args.action == "plan":
-        result = plan_retirement(args.root, args.output)
+        result = plan_retirement(
+            args.root, args.output, protected_refs=args.protected_refs,
+            max_branches=DEFAULT_MAX_BRANCHES if args.max_branches is None else args.max_branches,
+        )
         print(json.dumps({"branches": len(result["branches"]), "main": result["main"]}))
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as stream:
@@ -209,7 +301,10 @@ def main() -> int:
     else:
         if not args.expected_plan_sha256:
             raise RefSafetyError("An independently retained plan digest is required")
-        result = apply_retirement(args.root, args.output, args.expected_plan_sha256)
+        result = apply_retirement(
+            args.root, args.output, args.expected_plan_sha256,
+            protected_refs=args.protected_refs, max_branches=args.max_branches,
+        )
         print(json.dumps(result))
     return 0
 
