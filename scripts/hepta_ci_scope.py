@@ -143,7 +143,7 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
                 "codex-rs/hepta-matrixd/",
                 "codex-rs/hepta-matrix-store/",
                 "codex-rs/hepta-agentd/",
-                "codex-rs/queue-extension/",
+                "codex-rs/ext/queue/",
                 "codex-rs/app-server-client/",
                 "codex-rs/app-server-protocol/",
                 "codex-rs/core/",

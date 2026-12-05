@@ -131,7 +131,7 @@ class RequiredGateTests(unittest.TestCase):
             "codex-rs/hepta-matrixd/src/chat.rs",
             "codex-rs/hepta-matrix-store/src/dispatch.rs",
             "codex-rs/hepta-agentd/src/client.rs",
-            "codex-rs/queue-extension/src/lib.rs",
+            "codex-rs/ext/queue/src/lib.rs",
             "codex-rs/app-server-client/src/lib.rs",
             "codex-rs/app-server-protocol/src/lib.rs",
             "codex-rs/core/src/codex.rs",
