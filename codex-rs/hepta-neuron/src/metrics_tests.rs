@@ -1,6 +1,11 @@
 use super::*;
 
+use pretty_assertions::assert_eq;
 use std::fs::OpenOptions;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
+use std::io::Write;
 use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
@@ -79,6 +84,101 @@ fn group_commit_and_reopen_preserve_sequence_chain() {
             .final_sequence,
         3
     );
+}
+
+#[test]
+fn initialization_rewinds_an_empty_file_with_a_nonzero_cursor() {
+    let fixture = Fixture::new();
+    let mut file = fixture.file();
+    file.seek(SeekFrom::Start(HEADER_LEN as u64))
+        .expect("position an empty file away from its beginning");
+    let mut writer = NeuronMetricsGroupCommitWriterV1::open(file, scope(), generation())
+        .expect("initialize the empty ledger");
+    let metric = event(5);
+    let committed = writer
+        .append_group(std::slice::from_ref(&metric))
+        .expect("commit to the initialized ledger");
+    drop(writer);
+
+    let reopened = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+        .expect("reopen the acknowledged ledger");
+    assert_eq!(reopened.recorded_sequence(), committed.final_sequence);
+    assert!(reopened.contains_committed_plan(metric.plan_digest));
+}
+
+#[test]
+fn append_restores_the_end_after_a_shared_handle_reads_the_header() {
+    let fixture = Fixture::new();
+    let file = fixture.file();
+    let mut observer = file.try_clone().expect("retain a readback handle");
+    let mut writer = NeuronMetricsGroupCommitWriterV1::open(file, scope(), generation())
+        .expect("initialize the ledger");
+    let first = event(5);
+    let second = event(6);
+    writer
+        .append_group(std::slice::from_ref(&first))
+        .expect("commit the first record");
+    observer.seek(SeekFrom::Start(0)).expect("read the header");
+    observer
+        .read_exact(&mut [0_u8; HEADER_LEN])
+        .expect("observe without changing any ledger bytes");
+    let committed = writer
+        .append_group(std::slice::from_ref(&second))
+        .expect("commit after the readback");
+    drop(writer);
+    drop(observer);
+
+    let reopened = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+        .expect("every acknowledged record must remain recoverable");
+    assert_eq!(reopened.recorded_sequence(), committed.final_sequence);
+    assert!(reopened.contains_committed_plan(first.plan_digest));
+    assert!(reopened.contains_committed_plan(second.plan_digest));
+}
+
+#[test]
+fn concurrent_clone_seeks_cannot_redirect_commits_or_recovery() {
+    const RECORDS: u8 = 128;
+    let fixture = Fixture::new();
+    let file = fixture.file();
+    let mut observer = file.try_clone().expect("retain the observer");
+    let recovery = file.try_clone().expect("retain the recovery handle");
+    let mut writer = NeuronMetricsGroupCommitWriterV1::open(file, scope(), generation())
+        .expect("initialize the ledger");
+    let reopened = std::thread::scope(|threads| {
+        let (stop, stopping) = std::sync::mpsc::channel::<()>();
+        let (ready, started) = std::sync::mpsc::channel();
+        let observer = threads.spawn(move || -> std::io::Result<u64> {
+            observer.seek(SeekFrom::Start(0))?;
+            ready.send(()).expect("publish the first observer seek");
+            let mut seeks = 1;
+            while matches!(
+                stopping.try_recv(),
+                Err(std::sync::mpsc::TryRecvError::Empty)
+            ) {
+                observer.seek(SeekFrom::Start(0))?;
+                seeks += 1;
+                std::thread::yield_now();
+            }
+            Ok(seeks)
+        });
+        started.recv().expect("wait for the real observer");
+        let result = (|| {
+            for value in 1..=RECORDS {
+                writer.append_group(&[event(value)])?;
+            }
+            drop(writer);
+            NeuronMetricsGroupCommitWriterV1::open(recovery, scope(), generation())
+        })();
+        // Dropping this sender also stops the observer if an assertion unwinds.
+        drop(stop);
+        let seeks = observer.join().expect("join observer").expect("seek");
+        assert!(seeks > 0);
+        result.expect("acknowledged records must survive concurrent cursor movement")
+    });
+    assert_eq!(reopened.recorded_sequence(), u64::from(RECORDS));
+    for value in 1..=RECORDS {
+        assert!(reopened.contains_committed_plan(event(value).plan_digest));
+    }
 }
 
 #[test]

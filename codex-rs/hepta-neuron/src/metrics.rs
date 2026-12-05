@@ -2,19 +2,19 @@
 //!
 //! File locks fence cooperating writers. A digest chain detects damaged complete
 //! records, and only a physically incomplete trailing frame may be truncated.
+//! Explicit offsets keep cloned-handle cursor changes from redirecting ledger I/O.
 //! This is not an external anti-rollback oracle or a production release gate.
 
 use std::collections::BTreeMap;
 use std::fmt;
 use std::fs::File;
 use std::fs::TryLockError;
-use std::io::Read;
-use std::io::Seek;
-use std::io::SeekFrom;
-use std::io::Write;
 
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
+
+#[path = "metrics_io.rs"]
+mod file_io;
 
 const MAGIC: &[u8; 8] = b"HNMTV001";
 const HEADER_LEN: usize = 48;
@@ -147,7 +147,7 @@ pub struct NeuronMetricsGroupCommitWriterV1 {
 
 impl NeuronMetricsGroupCommitWriterV1 {
     pub fn open(
-        mut file: File,
+        file: File,
         scope_digest: Digest32,
         generation: Generation,
     ) -> Result<Self, NeuronMetricsErrorV1> {
@@ -173,7 +173,7 @@ impl NeuronMetricsGroupCommitWriterV1 {
             header.extend_from_slice(MAGIC);
             header.extend_from_slice(scope_digest.as_array());
             header.extend_from_slice(&generation.get().to_be_bytes());
-            file.write_all(&header)?;
+            file_io::write_all_at(&file, &header, /*offset*/ 0)?;
             file.sync_data()?;
             return Ok(Self {
                 file,
@@ -188,12 +188,9 @@ impl NeuronMetricsGroupCommitWriterV1 {
             });
         }
 
-        file.seek(SeekFrom::Start(0))?;
-        let mut data = Vec::with_capacity(size);
-        (&mut file)
-            .take((MAX_LEDGER_BYTES + 1) as u64)
-            .read_to_end(&mut data)?;
-        if data.len() != size
+        let mut data = vec![0; size];
+        file_io::read_exact_at(&file, &mut data, /*offset*/ 0)?;
+        if file.metadata()?.len() != size as u64
             || size < HEADER_LEN
             || &data[..8] != MAGIC
             || &data[8..40] != scope_digest.as_array()
@@ -277,7 +274,6 @@ impl NeuronMetricsGroupCommitWriterV1 {
             file.set_len(offset as u64)?;
             file.sync_data()?;
         }
-        file.seek(SeekFrom::End(0))?;
         Ok(Self {
             file,
             scope_digest,
@@ -385,7 +381,7 @@ impl NeuronMetricsGroupCommitWriterV1 {
             if self.file.metadata()?.len() != self.length as u64 {
                 return Err(std::io::Error::other("metrics length drift"));
             }
-            self.file.write_all(&buffer)?;
+            file_io::write_all_at(&self.file, &buffer, self.length as u64)?;
             self.file.sync_data()
         })();
         if result.is_err() {
