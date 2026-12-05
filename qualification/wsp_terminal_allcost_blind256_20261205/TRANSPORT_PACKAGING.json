@@ -1,0 +1,17 @@
+{
+  "changes": [
+    {
+      "original": "PREPARE_PAYLOAD.private.json",
+      "stored_record": "verbatim/PREPARE_PAYLOAD.private.json.gz",
+      "unchanged_original_sha256": "6cf710b11a3e14583d3b7c1ad340e4b7cd3b048ca155748a019442deff9b49b9"
+    },
+    {
+      "original": "PREPARE_REQUEST.private.json",
+      "stored_record": "verbatim/PREPARE_REQUEST.private.json.gz",
+      "unchanged_original_sha256": "44a788b365f7cf22777f3e8debbad850912fa2738a0413b88c417e3d2c2e092f"
+    }
+  ],
+  "new_evaluations": 0,
+  "reason": "The immutable requests embed base64 archive strings which the existing repository spelling check interprets as words. Preserve both complete requests losslessly instead of changing the original bytes or repository spelling policy.",
+  "scientific_bytes_changed": 0
+}

@@ -1,0 +1,127 @@
+--- joint_finite_blind_audit.py
++++ terminal_allcost_blind_audit.py
+@@ -21,23 +21,24 @@
+ ROOT = Path(sys.argv[1]).resolve()
+ RAW_CALLS = '--raw-calls' in sys.argv[2:]
+ OUTPUT = ROOT / ('RAW_CALL_AUDIT_RESULT.json' if RAW_CALLS else 'RESULT_AUDIT.json')
+-LABELS = ('joint_q91', 'linear_q79', 'joint_fista', 'joint_adam')
++LABELS = ('terminal_q61', 'joint_q91', 'terminal_fista', 'terminal_adam')
+ DOMAINS = ('iid', 'ood')
+ OBJECTIVES = ('linear', 'ndu')
+ ANCHOR = '608e4f54ebf89d85f9778a26034144c6c7cc3f5f8e0b988cbcd9a5ac57dcb937'
+ REFERENCE = '776d8403bf00e8ed36c9b9d64a4826818e8f37c455b6f364b40ecdc87edcb6b7'
+-PINS = {
+-    'EXECUTION_PLAN.json': 'e17d22402db88cdf2e41a0599cab9b1550995c28513a41a3d0f27123224bfcac',
+-    'readback/EVIDENCE_MANIFEST.json': '4f90e8417ce9ee14c12f3f1af8e5ea73104541441ac8428981f6757145cdb343',
+-    'draw/SCHEDULES.json': '85065838ac5de3b9f122e2a0b7975aab9248030c896079eda6a84758537f5f47',
+-    'draw/RESULT.json': '530891a4f5aa537a2cd41ae512cc28734c0551a9f662308799ae3458a3505eb2',
+-    'draw/ENTROPY.jsonl': '13d859183d8d53ad7e4efc73a556d9038720b6d28a6f087ab49e92619e1d5c9b',
+-}
+-RESULT_SHA = '533870bdc0347ed6b04647bd543071a278fc06d447bd37b4f2e8699fc1f07ce8'
++AUDIT_SPEC_RAW = (ROOT / 'AUDIT_INPUT_PINS.json').read_bytes()
++AUDIT_SPEC = json.loads(AUDIT_SPEC_RAW)
++PINS = AUDIT_SPEC['pins']
++assert set(PINS) == {'EXECUTION_PLAN.json', 'readback/EVIDENCE_MANIFEST.json',
++    'draw/SCHEDULES.json', 'draw/RESULT.json', 'draw/ENTROPY.jsonl'}
++assert PINS['EXECUTION_PLAN.json'] == 'e4a51531cb67c0e69f87412b1c222ce22be72233dd67ab5f0acd83170d8fb208'
++assert PINS['draw/SCHEDULES.json'] == '7c75b2800ee91837c7d78372b77559981f301ffa71a29883173e28973c346555'
++assert PINS['draw/RESULT.json'] == 'ea1ff5c49cdc787df638db545d6d89d42fae64db66cf329c533363cf71549363'
++RESULT_SHA = AUDIT_SPEC['result']['sha256']
+ PROFILES = {
+     'feature': ('hepta.fit53-train64-feature-reader.v1', '052673d78d67935a838974e5716b99763188de4f244746ad9a9d17fa4d2ebeb1'),
+     'linear': ('hepta.joint-renewal.fit53-fixed-reference-policy-delta-guard.v1', '67213cb881d05ba45abe67b4384d359c095f91f305aed69e54e414d873dba24b'),
+-    'ndu': ('hepta.joint-renewal.fit53-fixed-reference-cost-only-ndu-guard.v1', '6fcf62b29e6d1e45a95af1aa83b261af86c12f76e78d83b472de6e06e14d6a6d'),
++    'ndu': ('hepta.joint-renewal.fit53-fixed-reference-all-cost-ndu-guard.v1', 'ac06fce76ce312dbd470ad5b27c85018862479819ad975f55251794ba5b489fa'),
+ }
+ COUNTS = Counter()
+ READS = {}
+@@ -105,13 +106,13 @@
+     manifest = json.loads((ROOT / 'readback/EVIDENCE_MANIFEST.json').read_bytes())
+     files = {e['path']: e for e in manifest['files']}
+     check(len(files) == len(manifest['files']) == 5762, 'complete_unique_manifest')
+-    check(sum(e['bytes'] for e in files.values()) == 751392343, 'all_evaluation_bytes')
+-    check(result['evidence_bytes_before_result'] + len((ROOT / result_path).read_bytes()) == 751392343, 'result_size_accounted')
++    check(sum(e['bytes'] for e in files.values()) == AUDIT_SPEC['evaluation_bytes'] <= 2*1024**3, 'all_evaluation_bytes')
++    check(result['evidence_bytes_before_result'] + len((ROOT / result_path).read_bytes()) == AUDIT_SPEC['evaluation_bytes'], 'result_size_accounted')
+     check(result['status'] == 'COMPLETE_ALL_FIXED_CANDIDATES_AND_WORLDS' and result['inputs_unchanged'], 'complete_result')
+     check(result['candidate_selection'] is False and result['new_draws'] == result['optimizer_calls'] == 0, 'no_post_draw_adaptation')
+     check((result['feature_calls'], result['policy_calls'], result['ndu_calls']) == (128, 512, 512), 'all_fixed_call_counts')
+     check(result['plan_sha256'] == PINS['EXECUTION_PLAN.json'] and result['schedules_sha256'] == PINS['draw/SCHEDULES.json'], 'result_bindings')
+-    check(plan['excluded_count'] == 17396 and len(plan['excluded_schedule13']) == 17396, 'known_history_scope')
++    check(plan['excluded_count'] == 17652 and len(plan['excluded_schedule13']) == 17652, 'known_history_scope')
+     check(list(plan['model_order']) == list(LABELS), 'fixed_model_order')
+     check(len(result['worlds']) == len(schedules) == 256, 'complete_worlds')
+     check([(w['domain'], w['ordinal']) for w in result['worlds']] == [(d, i) for d in DOMAINS for i in range(128)], 'fixed_world_order')
+@@ -145,20 +146,27 @@
+                     for k in indie:
+                         if k != 'root_gain_exact':
+                             check(indie[k] == native[k], 'independent_ndu_native_identity')
+-                    sign_counts(native['all_augmented_states'], entry['states'])
++                    sign_counts(native['all_comparison_knots'], entry['states'])
++                    sign_counts(native['evaluation_query_diagnostics'], entry['evaluation_queries'])
+                     sign_counts(native['zero_cost_states'], w['states'])
+-                    check(entry['negative_states'] == native['all_augmented_states']['strict_negative'] and entry['unresolved_states'] == native['all_augmented_states']['unresolved'], 'ndu_sign_counts')
+-                    check(native['augmented_states'] == entry['states'] and native['all_legal_states_seeded_at_cost_zero'] and native['complete_native_state_cost_closure'], 'complete_cost_closure')
++                    check(entry['negative_states'] == native['all_comparison_knots']['strict_negative'] and entry['unresolved_states'] == native['all_comparison_knots']['unresolved'], 'ndu_sign_counts')
++                    check(native['comparison_knots'] == entry['states'] and native['native_states'] == entry['native_states'] == w['states']
++                          and native['evaluation_queries'] == entry['evaluation_queries'], 'all_cost_domain_counts')
++                    check(native['complete_fixed_policy_suffixes'] and native['continuous_nonnegative_cost_extension']
++                          and native['cost_at_or_above_2S_merged'] and native['comparison_interval_raw'] == [0,2**33], 'all_real_cost_extension')
++                    check(native['extra_cost_changes_policy_features'] is False and native['extra_cost_changes_legality_or_law'] is False
++                          and native['native_charges_feature_preserved'] is True and native['strict_gain_at_every_cost_claimed'] is False, 'cost_scope')
++                    check(native['accepted'] == native['all_native_states_all_nonnegative_costs_proved'], 'native_all_cost_guard')
+                 check(entry['all_state_retention'] == (native['accepted'] and entry['negative_states'] == entry['unresolved_states'] == 0), 'retention_predicate')
+     stats = result['statistics']
+     constants = stats['constants']
+     root = F(176776696, 10**9)
+     check(root * root > F(8, 256) and sum(F(8**k, math.factorial(k)) for k in range(24)) > 1120, 'exact_hoeffding_upper_bounds')
+     check(constants['simultaneous_intervals'] == 28 and F(constants['familywise_alpha']) == F(1, 20) and constants['n_per_domain'] == 128 and constants['log_argument'] == 1120 and constants['log_upper'] == 8 and F(constants['sqrt_upper']) == root, 'prespecified_familywise_constants')
+-    missing = 512 * 128 * (F(1, 3 * 48**6 - 17396 - 128 + 1) + F(1, 3 * 72**6 - 17396 - 128 + 1))
++    missing = 512 * 128 * (F(1, 3 * 48**6 - 17652 - 128 + 1) + F(1, 3 * 72**6 - 17652 - 128 + 1))
+     check(F(constants['conditional_lost_history_collision_upper']) == missing and constants['all_missing_history_excluded'] is False, 'conditional_missing_history_bound')
+     summaries = []
+-    pairs = [(label, 'original') for label in LABELS] + [('joint_q91', label) for label in LABELS[1:]]
++    pairs = [(label, 'original') for label in LABELS] + [('terminal_q61', label) for label in LABELS[1:]]
+     for domain in DOMAINS:
+         rows = [w for w in result['worlds'] if w['domain'] == domain]
+         check(len(rows) == 128, 'domain_sample_size')
+@@ -251,20 +259,37 @@
+                 check(len(res['worlds'][position]['rows']) == result['worlds'][first+position]['states'], 'raw_graph_size')
+         else:
+             check(res['quality']['worlds_requested'] == res['quality']['worlds_checked'] == 2 and res['quality']['full_requested_cohort_qualified'] == res['quality']['accepted'], 'ndu_pair_coverage')
++            pq=res['quality'];used=0;knots=0;all_nonnegative=True;gains=[]
++            for world in pq['worlds']:
++                check(world['maximum_evaluation_queries']==min(65536,131072-used), 'all_cost_remaining_query_cap')
++                check(0<world['evaluation_queries']<=world['maximum_evaluation_queries'], 'world_query_budget')
++                check(world['maximum_suffix_terms']==262144, 'fixed_suffix_term_cap')
++                used+=world['evaluation_queries'];knots+=world['comparison_knots']
++                all_nonnegative=all_nonnegative and world['all_comparison_knots']['all_nonnegative']
++                gains.append(band(world['root_cost_only_ndu_gain']))
++            mean=tuple(sum(value[j] for value in gains)/2 for j in (0,1))
++            check(band(pq['uniform_cohort_mean_cost_only_ndu_gain'])==band(pq['uniform_cohort_mean_net_gain'])==mean, 'all_cost_cohort_mean')
++            check(pq['evaluation_queries_checked']==used and pq['comparison_knots_checked']==knots, 'all_cost_cohort_domain_counts')
++            check(pq['states_enumerated']==sum(world['native_states'] for world in pq['worlds']), 'all_cost_cohort_native_states')
++            check(pq['all_native_states_all_nonnegative_costs_proved']==all_nonnegative                  and pq['accepted']==(all_nonnegative and mean[0]>0), 'all_cost_cohort_acceptance')
++            check(pq['declared_edit_cost']==pq['minimum_net_gain']==0                  and pq['max_total_evaluation_queries']==131072 and pq['max_world_evaluation_queries']==65536, 'all_cost_fixed_objective_and_caps')
++            verdict='ALL_COST_NDU_NOT_QUALIFIED' if not all_nonnegative else 'FIXED_COHORT_ALL_COST_NDU_GAIN_QUALIFIED' if mean[0]>0 else 'NO_STRICT_ALL_COST_ROOT_GAIN'
++            check(pq['verdict']==verdict and pq['strict_gain_at_every_cost_claimed'] is False, 'all_cost_verdict')
+     check(set(files) == expected_files, 'no_missing_or_extra_evaluation_artifact')
+     if RAW_CALLS:
+         pre = files['evaluation/PRE_FORWARD_BINDING.json']
+         check(json.loads(read_pinned(pre['path'], pre['sha256'])) == result['draw_binding'], 'actual_pre_forward_binding')
++    check((ROOT/'AUDIT_INPUT_PINS.json').read_bytes()==AUDIT_SPEC_RAW, 'audit_spec_unchanged')
+     for relative, digest in READS.items():
+         check(sha((ROOT / relative).read_bytes()) == digest, 'final_readback_unchanged')
+-    return {'summaries': summaries, 'call_records': len(calls), 'raw_calls_reopened': 1152 if RAW_CALLS else 0, 'raw_request_bytes': raw_request_bytes, 'raw_response_bytes': raw_response_bytes, 'remote_hash_manifest_records': len(files), 'model_forwards': 0, 'fits': 0, 'new_entropy': 0, 'full_policy_DP_repeated': False, 'full_evaluation_files_reopened': RAW_CALLS, 'market_or_population_gain_certified': False}
++    return {'summaries': summaries, 'call_records': len(calls), 'raw_calls_reopened': 1152 if RAW_CALLS else 0, 'raw_request_bytes': raw_request_bytes, 'raw_response_bytes': raw_response_bytes, 'remote_hash_manifest_records': len(files), 'model_forwards': 0, 'fits': 0, 'new_entropy': 0, 'full_policy_DP_repeated': False, 'audit_spec_sha256': sha(AUDIT_SPEC_RAW), 'full_evaluation_files_reopened': RAW_CALLS, 'market_or_population_gain_certified': False}
+ 
+ 
+ if __name__ == '__main__':
+     resource.setrlimit(resource.RLIMIT_AS, (1024**3,) * 2)
+     resource.setrlimit(resource.RLIMIT_CPU, (120, 130))
+     signal.alarm(300)
+-    answer = {'schema': 'hepta.joint-q91.blind256.independent-result-audit.v1', 'status': 'RUNNING', 'source_sha256': sha(Path(__file__).read_bytes()), 'post_result_audit': True, 'raw_calls_requested': RAW_CALLS}
++    answer = {'schema': 'hepta.terminal-allcost.blind256.independent-result-audit.v1', 'status': 'RUNNING', 'source_sha256': sha(Path(__file__).read_bytes()), 'post_result_audit': True, 'raw_calls_requested': RAW_CALLS}
+     try:
+         answer.update(main(), status='PASS')
+     except BaseException as exc:
