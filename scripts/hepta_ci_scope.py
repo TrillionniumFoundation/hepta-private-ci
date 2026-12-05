@@ -130,7 +130,8 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
         if (
             path.startswith("qualification/learning-artifacts/")
             or path.startswith("docs/modules/learning.artifacts/")
-            or path in {
+            or path
+            in {
                 "scripts/hepta-learning-artifacts-qualification.py",
                 "scripts/hepta_learning_artifacts_qualification.py",
                 "scripts/hepta_learning_artifacts_claims.py",

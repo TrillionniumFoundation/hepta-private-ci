@@ -36,7 +36,10 @@ class ArtifactClaimTests(unittest.TestCase):
         self.write()
 
     def write(self):
-        for relative, value in ((claims.STATUS_PATH, self.status), (claims.MAP_PATH, self.implementation)):
+        for relative, value in (
+            (claims.STATUS_PATH, self.status),
+            (claims.MAP_PATH, self.implementation),
+        ):
             path = self.root / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(value))
@@ -48,9 +51,17 @@ class ArtifactClaimTests(unittest.TestCase):
 
     def test_current_declarations_keep_execution_and_external_evidence_pending(self):
         self.assertEqual(self.findings(), [])
-        self.assertEqual(self.status["qualificationPolicy"]["requiredTaskCount"], len(qualification.command_plan()))
-        self.assertEqual(self.status["qualificationPolicy"]["receiptSchema"], qualification.SCHEMA)
-        self.assertEqual(self.status["dimensions"]["referenceHost"], "authenticated_in_process_api_under_qualification")
+        self.assertEqual(
+            self.status["qualificationPolicy"]["requiredTaskCount"],
+            len(qualification.command_plan()),
+        )
+        self.assertEqual(
+            self.status["qualificationPolicy"]["receiptSchema"], qualification.SCHEMA
+        )
+        self.assertEqual(
+            self.status["dimensions"]["referenceHost"],
+            "authenticated_in_process_api_under_qualification",
+        )
 
     def test_committed_status_cannot_promote_or_prequalify_itself(self):
         original = copy.deepcopy(self.status)
@@ -75,7 +86,13 @@ class ArtifactClaimTests(unittest.TestCase):
 
     def test_implementation_map_cannot_self_certify_external_authority(self):
         original = copy.deepcopy(self.implementation)
-        for name in ("productionImplementation", "productExecutionProved", "independentAcceptance", "activation", "release"):
+        for name in (
+            "productionImplementation",
+            "productExecutionProved",
+            "independentAcceptance",
+            "activation",
+            "release",
+        ):
             self.implementation = copy.deepcopy(original)
             self.implementation["claimBoundary"][name] = True
             self.write()
@@ -95,7 +112,11 @@ class ArtifactClaimTests(unittest.TestCase):
             with self.subTest(name=name, kind="missing"):
                 self.assertTrue(self.findings())
             self.status = copy.deepcopy(original)
-            wrong = int(expected) if type(expected) is bool else (str(expected) if type(expected) is int else "unbound")
+            wrong = (
+                int(expected)
+                if type(expected) is bool
+                else (str(expected) if type(expected) is int else "unbound")
+            )
             self.status["qualificationPolicy"][name] = wrong
             self.write()
             with self.subTest(name=name, kind="changed"):
@@ -106,7 +127,9 @@ class ArtifactClaimTests(unittest.TestCase):
             self.implementation["state"] = value
             self.write()
             with self.subTest(state=value):
-                self.assertIn("artifact_unified_complete", [code for code, _ in self.findings()])
+                self.assertIn(
+                    "artifact_unified_complete", [code for code, _ in self.findings()]
+                )
 
     def test_missing_or_replaced_claim_inputs_do_not_pass(self):
         status = self.root / claims.STATUS_PATH

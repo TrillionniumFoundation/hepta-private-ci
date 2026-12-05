@@ -12,12 +12,19 @@ import unittest
 from unittest.mock import patch
 
 from scripts import hepta_learning_artifacts_qualification as qualification
-from scripts.runtime_codex_evidence import EvidenceError, canonical, digest, inventory_entry
+from scripts.runtime_codex_evidence import (
+    EvidenceError,
+    canonical,
+    digest,
+    inventory_entry,
+)
 
 
 class LearningReceiptTests(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory(prefix="learning-qualification-fixture-")
+        temporary = tempfile.TemporaryDirectory(
+            prefix="learning-qualification-fixture-"
+        )
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name) / "source"
         self.root.mkdir()
@@ -27,7 +34,11 @@ class LearningReceiptTests(unittest.TestCase):
         self.git("config", "user.name", "Learning Qualification Fixture")
         self.git("config", "user.email", "fixture@localhost")
         self.git("config", "commit.gpgsign", "false")
-        for relative in (*qualification.SOURCE_FILES, f"{qualification.CRATE_ROOT}/Cargo.toml", f"{qualification.CRATE_ROOT}/src/lib.rs"):
+        for relative in (
+            *qualification.SOURCE_FILES,
+            f"{qualification.CRATE_ROOT}/Cargo.toml",
+            f"{qualification.CRATE_ROOT}/src/lib.rs",
+        ):
             path = self.root / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("temporary verifier fixture, not executable Rust source\n")
@@ -48,13 +59,22 @@ class LearningReceiptTests(unittest.TestCase):
         ).strip()
 
     def bind_context(self):
-        self.context = qualification.context(self.git("rev-parse", "HEAD"), self.git("rev-parse", "HEAD^{tree}"), "1234", "2")
+        self.context = qualification.context(
+            self.git("rev-parse", "HEAD"),
+            self.git("rev-parse", "HEAD^{tree}"),
+            "1234",
+            "2",
+        )
         self.before = qualification.shared.validate_candidate(self.root, self.context)
 
     def fixture_record(self, index, spec):
         # Synthetic envelopes exercise validation only. Actual harmless Python
         # execution through the repository recorder is covered separately below.
-        log = b"Summary [0.001s] 1 test run: 1 passed, 0 skipped\n" if spec.minimum_tests else b"fixture-only command output\n"
+        log = (
+            b"Summary [0.001s] 1 test run: 1 passed, 0 skipped\n"
+            if spec.minimum_tests
+            else b"fixture-only command output\n"
+        )
         name = f"{index:02}-{spec.name}.json"
         log_name = name + "." + "a" * 32 + ".log"
         (self.evidence / log_name).write_bytes(log)
@@ -92,14 +112,16 @@ class LearningReceiptTests(unittest.TestCase):
     def build_receipt(self):
         commands = []
         for index, spec in enumerate(qualification.command_plan()):
-            commands.append({
-                "name": spec.name,
-                "argv": list(spec.argv),
-                "timeoutSeconds": spec.timeout_seconds,
-                "minimumTests": spec.minimum_tests,
-                "exactTests": qualification.exact_tests(spec),
-                "record": self.fixture_record(index, spec),
-            })
+            commands.append(
+                {
+                    "name": spec.name,
+                    "argv": list(spec.argv),
+                    "timeoutSeconds": spec.timeout_seconds,
+                    "minimumTests": spec.minimum_tests,
+                    "exactTests": qualification.exact_tests(spec),
+                    "record": self.fixture_record(index, spec),
+                }
+            )
         self.receipt = {
             "schema": qualification.SCHEMA,
             "module": "learning.artifacts",
@@ -129,13 +151,21 @@ class LearningReceiptTests(unittest.TestCase):
         record = json.loads(path.read_text())
         transform(record)
         path.write_bytes(canonical(record))
-        self.receipt["commands"][index]["record"] = inventory_entry(self.evidence, path.name)
+        self.receipt["commands"][index]["record"] = inventory_entry(
+            self.evidence, path.name
+        )
         self.save()
 
     def change_log(self, index, log, passed=0, failed=0):
         def transform(record):
             (self.evidence / record["log_file"]).write_bytes(log)
-            record.update(log_bytes=len(log), log_sha256=digest(log), observed_passed_tests=passed, observed_failed_tests=failed)
+            record.update(
+                log_bytes=len(log),
+                log_sha256=digest(log),
+                observed_passed_tests=passed,
+                observed_failed_tests=failed,
+            )
+
         self.change_record(index, transform)
 
     def test_complete_synthetic_shape_is_accepted_without_claiming_rust_execution(self):
@@ -145,17 +175,71 @@ class LearningReceiptTests(unittest.TestCase):
 
     def test_the_fixed_plan_preserves_all_ten_obligations_and_exact_regressions(self):
         plan = qualification.command_plan()
-        self.assertEqual(tuple(spec.name for spec in plan), (
-            "build", "strict_clippy", "owner_regression", "security", "property", "boundary_sequence", "service_e2e", "read_boundary", "write_atomicity", "snapshot_fallback",
-        ))
-        self.assertEqual(plan[0].argv, ("cargo", "check", "--locked", "-p", "codex-hepta-learning-artifacts", "--all-targets"))
-        self.assertEqual(plan[1].argv, ("cargo", "clippy", "--locked", "-p", "codex-hepta-learning-artifacts", "--all-targets", "--", "-D", "warnings"))
-        self.assertEqual(plan[2].argv, ("just", "test", "--locked", "-p", "codex-hepta-learning-artifacts"))
-        for spec, (_, selector) in zip(plan[3:], qualification.FILTERED_TASKS, strict=True):
-            self.assertEqual(spec.argv, ("just", "test", "--locked", "-p", "codex-hepta-learning-artifacts", "-E", f"test(={selector})", "--test-threads=1"))
+        self.assertEqual(
+            tuple(spec.name for spec in plan),
+            (
+                "build",
+                "strict_clippy",
+                "owner_regression",
+                "security",
+                "property",
+                "boundary_sequence",
+                "service_e2e",
+                "read_boundary",
+                "write_atomicity",
+                "snapshot_fallback",
+            ),
+        )
+        self.assertEqual(
+            plan[0].argv,
+            (
+                "cargo",
+                "check",
+                "--locked",
+                "-p",
+                "codex-hepta-learning-artifacts",
+                "--all-targets",
+            ),
+        )
+        self.assertEqual(
+            plan[1].argv,
+            (
+                "cargo",
+                "clippy",
+                "--locked",
+                "-p",
+                "codex-hepta-learning-artifacts",
+                "--all-targets",
+                "--",
+                "-D",
+                "warnings",
+            ),
+        )
+        self.assertEqual(
+            plan[2].argv,
+            ("just", "test", "--locked", "-p", "codex-hepta-learning-artifacts"),
+        )
+        for spec, (_, selector) in zip(
+            plan[3:], qualification.FILTERED_TASKS, strict=True
+        ):
+            self.assertEqual(
+                spec.argv,
+                (
+                    "just",
+                    "test",
+                    "--locked",
+                    "-p",
+                    "codex-hepta-learning-artifacts",
+                    "-E",
+                    f"test(={selector})",
+                    "--test-threads=1",
+                ),
+            )
             self.assertEqual(spec.minimum_tests, 1)
 
-    def test_arbitrary_missing_reordered_and_duplicate_tasks_reject_with_new_checksum(self):
+    def test_arbitrary_missing_reordered_and_duplicate_tasks_reject_with_new_checksum(
+        self,
+    ):
         original = copy.deepcopy(self.receipt)
         variants = (
             original["commands"][:-1],
@@ -166,21 +250,34 @@ class LearningReceiptTests(unittest.TestCase):
         for commands in variants:
             self.receipt = {**copy.deepcopy(original), "commands": commands}
             self.save()
-            with self.subTest(commands=commands[0]["name"]), self.assertRaises(EvidenceError):
+            with (
+                self.subTest(commands=commands[0]["name"]),
+                self.assertRaises(EvidenceError),
+            ):
                 self.verify()
 
     def test_record_identity_source_command_deadline_and_result_are_bound(self):
         for field, value in (
-            ("command", ["true"]), ("working_directory", str(self.root)),
-            ("source_sha", "f" * 40), ("tested_sha", "f" * 40),
-            ("base_sha", "f" * 40), ("lane", "historical"),
-            ("run_id", "1235"), ("run_attempt", "1"), ("job", "other"),
+            ("command", ["true"]),
+            ("working_directory", str(self.root)),
+            ("source_sha", "f" * 40),
+            ("tested_sha", "f" * 40),
+            ("base_sha", "f" * 40),
+            ("lane", "historical"),
+            ("run_id", "1235"),
+            ("run_attempt", "1"),
+            ("job", "other"),
             ("before", {**self.before, "dirty": True}),
             ("after", {**self.before, "commit": "f" * 40}),
-            ("timeout_seconds", 999999), ("status", "skipped"),
-            ("command_exit_code", 1), ("exit_code", True), ("returncode", 1),
-            ("timed_out", True), ("output_limit_exceeded", True),
-            ("minimum_tests", -1), ("observed_failed_tests", 1),
+            ("timeout_seconds", 999999),
+            ("status", "skipped"),
+            ("command_exit_code", 1),
+            ("exit_code", True),
+            ("returncode", 1),
+            ("timed_out", True),
+            ("output_limit_exceeded", True),
+            ("minimum_tests", -1),
+            ("observed_failed_tests", 1),
             ("elapsed_seconds", -1),
         ):
             self.build_receipt()
@@ -189,7 +286,11 @@ class LearningReceiptTests(unittest.TestCase):
                 self.verify()
 
     def test_deadline_minimum_and_exact_count_types_cannot_be_coerced(self):
-        for field, value in (("timeoutSeconds", 3600.0), ("minimumTests", False), ("exactTests", True)):
+        for field, value in (
+            ("timeoutSeconds", 3600.0),
+            ("minimumTests", False),
+            ("exactTests", True),
+        ):
             self.build_receipt()
             self.receipt["commands"][3][field] = value
             self.save()
@@ -197,18 +298,30 @@ class LearningReceiptTests(unittest.TestCase):
                 self.verify()
 
     def test_source_head_tree_run_and_attempt_are_external_expectations(self):
-        for field, value in (("sourceSha", "f" * 40), ("sourceTree", "e" * 40), ("candidateSha", "f" * 40), ("candidateTree", "e" * 40), ("runId", "5678"), ("runAttempt", "3")):
+        for field, value in (
+            ("sourceSha", "f" * 40),
+            ("sourceTree", "e" * 40),
+            ("candidateSha", "f" * 40),
+            ("candidateTree", "e" * 40),
+            ("runId", "5678"),
+            ("runAttempt", "3"),
+        ):
             changed = {**self.context, field: value}
             with self.subTest(field=field), self.assertRaises(EvidenceError):
                 self.verify(changed)
         with self.assertRaises(EvidenceError):
-            self.verify({**self.context, "mode": "synthetic-merge", "baseSha": "e" * 40})
+            self.verify(
+                {**self.context, "mode": "synthetic-merge", "baseSha": "e" * 40}
+            )
 
-    def test_old_context_and_self_claimed_authority_reject_even_after_checksum_recompute(self):
+    def test_old_context_and_self_claimed_authority_reject_even_after_checksum_recompute(
+        self,
+    ):
         for change in (
             {"context": {**self.context, "runAttempt": "1"}},
             {"serviceBoundary": "network_listener"},
-            {"status": "running"}, {"error": "known failure"},
+            {"status": "running"},
+            {"error": "known failure"},
         ):
             self.build_receipt()
             self.receipt.update(change)
@@ -223,7 +336,9 @@ class LearningReceiptTests(unittest.TestCase):
                 self.verify()
 
     def test_complete_log_bytes_are_required_even_when_record_checksum_matches(self):
-        record = json.loads((self.evidence / self.receipt["commands"][3]["record"]["path"]).read_text())
+        record = json.loads(
+            (self.evidence / self.receipt["commands"][3]["record"]["path"]).read_text()
+        )
         path = self.evidence / record["log_file"]
         path.write_bytes(b"changed retained log\n")
         with self.assertRaises(EvidenceError):
@@ -246,13 +361,21 @@ class LearningReceiptTests(unittest.TestCase):
     def test_each_exact_regression_must_run_once_not_zero_or_multiple_tests(self):
         for count in (0, 2):
             self.build_receipt()
-            self.change_log(3, f"Summary [0.001s] {count} tests run: {count} passed, 0 skipped\n".encode(), count)
+            self.change_log(
+                3,
+                f"Summary [0.001s] {count} tests run: {count} passed, 0 skipped\n".encode(),
+                count,
+            )
             with self.subTest(count=count), self.assertRaises(EvidenceError):
                 self.verify()
 
     def test_record_cannot_borrow_a_different_task_log(self):
-        other = json.loads((self.evidence / self.receipt["commands"][4]["record"]["path"]).read_text())
-        self.change_record(3, lambda record: record.__setitem__("log_file", other["log_file"]))
+        other = json.loads(
+            (self.evidence / self.receipt["commands"][4]["record"]["path"]).read_text()
+        )
+        self.change_record(
+            3, lambda record: record.__setitem__("log_file", other["log_file"])
+        )
         with self.assertRaisesRegex(EvidenceError, "log does not belong"):
             self.verify()
 
@@ -277,7 +400,9 @@ class LearningReceiptTests(unittest.TestCase):
 
     def test_duplicate_json_fields_unknown_fields_and_unbound_inventory_reject(self):
         data = self.path.read_text()
-        self.path.write_text(data.replace('"status":"passed"', '"status":"passed","status":"passed"', 1))
+        self.path.write_text(
+            data.replace('"status":"passed"', '"status":"passed","status":"passed"', 1)
+        )
         with self.assertRaises(EvidenceError):
             self.verify()
         self.save()
@@ -304,9 +429,17 @@ class LearningReceiptTests(unittest.TestCase):
     def test_index_flags_cannot_hide_source_modifications(self):
         for flag in ("--assume-unchanged", "--skip-worktree"):
             self.git("update-index", flag, "outside-selected-files.txt")
-            with self.subTest(flag=flag), self.assertRaisesRegex(EvidenceError, "assume-unchanged|skip-worktree"):
+            with (
+                self.subTest(flag=flag),
+                self.assertRaisesRegex(EvidenceError, "assume-unchanged|skip-worktree"),
+            ):
                 self.verify()
-            self.git("update-index", "--no-assume-unchanged", "--no-skip-worktree", "outside-selected-files.txt")
+            self.git(
+                "update-index",
+                "--no-assume-unchanged",
+                "--no-skip-worktree",
+                "outside-selected-files.txt",
+            )
 
     def test_actual_crate_bytes_and_new_tracked_files_are_bound(self):
         source = self.root / qualification.CRATE_ROOT / "src/lib.rs"
@@ -321,21 +454,45 @@ class LearningReceiptTests(unittest.TestCase):
         with self.assertRaises(EvidenceError):
             self.verify()
         self.bind_context()
-        self.assertIn(str(extra.relative_to(self.root)), [entry["path"] for entry in qualification.source_objects(self.root)])
+        self.assertIn(
+            str(extra.relative_to(self.root)),
+            [entry["path"] for entry in qualification.source_objects(self.root)],
+        )
 
     def test_git_repository_and_configuration_overrides_are_not_inputs(self):
-        for variable in ("GIT_INDEX_FILE", "GIT_DIR", "GIT_CONFIG_COUNT", "GIT_CONFIG_GLOBAL"):
-            with self.subTest(variable=variable), patch.dict(os.environ, {variable: "fixture-override"}), self.assertRaisesRegex(EvidenceError, "overrides"):
+        for variable in (
+            "GIT_INDEX_FILE",
+            "GIT_DIR",
+            "GIT_CONFIG_COUNT",
+            "GIT_CONFIG_GLOBAL",
+        ):
+            with (
+                self.subTest(variable=variable),
+                patch.dict(os.environ, {variable: "fixture-override"}),
+                self.assertRaisesRegex(EvidenceError, "overrides"),
+            ):
                 self.verify()
 
     def test_incomplete_or_wrongly_typed_context_fails_before_any_command(self):
-        for expected in ({}, {**self.context, "runAttempt": 2}, {**self.context, "runId": "0"}, {**self.context, "baseSha": "a" * 40}):
+        for expected in (
+            {},
+            {**self.context, "runAttempt": 2},
+            {**self.context, "runId": "0"},
+            {**self.context, "baseSha": "a" * 40},
+        ):
             with self.subTest(expected=expected), self.assertRaises(EvidenceError):
-                qualification.run(self.root, self.root.parent / "not-created/qualification.json", expected)
+                qualification.run(
+                    self.root,
+                    self.root.parent / "not-created/qualification.json",
+                    expected,
+                )
         self.assertFalse((self.root.parent / "not-created").exists())
 
     def install_actual_recorder(self):
-        shutil.copyfile(Path(qualification.__file__).with_name("hepta_ci_exec.py"), self.root / "scripts/hepta_ci_exec.py")
+        shutil.copyfile(
+            Path(qualification.__file__).with_name("hepta_ci_exec.py"),
+            self.root / "scripts/hepta_ci_exec.py",
+        )
         self.git("add", ".")
         self.git("commit", "-qm", "actual Python execution recorder fixture")
         self.bind_context()
@@ -351,19 +508,25 @@ class LearningReceiptTests(unittest.TestCase):
                 kwargs.setdefault("stderr", subprocess.STDOUT)
             return actual_run(*args, **kwargs)
 
-        with patch.object(qualification.subprocess, "run", side_effect=retain_nested_output):
+        with patch.object(
+            qualification.subprocess, "run", side_effect=retain_nested_output
+        ):
             return qualification.run(self.root, output, self.context)
 
     def test_actual_harmless_python_execution_binds_source_and_complete_log(self):
         self.install_actual_recorder()
         code = "import unittest; exec('class Fixture(unittest.TestCase):\\n def test_actual_assertion(self): self.assertEqual(2+2,4)'); unittest.main()"
-        spec = qualification.CommandSpec("fixture-python", (sys.executable, "-c", code), 30, 1)
+        spec = qualification.CommandSpec(
+            "fixture-python", (sys.executable, "-c", code), 30, 1
+        )
         output = self.root.parent / "actual-python/qualification.json"
         with patch.object(qualification, "command_plan", return_value=(spec,)):
             self.assertEqual(self.run_python_fixture(output), 0)
             qualification.verify_receipt(self.root, output, self.context)
         value = json.loads(output.read_text())
-        record = json.loads((output.parent / value["commands"][0]["record"]["path"]).read_text())
+        record = json.loads(
+            (output.parent / value["commands"][0]["record"]["path"]).read_text()
+        )
         self.assertEqual(record["command"], list(spec.argv))
         self.assertEqual(record["observed_passed_tests"], 1)
         self.assertEqual(record["timeout_seconds"], 30)
@@ -373,8 +536,18 @@ class LearningReceiptTests(unittest.TestCase):
         self.install_actual_recorder()
         marker = self.root.parent / "later-task-started"
         plan = (
-            qualification.CommandSpec("fixture-zero", (sys.executable, "-c", "pass"), 30, 1),
-            qualification.CommandSpec("fixture-later", (sys.executable, "-c", f"from pathlib import Path; Path({str(marker)!r}).touch()"), 30),
+            qualification.CommandSpec(
+                "fixture-zero", (sys.executable, "-c", "pass"), 30, 1
+            ),
+            qualification.CommandSpec(
+                "fixture-later",
+                (
+                    sys.executable,
+                    "-c",
+                    f"from pathlib import Path; Path({str(marker)!r}).touch()",
+                ),
+                30,
+            ),
         )
         output = self.root.parent / "actual-zero/qualification.json"
         with patch.object(qualification, "command_plan", return_value=plan):
@@ -390,7 +563,11 @@ class LearningReceiptTests(unittest.TestCase):
     def test_actual_source_mutation_is_retained_as_failed_not_qualified(self):
         self.install_actual_recorder()
         code = "from pathlib import Path; Path('../outside-selected-files.txt').write_text('changed during execution')"
-        plan = (qualification.CommandSpec("fixture-dirty", (sys.executable, "-c", code), 30),)
+        plan = (
+            qualification.CommandSpec(
+                "fixture-dirty", (sys.executable, "-c", code), 30
+            ),
+        )
         output = self.root.parent / "actual-dirty/qualification.json"
         with patch.object(qualification, "command_plan", return_value=plan):
             self.assertEqual(self.run_python_fixture(output), 1)
@@ -400,9 +577,19 @@ class LearningReceiptTests(unittest.TestCase):
         self.assertFalse(value["claims"]["sourceQualification"])
 
     def test_cli_has_no_arbitrary_command_or_detached_receipt_escape(self):
-        entry = Path(qualification.__file__).with_name("hepta-learning-artifacts-qualification.py")
-        for args in (("run-task", "--", "true"), ("verify", "--allow-detached-receipt")):
-            result = subprocess.run([sys.executable, str(entry), *args], text=True, capture_output=True, timeout=10)
+        entry = Path(qualification.__file__).with_name(
+            "hepta-learning-artifacts-qualification.py"
+        )
+        for args in (
+            ("run-task", "--", "true"),
+            ("verify", "--allow-detached-receipt"),
+        ):
+            result = subprocess.run(
+                [sys.executable, str(entry), *args],
+                text=True,
+                capture_output=True,
+                timeout=10,
+            )
             self.assertEqual(result.returncode, 2)
 
 
