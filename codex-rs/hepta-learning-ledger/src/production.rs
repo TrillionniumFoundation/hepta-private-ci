@@ -1,7 +1,7 @@
 //! Product-facing causal ledger writer.
 //!
 //! This is the only typed writer intended for product composition. It owns the
-//! current signed-evidence verifier, admits only authenticated V2 facts, commits
+//! current signed-evidence verifier, admits only typed authenticated facts, commits
 //! one durable ledger event at a time, and advances an independently retained
 //! witness before acknowledging success. Legacy LearningLedger/DurableLedger
 //! APIs remain readable compatibility surfaces and qualification fixtures.
@@ -60,6 +60,13 @@ use crate::verify_dataset_snapshot_receipt_v3;
 mod historical_append;
 pub use historical_append::HistoricalAppendReceiptV1;
 pub use historical_append::HistoricalAppendStateV1;
+
+#[path = "input_reservation_writer.rs"]
+mod input_reservation_writer;
+pub use input_reservation_writer::FreshAcknowledgedInputReservationV1;
+pub use input_reservation_writer::InputReservationAppendOutcomeV1;
+pub use input_reservation_writer::ProductionInputReservationV1;
+pub use input_reservation_writer::input_reservation_signing_payload_v1;
 
 const MAX_PRODUCTION_CANDIDATES: usize = 128;
 

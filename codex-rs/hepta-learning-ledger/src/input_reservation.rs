@@ -60,16 +60,14 @@ pub struct AuthenticatedInputReservationRecordV1 {
     pub authentication_digest: Digest32,
 }
 
-impl AuthenticatedInputReservationRecordV1 {
+impl InputReservationContextV1 {
     pub(crate) fn validate_structure(&self) -> Result<(), LedgerError> {
-        let c = &self.context;
+        let c = self;
         if c.input_profile_digest != Digest32::of_bytes(b"hepta.agentd.durable-invocation-input.v1")
             || c.run_start_sequence == 0
             || c.capture_sequence == 0
             || c.authority_epoch == 0
             || c.lifecycle_generation == 0
-            || self.generator_authority_epoch == 0
-            || self.trust_generation == 0
         {
             return Err(LedgerError::InputReservationBinding);
         }
@@ -95,6 +93,23 @@ impl AuthenticatedInputReservationRecordV1 {
             c.policy_digest,
             c.budget_digest,
             c.lifecycle_fence_digest,
+        ] {
+            if digest.is_zero() {
+                return Err(LedgerError::EmptyDigest("input reservation commitment"));
+            }
+        }
+        Ok(())
+    }
+}
+
+impl AuthenticatedInputReservationRecordV1 {
+    pub(crate) fn validate_structure(&self) -> Result<(), LedgerError> {
+        // Preserve the original header-before-length/digest error precedence.
+        if self.generator_authority_epoch == 0 || self.trust_generation == 0 {
+            return Err(LedgerError::InputReservationBinding);
+        }
+        self.context.validate_structure()?;
+        for digest in [
             self.generator_credential_chain_digest,
             self.generator_signing_key_digest,
             self.generator_scope_digest,
@@ -113,9 +128,25 @@ pub(crate) fn encode_reservation(
     bytes: &mut Vec<u8>,
     value: &AuthenticatedInputReservationRecordV1,
 ) {
-    let c = &value.context;
     push_id(bytes, &value.record_id);
     push_id(bytes, &value.episode_id);
+    encode_context(bytes, &value.context);
+    push_id(bytes, &value.generator_id);
+    push_id(bytes, &value.generator_controller_id);
+    for digest in [
+        value.generator_credential_chain_digest,
+        value.generator_signing_key_digest,
+        value.generator_scope_digest,
+    ] {
+        bytes.extend_from_slice(digest.as_array());
+    }
+    bytes.extend_from_slice(&value.generator_authority_epoch.to_be_bytes());
+    bytes.extend_from_slice(value.trust_distribution_digest.as_array());
+    bytes.extend_from_slice(&value.trust_generation.to_be_bytes());
+    bytes.extend_from_slice(value.authentication_digest.as_array());
+}
+
+pub(crate) fn encode_context(bytes: &mut Vec<u8>, c: &InputReservationContextV1) {
     bytes.extend_from_slice(c.ledger_binding.as_array());
     bytes.extend_from_slice(c.predecessor_chain_digest.as_array());
     push_id(bytes, &c.run_start_owner);
@@ -147,19 +178,6 @@ pub(crate) fn encode_reservation(
     }
     bytes.extend_from_slice(&c.authority_epoch.to_be_bytes());
     bytes.extend_from_slice(&c.lifecycle_generation.to_be_bytes());
-    push_id(bytes, &value.generator_id);
-    push_id(bytes, &value.generator_controller_id);
-    for digest in [
-        value.generator_credential_chain_digest,
-        value.generator_signing_key_digest,
-        value.generator_scope_digest,
-    ] {
-        bytes.extend_from_slice(digest.as_array());
-    }
-    bytes.extend_from_slice(&value.generator_authority_epoch.to_be_bytes());
-    bytes.extend_from_slice(value.trust_distribution_digest.as_array());
-    bytes.extend_from_slice(&value.trust_generation.to_be_bytes());
-    bytes.extend_from_slice(value.authentication_digest.as_array());
 }
 
 fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
