@@ -18,6 +18,7 @@ rust_library(
         "@crates//:thiserror",
     ] + select({
         "@platforms//os:windows": [
+            "//codex-rs/utils/path-utils",
             "@crates//:winapi-util",
             "@crates//:windows-sys-0.52.0",
         ],
