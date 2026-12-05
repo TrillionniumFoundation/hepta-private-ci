@@ -1420,6 +1420,36 @@ fn curated_archive_entry_types_must_match_files_and_directories() {
 }
 
 #[test]
+fn curated_zip_path_traversal_diagnostic_omits_untrusted_entry_name() {
+    let cursor = std::io::Cursor::new(Vec::new());
+    let mut writer = ZipWriter::new(cursor);
+    writer
+        .start_file(
+            "../private-entry-name\nspoofed-diagnostic",
+            SimpleFileOptions::default().compression_method(CompressionMethod::Stored),
+        )
+        .expect("write path traversal entry");
+    writer
+        .write_all(b"untrusted")
+        .expect("write entry contents");
+    let bytes = writer.finish().expect("finish archive").into_inner();
+    let destination = tempdir().expect("staging directory");
+
+    let failure = extract_zipball_to_dir(&bytes, destination.path())
+        .expect_err("reject path traversal before extraction");
+    assert_eq!(
+        failure,
+        "curated plugins zip entry 0 escapes extraction root"
+    );
+    assert_eq!(
+        std::fs::read_dir(destination.path())
+            .expect("staging directory remains readable")
+            .count(),
+        0
+    );
+}
+
+#[test]
 fn curated_zip_extraction_rejects_symlink_entries() {
     let cursor = std::io::Cursor::new(Vec::new());
     let mut writer = ZipWriter::new(cursor);
@@ -1435,7 +1465,7 @@ fn curated_zip_extraction_rejects_symlink_entries() {
 
     let failure =
         extract_zipball_to_dir(&bytes, destination.path()).expect_err("reject archived symlinks");
-    assert!(failure.contains("is a symlink"));
+    assert_eq!(failure, "curated plugins zip entry 0 is a symlink");
     assert!(std::fs::symlink_metadata(destination.path().join("link")).is_err());
 }
 
