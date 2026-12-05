@@ -66,6 +66,14 @@ async fn proactive_refresh_failure_uses_valid_token_for_websocket_connect() {
     let remote_control_url = remote_control_url_for_listener(&listener);
     let remote_control_target =
         normalize_remote_control_url(&remote_control_url).expect("target should parse");
+    let codex_home = TempDir::new().expect("temp dir should create");
+    let state_db = remote_control_state_runtime(&codex_home).await;
+    let auth_manager = remote_control_auth_manager();
+    let mut enrollment = remote_control_enrollment(Some(TEST_REMOTE_CONTROL_SERVER_TOKEN));
+    enrollment.expires_at = Some(time::OffsetDateTime::now_utc() + time::Duration::minutes(4));
+    let current_enrollment = test_current_enrollment(Some(enrollment));
+
+    // Start the bounded network wait only after the database and auth fixtures are ready.
     let server_task = tokio::spawn(async move {
         let (stream, request_line) = accept_http_request(&listener).await;
         assert_eq!(
@@ -76,12 +84,6 @@ async fn proactive_refresh_failure_uses_valid_token_for_websocket_connect() {
             .await;
         accept_test_websocket(&listener).await
     });
-    let codex_home = TempDir::new().expect("temp dir should create");
-    let state_db = remote_control_state_runtime(&codex_home).await;
-    let auth_manager = remote_control_auth_manager();
-    let mut enrollment = remote_control_enrollment(Some(TEST_REMOTE_CONTROL_SERVER_TOKEN));
-    enrollment.expires_at = Some(time::OffsetDateTime::now_utc() + time::Duration::minutes(4));
-    let current_enrollment = test_current_enrollment(Some(enrollment));
 
     let refresh_started_at = time::OffsetDateTime::now_utc();
     connect_test_websocket(
@@ -123,6 +125,14 @@ async fn proactive_refresh_connection_failure_uses_valid_token_for_websocket_con
     let remote_control_url = remote_control_url_for_listener(&listener);
     let remote_control_target =
         normalize_remote_control_url(&remote_control_url).expect("target should parse");
+    let codex_home = TempDir::new().expect("temp dir should create");
+    let state_db = remote_control_state_runtime(&codex_home).await;
+    let auth_manager = remote_control_auth_manager();
+    let mut enrollment = remote_control_enrollment(Some(TEST_REMOTE_CONTROL_SERVER_TOKEN));
+    enrollment.expires_at = Some(time::OffsetDateTime::now_utc() + time::Duration::minutes(4));
+    let current_enrollment = test_current_enrollment(Some(enrollment));
+
+    // Start the bounded network wait only after the database and auth fixtures are ready.
     let server_task = tokio::spawn(async move {
         let (stream, request_line) = accept_http_request(&listener).await;
         assert_eq!(
@@ -132,12 +142,6 @@ async fn proactive_refresh_connection_failure_uses_valid_token_for_websocket_con
         drop(stream);
         accept_test_websocket(&listener).await
     });
-    let codex_home = TempDir::new().expect("temp dir should create");
-    let state_db = remote_control_state_runtime(&codex_home).await;
-    let auth_manager = remote_control_auth_manager();
-    let mut enrollment = remote_control_enrollment(Some(TEST_REMOTE_CONTROL_SERVER_TOKEN));
-    enrollment.expires_at = Some(time::OffsetDateTime::now_utc() + time::Duration::minutes(4));
-    let current_enrollment = test_current_enrollment(Some(enrollment));
 
     connect_test_websocket(
         &remote_control_target,
@@ -167,6 +171,21 @@ async fn websocket_retry_after_throttles_pairing_refresh() {
     let remote_control_url = remote_control_url_for_listener(&listener);
     let remote_control_target =
         normalize_remote_control_url(&remote_control_url).expect("target should parse");
+    let codex_home = TempDir::new().expect("temp dir should create");
+    let state_db = remote_control_state_runtime(&codex_home).await;
+    let auth_manager = remote_control_auth_manager();
+    let mut remote_handle =
+        remote_control_handle_with_current_enrollment(&remote_control_url, auth_manager.clone());
+    remote_handle.state_db = Some(state_db.clone());
+    remote_handle
+        .current_enrollment
+        .lock()
+        .await
+        .as_mut()
+        .expect("current enrollment should exist")
+        .expires_at = Some(time::OffsetDateTime::now_utc() + time::Duration::minutes(4));
+    let current_enrollment = remote_handle.current_enrollment.clone();
+    // Start the bounded network wait only after the database and auth fixtures are ready.
     let server_task = tokio::spawn(async move {
         let (stream, request_line) = accept_http_request(&listener).await;
         assert_eq!(
@@ -195,20 +214,7 @@ async fn websocket_retry_after_throttles_pairing_refresh() {
         .await;
         first_websocket
     });
-    let codex_home = TempDir::new().expect("temp dir should create");
-    let state_db = remote_control_state_runtime(&codex_home).await;
-    let auth_manager = remote_control_auth_manager();
-    let mut remote_handle =
-        remote_control_handle_with_current_enrollment(&remote_control_url, auth_manager.clone());
-    remote_handle.state_db = Some(state_db.clone());
-    remote_handle
-        .current_enrollment
-        .lock()
-        .await
-        .as_mut()
-        .expect("current enrollment should exist")
-        .expires_at = Some(time::OffsetDateTime::now_utc() + time::Duration::minutes(4));
-    let current_enrollment = remote_handle.current_enrollment.clone();
+
     let refresh_started_at = time::OffsetDateTime::now_utc();
     connect_test_websocket(
         &remote_control_target,
@@ -263,6 +269,22 @@ async fn pairing_http_date_retry_after_throttles_websocket_refresh() {
     let expected_next_refresh_at = time::OffsetDateTime::from(
         httpdate::parse_http_date(&retry_after).expect("Retry-After date should parse"),
     );
+    let codex_home = TempDir::new().expect("temp dir should create");
+    let state_db = remote_control_state_runtime(&codex_home).await;
+    let auth_manager = remote_control_auth_manager();
+    let mut remote_handle =
+        remote_control_handle_with_current_enrollment(&remote_control_url, auth_manager.clone());
+    remote_handle.state_db = Some(state_db.clone());
+    remote_handle
+        .current_enrollment
+        .lock()
+        .await
+        .as_mut()
+        .expect("current enrollment should exist")
+        .expires_at = Some(time::OffsetDateTime::now_utc() + time::Duration::minutes(4));
+    let current_enrollment = remote_handle.current_enrollment.clone();
+
+    // Start the bounded network wait only after the database and auth fixtures are ready.
     let server_task = tokio::spawn(async move {
         let (refresh_stream, request_line) = accept_http_request(&listener).await;
         assert_eq!(
@@ -290,20 +312,6 @@ async fn pairing_http_date_retry_after_throttles_websocket_refresh() {
         .await;
         accept_test_websocket(&listener).await
     });
-    let codex_home = TempDir::new().expect("temp dir should create");
-    let state_db = remote_control_state_runtime(&codex_home).await;
-    let auth_manager = remote_control_auth_manager();
-    let mut remote_handle =
-        remote_control_handle_with_current_enrollment(&remote_control_url, auth_manager.clone());
-    remote_handle.state_db = Some(state_db.clone());
-    remote_handle
-        .current_enrollment
-        .lock()
-        .await
-        .as_mut()
-        .expect("current enrollment should exist")
-        .expires_at = Some(time::OffsetDateTime::now_utc() + time::Duration::minutes(4));
-    let current_enrollment = remote_handle.current_enrollment.clone();
 
     let pairing_response = remote_handle
         .start_pairing(
@@ -351,6 +359,14 @@ async fn assert_refresh_failure_blocks_websocket(
     let remote_control_target =
         normalize_remote_control_url(&remote_control_url).expect("target should parse");
     let (connects_done_tx, connects_done_rx) = oneshot::channel();
+    let codex_home = TempDir::new().expect("temp dir should create");
+    let state_db = remote_control_state_runtime(&codex_home).await;
+    let auth_manager = remote_control_auth_manager();
+    let mut enrollment = remote_control_enrollment(Some(TEST_REMOTE_CONTROL_SERVER_TOKEN));
+    enrollment.expires_at = Some(time::OffsetDateTime::now_utc() + expires_in);
+    let current_enrollment = test_current_enrollment(Some(enrollment));
+
+    // Start the bounded network wait only after the database and auth fixtures are ready.
     let server_task = tokio::spawn(async move {
         let (stream, request_line) = accept_http_request(&listener).await;
         assert_eq!(
@@ -367,12 +383,6 @@ async fn assert_refresh_failure_blocks_websocket(
         .await;
         assert_no_connection_until_connect_finishes(&listener, connects_done_rx).await;
     });
-    let codex_home = TempDir::new().expect("temp dir should create");
-    let state_db = remote_control_state_runtime(&codex_home).await;
-    let auth_manager = remote_control_auth_manager();
-    let mut enrollment = remote_control_enrollment(Some(TEST_REMOTE_CONTROL_SERVER_TOKEN));
-    enrollment.expires_at = Some(time::OffsetDateTime::now_utc() + expires_in);
-    let current_enrollment = test_current_enrollment(Some(enrollment));
 
     let refresh_started_at = time::OffsetDateTime::now_utc();
     let refresh_err = connect_test_websocket(
