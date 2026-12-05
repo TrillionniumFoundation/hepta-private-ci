@@ -1585,6 +1585,9 @@ impl MatrixDurableStore {
             .max_delta_batch_bytes
             .checked_sub(draft.payload.len())
             .ok_or(MatrixDurableError::Invalid)?;
+        // The only caller has already rejected this room's tombstone in this
+        // BEGIN IMMEDIATE transaction. The identity predicates below retain
+        // that checked room, binding revision, and generation.
         sqlx::query(
             "SELECT outbox_messages.outbox_id, outbox_messages.stable_txn_id,
                     outbox_messages.room_id, outbox_messages.kind,
@@ -1595,7 +1598,7 @@ impl MatrixDurableStore {
                     outbox_messages.next_attempt_at_ms, outbox_messages.lease_until_ms,
                     outbox_messages.created_at_ms, outbox_messages.updated_at_ms,
                     outbox_messages.sent_event_id
-             FROM matrix_sendable_outbox_v2 AS outbox_messages
+             FROM outbox_messages
              WHERE outbox_messages.logical_outbox_id = ?
                AND outbox_messages.room_id = ?
                AND outbox_messages.kind = 'text_delta'
