@@ -177,10 +177,8 @@ fn verify_backup(
     if metadata.file_type().is_symlink() || !metadata.is_dir() {
         return Err(ArtifactOwnerReconciliationError::PathBoundary);
     }
-    let (complete_file, complete_bytes) = read_bounded_open_file(
-        &destination.join("BACKUP.complete"),
-        16 * 1024,
-    )?;
+    let (complete_file, complete_bytes) =
+        read_bounded_open_file(&destination.join("BACKUP.complete"), 16 * 1024)?;
     let complete = decode_complete(&complete_bytes)?;
     if complete.backup_id != *expected_backup_id {
         return Err(ArtifactOwnerReconciliationError::CorruptBackup);

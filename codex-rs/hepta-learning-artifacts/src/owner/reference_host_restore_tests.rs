@@ -240,18 +240,24 @@ fn visible_backup_completion_requires_successful_directory_resynchronization() {
             crate::HostDurabilityError::Indeterminate(_)
         ))
     ));
-    assert!(complete.is_file(), "completion is visible after failed directory sync");
+    assert!(
+        complete.is_file(),
+        "completion is visible after failed directory sync"
+    );
     let manifest = fs::read(destination.join("BACKUP.manifest"))
         .fixture("retain exact manifest after uncertain completion");
     let completion = fs::read(&complete).fixture("retain visible completion");
 
     crate::durability::fail_directory_sync_once_after_file_exists(&destination, &complete);
-    assert!(matches!(
-        backup_owner_root_v1(&owner, &backups, id("uncertain-snapshot")),
-        Err(ArtifactOwnerReconciliationError::Durability(
-            crate::HostDurabilityError::Indeterminate(_)
-        ))
-    ), "visible bytes cannot acknowledge a backup while resynchronization still fails");
+    assert!(
+        matches!(
+            backup_owner_root_v1(&owner, &backups, id("uncertain-snapshot")),
+            Err(ArtifactOwnerReconciliationError::Durability(
+                crate::HostDurabilityError::Indeterminate(_)
+            ))
+        ),
+        "visible bytes cannot acknowledge a backup while resynchronization still fails"
+    );
     assert_eq!(
         fs::read(&complete).fixture("completion never rewritten"),
         completion
