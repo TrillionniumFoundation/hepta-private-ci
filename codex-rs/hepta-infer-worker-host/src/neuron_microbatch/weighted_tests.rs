@@ -51,8 +51,14 @@ fn drive_head() -> LightweightHeadV1 {
 
 fn selections() -> Vec<WeightedNeuronHeadModelsV1> {
     vec![
-        WeightedNeuronHeadModelsV1 { drive_model: id("drive"), prediction_model: id("prediction") },
-        WeightedNeuronHeadModelsV1 { drive_model: id("prediction"), prediction_model: id("drive") },
+        WeightedNeuronHeadModelsV1 {
+            drive_model: id("drive"),
+            prediction_model: id("prediction"),
+        },
+        WeightedNeuronHeadModelsV1 {
+            drive_model: id("prediction"),
+            prediction_model: id("drive"),
+        },
     ]
 }
 
@@ -66,9 +72,24 @@ fn adapter(
         ..drive_head()
     };
     let mut models = CompatibleModelIndexV1::new();
-    models.register(id("drive"), generation(), digest(b"weighted.encoder"), drive).expect("drive");
-    models.register(id("prediction"), generation(), digest(b"weighted.encoder"), prediction).expect("prediction");
-    let backend = ReferenceBackendBatchV1::try_new(models, RetiredIdRegistryV1::new()).expect("backend");
+    models
+        .register(
+            id("drive"),
+            generation(),
+            digest(b"weighted.encoder"),
+            drive,
+        )
+        .expect("drive");
+    models
+        .register(
+            id("prediction"),
+            generation(),
+            digest(b"weighted.encoder"),
+            prediction,
+        )
+        .expect("prediction");
+    let backend =
+        ReferenceBackendBatchV1::try_new(models, RetiredIdRegistryV1::new()).expect("backend");
     WeightedNeuronBatchBackendV1::new(backend, selections).expect("explicit weighted pairs")
 }
 
@@ -95,26 +116,50 @@ impl Fixture {
             },
         )
         .expect("independent test verifier");
-        let now = u64::try_from(SystemTime::now().duration_since(UNIX_EPOCH).expect("clock").as_millis())
-            .expect("millis");
-        Self { metrics: root.path().join("metrics.wal"), _root: root, authority, signing, now }
+        let now = u64::try_from(
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .expect("clock")
+                .as_millis(),
+        )
+        .expect("millis");
+        Self {
+            metrics: root.path().join("metrics.wal"),
+            _root: root,
+            authority,
+            signing,
+            now,
+        }
     }
 
     fn metrics(&self) -> NeuronMetricsGroupCommitWriterV1 {
-        let file = OpenOptions::new().read(true).write(true).create(true).truncate(false)
-            .open(&self.metrics).expect("metrics file");
+        let file = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create(true)
+            .truncate(false)
+            .open(&self.metrics)
+            .expect("metrics file");
         NeuronMetricsGroupCommitWriterV1::open(file, digest(b"weighted.scope"), generation())
             .expect("durable metrics")
     }
 
     fn worker(&self) -> NeuronMicrobatchWorkerV1 {
         NeuronMicrobatchWorkerV1::new_authorized(
-            id("weighted.worker"), generation(), digest(b"weighted.scope"), self.metrics(), self.authority.clone(),
+            id("weighted.worker"),
+            generation(),
+            digest(b"weighted.scope"),
+            self.metrics(),
+            self.authority.clone(),
         )
         .expect("authorized worker")
     }
 
-    fn plan(&self, backend: &WeightedNeuronBatchBackendV1, requests: usize) -> NeuronMicrobatchPlanV1 {
+    fn plan(
+        &self,
+        backend: &WeightedNeuronBatchBackendV1,
+        requests: usize,
+    ) -> NeuronMicrobatchPlanV1 {
         let snapshot = NeuronFrozenFeatureV1::freeze(
             NeuronSnapshotIdentityV1 {
                 subject_id: id("weighted.subject"),
@@ -141,8 +186,13 @@ impl Fixture {
                 }
             })
             .collect();
-        NeuronMicrobatchPlanV1::freeze(id("weighted.worker"), Arc::new(snapshot), self.now + 60_000, heads)
-            .expect("bound current plan")
+        NeuronMicrobatchPlanV1::freeze(
+            id("weighted.worker"),
+            Arc::new(snapshot),
+            self.now + 60_000,
+            heads,
+        )
+        .expect("bound current plan")
     }
 
     fn grant(&self, plan: &NeuronMicrobatchPlanV1) -> SignedFinalUseGrant {
@@ -157,7 +207,11 @@ impl Fixture {
             expires_at_unix_ms: self.now + 30_000,
         };
         SignedFinalUseGrant {
-            signature: self.signing.sign(&grant.signing_bytes().expect("signing bytes")).to_bytes().to_vec(),
+            signature: self
+                .signing
+                .sign(&grant.signing_bytes().expect("signing bytes"))
+                .to_bytes()
+                .to_vec(),
             grant,
         }
     }
@@ -170,25 +224,50 @@ fn full_signed_batch_computes_256_real_output_pairs_and_rejects_cold_replay() {
     let plan = fixture.plan(&backend, MAX_BATCH);
     let signed = fixture.grant(&plan);
     let mut worker = fixture.worker();
-    let output = worker.run_authorized(
-        fixture.now, &plan, &signed, &mut backend, NeuronHostResourceSampleV1::default(),
-    ).expect("signed weighted arithmetic and durable Complete");
-    let observed = output.results.into_iter()
-        .map(|v| (v.request_id, v.head_digest, v.drive_q24, v.prediction_q24)).collect::<Vec<_>>();
-    let expected = (0..MAX_BATCH).map(|index| {
-        let (drive, prediction) = if index % 2 == 0 {
-            (vec![Q24 / 4, Q24 / 2], vec![Q24 / 8, 5 * Q24 / 16])
-        } else {
-            (vec![Q24 / 8, 5 * Q24 / 16], vec![Q24 / 4, Q24 / 2])
-        };
-        (id(&format!("weighted.request.{index}")), backend.heads()[index % 2].digest(), drive, prediction)
-    }).collect::<Vec<_>>();
+    let output = worker
+        .run_authorized(
+            fixture.now,
+            &plan,
+            &signed,
+            &mut backend,
+            NeuronHostResourceSampleV1::default(),
+        )
+        .expect("signed weighted arithmetic and durable Complete");
+    let observed = output
+        .results
+        .into_iter()
+        .map(|v| (v.request_id, v.head_digest, v.drive_q24, v.prediction_q24))
+        .collect::<Vec<_>>();
+    let expected = (0..MAX_BATCH)
+        .map(|index| {
+            let (drive, prediction) = if index % 2 == 0 {
+                (vec![Q24 / 4, Q24 / 2], vec![Q24 / 8, 5 * Q24 / 16])
+            } else {
+                (vec![Q24 / 8, 5 * Q24 / 16], vec![Q24 / 4, Q24 / 2])
+            };
+            (
+                id(&format!("weighted.request.{index}")),
+                backend.heads()[index % 2].digest(),
+                drive,
+                prediction,
+            )
+        })
+        .collect::<Vec<_>>();
     assert_eq!(observed, expected);
-    assert_eq!((output.metric_sequence, output.authority), (2, AuthorityPosture::DENY_ALL));
+    assert_eq!(
+        (output.metric_sequence, output.authority),
+        (2, AuthorityPosture::DENY_ALL)
+    );
     drop(worker);
     let mut recovered = fixture.worker();
     assert_eq!(
-        recovered.run_authorized(fixture.now, &plan, &signed, &mut backend, NeuronHostResourceSampleV1::default()),
+        recovered.run_authorized(
+            fixture.now,
+            &plan,
+            &signed,
+            &mut backend,
+            NeuronHostResourceSampleV1::default()
+        ),
         Err(NeuronMicrobatchErrorV1::PlanReplayed)
     );
     assert_eq!(recovered.metrics.recorded_sequence(), 2);
@@ -205,18 +284,36 @@ fn rehashed_weights_and_swapped_roles_require_a_new_final_use_grant() {
     changed.weights_q24[0][1] += Q24 / 8;
     let mut swapped = selections();
     swapped.reverse();
-    for mut replacement in [adapter(changed, selections()), adapter(drive_head(), swapped)] {
-        assert_ne!(replacement.heads()[0].digest(), original.heads()[0].digest());
+    for mut replacement in [
+        adapter(changed, selections()),
+        adapter(drive_head(), swapped),
+    ] {
+        assert_ne!(
+            replacement.heads()[0].digest(),
+            original.heads()[0].digest()
+        );
         let rehashed = fixture.plan(&replacement, /*requests*/ 1);
         assert!(matches!(
-            worker.run_authorized(fixture.now, &rehashed, &signed, &mut replacement, NeuronHostResourceSampleV1::default()),
+            worker.run_authorized(
+                fixture.now,
+                &rehashed,
+                &signed,
+                &mut replacement,
+                NeuronHostResourceSampleV1::default()
+            ),
             Err(NeuronMicrobatchErrorV1::FinalUse(_))
         ));
         assert_eq!(worker.metrics.recorded_sequence(), 0);
     }
-    let output = worker.run_authorized(
-        fixture.now, &plan, &signed, &mut original, NeuronHostResourceSampleV1::default(),
-    ).expect("rejected different bindings did not consume the original grant");
+    let output = worker
+        .run_authorized(
+            fixture.now,
+            &plan,
+            &signed,
+            &mut original,
+            NeuronHostResourceSampleV1::default(),
+        )
+        .expect("rejected different bindings did not consume the original grant");
     assert_eq!(output.metric_sequence, 2);
 }
 
@@ -231,18 +328,36 @@ fn mismatched_weighted_catalog_after_intent_never_acknowledges_or_redispatches()
     let mut replacement = adapter(changed, selections());
     let mut worker = fixture.worker();
     assert_eq!(
-        worker.run_authorized(fixture.now, &plan, &signed, &mut replacement, NeuronHostResourceSampleV1::default()),
+        worker.run_authorized(
+            fixture.now,
+            &plan,
+            &signed,
+            &mut replacement,
+            NeuronHostResourceSampleV1::default()
+        ),
         Err(NeuronMicrobatchErrorV1::BackendRejected)
     );
     assert_eq!(worker.metrics.recorded_sequence(), 1);
     assert_eq!(
-        worker.run_authorized(fixture.now, &plan, &signed, &mut original, NeuronHostResourceSampleV1::default()),
+        worker.run_authorized(
+            fixture.now,
+            &plan,
+            &signed,
+            &mut original,
+            NeuronHostResourceSampleV1::default()
+        ),
         Err(NeuronMicrobatchErrorV1::Poisoned)
     );
     drop(worker);
     let mut recovered = fixture.worker();
     assert_eq!(
-        recovered.run_authorized(fixture.now, &plan, &signed, &mut original, NeuronHostResourceSampleV1::default()),
+        recovered.run_authorized(
+            fixture.now,
+            &plan,
+            &signed,
+            &mut original,
+            NeuronHostResourceSampleV1::default()
+        ),
         Err(NeuronMicrobatchErrorV1::PlanReplayed)
     );
     assert_eq!(recovered.metrics.recorded_sequence(), 1);
@@ -255,10 +370,20 @@ fn weighted_adapter_does_not_create_worker_authority() {
     let plan = fixture.plan(&backend, /*requests*/ 1);
     let signed = fixture.grant(&plan);
     let mut unsigned = NeuronMicrobatchWorkerV1::new(
-        id("weighted.worker"), generation(), digest(b"weighted.scope"), fixture.metrics(),
-    ).expect("worker with no authority");
+        id("weighted.worker"),
+        generation(),
+        digest(b"weighted.scope"),
+        fixture.metrics(),
+    )
+    .expect("worker with no authority");
     assert_eq!(
-        unsigned.run_authorized(fixture.now, &plan, &signed, &mut backend, NeuronHostResourceSampleV1::default()),
+        unsigned.run_authorized(
+            fixture.now,
+            &plan,
+            &signed,
+            &mut backend,
+            NeuronHostResourceSampleV1::default()
+        ),
         Err(NeuronMicrobatchErrorV1::MissingAuthority)
     );
     assert_eq!(unsigned.metrics.recorded_sequence(), 0);
