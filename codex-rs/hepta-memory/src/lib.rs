@@ -51,6 +51,12 @@ mod shared_experience;
 pub use shared_experience::SharedExperienceGrantV1;
 pub use shared_experience::SharedExperiencePurposeV1;
 pub use shared_experience::SharedExperienceUseV1;
+pub use shared_experience::SharedReplayConsumerBudgetV1;
+pub use shared_experience::SharedReplayConsumerEntryV1;
+pub use shared_experience::SharedReplayConsumerOutcomeV1;
+pub use shared_experience::SharedReplayOwnerV1;
+pub use shared_experience::SharedReplaySourceEvidenceV1;
+pub use shared_experience::with_shared_replay_sources_v1;
 
 pub use lane_c_snapshot::CognitiveOwnerFrontiers;
 pub use lane_c_snapshot::DURABLE_SQLITE_MEMORY_KIND;

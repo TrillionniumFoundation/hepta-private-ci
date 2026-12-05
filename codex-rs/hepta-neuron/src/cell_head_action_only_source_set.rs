@@ -1,5 +1,6 @@
 //! Explicit multi-source algebra, preserving every original source context.
 
+use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 use std::time::Instant;
 
@@ -136,6 +137,19 @@ impl CellHeadActionOnlySourceSetV1 {
     /// ownership and original content commitments for independent host readback.
     pub fn contributions(&self) -> &[CellHeadActionOnlyStatisticsV1] {
         &self.sources
+    }
+
+    /// Private normalized membership for descriptive row export, not authority.
+    pub(crate) fn row_contexts(&self) -> BTreeMap<Digest32, Digest32> {
+        self.sources
+            .iter()
+            .flat_map(|source| {
+                source
+                    .rows
+                    .iter()
+                    .map(move |row| (row.row_id, source.context_digest))
+            })
+            .collect()
     }
 
     /// Descriptive export from the complete actual normalized private object.

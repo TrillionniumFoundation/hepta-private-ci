@@ -18,6 +18,12 @@ pub(super) struct Facts {
 }
 
 pub(super) fn validate(i: &CellHeadSourceSetTrainingInputsV1) -> Result<Facts, E> {
+    Ok(validate_parts(i)?.0)
+}
+
+fn validate_parts(
+    i: &CellHeadSourceSetTrainingInputsV1,
+) -> Result<(Facts, rows::Dataset, StrictMaterial<String>), E> {
     i.owner_budget.validate()?;
     let bytes = &i.material_observations;
     if bytes.is_empty()
@@ -217,8 +223,91 @@ pub(super) fn validate(i: &CellHeadSourceSetTrainingInputsV1) -> Result<Facts, E
     {
         return Err(E::CapacityExceeded);
     }
-    Ok(Facts {
-        retention_rows: data.9.len(),
-        coverage,
+    Ok((
+        Facts {
+            retention_rows: data.9.len(),
+            coverage,
+        },
+        data,
+        material,
+    ))
+}
+
+fn source_rows_view(
+    i: &CellHeadSourceSetTrainingInputsV1,
+) -> Result<crate::CellHeadSourceRowsViewV1, E> {
+    use crate::CellHeadSourceRowObservationV1;
+    use crate::cell_head_update::source_rows::SourceRowsParts;
+    let (facts, data, material) = validate_parts(i)?;
+    let mut observed = Vec::with_capacity(data.8.len() + data.9.len());
+    for row in data.8 {
+        let context = *facts
+            .coverage
+            .get(&(CellHeadSourceGrantRowKindV1::Training, row.0))
+            .ok_or(E::ContextMismatch)?;
+        observed.push(CellHeadSourceRowObservationV1 {
+            kind: 0,
+            context,
+            row: row.0,
+            source: row.1,
+            encoder: row.2,
+            generations: vec![row.3],
+            input: row.4,
+            features: row.5,
+            values_q24: row.6,
+            targets_q24: row.7,
+        });
+    }
+    for row in data.9 {
+        let context = *facts
+            .coverage
+            .get(&(CellHeadSourceGrantRowKindV1::Retention, row.0))
+            .ok_or(E::ContextMismatch)?;
+        observed.push(CellHeadSourceRowObservationV1 {
+            kind: 1,
+            context,
+            row: row.0,
+            source: row.1,
+            encoder: row.2,
+            generations: row.3.to_vec(),
+            input: row.4,
+            features: row.5,
+            values_q24: row.6,
+            targets_q24: row.7,
+        });
+    }
+    crate::CellHeadSourceRowsViewV1::from_validated_parts(SourceRowsParts {
+        target: [
+            i.binding.spec.artifact_digest.into_array(),
+            i.binding.binding_digest.into_array(),
+            i.request.scope.digest().into_array(),
+            i.parent.head().encoder_digest().into_array(),
+        ],
+        generations: [
+            i.request.from_generation.get(),
+            i.request.candidate_generation.get(),
+        ],
+        contexts: material
+            .sources
+            .sources
+            .into_iter()
+            .map(|source| (source.context, source.supervision))
+            .collect(),
+        rows: observed,
     })
+}
+
+impl CellHeadSourceSetTrainingUseV1<'_> {
+    /// Full original strict cold checks precede this read-only observation.
+    /// The result does not create an Encoder batch or revive a consumed attempt.
+    pub fn source_rows_view(&self) -> Result<crate::CellHeadSourceRowsViewV1, E> {
+        source_rows_view(self.inputs())
+    }
+}
+
+impl CellHeadSourceSetTrainingPreviewV1 {
+    /// Exact row facts without embedding this preview's outer grants/use digest.
+    pub fn source_rows_view(&self) -> Result<crate::CellHeadSourceRowsViewV1, E> {
+        source_rows_view(self.inputs())
+    }
 }

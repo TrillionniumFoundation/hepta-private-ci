@@ -16,6 +16,8 @@ mod budgets;
 mod cold;
 #[path = "cell_head_source_set_training_crash_tests.rs"]
 mod crash;
+#[path = "cell_head_source_rows_tests.rs"]
+mod source_rows;
 
 #[test]
 fn strict_original_fit_cold_loads_exact_ordinary_artifact_and_never_a_permit() -> TestResult {

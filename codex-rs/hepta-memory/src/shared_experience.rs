@@ -9,6 +9,9 @@ use codex_hepta_contracts::Sha256Digest;
 use sha2::Digest;
 use sha2::Sha256;
 use sqlx::Row;
+use sqlx::Sqlite;
+use sqlx::Transaction;
+use sqlx::sqlite::SqliteRow;
 
 use crate::CognitiveAccess;
 use crate::CognitiveStore;
@@ -24,6 +27,15 @@ use crate::framing::frame_part;
 const MAX_POLICY_IDENTITIES: i64 = 4096;
 const MAX_POLICY_REVISIONS: i64 = 1024;
 const MAX_LIFETIME_SECONDS: i64 = 31 * 24 * 60 * 60;
+
+#[path = "shared_experience_consumer.rs"]
+mod consumer;
+pub use consumer::SharedReplayConsumerBudgetV1;
+pub use consumer::SharedReplayConsumerEntryV1;
+pub use consumer::SharedReplayConsumerOutcomeV1;
+pub use consumer::SharedReplayOwnerV1;
+pub use consumer::SharedReplaySourceEvidenceV1;
+pub use consumer::with_shared_replay_sources_v1;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum SharedExperiencePurposeV1 {
@@ -278,8 +290,26 @@ impl CognitiveStore {
         purpose: &SharedExperiencePurposeV1,
     ) -> Result<SharedExperienceUseV1, CognitiveStoreError> {
         let mut tx = self.pool.begin().await.map_err(unavailable)?;
+        let row = self
+            .read_shared_policy_tx(&mut tx, consumer, key, purpose)
+            .await?;
+        let result = self
+            .read_shared_memory_tx(&mut tx, consumer, key, purpose, row)
+            .await?;
+        tx.commit().await.map_err(unavailable)?;
+        result.revalidate_time_window(now()?)?;
+        Ok(result)
+    }
+
+    async fn read_shared_policy_tx(
+        &self,
+        tx: &mut Transaction<'_, Sqlite>,
+        consumer: &FederationConsumerAccess,
+        key: &Sha256Digest,
+        purpose: &SharedExperiencePurposeV1,
+    ) -> Result<SqliteRow, CognitiveStoreError> {
         let row = sqlx::query("SELECT * FROM shared_experience_use_events WHERE policy_id = ? ORDER BY revision DESC LIMIT 1")
-            .bind(key.as_str()).fetch_optional(&mut *tx).await.map_err(unavailable)?
+            .bind(key.as_str()).fetch_optional(&mut **tx).await.map_err(unavailable)?
             .ok_or_else(|| CognitiveStoreError::AccessDenied("shared use unavailable".into()))?;
         let (kind, target, recipient) = purpose.parts()?;
         let denied = row.try_get::<i64, _>("revoked").map_err(unavailable)? != 0
@@ -306,12 +336,23 @@ impl CognitiveStore {
                 "shared use unavailable".into(),
             ));
         }
+        Ok(row)
+    }
+
+    async fn read_shared_memory_tx(
+        &self,
+        tx: &mut Transaction<'_, Sqlite>,
+        consumer: &FederationConsumerAccess,
+        key: &Sha256Digest,
+        purpose: &SharedExperiencePurposeV1,
+        row: SqliteRow,
+    ) -> Result<SharedExperienceUseV1, CognitiveStoreError> {
         let memory_id =
             StableMemoryId::parse(row.try_get::<String, _>("memory_id").map_err(unavailable)?)
                 .map_err(CognitiveStoreError::Corrupt)?;
         let scope_row = sqlx::query("SELECT scope_kind,workspace_sha256 FROM memory_revisions WHERE memory_id = ? AND revision = ?")
             .bind(memory_id.as_str()).bind(row.try_get::<i64,_>("memory_revision").map_err(unavailable)?)
-            .fetch_one(&mut *tx).await.map_err(unavailable)?;
+            .fetch_one(&mut **tx).await.map_err(unavailable)?;
         let scope = crate::cognitive_store::decode_scope(&scope_row)?;
         let owner = match scope {
             crate::CognitiveScope::AgentPrivate => {
@@ -321,7 +362,7 @@ impl CognitiveStore {
                 CognitiveAccess::workspace_private(self.owner_agent_id().clone(), workspace_sha256)
             }
         };
-        let memory = self.latest_memory_tx(&mut tx, &owner, &memory_id).await?;
+        let memory = self.latest_memory_tx(tx, &owner, &memory_id).await?;
         if !valid_memory(&memory, now()?)
             || i64::try_from(memory.id.revision).map_err(unavailable)?
                 != row
@@ -336,7 +377,7 @@ impl CognitiveStore {
                 "shared source changed or withdrawn".into(),
             ));
         }
-        let result = SharedExperienceUseV1 {
+        Ok(SharedExperienceUseV1 {
             policy_id: key.clone(),
             policy_revision: row.try_get::<i64, _>("revision").map_err(unavailable)? as u64,
             owner_id: self.owner_agent_id().clone(),
@@ -344,10 +385,7 @@ impl CognitiveStore {
             purpose: purpose.clone(),
             expires_at_unix_seconds: row.try_get::<i64, _>("expires_at").map_err(unavailable)?,
             memory,
-        };
-        tx.commit().await.map_err(unavailable)?;
-        result.revalidate_time_window(now()?)?;
-        Ok(result)
+        })
     }
 
     pub async fn revalidate_shared_experience(

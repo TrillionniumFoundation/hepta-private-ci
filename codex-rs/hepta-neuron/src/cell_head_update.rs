@@ -41,12 +41,18 @@ mod source_set;
 #[path = "cell_head_update_source_retention.rs"]
 mod source_retention;
 
+#[path = "cell_head_source_rows.rs"]
+pub(crate) mod source_rows;
+
 pub use action_head::CellActionHeadTrainingSpecV1;
 pub use data::CellHeadRetentionSampleV1;
 pub use data::CellHeadUpdateDatasetV1;
 pub use data::CellHeadUpdatePlanV1;
 pub use source_retention::CELL_HEAD_ACTION_ONLY_SOURCE_RETENTION_UPDATE_PROFILE_V1;
 pub use source_retention::CellHeadSourceRetentionGroupV1;
+pub use source_rows::CellHeadSourceRowObservationV1;
+pub use source_rows::CellHeadSourceRowsViewV1;
+pub use source_rows::DecodedCellHeadSourceRowsV1;
 pub use source_set::CELL_HEAD_ACTION_ONLY_SOURCE_SET_UPDATE_PROFILE_V1;
 pub use statistics::CELL_HEAD_ACTION_ONLY_STATISTICS_UPDATE_PROFILE_V1;
 
