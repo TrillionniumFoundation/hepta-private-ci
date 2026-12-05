@@ -101,6 +101,13 @@ class ArtifactClaimTests(unittest.TestCase):
             with self.subTest(name=name, kind="changed"):
                 self.assertTrue(self.findings())
 
+    def test_map_cannot_add_a_unified_complete_state_beside_false_boundaries(self):
+        for value in ("COMPLETE", "complete"):
+            self.implementation["state"] = value
+            self.write()
+            with self.subTest(state=value):
+                self.assertIn("artifact_unified_complete", [code for code, _ in self.findings()])
+
     def test_missing_or_replaced_claim_inputs_do_not_pass(self):
         status = self.root / claims.STATUS_PATH
         status.unlink()

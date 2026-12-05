@@ -269,7 +269,6 @@ def verify_matrix(
                 "native_symbol_unresolved",
                 f"cannot resolve {symbol} in {source_path.relative_to(ROOT)}",
             )
-            status = operation.get("status")
             findings.require(
                 operation.get("status")
                 in {

@@ -3,9 +3,9 @@
 from pathlib import Path
 
 if __package__:
-    from .runtime_codex_evidence import load_json
+    from .runtime_codex_evidence import canonical, load_json
 else:
-    from runtime_codex_evidence import load_json
+    from runtime_codex_evidence import canonical, load_json
 
 STATUS_PATH = "qualification/learning-artifacts/STATUS.json"
 MAP_PATH = "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json"
@@ -44,6 +44,8 @@ def verify_artifact_claim_state(root: Path, findings) -> None:
         for key in ("productionImplementation", "productExecutionProved", "independentAcceptance", "activation", "release"):
             findings.require(boundary.get(key) is False, "artifact_false_completion", f"source mapping may not self-certify {key}")
     findings.require(implementation.get("productionImplementation") is False, "artifact_false_completion", "source mapping may not claim production implementation")
+    declarations = canonical(implementation)
+    findings.require(b'"COMPLETE"' not in declarations and b'"complete"' not in declarations, "artifact_unified_complete", "source mapping may not declare a unified COMPLETE state")
     findings.require(status.get("schema") == "hepta.learning-artifacts-qualification-status.v1", "artifact_status_schema", "unexpected artifact status schema")
     findings.require(status.get("module") == "learning.artifacts", "artifact_status_module", "wrong artifact status module")
     findings.require(status.get("unifiedComplete") is False, "artifact_unified_complete", "source status cannot claim unified completion")
