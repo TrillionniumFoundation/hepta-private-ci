@@ -69,6 +69,10 @@ class LearningCiTests(unittest.TestCase):
         self.assertEqual(retain["with"]["if-no-files-found"], "error")
         self.assertIn("${{ env.EVIDENCE_ROOT }}/", retain["with"]["path"])
         self.assertIn("${{ github.run_id }}-${{ github.run_attempt }}", retain["with"]["name"])
+        disk = self.step("Retain source-bound disk admission")
+        self.assertEqual(disk["if"], "always()")
+        self.assertEqual(disk["with"]["if-no-files-found"], "error")
+        self.assertEqual(disk["with"]["path"], "${{ runner.temp }}/learning-artifacts-disk.json")
         self.assertEqual(self.step("Require actual execution and retained evidence")["if"], "always()")
 
     def test_required_dependency_set_is_explicit_and_preserves_other_owners(self):
