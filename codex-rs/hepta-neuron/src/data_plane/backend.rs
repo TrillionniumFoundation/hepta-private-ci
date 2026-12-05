@@ -1,5 +1,10 @@
 //! Deterministic, non-authorizing execution of bounded shared-feature batches.
 
+mod bound;
+
+pub use bound::WeightedModelBindingV1;
+pub use bound::WeightedModelOutputV1;
+
 use std::collections::BTreeSet;
 
 use codex_hepta_types::AuthorityPosture;

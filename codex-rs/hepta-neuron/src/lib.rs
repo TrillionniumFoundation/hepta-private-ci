@@ -81,6 +81,8 @@ pub use data_plane::NEURON_WIRE_MAX_FEATURES_V1;
 pub use data_plane::NEURON_WIRE_MAX_OUTPUTS_V1;
 pub use data_plane::ReferenceBackendBatchV1;
 pub use data_plane::RetiredIdRegistryV1;
+pub use data_plane::WeightedModelBindingV1;
+pub use data_plane::WeightedModelOutputV1;
 pub use data_plane::plan_microbatch_v1;
 pub use deletion::DeletionRebuildError;
 pub use deletion::NeuronDeletionRebuildPlanV1;
