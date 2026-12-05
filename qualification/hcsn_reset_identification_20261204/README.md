@@ -21,13 +21,17 @@ The audit baseline is `494689d10dde0883f9140b9ed6c42f1c97833fac`. Subsequent res
 | Can the selected observations determine future credit? | `fit53_observability/`: the actual 33-state reference and READ contract; 18 exact certificates, with explicit limits concerning the original encoder and reachable beliefs |
 | Does the real encoder discard its own belief? | `fit53_encoder_contract/`: actual 85-input layout and exact rank-42 certificate; the 48-hidden real-arithmetic map is injective in mass+bank given all 43 public features, without certifying correct beliefs or subsequent decisions |
 | What do the newest repository studies change? | `reports/audit/LATEST_BLIND_AND_QWEN_REVIEW.zh.md`: published blind256 retention failures and Qwen inference-configuration controls; reviewed evidence, not new model runs |
+| Are the new stationary operators checked? | `normalized_flux/`: positive-kernel values, independent BVP sensitivities and Torch autograd; original physical residual failure remains explicit |
+| Is recurrent dynamic BP correct? | `dynamic_flux_qualification/`: two cells, fixed positive active solver and hard delay queue; 18-parameter adjoint/finite-difference qualification, including feedback and initial-state derivatives |
+| Can direct editing replace whole-network training? | `normalized_flux/DIRECT_EDITING_FEASIBILITY.md`: exact fixed-feature and retention conditions, inverse conditioning, and analytic counterexamples |
+| Where are the recovered fullphase GPU outputs? | `reports/fullphase_runs/`: two original T4 seeds, original byte parts and whole hashes; seed65029 remains unresolved |
 | Are all remote checks green? | `reports/ci_diagnosis/`: two first-head representative jobs fail on existing registry HTTP401 before compilation; later heads require their own CI status |
 
 The fullphase source-recovery package under `reports/fullphase_replay_20261204/` is separate from reset-mixture training. Its final lifecycle and independent scientific outcome must be read from actual execution records when present; a recovered source or queued job is not a completed experiment.
 
 ## Restore split original evidence
 
-The original `refinement_arrays.npz` is larger than the repository's per-blob limit. Its exact bytes are stored in numbered parts. Run from this package directory:
+The original arrays and large raw results listed in `SPLIT_ARTIFACTS.json` exceed the repository's per-blob limit. Their exact bytes are stored in numbered parts. Run from this package directory:
 
 ```bash
 python restore_artifacts.py
