@@ -69,4 +69,3 @@ pub struct NduPublicationPendingBeginV1 {
     pub marker_device: u64,
     pub marker_inode: u64,
 }
-
