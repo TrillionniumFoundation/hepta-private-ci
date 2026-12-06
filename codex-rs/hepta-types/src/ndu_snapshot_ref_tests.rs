@@ -26,7 +26,7 @@ fn every_binding_dimension_changes_digest() {
     tampered = initial.clone();
     tampered.revocation_epoch += 1;
     assert_ne!(tampered.semantic_digest().unwrap(), original);
-    tampered = initial.clone();
+    tampered = initial;
     tampered.projection_head_digest = Digest32::of_bytes(b"new-head");
     assert_ne!(tampered.semantic_digest().unwrap(), original);
 }
