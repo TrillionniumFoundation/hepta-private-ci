@@ -1,0 +1,62 @@
+{
+  "activation": "tanh",
+  "backbone": "none; raw64 pixel inputs standardized with train-only moments",
+  "backprop": {
+    "convergence_policy": "record every optimizer result, including budget exhaustion",
+    "ftol": 1e-10,
+    "grid": "same 9 lambda/gamma pairs as DeepAFL",
+    "gtol": 1e-05,
+    "initialization": "zero residual matrices and same frozen-feature ridge head",
+    "maxcor": 20,
+    "maxfun": 700,
+    "maxiter": 300,
+    "method": "manual reverse-mode derivatives with scipy L-BFGS-B",
+    "objective": "(SSE + lambda*||W||^2 + gamma*sum||Omega||^2)/n"
+  },
+  "bias": false,
+  "cost_policy": "report CPU/wall selection cost, selected fit cost, and simulated logical payload bytes separately",
+  "dataset": "sklearn.datasets.load_digits",
+  "failure_policy": "record all failures; no hidden retries or seed replacement",
+  "feature_width": 32,
+  "floating_point": "float64",
+  "meaningful_checks": [
+    "spectral sandwich solution vs independent Kronecker linear solve",
+    "manual BP gradient vs central finite differences on all parameters of a tiny network",
+    "stationarity residual of every selected analytic sandwich solve",
+    "client-partition equality after recomputing every residual feature layer"
+  ],
+  "model_seeds": [
+    17,
+    43
+  ],
+  "official_code_commit": "3b4662251fed069cd74eb1118d11a82e834e2e32",
+  "paper": "https://proceedings.iclr.cc/paper_files/paper/2026/file/6246f93ebf4f2d76ad2bcb3158220d34-Paper-Conference.pdf",
+  "partition_method": "stable label sort followed by contiguous array_split",
+  "partitions": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "residual_layers": 2,
+  "residual_regularization_grid": [
+    1.0,
+    10.0,
+    100.0
+  ],
+  "residual_width": 24,
+  "ridge_grid": [
+    1.0,
+    10.0,
+    100.0
+  ],
+  "schema": "hepta.deepafl-digits-equations.v1",
+  "scope": "equation-level reproduction on sklearn digits; not full paper reproduction",
+  "selection": "highest validation accuracy; then smallest validation MSE; then smallest regularization",
+  "split_seed": 8128,
+  "test_policy": "write selection_lock.json and selected checkpoint hashes before test inference",
+  "test_size": 360,
+  "threads": 1,
+  "validation_size": 360
+}
