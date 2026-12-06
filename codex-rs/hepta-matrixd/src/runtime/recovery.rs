@@ -37,13 +37,15 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
             ));
         }
         let started = Instant::now();
+        let mut observation =
+            TurnObservationBudget::new(started + self.recovery_policy.pass_budget);
         let ids = self
             .store
             .due_inbox_recovery(limit.min(self.recovery_policy.max_batch), now_ms)
             .await?;
         let mut report = MatrixRuntimeRecovery::default();
         for id in ids {
-            if started.elapsed() >= self.recovery_policy.pass_budget {
+            if started.elapsed() >= self.recovery_policy.pass_budget || observation.exhausted() {
                 report.budget_exhausted = true;
                 break;
             }
@@ -64,7 +66,12 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
             let at_ms = now_ms
                 .saturating_add(u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX));
             match self
-                .recover_one_locked(&id, MatrixRecoveryPurpose::Scheduled, at_ms)
+                .recover_one_locked(
+                    &id,
+                    MatrixRecoveryPurpose::Scheduled,
+                    at_ms,
+                    &mut observation,
+                )
                 .await
             {
                 Ok(Some(outcome)) => report.outcomes.push(outcome),
@@ -86,6 +93,7 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
         id: &MatrixEventId,
         purpose: MatrixRecoveryPurpose,
         now_ms: u64,
+        observation: &mut TurnObservationBudget,
     ) -> Result<Option<MatrixDispatchOutcome>, MatrixRuntimeError> {
         let Some(attempt) = self
             .store
@@ -101,7 +109,8 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
                 .inbox(id)
                 .await?
                 .ok_or(MatrixRuntimeError::MissingInbox)?;
-            self.process_inbox_locked(&inbox, purpose, now_ms).await
+            self.process_inbox_locked(&inbox, purpose, now_ms, observation)
+                .await
         }
         .await;
         let (disposition, next) = match &result {
@@ -151,6 +160,8 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
             return Ok(Some(dispatch));
         }
         let started = Instant::now();
+        let mut observation =
+            TurnObservationBudget::new(started + self.recovery_policy.pass_budget);
         let ids = self
             .store
             .inbox_recovery_for_thread(event.thread_id(), self.recovery_policy.max_batch)
@@ -161,7 +172,12 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
                 break;
             }
             let result = self
-                .recover_one_locked(&id, MatrixRecoveryPurpose::Projection, now_ms)
+                .recover_one_locked(
+                    &id,
+                    MatrixRecoveryPurpose::Projection,
+                    now_ms,
+                    &mut observation,
+                )
                 .await;
             if let Err(error) = result
                 && recovery_disposition(&error).is_none()

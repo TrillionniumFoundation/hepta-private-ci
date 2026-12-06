@@ -56,9 +56,20 @@ struct FakeBridgeState {
     inputs: Vec<Vec<UserInput>>,
     admissions: usize,
     unbound_resolutions: usize,
+    persisted_turns: Vec<Turn>,
+    history_requests: Vec<(String, Option<String>)>,
+    force_next_cursor: Option<String>,
+    history_page_size: Option<usize>,
 }
 
 impl FakeRuntimeBridge {
+    fn set_persisted_turns(&self, turns: Vec<Turn>) {
+        self.state
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .persisted_turns = turns;
+    }
+
     fn new(agent_id: AgentId) -> Self {
         Self {
             agent_id,
@@ -110,6 +121,43 @@ impl FakeRuntimeBridge {
 }
 
 impl MatrixRuntimeBridge for FakeRuntimeBridge {
+    fn list_persisted_turns<'a>(
+        &'a self,
+        thread_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> MatrixRuntimeFuture<'a, crate::BridgePage<Turn>> {
+        Box::pin(async move {
+            let mut state = self
+                .state
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            state
+                .history_requests
+                .push((thread_id.to_string(), cursor.map(str::to_owned)));
+            let offset = cursor.unwrap_or("0").parse::<usize>().map_err(|_| {
+                MatrixBridgeError::Protocol("fake history cursor is invalid".to_string())
+            })?;
+            let limit = state
+                .history_page_size
+                .unwrap_or(crate::PERSISTED_TURN_PAGE_SIZE as usize);
+            let data = state
+                .persisted_turns
+                .iter()
+                .skip(offset)
+                .take(limit)
+                .cloned()
+                .collect::<Vec<_>>();
+            let next = offset.saturating_add(data.len());
+            Ok(crate::BridgePage {
+                data,
+                next_cursor: state
+                    .force_next_cursor
+                    .clone()
+                    .or_else(|| (next < state.persisted_turns.len()).then(|| next.to_string())),
+            })
+        })
+    }
+
     fn ensure_room_thread<'a>(
         &'a self,
         room_id: &'a MatrixRoomId,
@@ -630,6 +678,13 @@ async fn queued_recovery_never_recreates_a_missing_core_record() -> anyhow::Resu
     let recovery = runtime.recover_pending(10, 30).await?;
     assert_eq!(recovery.quarantined, 1);
     assert!(recovery.outcomes.is_empty());
+    assert!(
+        fake.state
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .history_requests
+            .is_empty()
+    );
     assert!(matches!(
         runtime.process_event(&event_id, 40).await,
         Err(MatrixRuntimeError::RecoveryDeferred)

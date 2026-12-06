@@ -20,6 +20,14 @@ struct FaultBridge {
 }
 
 impl MatrixRuntimeBridge for FaultBridge {
+    fn list_persisted_turns<'a>(
+        &'a self,
+        thread_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> MatrixRuntimeFuture<'a, crate::BridgePage<Turn>> {
+        self.inner.list_persisted_turns(thread_id, cursor)
+    }
+
     fn ensure_room_thread<'a>(
         &'a self,
         room: &'a MatrixRoomId,
