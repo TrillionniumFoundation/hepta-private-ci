@@ -15,7 +15,7 @@ fn reserved_outcome(writer: &mut LedgerWriter) -> ProductionReservedOutcomeV3 {
     ProductionReservedOutcomeV3 {
         outcome: outcome("reserved-outcome", "reserved-outcome-id", None, 120),
         decision: must(ReservedOutcomeBindingV1::for_decision(
-            snapshot.records().last().expect("appended Decision"),
+            must(snapshot.records().last().ok_or("appended Decision")),
         )),
     }
 }
@@ -42,7 +42,7 @@ fn reserved_outcome_keeps_ancestor_signature_profile_and_cold_identity() {
     assert_eq!(persistent_state(&mut writer), before);
     let append = must(writer.append_reserved_outcome_v3(predecessor, request.clone(), &evidence, 50));
     let snapshot = must(writer.snapshot());
-    let stored = snapshot.records().last().expect("appended outcome");
+    let stored = must(snapshot.records().last().ok_or("appended outcome"));
     let LedgerEvent::AuthenticatedReservedOutcomeV3(value) = &stored.event else {
         panic!("reserved outcome must keep its V3 event");
     };
@@ -131,7 +131,7 @@ fn reserved_outcome_decoder_rejects_recursive_or_unrelated_nested_tags() {
     let predecessor = must(writer.snapshot()).head_digest;
     must(writer.append_reserved_outcome_v3(predecessor, request, &signed, 50));
     let snapshot = must(writer.snapshot());
-    let event = &snapshot.records().last().expect("outcome").event;
+    let event = &must(snapshot.records().last().ok_or("outcome")).event;
     let encoded = crate::ledger::encode_event(event);
     assert_eq!(must(crate::durable_codec::decode_event(&encoded)), *event);
     let nested_tag = b"hepta.learning-ledger.event.v1".len() * 2 + 1 + 4;
