@@ -316,13 +316,45 @@ fn require_restart_anchor_when_published(
 }
 
 fn ensure_owner_schema(root: &Path) -> Result<(), ArtifactOwnerConfigError> {
+    for name in [
+        "writer",
+        "transactions",
+        "payloads",
+        "registries",
+        "witnesses",
+        "heads",
+    ] {
+        match fs::symlink_metadata(root.join(name)) {
+            Ok(metadata) if metadata.file_type().is_symlink() || !metadata.is_dir() => {
+                return Err(ArtifactOwnerConfigError::InvalidPath);
+            }
+            Ok(_) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(error.into()),
+        }
+    }
     let host = root.join("host");
-    if !host.exists() {
-        fs::create_dir(&host)?;
-        crate::sync_directory_v1(root)
-            .map_err(|error| ArtifactOwnerConfigError::Durability(error.to_string()))?;
+    match fs::symlink_metadata(&host) {
+        Ok(metadata) if metadata.file_type().is_symlink() || !metadata.is_dir() => {
+            return Err(ArtifactOwnerConfigError::InvalidPath);
+        }
+        Ok(_) => {}
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            fs::create_dir(&host)?;
+            crate::sync_directory_v1(root)
+                .map_err(|error| ArtifactOwnerConfigError::Durability(error.to_string()))?;
+        }
+        Err(error) => return Err(error.into()),
     }
     let marker = host.join("schema-v1");
+    match fs::symlink_metadata(&marker) {
+        Ok(metadata) if metadata.file_type().is_symlink() || !metadata.is_file() => {
+            return Err(ArtifactOwnerConfigError::InvalidPath);
+        }
+        Ok(_) => {}
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+        Err(error) => return Err(error.into()),
+    }
     match fs::read(&marker) {
         Ok(bytes) if bytes == OWNER_SCHEMA_MAGIC => Ok(()),
         Ok(_) => Err(ArtifactOwnerConfigError::UnsupportedSchema),

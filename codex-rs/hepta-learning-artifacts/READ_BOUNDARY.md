@@ -52,14 +52,23 @@ unsupported; duplicate handles appear only in regression fixtures.
 ## Trust boundary and evidence
 
 Atomic `create_new` closes the final-component existence-check/write race.
-`create_beneath_trusted_root` additionally rejects absolute/parent/non-normal
-relative paths and symlink ancestors below a canonical host-designated root.
-This is not a substitute for an OS directory-handle primitive such as
-`openat2`: the host still prevents concurrent hostile ancestor replacement,
-authenticates the trusted root, witnesses and registry revocations, owns
-parent-directory synchronization and cross-store reconciliation, and separately
-authorizes use. File locking is not authentication or continuous revocation
-freshness. Logical revocation is not physical erasure.
+`create_beneath_trusted_root` rejects absolute/parent/non-normal relative paths.
+On Unix it opens the root and relative ancestors with directory `NOFOLLOW`
+operations, creates the final file relative to the opened parent, and retains
+that parent through file and directory synchronization. Root normalization is
+purely lexical: redundant separators and current-directory components are
+removed; empty roots and any parent (`..`) component are rejected. A symlink used
+as the root itself is refused for bare, trailing-separator and `/.` spellings;
+the same three spellings remain accepted for a real directory. Direct
+`create(path)` and non-Unix contained creation
+retain their existing path checks and host-owned directory-sync boundary.
+
+The host still authenticates the root, witnesses and registry revocations,
+protects ancestors above the supplied root and its intended namespace against
+hostile renames, owns cross-store reconciliation, and separately authorizes use.
+A retained descriptor does not authenticate ownership or prove physical
+power-loss durability. File locking is not authentication or continuous
+revocation freshness. Logical revocation is not physical erasure.
 
 Required tests cover read-only loading, shared readers, writer lock contention,
 transient duplicates, existing empty and truncate-to-zero targets, symlinks,
