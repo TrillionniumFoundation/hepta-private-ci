@@ -204,3 +204,6 @@ fn artifact_limits_cover_the_production_ceiling() {
     };
     assert!(oversized.validate().is_err());
 }
+
+#[path = "durable_payload_recovery_tests.rs"]
+mod payload_recovery_tests;
