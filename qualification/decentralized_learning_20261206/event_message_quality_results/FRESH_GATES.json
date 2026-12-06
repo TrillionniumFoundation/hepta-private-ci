@@ -1,0 +1,1089 @@
+{
+  "schema": "hepta.event-message-quality.predeclared-gates-report.v1",
+  "evaluation_sha256": "45034d3b28fa5b05271b067b5439f4368d116b4ec2a152ddffb2df4c0db8b266",
+  "source_commit": "4283be78bd4fc7171e48eb23d8f9ad8111f70388",
+  "fit_commit": "909edc24fdd35d993fab7adac9bcb301b42b4b05",
+  "fit_manifest_sha256": "4a432558795936e11b27c19af7959fd71bc5ffb0a7bc1640d39086b1cae22299",
+  "rows": 144,
+  "counts": {
+    "forward32": 144,
+    "episode_forwards": 147456,
+    "head_fits": 0
+  },
+  "statistical_significance_claim": false,
+  "fresh_used_for_selection": false,
+  "gates": [
+    {
+      "family": "frozen",
+      "precision": "fp32",
+      "limited_gate": false,
+      "dense_gate": false,
+      "absolute_gate": false,
+      "distributions": [
+        {
+          "distribution": "wide",
+          "mean_mse": {
+            "dense": 0.25927857107134056,
+            "periodic": 0.3013855504142826,
+            "choice": 0.3036536064578427
+          },
+          "mean_a_mse": {
+            "dense": 0.29289601204307436,
+            "periodic": 0.3354156747180816,
+            "choice": 0.3350272433934309
+          },
+          "mean_b_mse": {
+            "dense": 0.22566113009960675,
+            "periodic": 0.2673554261104837,
+            "choice": 0.2722799695222544
+          },
+          "b_retention_failures": [
+            {
+              "seed": 65201,
+              "delta": 0.009420047023207534
+            },
+            {
+              "seed": 65317,
+              "delta": 0.01586260675181439
+            }
+          ],
+          "dense_failures": [
+            {
+              "seed": 65201,
+              "branch": "b_mse",
+              "delta": 0.036699660340885676
+            },
+            {
+              "seed": 65203,
+              "branch": "b_mse",
+              "delta": 0.08822977254547261
+            },
+            {
+              "seed": 65209,
+              "branch": "a_mse",
+              "delta": 0.03144915932090908
+            },
+            {
+              "seed": 65209,
+              "branch": "b_mse",
+              "delta": 0.048597997800113285
+            },
+            {
+              "seed": 65311,
+              "branch": "a_mse",
+              "delta": 0.15106969077040405
+            },
+            {
+              "seed": 65317,
+              "branch": "a_mse",
+              "delta": 0.06833968719211048
+            },
+            {
+              "seed": 65317,
+              "branch": "b_mse",
+              "delta": 0.009640078768284766
+            },
+            {
+              "seed": 65323,
+              "branch": "a_mse",
+              "delta": 0.012005074476331035
+            },
+            {
+              "seed": 65323,
+              "branch": "b_mse",
+              "delta": 0.09463373431435651
+            }
+          ],
+          "absolute_failures": [
+            {
+              "seed": 65201,
+              "branch": "a_mse",
+              "mse": 0.3285006102943787
+            },
+            {
+              "seed": 65201,
+              "branch": "b_mse",
+              "mse": 0.33003550951960936
+            },
+            {
+              "seed": 65203,
+              "branch": "a_mse",
+              "mse": 0.3505618485284612
+            },
+            {
+              "seed": 65203,
+              "branch": "b_mse",
+              "mse": 0.13383462866585366
+            },
+            {
+              "seed": 65209,
+              "branch": "a_mse",
+              "mse": 0.3519579729891814
+            },
+            {
+              "seed": 65209,
+              "branch": "b_mse",
+              "mse": 0.2783228057856497
+            },
+            {
+              "seed": 65311,
+              "branch": "a_mse",
+              "mse": 0.28181401588953015
+            },
+            {
+              "seed": 65311,
+              "branch": "b_mse",
+              "mse": 0.37065427190482436
+            },
+            {
+              "seed": 65317,
+              "branch": "a_mse",
+              "mse": 0.3426851659097201
+            },
+            {
+              "seed": 65317,
+              "branch": "b_mse",
+              "mse": 0.3382632565318471
+            },
+            {
+              "seed": 65323,
+              "branch": "a_mse",
+              "mse": 0.3546438467493137
+            },
+            {
+              "seed": 65323,
+              "branch": "b_mse",
+              "mse": 0.1825693447257425
+            }
+          ],
+          "payload_max": 144,
+          "limited_gate": false
+        },
+        {
+          "distribution": "late",
+          "mean_mse": {
+            "dense": 1.2588894677847573,
+            "periodic": 0.6841630569493743,
+            "choice": 0.6735798879594129
+          },
+          "mean_a_mse": {
+            "dense": 1.9826906345970716,
+            "periodic": 0.7470680689017486,
+            "choice": 0.7480971141761664
+          },
+          "mean_b_mse": {
+            "dense": 0.5350883009724431,
+            "periodic": 0.6212580449970001,
+            "choice": 0.5990626617426594
+          },
+          "b_retention_failures": [
+            {
+              "seed": 65201,
+              "delta": 0.07796489041783294
+            },
+            {
+              "seed": 65317,
+              "delta": 0.04303538079946212
+            }
+          ],
+          "dense_failures": [
+            {
+              "seed": 65201,
+              "branch": "a_mse",
+              "delta": 0.04156776567853193
+            },
+            {
+              "seed": 65201,
+              "branch": "b_mse",
+              "delta": 0.15492891516391205
+            },
+            {
+              "seed": 65203,
+              "branch": "a_mse",
+              "delta": 0.005802401367081433
+            },
+            {
+              "seed": 65203,
+              "branch": "b_mse",
+              "delta": 0.19073012625065977
+            },
+            {
+              "seed": 65209,
+              "branch": "b_mse",
+              "delta": 0.23071147926305874
+            },
+            {
+              "seed": 65311,
+              "branch": "b_mse",
+              "delta": 0.005251890079297716
+            },
+            {
+              "seed": 65317,
+              "branch": "b_mse",
+              "delta": 0.051458714141293216
+            }
+          ],
+          "absolute_failures": [
+            {
+              "seed": 65201,
+              "branch": "a_mse",
+              "mse": 0.7045363866995745
+            },
+            {
+              "seed": 65201,
+              "branch": "b_mse",
+              "mse": 0.7117040192821207
+            },
+            {
+              "seed": 65203,
+              "branch": "a_mse",
+              "mse": 0.7723723068356161
+            },
+            {
+              "seed": 65203,
+              "branch": "b_mse",
+              "mse": 0.3246959634211607
+            },
+            {
+              "seed": 65209,
+              "branch": "a_mse",
+              "mse": 0.7066025566837757
+            },
+            {
+              "seed": 65209,
+              "branch": "b_mse",
+              "mse": 0.7298071115364694
+            },
+            {
+              "seed": 65311,
+              "branch": "a_mse",
+              "mse": 0.7305976580843183
+            },
+            {
+              "seed": 65311,
+              "branch": "b_mse",
+              "mse": 0.7655007408185146
+            },
+            {
+              "seed": 65317,
+              "branch": "a_mse",
+              "mse": 0.7528970505422588
+            },
+            {
+              "seed": 65317,
+              "branch": "b_mse",
+              "mse": 0.7964934718853216
+            },
+            {
+              "seed": 65323,
+              "branch": "a_mse",
+              "mse": 0.821576726211455
+            },
+            {
+              "seed": 65323,
+              "branch": "b_mse",
+              "mse": 0.2661746635123698
+            }
+          ],
+          "payload_max": 144,
+          "limited_gate": false
+        }
+      ]
+    },
+    {
+      "family": "frozen",
+      "precision": "q24_message",
+      "limited_gate": false,
+      "dense_gate": false,
+      "absolute_gate": false,
+      "distributions": [
+        {
+          "distribution": "wide",
+          "mean_mse": {
+            "dense": 0.2593468949258001,
+            "periodic": 0.30139567291142705,
+            "choice": 0.3036530487144254
+          },
+          "mean_a_mse": {
+            "dense": 0.29298739464062173,
+            "periodic": 0.3353977386423871,
+            "choice": 0.33501118191124224
+          },
+          "mean_b_mse": {
+            "dense": 0.22570639521097843,
+            "periodic": 0.26739360718046706,
+            "choice": 0.27229491551760865
+          },
+          "b_retention_failures": [
+            {
+              "seed": 65201,
+              "delta": 0.00942298851157597
+            },
+            {
+              "seed": 65317,
+              "delta": 0.01576305759825769
+            }
+          ],
+          "dense_failures": [
+            {
+              "seed": 65201,
+              "branch": "b_mse",
+              "delta": 0.03649346735914205
+            },
+            {
+              "seed": 65203,
+              "branch": "b_mse",
+              "delta": 0.08812199078062634
+            },
+            {
+              "seed": 65209,
+              "branch": "a_mse",
+              "delta": 0.031063526542972175
+            },
+            {
+              "seed": 65209,
+              "branch": "b_mse",
+              "delta": 0.04863785317075797
+            },
+            {
+              "seed": 65311,
+              "branch": "a_mse",
+              "delta": 0.15103811746997878
+            },
+            {
+              "seed": 65317,
+              "branch": "a_mse",
+              "delta": 0.06792345298148805
+            },
+            {
+              "seed": 65317,
+              "branch": "b_mse",
+              "delta": 0.009709556253639062
+            },
+            {
+              "seed": 65323,
+              "branch": "a_mse",
+              "delta": 0.012254684581701425
+            },
+            {
+              "seed": 65323,
+              "branch": "b_mse",
+              "delta": 0.09465206298419386
+            }
+          ],
+          "absolute_failures": [
+            {
+              "seed": 65201,
+              "branch": "a_mse",
+              "mse": 0.328499694193061
+            },
+            {
+              "seed": 65201,
+              "branch": "b_mse",
+              "mse": 0.3300957024378647
+            },
+            {
+              "seed": 65203,
+              "branch": "a_mse",
+              "mse": 0.35044457594371825
+            },
+            {
+              "seed": 65203,
+              "branch": "b_mse",
+              "mse": 0.13375836315754455
+            },
+            {
+              "seed": 65209,
+              "branch": "a_mse",
+              "mse": 0.35216263036174045
+            },
+            {
+              "seed": 65209,
+              "branch": "b_mse",
+              "mse": 0.27835418922805577
+            },
+            {
+              "seed": 65311,
+              "branch": "a_mse",
+              "mse": 0.2819162153896453
+            },
+            {
+              "seed": 65311,
+              "branch": "b_mse",
+              "mse": 0.37065108842229677
+            },
+            {
+              "seed": 65317,
+              "branch": "a_mse",
+              "mse": 0.34267488411907365
+            },
+            {
+              "seed": 65317,
+              "branch": "b_mse",
+              "mse": 0.33825338430143936
+            },
+            {
+              "seed": 65323,
+              "branch": "a_mse",
+              "mse": 0.35436909146021467
+            },
+            {
+              "seed": 65323,
+              "branch": "b_mse",
+              "mse": 0.18265676555845065
+            }
+          ],
+          "payload_max": 144,
+          "limited_gate": false
+        },
+        {
+          "distribution": "late",
+          "mean_mse": {
+            "dense": 1.258593638727526,
+            "periodic": 0.6840677415459583,
+            "choice": 0.6735927674002791
+          },
+          "mean_a_mse": {
+            "dense": 1.9821508724063372,
+            "periodic": 0.7469923075848302,
+            "choice": 0.7480760373886225
+          },
+          "mean_b_mse": {
+            "dense": 0.5350364050487147,
+            "periodic": 0.6211431755070865,
+            "choice": 0.5991094974119358
+          },
+          "b_retention_failures": [
+            {
+              "seed": 65201,
+              "delta": 0.0778616292977643
+            },
+            {
+              "seed": 65317,
+              "delta": 0.04336676757363578
+            }
+          ],
+          "dense_failures": [
+            {
+              "seed": 65201,
+              "branch": "a_mse",
+              "delta": 0.04145648364214172
+            },
+            {
+              "seed": 65201,
+              "branch": "b_mse",
+              "delta": 0.15486379125443772
+            },
+            {
+              "seed": 65203,
+              "branch": "a_mse",
+              "delta": 0.006091518333011248
+            },
+            {
+              "seed": 65203,
+              "branch": "b_mse",
+              "delta": 0.19073991200536947
+            },
+            {
+              "seed": 65209,
+              "branch": "b_mse",
+              "delta": 0.2315008037243088
+            },
+            {
+              "seed": 65311,
+              "branch": "b_mse",
+              "delta": 0.0053338430237861445
+            },
+            {
+              "seed": 65317,
+              "branch": "b_mse",
+              "delta": 0.05132869288359654
+            }
+          ],
+          "absolute_failures": [
+            {
+              "seed": 65201,
+              "branch": "a_mse",
+              "mse": 0.7045312211713471
+            },
+            {
+              "seed": 65201,
+              "branch": "b_mse",
+              "mse": 0.7116831062382791
+            },
+            {
+              "seed": 65203,
+              "branch": "a_mse",
+              "mse": 0.7726984559196934
+            },
+            {
+              "seed": 65203,
+              "branch": "b_mse",
+              "mse": 0.3248783889106608
+            },
+            {
+              "seed": 65209,
+              "branch": "a_mse",
+              "mse": 0.7064930393328384
+            },
+            {
+              "seed": 65209,
+              "branch": "b_mse",
+              "mse": 0.7298913106723338
+            },
+            {
+              "seed": 65311,
+              "branch": "a_mse",
+              "mse": 0.7307689839159712
+            },
+            {
+              "seed": 65311,
+              "branch": "b_mse",
+              "mse": 0.7655494280669524
+            },
+            {
+              "seed": 65317,
+              "branch": "a_mse",
+              "mse": 0.752942516938286
+            },
+            {
+              "seed": 65317,
+              "branch": "b_mse",
+              "mse": 0.7965042089944108
+            },
+            {
+              "seed": 65323,
+              "branch": "a_mse",
+              "mse": 0.8210220070535986
+            },
+            {
+              "seed": 65323,
+              "branch": "b_mse",
+              "mse": 0.26615054158897783
+            }
+          ],
+          "payload_max": 144,
+          "limited_gate": false
+        }
+      ]
+    },
+    {
+      "family": "program16_11",
+      "precision": "fp32",
+      "limited_gate": true,
+      "dense_gate": false,
+      "absolute_gate": false,
+      "distributions": [
+        {
+          "distribution": "wide",
+          "mean_mse": {
+            "dense": 0.21886474308957946,
+            "periodic": 0.27938122300426066,
+            "choice": 0.2749218234710041
+          },
+          "mean_a_mse": {
+            "dense": 0.21614812521874896,
+            "periodic": 0.28445637272201524,
+            "choice": 0.2803935391156285
+          },
+          "mean_b_mse": {
+            "dense": 0.22158136096040998,
+            "periodic": 0.27430607328650614,
+            "choice": 0.2694501078263797
+          },
+          "b_retention_failures": [],
+          "dense_failures": [
+            {
+              "seed": 65201,
+              "branch": "a_mse",
+              "delta": 0.038866667282555695
+            },
+            {
+              "seed": 65201,
+              "branch": "b_mse",
+              "delta": 0.028396696183565107
+            },
+            {
+              "seed": 65203,
+              "branch": "a_mse",
+              "delta": 0.07051795077598533
+            },
+            {
+              "seed": 65203,
+              "branch": "b_mse",
+              "delta": 0.06388708304490023
+            },
+            {
+              "seed": 65209,
+              "branch": "a_mse",
+              "delta": 0.01938461066532393
+            },
+            {
+              "seed": 65209,
+              "branch": "b_mse",
+              "delta": 0.09249692866553999
+            },
+            {
+              "seed": 65311,
+              "branch": "a_mse",
+              "delta": 0.12590067083719006
+            },
+            {
+              "seed": 65317,
+              "branch": "a_mse",
+              "delta": 0.0933969333531047
+            },
+            {
+              "seed": 65317,
+              "branch": "b_mse",
+              "delta": 0.04618156894905362
+            },
+            {
+              "seed": 65323,
+              "branch": "a_mse",
+              "delta": 0.03740565046711747
+            },
+            {
+              "seed": 65323,
+              "branch": "b_mse",
+              "delta": 0.06612531664105487
+            }
+          ],
+          "absolute_failures": [
+            {
+              "seed": 65201,
+              "branch": "a_mse",
+              "mse": 0.23347867759038132
+            },
+            {
+              "seed": 65201,
+              "branch": "b_mse",
+              "mse": 0.28816990830653294
+            },
+            {
+              "seed": 65203,
+              "branch": "a_mse",
+              "mse": 0.33106016862874954
+            },
+            {
+              "seed": 65203,
+              "branch": "b_mse",
+              "mse": 0.15787226392820455
+            },
+            {
+              "seed": 65209,
+              "branch": "a_mse",
+              "mse": 0.3532501635435489
+            },
+            {
+              "seed": 65209,
+              "branch": "b_mse",
+              "mse": 0.2904909082464199
+            },
+            {
+              "seed": 65311,
+              "branch": "a_mse",
+              "mse": 0.20306229906550036
+            },
+            {
+              "seed": 65311,
+              "branch": "b_mse",
+              "mse": 0.35733186340173984
+            },
+            {
+              "seed": 65317,
+              "branch": "a_mse",
+              "mse": 0.27014927016889007
+            },
+            {
+              "seed": 65317,
+              "branch": "b_mse",
+              "mse": 0.290284779503899
+            },
+            {
+              "seed": 65323,
+              "branch": "a_mse",
+              "mse": 0.2913606556967007
+            },
+            {
+              "seed": 65323,
+              "branch": "b_mse",
+              "mse": 0.23255092357148188
+            }
+          ],
+          "payload_max": 144,
+          "limited_gate": true
+        },
+        {
+          "distribution": "late",
+          "mean_mse": {
+            "dense": 1.2246834763342742,
+            "periodic": 0.7009987179576344,
+            "choice": 0.6893200393760702
+          },
+          "mean_a_mse": {
+            "dense": 1.6543291464515428,
+            "periodic": 0.7637351742052036,
+            "choice": 0.7549433519471758
+          },
+          "mean_b_mse": {
+            "dense": 0.7950378062170055,
+            "periodic": 0.6382622617100651,
+            "choice": 0.6236967268049648
+          },
+          "b_retention_failures": [],
+          "dense_failures": [
+            {
+              "seed": 65201,
+              "branch": "a_mse",
+              "delta": 0.27240791730564373
+            },
+            {
+              "seed": 65203,
+              "branch": "b_mse",
+              "delta": 0.4387133806135203
+            },
+            {
+              "seed": 65209,
+              "branch": "b_mse",
+              "delta": 0.2763746356597082
+            },
+            {
+              "seed": 65311,
+              "branch": "b_mse",
+              "delta": 0.05386044256360023
+            },
+            {
+              "seed": 65317,
+              "branch": "b_mse",
+              "delta": 0.03558726440191384
+            }
+          ],
+          "absolute_failures": [
+            {
+              "seed": 65201,
+              "branch": "a_mse",
+              "mse": 0.5652444069965181
+            },
+            {
+              "seed": 65201,
+              "branch": "b_mse",
+              "mse": 0.5248454453146911
+            },
+            {
+              "seed": 65203,
+              "branch": "a_mse",
+              "mse": 0.7715735920179029
+            },
+            {
+              "seed": 65203,
+              "branch": "b_mse",
+              "mse": 0.6360800657532579
+            },
+            {
+              "seed": 65209,
+              "branch": "a_mse",
+              "mse": 0.7060187230353601
+            },
+            {
+              "seed": 65209,
+              "branch": "b_mse",
+              "mse": 0.7153507475865825
+            },
+            {
+              "seed": 65311,
+              "branch": "a_mse",
+              "mse": 0.8832777874191362
+            },
+            {
+              "seed": 65311,
+              "branch": "b_mse",
+              "mse": 0.7562987669219019
+            },
+            {
+              "seed": 65317,
+              "branch": "a_mse",
+              "mse": 0.7801150100991556
+            },
+            {
+              "seed": 65317,
+              "branch": "b_mse",
+              "mse": 0.6555193211914758
+            },
+            {
+              "seed": 65323,
+              "branch": "a_mse",
+              "mse": 0.8234305921149818
+            },
+            {
+              "seed": 65323,
+              "branch": "b_mse",
+              "mse": 0.4540860140618796
+            }
+          ],
+          "payload_max": 144,
+          "limited_gate": true
+        }
+      ]
+    },
+    {
+      "family": "program16_11",
+      "precision": "q24_message",
+      "limited_gate": true,
+      "dense_gate": false,
+      "absolute_gate": false,
+      "distributions": [
+        {
+          "distribution": "wide",
+          "mean_mse": {
+            "dense": 0.21883197392115952,
+            "periodic": 0.27933732013263046,
+            "choice": 0.27492783814505417
+          },
+          "mean_a_mse": {
+            "dense": 0.21613621852550158,
+            "periodic": 0.2843318144189949,
+            "choice": 0.280363354490279
+          },
+          "mean_b_mse": {
+            "dense": 0.2215277293168175,
+            "periodic": 0.2743428258462661,
+            "choice": 0.2694923217998294
+          },
+          "b_retention_failures": [],
+          "dense_failures": [
+            {
+              "seed": 65201,
+              "branch": "a_mse",
+              "delta": 0.03874116175196729
+            },
+            {
+              "seed": 65201,
+              "branch": "b_mse",
+              "delta": 0.02842231030858189
+            },
+            {
+              "seed": 65203,
+              "branch": "a_mse",
+              "delta": 0.07035372332542267
+            },
+            {
+              "seed": 65203,
+              "branch": "b_mse",
+              "delta": 0.0640221744019191
+            },
+            {
+              "seed": 65209,
+              "branch": "a_mse",
+              "delta": 0.0199236348954267
+            },
+            {
+              "seed": 65209,
+              "branch": "b_mse",
+              "delta": 0.0926344445025995
+            },
+            {
+              "seed": 65311,
+              "branch": "a_mse",
+              "delta": 0.1257380935922861
+            },
+            {
+              "seed": 65317,
+              "branch": "a_mse",
+              "delta": 0.09365073970321783
+            },
+            {
+              "seed": 65317,
+              "branch": "b_mse",
+              "delta": 0.04619121062147541
+            },
+            {
+              "seed": 65323,
+              "branch": "a_mse",
+              "delta": 0.036955462520343874
+            },
+            {
+              "seed": 65323,
+              "branch": "b_mse",
+              "delta": 0.06624621828349483
+            }
+          ],
+          "absolute_failures": [
+            {
+              "seed": 65201,
+              "branch": "a_mse",
+              "mse": 0.2334110474036361
+            },
+            {
+              "seed": 65201,
+              "branch": "b_mse",
+              "mse": 0.28818400689443774
+            },
+            {
+              "seed": 65203,
+              "branch": "a_mse",
+              "mse": 0.3309247356114927
+            },
+            {
+              "seed": 65203,
+              "branch": "b_mse",
+              "mse": 0.1579866291661722
+            },
+            {
+              "seed": 65209,
+              "branch": "a_mse",
+              "mse": 0.35341854024310615
+            },
+            {
+              "seed": 65209,
+              "branch": "b_mse",
+              "mse": 0.29062260342515944
+            },
+            {
+              "seed": 65311,
+              "branch": "a_mse",
+              "mse": 0.20288912614626892
+            },
+            {
+              "seed": 65311,
+              "branch": "b_mse",
+              "mse": 0.3572974315832458
+            },
+            {
+              "seed": 65317,
+              "branch": "a_mse",
+              "mse": 0.2703713275831634
+            },
+            {
+              "seed": 65317,
+              "branch": "b_mse",
+              "mse": 0.2902213126467535
+            },
+            {
+              "seed": 65323,
+              "branch": "a_mse",
+              "mse": 0.29116534995400656
+            },
+            {
+              "seed": 65323,
+              "branch": "b_mse",
+              "mse": 0.2326419470832078
+            }
+          ],
+          "payload_max": 144,
+          "limited_gate": true
+        },
+        {
+          "distribution": "late",
+          "mean_mse": {
+            "dense": 1.2257221771704816,
+            "periodic": 0.7010031008476235,
+            "choice": 0.689431051959849
+          },
+          "mean_a_mse": {
+            "dense": 1.6562389091159175,
+            "periodic": 0.7637522822974869,
+            "choice": 0.7552333232601964
+          },
+          "mean_b_mse": {
+            "dense": 0.7952054452250459,
+            "periodic": 0.6382539193977602,
+            "choice": 0.6236287806595016
+          },
+          "b_retention_failures": [],
+          "dense_failures": [
+            {
+              "seed": 65201,
+              "branch": "a_mse",
+              "delta": 0.272483030128015
+            },
+            {
+              "seed": 65203,
+              "branch": "b_mse",
+              "delta": 0.4386234447096725
+            },
+            {
+              "seed": 65209,
+              "branch": "b_mse",
+              "delta": 0.27662186023241364
+            },
+            {
+              "seed": 65311,
+              "branch": "b_mse",
+              "delta": 0.053297694019244
+            },
+            {
+              "seed": 65317,
+              "branch": "b_mse",
+              "delta": 0.036466326073139044
+            }
+          ],
+          "absolute_failures": [
+            {
+              "seed": 65201,
+              "branch": "a_mse",
+              "mse": 0.5652932171411795
+            },
+            {
+              "seed": 65201,
+              "branch": "b_mse",
+              "mse": 0.5248634992608006
+            },
+            {
+              "seed": 65203,
+              "branch": "a_mse",
+              "mse": 0.771577518812573
+            },
+            {
+              "seed": 65203,
+              "branch": "b_mse",
+              "mse": 0.6359845460552356
+            },
+            {
+              "seed": 65209,
+              "branch": "a_mse",
+              "mse": 0.7060733106857575
+            },
+            {
+              "seed": 65209,
+              "branch": "b_mse",
+              "mse": 0.7154630436416933
+            },
+            {
+              "seed": 65311,
+              "branch": "a_mse",
+              "mse": 0.8850754504956312
+            },
+            {
+              "seed": 65311,
+              "branch": "b_mse",
+              "mse": 0.7561382265521449
+            },
+            {
+              "seed": 65317,
+              "branch": "a_mse",
+              "mse": 0.7801976395814044
+            },
+            {
+              "seed": 65317,
+              "branch": "b_mse",
+              "mse": 0.655543687242286
+            },
+            {
+              "seed": 65323,
+              "branch": "a_mse",
+              "mse": 0.8231828028446331
+            },
+            {
+              "seed": 65323,
+              "branch": "b_mse",
+              "mse": 0.4537796812048488
+            }
+          ],
+          "payload_max": 144,
+          "limited_gate": true
+        }
+      ]
+    }
+  ]
+}
