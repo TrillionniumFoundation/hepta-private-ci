@@ -1,0 +1,46 @@
+{
+  "baseline_handoff": {
+    "bytes": 2067248,
+    "name": "CHAIN_CONFIRMATION_LATENCY_HANDOFF.zip",
+    "original_gate_status": "FAILED_OPEN",
+    "sha256": "f8296343360898e0362cde0af589ce806035b4992b5ef4e442151335083fa54a"
+  },
+  "conditional_safety_assumptions": [
+    "all policy mutations synchronously change the published generation before a checkpoint can observe the new state",
+    "current-task and current-path inputs come from a trusted atomic backend observation",
+    "backend incarnation is nonreused and failures are observable"
+  ],
+  "explicit_exclusions": [
+    "Linux hook coverage",
+    "atomicity of any real ioctl/syscall",
+    "Rust memory ordering",
+    "performance",
+    "original 4-second gate"
+  ],
+  "fixed_chain_commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "fixed_source_paths": [
+    "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs",
+    "trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs",
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/scalar_cpu.rs"
+  ],
+  "new_design_is_not_existing_kernel_api": true,
+  "primary_os_sources": [
+    {
+      "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+      "used_for": "cgroup.events fields, process/thread migration and delegation; not a general synchronized policy epoch"
+    },
+    {
+      "url": "https://docs.kernel.org/locking/seqlock.html",
+      "used_for": "writer serialization and read sequence consistency obligations; does not prove external kernel writer coverage"
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/inotify.7.html",
+      "used_for": "notification overflow, pseudo-filesystem limitations, and no notification for mounting over a watched directory"
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/scheduler/sched-bwc.html",
+      "used_for": "nominal bandwidth accounting versus period alignment/local runtime slices; not a measured original runner hardware claim"
+    }
+  ],
+  "schema": "chain-resource-contract-reference-scope-v1"
+}

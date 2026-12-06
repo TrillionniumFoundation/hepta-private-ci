@@ -1,0 +1,245 @@
+{
+  "cleanup": "already-collected",
+  "command_argv": [
+    "python3",
+    "scripts/ci/run_from_zero_native.py",
+    "--out",
+    "/home/runner/work/_temp/ci-observations/from-zero-native"
+  ],
+  "consensus_or_model_authority": false,
+  "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain",
+  "failure": null,
+  "final_host_errors": [],
+  "final_parent_lease": {
+    "consensus_or_model_authority": false,
+    "creator_service": "trnm-from-zero-43729710156-1-protocol-contract-21658.service",
+    "current_service": "trnm-from-zero-43729710156-1-protocol-contract-21658.service",
+    "host_readiness_only": true,
+    "parent_identity": {
+      "boot_id": "38ef1f61-4571-46ee-b5c1-71940fd56049",
+      "installed_unit_sha256": "74eb36a63559bf8603c15ddd3753a1db143684a2cefd84cce5aff10a76bbd622",
+      "limits": {
+        "cpu.max": "25000 100000",
+        "cpu.max.burst": "0",
+        "memory.max": "2147483648",
+        "memory.swap.max": "0",
+        "pids.max": "256"
+      },
+      "parent": {
+        "canonical_path": "/sys/fs/cgroup/trnmponpublic.slice",
+        "device": 31,
+        "directory": true,
+        "gid": 0,
+        "inode": 7773,
+        "mode": 493,
+        "symlink": false,
+        "uid": 0
+      },
+      "unit_file": {
+        "ctime_ns": 1794760174139757982,
+        "device": 29,
+        "inode": 1549,
+        "mtime_ns": 1794760174139757982,
+        "path": "/run/systemd/system/trnmponpublic.slice",
+        "sha256": "74eb36a63559bf8603c15ddd3753a1db143684a2cefd84cce5aff10a76bbd622",
+        "size_bytes": 325
+      }
+    },
+    "schema": "trnm-ci-public-fixture-parent-binding-v1",
+    "seal_file": {
+      "ctime_ns": 1794760179267588974,
+      "device": 29,
+      "inode": 1595,
+      "mtime_ns": 1794760179267588974,
+      "path": "/run/trnm-public-fixture-43729710156-1-protocol-contract/parent.json",
+      "sha256": "5c1ce3e1cb1d8f990954fba66c472a558e82ebebf64fed786bfc196829745648",
+      "size_bytes": 3204
+    },
+    "seal_sha256": "5c1ce3e1cb1d8f990954fba66c472a558e82ebebf64fed786bfc196829745648"
+  },
+  "gid": 1001,
+  "host_readiness_only": true,
+  "parent_lease": {
+    "consensus_or_model_authority": false,
+    "creator_service": "trnm-from-zero-43729710156-1-protocol-contract-21658.service",
+    "current_service": "trnm-from-zero-43729710156-1-protocol-contract-21658.service",
+    "host_readiness_only": true,
+    "parent_identity": {
+      "boot_id": "38ef1f61-4571-46ee-b5c1-71940fd56049",
+      "installed_unit_sha256": "74eb36a63559bf8603c15ddd3753a1db143684a2cefd84cce5aff10a76bbd622",
+      "limits": {
+        "cpu.max": "25000 100000",
+        "cpu.max.burst": "0",
+        "memory.max": "2147483648",
+        "memory.swap.max": "0",
+        "pids.max": "256"
+      },
+      "parent": {
+        "canonical_path": "/sys/fs/cgroup/trnmponpublic.slice",
+        "device": 31,
+        "directory": true,
+        "gid": 0,
+        "inode": 7773,
+        "mode": 493,
+        "symlink": false,
+        "uid": 0
+      },
+      "unit_file": {
+        "ctime_ns": 1794760174139757982,
+        "device": 29,
+        "inode": 1549,
+        "mtime_ns": 1794760174139757982,
+        "path": "/run/systemd/system/trnmponpublic.slice",
+        "sha256": "74eb36a63559bf8603c15ddd3753a1db143684a2cefd84cce5aff10a76bbd622",
+        "size_bytes": 325
+      }
+    },
+    "schema": "trnm-ci-public-fixture-parent-binding-v1",
+    "seal_file": {
+      "ctime_ns": 1794760179267588974,
+      "device": 29,
+      "inode": 1595,
+      "mtime_ns": 1794760179267588974,
+      "path": "/run/trnm-public-fixture-43729710156-1-protocol-contract/parent.json",
+      "sha256": "5c1ce3e1cb1d8f990954fba66c472a558e82ebebf64fed786bfc196829745648",
+      "size_bytes": 3204
+    },
+    "seal_sha256": "5c1ce3e1cb1d8f990954fba66c472a558e82ebebf64fed786bfc196829745648"
+  },
+  "parent_reused": false,
+  "passed": false,
+  "preparation": {
+    "binary_path": "/home/runner/work/_temp/target-protocol-contract/release/deps/public_v3_from_zero-e1ce94b852e44392",
+    "binary_sha256": "a71bcd09a369f832af86f1ba050ad2734eec5295a123dc2c546428a8db3a2bf9",
+    "build_env": {
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_ENCODED_RUSTFLAGS": null,
+      "CARGO_HOME": "/home/runner/work/_temp/cargo-protocol-contract",
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_TARGET_DIR": "/home/runner/work/_temp/target-protocol-contract",
+      "OPENSSL_CONF": "/dev/null",
+      "OPENSSL_DIR": "/home/runner/work/_temp/trnm-pq-provider-3.5.9.5De9h48e/install",
+      "OPENSSL_MODULES": "/home/runner/work/_temp/trnm-pq-provider-3.5.9.5De9h48e/install/lib/ossl-modules",
+      "OPENSSL_STATIC": "1",
+      "RUSTFLAGS": null,
+      "RUSTUP_TOOLCHAIN": null,
+      "TRNM_PQ_OPENSSL": "/home/runner/work/_temp/trnm-pq-provider-3.5.9.5De9h48e/install/bin/openssl",
+      "TRNM_PQ_OPENSSL_SHA256": "a34de333a310974877c0306abac2ed65e3a21e5211b7abb61f87443f82b1787f",
+      "TRNM_PQ_OPENSSL_VERSION": "3.5.9"
+    },
+    "completed": true,
+    "consensus_or_model_authority": false,
+    "failure_type": null,
+    "format_preparation": {
+      "process": {
+        "command": [
+          "cargo",
+          "fmt",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "cpu_ns": 15978905000,
+        "cpu_scope": "entire child, not apportioned to nested wall intervals",
+        "exit_code": 0,
+        "involuntary_switches": 118,
+        "major_faults": 0,
+        "max_rss_kib": 275680,
+        "minor_faults": 55319,
+        "rss_scope": "whole waited child including pre-exec image; no Rust-only RSS attribution",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "system_cpu_ns": 194809000,
+        "timed_out": false,
+        "user_cpu_ns": 15784096000,
+        "voluntary_switches": 37,
+        "wait4_cpu_resolution_ns": 1000,
+        "wall_ns": 15983356424
+      },
+      "timeout_seconds": 60,
+      "tool_versions": {
+        "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+        "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+        "rustfmt": "rustfmt 1.9.0-stable (59807616e1 2026-04-14)"
+      }
+    },
+    "native_tests_executed": false,
+    "process": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--test",
+        "public_v3_from_zero",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "cpu_ns": 454474458000,
+      "cpu_scope": "entire child, not apportioned to nested wall intervals",
+      "exit_code": 0,
+      "involuntary_switches": 3769,
+      "major_faults": 274,
+      "max_rss_kib": 1932268,
+      "minor_faults": 4571385,
+      "rss_scope": "whole waited child including pre-exec image; no Rust-only RSS attribution",
+      "stderr_sha256": "d551105c9c84852b7de42988d53b184d5cbba6ae379489855a0525052955281d",
+      "stdout_sha256": "1ba73485849b9157903d04cd58063df8f8d413fa01f8cc76eccf56d78eb00e9b",
+      "system_cpu_ns": 14436337000,
+      "timed_out": false,
+      "user_cpu_ns": 440038121000,
+      "voluntary_switches": 13471,
+      "wait4_cpu_resolution_ns": 1000,
+      "wall_ns": 239170373218
+    },
+    "schema": "trnm-ci-original-native-build-preparation-v1",
+    "service_resource_observation": false,
+    "source_after": {
+      "commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+      "test_sha256": "c20a1d34bcb4ad9d0f37a9b65815aac3c9e50b267edb9a65e856b3acd954064f",
+      "tracked_source_identity": {
+        "base": null,
+        "candidate": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+        "kind": "head",
+        "prospective_merge": null,
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+        "tested_tree": "4c554367bbbff5a8a7183b30eb37a7e321a561cb",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 3999565648,
+        "tracked_entries": 41834,
+        "tracked_worktree_verified": true
+      },
+      "tree": "4c554367bbbff5a8a7183b30eb37a7e321a561cb"
+    },
+    "source_before": {
+      "commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+      "test_sha256": "c20a1d34bcb4ad9d0f37a9b65815aac3c9e50b267edb9a65e856b3acd954064f",
+      "tracked_source_identity": {
+        "base": null,
+        "candidate": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+        "kind": "head",
+        "prospective_merge": null,
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+        "tested_tree": "4c554367bbbff5a8a7183b30eb37a7e321a561cb",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 3999565648,
+        "tracked_entries": 41834,
+        "tracked_worktree_verified": true
+      },
+      "tree": "4c554367bbbff5a8a7183b30eb37a7e321a561cb"
+    },
+    "source_error": null
+  },
+  "schema": "trnm-ci-original-public-host-controller-v2",
+  "service": "trnm-from-zero-43729710156-1-protocol-contract-21658.service",
+  "systemd_run_exit": 1,
+  "uid": 1001
+}
