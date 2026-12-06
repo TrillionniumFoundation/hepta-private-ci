@@ -1,0 +1,435 @@
+{
+  "schema": "hepta.deepafl-rank-actual-kernel-independent-review-v1",
+  "phase": "Additional explicit implementation review after exploratory formula checks",
+  "source_sha256": "68f7a545f469d6d756e024c9895cdc5ad7cc69646e95fc5ac8df998626787b3e",
+  "source_path_after_sha256": "68f7a545f469d6d756e024c9895cdc5ad7cc69646e95fc5ac8df998626787b3e",
+  "exact_matrices_sha256": "921dbf3f0b18d85c72abf83de3bd1a2d43a90ffdb550a6ae08ac48f0b0af1960",
+  "cases": [
+    {
+      "case": "ordinary_nonsquare",
+      "arms": {
+        "dense": {
+          "returned": true,
+          "certificate": {
+            "objective": 8.022407802969276,
+            "stationarity_relative": 1.0208799415143009e-15,
+            "computed_residual_over_gamma": 2.169674158941159e-14,
+            "scaled_computed_residual_over_gamma": 2.169674158941159e-14,
+            "omega_norm": 0.31359261521738646,
+            "normal_condition_upper": 274.0434170562048
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        },
+        "reduced": {
+          "returned": true,
+          "certificate": {
+            "objective": 8.022407802969274,
+            "stationarity_relative": 6.309306737321261e-16,
+            "computed_residual_over_gamma": 1.3409157367215775e-14,
+            "scaled_computed_residual_over_gamma": 1.3409157367215775e-14,
+            "omega_norm": 0.31359261521738657,
+            "normal_condition_upper": 274.0434170562048
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        }
+      },
+      "full_reduced_relative": 3.0641699011426684e-15
+    },
+    {
+      "case": "zero_W",
+      "arms": {
+        "dense": {
+          "returned": true,
+          "certificate": {
+            "objective": 11.319916997438302,
+            "stationarity_relative": 0.0,
+            "computed_residual_over_gamma": 0.0,
+            "scaled_computed_residual_over_gamma": 0.0,
+            "omega_norm": 0.0,
+            "normal_condition_upper": 1.0
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        },
+        "reduced": {
+          "returned": true,
+          "certificate": {
+            "objective": 11.319916997438302,
+            "stationarity_relative": 0.0,
+            "computed_residual_over_gamma": 0.0,
+            "scaled_computed_residual_over_gamma": 0.0,
+            "omega_norm": 0.0,
+            "normal_condition_upper": 1.0
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        }
+      },
+      "full_reduced_relative": 0.0
+    },
+    {
+      "case": "zero_F",
+      "arms": {
+        "dense": {
+          "returned": true,
+          "certificate": {
+            "objective": 11.319916997438302,
+            "stationarity_relative": 0.0,
+            "computed_residual_over_gamma": 0.0,
+            "scaled_computed_residual_over_gamma": 0.0,
+            "omega_norm": 0.0,
+            "normal_condition_upper": 1.0
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        },
+        "reduced": {
+          "returned": true,
+          "certificate": {
+            "objective": 11.319916997438302,
+            "stationarity_relative": 0.0,
+            "computed_residual_over_gamma": 0.0,
+            "scaled_computed_residual_over_gamma": 0.0,
+            "omega_norm": 0.0,
+            "normal_condition_upper": 1.0
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        }
+      },
+      "full_reduced_relative": 0.0
+    },
+    {
+      "case": "zero_R",
+      "arms": {
+        "dense": {
+          "returned": true,
+          "certificate": {
+            "objective": 0.0,
+            "stationarity_relative": 0.0,
+            "computed_residual_over_gamma": 0.0,
+            "scaled_computed_residual_over_gamma": 0.0,
+            "omega_norm": 0.0,
+            "normal_condition_upper": 274.0434170562048
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        },
+        "reduced": {
+          "returned": true,
+          "certificate": {
+            "objective": 0.0,
+            "stationarity_relative": 0.0,
+            "computed_residual_over_gamma": 0.0,
+            "scaled_computed_residual_over_gamma": 0.0,
+            "omega_norm": 0.0,
+            "normal_condition_upper": 274.0434170562048
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        }
+      },
+      "full_reduced_relative": 0.0
+    },
+    {
+      "case": "dependent_F",
+      "arms": {
+        "dense": {
+          "returned": true,
+          "certificate": {
+            "objective": 8.644124268616936,
+            "stationarity_relative": 3.3777070777787693e-16,
+            "computed_residual_over_gamma": 6.750161184744427e-15,
+            "scaled_computed_residual_over_gamma": 6.750161184744427e-15,
+            "omega_norm": 0.1967251846205679,
+            "normal_condition_upper": 347.0727048374609
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        },
+        "reduced": {
+          "returned": true,
+          "certificate": {
+            "objective": 8.644124268616938,
+            "stationarity_relative": 6.767221229475794e-16,
+            "computed_residual_over_gamma": 1.3523918155101153e-14,
+            "scaled_computed_residual_over_gamma": 1.3523918155101153e-14,
+            "omega_norm": 0.196725184620568,
+            "normal_condition_upper": 347.0727048374609
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        }
+      },
+      "full_reduced_relative": 2.214453431412169e-15
+    },
+    {
+      "case": "dependent_W",
+      "arms": {
+        "dense": {
+          "returned": true,
+          "certificate": {
+            "objective": 10.62904905918654,
+            "stationarity_relative": 8.073521035678786e-16,
+            "computed_residual_over_gamma": 8.902070185227415e-15,
+            "scaled_computed_residual_over_gamma": 8.902070185227415e-15,
+            "omega_norm": 0.10977907200259127,
+            "normal_condition_upper": 353.6097456876335
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        },
+        "reduced": {
+          "returned": true,
+          "certificate": {
+            "objective": 10.62904905918654,
+            "stationarity_relative": 9.091934450021302e-16,
+            "computed_residual_over_gamma": 1.0024998787505087e-14,
+            "scaled_computed_residual_over_gamma": 1.0024998787505087e-14,
+            "omega_norm": 0.10977907200259122,
+            "normal_condition_upper": 353.6097456876335
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        }
+      },
+      "full_reduced_relative": 4.806388072239389e-15
+    },
+    {
+      "case": "repeated_singular",
+      "arms": {
+        "dense": {
+          "returned": true,
+          "certificate": {
+            "objective": 8.03506128492067,
+            "stationarity_relative": 4.0705737939174395e-16,
+            "computed_residual_over_gamma": 6.41237809970525e-15,
+            "scaled_computed_residual_over_gamma": 6.41237809970525e-15,
+            "omega_norm": 0.3429548620999526,
+            "normal_condition_upper": 129.22669227498375
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        },
+        "reduced": {
+          "returned": true,
+          "certificate": {
+            "objective": 8.035061284920667,
+            "stationarity_relative": 6.802009135465664e-16,
+            "computed_residual_over_gamma": 1.0715210341950066e-14,
+            "scaled_computed_residual_over_gamma": 1.0715210341950066e-14,
+            "omega_norm": 0.34295486209995246,
+            "normal_condition_upper": 129.22669227498375
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        }
+      },
+      "full_reduced_relative": 2.4808380537060617e-15
+    },
+    {
+      "case": "tiny_nonzero_singular",
+      "arms": {
+        "dense": {
+          "returned": true,
+          "certificate": {
+            "objective": 9.097576320163297,
+            "stationarity_relative": 9.210662552438457e-16,
+            "computed_residual_over_gamma": 6.667945185426939e-15,
+            "scaled_computed_residual_over_gamma": 6.667945185426939e-15,
+            "omega_norm": 0.49596179289803516,
+            "normal_condition_upper": 33.05667306874595
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        },
+        "reduced": {
+          "returned": true,
+          "certificate": {
+            "objective": 9.097576320163297,
+            "stationarity_relative": 5.854040074865614e-16,
+            "computed_residual_over_gamma": 4.237959876421968e-15,
+            "scaled_computed_residual_over_gamma": 4.237959876421968e-15,
+            "omega_norm": 0.4959617928980354,
+            "normal_condition_upper": 33.05667306874595
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        }
+      },
+      "full_reduced_relative": 1.7149494181716528e-15
+    },
+    {
+      "case": "tiny_gamma_rank_deficient",
+      "arms": {
+        "dense": {
+          "returned": true,
+          "certificate": {
+            "objective": 8.908274596937432,
+            "stationarity_relative": 3.609981396016015e-12,
+            "computed_residual_over_gamma": 18.29380954128126,
+            "scaled_computed_residual_over_gamma": 0.0008422911139274051,
+            "omega_norm": 21719.105471719315,
+            "normal_condition_upper": 22439671148123.168
+          },
+          "omega_finite": true,
+          "delta_finite": true,
+          "high_precision_forward_relative_error": "0.0003476630745589272865291445401241449090508"
+        },
+        "reduced": {
+          "returned": true,
+          "certificate": {
+            "objective": 8.908274596878229,
+            "stationarity_relative": 5.365256516345178e-13,
+            "computed_residual_over_gamma": 2.718877747083588,
+            "scaled_computed_residual_over_gamma": 0.0001252238948623916,
+            "omega_norm": 21712.13209804215,
+            "normal_condition_upper": 22439671148123.168
+          },
+          "omega_finite": true,
+          "delta_finite": true,
+          "high_precision_forward_relative_error": "0.000000002558892681844847246934034271449984010319"
+        }
+      },
+      "full_reduced_relative": 0.0003476645758099884
+    },
+    {
+      "case": "wide_output",
+      "arms": {
+        "dense": {
+          "returned": true,
+          "certificate": {
+            "objective": 17.388119959112828,
+            "stationarity_relative": 4.1729116373485403e-16,
+            "computed_residual_over_gamma": 1.536403539866936e-14,
+            "scaled_computed_residual_over_gamma": 1.536403539866936e-14,
+            "omega_norm": 0.31471069598846846,
+            "normal_condition_upper": 243.02092430445103
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        },
+        "reduced": {
+          "returned": true,
+          "certificate": {
+            "objective": 17.388119959112828,
+            "stationarity_relative": 2.9181994960084514e-16,
+            "computed_residual_over_gamma": 1.0744373294599935e-14,
+            "scaled_computed_residual_over_gamma": 1.0744373294599935e-14,
+            "omega_norm": 0.3147106959884682,
+            "normal_condition_upper": 243.02092430445103
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        }
+      },
+      "full_reduced_relative": 3.4044889110979086e-16
+    },
+    {
+      "case": "underdetermined_F",
+      "arms": {
+        "dense": {
+          "returned": true,
+          "certificate": {
+            "objective": 0.4943618226658336,
+            "stationarity_relative": 6.887555336937088e-16,
+            "computed_residual_over_gamma": 6.224139207418043e-15,
+            "scaled_computed_residual_over_gamma": 6.224139207418043e-15,
+            "omega_norm": 0.7656196103618409,
+            "normal_condition_upper": 23.495055573415264
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        },
+        "reduced": {
+          "returned": true,
+          "certificate": {
+            "objective": 0.4943618226658336,
+            "stationarity_relative": 8.0490747926513175e-16,
+            "computed_residual_over_gamma": 7.273779962493958e-15,
+            "scaled_computed_residual_over_gamma": 7.273779962493958e-15,
+            "omega_norm": 0.7656196103618411,
+            "normal_condition_upper": 23.495055573415264
+          },
+          "omega_finite": true,
+          "delta_finite": true
+        }
+      },
+      "full_reduced_relative": 1.6253609152172853e-15
+    }
+  ],
+  "finite_overflow_controls": [
+    {
+      "magnitude": 1e+154,
+      "arm": "dense",
+      "returned": true,
+      "omega_repr": "array([[0.]])",
+      "delta_repr": "array([[0.]])",
+      "all_outputs_finite": true,
+      "warnings": [
+        "overflow encountered in add",
+        "overflow encountered in dot",
+        "overflow encountered in add",
+        "overflow encountered in dot"
+      ]
+    },
+    {
+      "magnitude": 1e+154,
+      "arm": "reduced",
+      "returned": true,
+      "omega_repr": "array([[0.]])",
+      "delta_repr": "array([[0.]])",
+      "all_outputs_finite": true,
+      "warnings": [
+        "overflow encountered in add",
+        "overflow encountered in dot"
+      ]
+    },
+    {
+      "magnitude": 1e+200,
+      "arm": "dense",
+      "returned": true,
+      "omega_repr": "array([[nan]])",
+      "delta_repr": "array([[nan]])",
+      "all_outputs_finite": false,
+      "warnings": [
+        "overflow encountered in matmul",
+        "overflow encountered in matmul",
+        "overflow encountered in matmul",
+        "invalid value encountered in divide"
+      ]
+    },
+    {
+      "magnitude": 1e+200,
+      "arm": "reduced",
+      "returned": true,
+      "omega_repr": "array([[nan]])",
+      "delta_repr": "array([[nan]])",
+      "all_outputs_finite": false,
+      "warnings": [
+        "overflow encountered in matmul",
+        "overflow encountered in multiply",
+        "overflow encountered in square",
+        "invalid value encountered in divide"
+      ]
+    }
+  ],
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "speed_benchmark": false,
+  "held_out_data_accessed": false,
+  "equivalence_tolerance_applied": false,
+  "interval_arithmetic_certificate": false
+}
