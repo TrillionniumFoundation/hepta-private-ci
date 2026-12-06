@@ -6,6 +6,8 @@ use crate::MatrixDurableStore;
 use crate::MatrixEventId;
 use crate::MatrixRoomId;
 use crate::model::MAX_PAGE_ITEMS;
+use codex_hepta_matrix_protocol::MatrixSyncMutationBodyV2;
+use codex_hepta_matrix_protocol::MatrixSyncMutationV2;
 use sqlx::Row;
 use sqlx::Sqlite;
 use sqlx::SqlitePool;
@@ -104,6 +106,44 @@ pub(crate) async fn is_scope_quarantined_tx(
     .await
     .map_err(unavailable)?;
     Ok(exists == 1)
+}
+
+pub(crate) async fn require_scope_live_tx(
+    transaction: &mut Transaction<'_, Sqlite>,
+    room_id: &MatrixRoomId,
+    binding_revision: u64,
+    generation: u64,
+) -> Result<(), MatrixDurableError> {
+    if is_scope_quarantined_tx(transaction, room_id, binding_revision, generation).await? {
+        return Err(MatrixDurableError::AccessDenied);
+    }
+    Ok(())
+}
+
+pub(crate) async fn quarantine_dispatched_redaction_tx(
+    transaction: &mut Transaction<'_, Sqlite>,
+    mutation: &MatrixSyncMutationV2,
+) -> Result<bool, MatrixDurableError> {
+    let MatrixSyncMutationBodyV2::Redaction { target_event_id } = &mutation.body else {
+        return Err(MatrixDurableError::Invalid);
+    };
+    let inserted = sqlx::query(
+        "INSERT INTO matrix_redaction_quarantines (
+            room_id, binding_revision, generation, source_redaction_event_id,
+            target_event_id, reason_code, quarantined_at_ms
+         ) VALUES (?, ?, ?, ?, ?, 'dispatched_source_redaction', ?)
+         ON CONFLICT(room_id, binding_revision, generation) DO NOTHING",
+    )
+    .bind(mutation.room_id.as_str())
+    .bind(i64::try_from(mutation.binding_revision).map_err(|_| MatrixDurableError::Invalid)?)
+    .bind(i64::try_from(mutation.generation).map_err(|_| MatrixDurableError::Invalid)?)
+    .bind(mutation.source_event_id.as_str())
+    .bind(target_event_id.as_str())
+    .bind(i64::try_from(mutation.received_at_ms).map_err(|_| MatrixDurableError::Invalid)?)
+    .execute(&mut **transaction)
+    .await
+    .map_err(unavailable)?;
+    Ok(inserted.rows_affected() == 1)
 }
 
 pub(crate) async fn verify_storage(pool: &SqlitePool) -> Result<(), MatrixDurableError> {

@@ -1954,85 +1954,13 @@ async fn failed_mutation_rolls_back_prior_mutations_and_cursor() -> TestResult {
     Ok(())
 }
 
-#[tokio::test]
-async fn tombstone_refuses_to_orphan_an_active_dispatch() -> TestResult {
-    let temp = TempDir::new()?;
-    let agent_id = agent()?;
-    let room_id = room("!active-dispatch:example.test")?;
-    let store = store_and_room(&temp, &room_id).await?;
-    store
-        .bind_room_thread(&RoomThreadBindingDraft {
-            room_id: room_id.clone(),
-            binding_revision: 1,
-            generation: 1,
-            project_id: room_project_idempotency_key(&agent_id, &room_id),
-            thread_id: Some("thread-active".to_string()),
-            changed_at_ms: 2,
-        })
-        .await?;
-    let target = event("$active-target")?;
-    let timeline = mutation(
-        target.clone(),
-        room_id.clone(),
-        MatrixSyncMutationBodyV2::Timeline {
-            event_type: "m.room.message".to_string(),
-            payload: b"active".to_vec(),
-        },
-        /*at_ms*/ 10,
-    )?;
-    store
-        .apply_sync_decision_v2(&commit(
-            /*expected*/ None,
-            "s1",
-            /*observed_at_ms*/ 11,
-            vec![timeline],
-        ))
-        .await?;
-    store
-        .begin_inbox_dispatch(&target, /*begun_at_ms*/ 12)
-        .await?;
-    let redaction_source = event("$active-redaction")?;
-    let redaction = mutation(
-        redaction_source.clone(),
-        room_id.clone(),
-        MatrixSyncMutationBodyV2::Redaction {
-            target_event_id: target.clone(),
-        },
-        /*at_ms*/ 13,
-    )?;
-    assert_eq!(
-        store
-            .apply_sync_decision_v2(&commit(
-                Some("s1"),
-                "s2",
-                /*observed_at_ms*/ 14,
-                vec![redaction],
-            ))
-            .await,
-        Err(MatrixDurableError::Conflict)
-    );
-    assert_eq!(
-        store.inbox(&target).await?.ok_or("inbox")?.state,
-        InboxState::Pending
-    );
-    assert_eq!(
-        store
-            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
-            .await?
-            .ok_or("checkpoint")?
-            .next_batch,
-        "s1"
-    );
-    store
-        .ingest_inbox(&inbox_draft(
-            redaction_source,
-            room_id,
-            b"failed decision left no ledger",
-            /*at_ms*/ 15,
-        )?)
-        .await?;
-    Ok(())
-}
+// The former abort-on-active-redaction contract is strengthened by the scoped
+// quarantine tests: preserve raw dispatch identity AND commit the sync cursor.
+#[path = "sync_mutation_v2/redaction_quarantine_tests.rs"]
+mod redaction_quarantine_tests;
+
+#[path = "sync_mutation_v2/quarantine_schema_tests.rs"]
+mod quarantine_schema_tests;
 
 #[tokio::test]
 async fn redaction_ignores_another_rooms_active_dispatch() -> TestResult {
@@ -2633,6 +2561,3 @@ fn v2_validation_rejects_wrong_schema() -> TestResult {
     );
     Ok(())
 }
-
-#[path = "sync_mutation_v2/quarantine_schema_tests.rs"]
-mod quarantine_schema_tests;
