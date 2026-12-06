@@ -2,6 +2,7 @@ use super::*;
 
 use codex_hepta_learning_ledger::RunStartAdmissionBindingV1;
 use codex_hepta_learning_ledger::RunStartAuthenticationV1;
+use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
 use codex_hepta_learning_ledger::RunStartSnapshotV1;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
@@ -1025,7 +1026,7 @@ fn revalidated_durable_run_start_uses_admitted_source_identity_and_exact_fence()
         disposition: RunStartObjectiveDispositionV1::Compiled,
         snapshot: RunStartSnapshotV1 {
             run_id: id("run.durable"),
-            objective_digest: d("objective"),
+            objective_digest: Digest32::of_bytes(&[1]),
             hard_constraint_digest: d("hard"),
             preference_state_digest: d("preference"),
             model_tuple_digest: d("model"),
@@ -1037,7 +1038,7 @@ fn revalidated_durable_run_start_uses_admitted_source_identity_and_exact_fence()
         },
         runtime_body_digest: d("body"),
         objective_semantic_bytes: vec![1],
-        objective_function_v1_digest: d("objective-v1"),
+        objective_function_v1_digest: Digest32::of_bytes(&[2]),
         objective_function_v1_bytes: vec![2],
     };
     let mut coordinator = AgentRunCoordinator::compose_runtime(composition()).expect("compose");

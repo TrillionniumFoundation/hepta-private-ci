@@ -95,13 +95,72 @@ impl AgentdIntelligenceProductRunnerV1 {
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
-        self.prepare_with_run_fence(
-            request,
-            inputs,
-            record.snapshot.generation,
-            record.snapshot.fence_digest.to_string(),
+        let bound = crate::intelligence_identity::AgentdRunStartV1::from_record(record)
+            .map_err(AgentdIntelligenceProductError::Run)?;
+        if request.run_id != record.snapshot.run_id
+            || request.snapshot.objective_digest() != record.snapshot.objective_digest
+            || request.snapshot.authority_epoch() != record.snapshot.authority_epoch
+            || request.snapshot.body_generation().get() != record.snapshot.generation
+            || request.legal_candidates.state_digest != record.snapshot.objective_digest
+        {
+            return Err(AgentdIntelligenceProductError::Run(
+                crate::AgentRunError::MixedSnapshot,
+            ));
+        }
+        let remaining = run_start_remaining_budget(bound.deadline_unix_micros)?;
+        let outcome = timeout(
+            remaining,
+            self.prepare_with_run_fence(
+                request,
+                inputs,
+                bound.snapshot.generation,
+                bound.snapshot.fence_digest.clone(),
+            ),
         )
         .await
+        .map_err(|_| AgentdIntelligenceProductError::TimedOut)??;
+        run_start_remaining_budget(bound.deadline_unix_micros)?;
+        match outcome {
+            AgentdIntelligenceProductOutcomeV1::Ready(mut prepared) => {
+                let snapshot = bound.snapshot;
+                prepared.run_snapshot = crate::AgentRunSnapshot {
+                    run_id: snapshot.run_id,
+                    request_digest: snapshot.request_digest,
+                    objective_digest: snapshot.objective_digest,
+                    body_digest: snapshot.body_digest,
+                    artifact_set_digest: snapshot.artifact_set_digest,
+                    authority_epoch: snapshot.authority_epoch,
+                    generation: snapshot.generation,
+                    fence_digest: snapshot.fence_digest,
+                    deadline_ms: snapshot.deadline_ms,
+                };
+                let snapshot = &prepared.run_snapshot;
+                prepared.context_attachment = crate::AgentContextAttachment {
+                    run_id: snapshot.run_id.clone(),
+                    request_digest: snapshot.request_digest.clone(),
+                    objective_digest: snapshot.objective_digest.clone(),
+                    body_digest: snapshot.body_digest.clone(),
+                    artifact_set_digest: snapshot.artifact_set_digest.clone(),
+                    authority_epoch: snapshot.authority_epoch,
+                    generation: snapshot.generation,
+                    fence_digest: snapshot.fence_digest.clone(),
+                    deadline_ms: snapshot.deadline_ms,
+                    context_digest: prepared.envelope.context_receipt_digest.to_string(),
+                    compilation_receipt_digest: prepared.envelope.envelope_digest.to_string(),
+                };
+                let mut bytes = b"hepta.agentd.intelligence-durable-dispatch.v1\0".to_vec();
+                bytes.extend_from_slice(bound.identity_digest.as_array());
+                bytes.extend_from_slice(prepared.dispatch_proposal_digest.as_array());
+                prepared.dispatch_proposal_digest = Digest32::of_bytes(&bytes);
+                Ok(AgentdIntelligenceProductOutcomeV1::Ready(prepared))
+            }
+            AgentdIntelligenceProductOutcomeV1::Abstained => {
+                Ok(AgentdIntelligenceProductOutcomeV1::Abstained)
+            }
+            AgentdIntelligenceProductOutcomeV1::SlowPath => {
+                Ok(AgentdIntelligenceProductOutcomeV1::SlowPath)
+            }
+        }
     }
 
     async fn prepare_with_run_fence(
@@ -111,19 +170,25 @@ impl AgentdIntelligenceProductRunnerV1 {
         generation: u64,
         fence_digest: String,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
-        let candidate_ids = request
+        let mut candidate_ids = request
             .legal_candidates
             .candidates
             .iter()
             .map(|candidate| candidate.candidate_id.clone())
             .collect::<Vec<_>>();
-        let intuition_ids = inputs
+        let mut intuition_ids = inputs
             .intuition_request
             .candidates
             .iter()
             .map(|candidate| candidate.candidate_id.clone())
             .collect::<Vec<_>>();
-        if candidate_ids != intuition_ids {
+        candidate_ids.sort();
+        intuition_ids.sort();
+        if candidate_ids
+            .windows(/*size*/ 2)
+            .any(|pair| pair[0] == pair[1])
+            || candidate_ids != intuition_ids
+        {
             return Err(AgentdIntelligenceProductError::CandidateSetMismatch);
         }
 
@@ -245,8 +310,9 @@ impl AgentdIntelligenceProductRunnerV1 {
         match self.prepare(coordinator, request, inputs).await? {
             AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
                 let snapshot = prepared.run_snapshot();
-                let admitted = coordinator
-                    .start_run(
+                let attachment = prepared.context_attachment();
+                let run_receipt = coordinator
+                    .admit_intelligence_context(
                         wall_clock_ms()?,
                         crate::RunSnapshot {
                             run_id: snapshot.run_id,
@@ -259,13 +325,6 @@ impl AgentdIntelligenceProductRunnerV1 {
                             fence_digest: snapshot.fence_digest,
                             deadline_ms: snapshot.deadline_ms,
                         },
-                    )
-                    .map_err(AgentdIntelligenceProductError::Run)?;
-                let attachment = prepared.context_attachment();
-                let run_receipt = coordinator
-                    .attach_context(
-                        wall_clock_ms()?,
-                        admitted.revision,
                         crate::ContextAttachment {
                             run_id: attachment.run_id,
                             request_digest: attachment.request_digest,
@@ -408,4 +467,22 @@ impl AgentdIntelligenceProductRunnerV1 {
             .append_qualification(pending.expected_predecessor, pending.event)
             .map_err(AgentdIntelligenceLedgerError::Ledger)
     }
+}
+
+// The outer durable deadline includes owner setup and result handoff. The
+// inner canonical request budget remains unchanged and can only shorten it.
+// An abandoned blocking worker retains its existing semaphore permit.
+fn run_start_remaining_budget(
+    deadline_unix_micros: u64,
+) -> Result<Duration, AgentdIntelligenceProductError> {
+    let micros = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(|_| AgentdIntelligenceProductError::Clock)?
+        .as_micros();
+    let now = u64::try_from(micros).map_err(|_| AgentdIntelligenceProductError::Clock)?;
+    deadline_unix_micros
+        .checked_sub(now)
+        .filter(|remaining| *remaining > 0)
+        .map(Duration::from_micros)
+        .ok_or(AgentdIntelligenceProductError::TimedOut)
 }

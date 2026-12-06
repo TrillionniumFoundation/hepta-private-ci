@@ -414,7 +414,7 @@ impl AuthorityLeaseRegistry {
                     });
                 }
                 if current.revision != expected_revision
-                    || lease.revision != expected_revision.saturating_add(1)
+                    || expected_revision.checked_add(1) != Some(lease.revision)
                 {
                     return Err(AuthorityLeaseError::RevisionMismatch);
                 }

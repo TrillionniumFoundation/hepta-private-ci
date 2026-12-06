@@ -508,3 +508,6 @@ fn complete_run_start_recovery_rejects_sync_failure_and_releases_lock() {
         assert_eq!(locked_bytes(&recovered.file.0), original);
     }
 }
+
+#[path = "run_start_identity_tests.rs"]
+mod identity_tests;

@@ -31,6 +31,7 @@ mod evidence_host;
 mod evidence_trust;
 mod grant_provider_worker;
 mod hcsn_pen_model;
+mod intelligence_identity;
 mod intelligence_ingress;
 mod intelligence_product;
 mod intuition_policy;
@@ -318,3 +319,7 @@ pub use shared_terminal_source_binding::DecisionReplayBindingV1;
 pub use shared_terminal_source_binding::SignedDecisionReplayBindingV1;
 pub use shared_terminal_source_binding::decision_replay_binding_payload_v1;
 pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
+
+#[cfg(test)]
+#[path = "intelligence_run_start_tests.rs"]
+mod intelligence_run_start_tests;

@@ -108,3 +108,6 @@ async fn signed_input_cannot_install_host_trust_or_change_actual_context() {
         ))
     ));
 }
+
+#[path = "intelligence_durable_product_tests.rs"]
+mod durable;

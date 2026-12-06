@@ -1,6 +1,5 @@
 use std::collections::BTreeMap;
 
-use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
 use codex_hepta_learning_ledger::RunStartRecordV1;
 use codex_hepta_types::Digest32;
 
@@ -137,9 +136,11 @@ pub enum AgentRunError {
     InvalidRunStart(&'static str),
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 struct RunRecord {
     snapshot: RunSnapshot,
+    // Never reconstructed from a public snapshot or generic recovery.
+    run_start_identity: Option<Digest32>,
     revision: u64,
     phase: RunPhase,
     context_digest: Option<String>,
@@ -163,6 +164,7 @@ struct RunRecord {
 #[derive(Debug)]
 pub struct AgentRunCoordinator {
     composition: RuntimeComposition,
+    run_epoch: Option<crate::intelligence_identity::AgentdRunEpochV1>,
     runs: BTreeMap<String, RunRecord>,
     accepting_runs: bool,
     max_active_runs: usize,
@@ -182,6 +184,7 @@ impl AgentRunCoordinator {
         let max_active_runs = composition.max_active_runs;
         Ok(Self {
             composition,
+            run_epoch: None,
             runs: BTreeMap::new(),
             accepting_runs: true,
             max_active_runs,
@@ -205,35 +208,7 @@ impl AgentRunCoordinator {
         now_ms: u64,
         snapshot: RunSnapshot,
     ) -> Result<RunReceipt, AgentRunError> {
-        validate_snapshot(now_ms, &snapshot)?;
-        if let Some(current) = self.runs.get(&snapshot.run_id) {
-            if current.snapshot == snapshot {
-                return Ok(receipt(current, /*idempotent*/ true));
-            }
-            return Err(AgentRunError::Conflict);
-        }
-        if !self.accepting_runs {
-            return Err(AgentRunError::AdmissionClosed);
-        }
-        if self.active_run_count() >= self.max_active_runs || self.runs.len() >= MAX_RETAINED_RUNS {
-            return Err(AgentRunError::CapacityExceeded);
-        }
-        let record = RunRecord {
-            snapshot: snapshot.clone(),
-            revision: 1,
-            phase: RunPhase::Admitted,
-            context_digest: None,
-            compilation_receipt_digest: None,
-            dispatch_binding_digest: None,
-            pre_effect_abort_digest: None,
-            pre_effect_aborted: false,
-            cancel_reason: None,
-            cancel_ack_deadline_ms: None,
-            cancel_ack_expired: false,
-        };
-        let result = receipt(&record, /*idempotent*/ false);
-        self.runs.insert(snapshot.run_id, record);
-        Ok(result)
+        self.start_run_with_identity(now_ms, snapshot, /*run_start_identity*/ None)
     }
 
     /// Admit one durable run-start record only after the product owner has
@@ -245,39 +220,8 @@ impl AgentRunCoordinator {
         now_ms: u64,
         record: &RunStartRecordV1,
     ) -> Result<RunReceipt, AgentRunError> {
-        if record.objective_function_v1_digest.is_zero()
-            || record.objective_function_v1_bytes.is_empty()
-        {
-            return Err(AgentRunError::InvalidRunStart(
-                "canonical ObjectiveFunctionV1 identity",
-            ));
-        }
-        if record.disposition != RunStartObjectiveDispositionV1::Compiled {
-            return Err(AgentRunError::InvalidRunStart("objective disposition"));
-        }
-        if record.admission.authority.grants_any() {
-            return Err(AgentRunError::InvalidRunStart("authority"));
-        }
-        let deadline_ms = record
-            .admission
-            .deadline_unix_micros
-            .checked_add(999)
-            .map(|value| value / 1_000)
-            .ok_or(AgentRunError::ArithmeticOverflow)?;
-        self.start_run(
-            now_ms,
-            RunSnapshot {
-                run_id: record.snapshot.run_id.to_string(),
-                request_digest: record.admission.admitted_source_digest.to_string(),
-                objective_digest: record.snapshot.objective_digest.to_string(),
-                body_digest: record.runtime_body_digest.to_string(),
-                artifact_set_digest: record.snapshot.artifact_set_digest.to_string(),
-                authority_epoch: record.snapshot.authority_epoch,
-                generation: record.snapshot.generation,
-                fence_digest: record.snapshot.fence_digest.to_string(),
-                deadline_ms,
-            },
-        )
+        let bound = crate::intelligence_identity::AgentdRunStartV1::from_record(record)?;
+        self.start_run_with_identity(now_ms, bound.snapshot, Some(bound.identity_digest))
     }
 
     pub fn attach_context(
@@ -598,6 +542,7 @@ impl AgentRunCoordinator {
         }
         let record = RunRecord {
             snapshot: recovery.snapshot,
+            run_start_identity: None,
             revision: recovery.revision,
             phase: RunPhase::Indeterminate,
             context_digest: Some(recovery.context_digest),
@@ -933,3 +878,6 @@ mod tests;
 #[cfg(test)]
 #[path = "lane_b_runtime_fault_tests.rs"]
 mod fault_tests;
+
+#[path = "intelligence_run_admission.rs"]
+mod intelligence_admission;

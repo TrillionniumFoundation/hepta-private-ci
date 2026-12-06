@@ -20,6 +20,12 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::StableId;
 
+#[path = "canonical_boundary.rs"]
+mod boundary;
+
+pub use boundary::assemble_context;
+pub use boundary::decide_boundary;
+
 const MAX_CANDIDATES: usize = 128;
 const MAX_SUPPORT_FLOOR_PPM: u32 = 1_000_000;
 const REQUIRED_OWNERS: [&str; 7] = [
@@ -558,95 +564,6 @@ pub fn build_legal_candidates(
     })
 }
 
-pub fn decide_boundary(
-    run_id: &StableId,
-    candidate_set_digest: Digest32,
-    intuition: &CanonicalPortReceiptV1,
-) -> Result<AdvisoryDecisionReceiptV1, CanonicalIntelligenceError> {
-    if intuition.stage != CanonicalStageV1::IntuitionDecided {
-        return Err(CanonicalIntelligenceError::StageMismatch);
-    }
-    if intuition.producer.as_str() != "intuition.policy" {
-        return Err(CanonicalIntelligenceError::ProducerMismatch);
-    }
-    if intuition.output_digest.is_zero() || candidate_set_digest.is_zero() {
-        return Err(CanonicalIntelligenceError::EmptyDigest("decision"));
-    }
-    if intuition.authority.grants_any() {
-        return Err(CanonicalIntelligenceError::AuthorityWidening);
-    }
-    let decision = match &intuition.decision {
-        CanonicalPortDecisionV1::Selected {
-            candidate_id,
-            propensity,
-        } => AdvisoryDecisionV1::Selected {
-            candidate_id: candidate_id.clone(),
-            propensity: *propensity,
-        },
-        CanonicalPortDecisionV1::Abstained => AdvisoryDecisionV1::Abstained,
-        CanonicalPortDecisionV1::SlowPath => AdvisoryDecisionV1::SlowPath,
-        CanonicalPortDecisionV1::Continue => {
-            return Err(CanonicalIntelligenceError::UnexpectedDecision);
-        }
-    };
-    let mut bytes = b"hepta.intelligence.advisory-decision.v1\0".to_vec();
-    push_id(&mut bytes, run_id)?;
-    bytes.extend_from_slice(candidate_set_digest.as_array());
-    bytes.extend_from_slice(intuition.output_digest.as_array());
-    match &decision {
-        AdvisoryDecisionV1::Selected {
-            candidate_id,
-            propensity,
-        } => {
-            bytes.push(0);
-            push_id(&mut bytes, candidate_id)?;
-            bytes.extend_from_slice(&propensity.raw().to_be_bytes());
-        }
-        AdvisoryDecisionV1::Abstained => bytes.push(1),
-        AdvisoryDecisionV1::SlowPath => bytes.push(2),
-    }
-    Ok(AdvisoryDecisionReceiptV1 {
-        run_id: run_id.clone(),
-        candidate_set_digest,
-        intuition_receipt_digest: intuition.output_digest,
-        decision,
-        decision_digest: Digest32::of_bytes(&bytes),
-        authority: AuthorityPosture::DENY_ALL,
-    })
-}
-
-pub fn assemble_context(
-    decision: &AdvisoryDecisionReceiptV1,
-    context: &CanonicalPortReceiptV1,
-) -> Result<ContextAssemblyReceiptV1, CanonicalIntelligenceError> {
-    if context.stage != CanonicalStageV1::ContextCompiled {
-        return Err(CanonicalIntelligenceError::StageMismatch);
-    }
-    if context.producer.as_str() != "context.compiler" {
-        return Err(CanonicalIntelligenceError::ProducerMismatch);
-    }
-    if context.output_digest.is_zero() || decision.decision_digest.is_zero() {
-        return Err(CanonicalIntelligenceError::EmptyDigest("context"));
-    }
-    if context.authority.grants_any() {
-        return Err(CanonicalIntelligenceError::AuthorityWidening);
-    }
-    if !matches!(decision.decision, AdvisoryDecisionV1::Selected { .. }) {
-        return Err(CanonicalIntelligenceError::UnexpectedDecision);
-    }
-    let mut bytes = b"hepta.intelligence.context-boundary.v1\0".to_vec();
-    push_id(&mut bytes, &decision.run_id)?;
-    bytes.extend_from_slice(decision.decision_digest.as_array());
-    bytes.extend_from_slice(context.output_digest.as_array());
-    Ok(ContextAssemblyReceiptV1 {
-        run_id: decision.run_id.clone(),
-        decision_digest: decision.decision_digest,
-        context_receipt_digest: context.output_digest,
-        assembly_digest: Digest32::of_bytes(&bytes),
-        authority: AuthorityPosture::DENY_ALL,
-    })
-}
-
 pub fn validate_current_snapshot<O: CanonicalFreshnessOracleV1>(
     snapshot: &CanonicalIntelligenceSnapshotV1,
     oracle: &mut O,
@@ -709,10 +626,11 @@ pub fn prepare_intelligence_run<P: CanonicalOwnerPortsV1, O: CanonicalFreshnessO
         CanonicalStageV1::IntuitionDecided,
         |ports: &mut P, input| ports.decide_intuition(input)
     );
-    let decision = decide_boundary(&request.run_id, legal.candidate_set_digest, &intuition)?;
+    let decision = decide_boundary(&request.run_id, &legal, &intuition)?;
 
     match decision.decision {
         AdvisoryDecisionV1::Abstained | AdvisoryDecisionV1::SlowPath => {
+            validate_current_snapshot(&request.snapshot, oracle)?;
             let trace_digest = digest_trace(
                 &request.run_id,
                 snapshot_digest,

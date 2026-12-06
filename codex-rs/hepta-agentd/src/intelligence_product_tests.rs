@@ -1046,9 +1046,22 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     };
     let mut record = crate::objective_runtime::test_run_start_record(
         fixture.request.run_id.as_str(),
-        1,
+        /*sequence*/ 1,
         RunStartObjectiveDispositionV1::Compiled,
     );
+    let compiled = admit_and_compile_objective_v1(
+        &fixture.inputs.objective_envelope,
+        &fixture.inputs.objective_profile,
+        &fixture.inputs.objective_context,
+    )
+    .expect("actual objective admission")
+    .compile_result
+    .expect("actual compiled objective");
+    record.objective_semantic_bytes =
+        codex_hepta_objective::canonical_native_objective_semantic_bytes_v1(&compiled.objective);
+    record.admission.observed_at_unix_micros = wall_clock_ms().expect("clock") * 1_000;
+    record.admission.deadline_unix_micros =
+        record.admission.observed_at_unix_micros + fixture.request.budget.total_micros;
     record.snapshot.objective_digest = fixture.request.snapshot.objective_digest();
     record.snapshot.authority_epoch = fixture.request.snapshot.authority_epoch();
     record.snapshot.generation = running;
