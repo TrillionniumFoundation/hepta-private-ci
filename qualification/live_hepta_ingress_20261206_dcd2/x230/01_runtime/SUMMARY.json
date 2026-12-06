@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.runtime-readonly-inventory.v1",
+  "host_label": "x230",
+  "platform": "Linux-6.8.0-142-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "uid": 1000,
+  "executable_candidates": [
+    {
+      "path": "/usr/bin/codex",
+      "exists": true,
+      "resolved": "/usr/lib/node_modules/@openai/codex/bin/codex.js",
+      "bytes": 6748,
+      "mode": "0o755",
+      "uid": 0,
+      "file": true,
+      "socket": false,
+      "sha256": "7106921154740a91fc4c1b343109b4a067b1100afdaa85a367faed7c9be9c216",
+      "name": "codex",
+      "discovery": "process PATH lookup"
+    }
+  ],
+  "processes": [
+    {
+      "pid": 1425806,
+      "comm": "python3",
+      "argv_count": 4,
+      "flag_names": [
+        "--daemon"
+      ],
+      "exe": "/usr/bin/python3.12 (deleted)",
+      "cwd": "/home/qian",
+      "entry_script_path": "/home/qian/.local/state/hepta-runtime-mac-worker/terminals/dpty-304355598b46ad0a1ecc221d4af54e19ad381da196a4c05a771a3e34fac2fb4f/owner.py",
+      "recognized_subcommands": [],
+      "uid": 1000
+    },
+    {
+      "pid": 1968278,
+      "comm": "python3",
+      "argv_count": 4,
+      "flag_names": [
+        "--daemon"
+      ],
+      "exe": "/usr/bin/python3.12 (deleted)",
+      "cwd": "/home/qian",
+      "entry_script_path": "/home/qian/.local/state/hepta-runtime-mac-worker/terminals/dpty-9792b2307f2905cf38c7707c4d1223b138230a961978d4f7842f12ba76c2b82a/owner.py",
+      "recognized_subcommands": [],
+      "uid": 1000
+    }
+  ],
+  "unix_sockets": [
+    {
+      "inode": "10536",
+      "path": "/run/hepta/ib-paper-qualification/control.sock",
+      "state": "01",
+      "type": "0001",
+      "observed_pids": []
+    },
+    {
+      "inode": "791331382",
+      "path": "/tmp/hepta-terminal-1000/0b05ac777b6e2c58932125b602b1b0ba.sock",
+      "state": "01",
+      "type": "0001",
+      "observed_pids": [
+        1968278
+      ]
+    },
+    {
+      "inode": "791331380",
+      "path": null,
+      "state": "03",
+      "type": "0001",
+      "observed_pids": [
+        1968278,
+        1968278
+      ]
+    },
+    {
+      "inode": "784901058",
+      "path": "/tmp/hepta-terminal-1000/b2481425601e1219d620d6c7649a437a.sock",
+      "state": "01",
+      "type": "0001",
+      "observed_pids": [
+        1425806
+      ]
+    },
+    {
+      "inode": "784902035",
+      "path": null,
+      "state": "03",
+      "type": "0001",
+      "observed_pids": [
+        1425806,
+        1425806
+      ]
+    }
+  ],
+  "tcp_listeners": [],
+  "config_presence": [
+    {
+      "path": "/home/qian/package.json",
+      "exists": true,
+      "resolved": "/home/qian/package.json",
+      "bytes": 218,
+      "mode": "0o664",
+      "uid": 1000,
+      "file": true,
+      "socket": false,
+      "sha256": "f1feebd6bb3bf8ff4106c52c2a3db6d558664ae0370213dc41a27427e505a58e"
+    }
+  ],
+  "errors": [],
+  "scope": "Hepta/Codex/HIA runtime metadata only; environment and full process argv are not collected in output",
+  "wall_seconds": 0.16111753601580858,
+  "services_summary": {
+    "matching_count": 144,
+    "states": {
+      "active": 5,
+      "failed": 139
+    },
+    "nonfailed": [
+      {
+        "scope": "system",
+        "unit": "hepta-ib-paper-network-policy.service",
+        "load": "loaded",
+        "active": "active",
+        "substate": "exited"
+      },
+      {
+        "scope": "user",
+        "unit": "hepta-runtime-job-1a24af468ba-e37d-13ab7.service",
+        "load": "loaded",
+        "active": "active",
+        "substate": "running"
+      },
+      {
+        "scope": "user",
+        "unit": "hepta-runtime-job-1a24b04177f-e37d-13b45.service",
+        "load": "loaded",
+        "active": "active",
+        "substate": "running"
+      },
+      {
+        "scope": "user",
+        "unit": "hepta-terminal-dpty-304355598b46ad0a1ecc221d4af54e19ad381da196a4c05a771a3e34fac2fb4f.service",
+        "load": "loaded",
+        "active": "active",
+        "substate": "running"
+      },
+      {
+        "scope": "user",
+        "unit": "hepta-terminal-dpty-9792b2307f2905cf38c7707c4d1223b138230a961978d4f7842f12ba76c2b82a.service",
+        "load": "loaded",
+        "active": "active",
+        "substate": "running"
+      }
+    ]
+  },
+  "scope_note": "Historical failed unit names omitted from published summary; full original metadata remains in the private local archive."
+}

@@ -1,0 +1,73 @@
+{
+  "source_commit": "4b5dc247e6e5eebe2e39fb84a876ed8f48a21012",
+  "published_fit_commit": "5b6aec2971b1a75e3132296e32867f23453e79c4",
+  "archive": "fresh_attempt_01.tar.gz",
+  "archive_bytes": 2547312,
+  "archive_sha256": "85dc32213aa457f1b2abfcb572ec0d197e5a6299bfdb3c62cc157b537ffd24c4",
+  "archive_git_blob": "6a1b5ceea5eb80931fa9bf1eab93ba32b72e0604",
+  "score_rows": 192,
+  "file_count": 207,
+  "fresh_runtime": {
+    "command": [
+      "python",
+      "qualification/decentralized_learning_20261206/ingress_edit/run_study.py",
+      "evaluate",
+      "--upstream",
+      "/workspace/scratch/dcd208d0bfcd/hcsn-inputs",
+      "--fit",
+      "qualification/decentralized_learning_20261206/ingress_edit_results/fit_attempt_01",
+      "--fit-commit",
+      "5b6aec2971b1a75e3132296e32867f23453e79c4",
+      "--output",
+      "qualification/decentralized_learning_20261206/ingress_edit_results/fresh_attempt_01"
+    ],
+    "started_utc": "2026-12-06T10:09:15.391955+00:00",
+    "ended_utc": "2026-12-06T10:10:44.231592+00:00",
+    "exit_code": 0,
+    "wall_seconds_including_imports": 88.8396428470005,
+    "user_seconds": 85.197651,
+    "system_seconds": 3.335408,
+    "max_rss_platform_units": 73092,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "source_commit": "4b5dc247e6e5eebe2e39fb84a876ed8f48a21012",
+    "published_fit_commit": "5b6aec2971b1a75e3132296e32867f23453e79c4"
+  },
+  "analysis": {
+    "checks": 1920,
+    "rows": 192,
+    "failures": 0,
+    "bitwise_prediction_replays": 192,
+    "refits": 0,
+    "physical_forward_replays": 0,
+    "qualifications": "Stored feature-to-head arithmetic and metrics; not a new dynamics proof.",
+    "all_same_stride_mse_improvements": true,
+    "fresh_retention_failures": [
+      {
+        "seed": 65203,
+        "distribution": "id",
+        "method": "adjoint16",
+        "mse_delta": -5.667316129905497,
+        "a_mse_delta": -11.187264865479417,
+        "b_mse_delta": 0.005660887446710332,
+        "fresh_b_within_development_tolerance": false
+      },
+      {
+        "seed": 65323,
+        "distribution": "ood",
+        "method": "program16",
+        "mse_delta": -0.04413341651781977,
+        "a_mse_delta": -0.10037358075014846,
+        "b_mse_delta": 0.019355999652979572,
+        "fresh_b_within_development_tolerance": false
+      }
+    ],
+    "maximum_fresh_mass_error": 9.5367431640625e-07,
+    "statistics_scope": "Descriptive arithmetic mean across six fixed initializations; no population significance claim.",
+    "source_sha256": "5695dd652a948506c202ab91d5ca37f9da1e70a52cca169ac5995916b66570dd"
+  }
+}

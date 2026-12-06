@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.streaming-T.development-qualification.protocol.v1",
+  "status": "source must be published and independently reviewed before execution",
+  "purpose": "Measure a concrete causal sparse evaluation of each already-frozen T readout; change neither fitted coefficients nor the original receiver study.",
+  "fit_seal": "8b403bf9d62bf8dc7186c587a47ee0727970c9fb0cd1b5ce52221b31ac787f1e",
+  "original_study_source_commit": "35d9496f8ac5bf6a92db458d7eed7f0263a19159",
+  "reference_receiver_blob": "a89ac7430d2bc5ce720962efc8c91a613ef556a4",
+  "independent_reference_arithmetic_blob": "e86e9c676eee635389ea24491d05b4bee87fe4ee",
+  "fixed_candidate_rows": 144,
+  "seeds": [65201, 65203, 65209, 65311, 65317, 65323],
+  "families": ["frozen", "program16_11"],
+  "laws": ["wide", "late"],
+  "policies": ["dense", "periodic8", "rise1"],
+  "view": "T",
+  "bases": ["affine", "affine_rff64"],
+  "selection": "Use every selected T row from the sealed FIT.json with its original lambda_index. No fit, optimizer, SVD, task generator, fresh sample or new candidate selection is permitted.",
+  "data": {
+    "role": "original sealed validation arrays only",
+    "examples_per_trace": 256,
+    "traces": 72,
+    "unique_task_files": 12,
+    "unique_examples": 3072,
+    "query_branch_size": 128,
+    "synthetic_boundary_fixtures": "40 cases total: 3 numerical and 17 rejection cases for each of two deterministic untrained coefficient tables; includes bool/float epoch values equal to valid integer epochs; no random sampling or fitting"
+  },
+  "streaming_profile": {
+    "horizon": 40,
+    "ports": 2,
+    "payload_width": 3,
+    "raw_T_width": 320,
+    "coordinate_normalization": "Original FP32 subtract followed by FP32 divide using frozen tables; widen the resulting coordinates to FP64 before subtracting the zero baseline.",
+    "reduction": "FP64 affine and phase accumulators; RFF cosine times sqrt(2/64) then FP32 feature cast; FP64 final weighted sum then FP32 output. This intentionally changes the original reduction order.",
+    "causality": "Both query branches update before tick 30. At tick 30 each record receives its actual local query. Only its selected branch updates afterward. No future query is an input to state initialization or earlier steps.",
+    "contract": "Exact time/port axes, one batched receipt per port per tick, positive zero in unreceived slots, fixed model generation and table digest, u64 episode epoch, exact cutoff. Admission refusal does not advance state; numerical failure fences it. Digest/epoch checks are not authentication, consent or durable cross-state replay protection; readonly arrays assume honest same-process callers."
+  },
+  "numerical_checks": {
+    "reference": "The full 256-row dense comparison must bitwise equal the original sealed selected valid_prediction32 before interpreting any result.",
+    "reported_deviation": ["maximum absolute", "RMS", "count of distinct FP32 output bit patterns", "paired development MSE changes for all/A/B"],
+    "empirical_tolerance": "abs(stream-reference) <= 1e-4 + 1e-5*abs(reference), reported for every row and singleton; not an all-input certificate or a selection rule",
+    "tolerance_rationale": "A predeclared numerical discrepancy screen, not a learned task threshold. The exact paired-MSE inequality is reported separately to expose its effect at the observed task scale.",
+    "mse_bound": "abs(MSE_stream-MSE_reference) <= 2*sqrt(MSE_reference)*delta_rms + delta_rms^2 for the identical stored targets; checked separately for all/A/B",
+    "preserve_failures": "A numerical-tolerance failure remains in all comparison rows. Source/closure/reference-identity violations fail the run and retain partial output. No outcome-dependent retry or parameter adjustment."
+  },
+  "timing": {
+    "compilation": "One immutable compiled table construction per selected head, separately timed; original table bytes and added compiled bytes are not free.",
+    "batch": "First measure dense then stream; these first-call measurements are not a cold-start fairness claim. Then measure five declared repeats of each in alternating order by row index and repeat index. Every same-backend repeat must retain identical output bits.",
+    "singleton": "First four validation positions of each actual query sign, determined without target/quality access. One dense and one stream call per position, alternating order by row index and source position; report all 1152 pairs.",
+    "boundary": "Loaded immutable head and incoming record arrays to final output. Includes algorithm input checks, state initialization, coordinate arithmetic and final cosine. Excludes original network work, disk loading, compilation, OS network framing and authentication, which remain separate.",
+    "counts_per_backend_excluding_boundary_fixtures": {"calls": 2016, "episode_executions": 222336},
+    "boundary_cost_scope": "An additional 6 successful dense and 6 successful stream wrapper calls, 12 episodes each; duplicate-finish guards also complete 2 manual stream states with 4 episodes before rejecting the second finish. Undeclared-field guards reject 2 stream wrapper calls. All boundaries execute 444 successful batch steps / 888 episode-steps, including numerical fixtures; whole-process wall/CPU/RSS includes every boundary call.",
+    "no_speedup_promise": true
+  },
+  "resource_accounting": {
+    "dynamic_numeric_state_per_episode": {"affine_bytes": 16, "affine_rff64_bytes": 1040, "query_byte": 1},
+    "state_limit": "Two branches remain allocated even after query selection; do not claim post-query memory reclamation.",
+    "model_tables": "Report every actually stored NumPy array nbytes, including zero-baseline and compiled constants. Python object/allocator overhead is outside these byte counts.",
+    "terms": "Count actual branch-packet updates, four normalized coordinates and affine products per update, four times RFF-width phase products, final cos calls and final RFF weighted-product terms. Compilation separately reports 640 normalized coordinates, 640 affine products and 640 times RFF-width phase products. These are not complete instruction or FLOP counts.",
+    "memory_limit": "The experimental harness retains full input grids and caches development records. Numeric state counts do not establish a lower end-to-end RSS. Report whole-process RSS separately.",
+    "wire_limit": "Payload and receipt array sizes are not complete wire traffic. No network-byte or transport-speed claim."
+  },
+  "runtime": {"host": "desktop", "python_major_minor": "3.12", "numpy": "2.3.5", "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"},
+  "publication_gate": "Root verifies that the complete fitted candidate and original raw evidence are published before starting this study. Source and protocol are separately published. The original receiver fresh phase remains separately gated.",
+  "claims_excluded": ["new independent task-quality evaluation", "all-input floating-point or cosine proof", "production receiver deployment", "HIA floating-point implementation", "full-system zero-BP training", "independent proof of usefulness", "chain credit", "automatic foundation-model emergence"]
+}

@@ -1,0 +1,184 @@
+{
+  "schema": "hepta.runtime-readonly-locator.v2",
+  "host_label": "x230",
+  "bin_candidates": [
+    {
+      "path": "/home/qian/.local/bin/hepta-safe-artifact-cleanup.py",
+      "mode": "0o700",
+      "uid": 1000,
+      "bytes": 429,
+      "kind": "file"
+    },
+    {
+      "path": "/home/qian/.local/bin/.hepta-lock-7eed1954db6ae3b6478eea1d",
+      "mode": "0o600",
+      "uid": 1000,
+      "bytes": 0,
+      "kind": "file"
+    },
+    {
+      "path": "/home/qian/.local/bin/hepta-safe-prune.py",
+      "mode": "0o700",
+      "uid": 1000,
+      "bytes": 427,
+      "kind": "file"
+    },
+    {
+      "path": "/home/qian/.local/bin/hepta-retired-artifacts.py",
+      "mode": "0o700",
+      "uid": 1000,
+      "bytes": 69581,
+      "kind": "file"
+    },
+    {
+      "path": "/usr/bin/codex",
+      "mode": "0o777",
+      "uid": 0,
+      "bytes": 46,
+      "kind": "symlink",
+      "link_target": "../lib/node_modules/@openai/codex/bin/codex.js"
+    }
+  ],
+  "packages": [
+    {
+      "path": "/usr/lib/node_modules/@openai/codex/package.json",
+      "name": "@openai/codex",
+      "version": "0.131.0",
+      "bin": {
+        "codex": "bin/codex.js"
+      },
+      "sha256": "9901c8dfe52c2262563d9e5fdf76df46e699b7b5b6cd957f872e6177e6abe1d6"
+    }
+  ],
+  "discovery_counts": [
+    {
+      "root": "/home/qian",
+      "matching_names": 547
+    },
+    {
+      "root": "/home/qian/workspace",
+      "matching_names": 3
+    },
+    {
+      "root": "/home/qian/work",
+      "matching_names": 21
+    },
+    {
+      "root": "/opt",
+      "matching_names": 0
+    },
+    {
+      "root": "/srv",
+      "matching_names": 2
+    },
+    {
+      "root": "/usr/local/lib",
+      "matching_names": 0
+    },
+    {
+      "root": "/home/qian/.local/share",
+      "matching_names": 6
+    },
+    {
+      "root": "/home/qian/.local/state",
+      "matching_names": 54
+    },
+    {
+      "root": "/home/qian/.config",
+      "matching_names": 0
+    }
+  ],
+  "entrypoint_candidates": [
+    {
+      "path": "/home/qian/.codex",
+      "mode": "0o700",
+      "uid": 1000,
+      "bytes": 4096,
+      "kind": "directory"
+    },
+    {
+      "path": "/home/qian/heptabao-acl-wrap-current",
+      "mode": "0o600",
+      "uid": 1000,
+      "bytes": 47,
+      "kind": "file"
+    },
+    {
+      "path": "/home/qian/HeptaRuntimeTasks",
+      "mode": "0o700",
+      "uid": 1000,
+      "bytes": 4096,
+      "kind": "directory"
+    },
+    {
+      "path": "/home/qian/heptabao-product-current",
+      "mode": "0o600",
+      "uid": 1000,
+      "bytes": 46,
+      "kind": "file"
+    },
+    {
+      "path": "/home/qian/workspace/hepta-private-ci-kg-converge",
+      "mode": "0o775",
+      "uid": 1000,
+      "bytes": 4096,
+      "kind": "directory"
+    }
+  ],
+  "installed_unit_count": 149,
+  "nonhistorical_unit_candidates": [
+    {
+      "scope": "system",
+      "unit": "hepta-ib-paper-control@.service",
+      "state": "static"
+    },
+    {
+      "scope": "system",
+      "unit": "hepta-ib-paper-network-policy.service",
+      "state": "enabled"
+    },
+    {
+      "scope": "system",
+      "unit": "spice-vdagentd.service",
+      "state": "indirect"
+    },
+    {
+      "scope": "system",
+      "unit": "hepta-ib-paper-control.socket",
+      "state": "enabled"
+    },
+    {
+      "scope": "system",
+      "unit": "spice-vdagentd.socket",
+      "state": "static"
+    }
+  ],
+  "unit_properties": [
+    {
+      "scope": "system",
+      "MainPID": "0",
+      "WorkingDirectory": "",
+      "RootDirectory": "",
+      "Id": "spice-vdagentd.service",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "FragmentPath": "/usr/lib/systemd/system/spice-vdagentd.service",
+      "DropInPaths": "",
+      "UnitFileState": "indirect"
+    },
+    {
+      "scope": "system",
+      "WorkingDirectory": "",
+      "RootDirectory": "",
+      "Id": "spice-vdagentd.socket",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "FragmentPath": "/usr/lib/systemd/system/spice-vdagentd.socket",
+      "DropInPaths": "",
+      "UnitFileState": "static"
+    }
+  ],
+  "errors": [],
+  "wall_seconds": 2.197625409811735,
+  "scope_note": "Historical task/credential artifact directory names are omitted; no credential files were read."
+}

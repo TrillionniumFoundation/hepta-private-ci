@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.receiver-qualification-readonly-audit.v1",
+  "source_commit": "35d9496f8ac5bf6a92db458d7eed7f0263a19159",
+  "complete": true,
+  "qualification_job": "1a24bc8c8c0-e37d-14061",
+  "source_mutations": 0,
+  "new_forward_or_fit_in_this_audit": 0,
+  "qualification_manifest_sha256": "0ce24208bac50d3b310071c1e42089f825d05337ce38b730c3f683885d25720c",
+  "closure_members": 232,
+  "cases": 72,
+  "boolean_bitwise_checks": 792,
+  "boundary_rejections": {
+    "undeclared_source_metadata": true,
+    "unreceived_payload": true,
+    "direct_source_value_bypass": true
+  },
+  "unique_task_episodes": 384,
+  "counts": {
+    "instrumented_forward32": 72,
+    "canonical_forward32": 72,
+    "transcript_replay32": 72,
+    "drive_replay32": 72,
+    "instrumented_episodes": 2304,
+    "canonical_episodes": 2304,
+    "transcript_replay_episodes": 2304,
+    "drive_replay_episodes": 2304,
+    "svd_decompositions": 0,
+    "candidate_heads": 0,
+    "candidate_predictions": 0
+  },
+  "original_policy_counts": {
+    "forward32": 144,
+    "episode_forwards": 4608,
+    "head_fits": 0
+  },
+  "outer": {
+    "command": [
+      "/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/venv/bin/python",
+      "/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/materialized-01/source/qualification/decentralized_learning_20261206/information_readout_receiver/run_study.py",
+      "qualify",
+      "--upstream",
+      "/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/materialized-01/upstream",
+      "--parent-fit",
+      "/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/materialized-01/parent_fit",
+      "--output",
+      "/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/qualify-attempt-01",
+      "--source-commit",
+      "35d9496f8ac5bf6a92db458d7eed7f0263a19159"
+    ],
+    "started_utc": "2026-12-06T14:36:21.513530+00:00",
+    "ended_utc": "2026-12-06T14:36:39.966235+00:00",
+    "exit_code": 0,
+    "wall_seconds_including_imports": 18.452712886966765,
+    "user_seconds": 15.786452,
+    "system_seconds": 0.202212,
+    "max_rss_platform_units": 76260,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "packet_max_by_policy": {
+    "dense": 80,
+    "periodic8": 10,
+    "rise1": 12
+  }
+}

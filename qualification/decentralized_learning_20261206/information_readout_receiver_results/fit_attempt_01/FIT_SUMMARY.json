@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.receiver-fit-completion.v1",
+  "source_commit": "35d9496f8ac5bf6a92db458d7eed7f0263a19159",
+  "qualification_commit": "53941f8814ba8ffc7279a2d01b2ddfc8940f5f0d",
+  "original_job": "1a24bd1c2e1-e37d-14092",
+  "complete": true,
+  "fresh_started": false,
+  "fit_manifest_sha256": "8b403bf9d62bf8dc7186c587a47ee0727970c9fb0cd1b5ce52221b31ac787f1e",
+  "closure_members": 1044,
+  "basis_grids": 576,
+  "selected_heads": 576,
+  "unique_training_episodes": 12288,
+  "unique_validation_episodes": 3072,
+  "development_bitwise_checks": 1008,
+  "counts": {
+    "instrumented_forward32": 144,
+    "canonical_forward32": 0,
+    "transcript_replay32": 144,
+    "drive_replay32": 144,
+    "instrumented_episodes": 92160,
+    "canonical_episodes": 0,
+    "transcript_replay_episodes": 92160,
+    "drive_replay_episodes": 92160,
+    "svd_decompositions": 1152,
+    "candidate_heads": 1728,
+    "candidate_predictions": 3456
+  },
+  "outer": {
+    "command": [
+      "/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/venv/bin/python",
+      "/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/materialized-01/source/qualification/decentralized_learning_20261206/information_readout_receiver/run_study.py",
+      "fit",
+      "--upstream",
+      "/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/materialized-01/upstream",
+      "--parent-fit",
+      "/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/materialized-01/parent_fit",
+      "--output",
+      "/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/fit-attempt-01",
+      "--source-commit",
+      "35d9496f8ac5bf6a92db458d7eed7f0263a19159",
+      "--qualification",
+      "/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/qualify-attempt-01",
+      "--qualification-commit",
+      "53941f8814ba8ffc7279a2d01b2ddfc8940f5f0d",
+      "--qualification-manifest-sha256",
+      "0ce24208bac50d3b310071c1e42089f825d05337ce38b730c3f683885d25720c"
+    ],
+    "started_utc": "2026-12-06T14:46:08.903476+00:00",
+    "ended_utc": "2026-12-06T14:51:06.377401+00:00",
+    "exit_code": 0,
+    "wall_seconds_including_imports": 297.4739451028872,
+    "user_seconds": 286.742666,
+    "system_seconds": 1.812221,
+    "max_rss_platform_units": 124736,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "raw_fit_bytes": 44196711
+}

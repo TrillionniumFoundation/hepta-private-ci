@@ -1,0 +1,67 @@
+{
+  "scope": "read-only executable/profile availability; no credential contents",
+  "observed_utc": "2026-12-06T11:13:02.959820+00:00",
+  "native_binary": {
+    "path": "/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/bin/codex",
+    "exists": true,
+    "exit_code": 0,
+    "stdout": "codex-cli 0.133.0\n",
+    "stderr_present": false
+  },
+  "login_status": {
+    "exit_code": 0,
+    "logged_in_marker": true,
+    "not_logged_in_marker": false,
+    "raw_output_retained": false
+  },
+  "auth_file": {
+    "exists": true,
+    "contents_read": false,
+    "mode": "0o600",
+    "uid": 501
+  },
+  "provider_launchers": [
+    {
+      "label": "org.trillionnium.hepta.daily-provider",
+      "script": "/Users/qianqi/Library/Application Support/HEPTA/provider/v149-r2/source/daily_provider.py",
+      "model": "gpt-6.1-sol",
+      "codex": "/Users/qianqi/Library/Application Support/HEPTA/provider/v149-r2/runtime/codex-cli/bin/codex",
+      "codex_exists": true,
+      "state": "/Users/qianqi/Library/Application Support/HEPTA/provider/state/provider",
+      "state_exists": true
+    },
+    {
+      "label": "org.trillionnium.hepta.daily-bridge",
+      "script": "/Users/qianqi/Library/Application Support/HEPTA/provider/v149-r2/source/ssh_exec_persistent_bridge.py",
+      "state": "/Users/qianqi/Library/Application Support/HEPTA/provider/state/bridge",
+      "state_exists": true,
+      "provider-state": "/Users/qianqi/Library/Application Support/HEPTA/provider/state/provider",
+      "provider-state_exists": true,
+      "provider-source": "/Users/qianqi/Library/Application Support/HEPTA/provider/v149-r2/source/daily_provider.py",
+      "provider-source_exists": true
+    }
+  ],
+  "relevant_directories": [
+    {
+      "path": "/Users/qianqi/hepta-research",
+      "exists": true,
+      "relevant_entry_names": []
+    },
+    {
+      "path": "/Users/qianqi/hepta-work",
+      "exists": true,
+      "relevant_entry_names": []
+    },
+    {
+      "path": "/Users/qianqi/Library/Application Support/HEPTA/provider/v149-r1",
+      "exists": true,
+      "relevant_entry_names": []
+    },
+    {
+      "path": "/Users/qianqi/ndu-research-633c/repo",
+      "exists": true,
+      "relevant_entry_names": [],
+      "head": "ea0ffa50aafa4a4a1e2b831b535d09b47d09892f"
+    }
+  ]
+}
