@@ -40,9 +40,20 @@ fn schema_initialization_preserves_exact_regular_marker_and_version_check() {
     ensure_owner_schema(&directory.0).fixture("initialize fresh owner schema");
     let host = directory.0.join("host");
     let marker = host.join("schema-v1");
-    assert!(fs::symlink_metadata(&host).fixture("host directory").is_dir());
-    assert!(fs::symlink_metadata(&marker).fixture("regular marker").is_file());
-    pretty_assertions::assert_eq!(fs::read(&marker).fixture("exact marker bytes"), OWNER_SCHEMA_MAGIC);
+    assert!(
+        fs::symlink_metadata(&host)
+            .fixture("host directory")
+            .is_dir()
+    );
+    assert!(
+        fs::symlink_metadata(&marker)
+            .fixture("regular marker")
+            .is_file()
+    );
+    pretty_assertions::assert_eq!(
+        fs::read(&marker).fixture("exact marker bytes"),
+        OWNER_SCHEMA_MAGIC
+    );
     ensure_owner_schema(&directory.0).fixture("reuse exact regular marker");
     let unsupported = b"HEPTA-LEARNING-ARTIFACTD-SCHEMA-V1\nversion=2\n";
     fs::write(&marker, unsupported).fixture("unsupported schema fixture");
@@ -50,12 +61,21 @@ fn schema_initialization_preserves_exact_regular_marker_and_version_check() {
         ensure_owner_schema(&directory.0),
         Err(ArtifactOwnerConfigError::UnsupportedSchema)
     ));
-    pretty_assertions::assert_eq!(fs::read(&marker).fixture("unchanged unsupported marker"), unsupported);
+    pretty_assertions::assert_eq!(
+        fs::read(&marker).fixture("unchanged unsupported marker"),
+        unsupported
+    );
 }
 
 #[test]
 fn schema_initialization_preserves_migration_requirement_for_existing_state() {
-    for name in ["transactions", "payloads", "registries", "witnesses", "heads"] {
+    for name in [
+        "transactions",
+        "payloads",
+        "registries",
+        "witnesses",
+        "heads",
+    ] {
         let directory = SchemaDirectory::new();
         fs::create_dir(directory.0.join(name)).fixture("existing real namespace");
         assert!(matches!(
@@ -63,7 +83,11 @@ fn schema_initialization_preserves_migration_requirement_for_existing_state() {
             Err(ArtifactOwnerConfigError::MigrationRequired)
         ));
         assert!(!directory.0.join("host/schema-v1").exists());
-        assert!(fs::symlink_metadata(directory.0.join(name)).fixture("retained namespace").is_dir());
+        assert!(
+            fs::symlink_metadata(directory.0.join(name))
+                .fixture("retained namespace")
+                .is_dir()
+        );
     }
 }
 
@@ -77,7 +101,8 @@ fn schema_initialization_rejects_symlinked_host_before_marker_adoption() {
         let target = directory.0.join("outside-host");
         if existing_target {
             fs::create_dir(&target).fixture("outside host fixture");
-            fs::write(target.join("schema-v1"), OWNER_SCHEMA_MAGIC).fixture("outside marker fixture");
+            fs::write(target.join("schema-v1"), OWNER_SCHEMA_MAGIC)
+                .fixture("outside marker fixture");
         }
         let host = root.join("host");
         symlink(&target, &host).fixture("host symlink fixture");
@@ -92,10 +117,16 @@ fn schema_initialization_rejects_symlinked_host_before_marker_adoption() {
                 OWNER_SCHEMA_MAGIC
             );
         } else {
-            assert!(!target.exists(), "refused host must not create the link target");
+            assert!(
+                !target.exists(),
+                "refused host must not create the link target"
+            );
         }
     }
-    assert!(unexpected.is_empty(), "host symlink accepted or misclassified: {unexpected:?}");
+    assert!(
+        unexpected.is_empty(),
+        "host symlink accepted or misclassified: {unexpected:?}"
+    );
 }
 
 #[test]
@@ -115,23 +146,39 @@ fn schema_initialization_rejects_symlinked_marker_before_adoption() {
         if !matches!(result, Err(ArtifactOwnerConfigError::InvalidPath)) {
             unexpected.push(format!("existing_target={existing_target}: {result:?}"));
         }
-        pretty_assertions::assert_eq!(fs::read_link(&marker).fixture("retained marker link"), target);
+        pretty_assertions::assert_eq!(
+            fs::read_link(&marker).fixture("retained marker link"),
+            target
+        );
         if existing_target {
             pretty_assertions::assert_eq!(
                 fs::read(&target).fixture("unchanged outside marker"),
                 OWNER_SCHEMA_MAGIC
             );
         } else {
-            assert!(!target.exists(), "refused marker must not create the link target");
+            assert!(
+                !target.exists(),
+                "refused marker must not create the link target"
+            );
         }
     }
-    assert!(unexpected.is_empty(), "marker symlink accepted or misclassified: {unexpected:?}");
+    assert!(
+        unexpected.is_empty(),
+        "marker symlink accepted or misclassified: {unexpected:?}"
+    );
 }
 
 #[test]
 fn schema_initialization_rejects_all_dangling_required_directory_symlinks() {
     let mut unexpected = Vec::new();
-    for name in ["writer", "transactions", "payloads", "registries", "witnesses", "heads"] {
+    for name in [
+        "writer",
+        "transactions",
+        "payloads",
+        "registries",
+        "witnesses",
+        "heads",
+    ] {
         let directory = SchemaDirectory::new();
         let target = directory.0.join("absent-target");
         let path = directory.0.join(name);
@@ -142,8 +189,17 @@ fn schema_initialization_rejects_all_dangling_required_directory_symlinks() {
         if !matches!(result, Err(ArtifactOwnerConfigError::InvalidPath)) || host_exists {
             unexpected.push(format!("{name}: {result:?}; host_exists={host_exists}"));
         }
-        pretty_assertions::assert_eq!(fs::read_link(&path).fixture("retained namespace link"), target);
-        assert!(!target.exists(), "refused namespace must not create its target");
+        pretty_assertions::assert_eq!(
+            fs::read_link(&path).fixture("retained namespace link"),
+            target
+        );
+        assert!(
+            !target.exists(),
+            "refused namespace must not create its target"
+        );
     }
-    assert!(unexpected.is_empty(), "dangling namespaces were not rejected before mutation: {unexpected:?}");
+    assert!(
+        unexpected.is_empty(),
+        "dangling namespaces were not rejected before mutation: {unexpected:?}"
+    );
 }

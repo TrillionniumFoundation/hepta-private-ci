@@ -90,7 +90,9 @@ fn create_beneath_directory_capability(
     // Normalize only redundant separators and current-directory components.
     // Never resolve a parent component or follow a symlink to select the root.
     if root.as_os_str().is_empty()
-        || root.components().any(|component| matches!(component, Component::ParentDir))
+        || root
+            .components()
+            .any(|component| matches!(component, Component::ParentDir))
     {
         return Err(ArtifactStorageError::InvalidPath);
     }
@@ -111,11 +113,7 @@ fn create_beneath_directory_capability(
             let file: File = rustix::fs::openat(
                 &directory,
                 name,
-                OFlags::RDWR
-                    | OFlags::CREATE
-                    | OFlags::EXCL
-                    | OFlags::NOFOLLOW
-                    | OFlags::CLOEXEC,
+                OFlags::RDWR | OFlags::CREATE | OFlags::EXCL | OFlags::NOFOLLOW | OFlags::CLOEXEC,
                 Mode::RUSR | Mode::WUSR,
             )
             .map_err(map_rustix_create_error)?
@@ -147,11 +145,12 @@ fn map_rustix_directory_error(
     // file. Classify only this already-rejected open, through its same parent;
     // a changed name or failed metadata read never turns rejection into access.
     if error == rustix::io::Errno::NOTDIR
-        && rustix::fs::statat(directory, name, rustix::fs::AtFlags::SYMLINK_NOFOLLOW)
-            .is_ok_and(|metadata| {
+        && rustix::fs::statat(directory, name, rustix::fs::AtFlags::SYMLINK_NOFOLLOW).is_ok_and(
+            |metadata| {
                 rustix::fs::FileType::from_raw_mode(metadata.st_mode)
                     == rustix::fs::FileType::Symlink
-            })
+            },
+        )
     {
         return ArtifactStorageError::PathEscape;
     }
@@ -171,7 +170,9 @@ fn map_rustix_path_error(error: rustix::io::Errno) -> ArtifactStorageError {
     match error {
         rustix::io::Errno::LOOP => ArtifactStorageError::PathEscape,
         rustix::io::Errno::NOTDIR => ArtifactStorageError::NotRegular,
-        other => ArtifactStorageError::Io(io::Error::from_raw_os_error(other.raw_os_error()).kind()),
+        other => {
+            ArtifactStorageError::Io(io::Error::from_raw_os_error(other.raw_os_error()).kind())
+        }
     }
 }
 
