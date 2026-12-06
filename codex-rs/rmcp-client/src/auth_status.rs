@@ -38,7 +38,11 @@ impl OAuthDiscoveryTimeout {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct StreamableHttpOAuthDiscovery {
+    /// Authorization-server capabilities, retained for existing advisory callers.
     pub scopes_supported: Option<Vec<String>>,
+    /// Initial resource challenge scopes, falling back to protected-resource metadata.
+    /// Authorization-server capabilities are not a grant request.
+    pub initial_scopes: Option<Vec<String>>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -243,7 +247,7 @@ async fn discover_streamable_http_oauth_with_headers_and_http_client(
     let mut authorization_manager =
         AuthorizationManager::new_with_oauth_http_client(url, Arc::new(oauth_http_client)).await?;
     authorization_manager.set_allow_missing_issuer(true);
-    discover_streamable_http_oauth_with_manager(&authorization_manager).await
+    discover_streamable_http_oauth_with_manager(&mut authorization_manager).await
 }
 
 fn has_configured_headers(
@@ -259,13 +263,21 @@ fn has_configured_headers(
 }
 
 async fn discover_streamable_http_oauth_with_manager(
-    authorization_manager: &AuthorizationManager,
+    authorization_manager: &mut AuthorizationManager,
 ) -> Result<Option<StreamableHttpOAuthDiscovery>> {
     match authorization_manager.resolve_metadata().boxed().await {
         Ok(resolution) if !resolution.source.is_discovered() => Ok(None),
-        Ok(resolution) => Ok(Some(StreamableHttpOAuthDiscovery {
-            scopes_supported: normalize_scopes(resolution.metadata.scopes_supported),
-        })),
+        Ok(resolution) => {
+            let scopes_supported = normalize_scopes(resolution.metadata.scopes_supported.clone());
+            authorization_manager.set_metadata(resolution.metadata);
+            let initial_scopes = normalize_scopes(Some(
+                authorization_manager.select_initial_scopes(&[]).await,
+            ));
+            Ok(Some(StreamableHttpOAuthDiscovery {
+                scopes_supported,
+                initial_scopes,
+            }))
+        }
         Err(AuthError::NoAuthorizationSupport) => Ok(None),
         Err(err @ (AuthError::HttpError(_) | AuthError::UrlError(_))) => Err(err.into()),
         Err(err) if std::error::Error::source(&err).is_some() => {
