@@ -114,3 +114,14 @@ filter = 'package(codex-hepta-operations) & test(growing_history_keeps_early_ide
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 20 }
 retries = 0
+
+# Each Agentd product case already creates concurrent real Agent processes.
+# Bound cross-test fanout so cold App Server startup and durable SQLite/WAL
+# commits do not compete with dozens of other fleets. Keep the internal Agent
+# concurrency, every assertion, and the existing per-test watchdogs unchanged.
+[test-groups.hepta_agentd_product]
+max-threads = 1
+
+[[profile.default.overrides]]
+filter = '(package(codex-hepta-agentd) & (kind(test) | test(=runtime_tasks::service_generations::writer_tests::sqlite_writer_rotates_256_times_without_consuming_new_service_identities))) | (package(codex-hepta-infer-worker-host) & (test(=native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone) | test(=neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend)))'
+test-group = 'hepta_agentd_product'

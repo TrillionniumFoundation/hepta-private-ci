@@ -50,6 +50,8 @@ pub struct LedgerWitnessStore {
     frontier: LedgerWitnessFrontier,
     length: u64,
     poisoned: bool,
+    #[cfg(feature = "qualification-legacy-write")]
+    qualification_append_file: Option<File>,
 }
 
 impl LedgerWitnessStore {
@@ -63,6 +65,7 @@ impl LedgerWitnessStore {
         header.extend_from_slice(binding.as_array());
         let checksum = Digest32::of_bytes(&header);
         header.extend_from_slice(checksum.as_array());
+        file.seek(SeekFrom::Start(0))?;
         file.write_all(&header)
             .and_then(|()| file.sync_all())
             .map_err(|_| DurableLedgerError::Indeterminate)?;
@@ -72,12 +75,23 @@ impl LedgerWitnessStore {
             frontier: LedgerWitnessFrontier::empty(),
             length: HEADER as u64,
             poisoned: false,
+            #[cfg(feature = "qualification-legacy-write")]
+            qualification_append_file: None,
         })
     }
 
     /// Recover the independently retained witness. Only an incomplete final
-    /// frame can be truncated; complete invalid history is corruption.
+    /// frame can be truncated; complete invalid history is corruption. Sync
+    /// recovered bytes before exposing a frontier, even without truncation.
     pub fn recover(file: File, binding: Digest32) -> Result<Self, DurableLedgerError> {
+        Self::recover_with_sync(file, binding, File::sync_all)
+    }
+
+    fn recover_with_sync(
+        file: File,
+        binding: Digest32,
+        sync_all: impl FnOnce(&File) -> std::io::Result<()>,
+    ) -> Result<Self, DurableLedgerError> {
         validate_binding(binding)?;
         let mut file = LockedFile::acquire(file)?;
         let length = file.metadata()?.len();
@@ -109,9 +123,9 @@ impl LedgerWitnessStore {
         }
         if cursor != length {
             file.set_len(cursor)
-                .and_then(|()| file.sync_all())
                 .map_err(|_| DurableLedgerError::Indeterminate)?;
         }
+        sync_all(&file).map_err(|_| DurableLedgerError::Indeterminate)?;
         file.seek(SeekFrom::Start(cursor))?;
         Ok(Self {
             file,
@@ -119,6 +133,8 @@ impl LedgerWitnessStore {
             frontier,
             length: cursor,
             poisoned: false,
+            #[cfg(feature = "qualification-legacy-write")]
+            qualification_append_file: None,
         })
     }
 
@@ -159,12 +175,14 @@ impl LedgerWitnessStore {
         validate_advance(expected, next)?;
         let frame = encode_frontier(next)?;
         self.poisoned = true;
-        if self.file.seek(SeekFrom::End(0))? != self.length {
+        let file: &mut File = &mut self.file;
+        #[cfg(feature = "qualification-legacy-write")]
+        let file = self.qualification_append_file.as_mut().unwrap_or(file);
+        if file.seek(SeekFrom::End(0))? != self.length {
             return Err(DurableLedgerError::Corrupt);
         }
-        self.file
-            .write_all(&frame)
-            .and_then(|()| self.file.sync_all())
+        file.write_all(&frame)
+            .and_then(|()| file.sync_all())
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         self.length += frame.len() as u64;
         self.frontier = next;
@@ -283,3 +301,7 @@ fn decode_frontier(bytes: &[u8]) -> Result<LedgerWitnessFrontier, DurableLedgerE
 #[cfg(test)]
 #[path = "witness_tests.rs"]
 mod tests;
+
+#[cfg(feature = "qualification-legacy-write")]
+#[path = "witness_qualification.rs"]
+mod qualification;

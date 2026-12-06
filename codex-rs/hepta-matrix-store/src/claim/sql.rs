@@ -92,6 +92,21 @@ pub(super) async fn require_live_active_claim_tx(
     if recorded_at_ms < active.claimed_at_ms || recorded_at_ms >= active.lease_until_ms {
         return Err(MatrixDurableError::Conflict);
     }
+    // Live admission differs from settlement: a retained old capability cannot
+    // enter a scope fenced after it was claimed. Identity-only settlement above
+    // remains available for an already entered unknown effect.
+    let sendable: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM matrix_sendable_outbox_v2
+         WHERE stable_txn_id = ? AND state = 'in_flight' AND attempts = ?)",
+    )
+    .bind(expected.stable_txn_id.as_str())
+    .bind(to_i64(expected.attempt)?)
+    .fetch_one(&mut **transaction)
+    .await
+    .map_err(unavailable)?;
+    if !sendable {
+        return Err(MatrixDurableError::AccessDenied);
+    }
     Ok(active)
 }
 

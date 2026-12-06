@@ -3,7 +3,6 @@
 
 #![forbid(unsafe_code)]
 
-use std::fs::OpenOptions;
 use std::io::Seek;
 use std::io::SeekFrom;
 use std::io::Write;
@@ -24,6 +23,11 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use serde_json::json;
+
+#[path = "hepta-neuron-microbatch-qualification/metrics_file.rs"]
+mod metrics_file;
+
+use metrics_file::QualificationMetricsFile;
 
 fn parse_cells() -> Result<usize, String> {
     let arguments = std::env::args().skip(1).collect::<Vec<_>>();
@@ -86,13 +90,8 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         vec![1 << 23, 1 << 22, -(1 << 21), 0],
     )?);
     let workspace = tempfile::tempdir()?;
-    let metadata_path = workspace.path().join("qualification.metrics");
     let report = (|| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
-        let file = OpenOptions::new()
-            .create_new(true)
-            .read(true)
-            .write(true)
-            .open(&metadata_path)?;
+        let (metrics_file, file) = QualificationMetricsFile::create(workspace.path())?;
         let metrics = NeuronMetricsGroupCommitWriterV1::open(file, scope, generation)?;
         let mut worker = NeuronMicrobatchWorkerV1::new(
             id("worker.reference.qualification".into())?,
@@ -150,27 +149,18 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         let elapsed_micros = u64::try_from(started.elapsed().as_micros())?;
         let cpu_after = cpu_schedstat_ns();
         let rss_after = resident_bytes();
-        let disk_bytes = std::fs::metadata(&metadata_path)?.len();
+        let disk_bytes = metrics_file.len()?;
         drop(worker);
 
         // Simulate an interrupted append and verify that a fresh owner accepts
         // only the intact, previously fsynced chain.
-        let mut file = OpenOptions::new()
-            .read(true)
-            .write(true)
-            .open(&metadata_path)?;
+        let mut file = metrics_file.reopen()?;
         file.seek(SeekFrom::End(0))?;
         file.write_all(&[0_u8, 0_u8])?;
         file.sync_data()?;
         drop(file);
-        let recovered = NeuronMetricsGroupCommitWriterV1::open(
-            OpenOptions::new()
-                .read(true)
-                .write(true)
-                .open(&metadata_path)?,
-            scope,
-            generation,
-        )?;
+        let recovered =
+            NeuronMetricsGroupCommitWriterV1::open(metrics_file.reopen()?, scope, generation)?;
         let recovered_count = recovered.recorded_sequence();
         let tail_recovered = recovered.recovered_partial_tail();
         if !tail_recovered || recovered_count != commits {

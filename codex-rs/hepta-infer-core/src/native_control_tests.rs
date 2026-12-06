@@ -40,6 +40,10 @@ fn dispatch() -> NativeDispatch {
         codex_revocation_revision: Some(3),
         codex_revocation_head_sha256: Some("3".repeat(64)),
         codex_authority_witness_sha256: Some("2".repeat(64)),
+        pre_effect_abort_digest: None,
+        agent_run_id: None,
+        agent_dispatch_binding_digest: None,
+        agent_expected_dispatch_revision: None,
     }
 }
 
@@ -600,4 +604,390 @@ fn historical_codex_dispatch_without_frontier_reopens_but_cannot_upgrade_to_succ
 
     drop(control);
     std::fs::remove_file(path).unwrap();
+}
+
+fn owner_dispatch_binding() -> NativeOwnerDispatchBinding {
+    NativeOwnerDispatchBinding {
+        run_id: "run.pending".to_string(),
+        pre_dispatch_revision: 2,
+        dispatch_digest: "c".repeat(/*n*/ 64),
+        generation: 7,
+        context_digest: "a".repeat(/*n*/ 64),
+        compilation_receipt_digest: "b".repeat(/*n*/ 64),
+    }
+}
+
+fn dispatch_for_owner(binding: &NativeOwnerDispatchBinding) -> NativeDispatch {
+    let mut value = dispatch();
+    value.agent_run_id = Some(binding.run_id.clone());
+    value.agent_dispatch_binding_digest = Some(binding.dispatch_digest.clone());
+    value.agent_expected_dispatch_revision = Some(binding.pre_dispatch_revision);
+    value
+}
+
+#[test]
+fn two_phase_pre_effect_abort_reopens_with_exact_owner_and_spent_proof() {
+    let journal = path("abort-pending");
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    let binding = owner_dispatch_binding();
+    let (dispatched, token) = control
+        .dispatch_native_with_pre_effect_abort_bound(
+            "r1",
+            dispatch_for_owner(&binding),
+            binding.clone(),
+        )
+        .unwrap();
+    let proof_digest = token.proof_digest();
+    assert_eq!(dispatched.owner_dispatch, Some(binding));
+    assert_eq!(dispatched.pre_effect_abort_proof, None);
+    assert!(
+        !std::fs::read_to_string(&journal)
+            .unwrap()
+            .contains("\"nonce\"")
+    );
+    let pending = control
+        .prepare_native_abort_before_effect(token, "owner fence drift".to_string())
+        .unwrap();
+    assert_eq!(pending.state, NativeReservationState::Dispatching);
+    assert!(pending.pre_effect_abort_pending);
+    assert_eq!(
+        pending
+            .pre_effect_abort_proof
+            .as_ref()
+            .unwrap()
+            .proof_digest(),
+        proof_digest
+    );
+    assert_eq!(
+        control.reserve_native(request("r2"), /*maximum_in_flight*/ 1),
+        Err(Error::CapacityExceeded)
+    );
+    assert_eq!(
+        control.complete_native_abort_before_effect("r1"),
+        Err(Error::InvalidTransition)
+    );
+    assert_eq!(control.native_record("r1"), Some(&pending));
+    let pending = control
+        .bind_native_abort_owner(
+            "r1",
+            NativeAbortOwnerAttempt {
+                expected_revision: 3,
+                cancel_reason: "owner fence drift".to_string(),
+            },
+        )
+        .unwrap();
+    drop(control);
+
+    let mut reopened = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    assert_eq!(reopened.native_record("r1"), Some(&pending));
+    let mut expected = pending;
+    expected.revision += 1;
+    expected.state = NativeReservationState::Released;
+    expected.pre_effect_abort_pending = false;
+    let released = reopened.complete_native_abort_before_effect("r1").unwrap();
+    assert_eq!(released, expected);
+    let bytes = std::fs::metadata(&journal).unwrap().len();
+    assert_eq!(
+        reopened.complete_native_abort_before_effect("r1").unwrap(),
+        expected
+    );
+    assert_eq!(std::fs::metadata(&journal).unwrap().len(), bytes);
+    assert_eq!(
+        reopened.settle_native("r1", output(NativeRunStatus::Completed, Some(9))),
+        Err(Error::InvalidTransition)
+    );
+    assert_eq!(reopened.native_record("r1"), Some(&expected));
+    reopened
+        .reserve_native(request("r2"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    drop(reopened);
+    std::fs::remove_file(journal).unwrap();
+}
+
+#[test]
+fn pending_abort_fences_every_effect_and_observation_transition_after_reopen() {
+    let journal = path("abort-fence");
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    let (_, token) = control
+        .dispatch_native_with_pre_effect_abort("r1", dispatch())
+        .unwrap();
+    let pending = control
+        .prepare_native_abort_before_effect(token, "final-use denied".to_string())
+        .unwrap();
+    drop(control);
+    let mut reopened = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    let bytes = std::fs::metadata(&journal).unwrap().len();
+    assert_eq!(
+        reopened.native_started("r1", "turn-1".to_string()),
+        Err(Error::InvalidTransition)
+    );
+    assert_eq!(reopened.cancel_native("r1"), Err(Error::InvalidTransition));
+    assert_eq!(
+        reopened.reject_native_before_start(
+            "r1",
+            NativeDispatchRejection {
+                status: NativeDispatchRejectionStatus::Overloaded,
+                reason: "overloaded".to_string(),
+                response_digest: "d".repeat(/*n*/ 64),
+                retry_safe_before_admission: true,
+            }
+        ),
+        Err(Error::InvalidTransition)
+    );
+    assert_eq!(
+        reopened.settle_native("r1", output(NativeRunStatus::Completed, Some(9))),
+        Err(Error::InvalidTransition)
+    );
+    assert_eq!(
+        reopened.dispatch_native("r1", dispatch()),
+        Err(Error::InvalidTransition)
+    );
+    assert_eq!(reopened.native_record("r1"), Some(&pending));
+    assert_eq!(std::fs::metadata(&journal).unwrap().len(), bytes);
+    drop(reopened);
+    std::fs::remove_file(journal).unwrap();
+}
+
+#[test]
+fn mixed_durable_owner_binding_is_rejected_without_mutating_reservation() {
+    let journal = path("abort-owner-binding");
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    let reserved = control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    let binding = owner_dispatch_binding();
+    let exact_dispatch = dispatch_for_owner(&binding);
+    let bytes = std::fs::metadata(&journal).unwrap().len();
+    for variant in 0..4 {
+        let mut mixed = binding.clone();
+        match variant {
+            0 => mixed.run_id.push_str("-other"),
+            1 => mixed.dispatch_digest = "d".repeat(/*n*/ 64),
+            2 => mixed.pre_dispatch_revision += 1,
+            3 => mixed.generation = 0,
+            _ => unreachable!(),
+        }
+        assert!(
+            control
+                .dispatch_native_with_pre_effect_abort_bound("r1", exact_dispatch.clone(), mixed)
+                .is_err()
+        );
+        assert_eq!(control.native_record("r1"), Some(&reserved));
+        assert_eq!(std::fs::metadata(&journal).unwrap().len(), bytes);
+    }
+    drop(control);
+    std::fs::remove_file(journal).unwrap();
+}
+
+#[test]
+fn pending_abort_proof_cannot_be_substituted_from_another_live_journal() {
+    let first_path = path("abort-proof-first");
+    let second_path = path("abort-proof-second");
+    let mut first = DurableInferenceControl::open(&first_path, /*capacity*/ 8).unwrap();
+    let mut second = DurableInferenceControl::open(&second_path, /*capacity*/ 8).unwrap();
+    first
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    second
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    let (_, foreign_token) = first
+        .dispatch_native_with_pre_effect_abort("r1", dispatch())
+        .unwrap();
+    let (exact, token) = second
+        .dispatch_native_with_pre_effect_abort("r1", dispatch())
+        .unwrap();
+    let bytes = std::fs::metadata(&second_path).unwrap().len();
+    assert_eq!(
+        second.prepare_native_abort_before_effect(foreign_token, "foreign".to_string()),
+        Err(Error::AssignmentMismatch)
+    );
+    assert_eq!(second.native_record("r1"), Some(&exact));
+    assert_eq!(std::fs::metadata(&second_path).unwrap().len(), bytes);
+    second
+        .prepare_native_abort_before_effect(token, "exact".to_string())
+        .unwrap();
+    drop(first);
+    drop(second);
+    std::fs::remove_file(first_path).unwrap();
+    std::fs::remove_file(second_path).unwrap();
+}
+
+#[test]
+fn replay_rejects_a_tampered_spent_abort_nonce() {
+    let journal = path("abort-proof-replay");
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    let (_, token) = control
+        .dispatch_native_with_pre_effect_abort("r1", dispatch())
+        .unwrap();
+    control
+        .prepare_native_abort_before_effect(token, "exact".to_string())
+        .unwrap();
+    drop(control);
+    let original = std::fs::read_to_string(&journal).unwrap();
+    let mut replaced = false;
+    let mut tampered = String::new();
+    for line in original.lines() {
+        if let Some(json) = line.strip_prefix(JOURNAL_PREFIX) {
+            let mut event: serde_json::Value = serde_json::from_str(json).unwrap();
+            if let Some(prepare) = event.get_mut("PrepareAbortBeforeEffect") {
+                let nonce = prepare["proof"]["nonce"].as_array_mut().unwrap();
+                let first = nonce[0].as_u64().unwrap();
+                nonce[0] = serde_json::json!(first ^ 1);
+                replaced = true;
+            }
+            tampered.push_str(JOURNAL_PREFIX);
+            tampered.push_str(&serde_json::to_string(&event).unwrap());
+        } else {
+            tampered.push_str(line);
+        }
+        tampered.push('\n');
+    }
+    assert!(replaced);
+    std::fs::write(&journal, tampered).unwrap();
+    assert!(matches!(
+        DurableInferenceControl::open(&journal, /*capacity*/ 8),
+        Err(Error::AssignmentMismatch)
+    ));
+    std::fs::remove_file(journal).unwrap();
+}
+
+#[test]
+fn owner_abort_cas_binding_advances_only_with_the_lifecycle_revision() {
+    let journal = path("abort-owner-cas");
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    let binding = owner_dispatch_binding();
+    let (_, token) = control
+        .dispatch_native_with_pre_effect_abort_bound("r1", dispatch_for_owner(&binding), binding)
+        .unwrap();
+    control
+        .prepare_native_abort_before_effect(token, "local final-use denial".to_string())
+        .unwrap();
+    let first = NativeAbortOwnerAttempt {
+        expected_revision: 3,
+        cancel_reason: "local final-use denial".to_string(),
+    };
+    let first_record = control
+        .bind_native_abort_owner("r1", first.clone())
+        .unwrap();
+    let bytes = std::fs::metadata(&journal).unwrap().len();
+    assert_eq!(
+        control
+            .bind_native_abort_owner("r1", first.clone())
+            .unwrap(),
+        first_record
+    );
+    assert_eq!(std::fs::metadata(&journal).unwrap().len(), bytes);
+    let mut changed_reason = first.clone();
+    changed_reason.cancel_reason = "rewritten without owner transition".to_string();
+    assert_eq!(
+        control.bind_native_abort_owner("r1", changed_reason),
+        Err(Error::Conflict)
+    );
+    let mut stale = first;
+    stale.expected_revision = 2;
+    assert_eq!(
+        control.bind_native_abort_owner("r1", stale),
+        Err(Error::Conflict)
+    );
+    assert_eq!(control.native_record("r1"), Some(&first_record));
+    let draining = NativeAbortOwnerAttempt {
+        expected_revision: 4,
+        cancel_reason: "owner drain".to_string(),
+    };
+    let updated = control
+        .bind_native_abort_owner("r1", draining.clone())
+        .unwrap();
+    assert_eq!(updated.pre_effect_abort_owner, Some(draining));
+    assert_eq!(
+        updated.pre_dispatch_stop.as_deref(),
+        Some("local final-use denial")
+    );
+    let expired = NativeAbortOwnerAttempt {
+        expected_revision: 5,
+        cancel_reason: "owner drain".to_string(),
+    };
+    let after_expiry = control
+        .bind_native_abort_owner("r1", expired.clone())
+        .unwrap();
+    assert_eq!(after_expiry.pre_effect_abort_owner, Some(expired.clone()));
+    let mut invalid = expired;
+    invalid.expected_revision = 6;
+    assert_eq!(
+        control.bind_native_abort_owner("r1", invalid),
+        Err(Error::AssignmentMismatch)
+    );
+    assert_eq!(control.native_record("r1"), Some(&after_expiry));
+    drop(control);
+    std::fs::remove_file(journal).unwrap();
+}
+
+#[test]
+fn cancelled_owner_predecessor_is_retained_without_inventing_an_abort_rpc() {
+    let journal = path("abort-cancelled-predecessor");
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    control
+        .reserve_native(request("r1"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    let binding = owner_dispatch_binding();
+    let (_, token) = control
+        .dispatch_native_with_pre_effect_abort_bound("r1", dispatch_for_owner(&binding), binding)
+        .unwrap();
+    let pending = control
+        .prepare_native_abort_before_effect(token, "local dispatch denied".to_string())
+        .unwrap();
+    let mut predecessor = NativeCancelledOwnerPredecessor {
+        revision: 4,
+        cancel_reason: "owner deadline".to_string(),
+    };
+    assert_eq!(
+        control.complete_native_abort_before_owner_dispatch("r1", predecessor.clone()),
+        Err(Error::AssignmentMismatch)
+    );
+    assert_eq!(control.native_record("r1"), Some(&pending));
+    predecessor.revision = 3;
+    let completed = control
+        .complete_native_abort_before_owner_dispatch("r1", predecessor.clone())
+        .unwrap();
+    assert_eq!(completed.state, NativeReservationState::Released);
+    assert_eq!(completed.pre_effect_abort_owner, None);
+    assert_eq!(
+        completed.pre_effect_abort_owner_predecessor,
+        Some(predecessor.clone())
+    );
+    assert_eq!(
+        completed.pre_dispatch_stop.as_deref(),
+        Some("local dispatch denied")
+    );
+    drop(control);
+    let mut reopened = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
+    assert_eq!(reopened.native_record("r1"), Some(&completed));
+    let bytes = std::fs::metadata(&journal).unwrap().len();
+    assert_eq!(
+        reopened
+            .complete_native_abort_before_owner_dispatch("r1", predecessor.clone())
+            .unwrap(),
+        completed
+    );
+    assert_eq!(std::fs::metadata(&journal).unwrap().len(), bytes);
+    predecessor.cancel_reason = "different reason".to_string();
+    assert_eq!(
+        reopened.complete_native_abort_before_owner_dispatch("r1", predecessor),
+        Err(Error::InvalidTransition)
+    );
+    assert_eq!(reopened.native_record("r1"), Some(&completed));
+    drop(reopened);
+    std::fs::remove_file(journal).unwrap();
 }

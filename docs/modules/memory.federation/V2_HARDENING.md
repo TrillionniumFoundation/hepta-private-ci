@@ -78,9 +78,9 @@ For each physical federated recall:
 
 1. concurrently rediscover currently active capabilities from the bounded owner-candidate set;
 2. deterministically sort/deduplicate and cap admitted sources at the existing federation source limit, while recording peer truncation and owner-candidate omission;
-3. build a query and lease bound to consumer, peer, scope, purpose, capability generation/revision, query digest, nonce and deadline;
+3. obtain 32 bytes of operating-system entropy without fallback, then build a query and lease bound to consumer, peer, scope, purpose, capability generation/revision, query digest, nonce and deadline;
 4. perform canonical live-authority preflight and require `Current` before dispatch;
-5. execute the owner read through `FederationTransportV2`, interruptible at `min(query_deadline, lease_expiry)`;
+5. execute the owner read through `FederationTransportV2`, interruptible by the request-owned control handle or at `min(query_deadline, lease_expiry)`;
 6. seal and verify the remote response digest;
 7. rediscover the current owner capability after I/O;
 8. admit evidence only if the final live authority observation is current;
@@ -89,11 +89,30 @@ For each physical federated recall:
 
 The product adapter is read-only. It does not enroll peers, mint capability grants, mutate remote memory, inherit owner credentials or retry unknown operations. Admitted peer attempts are polled concurrently under the same total deadline; completion order never controls result ordering.
 
+### Request-owned evidence and prepared diagnostics
+
+The product control records canonical cancellation receipts for locally
+interrupted registered attempts, including future drop. Receipts always deny
+authority and do not assert a remote terminal observation. They are bounded,
+in-memory request evidence; they do not replace the registered wire owner's
+durable replay and recovery records.
+
+The product diagnostic ledger is separately bounded to 64 digest-only entries
+with an omitted count and deterministic retention under reordering. The
+prepared attachment source binding includes the digest of retained entries and
+the omitted count; omitted peer identities and reasons are outside that bounded
+commitment. Turn-state diagnostic replacement or explicit cancellation suppresses
+the attachment. Final-use owner validation uses the same original control, checks
+each owner-group admission, interrupts pending work on cancellation, and checks
+again after asynchronous owner reads. Already queued SQLite reads may complete;
+this remains local interruption evidence without a remote acknowledgement.
+The detailed ledger is not inserted into model-visible context.
+
 ## 6. Legacy compatibility boundary
 
 `CognitiveRuntime::AvailableFederated` and `FederatedRecallSet` remain available for compatibility-focused tests and callers. Agentd product composition is migrated to `AvailableFederatedV2`.
 
-This distinction is enforced in source, not only by convention: product model-input registration requires `CognitiveRuntime::has_product_federation()`, and the extension calls `retrieve_product_federated` / `revalidate_product_federated`. Those APIs reject `AvailableFederated`; the legacy variant remains reachable only through explicit compatibility surfaces and therefore cannot silently stand in for the canonical module contract. In addition, the compatibility `with_federation()` helper preserves an already-composed `AvailableFederatedV2` runtime instead of downgrading it to the legacy variant.
+This distinction is enforced in source, not only by convention: product model-input registration requires `CognitiveRuntime::has_product_federation()`, and the extension calls `retrieve_product_federated_with_control` / `revalidate_product_federated_batch_with_control`. Those APIs reject `AvailableFederated`; the legacy variant remains reachable only through explicit compatibility surfaces and therefore cannot silently stand in for the canonical module contract. In addition, the compatibility `with_federation()` helper preserves an already-composed `AvailableFederatedV2` runtime instead of downgrading it to the legacy variant.
 
 ## 7. Coverage semantics
 

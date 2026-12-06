@@ -4,6 +4,7 @@ mod command_migration;
 mod discoverable;
 mod error_subtype;
 mod executor_hooks;
+mod git_command_output;
 mod git_policy;
 mod http_client_selector;
 pub mod installed_marketplaces;

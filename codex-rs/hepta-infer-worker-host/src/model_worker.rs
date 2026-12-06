@@ -185,6 +185,9 @@ struct LoadedModel {
     #[cfg(test)]
     normalizer_digest: Option<Digest32>,
     handle: DriverModelHandle,
+    // A lower sample is not proof of release. Keep observed growth until a
+    // successful unload without changing the driver's immutable handle.
+    resident_memory_bytes: u64,
     active_requests: usize,
 }
 
@@ -241,11 +244,7 @@ impl<D: ModelDriver> InferenceWorker<D> {
         if self.models.len() >= model_limit {
             return Err(Error::ModelCapacity);
         }
-        let resident_memory_bytes = self.models.values().try_fold(0_u64, |total, loaded| {
-            total
-                .checked_add(loaded.handle.observed_memory_bytes)
-                .ok_or(Error::ArithmeticOverflow)
-        })?;
+        let resident_memory_bytes = self.retained_model_memory_bytes()?;
         let remaining_memory_bytes = self
             .grant
             .maximum_memory_bytes
@@ -288,6 +287,7 @@ impl<D: ModelDriver> InferenceWorker<D> {
                 manifest,
                 #[cfg(test)]
                 normalizer_digest: None,
+                resident_memory_bytes: handle.observed_memory_bytes,
                 handle,
                 active_requests: 0,
             },
@@ -330,7 +330,9 @@ impl<D: ModelDriver> InferenceWorker<D> {
         if self.active_requests.len() >= request_limit {
             return Err(Error::RequestCapacity);
         }
+        let resident_memory_bytes = self.retained_model_memory_bytes()?;
         let loaded = self.models.get_mut(model_id).ok_or(Error::ModelNotLoaded)?;
+        let previous_model_memory_bytes = loaded.resident_memory_bytes;
         if request.model_digest != loaded.manifest.model_digest
             || request.reservation_model_digest != loaded.manifest.model_digest
         {
@@ -354,7 +356,7 @@ impl<D: ModelDriver> InferenceWorker<D> {
                 status: ExecutionStatus::Cancelled,
                 output_digest: None,
                 consumed_tokens: 0,
-                observed_memory_bytes: loaded.handle.observed_memory_bytes,
+                observed_memory_bytes: loaded.resident_memory_bytes,
                 terminal_observed: true,
             });
         }
@@ -377,6 +379,9 @@ impl<D: ModelDriver> InferenceWorker<D> {
             self.poisoned = true;
         }
         let observed = observed?;
+        loaded.resident_memory_bytes = loaded
+            .resident_memory_bytes
+            .max(observed.observed_memory_bytes);
         // Clear request bookkeeping above without treating it as proof that
         // an unobserved backend execution ended.
         if !observed.terminal_observed {
@@ -388,7 +393,11 @@ impl<D: ModelDriver> InferenceWorker<D> {
             self.poisoned = true;
             return Err(Error::TokenLimit);
         }
-        if observed.observed_memory_bytes > self.grant.maximum_memory_bytes {
+        if resident_memory_bytes
+            .checked_sub(previous_model_memory_bytes)
+            .and_then(|other_models| other_models.checked_add(loaded.resident_memory_bytes))
+            .is_none_or(|total| total > self.grant.maximum_memory_bytes)
+        {
             self.poisoned = true;
             return Err(Error::ModelCapacity);
         }
@@ -433,17 +442,25 @@ impl<D: ModelDriver> InferenceWorker<D> {
         if loaded.active_requests != 0 {
             return Err(Error::ActiveRequests);
         }
-        let loaded = self.models.remove(model_id).ok_or(Error::ModelNotLoaded)?;
-        if self.driver.unload(loaded.handle).is_err() {
+        if self.driver.unload(loaded.handle.clone()).is_err() {
             // Physical unload may have occurred despite the error. Forbid any
             // further use of this worker until its owner reconciles/restarts.
             self.poisoned = true;
             return Err(Error::IndeterminateLifecycle);
         }
+        self.models.remove(model_id).ok_or(Error::ModelNotLoaded)?;
         Ok(ModelUnloadObservation {
             model_id: model_id.to_string(),
             worker_generation: self.generation,
             terminal_observed: true,
+        })
+    }
+
+    fn retained_model_memory_bytes(&self) -> Result<u64, Error> {
+        self.models.values().try_fold(0_u64, |total, loaded| {
+            total
+                .checked_add(loaded.resident_memory_bytes)
+                .ok_or(Error::ArithmeticOverflow)
         })
     }
 
@@ -558,6 +575,10 @@ pub struct DriverNeuronFeatureObservation {
     pub drive_q24: Vec<i64>,
     pub prediction_q24: Vec<i64>,
     pub observed_memory_bytes: u64,
+    /// Disjoint from model residency. Includes the Q24 output buffers and
+    /// additional live transient buffers, including gated intermediates.
+    /// Retained source inputs are charged separately by physical allocation.
+    /// This is a bounded backend report, not independently measured peak RSS.
     pub transient_allocation_bytes: u64,
     pub queue_age_micros: u64,
     pub latency_micros: u64,
@@ -576,8 +597,8 @@ pub struct NeuronFeatureExecutionObservation {
     pub drive_q24: Vec<i64>,
     pub prediction_q24: Vec<i64>,
     pub observed_memory_bytes: u64,
-    /// Disjoint from resident memory. Batch rows include logical Q24 input and
-    /// outputs; shared inputs are charged once at the cohort level.
+    /// Disjoint from resident memory. Includes output buffers and additional
+    /// scratch; retained source inputs are charged separately.
     pub transient_allocation_bytes: u64,
     pub queue_age_micros: u64,
     pub latency_micros: u64,
@@ -626,7 +647,10 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
         if self.active_requests.len() >= request_limit {
             return Err(Error::RequestCapacity);
         }
+        // Other loaded models remain resident during a single Cell call.
+        let resident_bytes = self.retained_model_memory_bytes()?;
         let loaded = self.models.get_mut(model_id).ok_or(Error::ModelNotLoaded)?;
+        let loaded_selected_bytes = loaded.resident_memory_bytes;
         if request.authorization.model_digest != loaded.manifest.model_digest
             || request.authorization.reservation_model_digest != loaded.manifest.model_digest
             || request.weights_digest != loaded.manifest.weights_digest
@@ -657,7 +681,7 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
                 status: ExecutionStatus::Cancelled,
                 drive_q24: Vec::new(),
                 prediction_q24: Vec::new(),
-                observed_memory_bytes: loaded.handle.observed_memory_bytes,
+                observed_memory_bytes: loaded.resident_memory_bytes,
                 transient_allocation_bytes: 0,
                 queue_age_micros: 0,
                 latency_micros: 0,
@@ -665,6 +689,23 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
             });
         }
 
+        // Retained source and output Vecs are distinct from model residency
+        // and from the driver's additional gated/scratch allocations.
+        let input_bytes = u64::try_from(request.feature_vector_q24.len())
+            .map_err(|_| Error::ArithmeticOverflow)?
+            .checked_mul(8)
+            .ok_or(Error::ArithmeticOverflow)?;
+        let output_bytes = u64::try_from(request.expected_output_width)
+            .map_err(|_| Error::ArithmeticOverflow)?
+            .checked_mul(16)
+            .ok_or(Error::ArithmeticOverflow)?;
+        let minimum_bytes = resident_bytes
+            .checked_add(input_bytes)
+            .and_then(|total| total.checked_add(output_bytes))
+            .ok_or(Error::ArithmeticOverflow)?;
+        if minimum_bytes > self.grant.maximum_memory_bytes {
+            return Err(Error::ModelCapacity);
+        }
         loaded.active_requests = loaded
             .active_requests
             .checked_add(1)
@@ -686,6 +727,9 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
             self.poisoned = true;
         }
         let observed = observed?;
+        loaded.resident_memory_bytes = loaded
+            .resident_memory_bytes
+            .max(observed.observed_memory_bytes);
         // Clear request bookkeeping above without treating it as proof that
         // an unobserved backend execution ended.
         if !observed.terminal_observed {
@@ -695,6 +739,13 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
             .observed_memory_bytes
             .checked_add(observed.transient_allocation_bytes)
             .is_none_or(|total| total > self.grant.maximum_memory_bytes)
+            || !neuron_batch_memory_fits_grant(
+                std::iter::once(&observed),
+                minimum_bytes,
+                loaded_selected_bytes,
+                request.expected_output_width,
+                self.grant.maximum_memory_bytes,
+            )
         {
             self.poisoned = true;
             return Err(Error::ModelCapacity);
@@ -875,21 +926,20 @@ fn validate_neuron_feature_output(
     Ok(())
 }
 
-/// The pre-dispatch floor counts each physical input allocation and every
-/// retained output. Charge extra scratch across all rows and any increase
-/// in selected-model memory. Reports are not measured process RSS.
-#[cfg(test)]
+/// The pre-dispatch floor counts each physical input allocation once and every
+/// retained output. Subtract only those outputs from each transient report:
+/// source inputs are distinct from additional gated/scratch allocations.
+/// Charge scratch across all rows and selected-model growth above its retained
+/// pre-dispatch residency; other models remain in the floor. Reports are not RSS.
 fn neuron_batch_memory_fits_grant<'a>(
     observations: impl IntoIterator<Item = &'a DriverNeuronFeatureObservation>,
     admission_floor: u64,
     loaded_selected_bytes: u64,
-    input_width: usize,
     output_width: usize,
     maximum_bytes: u64,
 ) -> bool {
-    let Some(row_bytes) = output_width
+    let Some(row_output_bytes) = output_width
         .checked_mul(2)
-        .and_then(|outputs| input_width.checked_add(outputs))
         .and_then(|elements| elements.checked_mul(std::mem::size_of::<i64>()))
         .and_then(|bytes| u64::try_from(bytes).ok())
     else {
@@ -901,7 +951,7 @@ fn neuron_batch_memory_fits_grant<'a>(
         selected_peak = selected_peak.max(observation.observed_memory_bytes);
         let Some(extra) = observation
             .transient_allocation_bytes
-            .checked_sub(row_bytes)
+            .checked_sub(row_output_bytes)
         else {
             return false;
         };

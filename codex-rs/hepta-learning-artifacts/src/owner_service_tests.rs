@@ -563,3 +563,12 @@ fn owner_service_readonly_ack_survives_expiry_and_shutdown_without_mutation() {
 
 #[path = "owner_service_current_view_tests.rs"]
 mod current_view;
+
+#[path = "owner/drain_tests.rs"]
+mod drain;
+#[cfg(unix)]
+#[path = "owner/service_crash_tests.rs"]
+mod process;
+#[cfg(unix)]
+#[path = "owner/reference_host_tests.rs"]
+mod reference_host;

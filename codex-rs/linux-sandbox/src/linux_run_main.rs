@@ -122,6 +122,10 @@ pub struct LandlockCommand {
     #[arg(long = "apply-seccomp-then-exec", hide = true, default_value_t = false)]
     pub apply_seccomp_then_exec: bool,
 
+    /// Internal task-bound parent handle installed by the bubblewrap launcher.
+    #[arg(long = "parent-lifetime", hide = true)]
+    pub parent_lifetime: Option<String>,
+
     /// Internal compatibility flag.
     ///
     /// By default, restricted-network sandboxing uses isolated networking.
@@ -163,6 +167,7 @@ pub fn run_main() -> ! {
         permission_profile,
         use_legacy_landlock,
         apply_seccomp_then_exec,
+        parent_lifetime,
         allow_network_for_proxy,
         proxy_route_spec,
         verify_fd_mounts,
@@ -175,6 +180,9 @@ pub fn run_main() -> ! {
     }
     if !apply_seccomp_then_exec && !verify_fd_mounts.is_empty() {
         panic!("--verify-fd-mount is only supported in the inner sandbox stage");
+    }
+    if !apply_seccomp_then_exec && parent_lifetime.is_some() {
+        panic!("--parent-lifetime is only supported in the inner sandbox stage");
     }
     ensure_inner_stage_mode_is_valid(apply_seccomp_then_exec, use_legacy_landlock);
     let EffectivePermissions {
@@ -218,6 +226,12 @@ pub fn run_main() -> ! {
             .any(|[effective, permitted, _]| effective != 0 || permitted != 0)
         {
             panic!("Linux sandbox retained effective or permitted capabilities");
+        }
+
+        if let Err(err) =
+            crate::parent_lifetime::restore_parent_lifetime(parent_lifetime.as_deref())
+        {
+            panic!("failed to restore sandbox parent lifetime: {err}");
         }
 
         if allow_network_for_proxy {
@@ -1542,6 +1556,8 @@ fn build_inner_seccomp_command(args: InnerSeccompCommandArgs<'_>) -> Vec<String>
         "--permission-profile".to_string(),
         permission_profile_json,
         "--apply-seccomp-then-exec".to_string(),
+        "--parent-lifetime".to_string(),
+        crate::parent_lifetime::PENDING_PARENT_LIFETIME.to_string(),
     ]);
     if allow_network_for_proxy {
         inner.push("--allow-network-for-proxy".to_string());

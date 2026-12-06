@@ -441,6 +441,90 @@ class DocumentInputTests(unittest.TestCase):
 
 
 class ExecutionShardTests(unittest.TestCase):
+    def test_non_integer_indices_and_counts_fail(self):
+        for full_workspace in (False, True):
+            selected = {"packages": ["a", "b"], "full_workspace": full_workspace}
+            for index, count in (
+                (False, 4),
+                (True, 4),
+                (0, False),
+                (0, True),
+                (0.0, 4),
+                (0, 4.0),
+                ("0", 4),
+                (0, "4"),
+                (None, 4),
+                (0, None),
+            ):
+                with self.subTest(
+                    full_workspace=full_workspace, index=index, count=count
+                ):
+                    with self.assertRaises(ValueError):
+                        ci.execution_shard(selected, index, count)
+
+    def test_all_supported_counts_preserve_complete_selection(self):
+        selections = (
+            [],
+            ["neuron"],
+            ["agentd", "codec", "executor", "infer", "ledger", "wire", "worker"],
+        )
+        for count in range(1, 5):
+            for full_workspace in (False, True):
+                for packages in selections:
+                    with self.subTest(
+                        count=count, full_workspace=full_workspace, packages=packages
+                    ):
+                        selected = {
+                            "packages": list(packages),
+                            "full_workspace": full_workspace,
+                        }
+                        shards = [
+                            ci.execution_shard(selected, index, count)
+                            for index in range(count)
+                        ]
+                        self.assertEqual(
+                            sorted(
+                                name for shard in shards for name in shard["packages"]
+                            ),
+                            packages,
+                        )
+                        self.assertEqual(
+                            {shard["full_selected_packages"] for shard in shards},
+                            {len(packages)},
+                        )
+                        self.assertEqual(
+                            len({shard["coverage_digest"] for shard in shards}), 1
+                        )
+                        self.assertEqual(
+                            selected,
+                            {"packages": packages, "full_workspace": full_workspace},
+                        )
+                        commands = [
+                            ci.execution_command(
+                                {**selected, "packages": shard["packages"]}, "test"
+                            )
+                            for shard in shards
+                        ]
+                        if full_workspace and packages:
+                            self.assertEqual(
+                                commands,
+                                [["just", "test", "--locked", "--workspace"]]
+                                + [None] * (count - 1),
+                            )
+                        else:
+                            actual = []
+                            for command in commands:
+                                if command is not None:
+                                    self.assertEqual(
+                                        command[:3], ["just", "test", "--locked"]
+                                    )
+                                    actual.extend(command[4::2])
+                            self.assertEqual(sorted(actual), packages)
+                            self.assertEqual(
+                                sum(command is not None for command in commands),
+                                min(count, len(packages)),
+                            )
+
     def test_shards_run_every_selected_package_once(self):
         packages = [f"package-{index:03d}" for index in range(137)]
         selected = {"packages": packages, "full_workspace": False}

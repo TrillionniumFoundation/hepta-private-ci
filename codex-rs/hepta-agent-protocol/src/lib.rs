@@ -3,6 +3,8 @@
 #![forbid(unsafe_code)]
 
 mod authbus;
+mod automation_effect_chain;
+mod automation_pon_packet;
 mod capabilities;
 mod evidence;
 pub mod frozen_credit;
@@ -14,7 +16,12 @@ pub use authbus::AuthBusTextState;
 pub use authbus::AuthBusTextStatus;
 pub use authbus::ObjectiveRunAdmission;
 pub use authbus::ObjectiveStartOutcome;
+pub use automation_effect_chain::AutomationEffectChainObservationV3;
+pub use automation_effect_chain::AutomationEffectChainSnapshotV1;
+pub use automation_pon_packet::AGENTD_CAPABILITY_AUTOMATION_PON_PACKET_V1;
+pub use automation_pon_packet::AutomationPonPacketV1;
 pub use capabilities::AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2;
+pub use capabilities::AGENTD_CAPABILITY_AUTOMATION_EFFECT_CHAIN_OBSERVATION_V1;
 pub use capabilities::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT;
 pub use capabilities::AGENTD_CAPABILITY_CANONICAL_INTELLIGENCE_V1;
 pub use capabilities::AGENTD_CAPABILITY_SCHEMA_VERSION;
@@ -60,7 +67,11 @@ pub const MAX_EVENT_BATCH: u16 = 256;
 pub const MAX_FEDERATION_CONTROL_LIST: u16 = 128;
 pub const AGENTD_RUN_LIFECYCLE_CAPABILITY_ID: &str = "run.lifecycle";
 pub const AGENTD_RUN_LIFECYCLE_CAPABILITY_MAJOR: u16 = 1;
-pub const AGENTD_RUN_LIFECYCLE_CAPABILITY_MINOR: u16 = 1;
+/// Minor 2 adds an exact dispatch-binding digest and a fail-closed
+/// `run_abort_before_effect` transition. A minor-1 caller may continue to use
+/// the legacy unbound dispatch method, but it cannot claim a definitely-unsent
+/// rollback after Agentd has recorded `Dispatched`.
+pub const AGENTD_RUN_LIFECYCLE_CAPABILITY_MINOR: u16 = 3;
 pub const MAX_RUN_CANCEL_REASON_BYTES: usize = 512;
 pub const AGENTD_OVERLOAD_RETRY_AFTER_MS: u64 = 50;
 pub const AGENTD_CONTROL_OVERLOAD_FRAME: &[u8] =
@@ -171,6 +182,7 @@ pub struct AgentContextAttachment {
 #[serde(rename_all = "snake_case")]
 pub enum AgentCancellationDisposition {
     CancelledBeforeDispatch,
+    CancelledBeforeEffect,
     CancellingAfterDispatch,
     AlreadyTerminal,
 }
@@ -184,12 +196,24 @@ pub struct AgentRunReceipt {
     pub context_digest: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub compilation_receipt_digest: Option<String>,
+    /// Exact digest of the product dispatch that Agentd admitted. It is absent
+    /// only for legacy minor-1 callers and never acts as authority by itself.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub dispatch_binding_digest: Option<String>,
+    /// Digest of the one-shot, process-local pre-effect compensation nonce.
+    /// The nonce itself is never persisted in Agentd receipts.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pre_effect_abort_digest: Option<String>,
     pub authority_epoch: u64,
     pub generation: u64,
     pub fence_digest: String,
     pub deadline_ms: u64,
     pub cancel_reason: Option<String>,
     pub cancel_ack_deadline_ms: Option<u64>,
+    /// True only when Agentd consumed the exact pre-effect compensation for a
+    /// bound dispatch or its ContextAttached predecessor before physical effect entry.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub pre_effect_aborted: bool,
     pub terminal_observed: bool,
     pub idempotent: bool,
 }
@@ -498,6 +522,52 @@ impl AgentdRequest {
             method: AgentdMethod::RunMarkDispatched {
                 run_id,
                 expected_revision,
+                dispatch_binding_digest: None,
+                pre_effect_abort_digest: None,
+            },
+        }
+    }
+
+    pub fn run_mark_dispatched_bound(
+        request_id: u64,
+        spawn_generation: u64,
+        run_id: String,
+        expected_revision: u64,
+        dispatch_binding_digest: String,
+        pre_effect_abort_digest: String,
+    ) -> Self {
+        Self {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id,
+            spawn_generation,
+            method: AgentdMethod::RunMarkDispatched {
+                run_id,
+                expected_revision,
+                dispatch_binding_digest: Some(dispatch_binding_digest),
+                pre_effect_abort_digest: Some(pre_effect_abort_digest),
+            },
+        }
+    }
+
+    pub fn run_abort_before_effect(
+        request_id: u64,
+        spawn_generation: u64,
+        run_id: String,
+        expected_revision: u64,
+        dispatch_binding_digest: String,
+        pre_effect_abort_nonce: String,
+        reason: String,
+    ) -> Self {
+        Self {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id,
+            spawn_generation,
+            method: AgentdMethod::RunAbortBeforeEffect {
+                run_id,
+                expected_revision,
+                dispatch_binding_digest,
+                pre_effect_abort_nonce,
+                reason,
             },
         }
     }
@@ -621,6 +691,17 @@ pub enum AgentdMethod {
     RunMarkDispatched {
         run_id: String,
         expected_revision: u64,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        dispatch_binding_digest: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pre_effect_abort_digest: Option<String>,
+    },
+    RunAbortBeforeEffect {
+        run_id: String,
+        expected_revision: u64,
+        dispatch_binding_digest: String,
+        pre_effect_abort_nonce: String,
+        reason: String,
     },
     RunCancel {
         run_id: String,
@@ -656,6 +737,17 @@ pub enum AgentdMethod {
         command_id: String,
     },
     AutomationReconcileEffect {
+        run_id: String,
+        step_id: String,
+        attempt: u32,
+    },
+    AutomationResumePonPacketV1 {
+        intent: AuthorizedEffectIntent,
+        packet: AutomationPonPacketV1,
+        signed_grant: Box<SignedFinalUseGrant>,
+        command_id: String,
+    },
+    AutomationObserveEffectChainV1 {
         run_id: String,
         step_id: String,
         attempt: u32,
@@ -759,6 +851,7 @@ pub enum AgentdPayload {
     AutomationTask(AutomationTask),
     AutomationEffect(AutomationEffectSnapshot),
     AutomationEffectReconcile(AutomationEffectReconcileSnapshot),
+    AutomationEffectChainV1(AutomationEffectChainSnapshotV1),
     AutomationTasks {
         tasks: Vec<AutomationTask>,
     },
@@ -773,6 +866,10 @@ pub enum AgentdPayload {
         code: String,
         message: String,
     },
+}
+
+fn is_false(value: &bool) -> bool {
+    !*value
 }
 
 /// A bounded read from the owning Agent's canonical SQLite store. The digest
@@ -1073,7 +1170,7 @@ mod tests {
                 read_digest: snapshot.read_digest.clone(),
                 omitted_records: snapshot.omitted_records,
                 items: snapshot.items.clone(),
-                plan: snapshot.plan.clone(),
+                plan: snapshot.plan,
             },
         };
         let bytes = serde_json::to_vec(&request).expect("serialize revalidation request");
@@ -1341,11 +1438,44 @@ mod tests {
             attach
         );
 
-        let cancel = AgentdRequest::run_cancel(
-            14,
-            3,
+        let dispatch_digest = "a".repeat(/*n*/ 64);
+        let abort_digest = "b".repeat(/*n*/ 64);
+        let dispatch = AgentdRequest::run_mark_dispatched_bound(
+            /*request_id*/ 14,
+            /*spawn_generation*/ 3,
             snapshot.run_id.clone(),
-            2,
+            /*expected_revision*/ 2,
+            dispatch_digest.clone(),
+            abort_digest,
+        );
+        let dispatch_bytes = serde_json::to_vec(&dispatch).expect("serialize bound dispatch");
+        assert!(dispatch_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
+        assert_eq!(
+            serde_json::from_slice::<AgentdRequest>(&dispatch_bytes).expect("parse bound dispatch"),
+            dispatch
+        );
+
+        let abort = AgentdRequest::run_abort_before_effect(
+            /*request_id*/ 15,
+            /*spawn_generation*/ 3,
+            snapshot.run_id.clone(),
+            /*expected_revision*/ 3,
+            dispatch_digest,
+            "c".repeat(/*n*/ 64),
+            "final_use_fence_changed".to_string(),
+        );
+        let abort_bytes = serde_json::to_vec(&abort).expect("serialize pre-effect abort");
+        assert!(abort_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
+        assert_eq!(
+            serde_json::from_slice::<AgentdRequest>(&abort_bytes).expect("parse pre-effect abort"),
+            abort
+        );
+
+        let cancel = AgentdRequest::run_cancel(
+            /*request_id*/ 16,
+            /*spawn_generation*/ 3,
+            snapshot.run_id,
+            /*expected_revision*/ 2,
             "operator_request".to_string(),
         );
         let cancel_bytes = serde_json::to_vec(&cancel).expect("serialize cancellation");
@@ -1355,7 +1485,12 @@ mod tests {
             cancel
         );
 
-        let release = AgentdRequest::run_release_closed(16, 4, "run.1".to_string(), 10);
+        let release = AgentdRequest::run_release_closed(
+            /*request_id*/ 17,
+            /*spawn_generation*/ 4,
+            "run.1".to_string(),
+            /*expected_revision*/ 10,
+        );
         let release_bytes = serde_json::to_vec(&release).expect("serialize release");
         assert!(release_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(

@@ -180,6 +180,8 @@ impl Capture {
             crate::AgentdMethod::RunMarkDispatched {
                 run_id: snapshot.run_id.clone(),
                 expected_revision: attached.revision,
+                dispatch_binding_digest: None,
+                pre_effect_abort_digest: None,
             },
         )
         .await;

@@ -1,9 +1,14 @@
+use std::collections::HashMap;
 use std::sync::Arc;
+use std::sync::Mutex;
+use std::sync::PoisonError;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
 use std::time::Instant;
 
+use anyhow::Context;
+use anyhow::bail;
 use codex_exec_server::HttpClient;
 use codex_exec_server::HttpHeader;
 use codex_exec_server::HttpRedirectPolicy;
@@ -21,16 +26,27 @@ use http::header::TRANSFER_ENCODING;
 use http::header::USER_AGENT;
 use oauth2::HttpRequest;
 use oauth2::HttpResponse;
+use rmcp::model::ClientCapabilities;
+use rmcp::model::ClientJsonRpcMessage;
+use rmcp::model::ClientRequest;
+use rmcp::model::Implementation;
+use rmcp::model::InitializeRequest;
+use rmcp::model::InitializeRequestParams;
+use rmcp::model::ProtocolVersion;
+use rmcp::model::RequestId;
+use rmcp::transport::AuthorizationManager;
 use rmcp::transport::auth::AuthorizationMetadata;
 use rmcp::transport::auth::OAuthHttpClient;
 use rmcp::transport::auth::OAuthHttpClientError;
 use rmcp::transport::auth::OAuthHttpClientFuture;
 use rmcp::transport::auth::OAuthHttpRedirectPolicy;
 use rmcp::transport::auth::OAuthHttpRequest;
+use rmcp::transport::streamable_http_client::StreamableHttpClient;
 use url::Origin;
 use url::Url;
 
 use crate::auth_status::OAuthDiscoveryTimeout;
+use crate::http_client_adapter::StreamableHttpClientAdapter;
 use crate::http_client_adapter::StreamableHttpRedirectMode;
 use crate::utils::MCP_USER_AGENT;
 
@@ -118,6 +134,103 @@ impl OAuthHttpClientAdapter {
             has_configured_headers,
             redirect_mode,
         })
+    }
+
+    /// Resolve advertised OAuth metadata, using an unauthenticated MCP
+    /// initialization only when GET/well-known discovery found no metadata.
+    /// The ordinary transport owns challenge parsing and redirect boundaries.
+    pub(crate) async fn resolve_authorization_metadata(
+        &self,
+        manager: &AuthorizationManager,
+        server_url: &str,
+    ) -> anyhow::Result<AuthorizationMetadata> {
+        let resolution = manager.resolve_metadata().await?;
+        if resolution.source.is_discovered() {
+            return Ok(resolution.metadata);
+        }
+
+        let mut headers = self.default_headers.clone();
+        headers.remove(AUTHORIZATION);
+        headers.remove("mcp-session-id");
+        let maximum = match self.timeout {
+            OAuthDiscoveryTimeout::Requested => Duration::from_secs(30),
+            OAuthDiscoveryTimeout::Capped(timeout) => timeout.min(Duration::from_secs(30)),
+        };
+        let deadline = Instant::now() + maximum;
+        let fresh_session = Arc::new(Mutex::new(None));
+        let mut transport = StreamableHttpClientAdapter::new(
+            Arc::clone(&self.http_client),
+            headers,
+            /*auth_provider*/ None,
+            self.has_configured_headers,
+            self.redirect_mode,
+            Arc::new(Mutex::new(Some(deadline))),
+        );
+        transport.maximum_response_bytes = Some(MAX_OAUTH_HTTP_RESPONSE_BODY_BYTES);
+        transport.fresh_initialize_session = Some(Arc::clone(&fresh_session));
+        let params = InitializeRequestParams::new(
+            ClientCapabilities::default(),
+            Implementation::new("Codex OAuth discovery", env!("CARGO_PKG_VERSION")),
+        )
+        .with_protocol_version(ProtocolVersion::V_2025_06_18);
+        let message = ClientJsonRpcMessage::request(
+            ClientRequest::InitializeRequest(InitializeRequest::new(params)),
+            RequestId::Number(0),
+        );
+        let response = transport
+            .post_message(
+                Arc::from(server_url),
+                message,
+                /*session_id*/ None,
+                /*auth_token*/ None,
+                HashMap::new(),
+            )
+            .await
+            .map(|_| ());
+        // Drop any successful response stream before sending DELETE. A response
+        // header is only an allocation candidate for cleanup: body validation
+        // errors still prevent this probe from advancing the OAuth login.
+        let session = fresh_session
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .take();
+        let cleanup = if let Some(session) = session {
+            tokio::time::timeout_at(
+                tokio::time::Instant::from_std(deadline),
+                transport.delete_session(
+                    Arc::from(server_url),
+                    Arc::from(session),
+                    /*auth_token*/ None,
+                    HashMap::new(),
+                ),
+            )
+            .await
+            .context("MCP OAuth discovery session cleanup exceeded initialization deadline")
+            .and_then(|result| result.context("MCP OAuth discovery session cleanup failed"))
+        } else {
+            Ok(())
+        };
+        match response {
+            Err(error) => {
+                cleanup.with_context(|| format!("MCP initialization failed: {error}"))?;
+                let challenge = error.auth_challenge().with_context(|| {
+                    format!(
+                        "MCP initialization did not provide an OAuth discovery challenge: {error}"
+                    )
+                })?;
+                let resolved = manager
+                    .resolve_metadata_from_challenge(Some(challenge))
+                    .await?;
+                if !resolved.source.is_discovered() {
+                    bail!("MCP OAuth challenge did not resolve authorization server metadata");
+                }
+                Ok(resolved.metadata)
+            }
+            Ok(()) => {
+                cleanup?;
+                Ok(resolution.metadata)
+            }
+        }
     }
 
     async fn execute_request(

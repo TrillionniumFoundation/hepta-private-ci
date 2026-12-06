@@ -2,6 +2,8 @@
 
 #![forbid(unsafe_code)]
 
+pub mod trusted;
+
 mod qualified;
 
 use std::collections::BTreeMap;

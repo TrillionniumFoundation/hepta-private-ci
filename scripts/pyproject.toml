@@ -7,3 +7,6 @@ dependencies = ["ruff>=0.15.8"]
 [tool.uv]
 exclude-newer = "7 days"
 index-strategy = "first-index"
+
+[dependency-groups]
+qualification = ["jsonschema==4.26.0", "pyyaml==6.0.3"]

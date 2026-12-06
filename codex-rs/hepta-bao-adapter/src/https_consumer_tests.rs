@@ -53,7 +53,7 @@ async fn server<F>(
 where
     F: std::future::Future<Output = ()> + Send + 'static,
 {
-    let certified = rcgen::generate_simple_self_signed(vec!["localhost".to_owned()])?;
+    let certified = rcgen::generate_simple_self_signed(vec!["127.0.0.1".to_owned()])?;
     let pem = certified.cert.pem();
     let config = rustls::ServerConfig::builder_with_provider(Arc::new(
         rustls::crypto::aws_lc_rs::default_provider(),
@@ -65,7 +65,8 @@ where
         rustls::pki_types::PrivatePkcs8KeyDer::from(certified.signing_key.serialize_der()).into(),
     )?;
     let listener = TcpListener::bind("127.0.0.1:0").await?;
-    let endpoint = format!("https://localhost:{}/", listener.local_addr()?.port());
+    // Use the bound address directly; hostname resolution is not part of this fixture.
+    let endpoint = format!("https://{}/", listener.local_addr()?);
     let task = tokio::spawn(async move {
         let (socket, _) = listener.accept().await?;
         let Ok(mut stream) = TlsAcceptor::from(Arc::new(config)).accept(socket).await else {
@@ -79,11 +80,13 @@ where
             "HTTP/1.1 {status} Test\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
             body.len()
         );
-        let _ = stream.write_all(headers.as_bytes()).await;
+        stream.write_all(headers.as_bytes()).await?;
+        stream.flush().await?;
         // Delay/revocation happens after headers, exercising the response-body deadline and
         // the delivery fence rather than only the connection/header timeout.
         before_response().await;
         let _ = stream.write_all(body.as_bytes()).await;
+        let _ = stream.flush().await;
         Ok::<String, TestError>(String::from_utf8(bytes)?)
     });
     Ok((endpoint, pem, task))
@@ -255,7 +258,7 @@ async fn revocation_during_network_wait_prevents_consumer_delivery() {
 #[tokio::test]
 async fn untrusted_tls_certificate_fails_before_secret_delivery() {
     let (endpoint, _, task) = server(200, body(), || async {}).await.unwrap();
-    let wrong_ca = rcgen::generate_simple_self_signed(vec!["localhost".into()])
+    let wrong_ca = rcgen::generate_simple_self_signed(vec!["127.0.0.1".into()])
         .unwrap()
         .cert
         .pem();
@@ -281,9 +284,17 @@ async fn untrusted_tls_certificate_fails_before_secret_delivery() {
 
 #[tokio::test]
 async fn oversized_reply_fails_without_consumer_delivery() {
-    let (endpoint, ca, task) = server(200, "x".repeat(MAX_RESPONSE_BYTES + 1), || async {})
-        .await
-        .unwrap();
+    let (release_body, wait_for_rejection) = tokio::sync::oneshot::channel();
+    // Rejection must use the delivered Content-Length while the body is still withheld.
+    let (endpoint, ca, task) = server(
+        /*status*/ 200,
+        "x".repeat(MAX_RESPONSE_BYTES + 1),
+        move || async move {
+            let _ = wait_for_rejection.await;
+        },
+    )
+    .await
+    .unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -299,6 +310,7 @@ async fn oversized_reply_fails_without_consumer_delivery() {
             .await,
         Err(BaoClientError::ResponseTooLarge)
     );
+    release_body.send(()).unwrap();
     task.await.unwrap().unwrap();
 }
 

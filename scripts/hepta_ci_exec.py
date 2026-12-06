@@ -206,6 +206,7 @@ def run(
             "tested_sha": os.environ.get("TESTED_SHA", ""),
             "lane": os.environ.get("HEPTA_CI_LANE", ""),
             "command": command,
+            "timeout_seconds": timeout_seconds,
             "working_directory": str(Path.cwd().resolve()),
             "run_id": os.environ.get("GITHUB_RUN_ID"),
             "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),

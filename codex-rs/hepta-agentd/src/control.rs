@@ -12,6 +12,7 @@ use tokio::io::AsyncWriteExt;
 use tokio::io::BufReader;
 use tokio::sync::Semaphore;
 use tokio::time::timeout;
+use tokio::time::timeout_at;
 use tokio_util::sync::CancellationToken;
 
 use crate::AGENTD_CONTROL_OVERLOAD_FRAME;
@@ -82,7 +83,7 @@ impl AgentdControlServer {
             let state = Arc::clone(&self.state);
             tokio::spawn(async move {
                 let _permit = permit;
-                let _ = timeout(IO_TIMEOUT, serve_connection(stream, state)).await;
+                let _ = serve_connection(stream, state).await;
             });
         }
     }
@@ -102,16 +103,25 @@ impl Drop for AgentdControlServer {
 }
 
 async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result<(), AgentdError> {
+    // Legacy methods keep their original total connection deadline. Only the
+    // versioned packet operation separates provider work from bounded framing.
+    let connection_deadline = tokio::time::Instant::now() + IO_TIMEOUT;
     let (reader, mut writer) = tokio::io::split(stream);
     let mut reader = BufReader::new(reader).take(MAX_CONTROL_FRAME_BYTES + 1);
     let mut frame = Vec::new();
-    let count = reader.read_until(b'\n', &mut frame).await?;
+    let count = timeout_at(connection_deadline, reader.read_until(b'\n', &mut frame))
+        .await
+        .map_err(|_| AgentdError::Protocol("agentd control frame read timed out".to_string()))??;
     if count == 0 || count as u64 > MAX_CONTROL_FRAME_BYTES || !frame.ends_with(b"\n") {
         return Err(AgentdError::Protocol(
             "agentd control request must be one bounded newline JSON frame".to_string(),
         ));
     }
     let request: AgentdRequest = serde_json::from_slice(&frame)?;
+    let packet_budget = request
+        .method
+        .pon_packet_control_timeout_ms()
+        .map(Duration::from_millis);
     let response = if request.schema_version != AGENTD_CONTROL_SCHEMA_VERSION {
         error_response(
             &state,
@@ -121,18 +131,48 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
             "unsupported agentd control schema",
         )
     } else {
-        match state
-            .response(request.request_id, request.spawn_generation, request.method)
-            .await
+        let operation_deadline = packet_budget
+            .map(|budget| tokio::time::Instant::now() + budget)
+            .unwrap_or(connection_deadline);
+        let provider_deadline = packet_budget.map(|budget| std::time::Instant::now() + budget);
+        match timeout_at(operation_deadline, async {
+            if provider_deadline.is_some() {
+                state
+                    .response_with_effect_deadline(
+                        request.request_id,
+                        request.spawn_generation,
+                        request.method,
+                        provider_deadline,
+                    )
+                    .await
+            } else {
+                state
+                    .response(request.request_id, request.spawn_generation, request.method)
+                    .await
+            }
+        })
+        .await
         {
-            Ok(response) => response,
-            Err(error) => error_response(
+            Ok(Ok(response)) => response,
+            Ok(Err(error)) => error_response(
                 &state,
                 request.request_id,
                 request.spawn_generation,
                 "request_rejected",
                 &error.to_string(),
             ),
+            Err(_) if packet_budget.is_some() => error_response(
+                &state,
+                request.request_id,
+                request.spawn_generation,
+                "effect_outcome_unknown",
+                "packet operation deadline elapsed; outcome is unknown; reconcile the exact original intent and command using durable owner evidence",
+            ),
+            Err(_) => {
+                return Err(AgentdError::Protocol(
+                    "agentd control operation timed out".to_string(),
+                ));
+            }
         }
     };
     let mut bytes = serde_json::to_vec(&response)?;
@@ -142,8 +182,17 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
             "agentd control response exceeded frame bound".to_string(),
         ));
     }
-    writer.write_all(&bytes).await?;
-    writer.shutdown().await?;
+    let write_deadline = if packet_budget.is_some() {
+        tokio::time::Instant::now() + IO_TIMEOUT
+    } else {
+        connection_deadline
+    };
+    timeout_at(write_deadline, async {
+        writer.write_all(&bytes).await?;
+        writer.shutdown().await
+    })
+    .await
+    .map_err(|_| AgentdError::Protocol("agentd control frame write timed out".to_string()))??;
     Ok(())
 }
 

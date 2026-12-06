@@ -15,6 +15,7 @@ const MAX_CANDIDATES: usize = 128;
 const MAX_REQUIRED_OWNERS_PER_CANDIDATE: usize = 32;
 const MAX_PAYLOADS_PER_CANDIDATE: usize = 64;
 const MAX_RESOURCE_RESERVATIONS: usize = 32;
+const MAX_RESOURCE_AXES_PER_CANDIDATE: usize = 32;
 // LANE_D_FINAL_HARDENING_V1: output envelopes are sealed and revalidated.
 
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
@@ -761,10 +762,10 @@ pub fn prepare_plan(
         return Err(PlannerError::LimitExceeded("resource reservations"));
     }
 
+    validate_candidates(snapshot, &mut request.candidates)?;
     request
         .candidates
         .sort_by(|left, right| left.candidate_id.cmp(&right.candidate_id));
-    validate_candidates(snapshot, &mut request.candidates)?;
     request
         .resource_reservations
         .sort_by(|left, right| left.axis.cmp(&right.axis));
@@ -825,6 +826,13 @@ pub fn prepare_plan(
 pub fn bind_ndu_plan_evaluation_v1(
     mut input: NduPlanEvaluationInputV1,
 ) -> Result<NduPlanEvaluationV1, PlannerError> {
+    if input.evaluated_candidate_ids.len() > MAX_CANDIDATES
+        || input.rejected_candidate_ids.len() > MAX_CANDIDATES
+        || input.pareto_candidate_ids.len() > MAX_CANDIDATES
+        || input.evaluated_candidate_ids.len() + input.rejected_candidate_ids.len() > MAX_CANDIDATES
+    {
+        return Err(PlannerError::LimitExceeded("NDU candidate projection"));
+    }
     require_digest(input.objective_digest, "NDU objective")?;
     require_digest(input.evaluation_policy_digest, "NDU policy")?;
     require_digest(input.evaluation_digest, "NDU evaluation")?;
@@ -1058,6 +1066,17 @@ fn validate_snapshot_for_planning(
     {
         return Err(PlannerError::IncompleteSnapshot);
     }
+    if now_micros < snapshot.collected_at_micros {
+        return Err(PlannerError::InvalidTime("snapshot clock rollback"));
+    }
+    for owner in &snapshot.owner_summaries {
+        let age = now_micros
+            .checked_sub(owner.observed_at_micros)
+            .ok_or(PlannerError::InvalidTime("owner clock rollback"))?;
+        if age > snapshot.maximum_owner_age_micros || now_micros >= owner.expires_at_micros {
+            return Err(PlannerError::SnapshotExpired);
+        }
+    }
     Ok(())
 }
 
@@ -1065,6 +1084,23 @@ fn validate_candidates(
     snapshot: &GlobalStateSnapshotV1,
     candidates: &mut [PlanCandidateV1],
 ) -> Result<(), PlannerError> {
+    // Bound every raw projection before sorting or allocating identity sets.
+    for candidate in candidates.iter() {
+        if candidate.required_owner_ids.len() > MAX_REQUIRED_OWNERS_PER_CANDIDATE {
+            return Err(PlannerError::LimitExceeded("candidate required owners"));
+        }
+        if candidate.final_payload_digests.len() > MAX_PAYLOADS_PER_CANDIDATE {
+            return Err(PlannerError::LimitExceeded("candidate payloads"));
+        }
+        if candidate.resource_costs.len() > MAX_RESOURCE_AXES_PER_CANDIDATE {
+            return Err(PlannerError::LimitExceeded("candidate resource axes"));
+        }
+        if candidate.candidate_id.as_str() == "abstain"
+            && !candidate.final_payload_digests.is_empty()
+        {
+            return Err(PlannerError::AbstainUnavailable);
+        }
+    }
     let ready_owners: BTreeSet<_> = snapshot
         .owner_summaries
         .iter()
@@ -1078,12 +1114,6 @@ fn validate_candidates(
             return Err(PlannerError::DuplicateCandidate(
                 candidate.candidate_id.to_string(),
             ));
-        }
-        if candidate.required_owner_ids.len() > MAX_REQUIRED_OWNERS_PER_CANDIDATE {
-            return Err(PlannerError::LimitExceeded("candidate required owners"));
-        }
-        if candidate.final_payload_digests.len() > MAX_PAYLOADS_PER_CANDIDATE {
-            return Err(PlannerError::LimitExceeded("candidate payloads"));
         }
         if candidate
             .final_payload_digests

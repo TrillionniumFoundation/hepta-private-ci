@@ -107,6 +107,15 @@ impl AppServerModelDriver {
             )?,
         };
         let record = control.reserve_native(request, admission.maximum_in_flight)?;
+        if record.pre_effect_abort_pending {
+            self.reconcile_pending_pre_effect_abort(control, &record)
+                .await?;
+            let reason = record
+                .pre_dispatch_stop
+                .as_deref()
+                .ok_or("completed pre-effect abort omitted its reason")?;
+            return Err(format!("request stopped before effect entry: {reason}").into());
+        }
         if let Some(reason) = &record.pre_dispatch_stop {
             return Err(format!("request stopped before dispatch: {reason}").into());
         }
@@ -237,3 +246,7 @@ pub(super) fn digest(bytes: &[u8]) -> String {
 #[cfg(test)]
 #[path = "native_run_control_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "native_pre_effect_abort_tests.rs"]
+mod abort_tests;

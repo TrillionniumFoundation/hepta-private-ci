@@ -6,6 +6,14 @@ use pretty_assertions::assert_eq;
 use std::path::PathBuf;
 use std::process::Command;
 
+pub(super) fn bazel_bwrap_runfile() -> PathBuf {
+    let bwrap_runfile =
+        std::env::var("CARGO_BIN_EXE_bwrap").expect("Bazel should provide the bwrap runfile");
+    let runfiles_dir =
+        std::env::var_os("TEST_SRCDIR").expect("Bazel should provide its runfiles directory");
+    PathBuf::from(runfiles_dir).join(bwrap_runfile)
+}
+
 #[test]
 fn bazel_build_rejects_tampered_bundled_bwrap() {
     // Cargo embeds the bundled bwrap digest only in release builds.
@@ -13,11 +21,7 @@ fn bazel_build_rejects_tampered_bundled_bwrap() {
         return;
     }
 
-    let bwrap_runfile =
-        std::env::var("CARGO_BIN_EXE_bwrap").expect("Bazel should provide the bwrap runfile");
-    let runfiles_dir =
-        std::env::var_os("TEST_SRCDIR").expect("Bazel should provide its runfiles directory");
-    let bwrap_binary = PathBuf::from(runfiles_dir).join(bwrap_runfile);
+    let bwrap_binary = bazel_bwrap_runfile();
 
     let original_bwrap_bytes =
         std::fs::read(&bwrap_binary).expect("built bwrap should be readable");

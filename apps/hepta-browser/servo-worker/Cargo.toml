@@ -8,7 +8,7 @@ license = "Apache-2.0"
 
 [dependencies]
 dpi = "0.1"
-rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "logging", "std", "tls12"] }
+rustls = { version = "0.23.46", default-features = false, features = ["aws_lc_rs", "logging", "std", "tls12"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
@@ -20,3 +20,8 @@ codegen-units = 1
 lto = "thin"
 panic = "abort"
 strip = "symbols"
+
+# Keep the pinned Servo API while replacing webdriver's obsolete cookie dependency.
+[patch.crates-io]
+rusqlite = { path = "third_party/rusqlite-0.38.0" }
+webdriver = { path = "vendor/webdriver-0.54.0" }

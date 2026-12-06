@@ -147,16 +147,18 @@ fn fixture() -> (
 #[test]
 fn owner_evaluation_composes_into_real_planner_without_self_reported_selection() {
     let (snapshot, prepared, input) = fixture();
-    let result = evaluate_prepared_plan_with_ndu(&snapshot, &prepared, input, 110)
-        .expect("actual NDU computation");
+    let result =
+        evaluate_prepared_plan_with_ndu(&snapshot, &prepared, input, /*now_micros*/ 105)
+            .expect("actual NDU computation");
     assert_eq!(result.plan.chosen_candidate_id(), Some(&id("read-context")));
     assert_eq!(
         result.plan.ndu_evaluation_digest(),
         result.ndu_evaluation.evaluation_digest_v2
     );
     assert!(!result.plan.authority().grants_any());
-    let requests = request_execution_grants(&snapshot, &prepared, &result.plan, 110)
-        .expect("read-only candidate");
+    let requests =
+        request_execution_grants(&snapshot, &prepared, &result.plan, /*now_micros*/ 105)
+            .expect("read-only candidate");
     assert!(requests.requests().is_empty());
 }
 
@@ -177,7 +179,7 @@ fn policy_mutations_after_preparation_are_rejected() {
     tolerance.policy.pareto_absolute_tolerances[0].value = FixedQ32::ONE;
     for changed in [direction, scalarization, tolerance] {
         assert_eq!(
-            evaluate_prepared_plan_with_ndu(&snapshot, &prepared, changed, 110),
+            evaluate_prepared_plan_with_ndu(&snapshot, &prepared, changed, /*now_micros*/ 105),
             Err(NduPlanningError::Planner(
                 PlannerError::EvaluationBindingMismatch
             )),
@@ -191,13 +193,13 @@ fn omitted_candidate_or_foreign_owner_cannot_supply_a_planning_result() {
     let mut omitted = input.clone();
     omitted.contributions.contributions.pop();
     assert_eq!(
-        evaluate_prepared_plan_with_ndu(&snapshot, &prepared, omitted, 110),
+        evaluate_prepared_plan_with_ndu(&snapshot, &prepared, omitted, /*now_micros*/ 105),
         Err(NduPlanningError::CandidateCoverage),
     );
     let mut foreign = input;
     foreign.contributions.contributions[0].organ_id = id("unobserved-owner");
     assert_eq!(
-        evaluate_prepared_plan_with_ndu(&snapshot, &prepared, foreign, 110),
+        evaluate_prepared_plan_with_ndu(&snapshot, &prepared, foreign, /*now_micros*/ 105),
         Err(NduPlanningError::OwnerCoverage(id("unobserved-owner"))),
     );
 }

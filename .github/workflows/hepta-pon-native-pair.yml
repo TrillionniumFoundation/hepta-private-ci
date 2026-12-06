@@ -1,0 +1,178 @@
+name: Hepta native PoN pairs (read-only)
+
+on:
+  workflow_call:
+    inputs:
+      base_sha:
+        description: Optional exact base for callers without a pull-request or push base.
+        type: string
+        default: ""
+  workflow_dispatch:
+    inputs:
+      base_sha:
+        description: Exact 40-character base commit for both qualification lanes.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-pon-pair-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  GIT_NO_LAZY_FETCH: "1"
+  GIT_NO_REPLACE_OBJECTS: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  source:
+    name: Freeze exact Hepta source and current base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      source: ${{ steps.identity.outputs.source }}
+      base: ${{ steps.identity.outputs.base }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Freeze one base for the entire paired matrix
+        id: identity
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ inputs.base_sha || github.event.pull_request.base.sha || github.event.before }}
+          BASE_REF: ${{ github.base_ref }}
+          EVENT_NAME: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/hepta_pon_pair_ci.py freeze --github-output "$GITHUB_OUTPUT"
+
+  pair:
+    name: ${{ matrix.cohort }} / ${{ matrix.lane }} / ${{ matrix.runner }}
+    needs: source
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+        lane: [source-head, base-merge]
+        cohort: [delivery, context, environment]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    env:
+      SOURCE_SHA: ${{ needs.source.outputs.source }}
+      BASE_SHA: ${{ needs.source.outputs.base }}
+      HEPTA_CI_LANE: ${{ matrix.lane }}
+      CARGO_INCREMENTAL: "0"
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Fetch only the exact Hepta merge ancestry and contents
+        if: matrix.lane == 'base-merge'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 scripts/hepta_ci_history.py --full-history --with-blobs
+          --commit "$BASE_SHA" --commit "$SOURCE_SHA"
+      - name: Construct the current owner's deterministic merge
+        id: merge
+        if: matrix.lane == 'base-merge'
+        uses: ./.github/actions/hepta-synthetic-merge
+        with:
+          base-sha: ${{ env.BASE_SHA }}
+          source-sha: ${{ env.SOURCE_SHA }}
+          pr-number: ${{ github.event.pull_request.number || 0 }}
+          author-name: Hepta Docs CI
+          author-email: hepta-docs-ci@users.noreply.github.com
+          message: Synthetic merge
+      - name: Bind the exact tested commit and closed Chain tuple
+        id: tuple
+        env:
+          TESTED_SHA: ${{ steps.merge.outputs.sha || env.SOURCE_SHA }}
+          COHORT: ${{ matrix.cohort }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TESTED_SHA"
+          printf 'TESTED_SHA=%s\n' "$TESTED_SHA" >> "$GITHUB_ENV"
+          python3 scripts/hepta_pon_pair_ci.py plan --cohort "$COHORT" --github-output "$GITHUB_OUTPUT"
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: TrillionniumFoundation/Trillionnium-Chain
+          ref: ${{ steps.tuple.outputs.chain_sha }}
+          path: paired-chain-input
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Fetch only the closed Chain tuple ancestry and contents
+        working-directory: paired-chain-input
+        env:
+          GH_TOKEN: ""
+          CHAIN_SOURCE: ${{ steps.tuple.outputs.chain_source }}
+          CHAIN_TESTED: ${{ steps.tuple.outputs.chain_sha }}
+          CHAIN_BASE: ${{ steps.tuple.outputs.chain_base }}
+        run: >-
+          python3 "$GITHUB_WORKSPACE/scripts/hepta_ci_history.py" --full-history --with-blobs
+          --commit "$CHAIN_SOURCE" --commit "$CHAIN_TESTED" --commit "$CHAIN_BASE"
+      - name: Keep the Chain source outside the immutable Hepta checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e "$RUNNER_TEMP/pon-chain-source"
+          mv -- paired-chain-input "$RUNNER_TEMP/pon-chain-source"
+          test -z "$(git status --porcelain --untracked-files=normal)"
+      - name: Prepare the original native prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libcap-dev
+          rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component rust-src
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+      - name: Resolve the existing checksum-verified V8 pair
+        env:
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          PYTHONPATH: scripts
+        run: python3 scripts/hepta_ci_v8.py
+      - name: Fresh Chain build, growth, pipe failures and both real owner pairs
+        env:
+          COHORT: ${{ matrix.cohort }}
+        run: >-
+          python3 scripts/hepta_pon_pair_ci.py run --cohort "$COHORT"
+          --chain "$RUNNER_TEMP/pon-chain-source"
+          --output "$RUNNER_TEMP/pon-pair"
+          --targets "$RUNNER_TEMP/pon-pair-targets"
+      - name: Retain complete source, build and native command receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-pon-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.cohort }}-${{ matrix.runner }}-${{ matrix.lane }}
+          path: ${{ runner.temp }}/pon-pair/
+          if-no-files-found: error
+          retention-days: 14
+
+  result:
+    name: All closed native PoN tuples
+    if: ${{ always() }}
+    needs: [source, pair]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Require source and the entire paired matrix to succeed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          EXPECTED_NEEDS: '["source", "pair"]'
+        run: python3 .github/scripts/check_ci_results.py

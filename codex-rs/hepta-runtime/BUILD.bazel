@@ -1,6 +1,89 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
 load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-runtime",
     crate_name = "codex_hepta_runtime",
+)
+
+_CNS_UNIX_COMPATIBLE = select({
+    "@platforms//os:linux": [],
+    "@platforms//os:macos": [],
+    "//conditions:default": ["@platforms//:incompatible"],
+})
+
+# Explicit qualification targets leave the default runtime feature set empty.
+# This library is compiled without cfg(test); Bazel testonly restricts its users.
+rust_library(
+    name = "hepta-runtime-cns-port-lib",
+    testonly = True,
+    srcs = glob(["src/**/*.rs"]),
+    crate_features = ["cell-split-cns-port"],
+    crate_name = "codex_hepta_runtime",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    tags = ["manual"],
+    target_compatible_with = _CNS_UNIX_COMPATIBLE,
+    visibility = ["//visibility:private"],
+    deps = [
+        "//codex-rs/hepta-contracts",
+        "//codex-rs/hepta-control-plane",
+        "//codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-lib",
+        "//codex-rs/hepta-paths",
+        "//codex-rs/hepta-plasticity",
+        "//codex-rs/hepta-types",
+        "//codex-rs/hepta-wire",
+        "@crates//:anyhow",
+        "@crates//:ed25519-dalek",
+        "@crates//:hmac",
+        "@crates//:libc",
+        "@crates//:serde",
+        "@crates//:serde_json",
+        "@crates//:sha2",
+        "@crates//:socket2",
+        "@crates//:sqlx",
+        "@crates//:tempfile",
+        "@crates//:zeroize",
+    ],
+)
+
+rust_test(
+    name = "hepta-runtime-cns-port-tests",
+    crate = ":hepta-runtime-cns-port-lib",
+    crate_features = ["cell-split-cns-port"],
+    tags = [
+        "manual",
+        "no-remote-cache",
+    ],
+    target_compatible_with = _CNS_UNIX_COMPATIBLE,
+    deps = [
+        "//codex-rs/hepta-intelligence",
+        "//codex-rs/hepta-learning-ledger",
+        "@crates//:tokio",
+    ],
+)
+
+# The original integration case must link the ordinary feature-enabled library,
+# independently of the unit harness's cfg(test) mechanics.
+rust_test(
+    name = "hepta-runtime-cns-non-test-denial",
+    srcs = ["tests/cell_split_cns_non_test_denial.rs"],
+    crate_features = ["cell-split-cns-port"],
+    crate_name = "cell_split_cns_non_test_denial",
+    crate_root = "tests/cell_split_cns_non_test_denial.rs",
+    edition = "2024",
+    tags = [
+        "manual",
+        "no-remote-cache",
+    ],
+    target_compatible_with = _CNS_UNIX_COMPATIBLE,
+    deps = [
+        ":hepta-runtime-cns-port-lib",
+        "//codex-rs/hepta-contracts",
+        "//codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-lib",
+        "//codex-rs/hepta-paths",
+        "@crates//:ed25519-dalek",
+        "@crates//:sha2",
+        "@crates//:tempfile",
+    ],
 )

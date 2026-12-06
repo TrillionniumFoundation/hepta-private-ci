@@ -1,0 +1,137 @@
+name: Hepta chat owner qualification
+
+on:
+  workflow_call:
+    inputs:
+      base_sha:
+        description: Optional exact comparison base for non-PR callers.
+        type: string
+        default: ""
+  workflow_dispatch:
+    inputs:
+      base_sha:
+        description: Exact 40-character base commit for merge qualification.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-chat-owner-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  GIT_NO_LAZY_FETCH: "1"
+  GIT_NO_REPLACE_OBJECTS: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  owner:
+    name: Chat owner / real Core queue / ${{ matrix.lane }}
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [source-head, base-merge]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      BASE_SHA: ${{ inputs.base_sha || github.event.pull_request.base.sha || github.event.before }}
+      HEPTA_CI_LANE: ${{ matrix.lane }}
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      RUSTUP_TOOLCHAIN: "1.96.0"
+    steps:
+      - name: Checkout exact source without persisted credentials
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Fetch only exact source and base ancestry for the merge lane
+        if: matrix.lane == 'base-merge'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 scripts/hepta_ci_history.py --full-history --with-blobs
+          --commit "$BASE_SHA" --commit "$SOURCE_SHA"
+      - name: Construct the deterministic current-base merge
+        if: matrix.lane == 'base-merge'
+        id: merge
+        uses: ./.github/actions/hepta-synthetic-merge
+        with:
+          base-sha: ${{ env.BASE_SHA }}
+          source-sha: ${{ env.SOURCE_SHA }}
+          pr-number: ${{ github.event.pull_request.number || 0 }}
+          author-name: Hepta Docs CI
+          author-email: hepta-docs-ci@users.noreply.github.com
+          message: Synthetic merge
+      - name: Bind the immutable tested commit
+        env:
+          TESTED_SHA: ${{ steps.merge.outputs.sha || env.SOURCE_SHA }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$TESTED_SHA"
+          printf 'TESTED_SHA=%s\n' "$TESTED_SHA" >> "$GITHUB_ENV"
+          printf 'CARGO_TARGET_DIR=%s\n' "$RUNNER_TEMP/hepta-chat-targets" >> "$GITHUB_ENV"
+      - name: Admit build capacity for the exact candidate
+        env:
+          SOURCE_SHA: ${{ steps.merge.outputs.sha || env.SOURCE_SHA }}
+          TESTED_SHA: ${{ steps.merge.outputs.sha || env.SOURCE_SHA }}
+          DRIVER_SHA: ${{ steps.merge.outputs.sha || env.SOURCE_SHA }}
+        run: >-
+          python3 -I scripts/hepta_ci_runner_disk.py --apply --min-free-gib 20
+          --receipt "$RUNNER_TEMP/hepta-chat-disk.json"
+      - name: Prepare native compiler and process prerequisites
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config
+          rustup toolchain install 1.96.0 --profile minimal --component rustfmt --component clippy --component rust-src
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+      - uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+      - run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
+      - name: Resolve the existing checksum-verified V8 artifacts
+        env:
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          PYTHONPATH: scripts
+        run: python3 scripts/hepta_ci_v8.py
+      - name: Verify the command receipt and scope regressions
+        run: python3 -m unittest -v scripts.test_hepta_chat_owner_ci scripts.tests.test_hepta_ci_scope
+      - name: Exercise complete owner and wire packages and all fixed real queue cases
+        run: >-
+          python3 -m scripts.hepta_chat_owner_ci
+          --output "$RUNNER_TEMP/hepta-chat-owner"
+          --targets "$RUNNER_TEMP/hepta-chat-targets"
+      - name: Retain source, binary and actual command evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-chat-owner-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.lane }}
+          path: |
+            ${{ runner.temp }}/hepta-chat-owner/
+            ${{ runner.temp }}/hepta-chat-disk.json
+          if-no-files-found: error
+          retention-days: 14
+
+  result:
+    name: All chat owner qualification lanes
+    if: ${{ always() }}
+    needs: [owner]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Require every owner and queue lane
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          EXPECTED_NEEDS: '["owner"]'
+        run: python3 .github/scripts/check_ci_results.py

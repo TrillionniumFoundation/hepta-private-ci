@@ -1,3 +1,12 @@
+mod acceptance_time;
+#[cfg(unix)]
+mod cell_split_child_state_cas;
+#[cfg(unix)]
+mod cell_split_cns_cutover;
+#[cfg(unix)]
+mod cell_split_effect_contracts;
+mod cell_split_execution_owner;
+mod cell_split_execution_port;
 mod cell_split_production_contract;
 mod cell_split_production_runtime;
 mod cell_split_production_steps;
@@ -9,17 +18,22 @@ mod evidence;
 mod g5_trust;
 mod manifest_inventory;
 mod model;
+#[cfg(windows)]
+mod openssh_windows;
 mod preflight;
 mod qualification_evidence;
 mod qualification_runs;
 mod receipt_store;
+mod requests;
+mod sshsig_strict;
 mod trust;
 
 use serde::Deserialize;
 use serde::Serialize;
-use std::path::Path;
 use thiserror::Error;
 
+use acceptance_time::advance_time_watermark;
+use acceptance_time::validate_time_window;
 use ceremony::ValidatedRoots;
 use ceremony::nonce_shape;
 use ceremony::path_present;
@@ -32,7 +46,6 @@ use durable::lock_existing_sidecar;
 use durable::lock_sidecar;
 use durable::secure_read;
 use durable::sha256;
-use durable::write_private_atomic_replace;
 use durable::write_private_new;
 use evidence::EvidenceBinding;
 use evidence::load_evidence;
@@ -49,6 +62,41 @@ use trust::TRUST_POLICY_SCOPE;
 use trust::TrustAnchor;
 use trust::TrustInputs;
 
+#[cfg(unix)]
+pub use cell_split_child_state_cas::CellSplitChildStateCasErrorV1;
+#[cfg(unix)]
+pub use cell_split_child_state_cas::CellSplitChildStateCasOwnerV1;
+#[cfg(unix)]
+pub use cell_split_child_state_cas::CellSplitMigrationAuthorityPortV1;
+#[cfg(unix)]
+pub use cell_split_cns_cutover::CELL_SPLIT_CNS_RUNTIME_ATTESTATION_SCHEMA_V1;
+#[cfg(unix)]
+pub use cell_split_cns_cutover::CellSplitCnsCutoverErrorV1;
+#[cfg(unix)]
+pub use cell_split_cns_cutover::CellSplitCnsCutoverOwnerV1;
+#[cfg(unix)]
+pub use cell_split_cns_cutover::CellSplitCnsLiveRouteV1;
+#[cfg(unix)]
+pub use cell_split_cns_cutover::CellSplitCnsRouteBindingV1;
+#[cfg(unix)]
+pub use cell_split_cns_cutover::CellSplitCnsRuntimeAttestationV1;
+#[cfg(unix)]
+pub use cell_split_cns_cutover::CellSplitCnsRuntimeCommitV1;
+#[cfg(unix)]
+pub use cell_split_cns_cutover::CellSplitCnsRuntimePortV1;
+#[cfg(unix)]
+pub use cell_split_effect_contracts::CellSplitDurableEffectBackendV1;
+#[cfg(unix)]
+pub use cell_split_effect_contracts::CellSplitOwnedEffectV1;
+pub use cell_split_execution_owner::CellSplitExecutionErrorV1;
+pub use cell_split_execution_owner::CellSplitExecutionIntentV1;
+pub use cell_split_execution_owner::CellSplitExecutionPlanV1;
+pub use cell_split_execution_owner::CellSplitExecutionReceiptV1;
+pub use cell_split_execution_owner::CellSplitExecutionStepV1;
+pub use cell_split_execution_owner::cell_split_execution_receipt_digest_v1;
+pub use cell_split_execution_owner::cell_split_execution_signing_payload_v1;
+pub use cell_split_execution_owner::verify_cell_split_cns_step_receipt_v1;
+pub use cell_split_execution_port::CellSplitExecutionPortV1;
 pub use cell_split_production_runtime::ArtifactCasRegistryPacketV1;
 pub use cell_split_production_runtime::ArtifactOwnerHandleV1;
 pub use cell_split_production_runtime::BaselinePacketV1;
@@ -140,6 +188,9 @@ pub use g5_trust::prepare_g5_challenge;
 pub use model::PreparedChallenge;
 pub use model::SealedAcceptance;
 pub use preflight::require_formal_environment;
+pub use requests::PrepareRequest;
+pub use requests::ReadReceiptRequest;
+pub use requests::VerifyRequest;
 
 const CHALLENGE_SCHEMA: &str = "hepta_operator_acceptance_v1";
 const RECEIPT_SCHEMA: &str = "hepta_operator_acceptance_receipt_v1";
@@ -162,34 +213,6 @@ pub enum AcceptanceError {
     Io(#[from] std::io::Error),
     #[error("operator acceptance serialization failed: {0}")]
     Serialization(String),
-}
-
-pub struct PrepareRequest<'a> {
-    pub allowed_signers_path: &'a Path,
-    pub externally_pinned_trust_policy_sha256: &'a str,
-    pub product_audit_root: &'a Path,
-    pub qualification_root: &'a Path,
-    pub sidecar_root: &'a Path,
-    pub trust_policy_path: &'a Path,
-}
-
-pub struct VerifyRequest<'a> {
-    pub allowed_signers_path: &'a Path,
-    pub externally_pinned_trust_policy_sha256: &'a str,
-    pub product_audit_root: &'a Path,
-    pub qualification_root: &'a Path,
-    pub sidecar_root: &'a Path,
-    pub signature_path: &'a Path,
-    pub trust_policy_path: &'a Path,
-}
-
-pub struct ReadReceiptRequest<'a> {
-    pub allowed_signers_path: &'a Path,
-    pub externally_pinned_trust_policy_sha256: &'a str,
-    pub product_audit_root: &'a Path,
-    pub qualification_root: &'a Path,
-    pub sidecar_root: &'a Path,
-    pub trust_policy_path: &'a Path,
 }
 
 pub fn prepare(request: PrepareRequest<'_>) -> Result<PreparedChallenge, AcceptanceError> {
@@ -430,21 +453,6 @@ fn validate_challenge(
     Ok(())
 }
 
-fn validate_time_window(
-    challenge: &AcceptanceChallenge,
-    trusted_now: u64,
-) -> Result<(), AcceptanceError> {
-    if trusted_now < challenge.not_before_unix_seconds
-        || trusted_now < challenge.issued_at_unix_seconds
-        || trusted_now >= challenge.expires_at_unix_seconds
-    {
-        return Err(invalid(
-            "trusted host time is outside the signed validity window",
-        ));
-    }
-    Ok(())
-}
-
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct TimeWatermark {
@@ -452,41 +460,6 @@ struct TimeWatermark {
     schema: String,
     schema_version: u32,
     trust_policy_sha256: String,
-}
-
-fn advance_time_watermark(
-    sidecar: &Path,
-    observed: u64,
-    trust_policy_sha256: &str,
-) -> Result<(), AcceptanceError> {
-    let path = sidecar.join(WATERMARK_FILE);
-    if path_present(&path)? {
-        let (stored, _) = read_canonical::<TimeWatermark>(&path, "trusted-time watermark")?;
-        if stored.schema != WATERMARK_SCHEMA
-            || stored.schema_version != 1
-            || stored.trust_policy_sha256 != trust_policy_sha256
-        {
-            return Err(invalid(
-                "trusted-time watermark has a different policy scope",
-            ));
-        }
-        if observed < stored.last_observed_unix_seconds {
-            return Err(invalid(
-                "trusted host clock moved behind its durable watermark",
-            ));
-        }
-    }
-    let watermark = TimeWatermark {
-        last_observed_unix_seconds: observed,
-        schema: WATERMARK_SCHEMA.to_string(),
-        schema_version: 1,
-        trust_policy_sha256: trust_policy_sha256.to_string(),
-    };
-    let temporary = sidecar.join(format!(
-        ".operator-acceptance-watermark-{}.tmp",
-        random_hex::<16>()?
-    ));
-    write_private_atomic_replace(&path, &temporary, &canonical_json(&watermark)?)
 }
 
 fn invalid(message: impl Into<String>) -> AcceptanceError {

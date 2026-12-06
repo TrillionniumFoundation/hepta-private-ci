@@ -1,0 +1,114 @@
+name: runtime.codex main attestation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "codex-rs/**"
+      - "docs/modules/runtime.codex/**"
+      - "qualification/module-execution-dossiers/detail/runtime.codex.md"
+      - "scripts/runtime_codex*.py"
+      - "scripts/test_runtime_codex*.py"
+      - "scripts/hepta_ci*.py"
+      - "scripts/run-nextest*.py"
+      - "scripts/pyproject.toml"
+      - "scripts/uv.lock"
+      - "justfile"
+      - ".github/actions/hepta-synthetic-merge/**"
+      - ".github/workflows/runtime-codex-*.yml"
+      - ".github/workflows/blocking-ci.yml"
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: runtime-codex-main-attestation-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SOURCE_SHA: ${{ github.sha }}
+  BASE_SHA: ${{ github.event.before }}
+  GIT_NO_LAZY_FETCH: "1"
+  GIT_NO_REPLACE_OBJECTS: "1"
+
+jobs:
+  qualification:
+    name: Qualify protected main candidate
+    permissions:
+      contents: read
+    uses: ./.github/workflows/runtime-codex-required.yml
+    secrets: inherit
+
+  attest:
+    name: Reverify and attest this run's repository receipts
+    needs: qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact protected-main source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Bind the independently expected source tree
+        id: source
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          printf 'tree=%s\n' "$(git rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
+
+      - name: Download this exact-head run and attempt
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: runtime-codex-exact-head-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/runtime-codex-exact-head
+      - name: Reverify exact source and every required command
+        run: >-
+          python3 scripts/runtime_codex_qualification.py verify
+          --mode exact-head --source-sha "$SOURCE_SHA" --source-tree "${{ steps.source.outputs.tree }}"
+          --candidate-sha "$SOURCE_SHA" --candidate-tree "${{ steps.source.outputs.tree }}"
+          --run-id "${{ github.run_id }}" --run-attempt "${{ github.run_attempt }}"
+          --output "$RUNNER_TEMP/runtime-codex-exact-head/receipt.json"
+      - name: Attest reverified repository-only source receipt
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/runtime-codex-exact-head/receipt.json
+
+      - name: Fetch exact merge ancestry when this push has a base
+        if: github.event.before != '0000000000000000000000000000000000000000'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/hepta_ci_history.py --full-history --with-blobs --commit "$BASE_SHA" --commit "$SOURCE_SHA"
+      - name: Reconstruct the same deterministic candidate
+        id: merge
+        if: github.event.before != '0000000000000000000000000000000000000000'
+        uses: ./.github/actions/hepta-synthetic-merge
+        with:
+          base-sha: ${{ env.BASE_SHA }}
+          source-sha: ${{ env.SOURCE_SHA }}
+          pr-number: ${{ github.run_number }}
+          author-name: runtime-codex-ci
+          author-email: runtime-codex-ci@users.noreply.github.com
+          message: runtime.codex synthetic merge qualification
+      - name: Download this synthetic-merge run and attempt
+        if: github.event.before != '0000000000000000000000000000000000000000'
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: runtime-codex-synthetic-merge-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/runtime-codex-synthetic-merge
+      - name: Reverify reconstructed merge and every required command
+        if: github.event.before != '0000000000000000000000000000000000000000'
+        run: >-
+          python3 scripts/runtime_codex_qualification.py verify
+          --mode synthetic-merge --source-sha "$SOURCE_SHA" --source-tree "${{ steps.source.outputs.tree }}"
+          --base-sha "$BASE_SHA" --candidate-sha "${{ steps.merge.outputs.sha }}" --candidate-tree "${{ steps.merge.outputs.tree }}"
+          --run-id "${{ github.run_id }}" --run-attempt "${{ github.run_attempt }}"
+          --output "$RUNNER_TEMP/runtime-codex-synthetic-merge/receipt.json"
+      - name: Attest reverified repository-only merge receipt
+        if: github.event.before != '0000000000000000000000000000000000000000'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/runtime-codex-synthetic-merge/receipt.json

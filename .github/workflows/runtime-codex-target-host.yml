@@ -1,0 +1,194 @@
+name: runtime.codex target-host qualification
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Full source commit to qualify
+        required: true
+        type: string
+      harness_sha256:
+        description: External policy approved qualification harness SHA-256
+        required: true
+        type: string
+      canary_operation_prefix:
+        description: Unique non-secret prefix for this bounded canary cohort
+        required: true
+        type: string
+      confirmation:
+        description: Type RUN_REAL_RUNTIME_CODEX_EFFECTS to permit real provider traffic
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: runtime-codex-target-host-production
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    name: runtime.codex target-host
+    environment: runtime-codex-production-qualification
+    runs-on: [self-hosted, linux, x64, hepta-runtime-codex-qualified]
+    timeout-minutes: 180
+    env:
+      SOURCE_SHA: ${{ inputs.source_sha }}
+      TESTED_SHA: ${{ inputs.source_sha }}
+      DRIVER_SHA: ${{ github.sha }}
+      BASE_SHA: ""
+      HEPTA_CI_LANE: source-head
+      APPROVED_HARNESS_SHA256: ${{ inputs.harness_sha256 }}
+      CANARY_OPERATION_PREFIX: ${{ inputs.canary_operation_prefix }}
+      QUALIFIER_PATH: ${{ vars.RUNTIME_CODEX_TARGET_HARNESS_PATH }}
+      GIT_NO_LAZY_FETCH: "1"
+      GIT_NO_REPLACE_OBJECTS: "1"
+    steps:
+      - name: Require explicit external-effect confirmation
+        shell: bash
+        env:
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: |
+          set -euo pipefail
+          test "$CONFIRMATION" = RUN_REAL_RUNTIME_CODEX_EFFECTS
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$APPROVED_HARNESS_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$CANARY_OPERATION_PREFIX" =~ ^[A-Za-z0-9._:-]{1,96}$ ]]
+
+      - name: Checkout the exact workflow implementation as driver
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          path: qualification-driver
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout the independently selected source candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ inputs.source_sha }}
+          path: qualification-source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Bind exact source and driver trees
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C qualification-source rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git -C qualification-driver rev-parse HEAD)" = "$DRIVER_SHA"
+          test -z "$(git -C qualification-source status --porcelain)"
+          test -z "$(git -C qualification-driver status --porcelain)"
+          printf 'tree=%s\n' "$(git -C qualification-source rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
+          printf 'driver_tree=%s\n' "$(git -C qualification-driver rev-parse HEAD^{tree})" >> "$GITHUB_OUTPUT"
+
+      - name: Freeze protected policy and a fresh run request
+        id: request
+        shell: bash
+        env:
+          RECEIPT_PUBLIC_KEY: ${{ secrets.RUNTIME_CODEX_TARGET_RECEIPT_PUBLIC_KEY_PEM }}
+          TARGET_POLICY: ${{ vars.RUNTIME_CODEX_TARGET_POLICY_JSON }}
+        run: |
+          set -euo pipefail
+          test -n "$RECEIPT_PUBLIC_KEY"
+          test -n "$TARGET_POLICY"
+          test -n "$QUALIFIER_PATH"
+          umask 077
+          root="$(mktemp -d "$RUNNER_TEMP/runtime-codex-target-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-XXXXXX")"
+          printf '%s\n' "$RECEIPT_PUBLIC_KEY" > "$root/receipt-key.pub"
+          printf '%s\n' "$TARGET_POLICY" > "$root/policy.json"
+          policy_sha="$(sha256sum "$root/policy.json" | cut -d' ' -f1)"
+          request_sha="$(python3 qualification-driver/scripts/runtime_codex_target_host.py prepare-request \
+            --output "$root/request.json" --source-sha "$SOURCE_SHA" \
+            --source-tree "${{ steps.source.outputs.tree }}" --harness-sha256 "$APPROVED_HARNESS_SHA256" \
+            --canary-operation-prefix "$CANARY_OPERATION_PREFIX" --repository "$GITHUB_REPOSITORY" \
+            --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --job "$GITHUB_JOB" --workflow-sha "$DRIVER_SHA")"
+          printf 'root=%s\nrequest_sha=%s\npolicy_sha=%s\n' "$root" "$request_sha" "$policy_sha" >> "$GITHUB_OUTPUT"
+
+      - name: Execute the approved external harness with exact command ownership
+        id: harness
+        continue-on-error: true
+        working-directory: qualification-source
+        shell: bash
+        env:
+          CONFIRMATION: ${{ inputs.confirmation }}
+          REQUEST_ROOT: ${{ steps.request.outputs.root }}
+          REQUEST_SHA: ${{ steps.request.outputs.request_sha }}
+          POLICY_SHA: ${{ steps.request.outputs.policy_sha }}
+        run: |
+          set -euo pipefail
+          python3 "$GITHUB_WORKSPACE/qualification-driver/scripts/hepta_ci_exec.py" \
+            --output "$REQUEST_ROOT/harness-execution.json" --timeout-seconds 10800 -- \
+            python3 "$GITHUB_WORKSPACE/qualification-driver/scripts/runtime_codex_target_host.py" run-harness \
+            --harness "$QUALIFIER_PATH" --request "$REQUEST_ROOT/request.json" --request-sha256 "$REQUEST_SHA" \
+            --policy "$REQUEST_ROOT/policy.json" --policy-sha256 "$POLICY_SHA" \
+            --source-root "$GITHUB_WORKSPACE/qualification-source" \
+            --evidence-root "$REQUEST_ROOT/evidence" --confirmation "$CONFIRMATION"
+
+      - name: Recheck source and trusted driver after execution
+        id: source_check
+        if: always() && steps.request.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C qualification-source rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git -C qualification-source rev-parse HEAD^{tree})" = "${{ steps.source.outputs.tree }}"
+          test "$(git -C qualification-driver rev-parse HEAD)" = "$DRIVER_SHA"
+          test "$(git -C qualification-driver rev-parse HEAD^{tree})" = "${{ steps.source.outputs.driver_tree }}"
+          test -z "$(git -C qualification-source status --porcelain)"
+          test -z "$(git -C qualification-driver status --porcelain)"
+
+      - name: Verify this run's signed target-host receipt and retained bytes
+        id: verify
+        if: always() && steps.request.outcome == 'success' && steps.source_check.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        env:
+          REQUEST_ROOT: ${{ steps.request.outputs.root }}
+          REQUEST_SHA: ${{ steps.request.outputs.request_sha }}
+          POLICY_SHA: ${{ steps.request.outputs.policy_sha }}
+        run: |
+          set -euo pipefail
+          python3 qualification-driver/scripts/runtime_codex_target_host_receipt.py \
+            "$REQUEST_ROOT/evidence/receipt.json" --evidence-root "$REQUEST_ROOT/evidence" \
+            --public-key "$REQUEST_ROOT/receipt-key.pub" --source-sha "$SOURCE_SHA" \
+            --source-tree "${{ steps.source.outputs.tree }}" --harness-sha256 "$APPROVED_HARNESS_SHA256" \
+            --request "$REQUEST_ROOT/request.json" --request-sha256 "$REQUEST_SHA" \
+            --policy "$REQUEST_ROOT/policy.json" --policy-sha256 "$POLICY_SHA"
+
+      - name: Remove only this invocation's transient verification key
+        if: always() && steps.request.outcome == 'success'
+        env:
+          REQUEST_ROOT: ${{ steps.request.outputs.root }}
+        run: rm -f -- "$REQUEST_ROOT/receipt-key.pub"
+
+      - name: Retain request, protected policy, actual execution records and evidence
+        if: always() && steps.request.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: runtime-codex-target-host-${{ env.SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.request.outputs.root }}/
+          if-no-files-found: error
+          retention-days: 90
+          include-hidden-files: true
+
+      - name: Attest only a reverified independently signed target-host receipt
+        if: steps.harness.outcome == 'success' && steps.source_check.outcome == 'success' && steps.verify.outcome == 'success'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ steps.request.outputs.root }}/evidence/receipt.json
+
+      - name: Enforce every external qualification boundary
+        if: always()
+        env:
+          HARNESS_OUTCOME: ${{ steps.harness.outcome }}
+          SOURCE_OUTCOME: ${{ steps.source_check.outcome }}
+          VERIFY_OUTCOME: ${{ steps.verify.outcome }}
+        run: |
+          test "$HARNESS_OUTCOME" = success
+          test "$SOURCE_OUTCOME" = success
+          test "$VERIFY_OUTCOME" = success

@@ -58,6 +58,43 @@ use crate::local_lease_outbox::legacy_dispatch_operation_digest;
 use crate::operation_claims;
 use crate::operation_claims::DurableDispatchClaim;
 
+#[path = "production_episodic.rs"]
+mod episodic;
+
+#[path = "memory_cell_invocation.rs"]
+mod memory_cell_invocation;
+#[path = "memory_cell_source.rs"]
+mod memory_cell_source;
+#[path = "memory_cell_types.rs"]
+mod memory_cell_types;
+pub use memory_cell_invocation::MemoryCellAdmissionV1;
+pub use memory_cell_invocation::MemoryCellUseReceiptV1;
+pub use memory_cell_types::MemoryCellDocumentV1;
+pub use memory_cell_types::MemoryCellKeyV1;
+pub use memory_cell_types::MemoryCellQueryV1;
+pub use memory_cell_types::MemoryCellRoleV1;
+pub use memory_cell_types::MemoryCellSourceBindingV1;
+pub use memory_cell_types::MemoryCellSourceClaimV1;
+pub use memory_cell_types::MemoryCellSourceError;
+
+#[cfg(test)]
+#[path = "memory_cell_support_tests.rs"]
+mod memory_cell_test_support;
+#[cfg(test)]
+#[path = "memory_cell_tests.rs"]
+mod memory_cell_tests;
+
+#[path = "production_cognitive_readback.rs"]
+mod cognitive_readback;
+pub use cognitive_readback::ProductionCognitiveCommitAcknowledgementV1;
+pub use cognitive_readback::ProductionCognitiveMutationQueryV1;
+pub use cognitive_readback::ProductionCognitiveQueryFuture;
+pub use cognitive_readback::ProductionCognitiveReadFuture;
+pub use cognitive_readback::ProductionCognitiveReadbackError;
+
+#[path = "production_cognitive_marker.rs"]
+mod cognitive_marker;
+
 #[path = "production_reconciliation_cursor.rs"]
 mod reconciliation_cursor;
 #[path = "production_terminal_journal.rs"]
@@ -103,6 +140,8 @@ pub enum ProductionWriterError {
     FinalUse(#[from] FinalUseError),
     #[error("production semantic mutation requires a retained live authority verifier")]
     LiveVerifierRequired,
+    #[error("production cognitive owner generation is fenced")]
+    CheckpointFenced,
 }
 
 /// Opaque authority token supplied by an external grant verifier.
@@ -293,6 +332,14 @@ pub enum ProductionCognitiveMutationError {
     Authority(#[from] ProductionWriterError),
     #[error(transparent)]
     Store(#[from] CognitiveStoreError),
+    /// The episodic owner could not confirm begin/commit/rollback settlement.
+    /// Callers must retain an unresolved fence until original owner recovery.
+    #[error("cognitive transaction {operation} did not confirm settlement: {source}")]
+    TransactionSettlementUnknown {
+        operation: &'static str,
+        #[source]
+        source: CognitiveStoreError,
+    },
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize)]
@@ -365,6 +412,35 @@ pub trait ProductionCognitiveMutation:
 {
     fn owner_agent_id(&self) -> &AgentId;
 
+    /// Prepare historical query coordinates before committing a remember.
+    /// This grants no permission and does not append any durable record.
+    fn prepare_remember_query<'a>(
+        &'a self,
+        access: &'a CognitiveAccess,
+        source: &'a SourceDraft,
+        draft: &'a MemoryDraft,
+        facts: &'a KgFactSetDraft,
+    ) -> ProductionCognitiveQueryFuture<'a>;
+
+    /// Commit only if the exact prepared owner/generation/input still matches.
+    /// An existing committed occurrence retains the original duplicate-write rejection.
+    fn remember_prepared<'a>(
+        &'a self,
+        query: &'a ProductionCognitiveMutationQueryV1,
+        access: &'a CognitiveAccess,
+        source: &'a SourceDraft,
+        draft: &'a MemoryDraft,
+        facts: &'a KgFactSetDraft,
+    ) -> ProductionCognitiveMutationFuture<'a>;
+
+    /// Read a historical commit through the current owner of the same lease.
+    /// None is only this observation cut, never a retry or source-use capability.
+    fn read_remember_commit<'a>(
+        &'a self,
+        access: &'a CognitiveAccess,
+        query: &'a ProductionCognitiveMutationQueryV1,
+    ) -> ProductionCognitiveReadFuture<'a>;
+
     fn remember_with_kg<'a>(
         &'a self,
         access: &'a CognitiveAccess,
@@ -401,6 +477,7 @@ pub struct ProductionDurableWriter {
     lease: LocalLeaseOutbox,
     lease_id: Arc<str>,
     live_verifier: Option<Arc<dyn ProductionAuthorityVerifier>>,
+    episodic_imports: Arc<tokio::sync::Semaphore>,
     // Retain the OS-level lock for the lifetime of the writer.  SQLite's
     // transaction lock serializes individual mutations, but it does not
     // establish the H4 single-writer boundary: two processes could otherwise
@@ -619,6 +696,7 @@ impl ProductionDurableWriter {
             lease,
             lease_id: Arc::from(lease_id),
             live_verifier: None,
+            episodic_imports: Arc::new(tokio::sync::Semaphore::new(/*permits*/ 1)),
             _writer_lock: writer_lock,
         })
     }
@@ -643,10 +721,18 @@ impl ProductionDurableWriter {
     /// Revalidate the external authority immediately before a semantic owner
     /// mutation. Legacy qualification writers fail closed at this boundary.
     pub async fn verify_current_authority(&self) -> Result<(), ProductionWriterError> {
+        self.store
+            .commit_gate
+            .require_open()
+            .map_err(|_| ProductionWriterError::CheckpointFenced)?;
         if self.live_verifier.is_none() {
             return Err(ProductionWriterError::LiveVerifierRequired);
         }
-        self.verify_authority().await
+        self.verify_authority().await?;
+        self.store
+            .commit_gate
+            .require_open()
+            .map_err(|_| ProductionWriterError::CheckpointFenced)
     }
 
     /// Mint the only production cognitive mutation capability. A legacy writer
@@ -1563,6 +1649,43 @@ impl ProductionCognitiveMutation for ProductionCognitiveMutationCapability {
         self.writer.store().owner_agent_id()
     }
 
+    fn prepare_remember_query<'a>(
+        &'a self,
+        access: &'a CognitiveAccess,
+        source: &'a SourceDraft,
+        draft: &'a MemoryDraft,
+        facts: &'a KgFactSetDraft,
+    ) -> ProductionCognitiveQueryFuture<'a> {
+        Box::pin(self.prepare_remember_readback(access, source, draft, facts))
+    }
+
+    fn remember_prepared<'a>(
+        &'a self,
+        query: &'a ProductionCognitiveMutationQueryV1,
+        access: &'a CognitiveAccess,
+        source: &'a SourceDraft,
+        draft: &'a MemoryDraft,
+        facts: &'a KgFactSetDraft,
+    ) -> ProductionCognitiveMutationFuture<'a> {
+        Box::pin(async move {
+            let current = self
+                .prepare_remember_readback(access, source, draft, facts)
+                .await?;
+            if &current != query {
+                return Err(ProductionWriterError::StaleReceipt.into());
+            }
+            self.remember_with_kg(access, source, draft, facts).await
+        })
+    }
+
+    fn read_remember_commit<'a>(
+        &'a self,
+        access: &'a CognitiveAccess,
+        query: &'a ProductionCognitiveMutationQueryV1,
+    ) -> ProductionCognitiveReadFuture<'a> {
+        Box::pin(self.read_remember_readback(access, query))
+    }
+
     fn remember_with_kg<'a>(
         &'a self,
         access: &'a CognitiveAccess,
@@ -1836,6 +1959,7 @@ impl ProductionCognitiveMutationCapability {
             external_effect: false,
         };
         receipt.receipt_sha256 = receipt.compute_receipt_sha256();
+        cognitive_marker::insert_in_transaction(transaction, &receipt).await?;
         Ok(receipt)
     }
 }
@@ -1881,8 +2005,36 @@ fn production_cognitive_input_digest<T: Serialize + ?Sized>(
     Ok(Sha256Digest::for_bytes(&bytes))
 }
 
+struct ProductionCognitiveOperationContext<'a> {
+    grant_digest: &'a Sha256Digest,
+    authority_epoch: u64,
+    owner_epoch: u64,
+    lease_id: &'a str,
+    generation: u64,
+}
+
 fn production_cognitive_operation_digest(
     writer: &ProductionDurableWriter,
+    mutation_kind: &str,
+    input_payload_sha256: &Sha256Digest,
+    expected_predecessor_revision: Option<u64>,
+) -> Sha256Digest {
+    production_cognitive_operation_digest_for_context(
+        ProductionCognitiveOperationContext {
+            grant_digest: &writer.authority.grant_digest,
+            authority_epoch: writer.authority.authority_epoch,
+            owner_epoch: writer.authority.owner_epoch,
+            lease_id: writer.lease_id(),
+            generation: writer.generation(),
+        },
+        mutation_kind,
+        input_payload_sha256,
+        expected_predecessor_revision,
+    )
+}
+
+fn production_cognitive_operation_digest_for_context(
+    context: ProductionCognitiveOperationContext<'_>,
     mutation_kind: &str,
     input_payload_sha256: &Sha256Digest,
     expected_predecessor_revision: Option<u64>,
@@ -1893,11 +2045,11 @@ fn production_cognitive_operation_digest(
     digest_framed(
         b"hepta:production-cognitive-mutation-operation:v1",
         &[
-            writer.authority.grant_digest.as_str().as_bytes(),
-            &writer.authority.authority_epoch.to_be_bytes(),
-            &writer.authority.owner_epoch.to_be_bytes(),
-            writer.lease_id().as_bytes(),
-            &writer.generation().to_be_bytes(),
+            context.grant_digest.as_str().as_bytes(),
+            &context.authority_epoch.to_be_bytes(),
+            &context.owner_epoch.to_be_bytes(),
+            context.lease_id.as_bytes(),
+            &context.generation.to_be_bytes(),
             mutation_kind.as_bytes(),
             input_payload_sha256.as_str().as_bytes(),
             &predecessor,
@@ -2480,11 +2632,19 @@ fn now_unix_ms() -> Result<u64, ProductionWriterError> {
 }
 
 fn now_unix_seconds() -> Result<u64, ProductionWriterError> {
+    #[cfg(test)]
+    if let Some(now) = crate::cognitive_test_support::lease_test_now() {
+        return Ok(now);
+    }
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|duration| duration.as_secs())
         .map_err(|error| ProductionWriterError::Invalid(format!("system clock failed: {error}")))
 }
+
+#[cfg(test)]
+#[path = "production_cognitive_readback_tests.rs"]
+mod cognitive_readback_tests;
 
 #[cfg(test)]
 mod tests {
@@ -3395,10 +3555,11 @@ mod tests {
 #[cfg(test)]
 mod takeover_regression_tests {
     use super::*;
+    use crate::cognitive_test_support::advance_lease_test_clock;
+    use crate::cognitive_test_support::lease_test_now;
+    use crate::cognitive_test_support::with_lease_test_clock;
     use codex_hepta_paths::HeptaFleetRoot;
-    use std::time::Duration;
     use tempfile::TempDir;
-    use tokio::time::sleep;
 
     fn test_agent() -> AgentId {
         AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cfe").expect("agent")
@@ -3447,6 +3608,16 @@ mod takeover_regression_tests {
 
     #[tokio::test]
     async fn expired_active_writer_is_terminalized_and_successor_reconciles_unknown_effect() {
+        assert_eq!(lease_test_now(), None);
+        with_lease_test_clock(
+            now_unix_seconds().expect("clock"),
+            exercise_expired_active_writer_takeover(),
+        )
+        .await;
+        assert_eq!(lease_test_now(), None);
+    }
+
+    async fn exercise_expired_active_writer_takeover() {
         let temp = TempDir::new().expect("temp");
         let store = test_store(&temp).await;
         let owner = store.owner_agent_id().clone();
@@ -3468,9 +3639,30 @@ mod takeover_regression_tests {
         old.mark_indeterminate("occurrence:takeover", "ack-lost")
             .await
             .expect("indeterminate");
-        drop(old);
+        assert_eq!(
+            store
+                .inspect_local_lease_head("production:h4:takeover")
+                .await
+                .expect("live predecessor")
+                .disposition,
+            LocalLeaseHeadDisposition::Active
+        );
 
-        sleep(Duration::from_millis(2_100)).await;
+        // Finish durable fixture setup before advancing the unchanged two-second TTL.
+        advance_lease_test_clock(old_expiry);
+        assert!(matches!(
+            old.mark_indeterminate("occurrence:takeover", "expired").await,
+            Err(ProductionWriterError::AuthorityExpired { deadline }) if deadline == old_expiry
+        ));
+        drop(old);
+        assert_eq!(
+            store
+                .inspect_local_lease_head("production:h4:takeover")
+                .await
+                .expect("expired predecessor")
+                .disposition,
+            LocalLeaseHeadDisposition::ExpiredActive
+        );
 
         let new_authority = authority_for(
             owner,

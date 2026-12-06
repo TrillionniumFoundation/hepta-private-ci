@@ -79,7 +79,7 @@ pub async fn oauth_login_support(
     .await
     {
         Ok(Some(discovery)) => {
-            config.discovered_scopes = discovery.scopes_supported;
+            config.discovered_scopes = discovery.initial_scopes;
             McpOAuthLoginSupport::Supported(config)
         }
         Ok(None) => McpOAuthLoginSupport::Unsupported,

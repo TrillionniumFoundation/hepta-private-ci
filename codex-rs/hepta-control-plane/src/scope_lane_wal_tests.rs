@@ -5,6 +5,7 @@ use std::io::Write;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
+use pretty_assertions::assert_eq;
 use tempfile::tempdir;
 
 use super::ScopeLaneFileWalV1;
@@ -214,4 +215,70 @@ fn file_wal_repairs_incomplete_length_before_new_commits() {
     drop(recovered);
     let reopened = must(ScopeLaneFileWalV1::open(&path));
     assert_eq!(reopened.wal().record_count(), 2);
+}
+
+#[cfg(unix)]
+#[test]
+fn file_wal_rejects_symlink_and_hardlink_before_writing_header() {
+    use std::os::unix::fs::symlink;
+
+    let directory = must(tempdir());
+    let target = directory.path().join("unrelated-target");
+    must(std::fs::write(&target, []));
+    let symlink_path = directory.path().join("scope-symlink.wal");
+    must(symlink(&target, &symlink_path));
+
+    assert!(ScopeLaneFileWalV1::open(&symlink_path).is_err());
+    assert_eq!(must(std::fs::read(&target)), Vec::<u8>::new());
+    assert_eq!(must(std::fs::read_link(&symlink_path)), target);
+
+    let hardlink_path = directory.path().join("scope-hardlink.wal");
+    must(std::fs::hard_link(&target, &hardlink_path));
+    assert!(matches!(
+        ScopeLaneFileWalV1::open(&hardlink_path),
+        Err(ScopeLaneWalError::NotRegular)
+    ));
+    assert_eq!(must(std::fs::read(&target)), Vec::<u8>::new());
+    assert_eq!(must(std::fs::read(&hardlink_path)), Vec::<u8>::new());
+}
+
+#[cfg(unix)]
+#[test]
+fn file_wal_rejects_hardlinked_crash_tail_before_truncation() {
+    let directory = must(tempdir());
+    let target = directory.path().join("original-scope.wal");
+    {
+        let mut writer = must(ScopeLaneFileWalV1::open(&target));
+        must(writer.append(envelope("scope-a", "owner-a", 1, "first")));
+    }
+    {
+        let mut interrupted = must(OpenOptions::new().append(true).open(&target));
+        must(interrupted.write_all(&[0, 0, 0]));
+        must(interrupted.sync_all());
+    }
+    let before = must(std::fs::read(&target));
+    let alias = directory.path().join("aliased-scope.wal");
+    must(std::fs::hard_link(&target, &alias));
+
+    assert!(matches!(
+        ScopeLaneFileWalV1::open(&alias),
+        Err(ScopeLaneWalError::NotRegular)
+    ));
+    assert_eq!(must(std::fs::read(&target)), before);
+    assert_eq!(must(std::fs::read(&alias)), before);
+}
+
+#[cfg(unix)]
+#[test]
+fn newly_created_scope_wal_is_owner_only_on_unix() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let directory = must(tempdir());
+    let path = directory.path().join("secure-scope.wal");
+    let wal = must(ScopeLaneFileWalV1::open(&path));
+    assert_eq!(wal.wal().record_count(), 0);
+    assert_eq!(
+        must(std::fs::metadata(path)).permissions().mode() & 0o077,
+        0
+    );
 }

@@ -1,15 +1,15 @@
+#[cfg(not(windows))]
 use std::fs::OpenOptions;
+#[cfg(not(windows))]
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
-#[cfg(unix)]
 use std::process::Command;
 
+use crate::test_support::PrivateTempDir;
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use tempfile::TempDir;
 
-#[cfg(unix)]
 use super::SSHSIG_NAMESPACE;
 use super::TRUST_POLICY_SCHEMA;
 use super::TRUST_POLICY_SCOPE;
@@ -19,10 +19,9 @@ use super::TrustPolicy;
 use super::validate_ed25519_blob;
 use crate::durable::canonical_json;
 use crate::durable::sha256;
+use crate::test_support::openssh_keygen;
 use crate::test_support::private_tempdir;
-use crate::test_support::test_ssh_identity;
 
-#[cfg(unix)]
 #[test]
 fn sshsig_verifies_only_exact_namespace_against_pinned_policy() {
     let fixture = TrustFixture::new();
@@ -54,20 +53,6 @@ fn sshsig_verifies_only_exact_namespace_against_pinned_policy() {
 
     let wrong = fixture.sign(statement, "hepta-operator-acceptance-v1", "wrong-namespace");
     assert!(anchor.verify(statement, &wrong).is_err());
-}
-
-#[cfg(not(unix))]
-#[test]
-fn sshsig_requires_the_real_unix_descriptor_backend() {
-    let fixture = TrustFixture::new();
-    let anchor = fixture.load_anchor();
-    let encoded = STANDARD.encode(crate::test_support::UNSUPPORTED_SSHSIG_TEST_ENVELOPE);
-    let result = anchor.verify_base64(b"canonical operator acceptance statement", &encoded);
-    assert!(matches!(
-        result,
-        Err(crate::AcceptanceError::Invalid(message))
-            if message == "OpenSSH SSHSIG verification requires Unix inherited descriptors"
-    ));
 }
 
 #[test]
@@ -128,9 +113,8 @@ fn weak_ed25519_public_key_is_rejected_before_openssh() {
 }
 
 struct TrustFixture {
-    _temporary: TempDir,
+    _temporary: PrivateTempDir,
     allowed_signers: PathBuf,
-    #[cfg(unix)]
     key: PathBuf,
     policy: PathBuf,
     policy_sha256: String,
@@ -145,17 +129,49 @@ impl TrustFixture {
             .path()
             .canonicalize()
             .expect("canonical trust root");
-        let identity = test_ssh_identity(&root);
+        let key = root.join("operator-key");
+        let generated = Command::new(openssh_keygen())
+            .args(["-q", "-t", "ed25519", "-N", "", "-f"])
+            .arg(&key)
+            .stdin(std::process::Stdio::inherit())
+            .output()
+            .expect("start ssh-keygen");
+        assert!(
+            generated.status.success(),
+            "generate test-only Ed25519 key at {}: status={:?}, stderr={}",
+            key.display(),
+            generated.status,
+            String::from_utf8_lossy(&generated.stderr),
+        );
+
+        let public =
+            std::fs::read_to_string(key.with_extension("pub")).expect("read generated public key");
+        let fields = public.split_ascii_whitespace().collect::<Vec<_>>();
+        assert_eq!(fields.first().copied(), Some("ssh-ed25519"));
         let allowed_signers = root.join("allowed_signers");
         write_private(
             &allowed_signers,
-            format!("operator@example ssh-ed25519 {}\n", identity.public_blob).as_bytes(),
+            format!("operator@example {0} {1}\n", fields[0], fields[1]).as_bytes(),
         );
+
+        let fingerprint_output = Command::new(openssh_keygen())
+            .args(["-E", "sha256", "-lf"])
+            .arg(key.with_extension("pub"))
+            .output()
+            .expect("fingerprint generated public key");
+        assert!(fingerprint_output.status.success());
+        let fingerprint_line =
+            std::str::from_utf8(&fingerprint_output.stdout).expect("UTF-8 fingerprint output");
+        let fingerprint = fingerprint_line
+            .split_ascii_whitespace()
+            .nth(1)
+            .expect("OpenSSH fingerprint field")
+            .to_string();
 
         let policy_value = TrustPolicy {
             acceptance_store_root: root.to_string_lossy().into_owned(),
             allowed_signers_sha256: sha256(&std::fs::read(&allowed_signers).unwrap()),
-            key_fingerprint: identity.fingerprint,
+            key_fingerprint: fingerprint,
             maximum_lifetime_seconds: 900,
             principal: "operator@example".to_string(),
             schema: TRUST_POLICY_SCHEMA.to_string(),
@@ -171,8 +187,7 @@ impl TrustFixture {
         Self {
             _temporary: temporary,
             allowed_signers,
-            #[cfg(unix)]
-            key: identity.private_key,
+            key,
             policy,
             policy_sha256,
             policy_value,
@@ -201,20 +216,26 @@ impl TrustFixture {
         self.policy_sha256 = sha256(&bytes);
     }
 
-    #[cfg(unix)]
     fn sign(&self, statement: &[u8], namespace: &str, name: &str) -> PathBuf {
+        self.sign_hash(statement, namespace, name, "sha512")
+    }
+
+    fn sign_hash(&self, statement: &[u8], namespace: &str, name: &str, hash: &str) -> PathBuf {
         let statement_path = self.root.join(name);
         write_private(&statement_path, statement);
-        let signed = Command::new("/usr/bin/ssh-keygen")
+        let signed = Command::new(openssh_keygen())
             .args(["-Y", "sign", "-f"])
             .arg(&self.key)
-            .args(["-n", namespace])
+            .args(["-n", namespace, "-O", &format!("hashalg={hash}")])
             .arg(&statement_path)
             .status()
             .expect("start SSHSIG signer for test fixture");
         assert!(signed.success(), "create test-only SSHSIG");
         let signature = PathBuf::from(format!("{}.sig", statement_path.display()));
+        #[cfg(unix)]
         set_private_permissions(&signature);
+        #[cfg(windows)]
+        let signature = crate::test_support::private_generated_signature(&signature);
         signature
     }
 }
@@ -228,6 +249,7 @@ fn ssh_string(bytes: &[u8]) -> Vec<u8> {
     encoded
 }
 
+#[cfg(not(windows))]
 fn write_private(path: &Path, bytes: &[u8]) {
     let mut options = OpenOptions::new();
     options.create_new(true).write(true);
@@ -248,4 +270,14 @@ fn set_private_permissions(path: &Path) {
         std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600))
             .expect("secure test signature permissions");
     }
+}
+
+#[cfg(unix)]
+#[path = "sshsig_differential_tests.rs"]
+mod differential;
+
+#[cfg(windows)]
+fn write_private(path: &Path, bytes: &[u8]) {
+    crate::durable::write_private_new(path, bytes)
+        .unwrap_or_else(|error| panic!("create private Windows test file: {error}"));
 }

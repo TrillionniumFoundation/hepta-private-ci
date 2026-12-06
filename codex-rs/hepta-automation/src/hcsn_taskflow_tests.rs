@@ -104,6 +104,7 @@ fn dispatch(
 fn pending(intent: &AuthorizedEffectIntent) -> AuthorizedEffectPending {
     AuthorizedEffectPending {
         provider_effect_key: None,
+        wire_payload: None,
         run_id: intent.run_id.clone(),
         step_id: intent.step_id.clone(),
         attempt: intent.attempt,

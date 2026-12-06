@@ -9,6 +9,14 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 
+#[cfg(test)]
+use crate::CellStateSplitError;
+#[cfg(test)]
+use crate::CellStateSplitPlanV1;
+
+#[path = "sparse_cell_split.rs"]
+mod cell_split;
+
 const Q: i64 = 1 << 24;
 const H: i64 = 8 * Q;
 const ELIGIBILITY_L1: i64 = 4 * Q;
@@ -480,3 +488,7 @@ mod tests;
 #[cfg(test)]
 #[path = "sparse_body_scope_tests.rs"]
 mod body_scope_tests;
+
+#[cfg(test)]
+#[path = "cell_split_tests.rs"]
+mod cell_split_tests;

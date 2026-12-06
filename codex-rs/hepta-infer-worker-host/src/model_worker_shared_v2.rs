@@ -429,14 +429,8 @@ impl<D: ModelDriver> InferenceWorker<D> {
         // independent drive/prediction buffers. Reject before touching
         // capacity counters or invoking a backend; do not multiply shared Arc
         // input features into the calculation.
-        let loaded_selected_bytes = selected.handle.observed_memory_bytes;
-        let resident_bytes = self
-            .models
-            .values()
-            .try_fold(0_u64, |total, loaded| {
-                total.checked_add(loaded.handle.observed_memory_bytes)
-            })
-            .ok_or(Error::ArithmeticOverflow)?;
+        let loaded_selected_bytes = selected.resident_memory_bytes;
+        let resident_bytes = self.retained_model_memory_bytes()?;
         let distinct_input_bytes = minimum_batch_input_bytes_v2(&requests)?;
         let minimum_bytes = resident_bytes
             .checked_add(minimum_batch_output_bytes_v2(&requests)?)
@@ -473,6 +467,11 @@ impl<D: ModelDriver> InferenceWorker<D> {
                 return Err(error);
             }
         };
+        loaded.resident_memory_bytes = observed
+            .iter()
+            .fold(loaded.resident_memory_bytes, |retained, item| {
+                retained.max(item.feature.observed_memory_bytes)
+            });
         if observed.len() != requests.len() {
             self.poisoned = true;
             return Err(Error::FeatureOutputMismatch);
@@ -481,7 +480,6 @@ impl<D: ModelDriver> InferenceWorker<D> {
             observed.iter().map(|item| &item.feature),
             minimum_bytes,
             loaded_selected_bytes,
-            input_width,
             output_width,
             self.grant.maximum_memory_bytes,
         ) {
@@ -1056,10 +1054,10 @@ mod tests {
             maximum_tokens: 128,
         };
         // 1024 resident + 16 physical shared input + 64 retained outputs
-        // + 2 * (1544 - 48 per-row input/output) = exactly 4096 bytes.
-        // 1545 per row breaches the cohort budget, though each row fits.
-        // A 47-byte report cannot cover the 48-byte logical Cell row.
-        for (transient, permitted) in [(1544_u64, true), (1545_u64, false), (47, false)] {
+        // + 2 * (1528 - 32 output bytes) = exactly 4096 bytes.
+        // 1529 per row breaches the cohort budget, though each row fits.
+        // A 31-byte report cannot cover the row's 32-byte output buffers.
+        for (transient, permitted) in [(1528_u64, true), (1529_u64, false), (31, false)] {
             let grant = super::super::ResourceGrant {
                 grant_id: "grant.shared".into(),
                 authority_epoch: 2,

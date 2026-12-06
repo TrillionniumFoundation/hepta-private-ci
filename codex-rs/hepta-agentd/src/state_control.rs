@@ -1,10 +1,16 @@
 //! Domain control dispatch kept separate from process lifecycle state.
 
+#[path = "state_control_effect_snapshot.rs"]
+mod effect_snapshot;
+#[path = "state_control_pon_packet.rs"]
+mod pon_packet;
+
+use effect_snapshot::effect_snapshot;
+
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
 use codex_hepta_automation::AutomationError;
-use codex_hepta_automation::TaskFlowStepObservation;
 use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_memory::CognitiveAccess;
 use codex_hepta_memory::CognitiveScope;
@@ -47,6 +53,20 @@ impl AgentdState {
         request_id: u64,
         spawn_generation: u64,
         method: crate::AgentdMethod,
+    ) -> Result<AgentdResponse, AgentdError> {
+        let deadline = method
+            .pon_packet_control_timeout_ms()
+            .map(|millis| std::time::Instant::now() + std::time::Duration::from_millis(millis));
+        self.response_with_effect_deadline(request_id, spawn_generation, method, deadline)
+            .await
+    }
+
+    pub(crate) async fn response_with_effect_deadline(
+        &self,
+        request_id: u64,
+        spawn_generation: u64,
+        method: crate::AgentdMethod,
+        effect_deadline: Option<std::time::Instant>,
     ) -> Result<AgentdResponse, AgentdError> {
         if spawn_generation != self.identity.spawn_generation {
             return Err(AgentdError::GenerationFenced(format!(
@@ -99,6 +119,30 @@ impl AgentdState {
                             crate::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT,
                             1,
                             0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
+                if let Some(host) = self.automation_effect_host()
+                    && host.supports_pon_packets()
+                {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            crate::AGENTD_CAPABILITY_AUTOMATION_PON_PACKET_V1,
+                            1,
+                            0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
+                if let Some(host) = self.automation_effect_host()
+                    && host.supports_chain_observation()
+                {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            crate::AGENTD_CAPABILITY_AUTOMATION_EFFECT_CHAIN_OBSERVATION_V1,
+                            /*major*/ 1,
+                            /*minor*/ 0,
                         )
                         .map_err(AgentdError::Protocol)?,
                     );
@@ -473,15 +517,55 @@ impl AgentdState {
             crate::AgentdMethod::RunMarkDispatched {
                 run_id,
                 expected_revision,
+                dispatch_binding_digest,
+                pre_effect_abort_digest,
             } => {
                 require_run_admission_ready(lifecycle, app_server_ready, fenced)?;
-                let receipt = self
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let receipt = match (
+                    dispatch_binding_digest.as_deref(),
+                    pre_effect_abort_digest.as_deref(),
+                ) {
+                    (Some(binding), Some(abort_digest)) => runs.mark_dispatched_bound(
+                        now_ms()?,
+                        &run_id,
+                        expected_revision,
+                        binding,
+                        abort_digest,
+                    ),
+                    (None, None) => runs.mark_dispatched(now_ms()?, &run_id, expected_revision),
+                    _ => Err(crate::AgentRunError::Conflict),
+                }
+                .map_err(run_error)?;
+                AgentdPayload::RunReceipt(wire_run_receipt(receipt))
+            }
+            crate::AgentdMethod::RunAbortBeforeEffect {
+                run_id,
+                expected_revision,
+                dispatch_binding_digest,
+                pre_effect_abort_nonce,
+                reason,
+            } => {
+                // This transition consumes a proof that no external effect was
+                // entered. It must remain available during drain/fencing so a
+                // definitely-unsent run does not leak owner capacity.
+                require_pre_effect_compensation_ready(lifecycle)?;
+                let (disposition, receipt) = self
                     .runs
                     .lock()
                     .map_err(poisoned_state)?
-                    .mark_dispatched(now_ms()?, &run_id, expected_revision)
+                    .abort_before_effect(
+                        &run_id,
+                        expected_revision,
+                        &dispatch_binding_digest,
+                        &pre_effect_abort_nonce,
+                        &reason,
+                    )
                     .map_err(run_error)?;
-                AgentdPayload::RunReceipt(wire_run_receipt(receipt))
+                AgentdPayload::RunCancellation(crate::AgentRunCancellation {
+                    disposition: wire_cancellation_disposition(disposition),
+                    receipt: wire_run_receipt(receipt),
+                })
             }
             crate::AgentdMethod::RunCancel {
                 run_id,
@@ -682,6 +766,75 @@ impl AgentdState {
                     }
                 };
                 AgentdPayload::AutomationEffectReconcile(snapshot)
+            }
+            crate::AgentdMethod::AutomationResumePonPacketV1 {
+                intent,
+                packet,
+                signed_grant,
+                command_id,
+            } => {
+                self.pon_packet_payload(
+                    crate::automation_effect_host::pon_packet::AgentdPonPacketExecutionV1 {
+                        intent: &intent,
+                        packet: &packet,
+                        signed_grant: &signed_grant,
+                        command_id: &command_id,
+                        deadline: effect_deadline.ok_or_else(|| {
+                            AgentdError::Protocol(
+                                "packet operation has no bounded owner deadline".to_string(),
+                            )
+                        })?,
+                    },
+                )
+                .await?
+            }
+            crate::AgentdMethod::AutomationObserveEffectChainV1 {
+                run_id,
+                step_id,
+                attempt,
+            } => {
+                require_automation_ready(
+                    lifecycle,
+                    app_server_ready,
+                    critical_stores_ready,
+                    revocation_ready,
+                    required_ports_ready,
+                    admission_open,
+                    fenced,
+                )?;
+                let Some(store) = automation.as_ref() else {
+                    return self.response_with_payload(
+                        request_id,
+                        current_generation,
+                        automation_unavailable(),
+                    );
+                };
+                let Some(host) = self.automation_effect_host() else {
+                    return self.response_with_payload(
+                        request_id,
+                        current_generation,
+                        automation_effect_unavailable(),
+                    );
+                };
+                let snapshot = host
+                    .observe_chain_v1(store, &run_id, &step_id, attempt, now_ms()?)
+                    .await?;
+                // Native status I/O may outlive a supervisor transition. Never
+                // publish its result after this control owner loses admission.
+                self.refresh_generation()?;
+                {
+                    let runtime = self.runtime.lock().map_err(poisoned_state)?;
+                    require_automation_ready(
+                        runtime.lifecycle,
+                        runtime.app_server_ready,
+                        runtime.critical_stores_ready,
+                        runtime.revocation_ready,
+                        runtime.required_ports_ready,
+                        runtime.admission_open,
+                        runtime.fenced,
+                    )?;
+                }
+                AgentdPayload::AutomationEffectChainV1(snapshot)
             }
             crate::AgentdMethod::AutomationList { limit } => {
                 require_automation_ready(
@@ -1072,31 +1225,6 @@ fn automation_effect_unavailable() -> AgentdPayload {
     }
 }
 
-fn effect_snapshot(
-    receipt: codex_hepta_automation::TaskFlowStepReceipt,
-) -> Result<crate::AutomationEffectSnapshot, AgentdError> {
-    let observation = match receipt.observation {
-        Some(TaskFlowStepObservation::Succeeded) => crate::AutomationEffectObservation::Succeeded,
-        Some(TaskFlowStepObservation::Failed) => crate::AutomationEffectObservation::Failed,
-        Some(TaskFlowStepObservation::Indeterminate) => {
-            crate::AutomationEffectObservation::Indeterminate
-        }
-        None => {
-            return Err(AgentdError::Protocol(
-                "automation effect receipt has no provider observation".to_string(),
-            ));
-        }
-    };
-    Ok(crate::AutomationEffectSnapshot {
-        run_id: receipt.run_id,
-        step_id: receipt.step_id,
-        attempt: receipt.attempt,
-        event_seq: receipt.event_seq,
-        receipt_digest: receipt.receipt_digest,
-        observation,
-    })
-}
-
 fn decode_effect_wire_hex(value: &str) -> Result<Vec<u8>, AgentdError> {
     if value.is_empty()
         || value.len() > crate::MAX_AUTOMATION_EFFECT_WIRE_BYTES.saturating_mul(2)
@@ -1251,6 +1379,20 @@ fn require_run_reconciliation_ready(
     }
 }
 
+fn require_pre_effect_compensation_ready(lifecycle: AgentLifecycle) -> Result<(), AgentdError> {
+    if matches!(
+        lifecycle,
+        AgentLifecycle::Running | AgentLifecycle::Draining
+    ) {
+        Ok(())
+    } else {
+        Err(AgentdError::Protocol(
+            "pre-effect compensation is unavailable outside a live Running/Draining generation"
+                .to_string(),
+        ))
+    }
+}
+
 fn require_current_run_identity(
     identity: &crate::AgentdIdentity,
     current_generation: u64,
@@ -1338,12 +1480,15 @@ fn wire_run_receipt(value: crate::RunReceipt) -> crate::AgentRunReceipt {
         phase: wire_run_phase(value.phase),
         context_digest: value.context_digest,
         compilation_receipt_digest: value.compilation_receipt_digest,
+        dispatch_binding_digest: value.dispatch_binding_digest,
+        pre_effect_abort_digest: value.pre_effect_abort_digest,
         authority_epoch: value.authority_epoch,
         generation: value.generation,
         fence_digest: value.fence_digest,
         deadline_ms: value.deadline_ms,
         cancel_reason: value.cancel_reason,
         cancel_ack_deadline_ms: value.cancel_ack_deadline_ms,
+        pre_effect_aborted: value.pre_effect_aborted,
         terminal_observed: value.terminal_observed,
         idempotent: value.idempotent,
     }
@@ -1355,6 +1500,9 @@ fn wire_cancellation_disposition(
     match value {
         crate::CancellationDisposition::CancelledBeforeDispatch => {
             crate::AgentCancellationDisposition::CancelledBeforeDispatch
+        }
+        crate::CancellationDisposition::CancelledBeforeEffect => {
+            crate::AgentCancellationDisposition::CancelledBeforeEffect
         }
         crate::CancellationDisposition::CancellingAfterDispatch => {
             crate::AgentCancellationDisposition::CancellingAfterDispatch

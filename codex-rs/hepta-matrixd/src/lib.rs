@@ -14,9 +14,13 @@
 /// Compatibility exports for the MatrixDurableStore-owned dispatch ledger.
 pub mod send_observer;
 
+/// Scoped ordinary App Server conversations through the same Agentd ingress.
+pub mod chat;
+
 mod config;
 mod control;
 mod final_use;
+mod remote_transport;
 mod runner;
 
 use std::collections::BTreeMap;
@@ -39,26 +43,16 @@ use codex_app_server_protocol::CommandExecutionApprovalDecision;
 use codex_app_server_protocol::CommandExecutionRequestApprovalResponse;
 use codex_app_server_protocol::FileChangeApprovalDecision;
 use codex_app_server_protocol::FileChangeRequestApprovalResponse;
-use codex_app_server_protocol::ProjectCreateParams;
-use codex_app_server_protocol::ProjectCreateResponse;
-use codex_app_server_protocol::ProjectRoot;
 use codex_app_server_protocol::QueuedSubmission;
 use codex_app_server_protocol::RequestId;
-use codex_app_server_protocol::SortDirection;
-use codex_app_server_protocol::ThreadHistoryMode;
-use codex_app_server_protocol::ThreadListCwdFilter;
-use codex_app_server_protocol::ThreadListParams;
-use codex_app_server_protocol::ThreadListResponse;
 use codex_app_server_protocol::ThreadQueueReconcileMode;
 use codex_app_server_protocol::ThreadQueueReconcileOutcome;
 use codex_app_server_protocol::ThreadQueueReconcileParams;
 use codex_app_server_protocol::ThreadQueueReconcileResponse;
 use codex_app_server_protocol::ThreadResumeParams;
 use codex_app_server_protocol::ThreadResumeResponse;
-use codex_app_server_protocol::ThreadSortKey;
 use codex_app_server_protocol::ThreadSource;
-use codex_app_server_protocol::ThreadStartParams;
-use codex_app_server_protocol::ThreadStartResponse;
+use codex_app_server_protocol::Turn;
 use codex_app_server_protocol::TurnInterruptParams;
 use codex_app_server_protocol::TurnInterruptResponse;
 use codex_app_server_protocol::UserInput;
@@ -112,6 +106,7 @@ pub use runtime::MatrixRuntimeRecovery;
 const BRIDGE_SCHEMA: &str = "hepta.matrix.bridge.v1";
 const BRIDGE_THREAD_SOURCE: &str = "hepta.matrix";
 const DEFAULT_PAGE_SIZE: u32 = 100;
+const PERSISTED_TURN_PAGE_SIZE: u32 = 100;
 const DEFAULT_COMMAND_CAPACITY: usize = 64;
 const DEFAULT_EVENT_CAPACITY: usize = 512;
 const MAX_RECONCILIATION_PAGES: usize = 1_024;
@@ -143,6 +138,13 @@ pub type BridgeFuture<'a, T> =
 /// types. Thread discovery preserves opaque pagination cursors; exact message
 /// admission is deliberately exposed only as one atomic reconcile RPC.
 pub trait MatrixAppServerTransport: Send + Sync {
+    /// Read full persisted turns without creating a queue entry or admission.
+    fn list_persisted_turns<'a>(
+        &'a self,
+        thread_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> BridgeFuture<'a, BridgePage<Turn>>;
+
     fn create_project(&self, request: BridgeProjectCreate) -> BridgeFuture<'_, BridgeProject>;
 
     fn list_threads(&self, request: BridgeThreadList)
@@ -704,6 +706,13 @@ pub struct ConnectedMatrixAppServer {
 pub async fn connect_via_agentd(
     args: MatrixAgentdConnectArgs,
 ) -> Result<ConnectedMatrixAppServer, MatrixBridgeError> {
+    connect_agent_session(args, "hepta-matrixd").await
+}
+
+async fn connect_agent_session(
+    args: MatrixAgentdConnectArgs,
+    client_name: &'static str,
+) -> Result<ConnectedMatrixAppServer, MatrixBridgeError> {
     if args.client_version.is_empty()
         || args.command_channel_capacity == 0
         || args.event_channel_capacity == 0
@@ -734,7 +743,7 @@ pub async fn connect_via_agentd(
     let client = RemoteAppServerClient::connect_with_bounded_events(
         RemoteAppServerConnectArgs {
             endpoint: RemoteAppServerEndpoint::UnixSocket { socket_path },
-            client_name: "hepta-matrixd".to_string(),
+            client_name: client_name.to_string(),
             client_version: args.client_version,
             experimental_api: true,
             mcp_server_openai_form_elicitation: false,
@@ -916,111 +925,6 @@ impl RemoteMatrixAppServerEvents {
 
     pub async fn shutdown(self) -> std::io::Result<()> {
         self.client.shutdown().await
-    }
-}
-
-impl MatrixAppServerTransport for RemoteMatrixAppServerTransport {
-    fn create_project(&self, request: BridgeProjectCreate) -> BridgeFuture<'_, BridgeProject> {
-        Box::pin(async move {
-            let response: ProjectCreateResponse = self
-                .request(ClientRequest::ProjectCreate {
-                    request_id: self.request_id(),
-                    params: ProjectCreateParams {
-                        name: request.name,
-                        roots: request
-                            .roots
-                            .into_iter()
-                            .map(|path| ProjectRoot { path })
-                            .collect(),
-                        metadata: Some(request.metadata),
-                        idempotency_key: request.idempotency_key,
-                    },
-                })
-                .await?;
-            Ok(BridgeProject {
-                id: response.project.id,
-                roots: response
-                    .project
-                    .roots
-                    .into_iter()
-                    .map(|root| root.path)
-                    .collect(),
-                metadata: response.project.metadata,
-            })
-        })
-    }
-
-    fn list_threads(
-        &self,
-        request: BridgeThreadList,
-    ) -> BridgeFuture<'_, BridgePage<BridgeThread>> {
-        Box::pin(async move {
-            let response: ThreadListResponse = self
-                .request(ClientRequest::ThreadList {
-                    request_id: self.request_id(),
-                    params: ThreadListParams {
-                        cursor: request.cursor,
-                        limit: Some(request.limit),
-                        sort_key: Some(ThreadSortKey::CreatedAt),
-                        sort_direction: Some(SortDirection::Asc),
-                        model_providers: None,
-                        source_kinds: None,
-                        archived: Some(false),
-                        section_id: None,
-                        project_id: Some(Some(request.project_id)),
-                        cwd: Some(ThreadListCwdFilter::One(
-                            request.cwd.as_path().to_string_lossy().into_owned(),
-                        )),
-                        use_state_db_only: false,
-                        search_term: None,
-                        parent_thread_id: None,
-                        ancestor_thread_id: None,
-                    },
-                })
-                .await?;
-            Ok(BridgePage {
-                data: response.data.into_iter().map(bridge_thread).collect(),
-                next_cursor: response.next_cursor,
-            })
-        })
-    }
-
-    fn start_thread(&self, request: BridgeThreadStart) -> BridgeFuture<'_, BridgeThread> {
-        Box::pin(async move {
-            let cwd = request.cwd.as_path().to_string_lossy().into_owned();
-            let response: ThreadStartResponse = self
-                .request(ClientRequest::ThreadStart {
-                    request_id: self.request_id(),
-                    params: ThreadStartParams {
-                        cwd: Some(cwd),
-                        runtime_workspace_roots: Some(vec![request.cwd]),
-                        ephemeral: Some(false),
-                        history_mode: Some(ThreadHistoryMode::Paginated),
-                        thread_source: Some(ThreadSource::Feature(
-                            BRIDGE_THREAD_SOURCE.to_string(),
-                        )),
-                        project_id: Some(request.project_id),
-                        ..Default::default()
-                    },
-                })
-                .await?;
-            Ok(bridge_thread(response.thread))
-        })
-    }
-
-    fn reconcile_queue(
-        &self,
-        request: BridgeQueueReconcile,
-    ) -> BridgeFuture<'_, BridgeQueueReconcileResponse> {
-        Box::pin(async move {
-            let response: ThreadQueueReconcileResponse = self
-                .request(ClientRequest::ThreadQueueReconcile {
-                    request_id: self.request_id(),
-                    params: bridge_queue_reconcile_params(request),
-                })
-                .await?;
-            bridge_queue_reconcile_response(response)
-        })
     }
 }
 

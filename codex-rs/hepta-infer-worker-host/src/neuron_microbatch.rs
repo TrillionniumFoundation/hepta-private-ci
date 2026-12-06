@@ -5,6 +5,12 @@
 //! grant, current NDU snapshot, and a synchronous revocation effect fence.
 //! Every receipt remains DENY_ALL and is not a deployment or promotion proof.
 
+mod weighted;
+
+pub use weighted::WeightedNeuronBatchBackendV1;
+pub use weighted::WeightedNeuronHeadBindingV1;
+pub use weighted::WeightedNeuronHeadModelsV1;
+
 use std::collections::BTreeSet;
 use std::fmt;
 use std::sync::Arc;

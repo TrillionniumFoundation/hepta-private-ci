@@ -17,8 +17,15 @@ use codex_hepta_types::StableId;
 
 mod cell_evidence;
 mod cell_head;
+mod cell_split;
+mod cell_state_codec;
+mod cell_state_migration_receipts;
 mod continuous_time;
+mod data_plane;
 mod deletion;
+mod diagonal_ssm_shadow;
+mod gated_journal_v3;
+mod gated_sparse_v3;
 mod hcsn_pen_phase;
 pub mod hcsn_shadow_readout;
 mod inference_control;
@@ -50,6 +57,22 @@ pub use cell_head::MAX_CELL_HEAD_INPUT_WIDTH_V1;
 pub use cell_head::MAX_CELL_HEAD_PARAMS_V1;
 pub use cell_head::MAX_CELL_HEAD_Q24_V1;
 pub use cell_head::canonical_cell_head_digest_v1;
+pub use cell_split::CellStateSplitChildV1;
+/// Explicit alias distinguishing the q24 vector payload from the semantic
+/// policy contract with the same name in `codex_hepta_types`.
+pub use cell_split::CellStateSplitChildV1 as NeuronCellStateSplitChildV1;
+pub use cell_split::CellStateSplitError;
+pub use cell_split::CellStateSplitPlanV1;
+pub use cell_split::CellStateSplitPlanV1 as NeuronCellStateSplitPlanV1;
+pub use cell_split::MAX_CELL_SPLIT_CHILDREN_V1;
+pub use cell_split::canonical_partition_digest_v1;
+pub use cell_state_codec::encode_cell_state_v1;
+pub use cell_state_migration_receipts::CellStateBatchReceiptV1;
+pub use cell_state_migration_receipts::CellStateCasReceiptV1;
+pub use cell_state_migration_receipts::CellStateMigrationErrorV1;
+pub use cell_state_migration_receipts::CellStateMigrationPhaseV1;
+pub use cell_state_migration_receipts::CellStateMigrationReceiptV1;
+pub use cell_state_migration_receipts::CellStateMigrationV1;
 pub use continuous_time::HcsnClockCheckpointV1;
 pub use continuous_time::HcsnClockIdentityV1;
 pub use continuous_time::HcsnIntegrationV1;
@@ -60,10 +83,45 @@ pub use continuous_time::commit_hcsn_batch_v1;
 pub use continuous_time::commit_hcsn_interval_v1;
 pub use continuous_time::plan_hcsn_batch_v1;
 pub use continuous_time::plan_hcsn_interval_v1;
+pub use data_plane::BatchReceiptV1;
+pub use data_plane::CompatibleModelIndexV1;
+pub use data_plane::DataPlaneError;
+pub use data_plane::FeatureSnapshotCacheV1;
+pub use data_plane::FeatureSnapshotIdentityV1;
+pub use data_plane::FeatureSnapshotLineageV1;
+pub use data_plane::FeatureSnapshotScopeV1;
+pub use data_plane::FeatureSnapshotV1;
+pub use data_plane::HeadExecutionOutputV1;
+pub use data_plane::HeadExecutionRequestV1;
+pub use data_plane::LightweightHeadV1;
+pub use data_plane::MAX_MICROBATCH_REQUESTS_V1;
+pub use data_plane::MicrobatchPlanV1;
+pub use data_plane::NEURON_WIRE_MAX_FEATURES_V1;
+pub use data_plane::NEURON_WIRE_MAX_OUTPUTS_V1;
+pub use data_plane::ReferenceBackendBatchV1;
+pub use data_plane::RetiredIdRegistryV1;
+pub use data_plane::WeightedModelBindingV1;
+pub use data_plane::WeightedModelOutputV1;
+pub use data_plane::plan_microbatch_v1;
 pub use deletion::DeletionRebuildError;
 pub use deletion::NeuronDeletionRebuildPlanV1;
 pub use deletion::NeuronDeletionRebuildReceiptV1;
 pub use deletion::validate_deletion_rebuild;
+pub use diagonal_ssm_shadow::DiagonalSsmCheckpointV1;
+pub use diagonal_ssm_shadow::DiagonalSsmConfigV1;
+pub use diagonal_ssm_shadow::DiagonalSsmErrorV1;
+pub use diagonal_ssm_shadow::DiagonalSsmReceiptV1;
+pub use diagonal_ssm_shadow::diagonal_ssm_tick_v1;
+pub use diagonal_ssm_shadow::replay_diagonal_ssm_v1;
+pub use gated_journal_v3::GatedJournalErrorV3;
+pub use gated_journal_v3::GatedSparseJournalV3;
+pub use gated_sparse_v3::GatedSparseCheckpointV3;
+pub use gated_sparse_v3::GatedSparseConfigV3;
+pub use gated_sparse_v3::GatedSparseErrorV3;
+pub use gated_sparse_v3::GatedSparseSignalReceiptV3;
+pub use gated_sparse_v3::TemporalGateV3;
+pub use gated_sparse_v3::gated_sparse_tick_v3;
+pub use gated_sparse_v3::replay_gated_sparse_v3;
 pub use hcsn_pen_phase::HcsnPenPhaseErrorV1;
 pub use hcsn_pen_phase::HcsnPenPhaseV1;
 pub use hcsn_pen_phase::HcsnPenPredictionV1;
@@ -357,3 +415,11 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cell_state_migration_boundary_tests.rs"]
+mod cell_state_migration_boundary_tests;
+
+#[cfg(test)]
+#[path = "cell_state_migration_tests.rs"]
+mod cell_state_migration_tests;

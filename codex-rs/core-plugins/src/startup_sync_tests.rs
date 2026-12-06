@@ -1301,6 +1301,114 @@ fn read_extracted_backup_archive_git_sha_rejects_path_traversal_ref() {
 }
 
 #[test]
+fn curated_plugins_zip_rejects_duplicate_files_without_overwriting() {
+    let output = tempdir().expect("create extraction root");
+    let mut writer = ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    let options = SimpleFileOptions::default().compression_method(CompressionMethod::Stored);
+    writer
+        .start_file("plugins/plugin.txt", options)
+        .expect("start first file");
+    writer.write_all(b"first").expect("write first file");
+    writer
+        .start_file("plugins/second.txt", options)
+        .expect("start second file");
+    writer.write_all(b"second").expect("write second file");
+    let mut bytes = writer.finish().expect("complete archive").into_inner();
+
+    // The current writer refuses duplicate names. Change both equal-length
+    // header names to construct the malformed archive accepted by older writers.
+    let original = b"plugins/second.txt";
+    let replacement = b"plugins/plugin.txt";
+    assert_eq!(original.len(), replacement.len());
+    let offsets: Vec<_> = bytes
+        .windows(original.len())
+        .enumerate()
+        .filter_map(|(offset, window)| (window == original).then_some(offset))
+        .collect();
+    assert_eq!(offsets.len(), 2, "local and central directory file names");
+    for offset in offsets {
+        bytes[offset..offset + original.len()].copy_from_slice(replacement);
+    }
+
+    let err = extract_zipball_to_dir(&bytes, output.path())
+        .expect_err("duplicate names must be refused before extraction");
+    assert!(err.contains("duplicate entry names"), "{err}");
+    assert_eq!(
+        std::fs::read_dir(output.path())
+            .expect("extraction root remains readable")
+            .count(),
+        0,
+        "duplicate preflight must leave the extraction root empty"
+    );
+}
+
+#[test]
+fn curated_plugins_zip_rejects_colliding_output_paths_without_overwriting() {
+    let output = tempdir().expect("create extraction root");
+    let mut writer = ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    let options = SimpleFileOptions::default().compression_method(CompressionMethod::Stored);
+    writer
+        .start_file("plugins/plugin.txt", options)
+        .expect("start first file");
+    writer.write_all(b"first").expect("write first file");
+    writer
+        .start_file("other-root/plugin.txt", options)
+        .expect("start distinct archive name with the same extracted path");
+    writer.write_all(b"second").expect("write second file");
+    let bytes = writer.finish().expect("complete archive").into_inner();
+    assert!(
+        !ZipArchive::new(std::io::Cursor::new(&bytes))
+            .expect("valid archive")
+            .has_duplicate_names()
+    );
+
+    let err = extract_zipball_to_dir(&bytes, output.path())
+        .expect_err("colliding output paths must not replace the first file");
+    assert!(
+        err.contains("failed to create curated plugins file"),
+        "{err}"
+    );
+    assert_eq!(
+        std::fs::read(output.path().join("plugin.txt")).expect("original bytes"),
+        b"first"
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn curated_plugins_zip_rejects_preexisting_symlink_target() {
+    let output = tempdir().expect("create extraction root");
+    let outside = output.path().join("outside.txt");
+    std::fs::write(&outside, b"keep original").expect("create outside target");
+    let destination = output.path().join("destination");
+    std::fs::create_dir_all(&destination).expect("create archive destination");
+    let link = destination.join("plugin.txt");
+    std::os::unix::fs::symlink(&outside, &link).expect("install preexisting symlink");
+
+    let mut writer = ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    writer
+        .start_file(
+            "plugins/plugin.txt",
+            SimpleFileOptions::default().compression_method(CompressionMethod::Stored),
+        )
+        .expect("start file");
+    writer.write_all(b"attacker").expect("write file");
+    let bytes = writer.finish().expect("complete archive").into_inner();
+
+    let err = extract_zipball_to_dir(&bytes, &destination)
+        .expect_err("archive must not follow an existing symlink");
+    assert!(err.contains("not a usable extraction path"), "{err}");
+    assert_eq!(
+        std::fs::read(&outside).expect("outside target intact"),
+        b"keep original"
+    );
+    assert_eq!(
+        std::fs::read_link(&link).expect("original symlink"),
+        outside
+    );
+}
+
+#[test]
 fn curated_archive_entry_types_must_match_files_and_directories() {
     assert!(supported_zip_entry_type(None, false));
     assert!(supported_zip_entry_type(Some(0o755), true));
@@ -1309,6 +1417,36 @@ fn curated_archive_entry_types_must_match_files_and_directories() {
     assert!(!supported_zip_entry_type(Some(0o040755), false));
     assert!(!supported_zip_entry_type(Some(0o100644), true));
     assert!(!supported_zip_entry_type(Some(0o010644), false));
+}
+
+#[test]
+fn curated_zip_path_traversal_diagnostic_omits_untrusted_entry_name() {
+    let cursor = std::io::Cursor::new(Vec::new());
+    let mut writer = ZipWriter::new(cursor);
+    writer
+        .start_file(
+            "../private-entry-name\nspoofed-diagnostic",
+            SimpleFileOptions::default().compression_method(CompressionMethod::Stored),
+        )
+        .expect("write path traversal entry");
+    writer
+        .write_all(b"untrusted")
+        .expect("write entry contents");
+    let bytes = writer.finish().expect("finish archive").into_inner();
+    let destination = tempdir().expect("staging directory");
+
+    let failure = extract_zipball_to_dir(&bytes, destination.path())
+        .expect_err("reject path traversal before extraction");
+    assert_eq!(
+        failure,
+        "curated plugins zip entry 0 escapes extraction root"
+    );
+    assert_eq!(
+        std::fs::read_dir(destination.path())
+            .expect("staging directory remains readable")
+            .count(),
+        0
+    );
 }
 
 #[test]
@@ -1327,7 +1465,7 @@ fn curated_zip_extraction_rejects_symlink_entries() {
 
     let failure =
         extract_zipball_to_dir(&bytes, destination.path()).expect_err("reject archived symlinks");
-    assert!(failure.contains("is a symlink"));
+    assert_eq!(failure, "curated plugins zip entry 0 is a symlink");
     assert!(std::fs::symlink_metadata(destination.path().join("link")).is_err());
 }
 

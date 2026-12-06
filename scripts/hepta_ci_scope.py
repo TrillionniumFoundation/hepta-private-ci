@@ -81,6 +81,24 @@ BAZEL_SENSITIVE_TESTS = frozenset(
     }
 )
 
+# These packages own PoN's executable, TaskFlow attempt, control RPC, signed
+# capability, and final-use boundaries. Shared/unknown build inputs also retain
+# the paired qualification through full_repo below.
+PON_PACKAGES = frozenset(
+    {
+        "hepta-agentd",
+        "hepta-agent-protocol",
+        "hepta-automation",
+        "hepta-fleet",
+        "hepta-authbus",
+        "hepta-contracts",
+        "hepta-types",
+        "hepta-control-plane",
+        "hepta-evidence",
+        "hepta-paths",
+    }
+)
+
 
 CANONICAL_DOC_GROUPS = {
     "docs/modules/MODULES.json": {"lifecycle"},
@@ -94,6 +112,9 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
     selected = set(GROUPS) if force_full else set()
     derived = force_full
     full_repo = force_full
+    pon_pair = force_full
+    runtime_codex = force_full
+    chat_owner = force_full
 
     for path in paths:
         parts = PurePosixPath(path).parts
@@ -105,6 +126,55 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
             or "\x00" in path
         ):
             raise ValueError(f"invalid repository path: {path!r}")
+
+        if (
+            path.startswith("qualification/learning-artifacts/")
+            or path.startswith("docs/modules/learning.artifacts/")
+            or path
+            in {
+                "scripts/hepta-learning-artifacts-qualification.py",
+                "scripts/hepta_learning_artifacts_qualification.py",
+                "scripts/hepta_learning_artifacts_claims.py",
+                "scripts/hepta-lane-e-closure.py",
+                "scripts/test_hepta_learning_artifacts_qualification.py",
+                "scripts/test_hepta_learning_artifacts_claims.py",
+                "scripts/test_hepta_learning_artifacts_ci.py",
+            }
+        ):
+            selected.add("learning")
+            derived = True
+            continue
+
+        if len(parts) > 2 and parts[0] == "codex-rs" and parts[1] in PON_PACKAGES:
+            pon_pair = True
+        if path in {
+            "scripts/hepta_pon_pair_ci.py",
+            "scripts/test_hepta_pon_pair_ci.py",
+        }:
+            pon_pair = True
+        runtime_codex |= (
+            path.startswith("docs/modules/runtime.codex/")
+            or path == "qualification/module-execution-dossiers/detail/runtime.codex.md"
+        )
+        if path.startswith(
+            (
+                "codex-rs/hepta-matrixd/",
+                "codex-rs/hepta-matrix-store/",
+                "codex-rs/hepta-agentd/",
+                "codex-rs/ext/queue/",
+                "codex-rs/app-server-client/",
+                "codex-rs/app-server-protocol/",
+                "codex-rs/core/",
+                "codex-rs/state/",
+                "codex-rs/protocol/",
+                "apps/hepta-ui-shared/",
+                "apps/hepta-control-ui/rust/",
+            )
+        ) or path in {
+            "scripts/hepta_chat_owner_ci.py",
+            "scripts/test_hepta_chat_owner_ci.py",
+        }:
+            chat_owner = True
 
         if path in DERIVED_ONLY_DOCS or path.startswith(
             "qualification/module-execution-dossiers/detail/"
@@ -203,6 +273,11 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
         "native": bool(selected),
         "derived": derived,
         "full_repo": full_repo,
+        "pon_pair": pon_pair or full_repo,
+        # Any native owner can reach the runtime through reverse/dev edges.
+        # Keep its source and deterministic-merge qualification conservative.
+        "runtime_codex": runtime_codex or bool(selected) or full_repo,
+        "chat_owner": chat_owner or full_repo,
     }
 
 

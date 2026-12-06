@@ -513,11 +513,15 @@ fn is_expected_managed_path(path: &Path, expected: &Path) -> bool {
     }
     #[cfg(target_os = "macos")]
     {
-        path.strip_prefix("/private/var")
-            .is_ok_and(|suffix| Path::new("/var").join(suffix) == expected)
-            || expected
-                .strip_prefix("/private/var")
-                .is_ok_and(|suffix| Path::new("/var").join(suffix) == path)
+        [("/private/var", "/var"), ("/private/tmp", "/tmp")]
+            .into_iter()
+            .any(|(canonical_prefix, alias_prefix)| {
+                path.strip_prefix(canonical_prefix)
+                    .is_ok_and(|suffix| Path::new(alias_prefix).join(suffix) == expected)
+                    || expected
+                        .strip_prefix(canonical_prefix)
+                        .is_ok_and(|suffix| Path::new(alias_prefix).join(suffix) == path)
+            })
     }
     #[cfg(windows)]
     {

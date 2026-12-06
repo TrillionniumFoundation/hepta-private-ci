@@ -1,4 +1,11 @@
 use super::*;
+
+#[path = "prompt_runtime_bridge_tests.rs"]
+mod bridge_tests;
+
+#[path = "prompt_runtime_output_tests.rs"]
+mod output_tests;
+
 use codex_hepta_prompt_optimizer::canonical::*;
 use codex_hepta_types::AuthorityPosture;
 
