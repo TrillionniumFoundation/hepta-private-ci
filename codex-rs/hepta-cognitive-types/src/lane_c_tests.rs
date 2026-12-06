@@ -270,3 +270,6 @@ fn prompt_snapshot_and_delivery_observation_reject_stale_semantics() {
         ))
     );
 }
+
+#[path = "lane_c_compaction_tests.rs"]
+mod compaction_contract_tests;
