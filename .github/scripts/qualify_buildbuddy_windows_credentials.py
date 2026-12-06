@@ -222,7 +222,6 @@ def main():
         RUNNER_OS="Windows",
         GITHUB_ACTIONS="true",
         GITHUB_EVENT_NAME="push",
-        HEPTA_BUILDBUDDY_WINDOWS_HELPER="true",
         PYTHONDONTWRITEBYTECODE="1",
     )
     peer = Peer()
@@ -416,6 +415,7 @@ def main():
         "credential_files": paths,
         "same_output_user_root": True,
         "batch_supplied_by_fixture": False,
+        "qualification_flag_present": "HEPTA_BUILDBUDDY_WINDOWS_HELPER" in environment,
         "credential_helper_cache_duration_override": False,
         "production_rpcs": False,
         "real_credentials_used": False,

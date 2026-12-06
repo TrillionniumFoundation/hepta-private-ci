@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Native Windows API transport candidate; explicit qualification opt-in only."""
+"""Native Windows API transport with protected files and bounded child lifetime."""
 
 from contextlib import contextmanager
 import json
@@ -11,7 +11,6 @@ import buildbuddy_api_credentials as api
 from buildbuddy_windows_security import WindowsSecurity
 
 
-QUALIFICATION_FLAG = "HEPTA_BUILDBUDDY_WINDOWS_HELPER"
 PYTHON_PATH = "HEPTA_BUILDBUDDY_PYTHON"
 
 
@@ -25,8 +24,8 @@ def helper_argument(arguments, environment, host):
 
 @contextmanager
 def credential_environment(arguments, environment, host):
-    if os.name != "nt" or environment.get(QUALIFICATION_FLAG) != "true":
-        raise ValueError("native Windows qualification opt-in is required")
+    if os.name != "nt":
+        raise ValueError("native Windows credential transport requires Windows")
     helper_argument(arguments, environment, host)
     key = api.validate_inputs(arguments, environment, host)
     child = {
@@ -52,9 +51,9 @@ def credential_environment(arguments, environment, host):
 
 
 def response(request, environment):
-    if environment.get(QUALIFICATION_FLAG) != "true" or any(
-        name.upper() in api.SECRET_KEYS for name in environment
-    ):
+    if os.name != "nt":
+        raise ValueError("native Windows credential transport requires Windows")
+    if any(name.upper() in api.SECRET_KEYS for name in environment):
         raise ValueError("credential values must not enter the Bazel environment")
     credentials = json.loads(
         WindowsSecurity().read_file(environment.get("HEPTA_RBE_CREDENTIAL_FILE", ""))

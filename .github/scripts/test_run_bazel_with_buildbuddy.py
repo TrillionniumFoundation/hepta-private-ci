@@ -15,6 +15,11 @@ def expected_api_transport(host: str, key: str) -> str:
     if os.name == "posix":
         helper = Path(__file__).resolve().with_name("buildbuddy_api_credentials.py")
         return f"--credential_helper={host}={helper}"
+    if os.name == "nt":
+        helper = (
+            Path(__file__).resolve().with_name("buildbuddy_windows_credentials.cmd")
+        )
+        return f"--credential_helper={host}={helper}"
     return f"--remote_header=x-buildbuddy-api-key={key}"
 
 

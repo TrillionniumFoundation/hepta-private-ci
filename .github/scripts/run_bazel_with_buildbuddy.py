@@ -42,10 +42,10 @@ REMOTE_REPO_CONTENTS_CACHE_STARTUP_OPTIONS = {
 }
 
 
-def uses_windows_credential_helper(env: Mapping[str, str]) -> bool:
-    # Keep the existing Windows transport until the native synthetic gate has
-    # qualified this candidate. No broad workflow sets this opt-in.
-    return os.name == "nt" and env.get("HEPTA_BUILDBUDDY_WINDOWS_HELPER") == "true"
+def uses_windows_credential_helper(_env: Mapping[str, str]) -> bool:
+    # Native ACL, lifecycle and real-Bazel TLS qualification precedes activation.
+    # The former qualification flag cannot downgrade credential isolation.
+    return os.name == "nt"
 
 
 def startup_args(args: Sequence[str], env: Mapping[str, str]) -> list[str]:

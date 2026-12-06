@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -18,32 +19,43 @@ import run_bazel_with_buildbuddy as wrapper
 
 
 class WindowsActivationGateTests(unittest.TestCase):
-    def test_existing_windows_authentication_is_unchanged_without_opt_in(self):
-        environment = {
-            "BUILDBUDDY_API_KEY": "synthetic-api-key",
-            "RUNNER_OS": "Windows",
-        }
-        with patch.object(wrapper.os, "name", "nt"):
-            command = wrapper.bazel_command("build", "//fixture", env=environment)
-            self.assertIn(
-                "--remote_header=x-buildbuddy-api-key=synthetic-api-key", command
-            )
-            self.assertNotIn("--batch", command)
-            self.assertFalse(wrapper.uses_windows_credential_helper(environment))
+    def test_windows_default_is_secure_without_opt_in_or_with_legacy_flag(self):
+        for flag in (None, "false", "true"):
+            environment = {
+                "BUILDBUDDY_API_KEY": "synthetic-api-key",
+                "RUNNER_OS": "Windows",
+            }
+            if flag is not None:
+                environment["HEPTA_BUILDBUDDY_WINDOWS_HELPER"] = flag
+            with (
+                self.subTest(flag=flag),
+                patch.object(wrapper, "os", SimpleNamespace(name="nt")),
+            ):
+                command = wrapper.bazel_command("build", "//fixture", env=environment)
+                self.assertFalse(any("synthetic-api-key" in arg for arg in command))
+                self.assertTrue(
+                    any(
+                        arg.endswith("buildbuddy_windows_credentials.cmd")
+                        for arg in command
+                    )
+                )
+                self.assertEqual(command.count("--batch"), 1)
+                self.assertTrue(wrapper.uses_windows_credential_helper(environment))
 
-    def test_qualification_requires_both_the_windows_host_and_explicit_flag(self):
+    def test_native_transport_selection_requires_the_windows_host(self):
         for platform, flag, expected in (
             ("posix", "true", False),
-            ("nt", "false", False),
+            ("posix", "false", False),
+            ("nt", "false", True),
             ("nt", "true", True),
         ):
             with (
                 self.subTest(platform=platform, flag=flag),
-                patch.object(wrapper.os, "name", platform),
+                patch.object(wrapper, "os", SimpleNamespace(name=platform)),
             ):
                 self.assertEqual(
                     wrapper.uses_windows_credential_helper(
-                        {windows.QUALIFICATION_FLAG: flag}
+                        {"HEPTA_BUILDBUDDY_WINDOWS_HELPER": flag}
                     ),
                     expected,
                 )
@@ -71,7 +83,6 @@ class NativeWindowsCredentialTests(unittest.TestCase):
         }
         self.environment.update(
             BUILDBUDDY_API_KEY="synthetic-windows-api-key",
-            HEPTA_BUILDBUDDY_WINDOWS_HELPER="true",
             PYTHONDONTWRITEBYTECODE="1",
         )
 
@@ -256,13 +267,8 @@ class NativeWindowsCredentialTests(unittest.TestCase):
             any("synthetic-windows-api-key" in argument for argument in command)
         )
 
-    def test_candidate_preserves_existing_abi_configs_targets_and_payloads(self):
+    def test_default_preserves_existing_abi_configs_targets_and_payloads(self):
         environment = {**self.environment, "RUNNER_OS": "Windows"}
-        legacy = {
-            name: value
-            for name, value in environment.items()
-            if name != windows.QUALIFICATION_FLAG
-        }
         for arguments in (
             [
                 "--output_user_root=C:\\cache space",
@@ -276,7 +282,12 @@ class NativeWindowsCredentialTests(unittest.TestCase):
             ["run", "//codex-rs/cli:codex", "--", "a&b", 'quoted"payload', "测试"],
         ):
             with self.subTest(arguments=arguments):
-                expected = wrapper.bazel_command(*arguments, env=legacy)
+                # Retain the pre-helper transport as a test-only comparison of
+                # ABI, targets and payloads; no environment flag enables it.
+                with patch.object(
+                    wrapper, "uses_windows_credential_helper", return_value=False
+                ):
+                    expected = wrapper.bazel_command(*arguments, env=environment)
                 actual = wrapper.bazel_command(*arguments, env=environment)
                 normalized = [
                     "--remote_header=x-buildbuddy-api-key=synthetic-windows-api-key"
@@ -296,11 +307,7 @@ class NativeWindowsCredentialTests(unittest.TestCase):
                     wrapper.bazel_command(*arguments, env=keyless),
                     wrapper.bazel_command(
                         *arguments,
-                        env={
-                            name: value
-                            for name, value in keyless.items()
-                            if name != windows.QUALIFICATION_FLAG
-                        },
+                        env={**keyless, "HEPTA_BUILDBUDDY_WINDOWS_HELPER": "false"},
                     ),
                 )
 
