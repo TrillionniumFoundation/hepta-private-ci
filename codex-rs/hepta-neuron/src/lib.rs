@@ -58,9 +58,21 @@ pub use cell_head::MAX_CELL_HEAD_PARAMS_V1;
 pub use cell_head::MAX_CELL_HEAD_Q24_V1;
 pub use cell_head::canonical_cell_head_digest_v1;
 pub use cell_split::CellStateSplitChildV1;
+/// Explicit alias distinguishing the q24 vector payload from the semantic
+/// policy contract with the same name in `codex_hepta_types`.
+pub use cell_split::CellStateSplitChildV1 as NeuronCellStateSplitChildV1;
+pub use cell_split::CellStateSplitError;
+pub use cell_split::CellStateSplitPlanV1;
+pub use cell_split::CellStateSplitPlanV1 as NeuronCellStateSplitPlanV1;
+pub use cell_split::MAX_CELL_SPLIT_CHILDREN_V1;
+pub use cell_split::canonical_partition_digest_v1;
 pub use cell_state_codec::encode_cell_state_v1;
 pub use cell_state_migration_receipts::CellStateBatchReceiptV1;
 pub use cell_state_migration_receipts::CellStateCasReceiptV1;
+pub use cell_state_migration_receipts::CellStateMigrationErrorV1;
+pub use cell_state_migration_receipts::CellStateMigrationPhaseV1;
+pub use cell_state_migration_receipts::CellStateMigrationReceiptV1;
+pub use cell_state_migration_receipts::CellStateMigrationV1;
 pub use continuous_time::HcsnClockCheckpointV1;
 pub use continuous_time::HcsnClockIdentityV1;
 pub use continuous_time::HcsnIntegrationV1;
@@ -403,3 +415,7 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cell_state_migration_tests.rs"]
+mod cell_state_migration_tests;
