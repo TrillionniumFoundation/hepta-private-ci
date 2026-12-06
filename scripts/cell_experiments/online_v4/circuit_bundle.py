@@ -563,6 +563,15 @@ def check_prediction(bundle, raw_prediction, visible_task, tokenizer=None):
         )
         output = node["output"]
         measured_output(output, cells[key], budget)
+        runtime = bundle["models"][key]["runtime"]
+        require(
+            output["input_tokens"] <= runtime["max_input_tokens"],
+            "retained Cell input token cap exceeded",
+        )
+        require(
+            output["output_tokens"] <= runtime["max_new_tokens"],
+            "retained Cell output token cap exceeded",
+        )
         require(
             output["message_protocol"] == chat_protocol.NATIVE
             and is_sha(output["rendered_input_sha256"])
@@ -575,8 +584,8 @@ def check_prediction(bundle, raw_prediction, visible_task, tokenizer=None):
                 type(token) is int and token >= 0
                 for token in output["input_ids"] + output["output_ids"]
             )
-            and output["max_new_tokens"]
-            == bundle["models"][key]["runtime"]["max_new_tokens"],
+            and type(output["max_new_tokens"]) is int
+            and output["max_new_tokens"] == runtime["max_new_tokens"],
             "retained encoded generation differs",
         )
         termination = chat_protocol.generation_termination(
