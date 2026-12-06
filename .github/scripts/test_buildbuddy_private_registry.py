@@ -33,6 +33,7 @@ class PrivateRegistryWrapperTests(unittest.TestCase):
             "buildbuddy_private_registry.py",
             "buildbuddy_registry_credential_helper.py",
             "run_bazel_with_buildbuddy.py",
+            "buildbuddy_api_credentials.py",
         ):
             shutil.copy2(SCRIPTS / name, self.scripts / name)
         self.git("init", "--quiet")
@@ -180,7 +181,9 @@ class PrivateRegistryWrapperTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 PRIVATE.validate(["test"], {**environment, key: value})
 
-    def test_other_workflow_scopes_retain_legacy_behavior_when_opt_in_is_absent(self):
+    def test_other_workflow_scopes_receive_only_api_transport_without_private_opt_in(
+        self,
+    ):
         for ref in (
             "refs/heads/ordinary-fixture",
             "refs/heads/hia-fixture",
@@ -196,8 +199,15 @@ class PrivateRegistryWrapperTests(unittest.TestCase):
                 "test", "--config=ci-linux", "//:probe", env=environment
             )
             self.assertIn("--config=buildbuddy-generic-rbe", command)
+            self.assertIn("--batch", command)
+            self.assertTrue(
+                any(arg.endswith("/buildbuddy_api_credentials.py") for arg in command)
+            )
             self.assertFalse(
-                any(arg.startswith("--credential_helper=") for arg in command)
+                any(
+                    arg.endswith("/buildbuddy_registry_credential_helper.py")
+                    for arg in command
+                )
             )
 
     def test_private_command_uses_scoped_helper_without_secret_argv(self):
@@ -205,6 +215,7 @@ class PrivateRegistryWrapperTests(unittest.TestCase):
             "test", "--config=ci-linux", "--", "//:probe", env=self.environment
         )
         self.assertIn("--config=buildbuddy-generic-rbe", command)
+        self.assertIn("--batch", command)
         self.assertTrue(
             any(
                 item.startswith("--credential_helper=remote.buildbuddy.io=")

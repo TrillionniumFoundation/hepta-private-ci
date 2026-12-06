@@ -24,7 +24,9 @@ SECRET_KEYS = (
 )
 
 
-def read_credentials(environment):
+def read_credentials(
+    environment, *, schema="hepta.buildbuddy.credentials.v1", fields=SECRET_KEYS
+):
     """Read an owned 0600 file inside an owned 0700 temporary directory.
 
     Bazel records its client environment in BEP and Java logs, so credential
@@ -61,8 +63,8 @@ def read_credentials(environment):
     credentials = json.loads(raw)
     if (
         not isinstance(credentials, dict)
-        or credentials.get("schema") != "hepta.buildbuddy.credentials.v1"
-        or set(credentials) - {"schema", *SECRET_KEYS}
+        or credentials.get("schema") != schema
+        or set(credentials) - {"schema", *fields}
     ):
         raise ValueError("credential file schema is invalid")
     return credentials

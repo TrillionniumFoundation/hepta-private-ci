@@ -11,6 +11,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 import buildbuddy_private_registry as private_registry
+import buildbuddy_api_credentials as api_credentials
 
 
 OPENAI_REPOSITORY = "openai/codex"
@@ -55,6 +56,8 @@ def startup_args(args: Sequence[str], env: Mapping[str, str]) -> list[str]:
     )
     configured_startup_args = args[:command_idx]
     injected_args = []
+    if os.name == "posix" and env.get("BUILDBUDDY_API_KEY"):
+        injected_args.extend(api_credentials.batch_startup_args(args))
 
     output_user_root = env.get("BAZEL_OUTPUT_USER_ROOT")
     if output_user_root and not any(
@@ -283,6 +286,13 @@ def bazel_args_with_remote_config(
         remote_args = [f"--config={config}"]
         if private_registry.enabled(env):
             remote_args.append(private_registry.helper_argument(args, env))
+        elif os.name == "posix":
+            host = (
+                "openai.buildbuddy.io"
+                if uses_openai_host(env)
+                else "remote.buildbuddy.io"
+            )
+            remote_args.append(api_credentials.helper_argument(args, env, host))
         else:
             remote_args.append(
                 f"--remote_header=x-buildbuddy-api-key={env['BUILDBUDDY_API_KEY']}"
@@ -420,6 +430,26 @@ def main() -> None:
             f"Using {host_description} BuildBuddy configuration: {config}.",
             file=sys.stderr,
         )
+
+    if config is not None and os.name == "posix":
+        host = (
+            "openai.buildbuddy.io"
+            if uses_openai_host(os.environ)
+            else "remote.buildbuddy.io"
+        )
+        try:
+            with api_credentials.credential_environment(
+                args, os.environ, host
+            ) as environment:
+                with windows_target_patterns(bazel_command(*args), environment) as (
+                    command,
+                    _,
+                ):
+                    status = private_registry.run_bazel(command, environment)
+        except (OSError, ValueError, subprocess.SubprocessError):
+            print("BuildBuddy credential request refused.", file=sys.stderr)
+            raise SystemExit(1) from None
+        raise SystemExit(status)
 
     with windows_target_patterns(bazel_command(*args), os.environ) as (
         command,

@@ -11,6 +11,13 @@ from tempfile import TemporaryDirectory
 import run_bazel_with_buildbuddy
 
 
+def expected_api_transport(host: str, key: str) -> str:
+    if os.name == "posix":
+        helper = Path(__file__).resolve().with_name("buildbuddy_api_credentials.py")
+        return f"--credential_helper={host}={helper}"
+    return f"--remote_header=x-buildbuddy-api-key={key}"
+
+
 class RunBazelWithBuildBuddyTest(unittest.TestCase):
     def test_raw_target_patterns_still_reject_embedded_and_trailing_line_breaks(
         self,
@@ -109,7 +116,7 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                         [
                             "test",
                             "--config=buildbuddy-generic",
-                            "--remote_header=x-buildbuddy-api-key=token",
+                            expected_api_transport("remote.buildbuddy.io", "token"),
                             f"--config={config}",
                             *platform_args,
                             *args[2:],
@@ -157,7 +164,7 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                 [
                     "build",
                     "--config=buildbuddy-openai-rbe",
-                    "--remote_header=x-buildbuddy-api-key=token",
+                    expected_api_transport("openai.buildbuddy.io", "token"),
                     "--config=ci-linux",
                     "--",
                     "//codex-rs/cli:codex",
@@ -175,7 +182,7 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             [
                 "build",
                 "--config=buildbuddy-generic-rbe",
-                "--remote_header=x-buildbuddy-api-key=fork-token",
+                expected_api_transport("remote.buildbuddy.io", "fork-token"),
                 "--config=ci-windows-cross",
                 "//codex-rs/cli:codex",
             ],
@@ -200,7 +207,7 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                     [
                         command,
                         "--config=buildbuddy-generic-rbe",
-                        "--remote_header=x-buildbuddy-api-key=fork-token",
+                        expected_api_transport("remote.buildbuddy.io", "fork-token"),
                         "--config=ci-windows-cross",
                         "--output=label",
                         expression,

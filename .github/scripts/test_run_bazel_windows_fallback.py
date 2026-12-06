@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 import run_bazel_with_buildbuddy as wrapper
+from test_run_bazel_with_buildbuddy import expected_api_transport
 
 
 class WindowsLocalFallbackTest(unittest.TestCase):
@@ -283,7 +284,7 @@ class WindowsLocalFallbackTest(unittest.TestCase):
             [
                 "build",
                 "--config=buildbuddy-generic-rbe",
-                "--remote_header=x-buildbuddy-api-key=fork-token",
+                expected_api_transport("remote.buildbuddy.io", "fork-token"),
                 "--config=ci-windows-cross",
                 "//codex-rs/cli:codex",
             ],
