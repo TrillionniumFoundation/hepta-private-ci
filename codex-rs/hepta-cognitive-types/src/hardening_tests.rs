@@ -242,3 +242,6 @@ fn selector_context_resolves_ast_gui_and_rfc6901_paths() {
     };
     assert!(context.validate_span(&missing).is_err());
 }
+
+#[path = "write_receipt_binding_tests.rs"]
+mod write_receipt_binding_tests;

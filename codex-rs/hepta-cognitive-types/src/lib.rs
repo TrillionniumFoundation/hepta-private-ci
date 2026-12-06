@@ -261,5 +261,9 @@ mod contract_tests;
 mod hardening_tests;
 
 #[cfg(test)]
+#[path = "consumer_tests.rs"]
+mod consumer_tests;
+
+#[cfg(test)]
 #[path = "contract_compatibility_tests.rs"]
 mod contract_compatibility_tests;
