@@ -1,6 +1,8 @@
+mod acceptance_time;
 #[cfg(unix)]
 mod cell_split_effect_contracts;
 mod cell_split_execution_owner;
+mod cell_split_execution_port;
 mod cell_split_production_contract;
 mod cell_split_production_runtime;
 mod cell_split_production_steps;
@@ -24,9 +26,10 @@ mod trust;
 
 use serde::Deserialize;
 use serde::Serialize;
-use std::path::Path;
 use thiserror::Error;
 
+use acceptance_time::advance_time_watermark;
+use acceptance_time::validate_time_window;
 use ceremony::ValidatedRoots;
 use ceremony::nonce_shape;
 use ceremony::path_present;
@@ -39,7 +42,6 @@ use durable::lock_existing_sidecar;
 use durable::lock_sidecar;
 use durable::secure_read;
 use durable::sha256;
-use durable::write_private_atomic_replace;
 use durable::write_private_new;
 use evidence::EvidenceBinding;
 use evidence::load_evidence;
@@ -68,6 +70,7 @@ pub use cell_split_execution_owner::CellSplitExecutionStepV1;
 pub use cell_split_execution_owner::cell_split_execution_receipt_digest_v1;
 pub use cell_split_execution_owner::cell_split_execution_signing_payload_v1;
 pub use cell_split_execution_owner::verify_cell_split_cns_step_receipt_v1;
+pub use cell_split_execution_port::CellSplitExecutionPortV1;
 pub use cell_split_production_runtime::ArtifactCasRegistryPacketV1;
 pub use cell_split_production_runtime::ArtifactOwnerHandleV1;
 pub use cell_split_production_runtime::BaselinePacketV1;
@@ -424,21 +427,6 @@ fn validate_challenge(
     Ok(())
 }
 
-fn validate_time_window(
-    challenge: &AcceptanceChallenge,
-    trusted_now: u64,
-) -> Result<(), AcceptanceError> {
-    if trusted_now < challenge.not_before_unix_seconds
-        || trusted_now < challenge.issued_at_unix_seconds
-        || trusted_now >= challenge.expires_at_unix_seconds
-    {
-        return Err(invalid(
-            "trusted host time is outside the signed validity window",
-        ));
-    }
-    Ok(())
-}
-
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct TimeWatermark {
@@ -446,41 +434,6 @@ struct TimeWatermark {
     schema: String,
     schema_version: u32,
     trust_policy_sha256: String,
-}
-
-fn advance_time_watermark(
-    sidecar: &Path,
-    observed: u64,
-    trust_policy_sha256: &str,
-) -> Result<(), AcceptanceError> {
-    let path = sidecar.join(WATERMARK_FILE);
-    if path_present(&path)? {
-        let (stored, _) = read_canonical::<TimeWatermark>(&path, "trusted-time watermark")?;
-        if stored.schema != WATERMARK_SCHEMA
-            || stored.schema_version != 1
-            || stored.trust_policy_sha256 != trust_policy_sha256
-        {
-            return Err(invalid(
-                "trusted-time watermark has a different policy scope",
-            ));
-        }
-        if observed < stored.last_observed_unix_seconds {
-            return Err(invalid(
-                "trusted host clock moved behind its durable watermark",
-            ));
-        }
-    }
-    let watermark = TimeWatermark {
-        last_observed_unix_seconds: observed,
-        schema: WATERMARK_SCHEMA.to_string(),
-        schema_version: 1,
-        trust_policy_sha256: trust_policy_sha256.to_string(),
-    };
-    let temporary = sidecar.join(format!(
-        ".operator-acceptance-watermark-{}.tmp",
-        random_hex::<16>()?
-    ));
-    write_private_atomic_replace(&path, &temporary, &canonical_json(&watermark)?)
 }
 
 fn invalid(message: impl Into<String>) -> AcceptanceError {
