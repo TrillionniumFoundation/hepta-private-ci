@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.integer-stat-relation-execution-receipt.v1",
+  "preexecution_remote_commit": "83055adae73ca513b430b113e72bbc574bcbbc4a",
+  "preexecution_remote_tree": "4d36f361ade0c2fbcc70e6de02e14f5c839ef235",
+  "local_source_commit": "8fb921e85a333a1f63b2bcd7abbd349971a0aa50",
+  "local_proof_commit": "4a3bbda5bb090a3c4b1ca9c2ddf787051216d874",
+  "freeze_sha256": "abd1ce4c7ace3661b57c2cda44f173f3f82fbba34417ebfad6d7406e99eb4ec7",
+  "command": [
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "OPENBLAS_NUM_THREADS=1",
+    "OMP_NUM_THREADS=1",
+    "MKL_NUM_THREADS=1",
+    "timeout",
+    "120s",
+    "python",
+    "qualification/deepafl_integer_relation_20261206_f0372/run.py",
+    "--output",
+    "qualification/deepafl_integer_relation_20261206_f0372/results_v1"
+  ],
+  "executions": 1,
+  "outcome_dependent_redraws": 0,
+  "learner_refits": 0,
+  "feature_recomputations": 0,
+  "execution": {
+    "cpu_seconds_after_imports": 2.9271508689999997,
+    "exit_code": 0,
+    "status": "completed",
+    "wall_seconds_after_imports": 3.106985184000223
+  },
+  "observations": 78,
+  "measured_observations": 72,
+  "warmups": 6,
+  "controls": 17,
+  "all_pass": true,
+  "source_hashes_unchanged": true,
+  "batch_commitment": "cee662b9bfb43f8315e190d26cb26a48d4bd30390db73e078dafc3558e2b00d0",
+  "challenge_sha256": {
+    "crt_challenge.json": "af8efd1a5fc987a312cb99a2644cc3dc20ab2e757ae5322d403fc3c241cd2bbc",
+    "integer_challenge.json": "ba5b1a149fb4be882e2b24a2e5f6469df8f896678444b31522c22b04e1163dc4"
+  },
+  "scope": "Same fixed270-row exact claim, bounded complete verifiers; no full1077-row certificate, training-speed, privacy, source-auth or production claim."
+}
