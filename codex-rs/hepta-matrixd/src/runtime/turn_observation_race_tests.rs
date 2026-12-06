@@ -128,7 +128,15 @@ async fn concurrent_live_and_recovered_final_share_one_exact_revision() -> anyho
         outbox.iter().map(|entry| entry.kind).collect::<Vec<_>>(),
         vec![OutboxKind::Final, OutboxKind::Terminal]
     );
-    assert_eq!(outbox[0].revision, 1);
+    let logical_id = outbox_id(
+        &agent_id(),
+        &room_id(),
+        "thread-matrix-room",
+        "turn-1",
+        "agent-message-1",
+        "agent_message",
+    );
+    assert_eq!(outbox[0].stable_txn_id, transaction_id(&logical_id, 1)?);
     assert_eq!(
         runtime.store().inbox(&id).await?.expect("inbox").state,
         InboxState::Processed
@@ -224,6 +232,63 @@ async fn redaction_quarantine_during_history_read_cannot_project_or_complete() -
             .await?
     );
     assert_eq!(bridge.inner.admissions(), 1);
+    runtime.store().close().await;
+    Ok(())
+}
+
+#[tokio::test]
+async fn live_terminal_finishes_a_checkpointed_scan_without_replay_after_reopen()
+-> anyhow::Result<()> {
+    let temp = TempDir::new()?;
+    let layout = layout(&temp, &agent_id());
+    let fake = FakeRuntimeBridge::new(agent_id());
+    let runtime = MatrixRuntime::new(open_bound_store(&layout).await?, fake.clone());
+    let id = event_id("$live-finishes-scan");
+    queue_event(&runtime, &fake, &id, "turn-1").await?;
+    fake.set_persisted_turns(
+        (0..101)
+            .map(|index| {
+                persisted_turn(
+                    &format!("foreign-{index}"),
+                    TurnStatus::Completed,
+                    Vec::new(),
+                )
+            })
+            .collect(),
+    );
+    let MatrixDispatchOutcome::Admitted { dispatch } = runtime.process_event(&id, 30).await? else {
+        panic!("history must retain the admitted turn")
+    };
+    assert_eq!(
+        runtime.store().turn_recovery_cursor(&dispatch).await?,
+        Some("100".to_string())
+    );
+    runtime
+        .project_app_server_event(&final_event("durable final"), 40)
+        .await?;
+    assert!(matches!(
+        runtime
+            .project_app_server_event(&completed_event(), 41)
+            .await?,
+        MatrixEventProjection::TurnCompleted { .. }
+    ));
+    let before = runtime.store().pending_outbox(10).await?;
+    runtime.store().close().await;
+    drop(runtime);
+    let runtime = MatrixRuntime::new(
+        MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?,
+        fake.clone(),
+    );
+    assert!(runtime.recover_pending(10, 50).await?.outcomes.is_empty());
+    runtime
+        .project_app_server_event(&completed_event(), 51)
+        .await?;
+    runtime
+        .project_app_server_event(&final_event("durable final"), 52)
+        .await?;
+    assert_eq!(runtime.store().pending_outbox(10).await?, before);
+    assert_eq!(before.len(), 2);
+    assert_eq!(fake.admissions(), 1);
     runtime.store().close().await;
     Ok(())
 }

@@ -8,6 +8,7 @@ use crate::InboxDispatchRecord;
 use crate::InboxDispatchState;
 use crate::MatrixDurableError;
 use crate::MatrixDurableStore;
+use crate::MatrixEventId;
 
 impl MatrixDurableStore {
     /// Read observation progress for this exact, current admitted dispatch.
@@ -97,11 +98,7 @@ impl MatrixDurableStore {
                 .map_err(|_| MatrixDurableError::Unavailable)?;
             }
             None => {
-                sqlx::query("DELETE FROM matrix_turn_recovery WHERE event_id = ?")
-                    .bind(dispatch.event_id.as_str())
-                    .execute(&mut *tx)
-                    .await
-                    .map_err(|_| MatrixDurableError::Unavailable)?;
+                clear_turn_recovery_tx(&mut tx, &dispatch.event_id).await?;
             }
         }
         tx.commit()
@@ -148,6 +145,18 @@ impl MatrixDurableStore {
         }
         Ok(())
     }
+}
+
+pub(crate) async fn clear_turn_recovery_tx(
+    tx: &mut Transaction<'_, Sqlite>,
+    event_id: &MatrixEventId,
+) -> Result<(), MatrixDurableError> {
+    sqlx::query("DELETE FROM matrix_turn_recovery WHERE event_id = ?")
+        .bind(event_id.as_str())
+        .execute(&mut **tx)
+        .await
+        .map_err(|_| MatrixDurableError::Unavailable)?;
+    Ok(())
 }
 
 struct RecoveryCursor {
