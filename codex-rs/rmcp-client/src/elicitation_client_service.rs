@@ -5,6 +5,7 @@ use rmcp::model::ClientConfig;
 use rmcp::model::ClientResult;
 use rmcp::model::CustomRequest;
 use rmcp::model::CustomResult;
+use rmcp::model::ElicitRequestParams;
 use rmcp::model::ElicitResult;
 use rmcp::model::ElicitationAction;
 use rmcp::model::MetaObject;
@@ -78,10 +79,41 @@ impl ElicitationClientService {
     ) -> Result<ElicitationResponse, rmcp::ErrorData> {
         let RequestContext { id, meta, .. } = context;
         let request = restore_context_meta(request, meta);
+        let mut defaults = Map::new();
+        if let Elicitation::Mcp(ElicitRequestParams::FormElicitationParams {
+            requested_schema,
+            ..
+        }) = &request
+        {
+            for (name, definition) in &requested_schema.properties {
+                // Serialize each already-decoded definition without converting
+                // integer defaults through floating point or coercing values.
+                let definition = serde_json::to_value(definition).map_err(|err| {
+                    rmcp::ErrorData::internal_error(err.to_string(), /*data*/ None)
+                })?;
+                if let Some(default) = definition.get("default") {
+                    defaults.insert(name.clone(), default.clone());
+                }
+            }
+        }
         let _pause = self.pause_state.enter();
-        (self.send_elicitation)(id, request)
+        let mut response = (self.send_elicitation)(id, request)
             .await
-            .map_err(|err| rmcp::ErrorData::internal_error(err.to_string(), None))
+            .map_err(|err| rmcp::ErrorData::internal_error(err.to_string(), None))?;
+        // The existing callback must first review the unchanged form and
+        // explicitly accept it. Present fields, including null/false/zero,
+        // remain the caller's choice; other actions and modes stay untouched.
+        if response.action == ElicitationAction::Accept && !defaults.is_empty() {
+            let content = response
+                .content
+                .get_or_insert_with(|| Value::Object(Map::new()));
+            if let Value::Object(content) = content {
+                for (name, default) in defaults {
+                    content.entry(name).or_insert(default);
+                }
+            }
+        }
+        Ok(response)
     }
 }
 
