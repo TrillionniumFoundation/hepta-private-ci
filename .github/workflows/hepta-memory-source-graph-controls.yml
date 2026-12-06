@@ -11,8 +11,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: hepta-memory-source-graph-${{ github.event.pull_request.head.sha || github.sha }}
-  cancel-in-progress: false
+  group: hepta-memory-source-graph-controls-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   actual-original-source:
     runs-on: ubuntu-24.04
