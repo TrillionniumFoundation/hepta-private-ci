@@ -1,0 +1,1506 @@
+[
+  {
+    "all_equivalence_checks_pass": true,
+    "case": {
+      "c": 10,
+      "d": 32,
+      "gamma": 100.0,
+      "lambda": 10.0,
+      "r": 24,
+      "seed": 17
+    },
+    "correct_of_360": {
+      "dense_cholesky": 314,
+      "dense_lu": 314,
+      "reduced_cholesky": 314,
+      "reduced_lu": 314
+    },
+    "cpu_seconds": {
+      "contrasts": {
+        "combined_change_from_dense_lu": {
+          "median_paired_ratio": 1.011263565704374,
+          "ratio_of_medians": 1.0169134602811525
+        },
+        "head_effect_with_dense": {
+          "median_paired_ratio": 0.9785675175470622,
+          "ratio_of_medians": 0.9746999525050773
+        },
+        "head_effect_with_reduced": {
+          "median_paired_ratio": 0.979404296858206,
+          "ratio_of_medians": 0.983134234330549
+        },
+        "rank_effect_with_cholesky": {
+          "median_paired_ratio": 1.0386389608575755,
+          "ratio_of_medians": 1.0433092334390517
+        },
+        "rank_effect_with_lu": {
+          "median_paired_ratio": 1.0263640829619791,
+          "ratio_of_medians": 1.0343587119348
+        }
+      },
+      "medians": {
+        "dense_cholesky": 0.0035109024999999683,
+        "dense_lu": 0.0034220764999999265,
+        "reduced_cholesky": 0.0033651600000002,
+        "reduced_lu": 0.003308403999999987
+      },
+      "phase_medians": {
+        "dense_cholesky": {
+          "feature_addition": 4.219850000009018e-05,
+          "initial_features": 0.0006066435000000592,
+          "residual_features": 0.0008336474999999233,
+          "residual_solve_and_increment": 0.0010118654999999865,
+          "ridge_cholesky_factor": 0.00012049449999995687,
+          "ridge_common_validation_gram_cross": 0.0004927654999997699,
+          "ridge_total": 0.0008674400000003857,
+          "ridge_triangular_backward": 5.284350000001048e-05,
+          "ridge_triangular_forward": 7.38329999998566e-05
+        },
+        "dense_lu": {
+          "feature_addition": 4.106100000011992e-05,
+          "initial_features": 0.0006188155000002027,
+          "residual_features": 0.0008323894999999748,
+          "residual_solve_and_increment": 0.0010126464999999918,
+          "ridge_common_validation_gram_cross": 0.000469723000000144,
+          "ridge_lu_factor": 8.731299999986675e-05,
+          "ridge_lu_solve": 7.29570000004287e-05,
+          "ridge_total": 0.0007454680000000824
+        },
+        "reduced_cholesky": {
+          "feature_addition": 4.1536500000383114e-05,
+          "initial_features": 0.0006187250000000422,
+          "residual_features": 0.0008516960000002349,
+          "residual_solve_and_increment": 0.0008936344999999069,
+          "ridge_cholesky_factor": 0.00010417600000045546,
+          "ridge_common_validation_gram_cross": 0.0005020929999997037,
+          "ridge_total": 0.0008313335000000865,
+          "ridge_triangular_backward": 5.105100000002416e-05,
+          "ridge_triangular_forward": 8.328100000021266e-05
+        },
+        "reduced_lu": {
+          "feature_addition": 4.0315000000124e-05,
+          "initial_features": 0.000616917499999925,
+          "residual_features": 0.0008621650000002479,
+          "residual_solve_and_increment": 0.0009069040000000417,
+          "ridge_common_validation_gram_cross": 0.0004946824999998434,
+          "ridge_lu_factor": 0.00011936299999981692,
+          "ridge_lu_solve": 7.300150000011385e-05,
+          "ridge_total": 0.0007774735000001254
+        }
+      }
+    },
+    "failures": [],
+    "map_recipe": {
+      "decoder": "run.py:maps_for",
+      "generator": "numpy.default_rng.PCG64",
+      "map_hashes": [
+        "e507ccc8ad9d7774bc41b6f08938f871d1e243dd32181dbbc96833115afe3a3c",
+        "9e6a4733de1ed961caa5d05aca0c577f0c9809cc8c3ecab57a5161f211276b12",
+        "7df4dcc86ccfad5a25f11eabbec59ceb8dc18d578226c720722f11717a943ad8"
+      ],
+      "numpy_version": "2.3.5",
+      "seed": 17
+    },
+    "measured_blocks": 8,
+    "name": "seed17_d32_r24",
+    "primary_checkpoint_sha256": "2f29a8c922950ff1664e18face83733593bf0fc2516dc5bfd6dfef86f38f751a",
+    "primary_reference_hashes": {
+      "head": "5b16c8c3d4fc0ca0acdaea9f886d02654bc238aa8ce9d64716df028000379729",
+      "omega": [
+        "e1c4422947a08384a2d97a9012f047bb60637f2e02ba2c4aa3e20560a379edfc",
+        "2ddc4742e827d2e7e1222378051189daca42552acc7299dc0f43cee8989e5848"
+      ],
+      "training_hidden": "97d160423567b6ce0ce63e206a414f4edfd4084397dd028e05f8567e670b4c7b"
+    },
+    "wall_seconds": {
+      "contrasts": {
+        "combined_change_from_dense_lu": {
+          "median_paired_ratio": 1.01138904882832,
+          "ratio_of_medians": 1.0169115353704283
+        },
+        "head_effect_with_dense": {
+          "median_paired_ratio": 0.978456939110994,
+          "ratio_of_medians": 0.9746777295391302
+        },
+        "head_effect_with_reduced": {
+          "median_paired_ratio": 0.9794194093887838,
+          "ratio_of_medians": 0.983161558099905
+        },
+        "rank_effect_with_cholesky": {
+          "median_paired_ratio": 1.038679696481156,
+          "ratio_of_medians": 1.0433310463051908
+        },
+        "rank_effect_with_lu": {
+          "median_paired_ratio": 1.0405244849588158,
+          "ratio_of_medians": 1.0343280074291654
+        }
+      },
+      "medians": {
+        "dense_cholesky": 0.003511375499783753,
+        "dense_lu": 0.003422459499688557,
+        "reduced_cholesky": 0.0033655430001999775,
+        "reduced_lu": 0.003308872499928839
+      },
+      "phase_medians": {
+        "dense_cholesky": {
+          "feature_addition": 4.180749965598807e-05,
+          "initial_features": 0.0006064179997338215,
+          "residual_features": 0.0008330609994118277,
+          "residual_solve_and_increment": 0.0010098065004058299,
+          "ridge_cholesky_factor": 0.00011951850001423736,
+          "ridge_common_validation_gram_cross": 0.0004914529995403427,
+          "ridge_total": 0.0008674899995639862,
+          "ridge_triangular_backward": 5.266250036584097e-05,
+          "ridge_triangular_forward": 7.364750035776524e-05
+        },
+        "dense_lu": {
+          "feature_addition": 4.054549981447053e-05,
+          "initial_features": 0.0006189410000843054,
+          "residual_features": 0.0008318489999510348,
+          "residual_solve_and_increment": 0.0010107840003001911,
+          "ridge_common_validation_gram_cross": 0.00046865049944244674,
+          "ridge_lu_factor": 8.662299978823285e-05,
+          "ridge_lu_solve": 7.276999986061128e-05,
+          "ridge_total": 0.000745827500395535
+        },
+        "reduced_cholesky": {
+          "feature_addition": 4.119200002605794e-05,
+          "initial_features": 0.0006184304997987056,
+          "residual_features": 0.0008508695000273292,
+          "residual_solve_and_increment": 0.0008918104999793286,
+          "ridge_cholesky_factor": 0.00010326800020266091,
+          "ridge_common_validation_gram_cross": 0.0005004595004720613,
+          "ridge_total": 0.0008314235001307679,
+          "ridge_triangular_backward": 5.096449967822991e-05,
+          "ridge_triangular_forward": 8.299499995700899e-05
+        },
+        "reduced_lu": {
+          "feature_addition": 3.976949983552913e-05,
+          "initial_features": 0.0006167975002426829,
+          "residual_features": 0.0008614450002824015,
+          "residual_solve_and_increment": 0.0009049854998011142,
+          "ridge_common_validation_gram_cross": 0.0004933364994030853,
+          "ridge_lu_factor": 0.00011844699974972173,
+          "ridge_lu_solve": 7.286549998752889e-05,
+          "ridge_total": 0.0007775270000820456
+        }
+      }
+    }
+  },
+  {
+    "all_equivalence_checks_pass": true,
+    "case": {
+      "c": 10,
+      "d": 32,
+      "gamma": 1.0,
+      "lambda": 10.0,
+      "r": 24,
+      "seed": 43
+    },
+    "correct_of_360": {
+      "dense_cholesky": 325,
+      "dense_lu": 325,
+      "reduced_cholesky": 325,
+      "reduced_lu": 325
+    },
+    "cpu_seconds": {
+      "contrasts": {
+        "combined_change_from_dense_lu": {
+          "median_paired_ratio": 0.993828011445922,
+          "ratio_of_medians": 1.0101314505481669
+        },
+        "head_effect_with_dense": {
+          "median_paired_ratio": 0.9715184161337957,
+          "ratio_of_medians": 0.9684821646495513
+        },
+        "head_effect_with_reduced": {
+          "median_paired_ratio": 0.9751380276914061,
+          "ratio_of_medians": 0.9776224934466103
+        },
+        "rank_effect_with_cholesky": {
+          "median_paired_ratio": 1.0173276828897833,
+          "ratio_of_medians": 1.043004700983509
+        },
+        "rank_effect_with_lu": {
+          "median_paired_ratio": 1.0269719211466395,
+          "ratio_of_medians": 1.0332530780740796
+        }
+      },
+      "medians": {
+        "dense_cholesky": 0.0034886755000000935,
+        "dense_lu": 0.003378719999999946,
+        "reduced_cholesky": 0.00334483200000002,
+        "reduced_lu": 0.003269983000000032
+      },
+      "phase_medians": {
+        "dense_cholesky": {
+          "feature_addition": 4.178749999961262e-05,
+          "initial_features": 0.0006300619999999313,
+          "residual_features": 0.0008511090000000721,
+          "residual_solve_and_increment": 0.00099084500000024,
+          "ridge_cholesky_factor": 7.785600000009829e-05,
+          "ridge_common_validation_gram_cross": 0.0005005200000001153,
+          "ridge_total": 0.0008081730000000231,
+          "ridge_triangular_backward": 5.0383500000306114e-05,
+          "ridge_triangular_forward": 7.617299999962412e-05
+        },
+        "dense_lu": {
+          "feature_addition": 4.020000000015678e-05,
+          "initial_features": 0.0006044335000001677,
+          "residual_features": 0.0008324749999999437,
+          "residual_solve_and_increment": 0.0010333000000000148,
+          "ridge_common_validation_gram_cross": 0.0004974735000000674,
+          "ridge_lu_factor": 8.623100000004769e-05,
+          "ridge_lu_solve": 6.597800000007759e-05,
+          "ridge_total": 0.0007180570000000497
+        },
+        "reduced_cholesky": {
+          "feature_addition": 4.2714500000151645e-05,
+          "initial_features": 0.0006200224999999282,
+          "residual_features": 0.0008292930000000087,
+          "residual_solve_and_increment": 0.0009314799999999845,
+          "ridge_cholesky_factor": 7.893199999964295e-05,
+          "ridge_common_validation_gram_cross": 0.000497093000000115,
+          "ridge_total": 0.0008030850000002587,
+          "ridge_triangular_backward": 5.144700000014879e-05,
+          "ridge_triangular_forward": 7.192049999993344e-05
+        },
+        "reduced_lu": {
+          "feature_addition": 4.388599999982645e-05,
+          "initial_features": 0.0006156644999999461,
+          "residual_features": 0.0008344335000001202,
+          "residual_solve_and_increment": 0.0009220265000000616,
+          "ridge_common_validation_gram_cross": 0.0005095675000001965,
+          "ridge_lu_factor": 8.459800000015782e-05,
+          "ridge_lu_solve": 6.550199999999506e-05,
+          "ridge_total": 0.0007239615000000921
+        }
+      }
+    },
+    "failures": [],
+    "map_recipe": {
+      "decoder": "run.py:maps_for",
+      "generator": "numpy.default_rng.PCG64",
+      "map_hashes": [
+        "c1d121131227eefa3facd1d05d5c308267ad7ee07006d9b7005b76e97e02b361",
+        "bd8e540767d80ac267cc833abf4741ee16c2a70af80b9261b14313a8f21ed027",
+        "275a3d1607259052a657119c2d97010c453ce295b94445d6dd97d916ec96e401"
+      ],
+      "numpy_version": "2.3.5",
+      "seed": 43
+    },
+    "measured_blocks": 8,
+    "name": "seed43_d32_r24",
+    "primary_checkpoint_sha256": "362f11c3316ebbbe2af0fb99762dbf6e8661a32169d0f2d7e0e7d9a9d4da084d",
+    "primary_reference_hashes": {
+      "head": "8ef50d544dc0cff21bbbdb81273516e322ca9cc890f9296f157146e6a18ca7c4",
+      "omega": [
+        "c07269e4c5269298639429c951d7df56b6caa5a34c6bef9a25012f79610db57a",
+        "0c6808021d48c40cf288fbc8b24a9239310871ccad5fd0cdeb86bd307e92cbde"
+      ],
+      "training_hidden": "994b9f7b6938f52fb8afd15d77596895b7039439d8fb52bc1a75933cf81cb3f9"
+    },
+    "wall_seconds": {
+      "contrasts": {
+        "combined_change_from_dense_lu": {
+          "median_paired_ratio": 0.9937193541747378,
+          "ratio_of_medians": 1.0101318273746542
+        },
+        "head_effect_with_dense": {
+          "median_paired_ratio": 0.9715326108436515,
+          "ratio_of_medians": 0.9685973150480885
+        },
+        "head_effect_with_reduced": {
+          "median_paired_ratio": 0.975114151957615,
+          "ratio_of_medians": 0.9785743997067659
+        },
+        "rank_effect_with_cholesky": {
+          "median_paired_ratio": 1.0171876091671357,
+          "ratio_of_medians": 1.0428810938057407
+        },
+        "rank_effect_with_lu": {
+          "median_paired_ratio": 1.0259897092279089,
+          "ratio_of_medians": 1.0322483683175696
+        }
+      },
+      "medians": {
+        "dense_cholesky": 0.00348869849995026,
+        "dense_lu": 0.003379144000064116,
+        "reduced_cholesky": 0.003345250499478425,
+        "reduced_lu": 0.0032735764993958583
+      },
+      "phase_medians": {
+        "dense_cholesky": {
+          "feature_addition": 4.133649963478092e-05,
+          "initial_features": 0.0006297219997577486,
+          "residual_features": 0.000850644000365719,
+          "residual_solve_and_increment": 0.0009893530000226747,
+          "ridge_cholesky_factor": 7.725400064373389e-05,
+          "ridge_common_validation_gram_cross": 0.0004993024995201267,
+          "ridge_total": 0.0008082549998107424,
+          "ridge_triangular_backward": 5.025349992138217e-05,
+          "ridge_triangular_forward": 7.611699948029127e-05
+        },
+        "dense_lu": {
+          "feature_addition": 3.9734499750920804e-05,
+          "initial_features": 0.0006047800002306758,
+          "residual_features": 0.000831949499570328,
+          "residual_solve_and_increment": 0.0010313219995623513,
+          "ridge_common_validation_gram_cross": 0.0004917279993605916,
+          "ridge_lu_factor": 8.563499932279228e-05,
+          "ridge_lu_solve": 6.584799984921119e-05,
+          "ridge_total": 0.0007181065002441755
+        },
+        "reduced_cholesky": {
+          "feature_addition": 4.225450038575218e-05,
+          "initial_features": 0.0006197884999892267,
+          "residual_features": 0.0008287685000141209,
+          "residual_solve_and_increment": 0.0009293565003645199,
+          "ridge_cholesky_factor": 7.826099999874714e-05,
+          "ridge_common_validation_gram_cross": 0.0004956954994668195,
+          "ridge_total": 0.00080322150097345,
+          "ridge_triangular_backward": 5.136099935043603e-05,
+          "ridge_triangular_forward": 7.161400026234332e-05
+        },
+        "reduced_lu": {
+          "feature_addition": 4.35009997090674e-05,
+          "initial_features": 0.0006155350001790794,
+          "residual_features": 0.0008339479995811416,
+          "residual_solve_and_increment": 0.0009113919995797914,
+          "ridge_common_validation_gram_cross": 0.000508074499975919,
+          "ridge_lu_factor": 8.407249970332487e-05,
+          "ridge_lu_solve": 6.529249958475702e-05,
+          "ridge_total": 0.0007238670000333514
+        }
+      }
+    }
+  },
+  {
+    "all_equivalence_checks_pass": true,
+    "case": {
+      "c": 10,
+      "d": 128,
+      "gamma": 100.0,
+      "lambda": 10.0,
+      "r": 64,
+      "seed": 17
+    },
+    "correct_of_360": {
+      "dense_cholesky": 332,
+      "dense_lu": 332,
+      "reduced_cholesky": 332,
+      "reduced_lu": 332
+    },
+    "cpu_seconds": {
+      "contrasts": {
+        "combined_change_from_dense_lu": {
+          "median_paired_ratio": 1.2344184904101492,
+          "ratio_of_medians": 1.2221994550406736
+        },
+        "head_effect_with_dense": {
+          "median_paired_ratio": 0.9729187871989926,
+          "ratio_of_medians": 0.9731002761114942
+        },
+        "head_effect_with_reduced": {
+          "median_paired_ratio": 0.9809329029275764,
+          "ratio_of_medians": 0.9743946506331363
+        },
+        "rank_effect_with_cholesky": {
+          "median_paired_ratio": 1.2769832803699261,
+          "ratio_of_medians": 1.2559851076443829
+        },
+        "rank_effect_with_lu": {
+          "median_paired_ratio": 1.245600540422362,
+          "ratio_of_medians": 1.254316671634558
+        }
+      },
+      "medians": {
+        "dense_cholesky": 0.014867364499999924,
+        "dense_lu": 0.014467436500000153,
+        "reduced_cholesky": 0.011837214000000262,
+        "reduced_lu": 0.011534117999999927
+      },
+      "phase_medians": {
+        "dense_cholesky": {
+          "feature_addition": 0.00011763949999976653,
+          "initial_features": 0.0024302839999998938,
+          "residual_features": 0.0028918904999994943,
+          "residual_solve_and_increment": 0.005638766999999989,
+          "ridge_cholesky_factor": 0.0003472035000005036,
+          "ridge_common_validation_gram_cross": 0.0025662535000001707,
+          "ridge_total": 0.0033763864999996063,
+          "ridge_triangular_backward": 0.00010182499999999983,
+          "ridge_triangular_forward": 0.000132052500000146
+        },
+        "dense_lu": {
+          "feature_addition": 0.00011878750000038352,
+          "initial_features": 0.0023694710000001784,
+          "residual_features": 0.0028111349999999646,
+          "residual_solve_and_increment": 0.005559874000000242,
+          "ridge_common_validation_gram_cross": 0.002557778499999941,
+          "ridge_lu_factor": 0.00044520200000031096,
+          "ridge_lu_solve": 0.00015385799999934058,
+          "ridge_total": 0.0032528354999998843
+        },
+        "reduced_cholesky": {
+          "feature_addition": 0.00011308600000003999,
+          "initial_features": 0.00235679199999983,
+          "residual_features": 0.0029188920000000618,
+          "residual_solve_and_increment": 0.0027394264999998086,
+          "ridge_cholesky_factor": 0.00033219449999966066,
+          "ridge_common_validation_gram_cross": 0.0026478105000000696,
+          "ridge_total": 0.0033625950000000238,
+          "ridge_triangular_backward": 9.252199999987276e-05,
+          "ridge_triangular_forward": 0.00013126449999933953
+        },
+        "reduced_lu": {
+          "feature_addition": 0.00010940400000047923,
+          "initial_features": 0.002355855000000018,
+          "residual_features": 0.002828518499999877,
+          "residual_solve_and_increment": 0.0026200784999999005,
+          "ridge_common_validation_gram_cross": 0.002566178000000141,
+          "ridge_lu_factor": 0.000459918500000267,
+          "ridge_lu_solve": 0.00016028049999983196,
+          "ridge_total": 0.0032958410000001326
+        }
+      }
+    },
+    "failures": [],
+    "map_recipe": {
+      "decoder": "run.py:maps_for",
+      "generator": "numpy.default_rng.PCG64",
+      "map_hashes": [
+        "83b26e02429dfbb83bfd7d7e8e2723fd6b6dd0f25ebef918a95dfed5ebc29c42",
+        "8a19c88b0803463b3cea0f365399d9b698a873a482534594a3c7eaab2604fc45",
+        "407c0b0672ff58bd10e8d222502d4db6255bd2c9d191fb902892322cfdca4886"
+      ],
+      "numpy_version": "2.3.5",
+      "seed": 17
+    },
+    "measured_blocks": 8,
+    "name": "seed17_d128_r64",
+    "primary_checkpoint_sha256": "71e7ea7ff467a708401a1a272c16d1aa1bb2ca3cdbb8cd70ed29a0726cd67ae9",
+    "primary_reference_hashes": {
+      "head": "05a691b059033f60f5dc1bee393d164775a38a0c17fa13e38a703a7fd1d7f884",
+      "omega": [
+        "a766e2b34ad9bc8383b2a4ac076665eab5a5b129a0be7c286ed115a394d3d787",
+        "106db3e0dae053fdc00ebd72ae5fb44d75c805290a977edb331d6db5d2823f19"
+      ],
+      "training_hidden": "62d248cda4e8ba570a1ad2343d1a9513890d09f9576a3cb6687aa881f176228c"
+    },
+    "wall_seconds": {
+      "contrasts": {
+        "combined_change_from_dense_lu": {
+          "median_paired_ratio": 1.234487065672909,
+          "ratio_of_medians": 1.2222026991071926
+        },
+        "head_effect_with_dense": {
+          "median_paired_ratio": 0.9729238635074138,
+          "ratio_of_medians": 0.9731516539397882
+        },
+        "head_effect_with_reduced": {
+          "median_paired_ratio": 0.9808786431397001,
+          "ratio_of_medians": 0.974340257778904
+        },
+        "rank_effect_with_cholesky": {
+          "median_paired_ratio": 1.276984264936258,
+          "ratio_of_medians": 1.255922131107855
+        },
+        "rank_effect_with_lu": {
+          "median_paired_ratio": 1.2456702459412554,
+          "ratio_of_medians": 1.2543900237616306
+        }
+      },
+      "medians": {
+        "dense_cholesky": 0.014867433499603067,
+        "dense_lu": 0.014468267499978538,
+        "reduced_cholesky": 0.011837862500669871,
+        "reduced_lu": 0.011534106000453903
+      },
+      "phase_medians": {
+        "dense_cholesky": {
+          "feature_addition": 0.00011690950032061664,
+          "initial_features": 0.0024296799997500784,
+          "residual_features": 0.002890491000016482,
+          "residual_solve_and_increment": 0.005636436999793659,
+          "ridge_cholesky_factor": 0.0003461064998191432,
+          "ridge_common_validation_gram_cross": 0.002563810500305408,
+          "ridge_total": 0.003376433000084944,
+          "ridge_triangular_backward": 0.0001015849998111662,
+          "ridge_triangular_forward": 0.00013173200022720266
+        },
+        "dense_lu": {
+          "feature_addition": 0.00011802049994003028,
+          "initial_features": 0.0023692014997322985,
+          "residual_features": 0.0028100350000386243,
+          "residual_solve_and_increment": 0.005557459000556264,
+          "ridge_common_validation_gram_cross": 0.002555604000463063,
+          "ridge_lu_factor": 0.00044399499984137947,
+          "ridge_lu_solve": 0.0001535369997327507,
+          "ridge_total": 0.0032530040002711758
+        },
+        "reduced_cholesky": {
+          "feature_addition": 0.0001124299997172784,
+          "initial_features": 0.0023562979999951494,
+          "residual_features": 0.0029170454995437467,
+          "residual_solve_and_increment": 0.0027372640001885884,
+          "ridge_cholesky_factor": 0.00033127900042018155,
+          "ridge_common_validation_gram_cross": 0.0026455985002939997,
+          "ridge_total": 0.0033629124995968596,
+          "ridge_triangular_backward": 9.227850023307838e-05,
+          "ridge_triangular_forward": 0.0001308684995819931
+        },
+        "reduced_lu": {
+          "feature_addition": 0.0001088375006474962,
+          "initial_features": 0.002355436000016198,
+          "residual_features": 0.002827347499987809,
+          "residual_solve_and_increment": 0.002617875500163791,
+          "ridge_common_validation_gram_cross": 0.0025635040005909104,
+          "ridge_lu_factor": 0.0004587875000652275,
+          "ridge_lu_solve": 0.0001600679997864063,
+          "ridge_total": 0.0032960480002657278
+        }
+      }
+    }
+  },
+  {
+    "all_equivalence_checks_pass": true,
+    "case": {
+      "c": 10,
+      "d": 128,
+      "gamma": 1.0,
+      "lambda": 10.0,
+      "r": 64,
+      "seed": 43
+    },
+    "correct_of_360": {
+      "dense_cholesky": 341,
+      "dense_lu": 341,
+      "reduced_cholesky": 341,
+      "reduced_lu": 341
+    },
+    "cpu_seconds": {
+      "contrasts": {
+        "combined_change_from_dense_lu": {
+          "median_paired_ratio": 1.23955954598593,
+          "ratio_of_medians": 1.2228429615039624
+        },
+        "head_effect_with_dense": {
+          "median_paired_ratio": 1.0050323135315917,
+          "ratio_of_medians": 1.0068253564065737
+        },
+        "head_effect_with_reduced": {
+          "median_paired_ratio": 0.9743460762875691,
+          "ratio_of_medians": 0.9743446400765104
+        },
+        "rank_effect_with_cholesky": {
+          "median_paired_ratio": 1.2341195838958239,
+          "ratio_of_medians": 1.2145532030186148
+        },
+        "rank_effect_with_lu": {
+          "median_paired_ratio": 1.231310080462198,
+          "ratio_of_medians": 1.25504150298188
+        }
+      },
+      "medians": {
+        "dense_cholesky": 0.014542170999999993,
+        "dense_lu": 0.014641426500000332,
+        "reduced_cholesky": 0.01197326799999976,
+        "reduced_lu": 0.011666089499999366
+      },
+      "phase_medians": {
+        "dense_cholesky": {
+          "feature_addition": 0.00011891699999999616,
+          "initial_features": 0.002352338999999315,
+          "residual_features": 0.002862577000000144,
+          "residual_solve_and_increment": 0.0056203074999992,
+          "ridge_cholesky_factor": 0.0003546025000003006,
+          "ridge_common_validation_gram_cross": 0.002536232499999791,
+          "ridge_total": 0.0032461979999998114,
+          "ridge_triangular_backward": 9.51064999998863e-05,
+          "ridge_triangular_forward": 0.00015051599999971188
+        },
+        "dense_lu": {
+          "feature_addition": 0.00012299050000041944,
+          "initial_features": 0.0023535859999999076,
+          "residual_features": 0.0028245744999999545,
+          "residual_solve_and_increment": 0.005788907500000384,
+          "ridge_common_validation_gram_cross": 0.002590838500000192,
+          "ridge_lu_factor": 0.0004340209999993405,
+          "ridge_lu_solve": 0.00015502049999938095,
+          "ridge_total": 0.0032895045000000955
+        },
+        "reduced_cholesky": {
+          "feature_addition": 0.00012414249999981308,
+          "initial_features": 0.002401771500000205,
+          "residual_features": 0.0028381109999999765,
+          "residual_solve_and_increment": 0.0029223834999996257,
+          "ridge_cholesky_factor": 0.0003498934999996983,
+          "ridge_common_validation_gram_cross": 0.0025766369999997707,
+          "ridge_total": 0.003314125500000209,
+          "ridge_triangular_backward": 9.572300000026956e-05,
+          "ridge_triangular_forward": 0.0001390334999995524
+        },
+        "reduced_lu": {
+          "feature_addition": 0.00011734949999953059,
+          "initial_features": 0.0023685190000000134,
+          "residual_features": 0.0028381660000000863,
+          "residual_solve_and_increment": 0.002831874500000442,
+          "ridge_common_validation_gram_cross": 0.002558969500000341,
+          "ridge_lu_factor": 0.000441905499999784,
+          "ridge_lu_solve": 0.0001543269999997321,
+          "ridge_total": 0.003297633999999494
+        }
+      }
+    },
+    "failures": [],
+    "map_recipe": {
+      "decoder": "run.py:maps_for",
+      "generator": "numpy.default_rng.PCG64",
+      "map_hashes": [
+        "32eec224cb2390f3376ad26500bd8cea3f584db0b23437a17fd5cea1c4c739ff",
+        "1914a271f280dd7788a886b0e40fab4717fb45d9ba04c742f65729bb4ed3bfac",
+        "0da62044127cc54e3ecbcdfc4f386486b92665ca8568ca13f39d13d60e1195fd"
+      ],
+      "numpy_version": "2.3.5",
+      "seed": 43
+    },
+    "measured_blocks": 8,
+    "name": "seed43_d128_r64",
+    "primary_checkpoint_sha256": "69ddd7ff7d3e937a2a8e79ae78c7aff84f6914a8f5f559f1ce3bbd9213f7a91c",
+    "primary_reference_hashes": {
+      "head": "ed4ba6f18fd25faa1cc2dda4baa4a0dbb52e04c595196eb5344953b549f4ce1d",
+      "omega": [
+        "14ac8bf4b928c08acd290aa17487bfe00c77a2b4ba6d555972d8370cd9ed9d6a",
+        "8e2ab94373783a1038c93aac914fb4999cde8844e5b12ef7f137fbd2719b4a94"
+      ],
+      "training_hidden": "8fb106c2bcb423edb26771cc07dac9930c899bf635c9b6d2db0c15b163911cd6"
+    },
+    "wall_seconds": {
+      "contrasts": {
+        "combined_change_from_dense_lu": {
+          "median_paired_ratio": 1.2394117545235408,
+          "ratio_of_medians": 1.2228405650557868
+        },
+        "head_effect_with_dense": {
+          "median_paired_ratio": 1.0050672712484403,
+          "ratio_of_medians": 1.0062665845299332
+        },
+        "head_effect_with_reduced": {
+          "median_paired_ratio": 0.9743376988260415,
+          "ratio_of_medians": 0.9743362560958246
+        },
+        "rank_effect_with_cholesky": {
+          "median_paired_ratio": 1.2347233377981714,
+          "ratio_of_medians": 1.2152252532831784
+        },
+        "rank_effect_with_lu": {
+          "median_paired_ratio": 1.2312288304475931,
+          "ratio_of_medians": 1.2550498428086023
+        }
+      },
+      "medians": {
+        "dense_cholesky": 0.014550270499967155,
+        "dense_lu": 0.014641450999988592,
+        "reduced_cholesky": 0.011973311499787087,
+        "reduced_lu": 0.011666031499771634
+      },
+      "phase_medians": {
+        "dense_cholesky": {
+          "feature_addition": 0.00011810099977083155,
+          "initial_features": 0.002352014500502264,
+          "residual_features": 0.002860914999473607,
+          "residual_solve_and_increment": 0.005617936500129872,
+          "ridge_cholesky_factor": 0.0003535205000844144,
+          "ridge_common_validation_gram_cross": 0.002533708500322973,
+          "ridge_total": 0.0032463409993397363,
+          "ridge_triangular_backward": 9.480700009589782e-05,
+          "ridge_triangular_forward": 0.00015005100021880935
+        },
+        "dense_lu": {
+          "feature_addition": 0.0001224185002683953,
+          "initial_features": 0.002353381999910198,
+          "residual_features": 0.0028235404993210977,
+          "residual_solve_and_increment": 0.005785724499673961,
+          "ridge_common_validation_gram_cross": 0.00258825600030832,
+          "ridge_lu_factor": 0.0004331845007072843,
+          "ridge_lu_solve": 0.00015479450030397857,
+          "ridge_total": 0.003289866000159236
+        },
+        "reduced_cholesky": {
+          "feature_addition": 0.00012346549920039251,
+          "initial_features": 0.002400815499640885,
+          "residual_features": 0.002836900999682257,
+          "residual_solve_and_increment": 0.0029196649993536994,
+          "ridge_cholesky_factor": 0.0003487919993858668,
+          "ridge_common_validation_gram_cross": 0.002574345500306663,
+          "ridge_total": 0.003314262499770848,
+          "ridge_triangular_backward": 9.548849948259885e-05,
+          "ridge_triangular_forward": 0.00013873399984731805
+        },
+        "reduced_lu": {
+          "feature_addition": 0.00011687349979183637,
+          "initial_features": 0.0023681394995946903,
+          "residual_features": 0.002836996500263922,
+          "residual_solve_and_increment": 0.0028290160007600207,
+          "ridge_common_validation_gram_cross": 0.0025565515006746864,
+          "ridge_lu_factor": 0.00044068799979868345,
+          "ridge_lu_solve": 0.00015412249967994285,
+          "ridge_total": 0.0032976425000015297
+        }
+      }
+    }
+  },
+  {
+    "all_equivalence_checks_pass": true,
+    "case": {
+      "c": 10,
+      "d": 512,
+      "gamma": 100.0,
+      "lambda": 10.0,
+      "r": 128,
+      "seed": 17
+    },
+    "correct_of_360": {
+      "dense_cholesky": 347,
+      "dense_lu": 347,
+      "reduced_cholesky": 347,
+      "reduced_lu": 347
+    },
+    "cpu_seconds": {
+      "contrasts": {
+        "combined_change_from_dense_lu": {
+          "median_paired_ratio": 2.1651047970936124,
+          "ratio_of_medians": 2.066284051712403
+        },
+        "head_effect_with_dense": {
+          "median_paired_ratio": 1.0141555468268155,
+          "ratio_of_medians": 0.9855742632897048
+        },
+        "head_effect_with_reduced": {
+          "median_paired_ratio": 1.0067873171749246,
+          "ratio_of_medians": 0.9971424977726194
+        },
+        "rank_effect_with_cholesky": {
+          "median_paired_ratio": 2.1093947970548763,
+          "ratio_of_medians": 2.096528012831265
+        },
+        "rank_effect_with_lu": {
+          "median_paired_ratio": 2.123419658233076,
+          "ratio_of_medians": 2.072205383210517
+        }
+      },
+      "medians": {
+        "dense_cholesky": 0.1639490965000001,
+        "dense_lu": 0.16158401000000033,
+        "reduced_cholesky": 0.07820028899999976,
+        "reduced_lu": 0.07797683150000045
+      },
+      "phase_medians": {
+        "dense_cholesky": {
+          "feature_addition": 0.00048590249999991286,
+          "initial_features": 0.010049509000000345,
+          "residual_features": 0.011306046500000555,
+          "residual_solve_and_increment": 0.09679562500000038,
+          "ridge_cholesky_factor": 0.012570864499999779,
+          "ridge_common_validation_gram_cross": 0.02856857499999954,
+          "ridge_total": 0.04251922450000123,
+          "ridge_triangular_backward": 0.0005822870000002922,
+          "ridge_triangular_forward": 0.000832130000000042
+        },
+        "dense_lu": {
+          "feature_addition": 0.00047690049999937756,
+          "initial_features": 0.00991774449999916,
+          "residual_features": 0.010974097499999225,
+          "residual_solve_and_increment": 0.09397504599999973,
+          "ridge_common_validation_gram_cross": 0.029425801000000362,
+          "ridge_lu_factor": 0.014295460499999635,
+          "ridge_lu_solve": 0.0013967830000005677,
+          "ridge_total": 0.04497893499999961
+        },
+        "reduced_cholesky": {
+          "feature_addition": 0.0004130104999999773,
+          "initial_features": 0.010742053499999571,
+          "residual_features": 0.011571852999999965,
+          "residual_solve_and_increment": 0.009471059000000004,
+          "ridge_cholesky_factor": 0.011247798000000309,
+          "ridge_common_validation_gram_cross": 0.030738872499999736,
+          "ridge_total": 0.04338355900000046,
+          "ridge_triangular_backward": 0.0006975324999993759,
+          "ridge_triangular_forward": 0.0008163590000007659
+        },
+        "reduced_lu": {
+          "feature_addition": 0.00046386600000003497,
+          "initial_features": 0.010233052000000242,
+          "residual_features": 0.010955307500000622,
+          "residual_solve_and_increment": 0.009923590999999732,
+          "ridge_common_validation_gram_cross": 0.028971722499999242,
+          "ridge_lu_factor": 0.013487255999999004,
+          "ridge_lu_solve": 0.0015088989999996194,
+          "ridge_total": 0.04498535699999984
+        }
+      }
+    },
+    "failures": [],
+    "map_recipe": {
+      "decoder": "run.py:maps_for",
+      "generator": "numpy.default_rng.PCG64",
+      "map_hashes": [
+        "fe3a55f99d6d1f0d01ffa5063255bc8411bf9e62b481f045c9b4d76d6d8dc301",
+        "4f25f3515fedf5a81d25616c9d6844e771bebca4c02fceefcd26231f5d1bab43",
+        "a0fb888a6d8ae3d96ab1daa987229eb4e874fdcd713cf908ef660288434f19b1"
+      ],
+      "numpy_version": "2.3.5",
+      "seed": 17
+    },
+    "measured_blocks": 8,
+    "name": "seed17_d512_r128",
+    "primary_checkpoint_sha256": "8ba5354040e4a6e8049f15398dac60d344d398b0c6235a0d9413324ccd9cde7d",
+    "primary_reference_hashes": {
+      "head": "68f154da8ee5b8cc7c9192d90d5c6c94881bf2bef9f230bc72c7587a46b0e4e8",
+      "omega": [
+        "a511b9ed975676be5e10ce7cc7b1bc29effcc2dc9450d818b684bcf80cfca5d8",
+        "1ba5726540da5ad7c260db3c3fe9fab6c1781c8d206b1868c337d70d085d5b7f"
+      ],
+      "training_hidden": "83a48baea37d3001bf684823ebd0ba9ff03ea251e146bb4aff44e901a80c75d6"
+    },
+    "wall_seconds": {
+      "contrasts": {
+        "combined_change_from_dense_lu": {
+          "median_paired_ratio": 2.1652472587264926,
+          "ratio_of_medians": 2.0663545503411886
+        },
+        "head_effect_with_dense": {
+          "median_paired_ratio": 1.01415774734988,
+          "ratio_of_medians": 0.9855827136504616
+        },
+        "head_effect_with_reduced": {
+          "median_paired_ratio": 1.0068047006539045,
+          "ratio_of_medians": 0.9971405147819252
+        },
+        "rank_effect_with_cholesky": {
+          "median_paired_ratio": 2.109393798752952,
+          "ratio_of_medians": 2.0965815671499537
+        },
+        "rank_effect_with_lu": {
+          "median_paired_ratio": 2.1233098240385173,
+          "ratio_of_medians": 2.0722802049549665
+        }
+      },
+      "medians": {
+        "dense_cholesky": 0.1639535999997861,
+        "dense_lu": 0.1615898340005515,
+        "reduced_cholesky": 0.07820043950050604,
+        "reduced_lu": 0.07797682649970739
+      },
+      "phase_medians": {
+        "dense_cholesky": {
+          "feature_addition": 0.00048433999972985475,
+          "initial_features": 0.010047878500245133,
+          "residual_features": 0.011303324999516917,
+          "residual_solve_and_increment": 0.09678904299926216,
+          "ridge_cholesky_factor": 0.012567225499878987,
+          "ridge_common_validation_gram_cross": 0.02856221049978558,
+          "ridge_total": 0.04252016600003117,
+          "ridge_triangular_backward": 0.0005816474999846832,
+          "ridge_triangular_forward": 0.0008315835007124406
+        },
+        "dense_lu": {
+          "feature_addition": 0.0004754684996441938,
+          "initial_features": 0.009916298000007373,
+          "residual_features": 0.010971319000418589,
+          "residual_solve_and_increment": 0.09396864249947612,
+          "ridge_common_validation_gram_cross": 0.029418460500437504,
+          "ridge_lu_factor": 0.014290630499544932,
+          "ridge_lu_solve": 0.0013958670001557039,
+          "ridge_total": 0.04497913900013373
+        },
+        "reduced_cholesky": {
+          "feature_addition": 0.0004119044997423771,
+          "initial_features": 0.010739595999893936,
+          "residual_features": 0.011568645500574348,
+          "residual_solve_and_increment": 0.009468231000028027,
+          "ridge_cholesky_factor": 0.011243763000948093,
+          "ridge_common_validation_gram_cross": 0.030731858999843098,
+          "ridge_total": 0.04338405900034559,
+          "ridge_triangular_backward": 0.0006963914993320941,
+          "ridge_triangular_forward": 0.000816186499378091
+        },
+        "reduced_lu": {
+          "feature_addition": 0.0004625839997061121,
+          "initial_features": 0.010231937000298785,
+          "residual_features": 0.010951176499929716,
+          "residual_solve_and_increment": 0.009921216500060837,
+          "ridge_common_validation_gram_cross": 0.028964722499949858,
+          "ridge_lu_factor": 0.013482917499914038,
+          "ridge_lu_solve": 0.0015084290002960188,
+          "ridge_total": 0.04498553099938363
+        }
+      }
+    }
+  },
+  {
+    "all_equivalence_checks_pass": true,
+    "case": {
+      "c": 10,
+      "d": 512,
+      "gamma": 1.0,
+      "lambda": 10.0,
+      "r": 128,
+      "seed": 43
+    },
+    "correct_of_360": {
+      "dense_cholesky": 349,
+      "dense_lu": 349,
+      "reduced_cholesky": 349,
+      "reduced_lu": 349
+    },
+    "cpu_seconds": {
+      "contrasts": {
+        "combined_change_from_dense_lu": {
+          "median_paired_ratio": 2.2428642234867606,
+          "ratio_of_medians": 2.254035015508957
+        },
+        "head_effect_with_dense": {
+          "median_paired_ratio": 0.9961735333646338,
+          "ratio_of_medians": 0.985369122563874
+        },
+        "head_effect_with_reduced": {
+          "median_paired_ratio": 1.0557277441856345,
+          "ratio_of_medians": 1.0520858634278771
+        },
+        "rank_effect_with_cholesky": {
+          "median_paired_ratio": 2.266820789976604,
+          "ratio_of_medians": 2.287503194380687
+        },
+        "rank_effect_with_lu": {
+          "median_paired_ratio": 2.1265965321533074,
+          "ratio_of_medians": 2.1424439714121073
+        }
+      },
+      "medians": {
+        "dense_cholesky": 0.16494967650000003,
+        "dense_lu": 0.1625363179999999,
+        "reduced_cholesky": 0.07210904750000058,
+        "reduced_lu": 0.07586490949999991
+      },
+      "phase_medians": {
+        "dense_cholesky": {
+          "feature_addition": 0.0005444759999999604,
+          "initial_features": 0.009868857499998995,
+          "residual_features": 0.011020578500000155,
+          "residual_solve_and_increment": 0.0982191564999999,
+          "ridge_cholesky_factor": 0.010669473500001025,
+          "ridge_common_validation_gram_cross": 0.02934757449999914,
+          "ridge_total": 0.04228370049999963,
+          "ridge_triangular_backward": 0.000660813999999732,
+          "ridge_triangular_forward": 0.0008119514999984645
+        },
+        "dense_lu": {
+          "feature_addition": 0.0005098119999997763,
+          "initial_features": 0.009914196999999625,
+          "residual_features": 0.010998332000000666,
+          "residual_solve_and_increment": 0.09464464799999917,
+          "ridge_common_validation_gram_cross": 0.02920073050000127,
+          "ridge_lu_factor": 0.013205093999999029,
+          "ridge_lu_solve": 0.001377768500001153,
+          "ridge_total": 0.04489659049999961
+        },
+        "reduced_cholesky": {
+          "feature_addition": 0.0004360945000003724,
+          "initial_features": 0.009942901000000504,
+          "residual_features": 0.011018955499999983,
+          "residual_solve_and_increment": 0.009154948999999135,
+          "ridge_cholesky_factor": 0.010282931499999037,
+          "ridge_common_validation_gram_cross": 0.0286523065000015,
+          "ridge_total": 0.04124535550000097,
+          "ridge_triangular_backward": 0.0006068030000010438,
+          "ridge_triangular_forward": 0.0008068524999993443
+        },
+        "reduced_lu": {
+          "feature_addition": 0.00042444350000003794,
+          "initial_features": 0.010075433499999953,
+          "residual_features": 0.010986294500000326,
+          "residual_solve_and_increment": 0.009505850000000926,
+          "ridge_common_validation_gram_cross": 0.028402694500000436,
+          "ridge_lu_factor": 0.013052268999999228,
+          "ridge_lu_solve": 0.0014501629999994492,
+          "ridge_total": 0.04331183099999869
+        }
+      }
+    },
+    "failures": [],
+    "map_recipe": {
+      "decoder": "run.py:maps_for",
+      "generator": "numpy.default_rng.PCG64",
+      "map_hashes": [
+        "3f055676d47a9dd9224a71010e23d3ff2c795ec2c9d621be7ca547373c6336d9",
+        "e36c6ef77f50ccf5df761585d454ccc9b74bc6456564bb45440d6cbbcf2911f1",
+        "e26ffb0aba3cacaa3f356194fbc471894b20fd61c594dd644fbe73ba040a13c5"
+      ],
+      "numpy_version": "2.3.5",
+      "seed": 43
+    },
+    "measured_blocks": 8,
+    "name": "seed43_d512_r128",
+    "primary_checkpoint_sha256": "2822287b7a5f605c6cafe279ce42d8b0042903dfc89b6dbec98cbe3887b5798d",
+    "primary_reference_hashes": {
+      "head": "507f95b56d2ce9139f0fc78d8ea93c98cde164c91955206203391bc48499d445",
+      "omega": [
+        "9e77aa4810927baa929ebb4683ee61a5e9db8d67a9560b9d069a2c4dfd004138",
+        "97ca5c1b77be34e42bcee9126c947aa8f4565d758afc5d7154aac0a560a7171d"
+      ],
+      "training_hidden": "7a1ebd2038fde640affe215e7e7a12eaace876c00171536ce7d7cc6c6ed9760c"
+    },
+    "wall_seconds": {
+      "contrasts": {
+        "combined_change_from_dense_lu": {
+          "median_paired_ratio": 2.2429313273017284,
+          "ratio_of_medians": 2.253964652833487
+        },
+        "head_effect_with_dense": {
+          "median_paired_ratio": 0.9961745526853623,
+          "ratio_of_medians": 0.9854035779099763
+        },
+        "head_effect_with_reduced": {
+          "median_paired_ratio": 1.055659360852893,
+          "ratio_of_medians": 1.0520153024138632
+        },
+        "rank_effect_with_cholesky": {
+          "median_paired_ratio": 2.266894014546973,
+          "ratio_of_medians": 2.287351805251313
+        },
+        "rank_effect_with_lu": {
+          "median_paired_ratio": 2.126673879246721,
+          "ratio_of_medians": 2.1425207862107474
+        }
+      },
+      "medians": {
+        "dense_cholesky": 0.16494966949994705,
+        "dense_lu": 0.16254199450031592,
+        "reduced_cholesky": 0.07211381700062702,
+        "reduced_lu": 0.07586483900013263
+      },
+      "phase_medians": {
+        "dense_cholesky": {
+          "feature_addition": 0.0005424675000540446,
+          "initial_features": 0.009867782500350586,
+          "residual_features": 0.011017725000328937,
+          "residual_solve_and_increment": 0.09821337949961162,
+          "ridge_cholesky_factor": 0.010664225499567692,
+          "ridge_common_validation_gram_cross": 0.02934426649926536,
+          "ridge_total": 0.04228800150076495,
+          "ridge_triangular_backward": 0.0006598679992748657,
+          "ridge_triangular_forward": 0.000811300499663048
+        },
+        "dense_lu": {
+          "feature_addition": 0.0005079835004835331,
+          "initial_features": 0.00991363299999648,
+          "residual_features": 0.010993274000611564,
+          "residual_solve_and_increment": 0.09463860799951362,
+          "ridge_common_validation_gram_cross": 0.029190444499363366,
+          "ridge_lu_factor": 0.013203744999827904,
+          "ridge_lu_solve": 0.0013770784998996533,
+          "ridge_total": 0.04490639999949053
+        },
+        "reduced_cholesky": {
+          "feature_addition": 0.00043501800018930226,
+          "initial_features": 0.009941815999809478,
+          "residual_features": 0.011014665499715193,
+          "residual_solve_and_increment": 0.009152895999704924,
+          "ridge_cholesky_factor": 0.010278729999754432,
+          "ridge_common_validation_gram_cross": 0.02865241299969057,
+          "ridge_total": 0.04125040149983761,
+          "ridge_triangular_backward": 0.0006059969991838443,
+          "ridge_triangular_forward": 0.0008065214992711844
+        },
+        "reduced_lu": {
+          "feature_addition": 0.00042323550042056013,
+          "initial_features": 0.010073716499846341,
+          "residual_features": 0.0109832559996903,
+          "residual_solve_and_increment": 0.009502369000529143,
+          "ridge_common_validation_gram_cross": 0.028396577500643616,
+          "ridge_lu_factor": 0.013048353999693063,
+          "ridge_lu_solve": 0.0014493875000880507,
+          "ridge_total": 0.043312336500548554
+        }
+      }
+    }
+  },
+  {
+    "all_equivalence_checks_pass": true,
+    "case": {
+      "c": 10,
+      "d": 1024,
+      "gamma": 100.0,
+      "lambda": 10.0,
+      "r": 256,
+      "seed": 17
+    },
+    "correct_of_360": {
+      "dense_cholesky": 344,
+      "dense_lu": 344,
+      "reduced_cholesky": 344,
+      "reduced_lu": 344
+    },
+    "cpu_seconds": {
+      "contrasts": {
+        "combined_change_from_dense_lu": {
+          "median_paired_ratio": 3.0461949557213766,
+          "ratio_of_medians": 3.019117305839631
+        },
+        "head_effect_with_dense": {
+          "median_paired_ratio": 1.0355533910833268,
+          "ratio_of_medians": 1.0553887919433005
+        },
+        "head_effect_with_reduced": {
+          "median_paired_ratio": 1.060899137215419,
+          "ratio_of_medians": 1.0500947640859455
+        },
+        "rank_effect_with_cholesky": {
+          "median_paired_ratio": 2.874371321820842,
+          "ratio_of_medians": 2.860668342213956
+        },
+        "rank_effect_with_lu": {
+          "median_paired_ratio": 2.83227141071729,
+          "ratio_of_medians": 2.8750903338401277
+        }
+      },
+      "medians": {
+        "dense_cholesky": 0.7926511025000007,
+        "dense_lu": 0.8365550895000009,
+        "reduced_cholesky": 0.2770859839999993,
+        "reduced_lu": 0.2909665410000013
+      },
+      "phase_medians": {
+        "dense_cholesky": {
+          "feature_addition": 0.0010553115000000446,
+          "initial_features": 0.01995499599999917,
+          "residual_features": 0.03501950299999912,
+          "residual_solve_and_increment": 0.5583882230000032,
+          "ridge_cholesky_factor": 0.06746947649999946,
+          "ridge_common_validation_gram_cross": 0.10848542449999954,
+          "ridge_total": 0.18006022300000168,
+          "ridge_triangular_backward": 0.002146058500002823,
+          "ridge_triangular_forward": 0.0027936914999973084
+        },
+        "dense_lu": {
+          "feature_addition": 0.0011117560000002413,
+          "initial_features": 0.01985926199999888,
+          "residual_features": 0.035269099499997125,
+          "residual_solve_and_increment": 0.572785449000003,
+          "ridge_common_validation_gram_cross": 0.11064114099999856,
+          "ridge_lu_factor": 0.08987197300000105,
+          "ridge_lu_solve": 0.005127120999999235,
+          "ridge_total": 0.2067246245000014
+        },
+        "reduced_cholesky": {
+          "feature_addition": 0.0009272824999992935,
+          "initial_features": 0.01969593749999987,
+          "residual_features": 0.035091608000001884,
+          "residual_solve_and_increment": 0.028753829499999384,
+          "ridge_cholesky_factor": 0.06833196150000553,
+          "ridge_common_validation_gram_cross": 0.11545166100000159,
+          "ridge_total": 0.18853463700000006,
+          "ridge_triangular_backward": 0.0021994029999934384,
+          "ridge_triangular_forward": 0.0028182490000006055
+        },
+        "reduced_lu": {
+          "feature_addition": 0.00095308000000216,
+          "initial_features": 0.019973109500002195,
+          "residual_features": 0.03516042850000112,
+          "residual_solve_and_increment": 0.028712554000001944,
+          "ridge_common_validation_gram_cross": 0.11081013099999915,
+          "ridge_lu_factor": 0.08788616550000583,
+          "ridge_lu_solve": 0.0050027444999987125,
+          "ridge_total": 0.20363239949999468
+        }
+      }
+    },
+    "failures": [],
+    "map_recipe": {
+      "decoder": "run.py:maps_for",
+      "generator": "numpy.default_rng.PCG64",
+      "map_hashes": [
+        "64ea6e9d1e0c491b2a766492a2ba353e537a2eea92207ccd042615ae7eb158c9",
+        "75e710c3d57366e4fa3905d6932d42e701fe7b9feca41a378e66265906c1bb3a",
+        "0a347e36fb2a8fe19ed647152b99cc182cef8f1d8cfedbf6494f86601542fe58"
+      ],
+      "numpy_version": "2.3.5",
+      "seed": 17
+    },
+    "measured_blocks": 8,
+    "name": "seed17_d1024_r256",
+    "primary_checkpoint_sha256": "d19312321d0b02aa8c5995f073a0d2fe641d1e72de50f490a4370bb68dea2ca8",
+    "primary_reference_hashes": {
+      "head": "e71480d8d64b4067c8353c3ff3424ec23e695b5b54b73c162748737dd22aa251",
+      "omega": [
+        "e801d2fbe0599c21de2dae361cdf84f1665ebe70293650ffe3c7e9d361045500",
+        "4e4bdaafcd28180f48a2b8dd511efc94eb2114877872cc7d45074a14cda7846d"
+      ],
+      "training_hidden": "ba7c65e3709f0760be6105e8bf182d62333bf4c9186036a600e925026ef3d03f"
+    },
+    "wall_seconds": {
+      "contrasts": {
+        "combined_change_from_dense_lu": {
+          "median_paired_ratio": 3.039735648293281,
+          "ratio_of_medians": 3.0191033223885713
+        },
+        "head_effect_with_dense": {
+          "median_paired_ratio": 1.0359499827678607,
+          "ratio_of_medians": 1.0542088988490799
+        },
+        "head_effect_with_reduced": {
+          "median_paired_ratio": 1.0611263653067473,
+          "ratio_of_medians": 1.0501141010434478
+        },
+        "rank_effect_with_cholesky": {
+          "median_paired_ratio": 2.874265189693358,
+          "ratio_of_medians": 2.8638567988608723
+        },
+        "rank_effect_with_lu": {
+          "median_paired_ratio": 2.8321853060080393,
+          "ratio_of_medians": 2.875024075372984
+        }
+      },
+      "medians": {
+        "dense_cholesky": 0.7935621809997428,
+        "dense_lu": 0.8365803130000131,
+        "reduced_cholesky": 0.2770956220001608,
+        "reduced_lu": 0.2909820199997739
+      },
+      "phase_medians": {
+        "dense_cholesky": {
+          "feature_addition": 0.001052290500865638,
+          "initial_features": 0.019952413499595423,
+          "residual_features": 0.03501413050071278,
+          "residual_solve_and_increment": 0.5590932510003768,
+          "ridge_cholesky_factor": 0.06746601299983013,
+          "ridge_common_validation_gram_cross": 0.10847594899951218,
+          "ridge_total": 0.18006692350036246,
+          "ridge_triangular_backward": 0.0021439110000756045,
+          "ridge_triangular_forward": 0.0029147155000828207
+        },
+        "dense_lu": {
+          "feature_addition": 0.001108200000544457,
+          "initial_features": 0.019856670499848406,
+          "residual_features": 0.035262312999748247,
+          "residual_solve_and_increment": 0.5727926395006762,
+          "ridge_common_validation_gram_cross": 0.11063718700097525,
+          "ridge_lu_factor": 0.08985907200076326,
+          "ridge_lu_solve": 0.00512540649924631,
+          "ridge_total": 0.20673136250024982
+        },
+        "reduced_cholesky": {
+          "feature_addition": 0.0009254640003746317,
+          "initial_features": 0.019694131499818468,
+          "residual_features": 0.03508564400044634,
+          "residual_solve_and_increment": 0.028749159000199143,
+          "ridge_cholesky_factor": 0.06835818749914324,
+          "ridge_common_validation_gram_cross": 0.11544746800018402,
+          "ridge_total": 0.18853619450055703,
+          "ridge_triangular_backward": 0.0021978370000397263,
+          "ridge_triangular_forward": 0.002817263499764522
+        },
+        "reduced_lu": {
+          "feature_addition": 0.0009512319993518759,
+          "initial_features": 0.01997156500010533,
+          "residual_features": 0.03515788999993674,
+          "residual_solve_and_increment": 0.028694938499484124,
+          "ridge_common_validation_gram_cross": 0.11080339149975771,
+          "ridge_lu_factor": 0.08787317099950087,
+          "ridge_lu_solve": 0.005002215500098828,
+          "ridge_total": 0.20364392950023102
+        }
+      }
+    }
+  },
+  {
+    "all_equivalence_checks_pass": true,
+    "case": {
+      "c": 10,
+      "d": 1024,
+      "gamma": 1.0,
+      "lambda": 10.0,
+      "r": 256,
+      "seed": 43
+    },
+    "correct_of_360": {
+      "dense_cholesky": 351,
+      "dense_lu": 351,
+      "reduced_cholesky": 351,
+      "reduced_lu": 351
+    },
+    "cpu_seconds": {
+      "contrasts": {
+        "combined_change_from_dense_lu": {
+          "median_paired_ratio": 3.0499930497655283,
+          "ratio_of_medians": 2.99470563251656
+        },
+        "head_effect_with_dense": {
+          "median_paired_ratio": 0.9873917799813654,
+          "ratio_of_medians": 0.9789525796798951
+        },
+        "head_effect_with_reduced": {
+          "median_paired_ratio": 1.0772978070416541,
+          "ratio_of_medians": 1.0539046185415486
+        },
+        "rank_effect_with_cholesky": {
+          "median_paired_ratio": 3.027098661161391,
+          "ratio_of_medians": 3.0590916196326794
+        },
+        "rank_effect_with_lu": {
+          "median_paired_ratio": 2.894044145604221,
+          "ratio_of_medians": 2.8415338350645043
+        }
+      },
+      "medians": {
+        "dense_cholesky": 0.8599336509999986,
+        "dense_lu": 0.8418342659999993,
+        "reduced_cholesky": 0.2811075175000006,
+        "reduced_lu": 0.29626051099999984
+      },
+      "phase_medians": {
+        "dense_cholesky": {
+          "feature_addition": 0.0009970714999987251,
+          "initial_features": 0.020090554499997637,
+          "residual_features": 0.03600480799999772,
+          "residual_solve_and_increment": 0.5974882464999993,
+          "ridge_cholesky_factor": 0.07085023549999647,
+          "ridge_common_validation_gram_cross": 0.11444829400000245,
+          "ridge_total": 0.1944220585000025,
+          "ridge_triangular_backward": 0.0022593445000005374,
+          "ridge_triangular_forward": 0.0029276424999977735
+        },
+        "dense_lu": {
+          "feature_addition": 0.0011090414999976872,
+          "initial_features": 0.020025272499999858,
+          "residual_features": 0.0351159725000052,
+          "residual_solve_and_increment": 0.5761810960000027,
+          "ridge_common_validation_gram_cross": 0.11187212500000498,
+          "ridge_lu_factor": 0.09185640999999833,
+          "ridge_lu_solve": 0.005236535499999917,
+          "ridge_total": 0.20967073100000277
+        },
+        "reduced_cholesky": {
+          "feature_addition": 0.0009186865000003763,
+          "initial_features": 0.021136051999995686,
+          "residual_features": 0.03487627450000019,
+          "residual_solve_and_increment": 0.02846411400000548,
+          "ridge_cholesky_factor": 0.07265630300000225,
+          "ridge_common_validation_gram_cross": 0.1120708515000075,
+          "ridge_total": 0.19258769049999813,
+          "ridge_triangular_backward": 0.0023845535000006635,
+          "ridge_triangular_forward": 0.0029875799999992125
+        },
+        "reduced_lu": {
+          "feature_addition": 0.0009415330000024369,
+          "initial_features": 0.020057302000001442,
+          "residual_features": 0.03461388599999893,
+          "residual_solve_and_increment": 0.028837446499998975,
+          "ridge_common_validation_gram_cross": 0.11039842700000335,
+          "ridge_lu_factor": 0.089280658499991,
+          "ridge_lu_solve": 0.005246889500011065,
+          "ridge_total": 0.20662929250000417
+        }
+      }
+    },
+    "failures": [],
+    "map_recipe": {
+      "decoder": "run.py:maps_for",
+      "generator": "numpy.default_rng.PCG64",
+      "map_hashes": [
+        "3bc1c57c9fdc79b940c6340dbb92a5cad59d8e12026dd882facdcb40d98cee3d",
+        "c0a0c679dc87955b2b7175085dce9c448631b91292f3b901c5cf53661ab8cc5f",
+        "739778a949db4dafc21c8072c6a9ddf50e752cc58c16c32481c8c9a65d6fdc68"
+      ],
+      "numpy_version": "2.3.5",
+      "seed": 43
+    },
+    "measured_blocks": 8,
+    "name": "seed43_d1024_r256",
+    "primary_checkpoint_sha256": "c43473c42c86c731676e6a89a274d14573634edcda4bd4d3516a73806815b5ee",
+    "primary_reference_hashes": {
+      "head": "0ccfc5ffcec1dc25dd4a02274af802abe7dca4bf02241d2528437654440bf92b",
+      "omega": [
+        "a7e375c15ecf4c407838dfc380c38a33af459fc750c1601b8cd57f6040f41de9",
+        "9431d5817a4ef388cd011abf30905f8e3182f568b148e02ba9ff1970d15c4440"
+      ],
+      "training_hidden": "50c0ea9010f4e89d8e9430fb76a3bafd1fc5603250b374cfbfb9c972b8889f55"
+    },
+    "wall_seconds": {
+      "contrasts": {
+        "combined_change_from_dense_lu": {
+          "median_paired_ratio": 3.0526486536851665,
+          "ratio_of_medians": 2.9923922562314496
+        },
+        "head_effect_with_dense": {
+          "median_paired_ratio": 0.9874119244007862,
+          "ratio_of_medians": 0.9794174040205371
+        },
+        "head_effect_with_reduced": {
+          "median_paired_ratio": 1.0753787257458454,
+          "ratio_of_medians": 1.0515238668353222
+        },
+        "rank_effect_with_cholesky": {
+          "median_paired_ratio": 3.024761670816396,
+          "ratio_of_medians": 3.0552778048946156
+        },
+        "rank_effect_with_lu": {
+          "median_paired_ratio": 2.8998601084278306,
+          "ratio_of_medians": 2.8457673198016766
+        }
+      },
+      "medians": {
+        "dense_cholesky": 0.8608639559997755,
+        "dense_lu": 0.84314514100015,
+        "reduced_cholesky": 0.2817629070000294,
+        "reduced_lu": 0.2962804214994321
+      },
+      "phase_medians": {
+        "dense_cholesky": {
+          "feature_addition": 0.000995128999420558,
+          "initial_features": 0.020088088000193238,
+          "residual_features": 0.035997318999761774,
+          "residual_solve_and_increment": 0.5975994915002047,
+          "ridge_cholesky_factor": 0.07085211649973644,
+          "ridge_common_validation_gram_cross": 0.11447891850048109,
+          "ridge_total": 0.19442746999993687,
+          "ridge_triangular_backward": 0.0022573080000256596,
+          "ridge_triangular_forward": 0.002925521499491879
+        },
+        "dense_lu": {
+          "feature_addition": 0.0011067024993280938,
+          "initial_features": 0.020021869499942113,
+          "residual_features": 0.03511854049975227,
+          "residual_solve_and_increment": 0.5766591599999629,
+          "ridge_common_validation_gram_cross": 0.11186553199922855,
+          "ridge_lu_factor": 0.09201467000048069,
+          "ridge_lu_solve": 0.005234651000137092,
+          "ridge_total": 0.21031828050035983
+        },
+        "reduced_cholesky": {
+          "feature_addition": 0.0009164775005956471,
+          "initial_features": 0.021134203499968862,
+          "residual_features": 0.0348782034998294,
+          "residual_solve_and_increment": 0.028457927500312508,
+          "ridge_cholesky_factor": 0.07278287300005104,
+          "ridge_common_validation_gram_cross": 0.1123957789995984,
+          "ridge_total": 0.1930672804992355,
+          "ridge_triangular_backward": 0.0023819509997338173,
+          "ridge_triangular_forward": 0.0029871665001337533
+        },
+        "reduced_lu": {
+          "feature_addition": 0.0009392900001330418,
+          "initial_features": 0.020204971500334068,
+          "residual_features": 0.03460740700029419,
+          "residual_solve_and_increment": 0.028817895500196755,
+          "ridge_common_validation_gram_cross": 0.1103890709987354,
+          "ridge_lu_factor": 0.08923304349991668,
+          "ridge_lu_solve": 0.005245631500201853,
+          "ridge_total": 0.20731709999972736
+        }
+      }
+    }
+  }
+]

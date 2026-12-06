@@ -1,0 +1,658 @@
+{
+  "all_pass": true,
+  "case_count": 26,
+  "cases": [
+    {
+      "case": "ordinary",
+      "comparison": {
+        "max_absolute": 0.0,
+        "pass": true,
+        "relative_frobenius": 0.0
+      },
+      "costs": [
+        {
+          "completed": true,
+          "cpu_seconds": 0.00016679099999983293,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 0.00016699200023140293
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 0.00015674300000023678,
+          "layer": -1,
+          "phase": "ridge_lu_factor",
+          "wall_seconds": 0.00015622099999745842
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 0.0008898620000001856,
+          "layer": -1,
+          "phase": "ridge_lu_solve",
+          "wall_seconds": 0.00088866100031737
+        }
+      ],
+      "method": "lu",
+      "pass": true
+    },
+    {
+      "case": "zero_hidden",
+      "comparison": {
+        "max_absolute": 0.0,
+        "pass": true,
+        "relative_frobenius": 0.0
+      },
+      "costs": [
+        {
+          "completed": true,
+          "cpu_seconds": 4.061500000007712e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 4.1027000406757e-05
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 3.067699999981244e-05,
+          "layer": -1,
+          "phase": "ridge_lu_factor",
+          "wall_seconds": 3.0346999665198382e-05
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 2.3242999999784075e-05,
+          "layer": -1,
+          "phase": "ridge_lu_solve",
+          "wall_seconds": 2.3163000150816515e-05
+        }
+      ],
+      "method": "lu",
+      "pass": true
+    },
+    {
+      "case": "rank_deficient",
+      "comparison": {
+        "max_absolute": 0.0,
+        "pass": true,
+        "relative_frobenius": 0.0
+      },
+      "costs": [
+        {
+          "completed": true,
+          "cpu_seconds": 3.5867000000244786e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 3.6688000363938045e-05
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 1.8094000000079546e-05,
+          "layer": -1,
+          "phase": "ridge_lu_factor",
+          "wall_seconds": 1.7953000678971875e-05
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 1.7842999999739817e-05,
+          "layer": -1,
+          "phase": "ridge_lu_solve",
+          "wall_seconds": 1.7833000129030552e-05
+        }
+      ],
+      "method": "lu",
+      "pass": true
+    },
+    {
+      "case": "noncontiguous",
+      "comparison": {
+        "max_absolute": 0.0,
+        "pass": true,
+        "relative_frobenius": 0.0
+      },
+      "costs": [
+        {
+          "completed": true,
+          "cpu_seconds": 3.2620999999899425e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 3.2871000257728156e-05
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 1.462700000010031e-05,
+          "layer": -1,
+          "phase": "ridge_lu_factor",
+          "wall_seconds": 1.4467000255535822e-05
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 1.5428999999844706e-05,
+          "layer": -1,
+          "phase": "ridge_lu_solve",
+          "wall_seconds": 1.5388999599963427e-05
+        }
+      ],
+      "method": "lu",
+      "pass": true
+    },
+    {
+      "case": "lambda_zero",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 5.8709999999351226e-06,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 6.080999810365029e-06
+        }
+      ],
+      "error": {
+        "message": "lambda must be finite and strictly positive",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 39, in common\n    positive(lam, 'lambda')\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 21, in positive\n    raise ValueError(name + ' must be finite and strictly positive')\nValueError: lambda must be finite and strictly positive\n",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "method": "lu",
+      "pass": true
+    },
+    {
+      "case": "lambda_negative",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 1.1391000000138263e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 1.2202999641885981e-05
+        }
+      ],
+      "error": {
+        "message": "lambda must be finite and strictly positive",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 39, in common\n    positive(lam, 'lambda')\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 21, in positive\n    raise ValueError(name + ' must be finite and strictly positive')\nValueError: lambda must be finite and strictly positive\n",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "method": "lu",
+      "pass": true
+    },
+    {
+      "case": "lambda_nan",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 7.112999999669967e-06,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 7.564000043203123e-06
+        }
+      ],
+      "error": {
+        "message": "lambda must be finite and strictly positive",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 39, in common\n    positive(lam, 'lambda')\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 21, in positive\n    raise ValueError(name + ' must be finite and strictly positive')\nValueError: lambda must be finite and strictly positive\n",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "method": "lu",
+      "pass": true
+    },
+    {
+      "case": "lambda_infinity",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 5.911000000136113e-06,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 6.082000254536979e-06
+        }
+      ],
+      "error": {
+        "message": "lambda must be finite and strictly positive",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 39, in common\n    positive(lam, 'lambda')\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 21, in positive\n    raise ValueError(name + ' must be finite and strictly positive')\nValueError: lambda must be finite and strictly positive\n",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "method": "lu",
+      "pass": true
+    },
+    {
+      "case": "hidden_nan",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 2.2281999999762547e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 2.236199998151278e-05
+        }
+      ],
+      "error": {
+        "message": "nonfinite input, intermediate or output",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 40, in common\n    matrix(hidden, targets)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 16, in matrix\n    finite(*arrays)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 10, in finite\n    raise ValueError('nonfinite input, intermediate or output')\nValueError: nonfinite input, intermediate or output\n",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "method": "lu",
+      "pass": true
+    },
+    {
+      "case": "targets_infinity",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 7.074300000020628e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 7.102299969119485e-05
+        }
+      ],
+      "error": {
+        "message": "nonfinite input, intermediate or output",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 40, in common\n    matrix(hidden, targets)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 16, in matrix\n    finite(*arrays)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 10, in finite\n    raise ValueError('nonfinite input, intermediate or output')\nValueError: nonfinite input, intermediate or output\n",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "method": "lu",
+      "pass": true
+    },
+    {
+      "case": "wrong_shape",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 2.2973999999731376e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 2.323399985471042e-05
+        }
+      ],
+      "error": {
+        "message": "incompatible ridge dimensions",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 42, in common\n    raise ValueError('incompatible ridge dimensions')\nValueError: incompatible ridge dimensions\n",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "method": "lu",
+      "pass": true
+    },
+    {
+      "case": "float32",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 1.043899999997322e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 1.0920999557129107e-05
+        }
+      ],
+      "error": {
+        "message": "nonempty float64 matrices are required",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 40, in common\n    matrix(hidden, targets)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 15, in matrix\n    raise ValueError('nonempty float64 matrices are required')\nValueError: nonempty float64 matrices are required\n",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "method": "lu",
+      "pass": true
+    },
+    {
+      "case": "finite_overflow",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 3.743899999975042e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 3.7509999856411014e-05
+        }
+      ],
+      "error": {
+        "message": "overflow encountered in matmul",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 45, in common\n    normal = hidden.T @ hidden + lam * np.eye(hidden.shape[1])\n             ~~~~~~~~~^~~~~~~~\nFloatingPointError: overflow encountered in matmul\n",
+        "type": "FloatingPointError"
+      },
+      "expected_refusal": true,
+      "method": "lu",
+      "pass": true
+    },
+    {
+      "case": "ordinary",
+      "comparison": {
+        "max_absolute": 5.551115123125783e-17,
+        "pass": true,
+        "relative_frobenius": 8.138423342005028e-17
+      },
+      "costs": [
+        {
+          "completed": true,
+          "cpu_seconds": 5.244900000000996e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 5.260900070425123e-05
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 0.00012254800000022215,
+          "layer": -1,
+          "phase": "ridge_cholesky_factor",
+          "wall_seconds": 0.00012183799935883144
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 0.0002696730000000258,
+          "layer": -1,
+          "phase": "ridge_triangular_forward",
+          "wall_seconds": 0.0002685919998839381
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 4.631700000023997e-05,
+          "layer": -1,
+          "phase": "ridge_triangular_backward",
+          "wall_seconds": 4.6205999751691706e-05
+        }
+      ],
+      "method": "cholesky",
+      "pass": true
+    },
+    {
+      "case": "zero_hidden",
+      "comparison": {
+        "max_absolute": 0.0,
+        "pass": true,
+        "relative_frobenius": 0.0
+      },
+      "costs": [
+        {
+          "completed": true,
+          "cpu_seconds": 3.513500000007497e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 3.542600006767316e-05
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 2.2352000000225303e-05,
+          "layer": -1,
+          "phase": "ridge_cholesky_factor",
+          "wall_seconds": 2.2180999621923547e-05
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 2.1239000000061736e-05,
+          "layer": -1,
+          "phase": "ridge_triangular_forward",
+          "wall_seconds": 2.1210000340943225e-05
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 1.5117999999869625e-05,
+          "layer": -1,
+          "phase": "ridge_triangular_backward",
+          "wall_seconds": 1.5088000509422272e-05
+        }
+      ],
+      "method": "cholesky",
+      "pass": true
+    },
+    {
+      "case": "rank_deficient",
+      "comparison": {
+        "max_absolute": 2.7755575615628914e-17,
+        "pass": true,
+        "relative_frobenius": 5.2788065775185225e-17
+      },
+      "costs": [
+        {
+          "completed": true,
+          "cpu_seconds": 3.3913000000218574e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 3.4565000532893464e-05
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 1.8995000000021633e-05,
+          "layer": -1,
+          "phase": "ridge_cholesky_factor",
+          "wall_seconds": 1.882499964267481e-05
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 1.8735000000269508e-05,
+          "layer": -1,
+          "phase": "ridge_triangular_forward",
+          "wall_seconds": 1.865499962150352e-05
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 1.5008000000094057e-05,
+          "layer": -1,
+          "phase": "ridge_triangular_backward",
+          "wall_seconds": 1.4987999747972935e-05
+        }
+      ],
+      "method": "cholesky",
+      "pass": true
+    },
+    {
+      "case": "noncontiguous",
+      "comparison": {
+        "max_absolute": 5.551115123125783e-17,
+        "pass": true,
+        "relative_frobenius": 8.916968020609967e-17
+      },
+      "costs": [
+        {
+          "completed": true,
+          "cpu_seconds": 3.232000000030766e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 3.259100049035624e-05
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 5.108499999995075e-05,
+          "layer": -1,
+          "phase": "ridge_cholesky_factor",
+          "wall_seconds": 5.057399994257139e-05
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 1.952599999999194e-05,
+          "layer": -1,
+          "phase": "ridge_triangular_forward",
+          "wall_seconds": 1.9406000319577288e-05
+        },
+        {
+          "completed": true,
+          "cpu_seconds": 1.4557000000081644e-05,
+          "layer": -1,
+          "phase": "ridge_triangular_backward",
+          "wall_seconds": 1.4606999684474431e-05
+        }
+      ],
+      "method": "cholesky",
+      "pass": true
+    },
+    {
+      "case": "lambda_zero",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 5.170000000109809e-06,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 5.580999641097151e-06
+        }
+      ],
+      "error": {
+        "message": "lambda must be finite and strictly positive",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 39, in common\n    positive(lam, 'lambda')\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 21, in positive\n    raise ValueError(name + ' must be finite and strictly positive')\nValueError: lambda must be finite and strictly positive\n",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "method": "cholesky",
+      "pass": true
+    },
+    {
+      "case": "lambda_negative",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 7.302999999847515e-06,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 7.763999747112393e-06
+        }
+      ],
+      "error": {
+        "message": "lambda must be finite and strictly positive",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 39, in common\n    positive(lam, 'lambda')\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 21, in positive\n    raise ValueError(name + ' must be finite and strictly positive')\nValueError: lambda must be finite and strictly positive\n",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "method": "cholesky",
+      "pass": true
+    },
+    {
+      "case": "lambda_nan",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 6.25199999992887e-06,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 6.662000487267505e-06
+        }
+      ],
+      "error": {
+        "message": "lambda must be finite and strictly positive",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 39, in common\n    positive(lam, 'lambda')\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 21, in positive\n    raise ValueError(name + ' must be finite and strictly positive')\nValueError: lambda must be finite and strictly positive\n",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "method": "cholesky",
+      "pass": true
+    },
+    {
+      "case": "lambda_infinity",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 7.894999999980001e-06,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 8.615999831818044e-06
+        }
+      ],
+      "error": {
+        "message": "lambda must be finite and strictly positive",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 39, in common\n    positive(lam, 'lambda')\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 21, in positive\n    raise ValueError(name + ' must be finite and strictly positive')\nValueError: lambda must be finite and strictly positive\n",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "method": "cholesky",
+      "pass": true
+    },
+    {
+      "case": "hidden_nan",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 2.319300000008795e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 2.377500004513422e-05
+        }
+      ],
+      "error": {
+        "message": "nonfinite input, intermediate or output",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 40, in common\n    matrix(hidden, targets)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 16, in matrix\n    finite(*arrays)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 10, in finite\n    raise ValueError('nonfinite input, intermediate or output')\nValueError: nonfinite input, intermediate or output\n",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "method": "cholesky",
+      "pass": true
+    },
+    {
+      "case": "targets_infinity",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 2.106899999976264e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 2.133999987563584e-05
+        }
+      ],
+      "error": {
+        "message": "nonfinite input, intermediate or output",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 40, in common\n    matrix(hidden, targets)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 16, in matrix\n    finite(*arrays)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 10, in finite\n    raise ValueError('nonfinite input, intermediate or output')\nValueError: nonfinite input, intermediate or output\n",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "method": "cholesky",
+      "pass": true
+    },
+    {
+      "case": "wrong_shape",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 1.90650000000403e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 1.9176000023435336e-05
+        }
+      ],
+      "error": {
+        "message": "incompatible ridge dimensions",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 42, in common\n    raise ValueError('incompatible ridge dimensions')\nValueError: incompatible ridge dimensions\n",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "method": "cholesky",
+      "pass": true
+    },
+    {
+      "case": "float32",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 1.1510999999853055e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 1.2012999832222704e-05
+        }
+      ],
+      "error": {
+        "message": "nonempty float64 matrices are required",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 40, in common\n    matrix(hidden, targets)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 15, in matrix\n    raise ValueError('nonempty float64 matrices are required')\nValueError: nonempty float64 matrices are required\n",
+        "type": "ValueError"
+      },
+      "expected_refusal": true,
+      "method": "cholesky",
+      "pass": true
+    },
+    {
+      "case": "finite_overflow",
+      "costs": [
+        {
+          "completed": false,
+          "cpu_seconds": 3.194999999989179e-05,
+          "layer": -1,
+          "phase": "ridge_common_validation_gram_cross",
+          "wall_seconds": 3.2219999411609024e-05
+        }
+      ],
+      "error": {
+        "message": "overflow encountered in matmul",
+        "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/run.py\", line 130, in controls\n    ridge(hidden, targets, lam, method, row['costs'], -1)\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 51, in ridge\n    normal, cross = clocked(costs, 'ridge_common_validation_gram_cross', common, layer)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 28, in clocked\n    result = call()\n             ^^^^^^\n  File \"/workspace/scratch/f0372dfc6ee1/hepta-research/qualification/deepafl_rank_reduction_20261205_f0372/head_solver_followup/fit.py\", line 45, in common\n    normal = hidden.T @ hidden + lam * np.eye(hidden.shape[1])\n             ~~~~~~~~~^~~~~~~~\nFloatingPointError: overflow encountered in matmul\n",
+        "type": "FloatingPointError"
+      },
+      "expected_refusal": true,
+      "method": "cholesky",
+      "pass": true
+    }
+  ]
+}
