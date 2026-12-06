@@ -146,18 +146,35 @@ pub fn migrate_owner_root_v1(
         "heads",
     ] {
         let path = root.join(directory);
-        if path.exists() {
-            let metadata = fs::symlink_metadata(&path)?;
-            if metadata.file_type().is_symlink() || !metadata.is_dir() {
+        match fs::symlink_metadata(&path) {
+            Ok(metadata) if metadata.file_type().is_symlink() || !metadata.is_dir() => {
                 return Err(ArtifactOwnerReconciliationError::PathBoundary);
             }
+            Ok(_) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(error.into()),
         }
     }
     let host = root.join("host");
-    if !host.exists() {
-        create_directory(&host)?;
+    match fs::symlink_metadata(&host) {
+        Ok(metadata) if metadata.file_type().is_symlink() || !metadata.is_dir() => {
+            return Err(ArtifactOwnerReconciliationError::PathBoundary);
+        }
+        Ok(_) => {}
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            create_directory(&host)?;
+        }
+        Err(error) => return Err(error.into()),
     }
     let marker = host.join("schema-v1");
+    match fs::symlink_metadata(&marker) {
+        Ok(metadata) if metadata.file_type().is_symlink() || !metadata.is_file() => {
+            return Err(ArtifactOwnerReconciliationError::PathBoundary);
+        }
+        Ok(_) => {}
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+        Err(error) => return Err(error.into()),
+    }
     match fs::read(&marker) {
         Ok(bytes) if bytes == OWNER_SCHEMA_MAGIC => Ok(()),
         Ok(_) => Err(ArtifactOwnerReconciliationError::UnsupportedSchema),
