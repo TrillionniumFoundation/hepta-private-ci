@@ -45,6 +45,27 @@ rust_test(
     ],
 )
 
+# Link the ordinary library so the CNS denial regression exercises production
+# admission, independently of the crate-local cfg(test) reference mechanics.
+rust_test(
+    name = "hepta-operator-acceptance-cns-non-test-owner-denial",
+    srcs = ["tests/cell_split_cns_non_test_owner_denial.rs"],
+    crate_name = "cell_split_cns_non_test_owner_denial",
+    crate_root = "tests/cell_split_cns_non_test_owner_denial.rs",
+    edition = "2024",
+    tags = ["no-remote-cache"],
+    target_compatible_with = select({
+        "@platforms//os:linux": [],
+        "@platforms//os:macos": [],
+        "//conditions:default": ["@platforms//:incompatible"],
+    }),
+    deps = [
+        ":hepta-operator-acceptance-lib",
+        "@crates//:sha2",
+        "@crates//:tempfile",
+    ],
+)
+
 rust_binary(
     name = "hepta-operator-acceptance",
     srcs = ["src/main.rs"],
