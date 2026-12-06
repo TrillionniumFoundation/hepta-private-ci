@@ -496,7 +496,11 @@ impl StreamableHttpClient for StreamableHttpClientAdapter {
                     "MCP OAuth discovery session cleanup exceeded initialization deadline".into(),
                 ));
             };
-            Some(u64::try_from(remaining.as_millis()).unwrap_or(u64::MAX).max(1))
+            Some(
+                u64::try_from(remaining.as_millis())
+                    .unwrap_or(u64::MAX)
+                    .max(1),
+            )
         } else {
             None
         };

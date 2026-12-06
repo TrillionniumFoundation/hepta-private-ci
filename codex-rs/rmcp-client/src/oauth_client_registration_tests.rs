@@ -911,7 +911,10 @@ async fn oauth_probe_does_not_reuse_configured_session_header() -> Result<()> {
         Some(HashMap::from([
             ("mcp-session-id".to_string(), "existing-session".to_string()),
             ("x-fixture".to_string(), "configured-sentinel".to_string()),
-            ("authorization".to_string(), "Bearer fixture-token".to_string()),
+            (
+                "authorization".to_string(),
+                "Bearer fixture-token".to_string(),
+            ),
         ])),
         /*env_http_headers*/ None,
     )?;
@@ -924,8 +927,14 @@ async fn oauth_probe_does_not_reuse_configured_session_header() -> Result<()> {
             (
                 request.method.as_str(),
                 request.url.path(),
-                request.headers.get("mcp-session-id").and_then(|value| value.to_str().ok()),
-                request.headers.get("x-fixture").and_then(|value| value.to_str().ok()),
+                request
+                    .headers
+                    .get("mcp-session-id")
+                    .and_then(|value| value.to_str().ok()),
+                request
+                    .headers
+                    .get("x-fixture")
+                    .and_then(|value| value.to_str().ok()),
             )
         })
         .collect();
@@ -933,13 +942,29 @@ async fn oauth_probe_does_not_reuse_configured_session_header() -> Result<()> {
         operations,
         vec![
             ("POST", "/mcp", None, Some("configured-sentinel")),
-            ("DELETE", "/mcp", Some("fresh-probe-session"), Some("configured-sentinel")),
-            ("POST", "/register", Some("existing-session"), Some("configured-sentinel")),
+            (
+                "DELETE",
+                "/mcp",
+                Some("fresh-probe-session"),
+                Some("configured-sentinel")
+            ),
+            (
+                "POST",
+                "/register",
+                Some("existing-session"),
+                Some("configured-sentinel")
+            ),
         ]
     );
-    assert!(requests.iter().filter(|request| {
-        request.url.path() == "/mcp" && (request.method == "POST" || request.method == "DELETE")
-    }).all(|request| !request.headers.contains_key("authorization")));
+    assert!(
+        requests
+            .iter()
+            .filter(|request| {
+                request.url.path() == "/mcp"
+                    && (request.method == "POST" || request.method == "DELETE")
+            })
+            .all(|request| !request.headers.contains_key("authorization"))
+    );
     Ok(())
 }
 
@@ -948,15 +973,16 @@ async fn oauth_probe_cleanup_shares_initialization_deadline() -> Result<()> {
     let server = MockServer::start().await;
     Mock::given(method("POST"))
         .and(path("/mcp"))
-        .respond_with(probe_initialization_response("fresh-probe-session")
-            .set_delay(Duration::from_millis(/*millis*/ 300)))
+        .respond_with(
+            probe_initialization_response("fresh-probe-session")
+                .set_delay(Duration::from_millis(/*millis*/ 300)),
+        )
         .mount(&server)
         .await;
     Mock::given(method("DELETE"))
         .and(path("/mcp"))
         .and(header("mcp-session-id", "fresh-probe-session"))
-        .respond_with(ResponseTemplate::new(204)
-            .set_delay(Duration::from_millis(/*millis*/ 300)))
+        .respond_with(ResponseTemplate::new(204).set_delay(Duration::from_millis(/*millis*/ 300)))
         .mount(&server)
         .await;
     Mock::given(method("POST"))
@@ -980,7 +1006,13 @@ async fn oauth_probe_cleanup_shares_initialization_deadline() -> Result<()> {
     .expect_err("DELETE must not receive a new 500ms budget after initialization");
     assert!(format!("{error:#}").contains("MCP OAuth discovery session cleanup"));
     let requests = requests_to(&server, "/mcp").await;
-    assert_eq!(requests.iter().filter(|request| request.method == "DELETE").count(), 1);
+    assert_eq!(
+        requests
+            .iter()
+            .filter(|request| request.method == "DELETE")
+            .count(),
+        1
+    );
     assert_eq!(requests_to(&server, "/register").await.len(), 0);
     Ok(())
 }
@@ -993,7 +1025,11 @@ async fn assert_rejected_probe_cleans_session(
         let server = MockServer::start().await;
         Mock::given(method("POST"))
             .and(path("/mcp"))
-            .respond_with(response.clone().insert_header("mcp-session-id", "fresh-probe-session"))
+            .respond_with(
+                response
+                    .clone()
+                    .insert_header("mcp-session-id", "fresh-probe-session"),
+            )
             .mount(&server)
             .await;
         Mock::given(method("DELETE"))
@@ -1002,13 +1038,10 @@ async fn assert_rejected_probe_cleans_session(
             .respond_with(ResponseTemplate::new(cleanup_status))
             .mount(&server)
             .await;
-        let error = probe_login_with_deadline(
-            &server,
-            HeaderMap::new(),
-            Duration::from_secs(/*secs*/ 2),
-        )
-        .await
-        .expect_err("a rejected initialization body must not advance OAuth login");
+        let error =
+            probe_login_with_deadline(&server, HeaderMap::new(), Duration::from_secs(/*secs*/ 2))
+                .await
+                .expect_err("a rejected initialization body must not advance OAuth login");
         assert!(format!("{error:#}").contains(expected_error));
         if cleanup_status == 500 {
             assert!(format!("{error:#}").contains("MCP OAuth discovery session cleanup failed"));
@@ -1037,8 +1070,7 @@ async fn malformed_oauth_probe_response_releases_advertised_session() -> Result<
 #[tokio::test]
 async fn oversized_oauth_probe_response_releases_advertised_session() -> Result<()> {
     assert_rejected_probe_cleans_session(
-        ResponseTemplate::new(201)
-            .set_body_raw(vec![b'x'; 1024 * 1024 + 1], "application/json"),
+        ResponseTemplate::new(201).set_body_raw(vec![b'x'; 1024 * 1024 + 1], "application/json"),
         "response body exceeds 1048576 bytes",
     )
     .await
@@ -1050,16 +1082,14 @@ async fn rejected_http_response_cannot_authorize_probe_session_cleanup() -> Resu
         let server = MockServer::start().await;
         Mock::given(method("POST"))
             .and(path("/mcp"))
-            .respond_with(ResponseTemplate::new(status)
-                .insert_header("mcp-session-id", "unrelated-session"))
+            .respond_with(
+                ResponseTemplate::new(status).insert_header("mcp-session-id", "unrelated-session"),
+            )
             .mount(&server)
             .await;
-        let result = probe_login_with_deadline(
-            &server,
-            HeaderMap::new(),
-            Duration::from_secs(/*secs*/ 2),
-        )
-        .await;
+        let result =
+            probe_login_with_deadline(&server, HeaderMap::new(), Duration::from_secs(/*secs*/ 2))
+                .await;
         assert!(result.is_err());
         let requests = server.received_requests().await.expect("record requests");
         let operations: Vec<_> = requests
