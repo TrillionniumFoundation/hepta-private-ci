@@ -1,3 +1,4 @@
+mod cell_split_execution_owner;
 mod cell_split_production_contract;
 mod cell_split_production_runtime;
 mod cell_split_production_steps;
@@ -15,6 +16,7 @@ mod preflight;
 mod qualification_evidence;
 mod qualification_runs;
 mod receipt_store;
+mod requests;
 mod sshsig_strict;
 mod trust;
 
@@ -52,6 +54,10 @@ use trust::TRUST_POLICY_SCOPE;
 use trust::TrustAnchor;
 use trust::TrustInputs;
 
+pub use cell_split_execution_owner::CellSplitExecutionErrorV1;
+pub use cell_split_execution_owner::CellSplitExecutionIntentV1;
+pub use cell_split_execution_owner::CellSplitExecutionPlanV1;
+pub use cell_split_execution_owner::CellSplitExecutionStepV1;
 pub use cell_split_production_runtime::ArtifactCasRegistryPacketV1;
 pub use cell_split_production_runtime::ArtifactOwnerHandleV1;
 pub use cell_split_production_runtime::BaselinePacketV1;
@@ -143,6 +149,9 @@ pub use g5_trust::prepare_g5_challenge;
 pub use model::PreparedChallenge;
 pub use model::SealedAcceptance;
 pub use preflight::require_formal_environment;
+pub use requests::PrepareRequest;
+pub use requests::ReadReceiptRequest;
+pub use requests::VerifyRequest;
 
 const CHALLENGE_SCHEMA: &str = "hepta_operator_acceptance_v1";
 const RECEIPT_SCHEMA: &str = "hepta_operator_acceptance_receipt_v1";
@@ -165,34 +174,6 @@ pub enum AcceptanceError {
     Io(#[from] std::io::Error),
     #[error("operator acceptance serialization failed: {0}")]
     Serialization(String),
-}
-
-pub struct PrepareRequest<'a> {
-    pub allowed_signers_path: &'a Path,
-    pub externally_pinned_trust_policy_sha256: &'a str,
-    pub product_audit_root: &'a Path,
-    pub qualification_root: &'a Path,
-    pub sidecar_root: &'a Path,
-    pub trust_policy_path: &'a Path,
-}
-
-pub struct VerifyRequest<'a> {
-    pub allowed_signers_path: &'a Path,
-    pub externally_pinned_trust_policy_sha256: &'a str,
-    pub product_audit_root: &'a Path,
-    pub qualification_root: &'a Path,
-    pub sidecar_root: &'a Path,
-    pub signature_path: &'a Path,
-    pub trust_policy_path: &'a Path,
-}
-
-pub struct ReadReceiptRequest<'a> {
-    pub allowed_signers_path: &'a Path,
-    pub externally_pinned_trust_policy_sha256: &'a str,
-    pub product_audit_root: &'a Path,
-    pub qualification_root: &'a Path,
-    pub sidecar_root: &'a Path,
-    pub trust_policy_path: &'a Path,
 }
 
 pub fn prepare(request: PrepareRequest<'_>) -> Result<PreparedChallenge, AcceptanceError> {
