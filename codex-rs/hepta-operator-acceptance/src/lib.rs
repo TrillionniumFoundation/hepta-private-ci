@@ -1,5 +1,7 @@
 mod acceptance_time;
 #[cfg(unix)]
+mod cell_split_child_state_cas;
+#[cfg(unix)]
 mod cell_split_effect_contracts;
 mod cell_split_execution_owner;
 mod cell_split_execution_port;
@@ -58,6 +60,12 @@ use trust::TRUST_POLICY_SCOPE;
 use trust::TrustAnchor;
 use trust::TrustInputs;
 
+#[cfg(unix)]
+pub use cell_split_child_state_cas::CellSplitChildStateCasErrorV1;
+#[cfg(unix)]
+pub use cell_split_child_state_cas::CellSplitChildStateCasOwnerV1;
+#[cfg(unix)]
+pub use cell_split_child_state_cas::CellSplitMigrationAuthorityPortV1;
 #[cfg(unix)]
 pub use cell_split_effect_contracts::CellSplitDurableEffectBackendV1;
 #[cfg(unix)]
