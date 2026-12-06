@@ -1,4 +1,3 @@
-
 #[cfg(unix)]
 #[test]
 fn guarded_cutover_commits_real_callback_once_and_replays_original_wal() {

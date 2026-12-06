@@ -1,4 +1,3 @@
-
 #[cfg(unix)]
 #[test]
 fn deleted_control_wal_cannot_bootstrap_a_fresh_history() {

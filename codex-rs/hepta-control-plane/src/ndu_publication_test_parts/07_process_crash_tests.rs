@@ -1,4 +1,3 @@
-
 #[cfg(unix)]
 #[test]
 fn abrupt_process_exit_after_control_begin_fences_recovery() {

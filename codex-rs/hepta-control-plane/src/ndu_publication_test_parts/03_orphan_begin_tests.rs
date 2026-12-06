@@ -1,4 +1,3 @@
-
 #[cfg(unix)]
 #[test]
 fn original_pending_begin_inspector_reads_only_fsynced_wal_after_crash() {

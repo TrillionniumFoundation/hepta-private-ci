@@ -1,4 +1,3 @@
-
 #[cfg(unix)]
 #[test]
 fn fixed_stack_original_control_wal_tail_protects_short_and_multirow_histories() {

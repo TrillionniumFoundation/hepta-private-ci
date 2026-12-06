@@ -1,8 +1,8 @@
 use super::DOMAIN;
 use super::Digest32;
-use super::NduPublicationErrorV1;
 #[cfg(unix)]
 use super::FromStr;
+use super::NduPublicationErrorV1;
 
 /// Identifies bytes returned by the original CNS owner after its
 /// independent signed mutation/readback. This hash is not an authorization
