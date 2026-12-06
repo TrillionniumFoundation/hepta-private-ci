@@ -28,7 +28,7 @@ def absent_package_conjunction(predicate: str, package_names: set[str]) -> bool:
     if prefix is None or prefix.group(1) in package_names:
         return False
     token = re.compile(
-        r"\s*(package\([A-Za-z0-9_-]+\)|test\([A-Za-z0-9_:]+\)|kind\(test\)|[()&|])"
+        r"\s*(package\([A-Za-z0-9_-]+\)|test\(=?[A-Za-z0-9_:]+\)|kind\(test\)|[()&|])"
     )
     tokens: list[str] = []
     offset = 0
@@ -80,10 +80,45 @@ def absent_package_conjunction(predicate: str, package_names: set[str]) -> bool:
     return cursor == len(tokens) and not has_outer_union
 
 
+def absent_package_filter(predicate: str, package_names: set[str]) -> bool:
+    """Prove grouped unions false only when every arm is known inapplicable.
+
+    Preserve unsupported matchers, malformed expressions, and every union with
+    an applicable or unknown arm. Conjunctions retain the existing narrow proof.
+    """
+    predicate = predicate.strip()
+    if absent_package_conjunction(predicate, package_names):
+        return True
+    depth = 0
+    start = 0
+    arms: list[str] = []
+    closes_outer_early = False
+    for index, character in enumerate(predicate):
+        if character == "(":
+            depth += 1
+        elif character == ")":
+            depth -= 1
+            if depth < 0:
+                return False
+            if depth == 0 and index != len(predicate) - 1:
+                closes_outer_early = True
+        elif character == "|" and depth == 0:
+            arms.append(predicate[start:index])
+            start = index + 1
+    if depth != 0:
+        return False
+    if arms:
+        arms.append(predicate[start:])
+        return all(absent_package_filter(arm, package_names) for arm in arms)
+    if predicate.startswith("(") and predicate.endswith(")") and not closes_outer_early:
+        return absent_package_filter(predicate[1:-1], package_names)
+    return False
+
+
 def project_nextest_config(
     source: str, package_names: set[str]
 ) -> tuple[str, list[dict]]:
-    """Drop only provably inapplicable exact-package conjunction overrides."""
+    """Drop only provably inapplicable exact-package filter overrides."""
     sections: list[str] = []
     for line in source.splitlines(keepends=True):
         if line.startswith("[") or not sections:
@@ -99,7 +134,7 @@ def project_nextest_config(
             profile = match.group(1)
             row = tomllib.loads(section)["profile"][profile]["overrides"][0]
             predicate = row.get("filter", "")
-            if absent_package_conjunction(predicate, package_names):
+            if absent_package_filter(predicate, package_names):
                 removed.append({"profile": profile, "override": row})
                 continue
         kept.append(section)

@@ -104,6 +104,51 @@ retries = 3
                     project_nextest_config(source, {"present"}), (source, [])
                 )
 
+    def test_grouped_union_of_absent_packages_is_removed(self):
+        predicate = (
+            "(package(agentd) & (kind(test) | test(=runtime::writer))) | "
+            "(package(worker) & (test(=native::boundary) | test(=batch::full)))"
+        )
+        source = CONFIG.replace("package(absent) & test(unavailable)", predicate)
+        text, removed = project_nextest_config(source, {"present"})
+        self.assertEqual(len(removed), 1)
+        self.assertEqual(removed[0]["override"]["filter"], predicate)
+        self.assertEqual(
+            tomllib.loads(text)["profile"]["default"]["overrides"],
+            tomllib.loads(CONFIG)["profile"]["default"]["overrides"][:1],
+        )
+        for present_arm in ("agentd", "worker"):
+            with self.subTest(present_arm=present_arm):
+                self.assertEqual(
+                    project_nextest_config(source, {"present", present_arm}),
+                    (source, []),
+                )
+
+    def test_nested_absent_union_keeps_all_other_policy_bytes(self):
+        predicate = (
+            "(((package(absent) & test(=unavailable))) | "
+            "((package(missing) & kind(test)) | (package(other) & test(slow))))"
+        )
+        source = CONFIG.replace("package(absent) & test(unavailable)", predicate)
+        expected, _ = project_nextest_config(CONFIG, {"present"})
+        self.assertEqual(project_nextest_config(source, {"present"})[0], expected)
+
+    def test_grouped_union_with_unknown_or_malformed_arm_is_unchanged(self):
+        for predicate in (
+            "(package(absent) & test(unavailable)) | test(=present)",
+            "(package(absent) & test(unavailable)) | (package(~other) & kind(test))",
+            "(package(absent) & test(/unavailable|present/)) | (package(other) & kind(test))",
+            "(package(absent) & test(unavailable)) || (package(other) & kind(test))",
+            "(package(absent) & test(unavailable)) | (package(other) & kind(test)",
+            "(package(absent) & test(unavailable)) | !(package(other) & kind(test))",
+            "(package(absent) & test(unavailable)) & (package(other) & kind(test))",
+        ):
+            source = CONFIG.replace("package(absent) & test(unavailable)", predicate)
+            with self.subTest(predicate=predicate):
+                self.assertEqual(
+                    project_nextest_config(source, {"present"}), (source, [])
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
