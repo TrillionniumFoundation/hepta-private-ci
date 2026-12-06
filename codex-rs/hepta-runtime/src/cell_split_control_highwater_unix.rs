@@ -405,3 +405,7 @@ fn read_frame<T: DeserializeOwned>(
 #[cfg(test)]
 #[path = "cell_split_control_highwater_unix_tests.rs"]
 mod tests;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "cell_split_control_highwater_connect_tests.rs"]
+mod connect_tests;
