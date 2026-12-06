@@ -828,3 +828,6 @@ mod canonical_adapter_preflight_tests;
 
 #[path = "canonical_shadow_binding_tests.rs"]
 mod canonical_shadow_binding_tests;
+
+#[path = "canonical_profile_binding_tests.rs"]
+mod canonical_profile_binding_tests;

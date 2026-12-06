@@ -267,3 +267,7 @@ mod consumer_tests;
 #[cfg(test)]
 #[path = "contract_compatibility_tests.rs"]
 mod contract_compatibility_tests;
+
+#[cfg(test)]
+#[path = "consumer_profile_binding_tests.rs"]
+mod consumer_profile_binding_tests;

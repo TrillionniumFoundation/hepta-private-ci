@@ -316,9 +316,14 @@ impl ShadowComparisonReceiptV1 {
         Ok(())
     }
 
+    /// Structural validation also accepts historical profile receipts. Cutover
+    /// eligibility requires the profile implemented by this consumer registry.
     #[must_use]
     pub fn cutover_eligible(&self) -> bool {
-        self.validate().is_ok() && self.state == ShadowComparisonStateV1::Matched
+        self.validate().is_ok()
+            && self.state == ShadowComparisonStateV1::Matched
+            && self.profile_revision_digest
+                == Digest32::of_bytes(CONSUMER_PROFILE_REVISION_V1.as_bytes())
     }
 
     #[must_use]
