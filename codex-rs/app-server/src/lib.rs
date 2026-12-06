@@ -10,7 +10,6 @@ use codex_config::NoopThreadConfigLoader;
 use codex_core::config::Config;
 pub use codex_core::config::ThreadStoreConfig;
 use codex_core::resolve_installation_id;
-use codex_login::AuthManager;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use codex_utils_cli::CliConfigOverrides;
 use std::collections::HashMap;
@@ -98,6 +97,8 @@ fn is_unsupported_untrusted_approval_policy_error(err: &std::io::Error) -> bool 
 mod analytics_utils;
 mod app_info;
 mod app_server_tracing;
+mod provider_auth_store;
+pub use provider_auth_store::BorrowedProviderAuthStore;
 mod attestation;
 mod auth_mode;
 mod bespoke_event_handling;
@@ -510,6 +511,9 @@ pub enum PluginStartupTasks {
 
 #[derive(Clone)]
 pub struct AppServerRuntimeOptions {
+    /// Explicit operator-owned reference to a same-host provider credential
+    /// store. Runtime home, SQLite, and initialize identity remain independent.
+    pub borrowed_provider_auth_store: Option<BorrowedProviderAuthStore>,
     pub code_mode_host_transport: CodeModeHostTransport,
     pub plugin_startup_tasks: PluginStartupTasks,
     pub remote_control_startup_mode: RemoteControlStartupMode,
@@ -576,6 +580,10 @@ impl std::fmt::Debug for AppServerRuntimeOptions {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         formatter
             .debug_struct("AppServerRuntimeOptions")
+            .field(
+                "borrowed_provider_auth_store",
+                &self.borrowed_provider_auth_store.is_some(),
+            )
             .field("code_mode_host_transport", &self.code_mode_host_transport)
             .field("plugin_startup_tasks", &self.plugin_startup_tasks)
             .field(
@@ -622,7 +630,8 @@ impl std::fmt::Debug for AppServerRuntimeOptions {
 
 impl PartialEq for AppServerRuntimeOptions {
     fn eq(&self, other: &Self) -> bool {
-        self.code_mode_host_transport == other.code_mode_host_transport
+        self.borrowed_provider_auth_store == other.borrowed_provider_auth_store
+            && self.code_mode_host_transport == other.code_mode_host_transport
             && self.plugin_startup_tasks == other.plugin_startup_tasks
             && self.remote_control_startup_mode == other.remote_control_startup_mode
             && self.install_shutdown_signal_handler == other.install_shutdown_signal_handler
@@ -661,6 +670,7 @@ impl Eq for AppServerRuntimeOptions {}
 impl Default for AppServerRuntimeOptions {
     fn default() -> Self {
         Self {
+            borrowed_provider_auth_store: None,
             code_mode_host_transport: CodeModeHostTransport::Local,
             plugin_startup_tasks: PluginStartupTasks::Start,
             remote_control_startup_mode: RemoteControlStartupMode::ResolvePersisted,
@@ -735,10 +745,11 @@ pub async fn run_main_with_transport_options(
         .await
     {
         Ok(config) => {
-            let auth_manager =
-                AuthManager::shared_from_config(&config, /*enable_codex_api_key_env*/ false)
-                    .await
-                    .map_err(std::io::Error::other)?;
+            let auth_manager = provider_auth_store::runtime_auth_manager(
+                &config,
+                runtime_options.borrowed_provider_auth_store.as_ref(),
+            )
+            .await?;
             config_manager.replace_cloud_config_bundle_loader(
                 auth_manager,
                 config.chatgpt_base_url.clone(),
@@ -1004,10 +1015,11 @@ pub async fn run_main_with_transport_options(
     }
     drop(unix_socket_startup_lock);
 
-    let auth_manager =
-        AuthManager::shared_from_config(&config, /*enable_codex_api_key_env*/ false)
-            .await
-            .map_err(std::io::Error::other)?;
+    let auth_manager = provider_auth_store::runtime_auth_manager(
+        &config,
+        runtime_options.borrowed_provider_auth_store.as_ref(),
+    )
+    .await?;
 
     let remote_control_enabled = remote_control_policy == RemoteControlPolicy::Allowed
         && remote_control_explicitly_requested
@@ -1150,6 +1162,7 @@ pub async fn run_main_with_transport_options(
         let initialize_notification_sender = outgoing_message_sender.clone();
         let outbound_control_tx = outbound_control_tx;
         let processor = Arc::new(MessageProcessor::new(MessageProcessorArgs {
+            borrowed_provider_auth_store: runtime_options.borrowed_provider_auth_store.clone(),
             outgoing: outgoing_message_sender,
             analytics_events_client,
             arg0_paths,
