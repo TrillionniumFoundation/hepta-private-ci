@@ -93,7 +93,10 @@ fn content_batch(
         migration.operation_id().clone(),
         migration.parent_anchor(),
         migration.fence_digest(),
-        receipts.iter().map(|receipt| receipt.receipt_digest).collect(),
+        receipts
+            .iter()
+            .map(|receipt| receipt.receipt_digest)
+            .collect(),
         Digest32::of_bytes(b"content-only test witness; not a host commit"),
     )
 }
@@ -172,7 +175,10 @@ fn payload_receipts_reject_resealed_bindings_without_advancing_the_transaction()
         migration
             .record_payloads_durable(valid)
             .expect("valid actual payload receipts still advance");
-        assert_eq!(migration.phase(), CellStateMigrationPhaseV1::PayloadsDurable);
+        assert_eq!(
+            migration.phase(),
+            CellStateMigrationPhaseV1::PayloadsDurable
+        );
     }
 }
 
@@ -215,7 +221,9 @@ fn batch_commit_rejects_wrong_phase_and_resealed_bindings_without_acknowledgment
             ),
         }
         assert_eq!(observation(&migration), before, "action: {action:?}");
-        migration.record_payloads_durable(receipts).expect("payloads");
+        migration
+            .record_payloads_durable(receipts)
+            .expect("payloads");
         migration.commit_children(batch).expect("content batch");
         let receipt = migration.acknowledge().expect("content state transition");
         assert_eq!(receipt.phase, CellStateMigrationPhaseV1::Acknowledged);
@@ -238,7 +246,9 @@ fn batch_commit_rejects_wrong_phase_and_resealed_bindings_without_acknowledgment
         let files = PayloadFiles::new();
         let receipts = files.persist(&migration);
         let valid = content_batch(&migration, &receipts);
-        migration.record_payloads_durable(receipts).expect("payloads");
+        migration
+            .record_payloads_durable(receipts)
+            .expect("payloads");
         let mut invalid = valid.clone();
         match mutation {
             BatchMutation::Operation => {
@@ -284,7 +294,9 @@ fn batch_commit_rejects_wrong_phase_and_resealed_bindings_without_acknowledgment
             "mutation: {mutation:?}"
         );
         assert_eq!(observation(&migration), before, "mutation: {mutation:?}");
-        migration.commit_children(valid).expect("valid content batch");
+        migration
+            .commit_children(valid)
+            .expect("valid content batch");
         let receipt = migration.acknowledge().expect("content state transition");
         assert_eq!(receipt.phase, CellStateMigrationPhaseV1::Acknowledged);
         assert!(migration.parent_retirement_is_fenced());

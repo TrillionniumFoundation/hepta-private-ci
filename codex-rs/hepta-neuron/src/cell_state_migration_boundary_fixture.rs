@@ -1,7 +1,9 @@
 // Original Child CAS fixture: complete production-valid contract and Sparse projection.
-// Only crate paths and the private prepared helper visibility are adapted.
+// Crate paths and prepared visibility are adapted; an unused index is removed.
 
+use crate::CellStateMigrationV1;
 use crate::CellStateSplitPlanV1 as NeuronSplitPlan;
+use crate::JournalAnchor;
 use crate::SparseConfig;
 use crate::SparseTick;
 use crate::canonical_partition_digest_v1;
@@ -23,11 +25,9 @@ use codex_hepta_types::CellSplitV1;
 use codex_hepta_types::CellStateSplitPlanV1 as SemanticStatePlan;
 use codex_hepta_types::CellStateTransformKindV1;
 use codex_hepta_types::CellStateTransformV1;
+use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
-use crate::CellStateMigrationV1;
-use crate::JournalAnchor;
-use codex_hepta_types::Digest32;
 
 const Q: i64 = 1 << 24;
 fn id(value: &str) -> StableId {
@@ -57,8 +57,7 @@ fn transform(kind: CellStateTransformKindV1, mapping: Digest32) -> CellStateTran
 fn contract() -> CellSplitV1 {
     let children = vec!["a", "b"]
         .into_iter()
-        .enumerate()
-        .map(|(_index, suffix)| CellChildV1 {
+        .map(|suffix| CellChildV1 {
             child_cell_id: id(&format!("cell.{suffix}")),
             child_generation: g(8),
             child_scope_digest: digest(&format!("scope-{suffix}")),
