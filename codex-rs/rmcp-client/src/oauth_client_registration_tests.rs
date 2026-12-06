@@ -989,33 +989,39 @@ async fn assert_rejected_probe_cleans_session(
     response: ResponseTemplate,
     expected_error: &str,
 ) -> Result<()> {
-    let server = MockServer::start().await;
-    Mock::given(method("POST"))
-        .and(path("/mcp"))
-        .respond_with(response.insert_header("mcp-session-id", "fresh-probe-session"))
-        .mount(&server)
-        .await;
-    Mock::given(method("DELETE"))
-        .and(path("/mcp"))
-        .and(header("mcp-session-id", "fresh-probe-session"))
-        .respond_with(ResponseTemplate::new(204))
-        .mount(&server)
-        .await;
-    let error = probe_login_with_deadline(
-        &server,
-        HeaderMap::new(),
-        Duration::from_secs(/*secs*/ 2),
-    )
-    .await
-    .expect_err("a rejected initialization body must not advance OAuth login");
-    assert!(format!("{error:#}").contains(expected_error));
-    let requests = server.received_requests().await.expect("record requests");
-    let operations: Vec<_> = requests
-        .iter()
-        .filter(|request| request.method == "POST" || request.method == "DELETE")
-        .map(|request| (request.method.as_str(), request.url.path()))
-        .collect();
-    assert_eq!(operations, vec![("POST", "/mcp"), ("DELETE", "/mcp")]);
+    for cleanup_status in [204, 500] {
+        let server = MockServer::start().await;
+        Mock::given(method("POST"))
+            .and(path("/mcp"))
+            .respond_with(response.insert_header("mcp-session-id", "fresh-probe-session"))
+            .mount(&server)
+            .await;
+        Mock::given(method("DELETE"))
+            .and(path("/mcp"))
+            .and(header("mcp-session-id", "fresh-probe-session"))
+            .respond_with(ResponseTemplate::new(cleanup_status))
+            .mount(&server)
+            .await;
+        let error = probe_login_with_deadline(
+            &server,
+            HeaderMap::new(),
+            Duration::from_secs(/*secs*/ 2),
+        )
+        .await
+        .expect_err("a rejected initialization body must not advance OAuth login");
+        assert!(format!("{error:#}").contains(expected_error));
+        if cleanup_status == 500 {
+            assert!(format!("{error:#}").contains("MCP OAuth discovery session cleanup failed"));
+            assert!(format!("{error:#}").contains("DELETE returned HTTP 500"));
+        }
+        let requests = server.received_requests().await.expect("record requests");
+        let operations: Vec<_> = requests
+            .iter()
+            .filter(|request| request.method == "POST" || request.method == "DELETE")
+            .map(|request| (request.method.as_str(), request.url.path()))
+            .collect();
+        assert_eq!(operations, vec![("POST", "/mcp"), ("DELETE", "/mcp")]);
+    }
     Ok(())
 }
 
