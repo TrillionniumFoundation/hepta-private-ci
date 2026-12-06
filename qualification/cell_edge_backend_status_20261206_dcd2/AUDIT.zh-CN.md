@@ -67,12 +67,12 @@ GitHub 实时核验 main 和 #8052；本地 git graph 显示 main 是8f3ad9祖�
 | main `494689d10dde0883f9140b9ed6c42f1c97833fac` | 默认分支；不含上述30个候选后续提交 |
 | `1fea30c632d24fb96eb2ffcdca4fa2827afd7ff0` | #8052 的发布 base，是8f3ad9祖先；reserved Memory fit 已纳入8f候选 |
 | `8f3ad9ed419dd9017fdf13c117a752649bfd8ead` | #8052 已发布、open、未 merge；本修复的准确父提交 |
-| 本地 hepta-training `5978026634ab21f1544b4b9d4df8e31f1348078e` | 既有 training 实现/证据来源；不在8f祖先链不代表同内容没整合。GitHub commits API 不识别此本地SHA，不作为公共永久链接 |
+| 本地 hepta-training `5978026634ab21f1544b4b9d4df8e31f1348078e` | 与发布 base `1fea30c632d24fb96eb2ffcdca4fa2827afd7ff0` 的完整 tree 完全相同，均为 `6a5c6a8e5f38572e6a0b234bbf0bd612b5d3abe3`；training 内容已纳入8f。GitHub commits API 不识别本地SHA，不将它作为公共永久链接 |
 | 本地 hepta-r3-freeze `b1bd5b3093afb4d8e6ad157a6e4dda21da42d4aa` | 本地 R3 工作；不在8f/main祖先链，API不识别此SHA；8f调用点没有该生产 freeze 路由 |
 | 本地 hepta-research `e6e1d2361b797e8308cad38d662e1e786ca10f48` | 独立研究成果，非8f/main祖先；其对照实验不能自动视为合并后的生产实现 |
 | reserved-runtime 工作树未提交组合 | 已有 R2/R3/R7 整合草稿和完整 gate 的失败记录；未追认到8f固定源。应保留其既有负结果，不重建或覆盖 |
 
-代码整合需要逐文件/tree 比较，不以 merge ancestry 单独裁定。云端离线中断了更细的 local tree 比较，故没有把未完成的比较写成已验证结论。
+代码整合需要逐文件/tree 比较，不以 merge ancestry 单独裁定。云端恢复后完成了原先中断的比较，完整结果在 `BRANCH_CONTENT_COMPARISON.json`。本地 training 与发布 base 是同一完整 tree；8f 在其上仅有7份 R7 代码文件变化。R3 与8f有31份代码路径差异，其中 `native_reserved_*` 和 `reserved_outcome_history*` 确实存在于 R3、缺于8f。research 与8f有207份代码路径差异；其变化方向逐项保留，不能把这一总数解释为207项未合并功能。此补充仅更新审计证据，不改变原受测 Rust 源。
 
 ## 6. 本轮闭合的具体 blocker
 
