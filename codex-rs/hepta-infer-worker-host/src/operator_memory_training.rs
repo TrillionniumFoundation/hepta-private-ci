@@ -15,7 +15,6 @@ use codex_hepta_contracts::authority_lease::AuthorityLeaseRegistry;
 use codex_hepta_memory::CognitiveAccess;
 use codex_hepta_memory::CognitiveScope;
 use codex_hepta_memory::FederationConsumerAccess;
-use codex_hepta_memory::LedgerSourceKind;
 use codex_hepta_memory::MemoryDraft;
 use codex_hepta_memory::MemoryLifecycleState;
 use codex_hepta_memory::MemoryRevisionDraft;
@@ -24,7 +23,6 @@ use codex_hepta_memory::SharedExperienceGrantV1;
 use codex_hepta_memory::SharedExperienceUseV1;
 use codex_hepta_memory::SharedReplayConsumerBudgetV1;
 use codex_hepta_memory::SharedReplayConsumerOutcomeV1;
-use codex_hepta_memory::SourceDraft;
 use codex_hepta_neuron::CellActionHeadBindingV1;
 use codex_hepta_neuron::CellHeadArtifactV1;
 use codex_hepta_neuron::CellHeadSourceSetTrainingBudgetV1;
@@ -40,6 +38,7 @@ use codex_hepta_neuron::FileAnchorWitnessStore;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
+use super::operator_action_sample::NativeActionMemoryIngressV1;
 use super::operator_action_sample::NativeCalibratedDatasetV1;
 use super::operator_action_sample::OperatorResult;
 
@@ -89,6 +88,7 @@ pub(crate) struct OperatorTrainingExecutionV1 {
 /// routing record; it is not an approval, source verifier or capability creator.
 pub(crate) async fn train_native_action_dataset_v1(
     dataset: &NativeCalibratedDatasetV1,
+    ingress: &NativeActionMemoryIngressV1,
     target: OperatorLearningTargetV1<'_>,
     owners: SingleUserLearningOwnersV1<'_>,
     attempt: OperatorTrainingAttemptV1,
@@ -144,24 +144,11 @@ pub(crate) async fn train_native_action_dataset_v1(
     let expires_at = observed_at
         .checked_add(300)
         .ok_or("Memory expiry overflow")?;
-    let mut citations = Vec::new();
-    for (source_digest, content) in dataset.evidence() {
-        citations.push(
-            owners
-                .memory
-                .append_source(
-                    owners.access,
-                    &SourceDraft {
-                        scope: CognitiveScope::AgentPrivate,
-                        kind: LedgerSourceKind::AssistantConclusion,
-                        event_key: format!("native-action:{}:{source_digest}", attempt.proposal_id),
-                        content: content.clone(),
-                        observed_at_unix_seconds: observed_at,
-                    },
-                )
-                .await?,
-        );
-    }
+    // Reuse only actual acknowledged native sources. Reading these citations
+    // grants no Replay or ModelUpdate; both original consumers still run below.
+    let citations = ingress
+        .citations_for(dataset, owners.memory, owners.access)
+        .await?;
     let mut uses = Vec::new();
     for (index, content) in rows.to_memory_shards(1_048_576)?.into_iter().enumerate() {
         // Verified means this exact physical association and row encoding were
@@ -202,36 +189,41 @@ pub(crate) async fn train_native_action_dataset_v1(
         );
     }
     let update_owner_id = StableId::new(owners.model_admin.owner_id())?;
-    let first = owners.memory.with_replay(
-        owners.consumer,
-        &replay_target,
-        &rows,
-        &uses,
-        attempt.replay_budget,
-        |entry| {
-            let mut journal = CellHeadSourceSetTrainingJournalV1::open(
-                attempt.journal_file,
-                attempt.witness,
-                CellHeadSourceSetTrainingOwnerBindingV1 {
-                    budget: attempt.journal_budget,
-                    training_owner_id: attempt.training_owner_id,
-                    attempt_id: attempt.proposal_id,
-                    sources: entry.source_grants().to_vec(),
-                    update_owner_id,
-                    update_authorization_id: attempt.model_lease_id.clone(),
-                },
-            )?;
-            let preview = journal.preview(&learner, &request, target.binding)?;
-            Ok((journal, preview))
-        },
-    )
-    .await?;
+    let first = owners
+        .memory
+        .with_replay(
+            owners.consumer,
+            &replay_target,
+            &rows,
+            &uses,
+            attempt.replay_budget,
+            |entry| {
+                let mut journal = CellHeadSourceSetTrainingJournalV1::open(
+                    attempt.journal_file,
+                    attempt.witness,
+                    CellHeadSourceSetTrainingOwnerBindingV1 {
+                        budget: attempt.journal_budget,
+                        training_owner_id: attempt.training_owner_id,
+                        attempt_id: attempt.proposal_id,
+                        sources: entry.source_grants().to_vec(),
+                        update_owner_id,
+                        update_authorization_id: attempt.model_lease_id.clone(),
+                    },
+                )?;
+                let preview = journal.preview(&learner, &request, target.binding)?;
+                Ok((journal, preview))
+            },
+        )
+        .await?;
     let (mut journal, preview) = match first.outcome {
         Ok(pair) => pair,
-        Err(error) => return Err(format!(
-            "preview callback refused: {error}; first source_postcheck: {:?}",
-            first.source_postcheck,
-        ).into()),
+        Err(error) => {
+            return Err(format!(
+                "preview callback refused: {error}; first source_postcheck: {:?}",
+                first.source_postcheck,
+            )
+            .into());
+        }
     };
     // This is descriptive persistence only. Preserve an actually produced
     // preview even if the independently returned postcheck refused it; no
@@ -265,20 +257,22 @@ pub(crate) async fn train_native_action_dataset_v1(
         attempt.model_lease_id,
         /*revision*/ 1,
     )?;
-    let result = owners.memory.with_replay(
-        owners.consumer,
-        &replay_target,
-        &rows,
-        &uses,
-        attempt.replay_budget,
-        |entry| {
-            let mut authorization = entry.authorization(&model);
-            journal
-                .admit(&mut learner, &request, target.binding, &mut authorization)?
-                .run()
-        },
-    )
-    .await?;
+    let result = owners
+        .memory
+        .with_replay(
+            owners.consumer,
+            &replay_target,
+            &rows,
+            &uses,
+            attempt.replay_budget,
+            |entry| {
+                let mut authorization = entry.authorization(&model);
+                journal
+                    .admit(&mut learner, &request, target.binding, &mut authorization)?
+                    .run()
+            },
+        )
+        .await?;
     Ok(OperatorTrainingExecutionV1 {
         request,
         journal,

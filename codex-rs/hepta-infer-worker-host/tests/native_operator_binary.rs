@@ -424,3 +424,122 @@ async fn native_operator_failed_terminal_preserves_original_output_without_captu
     host.shutdown().await;
     result
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn native_operator_persists_each_private_sample_before_later_teacher_failure()
+-> OperatorResult<()> {
+    let temporary = tempfile::tempdir()?;
+    fs::set_permissions(temporary.path(), fs::Permissions::from_mode(0o700))?;
+    let runtime = temporary.path().canonicalize()?;
+    let root = if let Some(path) = std::env::var_os("HEPTA_OPERATOR_INGRESS_TEST_ARTIFACT_ROOT") {
+        let path = PathBuf::from(path);
+        fixture::private_directory(&path)?;
+        path.canonicalize()?
+    } else {
+        runtime.clone()
+    };
+    let provider = responses::start_mock_server().await;
+    let calls = responses::mount_sse_sequence(
+        &provider,
+        vec![
+            fixture::response(0, "{\"action_id\":\"route:b\"}"),
+            fixture::response(1, "{\"action_id\":\"route:a\"}"),
+            responses::sse_failed(
+                "third-synthetic-quota-failure",
+                "insufficient_quota",
+                "Synthetic third request failure; preceding captures must remain in Memory.",
+            ),
+        ],
+    )
+    .await;
+    let host = CognitiveTestHost::start(
+        runtime.join("h"),
+        AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2e34")?,
+        fixture::MODEL,
+        &format!("{}/v1", provider.uri()),
+        &binary("codex")?,
+    )
+    .await?;
+    let result: OperatorResult<()> = async {
+        let health = AgentdClient::new(host.control_socket().into(), host.agent_id().clone(), 1)?
+            .health()
+            .await?;
+        let executable = binary("hepta-operator-self-imitation")?;
+        // The last task is the preassigned retention task. It is not attempted.
+        let config = configuration(&host, &health, &root, "partial-memory", &[-7, 3, 7, 5])?;
+        let config_path = root.join("partial-memory-config.json");
+        fixture::persist(&config_path, &serde_json::to_vec(&config)?)?;
+        let first = invoke(&executable, "--config", &config_path).await?;
+        fixture::persist(&root.join("partial-memory.stdout"), &first.stdout)?;
+        fixture::persist(&root.join("partial-memory.stderr"), &first.stderr)?;
+        assert!(!first.status.success());
+        assert_eq!(calls.requests().len(), 3);
+        let data = root.join("data-partial-memory");
+        let result_bytes = fs::read(data.join("result.json"))?;
+        let report: Value = serde_json::from_slice(&result_bytes)?;
+        assert_eq!(report["result"]["attempted_tasks"], 3);
+        assert_eq!(report["result"]["paired_tasks"], 2);
+        assert_eq!(report["result"]["memory_ingested_tasks"], 2);
+        assert_eq!(report["result"]["not_attempted_tasks"], 1);
+        assert!(
+            report["result"]["error"]
+                .as_str()
+                .ok_or("failure diagnostic")?
+                .contains("output-02.json")
+        );
+        let failure: Value = serde_json::from_slice(&fs::read(data.join("output-02.json"))?)?;
+        assert_eq!(failure["terminal_observed"], true);
+        assert_eq!(failure["status"], "failed");
+        let reopened: Value =
+            serde_json::from_slice(&fs::read(data.join("memory-ingress-recovery.json"))?)?;
+        assert_eq!(
+            reopened[0],
+            "actual-current-cut-close-reopen-and-citations-v2"
+        );
+        assert_eq!(
+            reopened[1], reopened[2],
+            "cold reads must retain the exact acknowledged anchor"
+        );
+        assert_eq!(
+            reopened[3]["samples"]
+                .as_array()
+                .ok_or("readback samples")?
+                .len(),
+            2
+        );
+        for index in 0..2 {
+            let receipt: Value = serde_json::from_slice(&fs::read(
+                data.join(format!("memory-ingest-{index:02}.json")),
+            )?)?;
+            assert_eq!(reopened[3]["samples"][index], receipt);
+            let raw = fs::read(data.join(format!("paired-{index:02}.json")))?;
+            assert_eq!(
+                receipt["evidence_sha256"],
+                Digest32::of_bytes(&raw).to_string()
+            );
+            assert_eq!(receipt["training_authority"], false);
+        }
+        assert_eq!(reopened[3]["source_grants_created"], 0);
+        assert_eq!(reopened[3]["model_update_issued"], false);
+        for absent in [
+            "memory-ingest-02.json",
+            "paired-02.json",
+            "output-03.json",
+            "training.journal",
+            "candidate-artifact.json",
+            "memory-ingress-recovery-error.json",
+        ] {
+            assert!(!data.join(absent).exists(), "unexpected artifact: {absent}");
+        }
+        let before = fs::read(data.join("memory-ingress-recovery.json"))?;
+        let replay = invoke(&executable, "--config", &config_path).await?;
+        assert!(!replay.status.success());
+        assert_eq!(calls.requests().len(), 3);
+        assert_eq!(fs::read(data.join("result.json"))?, result_bytes);
+        assert_eq!(fs::read(data.join("memory-ingress-recovery.json"))?, before);
+        Ok(())
+    }
+    .await;
+    host.shutdown().await;
+    result
+}

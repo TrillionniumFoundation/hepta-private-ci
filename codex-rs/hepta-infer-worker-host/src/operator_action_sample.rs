@@ -73,6 +73,12 @@ mod dataset;
 #[allow(unused_imports)]
 pub(crate) use dataset::NativeCalibratedDatasetV1;
 
+#[path = "operator_sample_memory.rs"]
+mod memory;
+// Shared source is also included by tests that do not construct a Memory owner.
+#[allow(unused_imports)]
+pub(crate) use memory::NativeActionMemoryIngressV1;
+
 /// Freeze the actual supplied score meanings, not an opaque unexplained hash.
 pub(crate) fn operator_score_semantics_digest_v1(text: &str) -> OperatorResult<Digest32> {
     if text.is_empty() || text.len() > 4096 {

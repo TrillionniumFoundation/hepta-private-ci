@@ -33,8 +33,10 @@ use codex_hepta_memory::SharedExperienceUseV1;
 use codex_hepta_memory::SharedReplayConsumerBudgetV1;
 use codex_hepta_memory::SharedReplayConsumerOutcomeV1;
 use codex_hepta_memory::SharedReplayOwnerV1;
+use codex_hepta_memory::SourceCitationRecord;
 use codex_hepta_memory::SourceDraft;
 use codex_hepta_memory::SourceRevisionId;
+use codex_hepta_memory::StableMemoryId;
 use codex_hepta_neuron::CellHeadSourceRowsViewV1;
 use codex_hepta_neuron::CellHeadTrainingErrorV1;
 use codex_hepta_paths::HeptaAgentLayout;
@@ -280,6 +282,36 @@ impl HostCurrentCutMemoryV1 {
 
     pub async fn close(self) {
         self.store.close().await;
+    }
+
+    /// Descriptive owner reads, not Replay or ModelUpdate authorization. Hold
+    /// the current-cut gate across the store read and recheck before returning.
+    pub async fn read_memory_head(
+        &self,
+        access: &CognitiveAccess,
+        memory_id: &StableMemoryId,
+    ) -> Result<MemoryRevisionRecord> {
+        self.check_access(access)?;
+        let mut guard = self.current.lock().await;
+        self.require_current(&mut guard)?;
+        let record = self.store.read_memory_head(access, memory_id).await?;
+        self.require_current(&mut guard)?;
+        Ok(record)
+    }
+
+    /// Resolve an actual stored citation with owner/scope/content checks. A
+    /// Pending, revoked, changed or unavailable external cut never permits it.
+    pub async fn read_citation(
+        &self,
+        access: &CognitiveAccess,
+        citation: &SourceRevisionId,
+    ) -> Result<SourceCitationRecord> {
+        self.check_access(access)?;
+        let mut guard = self.current.lock().await;
+        self.require_current(&mut guard)?;
+        let record = self.store.read_citation(access, citation).await?;
+        self.require_current(&mut guard)?;
+        Ok(record)
     }
 
     fn require_current(&self, current: &mut LiveCut) -> Result<()> {

@@ -27,6 +27,7 @@ use codex_hepta_types::StableId;
 use serde_json::json;
 use tokio_util::sync::CancellationToken;
 
+use super::operator_action_sample::NativeActionMemoryIngressV1;
 use super::operator_action_sample::NativeCalibratedDatasetV1;
 use super::operator_action_sample::OperatorResult;
 use super::operator_final_use::OperatorFinalUseIssuerV1;
@@ -73,6 +74,7 @@ pub(crate) async fn execute(config_path: &Path) -> OperatorResult<serde_json::Va
     let started = Instant::now();
     let mut attempted = 0;
     let mut paired = 0;
+    let mut memory_ingested = 0;
     let result = execute_original(
         &config,
         native,
@@ -80,6 +82,7 @@ pub(crate) async fn execute(config_path: &Path) -> OperatorResult<serde_json::Va
         &original,
         &mut attempted,
         &mut paired,
+        &mut memory_ingested,
     )
     .await;
     let summary = match &result {
@@ -88,6 +91,7 @@ pub(crate) async fn execute(config_path: &Path) -> OperatorResult<serde_json::Va
             json!({"schema":"hepta.operator.self-imitation.result.v1", "status":"refused_or_unknown",
             "control_id":config.control_id, "run_id":config.run_id, "planned_tasks":config.tasks.len(),
             "attempted_tasks":attempted, "paired_tasks":paired, "not_attempted_tasks":config.tasks.len()-attempted,
+            "memory_ingested_tasks":memory_ingested,
             "error":error.to_string(), "automatic_retry":false, "candidate_adopted":false,
             "independent_usefulness":false, "pouw":false})
         }
@@ -107,6 +111,7 @@ async fn execute_original(
     original_config: &[u8],
     attempted: &mut usize,
     paired: &mut usize,
+    memory_ingested: &mut usize,
 ) -> OperatorResult<serde_json::Value> {
     let tasks = config.prepare(&native)?;
     let (parent, binding, plan) = new_operator_parent(config)?;
@@ -172,6 +177,8 @@ async fn execute_original(
         }
     });
     let mut samples = Vec::new();
+    let mut ingress = NativeActionMemoryIngressV1::new(StableId::new(&config.run_id)?);
+    let captured: OperatorResult<()> = async {
     for (index, task) in tasks.into_iter().enumerate() {
         let request_id = task.request_id().to_string();
         data.write_new(&format!("dispatch-intent-{index:02}.json"), &serde_json::to_vec(&json!({
@@ -231,15 +238,44 @@ async fn execute_original(
             final_answer.item_completed_payload(),
         )?;
         let sample = task.observe(&capture)?;
+        *paired += 1;
+        let reception = ingress.receive(
+            &sample, &owners.memory, &owners.access, clock.as_ref(),
+        ).await?;
+        *memory_ingested += 1;
+        data.write_new(&format!("memory-ingest-{index:02}.json"), &reception)?;
         data.write_new(&format!("paired-{index:02}.json"), sample.evidence_bytes())?;
         samples.push(sample);
-        *paired += 1;
     }
+    Ok(())
+    }.await;
     signal.abort_all();
+    if let Err(original) = captured {
+        // Close/reopen uses the retained real authority and independent cut.
+        // Failure here cannot recreate captures, issue fit grants or retry a turn.
+        let (name, receipt) = match owners.close_and_verify_current(&ingress).await {
+            Ok(bytes) => ("memory-ingress-recovery.json", bytes),
+            Err(error) => (
+                "memory-ingress-recovery-error.json",
+                serde_json::to_vec(&json!({
+                    "status":"unavailable", "error":error.to_string(),
+                    "memory_ingested_tasks":memory_ingested, "automatic_recovery":false
+                }))?,
+            ),
+        };
+        if let Err(error) = data.write_new(name, &receipt) {
+            return Err(format!(
+                "{original}; Memory readback receipt could not be preserved: {error}"
+            )
+            .into());
+        }
+        return Err(original);
+    }
     data.write_new(
         "capture-counts.json",
         &serde_json::to_vec(&json!({
             "planned":config.tasks.len(), "attempted":attempted, "paired":paired,
+            "memory_ingested":memory_ingested,
             "final_answer_refusals":observation_owner.final_answer_refusals()?, "resampled":0
         }))?,
     )?;
@@ -265,6 +301,7 @@ async fn execute_original(
     let suffix = Digest32::of_bytes(config.run_id.as_bytes());
     let mut execution = train_native_action_dataset_v1(
         &dataset,
+        &ingress,
         OperatorLearningTargetV1 {
             parent: &parent,
             binding: &binding,
@@ -376,7 +413,7 @@ async fn execute_original(
     drop(cold);
     data.write_new(
         "memory-current-cut-reopen.json",
-        &owners.close_and_verify_current().await?,
+        &owners.close_and_verify_current(&ingress).await?,
     )?;
     data.check()?;
     custody.check()?;
@@ -384,6 +421,7 @@ async fn execute_original(
         json!({"schema":"hepta.operator.self-imitation.result.v1", "status":"completed",
         "control_id":config.control_id, "run_id":config.run_id, "planned_tasks":config.tasks.len(),
         "attempted_tasks":attempted, "paired_tasks":paired, "not_attempted_tasks":0,
+        "memory_ingested_tasks":memory_ingested,
         "training_examples":dataset.data().training.len(), "retention_examples":dataset.data().retention.len(),
         "candidate":candidate, "cold_journal_equal":true, "memory_current_cut_reopened":true,
         "formal_local_final_use":true, "automatic_retry":false, "candidate_adopted":false,

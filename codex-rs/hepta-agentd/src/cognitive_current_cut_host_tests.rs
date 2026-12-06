@@ -406,3 +406,90 @@ async fn current_cut_failed_real_mutation_does_not_republish_previous_anchor() -
     owner.close().await;
     Ok(())
 }
+
+#[tokio::test]
+async fn current_cut_guarded_reads_survive_cold_open_and_reject_foreign_revoked_or_pending()
+-> TestResult {
+    for failure in ["revoked", "pending"] {
+        let c = Context::new()?;
+        let owner = c.initialize().await?;
+        let draft = c.source("readable-evidence")?;
+        let citation = owner.append_source(&c.access(), &draft).await?;
+        let record = owner
+            .create_memory(
+                &c.access(),
+                &MemoryDraft {
+                    stable_key: "readable-memory".into(),
+                    revision: MemoryRevisionDraft {
+                        scope: CognitiveScope::AgentPrivate,
+                        content: "exact local source reference".into(),
+                        verification: MemoryVerification::Verified,
+                        lifecycle: MemoryLifecycleState::Active,
+                        valid_from_unix_seconds: draft.observed_at_unix_seconds,
+                        valid_to_unix_seconds: None,
+                        citations: vec![citation.clone()],
+                    },
+                },
+            )
+            .await?;
+        let expected_source = SourceCitationRecord {
+            id: citation.clone(),
+            scope: draft.scope.clone(),
+            kind: draft.kind,
+            content: draft.content.clone(),
+            content_sha256: Sha256Digest::for_bytes(&draft.content),
+            observed_at_unix_seconds: draft.observed_at_unix_seconds,
+        };
+        let cut = c.cut.load(CUT_OWNER)?;
+        assert_eq!(
+            owner
+                .read_memory_head(&c.access(), &record.id.memory_id)
+                .await?,
+            record
+        );
+        assert_eq!(
+            owner.read_citation(&c.access(), &citation).await?,
+            expected_source
+        );
+        let foreign =
+            CognitiveAccess::agent_private(AgentId::parse("00000000-0000-4000-8000-000000000124")?);
+        assert!(
+            owner
+                .read_memory_head(&foreign, &record.id.memory_id)
+                .await
+                .is_err()
+        );
+        assert!(owner.read_citation(&foreign, &citation).await.is_err());
+        assert_eq!(c.cut.load(CUT_OWNER)?, cut);
+        let retained = owner.authority.clone();
+        owner.close().await;
+        let owner =
+            HostCurrentCutMemoryV1::open_current(&c.layout, retained, c.cut.clone()).await?;
+        let cold = owner
+            .read_memory_head(&c.access(), &record.id.memory_id)
+            .await?;
+        assert_eq!(cold, record);
+        assert_eq!(
+            owner.read_citation(&c.access(), &cold.citations[0]).await?,
+            expected_source
+        );
+        assert_eq!(c.cut.load(CUT_OWNER)?, cut);
+        if failure == "revoked" {
+            c.admin.revoke(LEASE, 1, [9; 32])?;
+        } else {
+            let mut invalid = c.source("leave-pending")?;
+            invalid.content.clear();
+            assert!(owner.append_source(&c.access(), &invalid).await.is_err());
+            assert_eq!(c.cut.load(CUT_OWNER)?.phase_name(), "pending");
+        }
+        assert!(
+            owner
+                .read_memory_head(&c.access(), &record.id.memory_id)
+                .await
+                .is_err()
+        );
+        assert!(owner.read_citation(&c.access(), &citation).await.is_err());
+        owner.close().await;
+    }
+    Ok(())
+}
