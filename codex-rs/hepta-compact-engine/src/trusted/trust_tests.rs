@@ -367,3 +367,155 @@ fn evaluation_receipt(
     receipt
 }
 
+#[test]
+fn canonical_public_path_requires_all_four_trusted_roles() {
+    let fixture = fixture();
+    let candidate = build(&fixture).expect("trusted candidate");
+    let qualification = qualification(&fixture, &candidate);
+    let receipt = evaluation_receipt(&fixture, &candidate, &qualification);
+    let output = prove_compaction(TrustedCompactionProofRequestV1 {
+        candidate: &candidate,
+        evaluator: &fixture.evaluator,
+        qualification,
+        evaluation_receipt: &receipt,
+        verification_time_unix_seconds: NOW,
+    })
+    .expect("trusted proof");
+
+    assert_eq!(output.proof.candidate_digest, candidate.candidate_digest());
+    assert_eq!(output.evaluation_receipt_digest, receipt.receipt_digest());
+    assert_eq!(output.evaluator_key_id, fixture.evaluator.enrollment.key_id);
+    output
+        .witness
+        .verify_proof(&output.proof)
+        .expect("reopen witness");
+}
+
+#[test]
+fn selector_receipt_tampering_is_rejected_before_kernel_entry() {
+    let mut fixture = fixture();
+    fixture.selection_receipt.policy_digest = digest("tampered-policy");
+    assert_eq!(
+        build(&fixture),
+        Err(TrustedCompactionError::BindingMismatch(
+            "retention selection"
+        ))
+    );
+}
+
+#[test]
+fn semantic_generator_receipt_must_bind_exact_payload_and_tokenizer() {
+    let mut fixture = fixture();
+    fixture.semantic_payload.generator_receipt_digest = digest("forged-receipt");
+    assert_eq!(
+        build(&fixture),
+        Err(TrustedCompactionError::BindingMismatch(
+            "semantic generation"
+        ))
+    );
+}
+
+#[test]
+fn zero_nonce_is_rejected_as_replayable() {
+    let mut fixture = fixture();
+    fixture.selection_receipt.nonce = Digest32::ZERO;
+    assert_eq!(
+        build(&fixture),
+        Err(TrustedCompactionError::InvalidReplayNonce)
+    );
+}
+
+#[test]
+fn evaluator_admission_tampering_is_rejected() {
+    let fixture = fixture();
+    let candidate = build(&fixture).expect("trusted candidate");
+    let qualification = qualification(&fixture, &candidate);
+    let mut receipt = evaluation_receipt(&fixture, &candidate, &qualification);
+    receipt.qualification_digest = digest("tampered-qualification");
+
+    assert_eq!(
+        prove_compaction(TrustedCompactionProofRequestV1 {
+            candidate: &candidate,
+            evaluator: &fixture.evaluator,
+            qualification,
+            evaluation_receipt: &receipt,
+            verification_time_unix_seconds: NOW,
+        }),
+        Err(TrustedCompactionError::BindingMismatch(
+            "compaction evaluation"
+        ))
+    );
+}
+
+#[test]
+fn revoked_key_is_denied_for_current_use_but_preserves_prior_historical_acceptance() {
+    let mut fixture = fixture();
+    fixture.selector.enrollment.revoked_at_unix_seconds = Some(NOW - 1);
+    assert_eq!(build(&fixture), Err(TrustedCompactionError::TrustRevoked));
+
+    fixture
+        .selection_receipt
+        .verify_historical(
+            &fixture.selector,
+            &fixture.tokenizer,
+            &fixture.source_snapshot,
+            &fixture.source_memory_snapshot,
+            &fixture.policy,
+            &fixture.inputs,
+            NOW - 2,
+        )
+        .expect("receipt accepted before revocation remains historically verifiable");
+}
+
+#[test]
+fn rotation_requires_monotonic_epoch_and_predecessor_key_digest() {
+    let old_key = SigningKey::from_bytes(&[8_u8; 32]);
+    let new_key = SigningKey::from_bytes(&[9_u8; 32]);
+    let old = enrollment(
+        CompactionTrustRoleV1::SemanticGenerator,
+        "generator:key:old",
+        4,
+        &old_key,
+    );
+    let mut new = enrollment(
+        CompactionTrustRoleV1::SemanticGenerator,
+        "generator:key:new",
+        5,
+        &new_key,
+    );
+    new.predecessor_key_digest = Some(old.key_digest());
+    new.validate_rotation_from(&old).expect("valid rotation");
+
+    new.predecessor_key_digest = Some(digest("wrong-predecessor"));
+    assert_eq!(
+        new.validate_rotation_from(&old),
+        Err(TrustedCompactionError::InvalidTrustRotation)
+    );
+}
+
+#[test]
+fn trusted_selection_is_order_independent() {
+    let fixture = fixture();
+    let left = build(&fixture).expect("left");
+
+    let mut reversed = fixture.inputs.clone();
+    reversed.reverse();
+    let right = build_qualified_candidate(QualifiedCandidateBuildRequestV1 {
+        source_snapshot: fixture.source_snapshot.clone(),
+        source_memory_snapshot: &fixture.source_memory_snapshot,
+        generation: generation(2),
+        predecessor_checkpoint_digest: Some(digest("predecessor")),
+        policy: &fixture.policy,
+        semantic_payload: &fixture.semantic_payload,
+        selector: &fixture.selector,
+        selection_receipt: &fixture.selection_receipt,
+        generator: &fixture.generator,
+        generation_receipt: &fixture.generation_receipt,
+        tokenizer: &fixture.tokenizer,
+        inputs: reversed,
+        verification_time_unix_seconds: NOW,
+    })
+    .expect("right");
+
+    assert_eq!(left, right);
+}
