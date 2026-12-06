@@ -42,27 +42,48 @@ pub(crate) fn secure_hash_bounded(
     if before.len() > max_bytes {
         return Err(invalid("manifest artifact exceeds its byte bound"));
     }
-    let mut hasher = Sha256::new();
-    let mut buffer = [0_u8; 128 * 1024];
-    loop {
-        let count = file.read(&mut buffer)?;
-        if count == 0 {
-            break;
-        }
-        hasher.update(&buffer[..count]);
-    }
+    let (digest, bytes_read) = hash_reader_bounded(&mut file, max_bytes)?;
     #[cfg(windows)]
     windows::verify_unchanged(&file, path, &windows_before, "manifest artifact")?;
     let after_fd = file.metadata()?;
     let after_path = std::fs::metadata(path)?;
     let after_link = std::fs::symlink_metadata(path)?;
-    if after_link.file_type().is_symlink()
+    if bytes_read != before.len()
+        || after_link.file_type().is_symlink()
         || !same_file_snapshot(&before, &after_fd)
         || !same_file_snapshot(&before, &after_path)
     {
         return Err(invalid("manifest artifact changed while it was hashed"));
     }
-    Ok((format!("{:x}", hasher.finalize()), before.len()))
+    Ok((digest, bytes_read))
+}
+
+fn hash_reader_bounded(
+    reader: &mut impl Read,
+    max_bytes: u64,
+) -> Result<(String, u64), AcceptanceError> {
+    let limit = max_bytes.min(MAX_ARTIFACT_BYTES);
+    let mut bytes_read = 0_u64;
+    let mut hasher = Sha256::new();
+    let mut buffer = [0_u8; 128 * 1024];
+    loop {
+        // bytes_read stays at or below limit before each read. The 2 GiB
+        // ceiling also makes remaining + 1 safe, including max_bytes=u64::MAX.
+        let read_len = (limit - bytes_read + 1).min(buffer.len() as u64) as usize;
+        let count = reader.read(&mut buffer[..read_len])?;
+        if count == 0 {
+            break;
+        }
+        bytes_read += count as u64;
+        if bytes_read > MAX_ARTIFACT_BYTES {
+            return Err(invalid("manifest artifact exceeds the 2 GiB bound"));
+        }
+        if bytes_read > max_bytes {
+            return Err(invalid("manifest artifact exceeds its byte bound"));
+        }
+        hasher.update(&buffer[..count]);
+    }
+    Ok((format!("{:x}", hasher.finalize()), bytes_read))
 }
 
 /// A missing lock path does not mean an owner namespace is new. In particular,
@@ -97,3 +118,7 @@ pub(crate) fn reject_recreated_sidecar_for_owner_history(
     }
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "durable_child_cas_tests.rs"]
+mod tests;
