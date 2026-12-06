@@ -700,7 +700,7 @@ fn expand_unreadable_globs_with_ripgrep(
     cwd: &Path,
     max_depth: Option<usize>,
 ) -> Result<Vec<AbsolutePathBuf>> {
-    if patterns.is_empty() || max_depth == Some(0) {
+    if patterns.is_empty() {
         return Ok(Vec::new());
     }
 
@@ -742,6 +742,9 @@ fn expand_unreadable_globs_with_ripgrep(
                     "unreadable glob expansion for {pattern} matched more than {MAX_UNREADABLE_GLOB_MATCHES} paths"
                 )));
             }
+            continue;
+        }
+        if max_depth == Some(0) {
             continue;
         }
         let Some((search_root, glob)) = split_pattern_for_ripgrep(pattern, cwd) else {
