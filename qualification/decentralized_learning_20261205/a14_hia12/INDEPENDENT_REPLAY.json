@@ -1,0 +1,423 @@
+{
+  "all_checks_passed": true,
+  "bindings": {
+    "a14": {
+      "binary_sha256_recorded_not_independently_rehashed": "617b5f17ee41cae074ed9c5eaa1c6f7e3c51b2cec770faa1e8681d2cc145e835",
+      "compiler_command_recorded": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2024",
+        "--crate-name",
+        "hepta_aggregate_inverse_qualification_v1",
+        "--test",
+        "-D",
+        "warnings",
+        "-C",
+        "opt-level=0",
+        "-C",
+        "debuginfo=0",
+        "-C",
+        "overflow-checks=yes",
+        "--extern",
+        "codex_hepta_neuron=/home/qian-qi/hepta-reserved-decision-core-native-5362-v1/target-recovered-v1/debug/deps/libcodex_hepta_neuron-d2d4ff0f40205993.rlib",
+        "--extern",
+        "codex_hepta_types=/home/qian-qi/hepta-reserved-decision-core-native-5362-v1/target-recovered-v1/debug/deps/libcodex_hepta_types-b9f897a9dbb2d487.rlib",
+        "-L",
+        "dependency=/home/qian-qi/hepta-reserved-decision-core-native-5362-v1/target-recovered-v1/debug/deps",
+        "/home/qian-qi/hepta-fp64-aggregate-inverse-qualification-5362-v1/source/qualification_entry.rs",
+        "-o",
+        "/home/qian-qi/hepta-fp64-aggregate-inverse-qualification-5362-v1/build-v1/qualification"
+      ],
+      "native_reexecution_in_this_review": false,
+      "qualified_origin_tree_recorded": "e84770eca8d63f05bdefd79545ca8a678c81adb4",
+      "source_sha256": {
+        "source/actual/cell_head_ridge_solver.rs": "497212819309c8d414ea7842be8d10de93e2ddbcb67f9c4da89307d0150a96e9",
+        "source/aggregate_inverse_bound.rs": "7104147bd13855530da41280898253b79fa4168c009597fd7f1e183f0fa3cf17",
+        "source/aggregate_inverse_qualification.rs": "720b4bc039d30ec6474e3f616aba36b32e68f5dfaf599c9ff65590c6baaefcd1",
+        "source/dense.rs": "5b6d3cc143b953343b8406b049591aa67d3ddd1ebba3a79ba9b08954a8f9ef69",
+        "source/frozen_bridge_expectations.rs": "89b0098053eb48fb8e7bb4ac2a29fe650c662b852e158e8aa3968a2d0a09bf98",
+        "source/interval.rs": "c45a2d240149b92fb0fac39e39a1631857556c1cafbed3d0a1aef9d2ba656ec4",
+        "source/lib.rs": "045f9d80bb34771d0188ba88b5eb02627c2e7377e5bf71e95ce569f6e229f58a",
+        "source/moments.rs": "c4ee53a43978fa5a302220d774a10890866e478c2f116c68b45477af12377d55",
+        "source/point_dot.rs": "6e9d0eaadf120d4579220671ec5679fa13c586d0b3e1dc24aac544d8ef02d1f9",
+        "source/point_dot_qualification.rs": "5cd9b1dddafc33bc3e7673ef2c8f22359d96546e1a3e1836ba0557e5312d9335",
+        "source/qualification.rs": "0b1db002352196501501d2898e215776d0b58099c9d2c72c22bb6b5ba9784cd5",
+        "source/qualification_entry.rs": "6b2923a7cddd26c317eda59af161e305bffad86462de780d39f3d032fad65f8b",
+        "source/routing.rs": "86db7f8a1c94809f85dcd130445148135036731046398d06a874d9fd519f6d3b",
+        "source/update.rs": "a9f2517f875c2f1ce6ce20db43bf26999e7c5d0897dd1e91e394924433b2396b"
+      },
+      "stages": {
+        "build": {
+          "completed_at_unix_ms": 1796519330234,
+          "exit_code": 0,
+          "job_id": "1a248e572db-e37d-1221a",
+          "payload_sha256": "7e4aeb50f17ec3e660a0cb88210db61a361c65abbefbd7ae33575b34a7eafeba"
+        },
+        "run": {
+          "completed_at_unix_ms": 1796519413238,
+          "exit_code": 0,
+          "job_id": "1a248e6be6d-e37d-12225",
+          "payload_sha256": "21db8d054d374a5f172d3693c8a29dbb1e29e949cbc06695137ff4923a70dc39"
+        }
+      }
+    },
+    "hia12": {
+      "binary_sha256_recorded_not_independently_rehashed": "ad2bd33269b5251b20b2c862893f91050d3fc8a788158c15ac0bf2740fafde35",
+      "compiler_command_recorded": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2024",
+        "--crate-name",
+        "hepta_hia_cell64_qualification_v1",
+        "--crate-type=bin",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "debuginfo=0",
+        "-C",
+        "overflow-checks=yes",
+        "--extern",
+        "codex_hepta_neuron=/home/qian-qi/hepta-reserved-decision-core-native-5362-v1/target-recovered-v1/debug/deps/libcodex_hepta_neuron-d2d4ff0f40205993.rlib",
+        "--extern",
+        "codex_hepta_types=/home/qian-qi/hepta-reserved-decision-core-native-5362-v1/target-recovered-v1/debug/deps/libcodex_hepta_types-b9f897a9dbb2d487.rlib",
+        "-L",
+        "dependency=/home/qian-qi/hepta-reserved-decision-core-native-5362-v1/target-recovered-v1/debug/deps",
+        "/home/qian-qi/hepta-hia-cell64-integration-native-5362-v1/source/main.rs",
+        "-o",
+        "/home/qian-qi/hepta-hia-cell64-integration-native-5362-v1/build-v1/qualification"
+      ],
+      "native_reexecution_in_this_review": false,
+      "qualified_origin_tree_recorded": "e84770eca8d63f05bdefd79545ca8a678c81adb4",
+      "source_sha256": {
+        "source/cell_head_partition.rs": "f0d94216f1e1fd4590a60e10662e8b023dda02ea12ed61ad9442cbf14ef4ec09",
+        "source/cell_head_scope.rs": "0bf1280246c317ed1adc55289f06cafcfe762954fcddd33bdf442da5022e8d57",
+        "source/dynamic_raw_dot64.rs": "327434dc78dceeed51010c369d6661f2ee11f4b5452fab01c9b968f96f9dea21",
+        "source/hia_cell64_seam.rs": "6ea559f4797e91102150f7fd4368329a0ae67d1ea6879ccbd8c8d00febb9f22b",
+        "source/main.rs": "e532304de087e8fb35ffbc1ecefe0fbc022a75ec3530b15e32c8d612f01fb65b"
+      },
+      "stages": {
+        "build": {
+          "completed_at_unix_ms": 1796519368260,
+          "exit_code": 0,
+          "job_id": "1a248e60601-e37d-1221e",
+          "payload_sha256": "46a90050ed0373c4c59e2ba59bc6071a0d3db6049e6341c37bbbcc7b6735c298"
+        },
+        "run": {
+          "completed_at_unix_ms": 1796519414513,
+          "exit_code": 0,
+          "job_id": "1a248e6c497-e37d-12226",
+          "payload_sha256": "60b132b85ed2da04782eeca1141aab2609b5b698a077533b0c177ae752b18998"
+        }
+      }
+    }
+  },
+  "counts": {
+    "compiled_source_crosschecks": 19,
+    "compiler_commands": 0,
+    "exact_inverse_enclosures": 5,
+    "hia_cases": 12,
+    "hia_exact_raw_dots": 22,
+    "hia_full_equal_observations": 11,
+    "hia_original_prefix_projection_checks": 3,
+    "inverse_refusals": 4,
+    "native_commands": 0,
+    "pointer_hashes": 49,
+    "task_fits": 0,
+    "underflow_witnesses": 1,
+    "unique_original_bytes": 779916,
+    "unique_original_files": 68
+  },
+  "independent_hia_integer_checks": [
+    {
+      "candidate_status": "accepted",
+      "full_equal": true,
+      "id": "cancel_bias_rounding",
+      "independent_host_outputs_q24": [
+        0,
+        0,
+        -1,
+        1
+      ],
+      "original_status": "accepted",
+      "raw_dots": 4,
+      "raw_dots_exact": true
+    },
+    {
+      "candidate_status": "accepted",
+      "full_equal": true,
+      "id": "negative_fraction_last_coordinate",
+      "independent_host_outputs_q24": [
+        0,
+        -16777216,
+        16777216,
+        2
+      ],
+      "original_status": "accepted",
+      "raw_dots": 4,
+      "raw_dots_exact": true
+    },
+    {
+      "candidate_status": "accepted",
+      "full_equal": true,
+      "id": "inclusive_output_bounds",
+      "independent_host_outputs_q24": [
+        134217728,
+        -134217728,
+        134217728,
+        134217728
+      ],
+      "original_status": "accepted",
+      "raw_dots": 4,
+      "raw_dots_exact": true
+    },
+    {
+      "candidate_status": "rejected",
+      "full_equal": true,
+      "id": "over_bound_is_rejected",
+      "independent_host_outputs_q24": [
+        134217729
+      ],
+      "original_status": "rejected",
+      "raw_dots": 1,
+      "raw_dots_exact": true
+    },
+    {
+      "candidate_status": "rejected",
+      "full_equal": true,
+      "id": "negative_uncertainty_is_rejected",
+      "independent_host_outputs_q24": [
+        0,
+        0,
+        -1
+      ],
+      "original_status": "rejected",
+      "raw_dots": 3,
+      "raw_dots_exact": true
+    },
+    {
+      "candidate_status": "accepted",
+      "full_equal": true,
+      "id": "circuit_first_round",
+      "independent_host_outputs_q24": [
+        0,
+        0,
+        0
+      ],
+      "original_status": "accepted",
+      "raw_dots": 3,
+      "raw_dots_exact": true
+    },
+    {
+      "candidate_status": "accepted",
+      "full_equal": true,
+      "id": "circuit_second_round",
+      "independent_host_outputs_q24": [
+        0,
+        0,
+        0
+      ],
+      "original_status": "accepted",
+      "raw_dots": 3,
+      "raw_dots_exact": true
+    },
+    {
+      "candidate_status": "rejected",
+      "full_equal": true,
+      "id": "encoder_binding_before_native",
+      "independent_host_outputs_q24": [],
+      "original_status": "rejected",
+      "raw_dots": 0,
+      "raw_dots_exact": true
+    },
+    {
+      "candidate_status": "rejected",
+      "full_equal": true,
+      "id": "generation_binding_before_native",
+      "independent_host_outputs_q24": [],
+      "original_status": "rejected",
+      "raw_dots": 0,
+      "raw_dots_exact": true
+    },
+    {
+      "candidate_status": "rejected",
+      "full_equal": true,
+      "id": "cell_membership_before_native",
+      "independent_host_outputs_q24": [],
+      "original_status": "rejected",
+      "raw_dots": 0,
+      "raw_dots_exact": true
+    },
+    {
+      "candidate_status": "rejected",
+      "full_equal": true,
+      "id": "feature_width_before_native",
+      "independent_host_outputs_q24": [],
+      "original_status": "rejected",
+      "raw_dots": 0,
+      "raw_dots_exact": true
+    },
+    {
+      "candidate_status": "unsupported-profile",
+      "full_equal": false,
+      "id": "unsupported_width_65",
+      "independent_host_outputs_q24": [],
+      "original_status": "accepted",
+      "raw_dots": 0,
+      "raw_dots_exact": true
+    }
+  ],
+  "independent_inverse_enclosures": [
+    {
+      "all_vector_and_denominator_intervals_contain_exact_values": true,
+      "case": "scalar-exact-add",
+      "enclosure_passed": true,
+      "exact_denominator": {
+        "denominator": "1",
+        "numerator": "2"
+      },
+      "exact_maximum_row_error": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "rho_b": {
+        "denominator": "10141204801825835211973625643008",
+        "numerator": "6755399441055755"
+      },
+      "sign": 1,
+      "width": 1
+    },
+    {
+      "all_vector_and_denominator_intervals_contain_exact_values": true,
+      "case": "coupled-inexact-add",
+      "enclosure_passed": true,
+      "exact_denominator": {
+        "denominator": "32",
+        "numerator": "51"
+      },
+      "exact_maximum_row_error": {
+        "denominator": "76561193665298432",
+        "numerator": "7"
+      },
+      "rho_b": {
+        "denominator": "5070602400912917605986812821504",
+        "numerator": "4738973742843659"
+      },
+      "sign": 1,
+      "width": 2
+    },
+    {
+      "all_vector_and_denominator_intervals_contain_exact_values": true,
+      "case": "coupled-inexact-remove",
+      "enclosure_passed": true,
+      "exact_denominator": {
+        "denominator": "32",
+        "numerator": "13"
+      },
+      "exact_maximum_row_error": {
+        "denominator": "117093590311632896",
+        "numerator": "17"
+      },
+      "rho_b": {
+        "denominator": "633825300114114700748351602688",
+        "numerator": "2680466216826705"
+      },
+      "sign": -1,
+      "width": 2
+    },
+    {
+      "all_vector_and_denominator_intervals_contain_exact_values": true,
+      "case": "signed-zero-vector",
+      "enclosure_passed": true,
+      "exact_denominator": {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      "exact_maximum_row_error": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "rho_b": {
+        "denominator": "5070602400912917605986812821504",
+        "numerator": "2251799813685249"
+      },
+      "sign": 1,
+      "width": 2
+    },
+    {
+      "all_vector_and_denominator_intervals_contain_exact_values": true,
+      "case": "actual-product-underflow-add",
+      "enclosure_passed": true,
+      "exact_denominator": {
+        "denominator": "899782758908639276562107701537196371773939423660383326620151114522367516134297574063808137220778171429984182126704179024641653211098859937801703036173032771026944",
+        "numerator": "899782758908639276562107701537196371773939423660383326620151114522367516134297574063808137220778171429984182126704179024641653211098859937801703036173032771026945"
+      },
+      "exact_maximum_row_error": {
+        "denominator": "809609013229242473409981386875669228198226599056568473427605432109721358271981387567841534805748497980748311457267247645559234949543173907468053599762954039686070596889024354097144193076074402561330844653314640657574650084813293161988547720170702033500461004220865062391460362639946651781956408894521826756267003997145006080",
+        "numerator": "1"
+      },
+      "rho_b": {
+        "denominator": "10141204801825835211973625643008",
+        "numerator": "2251799813685249"
+      },
+      "sign": 1,
+      "width": 2
+    }
+  ],
+  "independent_inverse_refusals": [
+    {
+      "case": "near-singular-original-interval-refusal",
+      "reason": "rank-one-denominator-not-proven-positive"
+    },
+    {
+      "case": "finite-saturation-guard",
+      "reason": "aggregate-inverse-update-overflow-saturation-or-nonfinite"
+    },
+    {
+      "case": "nonfinite-product-guard",
+      "reason": "aggregate-inverse-update-overflow-saturation-or-nonfinite"
+    },
+    {
+      "case": "finite-bound-sum-overflow",
+      "reason": "aggregate-inverse-update-overflow-saturation-or-nonfinite"
+    }
+  ],
+  "independent_underflow_witnesses": [
+    {
+      "actual_error": {
+        "denominator": "121416805764108066932466369176469931665150427440758720078238275608681517825325531136",
+        "numerator": "1"
+      },
+      "case": "primitive-underflow-division-amplification",
+      "full_profile_update": false,
+      "with_nu_over_d_valid": true,
+      "without_nu_over_d_invalid": true
+    }
+  ],
+  "limitations": [
+    "Native Rust binaries, shared ELF, and dependency rlibs were not executed or independently rehashed in this review.",
+    "Build/run/live terminal records bind exact binary/source hashes but are not a cryptographic proof of source-to-binary provenance.",
+    "Full transitive dependency graph was not rehashed after original build; original receipts say so explicitly.",
+    "A14 covers fixed local ridge/inverse arithmetic, not nonlinear hidden-parameter training or global PoUW.",
+    "HIA12 has 12 declared feature fixtures; authenticated foundation-model forward is false.",
+    "No performance win or full-domain HIA refinement follows from these finite cases."
+  ],
+  "oracle_replay": {
+    "a14": {
+      "all_saved_analysis_fields_equal": true,
+      "inverse_enclosures": 5,
+      "local_error_model_witnesses": 1,
+      "new_refusal_boundaries": 4,
+      "point_vectors": 33,
+      "selected_rust_cases": 14
+    },
+    "hia12": {
+      "all_saved_analysis_fields_equal": true,
+      "equal_observations": 11,
+      "evaluations": 12,
+      "raw_dot_checks": 22,
+      "unsupported_profile_controls": 1
+    }
+  },
+  "process_cpu_seconds": 0.032255843,
+  "schema": "hepta.independent.a14-hia12-evidence-and-exact-replay.v1",
+  "scope": "read-only existing native evidence; pure Python oracle replay and independent exact arithmetic",
+  "wall_seconds": 0.032275687997753266
+}
