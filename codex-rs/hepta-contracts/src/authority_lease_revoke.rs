@@ -111,7 +111,7 @@ pub(super) fn selected(
         }
     }
     if let Some(existing) = state.revocations.get(lease_id) {
-        if existing.lease_revision == expected_revision.saturating_add(1)
+        if expected_revision.checked_add(1) == Some(existing.lease_revision)
             && existing.reason_sha256 == reason_sha256
         {
             return Ok(receipt(existing, expected_revision));
