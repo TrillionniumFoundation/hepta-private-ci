@@ -85,17 +85,9 @@ const MATRIX_DB_FILENAME: &str = "matrix_1.sqlite3";
 const MATRIX_V2_SCHEMA_FINGERPRINT: &str =
     "ac13bdb3b9c4925bc8b31bef22fc4d1acf8667022d6a16e95bfa53e26965f76e";
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
-const MATRIX_DISPATCH_SCHEMA_SOURCES: &[&str] = &[
-    include_str!("../migrations/0006_matrix_dispatch_ledger.sql"),
-    include_str!("../migrations/0007_matrix_claim_fencing.sql"),
-    include_str!("../migrations/0008_matrix_content_binding.sql"),
-    include_str!("../migrations/0009_matrix_legacy_content_holds.sql"),
-    include_str!("../migrations/0010_matrix_entered_use_proofs.sql"),
-    include_str!("../migrations/0011_matrix_legacy_hold_remediation.sql"),
-    include_str!("../migrations/0012_matrix_terminal_any_entered_attempt.sql"),
-    include_str!("../migrations/0013_matrix_inbox_recovery.sql"),
-    include_str!("../migrations/0014_active_redaction_quarantine.sql"),
-];
+#[path = "schema_sources.rs"]
+mod schema_sources;
+use schema_sources::MATRIX_DISPATCH_SCHEMA_SOURCES;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, thiserror::Error)]
 pub enum MatrixDurableError {
@@ -829,8 +821,12 @@ impl MatrixDurableStore {
             None => {
                 if let Some(raw) = raw_inbox_by_event_tx(&mut transaction, event_id).await? {
                     crate::quarantine::require_scope_live_tx(
-                        &mut transaction, &raw.room_id, raw.binding_revision, raw.generation,
-                    ).await?;
+                        &mut transaction,
+                        &raw.room_id,
+                        raw.binding_revision,
+                        raw.generation,
+                    )
+                    .await?;
                 }
                 return Err(MatrixDurableError::Conflict);
             }
@@ -1124,8 +1120,12 @@ impl MatrixDurableStore {
             return Ok(existing);
         }
         crate::quarantine::require_scope_live_tx(
-            &mut transaction, &existing.room_id, existing.binding_revision, existing.generation,
-        ).await?;
+            &mut transaction,
+            &existing.room_id,
+            existing.binding_revision,
+            existing.generation,
+        )
+        .await?;
         if existing.state != InboxDispatchState::Admitted
             || completed_at_ms < existing.updated_at_ms
         {
@@ -1292,8 +1292,12 @@ impl MatrixDurableStore {
             return Err(MatrixDurableError::Conflict);
         }
         crate::quarantine::require_scope_live_tx(
-            &mut transaction, &draft.room_id, draft.binding_revision, draft.generation,
-        ).await?;
+            &mut transaction,
+            &draft.room_id,
+            draft.binding_revision,
+            draft.generation,
+        )
+        .await?;
         if sync_v2_tombstone::is_room_tombstoned_tx(
             &mut transaction,
             &draft.room_id,

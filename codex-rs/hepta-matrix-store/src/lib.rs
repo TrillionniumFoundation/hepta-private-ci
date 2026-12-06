@@ -12,6 +12,7 @@ mod model;
 mod quarantine;
 mod rand;
 mod store;
+mod turn_recovery;
 
 pub use claim::MatrixAttemptFailureClass;
 pub use claim::MatrixDispatchAttemptEvent;
