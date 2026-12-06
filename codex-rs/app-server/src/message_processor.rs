@@ -158,6 +158,7 @@ fn reject_removed_permission_profile(request: &JSONRPCRequest) -> Result<(), JSO
 }
 
 pub(crate) struct MessageProcessor {
+    borrowed_provider_auth_store: Option<crate::BorrowedProviderAuthStore>,
     outgoing: Arc<OutgoingMessageSender>,
     models_refresh_worker: ModelsRefreshWorker,
     turn_cost_worker: Option<TurnCostWorker>,
@@ -268,6 +269,7 @@ impl ConnectionSessionState {
 }
 
 pub(crate) struct MessageProcessorArgs {
+    pub(crate) borrowed_provider_auth_store: Option<crate::BorrowedProviderAuthStore>,
     pub(crate) outgoing: Arc<OutgoingMessageSender>,
     pub(crate) analytics_events_client: AnalyticsEventsClient,
     pub(crate) arg0_paths: Arg0DispatchPaths,
@@ -294,6 +296,7 @@ impl MessageProcessor {
     /// `Sender` so handlers can enqueue messages to be written to stdout.
     pub(crate) fn new(args: MessageProcessorArgs) -> Self {
         let MessageProcessorArgs {
+            borrowed_provider_auth_store,
             outgoing,
             analytics_events_client,
             arg0_paths,
@@ -603,6 +606,7 @@ impl MessageProcessor {
         Self {
             outgoing,
             models_refresh_worker,
+            borrowed_provider_auth_store,
             turn_cost_worker,
             skills_watcher,
             account_processor,
@@ -891,6 +895,11 @@ impl MessageProcessor {
         request_context: RequestContext,
     ) -> Result<(), JSONRPCErrorError> {
         let connection_id = connection_request_id.connection_id;
+        if let Some(store) = &self.borrowed_provider_auth_store {
+            store
+                .authorize_request(&codex_request)
+                .map_err(|error| invalid_request(error.to_string()))?;
+        }
         if let ClientRequest::Initialize { request_id, params } = codex_request {
             let connection_initialized = self
                 .initialize_processor

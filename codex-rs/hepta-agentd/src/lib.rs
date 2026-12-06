@@ -309,6 +309,7 @@ pub use predecision_input::AgentdPredecisionInputOwnerV1;
 pub use predecision_input::PredecisionInputErrorV1;
 pub use predecision_input::PredecisionInputScopeV1;
 pub use predecision_input::descriptive_calibrated_request_bytes_v1;
+pub use predecision_input::descriptive_calibrated_request_from_bytes_v1;
 pub use production_writer_host::AgentdFinalUseGrantProvider;
 pub use production_writer_host::AgentdProductionOperationRuntimeConfig;
 pub use production_writer_host::AgentdProductionWriterHost;
@@ -355,3 +356,18 @@ pub use calibrated_cell_activation::CalibratedCellActivationErrorV1;
 pub use calibrated_cell_activation::CalibratedCellActivationProfileV1;
 pub use calibrated_cell_activation::CalibratedCellActivationV1;
 pub use calibrated_cell_activation::CalibratedCellProfileSpecV1;
+
+#[cfg(unix)]
+mod cognitive_current_cut_host;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::HostCurrentCutMemoryErrorV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::HostCurrentCutMemoryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::HostMemoryRecoveryScopeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::MemoryCurrentCutFrontierV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::RegistryMemoryAuthorityV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::host_memory_recovery_binding_v1;

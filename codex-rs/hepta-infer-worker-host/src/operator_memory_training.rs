@@ -4,20 +4,16 @@
 //! an error/cancellation never authorizes retrying teacher calls or a cold fit.
 
 use std::fs::File;
-use std::time::SystemTime;
-use std::time::UNIX_EPOCH;
 
-use codex_hepta_agentd::CellHeadMemoryPayloadGroupV1;
 use codex_hepta_agentd::CellHeadMemoryReplayTargetV1;
 use codex_hepta_agentd::CellHeadSourceSetModelUpdateLeaseV1;
+use codex_hepta_agentd::HostCurrentCutMemoryV1;
 use codex_hepta_agentd::cell_head_source_set_model_update_binding_v1;
-use codex_hepta_agentd::with_cell_head_memory_replay_v1;
 use codex_hepta_contracts::AuthorityClock;
 use codex_hepta_contracts::authority_lease::AuthorityLease;
 use codex_hepta_contracts::authority_lease::AuthorityLeaseRegistry;
 use codex_hepta_memory::CognitiveAccess;
 use codex_hepta_memory::CognitiveScope;
-use codex_hepta_memory::CognitiveStore;
 use codex_hepta_memory::FederationConsumerAccess;
 use codex_hepta_memory::LedgerSourceKind;
 use codex_hepta_memory::MemoryDraft;
@@ -28,7 +24,6 @@ use codex_hepta_memory::SharedExperienceGrantV1;
 use codex_hepta_memory::SharedExperienceUseV1;
 use codex_hepta_memory::SharedReplayConsumerBudgetV1;
 use codex_hepta_memory::SharedReplayConsumerOutcomeV1;
-use codex_hepta_memory::SharedReplayOwnerV1;
 use codex_hepta_memory::SourceDraft;
 use codex_hepta_neuron::CellActionHeadBindingV1;
 use codex_hepta_neuron::CellHeadArtifactV1;
@@ -49,7 +44,7 @@ use super::operator_action_sample::NativeCalibratedDatasetV1;
 use super::operator_action_sample::OperatorResult;
 
 pub(crate) struct SingleUserLearningOwnersV1<'a> {
-    pub memory: &'a CognitiveStore,
+    pub memory: &'a HostCurrentCutMemoryV1,
     pub access: &'a CognitiveAccess,
     pub consumer: &'a FederationConsumerAccess,
     /// Actual administrator selected by the operator, never supplied by a model.
@@ -145,7 +140,7 @@ pub(crate) async fn train_native_action_dataset_v1(
     let purpose = replay_target.purpose(owners.consumer)?;
     // Memory uses the same operator host's Unix seconds internally. Its evidence
     // time is not a third-party attestation or an independent usefulness claim.
-    let observed_at = i64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs())?;
+    let observed_at = i64::try_from(owners.clock.now_unix_ms()? / 1000)?;
     let expires_at = observed_at
         .checked_add(300)
         .ok_or("Memory expiry overflow")?;
@@ -206,21 +201,12 @@ pub(crate) async fn train_native_action_dataset_v1(
                 .await?,
         );
     }
-    let groups = [CellHeadMemoryPayloadGroupV1 {
-        owner_id: owners.memory.owner_agent_id().clone(),
-        policy_ids: uses.iter().map(|usage| usage.policy_id().clone()).collect(),
-    }];
-    let source_owners = [SharedReplayOwnerV1 {
-        store: owners.memory,
-        expected: &uses,
-    }];
     let update_owner_id = StableId::new(owners.model_admin.owner_id())?;
-    let first = with_cell_head_memory_replay_v1(
+    let first = owners.memory.with_replay(
         owners.consumer,
         &replay_target,
         &rows,
-        &groups,
-        &source_owners,
+        &uses,
         attempt.replay_budget,
         |entry| {
             let mut journal = CellHeadSourceSetTrainingJournalV1::open(
@@ -240,9 +226,23 @@ pub(crate) async fn train_native_action_dataset_v1(
         },
     )
     .await?;
-    let (mut journal, preview) = first.outcome?;
-    first.source_postcheck?;
-    persist_original_preview(&preview)?;
+    let (mut journal, preview) = match first.outcome {
+        Ok(pair) => pair,
+        Err(error) => return Err(format!(
+            "preview callback refused: {error}; first source_postcheck: {:?}",
+            first.source_postcheck,
+        ).into()),
+    };
+    // This is descriptive persistence only. Preserve an actually produced
+    // preview even if the independently returned postcheck refused it; no
+    // ModelUpdate grant or fit may follow either failed boundary.
+    let persisted = persist_original_preview(&preview);
+    if persisted.is_err() || first.source_postcheck.is_err() {
+        return Err(format!(
+            "preview callback succeeded; preview persistence: {persisted:?}; first source_postcheck: {:?}",
+            first.source_postcheck,
+        ).into());
+    }
     // This is explicit same-operator administration, outside all Memory locks.
     // The learner subsequently receives only the registry's real verifier.
     let issued_at = owners.clock.now_unix_ms()?;
@@ -265,12 +265,11 @@ pub(crate) async fn train_native_action_dataset_v1(
         attempt.model_lease_id,
         /*revision*/ 1,
     )?;
-    let result = with_cell_head_memory_replay_v1(
+    let result = owners.memory.with_replay(
         owners.consumer,
         &replay_target,
         &rows,
-        &groups,
-        &source_owners,
+        &uses,
         attempt.replay_budget,
         |entry| {
             let mut authorization = entry.authorization(&model);
