@@ -175,7 +175,11 @@ fn cell_split_supports_distinct_temporal_and_activation_partitions() {
     assert_eq!(children[1].temporal_q24.len(), 1);
     assert_eq!(children[0].activation_q24.len(), 3);
     assert_eq!(children[1].activation_q24.len(), 3);
-    assert!(children.iter().all(|child| child.verify_digest()));
+    assert!(
+        children
+            .iter()
+            .all(super::super::cell_split::CellStateSplitChildV1::verify_digest)
+    );
 }
 
 fn projection_and_inhibition_configs() -> (PopulationSparseConfigV2, PopulationSparseConfigV2) {
