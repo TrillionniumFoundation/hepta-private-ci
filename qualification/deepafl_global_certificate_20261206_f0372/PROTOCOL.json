@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.global-exact-residual-certificate-study.v1",
+  "status": "source candidate for independent review; no execution yet",
+  "base_commit": "4a3bbda5bb090a3c4b1ca9c2ddf787051216d874",
+  "case": {
+    "seed": 17,
+    "d": 32,
+    "r": 24,
+    "c": 10,
+    "clients": 4,
+    "n": 1077,
+    "gamma": 100,
+    "lambda": 10
+  },
+  "input_path_base": "qualification directory",
+  "inputs": {
+    "source": "deepafl_rank_reduction_20261205_f0372/federation_followup/results_v1/source_and_split.npz",
+    "split": "deepafl_residual_20261205_f0372/results/split.json",
+    "setup": "deepafl_rank_reduction_20261205_f0372/federation_followup/results_v1/seed17_d32_r24_setup.json",
+    "model": "deepafl_rank_reduction_20261205_f0372/federation_followup/results_v1/seed17_d32_r24_clients4_model_and_scores.npz",
+    "client0": "deepafl_rank_reduction_20261205_f0372/federation_followup/results_v1/stale_feature_negative.npz",
+    "legacy_statistics": "deepafl_rank_reduction_20261205_f0372/federation_followup/results_v1/seed17_d32_r24_clients4_all_client_statistics.npz",
+    "current_context": "deepafl_stat_relation_20261206_f0372/results_v1/trusted_current_input.json",
+    "case_report": "deepafl_rank_reduction_20261205_f0372/federation_followup/results_v1/seed17_d32_r24_clients4.json"
+  },
+  "input_sha256": {
+    "source": "54635878f9bdeb0f312d5705f43f41b4ef5ff5a044aa44fabda3b0b6a7d27f39",
+    "split": "376778999fc558cb5a3c943ead67357e2eee02e5e331ef87343ed2c596ac9c46",
+    "setup": "692e16b6f83bb59dff288b6993cd418e626fe886c3c15cf9735ec9ff0dd07dbd",
+    "model": "04790cd5c92b5543b55d6eaa5dcb80e70d2bba9fb6cecfa0b10c9b8936e2f663",
+    "client0": "e6346fad2d9f391abd56647e648d7652910cf43fef6ea447c3ac8b8f2fdd5349",
+    "legacy_statistics": "a3ce1d845b78359579ec137e5179f8debc16f3cbe94cd26a64e6d574484cc152",
+    "current_context": "e2cd076442a94f91c79f013dfef15cd20c11e465cb8f7f5763b7cbedcb4d9f9d",
+    "case_report": "70597707326a38bb87ff9b13cc417e9a4985b14f6e75b6acf0c05994342880d3"
+  },
+  "source_dependencies": {
+    "deepafl_integer_relation_20261206_f0372/integer_relation.py": "fa76e82e06644558ad16979b1227b2f2a055965e9793c2c8d77f5c87d91f6133",
+    "deepafl_stat_relation_20261206_f0372/relation.py": "83fa9e0d65aba92247617888390ebf24b9eab49db81ea8d16cd79e803ef66265",
+    "deepafl_rank_reduction_20261205_f0372/federation_followup/run.py": "1620e82b16d390776898cda0911e5b1b7f1c529e5923238c7fd3b25f8faa7ebc",
+    "deepafl_rank_reduction_20261205_f0372/study.py": "df60bab02016178448ed1d312c7008085472d19d2a2e4bc8f67cab605ef00836",
+    "deepafl_rank_reduction_20261205_f0372/kernels.py": "c1d4d6feb6d3e1569fb1416923c17d8305bad1fb137e1e7056185582bae38bbe"
+  },
+  "replay": {
+    "selection": "Only the archived seed17_d32_r24_clients4 second residual layer. No fit, ridge solve, SVD, hyperparameter selection, alternate seed, candidate selection or held-out scoring.",
+    "numpy_version": "2.3.5",
+    "scaler": "Use saved mean/scale; exact original transform order is copied train rows, in-place subtract mean, then in-place divide scale. Never fit a new scaler.",
+    "maps": "Reproduce the original numpy.default_rng(seed17) recipe: initial uniform(-1/8,1/8,(64,32)); then two uniform(-1/sqrt(32),1/sqrt(32),(32,24)) maps in order. Require all archived map hashes.",
+    "rows": "Require the original train/test/validation arrays to equal sealed split lists exactly, contain unique in-range IDs and form a complete disjoint source cover. Derive original lexsort((train_ids,labels[train_ids]))/array_split(4) positions. Require all four saved client ID arrays to match in order, with complete pairwise-disjoint1077-row coverage.",
+    "operations": "For each original client batch: H0=tanh(Xscaled@initial); F0=tanh(H0@map0); H1=H0+(F0@left_0)@u_0.T; F1=tanh(H1@map1); R1=one_hot_labels-H1@ridge_head_1. Preserve batch shapes, operation association, loaded array layout and one numerical thread.",
+    "frozen_fields": "Use clients4_model_and_scores.npz left_0/u_0, ridge_head_1, left_1/u_1 and client*_original_ids. Do not substitute the central primary checkpoint, final head or another client-count model.",
+    "hard_identity_gate": "Require byte-for-byte dtype/shape/value identity of replayed client0 F0/F1/R1 and middle W with archived stale_F/current_F/current_R/current_W. Require each replayed client's legacy float64 A=F1.T@F1 and G=F1.T@R1 to match its archived residual1 statistics bitwise. Save replayed arrays and all mismatch identities before refusing; never relax into a tolerance or substitute archived client0 values for failed replay.",
+    "provenance_limit": "Only client0 raw F/R was previously saved. Other clients are reconstructed by the sealed recipe; matching archived float statistics is additional consistency evidence, not a mathematical uniqueness proof of unsaved original F/R bytes. The exact certified target is the admitted complete replayed1077-row input.",
+    "output": "Save all replayed F/R, parent hidden arrays, ordered client row IDs, W, generated maps and the single materialized Omega in a new NPZ with array hashes and source identities."
+  },
+  "candidate": {
+    "source": "The sole saved global second-layer left_1/u_1 factors in the clients4 model archive.",
+    "materialization": "Exactly one binary64 left_1@u_1.T using the original kernels.materialize association under one thread; save the resulting full24x32 Omega bytes, then interpret each binary64 value as an exact dyadic rational.",
+    "distinction": "Do not replace this with the exact rational factor product, another floating association, a newly solved Omega or a candidate selected by certificate outcomes. The certificate does not prove floating inference error.",
+    "binding": "Bind the model archive SHA, factor array hashes, materialization semantics and complete materialized Omega hash. Recompute its exact squared Frobenius norm."
+  },
+  "objective": {
+    "definition": "J(Omega)=sum_i ||F_i Omega W-R_i||_F^2 +100||Omega||_F^2",
+    "global_regularizer": "Raw row sums; add gamma=100 once after exact client aggregation. No client regularization, means, normalization or changed gamma.",
+    "target_binding": "Bind exact source/split/scaler/map/model identities, all ordered row IDs and F/R hashes, middle W hash, dimensions, class order, phase, arithmetic profile, gamma and objective convention into one verifier-owned target digest.",
+    "tolerance": {
+      "relative_parameter": "1e-8 against max(1,||Omega||_F)",
+      "objective_gap": "1e-8*(1+sum_i||R_i||_F^2)"
+    },
+    "gate": "Use exact squared comparisons: ||g||_F^2 <= gamma^2*max(1,||Omega||_F^2)/10^16 and ||g||_F^2 <= gamma*(1+sum_i||R_i||_F^2)/10^8. Both must hold. A failed bound is inconclusive or inaccurate, not permission to refit or increase gamma."
+  },
+  "statistics": {
+    "profile": "For each client retain the frozen D=2^80, |F|/|R|<=16 and n_i<=512,r<=64,c<=32 profile; exact integer lift only, no quantization. Reject any ineligible reconstructed input.",
+    "claims": "Produce new exact Az_i=Fz_i.T Fz_i and Gz_i=Fz_i.T Rz_i. The legacy BLAS arrays are replay checks only and never enter exact aggregation.",
+    "commitment": "Persist all four packet payloads, their exact expected digests, target/candidate identities and batch commitment before any challenge. Use an existing output parent, fsync new-directory parent, files and directory; record all challenge files and fsync the directory.",
+    "challenges": "One fresh independently generated two-vector32-bit integer challenge set per client from the frozen integer checker, after all four fixed claims. No redraw or retry; each challenge is bound to the original client input and same batch.",
+    "verification": "Read/open the exact committed packet using verifier-owned roots; all four complete integer verifications must pass. Reopen the same verified payload with its original expected digest before exact aggregation; do not consume unchecked producer caches.",
+    "aggregate": "Sum authenticated integer entries exactly in client order, then divide both sums by D^2; global gamma is added only in the certificate.",
+    "soundness": "Pr[accept any false component relation and consequently a false composed bound] <=4*2^-64, under commitment-binding and independent-uniform postcommit randomness assumptions. This is a joint false-acceptance bound, not a posterior probability conditional on acceptance.",
+    "adaptivity": "Once the same fixed A/G relation is correct, the gradient identity and deterministic certificate hold for every later-chosen Omega. Candidate count does not create extra relation attempts. Changed statistics/input roots, retries, selective aborts or grinding do require additional risk accounting."
+  },
+  "certificate": {
+    "arithmetic": "Convert admitted W and the one materialized Omega to exact dyadic rationals. Compute T=Omega W, g=(A T-G)W.T+gamma Omega using Fraction arithmetic, with no dxd Gram,768x768 K, inverse, SVD or fitted preconditioner.",
+    "proof": "For e=vec(Omega-Omega*) and K=(WW.T) tensor A+gamma I >=gamma I, g=K e is the half-gradient. Therefore ||e||^2 <=||g||^2/gamma^2 and J-J* <=||g||^2/gamma.",
+    "norms": "Compute candidate and residual norms exactly from the same admitted arrays, never from uploaded scalar claims. Bind all result fractions to the target, candidate, statistics commitments and challenge transcript hashes.",
+    "independent_check": "Separately compute exact raw-input g=F.T*(F*(Omega W)-R)*W.T+gamma Omega over all rows and require full rational equality with the statistics path. Do not solve for an oracle optimum or use this diagnostic to replace a failed candidate/statistic.",
+    "display": "Persist numerator/denominator pairs and upward rational square-root bounds; rounded displays are not acceptance evidence."
+  },
+  "controls": [
+    "Closed-form scalar F=0,R=0,W=1,gamma=100,Omega=3 reaches equality in both strong-convexity bounds; it checks the half-gradient/gamma convention.",
+    "Closed-form scalar F=W=R=1,gamma=1,Omega=1/2 has exact zero gradient and passes the accuracy gate.",
+    "Reject nonpositive gamma and incompatible exact matrix dimensions without silently truncating zip products.",
+    "Use no alternate real model candidate. Previously sealed integer-relation attacks remain their own evidence; this stage adds no after-outcome challenge selection."
+  ],
+  "execution": {
+    "numeric_threads": 1,
+    "outer_timeout_seconds": 120,
+    "repetitions": 1,
+    "timing": "Record each phase and every client verification wall/CPU cost, including failures; record complete execution time. Source replay, exact producer work, commitments, challenges, aggregation/conversion, certificate and full raw-gradient diagnostic are separate. This is a bounded audit, not a speed benchmark.",
+    "failure_policy": "Preserve every produced array, mismatch, refused relation, failed certificate, exception and timeout. No input substitution, retry, gate relaxation, gamma increase, refitting or best-candidate selection. Certificate accuracy failure is a reported result; source/row/relation/arithmetic disagreement is a blocking execution failure."
+  },
+  "scope": "One reconstructed archived digits global residual subproblem. No proof of production trace provenance, privacy, client reward attribution, permissionless randomness, useful model-quality improvement, end-to-end training convergence, floating inference accuracy, Neural Circuit formation or a foundation model."
+}
