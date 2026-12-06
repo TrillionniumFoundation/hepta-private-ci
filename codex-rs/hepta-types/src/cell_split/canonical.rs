@@ -20,9 +20,10 @@ impl CellSplitV1 {
     /// final content digest.
     pub fn content_digest(&self) -> Result<Digest32, CellSplitContractErrorV1> {
         self.validate()?;
-        Ok(Digest32::of_bytes(
-            &self.digest_preimage(b"hepta.learning.cell-split.v1", /*include_evaluation_receipts*/ true),
-        ))
+        Ok(Digest32::of_bytes(&self.digest_preimage(
+            b"hepta.learning.cell-split.v1",
+            /*include_evaluation_receipts*/ true,
+        )))
     }
 
     /// Stable identity for a structurally valid split before independent
@@ -96,7 +97,6 @@ impl CellSplitV1 {
         push_id(&mut bytes, &self.evaluation.evaluator_id);
         bytes
     }
-
 }
 
 impl CellBundleModeV1 {

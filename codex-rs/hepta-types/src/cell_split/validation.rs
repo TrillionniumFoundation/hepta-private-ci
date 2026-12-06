@@ -153,7 +153,6 @@ impl CellSplitV1 {
         }
         Ok(())
     }
-
 }
 
 impl CellStateTransformV1 {
@@ -326,7 +325,10 @@ fn validate_child(child: &CellChildV1) -> Result<(), CellSplitContractErrorV1> {
     Ok(())
 }
 
-pub(super) fn require_digest(digest: Digest32, label: &'static str) -> Result<(), CellSplitContractErrorV1> {
+pub(super) fn require_digest(
+    digest: Digest32,
+    label: &'static str,
+) -> Result<(), CellSplitContractErrorV1> {
     if digest.is_zero() {
         Err(CellSplitContractErrorV1::EmptyDigest(label))
     } else {
