@@ -13,7 +13,7 @@ doctest = false
 [features]
 default = []
 # Explicit opt-in; default HeptaRuntime never opens a CellSplit effect port.
-cell-split-cns-port = ["dep:codex-hepta-operator-acceptance", "dep:ed25519-dalek"]
+cell-split-cns-port = ["dep:codex-hepta-operator-acceptance", "dep:ed25519-dalek", "dep:socket2"]
 
 [lints]
 workspace = true
@@ -42,3 +42,6 @@ codex-hepta-intelligence = { path = "../hepta-intelligence" }
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }
 ed25519-dalek = { workspace = true }
 tokio = { workspace = true, features = ["macros", "rt"] }
+
+[target.'cfg(unix)'.dependencies]
+socket2 = { workspace = true, optional = true }
