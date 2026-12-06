@@ -1,0 +1,320 @@
+{
+  "scope": "read-only deployment metadata, no credentials",
+  "observed_utc": "2026-12-06T11:11:08.256972+00:00",
+  "launchers": [
+    {
+      "path": "/Users/qianqi/Library/LaunchAgents/org.trillionnium.hepta.runtime-controller.plist",
+      "exists": true,
+      "label": "org.trillionnium.hepta.runtime-controller",
+      "executable": "/Users/qianqi/.local/lib/hepta-runtime/current/hepta-runtime",
+      "working_directory": "/Users/qianqi",
+      "argument_count": 11,
+      "flag_names": [
+        "--path",
+        "--bind",
+        "--runtime-config",
+        "--auth-token-file",
+        "--runtime-audit-group-commit"
+      ],
+      "environment_values_read": false
+    },
+    {
+      "path": "/Users/qianqi/Library/LaunchAgents/org.trillionnium.hepta.daily-provider.plist",
+      "exists": true,
+      "label": "org.trillionnium.hepta.daily-provider",
+      "executable": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "working_directory": "/Users/qianqi/Library/Application Support/HEPTA/provider/v149-r1",
+      "argument_count": 16,
+      "flag_names": [
+        "--state",
+        "--codex",
+        "--workers",
+        "--model",
+        "--retained-claims",
+        "--retained-claims-sha256"
+      ],
+      "environment_values_read": false
+    },
+    {
+      "path": "/Users/qianqi/Library/LaunchAgents/org.trillionnium.hepta.daily-bridge.plist",
+      "exists": true,
+      "label": "org.trillionnium.hepta.daily-bridge",
+      "executable": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "working_directory": "/Users/qianqi/Library/Application Support/HEPTA/provider/v149-r1",
+      "argument_count": 16,
+      "flag_names": [
+        "--state",
+        "--provider-state",
+        "--provider-source",
+        "--provider-sha256",
+        "--remote-source",
+        "--remote-sha256"
+      ],
+      "environment_values_read": false
+    },
+    {
+      "path": "/Users/qianqi/Library/LaunchAgents/org.heptabao.kv2.plist",
+      "exists": true,
+      "label": "org.heptabao.kv2",
+      "executable": "/opt/homebrew/bin/python3",
+      "working_directory": "/Volumes/T5/hepta-vnext-recovery-20261013/heptabao-production-20261104-r1/formal-kv2-current-20261106-r1",
+      "argument_count": 6,
+      "flag_names": [
+        "--binding"
+      ],
+      "environment_values_read": false
+    },
+    {
+      "path": "/Users/qianqi/Library/LaunchAgents/org.hepta.research.pft5471.plist",
+      "exists": true,
+      "label": "org.hepta.research.pft5471",
+      "executable": "/usr/bin/python3",
+      "working_directory": "/Users/qianqi/pft-attention-5471ad66/sustained",
+      "argument_count": 3,
+      "flag_names": [],
+      "environment_values_read": false
+    }
+  ],
+  "source_candidates": [
+    {
+      "base": "/Users/qianqi",
+      "matching_count": 78,
+      "paths": [
+        "/Users/qianqi/HeptaRuntimeArchives",
+        "/Users/qianqi/HeptaRuntimeTasks",
+        "/Users/qianqi/HeptaScience",
+        "/Users/qianqi/hepta-attnres-build-20261204",
+        "/Users/qianqi/hepta-audit-checkpoints-17dd",
+        "/Users/qianqi/hepta-audit-refresh-original-gates-fadf-aqzspmb4",
+        "/Users/qianqi/hepta-candidate119-c-entry-e57dd0181fd1-20261203-r1",
+        "/Users/qianqi/hepta-candidate120-calendar-369b-author-r1",
+        "/Users/qianqi/hepta-candidate120-calendar-369b-author-r2",
+        "/Users/qianqi/hepta-candidate120-integrated-369b-20261204-r3",
+        "/Users/qianqi/hepta-candidate120-integrated-369b-author-r3",
+        "/Users/qianqi/hepta-candidate121-local-fixes-astra-20261203-r1",
+        "/Users/qianqi/hepta-candidate122-geniex-restore-369b-20261204-r1",
+        "/Users/qianqi/hepta-candidate122-integrated-369b-20261204-r1",
+        "/Users/qianqi/hepta-candidate122-integrated-369b-20261204-r2",
+        "/Users/qianqi/hepta-candidate122-integrated-369b-20261204-r3",
+        "/Users/qianqi/hepta-candidate122-integrated-369b-author-r1",
+        "/Users/qianqi/hepta-candidate122-integrated-369b-author-r2",
+        "/Users/qianqi/hepta-candidate122-integrated-369b-author-r3",
+        "/Users/qianqi/hepta-candidate122-ocr-restore-369b-20261204-r1",
+        "/Users/qianqi/hepta-candidate122-source-publication-369b-r1",
+        "/Users/qianqi/hepta-candidate122-source-publication-369b-r2",
+        "/Users/qianqi/hepta-candidate122-source-publication-369b-r3",
+        "/Users/qianqi/hepta-candidate123-profile-preflight-fix-astra-20261204-r1",
+        "/Users/qianqi/hepta-candidate123-profile-preflight-fix-author-astra-20261204-r1",
+        "/Users/qianqi/hepta-candidate124-census-recovery-astra-20261204-r1",
+        "/Users/qianqi/hepta-candidate124-census-recovery-author-astra-20261204-r1",
+        "/Users/qianqi/hepta-candidate125-diagnostic-compat-9436-20261204-r1",
+        "/Users/qianqi/hepta-candidate125-diagnostic-compat-9436-20261204-r2",
+        "/Users/qianqi/hepta-candidate125-fragment-physical-author-astra-20261204-r1",
+        "/Users/qianqi/hepta-candidate125-fragment-physical-qualification-astra-20261204-r1",
+        "/Users/qianqi/hepta-candidate125-fragment-proof-fix-astra-20261204-r1",
+        "/Users/qianqi/hepta-candidate125-fragment-proof-fix-author-astra-20261204-r1",
+        "/Users/qianqi/hepta-candidate126-integrated-9436-20261205-r1",
+        "/Users/qianqi/hepta-candidate127-integrated-9436-20261205-r1",
+        "/Users/qianqi/hepta-ci-retirement-e649",
+        "/Users/qianqi/hepta-current125-sdk-targeted-regression-astra-20261204-r1",
+        "/Users/qianqi/hepta-current125-sdk-targeted-regression-author-astra-20261204-r1",
+        "/Users/qianqi/hepta-d7-original-project-format-fadf-53wgkujn",
+        "/Users/qianqi/hepta-e42-coldarchive-targeted-369b-r1",
+        "/Users/qianqi/hepta-e7-pure-original-format-fadf-46zbg5kn",
+        "/Users/qianqi/hepta-learning-audit-5362-publication",
+        "/Users/qianqi/hepta-model-runtime-20261127-model-r1",
+        "/Users/qianqi/hepta-ndu-publication-764c",
+        "/Users/qianqi/hepta-pouw-wsp-cancelled-readback-e649",
+        "/Users/qianqi/hepta-profile-preflight-readonly-20261204-r1",
+        "/Users/qianqi/hepta-public121-build-hexagon-20261204-r1",
+        "/Users/qianqi/hepta-qualification",
+        "/Users/qianqi/hepta-razr-0c4985-kleidiai124-r1",
+        "/Users/qianqi/hepta-razr-0c4985-mobi-dual-worker-audit-r2",
+        "/Users/qianqi/hepta-razr-0c4985-mobi-dual-worker-inputs-r1",
+        "/Users/qianqi/hepta-razr-0c4985-mobi-dual-worker-r1",
+        "/Users/qianqi/hepta-razr-0c4985-mobi-private10-inputs-r1",
+        "/Users/qianqi/hepta-razr-0c4985-mobi-private10-r1",
+        "/Users/qianqi/hepta-razr-0c4985-mobi-successor-sdk-r1",
+        "/Users/qianqi/hepta-razr-0c4985-mobi047-htp-inputs-r1",
+        "/Users/qianqi/hepta-razr-0c4985-mobi18-overlay-r1",
+        "/Users/qianqi/hepta-razr-0c4985-mobi8-audit-r1",
+        "/Users/qianqi/hepta-razr-0c4985-mobi8-audit-r2",
+        "/Users/qianqi/hepta-razr-0c4985-mobi8-build-inputs-r1",
+        "/Users/qianqi/hepta-razr-0c4985-mobi8-preflight-r1",
+        "/Users/qianqi/hepta-razr-0c4985-recovery-r53-r3",
+        "/Users/qianqi/hepta-razr-local-closure-20261125-56dad1-root-r5",
+        "/Users/qianqi/hepta-razr-local-closure-20261125-56dad1-root-r7",
+        "/Users/qianqi/hepta-razr-resume-20261121-c98f4b30-r1",
+        "/Users/qianqi/hepta-rbe-arm64-qualification-0d7c",
+        "/Users/qianqi/hepta-research",
+        "/Users/qianqi/hepta-work",
+        "/Users/qianqi/hepta-wsp-darwin-119312d02645-20261204",
+        "/Users/qianqi/hepta-xiaomi-page120-typecheck-369b-r1",
+        "/Users/qianqi/heptabao-authbus-production-backups",
+        "/Users/qianqi/heptabao-authbus-production-custody",
+        "/Users/qianqi/heptabao-scheduler-round3-supplement-20261025-r1-2dfcf3da224b461ab3d13d0897121aee",
+        "/Users/qianqi/heptavideo-e0fc-lossless-transfer-001",
+        "/Users/qianqi/heptavideo-e0fc-research",
+        "/Users/qianqi/heptavideo-e0fc-review-transfer-001",
+        "/Users/qianqi/pft-hepta-native-bridge-65c87-20261204-v1",
+        "/Users/qianqi/pft-hepta-native-bridge-65c87-20261204-v2"
+      ],
+      "limit": 80
+    },
+    {
+      "base": "/Users/qianqi/work",
+      "matching_count": 49,
+      "paths": [
+        "/Users/qianqi/work/hepta-3f50-root-audit-notes-v1",
+        "/Users/qianqi/work/hepta-cell-audit-reviews-followup-3f50-v1",
+        "/Users/qianqi/work/hepta-cell-audit-reviews-followup-3f50-v2",
+        "/Users/qianqi/work/hepta-cell-dual-and-ordered-reviews-20261204-v1",
+        "/Users/qianqi/work/hepta-cell-followup-memo-tool-format-3f50-v1",
+        "/Users/qianqi/work/hepta-cell-independent-reviews-20261204-v1",
+        "/Users/qianqi/work/hepta-cell-memo-formatted-provider-design-3f50-v1",
+        "/Users/qianqi/work/hepta-cell-ordered-c1-and-a-format-20261204-v1",
+        "/Users/qianqi/work/hepta-cell-ordered-profile-design-20261204-v1",
+        "/Users/qianqi/work/hepta-chain-complete-tree-readback-3f50-v1",
+        "/Users/qianqi/work/hepta-chain-complete-tree-readback-3f50-v2",
+        "/Users/qianqi/work/hepta-chain-missing-blobs-3f50-v1",
+        "/Users/qianqi/work/hepta-dual-d1-d2a-source-20261204-v1",
+        "/Users/qianqi/work/hepta-dual-d2b-source-20261204-v1",
+        "/Users/qianqi/work/hepta-dual-d3-c3-source-20261204-v2",
+        "/Users/qianqi/work/hepta-dual-d3-source-20261204-v1",
+        "/Users/qianqi/work/hepta-dual-five-width-fixture-20261204-v1",
+        "/Users/qianqi/work/hepta-dual-five-width-fixture-reviews-20261204-v1",
+        "/Users/qianqi/work/hepta-e6-recovery-20261118-392934",
+        "/Users/qianqi/work/hepta-finite-cell-source-prefmt-3f50-v1",
+        "/Users/qianqi/work/hepta-finite-cell-source-prefmt-3f50-v2",
+        "/Users/qianqi/work/hepta-fmt-publication-481716a03823-v1",
+        "/Users/qianqi/work/hepta-memory-fact-digest-batch-formatted-3f50-v1",
+        "/Users/qianqi/work/hepta-memory-fact-digest-batch-v1-v2-3f50",
+        "/Users/qianqi/work/hepta-native-followup-checkpoint-3f50-v2",
+        "/Users/qianqi/work/hepta-neuron-113391-exact-fetch-evidence-3f50-v1",
+        "/Users/qianqi/work/hepta-neuron-113391-exact-source-3f50-v1",
+        "/Users/qianqi/work/hepta-ordered-utf8-training-c2-source-20261204-v1",
+        "/Users/qianqi/work/hepta-ordinary-memory-bridge-review-bundle-3f50-v1",
+        "/Users/qianqi/work/hepta-ordinary-memory-bridge-source-3f50-v1",
+        "/Users/qianqi/work/hepta-ordinary-tool-attempt-source-3f50-v1",
+        "/Users/qianqi/work/hepta-ordinary-tool-attempt-source-3f50-v2",
+        "/Users/qianqi/work/hepta-ordinary-tool-trajectory-source-audit-3f50-v1",
+        "/Users/qianqi/work/hepta-ordinary-writer-bootstrap-addendum-3f50-v1",
+        "/Users/qianqi/work/hepta-ordinary-writer-bootstrap-audit-3f50-v1",
+        "/Users/qianqi/work/hepta-provider-tool-bound-source-3f50-v1",
+        "/Users/qianqi/work/hepta-q24-and-dual-format-20261204-v1",
+        "/Users/qianqi/work/hepta-q24-candidate-export-20261204-v1",
+        "/Users/qianqi/work/hepta-q24-candidate-preparation-20261204-v1",
+        "/Users/qianqi/work/hepta-q24-candidate-preparation-20261204-v5",
+        "/Users/qianqi/work/hepta-q24-candidate-preparation-reviews-20261204-v5",
+        "/Users/qianqi/work/hepta-q3c-source-and-d-format-20261204-v1",
+        "/Users/qianqi/work/hepta-q3c-source-and-d-format-20261204-v2",
+        "/Users/qianqi/work/hepta-reviewed-publisher-20261203-3f50",
+        "/Users/qianqi/work/hepta-reviewed-publisher-20261204-3a1d",
+        "/Users/qianqi/work/hepta-shared-terminal-withdrawal-cell-review-3f50-v1",
+        "/Users/qianqi/work/hepta-sole-runner-q3-controls-recovery-20261205-3f50-v1",
+        "/Users/qianqi/work/hepta-training-async-source-3f50-v1",
+        "/Users/qianqi/work/hepta-training-async-source-3f50-v2"
+      ],
+      "limit": 80
+    }
+  ],
+  "versions": [
+    {
+      "package": "/opt/homebrew/lib/node_modules/@openai/codex/package.json",
+      "exists": true,
+      "name": "@openai/codex",
+      "version": "0.133.0"
+    },
+    {
+      "package": "/Users/qianqi/pft-boundary-live-6c8f/tooling-v3/node_modules/@openai/codex/package.json",
+      "exists": false
+    }
+  ],
+  "cwd": [
+    {
+      "pid": 1443,
+      "exit_code": 0,
+      "directories": [
+        "/"
+      ]
+    },
+    {
+      "pid": 1444,
+      "exit_code": 0,
+      "directories": [
+        "/"
+      ]
+    },
+    {
+      "pid": 6523,
+      "exit_code": 0,
+      "directories": [
+        "/Users/qianqi/ndu-research-633c/repo"
+      ]
+    },
+    {
+      "pid": 13181,
+      "exit_code": 0,
+      "directories": [
+        "/Users/qianqi/pft-attention-5471ad66/sustained/work"
+      ]
+    },
+    {
+      "pid": 58237,
+      "exit_code": 0,
+      "directories": [
+        "/Users/qianqi"
+      ]
+    },
+    {
+      "pid": 88282,
+      "exit_code": 0,
+      "directories": [
+        "/Users/qianqi/pft-attention-5471ad66/sustained"
+      ]
+    }
+  ],
+  "codex_version": {
+    "exit_code": 127,
+    "stdout": "",
+    "stderr_present": true
+  },
+  "codex_config": {
+    "exists": true,
+    "model": "gpt-6.1-sol",
+    "model_reasoning_effort": "high",
+    "mcp_servers": [
+      {
+        "name": "computer-use",
+        "command": "./Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient",
+        "url_scheme": null,
+        "url_hostname": null,
+        "enabled": false,
+        "env_or_secret_values_read": false
+      },
+      {
+        "name": "node_repl",
+        "command": "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl",
+        "url_scheme": null,
+        "url_hostname": null,
+        "enabled": true,
+        "env_or_secret_values_read": false
+      }
+    ],
+    "model_providers": [],
+    "owner_related_key_paths": []
+  },
+  "hepta_app_support": {
+    "exists": true,
+    "entry_names": [
+      "desktop",
+      "provider",
+      "transport"
+    ]
+  },
+  "runtime_current": {
+    "path": "/Users/qianqi/.local/lib/hepta-runtime/current",
+    "resolved": "/Users/qianqi/.local/lib/hepta-runtime/releases/09464736e815-macos-arm64-launch-retirement-f581-v3",
+    "is_directory": true
+  }
+}
