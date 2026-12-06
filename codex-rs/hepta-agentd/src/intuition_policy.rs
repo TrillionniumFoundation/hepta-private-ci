@@ -109,6 +109,21 @@ impl IntuitionPolicyLearningSink {
         Ok(operation(&mut writer))
     }
 
+    /// Try the same original writer without waiting while another owner is held.
+    /// Busy and poisoned owners both refuse before the synchronous callback.
+    pub(crate) fn try_with_writer<T>(
+        &self,
+        operation: impl FnOnce(&mut LedgerWriter) -> T,
+    ) -> Result<T, AgentdIntuitionPolicyError> {
+        let mut writer = self.writer.try_lock().map_err(|error| match error {
+            std::sync::TryLockError::WouldBlock => AgentdIntuitionPolicyError::LearningLockBusy,
+            std::sync::TryLockError::Poisoned(_) => {
+                AgentdIntuitionPolicyError::LearningLockPoisoned
+            }
+        })?;
+        Ok(operation(&mut writer))
+    }
+
     fn with_current_writer<T>(
         &self,
         clock: impl FnOnce() -> Result<u64, AgentdIntuitionPolicyError>,
@@ -234,6 +249,7 @@ pub enum AgentdIntuitionPolicyError {
     UnexpectedDecisionEvidence,
     Qualification(IntuitionQualificationError),
     QualificationV3(IntuitionQualificationErrorV3),
+    LearningLockBusy,
     LearningLockPoisoned,
     Learning(ProductionLedgerError),
     IndeterminateAfterLedgerCommit { receipt: AppendReceipt },
@@ -267,6 +283,7 @@ impl AgentdIntuitionPolicyError {
             Self::UnexpectedDecisionEvidence => "agentd.intuition.unexpected_decision_evidence",
             Self::Qualification(_) => "agentd.intuition.legacy_qualification_rejected",
             Self::QualificationV3(source) => source.code(),
+            Self::LearningLockBusy => "agentd.intuition.learning_lock_busy",
             Self::LearningLockPoisoned => "agentd.intuition.learning_lock_poisoned",
             Self::Learning(_) => "agentd.intuition.learning_append_rejected",
             Self::IndeterminateAfterLedgerCommit { .. } => {

@@ -152,6 +152,60 @@ pub async fn with_cell_head_reserved_memory_replay_v1<T>(
     request: CellHeadReservedMemoryRequestV1<'_>,
     consume: impl FnOnce(&CellHeadMemoryReplayEntryV1<'_>) -> Result<T, E>,
 ) -> Result<SharedReplayConsumerOutcomeV1<Result<T, E>>, CognitiveStoreError> {
+    validate_group_sizes(
+        request
+            .groups
+            .iter()
+            .map(|group| (group.payload.policy_ids.len(), group.relations.len())),
+    )?;
+    let purpose = request.target.purpose(request.consumer).map_err(|error| {
+        CognitiveStoreError::Invalid(format!("reserved Replay target: {error}"))
+    })?;
+    with_shared_replay_sources_v1(
+        request.consumer,
+        &purpose,
+        request.owners,
+        request.budget,
+        |memory| consume_reserved_entry(&request, memory, consume),
+    )
+    .await
+}
+
+pub(super) fn validate_group_sizes(
+    sizes: impl Iterator<Item = (usize, usize)>,
+) -> Result<(), CognitiveStoreError> {
+    let mut groups = 0;
+    let mut policies = 0;
+    for (policy_count, relation_count) in sizes {
+        groups += 1;
+        if groups > 16 || !(1..=16).contains(&policy_count) || !(1..=4096).contains(&relation_count)
+        {
+            return Err(CognitiveStoreError::Invalid(
+                "reserved Replay group capacity".into(),
+            ));
+        }
+        policies += policy_count;
+        if policies > 16 {
+            return Err(CognitiveStoreError::Invalid(
+                "reserved Replay group capacity".into(),
+            ));
+        }
+    }
+    if groups == 0 {
+        return Err(CognitiveStoreError::Invalid(
+            "reserved Replay group capacity".into(),
+        ));
+    }
+    Ok(())
+}
+
+// Only an original live Memory callback may invoke this synchronous binder.
+// Its Ledger references stay inside the caller's actual scoped writer borrow.
+pub(super) fn consume_reserved_entry<T>(
+    request: &CellHeadReservedMemoryRequestV1<'_>,
+    memory: &SharedReplayConsumerEntryV1,
+    consume: impl FnOnce(&CellHeadMemoryReplayEntryV1<'_>) -> Result<T, E>,
+) -> Result<T, E> {
     let latest = std::cell::Cell::new(0);
     let current_time = || {
         let now = request
@@ -164,70 +218,36 @@ pub async fn with_cell_head_reserved_memory_replay_v1<T>(
         latest.set(now);
         Ok(now)
     };
-    // Bound all input-sized cloning before invoking the original binder.
-    if request.groups.is_empty()
-        || request.groups.len() > 16
-        || request.groups.iter().any(|group| {
-            group.payload.policy_ids.is_empty()
-                || group.payload.policy_ids.len() > 16
-                || group.relations.is_empty()
-                || group.relations.len() > 4096
-        })
-        || request
-            .groups
-            .iter()
-            .map(|group| group.payload.policy_ids.len())
-            .sum::<usize>()
-            > 16
-    {
-        return Err(CognitiveStoreError::Invalid(
-            "reserved Replay group capacity".into(),
-        ));
-    }
-    let purpose = request.target.purpose(request.consumer).map_err(|error| {
-        CognitiveStoreError::Invalid(format!("reserved Replay target: {error}"))
-    })?;
     let groups = request
         .groups
         .iter()
         .map(|g| g.payload.clone())
         .collect::<Vec<_>>();
-    with_shared_replay_sources_v1(
-        request.consumer,
-        &purpose,
-        request.owners,
+    // Original binding enforces complete groups, no repeated policies,
+    // exact rows, complete coverage and the original 16-source bound.
+    let identity = relation_set(request, memory, current_time()?, &current_time)?;
+    let check = || {
+        if relation_set(request, memory, current_time()?, &current_time)? != identity {
+            return Err(E::SourceUseDenied);
+        }
+        Ok(())
+    };
+    let mut entry = binding::bind(
+        memory,
+        request.target,
+        request.actual_rows,
+        &groups,
         request.budget,
-        |memory| {
-            // Original binding enforces complete groups, no repeated policies,
-            // exact rows, complete coverage and the original 16-source bound.
-            let identity = relation_set(&request, memory, current_time()?, &current_time)?;
-            let check = || {
-                if relation_set(&request, memory, current_time()?, &current_time)? != identity {
-                    return Err(E::SourceUseDenied);
-                }
-                Ok(())
-            };
-            let mut entry = binding::bind(
-                memory,
-                request.target,
-                request.actual_rows,
-                &groups,
-                request.budget,
-            )?;
-            for (grant, (_, authorization)) in
-                entry.grants.iter_mut().zip(&mut entry.authorizations)
-            {
-                let mut bytes = b"hepta.cell-head-source-memory.reserved-frontier.v1\0".to_vec();
-                bytes.extend_from_slice(grant.frozen_frontier.as_array());
-                bytes.extend_from_slice(identity.as_array());
-                grant.frozen_frontier = Digest32::of_bytes(&bytes);
-                bytes.extend_from_slice(authorization.as_array());
-                *authorization = Digest32::of_bytes(&bytes);
-            }
-            entry.additional_current = Some(&check);
-            entry.check_current()?;
-            consume(&entry)
-        },
-    )
-    .await
+    )?;
+    for (grant, (_, authorization)) in entry.grants.iter_mut().zip(&mut entry.authorizations) {
+        let mut bytes = b"hepta.cell-head-source-memory.reserved-frontier.v1\0".to_vec();
+        bytes.extend_from_slice(grant.frozen_frontier.as_array());
+        bytes.extend_from_slice(identity.as_array());
+        grant.frozen_frontier = Digest32::of_bytes(&bytes);
+        bytes.extend_from_slice(authorization.as_array());
+        *authorization = Digest32::of_bytes(&bytes);
+    }
+    entry.additional_current = Some(&check);
+    entry.check_current()?;
+    consume(&entry)
 }

@@ -4,6 +4,10 @@
 //! Server execution path, and exposes a small local lifecycle/control socket.
 //! It does not implement a second runtime kernel or a fleet-wide message bus.
 
+// Reuse the existing durable integration fixtures in internal owner-boundary tests.
+#[cfg(test)]
+extern crate self as codex_hepta_agentd;
+
 mod app_runtime;
 mod authbus_checkpoint;
 mod authbus_dispatch;
@@ -67,9 +71,13 @@ pub use cell_head_memory_source::CellHeadMemoryReplayEntryV1;
 pub use cell_head_memory_source::CellHeadMemoryReplayTargetV1;
 pub use cell_head_memory_source::CellHeadMemorySourceAuthorizationV1;
 pub use cell_head_memory_source::CellHeadReservedMemoryGroupV1;
+pub use cell_head_memory_source::CellHeadReservedMemoryOwnerErrorV1;
+pub use cell_head_memory_source::CellHeadReservedMemoryOwnerGroupV1;
+pub use cell_head_memory_source::CellHeadReservedMemoryOwnerRequestV1;
 pub use cell_head_memory_source::CellHeadReservedMemoryRequestV1;
 pub use cell_head_memory_source::with_cell_head_memory_replay_v1;
 pub use cell_head_memory_source::with_cell_head_reserved_memory_replay_v1;
+pub use cell_head_memory_source::with_policy_owned_cell_head_reserved_memory_replay_v1;
 pub use cell_head_model_update_lease::CellHeadModelUpdateLeaseV1;
 pub use cell_head_model_update_lease::cell_head_model_update_binding_v1;
 pub use cell_head_source_set_model_update_lease::CellHeadSourceSetModelUpdateLeaseV1;
