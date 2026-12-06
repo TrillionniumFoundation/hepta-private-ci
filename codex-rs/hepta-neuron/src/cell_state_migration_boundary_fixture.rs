@@ -225,4 +225,3 @@ pub(super) fn prepared() -> (CellStateMigrationV1, JournalAnchor) {
     .expect("verified migration from parent");
     (migration, anchor)
 }
-
