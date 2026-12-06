@@ -101,7 +101,9 @@ pub(super) async fn require_live_active_claim_tx(
     )
     .bind(expected.stable_txn_id.as_str())
     .bind(to_i64(expected.attempt)?)
-    .fetch_one(&mut **transaction).await.map_err(unavailable)?;
+    .fetch_one(&mut **transaction)
+    .await
+    .map_err(unavailable)?;
     if !sendable {
         return Err(MatrixDurableError::AccessDenied);
     }

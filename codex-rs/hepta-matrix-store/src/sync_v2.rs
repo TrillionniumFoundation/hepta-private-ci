@@ -396,7 +396,8 @@ impl MatrixDurableStore {
                     reason_code: "dispatched_redaction_quarantine".to_string(),
                 },
                 mutation.received_at_ms.max(1),
-            ).await?;
+            )
+            .await?;
         }
 
         let disposition = match &mutation.body {
@@ -428,13 +429,19 @@ impl MatrixDurableStore {
                 .await?
                 {
                     if crate::quarantine::is_scope_quarantined_tx(
-                        transaction, &mutation.room_id, mutation.binding_revision, mutation.generation,
-                    ).await? {
+                        transaction,
+                        &mutation.room_id,
+                        mutation.binding_revision,
+                        mutation.generation,
+                    )
+                    .await?
+                    {
                         // Quarantine retains semantics without new payloads. An existing
                         // V1 source still cannot acquire a different V2 meaning.
-                        if let Some(existing) = super::raw_inbox_by_event_tx(
-                            transaction, &mutation.source_event_id,
-                        ).await? {
+                        if let Some(existing) =
+                            super::raw_inbox_by_event_tx(transaction, &mutation.source_event_id)
+                                .await?
+                        {
                             let draft = InboxDraft {
                                 event_id: mutation.source_event_id.clone(),
                                 room_id: mutation.room_id.clone(),
@@ -450,7 +457,8 @@ impl MatrixDurableStore {
                                 return Err(MatrixDurableError::Conflict);
                             }
                         }
-                    } else if inbox_source_exists_tx(transaction, &mutation.source_event_id).await? {
+                    } else if inbox_source_exists_tx(transaction, &mutation.source_event_id).await?
+                    {
                         // A prior V1 inbox row has already been scrubbed, so
                         // its original payload identity can no longer be
                         // compared. Do not let a later V2 timeline certify a

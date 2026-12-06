@@ -1,9 +1,9 @@
 //! Source redaction commits a scope fence without inventing cancellation.
 use super::*;
-use pretty_assertions::assert_eq;
 use codex_hepta_matrix_store::InboxAdmissionDraft;
 use codex_hepta_matrix_store::InboxDispatchState;
 use codex_hepta_matrix_store::MatrixRedactionQuarantine;
+use pretty_assertions::assert_eq;
 
 #[tokio::test]
 async fn active_redaction_commits_and_quarantines_without_settling_the_dispatch() -> TestResult {
@@ -73,8 +73,14 @@ async fn active_redaction_commits_and_quarantines_without_settling_the_dispatch(
         )?);
     }
     failed.validate()?;
-    assert_eq!(store.apply_sync_decision_v2(&failed).await, Err(MatrixDurableError::AccessDenied));
-    assert_eq!(store.snapshot(/*now_ms*/ 14, /*queue_limit*/ 10).await?, before);
+    assert_eq!(
+        store.apply_sync_decision_v2(&failed).await,
+        Err(MatrixDurableError::AccessDenied)
+    );
+    assert_eq!(
+        store.snapshot(/*now_ms*/ 14, /*queue_limit*/ 10).await?,
+        before
+    );
     assert!(store.redaction_quarantines(/*limit*/ 10).await?.is_empty());
     let result = store.apply_sync_decision_v2(&decision).await?;
     assert_eq!(

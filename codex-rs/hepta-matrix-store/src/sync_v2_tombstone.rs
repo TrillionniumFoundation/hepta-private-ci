@@ -29,8 +29,13 @@ pub(crate) async fn is_tombstoned_tx(
     generation: u64,
 ) -> Result<bool, MatrixDurableError> {
     if crate::quarantine::is_scope_quarantined_tx(
-        transaction, room_id, binding_revision, generation,
-    ).await? {
+        transaction,
+        room_id,
+        binding_revision,
+        generation,
+    )
+    .await?
+    {
         return Ok(true);
     }
     let blocked: i64 = sqlx::query_scalar(

@@ -243,7 +243,9 @@ impl<'claim, T: MatrixOutboundTransport + ?Sized, A: MatrixOutboundAuthorizer + 
             ) => result.map_err(|_| EnteredFaultClass::DeadlineExpired)
                 .and_then(|result| result.map_err(|_| EnteredFaultClass::StoreUnavailable)),
         };
-        stats.sqlite_latency.observe_duration(scope_started.elapsed());
+        stats
+            .sqlite_latency
+            .observe_duration(scope_started.elapsed());
         let mut scope_entry = Some(scope_entry?);
         self.preflight(grant, stats)
             .map_err(EnteredFaultClass::from_live_error)?;
@@ -275,9 +277,7 @@ impl<'claim, T: MatrixOutboundTransport + ?Sized, A: MatrixOutboundAuthorizer + 
                 let future = match self.transport.send_authorized(self.record, permit) {
                     Ok(future) => future,
                     Err(error) => {
-                        return Poll::Ready(Err(EnteredFaultClass::from_permit_error(
-                            error,
-                        )));
+                        return Poll::Ready(Err(EnteredFaultClass::from_permit_error(error)));
                     }
                 };
                 send = Some(future);
@@ -298,10 +298,8 @@ impl<'claim, T: MatrixOutboundTransport + ?Sized, A: MatrixOutboundAuthorizer + 
                 let wait_ms = now_ms.saturating_sub(self.claim.claimed_at_ms());
                 stats.claim_to_first_poll_samples =
                     stats.claim_to_first_poll_samples.saturating_add(1);
-                stats.claim_to_first_poll_ms =
-                    stats.claim_to_first_poll_ms.saturating_add(wait_ms);
-                stats.claim_to_first_poll_max_ms =
-                    stats.claim_to_first_poll_max_ms.max(wait_ms);
+                stats.claim_to_first_poll_ms = stats.claim_to_first_poll_ms.saturating_add(wait_ms);
+                stats.claim_to_first_poll_max_ms = stats.claim_to_first_poll_max_ms.max(wait_ms);
                 stats.claim_to_first_poll_latency.observe_ms(wait_ms);
                 first_poll = false;
             }
