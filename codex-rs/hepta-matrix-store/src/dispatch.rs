@@ -11,6 +11,7 @@ use crate::ChangeKind;
 use crate::MatrixDurableError;
 use crate::OutboxRecord;
 use crate::OutboxState;
+use crate::model::MAX_PAGE_ITEMS;
 use crate::store::MatrixDurableStore;
 
 pub const MAX_UNRESOLVED_MATRIX_DISPATCHES: u64 = 4_096;
@@ -665,6 +666,35 @@ impl MatrixDurableStore {
         .await
         .map_err(unavailable)?;
         to_u64(count)
+    }
+
+    /// Inspect a bounded inventory of sends whose outcome still needs observation.
+    /// Rows remain visible after a later room fence; inspection grants no claim,
+    /// retry, or effect authority and does not settle an outstanding attempt.
+    pub async fn unresolved_dispatches(
+        &self,
+        limit: usize,
+    ) -> Result<Vec<MatrixDispatchRecord>, MatrixDurableError> {
+        if !(1..=MAX_PAGE_ITEMS).contains(&limit) {
+            return Err(MatrixDurableError::Invalid);
+        }
+        let rows = sqlx::query(
+            "SELECT operation_id, stable_txn_id, logical_outbox_id, room_id,
+                    binding_revision, generation, payload_sha256,
+                    authority_epoch, grant_id, grant_payload_sha256,
+                    state, accepted_event_id, terminal_event_id,
+                    transport_observation_sha256, send_observation_sha256,
+                    redaction_observation_sha256, attempts, prepared_at_ms,
+                    updated_at_ms, terminal_observed_at_ms
+             FROM matrix_dispatch_ledger
+             WHERE state IN ('dispatched', 'accepted', 'indeterminate')
+             ORDER BY prepared_at_ms, stable_txn_id LIMIT ?",
+        )
+        .bind(i64::try_from(limit).map_err(|_| MatrixDurableError::Invalid)?)
+        .fetch_all(self.sqlite_pool())
+        .await
+        .map_err(unavailable)?;
+        rows.iter().map(dispatch_from_row).collect()
     }
 
     pub(crate) async fn observe_outbound_event_tx(
