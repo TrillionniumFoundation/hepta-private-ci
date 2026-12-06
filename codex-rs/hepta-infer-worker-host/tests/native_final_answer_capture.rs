@@ -83,6 +83,7 @@ async fn native_driver_captures_live_final_items_through_summary_and_refuses_unk
                     ),
                 ],
             ),
+            responses::sse_failed("failed-turn", "invalid_prompt", "synthetic rejected prompt"),
         ],
     )
     .await;
@@ -129,7 +130,7 @@ async fn native_driver_captures_live_final_items_through_summary_and_refuses_unk
     )?;
     std::fs::set_permissions(&config_path, std::fs::Permissions::from_mode(0o600))?;
     let issuer = tokio::spawn(async move {
-        for nonce in 1..=3 {
+        for nonce in 1..=4 {
             let (stream, _) = timeout(Duration::from_secs(40), listener.accept()).await??;
             let (reader, writer) = stream.into_split();
             issuer_fixture::serve_connection(
@@ -244,6 +245,21 @@ async fn native_driver_captures_live_final_items_through_summary_and_refuses_unk
     }
     assert_eq!(owner.final_answer_refusals()?, 2);
     assert_eq!(calls.requests().len(), 3);
+    let failed = driver
+        .run(
+            &mut control,
+            admission("failed-turn"),
+            PROMPT.into(),
+            None,
+            &cancel,
+        )
+        .await?;
+    assert!(failed.terminal_observed);
+    assert!(!failed.succeeded());
+    assert!(owner.get("failed-turn")?.is_none());
+    assert_eq!(owner.capacity_refusals()?, 0);
+    assert_eq!(owner.final_answer_refusals()?, 2);
+    assert_eq!(calls.requests().len(), 4);
     timeout(Duration::from_secs(5), issuer).await???;
     host.shutdown().await;
     Ok(())
