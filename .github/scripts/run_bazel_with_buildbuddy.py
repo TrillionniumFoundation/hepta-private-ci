@@ -42,6 +42,12 @@ REMOTE_REPO_CONTENTS_CACHE_STARTUP_OPTIONS = {
 }
 
 
+def uses_windows_credential_helper(env: Mapping[str, str]) -> bool:
+    # Keep the existing Windows transport until the native synthetic gate has
+    # qualified this candidate. No broad workflow sets this opt-in.
+    return os.name == "nt" and env.get("HEPTA_BUILDBUDDY_WINDOWS_HELPER") == "true"
+
+
 def startup_args(args: Sequence[str], env: Mapping[str, str]) -> list[str]:
     """Return shared startup options that are missing from a Bazel invocation.
 
@@ -56,7 +62,9 @@ def startup_args(args: Sequence[str], env: Mapping[str, str]) -> list[str]:
     )
     configured_startup_args = args[:command_idx]
     injected_args = []
-    if os.name == "posix" and env.get("BUILDBUDDY_API_KEY"):
+    if (os.name == "posix" or uses_windows_credential_helper(env)) and env.get(
+        "BUILDBUDDY_API_KEY"
+    ):
         injected_args.extend(api_credentials.batch_startup_args(args))
 
     output_user_root = env.get("BAZEL_OUTPUT_USER_ROOT")
@@ -293,6 +301,15 @@ def bazel_args_with_remote_config(
                 else "remote.buildbuddy.io"
             )
             remote_args.append(api_credentials.helper_argument(args, env, host))
+        elif uses_windows_credential_helper(env):
+            import buildbuddy_windows_credentials as windows_credentials
+
+            host = (
+                "openai.buildbuddy.io"
+                if uses_openai_host(env)
+                else "remote.buildbuddy.io"
+            )
+            remote_args.append(windows_credentials.helper_argument(args, env, host))
         else:
             remote_args.append(
                 f"--remote_header=x-buildbuddy-api-key={env['BUILDBUDDY_API_KEY']}"
@@ -430,6 +447,30 @@ def main() -> None:
             f"Using {host_description} BuildBuddy configuration: {config}.",
             file=sys.stderr,
         )
+
+    if config is not None and uses_windows_credential_helper(os.environ):
+        import buildbuddy_windows_credentials as windows_credentials
+
+        host = (
+            "openai.buildbuddy.io"
+            if uses_openai_host(os.environ)
+            else "remote.buildbuddy.io"
+        )
+        try:
+            with windows_credentials.credential_environment(
+                args, os.environ, host
+            ) as environment:
+                with windows_target_patterns(bazel_command(*args), environment) as (
+                    command,
+                    _,
+                ):
+                    status = windows_credentials.WindowsSecurity().run_bazel(
+                        command, environment
+                    )
+        except (OSError, ValueError, subprocess.SubprocessError):
+            print("BuildBuddy credential request refused.", file=sys.stderr)
+            raise SystemExit(1) from None
+        raise SystemExit(status)
 
     if config is not None and os.name == "posix":
         host = (

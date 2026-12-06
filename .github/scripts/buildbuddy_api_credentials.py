@@ -48,7 +48,7 @@ def batch_startup_args(arguments):
     )
 
 
-def helper_argument(arguments, environment, host):
+def validate_inputs(arguments, environment, host):
     if host not in HOSTS:
         raise ValueError("unsupported BuildBuddy origin")
     key = checked_value(environment, "BUILDBUDDY_API_KEY")
@@ -58,6 +58,11 @@ def helper_argument(arguments, environment, host):
     if any(key in argument for argument in arguments):
         raise ValueError("credential values must not enter Bazel arguments")
     batch_startup_args(arguments)
+    return key
+
+
+def helper_argument(arguments, environment, host):
+    validate_inputs(arguments, environment, host)
     helper = Path(__file__).resolve()
     if not helper.is_file() or not os.access(helper, os.X_OK):
         raise ValueError("BuildBuddy credential helper is not executable")
@@ -96,6 +101,12 @@ def response(request, environment):
     credentials = read_credentials(
         environment, schema=SCHEMA, fields=("host", "BUILDBUDDY_API_KEY")
     )
+    return response_headers(request, credentials)
+
+
+def response_headers(request, credentials):
+    if not isinstance(request, dict) or not isinstance(request.get("uri"), str):
+        raise ValueError("invalid credential helper request")
     host = credentials.get("host")
     uri = urllib.parse.urlsplit(request["uri"])
     if (
