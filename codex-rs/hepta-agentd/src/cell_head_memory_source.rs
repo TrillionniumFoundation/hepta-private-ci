@@ -43,6 +43,13 @@ pub use reserved::CellHeadReservedMemoryGroupV1;
 pub use reserved::CellHeadReservedMemoryRequestV1;
 pub use reserved::with_cell_head_reserved_memory_replay_v1;
 
+#[path = "cell_head_reserved_memory_owner.rs"]
+mod reserved_owner;
+pub use reserved_owner::CellHeadReservedMemoryOwnerErrorV1;
+pub use reserved_owner::CellHeadReservedMemoryOwnerGroupV1;
+pub use reserved_owner::CellHeadReservedMemoryOwnerRequestV1;
+pub use reserved_owner::with_policy_owned_cell_head_reserved_memory_replay_v1;
+
 /// Descriptive grouping of complete documents from one actual owner. Every
 /// supplied live-entry grant must occur exactly once across these groups.
 /// No part, policy name or declared context alone authorizes the whole payload.
