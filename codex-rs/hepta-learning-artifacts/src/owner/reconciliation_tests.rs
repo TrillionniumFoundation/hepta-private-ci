@@ -134,7 +134,11 @@ fn schema_migration_creates_and_reuses_only_the_exact_regular_marker() {
     migrate_owner_root_v1(&directory.0).fixture("create schema marker");
     let host = directory.0.join("host");
     let marker = host.join("schema-v1");
-    assert!(fs::symlink_metadata(&host).fixture("host metadata").is_dir());
+    assert!(
+        fs::symlink_metadata(&host)
+            .fixture("host metadata")
+            .is_dir()
+    );
     assert!(
         fs::symlink_metadata(&marker)
             .fixture("marker metadata")
@@ -226,9 +230,7 @@ fn schema_migration_rejects_all_dangling_required_directory_symlinks() {
         assert!(!path.exists());
         let result = migrate_owner_root_v1(&directory.0);
         let host_exists = directory.0.join("host").exists();
-        if !matches!(result, Err(ArtifactOwnerReconciliationError::PathBoundary))
-            || host_exists
-        {
+        if !matches!(result, Err(ArtifactOwnerReconciliationError::PathBoundary)) || host_exists {
             unexpected.push(format!("{name}: {result:?}; host_exists={host_exists}"));
         }
         pretty_assertions::assert_eq!(
