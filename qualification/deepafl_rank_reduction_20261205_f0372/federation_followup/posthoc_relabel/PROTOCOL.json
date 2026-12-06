@@ -1,0 +1,30 @@
+{
+  "case": "seed17_d32_r24_clients4",
+  "expected_limitation": "Self-described hashes/context do not prove computation; no Byzantine or source-auth protection.",
+  "failure_policy": "Execute once; preserve failure and output. No original frozen files or results are changed.",
+  "inputs": {
+    "../../PROTOCOL.json": "255167ac10ca7c2a713e76000677c58133d661e029ba550ec2807e4f4e748762",
+    "../../controls.py": "2cef2d4a557db1740353d221d0c1718d18e81882a8bd205294f25e08fddaa975",
+    "../../kernels.py": "c1d4d6feb6d3e1569fb1416923c17d8305bad1fb137e1e7056185582bae38bbe",
+    "../../study.py": "df60bab02016178448ed1d312c7008085472d19d2a2e4bc8f67cab605ef00836",
+    "../FROZEN.json": "9833dad6779b72084bd17158d4bc7378b66b76f71ef0bb1da0765eb0b8e6b3ab",
+    "../PROTOCOL.json": "36ad57ce0f7caee26d8db755ffa4ceda1cc5a15dfe58fa9ba0b72f40cb74e290",
+    "../results_v1/MANIFEST.json": "32f14111046fd1044dca51ca79169626b953393c85a572de707acdefcab93d06",
+    "../results_v1/client_statistics.jsonl": "0ea76d2572e31808a48dbe5466abe3806847c86fa5b613c3891ac3cb30c4d324",
+    "../results_v1/negative.json": "290e94cd299c2db6cd77f88ceac3871cfd060e415059e924117b4fcb601b1ee7",
+    "../results_v1/run_lock.json": "8cd5054bc513909320e15586ad2fabba1109407d7545d01bb490dbbd67dea69e",
+    "../results_v1/seed17_d32_r24_clients4_all_client_statistics.npz": "a3ce1d845b78359579ec137e5179f8debc16f3cbe94cd26a64e6d574484cc152",
+    "../results_v1/source_and_split.npz": "54635878f9bdeb0f312d5705f43f41b4ef5ff5a044aa44fabda3b0b6a7d27f39",
+    "../results_v1/stale_feature_negative.npz": "e6346fad2d9f391abd56647e648d7652910cf43fef6ea447c3ac8b8f2fdd5349",
+    "../run.py": "1620e82b16d390776898cda0911e5b1b7f1c529e5923238c7fd3b25f8faa7ebc"
+  },
+  "precheck": "Syntax parsing and file hashing only before this local freeze; not external preregistration.",
+  "schema": "hepta.posthoc-relabel-precheck.v1",
+  "scope": "Posthoc scope-boundary diagnostic outside the original 12-case protocol. Saved arrays and the immutable existing validator only; no fit, feature generation, or training rerun.",
+  "steps": [
+    "Validate the four saved current residual1 packets.",
+    "Rebuild exact original stale-feature packet from saved A/G and old metadata; expect rejection.",
+    "Reuse identical stale A/G and make_packet with exact current context; expect acceptance.",
+    "Verify all original packet bytes and all source/input files remain unchanged."
+  ]
+}

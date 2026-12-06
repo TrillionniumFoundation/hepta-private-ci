@@ -1,0 +1,128 @@
+{
+  "cases": [
+    {
+      "c": 10,
+      "d": 32,
+      "gamma": 100.0,
+      "lambda": 10.0,
+      "r": 24,
+      "seed": 17
+    },
+    {
+      "c": 10,
+      "d": 32,
+      "gamma": 1.0,
+      "lambda": 10.0,
+      "r": 24,
+      "seed": 43
+    },
+    {
+      "c": 10,
+      "d": 1024,
+      "gamma": 100.0,
+      "lambda": 10.0,
+      "r": 256,
+      "seed": 17
+    },
+    {
+      "c": 10,
+      "d": 1024,
+      "gamma": 1.0,
+      "lambda": 10.0,
+      "r": 256,
+      "seed": 43
+    }
+  ],
+  "client_counts": [
+    1,
+    4,
+    16
+  ],
+  "communication": {
+    "actual_check": "Validate new payload formula against sum(array.nbytes); count3 globalW and2L/U broadcasts; total delivered unicast copies multiply by client count",
+    "exclusions": "No WAN framing, security envelopes, signatures, retries, compression or multicast topology measured; no runtime/latency/speed claim",
+    "metadata": "Count actual canonical JSON metadata encoding separately for client packets, broadcasts and shared setup manifest; map recipes/scaler manifest transmitted once per client, maps regenerated locally",
+    "new_broadcast_one_copy": "8*(3*d*c+2*c*(r+d))",
+    "numeric_upload_per_client": "8*(3*(d*d+d*c)+2*(r*r+r*c))",
+    "prior_D_upload_per_client": "8*(3*(d*d+d*c)+2*(r*r+r*d))",
+    "prior_dense_broadcast_one_copy": "8*(3*d*c+2*r*d)"
+  },
+  "comparisons": "At every phase compare aggregate S/T/A/G to centralized sums of the same current distributed state; compare independent D, reduced Omega and full hidden increment; compare all Omega layers, each replayed sealed ridge head, final hidden/head and test scores to fixed sealed reduced model; zero prediction disagreements",
+  "dtype": "float64",
+  "evidence_storage": {
+    "d1024": "Compute every client S/T/A/G, preserve exact per-array canonical hashes/shapes/dtypes/nbytes plus all packet metadata; save complete factor models, all three ridge heads, scores, original source and split and regeneration code. Do NOT claim the greater-than1GB full upload originals were retained",
+    "d32": "Save all raw client S/T/A/G arrays and separate raw diagnostic D arrays in per-case NPZ, complete model/head/score arrays, original row IDs and all packet metadata",
+    "distinction": "Hashes are reproducible evidence summaries, not substitutes for saved large matrix originals; result file sizes are reported separately from logical training communication"
+  },
+  "failure_policy": "Retain all failures/raw observations; no threshold or profile changes after execution; any implementation repair requires a separately named follow-up and disclosure",
+  "feature_refresh": "Each client applies every broadcast(L,U) to its current hidden rows, generates next tanh(hidden@map), and uses the new global ridge head for next residual; no client-local heads",
+  "freeze": "Protocol and run.py hashes frozen locally before execution; no external preregistration timestamp claim",
+  "independent_D_oracle": "Compute D_i=F_i.T@(R_i@W.T) independently, compare sum(D_i) with sum(G_i)@W.T; D does not participate in new training and is not counted as its upload",
+  "inputs": {
+    "../deepafl_residual_20261205_f0372/results/selection_lock.json": "076f8f93cc9b2f678b1dde4da1b11e56cdbe1f35ba5d7ed6bab6256330de6476",
+    "../deepafl_residual_20261205_f0372/results/split.json": "376778999fc558cb5a3c943ead67357e2eee02e5e331ef87343ed2c596ac9c46",
+    "PROTOCOL.json": "255167ac10ca7c2a713e76000677c58133d661e029ba550ec2807e4f4e748762",
+    "controls.py": "2cef2d4a557db1740353d221d0c1718d18e81882a8bd205294f25e08fddaa975",
+    "kernels.py": "c1d4d6feb6d3e1569fb1416923c17d8305bad1fb137e1e7056185582bae38bbe",
+    "results/predictions.npz": "e3d2162572bb121869449f0969e1ad131cd3e9fc5e4a32fda9bceea29d3a1aff",
+    "results/report.json": "90171ea10ff71d2c192fec2c26ec18c81ec610912c18d9ebb8cbc9b1d8b214e6",
+    "results/run_lock.json": "c9c1bc8def8321faff21451dc5d2462284c005680b9bda87dd9ee6d5cf0ea8ab",
+    "results/seed17_d1024_r256_reduced.npz": "d19312321d0b02aa8c5995f073a0d2fe641d1e72de50f490a4370bb68dea2ca8",
+    "results/seed17_d32_r24_reduced.npz": "2f29a8c922950ff1664e18face83733593bf0fc2516dc5bfd6dfef86f38f751a",
+    "results/seed43_d1024_r256_reduced.npz": "c43473c42c86c731676e6a89a274d14573634edcda4bd4d3516a73806815b5ee",
+    "results/seed43_d32_r24_reduced.npz": "362f11c3316ebbbe2af0fb99762dbf6e8661a32169d0f2d7e0e7d9a9d4da084d",
+    "study.py": "df60bab02016178448ed1d312c7008085472d19d2a2e4bc8f67cab605ef00836"
+  },
+  "limitations": [
+    "Synthetic label-skew partitions of one previously used digits dataset, not independent users or agent traces",
+    "One-process CPU statistic simulation; no physical network or WAN measurement",
+    "Trusted honest clients and aggregator; plain version hashes do not prove correct malicious-client computation",
+    "Same feature recipe/version, current W, class order, global normalization, complete disjoint IDs and global regularizer convention required",
+    "Sufficient statistics are not differential privacy, secure aggregation or Byzantine robustness",
+    "No native ModelUpdate/Memory authority, PoUW utility/reward, unlearning, Neural Circuit emergence or foundation-model claim"
+  ],
+  "negative": {
+    "bypassed_diagnostic": "Explicitly bypass admission only for this negative, replace one A/G packet, solve and refit with unchanged regularizers, demonstrate numerical non-equivalence to passing model",
+    "expected": "All guards reject, fingerprints unchanged, at least one Omega/final-head/test-score comparison exceeds original tolerance; no requirement to manufacture a classification disagreement",
+    "feature_only": "Use exact prior-layer F for client0 with current H, residual, W, gamma and row IDs; retain stale feature commitment and reject before aggregation",
+    "fixed_case": "seed17_d32_r24_clients4_residual1_client0",
+    "guards": [
+      "feature-only mismatch",
+      "exact previous-round packet replay with commitments untouched",
+      "current payload with old incoming-W metadata (metadata-only guard)"
+    ],
+    "state": "Gate completes before accumulator allocation; fingerprint current packet metadata and actual array bytes before and after each rejection"
+  },
+  "partition": "np.lexsort((original_train_row_ids, train_labels)), then np.array_split for1,4,16; stable disjoint complete label-skew synthetic clients",
+  "phases": [
+    "initial_ridge",
+    "residual0",
+    "refit_ridge1",
+    "residual1",
+    "refit_ridge2"
+  ],
+  "residual_statistics": "Every client uploads A_i=F_i.T@F_i and G_i=F_i.T@R_i, R_i=Y_i-H_i@current_global_W; aggregator uses gamma exactly once; preserve all economy SVD directions",
+  "ridge_statistics": "Every client uploads raw S_i=H_i.T@H_i and T_i=H_i.T@Y_i at all three ridge phases; aggregator adds lambda*I exactly once; clients add no regularization",
+  "scaler_recipe": "One StandardScaler fitted on the sealed global train set; exact checkpoint mean/scale must match; no local per-client normalization",
+  "schema": "hepta.deepafl-compressed-federation-followup.v1",
+  "scope": "Bounded one-process distributed-statistic algebra and complete all-layer implementation equivalence, not a performance experiment",
+  "selection": "Exact two widths and seeds requested; reuse prior fixed lambda/gamma; no tuning, test-based selection, changed split or seed replacement",
+  "split": "Same sealed training1077, validation360 and test360 IDs; train only participates in sufficient statistics; validation unused",
+  "threads": 1,
+  "tolerance": {
+    "max_absolute": 1e-07,
+    "prediction_disagreements": 0,
+    "relative_frobenius": 1e-08
+  },
+  "version_context": [
+    "source split and exact client row IDs",
+    "phase and layer",
+    "hidden parent version",
+    "map/activation and initial normalization recipe",
+    "incoming W array hash",
+    "residual recipe",
+    "class order",
+    "lambda/gamma convention",
+    "dtype and dimensions"
+  ]
+}

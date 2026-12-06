@@ -1,0 +1,418 @@
+{
+  "certificate_note": "Float64 residual/gamma is a diagnostic; it is not an interval-certified error bound.",
+  "invalid_all_rejected": true,
+  "invalid_inputs": [
+    {
+      "name": "gamma_zero",
+      "result": {
+        "dense": {
+          "message": "gamma must be finite and strictly positive",
+          "rejected": true,
+          "type": "ValueError"
+        },
+        "reduced": {
+          "message": "gamma must be finite and strictly positive",
+          "rejected": true,
+          "type": "ValueError"
+        }
+      }
+    },
+    {
+      "name": "gamma_negative",
+      "result": {
+        "dense": {
+          "message": "gamma must be finite and strictly positive",
+          "rejected": true,
+          "type": "ValueError"
+        },
+        "reduced": {
+          "message": "gamma must be finite and strictly positive",
+          "rejected": true,
+          "type": "ValueError"
+        }
+      }
+    },
+    {
+      "name": "gamma_nan",
+      "result": {
+        "dense": {
+          "message": "gamma must be finite and strictly positive",
+          "rejected": true,
+          "type": "ValueError"
+        },
+        "reduced": {
+          "message": "gamma must be finite and strictly positive",
+          "rejected": true,
+          "type": "ValueError"
+        }
+      }
+    },
+    {
+      "name": "gamma_infinity",
+      "result": {
+        "dense": {
+          "message": "gamma must be finite and strictly positive",
+          "rejected": true,
+          "type": "ValueError"
+        },
+        "reduced": {
+          "message": "gamma must be finite and strictly positive",
+          "rejected": true,
+          "type": "ValueError"
+        }
+      }
+    },
+    {
+      "name": "F_nan",
+      "result": {
+        "dense": {
+          "message": "nonempty finite matrices are required",
+          "rejected": true,
+          "type": "ValueError"
+        },
+        "reduced": {
+          "message": "nonempty finite matrices are required",
+          "rejected": true,
+          "type": "ValueError"
+        }
+      }
+    },
+    {
+      "name": "R_infinity",
+      "result": {
+        "dense": {
+          "message": "nonempty finite matrices are required",
+          "rejected": true,
+          "type": "ValueError"
+        },
+        "reduced": {
+          "message": "nonempty finite matrices are required",
+          "rejected": true,
+          "type": "ValueError"
+        }
+      }
+    },
+    {
+      "name": "W_nan",
+      "result": {
+        "dense": {
+          "message": "nonempty finite matrices are required",
+          "rejected": true,
+          "type": "ValueError"
+        },
+        "reduced": {
+          "message": "nonempty finite matrices are required",
+          "rejected": true,
+          "type": "ValueError"
+        }
+      }
+    },
+    {
+      "name": "wrong_shape",
+      "result": {
+        "dense": {
+          "message": "incompatible matrix dimensions",
+          "rejected": true,
+          "type": "ValueError"
+        },
+        "reduced": {
+          "message": "incompatible matrix dimensions",
+          "rejected": true,
+          "type": "ValueError"
+        }
+      }
+    },
+    {
+      "name": "finite_overflow_154",
+      "result": {
+        "dense": {
+          "message": "overflow encountered in multiply",
+          "rejected": true,
+          "type": "FloatingPointError"
+        },
+        "reduced": {
+          "message": "overflow encountered in multiply",
+          "rejected": true,
+          "type": "FloatingPointError"
+        }
+      }
+    },
+    {
+      "name": "finite_overflow_200",
+      "result": {
+        "dense": {
+          "message": "overflow encountered in matmul",
+          "rejected": true,
+          "type": "FloatingPointError"
+        },
+        "reduced": {
+          "message": "overflow encountered in matmul",
+          "rejected": true,
+          "type": "FloatingPointError"
+        }
+      }
+    }
+  ],
+  "ordinary_all_pass": true,
+  "ordinary_cases": [
+    {
+      "gamma": 0.7,
+      "name": "ordinary",
+      "solvers": {
+        "dense": {
+          "diagnostic": {
+            "computed_residual_over_gamma": 2.2628575268206812e-14,
+            "normal_condition_upper": 75.95209505519566,
+            "objective": 3.6145117100139186,
+            "omega_norm": 0.5251708084967968,
+            "scaled_computed_residual_over_gamma": 2.2628575268206812e-14,
+            "stationarity_relative": 6.512996379322376e-16
+          },
+          "kronecker_max_absolute": 4.874572967494828e-15,
+          "pass": true
+        },
+        "reduced": {
+          "diagnostic": {
+            "computed_residual_over_gamma": 9.180577378022146e-15,
+            "normal_condition_upper": 75.95209505519566,
+            "objective": 3.6145117100139186,
+            "omega_norm": 0.5251708084967965,
+            "scaled_computed_residual_over_gamma": 9.180577378022146e-15,
+            "stationarity_relative": 2.642369946602715e-16
+          },
+          "kronecker_max_absolute": 8.049116928532385e-16,
+          "pass": true
+        }
+      }
+    },
+    {
+      "gamma": 0.7,
+      "name": "zero_W",
+      "solvers": {
+        "dense": {
+          "diagnostic": {
+            "computed_residual_over_gamma": 0.0,
+            "normal_condition_upper": 1.0,
+            "objective": 15.175742364684476,
+            "omega_norm": 0.0,
+            "scaled_computed_residual_over_gamma": 0.0,
+            "stationarity_relative": 0.0
+          },
+          "kronecker_max_absolute": 0.0,
+          "pass": true
+        },
+        "reduced": {
+          "diagnostic": {
+            "computed_residual_over_gamma": 0.0,
+            "normal_condition_upper": 1.0,
+            "objective": 15.175742364684476,
+            "omega_norm": 0.0,
+            "scaled_computed_residual_over_gamma": 0.0,
+            "stationarity_relative": 0.0
+          },
+          "kronecker_max_absolute": 0.0,
+          "pass": true
+        }
+      }
+    },
+    {
+      "gamma": 0.7,
+      "name": "zero_F",
+      "solvers": {
+        "dense": {
+          "diagnostic": {
+            "computed_residual_over_gamma": 0.0,
+            "normal_condition_upper": 1.0,
+            "objective": 15.175742364684476,
+            "omega_norm": 0.0,
+            "scaled_computed_residual_over_gamma": 0.0,
+            "stationarity_relative": 0.0
+          },
+          "kronecker_max_absolute": 0.0,
+          "pass": true
+        },
+        "reduced": {
+          "diagnostic": {
+            "computed_residual_over_gamma": 0.0,
+            "normal_condition_upper": 1.0,
+            "objective": 15.175742364684476,
+            "omega_norm": 0.0,
+            "scaled_computed_residual_over_gamma": 0.0,
+            "stationarity_relative": 0.0
+          },
+          "kronecker_max_absolute": 0.0,
+          "pass": true
+        }
+      }
+    },
+    {
+      "gamma": 0.7,
+      "name": "zero_R",
+      "solvers": {
+        "dense": {
+          "diagnostic": {
+            "computed_residual_over_gamma": 0.0,
+            "normal_condition_upper": 75.95209505519566,
+            "objective": 0.0,
+            "omega_norm": 0.0,
+            "scaled_computed_residual_over_gamma": 0.0,
+            "stationarity_relative": 0.0
+          },
+          "kronecker_max_absolute": 0.0,
+          "pass": true
+        },
+        "reduced": {
+          "diagnostic": {
+            "computed_residual_over_gamma": 0.0,
+            "normal_condition_upper": 75.95209505519566,
+            "objective": 0.0,
+            "omega_norm": 0.0,
+            "scaled_computed_residual_over_gamma": 0.0,
+            "stationarity_relative": 0.0
+          },
+          "kronecker_max_absolute": 0.0,
+          "pass": true
+        }
+      }
+    },
+    {
+      "gamma": 1.0,
+      "name": "rank_deficient",
+      "solvers": {
+        "dense": {
+          "diagnostic": {
+            "computed_residual_over_gamma": 5.459320026295002e-15,
+            "normal_condition_upper": 169.00000000000006,
+            "objective": 8.9743448306298,
+            "omega_norm": 0.08672414032423827,
+            "scaled_computed_residual_over_gamma": 5.459320026295002e-15,
+            "stationarity_relative": 3.724876219455187e-16
+          },
+          "kronecker_max_absolute": 1.9186041644303486e-15,
+          "pass": true
+        },
+        "reduced": {
+          "diagnostic": {
+            "computed_residual_over_gamma": 8.318268044587471e-15,
+            "normal_condition_upper": 169.00000000000006,
+            "objective": 8.9743448306298,
+            "omega_norm": 0.08672414032423824,
+            "scaled_computed_residual_over_gamma": 8.318268044587471e-15,
+            "stationarity_relative": 5.675527112735629e-16
+          },
+          "kronecker_max_absolute": 2.01574867908505e-15,
+          "pass": true
+        }
+      }
+    },
+    {
+      "gamma": 1.0,
+      "name": "wide_output",
+      "solvers": {
+        "dense": {
+          "diagnostic": {
+            "computed_residual_over_gamma": 1.2410283036939179e-14,
+            "normal_condition_upper": 61.1553360326149,
+            "objective": 21.744588099411807,
+            "omega_norm": 0.6720277392760422,
+            "scaled_computed_residual_over_gamma": 1.2410283036939179e-14,
+            "stationarity_relative": 2.1692054944053937e-15
+          },
+          "kronecker_max_absolute": 4.440892098500626e-16,
+          "pass": true
+        },
+        "reduced": {
+          "diagnostic": {
+            "computed_residual_over_gamma": 5.891133183934346e-15,
+            "normal_condition_upper": 61.1553360326149,
+            "objective": 21.74458809941181,
+            "omega_norm": 0.6720277392760423,
+            "scaled_computed_residual_over_gamma": 5.891133183934346e-15,
+            "stationarity_relative": 1.0297169236855781e-15
+          },
+          "kronecker_max_absolute": 2.220446049250313e-16,
+          "pass": true
+        }
+      }
+    },
+    {
+      "gamma": 1.0,
+      "name": "repeated_singulars",
+      "solvers": {
+        "dense": {
+          "diagnostic": {
+            "computed_residual_over_gamma": 5.391203316725645e-15,
+            "normal_condition_upper": 10.662104756810932,
+            "objective": 9.288409157591907,
+            "omega_norm": 1.0096638588057352,
+            "scaled_computed_residual_over_gamma": 5.339602155416897e-15,
+            "stationarity_relative": 6.723903271567534e-16
+          },
+          "kronecker_max_absolute": 4.440892098500626e-16,
+          "pass": true
+        },
+        "reduced": {
+          "diagnostic": {
+            "computed_residual_over_gamma": 5.391203316725645e-15,
+            "normal_condition_upper": 10.662104756810932,
+            "objective": 9.288409157591907,
+            "omega_norm": 1.0096638588057352,
+            "scaled_computed_residual_over_gamma": 5.339602155416897e-15,
+            "stationarity_relative": 6.723903271567534e-16
+          },
+          "kronecker_max_absolute": 4.440892098500626e-16,
+          "pass": true
+        }
+      }
+    },
+    {
+      "gamma": 1.0,
+      "name": "noncontiguous",
+      "solvers": {
+        "dense": {
+          "diagnostic": {
+            "computed_residual_over_gamma": 5.828988903243322e-15,
+            "normal_condition_upper": 48.89417769206849,
+            "objective": 9.250046473753175,
+            "omega_norm": 0.7621603020891399,
+            "scaled_computed_residual_over_gamma": 5.828988903243322e-15,
+            "stationarity_relative": 6.409122258066404e-16
+          },
+          "kronecker_max_absolute": 2.220446049250313e-15,
+          "pass": true
+        },
+        "reduced": {
+          "diagnostic": {
+            "computed_residual_over_gamma": 5.9561947166664065e-15,
+            "normal_condition_upper": 48.89417769206849,
+            "objective": 9.250046473753173,
+            "omega_norm": 0.7621603020891395,
+            "scaled_computed_residual_over_gamma": 5.9561947166664065e-15,
+            "stationarity_relative": 6.548988300650857e-16
+          },
+          "kronecker_max_absolute": 2.7755575615628914e-16,
+          "pass": true
+        }
+      }
+    }
+  ],
+  "rank_cut_negative": {
+    "full_objective": 9.999000099990002e-05,
+    "full_prediction": [
+      [
+        0.0,
+        0.999900009999
+      ]
+    ],
+    "mathematical_rank": 2,
+    "note": "Deliberate approximation negative; the proposed solver never makes this cutoff.",
+    "numpy_default_numerical_rank": 1,
+    "truncated_objective": 1.0,
+    "truncated_prediction": [
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  }
+}

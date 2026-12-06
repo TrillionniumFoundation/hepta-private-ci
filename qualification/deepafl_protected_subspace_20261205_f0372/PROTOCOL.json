@@ -1,0 +1,50 @@
+{
+  "schema": "protected-analytic-protocol.v1",
+  "question": "Can the exact readout-subspace residual solver obey explicit finite-anchor preservation, and how does the available update space collapse?",
+  "claim_boundary": "Conditional algebraic and numerical qualification on reused digits data; no user traces, no universal retention, no BP quality or speed claim, no autonomous Circuit or PoUW claim.",
+  "objective": {
+    "residual": "min ||R-F Omega W||_F^2 + gamma ||Omega||_F^2 subject to P Omega=0; P is residual features of protected anchors",
+    "head": "min ||Y-H(W_previous+Delta)||_F^2 + lambda ||Delta||_F^2 subject to H_anchor Delta=0",
+    "sequence": "initial constrained head edit, then two residual feature edits each followed by a constrained head edit",
+    "difference_from_primary": "Head regularization is explicitly on the change from each incoming head, not the absolute head; continual class split and old-only scaler are new. No primary timing or accuracy is reused as a matched objective baseline."
+  },
+  "rank_policy": "Require min(rows,columns) qualified protection singular values; an unresolved or dependent protection matrix refuses the entire case rather than choosing a numerical nullspace by dropping directions.",
+  "rank_floor": 1e-12,
+  "control_tolerance": 1e-9,
+  "retention_tolerance": 1e-8,
+  "data": {
+    "dataset": "sklearn load_digits, 1797 rows, existing fixed split",
+    "base_training": "only original training rows with labels 0 through 4",
+    "adaptation_training": "only original training rows with labels 5 through 9",
+    "preprocessing": "StandardScaler fit on base training only and then frozen",
+    "targets": "10-column one-hot supervised labels; no teacher-generated traces",
+    "anchor_order": "round robin classes 0 through 4, each class retains original training split order",
+    "evaluation": "original 360 test rows separated into labels below 5 and labels at least 5; already observed in previous work, no fresh-generalization claim",
+    "validation": "not used for selection; every declared case is retained"
+  },
+  "split_path": "deepafl_residual_20261205_f0372/results/split.json",
+  "split_sha256": "376778999fc558cb5a3c943ead67357e2eee02e5e331ef87343ed2c596ac9c46",
+  "kernel_path": "deepafl_rank_reduction_20261205_f0372/kernels.py",
+  "kernel_sha256": "c1d4d6feb6d3e1569fb1416923c17d8305bad1fb137e1e7056185582bae38bbe",
+  "cases": [
+    {"seed": 17, "d": 32, "r": 24, "lambda": 10.0, "gamma": 100.0, "anchor_counts": [0, 4, 24, 32]},
+    {"seed": 43, "d": 32, "r": 24, "lambda": 10.0, "gamma": 1.0, "anchor_counts": [0, 4, 24, 32]},
+    {"seed": 17, "d": 128, "r": 64, "lambda": 10.0, "gamma": 100.0, "anchor_counts": [0, 4, 64, 128]},
+    {"seed": 43, "d": 128, "r": 64, "lambda": 10.0, "gamma": 1.0, "anchor_counts": [0, 4, 64, 128]}
+  ],
+  "controls": {
+    "tiny_residual": "two seeds times protection ranks 0,2,5; independent full KKT solve in original Omega coordinates",
+    "tiny_head": "two seeds times protection ranks 0,3,7; independent full KKT solve in original Delta coordinates",
+    "refusal": ["ambiguous rank", "dependent rows", "nonfinite protection", "wrong width", "wrong dtype", "invalid rank floor", "nonpositive regularizer", "intermediate overflow"],
+    "counterexamples": ["preserving hidden features alone does not preserve outputs after an unconstrained head refit", "finite protected anchors do not protect an unobserved input"]
+  },
+  "execution": {
+    "numeric_threads": 1,
+    "hardware": "available CPU, no GPU or external model API",
+    "complete_fits": 16,
+    "timing": "one execution of each fixed fit; no comparative speed or statistical performance claim",
+    "source_freeze": "FREEZE.json binds complete source, protocol, original kernel and original split before the first run",
+    "failure": "abort and preserve completed observations plus failure; no retry, rank-threshold relaxation, extra seed or post-test repair",
+    "models": "all 16 factor models, actual maps, base head, scaler, anchor IDs/scores and all test scores retained"
+  }
+}

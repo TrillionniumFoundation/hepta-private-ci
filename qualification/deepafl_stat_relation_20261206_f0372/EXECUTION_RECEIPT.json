@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.stat-relation-execution-receipt.v1",
+  "preexecution_remote_commit": "b2d3c5b1a6d4c951b55926dbf6cf29be6b546143",
+  "preexecution_remote_tree": "700089da18e381061b3b6e45d4b486e8d6804ec2",
+  "local_source_commit": "d969d646feb47ea04276fd3516ba42920f875756",
+  "local_preexecution_proof_commit": "119e18b49819b97fdc5bf089a0d645a38f513358",
+  "freeze_sha256": "07d34f87851a0b14b44b9d755c3f81fbb0af05c94ac235eaa5ab119d9a4b6ba4",
+  "command": [
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "OPENBLAS_NUM_THREADS=1",
+    "OMP_NUM_THREADS=1",
+    "MKL_NUM_THREADS=1",
+    "timeout",
+    "120s",
+    "python",
+    "qualification/deepafl_stat_relation_20261206_f0372/run.py",
+    "--output",
+    "qualification/deepafl_stat_relation_20261206_f0372/results_v1"
+  ],
+  "executions": 1,
+  "outcome_dependent_challenge_redraws": 0,
+  "learner_refits": 0,
+  "feature_recomputations": 0,
+  "execution": {
+    "cpu_seconds_after_imports": 0.305066497,
+    "exit_code": 0,
+    "status": "completed",
+    "wall_seconds_after_imports": 0.3342298160005157
+  },
+  "candidate_count": 5,
+  "control_count": 13,
+  "all_expected_observations": true,
+  "source_hashes_unchanged": true,
+  "batch_commitment": "af902be94ddf0c1ddb09d165ad54cb986757a9b85fba622ef83bc09a38a0cbad",
+  "challenge_file_sha256": "96a9fc69e561c30439231cc034fa073303ecb2ebcaaece3ad30c7d2d7226d9fd",
+  "postexecution_documentation_clarification": "Toy postchallenge nullspace attack is not asserted to meet every main-profile integer bound; the saved p7 example has a valid bounded toy embedding. No frozen code or protocol changed.",
+  "scope": "New exact-statistic arithmetic only. No legacy-float compatibility, source authenticity, privacy, utility or production integration claim."
+}

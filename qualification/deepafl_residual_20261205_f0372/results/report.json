@@ -1,0 +1,2141 @@
+{
+  "failures": [],
+  "limitations": [
+    "two fixed model seeds; one digits split; no pretrained backbone",
+    "no real users, agent trajectories, network transport, or HIA runtime",
+    "partition invariance is conditional on identical feature maps, complete disjoint clients, and deterministic shared layer updates",
+    "does not establish preservation of old ability under a growing dataset",
+    "no constant compute claim: train/validation budgets matched, actual optimization costs differ",
+    "BP jointly optimizes regularized final objective; DeepAFL solves a sequence of local regularized objectives",
+    "single-process logical communication accounting excludes transport framing, security, retries, and initial shared maps"
+  ],
+  "model_parameters": {
+    "backprop_trainable": 1856,
+    "deepafl_trainable_final": 1856,
+    "frozen_maps": 3584,
+    "frozen_ridge_trainable": 320
+  },
+  "numerical_checks": {
+    "finite_difference_parameter_count": 18,
+    "manual_bp_vs_finite_difference_max_abs": 2.1082344203726677e-10,
+    "sandwich_stationarity_relative": 9.023543124386968e-16,
+    "sandwich_vs_kronecker_max_abs": 2.1094237467877974e-15
+  },
+  "numpy": "2.3.5",
+  "protocol_sha256": "08adfa5690c6f24a717460bd00be2d5fed6443c299534d2e973b0273f4df0615",
+  "python": "3.12.16",
+  "sample_counts": {
+    "test": 360,
+    "train": 1077,
+    "validation": 360
+  },
+  "schema": "hepta.deepafl-digits-equations.v1",
+  "scipy": "1.17.0",
+  "seeds": [
+    {
+      "candidates": {
+        "backprop": [
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.6597423119999999,
+              "wall_seconds": 0.6597391319999133
+            },
+            "gamma": 1.0,
+            "lambda": 1.0,
+            "optimization": {
+              "final_loss": 0.4131952429145679,
+              "function_gradient_calls": 308,
+              "gradient_inf_norm": 0.003007027618026549,
+              "iterations": 300,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+              "success": false
+            },
+            "validation": {
+              "accuracy": 0.8833333333333333,
+              "mse": 0.041442071537700534
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.09377555900000001,
+              "wall_seconds": 0.09377361199994994
+            },
+            "gamma": 10.0,
+            "lambda": 1.0,
+            "optimization": {
+              "final_loss": 0.5231794032200148,
+              "function_gradient_calls": 49,
+              "gradient_inf_norm": 9.186310765182632e-06,
+              "iterations": 45,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "success": true
+            },
+            "validation": {
+              "accuracy": 0.8416666666666667,
+              "mse": 0.056921855947599326
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.040421958000000036,
+              "wall_seconds": 0.04042015100003482
+            },
+            "gamma": 100.0,
+            "lambda": 1.0,
+            "optimization": {
+              "final_loss": 0.5238613977593631,
+              "function_gradient_calls": 22,
+              "gradient_inf_norm": 7.134139439340127e-06,
+              "iterations": 19,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "success": true
+            },
+            "validation": {
+              "accuracy": 0.8416666666666667,
+              "mse": 0.056984784317177156
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.6387787010000001,
+              "wall_seconds": 0.6388011340000048
+            },
+            "gamma": 1.0,
+            "lambda": 10.0,
+            "optimization": {
+              "final_loss": 0.47830877308412156,
+              "function_gradient_calls": 304,
+              "gradient_inf_norm": 0.003621741069992871,
+              "iterations": 300,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+              "success": false
+            },
+            "validation": {
+              "accuracy": 0.875,
+              "mse": 0.04515220511195265
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.08265517900000008,
+              "wall_seconds": 0.08265276700001323
+            },
+            "gamma": 10.0,
+            "lambda": 10.0,
+            "optimization": {
+              "final_loss": 0.5475372871538734,
+              "function_gradient_calls": 44,
+              "gradient_inf_norm": 9.907967409022448e-06,
+              "iterations": 39,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "success": true
+            },
+            "validation": {
+              "accuracy": 0.8388888888888889,
+              "mse": 0.056800925727087254
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.042287262000000325,
+              "wall_seconds": 0.04228475399997933
+            },
+            "gamma": 100.0,
+            "lambda": 10.0,
+            "optimization": {
+              "final_loss": 0.5507644083333735,
+              "function_gradient_calls": 23,
+              "gradient_inf_norm": 7.708202130622266e-06,
+              "iterations": 19,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "success": true
+            },
+            "validation": {
+              "accuracy": 0.8416666666666667,
+              "mse": 0.056922856572768514
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.6392931599999998,
+              "wall_seconds": 0.6392972859999873
+            },
+            "gamma": 1.0,
+            "lambda": 100.0,
+            "optimization": {
+              "final_loss": 0.5922173413827173,
+              "function_gradient_calls": 311,
+              "gradient_inf_norm": 0.0001591621180114552,
+              "iterations": 300,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+              "success": false
+            },
+            "validation": {
+              "accuracy": 0.8416666666666667,
+              "mse": 0.05665354002538636
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.10496481700000038,
+              "wall_seconds": 0.10496949900004893
+            },
+            "gamma": 10.0,
+            "lambda": 100.0,
+            "optimization": {
+              "final_loss": 0.6439902439747336,
+              "function_gradient_calls": 53,
+              "gradient_inf_norm": 5.6705887166890585e-06,
+              "iterations": 48,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "success": true
+            },
+            "validation": {
+              "accuracy": 0.8305555555555556,
+              "mse": 0.05941302535495054
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.029404240000000303,
+              "wall_seconds": 0.029402297999922666
+            },
+            "gamma": 100.0,
+            "lambda": 100.0,
+            "optimization": {
+              "final_loss": 0.6643139750168882,
+              "function_gradient_calls": 16,
+              "gradient_inf_norm": 6.275034026467272e-06,
+              "iterations": 12,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "success": true
+            },
+            "validation": {
+              "accuracy": 0.8222222222222222,
+              "mse": 0.06121012100816974
+            }
+          }
+        ],
+        "deepafl": [
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 5.921228438859436e-15,
+                "subproblem_after": 559.5461885070524,
+                "subproblem_before": 560.2585333754951
+              },
+              {
+                "stationarity_relative": 6.160909303607427e-15,
+                "subproblem_after": 558.31443990679,
+                "subproblem_before": 558.8958627853044
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.005791867999999978,
+              "wall_seconds": 0.005831743999920036
+            },
+            "gamma": 1.0,
+            "lambda": 1.0,
+            "validation": {
+              "accuracy": 0.8388888888888889,
+              "mse": 0.056859746463019105
+            }
+          },
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 2.251438384439905e-15,
+                "subproblem_after": 560.0477770170036,
+                "subproblem_before": 560.2585333754951
+              },
+              {
+                "stationarity_relative": 3.1045787210818145e-15,
+                "subproblem_after": 559.7046792231117,
+                "subproblem_before": 559.8703844506151
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.003548627999999887,
+              "wall_seconds": 0.0035488299999997253
+            },
+            "gamma": 10.0,
+            "lambda": 1.0,
+            "validation": {
+              "accuracy": 0.8416666666666667,
+              "mse": 0.056954909766908104
+            }
+          },
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 1.621258146703056e-15,
+                "subproblem_after": 560.2206844327379,
+                "subproblem_before": 560.2585333754951
+              },
+              {
+                "stationarity_relative": 1.6703446370344983e-15,
+                "subproblem_after": 560.1614521083027,
+                "subproblem_before": 560.1911990967874
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.003596046000000186,
+              "wall_seconds": 0.0035953469999867593
+            },
+            "gamma": 100.0,
+            "lambda": 1.0,
+            "validation": {
+              "accuracy": 0.8416666666666667,
+              "mse": 0.05698559755076434
+            }
+          },
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 4.421206164601071e-15,
+                "subproblem_after": 563.5194176216391,
+                "subproblem_before": 566.3754854197987
+              },
+              {
+                "stationarity_relative": 3.58532643307903e-15,
+                "subproblem_after": 561.1368496757736,
+                "subproblem_before": 563.6622233266462
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.0035284899999998842,
+              "wall_seconds": 0.003526947999944241
+            },
+            "gamma": 1.0,
+            "lambda": 10.0,
+            "validation": {
+              "accuracy": 0.8388888888888889,
+              "mse": 0.056696564864413504
+            }
+          },
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 2.419574278230231e-15,
+                "subproblem_after": 565.2571611740924,
+                "subproblem_before": 566.3754854197987
+              },
+              {
+                "stationarity_relative": 2.150392096679452e-15,
+                "subproblem_after": 564.3686406204394,
+                "subproblem_before": 565.3553623520879
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.003434514999999916,
+              "wall_seconds": 0.0034347370000205046
+            },
+            "gamma": 10.0,
+            "lambda": 10.0,
+            "validation": {
+              "accuracy": 0.8388888888888889,
+              "mse": 0.056844064937059485
+            }
+          },
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 1.9850668023290616e-15,
+                "subproblem_after": 566.1467074971233,
+                "subproblem_before": 566.3754854197987
+              },
+              {
+                "stationarity_relative": 1.5798031091106315e-15,
+                "subproblem_after": 565.9655573906932,
+                "subproblem_before": 566.1717247800796
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.003427671999999937,
+              "wall_seconds": 0.003427383000030204
+            },
+            "gamma": 100.0,
+            "lambda": 10.0,
+            "validation": {
+              "accuracy": 0.8416666666666667,
+              "mse": 0.056925556627496564
+            }
+          },
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 2.06985890847077e-15,
+                "subproblem_after": 604.1862009266071,
+                "subproblem_before": 634.7952849549101
+              },
+              {
+                "stationarity_relative": 2.3272650232365655e-15,
+                "subproblem_after": 584.1711477396796,
+                "subproblem_before": 601.6738744673639
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.003304082000000097,
+              "wall_seconds": 0.0033027000000629414
+            },
+            "gamma": 1.0,
+            "lambda": 100.0,
+            "validation": {
+              "accuracy": 0.8361111111111111,
+              "mse": 0.05790157470511373
+            }
+          },
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 1.6059031556129786e-15,
+                "subproblem_after": 623.5849254173639,
+                "subproblem_before": 634.7952849549101
+              },
+              {
+                "stationarity_relative": 1.5200874263944723e-15,
+                "subproblem_after": 612.0202076767864,
+                "subproblem_before": 620.4935866661187
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.0034740380000002347,
+              "wall_seconds": 0.0034736899999643356
+            },
+            "gamma": 10.0,
+            "lambda": 100.0,
+            "validation": {
+              "accuracy": 0.8305555555555556,
+              "mse": 0.059738403767181224
+            }
+          },
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 1.6093750269232731e-15,
+                "subproblem_after": 632.8487394462899,
+                "subproblem_before": 634.7952849549101
+              },
+              {
+                "stationarity_relative": 1.565032332921513e-15,
+                "subproblem_after": 630.4322550536026,
+                "subproblem_before": 632.0699226952438
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.0036290779999998968,
+              "wall_seconds": 0.003628939000009268
+            },
+            "gamma": 100.0,
+            "lambda": 100.0,
+            "validation": {
+              "accuracy": 0.8222222222222222,
+              "mse": 0.06122996474178087
+            }
+          }
+        ],
+        "frozen_ridge": [
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.0005139299999998848,
+              "wall_seconds": 0.0005133999999316075
+            },
+            "lambda": 1.0,
+            "validation": {
+              "accuracy": 0.8416666666666667,
+              "mse": 0.05699152879075082
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.00042876100000022177,
+              "wall_seconds": 0.00042817899998226494
+            },
+            "lambda": 10.0,
+            "validation": {
+              "accuracy": 0.8416666666666667,
+              "mse": 0.05694471051420164
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.0005025079999998461,
+              "wall_seconds": 0.000501987999996345
+            },
+            "lambda": 100.0,
+            "validation": {
+              "accuracy": 0.8222222222222222,
+              "mse": 0.06162899689816856
+            }
+          }
+        ]
+      },
+      "checkpoint_sha256": {
+        "backprop": "4a1a26a8e8618b1f96214b5e70e8b00c8bfd90a74afb263563fd9e96b267eb74",
+        "deepafl": "c0fb2815d7b7c98fe6dd7d32e6a720b7385e786c86d03e09115586f3400eb4ba"
+      },
+      "partitions": [
+        {
+          "client_label_counts": [
+            [
+              107,
+              109,
+              106,
+              109,
+              109,
+              109,
+              109,
+              107,
+              104,
+              108
+            ]
+          ],
+          "clients": 1,
+          "diagnostics": [
+            {
+              "stationarity_relative": 1.3973475549431178e-15,
+              "subproblem_after": 566.1467074971233,
+              "subproblem_before": 566.3754854197987
+            },
+            {
+              "stationarity_relative": 1.8132050374087637e-15,
+              "subproblem_after": 565.9655573906933,
+              "subproblem_before": 566.1717247800796
+            }
+          ],
+          "fit_cost": {
+            "cpu_seconds": 0.0034565760000000445,
+            "wall_seconds": 0.003456357000004573
+          },
+          "logical_broadcast_bytes_excluding_shared_feature_seed": 19968,
+          "logical_upload_bytes": 53760,
+          "max_abs_parameter_delta": 8.413408858487514e-16,
+          "max_abs_test_score_delta": 2.220446049250313e-15,
+          "max_abs_training_score_delta": 3.3306690738754696e-15,
+          "test": {
+            "accuracy": 0.8722222222222222,
+            "mse": 0.05624701585576929
+          },
+          "test_prediction_disagreements": 0
+        },
+        {
+          "client_label_counts": [
+            [
+              107,
+              109,
+              106,
+              109,
+              108,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              109,
+              109,
+              107,
+              104,
+              108
+            ]
+          ],
+          "clients": 2,
+          "diagnostics": [
+            {
+              "stationarity_relative": 1.6613120370877955e-15,
+              "subproblem_after": 566.1467074971233,
+              "subproblem_before": 566.3754854197987
+            },
+            {
+              "stationarity_relative": 1.6500321164846839e-15,
+              "subproblem_after": 565.9655573906932,
+              "subproblem_before": 566.1717247800796
+            }
+          ],
+          "fit_cost": {
+            "cpu_seconds": 0.0034410070000001625,
+            "wall_seconds": 0.003440747000013289
+          },
+          "logical_broadcast_bytes_excluding_shared_feature_seed": 39936,
+          "logical_upload_bytes": 107520,
+          "max_abs_parameter_delta": 1.1379786002407855e-15,
+          "max_abs_test_score_delta": 2.6645352591003757e-15,
+          "max_abs_training_score_delta": 3.219646771412954e-15,
+          "test": {
+            "accuracy": 0.8722222222222222,
+            "mse": 0.05624701585576929
+          },
+          "test_prediction_disagreements": 0
+        },
+        {
+          "client_label_counts": [
+            [
+              107,
+              109,
+              54,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              52,
+              109,
+              108,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              109,
+              109,
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              57,
+              104,
+              108
+            ]
+          ],
+          "clients": 4,
+          "diagnostics": [
+            {
+              "stationarity_relative": 1.4851902936964493e-15,
+              "subproblem_after": 566.1467074971233,
+              "subproblem_before": 566.3754854197987
+            },
+            {
+              "stationarity_relative": 1.6065847946901574e-15,
+              "subproblem_after": 565.9655573906932,
+              "subproblem_before": 566.1717247800796
+            }
+          ],
+          "fit_cost": {
+            "cpu_seconds": 0.003315842999999763,
+            "wall_seconds": 0.0033158950000142795
+          },
+          "logical_broadcast_bytes_excluding_shared_feature_seed": 79872,
+          "logical_upload_bytes": 215040,
+          "max_abs_parameter_delta": 7.424616477180734e-16,
+          "max_abs_test_score_delta": 1.9984014443252818e-15,
+          "max_abs_training_score_delta": 2.220446049250313e-15,
+          "test": {
+            "accuracy": 0.8722222222222222,
+            "mse": 0.05624701585576929
+          },
+          "test_prediction_disagreements": 0
+        },
+        {
+          "client_label_counts": [
+            [
+              107,
+              28,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              81,
+              54,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              52,
+              83,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              26,
+              109,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              109,
+              26,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              83,
+              51,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              56,
+              78,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              26,
+              108
+            ]
+          ],
+          "clients": 8,
+          "diagnostics": [
+            {
+              "stationarity_relative": 1.6333332852683847e-15,
+              "subproblem_after": 566.1467074971233,
+              "subproblem_before": 566.3754854197987
+            },
+            {
+              "stationarity_relative": 1.4823549671404561e-15,
+              "subproblem_after": 565.9655573906932,
+              "subproblem_before": 566.1717247800796
+            }
+          ],
+          "fit_cost": {
+            "cpu_seconds": 0.0037523190000001705,
+            "wall_seconds": 0.003751608000015949
+          },
+          "logical_broadcast_bytes_excluding_shared_feature_seed": 159744,
+          "logical_upload_bytes": 430080,
+          "max_abs_parameter_delta": 8.673617379884035e-16,
+          "max_abs_test_score_delta": 2.1094237467877974e-15,
+          "max_abs_training_score_delta": 2.4424906541753444e-15,
+          "test": {
+            "accuracy": 0.8722222222222222,
+            "mse": 0.056247015855769286
+          },
+          "test_prediction_disagreements": 0
+        },
+        {
+          "client_label_counts": [
+            [
+              68,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              39,
+              29,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              68,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              56,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              50,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              67,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              24,
+              43,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              66,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              67,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              41,
+              26,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              67,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              51,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              56,
+              11,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              67,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              26,
+              41
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              67
+            ]
+          ],
+          "clients": 16,
+          "diagnostics": [
+            {
+              "stationarity_relative": 1.6361172837371046e-15,
+              "subproblem_after": 566.1467074971233,
+              "subproblem_before": 566.3754854197987
+            },
+            {
+              "stationarity_relative": 1.6879558596303071e-15,
+              "subproblem_after": 565.9655573906932,
+              "subproblem_before": 566.1717247800796
+            }
+          ],
+          "fit_cost": {
+            "cpu_seconds": 0.004121177000000031,
+            "wall_seconds": 0.0041204679999964355
+          },
+          "logical_broadcast_bytes_excluding_shared_feature_seed": 319488,
+          "logical_upload_bytes": 860160,
+          "max_abs_parameter_delta": 5.759281940243e-16,
+          "max_abs_test_score_delta": 1.559787455446271e-15,
+          "max_abs_training_score_delta": 1.5543122344752192e-15,
+          "test": {
+            "accuracy": 0.8722222222222222,
+            "mse": 0.05624701585576927
+          },
+          "test_prediction_disagreements": 0
+        }
+      ],
+      "seed": 17,
+      "selected": {
+        "backprop": {
+          "fit_cost": {
+            "cpu_seconds": 0.6597423119999999,
+            "wall_seconds": 0.6597391319999133
+          },
+          "gamma": 1.0,
+          "lambda": 1.0,
+          "optimization": {
+            "final_loss": 0.4131952429145679,
+            "function_gradient_calls": 308,
+            "gradient_inf_norm": 0.003007027618026549,
+            "iterations": 300,
+            "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+            "success": false
+          },
+          "test": {
+            "accuracy": 0.9138888888888889,
+            "mse": 0.039649875831910146
+          },
+          "validation": {
+            "accuracy": 0.8833333333333333,
+            "mse": 0.041442071537700534
+          }
+        },
+        "deepafl": {
+          "diagnostics": [
+            {
+              "stationarity_relative": 1.9850668023290616e-15,
+              "subproblem_after": 566.1467074971233,
+              "subproblem_before": 566.3754854197987
+            },
+            {
+              "stationarity_relative": 1.5798031091106315e-15,
+              "subproblem_after": 565.9655573906932,
+              "subproblem_before": 566.1717247800796
+            }
+          ],
+          "fit_cost": {
+            "cpu_seconds": 0.003427671999999937,
+            "wall_seconds": 0.003427383000030204
+          },
+          "gamma": 100.0,
+          "lambda": 10.0,
+          "test": {
+            "accuracy": 0.8722222222222222,
+            "mse": 0.05624701585576927
+          },
+          "validation": {
+            "accuracy": 0.8416666666666667,
+            "mse": 0.056925556627496564
+          }
+        },
+        "frozen_ridge": {
+          "fit_cost": {
+            "cpu_seconds": 0.00042876100000022177,
+            "wall_seconds": 0.00042817899998226494
+          },
+          "lambda": 10.0,
+          "test": {
+            "accuracy": 0.8722222222222222,
+            "mse": 0.056277576827535196
+          },
+          "validation": {
+            "accuracy": 0.8416666666666667,
+            "mse": 0.05694471051420164
+          }
+        }
+      },
+      "selection_cost": {
+        "cpu_seconds": 2.406470979,
+        "wall_seconds": 2.4065513349999037
+      }
+    },
+    {
+      "candidates": {
+        "backprop": [
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.6845354219999997,
+              "wall_seconds": 0.6845447939999758
+            },
+            "gamma": 1.0,
+            "lambda": 1.0,
+            "optimization": {
+              "final_loss": 0.38731872080131896,
+              "function_gradient_calls": 311,
+              "gradient_inf_norm": 0.0019664338514346876,
+              "iterations": 300,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+              "success": false
+            },
+            "validation": {
+              "accuracy": 0.9,
+              "mse": 0.03916416678059519
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.1141831179999997,
+              "wall_seconds": 0.11417953600005148
+            },
+            "gamma": 10.0,
+            "lambda": 1.0,
+            "optimization": {
+              "final_loss": 0.49367899756575334,
+              "function_gradient_calls": 59,
+              "gradient_inf_norm": 9.408981556912769e-06,
+              "iterations": 54,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "success": true
+            },
+            "validation": {
+              "accuracy": 0.8861111111111111,
+              "mse": 0.05370493230416383
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.05443434000000025,
+              "wall_seconds": 0.054432746999964365
+            },
+            "gamma": 100.0,
+            "lambda": 1.0,
+            "optimization": {
+              "final_loss": 0.4945579725026724,
+              "function_gradient_calls": 29,
+              "gradient_inf_norm": 7.703073661231129e-06,
+              "iterations": 25,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "success": true
+            },
+            "validation": {
+              "accuracy": 0.8861111111111111,
+              "mse": 0.053797120501912286
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.6859653629999993,
+              "wall_seconds": 0.6860979180000868
+            },
+            "gamma": 1.0,
+            "lambda": 10.0,
+            "optimization": {
+              "final_loss": 0.4482755384796524,
+              "function_gradient_calls": 311,
+              "gradient_inf_norm": 0.001847401980178418,
+              "iterations": 300,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+              "success": false
+            },
+            "validation": {
+              "accuracy": 0.8777777777777778,
+              "mse": 0.04222161913691776
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.11438989,
+              "wall_seconds": 0.11438759999998638
+            },
+            "gamma": 10.0,
+            "lambda": 10.0,
+            "optimization": {
+              "final_loss": 0.5199573296352983,
+              "function_gradient_calls": 55,
+              "gradient_inf_norm": 8.032874144690113e-06,
+              "iterations": 49,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "success": true
+            },
+            "validation": {
+              "accuracy": 0.8777777777777778,
+              "mse": 0.05353175857966219
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.05171913899999936,
+              "wall_seconds": 0.05171754599996348
+            },
+            "gamma": 100.0,
+            "lambda": 10.0,
+            "optimization": {
+              "final_loss": 0.5236870041511086,
+              "function_gradient_calls": 27,
+              "gradient_inf_norm": 6.3942591070848404e-06,
+              "iterations": 23,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "success": true
+            },
+            "validation": {
+              "accuracy": 0.8861111111111111,
+              "mse": 0.05368699466785584
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.5998214500000003,
+              "wall_seconds": 0.5998187609999377
+            },
+            "gamma": 1.0,
+            "lambda": 100.0,
+            "optimization": {
+              "final_loss": 0.560259900660208,
+              "function_gradient_calls": 305,
+              "gradient_inf_norm": 0.0032699754336623496,
+              "iterations": 300,
+              "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+              "success": false
+            },
+            "validation": {
+              "accuracy": 0.8833333333333333,
+              "mse": 0.049615605677762714
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.10183949000000059,
+              "wall_seconds": 0.10187123399998654
+            },
+            "gamma": 10.0,
+            "lambda": 100.0,
+            "optimization": {
+              "final_loss": 0.6217449627435814,
+              "function_gradient_calls": 53,
+              "gradient_inf_norm": 8.731292821926857e-06,
+              "iterations": 48,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "success": true
+            },
+            "validation": {
+              "accuracy": 0.8666666666666667,
+              "mse": 0.056239874494774675
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.03432619300000006,
+              "wall_seconds": 0.03435814399995252
+            },
+            "gamma": 100.0,
+            "lambda": 100.0,
+            "optimization": {
+              "final_loss": 0.6457205992707316,
+              "function_gradient_calls": 18,
+              "gradient_inf_norm": 6.572491966742187e-06,
+              "iterations": 14,
+              "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+              "success": true
+            },
+            "validation": {
+              "accuracy": 0.8472222222222222,
+              "mse": 0.05851841100891619
+            }
+          }
+        ],
+        "deepafl": [
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 1.0301471219555566e-14,
+                "subproblem_after": 527.5559596144954,
+                "subproblem_before": 528.3692369165026
+              },
+              {
+                "stationarity_relative": 8.36274361162931e-15,
+                "subproblem_after": 526.2334723978018,
+                "subproblem_before": 526.8254147045528
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.0032382989999999445,
+              "wall_seconds": 0.0032370080000418966
+            },
+            "gamma": 1.0,
+            "lambda": 1.0,
+            "validation": {
+              "accuracy": 0.8833333333333333,
+              "mse": 0.053685327498370586
+            }
+          },
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 2.604792707223606e-15,
+                "subproblem_after": 528.1245409482398,
+                "subproblem_before": 528.3692369165026
+              },
+              {
+                "stationarity_relative": 2.367930753733102e-15,
+                "subproblem_after": 527.7077250447605,
+                "subproblem_before": 527.9062070801099
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.0033978460000003707,
+              "wall_seconds": 0.0033974369999896226
+            },
+            "gamma": 10.0,
+            "lambda": 1.0,
+            "validation": {
+              "accuracy": 0.8861111111111111,
+              "mse": 0.05376681393919412
+            }
+          },
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 1.4326282839683607e-15,
+                "subproblem_after": 528.3247947293063,
+                "subproblem_before": 528.3692369165026
+              },
+              {
+                "stationarity_relative": 1.5546913433891945e-15,
+                "subproblem_after": 528.2488905187129,
+                "subproblem_before": 528.286792557635
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.0033978069999998084,
+              "wall_seconds": 0.0033979979999685384
+            },
+            "gamma": 100.0,
+            "lambda": 1.0,
+            "validation": {
+              "accuracy": 0.8861111111111111,
+              "mse": 0.05380016171101801
+            }
+          },
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 5.4275903615544814e-15,
+                "subproblem_after": 531.9677417562852,
+                "subproblem_before": 535.1103033878721
+              },
+              {
+                "stationarity_relative": 4.191056759918663e-15,
+                "subproblem_after": 529.5048275386345,
+                "subproblem_before": 532.0537715399181
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.0032198839999999507,
+              "wall_seconds": 0.0032187929999736298
+            },
+            "gamma": 1.0,
+            "lambda": 10.0,
+            "validation": {
+              "accuracy": 0.8861111111111111,
+              "mse": 0.05343438929593586
+            }
+          },
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 2.1282523907310175e-15,
+                "subproblem_after": 533.9194356567904,
+                "subproblem_before": 535.1103033878721
+              },
+              {
+                "stationarity_relative": 2.612448263774814e-15,
+                "subproblem_after": 532.8609915163086,
+                "subproblem_before": 534.018121838636
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.004118161999999259,
+              "wall_seconds": 0.004117942999982915
+            },
+            "gamma": 10.0,
+            "lambda": 10.0,
+            "validation": {
+              "accuracy": 0.8833333333333333,
+              "mse": 0.05359860393529409
+            }
+          },
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 1.7107307438991304e-15,
+                "subproblem_after": 534.8471948880779,
+                "subproblem_before": 535.1103033878721
+              },
+              {
+                "stationarity_relative": 1.9113253217337817e-15,
+                "subproblem_after": 534.6265875494246,
+                "subproblem_before": 534.8794731240594
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.0037318299999995475,
+              "wall_seconds": 0.0037314709999236584
+            },
+            "gamma": 100.0,
+            "lambda": 10.0,
+            "validation": {
+              "accuracy": 0.8861111111111111,
+              "mse": 0.053692402574026105
+            }
+          },
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 2.2443301958436208e-15,
+                "subproblem_after": 577.1952851643183,
+                "subproblem_before": 608.8587526078809
+              },
+              {
+                "stationarity_relative": 2.0679571390202978e-15,
+                "subproblem_after": 553.5453983687802,
+                "subproblem_before": 574.4187036016508
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.0033406300000002886,
+              "wall_seconds": 0.0033390570000619846
+            },
+            "gamma": 1.0,
+            "lambda": 100.0,
+            "validation": {
+              "accuracy": 0.8777777777777778,
+              "mse": 0.05463510200723462
+            }
+          },
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 1.6796851254142977e-15,
+                "subproblem_after": 596.6584186702762,
+                "subproblem_before": 608.8587526078809
+              },
+              {
+                "stationarity_relative": 1.8215236003682026e-15,
+                "subproblem_after": 582.5605166472478,
+                "subproblem_before": 593.5283307711342
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.0037410869999998653,
+              "wall_seconds": 0.003741020000006756
+            },
+            "gamma": 10.0,
+            "lambda": 100.0,
+            "validation": {
+              "accuracy": 0.8611111111111112,
+              "mse": 0.05663211743794979
+            }
+          },
+          {
+            "diagnostics": [
+              {
+                "stationarity_relative": 1.7346183613438964e-15,
+                "subproblem_after": 606.6628582114355,
+                "subproblem_before": 608.8587526078809
+              },
+              {
+                "stationarity_relative": 1.6040236208057598e-15,
+                "subproblem_after": 603.4948870386288,
+                "subproblem_before": 605.7509209536698
+              }
+            ],
+            "fit_cost": {
+              "cpu_seconds": 0.0038005080000003133,
+              "wall_seconds": 0.0038064220000251225
+            },
+            "gamma": 100.0,
+            "lambda": 100.0,
+            "validation": {
+              "accuracy": 0.8472222222222222,
+              "mse": 0.05854517457721551
+            }
+          }
+        ],
+        "frozen_ridge": [
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.0004479069999998586,
+              "wall_seconds": 0.0004475859999502063
+            },
+            "lambda": 1.0,
+            "validation": {
+              "accuracy": 0.8861111111111111,
+              "mse": 0.05380781975252573
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.0005029500000004461,
+              "wall_seconds": 0.0005024280000043291
+            },
+            "lambda": 10.0,
+            "validation": {
+              "accuracy": 0.8861111111111111,
+              "mse": 0.05371907962173198
+            }
+          },
+          {
+            "fit_cost": {
+              "cpu_seconds": 0.00040826299999974225,
+              "wall_seconds": 0.00040870399993764295
+            },
+            "lambda": 100.0,
+            "validation": {
+              "accuracy": 0.8416666666666667,
+              "mse": 0.05909112251515631
+            }
+          }
+        ]
+      },
+      "checkpoint_sha256": {
+        "backprop": "4b12871fee5478365404efdc7a05c54cda72e798aa00c37e083dbc1e397186ba",
+        "deepafl": "a60a14384b55fb623abdae62d0c14b9cbbb7f36b7828ac3b3f38031cca7a3466"
+      },
+      "partitions": [
+        {
+          "client_label_counts": [
+            [
+              107,
+              109,
+              106,
+              109,
+              109,
+              109,
+              109,
+              107,
+              104,
+              108
+            ]
+          ],
+          "clients": 1,
+          "diagnostics": [
+            {
+              "stationarity_relative": 3.6600623241292886e-15,
+              "subproblem_after": 531.9677417562851,
+              "subproblem_before": 535.1103033878724
+            },
+            {
+              "stationarity_relative": 3.2406427062746486e-15,
+              "subproblem_after": 529.5048275386345,
+              "subproblem_before": 532.0537715399181
+            }
+          ],
+          "fit_cost": {
+            "cpu_seconds": 0.003405190000000502,
+            "wall_seconds": 0.003404711999905885
+          },
+          "logical_broadcast_bytes_excluding_shared_feature_seed": 19968,
+          "logical_upload_bytes": 53760,
+          "max_abs_parameter_delta": 2.067790383364354e-15,
+          "max_abs_test_score_delta": 2.55351295663786e-15,
+          "max_abs_training_score_delta": 2.220446049250313e-15,
+          "test": {
+            "accuracy": 0.9027777777777778,
+            "mse": 0.05253609984804391
+          },
+          "test_prediction_disagreements": 0
+        },
+        {
+          "client_label_counts": [
+            [
+              107,
+              109,
+              106,
+              109,
+              108,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              109,
+              109,
+              107,
+              104,
+              108
+            ]
+          ],
+          "clients": 2,
+          "diagnostics": [
+            {
+              "stationarity_relative": 4.194003564610847e-15,
+              "subproblem_after": 531.9677417562851,
+              "subproblem_before": 535.1103033878721
+            },
+            {
+              "stationarity_relative": 3.2046668247412748e-15,
+              "subproblem_after": 529.5048275386345,
+              "subproblem_before": 532.0537715399182
+            }
+          ],
+          "fit_cost": {
+            "cpu_seconds": 0.0031667049999999364,
+            "wall_seconds": 0.003172328000005109
+          },
+          "logical_broadcast_bytes_excluding_shared_feature_seed": 39936,
+          "logical_upload_bytes": 107520,
+          "max_abs_parameter_delta": 1.635844237846129e-15,
+          "max_abs_test_score_delta": 1.8596235662471372e-15,
+          "max_abs_training_score_delta": 2.4424906541753444e-15,
+          "test": {
+            "accuracy": 0.9027777777777778,
+            "mse": 0.05253609984804391
+          },
+          "test_prediction_disagreements": 0
+        },
+        {
+          "client_label_counts": [
+            [
+              107,
+              109,
+              54,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              52,
+              109,
+              108,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              109,
+              109,
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              57,
+              104,
+              108
+            ]
+          ],
+          "clients": 4,
+          "diagnostics": [
+            {
+              "stationarity_relative": 4.116702963357247e-15,
+              "subproblem_after": 531.9677417562852,
+              "subproblem_before": 535.1103033878722
+            },
+            {
+              "stationarity_relative": 3.924722059784521e-15,
+              "subproblem_after": 529.5048275386345,
+              "subproblem_before": 532.0537715399181
+            }
+          ],
+          "fit_cost": {
+            "cpu_seconds": 0.003209925000000169,
+            "wall_seconds": 0.003209506000075635
+          },
+          "logical_broadcast_bytes_excluding_shared_feature_seed": 79872,
+          "logical_upload_bytes": 215040,
+          "max_abs_parameter_delta": 2.1024848528838902e-15,
+          "max_abs_test_score_delta": 1.9984014443252818e-15,
+          "max_abs_training_score_delta": 1.887379141862766e-15,
+          "test": {
+            "accuracy": 0.9027777777777778,
+            "mse": 0.05253609984804391
+          },
+          "test_prediction_disagreements": 0
+        },
+        {
+          "client_label_counts": [
+            [
+              107,
+              28,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              81,
+              54,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              52,
+              83,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              26,
+              109,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              109,
+              26,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              83,
+              51,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              56,
+              78,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              26,
+              108
+            ]
+          ],
+          "clients": 8,
+          "diagnostics": [
+            {
+              "stationarity_relative": 5.093892443748594e-15,
+              "subproblem_after": 531.9677417562851,
+              "subproblem_before": 535.1103033878722
+            },
+            {
+              "stationarity_relative": 3.614900562749398e-15,
+              "subproblem_after": 529.5048275386345,
+              "subproblem_before": 532.0537715399181
+            }
+          ],
+          "fit_cost": {
+            "cpu_seconds": 0.0035538680000000156,
+            "wall_seconds": 0.0035533679999844026
+          },
+          "logical_broadcast_bytes_excluding_shared_feature_seed": 159744,
+          "logical_upload_bytes": 430080,
+          "max_abs_parameter_delta": 2.9698465908722937e-15,
+          "max_abs_test_score_delta": 1.4988010832439613e-15,
+          "max_abs_training_score_delta": 1.8041124150158794e-15,
+          "test": {
+            "accuracy": 0.9027777777777778,
+            "mse": 0.05253609984804391
+          },
+          "test_prediction_disagreements": 0
+        },
+        {
+          "client_label_counts": [
+            [
+              68,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              39,
+              29,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              68,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              56,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              50,
+              18,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              67,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              24,
+              43,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              66,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              67,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              41,
+              26,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              67,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              51,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              56,
+              11,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              67,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              26,
+              41
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              67
+            ]
+          ],
+          "clients": 16,
+          "diagnostics": [
+            {
+              "stationarity_relative": 4.462059076845827e-15,
+              "subproblem_after": 531.9677417562851,
+              "subproblem_before": 535.1103033878722
+            },
+            {
+              "stationarity_relative": 3.771389258808761e-15,
+              "subproblem_after": 529.5048275386345,
+              "subproblem_before": 532.0537715399181
+            }
+          ],
+          "fit_cost": {
+            "cpu_seconds": 0.004148188000000275,
+            "wall_seconds": 0.004147728999896572
+          },
+          "logical_broadcast_bytes_excluding_shared_feature_seed": 319488,
+          "logical_upload_bytes": 860160,
+          "max_abs_parameter_delta": 3.164135620181696e-15,
+          "max_abs_test_score_delta": 1.4988010832439613e-15,
+          "max_abs_training_score_delta": 1.5360976379774627e-15,
+          "test": {
+            "accuracy": 0.9027777777777778,
+            "mse": 0.05253609984804391
+          },
+          "test_prediction_disagreements": 0
+        }
+      ],
+      "seed": 43,
+      "selected": {
+        "backprop": {
+          "fit_cost": {
+            "cpu_seconds": 0.6845354219999997,
+            "wall_seconds": 0.6845447939999758
+          },
+          "gamma": 1.0,
+          "lambda": 1.0,
+          "optimization": {
+            "final_loss": 0.38731872080131896,
+            "function_gradient_calls": 311,
+            "gradient_inf_norm": 0.0019664338514346876,
+            "iterations": 300,
+            "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+            "success": false
+          },
+          "test": {
+            "accuracy": 0.9222222222222223,
+            "mse": 0.03742276992654767
+          },
+          "validation": {
+            "accuracy": 0.9,
+            "mse": 0.03916416678059519
+          }
+        },
+        "deepafl": {
+          "diagnostics": [
+            {
+              "stationarity_relative": 5.4275903615544814e-15,
+              "subproblem_after": 531.9677417562852,
+              "subproblem_before": 535.1103033878721
+            },
+            {
+              "stationarity_relative": 4.191056759918663e-15,
+              "subproblem_after": 529.5048275386345,
+              "subproblem_before": 532.0537715399181
+            }
+          ],
+          "fit_cost": {
+            "cpu_seconds": 0.0032198839999999507,
+            "wall_seconds": 0.0032187929999736298
+          },
+          "gamma": 1.0,
+          "lambda": 10.0,
+          "test": {
+            "accuracy": 0.9027777777777778,
+            "mse": 0.05253609984804391
+          },
+          "validation": {
+            "accuracy": 0.8861111111111111,
+            "mse": 0.05343438929593586
+          }
+        },
+        "frozen_ridge": {
+          "fit_cost": {
+            "cpu_seconds": 0.0005029500000004461,
+            "wall_seconds": 0.0005024280000043291
+          },
+          "lambda": 10.0,
+          "test": {
+            "accuracy": 0.9,
+            "mse": 0.052943908523756855
+          },
+          "validation": {
+            "accuracy": 0.8861111111111111,
+            "mse": 0.05371907962173198
+          }
+        }
+      },
+      "selection_cost": {
+        "cpu_seconds": 2.514405878,
+        "wall_seconds": 2.5146967649999397
+      }
+    }
+  ],
+  "selection_lock_sha256": "076f8f93cc9b2f678b1dde4da1b11e56cdbe1f35ba5d7ed6bab6256330de6476",
+  "sklearn": "1.8.0",
+  "split_sha256": "376778999fc558cb5a3c943ead67357e2eee02e5e331ef87343ed2c596ac9c46",
+  "study_source_sha256": "163cb091b9fac6ae7a121f16e941332fa1503d4a9e72a043d12f305744178cbc",
+  "test_cost": {
+    "cpu_seconds": 0.021902378000000056,
+    "wall_seconds": 0.02190173999997569
+  },
+  "test_predictions_sha256": "2d422c5ea6997086f49379dfd38d39d4ac951e97c4843298d109c6f76b45b591",
+  "total_cost": {
+    "cpu_seconds": 4.967656037999999,
+    "wall_seconds": 4.96802991200002
+  }
+}

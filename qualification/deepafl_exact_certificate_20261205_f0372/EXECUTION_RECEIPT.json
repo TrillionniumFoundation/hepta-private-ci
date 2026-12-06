@@ -1,0 +1,41 @@
+{
+  "schema": "exact-certificate-execution-receipt.v1",
+  "preexecution_remote_commit": "90c61584fa9c74a61925d7dc1b188766df451674",
+  "preexecution_remote_tree": "905f0b22a658aa5d9aef4735aa30ec022e58ba67",
+  "local_source_commit": "f6a5b89749dd1b42d5be607253c1d223e02e729d",
+  "local_proof_commit": "3300979f630c4f432ac3ea98f92dbc072d625107",
+  "freeze_sha256": "b708833b0fc24f8bbe89c735ac52349be444b87d8271910ed535d8b353018da9",
+  "command": [
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "OPENBLAS_NUM_THREADS=1",
+    "OMP_NUM_THREADS=1",
+    "MKL_NUM_THREADS=1",
+    "timeout",
+    "120s",
+    "python",
+    "qualification/deepafl_exact_certificate_20261205_f0372/run.py",
+    "--output",
+    "qualification/deepafl_exact_certificate_20261205_f0372/results_v1"
+  ],
+  "stdout": "execution.stdout.jsonl",
+  "stderr": "execution.stderr",
+  "execution": {
+    "cpu_seconds_after_imports": 0.440453372,
+    "exit_code": 0,
+    "status": "completed",
+    "wall_seconds_after_imports": 0.4450677229997382
+  },
+  "attempts": 1,
+  "learner_refits": 0,
+  "candidate_solver_reruns": 0,
+  "candidate_count": 22,
+  "certified_candidates": 21,
+  "exact_reference_accurate_candidates": 21,
+  "all_claimed_inequalities_cover_exact_reference": true,
+  "refused_candidates": [
+    "tiny_gamma_rank_deficient/dense"
+  ],
+  "source_hashes_unchanged": true,
+  "scope": "Finite exact numerical qualification of archived materialized binary64 candidates; no task utility, production authorization, distributed provenance, cheap verifier or foundation-scale claim."
+}

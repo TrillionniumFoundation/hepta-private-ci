@@ -1,0 +1,135 @@
+{
+  "accept_error": null,
+  "all_expected_observations": true,
+  "case": "seed17_d32_r24_clients4",
+  "changed_context_fields": [
+    "feature_version"
+  ],
+  "claimed_current_context": {
+    "case": {
+      "c": 10,
+      "d": 32,
+      "gamma": 100.0,
+      "lambda": 10.0,
+      "r": 24,
+      "seed": 17
+    },
+    "clients": 4,
+    "dtype": "float64",
+    "feature_version": "5ac2d021e5634e2f8c137a23e76e9b118dfd8167274f2dcf781bba4d8e72e639",
+    "hidden_version": "39a00b862a2af1cc55447ae4ecd14e85123977803eae9d9e81fa372fb377bdea",
+    "incoming_head_sha256": "1fc24279a4e98f29a050797b4f96412a3984f7dcfabf7c218cbfee250f9e2699",
+    "label_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "map_hashes": [
+      "e507ccc8ad9d7774bc41b6f08938f871d1e243dd32181dbbc96833115afe3a3c",
+      "9e6a4733de1ed961caa5d05aca0c577f0c9809cc8c3ecab57a5161f211276b12",
+      "7df4dcc86ccfad5a25f11eabbec59ceb8dc18d578226c720722f11717a943ad8"
+    ],
+    "phase": "residual1",
+    "regularization": "raw sums; global lambda/gamma once; no client means",
+    "residual_recipe": "Y-H@current_global_W",
+    "schema": "deepafl-federation-statistic-context.v1",
+    "split_sha256": "376778999fc558cb5a3c943ead67357e2eee02e5e331ef87343ed2c596ac9c46"
+  },
+  "current_packets_validate": true,
+  "fingerprint_after": "a15a9f0159db7a80da21902cad72815048233a867fc16cc91972b5c9bbf977c1",
+  "fingerprint_before": "a15a9f0159db7a80da21902cad72815048233a867fc16cc91972b5c9bbf977c1",
+  "frozen_sha256": "613a51f58fb48cf42ccbe5539f072f20243aa09a82b61fa6b8e840cb7cf4f891",
+  "identical_payload_hashes": true,
+  "input_hashes": {
+    "../../PROTOCOL.json": "255167ac10ca7c2a713e76000677c58133d661e029ba550ec2807e4f4e748762",
+    "../../controls.py": "2cef2d4a557db1740353d221d0c1718d18e81882a8bd205294f25e08fddaa975",
+    "../../kernels.py": "c1d4d6feb6d3e1569fb1416923c17d8305bad1fb137e1e7056185582bae38bbe",
+    "../../study.py": "df60bab02016178448ed1d312c7008085472d19d2a2e4bc8f67cab605ef00836",
+    "../FROZEN.json": "9833dad6779b72084bd17158d4bc7378b66b76f71ef0bb1da0765eb0b8e6b3ab",
+    "../PROTOCOL.json": "36ad57ce0f7caee26d8db755ffa4ceda1cc5a15dfe58fa9ba0b72f40cb74e290",
+    "../results_v1/MANIFEST.json": "32f14111046fd1044dca51ca79169626b953393c85a572de707acdefcab93d06",
+    "../results_v1/client_statistics.jsonl": "0ea76d2572e31808a48dbe5466abe3806847c86fa5b613c3891ac3cb30c4d324",
+    "../results_v1/negative.json": "290e94cd299c2db6cd77f88ceac3871cfd060e415059e924117b4fcb601b1ee7",
+    "../results_v1/run_lock.json": "8cd5054bc513909320e15586ad2fabba1109407d7545d01bb490dbbd67dea69e",
+    "../results_v1/seed17_d32_r24_clients4_all_client_statistics.npz": "a3ce1d845b78359579ec137e5179f8debc16f3cbe94cd26a64e6d574484cc152",
+    "../results_v1/source_and_split.npz": "54635878f9bdeb0f312d5705f43f41b4ef5ff5a044aa44fabda3b0b6a7d27f39",
+    "../results_v1/stale_feature_negative.npz": "e6346fad2d9f391abd56647e648d7652910cf43fef6ea447c3ac8b8f2fdd5349",
+    "../run.py": "1620e82b16d390776898cda0911e5b1b7f1c529e5923238c7fd3b25f8faa7ebc"
+  },
+  "limitation": "Self-described context and hashes do not prove computation or source authority; no Byzantine/source-auth protection.",
+  "no_fit_features_or_training_rerun": true,
+  "original_stale_context": {
+    "case": {
+      "c": 10,
+      "d": 32,
+      "gamma": 100.0,
+      "lambda": 10.0,
+      "r": 24,
+      "seed": 17
+    },
+    "clients": 4,
+    "dtype": "float64",
+    "feature_version": "768b402902e5d90d8b469ff7472aa460f72d58f419b57dd2de282ba85d1cd449",
+    "hidden_version": "39a00b862a2af1cc55447ae4ecd14e85123977803eae9d9e81fa372fb377bdea",
+    "incoming_head_sha256": "1fc24279a4e98f29a050797b4f96412a3984f7dcfabf7c218cbfee250f9e2699",
+    "label_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "map_hashes": [
+      "e507ccc8ad9d7774bc41b6f08938f871d1e243dd32181dbbc96833115afe3a3c",
+      "9e6a4733de1ed961caa5d05aca0c577f0c9809cc8c3ecab57a5161f211276b12",
+      "7df4dcc86ccfad5a25f11eabbec59ceb8dc18d578226c720722f11717a943ad8"
+    ],
+    "phase": "residual1",
+    "regularization": "raw sums; global lambda/gamma once; no client means",
+    "residual_recipe": "Y-H@current_global_W",
+    "schema": "deepafl-federation-statistic-context.v1",
+    "split_sha256": "376778999fc558cb5a3c943ead67357e2eee02e5e331ef87343ed2c596ac9c46"
+  },
+  "original_stale_context_rejected": true,
+  "outside_original_12_case_protocol": true,
+  "packets_unchanged": true,
+  "posthoc": true,
+  "rejection_reason": "stale or incompatible statistic context",
+  "same_stale_arrays_relabeled_current_context_accepted": true,
+  "schema": "hepta.posthoc-relabel-scope-diagnostic.v1",
+  "source_inputs_unchanged": true,
+  "stale_array_descriptions": {
+    "A": {
+      "dtype": "float64",
+      "nbytes": 4608,
+      "order": "C",
+      "sha256": "96fcf225b40aac010e179e6b468bd3c65e3b1693325f9efeed4dcec4479efad5",
+      "shape": [
+        24,
+        24
+      ]
+    },
+    "G": {
+      "dtype": "float64",
+      "nbytes": 1920,
+      "order": "C",
+      "sha256": "3b25e01324e58a96139301a3377bfce30c7a9ad5fd3ce8e87fef29352e29a46a",
+      "shape": [
+        24,
+        10
+      ]
+    }
+  }
+}

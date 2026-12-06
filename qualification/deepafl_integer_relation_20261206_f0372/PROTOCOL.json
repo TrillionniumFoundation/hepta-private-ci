@@ -1,0 +1,94 @@
+{
+  "schema": "hepta.integer-stat-relation-study.v1",
+  "purpose": "Compare three complete verifiers of the same previously committed exact dyadic statistic claim, retaining the prior CRT cost negative and all input, commitment, range and arithmetic checks.",
+  "input_path_base": "qualification directory; all inputs and source_dependency paths below are relative to that directory",
+  "inputs": {
+    "negative_arrays": "deepafl_rank_reduction_20261205_f0372/federation_followup/results_v1/stale_feature_negative.npz",
+    "trusted_input": "deepafl_stat_relation_20261206_f0372/results_v1/trusted_current_input.json",
+    "honest_current_exact": "deepafl_stat_relation_20261206_f0372/results_v1/honest_current_exact.json",
+    "stale_exact_relabeled_current": "deepafl_stat_relation_20261206_f0372/results_v1/stale_exact_relabeled_current.json",
+    "single_entry_delta": "deepafl_stat_relation_20261206_f0372/results_v1/single_entry_delta.json",
+    "legacy_rounded_float": "deepafl_stat_relation_20261206_f0372/results_v1/legacy_rounded_float.json",
+    "self_chosen_old_input": "deepafl_stat_relation_20261206_f0372/results_v1/self_chosen_old_input.json"
+  },
+  "input_sha256": {
+    "negative_arrays": "e6346fad2d9f391abd56647e648d7652910cf43fef6ea447c3ac8b8f2fdd5349",
+    "trusted_input": "e2cd076442a94f91c79f013dfef15cd20c11e465cb8f7f5763b7cbedcb4d9f9d",
+    "honest_current_exact": "224b982971f30ba29cd34cf3a0dda83869a800cc1dff10dbe715c79afa5b63d0",
+    "stale_exact_relabeled_current": "7ab9c2c4c4a54b0b530870f59392ef2c8b7efa91d5cceb1c88cb78c55ba3a5a7",
+    "single_entry_delta": "80f38a3c1ccabcd069409118e77e2a182606372a76b84dd9efec83599abadbad",
+    "legacy_rounded_float": "598c310e4728e13e4f084073d4ba2a6275958cdd3d9b5982c84fe7d8e08f8226",
+    "self_chosen_old_input": "d9822a8a7dd85839e2b9fac7a7de73d2240cdb889214f8f89430bdd9da255850"
+  },
+  "source_dependency": "deepafl_stat_relation_20261206_f0372/relation.py",
+  "source_dependency_sha256": "83fa9e0d65aba92247617888390ebf24b9eab49db81ea8d16cd79e803ef66265",
+  "profile": {
+    "fixed_case": "seed17_d32_r24_clients4_residual1_client0; archived current_F has270 rows and24 columns, current_R has270 rows and10 columns",
+    "scope_of_rows": "These are the270 archived client0 rows, not the complete1077-row global residual-training objective.",
+    "denominator": "D=2^80; convert each finite binary64 input by its exact integer ratio; require its denominator to divide D; no rounding or quantization",
+    "eligibility": "Nonempty binary64 matrices, n<=512, r<=64, c<=32, matching row counts, absolute input scalar<=16",
+    "target": "Az=Fz.T Fz and Gz=Fz.T Rz over exact signed integers, where Fz=D F and Rz=D R; the real statistics are Az/D^2 and Gz/D^2",
+    "legacy_boundary": "The unchanged legacy_rounded_float packet represents honestly rounded float64 BLAS statistics mapped to the new scale; it is a distinct numerical target and is expected to fail the exact relation.",
+    "range": "Every declared statistic integer has absolute value<=B=n*(16D)^2. Retain canonical string, byte, shape and range admission. For the integer checker this is a target/resource cap, not a CRT uniqueness requirement.",
+    "packet_compatibility": "Reuse the exact five archived packet payloads and their existing schema and input commitment. The integer challenge has a separate hepta.research.integer-stat-check.v1 domain. No existing native HIA/MM3/PoUW relation is changed.",
+    "integer_challenge": "Two independent vectors of length r+c, each coordinate uniform in {0,...,2^32-1}, drawn with secrets.randbits(32)",
+    "integer_check": "Az*u+Gz*v == Fz.T*(Fz*u+Rz*v) over Python arbitrary-precision integers; check all r rows in both rounds, with exact equality and no modular reduction or tolerance",
+    "integer_intermediate_bound": "For m=r+c and Z=2^32-1: abs(mixed)<=m*(16D)*Z, abs(each left/right output)<=m*B*Z, abs(each residual)<=2*m*B*Z. The fixed case permits214 output magnitude bits and215 residual magnitude bits; the full profile permits216 and217 respectively.",
+    "crt_comparator": "Use the frozen verifier without changing its prime qualification, P>2B uniqueness guard, two rounds per prime, all row checks, canonical packet admission or residue conversion.",
+    "exact_comparator": "Recompute each upper-triangular Az entry once and compare both symmetric claim entries; recompute every Gz entry; compare all entries after the same commitment, input, shape and range admission. No floating BLAS is a substitute."
+  },
+  "commitment_and_challenge": {
+    "trusted_authority": "The archived input statement, source hashes, expected packet digests and batch digest are verifier-owned frozen research inputs. A claimant-supplied replacement root or self-reported digest is not an authority.",
+    "order": "Verify source identities, copy all five unchanged packets, and durably write their canonical batch commitment before drawing either challenge family. Require an existing output parent; after mkdir fsync that parent, fsync packet and batch files, and fsync the output directory before drawing; fsync challenge files and output directory after recording challenges.",
+    "draws": "Draw one fresh CRT challenge set and one fresh two-vector integer challenge set after the same fixed batch. Use each set for all relevant fixed candidates and every timing repetition. No outcome-dependent redraw.",
+    "integer_soundness": "For any fixed false admitted packet, Pr[integer checker accepts the false relation]<=2^-64, assuming a binding prior commitment and independent uniform post-commit coordinates. This is not a posterior probability of falsity conditional on acceptance.",
+    "shared_challenges": "For the five fixed packets sharing one integer challenge set, the conservative union bound is5*2^-64, not independence across packets. For Q attempted or selectively abandoned commitments, use min(1,Q*2^-64); a repeated timing call does not add independent security rounds.",
+    "crt_soundness": "Retain the prior worst-case bound min(primes)^-2 per fixed false bounded packet; errors can vanish modulo other primes, so do not multiply all prime-wise bounds without qualifying which errors are nonzero.",
+    "scope": "A local secrets source and fsync record are not a deployed distributed beacon, a public timestamp, a permissionless commitment protocol, or proof of source authenticity."
+  },
+  "arms": [
+    "crt31_full_verify",
+    "integer_full_verify",
+    "symmetric_exact_recompute_verify"
+  ],
+  "scopes": [
+    "reuse_prepared_input",
+    "reconstruct_archival_input_each_call"
+  ],
+  "timing": {
+    "warmups_per_scope_arm": 1,
+    "measured_blocks_per_scope": 12,
+    "order": "For each scope, enumerate itertools.permutations(arms) in the declared arm order, then repeat that six-permutation sequence twice. Each block executes all three arms once in its recorded order.",
+    "expected_timed_calls": "6 warmup calls and72 measured calls across the two scopes; functional negative/control calls are separate and retained.",
+    "timed_candidate": "The identical honest_current_exact packet for all three arms; functional negative cases are not used to replace or select timing inputs.",
+    "common_per_call": "Read and JSON-decode the same packet; include canonical commitment hashing, trusted input identity, complete statistic parsing/range/shape checks, all arithmetic work, all row or entry comparisons and result construction in the timed call. No short-circuiting an honest verification or reusing parsed statistic arrays across calls.",
+    "reuse_prepared_input": "Prepare the verifier-owned exact Fz/Rz and qualified inherited public CRT profile once, recording that setup cost separately. The timed call still reads/parses/authenticates the packet and performs complete verification; this is not a claim about first-request total cost.",
+    "reconstruct_archival_input_each_call": "Each timed call additionally reads/hashes/decodes the archived input files, lifts the complete F/R arrays, reconstructs the expected input statement, and requalifies the old public CRT profile. All three arms perform the same prime qualification here, conservatively preserving the inherited statement; integers and exact recomputation do not mathematically need primes. This is repeated reconstruction under the OS cache, not an OS-cold or uncached-I/O measurement.",
+    "one_time_costs": "Record source preparation, durable packet/batch writes and both challenge generation costs separately. Challenge-file write/fsync is outside each verification timer and the separate random-generation timers; disclose that exclusion and retain whole-process execution time. No per-call ratio is a complete end-to-end protocol speedup.",
+    "reporting": "Preserve every warmup and measured wall/CPU time, order, outcome and exception. Report per-scope per-arm medians and explicitly label ratios of medians; retain all per-block raw samples for paired inspection. No speed threshold, best-run selection, discarded slow samples or claim of statistical population coverage.",
+    "security_accounting": "All timing calls reuse the already recorded challenge sets; repetition improves timing observation only and is not extra verification soundness or permission for production retries.",
+    "isolation": "Set numerical libraries to one thread and record the environment. Coordinated local work is not proof of host-wide isolation or a hardware-independent speed claim."
+  },
+  "expected_candidates": {
+    "honest_current_exact": "All three arms accept.",
+    "stale_exact_relabeled_current": "Same current input metadata and bounded integers, but all three arithmetic checks are expected to refuse.",
+    "single_entry_delta": "All three arithmetic checks are expected to refuse the changed relation under its own prior fixed commitment.",
+    "legacy_rounded_float": "All three arithmetic checks are expected to refuse this different numerical target; retain its honest floating-point origin.",
+    "self_chosen_old_input": "Under the actual verifier-owned current input, all three arms refuse the wrong input root before arithmetic. Mathematical validity against a substituted old input cannot make it a current-input claim."
+  },
+  "controls": [
+    "Run all five archived candidates with all three arms under the trusted current input; retain every refusal reason and any unexpected acceptance.",
+    "Enumerate all343 vectors in {0,...,6}^3 for integer error row(1,-1,0): exactly49 exact-zero dot products; two independent rounds give49^2/343^2=1/49. Do not reuse a modular-only equality as an integer equality.",
+    "For known toy vectors(1,2,3) and(4,1,2), the nonzero integer error row(1,10,-7) has zero dot product with both.",
+    "Using the actual two integer challenges, deterministically find a nonzero integer kernel perturbation among G columns by a first-lexicographic cross product, with rank-one and zero-vector fallbacks. Keep A unchanged, require the altered G to remain within the original bound, and retain the exact perturbation; no redraw if this control fails.",
+    "The main-profile postchallenge altered packet must be refused against the original honest commitment. A separately named admission-bypass arithmetic diagnostic must pass both known integer vectors, demonstrating why precommitment is required; the bypass is never a valid protocol acceptance.",
+    "Exercise negative and upper-bound integer challenge coordinates and require refusal. The validator must also reject wrong domain/input/batch identity, wrong round or coordinate counts and non-integer coordinates; these additional branches are source-reviewed rather than all individually exercised here. All-zero vectors are in the valid uniform challenge domain and are not silently redrawn."
+  ],
+  "failure_policy": "Freeze source/protocol and dependency hashes before one bounded execution. Preserve all partial records, exceptions, mismatches and timeout status. No challenge redraw, input replacement, threshold change, retraining, seed substitution or rerun to select a passing/fast outcome. Any repaired follow-up must have a separate declared identity.",
+  "limits": {
+    "numeric_threads": 1,
+    "outer_timeout_seconds": 120,
+    "max_packet_bytes": 1000000
+  },
+  "scope": "Research-only verification of one frozen270-row exact arithmetic instance. No native integration, authorized user-trajectory proof, fresh-feature execution proof, privacy, independent client credit, online task utility, model-quality gain, training-speed gain, Neural Circuit emergence or foundation-model result is established."
+}

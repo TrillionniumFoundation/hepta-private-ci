@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.deepafl-rank-independent-overflow-initial-v1",
+  "phase": "Exploratory actual implementation review before timing freeze and before overflow fix",
+  "execution": "Original source was run through Python standard input; source and raw stdout are retained verbatim",
+  "tool_chunk_id": "6de841",
+  "exit_code": 0,
+  "tool_wall_seconds": 0.079263352,
+  "executed_kernels_sha256": "68f7a545f469d6d756e024c9895cdc5ad7cc69646e95fc5ac8df998626787b3e",
+  "control_count": 4,
+  "controls": "Dense and reduced solvers each on finite F=W=[[1e154]] and F=W=[[1e200]], R=[[1]], gamma=1",
+  "observed": "All returned: zero at 1e154 and NaN at 1e200, with overflow warnings",
+  "speed_benchmark": false,
+  "held_out_data_accessed": false,
+  "original_failures_retained": true
+}
