@@ -6,10 +6,10 @@
 
 use codex_hepta_types::Digest32;
 
-use crate::learning_iteration_error::LearningIterationError;
 use crate::CellCompatibilityBundleV1;
 use crate::learning_iteration_digest::initial_digest;
 use crate::learning_iteration_digest::receipt_digest;
+use crate::learning_iteration_error::LearningIterationError;
 use crate::learning_iteration_types::*;
 
 const MAX_DATASET_ROWS: u32 = 1_000_000;

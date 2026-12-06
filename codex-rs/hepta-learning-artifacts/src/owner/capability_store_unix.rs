@@ -13,8 +13,12 @@ use std::path::Component;
 use std::path::Path;
 use std::path::PathBuf;
 
+#[cfg(target_os = "linux")]
+use rustix::fs::CWD;
 use rustix::fs::Mode;
 use rustix::fs::OFlags;
+#[cfg(target_os = "linux")]
+use rustix::fs::ResolveFlags;
 use rustix::fs::fsync;
 use rustix::fs::mkdirat;
 #[cfg(not(target_os = "linux"))]
@@ -23,10 +27,6 @@ use rustix::fs::open;
 use rustix::fs::openat;
 #[cfg(target_os = "linux")]
 use rustix::fs::openat2;
-#[cfg(target_os = "linux")]
-use rustix::fs::ResolveFlags;
-#[cfg(target_os = "linux")]
-use rustix::fs::CWD;
 
 use crate::HostDurabilityError;
 use crate::provision_private_root_v1;
@@ -53,8 +53,7 @@ impl std::fmt::Debug for CapabilityOwnerDurableStoreV1 {
 
 impl CapabilityOwnerDurableStoreV1 {
     pub fn open(root: impl AsRef<Path>) -> Result<Self, OwnerJournalError> {
-        let root_path =
-            provision_private_root_v1(root).map_err(OwnerJournalError::Durability)?;
+        let root_path = provision_private_root_v1(root).map_err(OwnerJournalError::Durability)?;
         let root = open_root(&root_path)?;
         let value = Self { root_path, root };
         for relative in [
@@ -97,10 +96,7 @@ impl CapabilityOwnerDurableStoreV1 {
         operation(parent, &leaf)
     }
 
-    fn ensure_directory_capability(
-        &self,
-        relative: &Path,
-    ) -> Result<(), OwnerJournalError> {
+    fn ensure_directory_capability(&self, relative: &Path) -> Result<(), OwnerJournalError> {
         let components = relative_components(relative)?;
         let mut current: Option<OwnedFd> = None;
         let mut current_path = self.root_path.clone();
@@ -113,10 +109,8 @@ impl CapabilityOwnerDurableStoreV1 {
                 Ok(directory) => {
                     sync_parent(parent, &current_path)?;
                     directory
-                },
-                Err(OwnerJournalError::Io(error))
-                    if error.kind() == io::ErrorKind::NotFound =>
-                {
+                }
+                Err(OwnerJournalError::Io(error)) if error.kind() == io::ErrorKind::NotFound => {
                     match mkdirat(parent, &component, Mode::from_raw_mode(0o700)) {
                         Ok(()) | Err(rustix::io::Errno::EXIST) => {}
                         Err(error) => return Err(errno_to_io(error).into()),
@@ -143,16 +137,14 @@ impl OwnerDurableStoreV1 for CapabilityOwnerDurableStoreV1 {
     }
 
     fn write_new(&self, relative: &Path, bytes: &[u8]) -> Result<(), OwnerJournalError> {
-        let logical_parent = self.root_path.join(relative.parent().ok_or(OwnerJournalError::InvalidPath)?);
+        let logical_parent = self
+            .root_path
+            .join(relative.parent().ok_or(OwnerJournalError::InvalidPath)?);
         self.with_parent(relative, |parent, leaf| {
             let descriptor = match open_beneath(
                 parent,
                 leaf,
-                OFlags::WRONLY
-                    | OFlags::CREATE
-                    | OFlags::EXCL
-                    | OFlags::NOFOLLOW
-                    | OFlags::CLOEXEC,
+                OFlags::WRONLY | OFlags::CREATE | OFlags::EXCL | OFlags::NOFOLLOW | OFlags::CLOEXEC,
                 Mode::from_raw_mode(0o600),
             ) {
                 Ok(descriptor) => descriptor,
@@ -180,7 +172,9 @@ impl OwnerDurableStoreV1 for CapabilityOwnerDurableStoreV1 {
     }
 
     fn sync_exact(&self, relative: &Path, expected: &[u8]) -> Result<(), OwnerJournalError> {
-        let logical_parent = self.root_path.join(relative.parent().ok_or(OwnerJournalError::InvalidPath)?);
+        let logical_parent = self
+            .root_path
+            .join(relative.parent().ok_or(OwnerJournalError::InvalidPath)?);
         self.with_parent(relative, |parent, leaf| {
             let descriptor = open_beneath(
                 parent,
@@ -216,16 +210,11 @@ impl OwnerDurableStoreV1 for CapabilityOwnerDurableStoreV1 {
             let descriptor = match open_beneath(
                 parent,
                 leaf,
-                OFlags::RDONLY
-                    | OFlags::NOFOLLOW
-                    | OFlags::NONBLOCK
-                    | OFlags::CLOEXEC,
+                OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::NONBLOCK | OFlags::CLOEXEC,
                 Mode::empty(),
             ) {
                 Ok(descriptor) => descriptor,
-                Err(OwnerJournalError::Io(error))
-                    if error.kind() == io::ErrorKind::NotFound =>
-                {
+                Err(OwnerJournalError::Io(error)) if error.kind() == io::ErrorKind::NotFound => {
                     return Ok(None);
                 }
                 Err(error) => return Err(error),
@@ -280,9 +269,7 @@ fn open_beneath(
         name,
         flags,
         mode,
-        ResolveFlags::BENEATH
-            | ResolveFlags::NO_SYMLINKS
-            | ResolveFlags::NO_MAGICLINKS,
+        ResolveFlags::BENEATH | ResolveFlags::NO_SYMLINKS | ResolveFlags::NO_MAGICLINKS,
     )
     .map_err(resolve_errno)
 }
@@ -297,10 +284,7 @@ fn open_beneath(
     openat(parent, name, flags, mode).map_err(resolve_errno)
 }
 
-fn open_directory(
-    parent: BorrowedFd<'_>,
-    name: &OsStr,
-) -> Result<OwnedFd, OwnerJournalError> {
+fn open_directory(parent: BorrowedFd<'_>, name: &OsStr) -> Result<OwnedFd, OwnerJournalError> {
     open_beneath(
         parent,
         name,
@@ -326,9 +310,9 @@ fn relative_components(path: &Path) -> Result<Vec<OsString>, OwnerJournalError> 
 
 fn resolve_errno(error: rustix::io::Errno) -> OwnerJournalError {
     match error {
-        rustix::io::Errno::LOOP
-        | rustix::io::Errno::NOTDIR
-        | rustix::io::Errno::XDEV => OwnerJournalError::InvalidPath,
+        rustix::io::Errno::LOOP | rustix::io::Errno::NOTDIR | rustix::io::Errno::XDEV => {
+            OwnerJournalError::InvalidPath
+        }
         other => OwnerJournalError::Io(errno_to_io(other)),
     }
 }
@@ -345,7 +329,6 @@ fn sync_parent(parent: BorrowedFd<'_>, _logical_parent: &Path) -> Result<(), Own
 fn errno_to_io(error: rustix::io::Errno) -> io::Error {
     io::Error::from_raw_os_error(error.raw_os_error())
 }
-
 
 #[cfg(test)]
 #[path = "capability_store_tests.rs"]

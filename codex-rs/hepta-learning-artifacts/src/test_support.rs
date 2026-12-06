@@ -36,6 +36,9 @@ impl<T, E> FixtureError<E> for Result<T, E> {
 }
 
 #[cfg(test)]
+pub(crate) use temporary_directory::TestDir;
+
+#[cfg(test)]
 mod temporary_directory {
     use std::path::PathBuf;
     use std::sync::atomic::AtomicU64;
@@ -65,6 +68,3 @@ mod temporary_directory {
         }
     }
 }
-
-#[cfg(test)]
-pub(crate) use temporary_directory::TestDir;
