@@ -19,6 +19,9 @@ use crate::JournalError;
 use crate::SparseConfig;
 use crate::SparseSignalReceipt;
 
+#[path = "runtime_config_digest.rs"]
+mod config_digest;
+
 const Q24: i64 = 1 << 24;
 const H_Q24: i64 = 8 * Q24;
 const MAX_PREDICTION_ERROR_Q24: i64 = 16 * Q24;
@@ -408,6 +411,7 @@ pub enum NeuronRuntimeError {
     MissingFinalUseAuthorization,
     Binding(crate::NeuronRuntimeBindingErrorV2),
     Model(NeuronModelError),
+    Operation(crate::OperationStoreError),
     Deletion(DeletionRebuildError),
     Journal(JournalError),
     Witness(WitnessStoreError),
@@ -429,6 +433,12 @@ impl StdError for NeuronRuntimeError {}
 impl From<crate::NeuronRuntimeBindingErrorV2> for NeuronRuntimeError {
     fn from(error: crate::NeuronRuntimeBindingErrorV2) -> Self {
         Self::Binding(error)
+    }
+}
+
+impl From<crate::OperationStoreError> for NeuronRuntimeError {
+    fn from(error: crate::OperationStoreError) -> Self {
+        Self::Operation(error)
     }
 }
 

@@ -924,3 +924,12 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
 
 #[path = "runtime_witness_ack_tests.rs"]
 mod witness_ack_tests;
+
+#[path = "runtime_cold_replay_tests.rs"]
+mod cold_replay_tests;
+
+#[path = "runtime_durable_tests.rs"]
+mod durable_tests;
+
+#[path = "runtime_durable_recovery_tests.rs"]
+mod durable_recovery_tests;

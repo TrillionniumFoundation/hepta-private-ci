@@ -179,6 +179,9 @@ impl SparseConfig {
     }
 }
 
+#[path = "sparse_runtime.rs"]
+mod runtime;
+
 impl SparseCheckpoint {
     pub fn digest(&self) -> Digest32 {
         self.digest
