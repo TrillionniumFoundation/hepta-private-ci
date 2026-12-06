@@ -731,3 +731,7 @@ mod lock_tests;
 #[cfg(test)]
 #[path = "storage_budget_tests.rs"]
 mod budget_tests;
+
+#[cfg(all(test, unix))]
+#[path = "storage_capability_baseline.rs"]
+mod capability;

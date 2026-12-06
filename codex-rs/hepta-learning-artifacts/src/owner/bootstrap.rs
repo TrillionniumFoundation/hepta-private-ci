@@ -611,3 +611,7 @@ impl From<std::io::Error> for ArtifactOwnerConfigError {
         Self::Io(value)
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "bootstrap_schema_tests.rs"]
+mod schema_tests;
