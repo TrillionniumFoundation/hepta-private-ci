@@ -45,7 +45,9 @@ pub use cell_split::CellPortCompatibilityV1;
 pub use cell_split::CellResourceDeltaV1;
 pub use cell_split::CellRouteModeV1;
 pub use cell_split::CellRoutePartitionV1;
+pub use cell_split::CellSplitContractErrorV1;
 pub use cell_split::CellSplitEvaluationBindingV1;
+pub use cell_split::CellSplitV1;
 pub use cell_split::CellStateSplitPlanV1;
 pub use cell_split::CellStateTransformKindV1;
 pub use cell_split::CellStateTransformV1;
@@ -100,3 +102,7 @@ pub use topology::RuntimeTopologyCandidateV1;
 pub use topology::RuntimeTopologyContractErrorV1;
 pub use topology::RuntimeTopologyDeltaV1;
 pub use topology::RuntimeTopologyOperationV1;
+
+#[cfg(test)]
+#[path = "cell_split_tests.rs"]
+mod cell_split_tests;
