@@ -8,6 +8,7 @@
 //! are immutable, and no observation upgrades an unknown effect to success.
 
 use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::fmt;
 
@@ -198,17 +199,54 @@ impl DurabilityQualificationReportV1 {
         Ok(())
     }
 
+    /// Classify the supplied observations; this API does not authenticate
+    /// retained logs or verify that an external fault actually occurred.
+    /// Callers must independently verify those facts before relying on a
+    /// positive classification as evidence of a real physical experiment.
+    ///
+    /// A complete matrix of pre-acknowledgement denials or recovery requests
+    /// is insufficient. Each physical fault needs its own post-acknowledgement
+    /// exact-state recovery, and every acknowledged physical case must retain
+    /// the pre-fault state. Rollback rejection remains a separate outcome.
     #[must_use]
     pub fn external_physical_durability_proved(&self) -> bool {
-        self.validate_complete().is_ok()
-            && self
-                .cases
-                .iter()
-                .filter(|case| case.fault.requires_external_host_control())
-                .all(|case| {
-                    case.independently_observed
-                        && case.observation != DurabilityObservationV1::EffectIndeterminate
-                })
+        if self.validate_complete().is_err() {
+            return false;
+        }
+        let physical_faults = [
+            DurabilityFaultV1::ForcedUnmount,
+            DurabilityFaultV1::VmPowerCut,
+            DurabilityFaultV1::DelayedWrite,
+        ];
+        let mut recovered_after_acknowledgement = BTreeSet::new();
+        for case in &self.cases {
+            if !case.fault.requires_external_host_control() {
+                continue;
+            }
+            if !case.independently_observed
+                || case.observation == DurabilityObservationV1::EffectIndeterminate
+            {
+                return false;
+            }
+            if !physical_faults.contains(&case.fault) || !case.acknowledgement_returned_before_fault
+            {
+                continue;
+            }
+            if case.observation != DurabilityObservationV1::ExactStateRecovered
+                || case.pre_fault_state_digest != case.post_restart_state_digest
+            {
+                return false;
+            }
+            if matches!(
+                case.boundary,
+                DurabilityBoundaryV1::Acknowledgement | DurabilityBoundaryV1::RestartReopen
+            ) {
+                recovered_after_acknowledgement.insert(case.fault);
+            }
+        }
+        physical_faults
+            .iter()
+            .all(|fault| recovered_after_acknowledgement.contains(fault))
     }
 }
 
@@ -296,7 +334,9 @@ mod tests {
     fn closed_matrix_requires_every_boundary_and_fault() {
         let report = complete_report();
         assert!(report.validate_complete().is_ok());
-        assert!(report.external_physical_durability_proved());
+        // Structural completeness does not demonstrate recovery of any
+        // acknowledged operation: every original fixture case is pre-ack.
+        assert!(!report.external_physical_durability_proved());
 
         let mut incomplete = report;
         incomplete.cases.pop();
