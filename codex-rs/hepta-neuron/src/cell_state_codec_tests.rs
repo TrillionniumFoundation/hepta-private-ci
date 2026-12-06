@@ -64,10 +64,9 @@ fn signed_extremes_and_empty_vectors_keep_the_historical_encoding() {
 #[test]
 fn child_content_checksum_detects_changed_scope_and_state() {
     let mut value = child();
-    value.state_digest =
-        "a64a095258ddcd80e7c035aa3508e324bb1baf9942e5cffb3dd677e934cac217"
-            .parse()
-            .expect("fixed child content checksum");
+    value.state_digest = "a64a095258ddcd80e7c035aa3508e324bb1baf9942e5cffb3dd677e934cac217"
+        .parse()
+        .expect("fixed child content checksum");
     assert!(value.verify_digest());
 
     let mut changed_scope = value.clone();
