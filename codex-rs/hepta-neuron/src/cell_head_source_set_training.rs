@@ -17,6 +17,9 @@ mod types;
 pub use types::*;
 #[path = "cell_head_source_set_training_codec.rs"]
 mod codec;
+#[path = "cell_head_source_set_training_route.rs"]
+mod route;
+pub use route::CellHeadSourceSetTrainingColdRouteV1;
 #[path = "cell_head_source_set_training_grants.rs"]
 mod grants;
 #[path = "cell_head_source_set_training_material.rs"]

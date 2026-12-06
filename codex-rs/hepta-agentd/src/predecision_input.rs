@@ -30,6 +30,15 @@ mod wire;
 
 const MAX_CANDIDATES: usize = 128;
 
+/// Complete canonical descriptive bytes of an operator-supplied request.
+/// This pure encoding does not construct an observed invocation, assert when
+/// input existed, authenticate its scores, or grant any source/learning use.
+pub fn descriptive_calibrated_request_bytes_v1(
+    request: &CalibratedDecisionRequestV1,
+) -> Result<Vec<u8>, PredecisionInputErrorV1> {
+    wire::request_bytes(request)
+}
+
 #[derive(Debug, thiserror::Error)]
 pub enum PredecisionInputErrorV1 {
     #[error("predecision input is invalid")]

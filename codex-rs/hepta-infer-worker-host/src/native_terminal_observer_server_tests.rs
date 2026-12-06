@@ -132,6 +132,7 @@ fn fixture() -> Fixture {
                 payload,
                 binding,
                 event,
+                messages: None,
             },
             &output,
         )

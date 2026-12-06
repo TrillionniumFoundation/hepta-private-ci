@@ -949,3 +949,6 @@ mod capture_tests;
 
 #[path = "native_final_answer_tests.rs"]
 mod final_answer_tests;
+
+#[path = "native_action_capture_tests.rs"]
+mod action_capture_tests;

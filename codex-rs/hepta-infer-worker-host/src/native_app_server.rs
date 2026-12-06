@@ -1586,3 +1586,13 @@ fn observe_event(
 #[cfg(test)]
 #[path = "native_app_server_tests.rs"]
 mod tests;
+
+#[path = "native_action_capture.rs"]
+mod action_capture;
+pub use action_capture::FrozenNativeActionTaskV1;
+pub use action_capture::NATIVE_ACTION_TASK_PROFILE_V1;
+pub use action_capture::NativeActionCaptureErrorV1;
+pub use action_capture::NativeActionOptionV1;
+pub use action_capture::NativeActionTaskSpecV1;
+pub use action_capture::NativeObservedActionChoiceV1;
+pub use action_capture::native_action_interpretation_digest_v1;

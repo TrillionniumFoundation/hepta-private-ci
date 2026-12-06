@@ -110,6 +110,40 @@ pub(super) fn owners_bytes(b: &CellHeadSourceSetTrainingOwnerBindingV1) -> Resul
     )
 }
 
+/// Decode only the existing descriptive owner wire; no grant is issued.
+pub(super) fn decode_owners(bytes: &[u8]) -> Result<CellHeadSourceSetTrainingOwnerBindingV1, E> {
+    if bytes.len() > 4 * 1_048_576 {
+        return Err(E::CapacityExceeded);
+    }
+    type Wire = (String, [u64; 2], [String; 4], Vec<GrantWire>);
+    let (domain, budget, ids, sources): Wire =
+        serde_json::from_slice(bytes).map_err(|_| E::JournalCorrupt)?;
+    if domain != "hepta.cell-head-training.strict-source-set.original-owners.v1"
+        || !(1..=16).contains(&sources.len())
+    {
+        return Err(E::JournalCorrupt);
+    }
+    let [training, attempt, update, authorization] = ids;
+    let owners = CellHeadSourceSetTrainingOwnerBindingV1 {
+        budget: CellHeadSourceSetTrainingBudgetV1 {
+            maximum_material_bytes: budget[0],
+            maximum_frame_payload_bytes: budget[1],
+        },
+        training_owner_id: id(training)?,
+        attempt_id: id(attempt)?,
+        update_owner_id: id(update)?,
+        update_authorization_id: id(authorization)?,
+        sources: sources
+            .into_iter()
+            .map(decode_grant)
+            .collect::<Result<_, _>>()?,
+    };
+    if owners_bytes(&owners)? != bytes {
+        return Err(E::JournalCorrupt);
+    }
+    Ok(owners)
+}
+
 fn input_wire(i: &CellHeadSourceSetTrainingInputsV1) -> Result<InputsWire<&str>, E> {
     i.owner_budget.validate()?;
     if i.material_observations.len() as u64 > i.owner_budget.maximum_material_bytes
