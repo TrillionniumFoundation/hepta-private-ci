@@ -19,7 +19,7 @@ impl<W: CellSplitCnsKernelWitnessV1> CellSplitCnsKernelRuntimePortV1<W> {
             .map_err(|error| error.to_string())?
             .ok_or("CNS original durable effect receipt is missing")?;
         self.verify_original_commit(&original)?;
-        let current = self.signed_route(&secure_cns_nonce()?)?;
+        let current = self.signed_route_with_current_original_commit(&original)?;
         if current.generation != self.plan.child_generation
             || current.artifact_digest != self.plan.child_artifact_digest
             || current.route_digest != self.binding.successor_route_digest
@@ -35,7 +35,7 @@ impl<W: CellSplitCnsKernelWitnessV1> CellSplitCnsKernelRuntimePortV1<W> {
         // rollback. Demand a second current signed original-owner observation
         // before exporting even read-only acceptance.
         self.verify_original_commit(&original)?;
-        let still_live = self.signed_route(&secure_cns_nonce()?)?;
+        let still_live = self.signed_route_with_current_original_commit(&original)?;
         if still_live.generation != self.plan.child_generation
             || still_live.route_digest != self.binding.successor_route_digest
             || still_live.route_fence_digest != self.plan.route_fence_digest
