@@ -58,6 +58,10 @@ def variation(x):
     return float(np.max(abs(x - x[:1])))
 
 
+def bitwise_equal(a, b):
+    return a.dtype == b.dtype and a.shape == b.shape and a.tobytes() == b.tobytes()
+
+
 def main():
     output, upstream, source_commit = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
     output.mkdir(parents=True, exist_ok=False)
@@ -93,8 +97,8 @@ def main():
             dense = E.forward32(model, params, x, stride=1)
             duplicate = run_schedule(model, params, x, False)
             events = run_schedule(model, params, x, True)
-            identical = np.array_equal(periodic["state"], duplicate["state"])
-            invisible = np.array_equal(periodic["state"][:, 7], np.repeat(periodic["state"][:1, 7], len(a), axis=0))
+            identical = bitwise_equal(periodic["state"], duplicate["state"])
+            invisible = bitwise_equal(periodic["state"][:, 7], np.repeat(periodic["state"][:1, 7], len(a), axis=0))
             row = {"seed": seed, "family": family, "parent_sha256": sha(parent),
                 "canonical_periodic_bitwise_match": identical,
                 "late_a_invisible_to_sink": invisible,
@@ -104,9 +108,15 @@ def main():
                 "event_sink_state_variation": variation(events["state"][:, 7]),
                 "event_sink_feature_variation": variation(events["features"]),
                 "periodic_payload_bytes_each": (duplicate["packets"] * 12).tolist(),
-                "event_payload_bytes_each": (events["packets"] * 12).tolist()}
+                "event_payload_bytes_each": (events["packets"] * 12).tolist(),
+                "state_invariants": {
+                    "canonical_periodic": {k: periodic[k] for k in ("mass_error", "minimum_state")},
+                    "canonical_dense": {k: dense[k] for k in ("mass_error", "minimum_state")},
+                    "duplicate_periodic": {k: duplicate[k] for k in ("maximum_mass_error", "minimum_state")},
+                    "event_schedule": {k: events[k] for k in ("maximum_mass_error", "minimum_state")}}}
             rows.append(row)
             np.savez_compressed(output / f"{seed}_{family}.npz", periodic_state32=periodic["state"],
+                duplicate_periodic_state32=duplicate["state"],
                 dense_state32=dense["state"], event_state32=events["state"],
                 event_features32=events["features"], dense_features32=dense["features"])
             E.write_json(output / "OBSERVATIONS.json", {"rows": rows, "complete": False})

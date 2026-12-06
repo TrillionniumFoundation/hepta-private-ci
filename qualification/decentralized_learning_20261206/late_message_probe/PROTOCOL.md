@@ -41,3 +41,9 @@ freshness and deadline dependencies in the circuit execution contract.
 
 The source is published before running. Use one numerical thread, a create-only
 output directory, retain failure output, and record whole-process wall/CPU costs.
+
+Before execution, independent source review requested retention of the duplicate
+periodic full state and byte-level comparisons including dtype/shape and signed
+zero. These evidence-only refinements, plus all four state-invariant summaries,
+are included in the final source freeze. No input, candidate, schedule or acceptance
+condition was chosen from a probe result; no earlier probe execution occurred.
