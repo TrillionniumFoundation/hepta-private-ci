@@ -82,6 +82,13 @@ use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
 
+#[path = "native_final_answer.rs"]
+mod final_answer;
+pub use final_answer::NativeFinalAnswerRejectionV1;
+pub use final_answer::NativeObservedFinalAnswerV1;
+use final_answer::PendingNativeMessageStream;
+use final_answer::PendingObservedTerminal;
+
 #[path = "native_terminal_learning.rs"]
 mod learning;
 pub use learning::NativeIntelligenceLearningRunV1;
@@ -1067,12 +1074,13 @@ impl AppServerModelDriver {
         // Only a fresh terminal from this physical call can be published.
         // run_bound publishes it after the original durable settlement succeeds.
         if output.succeeded()
-            && let Ok(Some(event)) = result
+            && let Ok(Some(observed)) = result
         {
             *pending_capture = Some(PendingNativeTurn {
                 payload: turn_payload,
                 binding,
-                event,
+                event: observed.event,
+                messages: Some(observed.messages),
             });
         }
         Ok(output)
@@ -1086,8 +1094,15 @@ impl AppServerModelDriver {
         cancellation: &CancellationToken,
         owner: Option<&AgentdClient>,
         binding: &CodexTurnBinding,
-    ) -> std::result::Result<Option<RemoteAppServerObservedEvent>, String> {
+    ) -> std::result::Result<Option<PendingObservedTerminal>, String> {
         let mut health_tick = tokio::time::interval(Duration::from_millis(500));
+        // The initialized bounded connection starts buffering before turn/start.
+        // Require its actual TurnStarted marker and complete message lifecycles;
+        // a missing marker or any Lagged event can never yield final capability.
+        let mut messages = self
+            .observation_owner
+            .as_ref()
+            .map(|_| PendingNativeMessageStream::new(binding));
         loop {
             let event = tokio::select! {
                 _ = cancellation.cancelled() => return Err(LOCAL_CANCELLED.to_string()),
@@ -1101,10 +1116,15 @@ impl AppServerModelDriver {
                     .map_err(|_| LOCAL_DEADLINE_ELAPSED.to_string())?
                     .ok_or_else(|| "provider event stream ended".to_string())?,
             };
+            if let Some(messages) = &mut messages {
+                messages.observe(&event, binding);
+            }
             match event.event() {
                 AppServerEvent::ServerNotification(_) => {
                     if observe_event(output, &event, binding)? {
-                        return Ok(self.observation_owner.as_ref().map(|_| event));
+                        return Ok(
+                            messages.map(|messages| PendingObservedTerminal { event, messages })
+                        );
                     }
                 }
                 AppServerEvent::ServerRequest(request) => {
