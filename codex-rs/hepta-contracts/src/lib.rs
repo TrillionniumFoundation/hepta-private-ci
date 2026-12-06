@@ -11,6 +11,7 @@ pub mod authbus_b5;
 #[cfg(test)]
 #[path = "authbus_tests.rs"]
 mod authbus_tests;
+mod authority_clock_host;
 #[cfg(unix)]
 mod authority_frontier_file;
 pub mod authority_lease;
@@ -29,6 +30,8 @@ mod receipt;
 mod stable_id;
 mod verified_use_witness;
 
+pub use authority_clock_host::HostAnchoredAuthorityClockV1;
+pub use authority_clock_host::HostAuthorityClockPolicyV1;
 #[cfg(unix)]
 pub use authority_frontier_file::FileAuthorityFrontierStoreV1;
 pub use authority_lease::deliver_authority_lease_with_witness;
