@@ -268,7 +268,10 @@ fn wait_for_marker(child: &mut Child, marker: &std::path::Path, expected: &[u8])
             return;
         }
         assert!(child.try_wait().fixture("worker status").is_none());
-        assert!(Instant::now() < deadline, "crash worker did not reach barrier");
+        assert!(
+            Instant::now() < deadline,
+            "crash worker did not reach barrier"
+        );
         thread::sleep(Duration::from_millis(5));
     }
 }
@@ -278,9 +281,8 @@ fn recovery_crash_worker() {
     let Some(root) = std::env::var_os("HEPTA_ARTIFACT_RECOVERY_CRASH_ROOT") else {
         return;
     };
-    let mut service =
-        LearningArtifactOwnerService::open(config(PathBuf::from(root).join("store")))
-            .fixture("recovery worker service");
+    let mut service = LearningArtifactOwnerService::open(config(PathBuf::from(root).join("store")))
+        .fixture("recovery worker service");
     let (request, _) = request_and_registry(&service);
     let _ = service.publish(request);
     panic!("recovery crash worker crossed deterministic crash cut");
@@ -292,9 +294,11 @@ fn withdrawal_crash_worker() {
         return;
     };
     let root = PathBuf::from(root);
-    let mut service =
-        LearningArtifactOwnerService::open_durable(config_with_frontier(root.join("store"), frontier(0)))
-            .fixture("withdrawal worker service");
+    let mut service = LearningArtifactOwnerService::open_durable(config_with_frontier(
+        root.join("store"),
+        frontier(0),
+    ))
+    .fixture("withdrawal worker service");
     let _ = service.install_withdrawal_frontier(frontier(1));
     panic!("withdrawal crash worker crossed deterministic crash cut");
 }
@@ -420,12 +424,15 @@ fn sigkill_after_withdrawal_floor_sync_never_reopens_stale_frontier() {
     assert!(!child.0.wait().fixture("reap withdrawal worker").success());
 
     assert!(
-        LearningArtifactOwnerService::open(config_with_frontier(store.clone(), frontier(0))).is_err(),
+        LearningArtifactOwnerService::open(config_with_frontier(store.clone(), frontier(0)))
+            .is_err(),
         "a stale independently supplied frontier cannot erase a synced withdrawal floor"
     );
-    let reopened =
-        LearningArtifactOwnerService::open(config_with_frontier(store, frontier(1)))
-            .fixture("reopen exact durable withdrawal frontier");
-    assert_eq!(reopened.withdrawal_registry().head_digest(), frontier(1).head_digest());
+    let reopened = LearningArtifactOwnerService::open(config_with_frontier(store, frontier(1)))
+        .fixture("reopen exact durable withdrawal frontier");
+    assert_eq!(
+        reopened.withdrawal_registry().head_digest(),
+        frontier(1).head_digest()
+    );
     assert!(reopened.withdrawal_frontier_is_durable());
 }

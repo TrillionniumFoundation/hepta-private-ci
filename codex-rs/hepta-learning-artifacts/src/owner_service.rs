@@ -682,7 +682,11 @@ fn test_process_crash_barrier(stage: &str) {
     use std::io::Write as _;
     use std::time::Duration;
 
-    if std::env::var("HEPTA_ARTIFACT_SERVICE_CRASH_CUT").ok().as_deref() != Some(stage) {
+    if std::env::var("HEPTA_ARTIFACT_SERVICE_CRASH_CUT")
+        .ok()
+        .as_deref()
+        != Some(stage)
+    {
         return;
     }
     let marker = std::env::var_os("HEPTA_ARTIFACT_SERVICE_CRASH_MARKER")
