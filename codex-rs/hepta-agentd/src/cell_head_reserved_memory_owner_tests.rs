@@ -382,3 +382,144 @@ async fn busy_then_poisoned_original_writer_both_refuse_without_fallback() -> Te
     ));
     Ok(())
 }
+
+#[tokio::test]
+async fn actual_original_ledger_correction_after_preview_rejects_reentry() -> TestResult {
+    let root = tempfile::tempdir()?;
+    let setup = Setup::new(root.path()).await?;
+    let learner = setup.sources.learner(&setup.n)?;
+    let request = setup.n.request(&learner)?;
+    let mut prepared = preview(&setup, root.path(), &learner, &request).await?;
+    let mut corrected = setup.outcome.clone();
+    corrected.outcome = ledger::outcome(
+        "corrected-result",
+        "corrected-id",
+        Some("reserved-result-id"),
+        180,
+    );
+    setup.learning.with_writer(|writer| {
+        let evidence = ledger::sign(
+            writer.verifier(),
+            "observer",
+            LearningEvidenceRoleV1::Observer,
+            &reserved_outcome_signing_payload_v3(&corrected)?,
+        );
+        writer.append_reserved_outcome_v3(
+            writer.snapshot()?.head_digest,
+            corrected,
+            &evidence,
+            /*now*/ 50,
+        )
+    })??;
+    let groups = setup.groups();
+    let owners = setup.memory.owners();
+    let result = with_policy_owned_cell_head_reserved_memory_replay_v1(
+        &setup.host,
+        &setup.learning,
+        setup.request(&groups, &owners),
+        |_| -> Result<(), E> {
+            panic!("current original Ledger correction was replaced by preview cache")
+        },
+    )
+    .await?;
+    result.source_postcheck?;
+    assert!(matches!(
+        result.outcome,
+        Err(CellHeadReservedMemoryOwnerErrorV1::Training(
+            E::SourceUseDenied
+        ))
+    ));
+    assert_eq!(
+        prepared.journal.readback(&request)?,
+        CellHeadSourceSetTrainingStatusV1::Empty
+    );
+    assert!(learner.attempt_receipt().is_none());
+    Ok(())
+}
+
+#[tokio::test]
+async fn cancellation_during_memory_acquisition_holds_no_ledger_guard_or_callback() -> TestResult {
+    let root = tempfile::tempdir()?;
+    let setup = Setup::new(root.path()).await?;
+    let blocker = setup.memory.probe_pools[0]
+        .begin_with("BEGIN IMMEDIATE")
+        .await?;
+    let called = AtomicUsize::new(0);
+    let groups = setup.groups();
+    let owners = setup.memory.owners();
+    let mut pending = Box::pin(with_policy_owned_cell_head_reserved_memory_replay_v1(
+        &setup.host,
+        &setup.learning,
+        setup.request(&groups, &owners),
+        |_| {
+            called.fetch_add(1, Ordering::SeqCst);
+            Ok(())
+        },
+    ));
+    tokio::select! {
+        _ = &mut pending => panic!("held original SQLite writer must prevent entry"),
+        _ = tokio::time::sleep(Duration::from_millis(40)) => {}
+    }
+    setup.learning.try_with_writer(|_| ())?;
+    drop(pending);
+    blocker.rollback().await?;
+    assert_eq!(called.load(Ordering::SeqCst), 0);
+    let fresh = with_policy_owned_cell_head_reserved_memory_replay_v1(
+        &setup.host,
+        &setup.learning,
+        setup.request(&groups, &owners),
+        |entry| Ok(entry.source_grants().len()),
+    )
+    .await?;
+    fresh.source_postcheck?;
+    assert_eq!(fresh.outcome?, 4);
+    Ok(())
+}
+
+#[tokio::test]
+async fn expired_source_postcheck_preserves_actual_durable_completion() -> TestResult {
+    let root = tempfile::tempdir()?;
+    let setup = Setup::new(root.path()).await?;
+    let mut learner = setup.sources.learner(&setup.n)?;
+    let request = setup.n.request(&learner)?;
+    let mut prepared = preview(&setup, root.path(), &learner, &request).await?;
+    let (_, _, issuer) = authority(root.path())?;
+    issuer.put_lease(
+        lease(crate::cell_head_source_set_model_update_binding_v1(
+            &prepared.preview,
+        )?),
+        /*expected_revision*/ 0,
+    )?;
+    let model = CellHeadSourceSetModelUpdateLeaseV1::new(
+        issuer.verifier(),
+        id(LEASE),
+        /*revision*/ 1,
+    )?;
+    let groups = setup.groups();
+    let owners = setup.memory.owners();
+    let result = with_policy_owned_cell_head_reserved_memory_replay_v1(
+        &setup.host,
+        &setup.learning,
+        setup.request(&groups, &owners),
+        |entry| {
+            let mut authorization = entry.authorization(&model);
+            let completed = prepared
+                .journal
+                .admit(&mut learner, &request, &setup.n.binding, &mut authorization)?
+                .run()?;
+            // Exhaust the SAME committed budget after durable completion, never
+            // substitute a smaller request budget between preview and admission.
+            std::thread::sleep(Duration::from_micros(budget().maximum_elapsed_micros));
+            Ok(completed)
+        },
+    )
+    .await?;
+    assert!(result.source_postcheck.is_err());
+    let completed = result.outcome?;
+    assert_eq!(learner.attempt_receipt(), Some(&completed.attempt));
+    assert!(matches!(
+        prepared.journal.readback(&request)?,
+        CellHeadSourceSetTrainingStatusV1::Completed { .. }
+    ));
+    Ok(())
+}
