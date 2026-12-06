@@ -10,6 +10,7 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::io::Read as _;
 use std::io::Write as _;
+use std::os::fd::OwnedFd;
 use std::os::unix::fs::FileTypeExt as _;
 use std::os::unix::net::UnixStream;
 use std::path::Component;
@@ -23,6 +24,10 @@ use ed25519_dalek::VerifyingKey;
 use serde::Deserialize;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
+use socket2::Domain;
+use socket2::SockAddr;
+use socket2::Socket;
+use socket2::Type;
 
 use crate::cell_split_cns_runtime_port::CELL_SPLIT_SIGNED_CONTROL_HIGHWATER_SCHEMA_V1;
 use crate::cell_split_cns_runtime_port::CellSplitIndependentControlObserverV1;
@@ -177,8 +182,13 @@ impl CellSplitControlHighwaterUnixPortV1 {
             return Err("independent Control high-water endpoint is not a Unix socket".into());
         }
         let started = Instant::now();
-        let mut stream =
-            UnixStream::connect(&self.socket_path).map_err(|error| error.to_string())?;
+        let address = SockAddr::unix(&self.socket_path).map_err(|error| error.to_string())?;
+        let socket = Socket::new(Domain::UNIX, Type::STREAM, /*protocol*/ None)
+            .map_err(|error| error.to_string())?;
+        socket
+            .connect_timeout(&address, remaining(started, self.timeout)?)
+            .map_err(|error| error.to_string())?;
+        let mut stream = UnixStream::from(OwnedFd::from(socket));
         let request = CellSplitControlHighwaterRpcRequestV1 {
             schema: CELL_SPLIT_CONTROL_HIGHWATER_RPC_SCHEMA_V1.to_owned(),
             method: READ_METHOD.to_owned(),
