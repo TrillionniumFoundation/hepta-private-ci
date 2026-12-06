@@ -2633,3 +2633,6 @@ fn v2_validation_rejects_wrong_schema() -> TestResult {
     );
     Ok(())
 }
+
+#[path = "sync_mutation_v2/quarantine_schema_tests.rs"]
+mod quarantine_schema_tests;

@@ -9,6 +9,7 @@
 mod claim;
 mod dispatch;
 mod model;
+mod quarantine;
 mod rand;
 mod store;
 
@@ -56,6 +57,7 @@ pub use model::RoomBinding;
 pub use model::RoomBindingDraft;
 pub use model::RoomThreadBinding;
 pub use model::RoomThreadBindingDraft;
+pub use quarantine::MatrixRedactionQuarantine;
 pub use store::MatrixDurableError;
 pub use store::MatrixDurableStore;
 pub use store::MatrixRecoveryDisposition;
