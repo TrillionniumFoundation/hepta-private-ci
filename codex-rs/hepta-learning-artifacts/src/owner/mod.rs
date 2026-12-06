@@ -8,6 +8,7 @@
 //! `OwnerDurableStoreV1` instead of being reopened ad hoc by the transport.
 
 mod bootstrap;
+mod capability_store;
 mod capability_validation;
 mod clock;
 mod command_error;
@@ -27,6 +28,9 @@ pub use bootstrap::ArtifactOwnerBootstrapConfigV1;
 pub use bootstrap::ArtifactOwnerBootstrapV1;
 pub use bootstrap::ArtifactOwnerConfigError;
 pub use bootstrap::ArtifactOwnerRuntimeConfigV1;
+pub use capability_store::CapabilityOwnerDurableStoreV1;
+pub use capability_store::OwnerCapabilityStoreProfileV1;
+pub use capability_store::owner_capability_store_profile_v1;
 pub use capability_validation::ArtifactOwnerActionV1;
 pub use capability_validation::ArtifactOwnerCapabilityError;
 pub use capability_validation::ArtifactOwnerClientGrantV1;
