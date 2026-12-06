@@ -734,16 +734,23 @@ impl RemoteAppServerClient {
                                         }
                                     }
                                     Ok(JSONRPCMessage::Notification(notification)) => {
-                                        if let Some(event) =
-                                            app_server_event_from_notification(notification)
-                                            && let Err(err) = deliver_event(
-                                                &event_tx,
-                                                event,
-                                            )
-                                            {
-                                                warn!(%err, "failed to deliver remote app-server event");
+                                        match app_server_event_from_notification(notification) {
+                                            Ok(Some(event)) => {
+                                                if let Err(err) = deliver_event(&event_tx, event) {
+                                                    warn!(%err, "failed to deliver remote app-server event");
+                                                    break;
+                                                }
+                                            }
+                                            Ok(None) => {}
+                                            Err(err) => {
+                                                let message = err.to_string();
+                                                let _ = deliver_event(&event_tx, AppServerEvent::Disconnected { message: message.clone() });
+                                                worker_exit_error = Some((err.kind(), message));
+                                                // A known lifecycle gap invalidates this connection.
+                                                // Do not continue to a later apparently valid terminal.
                                                 break;
                                             }
+                                        }
                                     }
                                     Ok(JSONRPCMessage::Request(request)) => {
                                         let request_id = request.id.clone();
@@ -936,7 +943,7 @@ impl RemoteAppServerClient {
     {
         self.request_typed_observed_response(request)
             .await
-            .map(|observed| observed.into_response())
+            .map(RemoteAppServerObservedResponse::into_response)
     }
 
     pub async fn request_typed_observed_response<T>(
@@ -1329,7 +1336,7 @@ where
                             )));
                         }
                         JSONRPCMessage::Notification(notification) => {
-                            if let Some(event) = app_server_event_from_notification(notification) {
+                            if let Some(event) = app_server_event_from_notification(notification)? {
                                 pending_events.push(event);
                             }
                         }
@@ -1415,10 +1422,27 @@ where
     Ok((pending_events, server_version, codex_home))
 }
 
-fn app_server_event_from_notification(notification: JSONRPCNotification) -> Option<AppServerEvent> {
+fn app_server_event_from_notification(
+    notification: JSONRPCNotification,
+) -> IoResult<Option<AppServerEvent>> {
+    let critical_method = match notification.method.as_str() {
+        "turn/started" => Some("turn/started"),
+        "item/started" => Some("item/started"),
+        "item/completed" => Some("item/completed"),
+        "turn/completed" => Some("turn/completed"),
+        _ => None,
+    };
     match ServerNotification::try_from(notification) {
-        Ok(notification) => Some(AppServerEvent::ServerNotification(Box::new(notification))),
-        Err(_) => None,
+        Ok(notification) => Ok(Some(AppServerEvent::ServerNotification(Box::new(
+            notification,
+        )))),
+        Err(_) => match critical_method {
+            Some(method) => Err(IoError::new(
+                ErrorKind::InvalidData,
+                format!("malformed critical App Server lifecycle notification: {method}"),
+            )),
+            None => Ok(None),
+        },
     }
 }
 
@@ -1506,6 +1530,49 @@ fn websocket_close_error_is_already_closed(err: &TungsteniteError) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn malformed_critical_lifecycle_payloads_fail_without_disclosing_payload() {
+        for method in [
+            "turn/started",
+            "item/started",
+            "item/completed",
+            "turn/completed",
+        ] {
+            let error = app_server_event_from_notification(JSONRPCNotification {
+                method: method.to_string(),
+                params: Some(serde_json::json!({"secret":"private-payload-marker"})),
+            })
+            .unwrap_err();
+            assert_eq!(error.kind(), ErrorKind::InvalidData);
+            assert_eq!(
+                error.to_string(),
+                format!("malformed critical App Server lifecycle notification: {method}")
+            );
+            assert!(!error.to_string().contains("private-payload-marker"));
+        }
+        let invalid_phase = JSONRPCNotification {
+            method: "item/completed".into(),
+            params: Some(serde_json::json!({
+                "threadId":"thread-a", "turnId":"turn-a", "completedAtMs":2,
+                "item":{"type":"agentMessage", "id":"message-a", "text":"private-payload-marker", "phase":"future_unknown_phase"}
+            })),
+        };
+        assert_eq!(
+            app_server_event_from_notification(invalid_phase)
+                .unwrap_err()
+                .kind(),
+            ErrorKind::InvalidData
+        );
+        assert!(
+            app_server_event_from_notification(JSONRPCNotification {
+                method: "future/unknownNotification".into(),
+                params: Some(serde_json::json!({"secret":"private-payload-marker"}))
+            })
+            .unwrap()
+            .is_none()
+        );
+    }
 
     #[tokio::test]
     async fn shutdown_tolerates_worker_exit_after_command_is_queued() {
