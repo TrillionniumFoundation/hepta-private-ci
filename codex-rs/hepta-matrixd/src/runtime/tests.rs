@@ -708,3 +708,6 @@ mod recovery_tests;
 
 #[path = "recovery_clock_tests.rs"]
 mod recovery_clock_tests;
+
+#[path = "turn_observation_tests.rs"]
+mod turn_observation_tests;
