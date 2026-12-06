@@ -23,6 +23,7 @@ pub(super) struct NativeCliOptions {
     pub maximum_in_flight: usize,
     pub context_query: Option<String>,
     pub final_use_authority_config: PathBuf,
+    pub observed_turn_output: Option<PathBuf>,
     pub intelligence: Option<IntelligenceCliOptions>,
     pub timeout_ms: u64,
 }
@@ -45,6 +46,7 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
     let mut maximum_in_flight = None;
     let mut context_query = None;
     let mut final_use_authority_config = None;
+    let mut observed_turn_output = None;
     let mut intelligence_run_id = None;
     let mut intelligence_revision = None;
     let mut intelligence_context_digest = None;
@@ -70,6 +72,11 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
             "--context-query" => context_query = Some(value),
             "--final-use-authority-config" => {
                 final_use_authority_config = Some(PathBuf::from(value));
+            }
+            "--observed-turn-output" => {
+                if observed_turn_output.replace(PathBuf::from(value)).is_some() {
+                    return Err("--observed-turn-output must be supplied at most once".into());
+                }
             }
             "--intelligence-run-id" => intelligence_run_id = Some(value),
             "--intelligence-revision" => intelligence_revision = Some(value.parse()?),
@@ -109,6 +116,12 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
     if !journal.is_absolute() {
         return Err("--journal must be absolute".into());
     }
+    if observed_turn_output
+        .as_ref()
+        .is_some_and(|path| !path.is_absolute())
+    {
+        return Err("--observed-turn-output must be absolute".into());
+    }
     Ok(Invocation::Run(Box::new(NativeCliOptions {
         agentd_socket: socket.ok_or("--agentd-socket is required")?,
         agent_id: agent_id.ok_or("--agent-id is required")?,
@@ -120,6 +133,7 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
         context_query,
         final_use_authority_config: final_use_authority_config
             .ok_or("--final-use-authority-config is required")?,
+        observed_turn_output,
         intelligence,
         timeout_ms,
     })))
