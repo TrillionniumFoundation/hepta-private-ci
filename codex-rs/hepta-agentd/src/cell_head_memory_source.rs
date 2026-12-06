@@ -37,6 +37,12 @@ use std::collections::BTreeSet;
 mod binding;
 pub use binding::CellHeadMemoryReplayTargetV1;
 
+#[path = "cell_head_reserved_memory_source.rs"]
+mod reserved;
+pub use reserved::CellHeadReservedMemoryGroupV1;
+pub use reserved::CellHeadReservedMemoryRequestV1;
+pub use reserved::with_cell_head_reserved_memory_replay_v1;
+
 /// Descriptive grouping of complete documents from one actual owner. Every
 /// supplied live-entry grant must occur exactly once across these groups.
 /// No part, policy name or declared context alone authorizes the whole payload.
@@ -54,6 +60,7 @@ pub struct CellHeadMemoryReplayEntryV1<'a> {
     actual_rows: &'a CellHeadSourceRowsViewV1,
     grants: Vec<CellHeadSourceGrantBindingV1>,
     authorizations: Vec<(u64, Digest32)>,
+    additional_current: Option<&'a dyn Fn() -> Result<(), E>>,
 }
 
 impl<'sources> CellHeadMemoryReplayEntryV1<'sources> {
@@ -62,7 +69,18 @@ impl<'sources> CellHeadMemoryReplayEntryV1<'sources> {
     }
 
     pub fn check_current(&self) -> Result<(), E> {
-        self.memory.check_current().map_err(|_| E::SourceUseDenied)
+        self.memory
+            .check_current()
+            .map_err(|_| E::SourceUseDenied)?;
+        if let Some(check) = self.additional_current {
+            check()?;
+            // Extra owner verification is synchronous work under this lock.
+            // It must not extend Memory's own live window or elapsed budget.
+            self.memory
+                .check_current()
+                .map_err(|_| E::SourceUseDenied)?;
+        }
+        Ok(())
     }
 
     /// ModelUpdate remains the real, independently issued strict operation.

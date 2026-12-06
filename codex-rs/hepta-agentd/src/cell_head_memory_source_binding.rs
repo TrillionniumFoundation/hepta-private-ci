@@ -230,5 +230,6 @@ pub(super) fn bind<'a>(
         actual_rows,
         grants,
         authorizations,
+        additional_current: None,
     })
 }
