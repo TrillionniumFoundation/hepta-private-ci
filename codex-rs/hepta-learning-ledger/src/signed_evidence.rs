@@ -19,6 +19,28 @@ use crate::verify_independent_roles;
 const MAX_SIGNERS: usize = 64;
 const MAX_PAYLOAD_BYTES: usize = 1_048_576;
 
+/// An immutable root-authenticated distribution's continuing authority window.
+/// Bare host trust has no distribution window; production activation attaches
+/// one only after validating the complete root-signed distribution.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+struct ActivatedTrustWindow {
+    effective_at: u64,
+    expires_at: u64,
+    root_revoked_at: Option<u64>,
+}
+
+impl ActivatedTrustWindow {
+    fn require_current(self, now: u64) -> Result<(), SignedEvidenceError> {
+        if self.root_revoked_at.is_some_and(|at| now >= at) {
+            return Err(SignedEvidenceError::Revoked);
+        }
+        if now < self.effective_at || now > self.expires_at {
+            return Err(SignedEvidenceError::ValidityWindow);
+        }
+        Ok(())
+    }
+}
+
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub enum LearningEvidenceRoleV1 {
     Generator,
@@ -110,6 +132,7 @@ pub struct VerifiedLearningEvidenceV1 {
     issued_at: u64,
     expires_at: u64,
     revoked_at: Option<u64>,
+    activation_window: Option<ActivatedTrustWindow>,
 }
 
 impl VerifiedLearningEvidenceV1 {
@@ -147,6 +170,10 @@ impl VerifiedLearningEvidenceV1 {
         verifier: &LearningEvidenceVerifierV1,
         now: u64,
     ) -> Result<(), SignedEvidenceError> {
+        if let Some(window) = self.activation_window {
+            window.require_current(now)?;
+        }
+        verifier.require_current(now)?;
         let signer = verifier
             .signers
             .get(&self.principal.principal_id)
@@ -186,6 +213,7 @@ pub struct LearningEvidenceVerifierV1 {
     authority_epoch: u64,
     trust_digest: Digest32,
     signers: BTreeMap<StableId, TrustedLearningSignerV1>,
+    activation_window: Option<ActivatedTrustWindow>,
 }
 
 impl LearningEvidenceVerifierV1 {
@@ -259,7 +287,32 @@ impl LearningEvidenceVerifierV1 {
             authority_epoch: trust.authority_epoch,
             trust_digest: Digest32::of_bytes(&bytes),
             signers,
+            activation_window: None,
         })
+    }
+
+    pub(crate) fn with_activated_trust_window(
+        mut self,
+        effective_at: u64,
+        expires_at: u64,
+        root_revoked_at: Option<u64>,
+    ) -> Self {
+        self.activation_window = Some(ActivatedTrustWindow {
+            effective_at,
+            expires_at,
+            root_revoked_at,
+        });
+        self
+    }
+
+    /// Cheap current-time gate for an activated root and distribution. This
+    /// does not replace signature, role, leaf credential or source validation.
+    /// Recheck it after expensive work using the host's current authority time.
+    pub fn require_current(&self, now: u64) -> Result<(), SignedEvidenceError> {
+        if let Some(window) = self.activation_window {
+            window.require_current(now)?;
+        }
+        Ok(())
     }
 
     #[must_use]
@@ -289,6 +342,7 @@ impl LearningEvidenceVerifierV1 {
         payload: &[u8],
         now: u64,
     ) -> Result<VerifiedLearningEvidenceV1, SignedEvidenceError> {
+        self.require_current(now)?;
         if payload.len() > MAX_PAYLOAD_BYTES {
             return Err(SignedEvidenceError::PayloadLimit);
         }
@@ -341,6 +395,7 @@ impl LearningEvidenceVerifierV1 {
             issued_at: evidence.issued_at,
             expires_at: evidence.expires_at,
             revoked_at: signer.revoked_at,
+            activation_window: self.activation_window,
         })
     }
 }
@@ -369,6 +424,9 @@ pub fn verify_signed_actor_separation(
         return Err(SignedEvidenceError::ContextMismatch);
     }
     for evidence in [left, right] {
+        if let Some(window) = evidence.activation_window {
+            window.require_current(now)?;
+        }
         if now < evidence.issued_at || now > evidence.expires_at {
             return Err(SignedEvidenceError::ValidityWindow);
         }
@@ -392,6 +450,9 @@ pub fn verify_verified_role_separation(
         return Err(SignedEvidenceError::ContextMismatch);
     }
     for evidence in [left, right] {
+        if let Some(window) = evidence.activation_window {
+            window.require_current(now)?;
+        }
         if now < evidence.issued_at || now > evidence.expires_at {
             return Err(SignedEvidenceError::ValidityWindow);
         }

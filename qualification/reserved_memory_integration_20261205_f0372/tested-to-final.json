@@ -1,0 +1,18 @@
+{
+  "all_production_files_byte_identical": true,
+  "changes": [
+    {
+      "after_sha256": "62615143cbf55819cc3cad92b73fef4cc2bf944a3500a3a226ce4942261d1315",
+      "before_sha256": "009d5ffc31ce61eb0901accda663f16d7c8314e10bd6257f276aee9fac4074da",
+      "diff": "--- tested/codex-rs/hepta-learning-ledger/src/reserved_outcome_writer_tests.rs\n+++ final/codex-rs/hepta-learning-ledger/src/reserved_outcome_writer_tests.rs\n@@ -140,7 +140,7 @@\n         50,\n     ));\n     let snapshot = must(writer.snapshot());\n-    let replayed = must(LearningLedger::from_snapshot(snapshot.clone()));\n+    let replayed = must(LearningLedger::from_snapshot(snapshot));\n     assert!(\n         !replayed\n             .active_records()\n",
+      "path": "codex-rs/hepta-learning-ledger/src/reserved_outcome_writer_tests.rs"
+    }
+  ],
+  "test_assertions_and_inputs_unchanged": true,
+  "tests_not_rerun_after_fix_fmt_per_AGENTS": true,
+  "unrelated_clippy_edits_restored_to_head": [
+    "codex-rs/hepta-bellman-operator/src/learned.rs",
+    "codex-rs/hepta-agentd/src/cognitive_context.rs",
+    "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs"
+  ]
+}
