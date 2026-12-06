@@ -300,12 +300,14 @@ impl DurableCompactionStoreV1 {
         let updated = sqlx::query(
             "UPDATE compaction_outbox SET state = 'delivered', delivered_at_unix_seconds = ?,
                     claim_token = NULL
-             WHERE owner_id = ? AND event_id = ? AND state = 'claimed' AND claim_token = ?",
+             WHERE owner_id = ? AND event_id = ? AND state = 'claimed' AND claim_token = ?
+               AND attempt_count = ?",
         )
         .bind(to_i64(delivered_at_unix_seconds, "delivery time")?)
         .bind(&self.owner_id)
         .bind(event.event_id.to_string())
         .bind(&event.claim_token)
+        .bind(i64::from(event.attempt_count))
         .execute(&mut *connection)
         .await?;
         if updated.rows_affected() != 1 {

@@ -173,6 +173,50 @@ async fn durable_cas_requires_actual_genesis_and_exact_predecessor()
 }
 
 #[tokio::test]
+async fn reclaimed_outbox_requires_the_exact_attempt_when_a_worker_reuses_its_token()
+-> Result<(), Box<dyn std::error::Error>> {
+    let owner = id("agent:claim-attempt:owner");
+    let fixture = ProductTrustFixture::new(&owner);
+    let temp = TempDir::new()?;
+    let url = database_url(&temp);
+    let coordinator = open_owner(&url, &fixture, first_lease(), NOW).await?;
+    let publication = sealed_publication(
+        &fixture,
+        &["memory:claim-attempt"],
+        1,
+        1,
+        None,
+        "claim-attempt",
+    );
+    coordinator
+        .publish_verified_checkpoint("claim-attempt", &publication, NOW + 500, NOW)
+        .await?;
+    let first = coordinator
+        .claim_next_outbox(NOW, "same-worker")
+        .await?
+        .ok_or("publication outbox missing")?;
+    assert_eq!(coordinator.reconcile_claims(NOW + 1).await?, 1);
+    let second = coordinator
+        .claim_next_outbox(NOW + 1, "same-worker")
+        .await?
+        .ok_or("reconciled outbox missing")?;
+    let mut expected_second = first.clone();
+    expected_second.attempt_count += 1;
+    assert_eq!(second, expected_second);
+
+    // Reusing a worker token must not make its earlier claim current again.
+    assert!(matches!(
+        coordinator.complete_outbox(&first, NOW + 2).await,
+        Err(CompactionCoordinatorErrorV2::Durable(
+            DurableCompactionError::Conflict(_)
+        ))
+    ));
+    coordinator.complete_outbox(&second, NOW + 2).await?;
+    assert_eq!(coordinator.reconcile_claims(NOW + 3).await?, 0);
+    Ok(())
+}
+
+#[tokio::test]
 async fn outbox_and_revocation_writes_reject_replaced_owner()
 -> Result<(), Box<dyn std::error::Error>> {
     let owner = id("agent:replacement:owner");
