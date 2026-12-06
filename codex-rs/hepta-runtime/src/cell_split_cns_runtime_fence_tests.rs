@@ -1,4 +1,3 @@
-
 /// An original CNS commit must be authenticated before any remote high-water
 /// request. The test port has no signer and deliberately cannot produce a
 /// positive proof, so this fixture cannot mint mutation or Observer authority.

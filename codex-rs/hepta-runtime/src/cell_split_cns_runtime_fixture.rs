@@ -360,4 +360,3 @@ fn orphan_control_snapshots(
     child.route_fence += 1;
     (parent, child)
 }
-

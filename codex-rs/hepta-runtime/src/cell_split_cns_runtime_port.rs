@@ -241,7 +241,6 @@ impl<W: CellSplitCnsKernelWitnessV1> CellSplitCnsKernelRuntimePortV1<W> {
         })
     }
 
-
     /// A valid signed route may race a new durable CNS revision even if
     /// the route digest stays the same. Fence original Commit and sequence
     /// both before and after EACH challenge-bound signed route read.
@@ -339,7 +338,6 @@ fn is_typed_cell_split_candidate_v1(candidate: &TopologyCandidateV2) -> bool {
         && candidate.changes.len() == 1
         && candidate.changes[0].operation == TopologyOperationV2::Split
 }
-
 
 fn secure_cns_nonce() -> Result<String, String> {
     // This feature is Unix-only; read the host CSPRNG and never derive

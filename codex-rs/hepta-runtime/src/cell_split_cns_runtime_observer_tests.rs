@@ -80,7 +80,7 @@ fn orphan_control_cns_read_only_rejects_revision_race_inside_signed_route_rpc() 
     // SYNTHETIC historical signed CNS proof: no real Control B/C, cutover,
     // Final-use grant, or independent production signer is exercised here.
     let mut historical = CellSplitCnsRuntimeCommitV1 {
-        idempotency_key: intent.idempotency_key.clone(),
+        idempotency_key: intent.idempotency_key,
         cns_id: binding.cns_id.clone(),
         predecessor_route_digest: binding.predecessor_route_digest.clone(),
         successor_route_digest: binding.successor_route_digest.clone(),
@@ -131,7 +131,7 @@ fn direct_original_cns_receipt_refuses_replay_after_durable_frontier_advance() {
     // A synthetic historically signed record exercises verification ONLY;
     // this fixture never runs a physical cutover or creates Control Commit.
     let mut historical = CellSplitCnsRuntimeCommitV1 {
-        idempotency_key: intent.idempotency_key.clone(),
+        idempotency_key: intent.idempotency_key,
         cns_id: binding.cns_id.clone(),
         predecessor_route_digest: binding.predecessor_route_digest.clone(),
         successor_route_digest: binding.successor_route_digest.clone(),
@@ -174,7 +174,7 @@ fn direct_original_cns_receipt_refuses_replay_after_durable_frontier_advance() {
 fn independent_control_observer_uses_fresh_signed_original_highwater_without_mutation() {
     let runtime_signer = SigningKey::from_bytes(&[42; 32]);
     let (_runtime, plan, _binding, _intent, mut port) =
-        fixture(false, true, runtime_signer.clone(), runtime_signer.clone());
+        fixture(false, true, runtime_signer.clone(), runtime_signer);
     let root = tempfile::tempdir().expect("private Control test directory");
     std::fs::set_permissions(root.path(), std::fs::Permissions::from_mode(0o700))
         .expect("private test Control root");
