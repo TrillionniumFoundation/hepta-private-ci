@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.hcsn-hia.native-bridge-run.v1",
+  "started_at_utc": "2026-12-06T03:19:45.762547+00:00",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "root": "/home/qian-qi/hepta-circuit-hia-bridge-67ad8f",
+  "status": "failed",
+  "source_bundle_sha256": "d60b2280b9dd662d883a15ac54b58b7e65eab719d966d82df054a6d7cae50c66",
+  "Cargo_invoked": false,
+  "automatic_retry": false,
+  "task_head_fits": 0,
+  "shared_owner_files_written": false,
+  "production_enablement": false,
+  "source_to_rlib_provenance_claim": false,
+  "cpu_affinity": [
+    0
+  ],
+  "source_seal": {
+    "path": "/home/qian-qi/hepta-circuit-hia-bridge-67ad8f/materialized_v1/SOURCE_SEAL.json",
+    "bytes": 1955,
+    "sha256": "150a55c1b6fbe1c1ff9f5c6e52fe94a30ed58fb29d44de9822959d71e94294b7",
+    "device": 2050,
+    "inode": 57319853,
+    "mtime_ns": 1796527185795061656,
+    "ctime_ns": 1796527185795061656,
+    "mode": 384,
+    "link_count": 1
+  },
+  "error": "ValueError('dependency bytes changed: /home/qian-qi/hepta-reserved-decision-core-native-5362-v1/target-recovered-v1/debug/deps/libcodex_hepta_neuron-d2d4ff0f40205993.rlib')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/hepta-circuit-hia-bridge-67ad8f/run_native.py\", line 158, in main\n    receipt[\"dependencies_before\"] = verified_dependencies(pins)\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/hepta-circuit-hia-bridge-67ad8f/run_native.py\", line 49, in verified_dependencies\n    raise ValueError(f\"dependency bytes changed: {expected['path']}\")\nValueError: dependency bytes changed: /home/qian-qi/hepta-reserved-decision-core-native-5362-v1/target-recovered-v1/debug/deps/libcodex_hepta_neuron-d2d4ff0f40205993.rlib\n",
+  "post_dependency_error": "ValueError('dependency bytes changed: /home/qian-qi/hepta-reserved-decision-core-native-5362-v1/target-recovered-v1/debug/deps/libcodex_hepta_neuron-d2d4ff0f40205993.rlib')",
+  "whole_wall_seconds": 0.32539984211325645,
+  "whole_cpu_seconds": 0.151921262,
+  "peak_children_rss_kib": 0
+}
