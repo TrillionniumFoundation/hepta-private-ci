@@ -1,0 +1,90 @@
+test_declared_generation_cap_is_an_exact_integer (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_declared_generation_cap_is_an_exact_integer) ... 
+  test_declared_generation_cap_is_an_exact_integer (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_declared_generation_cap_is_an_exact_integer) (slot=0, value=True) ... FAIL
+  test_declared_generation_cap_is_an_exact_integer (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_declared_generation_cap_is_an_exact_integer) (slot=0, value=1.0) ... FAIL
+  test_declared_generation_cap_is_an_exact_integer (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_declared_generation_cap_is_an_exact_integer) (slot=1, value=True) ... FAIL
+  test_declared_generation_cap_is_an_exact_integer (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_declared_generation_cap_is_an_exact_integer) (slot=1, value=1.0) ... FAIL
+test_each_slot_rejects_input_beyond_its_cell_cap (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_each_slot_rejects_input_beyond_its_cell_cap) ... 
+  test_each_slot_rejects_input_beyond_its_cell_cap (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_each_slot_rejects_input_beyond_its_cell_cap) (slot=0) ... FAIL
+  test_each_slot_rejects_input_beyond_its_cell_cap (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_each_slot_rejects_input_beyond_its_cell_cap) (slot=1) ... FAIL
+test_each_slot_rejects_repacked_output_beyond_its_cell_cap (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_each_slot_rejects_repacked_output_beyond_its_cell_cap) ... 
+  test_each_slot_rejects_repacked_output_beyond_its_cell_cap (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_each_slot_rejects_repacked_output_beyond_its_cell_cap) (slot=0) ... FAIL
+  test_each_slot_rejects_repacked_output_beyond_its_cell_cap (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_each_slot_rejects_repacked_output_beyond_its_cell_cap) (slot=1) ... FAIL
+test_exact_cell_caps_accept_without_more_provider_calls (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_exact_cell_caps_accept_without_more_provider_calls) ... ok
+test_existing_empty_and_eos_termination_semantics_remain (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_existing_empty_and_eos_termination_semantics_remain) ... ok
+
+======================================================================
+FAIL: test_declared_generation_cap_is_an_exact_integer (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_declared_generation_cap_is_an_exact_integer) (slot=0, value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-67ad8f6cf7d2/cell_audit/producer/scripts/cell_experiments/online_v4/test_circuit_cell_limits.py", line 124, in test_declared_generation_cap_is_an_exact_integer
+    with self.subTest(slot=slot, value=value), self.assertRaisesRegex(
+                                               ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_declared_generation_cap_is_an_exact_integer (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_declared_generation_cap_is_an_exact_integer) (slot=0, value=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-67ad8f6cf7d2/cell_audit/producer/scripts/cell_experiments/online_v4/test_circuit_cell_limits.py", line 124, in test_declared_generation_cap_is_an_exact_integer
+    with self.subTest(slot=slot, value=value), self.assertRaisesRegex(
+                                               ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_declared_generation_cap_is_an_exact_integer (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_declared_generation_cap_is_an_exact_integer) (slot=1, value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-67ad8f6cf7d2/cell_audit/producer/scripts/cell_experiments/online_v4/test_circuit_cell_limits.py", line 124, in test_declared_generation_cap_is_an_exact_integer
+    with self.subTest(slot=slot, value=value), self.assertRaisesRegex(
+                                               ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_declared_generation_cap_is_an_exact_integer (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_declared_generation_cap_is_an_exact_integer) (slot=1, value=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-67ad8f6cf7d2/cell_audit/producer/scripts/cell_experiments/online_v4/test_circuit_cell_limits.py", line 124, in test_declared_generation_cap_is_an_exact_integer
+    with self.subTest(slot=slot, value=value), self.assertRaisesRegex(
+                                               ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_each_slot_rejects_input_beyond_its_cell_cap (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_each_slot_rejects_input_beyond_its_cell_cap) (slot=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-67ad8f6cf7d2/cell_audit/producer/scripts/cell_experiments/online_v4/test_circuit_cell_limits.py", line 91, in test_each_slot_rejects_input_beyond_its_cell_cap
+    with self.assertRaisesRegex(ValueError, "retained Cell input token cap"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_each_slot_rejects_input_beyond_its_cell_cap (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_each_slot_rejects_input_beyond_its_cell_cap) (slot=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-67ad8f6cf7d2/cell_audit/producer/scripts/cell_experiments/online_v4/test_circuit_cell_limits.py", line 91, in test_each_slot_rejects_input_beyond_its_cell_cap
+    with self.assertRaisesRegex(ValueError, "retained Cell input token cap"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_each_slot_rejects_repacked_output_beyond_its_cell_cap (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_each_slot_rejects_repacked_output_beyond_its_cell_cap) (slot=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-67ad8f6cf7d2/cell_audit/producer/scripts/cell_experiments/online_v4/test_circuit_cell_limits.py", line 112, in test_each_slot_rejects_repacked_output_beyond_its_cell_cap
+    with self.subTest(slot=slot), self.assertRaisesRegex(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_each_slot_rejects_repacked_output_beyond_its_cell_cap (cell_experiments.online_v4.test_circuit_cell_limits.CircuitCellLimitTests.test_each_slot_rejects_repacked_output_beyond_its_cell_cap) (slot=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta-audit-67ad8f6cf7d2/cell_audit/producer/scripts/cell_experiments/online_v4/test_circuit_cell_limits.py", line 112, in test_each_slot_rejects_repacked_output_beyond_its_cell_cap
+    with self.subTest(slot=slot), self.assertRaisesRegex(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.117s
+
+FAILED (failures=8)
