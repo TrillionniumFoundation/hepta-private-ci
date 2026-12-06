@@ -39,8 +39,9 @@ fn complete_pre_ack_matrix() -> DurabilityQualificationReportV1 {
         cases: DurabilityBoundaryV1::ALL
             .into_iter()
             .flat_map(|boundary| {
-                DurabilityFaultV1::ALL.into_iter().map(move |fault| {
-                    DurabilityCaseEvidenceV1 {
+                DurabilityFaultV1::ALL
+                    .into_iter()
+                    .map(move |fault| DurabilityCaseEvidenceV1 {
                         boundary,
                         fault,
                         observation: if matches!(
@@ -58,8 +59,7 @@ fn complete_pre_ack_matrix() -> DurabilityQualificationReportV1 {
                         retained_log_digest: digest("synthetic retained log"),
                         acknowledgement_returned_before_fault: false,
                         independently_observed: fault.requires_external_host_control(),
-                    }
-                })
+                    })
             })
             .collect(),
         independent_operator_digest: digest("synthetic operator"),
@@ -108,7 +108,11 @@ fn complete_pre_ack_matrix_does_not_classify_as_physical_durability() {
 fn every_physical_fault_needs_its_own_post_ack_recovery() {
     for missing_fault in PHYSICAL_FAULTS {
         let mut report = supplied_post_ack_recovery_matrix();
-        let case = case_mut(&mut report, DurabilityBoundaryV1::RestartReopen, missing_fault);
+        let case = case_mut(
+            &mut report,
+            DurabilityBoundaryV1::RestartReopen,
+            missing_fault,
+        );
         case.acknowledgement_returned_before_fault = false;
         case.observation = DurabilityObservationV1::RecoveryRequired;
         assert_eq!(report.validate_complete(), Ok(()));
@@ -190,7 +194,8 @@ fn rollback_rejection_remains_independent_of_physical_recovery() {
     for case in &mut report.cases {
         if matches!(
             case.fault,
-            DurabilityFaultV1::OldDirectorySnapshotRestore | DurabilityFaultV1::OldSingleFileRestore
+            DurabilityFaultV1::OldDirectorySnapshotRestore
+                | DurabilityFaultV1::OldSingleFileRestore
         ) {
             case.acknowledgement_returned_before_fault = true;
             assert_eq!(case.observation, DurabilityObservationV1::RollbackRejected);

@@ -228,8 +228,7 @@ impl DurabilityQualificationReportV1 {
             {
                 return false;
             }
-            if !physical_faults.contains(&case.fault)
-                || !case.acknowledgement_returned_before_fault
+            if !physical_faults.contains(&case.fault) || !case.acknowledgement_returned_before_fault
             {
                 continue;
             }
