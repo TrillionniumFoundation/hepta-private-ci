@@ -110,6 +110,16 @@ mod observer_transport;
 pub use observer_transport::UnixNativeObserverConfigV1;
 pub use observer_transport::UnixNativeTerminalObserverV1;
 
+#[cfg(unix)]
+#[path = "native_terminal_observer_server.rs"]
+mod observer_server;
+#[cfg(unix)]
+pub use observer_server::NativeObservedOutcomeAuthorityV1;
+#[cfg(unix)]
+pub use observer_server::NativeObserverAttemptStorageV1;
+#[cfg(unix)]
+pub use observer_server::UnixNativeTerminalObserverServerV1;
+
 #[path = "native_terminal_durable_learning.rs"]
 mod durable_learning;
 pub use durable_learning::NativeDurableCaptureV1;
