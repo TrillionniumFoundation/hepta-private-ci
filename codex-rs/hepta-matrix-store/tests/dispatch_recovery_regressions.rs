@@ -427,12 +427,22 @@ async fn dispatch_intent_without_entered_use_proof_cannot_guard_transport_entry(
     let claim = fenced(&store).await?;
     dispatch_intent(&store, &claim).await?;
     assert!(matches!(
-        store.guard_outbox_transport_entry(&claim, /*recorded_at_ms*/ 14).await,
+        store
+            .guard_outbox_transport_entry(&claim, /*recorded_at_ms*/ 14)
+            .await,
         Err(MatrixDurableError::Conflict)
     ));
     // Refusing the entry reservation neither consumes nor extends the lease.
-    store.release_outbox_claim_canceled(&claim, /*recorded_at_ms*/ 15).await?;
-    assert_eq!(store.claim_outbox_fenced(/*now_ms*/ 16, /*lease_ms*/ 100, /*limit*/ 1).await?.len(), 1);
+    store
+        .release_outbox_claim_canceled(&claim, /*recorded_at_ms*/ 15)
+        .await?;
+    assert_eq!(
+        store
+            .claim_outbox_fenced(/*now_ms*/ 16, /*lease_ms*/ 100, /*limit*/ 1)
+            .await?
+            .len(),
+        1
+    );
     store.close().await;
     Ok(())
 }

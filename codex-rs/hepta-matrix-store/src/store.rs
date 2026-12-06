@@ -829,8 +829,12 @@ impl MatrixDurableStore {
             None => {
                 if let Some(raw) = raw_inbox_by_event_tx(&mut transaction, event_id).await? {
                     crate::quarantine::require_scope_live_tx(
-                        &mut transaction, &raw.room_id, raw.binding_revision, raw.generation,
-                    ).await?;
+                        &mut transaction,
+                        &raw.room_id,
+                        raw.binding_revision,
+                        raw.generation,
+                    )
+                    .await?;
                 }
                 return Err(MatrixDurableError::Conflict);
             }
@@ -1124,8 +1128,12 @@ impl MatrixDurableStore {
             return Ok(existing);
         }
         crate::quarantine::require_scope_live_tx(
-            &mut transaction, &existing.room_id, existing.binding_revision, existing.generation,
-        ).await?;
+            &mut transaction,
+            &existing.room_id,
+            existing.binding_revision,
+            existing.generation,
+        )
+        .await?;
         if existing.state != InboxDispatchState::Admitted
             || completed_at_ms < existing.updated_at_ms
         {
@@ -1292,8 +1300,12 @@ impl MatrixDurableStore {
             return Err(MatrixDurableError::Conflict);
         }
         crate::quarantine::require_scope_live_tx(
-            &mut transaction, &draft.room_id, draft.binding_revision, draft.generation,
-        ).await?;
+            &mut transaction,
+            &draft.room_id,
+            draft.binding_revision,
+            draft.generation,
+        )
+        .await?;
         if sync_v2_tombstone::is_room_tombstoned_tx(
             &mut transaction,
             &draft.room_id,

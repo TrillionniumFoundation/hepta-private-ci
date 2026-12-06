@@ -29,12 +29,14 @@ impl MatrixDurableStore {
         claim: &MatrixFencedOutboxClaim,
         recorded_at_ms: u64,
     ) -> Result<MatrixOutboxEntryGuard, MatrixDurableError> {
-        let mut transaction = self.sqlite_pool().begin_with("BEGIN IMMEDIATE")
-            .await.map_err(unavailable)?;
+        let mut transaction = self
+            .sqlite_pool()
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(unavailable)?;
         let identity = claim.identity();
-        let active = require_live_active_claim_tx(
-            &mut transaction, &identity, recorded_at_ms,
-        ).await?;
+        let active =
+            require_live_active_claim_tx(&mut transaction, &identity, recorded_at_ms).await?;
         if active.phase != "dispatching" {
             return Err(MatrixDurableError::Conflict);
         }
@@ -47,10 +49,14 @@ impl MatrixDurableStore {
         .bind(to_i64(identity.attempt)?)
         .bind(to_i64(identity.lease_epoch)?)
         .bind(identity.token_sha256)
-        .fetch_one(&mut *transaction).await.map_err(unavailable)?;
+        .fetch_one(&mut *transaction)
+        .await
+        .map_err(unavailable)?;
         if !entered {
             return Err(MatrixDurableError::Conflict);
         }
-        Ok(MatrixOutboxEntryGuard { _transaction: transaction })
+        Ok(MatrixOutboxEntryGuard {
+            _transaction: transaction,
+        })
     }
 }

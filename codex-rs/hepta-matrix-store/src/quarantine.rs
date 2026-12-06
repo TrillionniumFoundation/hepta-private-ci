@@ -162,7 +162,10 @@ pub(crate) async fn verify_storage(pool: &SqlitePool) -> Result<(), MatrixDurabl
            OR dispatch.room_id != quarantine.room_id
            OR dispatch.binding_revision != quarantine.binding_revision
            OR dispatch.generation != quarantine.generation",
-    ).fetch_one(pool).await.map_err(unavailable)?;
+    )
+    .fetch_one(pool)
+    .await
+    .map_err(unavailable)?;
     if invalid != 0 {
         return Err(MatrixDurableError::Corrupt);
     }
