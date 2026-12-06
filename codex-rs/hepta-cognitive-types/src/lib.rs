@@ -11,6 +11,7 @@ pub mod hnmf;
 pub mod hnmf_learning;
 pub mod lane_c;
 pub mod wire;
+pub mod write_receipt;
 
 use std::collections::BTreeSet;
 use std::error::Error as StdError;
