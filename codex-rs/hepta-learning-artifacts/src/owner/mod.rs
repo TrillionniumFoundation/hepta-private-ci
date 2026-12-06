@@ -20,6 +20,8 @@ mod recovery;
 mod registry_commands;
 mod service_authority;
 mod transaction;
+mod typed_host_capability;
+mod typed_host_requests;
 
 pub use bootstrap::ArtifactOwnerBootstrapConfigV1;
 pub use bootstrap::ArtifactOwnerBootstrapV1;
@@ -68,3 +70,22 @@ pub use transaction::OwnerStoredResultV1;
 pub(crate) use reconciliation::require_restore_complete;
 #[cfg(test)]
 pub(crate) use reconciliation::restore_owner_root_with_test_boundary;
+
+pub use typed_host_capability::LearningArtifactHostAccessError;
+pub use typed_host_capability::LearningArtifactHostAccessPolicyV1;
+pub use typed_host_capability::LearningArtifactHostActionV1;
+pub use typed_host_capability::SignedLearningArtifactHostCommandV1;
+pub use typed_host_capability::TrustedLearningArtifactHostPrincipalV1;
+pub use typed_host_capability::VerifiedLearningArtifactHostCommandV1;
+pub use typed_host_requests::LEARNING_ARTIFACT_HOST_SCHEMA_VERSION_V1;
+pub use typed_host_requests::LearningArtifactBackupManifestV1;
+pub use typed_host_requests::LearningArtifactBackupRequestV1;
+pub use typed_host_requests::LearningArtifactHostSchemaMigrationRequestV1;
+pub use typed_host_requests::LearningArtifactShutdownRequestV1;
+pub use typed_host_requests::digest_learning_artifact_access_policy_v1;
+pub use typed_host_requests::digest_learning_artifact_backup_request_v1;
+pub use typed_host_requests::digest_learning_artifact_current_view_request_v1;
+pub use typed_host_requests::digest_learning_artifact_publish_request_v1;
+pub use typed_host_requests::digest_learning_artifact_schema_migration_request_v1;
+pub use typed_host_requests::digest_learning_artifact_shutdown_request_v1;
+pub use typed_host_requests::digest_learning_artifact_withdrawal_frontier_v1;
