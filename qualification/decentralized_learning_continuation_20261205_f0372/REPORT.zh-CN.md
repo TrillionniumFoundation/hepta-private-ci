@@ -164,7 +164,9 @@ HIA 适合承载有界计算图、张量与语义类型、表示版本、显式�
 
 实际执行记录为指定 Ledger/Bellman 组 **201 passed**、Agentd 组 **20 passed**，合计 **221 passed**；另有 **2 个既存 ignored 性能 profile**。最终 scoped fix/fmt 均退出 0，生产文件与受测源码逐字节一致；唯一受测后差异是一个测试中的冗余 clone 删除，输入与断言未变。遵循仓库要求，最终 fix/fmt 后没有重跑测试。这不是所有 native/CI gate 已通过的声明。每个唯一 owner/receipt 在每个后续入口仍需重放历史前缀，所选记录数上限不能替代总历史成本限制。
 
-新增 owner 组合 API 当前由 native tests/support 调用；实际 daemon/worker 接线、生产 ModelUpdate owner 与受保护 frontier、精确 Memory grant 签发、真实轨迹到 typed rows 的规则仍分别开放。现有其他操作的权限不能替代新训练操作。Ledger 的同步 owner guard 与 Memory 的异步调用还需要一致的锁顺序，不能通过克隆 owner 或扩大已有权限拼接。
+随后R7的单原始owner组合也已实现并发布为独立的[PR #8052][owner]：先核对配置中的agent/generation与Arc身份，再等待真实Memory排他，进入同步consumer后对同一原Ledger执行try_with_writer，分别拒绝busy与poison，不跨await持Ledger guard。preview与admit使用同一原journal，ModelUpdate签发留在锁外，重新进入后重做当前性检查。其独立原生执行15/15通过（6条新增、9条既有，262条范围外skip，0 retry），最终源码与受测源码一致；这组执行数不能与前述221简单相加当作不重复测试总量。[原始日志、源码映射与限制](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8f3ad9ed419dd9017fdf13c117a752649bfd8ead/qualification/reserved_memory_owner_20261206_f0372/README.zh-CN.md)
+
+单Ledger的库级组合和锁顺序已经得到上述验证，实际daemon生命周期/队列接线、多Ledger调度、生产ModelUpdate owner与受保护frontier、精确Memory grant签发、真实轨迹到typed rows的规则仍分别开放。现有其他操作的权限不能替代新训练操作。同步callback仍有不阻塞、不重入owners的调用合同；丢回复测试是实际oneshot投递失败与cold journal恢复，尚非完整daemon传输试验，也没有覆盖rollback await中途取消。R2采集与R3冻结入口正在独立候选中推进，其未完成的组合验证不计入已通过结论。
 
 来源撤回或结果更正能使旧数据在后续读取/准入时失效，不会自动减去既有统计量或移除已写进参数的信息。模型 unlearning 需要独立的依赖传播与重算/downdate 验证。AuthorityClock 是受信 host 时间接口，不证明跨主机同步或抗篡改；消费预算在检查点执行，不抢占正在执行的同步计算。
 
@@ -188,3 +190,4 @@ Chain 的后续原入口实际在构建/测试前因 `HOSTED_CI_ONLY_NO_LOCAL_PR
 [hia-toolchain]: https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/59fbb2fd2535b7ef51d9dffa6107755a430462f5/hia/toolchain.lock.json
 
 [native]: https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8051
+[owner]: https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8052
