@@ -708,7 +708,42 @@ fn expand_unreadable_globs_with_ripgrep(
     // metacharacter. That keeps scans narrow, avoids searching from `/`, and
     // lets one `rg --files` call handle all patterns under the same root.
     let mut patterns_by_search_root: BTreeMap<AbsolutePathBuf, Vec<String>> = BTreeMap::new();
+    let mut expanded_paths = BTreeSet::new();
     for pattern in patterns {
+        // A literal glob is an exact lookup, not a recursive basename search.
+        // Keep ambiguous glob/escape syntax on the existing fail-closed path.
+        if Path::new(pattern).is_absolute()
+            && !pattern.contains(['*', '?', '[', ']', '{', '}', '\\'])
+        {
+            let path = AbsolutePathBuf::from_absolute_path_checked(pattern)?;
+            if path.as_path().parent().is_none() {
+                return Err(CodexErr::Fatal(format!(
+                    "unreadable glob `{pattern}` cannot mask the filesystem root"
+                )));
+            }
+            // Missing targets must not turn a deny entry into an empty match.
+            // Supporting those requires the explicit-path creation policy.
+            fs::metadata(path.as_path()).map_err(|err| {
+                CodexErr::Fatal(format!(
+                    "literal unreadable glob `{pattern}` cannot be resolved safely: {err}"
+                ))
+            })?;
+            if let Some(target) = canonical_target_if_symlinked_path(path.as_path()) {
+                if target.parent().is_none() {
+                    return Err(CodexErr::Fatal(format!(
+                        "unreadable glob `{pattern}` cannot mask the filesystem root"
+                    )));
+                }
+                expanded_paths.insert(AbsolutePathBuf::from_absolute_path_checked(target)?);
+            }
+            expanded_paths.insert(path);
+            if expanded_paths.len() > MAX_UNREADABLE_GLOB_MATCHES {
+                return Err(CodexErr::Fatal(format!(
+                    "unreadable glob expansion for {pattern} matched more than {MAX_UNREADABLE_GLOB_MATCHES} paths"
+                )));
+            }
+            continue;
+        }
         let Some((search_root, glob)) = split_pattern_for_ripgrep(pattern, cwd) else {
             return Err(CodexErr::Fatal(format!(
                 "unreadable glob `{pattern}` cannot be safely expanded; use a pattern with a non-root directory prefix"
@@ -725,7 +760,6 @@ fn expand_unreadable_globs_with_ripgrep(
     // Record both the logical match and any canonical symlink target. The bwrap
     // overlay needs the resolved target to prevent a readable symlink path from
     // bypassing an unreadable glob match.
-    let mut expanded_paths = BTreeSet::new();
     for (search_root, globs) in patterns_by_search_root {
         for path in ripgrep_files(search_root.as_path(), &globs, max_depth)? {
             if let Some(target) = canonical_target_if_symlinked_path(path.as_path()) {
@@ -743,6 +777,10 @@ fn expand_unreadable_globs_with_ripgrep(
 
     Ok(expanded_paths.into_iter().collect())
 }
+
+#[cfg(test)]
+#[path = "bwrap_literal_glob_tests.rs"]
+mod literal_glob_tests;
 
 fn split_pattern_for_ripgrep(pattern: &str, cwd: &Path) -> Option<(AbsolutePathBuf, String)> {
     // Resolve relative patterns once, then split at the first glob
