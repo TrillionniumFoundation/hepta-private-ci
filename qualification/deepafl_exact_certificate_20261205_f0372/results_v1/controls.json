@@ -1,0 +1,89 @@
+{
+  "all_pass": true,
+  "cases": [
+    {
+      "certificate": {
+        "accepted_frozen_accuracy_gate": true,
+        "best_objective_gap_upper": {
+          "denominator": "1",
+          "numerator": "0",
+          "upper_decimal_display": "0"
+        },
+        "best_parameter_squared_upper": {
+          "denominator": "1",
+          "numerator": "0",
+          "upper_decimal_display": "0"
+        },
+        "best_parameter_upper": {
+          "denominator": "1",
+          "numerator": "0",
+          "upper_decimal_display": "0"
+        },
+        "best_relative_parameter_upper": {
+          "denominator": "1",
+          "numerator": "0",
+          "upper_decimal_display": "0"
+        },
+        "gradient_squared": {
+          "denominator": "1",
+          "numerator": "0",
+          "upper_decimal_display": "0"
+        },
+        "preconditioner": {
+          "defect_infinity_norm": {
+            "denominator": "1",
+            "numerator": "1",
+            "upper_decimal_display": "1"
+          },
+          "qualified": false
+        },
+        "strong_convexity_gap_upper": {
+          "denominator": "1",
+          "numerator": "0",
+          "upper_decimal_display": "0"
+        },
+        "strong_convexity_parameter_squared": {
+          "denominator": "1",
+          "numerator": "0",
+          "upper_decimal_display": "0"
+        },
+        "strong_convexity_parameter_upper": {
+          "denominator": "1",
+          "numerator": "0",
+          "upper_decimal_display": "0"
+        }
+      },
+      "name": "zero_preconditioner_q_equals_one",
+      "pass": true
+    },
+    {
+      "name": "nan_candidate",
+      "pass": true,
+      "refusal": "finite nonempty bounded binary64 matrix required"
+    },
+    {
+      "name": "infinite_preconditioner",
+      "pass": true,
+      "refusal": "finite nonempty bounded binary64 matrix required"
+    },
+    {
+      "name": "nonpositive_gamma",
+      "pass": true,
+      "refusal": "positive finite binary64 gamma required"
+    },
+    {
+      "name": "dimension_cap",
+      "pass": true,
+      "refusal": "incompatible or excessive exact-audit dimension"
+    },
+    {
+      "name": "wrong_rows",
+      "pass": true,
+      "refusal": "incompatible or excessive exact-audit dimension"
+    },
+    {
+      "name": "exact_optimum_zero_certificate",
+      "pass": true
+    }
+  ]
+}
