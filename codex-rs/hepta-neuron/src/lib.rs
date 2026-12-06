@@ -17,6 +17,7 @@ use codex_hepta_types::StableId;
 
 mod cell_evidence;
 mod cell_head;
+mod cell_state_migration_receipts;
 mod continuous_time;
 mod data_plane;
 mod deletion;
@@ -54,6 +55,8 @@ pub use cell_head::MAX_CELL_HEAD_INPUT_WIDTH_V1;
 pub use cell_head::MAX_CELL_HEAD_PARAMS_V1;
 pub use cell_head::MAX_CELL_HEAD_Q24_V1;
 pub use cell_head::canonical_cell_head_digest_v1;
+pub use cell_state_migration_receipts::CellStateBatchReceiptV1;
+pub use cell_state_migration_receipts::CellStateCasReceiptV1;
 pub use continuous_time::HcsnClockCheckpointV1;
 pub use continuous_time::HcsnClockIdentityV1;
 pub use continuous_time::HcsnIntegrationV1;
