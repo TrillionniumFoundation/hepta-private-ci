@@ -119,15 +119,27 @@ witness publication may leave durable bytes or a registry generation, but never
 a valid acknowledged publication.
 
 `create_new` protects the final path component from an existence-check race.
-`create_beneath_trusted_root` additionally rejects lexical escape and symlink
-ancestors under a canonical trusted root. Neither API is an `openat2`-style
-directory capability: the host must prevent concurrent hostile replacement of
-trusted ancestors and still owns containing-directory sync, encryption,
-quota/retention, revocation freshness, physical erasure, backup deletion,
-independent witness storage and selection/rollback. File locks fence cooperative
-independently opened handles, not hostile writers or cloned/inherited handles.
-Platform and filesystem-specific creation, locking and power-loss behavior need
-separate target-host qualification.
+On Unix, `create_beneath_trusted_root` opens the supplied root and each relative
+ancestor as a directory with `NOFOLLOW`, then creates the final file exclusively
+through the retained parent descriptor. Before opening the root, Unix creation
+lexically removes redundant separators and current-directory components without
+resolving symlinks. Empty roots and roots containing parent (`..`) components are
+rejected. A symlink used as the root itself is rejected with or without a trailing
+separator or `/.`; those spellings remain accepted for a real directory. The
+writer synchronizes the created file and that same parent
+directory before reporting success. The direct `create(path)` capability does
+not retain a parent descriptor, so its containing-directory sync remains host
+work. Non-Unix contained creation keeps the canonical-path checks and likewise
+does not provide descriptor-relative traversal or parent synchronization.
+
+The host still authenticates root selection and ownership, protects ancestors
+above the supplied root and preserves its intended namespace against hostile
+renames. It owns encryption, quota/retention, revocation freshness, physical
+erasure, backup deletion, independent witness storage and selection/rollback.
+File locks fence cooperative independently opened handles, not hostile writers
+or cloned/inherited handles. Descriptor retention does not make multiple files
+an atomic transaction. Platform and filesystem-specific creation, locking and
+power-loss behavior need separate target-host qualification.
 
 ## Verification and non-claims
 
