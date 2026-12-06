@@ -221,23 +221,26 @@ def qualify(phase: str, output: Path) -> None:
             )
             + "\n"
         )
+        test_args = [
+            "just",
+            "test",
+            "--manifest-path",
+            manifest_arg,
+            "--config-file",
+            str(config),
+            "--locked",
+            "--test-threads",
+            "1",
+            "--success-output",
+            "immediate",
+        ]
+        # The canonical engine is a dependency of this standalone workspace.
         run(
-            [
-                "just",
-                "test",
-                "--manifest-path",
-                manifest_arg,
-                "--config-file",
-                str(config),
-                "--locked",
-                "--test-threads",
-                "1",
-                "--success-output",
-                "immediate",
-            ],
+            test_args + ["-p", "codex-hepta-memory-federation", "--lib"],
             output,
-            "unit-tests",
+            "canonical-v2-lib-tests",
         )
+        run(test_args, output, "unit-tests")
     if phase in {"all", "docs"}:
         # Use Cargo's artifact messages for the current library, never a cached
         # filename glob: missing --extern can falsely satisfy compile_fail.

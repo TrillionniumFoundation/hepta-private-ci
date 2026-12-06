@@ -1,7 +1,13 @@
 """The standalone runner must not weaken applicable nextest settings."""
 
+import json
+import tempfile
 import tomllib
 import unittest
+from pathlib import Path
+from unittest import mock
+
+import qualify_federation_wire as runner
 
 from qualify_federation_wire import project_nextest_config
 
@@ -148,6 +154,69 @@ retries = 3
                 self.assertEqual(
                     project_nextest_config(source, {"present"}), (source, [])
                 )
+
+
+class QualificationSelectionTests(unittest.TestCase):
+    def test_test_phase_runs_canonical_dependency_and_wire_default(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cargo_root = root / "codex-rs"
+            manifest = cargo_root / "hepta-memory-federation-wire/Cargo.toml"
+            manifest.parent.mkdir(parents=True)
+            lint_policy = '[workspace.lints.rust]\nunsafe_code = "deny"\n'
+            manifest.write_text(lint_policy)
+            (cargo_root / "Cargo.toml").write_text(lint_policy)
+            config = cargo_root / ".config/nextest.toml"
+            config.parent.mkdir()
+            config.write_text(
+                CONFIG.replace(
+                    "package(present)", "package(codex-hepta-memory-federation)"
+                )
+            )
+            metadata = {
+                "workspace_root": str(manifest.parent),
+                "packages": [
+                    {"name": "codex-hepta-memory-federation"},
+                    {"name": "codex-hepta-memory-federation-wire"},
+                ],
+            }
+            output = root / "qualification"
+            with (
+                mock.patch.object(runner, "CARGO_ROOT", cargo_root),
+                mock.patch.object(runner, "MANIFEST", manifest),
+                mock.patch.object(
+                    runner.subprocess,
+                    "check_output",
+                    return_value=json.dumps(metadata),
+                ),
+                mock.patch.object(runner, "run", return_value="") as run,
+            ):
+                runner.qualify("test", output)
+            commands = [call.args[0] for call in run.call_args_list]
+            selections = [
+                (
+                    command[command.index("-p") + 1] if "-p" in command else None,
+                    "--lib" in command,
+                )
+                for command in commands
+            ]
+            self.assertEqual(
+                selections,
+                [("codex-hepta-memory-federation", True), (None, False)],
+            )
+            for command in commands:
+                self.assertEqual(command[:2], ["just", "test"])
+                self.assertEqual(
+                    command[command.index("--manifest-path") + 1], str(manifest)
+                )
+                self.assertEqual(
+                    command[command.index("--config-file") + 1],
+                    str(output / "nextest.toml"),
+                )
+                self.assertIn("--locked", command)
+            projection = json.loads((output / "nextest-projection.json").read_text())
+            self.assertTrue(projection["allOtherSettingsUnchanged"])
+            self.assertEqual(len(projection["removedAbsentPackageOverrides"]), 1)
 
 
 if __name__ == "__main__":
