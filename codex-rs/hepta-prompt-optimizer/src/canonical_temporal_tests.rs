@@ -340,7 +340,7 @@ fn exercise_request_for(portfolio: &SelectedPromptPortfolioV1) -> PromptExercise
     }
 }
 
-fn register_second_factor(
+pub(super) fn register_second_factor(
     registry: &mut DurablePromptRegistry,
     authority: &FinalUseAuthority,
     signing_key: &SigningKey,
