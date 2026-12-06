@@ -308,6 +308,7 @@ pub use predecision_input::AgentdObservedInvocationInputV1;
 pub use predecision_input::AgentdPredecisionInputOwnerV1;
 pub use predecision_input::PredecisionInputErrorV1;
 pub use predecision_input::PredecisionInputScopeV1;
+pub use predecision_input::descriptive_calibrated_request_bytes_v1;
 pub use production_writer_host::AgentdFinalUseGrantProvider;
 pub use production_writer_host::AgentdProductionOperationRuntimeConfig;
 pub use production_writer_host::AgentdProductionWriterHost;

@@ -1,0 +1,63 @@
+{
+  "stages": [
+    {
+      "label": "operator_integration",
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--test",
+        "native_operator_training",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0"
+      ],
+      "started_utc": "2026-12-06T13:13:18.152351+00:00",
+      "ended_utc": "2026-12-06T13:13:37.645323+00:00",
+      "elapsed_seconds": 19.492982547963038,
+      "returncode": 0
+    },
+    {
+      "label": "scoped_fix",
+      "argv": [
+        "just",
+        "fix",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "-p",
+        "codex-hepta-neuron",
+        "-p",
+        "codex-hepta-agentd"
+      ],
+      "started_utc": "2026-12-06T13:13:38.732459+00:00",
+      "ended_utc": "2026-12-06T13:16:35.451184+00:00",
+      "elapsed_seconds": 176.7187108299695,
+      "returncode": 0
+    },
+    {
+      "label": "format",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "started_utc": "2026-12-06T13:16:35.456612+00:00",
+      "ended_utc": "2026-12-06T13:16:36.845572+00:00",
+      "elapsed_seconds": 1.3889743499457836,
+      "returncode": 0
+    }
+  ],
+  "unexpected_changed_paths": [
+    "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+    "codex-rs/hepta-agentd/src/cognitive_context.rs"
+  ],
+  "test_and_fix_exit": 0,
+  "ended_utc": "2026-12-06T13:16:38.153266+00:00",
+  "combined_source_qualified": false,
+  "synthetic_only": true
+}

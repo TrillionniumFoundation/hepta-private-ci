@@ -173,6 +173,7 @@ pub use cell_head_training::CellHeadSourceGrantRowV1;
 pub use cell_head_training::CellHeadSourceSetTrainingAdmissionV1;
 pub use cell_head_training::CellHeadSourceSetTrainingAuthorizationOwnerV1;
 pub use cell_head_training::CellHeadSourceSetTrainingBudgetV1;
+pub use cell_head_training::CellHeadSourceSetTrainingColdRouteV1;
 pub use cell_head_training::CellHeadSourceSetTrainingInputsV1;
 pub use cell_head_training::CellHeadSourceSetTrainingJournalV1;
 pub use cell_head_training::CellHeadSourceSetTrainingOwnerBindingV1;
