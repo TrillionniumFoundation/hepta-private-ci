@@ -6,7 +6,7 @@ on:
     branches: [main]
 
 concurrency:
-  group: blocking-ci-${{ github.event.pull_request.head.ref || github.ref_name }}
+  group: blocking-ci-${{ github.event.pull_request.head.repo.full_name || github.repository }}::${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 permissions:
@@ -54,7 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies scripts.tests.test_hepta_ci_scoped_disk scripts.test_hepta_ci_runner_disk scripts.tests.test_hepta_ci_disk_admission
-          python3 -m unittest -v scripts.test_hepta_readiness_semantics
+          python3 -m unittest -v scripts.test_hepta_readiness_semantics scripts.test_hepta_ci_cancellation
           python3 -m unittest -v scripts.test_hepta_pon_pair_ci
           args=(--head "$HEAD_SHA" --github-output "$GITHUB_OUTPUT")
           if [ "$EVENT_NAME" = "pull_request" ]; then
@@ -397,7 +397,7 @@ jobs:
   required:
     timeout-minutes: 30
     name: CI required
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     needs:
       - scope
       - runtime-codex

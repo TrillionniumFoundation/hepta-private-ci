@@ -152,6 +152,15 @@ pub use capability_snapshot::CapabilityRequirementV2;
 pub use capability_snapshot::CapabilitySnapshotErrorV2;
 pub use capability_snapshot::CapabilitySnapshotRequestV2;
 pub use capability_snapshot::CapabilitySnapshotV2;
+pub use capability_snapshot::LaneFRunRequestV3;
+pub use capability_snapshot::LaneFShadowPipelineReceiptV3;
+pub use capability_snapshot::PipelineErrorV3;
+pub use capability_snapshot::run_shadow_pipeline_v3;
+
+mod ndu_snapshot;
+
+pub use ndu_snapshot::NduSnapshotRefError;
+pub use ndu_snapshot::NduSnapshotRefV1;
 
 mod prompt_pipeline;
 

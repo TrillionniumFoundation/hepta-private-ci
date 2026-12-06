@@ -40,6 +40,10 @@ use std::path::PathBuf;
 use tempfile::TempDir;
 use tokio::time::timeout;
 
+#[cfg(target_os = "macos")]
+#[path = "turn_start_zsh_fork_package.rs"]
+mod package;
+
 #[cfg(windows)]
 const DEFAULT_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(15);
 #[cfg(not(windows))]
@@ -660,6 +664,12 @@ async fn create_zsh_test_mcp_process(
 }
 
 fn create_test_package_app_server(codex_home: &Path, zsh_path: &Path) -> Result<PathBuf> {
+    let source = codex_utils_cargo_bin::cargo_bin("codex-app-server")?;
+    #[cfg(target_os = "macos")]
+    if let Some(app_server) = package::try_create(codex_home, &source, zsh_path)? {
+        return Ok(app_server);
+    }
+
     let package_dir = codex_home.join("test-package");
     let bin_dir = package_dir.join("bin");
     let package_zsh_path = packaged_zsh_path(codex_home);
@@ -671,10 +681,7 @@ fn create_test_package_app_server(codex_home: &Path, zsh_path: &Path) -> Result<
     std::fs::write(package_dir.join("codex-package.json"), "{}")?;
 
     let app_server = bin_dir.join("codex-app-server");
-    copy_with_permissions(
-        &codex_utils_cargo_bin::cargo_bin("codex-app-server")?,
-        &app_server,
-    )?;
+    copy_with_permissions(&source, &app_server)?;
     copy_with_permissions(zsh_path, &package_zsh_path)?;
     Ok(app_server)
 }
