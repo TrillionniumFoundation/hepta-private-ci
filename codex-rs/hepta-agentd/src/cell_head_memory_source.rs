@@ -71,6 +71,29 @@ pub struct CellHeadMemoryReplayEntryV1<'a> {
 }
 
 impl<'sources> CellHeadMemoryReplayEntryV1<'sources> {
+    /// Only the actual host owner may attach its independent current-cut check.
+    /// This never accepts a caller-supplied public verifier or grants new use.
+    #[cfg(unix)]
+    pub(crate) fn with_additional_current<T>(
+        &self,
+        check: &dyn Fn() -> Result<(), E>,
+        consume: impl FnOnce(&CellHeadMemoryReplayEntryV1<'_>) -> Result<T, E>,
+    ) -> Result<T, E> {
+        if self.additional_current.is_some() {
+            return Err(E::SourceUseDenied);
+        }
+        let entry = CellHeadMemoryReplayEntryV1 {
+            memory: self.memory,
+            target: self.target,
+            actual_rows: self.actual_rows,
+            grants: self.grants.clone(),
+            authorizations: self.authorizations.clone(),
+            additional_current: Some(check),
+        };
+        entry.check_current()?;
+        consume(&entry)
+    }
+
     pub fn source_grants(&self) -> &[CellHeadSourceGrantBindingV1] {
         &self.grants
     }
@@ -88,6 +111,25 @@ impl<'sources> CellHeadMemoryReplayEntryV1<'sources> {
                 .map_err(|_| E::SourceUseDenied)?;
         }
         Ok(())
+    }
+
+    /// Revalidate the full historical strict material against this original
+    /// live Memory consumer. A journal readback alone grants no current use.
+    /// No ModelUpdate, publication, selection or effect authority is issued.
+    pub fn require_training_use(
+        &self,
+        usage: &CellHeadSourceSetTrainingUseV1<'_>,
+    ) -> Result<(), E> {
+        self.check_current()?;
+        if self.additional_current.is_none()
+            || usage.owners().sources != self.grants
+            || usage.inputs().source_grants != self.grants
+            || !self.target.matches(usage)?
+            || usage.source_rows_view()? != *self.actual_rows
+        {
+            return Err(E::SourceUseDenied);
+        }
+        self.check_current()
     }
 
     /// ModelUpdate remains the real, independently issued strict operation.

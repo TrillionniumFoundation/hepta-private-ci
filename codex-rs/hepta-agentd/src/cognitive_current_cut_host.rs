@@ -550,11 +550,15 @@ impl HostCurrentCutMemoryV1 {
             &owners,
             budget,
             |entry| {
-                self.authority
-                    .check_current()
-                    .map_err(|_| CellHeadTrainingErrorV1::SourceUseDenied)?;
-                entry.check_current()?;
-                consume(entry)
+                // The existing Current mutex remains held throughout the
+                // synchronous Memory consumer. Every nested use rechecks the
+                // real external cut and actual registry/clock authority.
+                let current = std::cell::RefCell::new(&mut *guard);
+                let check = || {
+                    self.require_current(&mut current.borrow_mut())
+                        .map_err(|_| CellHeadTrainingErrorV1::SourceUseDenied)
+                };
+                entry.with_additional_current(&check, consume)
             },
         )
         .await;
