@@ -1,0 +1,57 @@
+//! Explicit same-user self-imitation. Default worker behavior is unchanged.
+
+#[cfg(unix)]
+#[path = "../operator_action_sample.rs"]
+mod operator_action_sample;
+#[cfg(unix)]
+#[path = "../operator_memory_training.rs"]
+mod operator_memory_training;
+#[cfg(unix)]
+#[path = "../operator_private_storage.rs"]
+mod operator_private_storage;
+#[cfg(unix)]
+#[path = "../operator_runtime_config.rs"]
+mod operator_runtime_config;
+#[cfg(unix)]
+#[path = "../operator_final_use.rs"]
+mod operator_final_use;
+#[cfg(unix)]
+#[path = "../operator_runtime_owners.rs"]
+mod operator_runtime_owners;
+#[cfg(unix)]
+#[path = "../operator_runtime.rs"]
+mod operator_runtime;
+
+#[cfg(unix)]
+#[tokio::main(flavor = "multi_thread", worker_threads = 2)]
+async fn main() -> std::process::ExitCode {
+    let args: Vec<_> = std::env::args_os().skip(1).collect();
+    let result = if args.len() == 2 && args[0] == "--config" {
+        operator_runtime::execute(std::path::Path::new(&args[1])).await
+    } else if args.len() == 2 && args[0] == "--inspect" {
+        operator_runtime::inspect(std::path::Path::new(&args[1]))
+    } else if args.len() == 2 && args[0] == "--validate-config" {
+        operator_runtime::validate(std::path::Path::new(&args[1]))
+    } else {
+        eprintln!("usage: hepta-operator-self-imitation --config ABS_PRIVATE_JSON | --validate-config ABS_PRIVATE_JSON | --inspect ABS_ORIGINAL_RUN_ROOT");
+        return std::process::ExitCode::FAILURE;
+    };
+    match result {
+        Ok(value) => {
+            println!("{value}");
+            std::process::ExitCode::SUCCESS
+        }
+        Err(_) => {
+            // Provider/validation details may contain private task material.
+            // The original private attempt retains its full failure report.
+            eprintln!("operator attempt refused or unknown; inspect the original private result, do not retry the request");
+            std::process::ExitCode::FAILURE
+        }
+    }
+}
+
+#[cfg(not(unix))]
+fn main() {
+    eprintln!("this explicit host-owned operator profile requires Unix");
+    std::process::exit(1);
+}

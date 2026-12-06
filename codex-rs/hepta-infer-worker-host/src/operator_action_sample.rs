@@ -92,6 +92,25 @@ impl PreparedCalibratedTaskV1 {
         score_semantics: &str,
         usage: OperatorSampleUseV1,
     ) -> OperatorResult<Self> {
+        Self::new_with_operator_context(config, request, profile_spec, ordered_candidates,
+            instruction, score_semantics, usage, "")
+    }
+
+    /// Additional task material is part of the actual complete input. It is
+    /// never represented only by a digest or interpreted after the choice.
+    pub(crate) fn new_with_operator_context(
+        config: &NativeWorkerConfig,
+        request: &CalibratedDecisionRequestV1,
+        profile_spec: CalibratedCellProfileSpecV1,
+        ordered_candidates: [NativeActionOptionV1; 2],
+        instruction: String,
+        score_semantics: &str,
+        usage: OperatorSampleUseV1,
+        operator_context: &str,
+    ) -> OperatorResult<Self> {
+        if operator_context.len() > 8192 || operator_context.as_bytes().contains(&0) {
+            return Err("operator task context exceeds its explicit bound".into());
+        }
         if ordered_candidates.each_ref().map(|item| &item.candidate_id)
             != profile_spec.candidate_ids.each_ref()
         {
@@ -118,8 +137,9 @@ impl PreparedCalibratedTaskV1 {
             utility_upper,
         } = &profile_spec;
         let complete_input = serde_json::to_string(&(
-            "hepta.operator.calibrated-task.complete-input.v1",
+            "hepta.operator.calibrated-task.complete-input.v2",
             "descriptive operator request; no Agentd observation authority",
+            operator_context,
             score_semantics,
             "Q24 input: each ordered candidate contributes legal, veto, confidence, OOD score, normalized utility; then three one-hot risk classes low/elevated/high and minimum confidence. Utility uses the stated lower/upper range; probabilities are Q32-to-Q24 round-nearest ties-up. These coordinates are lossy and do not replace the original Q32 policy gates.",
             std::str::from_utf8(&request_bytes)?,
@@ -187,6 +207,10 @@ impl PreparedCalibratedTaskV1 {
     /// provider call. A descriptor/digest alone is not a durable host checkpoint.
     pub(crate) fn prepared_record_bytes(&self) -> &[u8] {
         &self.prepared_record
+    }
+
+    pub(crate) fn input_digest(&self) -> Digest32 {
+        self.activation.input_digest()
     }
 
     /// Never read a separately supplied label, feature vector or output string.

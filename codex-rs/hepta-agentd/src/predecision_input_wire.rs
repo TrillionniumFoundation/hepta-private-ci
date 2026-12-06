@@ -301,6 +301,63 @@ fn validate_request(bytes: &[u8]) -> Result<Request, E> {
     Ok(value)
 }
 
+/// Decode only public descriptive values using this exact existing wire.
+/// This does not construct an observed invocation, source, or grant.
+pub(super) fn descriptive_request_from_bytes(bytes: &[u8]) -> Result<CalibratedDecisionRequestV1, E> {
+    use codex_hepta_types::Digest32;
+    use codex_hepta_types::FixedQ32;
+    use codex_hepta_types::ProbabilityQ32;
+    let (_, decision_id, hashes, numbers, risk, completeness, calibration, ood, assignment, candidates) =
+        validate_request(bytes)?;
+    let hash = Digest32::from_array;
+    let probability = |raw| ProbabilityQ32::from_raw(raw).map_err(|_| E::InvalidInput);
+    let [objective, class, state, policy] = hashes;
+    let [generation, sequence, confidence, ece, false_acceptance] = numbers;
+    let ([receipt, generator, grammar, filter, truncation, set, order], [count, omitted]) = completeness;
+    let ([artifact, calibration_policy, calibration_class, subgroups], [cal_generation, cal_from, cal_until], measured_ece) = calibration;
+    let ([ood_artifact, ood_policy, detector, support], [ood_generation, ood_from, ood_until, maximum_score], measured_false_acceptance) = ood;
+    let request = CalibratedDecisionRequestV1 {
+        decision_id: StableId::new(decision_id).map_err(|_| E::InvalidInput)?,
+        objective_digest: hash(objective), objective_class_digest: hash(class),
+        state_digest: hash(state), policy_digest: hash(policy),
+        policy_generation: generation, sequence,
+        minimum_confidence: probability(confidence)?,
+        maximum_ece_ppm: u32::try_from(ece).map_err(|_| E::InvalidInput)?,
+        maximum_ood_false_acceptance_ppm: u32::try_from(false_acceptance).map_err(|_| E::InvalidInput)?,
+        risk_class: match risk { 0 => RiskClass::Low, 1 => RiskClass::Elevated, 2 => RiskClass::High, _ => return Err(E::InvalidInput) },
+        completeness: CandidateSetCompletenessBindingV1 {
+            receipt_digest: hash(receipt), generator_digest: hash(generator), grammar_digest: hash(grammar),
+            hard_filter_digest: hash(filter), truncation_digest: hash(truncation), candidate_set_digest: hash(set),
+            canonical_order_digest: hash(order), candidate_count: count, omitted_count_bound: omitted,
+        },
+        calibration: CalibrationArtifactV1 {
+            artifact_digest: hash(artifact), policy_digest: hash(calibration_policy), objective_class_digest: hash(calibration_class),
+            generation: cal_generation, valid_from_sequence: cal_from, expires_after_sequence: cal_until,
+            measured_ece_ppm: measured_ece, subgroup_audit_digest: hash(subgroups),
+        },
+        ood: OodArtifactV1 {
+            artifact_digest: hash(ood_artifact), policy_digest: hash(ood_policy), detector_digest: hash(detector), support_digest: hash(support),
+            generation: ood_generation, valid_from_sequence: ood_from, expires_after_sequence: ood_until,
+            maximum_in_domain_score: probability(maximum_score)?, measured_false_acceptance_ppm: measured_false_acceptance,
+        },
+        assignment: match assignment {
+            None => AssignmentModeV1::Deterministic,
+            Some((stream, draw, abstain)) => AssignmentModeV1::CounterBased {
+                random_stream_digest: hash(stream), draw: probability(draw)?, abstain_probability: probability(abstain)?,
+            },
+        },
+        candidates: candidates.into_iter().map(|(id, legal, veto, utility, confidence, score, assignment, support)| {
+            Ok(CalibratedActionCandidateV1 {
+                candidate_id: StableId::new(id).map_err(|_| E::InvalidInput)?, legal, hard_veto: veto,
+                utility: FixedQ32::from_raw(utility), calibrated_confidence: probability(confidence)?,
+                ood_score: probability(score)?, assignment_probability: probability(assignment)?, support_digest: hash(support),
+            })
+        }).collect::<Result<_, E>>()?,
+    };
+    if request_bytes(&request)? != bytes { return Err(E::Corrupt); }
+    Ok(request)
+}
+
 pub(super) fn decode(bytes: &[u8]) -> Result<Record, E> {
     if bytes.len() > 128 * 1024 {
         return Err(E::Capacity);

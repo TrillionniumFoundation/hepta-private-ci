@@ -69,6 +69,20 @@ struct Record<F> {
 }
 
 impl<F: Serialize + DeserializeOwned + Clone + Eq + Send> FileAuthorityFrontierStoreV1<F> {
+    /// Conservative pure capacity check using the original complete record
+    /// encoder. This grants no authority and creates/advances no store. The
+    /// caller must supply an upper bound on its value's encoded size; maximum
+    /// sequence/digest widths cover every later frame's envelope.
+    pub fn validate_record_capacity(owner_id: &str, value: &F) -> Result<(), E> {
+        validate_owner(owner_id)?;
+        let record = Record {
+            schema_version: 1, owner_id: owner_id.to_owned(), sequence: u64::MAX,
+            previous: [u8::MAX; 32], value,
+        };
+        encode_frame(&record)?;
+        Ok(())
+    }
+
     /// Initialize only an absent named file in an already private directory.
     /// The trusted host supplies the genuine initial frontier for a new scope.
     /// Existing files, including empty or incomplete ones, are never replaced.
