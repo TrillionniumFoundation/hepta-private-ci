@@ -61,6 +61,7 @@ async fn active_redaction_commits_and_quarantines_without_settling_the_dispatch(
     let mut failed = decision.clone();
     if let MatrixSyncDecisionV2::Commit { batch } = &mut failed {
         batch.operation_id = "quarantine-rollback".to_string();
+        batch.observed_at_ms = 15;
         batch.mutations.push(mutation(
             event("$unbound-after-redaction")?,
             room("!unbound:example.test")?,
@@ -71,6 +72,7 @@ async fn active_redaction_commits_and_quarantines_without_settling_the_dispatch(
             /*at_ms*/ 14,
         )?);
     }
+    failed.validate()?;
     assert_eq!(store.apply_sync_decision_v2(&failed).await, Err(MatrixDurableError::AccessDenied));
     assert_eq!(store.snapshot(/*now_ms*/ 14, /*queue_limit*/ 10).await?, before);
     assert!(store.redaction_quarantines(/*limit*/ 10).await?.is_empty());
