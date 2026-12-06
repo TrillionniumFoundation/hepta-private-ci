@@ -209,5 +209,8 @@ pub(super) struct ClaimIdentity<'a> {
 }
 
 mod content;
+mod entry;
 mod sql;
 mod store;
+
+pub use entry::MatrixOutboxEntryGuard;

@@ -207,6 +207,21 @@ impl<'claim, T: MatrixOutboundTransport + ?Sized, A: MatrixOutboundAuthorizer + 
                 persistence
                     .map_err(|_| EnteredFaultClass::ProofPersistenceUnknown)?
                     .map_err(|_| EnteredFaultClass::ProofPersistenceUnknown)?;
+                let scope_started = std::time::Instant::now();
+                let scope_entry = tokio::select! {
+                    biased;
+                    _ = self.cancel.cancelled() => Err(EnteredFaultClass::Canceled),
+                    result = tokio::time::timeout_at(
+                        self.deadline,
+                        self.store.guard_outbox_transport_entry(
+                            entered.claim,
+                            self.clock.now_ms().map_err(EnteredFaultClass::from_live_error)?,
+                        ),
+                    ) => result.map_err(|_| EnteredFaultClass::DeadlineExpired)
+                        .and_then(|result| result.map_err(|_| EnteredFaultClass::StoreUnavailable)),
+                };
+                stats.sqlite_latency.observe_duration(scope_started.elapsed());
+                let mut scope_entry = Some(scope_entry?);
                 self.preflight(grant, stats)
                     .map_err(EnteredFaultClass::from_live_error)?;
                 let permit = MatrixSendPermit::new(
@@ -271,7 +286,12 @@ impl<'claim, T: MatrixOutboundTransport + ?Sized, A: MatrixOutboundAuthorizer + 
                         return Poll::Ready(Err(EnteredFaultClass::InternalInvariant));
                     };
                     stats.transport_polls = stats.transport_polls.saturating_add(1);
-                    send.as_mut().poll(context).map(Ok)
+                    let result = send.as_mut().poll(context).map(Ok);
+                    // No same-pool writes or asynchronous network wait while
+                    // holding the writer reservation. Later quarantine cannot
+                    // reinterpret this entered attempt as never dispatched.
+                    drop(scope_entry.take());
+                    result
                 });
                 let result = tokio::select! {
                     biased;

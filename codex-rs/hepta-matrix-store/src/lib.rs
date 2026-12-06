@@ -18,6 +18,7 @@ pub use claim::MatrixDispatchAttemptEvent;
 pub use claim::MatrixDispatchAttemptEventKind;
 pub use claim::MatrixFencedOutboxClaim;
 pub use claim::MatrixOutboxAuthorityWitness;
+pub use claim::MatrixOutboxEntryGuard;
 pub use codex_hepta_matrix_protocol::MatrixEventId;
 pub use codex_hepta_matrix_protocol::MatrixRoomId;
 pub use codex_hepta_matrix_protocol::MatrixTransactionId;
