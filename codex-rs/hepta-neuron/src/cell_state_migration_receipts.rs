@@ -8,6 +8,14 @@ use codex_hepta_types::StableId;
 
 use crate::JournalAnchor;
 
+#[path = "cell_state_migration.rs"]
+mod transaction;
+
+pub use transaction::CellStateMigrationErrorV1;
+pub use transaction::CellStateMigrationPhaseV1;
+pub use transaction::CellStateMigrationReceiptV1;
+pub use transaction::CellStateMigrationV1;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CellStateCasReceiptV1 {
     pub operation_id: StableId,
