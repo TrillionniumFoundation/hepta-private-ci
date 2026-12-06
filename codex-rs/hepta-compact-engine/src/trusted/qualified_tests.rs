@@ -225,3 +225,290 @@ fn signed_qualification(
     qualification
 }
 
+#[test]
+fn protected_live_reference_is_retained_before_higher_priority_optional_record() {
+    let protected = record("memory:protected", 1, None, RecordState::Live);
+    let optional = record("memory:optional", 1, None, RecordState::Live);
+    let candidate = build(
+        &policy(1, vec![id("memory:protected")]),
+        vec![input(optional, 100), input(protected, 1)],
+    )
+    .unwrap_or_else(|error| panic!("valid candidate: {error}"));
+    assert_eq!(candidate.retained_records().len(), 1);
+    assert_eq!(
+        candidate.retained_records()[0].record_id,
+        id("memory:protected")
+    );
+    assert_eq!(candidate.loss_report().protected_retained_records, 1);
+    assert_eq!(candidate.loss_report().omitted_live_records, 1);
+}
+
+#[test]
+fn tombstoned_head_is_never_replayed_or_retained() {
+    let live = record("memory:deleted", 1, None, RecordState::Live);
+    let tombstone = record(
+        "memory:deleted",
+        2,
+        Some(live.record_digest()),
+        RecordState::Tombstone,
+    );
+    let candidate = build(
+        &policy(4, vec![id("memory:deleted")]),
+        vec![input(live, 10), input(tombstone, 10)],
+    )
+    .unwrap_or_else(|error| panic!("valid deleted candidate: {error}"));
+    assert!(candidate.retained_records().is_empty());
+    assert_eq!(candidate.loss_report().deleted_records, 1);
+    assert_eq!(candidate.loss_report().protected_deleted_records, 1);
+    assert_eq!(candidate.checkpoint().tombstone_cutoff, 6);
+}
+
+#[test]
+fn canonical_path_rejects_live_tombstone_live_resurrection() {
+    let live = record("memory:resurrected", 1, None, RecordState::Live);
+    let tombstone = record(
+        "memory:resurrected",
+        2,
+        Some(live.record_digest()),
+        RecordState::Tombstone,
+    );
+    let resurrected = record(
+        "memory:resurrected",
+        3,
+        Some(tombstone.record_digest()),
+        RecordState::Live,
+    );
+    assert_eq!(
+        build(
+            &policy(4, Vec::new()),
+            vec![input(live, 1), input(tombstone, 1), input(resurrected, 1)],
+        ),
+        Err(QualifiedCompactionError::ResurrectionDenied(
+            "memory:resurrected".to_string()
+        ))
+    );
+}
+
+#[test]
+fn candidate_is_order_independent() {
+    let inputs = vec![
+        input(record("memory:a", 1, None, RecordState::Live), 3),
+        input(record("memory:b", 1, None, RecordState::Live), 2),
+        input(record("memory:c", 1, None, RecordState::Live), 1),
+    ];
+    let mut reversed = inputs.clone();
+    reversed.reverse();
+    let left = build(&policy(2, Vec::new()), inputs).expect("left candidate");
+    let right = build(&policy(2, Vec::new()), reversed).expect("right candidate");
+    assert_eq!(left, right);
+}
+
+#[test]
+fn retained_byte_and_token_budgets_are_enforced() {
+    let mut bounded = policy(3, Vec::new());
+    bounded.maximum_retained_bytes = 80;
+    bounded.maximum_retained_tokens = 8;
+    let candidate = build(
+        &bounded,
+        vec![
+            input_with_cost(record("memory:a", 1, None, RecordState::Live), 3, 60, 6),
+            input_with_cost(record("memory:b", 1, None, RecordState::Live), 2, 50, 5),
+            input_with_cost(record("memory:c", 1, None, RecordState::Live), 1, 20, 2),
+        ],
+    )
+    .expect("budgeted candidate");
+    assert_eq!(
+        candidate
+            .retained_records()
+            .iter()
+            .map(|record| record.record_id.as_str())
+            .collect::<Vec<_>>(),
+        vec!["memory:a", "memory:c"]
+    );
+    assert_eq!(candidate.loss_report().retained_bytes, 80);
+    assert_eq!(candidate.loss_report().retained_tokens, 8);
+}
+
+#[test]
+fn forged_input_tokenization_receipt_is_rejected() {
+    let mut value = input(record("memory:a", 1, None, RecordState::Live), 1);
+    value.token_count = 9;
+    value.tokenization_receipt.token_count = 9;
+    assert_eq!(
+        build(&policy(2, Vec::new()), vec![value]),
+        Err(QualifiedCompactionError::InvalidTokenizerSignature)
+    );
+}
+
+#[test]
+fn policy_tokenizer_must_equal_source_snapshot_tokenizer() {
+    let mut profile = policy(2, Vec::new());
+    profile.tokenizer_digest = digest("other-tokenizer");
+    assert_eq!(
+        build(
+            &profile,
+            vec![input(record("memory:a", 1, None, RecordState::Live), 1)]
+        ),
+        Err(QualifiedCompactionError::TokenizerMismatch)
+    );
+}
+
+#[test]
+fn semantic_payload_is_snapshot_tokenizer_and_bytes_bound() {
+    let snapshot = snapshot_key();
+    let inputs = vec![input(record("memory:a", 1, None, RecordState::Live), 1)];
+    let source_memory_snapshot = source_memory_snapshot(&inputs);
+    let mut semantic = semantic_payload(&snapshot, &source_memory_snapshot);
+    semantic.payload[0] ^= 1;
+    let (trusted_tokenizer, _) = tokenizer();
+    assert_eq!(
+        build_qualified_candidate(
+            snapshot,
+            &source_memory_snapshot,
+            generation(2),
+            Some(digest("predecessor-checkpoint")),
+            &policy(2, Vec::new()),
+            &semantic,
+            &trusted_tokenizer,
+            inputs,
+        ),
+        Err(QualifiedCompactionError::SemanticPayloadDigestMismatch)
+    );
+}
+
+#[test]
+fn source_snapshot_coverage_must_match_input_heads() {
+    let snapshot = snapshot_key();
+    let source_inputs = vec![input(record("memory:a", 1, None, RecordState::Live), 1)];
+    let source_memory_snapshot = source_memory_snapshot(&source_inputs);
+    let semantic = semantic_payload(&snapshot, &source_memory_snapshot);
+    let inputs = vec![
+        input(record("memory:a", 1, None, RecordState::Live), 1),
+        input(record("memory:b", 1, None, RecordState::Live), 1),
+    ];
+    let (trusted_tokenizer, _) = tokenizer();
+    assert_eq!(
+        build_qualified_candidate(
+            snapshot,
+            &source_memory_snapshot,
+            generation(2),
+            Some(digest("predecessor-checkpoint")),
+            &policy(2, Vec::new()),
+            &semantic,
+            &trusted_tokenizer,
+            inputs,
+        ),
+        Err(QualifiedCompactionError::SourceSnapshotCoverageMismatch)
+    );
+}
+
+#[test]
+fn proof_requires_host_trusted_ed25519_evaluator() {
+    let candidate = build(
+        &policy(2, Vec::new()),
+        vec![input(record("memory:a", 1, None, RecordState::Live), 1)],
+    )
+    .expect("candidate");
+    let (evaluator, signing_key) = evaluator();
+    let qualification = signed_qualification(&candidate, &evaluator, &signing_key);
+    let proof = prove_compaction(&candidate, &evaluator, qualification.clone())
+        .expect("valid signed proof");
+    assert_eq!(
+        proof.checkpoint_digest,
+        candidate.checkpoint().checkpoint_digest
+    );
+    assert_eq!(proof.candidate_digest, candidate.candidate_digest());
+    assert_eq!(proof.evaluator_id, evaluator.evaluator_id);
+    assert_eq!(
+        proof.attestation_signature_digest,
+        Digest32::of_bytes(&qualification.signature)
+    );
+    assert!(!proof.signature_verification_receipt_digest.is_zero());
+}
+
+#[test]
+fn tampered_evaluator_qualification_signature_is_rejected() {
+    let candidate = build(
+        &policy(2, Vec::new()),
+        vec![input(record("memory:a", 1, None, RecordState::Live), 1)],
+    )
+    .expect("candidate");
+    let (evaluator, signing_key) = evaluator();
+    let mut qualification = signed_qualification(&candidate, &evaluator, &signing_key);
+    qualification.evaluation_artifact_digest = digest("tampered");
+    assert_eq!(
+        prove_compaction(&candidate, &evaluator, qualification),
+        Err(QualifiedCompactionError::InvalidEvaluatorSignature)
+    );
+}
+
+#[test]
+fn failing_deletion_obligation_never_produces_proof() {
+    let candidate = build(
+        &policy(2, Vec::new()),
+        vec![input(record("memory:a", 1, None, RecordState::Live), 1)],
+    )
+    .expect("candidate");
+    let (evaluator, signing_key) = evaluator();
+    let mut qualification = signed_qualification(&candidate, &evaluator, &signing_key);
+    qualification.deletion_non_resurrection_passed = false;
+    qualification.signature = signing_key
+        .sign(&qualification.signing_bytes(candidate.candidate_digest()))
+        .to_bytes();
+    assert_eq!(
+        prove_compaction(&candidate, &evaluator, qualification),
+        Err(QualifiedCompactionError::DeletionNonResurrectionFailed)
+    );
+}
+
+#[test]
+fn large_input_remains_deterministic_and_bounded() {
+    // Keep the ordinary debug-profile unit lane below nextest's per-test
+    // timeout while still exercising non-trivial ordering and omission. The
+    // 65,536-record protocol ceiling is covered by `tests/capacity_profile.rs`
+    // in the dedicated release-profile capacity workflow.
+    const SOURCE_RECORDS: usize = 1_024;
+    const RETAINED_RECORDS: u32 = 512;
+    const RECORD_BYTES: u64 = 32;
+    const RECORD_TOKENS: u64 = 4;
+
+    let inputs = (0..SOURCE_RECORDS)
+        .map(|index| {
+            input_with_cost(
+                record(
+                    &format!("memory:bulk:{index:04}"),
+                    1,
+                    None,
+                    RecordState::Live,
+                ),
+                u32::try_from(SOURCE_RECORDS - index).expect("bounded priority"),
+                RECORD_BYTES,
+                RECORD_TOKENS,
+            )
+        })
+        .collect::<Vec<_>>();
+    let mut reversed = inputs.clone();
+    reversed.reverse();
+
+    let mut profile = policy(RETAINED_RECORDS, Vec::new());
+    profile.policy_id = id("policy:compact:large");
+    profile.algorithm_digest = digest("algorithm:large");
+    profile.compatibility_digest = digest("compatibility:large");
+    profile.maximum_retained_bytes = u64::from(RETAINED_RECORDS) * RECORD_BYTES;
+    profile.maximum_retained_tokens = u64::from(RETAINED_RECORDS) * RECORD_TOKENS;
+
+    let left = build(&profile, inputs).expect("large candidate");
+    let right = build(&profile, reversed).expect("order-independent large candidate");
+    assert_eq!(left, right);
+    assert_eq!(
+        left.loss_report().retained_records,
+        u64::from(RETAINED_RECORDS)
+    );
+    assert_eq!(
+        left.loss_report().retained_bytes,
+        u64::from(RETAINED_RECORDS) * RECORD_BYTES
+    );
+}
+
+#[path = "qualified_contract_tests.rs"]
+mod contract_tests;
