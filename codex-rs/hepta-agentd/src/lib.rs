@@ -346,3 +346,11 @@ pub use shared_terminal_source_binding::DecisionReplayBindingV1;
 pub use shared_terminal_source_binding::SignedDecisionReplayBindingV1;
 pub use shared_terminal_source_binding::decision_replay_binding_payload_v1;
 pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
+
+mod calibrated_cell_activation;
+pub use calibrated_cell_activation::CALIBRATED_CELL_ACTIVATION_PROFILE_V1;
+pub use calibrated_cell_activation::CALIBRATED_CELL_ACTIVATION_WIDTH_V1;
+pub use calibrated_cell_activation::CalibratedCellActivationErrorV1;
+pub use calibrated_cell_activation::CalibratedCellActivationProfileV1;
+pub use calibrated_cell_activation::CalibratedCellActivationV1;
+pub use calibrated_cell_activation::CalibratedCellProfileSpecV1;
