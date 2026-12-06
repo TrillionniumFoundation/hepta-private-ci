@@ -88,8 +88,9 @@ impl ElicitationClientService {
             for (name, definition) in &requested_schema.properties {
                 // Serialize each already-decoded definition without converting
                 // integer defaults through floating point or coercing values.
-                let definition = serde_json::to_value(definition)
-                    .map_err(|err| rmcp::ErrorData::internal_error(err.to_string(), None))?;
+                let definition = serde_json::to_value(definition).map_err(|err| {
+                    rmcp::ErrorData::internal_error(err.to_string(), /*data*/ None)
+                })?;
                 if let Some(default) = definition.get("default") {
                     defaults.insert(name.clone(), default.clone());
                 }
