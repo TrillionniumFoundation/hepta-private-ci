@@ -76,7 +76,8 @@ async fn discover(
 }
 
 #[tokio::test]
-async fn initial_challenge_overrides_both_catalogs_and_keeps_dynamic_scopes() -> anyhow::Result<()> {
+async fn initial_challenge_overrides_both_catalogs_and_keeps_dynamic_scopes() -> anyhow::Result<()>
+{
     for redirect_mode in [
         StreamableHttpRedirectMode::Legacy,
         StreamableHttpRedirectMode::AgentPluginV1,
@@ -88,16 +89,24 @@ async fn initial_challenge_overrides_both_catalogs_and_keeps_dynamic_scopes() ->
             redirect_mode,
         )
         .await?;
-        assert_eq!(discovery, StreamableHttpOAuthDiscovery {
-            scopes_supported: Some(vec!["authorization:all".into(), "offline_access".into()]),
-            initial_scopes: Some(vec!["files:read".into(), "dynamic:extra".into(), "offline_access".into()]),
-        });
+        assert_eq!(
+            discovery,
+            StreamableHttpOAuthDiscovery {
+                scopes_supported: Some(vec!["authorization:all".into(), "offline_access".into()]),
+                initial_scopes: Some(vec![
+                    "files:read".into(),
+                    "dynamic:extra".into(),
+                    "offline_access".into()
+                ]),
+            }
+        );
     }
     Ok(())
 }
 
 #[tokio::test]
-async fn protected_resource_scopes_are_the_fallback_without_an_initial_challenge_scope() -> anyhow::Result<()> {
+async fn protected_resource_scopes_are_the_fallback_without_an_initial_challenge_scope()
+-> anyhow::Result<()> {
     for challenge_scopes in [None, Some(""), Some("   ")] {
         for redirect_mode in [
             StreamableHttpRedirectMode::Legacy,
@@ -110,17 +119,21 @@ async fn protected_resource_scopes_are_the_fallback_without_an_initial_challenge
                 redirect_mode,
             )
             .await?;
-            assert_eq!(discovery, StreamableHttpOAuthDiscovery {
-                scopes_supported: Some(vec!["authorization:all".into()]),
-                initial_scopes: Some(vec!["files:read".into(), "files:write".into()]),
-            });
+            assert_eq!(
+                discovery,
+                StreamableHttpOAuthDiscovery {
+                    scopes_supported: Some(vec!["authorization:all".into()]),
+                    initial_scopes: Some(vec!["files:read".into(), "files:write".into()]),
+                }
+            );
         }
     }
     Ok(())
 }
 
 #[tokio::test]
-async fn authorization_catalog_alone_does_not_become_an_initial_grant_request() -> anyhow::Result<()> {
+async fn authorization_catalog_alone_does_not_become_an_initial_grant_request() -> anyhow::Result<()>
+{
     for resource_scopes in [None, Some([].as_slice())] {
         for redirect_mode in [
             StreamableHttpRedirectMode::Legacy,
@@ -133,17 +146,24 @@ async fn authorization_catalog_alone_does_not_become_an_initial_grant_request() 
                 redirect_mode,
             )
             .await?;
-            assert_eq!(discovery, StreamableHttpOAuthDiscovery {
-                scopes_supported: Some(vec!["authorization:all".into(), "offline_access".into()]),
-                initial_scopes: None,
-            });
+            assert_eq!(
+                discovery,
+                StreamableHttpOAuthDiscovery {
+                    scopes_supported: Some(vec![
+                        "authorization:all".into(),
+                        "offline_access".into()
+                    ]),
+                    initial_scopes: None,
+                }
+            );
         }
     }
     Ok(())
 }
 
 #[tokio::test]
-async fn challenge_selection_is_not_intersected_with_an_empty_authorization_catalog() -> anyhow::Result<()> {
+async fn challenge_selection_is_not_intersected_with_an_empty_authorization_catalog()
+-> anyhow::Result<()> {
     for redirect_mode in [
         StreamableHttpRedirectMode::Legacy,
         StreamableHttpRedirectMode::AgentPluginV1,
@@ -155,10 +175,13 @@ async fn challenge_selection_is_not_intersected_with_an_empty_authorization_cata
             redirect_mode,
         )
         .await?;
-        assert_eq!(discovery, StreamableHttpOAuthDiscovery {
-            scopes_supported: None,
-            initial_scopes: Some(vec!["dynamic:requested".into()]),
-        });
+        assert_eq!(
+            discovery,
+            StreamableHttpOAuthDiscovery {
+                scopes_supported: None,
+                initial_scopes: Some(vec!["dynamic:requested".into()]),
+            }
+        );
     }
     Ok(())
 }

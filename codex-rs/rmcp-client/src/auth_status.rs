@@ -270,9 +270,8 @@ async fn discover_streamable_http_oauth_with_manager(
         Ok(resolution) => {
             let scopes_supported = normalize_scopes(resolution.metadata.scopes_supported.clone());
             authorization_manager.set_metadata(resolution.metadata);
-            let initial_scopes = normalize_scopes(Some(
-                authorization_manager.select_initial_scopes(&[]).await,
-            ));
+            let initial_scopes =
+                normalize_scopes(Some(authorization_manager.select_initial_scopes(&[]).await));
             Ok(Some(StreamableHttpOAuthDiscovery {
                 scopes_supported,
                 initial_scopes,
