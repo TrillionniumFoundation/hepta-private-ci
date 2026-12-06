@@ -70,6 +70,11 @@ pub use input_reservation_writer::InputReservationAppendOutcomeV1;
 pub use input_reservation_writer::ProductionInputReservationV1;
 pub use input_reservation_writer::input_reservation_signing_payload_v1;
 
+#[path = "reserved_outcome_writer.rs"]
+mod reserved_outcome_writer;
+pub use reserved_outcome_writer::ProductionReservedOutcomeV3;
+pub use reserved_outcome_writer::reserved_outcome_signing_payload_v3;
+
 const MAX_PRODUCTION_CANDIDATES: usize = 128;
 
 #[derive(Clone, Debug, Eq, PartialEq)]

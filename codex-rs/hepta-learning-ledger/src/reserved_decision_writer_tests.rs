@@ -1,6 +1,9 @@
 //! Real signed-trust and durable-witness fixtures; no worker-execution claim.
 
 use super::*;
+
+#[path = "reserved_outcome_writer_tests.rs"]
+mod reserved_outcome_writer_tests;
 use crate::DecisionReservationBindingV1;
 use crate::input_reservation_context_digest_v1;
 use pretty_assertions::assert_eq;

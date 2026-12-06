@@ -87,7 +87,8 @@ pub fn build_ledger_index_checkpoint(
         .active_records()
         .into_iter()
         .filter_map(|record| match &record.event {
-            LedgerEvent::AuthenticatedOutcomeV2(value) => Some(OutcomeHeadIndexV1 {
+            LedgerEvent::AuthenticatedOutcomeV2(value)
+            | LedgerEvent::AuthenticatedReservedOutcomeV3(crate::AuthenticatedReservedOutcomeRecordV3 { outcome: value, .. }) => Some(OutcomeHeadIndexV1 {
                 episode_id: value.episode_id.clone(),
                 outcome_id: value.outcome_id.clone(),
                 record_id: value.record_id.clone(),
@@ -179,6 +180,7 @@ fn event_kind(event: &LedgerEvent) -> u8 {
         LedgerEvent::RetrievalAssignment(_) => 9,
         LedgerEvent::AuthenticatedInputReservationV1(_) => 10,
         LedgerEvent::AuthenticatedDecisionV3(_) => 11,
+        LedgerEvent::AuthenticatedReservedOutcomeV3(_) => 12,
     }
 }
 

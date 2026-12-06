@@ -13,6 +13,7 @@ use crate::AppendReceipt;
 use crate::AuthenticatedDecisionRecordV2;
 use crate::AuthenticatedDecisionRecordV3;
 use crate::AuthenticatedOutcomeRecordV2;
+use crate::AuthenticatedReservedOutcomeRecordV3;
 use crate::AuthenticatedOutcomeTerminality;
 use crate::CandidateSetCompleteness;
 use crate::CreditAllocationBatchRecordV2;
@@ -43,6 +44,9 @@ mod input_reservation_core;
 
 #[path = "reserved_decision_core.rs"]
 mod reserved_decision_core;
+
+#[path = "reserved_outcome_core.rs"]
+mod reserved_outcome_core;
 
 #[derive(Clone, Debug)]
 struct DecisionIndex {
@@ -365,6 +369,7 @@ impl LearningLedger {
                 self.validate_input_reservation(value)
             }
             LedgerEvent::AuthenticatedDecisionV3(value) => self.validate_reserved_decision(value),
+            LedgerEvent::AuthenticatedReservedOutcomeV3(value) => self.validate_reserved_outcome(value),
         }
     }
 
@@ -542,6 +547,14 @@ impl LearningLedger {
             ));
         }
         let decision = self.decision_for_episode(&outcome.episode_id)?;
+        self.validate_authenticated_outcome_fields(outcome, decision)
+    }
+
+    fn validate_authenticated_outcome_fields(
+        &self,
+        outcome: &AuthenticatedOutcomeRecordV2,
+        decision: &DecisionIndex,
+    ) -> Result<(), LedgerError> {
         if decision.controller_id.is_none()
             || decision.credential_chain_digest.is_none()
             || decision.signing_key_digest.is_none()
@@ -870,7 +883,8 @@ impl LearningLedger {
                     },
                 );
             }
-            LedgerEvent::AuthenticatedOutcomeV2(value) => {
+            LedgerEvent::AuthenticatedOutcomeV2(value)
+            | LedgerEvent::AuthenticatedReservedOutcomeV3(AuthenticatedReservedOutcomeRecordV3 { outcome: value, .. }) => {
                 self.outcomes.insert(
                     value.outcome_id.clone(),
                     OutcomeIndex {
@@ -942,7 +956,8 @@ impl LearningLedger {
                     && indexed
                         .is_some_and(|value| self.outcome_is_current(&outcome.outcome_id, value))
             }
-            LedgerEvent::AuthenticatedOutcomeV2(outcome) => {
+            LedgerEvent::AuthenticatedOutcomeV2(outcome)
+            | LedgerEvent::AuthenticatedReservedOutcomeV3(AuthenticatedReservedOutcomeRecordV3 { outcome, .. }) => {
                 let indexed = self.outcomes.get(&outcome.outcome_id);
                 self.decisions
                     .get(&outcome.episode_id)
@@ -1158,7 +1173,8 @@ fn validate_support_digests(event: &LedgerEvent) -> Result<(), LedgerError> {
         LedgerEvent::Revocation(value) => {
             require_digest(value.reason_digest, "revocation reason")?;
         }
-        LedgerEvent::AuthenticatedOutcomeV2(value) => {
+        LedgerEvent::AuthenticatedOutcomeV2(value)
+        | LedgerEvent::AuthenticatedReservedOutcomeV3(AuthenticatedReservedOutcomeRecordV3 { outcome: value, .. }) => {
             for (digest, label) in [
                 (
                     value.observer_credential_chain_digest,
@@ -1305,6 +1321,7 @@ fn normalize_event(event: &mut LedgerEvent) -> Result<(), LedgerError> {
         | LedgerEvent::Credit(_)
         | LedgerEvent::Revocation(_)
         | LedgerEvent::AuthenticatedOutcomeV2(_)
+        | LedgerEvent::AuthenticatedReservedOutcomeV3(_)
         | LedgerEvent::AuthenticatedInputReservationV1(_)
         | LedgerEvent::UnlearningLineageV1(_)
         | LedgerEvent::PromptDelivery(_) => {}
@@ -1335,6 +1352,7 @@ enum EventKind {
     UnlearningLineageV1,
     AuthenticatedInputReservationV1,
     AuthenticatedDecisionV3,
+    AuthenticatedReservedOutcomeV3,
 }
 
 const fn event_kind_code(kind: EventKind) -> u8 {
@@ -1352,6 +1370,7 @@ const fn event_kind_code(kind: EventKind) -> u8 {
         EventKind::RetrievalAssignment => 9,
         EventKind::AuthenticatedInputReservationV1 => 10,
         EventKind::AuthenticatedDecisionV3 => 11,
+        EventKind::AuthenticatedReservedOutcomeV3 => 12,
     }
 }
 
@@ -1371,6 +1390,7 @@ fn event_kind(event: &LedgerEvent) -> u8 {
             EventKind::AuthenticatedInputReservationV1
         }
         LedgerEvent::AuthenticatedDecisionV3(_) => EventKind::AuthenticatedDecisionV3,
+        LedgerEvent::AuthenticatedReservedOutcomeV3(_) => EventKind::AuthenticatedReservedOutcomeV3,
     };
     event_kind_code(kind)
 }
@@ -1401,6 +1421,9 @@ pub(crate) fn encode_event(event: &LedgerEvent) -> Vec<u8> {
         }
         LedgerEvent::AuthenticatedDecisionV3(value) => {
             crate::reserved_decision::encode_reserved_decision(&mut bytes, value)
+        }
+        LedgerEvent::AuthenticatedReservedOutcomeV3(value) => {
+            crate::reserved_outcome::encode_reserved_outcome(&mut bytes, value)
         }
     }
     bytes

@@ -292,6 +292,7 @@ pub enum LedgerEvent {
     UnlearningLineageV1(UnlearningLineageEventV1),
     AuthenticatedInputReservationV1(crate::AuthenticatedInputReservationRecordV1),
     AuthenticatedDecisionV3(crate::AuthenticatedDecisionRecordV3),
+    AuthenticatedReservedOutcomeV3(crate::AuthenticatedReservedOutcomeRecordV3),
 }
 
 impl LedgerEvent {
@@ -309,6 +310,7 @@ impl LedgerEvent {
             Self::UnlearningLineageV1(value) => &value.record_id,
             Self::AuthenticatedInputReservationV1(value) => &value.record_id,
             Self::AuthenticatedDecisionV3(value) => &value.decision.record_id,
+            Self::AuthenticatedReservedOutcomeV3(value) => &value.outcome.record_id,
         }
     }
 }

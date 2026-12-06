@@ -30,6 +30,9 @@ const DOMAIN: &[u8] = b"hepta.learning-ledger.event.v1";
 #[path = "input_reservation_codec.rs"]
 mod input_reservation_codec;
 
+#[path = "reserved_outcome_codec.rs"]
+mod reserved_outcome_codec;
+
 #[path = "reserved_decision_codec.rs"]
 mod reserved_decision_codec;
 
@@ -297,6 +300,9 @@ pub(crate) fn decode_event(mut input: &[u8]) -> Result<LedgerEvent, DurableLedge
         ),
         11 => LedgerEvent::AuthenticatedDecisionV3(
             reserved_decision_codec::decode_reserved_decision(&mut reader)?,
+        ),
+        12 => LedgerEvent::AuthenticatedReservedOutcomeV3(
+            reserved_outcome_codec::decode_reserved_outcome(&mut reader)?,
         ),
         _ => return Err(DurableLedgerError::Corrupt),
     };
