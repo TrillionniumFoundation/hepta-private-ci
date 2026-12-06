@@ -25,6 +25,9 @@ class FormatterScopeTests(unittest.TestCase):
         patcher = patch.object(FMT, "REPO_ROOT", self.root)
         patcher.start()
         self.addCleanup(patcher.stop)
+        manifest = self.root / ".github" / "format-frozen-artifacts.json"
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text('{"schema":"hepta.format-frozen-rust.v1","entries":[]}\n')
         self.git("init", "-q")
         self.git("config", "user.name", "Scope Test")
         self.git("config", "user.email", "scope@localhost")

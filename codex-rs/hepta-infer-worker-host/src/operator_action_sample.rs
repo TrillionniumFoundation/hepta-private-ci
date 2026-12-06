@@ -69,6 +69,8 @@ impl NativeCalibratedActionSampleV1 {
 
 #[path = "operator_action_dataset.rs"]
 mod dataset;
+// Other test targets include this source without consuming the binary re-export.
+#[allow(unused_imports)]
 pub(crate) use dataset::NativeCalibratedDatasetV1;
 
 /// Freeze the actual supplied score meanings, not an opaque unexplained hash.
@@ -92,8 +94,16 @@ impl PreparedCalibratedTaskV1 {
         score_semantics: &str,
         usage: OperatorSampleUseV1,
     ) -> OperatorResult<Self> {
-        Self::new_with_operator_context(config, request, profile_spec, ordered_candidates,
-            instruction, score_semantics, usage, "")
+        Self::new_with_operator_context(
+            config,
+            request,
+            profile_spec,
+            ordered_candidates,
+            instruction,
+            score_semantics,
+            usage,
+            "",
+        )
     }
 
     /// Additional task material is part of the actual complete input. It is
