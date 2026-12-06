@@ -559,12 +559,11 @@ fn requires_original_runtime_effect_and_exact_live_route() {
     let request = intent();
     let mut cns = owner(root.path(), ready.clone());
     assert!(cns.commit_once(&request).is_err());
-    assert_eq!(
+    assert!(
         cns.read_committed(&request)
             .expect_err("missing authority")
             .to_string()
-            .contains("unavailable"),
-        true
+            .contains("unavailable")
     );
     ready.store(true, Ordering::Release);
     cns.commit_once(&request)

@@ -186,13 +186,9 @@ fn compiled_generic_cns_effect_owner_denies_execute_and_cold_replay_before_port_
         publishes: Arc::clone(&publishes),
     };
 
-    let mut owner = CellSplitCnsCutoverOwnerV1::open(
-        dir.path(),
-        plan.clone(),
-        binding.clone(),
-        make_port(),
-    )
-    .expect("untrusted but correctly shaped CNS owner fixture");
+    let mut owner =
+        CellSplitCnsCutoverOwnerV1::open(dir.path(), plan.clone(), binding.clone(), make_port())
+            .expect("untrusted but correctly shaped CNS owner fixture");
     // Bootstrap is read-only and may inspect a caller-supplied route; only
     // AFTER that point does this test assert the Execute boundary is sealed.
     let before_calls = callbacks.load(Ordering::SeqCst);
@@ -227,13 +223,8 @@ fn compiled_generic_cns_effect_owner_denies_execute_and_cold_replay_before_port_
 
     // An unacknowledged/denied attempt must not become a new effect after
     // reopening the same frozen sidecar under a caller-chosen runtime port.
-    let mut reopened = CellSplitCnsCutoverOwnerV1::open(
-        dir.path(),
-        plan,
-        binding,
-        make_port(),
-    )
-    .expect("original frozen owner can reopen without authorizing effects");
+    let mut reopened = CellSplitCnsCutoverOwnerV1::open(dir.path(), plan, binding, make_port())
+        .expect("original frozen owner can reopen without authorizing effects");
     let before_replay = callbacks.load(Ordering::SeqCst);
     assert!(matches!(
         reopened.commit_once(&intent),

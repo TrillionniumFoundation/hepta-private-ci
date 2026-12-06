@@ -36,10 +36,10 @@ use crate::durable::secure_root;
 use crate::durable::sha256;
 use crate::durable::write_private_new;
 
-#[path = "cell_split_cns_cutover_binding.rs"]
-mod binding;
 #[path = "cell_split_cns_cutover_backend.rs"]
 mod backend;
+#[path = "cell_split_cns_cutover_binding.rs"]
+mod binding;
 
 const FROZEN: &str = "cell-split-cns-frozen.json";
 const RECEIPT_MAX_BYTES: usize = 64 * 1024;

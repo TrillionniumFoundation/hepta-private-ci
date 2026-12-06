@@ -44,7 +44,9 @@ impl<P: CellSplitCnsRuntimePortV1> CellSplitCnsCutoverOwnerV1<P> {
         Ok(())
     }
 
-    pub(super) fn checked_live(&mut self) -> Result<CellSplitCnsLiveRouteV1, CellSplitCnsCutoverErrorV1> {
+    pub(super) fn checked_live(
+        &mut self,
+    ) -> Result<CellSplitCnsLiveRouteV1, CellSplitCnsCutoverErrorV1> {
         let nonce = rand::random::<[u8; 32]>()
             .iter()
             .map(|byte| format!("{byte:02x}"))
