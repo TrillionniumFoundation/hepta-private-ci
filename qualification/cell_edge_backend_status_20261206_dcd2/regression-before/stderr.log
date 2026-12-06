@@ -1,0 +1,109 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/qian-qi/hepta-edge-status-dcd208d0bfcd/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.0
+   Compiling generic-array v0.14.7
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+   Compiling proc-macro2 v1.0.106
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+   Compiling quote v1.0.45
+   Compiling unicode-ident v1.0.22
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+   Compiling serde_core v1.0.229
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling zmij v1.0.19
+   Compiling digest v0.10.7
+   Compiling syn v3.0.3
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+   Compiling cpufeatures v0.2.17
+   Compiling serde_json v1.0.154
+   Compiling cfg-if v1.0.4
+   Compiling serde v1.0.229
+   Compiling serde_derive v1.0.229
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+   Compiling sha2 v0.10.9
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.154` which wasn't produced by cargo metadata
+   Compiling memchr v2.8.1
+   Compiling itoa v1.0.17
+   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/hepta-edge-status-dcd208d0bfcd/source/codex-rs/hepta-types)
+   Compiling diff v0.1.13
+   Compiling yansi v1.0.1
+   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/hepta-edge-status-dcd208d0bfcd/source/codex-rs/hepta-infer-core)
+   Compiling pretty_assertions v1.4.1
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/hepta-edge-status-dcd208d0bfcd/source/codex-rs/hepta-neuron)
+    Finished `test` profile [unoptimized] target(s) in 30.55s
+────────────
+ Nextest run ID 48971494-9a07-4d2d-ac93-4639b1ee8aba with nextest profile: local
+    Starting 2 tests across 1 binary (422 tests skipped)
+        FAIL [   0.008s] (1/2) codex-hepta-neuron cell_edge::tests::edge_preserves_backend_status_and_counts_failed_work_for_both_topologies
+  stdout ───
+
+    running 1 test
+    test cell_edge::tests::edge_preserves_backend_status_and_counts_failed_work_for_both_topologies ... FAILED
+
+    failures:
+
+    failures:
+        cell_edge::tests::edge_preserves_backend_status_and_counts_failed_work_for_both_topologies
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 423 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'cell_edge::tests::edge_preserves_backend_status_and_counts_failed_work_for_both_topologies' (2331928) panicked at hepta-neuron/src/cell_edge_tests.rs:305:13:
+    assertion failed: `(left == right)`
+
+    Diff < left / right > :
+     Err(
+         Driver(
+    <        Rejected,
+    >        Unavailable,
+         ),
+     )
+
+
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+        FAIL [   0.009s] (2/2) codex-hepta-neuron cell_edge::tests::edge_indeterminacy_keeps_outer_action_head_fenced_without_redispatch
+  stdout ───
+
+    running 1 test
+    test cell_edge::tests::edge_indeterminacy_keeps_outer_action_head_fenced_without_redispatch ... FAILED
+
+    failures:
+
+    failures:
+        cell_edge::tests::edge_indeterminacy_keeps_outer_action_head_fenced_without_redispatch
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 423 filtered out; finished in 0.00s
+
+  stderr ───
+
+    thread 'cell_edge::tests::edge_indeterminacy_keeps_outer_action_head_fenced_without_redispatch' (2331927) panicked at hepta-neuron/src/cell_edge_tests.rs:374:5:
+    assertion failed: `(left == right)`
+
+    Diff < left / right > :
+     Err(
+         Encoder(
+             Driver(
+    <            Rejected,
+    >            Indeterminate,
+             ),
+         ),
+     )
+
+
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+────────────
+     Summary [   0.020s] 2 tests run: 0 passed, 2 failed, 422 skipped
+        FAIL [   0.008s] (1/2) codex-hepta-neuron cell_edge::tests::edge_preserves_backend_status_and_counts_failed_work_for_both_topologies
+        FAIL [   0.009s] (2/2) codex-hepta-neuron cell_edge::tests::edge_indeterminacy_keeps_outer_action_head_fenced_without_redispatch
+error: test run failed
+error: recipe `test` failed on line 89 with exit code 100
