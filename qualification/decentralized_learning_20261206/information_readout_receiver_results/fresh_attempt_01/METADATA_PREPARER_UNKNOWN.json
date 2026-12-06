@@ -1,0 +1,38 @@
+{
+  "source_create_error": "h_text_editor returned SSH255 Connection closed; a follow-up h_file_info observed source path absent",
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/venv/bin/python /home/qian-qi/hepta-receiver-information-dcd208d0bfcd/prepare_fresh_publication_01.py\"\n    ],\n    \"created_unix_ms\": 1796579120885,\n    \"cwd\": \"/home/qian-qi/hepta-receiver-information-dcd208d0bfcd\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a24c75d6f5-e37d-148d5\",\n    \"idempotency_key\": \"receiver-information-fresh-publication-inputs-dcd208-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a24c75d6f5-e37d-148d5\",\n    \"request_digest\": \"b7bc158ac479fa45ce638bde149d03f1def41f3da357f8342b2260b84a0c23bd\",\n    \"request_fingerprint\": 13239480690308414021,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a24c75d6f5-e37d-148d5\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a24c75d6f5-e37d-148d5\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a24c75d6f5-e37d-148d5'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "source_path_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'prepare_fresh_publication_01.py'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "scope": "Packaging-only metadata preparer, not fresh experiment/audit/archive execution; no relaunch performed. Metadata can be prepared through reads of existing pinned files."
+}

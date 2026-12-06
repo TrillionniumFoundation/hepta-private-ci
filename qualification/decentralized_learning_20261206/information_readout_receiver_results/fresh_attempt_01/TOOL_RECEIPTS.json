@@ -1,0 +1,94 @@
+{
+  "schema": "hepta.receiver-fresh-tool-receipts.v1",
+  "fresh_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/venv/bin/python /home/qian-qi/hepta-receiver-information-dcd208d0bfcd/materialized-01/source/qualification/decentralized_learning_20261206/information_readout_receiver/outer_run.py /home/qian-qi/hepta-receiver-information-dcd208d0bfcd/fresh-attempt-01-outer evaluate --upstream /home/qian-qi/hepta-receiver-information-dcd208d0bfcd/materialized-01/upstream --parent-fit /home/qian-qi/hepta-receiver-information-dcd208d0bfcd/materialized-01/parent_fit --output /home/qian-qi/hepta-receiver-information-dcd208d0bfcd/fresh-attempt-01 --source-commit 35d9496f8ac5bf6a92db458d7eed7f0263a19159 --fit /home/qian-qi/hepta-receiver-information-dcd208d0bfcd/fit-attempt-01 --fit-commit b977d75a3483ea57641b266db36f11fc7eb02b5c --fit-manifest-sha256 8b403bf9d62bf8dc7186c587a47ee0727970c9fb0cd1b5ce52221b31ac787f1e\"\n    ],\n    \"created_unix_ms\": 1796577772580,\n    \"cwd\": \"/home/qian-qi/hepta-receiver-information-dcd208d0bfcd\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a24c614424-e37d-147f0\",\n    \"idempotency_key\": \"receiver-information-fresh-dcd208-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a24c614424-e37d-147f0\",\n    \"request_digest\": \"aa146ca773f3359388b46ed0f76fb8c4b073e8519149c52ed0dcbce4d52b000d\",\n    \"request_fingerprint\": 12255539952442619283,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a24c614424-e37d-147f0\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a24c614424-e37d-147f0\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "fresh_terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796578020851,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a24c614424-e37d-147f0\",\n  \"launch_nonce\": \"ba1ef6eea671f8a1950d6b6169129b99\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1235,\n      \"stored\": 1235\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "audit_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/venv/bin/python /home/qian-qi/hepta-receiver-information-dcd208d0bfcd/run_stored_fresh_audit_01.py --fresh-seal 0a80a7b9e96b66510bebb3f1e255c58a749a13ef522ea3fe02d35bafe3c3d9ba --fit-commit b977d75a3483ea57641b266db36f11fc7eb02b5c\"\n    ],\n    \"created_unix_ms\": 1796578233633,\n    \"cwd\": \"/home/qian-qi/hepta-receiver-information-dcd208d0bfcd\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a24c684d21-e37d-1483f\",\n    \"idempotency_key\": \"receiver-information-stored-fresh-audit-dcd208-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a24c684d21-e37d-1483f\",\n    \"request_digest\": \"34e3d2a88f2fff17d88a6d2e8059913d75492c58272dfa8a1fad269a189ac8bb\",\n    \"request_fingerprint\": 3811121331084197655,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a24c684d21-e37d-1483f\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a24c684d21-e37d-1483f\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "audit_terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796578242833,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a24c684d21-e37d-1483f\",\n  \"launch_nonce\": \"b3ad8c114de6c3f651ed345f047ac058\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1455,\n      \"stored\": 1455\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "packaging_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/venv/bin/python /home/qian-qi/hepta-receiver-information-dcd208d0bfcd/package_fresh_01.py\"\n    ],\n    \"created_unix_ms\": 1796578348387,\n    \"cwd\": \"/home/qian-qi/hepta-receiver-information-dcd208d0bfcd\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a24c6a0d63-e37d-14858\",\n    \"idempotency_key\": \"receiver-information-fresh-package-dcd208-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a24c6a0d63-e37d-14858\",\n    \"request_digest\": \"ea1ba04054ccb00a3401da92c71b38399199904a552ac7c63b2a0e860b86fdb4\",\n    \"request_fingerprint\": 16869253027407376394,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a24c6a0d63-e37d-14858\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a24c6a0d63-e37d-14858\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "packaging_terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796578367161,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a24c6a0d63-e37d-14858\",\n  \"launch_nonce\": \"05d53b5924b640045a6d2e87ecaef63e\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 3741,\n      \"stored\": 3741\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "transport_read_failures_known_at_metadata_freeze": [
+    {
+      "stage": "read_archive_chunks",
+      "file": "receiver-fresh-65201-wide.tar.xz",
+      "reported_chunk": 30,
+      "reported_error": "chunk read failed 30",
+      "scope": "original functions g4:491 returned only this generic wrapper error; underlying tool error was not retained by wrapper",
+      "subsequent_action": "read-only same-file chunk 30 succeeded with unchanged native full SHA and version; no experiment or Git mutation was repeated"
+    },
+    {
+      "stage": "read_archive_chunks",
+      "file": "receiver-fresh-65201-wide.tar.xz",
+      "chunk": 8,
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    }
+  ],
+  "note": "Original tool receipts; read-only transport retries do not rerun numerical jobs. Later transfer receipts appear in final transport manifest."
+}
