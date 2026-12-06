@@ -34,8 +34,10 @@ impl Fixture {
             task_root: self.root.join("task"),
             agent_id: AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")?,
             agentd_bin: self.root.join("agentd"),
-            provider_home: self.root.join("provider"),
-            agent_config: self.root.join("config.toml"),
+            provider: ProviderMode::Borrowed {
+                provider_home: self.root.join("provider"),
+                agent_config: self.root.join("config.toml"),
+            },
             lifetime: Duration::from_secs(5),
         })
     }
@@ -55,6 +57,20 @@ impl Fixture {
             "--lifetime-seconds".into(),
             "5".into(),
         ]
+    }
+
+    fn local_arguments(&self) -> Vec<OsString> {
+        let mut arguments = self.arguments();
+        arguments.drain(6..10);
+        arguments.extend([
+            "--local-ollama-model".into(),
+            "hepta-task-local:q4".into(),
+            "--local-context-tokens".into(),
+            "4096".into(),
+            "--local-idle-timeout-ms".into(),
+            "120000".into(),
+        ]);
+        arguments
     }
 }
 
@@ -106,8 +122,14 @@ fn isolated_launcher_rejects_aliases_public_config_and_shared_parent_before_crea
 {
     let fixture = Fixture::new()?;
     let mut options = fixture.options()?;
-    std::os::unix::fs::symlink(&options.agent_config, fixture.root.join("config-link"))?;
-    options.agent_config = fixture.root.join("config-link");
+    std::os::unix::fs::symlink(
+        fixture.root.join("config.toml"),
+        fixture.root.join("config-link"),
+    )?;
+    options.provider = ProviderMode::Borrowed {
+        provider_home: fixture.root.join("provider"),
+        agent_config: fixture.root.join("config-link"),
+    };
     assert!(prepare(options).is_err());
     assert!(!fixture.root.join("task").exists());
     std::fs::hard_link(
@@ -215,6 +237,160 @@ async fn isolated_launcher_observes_actual_child_failure_without_restart_or_read
     assert_eq!(
         std::fs::read(record.layout.home_root().join("start-count"))?,
         b"startup"
+    );
+    Ok(())
+}
+
+#[test]
+fn isolated_launcher_local_mode_needs_no_account_and_freezes_loopback_config() -> Result<()> {
+    let fixture = Fixture::new()?;
+    // Local selection must work without ever reading the former account/config paths.
+    std::fs::remove_dir_all(fixture.root.join("provider"))?;
+    std::fs::remove_file(fixture.root.join("config.toml"))?;
+    let options = parse_options(fixture.local_arguments().into_iter())?;
+    assert!(options.provider.agentd_arguments().is_empty());
+    let prepared = prepare(options)?;
+    let snapshot = prepared.registry.load()?;
+    let record = snapshot
+        .agent(&prepared.options.agent_id)
+        .context("missing local agent")?;
+    let config = std::fs::read_to_string(record.layout.home_root().join("config.toml"))?;
+    assert_eq!(
+        config,
+        concat!(
+            "model = \"hepta-task-local:q4\"\n",
+            "model_provider = \"hepta_local_ollama\"\n",
+            "model_context_window = 4096\n",
+            "model_auto_compact_token_limit = 3072\n",
+            "approval_policy = \"never\"\n",
+            "sandbox_mode = \"read-only\"\n",
+            "cli_auth_credentials_store = \"file\"\n\n",
+            "[model_providers.hepta_local_ollama]\n",
+            "name = \"Isolated local Ollama\"\n",
+            "base_url = \"http://127.0.0.1:11434/v1\"\n",
+            "wire_api = \"responses\"\n",
+            "requires_openai_auth = false\n",
+            "supports_websockets = false\n",
+            "request_max_retries = 0\n",
+            "stream_max_retries = 0\n",
+            "stream_idle_timeout_ms = 120000\n",
+        )
+    );
+    assert!(!record.layout.home_root().join("auth.json").exists());
+    assert!(!fixture.root.join("provider").exists());
+    assert_eq!(prepared.receipt["borrowed_provider_home"], Value::Null);
+    assert_eq!(
+        prepared.receipt["provider_profile"]["model_identity_verified"],
+        false
+    );
+    assert_eq!(
+        prepared.receipt["provider_profile"]["final_answer_phase_verified"],
+        false
+    );
+    assert_eq!(
+        prepared.receipt["provider_profile"]["server_context_or_output_limit_enforced"],
+        false
+    );
+    assert_eq!(record.lifecycle.lifecycle, AgentLifecycle::Stopped);
+    assert_eq!(record.lifecycle.generation, 0);
+    Ok(())
+}
+
+#[test]
+fn isolated_launcher_local_mode_rejects_mixing_injection_and_unbounded_limits() -> Result<()> {
+    let fixture = Fixture::new()?;
+    let valid = fixture.local_arguments();
+    for tail in [
+        vec![
+            "--borrowed-provider-auth-store".into(),
+            fixture.root.join("provider").into_os_string(),
+        ],
+        vec![
+            "--agent-config".into(),
+            fixture.root.join("config.toml").into_os_string(),
+        ],
+    ] {
+        let mut arguments = valid.clone();
+        arguments.extend(tail);
+        assert!(parse_options(arguments.into_iter()).is_err());
+    }
+    for (flag, value) in [
+        ("--local-ollama-model", ""),
+        ("--local-ollama-model", "../model"),
+        ("--local-ollama-model", "https://other.example/model"),
+        ("--local-ollama-model", "model\"\nrequires_openai_auth=true"),
+        ("--local-ollama-model", "model:"),
+        ("--local-ollama-model", "model:tag:extra"),
+        ("--local-context-tokens", "1023"),
+        ("--local-context-tokens", "32769"),
+        ("--local-idle-timeout-ms", "999"),
+        ("--local-idle-timeout-ms", "300001"),
+    ] {
+        let mut arguments = valid.clone();
+        let index = arguments
+            .iter()
+            .position(|argument| argument == flag)
+            .context("flag missing")?;
+        arguments[index + 1] = value.into();
+        assert!(parse_options(arguments.into_iter()).is_err(), "{flag}");
+    }
+    for flag in [
+        "--local-ollama-model",
+        "--local-context-tokens",
+        "--local-idle-timeout-ms",
+    ] {
+        let mut arguments = valid.clone();
+        let index = arguments
+            .iter()
+            .position(|argument| argument == flag)
+            .context("flag missing")?;
+        arguments.drain(index..index + 2);
+        assert!(parse_options(arguments.into_iter()).is_err());
+    }
+    assert!(!fixture.root.join("task").exists());
+    Ok(())
+}
+
+#[tokio::test]
+async fn isolated_launcher_local_child_receives_no_borrowed_auth_and_is_not_restarted() -> Result<()>
+{
+    let fixture = Fixture::new()?;
+    std::fs::write(
+        fixture.root.join("agentd"),
+        b"#!/bin/sh\n[ \"$#\" -eq 0 ] || exit 9\nprintf local >> \"$CODEX_HOME/start-count\"\nexit 7\n",
+    )?;
+    assert!(
+        run_isolated_agent_launcher(fixture.local_arguments().into_iter())
+            .await
+            .is_err()
+    );
+    let registry =
+        FleetRegistry::open_existing(HeptaFleetRoot::parse(fixture.root.join("task/fleet"))?)?;
+    let snapshot = registry.load()?;
+    let record = snapshot
+        .agent(&fixture.options()?.agent_id)
+        .context("missing local agent")?;
+    assert_eq!(
+        std::fs::read(record.layout.home_root().join("start-count"))?,
+        b"local"
+    );
+    assert!(!record.layout.home_root().join("auth.json").exists());
+    assert_eq!(
+        std::fs::read(fixture.root.join("provider/auth.json"))?,
+        b"synthetic credential sentinel"
+    );
+    let exit: Value =
+        serde_json::from_slice(&std::fs::read(fixture.root.join("task/launch-exit.json"))?)?;
+    assert_eq!(exit["owned_child_stopped"], true);
+    assert_eq!(exit["run_succeeded"], false);
+    assert!(
+        run_isolated_agent_launcher(fixture.local_arguments().into_iter())
+            .await
+            .is_err()
+    );
+    assert_eq!(
+        std::fs::read(record.layout.home_root().join("start-count"))?,
+        b"local"
     );
     Ok(())
 }

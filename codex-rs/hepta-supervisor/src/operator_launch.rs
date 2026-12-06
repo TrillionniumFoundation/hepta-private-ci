@@ -40,12 +40,15 @@ const MAX_BINARY_BYTES: u64 = 1024 * 1024 * 1024;
 const READY_TIMEOUT: Duration = Duration::from_secs(120);
 const TICK_INTERVAL: Duration = Duration::from_millis(25);
 
+#[path = "operator_launch_provider.rs"]
+mod provider;
+use provider::ProviderMode;
+
 struct Options {
     task_root: PathBuf,
     agent_id: AgentId,
     agentd_bin: PathBuf,
-    provider_home: PathBuf,
-    agent_config: PathBuf,
+    provider: ProviderMode,
     lifetime: Duration,
 }
 
@@ -74,10 +77,7 @@ pub async fn run_isolated_agent_launcher(arguments: impl Iterator<Item = OsStrin
     );
     let command = AgentCommand::new(
         &prepared.options.agentd_bin,
-        vec![
-            "--borrowed-provider-auth-store".into(),
-            prepared.options.provider_home.as_os_str().to_owned(),
-        ],
+        prepared.options.provider.agentd_arguments(),
     )?;
     let mut terminate = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())?;
     let mut interrupt = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::interrupt())?;
@@ -115,6 +115,9 @@ fn parse_options(mut arguments: impl Iterator<Item = OsString>) -> Result<Option
                     | "--borrowed-provider-auth-store"
                     | "--agent-config"
                     | "--lifetime-seconds"
+                    | "--local-ollama-model"
+                    | "--local-context-tokens"
+                    | "--local-idle-timeout-ms"
             ),
             "unknown launcher argument"
         );
@@ -138,8 +141,6 @@ fn parse_options(mut arguments: impl Iterator<Item = OsString>) -> Result<Option
             .map_err(|_| anyhow::anyhow!("agent id is not UTF-8"))?,
     )?;
     let agentd_bin = required("--agentd-bin")?.into();
-    let provider_home = required("--borrowed-provider-auth-store")?.into();
-    let agent_config = required("--agent-config")?.into();
     let seconds = required("--lifetime-seconds")?
         .into_string()
         .map_err(|_| anyhow::anyhow!("lifetime is not UTF-8"))?
@@ -148,12 +149,12 @@ fn parse_options(mut arguments: impl Iterator<Item = OsString>) -> Result<Option
         (1..=86_400).contains(&seconds),
         "lifetime must be 1..86400 seconds"
     );
+    let provider = ProviderMode::from_flags(&mut values)?;
     Ok(Options {
         task_root,
         agent_id,
         agentd_bin,
-        provider_home,
-        agent_config,
+        provider,
         lifetime: Duration::from_secs(seconds),
     })
 }
@@ -181,13 +182,7 @@ fn prepare(options: Options) -> Result<Prepared> {
         ) == options.task_root,
         "task root must be normalized"
     );
-    validate_directory(&options.provider_home, false)?;
-    ensure!(
-        !options.task_root.starts_with(&options.provider_home)
-            && !options.provider_home.starts_with(&options.task_root),
-        "task and provider roots overlap"
-    );
-    let (config, config_digest) = read_config(&options.agent_config)?;
+    let (config, config_digest) = options.provider.config(&options.task_root)?;
     let binary_digest = binary_digest(&options.agentd_bin)?;
     let root = HeptaFleetRoot::parse(options.task_root.join("fleet"))?;
     let layout = root.layout().agent(&options.agent_id);
@@ -230,7 +225,8 @@ fn prepare(options: Options) -> Result<Prepared> {
         "agentd_binary": options.agentd_bin,
         "agentd_binary_sha256": binary_digest,
         "agent_config_sha256": config_digest,
-        "borrowed_provider_home": options.provider_home,
+        "borrowed_provider_home": options.provider.borrowed_home(),
+        "provider_profile": options.provider.receipt(),
         "credentials_copied": false,
         "inference_authority_created": false,
         "learning_authority_created": false,
