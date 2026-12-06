@@ -251,3 +251,7 @@ mod tests;
 #[cfg(test)]
 #[path = "contract_tests.rs"]
 mod contract_tests;
+
+#[cfg(test)]
+#[path = "contract_compatibility_tests.rs"]
+mod contract_compatibility_tests;
