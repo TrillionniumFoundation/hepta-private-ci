@@ -17,6 +17,7 @@ use crate::LedgerEvent;
 use crate::LedgerRecord;
 use crate::LedgerSnapshot;
 use crate::SignedLearningEvidenceV1;
+use crate::VerifiedLearningEvidenceV1;
 use crate::freeze_dataset_receipt_v3;
 use crate::verify_dataset_snapshot_receipt_v3;
 
@@ -126,6 +127,14 @@ impl LedgerWriter {
         receipt: &ReservedDatasetSnapshotReceiptV1,
         now: u64,
     ) -> Result<(), ProductionLedgerError> {
+        self.revalidate_reserved_dataset_authority_v1(receipt, now).map(drop)
+    }
+
+    fn revalidate_reserved_dataset_authority_v1(
+        &self,
+        receipt: &ReservedDatasetSnapshotReceiptV1,
+        now: u64,
+    ) -> Result<VerifiedLearningEvidenceV1, ProductionLedgerError> {
         self.require_reserved_dataset_witness()?;
         let dataset = &receipt.dataset;
         verify_dataset_snapshot_receipt_v3(dataset, now)?;
@@ -177,7 +186,7 @@ impl LedgerWriter {
                 return Err(ProductionLedgerError::Binding("reserved dataset original owner"));
             }
         }
-        Ok(())
+        Ok(verified)
     }
 
     /// Borrow only canonical current records after owner-bound V3 verification.
@@ -186,8 +195,20 @@ impl LedgerWriter {
         receipt: &ReservedDatasetSnapshotReceiptV1,
         now: u64,
     ) -> Result<Vec<&LedgerRecord>, ProductionLedgerError> {
-        self.revalidate_reserved_dataset_v1(receipt, now)?;
-        self.read_dataset_records(&receipt.dataset, now)
+        self.read_reserved_dataset_records_with_authority_v1(receipt, now)
+            .map(|(records, _authority)| records)
+    }
+
+    /// Authenticate the complete original-owner projection once and retain its
+    /// Evaluator proof for cheap current-window checks during one immutable
+    /// owner borrow. The proof alone does not establish a source projection.
+    pub fn read_reserved_dataset_records_with_authority_v1(
+        &self,
+        receipt: &ReservedDatasetSnapshotReceiptV1,
+        now: u64,
+    ) -> Result<(Vec<&LedgerRecord>, VerifiedLearningEvidenceV1), ProductionLedgerError> {
+        let authority = self.revalidate_reserved_dataset_authority_v1(receipt, now)?;
+        Ok((self.read_dataset_records(&receipt.dataset, now)?, authority))
     }
 
     fn require_reserved_dataset_witness(&self) -> Result<(), ProductionLedgerError> {

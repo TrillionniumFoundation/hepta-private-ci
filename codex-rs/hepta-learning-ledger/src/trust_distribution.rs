@@ -4,7 +4,8 @@
 //! The host pins a root public key and supplies a root-signed immutable signer
 //! distribution. This module verifies that signature, scope and validity window,
 //! enforces monotonic generation/authority rotation, and returns the only
-//! ActivatedLearningTrustV1 value accepted by LedgerWriter.
+//! ActivatedLearningTrustV1 value accepted by LedgerWriter. The returned
+//! verifier retains the root/distribution window for every later admission.
 
 use std::error::Error as StdError;
 use std::fmt;
@@ -176,7 +177,11 @@ pub fn activate_learning_trust(
         generation: distribution.generation,
         effective_at: distribution.effective_at,
         distribution_digest,
-        verifier,
+        verifier: verifier.with_activated_trust_window(
+            distribution.effective_at.max(root.valid_from),
+            signed.expires_at.min(root.expires_at),
+            root.revoked_at,
+        ),
     })
 }
 
