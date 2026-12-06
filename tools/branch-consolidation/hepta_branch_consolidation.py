@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 from typing import Any
 
 REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
@@ -50,6 +51,73 @@ def ancestor(root: Path, older: str, newer: str) -> bool:
     return result.returncode == 0
 
 
+def require_complete_history(root: Path) -> None:
+    if git(root, "rev-parse", "--is-shallow-repository").stdout.strip() != "false":
+        raise RefSafetyError("Shallow history cannot qualify branch retirement")
+
+
+def verify_independent_backup(bundle: Path, heads: dict[str, str]) -> dict[str, str]:
+    """Restore every frozen ref without borrowing the source repository's objects."""
+    bundle = bundle.resolve(strict=True)
+    bundle_digest = sha256(bundle)
+    environment = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    environment.update({
+        "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_SYSTEM": os.devnull,
+        "GIT_CONFIG_GLOBAL": os.devnull, "GIT_NO_REPLACE_OBJECTS": "1",
+        "GIT_GRAFT_FILE": os.devnull, "GIT_NO_LAZY_FETCH": "1",
+        "GIT_TERMINAL_PROMPT": "0", "GIT_ALLOW_PROTOCOL": "file",
+    })
+    with tempfile.TemporaryDirectory(prefix="hepta-branch-restore-") as directory:
+        recovered = Path(directory)
+
+        def restore_git(*args: str, input_text: str | None = None) -> str:
+            result = subprocess.run(
+                ["git", "--no-replace-objects", "-C", str(recovered), *args],
+                capture_output=True, text=True, encoding="utf-8", errors="surrogateescape",
+                timeout=300, env=environment, input=input_text,
+            )
+            if result.returncode:
+                raise RefSafetyError(
+                    f"Independent backup {args[0]} failed: {result.stderr[-4000:]}"
+                )
+            return result.stdout
+
+        restore_git("init", "--bare", "--template=")
+        # Verifying in an empty repository rejects bundles with prerequisites that
+        # a verification in the working repository would silently satisfy.
+        restore_git("bundle", "verify", str(bundle))
+        bundled = {}
+        for line in restore_git("bundle", "list-heads", str(bundle)).splitlines():
+            sha, ref = line.split(" ", 1)
+            bundled[ref] = sha
+        for name, sha in heads.items():
+            if bundled.get(f"refs/remotes/origin/{name}") != sha:
+                raise RefSafetyError("Independent backup omits a frozen branch")
+        # Unbundle the complete pack before checking its objects and frozen refs.
+        restore_git("bundle", "unbundle", str(bundle))
+        restore_git("update-ref", "--stdin", input_text="".join(
+            f"create refs/remotes/origin/{name} {sha}\n" for name, sha in heads.items()
+        ))
+        if (restore_git("remote").strip()
+                or restore_git("rev-parse", "--is-shallow-repository").strip() != "false"
+                or (recovered / "objects/info/alternates").exists()
+                or (recovered / "objects/info/http-alternates").exists()
+                or any((recovered / "objects").rglob("*.promisor"))):
+            raise RefSafetyError("Independent backup depends on external or incomplete objects")
+        restore_git("fsck", "--full", "--strict", "--no-reflogs")
+        restored = {
+            name: restore_git(
+                "rev-parse", "--verify", f"refs/remotes/origin/{name}^{{commit}}",
+            ).strip()
+            for name in heads
+        }
+        if restored != heads:
+            raise RefSafetyError("Independent backup restored different branch heads")
+        if sha256(bundle) != bundle_digest:
+            raise RefSafetyError("Backup changed during independent restoration")
+        return restored
+
+
 def branch_limit(value: int) -> int:
     if type(value) is not int or not 1 <= value <= MAX_BRANCHES:
         raise RefSafetyError(f"Branch limit must be between 1 and {MAX_BRANCHES}")
@@ -88,10 +156,14 @@ def protected_manifest(
     return branches, raw
 
 
+def protected_name(name: str, protected: dict[str, str]) -> bool:
+    return name in protected or re.search(r"(?:^|[/_-])hia(?:$|[/_-])", name, re.IGNORECASE) is not None
+
+
 def disposition(name: str, default: str, included: bool, protected: dict[str, str]) -> str:
     if name == "main":
         return "keep_main"
-    if name in protected:
+    if protected_name(name, protected):
         return "keep_protected"
     if name == default:
         return "keep_default"
@@ -128,8 +200,10 @@ def plan_retirement(
 ) -> dict[str, Any]:
     branch_limit(max_branches)
     protected, raw_manifest = protected_manifest(root, protected_refs, max_branches)
+    require_complete_history(root)
     output.mkdir(parents=True, exist_ok=False)
     fetch_heads(root)
+    require_complete_history(root)
     heads = remote_heads(root, max_branches)
     default = remote_default(root)
     rows = []
@@ -145,7 +219,7 @@ def plan_retirement(
             "ancestorOfMain": included,
             "disposition": disposition(name, default, included, protected),
         }
-        if not included and name in protected:
+        if not included and protected_name(name, protected):
             row["mergePreviewSkippedReason"] = "protected_by_manifest"
         elif not included:
             bases = git(root, "merge-base", "--all", heads["main"], sha, check=False)
@@ -166,14 +240,7 @@ def plan_retirement(
         raise RefSafetyError("Remote changed before backup; no cleanup authorized")
     bundle = output / "all-branches.bundle"
     git(root, "bundle", "create", str(bundle.resolve()), "--all")
-    git(root, "bundle", "verify", str(bundle.resolve()))
-    bundled = {}
-    for line in git(root, "bundle", "list-heads", str(bundle.resolve())).stdout.splitlines():
-        sha, ref = line.split(" ", 1)
-        bundled[ref] = sha
-    for name, sha in heads.items():
-        if bundled.get(f"refs/remotes/origin/{name}") != sha:
-            raise RefSafetyError("Backup does not contain every frozen branch")
+    verify_independent_backup(bundle, heads)
     if raw_manifest is not None:
         (output / "protected-refs.json").write_bytes(raw_manifest)
     plan = {
@@ -223,8 +290,10 @@ def apply_retirement(
         raise RefSafetyError("Backup missing or changed")
     if git(root, "remote", "get-url", "origin").stdout.strip() != plan["remoteUrl"]:
         raise RefSafetyError("Remote changed after planning")
-    git(root, "bundle", "verify", str(bundle.resolve()))
+    require_complete_history(root)
+    verify_independent_backup(bundle, {row["branch"]: row["sha"] for row in plan["branches"]})
     fetch_heads(root)
+    require_complete_history(root)
     current = remote_heads(root, max_branches)
     default = remote_default(root)
     if not ancestor(root, plan["main"], current["main"]):
@@ -237,7 +306,7 @@ def apply_retirement(
         if (row["ancestorOfMain"] is not included
                 or row["disposition"] != disposition(name, plan["defaultBranch"], included, protected)):
             raise RefSafetyError("Frozen branch disposition changed")
-        if name in protected:
+        if protected_name(name, protected):
             skipped.append({"branch": name, "reason": "protected_by_manifest"})
         elif name in ("main", default):
             skipped.append({"branch": name, "reason": "main_or_live_default"})
@@ -272,7 +341,9 @@ def apply_retirement(
     receipt["remainingHeads"] = after
     live_default = remote_default(root)
     receipt["singleMainRefVerified"] = list(after) == ["main"] and live_default == "main"
-    kept = {"main"} | {row["branch"] for row in plan["branches"] if row["branch"] in protected}
+    kept = {"main"} | {
+        row["branch"] for row in plan["branches"] if protected_name(row["branch"], protected)
+    }
     receipt["mainAndProtectedRefsVerified"] = set(after) == kept and live_default == "main"
     (output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     if receipt.get("error"):

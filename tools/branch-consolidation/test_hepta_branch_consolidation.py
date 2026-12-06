@@ -1,6 +1,7 @@
 """Real local Git remotes exercise backup, ancestry, races and atomic deletion."""
 from pathlib import Path
 import json
+import os
 import subprocess
 import tempfile
 import unittest
@@ -47,6 +48,153 @@ class RetirementTests(unittest.TestCase):
             "branches": branches,
         }))
         return path
+
+    def rebind_bundle(self, plan):
+        plan["bundleSha256"] = tool.sha256(self.out / "all-branches.bundle")
+        (self.out / "plan.json").write_text(json.dumps(plan))
+        return tool.sha256(self.out / "plan.json")
+
+    def test_backup_restores_without_source_repositories_or_git_environment(self):
+        plan, _ = self.prepare()
+        expected = {row["branch"]: row["sha"] for row in plan["branches"]}
+        self.root.rename(self.home / "disconnected-work")
+        self.remote.rename(self.home / "disconnected-remote.git")
+        from unittest.mock import patch
+        with patch.dict(os.environ, {
+            "GIT_DIR": str(self.root / ".git"),
+            "GIT_OBJECT_DIRECTORY": str(self.root / ".git/objects"),
+            "GIT_ALTERNATE_OBJECT_DIRECTORIES": str(self.remote / "objects"),
+        }):
+            self.assertEqual(
+                tool.verify_independent_backup(self.out / "all-branches.bundle", expected),
+                expected,
+            )
+
+    def test_missing_backup_cannot_delete_branches(self):
+        _, digest = self.prepare()
+        before = tool.remote_heads(self.root)
+        (self.out / "all-branches.bundle").unlink()
+        with self.assertRaises((OSError, tool.RefSafetyError)):
+            tool.apply_retirement(self.root, self.out, digest)
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_backup_changed_during_independent_restore_cannot_delete_branches(self):
+        _, digest = self.prepare()
+        before = tool.remote_heads(self.root)
+        original_run = subprocess.run
+
+        def changing_run(args, **kwargs):
+            result = original_run(args, **kwargs)
+            if "fsck" in args:
+                with (self.out / "all-branches.bundle").open("ab") as stream:
+                    stream.write(b"concurrent corruption")
+            return result
+
+        from unittest.mock import patch
+        with patch.object(tool.subprocess, "run", changing_run):
+            with self.assertRaisesRegex(tool.RefSafetyError, "changed during independent restoration"):
+                tool.apply_retirement(self.root, self.out, digest)
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_rehashed_truncated_pack_cannot_delete_branches(self):
+        plan, _ = self.prepare()
+        before = tool.remote_heads(self.root)
+        bundle = self.out / "all-branches.bundle"
+        bundle.write_bytes(bundle.read_bytes()[:-32])
+        # Header verification in the populated source cannot detect this failure.
+        tool.git(self.root, "bundle", "verify", str(bundle))
+        with self.assertRaises(tool.RefSafetyError):
+            tool.apply_retirement(self.root, self.out, self.rebind_bundle(plan))
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_rehashed_prerequisite_bundle_cannot_delete_branches(self):
+        plan, _ = self.prepare()
+        before = tool.remote_heads(self.root)
+        bundle = self.out / "all-branches.bundle"
+        tool.git(self.root, "bundle", "create", str(bundle), "--all", f"^{before['main']}")
+        tool.git(self.root, "bundle", "verify", str(bundle))
+        with self.assertRaises(tool.RefSafetyError):
+            tool.apply_retirement(self.root, self.out, self.rebind_bundle(plan))
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_rehashed_pack_missing_blob_cannot_borrow_source_objects(self):
+        plan, _ = self.prepare()
+        before = tool.remote_heads(self.root)
+        bundle = self.out / "all-branches.bundle"
+        header = bundle.read_bytes().split(b"\n\n", 1)[0] + b"\n\n"
+        pack = subprocess.run(
+            ["git", "-C", str(self.root), "pack-objects", "--stdout", "--revs", "--filter=blob:none"],
+            input="\n".join(before.values()).encode() + b"\n", capture_output=True, check=True,
+            timeout=30,
+        ).stdout
+        bundle.write_bytes(header + pack)
+        tool.git(self.root, "bundle", "verify", str(bundle))
+        with self.assertRaises(tool.RefSafetyError):
+            tool.apply_retirement(self.root, self.out, self.rebind_bundle(plan))
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_strict_fsck_rejects_malformed_tree_in_backup(self):
+        plan, _ = self.prepare()
+        before = tool.remote_heads(self.root)
+        bundle = self.out / "all-branches.bundle"
+        header = bundle.read_bytes().split(b"\n\n", 1)[0] + b"\n\n"
+        blob = tool.git(self.root, "rev-parse", "HEAD:source.txt").stdout.strip()
+        broken_tree = subprocess.run(
+            ["git", "-C", str(self.root), "hash-object", "--literally", "-t", "tree", "-w", "--stdin"],
+            input=b"100644 .git\0" + bytes.fromhex(blob),
+            capture_output=True, check=True, timeout=30,
+        ).stdout.strip()
+        objects = [line.split(" ", 1)[0].encode() for line in
+                   tool.git(self.root, "rev-list", "--objects", "--all").stdout.splitlines()]
+        pack = subprocess.run(
+            ["git", "-C", str(self.root), "pack-objects", "--stdout"],
+            input=b"\n".join([*objects, broken_tree]) + b"\n", capture_output=True,
+            check=True, timeout=30,
+        ).stdout
+        bundle.write_bytes(header + pack)
+        tool.git(self.root, "bundle", "verify", str(bundle))
+        with self.assertRaisesRegex(tool.RefSafetyError, "Independent backup fsck failed"):
+            tool.apply_retirement(self.root, self.out, self.rebind_bundle(plan))
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_rehashed_bundle_missing_frozen_head_cannot_delete_branches(self):
+        plan, _ = self.prepare()
+        before = tool.remote_heads(self.root)
+        bundle = self.out / "all-branches.bundle"
+        tool.git(self.root, "bundle", "create", str(bundle), "main")
+        tool.git(self.root, "bundle", "verify", str(bundle))
+        with self.assertRaises(tool.RefSafetyError):
+            tool.apply_retirement(self.root, self.out, self.rebind_bundle(plan))
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+    def test_shallow_source_cannot_claim_recoverable_history(self):
+        shallow = self.home / "shallow"
+        subprocess.run(
+            ["git", "clone", "--depth=1", "--no-single-branch", self.remote.as_uri(), str(shallow)],
+            capture_output=True, check=True, timeout=30,
+        )
+        self.assertEqual(tool.git(shallow, "rev-parse", "--is-shallow-repository").stdout.strip(), "true")
+        before = tool.remote_heads(shallow)
+        with self.assertRaisesRegex(tool.RefSafetyError, "Shallow history"):
+            tool.plan_retirement(shallow, self.out)
+        self.assertEqual(tool.remote_heads(shallow), before)
+        self.assertFalse((self.out / "plan.json").exists())
+
+    def test_hia_names_survive_without_an_explicit_manifest(self):
+        base = tool.remote_heads(self.root)["main"]
+        tool.git(self.root, "merge", "--ff-only", "unmerged")
+        tool.git(self.root, "push", "origin", "main")
+        names = ["codex/hia-already-merged", "integration/HIA/current"]
+        for name in names:
+            tool.git(self.remote, "update-ref", f"refs/heads/{name}", base)
+        _, digest = self.prepare()
+        before = tool.remote_heads(self.root)
+        receipt = tool.apply_retirement(self.root, self.out, digest)
+        self.assertEqual(tool.remote_heads(self.root), {
+            "main": before["main"], **dict.fromkeys(names, base),
+        })
+        self.assertEqual(receipt["branchesDeleted"], ["merged", "unmerged"])
+        self.assertTrue(receipt["mainAndProtectedRefsVerified"])
 
     def test_protected_names_survive_ancestry_and_external_advance(self):
         base = tool.remote_heads(self.root)["main"]
