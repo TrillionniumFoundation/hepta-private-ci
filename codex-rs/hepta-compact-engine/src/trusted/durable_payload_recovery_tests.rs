@@ -1,12 +1,7 @@
 //! Retained-history recovery exercises the real durable open path.
 use super::*;
 
-async fn seed_payload_history(
-    url: &str,
-    owner: &str,
-    rows: u64,
-    payload_bytes: usize,
-) -> String {
+async fn seed_payload_history(url: &str, owner: &str, rows: u64, payload_bytes: usize) -> String {
     let store = DurableCompactionStoreV1::open(url, owner)
         .await
         .expect("seed store");
