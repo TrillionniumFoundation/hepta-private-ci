@@ -1,6 +1,6 @@
 # 原目标的证据状态与下一步
 
-状态快照：**2026-12-06 09:36 America/New_York（14:36 UTC）**。这是持续工作中的检查点，不是完成声明。首个 Agent 为 **Hepta**，**x230 主机、Mac fallback**。入口、运行环境与接入问题由工作进程继续解决，不再等待用户提供启动命令。没有创建每小时续研任务。
+状态快照：**2026-12-06 11:02 America/New_York（16:02 UTC）**。这是持续工作中的检查点，不是完成声明。首个 Agent 为 **Hepta**，**x230 主机、Mac fallback**。入口、运行环境与接入问题由工作进程继续解决，不再等待用户提供启动命令。没有创建每小时续研任务。
 
 本文件只把有明确来源的有限结论标为通过。源码库存扫描、静态审阅、原生测试、真实 provider 调用、统计证明和生产能力分别记录，不能相互替代。“全部 blocker 闭合”“已持续20小时运行”或“新 foundation model 已形成”均没有在此快照中得到证明。
 
@@ -8,17 +8,21 @@
 
 | 层次 | 已有证据 | 仍需完成 |
 | --- | --- | --- |
-| x230 / Mac 原生构建 | 两主机都已从精确 `22e1d3d` 源码生成并校验 Hepta、Agentd、worker；Mac基线三二进制已独立保全 | 构建包含新接入组件的共同运行版本 |
+| x230 / Mac 原生构建 | 两主机基线已校验；Mac 已从精确 Auth `49d2746` 成功构建新 Agentd，原 cargo 147.213秒、exit0，独立二进制哈希保留 | [#8067](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8067) 共同版本的精确对象导入、完整构建与限定资格 |
 | 实际外部 Hepta CLI | Mac 首次真实请求成功，完整事件与 final action 原样保留，30.105秒；仅作描述性捕获 | 该旧CLI记录不能被倒签成新的 native Memory/ModelUpdate 来源 |
 | 原生 final answer | [#8060](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8060) 的同连接、thread、turn、item与明确final阶段绑定已通过10项原生测试 | 由真实当前 Agentd 的一次新调用产生并消费 |
 | 关键事件解码 | [#8062](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8062) 已验证已知关键事件解码失败终止、未知可选事件兼容；5个client测试及真实driver场景通过 | 保持在共同运行版本中 |
-| ChatGPT凭据借用 | 6个唯一边界测试组、2个真实 Fleet/Supervisor/Agentd/driver场景已通过；两个driver场景使用mock provider | 原job的fix/fmt及范围恢复收尾、发布组件、实际Mac启动；不复制凭据、不改变用户会话目录 |
-| 真实操作二进制 | [#8063](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8063) 的库和真实进程合成provider训练路径通过；stage02二进制候选已形成 | stage02的两个原生二进制场景、冻结8任务的纯解码预检、实际teacher批次 |
+| ChatGPT凭据借用 | 6个边界测试组及2个实际 Fleet/Supervisor/Agentd/driver mock 场景通过；fix/fmt/范围恢复和完整证据已发布至 [#8066](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8066)、[#8065](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8065) | 在共同版本的真实启动中消费显式借用能力；OAuth刷新未资格验证 |
+| 真实操作二进制 | [#8063](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8063) 的库/实际进程合成路径通过；Stage02正常子场景曾完成捕获→ModelUpdate→严格读回；冻结8任务纯输入预检已单独exit0 | Stage02原三轮整体均失败；须在Mac共同版本完成两个限定用例及真实teacher批次，不能用子场景替代整体通过 |
 | Memory冷恢复 | [#8064](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8064) 已用真实registry、时钟、SQLite和外部CurrentCut完成8个边界测试；最终可见性收紧版本另编译并过1个相关用例 | 实际operator组合与部署；Pending的认证协调恢复仍未实现 |
 | 模型更新 | 真实Memory授权、action-only更新、strict journal及同次冷读回在合成场景中已连通；value/uncertainty冻结、候选DENY_ALL | 真实teacher形成的新样本是否产生更新及能否通过retention，必须原样观察，不按结果改任务 |
 | 用户采用与长期在线 | 存在版本、权限、恢复和证据组件 | 真实使用流中的连续采集、独立收益评估、用户采用、跨用户迁移与持续容量仍未完成 |
 
-stage02准备中已修复三个具体入口问题：FIFO配置可能阻塞、整批Issued授权记录可能超过既有16KiB帧上限、Q24相同输入过晚才发现。它们在本快照中仍属于**待原生资格验证的修复**。原生驱动合法的 `Some([])` 环境字段与凭据守卫不兼容的问题，已进入上述真实driver测试覆盖。
+Stage02已实现FIFO非阻塞拒绝、整批16KiB发行帧容量预检和Q24重复输入前置拒绝；其共同源码在 #8067 封存，不能仅因编译成功就称所有边界已通过。真实8输入纯预检在明确不存在的socket上完成，8项/8个不同Q24，未启动owner、未连接endpoint、provider调用为0。原生驱动合法的 `Some([])` 环境字段与凭据守卫不兼容问题已进入Auth真实driver测试覆盖。
+
+三轮desktop Stage02原任务均完整保留：第一轮为编译/共享旧构件问题，0个测试、0个provider调用；第二轮运行2个测试均失败，正常二进制子场景完成后，错误endpoint子场景先在Memory初始化遭遇尚未解释的authority unavailable，另一个测试缺少父目录，实际产生12个合成provider调用；第三轮重新编译后，2例均在等待Agentd AppServer socket时超时，本轮provider为0。实际观察到第三轮宿主磁盘IO阻塞，不能据此宣称第二轮authority错误的根因已经证明。没有放松时钟期限或将提前失败算成endpoint拒绝成功。
+
+共同候选 #8067 的 `780177fcc42ea65f4410d14116d9c342ab3dc871` 显式组合Operator、CurrentCut、Auth和launcher v4，89个实际改动路径逐SHA核实，ColdRoute四源保留。Launcher只完成真实Mac格式处理，六项测试待执行。其实际Git对象包已由index-pack和verify-pack验证，Mac导入仍在进行；未因此声称服务已启动。
 
 Memory原测试后fix命令成功，但范围检查正确令原整体job以exit1停止；旧文件的自动修改已精确恢复，失败日志完整保留。最终1例编译验证不被写成重跑了全部8例。类似的原生失败、未知任务状态及后续恢复都保持各自原身份。
 
@@ -36,14 +40,23 @@ Memory原测试后fix命令成功，但范围检查正确令原整体job以exit1
 
 新增静态推导核对了12个既有父体没有直接source-value旁路，并严格区分实际收包T、标量驱动U、终态H、投影Z和读出类。若源值从未在截止前到达，任何接收端编辑或更强读出都不能恢复它。periodic8在wide、late上的条件总体MSE下界分别为 \(\sigma_w^2/9\) 与 \(\sigma_l^2/2\)。这些是带明确独立性、时序和遮罩前提的定理，不是从一次拟合失败估计出的下界。
 
-下一项诊断已在 [35d9496](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/35d9496f8ac5bf6a92db458d7eed7f0263a19159/qualification/decentralized_learning_20261206/information_readout_receiver) 封存，尚未报告任何运行成功：
+接收端诊断源码在 [35d9496](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/35d9496f8ac5bf6a92db458d7eed7f0263a19159/qualification/decentralized_learning_20261206/information_readout_receiver) 冻结后已推进至以下实际状态：
 
-- 6模板、2父体、3既有通信策略、2匹配任务律，共72物理情况。
-- 首先执行receiver-only逐bit回放守卫；只接收实际载荷、收包时刻/端口、局部query，不加入源值、marker、onset或event-kind。
-- 守卫通过并封存后，比较Z/H/U/T的affine与固定64维Fourier扩展，三项预声明ridge值。1024训练样本按query各512个，仍报告实际数值秩。
-- 所有候选与选择先发布，再另进程生成fresh；总共12,288个唯一fresh任务，跨父体/策略共享，不能按forward次数夸大独立样本量。
+- 72个物理情况的receiver-only资格已经完成：792项逐bit检查和3项边界拒绝均通过，原18.4527秒结果与完整证据已发布至 [53941f8](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/53941f8814ba8ffc7279a2d01b2ddfc8940f5f0d)。
+- 固定候选拟合已经完成，原297.474秒：576个固定基底网格、1,152次SVD、1,728组双分支候选；无fresh。随后只读审计核对3,456个预测、1,152个标准化表检查和576个first-min选择，未重拟合。
+- 全部1,044个成员加closure已经在原宿主封存，seal为 `8b403bf9d62bf8dc7186c587a47ee0727970c9fb0cd1b5ce52221b31ac787f1e`。13份无损分片中9份已实际保存为Git blob，余4份传输中。完整发布前仍不释放fresh。
+- fresh审计源码已另行冻结并独立审阅，只复核封存数据、固定头预测和原replay guards；AST检查完成，fresh尚未生成。未来12,288个唯一fresh任务跨父体/策略复用，不能按forward次数累计独立样本。
+- 原parent训练继承的102次BP及其他成本仍在账本内。闭式读出阶段的0 BP不能改写成全系统0 BP。
 
-HIA可以承担类型、顺序、codec、版本、预算和deadline合同；已有整数/布尔/缓冲区ABI及解析测试并不等于浮点训练后端或跨网络精化证明。新增消息元数据、时钟、重传和认证成本仍须实际计入，不能把原12字节逻辑payload当总网络成本。
+逐消息T读出的条件推导已发表于 [d242664](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/d2426642836a32cb010709bc9ed99ad4f5f651e6/qualification/decentralized_learning_20261206/information_readout_receiver_review)。新的具体NumPy实现、协议与独立静态审阅位于本目录的 `streaming_readout/`：只比较封存的144个T-head开发读出，保持FP32标准化、真实time/port/receipt、t30本地query因果，用FP64累加减少稀疏消息的重复计算。原参考必须匹配封存预测；数值重排误差、编译成本、模型表、实际消息更新、单条/批量计时均记录。源码4文件43,646B已按原哈希恢复并封存，**本项实验尚未执行**，未承诺提速。
+
+HIA固定版本 `0de5657` 支持整数、布尔、带边界检查的buffer以及CFG控制，尚无本研究所需FP32/FP64、tensor或cos原语。完整资源静态预算对CFG cycle拒绝，另一个call-depth证明不等于CPU/tick/native stack有界。消息codec、版本与receipt合同可继续实现，浮点内核、精化证明与实际网络开销不能由现有ABI自动推出。
+
+### 权重编辑已经解决和没有解决的部分
+
+新增[在线编辑代数](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/c88b03c278894b5ff6498948bc60c61c27460198/qualification/decentralized_learning_20261206/online_edit_algebra_results)以精确有理数执行24种来源顺序、384个插入前缀和128个删除步骤。固定prior/基底/目标下，递推与批量解的权重和逆矩阵相等；逐批把新parent作为prior的24种结果全部不同。局部权重平均、重复prior、事件重新命名与错误标准化惩罚均有实际反例。结果并未实现新的原生递推求解器，也没有给出真实训练速度优势。
+
+新增[顺序稳定性证明与反例](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/d2426642836a32cb010709bc9ed99ad4f5f651e6/qualification/decentralized_learning_20261206/online_edit_stability_results)区分总体二阶矩、实际样本Gram矩阵与条件激励。精确枚举65,536条长度16的独立路径，某条路径使更新范数2超过总体矩所声称的32/17常数界；共享隐藏状态的相关路径更不能直接套独立界。修正版给出无激励的有限时域界、经验Gram条件界及明确条件独立/激励下的累计概率预算。它没有为真实Hepta数据假设一个未测的激励下界，也没有把权重范数稳定当作任务质量或闭环Circuit稳定。
 
 ## 4. 有用性与链安全
 
@@ -63,10 +76,10 @@ Trillionnium-Chain的 [#1070](https://github.com/TrillionniumFoundation/Trillion
 
 ## 5. 持续推进顺序
 
-当前原生队列为：凭据组件收尾 → 操作二进制资格与8任务纯预检 → launcher资格 → 精确共同源码组合 → Mac构建并启动 → 新真实teacher批次 → Memory/ModelUpdate/journal与冷读回核验。源码传送、临时目录和原生任务出现未知状态时，先查询原任务身份；不以新身份重新执行潜在重复调用。
+当前原生队列为：共同源码精确导入Mac → 构建共同codex/Agentd/operator/launcher → 两个operator和六个launcher限定测试 → 实际launcher ready回执 → 使用真实UUID/generation/socket的新teacher批次 → Memory/ModelUpdate/journal及冷读回核验。实例目录、测试provider和原用户会话分别保持明确身份；真实批次的分歧/失败/NoUpdate不按结果重采样。
 
-研究队列同步进行receiver回放、固定候选拟合、封存和fresh比较。有限负结果用于定位下一步，不修改既有门槛来制造通过。
+研究队列同步封存receiver候选原始证据，再释放独立fresh；逐消息读出计算资格使用已封存开发数据，另立原命令与结果目录，不修改原研究门槛。临时目录消失、SSH读取失败和原API401均保留原身份；已经完成的实验不会因此重新运行。
 
-截至14:30 UTC的远端CI只读结果：#8063、#8064各6项queued；Chain #1070为2项success、43项queued。排队不是通过，也没有据此猜测排队原因。原生执行回执与GitHub CI各自保留范围。
+截至16:00 UTC，#8067的6项GitHub检查均queued。排队不是通过，也没有猜测排队原因；原生执行回执与远端CI各自保留范围。最新两项精确数学实验和所有失败结论已经发布；没有以空转或定时任务替代推导、实现与验证。
 
 持久frontier仍有16MiB历史上限和完整历史验证成本。长期高频训练、压缩、故障协调恢复、独立主机迁移与真实20小时容量均没有由当前短批次验证。后续必须用实际工作负载和实际时间证明，不能用空转时长代替。
