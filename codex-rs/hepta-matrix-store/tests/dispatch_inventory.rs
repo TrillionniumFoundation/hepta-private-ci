@@ -128,12 +128,18 @@ async fn unresolved_inventory_is_bounded_ordered_and_read_only() -> TestResult {
         expected.push(observed);
     }
     expected.sort_by(|left, right| {
-        left.prepared_at_ms.cmp(&right.prepared_at_ms).then_with(|| {
-            left.stable_txn_id.as_str().cmp(right.stable_txn_id.as_str())
-        })
+        left.prepared_at_ms
+            .cmp(&right.prepared_at_ms)
+            .then_with(|| {
+                left.stable_txn_id
+                    .as_str()
+                    .cmp(right.stable_txn_id.as_str())
+            })
     });
     let snapshot = store.snapshot(/*now_ms*/ 40, /*queue_limit*/ 10).await?;
-    let changes = store.read_changes(/*after_cursor*/ 0, /*limit*/ 100).await?;
+    let changes = store
+        .read_changes(/*after_cursor*/ 0, /*limit*/ 100)
+        .await?;
     assert_eq!(store.unresolved_dispatch_count().await?, 3);
     assert_eq!(store.unresolved_dispatches(1).await?, expected[..1]);
     assert_eq!(store.unresolved_dispatches(2).await?, expected[..2]);
@@ -143,7 +149,9 @@ async fn unresolved_inventory_is_bounded_ordered_and_read_only() -> TestResult {
         snapshot
     );
     assert_eq!(
-        store.read_changes(/*after_cursor*/ 0, /*limit*/ 100).await?,
+        store
+            .read_changes(/*after_cursor*/ 0, /*limit*/ 100)
+            .await?,
         changes
     );
     store.close().await;
@@ -207,7 +215,9 @@ async fn unresolved_inventory_survives_room_leave_and_reopen_without_new_claims(
     assert!(store.pending_outbox(/*limit*/ 10).await?.is_empty());
     assert!(
         store
-            .claim_outbox(/*now_ms*/ 200, /*lease_ms*/ 100, /*limit*/ 10)
+            .claim_outbox(
+                /*now_ms*/ 200, /*lease_ms*/ 100, /*limit*/ 10
+            )
             .await?
             .is_empty()
     );
