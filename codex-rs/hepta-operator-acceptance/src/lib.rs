@@ -1,3 +1,5 @@
+#[cfg(unix)]
+mod cell_split_effect_contracts;
 mod cell_split_execution_owner;
 mod cell_split_production_contract;
 mod cell_split_production_runtime;
@@ -54,6 +56,10 @@ use trust::TRUST_POLICY_SCOPE;
 use trust::TrustAnchor;
 use trust::TrustInputs;
 
+#[cfg(unix)]
+pub use cell_split_effect_contracts::CellSplitDurableEffectBackendV1;
+#[cfg(unix)]
+pub use cell_split_effect_contracts::CellSplitOwnedEffectV1;
 pub use cell_split_execution_owner::CellSplitExecutionErrorV1;
 pub use cell_split_execution_owner::CellSplitExecutionIntentV1;
 pub use cell_split_execution_owner::CellSplitExecutionPlanV1;
