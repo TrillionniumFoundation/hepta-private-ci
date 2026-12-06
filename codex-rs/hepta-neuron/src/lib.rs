@@ -417,5 +417,9 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 mod tests;
 
 #[cfg(test)]
+#[path = "cell_state_migration_boundary_tests.rs"]
+mod cell_state_migration_boundary_tests;
+
+#[cfg(test)]
 #[path = "cell_state_migration_tests.rs"]
 mod cell_state_migration_tests;
