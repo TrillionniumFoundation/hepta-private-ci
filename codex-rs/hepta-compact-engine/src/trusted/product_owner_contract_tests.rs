@@ -183,9 +183,9 @@ async fn reclaimed_outbox_requires_the_exact_attempt_when_a_worker_reuses_its_to
     let publication = sealed_publication(
         &fixture,
         &["memory:claim-attempt"],
-        1,
-        1,
-        None,
+        /*compact_generation*/ 1,
+        /*checkpoint_generation*/ 1,
+        /*predecessor*/ None,
         "claim-attempt",
     );
     coordinator
