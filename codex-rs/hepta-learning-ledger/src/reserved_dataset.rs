@@ -52,8 +52,13 @@ pub fn reserved_dataset_freeze_signing_payload_v1(
 fn freeze_payload(head: Digest32, plan: &DatasetFreezePlanV2, derived: &DerivedDataset) -> Vec<u8> {
     let mut bytes = b"hepta.learning-ledger.reserved-dataset-freeze.v1".to_vec();
     push_id(&mut bytes, &plan.snapshot_id);
-    for digest in [plan.objective_digest, inclusion_policy(plan.inclusion_policy_digest),
-        head, derived.correction_cut_digest, derived.revocation_cut_digest] {
+    for digest in [
+        plan.objective_digest,
+        inclusion_policy(plan.inclusion_policy_digest),
+        head,
+        derived.correction_cut_digest,
+        derived.revocation_cut_digest,
+    ] {
         bytes.extend_from_slice(digest.as_array());
     }
     bytes.extend_from_slice(&derived.eligible_frontier.to_be_bytes());
@@ -74,20 +79,23 @@ fn projected_receipt(
     now: u64,
 ) -> Result<DatasetSnapshotReceiptV3, ProductionLedgerError> {
     let derived = projection::derive(snapshot, &plan)?;
-    Ok(freeze_dataset_receipt_v3(DatasetFreezeRequestV1 {
-        snapshot_id: plan.snapshot_id,
-        producer,
-        ledger_head_digest: snapshot.head_digest,
-        objective_digest: plan.objective_digest,
-        eligible_frontier: derived.eligible_frontier,
-        outcome_watermark: derived.outcome_watermark,
-        correction_cut_digest: derived.correction_cut_digest,
-        revocation_cut_digest: derived.revocation_cut_digest,
-        inclusion_policy_digest: inclusion_policy(plan.inclusion_policy_digest),
-        source_record_digests: derived.source_record_digests,
-        pending_outcomes: derived.pending_outcomes,
-        censored_outcomes: derived.censored_outcomes,
-    }, now)?)
+    Ok(freeze_dataset_receipt_v3(
+        DatasetFreezeRequestV1 {
+            snapshot_id: plan.snapshot_id,
+            producer,
+            ledger_head_digest: snapshot.head_digest,
+            objective_digest: plan.objective_digest,
+            eligible_frontier: derived.eligible_frontier,
+            outcome_watermark: derived.outcome_watermark,
+            correction_cut_digest: derived.correction_cut_digest,
+            revocation_cut_digest: derived.revocation_cut_digest,
+            inclusion_policy_digest: inclusion_policy(plan.inclusion_policy_digest),
+            source_record_digests: derived.source_record_digests,
+            pending_outcomes: derived.pending_outcomes,
+            censored_outcomes: derived.censored_outcomes,
+        },
+        now,
+    )?)
 }
 
 impl LedgerWriter {
@@ -106,7 +114,10 @@ impl LedgerWriter {
         let snapshot = self.backend.snapshot()?;
         let payload = reserved_dataset_freeze_signing_payload_v1(&snapshot, &plan)?;
         let verified = self.trust.verifier().verify(
-            LearningEvidenceRoleV1::Evaluator, evidence, &payload, now,
+            LearningEvidenceRoleV1::Evaluator,
+            evidence,
+            &payload,
+            now,
         )?;
         require_role(&verified, LearningEvidenceRoleV1::Evaluator)?;
         let original_policy = plan.inclusion_policy_digest;
@@ -127,7 +138,8 @@ impl LedgerWriter {
         receipt: &ReservedDatasetSnapshotReceiptV1,
         now: u64,
     ) -> Result<(), ProductionLedgerError> {
-        self.revalidate_reserved_dataset_authority_v1(receipt, now).map(drop)
+        self.revalidate_reserved_dataset_authority_v1(receipt, now)
+            .map(drop)
     }
 
     fn revalidate_reserved_dataset_authority_v1(
@@ -148,10 +160,16 @@ impl LedgerWriter {
         let records = self.backend.core()?.records();
         let frontier = usize::try_from(dataset.snapshot.eligible_frontier)
             .map_err(|_| ProductionLedgerError::Binding("reserved dataset frontier"))?;
-        let prefix = records.get(..frontier)
-            .filter(|prefix| prefix.last().is_some_and(|last|
-                last.chain_digest == dataset.snapshot.ledger_head_digest))
-            .ok_or(ProductionLedgerError::Binding("reserved dataset original prefix"))?;
+        let prefix = records
+            .get(..frontier)
+            .filter(|prefix| {
+                prefix
+                    .last()
+                    .is_some_and(|last| last.chain_digest == dataset.snapshot.ledger_head_digest)
+            })
+            .ok_or(ProductionLedgerError::Binding(
+                "reserved dataset original prefix",
+            ))?;
         let plan = DatasetFreezePlanV2 {
             snapshot_id: dataset.snapshot.snapshot_id.clone(),
             objective_digest: dataset.snapshot.objective_digest,
@@ -170,20 +188,30 @@ impl LedgerWriter {
         };
         let payload = freeze_payload(dataset.snapshot.ledger_head_digest, &plan, &asserted);
         let verified = self.trust.verifier().verify(
-            LearningEvidenceRoleV1::Evaluator, &receipt.freeze_evidence, &payload, now,
+            LearningEvidenceRoleV1::Evaluator,
+            &receipt.freeze_evidence,
+            &payload,
+            now,
         )?;
         require_role(&verified, LearningEvidenceRoleV1::Evaluator)?;
-        let frozen = LedgerSnapshot { records: prefix.to_vec(), head_digest: dataset.snapshot.ledger_head_digest };
+        let frozen = LedgerSnapshot {
+            records: prefix.to_vec(),
+            head_digest: dataset.snapshot.ledger_head_digest,
+        };
         if verified.principal() != &dataset.producer
             || projected_receipt(&frozen, plan, dataset.producer.clone(), now)? != *dataset
         {
-            return Err(ProductionLedgerError::Binding("reserved dataset complete projection"));
+            return Err(ProductionLedgerError::Binding(
+                "reserved dataset complete projection",
+            ));
         }
         for record in self.read_dataset_records(dataset, now)? {
             if let LedgerEvent::AuthenticatedInputReservationV1(input) = &record.event
                 && input.context.ledger_binding != self.backend.binding()
             {
-                return Err(ProductionLedgerError::Binding("reserved dataset original owner"));
+                return Err(ProductionLedgerError::Binding(
+                    "reserved dataset original owner",
+                ));
             }
         }
         Ok(verified)
@@ -212,8 +240,12 @@ impl LedgerWriter {
     }
 
     fn require_reserved_dataset_witness(&self) -> Result<(), ProductionLedgerError> {
-        if validate_witness_state(self.backend.core()?.records(),
-            self.backend.frontier()?, self.witness.frontier()?)? != 0 {
+        if validate_witness_state(
+            self.backend.core()?.records(),
+            self.backend.frontier()?,
+            self.witness.frontier()?,
+        )? != 0
+        {
             return Err(ProductionLedgerError::WitnessLag);
         }
         Ok(())

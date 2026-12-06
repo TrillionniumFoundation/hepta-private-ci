@@ -13,8 +13,8 @@ use crate::AppendReceipt;
 use crate::AuthenticatedDecisionRecordV2;
 use crate::AuthenticatedDecisionRecordV3;
 use crate::AuthenticatedOutcomeRecordV2;
-use crate::AuthenticatedReservedOutcomeRecordV3;
 use crate::AuthenticatedOutcomeTerminality;
+use crate::AuthenticatedReservedOutcomeRecordV3;
 use crate::CandidateSetCompleteness;
 use crate::CreditAllocationBatchRecordV2;
 use crate::CreditAssignment;
@@ -369,7 +369,9 @@ impl LearningLedger {
                 self.validate_input_reservation(value)
             }
             LedgerEvent::AuthenticatedDecisionV3(value) => self.validate_reserved_decision(value),
-            LedgerEvent::AuthenticatedReservedOutcomeV3(value) => self.validate_reserved_outcome(value),
+            LedgerEvent::AuthenticatedReservedOutcomeV3(value) => {
+                self.validate_reserved_outcome(value)
+            }
         }
     }
 
@@ -884,7 +886,10 @@ impl LearningLedger {
                 );
             }
             LedgerEvent::AuthenticatedOutcomeV2(value)
-            | LedgerEvent::AuthenticatedReservedOutcomeV3(AuthenticatedReservedOutcomeRecordV3 { outcome: value, .. }) => {
+            | LedgerEvent::AuthenticatedReservedOutcomeV3(AuthenticatedReservedOutcomeRecordV3 {
+                outcome: value,
+                ..
+            }) => {
                 self.outcomes.insert(
                     value.outcome_id.clone(),
                     OutcomeIndex {
@@ -957,7 +962,10 @@ impl LearningLedger {
                         .is_some_and(|value| self.outcome_is_current(&outcome.outcome_id, value))
             }
             LedgerEvent::AuthenticatedOutcomeV2(outcome)
-            | LedgerEvent::AuthenticatedReservedOutcomeV3(AuthenticatedReservedOutcomeRecordV3 { outcome, .. }) => {
+            | LedgerEvent::AuthenticatedReservedOutcomeV3(AuthenticatedReservedOutcomeRecordV3 {
+                outcome,
+                ..
+            }) => {
                 let indexed = self.outcomes.get(&outcome.outcome_id);
                 self.decisions
                     .get(&outcome.episode_id)
@@ -1174,7 +1182,10 @@ fn validate_support_digests(event: &LedgerEvent) -> Result<(), LedgerError> {
             require_digest(value.reason_digest, "revocation reason")?;
         }
         LedgerEvent::AuthenticatedOutcomeV2(value)
-        | LedgerEvent::AuthenticatedReservedOutcomeV3(AuthenticatedReservedOutcomeRecordV3 { outcome: value, .. }) => {
+        | LedgerEvent::AuthenticatedReservedOutcomeV3(AuthenticatedReservedOutcomeRecordV3 {
+            outcome: value,
+            ..
+        }) => {
             for (digest, label) in [
                 (
                     value.observer_credential_chain_digest,

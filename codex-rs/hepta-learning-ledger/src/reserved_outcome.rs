@@ -63,9 +63,8 @@ pub(crate) fn encode_reserved_outcome(
     bytes: &mut Vec<u8>,
     value: &AuthenticatedReservedOutcomeRecordV3,
 ) {
-    let nested = crate::ledger::encode_event(&LedgerEvent::AuthenticatedOutcomeV2(
-        value.outcome.clone(),
-    ));
+    let nested =
+        crate::ledger::encode_event(&LedgerEvent::AuthenticatedOutcomeV2(value.outcome.clone()));
     bytes.extend_from_slice(&(nested.len() as u32).to_be_bytes());
     bytes.extend_from_slice(&nested);
     value.decision.encode(bytes);

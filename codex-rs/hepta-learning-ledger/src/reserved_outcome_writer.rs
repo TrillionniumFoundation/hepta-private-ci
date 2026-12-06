@@ -51,7 +51,10 @@ impl LedgerWriter {
     ) -> Result<AppendReceipt, ProductionLedgerError> {
         let payload = reserved_outcome_signing_payload_v3(&request)?;
         let verified = self.trust.verifier().verify(
-            LearningEvidenceRoleV1::Observer, evidence, &payload, now,
+            LearningEvidenceRoleV1::Observer,
+            evidence,
+            &payload,
+            now,
         )?;
         require_role(&verified, LearningEvidenceRoleV1::Observer)?;
         let outcome = request.outcome;
@@ -59,7 +62,9 @@ impl LedgerWriter {
             return Err(ProductionLedgerError::Binding("reserved outcome observer"));
         }
         validate_outcome_time(&outcome, now)?;
-        let record = self.backend.core()?
+        let record = self
+            .backend
+            .core()?
             .historical_reserved_decision(&outcome.episode_id)?
             .ok_or(ProductionLedgerError::AuthenticatedDecisionRequired)?;
         let LedgerEvent::AuthenticatedDecisionV3(decision) = &record.event else {
@@ -68,39 +73,42 @@ impl LedgerWriter {
         if ReservedOutcomeBindingV1::for_decision(record)? != request.decision
             || decision.decision.objective_digest != self.trust.verifier().objective_digest()
         {
-            return Err(ProductionLedgerError::Binding("reserved outcome Decision identity"));
+            return Err(ProductionLedgerError::Binding(
+                "reserved outcome Decision identity",
+            ));
         }
         ensure_independent_from_decision(&decision.decision, &verified)?;
         let principal = verified.principal();
-        let event = LedgerEvent::AuthenticatedReservedOutcomeV3(AuthenticatedReservedOutcomeRecordV3 {
-            outcome: AuthenticatedOutcomeRecordV2 {
-                record_id: outcome.record_id,
-                outcome_id: outcome.outcome_id,
-                episode_id: outcome.episode_id,
-                observer_id: principal.principal_id.clone(),
-                observer_controller_id: verified.controller_id().clone(),
-                observer_credential_chain_digest: principal.credential_chain_digest,
-                observer_signing_key_digest: principal.signing_key_digest,
-                observer_scope_digest: principal.scope_digest,
-                observer_authority_epoch: principal.authority_epoch,
-                observed_at: outcome.observed_at,
-                value: outcome.value,
-                unit_profile_digest: outcome.unit_profile_digest,
-                support_digest: outcome.support_digest,
-                latest_observable_at: outcome.watermark.latest_observable_at,
-                expected_delay_profile_digest: outcome.watermark.expected_delay_profile_digest,
-                terminality: match outcome.watermark.terminality {
-                    OutcomeTerminalityV1::Pending => AuthenticatedOutcomeTerminality::Pending,
-                    OutcomeTerminalityV1::Censored => AuthenticatedOutcomeTerminality::Censored,
-                    OutcomeTerminalityV1::Terminal => AuthenticatedOutcomeTerminality::Terminal,
+        let event =
+            LedgerEvent::AuthenticatedReservedOutcomeV3(AuthenticatedReservedOutcomeRecordV3 {
+                outcome: AuthenticatedOutcomeRecordV2 {
+                    record_id: outcome.record_id,
+                    outcome_id: outcome.outcome_id,
+                    episode_id: outcome.episode_id,
+                    observer_id: principal.principal_id.clone(),
+                    observer_controller_id: verified.controller_id().clone(),
+                    observer_credential_chain_digest: principal.credential_chain_digest,
+                    observer_signing_key_digest: principal.signing_key_digest,
+                    observer_scope_digest: principal.scope_digest,
+                    observer_authority_epoch: principal.authority_epoch,
+                    observed_at: outcome.observed_at,
+                    value: outcome.value,
+                    unit_profile_digest: outcome.unit_profile_digest,
+                    support_digest: outcome.support_digest,
+                    latest_observable_at: outcome.watermark.latest_observable_at,
+                    expected_delay_profile_digest: outcome.watermark.expected_delay_profile_digest,
+                    terminality: match outcome.watermark.terminality {
+                        OutcomeTerminalityV1::Pending => AuthenticatedOutcomeTerminality::Pending,
+                        OutcomeTerminalityV1::Censored => AuthenticatedOutcomeTerminality::Censored,
+                        OutcomeTerminalityV1::Terminal => AuthenticatedOutcomeTerminality::Terminal,
+                    },
+                    censoring_reason: outcome.watermark.censoring_reason,
+                    correction_predecessor: outcome.watermark.correction_predecessor,
+                    finalized_at: outcome.watermark.finalized_at,
+                    authentication_digest: signed_evidence_digest(evidence),
                 },
-                censoring_reason: outcome.watermark.censoring_reason,
-                correction_predecessor: outcome.watermark.correction_predecessor,
-                finalized_at: outcome.watermark.finalized_at,
-                authentication_digest: signed_evidence_digest(evidence),
-            },
-            decision: request.decision,
-        });
+                decision: request.decision,
+            });
         self.commit(expected_predecessor, event)
     }
 }

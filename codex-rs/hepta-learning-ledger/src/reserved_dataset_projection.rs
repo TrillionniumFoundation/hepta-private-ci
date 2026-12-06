@@ -6,8 +6,8 @@ use super::super::DatasetFreezePlanV2;
 use super::super::DerivedDataset;
 use super::super::ProductionLedgerError;
 use super::super::digest_cut;
-use crate::AuthenticatedReservedOutcomeRecordV3;
 use crate::AuthenticatedOutcomeTerminality;
+use crate::AuthenticatedReservedOutcomeRecordV3;
 use crate::LearningLedger;
 use crate::LedgerEvent;
 use crate::LedgerSnapshot;
@@ -16,8 +16,10 @@ pub(super) fn derive(
     snapshot: &LedgerSnapshot,
     plan: &DatasetFreezePlanV2,
 ) -> Result<DerivedDataset, ProductionLedgerError> {
-    if snapshot.records().is_empty() || snapshot.head_digest.is_zero()
-        || plan.objective_digest.is_zero() || plan.inclusion_policy_digest.is_zero()
+    if snapshot.records().is_empty()
+        || snapshot.head_digest.is_zero()
+        || plan.objective_digest.is_zero()
+        || plan.inclusion_policy_digest.is_zero()
     {
         return Err(ProductionLedgerError::Binding("reserved dataset identity"));
     }
@@ -28,11 +30,13 @@ pub(super) fn derive(
     for record in &active {
         match &record.event {
             LedgerEvent::AuthenticatedDecisionV2(value)
-                if value.objective_digest == plan.objective_digest => {
+                if value.objective_digest == plan.objective_digest =>
+            {
                 episodes.insert(value.episode_id.clone());
             }
             LedgerEvent::AuthenticatedDecisionV3(value)
-                if value.decision.objective_digest == plan.objective_digest => {
+                if value.decision.objective_digest == plan.objective_digest =>
+            {
                 episodes.insert(value.decision.episode_id.clone());
                 reservations.insert(value.reservation.reservation_record_id.clone());
             }
@@ -40,7 +44,9 @@ pub(super) fn derive(
         }
     }
     if reservations.is_empty() {
-        return Err(ProductionLedgerError::Binding("reserved dataset requires V3 Decision"));
+        return Err(ProductionLedgerError::Binding(
+            "reserved dataset requires V3 Decision",
+        ));
     }
     let mut sources = Vec::new();
     let mut outcomes = BTreeSet::new();
@@ -50,14 +56,23 @@ pub(super) fn derive(
     for record in active {
         match &record.event {
             LedgerEvent::AuthenticatedInputReservationV1(value)
-                if reservations.contains(&value.record_id) => sources.push(record.event_digest),
+                if reservations.contains(&value.record_id) =>
+            {
+                sources.push(record.event_digest)
+            }
             LedgerEvent::AuthenticatedDecisionV3(value)
-                if episodes.contains(&value.decision.episode_id) => sources.push(record.event_digest),
-            LedgerEvent::AuthenticatedDecisionV2(value)
-                if episodes.contains(&value.episode_id) => sources.push(record.event_digest),
+                if episodes.contains(&value.decision.episode_id) =>
+            {
+                sources.push(record.event_digest)
+            }
+            LedgerEvent::AuthenticatedDecisionV2(value) if episodes.contains(&value.episode_id) => {
+                sources.push(record.event_digest)
+            }
             LedgerEvent::AuthenticatedOutcomeV2(value)
-            | LedgerEvent::AuthenticatedReservedOutcomeV3(AuthenticatedReservedOutcomeRecordV3 { outcome: value, .. })
-                if episodes.contains(&value.episode_id) => {
+            | LedgerEvent::AuthenticatedReservedOutcomeV3(AuthenticatedReservedOutcomeRecordV3 {
+                outcome: value,
+                ..
+            }) if episodes.contains(&value.episode_id) => {
                 sources.push(record.event_digest);
                 outcomes.insert(value.episode_id.clone());
                 outcome_watermark = outcome_watermark.max(value.latest_observable_at);
@@ -67,8 +82,9 @@ pub(super) fn derive(
                     AuthenticatedOutcomeTerminality::Terminal => {}
                 }
             }
-            LedgerEvent::CreditBatchV2(value)
-                if episodes.contains(&value.episode_id) => sources.push(record.event_digest),
+            LedgerEvent::CreditBatchV2(value) if episodes.contains(&value.episode_id) => {
+                sources.push(record.event_digest)
+            }
             _ => {}
         }
     }
@@ -83,8 +99,12 @@ pub(super) fn derive(
     for record in snapshot.records() {
         match &record.event {
             LedgerEvent::AuthenticatedOutcomeV2(value)
-            | LedgerEvent::AuthenticatedReservedOutcomeV3(AuthenticatedReservedOutcomeRecordV3 { outcome: value, .. })
-                if episodes.contains(&value.episode_id) && value.correction_predecessor.is_some() => {
+            | LedgerEvent::AuthenticatedReservedOutcomeV3(AuthenticatedReservedOutcomeRecordV3 {
+                outcome: value,
+                ..
+            }) if episodes.contains(&value.episode_id)
+                && value.correction_predecessor.is_some() =>
+            {
                 corrections.push(record.event_digest);
             }
             LedgerEvent::Revocation(_) | LedgerEvent::UnlearningLineageV1(_) => {
@@ -95,14 +115,26 @@ pub(super) fn derive(
     }
     sources.sort_unstable();
     if sources.len() > 4096 {
-        return Err(ProductionLedgerError::Binding("reserved dataset materialization bound"));
+        return Err(ProductionLedgerError::Binding(
+            "reserved dataset materialization bound",
+        ));
     }
     Ok(DerivedDataset {
-        eligible_frontier: snapshot.records().last()
-            .ok_or(ProductionLedgerError::Binding("empty ledger"))?.sequence.get(),
+        eligible_frontier: snapshot
+            .records()
+            .last()
+            .ok_or(ProductionLedgerError::Binding("empty ledger"))?
+            .sequence
+            .get(),
         outcome_watermark,
-        correction_cut_digest: digest_cut(b"hepta.learning-ledger.reserved-correction-cut.v1", &corrections),
-        revocation_cut_digest: digest_cut(b"hepta.learning-ledger.reserved-revocation-cut.v1", &revocations),
+        correction_cut_digest: digest_cut(
+            b"hepta.learning-ledger.reserved-correction-cut.v1",
+            &corrections,
+        ),
+        revocation_cut_digest: digest_cut(
+            b"hepta.learning-ledger.reserved-revocation-cut.v1",
+            &revocations,
+        ),
         source_record_digests: sources,
         pending_outcomes,
         censored_outcomes,

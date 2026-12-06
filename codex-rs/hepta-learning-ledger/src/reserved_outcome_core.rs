@@ -12,7 +12,9 @@ impl LearningLedger {
         value.decision.validate()?;
         let outcome = &value.outcome;
         if self.outcomes.contains_key(&outcome.outcome_id) {
-            return Err(LedgerError::OutcomeAlreadyExists(outcome.outcome_id.to_string()));
+            return Err(LedgerError::OutcomeAlreadyExists(
+                outcome.outcome_id.to_string(),
+            ));
         }
         let record = self
             .active_record_by_id(&value.decision.decision_record_id)?

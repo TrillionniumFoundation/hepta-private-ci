@@ -13,7 +13,11 @@ pub(super) fn decode_reserved_outcome(
     }
     let (nested, remaining) = reader.0.split_at(len);
     // Reject recursive nesting before entering the shared bounded decoder.
-    if nested.strip_prefix(super::DOMAIN).and_then(|bytes| bytes.first()) != Some(&4) {
+    if nested
+        .strip_prefix(super::DOMAIN)
+        .and_then(|bytes| bytes.first())
+        != Some(&4)
+    {
         return Err(DurableLedgerError::Corrupt);
     }
     let LedgerEvent::AuthenticatedOutcomeV2(outcome) = super::decode_event(nested)? else {
