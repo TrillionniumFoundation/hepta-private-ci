@@ -10,8 +10,7 @@ use codex_hepta_types::AuthorityPosture;
 
 /// Publication and recovery receipts issued by the owner service are evidence,
 /// not selection, activation, promotion, release or external-effect authority.
-pub const LEARNING_ARTIFACT_OWNER_SERVICE_AUTHORITY: AuthorityPosture =
-    AuthorityPosture::DENY_ALL;
+pub const LEARNING_ARTIFACT_OWNER_SERVICE_AUTHORITY: AuthorityPosture = AuthorityPosture::DENY_ALL;
 
 #[cfg(test)]
 mod tests {

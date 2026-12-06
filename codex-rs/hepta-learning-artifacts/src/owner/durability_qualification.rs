@@ -191,10 +191,7 @@ impl DurabilityQualificationReportV1 {
         for boundary in DurabilityBoundaryV1::ALL {
             for fault in DurabilityFaultV1::ALL {
                 if !observed.contains_key(&(boundary, fault)) {
-                    return Err(DurabilityQualificationErrorV1::MissingCase {
-                        boundary,
-                        fault,
-                    });
+                    return Err(DurabilityQualificationErrorV1::MissingCase { boundary, fault });
                 }
             }
         }
@@ -204,12 +201,14 @@ impl DurabilityQualificationReportV1 {
     #[must_use]
     pub fn external_physical_durability_proved(&self) -> bool {
         self.validate_complete().is_ok()
-            && self.cases.iter().filter(|case| case.fault.requires_external_host_control()).all(
-                |case| {
+            && self
+                .cases
+                .iter()
+                .filter(|case| case.fault.requires_external_host_control())
+                .all(|case| {
                     case.independently_observed
                         && case.observation != DurabilityObservationV1::EffectIndeterminate
-                },
-            )
+                })
     }
 }
 
@@ -248,8 +247,9 @@ mod tests {
         let cases = DurabilityBoundaryV1::ALL
             .into_iter()
             .flat_map(|boundary| {
-                DurabilityFaultV1::ALL.into_iter().map(move |fault| {
-                    DurabilityCaseEvidenceV1 {
+                DurabilityFaultV1::ALL
+                    .into_iter()
+                    .map(move |fault| DurabilityCaseEvidenceV1 {
                         boundary,
                         fault,
                         observation: if matches!(
@@ -269,8 +269,7 @@ mod tests {
                         retained_log_digest: digest("log"),
                         acknowledgement_returned_before_fault: false,
                         independently_observed: fault.requires_external_host_control(),
-                    }
-                })
+                    })
             })
             .collect();
         DurabilityQualificationReportV1 {
@@ -285,8 +284,7 @@ mod tests {
                 target_host_id: StableId::new("qualification-host".to_owned())
                     .expect("target host id"),
             },
-            attempt_id: StableId::new("qualification-attempt".to_owned())
-                .expect("attempt id"),
+            attempt_id: StableId::new("qualification-attempt".to_owned()).expect("attempt id"),
             started_at: 10,
             completed_at: 20,
             cases,
