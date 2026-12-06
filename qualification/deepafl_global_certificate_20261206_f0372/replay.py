@@ -162,7 +162,8 @@ def prepare(protocol, paths):
                 if not np.isfinite(value).all():
                     raise ValueError('nonfinite replayed input')
             arrays.update({f'client{i}_F': f, f'client{i}_R': residual,
-                           f'client{i}_H': h1, f'client{i}_ids': train[rows]})
+                           f'client{i}_H': h1, f'client{i}_ids': train[rows],
+                           f'client{i}_H0': h0, f'client{i}_F0': f0})
             equal(f'client{i}_legacy_A', f.T @ f, legacy[f'residual1_client{i}_A'])
             equal(f'client{i}_legacy_G', f.T @ residual, legacy[f'residual1_client{i}_G'])
             if i == 0:

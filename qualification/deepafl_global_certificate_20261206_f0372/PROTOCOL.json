@@ -50,7 +50,7 @@
     "frozen_fields": "Use clients4_model_and_scores.npz left_0/u_0, ridge_head_1, left_1/u_1 and client*_original_ids. Do not substitute the central primary checkpoint, final head or another client-count model.",
     "hard_identity_gate": "Require byte-for-byte dtype/shape/value identity of replayed client0 F0/F1/R1 and middle W with archived stale_F/current_F/current_R/current_W. Require each replayed client's legacy float64 A=F1.T@F1 and G=F1.T@R1 to match its archived residual1 statistics bitwise. Save replayed arrays and all mismatch identities before refusing; never relax into a tolerance or substitute archived client0 values for failed replay.",
     "provenance_limit": "Only client0 raw F/R was previously saved. Other clients are reconstructed by the sealed recipe; matching archived float statistics is additional consistency evidence, not a mathematical uniqueness proof of unsaved original F/R bytes. The exact certified target is the admitted complete replayed1077-row input.",
-    "output": "Save all replayed F/R, parent hidden arrays, ordered client row IDs, W, generated maps and the single materialized Omega in a new NPZ with array hashes and source identities."
+    "output": "After a complete replay return, persist all H0/F0/H1/F1/R1 arrays, ordered client row IDs, W, generated maps and the single materialized Omega before checking its identity-gate boolean. An exception or forced termination before return may leave only phase records and existing artifacts, not every volatile intermediate matrix."
   },
   "candidate": {
     "source": "The sole saved global second-layer left_1/u_1 factors in the clients4 model archive.",
@@ -82,7 +82,7 @@
     "arithmetic": "Convert admitted W and the one materialized Omega to exact dyadic rationals. Compute T=Omega W, g=(A T-G)W.T+gamma Omega using Fraction arithmetic, with no dxd Gram,768x768 K, inverse, SVD or fitted preconditioner.",
     "proof": "For e=vec(Omega-Omega*) and K=(WW.T) tensor A+gamma I >=gamma I, g=K e is the half-gradient. Therefore ||e||^2 <=||g||^2/gamma^2 and J-J* <=||g||^2/gamma.",
     "norms": "Compute candidate and residual norms exactly from the same admitted arrays, never from uploaded scalar claims. Bind all result fractions to the target, candidate, statistics commitments and challenge transcript hashes.",
-    "independent_check": "Separately compute exact raw-input g=F.T*(F*(Omega W)-R)*W.T+gamma Omega over all rows and require full rational equality with the statistics path. Do not solve for an oracle optimum or use this diagnostic to replace a failed candidate/statistic.",
+    "independent_check": "Separately compute exact raw-input g=F.T*(F*(Omega W)-R)*W.T+gamma Omega over all rows and require full rational equality with the statistics path. This mandatory extra deterministic check shares exact matrix primitives, is not an optimum oracle, and means the whole audit is not solely a randomized verifier. Do not use it to replace a failed candidate/statistic or claim checker speed from total audit cost.",
     "display": "Persist numerator/denominator pairs and upward rational square-root bounds; rounded displays are not acceptance evidence."
   },
   "controls": [
@@ -92,11 +92,16 @@
     "Use no alternate real model candidate. Previously sealed integer-relation attacks remain their own evidence; this stage adds no after-outcome challenge selection."
   ],
   "execution": {
+    "platform": "POSIX process groups and directory fsync; execution environment remains to be recorded",
+    "entrypoint": "execute_once.py --output NEW_DIRECTORY; child artifacts go in NEW_DIRECTORY/artifacts",
     "numeric_threads": 1,
     "outer_timeout_seconds": 120,
+    "termination_grace_seconds": 5,
+    "kill_confirmation_timeout_seconds": 5,
+    "cleanup_scope": "After a wrapper exception with a still-running owned child, attempt the same bounded TERM/KILL sequence once. Confirm only primary-child exit, not emptiness of an arbitrary process group. Current driver has only synchronous short git subprocesses; cleanup uncertainty remains a blocker.",
     "repetitions": 1,
-    "timing": "Record each phase and every client verification wall/CPU cost, including failures; record complete execution time. Source replay, exact producer work, commitments, challenges, aggregation/conversion, certificate and full raw-gradient diagnostic are separate. This is a bounded audit, not a speed benchmark.",
-    "failure_policy": "Preserve every produced array, mismatch, refused relation, failed certificate, exception and timeout. No input substitution, retry, gate relaxation, gamma increase, refitting or best-candidate selection. Certificate accuracy failure is a reported result; source/row/relation/arithmetic disagreement is a blocking execution failure."
+    "timing": "Persist a phase-start event before work and a completion or exception event with wall/CPU cost afterward. The frozen outer wrapper starts termination at120s, allows5s before SIGKILL and at most5s to confirm that kill, and records the actual lifetime/CPU/stdout/stderr and active phase at observation. Unconfirmed termination remains a blocker, never a completed run. Source replay, input profiles/exact producer work, commitments, challenges, aggregation/conversion, certificate and full raw-gradient check are separate. Internal time excludes its final receipt/fsync; outer child time includes child exit when confirmed but excludes outer receipt persistence. This is a bounded audit, not a speed benchmark.",
+    "failure_policy": "Preserve all returned replay matrices, recorded mismatches, refused relations, failed certificates, exceptions, timeout receipts and partial artifacts; do not claim killed volatile work was durably saved. No input substitution, retry, gate relaxation, gamma increase, refitting or best-candidate selection. An accuracy-gate failure completes the audit with an explicit blocker and exit2; source/row/relation/arithmetic disagreement is a blocking execution failure; an outer timeout is exit124."
   },
   "scope": "One reconstructed archived digits global residual subproblem. No proof of production trace provenance, privacy, client reward attribution, permissionless randomness, useful model-quality improvement, end-to-end training convergence, floating inference accuracy, Neural Circuit formation or a foundation model."
 }
