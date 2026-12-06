@@ -1,0 +1,25 @@
+{
+  "schema": "exact-residual-certificate-protocol.v1",
+  "purpose": "Replace ordinary floating residual diagnostics with exact rational a posteriori bounds on the declared real quadratic, while retaining ill-conditioned and rejected cases.",
+  "input_path": "deepafl_rank_reduction_20261205_f0372/independent_review/recorded_repeat/exact_matrices.npz",
+  "candidate_path": "deepafl_rank_reduction_20261205_f0372/independent_review/actual_kernel_review_v2/actual_kernel_arrays.npz",
+  "original_report_path": "deepafl_rank_reduction_20261205_f0372/independent_review/actual_kernel_review_v2/report.json",
+  "overflow_record_path": "deepafl_rank_reduction_20261205_f0372/independent_review/overflow_initial.stdout",
+  "cases": ["ordinary_nonsquare", "zero_W", "zero_F", "zero_R", "dependent_F", "dependent_W", "repeated_singular", "tiny_nonzero_singular", "tiny_gamma_rank_deficient", "wide_output", "underdetermined_F"],
+  "arms": ["dense", "reduced"],
+  "reference": "Original-coordinate exact dyadic normal equation, integer Bareiss with exact-division checks, rational backsubstitution, zero exact gradient checked through original F Omega W path.",
+  "candidate_semantics": "Exact rational values of the archived materialized binary64 Omega. No factor refit, no original solver rerun, no claim about every later rounded forward operation.",
+  "certificate": {
+    "strong_convexity": "parameter_squared <= norm(g)^2/gamma^2; objective_gap <= norm(g)^2/gamma",
+    "preconditioner_proposal": "One numpy solve of rounded exact K against I, no retry or precision search; all actual M arrays saved.",
+    "preconditioner_verification": "Exact rational q=norm_inf(I-MK). Only q<1 qualifies. Then b=norm_inf(Mg)/(1-q), parameter_squared <= rd*b^2, objective_gap <= b*norm_1(g).",
+    "combination": "Take the smaller available exact upper bounds; failed preconditioner qualification is explicitly recorded and does not discard the always-valid strong-convexity bound.",
+    "acceptance": "Exact rational squared relative parameter bound <=1e-16 using max(1,norm(Omega)^2), and objective-gap bound <=1e-8*(1+norm(R)^2). This is numeric accuracy, not task utility.",
+    "root_display": "Exact integer sqrt and ceiling produce rational upper displays; Decimal upward rounding is display only."
+  },
+  "controls": ["zero preconditioner has q=1 and is unqualified", "NaN candidate rejected", "nonfinite preconditioner rejected", "nonpositive gamma rejected", "rd dimension cap rejected", "wrong row count rejected", "exact optimum has zero certificate", "first archived reduced candidate plus 1/4 in coordinate 0 rejected by accuracy gate", "original 1e154 finite-overflow zero candidate rejected by accuracy gate"],
+  "limits": {"maximum_variables": 32, "maximum_input_dimension": 64, "numeric_threads": 1, "outer_timeout_seconds": 120},
+  "cost_accounting": "Exact problem construction, exact oracle, approximate inverse proposal and audit including reference comparisons are separately timed. Shared costs repeat descriptively in both arm rows and must not be double-counted. No training speed or cheap-verifier claim.",
+  "failure": "Abort, nonzero exit and preserve partial observations. No post-result tolerance changes, extra seeds, solver retries or hidden candidate replacement.",
+  "scope": "Finite numeric audit of existing research cases. No real users, network proof, authorization, privacy, quality reward, foundation-model scale or universal floating-point guarantee."
+}
