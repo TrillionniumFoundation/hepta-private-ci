@@ -11,6 +11,7 @@ use codex_hepta_types::StableId;
 use crate::AppendDisposition;
 use crate::AppendReceipt;
 use crate::AuthenticatedDecisionRecordV2;
+use crate::AuthenticatedDecisionRecordV3;
 use crate::AuthenticatedOutcomeRecordV2;
 use crate::AuthenticatedOutcomeTerminality;
 use crate::CandidateSetCompleteness;
@@ -37,6 +38,12 @@ const MAX_CREDIT_ALLOCATIONS: usize = 256;
 const EVENT_DIGEST_DOMAIN: &[u8] = b"hepta.learning-ledger.event.v1";
 const CHAIN_DIGEST_DOMAIN: &[u8] = b"hepta.learning-ledger.chain.v1";
 
+#[path = "input_reservation_core.rs"]
+mod input_reservation_core;
+
+#[path = "reserved_decision_core.rs"]
+mod reserved_decision_core;
+
 #[derive(Clone, Debug)]
 struct DecisionIndex {
     record_id: StableId,
@@ -44,6 +51,7 @@ struct DecisionIndex {
     controller_id: Option<StableId>,
     credential_chain_digest: Option<Digest32>,
     signing_key_digest: Option<Digest32>,
+    reservation_id: Option<StableId>,
 }
 
 #[derive(Clone, Debug)]
@@ -74,6 +82,7 @@ pub struct LearningLedger {
     digest_positions: BTreeMap<Digest32, usize>,
     record_kinds: BTreeMap<StableId, u8>,
     decisions: BTreeMap<StableId, DecisionIndex>,
+    input_reservations: BTreeMap<StableId, StableId>,
     outcomes: BTreeMap<StableId, OutcomeIndex>,
     outcome_lineage_heads: BTreeMap<StableId, StableId>,
     deliveries: BTreeMap<StableId, StableId>,
@@ -284,6 +293,9 @@ impl LearningLedger {
                 Ok(Some(value))
             }
             LedgerEvent::Decision(_) => Ok(None),
+            LedgerEvent::AuthenticatedDecisionV3(_) => {
+                Err(LedgerError::ReservedDecisionProfileRequired)
+            }
             _ => Err(LedgerError::InternalInvariant),
         }
     }
@@ -349,10 +361,19 @@ impl LearningLedger {
             }
             LedgerEvent::CreditBatchV2(value) => self.validate_credit_batch(value),
             LedgerEvent::UnlearningLineageV1(value) => self.validate_unlearning(value),
+            LedgerEvent::AuthenticatedInputReservationV1(value) => {
+                self.validate_input_reservation(value)
+            }
+            LedgerEvent::AuthenticatedDecisionV3(value) => self.validate_reserved_decision(value),
         }
     }
 
     fn validate_decision(&self, decision: &EpisodeDecision) -> Result<(), LedgerError> {
+        if self.input_reservations.contains_key(&decision.episode_id) {
+            return Err(LedgerError::InputReservationAlreadyExists(
+                decision.episode_id.to_string(),
+            ));
+        }
         if decision.completeness != CandidateSetCompleteness::Complete {
             return Err(LedgerError::IncompleteCandidateSet);
         }
@@ -448,6 +469,18 @@ impl LearningLedger {
     }
 
     fn validate_authenticated_decision(
+        &self,
+        decision: &AuthenticatedDecisionRecordV2,
+    ) -> Result<(), LedgerError> {
+        if self.input_reservations.contains_key(&decision.episode_id) {
+            return Err(LedgerError::InputReservationAlreadyExists(
+                decision.episode_id.to_string(),
+            ));
+        }
+        self.validate_authenticated_decision_fields(decision)
+    }
+
+    fn validate_authenticated_decision_fields(
         &self,
         decision: &AuthenticatedDecisionRecordV2,
     ) -> Result<(), LedgerError> {
@@ -566,13 +599,7 @@ impl LearningLedger {
                 delivery.episode_id.to_string(),
             ));
         }
-        let decision = self
-            .decisions
-            .get(&delivery.episode_id)
-            .ok_or_else(|| LedgerError::EpisodeNotFound(delivery.episode_id.to_string()))?;
-        if self.revoked.contains(&decision.record_id) {
-            return Err(LedgerError::EpisodeRevoked(delivery.episode_id.to_string()));
-        }
+        let decision = self.decision_for_episode(&delivery.episode_id)?;
         if decision.policy_id == delivery.observer_id {
             return Err(LedgerError::PolicySelfObservesDelivery);
         }
@@ -721,6 +748,8 @@ impl LearningLedger {
         };
         if *kind == event_kind_code(EventKind::Revocation)
             || *kind == event_kind_code(EventKind::UnlearningLineageV1)
+            || *kind == event_kind_code(EventKind::AuthenticatedInputReservationV1)
+            || *kind == event_kind_code(EventKind::AuthenticatedDecisionV3)
         {
             return Err(LedgerError::UnlearningTargetInvalid);
         }
@@ -753,8 +782,12 @@ impl LearningLedger {
             .decisions
             .get(episode_id)
             .ok_or_else(|| LedgerError::EpisodeNotFound(episode_id.to_string()))?;
-        if self.revoked.contains(&decision.record_id) {
+        if !self.decision_is_active(decision) {
             return Err(LedgerError::EpisodeRevoked(episode_id.to_string()));
+        }
+        // Legacy follow-on profiles do not encode the original reservation.
+        if decision.reservation_id.is_some() {
+            return Err(LedgerError::ReservedDecisionProfileRequired);
         }
         Ok(decision)
     }
@@ -790,6 +823,11 @@ impl LearningLedger {
             .insert(record_id, event_kind(&record.event));
         match &record.event {
             LedgerEvent::RetrievalAssignment(_) => {}
+            LedgerEvent::AuthenticatedInputReservationV1(value) => {
+                self.input_reservations
+                    .insert(value.episode_id.clone(), value.record_id.clone());
+            }
+            LedgerEvent::AuthenticatedDecisionV3(value) => self.index_reserved_decision(value),
             LedgerEvent::Decision(value) => {
                 self.decisions.insert(
                     value.episode_id.clone(),
@@ -799,6 +837,7 @@ impl LearningLedger {
                         controller_id: None,
                         credential_chain_digest: None,
                         signing_key_digest: None,
+                        reservation_id: None,
                     },
                 );
             }
@@ -811,6 +850,7 @@ impl LearningLedger {
                         controller_id: Some(value.generator_controller_id.clone()),
                         credential_chain_digest: Some(value.generator_credential_chain_digest),
                         signing_key_digest: Some(value.generator_signing_key_digest),
+                        reservation_id: None,
                     },
                 );
             }
@@ -888,12 +928,17 @@ impl LearningLedger {
         match &record.event {
             LedgerEvent::Decision(_)
             | LedgerEvent::AuthenticatedDecisionV2(_)
+            | LedgerEvent::AuthenticatedInputReservationV1(_)
             | LedgerEvent::RetrievalAssignment(_) => true,
+            LedgerEvent::AuthenticatedDecisionV3(value) => self
+                .decisions
+                .get(&value.decision.episode_id)
+                .is_some_and(|decision| self.decision_is_active(decision)),
             LedgerEvent::Outcome(outcome) => {
                 let indexed = self.outcomes.get(&outcome.outcome_id);
                 self.decisions
                     .get(&outcome.episode_id)
-                    .is_some_and(|decision| !self.revoked.contains(&decision.record_id))
+                    .is_some_and(|decision| self.decision_is_active(decision))
                     && indexed
                         .is_some_and(|value| self.outcome_is_current(&outcome.outcome_id, value))
             }
@@ -901,7 +946,7 @@ impl LearningLedger {
                 let indexed = self.outcomes.get(&outcome.outcome_id);
                 self.decisions
                     .get(&outcome.episode_id)
-                    .is_some_and(|decision| !self.revoked.contains(&decision.record_id))
+                    .is_some_and(|decision| self.decision_is_active(decision))
                     && indexed
                         .is_some_and(|value| self.outcome_is_current(&outcome.outcome_id, value))
             }
@@ -909,7 +954,7 @@ impl LearningLedger {
                 let decision_active = self
                     .decisions
                     .get(&credit.episode_id)
-                    .is_some_and(|decision| !self.revoked.contains(&decision.record_id));
+                    .is_some_and(|decision| self.decision_is_active(decision));
                 let outcome_active = self
                     .outcomes
                     .get(&credit.outcome_id)
@@ -923,7 +968,7 @@ impl LearningLedger {
                 let decision_active = self
                     .decisions
                     .get(&batch.episode_id)
-                    .is_some_and(|decision| !self.revoked.contains(&decision.record_id));
+                    .is_some_and(|decision| self.decision_is_active(decision));
                 let outcome_active = self.outcomes.get(&batch.outcome_id).is_some_and(|outcome| {
                     !self.revoked.contains(&outcome.record_id)
                         && self.outcome_is_current(&batch.outcome_id, outcome)
@@ -933,7 +978,7 @@ impl LearningLedger {
             LedgerEvent::PromptDelivery(delivery) => self
                 .decisions
                 .get(&delivery.episode_id)
-                .is_some_and(|decision| !self.revoked.contains(&decision.record_id)),
+                .is_some_and(|decision| self.decision_is_active(decision)),
             LedgerEvent::Revocation(_) | LedgerEvent::UnlearningLineageV1(_) => true,
         }
     }
@@ -1009,6 +1054,7 @@ fn token_positions_digest(positions: &[u32]) -> Option<Digest32> {
 
 fn validate_support_digests(event: &LedgerEvent) -> Result<(), LedgerError> {
     match event {
+        LedgerEvent::AuthenticatedInputReservationV1(value) => value.validate_structure()?,
         LedgerEvent::RetrievalAssignment(value) => {
             for (name, digest) in [
                 ("retrieval cue", value.cue_digest),
@@ -1049,7 +1095,11 @@ fn validate_support_digests(event: &LedgerEvent) -> Result<(), LedgerError> {
             require_digest(value.objective_digest, "objective")?;
             require_digest(value.support_digest, "decision support")?;
         }
-        LedgerEvent::AuthenticatedDecisionV2(value) => {
+        LedgerEvent::AuthenticatedDecisionV2(value)
+        | LedgerEvent::AuthenticatedDecisionV3(AuthenticatedDecisionRecordV3 {
+            decision: value,
+            ..
+        }) => {
             if value.generator_authority_epoch == 0 {
                 return Err(LedgerError::InvalidAuthorityEpoch);
             }
@@ -1229,7 +1279,10 @@ fn normalize_event(event: &mut LedgerEvent) -> Result<(), LedgerError> {
                 }
             }
         }
-        LedgerEvent::AuthenticatedDecisionV2(decision) => {
+        LedgerEvent::AuthenticatedDecisionV2(decision)
+        | LedgerEvent::AuthenticatedDecisionV3(AuthenticatedDecisionRecordV3 {
+            decision, ..
+        }) => {
             if decision.candidate_ids.len() > MAX_CANDIDATES {
                 return Err(LedgerError::CandidateLimitExceeded);
             }
@@ -1252,6 +1305,7 @@ fn normalize_event(event: &mut LedgerEvent) -> Result<(), LedgerError> {
         | LedgerEvent::Credit(_)
         | LedgerEvent::Revocation(_)
         | LedgerEvent::AuthenticatedOutcomeV2(_)
+        | LedgerEvent::AuthenticatedInputReservationV1(_)
         | LedgerEvent::UnlearningLineageV1(_)
         | LedgerEvent::PromptDelivery(_) => {}
     }
@@ -1279,6 +1333,8 @@ enum EventKind {
     CreditBatchV2,
     AuthenticatedDecisionV2,
     UnlearningLineageV1,
+    AuthenticatedInputReservationV1,
+    AuthenticatedDecisionV3,
 }
 
 const fn event_kind_code(kind: EventKind) -> u8 {
@@ -1294,6 +1350,8 @@ const fn event_kind_code(kind: EventKind) -> u8 {
         EventKind::PromptDelivery => 8,
         // 0..=8 are reserved for the canonical decision/outcome/prompt formats.
         EventKind::RetrievalAssignment => 9,
+        EventKind::AuthenticatedInputReservationV1 => 10,
+        EventKind::AuthenticatedDecisionV3 => 11,
     }
 }
 
@@ -1309,6 +1367,10 @@ fn event_kind(event: &LedgerEvent) -> u8 {
         LedgerEvent::AuthenticatedOutcomeV2(_) => EventKind::AuthenticatedOutcomeV2,
         LedgerEvent::CreditBatchV2(_) => EventKind::CreditBatchV2,
         LedgerEvent::UnlearningLineageV1(_) => EventKind::UnlearningLineageV1,
+        LedgerEvent::AuthenticatedInputReservationV1(_) => {
+            EventKind::AuthenticatedInputReservationV1
+        }
+        LedgerEvent::AuthenticatedDecisionV3(_) => EventKind::AuthenticatedDecisionV3,
     };
     event_kind_code(kind)
 }
@@ -1334,6 +1396,12 @@ pub(crate) fn encode_event(event: &LedgerEvent) -> Vec<u8> {
         LedgerEvent::AuthenticatedOutcomeV2(value) => push_authenticated_outcome(&mut bytes, value),
         LedgerEvent::CreditBatchV2(value) => push_credit_batch(&mut bytes, value),
         LedgerEvent::UnlearningLineageV1(value) => push_unlearning(&mut bytes, value),
+        LedgerEvent::AuthenticatedInputReservationV1(value) => {
+            crate::input_reservation::encode_reservation(&mut bytes, value)
+        }
+        LedgerEvent::AuthenticatedDecisionV3(value) => {
+            crate::reserved_decision::encode_reserved_decision(&mut bytes, value)
+        }
     }
     bytes
 }
