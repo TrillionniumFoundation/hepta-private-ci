@@ -40,6 +40,7 @@ pub async fn run(
     arg0_paths: Arg0DispatchPaths,
 ) -> Result<(), AgentdError> {
     let production_operations = config.take_production_operations();
+    let borrowed_provider_auth_store = config.take_borrowed_provider_auth_store();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
     let trust_file = config
@@ -289,6 +290,7 @@ pub async fn run(
                 cognitive_runtime,
                 app_state,
                 production_writer_host,
+                borrowed_provider_auth_store,
             )
             .await
             .map_err(AgentdError::from)?;
