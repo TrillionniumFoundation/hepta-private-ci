@@ -127,3 +127,117 @@ fn copied_files_must_validate_before_a_completion_record_can_be_published() {
     assert!(verify_manifest_files(&directory.0, &manifest).is_err());
     assert!(!directory.0.join("BACKUP.complete").exists());
 }
+
+#[test]
+fn schema_migration_creates_and_reuses_only_the_exact_regular_marker() {
+    let directory = Directory::new();
+    migrate_owner_root_v1(&directory.0).fixture("create schema marker");
+    let host = directory.0.join("host");
+    let marker = host.join("schema-v1");
+    assert!(fs::symlink_metadata(&host).fixture("host metadata").is_dir());
+    assert!(
+        fs::symlink_metadata(&marker)
+            .fixture("marker metadata")
+            .is_file()
+    );
+    pretty_assertions::assert_eq!(
+        fs::read(&marker).fixture("read created marker"),
+        OWNER_SCHEMA_MAGIC
+    );
+    migrate_owner_root_v1(&directory.0).fixture("reuse exact marker");
+    pretty_assertions::assert_eq!(
+        fs::read(&marker).fixture("read reused marker"),
+        OWNER_SCHEMA_MAGIC
+    );
+    let unknown = b"HEPTA-LEARNING-ARTIFACTD-SCHEMA-V1\nversion=2\n";
+    fs::write(&marker, unknown).fixture("unknown schema fixture");
+    assert!(matches!(
+        migrate_owner_root_v1(&directory.0),
+        Err(ArtifactOwnerReconciliationError::UnsupportedSchema)
+    ));
+    pretty_assertions::assert_eq!(
+        fs::read(&marker).fixture("unknown schema remains unchanged"),
+        unknown
+    );
+}
+
+#[test]
+fn schema_migration_rejects_existing_symlinked_host() {
+    let directory = Directory::new();
+    let outside = Directory::new();
+    let outside_marker = outside.0.join("schema-v1");
+    durable_write_new_v1(&outside_marker, OWNER_SCHEMA_MAGIC).fixture("outside marker");
+    let host = directory.0.join("host");
+    std::os::unix::fs::symlink(&outside.0, &host).fixture("symlinked host fixture");
+    assert!(matches!(
+        migrate_owner_root_v1(&directory.0),
+        Err(ArtifactOwnerReconciliationError::PathBoundary)
+    ));
+    pretty_assertions::assert_eq!(
+        fs::read_link(&host).fixture("host link remains unchanged"),
+        outside.0
+    );
+    pretty_assertions::assert_eq!(
+        fs::read(&outside_marker).fixture("outside marker remains unchanged"),
+        OWNER_SCHEMA_MAGIC
+    );
+}
+
+#[test]
+fn schema_migration_rejects_existing_symlinked_schema_marker() {
+    let directory = Directory::new();
+    let outside = Directory::new();
+    let host = directory.0.join("host");
+    create_directory(&host).fixture("real host directory");
+    let outside_marker = outside.0.join("schema-v1");
+    durable_write_new_v1(&outside_marker, OWNER_SCHEMA_MAGIC).fixture("outside marker");
+    let marker = host.join("schema-v1");
+    std::os::unix::fs::symlink(&outside_marker, &marker).fixture("symlinked marker fixture");
+    assert!(matches!(
+        migrate_owner_root_v1(&directory.0),
+        Err(ArtifactOwnerReconciliationError::PathBoundary)
+    ));
+    pretty_assertions::assert_eq!(
+        fs::read_link(&marker).fixture("marker link remains unchanged"),
+        outside_marker
+    );
+    pretty_assertions::assert_eq!(
+        fs::read(&outside_marker).fixture("outside marker remains unchanged"),
+        OWNER_SCHEMA_MAGIC
+    );
+}
+
+#[test]
+fn schema_migration_rejects_all_dangling_required_directory_symlinks() {
+    let mut unexpected = Vec::new();
+    for name in [
+        "writer",
+        "transactions",
+        "payloads",
+        "registries",
+        "witnesses",
+        "heads",
+    ] {
+        let directory = Directory::new();
+        let path = directory.0.join(name);
+        let missing_target = directory.0.join("absent-target");
+        std::os::unix::fs::symlink(&missing_target, &path)
+            .fixture("dangling required directory fixture");
+        assert!(!path.exists());
+        let result = migrate_owner_root_v1(&directory.0);
+        let host_exists = directory.0.join("host").exists();
+        if !matches!(result, Err(ArtifactOwnerReconciliationError::PathBoundary))
+            || host_exists
+        {
+            unexpected.push(format!("{name}: {result:?}; host_exists={host_exists}"));
+        }
+        pretty_assertions::assert_eq!(
+            fs::read_link(&path).fixture("dangling link remains unchanged"),
+            missing_target
+        );
+    }
+    assert!(
+        unexpected.is_empty(),
+        "required directory symlinks were not rejected before marker publication: {unexpected:?}"
+    );
+}
