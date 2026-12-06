@@ -1,3 +1,5 @@
+#[path = "environment/client_replacement_tests.rs"]
+mod client_replacement_tests;
 mod common;
 #[path = "environment/proxy_tests.rs"]
 mod proxy_tests;
