@@ -993,7 +993,7 @@ async fn assert_rejected_probe_cleans_session(
         let server = MockServer::start().await;
         Mock::given(method("POST"))
             .and(path("/mcp"))
-            .respond_with(response.insert_header("mcp-session-id", "fresh-probe-session"))
+            .respond_with(response.clone().insert_header("mcp-session-id", "fresh-probe-session"))
             .mount(&server)
             .await;
         Mock::given(method("DELETE"))
