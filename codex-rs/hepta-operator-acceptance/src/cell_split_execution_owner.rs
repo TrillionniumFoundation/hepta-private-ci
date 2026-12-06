@@ -33,7 +33,6 @@ impl CellSplitExecutionStepV1 {
             Self::SupervisorGenerationFence => 3,
         }
     }
-
 }
 
 /// Frozen input for one split. The production caller must source these
