@@ -1,0 +1,220 @@
+{
+  "arms": {
+    "dense_cholesky": {
+      "head": "cholesky",
+      "residual": "dense"
+    },
+    "dense_lu": {
+      "head": "lu",
+      "residual": "dense"
+    },
+    "reduced_cholesky": {
+      "head": "cholesky",
+      "residual": "reduced"
+    },
+    "reduced_lu": {
+      "head": "lu",
+      "residual": "reduced"
+    }
+  },
+  "cases": [
+    {
+      "c": 10,
+      "d": 32,
+      "gamma": 100.0,
+      "lambda": 10.0,
+      "r": 24,
+      "seed": 17
+    },
+    {
+      "c": 10,
+      "d": 32,
+      "gamma": 1.0,
+      "lambda": 10.0,
+      "r": 24,
+      "seed": 43
+    },
+    {
+      "c": 10,
+      "d": 128,
+      "gamma": 100.0,
+      "lambda": 10.0,
+      "r": 64,
+      "seed": 17
+    },
+    {
+      "c": 10,
+      "d": 128,
+      "gamma": 1.0,
+      "lambda": 10.0,
+      "r": 64,
+      "seed": 43
+    },
+    {
+      "c": 10,
+      "d": 512,
+      "gamma": 100.0,
+      "lambda": 10.0,
+      "r": 128,
+      "seed": 17
+    },
+    {
+      "c": 10,
+      "d": 512,
+      "gamma": 1.0,
+      "lambda": 10.0,
+      "r": 128,
+      "seed": 43
+    },
+    {
+      "c": 10,
+      "d": 1024,
+      "gamma": 100.0,
+      "lambda": 10.0,
+      "r": 256,
+      "seed": 17
+    },
+    {
+      "c": 10,
+      "d": 1024,
+      "gamma": 1.0,
+      "lambda": 10.0,
+      "r": 256,
+      "seed": 43
+    }
+  ],
+  "common_ridge_work": "same validation, hidden.T@hidden + lambda*identity and hidden.T@targets, same dtype and backend; all recomputed for every head; lambda finite and strictly positive; finite intermediates/outputs required; no jitter, cutoff, fallback or precomputed factor",
+  "contrasts": {
+    "combined_change_from_dense_lu": [
+      "dense_lu",
+      "reduced_cholesky"
+    ],
+    "head_effect_with_dense": [
+      "dense_lu",
+      "dense_cholesky"
+    ],
+    "head_effect_with_reduced": [
+      "reduced_lu",
+      "reduced_cholesky"
+    ],
+    "rank_effect_with_cholesky": [
+      "dense_cholesky",
+      "reduced_cholesky"
+    ],
+    "rank_effect_with_lu": [
+      "dense_lu",
+      "reduced_lu"
+    ]
+  },
+  "controls": "four finite ordinary/zero/rank-deficient/noncontiguous cases and nine invalid/overflow cases per head solver; no timing claims from controls",
+  "created_before_followup_timing": true,
+  "data_selection": "same eight frozen primary cases; no new parameter, seed or architecture selection; heldout is reused only for implementation equivalence",
+  "equivalence_threshold": {
+    "max_absolute": 1e-07,
+    "prediction_disagreements": 0,
+    "relative_frobenius": 1e-08
+  },
+  "excluded_common_work": "dataset load, train-only standardization, deterministic map generation, primary checkpoint decoding, equivalence comparisons/hashes and serialization; excluded identically for all arms",
+  "failure_policy": "retain all warmup/measured timings, elapsed exception costs and comparison errors; do not retry or omit cases; speed summaries require complete case equivalence",
+  "full_fit_timing": "includes all input validation, map application and nonlinearity, all three ridge Gram/cross/factor/solve stages, both residual feature/solve/apply updates and finite checks; nested ridge phase timers must not be added to their inclusive ridge_total again",
+  "head_solvers": {
+    "cholesky": "SciPy cholesky(lower=True) + explicit forward/backward solve_triangular calls",
+    "lu": "SciPy lu_factor + lu_solve, general partial-pivoting LU"
+  },
+  "input_sha256": {
+    "../../deepafl_residual_20261205_f0372/results/selection_lock.json": "076f8f93cc9b2f678b1dde4da1b11e56cdbe1f35ba5d7ed6bab6256330de6476",
+    "../../deepafl_residual_20261205_f0372/results/split.json": "376778999fc558cb5a3c943ead67357e2eee02e5e331ef87343ed2c596ac9c46",
+    "../PROTOCOL.json": "255167ac10ca7c2a713e76000677c58133d661e029ba550ec2807e4f4e748762",
+    "../kernels.py": "c1d4d6feb6d3e1569fb1416923c17d8305bad1fb137e1e7056185582bae38bbe",
+    "../results/predictions.npz": "e3d2162572bb121869449f0969e1ad131cd3e9fc5e4a32fda9bceea29d3a1aff",
+    "../results/report.json": "90171ea10ff71d2c192fec2c26ec18c81ec610912c18d9ebb8cbc9b1d8b214e6",
+    "../results/run_lock.json": "c9c1bc8def8321faff21451dc5d2462284c005680b9bda87dd9ee6d5cf0ea8ab",
+    "../results/seed17_d1024_r256_reduced.npz": "d19312321d0b02aa8c5995f073a0d2fe641d1e72de50f490a4370bb68dea2ca8",
+    "../results/seed17_d128_r64_reduced.npz": "71e7ea7ff467a708401a1a272c16d1aa1bb2ca3cdbb8cd70ed29a0726cd67ae9",
+    "../results/seed17_d32_r24_reduced.npz": "2f29a8c922950ff1664e18face83733593bf0fc2516dc5bfd6dfef86f38f751a",
+    "../results/seed17_d512_r128_reduced.npz": "8ba5354040e4a6e8049f15398dac60d344d398b0c6235a0d9413324ccd9cde7d",
+    "../results/seed43_d1024_r256_reduced.npz": "c43473c42c86c731676e6a89a274d14573634edcda4bd4d3516a73806815b5ee",
+    "../results/seed43_d128_r64_reduced.npz": "69ddd7ff7d3e937a2a8e79ae78c7aff84f6914a8f5f559f1ce3bbd9213f7a91c",
+    "../results/seed43_d32_r24_reduced.npz": "362f11c3316ebbbe2af0fb99762dbf6e8661a32169d0f2d7e0e7d9a9d4da084d",
+    "../results/seed43_d512_r128_reduced.npz": "2822287b7a5f605c6cafe279ce42d8b0042903dfc89b6dbec98cbe3887b5798d",
+    "../study.py": "df60bab02016178448ed1d312c7008085472d19d2a2e4bc8f67cab605ef00836"
+  },
+  "limitations": [
+    "post-primary followup motivated by observed ridge cost; no new scientific accuracy result",
+    "one CPU process/backend and fixed small supervised digits workload; no hardware-universal speed claim",
+    "same SciPy backend for both new head variants; primary NumPy-LU timings remain separate",
+    "no inference-speed experiment or inference-speed claim",
+    "no BP-quality superiority, foundation-model, Neural Circuit or PoUW-utility claim",
+    "finite positive regularization gives mathematical SPD but does not guarantee arbitrary finite-precision input support",
+    "no external preregistration timestamp; local source/protocol hashes bind this recorded run"
+  ],
+  "measured_blocks": 8,
+  "measured_orders": [
+    [
+      "dense_lu",
+      "reduced_lu",
+      "dense_cholesky",
+      "reduced_cholesky"
+    ],
+    [
+      "reduced_lu",
+      "dense_cholesky",
+      "reduced_cholesky",
+      "dense_lu"
+    ],
+    [
+      "dense_cholesky",
+      "reduced_cholesky",
+      "dense_lu",
+      "reduced_lu"
+    ],
+    [
+      "reduced_cholesky",
+      "dense_lu",
+      "reduced_lu",
+      "dense_cholesky"
+    ],
+    [
+      "reduced_cholesky",
+      "dense_cholesky",
+      "reduced_lu",
+      "dense_lu"
+    ],
+    [
+      "dense_lu",
+      "reduced_cholesky",
+      "dense_cholesky",
+      "reduced_lu"
+    ],
+    [
+      "reduced_lu",
+      "dense_lu",
+      "reduced_cholesky",
+      "dense_cholesky"
+    ],
+    [
+      "dense_cholesky",
+      "reduced_lu",
+      "dense_lu",
+      "reduced_cholesky"
+    ]
+  ],
+  "order_policy": "four cyclic Latin rows followed by the reverse of each row; every arm appears in every position twice",
+  "primary_hidden_reconstruction": "decode saved left/u/head with saved train scaler and exact PCG64 maps; require exact primary report hashes before use",
+  "purpose": "Separate generic SPD ridge optimization from exact residual rank reduction; primary results immutable",
+  "reference": "primary saved reduced model params and exact reconstructed training-hidden hash; every warmup/measured model compared to it, and heldout scores/predictions compared to both primary sealed dense and reduced outputs",
+  "residual_solvers": "read-only frozen parent kernels; no monkeypatches; all min(d,c) SVD directions retained",
+  "runtime_bound_seconds": 300,
+  "schema": "deepafl.head-solver-followup.protocol.v1",
+  "storage": "preserve all raw per-call timings, comparisons and parameter/hidden/score hashes; preserve final scores; deterministic input/map recipe and frozen source regenerate models without duplicating large hidden states or arbitrary map tensors",
+  "summaries": "per-case wall/CPU medians, ratio of medians, median within-block ratio, and per-phase medians across all eight measured blocks; no pooled universal speed ratio",
+  "threads": 1,
+  "warmup_blocks": 1,
+  "warmup_order": [
+    "dense_lu",
+    "reduced_lu",
+    "dense_cholesky",
+    "reduced_cholesky"
+  ],
+  "warning_policy": "preserve all warnings and treat any fit warning as an equivalence failure disqualifying speed summaries"
+}
