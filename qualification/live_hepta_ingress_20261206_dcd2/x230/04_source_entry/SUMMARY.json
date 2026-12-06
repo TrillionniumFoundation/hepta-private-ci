@@ -1,0 +1,184 @@
+{
+  "schema": "hepta.runtime-readonly-source-entry.v4",
+  "host_label": "x230",
+  "source_roots": [
+    {
+      "path": "/home/qian/workspace/hepta-private-ci-kg-converge",
+      "exists": true,
+      "head": "1b8779893207d3358362c493cbb8c637ecb7bf98",
+      "tree": "66ade45362269afe60ec62390df4e004a77a6672",
+      "tracked_count": 8593,
+      "launcher_paths": [
+        ".github/scripts/build-codex-package-archive.sh",
+        ".github/scripts/hepta_final_materializer.py",
+        "codex-cli/bin/codex.js",
+        "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs",
+        "codex-rs/hepta-automation/src/bin/hepta-taskflow-runtime.rs",
+        "codex-rs/hepta-fleet/src/bin/hepta-fleet-leased.rs",
+        "codex-rs/hepta-infer-core/src/bin/hepta-infer-control.rs",
+        "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+        "codex-rs/hepta-matrixd/src/bin/hepta-matrix-send-observer.rs",
+        "codex-rs/hepta-shadow-qualification/src/bin/hepta-shadow-live-trial.rs",
+        "codex-rs/hepta-supervisor/src/bin/hepta-authority-signer.rs",
+        "codex-rs/hepta-supervisor/src/bin/hepta-final-use-approver.rs",
+        "codex-rs/hepta-supervisor/src/bin/hepta-final-use-revocation-signer.rs",
+        "codex-rs/hepta-supervisor/src/bin/hepta-final-use-signer.rs",
+        "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-intent-recovery.rs",
+        "codex-rs/responses-api-proxy/npm/bin/codex-responses-api-proxy.js",
+        "codex-rs/skills/src/assets/samples/openai-docs/scripts/fetch-codex-manual.mjs",
+        "scripts/build_codex_package.py",
+        "scripts/codex_package/README.md",
+        "scripts/codex_package/__init__.py",
+        "scripts/codex_package/archive.py",
+        "scripts/codex_package/cargo.py",
+        "scripts/codex_package/cli.py",
+        "scripts/codex_package/codex-zsh",
+        "scripts/codex_package/dotslash.py",
+        "scripts/codex_package/layout.py",
+        "scripts/codex_package/rg",
+        "scripts/codex_package/ripgrep.py",
+        "scripts/codex_package/smoke_tests/conftest.py",
+        "scripts/codex_package/smoke_tests/fixtures.py",
+        "scripts/codex_package/smoke_tests/pyproject.toml",
+        "scripts/codex_package/smoke_tests/test_codex_package.py",
+        "scripts/codex_package/smoke_tests/uv.lock",
+        "scripts/codex_package/targets.py",
+        "scripts/codex_package/test_archive.py",
+        "scripts/codex_package/test_cargo.py",
+        "scripts/codex_package/test_cli.py",
+        "scripts/codex_package/test_layout.py",
+        "scripts/codex_package/test_zsh.py",
+        "scripts/codex_package/v8.py",
+        "scripts/codex_package/version.py",
+        "scripts/codex_package/zsh.py",
+        "scripts/debug-codex.sh",
+        "scripts/hepta-algorithm-docs.py",
+        "scripts/hepta-cns.py",
+        "scripts/hepta-cutover-guard",
+        "scripts/hepta-docs.py",
+        "scripts/hepta-gap-closure.py"
+      ],
+      "agentd_and_worker_manifests": [
+        "codex-rs/hepta-agentd/Cargo.toml",
+        "codex-rs/hepta-infer-worker-host/Cargo.toml"
+      ],
+      "startup_docs": [
+        "docs/getting-started.md",
+        "docs/install.md",
+        "docs/modules/runtime.agentd/IMPLEMENTATION_MAP.json",
+        "docs/modules/runtime.agentd/TECHNICAL.md"
+      ],
+      "cargo_packages": [
+        {
+          "path": "/home/qian/workspace/hepta-private-ci-kg-converge/codex-rs/cli/Cargo.toml",
+          "package_name": "codex-cli",
+          "package_version": {
+            "workspace": true
+          },
+          "bins": [
+            {
+              "name": "codex",
+              "path": "src/main.rs"
+            },
+            {
+              "name": "hepta",
+              "path": "src/hepta.rs"
+            },
+            {
+              "name": "logs_client",
+              "path": "src/bin/logs_client.rs"
+            }
+          ]
+        },
+        {
+          "path": "/home/qian/workspace/hepta-private-ci-kg-converge/codex-rs/hepta-agentd/Cargo.toml",
+          "package_name": "codex-hepta-agentd",
+          "package_version": {
+            "workspace": true
+          },
+          "bins": [
+            {
+              "name": "codex-hepta-agentd",
+              "path": "src/main.rs",
+              "test": false
+            },
+            {
+              "name": "hepta-agentd-browser",
+              "path": "src/bin/hepta-agentd-browser.rs",
+              "test": false
+            }
+          ]
+        },
+        {
+          "path": "/home/qian/workspace/hepta-private-ci-kg-converge/codex-rs/hepta-infer-worker-host/Cargo.toml",
+          "package_name": "codex-hepta-infer-worker-host",
+          "package_version": {
+            "workspace": true
+          },
+          "bins": []
+        }
+      ],
+      "target_roots": [
+        {
+          "path": "/home/qian/workspace/hepta-private-ci-kg-converge/target",
+          "error": "FileNotFoundError"
+        },
+        {
+          "path": "/home/qian/workspace/hepta-private-ci-kg-converge/codex-rs/target",
+          "error": "FileNotFoundError"
+        }
+      ]
+    },
+    {
+      "path": "/home/qian/heptabao-product-20260928-oWRUlTjD/repo",
+      "exists": true,
+      "head": "60f896f6d6a87510f4f812d7a9a12b7c2b458680",
+      "tree": "32d9c37793fc4c352d20e98c8616938ff8910364",
+      "tracked_count": 1772,
+      "launcher_paths": [
+        "scripts/heptabao_ed25519_v2_5.py",
+        "scripts/heptabao_external_evidence_io_v2_5.py"
+      ],
+      "agentd_and_worker_manifests": [],
+      "startup_docs": [],
+      "cargo_packages": [
+        {
+          "path": "/home/qian/heptabao-product-20260928-oWRUlTjD/repo/Cargo.toml",
+          "package_name": null,
+          "package_version": null,
+          "bins": []
+        }
+      ],
+      "target_roots": [
+        {
+          "path": "/home/qian/heptabao-product-20260928-oWRUlTjD/repo/target",
+          "error": "FileNotFoundError"
+        },
+        {
+          "path": "/home/qian/heptabao-product-20260928-oWRUlTjD/repo/codex-rs/target",
+          "error": "FileNotFoundError"
+        }
+      ]
+    }
+  ],
+  "binaries": [],
+  "configs": [
+    {
+      "path": "/home/qian/workspace/hepta-private-ci-kg-converge/codex-rs/.cargo/config.toml",
+      "top_level_keys": [
+        "target"
+      ],
+      "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80"
+    }
+  ],
+  "resources": {
+    "cpu_count": 4,
+    "MemTotal": "7824912 kB",
+    "MemAvailable": "4863844 kB",
+    "home_disk_free_bytes": 96328908800,
+    "home_disk_total_bytes": 234621349888
+  },
+  "errors": [],
+  "wall_seconds": 0.21669035591185093,
+  "scope_note": "Named HCSN archive-cache metadata omitted; no executable was found in the probed build paths."
+}
