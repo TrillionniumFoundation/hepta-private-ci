@@ -1093,6 +1093,8 @@ fn open_private(directory: &File, name: &str, access: Access) -> Result<File, Au
         Access::Read => OFlags::RDONLY,
         Access::Create => OFlags::RDWR | OFlags::CREATE,
     } | OFlags::NOFOLLOW
+        // Reject FIFOs at the descriptor check instead of blocking on open.
+        | OFlags::NONBLOCK
         | OFlags::CLOEXEC;
     let file: File = rustix::fs::openat(directory, name, flags, Mode::RUSR | Mode::WUSR)
         .map_err(|_| AuthorityLeaseError::Unavailable)?
@@ -1716,3 +1718,7 @@ mod entry_clock_tests;
 #[cfg(all(test, any(unix, windows)))]
 #[path = "authority_lease_cas_retry_tests.rs"]
 mod cas_retry_tests;
+
+#[cfg(all(test, unix))]
+#[path = "authority_lease_storage_tests.rs"]
+mod storage_tests;
