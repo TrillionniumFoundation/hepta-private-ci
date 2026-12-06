@@ -21,8 +21,11 @@ use codex_hepta_contracts::AgentId;
 use codex_hepta_types::Digest32;
 
 use super::CodexTurnBinding;
+use super::NativeFinalAnswerRejectionV1;
+use super::NativeObservedFinalAnswerV1;
 use super::NativeRunOutput;
 use super::NativeWorkerConfig;
+use super::PendingNativeMessageStream;
 use super::Result;
 
 const MAX_RECORD_BYTES: usize = 2 * 1024 * 1024;
@@ -45,6 +48,7 @@ pub struct NativeObservedTurnV1 {
     terminal_payload: Arc<[u8]>,
     output_payload: Arc<[u8]>,
     digest: Digest32,
+    final_answer: std::result::Result<NativeObservedFinalAnswerV1, NativeFinalAnswerRejectionV1>,
 }
 
 impl NativeObservedTurnV1 {
@@ -74,11 +78,24 @@ impl NativeObservedTurnV1 {
     pub fn digest(&self) -> Digest32 {
         self.digest
     }
+    /// A unique explicit final answer from the original complete live message
+    /// lifecycle. Terminal summaries and journal replay cannot create it.
+    pub fn final_answer(
+        &self,
+    ) -> std::result::Result<&NativeObservedFinalAnswerV1, NativeFinalAnswerRejectionV1> {
+        self.final_answer.as_ref().map_err(|reason| *reason)
+    }
     pub fn authority(&self) -> AuthorityPosture {
         AuthorityPosture::DENY_ALL
     }
     fn bytes(&self) -> usize {
-        self.request_payload.len() + self.terminal_payload.len() + self.output_payload.len()
+        self.request_payload.len()
+            + self.terminal_payload.len()
+            + self.output_payload.len()
+            + self
+                .final_answer
+                .as_ref()
+                .map_or(0, NativeObservedFinalAnswerV1::retained_bytes)
     }
 }
 
@@ -98,14 +115,16 @@ struct CapturedTurns {
     rows: BTreeMap<String, NativeObservedTurnV1>,
     bytes: usize,
     capacity_refusals: u64,
+    final_answer_refusals: u64,
 }
 
-/// Retains the already-existing payload and observed event until durable settle.
-/// No new capture payload is cloned/serialized before that commit.
+/// Retains the original request/terminal and a bounded live message lifecycle
+/// until durable settle. Final capability is constructed only after that commit.
 pub(super) struct PendingNativeTurn {
     pub(super) payload: Vec<u8>,
     pub(super) binding: CodexTurnBinding,
     pub(super) event: RemoteAppServerObservedEvent,
+    pub(super) messages: Option<PendingNativeMessageStream>,
 }
 
 impl NativeTurnObservationOwnerV1 {
@@ -148,6 +167,16 @@ impl NativeTurnObservationOwnerV1 {
             .lock()
             .map_err(|_| "native turn capture owner poisoned")?
             .capacity_refusals)
+    }
+    /// Successfully settled observations whose live final-answer lifecycle was
+    /// absent, ambiguous, incomplete or over budget. Failed/replayed turns do
+    /// not create observations and are not counted here.
+    pub fn final_answer_refusals(&self) -> Result<u64> {
+        Ok(self
+            .state
+            .lock()
+            .map_err(|_| "native turn capture owner poisoned")?
+            .final_answer_refusals)
     }
     pub fn get(&self, request_id: &str) -> Result<Option<NativeObservedTurnV1>> {
         Ok(self
@@ -265,6 +294,20 @@ impl NativeTurnObservationOwnerV1 {
             }
             return Ok(());
         }
+        let final_answer = pending
+            .messages
+            .ok_or(NativeFinalAnswerRejectionV1::StreamUnavailable)
+            .and_then(|messages| {
+                messages.seal(
+                    &pending.binding,
+                    completed,
+                    digest,
+                    remaining.min(MAX_RECORD_BYTES) - pending.payload.len() - encoded.bytes.len(),
+                )
+            });
+        if final_answer.is_err() {
+            state.final_answer_refusals = state.final_answer_refusals.saturating_add(1);
+        }
         let value = NativeObservedTurnV1 {
             owner: self.agent_id.clone(),
             generation: self.generation,
@@ -273,6 +316,7 @@ impl NativeTurnObservationOwnerV1 {
             terminal_payload: Arc::from(terminal),
             output_payload: Arc::from(observed_output),
             digest,
+            final_answer,
         };
         state.bytes += value.bytes();
         state.rows.insert(request_id.to_string(), value);
