@@ -463,3 +463,104 @@ fn database_url(temp: &TempDir) -> String {
     format!("sqlite://{}", temp.path().join("product-e2e.db").display())
 }
 
+#[tokio::test]
+async fn public_v2_path_publishes_restarts_reconstructs_and_advances() {
+    let owner = id("agent:e2e:owner");
+    let fixture = ProductTrustFixture::new(&owner);
+    let temp = TempDir::new().expect("temp dir");
+    let url = database_url(&temp);
+
+    let first = sealed_publication(&fixture, &["memory:e2e:a"], 1, 1, None, "first");
+    let first_checkpoint = first.candidate().checkpoint().checkpoint_digest;
+    let coordinator = MemoryCheckpointCoordinatorV2::open(
+        &url,
+        owner.as_str(),
+        fixture.root.verifying_key().to_bytes(),
+        &fixture.manifest_bytes,
+        "lease:e2e:one",
+        1,
+        NOW + 600,
+        NOW,
+    )
+    .await
+    .expect("open product owner");
+    let first_receipt = coordinator
+        .publish_verified_checkpoint("operation:e2e:first", &first, NOW + 500, NOW)
+        .await
+        .expect("publish first checkpoint");
+    assert_eq!(
+        first_receipt.disposition,
+        DurableCompactionDisposition::Inserted
+    );
+    drop(coordinator);
+
+    let reopened = MemoryCheckpointCoordinatorV2::open(
+        &url,
+        owner.as_str(),
+        fixture.root.verifying_key().to_bytes(),
+        &fixture.manifest_bytes,
+        "lease:e2e:one",
+        1,
+        NOW + 700,
+        NOW + 1,
+    )
+    .await
+    .expect("reopen product owner");
+    let recovered = reopened
+        .recover_current_checkpoint("scope:e2e", "purpose:e2e", NOW + 1)
+        .await
+        .expect("recover first checkpoint")
+        .expect("first checkpoint exists");
+    assert_eq!(recovered.generation(), 1);
+    assert_eq!(recovered.checkpoint_digest(), first_checkpoint);
+    recovered
+        .publication()
+        .proof()
+        .witness
+        .verify_proof(&recovered.publication().proof().proof)
+        .expect("reconstructed first proof");
+
+    let second = sealed_publication(
+        &fixture,
+        &["memory:e2e:a", "memory:e2e:b"],
+        1,
+        2,
+        Some(first_checkpoint),
+        "second",
+    );
+    let second_checkpoint = second.candidate().checkpoint().checkpoint_digest;
+    reopened
+        .publish_verified_checkpoint("operation:e2e:second", &second, NOW + 600, NOW + 2)
+        .await
+        .expect("publish incremental checkpoint");
+    let latest = reopened
+        .recover_current_checkpoint("scope:e2e", "purpose:e2e", NOW + 2)
+        .await
+        .expect("recover latest checkpoint")
+        .expect("latest checkpoint exists");
+    assert_eq!(latest.generation(), 2);
+    assert_eq!(latest.checkpoint_digest(), second_checkpoint);
+    assert_eq!(
+        latest
+            .publication()
+            .candidate()
+            .checkpoint()
+            .predecessor_digest,
+        Some(first_checkpoint)
+    );
+    assert!(
+        latest
+            .publication()
+            .candidate()
+            .semantic_payload()
+            .payload
+            .windows(b"memory:e2e:b".len())
+            .any(|window| window == b"memory:e2e:b")
+    );
+}
+
+#[path = "product_owner_contract_tests.rs"]
+mod owner_contract_tests;
+
+#[path = "versioned_archive_tests.rs"]
+mod versioned_archive_tests;
