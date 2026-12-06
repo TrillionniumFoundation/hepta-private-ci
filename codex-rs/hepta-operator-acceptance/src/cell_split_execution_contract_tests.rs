@@ -143,7 +143,7 @@ fn cns_predecessor_bridge_rejects_wrong_signer_receipt_and_plan() {
     changed = original.clone();
     changed.owner_receipt_bytes[0] ^= 1;
     assert!(super::verify_cell_split_cns_step_receipt_v1(&frozen, &changed, &key).is_err());
-    changed = original.clone();
+    changed = original;
     changed.intent.owner_id = frozen.owner_ids[3].clone();
     assert!(super::verify_cell_split_cns_step_receipt_v1(&frozen, &changed, &key).is_err());
 }
