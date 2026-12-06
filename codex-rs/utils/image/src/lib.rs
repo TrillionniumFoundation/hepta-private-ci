@@ -16,6 +16,8 @@ use image::ImageEncoder;
 use image::ImageFormat;
 use image::ImageReader;
 use image::codecs::jpeg::JpegEncoder;
+use image::codecs::png::CompressionType as PngCompressionType;
+use image::codecs::png::FilterType as PngFilterType;
 use image::codecs::png::PngEncoder;
 use image::codecs::webp::WebPEncoder;
 use image::imageops::FilterType;
@@ -364,7 +366,13 @@ fn encode_image(
     match target_format {
         ImageFormat::Png => {
             let rgba = image.to_rgba8();
-            let mut encoder = PngEncoder::new(&mut buffer);
+            // PNG filtering is lossless. A fixed row filter avoids repeatedly
+            // scanning the entire image to choose among adaptive filters.
+            let mut encoder = PngEncoder::new_with_quality(
+                &mut buffer,
+                PngCompressionType::Fast,
+                PngFilterType::Paeth,
+            );
             apply_image_metadata(&mut encoder, icc_profile, exif, target_format)?;
             encoder
                 .write_image(
