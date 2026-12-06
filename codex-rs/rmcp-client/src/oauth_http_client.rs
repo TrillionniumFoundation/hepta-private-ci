@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::sync::Mutex;
+use std::sync::PoisonError;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
@@ -41,7 +42,6 @@ use rmcp::transport::auth::OAuthHttpClientFuture;
 use rmcp::transport::auth::OAuthHttpRedirectPolicy;
 use rmcp::transport::auth::OAuthHttpRequest;
 use rmcp::transport::streamable_http_client::StreamableHttpClient;
-use rmcp::transport::streamable_http_client::StreamableHttpPostResponse;
 use url::Origin;
 use url::Url;
 
@@ -151,19 +151,23 @@ impl OAuthHttpClientAdapter {
 
         let mut headers = self.default_headers.clone();
         headers.remove(AUTHORIZATION);
+        headers.remove("mcp-session-id");
         let maximum = match self.timeout {
             OAuthDiscoveryTimeout::Requested => Duration::from_secs(30),
             OAuthDiscoveryTimeout::Capped(timeout) => timeout.min(Duration::from_secs(30)),
         };
+        let deadline = Instant::now() + maximum;
+        let fresh_session = Arc::new(Mutex::new(None));
         let mut transport = StreamableHttpClientAdapter::new(
             Arc::clone(&self.http_client),
             headers,
             /*auth_provider*/ None,
             self.has_configured_headers,
             self.redirect_mode,
-            Arc::new(Mutex::new(Some(Instant::now() + maximum))),
+            Arc::new(Mutex::new(Some(deadline))),
         );
         transport.maximum_response_bytes = Some(MAX_OAUTH_HTTP_RESPONSE_BODY_BYTES);
+        transport.fresh_initialize_session = Some(Arc::clone(&fresh_session));
         let params = InitializeRequestParams::new(
             ClientCapabilities::default(),
             Implementation::new("Codex OAuth discovery", env!("CARGO_PKG_VERSION")),
@@ -181,9 +185,34 @@ impl OAuthHttpClientAdapter {
                 /*auth_token*/ None,
                 HashMap::new(),
             )
-            .await;
+            .await
+            .map(|_| ());
+        // Drop any successful response stream before sending DELETE. A response
+        // header is only an allocation candidate for cleanup: body validation
+        // errors still prevent this probe from advancing the OAuth login.
+        let session = fresh_session
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .take();
+        let cleanup = if let Some(session) = session {
+            tokio::time::timeout_at(
+                tokio::time::Instant::from_std(deadline),
+                transport.delete_session(
+                    Arc::from(server_url),
+                    Arc::from(session),
+                    /*auth_token*/ None,
+                    HashMap::new(),
+                ),
+            )
+            .await
+            .context("MCP OAuth discovery session cleanup exceeded initialization deadline")
+            .and_then(|result| result.context("MCP OAuth discovery session cleanup failed"))
+        } else {
+            Ok(())
+        };
         match response {
             Err(error) => {
+                cleanup.with_context(|| format!("MCP initialization failed: {error}"))?;
                 let challenge = error.auth_challenge().with_context(|| {
                     format!(
                         "MCP initialization did not provide an OAuth discovery challenge: {error}"
@@ -197,25 +226,8 @@ impl OAuthHttpClientAdapter {
                 }
                 Ok(resolved.metadata)
             }
-            Ok(response) => {
-                // An unauthenticated initialization can create an owned HTTP
-                // session. End that session before returning to the login flow.
-                let session = match response {
-                    StreamableHttpPostResponse::Json(_, session)
-                    | StreamableHttpPostResponse::Sse(_, session) => session,
-                    StreamableHttpPostResponse::Accepted => None,
-                    _ => None,
-                };
-                if let Some(session) = session {
-                    transport
-                        .delete_session(
-                            Arc::from(server_url),
-                            Arc::from(session),
-                            /*auth_token*/ None,
-                            HashMap::new(),
-                        )
-                        .await?;
-                }
+            Ok(()) => {
+                cleanup?;
                 Ok(resolution.metadata)
             }
         }

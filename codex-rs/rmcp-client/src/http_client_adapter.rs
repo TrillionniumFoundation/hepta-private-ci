@@ -86,6 +86,7 @@ pub(crate) struct StreamableHttpClientAdapter {
     redirect_mode: StreamableHttpRedirectMode,
     initialize_deadline: Arc<Mutex<Option<Instant>>>,
     pub(crate) maximum_response_bytes: Option<usize>,
+    pub(crate) fresh_initialize_session: Option<Arc<Mutex<Option<String>>>>,
 }
 
 struct EventStreamCancellation {
@@ -132,6 +133,7 @@ impl StreamableHttpClientAdapter {
             redirect_mode,
             initialize_deadline,
             maximum_response_bytes: None,
+            fresh_initialize_session: None,
         }
     }
 
@@ -307,6 +309,16 @@ impl StreamableHttpClient for StreamableHttpClientAdapter {
 
         let content_type = response_header(&response.headers, CONTENT_TYPE);
         let session_id = response_header(&response.headers, HEADER_SESSION_ID);
+        // Keep a session advertised to a fresh OAuth probe available for bounded
+        // cleanup even when the body is subsequently rejected. Ordinary
+        // transports do not opt into this per-invocation capture.
+        if status_is_success(response.status)
+            && mcp_method.as_deref() == Some("initialize")
+            && !headers.contains_key(HEADER_SESSION_ID)
+            && let Some(capture) = &self.fresh_initialize_session
+        {
+            *capture.lock().unwrap_or_else(PoisonError::into_inner) = session_id.clone();
+        }
         if !status_is_success(response.status) {
             let body = collect_body(&mut body_stream, maximum_response_bytes).await?;
             if !retryable_post_response_status(mcp_method.as_deref(), response.status)
@@ -470,6 +482,24 @@ impl StreamableHttpClient for StreamableHttpClientAdapter {
             StreamableHttpClientAdapterError::Header,
         )?;
         let redirect_policy = self.redirect_policy(&headers);
+        // Bound the executor's HTTP operation as well as the OAuth caller's
+        // future. Normal session teardown retains its existing timeout policy.
+        let deadline = self.fresh_initialize_session.as_ref().and_then(|_| {
+            *self
+                .initialize_deadline
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+        });
+        let timeout_ms = if let Some(deadline) = deadline {
+            let Some(remaining) = deadline.checked_duration_since(Instant::now()) else {
+                return Err(StreamableHttpError::UnexpectedServerResponse(
+                    "MCP OAuth discovery session cleanup exceeded initialization deadline".into(),
+                ));
+            };
+            Some(u64::try_from(remaining.as_millis()).unwrap_or(u64::MAX).max(1))
+        } else {
+            None
+        };
 
         let response = self
             .http_client
@@ -478,7 +508,7 @@ impl StreamableHttpClient for StreamableHttpClientAdapter {
                 url: uri.to_string(),
                 headers: protocol_headers(&headers),
                 body: None,
-                timeout_ms: None,
+                timeout_ms,
                 redirect_policy,
                 request_id: "buffered-request".to_string(),
                 stream_response: false,
