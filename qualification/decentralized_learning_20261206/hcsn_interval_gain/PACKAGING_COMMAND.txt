@@ -1,0 +1,34 @@
+python - <<'PY'
+import hashlib,io,json,os,platform,resource,sys,tarfile,time
+from pathlib import Path
+root=Path('/workspace/scratch/dcd208d0bfcd/hcsn-interval-publication-staging'); raw=root/'raw'
+wall,cpu=time.perf_counter(),time.process_time()
+expected=json.loads((root/'EXPECTED_NATIVE_FILES.json').read_text())
+for name,meta in expected.items():
+ p=raw/name
+ if meta['bytes']==0:
+  p.parent.mkdir(parents=True,exist_ok=True)
+  with p.open('xb'): pass
+ actual=p.read_bytes()
+ if len(actual)!=meta['bytes'] or hashlib.sha256(actual).hexdigest()!=meta['sha256']: raise RuntimeError('native byte mismatch '+name)
+archive=root/'hcsn-interval-complete-attempt-01.tar.xz'
+with archive.open('xb') as output:
+ with tarfile.open(fileobj=output,mode='w:xz',preset=6,format=tarfile.PAX_FORMAT) as tar:
+  for name in sorted(expected):
+   data=(raw/name).read_bytes(); info=tarfile.TarInfo(name);info.size=len(data);info.mode=0o644;info.mtime=0
+   tar.addfile(info,io.BytesIO(data))
+ output.flush();os.fsync(output.fileno())
+actual={}
+with tarfile.open(archive,'r:xz') as tar:
+ for member in tar:
+  if not member.isfile() or member.name in actual: raise RuntimeError('invalid archive member')
+  data=tar.extractfile(member).read();actual[member.name]={'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)}
+if actual!=expected:raise RuntimeError('archive roundtrip mismatch')
+def identity(path):
+ data=path.read_bytes();return {'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'git_blob_sha':hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()}
+index={'schema':'hepta.hcsn-interval-archive.v1','all_32_native_members_byte_equal':True,'archive':{'name':archive.name,**identity(archive)},'members':{name:{**expected[name],'git_blob_sha':identity(raw/name)['git_blob_sha']} for name in sorted(expected)}}
+with (root/'ARCHIVE_INDEX.json').open('x') as f:json.dump(index,f,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
+receipt={'status':'complete','scope':'cloud-side exact native-byte copy, lossless packaging and decompression/hash audit only','python':sys.version,'platform':platform.platform(),'wall_seconds_after_imports':time.perf_counter()-wall,'cpu_seconds_after_imports':time.process_time()-cpu,'max_rss_platform_units':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'new_model_forwards':0,'new_fits':0,'new_fresh_episodes':0,'members':len(expected),'archive':index['archive']}
+with (root/'PACKAGING_EXECUTION.json').open('x') as f:json.dump(receipt,f,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
+print(json.dumps(receipt))
+PY
