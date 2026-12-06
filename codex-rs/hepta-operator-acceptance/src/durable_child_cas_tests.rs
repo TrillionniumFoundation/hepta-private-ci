@@ -54,10 +54,8 @@ fn growing_file_stops_at_hash_budget_probe() {
     // before the production streaming helper's first read. No scheduling race
     // or production opener/hook is needed to exercise the growing-file case.
     let error = hash_reader_bounded(&mut growing, 4).expect_err("growth exceeds budget");
-    assert!(
-        matches!(error, AcceptanceError::Invalid(message)
-            if message == "manifest artifact exceeds its byte bound")
-    );
+    assert!(matches!(error, AcceptanceError::Invalid(message)
+            if message == "manifest artifact exceeds its byte bound"));
     assert!(growing.appended);
     assert_eq!(growing.bytes_read, 5);
     assert_eq!(growing.reader.stream_position().expect("read offset"), 5);

@@ -100,7 +100,7 @@ fn real_q24_children_commit_atomically_and_reopen_from_original_bytes() {
         }
         assert!(owner_try_reopen(root.path(), migration.clone(), auth.clone()).is_err());
     }
-    let mut reopened = owner(root.path(), migration.clone(), auth.clone());
+    let mut reopened = owner(root.path(), migration.clone(), auth);
     let signed = reopened
         .read_committed(&intent)
         .unwrap()

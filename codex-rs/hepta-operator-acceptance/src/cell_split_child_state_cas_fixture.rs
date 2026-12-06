@@ -59,8 +59,7 @@ fn transform(kind: CellStateTransformKindV1, mapping: Digest32) -> CellStateTran
 fn contract() -> CellSplitV1 {
     let children = vec!["a", "b"]
         .into_iter()
-        .enumerate()
-        .map(|(_index, suffix)| CellChildV1 {
+        .map(|suffix| CellChildV1 {
             child_cell_id: id(&format!("cell.{suffix}")),
             child_generation: g(8),
             child_scope_digest: digest(&format!("scope-{suffix}")),
