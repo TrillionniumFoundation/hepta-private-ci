@@ -172,3 +172,18 @@ fn a_spawn_failure_is_proven_before_contact() {
     );
     fixture.assert_no_transport_files();
 }
+
+#[test]
+fn host_guard_refuses_before_rpc_spawn_and_removes_prepared_transport_files() {
+    let fixture = Fixture::new("touch \"$5/contacted\"");
+    let mut supervisor = HcsnProcessSupervisor::new(fixture.config.clone()).expect("supervisor");
+    let mut checked = false;
+    let result = supervisor.exchange_before_spawn(&fixture.command, || {
+        checked = true;
+        Err(HcsnSupervisorError::BeforeContact)
+    });
+    assert!(checked);
+    assert_eq!(result, Err(HcsnSupervisorError::BeforeContact));
+    assert!(!fixture.config.durable_root.join("contacted").exists());
+    fixture.assert_no_transport_files();
+}

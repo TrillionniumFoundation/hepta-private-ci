@@ -77,3 +77,12 @@ exports_files(
     ],
     visibility = ["//codex-rs/hepta-contracts:__pkg__"],
 )
+
+# Share the real process fixture with Agentd's cfg(test) engineering registration.
+exports_files(
+    [
+        "tests/support/hcsn_process_supervisor.rs",
+        "tests/support/hcsn_process_supervisor_tests.rs",
+    ],
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+)

@@ -94,6 +94,17 @@ impl HcsnSupervisor for HcsnProcessSupervisor {
         &mut self,
         command: &HcsnSupervisorCommandV1,
     ) -> Result<HcsnJobObservationV1, HcsnSupervisorError> {
+        self.exchange_before_spawn(command, || Ok(()))
+    }
+}
+
+impl HcsnProcessSupervisor {
+    /// Recheck the host owner after preparing exact bytes, immediately before contact.
+    pub(super) fn exchange_before_spawn(
+        &mut self,
+        command: &HcsnSupervisorCommandV1,
+        mut before_spawn: impl FnMut() -> Result<(), HcsnSupervisorError>,
+    ) -> Result<HcsnJobObservationV1, HcsnSupervisorError> {
         command.validate()?;
         self.validate_config()?;
         let bytes = serde_json::to_vec(command).map_err(|_| HcsnSupervisorError::BeforeContact)?;
@@ -116,7 +127,8 @@ impl HcsnSupervisor for HcsnProcessSupervisor {
             .output
             .as_mut()
             .ok_or(HcsnSupervisorError::BeforeContact)?;
-        let mut child = Command::new(&self.config.python_executable)
+        let mut process = Command::new(&self.config.python_executable);
+        process
             .args(["-I", "-B"])
             .arg(&self.supervisor_script)
             .arg("--root")
@@ -132,7 +144,9 @@ impl HcsnSupervisor for HcsnProcessSupervisor {
                     .try_clone()
                     .map_err(|_| HcsnSupervisorError::BeforeContact)?,
             ))
-            .stderr(Stdio::null())
+            .stderr(Stdio::null());
+        before_spawn()?;
+        let mut child = process
             .spawn()
             .map_err(|_| HcsnSupervisorError::BeforeContact)?;
         // Every error below is ambiguous provider contact. Kill only the RPC

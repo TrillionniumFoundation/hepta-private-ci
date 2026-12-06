@@ -336,6 +336,10 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             if pending.input_digest != input_digest {
                 return Err(NeuronRuntimeError::PendingReconciliation);
             }
+            if self.witness.current().ok() == Some(Some(pending.next)) {
+                self.pending = None;
+                return Ok(pending.output);
+            }
             match self
                 .witness
                 .compare_and_swap(pending.expected, pending.next)
@@ -510,6 +514,9 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             checkpoint_digest: sparse_receipt.checkpoint_after,
         };
         if let Err(error) = self.witness.compare_and_swap(expected_anchor, next_anchor) {
+            if self.witness.current().ok() == Some(Some(next_anchor)) {
+                return Ok(output);
+            }
             self.pending = Some(PendingWitness {
                 input_digest,
                 expected: expected_anchor,

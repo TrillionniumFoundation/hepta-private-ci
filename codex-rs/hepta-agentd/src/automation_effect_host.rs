@@ -51,6 +51,11 @@ use serde::Deserialize;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 
+// Schema 2 is an engineering fixture, absent from ordinary Agentd builds.
+#[cfg(test)]
+#[path = "automation_hcsn_host.rs"]
+mod hcsn;
+
 #[path = "automation_effect_host_pon_chain.rs"]
 mod pon_chain;
 #[path = "automation_effect_host_pon_config.rs"]
@@ -173,6 +178,10 @@ struct AutomationEffectHostFileV1 {
 impl AgentdAutomationEffectHost {
     pub(crate) fn open(identity: &AgentdIdentity, path: &Path) -> Result<Self, AgentdError> {
         let config = match read_host_file(path)? {
+            #[cfg(test)]
+            pon_config::AutomationEffectHostFile::Hcsn(config) => {
+                return Self::open_hcsn(identity, config);
+            }
             pon_config::AutomationEffectHostFile::Http(config) => config,
             pon_config::AutomationEffectHostFile::Pon(config) => {
                 return pon_config::open(identity, config);
@@ -356,7 +365,8 @@ impl AgentdAutomationEffectHost {
         {
             match local {
                 AuthorizedEffectRecoveryResult::Observed(receipt)
-                    if receipt.observation != Some(TaskFlowStepObservation::Indeterminate) =>
+                    if receipt.final_outcome.is_some()
+                        || receipt.observation != Some(TaskFlowStepObservation::Indeterminate) =>
                 {
                     return Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt));
                 }
@@ -367,6 +377,42 @@ impl AgentdAutomationEffectHost {
             }
         }
         let provider_intent = self.provider_intent(&pending)?;
+        #[cfg(test)]
+        if let AgentdProviderEffectAdapter::Hcsn(provider) = &self.adapter {
+            use codex_hepta_automation::AuthorizedProviderEffectLookup;
+            return match provider.lookup(&pending) {
+                AuthorizedProviderEffectLookup::Observed(receipt) => {
+                    match store
+                        .recover_authorized_taskflow_effect(
+                            run_id,
+                            step_id,
+                            attempt,
+                            &fence,
+                            AuthorizedEffectRecovery::Observed(receipt),
+                            now_ms,
+                        )
+                        .await
+                        .map_err(|error| {
+                            AgentdError::Protocol(format!(
+                                "reconcile HCSN terminal observation: {error}"
+                            ))
+                        })? {
+                        AuthorizedEffectRecoveryResult::Observed(receipt) => {
+                            Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt))
+                        }
+                        AuthorizedEffectRecoveryResult::ProvenAbsent => Err(AgentdError::Protocol(
+                            "HCSN status lookup cannot manufacture absence".to_string(),
+                        )),
+                    }
+                }
+                AuthorizedProviderEffectLookup::Unresolved => {
+                    Ok(AgentdAutomationEffectReconcileOutcome::Indeterminate)
+                }
+                AuthorizedProviderEffectLookup::ProvenAbsent { .. } => Err(AgentdError::Protocol(
+                    "HCSN status lookup cannot manufacture absence".to_string(),
+                )),
+            };
+        }
         match self
             .adapter
             .lookup_for_reconciliation(&provider_intent, pending.wire_payload.as_deref())
@@ -476,12 +522,22 @@ impl AgentdAutomationEffectHost {
         &self,
         pending: &AuthorizedEffectPending,
     ) -> Result<ProviderEffectIntent, AgentdError> {
-        let key = ProviderEffectKey::for_operation(
-            &self.provider_scope,
-            &pending.run_id,
-            &pending.step_id,
-        )
-        .map_err(|error| AgentdError::Invalid(format!("derive provider effect key: {error:?}")))?;
+        let key = match &self.adapter {
+            #[cfg(test)]
+            AgentdProviderEffectAdapter::Hcsn(provider) => {
+                provider.key(&pending.run_id, &pending.step_id, &pending.payload_digest)?
+            }
+            AgentdProviderEffectAdapter::Http(_) | AgentdProviderEffectAdapter::Pon(_) => {
+                ProviderEffectKey::for_operation(
+                    &self.provider_scope,
+                    &pending.run_id,
+                    &pending.step_id,
+                )
+                .map_err(|error| {
+                    AgentdError::Invalid(format!("derive provider effect key: {error:?}"))
+                })?
+            }
+        };
         if pending
             .provider_effect_key
             .as_ref()
@@ -521,6 +577,13 @@ impl AuthorizedEffectDriver for AgentdAuthorizedEffectDriver<'_> {
     ) -> Result<Option<ProviderEffectKey>, AuthorizedEffectDriverError> {
         if intent.destination_id != self.destination_id {
             return Err(AuthorizedEffectDriverError::BeforeProviderContact);
+        }
+        #[cfg(test)]
+        if let AgentdProviderEffectAdapter::Hcsn(provider) = &self.adapter {
+            return provider
+                .key(&intent.run_id, &intent.step_id, &intent.payload_digest)
+                .map(Some)
+                .map_err(|_| AuthorizedEffectDriverError::BeforeProviderContact);
         }
         ProviderEffectKey::for_operation(&self.provider_scope, &intent.run_id, &intent.step_id)
             .map(Some)
@@ -575,6 +638,29 @@ impl AuthorizedEffectDriver for AgentdAuthorizedEffectDriver<'_> {
                     {
                         return ProviderThreadOutcome::BeforeContact;
                     }
+                    #[cfg(test)]
+                    if let AgentdProviderEffectAdapter::Hcsn(provider) = &adapter {
+                        let result = provider
+                            .driver(&request.intent.operation_id, || {
+                                use codex_hepta_automation::HcsnSupervisorError;
+                                if let Some(gate) = provider_spawn_gate
+                                    && !gate.wait_for_release()
+                                {
+                                    return Err(HcsnSupervisorError::BeforeContact);
+                                }
+                                if let Some(owner) = control_owner {
+                                    runtime
+                                        .block_on(owner.require_current_entry())
+                                        .map_err(|_| HcsnSupervisorError::BeforeContact)?;
+                                }
+                                dispatch_budget
+                                    .require_timeout(provider.deadline())
+                                    .map_err(|_| HcsnSupervisorError::BeforeContact)
+                            })
+                            .map_err(|_| AuthorizedEffectDriverError::BeforeProviderContact)
+                            .and_then(|mut driver| driver.dispatch(request));
+                        return ProviderThreadOutcome::Authorized(result);
+                    }
                     let dispatch = if let Some(owner) = control_owner {
                         // This scoped worker already owns the blocking work.
                         // Keep the borrowed owner through ELF preparation to
@@ -598,6 +684,8 @@ impl AuthorizedEffectDriver for AgentdAuthorizedEffectDriver<'_> {
             Ok::<_, AuthorizedEffectDriverError>(spawn.join())
         })?;
         match joined {
+            #[cfg(test)]
+            Ok(ProviderThreadOutcome::Authorized(receipt)) => receipt,
             Ok(ProviderThreadOutcome::BeforeContact) => {
                 Err(AuthorizedEffectDriverError::BeforeProviderContact)
             }
@@ -616,6 +704,8 @@ impl AuthorizedEffectDriver for AgentdAuthorizedEffectDriver<'_> {
 }
 
 enum ProviderThreadOutcome {
+    #[cfg(test)]
+    Authorized(Result<AuthorizedEffectProviderReceipt, AuthorizedEffectDriverError>),
     BeforeContact,
     Dispatch(ProviderEffectDispatch),
 }
@@ -835,6 +925,10 @@ fn hex_nibble(value: u8) -> Option<u8> {
 }
 
 #[cfg(all(test, unix))]
+#[path = "automation_effect_host_hcsn_tests.rs"]
+mod hcsn_tests;
+
+#[cfg(all(test, unix))]
 #[path = "automation_effect_payload_tests.rs"]
 mod action_skill_tests;
 
@@ -933,13 +1027,13 @@ mod tests {
         }
     }
 
-    fn definition() -> anyhow::Result<TaskFlowDefinition> {
+    fn definition(operation: &str) -> anyhow::Result<TaskFlowDefinition> {
         TaskFlowDefinition::new(
             "agentd-product-effect",
             1,
             "effect",
             vec![
-                TaskFlowNodeSpec::effect("effect", "provider.deliver", "provider-key-v1"),
+                TaskFlowNodeSpec::effect("effect", operation, "provider-key-v1"),
                 TaskFlowNodeSpec::new("success", TaskFlowNodeKind::TerminalSuccess),
                 TaskFlowNodeSpec::new("failure", TaskFlowNodeKind::TerminalFailure),
             ],
@@ -947,7 +1041,7 @@ mod tests {
                 TaskFlowEdgeSpec::new("effect", "success"),
                 TaskFlowEdgeSpec::new("effect", "failure"),
             ],
-            vec!["provider.deliver".to_string()],
+            vec![operation.to_string()],
             Sha256Digest::for_bytes(b"agentd-product-effect-policy"),
         )
         .context("definition")
@@ -984,7 +1078,7 @@ mod tests {
         intent: &AuthorizedEffectIntent,
         lease_duration_ms: u64,
     ) -> anyhow::Result<TaskFlowFence> {
-        let definition = definition()?;
+        let definition = definition(&intent.operation_id)?;
         let fence = TaskFlowFence::new(
             fixture.identity.agent_id.clone(),
             "agentd-product-effect-owner",

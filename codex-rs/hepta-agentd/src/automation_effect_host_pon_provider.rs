@@ -26,6 +26,8 @@ pub(super) const MAX_PON_PROCESS_OUTPUT_BYTES: usize = 64 * 1024;
 
 #[derive(Clone)]
 pub(super) enum AgentdProviderEffectAdapter {
+    #[cfg(test)]
+    Hcsn(super::hcsn::HcsnProvider),
     Http(HttpProviderEffectAdapter),
     Pon(PonLocalProviderEffectAdapter),
 }
@@ -33,6 +35,8 @@ pub(super) enum AgentdProviderEffectAdapter {
 impl std::fmt::Debug for AgentdProviderEffectAdapter {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
+            #[cfg(test)]
+            Self::Hcsn(adapter) => formatter.debug_tuple("Hcsn").field(adapter).finish(),
             Self::Http(adapter) => formatter.debug_tuple("Http").field(adapter).finish(),
             Self::Pon(adapter) => formatter.debug_tuple("Pon").field(adapter).finish(),
         }
@@ -42,6 +46,8 @@ impl std::fmt::Debug for AgentdProviderEffectAdapter {
 impl ProviderEffectAdapter for AgentdProviderEffectAdapter {
     fn requires_reconciliation_payload(&self) -> bool {
         match self {
+            #[cfg(test)]
+            Self::Hcsn(_) => false,
             Self::Http(adapter) => adapter.requires_reconciliation_payload(),
             Self::Pon(adapter) => adapter.requires_reconciliation_payload(),
         }
@@ -49,6 +55,8 @@ impl ProviderEffectAdapter for AgentdProviderEffectAdapter {
 
     fn capability(&self) -> ProviderEffectIdempotencyCapability {
         match self {
+            #[cfg(test)]
+            Self::Hcsn(_) => ProviderEffectIdempotencyCapability::Unsupported,
             Self::Http(adapter) => adapter.capability(),
             Self::Pon(adapter) => adapter.capability(),
         }
@@ -59,6 +67,13 @@ impl ProviderEffectAdapter for AgentdProviderEffectAdapter {
         intent: &'a ProviderEffectIntent,
     ) -> ProviderEffectFuture<'a, ProviderEffectDispatch> {
         match self {
+            // HCSN requires the complete signed effect request, never this generic seam.
+            #[cfg(test)]
+            Self::Hcsn(_) => Box::pin(async {
+                ProviderEffectDispatch::NotDispatched {
+                    reason_code: "hcsn_authorized_request_required".to_string(),
+                }
+            }),
             Self::Http(adapter) => adapter.dispatch(intent),
             Self::Pon(adapter) => adapter.dispatch(intent),
         }
@@ -70,6 +85,13 @@ impl ProviderEffectAdapter for AgentdProviderEffectAdapter {
         wire_payload: &'a [u8],
     ) -> ProviderEffectFuture<'a, ProviderEffectDispatch> {
         match self {
+            // HCSN requires the complete signed effect request, never this generic seam.
+            #[cfg(test)]
+            Self::Hcsn(_) => Box::pin(async {
+                ProviderEffectDispatch::NotDispatched {
+                    reason_code: "hcsn_authorized_request_required".to_string(),
+                }
+            }),
             Self::Http(adapter) => adapter.dispatch_with_payload(intent, wire_payload),
             Self::Pon(adapter) => adapter.dispatch_with_payload(intent, wire_payload),
         }
@@ -80,6 +102,8 @@ impl ProviderEffectAdapter for AgentdProviderEffectAdapter {
         key: &'a ProviderEffectKey,
     ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
         match self {
+            #[cfg(test)]
+            Self::Hcsn(_) => Box::pin(async { ProviderEffectLookup::Unknown }),
             Self::Http(adapter) => adapter.lookup(key),
             Self::Pon(adapter) => adapter.lookup(key),
         }
@@ -90,6 +114,8 @@ impl ProviderEffectAdapter for AgentdProviderEffectAdapter {
         intent: &'a ProviderEffectIntent,
     ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
         match self {
+            #[cfg(test)]
+            Self::Hcsn(_) => Box::pin(async { ProviderEffectLookup::Unknown }),
             Self::Http(adapter) => adapter.lookup_for_intent(intent),
             Self::Pon(adapter) => adapter.lookup_for_intent(intent),
         }
@@ -101,6 +127,8 @@ impl ProviderEffectAdapter for AgentdProviderEffectAdapter {
         wire_payload: Option<&'a [u8]>,
     ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
         match self {
+            #[cfg(test)]
+            Self::Hcsn(_) => Box::pin(async { ProviderEffectLookup::Unknown }),
             Self::Http(adapter) => adapter.lookup_for_reconciliation(intent, wire_payload),
             Self::Pon(adapter) => adapter.lookup_for_reconciliation(intent, wire_payload),
         }

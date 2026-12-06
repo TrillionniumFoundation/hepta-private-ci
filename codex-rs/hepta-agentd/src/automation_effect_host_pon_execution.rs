@@ -71,6 +71,8 @@ impl ProviderDispatchBudget {
         adapter: &AgentdProviderEffectAdapter,
     ) -> Result<(), AuthorizedEffectDriverError> {
         let timeout = match adapter {
+            #[cfg(test)]
+            AgentdProviderEffectAdapter::Hcsn(provider) => provider.deadline(),
             AgentdProviderEffectAdapter::Http(adapter) => adapter.config().timeout,
             AgentdProviderEffectAdapter::Pon(adapter) => adapter.timeout,
         };
@@ -220,6 +222,11 @@ impl AgentdAutomationEffectHost {
             ));
         }
         self.validate_subject(intent)?;
+        #[cfg(test)]
+        if let AgentdProviderEffectAdapter::Hcsn(provider) = &self.adapter {
+            // Refuse an unregistered operation or stale deployment before consuming final use.
+            let _prepared = provider.driver(&intent.operation_id, || Ok(()))?;
+        }
         if Sha256Digest::for_bytes(wire_payload) != intent.payload_digest {
             return Err(AgentdError::Invalid(
                 "automation effect wire payload digest mismatch".to_string(),

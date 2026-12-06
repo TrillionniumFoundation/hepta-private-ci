@@ -58,6 +58,8 @@ pub(super) struct AutomationEffectHostFileV3 {
 }
 
 pub(super) enum AutomationEffectHostFile {
+    #[cfg(test)]
+    Hcsn(super::hcsn::HcsnHostFileV2),
     Http(AutomationEffectHostFileV1),
     Pon(AutomationEffectHostFileV3),
 }
@@ -71,6 +73,10 @@ pub(super) fn decode(bytes: &[u8]) -> Result<AutomationEffectHostFile, AgentdErr
     // duplicate fields before the strict per-version decoder sees them.
     let version: Version = serde_json::from_slice(bytes)?;
     match version.schema_version {
+        #[cfg(test)]
+        2 => Ok(AutomationEffectHostFile::Hcsn(serde_json::from_slice(
+            bytes,
+        )?)),
         AUTOMATION_EFFECT_HOST_SCHEMA_VERSION => Ok(AutomationEffectHostFile::Http(
             serde_json::from_slice(bytes)?,
         )),
