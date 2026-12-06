@@ -48,6 +48,27 @@ pub(crate) fn fail_directory_sync_once_after_file_exists(directory: &Path, marke
     });
 }
 
+#[cfg(all(test, unix))]
+pub(crate) fn check_directory_sync_failure(path: &Path) -> Result<(), HostDurabilityError> {
+    if DIRECTORY_SYNC_FAILURE.with(|failure| {
+        let mut failure = failure.borrow_mut();
+        if failure
+            .as_ref()
+            .is_some_and(|(directory, marker)| directory == path && marker.is_file())
+        {
+            failure.take();
+            true
+        } else {
+            false
+        }
+    }) {
+        return Err(HostDurabilityError::Indeterminate(io::Error::other(
+            "injected directory synchronization failure after marker creation",
+        )));
+    }
+    Ok(())
+}
+
 use crate::DirectoryDurabilityProfileV1;
 use crate::directory_durability_profile_v1;
 
@@ -105,22 +126,7 @@ pub fn sync_directory_v1(path: impl AsRef<Path>) -> Result<(), HostDurabilityErr
             return Err(HostDurabilityError::InvalidPath);
         }
         #[cfg(test)]
-        if DIRECTORY_SYNC_FAILURE.with(|failure| {
-            let mut failure = failure.borrow_mut();
-            if failure
-                .as_ref()
-                .is_some_and(|(directory, marker)| directory == path && marker.is_file())
-            {
-                failure.take();
-                true
-            } else {
-                false
-            }
-        }) {
-            return Err(HostDurabilityError::Indeterminate(io::Error::other(
-                "injected directory synchronization failure after marker creation",
-            )));
-        }
+        check_directory_sync_failure(path)?;
         File::open(path)
             .and_then(|directory| directory.sync_all())
             .map_err(HostDurabilityError::Io)
