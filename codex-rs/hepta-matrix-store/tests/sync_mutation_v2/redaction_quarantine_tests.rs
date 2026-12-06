@@ -1,5 +1,6 @@
 //! Source redaction commits a scope fence without inventing cancellation.
 use super::*;
+use pretty_assertions::assert_eq;
 use codex_hepta_matrix_store::InboxAdmissionDraft;
 use codex_hepta_matrix_store::InboxDispatchState;
 use codex_hepta_matrix_store::MatrixRedactionQuarantine;

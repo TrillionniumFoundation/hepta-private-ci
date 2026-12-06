@@ -1,5 +1,6 @@
 //! Controlled adapter entry, with real signed grants and the SQLite owner.
 use super::*;
+use pretty_assertions::assert_eq;
 use codex_hepta_matrix_protocol::room_project_idempotency_key;
 use codex_hepta_matrix_store::InboxDraft;
 use codex_hepta_matrix_store::RoomThreadBindingDraft;
