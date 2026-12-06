@@ -141,3 +141,7 @@ pub async fn with_policy_owned_cell_head_reserved_memory_replay_v1<T>(
     .await
     .map_err(OwnerError::Memory)
 }
+
+#[cfg(test)]
+#[path = "cell_head_reserved_memory_owner_tests.rs"]
+mod tests;
