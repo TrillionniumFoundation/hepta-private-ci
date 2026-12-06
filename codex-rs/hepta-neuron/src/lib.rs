@@ -69,6 +69,10 @@ pub use cell_split::canonical_partition_digest_v1;
 pub use cell_state_codec::encode_cell_state_v1;
 pub use cell_state_migration_receipts::CellStateBatchReceiptV1;
 pub use cell_state_migration_receipts::CellStateCasReceiptV1;
+pub use cell_state_migration_receipts::CellStateMigrationErrorV1;
+pub use cell_state_migration_receipts::CellStateMigrationPhaseV1;
+pub use cell_state_migration_receipts::CellStateMigrationReceiptV1;
+pub use cell_state_migration_receipts::CellStateMigrationV1;
 pub use continuous_time::HcsnClockCheckpointV1;
 pub use continuous_time::HcsnClockIdentityV1;
 pub use continuous_time::HcsnIntegrationV1;
@@ -411,3 +415,7 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cell_state_migration_tests.rs"]
+mod cell_state_migration_tests;
