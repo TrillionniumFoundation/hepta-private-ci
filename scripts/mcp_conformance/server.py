@@ -41,7 +41,9 @@ FIXTURE_PROFILES = (
     CATALOG_MAX_PROFILE,
     CATALOG_OVER_LIMIT_PROFILE,
 )
-MAX_CATALOG_ITEMS = 1_024
+# Match the standard MCP catalog contract; the separate host-owned Apps limit
+# does not apply to this configured fixture server.
+MAX_CATALOG_ITEMS = 2_048
 REVIEW_EXACT_INTEGER = 9_007_199_254_740_993
 REVIEW_MAX_INTEGER = 9_223_372_036_854_775_807
 REVIEW_MRTR_INPUT_REQUEST_COUNT = 65
