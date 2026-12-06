@@ -58,6 +58,14 @@ pub use cell_head::MAX_CELL_HEAD_PARAMS_V1;
 pub use cell_head::MAX_CELL_HEAD_Q24_V1;
 pub use cell_head::canonical_cell_head_digest_v1;
 pub use cell_split::CellStateSplitChildV1;
+/// Explicit alias distinguishing the q24 vector payload from the semantic
+/// policy contract with the same name in `codex_hepta_types`.
+pub use cell_split::CellStateSplitChildV1 as NeuronCellStateSplitChildV1;
+pub use cell_split::CellStateSplitError;
+pub use cell_split::CellStateSplitPlanV1;
+pub use cell_split::CellStateSplitPlanV1 as NeuronCellStateSplitPlanV1;
+pub use cell_split::MAX_CELL_SPLIT_CHILDREN_V1;
+pub use cell_split::canonical_partition_digest_v1;
 pub use cell_state_codec::encode_cell_state_v1;
 pub use cell_state_migration_receipts::CellStateBatchReceiptV1;
 pub use cell_state_migration_receipts::CellStateCasReceiptV1;
