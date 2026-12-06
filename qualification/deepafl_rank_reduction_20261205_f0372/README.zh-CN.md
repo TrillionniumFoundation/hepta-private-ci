@@ -2,7 +2,7 @@
 
 本研究接着上一份 [DeepAFL 对照](../deepafl_residual_20261205_f0372/README.md)推进一个具体计算问题：在不改变该残差子问题、模型、样本和正则化的条件下，能否少算无效的参数方向。它不是新的教师蒸馏效果实验，也没有推翻上一份同架构 BP 准确率更高的结果。
 
-**结果：适合的矩阵尺寸下，完整解析 fit 得到等价预测，同时更快；小尺寸没有稳定收益，宽输出案例更慢。** 512 维配置的完整 fit 中位数比值为 2.16–2.21，1024 维为 2.78–2.92；这是下述单线程 CPU、固定实现和数据上的观察，不是 BP 加速比。共同 ridge 头仍使用原先的通用线性求解；后续对更强头求解器的比较单列，不能把本表称为所有实现中的最佳基线。
+**结果：适合的矩阵尺寸下，完整解析 fit 得到等价预测，同时更快；小尺寸没有稳定收益，宽输出案例更慢。** 主实验 512 维配置的完整 fit 中位数比值为 2.16–2.21，1024 维为 2.78–2.92。追加四臂实验中，两边统一使用 Cholesky 头时，1024 维的比值仍为 2.864、3.055；12 组完整分区训练也复现原模型。这些是单线程 CPU、固定实现和数据上的观察，不是 BP 加速比。主实验与两个追加实验各自冻结并分别记录，不能混用它们的计时。
 
 ## 1. 算的仍是同一个问题
 
@@ -66,13 +66,33 @@ L=Q\left[\frac{(Q^\top F^\top RV)\Sigma}{a\sigma^{2\top}+\gamma}\right].
 - **发现并修复中间溢出。** 初始实现面对有限 F=W=[[1e154]] 时接受错误零值，1e200 时接受 NaN。原源码快照、原始返回及 warnings 均保留。最终实现对非有限中间值/结果和浮点溢出显式拒绝；独立复核的四个 overflow arm 全部拒绝。没有用增大 γ 或替换输入掩盖问题。
 - **约束不自动保留。** 本公式针对无约束 Frobenius ridge 子问题；坐标 mask、量化、裁剪和其他 retention 条件可能使原子空间结论失效，不能直接当作 Hepta 的所有 ModelUpdate 算子实现。
 
-## 6. 完整材料与复核
+## 6. 更强头求解器的独立四臂对照
+
+追加实验分别改变残差求解器和共同 ridge 头，四臂都使用同一 SciPy 数值库；全部 Gram 构造、LU/Cholesky 因子分解与前后代入均计入完整 fit。八个配置各一轮四臂预热和八轮平衡顺序测量，合计 288 次 fit，数值比较、26 项控制和源身份复核全部通过。[完整四臂表、原始计时和限制](head_solver_followup/README.zh-CN.md)
+
+| d1024 / r256 | dense + LU | dense + Cholesky | reduced + LU | reduced + Cholesky | 同用 Cholesky 的降维比值 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| seed17 | 836.580 ms | 793.562 ms | 290.982 ms | 277.096 ms | 2.864× |
+| seed43 | 843.145 ms | 860.864 ms | 296.280 ms | 281.763 ms | 3.055× |
+
+仅替换 reduced 分支的 head，完整 fit 约快 5%，这部分不归给残差降维。小配置多数没有 head 替换收益，seed43 的大 dense 模型也变慢；这些记录完整保留。该追加运行消除了这里特定的“共同头基线是否偏弱”疑问，不意味着比较过所有最佳实现或取得跨硬件速度保证。
+
+## 7. 全部层的分区等价与恶意声明边界
+
+固定 d/r 为32/24、1024/256，两种子与1/4/16客户端，12组均执行三次全局ridge和两层残差，合计60个阶段、420个统计包。全局正则只加入一次，每层更新后客户端重新生成表示。所有最终分类一致，score 最大差 `6.845e-14`；上传 G 而非 D 的独立乘法结合检查最大差 `8.188e-15`。[协议、完整统计、模型与负例](federation_followup/README.zh-CN.md)
+
+通信账本由实际数组字节数复核。d1024 时完整上传只减少13.55%，不能把单个 cross 矩阵102.4倍缩减说成整个协议的收益；三次大 Gram 仍存在。原全局 scaler 已是共享输入，其最初形成的通信不在本次上传口径内，metadata/setup 另外列出。未测量真实网络、安全聚合或重传。
+
+混入一个客户端上一层特征时，可见版本不一致会被聚合入口拒绝；刻意绕过后，第二层 Ω 最大差0.03860、最终head差0.02111、score差0.011884，argmax却仍一致。分类相同不能证明模型等价。事后独立诊断还确认：旧A/G如果重新标成当前context并生成自描述hash，会被原校验器接受。因此这套本地版本门依赖诚实计算声明，不能当作Byzantine证明或来源鉴权；原始失败、绕过诊断和重新标记诊断均保留。
+
+## 8. 完整材料与复核
 
 - [results/report.json](results/report.json)、[observations.jsonl](results/observations.jsonl)：全部原始计时、每个 pair 的等价检查和结果。
 - [results/controls.json](results/controls.json)：8 个 tiny direct-solve controls、10 类非法/溢出输入及 rank-cut 负例；两个 arm 都执行。
 - [independent_review/README.md](independent_review/README.md)：独立 11-case 推导复核、高精度事后核对、原始错误行为和修复后结果。
 - [results/run_lock.json](results/run_lock.json)、[execution.json](results/execution.json)：源码、协议、环境与实际退出记录。
 - [results/cold_verification.json](results/cold_verification.json)：八个模型的独立冷解码，重建完整 Ω 后重新推理，预测全部一致，最大 score 差 `7.495e-16`。
+- [head_solver_followup/MANIFEST.sha256.json](head_solver_followup/MANIFEST.sha256.json)、[federation_followup/PACKAGE_MANIFEST.json](federation_followup/PACKAGE_MANIFEST.json)：两个独立追加实验的完整证据身份。
 - `*_reduced.npz` 保存每层原始 U/L、最终 head、scaler，以及带 hashes 的固定 PCG64 map recipe。它是配合公开 decoder 的因子包，不是省略任意映射信息后声称完整模型。
 
 复核命令从本目录运行：
