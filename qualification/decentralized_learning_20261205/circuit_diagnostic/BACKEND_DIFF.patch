@@ -1,0 +1,62 @@
+--- upstream/Network32.forward
++++ diagnostic/forward_condition
+@@ -1,19 +1,41 @@
+-def forward(self,params,x):
+-    require32(observations=x,**params)
+-    state = self.initial(len(x))
+-    mass_error,minimum = 0.,0.
++def forward_condition(
++    model, params, x, condition, mean=None, permutation=None, retain_messages=False
++):
++    """Original FP32 state evolution with an explicit message intervention."""
++    require32(observations=x, **params)
++    state = model.initial(len(x))
++    mass_error, minimum = 0.0, 0.0
++    messages, invariants = [], []
+     for t in range(x.shape[1]):
+-        y = (state@self.features).reshape(len(x),-1)
+-        raw = x[:,t]@params["input"].T+params["bias"]+y@params["recurrent"].T
+-        u = F32(30)*np.tanh(raw/F32(30))
+-        require32(raw=raw,drive=u,recurrent_features=y)
+-        state = self.step32(state,u)
+-        if self.arm != "tanh_state_matched":
+-            mass_error = max(mass_error,float(np.max(abs(state.sum(-1)-F32(1)))))
+-            minimum = min(minimum,float(state.min()))
+-    features = (state@self.features).reshape(len(x),-1)
+-    prediction = features@params["readout"]+params["offset"][0]
+-    require32(final_state=state,features=features,prediction=prediction)
+-    return {"features":features,"prediction":prediction,"final_state":state,
+-            "mass_error":mass_error,"minimum_state":minimum,
+-            "dtype":{"state":str(state.dtype),"features":str(features.dtype),"prediction":str(prediction.dtype)}}
++        deadline()
++        y = (state @ model.features).reshape(len(x), -1)
++        if retain_messages:
++            messages.append(y.copy())
++        raw = (
++            x[:, t] @ params["input"].T
++            + params["bias"]
++            + feedback(y, params["recurrent"], condition, mean, permutation)
++        )
++        u = F32(30) * np.tanh(raw / F32(30))
++        require32(raw=raw, drive=u, recurrent_features=y)
++        state = model.step32(state, u)
++        if not np.all(np.isfinite(state)):
++            raise ArithmeticError("nonfinite state")
++        drift = float(np.max(abs(state.sum(-1) - F32(1))))
++        floor = float(state.min())
++        mass_error, minimum = max(mass_error, drift), min(minimum, floor)
++        invariants.append((drift, floor))
++        if drift > 1e-4 or floor < -1e-7:
++            raise ArithmeticError("original probability invariant failed")
++    features = (state @ model.features).reshape(len(x), -1)
++    require32(final_state=state, features=features)
++    if not np.all(np.isfinite(features)):
++        raise ArithmeticError("nonfinite features")
++    return {
++        "features": features,
++        "final_state": state,
++        "mass_error": mass_error,
++        "minimum_state": minimum,
++        "invariant_trace": np.asarray(invariants),
++        "messages": np.asarray(messages) if retain_messages else None,
++    }

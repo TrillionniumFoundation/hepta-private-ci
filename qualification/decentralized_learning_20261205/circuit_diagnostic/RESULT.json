@@ -1,0 +1,337 @@
+{
+  "schema": "hepta.hcsn-frozen-message-diagnostic.v1",
+  "status": "passed",
+  "started_at_utc": "2026-12-06T00:57:17.819228+00:00",
+  "posthoc_original_validation": true,
+  "fresh_evaluation": false,
+  "fit_calls": 0,
+  "gradient_calls": 0,
+  "external_calls": 0,
+  "train_label_arrays_decoded": false,
+  "test_arrays_decoded": false,
+  "baseline_gates": [
+    {
+      "seed": 65201,
+      "passed": true,
+      "load_seconds": 0.004835968997213058,
+      "geometry_seconds": 0.17050582200317876,
+      "train_forward_seconds": 0.06107846299710218,
+      "train_gate_serialization_seconds": 0.0014017819994478486,
+      "mean_and_permutation_seconds": 0.0024196590020437725,
+      "original_backend_validation_seconds": 0.03195592900010524,
+      "gate_serialization_seconds": 0.002208748002885841,
+      "preprocessing_serialization_seconds": 0.05541465799615253
+    },
+    {
+      "seed": 65203,
+      "passed": true,
+      "load_seconds": 0.005315737005730625,
+      "geometry_seconds": 0.0017001339947455563,
+      "train_forward_seconds": 0.07625449400075013,
+      "train_gate_serialization_seconds": 0.001177865000499878,
+      "mean_and_permutation_seconds": 0.0038370679976651445,
+      "original_backend_validation_seconds": 0.03134034600225277,
+      "gate_serialization_seconds": 0.005500759994902182,
+      "preprocessing_serialization_seconds": 0.031998102997022215
+    },
+    {
+      "seed": 65209,
+      "passed": true,
+      "load_seconds": 0.002624432003358379,
+      "geometry_seconds": 0.001684381000814028,
+      "train_forward_seconds": 0.05622786500316579,
+      "train_gate_serialization_seconds": 0.0011095039953943342,
+      "mean_and_permutation_seconds": 0.0017701169999781996,
+      "original_backend_validation_seconds": 0.03105856700130971,
+      "gate_serialization_seconds": 0.002416244999039918,
+      "preprocessing_serialization_seconds": 0.029993206000654027
+    }
+  ],
+  "records": [
+    {
+      "seed": 65201,
+      "condition": "original",
+      "episodes": 64,
+      "mse": 4.913298956654799e-05,
+      "paired_mse_change": 0.0,
+      "prediction_difference_linf": 0.0,
+      "mass_error": 6.556510925292969e-07,
+      "minimum_state": 0.0,
+      "forward_seconds": 0.049506310002470855,
+      "readout_seconds": 4.863099456997588e-05,
+      "artifact": "65201_original.npz",
+      "artifact_sha256": "18ceafa2a1a8206be23fac6ead66127c9b1c7b65d755b7999e4c2e9d3cec7ea2",
+      "scoring_serialization_hash_seconds": 0.011381737996998709
+    },
+    {
+      "seed": 65203,
+      "condition": "original",
+      "episodes": 64,
+      "mse": 4.78636362498443e-05,
+      "paired_mse_change": 0.0,
+      "prediction_difference_linf": 0.0,
+      "mass_error": 8.344650268554688e-07,
+      "minimum_state": 0.0,
+      "forward_seconds": 0.05316866599605419,
+      "readout_seconds": 4.4222993892617524e-05,
+      "artifact": "65203_original.npz",
+      "artifact_sha256": "d5e2b1ec7ad3612ae0e6ef9ee72e5d978b5afe0e0ee901ac5c1a22cd930c5cd3",
+      "scoring_serialization_hash_seconds": 0.0031812180022825487
+    },
+    {
+      "seed": 65209,
+      "condition": "original",
+      "episodes": 64,
+      "mse": 7.439482475948268e-06,
+      "paired_mse_change": 0.0,
+      "prediction_difference_linf": 0.0,
+      "mass_error": 7.152557373046875e-07,
+      "minimum_state": 0.0,
+      "forward_seconds": 0.03357337600027677,
+      "readout_seconds": 4.1790000977925956e-05,
+      "artifact": "65209_original.npz",
+      "artifact_sha256": "ed3469bd8bd5121388f3dbb344ee8ce81882f661e6543e82383e47015348d526",
+      "scoring_serialization_hash_seconds": 0.0033441910054534674
+    },
+    {
+      "seed": 65201,
+      "condition": "zero_cross",
+      "episodes": 64,
+      "mse": 92.10146416517857,
+      "paired_mse_change": 92.10141503218901,
+      "prediction_difference_linf": 12.64041131734848,
+      "mass_error": 7.152557373046875e-07,
+      "minimum_state": 0.0,
+      "forward_seconds": 0.03435950300627155,
+      "readout_seconds": 4.270899808034301e-05,
+      "artifact": "65201_zero_cross.npz",
+      "artifact_sha256": "b609177b3e074cc5dbd7e7c8ebe79e54217b09424ab41f94a8ab2a2e6f02c9fc",
+      "scoring_serialization_hash_seconds": 0.00362565500108758
+    },
+    {
+      "seed": 65201,
+      "condition": "mean_cross",
+      "episodes": 64,
+      "mse": 24.068772030580902,
+      "paired_mse_change": 24.068722897591336,
+      "prediction_difference_linf": 5.73635870218277,
+      "mass_error": 1.0728836059570312e-06,
+      "minimum_state": 0.0,
+      "forward_seconds": 0.03491543699783506,
+      "readout_seconds": 4.2148996726609766e-05,
+      "artifact": "65201_mean_cross.npz",
+      "artifact_sha256": "7d838436e1b005fef992f9fc0353c80f426789f66e444abfb0341cd8e35e2287",
+      "scoring_serialization_hash_seconds": 0.0033304180033155717
+    },
+    {
+      "seed": 65201,
+      "condition": "permuted_cross",
+      "episodes": 64,
+      "mse": 0.1774459821973094,
+      "paired_mse_change": 0.17739684920774285,
+      "prediction_difference_linf": 0.8983154892921448,
+      "mass_error": 7.152557373046875e-07,
+      "minimum_state": 0.0,
+      "forward_seconds": 0.036337788005766924,
+      "readout_seconds": 4.560500383377075e-05,
+      "artifact": "65201_permuted_cross.npz",
+      "artifact_sha256": "e9c203cfd8d6fa7da199456d27e34aaf4c0582f395abd903b7de63550b84eb80",
+      "scoring_serialization_hash_seconds": 0.0033617820008657873
+    },
+    {
+      "seed": 65203,
+      "condition": "mean_cross",
+      "episodes": 64,
+      "mse": 0.51495985157773,
+      "paired_mse_change": 0.5149119879414802,
+      "prediction_difference_linf": 0.9983978569507599,
+      "mass_error": 7.152557373046875e-07,
+      "minimum_state": 0.0,
+      "forward_seconds": 0.033988002003752626,
+      "readout_seconds": 4.097499913768843e-05,
+      "artifact": "65203_mean_cross.npz",
+      "artifact_sha256": "57433cf3800e57c2d950a4dad7346b90a194513c6660f4654abfb3d1c722ec9a",
+      "scoring_serialization_hash_seconds": 0.0031962619978003204
+    },
+    {
+      "seed": 65203,
+      "condition": "permuted_cross",
+      "episodes": 64,
+      "mse": 0.0493856566233751,
+      "paired_mse_change": 0.04933779298712526,
+      "prediction_difference_linf": 0.5514678359031677,
+      "mass_error": 7.152557373046875e-07,
+      "minimum_state": 0.0,
+      "forward_seconds": 0.03604985100537306,
+      "readout_seconds": 3.7313002394512296e-05,
+      "artifact": "65203_permuted_cross.npz",
+      "artifact_sha256": "6d241873c7d2166a541a31bf99a7526508e1738418898fe8075f0b3250ce0a6c",
+      "scoring_serialization_hash_seconds": 0.003919762006262317
+    },
+    {
+      "seed": 65203,
+      "condition": "zero_cross",
+      "episodes": 64,
+      "mse": 538.3901656188198,
+      "paired_mse_change": 538.3901177551836,
+      "prediction_difference_linf": 23.46650665998459,
+      "mass_error": 7.152557373046875e-07,
+      "minimum_state": 0.0,
+      "forward_seconds": 0.03339299299841514,
+      "readout_seconds": 3.960399772040546e-05,
+      "artifact": "65203_zero_cross.npz",
+      "artifact_sha256": "906a9af248fe5a86c8dd424e4bd1b8f1a9c7a6c10f5a388bd228dbc6d15ccee8",
+      "scoring_serialization_hash_seconds": 0.003300067000964191
+    },
+    {
+      "seed": 65209,
+      "condition": "permuted_cross",
+      "episodes": 64,
+      "mse": 0.9326553356991856,
+      "paired_mse_change": 0.9326478962167097,
+      "prediction_difference_linf": 1.893753007054329,
+      "mass_error": 5.960464477539062e-07,
+      "minimum_state": 0.0,
+      "forward_seconds": 0.03398024299531244,
+      "readout_seconds": 3.653900057543069e-05,
+      "artifact": "65209_permuted_cross.npz",
+      "artifact_sha256": "1f6b454181375e8a49cf895f7361c14e00d640088ae7202b1ed010ef2dd2a040",
+      "scoring_serialization_hash_seconds": 0.0037235850031720474
+    },
+    {
+      "seed": 65209,
+      "condition": "zero_cross",
+      "episodes": 64,
+      "mse": 499.7253017068645,
+      "paired_mse_change": 499.7252942673821,
+      "prediction_difference_linf": 23.336807191371918,
+      "mass_error": 7.152557373046875e-07,
+      "minimum_state": 0.0,
+      "forward_seconds": 0.03535990199452499,
+      "readout_seconds": 3.506899520289153e-05,
+      "artifact": "65209_zero_cross.npz",
+      "artifact_sha256": "f534dbe17604dfbe1423a5dd5b746266ad782b19c8bff31a252b5f6f56730a5e",
+      "scoring_serialization_hash_seconds": 0.003957920998800546
+    },
+    {
+      "seed": 65209,
+      "condition": "mean_cross",
+      "episodes": 64,
+      "mse": 10.501074546645878,
+      "paired_mse_change": 10.5010671071634,
+      "prediction_difference_linf": 3.7493897080421448,
+      "mass_error": 9.5367431640625e-07,
+      "minimum_state": 0.0,
+      "forward_seconds": 0.03394982399913715,
+      "readout_seconds": 3.70720008504577e-05,
+      "artifact": "65209_mean_cross.npz",
+      "artifact_sha256": "f6af5b9545106cd274e5cbddb26a0d2119df3cf4acc89b477ee113f1edc3bc7e",
+      "scoring_serialization_hash_seconds": 0.0033621120019233786
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "65201_train_gate_arrays.npz",
+      "sha256": "41a42eef89687bb18e3c7829c16b1566e6e88bb3ad7c559167c24c72eaa4f10d"
+    },
+    {
+      "path": "65201_baseline_gate_arrays.npz",
+      "sha256": "14eca22b9edb8dd867a30b4ce3b2402e8c85f3cdfe02a6f12779e0ed8cb5c523"
+    },
+    {
+      "path": "65201_preprocessing.npz",
+      "sha256": "0187ae1d77c4efe99dabf47f965fce075d8007a09aba5b1531c142da2932e404"
+    },
+    {
+      "path": "65203_train_gate_arrays.npz",
+      "sha256": "363f42490c5d4c43cb0e8ccdf177121c37aeb158776e21e6dc70137fffe1a3f7"
+    },
+    {
+      "path": "65203_baseline_gate_arrays.npz",
+      "sha256": "ed84a540541d47f9dc48ff800693fc9193a0633c556195782f8d44509b88506d"
+    },
+    {
+      "path": "65203_preprocessing.npz",
+      "sha256": "84669effd9628152b8c0403f897d5f343d16519a24c633a48ef4bcc82a755c8c"
+    },
+    {
+      "path": "65209_train_gate_arrays.npz",
+      "sha256": "57ffe6fd5c911e345744a4b4934de1be9919ab4d63d20a6ddc2d825b64296c67"
+    },
+    {
+      "path": "65209_baseline_gate_arrays.npz",
+      "sha256": "a0ea396fcdf826b70129983a5f62044e6450ecc4d320fc502f850a26a78fd2ba"
+    },
+    {
+      "path": "65209_preprocessing.npz",
+      "sha256": "0d699516fff3bedbe15575096b6830c6b02b947e30be6f18e573d71779e0b389"
+    }
+  ],
+  "timing": {
+    "imports_before_run_seconds": 0.1063101120016654,
+    "initial_hash_seconds": 0.0015583779968437739,
+    "upstream_import_seconds": 0.2314453649960342,
+    "final_hash_seconds": 0.0006371349954861216,
+    "process_wall_seconds_before_final_result_write": 1.469477711005311,
+    "process_cpu_seconds_before_final_result_write": 1.464226916
+  },
+  "runtime": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ],
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1"
+    },
+    "threadpools_after_upstream_imports": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ]
+  },
+  "source_seal_sha256": "b787020265b61f83638d33b9c33005337c36a50e67e85172d006d47cf79bfc3f",
+  "current_stage": {
+    "seed": 65209,
+    "phase": "mean_cross"
+  },
+  "all_baselines_passed_before_interventions": true,
+  "source_and_inputs_unchanged": true,
+  "forward_counts": {
+    "instrumented_train": 3,
+    "instrumented_validation": 12,
+    "unmodified_backend_validation": 3
+  },
+  "finished_at_utc": "2026-12-06T00:57:19.182420+00:00"
+}
