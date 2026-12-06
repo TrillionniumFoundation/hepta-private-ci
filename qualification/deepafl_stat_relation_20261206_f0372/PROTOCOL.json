@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.exact-stat-relation-study.v1",
+  "purpose": "Qualify a commit-before-challenge exact arithmetic relation against the already recorded relabeled stale-statistics attack, while preserving the distinction from legacy floating BLAS uploads and real-world source authenticity.",
+  "inputs": {
+    "negative_arrays": "deepafl_rank_reduction_20261205_f0372/federation_followup/results_v1/stale_feature_negative.npz",
+    "legacy_packets": "deepafl_rank_reduction_20261205_f0372/federation_followup/results_v1/seed17_d32_r24_clients4_all_client_statistics.npz",
+    "original_negative": "deepafl_rank_reduction_20261205_f0372/federation_followup/results_v1/negative.json",
+    "relabel_result": "deepafl_rank_reduction_20261205_f0372/federation_followup/posthoc_relabel/RESULT.json"
+  },
+  "profile": {
+    "denominator": "2^80, fixed for both F and R; exact as_integer_ratio scaling, no rounding or truncation",
+    "eligibility": "finite nonempty binary64, each denominator divides 2^80, magnitude <=16, n<=512, r<=64, c<=32",
+    "statistics": "New exact integers Az=Fz.T Fz and Gz=Fz.T Rz, interpreted over denominator 2^160; these are not the existing float64 BLAS outputs",
+    "range": "Each declared integer entry must satisfy abs(x)<=B=n*(16*2^80)^2; true entries obey the same bound",
+    "moduli": "Distinct primes descending from 2^31-1, verified by deterministic trial division, stop at P>2B; at most16 primes",
+    "randomness": "Two independent uniform vectors per modulus from secrets.randbelow, drawn only after all candidate payloads and the batch commitment have been written and fsynced; require an existing output parent, fsync that parent after mkdir, fsync the output directory before draw and after challenge-file fsync; no outcome-dependent redraw; single local process is not a deployed random beacon",
+    "bound": "For a fixed false bounded packet, at least one prime has nonzero error matrix, hence acceptance probability <= min(primes)^-2. Q adaptive committed attempts/aborts require a union bound Q/min(primes)^2, not a product over all primes",
+    "check": "Az*u+Gz*v == Fz.T*(Fz*u+Rz*v) modulo every prime in both rounds; all rows checked; no tolerance"
+  },
+  "candidates": [
+    "honest_current_exact: accept",
+    "stale_exact_relabeled_current: metadata/range accept, arithmetic refuse",
+    "single_entry_delta: metadata/range accept, arithmetic refuse",
+    "legacy_rounded_float: record its distinct target, require exact relation refusal, do not call the legacy producer malicious",
+    "self_chosen_old_input: own arithmetic accepts when the verifier wrongly trusts the chosen input; the actual trusted current input rejects this root before arithmetic"
+  ],
+  "controls": [
+    "exhaust all343 p7 dimension3 challenges for rank1 error: exactly49 accept, independently repeated-round count49^2/343^2",
+    "choose nonzero error after two known toy challenges: both pass despite false product",
+    "opposite client errors cancel in aggregate; aggregate truth cannot establish individual contribution credit",
+    "CRT alias at p5*p7=35, actual-17 versus claimed18 within B20 passes when P>2B is improperly omitted",
+    "four near-2^31 products overflow signed int64 accumulation and disagree modulo p; the verifier uses Python arbitrary-precision integers",
+    "changed payload after commitment refuses before arithmetic",
+    "wrong trusted input refuses before arithmetic",
+    "out-of-range and noncanonical integer refuse",
+    "invalid challenge coordinate refuses",
+    "NaN, finer-than-2^-80 and magnitude-over16 inputs refuse"
+  ],
+  "cost": "Single bounded execution, not a benchmark. Record input preparation, exact producer statistics, commitment serialization/fsync, challenge generation and every full verification separately; all modulo conversion, row checks and canonical packet parsing are included in verifier time. Preserve actual packet bytes and disclose complete verifier input access.",
+  "failure_policy": "One execution, preserve partial records on failure; no alternative random challenges, retries, tolerance tuning, input replacement or exclusion of negative results.",
+  "limits": {"numeric_threads":1,"outer_timeout_seconds":120,"max_packet_bytes":1000000},
+  "scope": "Research-only new exact-statistic profile. No legacy float verifier, distributed unpredictable beacon, input execution proof, privacy, Memory/ModelUpdate authority, quality reward, HIA native support or production integration is established."
+}
