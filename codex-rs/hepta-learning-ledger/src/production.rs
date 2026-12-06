@@ -75,6 +75,11 @@ mod reserved_outcome_writer;
 pub use reserved_outcome_writer::ProductionReservedOutcomeV3;
 pub use reserved_outcome_writer::reserved_outcome_signing_payload_v3;
 
+#[path = "reserved_dataset.rs"]
+mod reserved_dataset;
+pub use reserved_dataset::ReservedDatasetSnapshotReceiptV1;
+pub use reserved_dataset::reserved_dataset_freeze_signing_payload_v1;
+
 const MAX_PRODUCTION_CANDIDATES: usize = 128;
 
 #[derive(Clone, Debug, Eq, PartialEq)]

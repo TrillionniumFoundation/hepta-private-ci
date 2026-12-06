@@ -4,6 +4,9 @@ use super::*;
 use crate::ReservedOutcomeBindingV1;
 use pretty_assertions::assert_eq;
 
+#[path = "reserved_dataset_tests.rs"]
+mod reserved_dataset_tests;
+
 fn reserved_outcome(writer: &mut LedgerWriter) -> ProductionReservedOutcomeV3 {
     let request = reserved_request(writer);
     let evidence = sign_reserved(writer, &request);

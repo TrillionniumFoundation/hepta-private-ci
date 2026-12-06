@@ -163,6 +163,8 @@ pub use reserved_outcome::AuthenticatedReservedOutcomeRecordV3;
 pub use reserved_outcome::ReservedOutcomeBindingV1;
 pub use production::ProductionReservedOutcomeV3;
 pub use production::reserved_outcome_signing_payload_v3;
+pub use production::ReservedDatasetSnapshotReceiptV1;
+pub use production::reserved_dataset_freeze_signing_payload_v1;
 pub use reserved_decision::AuthenticatedDecisionRecordV3;
 pub use reserved_decision::DecisionReservationBindingV1;
 pub use reserved_decision::input_reservation_context_digest_v1;
