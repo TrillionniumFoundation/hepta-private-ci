@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.decentralized-evidence-blob-policy-review.v1",
+  "inspected_commit": "e1d262613d50cca0ff62a609ddb6177adc98dbd4",
+  "workflow_threshold_bytes": 512000,
+  "workflow_source": "9c0dd24a40723fb1b4529530eb35d4c2bf11928f:.github/workflows/blob-size-policy.yml",
+  "policy_script": "scripts/check_blob_size.py",
+  "policy_rule": "Explicit intentional checked-in assets may be listed by exact repository-relative path.",
+  "gate_threshold_or_implementation_changed": false,
+  "glob_or_directory_exemptions_added": false,
+  "scanned_roots": [
+    {
+      "path": "qualification/decentralized_learning_20261206",
+      "tree": "f042b60ee8b2b245c80dd988da425f768d5f290e",
+      "files": 268
+    },
+    {
+      "path": "qualification/external_cli_action_ingress_20261206_dcd2",
+      "tree": "5307913f834854afd5e7570fe312f033ed60287e",
+      "files": 23
+    },
+    {
+      "path": "qualification/live_hepta_ingress_20261206_dcd2",
+      "tree": "d6cd22a9be39e74d374fb9ebf306cd5f7a383649",
+      "files": 18
+    },
+    {
+      "path": "qualification/single_user_bootstrap_20261206_dcd2",
+      "tree": "64595069310bcb3f019e8b4669a4c0383cdac2ba",
+      "files": 2
+    }
+  ],
+  "scanned_files": 311,
+  "existing_over_threshold_assets": 14,
+  "new_qualification_assets": 1,
+  "intentional_assets": [
+    {
+      "path": "qualification/decentralized_learning_20261206/communication_match_results/fit_attempt_01.tar.gz",
+      "sha": "744423e67b4f1f7dfe7206f20babe9b0990230b0",
+      "bytes": 8828285,
+      "reason": "Lossless complete source, inventory, candidate, or raw experiment evidence; all attempts and exact per-member hashes retained."
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/communication_match_results/fresh_attempt_01.tar.gz",
+      "sha": "ac6c059f04a4a37242f3754d5b2e59872afa49de",
+      "bytes": 4984432,
+      "reason": "Lossless complete source, inventory, candidate, or raw experiment evidence; all attempts and exact per-member hashes retained."
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/deployment_matched_head_results/fit_attempt_01_checkpoint.tar.gz",
+      "sha": "87f23f5ff0966d2cbdb0cf115125bf99aa358281",
+      "bytes": 1694042,
+      "reason": "Lossless complete source, inventory, candidate, or raw experiment evidence; all attempts and exact per-member hashes retained."
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/deployment_matched_head_results/fresh_attempt_01_checkpoint.tar.gz",
+      "sha": "e8e19a5d4f4f4a3746015781bb4675fa6f9d9501",
+      "bytes": 3011944,
+      "reason": "Lossless complete source, inventory, candidate, or raw experiment evidence; all attempts and exact per-member hashes retained."
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/deployment_matched_head_review/fresh_attempt_01/CALIBRATION_FRESH_AUDIT.json",
+      "sha": "b3f3d74cd31accdf68c168d5d9c998825b869951",
+      "bytes": 834469,
+      "reason": "Complete immutable independent numerical audit; all rows and original strict failures retained."
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/event_message_quality_results/fit_attempt_01.tar.xz",
+      "sha": "aabc96bc10058a8f674194c2969b21b111b6a808",
+      "bytes": 2807364,
+      "reason": "Lossless complete source, inventory, candidate, or raw experiment evidence; all attempts and exact per-member hashes retained."
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/event_message_quality_results/fresh_attempt_01.tar.xz",
+      "sha": "8ccb54d4bfb623cdb0c9bf37c744f8b829826c15",
+      "bytes": 2471292,
+      "reason": "Lossless complete source, inventory, candidate, or raw experiment evidence; all attempts and exact per-member hashes retained."
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/information_readout_receiver_results/qualification_attempt_01/qualification-complete-01.tar.gz",
+      "sha": "530d0a7a2957aa5c00df0b5c8b86186e5c70cb86",
+      "bytes": 1107883,
+      "reason": "Lossless complete source, inventory, candidate, or raw experiment evidence; all attempts and exact per-member hashes retained."
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/ingress_edit_results/fit_attempt_01.tar.gz",
+      "sha": "ff4af4d593655d851225192e15df1b085c25d9e3",
+      "bytes": 1346208,
+      "reason": "Lossless complete source, inventory, candidate, or raw experiment evidence; all attempts and exact per-member hashes retained."
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/ingress_edit_results/fresh_attempt_01.tar.gz",
+      "sha": "6a1b5ceea5eb80931fa9bf1eab93ba32b72e0604",
+      "bytes": 2547312,
+      "reason": "Lossless complete source, inventory, candidate, or raw experiment evidence; all attempts and exact per-member hashes retained."
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/ingress_edit_review/fit_attempt_01/INGRESS_FIT_AUDIT.json",
+      "sha": "afba956f542b4d97da261338bcf318316eeab242",
+      "bytes": 1879313,
+      "reason": "Complete immutable independent numerical audit; all rows and original strict failures retained."
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/ingress_edit_review/fresh_attempt_01/INGRESS_FRESH_AUDIT.json",
+      "sha": "4ef2ca034b2b49d8e1a2f1ae9bc1c91cde41f90f",
+      "bytes": 647253,
+      "reason": "Complete immutable independent numerical audit; all rows and original strict failures retained."
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/repository_inventory/inventories.tar.gz",
+      "sha": "69084fc584d3734990b571e82d302a1474eecf13",
+      "bytes": 1691841,
+      "reason": "Lossless complete source, inventory, candidate, or raw experiment evidence; all attempts and exact per-member hashes retained."
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/state_probe_review/INITIAL_STRICT_REPLAY.json",
+      "sha": "b1031403d79d2a2766165fc5456d9c7641a4e8eb",
+      "bytes": 1400117,
+      "reason": "Complete immutable independent numerical audit; all rows and original strict failures retained."
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/state_probe_review/STATE_PROBE_AUDIT.json",
+      "sha": "881f67d6377b2be0f25980fb91f50e6b6d18fcc7",
+      "bytes": 1415022,
+      "reason": "Complete immutable independent numerical audit; all rows and original strict failures retained."
+    }
+  ],
+  "qualification_source": "35d9496f8ac5bf6a92db458d7eed7f0263a19159",
+  "qualification_job": "1a24bc8c8c0-e37d-14061",
+  "qualification_archive_status": "producer bytes, full-file SHA256 and Git blob verified by the qualification publisher",
+  "predicate_after_exact_asset_registration": "All blobs in these four scanned task roots plus the declared new qualification asset are within the unchanged threshold or exactly named assets.",
+  "verification_scope": "Read-only evaluation against complete untruncated Git tree metadata; this is not a GitHub Actions result or a rerun of scripts/check_blob_size.py on a checkout."
+}

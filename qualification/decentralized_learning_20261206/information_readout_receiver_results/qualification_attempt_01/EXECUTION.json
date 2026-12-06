@@ -1,0 +1,75 @@
+{
+  "status": "complete",
+  "error": null,
+  "wall_seconds_after_imports": 17.38856797502376,
+  "cpu_seconds_after_imports": 15.47842129,
+  "max_rss_platform_units": 75576,
+  "counts": {
+    "instrumented_forward32": 72,
+    "canonical_forward32": 72,
+    "transcript_replay32": 72,
+    "drive_replay32": 72,
+    "instrumented_episodes": 2304,
+    "canonical_episodes": 2304,
+    "transcript_replay_episodes": 2304,
+    "drive_replay_episodes": 2304,
+    "svd_decompositions": 0,
+    "candidate_heads": 0,
+    "candidate_predictions": 0
+  },
+  "original_policy_counts": {
+    "forward32": 144,
+    "episode_forwards": 4608,
+    "head_fits": 0
+  },
+  "inherited_parent_costs": {
+    "inner": {
+      "status": "complete",
+      "error": null,
+      "wall_seconds_after_imports": 64.7578991320006,
+      "cpu_seconds_after_imports": 64.587680199,
+      "max_rss_platform_units": 106604,
+      "counts": {
+        "forward64": 474,
+        "forward32": 324,
+        "episodes64": 53184,
+        "episodes32": 19056,
+        "backward": 102,
+        "head_fits": 468,
+        "reference_forward32": 6,
+        "reference_episodes32": 48
+      },
+      "external_model_calls": 0,
+      "gpu_used": false
+    },
+    "outer": {
+      "command": [
+        "python",
+        "qualification/decentralized_learning_20261206/ingress_edit/run_study.py",
+        "fit",
+        "--upstream",
+        "/workspace/scratch/dcd208d0bfcd/hcsn-inputs",
+        "--output",
+        "qualification/decentralized_learning_20261206/ingress_edit_results/fit_attempt_01"
+      ],
+      "started_utc": "2026-12-06T10:06:41.745404+00:00",
+      "ended_utc": "2026-12-06T10:07:46.872722+00:00",
+      "exit_code": 0,
+      "wall_seconds_including_imports": 65.12732444699941,
+      "user_seconds": 61.590733,
+      "system_seconds": 3.365973,
+      "max_rss_platform_units": 106604,
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "source_commit": "4b5dc247e6e5eebe2e39fb84a876ed8f48a21012"
+    }
+  },
+  "backward_calls": 0,
+  "hidden_parameter_edits": 0,
+  "external_model_calls": 0,
+  "gpu_used": false
+}
