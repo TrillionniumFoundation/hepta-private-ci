@@ -1,0 +1,76 @@
+{
+  "job": {
+    "args": [
+      "-I",
+      "/home/qian-qi/hepta-circuit-gain-dcd208d0bfcd/run_attempt_01.py",
+      "--source-commit",
+      "0db1caa9c8ca7dc1bba9e9fd1fbb249df73092a5"
+    ],
+    "created_unix_ms": 1796577907987,
+    "cwd": "/home/qian-qi/hepta-circuit-gain-dcd208d0bfcd",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE",
+      "PYTHONOPTIMIZE"
+    ],
+    "executable": "/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/venv/bin/python",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a24c635513-e37d-14808",
+    "idempotency_key": "hepta-circuit-gain-exact-original-attempt01-dcd208-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a24c635513-e37d-14808",
+    "request_digest": "09f509bab0e3ca92c93ebfb9bf943a26ef7da8e78b2ccea2fe9abe5ebc1075d5",
+    "request_fingerprint": 717490413071747700,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a24c635513-e37d-14808"
+  },
+  "reason": "The original frozen wrapper refused public-readable review metadata before creating attempt-01 or starting the calculator. Tighten this same owned regular file to 0600 without changing bytes; retain this failed preflight separately.",
+  "review_before": {
+    "inode": 50775463,
+    "mode": 432,
+    "sha256": "45c915e73efe404f79e8dcb8007aa1909f091d39b0ac8c34919faeb7fb3dcda9",
+    "uid": 1000
+  },
+  "scientific_calculator_started": false,
+  "status": {
+    "at_unix_ms": 1796577909280,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a24c635513-e37d-14808",
+    "launch_nonce": "7356dffddc1f142bba89ab8aaf40be9e",
+    "log_bytes": {
+      "stderr": {
+        "seen": 673,
+        "stored": 673
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stderr": "Traceback (most recent call last):\n  File \"/home/qian-qi/hepta-circuit-gain-dcd208d0bfcd/run_attempt_01.py\", line 153, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/home/qian-qi/hepta-circuit-gain-dcd208d0bfcd/run_attempt_01.py\", line 73, in main\n    review = verified(REVIEW, REVIEW_SHA)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/hepta-circuit-gain-dcd208d0bfcd/run_attempt_01.py\", line 42, in verified\n    require(meta.st_mode & 0o077 == 0, \"nonprivate input\")\n  File \"/home/qian-qi/hepta-circuit-gain-dcd208d0bfcd/run_attempt_01.py\", line 31, in require\n    raise RuntimeError(reason)\nRuntimeError: nonprivate input\n",
+  "stdout": ""
+}

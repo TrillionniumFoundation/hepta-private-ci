@@ -1,0 +1,44 @@
+hia-asm.v1 hepta.hia.program.v6 circuit_row4_u16
+exports(row4)
+fn row4(a0:u16,w0:u16,a1:u16,w1:u16,a2:u16,w2:u16,a3:u16,w3:u16,own:u16,scale:u16,qnum:u16,qden:u16) -> (bool) effects(trap) entry(entry)
+block entry(a0:u16,w0:u16,a1:u16,w1:u16,a2:u16,w2:u16,a3:u16,w3:u16,own:u16,scale:u16,qnum:u16,qden:u16)
+  zero:u16 = const() {"value":0}
+  w0_positive:bool = compare.gt(w0,zero)
+  w1_positive:bool = compare.gt(w1,zero)
+  w2_positive:bool = compare.gt(w2,zero)
+  w3_positive:bool = compare.gt(w3,zero)
+  own_positive:bool = compare.gt(own,zero)
+  scale_positive:bool = compare.gt(scale,zero)
+  proper_q:bool = compare.lt(qnum,qden)
+  guard1:bool = bool.and(w0_positive,w1_positive)
+  guard2:bool = bool.and(guard1,w2_positive)
+  guard3:bool = bool.and(guard2,w3_positive)
+  guard4:bool = bool.and(guard3,own_positive)
+  guard5:bool = bool.and(guard4,scale_positive)
+  guard6:bool = bool.and(guard5,proper_q)
+  a0_wide:u64 = int.cast(a0) {"mode":"wrap"}
+  w0_wide:u64 = int.cast(w0) {"mode":"wrap"}
+  a1_wide:u64 = int.cast(a1) {"mode":"wrap"}
+  w1_wide:u64 = int.cast(w1) {"mode":"wrap"}
+  a2_wide:u64 = int.cast(a2) {"mode":"wrap"}
+  w2_wide:u64 = int.cast(w2) {"mode":"wrap"}
+  a3_wide:u64 = int.cast(a3) {"mode":"wrap"}
+  w3_wide:u64 = int.cast(w3) {"mode":"wrap"}
+  own_wide:u64 = int.cast(own) {"mode":"wrap"}
+  scale_wide:u64 = int.cast(scale) {"mode":"wrap"}
+  qnum_wide:u64 = int.cast(qnum) {"mode":"wrap"}
+  qden_wide:u64 = int.cast(qden) {"mode":"wrap"}
+  product0:u64 = int.mul.checked(a0_wide,w0_wide)
+  product1:u64 = int.mul.checked(a1_wide,w1_wide)
+  product2:u64 = int.mul.checked(a2_wide,w2_wide)
+  product3:u64 = int.mul.checked(a3_wide,w3_wide)
+  sum01:u64 = int.add.checked(product0,product1)
+  sum23:u64 = int.add.checked(product2,product3)
+  sumall:u64 = int.add.checked(sum01,sum23)
+  left:u64 = int.mul.checked(sumall,qden_wide)
+  right0:u64 = int.mul.checked(qnum_wide,scale_wide)
+  right:u64 = int.mul.checked(right0,own_wide)
+  inequality:bool = compare.le(left,right)
+  accepted:bool = bool.and(guard6,inequality)
+  ret(accepted)
+end
