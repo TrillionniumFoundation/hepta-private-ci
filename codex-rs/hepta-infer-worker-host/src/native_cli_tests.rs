@@ -68,6 +68,7 @@ fn complete_invocation_is_parsed_before_external_io() {
             maximum_in_flight: 2,
             context_query: None,
             final_use_authority_config: PathBuf::from("/authority.json"),
+            observed_turn_output: None,
             intelligence: Some(IntelligenceCliOptions {
                 run_id: "run-1".into(),
                 expected_revision: 3,
@@ -166,4 +167,37 @@ fn missing_required_arguments_and_invalid_flags_fail_during_parsing() {
     assert!(parse(arguments).is_err());
     assert!(parse(["--unknown".to_string(), "value".to_string()]).is_err());
     assert_eq!(parse(["--help".to_string()]).unwrap(), Invocation::Help);
+}
+
+#[test]
+fn observed_turn_export_requires_one_explicit_absolute_path() {
+    let mut arguments = required_arguments();
+    arguments.extend([
+        "--observed-turn-output".to_string(),
+        ABSOLUTE_JOURNAL_PATH.to_string(),
+    ]);
+    let Invocation::Run(options) = parse(arguments.clone()).unwrap() else {
+        panic!("explicit observation export should run");
+    };
+    assert_eq!(
+        options.observed_turn_output,
+        Some(PathBuf::from(ABSOLUTE_JOURNAL_PATH))
+    );
+    arguments.extend([
+        "--observed-turn-output".to_string(),
+        ABSOLUTE_JOURNAL_PATH.to_string(),
+    ]);
+    assert_eq!(
+        parse(arguments).unwrap_err().to_string(),
+        "--observed-turn-output must be supplied at most once"
+    );
+    let mut relative = required_arguments();
+    relative.extend([
+        "--observed-turn-output".to_string(),
+        "relative.json".to_string(),
+    ]);
+    assert_eq!(
+        parse(relative).unwrap_err().to_string(),
+        "--observed-turn-output must be absolute"
+    );
 }
