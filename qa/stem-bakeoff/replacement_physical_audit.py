@@ -58,7 +58,8 @@ def audit_arm(name: str, result: Any, spec: dict) -> list[str]:
     if not _sha(result["source_archive_sha256"]) or not _sha(result["frozen_selected_rows_sha256"]):
         errors.append(f"{name}: source and row manifest digests absent")
     if (type(result["per_split_limit"]) is not int or
-            result["per_split_limit"] not in (0, 8, 12, 16, 20, 24, 32, 64, 96, 128)):
+            result["per_split_limit"] != 0 and not (
+                8 <= result["per_split_limit"] <= 128 and result["per_split_limit"] % 4 == 0)):
         errors.append(f"{name}: unexpected fixed sampling budget")
     splits = result["scores"]
     sample_count = 0

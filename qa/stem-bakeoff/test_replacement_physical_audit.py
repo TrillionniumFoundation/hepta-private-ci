@@ -140,5 +140,39 @@ class PhysicalAuditTests(unittest.TestCase):
         self.assertEqual(assess(REGISTRY, cases)["raw_shadow_preflight"], "BLOCKED")
 
 
+    def test_every_producer_sampling_budget_is_accepted_by_audit(self):
+        from replacement_physical import choose_rows
+
+        cohorts = {
+            split: [dict(source_id=f"{split}-{i}", source_group_id=f"{split}-group-{i}",
+                         timestamp_ms=i, label=i % 4) for i in range(128)]
+            for split in SPLITS
+        }
+        for budget in (0, *range(8, 129, 4)):
+            with self.subTest(budget=budget):
+                selected = choose_rows(cohorts, budget)
+                cases = samples()
+                count = sum(map(len, selected.values()))
+                for case in cases.values():
+                    case["per_split_limit"] = budget
+                    case["observed_forward_calls"] = count
+                    case["performance"]["forward_count"] = count
+                    case["performance"]["original_forward_latency_ms"] = [1.0] * count
+                    for split, source_rows in selected.items():
+                        rows = [
+                            dict(source_id=row["source_id"], source_group_id=row["source_group_id"],
+                                 label=row["label"],
+                                 probabilities=[.7 if k == row["label"] else .1 for k in range(4)],
+                                 is_ood=split == "ood", language="en")
+                            for row in source_rows
+                        ]
+                        case["scores"][split] = dict(rows=rows, metrics=score_rows(rows))
+                report = assess(REGISTRY, cases)
+                self.assertEqual(report["raw_shadow_preflight"], "REVIEW_REQUIRED",
+                                 report["blockers"])
+                self.assertFalse(report["production_activation_allowed"])
+                self.assertFalse(report["all_six_production_blockers_closed"])
+
+
 if __name__ == "__main__":
     unittest.main()
