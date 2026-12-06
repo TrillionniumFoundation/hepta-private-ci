@@ -8,6 +8,8 @@
 #![forbid(unsafe_code)]
 
 mod cell_split;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+mod cell_split_cns_runtime_port;
 mod organs;
 mod topology_execution;
 
@@ -62,6 +64,22 @@ pub use cell_split::CellSplitMigrationOwnerV1;
 pub use cell_split::CellSplitParentStateV1;
 pub use cell_split::CellSplitPhaseV1;
 pub use cell_split::CellSplitPlanV1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::CELL_SPLIT_SIGNED_CONTROL_HIGHWATER_SCHEMA_V1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::CellSplitCnsKernelRuntimePortV1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::CellSplitCnsKernelWitnessV1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::CellSplitIndependentControlObserverV1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::CellSplitOrphanCnsReadOnlyObservationV1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::CellSplitSignedControlHighwaterV1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::cell_split_cns_live_route_signing_bytes_v1;
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+pub use cell_split_cns_runtime_port::cell_split_control_highwater_signing_bytes_v1;
 pub use topology_execution::RuntimeTopologyApplyReceiptV1;
 pub use topology_execution::RuntimeTopologyApplyRequestV1;
 pub use topology_execution::RuntimeTopologyExecutionError;
