@@ -3,8 +3,8 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 use crate::DatasetWithdrawalRegistry;
-use crate::RegistrySnapshotReceipt;
 use crate::DatasetWithdrawalSnapshotReceiptV1;
+use crate::RegistrySnapshotReceipt;
 
 use super::typed_host_capability::LearningArtifactHostAccessPolicyV1;
 use super::typed_host_capability::push_id;
@@ -84,12 +84,14 @@ pub fn digest_learning_artifact_publish_request_v1(
     let payload_digest = Digest32::of_bytes(&request.payload);
     bytes.extend_from_slice(payload_digest.as_array());
     bytes.extend_from_slice(&(request.payload.len() as u64).to_be_bytes());
-    bytes.extend_from_slice(request.signed_current_head.withdrawal_scope_digest.as_array());
-    bytes.extend_from_slice(request.signed_current_head.binding.as_array());
-    push_id(
-        &mut bytes,
-        &request.signed_current_head.witness.registry_id,
+    bytes.extend_from_slice(
+        request
+            .signed_current_head
+            .withdrawal_scope_digest
+            .as_array(),
     );
+    bytes.extend_from_slice(request.signed_current_head.binding.as_array());
+    push_id(&mut bytes, &request.signed_current_head.witness.registry_id);
     bytes.extend_from_slice(
         &request
             .signed_current_head
@@ -98,13 +100,7 @@ pub fn digest_learning_artifact_publish_request_v1(
             .get()
             .to_be_bytes(),
     );
-    bytes.extend_from_slice(
-        request
-            .signed_current_head
-            .witness
-            .head_digest
-            .as_array(),
-    );
+    bytes.extend_from_slice(request.signed_current_head.witness.head_digest.as_array());
     bytes.extend_from_slice(
         request
             .signed_current_head
@@ -119,10 +115,7 @@ pub fn digest_learning_artifact_publish_request_v1(
             .authority_epoch
             .to_be_bytes(),
     );
-    push_id(
-        &mut bytes,
-        &request.signed_current_head.witness.signer_id,
-    );
+    push_id(&mut bytes, &request.signed_current_head.witness.signer_id);
     bytes.extend_from_slice(
         request
             .signed_current_head
@@ -130,20 +123,8 @@ pub fn digest_learning_artifact_publish_request_v1(
             .signing_key_digest
             .as_array(),
     );
-    bytes.extend_from_slice(
-        &request
-            .signed_current_head
-            .witness
-            .issued_at
-            .to_be_bytes(),
-    );
-    bytes.extend_from_slice(
-        &request
-            .signed_current_head
-            .witness
-            .expires_at
-            .to_be_bytes(),
-    );
+    bytes.extend_from_slice(&request.signed_current_head.witness.issued_at.to_be_bytes());
+    bytes.extend_from_slice(&request.signed_current_head.witness.expires_at.to_be_bytes());
     bytes.extend_from_slice(&request.signed_current_head.signature);
     bytes.extend_from_slice(request.expected_registry_predecessor_head.as_array());
     bytes.extend_from_slice(&request.now.to_be_bytes());
