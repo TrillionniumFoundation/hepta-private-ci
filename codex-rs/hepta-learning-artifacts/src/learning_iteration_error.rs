@@ -35,4 +35,3 @@ impl From<CellBundleError> for LearningIterationError {
         Self::Bundle(error)
     }
 }
-
