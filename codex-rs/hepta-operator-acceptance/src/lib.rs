@@ -2,6 +2,8 @@ mod acceptance_time;
 #[cfg(unix)]
 mod cell_split_child_state_cas;
 #[cfg(unix)]
+mod cell_split_cns_cutover;
+#[cfg(unix)]
 mod cell_split_effect_contracts;
 mod cell_split_execution_owner;
 mod cell_split_execution_port;
@@ -66,6 +68,22 @@ pub use cell_split_child_state_cas::CellSplitChildStateCasErrorV1;
 pub use cell_split_child_state_cas::CellSplitChildStateCasOwnerV1;
 #[cfg(unix)]
 pub use cell_split_child_state_cas::CellSplitMigrationAuthorityPortV1;
+#[cfg(unix)]
+pub use cell_split_cns_cutover::CELL_SPLIT_CNS_RUNTIME_ATTESTATION_SCHEMA_V1;
+#[cfg(unix)]
+pub use cell_split_cns_cutover::CellSplitCnsCutoverErrorV1;
+#[cfg(unix)]
+pub use cell_split_cns_cutover::CellSplitCnsCutoverOwnerV1;
+#[cfg(unix)]
+pub use cell_split_cns_cutover::CellSplitCnsLiveRouteV1;
+#[cfg(unix)]
+pub use cell_split_cns_cutover::CellSplitCnsRouteBindingV1;
+#[cfg(unix)]
+pub use cell_split_cns_cutover::CellSplitCnsRuntimeAttestationV1;
+#[cfg(unix)]
+pub use cell_split_cns_cutover::CellSplitCnsRuntimeCommitV1;
+#[cfg(unix)]
+pub use cell_split_cns_cutover::CellSplitCnsRuntimePortV1;
 #[cfg(unix)]
 pub use cell_split_effect_contracts::CellSplitDurableEffectBackendV1;
 #[cfg(unix)]
