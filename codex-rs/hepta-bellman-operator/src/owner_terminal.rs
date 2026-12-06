@@ -111,6 +111,13 @@ pub fn freeze_terminal_cell_from_owner_v1(
         }
         found.insert(record.event_digest);
         match &record.event {
+            LedgerEvent::AuthenticatedInputReservationV1(_)
+            | LedgerEvent::AuthenticatedDecisionV3(_)
+            | LedgerEvent::AuthenticatedReservedOutcomeV3(_) => {
+                return Err(TerminalCellError::Unsupported(
+                    "reserved source requires reservation-aware Cell profile",
+                ));
+            }
             LedgerEvent::AuthenticatedDecisionV2(value) => {
                 let mut actions = value.candidate_ids.clone();
                 actions.sort();
