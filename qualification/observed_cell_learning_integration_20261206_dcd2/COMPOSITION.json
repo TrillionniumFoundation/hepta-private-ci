@@ -49,7 +49,6 @@
   "production_enabled": false,
   "chain_reward_authorized": false,
   "remaining": [
-    "known lifecycle malformed-event decoder must be integrated separately",
     "actual operator Memory and strict-journal training host must be integrated",
     "Memory cold recovery needs external Pending/Current fence plus formal recovery verifier",
     "live external CLI source is descriptive and does not construct NativeObservedTurn or issue training authority",
@@ -560,5 +559,366 @@
       "type": "blob",
       "sha": "9db2bb79d3eb66d55856c69ceea3aca9ca493e3d"
     }
-  ]
+  ],
+  "decoder_overlay": {
+    "pr": 8062,
+    "commit": "347c9bcb9231fe3c4d4fe6bf6a881cc5300c90b3",
+    "entries": [
+      {
+        "path": "codex-rs/app-server-client/src/lib.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5d4ed3d4a02484609b28510061e14021344b4777"
+      },
+      {
+        "path": "codex-rs/app-server-client/src/remote.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "38e5eb69d63a72fe41e0706f3083f70d50f9119d"
+      },
+      {
+        "path": "codex-rs/app-server-client/src/tests/remote_lifecycle_tests.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ecdf34d2b5cafe79c340bc2279ea01e241b20928"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/tests/native_final_answer_capture.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b4d8ce835e01ec7ee6c2f513839ce7d5a4f6e28b"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/EVIDENCE_MANIFEST.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c4d9541b0e983554d861977134a0ad80ca922ac8"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/PROTOCOL.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4af752565454eb5702811c8bcbd0321279b08901"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c11b06e85864ace8ce618fd1523752cf3c1f8232"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/SOURCE_MANIFEST.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "efe63452db512bbf0d85d8c7a483dda1b4a8ee4e"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/STATIC_REVIEW.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "db01c0bd679763acc040e1ae21e6e48905962762"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/attempt-01-job-start.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f4e2edf501fd216f20a4e38c0751a5660c47e6c5"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/attempt-01-job-status.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "da2627162a6fcf70d4167e7182481c3bf2faadcb"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/attempt-02-job-start.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "26c2466b00de4cc32d4d2bcedaf158e6beae24af"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/attempt-02-job-status.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2bfb8fca919018c08091ffe76da83a1875daa68f"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/failed-attempt-manifest.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "01a4a34421508277e8ab4cd384b4b955e9d1355b"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/final-archive-manifest.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "60333825d0eb106f7efbab45040f1f3b01188c33"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/final-manifest-job-start.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0bbcfa2a121317007c12a18170e75edd1d7975b0"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/final-manifest-job-status.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "96af8e26693482538bd653cb0b845a305d58b158"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/install-job-start.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "48c742cedee11b01a5d4a6b2ed4a16bee3277926"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/install-job-status.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3114f535121470e3fbd72627499383b4b3060eef"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-fixture-fix-02.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "548ac588b72e2ec20ac153b24c02fb159392b765"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-install-01/receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0b6a59c3656145953f40e63fb2dd8ef0e24f4e47"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-install-01/recipe.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7dd59758a281b526677cc00855d85bd0317b2b7c"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-01/client-tests.receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dadc3ae87862af6f8c944a68ab7c1f3d98d877c7"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-01/client-tests.stderr.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a40c2613cecfceafe06a437cb9ef7e44531502dc"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-01/client-tests.stdout.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-01/client-tests.tested-source.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "731321f8c00939d128d380bffc917e0ee989125a"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-01/final-tracked.diff",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e05f9ccbca9e4b7aa03771aab4a33d99ceaf25c8"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-01/fmt-before.receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "53849b7853058f442ce5a7699390b1d553f869ed"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-01/fmt-before.stderr.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-01/fmt-before.stdout.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-01/receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "885bb96dd683a6821d884ea508211e2a51fd4427"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-01/started.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "44310eef2e4dd952d08e84f1da6b76b504a45aba"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/client-fix.receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6c1f76990112430480c487f9ae9d6f942c2a7e96"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/client-fix.stderr.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7b62e2d262429ec298aa9d8f5d556a19a3afbf84"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/client-fix.stdout.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/client-tests.receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "09806f104a28f4d0fb91e36a2c4f8d6fc3037b4b"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/client-tests.stderr.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "084e0033a88348ef0847ece8f3a7409f6635827d"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/client-tests.stdout.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/client-tests.tested-source.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e873fed6b8b4a9870a2cdb2303171e3dc9a7ef57"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/driver-tests.receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8901a4d2d7bd93ca85ac5bbf6529b3fedbd69fee"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/driver-tests.stderr.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "62e566f0abfd27335ef2671f52bf460308416629"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/driver-tests.stdout.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/driver-tests.tested-source.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e873fed6b8b4a9870a2cdb2303171e3dc9a7ef57"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/final-tracked.diff",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "838c6b21b60ad6befa237aad684415a3ca0cbe7f"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/fmt-after.receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "aa490ee70bcac45ed0d3684c81ea6a36e6dd2cc3"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/fmt-after.stderr.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/fmt-after.stdout.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/fmt-before.receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bf16a0e3d7b46d94cdd5e9441fab045fc96a97c4"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/fmt-before.stderr.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/fmt-before.stdout.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/post-fix.diff",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9241d4d71e31cba35e1d0c70f132e5248a01c550"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f3b7fd2054282516964218fd5a58b26772bff696"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/started.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e078a717164a2344f49433abfe9fd8d8df9368f5"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/worker-fix.receipt.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1ac70d229047c564970f1742a8f1b333ebfd44d5"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/worker-fix.stderr.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "eb66e97525c341cb33bb645e31e8ddc78a50a9ea"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/lifecycle-test-attempt-02/worker-fix.stdout.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/native-lifecycle-test-runner-v1.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "511bbd525730eb2449612d32111b483809ab24d4"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/native/native-lifecycle-test-runner-v2.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3c410eb284c82ed5801bfe1307cc54e90000c2ea"
+      },
+      {
+        "path": "qualification/native_critical_lifecycle_20261206_dcd2/post-fix.diff",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "09c498d07f8c03c1a6d3f4ecf6a89f6c73651eb1"
+      }
+    ],
+    "component_qualification": "5 client tests and 1 physical native driver test; component receipts retained; composition qualification pending"
+  }
 }

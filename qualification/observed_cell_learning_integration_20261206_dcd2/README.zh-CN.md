@@ -16,4 +16,8 @@
 
 ## 尚须完成的工作
 
-关键生命周期 decode failure 的断流补丁、实际 operator Memory/lease/journal 接线、Memory 独立 current-cut 的崩溃恢复，以及实际用户来源的验证仍须各自完成。单个操作者的两个密钥不能建立独立 usefulness 证明。Chain 的 HOLD/NO_GO 与未闭合证明义务保持原状。
+实际 operator Memory/lease/journal 接线、Memory 独立 current-cut 的崩溃恢复，以及实际用户来源的验证仍须各自完成。单个操作者的两个密钥不能建立独立 usefulness 证明。Chain 的 HOLD/NO_GO 与未闭合证明义务保持原状。
+
+## 关键生命周期接收器已并入
+
+追加 #8062 `347c9bcb9231fe3c4d4fe6bf6a881cc5300c90b3` 的4个源码与55项证据。已知 `turn/started`、`item/started`、`item/completed`、`turn/completed` 解码失败会终止原接收流；未知方法继续兼容忽略。其独立5项客户端测试和1项实际驱动测试通过，首次宏导入失败与全部原始日志同时保留。此处仍未宣称组合 tree 的训练宿主通过验证。
