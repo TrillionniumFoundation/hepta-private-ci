@@ -197,3 +197,5 @@ just fmt --base HEAD
 8. **生产签发与 daemon 接线。** 新 API 的调用当前由集成测试驱动；实际 SourceSet ModelUpdate owner、受保护 frontier、精确 Memory policy 签发、原始 attempt journal 路由，以及 daemon/worker 请求入口仍需生产组合。既有其他操作的 authority 不能自动提升为这个训练操作的授权。人工 typed rows 也不能替代真实轨迹到目标/特征的版本化提取规则。
 
 本次资格证明了准确的原始 V3 ancestry、真实 Memory 内容和原有 ModelUpdate 训练 owner 在同一组合 API 中对齐，并在相应边界拒绝不满足来源、身份、时间和 profile 的消费。其通过范围由首表中的受测源码和证据精确限定。
+
+实际 daemon / worker 的七个剩余接口和全树调用检索见 [RUNTIME_INGRESS.zh-CN.md](RUNTIME_INGRESS.zh-CN.md)。该审计固定原发布 tree，后续报告提交不改变受测 Rust。
