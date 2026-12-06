@@ -204,7 +204,30 @@ impl<D: SharedEncoderDriver> SharedEncoderDriver for CellEdgeEncoderV1<D> {
             let batch = self
                 .base
                 .encode_for_cells(&inner, std::slice::from_ref(&self.base_cell))
-                .map_err(|_| SharedEncoderDriverError::Rejected)?;
+                .map_err(|error| match error {
+                    // Preserve backend uncertainty so the surrounding action
+                    // owner can retain its original attempt and fence reuse.
+                    SharedEncoderError::Driver(error) => error,
+                    SharedEncoderError::EmptyDigest(_)
+                    | SharedEncoderError::RequestBindingMismatch
+                    | SharedEncoderError::InputDigestMismatch
+                    | SharedEncoderError::EncoderBindingMismatch
+                    | SharedEncoderError::GenerationMismatch
+                    | SharedEncoderError::EmptyInput
+                    | SharedEncoderError::InputLimitExceeded(_)
+                    | SharedEncoderError::EmptyCells
+                    | SharedEncoderError::CellLimitExceeded(_)
+                    | SharedEncoderError::DuplicateCellId(_)
+                    | SharedEncoderError::OutputDigestMismatch
+                    | SharedEncoderError::EmptyOutput
+                    | SharedEncoderError::OutputLimitExceeded(_)
+                    | SharedEncoderError::InputRangeViolation
+                    | SharedEncoderError::OutputRangeViolation
+                    | SharedEncoderError::InvalidFeatureWidth(_)
+                    | SharedEncoderError::OutputWidthMismatch { .. } => {
+                        SharedEncoderDriverError::Rejected
+                    }
+                })?;
             let mut values = batch.feature_vector_q24().to_vec();
             if values.len() != self.binding.input_width {
                 return Err(SharedEncoderDriverError::Rejected);

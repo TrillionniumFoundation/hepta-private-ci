@@ -1,0 +1,43 @@
+--- tested/cell_edge_tests.rs
++++ formatted/cell_edge_tests.rs
+@@ -3,8 +3,8 @@
+ use std::sync::atomic::AtomicUsize;
+ use std::sync::atomic::Ordering;
+ 
++use crate::CellEdgeTopologyV1;
+ use crate::SharedFeatureBatchV1;
+-use crate::CellEdgeTopologyV1;
+ use crate::canonical_cell_head_digest_v1;
+ use crate::canonical_shared_encoder_input_digest_v1;
+ use pretty_assertions::assert_eq;
+@@ -254,7 +254,6 @@
+ 
+ #[path = "cell_edge_selection_tests.rs"]
+ mod selection;
+-
+ 
+ struct FailedBackend {
+     calls: Arc<AtomicUsize>,
+@@ -342,8 +341,8 @@
+         },
+     )
+     .unwrap();
+-    let edge = CellEdgeEncoderV1::new(backend, CellEdgeSourceV1::Direct { input_width: 1 })
+-        .unwrap();
++    let edge =
++        CellEdgeEncoderV1::new(backend, CellEdgeSourceV1::Direct { input_width: 1 }).unwrap();
+     let owner = edge.into_owner(Generation::new(3).unwrap()).unwrap();
+     let artifact = CellHeadArtifactV1::from_head(head(
+         "downstream",
+@@ -380,7 +379,10 @@
+     assert_eq!(port.execute(&request), attempt);
+     let mut next = request.clone();
+     next.request_id = StableId::new("another-request").unwrap();
+-    assert_eq!(port.execute(&next).outcome, Err(CellActionHeadErrorV1::DispatchFenced));
++    assert_eq!(
++        port.execute(&next).outcome,
++        Err(CellActionHeadErrorV1::DispatchFenced)
++    );
+     assert_eq!(port.last_attempt(), Some(&attempt));
+     assert_eq!(calls.load(Ordering::SeqCst), 1);
+ }
