@@ -73,6 +73,9 @@ impl CompletedCellHeadPublicationV1 {
         let now = clock.now_unix_ms()? / 1000;
         let current = owner.current_registry_view(now)?;
         published.require_current(owner, &current, now)?;
+        if current.receipt().head_digest != expected_current_head {
+            return Err(Error::Binding("publication recovery CURRENT pin differs"));
+        }
         source.replay.check_current()?;
         Ok(published)
     }

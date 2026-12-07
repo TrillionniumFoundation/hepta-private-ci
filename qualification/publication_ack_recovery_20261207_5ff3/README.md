@@ -56,7 +56,10 @@ Both tests use a new scope in one process. Full Artifact CLI subprocess restart
 remains the next integration step. Issuer configuration and the original signed
 request are retained as lookup data; no old Published value survives.
 
-## Qualification
+## Initial qualification (retained f07 source)
+
+The following run belongs to the original version before the explicit second
+pin comparison described below; it must not qualify the later source.
 
     just test --locked --offline -p codex-hepta-agentd \
       --test cell_head_publication_reopen --test-threads 1 --retries 0
@@ -77,3 +80,32 @@ The main test ends with its source revoked and ancestor withdrawn; the expiry
 test's source is expired. Archived bytes are historical. This stage grants no
 evaluation purpose, adoption, independent utility, reward settlement or global
 foundation-model election.
+
+## Review correction: explicit second CURRENT pin comparison
+
+Independent review found that the first version compared the exact selected
+CURRENT head only after its first read, although this document said both reads
+must match. The second read already ran the actual owner's complete CURRENT and
+lineage checks, but omitted that explicit caller-pin comparison. This revision
+adds the same comparison after the second read. This is a contract and
+documentation consistency correction, not evidence of an exploited race.
+
+The owner's OS writer fence is held for its entire lifetime. The API borrows the
+owner immutably; publishing requires mutable access. In addition, owner
+revalidation compares the observed disk head and record count with the owner's
+in-memory registry. The regression now attempts to open a real second owner for
+the exact same root during the second clock observation and observes the exact
+Host(WriterFenceBusy) error. It does not bypass the owner, mutate CURRENT by
+hand or claim that a legitimate concurrent publication succeeded.
+
+Nextest 716bc8c0-59d7-4edd-bbc0-a3daa23413df: **2/2 PASS**, 12.774 seconds
+(expiry 9.500; recovery 3.272), two further synthetic fits and zero provider calls.
+Stage 4 therefore has four synthetic fits across its two qualified source
+versions; these are permission regressions, not independent quality samples.
+Tested codex-rs tree: 15ab32babe55356b6df6d873cea26b5d9f947d94.
+Formatted tree: b01713e1424bf4aa7c84f2a34dab250202c73e5b.
+Scoped just fix and just fmt returned zero, without an after-style test rerun.
+The expiry test is now a sibling support module; the main test is 464 lines.
+The original compile failure and f07 run remain unchanged. New raw boundaries,
+writer-probe observation, identities, log hash and verification are under
+pin-recheck/. The same-process and no-adoption limits still apply.
