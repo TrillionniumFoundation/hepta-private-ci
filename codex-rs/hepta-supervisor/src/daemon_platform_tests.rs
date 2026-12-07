@@ -49,3 +49,28 @@ async fn pinned_verifier_cannot_enable_daemon_on_unsupported_host() -> Result<()
     assert!(!cancellation.is_cancelled());
     Ok(())
 }
+
+#[tokio::test]
+async fn explicit_fleet_creation_still_rejects_unsupported_hosts_before_state_access() -> Result<()>
+{
+    let temporary = tempfile::tempdir()?;
+    let path = temporary.path().join("uninitialized-fleet-product");
+    let cancellation = CancellationToken::new();
+    let result = crate::run_supervisord_with_fleet_controls(
+        HeptaFleetRoot::parse(path.clone())?,
+        cancellation.clone(),
+        None,
+        crate::FleetProductConfig {
+            initial_state: crate::FleetInitialState::CreateNew,
+            final_use_profile: None,
+            host_identity: None,
+        },
+    )
+    .await;
+    assert!(
+        matches!(result, Err(SupervisorError::Io(error)) if error.kind() == ErrorKind::Unsupported)
+    );
+    assert!(!path.exists());
+    assert!(!cancellation.is_cancelled());
+    Ok(())
+}

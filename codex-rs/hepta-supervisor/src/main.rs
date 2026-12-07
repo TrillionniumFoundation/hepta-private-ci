@@ -13,16 +13,28 @@ async fn main() -> anyhow::Result<()> {
     let options = parse_options()?;
     let cancellation = CancellationToken::new();
     spawn_shutdown_signal(cancellation.clone());
-    match options.grant_verifier {
-        Some(verifier) => {
-            codex_hepta_supervisor::run_supervisord_with_grant_verifier(
-                options.fleet_root,
-                cancellation,
-                verifier,
-            )
-            .await?;
+    if let Some(fleet) = options.fleet_config {
+        codex_hepta_supervisor::run_supervisord_with_fleet_controls(
+            options.fleet_root,
+            cancellation,
+            options.grant_verifier,
+            fleet,
+        )
+        .await?;
+    } else {
+        match options.grant_verifier {
+            Some(verifier) => {
+                codex_hepta_supervisor::run_supervisord_with_grant_verifier(
+                    options.fleet_root,
+                    cancellation,
+                    verifier,
+                )
+                .await?;
+            }
+            None => {
+                codex_hepta_supervisor::run_supervisord(options.fleet_root, cancellation).await?
+            }
         }
-        None => codex_hepta_supervisor::run_supervisord(options.fleet_root, cancellation).await?,
     }
     Ok(())
 }
@@ -30,6 +42,7 @@ async fn main() -> anyhow::Result<()> {
 struct Options {
     fleet_root: HeptaFleetRoot,
     grant_verifier: Option<codex_hepta_supervisor::H7H89ProductionGrantVerifier>,
+    fleet_config: Option<codex_hepta_supervisor::FleetProductConfig>,
 }
 
 fn parse_options() -> anyhow::Result<Options> {
@@ -43,12 +56,20 @@ fn parse_options() -> anyhow::Result<Options> {
     let mut h7_signer_epoch = None;
     let mut authority_bundle_path = None;
     let mut authority_bundle_sha256 = None;
+    let mut fleet_state_mode = None;
+    let mut fleet_profile_path = None;
     while let Some(flag) = arguments.next() {
         let value = arguments
             .next()
             .ok_or_else(|| anyhow::anyhow!("missing value for {flag:?}"))?;
         match flag.to_str() {
             Some("--fleet-root") if fleet_root.is_none() => fleet_root = Some(value),
+            Some("--fleet-state-mode") if fleet_state_mode.is_none() => {
+                fleet_state_mode = Some(value)
+            }
+            Some("--fleet-final-use-profile") if fleet_profile_path.is_none() => {
+                fleet_profile_path = Some(value)
+            }
             Some("--grant-verifier-key") if key_path.is_none() => key_path = Some(value),
             Some("--grant-signer-id") if signer_id.is_none() => signer_id = Some(value),
             Some("--grant-signer-epoch") if signer_epoch.is_none() => signer_epoch = Some(value),
@@ -138,14 +159,46 @@ fn parse_options() -> anyhow::Result<Options> {
             ),
         }
     };
+    let environment_profile = std::env::var_os("HEPTA_FLEET_FINAL_USE_PROFILE");
+    if fleet_profile_path.is_some() && environment_profile.is_some() {
+        anyhow::bail!("fleet final-use profile must be supplied once, by flag or environment");
+    }
+    let profile = fleet_profile_path
+        .or(environment_profile)
+        .map(PathBuf::from);
+    let mode = fleet_state_mode
+        .map(|value| {
+            value
+                .into_string()
+                .map_err(|_| anyhow::anyhow!("fleet state mode is not UTF-8"))
+        })
+        .transpose()?;
+    let fleet_config = codex_hepta_supervisor::parse_fleet_product_config(
+        mode.as_deref(),
+        profile,
+        fleet_identity_environment("HEPTA_FLEET_HOST_ID")?,
+        fleet_identity_environment("HEPTA_FLEET_FAILURE_DOMAIN_ID")?,
+        std::env::var_os("HEPTA_FLEET_HOST_GENERATION").is_some(),
+    )?;
     Ok(Options {
         fleet_root,
         grant_verifier,
+        fleet_config,
     })
 }
 
+fn fleet_identity_environment(name: &str) -> anyhow::Result<Option<String>> {
+    std::env::var_os(name)
+        .map(|value| {
+            value
+                .into_string()
+                .map_err(|_| anyhow::anyhow!("{name} is not UTF-8"))
+        })
+        .transpose()
+}
+
 fn usage() -> &'static str {
-    "usage: hepta-supervisord --fleet-root ABSOLUTE_PATH [--production-authority-bundle ABSOLUTE_PATH --production-authority-bundle-sha256 SHA256 | --grant-verifier-key ABSOLUTE_PATH --grant-signer-id ID --grant-signer-epoch N --h7-verifier-key ABSOLUTE_PATH --h7-signer-id ID --h7-signer-epoch N]"
+    "usage: hepta-supervisord --fleet-root ABSOLUTE_PATH [--fleet-state-mode open-existing|create-new] [--fleet-final-use-profile ABSOLUTE_PATH] [--production-authority-bundle ABSOLUTE_PATH --production-authority-bundle-sha256 SHA256 | --grant-verifier-key ABSOLUTE_PATH --grant-signer-id ID --grant-signer-epoch N --h7-verifier-key ABSOLUTE_PATH --h7-signer-id ID --h7-signer-epoch N]"
 }
 
 fn load_grant_verifier(

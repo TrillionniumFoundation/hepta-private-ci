@@ -2,6 +2,7 @@
 //!
 //! The supervisor does not execute turns or forward messages, models, or tokens.
 
+mod admission_driver;
 mod authority_bundle;
 mod authority_signer;
 #[cfg(all(test, unix))]
@@ -14,11 +15,20 @@ mod driver;
 mod durability;
 mod durable_publish;
 mod error;
+mod fleet_admission_authority;
+mod fleet_admission_profile;
+mod fleet_process_admission;
+mod fleet_process_binding;
+#[cfg(test)]
+mod fleet_process_test_fixtures;
+mod fleet_profile_file;
+mod fleet_runtime_product;
 mod lease;
 mod lock_telemetry;
 mod matrix;
 mod model;
 mod module_runtime;
+mod process_admission;
 mod process_deadline;
 #[cfg(feature = "qualification")]
 mod qualification_faults;
@@ -47,6 +57,7 @@ mod durability_qualification_tests;
 #[cfg(unix)]
 mod unix;
 
+pub use admission_driver::AdmissionProcessDriver;
 pub use authority_bundle::PRODUCTION_AUTHORITY_BUNDLE_NAMESPACE;
 pub use authority_bundle::PRODUCTION_AUTHORITY_BUNDLE_SCHEMA_VERSION;
 pub use authority_bundle::ProductionAuthorityBundle;
@@ -62,6 +73,7 @@ pub use authority_signer::read_request;
 pub use authority_signer::sign_request;
 pub use daemon::PRODUCTION_AUTHORITY_FEATURE_ENABLED;
 pub use daemon::run_supervisord;
+pub use daemon::run_supervisord_with_fleet_controls;
 pub use daemon::run_supervisord_with_grant_verifier;
 pub use daemon_client::SupervisordClient;
 pub use daemon_protocol::ControlStateDigest;
@@ -91,6 +103,16 @@ pub use driver::SpawnSpec;
 pub use driver::SpawnedProcess;
 pub use error::ProcessDriverError;
 pub use error::SupervisorError;
+pub use fleet_admission_profile::FLEET_PROCESS_ADMISSION_SCHEMA_VERSION;
+pub use fleet_admission_profile::MAX_FLEET_PROCESS_ADMISSION_PROFILE_BYTES;
+pub use fleet_process_admission::FleetProcessAdmissionV2;
+pub use fleet_process_binding::fleet_adopt_spec_sha256;
+pub use fleet_process_binding::fleet_matrix_adopt_spec_sha256;
+pub use fleet_process_binding::fleet_matrix_spawn_spec_sha256;
+pub use fleet_process_binding::fleet_spawn_spec_sha256;
+pub use fleet_runtime_product::FleetInitialState;
+pub use fleet_runtime_product::FleetProductConfig;
+pub use fleet_runtime_product::parse_fleet_product_config;
 pub use lock_telemetry::LockTelemetrySnapshot;
 pub use lock_telemetry::MeasuredMutex;
 pub use model::AgentCommand;
@@ -113,6 +135,7 @@ pub use module_runtime::RuntimeModuleInitializationWitnessV1;
 pub use module_runtime::RuntimeModuleRetirementWitnessV1;
 pub use module_runtime::RuntimeModuleSupervisorErrorV1;
 pub use module_runtime::RuntimeModuleSupervisorV1;
+pub use process_admission::ProcessAdmission;
 pub use process_deadline::ProcessDeadlineOutcomeV1;
 pub use process_deadline::ProcessDeadlinePolicyErrorV1;
 pub use process_deadline::ProcessDeadlinePolicyV1;

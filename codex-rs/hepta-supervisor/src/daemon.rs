@@ -178,11 +178,41 @@ pub async fn run_supervisord_with_grant_verifier(
     run_supervisord_inner(fleet_root, cancellation, Some(verifier)).await
 }
 
-#[cfg(unix)]
+/// Explicit Fleet product entrypoint. Existing legacy APIs retain their
+/// qualified lifecycle behavior. Configured authority additionally requires
+/// the existing production-authority build gate.
+pub async fn run_supervisord_with_fleet_controls(
+    fleet_root: HeptaFleetRoot,
+    cancellation: CancellationToken,
+    verifier: Option<H7H89ProductionGrantVerifier>,
+    fleet: crate::FleetProductConfig,
+) -> Result<(), SupervisorError> {
+    if (verifier.is_some() || fleet.final_use_profile.is_some())
+        && !PRODUCTION_AUTHORITY_FEATURE_ENABLED
+    {
+        return Err(SupervisorError::ProductionAuthorityFeatureDisabled);
+    }
+    run_supervisord_configured(fleet_root, cancellation, verifier, Some(fleet)).await
+}
+
 async fn run_supervisord_inner(
     fleet_root: HeptaFleetRoot,
     cancellation: CancellationToken,
+    verifier: Option<H7H89ProductionGrantVerifier>,
+) -> Result<(), SupervisorError> {
+    run_supervisord_configured(fleet_root, cancellation, verifier, None).await
+}
+
+#[cfg(unix)]
+type DaemonProcessDriver =
+    crate::AdmissionProcessDriver<UnixProcessDriver, crate::FleetProcessAdmissionV2>;
+
+#[cfg(unix)]
+async fn run_supervisord_configured(
+    fleet_root: HeptaFleetRoot,
+    cancellation: CancellationToken,
     production_grant_verifier: Option<H7H89ProductionGrantVerifier>,
+    fleet_config: Option<crate::FleetProductConfig>,
 ) -> Result<(), SupervisorError> {
     let registry = FleetRegistry::open_existing(fleet_root)?;
     let snapshot = registry.load()?;
@@ -194,8 +224,18 @@ async fn run_supervisord_inner(
     }
     let layout = registry.layout().clone();
     let _instance = SingleInstanceLock::acquire(layout.supervisor_lock())?;
-    let driver =
+    let product = fleet_config
+        .map(|config| crate::fleet_runtime_product::FleetRuntimeProduct::prepare(&registry, config))
+        .transpose()?
+        .map(Arc::new);
+    let inner_driver =
         UnixProcessDriver::new(256).map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    let driver = match &product {
+        Some(product) => {
+            crate::AdmissionProcessDriver::new(inner_driver, Arc::clone(&product.admission))
+        }
+        None => crate::AdmissionProcessDriver::without_fleet(inner_driver),
+    };
     let (supervisor, recovery) = Supervisor::recover(
         registry.clone(),
         driver,
@@ -230,7 +270,18 @@ async fn run_supervisord_inner(
             }
         }
     });
-    let result = server.run().await;
+    let result = match product {
+        Some(product) => {
+            let maintenance = tokio::spawn(product.run(cancellation.clone()));
+            crate::fleet_runtime_product::run_owned_services(
+                server.run(),
+                maintenance,
+                cancellation.clone(),
+            )
+            .await
+        }
+        None => server.run().await,
+    };
     cancellation.cancel();
     let _ = ticker.await;
     let lock = state.supervisor.telemetry();
@@ -249,10 +300,11 @@ async fn run_supervisord_inner(
 }
 
 #[cfg(not(unix))]
-async fn run_supervisord_inner(
+async fn run_supervisord_configured(
     _fleet_root: HeptaFleetRoot,
     _cancellation: CancellationToken,
     _production_grant_verifier: Option<H7H89ProductionGrantVerifier>,
+    _fleet_config: Option<crate::FleetProductConfig>,
 ) -> Result<(), SupervisorError> {
     Err(std::io::Error::new(
         ErrorKind::Unsupported,
@@ -265,7 +317,7 @@ async fn run_supervisord_inner(
 struct SupervisordServer {
     listener: UnixListener,
     socket_path: PathBuf,
-    state: Arc<DaemonState<UnixProcessDriver>>,
+    state: Arc<DaemonState<DaemonProcessDriver>>,
     cancellation: CancellationToken,
     connections: Arc<Semaphore>,
 }
@@ -274,7 +326,7 @@ struct SupervisordServer {
 impl SupervisordServer {
     async fn bind(
         socket_path: PathBuf,
-        state: Arc<DaemonState<UnixProcessDriver>>,
+        state: Arc<DaemonState<DaemonProcessDriver>>,
         cancellation: CancellationToken,
     ) -> Result<Self, SupervisorError> {
         prepare_socket(&socket_path).await?;
@@ -325,7 +377,7 @@ impl Drop for SupervisordServer {
 #[cfg(unix)]
 async fn serve_connection(
     stream: UnixStream,
-    state: Arc<DaemonState<UnixProcessDriver>>,
+    state: Arc<DaemonState<DaemonProcessDriver>>,
 ) -> Result<(), SupervisorError> {
     codex_uds::ensure_current_user_peer(&stream)?;
     let (reader, mut writer) = tokio::io::split(stream);
@@ -1378,6 +1430,10 @@ fn set_lock_owner_only(path: &Path) -> Result<(), SupervisorError> {
     std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600))?;
     Ok(())
 }
+
+#[cfg(all(test, unix))]
+#[path = "daemon_fleet_tests.rs"]
+mod fleet_tests;
 
 #[cfg(test)]
 mod tests {
