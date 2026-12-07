@@ -56,11 +56,29 @@ mod operator_parent_selection;
 mod operator_training_continuation;
 
 #[cfg(unix)]
+#[path = "../operator_continuation_cli.rs"]
+mod operator_continuation_cli;
+
+#[cfg(unix)]
+#[path = "../operator_continued_publication.rs"]
+mod operator_continued_publication;
+
+#[cfg(unix)]
+#[path = "../operator_continued_parent.rs"]
+mod operator_continued_parent;
+
+#[cfg(unix)]
 #[tokio::main(flavor = "multi_thread", worker_threads = 2)]
 async fn main() -> std::process::ExitCode {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
     let result = if args.len() == 2 && args[0] == "--config" {
         operator_runtime::execute(std::path::Path::new(&args[1])).await
+    } else if args.len() == 2 && args[0] == "--continue-current-cell" {
+        operator_continuation_cli::train(std::path::Path::new(&args[1])).await
+    } else if args.len() == 2 && args[0] == "--publish-continued-artifact" {
+        operator_continuation_cli::artifact(std::path::Path::new(&args[1]), /*publish*/ true).await
+    } else if args.len() == 2 && args[0] == "--read-continued-parent" {
+        operator_continuation_cli::artifact(std::path::Path::new(&args[1]), /*publish*/ false).await
     } else if args.len() == 2 && args[0] == "--publish-completed-artifact" {
         operator_artifact_cli::execute(std::path::Path::new(&args[1]), /*publish*/ true).await
     } else if args.len() == 2 && args[0] == "--read-current-parent" {
@@ -75,7 +93,7 @@ async fn main() -> std::process::ExitCode {
         operator_runtime::validate(std::path::Path::new(&args[1]))
     } else {
         eprintln!(
-            "usage: hepta-operator-self-imitation --config ABS_PRIVATE_JSON | --validate-config ABS_PRIVATE_JSON | --inspect ABS_ORIGINAL_RUN_ROOT | --predict-candidate ABS_PRIVATE_PREDICTION_JSON | --verify-current-source ABS_PRIVATE_RESTORE_JSON | --publish-completed-artifact ABS_PRIVATE_PUBLICATION_JSON | --read-current-parent ABS_PRIVATE_PARENT_JSON"
+            "usage: hepta-operator-self-imitation --config ABS_PRIVATE_JSON | --validate-config ABS_PRIVATE_JSON | --inspect ABS_ORIGINAL_RUN_ROOT | --predict-candidate ABS_PRIVATE_PREDICTION_JSON | --verify-current-source ABS_PRIVATE_RESTORE_JSON | --publish-completed-artifact ABS_PRIVATE_PUBLICATION_JSON | --read-current-parent ABS_PRIVATE_PARENT_JSON | --continue-current-cell ABS_PRIVATE_CONTINUATION_JSON | --publish-continued-artifact ABS_PRIVATE_CONTINUED_PUBLICATION_JSON | --read-continued-parent ABS_PRIVATE_CONTINUED_PARENT_JSON"
         );
         return std::process::ExitCode::FAILURE;
     };
