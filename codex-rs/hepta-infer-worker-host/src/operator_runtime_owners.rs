@@ -118,10 +118,10 @@ pub(crate) fn operator_clock(
         "operator-clock:{}",
         Digest32::of_bytes(config.run_id.as_bytes())
     );
-    let floor = Arc::new(FileAuthorityFrontierStoreV1::create(
+    let floor = Arc::new(FileAuthorityFrontierStoreV1::create_clock(
         custody.child("clock-floor")?.descriptor()?,
         owner.clone(),
-        0_u64,
+        /*initial*/ 0_u64,
     )?);
     Ok(Arc::new(HostAnchoredAuthorityClockV1::from_host(
         owner,

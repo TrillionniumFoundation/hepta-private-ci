@@ -31,6 +31,10 @@ const DOMAIN: &[u8] = b"hepta.authority-frontier-file.frame.v1\0";
 const MAX_FRAME: usize = 16 * 1024;
 const MAX_FILE: usize = 16 * 1024 * 1024;
 
+#[path = "authority_frontier_clock_bytes.rs"]
+mod clock_bytes;
+use clock_bytes::HistoryRevalidation;
+
 /// One exclusive, bounded frontier history. F is the authority's complete
 /// frontier value, not a lease, permission, clock, or source of new authority.
 /// A failed persistence operation fences this instance; recovery reopens the
@@ -47,6 +51,8 @@ struct Store<F> {
     file: File,
     identity: (u64, u64),
     snapshot: Snapshot<F>,
+    // Enabled only by the u64-specific constructors, never generic F.
+    clock_bytes: Option<Vec<u8>>,
     poisoned: bool,
 }
 
@@ -76,8 +82,11 @@ impl<F: Serialize + DeserializeOwned + Clone + Eq + Send> FileAuthorityFrontierS
     pub fn validate_record_capacity(owner_id: &str, value: &F) -> Result<(), E> {
         validate_owner(owner_id)?;
         let record = Record {
-            schema_version: 1, owner_id: owner_id.to_owned(), sequence: u64::MAX,
-            previous: [u8::MAX; 32], value,
+            schema_version: 1,
+            owner_id: owner_id.to_owned(),
+            sequence: u64::MAX,
+            previous: [u8::MAX; 32],
+            value,
         };
         encode_frame(&record)?;
         Ok(())
@@ -87,6 +96,20 @@ impl<F: Serialize + DeserializeOwned + Clone + Eq + Send> FileAuthorityFrontierS
     /// The trusted host supplies the genuine initial frontier for a new scope.
     /// Existing files, including empty or incomplete ones, are never replaced.
     pub fn create(directory: File, owner_id: String, initial: F) -> Result<Self, E> {
+        Self::create_revalidated(
+            directory,
+            owner_id,
+            initial,
+            HistoryRevalidation::FullRecords,
+        )
+    }
+
+    fn create_revalidated(
+        directory: File,
+        owner_id: String,
+        initial: F,
+        revalidation: HistoryRevalidation,
+    ) -> Result<Self, E> {
         validate_owner(&owner_id)?;
         check_directory(&directory)?;
         let record = Record {
@@ -135,6 +158,10 @@ impl<F: Serialize + DeserializeOwned + Clone + Eq + Send> FileAuthorityFrontierS
                     digest,
                     bytes,
                 },
+                clock_bytes: match revalidation {
+                    HistoryRevalidation::FullRecords => None,
+                    HistoryRevalidation::ClockBytes => Some([MAGIC.as_slice(), &frame].concat()),
+                },
                 poisoned: false,
             }),
         })
@@ -143,6 +170,14 @@ impl<F: Serialize + DeserializeOwned + Clone + Eq + Send> FileAuthorityFrontierS
     /// Reopen the exact existing frontier. Absence is an error, never genesis.
     /// No acknowledged tail is truncated, repaired, or replaced on this path.
     pub fn open(directory: File, owner_id: String) -> Result<Self, E> {
+        Self::open_revalidated(directory, owner_id, HistoryRevalidation::FullRecords)
+    }
+
+    fn open_revalidated(
+        directory: File,
+        owner_id: String,
+        revalidation: HistoryRevalidation,
+    ) -> Result<Self, E> {
         validate_owner(&owner_id)?;
         check_directory(&directory)?;
         let mut file: File = rustix::fs::openat(
@@ -158,7 +193,8 @@ impl<F: Serialize + DeserializeOwned + Clone + Eq + Send> FileAuthorityFrontierS
         let identity = (metadata.dev(), metadata.ino());
         let bytes = usize::try_from(metadata.len()).map_err(|_| E::Invalid)?;
         check_file(&directory, &file, identity, bytes)?;
-        let snapshot = read_snapshot(&mut file, &owner_id)?;
+        let history = read_history(&mut file)?;
+        let snapshot = read_snapshot(&history, &owner_id)?;
         check_file(&directory, &file, identity, snapshot.bytes)?;
         // A complete tail may have been written before a failed or missing
         // prior sync acknowledgement. Establish durability before any load or
@@ -173,6 +209,10 @@ impl<F: Serialize + DeserializeOwned + Clone + Eq + Send> FileAuthorityFrontierS
                 file,
                 identity,
                 snapshot,
+                clock_bytes: match revalidation {
+                    HistoryRevalidation::FullRecords => None,
+                    HistoryRevalidation::ClockBytes => Some(history),
+                },
                 poisoned: false,
             }),
         })
@@ -223,6 +263,12 @@ impl<F: Serialize + DeserializeOwned + Clone + Eq + Send> AuthorityFrontierStore
         // The caller's local authority must not commit until this CAS returns.
         // Any ambiguous write/sync leaves this original instance unavailable.
         store.poisoned = true;
+        if let Some(history) = &mut store.clock_bytes {
+            // Reserve before any write; acknowledged bytes advance only below.
+            history
+                .try_reserve_exact(frame.len())
+                .map_err(|_| E::Unavailable)?;
+        }
         store
             .file
             .seek(SeekFrom::End(0))
@@ -231,6 +277,9 @@ impl<F: Serialize + DeserializeOwned + Clone + Eq + Send> AuthorityFrontierStore
         store.file.sync_all().map_err(|_| E::Unavailable)?;
         store.directory.sync_all().map_err(|_| E::Unavailable)?;
         check_file(&store.directory, &store.file, store.identity, bytes)?;
+        if let Some(history) = &mut store.clock_bytes {
+            history.extend_from_slice(&frame);
+        }
         store.snapshot = Snapshot {
             value: next.clone(),
             sequence,
@@ -256,7 +305,14 @@ impl<F: DeserializeOwned + Eq> Store<F> {
         )?;
         // Detect in-place damage as well as replacement/truncation. Cost is
         // bounded by MAX_FILE and is outside any numerical training budget.
-        if read_snapshot(&mut self.file, owner_id)? != self.snapshot {
+        let history = read_history(&mut self.file)?;
+        if let Some(verified) = &self.clock_bytes {
+            if &history != verified {
+                // Preserve parser error priority using this very same read.
+                read_snapshot::<F>(&history, owner_id)?;
+                return Err(E::Unavailable);
+            }
+        } else if read_snapshot(&history, owner_id)? != self.snapshot {
             return Err(E::Unavailable);
         }
         check_file(
@@ -348,7 +404,7 @@ fn encode_frame<F: Serialize>(record: &Record<F>) -> Result<(Vec<u8>, [u8; 32]),
     Ok((frame, digest))
 }
 
-fn read_snapshot<F: DeserializeOwned>(file: &mut File, owner_id: &str) -> Result<Snapshot<F>, E> {
+fn read_history(file: &mut File) -> Result<Vec<u8>, E> {
     file.seek(SeekFrom::Start(0)).map_err(|_| E::Unavailable)?;
     let mut bytes = Vec::new();
     file.take((MAX_FILE + 1) as u64)
@@ -357,6 +413,10 @@ fn read_snapshot<F: DeserializeOwned>(file: &mut File, owner_id: &str) -> Result
     if bytes.len() > MAX_FILE || !bytes.starts_with(MAGIC) {
         return Err(E::Invalid);
     }
+    Ok(bytes)
+}
+
+fn read_snapshot<F: DeserializeOwned>(bytes: &[u8], owner_id: &str) -> Result<Snapshot<F>, E> {
     let mut offset = MAGIC.len();
     let mut expected_sequence = 0;
     let mut previous = [0; 32];
@@ -409,3 +469,7 @@ fn read_snapshot<F: DeserializeOwned>(file: &mut File, owner_id: &str) -> Result
 #[cfg(test)]
 #[path = "authority_frontier_file_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "authority_frontier_clock_bytes_tests.rs"]
+mod clock_bytes_tests;
