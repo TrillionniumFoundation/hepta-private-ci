@@ -339,6 +339,56 @@ impl OperatorArtifactOwnerV1 {
         self.check()
     }
 
+    /// Explicit new publication only. Cold reads never load or use this key.
+    pub(crate) fn retained_publisher_key(&self, now: u64) -> OperatorResult<SigningKey> {
+        self.check()?;
+        if self.frontier.phase != "ready" || !self.owner.status(now).ready {
+            return Err("original writer is not currently ready".into());
+        }
+        let mut bytes = self.custody.read_file("writer-key.bytes", 32)?;
+        let mut seed: [u8; 32] = bytes
+            .as_slice()
+            .try_into()
+            .map_err(|_| "original writer key length differs")?;
+        let key = SigningKey::from_bytes(&seed);
+        seed.fill(0);
+        bytes.fill(0);
+        if key.verifying_key().to_bytes() != self.authority.verifying_key {
+            return Err("original writer key differs from retained public authority".into());
+        }
+        self.check()?;
+        Ok(key)
+    }
+
+    /// Retain the actual successor ACK's head, without renewing original authority.
+    pub(crate) fn acknowledge_successor(
+        &mut self,
+        head: &SignedCurrentArtifactHeadV1,
+        now: u64,
+    ) -> OperatorResult<()> {
+        self.check()?;
+        let previous = self
+            .frontier
+            .current_head
+            .as_ref()
+            .ok_or("missing original acknowledged head")?;
+        if self.frontier.phase != "ready"
+            || previous.generation.checked_add(1) != Some(head.witness.generation.get())
+            || previous.head.parse::<Digest32>()? != head.witness.predecessor_head_digest
+            || head.witness.expires_at != self.authority.expires_at
+            || self.owner.current_registry_view(now)?.receipt().head_digest
+                != head.witness.head_digest
+        {
+            return Err("successor acknowledgement differs from original retained frontier".into());
+        }
+        let mut next = self.frontier.clone();
+        next.current_head = Some(HeadRecordV1::encode(head));
+        self.floor
+            .compare_and_set(&self.floor_owner, &self.frontier, &next)?;
+        self.frontier = next;
+        self.check()
+    }
+
     pub(crate) fn files(
         &self,
         artifact_id: &StableId,
