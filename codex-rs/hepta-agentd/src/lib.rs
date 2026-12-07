@@ -75,6 +75,7 @@ mod predecision_input;
 mod production_writer_host;
 mod prompt_runtime;
 mod qualification_writer;
+mod registered_software_result;
 mod registered_software_action;
 mod reserved_terminal_source_binding;
 mod runtime;
@@ -456,3 +457,5 @@ pub use cognitive_current_cut_host::host_memory_recovery_binding_v1;
 
 pub use registered_software_action::PreparedRegisteredSoftwareActionV1;
 pub use registered_software_action::RegisteredSoftwareActionRequestV1;
+
+pub use registered_software_result::RegisteredSoftwareActionObservationV1;

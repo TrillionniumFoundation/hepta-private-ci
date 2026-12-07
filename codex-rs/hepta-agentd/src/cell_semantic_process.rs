@@ -385,7 +385,7 @@ impl SoftwarePredictionProcessV1 {
     }
 }
 
-fn private_new(path: &Path) -> std::io::Result<File> {
+pub(crate) fn private_new(path: &Path) -> std::io::Result<File> {
     use std::os::unix::fs::OpenOptionsExt;
     OpenOptions::new()
         .write(true)
@@ -395,13 +395,13 @@ fn private_new(path: &Path) -> std::io::Result<File> {
         .open(path)
 }
 
-fn write_new(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+pub(crate) fn write_new(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
     let mut file = private_new(path)?;
     file.write_all(bytes)?;
     file.sync_all()
 }
 
-fn read_bounded(path: &Path, maximum: u64) -> SemanticPredictionResultV1<Vec<u8>> {
+pub(crate) fn read_bounded(path: &Path, maximum: u64) -> SemanticPredictionResultV1<Vec<u8>> {
     let metadata = std::fs::symlink_metadata(path)?;
     if !metadata.file_type().is_file() || metadata.len() > maximum {
         return Err("bounded regular source file required".into());
@@ -416,7 +416,11 @@ fn read_bounded(path: &Path, maximum: u64) -> SemanticPredictionResultV1<Vec<u8>
     Ok(bytes)
 }
 
-fn read_pinned(path: &Path, digest: Digest32, maximum: u64) -> SemanticPredictionResultV1<Vec<u8>> {
+pub(crate) fn read_pinned(
+    path: &Path,
+    digest: Digest32,
+    maximum: u64,
+) -> SemanticPredictionResultV1<Vec<u8>> {
     let bytes = read_bounded(path, maximum)?;
     if Digest32::of_bytes(&bytes) != digest {
         return Err("current source file differs from its exact pin".into());
