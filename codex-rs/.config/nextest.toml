@@ -131,3 +131,10 @@ filter = 'package(=codex-hepta-agentd) & binary(=cell_head_gen4_source_authority
 test-group = "hepta_durable_capacity"
 slow-timeout = { period = "30s", terminate-after = 6 }
 retries = 0
+
+# Explicit ABBA clock validation comparison keeps the original owner deadlines.
+[[profile.default.overrides]]
+filter = 'package(=codex-hepta-agentd) & binary(=cell_head_gen4_revalidation_costs)'
+test-group = "hepta_durable_capacity"
+slow-timeout = { period = "30s", terminate-after = 6 }
+retries = 0
