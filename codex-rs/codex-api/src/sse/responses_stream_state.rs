@@ -1,9 +1,14 @@
 //! Execute opaque SSE payload effects selected by the lifecycle owner.
 
 use super::ResponsesStreamEvent;
+use super::hia_stream_state::Action;
+use super::hia_stream_state::Evidence;
+use super::hia_stream_state::Observation;
+use super::hia_stream_state::State;
+use super::hia_stream_state::transition;
 use super::process_responses_event_with_diagnostics;
-use super::hia_stream_state::{Action, Evidence, Observation, State, transition};
-use crate::common::{ResponseEvent, SafetyBufferingTreatment};
+use crate::common::ResponseEvent;
+use crate::common::SafetyBufferingTreatment;
 use crate::error::ApiError;
 use crate::telemetry::SseTelemetry;
 use codex_client::ByteStream;
@@ -12,8 +17,10 @@ use futures::StreamExt;
 use std::sync::Arc;
 use std::time::Duration;
 use tokio::sync::mpsc;
-use tokio::time::{Instant, timeout};
-use tracing::{debug, trace};
+use tokio::time::Instant;
+use tokio::time::timeout;
+use tracing::debug;
+use tracing::trace;
 
 #[derive(Default)]
 struct Machine {
@@ -30,15 +37,26 @@ fn invalid(message: &'static str) -> ApiError {
 
 impl Machine {
     fn step(&mut self, observation: Observation, input: bool) -> Result<Action, ApiError> {
-        let reply = transition(self.state, observation, Evidence {
-            saved_error: self.saved_error.is_some(),
-            input,
-            pending_send: self.pending_send.is_some(),
-        }).map_err(invalid)?;
-        if matches!(reply.action, Action::SendTransportError | Action::SendSavedError
-            | Action::SendMissingCompleted | Action::SendIdleTimeout | Action::SendMetadata
-            | Action::SendEvent | Action::SendCompleted)
-            && self.pending_send.replace(()).is_some()
+        let reply = transition(
+            self.state,
+            observation,
+            Evidence {
+                saved_error: self.saved_error.is_some(),
+                input,
+                pending_send: self.pending_send.is_some(),
+            },
+        )
+        .map_err(invalid)?;
+        if matches!(
+            reply.action,
+            Action::SendTransportError
+                | Action::SendSavedError
+                | Action::SendMissingCompleted
+                | Action::SendIdleTimeout
+                | Action::SendMetadata
+                | Action::SendEvent
+                | Action::SendCompleted
+        ) && self.pending_send.replace(()).is_some()
         {
             return Err(invalid("response stream has an unacknowledged send"));
         }
@@ -51,16 +69,17 @@ impl Machine {
         sender: &mpsc::Sender<Result<ResponseEvent, ApiError>>,
         payload: Option<Result<ResponseEvent, ApiError>>,
     ) -> Result<Action, ApiError> {
-        self.pending_send.as_ref()
+        self.pending_send
+            .as_ref()
             .ok_or_else(|| invalid("response stream send has no native command ticket"))?;
-        let payload = payload
-            .ok_or_else(|| invalid("response stream send has no payload"))?;
+        let payload = payload.ok_or_else(|| invalid("response stream send has no payload"))?;
         let observation = match sender.send(payload).await {
             Ok(()) => Observation::SendSucceeded,
             Err(_) => Observation::SendFailed,
         };
         let action = self.step(observation, /*input*/ false)?;
-        self.pending_send.take()
+        self.pending_send
+            .take()
             .ok_or_else(|| invalid("response stream acknowledgement has no send ticket"))?;
         if action == Action::Stop {
             self.saved_error = None;
@@ -75,12 +94,16 @@ impl Machine {
     ) -> Result<bool, ApiError> {
         let payload = Some(Ok(event));
         if self.step(Observation::SendMetadata, payload.is_some())? != Action::SendMetadata {
-            return Err(invalid("response stream metadata command has no matching payload"));
+            return Err(invalid(
+                "response stream metadata command has no matching payload",
+            ));
         }
         match self.send(sender, payload).await? {
             Action::ResumeFrame => Ok(true),
             Action::Stop => Ok(false),
-            _ => Err(invalid("response stream metadata acknowledgement has an invalid command")),
+            _ => Err(invalid(
+                "response stream metadata acknowledgement has an invalid command",
+            )),
         }
     }
 
@@ -120,25 +143,38 @@ pub(super) async fn run(
                     debug!("SSE Error: {e:#}");
                     e.to_string()
                 };
-                (Observation::PollTransportError, None, Some(ApiError::Stream(message)))
+                (
+                    Observation::PollTransportError,
+                    None,
+                    Some(ApiError::Stream(message)),
+                )
             }
             Ok(None) => (Observation::PollEof, None, None),
             Err(_) => (Observation::PollTimeout, None, None),
         };
         let action = machine.step(observation, frame.is_some() || transport_error.is_some())?;
         let sse = if action == Action::ProcessFrame {
-            frame.take().ok_or_else(|| invalid("response stream frame command has no payload"))?
+            frame
+                .take()
+                .ok_or_else(|| invalid("response stream frame command has no payload"))?
         } else {
             let error = match action {
-                Action::SendTransportError => transport_error.take()
-                    .ok_or_else(|| invalid("response stream transport error command has no payload"))?,
-                Action::SendSavedError => machine.saved_error.take()
+                Action::SendTransportError => transport_error.take().ok_or_else(|| {
+                    invalid("response stream transport error command has no payload")
+                })?,
+                Action::SendSavedError => machine
+                    .saved_error
+                    .take()
                     .ok_or_else(|| invalid("response stream saved error command has no payload"))?,
                 Action::SendMissingCompleted => {
                     ApiError::Stream("stream closed before response.completed".into())
                 }
                 Action::SendIdleTimeout => ApiError::Stream("idle timeout waiting for SSE".into()),
-                _ => return Err(invalid("response stream poll command has an invalid payload domain")),
+                _ => {
+                    return Err(invalid(
+                        "response stream poll command has an invalid payload domain",
+                    ));
+                }
             };
             // Every terminal send command discards the previous error slot.
             // Taking the saved error above preserves its original payload.
@@ -178,23 +214,32 @@ pub(super) async fn run(
         if let Some(model) = event.response_model()
             && last_server_model.as_deref() != Some(model.as_str())
         {
-            if !machine.metadata(tx_event, ResponseEvent::ServerModel(model.clone())).await? {
+            if !machine
+                .metadata(tx_event, ResponseEvent::ServerModel(model.clone()))
+                .await?
+            {
                 return Ok(());
             }
             last_server_model = Some(model);
         }
         if let Some(verifications) = model_verifications
-            && !machine.metadata(tx_event, ResponseEvent::ModelVerifications(verifications)).await?
+            && !machine
+                .metadata(tx_event, ResponseEvent::ModelVerifications(verifications))
+                .await?
         {
             return Ok(());
         }
         if let Some(metadata) = turn_moderation_metadata
-            && !machine.metadata(tx_event, ResponseEvent::TurnModerationMetadata(metadata)).await?
+            && !machine
+                .metadata(tx_event, ResponseEvent::TurnModerationMetadata(metadata))
+                .await?
         {
             return Ok(());
         }
         if let Some(buffering) = safety_buffering
-            && !machine.metadata(tx_event, ResponseEvent::SafetyBuffering(buffering)).await?
+            && !machine
+                .metadata(tx_event, ResponseEvent::SafetyBuffering(buffering))
+                .await?
         {
             return Ok(());
         }
@@ -210,22 +255,37 @@ pub(super) async fn run(
                 match machine.step(observation, payload.is_some())? {
                     Action::SendEvent => {}
                     Action::SendCompleted => machine.saved_error = None,
-                    _ => return Err(invalid("response stream event command has no matching payload")),
+                    _ => {
+                        return Err(invalid(
+                            "response stream event command has no matching payload",
+                        ));
+                    }
                 }
                 match machine.send(tx_event, payload).await? {
                     Action::PollNext => {}
                     Action::Stop => return Ok(()),
-                    _ => return Err(invalid("response stream event acknowledgement has an invalid command")),
+                    _ => {
+                        return Err(invalid(
+                            "response stream event acknowledgement has an invalid command",
+                        ));
+                    }
                 }
             }
             Ok(None) => machine.skip()?,
             Err(error) => {
                 let mut payload = Some(error.into_api_error());
-                if machine.step(Observation::SaveError, payload.is_some())? != Action::StoreLatestError {
-                    return Err(invalid("response stream error command has no matching payload"));
+                if machine.step(Observation::SaveError, payload.is_some())?
+                    != Action::StoreLatestError
+                {
+                    return Err(invalid(
+                        "response stream error command has no matching payload",
+                    ));
                 }
-                machine.saved_error = Some(payload.take()
-                    .ok_or_else(|| invalid("response stream error store has no payload"))?);
+                machine.saved_error = Some(
+                    payload
+                        .take()
+                        .ok_or_else(|| invalid("response stream error store has no payload"))?,
+                );
             }
         }
     }

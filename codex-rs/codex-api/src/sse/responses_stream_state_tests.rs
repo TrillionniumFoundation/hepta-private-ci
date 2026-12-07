@@ -89,10 +89,7 @@ fn completion() -> Observed {
 
 // Every underlying poll is observable, including EOF and Pending. A terminal
 // fixture panics on any subsequent poll, even if the extra poll yields no bytes.
-fn input(
-    chunks: Vec<Result<Bytes, TransportError>>,
-    tail: Tail,
-) -> (ByteStream, Arc<AtomicUsize>) {
+fn input(chunks: Vec<Result<Bytes, TransportError>>, tail: Tail) -> (ByteStream, Arc<AtomicUsize>) {
     let mut chunks = chunks.into_iter();
     let polls = Arc::new(AtomicUsize::new(0));
     let observed_polls = Arc::clone(&polls);
@@ -194,11 +191,9 @@ async fn malformed_completion_replaces_an_older_error_at_eof() {
         Tail::Eof,
     );
     let output = drain(bytes).await;
-    assert!(
-        matches!(&output[..], [Observed::Error(message)]
+    assert!(matches!(&output[..], [Observed::Error(message)]
             if message.starts_with("stream error: failed to parse ResponseCompleted: ")
-                && message.contains("missing field"))
-    );
+                && message.contains("missing field")));
 }
 
 #[tokio::test]

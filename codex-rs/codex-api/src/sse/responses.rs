@@ -622,7 +622,9 @@ async fn process_sse_with_treatment(
         telemetry,
         safety_buffering_treatment,
         redact_provider_diagnostics,
-    ).await {
+    )
+    .await
+    {
         let _ = tx_event.send(Err(error)).await;
     }
 }

@@ -88,20 +88,28 @@ pub(super) fn transition(
     );
     let input_required = matches!(
         observation,
-        O::PollFrame | O::PollTransportError | O::SaveError
-            | O::SendMetadata | O::SendEvent | O::SendCompleted
+        O::PollFrame
+            | O::PollTransportError
+            | O::SaveError
+            | O::SendMetadata
+            | O::SendEvent
+            | O::SendCompleted
     );
     if evidence.saved_error != state.retained_error
         || evidence.pending_send != awaiting
         || evidence.input != input_required
-        || (matches!(state.phase, P::AwaitCompletedSend | P::AwaitTerminalSend | P::Terminal)
-            && state.retained_error)
+        || (matches!(
+            state.phase,
+            P::AwaitCompletedSend | P::AwaitTerminalSend | P::Terminal
+        ) && state.retained_error)
     {
         return Err("response stream state contradicts its owned payloads");
     }
     let (action, phase, retained_error) = match (state.phase, observation) {
         (P::Poll, O::PollFrame) => (Action::ProcessFrame, P::Frame, state.retained_error),
-        (P::Poll, O::PollTransportError) => (Action::SendTransportError, P::AwaitTerminalSend, false),
+        (P::Poll, O::PollTransportError) => {
+            (Action::SendTransportError, P::AwaitTerminalSend, false)
+        }
         (P::Poll, O::PollEof) if state.retained_error => {
             (Action::SendSavedError, P::AwaitTerminalSend, false)
         }
@@ -109,9 +117,11 @@ pub(super) fn transition(
         (P::Poll, O::PollTimeout) => (Action::SendIdleTimeout, P::AwaitTerminalSend, false),
         (P::Frame, O::SkipFrame) => (Action::PollNext, P::Poll, state.retained_error),
         (P::Frame, O::SaveError) => (Action::StoreLatestError, P::Poll, true),
-        (P::Frame, O::SendMetadata) => {
-            (Action::SendMetadata, P::AwaitMetadataSend, state.retained_error)
-        }
+        (P::Frame, O::SendMetadata) => (
+            Action::SendMetadata,
+            P::AwaitMetadataSend,
+            state.retained_error,
+        ),
         (P::Frame, O::SendEvent) => (Action::SendEvent, P::AwaitEventSend, state.retained_error),
         (P::Frame, O::SendCompleted) => (Action::SendCompleted, P::AwaitCompletedSend, false),
         (P::AwaitMetadataSend, O::SendSucceeded) => {
@@ -119,11 +129,19 @@ pub(super) fn transition(
         }
         (P::AwaitEventSend, O::SendSucceeded) => (Action::PollNext, P::Poll, state.retained_error),
         (P::AwaitCompletedSend | P::AwaitTerminalSend, O::SendSucceeded)
-        | (P::AwaitMetadataSend | P::AwaitEventSend | P::AwaitCompletedSend | P::AwaitTerminalSend,
-            O::SendFailed) => (Action::Stop, P::Terminal, false),
+        | (
+            P::AwaitMetadataSend | P::AwaitEventSend | P::AwaitCompletedSend | P::AwaitTerminalSend,
+            O::SendFailed,
+        ) => (Action::Stop, P::Terminal, false),
         _ => return Err("response stream observation is outside its phase"),
     };
-    Ok(Reply { action, state: State { phase, retained_error } })
+    Ok(Reply {
+        action,
+        state: State {
+            phase,
+            retained_error,
+        },
+    })
 }
 
 #[cfg(feature = "hia-native")]
@@ -198,7 +216,8 @@ mod wire {
     }
 
     fn word(output: &[u8], offset: usize) -> Result<u64, &'static str> {
-        let bytes = output.get(offset..offset + 8)
+        let bytes = output
+            .get(offset..offset + 8)
             .ok_or("incomplete response stream state reply word")?;
         let mut value = [0_u8; 8];
         value.copy_from_slice(bytes);
@@ -218,11 +237,22 @@ mod wire {
         if output[..SOURCE_BYTES] != source[..] || word(output, /*offset*/ 88)? != 0 {
             return Err("native response stream state reply does not bind the whole request");
         }
-        let input_required = matches!(observation, Observation::PollFrame
-            | Observation::PollTransportError | Observation::SaveError
-            | Observation::SendMetadata | Observation::SendEvent | Observation::SendCompleted);
-        let awaiting = matches!(state.phase, Phase::AwaitMetadataSend | Phase::AwaitEventSend
-            | Phase::AwaitCompletedSend | Phase::AwaitTerminalSend);
+        let input_required = matches!(
+            observation,
+            Observation::PollFrame
+                | Observation::PollTransportError
+                | Observation::SaveError
+                | Observation::SendMetadata
+                | Observation::SendEvent
+                | Observation::SendCompleted
+        );
+        let awaiting = matches!(
+            state.phase,
+            Phase::AwaitMetadataSend
+                | Phase::AwaitEventSend
+                | Phase::AwaitCompletedSend
+                | Phase::AwaitTerminalSend
+        );
         let expected_evidence = u64::from(state.retained_error)
             | (u64::from(input_required) << 1)
             | (u64::from(awaiting) << 2);
@@ -234,8 +264,10 @@ mod wire {
             || word(source, /*offset*/ 40)? != 0
             || word(source, /*offset*/ 48)? != 0
             || word(source, /*offset*/ 56)? != 0
-            || (matches!(state.phase, Phase::AwaitCompletedSend | Phase::AwaitTerminalSend | Phase::Terminal)
-                && state.retained_error)
+            || (matches!(
+                state.phase,
+                Phase::AwaitCompletedSend | Phase::AwaitTerminalSend | Phase::Terminal
+            ) && state.retained_error)
         {
             return Err("native response stream request contradicts its ownership evidence");
         }
@@ -262,7 +294,10 @@ mod wire {
         let allowed = match (state.phase, observation) {
             (P::Poll, O::PollFrame) => action == Action::ProcessFrame,
             (P::Poll, O::PollTransportError) => action == Action::SendTransportError,
-            (P::Poll, O::PollEof) => matches!(action, Action::SendSavedError | Action::SendMissingCompleted),
+            (P::Poll, O::PollEof) => matches!(
+                action,
+                Action::SendSavedError | Action::SendMissingCompleted
+            ),
             (P::Poll, O::PollTimeout) => action == Action::SendIdleTimeout,
             (P::Frame, O::SkipFrame) => action == Action::PollNext,
             (P::Frame, O::SaveError) => action == Action::StoreLatestError,
@@ -272,12 +307,19 @@ mod wire {
             (P::AwaitMetadataSend, O::SendSucceeded) => action == Action::ResumeFrame,
             (P::AwaitEventSend, O::SendSucceeded) => action == Action::PollNext,
             (P::AwaitCompletedSend | P::AwaitTerminalSend, O::SendSucceeded)
-            | (P::AwaitMetadataSend | P::AwaitEventSend | P::AwaitCompletedSend | P::AwaitTerminalSend,
-                O::SendFailed) => action == Action::Stop,
+            | (
+                P::AwaitMetadataSend
+                | P::AwaitEventSend
+                | P::AwaitCompletedSend
+                | P::AwaitTerminalSend,
+                O::SendFailed,
+            ) => action == Action::Stop,
             _ => false,
         };
         if !allowed {
-            return Err("native response stream command is outside its observation and phase domain");
+            return Err(
+                "native response stream command is outside its observation and phase domain",
+            );
         }
         let phase = match word(output, /*offset*/ 72)? {
             0 => Phase::Poll,
@@ -298,10 +340,10 @@ mod wire {
         // observation or recomputing the HIA lifecycle decision.
         let expected = match action {
             Action::ProcessFrame | Action::ResumeFrame => (Phase::Frame, state.retained_error),
-            Action::SendTransportError | Action::SendSavedError
-            | Action::SendMissingCompleted | Action::SendIdleTimeout => {
-                (Phase::AwaitTerminalSend, false)
-            }
+            Action::SendTransportError
+            | Action::SendSavedError
+            | Action::SendMissingCompleted
+            | Action::SendIdleTimeout => (Phase::AwaitTerminalSend, false),
             Action::PollNext => (Phase::Poll, state.retained_error),
             Action::StoreLatestError => (Phase::Poll, true),
             Action::SendMetadata => (Phase::AwaitMetadataSend, state.retained_error),
@@ -315,7 +357,13 @@ mod wire {
         {
             return Err("native response stream command contradicts its result domain");
         }
-        Ok(Reply { action, state: State { phase, retained_error } })
+        Ok(Reply {
+            action,
+            state: State {
+                phase,
+                retained_error,
+            },
+        })
     }
 }
 
