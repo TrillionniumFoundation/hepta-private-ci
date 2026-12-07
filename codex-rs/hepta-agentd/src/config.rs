@@ -99,6 +99,7 @@ pub struct AgentdConfig {
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
         Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
+    registered_software: Option<std::sync::Arc<crate::RegisteredSoftwareExecutionHostV1>>,
 }
 
 impl AgentdConfig {
@@ -226,6 +227,7 @@ impl AgentdConfig {
             intuition_policy_host: None,
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
+            registered_software: None,
         })
     }
 
@@ -595,6 +597,27 @@ impl AgentdConfig {
         &self,
     ) -> Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>> {
         self.intelligence_invocation_provider.clone()
+    }
+
+    /// Explicit host opt-in to the distinct registered pure-program effect.
+    /// The ordinary default, Read action, and readiness evidence grant none.
+    pub fn with_registered_software_execution(
+        mut self,
+        host: std::sync::Arc<crate::RegisteredSoftwareExecutionHostV1>,
+    ) -> Result<Self, AgentdError> {
+        if self.registered_software.is_some() {
+            return Err(AgentdError::Invalid(
+                "registered software host already configured".into(),
+            ));
+        }
+        self.registered_software = Some(host);
+        Ok(self)
+    }
+
+    pub(crate) fn registered_software_execution(
+        &self,
+    ) -> Option<std::sync::Arc<crate::RegisteredSoftwareExecutionHostV1>> {
+        self.registered_software.clone()
     }
 
     /// Opt in to bounded observation of authenticated objective publications.

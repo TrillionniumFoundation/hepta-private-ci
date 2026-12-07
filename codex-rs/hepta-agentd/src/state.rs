@@ -29,12 +29,16 @@ use crate::RuntimeComposition;
 
 #[path = "state_control.rs"]
 mod control;
+#[path = "registered_software_runtime.rs"]
+mod registered_software;
 
 pub(crate) struct AgentdState {
     pub(crate) intelligence_product:
         std::sync::OnceLock<Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     pub(crate) intelligence_invocation:
         std::sync::OnceLock<Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
+    pub(crate) registered_software:
+        std::sync::OnceLock<Arc<crate::RegisteredSoftwareExecutionHostV1>>,
     pub(crate) cognitive_ranker: std::sync::OnceLock<Arc<crate::PinnedCognitiveRanker>>,
     pub(crate) cognitive_retrieval_context:
         std::sync::OnceLock<Arc<dyn crate::CurrentMemoryRetrievalContext>>,
@@ -197,6 +201,7 @@ impl AgentdState {
             authbus: std::sync::OnceLock::new(),
             intelligence_product: std::sync::OnceLock::new(),
             intelligence_invocation: std::sync::OnceLock::new(),
+            registered_software: std::sync::OnceLock::new(),
             evidence: std::sync::OnceLock::new(),
             automation_effect: std::sync::OnceLock::new(),
             objective_runtime: std::sync::OnceLock::new(),
@@ -710,6 +715,7 @@ impl AgentdState {
         };
         let intuition_request = inputs.intuition_request.clone();
         let semantic_source = semantic_prediction
+            .as_ref()
             .map(|prediction| prediction.bind_source(&intuition_request))
             .transpose()
             .map_err(|error| AgentdError::Invalid(error.to_string()))?;
@@ -810,11 +816,26 @@ impl AgentdState {
                 }
             }
         })();
-        crate::intuition_policy_service::finish_canonical_admission(
+        let admission = crate::intuition_policy_service::finish_canonical_admission(
             admission,
             authenticated_intuition,
-        )
-        .map(Some)
+        )?;
+        if admission.disposition() == "canonical_ready" && self.registered_software.get().is_some()
+        {
+            self.execute_registered_software(record, semantic_prediction, &admission)
+                .await
+                .map_err(|source| match admission.policy_receipt().cloned() {
+                    Some(receipt) => {
+                        crate::AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
+                            receipt,
+                            source: Box::new(source),
+                        }
+                        .into()
+                    }
+                    None => source,
+                })?;
+        }
+        Ok(Some(admission))
     }
 
     /// Revalidate a durable run-start record against the current owner trust,
@@ -853,7 +874,10 @@ impl AgentdState {
             .map_err(run_error)
     }
 
-    pub(crate) fn require_current_run_start(&self, record: &RunStartRecordV1) -> Result<u64, AgentdError> {
+    pub(crate) fn require_current_run_start(
+        &self,
+        record: &RunStartRecordV1,
+    ) -> Result<u64, AgentdError> {
         crate::authbus_ingress::require_ready(self)?;
         let now_ms = crate::authbus_ingress::now_ms()?;
         let current_generation = self

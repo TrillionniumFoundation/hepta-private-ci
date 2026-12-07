@@ -203,6 +203,21 @@ impl AgentdCellLearningObservationOwnerV1 {
         Ok(value)
     }
 
+    /// Borrowed by the explicitly attached effect owner after canonical
+    /// admission. This is the same bounded handoff, not another source ledger.
+    pub(crate) fn get(
+        &self,
+        run_id: &StableId,
+    ) -> Result<Option<AgentdCellLearningObservationV1>, AgentdError> {
+        Ok(self
+            .state
+            .lock()
+            .map_err(|_| invalid("owner poisoned"))?
+            .rows
+            .get(run_id)
+            .cloned())
+    }
+
     // Sole product caller is start_canonical_intelligence, carrying the actual
     // capture result across the runner and policy commit. No public constructor.
     pub(crate) fn observe(

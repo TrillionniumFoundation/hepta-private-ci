@@ -38,7 +38,7 @@ impl SoftwarePredictionObservationV1 {
     }
 
     pub(crate) fn bind_source(
-        self,
+        &self,
         request: &CalibratedDecisionRequestV1,
     ) -> SemanticPredictionResultV1<ObservedSemanticSourceV1> {
         self.require_policy_input(request)?;

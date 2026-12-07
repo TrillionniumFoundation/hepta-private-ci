@@ -75,10 +75,10 @@ mod predecision_input;
 mod production_writer_host;
 mod prompt_runtime;
 mod qualification_writer;
+mod registered_software_action;
 mod registered_software_outcome;
 mod registered_software_process;
 mod registered_software_result;
-mod registered_software_action;
 mod reserved_terminal_source_binding;
 mod runtime;
 mod runtime_tasks;
@@ -403,6 +403,18 @@ pub use prompt_runtime::AgentdPromptPipelineOwner;
 pub use prompt_runtime::AgentdPromptRuntimeError;
 pub use prompt_runtime::AgentdPromptRuntimeOwner;
 pub use prompt_runtime::PromptRuntimeStageDisposition;
+pub use registered_software_action::PreparedRegisteredSoftwareActionV1;
+pub use registered_software_action::RegisteredSoftwareActionRequestV1;
+pub use registered_software_action::RegisteredSoftwareExecutionHostV1;
+pub use registered_software_outcome::RegisteredSoftwareObserverV1;
+pub use registered_software_outcome::RegisteredSoftwareOutcomeAcknowledgedErrorV1;
+pub use registered_software_outcome::RegisteredSoftwareOutcomeOwnerV1;
+pub use registered_software_outcome::RegisteredSoftwareOutcomeReceiptV1;
+pub use registered_software_outcome::RegisteredSoftwareOutcomeSignaturesV1;
+pub use registered_software_outcome::RegisteredSoftwareOutcomeSigningV1;
+pub use registered_software_process::RegisteredSoftwareProcessConfigV1;
+pub use registered_software_process::RegisteredSoftwareProcessV1;
+pub use registered_software_result::RegisteredSoftwareActionObservationV1;
 pub use runtime::run;
 pub use runtime_tasks::RuntimeTaskFailure;
 pub use runtime_tasks::RuntimeTasks;
@@ -456,18 +468,3 @@ pub use cognitive_current_cut_host::MemoryCurrentCutFrontierV1;
 pub use cognitive_current_cut_host::RegistryMemoryAuthorityV1;
 #[cfg(unix)]
 pub use cognitive_current_cut_host::host_memory_recovery_binding_v1;
-
-pub use registered_software_action::PreparedRegisteredSoftwareActionV1;
-pub use registered_software_action::RegisteredSoftwareActionRequestV1;
-
-pub use registered_software_result::RegisteredSoftwareActionObservationV1;
-
-pub use registered_software_process::RegisteredSoftwareProcessConfigV1;
-pub use registered_software_process::RegisteredSoftwareProcessV1;
-
-pub use registered_software_outcome::RegisteredSoftwareObserverV1;
-pub use registered_software_outcome::RegisteredSoftwareOutcomeAcknowledgedErrorV1;
-pub use registered_software_outcome::RegisteredSoftwareOutcomeOwnerV1;
-pub use registered_software_outcome::RegisteredSoftwareOutcomeReceiptV1;
-pub use registered_software_outcome::RegisteredSoftwareOutcomeSignaturesV1;
-pub use registered_software_outcome::RegisteredSoftwareOutcomeSigningV1;

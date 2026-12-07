@@ -47,6 +47,34 @@ pub struct PreparedRegisteredSoftwareActionV1 {
     pub(crate) decision_event: Digest32,
 }
 
+/// Explicit host composition for a distinct registered-program execution
+/// effect. Readiness describes evidence; only the separately supplied issuer
+/// and live FinalUse authority can admit the exact staged program invocation.
+pub struct RegisteredSoftwareExecutionHostV1 {
+    pub(crate) process: Arc<crate::RegisteredSoftwareProcessV1>,
+    pub(crate) final_use: codex_hepta_contracts::FinalUseAuthority,
+    pub(crate) grants: Arc<dyn crate::AgentdFinalUseGrantProvider>,
+    pub(crate) learning: Arc<IntuitionPolicyLearningSink>,
+    pub(crate) outcomes: Arc<crate::RegisteredSoftwareOutcomeOwnerV1>,
+}
+
+impl RegisteredSoftwareExecutionHostV1 {
+    pub fn new(
+        process: Arc<crate::RegisteredSoftwareProcessV1>,
+        final_use: codex_hepta_contracts::FinalUseAuthority,
+        grants: Arc<dyn crate::AgentdFinalUseGrantProvider>,
+        outcomes: Arc<crate::RegisteredSoftwareOutcomeOwnerV1>,
+    ) -> Self {
+        Self {
+            process,
+            final_use,
+            grants,
+            learning: Arc::clone(&outcomes.learning),
+            outcomes,
+        }
+    }
+}
+
 impl PreparedRegisteredSoftwareActionV1 {
     pub fn from_original_decision(
         identity: &AgentdIdentity,

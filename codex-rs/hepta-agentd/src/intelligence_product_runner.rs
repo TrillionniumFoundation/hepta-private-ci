@@ -75,7 +75,7 @@ impl AgentdIntelligenceProductRunnerV1 {
     // The permit belongs to the worker, not the request future. Aborting a
     // running spawn_blocking task cannot stop its computation; releasing its
     // permit on request timeout would allow unbounded abandoned work.
-    pub(super) fn spawn_owner_work<F, T>(
+    pub(crate) fn spawn_owner_work<F, T>(
         &self,
         work: F,
     ) -> Result<tokio::task::JoinHandle<T>, AgentdIntelligenceProductError>
@@ -83,13 +83,21 @@ impl AgentdIntelligenceProductRunnerV1 {
         F: FnOnce() -> T + Send + 'static,
         T: Send + 'static,
     {
-        let permit = std::sync::Arc::clone(&self.worker_slots)
-            .try_acquire_owned()
-            .map_err(|_| AgentdIntelligenceProductError::Busy)?;
+        let permit = self.reserve_owner_slot()?;
         Ok(tokio::task::spawn_blocking(move || {
             let _permit = permit;
             work()
         }))
+    }
+
+    /// Reserve before an irreversible bounded subprocess is spawned. The
+    /// eventual blocking waiter retains this same existing pool permit.
+    pub(crate) fn reserve_owner_slot(
+        &self,
+    ) -> Result<tokio::sync::OwnedSemaphorePermit, AgentdIntelligenceProductError> {
+        std::sync::Arc::clone(&self.worker_slots)
+            .try_acquire_owned()
+            .map_err(|_| AgentdIntelligenceProductError::Busy)
     }
 
     pub async fn prepare(
