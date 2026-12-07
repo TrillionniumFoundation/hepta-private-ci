@@ -4,11 +4,11 @@
 
 ## 核心判断
 
-可以继续建设“授权轨迹进入本地 Cell、生成候选更新、通过独立任务检验、形成可复用 Circuit、为有用增量结算”的系统。现有代码已经有若干真实的原生部件，本次也补出了可运行的数值更新和父本读取。
+可以继续建设“授权轨迹进入本地 Cell、生成候选更新、通过独立任务检验、形成可复用 Circuit、为有用增量结算”的系统。现有代码已经有若干真实的原生部件，本次也补出了可运行的数值更新、同父本第二批正式授权训练、第三代发布及跨仓库原始产物回放。
 
 用户数量、Cell 数量、回路数量增加，并不自动保证模型能力增加。最终的 foundation model 验收应是：用自己的参数与表示，在外部 teacher 不参与推理时完成广泛未见任务，并在固定训练/通信/验证成本口径下显示规模收益。当前两仓和现有实验尚未提供这一证据。
 
-固定表示上的线性 head 已能使用闭式或递推更新。本次给出了保持条件数/残差门槛的独立数值实现，15/65 维测试中观察到约 1.72/3.98 倍数值流程加速。真实 Cell 的一条小样本记录同时表明，父本权限/当前性/持久化围栏耗时远大于求解器。因此“局部不做 BP”与“系统训练整体更快”需要分别测量。
+固定表示上的线性 head 已能使用闭式或递推更新。本次给出了验证相同条件数/残差阈值的独立数值实现，15/65 维 QR 测试中观察到约 1.72/3.98 倍数值流程加速。进一步覆盖原生一般 f64 ridge 参数的另一条 Cholesky 证书路径，在 1296 个固定算例中保持成功/拒绝及系数 bits 一致，65 维完整数值调用约快 1.98 倍。真实 Cell 的连续训练记录同时表明，来源、当前性、授权及持久化调用耗时远大于数值 attempt。因此“局部不做 BP”与“系统训练整体更快”需要分别测量。
 
 ## 1. 审计版本与覆盖方式
 
@@ -23,6 +23,10 @@
 | Chain 最新 composed guards 基线 | `4023a05c180a9913d6fe99de18db20a387019e39` |
 | 本次 Chain 冻结输入修复 | `70cc862b073defb1e3e252f0c3420abe3ca11b81` |
 | 本次已验证的 published-parent 读取 | `087a70aac5b91e2ccd0b03f44f90a06ce812be06` |
+| 双 purpose 原生 Memory/Current join | `9f0c651e628106dd3a1f527be67e55f43d6c5335` |
+| 新 ModelUpdate 与正式 gen3 发布回归 | `0eeb9b34e476bca592b528e55aec21c9d3ce96e7` |
+| Chain 原生同模型族读取及 Linux 实跑证据 | `3db98d56c31e74bdd893ec78cf84ef8da7c1233b` |
+| 一般 f64 ridge 证书实际执行记录 | `9b7ecfb65c7faf4789d31e8b32e072154579b6e3` |
 
 完整路径/分支盘点与源码审查是不同层次。Chain 初始 main 有 41,834 个文件，其中 36,222 个属于 evidence；本次保留了 152 个分支头的清单。枚举这些路径不意味着每一份历史证据都重新执行，也不意味着全部第三方代码已经获得逐行安全证明。深审集中在用户目标实际经过的数值 Cell、训练身份、Memory Replay、CURRENT、publication、代际继承、Circuit 评估、贡献归属和结算路径；新的验证均标明具体目标与来源。
 
@@ -31,6 +35,9 @@
 - [Chain 冻结输入修复 PR #1071](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1071)
 - [数值更新、严格证书和 HCSN 误差合同 PR #8069](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8069)
 - [受检 published-parent 读取 PR #8070](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8070)
+- [双 purpose 的真实 Memory/Current 组合 PR #8071](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8071)
+- [正式第二批授权与 gen3 发布 PR #8072](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8072)
+- [Chain 同模型族原生读取 PR #1072](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1072)
 
 这些是候选分支的工作，未据此修改 main 的生产资格或共识标志。
 
@@ -46,7 +53,13 @@
 
 本次补出的 `with_current_parent` 确实能在当前来源和 Artifact 仍有效时，读取同一份已发布 generation 2 参数，在原始 journal/独立 witness/Artifact owner 冷恢复后做出 generation 3 数值产物。回归 1/1 通过，实际祖先撤回和 postcheck 时钟失败均按原合同拒绝继续使用。
 
-第二批纯数值结果仍没有自己的 ModelUpdate/journal/publication 权限。本次进一步定位到其确切原因：旧数据与新数据绑定不同的 Replay purpose 和 [from,to] 代次；旧 Memory callback 持有 Current mutex 与 SQLite writer，不能直接在其中异步重入新 owner。正在单独实现有限双 purpose join，再接新批次正式训练。CLI 的完整恢复/发布入口仍需后续接线。
+随后已完成双 purpose join，并实际打通第二批新 ModelUpdate、原 strict journal 完成和正式 gen3 发布。旧、新 Replay purpose 保持不同，没有重标原 grant；两层锁按原 owner/path 排序，保留 Memory 和两边 Current 后置检查。Memory 层 5/5 针对回归通过，正式 gen3 集成回归 1/1 通过。
+
+正式 gen3 原产物 SHA256 为 `0ad7061e67085f0ae212ecd01f6bd832c1be08a3a5132fe39f733efadbdfdf63`，691 bytes。重新打开原 journal、独立 witness 和 Artifact owner 后读回相同产物；祖先撤回实际返回 `Manifest(WithdrawnDataset)`。真实第二 registry revoke 后，已进入的 outcome 与 `[Ok, Err(SourceUseDenied)]` 后置结果同时保留。
+
+这个 HostCurrentCut 组合仍限于同一 authenticated agent/workspace 的两个数据库和不同 purpose，不能称为两个独立用户的联邦学习。第二批是 2 个 authored 训练行、1 个旧 retention input，0 provider 调用，未采用策略、未结算。CLI 仍需恢复既有 owner，并从原 owner 按旧 policy IDs 重新读取真实 grants；SharedExperienceUse 不是可任意从 JSON 重建的权限。该恢复入口正继续接线。
+
+[双 purpose 证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/9f0c651e628106dd3a1f527be67e55f43d6c5335/qualification/cell_dual_replay_join_20261207_5ff3)；[正式 gen3 证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/0eeb9b34e476bca592b528e55aec21c9d3ce96e7/qualification/cell_authorized_continuation_20261207_5ff3)。
 
 [完整原生回归及失败记录](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/087a70aac5b91e2ccd0b03f44f90a06ce812be06/qualification/cell_parent_continuity_20261207_5ff3)
 
@@ -56,7 +69,11 @@ Chain 的 `VerifiedCell` 对应 `pon-cell-stateful-native-int257-v1`：257 维�
 
 Hepta 的 `cell-head-affine-q24-v1` 发布物有自己的 encoder digest、动作顺序、head digest、Q24 参数和代际关系。不能把它直接改名成前两者，也不能凭“同样叫 Cell”取得 Chain 验证或奖励资格。
 
-本次正在补独立 data-only Rust reader，用真实 Hepta 原始发布 bytes 重算 head/encoder/action binding 及整数输出。其候选 `662f1fc5fa1b28ed14007e3ea9eacbb4766282e6` 仍须以最终 Linux 原生执行记录判断；初始保存时明确标为未执行。它不进入 Node intake、VerifiedCell、ModelUpdate 或结算。
+独立 data-only Rust reader 已实际通过 Linux 8/8 原生测试。CLI 另行读取从 Hepta 已发布提交取回的原 659-byte candidate，六个 Q24 输出全部一致；同源 strict scoped Clippy 也通过。精确代码为 `662f1fc5fa1b28ed14007e3ea9eacbb4766282e6`，完整证据保存在 `3db98d56c31e74bdd893ec78cf84ef8da7c1233b`。先前 Mac 构建失败及 cloud SIGKILL 原日志保留，没有放松既有平台、锁文件或资格标志。
+
+这补上同模型族的字节和算术消费者；它仍不进入 Node intake、VerifiedCell、ModelUpdate 或结算。实际源许可在测试末尾已过期或撤回，保存 bytes 只支持历史数值回放。现有 prospective Python evaluator 固定接收另一 experimental-model/frozen-circuit-bundle，Rust public_evaluation 是签名意见 commit/reveal，并不提供这个 native head 的客观效用入口；下一接缝是标签隔离、模型/面板/行/动作和来源暴露绑定，而不是改 schema 名字。
+
+[完整 Linux 记录与边界](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/3db98d56c31e74bdd893ec78cf84ef8da7c1233b/evidence/native-hepta-head-replay-20261207-5ff3)。
 
 ### 2.3 PoUW 边界
 
@@ -208,16 +225,27 @@ WeightCode、TF-OPD 及相关 2026 年末结果应按研究/预印本状态使�
 | 15 / 256 | 1.679125 ms | 0.975916 ms | 1.721 |
 | 65 / 256 | 72.404750 ms | 18.180209 ms | 3.983 |
 
-原有 native plan 接受任意有限正 f64 ridge≤10^6，本次增量 qualification 固定为受控 Q24 prior/参数子域。因此产品接入还需相应目标/类型/预算合同，不能直接删除原 solver 对其他合法输入的检查。
+原有 native plan 接受任意有限正 f64 ridge≤10^6；上表 QR qualification 仍是受控 Q24 prior/参数子域，不能直接覆盖其它原生合法输入。
+
+第三轮针对这个缺口另做数学适配：保持原 Cholesky/三角回代次序，以实际浮点 scale 定义正定参考 B，逐项包络实际归一化点矩阵 A 与 B 的误差 E。若 `K >= ||B^-1||inf` 且 `alpha >= K||E||inf < 1`，则 `||A^-1||inf <= K/(1-alpha)`；范数与 residual 都分别用保守上下包络。此为显式新 certificate profile，不执行旧完整 inverse-residual 诊断；不能认证时调用未经修改的原 solver。
+
+1296 个固定数值组合中 756 个证书通过、540 个回退，其中 240 个新旧均拒绝；成功结果的系数 bits 零差异。七份实际 trace 的原行、精确 Gram 和 488 个残差分量通过 Fraction 核验，并另有独立源码/数学审查。该证书对象是实际舍入后的 A/h，未声称求得原始未舍入 ridge 目标的精确解。相同轮次每 64 次调用的中位耗时，p65 从 13.247084 ms 降到 6.701584 ms，约 1.98 倍；p4/p15 仅约 1.08/1.06 倍，接近微基准噪声。它与 QR 轮次计量对象不同。
+
+一般 f64 的数学与独立数值适配已完成；原生产品仍需明确 profile、私有数据来源绑定、完整预算/回退成本、真实 crate/API 回归，不能把独立运行直接称为部署。
 
 [第一轮完整结果](incremental_ridge_20261207/README.zh-CN.md)；
-[第二轮证明、原始 trace、独立 Fraction 核验和计时](certified_ridge_20261207/README.zh-CN.md)
+[第二轮证明、原始 trace、独立 Fraction 核验和计时](certified_ridge_20261207/README.zh-CN.md)；
+[第三轮一般 f64 原生数值适配](native_ridge_certificate_20261207/README.zh-CN.md)
 
 ### 7.3 时间优势要算完整成本
 
 程序化编辑的总成本包括编辑器/teacher 推理、全部候选 forward、失败尝试、数据生成、验证、holdout、保留能力检查、通信和发布。一次权重写入快，不能抹掉前面的搜索成本。
 
-当前小型原生 Cell 的单次观察：parent wrapper 133.914250 ms，内含 fit 0.186041 ms，其中 solver 0.108500 ms。该例即使删除整个 fit，围栏时间最多只减少约 0.139%。单次记录不能定位究竟是 fsync、签名还是来源读取占主导；现在只确认调用结构，后续应先实际分段测量再优化。
+首轮小型 Cell 的单次 parent wrapper 为 133.914250 ms，内含 fit 0.186041 ms，其中 solver 0.108500 ms。该例即使删除整个 fit，该 wrapper 时间最多只减少约 0.139%。
+
+正式第二批训练又记录了不同的完整边界：双 Current/SQLite/binding admission 74.097250 ms；parent wrapper 347.923125 ms，内含 admission fsync 4.139084 ms 与 fresh journal.admit.run 184.070666 ms；训练 pair 总计 469.247250 ms。其 learner attempt 0.998875 ms，包含 fit 和两次 retention evaluation。发布调用 165.627334 ms、发布 pair 总计 548.064458 ms。
+
+这些区间互相嵌套，不能相加，也不能将两轮不同边界当成性能回退或改进。它们支持“非数值阶段占比大”的判断，尚不足以把开销归因于某种签名、磁盘或具体检查。优化必须保留当前授权和撤回语义，并继续按真实阶段测量。
 
 ## 8. HIA 的有效角色和当前边界
 
@@ -246,9 +274,9 @@ WeightCode、TF-OPD 及相关 2026 年末结果应按研究/预印本状态使�
 
 ## 10. 仍需关闭的目标级义务
 
-已完成的数值证书、冻结字段修复和受检父本读取是具体进展。以下是目标仍然要求的证据，不因已有回归通过而消失：
+已完成的数值证书、冻结字段修复、双 purpose 组合、正式 gen3 发布和同模型族回放是具体进展。以下是目标仍然要求的证据，不因已有回归通过而消失：
 
-- 新批次的 fresh Replay/ModelUpdate、同父本续训、正式 gen3 发布及 CLI 恢复/实际使用。
+- 将已跑通的 fresh Replay/ModelUpdate、同父本续训和正式 gen3 发布接进生产 CLI 的既有 owner 恢复与实际使用；一般 f64 证书还需产品 profile/预算集成。
 - 真正授权的多 teacher 轨迹与学生 on-policy 纠正，含跨任务保留和冷启动。
 - 统一表示/消息 ABI 与可训练的生成机制，证明脱离 teacher 的广泛任务能力。
 - 低通信、丢包/迟到、节点掉线条件下的 Circuit 学习和任务净收益。

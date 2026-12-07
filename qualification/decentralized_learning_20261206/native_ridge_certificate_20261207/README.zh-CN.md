@@ -8,7 +8,7 @@
 
 这些是三个宽度、三个行数、三个种子、两种 Q24 粒度、两个行序和十二个 lambda 的数值组合，包含大量配对与重复底层行。它们不是 1296 个独立用户任务、真实教师轨迹或泛化样本。lambda 范围覆盖最小 subnormal、最小 normal、极小常数、0.1、1/3、PI 和 1e6 等，测试的是通用参数适配及拒绝一致性。
 
-七个预定 trace 共含 488 个 RHS residual 分量。独立 Python Fraction 检查实际重建源行、精确 Gram、原生矩阵转换和归一化，逐项核对扰动、范数上下界、逆范数推导和 residual 包络，全部通过。它没有重新求逆，也不声称证明完整 checker 或所有可能浮点输入。
+七个预定 trace 共含 488 个 RHS residual 分量。独立 Python Fraction 检查实际重建源行、精确 Gram、原生矩阵转换和归一化，逐项核对扰动、范数上下界、逆范数推导和 residual 包络，全部通过。它没有重新求逆，也不声称证明完整 checker 或所有可能浮点输入。另有[独立数学与源码审查](INDEPENDENT_REVIEW_20261207.zh-CN.md)，核对明确的源 SHA 和实际 oracle 记录；这次审查没有另行重复执行 oracle。
 
 ## 数学对象与新 profile
 
