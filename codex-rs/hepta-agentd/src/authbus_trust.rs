@@ -227,17 +227,27 @@ pub(crate) fn read_private_owner_file(
     identity: &AgentdIdentity,
     maximum_bytes: u64,
 ) -> Result<Vec<u8>, AgentdError> {
+    let before = validate_private_owner_file(path, &identity.home_root, maximum_bytes)?;
+    read_validated_private_owner_file(path, &before, maximum_bytes)
+}
+
+#[cfg(unix)]
+fn validate_private_owner_file(
+    path: &Path,
+    home_root: &Path,
+    maximum_bytes: u64,
+) -> Result<std::fs::Metadata, AgentdError> {
     use std::os::unix::fs::MetadataExt;
 
     if !path.is_absolute()
-        || path.parent() != Some(identity.home_root.as_path())
-        || identity.home_root.canonicalize()? != identity.home_root
+        || path.parent() != Some(home_root)
+        || home_root.canonicalize()? != home_root
     {
         return Err(invalid(
             "trust file must be a direct child of the canonical Agent home",
         ));
     }
-    let home = std::fs::metadata(&identity.home_root)?;
+    let home = std::fs::metadata(home_root)?;
     let before = std::fs::symlink_metadata(path)?;
     if !home.is_dir()
         || home.mode() & 0o077 != 0
@@ -251,7 +261,27 @@ pub(crate) fn read_private_owner_file(
             "trust file must be a private owner-controlled regular file",
         ));
     }
-    let mut file = File::open(path)?;
+    Ok(before)
+}
+
+#[cfg(unix)]
+fn read_validated_private_owner_file(
+    path: &Path,
+    before: &std::fs::Metadata,
+    maximum_bytes: u64,
+) -> Result<Vec<u8>, AgentdError> {
+    use std::os::unix::fs::MetadataExt;
+
+    let owned = rustix::fs::open(
+        path,
+        rustix::fs::OFlags::RDONLY
+            | rustix::fs::OFlags::NOFOLLOW
+            | rustix::fs::OFlags::NONBLOCK
+            | rustix::fs::OFlags::CLOEXEC,
+        rustix::fs::Mode::empty(),
+    )
+    .map_err(std::io::Error::from)?;
+    let mut file = File::from(owned);
     let opened = file.metadata()?;
     let identity = |metadata: &std::fs::Metadata| {
         (
@@ -262,9 +292,18 @@ pub(crate) fn read_private_owner_file(
             metadata.mtime_nsec(),
             metadata.ctime(),
             metadata.ctime_nsec(),
+            metadata.uid(),
+            metadata.mode(),
+            metadata.nlink(),
         )
     };
-    if identity(&opened) != identity(&before) {
+    if !opened.is_file()
+        || opened.nlink() != 1
+        || opened.uid() != before.uid()
+        || opened.mode() & 0o077 != 0
+        || opened.len() > maximum_bytes
+        || identity(&opened) != identity(before)
+    {
         return Err(invalid("trust file changed while opening"));
     }
     let mut bytes = Vec::new();
@@ -274,8 +313,8 @@ pub(crate) fn read_private_owner_file(
     let after = std::fs::symlink_metadata(path)?;
     if u64::try_from(bytes.len()).unwrap_or(u64::MAX) > maximum_bytes
         || !after.is_file()
-        || identity(&after) != identity(&before)
-        || identity(&file.metadata()?) != identity(&before)
+        || identity(&after) != identity(before)
+        || identity(&file.metadata()?) != identity(before)
     {
         return Err(invalid("trust file changed while reading"));
     }
@@ -296,3 +335,7 @@ pub(crate) fn read_private_owner_file(
 pub(crate) fn invalid(message: &str) -> AgentdError {
     AgentdError::Invalid(format!("AuthBus text: {message}"))
 }
+
+#[cfg(all(test, unix))]
+#[path = "authbus_trust_private_read_tests.rs"]
+mod private_read_tests;

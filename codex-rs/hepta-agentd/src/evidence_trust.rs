@@ -216,17 +216,23 @@ impl EvidenceTrust {
 
 #[cfg(unix)]
 fn read_owner_file(path: &Path, identity: &AgentdIdentity) -> Result<Vec<u8>, AgentdError> {
+    let before = validate_owner_file(path, &identity.home_root)?;
+    read_validated_owner_file(path, &before)
+}
+
+#[cfg(unix)]
+fn validate_owner_file(path: &Path, home_root: &Path) -> Result<std::fs::Metadata, AgentdError> {
     use std::os::unix::fs::MetadataExt;
 
     if !path.is_absolute()
-        || path.parent() != Some(identity.home_root.as_path())
-        || identity.home_root.canonicalize()? != identity.home_root
+        || path.parent() != Some(home_root)
+        || home_root.canonicalize()? != home_root
     {
         return Err(invalid(
             "evidence trust file must be a direct child of the canonical Agent home",
         ));
     }
-    let home = std::fs::metadata(&identity.home_root)?;
+    let home = std::fs::metadata(home_root)?;
     let before = std::fs::symlink_metadata(path)?;
     if !home.is_dir()
         || home.mode() & 0o077 != 0
@@ -240,7 +246,26 @@ fn read_owner_file(path: &Path, identity: &AgentdIdentity) -> Result<Vec<u8>, Ag
             "evidence trust file must be a private owner-controlled regular file",
         ));
     }
-    let mut file = File::open(path)?;
+    Ok(before)
+}
+
+#[cfg(unix)]
+fn read_validated_owner_file(
+    path: &Path,
+    before: &std::fs::Metadata,
+) -> Result<Vec<u8>, AgentdError> {
+    use std::os::unix::fs::MetadataExt;
+
+    let owned = rustix::fs::open(
+        path,
+        rustix::fs::OFlags::RDONLY
+            | rustix::fs::OFlags::NOFOLLOW
+            | rustix::fs::OFlags::NONBLOCK
+            | rustix::fs::OFlags::CLOEXEC,
+        rustix::fs::Mode::empty(),
+    )
+    .map_err(std::io::Error::from)?;
+    let mut file = File::from(owned);
     let opened = file.metadata()?;
     let identity_tuple = |metadata: &std::fs::Metadata| {
         (
@@ -251,9 +276,18 @@ fn read_owner_file(path: &Path, identity: &AgentdIdentity) -> Result<Vec<u8>, Ag
             metadata.mtime_nsec(),
             metadata.ctime(),
             metadata.ctime_nsec(),
+            metadata.uid(),
+            metadata.mode(),
+            metadata.nlink(),
         )
     };
-    if identity_tuple(&opened) != identity_tuple(&before) {
+    if !opened.is_file()
+        || opened.nlink() != 1
+        || opened.uid() != before.uid()
+        || opened.mode() & 0o077 != 0
+        || opened.len() > MAX_EVIDENCE_TRUST_FILE_BYTES
+        || identity_tuple(&opened) != identity_tuple(before)
+    {
         return Err(invalid("evidence trust file changed while opening"));
     }
     let mut bytes = Vec::new();
@@ -263,8 +297,8 @@ fn read_owner_file(path: &Path, identity: &AgentdIdentity) -> Result<Vec<u8>, Ag
     let after = std::fs::symlink_metadata(path)?;
     if u64::try_from(bytes.len()).unwrap_or(u64::MAX) > MAX_EVIDENCE_TRUST_FILE_BYTES
         || !after.is_file()
-        || identity_tuple(&after) != identity_tuple(&before)
-        || identity_tuple(&file.metadata()?) != identity_tuple(&before)
+        || identity_tuple(&after) != identity_tuple(before)
+        || identity_tuple(&file.metadata()?) != identity_tuple(before)
     {
         return Err(invalid("evidence trust file changed while reading"));
     }
@@ -281,3 +315,7 @@ fn read_owner_file(_path: &Path, _identity: &AgentdIdentity) -> Result<Vec<u8>, 
 fn invalid(message: &str) -> AgentdError {
     AgentdError::Invalid(format!("kernel.evidence: {message}"))
 }
+
+#[cfg(all(test, unix))]
+#[path = "evidence_trust_private_read_tests.rs"]
+mod private_read_tests;
