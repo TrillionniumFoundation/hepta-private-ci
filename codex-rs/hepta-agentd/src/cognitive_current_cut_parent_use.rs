@@ -110,7 +110,7 @@ pub fn cell_head_parent_use_binding_v1(
     binding(&preview.origin, request)
 }
 
-fn binding(
+pub(crate) fn binding(
     origin: &CellHeadParentUseOriginV1,
     request: &CellHeadParentUseRequestV1,
 ) -> Result<AuthorityLeaseBinding> {
@@ -209,6 +209,17 @@ impl CellHeadParentUseEntryV1<'_> {
         publication: &crate::CellHeadParentUsePublicationIdentityV1,
     ) -> Result<()> {
         self.require_publication(publication, self.request.successor_work_digest)
+    }
+
+    pub(crate) fn observed_publication_origin(
+        &self,
+        identity: crate::CellHeadParentUsePublicationIdentityV1,
+    ) -> Result<crate::CellHeadParentUsePublicationOriginV1> {
+        self.require_recovered_publication(&identity)?;
+        Ok(crate::CellHeadParentUsePublicationOriginV1 {
+            identity,
+            sources: self.origin.sources.clone(),
+        })
     }
 
     pub(crate) fn current_head(&self) -> Digest32 {
@@ -342,3 +353,18 @@ impl HostCurrentCutMemoryV1 {
         })
     }
 }
+
+#[path = "cognitive_current_cut_parent_preparation.rs"]
+mod preparation;
+pub use preparation::CellHeadParentPreparationEntryV1;
+pub use preparation::CellHeadParentPreparationLeaseV1;
+pub use preparation::CellHeadParentPreparationOutcomeV1;
+pub use preparation::CellHeadParentPreparationRequestV1;
+pub use preparation::CellHeadParentReauthorizationPreviewV1;
+pub use preparation::cell_head_parent_preparation_binding_v1;
+
+pub use preparation::CellHeadDerivedReplayPairOutcomeV1;
+pub use preparation::CellHeadParentReplayEntryV1;
+pub use preparation::CellHeadPreparationReplayEntryV1;
+pub use preparation::with_current_cell_head_parent_replay_v1;
+pub use preparation::with_current_cell_head_preparation_replay_v1;
