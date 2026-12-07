@@ -372,6 +372,7 @@ async fn execute_original(
             maximum_elapsed_micros: 10_000_000,
         },
         lease_lifetime_ms: 30_000,
+        source_lifetime_seconds: config.source_lifetime_seconds,
         journal_file: data.create_file("training.journal")?,
         witness,
     };

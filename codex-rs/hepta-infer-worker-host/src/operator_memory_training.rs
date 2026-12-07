@@ -68,6 +68,7 @@ pub(crate) struct OperatorTrainingAttemptV1 {
     pub journal_budget: CellHeadSourceSetTrainingBudgetV1,
     pub replay_budget: SharedReplayConsumerBudgetV1,
     pub lease_lifetime_ms: u64,
+    pub source_lifetime_seconds: u64,
     /// The binary must route to fresh exclusive files only on first admission.
     pub journal_file: File,
     pub witness: FileAnchorWitnessStore,
@@ -168,6 +169,7 @@ pub(crate) async fn prepare_native_action_dataset_v1<'a>(
         || owners.memory.owner_agent_id() != owners.consumer.agent_id()
         || owners.consumer.agent_id().as_str() != data.scope.agent_id.as_str()
         || !(1_000..=60_000).contains(&attempt.lease_lifetime_ms)
+        || !(15..=300).contains(&attempt.source_lifetime_seconds)
         || owners
             .model_admin
             .read_lease(attempt.model_lease_id.as_str())?
@@ -211,7 +213,7 @@ pub(crate) async fn prepare_native_action_dataset_v1<'a>(
     // time is not a third-party attestation or an independent usefulness claim.
     let observed_at = i64::try_from(owners.clock.now_unix_ms()? / 1000)?;
     let expires_at = observed_at
-        .checked_add(300)
+        .checked_add(i64::try_from(attempt.source_lifetime_seconds)?)
         .ok_or("Memory expiry overflow")?;
     // Reuse only actual acknowledged native sources. Reading these citations
     // grants no Replay or ModelUpdate; both original consumers still run below.

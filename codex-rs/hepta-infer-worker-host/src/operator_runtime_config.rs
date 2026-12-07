@@ -39,6 +39,10 @@ pub(crate) struct OperatorConfigV1 {
     pub model: String,
     pub model_provider: String,
     pub timeout_seconds: u64,
+    /// Explicit initial source window; default preserves the original 300 s.
+    /// This can shorten new grants only and never changes a retained grant.
+    #[serde(default = "default_source_lifetime_seconds")]
+    pub source_lifetime_seconds: u64,
     pub run_root: PathBuf,
     pub custody_root: PathBuf,
     pub cell_id: String,
@@ -69,7 +73,10 @@ pub(crate) struct OperatorProfileV1 {
 
 #[derive(Clone, Copy, Debug, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
-pub(crate) enum OperatorSplitV1 { Training, Retention }
+pub(crate) enum OperatorSplitV1 {
+    Training,
+    Retention,
+}
 
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -82,6 +89,10 @@ pub(crate) struct OperatorTaskV1 {
     pub request_canonical_json: String,
 }
 
+fn default_source_lifetime_seconds() -> u64 {
+    300
+}
+
 impl OperatorConfigV1 {
     pub(crate) fn native(&self) -> OperatorResult<NativeWorkerConfig> {
         if self.schema != CONFIG_SCHEMA
@@ -89,71 +100,112 @@ impl OperatorConfigV1 {
             || self.input_origin != "operator-authored-structured-input-v1"
             || !(2..=16).contains(&self.tasks.len())
             || !(1..=180).contains(&self.timeout_seconds)
-            || self.generation == 0 || !self.agentd_socket.is_absolute()
-            || self.model.is_empty() || self.model.len() > 256
-            || self.control_id.is_empty() || self.control_id.len() > 128
-            || self.model_provider.is_empty() || self.model_provider.len() > 256
-            || !self.expected_runtime_home.is_absolute() || !self.workspace.is_absolute()
-            || !self.run_root.is_absolute() || !self.custody_root.is_absolute()
+            || !(15..=300).contains(&self.source_lifetime_seconds)
+            || self.generation == 0
+            || !self.agentd_socket.is_absolute()
+            || self.model.is_empty()
+            || self.model.len() > 256
+            || self.control_id.is_empty()
+            || self.control_id.len() > 128
+            || self.model_provider.is_empty()
+            || self.model_provider.len() > 256
+            || !self.expected_runtime_home.is_absolute()
+            || !self.workspace.is_absolute()
+            || !self.run_root.is_absolute()
+            || !self.custody_root.is_absolute()
             || self.run_root.starts_with(&self.custody_root)
             || self.custody_root.starts_with(&self.run_root)
-        { return Err("invalid explicit single-user operator configuration".into()); }
+        {
+            return Err("invalid explicit single-user operator configuration".into());
+        }
         StableId::new(&self.run_id)?;
         StableId::new(&self.cell_id)?;
         StableId::new(&self.control_id)?;
         Ok(NativeWorkerConfig {
             agentd_socket: self.agentd_socket.clone(),
             agent_id: codex_hepta_contracts::AgentId::parse(&self.agent_id)?,
-            generation: self.generation, model: self.model.clone(),
+            generation: self.generation,
+            model: self.model.clone(),
             timeout: Duration::from_secs(self.timeout_seconds),
         })
     }
 
     pub(crate) fn options(&self) -> OperatorResult<[NativeActionOptionV1; 2]> {
         let [a, b] = &self.ordered_candidates;
-        Ok([NativeActionOptionV1 { candidate_id: StableId::new(&a.id)?, meaning: a.meaning.clone() },
-            NativeActionOptionV1 { candidate_id: StableId::new(&b.id)?, meaning: b.meaning.clone() }])
+        Ok([
+            NativeActionOptionV1 {
+                candidate_id: StableId::new(&a.id)?,
+                meaning: a.meaning.clone(),
+            },
+            NativeActionOptionV1 {
+                candidate_id: StableId::new(&b.id)?,
+                meaning: b.meaning.clone(),
+            },
+        ])
     }
 
     pub(crate) fn profile(&self) -> OperatorResult<CalibratedCellProfileSpecV1> {
         let options = self.options()?;
         Ok(CalibratedCellProfileSpecV1 {
             candidate_ids: options.each_ref().map(|option| option.candidate_id.clone()),
-            action_semantics_digest: native_action_interpretation_digest_v1(&options, &self.instruction)?,
+            action_semantics_digest: native_action_interpretation_digest_v1(
+                &options,
+                &self.instruction,
+            )?,
             score_semantics_digest: operator_score_semantics_digest_v1(&self.score_semantics)?,
             policy_digest: self.profile.policy_digest.parse()?,
             policy_generation: self.profile.policy_generation,
             objective_class_digest: self.profile.objective_class_digest.parse()?,
-            maximum_in_domain_ood_score: ProbabilityQ32::from_raw(self.profile.maximum_in_domain_ood_score_raw)?,
+            maximum_in_domain_ood_score: ProbabilityQ32::from_raw(
+                self.profile.maximum_in_domain_ood_score_raw,
+            )?,
             utility_lower: FixedQ32::from_raw(self.profile.utility_lower_raw),
             utility_upper: FixedQ32::from_raw(self.profile.utility_upper_raw),
         })
     }
 
-    pub(crate) fn prepare(&self, native: &NativeWorkerConfig) -> OperatorResult<Vec<PreparedCalibratedTaskV1>> {
+    pub(crate) fn prepare(
+        &self,
+        native: &NativeWorkerConfig,
+    ) -> OperatorResult<Vec<PreparedCalibratedTaskV1>> {
         let profile = self.profile()?;
         let mut ids = std::collections::BTreeSet::new();
         let mut inputs = std::collections::BTreeSet::new();
         let mut splits = [0, 0];
         let mut tasks = Vec::new();
         for task in &self.tasks {
-            if task.task_context.is_empty() { return Err("operator task_context must contain the original task material".into()); }
-            let request = descriptive_calibrated_request_from_bytes_v1(task.request_canonical_json.as_bytes())?;
-            if !ids.insert(request.decision_id.clone()) { return Err("duplicate original request ID".into()); }
+            if task.task_context.is_empty() {
+                return Err("operator task_context must contain the original task material".into());
+            }
+            let request = descriptive_calibrated_request_from_bytes_v1(
+                task.request_canonical_json.as_bytes(),
+            )?;
+            if !ids.insert(request.decision_id.clone()) {
+                return Err("duplicate original request ID".into());
+            }
             let (usage, slot) = match task.split {
                 OperatorSplitV1::Training => (OperatorSampleUseV1::Training, 0),
                 OperatorSplitV1::Retention => (OperatorSampleUseV1::Retention, 1),
             };
             splits[slot] += 1;
-            let prepared = PreparedCalibratedTaskV1::new_with_operator_context(native, &request,
-                profile.clone(), self.options()?, self.instruction.clone(), &self.score_semantics,
-                usage, &task.task_context)?;
+            let prepared = PreparedCalibratedTaskV1::new_with_operator_context(
+                native,
+                &request,
+                profile.clone(),
+                self.options()?,
+                self.instruction.clone(),
+                &self.score_semantics,
+                usage,
+                &task.task_context,
+            )?;
             if !inputs.insert(prepared.input_digest()) {
                 return Err("duplicate frozen Q24 input before teacher dispatch".into());
             }
             tasks.push(prepared);
         }
-        if splits.contains(&0) { return Err("both frozen training and retention splits are required".into()); }
+        if splits.contains(&0) {
+            return Err("both frozen training and retention splits are required".into());
+        }
         Ok(tasks)
     }
 }
