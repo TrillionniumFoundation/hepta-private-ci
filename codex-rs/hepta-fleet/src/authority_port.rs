@@ -19,6 +19,10 @@ use crate::lease_ledger::Error as LeaseLedgerError;
 use crate::lease_ledger::LeaseLedger;
 use crate::lease_ledger::LeaseReceipt;
 
+#[path = "authority_port_durable.rs"]
+mod durable;
+pub(crate) use durable::AuthorizedFleetIssue;
+
 /// Read/verify-only kernel.authority composition for concrete fleet mutations.
 #[derive(Clone, Debug)]
 pub struct FleetAuthorityPort {
@@ -137,6 +141,7 @@ fn hex(value: u8) -> Result<u8, FleetAuthorityError> {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum FleetAuthorityError {
     InvalidSemanticDigest,
+    InvalidResourceVector,
     Authority(AuthorityLeaseError),
     Fleet(LeaseLedgerError),
 }
