@@ -298,3 +298,7 @@ impl BoundedExecutionEvaluationSessionV1 {
         ]))
     }
 }
+
+#[cfg(test)]
+#[path = "bounded_execution_readiness_tests.rs"]
+mod tests;
