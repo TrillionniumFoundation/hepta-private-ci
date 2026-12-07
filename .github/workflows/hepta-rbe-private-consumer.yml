@@ -83,6 +83,7 @@ jobs:
             --test_verbose_timeout_warnings \
             --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
             --execution_log_json_file="${HEPTA_RBE_EVIDENCE}/execution.json" \
+            --execution_log_sort=false \
             --build_event_json_file="${HEPTA_RBE_EVIDENCE}/bep.json" \
             -- \
             //... \
