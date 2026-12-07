@@ -56,6 +56,10 @@ pub use authority::HostMemoryRecoveryScopeV1;
 pub use authority::RegistryMemoryAuthorityV1;
 pub use authority::host_memory_recovery_binding_v1;
 
+#[path = "cognitive_current_cut_dual_source.rs"]
+mod dual_source;
+pub use dual_source::CellHeadDualCurrentReplayOutcomeV1;
+pub use dual_source::CellHeadDualCurrentReplayRequestV1;
 #[path = "cognitive_current_cut_pair.rs"]
 mod paired;
 pub use paired::CellHeadCurrentReplayPairOutcomeV1;
