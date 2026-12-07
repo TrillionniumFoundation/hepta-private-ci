@@ -1,0 +1,56 @@
+{
+  "schema": "wsp_scan_public_provenance_v1",
+  "scope": "Public WeightCode SCAN only; no private HeptaTrader arrays or model checkpoints",
+  "upstream": {
+    "repository": "https://github.com/Gen-Verse/WeightCode",
+    "commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+    "hf_repository": "https://huggingface.co/datasets/Boom5426/WeightCode",
+    "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+    "scan_repository": "https://github.com/brendenlake/SCAN",
+    "scan_commit": "c4b756cbc010d75c912f16c42c8f15dc6b7e6c8f",
+    "instance": "ncc5c260f",
+    "session": "s9be29c2c302e4daa"
+  },
+  "historical_prior": "The same public SCAN author result was already reproduced in this project on 2026-11-27. The 2026-12-04 run is independent confirmation, with new fixed ablations and training controls.",
+  "source_archiving": "Executed source bytes are retained verbatim as .py.txt evidence. They can be run with Python after copying to an empty work directory; no retrospective source editing is used to claim old execution identities.",
+  "infrastructure_attempts": [
+    {
+      "job": "3b05730b-4b60-42d3-b0f3-8caf8ffba0c6",
+      "status": "failed_before_training",
+      "reason": "Author subprocess requested RLIMIT_FSIZE above cloud hard limit",
+      "resolution": "v2 preserves min(author limit, existing hard limit); numerical protocol unchanged"
+    },
+    {
+      "job": "fc7631b3-c105-4fac-9f2b-9534b1e6feb0",
+      "status": "succeeded",
+      "protocol": "experience65"
+    },
+    {
+      "job": "78966793-1d06-4446-9b1d-7a519a7f5579",
+      "status": "unknown",
+      "observation": "dispatch claimed, HTTPError, later status unavailable; official provider reported fixed_cloud_runtime_no_longer_exists",
+      "redispatched": false,
+      "outcome_included_as_science": false
+    },
+    {
+      "job": "daf89b1a-d5be-432f-8911-3f7aa0239929",
+      "status": "succeeded",
+      "protocol": "counterfactual",
+      "fresh_identity": true,
+      "same_numerical_protocol": true
+    }
+  ],
+  "artifact_archives": {
+    "experience65": {
+      "sha256": "630c7b14a9c1c0d25229fc5d91d13f84e915bbb619b735a8e6176597078fedd2",
+      "bytes": 6077329
+    },
+    "counterfactual": {
+      "sha256": "5f4e07af3fde7e75ea95ec31026da967c415f18cf6b08fab30eca31776e12c8b",
+      "bytes": 12123899
+    }
+  },
+  "archive_retention": "Complete archives, including selected NPZ parameters and token predictions, were fetched and SHA verified on the operator host. This bundle includes compact derived correctness bits and raw prediction digests, not those binary arrays. Reproduction scripts regenerate full archives.",
+  "test_exposure": "All results concern the public author test. The test has historical exposure and is not fresh blind; the counterfactual query overlap is explicitly measured.",
+  "model_api_calls_this_work": 0
+}

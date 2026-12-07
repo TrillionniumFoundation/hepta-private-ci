@@ -1,0 +1,20 @@
+{
+  "schema": "wsp_scan_cloud_comparison_prereg_v1",
+  "frozen_at_utc": "2026-12-04T05:54:55Z",
+  "upstream_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "instance_id": "ncc5c260f",
+  "training_data": "Only the published 1 primitive plus 64 replay experience rows; no grammar-generated labeled fit data.",
+  "families": {
+    "wsp_components": {"candidates": 8, "construction": "All 2^3 subsets of the published embedding row, output row and output bias edit; includes unchanged base."},
+    "adam_same257": {"candidates": 8, "learning_rates": [0.001, 0.01], "steps": [10, 30, 100, 300], "support": "Exactly the same 257 scalar coordinates as the published edit; no projection or extra regularization."},
+    "adam_full": {"candidates": 8, "learning_rates": [0.00001, 0.0001], "steps": [10, 30, 100, 300], "support": "All model parameters; original F1 full fine-tuning grid."}
+  },
+  "optimizer": {"name": "Adam", "betas": [0.9, 0.999], "eps": 1e-8, "weight_decay": 0, "full_batch_rows": 65, "seed": 0, "loss": "Mean cross-entropy over labeled output positions"},
+  "selection": "Original V_check new 2569 and old_check 1000 only, canonical NumPy forward. Per family choose maximum fixed-minus-broken total; tie: fewer changed scalars, then earlier candidate. Base eligible with score zero.",
+  "secondary_selection": "Per family also choose maximum new fixed-minus-broken subject to old fixed-minus-broken >= 0; same ties. This reports a hard retention alternative to compensation in the summed score.",
+  "test": "Freeze both selections before evaluating unique selected models once on the author's published sealed 2568 new and 1000 old rows. Record that this public test was previously observed for the WSP model and is not a new blind test.",
+  "limits": {"accelerators": 1, "preferred": "Colab T4, Kaggle fallback", "maximum_wall_seconds": 3600, "maximum_total_adam_steps": 1200, "maximum_gradient_fit_rows": 78000, "artifact_limit_bytes": 134217728},
+  "cost_accounting": "Separate setup, published numerical editor replay, training, check evaluation and final evaluation wall times; report hardware, forward/backward row counts and actual changed weights. Published LLM editor-construction costs are unavailable here; do not imply replay cost equals discovery cost.",
+  "limitations": ["One published checkpoint, one deterministic training seed", "WSP has semantic grammar and program-design information not given as extra labeled Adam data", "WSP 8 component arms are a fixed mechanistic family, not 8 fresh language-model programs", "No conclusion about HeptaTrader deployment quality follows from SCAN alone"],
+  "decision": "No extra hyperparameter sweep or outcome-dependent retry; infrastructure-only corrections must be logged and must preserve this numerical protocol."
+}

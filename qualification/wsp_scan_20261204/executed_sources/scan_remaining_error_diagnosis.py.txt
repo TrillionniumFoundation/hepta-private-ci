@@ -1,0 +1,54 @@
+"""Post-hoc diagnosis of the five published SCAN residual errors.
+
+No new candidate is created or selected here. The inspected public test errors
+must not be reused as supposedly blind evidence for a later tuned repair.
+"""
+import json
+import os
+from pathlib import Path
+for k in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS"):
+    os.environ[k]="2"
+import numpy as np
+from weightcode.baselines.instance_io import load_instance
+from weightcode.common.identity import load_params
+from weightcode.data import scan as S
+from weightcode.examples.scan import test_rows
+from weightcode.evalkit.metrics import rows_right
+
+ROOT=Path(__file__).parent
+instance=load_instance(ROOT/"scan_reproduction/downloads/hf/weights/instances/ncc5c260f")
+child=load_params(ROOT/"scan_ablation/author_child.npz")
+new,old=test_rows(ROOT/"scan_reproduction/downloads/scan",instance.private)
+with np.load(ROOT/"scan_ablation/predictions.npz",allow_pickle=False) as archive:
+    pred=archive["full"][:len(new["x"])]
+bad=np.flatnonzero(~rows_right(new["y"],pred))
+rows=[]
+for index in bad:
+    xx=new["x"][index:index+1]
+    yy=new["y"][index]
+    command=" ".join(S.TOKENS[int(t)] for t in xx[0] if t>=len(S.SPECIAL_TOKENS))
+    ll=instance.forward(child,xx)[0]
+    wrong=np.flatnonzero((yy!=-1)&(pred[index]!=yy))
+    rec={"test_row":int(index),"command":command,"wrong_positions":[]}
+    for j in wrong:
+        y=int(yy[j]); p=int(pred[index,j])
+        rec["wrong_positions"].append({"position":int(j),"expected":S.CLASS_NAMES[y],"predicted":S.CLASS_NAMES[p],
+                                      "wrong_minus_expected_logit":float(ll[j,p]-ll[j,y])})
+    refs=[]
+    for verb in ("walk","look","run"):
+        rx=np.where(xx==S.TOKEN_ID["jump"],S.TOKEN_ID[verb],xx)
+        ry=np.where(yy==S.CLASS_ID["I_JUMP"],S.CLASS_ID["I_"+verb.upper()],yy)
+        rp=instance.forward(instance.params,rx).argmax(-1)[0]
+        refs.append({"replace_jump_by":verb,"base_reference_correct":bool(rows_right(ry[None,:],rp[None,:])[0]),
+                     "base_reference_wrong_positions":[int(j) for j in np.flatnonzero((ry!=-1)&(rp!=ry))]})
+    rec["counterfactual_primitives"]=refs
+    rows.append(rec)
+pair=next(r for r in rows if r["command"]=="jump and walk")
+lower=next(r["wrong_minus_expected_logit"] for r in pair["wrong_positions"] if r["expected"]=="I_JUMP")
+upper=-next(r["wrong_minus_expected_logit"] for r in pair["wrong_positions"] if r["predicted"]=="I_JUMP")
+report={"scope":"Post-hoc failure diagnosis on the public test, no new repair or unseen-test claim", "n_errors":len(rows),"rows":rows,
+        "bias_only_infeasibility_certificate":{"command":"jump and walk","required_delta_bias_lower":lower,
+            "required_delta_bias_upper":upper,"interval_empty":bool(lower>upper),
+            "explanation":"The first position needs jump to overtake walk, while the second needs walk to overtake jump; one shared jump bias cannot satisfy both."}}
+(ROOT/"scan_remaining_error_diagnosis.json").write_text(json.dumps(report,indent=2)+"\n")
+print(json.dumps(report,indent=2))
