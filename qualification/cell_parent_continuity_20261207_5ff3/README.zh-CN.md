@@ -34,3 +34,10 @@ attempt-05 通过。全部调试尝试合计重复运行首次合成拟合 3 次
 当前 operator 仍以 `new_operator_parent` 重建 gen1，且 CLI 没有原生 Artifact 发布/父本恢复接线。旧批和新批 Memory purpose 绑定不同父本/代次，现有 CurrentCut 回调持有 mutex 和 SQLite BEGIN IMMEDIATE；不能在旧回调内异步重入新 owner。持续训练下一步需要受保护的双来源/双 purpose 组合，并保持每份原许可，不得把这次 scoped read 当成该授权。
 
 所有例证用过的祖先数据集在回归末尾已真实撤回，Memory grant 也有短有效期。artifacts 中的 bytes 仅供历史数值重放；它们不表示当前仍可被采用或结算。
+
+## Stage 4 补充：冷恢复范围
+
+本阶段重开了原 journal/witness 与 Artifact owner 文件，但仍保留内存中的
+PublishedCellHeadArtifactV1；不能据此声称该对象消失后的完整进程冷恢复。
+后继 publication_ack_recovery_20261207_5ff3 已验证不保留旧 Published 值、
+从实际 ACK 在新作用域重建；Artifact CLI 独立进程恢复另行验证。
