@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.research.hcsn-closedloop-finite40.protocol.v1",
+  "profile": "hepta.hcsn.closedloop-real-f32anchors.finite40.v1",
+  "native_source_commit": "aec74d46050227e60b9cbfc11abf8af452cc9784",
+  "original_python_commit": "951e6f06b6b5a0595a3714df7767426f8e71c546",
+  "backend_sha256": "fe8013f7d6a6d70f3c087ebd869d79fbbf533dd852ce287f5d9f1183853ab696",
+  "tables_sha256": "536c3e2b41e06e343e5eb0afd28a5dda042bee7aa08afc9686e230d076fb1c79",
+  "native_frames_sha256": "ae97efda5ef180e907ea7d376d7b15331f8bdba3ebb5e12c1fce1f5e54d34b0c",
+  "original_frames_sha256": "34277247af37732fdcf637e6671d46c9be00e0692918cdfdc579176d46353230",
+  "scope": "Actual original FP32 closed-loop traces: 8 cells x 28 state, seeds 65201/65203/65209, train_x[:4], all 40 ticks. 12 sequences / 480 network steps / 3840 cell steps. No fresh data, labels, parameter search or fitting.",
+  "reference": "Unique exact-real nonlinear recurrence anchored to stored FP32 inputs, parameters, fixed tables and dt bit values; real tanh and real Bernoulli z/(exp(z)-1). Not unrounded historical FP64 parameters or a continuum PDE convergence theorem.",
+  "additional_forward_calls": 6,
+  "capture_requirement": "Plain vs observed all bits; new original rate/state frames hash must equal retained earlier corpus. Record exact FP32 parameter/input/output bits.",
+  "arithmetic": {
+    "fraction_bits": 256,
+    "exp_range_reduction_max": "1/16",
+    "exp_taylor_terms": 48,
+    "bernoulli_near_zero_cutoff": "2^-120",
+    "target_nominal_rate_interval_width": "2^-96",
+    "primitive_method": "integer floor/ceil outward dyadic intervals with proved analytic remainder, no libm oracle"
+  },
+  "certificates": [
+    "whole local defect relative to the nonlinear exact-real law at the actual state",
+    "full closed-loop state propagation using centered source observables and control-rate Lipschitz bound",
+    "parallel conservative global tanh-Lipschitz and local saturation endpoint bounds",
+    "exact mass terms and final readout arithmetic defect"
+  ],
+  "diagnostics": {
+    "small_state_half_l1_at_most": 0.001,
+    "small_absolute_readout_at_most": 0.01,
+    "not_a_quality_gate": true
+  },
+  "required_failures": "Any failed source identity, source/observer bit parity, sign/domain, interval width or analytic precondition retained as failure; no partial result reported as all-trace certification.",
+  "limits": [
+    "finite retained trajectories only",
+    "no global attracting equilibrium or infinite-horizon stability claim",
+    "no unseen input or learned-parameter transfer",
+    "no task quality/foundation-model/PoUW assertion"
+  ]
+}
