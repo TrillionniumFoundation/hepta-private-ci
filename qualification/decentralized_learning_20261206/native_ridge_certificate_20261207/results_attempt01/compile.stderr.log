@@ -1,0 +1,13 @@
+warning: field `condition_estimate` is never read
+ --> native_baseline.rs:7:9
+  |
+5 | pub(crate) struct RidgeSolution {
+  |                   ------------- field in this struct
+6 |     pub coefficients: Vec<f64>,
+7 |     pub condition_estimate: f64,
+  |         ^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+
