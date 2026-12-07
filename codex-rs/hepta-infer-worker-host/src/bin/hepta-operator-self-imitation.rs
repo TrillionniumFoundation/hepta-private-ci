@@ -24,6 +24,9 @@ mod operator_runtime_config;
 #[cfg(unix)]
 #[path = "../operator_runtime_owners.rs"]
 mod operator_runtime_owners;
+#[cfg(unix)]
+#[path = "../operator_runtime_restore.rs"]
+mod operator_runtime_restore;
 
 #[cfg(unix)]
 #[tokio::main(flavor = "multi_thread", worker_threads = 2)]
@@ -31,6 +34,8 @@ async fn main() -> std::process::ExitCode {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
     let result = if args.len() == 2 && args[0] == "--config" {
         operator_runtime::execute(std::path::Path::new(&args[1])).await
+    } else if args.len() == 2 && args[0] == "--verify-current-source" {
+        operator_runtime_restore::verify(std::path::Path::new(&args[1])).await
     } else if args.len() == 2 && args[0] == "--inspect" {
         operator_runtime::inspect(std::path::Path::new(&args[1]))
     } else if args.len() == 2 && args[0] == "--predict-candidate" {
@@ -39,7 +44,7 @@ async fn main() -> std::process::ExitCode {
         operator_runtime::validate(std::path::Path::new(&args[1]))
     } else {
         eprintln!(
-            "usage: hepta-operator-self-imitation --config ABS_PRIVATE_JSON | --validate-config ABS_PRIVATE_JSON | --inspect ABS_ORIGINAL_RUN_ROOT | --predict-candidate ABS_PRIVATE_PREDICTION_JSON"
+            "usage: hepta-operator-self-imitation --config ABS_PRIVATE_JSON | --validate-config ABS_PRIVATE_JSON | --inspect ABS_ORIGINAL_RUN_ROOT | --predict-candidate ABS_PRIVATE_PREDICTION_JSON | --verify-current-source ABS_PRIVATE_RESTORE_JSON"
         );
         return std::process::ExitCode::FAILURE;
     };
