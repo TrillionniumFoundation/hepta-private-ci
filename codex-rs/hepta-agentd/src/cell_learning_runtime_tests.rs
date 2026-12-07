@@ -10,7 +10,6 @@ use crate::CellLearningSampleUseV1;
 use codex_hepta_learning_ledger::AppendDisposition;
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_types::LogicalSequence;
-use pretty_assertions::assert_eq;
 
 fn policy_receipt(
     input: &crate::AgentdObservedInvocationInputV1,
