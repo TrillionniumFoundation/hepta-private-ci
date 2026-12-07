@@ -15,6 +15,11 @@ fn choose(candidates: &[Candidate], indices: &[usize]) -> Result<usize> {
 }
 
 pub fn fit(request: FitRequest, input_sha: Digest32) -> Result<Model> {
+    fit_with_observer(request, input_sha, transport::observe)
+}
+
+pub fn fit_with_observer<F>(request: FitRequest, input_sha: Digest32, mut observe: F) -> Result<Model>
+where F: FnMut(&Episode, [u8; 2], u8, u8) -> Result<transport::WireObservation> {
     request.validate()?;
     let begin = Instant::now();
     let mut candidates = Vec::new();
@@ -27,7 +32,7 @@ pub fn fit(request: FitRequest, input_sha: Digest32) -> Result<Model> {
                 let mut rows = [Vec::new(), Vec::new()];
                 for dataset in &request.training {
                     for (row, target) in dataset.source.episodes.iter().zip(&dataset.targets_q24) {
-                        let observed = transport::observe(row, pair, code, /*fault*/ 0)?;
+                        let observed = observe(row, pair, code, /*fault*/ 0)?;
                         training_wire.accumulate(&observed.cost);
                         rows[usize::from(row.query == 1)].push((row.episode_id.clone(), observed.values, *target));
                     }
@@ -45,7 +50,7 @@ pub fn fit(request: FitRequest, input_sha: Digest32) -> Result<Model> {
                     for fault in 0..2 {
                         let mut squared = 0_u128;
                         for (row, target) in dataset.source.episodes.iter().zip(&dataset.targets_q24) {
-                            let observed = transport::observe(row, pair, code, fault)?;
+                            let observed = observe(row, pair, code, fault)?;
                             bytes += observed.cost.bytes; episode_views += 1;
                             validation_wire.accumulate(&observed.cost);
                             let prediction = head::predict(&heads[usize::from(row.query == 1)], &row.episode_id, observed.values)?;
