@@ -1,0 +1,58 @@
+{
+  "started_utc": "2026-12-07T02:41:34.831554+00:00",
+  "tested_source_commit": "b78f8a7f0892d269dd06e0aca14d30aff5faa570",
+  "tested_codex_tree": "8937e1f98c0fa62d9ff3193e844d3885d9c15667",
+  "commands": [
+    {
+      "name": "fix",
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "fix",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "exit_code": 0,
+      "elapsed_nanos": 10859278666,
+      "logs": [
+        {
+          "name": "fix.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "fix.stderr.log",
+          "bytes": 4570,
+          "sha256": "b0254d8cd0d4e7170fec0ee82456d1422350ba5ec75b19b8ac994facd68d8995"
+        }
+      ]
+    },
+    {
+      "name": "fmt",
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "elapsed_nanos": 227831000,
+      "logs": [
+        {
+          "name": "fmt.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "fmt.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "test_rerun_after_fix_or_fmt": false,
+  "ended_utc": "2026-12-07T02:41:45.954968+00:00",
+  "working_changes": " codex-rs/hepta-neuron/src/cell_head_ridge.rs       |   4 +-\n .../hepta-neuron/src/cell_head_ridge_interval.rs   |  39 ++--\n .../src/cell_head_ridge_interval_bounds.rs         |  10 +-\n .../src/cell_head_ridge_interval_tests.rs          | 196 ++++++++++++++++-----\n .../src/cell_head_ridge_statistics_core.rs         |   4 +-\n codex-rs/hepta-neuron/src/lib.rs                   |   6 +-\n 6 files changed, 199 insertions(+), 60 deletions(-)\n",
+  "post_format_diff_sha256": "8f490b07c44814adb2f2e7aae7f0e10e275d65705118cbb2b34519dba8781709",
+  "post_format_diff_bytes": 21031
+}

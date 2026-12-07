@@ -1,17 +1,18 @@
 //! Opt-in interval qualification of rounded FP64 statistics fits.
 //! This profile changes numerical qualification, never model/source authority.
 
-use super::CellHeadRidgeStatisticsV1;
-use super::core::MomentView;
 use super::super::CellHeadEvaluationV1;
 use super::super::CellHeadFitReceiptV1;
 use super::super::CellHeadFitSampleV1;
 use super::super::CellHeadFitV1;
 use super::super::CellHeadRidgeError;
 use super::super::CellHeadRidgePlanV1;
+use super::CellHeadRidgeStatisticsV1;
+use super::core::MomentView;
 use crate::CellHeadArtifactV1;
 use crate::CellHeadV1;
-use crate::cell_head_ridge_solver::{self, RidgeSolution};
+use crate::cell_head_ridge_solver::RidgeSolution;
+use crate::cell_head_ridge_solver::{self};
 use std::time::Instant;
 
 #[path = "cell_head_ridge_interval_bounds.rs"]
@@ -86,8 +87,12 @@ impl CellHeadRidgeStatisticsV1 {
         plan: &CellHeadRidgePlanV1,
     ) -> Result<CellHeadRidgeIntervalFitV1, CellHeadRidgeError> {
         let (inner, qualification) =
-            self.moments().fit_using(parent, plan, Instant::now(), FitSolver::Interval)?;
-        Ok(CellHeadRidgeIntervalFitV1 { inner, qualification })
+            self.moments()
+                .fit_using(parent, plan, Instant::now(), FitSolver::Interval)?;
+        Ok(CellHeadRidgeIntervalFitV1 {
+            inner,
+            qualification,
+        })
     }
 }
 
@@ -114,9 +119,16 @@ pub(super) fn solve(
     rhs: Vec<f64>,
 ) -> Result<(RidgeSolution, CellHeadRidgeQualificationV1), CellHeadRidgeError> {
     let width = moments.parent.input_width() + 1;
-    let rows = moments.objective.channels().count(moments.parent.action_width());
-    if let Ok(Proposal { gram: a, rhs: h, coefficients, scale }) =
-        proposal(gram.clone(), rhs.clone(), width, rows)
+    let rows = moments
+        .objective
+        .channels()
+        .count(moments.parent.action_width());
+    if let Ok(Proposal {
+        gram: a,
+        rhs: h,
+        coefficients,
+        scale,
+    }) = proposal(gram.clone(), rhs.clone(), width, rows)
         && let Some((condition_upper, maximum_relative_residual_upper)) =
             bounds::certify(moments, ridge, scale, &a, &h, &coefficients)
     {
@@ -153,7 +165,9 @@ fn proposal(
     width: usize,
     rows: usize,
 ) -> Result<Proposal, CellHeadRidgeError> {
-    let scale = (0..width).map(|i| gram[i * width + i]).fold(/*init*/ 0.0, f64::max);
+    let scale = (0..width)
+        .map(|i| gram[i * width + i])
+        .fold(/*init*/ 0.0, f64::max);
     if !scale.is_finite() || scale <= 0.0 {
         return Err(CellHeadRidgeError::Numerical);
     }
@@ -195,5 +209,10 @@ fn proposal(
         }
         coefficients.extend(solution);
     }
-    Ok(Proposal { gram, rhs, coefficients, scale })
+    Ok(Proposal {
+        gram,
+        rhs,
+        coefficients,
+        scale,
+    })
 }

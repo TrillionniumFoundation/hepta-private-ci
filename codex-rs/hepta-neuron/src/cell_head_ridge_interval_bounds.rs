@@ -19,7 +19,10 @@ pub(super) fn certify(
     weights: &[f64],
 ) -> Option<(f64, f64)> {
     let p = moments.parent.input_width() + 1;
-    let k = moments.objective.channels().count(moments.parent.action_width());
+    let k = moments
+        .objective
+        .channels()
+        .count(moments.parent.action_width());
     if !ridge.is_finite()
         || ridge <= 0.0
         || ridge > 1e6
@@ -68,7 +71,10 @@ pub(super) fn certify(
         let w = &weights[row * p..(row + 1) * p];
         let expected = &h[row * p..(row + 1) * p];
         let wnorm = w.iter().map(|x| x.abs()).fold(/*init*/ 0.0, f64::max);
-        let hnorm = expected.iter().map(|x| x.abs()).fold(/*init*/ 0.0, f64::max);
+        let hnorm = expected
+            .iter()
+            .map(|x| x.abs())
+            .fold(/*init*/ 0.0, f64::max);
         if wnorm == 0.0 && hnorm == 0.0 {
             continue;
         }

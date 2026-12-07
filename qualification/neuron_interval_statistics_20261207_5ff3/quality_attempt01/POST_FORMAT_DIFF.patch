@@ -1,0 +1,479 @@
+diff --git a/codex-rs/hepta-neuron/src/cell_head_ridge.rs b/codex-rs/hepta-neuron/src/cell_head_ridge.rs
+index 9a110e9..edf76ee 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_ridge.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_ridge.rs
+@@ -31,6 +31,7 @@ pub use statistics::CELL_HEAD_ACTION_ONLY_CERTIFICATE_PROFILE_V1;
+ pub use statistics::CELL_HEAD_ACTION_ONLY_SOURCE_SET_PROFILE_V1;
+ pub use statistics::CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1;
+ pub use statistics::CELL_HEAD_RIDGE_CERTIFICATE_PROFILE_V1;
++pub use statistics::CELL_HEAD_RIDGE_INTERVAL_STATISTICS_PROFILE_V1;
+ pub use statistics::CELL_HEAD_RIDGE_STATISTICS_PROFILE_V1;
+ pub use statistics::CellHeadActionOnlyCertificateV1;
+ pub use statistics::CellHeadActionOnlySourceSetFitReceiptV1;
+@@ -41,11 +42,10 @@ pub use statistics::CellHeadActionOnlyStatisticsFitV1;
+ pub use statistics::CellHeadActionOnlyStatisticsV1;
+ pub use statistics::CellHeadRidgeCertificateV1;
+ pub use statistics::CellHeadRidgeGapUpperBoundV1;
+-pub use statistics::CellHeadRidgeStatisticsV1;
+-pub use statistics::CELL_HEAD_RIDGE_INTERVAL_STATISTICS_PROFILE_V1;
+ pub use statistics::CellHeadRidgeIntervalFitReceiptV1;
+ pub use statistics::CellHeadRidgeIntervalFitV1;
+ pub use statistics::CellHeadRidgeQualificationV1;
++pub use statistics::CellHeadRidgeStatisticsV1;
+ 
+ pub const CELL_HEAD_RIDGE_PROFILE_V1: &str = "cell-head-affine-ridge-native-f64-q24-v1";
+ const Q24: f64 = 16_777_216.0;
+diff --git a/codex-rs/hepta-neuron/src/cell_head_ridge_interval.rs b/codex-rs/hepta-neuron/src/cell_head_ridge_interval.rs
+index 67fad26..8b063f5 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_ridge_interval.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_ridge_interval.rs
+@@ -1,17 +1,18 @@
+ //! Opt-in interval qualification of rounded FP64 statistics fits.
+ //! This profile changes numerical qualification, never model/source authority.
+ 
+-use super::CellHeadRidgeStatisticsV1;
+-use super::core::MomentView;
+ use super::super::CellHeadEvaluationV1;
+ use super::super::CellHeadFitReceiptV1;
+ use super::super::CellHeadFitSampleV1;
+ use super::super::CellHeadFitV1;
+ use super::super::CellHeadRidgeError;
+ use super::super::CellHeadRidgePlanV1;
++use super::CellHeadRidgeStatisticsV1;
++use super::core::MomentView;
+ use crate::CellHeadArtifactV1;
+ use crate::CellHeadV1;
+-use crate::cell_head_ridge_solver::{self, RidgeSolution};
++use crate::cell_head_ridge_solver::RidgeSolution;
++use crate::cell_head_ridge_solver::{self};
+ use std::time::Instant;
+ 
+ #[path = "cell_head_ridge_interval_bounds.rs"]
+@@ -86,8 +87,12 @@ impl CellHeadRidgeStatisticsV1 {
+         plan: &CellHeadRidgePlanV1,
+     ) -> Result<CellHeadRidgeIntervalFitV1, CellHeadRidgeError> {
+         let (inner, qualification) =
+-            self.moments().fit_using(parent, plan, Instant::now(), FitSolver::Interval)?;
+-        Ok(CellHeadRidgeIntervalFitV1 { inner, qualification })
++            self.moments()
++                .fit_using(parent, plan, Instant::now(), FitSolver::Interval)?;
++        Ok(CellHeadRidgeIntervalFitV1 {
++            inner,
++            qualification,
++        })
+     }
+ }
+ 
+@@ -114,9 +119,16 @@ pub(super) fn solve(
+     rhs: Vec<f64>,
+ ) -> Result<(RidgeSolution, CellHeadRidgeQualificationV1), CellHeadRidgeError> {
+     let width = moments.parent.input_width() + 1;
+-    let rows = moments.objective.channels().count(moments.parent.action_width());
+-    if let Ok(Proposal { gram: a, rhs: h, coefficients, scale }) =
+-        proposal(gram.clone(), rhs.clone(), width, rows)
++    let rows = moments
++        .objective
++        .channels()
++        .count(moments.parent.action_width());
++    if let Ok(Proposal {
++        gram: a,
++        rhs: h,
++        coefficients,
++        scale,
++    }) = proposal(gram.clone(), rhs.clone(), width, rows)
+         && let Some((condition_upper, maximum_relative_residual_upper)) =
+             bounds::certify(moments, ridge, scale, &a, &h, &coefficients)
+     {
+@@ -153,7 +165,9 @@ fn proposal(
+     width: usize,
+     rows: usize,
+ ) -> Result<Proposal, CellHeadRidgeError> {
+-    let scale = (0..width).map(|i| gram[i * width + i]).fold(/*init*/ 0.0, f64::max);
++    let scale = (0..width)
++        .map(|i| gram[i * width + i])
++        .fold(/*init*/ 0.0, f64::max);
+     if !scale.is_finite() || scale <= 0.0 {
+         return Err(CellHeadRidgeError::Numerical);
+     }
+@@ -195,5 +209,10 @@ fn proposal(
+         }
+         coefficients.extend(solution);
+     }
+-    Ok(Proposal { gram, rhs, coefficients, scale })
++    Ok(Proposal {
++        gram,
++        rhs,
++        coefficients,
++        scale,
++    })
+ }
+diff --git a/codex-rs/hepta-neuron/src/cell_head_ridge_interval_bounds.rs b/codex-rs/hepta-neuron/src/cell_head_ridge_interval_bounds.rs
+index 85900a3..7ad5fd9 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_ridge_interval_bounds.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_ridge_interval_bounds.rs
+@@ -19,7 +19,10 @@ pub(super) fn certify(
+     weights: &[f64],
+ ) -> Option<(f64, f64)> {
+     let p = moments.parent.input_width() + 1;
+-    let k = moments.objective.channels().count(moments.parent.action_width());
++    let k = moments
++        .objective
++        .channels()
++        .count(moments.parent.action_width());
+     if !ridge.is_finite()
+         || ridge <= 0.0
+         || ridge > 1e6
+@@ -68,7 +71,10 @@ pub(super) fn certify(
+         let w = &weights[row * p..(row + 1) * p];
+         let expected = &h[row * p..(row + 1) * p];
+         let wnorm = w.iter().map(|x| x.abs()).fold(/*init*/ 0.0, f64::max);
+-        let hnorm = expected.iter().map(|x| x.abs()).fold(/*init*/ 0.0, f64::max);
++        let hnorm = expected
++            .iter()
++            .map(|x| x.abs())
++            .fold(/*init*/ 0.0, f64::max);
+         if wnorm == 0.0 && hnorm == 0.0 {
+             continue;
+         }
+diff --git a/codex-rs/hepta-neuron/src/cell_head_ridge_interval_tests.rs b/codex-rs/hepta-neuron/src/cell_head_ridge_interval_tests.rs
+index 5f74b07..48e9edb 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_ridge_interval_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_ridge_interval_tests.rs
+@@ -1,13 +1,19 @@
+-use super::{TestResult, parent, plan, sample, Q};
++use super::Q;
++use super::TestResult;
++use super::parent;
++use super::plan;
++use super::sample;
+ use crate::*;
+-use codex_hepta_types::{Generation, StableId};
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
+ use pretty_assertions::assert_eq;
+ 
+ #[test]
+ fn interval_fit_preserves_artifact_and_real_owner_holdout_boundaries() -> TestResult {
+     let parent = parent(/*width*/ 2, /*generation*/ 1, b"interval-encoder")?;
+     let rows = [(-Q, -Q), (-Q, Q), (Q, -Q), (Q, Q)]
+-        .into_iter().enumerate()
++        .into_iter()
++        .enumerate()
+         .map(|(id, (x, y))| sample(&parent, id, vec![x, y], vec![y + Q / 4, x / 2]))
+         .collect::<TestResult<Vec<_>>>()?;
+     let stats = CellHeadRidgeStatisticsV1::from_samples(&parent, &rows)?;
+@@ -17,29 +23,70 @@ fn interval_fit_preserves_artifact_and_real_owner_holdout_boundaries() -> TestRe
+     let fit = stats.fit_interval(&parent, &configured)?;
+     let receipt = fit.receipt();
+     let CellHeadRidgeQualificationV1::IntervalCertified {
+-        condition_upper, maximum_relative_residual_upper,
+-    } = receipt.qualification else { panic!("well-conditioned rows must certify") };
++        condition_upper,
++        maximum_relative_residual_upper,
++    } = receipt.qualification
++    else {
++        panic!("well-conditioned rows must certify")
++    };
+     assert!(condition_upper.is_finite() && condition_upper <= 1e6);
+-    assert!(maximum_relative_residual_upper.is_finite() && maximum_relative_residual_upper <= 1e-10);
++    assert!(
++        maximum_relative_residual_upper.is_finite() && maximum_relative_residual_upper <= 1e-10
++    );
+     assert_eq!(
+-        (receipt.profile, receipt.fit.training_digest, receipt.fit.authority),
+-        (CELL_HEAD_RIDGE_INTERVAL_STATISTICS_PROFILE_V1, original.receipt().training_digest,
+-         AuthorityPosture::DENY_ALL)
++        (
++            receipt.profile,
++            receipt.fit.training_digest,
++            receipt.fit.authority
++        ),
++        (
++            CELL_HEAD_RIDGE_INTERVAL_STATISTICS_PROFILE_V1,
++            original.receipt().training_digest,
++            AuthorityPosture::DENY_ALL
++        )
+     );
+     assert_ne!(receipt.fit.plan_digest, original.receipt().plan_digest);
+     let cold = CellHeadArtifactV1::from_bytes(&fit.artifact().to_bytes()?)?;
+-    assert_eq!((&cold, fit.artifact()), (original.artifact(), original.artifact()));
+-    let holdout = [sample(cold.head(), /*id*/ 100, vec![Q / 2, -Q / 4], vec![0, Q / 4])?];
++    assert_eq!(
++        (&cold, fit.artifact()),
++        (original.artifact(), original.artifact())
++    );
++    let holdout = [sample(
++        cold.head(),
++        /*id*/ 100,
++        vec![Q / 2, -Q / 4],
++        vec![0, Q / 4],
++    )?];
+     let evaluated = fit.evaluate_holdout(cold.head(), &holdout)?;
+     let control = original.evaluate_holdout(cold.head(), &holdout)?;
+     assert_eq!(
+-        (evaluated.evaluation_digest, evaluated.squared_error_q48, evaluated.authority),
+-        (control.evaluation_digest, control.squared_error_q48, AuthorityPosture::DENY_ALL)
++        (
++            evaluated.evaluation_digest,
++            evaluated.squared_error_q48,
++            evaluated.authority
++        ),
++        (
++            control.evaluation_digest,
++            control.squared_error_q48,
++            AuthorityPosture::DENY_ALL
++        )
+     );
+-    let replay = [sample(cold.head(), /*id*/ 101, vec![-Q, -Q], vec![0, 0])?];
+-    assert_eq!(fit.evaluate_holdout(cold.head(), &replay).map(|_| ()),
+-               Err(CellHeadRidgeError::SplitOverlap));
+-    let old_generation = [sample(&parent, /*id*/ 102, vec![Q / 2, -Q / 4], vec![0, 0])?];
++    let replay = [sample(
++        cold.head(),
++        /*id*/ 101,
++        vec![-Q, -Q],
++        vec![0, 0],
++    )?];
++    assert_eq!(
++        fit.evaluate_holdout(cold.head(), &replay).map(|_| ()),
++        Err(CellHeadRidgeError::SplitOverlap)
++    );
++    let old_generation = [sample(
++        &parent,
++        /*id*/ 102,
++        vec![Q / 2, -Q / 4],
++        vec![0, 0],
++    )?];
+     assert!(fit.evaluate_holdout(cold.head(), &old_generation).is_err());
+     Ok(())
+ }
+@@ -48,7 +95,8 @@ fn interval_fit_preserves_artifact_and_real_owner_holdout_boundaries() -> TestRe
+ fn inconclusive_certificate_preserves_original_success_and_refusal() -> TestResult {
+     let parent = parent(/*width*/ 2, /*generation*/ 1, b"interval-encoder")?;
+     let rows = [(-Q, -Q), (-Q, Q), (Q, -Q), (Q, Q)]
+-        .into_iter().enumerate()
++        .into_iter()
++        .enumerate()
+         .map(|(id, (x, y))| sample(&parent, id, vec![x, y], vec![y, x / 2]))
+         .collect::<TestResult<Vec<_>>>()?;
+     let full_rank = CellHeadRidgeStatisticsV1::from_samples(&parent, &rows)?;
+@@ -59,12 +107,21 @@ fn inconclusive_certificate_preserves_original_success_and_refusal() -> TestResu
+         let fit = full_rank.fit_interval(&parent, &configured)?;
+         assert_eq!(
+             (fit.artifact(), fit.receipt().qualification),
+-            (original.artifact(), CellHeadRidgeQualificationV1::OriginalSolverFallback)
++            (
++                original.artifact(),
++                CellHeadRidgeQualificationV1::OriginalSolverFallback
++            )
++        );
++        assert_ne!(
++            fit.receipt().fit.plan_digest,
++            original.receipt().plan_digest
+         );
+-        assert_ne!(fit.receipt().fit.plan_digest, original.receipt().plan_digest);
+         let expected = deficient.fit(&parent, &configured).map(|_| ());
+         assert!(expected.is_err());
+-        assert_eq!(deficient.fit_interval(&parent, &configured).map(|_| ()), expected);
++        assert_eq!(
++            deficient.fit_interval(&parent, &configured).map(|_| ()),
++            expected
++        );
+     }
+     Ok(())
+ }
+@@ -73,7 +130,9 @@ fn inconclusive_certificate_preserves_original_success_and_refusal() -> TestResu
+ fn both_worst_case_budgets_are_admitted_before_fit_without_mutation() -> TestResult {
+     let parent = parent(/*width*/ 1, /*generation*/ 1, b"interval-encoder")?;
+     let stats = CellHeadRidgeStatisticsV1::from_samples(
+-        &parent, &[sample(&parent, /*id*/ 1, vec![Q], vec![Q, 0])?])?;
++        &parent,
++        &[sample(&parent, /*id*/ 1, vec![Q], vec![Q, 0])?],
++    )?;
+     let saved = stats.clone();
+     let fit = stats.fit_interval(&parent, &plan())?;
+     let receipt = fit.receipt();
+@@ -82,12 +141,24 @@ fn both_worst_case_budgets_are_admitted_before_fit_without_mutation() -> TestRes
+         maximum_solver_multiply_adds: receipt.fit.solver_multiply_adds,
+         ..plan()
+     };
+-    assert_eq!(stats.fit_interval(&parent, &exact)?.artifact(), fit.artifact());
++    assert_eq!(
++        stats.fit_interval(&parent, &exact)?.artifact(),
++        fit.artifact()
++    );
+     for limited in [
+-        CellHeadRidgePlanV1 { maximum_solver_payload_bytes: exact.maximum_solver_payload_bytes - 1, ..exact.clone() },
+-        CellHeadRidgePlanV1 { maximum_solver_multiply_adds: exact.maximum_solver_multiply_adds - 1, ..exact.clone() },
++        CellHeadRidgePlanV1 {
++            maximum_solver_payload_bytes: exact.maximum_solver_payload_bytes - 1,
++            ..exact.clone()
++        },
++        CellHeadRidgePlanV1 {
++            maximum_solver_multiply_adds: exact.maximum_solver_multiply_adds - 1,
++            ..exact
++        },
+     ] {
+-        assert_eq!(stats.fit_interval(&parent, &limited).map(|_| ()), Err(CellHeadRidgeError::Budget));
++        assert_eq!(
++            stats.fit_interval(&parent, &limited).map(|_| ()),
++            Err(CellHeadRidgeError::Budget)
++        );
+         assert_eq!(&stats, &saved);
+     }
+     let original = stats.fit(&parent, &plan())?;
+@@ -97,7 +168,10 @@ fn both_worst_case_budgets_are_admitted_before_fit_without_mutation() -> TestRes
+         ..plan()
+     };
+     assert!(stats.fit(&parent, &original_budget).is_ok());
+-    assert_eq!(stats.fit_interval(&parent, &original_budget).map(|_| ()), Err(CellHeadRidgeError::Budget));
++    assert_eq!(
++        stats.fit_interval(&parent, &original_budget).map(|_| ()),
++        Err(CellHeadRidgeError::Budget)
++    );
+     assert_eq!(stats, saved);
+     Ok(())
+ }
+@@ -106,15 +180,29 @@ fn both_worst_case_budgets_are_admitted_before_fit_without_mutation() -> TestRes
+ fn interval_api_keeps_plan_parent_and_parameter_gates() -> TestResult {
+     let parent = parent(/*width*/ 1, /*generation*/ 1, b"interval-encoder")?;
+     let stats = CellHeadRidgeStatisticsV1::from_samples(
+-        &parent, &[sample(&parent, /*id*/ 1, vec![Q], vec![Q, 0])?])?;
++        &parent,
++        &[sample(&parent, /*id*/ 1, vec![Q], vec![Q, 0])?],
++    )?;
+     for ridge in [0.0, -1.0, f64::NAN, f64::INFINITY, 1_000_001.0] {
+         let invalid = CellHeadRidgePlanV1 { ridge, ..plan() };
+-        assert_eq!(stats.fit_interval(&parent, &invalid).map(|_| ()), Err(CellHeadRidgeError::Plan));
++        assert_eq!(
++            stats.fit_interval(&parent, &invalid).map(|_| ()),
++            Err(CellHeadRidgeError::Plan)
++        );
+     }
+     let other = self::parent(/*width*/ 1, /*generation*/ 2, b"interval-encoder")?;
+-    assert_eq!(stats.fit_interval(&other, &plan()).map(|_| ()), Err(CellHeadRidgeError::Binding));
+-    let no_delta = CellHeadRidgePlanV1 { maximum_parameter_delta_q24: 0, ..plan() };
+-    assert_eq!(stats.fit_interval(&parent, &no_delta).map(|_| ()), Err(CellHeadRidgeError::Delta));
++    assert_eq!(
++        stats.fit_interval(&other, &plan()).map(|_| ()),
++        Err(CellHeadRidgeError::Binding)
++    );
++    let no_delta = CellHeadRidgePlanV1 {
++        maximum_parameter_delta_q24: 0,
++        ..plan()
++    };
++    assert_eq!(
++        stats.fit_interval(&parent, &no_delta).map(|_| ()),
++        Err(CellHeadRidgeError::Delta)
++    );
+     Ok(())
+ }
+ 
+@@ -129,20 +217,41 @@ fn maximum_private_statistics_shape_and_exact_subtraction_match_original() -> Te
+     let weights = vec![0; width * (action_width + 2)];
+     let mut bias = vec![0; action_width + 2];
+     bias[action_width + 1] = Q / 2;
+-    let digest = canonical_cell_head_digest_v1(&cell, generation, encoder, width, action_width,
+-                                             &weights, &bias, /*abstain_threshold_q24*/ Q);
+-    let parent = CellHeadV1::new(cell, generation, encoder, digest, width, action_width,
+-                                 weights, bias, /*abstain_threshold_q24*/ Q)?;
++    let digest = canonical_cell_head_digest_v1(
++        &cell,
++        generation,
++        encoder,
++        width,
++        action_width,
++        &weights,
++        &bias,
++        /*abstain_threshold_q24*/ Q,
++    );
++    let parent = CellHeadV1::new(
++        cell,
++        generation,
++        encoder,
++        digest,
++        width,
++        action_width,
++        weights,
++        bias,
++        /*abstain_threshold_q24*/ Q,
++    )?;
+     let mut state = 7_u64;
+     let multiplier = 6364136223846793005;
+     let increment = 1442695040888963407;
+     let mut rows = Vec::new();
+     for id in 0..256 {
+-        let values = (0..width).map(|_| {
+-            state = state.wrapping_mul(multiplier).wrapping_add(increment);
+-            (state % (2 * Q + 1) as u64) as i64 - Q
+-        }).collect();
+-        let targets = (0..=action_width).map(|channel| ((id + channel) % 3) as i64 * Q / 3).collect();
++        let values = (0..width)
++            .map(|_| {
++                state = state.wrapping_mul(multiplier).wrapping_add(increment);
++                (state % (2 * Q + 1) as u64) as i64 - Q
++            })
++            .collect();
++        let targets = (0..=action_width)
++            .map(|channel| ((id + channel) % 3) as i64 * Q / 3)
++            .collect();
+         rows.push(sample(&parent, id, values, targets)?);
+     }
+     let full = CellHeadRidgeStatisticsV1::from_samples(&parent, &rows)?;
+@@ -152,7 +261,10 @@ fn maximum_private_statistics_shape_and_exact_subtraction_match_original() -> Te
+     merged.merge(&right)?;
+     assert_eq!(&merged, &full);
+     assert_eq!(merged.subtract(&right)?, Some(left.clone()));
+-    let configured = CellHeadRidgePlanV1 { ridge: std::f64::consts::PI, ..plan() };
++    let configured = CellHeadRidgePlanV1 {
++        ridge: std::f64::consts::PI,
++        ..plan()
++    };
+     for statistics in [&full, &left] {
+         let fit = statistics.fit_interval(&parent, &configured)?;
+         let original = statistics.fit(&parent, &configured)?;
+diff --git a/codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs b/codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs
+index 1be6763..fc7ab65 100644
+--- a/codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs
++++ b/codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs
+@@ -11,10 +11,12 @@ use super::super::validate_samples_for_targets;
+ use super::CELL_HEAD_ACTION_ONLY_SOURCE_SET_PROFILE_V1;
+ use super::CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1;
+ use super::CELL_HEAD_RIDGE_STATISTICS_PROFILE_V1;
+-use super::interval::{self, CellHeadRidgeQualificationV1, FitSolver};
+ use super::MAX_ROWS;
+ use super::Q;
+ use super::RowIdentity;
++use super::interval::CellHeadRidgeQualificationV1;
++use super::interval::FitSolver;
++use super::interval::{self};
+ use crate::CellHeadArtifactV1;
+ use crate::CellHeadV1;
+ use crate::MAX_CELL_HEAD_Q24_V1;
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+index 9788416..d9ed517 100644
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -143,6 +143,7 @@ pub use cell_head_ridge::CELL_HEAD_ACTION_ONLY_RIDGE_PROFILE_V1;
+ pub use cell_head_ridge::CELL_HEAD_ACTION_ONLY_SOURCE_SET_PROFILE_V1;
+ pub use cell_head_ridge::CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1;
+ pub use cell_head_ridge::CELL_HEAD_RIDGE_CERTIFICATE_PROFILE_V1;
++pub use cell_head_ridge::CELL_HEAD_RIDGE_INTERVAL_STATISTICS_PROFILE_V1;
+ pub use cell_head_ridge::CELL_HEAD_RIDGE_PROFILE_V1;
+ pub use cell_head_ridge::CELL_HEAD_RIDGE_STATISTICS_PROFILE_V1;
+ pub use cell_head_ridge::CellHeadActionOnlyCertificateV1;
+@@ -161,12 +162,11 @@ pub use cell_head_ridge::CellHeadFitV1;
+ pub use cell_head_ridge::CellHeadRidgeCertificateV1;
+ pub use cell_head_ridge::CellHeadRidgeError;
+ pub use cell_head_ridge::CellHeadRidgeGapUpperBoundV1;
+-pub use cell_head_ridge::CellHeadRidgePlanV1;
+-pub use cell_head_ridge::CellHeadRidgeStatisticsV1;
+-pub use cell_head_ridge::CELL_HEAD_RIDGE_INTERVAL_STATISTICS_PROFILE_V1;
+ pub use cell_head_ridge::CellHeadRidgeIntervalFitReceiptV1;
+ pub use cell_head_ridge::CellHeadRidgeIntervalFitV1;
++pub use cell_head_ridge::CellHeadRidgePlanV1;
+ pub use cell_head_ridge::CellHeadRidgeQualificationV1;
++pub use cell_head_ridge::CellHeadRidgeStatisticsV1;
+ pub use cell_head_ridge::fit_cell_head_action_only_ridge;
+ pub use cell_head_ridge::fit_cell_head_ridge;
+ pub use cell_head_training::CELL_HEAD_BUDGETED_RAW_TRAINING_PROFILE_V1;
