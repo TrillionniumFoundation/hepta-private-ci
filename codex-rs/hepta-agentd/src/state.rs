@@ -50,6 +50,8 @@ pub(crate) struct AgentdState {
     pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
     pub(crate) predecision_input_owner:
         std::sync::OnceLock<Arc<crate::AgentdPredecisionInputOwnerV1>>,
+    pub(crate) cell_learning_observation_owner:
+        std::sync::OnceLock<Arc<crate::AgentdCellLearningObservationOwnerV1>>,
     pub(crate) objective_runtime:
         std::sync::OnceLock<Arc<crate::objective_runtime::ObjectiveRuntimeHost>>,
     plasticity_runtime: std::sync::OnceLock<
@@ -200,6 +202,7 @@ impl AgentdState {
             objective_runtime: std::sync::OnceLock::new(),
             objective_input_owner: std::sync::OnceLock::new(),
             predecision_input_owner: std::sync::OnceLock::new(),
+            cell_learning_observation_owner: std::sync::OnceLock::new(),
             cognitive_ranker: std::sync::OnceLock::new(),
             production_operations: std::sync::OnceLock::new(),
             cognitive_retrieval_context: std::sync::OnceLock::new(),
@@ -688,8 +691,8 @@ impl AgentdState {
         let episode_id = request.run_id.clone();
         let run_snapshot_digest = request.snapshot.digest();
 
-        if self.predecision_input_owner.get().is_some() {
-            crate::predecision_input::capture_canonical_input(
+        let observed_input = if self.predecision_input_owner.get().is_some() {
+            let captured = crate::predecision_input::capture_canonical_input(
                 self,
                 record,
                 &request,
@@ -697,7 +700,10 @@ impl AgentdState {
             )
             .await?;
             self.require_current_run_start(record)?;
-        }
+            captured
+        } else {
+            None
+        };
         let intuition_request = inputs.intuition_request.clone();
 
         // Carry the current, authenticated durable generation and fence into both
@@ -726,7 +732,16 @@ impl AgentdState {
         // All fallible operations after policy commit stay inside this result.
         // The final conversion retains the receipt on every failure, including
         // either freshness check, run-lock acquisition and context attachment.
-        let admission = (|| match outcome {
+        let admission = (|| {
+            if let Some(owner) = self.cell_learning_observation_owner.get() {
+                owner.observe(
+                    &self.identity,
+                    &record.snapshot.run_id,
+                    observed_input.ok_or_else(|| AgentdError::Invalid("cell learning original input missing".into()))?,
+                    authenticated_intuition.as_ref().ok_or_else(|| AgentdError::Invalid("cell learning authenticated policy missing".into()))?,
+                )?;
+            }
+            match outcome {
             crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
                 let first_now = self.require_current_run_start(record)?;
                 let second_now = self.require_current_run_start(record)?;
@@ -779,6 +794,7 @@ impl AgentdState {
             }
             crate::AgentdIntelligenceProductOutcomeV1::SlowPath => {
                 Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath)
+            }
             }
         })();
         crate::intuition_policy_service::finish_canonical_admission(

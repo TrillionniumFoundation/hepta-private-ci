@@ -83,6 +83,14 @@ pub async fn run(
     let intelligence_invocation = config.intelligence_invocation_provider();
     let objective_input_owner = config.objective_input_owner();
     let predecision_input_owner = config.predecision_input_owner();
+    let cell_learning_observation_owner = config.cell_learning_observation_owner();
+    if cell_learning_observation_owner.is_some()
+        && (predecision_input_owner.is_none() || intuition_policy_host.is_none())
+    {
+        return Err(AgentdError::Invalid(
+            "cell learning observations require original predecision capture and authenticated policy".into(),
+        ));
+    }
     if predecision_input_owner.is_some() && objective_input_owner.is_none() {
         return Err(AgentdError::Invalid(
             "predecision requires original objective capture".into(),
@@ -139,6 +147,12 @@ pub async fn run(
             .predecision_input_owner
             .set(owner)
             .map_err(|_| AgentdError::Invalid("predecision input owner already attached".into()))?;
+    }
+    if let Some(owner) = cell_learning_observation_owner {
+        owner.require_identity(&identity)?;
+        state.cell_learning_observation_owner.set(owner).map_err(|_| {
+            AgentdError::Invalid("cell learning observation owner already attached".into())
+        })?;
     }
     if let Some(current) = retrieval_context {
         state

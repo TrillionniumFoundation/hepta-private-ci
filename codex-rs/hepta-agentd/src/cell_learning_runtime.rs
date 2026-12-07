@@ -1,0 +1,190 @@
+//! Bounded observations from the actual canonical daemon invocation.
+//!
+//! Original input and policy acknowledgement remain in their existing durable
+//! owners. This process-local handoff records a computation observed after that
+//! input capture; it cannot retroactively make a historical Decision V2 causal,
+//! attest an external teacher, or grant Replay, ModelUpdate or adoption.
+
+use std::collections::BTreeMap;
+use std::sync::Mutex;
+
+use codex_hepta_contracts::AgentId;
+use codex_hepta_intuition::ProductionDispositionV1;
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
+
+use crate::AgentdError;
+use crate::AgentdIdentity;
+use crate::AgentdIntuitionDecisionReceiptV2;
+use crate::AgentdObservedInvocationInputV1;
+use crate::descriptive_calibrated_request_from_bytes_v1;
+
+/// Constructed only after the canonical runner and authenticated policy commit.
+/// The policy's selected action is an observed local teacher label, not an
+/// independent reward or evidence that executing the action succeeded.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct AgentdCellLearningObservationV1 {
+    run_id: StableId,
+    input: AgentdObservedInvocationInputV1,
+    policy: AgentdIntuitionDecisionReceiptV2,
+    digest: Digest32,
+}
+
+impl AgentdCellLearningObservationV1 {
+    pub fn run_id(&self) -> &StableId {
+        &self.run_id
+    }
+    pub fn input(&self) -> &AgentdObservedInvocationInputV1 {
+        &self.input
+    }
+    pub fn policy(&self) -> &AgentdIntuitionDecisionReceiptV2 {
+        &self.policy
+    }
+    pub fn digest(&self) -> Digest32 {
+        self.digest
+    }
+    pub fn authority(&self) -> AuthorityPosture {
+        AuthorityPosture::DENY_ALL
+    }
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct CellLearningObservationCapacityV1 {
+    pub maximum_records: usize,
+    /// Bounds retained input/context bytes. Policy metadata is separately
+    /// bounded by the canonical request's 128-candidate limit and record count.
+    pub maximum_input_bytes: usize,
+}
+
+#[derive(Default)]
+struct Observations {
+    rows: BTreeMap<StableId, AgentdCellLearningObservationV1>,
+    input_bytes: usize,
+    capacity_refusals: u64,
+}
+
+/// Host-owned handoff for a separately authorized Memory/learning consumer.
+/// Capacity never evicts an existing observation or fails the ordinary task.
+/// Draining transfers descriptive data, not the original owners' authority.
+/// Crash recovery uses those owners; this queue does not reconstruct live
+/// observations from arbitrary files or historical receipts.
+pub struct AgentdCellLearningObservationOwnerV1 {
+    owner: AgentId,
+    generation: u64,
+    capacity: CellLearningObservationCapacityV1,
+    state: Mutex<Observations>,
+}
+
+impl AgentdCellLearningObservationOwnerV1 {
+    pub fn new(
+        owner: AgentId,
+        generation: u64,
+        capacity: CellLearningObservationCapacityV1,
+    ) -> Result<Self, AgentdError> {
+        if generation == 0
+            || !(1..=256).contains(&capacity.maximum_records)
+            || !(1..=16 * 1024 * 1024).contains(&capacity.maximum_input_bytes)
+        {
+            return Err(invalid("identity or capacity"));
+        }
+        Ok(Self {
+            owner,
+            generation,
+            capacity,
+            state: Mutex::new(Observations::default()),
+        })
+    }
+
+    pub(crate) fn require_identity(&self, identity: &AgentdIdentity) -> Result<(), AgentdError> {
+        if self.owner != identity.agent_id || self.generation != identity.spawn_generation {
+            return Err(invalid("Agent or generation"));
+        }
+        Ok(())
+    }
+
+    pub fn capacity_refusals(&self) -> Result<u64, AgentdError> {
+        Ok(self.state.lock().map_err(|_| invalid("owner poisoned"))?.capacity_refusals)
+    }
+
+    pub fn take(
+        &self,
+        run_id: &StableId,
+    ) -> Result<Option<AgentdCellLearningObservationV1>, AgentdError> {
+        let mut state = self.state.lock().map_err(|_| invalid("owner poisoned"))?;
+        let value = state.rows.remove(run_id);
+        if let Some(value) = &value {
+            state.input_bytes -= value.input.request_bytes().len() + value.input.run_context_bytes().len();
+        }
+        Ok(value)
+    }
+
+    // Sole product caller is start_canonical_intelligence, carrying the actual
+    // capture result across the runner and policy commit. No public constructor.
+    pub(crate) fn observe(
+        &self,
+        identity: &AgentdIdentity,
+        run_id: &StableId,
+        input: AgentdObservedInvocationInputV1,
+        policy: &AgentdIntuitionDecisionReceiptV2,
+    ) -> Result<(), AgentdError> {
+        self.require_identity(identity)?;
+        input.require_owner_run(identity, run_id).map_err(|_| invalid("original owner or run"))?;
+        let request = descriptive_calibrated_request_from_bytes_v1(input.request_bytes())
+            .map_err(|_| invalid("original request"))?;
+        if request.decision_id != policy.decision.decision.decision_id
+            || policy.service_receipt_digest.is_zero()
+            || policy.host_binding_digest.is_zero()
+            || policy.decision.authentication_digest.is_zero()
+            || policy.decision.decision.authority.grants_any()
+            || policy.decision.decision.propensities.len() > request.candidates.len()
+        {
+            return Err(invalid("policy binding"));
+        }
+        match &policy.decision.decision.disposition {
+            ProductionDispositionV1::Selected(selected) => {
+                if policy.learning.is_none()
+                    || policy.production_record_id.as_ref().map(StableId::as_str)
+                        != Some(input.expected_decision_record_id())
+                    || !request.candidates.iter().any(|candidate| &candidate.candidate_id == selected)
+                {
+                    return Err(invalid("selected policy acknowledgement"));
+                }
+            }
+            ProductionDispositionV1::Abstained(_) | ProductionDispositionV1::SlowPath(_) => {
+                if policy.learning.is_some() || policy.production_record_id.is_some() {
+                    return Err(invalid("nonselected policy acknowledgement"));
+                }
+            }
+        }
+        let mut bytes = b"hepta.agentd.cell-learning-observation.v1".to_vec();
+        bytes.extend_from_slice(input.anchor().checkpoint_digest.as_array());
+        bytes.extend_from_slice(policy.service_receipt_digest.as_array());
+        bytes.extend_from_slice(run_id.as_str().as_bytes());
+        let digest = Digest32::of_bytes(&bytes);
+        let mut state = self.state.lock().map_err(|_| invalid("owner poisoned"))?;
+        if let Some(previous) = state.rows.get(run_id) {
+            return if previous.input == input && previous.policy == *policy && previous.digest == digest {
+                Ok(())
+            } else {
+                Err(invalid("changed observation"))
+            };
+        }
+        let total = state.input_bytes.checked_add(input.request_bytes().len())
+            .and_then(|value| value.checked_add(input.run_context_bytes().len()))
+            .ok_or_else(|| invalid("capacity"))?;
+        if state.rows.len() >= self.capacity.maximum_records || total > self.capacity.maximum_input_bytes {
+            state.capacity_refusals = state.capacity_refusals.saturating_add(1);
+            return Ok(());
+        }
+        state.rows.insert(run_id.clone(), AgentdCellLearningObservationV1 {
+            run_id: run_id.clone(), input, policy: policy.clone(), digest,
+        });
+        state.input_bytes = total;
+        Ok(())
+    }
+}
+
+fn invalid(reason: &str) -> AgentdError {
+    AgentdError::Invalid(format!("cell learning observation: {reason}"))
+}

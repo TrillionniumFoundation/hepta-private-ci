@@ -84,6 +84,7 @@ pub struct AgentdConfig {
     objective_profile_file: Option<PathBuf>,
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
     predecision_input_owner: Option<std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>>,
+    cell_learning_observation_owner: Option<std::sync::Arc<crate::AgentdCellLearningObservationOwnerV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
@@ -211,6 +212,7 @@ impl AgentdConfig {
             objective_profile_file: None,
             objective_input_owner: None,
             predecision_input_owner: None,
+            cell_learning_observation_owner: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
             production_operations: None,
@@ -642,6 +644,26 @@ impl AgentdConfig {
 
     pub fn identity(&self) -> &AgentdIdentity {
         &self.identity
+    }
+
+    /// Capture actual canonical policy observations for a host-owned consumer.
+    /// Startup requires the original predecision owner and authenticated policy.
+    pub fn with_cell_learning_observation_owner(
+        mut self,
+        owner: std::sync::Arc<crate::AgentdCellLearningObservationOwnerV1>,
+    ) -> Result<Self, AgentdError> {
+        owner.require_identity(&self.identity)?;
+        if self.cell_learning_observation_owner.is_some() {
+            return Err(AgentdError::Invalid("cell learning observation owner already configured".into()));
+        }
+        self.cell_learning_observation_owner = Some(owner);
+        Ok(self)
+    }
+
+    pub(crate) fn cell_learning_observation_owner(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdCellLearningObservationOwnerV1>> {
+        self.cell_learning_observation_owner.clone()
     }
 
     pub(crate) fn into_parts(self) -> (AgentdIdentity, FleetRegistry, File) {
