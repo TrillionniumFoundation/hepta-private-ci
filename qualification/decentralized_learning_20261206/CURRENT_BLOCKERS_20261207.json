@@ -17,14 +17,14 @@
       "id": "current_published_parent_read",
       "status": "qualified_bounded_scope",
       "commit": "087a70aac5b91e2ccd0b03f44f90a06ce812be06",
-      "evidence": "native scoped regression 1/1; warm+cold gen2 parent -> gen3 numeric probe; actual withdrawal",
-      "remaining": "production CLI existing-owner recovery and actual-use entry",
+      "evidence": "native scoped regression 1/1; original journal/witness/Artifact owner files reopened while retaining process-local published capability; actual withdrawal",
+      "remaining": "fully cold published-capability recovery and production CLI actual parent use",
       "follow_on_commit": "0eeb9b34e476bca592b528e55aec21c9d3ce96e7"
     },
     {
       "id": "dual_purpose_replay_join",
       "status": "qualified_bounded_scope",
-      "remaining": "CLI restore/use integration; not independent-user federation",
+      "remaining": "complete CLI Artifact parent/continuation join; not independent-user federation",
       "commit": "9f0c651e628106dd3a1f527be67e55f43d6c5335",
       "evidence": "5 native Memory tests and formal continuation integration; same authenticated agent/workspace, separate DBs and purposes"
     },
@@ -32,41 +32,75 @@
       "id": "fresh_model_update_gen3_publication",
       "status": "qualified_native_integration",
       "commit": "0eeb9b34e476bca592b528e55aec21c9d3ce96e7",
-      "evidence": "1/1 native regression; two real authorized synthetic fits, formal gen3 publish and original journal/witness/owner cold reopen; actual ancestor withdrawal and source registry revoke",
-      "remaining": "CLI existing-owner restore; independent-user utility and adoption",
+      "evidence": "1/1 native regression; two real authorized synthetic fits, formal gen3 publish, original journal/witness/owner reopen retaining process-local published handle; actual ancestor withdrawal and source registry revoke",
+      "remaining": "full cold Artifact capability and gen3 CLI; independent-user utility/adoption",
       "provider_calls": 0,
       "adoption": false,
       "pouw": false
     },
     {
+      "id": "operator_cold_source_restore",
+      "status": "qualified_independent_native_cli_processes",
+      "source_commit": "b2359334eb7dfb2334bba8aec417875c81247b5a",
+      "owner_helper_commit": "3daca2a4c9a0738c682f966c81e20f9fa0c6e944",
+      "prs": [
+        8074,
+        8075
+      ],
+      "evidence": "1/1 native regression;3 separate cold CLI successes;2 wrong-pin refusals;actual missing cut/registry files refuse with no creation;actual policy revocation refuses;12 total synthetic provider calls/2fits across2 explicitly retained attempts",
+      "scope": "same authenticated agent/workspace;original300s grants;source currentness only at callback",
+      "remaining": "cold Artifact CURRENT/selected-parent use and full gen3 CLI;long-term reauthorization"
+    },
+    {
+      "id": "cold_published_capability_and_cli_continuation",
+      "status": "open_integration_in_progress",
+      "remaining": "reconstruct original published capability only from actual ACK+strict journal/current source and explicit required registry-head pin;then actual CLI publication/selected-parent continuation",
+      "semantic_boundary": "registry append does not elect a latest model or automatically revoke an older eligible candidate"
+    },
+    {
       "id": "native_hepta_chain_model_family",
       "status": "native_numerical_reader_qualified",
       "candidate": "662f1fc5fa1b28ed14007e3ea9eacbb4766282e6",
-      "remaining": "native family prospective panel/current-owner/usefulness/adoption/settlement join",
+      "remaining": "typed declared-panel grading is now separately qualified; original evaluation/panel owners, target once fence, actual use and settlement remain",
       "evidence_commit": "3db98d56c31e74bdd893ec78cf84ef8da7c1233b",
       "evidence": "8 native Linux tests, external original artifact CLI 6/6 outputs, scoped strict Clippy"
+    },
+    {
+      "id": "native_label_separated_grading",
+      "status": "qualified_declared_data_relationships",
+      "source_commit": "202d949405c0180ecede671231e5e6f8d9e0cd16",
+      "evidence_commit": "e3dced9803e91d8a3f98c0f573fe3d276d3a864d",
+      "pr": 1073,
+      "evidence": "18/18 native tests;scoped Clippy-Dwarnings;5 external CLI results including actualgen3 known-training leakage refusal",
+      "remaining": "original evaluation-purpose owner;independent panel/label owner and complete exposure;real target once fence,physical metering,FinalUse and settlement",
+      "independent_usefulness": false,
+      "adoption": false,
+      "pouw": false
     },
     {
       "id": "incremental_fixed_prior_numerics",
       "status": "qualified_standalone",
       "source_commit": "840a1897148e9876e6d5a569b1a0a9426aaa0f09",
       "evidence": "7392 prefix checks, zero Q24 differences; 16 source-withdrawal subsets; original gates retained",
-      "remaining": "native profile/API/budget integration; general-f64 certificate separately adapted and executed"
+      "remaining": "native square-root-QR API/profile integration; the separately qualified native interval API uses original Cholesky arithmetic"
     },
     {
       "id": "certified_numerical_speed",
       "status": "observed_standalone",
       "evidence": "same-round median 1.72x at p15 and 3.98x at p65; p4 effectively unchanged; separate general-f64 same-Cholesky certificate p65 1.977x, 1296 cases with zero coefficient-bit mismatches",
-      "remaining": "product integration and end-to-end throughput; formal native train join469ms vs learner attempt0.999ms"
+      "remaining": "whole online pipeline throughput; opt-in native Cholesky API qualified separately without new speed claim; actual train join469ms vs learner attempt0.999ms"
     },
     {
       "id": "general_f64_native_solver_certificate",
-      "status": "qualified_standalone",
+      "status": "qualified_standalone_and_native_opt_in_api",
       "source_commit": "f56509103ceeaeedc40b7ad45046d6ae41653693",
       "evidence_commit": "9b7ecfb65c7faf4789d31e8b32e072154579b6e3",
       "evidence": "1296 cases:756 certificates/540 original-solver fallbacks/240 matching refusals; zero coefficient-bit mismatch;7 exact traces and independent review",
-      "scope": "actual rounded normalized A/h; not exact unrounded objective; no native product API modification",
-      "remaining": "explicit native profile, private moments binding, budget/fallback accounting and actual crate/API regression"
+      "scope": "actual rounded normalized A/h; private unit-weight moments; original fallback; opt-in all-channel API only; DENY_ALL",
+      "remaining": "explicit adoption by actual action-only/source-set learner, whole-pipeline performance, unrounded-objective/Q24 broader guarantees",
+      "native_source_commit": "b78f8a7f0892d269dd06e0aca14d30aff5faa570",
+      "native_evidence_commit": "70dd9c6a6bf1fd273287b8fa1faa810a3449a7e0",
+      "native_evidence": "441/441 native Nextest,0 skipped,5 new API regressions; distinct profile; worst-case175936B/2695062work atp65k17; independent static review"
     },
     {
       "id": "hcsn_error_contract",

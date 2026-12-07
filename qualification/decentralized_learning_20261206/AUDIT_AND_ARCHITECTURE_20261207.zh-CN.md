@@ -17,16 +17,19 @@
 | 对象 | 固定版本 |
 |---|---|
 | Hepta main 初始审计头 | `494689d10dde0883f9140b9ed6c42f1c97833fac` |
-| Hepta 最新原生 operator 审计基线 | `19abea1ce8eada2716361c87f8113f1af3b7c227` |
+| Hepta 本轮原生 operator 审计基线 | `19abea1ce8eada2716361c87f8113f1af3b7c227` |
 | 既有连续训练研究与实验基线 | `2f5f76f7d1acc38b8ebd408b25da8241c8e51673` |
 | Chain main 初始审计头 | `59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88` |
-| Chain 最新 composed guards 基线 | `4023a05c180a9913d6fe99de18db20a387019e39` |
+| Chain 本轮 composed guards 基线 | `4023a05c180a9913d6fe99de18db20a387019e39` |
 | 本次 Chain 冻结输入修复 | `70cc862b073defb1e3e252f0c3420abe3ca11b81` |
 | 本次已验证的 published-parent 读取 | `087a70aac5b91e2ccd0b03f44f90a06ce812be06` |
 | 双 purpose 原生 Memory/Current join | `9f0c651e628106dd3a1f527be67e55f43d6c5335` |
 | 新 ModelUpdate 与正式 gen3 发布回归 | `0eeb9b34e476bca592b528e55aec21c9d3ce96e7` |
 | Chain 原生同模型族读取及 Linux 实跑证据 | `3db98d56c31e74bdd893ec78cf84ef8da7c1233b` |
 | 一般 f64 ridge 证书实际执行记录 | `9b7ecfb65c7faf4789d31e8b32e072154579b6e3` |
+| Neuron 原生 opt-in API、441 回归及独立审查 | `70dd9c6a6bf1fd273287b8fa1faa810a3449a7e0` |
+| 原 operator owners 与独立进程 source 冷恢复 | `b2359334eb7dfb2334bba8aec417875c81247b5a` |
+| Chain 标签分离评分与真实训练输入泄漏拒绝 | `e3dced9803e91d8a3f98c0f573fe3d276d3a864d` |
 
 完整路径/分支盘点与源码审查是不同层次。Chain 初始 main 有 41,834 个文件，其中 36,222 个属于 evidence；本次保留了 152 个分支头的清单。枚举这些路径不意味着每一份历史证据都重新执行，也不意味着全部第三方代码已经获得逐行安全证明。深审集中在用户目标实际经过的数值 Cell、训练身份、Memory Replay、CURRENT、publication、代际继承、Circuit 评估、贡献归属和结算路径；新的验证均标明具体目标与来源。
 
@@ -38,6 +41,10 @@
 - [双 purpose 的真实 Memory/Current 组合 PR #8071](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8071)
 - [正式第二批授权与 gen3 发布 PR #8072](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8072)
 - [Chain 同模型族原生读取 PR #1072](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1072)
+- [Neuron 原生区间证书 API PR #8073](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8073)
+- [原 operator owners 重开 PR #8074](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8074)
+- [独立进程 source 冷恢复 CLI PR #8075](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8075)
+- [Chain 原生标签分离评分 PR #1073](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1073)
 
 这些是候选分支的工作，未据此修改 main 的生产资格或共识标志。
 
@@ -51,13 +58,17 @@
 
 `operator_runtime_owners.rs::new_operator_parent` 仍为每批创建 generation 1、零权重和固定 bias 的父本。重复运行多个批次不会自动累积为同一个持续学习模型。
 
-本次补出的 `with_current_parent` 确实能在当前来源和 Artifact 仍有效时，读取同一份已发布 generation 2 参数，在原始 journal/独立 witness/Artifact owner 冷恢复后做出 generation 3 数值产物。回归 1/1 通过，实际祖先撤回和 postcheck 时钟失败均按原合同拒绝继续使用。
+本次补出的 `with_current_parent` 确实能在当前来源和 Artifact 仍有效时，读取同一份已发布 generation 2 参数，在原始 journal/独立 witness/Artifact owner 文件重开后做出 generation 3 数值产物。这里仍保留进程内的 published 对象，不等于 published capability 在进程完全消失后的独立恢复。回归 1/1 通过，实际祖先撤回和 postcheck 时钟失败均按原合同拒绝继续使用。
 
 随后已完成双 purpose join，并实际打通第二批新 ModelUpdate、原 strict journal 完成和正式 gen3 发布。旧、新 Replay purpose 保持不同，没有重标原 grant；两层锁按原 owner/path 排序，保留 Memory 和两边 Current 后置检查。Memory 层 5/5 针对回归通过，正式 gen3 集成回归 1/1 通过。
 
 正式 gen3 原产物 SHA256 为 `0ad7061e67085f0ae212ecd01f6bd832c1be08a3a5132fe39f733efadbdfdf63`，691 bytes。重新打开原 journal、独立 witness 和 Artifact owner 后读回相同产物；祖先撤回实际返回 `Manifest(WithdrawnDataset)`。真实第二 registry revoke 后，已进入的 outcome 与 `[Ok, Err(SourceUseDenied)]` 后置结果同时保留。
 
-这个 HostCurrentCut 组合仍限于同一 authenticated agent/workspace 的两个数据库和不同 purpose，不能称为两个独立用户的联邦学习。第二批是 2 个 authored 训练行、1 个旧 retention input，0 provider 调用，未采用策略、未结算。CLI 仍需恢复既有 owner，并从原 owner 按旧 policy IDs 重新读取真实 grants；SharedExperienceUse 不是可任意从 JSON 重建的权限。该恢复入口正继续接线。
+这个 HostCurrentCut 组合仍限于同一 authenticated agent/workspace 的两个数据库和不同 purpose，不能称为两个独立用户的联邦学习。第二批是 2 个 authored 训练行、1 个旧 retention input，0 provider 调用，未采用策略、未结算。随后已新增真实 `--verify-current-source` CLI：由原 owner 按旧 policy IDs 重读 grants，经严格 journal、独立 witness、原 Memory CurrentCut 和 Replay callback 比较。SharedExperienceUse 没有从 JSON 重建。一个实际原 operator 退出后，三个独立 CLI 进程恢复成功；错误 pin、原 cut/registry 文件缺失和实际原 policy 撤销全部拒绝，未重建 owner 或续期。受验 1/1 通过；两次显式 fixture 总计 12 个本地 synthetic-provider AppServer 调用与 2 次授权 fit，首轮只是错误诊断字符串断言失败，其实际撤销拒绝记录保留。
+
+这个 CLI 当前明确报告 `current_parent_artifact_verified=false`。source 当前性验证仅对那个 callback 边界成立；完整 Artifact published capability 的进程冷恢复、显式发布与 gen3 CLI 续训还在接线。原源 grant 的 300 秒和 Memory owner 的一小时期限没有放宽。另须区分 Artifact registry 的当前 frontier 与选定模型：新增 registry entry 不自动撤销旧 eligible candidate，也不是全局模型选主。恢复必须同时核对选择的 artifact digest 和实际所需 registry head。
+
+[真实 source 冷恢复证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/b2359334eb7dfb2334bba8aec417875c81247b5a/qualification/operator_cold_source_cli_20261207_5ff3)。
 
 [双 purpose 证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/9f0c651e628106dd3a1f527be67e55f43d6c5335/qualification/cell_dual_replay_join_20261207_5ff3)；[正式 gen3 证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/0eeb9b34e476bca592b528e55aec21c9d3ce96e7/qualification/cell_authorized_continuation_20261207_5ff3)。
 
@@ -71,7 +82,11 @@ Hepta 的 `cell-head-affine-q24-v1` 发布物有自己的 encoder digest、动�
 
 独立 data-only Rust reader 已实际通过 Linux 8/8 原生测试。CLI 另行读取从 Hepta 已发布提交取回的原 659-byte candidate，六个 Q24 输出全部一致；同源 strict scoped Clippy 也通过。精确代码为 `662f1fc5fa1b28ed14007e3ea9eacbb4766282e6`，完整证据保存在 `3db98d56c31e74bdd893ec78cf84ef8da7c1233b`。先前 Mac 构建失败及 cloud SIGKILL 原日志保留，没有放松既有平台、锁文件或资格标志。
 
-这补上同模型族的字节和算术消费者；它仍不进入 Node intake、VerifiedCell、ModelUpdate 或结算。实际源许可在测试末尾已过期或撤回，保存 bytes 只支持历史数值回放。现有 prospective Python evaluator 固定接收另一 experimental-model/frozen-circuit-bundle，Rust public_evaluation 是签名意见 commit/reveal，并不提供这个 native head 的客观效用入口；下一接缝是标签隔离、模型/面板/行/动作和来源暴露绑定，而不是改 schema 名字。
+这补上同模型族的字节和算术消费者；它仍不进入 Node intake、VerifiedCell、ModelUpdate 或结算。实际源许可在测试末尾已过期或撤回，保存 bytes 只支持历史数值回放。现有 prospective Python evaluator 固定接收另一 experimental-model/frozen-circuit-bundle，Rust public_evaluation 是签名意见 commit/reveal，并不提供这个 native head 的客观效用入口；本次随后补上 typed 标签分离接缝：worker 输入没有标签，返回只可由真实 replay 构造的 opaque prediction；grader 对独立保留的 bytes/pins 验证 pair、代际、动作顺序、panel/row/input 和已知 exposure。18/18 Linux 原生测试、strict scoped Clippy 与 5 项外部文件 CLI 均通过。对真实 gen2/gen3 工件，把已训练行声称为未来输入，实际返回 `DENSE_EVAL_KNOWN_FUTURE_INPUT`。
+
+这仍是声明数据关系的验证。typed 分离不等于独立管理的秘密标签库或进程隔离；已知输入集合不证明祖先暴露完整。正、零、负收益均只输出计数，未产生 useful/adopted/reward 权限。actual evaluation-purpose owner、独立未来面板和 target durable once fence 仍须接入。
+
+[评分接口、真实泄漏拒绝与完整执行证据](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/e3dced9803e91d8a3f98c0f573fe3d276d3a864d/evidence/native-hepta-panel-grading-20261207-5ff3)。
 
 [完整 Linux 记录与边界](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/3db98d56c31e74bdd893ec78cf84ef8da7c1233b/evidence/native-hepta-head-replay-20261207-5ff3)。
 
@@ -231,7 +246,11 @@ WeightCode、TF-OPD 及相关 2026 年末结果应按研究/预印本状态使�
 
 1296 个固定数值组合中 756 个证书通过、540 个回退，其中 240 个新旧均拒绝；成功结果的系数 bits 零差异。七份实际 trace 的原行、精确 Gram 和 488 个残差分量通过 Fraction 核验，并另有独立源码/数学审查。该证书对象是实际舍入后的 A/h，未声称求得原始未舍入 ridge 目标的精确解。相同轮次每 64 次调用的中位耗时，p65 从 13.247084 ms 降到 6.701584 ms，约 1.98 倍；p4/p15 仅约 1.08/1.06 倍，接近微基准噪声。它与 QR 轮次计量对象不同。
 
-一般 f64 的数学与独立数值适配已完成；原生产品仍需明确 profile、私有数据来源绑定、完整预算/回退成本、真实 crate/API 回归，不能把独立运行直接称为部署。
+一般 f64 证书随后已接入实际 `CellHeadRidgeStatisticsV1::fit_interval` opt-in API，保留私有单位权重统计量的来源。新结果类型显式区分 IntervalCertified 和 OriginalSolverFallback，plan digest 增加独立 profile 域；原 API、action-only/source-set learner、ModelUpdate 与 adoption 路径仍使用原 profile。
+
+实际 `just test -p codex-hepta-neuron --locked --offline` 运行 4 个二进制，441/441 通过、0 skipped。五个新回归覆盖接受、成功回退、原拒绝、预算、原父本/参数/holdout gates，以及最大 65×17、256 行的真实 owner batch。新预算在求解分配前容纳最坏 attempted+fallback：最大 175936 字节浮点 payload、2695062 个声明数值工作单位；不是总 FLOPs、RSS 或全流程成本。独立数学/代码审查另行确认上界与 private Gram 前提。fix/fmt 完成后按 AGENTS 不重跑测试，原受验树与格式后树分别记录。
+
+[原生 API、完整 441-test 日志及独立审查](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/70dd9c6a6bf1fd273287b8fa1faa810a3449a7e0/qualification/neuron_interval_statistics_20261207_5ff3)。这完成的是实际 crate 的显式新数值入口，没有据此宣称现行在线 learner 已启用或整条训练流水线加速。上面的增量 QR 实现依然是独立 qualification；不能把其 3.98x 计时移给这个 Cholesky API。
 
 [第一轮完整结果](incremental_ridge_20261207/README.zh-CN.md)；
 [第二轮证明、原始 trace、独立 Fraction 核验和计时](certified_ridge_20261207/README.zh-CN.md)；
@@ -244,6 +263,8 @@ WeightCode、TF-OPD 及相关 2026 年末结果应按研究/预印本状态使�
 首轮小型 Cell 的单次 parent wrapper 为 133.914250 ms，内含 fit 0.186041 ms，其中 solver 0.108500 ms。该例即使删除整个 fit，该 wrapper 时间最多只减少约 0.139%。
 
 正式第二批训练又记录了不同的完整边界：双 Current/SQLite/binding admission 74.097250 ms；parent wrapper 347.923125 ms，内含 admission fsync 4.139084 ms 与 fresh journal.admit.run 184.070666 ms；训练 pair 总计 469.247250 ms。其 learner attempt 0.998875 ms，包含 fit 和两次 retention evaluation。发布调用 165.627334 ms、发布 pair 总计 548.064458 ms。
+
+真实 source 冷恢复的三个独立 CLI 内部观测约为 557.5、673.7、674.7 ms，包含原文件、owner、journal、权限和边界回执，排除最终 result 写入。这三个观测来自同一个小型 fixture，不是吞吐 benchmark。
 
 这些区间互相嵌套，不能相加，也不能将两轮不同边界当成性能回退或改进。它们支持“非数值阶段占比大”的判断，尚不足以把开销归因于某种签名、磁盘或具体检查。优化必须保留当前授权和撤回语义，并继续按真实阶段测量。
 
@@ -276,7 +297,7 @@ WeightCode、TF-OPD 及相关 2026 年末结果应按研究/预印本状态使�
 
 已完成的数值证书、冻结字段修复、双 purpose 组合、正式 gen3 发布和同模型族回放是具体进展。以下是目标仍然要求的证据，不因已有回归通过而消失：
 
-- 将已跑通的 fresh Replay/ModelUpdate、同父本续训和正式 gen3 发布接进生产 CLI 的既有 owner 恢复与实际使用；一般 f64 证书还需产品 profile/预算集成。
+- 将已跑通的 fresh Replay/ModelUpdate、同父本续训和正式 gen3 发布接进完整 CLI：source owner 的独立进程恢复已完成，Artifact published capability 的冷恢复、选择与使用仍需闭合；一般 f64 证书的原生 opt-in profile/预算已完成，现行 online learner 尚未启用。
 - 真正授权的多 teacher 轨迹与学生 on-policy 纠正，含跨任务保留和冷启动。
 - 统一表示/消息 ABI 与可训练的生成机制，证明脱离 teacher 的广泛任务能力。
 - 低通信、丢包/迟到、节点掉线条件下的 Circuit 学习和任务净收益。
