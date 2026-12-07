@@ -105,7 +105,7 @@ all older immutable source capsules are preserved.
 
 The eight committed native actor stages after `16d786119`, through
 `6b682626ba2a9e2284f5e99485eda26c2d504a50`, have now been cherry-picked in
-order. The current `hepta-agentd` subtree is byte identical to that source.
+order. At that checkpoint the `hepta-agentd` subtree was byte identical to that source.
 Its owner reports 373 passing full daemon tests followed by fix/fmt. These
 stages bind the original decision and ACK to the registered-program FinalUse
 fence and actual outcome ledger, with cold recovery. Actual model/native
@@ -179,3 +179,55 @@ confirmation split must remain unused for retention hyperparameter or
 structure selection until that retention protocol and candidate are sealed.
 Classification or retention success alone does not qualify external action
 authority or autonomous software-task success.
+
+## Later observed-goal, source-memory, and cost stages
+
+The subsequent nineteen native commits through
+`d2ec5b5df3397734e5175b8cb0df36a127e352b1` were imported with their original
+commit references. The native subtree, caller inventory, and qualification
+subtree exactly match the owner's source. Its retained actual full gate is
+387 passed with nine skipped, followed by B4 and fix/fmt. Earlier 373 and 381
+gates are historical overlapping suites, not additional independent tests.
+The actual native model transport retains its original failed FP32 round-trip
+and selected-policy HOLD. The later observed-credit protocol checks do not
+assert successful ordinary daemon model-feedback activation or RSI.
+
+Ordinary alpha source-memory and its complete original-credit cold helper are
+imported from committed root stages through `5d5b202e`. The parent evidence
+keeps all exposure qualifications. Alpha development is an ordinary program
+representation mechanism; its coverage gain does not establish a seven-cell
+advantage. The independent scope review also retains the actual set-order,
+internal-NaN, and serialization counterexamples that narrowed the contract.
+
+The clock subtree now includes committed stages through `50aa88bf`:
+matched-reference failures, fresh response checks, ordinary single-track
+equivalence, readout alignment, and response-credit diagnostics. Each stage
+has its own exact source manifest. The stronger ordinary controls and all
+failed utility gates remain visible. Large remote original arrays are identified
+by their original paths and hashes; a local metadata import does not claim
+those separate arrays were copied. The original sixth confirmation request
+remains UNKNOWN and its six-seed qualification is not a pass.
+
+The model-versus-checker cost v1 is retained as an actual failed experiment:
+the ordinary first block executed nineteen programs; the model block failed
+before its first forward. Its repaired v2 remains an unknown submission with
+an actual denied `kernels.get` observation. It is not silently retried or used
+to construct a completed comparison.
+
+The separate source-memory cost implementation uses frozen identity and alpha
+memory, two explicit paired ABBA blocks, and fresh check-until-success
+executions. Its first retained old-source boundary uses eight fresh workers,
+forty actual program calls, three pairs from one already-exposed group, and
+zero new fits or neural calls. All seventeen logic gates pass; the registered
+72-pair/24-group gate correctly remains false. A later real serialization
+failure check retains its spent attempt and missing targets, with no fabricated
+complete call count. Four actual unit checks pass before the real repository
+formatter; protected source and frozen capsule bytes remain unchanged.
+
+The full original 143,880,272-byte Git bundle is independently verified on ROG.
+Two normal full pushes encountered HTTP 408; their exact receipts are retained
+under `cell-persistence-20261207/full-publish-v1`. A separate payload-only
+transport branch uploads the identical original Git objects in bounded normal
+pushes before publishing the original history unchanged. Its transport tree
+is explicitly not a scientific source snapshot. Publication status must come
+from the final exact remote readback, not from transfer progress.
