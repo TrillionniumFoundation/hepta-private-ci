@@ -52,17 +52,24 @@ def run(root, assets, assets_sha):
                 "--cohort-sha", file_sha(cohort_path), "--checkpoint", str(checkpoint),
                 "--assets", str(assets), "--assets-sha", assets_sha, "--output", str(directory)]
             begin, parent_cpu, before_children = time.perf_counter_ns(), time.process_time_ns(), child_cpu_ns()
-            process = subprocess.run(arguments, cwd=root, capture_output=True, text=True, timeout=240,
-                env={**os.environ, "OMP_NUM_THREADS": "4", "OPENBLAS_NUM_THREADS": "4", "TOKENIZERS_PARALLELISM": "false"})
+            timeout = None
+            try:
+                process = subprocess.run(arguments, cwd=root, capture_output=True, text=True, timeout=240,
+                    env={**os.environ, "OMP_NUM_THREADS": "4", "OPENBLAS_NUM_THREADS": "4", "TOKENIZERS_PARALLELISM": "false"})
+                stdout, stderr, code = process.stdout, process.stderr, process.returncode
+            except subprocess.TimeoutExpired as error:
+                timeout = dict(seconds=240, partial_outputs=True)
+                decode = lambda value: value.decode(errors="replace") if isinstance(value, bytes) else value or ""
+                stdout, stderr, code = decode(error.stdout), decode(error.stderr), None
             outer = dict(wall_ns=time.perf_counter_ns()-begin, parent_cpu_ns=time.process_time_ns()-parent_cpu,
-                child_cpu_ns=child_cpu_ns()-before_children, exit_code=process.returncode)
+                child_cpu_ns=child_cpu_ns()-before_children, exit_code=code, timeout=timeout)
             directory.mkdir(parents=True, exist_ok=True)
-            (directory/"stdout.txt").write_text(process.stdout)
-            (directory/"stderr.txt").write_text(process.stderr)
+            (directory/"stdout.txt").write_text(stdout)
+            (directory/"stderr.txt").write_text(stderr)
             measured = json.loads((directory/"result.json").read_text()) if (directory/"result.json").exists() else None
             record = dict(block=block["id"], strategy=strategy, cold_process_cost=outer, result=measured)
             result["workers"].append(record)
-            if process.returncode or measured is None or measured["status"] != "COMPLETED":
+            if code != 0 or measured is None or measured["status"] != "COMPLETED":
                 result["status"] = "FAILED"
                 break
             audit = audit_worker(directory, cohort, bundle, strategy)
