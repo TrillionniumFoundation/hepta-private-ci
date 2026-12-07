@@ -1,0 +1,173 @@
+{
+  "schema": "hepta.audit.actual-prepared-successor-qualification.v1",
+  "base_local_full_commit": "0ba38a877d1401e875d8a321385bc7a0380c5e4e",
+  "base_remote_qualification": "0a09c94f2a6fef5308823b64ab06ac03f382ee40",
+  "remote_doc_only_base": "200d8bae3eb19bdf0b2eb85fa1ba2c10d9e47cc1",
+  "tested_local_head": "0ba38a877d1401e875d8a321385bc7a0380c5e4e",
+  "tested_projection_tree": "cc455ea107ae2db30dea3f035665bbdf0f03997f",
+  "tested_codex_rs_tree": "766fe23d4fe9ffb45f03ce34f2df231cc5bf8e29",
+  "formatted_projection_tree": "2ffe3edebe3fb8128db1102b7c1347c03af2656d",
+  "formatted_codex_rs_tree": "2b4cd0193205b45d641b04486210ef27f4a6347a",
+  "post_test_changes": "test setup statements moved verbatim into a private helper; just fix and just fmt; no test rerun claimed",
+  "dependencies_changed": false,
+  "actual_native_run": {
+    "directory": "run",
+    "nextest_run_id": "4191d5e6-b46b-4ee7-8adb-23cc14b9ad25",
+    "tests_passed": 1,
+    "tests_skipped": 0,
+    "nextest_seconds": 23.288,
+    "whole_command_nanoseconds": "29567176792",
+    "exit_code": 0,
+    "provider_calls": 0,
+    "native_observed_turns": 0,
+    "authored_rows_per_batch": 6,
+    "batches": 2,
+    "native_fits": 2,
+    "publications": 3,
+    "retained_published": true,
+    "stage8_full_process_cold": false
+  },
+  "metadata_run": {
+    "directory": "metadata",
+    "nextest_run_id": "e2b2cae2-0a8c-4374-abe6-a13041d07f8b",
+    "tests_passed": 7,
+    "tests_skipped": 308,
+    "nextest_seconds": 0.858,
+    "whole_command_nanoseconds": "12744891625",
+    "same_tested_codex_tree": true,
+    "exit_code": 0,
+    "native_fits": 0,
+    "publications": 0
+  },
+  "failed_attempts": [
+    {
+      "directory": "attempt-01",
+      "kind": "compile",
+      "exit_code": 101,
+      "test_execution": false,
+      "production_compiled": true,
+      "native_fits": 0,
+      "publications": 0,
+      "reason": "test helper WitnessStoreError conversion and nested ridge field; exact failed source/log retained"
+    },
+    {
+      "directory": "attempt-02",
+      "kind": "test_assertion",
+      "exit_code": 100,
+      "nextest_run_id": "ec1d3bf1-5042-4986-8549-ffcf818c2f39",
+      "nextest_seconds": 18.511,
+      "native_fits": 1,
+      "publications": 2,
+      "reason": "changed learner refused before fit but negative expected ContextMismatch; original source check rejects earlier; original failed run did not persist exact inner enum before asserting; qualified run records Learner(InvalidInput) exactly",
+      "negative_fit_attempted": false,
+      "qualification": false
+    }
+  ],
+  "cumulative_work": {
+    "native_fits": 3,
+    "original_generation_two_fits": 2,
+    "fresh_generation_three_fits": 1,
+    "publication_requests": 5,
+    "provider_calls": 0,
+    "native_observed_turns": 0,
+    "automatic_retries": 0
+  },
+  "actual_identity": {
+    "preparation_intent": "21cd9f6592dc72dce132b9a6c4ce4007fc8ba209fc950ccd4cef34a6de9a80c6",
+    "strict_preview_work": "abeca050f813508b33f27a3efdb30a42961a22b9ecd678e6415f27121aae3e4b",
+    "cold_route_digest": "be0598742b0408279380591877559f6b79b54c103494999372d5cf7c0eb4cfef",
+    "parent_gen2_sha256": "10b17ffaa25088dbb610bd91d4e942af6755470c6fa2b743e5e1e16e06b91f50",
+    "actual_gen3_sha256": "0ad7061e67085f0ae212ecd01f6bd832c1be08a3a5132fe39f733efadbdfdf63",
+    "same_as_prior_authored_continuation_numerical_family": true
+  },
+  "scope": {
+    "same_agent_distinct_actual_databases": true,
+    "old_replay_expired": true,
+    "original_memory_window_expired": true,
+    "ordinary_replay_refused": true,
+    "new_prepare_issued_after_expiry": true,
+    "new_actual_work_parent_use_issued_after_expiry": true,
+    "fresh_model_update_issued_by_actual_independent_registry": true,
+    "issuer_operations_inside_memory_callback": false,
+    "prepared_work_is_deserializable": false,
+    "prepared_work_is_clone": false,
+    "current_joint_entry_public_constructor": false,
+    "old_journal_or_witness_rewritten": false,
+    "original_owner_or_artifact_expiry_relaxed": false,
+    "gen3_aggregate_origin_implemented": false,
+    "stage8_operator_capture_cli": false,
+    "stage8_full_process_cold": false,
+    "owner_renewal_beyond_original_window": false,
+    "independent_evaluation": false,
+    "adoption": false,
+    "pouw": false,
+    "settlement": false,
+    "all_blockers_closed": false
+  },
+  "controls": {
+    "parentuse_cannot_authorize_prepare": true,
+    "prepare_cannot_authorize_parentuse": true,
+    "changed_prepare_budget_refused": true,
+    "duplicate_actual_database_refused": true,
+    "preparation_intent_as_work_refused": true,
+    "changed_learner_before_fit_refused": "Learner(InvalidInput)",
+    "changed_learner_journal": "Empty",
+    "completed_journal_repeat_refused": "AttemptAlreadyAdmitted",
+    "new_source_and_original_source_policy_revocation_each_independently_tested": true,
+    "revocation_test_layer": "Memory mixed-pair admission, not future aggregate descendants",
+    "opposite_pair_order_completed": true,
+    "one_content_budget_covers_both": true,
+    "entered_deadline_outcome_retained": 23,
+    "both_deadline_postchecks_failed": true,
+    "prepare_cold_recovery_apis_compiled_but_not_exercised": true
+  },
+  "windows": {
+    "original_authored_replay_memory_seconds": 15,
+    "new_prepare_ms": 120000,
+    "current_parentuse_ms": 120000,
+    "new_fresh_replay_memory_seconds": 60,
+    "new_modelupdate_ms": 30000,
+    "original_source_expiry_ms": 1796624039000,
+    "observed_expired_ms": 1796624039034
+  },
+  "timings": {
+    "proposal_includes_fit_validation_decode_retention_ns": "429500",
+    "derived_parent_wrapper_ns": "1250649792",
+    "joint_source_total_ns": "1700145792",
+    "nested_not_additive": true,
+    "cpu_time_or_benchmark_speedup_claim": false,
+    "bottleneck_subphase_attribution": false
+  },
+  "style": {
+    "fix_exit_code": 0,
+    "fix_nanoseconds": "40600865792",
+    "fmt_exit_code": 0,
+    "fmt_nanoseconds": "428512500",
+    "test_setup_extracted_verbatim_into_private_helper": true,
+    "post_style_test_rerun": false,
+    "all_new_source_files_below_500_lines": true,
+    "legacy_out_of_scope_fix_edits_restored": [
+      "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+      "codex-rs/hepta-agentd/src/cognitive_context.rs"
+    ],
+    "strict_clippy_claim": false,
+    "selected_integration_test_warning_count": 9
+  },
+  "gates": {
+    "targeted_nextest": true,
+    "just_fix": true,
+    "just_fmt": true,
+    "git_diff_check": true,
+    "full_workspace_tests": false,
+    "full_bazel_build_or_test": false,
+    "dependency_changes": false,
+    "inherited_bazel_lock_update_gate": "Stage7 original-just-gate exit0; no Stage8 dependency changes or gate rerun"
+  },
+  "evidence": {
+    "raw_full_logs": true,
+    "failed_attempt_sources": true,
+    "actual_public_original_owner_grants": true,
+    "actual_journals_witnesses_ack_payloads": true,
+    "issuer_private_keys_exported": false
+  }
+}
