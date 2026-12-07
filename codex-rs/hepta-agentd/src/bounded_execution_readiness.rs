@@ -9,6 +9,7 @@ use codex_hepta_intelligence::CurrentOwnerStateV1;
 use codex_hepta_intuition::CalibratedDecisionRequestV1;
 use codex_hepta_intuition::CalibratedDispositionV1;
 use codex_hepta_intuition::RiskClass;
+use codex_hepta_intuition::SlowPathReasonV1;
 use codex_hepta_intuition::canonical_calibrated_request_digest_v1;
 use codex_hepta_intuition::decide_calibrated_v2;
 use codex_hepta_learning_ledger::ActivatedLearningTrustV1;
@@ -41,6 +42,12 @@ pub struct BoundedExecutionUseContextV1<'a> {
 
 /// Descriptive signing material derived from the actual live prediction and
 /// frozen reports. Private fields cannot be filled by a daemon wire request.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum BoundedPolicyDispositionV1 {
+    Selected,
+    LowConfidenceSlowPath,
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct BoundedExecutionUseBindingV1 {
     qualification_digest: Digest32,
@@ -52,6 +59,7 @@ pub struct BoundedExecutionUseBindingV1 {
     context_digest: Digest32,
     candidate_set_digest: Digest32,
     selected_candidate: StableId,
+    policy_disposition: BoundedPolicyDispositionV1,
     policy_request_digest: Digest32,
     prediction_digest: Digest32,
     policy_generation: u64,
@@ -84,7 +92,7 @@ impl BoundedExecutionQualificationV1 {
             issued_at,
             expires_at,
         } = context;
-        prediction.require_policy_input(policy)?;
+        let selected_candidate = self.require_selected_policy_input(prediction, policy)?;
         let episode = self.registered_episode(prediction.request())?;
         let detector = self
             .source_pins()
@@ -115,11 +123,10 @@ impl BoundedExecutionQualificationV1 {
             );
         }
         let decision = decide_calibrated_v2(policy.clone())?;
-        let CalibratedDispositionV1::Selected(selected_candidate) = decision.disposition else {
-            return Err(
-                "the original policy abstained or requested slow path; no readiness override"
-                    .into(),
-            );
+        let policy_disposition = match decision.disposition {
+            CalibratedDispositionV1::Selected(ref actual) if actual == &selected_candidate => BoundedPolicyDispositionV1::Selected,
+            CalibratedDispositionV1::SlowPath(SlowPathReasonV1::LowConfidence) => BoundedPolicyDispositionV1::LowConfidenceSlowPath,
+            _ => return Err("original policy did not select the qualified winner or request its low-confidence slow path".into()),
         };
         let binding = BoundedExecutionUseBindingV1 {
             qualification_digest: self.source_digest(),
@@ -131,6 +138,7 @@ impl BoundedExecutionQualificationV1 {
             context_digest: context_receipt_digest,
             candidate_set_digest: legal_candidate_set_digest,
             selected_candidate,
+            policy_disposition,
             policy_request_digest: canonical_calibrated_request_digest_v1(policy)?,
             prediction_digest: prediction.source_digest(),
             policy_generation: policy.policy_generation,
@@ -170,7 +178,11 @@ impl BoundedExecutionUseBindingV1 {
         {
             return Err("bounded readiness generation or expiry invalid".into());
         }
-        let mut bytes = b"hepta.agentd.bounded-registered-software-execution-use.v1".to_vec();
+        let mut bytes = b"hepta.agentd.bounded-registered-software-execution-use.v2".to_vec();
+        bytes.push(match self.policy_disposition {
+            BoundedPolicyDispositionV1::Selected => 1,
+            BoundedPolicyDispositionV1::LowConfidenceSlowPath => 2,
+        });
         for id in [
             self.registered_episode.as_str(),
             self.run_id.as_str(),
@@ -212,7 +224,19 @@ impl BoundedExecutionUseBindingV1 {
         run: &CanonicalIntelligenceRunRequestV1,
         policy: &CalibratedDecisionRequestV1,
     ) -> SemanticPredictionResultV1<()> {
-        if self.run_id != run.run_id
+        let disposition = decide_calibrated_v2(policy.clone())?.disposition;
+        let exact_disposition = match (&disposition, self.policy_disposition) {
+            (CalibratedDispositionV1::Selected(id), BoundedPolicyDispositionV1::Selected) => {
+                id == &self.selected_candidate
+            }
+            (
+                CalibratedDispositionV1::SlowPath(SlowPathReasonV1::LowConfidence),
+                BoundedPolicyDispositionV1::LowConfidenceSlowPath,
+            ) => true,
+            _ => false,
+        };
+        if !exact_disposition
+            || self.run_id != run.run_id
             || policy.decision_id != run.run_id
             || self.objective_digest != run.snapshot.objective_digest()
             || self.objective_digest != policy.objective_digest
@@ -258,6 +282,9 @@ impl BoundedExecutionEvaluationSessionV1 {
         now: u64,
     ) -> SemanticPredictionResultV1<Digest32> {
         let binding = &self.signed.binding;
+        if binding.policy_disposition != BoundedPolicyDispositionV1::Selected {
+            return Err("low-confidence slow path cannot admit any selected program".into());
+        }
         if input.stage != CanonicalStageV1::EvaluationAdmitted
             || self.current_owner.owner_id.as_str() != "learning.eval"
             || binding.qualification_digest != self.qualification_digest

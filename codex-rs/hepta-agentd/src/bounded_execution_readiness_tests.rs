@@ -33,6 +33,7 @@ fn protocol_fixture() -> (BoundedExecutionEvaluationSessionV1, CanonicalPortInpu
         context_digest: digest("context"),
         candidate_set_digest: digest("candidates"),
         selected_candidate: id("program.left"),
+        policy_disposition: BoundedPolicyDispositionV1::Selected,
         policy_request_digest: digest("request"),
         prediction_digest: digest("actual-source-reference"),
         policy_generation: 1,
@@ -195,4 +196,18 @@ fn bounded_readiness_signature_cannot_authenticate_an_independent_selection_payl
     let mut binding = session.signed.binding;
     binding.expires_at = binding.issued_at + 300001;
     assert!(binding.signing_bytes().is_err());
+}
+
+#[test]
+fn signed_low_confidence_scope_cannot_admit_the_qualified_program() {
+    let (mut session, input) = protocol_fixture();
+    session.signed.binding.policy_disposition = BoundedPolicyDispositionV1::LowConfidenceSlowPath;
+    let evidence = &mut session.signed.evaluator_evidence;
+    evidence.payload_digest = Digest32::of_bytes(&session.signed.binding.signing_bytes().unwrap());
+    evidence.signature = SigningKey::from_bytes(&[83; 32])
+        .sign(&evidence.signing_bytes())
+        .to_bytes();
+    let candidate = session.signed.binding.selected_candidate.clone();
+    let error = session.evaluate(&input, &candidate, 1000).unwrap_err();
+    assert!(error.to_string().contains("low-confidence slow path"));
 }

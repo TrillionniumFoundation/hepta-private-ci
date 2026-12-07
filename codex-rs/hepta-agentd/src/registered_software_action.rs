@@ -88,7 +88,7 @@ impl PreparedRegisteredSoftwareActionV1 {
             .require_owner_run(identity, observation.run_id())?;
         let request =
             descriptive_calibrated_request_from_bytes_v1(observation.input().request_bytes())?;
-        prediction.require_policy_input(&request)?;
+        let qualified_winner = qualification.require_selected_policy_input(prediction, &request)?;
         let episode = qualification.registered_episode(prediction.request())?;
         let receipt = observation.policy();
         let original = receipt
@@ -110,7 +110,8 @@ impl PreparedRegisteredSoftwareActionV1 {
             .iter()
             .find(|value| value.candidate_id() == selected.as_str())
             .ok_or("selected program is absent from the actual semantic invocation")?;
-        if observation.owner() != &identity.agent_id
+        if selected != &qualified_winner
+            || observation.owner() != &identity.agent_id
             || semantic_digest != prediction.source_digest()
             || semantic_bytes != prediction.source_bytes()
             || prediction.encoder() != qualification.encoder()

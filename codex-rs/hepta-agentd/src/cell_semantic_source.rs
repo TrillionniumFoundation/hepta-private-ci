@@ -87,6 +87,7 @@ pub struct SemanticActivationV1 {
     feature_operation_id: String,
     prediction_operation_id: String,
     estimated_success: f64,
+    raw_goal_error_score: f64,
 }
 
 impl SemanticActivationV1 {
@@ -110,6 +111,9 @@ impl SemanticActivationV1 {
     }
     pub fn estimated_success(&self) -> f64 {
         self.estimated_success
+    }
+    pub fn raw_goal_error_score(&self) -> f64 {
+        self.raw_goal_error_score
     }
 }
 
@@ -326,6 +330,7 @@ impl SoftwarePredictionObservationV1 {
                 feature_operation_id: candidate.feature_operation_id,
                 prediction_operation_id: candidate.prediction_operation_id,
                 estimated_success: candidate.estimated_success,
+                raw_goal_error_score: candidate.raw_goal_error_score,
             });
         }
         let mut source = b"hepta.agentd.complete-live-semantic-source.v2".to_vec();
