@@ -390,7 +390,7 @@ symbol = "AuthorityLeaseVerifier::verify_use"
 call_pattern = '\bverifier\s*\.\s*verify_use\s*\('
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub struct AuthorityLeaseVerifier", "pub fn verify_use(", "LeaseVerifiedUseToken"]
-product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs", "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_score.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_start.rs"]
+product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs", "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_score.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_start.rs", "codex-rs/hepta-agentd/src/observed_goal_error_training.rs"]
 caller_markers = [".verify_use(", "binding"]
 
 [[boundary]]
@@ -449,6 +449,11 @@ forbidden = ["permit_all", "AllowVerifier"]
 path = "codex-rs/hepta-agentd/src/cell_learning_cold_score.rs"
 required = ["self.activation.verifier.verify_use(", "self.activation.verifier.with_verified_use(", "current_registry_view", "activation_postcheck"]
 forbidden = ["permit_all", "AllowVerifier"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/observed_goal_error_training.rs"
+required = ["model_admin.verifier()", ".verify_use(", "with_observed_goal_error_replay", ".with_dispatch_boundary(", "NO_ADOPTION", "observed_goal_error_parameter_scope_v1"]
+forbidden = ["permit_all", "AllowVerifier", "SigningKey"]
 
 [[protected_file]]
 path = "codex-rs/hepta-agentd/src/registered_software_runtime.rs"
