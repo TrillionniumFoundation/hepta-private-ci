@@ -287,4 +287,35 @@ impl Publisher {
         owner.install_withdrawal_frontier(next)?;
         Ok(())
     }
+    pub fn withdraw_selected_dataset(
+        &self,
+        owner: &mut LearningArtifactOwnerService,
+        dataset: Digest32,
+        now: u64,
+    ) -> TestResult<()> {
+        let mut next = owner.withdrawal_registry().clone();
+        next.append(DatasetWithdrawalNoticeV1 {
+            notice_id: id("withdraw-selected-gen3-source"),
+            dataset_digest: dataset,
+            source_tombstone_digest: d("synthetic-configuration-withdrawal"),
+            authority_id: id("synthetic-dataset-controller"),
+            credential_chain_digest: d("explicit-test-controller-installation"),
+            signing_key_digest: Digest32::of_bytes(&self.key.verifying_key().to_bytes()),
+            authority_epoch: 1,
+            issued_at: now,
+        })?;
+        let receipt = write_dataset_withdrawal_snapshot_beneath(
+            &self.root,
+            "withdrawal.snapshot",
+            &next,
+            self.config.storage_binding,
+        )?;
+        save(
+            self.root.parent().ok_or("owner parent")?,
+            "selected-withdrawal-receipt.json",
+            &serde_json::json!({"receipt":format!("{receipt:?}")}),
+        )?;
+        owner.install_withdrawal_frontier(next)?;
+        Ok(())
+    }
 }

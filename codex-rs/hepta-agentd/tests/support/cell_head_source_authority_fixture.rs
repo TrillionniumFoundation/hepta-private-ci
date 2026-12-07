@@ -80,6 +80,10 @@ pub fn checked<T>(
 }
 
 pub async fn create(case: &str) -> TestResult<Created> {
+    create_with_window(case, 60).await
+}
+
+pub async fn create_with_window(case: &str, window: i64) -> TestResult<Created> {
     let setup::Ready {
         mut f,
         fresh,
@@ -87,7 +91,7 @@ pub async fn create(case: &str) -> TestResult<Created> {
         mut training,
         prepared,
         ..
-    } = setup::new_case(case).await?;
+    } = setup::new_case_with_window(case, window).await?;
     let actual_request = prepared.parent_use_request().clone();
     let actual_work = prepared.preview().digest();
     let route =

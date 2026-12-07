@@ -486,3 +486,8 @@ mod tests;
 pub use origin::SharedOriginsMetadataOutcomeV1;
 #[cfg(unix)]
 pub use origin::with_current_shared_origins_metadata_v1;
+
+#[cfg(unix)]
+pub use consumer::SharedOriginsReplayOutcomeV1;
+#[cfg(unix)]
+pub use consumer::with_shared_origins_replay_v1;

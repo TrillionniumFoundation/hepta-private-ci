@@ -337,3 +337,11 @@ pub use origin_pair::SharedOriginOwnerV1;
 pub use origin_pair::SharedOriginReplayOutcomeV1;
 #[cfg(unix)]
 pub use origin_pair::with_shared_origin_replay_pair_v1;
+
+#[cfg(unix)]
+#[path = "shared_experience_origins_replay.rs"]
+mod origins_replay;
+#[cfg(unix)]
+pub use origins_replay::SharedOriginsReplayOutcomeV1;
+#[cfg(unix)]
+pub use origins_replay::with_shared_origins_replay_v1;

@@ -50,7 +50,9 @@ impl CompletedCellHeadSourceAuthorityV1 {
             {
                 return Err(Error::Binding("aggregate original baseline ACK changed"));
             }
-            candidate.source_authority_root = Some(descriptor.root()?);
+            candidate.source_authority_root = Some(CellHeadSourceAuthorityCommitmentV1::TwoDomain(
+                descriptor.root()?,
+            ));
             source.check_current()?;
             Ok(Self {
                 candidate,
@@ -164,7 +166,8 @@ impl CellHeadSourceAuthorityShadowV1 {
         let candidate = &self.shadow.published.candidate;
         let root = self.descriptor.root()?;
         if self.descriptor != source.origin().descriptor
-            || candidate.source_authority_root != Some(root)
+            || candidate.source_authority_root
+                != Some(CellHeadSourceAuthorityCommitmentV1::TwoDomain(root))
             || request.artifact_digest != candidate.binding.spec.artifact_digest
             || request.binding_digest != candidate.binding.binding_digest
             || request.successor_work_digest != source.work()
@@ -263,3 +266,18 @@ impl CellHeadSourceAuthorityShadowV1 {
         })
     }
 }
+
+#[path = "cell_head_source_authority_preparation.rs"]
+mod preparation;
+pub use preparation::CellHeadSourceAuthorityPreparationAdmissionV1;
+pub use preparation::CellHeadSourceAuthorityPreparationAttemptV1;
+
+pub use preparation::CellHeadSourceAuthorityPreparedSuccessorV1;
+pub use preparation::CellHeadSourceAuthoritySuccessorSeedV1;
+pub use preparation::CellHeadThreeSourceAuthorityAdmissionV1;
+pub use preparation::CellHeadThreeSourceAuthorityOriginV1;
+pub use preparation::CellHeadThreeSourceAuthorityParentAttemptV1;
+pub use preparation::CellHeadThreeSourceAuthorityPreviewV1;
+pub use preparation::CellHeadThreeSourceAuthorityShadowV1;
+pub use preparation::CompletedCellHeadThreeSourceAuthorityV1;
+pub use preparation::PublishedCellHeadThreeSourceAuthorityV1;

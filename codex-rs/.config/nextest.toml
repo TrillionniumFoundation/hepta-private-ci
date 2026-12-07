@@ -122,3 +122,12 @@ retries = 0
 filter = 'package(=codex-hepta-agentd) & binary(=cell_head_artifact_publication) & test(=dense_cell_head_publication_one_fit_current_shadow_and_refusals)'
 slow-timeout = { period = "30s", terminate-after = 4 }
 retries = 0
+
+# Complete gen1/gen2/gen3/gen4 durability and three independent source gates.
+# The expiry case deliberately waits for original B/C windows; this 180-second
+# test watchdog is separate from unchanged per-entry/product/source deadlines.
+[[profile.default.overrides]]
+filter = 'package(=codex-hepta-agentd) & binary(=cell_head_gen4_source_authority)'
+test-group = "hepta_durable_capacity"
+slow-timeout = { period = "30s", terminate-after = 6 }
+retries = 0

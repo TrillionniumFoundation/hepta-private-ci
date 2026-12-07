@@ -383,3 +383,21 @@ pub use aggregate::CellHeadSourceAuthorityOwnerV1;
 pub use aggregate::CellHeadSourceAuthorityUseRequestV1;
 pub use aggregate::cell_head_source_authority_use_bindings_v1;
 pub use aggregate::with_current_cell_head_source_authority_v1;
+
+pub use aggregate::CellHeadSourceAuthorityPreparationEntryV1;
+pub use aggregate::CellHeadSourceAuthorityPreparationLeaseV1;
+pub use aggregate::CellHeadSourceAuthorityPreparationOwnerV1;
+pub use aggregate::cell_head_source_authority_preparation_bindings_v1;
+pub use aggregate::with_current_cell_head_source_authority_preparation_v1;
+
+pub use aggregate::CellHeadSourceAuthorityParentReplayEntryV1;
+pub use aggregate::CellHeadSourceAuthorityPreparationReplayEntryV1;
+pub use aggregate::CellHeadSourceAuthorityReplayOutcomeV1;
+pub use aggregate::CellHeadThreeSourceAuthorityEntryV1;
+pub use aggregate::CellHeadThreeSourceAuthorityLeaseV1;
+pub use aggregate::CellHeadThreeSourceAuthorityOutcomeV1;
+pub use aggregate::CellHeadThreeSourceAuthorityOwnerV1;
+pub use aggregate::cell_head_three_source_authority_use_bindings_v1;
+pub use aggregate::with_current_cell_head_source_authority_parent_replay_v1;
+pub use aggregate::with_current_cell_head_source_authority_preparation_replay_v1;
+pub use aggregate::with_current_cell_head_three_source_authority_v1;

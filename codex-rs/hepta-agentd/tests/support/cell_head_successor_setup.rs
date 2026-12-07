@@ -16,6 +16,11 @@ pub async fn new() -> TestResult<Ready> {
 }
 
 pub async fn new_case(case: &str) -> TestResult<Ready> {
+    new_case_with_window(case, 60).await
+}
+
+/// Test-only original B lifetime fixed before any B fit.
+pub async fn new_case_with_window(case: &str, window: i64) -> TestResult<Ready> {
     let mut f = fixture::Fixture::new(case).await?;
     f.expire_original().await?;
     let current = f.issue("reauthorization-current-parent", 120_000)?;
@@ -164,7 +169,8 @@ pub async fn new_case(case: &str) -> TestResult<Ready> {
     let (next, rows, target) = successor::preparation(&f.root, "encode-fresh", data.outcome?)??;
     let fresh_root = f.root.join("fresh");
     private_dir(&fresh_root)?;
-    let fresh = memory::Memory::from_rows(&fresh_root, target, rows, FRESH).await?;
+    let fresh =
+        memory::Memory::from_rows_with_window(&fresh_root, target, rows, FRESH, window).await?;
     assert_ne!(
         f.memory.target.purpose(&f.memory.consumer)?,
         fresh.target.purpose(&fresh.consumer)?

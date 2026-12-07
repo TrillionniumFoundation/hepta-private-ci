@@ -204,7 +204,9 @@ impl CompletedCellHeadSourceAuthorityV1 {
             };
             descriptor.require_candidate(&candidate)?;
             descriptor.require_pair(pair)?;
-            candidate.source_authority_root = Some(descriptor.root()?);
+            candidate.source_authority_root = Some(CellHeadSourceAuthorityCommitmentV1::TwoDomain(
+                descriptor.root()?,
+            ));
             Ok(Self {
                 candidate,
                 descriptor,
@@ -300,3 +302,16 @@ mod consumer;
 pub use consumer::CellHeadSourceAuthorityAdmissionV1;
 pub use consumer::CellHeadSourceAuthorityParentAttemptV1;
 pub use consumer::CellHeadSourceAuthorityShadowV1;
+
+pub use consumer::CellHeadSourceAuthorityPreparationAdmissionV1;
+pub use consumer::CellHeadSourceAuthorityPreparationAttemptV1;
+
+pub use consumer::CellHeadSourceAuthorityPreparedSuccessorV1;
+pub use consumer::CellHeadSourceAuthoritySuccessorSeedV1;
+pub use consumer::CellHeadThreeSourceAuthorityAdmissionV1;
+pub use consumer::CellHeadThreeSourceAuthorityOriginV1;
+pub use consumer::CellHeadThreeSourceAuthorityParentAttemptV1;
+pub use consumer::CellHeadThreeSourceAuthorityPreviewV1;
+pub use consumer::CellHeadThreeSourceAuthorityShadowV1;
+pub use consumer::CompletedCellHeadThreeSourceAuthorityV1;
+pub use consumer::PublishedCellHeadThreeSourceAuthorityV1;

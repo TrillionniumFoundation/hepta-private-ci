@@ -217,3 +217,7 @@ mod paired;
 #[cfg(unix)]
 #[path = "shared_experience_origins_tests.rs"]
 mod aggregate;
+
+#[cfg(unix)]
+#[path = "shared_experience_origins_replay_tests.rs"]
+mod origins_replay;

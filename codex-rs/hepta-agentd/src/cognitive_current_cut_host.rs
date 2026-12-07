@@ -629,3 +629,21 @@ pub use parent_use::CellHeadSourceAuthorityOwnerV1;
 pub use parent_use::CellHeadSourceAuthorityUseRequestV1;
 pub use parent_use::cell_head_source_authority_use_bindings_v1;
 pub use parent_use::with_current_cell_head_source_authority_v1;
+
+pub use parent_use::CellHeadSourceAuthorityPreparationEntryV1;
+pub use parent_use::CellHeadSourceAuthorityPreparationLeaseV1;
+pub use parent_use::CellHeadSourceAuthorityPreparationOwnerV1;
+pub use parent_use::cell_head_source_authority_preparation_bindings_v1;
+pub use parent_use::with_current_cell_head_source_authority_preparation_v1;
+
+pub use parent_use::CellHeadSourceAuthorityParentReplayEntryV1;
+pub use parent_use::CellHeadSourceAuthorityPreparationReplayEntryV1;
+pub use parent_use::CellHeadSourceAuthorityReplayOutcomeV1;
+pub use parent_use::CellHeadThreeSourceAuthorityEntryV1;
+pub use parent_use::CellHeadThreeSourceAuthorityLeaseV1;
+pub use parent_use::CellHeadThreeSourceAuthorityOutcomeV1;
+pub use parent_use::CellHeadThreeSourceAuthorityOwnerV1;
+pub use parent_use::cell_head_three_source_authority_use_bindings_v1;
+pub use parent_use::with_current_cell_head_source_authority_parent_replay_v1;
+pub use parent_use::with_current_cell_head_source_authority_preparation_replay_v1;
+pub use parent_use::with_current_cell_head_three_source_authority_v1;

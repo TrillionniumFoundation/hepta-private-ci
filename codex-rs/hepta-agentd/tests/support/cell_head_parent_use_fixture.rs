@@ -141,8 +141,12 @@ impl Fixture {
     pub async fn expire_original(&self) -> TestResult {
         let now = self.memory.clock.now_unix_ms()?;
         let end = u64::try_from(self.memory.expires_at)? * 1000;
+        let mut explicit_wait_nanos = 0_u128;
+        let requested_sleep_ms = if now < end { end - now + 20 } else { 0 };
         if now < end {
-            tokio::time::sleep(std::time::Duration::from_millis(end - now + 20)).await;
+            let began = std::time::Instant::now();
+            tokio::time::sleep(std::time::Duration::from_millis(requested_sleep_ms)).await;
+            explicit_wait_nanos = began.elapsed().as_nanos();
         }
         let now = self.memory.clock.now_unix_ms()?;
         assert!(now >= end);
@@ -176,6 +180,8 @@ impl Fixture {
                 "observed_at_ms":now,"original_expires_at_ms":end,
                 "actual_error":format!("{:?}",old.err()),"callback_entered":false,
                 "original_memory_window_also_expired":true,
+                "explicit_wait_elapsed_nanos":explicit_wait_nanos.to_string(),
+                "requested_sleep_ms":requested_sleep_ms,"wait_is_test_control_not_protocol_work":true,
             }),
         )?;
         Ok(())
