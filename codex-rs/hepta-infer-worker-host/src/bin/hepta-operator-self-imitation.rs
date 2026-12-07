@@ -32,6 +32,13 @@ mod operator_runtime_owners;
 mod operator_runtime_restore;
 
 #[cfg(unix)]
+#[path = "../operator_artifact_owner.rs"]
+mod operator_artifact_owner;
+#[cfg(unix)]
+#[path = "../operator_artifact_record.rs"]
+mod operator_artifact_record;
+
+#[cfg(unix)]
 #[tokio::main(flavor = "multi_thread", worker_threads = 2)]
 async fn main() -> std::process::ExitCode {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
