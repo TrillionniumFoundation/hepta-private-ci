@@ -230,7 +230,12 @@ class Registry:
         )
         require(status == 202, "registry did not accept a new blob upload")
         location = headers.get("location")
-        require(isinstance(location, str), "upload location is missing")
+        require(
+            isinstance(location, str)
+            and 0 < len(location) <= 8192
+            and all(33 <= ord(character) <= 126 for character in location),
+            "upload location is missing or not a bounded literal URI",
+        )
         original_location = urllib.parse.urlsplit(location)
         require(
             urllib.parse.unquote(original_location.path, errors="strict")
@@ -243,20 +248,72 @@ class Registry:
         )
         absolute = urllib.parse.urljoin("https://ghcr.io", location)
         parsed = urllib.parse.urlsplit(absolute)
-        require(
+        # This publisher's GHCR-only policy is narrower than OCI. Both literal
+        # upload routes remain inside the exact authenticated repository.
+        routes = ("blobs/uploads/", "blobs/upload/")
+        route = next(
+            (value for value in routes if parsed.path.startswith(self.prefix + value)),
+            None,
+        )
+        same_registry = (
             parsed.scheme == "https"
             and parsed.netloc == "ghcr.io"
-            and parsed.path.startswith(self.prefix + "blobs/uploads/")
-            and not parsed.fragment,
+            and parsed.username is None
+            and parsed.password is None
+            and not parsed.fragment
+        )
+        observation = {
+            "location_sha256": hashlib.sha256(location.encode()).hexdigest(),
+            "same_https_registry": same_registry,
+            "upload_route": route,
+            "upload_uuid_header_present": "docker-upload-uuid" in headers,
+            "query_present": bool(parsed.query),
+            "query_sha256": hashlib.sha256(parsed.query.encode()).hexdigest(),
+            "validated": False,
+        }
+        self.evidence.state.setdefault("registry_upload_locations", []).append(
+            observation
+        )
+        require(
+            same_registry and route is not None,
             "upload destination escaped the exact registry repository",
         )
-        query = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+        upload_id = parsed.path[len(self.prefix + route) :]
         require(
-            all(key != "digest" for key, value in query),
+            re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.=-]{0,255}", upload_id),
+            "upload location does not identify one canonical session",
+        )
+        observation["upload_session_sha256"] = hashlib.sha256(
+            upload_id.encode()
+        ).hexdigest()
+        # Docker-Upload-UUID is optional in OCI. If GHCR supplies it, bind it
+        # exactly; otherwise the authenticated Location identifies the session.
+        upload_uuid = headers.get("docker-upload-uuid")
+        observation["upload_uuid_header_matches"] = (
+            None if "docker-upload-uuid" not in headers else upload_uuid == upload_id
+        )
+        require(
+            "docker-upload-uuid" not in headers or upload_uuid == upload_id,
+            "upload Location and Docker-Upload-UUID differ",
+        )
+        query_fields = parsed.query.split("&") if parsed.query else []
+        require(len(query_fields) <= 128, "upload query exceeds field bound")
+        query_keys = (
+            urllib.parse.unquote_plus(field.partition("=")[0], errors="strict")
+            for field in query_fields
+        )
+        require(
+            all(key.casefold() != "digest" for key in query_keys),
             "unexpected pre-bound upload digest",
         )
-        query.append(("digest", digest))
-        destination = parsed.path + "?" + urllib.parse.urlencode(query)
+        # Preserve opaque server query bytes and order. Never retain their
+        # values in evidence or rebuild them with parse_qsl/urlencode.
+        digest_query = urllib.parse.urlencode([("digest", digest)])
+        destination = parsed.path + "?"
+        if parsed.query:
+            destination += parsed.query + "&"
+        destination += digest_query
+        observation.update(validated=True, server_query_preserved_verbatim=True)
         status, headers, _ = self.request(
             "PUT",
             destination,

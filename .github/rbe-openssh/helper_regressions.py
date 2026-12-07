@@ -11,6 +11,7 @@ import sys
 import tarfile
 import tempfile
 import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 import hashlib
@@ -101,16 +102,21 @@ class OverlayTests(unittest.TestCase):
 
 
 class NoNetworkRegistry(publisher.Registry):
-    def __init__(self, location):
+    def __init__(self, location, upload_uuid=None):
         self.prefix = "/v2/" + common.REGISTRY_REPOSITORY + "/"
         self.location, self.calls = location, []
+        self.upload_uuid = upload_uuid
+        self.evidence = SimpleNamespace(state={})
 
     def request(self, method, path, *, body=None, headers=None):
         self.calls.append((method, path))
         if method == "HEAD":
             return 404, {}, b""
         if method == "POST":
-            return 202, {"location": self.location}, b""
+            response_headers = {"location": self.location}
+            if self.upload_uuid is not None:
+                response_headers["docker-upload-uuid"] = self.upload_uuid
+            return 202, response_headers, b""
         if method == "PUT":
             self.test_digest = "sha256:" + common.sha_file(body)
             return 201, {"docker-content-digest": self.test_digest}, b""
@@ -118,8 +124,9 @@ class NoNetworkRegistry(publisher.Registry):
 
 
 class LocationTests(unittest.TestCase):
-    def exercise(self, location):
-        registry = NoNetworkRegistry(location)
+    def exercise(self, location, upload_uuid=None, *, registry=None):
+        if registry is None:
+            registry = NoNetworkRegistry(location, upload_uuid)
         with tempfile.TemporaryDirectory(prefix="rbe-helper-location-") as temporary:
             root = Path(temporary)
             raw = b"content-addressed offline test blob"
@@ -151,6 +158,138 @@ class LocationTests(unittest.TestCase):
                 self.assertTrue(
                     registry.calls[-1][1].startswith(path + "&digest=sha256%3A")
                 )
+
+    def reject_before_put(self, location, upload_uuid=None):
+        registry = NoNetworkRegistry(location, upload_uuid)
+        with self.assertRaises((RuntimeError, ValueError)):
+            self.exercise(location, registry=registry)
+        self.assertEqual([method for method, _ in registry.calls], ["HEAD", "POST"])
+
+    def test_ghcr_singular_upload_locations_are_bound_to_one_session(self):
+        prefix = "/v2/" + common.REGISTRY_REPOSITORY + "/blobs/upload/"
+        for session in ("owned-id", "7d8507d3-d549-4fad-9113-aaea462eeb23"):
+            path = prefix + session
+            for location in (path, "https://ghcr.io" + path):
+                with self.subTest(location=location):
+                    registry = self.exercise(location, session)
+                    self.assertEqual(
+                        [method for method, _ in registry.calls],
+                        ["HEAD", "POST", "PUT"],
+                    )
+                    self.assertTrue(registry.calls[-1][1].startswith(path + "?digest="))
+
+    def test_upload_query_bytes_and_order_are_preserved(self):
+        query = "_state=A%2fb+C%20D&z=&_state=second%2Fvalue&opaque=%FF&flag"
+        for route in ("uploads", "upload"):
+            path = "/v2/" + common.REGISTRY_REPOSITORY + "/blobs/" + route + "/owned-id"
+            with self.subTest(route=route):
+                registry = self.exercise(path + "?" + query, "owned-id")
+                self.assertTrue(
+                    registry.calls[-1][1].startswith(
+                        path + "?" + query + "&digest=sha256%3A"
+                    )
+                )
+                self.assertEqual(registry.calls[-1][1].count("&digest="), 1)
+
+    def test_upload_location_rejects_foreign_origins_credentials_and_ports(self):
+        path = "/v2/" + common.REGISTRY_REPOSITORY + "/blobs/upload/owned-id"
+        for origin in (
+            "http://ghcr.io",
+            "https://other.example",
+            "https://ghcr.io.other.example",
+            "https://user@ghcr.io",
+            "https://user:password@ghcr.io",
+            "https://ghcr.io:443",
+            "https://ghcr.io:444",
+            "//other.example",
+        ):
+            with self.subTest(origin=origin):
+                self.reject_before_put(origin + path, "owned-id")
+
+    def test_upload_location_rejects_other_repositories_and_path_suffixes(self):
+        prefix = "/v2/" + common.REGISTRY_REPOSITORY
+        for path in (
+            "/v2/another/repository/blobs/upload/owned-id",
+            prefix + "-other/blobs/upload/owned-id",
+            prefix + "/manifests/owned-id",
+            prefix + "/blobs/upload/owned-id/other",
+            prefix + "/blobs/upload/owned-id/",
+            prefix + "/blobs/uploads/",
+            prefix + "/blobs/upload/",
+        ):
+            with self.subTest(path=path):
+                self.reject_before_put(path, "owned-id")
+
+    def test_upload_location_binds_optional_uuid_header(self):
+        path = "/v2/" + common.REGISTRY_REPOSITORY + "/blobs/upload/owned-id"
+        for supplied in (None, "owned-id"):
+            with self.subTest(supplied=supplied):
+                registry = self.exercise(path, supplied)
+                observation = registry.evidence.state["registry_upload_locations"][-1]
+                self.assertTrue(observation["validated"])
+                self.assertEqual(
+                    observation["upload_uuid_header_present"], supplied is not None
+                )
+        for supplied in ("", "other-id", "owned-id/other", "owned%2Did"):
+            with self.subTest(supplied=supplied):
+                self.reject_before_put(path, supplied)
+        for session in (".", "..", "id/other", "x" * 257):
+            with self.subTest(session=session):
+                self.reject_before_put(path.removesuffix("owned-id") + session, session)
+
+    def test_upload_location_rejects_encoded_and_noncanonical_paths(self):
+        prefix = "/v2/" + common.REGISTRY_REPOSITORY + "/blobs/upload/"
+        for suffix in (
+            "%2Fowned-id",
+            "%2fowned-id",
+            "%2E/owned-id",
+            "%2e%2e/owned-id",
+            "%252fowned-id",
+            "a/../owned-id",
+            "./owned-id",
+            "/owned-id",
+            "owned-id\\other",
+            "owned-id#fragment",
+        ):
+            with self.subTest(suffix=suffix):
+                self.reject_before_put(prefix + suffix, "owned-id")
+
+    def test_upload_location_rejects_prebound_digest_and_invalid_query_keys(self):
+        prefix = "/v2/" + common.REGISTRY_REPOSITORY + "/blobs/upload/owned-id?"
+        for query in (
+            "digest=sha256%3Aalready-bound",
+            "digest=",
+            "di%67est=value",
+            "%64igest=value",
+            "Digest=value",
+            "a=1&digest=value&b=2",
+            "digest=one&digest=two",
+            "%ff=value",
+        ):
+            with self.subTest(query=query):
+                self.reject_before_put(prefix + query, "owned-id")
+
+    def test_upload_location_diagnostics_do_not_retain_opaque_query_values(self):
+        session = "fixture-sensitive-upload-session"
+        query = "_state=fixture-sensitive-query%2f+%20&empty="
+        path = "/v2/" + common.REGISTRY_REPOSITORY + "/blobs/upload/" + session
+        registry = self.exercise("https://ghcr.io" + path + "?" + query, session)
+        observation = registry.evidence.state["registry_upload_locations"][-1]
+        rendered = json.dumps(observation)
+        self.assertNotIn(session, rendered)
+        self.assertNotIn("fixture-sensitive-query", rendered)
+        self.assertNotIn(query, rendered)
+        self.assertEqual(observation["upload_route"], "blobs/upload/")
+        self.assertEqual(
+            observation["upload_session_sha256"],
+            hashlib.sha256(session.encode()).hexdigest(),
+        )
+        self.assertEqual(
+            observation["query_sha256"], hashlib.sha256(query.encode()).hexdigest()
+        )
+        self.assertTrue(observation["same_https_registry"])
+        self.assertTrue(observation["upload_uuid_header_matches"])
+        self.assertTrue(observation["server_query_preserved_verbatim"])
 
 
 class FakeChild:
