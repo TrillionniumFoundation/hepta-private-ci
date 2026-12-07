@@ -168,26 +168,17 @@ pub async fn with_current_shared_origin_metadata_v1<T>(
         .map_err(unavailable)?;
     let prepared = tokio::time::timeout_at(deadline.into(), async {
         let mut remaining = budget.maximum_content_bytes;
-        let mut policies = BTreeSet::new();
-        for source in &origin.sources {
-            if source.owner_id != *store.owner_agent_id()
-                || !policies.insert(source.policy_id.as_str())
-            {
-                return Err(E::AccessDenied(
-                    "derived origin source owner/duplicate".into(),
-                ));
-            }
-            check_source(store, &mut tx, access, source, &mut remaining).await?;
-        }
-        Ok::<_, E>(())
+        read_current_metadata(store, &mut tx, access, origin, &mut remaining, deadline).await
     })
     .await
     .unwrap_or_else(|_| Err(E::Unavailable("derived origin read deadline".into())));
-    if let Err(error) = prepared {
-        let _ = tx.rollback().await;
-        return Err(error);
-    }
-    let entry = CurrentSharedOriginMetadataV1 { origin, deadline };
+    let entry = match prepared {
+        Ok(entry) => entry,
+        Err(error) => {
+            let _ = tx.rollback().await;
+            return Err(error);
+        }
+    };
     if let Err(error) = entry.check_current() {
         let _ = tx.rollback().await;
         return Err(error);
@@ -203,6 +194,43 @@ pub async fn with_current_shared_origin_metadata_v1<T>(
         outcome,
         metadata_postcheck,
     })
+}
+
+/// Internal shared admission for the distinct metadata + Replay pair. The
+/// origin supplies identity only; this never supplies a derived-use lease.
+pub(super) async fn read_current_metadata<'a>(
+    store: &CognitiveStore,
+    tx: &mut sqlx::Transaction<'_, sqlx::Sqlite>,
+    access: &CognitiveAccess,
+    origin: &'a SharedReplayOriginV1,
+    remaining: &mut u64,
+    deadline: Instant,
+) -> Result<CurrentSharedOriginMetadataV1<'a>, E> {
+    if access.agent_id() != store.owner_agent_id()
+        || origin.sources.is_empty()
+        || origin.sources.len() > 16
+    {
+        return Err(E::Invalid("derived origin metadata bounds/owner".into()));
+    }
+    let mut policies = BTreeSet::new();
+    for source in &origin.sources {
+        if source.owner_id != *store.owner_agent_id() || !policies.insert(source.policy_id.as_str())
+        {
+            return Err(E::AccessDenied(
+                "derived origin source owner/duplicate".into(),
+            ));
+        }
+        check_source(store, tx, access, source, remaining).await?;
+    }
+    let entry = CurrentSharedOriginMetadataV1 { origin, deadline };
+    entry.check_current()?;
+    Ok(entry)
+}
+
+impl SharedReplayOriginV1 {
+    pub(super) fn source_count(&self) -> usize {
+        self.sources.len()
+    }
 }
 
 async fn check_source(

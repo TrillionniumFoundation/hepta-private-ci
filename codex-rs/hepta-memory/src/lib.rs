@@ -538,3 +538,10 @@ mod cognitive_test_support;
 #[cfg(test)]
 #[path = "lane_c_snapshot_tests.rs"]
 mod lane_c_snapshot_tests;
+
+#[cfg(unix)]
+pub use shared_experience::SharedOriginOwnerV1;
+#[cfg(unix)]
+pub use shared_experience::SharedOriginReplayOutcomeV1;
+#[cfg(unix)]
+pub use shared_experience::with_shared_origin_replay_pair_v1;

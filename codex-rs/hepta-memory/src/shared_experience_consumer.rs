@@ -327,3 +327,13 @@ pub use pair::with_shared_replay_pair_v1;
 #[cfg(test)]
 #[path = "shared_experience_consumer_tests.rs"]
 mod tests;
+
+#[cfg(unix)]
+#[path = "shared_experience_origin_replay_pair.rs"]
+mod origin_pair;
+#[cfg(unix)]
+pub use origin_pair::SharedOriginOwnerV1;
+#[cfg(unix)]
+pub use origin_pair::SharedOriginReplayOutcomeV1;
+#[cfg(unix)]
+pub use origin_pair::with_shared_origin_replay_pair_v1;
