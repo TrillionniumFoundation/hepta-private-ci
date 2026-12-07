@@ -26,6 +26,7 @@ mod cell_learning_dataset;
 mod cell_learning_runtime;
 #[cfg(unix)]
 mod cell_learning_training;
+mod cell_semantic_wire;
 pub mod cell_split_owner;
 mod client;
 mod cognitive_context;
@@ -125,6 +126,11 @@ pub use cell_learning_training::CellLearningTrainingExecutionV1;
 pub use cell_learning_training::CellLearningTrainingResultV1;
 #[cfg(unix)]
 pub use cell_learning_training::train_agentd_cell_observations_v1;
+pub use cell_semantic_wire::SemanticEncoderIdentityV1;
+pub use cell_semantic_wire::SemanticPredictionResultV1;
+pub use cell_semantic_wire::SoftwareInferenceRequestV1;
+pub use cell_semantic_wire::SoftwarePublicCandidateV1;
+pub use cell_semantic_wire::SoftwarePublicViewV1;
 pub use cross_owner_terminal::CrossOwnerTerminalPreviewV1;
 pub use cross_owner_terminal::CrossOwnerTerminalRecipientPolicyV1;
 pub use cross_owner_terminal::CrossOwnerTerminalReuseRequestV1;
