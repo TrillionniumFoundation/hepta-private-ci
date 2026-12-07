@@ -23,6 +23,8 @@ mod cell_head_model_update_lease;
 mod cell_head_source_set_model_update_lease;
 mod cell_learning_dataset;
 mod cell_learning_runtime;
+#[cfg(unix)]
+mod cell_learning_training;
 pub mod cell_split_owner;
 mod client;
 mod cognitive_context;
@@ -100,6 +102,20 @@ pub use cell_learning_runtime::AgentdCellLearningObservationOwnerV1;
 pub use cell_learning_runtime::AgentdCellLearningObservationV1;
 pub use cell_learning_runtime::CellLearningObservationCapacityV1;
 pub use cell_learning_runtime::CellLearningSampleUseV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningCandidateRouteV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningRuntimeOwnersV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningTargetV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningTrainingAttemptV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningTrainingExecutionV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningTrainingResultV1;
+#[cfg(unix)]
+pub use cell_learning_training::train_agentd_cell_observations_v1;
 pub use cross_owner_terminal::CrossOwnerTerminalPreviewV1;
 pub use cross_owner_terminal::CrossOwnerTerminalRecipientPolicyV1;
 pub use cross_owner_terminal::CrossOwnerTerminalReuseRequestV1;
