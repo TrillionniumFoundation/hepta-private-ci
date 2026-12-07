@@ -75,6 +75,7 @@ mod predecision_input;
 mod production_writer_host;
 mod prompt_runtime;
 mod qualification_writer;
+mod registered_software_process;
 mod registered_software_result;
 mod registered_software_action;
 mod reserved_terminal_source_binding;
@@ -459,3 +460,6 @@ pub use registered_software_action::PreparedRegisteredSoftwareActionV1;
 pub use registered_software_action::RegisteredSoftwareActionRequestV1;
 
 pub use registered_software_result::RegisteredSoftwareActionObservationV1;
+
+pub use registered_software_process::RegisteredSoftwareProcessConfigV1;
+pub use registered_software_process::RegisteredSoftwareProcessV1;
