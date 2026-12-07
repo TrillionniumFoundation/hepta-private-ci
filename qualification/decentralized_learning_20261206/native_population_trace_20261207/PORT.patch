@@ -1,0 +1,449 @@
+From aec74d46050227e60b9cbfc11abf8af452cc9784 Mon Sep 17 00:00:00 2001
+From: Hepta Research <research@localhost>
+Date: Mon, 7 Dec 2026 11:20:38 +0800
+Subject: [PATCH] Add bounded population Thomas escape reset port and trace
+ runner
+
+---
+ .../examples/hcsn_population_trace.rs         | 121 ++++++++++++
+ codex-rs/hepta-neuron/src/hcsn_population.rs  | 178 ++++++++++++++++++
+ .../hepta-neuron/src/hcsn_population_tests.rs |  87 +++++++++
+ codex-rs/hepta-neuron/src/lib.rs              |   8 +
+ 4 files changed, 394 insertions(+)
+ create mode 100644 codex-rs/hepta-neuron/examples/hcsn_population_trace.rs
+ create mode 100644 codex-rs/hepta-neuron/src/hcsn_population.rs
+ create mode 100644 codex-rs/hepta-neuron/src/hcsn_population_tests.rs
+
+diff --git a/codex-rs/hepta-neuron/examples/hcsn_population_trace.rs b/codex-rs/hepta-neuron/examples/hcsn_population_trace.rs
+new file mode 100644
+index 0000000..b12290c
+--- /dev/null
++++ b/codex-rs/hepta-neuron/examples/hcsn_population_trace.rs
+@@ -0,0 +1,121 @@
++//! Replay only the predeclared original NumPy rate frames; emit actual native bits.
++use std::collections::BTreeMap;
++use std::error::Error;
++use std::fs::{File, OpenOptions};
++use std::io::{BufRead, BufReader, BufWriter, Write};
++use std::time::Instant;
++
++use codex_hepta_neuron::{
++    HCSN_POPULATION_STEP_PROFILE_V1, HcsnPopulationRatesV1, HcsnPopulationStateV1,
++    step_hcsn_population_v1,
++};
++use serde::Deserialize;
++use serde_json::json;
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Frame {
++    seed: u32,
++    episode: usize,
++    tick: usize,
++    cell: usize,
++    drive: u32,
++    before: [u32; 28],
++    up: [u32; 26],
++    down: [u32; 26],
++    solved: [u32; 26],
++    after: [u32; 28],
++}
++
++fn bits<const N: usize>(values: &[f32; N]) -> [u32; N] {
++    values.map(f32::to_bits)
++}
++
++fn main() -> Result<(), Box<dyn Error>> {
++    let args: Vec<String> = std::env::args().collect();
++    if args.len() != 3 {
++        return Err("expected input.jsonl output.jsonl".into());
++    }
++    let input = File::open(&args[1])?;
++    if input.metadata()?.len() > 16 * 1024 * 1024 {
++        return Err("input byte cap".into());
++    }
++    let output = OpenOptions::new()
++        .write(true)
++        .create_new(true)
++        .open(&args[2])?;
++    let mut writer = BufWriter::new(output);
++    let mut states = BTreeMap::new();
++    let mut rows = 0;
++    let mut mismatches = 0;
++    let mut kernel_nanos = 0_u128;
++    let started = Instant::now();
++    for line in BufReader::new(input).lines() {
++        let line = line?;
++        if line.len() > 16 * 1024 || rows >= 3840 {
++            return Err("frame cap".into());
++        }
++        let frame: Frame = serde_json::from_str(&line)?;
++        if ![65201, 65203, 65209].contains(&frame.seed)
++            || frame.episode >= 4
++            || frame.cell >= 8
++            || frame.tick >= 40
++        {
++            return Err("frozen workload scope".into());
++        }
++        let key = (frame.seed, frame.episode, frame.cell);
++        let (tick, state) = states
++            .entry(key)
++            .or_insert((0, HcsnPopulationStateV1::reset()));
++        if *tick != frame.tick {
++            return Err("frame order".into());
++        }
++        let before = bits(state.values());
++        let rates = HcsnPopulationRatesV1::new(
++            frame.up.map(f32::from_bits),
++            frame.down.map(f32::from_bits),
++        )?;
++        let kernel_started = Instant::now();
++        let result = step_hcsn_population_v1(state, &rates)?;
++        kernel_nanos += kernel_started.elapsed().as_nanos();
++        let same = before == frame.before
++            && bits(&result.trace.solved) == frame.solved
++            && bits(result.state.values()) == frame.after;
++        mismatches += usize::from(!same);
++        let t = &result.trace;
++        let record = json!({
++            "profile":HCSN_POPULATION_STEP_PROFILE_V1,
++            "seed":frame.seed,"episode":frame.episode,"tick":frame.tick,"cell":frame.cell,
++            "drive":frame.drive,"before":before,"up":frame.up,"down":frame.down,
++            "dt":t.dt.to_bits(),"diagonal":bits(&t.diagonal),"lower":bits(&t.lower),
++            "upper":bits(&t.upper),"factors":bits(&t.factors),
++            "eliminated_diagonal":bits(&t.eliminated_diagonal),
++            "eliminated_rhs":bits(&t.eliminated_rhs),"solved":bits(&t.solved),
++            "reset_products":bits(&t.reset_products),"event_rate":t.event_rate.to_bits(),
++            "after":bits(result.state.values()),"original_source_bits_equal":same,
++            "authority_granted":result.authority.grants_any()
++        });
++        serde_json::to_writer(&mut writer, &record)?;
++        writer.write_all(b"\n")?;
++        *state = result.state;
++        *tick += 1;
++        rows += 1;
++    }
++    writer.flush()?;
++    if rows != 3840 || states.len() != 96 || states.values().any(|(tick, _)| *tick != 40) {
++        return Err("incomplete fixed workload".into());
++    }
++    println!(
++        "{}",
++        json!({"profile":HCSN_POPULATION_STEP_PROFILE_V1,"cell_steps":rows,
++        "native_chains":states.len(),"original_source_bit_mismatches":mismatches,
++        "kernel_wall_nanos":kernel_nanos.to_string(),
++        "workload_including_trace_wall_nanos":started.elapsed().as_nanos().to_string(),
++        "trace_struct_bytes":std::mem::size_of::<codex_hepta_neuron::HcsnPopulationTraceV1>(),
++        "new_model_forward":false,"nonlinear_nu_certified":false})
++    );
++    if mismatches != 0 {
++        return Err("original source bit mismatch".into());
++    }
++    Ok(())
++}
+diff --git a/codex-rs/hepta-neuron/src/hcsn_population.rs b/codex-rs/hepta-neuron/src/hcsn_population.rs
+new file mode 100644
+index 0000000..cc19a57
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/hcsn_population.rs
+@@ -0,0 +1,178 @@
++//! Bounded native port of the frozen FP32 Thomas/escape/reset substep.
++//! Supplied rates are data, not evidence for a nonlinear rate law or authority.
++//! No clipping, mass normalization, feedback, exp/tanh, fitting or adoption occurs.
++
++use std::error::Error;
++use std::fmt;
++
++use codex_hepta_types::AuthorityPosture;
++
++pub const HCSN_POPULATION_STEP_PROFILE_V1: &str = "hepta.hcsn.population-step26-age2.native-f32.v1";
++const GRID: usize = 26;
++const STATE: usize = 28;
++const DT: f32 = f32::from_bits(0x3ccc_cccd);
++const MAX_RATE: f32 = 4096.0;
++const RESET: [f32; GRID] = [
++    0.0, 0.0, 0.25, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0,
++    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
++];
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum HcsnPopulationErrorV1 {
++    StateDomain,
++    RateDomain,
++    UpperBoundary,
++    Numerical,
++}
++
++impl fmt::Display for HcsnPopulationErrorV1 {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(formatter, "{self:?}")
++    }
++}
++impl Error for HcsnPopulationErrorV1 {}
++
++/// Finite nonnegative state with a conservative real mass bound of two.
++/// The bound is checked on every result; it is not a mass-conservation claim.
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct HcsnPopulationStateV1 {
++    values: [f32; STATE],
++}
++
++impl HcsnPopulationStateV1 {
++    pub fn new(values: [f32; STATE]) -> Result<Self, HcsnPopulationErrorV1> {
++        let mut mass_upper = 0.0_f64;
++        for value in values {
++            if !value.is_finite() || value < 0.0 {
++                return Err(HcsnPopulationErrorV1::StateDomain);
++            }
++            mass_upper = (mass_upper + f64::from(value)).next_up();
++        }
++        if mass_upper > 2.0 {
++            return Err(HcsnPopulationErrorV1::StateDomain);
++        }
++        Ok(Self { values })
++    }
++
++    /// Exact dyadic reset of the pinned 26-grid source.
++    pub fn reset() -> Self {
++        let mut values = [0.0; STATE];
++        values[..GRID].copy_from_slice(&RESET);
++        Self { values }
++    }
++
++    pub fn values(&self) -> &[f32; STATE] {
++        &self.values
++    }
++}
++
++/// Bounded actual binary32 rates. Their relation to a continuous Bernoulli
++/// law must be established separately. The top active boundary is reflecting.
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct HcsnPopulationRatesV1 {
++    up: [f32; GRID],
++    down: [f32; GRID],
++}
++
++impl HcsnPopulationRatesV1 {
++    pub fn new(up: [f32; GRID], down: [f32; GRID]) -> Result<Self, HcsnPopulationErrorV1> {
++        if up
++            .iter()
++            .chain(&down)
++            .any(|value| !value.is_finite() || !(0.0..=MAX_RATE).contains(value))
++        {
++            return Err(HcsnPopulationErrorV1::RateDomain);
++        }
++        if up[GRID - 1] != 0.0 {
++            return Err(HcsnPopulationErrorV1::UpperBoundary);
++        }
++        Ok(Self { up, down })
++    }
++}
++
++/// Actual bounded intermediate values, captured without a second solver.
++/// Exact rational verification interprets these f32 bit patterns as reals.
++#[derive(Clone, Debug, PartialEq)]
++pub struct HcsnPopulationTraceV1 {
++    pub dt: f32,
++    pub diagonal: [f32; GRID],
++    pub lower: [f32; GRID - 1],
++    pub upper: [f32; GRID - 1],
++    pub factors: [f32; GRID - 1],
++    pub eliminated_diagonal: [f32; GRID],
++    pub eliminated_rhs: [f32; GRID],
++    pub solved: [f32; GRID],
++    pub reset_products: [f32; GRID],
++    pub event_rate: f32,
++}
++
++#[derive(Clone, Debug, PartialEq)]
++pub struct HcsnPopulationStepV1 {
++    pub state: HcsnPopulationStateV1,
++    pub trace: HcsnPopulationTraceV1,
++    pub authority: AuthorityPosture,
++}
++
++/// Native scalar binary32 port of backend.py solve32 + the non-tanh step32
++/// branch. Each multiplication/addition remains separate; no FMA is requested.
++/// Nonfinite arithmetic and an unprovable state admission bound are refused.
++pub fn step_hcsn_population_v1(
++    state: &HcsnPopulationStateV1,
++    rates: &HcsnPopulationRatesV1,
++) -> Result<HcsnPopulationStepV1, HcsnPopulationErrorV1> {
++    let initial_diagonal = std::array::from_fn(|i| 1.0 + DT * (rates.up[i] + rates.down[i]));
++    let lower: [f32; GRID - 1] = std::array::from_fn(|i| -DT * rates.up[i]);
++    let upper: [f32; GRID - 1] = std::array::from_fn(|i| -DT * rates.down[i + 1]);
++    let mut diagonal = initial_diagonal;
++    let mut value: [f32; GRID] = std::array::from_fn(|i| state.values[i]);
++    let mut factors = [0.0; GRID - 1];
++    for i in 1..GRID {
++        let factor = lower[i - 1] / diagonal[i - 1];
++        factors[i - 1] = factor;
++        diagonal[i] -= factor * upper[i - 1];
++        value[i] -= factor * value[i - 1];
++        if !factor.is_finite()
++            || !diagonal[i].is_finite()
++            || diagonal[i] <= 0.0
++            || !value[i].is_finite()
++        {
++            return Err(HcsnPopulationErrorV1::Numerical);
++        }
++    }
++    let eliminated_rhs = value;
++    value[GRID - 1] /= diagonal[GRID - 1];
++    for i in (0..GRID - 1).rev() {
++        value[i] = (value[i] - upper[i] * value[i + 1]) / diagonal[i];
++    }
++    if value.iter().any(|v| !v.is_finite() || *v < 0.0) {
++        return Err(HcsnPopulationErrorV1::Numerical);
++    }
++    let reset_products = RESET.map(|weight| weight * state.values[GRID]);
++    let event_rate = DT * rates.down[0];
++    let event = event_rate * value[0];
++    let next = std::array::from_fn(|i| match i {
++        0..GRID => value[i] + reset_products[i],
++        GRID => state.values[GRID + 1],
++        _ => event,
++    });
++    Ok(HcsnPopulationStepV1 {
++        state: HcsnPopulationStateV1::new(next)?,
++        trace: HcsnPopulationTraceV1 {
++            dt: DT,
++            diagonal: initial_diagonal,
++            lower,
++            upper,
++            factors,
++            eliminated_diagonal: diagonal,
++            eliminated_rhs,
++            solved: value,
++            reset_products,
++            event_rate,
++        },
++        authority: AuthorityPosture::DENY_ALL,
++    })
++}
++
++#[cfg(test)]
++#[path = "hcsn_population_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-neuron/src/hcsn_population_tests.rs b/codex-rs/hepta-neuron/src/hcsn_population_tests.rs
+new file mode 100644
+index 0000000..1ab708c
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/hcsn_population_tests.rs
+@@ -0,0 +1,87 @@
++use super::*;
++use pretty_assertions::assert_eq;
++
++#[test]
++fn rejects_invalid_states_rates_and_open_upper_boundary() {
++    for value in [-1.0, f32::NAN, f32::INFINITY, 2.1] {
++        let mut values = [0.0; 28];
++        values[0] = value;
++        assert_eq!(
++            HcsnPopulationStateV1::new(values),
++            Err(HcsnPopulationErrorV1::StateDomain)
++        );
++    }
++    let mut too_much_mass = [0.0; 28];
++    too_much_mass[..2].copy_from_slice(&[1.1, 1.1]);
++    assert_eq!(
++        HcsnPopulationStateV1::new(too_much_mass),
++        Err(HcsnPopulationErrorV1::StateDomain)
++    );
++    for value in [-1.0, f32::NAN, f32::INFINITY, 4097.0] {
++        let mut up = [0.0; 26];
++        up[0] = value;
++        assert_eq!(
++            HcsnPopulationRatesV1::new(up, /*down*/ [0.0; 26]),
++            Err(HcsnPopulationErrorV1::RateDomain)
++        );
++    }
++    let mut up = [0.0; 26];
++    up[25] = 1.0;
++    assert_eq!(
++        HcsnPopulationRatesV1::new(up, /*down*/ [0.0; 26]),
++        Err(HcsnPopulationErrorV1::UpperBoundary)
++    );
++}
++
++#[test]
++fn age_directions_retain_the_exact_one_step_tv_counterexample() -> Result<(), HcsnPopulationErrorV1>
++{
++    let rates = HcsnPopulationRatesV1::new(/*up*/ [0.0; 26], /*down*/ [1.0; 26])?;
++    let mut a0 = [0.0; 28];
++    a0[26] = 1.0;
++    let mut a1 = [0.0; 28];
++    a1[27] = 1.0;
++    let first = step_hcsn_population_v1(&HcsnPopulationStateV1::new(a0)?, &rates)?;
++    let second = step_hcsn_population_v1(&HcsnPopulationStateV1::new(a1)?, &rates)?;
++    assert_eq!(first.state, HcsnPopulationStateV1::reset());
++    assert_eq!(second.state.values(), &a0);
++    let tv = 0.5
++        * first
++            .state
++            .values()
++            .iter()
++            .zip(second.state.values())
++            .map(|(a, b)| f64::from((a - b).abs()))
++            .sum::<f64>();
++    assert_eq!(tv, 1.0);
++    assert_eq!(first.authority, AuthorityPosture::DENY_ALL);
++    assert_eq!(second.authority, AuthorityPosture::DENY_ALL);
++    Ok(())
++}
++
++#[test]
++fn killed_solve_and_escape_keep_the_actual_native_rounding() -> Result<(), HcsnPopulationErrorV1> {
++    let mut values = [0.0; 28];
++    values[0] = 1.0;
++    let state = HcsnPopulationStateV1::new(values)?;
++    let mut down = [0.0; 26];
++    down[0] = 4.0;
++    let rates = HcsnPopulationRatesV1::new(/*up*/ [0.0; 26], down)?;
++    let result = step_hcsn_population_v1(&state, &rates)?;
++    assert!(result.state.values()[0] > 0.0 && result.state.values()[0] < 1.0);
++    assert!(result.state.values()[27] > 0.0);
++    assert_eq!(state.values(), &values);
++    assert_eq!(result, step_hcsn_population_v1(&state, &rates)?);
++    let residual = 1.0 - (1.0 + f64::from(DT) * 4.0) * f64::from(result.trace.solved[0]);
++    let event_error = f64::from(result.state.values()[27])
++        - f64::from(DT) * 4.0 * f64::from(result.trace.solved[0]);
++    let actual_mass_error = result
++        .state
++        .values()
++        .iter()
++        .map(|x| f64::from(*x))
++        .sum::<f64>()
++        - 1.0;
++    assert!((actual_mass_error + residual - event_error).abs() < 1e-15);
++    Ok(())
++}
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+index e90bd49..b4ed47b 100644
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -49,6 +49,7 @@ mod cell_update;
+ mod continuous_time;
+ mod deletion;
+ mod hcsn_pen_phase;
++mod hcsn_population;
+ pub mod hcsn_shadow_readout;
+ mod inference_control;
+ mod journal;
+@@ -274,6 +275,13 @@ pub use deletion::validate_deletion_rebuild;
+ pub use hcsn_pen_phase::HcsnPenPhaseErrorV1;
+ pub use hcsn_pen_phase::HcsnPenPhaseV1;
+ pub use hcsn_pen_phase::HcsnPenPredictionV1;
++pub use hcsn_population::HCSN_POPULATION_STEP_PROFILE_V1;
++pub use hcsn_population::HcsnPopulationErrorV1;
++pub use hcsn_population::HcsnPopulationRatesV1;
++pub use hcsn_population::HcsnPopulationStateV1;
++pub use hcsn_population::HcsnPopulationStepV1;
++pub use hcsn_population::HcsnPopulationTraceV1;
++pub use hcsn_population::step_hcsn_population_v1;
+ pub use inference_control::InferenceControlModelPort;
+ pub use inference_control::NeuronInferenceControlPort;
+ pub use journal::JournalAnchor;
+-- 
+2.54.0 (Apple Git-157)
+
