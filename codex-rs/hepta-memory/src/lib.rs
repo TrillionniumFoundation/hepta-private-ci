@@ -550,3 +550,8 @@ pub use shared_experience::with_shared_origin_replay_pair_v1;
 pub use shared_experience::SharedOriginsMetadataOutcomeV1;
 #[cfg(unix)]
 pub use shared_experience::with_current_shared_origins_metadata_v1;
+
+#[cfg(unix)]
+pub use shared_experience::SharedOriginsReplayOutcomeV1;
+#[cfg(unix)]
+pub use shared_experience::with_shared_origins_replay_v1;
