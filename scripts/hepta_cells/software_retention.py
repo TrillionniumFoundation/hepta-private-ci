@@ -384,6 +384,12 @@ class BoundSoftwareBank:
         )
         return BoundSoftwareBank(candidate, json.loads(self.encoder_json)), receipt
 
+    def readout_step(self, context, features, targets, rate):
+        if self.model_kind != "factor":
+            raise ValueError("fixed shared-basis readout requires a factor model")
+        candidate, receipt = self.bank.readout_step(context, features, targets, rate)
+        return BoundSoftwareBank(candidate, json.loads(self.encoder_json)), receipt
+
     def checkpoint(self, directory, *, cursor, plan_sha256):
         root = Path(directory)
         root.mkdir(exist_ok=False)

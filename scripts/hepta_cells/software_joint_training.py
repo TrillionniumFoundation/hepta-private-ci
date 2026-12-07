@@ -161,14 +161,20 @@ def fit_joint_budget(
         rates, trace_mac = {}, 0
         for task in set(schedule):
             x, y = arrays[task]
+            rate_inputs = x
+            if geometry == "frozen_readout":
+                projection_cost = int(len(x) * model.head(task).first.size)
+                budget.charge("training", projection_cost)
+                trace_mac += projection_cost
+                rate_inputs = x @ model.head(task).first
             linear = (
-                geometry == "function_space_private" or model.head(task).second is None
+                geometry in ("function_space_private", "frozen_readout") or model.head(task).second is None
             )
             if linear:
-                cost = int(x.size)
+                cost = int(rate_inputs.size)
                 budget.charge("training", cost)
                 trace_mac += cost
-                norm_squared = float(np.sum(x * x)) + len(x)
+                norm_squared = float(np.sum(rate_inputs * rate_inputs)) + len(x)
                 rates[task] = min(initial_rate, len(x) / (2 * norm_squared))
             else:
                 rates[task] = initial_rate
@@ -218,11 +224,8 @@ def fit_joint_budget(
             )
             try:
                 with np.errstate(over="raise", invalid="raise", divide="raise"):
-                    step = (
-                        current.private_function_step
-                        if state["geometry"] == "function_space_private"
-                        else current.step
-                    )
+                    method = {"factor": "step", "function_space_private": "private_function_step", "frozen_readout": "readout_step"}[state["geometry"]]
+                    step = getattr(current, method)
                     candidate, receipt = step(task, x, y, rate)
                     if receipt["forward_mac"] + receipt["gradient_mac"] != update:
                         raise RuntimeError("update arithmetic differs from reservation")

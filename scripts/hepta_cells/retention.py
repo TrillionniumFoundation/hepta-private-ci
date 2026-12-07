@@ -170,6 +170,39 @@ class RetentionBank:
             write_scope="new committed ndarray payload; excludes immutable head copies, temporaries, allocator, hashing and IO",
         )
 
+    def readout_step(self, task, features, targets, rate):
+        """Fit only this readout/bias; retain the shared basis and all old heads."""
+        owner = self._group(task)
+        group, head = self.groups[owner], self.head(task)
+        index = group.config["task_ids"].index(task)
+        if type(rate) not in (int, float) or not np.isfinite(rate) or rate <= 0:
+            raise ValueError("positive finite learning rate required")
+        x = _frozen(features)
+        if x.ndim != 2 or x.shape[1] != head.first.shape[0] or not 1 <= len(x) <= 4096:
+            raise ValueError("finite bounded feature batch required")
+        if group.config["arm"] == "frozen" or group.steps[index] == np.iinfo(np.int64).max:
+            raise ValueError("frozen or exhausted readout cannot train")
+        y = group.objective.targets(targets, len(x))
+        projected = x @ head.first
+        loss, gradient = group.objective.loss_and_gradient(projected @ head.second + head.bias, y)
+        updated = copy.copy(group)
+        updated.second, updated.bias, updated.steps = group.second.copy(), group.bias.copy(), group.steps.copy()
+        updated.second[index] = head.second - rate * (projected.T @ gradient)
+        updated.bias[index] = head.bias - rate * gradient.sum(axis=0)
+        updated.steps[index] += 1
+        if not np.isfinite(updated.second).all() or not np.isfinite(updated.bias).all():
+            raise FloatingPointError("nonfinite readout candidate")
+        candidate = copy.copy(self)
+        candidate.groups = self.groups.copy()
+        candidate.groups[owner] = updated
+        return candidate, dict(
+            forward_mac=int(len(x) * (head.first.size + head.second.size)),
+            gradient_mac=int(len(x) * head.second.size), losses=[loss],
+            geometry="frozen_readout", update_scope="current readout/bias only; existing first factor and old heads retained",
+            parameter_payload_written_bytes=updated.second.nbytes + updated.bias.nbytes,
+            optimizer_payload_written_bytes=updated.steps.nbytes,
+        )
+
     def checkpoint(self, directory, *, cursor, plan_sha256):
         root = Path(directory)
         root.mkdir(exist_ok=False)
@@ -253,6 +286,10 @@ class MacBudget:
 
 def training_mac(bank, task, rows, *, geometry="factor"):
     head = bank.head(task)
+    if geometry == "frozen_readout":
+        if head.second is None:
+            raise ValueError("factored head required for frozen-basis readout")
+        return int(rows * (head.first.size + 2 * head.second.size))
     if geometry == "function_space_private":
         if head.second is None or head.first.shape[1] != 1:
             raise ValueError("private rank-1 function-space update required")
@@ -276,7 +313,7 @@ def fit_budget(
     current, steps, losses = bank, 0, []
     payload_bytes = (
         dict(parameters=0, optimizer=0)
-        if geometry == "function_space_private"
+        if geometry in ("function_space_private", "frozen_readout")
         else None
     )
     before = budget.used
@@ -287,9 +324,8 @@ def fit_budget(
         if cost > budget.limit - budget.used:
             break
         budget.charge("training", cost)
-        step_function = (
-            current.step if geometry == "factor" else current.private_function_step
-        )
+        method = {"factor": "step", "function_space_private": "private_function_step", "frozen_readout": "readout_step"}[geometry]
+        step_function = getattr(current, method)
         current, receipt = step_function(task, x, y, rate)
         if receipt["forward_mac"] + receipt["gradient_mac"] != cost:
             raise RuntimeError(

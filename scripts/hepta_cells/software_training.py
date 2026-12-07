@@ -25,7 +25,7 @@ def optimizer_state(
         raise ValueError("bounded backtracking attempts required")
     if type(cursor) is not int or not 0 <= cursor < 10**9:
         raise ValueError("bounded accepted-update cursor required")
-    if geometry not in ("factor", "function_space_private"):
+    if geometry not in ("factor", "function_space_private", "frozen_readout"):
         raise ValueError("explicit supported update geometry required")
     return dict(
         schema="hepta.software-sgd-backtracking.v2",
@@ -34,7 +34,7 @@ def optimizer_state(
         max_backtracks=max_backtracks,
         update_cursor=cursor,
         moments="none",
-        feature_transform="none",
+        feature_transform="fixed head-U projection; original encoder values retained" if geometry == "frozen_readout" else "none",
         geometry=geometry,
     )
 
@@ -119,11 +119,8 @@ def fit_stable_budget(model, panels, state, budget, *, max_updates=256):
             )
             try:
                 with np.errstate(over="raise", invalid="raise", divide="raise"):
-                    step_function = (
-                        current.step
-                        if state["geometry"] == "factor"
-                        else current.private_function_step
-                    )
+                    method = {"factor": "step", "function_space_private": "private_function_step", "frozen_readout": "readout_step"}[state["geometry"]]
+                    step_function = getattr(current, method)
                     candidate, receipt = step_function(task, x, y, rate)
                     if receipt["forward_mac"] + receipt["gradient_mac"] != update:
                         raise RuntimeError(
