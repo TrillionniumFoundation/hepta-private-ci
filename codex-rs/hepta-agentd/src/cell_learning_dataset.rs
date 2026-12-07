@@ -2,6 +2,7 @@
 //! The host separately authorizes this bounded encoding and source persistence.
 //! No receipt, dataset, label or predefined split grants training authority.
 
+use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 use std::time::Instant;
 
@@ -65,6 +66,43 @@ impl AgentdCellLearningDatasetV1 {
         spec: CalibratedCellProfileSpecV1,
         observations: Vec<AgentdCellLearningObservationV1>,
     ) -> Result<Self, E> {
+        Self::from_original_sources(parent, binding, scope, spec, observations, BTreeMap::new())
+    }
+
+    /// Source-bound PRED distillation. Raw full FP32 tensors, eight-key encoder
+    /// identity, original operation prefixes and costs enter CurrentCut Memory
+    /// with the same numeric rows. This does not change the target recipe to an
+    /// environmental reward or make later learned-head outputs raw PRED inputs.
+    pub fn from_semantic_observations(
+        parent: &CellHeadArtifactV1,
+        binding: &CellActionHeadBindingV1,
+        scope: CellScopeV1,
+        spec: CalibratedCellProfileSpecV1,
+        examples: Vec<crate::AgentdSemanticCellLearningExampleV1>,
+    ) -> Result<Self, E> {
+        let mut observations = Vec::new();
+        let mut semantics = BTreeMap::new();
+        for example in examples {
+            let (observation, source_digest, source_bytes) = example.into_parts();
+            if semantics
+                .insert(observation.digest(), (source_digest, source_bytes))
+                .is_some()
+            {
+                return Err(E::Binding("duplicate semantic observation"));
+            }
+            observations.push(observation);
+        }
+        Self::from_original_sources(parent, binding, scope, spec, observations, semantics)
+    }
+
+    fn from_original_sources(
+        parent: &CellHeadArtifactV1,
+        binding: &CellActionHeadBindingV1,
+        scope: CellScopeV1,
+        spec: CalibratedCellProfileSpecV1,
+        observations: Vec<AgentdCellLearningObservationV1>,
+        mut semantics: BTreeMap<Digest32, (Digest32, Vec<u8>)>,
+    ) -> Result<Self, E> {
         let started = Instant::now();
         if !(2..=16).contains(&observations.len()) || scope.principal_digest.is_zero() {
             return Err(E::Binding(
@@ -123,7 +161,7 @@ impl AgentdCellLearningDatasetV1 {
                 .learning
                 .as_ref()
                 .ok_or(E::Binding("original policy acknowledgement"))?;
-            let source_bytes = serde_json::to_vec(&(
+            let mut source_bytes = serde_json::to_vec(&(
                 "hepta.agentd.original-local-policy-example.v1",
                 observation.owner().as_str(),
                 observation.run_id().as_str(),
@@ -142,6 +180,23 @@ impl AgentdCellLearningDatasetV1 {
             ))?;
             if source_bytes.len() > 128 * 1024 {
                 return Err(E::Binding("bounded complete source body"));
+            }
+            if let Some((semantic_digest, semantic_bytes)) = semantics.remove(&observation.digest())
+            {
+                if Digest32::of_bytes(&semantic_bytes) != semantic_digest {
+                    return Err(E::Binding("original complete semantic source changed"));
+                }
+                let mut complete = b"hepta.agentd.semantic-policy-distillation-source.v1".to_vec();
+                for bytes in [&source_bytes[..], &semantic_bytes[..]] {
+                    complete.extend_from_slice(&(bytes.len() as u64).to_le_bytes());
+                    complete.extend_from_slice(bytes);
+                }
+                if complete.len() > 1024 * 1024 {
+                    return Err(E::Binding(
+                        "complete semantic source exceeds Memory owner limit",
+                    ));
+                }
+                source_bytes = complete;
             }
             let source_digest = Digest32::of_bytes(&source_bytes);
             let row_id = observation.digest();
