@@ -54,7 +54,11 @@ fn observation_preserves_complete_byte_length_prefix_tail_and_presence() -> Resu
 
 #[test]
 fn empty_and_absent_error_codes_have_distinct_observations() -> Result<(), &'static str> {
-    let absent = encode(Operation::Error, /*value*/ None, EventFields::default())?;
+    let absent = encode(
+        Operation::Error,
+        /*value*/ None,
+        EventFields::default(),
+    )?;
     let present = encode(Operation::Error, Some(""), EventFields::default())?;
     let mut expected_absent = [0_u8; SOURCE_BYTES];
     expected_absent[0] = 1;
@@ -88,7 +92,11 @@ fn short_observations_have_canonical_zero_padding() -> Result<(), &'static str> 
 
 #[test]
 fn every_echo_byte_and_reserved_byte_is_checked() -> Result<(), &'static str> {
-    let source = encode(Operation::Event, Some("response.incomplete"), fields(/*bitmap*/ 255))?;
+    let source = encode(
+        Operation::Event,
+        Some("response.incomplete"),
+        fields(/*bitmap*/ 255),
+    )?;
     let valid = reply(&source, /*action*/ 11);
     assert_eq!(checked_command(&source, /*returned*/ 128, &valid), Ok(11));
     for offset in (0..112).chain(120..128) {
@@ -103,7 +111,11 @@ fn every_echo_byte_and_reserved_byte_is_checked() -> Result<(), &'static str> {
 
 #[test]
 fn rejection_extent_and_high_return_bits_are_not_truncated() -> Result<(), &'static str> {
-    let source = encode(Operation::Error, /*value*/ None, EventFields::default())?;
+    let source = encode(
+        Operation::Error,
+        /*value*/ None,
+        EventFields::default(),
+    )?;
     let valid = reply(&source, /*action*/ 108);
     for returned in [0, 127, 129, 0xFFFF_FFFE, 0xFFFF_FFFF, u64::MAX] {
         assert!(checked_command(&source, returned, &valid).is_err());
@@ -198,7 +210,11 @@ fn error_command_domain_preserves_rate_limit_and_code_presence() {
 
 #[test]
 fn unknown_cross_operation_and_high_bit_commands_are_rejected() -> Result<(), &'static str> {
-    let source = encode(Operation::Event, Some("response.incomplete"), fields(/*bitmap*/ 255))?;
+    let source = encode(
+        Operation::Event,
+        Some("response.incomplete"),
+        fields(/*bitmap*/ 255),
+    )?;
     for command in [18, 99, 100, 107, 108, 109, u64::MAX] {
         assert!(decode_event(fields(/*bitmap*/ 255), command).is_err());
     }
