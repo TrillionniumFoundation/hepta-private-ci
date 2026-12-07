@@ -18,9 +18,16 @@ mod automation_effect_host;
 mod automation_recovery;
 mod browser_servo;
 mod cell_head_artifact_publication;
+mod cell_head_dual_model_update_lease;
 mod cell_head_memory_source;
 mod cell_head_model_update_lease;
 mod cell_head_source_set_model_update_lease;
+pub use cell_head_dual_model_update_lease::CellHeadDualModelUpdateLeaseV1;
+pub use cell_head_dual_model_update_lease::cell_head_dual_model_update_binding_v1;
+mod cell_head_dual_memory_source;
+pub use cell_head_dual_memory_source::CellHeadDualMemoryReplayEntryV1;
+pub use cell_head_dual_memory_source::CellHeadDualMemoryReplayTargetV1;
+pub use cell_head_dual_memory_source::CellHeadDualMemorySourceAuthorizationV1;
 pub mod cell_split_owner;
 mod client;
 mod cognitive_context;
@@ -384,6 +391,10 @@ mod cognitive_current_cut_host;
 pub use cognitive_current_cut_host::CellHeadCurrentReplayPairOutcomeV1;
 #[cfg(unix)]
 pub use cognitive_current_cut_host::CellHeadCurrentReplayRequestV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualCurrentReplayOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDualCurrentReplayRequestV1;
 #[cfg(unix)]
 pub use cognitive_current_cut_host::CellHeadParentUseEntryV1;
 #[cfg(unix)]
