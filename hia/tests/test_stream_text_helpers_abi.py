@@ -110,6 +110,7 @@ def verify(args, report):
         "full-native40": ("full40_manifest_verified", 40),
         "full-native41": ("full41_manifest_verified", 41),
         "full-native42": ("full42_manifest_verified", 42),
+        "full-native43": ("full43_manifest_verified", 43),
     }[args.build_profile]
     require(report["native_build"][verified] is True
             and report["native_build"]["module_count"] == count,
@@ -140,7 +141,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--library-dir", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
-    parser.add_argument("--build-profile", choices=["full-native39", "full-native40", "full-native41", "full-native42"], default="full-native39")
+    parser.add_argument("--build-profile", choices=["full-native39", "full-native40", "full-native41", "full-native42", "full-native43"], default="full-native39")
     parser.add_argument("--rustc", default=os.environ.get("RUSTC", "rustc"))
     args = parser.parse_args()
     args.report = args.report.resolve()

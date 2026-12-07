@@ -1,50 +1,78 @@
 # HIA components and current qualification
 
-## Current native42 Responses stream-state implementation
+## Current native43 Responses WebSocket lifecycle
 
-[responses_stream_state.hepta](responses_stream_state.hepta) adds HIA decisions
-for the ordinary Responses SSE lifecycle under `hia-native`: retaining and
-replacing the latest business error, choosing the EOF error, preserving current
-transport/timeout errors, continuing after malformed or empty frames, and
-stopping after failed sends or completion. Metadata send acknowledgements resume
-the same frame; a completed-send acknowledgement cannot authorize another poll.
+[responses_websocket_state.hepta](responses_websocket_state.hepta) selects the
+single-request WebSocket lifecycle under `hia-native`: request sends, polling,
+frame processing, metadata and event acknowledgements, completion, and whether
+the outer connection is kept or retired. Special wrapped error codes retain
+their priority over HTTP status. Ordinary 429/503 wrapped errors remain terminal
+HTTP errors; this module adds no HTTP fallback or cross-request retry policy.
 
-The [64-byte request and 96-byte reply contract](responses_stream_state.buffer_contract.json)
-binds the phase, observation and owned error/input/send-ticket evidence. Rust
-checks the complete echo, legal phase/observation/action combination and next
-state before applying a returned command. HTTP/TLS, serde, asynchronous polling,
-timers, channel sends, payload ownership, metadata extraction/deduplication and
-diagnostics remain Rust. The WebSocket lifecycle is not migrated by this unit.
+The [192-byte request and 224-byte reply contract](responses_websocket_state.buffer_contract.json)
+binds the complete request, full string lengths and prefixes, phase, observation,
+payload evidence and pending-send ticket. Rust validates the whole reply before
+effects. The existing consumer-first pre-dispatch and worker-first running
+`biased` selections are preserved. HTTP/TLS, the socket pump, asynchronous
+scheduling, timers, serde, payload ownership, metadata and telemetry remain Rust.
 
-The implementation parent is `de408a285f86d02bfcf3270ee92636c3526c4598`.
-This is a parent identity, not a claim that the new module exists in that commit.
-The [increment record](verification.json#responses_stream_state_increment) binds
-the exact new file bytes and Git blobs; its HIA source is 15,206 bytes with SHA256
-`ad2d23f86faef4825091ba7e1fb9dff09d8ab4c63ee3939c7fd53ff8e740a9a3`.
+The implementation parent is `ac25a73c6c49509e84bbea83c83ae077b219fb42`.
+The [increment record](verification.json#responses_websocket_state_increment)
+binds the new content; the parent does not contain this new module. Its HIA source
+is 45,108 bytes, SHA256
+`2d520c813cc5e22f1884bebf74cdf28717b6a73e57c02b08d45e71a9faca1dea`.
 
-The current profile contains **42 modules, 39 opt-in links, 40 borrowed-buffer
+The current profile contains **43 modules, 40 opt-in links, 41 borrowed-buffer
 entries and two scalar entries across nine build owners**. The installed CLI
-gate requires **36 symbols**. These are build and link counts, not a measure of
-whole-product migration. Earlier profiles retain their original definitions.
+gate requires **37 symbols**. These counts describe build membership. All earlier
+profile memberships and defaults remain intact.
 
-| Gate | Current native42 observation |
+| Gate | Current native43 observation |
 | --- | --- |
-| Normal B1/B2/B3 selfhost and all 42 modules | Passed; fixed-point compiler identity verified |
-| Responses stream-state raw ABI | 8,692 real calls passed: 4,018 successes and 4,674 required refusals; zero skipped |
-| Sequence and input coverage | 669 sequences; all phase/observation/evidence combinations, return domains and memory guards |
-| Nine existing raw suites and response-dispatch raw ABI | Passed on the same full-native42 artifacts |
-| assistant_text and stream_text_helpers original-owner gates | Failed on x230 because the required Rust reference compiler was unavailable; unchanged gates must run on a Rust-equipped host |
-| Ordinary native/default API and new sequence/wire tests | Pending; 12 new sequence tests and 13 new wire tests are present |
-| Strict Clippy, formatting, receipt mutation and complete workflow | Pending for the new implementation |
-| Installed CLI, platforms, whole product and default release | Unqualified; legacy retirement remains false |
+| Normal B1/B2/B3 selfhost and all 43 modules | Passed; fixed-point compiler identity verified |
+| Strict WebSocket lifecycle raw ABI | 77,280 real calls passed: 72,334 successes and 4,946 required refusals; zero skipped |
+| Sequence and input coverage | 668 sequences, 5,318 transitions, every u16 status and 512 concurrent calls |
+| Source/build custody | All 355 bound inputs independently rechecked unchanged |
+| Original semantic reference | Independent Python reference plus complete immutable Rust fixture; the raw gate does not execute the Rust owner |
+| Complete published-source native/default API, strict lint and receipt mutation | Pending; ordinary entry and native corruption tests are present |
+| Complete workflows, installed CLI, platforms, whole product and default release | Unqualified; legacy retirement remains false |
 
-The raw gate binds all 42 modules and all three compiler images. Its immutable
-original-owner fixture contains the complete source read from GitHub at the
-recorded 918 revision/path; compressed bytes, original bytes, SHA256 and Git blob
-are fixed, so shallow CI checkouts need no network fetch. The contract is a frozen
-input; its creation-time qualification labels are not a live result ledger.
-Actual outcomes and remaining gates are recorded in
-[verification.json](verification.json#responses_stream_state_increment).
+The current workflow pins `MALLOC_ARENA_MAX=2` while keeping the original
+2 GiB oracle address-space limit and every original gate budget. On exact ac25,
+a separate diagnostic with only this allocator setting passed the original
+522,858-call unified gate after a linker resource failure. This diagnostic does
+not replace that failed workflow run or qualify a new whole workflow.
+The historical-native17 job body remains byte-exact.
+
+## Historical native42 Responses SSE lifecycle
+
+[responses_stream_state.hepta](responses_stream_state.hepta) owns ordinary SSE
+poll/frame/send decisions, last-business-error retention and replacement,
+EOF error selection, current transport/timeout termination, and stopping after
+failed sends or completion. Metadata acknowledgements resume the same frame.
+The [64-byte request and 96-byte reply](responses_stream_state.buffer_contract.json)
+binds the phase, observation and owned error/input/send evidence.
+
+The independent [final42 package qualification](verification.json#final42_qualification)
+is bound to commit `ac25a73c6c49509e84bbea83c83ae077b219fb42`, tree
+`9e006c54e08ce205823738b8a3cdc4061e899fed`.
+
+| Gate | Exact ac25 native42 result |
+| --- | --- |
+| Fresh normal full-native42 build | All 42 modules; all three compiler images match the fixed point |
+| Complete codex-api package | 221 native and 199 default tests passed; five binaries each; zero skipped |
+| Formatting, strict Clippy and project fix | Passed in both feature selections; source unchanged |
+| SSE lifecycle raw ABI | 8,692 calls, including 669 sequences; zero skipped |
+| Response dispatch raw ABI | 14,373 calls passed; zero skipped |
+| assistant_text and stream_text_helpers original Rust owners | Complete original code executed; public observations matched |
+| responses_stream_state receipt mutation | 124 checks passed |
+| Whole workflow, original CI provisioning and installed product | Separately pending; not established by the package result |
+
+The earlier x230 attempts without a Rust compiler and the 600f test failure are
+retained in their source-bound records. The latter exposed an omitted expected
+initial rate-limit snapshot in a new spawn-path test; ac25 verifies the complete
+snapshot and sequence without changing production spawn behavior or poll count.
+Native42 package results do not qualify native43 source changes.
 
 ## Historical native41 response-dispatch implementation
 
@@ -84,7 +112,7 @@ is retained unchanged. The independent [final41 qualification](verification.json
 is bound to commit `de408a285f86d02bfcf3270ee92636c3526c4598`, tree
 `15f536e803c708ad099faf4a9ab92b0e56fcdf3c`, and includes a fresh native41 build,
 14,373 raw calls, complete package tests and the 122-check receipt gate.
-Those package results do not qualify the new native42 implementation.
+Those package results remain scoped to de408; successor implementations require their own qualification.
 Default release migration and legacy retirement remain incomplete.
 
 ## Historical native40 output-text implementation
@@ -152,7 +180,7 @@ The independent full-build readback is
 The native39 failures below are retained history. The subsequent native40
 complete-workflow closure at `84bd4e794cc0a95d8a3caed2eaee9ad65b16d360`
 is preserved in [the native40 record](verification.json#previous_source_increment_40).
-Those closed predecessor tasks are not listed as current native42 blockers.
+Those closed predecessor tasks are not listed as current native43 blockers.
 
 The preceding native39 full workflow processed all 123 original steps
 within its 60-minute budget. It executed 112 of 115 validation blocks;
@@ -177,7 +205,7 @@ Earlier native38 failures remain in their exact source-bound history.
 ## Build and retained oracles
 
 Use the [native workflow](../.github/workflows/codex-hia-native.yml) with its
-original budgets. The current workflow explicitly selects `full-native42`.
+original budgets. The current workflow explicitly selects `full-native43`.
 Historical profile membership, corpora and defaults remain intact.
 Every current raw gate binds the toolchain lock, source files, builder,
 Cargo helper, compiler images and link receipts.

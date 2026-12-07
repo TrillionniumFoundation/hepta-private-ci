@@ -1,0 +1,465 @@
+{
+  "schema": "codex.hia.responses-websocket-state-buffer-contract.v1",
+  "symbol": "codex_hia_responses_websocket_state",
+  "source": "hia/responses_websocket_state.hepta",
+  "source_sha256": "2d520c813cc5e22f1884bebf74cdf28717b6a73e57c02b08d45e71a9faca1dea",
+  "source_bytes": 45108,
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "input": {
+    "bytes": 192,
+    "endian": "little",
+    "words": [
+      {
+        "offset": 0,
+        "name": "version"
+      },
+      {
+        "offset": 8,
+        "name": "phase"
+      },
+      {
+        "offset": 16,
+        "name": "opcode"
+      },
+      {
+        "offset": 24,
+        "name": "evidence"
+      },
+      {
+        "offset": 32,
+        "name": "field_flags"
+      },
+      {
+        "offset": 40,
+        "name": "status"
+      },
+      {
+        "offset": 48,
+        "name": "kind_full_len"
+      },
+      {
+        "offset": 56,
+        "name": "code_full_len"
+      }
+    ],
+    "kind_prefix": {
+      "offset": 64,
+      "bytes": 48
+    },
+    "code_prefix": {
+      "offset": 112,
+      "bytes": 48
+    },
+    "reserved": {
+      "offset": 160,
+      "bytes": 32,
+      "value": 0
+    }
+  },
+  "evidence": {
+    "input_payload": 1,
+    "pending_send_ticket": 2,
+    "payload_opcodes": [
+      0,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      16,
+      17,
+      19,
+      20,
+      21,
+      25
+    ],
+    "pending_phases": [
+      1,
+      6,
+      7,
+      8,
+      9
+    ],
+    "unknown_bits": "refused"
+  },
+  "fields": {
+    "allowed_opcode": 12,
+    "flags": {
+      "status": 1,
+      "error_object": 2,
+      "code": 4
+    },
+    "rules": [
+      "status fits u16; absent status is zero",
+      "code present implies error object present; absent code has length zero",
+      "prefix bytes beyond min(full_len,48) are zero",
+      "all fields and prefixes are zero for other opcodes",
+      "all u64 lengths accepted; no UTF-8 validation at byte ABI",
+      "exact matches compare full u64 length and every expected prefix byte"
+    ]
+  },
+  "phases": {
+    "0": "Ready",
+    "1": "AwaitRequestSend",
+    "2": "Poll",
+    "3": "Text",
+    "4": "DecodeResponse",
+    "5": "Frame",
+    "6": "AwaitIgnoredMetadata",
+    "7": "AwaitCheckedMetadata",
+    "8": "AwaitEvent",
+    "9": "AwaitCompleted",
+    "10": "AwaitRunError",
+    "11": "AwaitRunSuccess",
+    "12": "Kept",
+    "13": "Retired"
+  },
+  "opcodes": {
+    "0": "BeginRequest",
+    "1": "RequestSent",
+    "2": "RequestFailed",
+    "3": "PollText",
+    "4": "PollTransportError",
+    "5": "PollEof",
+    "6": "PollTimeout",
+    "7": "PollBinary",
+    "8": "PollClose",
+    "9": "PollFrame",
+    "10": "PollPing",
+    "11": "PollPong",
+    "12": "WrappedDecoded",
+    "13": "WrappedUndecodable",
+    "14": "ResponseDecoded",
+    "15": "ResponseUndecodable",
+    "16": "SendIgnoredMetadata",
+    "17": "SendCheckedMetadata",
+    "18": "SkipFrame",
+    "19": "SendEvent",
+    "20": "SendCompleted",
+    "21": "ResponseError",
+    "22": "SendSucceeded",
+    "23": "SendFailed",
+    "24": "RunSucceeded",
+    "25": "RunFailed",
+    "26": "ConsumerClosed"
+  },
+  "actions": {
+    "0": "SendRequest",
+    "1": "PollNext",
+    "2": "ProcessText",
+    "3": "DecodeResponse",
+    "4": "ProcessFrame",
+    "5": "ReturnError",
+    "6": "ReturnMissingCompleted",
+    "7": "ReturnBinary",
+    "8": "ReturnClose",
+    "9": "WrappedRetryConnectionLimit",
+    "10": "WrappedRetryPreviousNotFound",
+    "11": "WrappedHttp",
+    "12": "SendIgnoredMetadata",
+    "13": "SendCheckedMetadata",
+    "14": "ResumeFrame",
+    "15": "SendEvent",
+    "16": "SendCompleted",
+    "17": "ReturnConsumerDropped",
+    "18": "RunSuccess",
+    "19": "KeepConnection",
+    "20": "RetireConnection"
+  },
+  "action_phases": {
+    "0": 1,
+    "1": 2,
+    "2": 3,
+    "3": 4,
+    "4": 5,
+    "5": 10,
+    "6": 10,
+    "7": 10,
+    "8": 10,
+    "9": 10,
+    "10": 10,
+    "11": 10,
+    "12": 6,
+    "13": 7,
+    "14": 5,
+    "15": 8,
+    "16": 9,
+    "17": 10,
+    "18": 11,
+    "19": 12,
+    "20": 13
+  },
+  "transitions": [
+    {
+      "phase": 0,
+      "opcode": 0,
+      "action": 0
+    },
+    {
+      "phase": 1,
+      "opcode": 1,
+      "action": 1
+    },
+    {
+      "phase": 1,
+      "opcode": 2,
+      "action": 5
+    },
+    {
+      "phase": 2,
+      "opcode": 3,
+      "action": 2
+    },
+    {
+      "phase": 2,
+      "opcode": 4,
+      "action": 5
+    },
+    {
+      "phase": 2,
+      "opcode": 5,
+      "action": 6
+    },
+    {
+      "phase": 2,
+      "opcode": 6,
+      "action": 5
+    },
+    {
+      "phase": 2,
+      "opcode": 7,
+      "action": 7
+    },
+    {
+      "phase": 2,
+      "opcode": 8,
+      "action": 8
+    },
+    {
+      "phase": 2,
+      "opcode": 9,
+      "action": 1
+    },
+    {
+      "phase": 2,
+      "opcode": 10,
+      "action": 1
+    },
+    {
+      "phase": 2,
+      "opcode": 11,
+      "action": 1
+    },
+    {
+      "phase": 3,
+      "opcode": 12,
+      "action": "wrapped_error_classifier"
+    },
+    {
+      "phase": 3,
+      "opcode": 13,
+      "action": 3
+    },
+    {
+      "phase": 4,
+      "opcode": 14,
+      "action": 4
+    },
+    {
+      "phase": 4,
+      "opcode": 15,
+      "action": 1
+    },
+    {
+      "phase": 5,
+      "opcode": 16,
+      "action": 12
+    },
+    {
+      "phase": 5,
+      "opcode": 17,
+      "action": 13
+    },
+    {
+      "phase": 5,
+      "opcode": 18,
+      "action": 1
+    },
+    {
+      "phase": 5,
+      "opcode": 19,
+      "action": 15
+    },
+    {
+      "phase": 5,
+      "opcode": 20,
+      "action": 16
+    },
+    {
+      "phase": 5,
+      "opcode": 21,
+      "action": 5
+    },
+    {
+      "phase": 6,
+      "opcode": 22,
+      "action": 14
+    },
+    {
+      "phase": 6,
+      "opcode": 23,
+      "action": 14
+    },
+    {
+      "phase": 7,
+      "opcode": 22,
+      "action": 14
+    },
+    {
+      "phase": 7,
+      "opcode": 23,
+      "action": 17
+    },
+    {
+      "phase": 8,
+      "opcode": 22,
+      "action": 1
+    },
+    {
+      "phase": 8,
+      "opcode": 23,
+      "action": 1
+    },
+    {
+      "phase": 9,
+      "opcode": 22,
+      "action": 18
+    },
+    {
+      "phase": 9,
+      "opcode": 23,
+      "action": 18
+    },
+    {
+      "phase": 10,
+      "opcode": 25,
+      "action": 20
+    },
+    {
+      "phase": 11,
+      "opcode": 24,
+      "action": 19
+    },
+    {
+      "phase": 1,
+      "opcode": 26,
+      "action": 20
+    },
+    {
+      "phase": 2,
+      "opcode": 26,
+      "action": 20
+    },
+    {
+      "phase": 6,
+      "opcode": 26,
+      "action": 20
+    },
+    {
+      "phase": 7,
+      "opcode": 26,
+      "action": 20
+    },
+    {
+      "phase": 8,
+      "opcode": 26,
+      "action": 20
+    },
+    {
+      "phase": 9,
+      "opcode": 26,
+      "action": 20
+    }
+  ],
+  "wrapped_error_priority": [
+    "kind is exact error; otherwise DecodeResponse",
+    "exact websocket_connection_limit_reached \u2192 WrappedRetryConnectionLimit, regardless of valid serde u16 status",
+    "exact previous_response_not_found \u2192 WrappedRetryPreviousNotFound, regardless of valid serde u16 status",
+    "otherwise status in 100..999 excluding 200..299 \u2192 WrappedHttp",
+    "otherwise DecodeResponse"
+  ],
+  "output": {
+    "bytes": 224,
+    "request_echo": {
+      "offset": 0,
+      "bytes": 192
+    },
+    "words": [
+      {
+        "offset": 192,
+        "name": "action"
+      },
+      {
+        "offset": 200,
+        "name": "next_phase"
+      },
+      {
+        "offset": 208,
+        "name": "next_pending",
+        "values": [
+          0,
+          1
+        ]
+      },
+      {
+        "offset": 216,
+        "name": "reserved",
+        "values": [
+          0
+        ]
+      }
+    ]
+  },
+  "returns": {
+    "success": 224,
+    "invalid": 4294967295,
+    "short_output": 4294967294
+  },
+  "memory": {
+    "input": "read only; exactly 192 bytes",
+    "workspace": "arbitrary capacity; all bytes unchanged",
+    "output": "only first 224 bytes written on success; all bytes unchanged on refusal",
+    "validation_order": "entire canonical request and transition legality before output capacity",
+    "ownership": "separate non-overlapping borrowed buffers"
+  },
+  "scope": "Single Responses WebSocket request lifecycle, wrapped-error priority, send acknowledgement, and outer Keep/Retire decision. Rust retains scheduling/biased select, I/O pump, JSON/payload ownership, metadata extraction, logging and timers; cross-request auth/retry/fallback remains outside this unit.",
+  "qualification": {
+    "native_abi": "pending",
+    "ordinary_entry_sequences": "pending",
+    "whole_product_native": false
+  },
+  "source_authority": {
+    "revision": "06bc68e8dd4e472840ebe5daab92cb7506bfebb0",
+    "path": "codex-rs/codex-api/src/endpoint/responses_websocket.rs",
+    "blob": "013541c473beb98af951ed6ee852d43f8406a226",
+    "sha256": "f8b8364529d1fdd0d70c22958ab47cf5fcb6b821d51a37303061459ea00bcc4b",
+    "bytes": 53465,
+    "owners": [
+      "stream_request_with_optional_dispatch",
+      "run_websocket_response_stream",
+      "map_wrapped_websocket_error_event"
+    ],
+    "fixture": {
+      "path": "hia/tests/fixtures/responses_websocket_state_original.rs.gz",
+      "format": "gzip; complete original UTF-8 file",
+      "sha256": "4ac1bdf57cc43490c5b8a22ff050596d9b0ae7fc47a63da4ae4dc9b70f0b5585",
+      "bytes": 10725
+    }
+  }
+}

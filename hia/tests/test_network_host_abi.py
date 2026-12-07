@@ -39,6 +39,7 @@ FULL_MODULE_PROFILES = {
     'full-native40': [*MODULES, 'output_lines', 'output_item_budget', 'format_env_display', 'citation_stream_parser', 'proposed_plan_parser', 'fuzzy_match', 'utf8_stream', 'inline_hidden_tag', 'assistant_text', 'stream_text_helpers', 'output_text_helpers'],
     'full-native41': [*MODULES, 'output_lines', 'output_item_budget', 'format_env_display', 'citation_stream_parser', 'proposed_plan_parser', 'fuzzy_match', 'utf8_stream', 'inline_hidden_tag', 'assistant_text', 'stream_text_helpers', 'output_text_helpers', 'responses_dispatch'],
     'full-native42': [*MODULES, 'output_lines', 'output_item_budget', 'format_env_display', 'citation_stream_parser', 'proposed_plan_parser', 'fuzzy_match', 'utf8_stream', 'inline_hidden_tag', 'assistant_text', 'stream_text_helpers', 'output_text_helpers', 'responses_dispatch', 'responses_stream_state'],
+    'full-native43': [*MODULES, 'output_lines', 'output_item_budget', 'format_env_display', 'citation_stream_parser', 'proposed_plan_parser', 'fuzzy_match', 'utf8_stream', 'inline_hidden_tag', 'assistant_text', 'stream_text_helpers', 'output_text_helpers', 'responses_dispatch', 'responses_stream_state', 'responses_websocket_state'],
 }
 
 
@@ -255,6 +256,7 @@ def native_inputs(library, source, profile, report):
             'full40_manifest_verified': profile == 'full-native40',
             'full41_manifest_verified': profile == 'full-native41',
             'full42_manifest_verified': profile == 'full-native42',
+            'full43_manifest_verified': profile == 'full-native43',
             'scope': f'Existing native-selfhost report, all {len(modules)} module artifacts and three fixed-point image identities; no compilation performed by this raw gate.'}
     else:
         raise RuntimeError('unknown native build profile')
@@ -403,7 +405,7 @@ def verify(args, report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--library', type=Path, required=True)
-    parser.add_argument('--build-profile', choices=['full-native29', 'full-native30', 'full-native31', 'full-native32', 'full-native33', 'full-native34', 'full-native35', 'full-native36', 'full-native37', 'full-native38', 'full-native39', 'full-native40', 'full-native41', 'full-native42', 'local-incremental'],
+    parser.add_argument('--build-profile', choices=['full-native29', 'full-native30', 'full-native31', 'full-native32', 'full-native33', 'full-native34', 'full-native35', 'full-native36', 'full-native37', 'full-native38', 'full-native39', 'full-native40', 'full-native41', 'full-native42', 'full-native43', 'local-incremental'],
                         default='full-native29', help='Default requires all twenty-nine modules; local incremental evidence must be selected explicitly.')
     parser.add_argument('--report', type=Path, required=True)
     args = parser.parse_args()

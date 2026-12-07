@@ -2,7 +2,7 @@
 """Verify the native SSE control ABI against the original Rust loop semantics.
 
 Reference-only runs qualify the behavioral corpus, never a native artifact.
-Full-native42 runs additionally bind the complete build and check memory guards.
+Full-native42 and full-native43 runs additionally bind the complete build and check memory guards.
 """
 import argparse
 from collections import Counter
@@ -348,7 +348,9 @@ def verify(args, report):
         directory = args.library_dir.resolve(strict=True)
         native_inputs(directory / "network_host.so", ROOT / "hia/network_host.hepta",
                       args.build_profile, report)
-        require(report["native_build"]["module_count"] == 42, "complete native42 build required")
+        expected_count = {"full-native42": 42, "full-native43": 43}[args.build_profile]
+        require(report["native_build"]["module_count"] == expected_count,
+                f"complete {args.build_profile} build required")
         library = directory / "libcodex_hia_responses_stream_state.so"
         require(str(library) in report["inputs"], "native library not admitted")
         probe = NativeProbe(library)
@@ -376,7 +378,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("reference", "native"), default="native")
     parser.add_argument("--library-dir", type=Path)
-    parser.add_argument("--build-profile", choices=("full-native42",), default="full-native42")
+    parser.add_argument("--build-profile", choices=("full-native42", "full-native43",), default="full-native42")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     require(not args.report.exists(), "use a fresh report path")

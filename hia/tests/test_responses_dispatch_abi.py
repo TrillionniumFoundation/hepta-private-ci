@@ -235,7 +235,7 @@ def verify(args, report):
     directory = args.library_dir.resolve(strict=True)
     native_inputs(directory / "network_host.so", ROOT / "hia/network_host.hepta",
                   args.build_profile, report)
-    expected_count = {"full-native41": 41, "full-native42": 42}[args.build_profile]
+    expected_count = {"full-native41": 41, "full-native42": 42, "full-native43": 43}[args.build_profile]
     require(report["native_build"]["profile"] == args.build_profile
             and report["native_build"]["module_count"] == expected_count,
             "complete requested native build required")
@@ -270,7 +270,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--library-dir", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
-    parser.add_argument("--build-profile", choices=["full-native41", "full-native42"], default="full-native41")
+    parser.add_argument("--build-profile", choices=["full-native41", "full-native42", "full-native43"], default="full-native41")
     args = parser.parse_args()
     require(not args.report.exists(), "use a fresh report path")
     args.report.parent.mkdir(parents=True, exist_ok=True)

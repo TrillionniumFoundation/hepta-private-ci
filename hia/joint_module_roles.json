@@ -3,7 +3,7 @@
   "base_revision": "d2fb9ecd772da7736e973aaa3d90f14512dedddf",
   "donor_revision": "74d1c0ebeced1b72a0ee74e375a0ace623762b01",
   "audited_name_union": 29,
-  "current_opt_in_linked_kernels": 39,
+  "current_opt_in_linked_kernels": 40,
   "retained_oracle_only_kernels": 3,
   "entry_profiles": {
     "token_budget": "u64-pair-to-u64-v1",
@@ -1002,6 +1002,29 @@
       "installed_cli_reachability_claimed": false,
       "qualification_report": "hia/verification.json#responses_stream_state_increment",
       "qualification_status": "native42_build_and_stream_state_raw_abi_passed_required_consumers_pending"
+    },
+    {
+      "module": "responses_websocket_state",
+      "hia_source": "hia/responses_websocket_state.hepta",
+      "implementation_parent_revision": "ac25a73c6c49509e84bbea83c83ae077b219fb42",
+      "source_publication_status": "content_bound_implementation_commit_pending",
+      "source_git_blob": "6827d8bbb53bc6bcdf3065cebd7bd37abe418d1e",
+      "source_sha256": "2d520c813cc5e22f1884bebf74cdf28717b6a73e57c02b08d45e71a9faca1dea",
+      "source_bytes": 45108,
+      "role": "current_opt_in_production",
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "production_entry": "ResponsesWebsocketConnection::stream_request_with_optional_dispatch invokes the HIA-command effect driver; outer connection retention consumes the checked HIA terminal command.",
+      "production_link_sites": [
+        "codex-rs/codex-api/build.rs"
+      ],
+      "replacement": null,
+      "production_protocol_superseded": false,
+      "runtime_qualified_on_joint_tree": false,
+      "native_abi_qualified": true,
+      "library_only": false,
+      "installed_cli_reachability_claimed": false,
+      "qualification_report": "hia/verification.json#responses_websocket_state_increment",
+      "qualification_status": "native43_build_and_websocket_state_raw_abi_passed_required_consumers_pending"
     }
   ],
   "superseded_shared_symbol_protocols": [
@@ -1067,7 +1090,7 @@
   },
   "count_is_not_a_production_coverage_claim": true,
   "current_build_or_runtime_executed": true,
-  "current_build_module_count": 42,
+  "current_build_module_count": 43,
   "modules_added_after_audited_union": [
     "output_lines",
     "output_item_budget",
@@ -1081,9 +1104,10 @@
     "stream_text_helpers",
     "output_text_helpers",
     "responses_dispatch",
-    "responses_stream_state"
+    "responses_stream_state",
+    "responses_websocket_state"
   ],
-  "current_build_or_runtime_scope": "Under hia-native, ordinary Responses SSE polling/frame/send transitions, last-error replacement and EOF/error/completion termination decisions are HIA-owned. Rust retains HTTP/TLS, JSON/serde, async polling and timers, channel effects, opaque payload ownership, metadata extraction/deduplication and diagnostics. WebSocket uses the previously integrated responses_dispatch classifier; its transport lifecycle is not migrated by this module. Fresh full-native42 build, 8,692 state ABI calls, nine existing raw suites and response-dispatch raw ABI passed. Complete native42 API, strict lint, receipt, original-owner, workflow and installed-consumer qualification remains pending; prior source qualifications are not transferred.",
+  "current_build_or_runtime_scope": "Under hia-native, a single Responses WebSocket request uses HIA for request-send/poll/frame/send transitions, wrapped-error priority, send acknowledgements, completion and Keep/Retire commands. The existing pre-dispatch consumer-first and running-worker-first biased selections are preserved. Rust retains HTTP/TLS and socket I/O, asynchronous scheduling/timers, serde, payload ownership, metadata extraction/deduplication and telemetry. Cross-request authentication, reconnect/recovery and Core retry policy remain outside this module. A fresh full-native43 build and 77,280 strict ABI calls passed. The raw semantic reference is independently written Python bound to the complete immutable original Rust source; it does not execute that original Rust owner. Complete published-source package, original-owner, workflow, installed-product and platform qualification remain separate.",
   "previous_inline_450f_source_record": {
     "source_revision": "450f22e370ce8db88a53ca6bbbae55262cbdab6e",
     "metadata_git_blobs": {
@@ -1105,10 +1129,10 @@
     "qualification_report": "hia/migration.json#responses_dispatch_increment",
     "historical_qualification_transferred": false
   },
-  "current_borrowed_module_count": 40,
+  "current_borrowed_module_count": 41,
   "current_scalar_module_count": 2,
   "current_build_owner_count": 9,
-  "current_installed_required_symbol_count": 36,
+  "current_installed_required_symbol_count": 37,
   "responses_stream_state_increment": {
     "implementation_parent_revision": "de408a285f86d02bfcf3270ee92636c3526c4598",
     "source_publication_status": "pending_new_implementation_commit",
@@ -1132,5 +1156,40 @@
     "raw_abi_report_sha256": "b44ad4e7ee697c4aa15e4f237eab5c3664bdca2333b55a72c0405bfe4035915c",
     "qualification_report": "hia/verification.json#responses_stream_state_increment",
     "historical_qualification_transferred": false
+  },
+  "responses_websocket_state_increment": {
+    "implementation_parent_revision": "ac25a73c6c49509e84bbea83c83ae077b219fb42",
+    "source_publication_status": "content_bound_implementation_commit_pending",
+    "content_bindings": {
+      "hia/responses_websocket_state.hepta": {
+        "bytes": 45108,
+        "sha256": "2d520c813cc5e22f1884bebf74cdf28717b6a73e57c02b08d45e71a9faca1dea",
+        "git_blob": "6827d8bbb53bc6bcdf3065cebd7bd37abe418d1e"
+      },
+      "hia/responses_websocket_state.buffer_contract.json": {
+        "bytes": 9308,
+        "sha256": "9a7ea7ef61764e3782427182110808dc28643630c0333290639552110409145b",
+        "git_blob": "4625de8f809c5bedc94da1f3d16ce8d5d79ed601"
+      },
+      "hia/tests/test_responses_websocket_state_abi.py": {
+        "bytes": 21961,
+        "sha256": "26e1efcee0f547733be052ca22348902c7cb49bdc9fec4884af04c88d00738eb",
+        "git_blob": "8f194f015e10e328651627f72ed587cf6afbd0e5"
+      },
+      "hia/tests/fixtures/responses_websocket_state_original.rs.gz": {
+        "bytes": 10725,
+        "sha256": "4ac1bdf57cc43490c5b8a22ff050596d9b0ae7fc47a63da4ae4dc9b70f0b5585",
+        "git_blob": "77bb88caf5acb5df6526bb7217b85e9c6dd7b126"
+      }
+    },
+    "raw_abi_report_sha256": "a0fc972896358dce51f6e14fb8e49871072b2cd2478d32fc0825c9fe35404952",
+    "qualification_report": "hia/verification.json#responses_websocket_state_increment",
+    "historical_qualification_transferred": false
+  },
+  "final42_qualification": {
+    "source_revision": "ac25a73c6c49509e84bbea83c83ae077b219fb42",
+    "source_tree": "9e006c54e08ce205823738b8a3cdc4061e899fed",
+    "report": "hia/verification.json#final42_qualification",
+    "scope": "Complete codex-api native/default package, strict lint, normal full42 build, raw response/retained original-owner gates and receipt mutation at ac25 only; not transferred to native43."
   }
 }
