@@ -8,9 +8,12 @@ pub struct Created {
     pub publisher: publisher::Publisher,
     pub owner: LearningArtifactOwnerService,
     pub baseline: LearningArtifactPublishRequestV1,
+    pub comparator_publication: LearningArtifactPublishRequestV1,
+    pub comparator_pins: CellHeadPublicationPinsV1,
     pub publication: LearningArtifactPublishRequestV1,
     pub pins: CellHeadPublicationPinsV1,
     pub origin: CellHeadSourceAuthorityOriginV1,
+    pub preview: CellHeadSourceAuthorityPreviewV1,
     pub request: CellHeadSourceAuthorityUseRequestV1,
     pub leases: [CellHeadSourceAuthorityLeaseV1; 2],
     pub bindings: [AuthorityLeaseBinding; 2],
@@ -320,9 +323,9 @@ pub async fn create(case: &str) -> TestResult<Created> {
         CellHeadSourceAuthorityLeaseV1::new(id("aggregate-parent-a"), 1)?,
         CellHeadSourceAuthorityLeaseV1::new(id("aggregate-parent-b"), 1)?,
     ];
-    drop(preview);
     drop(t);
     f.unchanged_training()?;
+    let comparator_pins = f.publisher.pins();
     let fixture::Fixture {
         root,
         memory,
@@ -330,6 +333,7 @@ pub async fn create(case: &str) -> TestResult<Created> {
         owner,
         shadow,
         baseline_publication: baseline,
+        publication: comparator_publication,
         journal_before: old_journal,
         witness_before: old_witness,
         ..
@@ -361,9 +365,12 @@ pub async fn create(case: &str) -> TestResult<Created> {
         publisher,
         owner,
         baseline,
+        comparator_publication,
+        comparator_pins,
         publication,
         pins,
         origin,
+        preview,
         request,
         leases,
         bindings,

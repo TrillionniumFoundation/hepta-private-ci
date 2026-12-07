@@ -477,3 +477,60 @@ pub use cognitive_current_cut_host::CellHeadSourceAuthorityUseRequestV1;
 pub use cognitive_current_cut_host::cell_head_source_authority_use_bindings_v1;
 #[cfg(unix)]
 pub use cognitive_current_cut_host::with_current_cell_head_source_authority_v1;
+
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadEvaluationBudgetV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadEvaluationEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadEvaluationLeaseV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadEvaluationOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadEvaluationOwnerV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadEvaluationPhaseV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadEvaluationUseRequestV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::cell_head_evaluation_use_bindings_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::with_current_cell_head_evaluation_v1;
+
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadEvaluationAdmissionV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadEvaluationAttemptV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadEvaluationReadRequestV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadEvaluationShadowV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CompletedCellHeadEvaluationV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CurrentCellHeadEvaluationV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::PublishedCellHeadEvaluationV1;
+
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadBaselineEvaluationAdmissionV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadBaselineEvaluationAttemptV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadBaselineEvaluationShadowV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CompletedCellHeadBaselineEvaluationV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::PublishedCellHeadBaselineEvaluationV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadBaselineEvaluationLeaseV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadPairedEvaluationBindingsV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadPairedEvaluationEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadPairedEvaluationOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::cell_head_paired_evaluation_bindings_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::with_current_cell_head_paired_evaluation_v1;
