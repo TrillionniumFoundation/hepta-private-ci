@@ -10,6 +10,8 @@ type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
 
 #[path = "cell_head_ridge_action_only_tests.rs"]
 mod action_only;
+#[path = "cell_head_dual_ridge_tests.rs"]
+mod dual_action_only;
 #[path = "cell_head_profile_composition_tests.rs"]
 mod profile_composition;
 
