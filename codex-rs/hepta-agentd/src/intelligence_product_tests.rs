@@ -657,6 +657,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
             context_request,
             evaluation_request,
             signed_evaluation: None,
+            bounded_execution_readiness: None,
         },
         owners,
     }

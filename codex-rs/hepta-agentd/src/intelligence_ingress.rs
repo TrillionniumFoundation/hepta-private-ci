@@ -124,6 +124,25 @@ impl AgentdIntelligenceInvocationV1 {
                 .require_policy_input(&self.inputs.intuition_request)
                 .map_err(|error| AgentdError::Invalid(error.to_string()))?;
         }
+        if let Some(readiness) = &self.inputs.bounded_execution_readiness {
+            if self.intuition_product.is_none() || self.inputs.signed_evaluation.is_some() {
+                return Err(AgentdError::Invalid(
+                    "bounded execution purpose cannot substitute independent selection".into(),
+                ));
+            }
+            readiness
+                .binding
+                .require_invocation(&self.request, &self.inputs.intuition_request)
+                .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+            readiness
+                .binding
+                .require_prediction(self.semantic_prediction.as_ref().ok_or_else(|| {
+                    AgentdError::Invalid(
+                        "bounded readiness requires the actual live prediction".into(),
+                    )
+                })?)
+                .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        }
         Ok(())
     }
 }

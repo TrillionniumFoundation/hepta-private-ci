@@ -104,7 +104,8 @@ impl AgentdIntelligenceInvocationProviderV1 for RegisteredSoftwareInvocationProv
         let mut invocation = (self.compose)(identity, record, &prediction)?;
         if invocation.semantic_prediction.is_some()
             || invocation.intuition_product.is_none()
-            || invocation.inputs.signed_evaluation.is_none()
+            || (invocation.inputs.signed_evaluation.is_some()
+                == invocation.inputs.bounded_execution_readiness.is_some())
         {
             return Err(invalid(
                 "actual current owner signatures and sole live prediction required",
