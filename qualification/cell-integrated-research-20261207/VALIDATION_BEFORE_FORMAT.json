@@ -1,0 +1,98 @@
+{
+  "all_imported_bytes_and_modes_equal": true,
+  "base_runtime": "a66b64d74548004f55ef72fb6f98192afb7d689a",
+  "formatter": {
+    "ci_uv_version": "0.11.3",
+    "first_job": "1a250a244ec-e37d-1830c",
+    "isolated_desktop_path": "/home/qian-qi/hepta-cell-integrated-format-ca1a-20261207-v1",
+    "isolated_install_jobs": [
+      "1a250a617d3-e37d-1835f",
+      "1a250aaf8e3-e37d-183cf"
+    ],
+    "returncode": 1,
+    "source_capsules_preserved": true,
+    "source_files_changed": 0,
+    "source_head": "8424f11643893ba52e46c5607577607bff9b3d36",
+    "status": "BLOCKED_MISSING_UV_AND_INSTALL_TIMEOUT",
+    "timeouts_seconds": [
+      180,
+      90
+    ]
+  },
+  "latest_imported_files_verified": 141,
+  "merged_to_main": false,
+  "native_agentd_source_commit": "de96ea3b2bf64dee9645c7a77aa4cc86016cf1d1",
+  "native_agentd_tree_equal": true,
+  "pushed": false,
+  "python_gates": [
+    {
+      "command": "python -B -m unittest discover -s experiments/verification_cell_verify1 -t . -v",
+      "exit_code": 0,
+      "passed": 81,
+      "ran": 82,
+      "seconds": 10.962,
+      "skipped": 1,
+      "skipped_scope": "real multitoken tensor check requires the cloud Torch runtime",
+      "source_head": "8424f11643893ba52e46c5607577607bff9b3d36"
+    },
+    {
+      "command": "python -m unittest test_hepta_retention test_hepta_retention_controls test_hepta_retention_next_use test_hepta_retention_study test_hepta_software_retention test_hepta_software_training test_hepta_function_geometry test_hepta_subspace_retention test_hepta_subspace_study test_hepta_improvement_program test_hepta_improvement_study",
+      "exit_code": 0,
+      "passed": 26,
+      "ran": 26,
+      "seconds": 9.966,
+      "skipped": 0,
+      "source_head": "8424f11643893ba52e46c5607577607bff9b3d36"
+    },
+    {
+      "command": "python -B -m unittest experiments.verification_cell_verify1.test_software_readiness experiments.verification_cell_verify1.test_software_action -v",
+      "exit_code": 0,
+      "passed": 3,
+      "ran": 3,
+      "repeated_prior_tests": 2,
+      "seconds": 0.067,
+      "skipped": 0,
+      "source_head": "3d75a9cacd7254e9bdf72a9c6e3a552bd37f36af"
+    }
+  ],
+  "schema": "hepta.integrated-research-validation.v1",
+  "scientific_scope": "integrated code and source provenance; actual model evidence and native positive closure require separate retained qualification",
+  "source_manifests": [
+    {
+      "manifest": "verification-source.json",
+      "manifest_sha256": "ed2b8e0cca0c3b014a31dca62877a874d4296d9baba5b3f170a1418084a5cf47",
+      "source_commit": "322df9d00c98906c4c8183900451b0fbd506df0e"
+    },
+    {
+      "manifest": "retention-source.json",
+      "manifest_sha256": "865418af2f698edb1d2a7a8563f921117717a51fe6f543eb37fbbff331ba3e94",
+      "source_commit": "5f13dc1561254e7a0791ecacb8b3476f54f4ae81"
+    },
+    {
+      "manifest": "bounded-readiness-source.json",
+      "manifest_sha256": "f792dffe434851f9c59ad054e49edbf4ec2cf449ab433ea4e58fad1a6174d1a7",
+      "source_commit": "0cc6d86dce8371705d32a15d5c635c614fad274f"
+    },
+    {
+      "manifest": "registered-workload-source.json",
+      "manifest_sha256": "8dc14aad02d97c22b5bad5f52cab5699ac2f862ef3b834bf9572b8815696209b",
+      "source_commit": "5539949a0cca4b1e6f87a1dcfac5732ca1e272f2"
+    },
+    {
+      "manifest": "readiness-feedback-source.json",
+      "manifest_sha256": "170e01a65d5892230df432ff2cca05581bb3f44b8c475867e6071890286c18ff",
+      "source_commit": "bcf83d4c2a1ee15fb8382f7664eff5cfb31dc0c0"
+    },
+    {
+      "manifest": "feedback-originals-source.json",
+      "manifest_sha256": "9d2f2129310a2512380629bec095a3ab51f20ba99d85a84bf3c369d60bcbee03",
+      "source_commit": "000d4814e089f481c9e0f569433a0ccd4a9ea2a0"
+    },
+    {
+      "manifest": "feedback-derivation-update-source.json",
+      "manifest_sha256": "ed306616edc76cfea7b61395001486502dedbcb2be193adbc00eafa3f5c12626",
+      "source_commit": "c29dbb4fde1b16330a997d5ca386f9619fc35a9c"
+    }
+  ],
+  "validated_source_head": "b97b53b1764153203cc85fd45a910b77fe1bfe18"
+}
