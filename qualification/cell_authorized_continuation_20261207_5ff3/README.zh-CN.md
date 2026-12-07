@@ -34,3 +34,10 @@ gen2 原父本 SHA256 10b17ffaa25088dbb610bd91d4e942af6755470c6fa2b743e5e1e16e06
 ## 剩余产品缺口
 
 生产 operator CLI 仍缺显式的既有 owner/Artifact 恢复配置和持续批次调用；本阶段闭合的是原生 library route 加真实 owner 集成回归。candidate_adopted=false，provider_calls=0，proof_of_useful_work=false；并未形成独立用户 B 的 prospective utility、实际策略采用或奖励结算。测试末尾祖先及 fresh Memory owner 已真实撤回，存档 bytes 只能表示历史数值结果，不能被当作当前采用/结算授权。
+
+## Stage 4 补充：冷恢复范围
+
+本阶段重开了原 journal/witness 与 Artifact owner 文件，但仍保留内存中的
+PublishedCellHeadArtifactV1；不能据此声称该对象消失后的完整进程冷恢复。
+后继 publication_ack_recovery_20261207_5ff3 已验证不保留旧 Published 值、
+从实际 ACK 在新作用域重建；Artifact CLI 独立进程恢复另行验证。

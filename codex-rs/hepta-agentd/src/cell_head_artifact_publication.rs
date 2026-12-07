@@ -42,6 +42,8 @@ mod parent;
 pub use parent::CellHeadParentReadAttemptV1;
 pub use parent::CellHeadParentReadRequestV1;
 pub use parent::CurrentCellHeadParentV1;
+#[path = "cell_head_artifact_reopen.rs"]
+mod reopen;
 #[path = "cell_head_artifact_shadow.rs"]
 mod shadow;
 pub use shadow::CellHeadPublishedShadowV1;

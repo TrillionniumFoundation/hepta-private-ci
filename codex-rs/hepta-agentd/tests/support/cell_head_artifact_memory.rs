@@ -65,6 +65,20 @@ impl Memory {
         rows: CellHeadSourceRowsViewV1,
         source_bytes: &[u8],
     ) -> TestResult<Self> {
+        Self::from_rows_with_window(root, target, rows, source_bytes, 60).await
+    }
+
+    /// Test-only original source window; production operator TTL is unchanged.
+    pub async fn from_rows_with_window(
+        root: &Path,
+        target: CellHeadMemoryReplayTargetV1,
+        rows: CellHeadSourceRowsViewV1,
+        source_bytes: &[u8],
+        source_window_seconds: i64,
+    ) -> TestResult<Self> {
+        if !(5..=60).contains(&source_window_seconds) {
+            return Err("bounded authored test source window".into());
+        }
         let agent = AgentId::parse(AGENT)?;
         let fleet = root.join("memory-domain");
         private_dir(&fleet)?;
@@ -149,7 +163,7 @@ impl Memory {
         let access = CognitiveAccess::agent_private(agent);
         let observed_at = i64::try_from(clock.now_unix_ms()? / 1000)?;
         // Fixed before the one fit. The final negative waits for this real expiry.
-        let expires_at = observed_at + 60;
+        let expires_at = observed_at + source_window_seconds;
         let citation = memory
             .append_source(
                 &access,
