@@ -1,0 +1,78 @@
+{
+  "scope": "analytic known cases; no task data or model rollouts",
+  "cases": [
+    {
+      "case": "orthogonal",
+      "strict_nonempty": true,
+      "usable": true,
+      "angular_margin": 0.7071067811865475,
+      "direction": [
+        -0.7071067811865475,
+        -0.7071067811865475
+      ],
+      "directional_derivatives": [
+        -0.7071067811865475,
+        -0.7071067811865475
+      ],
+      "empirical_fd_uncertainty": [
+        0.0,
+        0.0
+      ],
+      "empirical_sign_margin_pass": true,
+      "analytic_candidate_count": 4,
+      "floating_point_not_interval_certificate": true
+    },
+    {
+      "case": "antiparallel",
+      "strict_nonempty": false,
+      "usable": false,
+      "angular_margin": 0.0,
+      "direction": [
+        -0.0,
+        -1.0
+      ],
+      "directional_derivatives": [
+        0.0,
+        0.0
+      ],
+      "empirical_fd_uncertainty": [
+        0.0,
+        0.0
+      ],
+      "empirical_sign_margin_pass": false,
+      "analytic_candidate_count": 4,
+      "floating_point_not_interval_certificate": true
+    },
+    {
+      "case": "full_cardinals",
+      "strict_nonempty": false,
+      "usable": false,
+      "angular_margin": -0.7071067811865475,
+      "direction": [
+        -0.7071067811865475,
+        -0.7071067811865475
+      ],
+      "directional_derivatives": [
+        -0.7071067811865475,
+        -0.7071067811865475,
+        0.7071067811865475,
+        0.7071067811865475
+      ],
+      "empirical_fd_uncertainty": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "empirical_sign_margin_pass": false,
+      "analytic_candidate_count": 16,
+      "floating_point_not_interval_certificate": true
+    },
+    {
+      "case": "zero_gradient",
+      "strict_nonempty": false,
+      "usable": false,
+      "reason": "zero gradient blocks strict descent"
+    }
+  ]
+}
