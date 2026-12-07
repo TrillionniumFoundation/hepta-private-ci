@@ -4,6 +4,8 @@
 
 SQLite 写锁按实际 (agent ID, canonical DB path) 排序，回调 entry 按调用者输入顺序返回。共享预算限定最多 16 grants、16 MiB 内容、30 秒 Memory 消费时间；不得 await、重入任一 writer 或让 live entry 逃逸。底层仍调用原 read_evidence / actual policy 与 citation 检查。
 
+当前 HostCurrentCut 适配器要求 consumer.agent_id 等于每个 owner.agent_id，且 workspace 匹配；因此已验证的是同一 authenticated agent/workspace 的两个数据库与不同 purpose，不是两个独立用户的授权组合。
+
 CurrentCut 适配器先以相同顺序锁住两个真实 HostCurrentCutMemoryV1，再绑定各自完整 rows、target、grants 和独立 external frontier / registry / clock 校验。Current mutex 获取有单独的 bounded wait；之后原 Replay budget 覆盖两个 SQLite admission 和 callback，不能把两段当成一个总时限。新增 outcome 独立保留 Memory 后置结果及两边 Current 后置结果，不把已进入的工作伪装为未执行。
 
 ## 原生验证

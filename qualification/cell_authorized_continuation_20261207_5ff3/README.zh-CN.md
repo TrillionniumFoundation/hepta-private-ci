@@ -2,7 +2,7 @@
 
 本回归闭合了 Stage 1 尚未完成的第二批正式授权路径。第一次在真实 Memory Replay / ModelUpdate / strict journal 下拟合并发布 gen2；第二批读取同一 CURRENT gen2，在新的真实 Memory owner 与新 exact purpose 下先冻结原 journal preview，释放 Memory 锁后单独颁发新的 ModelUpdate，再在双来源 live consumer 内完成 gen2→gen3 的原生训练。
 
-两批 purpose 不同，旧 grant 没有重标、新 grant 没有冒充旧授权。父本 artifact 和 ordered action binding 必须与 fresh learner 完全相同。gen3 的发布重新进入两个原 Memory owner，重验父本 CURRENT、完整祖先和新源 strict completion，使用真实签名 Artifact owner 写出 payload 和 CURRENT；随后重新打开原 gen3 journal、独立 witness、Artifact owner，从原发布文件读回同一 gen3。
+两套 HostCurrentCut owner 属于同一 authenticated agent/workspace，使用不同实际数据库，由同一 operator 管理；不证明跨独立用户 A/B 授权。两批 purpose 不同，旧 grant 没有重标、新 grant 没有冒充旧授权。父本 artifact 和 ordered action binding 必须与 fresh learner 完全相同。gen3 的发布重新进入两个原 Memory owner，重验父本 CURRENT、完整祖先和新源 strict completion，使用真实签名 Artifact owner 写出 payload 和 CURRENT；随后重新打开原 gen3 journal、独立 witness、Artifact owner，从原发布文件读回同一 gen3。
 
 第二批固定 2 个新 authored training rows 和 1 个第一批已有 retention input；全数据在拟合前写入文件并固定 SHA256 955dd4dbd1dabeda3b432ed3e9339f419f59f8983a290a9971e2793bfba6b452。数值计划未放松：原 retention error 增量上限仍为 0。这是一行保留回归，不证明所有旧能力保持；没有真实用户、teacher provider 或独立测试主体。
 
