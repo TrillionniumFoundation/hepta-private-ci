@@ -13,6 +13,9 @@ mod operator_final_use;
 #[path = "../operator_memory_training.rs"]
 mod operator_memory_training;
 #[cfg(unix)]
+#[path = "../operator_original_training.rs"]
+mod operator_original_training;
+#[cfg(unix)]
 #[path = "../operator_private_storage.rs"]
 mod operator_private_storage;
 #[cfg(unix)]
