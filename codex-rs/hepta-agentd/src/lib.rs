@@ -96,6 +96,7 @@ pub use cell_head_source_set_model_update_lease::cell_head_source_set_model_upda
 pub use cell_learning_runtime::AgentdCellLearningObservationOwnerV1;
 pub use cell_learning_runtime::AgentdCellLearningObservationV1;
 pub use cell_learning_runtime::CellLearningObservationCapacityV1;
+pub use cell_learning_runtime::CellLearningSampleUseV1;
 pub use cross_owner_terminal::CrossOwnerTerminalPreviewV1;
 pub use cross_owner_terminal::CrossOwnerTerminalRecipientPolicyV1;
 pub use cross_owner_terminal::CrossOwnerTerminalReuseRequestV1;

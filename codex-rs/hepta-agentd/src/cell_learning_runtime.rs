@@ -25,13 +25,25 @@ use crate::descriptive_calibrated_request_from_bytes_v1;
 /// independent reward or evidence that executing the action succeeded.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct AgentdCellLearningObservationV1 {
+    owner: AgentId,
     run_id: StableId,
+    sample_use: Option<CellLearningSampleUseV1>,
+    plan_digest: Digest32,
     input: AgentdObservedInvocationInputV1,
     policy: AgentdIntuitionDecisionReceiptV2,
     digest: Digest32,
 }
 
 impl AgentdCellLearningObservationV1 {
+    pub fn owner(&self) -> &AgentId {
+        &self.owner
+    }
+    pub fn sample_use(&self) -> Option<CellLearningSampleUseV1> {
+        self.sample_use
+    }
+    pub fn plan_digest(&self) -> Digest32 {
+        self.plan_digest
+    }
     pub fn run_id(&self) -> &StableId {
         &self.run_id
     }
@@ -49,6 +61,14 @@ impl AgentdCellLearningObservationV1 {
     }
 }
 
+/// Assigned by the host before the observer receives any canonical result.
+/// Retention is a fit gate; it is not an independent usefulness evaluation.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum CellLearningSampleUseV1 {
+    Training,
+    Retention,
+}
+
 #[derive(Clone, Copy, Debug)]
 pub struct CellLearningObservationCapacityV1 {
     pub maximum_records: usize,
@@ -62,6 +82,7 @@ struct Observations {
     rows: BTreeMap<StableId, AgentdCellLearningObservationV1>,
     input_bytes: usize,
     capacity_refusals: u64,
+    started: bool,
 }
 
 /// Host-owned handoff for a separately authorized Memory/learning consumer.
@@ -73,6 +94,8 @@ pub struct AgentdCellLearningObservationOwnerV1 {
     owner: AgentId,
     generation: u64,
     capacity: CellLearningObservationCapacityV1,
+    sample_uses: BTreeMap<StableId, CellLearningSampleUseV1>,
+    plan_digest: Digest32,
     state: Mutex<Observations>,
 }
 
@@ -92,8 +115,38 @@ impl AgentdCellLearningObservationOwnerV1 {
             owner,
             generation,
             capacity,
+            sample_uses: BTreeMap::new(),
+            plan_digest: Digest32::ZERO,
             state: Mutex::new(Observations::default()),
         })
+    }
+
+    /// Freeze a finite disjoint partition before attaching the observer to a
+    /// daemon. Even draining every row cannot reopen or replace this plan.
+    pub fn with_preassigned_uses(
+        mut self,
+        uses: BTreeMap<StableId, CellLearningSampleUseV1>,
+    ) -> Result<Self, AgentdError> {
+        if self.state.lock().map_err(|_| invalid("owner poisoned"))?.started
+            || !self.sample_uses.is_empty()
+            || !(2..=256).contains(&uses.len())
+            || !uses.values().any(|usage| *usage == CellLearningSampleUseV1::Training)
+            || !uses.values().any(|usage| *usage == CellLearningSampleUseV1::Retention)
+        {
+            return Err(invalid("preassigned training/retention plan"));
+        }
+        let mut bytes = b"hepta.agentd.cell-learning-plan.v1".to_vec();
+        for (run, usage) in &uses {
+            bytes.extend_from_slice(&(run.as_str().len() as u64).to_be_bytes());
+            bytes.extend_from_slice(run.as_str().as_bytes());
+            bytes.push(match usage {
+                CellLearningSampleUseV1::Training => 1,
+                CellLearningSampleUseV1::Retention => 2,
+            });
+        }
+        self.plan_digest = Digest32::of_bytes(&bytes);
+        self.sample_uses = uses;
+        Ok(self)
     }
 
     pub(crate) fn require_identity(&self, identity: &AgentdIdentity) -> Result<(), AgentdError> {
@@ -161,8 +214,10 @@ impl AgentdCellLearningObservationOwnerV1 {
         bytes.extend_from_slice(input.anchor().checkpoint_digest.as_array());
         bytes.extend_from_slice(policy.service_receipt_digest.as_array());
         bytes.extend_from_slice(run_id.as_str().as_bytes());
+        bytes.extend_from_slice(self.plan_digest.as_array());
         let digest = Digest32::of_bytes(&bytes);
         let mut state = self.state.lock().map_err(|_| invalid("owner poisoned"))?;
+        state.started = true;
         if let Some(previous) = state.rows.get(run_id) {
             return if previous.input == input && previous.policy == *policy && previous.digest == digest {
                 Ok(())
@@ -178,6 +233,8 @@ impl AgentdCellLearningObservationOwnerV1 {
             return Ok(());
         }
         state.rows.insert(run_id.clone(), AgentdCellLearningObservationV1 {
+            owner: self.owner.clone(), sample_use: self.sample_uses.get(run_id).copied(),
+            plan_digest: self.plan_digest,
             run_id: run_id.clone(), input, policy: policy.clone(), digest,
         });
         state.input_bytes = total;

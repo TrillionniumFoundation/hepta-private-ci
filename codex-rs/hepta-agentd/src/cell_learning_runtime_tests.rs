@@ -6,6 +6,7 @@ use super::*;
 use crate::AgentdCellLearningObservationOwnerV1;
 use crate::AgentdIntuitionDecisionReceiptV2;
 use crate::CellLearningObservationCapacityV1;
+use crate::CellLearningSampleUseV1;
 use codex_hepta_learning_ledger::AppendDisposition;
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_types::LogicalSequence;
@@ -55,6 +56,14 @@ fn policy_receipt(
 async fn cell_learning_observation_retains_actual_input_and_refuses_rebinding_without_eviction() {
     let fixture = Fixture::with_profile(ServingProfile::Development).await;
     let identity = fixture.state.identity().clone();
+    let uses = std::collections::BTreeMap::from([
+        (id("run.capture.1"), CellLearningSampleUseV1::Training),
+        (id("run.capture.2"), CellLearningSampleUseV1::Retention),
+    ]);
+    let owner = AgentdCellLearningObservationOwnerV1::new(
+        identity.agent_id.clone(), identity.spawn_generation,
+        CellLearningObservationCapacityV1 { maximum_records: 1, maximum_input_bytes: 1_048_576 },
+    ).unwrap().with_preassigned_uses(uses.clone()).unwrap();
     let objectives = Arc::new(AgentdObjectiveInputOwnerV1::new(
         identity.agent_id.clone(), identity.spawn_generation,
         ObjectiveInputCapacityV1 { maximum_records: 4, maximum_objective_bytes: 1_048_576 },
@@ -71,10 +80,6 @@ async fn cell_learning_observation_retains_actual_input_and_refuses_rebinding_wi
     ).await.unwrap().unwrap();
     assert_eq!(input_owner.readback(&source).unwrap(), Some(input.clone()));
     let receipt = policy_receipt(&input, &request1);
-    let owner = AgentdCellLearningObservationOwnerV1::new(
-        identity.agent_id.clone(), identity.spawn_generation,
-        CellLearningObservationCapacityV1 { maximum_records: 1, maximum_input_bytes: 1_048_576 },
-    ).unwrap();
     owner.observe(&identity, &run.run_id, input.clone(), &receipt).unwrap();
     owner.observe(&identity, &run.run_id, input.clone(), &receipt).unwrap();
     assert!(owner.observe(&identity, &id("other-run"), input.clone(), &receipt).is_err());
@@ -98,10 +103,14 @@ async fn cell_learning_observation_retains_actual_input_and_refuses_rebinding_wi
     assert_eq!((observed.run_id(), observed.input(), observed.policy(), observed.authority()),
         (&run.run_id, &input, &receipt, AuthorityPosture::DENY_ALL));
     assert!(!observed.digest().is_zero());
+    assert_eq!(observed.sample_use(), Some(CellLearningSampleUseV1::Training));
     owner.observe(&identity, &run2.run_id, input2.clone(), &receipt2).unwrap();
     let observed2 = owner.take(&run2.run_id).unwrap().unwrap();
     assert_eq!((observed2.input(), observed2.policy()), (&input2, &receipt2));
     assert_ne!(observed.digest(), observed2.digest());
+    assert_eq!(observed2.sample_use(), Some(CellLearningSampleUseV1::Retention));
+    assert_eq!(observed.plan_digest(), observed2.plan_digest());
+    assert!(owner.with_preassigned_uses(uses).is_err());
     cancellation.cancel();
     task.await.unwrap().unwrap();
 }
