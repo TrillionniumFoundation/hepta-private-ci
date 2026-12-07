@@ -475,3 +475,13 @@ impl PublishedCellHeadArtifactV1 {
         self.candidate.lineage.require_current(owner, current, now)
     }
 }
+
+#[path = "cell_head_artifact_preparation.rs"]
+mod preparation;
+pub use preparation::CellHeadParentPreparationAdmissionV1;
+pub use preparation::CellHeadParentPreparationAttemptV1;
+pub use preparation::CellHeadParentPreparationReadRequestV1;
+
+#[path = "cell_head_prepared_successor.rs"]
+mod prepared;
+pub use prepared::CellHeadPreparedSuccessorV1;
