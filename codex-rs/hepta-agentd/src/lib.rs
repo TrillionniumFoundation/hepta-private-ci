@@ -75,6 +75,7 @@ mod predecision_input;
 mod production_writer_host;
 mod prompt_runtime;
 mod qualification_writer;
+mod registered_software_outcome;
 mod registered_software_process;
 mod registered_software_result;
 mod registered_software_action;
@@ -463,3 +464,10 @@ pub use registered_software_result::RegisteredSoftwareActionObservationV1;
 
 pub use registered_software_process::RegisteredSoftwareProcessConfigV1;
 pub use registered_software_process::RegisteredSoftwareProcessV1;
+
+pub use registered_software_outcome::RegisteredSoftwareObserverV1;
+pub use registered_software_outcome::RegisteredSoftwareOutcomeAcknowledgedErrorV1;
+pub use registered_software_outcome::RegisteredSoftwareOutcomeOwnerV1;
+pub use registered_software_outcome::RegisteredSoftwareOutcomeReceiptV1;
+pub use registered_software_outcome::RegisteredSoftwareOutcomeSignaturesV1;
+pub use registered_software_outcome::RegisteredSoftwareOutcomeSigningV1;
