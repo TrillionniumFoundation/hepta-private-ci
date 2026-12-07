@@ -18,6 +18,9 @@ use codex_hepta_types::StableId;
 mod cell_evidence;
 mod cell_head;
 mod cell_head_artifact;
+mod cell_head_retention;
+mod cell_head_ridge;
+mod cell_head_ridge_solver;
 mod cell_split;
 mod cell_state_codec;
 mod cell_state_migration_receipts;
@@ -64,6 +67,18 @@ pub use cell_head_artifact::CELL_HEAD_ARTIFACT_PROFILE_V1;
 pub use cell_head_artifact::CellHeadArtifactError;
 pub use cell_head_artifact::CellHeadArtifactV1;
 pub use cell_head_artifact::MAX_CELL_HEAD_ARTIFACT_BYTES_V1;
+pub use cell_head_retention::CELL_HEAD_RETENTION_PROFILE_V1;
+pub use cell_head_retention::CellHeadRetentionAnchorV1;
+pub use cell_head_retention::CellHeadRetentionPlanV1;
+pub use cell_head_retention::fit_cell_head_ridge_retained;
+pub use cell_head_ridge::CELL_HEAD_RIDGE_PROFILE_V1;
+pub use cell_head_ridge::CellHeadEvaluationV1;
+pub use cell_head_ridge::CellHeadFitReceiptV1;
+pub use cell_head_ridge::CellHeadFitSampleV1;
+pub use cell_head_ridge::CellHeadFitV1;
+pub use cell_head_ridge::CellHeadRidgeError;
+pub use cell_head_ridge::CellHeadRidgePlanV1;
+pub use cell_head_ridge::fit_cell_head_ridge;
 pub use cell_split::CellStateSplitChildV1;
 /// Explicit alias distinguishing the q24 vector payload from the semantic
 /// policy contract with the same name in `codex_hepta_types`.
