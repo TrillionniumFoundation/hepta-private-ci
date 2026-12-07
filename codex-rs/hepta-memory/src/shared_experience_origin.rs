@@ -357,3 +357,11 @@ async fn check_source(
 #[cfg(test)]
 #[path = "shared_experience_origin_tests.rs"]
 mod tests;
+
+#[cfg(unix)]
+#[path = "shared_experience_origins.rs"]
+mod aggregate;
+#[cfg(unix)]
+pub use aggregate::SharedOriginsMetadataOutcomeV1;
+#[cfg(unix)]
+pub use aggregate::with_current_shared_origins_metadata_v1;
