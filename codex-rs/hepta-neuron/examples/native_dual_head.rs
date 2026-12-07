@@ -163,9 +163,9 @@ fn run(input_path: &Path, output: &Path) -> Result<()> {
     let encoder = Digest32::of_bytes(input.encoder_context.as_bytes());
     let source = Digest32::of_bytes(input.source_context.as_bytes());
     let mut weights = input.parent_action_weights_q24;
-    weights.resize((k + 2) * d, 0);
+    weights.resize((k + 2) * d, /*value*/ 0);
     let mut bias = input.parent_action_bias_q24;
-    bias.resize(k + 2, 0);
+    bias.resize(k + 2, /*value*/ 0);
     bias[k + 1] = Q / 2;
     let digest =
         canonical_cell_head_digest_v1(&cell, generation, encoder, d, k, &weights, &bias, Q);
@@ -241,11 +241,11 @@ fn main() {
     let args: Vec<_> = std::env::args_os().collect();
     if args.len() != 3 {
         eprintln!("usage: native_dual_head INPUT.json NEW_OUTPUT_DIR");
-        std::process::exit(2);
+        std::process::exit(/*code*/ 2);
     }
     if let Err(error) = run(Path::new(&args[1]), Path::new(&args[2])) {
         eprintln!("native dual head refused: {error}");
-        std::process::exit(1);
+        std::process::exit(/*code*/ 1);
     }
 }
 
