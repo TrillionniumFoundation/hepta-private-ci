@@ -246,12 +246,13 @@ def producer_inputs(producer, original_root, original_manifest, *, dependency_do
     current = clean_identity(producer)
     # Equality to immutable originals rejects manifest/default-feature changes even
     # if an attacker updates a self-reported manifest SHA to match that change.
-    from .dependency_domain import CURRENT, FILES, admit, source_inputs, type_inputs
+    from .dependency_domain import CURRENT_DOMAINS, FILES, admit, source_inputs, type_inputs
     declarations = admit(producer, {path: (original_root / path).read_bytes() for path in FILES},
                          dependency_domain)
     matched = {path: row["current"]["sha256"] for path, row in declarations["declarations"].items()
                if row["equal"]}
-    source_domain = source_inputs(producer, original_manifest["commit"]) if dependency_domain == CURRENT else None
+    source_domain = (source_inputs(producer, original_manifest["commit"], dependency_domain)
+                     if dependency_domain in CURRENT_DOMAINS else None)
     type_records = {}
     for path in TYPE_SOURCES:
         type_records[path] = type_inputs(producer, original_root, path, dependency_domain)

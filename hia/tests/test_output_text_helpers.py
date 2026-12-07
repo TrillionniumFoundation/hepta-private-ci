@@ -234,9 +234,14 @@ def capture_builds(args, library, work, report, environment):
 
 def verify(args, report):
     library = args.library_dir.resolve(strict=True)
-    native_inputs(library/'network_host.so', ROOT/'hia/network_host.hepta', 'full-native40', report)
-    require(report['native_build']['full40_manifest_verified'] is True
-            and report['native_build']['module_count'] == 40, 'complete native40 build required')
+    native_inputs(library/'network_host.so', ROOT/'hia/network_host.hepta', args.build_profile, report)
+    flag, count = {'full-native40': ('full40_manifest_verified', 40),
+                   'full-native41': ('full41_manifest_verified', 41),
+                   'full-native42': ('full42_manifest_verified', 42),
+                   'full-native43': ('full43_manifest_verified', 43),
+                   'full-native44': ('full44_manifest_verified', 44)}[args.build_profile]
+    require(report['native_build'][flag] is True
+            and report['native_build']['module_count'] == count, 'complete requested native build required')
     bind(Path(__file__), report)
     bind(ROOT/'hia/tests/test_assistant_text_abi.py', report)
     contract = json.loads(bind(ROOT/'hia/output_text_helpers_buffer_contract.json', report, CONTRACT_SHA))
@@ -327,6 +332,7 @@ def verify(args, report):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--library-dir',type=Path,required=True)
+    parser.add_argument('--build-profile',choices=['full-native40','full-native41', 'full-native42', 'full-native43', 'full-native44'],default='full-native40')
     parser.add_argument('--target-dir',type=Path,required=True)
     parser.add_argument('--report',type=Path,required=True)
     parser.add_argument('--rustc',default=os.environ.get('RUSTC','rustc'))

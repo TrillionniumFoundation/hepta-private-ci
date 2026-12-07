@@ -2,5 +2,8 @@ load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "codex-client",
+    build_script_compile_data = ["//hia:cargo_build.rs"],
+    build_script_data = ["//hia:build_inputs"],
     crate_name = "codex_client",
+    integration_compile_data_extra = ["src/hia_request_retry.rs"],
 )

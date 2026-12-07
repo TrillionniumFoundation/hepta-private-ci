@@ -110,6 +110,10 @@ def verify(directory, report, profile='full-native37'):
         'full-native38': ('full38_manifest_verified', 38),
         'full-native39': ('full39_manifest_verified', 39),
         'full-native40': ('full40_manifest_verified', 40),
+        'full-native41': ('full41_manifest_verified', 41),
+        'full-native42': ('full42_manifest_verified', 42),
+        'full-native43': ('full43_manifest_verified', 43),
+        'full-native44': ('full44_manifest_verified', 44),
     }[profile]
     if (not report['native_build'][verified]
             or report['native_build']['module_count'] != count):
@@ -158,7 +162,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--library-dir', type=Path, required=True)
     parser.add_argument('--report', type=Path, required=True)
-    parser.add_argument('--build-profile', choices=['full-native37', 'full-native38', 'full-native39', 'full-native40'], default='full-native37')
+    parser.add_argument('--build-profile', choices=['full-native37', 'full-native38', 'full-native39', 'full-native40', 'full-native41', 'full-native42', 'full-native43', 'full-native44'], default='full-native37')
     args = parser.parse_args()
     report = {'schema': 'codex.hia.inline-hidden-tag-abi.v1', 'passed': False, 'calls': [],
               'requested_build_profile': args.build_profile,

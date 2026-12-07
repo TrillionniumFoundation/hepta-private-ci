@@ -1,0 +1,132 @@
+{
+  "schema": "codex.hia.request-retry-buffer-contract.v1",
+  "source": "hia/request_retry.hepta",
+  "source_bytes": 8862,
+  "source_sha256": "03316045c7bfc63be0aa4865f4141141154fba1475d7c60c1aaf0cb5e959e413",
+  "source_authority": {
+    "revision": "600f1724ab1f49d19e12b4c0c702a10f990a2997",
+    "path": "codex-rs/codex-client/src/retry.rs",
+    "blob": "f78aa2e1e3884e9118f13e025498928ae43631f3",
+    "sha256": "562efcb2bf160f05b39894131d970bbde053e4804199e8cc7e6183d36f9fb226",
+    "bytes": 3308,
+    "fixture": "codex-rs/codex-client/tests/fixtures/request_retry_original.rs",
+    "scope": "Complete original Rust retry owner. The raw gate validates its bytes; the codex-client integration tests compile and execute it with real crate dependencies."
+  },
+  "entry": {
+    "symbol": "codex_hia_request_retry",
+    "profile": "borrowed-buffers-u32-v1",
+    "source_bytes": 64,
+    "result_bytes": 96,
+    "workspace_bytes_required": 0,
+    "wire_endian": "little",
+    "transport_return": "full u64, success exactly 96; low-u32 truncation forbidden"
+  },
+  "request_words": [
+    {
+      "offset": 0,
+      "name": "version",
+      "domain": "1"
+    },
+    {
+      "offset": 8,
+      "name": "retry_flags",
+      "domain": "bits 0=retry_429, 1=retry_5xx, 2=retry_transport; no other bits"
+    },
+    {
+      "offset": 16,
+      "name": "error_kind",
+      "domain": "0 Http, 1 RetryLimit, 2 Timeout, 3 Connection, 4 Network, 5 Build"
+    },
+    {
+      "offset": 24,
+      "name": "http_status",
+      "domain": "100..999 inclusive only for kind 0; zero for all other kinds"
+    },
+    {
+      "offset": 32,
+      "name": "attempt",
+      "domain": "entire u64"
+    },
+    {
+      "offset": 40,
+      "name": "maximum_retry_index",
+      "domain": "entire u64; zero still allows the initial request"
+    },
+    {
+      "offset": 48,
+      "name": "reserved0",
+      "domain": "zero"
+    },
+    {
+      "offset": 56,
+      "name": "reserved1",
+      "domain": "zero"
+    }
+  ],
+  "reply": {
+    "echo": "bytes 0..64 exactly equal the complete canonical request",
+    "words": [
+      {
+        "offset": 64,
+        "name": "action",
+        "domain": "0 Stop or 1 Retry"
+      },
+      {
+        "offset": 72,
+        "name": "next_attempt",
+        "domain": "zero for Stop; checked attempt + 1 <= maximum for Retry"
+      },
+      {
+        "offset": 80,
+        "name": "reserved0",
+        "domain": "zero"
+      },
+      {
+        "offset": 88,
+        "name": "reserved1",
+        "domain": "zero"
+      }
+    ]
+  },
+  "decisions": [
+    "Stop when attempt >= maximum.",
+    "Otherwise retry HTTP 429 only when retry_429 is enabled.",
+    "Otherwise retry HTTP 500..599 only when retry_5xx is enabled; 600..999 do not count as server errors.",
+    "Otherwise retry Timeout, Connection or Network only when retry_transport is enabled.",
+    "Build and RetryLimit always stop.",
+    "A permitted retry returns the exact full-width next retry index."
+  ],
+  "refusals": {
+    "invalid_request": 4294967295,
+    "short_output": 4294967294,
+    "precedence": "Validate the exact source extent and all fields before checking output capacity.",
+    "atomicity": "Malformed requests or short output leave output, source, workspace and guards unchanged; success writes exactly 96 bytes.",
+    "caller_preconditions": "All passed extents are backed by live accessible memory; mutable output and workspace are separate from the source and each other."
+  },
+  "checked_effect_boundary": [
+    "Rust verifies the full return value, exact reply extent, complete request echo, reserved fields, action eligibility and exact next index before using a result.",
+    "Native refusals become TransportError::Build and propagate through Result. They are never converted to Stop, None, a retry, or a Rust policy fallback.",
+    "run_with_retry consumes the returned next index before another iteration; rejection exits before backoff, random-number sampling, telemetry, sleep or another request.",
+    "The provider wrapper propagates rejection before calculating a delay. Governed compaction and memory callers finish their admitted provider attempt before checking retry eligibility and preserve failure tracing and redaction on rejection."
+  ],
+  "rust_surface_change": "RetryOn::should_retry(bool) becomes checked next_retry_attempt(Result<Option<u64>, TransportError>); RetryConfig::retry_delay_after_error returns Result<Option<Duration>, TransportError>. All repository call sites are updated.",
+  "host_retained": [
+    "HTTP/TLS, request construction, authentication and transport payload ownership",
+    "Random jitter, floating-point conversion, Duration construction, asynchronous sleep and cancellation",
+    "Telemetry, provider admission and cross-request auth/recovery/fallback policies"
+  ],
+  "excluded": [
+    "WebSocket wrapped 429/503 retry semantics are independent and unchanged.",
+    "Extreme-domain pre-existing host backoff casts (attempt as u32 and duration milliseconds as u64) and floating-point precision are not fixed or qualified by this eligibility unit.",
+    "Whole transport, native host operations, platform support, installed/default product and legacy retirement are not claimed."
+  ],
+  "qualification_at_creation": {
+    "native_compilation": false,
+    "raw_abi": false,
+    "complete_original_rust_replay": false,
+    "ordinary_api": false,
+    "whole_product": false,
+    "default_release": false,
+    "legacy_retired": false
+  }
+}
