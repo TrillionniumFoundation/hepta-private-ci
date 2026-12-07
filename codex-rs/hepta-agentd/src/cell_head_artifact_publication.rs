@@ -37,6 +37,11 @@ use std::fs::File;
 
 #[path = "cell_head_artifact_lineage.rs"]
 mod lineage;
+#[path = "cell_head_artifact_parent.rs"]
+mod parent;
+pub use parent::CellHeadParentReadAttemptV1;
+pub use parent::CellHeadParentReadRequestV1;
+pub use parent::CurrentCellHeadParentV1;
 #[path = "cell_head_artifact_shadow.rs"]
 mod shadow;
 pub use shadow::CellHeadPublishedShadowV1;
@@ -374,6 +379,7 @@ impl PublishedCellHeadArtifactV1 {
             model,
             cache: Some(cache),
             attempted_executions: 0,
+            attempted_parent_reads: 0,
         })
     }
 
