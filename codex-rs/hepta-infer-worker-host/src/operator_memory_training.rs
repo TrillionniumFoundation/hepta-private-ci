@@ -25,12 +25,14 @@ use codex_hepta_memory::SharedReplayConsumerBudgetV1;
 use codex_hepta_memory::SharedReplayConsumerOutcomeV1;
 use codex_hepta_neuron::CellActionHeadBindingV1;
 use codex_hepta_neuron::CellHeadArtifactV1;
+use codex_hepta_neuron::CellHeadSourceRowsViewV1;
 use codex_hepta_neuron::CellHeadSourceSetTrainingBudgetV1;
 use codex_hepta_neuron::CellHeadSourceSetTrainingJournalV1;
 use codex_hepta_neuron::CellHeadSourceSetTrainingOwnerBindingV1;
 use codex_hepta_neuron::CellHeadSourceSetTrainingPreviewV1;
 use codex_hepta_neuron::CellHeadTrainingCompletionV1;
 use codex_hepta_neuron::CellHeadTrainingErrorV1;
+use codex_hepta_neuron::CellHeadUpdateLearnerV1;
 use codex_hepta_neuron::CellHeadUpdatePlanV1;
 use codex_hepta_neuron::CellUpdateBudgetV1;
 use codex_hepta_neuron::CellUpdateRequestV1;
@@ -86,6 +88,17 @@ pub(crate) struct OperatorTrainingExecutionV1 {
 /// The persistence callback receives the genuine private preview after releasing
 /// Memory locks and before issuing ModelUpdate. It must fsync the original cold
 /// routing record; it is not an approval, source verifier or capability creator.
+pub(crate) struct PreparedNativeActionTrainingV1<'a> {
+    pub learner: CellHeadUpdateLearnerV1<'a>,
+    pub request: CellUpdateRequestV1,
+    pub journal: CellHeadSourceSetTrainingJournalV1<FileAnchorWitnessStore>,
+    pub memory_uses: Vec<SharedExperienceUseV1>,
+    pub replay_target: CellHeadMemoryReplayTargetV1,
+    pub rows: CellHeadSourceRowsViewV1,
+    pub model: CellHeadSourceSetModelUpdateLeaseV1,
+    pub work_digest: Digest32,
+    pub replay_budget: SharedReplayConsumerBudgetV1,
+}
 pub(crate) async fn train_native_action_dataset_v1(
     dataset: &NativeCalibratedDatasetV1,
     ingress: &NativeActionMemoryIngressV1,
@@ -94,6 +107,62 @@ pub(crate) async fn train_native_action_dataset_v1(
     attempt: OperatorTrainingAttemptV1,
     persist_original_preview: impl FnOnce(&CellHeadSourceSetTrainingPreviewV1) -> OperatorResult<()>,
 ) -> OperatorResult<OperatorTrainingExecutionV1> {
+    let mut prepared = prepare_native_action_dataset_v1(
+        dataset,
+        ingress,
+        OperatorLearningTargetV1 {
+            parent: target.parent,
+            binding: target.binding,
+            plan: target.plan,
+        },
+        SingleUserLearningOwnersV1 {
+            memory: owners.memory,
+            access: owners.access,
+            consumer: owners.consumer,
+            model_admin: owners.model_admin,
+            clock: owners.clock,
+        },
+        attempt,
+        persist_original_preview,
+    )
+    .await?;
+    let result = owners
+        .memory
+        .with_replay(
+            owners.consumer,
+            &prepared.replay_target,
+            &prepared.rows,
+            &prepared.memory_uses,
+            prepared.replay_budget,
+            |entry| {
+                let mut authorization = entry.authorization(&prepared.model);
+                prepared
+                    .journal
+                    .admit(
+                        &mut prepared.learner,
+                        &prepared.request,
+                        target.binding,
+                        &mut authorization,
+                    )?
+                    .run()
+            },
+        )
+        .await?;
+    Ok(OperatorTrainingExecutionV1 {
+        request: prepared.request,
+        journal: prepared.journal,
+        memory_uses: prepared.memory_uses,
+        result,
+    })
+}
+pub(crate) async fn prepare_native_action_dataset_v1<'a>(
+    dataset: &'a NativeCalibratedDatasetV1,
+    ingress: &NativeActionMemoryIngressV1,
+    target: OperatorLearningTargetV1<'a>,
+    owners: SingleUserLearningOwnersV1<'_>,
+    attempt: OperatorTrainingAttemptV1,
+    persist_original_preview: impl FnOnce(&CellHeadSourceSetTrainingPreviewV1) -> OperatorResult<()>,
+) -> OperatorResult<PreparedNativeActionTrainingV1<'a>> {
     let data = dataset.data();
     if owners.memory.owner_agent_id() != owners.access.agent_id()
         || owners.memory.owner_agent_id() != owners.consumer.agent_id()
@@ -107,7 +176,7 @@ pub(crate) async fn train_native_action_dataset_v1(
         return Err("operator owner mismatch, lease lifetime or existing attempt lease".into());
     }
     owners.clock.now_unix_ms()?;
-    let mut learner = dataset.learner(target.parent, target.binding, target.plan)?;
+    let learner = dataset.learner(target.parent, target.binding, target.plan)?;
     let mut mask = b"hepta.cell.trainable-mask.v1".to_vec();
     for parameter in learner.trainable_parameters() {
         mask.extend_from_slice(&(parameter.as_str().len() as u32).to_be_bytes());
@@ -215,7 +284,7 @@ pub(crate) async fn train_native_action_dataset_v1(
             },
         )
         .await?;
-    let (mut journal, preview) = match first.outcome {
+    let (journal, preview) = match first.outcome {
         Ok(pair) => pair,
         Err(error) => {
             return Err(format!(
@@ -257,26 +326,15 @@ pub(crate) async fn train_native_action_dataset_v1(
         attempt.model_lease_id,
         /*revision*/ 1,
     )?;
-    let result = owners
-        .memory
-        .with_replay(
-            owners.consumer,
-            &replay_target,
-            &rows,
-            &uses,
-            attempt.replay_budget,
-            |entry| {
-                let mut authorization = entry.authorization(&model);
-                journal
-                    .admit(&mut learner, &request, target.binding, &mut authorization)?
-                    .run()
-            },
-        )
-        .await?;
-    Ok(OperatorTrainingExecutionV1 {
+    Ok(PreparedNativeActionTrainingV1 {
+        work_digest: preview.digest(),
+        learner,
         request,
         journal,
         memory_uses: uses,
-        result,
+        replay_target,
+        rows,
+        model,
+        replay_budget: attempt.replay_budget,
     })
 }

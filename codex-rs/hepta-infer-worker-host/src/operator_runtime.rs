@@ -35,12 +35,17 @@ use super::operator_memory_training::OperatorLearningTargetV1;
 use super::operator_memory_training::OperatorTrainingAttemptV1;
 use super::operator_memory_training::SingleUserLearningOwnersV1;
 use super::operator_memory_training::train_native_action_dataset_v1;
+use super::operator_parent_selection::OperatorParentSelectionV1;
+use super::operator_parent_selection::OperatorParentSnapshotV1;
+use super::operator_parent_selection::SelectedOperatorParentV1;
 use super::operator_private_storage::PrivateOperatorDirectoryV1;
 use super::operator_private_storage::read_private_config;
 use super::operator_runtime_config::OperatorConfigV1;
 use super::operator_runtime_owners::OperatorLearningOwnersV1;
 use super::operator_runtime_owners::new_operator_parent;
 use super::operator_runtime_owners::operator_clock;
+use super::operator_runtime_owners::operator_update_plan;
+use super::operator_training_continuation::train_continued_native_action_dataset_v1;
 
 /// Pure input/shape/capacity qualification. No endpoint, authority store, key,
 /// capture, provider request or mutable model is created by this path.
@@ -66,7 +71,18 @@ pub(crate) fn validate(config_path: &Path) -> OperatorResult<serde_json::Value> 
 }
 
 pub(crate) async fn execute(config_path: &Path) -> OperatorResult<serde_json::Value> {
+    execute_selected(config_path, None, None).await
+}
+
+pub(crate) async fn execute_selected(
+    config_path: &Path,
+    selection: Option<OperatorParentSelectionV1>,
+    expected_config: Option<Digest32>,
+) -> OperatorResult<serde_json::Value> {
     let original = read_private_config(config_path)?;
+    if expected_config.is_some_and(|expected| Digest32::of_bytes(&original) != expected) {
+        return Err("fresh continuation configuration changed before dispatch".into());
+    }
     let config: OperatorConfigV1 = serde_json::from_slice(&original)?;
     let native = config.native()?;
     let data = PrivateOperatorDirectoryV1::create(&config.run_root)?;
@@ -83,6 +99,7 @@ pub(crate) async fn execute(config_path: &Path) -> OperatorResult<serde_json::Va
         &mut attempted,
         &mut paired,
         &mut memory_ingested,
+        selection,
     )
     .await;
     let summary = match &result {
@@ -112,9 +129,36 @@ async fn execute_original(
     attempted: &mut usize,
     paired: &mut usize,
     memory_ingested: &mut usize,
+    selection: Option<OperatorParentSelectionV1>,
 ) -> OperatorResult<serde_json::Value> {
     let tasks = config.prepare(&native)?;
-    let (parent, binding, plan) = new_operator_parent(config)?;
+    let selected = match &selection {
+        Some(selection) => {
+            let work = Digest32::of_bytes(original_config);
+            let mut owner = SelectedOperatorParentV1::open(
+                selection,
+                &data.path().join("selected-parent"),
+                work,
+            )
+            .await?;
+            let snapshot: OperatorResult<_> = async {
+                owner.require_successor(config)?;
+                owner.snapshot(work).await
+            }
+            .await;
+            owner.close().await;
+            data.write_new("continuation-parent.json", &serde_json::to_vec(selection)?)?;
+            Some(snapshot?)
+        }
+        None => None,
+    };
+    let producer = selected.as_ref().map(|value| value.producer_id.clone());
+    let (parent, binding, plan) = match selected {
+        Some(OperatorParentSnapshotV1 {
+            artifact, binding, ..
+        }) => (artifact, binding, operator_update_plan()),
+        None => new_operator_parent(config)?,
+    };
     data.write_new("parent-artifact.json", &parent.to_bytes()?)?;
     for (index, task) in tasks.iter().enumerate() {
         data.write_new(
@@ -299,46 +343,57 @@ async fn execute_original(
     };
     drop(learner);
     let suffix = Digest32::of_bytes(config.run_id.as_bytes());
-    let mut execution = train_native_action_dataset_v1(
-        &dataset,
-        &ingress,
-        OperatorLearningTargetV1 {
-            parent: &parent,
-            binding: &binding,
-            plan: &plan,
+    let target = OperatorLearningTargetV1 {
+        parent: &parent,
+        binding: &binding,
+        plan: &plan,
+    };
+    let live = SingleUserLearningOwnersV1 {
+        memory: &owners.memory,
+        access: &owners.access,
+        consumer: &owners.consumer,
+        model_admin: &owners.registry,
+        clock: clock.as_ref(),
+    };
+    let attempt = OperatorTrainingAttemptV1 {
+        proposal_id: StableId::new(&config.run_id)?,
+        training_owner_id: match producer {
+            Some(producer) => producer,
+            None => StableId::new(format!("operator-training:{suffix}"))?,
         },
-        SingleUserLearningOwnersV1 {
-            memory: &owners.memory,
-            access: &owners.access,
-            consumer: &owners.consumer,
-            model_admin: &owners.registry,
-            clock: clock.as_ref(),
+        model_lease_id: StableId::new(format!("operator-model:{suffix}"))?,
+        fit_budget,
+        journal_budget: CellHeadSourceSetTrainingBudgetV1 {
+            maximum_material_bytes: 1_048_576,
+            maximum_frame_payload_bytes: 4 * 1_048_576,
         },
-        OperatorTrainingAttemptV1 {
-            proposal_id: StableId::new(&config.run_id)?,
-            training_owner_id: StableId::new(format!("operator-training:{suffix}"))?,
-            model_lease_id: StableId::new(format!("operator-model:{suffix}"))?,
-            fit_budget,
-            journal_budget: CellHeadSourceSetTrainingBudgetV1 {
-                maximum_material_bytes: 1_048_576,
-                maximum_frame_payload_bytes: 4 * 1_048_576,
-            },
-            replay_budget: SharedReplayConsumerBudgetV1 {
-                maximum_content_bytes: 4 * 1_048_576,
-                maximum_elapsed_micros: 10_000_000,
-            },
-            lease_lifetime_ms: 30_000,
-            journal_file: data.create_file("training.journal")?,
-            witness,
+        replay_budget: SharedReplayConsumerBudgetV1 {
+            maximum_content_bytes: 4 * 1_048_576,
+            maximum_elapsed_micros: 10_000_000,
         },
-        |preview| {
-            data.write_new(
-                "original-route.json",
-                &CellHeadSourceSetTrainingColdRouteV1::from_preview(preview).to_bytes()?,
+        lease_lifetime_ms: 30_000,
+        journal_file: data.create_file("training.journal")?,
+        witness,
+    };
+    let persist = |preview: &codex_hepta_neuron::CellHeadSourceSetTrainingPreviewV1| {
+        data.write_new(
+            "original-route.json",
+            &CellHeadSourceSetTrainingColdRouteV1::from_preview(preview).to_bytes()?,
+        )
+    };
+    let mut execution = match &selection {
+        Some(selection) => {
+            train_continued_native_action_dataset_v1(
+                &dataset, &ingress, target, live, attempt, persist, selection, config, data,
             )
-        },
-    )
-    .await?;
+            .await?
+        }
+        None => {
+            train_native_action_dataset_v1(&dataset, &ingress, target, live, attempt, persist)
+                .await?
+        }
+    };
+
     data.write_new("training-boundaries.json", &serde_json::to_vec(&json!({
         "callback_ok":execution.result.outcome.is_ok(), "callback_result":format!("{:?}", execution.result.outcome),
         "source_postcheck_ok":execution.result.source_postcheck.is_ok(), "source_postcheck":format!("{:?}", execution.result.source_postcheck),
