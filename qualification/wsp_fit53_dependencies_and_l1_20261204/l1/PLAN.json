@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.fixed-belief-candidate-l1-lower-bound-plan.v1",
+  "created_at_description": "after B49 outcomes disclosed; before any new witness solve",
+  "candidate_not_modified": true,
+  "candidate_lp_reruns": 0,
+  "model_calls": 0,
+  "witness_algorithm": "one NNLS on exact-candidate internal-margin active action rows, then mandatory exact box-residual penalty",
+  "active_slack_threshold": "1/1073741824",
+  "maximum_nnls_iterations": 10000,
+  "useful_gap_target": "1/1000",
+  "inputs": {
+    "LINEAR_SYSTEM.json": {
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/LINEAR_SYSTEM.json",
+      "bytes": 1035269,
+      "sha256": "7e9233abf28a8fdec127c1eec27d154a96b391a2d49cefb2dee1c6f199b5597a"
+    },
+    "LP_FLOAT_MATRICES.npz": {
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/LP_FLOAT_MATRICES.npz",
+      "bytes": 888476,
+      "sha256": "1316dca790840b9909dbb29de47a93f5d412c9860ca3af6f756597ad4d38b4c4"
+    },
+    "PROPOSED_HEAD.f64le": {
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/PROPOSED_HEAD.f64le",
+      "bytes": 392,
+      "sha256": "be6cd684ca23e16b145ac1776a1bf108780af1045f623dc42418c4ef9e4b1d70"
+    },
+    "LP_PROPOSAL.json": {
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/LP_PROPOSAL.json",
+      "bytes": 1450,
+      "sha256": "b528051845d76130ce3203de6fd7ce34354d0023c2f695f7301ce9b97daf90c3"
+    },
+    "PRIMARY_SEAL.json": {
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/PRIMARY_SEAL.json",
+      "bytes": 1415,
+      "sha256": "3064182ccf9a1a1825834ea9aa23a923dbe4579db0a7f0ec37c512d0d488c440"
+    },
+    "PLAN.md": {
+      "path": "/workspace/scratch/119312d02645/neuron_audit/fit53_b49_safety_20261204/PLAN.md",
+      "bytes": 5226,
+      "sha256": "2f82526fc1f745149203d4424fcf762f2430c0d9cbff9463f364a9aedbefc86d"
+    }
+  },
+  "sources": {
+    "certify.py": "39ef5b515bccdaee618090b29f119219d3e1550f8db61d6b3c89ec3a03173e91",
+    "THEOREM.md": "b9aee189ad30daca17abd47036c6c63805dbdd249421d558ae6c782a292c20f2"
+  },
+  "failure_policy": "preserve result and no changed solver, threshold, candidate or automatic retry"
+}

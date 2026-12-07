@@ -1,0 +1,46 @@
+{
+  "dependency_export_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "-c",
+      "import pathlib,tarfile,json,hashlib,os,time\nr=pathlib.Path('/home/qian-qi/.local/state/hcsn-wsp-dependency-probe-20261204-v1');os.umask(0o077)\npaths=[r/x for x in ['PLAN.json','FROZEN_STAGE.json','probe.py','mcp_transport.py','THEOREM.md']]+sorted((r/'output').glob('*.json'))+sorted((r/'output').glob('*.stderr'))\nrows=[]\nfor p in paths:\n st=p.stat();assert p.is_file() and not p.is_symlink() and st.st_nlink==1\n b=p.read_bytes();s2=p.stat();assert (st.st_ino,st.st_mtime_ns,st.st_size)==(s2.st_ino,s2.st_mtime_ns,s2.st_size)\n rows.append({'path':str(p.relative_to(r)),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})\nm=r/'EVIDENCE_MANIFEST.json';m.write_text(json.dumps({'files':rows,'created_at_ns':time.time_ns()},indent=2)+'\\n')\na=r/'dependency-evidence.tar.xz';assert not a.exists()\nwith tarfile.open(a,'x:xz') as t:\n for p in paths+[m]:t.add(p,arcname=str(p.relative_to(r)),recursive=False)\nprint(json.dumps({'path':str(a),'bytes':a.stat().st_size,'sha256':hashlib.sha256(a.read_bytes()).hexdigest(),'files':len(paths)+1}))"
+    ],
+    "idempotency_key": "wsp-fit53-dependency-evidence-export-20261204-v1",
+    "timeout_seconds": 60,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 19
+  },
+  "dependency_export_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import pathlib,tarfile,json,hashlib,os,time\\nr=pathlib.Path('/home/qian-qi/.local/state/hcsn-wsp-dependency-probe-20261204-v1');os.umask(0o077)\\npaths=[r/x for x in ['PLAN.json','FROZEN_STAGE.json','probe.py','mcp_transport.py','THEOREM.md']]+sorted((r/'output').glob('*.json'))+sorted((r/'output').glob('*.stderr'))\\nrows=[]\\nfor p in paths:\\n st=p.stat();assert p.is_file() and not p.is_symlink() and st.st_nlink==1\\n b=p.read_bytes();s2=p.stat();assert (st.st_ino,st.st_mtime_ns,st.st_size)==(s2.st_ino,s2.st_mtime_ns,s2.st_size)\\n rows.append({'path':str(p.relative_to(r)),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})\\nm=r/'EVIDENCE_MANIFEST.json';m.write_text(json.dumps({'files':rows,'created_at_ns':time.time_ns()},indent=2)+'\\\\n')\\na=r/'dependency-evidence.tar.xz';assert not a.exists()\\nwith tarfile.open(a,'x:xz') as t:\\n for p in paths+[m]:t.add(p,arcname=str(p.relative_to(r)),recursive=False)\\nprint(json.dumps({'path':str(a),'bytes':a.stat().st_size,'sha256':hashlib.sha256(a.read_bytes()).hexdigest(),'files':len(paths)+1}))\"\n    ],\n    \"created_unix_ms\": 1796381488070,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a240ae33c6-e37d-9176\",\n    \"idempotency_key\": \"wsp-fit53-dependency-evidence-export-20261204-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a240ae33c6-e37d-9176\",\n    \"request_digest\": \"511232e44f300fe2b9361ca7d824b60bfa82b4bdd815f3b497a38611d5d8c156\",\n    \"request_fingerprint\": 5841787622815436770,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a240ae33c6-e37d-9176\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a240ae33c6-e37d-9176\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "dependency_export_terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796381489529,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a240ae33c6-e37d-9176\",\n  \"launch_nonce\": \"9bfd66a00374793977f20a6ad0219814\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 212,\n      \"stored\": 212\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "dependency_export_read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a240ae33c6-e37d-9176\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2270617468223a20222f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f6863736e2d7773702d646570656e64656e63792d70726f62652d32303236313230342d76312f646570656e64656e63792d65766964656e63652e7461722e787a222c20226279746573223a203330383333322c2022736861323536223a202233393161316462356363366132643731613465376234373862653738663939353565373038353932353437343837373035626435373138383236616536636664222c202266696c6573223a2032307d0a\",\n    \"eof\": true,\n    \"next_offset\": 212,\n    \"offset\": 0,\n    \"size\": 212,\n    \"text\": \"{\\\"path\\\": \\\"/home/qian-qi/.local/state/hcsn-wsp-dependency-probe-20261204-v1/dependency-evidence.tar.xz\\\", \\\"bytes\\\": 308332, \\\"sha256\\\": \\\"391a1db5cc6a2d71a4e7b478be78f9955e708592547487705bd5718826ae6cfd\\\", \\\"files\\\": 20}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}
