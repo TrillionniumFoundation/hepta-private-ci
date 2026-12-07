@@ -32,7 +32,9 @@ class RetentionBank:
         if not 1 <= len(tasks) <= 32 or len(set(tasks)) != len(tasks):
             raise ValueError("bounded distinct task roster required")
         groups = (tuple(tasks),) if layout == "shared" else tuple((t,) for t in tasks)
-        self.groups = [PlasticBank("shared_plastic", width, rank, g, seed) for g in groups]
+        self.groups = [
+            PlasticBank("shared_plastic", width, rank, g, seed) for g in groups
+        ]
         self.tasks = tuple(tasks)
         for group in self.groups:
             group.objective = LocalObjective("mse", 1, "declared-numeric-function")
@@ -52,12 +54,21 @@ class RetentionBank:
         The host must admit the context and its sources separately. No outcome,
         evaluator task label, authority or model benefit is inferred here.
         """
-        if task in self.tasks or len(self.tasks) >= 32 or layout not in ("shared", "separate"):
+        if (
+            task in self.tasks
+            or len(self.tasks) >= 32
+            or layout not in ("shared", "separate")
+        ):
             raise ValueError("new bounded context and explicit ownership required")
         index = self._group(owner_task)
         source = self.groups[index]
-        new = PlasticBank("shared_plastic", source.config["width"],
-                          source.config["rank"], (task,), source.config["seed"])
+        new = PlasticBank(
+            "shared_plastic",
+            source.config["width"],
+            source.config["rank"],
+            (task,),
+            source.config["seed"],
+        )
         new.objective = source.objective
         candidate = copy.copy(self)
         candidate.tasks = self.tasks + (task,)
@@ -68,13 +79,19 @@ class RetentionBank:
             joined = copy.deepcopy(source)
             joined.config["task_ids"].append(task)
             for name in ("second", "bias", "steps"):
-                setattr(joined, name, np.concatenate((getattr(source, name), getattr(new, name))))
+                setattr(
+                    joined,
+                    name,
+                    np.concatenate((getattr(source, name), getattr(new, name))),
+                )
             candidate.groups[index] = joined
         return candidate
 
     @property
     def digest(self):
-        return _digest("hepta.retention-bank.v1", self.tasks, *(g.digest for g in self.groups))
+        return _digest(
+            "hepta.retention-bank.v1", self.tasks, *(g.digest for g in self.groups)
+        )
 
     @property
     def parameters(self):
@@ -140,13 +157,18 @@ class RetentionBank:
         candidate.groups = self.groups.copy()
         candidate.groups[index] = updated
         width = head.first.size
-        return candidate, dict(forward_mac=int(len(x)*width),
-            gradient_mac=int(len(x)*width+width), materialization_mac=int(width),
-            losses=[loss], geometry="function_space_private",
-            parameter_payload_written_bytes=sum(a.nbytes for a in (
-                updated.first, updated.second, updated.bias)),
+        return candidate, dict(
+            forward_mac=int(len(x) * width),
+            gradient_mac=int(len(x) * width + width),
+            materialization_mac=int(width),
+            losses=[loss],
+            geometry="function_space_private",
+            parameter_payload_written_bytes=sum(
+                a.nbytes for a in (updated.first, updated.second, updated.bias)
+            ),
             optimizer_payload_written_bytes=updated.steps.nbytes,
-            write_scope="new committed ndarray payload; excludes immutable head copies, temporaries, allocator, hashing and IO")
+            write_scope="new committed ndarray payload; excludes immutable head copies, temporaries, allocator, hashing and IO",
+        )
 
     def checkpoint(self, directory, *, cursor, plan_sha256):
         root = Path(directory)
@@ -154,11 +176,18 @@ class RetentionBank:
         parts = []
         for index, group in enumerate(self.groups):
             name = f"group-{index}.npz"
-            digest = group.checkpoint(root / name, cursor=cursor, plan_sha256=plan_sha256)
+            digest = group.checkpoint(
+                root / name, cursor=cursor, plan_sha256=plan_sha256
+            )
             parts.append(dict(name=name, sha256=digest))
-        statement = dict(schema="hepta.retention-checkpoint.v1", tasks=self.tasks,
-                         cursor=cursor, plan_sha256=plan_sha256,
-                         bank_digest=self.digest, parts=parts)
+        statement = dict(
+            schema="hepta.retention-checkpoint.v1",
+            tasks=self.tasks,
+            cursor=cursor,
+            plan_sha256=plan_sha256,
+            bank_digest=self.digest,
+            parts=parts,
+        )
         raw = json.dumps(statement, sort_keys=True, allow_nan=False).encode()
         with (root / "manifest.json").open("xb") as stream:
             stream.write(raw)
@@ -173,9 +202,11 @@ class RetentionBank:
         if len(raw) > 65536 or hashlib.sha256(raw).hexdigest() != manifest_sha256:
             raise ValueError("checkpoint manifest differs")
         manifest = json.loads(raw)
-        if manifest.get("schema") != "hepta.retention-checkpoint.v1" or (
-            manifest.get("plan_sha256") != plan_sha256
-        ) or not 1 <= len(manifest["parts"]) <= 32:
+        if (
+            manifest.get("schema") != "hepta.retention-checkpoint.v1"
+            or (manifest.get("plan_sha256") != plan_sha256)
+            or not 1 <= len(manifest["parts"]) <= 32
+        ):
             raise ValueError("checkpoint schema, plan or group bound differs")
         bank = cls.__new__(cls)
         bank.tasks, bank.groups = tuple(manifest["tasks"]), []
@@ -183,7 +214,8 @@ class RetentionBank:
             if part["name"] != f"group-{index}.npz":
                 raise ValueError("checkpoint part name differs")
             group, cursor = PlasticBank.restore(
-                root / part["name"], expected_sha256=part["sha256"],
+                root / part["name"],
+                expected_sha256=part["sha256"],
                 plan_sha256=plan_sha256,
             )
             if cursor != manifest["cursor"]:
@@ -192,7 +224,9 @@ class RetentionBank:
             bank.groups.append(group)
         for task in bank.tasks:
             bank._group(task)
-        if sorted(t for g in bank.groups for t in g.config["task_ids"]) != sorted(bank.tasks):
+        if sorted(t for g in bank.groups for t in g.config["task_ids"]) != sorted(
+            bank.tasks
+        ):
             raise ValueError("restored task roster differs")
         if bank.digest != manifest["bank_digest"]:
             raise ValueError("restored function ownership differs")
@@ -222,7 +256,7 @@ def training_mac(bank, task, rows, *, geometry="factor"):
     if geometry == "function_space_private":
         if head.second is None or head.first.shape[1] != 1:
             raise ValueError("private rank-1 function-space update required")
-        return int((2*rows+1)*head.first.size)
+        return int((2 * rows + 1) * head.first.size)
     if geometry != "factor":
         raise ValueError("unknown update geometry")
     if head.second is None:
@@ -230,7 +264,9 @@ def training_mac(bank, task, rows, *, geometry="factor"):
     return int(rows * (3 * head.first.size + 3 * head.second.size))
 
 
-def fit_budget(bank, panels, schedule, budget, *, rate=0.05, max_steps=2048, geometry="factor"):
+def fit_budget(
+    bank, panels, schedule, budget, *, rate=0.05, max_steps=2048, geometry="factor"
+):
     """Train a candidate on admitted training panels; charge failed attempts too."""
     if not schedule or any(t not in panels for t in schedule):
         raise ValueError("training schedule must name admitted panels")
@@ -238,7 +274,11 @@ def fit_budget(bank, panels, schedule, budget, *, rate=0.05, max_steps=2048, geo
         raise ValueError("bounded update count required")
     wall, cpu = time.perf_counter_ns(), time.process_time_ns()
     current, steps, losses = bank, 0, []
-    payload_bytes = dict(parameters=0, optimizer=0) if geometry == "function_space_private" else None
+    payload_bytes = (
+        dict(parameters=0, optimizer=0)
+        if geometry == "function_space_private"
+        else None
+    )
     before = budget.used
     for step in range(max_steps):
         task = schedule[step % len(schedule)]
@@ -247,34 +287,53 @@ def fit_budget(bank, panels, schedule, budget, *, rate=0.05, max_steps=2048, geo
         if cost > budget.limit - budget.used:
             break
         budget.charge("training", cost)
-        step_function = current.step if geometry == "factor" else current.private_function_step
+        step_function = (
+            current.step if geometry == "factor" else current.private_function_step
+        )
         current, receipt = step_function(task, x, y, rate)
         if receipt["forward_mac"] + receipt["gradient_mac"] != cost:
-            raise RuntimeError("source training receipt differs from charged arithmetic")
+            raise RuntimeError(
+                "source training receipt differs from charged arithmetic"
+            )
         if payload_bytes is not None:
             payload_bytes["parameters"] += receipt["parameter_payload_written_bytes"]
             payload_bytes["optimizer"] += receipt["optimizer_payload_written_bytes"]
         steps += 1
         losses.append(receipt["losses"][0])
-    return current, dict(steps=steps, dense_mac=budget.used-before, losses=losses, geometry=geometry,
-                         committed_ndarray_payload_bytes=payload_bytes,
-                         wall_ns=time.perf_counter_ns()-wall,
-                         process_cpu_ns=time.process_time_ns()-cpu)
+    return current, dict(
+        steps=steps,
+        dense_mac=budget.used - before,
+        losses=losses,
+        geometry=geometry,
+        committed_ndarray_payload_bytes=payload_bytes,
+        wall_ns=time.perf_counter_ns() - wall,
+        process_cpu_ns=time.process_time_ns() - cpu,
+    )
 
 
 def validation_losses(bank, panels, budget):
     result = {}
     for task, (features, targets) in panels.items():
         head = bank.head(task)
-        cost = int(len(features) * (head.first.size +
-                                   (0 if head.second is None else head.second.size)))
+        cost = int(
+            len(features)
+            * (head.first.size + (0 if head.second is None else head.second.size))
+        )
         budget.charge("validation", cost)
         result[task] = float(np.mean((head.predict(features) - targets) ** 2))
     return result
 
 
-def choose_candidate(parent, candidates, validation, budget, *, current_task,
-                     retention_tolerance=0.005, parameter_price=0.0001):
+def choose_candidate(
+    parent,
+    candidates,
+    validation,
+    budget,
+    *,
+    current_task,
+    retention_tolerance=0.005,
+    parameter_price=0.0001,
+):
     """Select using development data only; every attempted candidate remains charged.
 
     The price has declared MSE/parameter units; it is not measured monetary cost.
@@ -290,15 +349,29 @@ def choose_candidate(parent, candidates, validation, budget, *, current_task,
     chosen, best, decisions = parent, base_score, []
     for name, candidate in candidates:
         losses = validation_losses(candidate, validation, budget)
-        retained = all(losses[t] <= baseline[t] + retention_tolerance
-                       for t in validation if t != current_task)
+        retained = all(
+            losses[t] <= baseline[t] + retention_tolerance
+            for t in validation
+            if t != current_task
+        )
         extra = candidate.parameters - parent.parameters
         score = float(np.mean(list(losses.values()))) + parameter_price * max(extra, 0)
         admissible = retained and np.isfinite(score)
-        decisions.append(dict(name=name, losses=losses, retained=retained,
-                              parameter_delta=extra, score=score,
-                              improves_incumbent=admissible and score < base_score))
+        decisions.append(
+            dict(
+                name=name,
+                losses=losses,
+                retained=retained,
+                parameter_delta=extra,
+                score=score,
+                improves_incumbent=admissible and score < base_score,
+            )
+        )
         if admissible and score < best:
             chosen, best = candidate, score
-    return chosen, dict(baseline=baseline, baseline_score=base_score,
-                        selected_digest=chosen.digest, candidates=decisions)
+    return chosen, dict(
+        baseline=baseline,
+        baseline_score=base_score,
+        selected_digest=chosen.digest,
+        candidates=decisions,
+    )

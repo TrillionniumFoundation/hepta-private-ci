@@ -19,11 +19,19 @@ class ControlsTests(unittest.TestCase):
             before = model.head("A").predict(known["A"][0]).copy()
             model, _ = fit_budget(model, known, (task,), MacBudget(300000))
             if previous is not None:
-                np.testing.assert_array_equal(model.head("A").predict(known["A"][0]), before)
+                np.testing.assert_array_equal(
+                    model.head("A").predict(known["A"][0]), before
+                )
             previous = model.digest
         for task in TASKS:
             fresh = panel(19, "conflict", task, "confirmation", rows=64)
-            self.assertLess(np.mean((model.head(task).predict(fresh["features"])-fresh["targets"])**2), 1e-6)
+            self.assertLess(
+                np.mean(
+                    (model.head(task).predict(fresh["features"]) - fresh["targets"])
+                    ** 2
+                ),
+                1e-6,
+            )
 
     def test_source_domains_and_retained_lookup_are_explicit(self):
         train = panel(19, "shared", "A", "train", rows=24)
