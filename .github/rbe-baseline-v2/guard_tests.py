@@ -6,6 +6,8 @@ import copy
 import json
 import os
 from pathlib import Path
+import platform
+import struct
 import subprocess
 import tempfile
 import sys
@@ -15,6 +17,8 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build
+import prepare_baseline
+from verify_image import check_c_toolchain_smoke
 from registry_flow import REFERENCE, check_pulled_image, handoff_budget
 
 
@@ -294,6 +298,65 @@ class PrivatePullIdentityTests(unittest.TestCase):
         self.image["Descriptor"] = {"digest": self.config_digest}
         with self.assertRaisesRegex(RuntimeError, "descriptor"):
             self.check()
+
+
+class RuntimeCToolchainTests(unittest.TestCase):
+    def test_native_elf_accepts_both_exact_target_architectures(self):
+        for arch, machine in (("amd64", 62), ("arm64", 183)):
+            raw = bytearray(64)
+            raw[:6] = b"\x7fELF\x02\x01"
+            raw[16:20] = struct.pack("<HH", 3, machine)
+            self.assertEqual(
+                prepare_baseline.native_c_elf(bytes(raw), arch)["elf_machine"], machine
+            )
+
+    def test_native_elf_rejects_other_architecture(self):
+        raw = bytearray(64)
+        raw[:6] = b"\x7fELF\x02\x01"
+        raw[16:20] = struct.pack("<HH", 3, 62)
+        with self.assertRaisesRegex(RuntimeError, "architecture"):
+            prepare_baseline.native_c_elf(bytes(raw), "arm64")
+
+    def test_native_elf_rejects_truncation_class_byteorder_and_nonloadable_type(self):
+        valid = bytearray(64)
+        valid[:6] = b"\x7fELF\x02\x01"
+        valid[16:20] = struct.pack("<HH", 3, 62)
+        for raw in (
+            bytes(valid[:63]),
+            bytes(valid[:4]) + b"\x01" + bytes(valid[5:]),
+            bytes(valid[:5]) + b"\x02" + bytes(valid[6:]),
+            bytes(valid[:16]) + struct.pack("<H", 1) + bytes(valid[18:]),
+        ):
+            with self.subTest(raw=raw.hex()), self.assertRaises(RuntimeError):
+                prepare_baseline.native_c_elf(raw, "amd64")
+
+    def test_real_c11_executable_and_preload_compile_run_and_verifier_rejects_false_claims(
+        self,
+    ):
+        arch = {"x86_64": "amd64", "aarch64": "arm64"}[platform.machine()]
+        with tempfile.TemporaryDirectory(
+            prefix="hepta-native-c11-fixture-"
+        ) as directory:
+            with patch.object(prepare_baseline, "LOGS", []):
+                smoke = prepare_baseline.c_fixture_smoke(Path(directory), arch)
+                self.assertEqual(len(prepare_baseline.LOGS), 4)
+                self.assertTrue(all(c["exit_code"] == 0 for c in prepare_baseline.LOGS))
+        packages = {
+            "gcc:" + arch: "unit-inventory",
+            "libc6-dev:" + arch: "unit-inventory",
+        }
+        compiler = check_c_toolchain_smoke(smoke, arch, packages)
+        self.assertEqual(compiler["logical"], "/usr/bin/cc")
+        for key in ("executable_smoke_passed", "shared_library_smoke_passed"):
+            changed = {**smoke, key: False}
+            with self.subTest(key=key), self.assertRaisesRegex(RuntimeError, "smoke"):
+                check_c_toolchain_smoke(changed, arch, packages)
+        with self.assertRaisesRegex(RuntimeError, "packages"):
+            check_c_toolchain_smoke(smoke, arch, {})
+        changed = copy.deepcopy(smoke)
+        changed["shared_library"]["elf_machine"] = 62 if arch == "arm64" else 183
+        with self.assertRaisesRegex(RuntimeError, "fixture identity"):
+            check_c_toolchain_smoke(changed, arch, packages)
 
 
 if __name__ == "__main__":

@@ -16,6 +16,44 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def check_c_toolchain_smoke(smoke, arch, installed_packages):
+    require(
+        all(name + ":" + arch in installed_packages for name in ("gcc", "libc6-dev")),
+        "required runtime C compiler packages missing",
+    )
+    require(
+        smoke["schema"] == "hepta.rbe-c11-fixture-smoke.v1"
+        and smoke["architecture"] == arch
+        and smoke["executable_smoke_passed"] is True
+        and smoke["shared_library_smoke_passed"] is True
+        and smoke["original_test_fixtures_replaced"] is False
+        and smoke["original_tests_qualified"] is False,
+        "real C11 executable/shared-library smoke differs",
+    )
+    for name in ("executable", "shared_library"):
+        elf = smoke[name]
+        require(
+            elf["elf_machine"] == {"amd64": 62, "arm64": 183}[arch]
+            and elf["elf_type"] in ((3,) if name == "shared_library" else (2, 3))
+            and type(elf["bytes"]) is int
+            and elf["bytes"] >= 64
+            and len(elf["sha256"]) == 64
+            and all(c in "0123456789abcdef" for c in elf["sha256"]),
+            "compiled C11 fixture identity differs",
+        )
+    compiler = smoke["compiler"]
+    require(
+        compiler["logical"] == "/usr/bin/cc"
+        and compiler["resolved"].startswith("/usr/bin/")
+        and compiler["resolved"][len("/usr/bin/") :] not in ("", ".", "..")
+        and "/" not in compiler["resolved"][len("/usr/bin/") :]
+        and compiler["uid"] == compiler["gid"] == 0
+        and compiler["mode"] == 0o755,
+        "native C compiler file identity differs",
+    )
+    return compiler
+
+
 def verify(root, source, arch, identity, baseline, labels):
     lock_raw = (source / ".github/rbe-baseline-v2/inputs.json").read_bytes()
     lock = json.loads(lock_raw)
@@ -196,11 +234,15 @@ def verify(root, source, arch, identity, baseline, labels):
         and new_smoke["original_tests_qualified"] is False,
         "new baseline tool smoke mismatch",
     )
+    compiler = check_c_toolchain_smoke(
+        new_smoke["c11_toolchain"], arch, new_base["installed_packages"]
+    )
     critical = {
         x["resolved"]: x
         for x in installed["before_critical_files"]
         + installed["before_tool_dependencies"]
     }
+    critical[compiler["resolved"]] = compiler
     final_files = retained_files(
         root / "oci", manifest, {p.removeprefix("/") for p in critical}
     )
@@ -238,5 +280,6 @@ def verify(root, source, arch, identity, baseline, labels):
         "installed_packages": new_base["installed_packages"],
         "final_critical_files_verified": len(critical),
         "sshsig_smoke_cases": len(smoke["cases"]),
+        "native_c11_executable_and_shared_library_verified": True,
         "inputs_sha256": sha(lock_raw),
     }

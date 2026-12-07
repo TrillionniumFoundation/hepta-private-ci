@@ -14,7 +14,7 @@ COPY --chmod=0444 .github/rbe-baseline-v2/ubuntu.sources /etc/apt/sources.list.d
 COPY --chmod=0444 .github/rbe-baseline-v2/release-sha256.txt /tmp/hepta-release-sha256.txt
 RUN ["/usr/bin/apt-get", "-o", "Acquire::https::CaInfo=/tmp/hepta-bootstrap-ca.crt", "update"]
 RUN ["/usr/bin/sha256sum", "--check", "/tmp/hepta-release-sha256.txt"]
-RUN ["/usr/bin/env", "DEBIAN_FRONTEND=noninteractive", "LC_ALL=C", "/usr/bin/apt-get", "-o", "Acquire::https::CaInfo=/tmp/hepta-bootstrap-ca.crt", "install", "-y", "--no-install-recommends", "curl", "git", "python3", "ca-certificates"]
+RUN ["/usr/bin/env", "DEBIAN_FRONTEND=noninteractive", "LC_ALL=C", "/usr/bin/apt-get", "-o", "Acquire::https::CaInfo=/tmp/hepta-bootstrap-ca.crt", "install", "-y", "--no-install-recommends", "curl", "git", "python3", "ca-certificates", "gcc", "libc6-dev"]
 RUN ["/usr/bin/install", "-d", "-o", "0", "-g", "0", "-m", "0555", "/usr/local/share/hepta-rbe-baseline-v2", "/usr/local/lib/hepta-rbe-openssh"]
 COPY --chmod=0444 .github/rbe-baseline-v2/inputs.json .github/rbe-baseline-v2/prepare_baseline.py /usr/local/share/hepta-rbe-baseline-v2/
 RUN ["/usr/bin/python3", "-I", "-B", "/usr/local/share/hepta-rbe-baseline-v2/prepare_baseline.py", "install"]
