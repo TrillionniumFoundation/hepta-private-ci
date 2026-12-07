@@ -51,6 +51,7 @@ pub struct CellHeadPublishedShadowV1 {
     pub(super) model: FrozenCellActionHeadV1<CellActivationIdentityEncoderV1>,
     pub(super) cache: Option<RevalidatingCandidate>,
     pub(super) attempted_executions: u64,
+    pub(super) attempted_parent_reads: u64,
 }
 
 impl CellHeadPublishedShadowV1 {
