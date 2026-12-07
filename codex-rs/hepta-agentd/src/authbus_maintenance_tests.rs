@@ -452,3 +452,547 @@ fn metric_values(text: &str) -> BTreeMap<&str, u64> {
     values
 }
 
+#[tokio::test]
+async fn required_maintenance_publishes_real_readiness_metrics_and_drains_on_cancel() {
+    let mut fixture = Fixture::new().await;
+    let initial = fixture.readiness().await;
+    assert!(initial.critical_stores_ready && initial.required_ports_ready);
+    assert!(!initial.revocation_ready && !initial.admission_open);
+    assert_eq!(
+        fixture.metrics.snapshot().unwrap(),
+        AgentdAuthBusMaintenanceStatus::default()
+    );
+    let empty_text = fixture.metrics.prometheus_text().unwrap();
+    let empty = metric_values(&empty_text);
+    assert_eq!(empty.len(), 4);
+    assert_eq!(empty["authbus_maintenance_available"], 0);
+    assert!(!empty.contains_key("authbus_checkpoint_generation"));
+    fixture.send(/*wall_time_ms*/ 1_000, /*revision*/ 1).await;
+    let running = fixture.start();
+    let first = fixture.status_after(/*count*/ 1).await;
+    let ready = fixture.readiness().await;
+    assert!(ready.revocation_ready && ready.admission_open);
+    let observation = first.latest.as_ref().unwrap();
+    assert_eq!(
+        observation.report.snapshot,
+        fixture
+            .authority
+            .operational_snapshot(/*now_ms*/ 1_000)
+            .await
+            .unwrap()
+    );
+    let text = fixture.metrics.prometheus_text().unwrap();
+    let metrics = metric_values(&text);
+    assert_eq!(metrics["authbus_maintenance_ready"], 1);
+    assert_eq!(metrics["authbus_maintenance_ticks_total"], 1);
+    assert_eq!(
+        metrics["authbus_checkpoint_generation"],
+        observation.report.snapshot.checkpoint.generation
+    );
+    assert_eq!(metrics["authbus_maintenance_trusted_time_ms"], 1_000);
+    assert!(!text.contains("issuer:agentd-time"));
+    assert!(!text.contains(fixture.state.identity().agent_id.as_str()));
+    fixture.state.mark_draining().unwrap();
+    fixture.send(/*wall_time_ms*/ 2_000, /*revision*/ 2).await;
+    let latest = fixture.status_after(/*count*/ 2).await;
+    assert!(
+        !fixture.readiness().await.admission_open,
+        "maintenance cannot reopen a draining host"
+    );
+    running.finish(Completion::Cancel).await.unwrap();
+    let stopped = fixture.metrics.snapshot().unwrap();
+    assert!(!stopped.available);
+    assert_eq!(stopped.latest, latest.latest);
+    assert_eq!((stopped.successful_ticks, stopped.failed_ticks), (2, 0));
+    let readiness = fixture.readiness().await;
+    assert!(!readiness.revocation_ready && !readiness.admission_open);
+    assert_eq!(fixture.source.active.load(Ordering::SeqCst), 0);
+    let text = fixture.metrics.prometheus_text().unwrap();
+    assert_eq!(metric_values(&text)["authbus_maintenance_ready"], 0);
+}
+
+#[tokio::test]
+async fn foreign_registered_time_issuer_is_rejected_before_owner_mutation() {
+    let mut fixture = Fixture::new().await;
+    let foreign = SigningKey::from_bytes(&[83; 32]);
+    fixture
+        .authority
+        .enroll_issuer(
+            IssuerPurpose::TrustedTime,
+            IssuerSpec {
+                issuer_id: id("issuer:foreign-time"),
+                key_epoch: Generation::new(/*value*/ 1).unwrap(),
+                verifying_key: foreign.verifying_key(),
+            },
+        )
+        .await
+        .unwrap();
+    let before = fixture
+        .authority
+        .operational_snapshot(/*now_ms*/ 1_000)
+        .await
+        .unwrap();
+    fixture
+        .replies
+        .send(signed(
+            &foreign,
+            "issuer:foreign-time",
+            /*wall_time_ms*/ 1_000,
+            /*source_revision*/ 1,
+        ))
+        .await
+        .unwrap();
+    let running = fixture.start();
+    let error = running
+        .finish(Completion::RequiredFailure)
+        .await
+        .expect_err("configured issuer route is enforced");
+    assert!(error.to_string().contains("configured issuer route"));
+    assert_eq!(
+        fixture
+            .authority
+            .operational_snapshot(/*now_ms*/ 1_000)
+            .await
+            .unwrap(),
+        before
+    );
+    let status = fixture.metrics.snapshot().unwrap();
+    assert_eq!(
+        (
+            status.available,
+            status.successful_ticks,
+            status.failed_ticks
+        ),
+        (false, 0, 1)
+    );
+    assert!(status.latest.is_none());
+    assert!(!fixture.readiness().await.admission_open);
+}
+
+#[tokio::test]
+async fn repeated_time_receipt_stops_required_service_without_refreshing_telemetry() {
+    let mut fixture = Fixture::new().await;
+    fixture.send(/*wall_time_ms*/ 1_000, /*revision*/ 1).await;
+    let running = fixture.start();
+    let first = fixture.status_after(/*count*/ 1).await;
+    let before = fixture
+        .authority
+        .operational_snapshot(/*now_ms*/ 1_000)
+        .await
+        .unwrap();
+    fixture.send(/*wall_time_ms*/ 1_000, /*revision*/ 1).await;
+    let error = running
+        .finish(Completion::RequiredFailure)
+        .await
+        .expect_err("replayed receipt is not a fresh tick");
+    assert!(error.to_string().contains("fresh monotone"));
+    assert_eq!(
+        fixture
+            .authority
+            .operational_snapshot(/*now_ms*/ 1_000)
+            .await
+            .unwrap(),
+        before
+    );
+    let status = fixture.metrics.snapshot().unwrap();
+    assert_eq!(
+        (
+            status.available,
+            status.successful_ticks,
+            status.failed_ticks
+        ),
+        (false, 1, 1)
+    );
+    assert_eq!(status.latest, first.latest);
+    let ready = fixture.readiness().await;
+    assert!(!ready.revocation_ready && !ready.admission_open);
+}
+
+#[tokio::test]
+async fn current_time_issuer_revocation_stops_the_next_signed_maintenance_tick() {
+    let mut fixture = Fixture::new().await;
+    fixture.send(/*wall_time_ms*/ 1_000, /*revision*/ 1).await;
+    let running = fixture.start();
+    let first = fixture.status_after(/*count*/ 1).await;
+    fixture
+        .authority
+        .revoke_issuer(
+            IssuerPurpose::TrustedTime,
+            &id("issuer:agentd-time"),
+            Generation::new(/*value*/ 1).unwrap(),
+            /*expected_revision*/ 1,
+        )
+        .await
+        .unwrap();
+    let before = fixture
+        .authority
+        .operational_snapshot(/*now_ms*/ 2_000)
+        .await
+        .unwrap();
+    fixture.send(/*wall_time_ms*/ 2_000, /*revision*/ 2).await;
+    running
+        .finish(Completion::RequiredFailure)
+        .await
+        .expect_err("each tick re-verifies the durable issuer");
+    assert_eq!(
+        fixture
+            .authority
+            .operational_snapshot(/*now_ms*/ 2_000)
+            .await
+            .unwrap(),
+        before
+    );
+    let status = fixture.metrics.snapshot().unwrap();
+    assert_eq!(
+        (
+            status.available,
+            status.successful_ticks,
+            status.failed_ticks
+        ),
+        (false, 1, 1)
+    );
+    assert_eq!(status.latest, first.latest);
+    assert!(!fixture.readiness().await.admission_open);
+}
+
+#[tokio::test]
+async fn cancellation_drops_pending_time_request_without_a_sample_or_detached_work() {
+    let mut fixture = Fixture::new().await;
+    let before = fixture
+        .authority
+        .operational_snapshot(/*now_ms*/ 1_000)
+        .await
+        .unwrap();
+    let running = fixture.start();
+    timeout(Duration::from_secs(10), async {
+        while fixture.source.active.load(Ordering::SeqCst) != 1 {
+            tokio::task::yield_now().await;
+        }
+    })
+    .await
+    .expect("time request reached its actual pending receive");
+    running.finish(Completion::Cancel).await.unwrap();
+    assert_eq!(fixture.source.active.load(Ordering::SeqCst), 0);
+    assert_eq!(fixture.source.started.load(Ordering::SeqCst), 1);
+    assert!(
+        fixture.source.replies.try_lock().is_ok(),
+        "pending request released its guard"
+    );
+    assert_eq!(
+        fixture.metrics.snapshot().unwrap(),
+        AgentdAuthBusMaintenanceStatus::default()
+    );
+    assert_eq!(
+        fixture
+            .authority
+            .operational_snapshot(/*now_ms*/ 1_000)
+            .await
+            .unwrap(),
+        before
+    );
+    let readiness = fixture.readiness().await;
+    assert!(!readiness.revocation_ready && !readiness.admission_open);
+}
+
+#[tokio::test]
+async fn bounded_backlog_gates_admission_without_reclassifying_live_dispatch() {
+    let mut fixture = Fixture::new().await;
+    let reservations = fixture.reservations().await;
+    let live = &reservations[2];
+    fixture.send(/*wall_time_ms*/ 3_000, /*revision*/ 2).await;
+    let running = fixture.start();
+    let first = fixture.status_after(/*count*/ 1).await;
+    let report = &first.latest.as_ref().unwrap().report;
+    assert_eq!(
+        (
+            report.sweep.scanned,
+            report.sweep.expired,
+            report.sweep.remaining
+        ),
+        (1, 1, true)
+    );
+    assert_eq!(report.snapshot.expired_active_reservations, 1);
+    assert!(!fixture.readiness().await.admission_open);
+    assert_eq!(
+        fixture
+            .authority
+            .reservation(&live.reservation_id)
+            .await
+            .unwrap(),
+        *live
+    );
+    let text = fixture.metrics.prometheus_text().unwrap();
+    let metrics = metric_values(&text);
+    assert_eq!(metrics["authbus_expired_active_reservations"], 1);
+    assert_eq!(metrics["authbus_oldest_expired_reservation_age_ms"], 1_000);
+    assert_eq!(metrics["authbus_maintenance_ready"], 0);
+    fixture.send(/*wall_time_ms*/ 4_000, /*revision*/ 3).await;
+    let second = fixture.status_after(/*count*/ 2).await;
+    let report = &second.latest.as_ref().unwrap().report;
+    assert_eq!(
+        (
+            report.sweep.scanned,
+            report.sweep.expired,
+            report.sweep.remaining
+        ),
+        (1, 1, false)
+    );
+    assert_eq!(report.snapshot.expired_active_reservations, 0);
+    assert!(fixture.readiness().await.admission_open);
+    assert_eq!(
+        fixture
+            .authority
+            .reservation(&live.reservation_id)
+            .await
+            .unwrap(),
+        *live
+    );
+    assert_eq!(live.state, ReservationState::DispatchAttempted);
+    let quota = fixture
+        .authority
+        .quota_snapshot(&live.quota_key)
+        .await
+        .unwrap();
+    assert_eq!(
+        (quota.limit, quota.available, quota.reserved, quota.consumed),
+        (3, 2, 1, 0)
+    );
+    running.finish(Completion::Cancel).await.unwrap();
+}
+
+#[tokio::test]
+async fn generation_change_during_time_request_fences_before_durable_mutation() {
+    let mut fixture = Fixture::new().await;
+    let before = fixture
+        .authority
+        .operational_snapshot(/*now_ms*/ 1_000)
+        .await
+        .unwrap();
+    let running = fixture.start();
+    timeout(Duration::from_secs(10), async {
+        while fixture.source.active.load(Ordering::SeqCst) != 1 {
+            tokio::task::yield_now().await;
+        }
+    })
+    .await
+    .unwrap();
+    fixture
+        .registry
+        .compare_and_transition(
+            &fixture.state.identity().agent_id,
+            /*expected_generation*/ 2,
+            AgentLifecycle::Draining,
+        )
+        .unwrap();
+    fixture
+        .registry
+        .compare_and_transition(
+            &fixture.state.identity().agent_id,
+            /*expected_generation*/ 3,
+            AgentLifecycle::Stopped,
+        )
+        .unwrap();
+    fixture.send(/*wall_time_ms*/ 1_000, /*revision*/ 1).await;
+    assert!(matches!(
+        running.finish(Completion::RequiredFailure).await,
+        Err(AgentdError::GenerationFenced(_))
+    ));
+    assert_eq!(
+        fixture
+            .authority
+            .operational_snapshot(/*now_ms*/ 1_000)
+            .await
+            .unwrap(),
+        before
+    );
+    let status = fixture.metrics.snapshot().unwrap();
+    assert_eq!(
+        (
+            status.available,
+            status.successful_ticks,
+            status.failed_ticks
+        ),
+        (false, 0, 1)
+    );
+    assert!(status.latest.is_none());
+    assert!(matches!(
+        fixture
+            .state
+            .response(
+                /*request_id*/ 1,
+                /*spawn_generation*/ 1,
+                AgentdMethod::Readiness
+            )
+            .await,
+        Err(AgentdError::GenerationFenced(_))
+    ));
+}
+
+#[tokio::test]
+async fn restarted_required_service_rejects_the_last_durable_receipt_before_readiness() {
+    let mut fixture = Fixture::new().await;
+    let reservations = fixture.reservations().await;
+    fixture.send(/*wall_time_ms*/ 1_500, /*revision*/ 2).await;
+    let first_running = fixture.start();
+    let first = fixture.status_after(/*count*/ 1).await;
+    assert!(fixture.readiness().await.admission_open);
+    first_running.finish(Completion::Cancel).await.unwrap();
+    assert_eq!(fixture.source.active.load(Ordering::SeqCst), 0);
+    let previous_identity = fixture.state.identity().clone();
+    let previous_metrics = Arc::clone(&fixture.metrics);
+    let stopped = previous_metrics.snapshot().unwrap();
+    assert_eq!(
+        (
+            stopped.available,
+            stopped.successful_ticks,
+            stopped.failed_ticks
+        ),
+        (false, 1, 0)
+    );
+    assert_eq!(stopped.latest, first.latest);
+    let before = fixture
+        .authority
+        .operational_snapshot(/*now_ms*/ 1_500)
+        .await
+        .unwrap();
+    let quota = fixture
+        .authority
+        .quota_snapshot(&id("quota:agentd-maintenance"))
+        .await
+        .unwrap();
+
+    let previous_readiness = fixture.readiness().await;
+    assert!(!previous_readiness.revocation_ready && !previous_readiness.admission_open);
+    let previous_state = Arc::downgrade(&fixture.state);
+    let previous_prompt_owner = Arc::downgrade(&fixture.state.prompt_pipeline);
+    let previous_prompt_runtime = Arc::downgrade(&fixture.state.prompt_pipeline.runtime_owner());
+    // The joined service no longer owns the state. Release its prompt-registry,
+    // prompt-runtime and attached cognitive owners before reopening these exact
+    // durable directories; the detached metrics remain observable.
+    drop(fixture.state);
+    assert!(
+        previous_state.upgrade().is_none(),
+        "previous state fully released"
+    );
+    assert!(
+        previous_prompt_owner.upgrade().is_none(),
+        "previous prompt registry owner released"
+    );
+    assert!(
+        previous_prompt_runtime.upgrade().is_none(),
+        "previous prompt runtime owner released"
+    );
+
+    // Restart the actual required service with a new AgentdState, new metrics,
+    // and a new RuntimeTasks host. The durable authority owner is retained.
+    // The companion AuthBus test closes and reopens the owner itself.
+    let state = Arc::new(
+        AgentdState::new(
+            previous_identity,
+            fixture.registry.clone(),
+            /*event_capacity*/ 16,
+        )
+        .unwrap(),
+    );
+    state.refresh_generation().unwrap();
+    let maintenance = AgentdAuthBusMaintenanceConfig::new(
+        state.identity(),
+        id("issuer:agentd-time"),
+        Generation::new(/*value*/ 1).unwrap(),
+        fixture.source.clone(),
+        AuthorityMaintenanceConfig {
+            sweep_limit: 1,
+            terminal_compaction_limit: 1,
+            terminal_compaction_before_ms: 1,
+            active_reservation_warning: 1,
+            expired_reservation_warning: 1,
+            indeterminate_reservation_warning: 1,
+        },
+    )
+    .unwrap()
+    .with_interval(Duration::from_secs(5))
+    .unwrap();
+    let metrics = maintenance.metrics();
+    let prepared = prepare(Arc::clone(&state), maintenance).await.unwrap();
+    let cognitive =
+        codex_hepta_cognitive_store::DurableCognitiveStore::open(&state.identity().layout)
+            .await
+            .unwrap();
+    state.attach_cognitive_store(Arc::new(cognitive)).unwrap();
+    state.mark_runtime_prerequisites_ready().unwrap();
+    state.mark_app_server_ready().unwrap();
+    state.refresh_generation().unwrap();
+    fixture.state = state;
+    fixture.metrics = metrics;
+    fixture.prepared = Some(prepared);
+    assert_eq!(
+        fixture.metrics.snapshot().unwrap(),
+        AgentdAuthBusMaintenanceStatus::default()
+    );
+    let readiness = fixture.readiness().await;
+    assert!(readiness.critical_stores_ready && readiness.required_ports_ready);
+    assert!(!readiness.revocation_ready && !readiness.admission_open);
+    let prior_requests = fixture.source.started.load(Ordering::SeqCst);
+    fixture.send(/*wall_time_ms*/ 1_500, /*revision*/ 2).await;
+    let restarted = fixture.start();
+    let error = restarted
+        .finish(Completion::RequiredFailure)
+        .await
+        .expect_err("the restarted first tick must advance durable trusted time");
+    assert!(error.to_string().contains("fresh monotone durable time"));
+    assert_eq!(
+        fixture.source.started.load(Ordering::SeqCst),
+        prior_requests + 1
+    );
+    assert_eq!(fixture.source.active.load(Ordering::SeqCst), 0);
+    assert_eq!(
+        fixture
+            .authority
+            .operational_snapshot(/*now_ms*/ 1_500)
+            .await
+            .unwrap(),
+        before
+    );
+    assert_eq!(
+        fixture
+            .authority
+            .quota_snapshot(&quota.quota_key)
+            .await
+            .unwrap(),
+        quota
+    );
+    for reservation in reservations {
+        assert_eq!(
+            fixture
+                .authority
+                .reservation(&reservation.reservation_id)
+                .await
+                .unwrap(),
+            reservation
+        );
+    }
+    let failed = fixture.metrics.snapshot().unwrap();
+    assert_eq!(
+        (
+            failed.available,
+            failed.successful_ticks,
+            failed.failed_ticks
+        ),
+        (false, 0, 1)
+    );
+    assert!(failed.latest.is_none());
+    let ready = fixture.readiness().await;
+    assert!(!ready.revocation_ready && !ready.admission_open);
+    let text = fixture.metrics.prometheus_text().unwrap();
+    let values = metric_values(&text);
+    assert_eq!(values["authbus_maintenance_available"], 0);
+    assert_eq!(values["authbus_maintenance_ready"], 0);
+    assert!(!values.contains_key("authbus_maintenance_trusted_time_ms"));
+    assert_eq!(previous_metrics.snapshot().unwrap(), stopped);
+    assert!(
+        previous_state.upgrade().is_none(),
+        "restarting does not resurrect the old state"
+    );
+    assert!(previous_prompt_owner.upgrade().is_none());
+    assert!(previous_prompt_runtime.upgrade().is_none());
+}
