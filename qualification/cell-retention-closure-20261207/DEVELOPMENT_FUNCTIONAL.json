@@ -1,0 +1,36 @@
+{
+  "arms": [
+    "continued_factor",
+    "replay_factor",
+    "monolith",
+    "fixed_experts",
+    "adaptive_split",
+    "exact_kv",
+    "bm25",
+    "nearest_record"
+  ],
+  "budget": "same training plus selection dense-MAC ceiling and deployed parameter ceiling; measured CPU/wall not forced equal",
+  "comparison": "shared rank-1 factor versus independent rank-1 experts and function-class-equivalent task-conditioned linear matrix; all isolated rank1 heads use direct function-space SGD plus charged canonical lift",
+  "conditions": [
+    "shared",
+    "conflict"
+  ],
+  "confirmation_boundary": "new feature/source keys generated only after all model/selection checkpoints are sealed",
+  "confirmation_rows": 128,
+  "development_rows": 48,
+  "learning_rate": 0.05,
+  "lineage": "Algorithm correction after inspecting original development; same seeds are paired, not new independent runs",
+  "mac_per_phase": 1000000,
+  "model_seeds": [
+    11,
+    23
+  ],
+  "parameter_price": 0.0001,
+  "phase": "development",
+  "private_update_geometry": "function_space_private",
+  "retention_tolerance": 0.005,
+  "schema": "hepta.retention-continual-protocol.v1",
+  "scope": "explicitly synthetic linear-law mechanism; task ID observed by every arm; no semantic generalization",
+  "train_rows": 64,
+  "width": 12
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.retention-continual-protocol.v1",
+  "phase": "confirmation",
+  "model_seeds": [101, 211, 307, 401, 503],
+  "conditions": ["shared", "conflict"],
+  "arms": ["continued_factor", "replay_factor", "monolith", "fixed_experts", "adaptive_split", "exact_kv", "bm25", "nearest_record"],
+  "width": 12,
+  "train_rows": 64,
+  "development_rows": 48,
+  "confirmation_rows": 256,
+  "mac_per_phase": 1000000,
+  "learning_rate": 0.05,
+  "retention_tolerance": 0.005,
+  "parameter_price": 0.0001,
+  "scope": "independent training seeds within the same explicitly synthetic numeric generator; no new real task family",
+  "comparison": "shared rank-1 factor versus independent rank-1 experts and function-class-equivalent task-conditioned linear matrix",
+  "budget": "same training plus selection dense-MAC ceiling and deployed parameter ceiling; measured CPU/wall not forced equal",
+  "confirmation_boundary": "new feature/source keys generated only after all model/selection checkpoints are sealed",
+  "analysis": "report every seed, old-task forgetting, final task MSE, coverage, parameters and full measured costs; do not promote on training loss or comparison only to undersized rank-1 control"
+}
