@@ -3,7 +3,7 @@
   "base_revision": "d2fb9ecd772da7736e973aaa3d90f14512dedddf",
   "donor_revision": "74d1c0ebeced1b72a0ee74e375a0ace623762b01",
   "audited_name_union": 29,
-  "current_opt_in_linked_kernels": 38,
+  "current_opt_in_linked_kernels": 39,
   "retained_oracle_only_kernels": 3,
   "entry_profiles": {
     "token_budget": "u64-pair-to-u64-v1",
@@ -979,6 +979,29 @@
       "installed_cli_reachability_claimed": false,
       "qualification_report": "hia/verification.json#responses_dispatch_increment",
       "qualification_status": "native41_build_and_responses_raw_abi_passed_required_consumers_pending"
+    },
+    {
+      "module": "responses_stream_state",
+      "hia_source": "hia/responses_stream_state.hepta",
+      "implementation_parent_revision": "de408a285f86d02bfcf3270ee92636c3526c4598",
+      "source_publication_status": "pending_new_implementation_commit",
+      "source_git_blob": "32a57e8a6e8da71925a1bc7313dd5c8016039b8c",
+      "source_sha256": "ad2d23f86faef4825091ba7e1fb9dff09d8ab4c63ee3939c7fd53ff8e740a9a3",
+      "source_bytes": 15206,
+      "role": "current_opt_in_production",
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "production_entry": "spawn_response_stream / process_sse_with_treatment call responses_stream_state::run; HIA selects lifecycle/error-retention/termination commands and Rust performs checked payload effects.",
+      "production_link_sites": [
+        "codex-rs/codex-api/build.rs"
+      ],
+      "replacement": null,
+      "production_protocol_superseded": false,
+      "runtime_qualified_on_joint_tree": false,
+      "native_abi_qualified": true,
+      "library_only": false,
+      "installed_cli_reachability_claimed": false,
+      "qualification_report": "hia/verification.json#responses_stream_state_increment",
+      "qualification_status": "native42_build_and_stream_state_raw_abi_passed_required_consumers_pending"
     }
   ],
   "superseded_shared_symbol_protocols": [
@@ -1044,7 +1067,7 @@
   },
   "count_is_not_a_production_coverage_claim": true,
   "current_build_or_runtime_executed": true,
-  "current_build_module_count": 41,
+  "current_build_module_count": 42,
   "modules_added_after_audited_union": [
     "output_lines",
     "output_item_budget",
@@ -1057,9 +1080,10 @@
     "assistant_text",
     "stream_text_helpers",
     "output_text_helpers",
-    "responses_dispatch"
+    "responses_dispatch",
+    "responses_stream_state"
   ],
-  "current_build_or_runtime_scope": "Source 918b8065094a87d18cab06ebe080d551caa8ed96 adds response event and failure-code decisions to the ordinary opt-in SSE/WebSocket call path. The complete native41 build, 14,373 new raw ABI calls and nine existing raw suites passed. Ordinary API, strict Clippy, installed CLI and complete workflow qualification remain pending. HTTP/TLS, serde, asynchronous I/O and payload ownership remain Rust.",
+  "current_build_or_runtime_scope": "Under hia-native, ordinary Responses SSE polling/frame/send transitions, last-error replacement and EOF/error/completion termination decisions are HIA-owned. Rust retains HTTP/TLS, JSON/serde, async polling and timers, channel effects, opaque payload ownership, metadata extraction/deduplication and diagnostics. WebSocket uses the previously integrated responses_dispatch classifier; its transport lifecycle is not migrated by this module. Fresh full-native42 build, 8,692 state ABI calls, nine existing raw suites and response-dispatch raw ABI passed. Complete native42 API, strict lint, receipt, original-owner, workflow and installed-consumer qualification remains pending; prior source qualifications are not transferred.",
   "previous_inline_450f_source_record": {
     "source_revision": "450f22e370ce8db88a53ca6bbbae55262cbdab6e",
     "metadata_git_blobs": {
@@ -1079,6 +1103,34 @@
     "source_tree": "993ef88598e840e1a230e0c527e05c6a84ea0586",
     "raw_abi_report_sha256": "4a0364d65ed17deed32623b29578e85f246f417bc734406ff8514760719b3ee3",
     "qualification_report": "hia/migration.json#responses_dispatch_increment",
+    "historical_qualification_transferred": false
+  },
+  "current_borrowed_module_count": 40,
+  "current_scalar_module_count": 2,
+  "current_build_owner_count": 9,
+  "current_installed_required_symbol_count": 36,
+  "responses_stream_state_increment": {
+    "implementation_parent_revision": "de408a285f86d02bfcf3270ee92636c3526c4598",
+    "source_publication_status": "pending_new_implementation_commit",
+    "content_bindings": {
+      "hia/responses_stream_state.hepta": {
+        "bytes": 15206,
+        "sha256": "ad2d23f86faef4825091ba7e1fb9dff09d8ab4c63ee3939c7fd53ff8e740a9a3",
+        "git_blob": "32a57e8a6e8da71925a1bc7313dd5c8016039b8c"
+      },
+      "hia/responses_stream_state.buffer_contract.json": {
+        "bytes": 7320,
+        "sha256": "603ed97924aa7bf5b46b7a84395bf3a3b05017ce9cdeedba463d9658d98093ba",
+        "git_blob": "535f8859423ca03e6c2626e14981c35793d881f2"
+      },
+      "hia/tests/test_responses_stream_state_abi.py": {
+        "bytes": 17718,
+        "sha256": "c74f6972dd5175957d5434bffb5e177c12e6535fefbdc18945c8a3545acc5acb",
+        "git_blob": "6b7cd20064be562fda5eb41377251996ca5443c8"
+      }
+    },
+    "raw_abi_report_sha256": "b44ad4e7ee697c4aa15e4f237eab5c3664bdca2333b55a72c0405bfe4035915c",
+    "qualification_report": "hia/verification.json#responses_stream_state_increment",
     "historical_qualification_transferred": false
   }
 }

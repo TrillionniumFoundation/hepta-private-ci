@@ -12,7 +12,7 @@ use codex_protocol::models::ResponseItem;
 use codex_protocol::protocol::ModelVerification;
 use codex_protocol::protocol::TokenUsage;
 use codex_protocol::protocol::TurnModerationMetadataEvent;
-use eventsource_stream::Eventsource;
+#[cfg(test)]
 use futures::StreamExt;
 use serde::Deserialize;
 use serde_json::Value;
@@ -20,8 +20,6 @@ use std::sync::Arc;
 use std::sync::OnceLock;
 use std::time::Duration;
 use tokio::sync::mpsc;
-use tokio::time::Instant;
-use tokio::time::timeout;
 use tracing::debug;
 use tracing::trace;
 
@@ -601,6 +599,14 @@ pub async fn process_sse(
     .await;
 }
 
+#[path = "hia_stream_state.rs"]
+mod hia_stream_state;
+#[path = "responses_stream_state.rs"]
+mod stream_state;
+#[cfg(test)]
+#[path = "responses_stream_state_tests.rs"]
+mod stream_state_tests;
+
 async fn process_sse_with_treatment(
     stream: ByteStream,
     tx_event: mpsc::Sender<Result<ResponseEvent, ApiError>>,
@@ -609,123 +615,15 @@ async fn process_sse_with_treatment(
     safety_buffering_treatment: SafetyBufferingTreatment,
     redact_provider_diagnostics: bool,
 ) {
-    let mut stream = stream.eventsource();
-    let mut response_error: Option<ApiError> = None;
-    let mut last_server_model: Option<String> = None;
-
-    loop {
-        let start = Instant::now();
-        let response = timeout(idle_timeout, stream.next()).await;
-        if let Some(t) = telemetry.as_ref() {
-            t.on_sse_poll(&response, start.elapsed());
-        }
-        let sse = match response {
-            Ok(Some(Ok(sse))) => sse,
-            Ok(Some(Err(e))) => {
-                let message = if redact_provider_diagnostics {
-                    debug!("redacted provider SSE transport error");
-                    "provider SSE transport error".to_string()
-                } else {
-                    debug!("SSE Error: {e:#}");
-                    e.to_string()
-                };
-                let _ = tx_event.send(Err(ApiError::Stream(message))).await;
-                return;
-            }
-            Ok(None) => {
-                let error = response_error.unwrap_or(ApiError::Stream(
-                    "stream closed before response.completed".into(),
-                ));
-                let _ = tx_event.send(Err(error)).await;
-                return;
-            }
-            Err(_) => {
-                let _ = tx_event
-                    .send(Err(ApiError::Stream("idle timeout waiting for SSE".into())))
-                    .await;
-                return;
-            }
-        };
-
-        if redact_provider_diagnostics {
-            trace!("redacted provider SSE event received");
-        } else {
-            trace!("SSE event: {}", &sse.data);
-        }
-
-        let event: ResponsesStreamEvent = match serde_json::from_str(&sse.data) {
-            Ok(event) => event,
-            Err(e) => {
-                if redact_provider_diagnostics {
-                    debug!("failed to parse redacted provider SSE event");
-                } else {
-                    debug!(
-                        error_category = ?e.classify(),
-                        error_line = e.line(),
-                        error_column = e.column(),
-                        payload_bytes = sse.data.len(),
-                        "Failed to parse SSE event"
-                    );
-                }
-                continue;
-            }
-        };
-        let model_verifications = event.model_verifications();
-        let turn_moderation_metadata = event.turn_moderation_metadata();
-        let safety_buffering = event.safety_buffering(&safety_buffering_treatment);
-
-        if let Some(model) = event.response_model()
-            && last_server_model.as_deref() != Some(model.as_str())
-        {
-            if tx_event
-                .send(Ok(ResponseEvent::ServerModel(model.clone())))
-                .await
-                .is_err()
-            {
-                return;
-            }
-            last_server_model = Some(model);
-        }
-        if let Some(verifications) = model_verifications
-            && tx_event
-                .send(Ok(ResponseEvent::ModelVerifications(verifications)))
-                .await
-                .is_err()
-        {
-            return;
-        }
-        if let Some(metadata) = turn_moderation_metadata
-            && tx_event
-                .send(Ok(ResponseEvent::TurnModerationMetadata(metadata)))
-                .await
-                .is_err()
-        {
-            return;
-        }
-        if let Some(buffering) = safety_buffering
-            && tx_event
-                .send(Ok(ResponseEvent::SafetyBuffering(buffering)))
-                .await
-                .is_err()
-        {
-            return;
-        }
-
-        match process_responses_event_with_diagnostics(event, redact_provider_diagnostics) {
-            Ok(Some(event)) => {
-                let is_completed = matches!(event, ResponseEvent::Completed { .. });
-                if tx_event.send(Ok(event)).await.is_err() {
-                    return;
-                }
-                if is_completed {
-                    return;
-                }
-            }
-            Ok(None) => {}
-            Err(error) => {
-                response_error = Some(error.into_api_error());
-            }
-        };
+    if let Err(error) = stream_state::run(
+        stream,
+        &tx_event,
+        idle_timeout,
+        telemetry,
+        safety_buffering_treatment,
+        redact_provider_diagnostics,
+    ).await {
+        let _ = tx_event.send(Err(error)).await;
     }
 }
 
