@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.operator.native-continuation.qualification.v1",
+  "scope": "same-user two real Memory databases, one original Artifact owner; native local synthetic provider",
+  "status": "targeted-cargo-test-passed-bazel-lock-gate-pending",
+  "qualified_run": {
+    "attempt": 3,
+    "nextest_run_id": "bbb7b4c3-7a3b-45f9-bc72-212dffc087ef",
+    "tests_passed": 1,
+    "tests_failed": 0,
+    "nextest_seconds": 54.658,
+    "whole_runner_elapsed_ns": "62961732500",
+    "tested_codex_rs_tree": "05fb8d01646855b4a751bedff890356fbac1ddc3",
+    "formatted_codex_rs_tree": "c4045304fa2a176625226f296f7a2b0e88e32334",
+    "operator_binary_sha256": "cf187226f2edd977c0edf8fbe6ec3e94670bc6be1696c390a1557de2a94be56b",
+    "codex_driver_binary_sha256": "9212a7aed168dcf097314f1782c1f6a71605361290c5c1009dd211d2e88a8b91",
+    "codex_driver_is_prior_qualified_build": true,
+    "entire_upstream_tree_tested": false,
+    "post_style_test_rerun": false
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "nextest_run_id": "abce401a-708c-4d40-aab3-345fca079a20",
+      "status": "failed",
+      "synthetic_native_observations": 12,
+      "authorized_fits": 2,
+      "actual_artifact_publications": 2,
+      "gen3_candidate_created": true,
+      "gen3_published": false,
+      "reason": "Publication preview correctly refused SourceUseDenied: proposed Replay budget 8MiB differed from original bound 4MiB.",
+      "source_tree": "278548abb7bee574e36dfa9cebcea4fb12636902"
+    },
+    {
+      "attempt": 2,
+      "nextest_run_id": "7834fddc-3629-4339-9895-5c2dc5acc149",
+      "status": "failed-test-expectation",
+      "synthetic_native_observations": 12,
+      "authorized_fits": 2,
+      "actual_artifact_publications": 3,
+      "gen3_candidate_created": true,
+      "gen3_published": true,
+      "gen3_independent_cold_successes": 3,
+      "reason": "Actual missing-ACK refusal was Artifact RecoveryRequired at original-parent CURRENT; expected later ACK-specific text was wrong.",
+      "source_tree": "c9cf6528c895f68607fd2be4804fa8e66a6f748f"
+    },
+    {
+      "attempt": 3,
+      "status": "passed",
+      "synthetic_native_observations": 12,
+      "authorized_fits": 2,
+      "actual_artifact_publications": 3,
+      "gen3_candidate_created": true,
+      "gen3_published": true,
+      "gen3_independent_cold_successes": 4
+    }
+  ],
+  "total": {
+    "synthetic_native_observations": 36,
+    "authorized_fits": 6,
+    "actual_artifact_publications": 8,
+    "real_user_traces": 0,
+    "external_teacher_provider_calls": 0,
+    "qualified_full_runs": 1
+  },
+  "actual_gen3": {
+    "payload_sha256": "8b4ae8987b2a417f069656cb53db11c92d6e3c9715931bbebc4a9abd8c39fd34",
+    "binding_sha256": "1bcd4b4bae4f70b09f52ed472189665a8119b75e53785f99312d4b8b00e39aaa",
+    "publication_record_sha256": "1ec5d5a2a4af8269812e4ed3cdd9e8c58c084a6c09f065d991ded5b2988d6e98",
+    "current_registry_head": "7c82a36473d7af3748997fa36808545176befad4392220684b69c501d44ddf6f",
+    "actual_owner_payload_equals_candidate_bytes": true,
+    "cell_id": "cell-continued-first",
+    "generation": 3
+  },
+  "authorization": {
+    "authenticated_agents": 1,
+    "memory_databases": 2,
+    "artifact_owners": 1,
+    "producer_from_original_authority_and_strict_journal": true,
+    "fresh_model_update_for_second_batch": true,
+    "source_purposes_distinct": true,
+    "original_replay_budget_preserved": true,
+    "original_replay_grants_extended": false,
+    "original_model_update_reused": false,
+    "original_writer_lease_extended": false,
+    "historical_publication_resigned": false,
+    "cold_requires_signing_key": false,
+    "full_process_cold_recovery": true,
+    "old_published_handle_retained": false
+  },
+  "negative_controls": {
+    "unknown_caller_producer_rejected": true,
+    "stale_current_pin_refused": true,
+    "missing_old_memory_floor_refused": true,
+    "missing_new_memory_floor_refused": true,
+    "missing_artifact_floor_refused": true,
+    "missing_gen3_ack_refused_without_recreation": true,
+    "clean_lineage_ancestor_withdrawal_refused": true,
+    "source_revocations_sequenced_after_ancestor_withdrawal": true,
+    "fresh_source_revocation_isolated_clean_lineage": false,
+    "old_source_revocation_isolated_clean_lineage": false,
+    "actual_fresh_source_policy_refusal_observed": true,
+    "actual_original_source_policy_refusal_observed": true
+  },
+  "fixture_final_state": {
+    "ancestor_withdrawn": true,
+    "fresh_source_revoked": true,
+    "original_source_revoked": true,
+    "retained_artifacts_are_historical_evidence_only": true
+  },
+  "retention": {
+    "frozen_original_retention_inputs": 1,
+    "second_batch_training_inputs": 5,
+    "second_batch_frozen_retention_inputs": 1,
+    "retention_input_reused_from_first_batch": true,
+    "all_old_capabilities_tested": false
+  },
+  "gates": {
+    "just_test": true,
+    "just_fix": true,
+    "just_fmt": true,
+    "bazel_lock_update": "pending",
+    "full_repository_test": false
+  },
+  "claims": {
+    "candidate_adopted": false,
+    "independent_usefulness": false,
+    "cross_user_transfer": false,
+    "proof_of_useful_work": false,
+    "chain_settlement": false,
+    "neural_circuit_growth": false,
+    "foundation_model": false,
+    "unbounded_generation_continuation": false,
+    "long_lived_parent_use_authorization": false,
+    "evaluation_purpose_authorization": false,
+    "all_blockers_closed": false
+  }
+}
