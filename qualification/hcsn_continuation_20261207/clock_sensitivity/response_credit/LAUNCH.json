@@ -1,0 +1,36 @@
+{
+  "source_commit": "e80d5b594768a7789b8832b0974cdbb534affa14",
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-c",
+        "import hashlib,json,os,shutil,subprocess,sys,time\nfrom datetime import datetime,timezone\nfrom pathlib import Path\npayload=json.load(sys.stdin);base=Path('/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2')\nrun=base/'response_credit_v1';assert not run.exists();run.mkdir()\nbegan=time.perf_counter();source=run/'source';shutil.copytree(base/'response_alignment_v1_retry/source',source)\nfor name,text in payload['files'].items():\n p=source/name;assert not p.exists();p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text)\n assert hashlib.sha256(p.read_bytes()).hexdigest()==payload['sha256'][name]\npayload.pop('files');payload['created_at_utc']=datetime.now(timezone.utc).isoformat();payload['source_copy_seconds']=time.perf_counter()-began\n(run/'SOURCE.json').write_text(json.dumps(payload,indent=2)+'\\n')\nenv=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1')\ncommand=['/usr/bin/python3','qualification/hcsn_continuation_20261207/clock_sensitivity/response_credit/probe.py',\n '--output',str(run/'results'),'--trained',str(base/'response_alignment_v1_retry/training'),\n '--diagnostic',str(base/'state_learning_v1/diagnostic'),'--previous',str(base/'dynamic_development_v1/results')]\nstarted=time.perf_counter()\nwith (run/'stage0.stdout').open('w') as out,(run/'stage0.stderr').open('w') as err:\n result=subprocess.run(command,cwd=source,env=env,stdout=out,stderr=err,timeout=120)\nrecord={'exit_code':result.returncode,'seconds':time.perf_counter()-started,'command':command}\n(run/'stage0.json').write_text(json.dumps(record,indent=2)+'\\n');print(json.dumps(record),flush=True)\nif result.returncode:\n print((run/'stage0.stderr').read_text(),file=sys.stderr,flush=True);raise SystemExit(result.returncode)\nprint((run/'stage0.stdout').read_text(),flush=True)\n"
+      ],
+      "created_unix_ms": 1796662059440,
+      "cwd": null,
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2516761b0-e37d-18f75",
+      "idempotency_key": "hepta-ca1a-clock-response-credit-v1-20261207",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2516761b0-e37d-18f75",
+      "request_digest": "8a6eaa38a6b748fc379d59e5b4e6b46d948181e61e2a51398d274e027c993183",
+      "request_fingerprint": 9975097384964147000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2516761b0-e37d-18f75"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2516761b0-e37d-18f75"
+    },
+    "local_record_pending": false,
+    "reused": false
+  }
+}
