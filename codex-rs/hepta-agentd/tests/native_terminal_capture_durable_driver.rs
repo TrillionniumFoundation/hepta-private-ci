@@ -65,7 +65,8 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
             Some(&learning),
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("first durable driver/capture call failed: {error}"))?;
     assert!(result.output.succeeded());
     let NativeDurableCaptureV1::KnownCommit {
         attempt_id,
@@ -168,8 +169,24 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
     );
     let persisted = tokio::time::timeout(Duration::from_secs(10), endpoint.saved.notified());
     let (result, persisted) = tokio::join!(call, persisted);
-    persisted?;
-    let result = result?;
+    persisted.map_err(|error| {
+        let driver_status = match &result {
+            Ok(result) => format!(
+                "physical_succeeded={}, capture={}",
+                result.output.succeeded(),
+                response::capture_reason(&result.capture)
+            ),
+            Err(error) => format!("driver error: {error}"),
+        };
+        format!(
+            "second Observer did not persist within its original 10s limit: {error}; {driver_status}; submits={}; queries={}; observer_calls={}",
+            endpoint.submits.load(Ordering::SeqCst),
+            endpoint.queries.load(Ordering::SeqCst),
+            observer.calls.load(Ordering::SeqCst)
+        )
+    })?;
+    let result =
+        result.map_err(|error| format!("second durable driver/capture call failed: {error}"))?;
     assert!(result.output.succeeded());
     assert!(matches!(
         result.capture,
@@ -236,7 +253,8 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
             Some(&learning),
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("repeated durable driver/capture call failed: {error}"))?;
     assert_eq!(repeated.output, result.output);
     assert!(matches!(
         repeated.capture,

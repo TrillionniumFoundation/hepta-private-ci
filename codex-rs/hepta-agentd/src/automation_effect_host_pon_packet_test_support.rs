@@ -67,13 +67,26 @@ pub(in crate::automation_effect_host) struct PacketFixture {
     pub prepared: TaskFlowRun,
 }
 
+/// Configured native fixture and owner state before a TaskFlow lease exists.
+/// Start the control harness here before arming a short real lease.
+pub(in crate::automation_effect_host) struct PacketFixtureSetup {
+    pub base: Fixture,
+    pub local: LocalHost,
+    root: PathBuf,
+    packet: crate::AutomationPonPacketV1,
+    bytes: Vec<u8>,
+    intent: AuthorizedEffectIntent,
+}
+
 impl PacketFixture {
     pub async fn new() -> anyhow::Result<Self> {
-        Self::with_remaining_lease(/*remaining_lease_ms*/ 60_000).await
+        Self::setup()
+            .await?
+            .prepare(/*remaining_lease_ms*/ 60_000)
+            .await
     }
 
-    pub async fn with_remaining_lease(remaining_lease_ms: u64) -> anyhow::Result<Self> {
-        anyhow::ensure!((1..=60_000).contains(&remaining_lease_ms));
+    pub async fn setup() -> anyhow::Result<PacketFixtureSetup> {
         let base = Fixture::new().await?;
         let native = tempfile::tempdir()?;
         let root = native.path().canonicalize()?;
@@ -111,22 +124,8 @@ impl PacketFixture {
         let bytes = vec![0xa5; 49_733];
         let mut intent = effect_intent(&scope);
         intent.payload_digest = Sha256Digest::for_bytes(&bytes);
-        let now = now_ms()?;
-        // The existing owner helper claims a real 60s lease. Backdate its
-        // initial history only for the expiry regression; the stored expiry
-        // still advances across actual wall time while the last gate is held.
-        let prepare_at = now
-            .checked_sub(60_000 - remaining_lease_ms)
-            .context("fixture lease history")?;
-        prepare_effect(&base, prepare_at, &intent).await?;
-        let prepared = base
-            .store
-            .taskflow_run(&intent.run_id)
-            .await?
-            .context("prepared run")?;
         let local =
             configured_host_with_packet_root(&base, &scope, adapter, Some(native), Some(&root))?;
-        let grant = signed_final_use(&intent, now, &local.final_use_signer)?;
         let packet = crate::AutomationPonPacketV1 {
             relative_path: "accept.packet".to_string(),
             byte_length: bytes.len() as u64,
@@ -137,15 +136,13 @@ impl PacketFixture {
             root.join(&packet.relative_path),
             fs::Permissions::from_mode(0o600),
         )?;
-        Ok(Self {
+        Ok(PacketFixtureSetup {
             base,
             local,
             root,
             packet,
             bytes,
             intent,
-            grant,
-            prepared,
         })
     }
 
@@ -209,6 +206,37 @@ impl PacketFixture {
                 .to_bytes()));
         fs::write(&self.local.config_file, serde_json::to_vec(&value)?)?;
         Ok(())
+    }
+}
+
+impl PacketFixtureSetup {
+    pub async fn prepare(self, remaining_lease_ms: u64) -> anyhow::Result<PacketFixture> {
+        anyhow::ensure!((1..=60_000).contains(&remaining_lease_ms));
+        let now = now_ms()?;
+        // Host preparation is complete; handoff tests also start control first.
+        // The normal owner API creates the new run and its real lease here;
+        // no stored row is rewritten.
+        let prepare_at = now
+            .checked_sub(60_000 - remaining_lease_ms)
+            .context("fixture lease history")?;
+        prepare_effect(&self.base, prepare_at, &self.intent).await?;
+        let prepared = self
+            .base
+            .store
+            .taskflow_run(&self.intent.run_id)
+            .await?
+            .context("prepared run")?;
+        let grant = signed_final_use(&self.intent, now, &self.local.final_use_signer)?;
+        Ok(PacketFixture {
+            base: self.base,
+            local: self.local,
+            root: self.root,
+            packet: self.packet,
+            bytes: self.bytes,
+            intent: self.intent,
+            grant,
+            prepared,
+        })
     }
 }
 
