@@ -191,3 +191,26 @@ pub struct CellHeadSourceAuthorityOutcomeV1<T> {
 #[path = "cognitive_current_cut_aggregate_entry.rs"]
 mod entry;
 pub use entry::with_current_cell_head_source_authority_v1;
+
+#[path = "cognitive_current_cut_aggregate_preparation.rs"]
+mod preparation;
+pub use preparation::CellHeadSourceAuthorityPreparationEntryV1;
+pub use preparation::CellHeadSourceAuthorityPreparationLeaseV1;
+pub use preparation::CellHeadSourceAuthorityPreparationOwnerV1;
+pub use preparation::cell_head_source_authority_preparation_bindings_v1;
+pub use preparation::with_current_cell_head_source_authority_preparation_v1;
+
+pub use preparation::CellHeadSourceAuthorityParentReplayEntryV1;
+pub use preparation::CellHeadSourceAuthorityPreparationReplayEntryV1;
+pub use preparation::CellHeadSourceAuthorityReplayOutcomeV1;
+pub use preparation::with_current_cell_head_source_authority_parent_replay_v1;
+pub use preparation::with_current_cell_head_source_authority_preparation_replay_v1;
+
+#[path = "cognitive_current_cut_three_source.rs"]
+mod three;
+pub use three::CellHeadThreeSourceAuthorityEntryV1;
+pub use three::CellHeadThreeSourceAuthorityLeaseV1;
+pub use three::CellHeadThreeSourceAuthorityOutcomeV1;
+pub use three::CellHeadThreeSourceAuthorityOwnerV1;
+pub use three::cell_head_three_source_authority_use_bindings_v1;
+pub use three::with_current_cell_head_three_source_authority_v1;
