@@ -31,7 +31,7 @@ def fixtures(root):
                     dict(
                         schema="hepta.software-feature.v1",
                         task_id=f"{split}-{task}-{i}",
-                        source_group=f"fixture-{split}-{task}",
+                        source_group=f"fixture-{split}-{task}-{i // 2}",
                         split=split,
                         context=task,
                         encoder_identity=identity,
@@ -111,6 +111,24 @@ class RealSoftwareRunnerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "confirmation"):
                 run(root / "train.jsonl", path, root / "protocol.json", root / "out")
             self.assertFalse((root / "out/RESULT.json").exists())
+
+    def test_joint_optimizer_and_train_only_ridge_restore_end_to_end(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fixtures(root)
+            original = Path(__file__).parents[1] / "qualification/cell-retention-closure-20261207/SOFTWARE_DEVELOPMENT_PROTOCOL_v2.json"
+            protocol = json.loads(original.read_text())
+            protocol.update(purpose="Synthetic contract fixture only", source_archive_sha256="1" * 64,
+                            common_phase_dense_mac_limit=1000000, max_accepted_updates_per_proposal=8)
+            protocol["dual_ridge_reference"]["relative_lambdas"] = [0.01, 1.0]
+            (root / "protocol.json").write_text(json.dumps(protocol))
+            result = run(root / "train.jsonl", root / "development.jsonl", root / "protocol.json", root / "out")
+            self.assertTrue(all(result["ordinary_selector_exact_reexecution"].values()))
+            ridge = result["ordinary_dual_ridge"]
+            self.assertTrue(ridge["next_use"]["fresh_predictions_equal"])
+            self.assertTrue(all(row["state_readback_equal"] and row["old_functions_equal"] for row in ridge["phases"]))
+            self.assertTrue(all(row["dense_mac"] <= row["dense_mac_limit"] for row in ridge["phases"]))
+            self.assertEqual(ridge["forgetting"], {t: 0.0 for t in ("numeric", "sequence", "text")})
 
 
 if __name__ == "__main__":

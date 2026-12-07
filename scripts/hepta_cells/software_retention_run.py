@@ -228,7 +228,7 @@ def run_arm(arm, training, development, identity, width, protocol, root, plan):
             checkpoint_sha256=pin,
             plan_sha256=plan,
             model_digest=model.digest,
-            identity=f"software-development-v1-{arm}",
+            identity=f"software-development-{protocol['schema'].rsplit('.', 1)[-1]}-{arm}",
         )
         next_use = qualify_next_use(
             root, model, specification, {t: development[t][0][:4] for t in CONTEXTS}
@@ -349,11 +349,18 @@ def run(train_path, development_path, protocol_path, output):
     }
     controls = retrieval_controls(training, validation)
     write_json(root / "CONTROLS.json", controls)
+    ridge = None
+    if protocol["schema"] == "hepta.software-retention-development-protocol.v2":
+        from .software_ridge_run import run_ridge_reference
+
+        ridge = run_ridge_reference(train, development, protocol, root / "ordinary_dual_ridge", plan)
     result = dict(
         schema="hepta.real-software-retention-development.v1",
         status="completed_development_only",
         plan_sha256=plan,
+        protocol_schema=protocol["schema"],
         arms=arms,
+        ordinary_dual_ridge=ridge,
         ordinary_selector_exact_reexecution=equality,
         confirmation_opened=False,
         efficacy_accepted=False,
