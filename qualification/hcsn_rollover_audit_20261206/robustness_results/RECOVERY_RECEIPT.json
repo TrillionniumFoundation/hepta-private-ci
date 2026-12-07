@@ -1,0 +1,25 @@
+{
+  "status": "fit_recovered_and_frozen",
+  "original_lost_fit_seconds": 60.536995014997956,
+  "recovered_fit_seconds": 55.43000539000059,
+  "recovery_host": "primary_executor_cpu",
+  "recovered_fit_changed_model_or_selection": false,
+  "fresh_evaluation_generated": false,
+  "source_byte_contract": "exact SHA256 checked; original frozen hidden NPZ restored byte for byte",
+  "remote_attempts": [
+    {
+      "host": "desktop",
+      "job_id": "1a24e04d927-e37d-157a4",
+      "state": "failed_source_hash_gate_before_dependency_install",
+      "cause": "cached inherited dependency text omitted one final newline; exact bytes later recovered"
+    },
+    {
+      "host": "desktop",
+      "job_id": "1a24e07d653-e37d-157f1",
+      "state": "launch_unknown",
+      "experiment_dispatched": false,
+      "note": "Only environment setup was requested. No fit or evaluation command was submitted to this remote job. Its outcome was not assumed and it was not replayed under a different key."
+    }
+  ],
+  "note": "The initial recovery plan considered the desktop worker; actual retained fit used the restored primary executor. All original attribution results were already preserved."
+}
