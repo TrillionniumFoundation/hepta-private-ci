@@ -35,6 +35,8 @@ pub use consumer::SharedReplayConsumerEntryV1;
 pub use consumer::SharedReplayConsumerOutcomeV1;
 pub use consumer::SharedReplayOwnerV1;
 pub use consumer::SharedReplaySourceEvidenceV1;
+#[cfg(unix)]
+pub use consumer::with_shared_replay_pair_v1;
 pub use consumer::with_shared_replay_sources_v1;
 
 #[derive(Clone, Debug, Eq, PartialEq)]

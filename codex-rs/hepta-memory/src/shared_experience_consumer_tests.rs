@@ -593,3 +593,7 @@ async fn cancellation_while_waiting_for_later_owner_releases_acquired_transactio
     .unwrap();
     assert_eq!(calls.load(Ordering::SeqCst), 0);
 }
+
+#[cfg(unix)]
+#[path = "shared_experience_consumer_pair_tests.rs"]
+mod paired;

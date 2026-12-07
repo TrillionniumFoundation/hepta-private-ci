@@ -56,6 +56,12 @@ pub use authority::HostMemoryRecoveryScopeV1;
 pub use authority::RegistryMemoryAuthorityV1;
 pub use authority::host_memory_recovery_binding_v1;
 
+#[path = "cognitive_current_cut_pair.rs"]
+mod paired;
+pub use paired::CellHeadCurrentReplayPairOutcomeV1;
+pub use paired::CellHeadCurrentReplayRequestV1;
+pub use paired::with_current_cell_head_replay_pair_v1;
+
 const PROFILE: &str = "hepta.host.memory-exact-current-cut.v1";
 type Result<T> = std::result::Result<T, HostCurrentCutMemoryErrorV1>;
 use HostCurrentCutMemoryErrorV1 as E;
