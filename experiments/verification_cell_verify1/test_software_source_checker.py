@@ -8,7 +8,7 @@ import tarfile
 import tempfile
 import unittest
 
-from .model_protocol import canonical, file_sha
+from .model_protocol import canonical, digest, file_sha
 from .software_mixed_cases import mixed_cases
 from .software_source_checker import cost_protocol, run_cost_study, write_new
 from .software_source_checker_audit import audit_cost_study
@@ -84,6 +84,23 @@ class SourceCheckerTests(unittest.TestCase):
         self.assertEqual(audit["measurement_status"], "HOLD")
         self.assertFalse(audit["audit_gates"]["missing_targets_remain_null"])
         self.assertFalse(audit["audit_gates"]["full_pair_rosters"])
+
+    def test_failed_serialization_preserves_spent_attempt_without_inventing_feedback(self):
+        roster = copy.deepcopy(self.roster[:1])
+        for index, case in enumerate(roster[0]["cases"]):
+            case["public"]["source"] = f"def solve(x):\n    return {{x+{index}}}\n"
+            case["task_id"] = digest(case["public"])
+        output = self.root/"serialization_failure"
+        result = run_cost_study(roster, self.checkpoint, output, self.protocol, file_sha(self.protocol))
+        self.assertEqual(result["status"], "FAILED")
+        audit = json.loads((output/"AUDIT.json").read_text())
+        self.assertEqual(audit["measurement_status"], "HOLD")
+        self.assertEqual(audit["program_check_attempts"], 1)
+        self.assertEqual(audit["returned_program_outcomes"], 1)
+        self.assertIsNone(audit["actual_program_calls"])
+        self.assertFalse(audit["comparisons"]["identity"]["complete_paired_comparison"])
+        failed = json.loads((output/"identity-0-sha/RESULT.json").read_text())
+        self.assertEqual(failed["pairs"][0]["targets"], [None, None])
 
 
 if __name__ == "__main__":

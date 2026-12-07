@@ -48,13 +48,18 @@ def audit_cost_study(directory, checkpoint, output_name="AUDIT.json"):
         and all(sum(item["source_group"] == group for item in roster) == 3 for group in groups)
         and all(group.rsplit("/", 1)[-1] in ("0", "1") for group in groups))
     summaries, observed_values, pids, group_costs = [], {}, [], {}
-    total_calls = 0
+    total_attempts, returned_outcomes, incomplete_blocks = 0, 0, []
     for position, process in enumerate(execution["blocks"]):
         block = process["block"]
         gates["all_eight_blocks"] &= position < len(protocol["blocks"]) and block == protocol["blocks"][position]
         path = root/block["id"]
         if not (path/"RESULT.json").is_file():
             gates["complete_execution"] = False
+            attempts, operations = rows(path/"attempts.jsonl"), rows(path/"operations.jsonl")
+            total_attempts += len(attempts)
+            returned_outcomes += sum("outcome" in row for row in operations)
+            incomplete_blocks.append(dict(block=block, observed_attempts=len(attempts),
+                returned_outcomes=sum("outcome" in row for row in operations), worker_result_present=False))
             continue
         worker = json.loads((path/"RESULT.json").read_text())
         original_process = json.loads((root/(block["id"]+"-process.json")).read_text())
@@ -68,6 +73,11 @@ def audit_cost_study(directory, checkpoint, output_name="AUDIT.json"):
         pids.append(worker["plan"]["pid"])
         decisions, pairs = rows(path/"decisions.jsonl"), rows(path/"pairs.jsonl")
         attempts, operations = rows(path/"attempts.jsonl"), rows(path/"operations.jsonl")
+        total_attempts += len(attempts)
+        returned_outcomes += sum("outcome" in row for row in operations)
+        if worker["status"] != "COMPLETED":
+            incomplete_blocks.append(dict(block=block, observed_attempts=len(attempts),
+                returned_outcomes=sum("outcome" in row for row in operations), worker_result_present=True))
         decision_map = {row["pair_id"]: row for row in decisions}
         operation_map = {row["operation_id"]: row for row in operations}
         expected_ids = [item["pair_id"] for item in (list(reversed(roster)) if block["reverse_roster"] else roster)]
@@ -122,8 +132,8 @@ def audit_cost_study(directory, checkpoint, output_name="AUDIT.json"):
             false_proposed += not fallback and targets[order[0]] is True
             key = (block["comparison"], item["source_group"], strategy)
             group_costs[key] = group_costs.get(key, 0)+len(indices)
-        total_calls += calls
         summaries.append(dict(block=block, calls=calls, successful_pairs=success, exhausted_pairs=exhausted,
+            program_check_attempts=len(attempts), returned_program_outcomes=sum("outcome" in row for row in operations),
             proposals=proposed, false_proposals=false_proposed, fresh_process_wall_ns=process["process"]["fresh_process_wall_ns"],
             full_child_cpu_ns=process["process"]["child_cpu_ns"], cold_restore=worker.get("cold_restore"),
             resident_pair_wall_ns=sum(row["resident_cost"]["wall_ns"] for row in pairs),
@@ -131,13 +141,13 @@ def audit_cost_study(directory, checkpoint, output_name="AUDIT.json"):
         gates["costs_complete"] &= (len(worker.get("pair_recording_costs", [])) == len(roster)
             and all(process["process"][key] >= 0 for key in ("fresh_process_wall_ns", "child_cpu_ns")))
     gates["unique_fresh_processes"] = len(set(pids)) == len(pids) == 8
-    gates["bounded_actual_calls"] = total_calls <= 1152
+    gates["bounded_actual_calls"] = total_attempts <= 1152
     comparisons = {}
     for comparison in ("identity", "alpha"):
         selected = [row for row in summaries if row["block"]["comparison"] == comparison]
         by_strategy = {strategy: [row for row in selected if row["block"]["strategy"] == strategy]
                        for strategy in ("sha", comparison)}
-        complete = len(selected) == 4 and all(len(values) == 2 for values in by_strategy.values())
+        complete = gates["complete_execution"] and len(selected) == 4 and all(len(values) == 2 for values in by_strategy.values())
         comparisons[comparison] = dict(complete_paired_comparison=complete,
             paired_group_mean_call_differences=[dict(source_group=group,
                 candidate_minus_sha=(group_costs.get((comparison, group, comparison), 0)-group_costs.get((comparison, group, "sha"), 0))/2 if complete else None)
@@ -148,7 +158,9 @@ def audit_cost_study(directory, checkpoint, output_name="AUDIT.json"):
     result = dict(schema="hepta.source-memory-checker-cost-audit.v1",
         measurement_status="MEASUREMENTS_PASS" if all(gates.values()) and shape else "HOLD",
         audit_gates=gates, registered_size_gate=shape, blocks=summaries, comparisons=comparisons,
-        distinct_source_groups=len(groups), source_pairs=len(roster), actual_program_calls=total_calls,
+        distinct_source_groups=len(groups), source_pairs=len(roster),
+        actual_program_calls=total_attempts if gates["complete_execution"] and gates["complete_attempts"] else None,
+        program_check_attempts=total_attempts, returned_program_outcomes=returned_outcomes, incomplete_blocks=incomplete_blocks,
         audit_only_program_calls=0, new_model_forwards=0, new_fits=0, independent_samples_added_by_timing=0,
         source_membership_scope="exact parent-provided roster and first-two-group shape; parent confirmation audit binds its generator",
         policy_phase_wall_ns=execution["policy_phase_wall_ns"], historical_fit_cost_included=False,
