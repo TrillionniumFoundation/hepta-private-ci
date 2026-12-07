@@ -1,0 +1,266 @@
+#!/usr/bin/python3
+"""Observe isolated native roles before starting the unchanged image deadline."""
+
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+import sys
+import time
+import urllib.request
+
+from build import BRANCH, REPOSITORY, WORKFLOW
+from common import json_write, require
+from publish_image import NoRedirect
+
+ROLE_NAMES = {
+    "build": "Native new baseline image",
+    "publish": "Publish exact new baseline privately",
+    "consume": "Verify separate package reader",
+}
+WAIT_STEPS = {
+    "publish": "Wait for this architecture's successful native build",
+    "consume": "Wait for this architecture's successful publication",
+}
+JOB_SECONDS = 21 * 60
+IMAGE_SECONDS = 1200
+
+
+def identity(environment):
+    require(
+        environment.get("GITHUB_ACTIONS") == "true"
+        and environment.get("GITHUB_REPOSITORY") == REPOSITORY
+        and environment.get("GITHUB_REF") == BRANCH
+        and environment.get("GITHUB_WORKFLOW_REF")
+        == REPOSITORY + "/" + WORKFLOW + "@" + BRANCH,
+        "coordination requires the exact reviewed workflow",
+    )
+    for name in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"):
+        value = environment[name]
+        require(
+            value.isascii() and value.isdecimal() and int(value) > 0,
+            "invalid workflow run identity",
+        )
+    commit = environment["GITHUB_SHA"]
+    require(
+        len(commit) == 40 and all(c in "0123456789abcdef" for c in commit),
+        "invalid workflow source",
+    )
+    return {
+        "run_id": environment["GITHUB_RUN_ID"],
+        "attempt": environment["GITHUB_RUN_ATTEMPT"],
+        "source_sha": commit,
+    }
+
+
+def role_job(jobs, role, arch):
+    name = ROLE_NAMES[role] + " (" + arch + ")"
+    matches = [job for job in jobs if job["name"] == name]
+    require(len(matches) <= 1, "ambiguous native role")
+    return matches[0] if matches else None
+
+
+def remaining(job, now):
+    started = datetime.fromisoformat(job["started_at"].replace("Z", "+00:00"))
+    elapsed = now - started.timestamp()
+    require(elapsed >= 0, "native role clock is ahead of observer")
+    return JOB_SECONDS - elapsed
+
+
+def ready(jobs, arch, now):
+    roles = {name: role_job(jobs, name, arch) for name in ROLE_NAMES}
+    for name, job in roles.items():
+        if job is None or job["status"] != "in_progress" or not job["runner_id"]:
+            if job and job["status"] == "completed":
+                raise RuntimeError("native role ended before coordination: " + name)
+            return False
+    require(
+        all(remaining(job, now) >= IMAGE_SECONDS + 5 for job in roles.values()),
+        "native roles cannot retain the original image budget",
+    )
+    return all(
+        any(
+            step["name"] == WAIT_STEPS[name] and step["status"] == "in_progress"
+            for step in roles[name]["steps"]
+        )
+        for name in WAIT_STEPS
+    )
+
+
+def artifact_name(role, arch, context):
+    prefix = (
+        "hepta-rbe-new-baseline" if role == "build" else "hepta-rbe-private-publish"
+    )
+    return "-".join(
+        (prefix, arch, context["source_sha"], context["run_id"], context["attempt"])
+    )
+
+
+def available(jobs, artifacts, producer, arch, context):
+    job = role_job(jobs, producer, arch)
+    if job is None or job["status"] != "completed":
+        return False
+    require(job["conclusion"] == "success", "native producer did not succeed")
+    name = artifact_name(producer, arch, context)
+    matches = [item for item in artifacts if item["name"] == name]
+    require(len(matches) <= 1, "ambiguous exact source artifact")
+    if not matches:
+        return False
+    item = matches[0]
+    require(
+        item["expired"] is False
+        and type(item["id"]) is int
+        and item["id"] > 0
+        and type(item["size_in_bytes"]) is int
+        and item["size_in_bytes"] > 0,
+        "exact source artifact is not available",
+    )
+    return True
+
+
+class Actions:
+    def __init__(self, context):
+        self.context = context
+        self.prefix = (
+            "https://api.github.com/repos/"
+            + REPOSITORY
+            + "/actions/runs/"
+            + context["run_id"]
+        )
+        self.attempt = context["attempt"]
+        token = os.environ["GITHUB_TOKEN"]
+        require(token and "\n" not in token and "\r" not in token, "missing read token")
+        self.headers = {
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+        }
+
+    def read(self, suffix):
+        request = urllib.request.Request(self.prefix + suffix, headers=self.headers)
+        with urllib.request.build_opener(NoRedirect()).open(
+            request, timeout=15
+        ) as response:
+            raw = response.read(4 * 1024 * 1024 + 1)
+        require(len(raw) <= 4 * 1024 * 1024, "coordination metadata exceeds bound")
+        return json.loads(raw)
+
+    def jobs(self):
+        result = self.read("/attempts/" + self.attempt + "/jobs?per_page=100")
+        require(
+            result["total_count"] == len(result["jobs"]) <= 100,
+            "native role list is incomplete",
+        )
+        expected = (
+            int(self.context["run_id"]),
+            int(self.context["attempt"]),
+            self.context["source_sha"],
+        )
+        require(
+            all(
+                (job.get("run_id"), job.get("run_attempt"), job.get("head_sha"))
+                == expected
+                for job in result["jobs"]
+            ),
+            "native job source, run or attempt differs",
+        )
+        return result["jobs"]
+
+    def artifacts(self):
+        result = self.read("/artifacts?per_page=100")
+        require(
+            result["total_count"] == len(result["artifacts"]) <= 100,
+            "artifact list is incomplete",
+        )
+        return result["artifacts"]
+
+
+def main():
+    require(len(sys.argv) == 4, "role, architecture and evidence path required")
+    role, arch, evidence = sys.argv[1], sys.argv[2], Path(sys.argv[3])
+    require(role in ROLE_NAMES and arch in ("amd64", "arm64"), "invalid native role")
+    context = identity(os.environ)
+    api = Actions(context)
+    evidence.parent.mkdir(mode=0o700)
+    status, error, last = "failed-not-qualified", None, []
+    observed_unix = None
+    try:
+        while True:
+            jobs = api.jobs()
+            now = time.time()
+            observed_unix = now
+            current = role_job(jobs, role, arch)
+            require(
+                current and current["status"] == "in_progress" and current["runner_id"],
+                "current native role has no allocated runner",
+            )
+            require(remaining(current, now) > 30, "native coordination time exhausted")
+            last = [
+                {
+                    key: job.get(key)
+                    for key in (
+                        "id",
+                        "name",
+                        "status",
+                        "conclusion",
+                        "runner_id",
+                        "started_at",
+                        "run_id",
+                        "run_attempt",
+                        "head_sha",
+                        "steps",
+                    )
+                }
+                for job in jobs
+                if any(
+                    job["name"] == name + " (" + arch + ")"
+                    for name in ROLE_NAMES.values()
+                )
+            ]
+            if role == "build":
+                require(
+                    remaining(current, now) >= IMAGE_SECONDS + 5,
+                    "build cannot retain the original image budget",
+                )
+                complete = ready(jobs, arch, now)
+            else:
+                artifacts = api.artifacts()
+                complete = available(jobs, artifacts, "build", arch, context)
+                if role == "consume":
+                    complete = complete and available(
+                        jobs, artifacts, "publish", arch, context
+                    )
+            if complete:
+                status = (
+                    "native-roles-observed-ready"
+                    if role == "build"
+                    else "exact-artifacts-ready"
+                )
+                break
+            time.sleep(2)
+    except Exception as caught:
+        error = {"type": type(caught).__name__, "message": str(caught)}
+    json_write(
+        evidence,
+        {
+            "schema": "hepta.rbe-native-coordination.v1",
+            "status": status,
+            "identity": context,
+            "architecture": arch,
+            "role": role,
+            "jobs": last,
+            "observed_unix": observed_unix,
+            "job_timeout_seconds": JOB_SECONDS,
+            "original_image_budget_seconds": IMAGE_SECONDS,
+            "exception": error,
+            "image_deadline_created": False,
+            "registry_write_attempted": False,
+            "consumer_digest_changed": False,
+        },
+    )
+    print(json.dumps({"status": status, "evidence": str(evidence)}), flush=True)
+    return 0 if error is None else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

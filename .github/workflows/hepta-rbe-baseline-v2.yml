@@ -1,0 +1,229 @@
+name: RBE reviewed new baseline image preparation
+
+on:
+  push:
+    branches: [integration/rust-consolidation-rbe-20261207-d673]
+    paths:
+      - .github/rbe-baseline-v2/**
+      - .github/rbe-openssh/**
+      - .github/workflows/hepta-rbe-baseline-v2.yml
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact reviewed source SHA for the explicit new baseline
+        required: true
+        type: string
+      publish_private:
+        description: Publish verified bytes privately and prove a separate reader can pull them
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: hepta-rbe-baseline-v2-integration-rust-consolidation-rbe-20261207-d673
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >-
+      github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+      github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' &&
+      (github.event_name == 'push' ||
+       (github.event_name == 'workflow_dispatch' && inputs.source_sha == github.sha))
+    name: Native new baseline image (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 21
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - name: Check out the exact reviewed source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Observe this architecture's isolated publication and reader runners
+        if: github.event_name == 'push' || inputs.publish_private
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python3 -B .github/rbe-baseline-v2/rendezvous.py build ${{ matrix.arch }}
+          "${{ runner.temp }}/hepta-rbe-build-coordination-${{ matrix.arch }}/receipt.json"
+      - name: Build and qualify the explicitly new baseline
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          RBE_ARCH: ${{ matrix.arch }}
+          RBE_BASELINE_EVIDENCE: ${{ runner.temp }}/hepta-rbe-new-baseline-${{ matrix.arch }}
+        run: python3 -B .github/rbe-baseline-v2/build.py "$RBE_ARCH" "$RBE_BASELINE_EVIDENCE"
+      - name: Retain complete image and terminal evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hepta-rbe-new-baseline-${{ matrix.arch }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hepta-rbe-new-baseline-${{ matrix.arch }}/
+            !${{ runner.temp }}/hepta-rbe-new-baseline-${{ matrix.arch }}/oci/**
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
+      - name: Retain native build coordination
+        if: always() && (github.event_name == 'push' || inputs.publish_private)
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hepta-rbe-coordination-build-${{ matrix.arch }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-rbe-build-coordination-${{ matrix.arch }}/receipt.json
+          if-no-files-found: error
+          retention-days: 30
+
+  publish:
+    if: >-
+      github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+      github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' &&
+      (github.event_name == 'push' ||
+       (github.event_name == 'workflow_dispatch' &&
+        inputs.publish_private && inputs.source_sha == github.sha))
+    name: Publish exact new baseline privately (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 21
+    permissions:
+      contents: read
+      actions: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - name: Check out the exact reviewed source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Wait for this architecture's successful native build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python3 -B .github/rbe-baseline-v2/rendezvous.py publish ${{ matrix.arch }}
+          "${{ runner.temp }}/hepta-rbe-publish-coordination-${{ matrix.arch }}/receipt.json"
+      - name: Read this run's verified native image
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: hepta-rbe-new-baseline-${{ matrix.arch }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-rbe-build-input-${{ matrix.arch }}
+      - name: Reverify and publish within the original build deadline
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RBE_ARCH: ${{ matrix.arch }}
+          RBE_BUILD_INPUT: ${{ runner.temp }}/hepta-rbe-build-input-${{ matrix.arch }}
+          RBE_EVIDENCE: ${{ runner.temp }}/hepta-rbe-private-publish-${{ matrix.arch }}
+        run: python3 -B .github/rbe-baseline-v2/registry_flow.py publish "$RBE_ARCH" "$RBE_BUILD_INPUT" "$RBE_EVIDENCE"
+      - name: Retain publication terminal evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hepta-rbe-private-publish-${{ matrix.arch }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hepta-rbe-private-publish-${{ matrix.arch }}/
+            !${{ runner.temp }}/hepta-rbe-private-publish-${{ matrix.arch }}/oci/**
+            !${{ runner.temp }}/hepta-rbe-private-publish-${{ matrix.arch }}/image.oci.tar
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
+      - name: Retain native publication coordination
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hepta-rbe-coordination-publish-${{ matrix.arch }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-rbe-publish-coordination-${{ matrix.arch }}/receipt.json
+          if-no-files-found: error
+          retention-days: 30
+
+  consume:
+    if: >-
+      github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+      github.ref == 'refs/heads/integration/rust-consolidation-rbe-20261207-d673' &&
+      (github.event_name == 'push' ||
+       (github.event_name == 'workflow_dispatch' &&
+        inputs.publish_private && inputs.source_sha == github.sha))
+    name: Verify separate package reader (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 21
+    permissions:
+      contents: read
+      actions: read
+      packages: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - name: Check out the exact reviewed source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Wait for this architecture's successful publication
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python3 -B .github/rbe-baseline-v2/rendezvous.py consume ${{ matrix.arch }}
+          "${{ runner.temp }}/hepta-rbe-consume-coordination-${{ matrix.arch }}/receipt.json"
+      - name: Read the matching native image artifact
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: hepta-rbe-new-baseline-${{ matrix.arch }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-rbe-build-input-${{ matrix.arch }}
+      - name: Read the matching private publication receipt
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: hepta-rbe-private-publish-${{ matrix.arch }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-rbe-publication-input-${{ matrix.arch }}
+      - name: Pull exact platform bytes with a separate read-only job token
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RBE_ARCH: ${{ matrix.arch }}
+          RBE_BUILD_INPUT: ${{ runner.temp }}/hepta-rbe-build-input-${{ matrix.arch }}
+          RBE_PUBLICATION_INPUT: ${{ runner.temp }}/hepta-rbe-publication-input-${{ matrix.arch }}
+          RBE_EVIDENCE: ${{ runner.temp }}/hepta-rbe-private-consume-${{ matrix.arch }}
+        run: python3 -B .github/rbe-baseline-v2/registry_flow.py consume "$RBE_ARCH" "$RBE_BUILD_INPUT" "$RBE_EVIDENCE" "$RBE_PUBLICATION_INPUT"
+      - name: Retain reader terminal evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hepta-rbe-private-consume-${{ matrix.arch }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hepta-rbe-private-consume-${{ matrix.arch }}/
+            !${{ runner.temp }}/hepta-rbe-private-consume-${{ matrix.arch }}/oci/**
+            !${{ runner.temp }}/hepta-rbe-private-consume-${{ matrix.arch }}/image.oci.tar
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+      - name: Retain native reader coordination
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: hepta-rbe-coordination-consume-${{ matrix.arch }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-rbe-consume-coordination-${{ matrix.arch }}/receipt.json
+          if-no-files-found: error
+          retention-days: 30
