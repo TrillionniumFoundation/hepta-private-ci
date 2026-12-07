@@ -241,7 +241,7 @@ jobs:
   required:
     timeout-minutes: 30
     name: CI required
-    if: ${{ always() }}
+    if: ${{ always() && !cancelled() }}
     needs:
       - scope
       - hepta-contract-gate
