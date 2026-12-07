@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import os
+from contextlib import contextmanager
 from pathlib import Path
 import sys
 import tempfile
@@ -13,6 +14,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build
 import guard_tests
 import registry_flow as flow
 from package_metadata import METADATA_URL, PackageMetadata, validate_package_metadata
@@ -299,6 +301,151 @@ class HandoffEvidenceTests(unittest.TestCase):
         self.receipt["commands"][0]["terminal_confirmed"] = False
         observed = self.reject_handoff(1500)
         self.assertIn("incomplete terminal", observed["exception"]["message"])
+
+
+class PublisherHostTests(unittest.TestCase):
+    @contextmanager
+    def attempt(self, mode="publish", arch="arm64", host="x86_64", system="linux"):
+        with (
+            tempfile.TemporaryDirectory() as temporary,
+            patch.dict(os.environ, {"GITHUB_JOB": mode}),
+            patch.object(build.platform, "machine", return_value=host),
+            patch.object(build.sys, "platform", system),
+            patch.object(build.time, "time", return_value=1000),
+            patch.object(build.time, "monotonic", return_value=500),
+        ):
+            yield flow.registry_attempt(
+                mode,
+                arch,
+                Path(temporary) / "evidence",
+                seconds=100,
+                deadline_unix=1050,
+            )
+
+    def test_arm_publication_records_amd64_host_without_resetting_deadline(self):
+        with self.attempt() as attempt:
+            self.assertEqual(attempt.deadline_unix, 1050)
+            self.assertEqual(attempt.remaining(cleanup=True), 50)
+            self.assertEqual(
+                flow.execution_identity(attempt),
+                {
+                    "host_os": "linux",
+                    "host_architecture": "amd64",
+                    "artifact_architecture": "arm64",
+                    "bytes_only_cross_arch_publication": True,
+                },
+            )
+
+    def test_original_native_paths_still_require_matching_hosts(self):
+        for mode, arch, host in (
+            ("publish", "amd64", "x86_64"),
+            ("consume", "amd64", "x86_64"),
+            ("consume", "arm64", "aarch64"),
+        ):
+            with (
+                self.subTest(mode=mode, arch=arch),
+                self.attempt(mode, arch, host) as attempt,
+            ):
+                self.assertFalse(attempt.bytes_only_publication)
+                self.assertEqual(attempt.host_arch, arch)
+
+    def test_arm_consumer_cannot_borrow_amd64_publication_mode(self):
+        with self.assertRaisesRegex(RuntimeError, "native Linux architecture"):
+            with self.attempt("consume"):
+                self.fail("cross-architecture consumer was admitted")
+
+    def test_native_builder_still_rejects_arm_image_on_amd64(self):
+        with (
+            tempfile.TemporaryDirectory() as temporary,
+            patch.object(build.platform, "machine", return_value="x86_64"),
+            patch.object(build.sys, "platform", "linux"),
+            self.assertRaisesRegex(RuntimeError, "native Linux architecture"),
+        ):
+            build.Attempt("arm64", Path(temporary) / "evidence")
+
+    def test_publication_exception_requires_exact_host_and_role(self):
+        for host, system in (
+            ("aarch64", "linux"),
+            ("x86_64", "darwin"),
+            ("x86_64", "win32"),
+        ):
+            with (
+                self.subTest(host=host, system=system),
+                self.assertRaisesRegex(RuntimeError, "Linux AMD64 publisher role"),
+            ):
+                with self.attempt(host=host, system=system):
+                    self.fail("wrong publication host was admitted")
+        for role in ("build", "consume", ""):
+            with (
+                tempfile.TemporaryDirectory() as temporary,
+                patch.dict(os.environ, {"GITHUB_JOB": role}),
+                patch.object(build.platform, "machine", return_value="x86_64"),
+                patch.object(build.sys, "platform", "linux"),
+                self.subTest(role=role),
+                self.assertRaisesRegex(RuntimeError, "Linux AMD64 publisher role"),
+            ):
+                build.Attempt(
+                    "arm64", Path(temporary) / "evidence", bytes_only_publication=True
+                )
+
+    def test_publication_object_cannot_execute_build_or_consume(self):
+        with self.attempt() as attempt:
+            with patch.object(attempt, "source_identity") as source:
+                with self.assertRaisesRegex(RuntimeError, "cannot build"):
+                    attempt.build()
+                source.assert_not_called()
+            with patch.object(flow, "read_json") as read:
+                with self.assertRaisesRegex(RuntimeError, "independent consumption"):
+                    flow.consume(attempt, {}, {}, Path("unused"))
+                read.assert_not_called()
+
+    def test_publication_commands_cannot_execute_image_or_other_programs(self):
+        with (
+            self.attempt() as attempt,
+            patch.object(build.subprocess, "Popen") as child,
+        ):
+            for argv in (
+                ["docker", "pull", "image"],
+                ["docker", "run", "image"],
+                ["python3", "build.py"],
+                ["/usr/bin/ssh-keygen", "-h"],
+                ["git", "checkout", "main"],
+            ):
+                with (
+                    self.subTest(argv=argv),
+                    self.assertRaisesRegex(RuntimeError, "source identity commands"),
+                ):
+                    attempt.run(argv)
+            child.assert_not_called()
+            self.assertEqual(attempt.commands, [])
+
+    def test_publication_still_captures_terminal_git_identity_commands(self):
+        with (
+            self.attempt() as attempt,
+            patch.object(build.subprocess, "Popen") as child,
+        ):
+            child.return_value.wait.return_value = 0
+            for argv in (
+                ["git", "rev-parse", "HEAD"],
+                ["git", "status", "--porcelain=v1"],
+                ["git", "rev-parse", "HEAD^{tree}"],
+            ):
+                self.assertEqual(attempt.run(argv), b"")
+            self.assertEqual(child.call_count, 3)
+            self.assertTrue(
+                all(
+                    item["terminal_confirmed"] and item["capture_complete"]
+                    for item in attempt.commands
+                )
+            )
+
+    def test_build_role_cannot_use_registry_attempt_factory(self):
+        with patch.object(flow, "Attempt") as attempt:
+            with self.assertRaisesRegex(RuntimeError, "invalid publication role"):
+                flow.registry_attempt(
+                    "build", "arm64", Path("unused"), seconds=1, deadline_unix=1
+                )
+            attempt.assert_not_called()
 
 
 class ActivationTests(unittest.TestCase):

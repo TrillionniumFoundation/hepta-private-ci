@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Observe isolated native roles before starting the unchanged image deadline."""
+"""Observe isolated roles before starting the unchanged image deadline."""
 
 from datetime import datetime
 import json
@@ -56,14 +56,14 @@ def identity(environment):
 def role_job(jobs, role, arch):
     name = ROLE_NAMES[role] + " (" + arch + ")"
     matches = [job for job in jobs if job["name"] == name]
-    require(len(matches) <= 1, "ambiguous native role")
+    require(len(matches) <= 1, "ambiguous isolated role")
     return matches[0] if matches else None
 
 
 def remaining(job, now):
     started = datetime.fromisoformat(job["started_at"].replace("Z", "+00:00"))
     elapsed = now - started.timestamp()
-    require(elapsed >= 0, "native role clock is ahead of observer")
+    require(elapsed >= 0, "isolated role clock is ahead of observer")
     return JOB_SECONDS - elapsed
 
 
@@ -72,11 +72,11 @@ def ready(jobs, arch, now):
     for name, job in roles.items():
         if job is None or job["status"] != "in_progress" or not job["runner_id"]:
             if job and job["status"] == "completed":
-                raise RuntimeError("native role ended before coordination: " + name)
+                raise RuntimeError("isolated role ended before coordination: " + name)
             return False
     require(
         all(remaining(job, now) >= IMAGE_SECONDS + 5 for job in roles.values()),
-        "native roles cannot retain the original image budget",
+        "isolated roles cannot retain the original image budget",
     )
     return all(
         any(
@@ -149,7 +149,7 @@ class Actions:
         result = self.read("/attempts/" + self.attempt + "/jobs?per_page=100")
         require(
             result["total_count"] == len(result["jobs"]) <= 100,
-            "native role list is incomplete",
+            "isolated role list is incomplete",
         )
         expected = (
             int(self.context["run_id"]),
@@ -162,7 +162,7 @@ class Actions:
                 == expected
                 for job in result["jobs"]
             ),
-            "native job source, run or attempt differs",
+            "job source, run or attempt differs",
         )
         return result["jobs"]
 
@@ -178,7 +178,7 @@ class Actions:
 def main():
     require(len(sys.argv) == 4, "role, architecture and evidence path required")
     role, arch, evidence = sys.argv[1], sys.argv[2], Path(sys.argv[3])
-    require(role in ROLE_NAMES and arch in ("amd64", "arm64"), "invalid native role")
+    require(role in ROLE_NAMES and arch in ("amd64", "arm64"), "invalid isolated role")
     context = identity(os.environ)
     api = Actions(context)
     evidence.parent.mkdir(mode=0o700)
@@ -192,9 +192,9 @@ def main():
             current = role_job(jobs, role, arch)
             require(
                 current and current["status"] == "in_progress" and current["runner_id"],
-                "current native role has no allocated runner",
+                "current isolated role has no allocated runner",
             )
-            require(remaining(current, now) > 30, "native coordination time exhausted")
+            require(remaining(current, now) > 30, "role coordination time exhausted")
             last = [
                 {
                     key: job.get(key)
@@ -232,7 +232,7 @@ def main():
                     )
             if complete:
                 status = (
-                    "native-roles-observed-ready"
+                    "isolated-roles-observed-ready"
                     if role == "build"
                     else "exact-artifacts-ready"
                 )
@@ -243,7 +243,7 @@ def main():
     json_write(
         evidence,
         {
-            "schema": "hepta.rbe-native-coordination.v1",
+            "schema": "hepta.rbe-role-coordination.v1",
             "status": status,
             "identity": context,
             "architecture": arch,

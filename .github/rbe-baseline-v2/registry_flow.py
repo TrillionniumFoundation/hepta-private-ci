@@ -28,6 +28,26 @@ from verify_image import verify
 REFERENCE = "ghcr.io/" + REGISTRY_REPOSITORY
 
 
+def registry_attempt(mode, arch, root, *, seconds, deadline_unix):
+    require(mode in ("publish", "consume"), "invalid publication role")
+    return Attempt(
+        arch,
+        root,
+        seconds=seconds,
+        deadline_unix=deadline_unix,
+        bytes_only_publication=mode == "publish" and arch == "arm64",
+    )
+
+
+def execution_identity(attempt):
+    return {
+        "host_os": "linux",
+        "host_architecture": attempt.host_arch,
+        "artifact_architecture": attempt.arch,
+        "bytes_only_cross_arch_publication": attempt.bytes_only_publication,
+    }
+
+
 def read_json(path, limit):
     require(
         path.is_file() and not path.is_symlink() and path.stat().st_size <= limit,
@@ -258,6 +278,10 @@ def check_pulled_image(inspected, config, manifest_digest, config_digest, arch):
 
 
 def consume(attempt, qualification, identity, publication_directory):
+    require(
+        not getattr(attempt, "bytes_only_publication", False),
+        "bytes-only publisher cannot perform independent consumption",
+    )
     publication = read_json(
         publication_directory / "published-manifest.json", 1024 * 1024
     )
@@ -380,7 +404,7 @@ def main():
     )
     require(
         mode in ("publish", "consume") and arch in ("amd64", "arm64"),
-        "invalid native publication mode",
+        "invalid publication mode",
     )
     require(
         (mode == "consume") == (len(sys.argv) == 6),
@@ -444,8 +468,8 @@ def main():
         )
         print(json.dumps({"status": "failed-not-qualified", "evidence": str(root)}))
         return 1
-    attempt = Attempt(
-        arch, root, seconds=budget, deadline_unix=qualification["deadline_unix"]
+    attempt = registry_attempt(
+        mode, arch, root, seconds=budget, deadline_unix=qualification["deadline_unix"]
     )
     attempt.state = {
         "mode": mode,
@@ -484,6 +508,7 @@ def main():
             "status": status,
             "architecture": arch,
             "deadline_unix": attempt.deadline_unix,
+            "execution": execution_identity(attempt),
             "elapsed_seconds": time.monotonic() - attempt.started,
             "commands": attempt.commands,
             "state": attempt.state,

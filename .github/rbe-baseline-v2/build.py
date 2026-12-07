@@ -38,7 +38,15 @@ def check_builder_transport(container):
 
 
 class Attempt:
-    def __init__(self, arch, root, *, seconds=1200, deadline_unix=None):
+    def __init__(
+        self,
+        arch,
+        root,
+        *,
+        seconds=1200,
+        deadline_unix=None,
+        bytes_only_publication=False,
+    ):
         self.started = time.monotonic()
         self.started_unix = time.time()
         require(
@@ -58,11 +66,24 @@ class Attempt:
         seconds = min(seconds, self.deadline_unix - self.started_unix)
         require(seconds > 0, "original 1200-second image deadline exhausted")
         self.deadline = self.started + seconds
-        require(
-            sys.platform == "linux"
-            and platform.machine() == {"amd64": "x86_64", "arm64": "aarch64"}[arch],
-            "native Linux architecture required",
-        )
+        require(type(bytes_only_publication) is bool, "invalid publication host mode")
+        host = platform.machine()
+        if bytes_only_publication:
+            require(
+                arch == "arm64"
+                and sys.platform == "linux"
+                and host == "x86_64"
+                and os.environ.get("GITHUB_JOB") == "publish",
+                "cross-architecture bytes require the Linux AMD64 publisher role",
+            )
+        else:
+            require(
+                sys.platform == "linux"
+                and host == {"amd64": "x86_64", "arm64": "aarch64"}[arch],
+                "native Linux architecture required",
+            )
+        self.bytes_only_publication = bytes_only_publication
+        self.host_arch = {"x86_64": "amd64", "aarch64": "arm64"}[host]
         self.arch, self.root, self.commands = arch, root, []
         self.root.mkdir(mode=0o700)
         self.docker_config = self.root / "anonymous-docker-config"
@@ -97,6 +118,16 @@ class Attempt:
         return remaining
 
     def run(self, argv, *, cleanup=False, environment=None):
+        if self.bytes_only_publication:
+            require(
+                argv
+                in (
+                    ["git", "rev-parse", "HEAD"],
+                    ["git", "status", "--porcelain=v1"],
+                    ["git", "rev-parse", "HEAD^{tree}"],
+                ),
+                "bytes-only publisher may execute only source identity commands",
+            )
         number = len(self.commands)
         out, err = (
             self.root / ("command-%03d.stdout" % number),
@@ -240,6 +271,7 @@ class Attempt:
         return identity
 
     def build(self):
+        require(not self.bytes_only_publication, "bytes-only publisher cannot build")
         identity = self.source_identity()
         lock = json.loads((SOURCE / PACKAGE / "inputs.json").read_text())
         require(
