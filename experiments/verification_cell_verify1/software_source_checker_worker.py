@@ -60,6 +60,8 @@ def checked_roster(roster):
 
 
 def order_public(pair, strategy, memory=None, calibration=None):
+    if any(type(item) is not dict or set(item) != {"task_id", "public"} for item in pair):
+        raise ValueError("ordering entry receives only task_id and public, never oracle case metadata")
     pair = public_pair(pair)
     default = sorted(range(2), key=lambda index: pair[index]["task_id"])
     selection = None
@@ -105,7 +107,7 @@ def run_worker(args):
     block = next(row for row in protocol["blocks"] if row["id"] == args.block)
     if args.strategy != block["strategy"]:
         raise ValueError("strategy differs from fixed ABBA position")
-    limits = dict(assessments=1, forward_passes=1, input_tokens=1, prompt_tokens=512, elapsed_seconds=40)
+    limits = dict(assessments=1, forward_passes=1, input_tokens=1, prompt_tokens=512, elapsed_seconds=20)
     plan = dict(schema="hepta.source-memory-checker-worker-plan.v1", block=block,
         protocol_sha256=args.protocol_sha, cohort_sha256=args.cohort_sha,
         checkpoint_sha256=CHECKPOINT_SHA, limits=limits, pid=os.getpid(),
@@ -113,7 +115,7 @@ def run_worker(args):
     journal = Journal(args.output, plan, limits)
     result = dict(schema="hepta.source-memory-checker-worker-result.v1", status="STARTED",
         plan=plan, pairs=[], actual_program_attempts=0, completed_contract_observations=0,
-        new_fits=0, new_model_forwards=0, online_updates=0)
+        new_fits=0, new_model_forwards=0, online_updates=0, pair_recording_costs=[])
     memory, saved = None, None
     try:
         cold_began, cold_cpu = time.perf_counter_ns(), time.process_time_ns()
@@ -169,7 +171,10 @@ def run_worker(args):
                 row["failure"] = dict(type=type(error).__name__, message=str(error))
             row["resident_cost"] = dict(wall_ns=time.perf_counter_ns()-pair_began,
                 cpu_ns=time.process_time_ns()-pair_cpu, child_cpu_ns=child_cpu_ns()-pair_children)
+            recording_began, recording_cpu = time.perf_counter_ns(), time.process_time_ns()
             journal.append("pairs.jsonl", row)
+            result["pair_recording_costs"].append(dict(pair_id=item["pair_id"],
+                wall_ns=time.perf_counter_ns()-recording_began, cpu_ns=time.process_time_ns()-recording_cpu))
             result["pairs"].append(row)
             if row["terminal"] == "INCOMPLETE_EXECUTION":
                 raise RuntimeError("incomplete real execution; retain attempts and stop this block")

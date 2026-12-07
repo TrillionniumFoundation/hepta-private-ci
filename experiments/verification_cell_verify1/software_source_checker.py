@@ -22,7 +22,7 @@ def cost_protocol():
                 position=position, strategy=strategy, reverse_roster=position in (1, 3)))
     return dict(schema="hepta.source-memory-checker-cost-protocol.v1", checkpoint_sha256=CHECKPOINT_SHA,
         blocks=blocks, planned_pairs=72, planned_source_groups=24, maximum_program_calls=1152,
-        new_fits=0, new_model_forwards=0, online_updates=0, deadline_seconds=300, block_deadline_seconds=40,
+        new_fits=0, new_model_forwards=0, online_updates=0, deadline_seconds=180, block_deadline_seconds=20,
         source_sha256={path.name: file_sha(path) for path in sorted(Path(__file__).parent.glob("*.py"))},
         subset=dict(seeds=[978003, 978009], groups_per_family=2, families=6,
             representations=["original", "renamed"], selection="first two declared groups; no observed-label selection"),
