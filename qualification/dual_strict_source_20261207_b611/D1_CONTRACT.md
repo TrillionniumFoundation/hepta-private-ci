@@ -1,0 +1,7 @@
+# D1: new bounded dual learner
+
+Before first execution: reuse the original #8114 dual solver exactly; add a separate full-action dense mask and request, full actual row material up to 1MiB, actual parent/candidate Encoder batches, complete source groups and per-source retention. No old <=64 dimensions or <=1024 scalar admission is changed. No statistics, authority, durable permit, publication or useful-work claim.
+
+Nine intended tests use real SharedEncoderOwnerV1 batches: 65/1024/4096 dimensions and 2/6/16 actions, old learner rejection, actual changed scalar count >1024, exact cold artifact/frozen channels, original in-memory replay/conflict, preflight budgets/complete request, row/plan/domain/generation substitution, missing/duplicate/incompatible source groups, adjacent retention and renamed-input rejection, explicit aggregate improvement with one degraded source, failed fitter cost retained, exact-prior NoUpdate, and 1MiB row transport independently rejecting a numerically admissible shape. No timing speed claim is made from tests or construction.
+
+Use just test --locked --offline -p codex-hepta-neuron --lib cell_head_dual_update. Every attempt gets source freeze and raw logs. D2 original journal, D3 current source/ModelUpdate and D4 native integration remain open. Required scoped fix/fmt run only after intended semantic qualification; no test rerun merely to reconfirm formatting.
