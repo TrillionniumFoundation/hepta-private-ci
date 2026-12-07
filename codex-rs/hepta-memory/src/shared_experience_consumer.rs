@@ -318,6 +318,12 @@ async fn read_evidence(
     })
 }
 
+#[cfg(unix)]
+#[path = "shared_experience_consumer_pair.rs"]
+mod pair;
+#[cfg(unix)]
+pub use pair::with_shared_replay_pair_v1;
+
 #[cfg(test)]
 #[path = "shared_experience_consumer_tests.rs"]
 mod tests;

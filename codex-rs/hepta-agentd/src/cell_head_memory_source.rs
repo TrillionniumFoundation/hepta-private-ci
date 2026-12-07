@@ -36,6 +36,8 @@ use std::collections::BTreeSet;
 #[path = "cell_head_memory_source_binding.rs"]
 mod binding;
 pub use binding::CellHeadMemoryReplayTargetV1;
+#[cfg(unix)]
+pub(crate) use binding::bind as bind_current_memory;
 
 #[path = "cell_head_reserved_memory_source.rs"]
 mod reserved;

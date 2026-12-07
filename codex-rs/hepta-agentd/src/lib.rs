@@ -373,6 +373,10 @@ pub use calibrated_cell_activation::CalibratedCellProfileSpecV1;
 #[cfg(unix)]
 mod cognitive_current_cut_host;
 #[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadCurrentReplayPairOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadCurrentReplayRequestV1;
+#[cfg(unix)]
 pub use cognitive_current_cut_host::HostCurrentCutMemoryErrorV1;
 #[cfg(unix)]
 pub use cognitive_current_cut_host::HostCurrentCutMemoryV1;
@@ -384,3 +388,5 @@ pub use cognitive_current_cut_host::MemoryCurrentCutFrontierV1;
 pub use cognitive_current_cut_host::RegistryMemoryAuthorityV1;
 #[cfg(unix)]
 pub use cognitive_current_cut_host::host_memory_recovery_binding_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::with_current_cell_head_replay_pair_v1;
