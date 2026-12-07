@@ -54,6 +54,17 @@ pub struct Training {
 }
 impl Memory {
     pub async fn new(root: &Path, n: &Numerical) -> TestResult<Self> {
+        let target = CellHeadMemoryReplayTargetV1::new(&n.parent, &n.binding, &n.data.scope)?;
+        let rows = n.learner()?.source_rows_view(&n.binding)?;
+        Self::from_rows(root, target, rows, FROZEN).await
+    }
+
+    pub async fn from_rows(
+        root: &Path,
+        target: CellHeadMemoryReplayTargetV1,
+        rows: CellHeadSourceRowsViewV1,
+        source_bytes: &[u8],
+    ) -> TestResult<Self> {
         let agent = AgentId::parse(AGENT)?;
         let fleet = root.join("memory-domain");
         private_dir(&fleet)?;
@@ -91,7 +102,6 @@ impl Memory {
             agent.clone(),
             Sha256Digest::for_bytes(b"fixed-six-synthetic-publication-workspace"),
         );
-        let target = CellHeadMemoryReplayTargetV1::new(&n.parent, &n.binding, &n.data.scope)?;
         let SharedExperiencePurposeV1::Replay {
             parameter_scope, ..
         } = target.purpose(&consumer)?
@@ -147,13 +157,11 @@ impl Memory {
                     scope: CognitiveScope::AgentPrivate,
                     kind: LedgerSourceKind::ExplicitMemoryDirective,
                     event_key: "fixed-six-authored-qualification-source".into(),
-                    content: FROZEN.to_vec(),
+                    content: source_bytes.to_vec(),
                     observed_at_unix_seconds: observed_at,
                 },
             )
             .await?;
-        let learner = n.learner()?;
-        let rows = learner.source_rows_view(&n.binding)?;
         let mut uses = Vec::new();
         for (index, content) in rows.to_memory_shards(1_048_576)?.into_iter().enumerate() {
             let record = memory

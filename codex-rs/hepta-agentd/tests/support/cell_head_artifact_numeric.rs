@@ -4,7 +4,6 @@ use super::d;
 use super::id;
 use codex_hepta_neuron::*;
 use codex_hepta_types::Digest32;
-use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use serde::Deserialize;
 
@@ -51,14 +50,34 @@ impl Numerical {
     pub fn new() -> TestResult<Self> {
         assert_eq!(Digest32::of_bytes(FROZEN), FROZEN_SHA.parse()?);
         assert_eq!(Digest32::of_bytes(EXPECTED), CANDIDATE_SHA.parse()?);
-        let frozen: Frozen = serde_json::from_slice(FROZEN)?;
-        let parent = CellHeadArtifactV1::from_bytes(PARENT)?;
-        assert_eq!(parent.to_bytes()?, PARENT);
+        let value = Self::from_authored(
+            PARENT,
+            FROZEN,
+            "one-new-dense-publication-qualification",
+            "frozen-authored-row",
+        )?;
+        assert_eq!(
+            (value.data.training.len(), value.data.retention.len()),
+            (5, 1)
+        );
+        Ok(value)
+    }
+
+    /// Authored test data only; this constructor grants no parent-use authority.
+    pub fn from_authored(
+        parent_bytes: &[u8],
+        frozen_bytes: &[u8],
+        run_id: &str,
+        row_namespace: &str,
+    ) -> TestResult<Self> {
+        let frozen: Frozen = serde_json::from_slice(frozen_bytes)?;
+        let parent = CellHeadArtifactV1::from_bytes(parent_bytes)?;
+        assert_eq!(parent.to_bytes()?, parent_bytes);
         let profile = Digest32::from_array(frozen.source_profile_digest);
         let binding = FrozenCellActionHeadV1::from_activation_identity_bytes(
-            PARENT,
+            parent_bytes,
             CellActionHeadSpecV1 {
-                artifact_digest: Digest32::of_bytes(PARENT),
+                artifact_digest: Digest32::of_bytes(parent_bytes),
                 source_profile_digest: profile,
                 source_input_width: 14,
                 candidate_ids: frozen
@@ -70,7 +89,7 @@ impl Numerical {
         )?
         .binding()
         .clone();
-        let generation = Generation::new(1)?;
+        let generation = parent.head().generation();
         let mut encoder =
             CellActivationIdentityEncoderV1::new(profile, generation, 14)?.into_owner()?;
         let mut next =
@@ -88,7 +107,7 @@ impl Numerical {
                 input_features_q24: row.input_q24.clone(),
             };
             let features = encoder.encode_for_cells(&input, std::slice::from_ref(&cell))?;
-            let row_id = d(&format!("frozen-authored-row-{index}"));
+            let row_id = d(&format!("{row_namespace}-{index}"));
             let source_digest = row.historical_synthetic_final_item_sha256.parse()?;
             let slot = frozen
                 .candidate_ids
@@ -118,16 +137,15 @@ impl Numerical {
                 _ => return Err("fixed split changed".into()),
             }
         }
-        assert_eq!((training.len(), retention.len()), (5, 1));
         let scope = CellScopeV1 {
             agent_id: id(AGENT),
             cell_id: cell,
-            run_id: id("one-new-dense-publication-qualification"),
+            run_id: id(run_id),
             principal_digest: d("explicit-synthetic-owner-not-independent-user"),
         };
         let data = CellHeadUpdateDatasetV1 {
             scope,
-            source_frontier: Digest32::of_bytes(FROZEN),
+            source_frontier: Digest32::of_bytes(frozen_bytes),
             source_receipt_digest: d("fixed-authored-source-receipt-not-native-capture"),
             credit_profile_digest: d("synthetic-qualification-no-utility-credit"),
             training,
