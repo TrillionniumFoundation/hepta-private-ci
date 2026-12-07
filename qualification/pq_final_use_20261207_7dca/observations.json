@@ -225,7 +225,7 @@
     "bazel-lock-check01.json": {
       "original_bytes": 164,
       "original_sha256": "71dc2278c7a26a1171b9fae88f6bfa04a3a75fd5d920ae958de22913e521a58f",
-      "stored_path": "logs/bazel-lock-check01.json.gz",
+      "stored_path": "logs/retained-bazel-lock-check01.json.gz",
       "stored_bytes": 141,
       "stored_sha256": "6dacf9945d1157d1ba9517417b46ef7db5baa25181440f6b7401becd05a5525b",
       "receipt": {
@@ -242,21 +242,21 @@
     "bazel-lock-check01.stderr": {
       "original_bytes": 842,
       "original_sha256": "be57b6e956dc4727bde7631880ee94b9fdeabf9a7a53cece20a79ef7a05ee9fc",
-      "stored_path": "logs/bazel-lock-check01.stderr.gz",
+      "stored_path": "logs/retained-bazel-lock-check01.stderr.gz",
       "stored_bytes": 462,
       "stored_sha256": "1d5e8a3c9a6fcd997ed8457cf7e8b95fb81c34b11fdd8f3e624005a6ccdb7820"
     },
     "bazel-lock-check01.stdout": {
       "original_bytes": 18,
       "original_sha256": "3e7b29182cce6e36002b75542488111789f464957b5728ab4de90ab2cf4c4fe3",
-      "stored_path": "logs/bazel-lock-check01.stdout.gz",
+      "stored_path": "logs/retained-bazel-lock-check01.stdout.gz",
       "stored_bytes": 38,
       "stored_sha256": "181db275d794437cc55b31bb92904f47047669927515a695813de3888ff4fbbc"
     },
     "bazel-lock-update01.json": {
       "original_bytes": 258,
       "original_sha256": "3c419e8735abf834eb899e12ba9db6baba5def96a846d7384da73f1f50c989a6",
-      "stored_path": "logs/bazel-lock-update01.json.gz",
+      "stored_path": "logs/retained-bazel-lock-update01.json.gz",
       "stored_bytes": 200,
       "stored_sha256": "870312d6601eda304aae0420e823d43da877b27df16a74f9c69b4e67cfe85853",
       "receipt": {
@@ -274,21 +274,21 @@
     "bazel-lock-update01.stderr": {
       "original_bytes": 594,
       "original_sha256": "8cc889929c18a9f9996f19ba794534ed159466e5a6f9dbd2f3d89eed40630a4f",
-      "stored_path": "logs/bazel-lock-update01.stderr.gz",
+      "stored_path": "logs/retained-bazel-lock-update01.stderr.gz",
       "stored_bytes": 421,
       "stored_sha256": "6a20b59a5a81dd3ef1bfcf8a1c03f96161dd029050d3097ff7d6f15c103eb09a"
     },
     "bazel-lock-update01.stdout": {
       "original_bytes": 0,
       "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "stored_path": "logs/bazel-lock-update01.stdout.gz",
+      "stored_path": "logs/retained-bazel-lock-update01.stdout.gz",
       "stored_bytes": 20,
       "stored_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
     },
     "bazel-lock-update02.json": {
       "original_bytes": 166,
       "original_sha256": "cff832d3efd181af48c0a5e5ba7072aae400a0f8b089921bc0fc1ff013d84bfa",
-      "stored_path": "logs/bazel-lock-update02.json.gz",
+      "stored_path": "logs/retained-bazel-lock-update02.json.gz",
       "stored_bytes": 141,
       "stored_sha256": "7ce5371c756d84066781c0faf3ebe4d3f36c075dcf82c052a34a5372da98cfc8",
       "receipt": {
@@ -305,21 +305,21 @@
     "bazel-lock-update02.stderr": {
       "original_bytes": 2130,
       "original_sha256": "1a8f09ad4cbe80d6aab0c657ca5194b85144a5eda42b43bdcc64784003e36a01",
-      "stored_path": "logs/bazel-lock-update02.stderr.gz",
+      "stored_path": "logs/retained-bazel-lock-update02.stderr.gz",
       "stored_bytes": 736,
       "stored_sha256": "37e3c469f31c5ac058387cf0dcf12fcdf8e3e655eb13159f80c8943437dbd661"
     },
     "bazel-lock-update02.stdout": {
       "original_bytes": 18,
       "original_sha256": "3e7b29182cce6e36002b75542488111789f464957b5728ab4de90ab2cf4c4fe3",
-      "stored_path": "logs/bazel-lock-update02.stdout.gz",
+      "stored_path": "logs/retained-bazel-lock-update02.stdout.gz",
       "stored_bytes": 38,
       "stored_sha256": "181db275d794437cc55b31bb92904f47047669927515a695813de3888ff4fbbc"
     },
     "bazel-source-materialization01.json": {
       "original_bytes": 10412,
       "original_sha256": "d534762340e40f1bc248e44874aaa98bcbad19d6aedff6deca6529665c2c476b",
-      "stored_path": "logs/bazel-source-materialization01.json.gz",
+      "stored_path": "logs/retained-bazel-source-materialization01.json.gz",
       "stored_bytes": 4020,
       "stored_sha256": "af958c6d0a24b104e010d7fc408802cee0b72ab21e467571aedb12a14e867111",
       "receipt": {
@@ -1118,5 +1118,61 @@
       "stored_bytes": 20,
       "stored_sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
     }
+  },
+  "evidence_tracking_correction": {
+    "previous_source_commit": "fe5ad00bcb8f8357b625f7920812bee98a19965a",
+    "reason": "generic bazel-* ignore pattern omitted some retained observation names",
+    "renamed_without_altering_raw_bytes": [
+      {
+        "original_log": "bazel-lock-check01.json",
+        "former_untracked_name": "qualification/pq_final_use_20261207_7dca/logs/bazel-lock-check01.json.gz",
+        "tracked_name": "qualification/pq_final_use_20261207_7dca/logs/retained-bazel-lock-check01.json.gz"
+      },
+      {
+        "original_log": "bazel-lock-check01.stderr",
+        "former_untracked_name": "qualification/pq_final_use_20261207_7dca/logs/bazel-lock-check01.stderr.gz",
+        "tracked_name": "qualification/pq_final_use_20261207_7dca/logs/retained-bazel-lock-check01.stderr.gz"
+      },
+      {
+        "original_log": "bazel-lock-check01.stdout",
+        "former_untracked_name": "qualification/pq_final_use_20261207_7dca/logs/bazel-lock-check01.stdout.gz",
+        "tracked_name": "qualification/pq_final_use_20261207_7dca/logs/retained-bazel-lock-check01.stdout.gz"
+      },
+      {
+        "original_log": "bazel-lock-update01.json",
+        "former_untracked_name": "qualification/pq_final_use_20261207_7dca/logs/bazel-lock-update01.json.gz",
+        "tracked_name": "qualification/pq_final_use_20261207_7dca/logs/retained-bazel-lock-update01.json.gz"
+      },
+      {
+        "original_log": "bazel-lock-update01.stderr",
+        "former_untracked_name": "qualification/pq_final_use_20261207_7dca/logs/bazel-lock-update01.stderr.gz",
+        "tracked_name": "qualification/pq_final_use_20261207_7dca/logs/retained-bazel-lock-update01.stderr.gz"
+      },
+      {
+        "original_log": "bazel-lock-update01.stdout",
+        "former_untracked_name": "qualification/pq_final_use_20261207_7dca/logs/bazel-lock-update01.stdout.gz",
+        "tracked_name": "qualification/pq_final_use_20261207_7dca/logs/retained-bazel-lock-update01.stdout.gz"
+      },
+      {
+        "original_log": "bazel-lock-update02.json",
+        "former_untracked_name": "qualification/pq_final_use_20261207_7dca/logs/bazel-lock-update02.json.gz",
+        "tracked_name": "qualification/pq_final_use_20261207_7dca/logs/retained-bazel-lock-update02.json.gz"
+      },
+      {
+        "original_log": "bazel-lock-update02.stderr",
+        "former_untracked_name": "qualification/pq_final_use_20261207_7dca/logs/bazel-lock-update02.stderr.gz",
+        "tracked_name": "qualification/pq_final_use_20261207_7dca/logs/retained-bazel-lock-update02.stderr.gz"
+      },
+      {
+        "original_log": "bazel-lock-update02.stdout",
+        "former_untracked_name": "qualification/pq_final_use_20261207_7dca/logs/bazel-lock-update02.stdout.gz",
+        "tracked_name": "qualification/pq_final_use_20261207_7dca/logs/retained-bazel-lock-update02.stdout.gz"
+      },
+      {
+        "original_log": "bazel-source-materialization01.json",
+        "former_untracked_name": "qualification/pq_final_use_20261207_7dca/logs/bazel-source-materialization01.json.gz",
+        "tracked_name": "qualification/pq_final_use_20261207_7dca/logs/retained-bazel-source-materialization01.json.gz"
+      }
+    ]
   }
 }
