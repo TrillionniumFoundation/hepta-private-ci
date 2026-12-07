@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.online-edit-algebra.protocol.v1",
+  "status": "freeze before first execution",
+  "purpose": "Resolve exact objective and basis semantics required for online decentralized fixed-feature editing; no quality or speedup experiment",
+  "native_reference_commit": "9c0dd24a40723fb1b4529530eb35d4c2bf11928f",
+  "native_reference_blobs": {
+    "codex-rs/hepta-neuron/src/cell_head_ridge_statistics_core.rs": "63b06db259c00b80874bef94c0efe1a615f18ffc",
+    "codex-rs/hepta-neuron/src/cell_head_action_only_source_set.rs": "70da02e39514977799d15aa1d296d2eb651feb73",
+    "codex-rs/hepta-neuron/src/cell_head_ridge_solver.rs": "908c1139c2ea63806400596bea9eb122740a37ca"
+  },
+  "arithmetic": "Python Fraction exact rational; one explicitly labeled binary64 cancellation counterexample",
+  "data": "16 formula-defined rows, three rational features plus affine intercept, two complementary one-hot targets; four disjoint source shards",
+  "ridge": "1/8",
+  "prior": "all-zero feature weights, both intercepts 1/2; same fixed prior in every centralized and recursive comparison",
+  "objective": "SUM of squared residuals plus ridge times squared Frobenius distance to the fixed prior, including the intercept",
+  "predeclared_cases": {
+    "all_shard_orders": 24,
+    "insert_weight_equalities": 384,
+    "insert_inverse_equalities": 384,
+    "all_source_removal_subsets": 16,
+    "removal_step_weight_and_inverse_equalities": 128,
+    "affine_coordinate_migration": "exact raw moments versus transformed rows; preserve T-transpose T prior metric",
+    "negative_controls": [
+      "moving parent once per shard instead of a fixed prior",
+      "averaging independently fitted local weights",
+      "counting the prior once per source",
+      "counting one event again under a new identifier",
+      "changing feature normalization but retaining an isotropic parameter penalty",
+      "positive exact downdate denominator rounds to zero in binary64"
+    ]
+  },
+  "assertions": "All exact equalities must hold; declared negative controls must differ or exhibit the specified cancellation; no after-result threshold or candidate selection",
+  "execution": "One create-only attempt; retain complete inputs, all 24 sequential results, all 16 withdrawal traces, exact rational results, source/protocol hashes and timings",
+  "excluded_claims": ["native incremental deployment", "general nonlinear feature migration", "independent source identity", "statistical unlearning", "model usefulness", "runtime speedup", "PoUW", "foundation model"]
+}

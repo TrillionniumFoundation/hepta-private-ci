@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.research.multi-teacher-conditional-derivation-review.v1",
+  "date": "2026-12-06",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "artifact": {
+    "path": "qualification/decentralized_learning_20261206/multi_teacher_information/MULTI_TEACHER_INFORMATION_LIMITS.zh-CN.md",
+    "bytes": 27435,
+    "sha256": "b46be557235a372af8872d2471f97d9a195fd1aa4268f766a1fff68c28e12cd3",
+    "git_blob": "18e78907fdd3e2f2e97ad4d81f8b3a87bba048ce",
+    "exact_utf8_remote_readback": true,
+    "supersedes_draft_blob": "0d1b5e73848505747cb90e3633203400448b5343"
+  },
+  "activity": {
+    "new_fit": false,
+    "new_forward": false,
+    "new_teacher_call": false,
+    "new_numerical_experiment": false,
+    "local_files_required": false,
+    "method": "Self-contained proofs, counterexamples, fixed-source readback and bounded independent mathematical review."
+  },
+  "sources": [
+    {
+      "commit": "af670a6875798642a7798a0f8952fae953154173",
+      "path": "codex-rs/hepta-agentd/src/calibrated_cell_activation.rs",
+      "git_blob": "a14577cddc62166f09b4909166c545629edf9761",
+      "sha256": "5cae6b9e4d9f59471d5a01f0ccfe814c2e42d208b30fe675b89640b35a4f0a7c",
+      "bytes": 11520,
+      "read_method": "GitHub fetch_blob exact UTF-8; commit/path supplied by root publication and pinned in report"
+    },
+    {
+      "commit": "af670a6875798642a7798a0f8952fae953154173",
+      "path": "codex-rs/hepta-agentd/src/calibrated_cell_activation_tests.rs",
+      "git_blob": "22b500c1975e6f674bee28adb39970f45fa07423",
+      "sha256": "ceb9c6b10430d333e4b6642ac1dc0872724271472b498457703fe69114816279",
+      "bytes": 14747,
+      "read_method": "GitHub fetch_blob exact UTF-8; commit/path supplied by root publication and pinned in report"
+    },
+    {
+      "commit": "af670a6875798642a7798a0f8952fae953154173",
+      "path": "qualification/decentralized_learning_20261206/calibrated_cell_activation_qualification/FINAL_QUALIFICATION.zh-CN.md",
+      "git_blob": "67976d3dc30a6c995f37ebf33505418454e3a03c",
+      "sha256": "6bb35a84284acf7a2ea6a107393724b885b196c0db2ae77e7a3112b738901127",
+      "bytes": 5208,
+      "read_method": "GitHub fetch_blob exact UTF-8; commit/path supplied by root publication and pinned in report"
+    },
+    {
+      "commit": "9c0dd24a40723fb1b4529530eb35d4c2bf11928f",
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+      "git_blob": "cf02e265626b5677796f86f569d16b6558987222",
+      "sha256": "b93056ee5e798f062678f223521d50c57f8edc1839f5bc0f7025c9385857b509",
+      "bytes": 16648,
+      "read_method": "GitHub fetch_file pinned commit"
+    }
+  ],
+  "independent_review": {
+    "reviewer": "/root/hepta_learning_audit",
+    "scope": [
+      "Bayes 0/1 lower bound (1)",
+      "soft one-hot square-loss decomposition (3)",
+      "partition router union bound (9)",
+      "paired one-sided Hoeffding coefficient (14)",
+      "risk one-hot plus intercept exact linear dependence"
+    ],
+    "incorporated_conditions": [
+      "Soft vector and hard one-hot prediction spaces have different square-loss minima.",
+      "An alias subset of mass m contributes m/2 under equal conditional labels, not a universal global 1/2.",
+      "Expert imitation delta_j is over the whole true partition, not merely successful router cases.",
+      "Count routed abstention/invalid route consistently with the declared loss.",
+      "One-sided Hoeffding uses range length 2, iid within-domain samples, predeclared comparisons, n_j >= 1; no conclusion for zero-sample domains.",
+      "Across-domain independence is not needed for a union bound.",
+      "Upper error-difference bound can be clipped to 1.",
+      "Native raw 15-column design is rank-deficient; positive Gram must concern an effective subspace."
+    ],
+    "not_claimed": [
+      "Entire document externally reviewed",
+      "Empirical assumptions validated for all HCSN dynamics",
+      "Online foundation emergence proved",
+      "Useful-work gain certified"
+    ]
+  },
+  "mathematical_conventions": {
+    "normalized_one_hot_total_square_loss": "sum of coordinate squared errors per example; coordinate mean divides by K",
+    "q24_square_units": "multiply normalized square losses by (2^24)^2",
+    "communication_entropy": "bits; all added timing/routing information belongs to message alphabet",
+    "statistical_log": "natural logarithm in equation (14)",
+    "parameters": "ideal real affine equations (7)-(8), not a claim that Q24-rounded output preservation uniquely identifies parameter bytes"
+  },
+  "publication": "Create tree entries serially under the parent agent; this author created blobs only."
+}

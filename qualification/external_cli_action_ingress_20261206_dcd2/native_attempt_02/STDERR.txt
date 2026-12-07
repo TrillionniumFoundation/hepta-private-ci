@@ -1,0 +1,23 @@
+test_abrupt_recorder_death_preserves_received_prefix_without_success (observe_cli_action_tests.CaptureTests) ... ok
+test_actual_process_captures_whole_final_and_does_not_repeat_original_attempt (observe_cli_action_tests.CaptureTests) ... ERROR
+test_changed_binary_refuses_before_dispatch (observe_cli_action_tests.CaptureTests) ... ok
+test_child_exit_between_poll_and_kill_still_saves_unknown (observe_cli_action_tests.CaptureTests) ... ok
+test_duplicate_task_keys_refuse_before_dispatch (observe_cli_action_tests.CaptureTests) ... ok
+test_incomplete_or_different_cli_answer_refuses_capture (observe_cli_action_tests.CaptureTests) ... ok
+test_parent_reservation_sync_failure_never_dispatches (observe_cli_action_tests.CaptureTests) ... ok
+test_timeout_retains_original_unknown_without_another_provider_call (observe_cli_action_tests.CaptureTests) ... ok
+
+======================================================================
+ERROR: test_actual_process_captures_whole_final_and_does_not_repeat_original_attempt (observe_cli_action_tests.CaptureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/qianqi/hepta-live-dcd208/external-cli-action-v2/observe_cli_action_tests.py", line 70, in test_actual_process_captures_whole_final_and_does_not_repeat_original_attempt
+    result = module.capture(args)
+  File "/Users/qianqi/hepta-live-dcd208/external-cli-action-v2/observe_cli_action.py", line 235, in capture
+    raise CaptureError("original model deadline expired; outcome remains unknown")
+observe_cli_action.CaptureError: original model deadline expired; outcome remains unknown
+
+----------------------------------------------------------------------
+Ran 8 tests in 8.705s
+
+FAILED (errors=1)

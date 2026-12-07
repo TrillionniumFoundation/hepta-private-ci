@@ -1,0 +1,41 @@
+test_abrupt_recorder_death_preserves_received_prefix_without_success (observe_cli_action_tests.CaptureTests) ... ok
+test_actual_process_captures_whole_final_and_does_not_repeat_original_attempt (observe_cli_action_tests.CaptureTests) ... ok
+test_changed_binary_refuses_before_dispatch (observe_cli_action_tests.CaptureTests) ... ok
+test_child_exit_between_poll_and_kill_still_saves_unknown (observe_cli_action_tests.CaptureTests) ... ERROR
+test_duplicate_task_keys_refuse_before_dispatch (observe_cli_action_tests.CaptureTests) ... ok
+test_incomplete_or_different_cli_answer_refuses_capture (observe_cli_action_tests.CaptureTests) ... ok
+test_parent_reservation_sync_failure_never_dispatches (observe_cli_action_tests.CaptureTests) ... ok
+test_timeout_retains_original_unknown_without_another_provider_call (observe_cli_action_tests.CaptureTests) ... ERROR
+
+======================================================================
+ERROR: test_child_exit_between_poll_and_kill_still_saves_unknown (observe_cli_action_tests.CaptureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/qianqi/hepta-live-dcd208/external-cli-action-v2/observe_cli_action_tests.py", line 145, in test_child_exit_between_poll_and_kill_still_saves_unknown
+    self.assertEqual((self.root / "provider-calls").read_text(), "called\n")
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/4b/3k3pz4g52rqf29hjr083nzd00000gn/T/tmpz_nn4ea2/provider-calls'
+
+======================================================================
+ERROR: test_timeout_retains_original_unknown_without_another_provider_call (observe_cli_action_tests.CaptureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/qianqi/hepta-live-dcd208/external-cli-action-v2/observe_cli_action_tests.py", line 100, in test_timeout_retains_original_unknown_without_another_provider_call
+    self.assertEqual((self.root / "provider-calls").read_text(), "called\n")
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/4b/3k3pz4g52rqf29hjr083nzd00000gn/T/tmp2hcxifom/provider-calls'
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.979s
+
+FAILED (errors=2)

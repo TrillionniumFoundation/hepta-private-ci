@@ -1,0 +1,33 @@
+{
+  "checks": 1920,
+  "rows": 192,
+  "failures": 0,
+  "bitwise_prediction_replays": 192,
+  "refits": 0,
+  "physical_forward_replays": 0,
+  "qualifications": "Stored feature-to-head arithmetic and metrics; not a new dynamics proof.",
+  "all_same_stride_mse_improvements": true,
+  "fresh_retention_failures": [
+    {
+      "seed": 65203,
+      "distribution": "id",
+      "method": "adjoint16",
+      "mse_delta": -5.667316129905497,
+      "a_mse_delta": -11.187264865479417,
+      "b_mse_delta": 0.005660887446710332,
+      "fresh_b_within_development_tolerance": false
+    },
+    {
+      "seed": 65323,
+      "distribution": "ood",
+      "method": "program16",
+      "mse_delta": -0.04413341651781977,
+      "a_mse_delta": -0.10037358075014846,
+      "b_mse_delta": 0.019355999652979572,
+      "fresh_b_within_development_tolerance": false
+    }
+  ],
+  "maximum_fresh_mass_error": 9.5367431640625e-07,
+  "statistics_scope": "Descriptive arithmetic mean across six fixed initializations; no population significance claim.",
+  "source_sha256": "5695dd652a948506c202ab91d5ca37f9da1e70a52cca169ac5995916b66570dd"
+}

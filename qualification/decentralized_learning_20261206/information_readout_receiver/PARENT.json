@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.receiver-information-parent.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "event_source_commit": "4283be78bd4fc7171e48eb23d8f9ad8111f70388",
+  "parent_fit_commit": "5b6aec2971b1a75e3132296e32867f23453e79c4",
+  "parent_closure_sha256": "69a6526c0616442a11f01ecf8e311919a1c9fc56c58922b65c9a59b2c1a6c0ed",
+  "relative_sources": {
+    "event_message_quality/message_policy.py": "bd9fe3668265f785c41d73bf9196511b669415e619e599f5479c655a500ae78e",
+    "ingress_edit/UPSTREAM.json": "5e769f0994f15592509ec7e97762c8f2bd0af1761fb0f2d70429522be1e29912"
+  },
+  "parent_artifacts": {
+    "65201_frozen.npz": "453e3005694ed54e8072eceb420cc5b384dfaccf136db18f53b96b87267dbeb5",
+    "65201_program16_11.npz": "34c5d978dae3337c954a93ba7512ea4a02c7a6e04525253543c4542fcd012102",
+    "65203_frozen.npz": "9930e09377bee5ae78ce562dbb3a61c8b8ffc6428ba7fcdfb51dc6ddb4e3a24c",
+    "65203_program16_11.npz": "6b5a37b1c011346a119459dac9426364b53b22a7cdd574347b4eee88900e184f",
+    "65209_frozen.npz": "f41a03b7a3276b9aac9e480dad577391ca43935e3745a47defcf9cb71a61ec43",
+    "65209_program16_11.npz": "604dcc8ec2d876015259691dd78e077da282aff478c357ceb2bf2fc376bfae3d",
+    "65311_frozen.npz": "56b3e65709adf579b0a904021d4639f0c8f23623b8837b18858bfa848bd6345f",
+    "65311_program16_11.npz": "cb7a205e994dd6754d5ad6c6b9bfd0f9ff3d75f9cec4b0daa31ad8deddd7606f",
+    "65317_frozen.npz": "6c61dee76082d4a2d81202e04aa770711609f85b605103d84d859b5138a24bd8",
+    "65317_program16_11.npz": "d1f4d92b084cbcda5e7b065fd1c06fed80c8c1b87ea1077166fb5d2db4d4a53f",
+    "65323_frozen.npz": "697daee38a0c4171d73771161106425e58dd96fff78533a45946b8676b803776",
+    "65323_program16_11.npz": "6cbfb945399f8fb7c468eb5854bdacbd4bd283edc33f1a8a8daad913a6e406f2"
+  },
+  "inherited_parent_costs": {
+    "inner": {
+      "status": "complete",
+      "error": null,
+      "wall_seconds_after_imports": 64.7578991320006,
+      "cpu_seconds_after_imports": 64.587680199,
+      "max_rss_platform_units": 106604,
+      "counts": {
+        "forward64": 474,
+        "forward32": 324,
+        "episodes64": 53184,
+        "episodes32": 19056,
+        "backward": 102,
+        "head_fits": 468,
+        "reference_forward32": 6,
+        "reference_episodes32": 48
+      },
+      "external_model_calls": 0,
+      "gpu_used": false
+    },
+    "outer": {
+      "command": [
+        "python",
+        "qualification/decentralized_learning_20261206/ingress_edit/run_study.py",
+        "fit",
+        "--upstream",
+        "/workspace/scratch/dcd208d0bfcd/hcsn-inputs",
+        "--output",
+        "qualification/decentralized_learning_20261206/ingress_edit_results/fit_attempt_01"
+      ],
+      "started_utc": "2026-12-06T10:06:41.745404+00:00",
+      "ended_utc": "2026-12-06T10:07:46.872722+00:00",
+      "exit_code": 0,
+      "wall_seconds_including_imports": 65.12732444699941,
+      "user_seconds": 61.590733,
+      "system_seconds": 3.365973,
+      "max_rss_platform_units": 106604,
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "source_commit": "4b5dc247e6e5eebe2e39fb84a876ed8f48a21012"
+    }
+  },
+  "expected_runtime": {
+    "python_major_minor": "3.12",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "thread_count": 1
+  }
+}

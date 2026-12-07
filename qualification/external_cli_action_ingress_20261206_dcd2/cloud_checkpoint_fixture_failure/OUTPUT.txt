@@ -1,0 +1,85 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:1127: ResourceWarning: subprocess 8 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/traceback.py:241: ResourceWarning: unclosed file <_io.BufferedWriter name=7>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/traceback.py:241: ResourceWarning: unclosed file <_io.BufferedReader name=8>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/traceback.py:241: ResourceWarning: unclosed file <_io.BufferedReader name=10>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ERROR
+test_duplicate_task_keys_refuse_before_dispatch (observe_cli_action_tests.CaptureTests.test_duplicate_task_keys_refuse_before_dispatch) ... ok
+test_incomplete_or_different_cli_answer_refuses_capture (observe_cli_action_tests.CaptureTests.test_incomplete_or_different_cli_answer_refuses_capture) ... ok
+test_parent_reservation_sync_failure_never_dispatches (observe_cli_action_tests.CaptureTests.test_parent_reservation_sync_failure_never_dispatches) ... ok
+test_timeout_retains_original_unknown_without_another_provider_call (observe_cli_action_tests.CaptureTests.test_timeout_retains_original_unknown_without_another_provider_call) ... FAIL
+
+======================================================================
+ERROR: test_child_exit_between_poll_and_kill_still_saves_unknown (observe_cli_action_tests.CaptureTests.test_child_exit_between_poll_and_kill_still_saves_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/dcd208-external-cli/observe_cli_action_tests.py", line 173, in test_child_exit_between_poll_and_kill_still_saves_unknown
+    with self.assertRaises(module.CaptureError):module.capture(args)
+                                                ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/dcd208-external-cli/observe_cli_action.py", line 225, in capture
+    process = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1204, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/dcd208-external-cli/observe_cli_action_tests.py", line 172, in <lambda>
+    module.subprocess, "Popen", side_effect=lambda *a, **k: self.ready_process(original_popen, *a, **k)):
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/dcd208-external-cli/observe_cli_action_tests.py", line 91, in ready_process
+    os.killpg(process.pid, signal.SIGKILL)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1204, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/dcd208-external-cli/observe_cli_action_tests.py", line 169, in exit_race
+    raise ProcessLookupError("injected child-exit race")
+ProcessLookupError: injected child-exit race
+
+======================================================================
+FAIL: test_timeout_retains_original_unknown_without_another_provider_call (observe_cli_action_tests.CaptureTests.test_timeout_retains_original_unknown_without_another_provider_call)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/dcd208-external-cli/observe_cli_action_tests.py", line 126, in test_timeout_retains_original_unknown_without_another_provider_call
+    with self.assertRaises(module.CaptureError):module.capture(args)
+                                                ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/dcd208-external-cli/observe_cli_action.py", line 225, in capture
+    process = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1204, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/dcd208-external-cli/observe_cli_action_tests.py", line 125, in <lambda>
+    with mock.patch.object(module.subprocess, "Popen", side_effect=lambda *a, **k: self.ready_process(original_popen, *a, **k)):
+                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/dcd208-external-cli/observe_cli_action_tests.py", line 93, in ready_process
+    self.fail("synthetic child did not reach its startup checkpoint")
+AssertionError: synthetic child did not reach its startup checkpoint
+
+----------------------------------------------------------------------
+Ran 8 tests in 30.301s
+
+FAILED (failures=1, errors=1)

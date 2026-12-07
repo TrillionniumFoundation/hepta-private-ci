@@ -1,0 +1,64 @@
+{
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "parent_source_commit": "4b5dc247e6e5eebe2e39fb84a876ed8f48a21012",
+  "parent_fit_commit": "5b6aec2971b1a75e3132296e32867f23453e79c4",
+  "parent_archive_sha256": "86a69098991f4ac4c324add887f6e371b10a115635406d213fad9cf202c5af84",
+  "parent_archive_git_blob": "ff4af4d593655d851225192e15df1b085c25d9e3",
+  "parent_archive_bytes": 1346208,
+  "parent_source_files": {
+    "engine.py": "02f9f4eb69e9320325087f6af39b449c4790f86a7bdea836ff68d8ba8bcf19cb",
+    "UPSTREAM.json": "5e769f0994f15592509ec7e97762c8f2bd0af1761fb0f2d70429522be1e29912"
+  },
+  "parent_fit_files": {
+    "CANDIDATES.json": "69a6526c0616442a11f01ecf8e311919a1c9fc56c58922b65c9a59b2c1a6c0ed",
+    "FIT.json": "aae7ca99a288fd8695447a74a3cde496597166846144571110fe9138f823551e",
+    "EXECUTION.json": "482909fae01e5891083c3c53f0bff143c6d7e4986aeec09128029aa3d83d6c93",
+    "SOURCE.json": "bbdf10175701db4cfbff91b1726fbc4792f61946a5f09bbfd8574fcb8badaea1"
+  },
+  "parent_fit_execution": {
+    "inner": {
+      "status": "complete",
+      "error": null,
+      "wall_seconds_after_imports": 64.7578991320006,
+      "cpu_seconds_after_imports": 64.587680199,
+      "max_rss_platform_units": 106604,
+      "counts": {
+        "forward64": 474,
+        "forward32": 324,
+        "episodes64": 53184,
+        "episodes32": 19056,
+        "backward": 102,
+        "head_fits": 468,
+        "reference_forward32": 6,
+        "reference_episodes32": 48
+      },
+      "external_model_calls": 0,
+      "gpu_used": false
+    },
+    "outer": {
+      "command": [
+        "python",
+        "qualification/decentralized_learning_20261206/ingress_edit/run_study.py",
+        "fit",
+        "--upstream",
+        "/workspace/scratch/dcd208d0bfcd/hcsn-inputs",
+        "--output",
+        "qualification/decentralized_learning_20261206/ingress_edit_results/fit_attempt_01"
+      ],
+      "started_utc": "2026-12-06T10:06:41.745404+00:00",
+      "ended_utc": "2026-12-06T10:07:46.872722+00:00",
+      "exit_code": 0,
+      "wall_seconds_including_imports": 65.12732444699941,
+      "user_seconds": 61.590733,
+      "system_seconds": 3.365973,
+      "max_rss_platform_units": 106604,
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "source_commit": "4b5dc247e6e5eebe2e39fb84a876ed8f48a21012"
+    }
+  }
+}

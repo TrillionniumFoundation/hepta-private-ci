@@ -1,0 +1,466 @@
+{
+  "schema": "hepta.deployment.observations.v1",
+  "targets": {
+    "primary": "x230",
+    "fallback": "mac",
+    "agent": "hepta"
+  },
+  "x230": {
+    "failed_preflight": {
+      "at_unix_ms": 1796555569374,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a24b0e36a6-e37d-13b92",
+      "launch_nonce": "29705b9ab5efa11c4d591f143b3bb878",
+      "log_bytes": {
+        "stderr": {
+          "seen": 97,
+          "stored": 97
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "failed_preflight_error": "Traceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\nKeyError: 'returncode'\n",
+    "preflight": {
+      "schema": "hepta.isolated-deployment.preflight.v1",
+      "host": "x230",
+      "previous_probe": "1a24b0e36a6-e37d-13b92 failed with missing timeout returncode; no deployment attempted",
+      "platform": "Linux-6.8.0-142-generic-x86_64-with-glibc2.39",
+      "architecture": "x86_64",
+      "libc": [
+        "glibc",
+        "2.39"
+      ],
+      "tools": {
+        "rustc": {
+          "path": "/home/qian/.cargo/bin/rustc",
+          "version": {
+            "returncode": 0,
+            "stdout": "rustc 1.95.0 (59807616e 2026-04-14)\n"
+          }
+        },
+        "cargo": {
+          "path": "/home/qian/.cargo/bin/cargo",
+          "version": {
+            "returncode": 0,
+            "stdout": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n"
+          }
+        },
+        "just": {
+          "path": "/home/qian/.cargo/bin/just",
+          "version": {
+            "returncode": 0,
+            "stdout": "just 1.51.0\n"
+          }
+        },
+        "cc": {
+          "path": "/usr/bin/cc",
+          "version": {
+            "returncode": 0,
+            "stdout": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+          }
+        },
+        "clang": {
+          "path": "/usr/bin/clang",
+          "version": {
+            "returncode": 0,
+            "stdout": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin\n"
+          }
+        },
+        "git": {
+          "path": "/usr/bin/git",
+          "version": {
+            "returncode": 0,
+            "stdout": "git version 2.43.0\n"
+          }
+        },
+        "python3": {
+          "path": "/usr/bin/python3",
+          "version": {
+            "returncode": 0,
+            "stdout": "Python 3.12.3\n"
+          }
+        },
+        "node": {
+          "path": "/usr/bin/node",
+          "version": {
+            "returncode": 0,
+            "stdout": "v22.23.3\n"
+          }
+        }
+      },
+      "source": "/home/qian/workspace/hepta-private-ci-kg-converge",
+      "source_exists": true,
+      "source_head": {
+        "returncode": 0,
+        "stdout": "1b8779893207d3358362c493cbb8c637ecb7bf98\n"
+      },
+      "cargo_registry_exists": false,
+      "configured_model_files": {
+        "/home/qian/.codex/config.toml": false,
+        "/home/qian/.codex/auth.json": false,
+        "/home/qian/.config/hepta/config.toml": false
+      }
+    },
+    "status": {
+      "at_unix_ms": 1796555610289,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a24b0f13e2-e37d-13ba1",
+      "launch_nonce": "377ed068ab2cd0c1facb4b007a48383b",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 2274,
+          "stored": 2274
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "source_access": {
+      "schema": "hepta.x230.source-access.v1",
+      "host": "x230",
+      "remote": {
+        "exit_code": 0,
+        "elapsed_seconds": 12.31332788337022,
+        "heads": [
+          "494689d10dde0883f9140b9ed6c42f1c97833fac"
+        ],
+        "error_category": null
+      },
+      "rustup": {
+        "exit_code": 0,
+        "toolchains": [
+          "1.95.0-x86_64-unknown-linux-gnu (active, default)",
+          "1.96.0-x86_64-unknown-linux-gnu",
+          "1.98.0-x86_64-unknown-linux-gnu"
+        ]
+      }
+    },
+    "origin_shape": {
+      "host": "x230",
+      "source": "/home/qian/workspace/hepta-private-ci-kg-converge",
+      "origin_shape": {
+        "scheme": "https",
+        "hostname": "github.com",
+        "repository_path": "/TrillionniumFoundation/hepta-private-ci.git",
+        "userinfo_present": false
+      },
+      "rust_toolchain_toml": "[toolchain]\nchannel = \"1.95.0\"\ncomponents = [\"clippy\", \"rustfmt\", \"rust-src\"]\n"
+    },
+    "preparation_job": "1a24b19c90b-e37d-13c0c",
+    "preparation_state": "submitted; completion not yet observed"
+  },
+  "mac": {
+    "preflight": {
+      "schema": "hepta.fallback-deployment.preflight.v1",
+      "host": "mac",
+      "architecture": "arm64",
+      "provider_root": "/Users/qianqi/Library/Application Support/HEPTA/provider/v149-r2",
+      "binaries": {
+        "/Users/qianqi/Library/Application Support/HEPTA/provider/v149-r2/runtime/codex-cli/bin/codex": {
+          "exists": true,
+          "realpath": "/Users/qianqi/Library/Application Support/HEPTA/provider/v149-r2/runtime/codex-cli/bin/codex",
+          "version": {
+            "returncode": 0,
+            "stdout": "codex-cli 0.166.0-alpha.5.1\n"
+          }
+        },
+        "/opt/homebrew/bin/codex": {
+          "exists": true,
+          "realpath": "/opt/homebrew/lib/node_modules/@openai/codex/bin/codex.js",
+          "version": {
+            "returncode": 127,
+            "stdout": ""
+          }
+        }
+      },
+      "tools": {
+        "rustc": {
+          "path": "/opt/homebrew/opt/rustup/bin/rustc",
+          "version": {
+            "returncode": 0,
+            "stdout": "rustc 1.95.0 (59807616e 2026-04-14)\n"
+          }
+        },
+        "cargo": {
+          "path": "/opt/homebrew/opt/rustup/bin/cargo",
+          "version": {
+            "returncode": 0,
+            "stdout": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n"
+          }
+        },
+        "just": {
+          "path": null,
+          "version": null
+        },
+        "cc": {
+          "path": "/usr/bin/cc",
+          "version": {
+            "returncode": 0,
+            "stdout": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n"
+          }
+        },
+        "clang": {
+          "path": "/usr/bin/clang",
+          "version": {
+            "returncode": 0,
+            "stdout": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n"
+          }
+        },
+        "git": {
+          "path": "/usr/bin/git",
+          "version": {
+            "returncode": 0,
+            "stdout": "git version 2.54.0 (Apple Git-157)\n"
+          }
+        },
+        "python3": {
+          "path": "/usr/bin/python3",
+          "version": {
+            "returncode": 0,
+            "stdout": "Python 3.9.6\n"
+          }
+        },
+        "node": {
+          "path": null,
+          "version": null
+        }
+      },
+      "provider_script": {
+        "sha256": "f14dad67147fd9c66dc42ad36222c94da35418fee64761e9843871abdfbdf3bb",
+        "cli_flags": [
+          "--codex",
+          "--max-evidence-bytes",
+          "--model",
+          "--port",
+          "--retained-claims",
+          "--retained-claims-sha256",
+          "--state",
+          "--timeout",
+          "--workers"
+        ],
+        "git_head": {
+          "returncode": 128,
+          "stdout": ""
+        },
+        "local_files": [
+          "provider_codex_host.py",
+          "provider_openai_compatible.py",
+          "phone_observation_tools.py",
+          "task_postconditions.py",
+          "model_health.py",
+          "daily_provider.py",
+          "phone_task_guards.py",
+          "ssh_exec_persistent_bridge.py"
+        ]
+      }
+    },
+    "preflight_status": {
+      "at_unix_ms": 1796555718168,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a24b10bb7a-e37d-13bb1",
+      "launch_nonce": "7ade5a395c59c961628361f2af9de042",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 2928,
+          "stored": 2928
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "provider_binary": {
+      "path": "/Users/qianqi/Library/Application Support/HEPTA/provider/v149-r2/runtime/codex-cli/bin/codex",
+      "sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+      "login_status": {
+        "returncode": 0,
+        "logged_in_marker": true
+      }
+    },
+    "inspection_status": {
+      "at_unix_ms": 1796555795476,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a24b11ea2a-e37d-13bbd",
+      "launch_nonce": "18e38bdcfca8e2d71be595720ae4ec8e",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 10999,
+          "stored": 10999
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "actual_provider_review": {
+    "job_id": "1a24b15f6a4-e37d-13be5",
+    "status": {
+      "at_unix_ms": 1796556119546,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a24b15f6a4-e37d-13be5",
+      "launch_nonce": "05b38e8888b239efcec8119384c6f4a7",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 899,
+          "stored": 899
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "execution": {
+      "directory": "/Users/qianqi/hepta-live-dcd208/teacher-review-attempt-01",
+      "attempt_id": "hepta-live-code-review-20261206-dcd208-01",
+      "returncode": 0,
+      "elapsed_seconds": 58.895712458,
+      "files": {
+        "INTENT.json": {
+          "bytes": 597,
+          "sha256": "da4afa124a23c06a0643bea7f8e5298b8904030014ecec08bba1083ee1da7876"
+        },
+        "PROMPT.txt": {
+          "bytes": 12073,
+          "sha256": "570212b1de8c54957bc0542de99a6553a7148e51e1bce8a5cb9957f4a559e60c"
+        },
+        "EVENTS.jsonl": {
+          "bytes": 1119,
+          "sha256": "4d1d6c16be411526da0d8860c5540bc046b1760c1b27ef9930077fc2f84e0c02"
+        },
+        "STDERR.txt": {
+          "bytes": 119,
+          "sha256": "452888a3ace2771b46766a77851dbfb1fefa7c0f33d78bdd6fc3352e36f870e0"
+        },
+        "ANSWER.json": {
+          "bytes": 540,
+          "sha256": "76089cb2cf2e330b759bb2b990aa5468882840ac24b250318a5a38242f527448"
+        }
+      },
+      "training_admission": false
+    },
+    "answer": "{\n  \"findings\": [],\n  \"integration_requirements\": [\n    \"Upstream must validate score semantics, policy currentness, and candidate completeness; this adapter only converts and binds supplied assertions.\",\n    \"Training must bind each teacher disposition to the original request commitment and freeze profile meanings before observing labels or selecting a fit.\",\n    \"Verify that Q24 quantization preserves routing distinctions required by the task, or explicitly accept imitation error from feature collisions.\"\n  ],\n  \"tests_run\": false\n}",
+    "qualified_native_observation": false,
+    "training_admission": false,
+    "source_scope": "original numeric adapter before OOD threshold correction; response is not a correctness proof"
+  },
+  "constraints": {
+    "no_credentials_read_or_exported": true,
+    "raw_real_session_kept_on_original_host": true,
+    "no_new_automation": true,
+    "no_production_service_restarted": true
+  }
+}

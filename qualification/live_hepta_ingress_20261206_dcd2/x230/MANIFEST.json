@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.x230.readonly-inventory.v1",
+  "host": "x230",
+  "scope": "Read-only Hepta runtime metadata; no environment values, full process argv, credentials or user turn payloads. No product service launch/restart or default changes.",
+  "jobs": [
+    {
+      "name": "01_runtime",
+      "job_id": "1a24b04177f-e37d-13b45",
+      "idempotency_key": "hepta-x230-runtime-readonly-dcd208d0bfcd-v1",
+      "request_digest": "e73afef3759c0550388d74ee82c392432ee82510fbf95eec2ab72c0d33f3b0d3",
+      "stdout_complete": true,
+      "stderr_bytes": 0,
+      "terminal_state": "succeeded",
+      "exit_code": 0
+    },
+    {
+      "name": "02_locator",
+      "job_id": "1a24b077ef1-e37d-13b5f",
+      "idempotency_key": "hepta-x230-runtime-readonly-dcd208d0bfcd-v2",
+      "request_digest": "e26acc4ae6636e202090b0bb968f373514dcc17dade28a3864b7acca1e1ddfe0",
+      "stdout_complete": true,
+      "stderr_bytes": 0,
+      "terminal_state": "succeeded",
+      "exit_code": 0
+    },
+    {
+      "name": "03_entrypoints",
+      "job_id": "1a24b08f429-e37d-13b6c",
+      "idempotency_key": "hepta-x230-runtime-readonly-dcd208d0bfcd-v3",
+      "request_digest": "ad2b72516a804fd2883054b59e6b5c90609125679580f94625153272022dcc5e",
+      "stdout_complete": true,
+      "stderr_bytes": 0,
+      "terminal_state": "succeeded",
+      "exit_code": 0
+    },
+    {
+      "name": "04_source_entry",
+      "job_id": "1a24b0a3ac9-e37d-13b76",
+      "idempotency_key": "hepta-x230-runtime-readonly-dcd208d0bfcd-v4",
+      "request_digest": "48fb051e702051ae83d6932576a52e48e551186fa4162b59d5458e19a2583d12",
+      "stdout_complete": true,
+      "stderr_bytes": 0,
+      "terminal_state": "unknown",
+      "exit_code": null
+    }
+  ],
+  "limitations": [
+    "Finite discovery paths; absence of a matched runtime is not proof of no installation anywhere.",
+    "Fourth probe stdout fully read; terminal status observation failed via SSH and remains unknown.",
+    "Operator terminal and paper qualification sockets are not learning authority endpoints."
+  ],
+  "publication_scope": "Only task-relevant metadata summaries, probe source and sanitized process receipts are published. Full private original stdout is retained locally and bound below by byte count and SHA256.",
+  "local_archive": "/workspace/scratch/dcd208d0bfcd/hepta-x230-inventory",
+  "raw_stdout": [
+    {
+      "name": "01_runtime",
+      "bytes": 28410,
+      "sha256": "dff6733640ce1c14fee9dc8a91b97d7596f247e0a7c9cc2cf474a1792c9ce7ee"
+    },
+    {
+      "name": "02_locator",
+      "bytes": 95754,
+      "sha256": "3ee5e995232ef145b1cd44816b1e6d334c9b5342e77d7842e6222c0b65089a0a"
+    },
+    {
+      "name": "03_entrypoints",
+      "bytes": 21763,
+      "sha256": "b3d5441f3f1003b182a83f7d47f982bd23c37e0800b4c7d91a4e87a6a2eb80e3"
+    },
+    {
+      "name": "04_source_entry",
+      "bytes": 7481,
+      "sha256": "176eeedc75a812e2841c1cbd967fcb4399d3dc0e1917e70ce485ef9f74df234a"
+    }
+  ],
+  "probe_source": [
+    {
+      "name": "01_runtime",
+      "bytes": 5624,
+      "sha256": "52370dfe9a7002b4d74f16e0860275d76bdf9076b0b850e3ab2acb86abe45a83"
+    },
+    {
+      "name": "02_locator",
+      "bytes": 3385,
+      "sha256": "b53e9b1ba441405fe585b00e8da88484ed3578a4524be181c2250189516695fe"
+    },
+    {
+      "name": "03_entrypoints",
+      "bytes": 3223,
+      "sha256": "eab354c45f8c939b643f10c0620805a29b22551a1374732afb29b19a4f53dd9f"
+    },
+    {
+      "name": "04_source_entry",
+      "bytes": 4177,
+      "sha256": "043e484cf4fb6e1008072b8965e461c561ed1ee27bd7a8ffb8ce6517dc21ede0"
+    }
+  ]
+}

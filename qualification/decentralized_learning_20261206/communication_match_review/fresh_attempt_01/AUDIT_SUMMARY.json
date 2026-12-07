@@ -1,0 +1,140 @@
+{
+  "status": "pass",
+  "generated_at_utc": "2026-12-06T10:43:21.621030+00:00",
+  "scope": "Independent stored fresh replay. Zero model forwards, head solves/refits, adjoints, or selection changes.",
+  "limitations": [
+    "State invariants are saved-summary checks, not a physical rerun.",
+    "Each budget arm may select a different cached hidden setting and head at each stride; cross-budget comparisons are policies under different budgets, not necessarily the same weights.",
+    "Only six template replication units; episode reuse does not increase the model sample size.",
+    "Logical payload ratios exclude real WAN costs and do not certify dynamic latency or jitter."
+  ],
+  "fit_commit": "2d29eb9b16916ced738e873e4640cc3de0044298",
+  "fit_manifest_sha256": "eab70d3d9c75f661a7e13614b26047874300fe10188f1bf27723b0cac768061f",
+  "fresh_manifest_sha256": "34e92eef227b7c0bb5cf86a9d576816aa7c6bdeff9af8d2d0e0ca166dfb94c5b",
+  "audit_source_sha256": "510fc97ab13a374ef7a5f217f4d8a36d6d5acf85a3136a9c2684e8efae74defb",
+  "fit_helper_sha256": "662611c3fc4e355ba966bfc3cf0f58d6d07207baf6cf6b2243575dab696fdd28",
+  "numeric_helper_sha256": "b7cf5941df6ce2b7072cdc0635f69c5e27feea36b9430c55dee71659e90edb4c",
+  "outer_receipt_sha256": "d55e189456dbcf0fd90c3684c5883fd531409d808c0c8d2fb5f5327c89e16f8c",
+  "counts": {
+    "checks": 6623,
+    "failures": 0,
+    "fresh_rows": 240,
+    "same_stride_retention": 144,
+    "cross_budget_comparisons": 180,
+    "head_recalibration_comparisons": 48,
+    "refits": 0,
+    "model_forwards": 0
+  },
+  "prediction32_bitwise_mismatches": 0,
+  "execution": {
+    "status": "complete",
+    "error": null,
+    "wall_seconds_after_imports": 121.26258665299974,
+    "cpu_seconds_after_imports": 120.300273601,
+    "max_rss_platform_units": 73060,
+    "counts": {
+      "forward64": 0,
+      "forward32": 240,
+      "episodes64": 0,
+      "episodes32": 245760,
+      "backward": 0,
+      "head_fits": 0,
+      "reference_forward32": 0,
+      "reference_episodes32": 0
+    },
+    "inherited_parent_costs": {
+      "inner": {
+        "status": "complete",
+        "error": null,
+        "wall_seconds_after_imports": 64.7578991320006,
+        "cpu_seconds_after_imports": 64.587680199,
+        "max_rss_platform_units": 106604,
+        "counts": {
+          "forward64": 474,
+          "forward32": 324,
+          "episodes64": 53184,
+          "episodes32": 19056,
+          "backward": 102,
+          "head_fits": 468,
+          "reference_forward32": 6,
+          "reference_episodes32": 48
+        },
+        "external_model_calls": 0,
+        "gpu_used": false
+      },
+      "outer": {
+        "command": [
+          "python",
+          "qualification/decentralized_learning_20261206/ingress_edit/run_study.py",
+          "fit",
+          "--upstream",
+          "/workspace/scratch/dcd208d0bfcd/hcsn-inputs",
+          "--output",
+          "qualification/decentralized_learning_20261206/ingress_edit_results/fit_attempt_01"
+        ],
+        "started_utc": "2026-12-06T10:06:41.745404+00:00",
+        "ended_utc": "2026-12-06T10:07:46.872722+00:00",
+        "exit_code": 0,
+        "wall_seconds_including_imports": 65.12732444699941,
+        "user_seconds": 61.590733,
+        "system_seconds": 3.365973,
+        "max_rss_platform_units": 106604,
+        "thread_environment": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1"
+        },
+        "source_commit": "4b5dc247e6e5eebe2e39fb84a876ed8f48a21012"
+      }
+    },
+    "hidden_candidates_generated": 0,
+    "external_model_calls": 0,
+    "gpu_used": false
+  },
+  "outer_execution": {
+    "command": [
+      "python3",
+      "/workspace/scratch/dcd208d0bfcd/hepta-research/qualification/decentralized_learning_20261206/communication_match/run_study.py",
+      "evaluate",
+      "--upstream",
+      "/workspace/scratch/dcd208d0bfcd/hcsn-inputs",
+      "--parent-fit",
+      "/workspace/scratch/dcd208d0bfcd/hepta-research/qualification/decentralized_learning_20261206/ingress_edit_results/fit_attempt_01",
+      "--output",
+      "/tmp/communication-match-dcd208d0bfcd/fresh_attempt_01",
+      "--source-commit",
+      "89266015a2a99bfd76ed90f2460b6abf0d71d344",
+      "--fit",
+      "/workspace/scratch/dcd208d0bfcd/hepta-research/qualification/decentralized_learning_20261206/communication_match_results/fit_attempt_01",
+      "--fit-commit",
+      "2d29eb9b16916ced738e873e4640cc3de0044298",
+      "--fit-manifest-sha256",
+      "eab70d3d9c75f661a7e13614b26047874300fe10188f1bf27723b0cac768061f"
+    ],
+    "source_commit": "89266015a2a99bfd76ed90f2460b6abf0d71d344",
+    "fit_commit": "2d29eb9b16916ced738e873e4640cc3de0044298",
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "started_utc": "2026-12-06T10:36:00.946125+00:00",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "logical_cpus": 9,
+    "cpu_affinity_count": 9,
+    "status": "complete",
+    "concurrent_studies_possible": true,
+    "ended_utc": "2026-12-06T10:38:02.399499+00:00",
+    "exit_code": 0,
+    "wall_seconds_including_imports": 121.45163359400249,
+    "user_seconds": 119.332468,
+    "system_seconds": 1.158541,
+    "max_rss_platform_units": 73060
+  },
+  "failures": [],
+  "audit_wall_seconds": 1.3164608020015294,
+  "audit_cpu_seconds": 1.0728728850000002,
+  "complete_json_sha256": "a77427b7552467c67ac730ad7d08b0ab9f3ac77ee4819e36459de78d4bd2e786"
+}
