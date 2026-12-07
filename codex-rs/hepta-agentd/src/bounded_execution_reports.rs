@@ -15,6 +15,11 @@ use crate::cell_semantic_wire::require_digest;
 use crate::bounded_execution_measurements as measurements;
 use crate::bounded_execution_membership as membership;
 
+#[path = "bounded_execution_selected.rs"]
+mod selected;
+pub use selected::SelectedSoftwareOriginalReportsV1;
+pub use selected::SelectedSoftwareSelectorV1;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct BoundedExecutionReportPinsV1 {
     pub policy: Digest32,
@@ -47,6 +52,7 @@ pub struct BoundedExecutionQualificationV1 {
     measured_ece_ppm: u32,
     source: Vec<u8>,
     source_digest: Digest32,
+    selected_scope: Option<SelectedSoftwareSelectorV1>,
 }
 
 impl BoundedExecutionQualificationV1 {
@@ -132,6 +138,17 @@ impl BoundedExecutionQualificationV1 {
         if encoder != qualified_encoder {
             return Err("readiness encoder changed".into());
         }
+        Self::finish(pins, originals, encoder, measured_ece_ppm, source, None)
+    }
+
+    fn finish(
+        pins: BoundedExecutionReportPinsV1,
+        originals: BoundedExecutionOriginalReportsV1<'_>,
+        encoder: SemanticEncoderIdentityV1,
+        measured_ece_ppm: u32,
+        source: Vec<u8>,
+        selected_scope: Option<SelectedSoftwareSelectorV1>,
+    ) -> SemanticPredictionResultV1<Self> {
         let manifest: BTreeMap<String, String> = serde_json::from_slice(originals.source_manifest)?;
         if !(10..=64).contains(&manifest.len()) {
             return Err("complete bounded Python implementation manifest required".into());
@@ -195,6 +212,7 @@ impl BoundedExecutionQualificationV1 {
             measured_ece_ppm,
             source,
             source_digest,
+            selected_scope,
         })
     }
 
@@ -227,7 +245,12 @@ impl BoundedExecutionQualificationV1 {
     /// of a 1:1 pair or a selector changed by policy adoption. Passing that
     /// empirical gate does not establish selected-policy calibration.
     pub(crate) fn require_selected_policy_calibration(&self) -> SemanticPredictionResultV1<()> {
-        Err("candidate-mixture characterization is not selected-policy calibration; a separately frozen selector-bound qualification is required".into())
+        self.selected_scope.as_ref().map(|_| ()).ok_or_else(||
+            "candidate-mixture characterization is not selected-policy calibration; a separately frozen selector-bound qualification is required".into())
+    }
+
+    pub fn selected_policy_scope(&self) -> Option<&SelectedSoftwareSelectorV1> {
+        self.selected_scope.as_ref()
     }
 
     /// Resolve this exact pair to its pre-registered action episode. Replacing a

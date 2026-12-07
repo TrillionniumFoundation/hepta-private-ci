@@ -77,7 +77,7 @@ pub(crate) fn observe_terminal(
     read_pinned(
         &path.join("qualification.bin"),
         qualification,
-        4 * 1024 * 1024,
+        24 * 1024 * 1024,
     )?;
     read_pinned(&path.join("workload.json"), workload, 1024 * 1024)?;
     let terminal = read_bounded(&path.join("terminal.json"), 65536)?;

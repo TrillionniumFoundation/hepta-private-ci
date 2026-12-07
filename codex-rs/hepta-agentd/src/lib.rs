@@ -213,6 +213,8 @@ pub use bounded_execution_readiness::SignedBoundedExecutionReadinessV1;
 pub use bounded_execution_reports::BoundedExecutionOriginalReportsV1;
 pub use bounded_execution_reports::BoundedExecutionQualificationV1;
 pub use bounded_execution_reports::BoundedExecutionReportPinsV1;
+pub use bounded_execution_reports::SelectedSoftwareOriginalReportsV1;
+pub use bounded_execution_reports::SelectedSoftwareSelectorV1;
 pub use browser_servo::BrowserFinalUseInvocation;
 pub use browser_servo::BrowserServoCall;
 pub use browser_servo::BrowserServoError;
