@@ -46,7 +46,10 @@ def initial_model(width, identity, arm, seed):
 
 def fit_proposal(model, training, schedule, geometry, allowance, protocol):
     budget = MacBudget(allowance)
-    if protocol["schema"] in ("hepta.software-retention-development-protocol.v2", "hepta.software-retention-development-protocol.v3"):
+    if protocol["schema"] in (
+        "hepta.software-retention-development-protocol.v2",
+        "hepta.software-retention-development-protocol.v3",
+    ):
         from .software_joint_training import fit_joint_budget
 
         fitted, receipt = fit_joint_budget(
@@ -70,10 +73,17 @@ def fit_proposal(model, training, schedule, geometry, allowance, protocol):
                 if task == current:
                     continue
                 before, after = model.head(task), fitted.head(task)
-                equal = equal and all(np.array_equal(getattr(before, name), getattr(after, name)) for name in ("first", "second", "bias"))
+                equal = equal and all(
+                    np.array_equal(getattr(before, name), getattr(after, name))
+                    for name in ("first", "second", "bias")
+                )
                 a = model.bank.groups[model.bank._group(task)]
                 b = fitted.bank.groups[fitted.bank._group(task)]
-                equal = equal and a.steps[a.config["task_ids"].index(task)] == b.steps[b.config["task_ids"].index(task)]
+                equal = (
+                    equal
+                    and a.steps[a.config["task_ids"].index(task)]
+                    == b.steps[b.config["task_ids"].index(task)]
+                )
             if not equal:
                 raise RuntimeError("readout-only proposal changed a basis or old head")
             receipt["readout_basis_and_old_heads_equal"] = True
@@ -120,10 +130,22 @@ def phase(model, arm, current, training, development, protocol, directory, plan,
             raise ValueError("bounded current-context split proposal unavailable")
         specifications = [("continue_shared_current_context", model, "factor")]
         if protocol["schema"] == "hepta.software-retention-development-protocol.v3":
-            specifications.append(("frozen_shared_basis_new_readout", model, "frozen_readout"))
-        specifications.append(("split_current_context_then_private_function_update", split, "function_space_private"))
-        selection_reserve = (len(specifications) + 1) * sum(len(x) * max_cost for x, y in development.values())
-        allowance = (budget.limit - report_reserve - selection_reserve) // len(specifications)
+            specifications.append(
+                ("frozen_shared_basis_new_readout", model, "frozen_readout")
+            )
+        specifications.append(
+            (
+                "split_current_context_then_private_function_update",
+                split,
+                "function_space_private",
+            )
+        )
+        selection_reserve = (len(specifications) + 1) * sum(
+            len(x) * max_cost for x, y in development.values()
+        )
+        allowance = (budget.limit - report_reserve - selection_reserve) // len(
+            specifications
+        )
         for name, proposal, geometry in specifications:
             fitted, receipt = fit_proposal(
                 proposal, training, [current], geometry, allowance, protocol
@@ -300,7 +322,11 @@ def run_arm(arm, training, development, identity, width, protocol, root, plan):
 def run(train_path, development_path, protocol_path, output):
     raw = Path(protocol_path).read_bytes()
     protocol = json.loads(raw, object_pairs_hook=unique_object)
-    arm_names = ARMS_V3 if protocol["schema"] == "hepta.software-retention-development-protocol.v3" else ARMS
+    arm_names = (
+        ARMS_V3
+        if protocol["schema"] == "hepta.software-retention-development-protocol.v3"
+        else ARMS
+    )
     if (
         protocol["schema"]
         not in (

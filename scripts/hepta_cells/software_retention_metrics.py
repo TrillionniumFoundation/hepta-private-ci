@@ -135,17 +135,31 @@ def verify_reused_ridge(reference, inputs):
     if reference["relative_directory"] != directory:
         raise ValueError("only the predeclared retained ridge reference is supported")
     root = Path(__file__).parents[2] / directory
-    for name, key in (("RESULT.json", "result_sha256"), ("INPUTS.json", "inputs_sha256"), ("EVIDENCE.tar.gz", "archive_sha256")):
+    for name, key in (
+        ("RESULT.json", "result_sha256"),
+        ("INPUTS.json", "inputs_sha256"),
+        ("EVIDENCE.tar.gz", "archive_sha256"),
+    ):
         if hashlib.sha256((root / name).read_bytes()).hexdigest() != reference[key]:
             raise ValueError("original ridge reference commitment changed")
     original_inputs = json.loads((root / "INPUTS.json").read_bytes())
-    for key in ("train_file_sha256", "development_file_sha256", "encoder_identity", "width"):
+    for key in (
+        "train_file_sha256",
+        "development_file_sha256",
+        "encoder_identity",
+        "width",
+    ):
         if original_inputs[key] != inputs[key]:
             raise ValueError("reused ridge reference has different original inputs")
     result = json.loads((root / "RESULT.json").read_bytes())["ordinary_dual_ridge"]
-    return dict(status="verified_original_not_reexecuted", original_reference=reference,
-                original_result=result, new_fits=0, new_dense_mac=0,
-                original_training_dense_mac_already_paid=result["dense_mac"])
+    return dict(
+        status="verified_original_not_reexecuted",
+        original_reference=reference,
+        original_result=result,
+        new_fits=0,
+        new_dense_mac=0,
+        original_training_dense_mac_already_paid=result["dense_mac"],
+    )
 
 
 def seal_output(directory):

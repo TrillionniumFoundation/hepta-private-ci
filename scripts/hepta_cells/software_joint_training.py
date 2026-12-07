@@ -168,7 +168,8 @@ def fit_joint_budget(
                 trace_mac += projection_cost
                 rate_inputs = x @ model.head(task).first
             linear = (
-                geometry in ("function_space_private", "frozen_readout") or model.head(task).second is None
+                geometry in ("function_space_private", "frozen_readout")
+                or model.head(task).second is None
             )
             if linear:
                 cost = int(rate_inputs.size)
@@ -224,7 +225,11 @@ def fit_joint_budget(
             )
             try:
                 with np.errstate(over="raise", invalid="raise", divide="raise"):
-                    method = {"factor": "step", "function_space_private": "private_function_step", "frozen_readout": "readout_step"}[state["geometry"]]
+                    method = {
+                        "factor": "step",
+                        "function_space_private": "private_function_step",
+                        "frozen_readout": "readout_step",
+                    }[state["geometry"]]
                     step = getattr(current, method)
                     candidate, receipt = step(task, x, y, rate)
                     if receipt["forward_mac"] + receipt["gradient_mac"] != update:

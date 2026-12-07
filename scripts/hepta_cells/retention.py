@@ -180,13 +180,22 @@ class RetentionBank:
         x = _frozen(features)
         if x.ndim != 2 or x.shape[1] != head.first.shape[0] or not 1 <= len(x) <= 4096:
             raise ValueError("finite bounded feature batch required")
-        if group.config["arm"] == "frozen" or group.steps[index] == np.iinfo(np.int64).max:
+        if (
+            group.config["arm"] == "frozen"
+            or group.steps[index] == np.iinfo(np.int64).max
+        ):
             raise ValueError("frozen or exhausted readout cannot train")
         y = group.objective.targets(targets, len(x))
         projected = x @ head.first
-        loss, gradient = group.objective.loss_and_gradient(projected @ head.second + head.bias, y)
+        loss, gradient = group.objective.loss_and_gradient(
+            projected @ head.second + head.bias, y
+        )
         updated = copy.copy(group)
-        updated.second, updated.bias, updated.steps = group.second.copy(), group.bias.copy(), group.steps.copy()
+        updated.second, updated.bias, updated.steps = (
+            group.second.copy(),
+            group.bias.copy(),
+            group.steps.copy(),
+        )
         updated.second[index] = head.second - rate * (projected.T @ gradient)
         updated.bias[index] = head.bias - rate * gradient.sum(axis=0)
         updated.steps[index] += 1
@@ -197,8 +206,10 @@ class RetentionBank:
         candidate.groups[owner] = updated
         return candidate, dict(
             forward_mac=int(len(x) * (head.first.size + head.second.size)),
-            gradient_mac=int(len(x) * head.second.size), losses=[loss],
-            geometry="frozen_readout", update_scope="current readout/bias only; existing first factor and old heads retained",
+            gradient_mac=int(len(x) * head.second.size),
+            losses=[loss],
+            geometry="frozen_readout",
+            update_scope="current readout/bias only; existing first factor and old heads retained",
             parameter_payload_written_bytes=updated.second.nbytes + updated.bias.nbytes,
             optimizer_payload_written_bytes=updated.steps.nbytes,
         )
@@ -324,7 +335,11 @@ def fit_budget(
         if cost > budget.limit - budget.used:
             break
         budget.charge("training", cost)
-        method = {"factor": "step", "function_space_private": "private_function_step", "frozen_readout": "readout_step"}[geometry]
+        method = {
+            "factor": "step",
+            "function_space_private": "private_function_step",
+            "frozen_readout": "readout_step",
+        }[geometry]
         step_function = getattr(current, method)
         current, receipt = step_function(task, x, y, rate)
         if receipt["forward_mac"] + receipt["gradient_mac"] != cost:

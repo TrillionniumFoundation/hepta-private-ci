@@ -34,7 +34,9 @@ def optimizer_state(
         max_backtracks=max_backtracks,
         update_cursor=cursor,
         moments="none",
-        feature_transform="fixed head-U projection; original encoder values retained" if geometry == "frozen_readout" else "none",
+        feature_transform="fixed head-U projection; original encoder values retained"
+        if geometry == "frozen_readout"
+        else "none",
         geometry=geometry,
     )
 
@@ -119,7 +121,11 @@ def fit_stable_budget(model, panels, state, budget, *, max_updates=256):
             )
             try:
                 with np.errstate(over="raise", invalid="raise", divide="raise"):
-                    method = {"factor": "step", "function_space_private": "private_function_step", "frozen_readout": "readout_step"}[state["geometry"]]
+                    method = {
+                        "factor": "step",
+                        "function_space_private": "private_function_step",
+                        "frozen_readout": "readout_step",
+                    }[state["geometry"]]
                     step_function = getattr(current, method)
                     candidate, receipt = step_function(task, x, y, rate)
                     if receipt["forward_mac"] + receipt["gradient_mac"] != update:
