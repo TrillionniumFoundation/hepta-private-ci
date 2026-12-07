@@ -3,7 +3,7 @@
   "base_revision": "d2fb9ecd772da7736e973aaa3d90f14512dedddf",
   "donor_revision": "74d1c0ebeced1b72a0ee74e375a0ace623762b01",
   "audited_name_union": 29,
-  "current_opt_in_linked_kernels": 37,
+  "current_opt_in_linked_kernels": 38,
   "retained_oracle_only_kernels": 3,
   "entry_profiles": {
     "token_budget": "u64-pair-to-u64-v1",
@@ -959,6 +959,26 @@
         "full_runtime_qualified": false,
         "scope": "Source-qualified full-native40 build and existing raw/profile gate; exact whole workflow remains unqualified."
       }
+    },
+    {
+      "module": "responses_dispatch",
+      "hia_source": "hia/responses_dispatch.hepta",
+      "source_revision": "918b8065094a87d18cab06ebe080d551caa8ed96",
+      "source_git_blob": "45379f76812467037347c4c899215d0f0e0b86fb",
+      "source_sha256": "a4c1af199c466d62783469e8b88049e2db42f995cd81a50dc70d839106977203",
+      "role": "current_opt_in_production",
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "production_entry": "process_responses_event_with_diagnostics for ordinary SSE, and process_responses_event for WebSocket, select HIA event/failure decisions; HTTP/TLS, serde and async I/O remain Rust.",
+      "production_link_sites": [
+        "codex-rs/codex-api/build.rs"
+      ],
+      "replacement": null,
+      "production_protocol_superseded": false,
+      "runtime_qualified_on_joint_tree": false,
+      "library_only": false,
+      "installed_cli_reachability_claimed": false,
+      "qualification_report": "hia/verification.json#responses_dispatch_increment",
+      "qualification_status": "native41_build_and_responses_raw_abi_passed_required_consumers_pending"
     }
   ],
   "superseded_shared_symbol_protocols": [
@@ -1024,7 +1044,7 @@
   },
   "count_is_not_a_production_coverage_claim": true,
   "current_build_or_runtime_executed": true,
-  "current_build_module_count": 40,
+  "current_build_module_count": 41,
   "modules_added_after_audited_union": [
     "output_lines",
     "output_item_budget",
@@ -1036,9 +1056,10 @@
     "inline_hidden_tag",
     "assistant_text",
     "stream_text_helpers",
-    "output_text_helpers"
+    "output_text_helpers",
+    "responses_dispatch"
   ],
-  "current_build_or_runtime_scope": "Published implementation f24dab2d7ac19b098087713863f4cf9a1802fb67, tree e2a386604a2b7061118ccdd879ecb1284b1e7793. Complete original output-text helper/default-token qualification passed on the frozen 13-file component increment; a separately extended full-native40 source build passed all eleven existing raw/profile suites. All 26 publication files and the complete 10,215-file producing tree were physically reconciled. These source-qualified component and build results do not qualify the complete current/historical workflow, installed CLI, product, platforms, performance or default release.",
+  "current_build_or_runtime_scope": "Source 918b8065094a87d18cab06ebe080d551caa8ed96 adds response event and failure-code decisions to the ordinary opt-in SSE/WebSocket call path. The complete native41 build, 14,373 new raw ABI calls and nine existing raw suites passed. Ordinary API, strict Clippy, installed CLI and complete workflow qualification remain pending. HTTP/TLS, serde, asynchronous I/O and payload ownership remain Rust.",
   "previous_inline_450f_source_record": {
     "source_revision": "450f22e370ce8db88a53ca6bbbae55262cbdab6e",
     "metadata_git_blobs": {
@@ -1052,5 +1073,12 @@
     "kernel_source_sha256": "f3d38ffd2f06cbd9892664914ba979d1e40b920b795f74f876ed5aac72abc5f1",
     "build_report_sha256": "5e2662712dffd52b014a4c844035fdd331a4a7e9c92109dea9b7385a45672a12",
     "qualification_transferred_to_current": false
+  },
+  "responses_dispatch_increment": {
+    "source_revision": "918b8065094a87d18cab06ebe080d551caa8ed96",
+    "source_tree": "993ef88598e840e1a230e0c527e05c6a84ea0586",
+    "raw_abi_report_sha256": "4a0364d65ed17deed32623b29578e85f246f417bc734406ff8514760719b3ee3",
+    "qualification_report": "hia/migration.json#responses_dispatch_increment",
+    "historical_qualification_transferred": false
   }
 }

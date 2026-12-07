@@ -80,29 +80,29 @@
     "borrowed_buffer_capacity": 1048576,
     "default_build": "Python B0 seed; native HIA B1/B2/B3 fixed point; B3 ELF; namespaced deterministic static archives.",
     "development_build": "--seed-only uses the Python direct machine emitter and does not perform the native compiler generations.",
-    "qualification_status": "native40_components_and_extended_profile_passed_complete_workflow_pending",
+    "qualification_status": "native41_build_and_responses_raw_abi_passed_required_consumers_pending",
     "remaining_work": [
-      "Complete the original full-native40 workflow and separately checked-out exact74d1 historical job within their unchanged 60-minute budgets; the extended current workflow contains 124 steps, 118 run blocks and 116 validation blocks.",
+      "Complete the full-native41 workflow and separately checked-out exact74d1 historical job within their unchanged 60-minute budgets; retain previous native40 results on their original source.",
       "Close the retained native39 original-workflow failures: physical producer path resolution, complete original versus current Cargo dependency domains, and actual original Core policy initialization within its unchanged timeouts. Requalify the whole successor; do not splice earlier partial passes.",
-      "Run the complete current original caller and installed scripts; the native40 installed CLI gate requires 34 symbols and has not yet passed.",
+      "Run the complete current original caller and installed scripts; the native41 installed CLI gate requires 35 symbols and remains pending.",
       "Complete the mandatory original/native16/current network owner gate with independently verified predecessor custody. The two-baseline workflow does not replace it.",
       "Qualify required platforms and app/exec host combinations, complete product/workspace behavior, integrated performance and the default release.",
       "Complete exact-source workflow artifact custody. Retire a superseded implementation only after its replacement and required consumers pass.",
       "Native host interfaces and complete compiler/runtime ownership required by the capability matrix."
     ],
     "native_compiler_generations_reproduced": true,
-    "qualification_scope": "Published implementation f24dab2d7ac19b098087713863f4cf9a1802fb67, tree e2a386604a2b7061118ccdd879ecb1284b1e7793. Complete original output-text helper/default-token qualification passed on the frozen 13-file component increment; a separately extended full-native40 source build passed all eleven existing raw/profile suites. All 26 publication files and the complete 10,215-file producing tree were physically reconciled. These source-qualified component and build results do not qualify the complete current/historical workflow, installed CLI, product, platforms, performance or default release.",
+    "qualification_scope": "Source 918b8065094a87d18cab06ebe080d551caa8ed96 adds response event and failure-code decisions to the ordinary opt-in SSE/WebSocket call path. The complete native41 build, 14,373 new raw ABI calls and nine existing raw suites passed. Ordinary API, strict Clippy, installed CLI and complete workflow qualification remain pending. HTTP/TLS, serde, asynchronous I/O and payload ownership remain Rust.",
     "compiler_generation_sha256": "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273",
     "complete_compiler_runtime_qualified": false,
     "report": "hia/history/owner19-d2fb9ecd/verification.json#template_render_increment",
     "borrowed_buffer_capacity_scope": "Seed-wrapper/compiler profile, not the production input size.",
-    "scope": "Published implementation f24dab2d7ac19b098087713863f4cf9a1802fb67, tree e2a386604a2b7061118ccdd879ecb1284b1e7793. Complete original output-text helper/default-token qualification passed on the frozen 13-file component increment; a separately extended full-native40 source build passed all eleven existing raw/profile suites. All 26 publication files and the complete 10,215-file producing tree were physically reconciled. These source-qualified component and build results do not qualify the complete current/historical workflow, installed CLI, product, platforms, performance or default release.",
-    "current_report": "hia/verification.json#current_qualification",
-    "report_scope": "The existing report points to immutable exact19 template history; current revision-bound CI evidence is in current_report.",
+    "scope": "Source 918b8065094a87d18cab06ebe080d551caa8ed96 adds response event and failure-code decisions to the ordinary opt-in SSE/WebSocket call path. The complete native41 build, 14,373 new raw ABI calls and nine existing raw suites passed. Ordinary API, strict Clippy, installed CLI and complete workflow qualification remain pending. HTTP/TLS, serde, asynchronous I/O and payload ownership remain Rust.",
+    "current_report": "hia/verification.json#responses_dispatch_increment",
+    "report_scope": "The existing report retains exact19 template history; current source-bound local evidence is in current_report.",
     "previous_qualification_status": "ci_success_at_483_independent_artifact_audit_pending",
-    "current_source_module_count": 40,
+    "current_source_module_count": 41,
     "current_lock_build_qualified": true,
-    "current_lock_build_scope": "Published implementation f24dab2d7ac19b098087713863f4cf9a1802fb67, tree e2a386604a2b7061118ccdd879ecb1284b1e7793. Complete original output-text helper/default-token qualification passed on the frozen 13-file component increment; a separately extended full-native40 source build passed all eleven existing raw/profile suites. All 26 publication files and the complete 10,215-file producing tree were physically reconciled. These source-qualified component and build results do not qualify the complete current/historical workflow, installed CLI, product, platforms, performance or default release."
+    "current_lock_build_scope": "Source 918b8065094a87d18cab06ebe080d551caa8ed96 adds response event and failure-code decisions to the ordinary opt-in SSE/WebSocket call path. The complete native41 build, 14,373 new raw ABI calls and nine existing raw suites passed. Ordinary API, strict Clippy, installed CLI and complete workflow qualification remain pending. HTTP/TLS, serde, asynchronous I/O and payload ownership remain Rust."
   },
   "candidate_modules": [
     {
@@ -2486,6 +2486,50 @@
         "full_runtime_qualified": false,
         "scope": "Source-qualified full-native40 build and existing raw/profile gate; exact whole workflow remains unqualified."
       }
+    },
+    {
+      "id": "responses_dispatch",
+      "current_role": "current_opt_in_production",
+      "source_path": "codex-rs/codex-api/src/sse/responses.rs",
+      "source_functions": [
+        "process_responses_event_with_diagnostics",
+        "process_responses_event"
+      ],
+      "source_authority": {
+        "revision": "84bd4e794cc0a95d8a3caed2eaee9ad65b16d360",
+        "path": "codex-rs/codex-api/src/sse/responses.rs",
+        "sha256": "e5bdeb7325bb5b659cd09422905220c1201d86dabc1d24bc670326de62a72b50"
+      },
+      "hia_source": "hia/responses_dispatch.hepta",
+      "hia_source_revision": "918b8065094a87d18cab06ebe080d551caa8ed96",
+      "hia_source_git_blob": "45379f76812467037347c4c899215d0f0e0b86fb",
+      "hia_source_sha256": "a4c1af199c466d62783469e8b88049e2db42f995cd81a50dc70d839106977203",
+      "interface": {
+        "contract": "hia/responses_dispatch.buffer_contract.json",
+        "core_schema": "hepta.hia.program.v8",
+        "entry": "codex_hia_responses_dispatch",
+        "entry_profile": "borrowed-buffers-u32-v1",
+        "transport": "112-byte observation with full u64 name length; 128-byte request-bound reply."
+      },
+      "behavior": {
+        "hia_owns": "Event names, required field presence, tool-ID preference, unknown-delta and failure-code classification.",
+        "rust_retains": "HTTP/TLS, serde, asynchronous transport, payload ownership, logging, error messages and retry-delay parsing.",
+        "no_new_semantic_total_limit": true
+      },
+      "production_link_sites": [
+        "codex-rs/codex-api/build.rs"
+      ],
+      "tests": [
+        "hia/tests/test_responses_dispatch_abi.py",
+        "codex-rs/codex-api/tests/sse_end_to_end.rs",
+        "codex-rs/codex-api/src/sse/hia_native_dispatch_wire_tests.rs"
+      ],
+      "implementation_status": "opt_in_caller_integrated_raw_abi_passed_consumers_pending",
+      "qualification_report": "hia/verification.json#responses_dispatch_increment",
+      "production_dispatch_migrated": false,
+      "retire_legacy": false,
+      "library_only": false,
+      "installed_cli_reachability_claimed": false
     }
   ],
   "capabilities": [
@@ -2500,14 +2544,19 @@
         "codex-rs/model-provider-info",
         "codex-rs/backend-client"
       ],
-      "migration_status": "pending",
+      "migration_status": "partial_opt_in_caller",
       "production_dispatch_migrated": false,
       "required_behavior": [
         "HTTP/TLS certificate and hostname verification",
         "streaming SSE and WebSocket response events",
         "provider requests, cancellation, reconnect and retry behavior"
       ],
-      "next_implementation": "Implement the transport state machines and provider wire formats in HIA; run the existing mocked-provider and real transport integration cases."
+      "next_implementation": "Move HTTP/TLS and asynchronous transport ownership into HIA; qualify the existing provider, cancellation, reconnect and retry integration behavior.",
+      "hia_modules": [
+        "responses_dispatch"
+      ],
+      "implemented_scope": "Ordinary SSE and WebSocket response-event and error-code dispatch under hia-native; HTTP/TLS, serde and async transport remain Rust.",
+      "qualification_report": "hia/verification.json#responses_dispatch_increment"
     },
     {
       "id": "authentication_identity",
@@ -4256,7 +4305,7 @@
     "helper": "hia/cargo_build.rs",
     "builder": "hia/build.py",
     "tests": "hia/tests/test_build_receipt.py",
-    "status": "native40_components_and_extended_profile_passed_complete_workflow_pending",
+    "status": "native41_build_and_responses_raw_abi_passed_required_consumers_pending",
     "accepted_build_modules": [
       "seek_sequence",
       "utf8_boundaries",
@@ -4297,7 +4346,8 @@
       "inline_hidden_tag",
       "assistant_text",
       "stream_text_helpers",
-      "output_text_helpers"
+      "output_text_helpers",
+      "responses_dispatch"
     ],
     "actual_opt_in_link_modules": [
       "allowed_prefixes",
@@ -4325,6 +4375,7 @@
       "prefix_admission",
       "prefix_match",
       "proposed_plan_parser",
+      "responses_dispatch",
       "seek_sequence",
       "source_file",
       "stream_text_helpers",
@@ -4345,32 +4396,28 @@
     "feature_off_requires_artifacts": false,
     "unsupported_native_targets": "build_error",
     "runtime_shared_library_requirement": false,
-    "build_report_sha256": "4e609c2cba9de2d9e603a683ffaf00cbe9b40aec0295769fcfa4d97170b6671a",
+    "build_report_sha256": "b64f6bd9d488ad3b3c1a308eab61dde3e896cc697807076b6b34cec124544b0f",
     "checks_passed": null,
     "existing_link_or_build_reports_reusable_without_regeneration": false,
     "build_report_payload_independently_read": true,
-    "current_report": "hia/verification.json#current_qualification",
+    "current_report": "hia/verification.json#responses_dispatch_increment",
     "previous_status": "ci_gate_success_at_483_independent_payload_audit_pending",
-    "previous_build_report_sha256": "a202bd9d62e8778651d5bc6a27896ee76ce64919a39c6a5f670c7bfb22d986b7"
+    "previous_build_report_sha256": "a202bd9d62e8778651d5bc6a27896ee76ce64919a39c6a5f670c7bfb22d986b7",
+    "prior_native40_record": "git:918b8065094a87d18cab06ebe080d551caa8ed96:hia/migration.json#native_link_gate"
   },
   "current_qualification": {
-    "status": "native40_components_and_extended_profile_passed_complete_workflow_pending",
-    "qualification_revision": "f24dab2d7ac19b098087713863f4cf9a1802fb67",
-    "qualification_tree": "e2a386604a2b7061118ccdd879ecb1284b1e7793",
+    "status": "native41_build_and_responses_raw_abi_passed_required_consumers_pending",
+    "qualification_revision": "918b8065094a87d18cab06ebe080d551caa8ed96",
+    "qualification_tree": "993ef88598e840e1a230e0c527e05c6a84ea0586",
     "current_tree_qualified": false,
     "documentation_successor_exact_head_qualified": false,
-    "report": "hia/verification.json#current_qualification",
-    "locally_verified_public_library_modules": [
-      "citation_stream_parser",
-      "proposed_plan_parser",
-      "utf8_stream",
-      "inline_hidden_tag",
-      "assistant_text",
-      "stream_text_helpers",
-      "output_text_helpers"
+    "report": "hia/verification.json#responses_dispatch_increment",
+    "pending_modules": [
+      "responses_dispatch"
     ],
-    "pending_modules": [],
-    "pending_scope": "Complete original full-native40 caller/installed/current/historical workflows, original/current dependency-domain qualification, predecessor custody, platforms, product, performance and default-release gates remain in verification.current_pending_gates."
+    "pending_scope": "Ordinary API, strict Clippy, installed CLI, complete workflows, platforms, product, performance and default release remain pending.",
+    "prior_native40_record": "git:918b8065094a87d18cab06ebe080d551caa8ed96:hia/migration.json#current_qualification",
+    "prior_qualification_transferred": false
   },
   "source_owner_histories": {
     "17": {
@@ -5029,5 +5076,35 @@
     "qualification_tree": "3b386ac18e38033720f3e07438fb3c075e265bf4",
     "metadata_revision": "9d39adc19706a8aa8c35ee578d4d7c65f972e740",
     "scope": "Complete original native39 metadata remains byte-exact in this Git revision; its component results are historical, not successor whole-workflow qualification."
+  },
+  "responses_dispatch_increment": {
+    "source_revision": "918b8065094a87d18cab06ebe080d551caa8ed96",
+    "source_tree": "993ef88598e840e1a230e0c527e05c6a84ea0586",
+    "module": "responses_dispatch",
+    "source_sha256": "a4c1af199c466d62783469e8b88049e2db42f995cd81a50dc70d839106977203",
+    "status": "native41_build_and_responses_raw_abi_passed_required_consumers_pending",
+    "native_build": {
+      "profile": "full-native41",
+      "module_count": 41,
+      "opt_in_link_count": 38,
+      "passed": true,
+      "build_report_sha256": "b64f6bd9d488ad3b3c1a308eab61dde3e896cc697807076b6b34cec124544b0f"
+    },
+    "raw_abi": {
+      "passed": true,
+      "native_calls": 14373,
+      "skipped": 0,
+      "report_sha256": "4a0364d65ed17deed32623b29578e85f246f417bc734406ff8514760719b3ee3"
+    },
+    "existing_raw_suites_passed": 9,
+    "ordinary_api_tests": "pending",
+    "strict_clippy": "pending",
+    "installed_cli_qualified": false,
+    "complete_workflow_qualified": false,
+    "whole_codex_rewritten": false,
+    "default_release_migrated": false,
+    "legacy_source_retired": false,
+    "qualification_report": "hia/verification.json#responses_dispatch_increment",
+    "historical_qualification_transferred": false
   }
 }

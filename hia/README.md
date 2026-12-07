@@ -1,6 +1,41 @@
 # HIA components and current qualification
 
-## Current implementation
+## Current response-dispatch implementation
+
+Source commit: `918b8065094a87d18cab06ebe080d551caa8ed96`, tree
+`993ef88598e840e1a230e0c527e05c6a84ea0586`.
+
+[responses_dispatch.hepta](responses_dispatch.hepta) owns event-name dispatch,
+required-field admission, tool-call ID precedence and failure-code classification
+for the ordinary SSE and WebSocket callers when `hia-native` is enabled.
+The fixed [112-byte observation and 128-byte reply](responses_dispatch.buffer_contract.json)
+carry the full original length, byte prefix/tail and field-presence bits. This
+preserves arbitrary name lengths, empty strings and signed payload indices.
+Rust retains JSON parsing, owned payloads, messages and asynchronous transport.
+The default build keeps the original Rust classification behavior.
+
+This increment also fixes a pre-existing panic for unrepresentable retry-after
+seconds. Such input now leaves the original retryable error intact without a
+delay. Valid seconds and the existing fractional-millisecond truncation remain
+unchanged.
+
+The current profile contains **41 modules and 38 opt-in links** across nine build
+owners. `codex-core/hia-native` forwards to the new API owner, and the installed
+CLI gate now requires 35 symbols. All earlier profile definitions remain intact.
+
+| Gate | Current observation |
+| --- | --- |
+| Normal B1/B2/B3 selfhost and all 41 modules | Passed with the pinned compiler |
+| Response dispatch raw ABI | 14,373 calls passed; zero skipped |
+| Nine existing raw ABI suites on full41 | Passed |
+| Ordinary native/default API tests and strict Clippy | Pending |
+| Complete workflow, installed CLI and whole product | Pending |
+
+[verification.json](verification.json#responses_dispatch_increment) binds the
+actual source and reports. The native40 observations below retain their original
+source scope. Default release migration and legacy retirement remain incomplete.
+
+## Previous output-text implementation
 
 Published implementation: `f24dab2d7ac19b098087713863f4cf9a1802fb67`, tree
 `e2a386604a2b7061118ccdd879ecb1284b1e7793`.
@@ -25,7 +60,7 @@ borrowed-buffer profiles and two scalar profiles. Eight build owners contain
 library-only. These counts describe build membership and do not measure
 whole-product coverage.
 
-## Observed current results
+## Observed output-text results
 
 The compiler remains pinned to Hepta
 `0de5657a80f96b138525ac7ee9ce11712a83a10d`; Rust is 1.96.1.

@@ -4,8 +4,8 @@ use std::time::Duration;
 
 use anyhow::Result;
 use bytes::Bytes;
-use codex_api::AuthProvider;
 use codex_api::ApiError;
+use codex_api::AuthProvider;
 use codex_api::Compression;
 use codex_api::Provider;
 use codex_api::ResponseEvent;
@@ -122,16 +122,30 @@ async fn responses_dispatch_preserves_payloads_and_missing_fields() -> Result<()
     let mut observed = Vec::new();
     while let Some(event) = stream.next().await {
         observed.push(match event? {
-            ResponseEvent::ToolCallInputDelta { item_id, call_id, delta } => {
+            ResponseEvent::ToolCallInputDelta {
+                item_id,
+                call_id,
+                delta,
+            } => {
                 json!(["tool", item_id, call_id, delta])
             }
-            ResponseEvent::ReasoningSummaryDelta { delta, summary_index } => {
+            ResponseEvent::ReasoningSummaryDelta {
+                delta,
+                summary_index,
+            } => {
                 json!(["summary", delta, summary_index])
             }
-            ResponseEvent::ReasoningContentDelta { delta, content_index } => {
+            ResponseEvent::ReasoningContentDelta {
+                delta,
+                content_index,
+            } => {
                 json!(["reasoning", delta, content_index])
             }
-            ResponseEvent::Completed { response_id, token_usage, end_turn } => {
+            ResponseEvent::Completed {
+                response_id,
+                token_usage,
+                end_turn,
+            } => {
                 assert!(token_usage.is_none());
                 json!(["completed", response_id, end_turn])
             }
@@ -139,13 +153,16 @@ async fn responses_dispatch_preserves_payloads_and_missing_fields() -> Result<()
             other => panic!("unexpected dispatched event: {other:?}"),
         });
     }
-    assert_eq!(observed, vec![
-        json!(["tool", "", "call", ""]),
-        json!(["tool", "fallback", "fallback", "β"]),
-        json!(["summary", "γ", -1]),
-        json!(["reasoning", "δ", -2]),
-        json!(["completed", "done", false]),
-    ]);
+    assert_eq!(
+        observed,
+        vec![
+            json!(["tool", "", "call", ""]),
+            json!(["tool", "fallback", "fallback", "β"]),
+            json!(["summary", "γ", -1]),
+            json!(["reasoning", "δ", -2]),
+            json!(["completed", "done", false]),
+        ]
+    );
     Ok(())
 }
 

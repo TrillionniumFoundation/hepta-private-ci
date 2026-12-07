@@ -31,16 +31,18 @@ fn reply(source: &[u8; SOURCE_BYTES], action: u64) -> [u8; RESULT_BYTES] {
 }
 
 #[test]
-fn observation_preserves_complete_byte_length_prefix_tail_and_presence() -> Result<(), &'static str> {
+fn observation_preserves_complete_byte_length_prefix_tail_and_presence() -> Result<(), &'static str>
+{
     // A byte boundary may split a UTF-8 scalar: this ABI observes bytes and does
     // not impose a second string-validity or name-length restriction.
     let kind = format!("a{}tail", "界".repeat(20_000));
     let bytes = kind.as_bytes();
-    let source = encode(Operation::Event, Some(&kind), fields(255))?;
+    let source = encode(Operation::Event, Some(&kind), fields(/*bitmap*/ 255))?;
     let mut expected = [0_u8; SOURCE_BYTES];
-    for (chunk, value) in expected[..48]
-        .chunks_exact_mut(8)
-        .zip([1_u64, 0, bytes.len() as u64, 255, 1, 0])
+    for (chunk, value) in
+        expected[..48]
+            .chunks_exact_mut(8)
+            .zip([1_u64, 0, bytes.len() as u64, 255, 1, 0])
     {
         chunk.copy_from_slice(&value.to_le_bytes());
     }
@@ -52,7 +54,7 @@ fn observation_preserves_complete_byte_length_prefix_tail_and_presence() -> Resu
 
 #[test]
 fn empty_and_absent_error_codes_have_distinct_observations() -> Result<(), &'static str> {
-    let absent = encode(Operation::Error, None, EventFields::default())?;
+    let absent = encode(Operation::Error, /*value*/ None, EventFields::default())?;
     let present = encode(Operation::Error, Some(""), EventFields::default())?;
     let mut expected_absent = [0_u8; SOURCE_BYTES];
     expected_absent[0] = 1;
@@ -86,14 +88,14 @@ fn short_observations_have_canonical_zero_padding() -> Result<(), &'static str> 
 
 #[test]
 fn every_echo_byte_and_reserved_byte_is_checked() -> Result<(), &'static str> {
-    let source = encode(Operation::Event, Some("response.incomplete"), fields(255))?;
+    let source = encode(Operation::Event, Some("response.incomplete"), fields(/*bitmap*/ 255))?;
     let valid = reply(&source, /*action*/ 11);
-    assert_eq!(checked_command(&source, 128, &valid), Ok(11));
+    assert_eq!(checked_command(&source, /*returned*/ 128, &valid), Ok(11));
     for offset in (0..112).chain(120..128) {
         for bit in 0..8 {
             let mut corrupted = valid;
             corrupted[offset] ^= 1 << bit;
-            assert!(checked_command(&source, 128, &corrupted).is_err());
+            assert!(checked_command(&source, /*returned*/ 128, &corrupted).is_err());
         }
     }
     Ok(())
@@ -101,7 +103,7 @@ fn every_echo_byte_and_reserved_byte_is_checked() -> Result<(), &'static str> {
 
 #[test]
 fn rejection_extent_and_high_return_bits_are_not_truncated() -> Result<(), &'static str> {
-    let source = encode(Operation::Error, None, EventFields::default())?;
+    let source = encode(Operation::Error, /*value*/ None, EventFields::default())?;
     let valid = reply(&source, /*action*/ 108);
     for returned in [0, 127, 129, 0xFFFF_FFFE, 0xFFFF_FFFF, u64::MAX] {
         assert!(checked_command(&source, returned, &valid).is_err());
@@ -109,10 +111,10 @@ fn rejection_extent_and_high_return_bits_are_not_truncated() -> Result<(), &'sta
     for bit in 32..64 {
         assert!(checked_command(&source, (1_u64 << bit) | 128, &valid).is_err());
     }
-    assert!(checked_command(&source, 128, &valid[..127]).is_err());
+    assert!(checked_command(&source, /*returned*/ 128, &valid[..127]).is_err());
     let mut excess = valid.to_vec();
     excess.push(0);
-    assert!(checked_command(&source, 128, &excess).is_err());
+    assert!(checked_command(&source, /*returned*/ 128, &excess).is_err());
     Ok(())
 }
 
@@ -141,16 +143,16 @@ fn event_commands_require_their_operands() {
             }
         }
     }
-    assert!(decode_event(fields(14), /*command*/ 4).is_err());
+    assert!(decode_event(fields(/*bitmap*/ 14), /*command*/ 4).is_err());
     assert_eq!(
-        decode_event(fields(14), /*command*/ 3),
+        decode_event(fields(/*bitmap*/ 14), /*command*/ 3),
         Ok(EventAction::ToolCallInputDeltaItemId)
     );
     assert_eq!(
-        decode_event(fields(0), /*command*/ 10),
+        decode_event(fields(/*bitmap*/ 0), /*command*/ 10),
         Ok(EventAction::FailedMissingResponse)
     );
-    assert!(decode_event(fields(128), /*command*/ 10).is_err());
+    assert!(decode_event(fields(/*bitmap*/ 128), /*command*/ 10).is_err());
 }
 
 #[test]
@@ -196,9 +198,9 @@ fn error_command_domain_preserves_rate_limit_and_code_presence() {
 
 #[test]
 fn unknown_cross_operation_and_high_bit_commands_are_rejected() -> Result<(), &'static str> {
-    let source = encode(Operation::Event, Some("response.incomplete"), fields(255))?;
+    let source = encode(Operation::Event, Some("response.incomplete"), fields(/*bitmap*/ 255))?;
     for command in [18, 99, 100, 107, 108, 109, u64::MAX] {
-        assert!(decode_event(fields(255), command).is_err());
+        assert!(decode_event(fields(/*bitmap*/ 255), command).is_err());
     }
     for command in [0, 1, 11, 17, 18, 99, 109, u64::MAX] {
         assert!(decode_error(/*present*/ true, command).is_err());
@@ -206,9 +208,9 @@ fn unknown_cross_operation_and_high_bit_commands_are_rejected() -> Result<(), &'
     for bit in 32..64 {
         let event_command = (1_u64 << bit) | 11;
         let output = reply(&source, event_command);
-        let decoded = checked_command(&source, 128, &output)?;
+        let decoded = checked_command(&source, /*returned*/ 128, &output)?;
         assert_eq!(decoded, event_command);
-        assert!(decode_event(fields(255), decoded).is_err());
+        assert!(decode_event(fields(/*bitmap*/ 255), decoded).is_err());
         assert!(decode_error(/*present*/ true, (1_u64 << bit) | 108).is_err());
     }
     Ok(())

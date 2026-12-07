@@ -10,10 +10,7 @@ pub(super) use super::hia_native_dispatch::error_action;
 pub(super) use super::hia_native_dispatch::event_action;
 
 #[cfg(not(feature = "hia-native"))]
-pub(super) fn event_action(
-    kind: &str,
-    fields: EventFields,
-) -> Result<EventAction, &'static str> {
+pub(super) fn event_action(kind: &str, fields: EventFields) -> Result<EventAction, &'static str> {
     let action = match kind {
         "response.output_item.done" if fields.item => EventAction::OutputItemDone,
         "response.output_text.delta" if fields.delta => EventAction::OutputTextDelta,

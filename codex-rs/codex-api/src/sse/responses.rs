@@ -448,51 +448,51 @@ fn process_responses_event_with_diagnostics(
                             ResponsesEventError::Api(ApiError::Stream(error.to_string()))
                         })?;
                     response_error = match error_action {
-                    ErrorAction::ContextWindowExceeded => ApiError::ContextWindowExceeded,
-                    ErrorAction::QuotaExceeded => ApiError::QuotaExceeded,
-                    ErrorAction::UsageNotIncluded => ApiError::UsageNotIncluded,
-                    ErrorAction::CyberPolicy => {
-                        let message = if redact_provider_diagnostics {
-                            "provider request rejected by cyber policy".to_string()
-                        } else {
-                            cyber_policy_message(error.message)
-                        };
-                        ApiError::CyberPolicy { message }
-                    }
-                    ErrorAction::MisalignmentPolicyViolation => {
-                        let message = error
+                        ErrorAction::ContextWindowExceeded => ApiError::ContextWindowExceeded,
+                        ErrorAction::QuotaExceeded => ApiError::QuotaExceeded,
+                        ErrorAction::UsageNotIncluded => ApiError::UsageNotIncluded,
+                        ErrorAction::CyberPolicy => {
+                            let message = if redact_provider_diagnostics {
+                                "provider request rejected by cyber policy".to_string()
+                            } else {
+                                cyber_policy_message(error.message)
+                            };
+                            ApiError::CyberPolicy { message }
+                        }
+                        ErrorAction::MisalignmentPolicyViolation => {
+                            let message = error
                             .message
                             .filter(|message| !message.trim().is_empty())
                             .unwrap_or_else(|| {
                                 "This request was blocked due to a misalignment policy violation."
                                     .to_string()
                             });
-                        ApiError::MisalignmentPolicyViolation { message }
-                    }
-                    ErrorAction::InvalidRequest => {
-                        let message = if redact_provider_diagnostics {
-                            "provider rejected the request".to_string()
-                        } else {
-                            error
-                                .message
-                                .unwrap_or_else(|| "Invalid request.".to_string())
-                        };
-                        ApiError::InvalidRequest { message }
-                    }
-                    ErrorAction::ServerOverloaded => ApiError::ServerOverloaded,
-                    ErrorAction::RateLimited | ErrorAction::Retryable => {
-                        let delay = if error_action == ErrorAction::RateLimited {
-                            parse_retry_after_message(error.message.as_deref())
-                        } else {
-                            None
-                        };
-                        let message = if redact_provider_diagnostics {
-                            "provider response failed".to_string()
-                        } else {
-                            error.message.unwrap_or_default()
-                        };
-                        ApiError::Retryable { message, delay }
-                    }
+                            ApiError::MisalignmentPolicyViolation { message }
+                        }
+                        ErrorAction::InvalidRequest => {
+                            let message = if redact_provider_diagnostics {
+                                "provider rejected the request".to_string()
+                            } else {
+                                error
+                                    .message
+                                    .unwrap_or_else(|| "Invalid request.".to_string())
+                            };
+                            ApiError::InvalidRequest { message }
+                        }
+                        ErrorAction::ServerOverloaded => ApiError::ServerOverloaded,
+                        ErrorAction::RateLimited | ErrorAction::Retryable => {
+                            let delay = if error_action == ErrorAction::RateLimited {
+                                parse_retry_after_message(error.message.as_deref())
+                            } else {
+                                None
+                            };
+                            let message = if redact_provider_diagnostics {
+                                "provider response failed".to_string()
+                            } else {
+                                error.message.unwrap_or_default()
+                            };
+                            ApiError::Retryable { message, delay }
+                        }
                     };
                 }
                 return Err(ResponsesEventError::Api(response_error));
