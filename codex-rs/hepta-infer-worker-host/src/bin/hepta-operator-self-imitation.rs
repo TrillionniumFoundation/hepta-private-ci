@@ -32,8 +32,17 @@ mod operator_runtime_owners;
 mod operator_runtime_restore;
 
 #[cfg(unix)]
+#[path = "../operator_artifact_cli.rs"]
+mod operator_artifact_cli;
+#[cfg(unix)]
 #[path = "../operator_artifact_owner.rs"]
 mod operator_artifact_owner;
+#[cfg(unix)]
+#[path = "../operator_artifact_parent.rs"]
+mod operator_artifact_parent;
+#[cfg(unix)]
+#[path = "../operator_artifact_publish.rs"]
+mod operator_artifact_publish;
 #[cfg(unix)]
 #[path = "../operator_artifact_record.rs"]
 mod operator_artifact_record;
@@ -44,6 +53,10 @@ async fn main() -> std::process::ExitCode {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
     let result = if args.len() == 2 && args[0] == "--config" {
         operator_runtime::execute(std::path::Path::new(&args[1])).await
+    } else if args.len() == 2 && args[0] == "--publish-completed-artifact" {
+        operator_artifact_cli::execute(std::path::Path::new(&args[1]), /*publish*/ true).await
+    } else if args.len() == 2 && args[0] == "--read-current-parent" {
+        operator_artifact_cli::execute(std::path::Path::new(&args[1]), /*publish*/ false).await
     } else if args.len() == 2 && args[0] == "--verify-current-source" {
         operator_runtime_restore::verify(std::path::Path::new(&args[1])).await
     } else if args.len() == 2 && args[0] == "--inspect" {
@@ -54,7 +67,7 @@ async fn main() -> std::process::ExitCode {
         operator_runtime::validate(std::path::Path::new(&args[1]))
     } else {
         eprintln!(
-            "usage: hepta-operator-self-imitation --config ABS_PRIVATE_JSON | --validate-config ABS_PRIVATE_JSON | --inspect ABS_ORIGINAL_RUN_ROOT | --predict-candidate ABS_PRIVATE_PREDICTION_JSON | --verify-current-source ABS_PRIVATE_RESTORE_JSON"
+            "usage: hepta-operator-self-imitation --config ABS_PRIVATE_JSON | --validate-config ABS_PRIVATE_JSON | --inspect ABS_ORIGINAL_RUN_ROOT | --predict-candidate ABS_PRIVATE_PREDICTION_JSON | --verify-current-source ABS_PRIVATE_RESTORE_JSON | --publish-completed-artifact ABS_PRIVATE_PUBLICATION_JSON | --read-current-parent ABS_PRIVATE_PARENT_JSON"
         );
         return std::process::ExitCode::FAILURE;
     };
