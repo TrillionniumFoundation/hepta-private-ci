@@ -344,7 +344,7 @@ async fn process_text(
                 Some(&wrapped),
                 Some(WrappedFields::from(&wrapped)),
             )?;
-            if let Some(error) = mapped_error(action, wrapped, text.to_string())? {
+            if let Some(error) = mapped_error(action, wrapped, text)? {
                 return Err(RunFailure::Payload(error));
             }
         }

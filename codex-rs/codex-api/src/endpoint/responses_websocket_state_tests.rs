@@ -270,11 +270,12 @@ async fn request_send_failure_retires_with_the_original_error() {
     assert!(harness.connection.is_closed().await);
 }
 
-#[tokio::test]
+#[tokio::test(start_paused = true)]
 async fn request_send_timeout_retires_with_the_original_error() {
     let mut harness = Harness::new(Duration::from_millis(5));
     let mut stream = open(&harness.connection).await;
     let _held_acknowledgement = harness.handoff().await;
+    tokio::time::advance(Duration::from_millis(5)).await;
     assert_stream_error(
         next(&mut stream).await.expect_err("send timeout"),
         "idle timeout sending websocket request",
@@ -282,11 +283,22 @@ async fn request_send_timeout_retires_with_the_original_error() {
     assert!(harness.connection.is_closed().await);
 }
 
-#[tokio::test]
+#[tokio::test(start_paused = true)]
 async fn poll_timeout_retires_with_the_original_error() {
     let mut harness = Harness::new(Duration::from_millis(5));
     let mut stream = open(&harness.connection).await;
-    harness.handoff().await.send(Ok(())).expect("request sent");
+    let acknowledgement = harness.handoff().await;
+    harness.message(text(
+        json!({"type":"response.created","response":{"id":"before-poll-timeout"}}),
+    ));
+    acknowledgement.send(Ok(())).expect("request sent");
+    assert!(matches!(
+        next(&mut stream)
+            .await
+            .expect("request sent and first frame read"),
+        ResponseEvent::Created,
+    ));
+    tokio::time::advance(Duration::from_millis(5)).await;
     assert_stream_error(
         next(&mut stream).await.expect_err("poll timeout"),
         "idle timeout waiting for websocket",

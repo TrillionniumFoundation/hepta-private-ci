@@ -11,7 +11,7 @@ use http::StatusCode;
 pub(super) fn mapped_error(
     action: Action,
     event: WrappedWebsocketErrorEvent,
-    original_payload: String,
+    original_payload: &str,
 ) -> Result<Option<ApiError>, RunFailure> {
     match action {
         Action::DecodeResponse => Ok(None),
@@ -40,7 +40,7 @@ pub(super) fn mapped_error(
                 status,
                 url: None,
                 headers: event.headers.as_ref().map(json_headers_to_http_headers),
-                body: Some(original_payload),
+                body: Some(original_payload.to_string()),
             })))
         }
         _ => Err(RunFailure::Boundary(

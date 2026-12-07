@@ -723,7 +723,7 @@ fn map_wrapped_websocket_error_event(
         Some(hia_websocket_state::WrappedFields::from(&event)),
     )
     .expect("checked wrapped websocket error decision");
-    error_payload::mapped_error(reply.action, event, original_payload)
+    error_payload::mapped_error(reply.action, event, &original_payload)
         .expect("checked wrapped websocket error operands")
 }
 

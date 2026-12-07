@@ -79,6 +79,7 @@ jobs:
     env:
       # Keep the original 2 GiB oracle address-space cap usable on many-core hosts.
       MALLOC_ARENA_MAX: "2"
+      TMPDIR: ${{ runner.temp }}
       PYTHONDONTWRITEBYTECODE: "1"
       HEPTA_SOURCE: ${{ github.workspace }}/Hepta
       CARGO_NET_GIT_FETCH_WITH_CLI: "true"
