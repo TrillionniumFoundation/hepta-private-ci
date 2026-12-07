@@ -1,0 +1,92 @@
+{
+  "actual_failed_qualification_sha256": "ed3ef6e1a49fe46c97f15d245db29c8ade247eeb2aae5d18073aaee194f2bb76",
+  "caller_gate": {
+    "authorityGranted": false,
+    "rustFilesScanned": 6687,
+    "scope": "actual local source scan after formatting; also saw two unlinked observed-goal research draft modules",
+    "status": "PASS_HEPTA_CALLER_CLOSED_SET"
+  },
+  "failed": 0,
+  "final_source_commit": "0cb447328413d88d973124e79470acc836e2cfda",
+  "fix_job": "1a25101df7b-e37d-18a66",
+  "fix_status": "SUCCEEDED; following fmt initially failed because remote source subset omitted tools/buildifier",
+  "format_job": "1a251050cc0-e37d-18a9e",
+  "format_status": "SUCCEEDED after restoring exact original tools/buildifier",
+  "formatted_source_archive_sha256": "5d5c906655fe235c4d6d35025b0b5f99cc7347accf655115d8343012e5a21147",
+  "frozen_protocol_sha256": "ab032737beb113c9f7a32e349f632d27de928eb42a4fd51a1718c151c2b857a0",
+  "host": "desktop",
+  "job_id": "1a250f60196-e37d-189c9",
+  "nextest_run_id": "b97697ac-7d84-4915-8428-ceed9a748129",
+  "passed": 381,
+  "post_test_changes": [
+    "clarify source_estimated_success name instead of calling the unqualified mapping output raw",
+    "mark actual subprocess transport integration explicitly Unix",
+    "clippy/rustfmt/buildifier formatting"
+  ],
+  "qualification_scope": "Regression and compilation gate. Actual recovered Kaggle selected-policy qualification is HOLD; the consumer refuses it before any host replay. No Qwen forward, native software effect or adopted semantic head was executed by this gate.",
+  "schema": "hepta.native-selected-policy-source-gate.v1",
+  "skipped": 8,
+  "skipped_tests": [
+    {
+      "name": "actual_software_predictor_retains_signed_tensor_cost_and_cold_receipt",
+      "reason": "requires exact original weights and real CPU inference; separate opt-in experiment pending"
+    },
+    {
+      "name": "original_registered_workload_membership_recomputes_and_refuses_substitution",
+      "reason": "requires original operator report paths; separately exercised earlier, not rerun in this default gate"
+    },
+    {
+      "name": "durable_owner_history_and_concurrent_training_profile",
+      "reason": "explicit local-host timing profile"
+    },
+    {
+      "name": "optional_module_process_entrypoint",
+      "reason": "subprocess helper called explicitly by its parent regression, excluded from direct runner"
+    },
+    {
+      "name": "real_agentd_loopback_provider_read_only_smoke",
+      "reason": "requires explicit loopback provider URL/model"
+    },
+    {
+      "name": "real_agentd_external_gpt53_spark_read_only_smoke",
+      "reason": "requires separate external account/auth inputs"
+    },
+    {
+      "name": "real_agentd_remember_recall_correct_and_forget_revalidate_physical_sends",
+      "reason": "requires qualification-cognitive-write feature; ordinary local profile disables those writes"
+    },
+    {
+      "name": "two_real_agentd_app_servers_never_cross_recall",
+      "reason": "requires qualification-cognitive-write feature"
+    }
+  ],
+  "source_base": "6b682626ba2a9e2284f5e99485eda26c2d504a50",
+  "test_command": "just test -p codex-hepta-agentd",
+  "test_seconds": 259.308,
+  "tested_source_archive_sha256": "5ef6e6280f25a2fc2f7fc19f7533c3fe45f1fe95e5e84b3bf39f540585335892",
+  "tested_source_files": {
+    "CALLERS.toml": "fab51153e4075a3d4534e3bafa0a69c908113d4cbe1070d824e6634031700e1d",
+    "codex-rs/hepta-agentd/BUILD.bazel": "49983125768db8667f0013754eb1f2b8bddd05d668f44612e3fa6c9d46ff7976",
+    "codex-rs/hepta-agentd/src/bounded_execution_policy.rs": "dbaad13eab9c9cbde1f4d1baa36c3285c29c67212de18c22a27349fd58da2454",
+    "codex-rs/hepta-agentd/src/bounded_execution_policy_tests.rs": "a07cd46b8f3ff2da6604b98bc925c5de36916760e06350dd227678b1cc6121a0",
+    "codex-rs/hepta-agentd/src/bounded_execution_readiness.rs": "5a133deebd65b8a9a2b57735cb0997c8c9c243b62f79bc85332583eb3ce50327",
+    "codex-rs/hepta-agentd/src/bounded_execution_readiness_tests.rs": "5e29c0a83393e2b29fb807bada9dafb7b901b7d708d8ddeaee3efdd74465087b",
+    "codex-rs/hepta-agentd/src/bounded_execution_reports.rs": "aafd58fc46611c49f1370cf92de7581479647a02a0316b8331672d0ff78e7d8c",
+    "codex-rs/hepta-agentd/src/bounded_execution_selected.rs": "301af39d76e75ead7a19d47b0f2f7486e4bc7a80f04ae3c1af4becaaadb5bf67",
+    "codex-rs/hepta-agentd/src/bounded_selected_measurements.rs": "32ad9b52d760ee9fdd1f3e29fefd20f7e5693ade7267245a6189607a77bf9da3",
+    "codex-rs/hepta-agentd/src/bounded_selected_measurements_tests.rs": "48ccde040734ff9f6584cd0d2d4b11cab7bb601555abb4496a5a77f714910395",
+    "codex-rs/hepta-agentd/src/bounded_selected_numerics.rs": "8362d9ac6e2d90397e97777dbef3bbda8b276fac2df2da01c4afe8913b7b4fdb",
+    "codex-rs/hepta-agentd/src/cell_semantic_source.rs": "e0b4ff2e7cc1947034367bd74d6b30f5bd45e4fbb18c8f07955a9ffad7c846a9",
+    "codex-rs/hepta-agentd/src/config.rs": "872d0c03cb7ff3330688011c3ab986c36dd342d1ae25f25439c57981f6dcdfc7",
+    "codex-rs/hepta-agentd/src/intuition_policy_admission.rs": "d545bb65c640bf5f0e8ea689a411687f21353a98e8bedf0f22103f1c44f6c5b9",
+    "codex-rs/hepta-agentd/src/lib.rs": "dab9ca921a0f0c16ab6c81655700727a3986dde6b0647008a4c1af2c81d30a60",
+    "codex-rs/hepta-agentd/src/registered_software_action.rs": "414c81ea8f550f1f45b3d2829d7d9d71a04dc91bc37c173102c34eba9f34bcff",
+    "codex-rs/hepta-agentd/src/registered_software_result.rs": "4d9be47038046583a430bca8550accd58db318fc83ea011b358da36a1dceb726",
+    "codex-rs/hepta-agentd/src/registered_software_runtime.rs": "eae4d1c92ac92cf6fa8dceb79ed95b0ee7b1653ad7fb7940217ac4b42214ce79",
+    "codex-rs/hepta-agentd/src/runtime.rs": "736b43ed9573fa1bb4fbf9eadb233fba084bd37561291247627be72fed5d8dc6",
+    "codex-rs/hepta-agentd/src/state.rs": "1c28cb65aae0c08471f6c463a6730c3c7cc65d2c57ce1177cc922798c7f1b792",
+    "codex-rs/hepta-agentd/tests/fixtures/registered_software_hold/protocol.json": "ab032737beb113c9f7a32e349f632d27de928eb42a4fd51a1718c151c2b857a0",
+    "codex-rs/hepta-agentd/tests/fixtures/registered_software_hold/qualification.json": "ed3ef6e1a49fe46c97f15d245db29c8ade247eeb2aae5d18073aaee194f2bb76"
+  },
+  "tests_after_fix_fmt": false
+}
