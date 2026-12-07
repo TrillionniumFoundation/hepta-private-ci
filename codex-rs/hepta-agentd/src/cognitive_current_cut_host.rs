@@ -61,8 +61,17 @@ mod paired;
 pub use paired::CellHeadCurrentReplayPairOutcomeV1;
 pub use paired::CellHeadCurrentReplayRequestV1;
 pub use paired::with_current_cell_head_replay_pair_v1;
+#[path = "cognitive_current_cut_parent_use.rs"]
+mod parent_use;
 #[path = "cognitive_current_cut_replay_restore.rs"]
 mod replay_restore;
+pub use parent_use::CellHeadParentUseEntryV1;
+pub use parent_use::CellHeadParentUseLeaseV1;
+pub use parent_use::CellHeadParentUseOriginPreviewV1;
+pub use parent_use::CellHeadParentUseOriginV1;
+pub use parent_use::CellHeadParentUseOutcomeV1;
+pub use parent_use::CellHeadParentUseRequestV1;
+pub use parent_use::cell_head_parent_use_binding_v1;
 
 const PROFILE: &str = "hepta.host.memory-exact-current-cut.v1";
 type Result<T> = std::result::Result<T, HostCurrentCutMemoryErrorV1>;

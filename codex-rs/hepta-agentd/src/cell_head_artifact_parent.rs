@@ -28,8 +28,8 @@ pub struct CellHeadParentReadRequestV1 {
 /// A checked borrowed parent for one bounded synchronous numerical callback.
 /// Any resulting candidate still needs its own ModelUpdate/publication route.
 pub struct CurrentCellHeadParentV1<'a> {
-    artifact: &'a CellHeadArtifactV1,
-    binding: &'a CellActionHeadBindingV1,
+    pub(super) artifact: &'a CellHeadArtifactV1,
+    pub(super) binding: &'a CellActionHeadBindingV1,
 }
 
 impl CurrentCellHeadParentV1<'_> {

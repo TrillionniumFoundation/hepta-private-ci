@@ -68,8 +68,16 @@ mod shared_terminal_runtime;
 mod shared_terminal_source_binding;
 mod state;
 pub use cell_head_artifact_publication::CELL_HEAD_PUBLICATION_PROFILE_V1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadDerivedParentAttemptV1;
 pub use cell_head_artifact_publication::CellHeadParentReadAttemptV1;
 pub use cell_head_artifact_publication::CellHeadParentReadRequestV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadParentUseAdmissionV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadParentUsePublicationIdentityV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadParentUsePublicationOriginV1;
 pub use cell_head_artifact_publication::CellHeadPublicationErrorV1;
 pub use cell_head_artifact_publication::CellHeadPublicationPinsV1;
 pub use cell_head_artifact_publication::CellHeadPublicationSourceV1;
@@ -377,6 +385,18 @@ pub use cognitive_current_cut_host::CellHeadCurrentReplayPairOutcomeV1;
 #[cfg(unix)]
 pub use cognitive_current_cut_host::CellHeadCurrentReplayRequestV1;
 #[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentUseEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentUseLeaseV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentUseOriginPreviewV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentUseOriginV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentUseOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentUseRequestV1;
+#[cfg(unix)]
 pub use cognitive_current_cut_host::HostCurrentCutMemoryErrorV1;
 #[cfg(unix)]
 pub use cognitive_current_cut_host::HostCurrentCutMemoryV1;
@@ -386,6 +406,8 @@ pub use cognitive_current_cut_host::HostMemoryRecoveryScopeV1;
 pub use cognitive_current_cut_host::MemoryCurrentCutFrontierV1;
 #[cfg(unix)]
 pub use cognitive_current_cut_host::RegistryMemoryAuthorityV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::cell_head_parent_use_binding_v1;
 #[cfg(unix)]
 pub use cognitive_current_cut_host::host_memory_recovery_binding_v1;
 #[cfg(unix)]

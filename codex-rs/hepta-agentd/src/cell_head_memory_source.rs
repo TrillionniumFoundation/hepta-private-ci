@@ -96,6 +96,20 @@ impl<'sources> CellHeadMemoryReplayEntryV1<'sources> {
         consume(&entry)
     }
 
+    #[cfg(unix)]
+    pub(crate) fn parent_use_origin(&self) -> Result<codex_hepta_memory::SharedReplayOriginV1, E> {
+        self.check_current()?;
+        if self.additional_current.is_none() {
+            return Err(E::SourceUseDenied);
+        }
+        let origin = self
+            .memory
+            .snapshot_origin()
+            .map_err(|_| E::SourceUseDenied)?;
+        self.check_current()?;
+        Ok(origin)
+    }
+
     pub fn source_grants(&self) -> &[CellHeadSourceGrantBindingV1] {
         &self.grants
     }
