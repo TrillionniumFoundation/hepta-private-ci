@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.cloud-request-observation.v1",
+  "request_id": "hepta-cells-ca1a-memory-mixed-cpu-20261207-v2",
+  "provider_request_id": "hc-976fb03a1c3e45606fbd2f3c7f0d0f7dcb4efcb2",
+  "account": "qiqian",
+  "state": "PLANNED",
+  "observed_at": "2026-12-07T15:36:33.787055+00:00",
+  "last_error": null,
+  "effects": {},
+  "receipts": {},
+  "execution_configuration": {
+    "network": "enabled",
+    "visibility": "private_notebook"
+  },
+  "intent": {
+    "accelerator": "cpu",
+    "artifacts": [
+      "memory_evidence.tar.gz",
+      "memory_result.json"
+    ],
+    "kaggle_internet": true,
+    "kaggle_private": true,
+    "requested_account": null,
+    "requested_provider": "kaggle",
+    "source_sha256": "a58fce1e61f876159394ed6470856af40b2c3a4470792265f86a365163a7b258",
+    "timeout": 600
+  },
+  "execution_source": {
+    "manifest_name": "hepta-execution-manifest.json",
+    "original_sha256": "a58fce1e61f876159394ed6470856af40b2c3a4470792265f86a365163a7b258",
+    "path": "/home/qian-qi/.local/state/hepta-compute/jobs/976fb03a1c3e45606fbd2f3c7f0d0f7dcb4efcb2a5f69e606a8278b2a3f17ca9/execution.py",
+    "protocol": "kaggle-execution-manifest-v1",
+    "sha256": "ad7bfefd58b1bbd297bf311730bc313ce0bbe851f194465d981f5a37ea3ad36c"
+  },
+  "events": [
+    {
+      "at": "2026-12-07T15:36:33.787059+00:00",
+      "event": "planned"
+    }
+  ]
+}
