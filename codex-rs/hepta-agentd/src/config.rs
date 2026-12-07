@@ -99,6 +99,7 @@ pub struct AgentdConfig {
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
         Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
+    #[cfg(unix)]
     registered_software: Option<std::sync::Arc<crate::RegisteredSoftwareExecutionHostV1>>,
 }
 
@@ -227,6 +228,7 @@ impl AgentdConfig {
             intuition_policy_host: None,
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
+            #[cfg(unix)]
             registered_software: None,
         })
     }
@@ -601,6 +603,7 @@ impl AgentdConfig {
 
     /// Explicit host opt-in to the distinct registered pure-program effect.
     /// The ordinary default, Read action, and readiness evidence grant none.
+    #[cfg(unix)]
     pub fn with_registered_software_execution(
         mut self,
         host: std::sync::Arc<crate::RegisteredSoftwareExecutionHostV1>,
@@ -614,6 +617,7 @@ impl AgentdConfig {
         Ok(self)
     }
 
+    #[cfg(unix)]
     pub(crate) fn registered_software_execution(
         &self,
     ) -> Option<std::sync::Arc<crate::RegisteredSoftwareExecutionHostV1>> {

@@ -29,6 +29,7 @@ use crate::RuntimeComposition;
 
 #[path = "state_control.rs"]
 mod control;
+#[cfg(unix)]
 #[path = "registered_software_runtime.rs"]
 mod registered_software;
 
@@ -37,6 +38,7 @@ pub(crate) struct AgentdState {
         std::sync::OnceLock<Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     pub(crate) intelligence_invocation:
         std::sync::OnceLock<Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
+    #[cfg(unix)]
     pub(crate) registered_software:
         std::sync::OnceLock<Arc<crate::RegisteredSoftwareExecutionHostV1>>,
     pub(crate) cognitive_ranker: std::sync::OnceLock<Arc<crate::PinnedCognitiveRanker>>,
@@ -201,6 +203,7 @@ impl AgentdState {
             authbus: std::sync::OnceLock::new(),
             intelligence_product: std::sync::OnceLock::new(),
             intelligence_invocation: std::sync::OnceLock::new(),
+            #[cfg(unix)]
             registered_software: std::sync::OnceLock::new(),
             evidence: std::sync::OnceLock::new(),
             automation_effect: std::sync::OnceLock::new(),
@@ -820,6 +823,7 @@ impl AgentdState {
             admission,
             authenticated_intuition,
         )?;
+        #[cfg(unix)]
         if admission.disposition() == "canonical_ready" && self.registered_software.get().is_some()
         {
             self.execute_registered_software(record, semantic_prediction, &admission)

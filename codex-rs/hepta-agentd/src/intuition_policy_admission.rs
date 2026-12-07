@@ -15,7 +15,7 @@ use crate::RunPhase;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub(crate) struct CanonicalIntuitionAdmissionV2 {
-    outcome: AgentdIntelligenceAdmittedOutcomeV1,
+    pub(crate) outcome: AgentdIntelligenceAdmittedOutcomeV1,
     policy_receipt: Option<AgentdIntuitionDecisionReceiptV2>,
     binding_digest: Option<Digest32>,
 }

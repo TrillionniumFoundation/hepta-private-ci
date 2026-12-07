@@ -81,10 +81,12 @@ pub async fn run(
     let intuition_policy_host = config.intuition_policy_host();
     let intelligence_product = config.intelligence_product_runner();
     let intelligence_invocation = config.intelligence_invocation_provider();
+    #[cfg(unix)]
     let registered_software = config.registered_software_execution();
     let objective_input_owner = config.objective_input_owner();
     let predecision_input_owner = config.predecision_input_owner();
     let cell_learning_observation_owner = config.cell_learning_observation_owner();
+    #[cfg(unix)]
     if let Some(host) = &registered_software {
         let policy = intuition_policy_host.as_ref().ok_or_else(|| {
             AgentdError::Invalid("registered software requires the actual policy owner".into())
@@ -150,6 +152,7 @@ pub async fn run(
             AgentdError::Invalid("intelligence invocation provider already attached".to_string())
         })?;
     }
+    #[cfg(unix)]
     if let Some(host) = registered_software {
         state.registered_software.set(host).map_err(|_| {
             AgentdError::Invalid("registered software host already attached".into())

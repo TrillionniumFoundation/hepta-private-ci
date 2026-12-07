@@ -76,9 +76,13 @@ mod predecision_input;
 mod production_writer_host;
 mod prompt_runtime;
 mod qualification_writer;
+#[cfg(unix)]
 mod registered_software_action;
+#[cfg(unix)]
 mod registered_software_outcome;
+#[cfg(unix)]
 mod registered_software_process;
+#[cfg(unix)]
 mod registered_software_result;
 mod reserved_terminal_source_binding;
 mod runtime;
@@ -409,17 +413,29 @@ pub use prompt_runtime::AgentdPromptPipelineOwner;
 pub use prompt_runtime::AgentdPromptRuntimeError;
 pub use prompt_runtime::AgentdPromptRuntimeOwner;
 pub use prompt_runtime::PromptRuntimeStageDisposition;
+#[cfg(unix)]
 pub use registered_software_action::PreparedRegisteredSoftwareActionV1;
+#[cfg(unix)]
 pub use registered_software_action::RegisteredSoftwareActionRequestV1;
+#[cfg(unix)]
 pub use registered_software_action::RegisteredSoftwareExecutionHostV1;
+#[cfg(unix)]
 pub use registered_software_outcome::RegisteredSoftwareObserverV1;
+#[cfg(unix)]
 pub use registered_software_outcome::RegisteredSoftwareOutcomeAcknowledgedErrorV1;
+#[cfg(unix)]
 pub use registered_software_outcome::RegisteredSoftwareOutcomeOwnerV1;
+#[cfg(unix)]
 pub use registered_software_outcome::RegisteredSoftwareOutcomeReceiptV1;
+#[cfg(unix)]
 pub use registered_software_outcome::RegisteredSoftwareOutcomeSignaturesV1;
+#[cfg(unix)]
 pub use registered_software_outcome::RegisteredSoftwareOutcomeSigningV1;
+#[cfg(unix)]
 pub use registered_software_process::RegisteredSoftwareProcessConfigV1;
+#[cfg(unix)]
 pub use registered_software_process::RegisteredSoftwareProcessV1;
+#[cfg(unix)]
 pub use registered_software_result::RegisteredSoftwareActionObservationV1;
 pub use runtime::run;
 pub use runtime_tasks::RuntimeTaskFailure;

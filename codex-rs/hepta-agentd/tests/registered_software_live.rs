@@ -2,6 +2,8 @@
 //! The operator supplies exact frozen source/checkpoint/assets and a new output
 //! directory. No task outcome or qualification threshold is inspected here.
 
+#![cfg(unix)]
+
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::str::FromStr;

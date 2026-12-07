@@ -57,6 +57,13 @@ impl AgentdState {
                 "canonical admitted receipt differs from original producer",
             ));
         }
+        let crate::AgentdIntelligenceAdmittedOutcomeV1::Ready { run_receipt, .. } =
+            &admission.outcome
+        else {
+            return Err(invalid("actual ready admission receipt missing"));
+        };
+        let mut expected_run = run_receipt.clone();
+        expected_run.idempotent = false;
         let prediction = prediction.ok_or_else(|| invalid("actual live prediction missing"))?;
         let action = Arc::new(
             PreparedRegisteredSoftwareActionV1::from_original_decision(
@@ -115,7 +122,8 @@ impl AgentdState {
                 let current = runs
                     .run(record.snapshot.run_id.as_str())
                     .ok_or_else(|| invalid("admitted run disappeared"))?;
-                if current.phase != RunPhase::ContextAttached
+                if current != expected_run
+                    || current.phase != RunPhase::ContextAttached
                     || current.terminal_observed
                     || current.cancel_reason.is_some()
                     || current.deadline_ms <= now
