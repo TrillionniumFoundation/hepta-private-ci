@@ -40,6 +40,10 @@ def optimizer_state(
 
 
 def checked_state(value):
+    if value.get("schema") == "hepta.software-joint-train-optimizer.v1":
+        from .software_joint_training import checked_joint_state
+
+        return checked_joint_state(value)
     result = optimizer_state(
         value["schedule"],
         rate=value["initial_rate"],
