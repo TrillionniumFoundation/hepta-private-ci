@@ -35,6 +35,26 @@ mod storage;
 mod source_set_training;
 pub use source_set_training::*;
 
+#[path = "cell_head_dual_training.rs"]
+mod dual_training;
+pub use dual_training::CELL_HEAD_STRICT_DUAL_SOURCE_TRAINING_PROFILE_V1;
+pub use dual_training::CellHeadDualCompletedEntryV1;
+pub use dual_training::CellHeadDualTrainingAdmissionV1;
+pub use dual_training::CellHeadDualTrainingAuthorizationOwnerV1;
+pub use dual_training::CellHeadDualTrainingBudgetV1;
+pub use dual_training::CellHeadDualTrainingCurrentGuardV1;
+pub use dual_training::CellHeadDualTrainingCurrentObservationsV1;
+pub use dual_training::CellHeadDualTrainingInputsV1;
+pub use dual_training::CellHeadDualTrainingJournalV1;
+pub use dual_training::CellHeadDualTrainingOwnerBindingV1;
+pub use dual_training::CellHeadDualTrainingPermitV1;
+pub use dual_training::CellHeadDualTrainingPreviewV1;
+pub use dual_training::CellHeadDualTrainingRecordedOutcomeV1;
+pub use dual_training::CellHeadDualTrainingRecordedUseOutcomeV1;
+pub use dual_training::CellHeadDualTrainingRunOutcomeV1;
+pub use dual_training::CellHeadDualTrainingStatusV1;
+pub use dual_training::CellHeadDualTrainingUseV1;
+
 use CellHeadTrainingErrorV1 as E;
 
 pub struct CellHeadTrainingJournalV1<W: AnchorWitnessStore> {
