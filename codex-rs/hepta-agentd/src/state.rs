@@ -71,6 +71,7 @@ struct RuntimeState {
     app_server_ready: bool,
     critical_stores_ready: bool,
     revocation_ready: bool,
+    authbus_maintenance_required: bool,
     required_ports_ready: bool,
     admission_open: bool,
     fenced: bool,
@@ -227,6 +228,7 @@ impl AgentdState {
                 app_server_ready: false,
                 critical_stores_ready: false,
                 revocation_ready: false,
+                authbus_maintenance_required: false,
                 required_ports_ready: false,
                 admission_open: false,
                 fenced: false,
@@ -510,8 +512,56 @@ impl AgentdState {
         let critical_stores_ready = self.cognitive.lock().map_err(poisoned_state)?.is_some();
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
         runtime.critical_stores_ready = critical_stores_ready;
-        runtime.revocation_ready = true;
+        runtime.revocation_ready = !runtime.authbus_maintenance_required;
         Ok(())
+    }
+
+    /// Replace the default zero-authority readiness baseline before a required
+    /// AuthBus service starts. Control remains available while bounded backlog
+    /// drains; effect admission requires a published, current maintenance result.
+    pub(crate) fn require_authbus_maintenance(&self) -> Result<(), AgentdError> {
+        let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
+        if runtime.authbus_maintenance_required {
+            return Err(AgentdError::Protocol(
+                "AuthBus maintenance readiness was already attached".to_string(),
+            ));
+        }
+        runtime.authbus_maintenance_required = true;
+        runtime.revocation_ready = false;
+        runtime.admission_open = false;
+        Ok(())
+    }
+
+    pub(crate) fn publish_authbus_maintenance_readiness(
+        &self,
+        ready: bool,
+    ) -> Result<(), AgentdError> {
+        self.refresh_generation()?;
+        let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
+        if !runtime.authbus_maintenance_required {
+            return Err(AgentdError::Protocol(
+                "AuthBus maintenance readiness is not attached".to_string(),
+            ));
+        }
+        runtime.revocation_ready = ready;
+        runtime.admission_open = ready
+            && runtime.lifecycle == AgentLifecycle::Running
+            && runtime.app_server_ready
+            && runtime.critical_stores_ready
+            && runtime.required_ports_ready
+            && !runtime.fenced;
+        Ok(())
+    }
+
+    /// Closing readiness must also work during cancellation or a generation
+    /// fence. A poisoned runtime already fails every admission reader closed.
+    pub(crate) fn close_authbus_maintenance_readiness(&self) {
+        if let Ok(mut state) = self.runtime.lock()
+            && state.authbus_maintenance_required
+        {
+            state.revocation_ready = false;
+            state.admission_open = false;
+        }
     }
 
     pub(crate) fn mark_app_server_ready(&self) -> Result<(), AgentdError> {

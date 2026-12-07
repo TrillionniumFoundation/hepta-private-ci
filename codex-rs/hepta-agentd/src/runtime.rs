@@ -44,6 +44,7 @@ pub async fn run(
     arg0_paths: Arg0DispatchPaths,
 ) -> Result<(), AgentdError> {
     let production_operations = config.take_production_operations();
+    let authbus_maintenance = config.take_authbus_maintenance();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
     let trust_file = config
@@ -249,6 +250,12 @@ pub async fn run(
         state.refresh_generation()?;
         state.attach_automation_effect_host(Arc::new(host))?;
     }
+    let authbus_maintenance = match authbus_maintenance {
+        Some(config) => {
+            Some(crate::authbus_maintenance::prepare(Arc::clone(&state), config).await?)
+        }
+        None => None,
+    };
     state.mark_runtime_prerequisites_ready()?;
     let cancellation = CancellationToken::new();
     let control = AgentdControlServer::bind(
@@ -261,6 +268,9 @@ pub async fn run(
     // All fallible owner opens and control binding above precede task startup.
     let mut tasks = RuntimeTasks::new(cancellation.clone(), TASK_SHUTDOWN_GRACE)?;
     let startup: Result<(), AgentdError> = async {
+        if let Some(task) = authbus_maintenance {
+            task.spawn(&mut tasks, cancellation.clone())?;
+        }
         if let Some((host, interval)) = production_operations {
             tasks.spawn_required(
                 "production-operation-reconciler",
