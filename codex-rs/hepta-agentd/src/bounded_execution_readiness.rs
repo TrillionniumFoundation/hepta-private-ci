@@ -73,6 +73,7 @@ impl BoundedExecutionQualificationV1 {
         &self,
         context: BoundedExecutionUseContextV1<'_>,
     ) -> SemanticPredictionResultV1<BoundedExecutionUseBindingV1> {
+        self.require_selected_policy_calibration()?;
         let BoundedExecutionUseContextV1 {
             run,
             policy,

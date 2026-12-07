@@ -221,6 +221,15 @@ pub struct AgentdIntuitionDecisionReceiptV2 {
     pub production_record_id: Option<StableId>,
     pub learning: Option<AppendReceipt>,
     pub service_receipt_digest: Digest32,
+    /// Exact acknowledged append source. It grants no current-use authority;
+    /// consumers must read it back through the original LedgerWriter.
+    pub(crate) original_decision: Option<crate::NativeTerminalDecisionV1>,
+}
+
+impl AgentdIntuitionDecisionReceiptV2 {
+    pub fn original_decision(&self) -> Option<&crate::NativeTerminalDecisionV1> {
+        self.original_decision.as_ref()
+    }
 }
 
 #[derive(Debug)]
@@ -604,6 +613,15 @@ impl AgentdIntuitionPolicyHostV1 {
         if current_binding != prepared.host_binding_digest {
             return Err(AgentdIntuitionPolicyError::PreparedProfileMismatch);
         }
+        let original_decision = prepared
+            .production
+            .as_ref()
+            .zip(decision_evidence.as_ref())
+            .map(|(decision, evidence)| crate::NativeTerminalDecisionV1 {
+                predecessor: expected_ledger_head,
+                decision: decision.clone(),
+                evidence: evidence.clone(),
+            });
         let (production_record_id, learning) =
             product.learning.with_current_writer(clock, |writer, now| {
                 if writer.verifier().trust_digest() != prepared.owner_trust_digest {
@@ -675,6 +693,7 @@ impl AgentdIntuitionPolicyHostV1 {
             production_record_id,
             learning,
             service_receipt_digest: Digest32::of_bytes(&bytes),
+            original_decision,
         })
     }
 }

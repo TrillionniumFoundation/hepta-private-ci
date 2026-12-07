@@ -223,6 +223,13 @@ impl BoundedExecutionQualificationV1 {
         self.measured_ece_ppm
     }
 
+    /// V1 measured the original 4:1 candidate mixture, not the selected member
+    /// of a 1:1 pair or a selector changed by policy adoption. Passing that
+    /// empirical gate does not establish selected-policy calibration.
+    pub(crate) fn require_selected_policy_calibration(&self) -> SemanticPredictionResultV1<()> {
+        Err("candidate-mixture characterization is not selected-policy calibration; a separately frozen selector-bound qualification is required".into())
+    }
+
     /// Resolve this exact pair to its pre-registered action episode. Replacing a
     /// program, its specification, context, candidate slot or pair is refused.
     pub fn registered_episode(
