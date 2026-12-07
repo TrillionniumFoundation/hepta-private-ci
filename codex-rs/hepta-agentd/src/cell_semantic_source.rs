@@ -33,12 +33,24 @@ pub(super) struct SemanticProcessSourceV1<'a> {
 struct CandidatePrediction {
     candidate_id: String,
     evidence_sha256: String,
+    #[serde(deserialize_with = "crate::cell_semantic_number::exact_f64_vector")]
     features: Vec<f64>,
     features_f32le_sha256: String,
     feature_operation_id: String,
     prediction_operation_id: String,
+    #[serde(deserialize_with = "crate::cell_semantic_number::exact_f64")]
     estimated_goal_error: f64,
+    #[serde(deserialize_with = "crate::cell_semantic_number::exact_f64")]
     estimated_success: f64,
+    #[serde(deserialize_with = "crate::cell_semantic_number::exact_f64")]
+    raw_goal_error_score: f64,
+}
+
+#[derive(Deserialize)]
+struct OriginalReadoutNumbers {
+    #[serde(deserialize_with = "crate::cell_semantic_number::exact_f64")]
+    estimated_goal_error: f64,
+    #[serde(deserialize_with = "crate::cell_semantic_number::exact_f64")]
     raw_goal_error_score: f64,
 }
 
@@ -72,7 +84,9 @@ struct PredictionResponse {
     score_semantics: String,
     source_journal: JournalPrefix,
     inference_cost: SemanticInferenceCostV1,
+    #[serde(deserialize_with = "crate::cell_semantic_number::exact_f64")]
     request_wall_seconds: f64,
+    #[serde(deserialize_with = "crate::cell_semantic_number::exact_f64")]
     session_wall_seconds: f64,
 }
 
@@ -221,6 +235,7 @@ impl SoftwarePredictionObservationV1 {
             return Err("live semantic response differs from its original request, encoder, checkpoint or cost".into());
         }
         let mut operations = BTreeMap::new();
+        let mut readout_numbers = BTreeMap::new();
         let mut ordered = Vec::new();
         for line in source_prefix
             .split(|b| *b == b'\n')
@@ -231,6 +246,12 @@ impl SoftwarePredictionObservationV1 {
                 .as_str()
                 .ok_or("operation identity missing")?
                 .to_owned();
+            if value["kind"] == "trained_pred_readout" {
+                readout_numbers.insert(
+                    id.clone(),
+                    serde_json::from_slice::<OriginalReadoutNumbers>(line)?,
+                );
+            }
             ordered.push(value.clone());
             if !identifier(&id) || operations.insert(id, value).is_some() {
                 return Err("duplicate original source operation".into());
@@ -286,6 +307,9 @@ impl SoftwarePredictionObservationV1 {
             let prediction = operations
                 .get(&candidate.prediction_operation_id)
                 .ok_or("prediction operation absent")?;
+            let numbers = readout_numbers
+                .get(&candidate.prediction_operation_id)
+                .ok_or("original numerical readout operation absent")?;
             for (operation, kind) in [
                 (feature, "model_features"),
                 (prediction, "trained_pred_readout"),
@@ -313,10 +337,8 @@ impl SoftwarePredictionObservationV1 {
                 || prediction["feature_operation_id"] != candidate.feature_operation_id
                 || prediction["checkpoint_sha256"] != response.checkpoint_sha256
                 || prediction["features_f32le_sha256"] != candidate.features_f32le_sha256
-                || prediction["estimated_goal_error"].as_f64()
-                    != Some(candidate.estimated_goal_error)
-                || prediction["raw_goal_error_score"].as_f64()
-                    != Some(candidate.raw_goal_error_score)
+                || numbers.estimated_goal_error != candidate.estimated_goal_error
+                || numbers.raw_goal_error_score != candidate.raw_goal_error_score
             {
                 return Err(
                     "prediction does not consume the original measured feature operation".into(),

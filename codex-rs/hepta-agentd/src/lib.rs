@@ -33,6 +33,7 @@ mod cell_learning_runtime;
 mod cell_learning_training;
 mod cell_semantic_binding;
 mod cell_semantic_example;
+mod cell_semantic_number;
 #[cfg(unix)]
 mod cell_semantic_process;
 #[cfg(unix)]
