@@ -1461,12 +1461,28 @@ fn curated_zip_extraction_rejects_symlink_entries() {
         )
         .expect("write symlink entry");
     let bytes = writer.finish().expect("finish archive").into_inner();
+    {
+        let mut archive =
+            ZipArchive::new(std::io::Cursor::new(&bytes)).expect("read symlink fixture");
+        let entry = archive
+            .by_name("synthetic-repository/link")
+            .expect("read symlink entry");
+        assert!(
+            entry.is_symlink(),
+            "fixture must contain a real symlink entry"
+        );
+    }
     let destination = tempdir().expect("staging directory");
 
     let failure =
         extract_zipball_to_dir(&bytes, destination.path()).expect_err("reject archived symlinks");
     assert_eq!(failure, "curated plugins zip entry 0 is a symlink");
-    assert!(std::fs::symlink_metadata(destination.path().join("link")).is_err());
+    assert_eq!(
+        std::fs::symlink_metadata(destination.path().join("link"))
+            .expect_err("rejected symlink must not be created")
+            .kind(),
+        std::io::ErrorKind::NotFound
+    );
 }
 
 #[test]
@@ -1579,3 +1595,7 @@ fn curated_repo_backup_archive_zip_bytes(sha: &str) -> Vec<u8> {
 
     writer.finish().expect("finish zip writer").into_inner()
 }
+
+#[cfg(unix)]
+#[path = "startup_sync_zip_mode_tests.rs"]
+mod zip_mode_tests;

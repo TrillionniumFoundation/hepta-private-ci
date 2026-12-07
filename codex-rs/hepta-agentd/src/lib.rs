@@ -323,3 +323,28 @@ pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
 #[cfg(test)]
 #[path = "intelligence_run_start_tests.rs"]
 mod intelligence_run_start_tests;
+mod plasticity_iteration_journal;
+mod plasticity_self_iteration;
+mod secure_mutable_file;
+pub use plasticity_iteration_journal::SelfIterationTerminalAppendDispositionV1;
+pub use plasticity_iteration_journal::SelfIterationTerminalAppendReceiptV1;
+pub use plasticity_iteration_journal::SelfIterationTerminalJournalAnchorV1;
+pub use plasticity_iteration_journal::SelfIterationTerminalJournalErrorV1;
+pub use plasticity_iteration_journal::SelfIterationTerminalJournalV1;
+pub use plasticity_runtime::PlasticityRuntimeMetricsSnapshotV1;
+pub use plasticity_self_iteration::SelfIterationParameterReceiptV1;
+pub use plasticity_self_iteration::SelfIterationParameterSubmissionV1;
+pub use plasticity_self_iteration::SelfIterationPlasticityErrorV1;
+pub use plasticity_self_iteration::SelfIterationPlasticityTerminalV1;
+pub use plasticity_self_iteration::SelfIterationTopologyReceiptV1;
+pub use plasticity_self_iteration::SelfIterationTopologySubmissionV1;
+pub use plasticity_self_iteration::authenticate_self_iteration_parameter_v1;
+pub use plasticity_self_iteration::finalize_self_iteration_parameter_receipt_v1;
+pub use plasticity_self_iteration::finalize_self_iteration_topology_receipt_v1;
+pub use plasticity_self_iteration::iteration_envelope_digest_v1;
+pub use plasticity_self_iteration::parameter_iteration_proposal_id_v1;
+pub use plasticity_self_iteration::topology_iteration_proposal_id_v1;
+pub use plasticity_self_iteration::validate_self_iteration_parameter_bindings_v1;
+pub use plasticity_self_iteration::validate_self_iteration_topology_bindings_v1;
+pub use secure_mutable_file::MutableOwnerStorageIdentityV1;
+pub use secure_mutable_file::SecureMutableFileErrorV1;

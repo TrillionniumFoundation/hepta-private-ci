@@ -241,7 +241,7 @@ async fn prepare_socket(socket_path: &Path) -> Result<(), AgentdError> {
             ));
         }
     }
-    match UnixStream::connect(socket_path).await {
+    let probe_kind = match UnixStream::connect(socket_path).await {
         Ok(_) => {
             return Err(AgentdError::Io(std::io::Error::new(
                 ErrorKind::AddrInUse,
@@ -251,8 +251,14 @@ async fn prepare_socket(socket_path: &Path) -> Result<(), AgentdError> {
                 ),
             )));
         }
-        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(()),
-        Err(error) if error.kind() == ErrorKind::ConnectionRefused => {}
+        Err(error)
+            if matches!(
+                error.kind(),
+                ErrorKind::NotFound | ErrorKind::ConnectionRefused
+            ) =>
+        {
+            error.kind()
+        }
         Err(error) => {
             return Err(io_context(
                 /* operation */ "probe existing agentd control socket",
@@ -260,6 +266,30 @@ async fn prepare_socket(socket_path: &Path) -> Result<(), AgentdError> {
                 /* source */ error,
             ));
         }
+    };
+    // A failed connect can follow a dangling symlink or AF_UNIX reparse
+    // point. Recheck the entry itself before treating NotFound as absence.
+    match tokio::fs::symlink_metadata(socket_path).await {
+        Ok(_) => {}
+        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(()),
+        Err(error) => {
+            return Err(io_context(
+                "inspect agentd control socket after probe",
+                socket_path,
+                error,
+            ));
+        }
+    }
+    // The Windows fallback only checks existence, so it cannot establish
+    // that an entry surviving a NotFound probe can be safely replaced.
+    if cfg!(windows) && probe_kind == ErrorKind::NotFound {
+        return Err(AgentdError::Io(std::io::Error::new(
+            ErrorKind::AlreadyExists,
+            format!(
+                "agentd control socket entry could not be verified as stale: {}",
+                socket_path.display()
+            ),
+        )));
     }
     if codex_uds::is_stale_socket_path(socket_path)
         .await
@@ -279,6 +309,10 @@ async fn prepare_socket(socket_path: &Path) -> Result<(), AgentdError> {
         )))
     }
 }
+
+#[cfg(test)]
+#[path = "control_socket_entry_tests.rs"]
+mod socket_entry_tests;
 
 #[cfg(unix)]
 async fn set_owner_only(path: &Path) -> Result<(), AgentdError> {
