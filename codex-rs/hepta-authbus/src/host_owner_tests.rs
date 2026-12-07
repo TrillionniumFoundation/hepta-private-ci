@@ -475,3 +475,285 @@ async fn independent_process_owner_excludes_contenders_until_normal_exit() {
 async fn killed_owner_releases_fence_and_restart_preserves_reserved_quota() {
     owner_process_case(OwnerExit::Killed).await;
 }
+
+const CHECKPOINT_CHILD_ROOT: &str = "HEPTA_AUTHBUS_CHECKPOINT_STAGE_ROOT";
+const CHECKPOINT_CHILD_STAGE: &str = "HEPTA_AUTHBUS_CHECKPOINT_STAGE";
+const CHECKPOINT_CHILD_CASE: &str = "HEPTA_AUTHBUS_CHECKPOINT_STAGE_CASE";
+const CHECKPOINT_STAGE_CASE: &str =
+    "host::owner_tests::checkpoint_publication_stage_failures_recover_in_independent_processes";
+
+fn assert_checkpoint_stage_issuer(record: &crate::IssuerRecord) {
+    let key = ed25519_dalek::SigningKey::from_bytes(&[91; 32]);
+    assert_eq!(record.issuer_id(), &id("issuer:checkpoint-stage"));
+    assert_eq!(record.purpose(), crate::IssuerPurpose::Message);
+    assert_eq!(
+        record.key_epoch(),
+        codex_hepta_types::Generation::new(1).unwrap()
+    );
+    assert_eq!(
+        record.verifying_key_digest(),
+        Digest32::of_bytes(key.verifying_key().as_bytes())
+    );
+    assert_eq!(record.state(), crate::IssuerLifecycleState::Active);
+    assert_eq!(record.revision(), 1);
+}
+
+async fn checkpoint_stage_child(root: &Path, stage: u8) {
+    assert!((1..=4).contains(&stage));
+    assert_eq!(
+        std::env::var(CHECKPOINT_CHILD_CASE).expect("exact checkpoint fixture case"),
+        CHECKPOINT_STAGE_CASE,
+    );
+    assert_eq!(root.canonicalize().expect("canonical fixture root"), root);
+    let (database, checkpoint) = paths(root);
+    let host = AuthBusAuthorityHost::open(&database, checkpoint, "owner-test")
+        .await
+        .expect("child opens the parent's provisioned owner");
+    let previous = host.checkpoint.read().expect("initial witness");
+    let before = host.operational_snapshot(1_000).await.unwrap();
+    assert!(!before.checkpoint_dirty && !before.recovery_required);
+    assert_eq!(before.checkpoint, previous);
+    let quota = host.quota_snapshot(&id("quota:owner")).await.unwrap();
+    let key = ed25519_dalek::SigningKey::from_bytes(&[91; 32]);
+    super::inject_checkpoint_fault_once(stage);
+    let result = host
+        .enroll_issuer(
+            crate::IssuerPurpose::Message,
+            crate::IssuerSpec {
+                issuer_id: id("issuer:checkpoint-stage"),
+                key_epoch: codex_hepta_types::Generation::new(1).unwrap(),
+                verifying_key: key.verifying_key(),
+            },
+        )
+        .await;
+    assert!(matches!(
+        result,
+        Err(AuthBusAuthorityError::Storage(ref message))
+            if message == &format!("injected checkpoint failure at stage {stage}")
+    ));
+    let committed = host
+        .issuer_record(
+            crate::IssuerPurpose::Message,
+            &id("issuer:checkpoint-stage"),
+            codex_hepta_types::Generation::new(1).unwrap(),
+        )
+        .await
+        .expect("issuer SQLite commit survives the rejected publication");
+    assert_checkpoint_stage_issuer(&committed);
+    let interrupted = host.operational_snapshot(1_000).await.unwrap();
+    assert_eq!(interrupted.checkpoint, previous);
+    assert!(interrupted.checkpoint_dirty);
+    assert!(!interrupted.recovery_required);
+    assert_ne!(interrupted.frontier_digest, previous.digest);
+    assert_eq!(host.quota_snapshot(&quota.quota_key).await.unwrap(), quota);
+    let external = host
+        .checkpoint
+        .read()
+        .expect("bounded current witness read");
+    if stage < 4 {
+        assert_eq!(external, previous);
+    } else {
+        assert_eq!(
+            external,
+            AuthorityCheckpoint {
+                generation: previous.generation + 1,
+                digest: interrupted.frontier_digest,
+            }
+        );
+    }
+    let report = serde_json::to_vec(&serde_json::json!({
+        "pid": std::process::id(),
+        "stage": stage,
+        "injected_error_observed": true,
+        "previous_generation": previous.generation,
+        "previous_digest": previous.digest.to_string(),
+        "local_generation_after_error": interrupted.checkpoint.generation,
+        "local_digest_after_error": interrupted.checkpoint.digest.to_string(),
+        "external_generation_after_error": external.generation,
+        "external_digest_after_error": external.digest.to_string(),
+        "committed_frontier_after_error": interrupted.frontier_digest.to_string(),
+        "checkpoint_dirty_after_error": interrupted.checkpoint_dirty,
+    }))
+    .unwrap();
+    assert!(report.len() <= 4_096);
+    std::fs::write(root.join("stage-ready.pending"), &report).expect("fixture result");
+    std::fs::rename(
+        root.join("stage-ready.pending"),
+        root.join("stage-ready.json"),
+    )
+    .expect("publish identity and observed failure together");
+    let deadline = Instant::now() + Duration::from_secs(20);
+    while !root.join("stage-release").exists() {
+        assert!(
+            Instant::now() < deadline,
+            "parent must release its child within the fixture bound"
+        );
+        std::thread::sleep(Duration::from_millis(10));
+    }
+    // Leave the logical publication failure intact. Parent reopening the real
+    // owner must reconcile the committed frontier; this is no power-loss claim.
+    host.store.pool.close().await;
+}
+
+#[tokio::test]
+async fn checkpoint_publication_stage_failures_recover_in_independent_processes() {
+    if let Some(root) = std::env::var_os(CHECKPOINT_CHILD_ROOT) {
+        let stage = std::env::var(CHECKPOINT_CHILD_STAGE)
+            .expect("explicit private failure stage")
+            .parse::<u8>()
+            .expect("stage number");
+        checkpoint_stage_child(Path::new(&root), stage).await;
+        return;
+    }
+    for stage in 1_u8..=4 {
+        let temporary = private_root();
+        let root = temporary.path().canonicalize().expect("canonical root");
+        let (database, checkpoint) = paths(&root);
+        let host =
+            AuthBusAuthorityHost::open_or_bootstrap(&database, checkpoint.clone(), "owner-test")
+                .await
+                .expect("parent provisions one independent stage fixture");
+        let (quota, reservation) = held_reservation(&host).await;
+        assert_eq!(reservation.state, ReservationState::Held);
+        let previous = host.checkpoint.read().unwrap();
+        let previous_witness = std::fs::read(&checkpoint).unwrap();
+        host.store.pool.close().await;
+        drop(host);
+        let mut child = OwnerChild(
+            Command::new(std::env::current_exe().expect("current test binary"))
+                .args(["--exact", CHECKPOINT_STAGE_CASE, "--nocapture"])
+                .env(CHECKPOINT_CHILD_ROOT, &root)
+                .env(CHECKPOINT_CHILD_STAGE, stage.to_string())
+                .env(CHECKPOINT_CHILD_CASE, CHECKPOINT_STAGE_CASE)
+                .env_remove(CHILD_ROOT)
+                .env_remove(CHILD_CASE)
+                .env_remove(CHILD_RESERVATION)
+                .stdin(Stdio::null())
+                .stdout(Stdio::inherit())
+                .stderr(Stdio::inherit())
+                .spawn()
+                .expect("launch only this exact owned checkpoint-stage child"),
+        );
+        let deadline = Instant::now() + HANDSHAKE_LIMIT;
+        while !root.join("stage-ready.json").exists() {
+            assert!(
+                child.0.try_wait().expect("observe own child").is_none(),
+                "stage child exited before reporting the real failure"
+            );
+            assert!(
+                Instant::now() < deadline,
+                "stage child did not report within the original bound"
+            );
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        let report_bytes = std::fs::read(root.join("stage-ready.json")).unwrap();
+        assert!(report_bytes.len() <= 4_096);
+        let report: serde_json::Value = serde_json::from_slice(&report_bytes).unwrap();
+        assert_eq!(report["pid"].as_u64(), Some(u64::from(child.0.id())));
+        assert_ne!(child.0.id(), std::process::id());
+        assert_eq!(report["stage"].as_u64(), Some(u64::from(stage)));
+        assert_eq!(report["injected_error_observed"].as_bool(), Some(true));
+        assert_eq!(report["checkpoint_dirty_after_error"].as_bool(), Some(true));
+        assert_eq!(
+            report["previous_generation"].as_u64(),
+            Some(previous.generation)
+        );
+        assert_eq!(
+            report["previous_digest"].as_str(),
+            Some(previous.digest.to_string().as_str())
+        );
+        assert_eq!(
+            report["local_generation_after_error"].as_u64(),
+            Some(previous.generation)
+        );
+        assert_eq!(
+            report["local_digest_after_error"].as_str(),
+            Some(previous.digest.to_string().as_str())
+        );
+        if stage < 4 {
+            assert_eq!(std::fs::read(&checkpoint).unwrap(), previous_witness);
+            assert_eq!(
+                report["external_generation_after_error"].as_u64(),
+                Some(previous.generation)
+            );
+            assert_eq!(
+                report["external_digest_after_error"].as_str(),
+                Some(previous.digest.to_string().as_str())
+            );
+        } else {
+            assert_eq!(
+                report["external_generation_after_error"].as_u64(),
+                Some(previous.generation + 1)
+            );
+            assert_eq!(
+                report["external_digest_after_error"],
+                report["committed_frontier_after_error"]
+            );
+        }
+        assert!(matches!(
+            AuthBusAuthorityHost::open(&database, checkpoint.clone(), "owner-test").await,
+            Err(AuthBusAuthorityError::OwnerAlreadyActive)
+        ));
+        assert!(matches!(
+            AuthBusAuthorityHost::open_or_bootstrap(&database, checkpoint.clone(), "owner-test")
+                .await,
+            Err(AuthBusAuthorityError::OwnerAlreadyActive)
+        ));
+        assert!(child.0.try_wait().unwrap().is_none());
+        std::fs::write(root.join("stage-release"), b"release")
+            .expect("release this identity-checked child");
+        assert!(
+            child.wait_for_exit().success(),
+            "stage {stage} child assertions must all pass"
+        );
+        let reopened = AuthBusAuthorityHost::open(&database, checkpoint, "owner-test")
+            .await
+            .expect("reopen performs actual interrupted-publication recovery");
+        let committed = reopened
+            .issuer_record(
+                crate::IssuerPurpose::Message,
+                &id("issuer:checkpoint-stage"),
+                codex_hepta_types::Generation::new(1).unwrap(),
+            )
+            .await
+            .expect("committed issuer must remain present");
+        assert_checkpoint_stage_issuer(&committed);
+        assert_eq!(
+            reopened.quota_snapshot(&quota.quota_key).await.unwrap(),
+            quota
+        );
+        assert_eq!(
+            reopened
+                .reservation(&reservation.reservation_id)
+                .await
+                .unwrap(),
+            reservation
+        );
+        let recovered = reopened.operational_snapshot(1_000).await.unwrap();
+        assert_eq!(
+            recovered.checkpoint,
+            AuthorityCheckpoint {
+                generation: previous.generation + 1,
+                digest: recovered.frontier_digest,
+            }
+        );
+        assert_eq!(
+            recovered.frontier_digest.to_string(),
+            report["committed_frontier_after_error"].as_str().unwrap()
+        );
+        assert_eq!(
+            (recovered.checkpoint_dirty, recovered.recovery_required),
+            (false, false)
+        );
+        assert_eq!(recovered.checkpoint, reopened.checkpoint.read().unwrap());
+        reopened
+            .sync_checkpoint()
+            .await
+            .expect("clean recovered publication is idempotent");
+        assert_eq!(
+            reopened.operational_snapshot(1_000).await.unwrap(),
+            recovered
+        );
+        reopened.store.pool.close().await;
+    }
+}
