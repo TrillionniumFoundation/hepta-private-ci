@@ -97,6 +97,7 @@ def run_worker(args):
             from .software_pair_protocol import raw_score
             bundle = validate_bundle(read_pinned(args.checkpoint, protocol["checkpoint_sha256"]))
             backend = SoftwareBackend(journal, args.assets, args.assets_sha, device="cpu")
+            journal.write("runtime_identity.json", backend.runtime_identity)
             if backend.encoder_identity() != bundle["encoder_identity"]:
                 raise ValueError("all eight original encoder basis fields must match")
             result["model_load_cost"] = dict(wall_ns=time.perf_counter_ns()-load_start,
@@ -110,7 +111,10 @@ def run_worker(args):
             def feature(view):
                 if backend is None:
                     raise AssertionError("ordinary exact checker must not call a model")
-                return backend.features(view, {**context, "case_id": digest(view)})
+                actual = backend.features(view, {**context, "case_id": digest(view)})
+                journal.append("features.jsonl", dict(case_id=digest(view), values=actual["values"],
+                    feature_operation_id=actual["operation_id"], pair_index=pair_index))
+                return actual
             def score(values):
                 if bundle is None:
                     raise AssertionError("ordinary exact checker must not call a readout")
