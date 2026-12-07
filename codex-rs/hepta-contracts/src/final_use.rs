@@ -22,8 +22,12 @@ use serde::Serialize;
 use sha2::Digest;
 use sha2::Sha256;
 
+#[path = "final_use_ml_dsa65.rs"]
+mod ml_dsa65;
 #[path = "final_use_store.rs"]
 mod store;
+pub use ml_dsa65::MlDsa65FinalUseIssuerTrustKeyV1;
+pub use ml_dsa65::SignedMlDsa65FinalUseGrantV1;
 
 const MAX_CLAIMS: usize = 1_048_576;
 const MAX_REVOKED_GRANTS: usize = 16_384;
@@ -113,6 +117,11 @@ struct PinnedIssuerKey {
     key: VerifyingKey,
     not_before_authority_epoch: u64,
     not_after_authority_epoch: u64,
+}
+
+enum PinnedIssuerAuthentication {
+    Ed25519(Vec<PinnedIssuerKey>),
+    MlDsa65(Vec<ml_dsa65::PinnedMlDsa65IssuerKey>),
 }
 
 fn pin_issuer_keys(
@@ -227,7 +236,7 @@ struct State {
 
 struct Inner {
     signer_id: String,
-    issuer_keys: Vec<PinnedIssuerKey>,
+    issuer_keys: PinnedIssuerAuthentication,
     state: Mutex<State>,
     active_dispatches: AtomicUsize,
     store: store::Store,
@@ -375,12 +384,12 @@ impl FinalUseAuthority {
         let (store, state) = store::Store::open(directory, &signer_id, verifying_key, head)?;
         Ok(Self(Arc::new(Inner {
             signer_id,
-            issuer_keys: vec![PinnedIssuerKey {
+            issuer_keys: PinnedIssuerAuthentication::Ed25519(vec![PinnedIssuerKey {
                 key_id: "single-key".into(),
                 key,
                 not_before_authority_epoch: 1,
                 not_after_authority_epoch: u64::MAX,
-            }],
+            }]),
             state: Mutex::new(state),
             active_dispatches: AtomicUsize::new(0),
             store,
@@ -416,12 +425,12 @@ impl FinalUseAuthority {
         }
         Ok(Self(Arc::new(Inner {
             signer_id,
-            issuer_keys: vec![PinnedIssuerKey {
+            issuer_keys: PinnedIssuerAuthentication::Ed25519(vec![PinnedIssuerKey {
                 key_id: "single-key".into(),
                 key,
                 not_before_authority_epoch: 1,
                 not_after_authority_epoch: u64::MAX,
-            }],
+            }]),
             state: Mutex::new(state),
             active_dispatches: AtomicUsize::new(0),
             store,
@@ -457,7 +466,7 @@ impl FinalUseAuthority {
         }
         Ok(Self(Arc::new(Inner {
             signer_id,
-            issuer_keys,
+            issuer_keys: PinnedIssuerAuthentication::Ed25519(issuer_keys),
             state: Mutex::new(state),
             active_dispatches: AtomicUsize::new(0),
             store,
@@ -467,11 +476,14 @@ impl FinalUseAuthority {
     }
 
     pub fn issuer_key_ids(&self) -> Vec<&str> {
-        self.0
-            .issuer_keys
-            .iter()
-            .map(|candidate| candidate.key_id.as_str())
-            .collect()
+        match &self.0.issuer_keys {
+            PinnedIssuerAuthentication::Ed25519(keys) => {
+                keys.iter().map(|key| key.key_id.as_str()).collect()
+            }
+            PinnedIssuerAuthentication::MlDsa65(keys) => {
+                keys.iter().map(|key| key.key_id.as_str()).collect()
+            }
+        }
     }
 
     pub fn frontier(&self) -> Result<FinalUseFrontier, FinalUseError> {
@@ -565,13 +577,16 @@ impl FinalUseAuthority {
         signed: &SignedFinalUseGrant,
         expected: &FinalUseBinding,
     ) -> Result<VerifiedUseToken, FinalUseError> {
+        let PinnedIssuerAuthentication::Ed25519(keys) = &self.0.issuer_keys else {
+            return Err(FinalUseError::InvalidTrust);
+        };
         let input = signed.grant.signing_bytes()?;
         if signed.grant.signer_id != self.0.signer_id || &signed.grant.binding != expected {
             return Err(FinalUseError::BindingMismatch);
         }
         let signature = Signature::from_slice(&signed.signature)
             .map_err(|_| FinalUseError::InvalidSignature)?;
-        let verified = self.0.issuer_keys.iter().any(|candidate| {
+        let verified = keys.iter().any(|candidate| {
             signed.grant.authority_epoch >= candidate.not_before_authority_epoch
                 && signed.grant.authority_epoch <= candidate.not_after_authority_epoch
                 && candidate.key.verify_strict(&input, &signature).is_ok()
@@ -579,6 +594,17 @@ impl FinalUseAuthority {
         if !verified {
             return Err(FinalUseError::InvalidSignature);
         }
+        self.claim_authenticated(&signed.grant, &input, &signed.signature)
+    }
+
+    // Private to the original owner; only its two selected signature verifiers
+    // can enter. No public constructor can manufacture an authenticated grant.
+    fn claim_authenticated(
+        &self,
+        grant: &FinalUseGrant,
+        input: &[u8],
+        signature: &[u8],
+    ) -> Result<VerifiedUseToken, FinalUseError> {
         let mut state = self
             .0
             .state
@@ -588,8 +614,8 @@ impl FinalUseAuthority {
             return Err(FinalUseError::Unavailable);
         }
         let now_unix_ms = self.now_unix_ms()?;
-        validate_live(&signed.grant, &state.head, now_unix_ms)?;
-        if state.used_nonces.contains(&signed.grant.nonce) {
+        validate_live(grant, &state.head, now_unix_ms)?;
+        if state.used_nonces.contains(&grant.nonce) {
             return Err(FinalUseError::AlreadyClaimed);
         }
         if state.used_nonces.len() >= MAX_CLAIMS {
@@ -602,7 +628,7 @@ impl FinalUseAuthority {
             .frontier_store
             .as_ref()
             .map(|_| frontier_for_state(&state));
-        state.used_nonces.insert(signed.grant.nonce);
+        state.used_nonces.insert(grant.nonce);
         if let (Some(frontier_store), Some(expected_frontier)) =
             (&self.0.frontier_store, expected_frontier)
             && let Err(error) = frontier_store.compare_and_set(
@@ -617,7 +643,7 @@ impl FinalUseAuthority {
         if self
             .0
             .store
-            .append_claim(state.head.authority_epoch, signed.grant.nonce)
+            .append_claim(state.head.authority_epoch, grant.nonce)
             .is_err()
         {
             state.failed = true;
@@ -625,7 +651,7 @@ impl FinalUseAuthority {
         }
         // Persistence can outlast a short grant. Never admit a dispatch using
         // the time sampled before that I/O; its nonce stays consumed on expiry.
-        validate_live(&signed.grant, &state.head, self.now_unix_ms()?)?;
+        validate_live(grant, &state.head, self.now_unix_ms()?)?;
         let claimed_head = state.head.clone();
         let claimed_head_bytes =
             serde_json::to_vec(&claimed_head).map_err(|_| FinalUseError::InvalidTrust)?;
@@ -633,13 +659,13 @@ impl FinalUseAuthority {
         head_witness.extend_from_slice(&claimed_head_bytes);
         let claimed_head_sha256: [u8; 32] = Sha256::digest(&head_witness).into();
         let mut witness = b"hepta.kernel.authority.final-use-witness.v2\0".to_vec();
-        witness.extend_from_slice(&input);
-        witness.extend_from_slice(&signed.signature);
+        witness.extend_from_slice(input);
+        witness.extend_from_slice(signature);
         witness.extend_from_slice(&claimed_head_bytes);
         let witness_sha256: [u8; 32] = Sha256::digest(&witness).into();
         Ok(VerifiedUseToken {
             owner: Arc::clone(&self.0),
-            grant: signed.grant.clone(),
+            grant: grant.clone(),
             claimed_head,
             claimed_head_sha256,
             witness_sha256,

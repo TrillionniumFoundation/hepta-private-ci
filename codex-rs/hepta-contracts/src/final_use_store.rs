@@ -26,6 +26,7 @@ mod windows;
 const STATE_SCHEMA_V1: u32 = 1;
 const STATE_SCHEMA_V2: u32 = 2;
 const STATE_SCHEMA_V3: u32 = 3;
+const STATE_SCHEMA_V4: u32 = 4;
 const CLAIM_FRAME_BYTES: usize = 8 + 32;
 
 #[derive(Deserialize)]
@@ -75,6 +76,7 @@ struct StoredV3 {
 enum StoreTrust {
     SingleKey([u8; 32]),
     IssuerKeyRing([u8; 32]),
+    MlDsa65IssuerKeyRingV1([[u8; 32]; 2]),
 }
 
 pub(super) struct Store {
@@ -127,6 +129,21 @@ impl Store {
             StoreTrust::IssuerKeyRing(issuer_trust_sha256),
             initial,
             false,
+        )
+    }
+
+    pub(super) fn open_ml_dsa65_key_ring_exact(
+        root: &Path,
+        signer_id: &str,
+        issuer_trust_sha512: [[u8; 32]; 2],
+        initial: FinalUseRevocations,
+    ) -> Result<(Self, State), FinalUseError> {
+        Self::open_inner(
+            root,
+            signer_id,
+            StoreTrust::MlDsa65IssuerKeyRingV1(issuer_trust_sha512),
+            initial,
+            /*allow_startup_head_advance*/ false,
         )
     }
 
@@ -190,7 +207,12 @@ impl Store {
                         false,
                     )
                 }
-                (_, STATE_SCHEMA_V3) => {
+                (_, STATE_SCHEMA_V3 | STATE_SCHEMA_V4) => {
+                    if (header.schema == STATE_SCHEMA_V4)
+                        != matches!(trust, StoreTrust::MlDsa65IssuerKeyRingV1(_))
+                    {
+                        return Err(FinalUseError::InvalidTrust);
+                    }
                     let stored: StoredV3 =
                         serde_json::from_slice(&bytes).map_err(|_| FinalUseError::InvalidTrust)?;
                     if stored.signer_id != signer_id || stored.trust != trust {
@@ -211,7 +233,7 @@ impl Store {
                 return Err(FinalUseError::InvalidTrust);
             }
             state.failed = false;
-            if header.schema != STATE_SCHEMA_V3 {
+            if header.schema < STATE_SCHEMA_V3 {
                 // Publish a complete legacy nonce set before its journal-based
                 // snapshot. Retrying an interrupted migration is idempotent.
                 if legacy_snapshot {
@@ -295,7 +317,10 @@ impl Store {
 
     fn persist_snapshot(&self, head: &FinalUseRevocations) -> Result<(), FinalUseError> {
         let stored = StoredV3 {
-            schema: STATE_SCHEMA_V3,
+            schema: match self.trust {
+                StoreTrust::SingleKey(_) | StoreTrust::IssuerKeyRing(_) => STATE_SCHEMA_V3,
+                StoreTrust::MlDsa65IssuerKeyRingV1(_) => STATE_SCHEMA_V4,
+            },
             signer_id: self.signer_id.clone(),
             trust: self.trust,
             head: head.clone(),

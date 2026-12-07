@@ -1,0 +1,14 @@
+{
+  "schema": "pq-first-staging-transitions-v1",
+  "attempts": [
+    {
+      "job_id": "1a250d3224a-e37d-1871e",
+      "stage": "git add",
+      "exit_code": 1,
+      "reason": "new qualification path outside sparse checkout",
+      "test_failure": false,
+      "commit_created": false
+    }
+  ],
+  "recovery": "explicit git add --sparse for only this reviewed qualification path and input list; no sparse configuration or check rule changes"
+}

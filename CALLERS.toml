@@ -21,6 +21,8 @@ required_boundary_ids = [
   "final_use_open_state",
   "final_use_claim",
   "final_use_claim_raw",
+  "final_use_ml_dsa65_open_state",
+  "final_use_ml_dsa65_claim",
   "final_use_delivery",
   "final_use_delivery_witness",
   "final_use_delivery_raw",
@@ -77,7 +79,7 @@ id = "cognitive_store_recovery_open"
 symbol = "CognitiveStore::open_with_recovery"
 definition_path = "codex-rs/hepta-memory/src/cognitive_store_recovery.rs"
 definition_markers = ["pub async fn open_with_recovery", "ProductionAuthorityVerifier", "CognitiveStoreOpenGuard::acquire_exclusive"]
-product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_host.rs"]
 caller_markers = ["CognitiveStore::open_with_recovery", "ProductionAuthorityVerifier"]
 
 [[boundary]]
@@ -169,8 +171,25 @@ symbol = "FinalUseAuthority::claim"
 receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn claim(", "verify_strict", "used_nonces"]
-product_callers = ["codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs"]
+product_callers = ["codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs", "codex-rs/hepta-infer-worker-host/src/operator_final_use.rs"]
 caller_markers = ["authority", "binding"]
+
+[[boundary]]
+id = "final_use_ml_dsa65_open_state"
+symbol = "FinalUseAuthority::open_state_dir_with_ml_dsa65_issuer_keys"
+definition_path = "codex-rs/hepta-contracts/src/final_use_ml_dsa65.rs"
+definition_markers = ["pub fn open_state_dir_with_ml_dsa65_issuer_keys(", "open_ml_dsa65_key_ring_exact", "frontier_for_state"]
+product_callers = []
+caller_markers = []
+
+[[boundary]]
+id = "final_use_ml_dsa65_claim"
+symbol = "FinalUseAuthority::claim_ml_dsa65"
+receiver_type = "FinalUseAuthority"
+definition_path = "codex-rs/hepta-contracts/src/final_use_ml_dsa65.rs"
+definition_markers = ["pub fn claim_ml_dsa65(", "MlDsa65(keys)", "claim_authenticated"]
+product_callers = []
+caller_markers = []
 
 [[boundary]]
 id = "final_use_delivery"
@@ -390,8 +409,8 @@ symbol = "AuthorityLeaseVerifier::verify_use"
 call_pattern = '\bverifier\s*\.\s*verify_use\s*\('
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub struct AuthorityLeaseVerifier", "pub fn verify_use(", "LeaseVerifiedUseToken"]
-product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs"]
-caller_markers = ["AuthorityLeaseVerifier", ".verify_use(", "FleetAuthorityPort"]
+product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs", "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_aggregate.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_parent_preparation.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_parent_use.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_three_source.rs"]
+caller_markers = ["AuthorityLeaseVerifier", ".verify_use(", "binding"]
 
 [[boundary]]
 id = "authority_lease_delivery"
@@ -504,6 +523,47 @@ forbidden = ["impl Default for BaoClient", ".claim(grant, &binding)", ".with_ver
 path = "codex-rs/hepta-bao-adapter/src/final_use_host.rs"
 required = ["pub struct RegisteredBaoConsumer", "pub struct BaoFinalUseHost", "pub fn apply_revocation_update", "pub async fn consume_kv_v2", "StaleRevocationFeed", "AuthorityClock", "UnregisteredConsumer", "approval_verifier", "revocation_verifier"]
 forbidden = ["impl Default for BaoFinalUseHost", "permit_all"]
+
+# Fleet-specific and original-owner guards remain per-file; the global verifier caller scan stays closed.
+[[protected_file]]
+path = "codex-rs/hepta-fleet/src/authority_port.rs"
+required = ["AuthorityLeaseVerifier", ".verify_use(", "FleetAuthorityPort", "allocation_binding(&grant)?", "dispatch_authority_lease_with_witness", "ledger.issue(now_ms, grant)"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs"
+required = ["self.check_owner(usage.owners())?", "owners.update_owner_id.as_str() != self.verifier.owner_id()", "owners.update_authorization_id != self.lease_id", ".with_verified_use(token, &binding, || consume(observation))", "cell.head.fit.budgeted-raw.action-only.v1", "payload_sha256: use_digest.into_array()"]
+forbidden = [".put_lease(", "SigningKey::from_bytes"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs"
+required = ["self.check_owner(usage.owners())?", "owners.update_owner_id.as_str() != self.verifier.owner_id()", "owners.update_authorization_id != self.lease_id", ".with_verified_use(token, &binding, || consume(observation))", "cell.head.fit.budgeted-strict-source-set.action-only.v1", "payload_sha256: use_digest.into_array()"]
+forbidden = [".put_lease(", "SigningKey::from_bytes"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cognitive_current_cut_parent_use.rs"
+required = ["verifier.owner_id() != origin.owner.registry_owner", "request.consumer_agent != origin.owner.owner_agent", "request.consumer_workspace != origin.owner.consumer_workspace", "cell.head.derived-parent-use.v1", "original_registry_verifier()", ".with_verified_use(token, &binding(origin, request)?, || consume(&entry))", "metadata_postcheck: result.metadata_postcheck"]
+forbidden = [".put_lease(", "SigningKey::from_bytes"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cognitive_current_cut_parent_preparation.rs"
+required = ["verifier.owner_id() != origin.owner.registry_owner", "request.consumer_agent != origin.owner.owner_agent", "request.consumer_workspace != origin.owner.consumer_workspace", "cell.head.prepare-successor.v1", "original_registry_verifier()", ".with_verified_use(token, &preparation_binding(origin, request)?, || {", "metadata_postcheck: result.metadata_postcheck"]
+forbidden = [".put_lease(", "SigningKey::from_bytes"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cognitive_current_cut_aggregate.rs"
+required = ["verifier.owner_id() != owner.registry_owner", "request.consumer_agent != owner.owner_agent", "request.consumer_workspace != owner.consumer_workspace", "cell.head.aggregate-parent-use.v1", ".with_verified_use(token, binding, || ())", "metadata.check_current()?", "self.leases[i].check(&self.verifiers[i], owner, &self.bindings[i])?"]
+forbidden = [".put_lease(", "SigningKey::from_bytes"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cognitive_current_cut_three_source.rs"
+required = ["verifier.owner_id() != owner.registry_owner", "request.consumer_agent != owner.owner_agent", "request.consumer_workspace != owner.consumer_workspace", "cell.head.three-source-parent-use.v1", ".with_verified_use(token, binding, || ())", "metadata.check_current()?", "self.leases[i].check(&self.verifiers[i], owner, &self.bindings[i])?"]
+forbidden = [".put_lease(", "SigningKey::from_bytes"]
+
+[[protected_file]]
+path = "codex-rs/hepta-infer-worker-host/src/operator_final_use.rs"
+required = ["NativeTurnStartAuthorizationRequestV1", "serde_json::to_vec(request.params())? != serde_json::to_vec(&expected_params)?", "state.current.attempts.contains_key(id)", "state.unavailable = true", "IssuanceAttempt::Pending", "IssuanceAttempt::Issued", "self.frontier.compare_and_set", "self.authority.claim(&signed, request.binding())?", "requires the original typed native task, not a digest-only claim"]
+forbidden = []
 
 [authority]
 runtime_authority = false
