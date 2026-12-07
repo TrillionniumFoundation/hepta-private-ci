@@ -452,7 +452,7 @@ forbidden = ["permit_all", "AllowVerifier"]
 
 [[protected_file]]
 path = "codex-rs/hepta-agentd/src/registered_software_runtime.rs"
-required = ["claim_final_use", "dispatch_final_use_with_witness", "require_current_run_start", "runtime.try_lock", "runs.try_lock", "require_current_decision", "staged.spawn(witness)"]
+required = ["claim_final_use", "dispatch_final_use_with_witness", "require_current_run_start", ".runtime\n                    .try_lock()", ".runs\n                    .try_lock()", "require_current_decision", "staged.spawn(witness)"]
 forbidden = ["permit_all", "AllowVerifier", "SigningKey"]
 
 [[protected_file]]
