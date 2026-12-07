@@ -1,0 +1,18 @@
+{
+  "authentication_modified": false,
+  "error": {
+    "message": "Command '['/usr/bin/git', '--git-dir', '/home/qian-qi/.local/state/hepta-cell-research/git-checkpoint-ca1a-v1/repo.git', '-c', 'credential.interactive=false', '-c', 'gc.auto=0', 'write-tree']' timed out after 120 seconds",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/.local/state/hepta-cell-research/git-checkpoint-ca1a-v1/push_original_objects_v1.py\", line 139, in main\n    tree, _ = git('write-tree')\n              ~~~^^^^^^^^^^^^^^\n  File \"/home/qian-qi/.local/state/hepta-cell-research/git-checkpoint-ca1a-v1/push_original_objects_v1.py\", line 56, in git\n    run = subprocess.run(['/usr/bin/git', '--git-dir', str(REPO), '-c', 'credential.interactive=false',\n        '-c', 'gc.auto=0', *args], input=data, capture_output=True, env=env,\n        timeout=300 if args[0] == 'push' else 120)\n  File \"/usr/lib/python3.14/subprocess.py\", line 557, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/subprocess.py\", line 1221, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/subprocess.py\", line 2154, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/subprocess.py\", line 1268, in _check_timeout\n    raise TimeoutExpired(\n    ...<2 lines>...\n            stderr=b''.join(stderr_seq) if stderr_seq else None)\nsubprocess.TimeoutExpired: Command '['/usr/bin/git', '--git-dir', '/home/qian-qi/.local/state/hepta-cell-research/git-checkpoint-ca1a-v1/repo.git', '-c', 'credential.interactive=false', '-c', 'gc.auto=0', 'write-tree']' timed out after 120 seconds\n",
+    "type": "TimeoutExpired"
+  },
+  "force_used": false,
+  "main_modified": false,
+  "original_commit": "341777be94de28c67fd006a30d1afc5a482cebfb",
+  "original_target_ref": "refs/heads/work/cell-continuation-ca1a-checkpoint-20261207-v1",
+  "plan_sha256": "abd8bce5cf328b75bdcc4c77caae403111710348e3deb562591321cefcb6ea7e",
+  "schema": "hepta.original-object-transport-result.v1",
+  "scientific_staging_claimed": false,
+  "status": "FAILED_OR_UNCONFIRMED",
+  "steps": [],
+  "transport_ref": "refs/heads/work/cell-original-object-transport-ca1a-20261207-v1"
+}

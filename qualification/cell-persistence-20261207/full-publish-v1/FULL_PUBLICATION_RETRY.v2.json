@@ -1,0 +1,67 @@
+{
+  "authentication_modified": false,
+  "base_commit": "d15fcc8df8e74ce363ef34378a3eef0b84d0b3c5",
+  "error": {
+    "message": "git push exited 1",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/.local/state/hepta-cell-research/git-checkpoint-ca1a-v1/retry_full_push_v2.py\", line 87, in main\n    git('push', '--porcelain', 'origin', REF+':'+REF)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/.local/state/hepta-cell-research/git-checkpoint-ca1a-v1/retry_full_push_v2.py\", line 62, in git\n    raise RuntimeError('git '+args[0]+' exited '+str(run.returncode))\nRuntimeError: git push exited 1\n",
+    "type": "RuntimeError"
+  },
+  "expected_commit": "341777be94de28c67fd006a30d1afc5a482cebfb",
+  "force_used": false,
+  "main_modified": false,
+  "prior_receipt_sha256": "73d366f3cd5e80aea06f8b82d791cb42a8ca273f9a0ace374be7ee80a570cfda",
+  "schema": "hepta.full-fixed-publication-retry.v1",
+  "status": "FAILED_OR_UNCONFIRMED",
+  "steps": [
+    {
+      "diagnostic_categories": [],
+      "operation": "rev-parse",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 41,
+      "stdout_sha256": "8524d21b2c19311ba9af8066262e074743d0a08dc699c36a9cbbcc38ec4725ca",
+      "wall_seconds": 0.002226493990747258
+    },
+    {
+      "diagnostic_categories": [],
+      "operation": "merge-base",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.0015329440066125244
+    },
+    {
+      "diagnostic_categories": [],
+      "operation": "ls-remote",
+      "returncode": 0,
+      "stderr_bytes": 11940,
+      "stderr_sha256": "c3f99a310c7d9a90bef73122bcf3024372b7b4b071fb44e719e4e95a8c5e8533",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 13.827241129998583
+    },
+    {
+      "diagnostic_categories": [
+        "HTTP 408",
+        "HTTP/2 401",
+        "HTTP/2 408",
+        "RPC failed",
+        "curl 22",
+        "remote end hung up",
+        "unexpected disconnect"
+      ],
+      "operation": "push",
+      "returncode": 1,
+      "stderr_bytes": 20490,
+      "stderr_sha256": "776398d7969a93cbaf0e20c1090c05aa557c6604509d9cac791f7efe6b047229",
+      "stdout_bytes": 5,
+      "stdout_sha256": "eff2906dc8f6d10da753f78c53bbb4c2fc0a1b4bc925c1ec535b5f42902a240a",
+      "wall_seconds": 573.6692380069871
+    }
+  ],
+  "target_ref": "refs/heads/work/cell-continuation-ca1a-checkpoint-20261207-v1",
+  "wall_seconds": 587.6968862549984
+}
