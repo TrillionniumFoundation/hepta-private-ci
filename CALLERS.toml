@@ -21,6 +21,8 @@ required_boundary_ids = [
   "final_use_open_state",
   "final_use_claim",
   "final_use_claim_raw",
+  "final_use_ml_dsa65_open_state",
+  "final_use_ml_dsa65_claim",
   "final_use_delivery",
   "final_use_delivery_witness",
   "final_use_delivery_raw",
@@ -171,6 +173,23 @@ definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn claim(", "verify_strict", "used_nonces"]
 product_callers = ["codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs", "codex-rs/hepta-infer-worker-host/src/operator_final_use.rs"]
 caller_markers = ["authority", "binding"]
+
+[[boundary]]
+id = "final_use_ml_dsa65_open_state"
+symbol = "FinalUseAuthority::open_state_dir_with_ml_dsa65_issuer_keys"
+definition_path = "codex-rs/hepta-contracts/src/final_use_ml_dsa65.rs"
+definition_markers = ["pub fn open_state_dir_with_ml_dsa65_issuer_keys(", "open_ml_dsa65_key_ring_exact", "frontier_for_state"]
+product_callers = []
+caller_markers = []
+
+[[boundary]]
+id = "final_use_ml_dsa65_claim"
+symbol = "FinalUseAuthority::claim_ml_dsa65"
+receiver_type = "FinalUseAuthority"
+definition_path = "codex-rs/hepta-contracts/src/final_use_ml_dsa65.rs"
+definition_markers = ["pub fn claim_ml_dsa65(", "MlDsa65(keys)", "claim_authenticated"]
+product_callers = []
+caller_markers = []
 
 [[boundary]]
 id = "final_use_delivery"

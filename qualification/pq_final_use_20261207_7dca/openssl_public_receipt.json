@@ -1,0 +1,91 @@
+{
+  "files": {
+    "public-key.der": {
+      "bytes": 1974,
+      "sha256": "b584c12284ae06b26b500b16f3006e4be49e7cdc131a9f6d3cedb5a059e17e65"
+    },
+    "vector.json": {
+      "bytes": 13893,
+      "sha256": "4088a33fe65d148605718325f63607f6d948f1a264943d29f3b6020a51d1d557"
+    },
+    "message.bin": {
+      "bytes": 662,
+      "sha256": "4769c8456ae9fcaae1e9f35cdb347752f4017bf7354ba124413a4c9acaabfb37"
+    },
+    "signature.bin": {
+      "bytes": 3309,
+      "sha256": "d31a2a80329ccf100356d88e8f9665bd34e14ae3185ab3919364adc45d032448"
+    }
+  },
+  "steps": [
+    {
+      "argv": [
+        "/usr/bin/openssl",
+        "genpkey",
+        "-algorithm",
+        "ML-DSA-65",
+        "-out",
+        "/home/qian-qi/chain-closure-7dcacf/pq-openssl-interop-v1/disposable-ml-dsa-65-jc7wdqms/fixture-only-private.pem"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/openssl",
+        "pkey",
+        "-in",
+        "/home/qian-qi/chain-closure-7dcacf/pq-openssl-interop-v1/disposable-ml-dsa-65-jc7wdqms/fixture-only-private.pem",
+        "-pubout",
+        "-outform",
+        "DER",
+        "-out",
+        "/home/qian-qi/chain-closure-7dcacf/pq-openssl-interop-v1/public-key.der"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/openssl",
+        "pkeyutl",
+        "-sign",
+        "-inkey",
+        "/home/qian-qi/chain-closure-7dcacf/pq-openssl-interop-v1/disposable-ml-dsa-65-jc7wdqms/fixture-only-private.pem",
+        "-rawin",
+        "-in",
+        "/home/qian-qi/chain-closure-7dcacf/pq-openssl-interop-v1/message.bin",
+        "-out",
+        "/home/qian-qi/chain-closure-7dcacf/pq-openssl-interop-v1/signature.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/openssl",
+        "pkeyutl",
+        "-verify",
+        "-pubin",
+        "-keyform",
+        "DER",
+        "-inkey",
+        "/home/qian-qi/chain-closure-7dcacf/pq-openssl-interop-v1/public-key.der",
+        "-rawin",
+        "-in",
+        "/home/qian-qi/chain-closure-7dcacf/pq-openssl-interop-v1/message.bin",
+        "-sigfile",
+        "/home/qian-qi/chain-closure-7dcacf/pq-openssl-interop-v1/signature.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "Signature Verified Successfully\n",
+      "stderr": ""
+    }
+  ],
+  "original_message_bytes": 662,
+  "public_key_bytes": 1952,
+  "signature_bytes": 3309
+}
