@@ -320,6 +320,10 @@ pub struct PublishedCellHeadArtifactV1 {
 }
 
 impl PublishedCellHeadArtifactV1 {
+    pub fn artifact_id(&self) -> &StableId {
+        &self.manifest.manifest.artifact_id
+    }
+
     pub fn receipt(&self) -> &ArtifactPublicationReceiptV1 {
         &self.receipt
     }

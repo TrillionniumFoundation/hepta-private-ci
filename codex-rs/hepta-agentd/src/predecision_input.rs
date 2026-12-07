@@ -111,6 +111,9 @@ impl AgentdObservedInvocationInputV1 {
     pub fn run_context_bytes(&self) -> &[u8] {
         self.record.run_context.as_bytes()
     }
+    pub fn run_id(&self) -> &str {
+        &self.record.run_id
+    }
     pub fn anchor(&self) -> JournalAnchor {
         self.anchor
     }
