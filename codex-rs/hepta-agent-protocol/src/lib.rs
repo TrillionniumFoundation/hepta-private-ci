@@ -9,6 +9,7 @@ mod capabilities;
 mod evidence;
 pub mod frozen_credit;
 mod memory_cell;
+mod objective_history;
 pub use authbus::AuthBusObjectiveBody;
 pub use authbus::AuthBusObjectiveIngress;
 pub use authbus::AuthBusTextBody;
@@ -41,6 +42,12 @@ pub use memory_cell::MemoryCellReadIngress;
 pub use memory_cell::MemoryCellReadSnapshot;
 pub use memory_cell::MemoryCellReadState;
 pub use memory_cell::MemoryCellRole;
+pub use objective_history::ObjectiveAdmissionOutcome;
+pub use objective_history::ObjectiveAdmissionPublication;
+pub use objective_history::ObjectiveAdmissionQuery;
+pub use objective_history::ObjectiveAdmissionUnknownReason;
+pub use objective_history::ObjectiveJournalAnchor;
+pub use objective_history::ObjectivePublicationOutcome;
 
 use std::path::PathBuf;
 
@@ -656,6 +663,9 @@ pub enum AgentdMethod {
     ObjectiveStart {
         request: AuthBusObjectiveIngress,
     },
+    ObjectiveAdmission {
+        query: ObjectiveAdmissionQuery,
+    },
     AuthBusText {
         request: AuthBusTextIngress,
     },
@@ -839,6 +849,9 @@ pub enum AgentdPayload {
     Drain(DrainSnapshot),
     SessionIngress(SessionIngress),
     ObjectiveRun(ObjectiveRunAdmission),
+    ObjectiveAdmission {
+        outcome: ObjectiveAdmissionOutcome,
+    },
     ObjectiveConflict {
         run_id: String,
         conflict_digest: String,

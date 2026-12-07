@@ -1,0 +1,43 @@
+name: runtime.supervisor manual qualification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - name: Check format
+        working-directory: codex-rs
+        run: cargo fmt --all -- --check
+      - name: Check generated diff
+        run: git diff --check
+      - name: Default library tests
+        working-directory: codex-rs
+        run: cargo test -p codex-hepta-supervisor --lib
+      - name: Qualification library tests
+        working-directory: codex-rs
+        run: cargo test -p codex-hepta-supervisor --features qualification --lib
+      - name: Product and qualification binaries
+        working-directory: codex-rs
+        run: cargo check -p codex-hepta-supervisor --bins --features production-authority,qualification
+      - name: Authority distribution and SIGKILL
+        working-directory: codex-rs
+        run: >-
+          cargo test -p codex-hepta-supervisor --features qualification
+          --test authority_distribution --test sigkill_crash_matrix -- --nocapture
+      - name: 256-instance HOL qualification
+        working-directory: codex-rs
+        run: >-
+          cargo test -p codex-hepta-supervisor --features qualification
+          --test supervisor_hol_qualification -- --nocapture

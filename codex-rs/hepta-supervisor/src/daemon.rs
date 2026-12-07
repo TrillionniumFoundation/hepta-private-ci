@@ -26,6 +26,8 @@ use std::time::Duration;
 #[cfg(unix)]
 use std::time::Instant;
 
+#[cfg(unix)]
+use crate::MeasuredMutex;
 #[cfg(any(unix, test))]
 use codex_hepta_contracts::AgentId;
 #[cfg(any(unix, test))]
@@ -57,8 +59,6 @@ use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
 #[cfg(unix)]
 use tokio::io::BufReader;
-#[cfg(unix)]
-use tokio::sync::Mutex;
 #[cfg(unix)]
 use tokio::sync::Semaphore;
 #[cfg(unix)]
@@ -141,7 +141,7 @@ pub const PRODUCTION_AUTHORITY_FEATURE_ENABLED: bool =
 #[cfg(unix)]
 struct DaemonState<D: ProcessDriver> {
     registry: FleetRegistry,
-    supervisor: Mutex<Supervisor<D>>,
+    supervisor: MeasuredMutex<Supervisor<D>>,
     supervisor_epoch: SupervisorEpoch,
     production_grant_verifier: Option<H7H89ProductionGrantVerifier>,
     observed_faults: AtomicU64,
@@ -204,7 +204,7 @@ async fn run_supervisord_inner(
     )?;
     let state = Arc::new(DaemonState {
         registry,
-        supervisor: Mutex::new(supervisor),
+        supervisor: MeasuredMutex::named("runtime.supervisor.global", supervisor),
         supervisor_epoch: SupervisorEpoch::new(),
         production_grant_verifier,
         observed_faults: AtomicU64::new(recovery.faults.len() as u64),
@@ -233,6 +233,18 @@ async fn run_supervisord_inner(
     let result = server.run().await;
     cancellation.cancel();
     let _ = ticker.await;
+    let lock = state.supervisor.telemetry();
+    eprintln!(
+        "runtime.supervisor mutex summary acquisitions={} contended={} total_wait_ns={} max_wait_ns={} slow_waits={} total_hold_ns={} max_hold_ns={} slow_holds={}",
+        lock.acquisitions,
+        lock.contended_acquisitions,
+        lock.total_wait_ns,
+        lock.max_wait_ns,
+        lock.slow_waits,
+        lock.total_hold_ns,
+        lock.max_hold_ns,
+        lock.slow_holds,
+    );
     result
 }
 

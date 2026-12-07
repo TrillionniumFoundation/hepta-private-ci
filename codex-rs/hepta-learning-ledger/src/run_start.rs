@@ -21,6 +21,10 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
+#[path = "run_start_publication.rs"]
+mod publication;
+pub use publication::RunStartPublication;
+
 #[path = "run_start_identity.rs"]
 mod identity;
 

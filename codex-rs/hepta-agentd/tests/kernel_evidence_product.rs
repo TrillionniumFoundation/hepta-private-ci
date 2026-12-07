@@ -2,6 +2,8 @@
 
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
+use std::time::Duration;
+use std::time::Instant;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
@@ -17,7 +19,9 @@ use codex_hepta_agentd::KernelEvidenceQueryV1;
 use codex_hepta_agentd::KernelEvidenceVerifyV1;
 use codex_hepta_agentd::evidence_recovery_frontier_signing_bytes;
 use codex_hepta_agentd::kernel_evidence_claims;
-use codex_hepta_authbus::IssuerRegistration;
+use codex_hepta_authbus::AuthBusAuthorityHost;
+use codex_hepta_authbus::IssuerPurpose;
+use codex_hepta_authbus::IssuerSpec;
 use codex_hepta_authbus::SignedMessage;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_evidence::EvidenceCandidateV1;
@@ -33,6 +37,7 @@ use codex_hepta_evidence::IndependentDecisionV1;
 use codex_hepta_evidence::QualificationEvidenceEnvelopeV1;
 use codex_hepta_evidence::evidence_set_digest;
 use codex_hepta_evidence::qualification_envelope_bytes;
+use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use codex_state::SqliteConfig;
@@ -75,18 +80,21 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         &[
             TrustEntry {
                 issuer_id: ARCHITECTURE_ISSUER,
+                key_epoch: 1,
                 key: &architecture_key,
                 revoked: false,
                 roles: &["architecture"],
             },
             TrustEntry {
                 issuer_id: SECURITY_ISSUER,
+                key_epoch: 1,
                 key: &security_key,
                 revoked: false,
                 roles: &["security"],
             },
             TrustEntry {
                 issuer_id: TERMINAL_ISSUER,
+                key_epoch: 1,
                 key: &terminal_key,
                 revoked: false,
                 roles: &["terminal_observer"],
@@ -123,6 +131,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
     let exact_request = signed_request(
         ARCHITECTURE_ISSUER,
         &architecture_key,
+        /*key_epoch*/ 1,
         /*sequence*/ 1,
         &exact,
     )?;
@@ -184,6 +193,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         .append_kernel_evidence(signed_request(
             ARCHITECTURE_ISSUER,
             &architecture_key,
+            /*key_epoch*/ 1,
             /*sequence*/ 50,
             &wrong_role,
         )?)
@@ -208,6 +218,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         .append_kernel_evidence(signed_request(
             ARCHITECTURE_ISSUER,
             &architecture_key,
+            /*key_epoch*/ 1,
             /*sequence*/ 1,
             &replayed,
         )?)
@@ -232,6 +243,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         .append_kernel_evidence(signed_request_with_expiry(
             ARCHITECTURE_ISSUER,
             &architecture_key,
+            /*key_epoch*/ 1,
             /*sequence*/ 51,
             now_ms()?.saturating_sub(1),
             &expired_ingress,
@@ -259,6 +271,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         .append_kernel_evidence(signed_request(
             ARCHITECTURE_ISSUER,
             &architecture_key,
+            /*key_epoch*/ 1,
             /*sequence*/ 2,
             &registry,
         )?)
@@ -280,6 +293,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         .append_kernel_evidence(signed_request(
             SECURITY_ISSUER,
             &security_key,
+            /*key_epoch*/ 1,
             /*sequence*/ 1,
             &mandatory_tests,
         )?)
@@ -319,6 +333,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         .append_kernel_evidence(signed_request(
             ARCHITECTURE_ISSUER,
             &architecture_key,
+            /*key_epoch*/ 1,
             /*sequence*/ 3,
             &architecture_decision,
         )?)
@@ -339,6 +354,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         .append_kernel_evidence(signed_request(
             SECURITY_ISSUER,
             &security_key,
+            /*key_epoch*/ 1,
             /*sequence*/ 2,
             &security_decision,
         )?)
@@ -374,6 +390,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         .append_kernel_evidence(signed_request(
             TERMINAL_ISSUER,
             &terminal_key,
+            /*key_epoch*/ 1,
             /*sequence*/ 1,
             &terminal,
         )?)
@@ -394,8 +411,8 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
     );
 
     // Trust is reloaded both at append and positive-verification boundaries.
-    // Rotating a key invalidates old evidence for positive claims and rejects
-    // stale-key writes; a subsequent explicit revocation rejects the new key.
+    // Replacing a public key within one epoch must fail closed. Rotation uses
+    // the durable owner API and a new epoch, after the daemon releases its lock.
     let rotated_architecture_key = SigningKey::from_bytes(&[34; 32]);
     write_trust(
         &trust_file,
@@ -403,24 +420,134 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         &[
             TrustEntry {
                 issuer_id: ARCHITECTURE_ISSUER,
+                key_epoch: 1,
                 key: &rotated_architecture_key,
                 revoked: false,
                 roles: &["architecture"],
             },
             TrustEntry {
                 issuer_id: SECURITY_ISSUER,
+                key_epoch: 1,
                 key: &security_key,
                 revoked: false,
                 roles: &["security"],
             },
             TrustEntry {
                 issuer_id: TERMINAL_ISSUER,
+                key_epoch: 1,
                 key: &terminal_key,
                 revoked: false,
                 roles: &["terminal_observer"],
             },
         ],
     )?;
+    let same_epoch_rejection = control
+        .verify_kernel_evidence(KernelEvidenceVerifyV1 {
+            candidate: wire_candidate(&candidate),
+            claim_class: EvidenceClaimClassV1::ExactSource.as_str().to_string(),
+            required_roles: vec!["architecture".to_string()],
+        })
+        .await
+        .err()
+        .context("same-epoch trust-file key replacement was accepted")?;
+    ensure!(
+        matches!(&same_epoch_rejection, AgentdError::Protocol(message)
+            if message.contains("evidence trust entry differs from the durable issuer registry")),
+        "same-epoch replacement failed outside the durable registry check: {same_epoch_rejection}"
+    );
+
+    fleet.supervisor.stop(&agent.agent_id, Instant::now())?;
+    let stop_deadline = Instant::now() + Duration::from_secs(5);
+    loop {
+        let report = fleet.supervisor.tick(Instant::now());
+        ensure!(
+            report.faults.is_empty(),
+            "rotation stop faults: {:?}",
+            report.faults
+        );
+        let inactive = fleet
+            .supervisor
+            .snapshot(&agent.agent_id)
+            .is_some_and(|snapshot| !snapshot.active);
+        let stopped = fleet
+            .registry
+            .load()?
+            .agent(&agent.agent_id)
+            .is_some_and(|record| record.lifecycle.lifecycle == AgentLifecycle::Stopped);
+        if inactive && stopped {
+            break;
+        }
+        ensure!(
+            Instant::now() < stop_deadline,
+            "agent did not stop for explicit issuer rotation"
+        );
+        tokio::time::sleep(Duration::from_millis(20)).await;
+    }
+    drop(control);
+    {
+        let authority = AuthBusAuthorityHost::open(
+            &agent
+                .layout
+                .home_root()
+                .join("authbus-authority")
+                .join("authority.sqlite"),
+            agent
+                .layout
+                .home_root()
+                .join("authbus-authority-witness")
+                .join("checkpoint.json"),
+            &format!("agentd:{}:authbus-authority", agent.agent_id),
+        )
+        .await?;
+        let issuer_id = StableId::new(ARCHITECTURE_ISSUER).map_err(anyhow::Error::msg)?;
+        let old_epoch = Generation::new(1).map_err(anyhow::Error::msg)?;
+        let current = authority
+            .issuer_record(IssuerPurpose::Message, &issuer_id, old_epoch)
+            .await?;
+        authority
+            .rotate_issuer(
+                IssuerPurpose::Message,
+                IssuerSpec {
+                    issuer_id,
+                    key_epoch: Generation::new(2).map_err(anyhow::Error::msg)?,
+                    verifying_key: rotated_architecture_key.verifying_key(),
+                },
+                old_epoch,
+                current.revision(),
+            )
+            .await?;
+    }
+    write_trust(
+        &trust_file,
+        &agent.agent_id.to_string(),
+        &[
+            TrustEntry {
+                issuer_id: ARCHITECTURE_ISSUER,
+                key_epoch: 2,
+                key: &rotated_architecture_key,
+                revoked: false,
+                roles: &["architecture"],
+            },
+            TrustEntry {
+                issuer_id: SECURITY_ISSUER,
+                key_epoch: 1,
+                key: &security_key,
+                revoked: false,
+                roles: &["security"],
+            },
+            TrustEntry {
+                issuer_id: TERMINAL_ISSUER,
+                key_epoch: 1,
+                key: &terminal_key,
+                revoked: false,
+                roles: &["terminal_observer"],
+            },
+        ],
+    )?;
+    fleet.start_with_evidence_trust_file(&agent, &trust_file)?;
+    let (control, _) = fleet
+        .wait_new_spawn(&agent, /*previous_generation*/ 1)
+        .await?;
     ensure!(
         matches!(
             control
@@ -448,6 +575,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         .append_kernel_evidence(signed_request(
             ARCHITECTURE_ISSUER,
             &architecture_key,
+            /*key_epoch*/ 1,
             /*sequence*/ 52,
             &stale_key_attempt,
         )?)
@@ -459,24 +587,50 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         "stale key failed outside the real server path: {stale_key_rejection}"
     );
 
+    let rotated_key_evidence = base_evidence(
+        "evidence:after-explicit-rotation",
+        candidate.clone(),
+        EvidenceClaimClassV1::RegistrySnapshot,
+        EvidenceIssuerRoleV1::Architecture,
+        observed,
+        None,
+        json!({"explicit_rotation": true}),
+    )?;
+    ensure!(
+        control
+            .append_kernel_evidence(signed_request(
+                ARCHITECTURE_ISSUER,
+                &rotated_architecture_key,
+                /*key_epoch*/ 2,
+                /*sequence*/ 51,
+                &rotated_key_evidence,
+            )?)
+            .await?
+            == rotated_key_evidence.evidence_id,
+        "explicitly rotated issuer could not append through the real server path"
+    );
+
     write_trust(
         &trust_file,
         &agent.agent_id.to_string(),
         &[
             TrustEntry {
                 issuer_id: ARCHITECTURE_ISSUER,
+                key_epoch: 2,
                 key: &rotated_architecture_key,
                 revoked: true,
                 roles: &["architecture"],
             },
             TrustEntry {
                 issuer_id: SECURITY_ISSUER,
+                key_epoch: 1,
                 key: &security_key,
                 revoked: false,
                 roles: &["security"],
             },
             TrustEntry {
                 issuer_id: TERMINAL_ISSUER,
+                key_epoch: 1,
                 key: &terminal_key,
                 revoked: false,
                 roles: &["terminal_observer"],
@@ -496,6 +650,7 @@ async fn real_agentd_composes_authenticated_evidence_writer_query_verifier_and_t
         .append_kernel_evidence(signed_request(
             ARCHITECTURE_ISSUER,
             &rotated_architecture_key,
+            /*key_epoch*/ 2,
             /*sequence*/ 53,
             &after_revoke,
         )?)
@@ -527,6 +682,7 @@ async fn signed_recovery_frontier_allows_exact_current_database() -> Result<()> 
         &agent.agent_id.to_string(),
         &[TrustEntry {
             issuer_id: ARCHITECTURE_ISSUER,
+            key_epoch: 1,
             key: &architecture_key,
             revoked: false,
             roles: &["architecture"],
@@ -602,6 +758,7 @@ async fn signed_recovery_frontier_rejects_valid_older_database_image() -> Result
         &agent.agent_id.to_string(),
         &[TrustEntry {
             issuer_id: ARCHITECTURE_ISSUER,
+            key_epoch: 1,
             key: &architecture_key,
             revoked: false,
             roles: &["architecture"],
@@ -731,12 +888,14 @@ fn independent_decision(
 fn signed_request(
     issuer_id: &str,
     key: &SigningKey,
+    key_epoch: u64,
     sequence: u64,
     envelope: &QualificationEvidenceEnvelopeV1,
 ) -> Result<KernelEvidenceAppendIngress> {
     signed_request_with_expiry(
         issuer_id,
         key,
+        key_epoch,
         sequence,
         now_ms()?.saturating_add(120_000),
         envelope,
@@ -746,16 +905,23 @@ fn signed_request(
 fn signed_request_with_expiry(
     issuer_id: &str,
     key: &SigningKey,
+    key_epoch: u64,
     sequence: u64,
     expires_at_ms: u64,
     envelope: &QualificationEvidenceEnvelopeV1,
 ) -> Result<KernelEvidenceAppendIngress> {
     let message_id = format!("message:kernel-evidence:{issuer_id}:{sequence}");
-    let claims =
-        kernel_evidence_claims(issuer_id, 1, &message_id, sequence, expires_at_ms, envelope)?;
+    let claims = kernel_evidence_claims(
+        issuer_id,
+        key_epoch,
+        &message_id,
+        sequence,
+        expires_at_ms,
+        envelope,
+    )?;
     Ok(KernelEvidenceAppendIngress {
         issuer_id: issuer_id.to_string(),
-        key_epoch: 1,
+        key_epoch,
         message_id,
         sequence,
         expires_at_ms,
@@ -771,6 +937,34 @@ async fn append_direct_evidence(
     sequence: u64,
     envelope: &QualificationEvidenceEnvelopeV1,
 ) -> Result<()> {
+    let authority_root = tempfile::tempdir()?;
+    let authority = AuthBusAuthorityHost::open_or_bootstrap(
+        &authority_root
+            .path()
+            .join("authority")
+            .join("authority.sqlite"),
+        authority_root
+            .path()
+            .join("witness")
+            .join("checkpoint.json"),
+        "kernel-evidence-recovery-fixture",
+    )
+    .await?;
+    let registered_issuer_id = StableId::new(issuer_id.to_string()).map_err(anyhow::Error::msg)?;
+    let key_epoch = Generation::new(1).map_err(anyhow::Error::msg)?;
+    authority
+        .enroll_issuer(
+            IssuerPurpose::Message,
+            IssuerSpec {
+                issuer_id: registered_issuer_id.clone(),
+                key_epoch,
+                verifying_key: key.verifying_key(),
+            },
+        )
+        .await?;
+    let issuer = authority
+        .verify_message_issuer(&registered_issuer_id, key_epoch)
+        .await?;
     let claims = kernel_evidence_claims(
         issuer_id,
         1,
@@ -782,12 +976,6 @@ async fn append_direct_evidence(
     let message = SignedMessage {
         signature: key.sign(&claims.signing_bytes()).to_bytes(),
         claims,
-    };
-    let issuer = IssuerRegistration {
-        issuer_id: StableId::new(issuer_id.to_string()).map_err(anyhow::Error::msg)?,
-        key_epoch: Generation::new(1).map_err(anyhow::Error::msg)?,
-        verifying_key: key.verifying_key(),
-        revoked: false,
     };
     store
         .qualification()
@@ -856,6 +1044,7 @@ fn wire_candidate(candidate: &EvidenceCandidateV1) -> KernelEvidenceCandidateV1 
 
 struct TrustEntry<'a> {
     issuer_id: &'a str,
+    key_epoch: u64,
     key: &'a SigningKey,
     revoked: bool,
     roles: &'a [&'a str],
@@ -867,7 +1056,7 @@ fn write_trust(path: &Path, agent_id: &str, entries: &[TrustEntry<'_>]) -> Resul
         .map(|entry| {
             json!({
                 "issuer_id": entry.issuer_id,
-                "key_epoch": 1,
+                "key_epoch": entry.key_epoch,
                 "public_key_hex": hex(entry.key.verifying_key().as_bytes()),
                 "revoked": entry.revoked,
                 "roles": entry.roles,

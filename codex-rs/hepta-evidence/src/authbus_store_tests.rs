@@ -1,35 +1,21 @@
 use codex_hepta_authbus::Error;
-use codex_hepta_authbus::SignedMessageClaims;
-use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use codex_state::SqliteConfig;
 use codex_utils_absolute_path::AbsolutePathBuf;
-use ed25519_dalek::Signer;
-use ed25519_dalek::SigningKey;
 use tempfile::TempDir;
 
 use super::*;
+use crate::authbus_test_support::TestAuthority;
 
-fn fixture(sequence: u64) -> (IssuerRegistration, SignedMessage) {
-    let key = SigningKey::from_bytes(&[19; 32]);
-    let issuer = IssuerRegistration {
-        issuer_id: StableId::new("issuer:durable").unwrap(),
-        key_epoch: Generation::new(1).unwrap(),
-        verifying_key: key.verifying_key(),
-        revoked: false,
-    };
-    let claims = SignedMessageClaims {
-        issuer_id: issuer.issuer_id.clone(),
-        key_epoch: issuer.key_epoch,
-        message_id: StableId::new(format!("message:{sequence}")).unwrap(),
-        subject_id: StableId::new("subject:durable").unwrap(),
-        scope_digest: Digest32::of_bytes(b"scope"),
-        payload_digest: Digest32::of_bytes(b"payload"),
+fn fixture(authority: &TestAuthority, sequence: u64) -> SignedMessage {
+    authority.message(
+        format!("message:{sequence}"),
+        StableId::new("subject:durable").unwrap(),
+        Digest32::of_bytes(b"scope"),
+        Digest32::of_bytes(b"payload"),
         sequence,
-        expires_at_ms: u64::MAX,
-    };
-    let signature = key.sign(&claims.signing_bytes()).to_bytes();
-    (issuer, SignedMessage { claims, signature })
+        u64::MAX,
+    )
 }
 
 fn config(temp: &TempDir) -> SqliteConfig {
@@ -38,12 +24,13 @@ fn config(temp: &TempDir) -> SqliteConfig {
 
 async fn admit(
     store: &HeptaEvidenceStore,
+    authority: &TestAuthority,
     sequence: u64,
 ) -> Result<VerificationReceipt, AuthBusAdmissionError> {
-    let (issuer, message) = fixture(sequence);
+    let message = fixture(authority, sequence);
     store
         .admit_authbus_message(
-            &issuer,
+            &authority.host,
             &message,
             &message.claims.subject_id,
             message.claims.scope_digest,
@@ -55,19 +42,20 @@ async fn admit(
 #[tokio::test]
 async fn replay_fence_survives_reopen_and_preserves_full_unsigned_sequence() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:durable", 1, 19).await;
     let sqlite = config(&temp);
     let store = HeptaEvidenceStore::open(&sqlite).await.unwrap();
-    admit(&store, u64::MAX - 1).await.unwrap();
+    admit(&store, &authority, u64::MAX - 1).await.unwrap();
     store.pool.close().await;
     let reopened = HeptaEvidenceStore::open(&sqlite).await.unwrap();
     assert!(matches!(
-        admit(&reopened, u64::MAX - 1).await,
+        admit(&reopened, &authority, u64::MAX - 1).await,
         Err(AuthBusAdmissionError::Authentication(Error::Replay))
     ));
-    let receipt = admit(&reopened, u64::MAX).await.unwrap();
+    let receipt = admit(&reopened, &authority, u64::MAX).await.unwrap();
     assert_eq!(receipt.sequence, u64::MAX);
     assert!(matches!(
-        admit(&reopened, 1).await,
+        admit(&reopened, &authority, 1).await,
         Err(AuthBusAdmissionError::Authentication(Error::Replay))
     ));
 }
@@ -75,10 +63,11 @@ async fn replay_fence_survives_reopen_and_preserves_full_unsigned_sequence() {
 #[tokio::test]
 async fn independent_database_handles_cannot_both_admit_one_sequence() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:durable", 1, 19).await;
     let sqlite = config(&temp);
     let first = HeptaEvidenceStore::open(&sqlite).await.unwrap();
     let second = HeptaEvidenceStore::open(&sqlite).await.unwrap();
-    let (left, right) = tokio::join!(admit(&first, 1), admit(&second, 1));
+    let (left, right) = tokio::join!(admit(&first, &authority, 1), admit(&second, &authority, 1));
     assert_eq!(usize::from(left.is_ok()) + usize::from(right.is_ok()), 1);
     let rejected = left.err().or_else(|| right.err()).unwrap();
     assert!(matches!(
@@ -90,12 +79,13 @@ async fn independent_database_handles_cannot_both_admit_one_sequence() {
 #[tokio::test]
 async fn rejected_authentication_does_not_consume_sequence() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:durable", 1, 19).await;
     let store = HeptaEvidenceStore::open(&config(&temp)).await.unwrap();
-    let (issuer, mut message) = fixture(1);
+    let mut message = fixture(&authority, 1);
     message.signature[0] ^= 1;
     let result = store
         .admit_authbus_message(
-            &issuer,
+            &authority.host,
             &message,
             &message.claims.subject_id,
             message.claims.scope_digest,
@@ -108,12 +98,13 @@ async fn rejected_authentication_does_not_consume_sequence() {
             Error::InvalidSignature
         ))
     ));
-    admit(&store, 1).await.unwrap();
+    admit(&store, &authority, 1).await.unwrap();
 }
 
 #[tokio::test]
 async fn capacity_failure_does_not_burn_a_new_replay_key() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:durable", 1, 19).await;
     let store = HeptaEvidenceStore::open(&config(&temp)).await.unwrap();
     sqlx::query(
         "WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM n WHERE x < 16384)
@@ -124,7 +115,7 @@ async fn capacity_failure_does_not_burn_a_new_replay_key() {
     .await
     .unwrap();
     assert!(matches!(
-        admit(&store, 1).await,
+        admit(&store, &authority, 1).await,
         Err(AuthBusAdmissionError::Authentication(
             Error::CapacityExceeded
         ))
@@ -133,5 +124,5 @@ async fn capacity_failure_does_not_burn_a_new_replay_key() {
         .execute(&store.pool)
         .await
         .unwrap();
-    admit(&store, 1).await.unwrap();
+    admit(&store, &authority, 1).await.unwrap();
 }

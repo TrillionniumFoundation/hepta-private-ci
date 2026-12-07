@@ -1,11 +1,8 @@
 use std::time::Duration;
 
 use codex_hepta_authbus::Error;
-use codex_hepta_authbus::IssuerRegistration;
 use codex_hepta_authbus::SignedMessage;
-use codex_hepta_authbus::SignedMessageClaims;
 use codex_hepta_types::Digest32;
-use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use codex_state::SqliteConfig;
 use codex_utils_absolute_path::AbsolutePathBuf;
@@ -14,40 +11,34 @@ use ed25519_dalek::SigningKey;
 use tempfile::TempDir;
 
 use crate::authbus_outbox::maintain;
+use crate::authbus_test_support::TestAuthority;
 use crate::store::now_millis;
 use crate::*;
 
-fn fixture(sequence: u64, expiry: u64) -> (IssuerRegistration, SignedMessage) {
-    let key = SigningKey::from_bytes(&[37; 32]);
-    let issuer = IssuerRegistration {
-        issuer_id: StableId::new("issuer:queue").unwrap(),
-        key_epoch: Generation::new(1).unwrap(),
-        verifying_key: key.verifying_key(),
-        revoked: false,
-    };
-    let claims = SignedMessageClaims {
-        issuer_id: issuer.issuer_id.clone(),
-        key_epoch: issuer.key_epoch,
-        message_id: StableId::new(format!("message:{sequence}")).unwrap(),
-        subject_id: StableId::new("subject:queue").unwrap(),
-        scope_digest: Digest32::of_bytes(b"route"),
-        payload_digest: Digest32::of_bytes(b"payload"),
+fn fixture(authority: &TestAuthority, sequence: u64, expiry: u64) -> SignedMessage {
+    authority.message(
+        format!("message:{sequence}"),
+        StableId::new("subject:queue").unwrap(),
+        Digest32::of_bytes(b"route"),
+        Digest32::of_bytes(b"payload"),
         sequence,
-        expires_at_ms: expiry,
-    };
-    let signature = key.sign(&claims.signing_bytes()).to_bytes();
-    (issuer, SignedMessage { claims, signature })
+        expiry,
+    )
 }
 
 fn config(path: &std::path::Path) -> SqliteConfig {
     SqliteConfig::new_for_testing(AbsolutePathBuf::try_from(path.to_path_buf()).unwrap())
 }
 
-async fn enqueue(store: &HeptaEvidenceStore, sequence: u64) -> AuthBusDeliveryStatus {
-    let (issuer, message) = fixture(sequence, u64::MAX);
+async fn enqueue(
+    store: &HeptaEvidenceStore,
+    authority: &TestAuthority,
+    sequence: u64,
+) -> AuthBusDeliveryStatus {
+    let message = fixture(authority, sequence, u64::MAX);
     store
         .enqueue_authbus_message(
-            &issuer,
+            &authority.host,
             &message,
             &message.claims.subject_id,
             message.claims.scope_digest,
@@ -59,14 +50,15 @@ async fn enqueue(store: &HeptaEvidenceStore, sequence: u64) -> AuthBusDeliverySt
 
 async fn claim(
     store: &HeptaEvidenceStore,
+    authority: &TestAuthority,
     id: Digest32,
     lease_ms: i64,
 ) -> Result<AuthBusDelivery, AuthBusOutboxError> {
-    let (issuer, message) = fixture(1, u64::MAX);
+    let message = fixture(authority, 1, u64::MAX);
     let worker = StableId::new("worker:queue").unwrap();
     store
         .claim_authbus_delivery(
-            &issuer,
+            &authority.host,
             AuthBusClaimRequest {
                 delivery_id: id,
                 subject_id: &message.claims.subject_id,
@@ -81,13 +73,14 @@ async fn claim(
 #[tokio::test]
 async fn enqueue_commit_response_loss_is_idempotent_across_reopen() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let sqlite = config(temp.path());
     let first = HeptaEvidenceStore::open(&sqlite).await.unwrap();
-    let status = enqueue(&first, u64::MAX).await;
+    let status = enqueue(&first, &authority, u64::MAX).await;
     first.pool.close().await;
     let second = HeptaEvidenceStore::open(&sqlite).await.unwrap();
-    assert_eq!(enqueue(&second, u64::MAX).await, status);
-    let (issuer, message) = fixture(u64::MAX, u64::MAX);
+    assert_eq!(enqueue(&second, &authority, u64::MAX).await, status);
+    let message = fixture(&authority, u64::MAX, u64::MAX);
     assert_eq!(
         second
             .pending_authbus_deliveries(&message.claims.subject_id, message.claims.scope_digest, 10)
@@ -95,17 +88,19 @@ async fn enqueue_commit_response_loss_is_idempotent_across_reopen() {
             .unwrap(),
         vec![status.clone()]
     );
-    let delivery = claim(&second, status.delivery_id, 60_000).await.unwrap();
+    let delivery = claim(&second, &authority, status.delivery_id, 60_000)
+        .await
+        .unwrap();
     assert_eq!(delivery.message.claims, message.claims);
     assert_eq!(delivery.payload, b"payload");
     let ack = Digest32::of_bytes(b"consumer receipt");
     second
-        .ack_authbus_delivery(&issuer, &delivery.lease, ack)
+        .ack_authbus_delivery(&authority.host, &delivery.lease, ack)
         .await
         .unwrap();
     assert!(matches!(
         second
-            .ack_authbus_delivery(&issuer, &delivery.lease, ack)
+            .ack_authbus_delivery(&authority.host, &delivery.lease, ack)
             .await,
         Err(AuthBusOutboxError::Unavailable)
     ));
@@ -120,7 +115,7 @@ async fn enqueue_commit_response_loss_is_idempotent_across_reopen() {
         (AuthBusDeliveryState::Acked, Some(ack))
     );
     assert!(matches!(
-        claim(&reopened, status.delivery_id, 60_000).await,
+        claim(&reopened, &authority, status.delivery_id, 60_000).await,
         Err(AuthBusOutboxError::Unavailable)
     ));
 }
@@ -128,6 +123,7 @@ async fn enqueue_commit_response_loss_is_idempotent_across_reopen() {
 #[tokio::test]
 async fn failed_insert_rolls_back_replay_and_direct_admission_cannot_be_upgraded() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
@@ -138,11 +134,11 @@ async fn failed_insert_rolls_back_replay_and_direct_admission_cannot_be_upgraded
     .execute(&store.pool)
     .await
     .unwrap();
-    let (issuer, message) = fixture(1, u64::MAX);
+    let message = fixture(&authority, 1, u64::MAX);
     assert!(
         store
             .enqueue_authbus_message(
-                &issuer,
+                &authority.host,
                 &message,
                 &message.claims.subject_id,
                 message.claims.scope_digest,
@@ -155,11 +151,11 @@ async fn failed_insert_rolls_back_replay_and_direct_admission_cannot_be_upgraded
         .execute(&store.pool)
         .await
         .unwrap();
-    enqueue(&store, 1).await;
-    let (issuer, message) = fixture(2, u64::MAX);
+    enqueue(&store, &authority, 1).await;
+    let message = fixture(&authority, 2, u64::MAX);
     store
         .admit_authbus_message(
-            &issuer,
+            &authority.host,
             &message,
             &message.claims.subject_id,
             message.claims.scope_digest,
@@ -170,7 +166,7 @@ async fn failed_insert_rolls_back_replay_and_direct_admission_cannot_be_upgraded
     assert!(matches!(
         store
             .enqueue_authbus_message(
-                &issuer,
+                &authority.host,
                 &message,
                 &message.claims.subject_id,
                 message.claims.scope_digest,
@@ -186,15 +182,16 @@ async fn failed_insert_rolls_back_replay_and_direct_admission_cannot_be_upgraded
 #[tokio::test]
 async fn payload_route_and_retained_message_identity_cannot_be_substituted() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
-    let (issuer, message) = fixture(1, u64::MAX);
+    let message = fixture(&authority, 1, u64::MAX);
     for payload in [b"different".as_slice(), &[0; 16_385]] {
         assert!(
             store
                 .enqueue_authbus_message(
-                    &issuer,
+                    &authority.host,
                     &message,
                     &message.claims.subject_id,
                     message.claims.scope_digest,
@@ -208,7 +205,7 @@ async fn payload_route_and_retained_message_identity_cannot_be_substituted() {
     assert!(
         store
             .enqueue_authbus_message(
-                &issuer,
+                &authority.host,
                 &message,
                 &other_subject,
                 message.claims.scope_digest,
@@ -217,8 +214,8 @@ async fn payload_route_and_retained_message_identity_cannot_be_substituted() {
             .await
             .is_err()
     );
-    enqueue(&store, 1).await;
-    let (_, mut replacement) = fixture(2, u64::MAX);
+    enqueue(&store, &authority, 1).await;
+    let mut replacement = fixture(&authority, 2, u64::MAX);
     replacement.claims.message_id = message.claims.message_id;
     replacement.signature = SigningKey::from_bytes(&[37; 32])
         .sign(&replacement.claims.signing_bytes())
@@ -226,7 +223,7 @@ async fn payload_route_and_retained_message_identity_cannot_be_substituted() {
     assert!(matches!(
         store
             .enqueue_authbus_message(
-                &issuer,
+                &authority.host,
                 &replacement,
                 &replacement.claims.subject_id,
                 replacement.claims.scope_digest,
@@ -237,50 +234,61 @@ async fn payload_route_and_retained_message_identity_cannot_be_substituted() {
             EvidenceError::IdempotencyConflict { .. }
         ))
     ));
-    enqueue(&store, 2).await;
+    enqueue(&store, &authority, 2).await;
 }
 
 #[tokio::test]
 async fn two_handles_serialize_claim_and_every_new_fence_rejects_old_worker() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let sqlite = config(temp.path());
     let first = HeptaEvidenceStore::open(&sqlite).await.unwrap();
     let second = HeptaEvidenceStore::open(&sqlite).await.unwrap();
-    let id = enqueue(&first, 1).await.delivery_id;
-    let (left, right) = tokio::join!(claim(&first, id, 60_000), claim(&second, id, 60_000));
+    let id = enqueue(&first, &authority, 1).await.delivery_id;
+    let (left, right) = tokio::join!(
+        claim(&first, &authority, id, 60_000),
+        claim(&second, &authority, id, 60_000)
+    );
     assert_eq!(usize::from(left.is_ok()) + usize::from(right.is_ok()), 1);
     let original = left.ok().or_else(|| right.ok()).unwrap().lease;
-    let (issuer, _) = fixture(1, u64::MAX);
     let renewed = second
-        .renew_authbus_delivery(&issuer, &original, 60_000)
+        .renew_authbus_delivery(&authority.host, &original, 60_000)
         .await
         .unwrap();
     for stale in [&original, &renewed] {
         if stale.fence == renewed.fence {
             second
-                .retry_authbus_delivery(&issuer, &renewed, 0)
+                .retry_authbus_delivery(&authority.host, &renewed, 0)
                 .await
                 .unwrap();
         }
         assert!(matches!(
-            first.renew_authbus_delivery(&issuer, stale, 60_000).await,
-            Err(AuthBusOutboxError::StaleLease)
-        ));
-        assert!(matches!(
-            first.retry_authbus_delivery(&issuer, stale, 0).await,
+            first
+                .renew_authbus_delivery(&authority.host, stale, 60_000)
+                .await,
             Err(AuthBusOutboxError::StaleLease)
         ));
         assert!(matches!(
             first
-                .ack_authbus_delivery(&issuer, stale, Digest32::of_bytes(b"ack"))
+                .retry_authbus_delivery(&authority.host, stale, 0)
+                .await,
+            Err(AuthBusOutboxError::StaleLease)
+        ));
+        assert!(matches!(
+            first
+                .ack_authbus_delivery(&authority.host, stale, Digest32::of_bytes(b"ack"))
                 .await,
             Err(AuthBusOutboxError::StaleLease)
         ));
     }
-    let recovered = claim(&first, id, 60_000).await.unwrap();
+    let recovered = claim(&first, &authority, id, 60_000).await.unwrap();
     assert!(recovered.lease.fence > renewed.fence);
     second
-        .ack_authbus_delivery(&issuer, &recovered.lease, Digest32::of_bytes(b"ack"))
+        .ack_authbus_delivery(
+            &authority.host,
+            &recovered.lease,
+            Digest32::of_bytes(b"ack"),
+        )
         .await
         .unwrap();
 }
@@ -288,16 +296,18 @@ async fn two_handles_serialize_claim_and_every_new_fence_rejects_old_worker() {
 #[tokio::test]
 async fn expiry_and_current_revocation_are_terminal_and_never_acknowledged() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
-    let (mut issuer, message) = fixture(1, u64::MAX);
-    let id = enqueue(&store, 1).await.delivery_id;
-    let delivery = claim(&store, id, 60_000).await.unwrap();
-    issuer.revoked = true;
+    let message = fixture(&authority, 1, u64::MAX);
+    let id = enqueue(&store, &authority, 1).await.delivery_id;
+    let next = enqueue(&store, &authority, 2).await.delivery_id;
+    let delivery = claim(&store, &authority, id, 60_000).await.unwrap();
+    authority.revoke().await;
     assert!(
         store
-            .ack_authbus_delivery(&issuer, &delivery.lease, Digest32::of_bytes(b"ack"))
+            .ack_authbus_delivery(&authority.host, &delivery.lease, Digest32::of_bytes(b"ack"))
             .await
             .is_err()
     );
@@ -305,16 +315,27 @@ async fn expiry_and_current_revocation_are_terminal_and_never_acknowledged() {
         store.authbus_delivery_status(id).await.unwrap().state,
         AuthBusDeliveryState::Quarantined
     );
-    let next = enqueue(&store, 2).await.delivery_id;
-    assert_eq!(store.quarantine_authbus_issuer(&issuer).await.unwrap(), 1);
+    assert_eq!(
+        store
+            .quarantine_authbus_issuer(&authority.handle().await)
+            .await
+            .unwrap(),
+        1
+    );
     assert_eq!(
         store.authbus_delivery_status(next).await.unwrap().state,
         AuthBusDeliveryState::Quarantined
     );
-    let (issuer, expiring) = fixture(3, (now_millis().unwrap() + 1000) as u64);
+    // Expiry uses another legitimately enrolled issuer; revocation is permanent.
+    let expiring_authority = authority.enroll("issuer:queue-expiring", 1, 37).await;
+    let expiring = fixture(
+        &expiring_authority,
+        3,
+        (now_millis().unwrap() + 1000) as u64,
+    );
     let id = store
         .enqueue_authbus_message(
-            &issuer,
+            &authority.host,
             &expiring,
             &message.claims.subject_id,
             message.claims.scope_digest,
@@ -332,47 +353,51 @@ async fn expiry_and_current_revocation_are_terminal_and_never_acknowledged() {
         store.authbus_delivery_status(id).await.unwrap().state,
         AuthBusDeliveryState::Expired
     );
-    assert!(claim(&store, id, 60_000).await.is_err());
+    assert!(claim(&store, &authority, id, 60_000).await.is_err());
 }
 
 #[tokio::test]
 async fn expired_lease_cannot_renew_retry_or_ack_before_or_after_reclaim() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
-    let (issuer, _) = fixture(1, u64::MAX);
-    let id = enqueue(&store, 1).await.delivery_id;
-    let original = claim(&store, id, 1).await.unwrap();
+    let id = enqueue(&store, &authority, 1).await.delivery_id;
+    let original = claim(&store, &authority, id, 1).await.unwrap();
     tokio::time::sleep(Duration::from_millis(3)).await;
     assert!(matches!(
         store
-            .renew_authbus_delivery(&issuer, &original.lease, 60_000)
+            .renew_authbus_delivery(&authority.host, &original.lease, 60_000)
             .await,
         Err(AuthBusOutboxError::StaleLease)
     ));
     assert!(matches!(
         store
-            .retry_authbus_delivery(&issuer, &original.lease, 0)
+            .retry_authbus_delivery(&authority.host, &original.lease, 0)
             .await,
         Err(AuthBusOutboxError::StaleLease)
     ));
     assert!(matches!(
         store
-            .ack_authbus_delivery(&issuer, &original.lease, Digest32::of_bytes(b"ack"))
+            .ack_authbus_delivery(&authority.host, &original.lease, Digest32::of_bytes(b"ack"))
             .await,
         Err(AuthBusOutboxError::StaleLease)
     ));
-    let recovered = claim(&store, id, 60_000).await.unwrap();
+    let recovered = claim(&store, &authority, id, 60_000).await.unwrap();
     assert_eq!(recovered.lease.fence, original.lease.fence + 1);
     assert!(matches!(
         store
-            .ack_authbus_delivery(&issuer, &original.lease, Digest32::of_bytes(b"ack"))
+            .ack_authbus_delivery(&authority.host, &original.lease, Digest32::of_bytes(b"ack"))
             .await,
         Err(AuthBusOutboxError::StaleLease)
     ));
     store
-        .ack_authbus_delivery(&issuer, &recovered.lease, Digest32::of_bytes(b"ack"))
+        .ack_authbus_delivery(
+            &authority.host,
+            &recovered.lease,
+            Digest32::of_bytes(b"ack"),
+        )
         .await
         .unwrap();
 }
@@ -380,15 +405,15 @@ async fn expired_lease_cannot_renew_retry_or_ack_before_or_after_reclaim() {
 #[tokio::test]
 async fn delivery_attempt_budget_quarantines_without_resending_forever() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
-    let (issuer, _) = fixture(1, u64::MAX);
-    let id = enqueue(&store, 1).await.delivery_id;
+    let id = enqueue(&store, &authority, 1).await.delivery_id;
     for _ in 0..AUTHBUS_OUTBOX_MAX_ATTEMPTS {
-        let delivery = claim(&store, id, 60_000).await.unwrap();
+        let delivery = claim(&store, &authority, id, 60_000).await.unwrap();
         store
-            .retry_authbus_delivery(&issuer, &delivery.lease, 0)
+            .retry_authbus_delivery(&authority.host, &delivery.lease, 0)
             .await
             .unwrap();
     }
@@ -397,16 +422,17 @@ async fn delivery_attempt_budget_quarantines_without_resending_forever() {
         (status.state, status.attempts),
         (AuthBusDeliveryState::Quarantined, 16)
     );
-    assert!(claim(&store, id, 60_000).await.is_err());
+    assert!(claim(&store, &authority, id, 60_000).await.is_err());
 }
 
 #[tokio::test]
 async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
-    let id = enqueue(&store, 1).await.delivery_id;
+    let id = enqueue(&store, &authority, 1).await.delivery_id;
     // Fill global capacity while respecting the independent per-issuer limit.
     // These SQL-only fixture rows cannot be delivered; actual signatures and
     // replay handling are covered by the signed enqueue/claim paths below.
@@ -448,12 +474,12 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
     .await
     .unwrap();
     assert_eq!(per_issuer_peak, AUTHBUS_OUTBOX_MAX_ACTIVE_PER_ISSUER);
-    let (issuer, message) = fixture(2, u64::MAX);
+    let message = fixture(&authority, 2, u64::MAX);
     let issuer_active: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM authbus_outbox
          WHERE issuer_id = ? AND state IN ('queued', 'leased')",
     )
-    .bind(issuer.issuer_id.as_str())
+    .bind(authority.issuer_id.as_str())
     .fetch_one(&store.pool)
     .await
     .unwrap();
@@ -461,7 +487,7 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
     assert!(matches!(
         store
             .enqueue_authbus_message(
-                &issuer,
+                &authority.host,
                 &message,
                 &message.claims.subject_id,
                 message.claims.scope_digest,
@@ -477,21 +503,21 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
             .await
             .is_err()
     );
-    let delivery = claim(&store, id, 60_000).await.unwrap();
+    let delivery = claim(&store, &authority, id, 60_000).await.unwrap();
     store
-        .ack_authbus_delivery(&issuer, &delivery.lease, Digest32::of_bytes(b"ack"))
+        .ack_authbus_delivery(&authority.host, &delivery.lease, Digest32::of_bytes(b"ack"))
         .await
         .unwrap();
-    enqueue(&store, 2).await;
+    enqueue(&store, &authority, 2).await;
     assert!(matches!(
         store.authbus_delivery_status(id).await,
         Err(AuthBusOutboxError::NotFound)
     ));
-    let (issuer, old) = fixture(1, u64::MAX);
+    let old = fixture(&authority, 1, u64::MAX);
     assert!(matches!(
         store
             .enqueue_authbus_message(
-                &issuer,
+                &authority.host,
                 &old,
                 &old.claims.subject_id,
                 old.claims.scope_digest,
@@ -504,11 +530,11 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
     ));
     // Retire the fixture epoch, release only terminal capacity, and still reject
     // the consumed old sequence after all terminal rows are old enough to prune.
-    let revoked = IssuerRegistration {
-        revoked: true,
-        ..issuer
-    };
-    store.quarantine_authbus_issuer(&revoked).await.unwrap();
+    authority.revoke().await;
+    store
+        .quarantine_authbus_issuer(&authority.handle().await)
+        .await
+        .unwrap();
     let maintenance_time = now_millis().unwrap() + 86_400_001;
     let mut tx = store.pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
     maintain(&mut tx, maintenance_time).await.unwrap();
@@ -526,24 +552,32 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
     // Retire synthetic issuers through the same original owner API, rather
     // than deleting active rows or weakening the per-issuer capacity guard.
     for index in 0..synthetic_issuer_count {
-        let (registered, _) = fixture(1, u64::MAX);
-        let synthetic = IssuerRegistration {
-            issuer_id: StableId::new(format!("issuer:synthetic:{index}")).unwrap(),
-            revoked: true,
-            ..registered
-        };
-        assert!(store.quarantine_authbus_issuer(&synthetic).await.unwrap() > 0);
+        let synthetic = authority
+            .enroll(&format!("issuer:synthetic:{index}"), 1, 37)
+            .await;
+        synthetic.revoke().await;
+        assert!(
+            store
+                .quarantine_authbus_issuer(&synthetic.handle().await)
+                .await
+                .unwrap()
+                > 0
+        );
     }
     let mut tx = store.pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
     maintain(&mut tx, now_millis().unwrap() + 86_400_001)
         .await
         .unwrap();
     tx.commit().await.unwrap();
-    let (issuer, old) = fixture(1, u64::MAX);
+    // Even a separate registry that still trusts the original key cannot
+    // resurrect an already-consumed sequence after terminal history is pruned.
+    let stale_root = TempDir::new().unwrap();
+    let authority = TestAuthority::open(stale_root.path(), "issuer:queue", 1, 37).await;
+    let old = fixture(&authority, 1, u64::MAX);
     assert!(matches!(
         store
             .enqueue_authbus_message(
-                &issuer,
+                &authority.host,
                 &old,
                 &old.claims.subject_id,
                 old.claims.scope_digest,
@@ -554,16 +588,17 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
             AuthBusAdmissionError::Authentication(Error::Replay)
         ))
     ));
-    enqueue(&store, 3).await;
+    enqueue(&store, &authority, 3).await;
 }
 
 #[tokio::test]
 #[ignore = "subprocess crash fixture"]
 async fn crash_delivery_child() {
     let home = std::path::PathBuf::from(std::env::var_os("HEPTA_AUTHBUS_CRASH_HOME").unwrap());
+    let authority = TestAuthority::open(&home, "issuer:queue", 1, 37).await;
     let store = HeptaEvidenceStore::open(&config(&home)).await.unwrap();
-    let id = enqueue(&store, 1).await.delivery_id;
-    let delivery = claim(&store, id, 1).await.unwrap();
+    let id = enqueue(&store, &authority, 1).await.delivery_id;
+    let delivery = claim(&store, &authority, id, 1).await.unwrap();
     std::fs::write(
         home.join("delivered-id"),
         delivery.lease.delivery_id().to_string(),
@@ -586,6 +621,7 @@ async fn actual_process_crash_after_send_before_ack_redelivers_same_id() {
         .status()
         .unwrap();
     assert_eq!(status.code(), Some(73));
+    let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     tokio::time::sleep(Duration::from_millis(3)).await;
     let id: Digest32 = std::fs::read_to_string(temp.path().join("delivered-id"))
         .unwrap()
@@ -594,14 +630,13 @@ async fn actual_process_crash_after_send_before_ack_redelivers_same_id() {
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
-    let delivery = claim(&store, id, 60_000).await.unwrap();
+    let delivery = claim(&store, &authority, id, 60_000).await.unwrap();
     assert_eq!(delivery.lease.delivery_id(), id);
     assert_eq!(delivery.lease.fence, 2);
     assert_eq!(store.authbus_delivery_status(id).await.unwrap().attempts, 2);
-    let (issuer, _) = fixture(1, u64::MAX);
     store
         .ack_authbus_delivery(
-            &issuer,
+            &authority.host,
             &delivery.lease,
             Digest32::of_bytes(b"deduplicated receipt"),
         )
@@ -628,10 +663,11 @@ async fn missing_outbox_guard_is_rejected_on_reopen() {
 #[tokio::test]
 async fn one_issuer_cannot_exhaust_the_global_active_outbox_across_epochs() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:queue", 1, 37).await;
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
-    let first = enqueue(&store, 1).await;
+    let first = enqueue(&store, &authority, 1).await;
     sqlx::query(
         "WITH RECURSIVE n(x) AS (
             SELECT 1 UNION ALL SELECT x + 1 FROM n WHERE x < ?
@@ -661,11 +697,11 @@ async fn one_issuer_cannot_exhaust_the_global_active_outbox_across_epochs() {
     .unwrap();
     assert_eq!(active, AUTHBUS_OUTBOX_MAX_ACTIVE_PER_ISSUER);
 
-    let (issuer, message) = fixture(2, u64::MAX);
+    let message = fixture(&authority, 2, u64::MAX);
     assert!(matches!(
         store
             .enqueue_authbus_message(
-                &issuer,
+                &authority.host,
                 &message,
                 &message.claims.subject_id,
                 message.claims.scope_digest,

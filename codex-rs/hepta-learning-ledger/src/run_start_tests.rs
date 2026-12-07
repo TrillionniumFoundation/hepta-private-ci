@@ -511,3 +511,6 @@ fn complete_run_start_recovery_rejects_sync_failure_and_releases_lock() {
 
 #[path = "run_start_identity_tests.rs"]
 mod identity_tests;
+
+#[path = "run_start_publication_tests.rs"]
+mod publication;

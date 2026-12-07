@@ -4,6 +4,7 @@ use std::time::Instant;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::AgentLifecycle;
+use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::AgentRecord;
 use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ReleaseId;
@@ -50,6 +51,7 @@ pub struct Supervisor<D: ProcessDriver> {
     pub(crate) registry: FleetRegistry,
     pub(crate) driver: D,
     pub(crate) config: SupervisorConfig,
+    admitted_manifests: BTreeMap<AgentId, AgentManifest>,
     slots: BTreeMap<AgentId, AgentSlot<D::Process>>,
 }
 
@@ -66,6 +68,11 @@ impl<D: ProcessDriver> Supervisor<D> {
     ) -> Result<(Self, TickReport), SupervisorError> {
         config.validate()?;
         let snapshot = registry.load()?;
+        let admitted_manifests = snapshot
+            .agents
+            .iter()
+            .map(|(agent_id, record)| (agent_id.clone(), record.manifest.clone()))
+            .collect();
         let slots = snapshot
             .agents
             .keys()
@@ -76,6 +83,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             registry,
             driver,
             config,
+            admitted_manifests,
             slots,
         };
         let mut report = TickReport::default();
@@ -1246,11 +1254,21 @@ impl<D: ProcessDriver> Supervisor<D> {
     }
 
     pub(crate) fn record(&self, agent_id: &AgentId) -> Result<AgentRecord, SupervisorError> {
-        self.registry
-            .load()?
-            .agent(agent_id)
-            .cloned()
-            .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))
+        let admitted = self
+            .admitted_manifests
+            .get(agent_id)
+            .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        // Recovery globally validates workspace isolation and binds the exact
+        // schema, identity, workspace and resource budget for every slot. Read
+        // this owner's physical state and full lifecycle/release history afresh
+        // without repeatedly scanning every peer during each owner's tick.
+        let record = self.registry.load_agent(agent_id)?;
+        if &record.manifest != admitted {
+            return Err(SupervisorError::Invalid(format!(
+                "agent {agent_id} manifest changed since supervisor recovery"
+            )));
+        }
+        Ok(record)
     }
 
     fn record_fault(

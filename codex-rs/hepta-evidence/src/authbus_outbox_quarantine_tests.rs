@@ -1,18 +1,13 @@
 use std::time::Duration;
 
 use codex_hepta_authbus::Error;
-use codex_hepta_authbus::IssuerRegistration;
-use codex_hepta_authbus::SignedMessage;
-use codex_hepta_authbus::SignedMessageClaims;
 use codex_hepta_types::Digest32;
-use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use codex_state::SqliteConfig;
 use codex_utils_absolute_path::AbsolutePathBuf;
-use ed25519_dalek::Signer;
-use ed25519_dalek::SigningKey;
 use tempfile::TempDir;
 
+use crate::authbus_test_support::TestAuthority;
 use crate::*;
 
 fn config(path: &std::path::Path) -> SqliteConfig {
@@ -21,49 +16,38 @@ fn config(path: &std::path::Path) -> SqliteConfig {
 
 async fn enqueue(
     store: &HeptaEvidenceStore,
+    authority: &TestAuthority,
     sequence: u64,
-) -> (IssuerRegistration, AuthBusDeliveryStatus) {
-    let key = SigningKey::from_bytes(&[43; 32]);
-    let issuer = IssuerRegistration {
-        issuer_id: StableId::new("issuer:relay").unwrap(),
-        key_epoch: Generation::new(1).unwrap(),
-        verifying_key: key.verifying_key(),
-        revoked: false,
-    };
-    let claims = SignedMessageClaims {
-        issuer_id: issuer.issuer_id.clone(),
-        key_epoch: issuer.key_epoch,
-        message_id: StableId::new(format!("message:{sequence}")).unwrap(),
-        subject_id: StableId::new("subject:relay").unwrap(),
-        scope_digest: Digest32::of_bytes(b"relay route"),
-        payload_digest: Digest32::of_bytes(b"relay payload"),
+) -> AuthBusDeliveryStatus {
+    let message = authority.message(
+        format!("message:{sequence}"),
+        StableId::new("subject:relay").unwrap(),
+        Digest32::of_bytes(b"relay route"),
+        Digest32::of_bytes(b"relay payload"),
         sequence,
-        expires_at_ms: u64::MAX,
-    };
-    let signature = key.sign(&claims.signing_bytes()).to_bytes();
-    let message = SignedMessage { claims, signature };
-    let status = store
+        u64::MAX,
+    );
+    store
         .enqueue_authbus_message(
-            &issuer,
+            &authority.host,
             &message,
             &message.claims.subject_id,
             message.claims.scope_digest,
             b"relay payload",
         )
         .await
-        .unwrap();
-    (issuer, status)
+        .unwrap()
 }
 
 async fn claim(
     store: &HeptaEvidenceStore,
-    issuer: &IssuerRegistration,
+    authority: &TestAuthority,
     delivery_id: Digest32,
     lease_ms: i64,
 ) -> Result<AuthBusDelivery, AuthBusOutboxError> {
     store
         .claim_authbus_delivery(
-            issuer,
+            &authority.host,
             AuthBusClaimRequest {
                 delivery_id,
                 subject_id: &StableId::new("subject:relay").unwrap(),
@@ -78,13 +62,14 @@ async fn claim(
 #[tokio::test]
 async fn quarantine_requires_current_fence_and_survives_reopen_without_acknowledgement() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:relay", 1, 43).await;
     let sqlite = config(temp.path());
     let store = HeptaEvidenceStore::open(&sqlite).await.unwrap();
-    let (issuer, queued) = enqueue(&store, /*sequence*/ 1).await;
-    let (_, other) = enqueue(&store, /*sequence*/ 2).await;
+    let queued = enqueue(&store, &authority, /*sequence*/ 1).await;
+    let other = enqueue(&store, &authority, /*sequence*/ 2).await;
     let delivery = claim(
         &store,
-        &issuer,
+        &authority,
         queued.delivery_id,
         /*lease_ms*/ 60_000,
     )
@@ -92,7 +77,7 @@ async fn quarantine_requires_current_fence_and_survives_reopen_without_acknowled
     .unwrap();
     assert_eq!(delivery.attempts, 1);
     let renewed = store
-        .renew_authbus_delivery(&issuer, &delivery.lease, /*lease_ms*/ 60_000)
+        .renew_authbus_delivery(&authority.host, &delivery.lease, /*lease_ms*/ 60_000)
         .await
         .unwrap();
     let mut expected = store
@@ -101,7 +86,7 @@ async fn quarantine_requires_current_fence_and_survives_reopen_without_acknowled
         .unwrap();
     assert!(matches!(
         store
-            .quarantine_authbus_delivery(&issuer, &delivery.lease)
+            .quarantine_authbus_delivery(&authority.host, &delivery.lease)
             .await,
         Err(AuthBusOutboxError::StaleLease)
     ));
@@ -113,7 +98,7 @@ async fn quarantine_requires_current_fence_and_survives_reopen_without_acknowled
         expected
     );
     store
-        .quarantine_authbus_delivery(&issuer, &renewed)
+        .quarantine_authbus_delivery(&authority.host, &renewed)
         .await
         .unwrap();
     expected.state = AuthBusDeliveryState::Quarantined;
@@ -135,11 +120,14 @@ async fn quarantine_requires_current_fence_and_survives_reopen_without_acknowled
             .unwrap(),
         other
     );
-    assert_eq!(enqueue(&reopened, /*sequence*/ 1).await.1, expected);
+    assert_eq!(
+        enqueue(&reopened, &authority, /*sequence*/ 1).await,
+        expected
+    );
     assert!(matches!(
         claim(
             &reopened,
-            &issuer,
+            &authority,
             queued.delivery_id,
             /*lease_ms*/ 60_000
         )
@@ -148,7 +136,7 @@ async fn quarantine_requires_current_fence_and_survives_reopen_without_acknowled
     ));
     assert!(matches!(
         reopened
-            .ack_authbus_delivery(&issuer, &renewed, Digest32::of_bytes(b"late ack"))
+            .ack_authbus_delivery(&authority.host, &renewed, Digest32::of_bytes(b"late ack"))
             .await,
         Err(AuthBusOutboxError::Unavailable)
     ));
@@ -157,10 +145,11 @@ async fn quarantine_requires_current_fence_and_survives_reopen_without_acknowled
 #[tokio::test]
 async fn recovered_claim_reports_attempt_and_fences_expired_quarantine_worker() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:relay", 1, 43).await;
     let sqlite = config(temp.path());
     let store = HeptaEvidenceStore::open(&sqlite).await.unwrap();
-    let (issuer, queued) = enqueue(&store, /*sequence*/ 1).await;
-    let original = claim(&store, &issuer, queued.delivery_id, /*lease_ms*/ 1)
+    let queued = enqueue(&store, &authority, /*sequence*/ 1).await;
+    let original = claim(&store, &authority, queued.delivery_id, /*lease_ms*/ 1)
         .await
         .unwrap();
     assert_eq!(original.attempts, 1);
@@ -169,13 +158,13 @@ async fn recovered_claim_reports_attempt_and_fences_expired_quarantine_worker() 
     let reopened = HeptaEvidenceStore::open(&sqlite).await.unwrap();
     assert!(matches!(
         reopened
-            .quarantine_authbus_delivery(&issuer, &original.lease)
+            .quarantine_authbus_delivery(&authority.host, &original.lease)
             .await,
         Err(AuthBusOutboxError::StaleLease)
     ));
     let recovered = claim(
         &reopened,
-        &issuer,
+        &authority,
         queued.delivery_id,
         /*lease_ms*/ 60_000,
     )
@@ -191,7 +180,7 @@ async fn recovered_claim_reports_attempt_and_fences_expired_quarantine_worker() 
         .unwrap();
     assert!(matches!(
         reopened
-            .quarantine_authbus_delivery(&issuer, &original.lease)
+            .quarantine_authbus_delivery(&authority.host, &original.lease)
             .await,
         Err(AuthBusOutboxError::StaleLease)
     ));
@@ -203,7 +192,7 @@ async fn recovered_claim_reports_attempt_and_fences_expired_quarantine_worker() 
         expected
     );
     reopened
-        .quarantine_authbus_delivery(&issuer, &recovered.lease)
+        .quarantine_authbus_delivery(&authority.host, &recovered.lease)
         .await
         .unwrap();
     expected.state = AuthBusDeliveryState::Quarantined;
@@ -221,14 +210,17 @@ async fn recovered_claim_reports_attempt_and_fences_expired_quarantine_worker() 
 #[tokio::test]
 async fn quarantine_rechecks_current_issuer_and_does_not_retire_other_messages() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:relay", 1, 43).await;
     let store = HeptaEvidenceStore::open(&config(temp.path()))
         .await
         .unwrap();
-    let (mut issuer, queued) = enqueue(&store, /*sequence*/ 1).await;
-    let (_, other) = enqueue(&store, /*sequence*/ 2).await;
+    let wrong_root = TempDir::new().unwrap();
+    let wrong_epoch = TestAuthority::open(wrong_root.path(), "issuer:relay", 2, 43).await;
+    let queued = enqueue(&store, &authority, /*sequence*/ 1).await;
+    let other = enqueue(&store, &authority, /*sequence*/ 2).await;
     let delivery = claim(
         &store,
-        &issuer,
+        &authority,
         queued.delivery_id,
         /*lease_ms*/ 60_000,
     )
@@ -238,10 +230,9 @@ async fn quarantine_rechecks_current_issuer_and_does_not_retire_other_messages()
         .authbus_delivery_status(queued.delivery_id)
         .await
         .unwrap();
-    issuer.key_epoch = Generation::new(2).unwrap();
     assert!(matches!(
         store
-            .quarantine_authbus_delivery(&issuer, &delivery.lease)
+            .quarantine_authbus_delivery(&wrong_epoch.host, &delivery.lease)
             .await,
         Err(AuthBusOutboxError::Admission(
             AuthBusAdmissionError::Authentication(Error::IssuerMismatch)
@@ -254,11 +245,10 @@ async fn quarantine_rechecks_current_issuer_and_does_not_retire_other_messages()
             .unwrap(),
         expected
     );
-    issuer.key_epoch = queued.key_epoch;
-    issuer.revoked = true;
+    authority.revoke().await;
     assert!(matches!(
         store
-            .quarantine_authbus_delivery(&issuer, &delivery.lease)
+            .quarantine_authbus_delivery(&authority.host, &delivery.lease)
             .await,
         Err(AuthBusOutboxError::Admission(
             AuthBusAdmissionError::Authentication(Error::Revoked)

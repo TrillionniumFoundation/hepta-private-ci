@@ -172,3 +172,28 @@ This source change can close repository-controlled implementation gaps only afte
 - independent operational acceptance;
 - production caller/writer composition;
 - activation, promotion or release.
+
+## 9. Executable repository qualification added 2026-09-30
+
+Repository-controlled tests now execute the crash matrix for process lease, unified
+restart record, signed intent and release transaction at file write, file sync,
+rename/hard-link and parent-directory sync boundaries. Disk-full is represented by
+the platform `StorageFull` error at the actual writer; corruption tests truncate each
+real file and require fail-closed decoding. The SIGKILL case uses a separate process,
+publishes the real four durable records, synchronizes a readiness marker, receives
+`SIGKILL`, and is inspected by a fresh process.
+
+The 256-instance test emits one machine-readable JSON line with tick duration,
+status-read p50/p95/p99/max latency, mutex wait/hold counters and crash-wave fault
+counts. Slow driver and slow durable-holder cases deliberately demonstrate the
+serialization cost. This is evidence that head-of-line blocking is measurable, not
+by itself evidence that current target-host deadlines or service objectives are
+violated. The global writer remains until a target-host receipt proves that trigger;
+then a collect/effect/apply or per-Agent design must retain generation, Fleet-CAS and
+release-transaction ordering.
+
+The new source-level authority composition consumes a SHA-256-pinned public verifier
+bundle and tests signer rotation, wrong signer, expired grant, stale daemon-authority
+epoch and current Fleet revocation. No signing key enters the supervisor and no
+release selection is self-issued. Deployed distribution, target-host measurements
+and independent operational acceptance remain open external gates.

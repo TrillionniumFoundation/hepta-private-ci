@@ -47,6 +47,8 @@ use crate::SessionIngress;
 
 #[path = "client_effect_chain.rs"]
 mod effect_chain;
+#[path = "client_objective_history.rs"]
+mod objective_history;
 #[path = "client_pon_packet.rs"]
 mod pon_packet;
 

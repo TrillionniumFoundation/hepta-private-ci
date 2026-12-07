@@ -5,6 +5,7 @@ use std::time::UNIX_EPOCH;
 
 use codex_app_server::AppServerDrainHandle;
 use codex_hepta_agent_protocol::DrainSnapshot;
+use codex_hepta_authbus::IssuerRegistration;
 use codex_hepta_authbus::SignedMessage;
 use codex_hepta_authbus::SignedMessageClaims;
 use codex_hepta_automation::AutomationStore;
@@ -690,9 +691,11 @@ impl AgentdState {
 
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
-        self.require_current_run_start(record)?;
+        let issuer = crate::authbus_trust::current_issuer(self).await?;
+        self.require_current_run_start(record, &issuer)?;
         let invocation = provider.build(&self.identity, record)?;
         invocation.validate(&self.identity, record)?;
+        drop(issuer);
         let crate::AgentdIntelligenceInvocationV1 {
             request,
             inputs,
@@ -713,7 +716,8 @@ impl AgentdState {
                 ))
             })?;
 
-        let policy_now = self.require_current_run_start(record)?;
+        let issuer = crate::authbus_trust::current_issuer(self).await?;
+        let policy_now = self.require_current_run_start(record, &issuer)?;
         let authenticated_intuition =
             crate::intuition_policy_serving::authenticate_canonical_intuition(
                 self,
@@ -730,8 +734,8 @@ impl AgentdState {
         // either freshness check, run-lock acquisition and context attachment.
         let admission = (|| match outcome {
             crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
-                let first_now = self.require_current_run_start(record)?;
-                let second_now = self.require_current_run_start(record)?;
+                let first_now = self.require_current_run_start(record, &issuer)?;
+                let second_now = self.require_current_run_start(record, &issuer)?;
                 let now_ms = first_now.max(second_now);
                 let snapshot = prepared.run_snapshot();
                 let attachment = prepared.context_attachment();
@@ -792,6 +796,7 @@ impl AgentdState {
         &self,
         journal: &DurableRunStartJournal,
         run_id: &StableId,
+        issuer: &IssuerRegistration,
     ) -> Result<RunReceipt, AgentdError> {
         let record = journal
             .get(run_id)
@@ -801,18 +806,19 @@ impl AgentdState {
             .ok_or_else(|| {
                 AgentdError::Protocol(format!("durable run-start {run_id} is not published"))
             })?;
-        self.start_current_run_start_record(record)
+        self.start_current_run_start_record(record, issuer)
     }
 
     pub(crate) fn start_current_run_start_record(
         &self,
         record: &RunStartRecordV1,
+        issuer: &IssuerRegistration,
     ) -> Result<RunReceipt, AgentdError> {
-        let now_ms = self.require_current_run_start(record)?;
+        let now_ms = self.require_current_run_start(record, issuer)?;
         // Re-read both mutable authority domains immediately before mutation.
         // This is intentionally redundant: a trust/fleet change during the
         // first validation must not survive into runtime admission.
-        let final_now_ms = self.require_current_run_start(record)?;
+        let final_now_ms = self.require_current_run_start(record, issuer)?;
         let now_ms = now_ms.max(final_now_ms);
         self.runs
             .lock()
@@ -821,7 +827,11 @@ impl AgentdState {
             .map_err(run_error)
     }
 
-    fn require_current_run_start(&self, record: &RunStartRecordV1) -> Result<u64, AgentdError> {
+    fn require_current_run_start(
+        &self,
+        record: &RunStartRecordV1,
+        issuer: &IssuerRegistration,
+    ) -> Result<u64, AgentdError> {
         crate::authbus_ingress::require_ready(self)?;
         let now_ms = crate::authbus_ingress::now_ms()?;
         let current_generation = self
@@ -840,6 +850,11 @@ impl AgentdState {
 
         let host = crate::authbus_ingress::attached(self)?;
         let trust = host.trust(self)?;
+        if !trust.matches_issuer(issuer)? {
+            return Err(AgentdError::Invalid(
+                "durable run-start trust differs from the fenced issuer".to_string(),
+            ));
+        }
         let authentication = &record.authentication;
         let message = SignedMessage {
             claims: SignedMessageClaims {
@@ -860,7 +875,7 @@ impl AgentdState {
         };
         message
             .authenticate(
-                &trust.issuer()?,
+                issuer,
                 objective_run_scope(&self.identity),
                 authentication.signed_body_digest,
                 now_ms,

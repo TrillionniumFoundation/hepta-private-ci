@@ -9,6 +9,9 @@ use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering;
 
 use codex_app_server_protocol::QueuedSubmission;
+use codex_hepta_authbus::IssuerPurpose;
+use codex_hepta_authbus::IssuerSpec;
+use codex_hepta_authbus::SignedMessage;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_evidence::AuthBusDeliveryState;
 use codex_hepta_fleet::AgentLifecycle;
@@ -189,9 +192,16 @@ impl Fixture {
     }
 
     async fn claim(&self, host: &TextIngress, id: Digest32) -> AuthBusDelivery {
+        drop(
+            host.trust(&self.state)
+                .unwrap()
+                .reconcile(&host.authority)
+                .await
+                .unwrap(),
+        );
         host.evidence
             .claim_authbus_delivery(
-                &host.trust(&self.state).unwrap().issuer().unwrap(),
+                &host.authority,
                 AuthBusClaimRequest {
                     delivery_id: id,
                     subject_id: &host.subject,
@@ -259,6 +269,83 @@ impl TextQueueTransport for ReplyLostQueue {
 }
 
 #[tokio::test]
+async fn registered_foreign_issuer_cannot_mutate_text_route_replay_or_outbox() {
+    let fixture = Fixture::new().await;
+    let host = attached(&fixture.state).unwrap();
+    let foreign_key = SigningKey::from_bytes(&[56; 32]);
+    let foreign_id = StableId::new("issuer:foreign-route").unwrap();
+    host.authority
+        .enroll_issuer(
+            IssuerPurpose::Message,
+            IssuerSpec {
+                issuer_id: foreign_id.clone(),
+                key_epoch: codex_hepta_types::Generation::new(1).unwrap(),
+                verifying_key: foreign_key.verifying_key(),
+            },
+        )
+        .await
+        .unwrap();
+
+    // Establish that this exact owner route admits its configured issuer A.
+    submit(&fixture.state, fixture.request(/*sequence*/ 1))
+        .await
+        .unwrap();
+    let frontier_before = host
+        .evidence
+        .authbus_replay_frontier_digest()
+        .await
+        .unwrap();
+    let pending_before = host
+        .evidence
+        .pending_authbus_deliveries(&host.subject, host.scope, 128)
+        .await
+        .unwrap();
+    assert_eq!(pending_before.len(), 1);
+
+    let mut request = fixture.request(/*sequence*/ 2);
+    request.issuer_id = foreign_id.to_string();
+    let claims = authbus_text_claims(&fixture.state.identity().agent_id, &request).unwrap();
+    let payload_digest = claims.payload_digest;
+    let signature = foreign_key.sign(&claims.signing_bytes()).to_bytes();
+    request.signature_hex = signature.iter().map(|byte| format!("{byte:02x}")).collect();
+    let authenticated = host
+        .authority
+        .authenticate_message(
+            &SignedMessage { claims, signature },
+            host.scope,
+            payload_digest,
+            now_ms().unwrap(),
+        )
+        .await
+        .expect("issuer B has a genuine registry-backed, valid signature for this route");
+    assert_eq!(authenticated.claims().issuer_id, foreign_id);
+    drop(authenticated);
+
+    let error = submit(&fixture.state, request)
+        .await
+        .expect_err("registered issuer B is not the issuer configured by TextTrust A");
+    assert!(
+        error
+            .to_string()
+            .contains(&codex_hepta_authbus::Error::IssuerMismatch.to_string())
+    );
+    assert_eq!(
+        host.evidence
+            .authbus_replay_frontier_digest()
+            .await
+            .unwrap(),
+        frontier_before
+    );
+    assert_eq!(
+        host.evidence
+            .pending_authbus_deliveries(&host.subject, host.scope, 128)
+            .await
+            .unwrap(),
+        pending_before
+    );
+}
+
+#[tokio::test]
 async fn lost_queue_reply_recovers_from_sqlite_using_lookup_only_and_exact_receipt() {
     let fixture = Fixture::new().await;
     let id = submit(&fixture.state, fixture.request(/*sequence*/ 1))
@@ -320,12 +407,11 @@ async fn abandoned_first_claim_without_admission_is_quarantined_after_lookup_mis
         .parse()
         .unwrap();
     let host = attached(&fixture.state).unwrap();
-    let issuer = host.trust(&fixture.state).unwrap().issuer().unwrap();
     let first = fixture.claim(&host, id).await;
     // The owner cannot prove whether a previous claimant sent. Persist a retry
     // then require the same conservative lookup used after lease recovery.
     host.evidence
-        .retry_authbus_delivery(&issuer, &first.lease, /*delay_ms*/ 0)
+        .retry_authbus_delivery(&host.authority, &first.lease, /*delay_ms*/ 0)
         .await
         .unwrap();
     let recovered = fixture.claim(&host, id).await;

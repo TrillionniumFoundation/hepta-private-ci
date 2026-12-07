@@ -13,6 +13,7 @@ use std::str::FromStr;
 use std::sync::Mutex;
 
 use codex_hepta_authbus::Error as AuthBusError;
+use codex_hepta_authbus::IssuerRegistration;
 use codex_hepta_authbus::SignedMessage;
 use codex_hepta_authbus::SignedMessageClaims;
 use codex_hepta_intelligence::ObjectiveRunBindingsV1;
@@ -51,6 +52,9 @@ const PRODUCT_BODY_JSON_BYTES: usize = 48 * 1024;
 const MAX_RUN_START_RECORDS: usize = 4_096;
 const RUN_START_DIRECTORY: &str = "objective-run-start-v1";
 const RUN_START_FILE: &str = "journal.bin";
+
+#[path = "objective_history.rs"]
+mod history;
 
 #[path = "objective_input.rs"]
 mod input;
@@ -105,7 +109,7 @@ impl ObjectiveRuntimeHost {
         })
     }
 
-    pub(crate) fn reconcile(
+    pub(crate) async fn reconcile(
         &self,
         agentd: &AgentdState,
         current_generation: u64,
@@ -116,7 +120,10 @@ impl ObjectiveRuntimeHost {
         if !agentd.automation_admission_ready()? {
             return Ok(());
         }
-        let trust = authbus_ingress::attached(agentd)?.trust(agentd)?;
+        let authbus = authbus_ingress::attached(agentd)?;
+        let trust = authbus.trust(agentd)?;
+        let issuer = trust.reconcile(&authbus.authority).await?;
+        let now_ms = now_ms.max(authbus_ingress::now_ms()?);
         let state = self.state.lock().map_err(|_| {
             AgentdError::Protocol("objective runtime mutex is poisoned".to_string())
         })?;
@@ -129,7 +136,7 @@ impl ObjectiveRuntimeHost {
             {
                 continue;
             }
-            if authentication_is_current(record, &trust, agentd.identity(), now_ms)? {
+            if authentication_is_current(record, &trust, &issuer, agentd.identity(), now_ms)? {
                 // A missing composition must not bypass Production through
                 // startup replay. Admission and recovery use the same profile.
                 agentd.require_intuition_host_configuration()?;
@@ -144,7 +151,7 @@ impl ObjectiveRuntimeHost {
                     // rather than silently entering the compatibility path.
                     continue;
                 }
-                agentd.start_current_run_start(&state.journal, &record.snapshot.run_id)?;
+                agentd.start_current_run_start(&state.journal, &record.snapshot.run_id, &issuer)?;
             }
         }
         Ok(())
@@ -166,7 +173,8 @@ impl ObjectiveRuntimeHost {
 
         let authbus = authbus_ingress::attached(agentd)?;
         let trust = authbus.trust(agentd)?;
-        let issuer = trust.issuer()?;
+        let issuer = trust.reconcile(&authbus.authority).await?;
+        let now_ms = authbus_ingress::now_ms()?;
         let message = SignedMessage {
             claims: objective_claims(agentd.identity(), &request, &payload)?,
             signature: hex_bytes(&request.signature_hex)?,
@@ -191,7 +199,7 @@ impl ObjectiveRuntimeHost {
             now_unix_micros,
             selected_profile_digest: self.profile_digest,
             source_authentication: ObjectiveSourceAuthenticationV1::AuthorizedAdapter {
-                source_identity: issuer.issuer_id,
+                source_identity: issuer.issuer_id.clone(),
                 source_digest: source.structured_intent.provenance.source_digest,
             },
         };
@@ -312,11 +320,18 @@ impl ObjectiveRuntimeHost {
             (published, record)
         };
 
+        // The publication held the registry fence through journal persistence.
+        // Release both copies before reloading mutable trust or entering the
+        // asynchronous intelligence preparation path.
+        drop(authenticated);
+        drop(issuer);
         authbus_ingress::require_ready(agentd)?;
         let current = authbus.trust(agentd)?;
+        let current_issuer = current.reconcile(&authbus.authority).await?;
         if !authentication_is_current(
             &record,
             &current,
+            &current_issuer,
             agentd.identity(),
             authbus_ingress::now_ms()?,
         )? {
@@ -354,6 +369,7 @@ impl ObjectiveRuntimeHost {
             }
         }
 
+        drop(current_issuer);
         let disposition = match record.disposition {
             RunStartObjectiveDispositionV1::Compiled => {
                 match agentd.start_canonical_intelligence(&record).await? {
@@ -371,7 +387,8 @@ impl ObjectiveRuntimeHost {
                         admission.disposition()
                     }
                     None => {
-                        agentd.start_current_run_start_record(&record)?;
+                        let issuer = crate::authbus_trust::current_issuer(agentd).await?;
+                        agentd.start_current_run_start_record(&record, &issuer)?;
                         "compiled"
                     }
                 }
@@ -404,10 +421,18 @@ fn objective_payload(
     body: &AuthBusObjectiveBody,
     current_generation: u64,
 ) -> Result<Vec<u8>, AgentdError> {
-    if body.spawn_generation != identity.spawn_generation
+    if body.spawn_generation != identity.spawn_generation || current_generation == 0 {
+        return Err(invalid(
+            "objective generation, revision, authority or source bound is invalid",
+        ));
+    }
+    objective_body_payload(body)
+}
+
+fn objective_body_payload(body: &AuthBusObjectiveBody) -> Result<Vec<u8>, AgentdError> {
+    if body.spawn_generation == 0
         || body.objective_revision == 0
         || body.authority_epoch == 0
-        || current_generation == 0
         || body.source_envelope_json.is_empty()
         || body.source_envelope_json.len() > PRODUCT_SOURCE_JSON_BYTES
     {
@@ -603,10 +628,13 @@ fn require_replay_admission(
 fn authentication_is_current(
     record: &RunStartRecordV1,
     trust: &TextTrust,
+    issuer: &IssuerRegistration,
     identity: &AgentdIdentity,
     now_ms: u64,
 ) -> Result<bool, AgentdError> {
-    let issuer = trust.issuer()?;
+    if !trust.matches_issuer(issuer)? {
+        return Ok(false);
+    }
     let auth = &record.authentication;
     let key_epoch = Generation::new(auth.key_epoch)
         .map_err(|error| invalid(&format!("objective key epoch: {error}")))?;
@@ -625,7 +653,7 @@ fn authentication_is_current(
         signature: auth.signature,
     };
     match message.authenticate(
-        &issuer,
+        issuer,
         objective_scope(identity),
         auth.signed_body_digest,
         now_ms,

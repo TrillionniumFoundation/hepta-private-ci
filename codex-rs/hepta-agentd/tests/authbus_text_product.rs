@@ -412,3 +412,9 @@ fn take_request_id(request_id: &mut i64) -> RequestId {
 #[cfg(feature = "frozen-credit-preview")]
 #[path = "support/frozen_credit_objective.rs"]
 mod frozen_credit_objective;
+
+#[path = "support/objective_product_fixtures.rs"]
+mod objective_product_fixtures;
+
+#[path = "support/objective_history_product.rs"]
+mod objective_history_product;

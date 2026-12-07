@@ -1,3 +1,4 @@
+use std::ops::Deref;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
@@ -5,7 +6,6 @@ use codex_hepta_authbus::IssuerRegistration;
 use codex_hepta_authbus::SignedMessage;
 use codex_hepta_authbus::SignedMessageClaims;
 use codex_hepta_types::Digest32;
-use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use codex_state::SqliteConfig;
 use codex_utils_absolute_path::AbsolutePathBuf;
@@ -28,6 +28,7 @@ use crate::IndependentDecisionRoleV1;
 use crate::IndependentDecisionV1;
 use crate::QualificationEvidenceEnvelopeV1;
 use crate::VerifyChainRequestV1;
+use crate::authbus_test_support::TestAuthority;
 use crate::evidence_set_digest;
 use crate::qualification_append_scope_digest;
 use crate::qualification_subject;
@@ -56,25 +57,33 @@ fn candidate(tree: char) -> EvidenceCandidateV1 {
     }
 }
 
-fn issuer(principal: &str, seed: u8) -> (IssuerRegistration, SigningKey) {
-    let key = SigningKey::from_bytes(&[seed; 32]);
-    (
-        IssuerRegistration {
-            issuer_id: StableId::new(principal).expect("principal"),
-            key_epoch: Generation::new(1).expect("epoch"),
-            verifying_key: key.verifying_key(),
-            revoked: false,
-        },
-        key,
-    )
+struct TestIssuer {
+    registration: IssuerRegistration,
+    _authority: TestAuthority,
+    _root: TempDir,
 }
 
-fn issuer_with_key(principal: &str, key: &SigningKey) -> IssuerRegistration {
-    IssuerRegistration {
-        issuer_id: StableId::new(principal).expect("principal"),
-        key_epoch: Generation::new(1).expect("epoch"),
-        verifying_key: key.verifying_key(),
-        revoked: false,
+impl Deref for TestIssuer {
+    type Target = IssuerRegistration;
+
+    fn deref(&self) -> &Self::Target {
+        &self.registration
+    }
+}
+
+async fn issuer(principal: &str, seed: u8) -> (TestIssuer, SigningKey) {
+    let key = SigningKey::from_bytes(&[seed; 32]);
+    (issuer_with_key(principal, &key).await, key)
+}
+
+async fn issuer_with_key(principal: &str, key: &SigningKey) -> TestIssuer {
+    let root = TempDir::new().expect("issuer authority root");
+    let authority = TestAuthority::open_with_key(root.path(), principal, 1, key.clone()).await;
+    let registration = authority.handle().await;
+    TestIssuer {
+        registration,
+        _authority: authority,
+        _root: root,
     }
 }
 
@@ -188,8 +197,8 @@ async fn evid_01_one_principal_cannot_satisfy_generator_and_evaluator_independen
         .await
         .expect("open evidence");
     let candidate = candidate('b');
+    let (same_principal, key) = issuer("principal:shared", 11).await;
     let observed = now_ms();
-    let (same_principal, key) = issuer("principal:shared", 11);
 
     let generator = evidence(
         "evidence:generator",
@@ -249,9 +258,9 @@ async fn evid_01_distinct_authenticated_principals_satisfy_independence() {
         .await
         .expect("open evidence");
     let candidate = candidate('b');
+    let (generator_issuer, generator_key) = issuer("principal:generator", 12).await;
+    let (evaluator_issuer, evaluator_key) = issuer("principal:evaluator", 13).await;
     let observed = now_ms();
-    let (generator_issuer, generator_key) = issuer("principal:generator", 12);
-    let (evaluator_issuer, evaluator_key) = issuer("principal:evaluator", 13);
     let generator = evidence(
         "evidence:generator-distinct",
         candidate.clone(),
@@ -308,10 +317,10 @@ async fn evid_01_distinct_principals_sharing_one_signing_identity_are_not_indepe
         .await
         .expect("open evidence");
     let candidate = candidate('b');
-    let observed = now_ms();
     let shared_key = SigningKey::from_bytes(&[41; 32]);
-    let generator_issuer = issuer_with_key("principal:generator-shared-key", &shared_key);
-    let evaluator_issuer = issuer_with_key("principal:evaluator-shared-key", &shared_key);
+    let generator_issuer = issuer_with_key("principal:generator-shared-key", &shared_key).await;
+    let evaluator_issuer = issuer_with_key("principal:evaluator-shared-key", &shared_key).await;
+    let observed = now_ms();
 
     let generator = evidence(
         "evidence:generator-shared-key",
@@ -371,8 +380,8 @@ async fn current_trust_rotation_or_revocation_invalidates_positive_verification(
         .await
         .expect("open evidence");
     let candidate = candidate('b');
+    let (issuer, key) = issuer("principal:current-trust", 42).await;
     let observed = now_ms();
-    let (issuer, key) = issuer("principal:current-trust", 42);
     let receipt = evidence(
         "evidence:current-trust",
         candidate.clone(),
@@ -405,7 +414,7 @@ async fn current_trust_rotation_or_revocation_invalidates_positive_verification(
     ));
 
     let rotated_key = SigningKey::from_bytes(&[43; 32]);
-    let rotated = issuer_with_key("principal:current-trust", &rotated_key);
+    let rotated = issuer_with_key("principal:current-trust", &rotated_key).await;
     assert!(matches!(
         store
             .qualification()
@@ -434,9 +443,9 @@ async fn evid_02_wrong_tree_and_expired_candidate_are_unavailable() {
         .await
         .expect("open evidence");
     let exact = candidate('b');
+    let (source_issuer, key) = issuer("principal:source", 14).await;
     let observed = now_ms();
     let expiry = observed.saturating_add(5_000);
-    let (source_issuer, key) = issuer("principal:source", 14);
     let receipt = evidence(
         "evidence:exact-source",
         exact.clone(),
@@ -497,8 +506,8 @@ async fn evid_03_corrupted_canonical_payload_fails_reopen() {
     let store = HeptaEvidenceStore::open(&sqlite)
         .await
         .expect("open evidence");
+    let (source_issuer, key) = issuer("principal:integrity", 15).await;
     let observed = now_ms();
-    let (source_issuer, key) = issuer("principal:integrity", 15);
     let receipt = evidence(
         "evidence:integrity",
         candidate('b'),
@@ -551,8 +560,8 @@ async fn evid_03_broken_predecessor_fails_reopen() {
     let store = HeptaEvidenceStore::open(&sqlite)
         .await
         .expect("open evidence");
+    let (issuer, key) = issuer("principal:lineage", 16).await;
     let observed = now_ms();
-    let (issuer, key) = issuer("principal:lineage", 16);
     let base = evidence(
         "evidence:lineage-base",
         candidate('b'),
@@ -620,8 +629,8 @@ async fn evid_04_fixture_cannot_satisfy_hardware_claim() {
         .await
         .expect("open evidence");
     let candidate = candidate('b');
+    let (issuer, key) = issuer("principal:fixture", 17).await;
     let observed = now_ms();
-    let (issuer, key) = issuer("principal:fixture", 17);
     let fixture = evidence(
         "evidence:fixture",
         candidate.clone(),
@@ -668,9 +677,9 @@ async fn independent_decision_binds_candidate_principal_key_role_and_evidence_se
         .await
         .expect("open evidence");
     let candidate = candidate('b');
+    let (reviewer, key) = issuer("principal:architecture", 18).await;
     let observed = now_ms();
     let expiry = observed.saturating_add(30_000);
-    let (reviewer, key) = issuer("principal:architecture", 18);
 
     let source = evidence(
         "evidence:decision-source",
@@ -742,9 +751,9 @@ async fn independent_decision_validity_outlives_short_ingress_auth_ttl() {
         .await
         .expect("open evidence");
     let candidate = candidate('b');
+    let (reviewer, key) = issuer("principal:long-lived-architecture", 25).await;
     let observed = now_ms();
     let decision_expiry = observed.saturating_add(3_600_000);
-    let (reviewer, key) = issuer("principal:long-lived-architecture", 25);
 
     let source = evidence(
         "evidence:long-lived-decision-source",
@@ -826,9 +835,9 @@ async fn independent_decision_becomes_conflicting_when_candidate_evidence_set_ch
         .await
         .expect("open evidence");
     let candidate = candidate('b');
+    let (reviewer, key) = issuer("principal:stale-review", 22).await;
     let observed = now_ms();
     let expiry = observed.saturating_add(30_000);
-    let (reviewer, key) = issuer("principal:stale-review", 22);
 
     let source = evidence(
         "evidence:stale-source",
@@ -927,8 +936,8 @@ async fn exact_authenticated_retry_is_idempotent_but_payload_drift_conflicts() {
     let store = HeptaEvidenceStore::open(&config(&temp))
         .await
         .expect("open evidence");
+    let (issuer, key) = issuer("principal:idempotent", 19).await;
     let observed = now_ms();
-    let (issuer, key) = issuer("principal:idempotent", 19);
     let receipt = evidence(
         "evidence:idempotent",
         candidate('b'),
@@ -968,8 +977,8 @@ async fn correction_and_revocation_are_append_only_and_non_resurrecting() {
     let temp = TempDir::new().expect("temp");
     let sqlite = config(&temp);
     let store = HeptaEvidenceStore::open(&sqlite).await.expect("open");
+    let (issuer, key) = issuer("principal:reviewer", 20).await;
     let observed = now_ms();
-    let (issuer, key) = issuer("principal:reviewer", 20);
     let base = evidence(
         "evidence:revocable",
         candidate('b'),
@@ -1037,9 +1046,9 @@ async fn lineage_mutation_is_principal_scoped_with_security_revocation_exception
     let temp = TempDir::new().expect("temp");
     let sqlite = config(&temp);
     let store = HeptaEvidenceStore::open(&sqlite).await.expect("open");
+    let (owner, owner_key) = issuer("principal:lineage-owner", 22).await;
     let observed = now_ms();
 
-    let (owner, owner_key) = issuer("principal:lineage-owner", 22);
     let base = evidence(
         "evidence:lineage-owner-base",
         candidate('b'),
@@ -1053,7 +1062,7 @@ async fn lineage_mutation_is_principal_scoped_with_security_revocation_exception
         .await
         .expect("owner base");
 
-    let (other, other_key) = issuer("principal:lineage-other", 23);
+    let (other, other_key) = issuer("principal:lineage-other", 23).await;
     let forged_correction = lineage(
         "evidence:lineage-forged-correction",
         base.evidence_id.as_str(),
@@ -1080,7 +1089,7 @@ async fn lineage_mutation_is_principal_scoped_with_security_revocation_exception
         Err(EvidenceError::InvalidRecord(_))
     ));
 
-    let (security, security_key) = issuer("principal:lineage-security", 24);
+    let (security, security_key) = issuer("principal:lineage-security", 24).await;
     let mut security_revocation = lineage(
         "evidence:lineage-security-revocation",
         base.evidence_id.as_str(),
@@ -1126,8 +1135,8 @@ async fn replay_sequence_is_consumed_atomically_with_insert() {
     let store = HeptaEvidenceStore::open(&config(&temp))
         .await
         .expect("open evidence");
+    let (issuer, key) = issuer("principal:atomic", 21).await;
     let observed = now_ms();
-    let (issuer, key) = issuer("principal:atomic", 21);
     let first = evidence(
         "evidence:atomic-one",
         candidate('b'),
@@ -1176,8 +1185,8 @@ async fn claim_query_rejects_more_than_512_references() {
         .await
         .expect("open evidence");
     let candidate = candidate('b');
+    let (issuer, key) = issuer("principal:query-bound", 51).await;
     let observed = now_ms();
-    let (issuer, key) = issuer("principal:query-bound", 51);
 
     for index in 0_u64..=512 {
         if index == 512 {
@@ -1224,8 +1233,8 @@ async fn predecessor_traversal_fails_closed_beyond_256_edges() {
     let store = HeptaEvidenceStore::open(&config(&temp))
         .await
         .expect("open evidence");
+    let (issuer, key) = issuer("principal:traversal-bound", 52).await;
     let observed = now_ms();
-    let (issuer, key) = issuer("principal:traversal-bound", 52);
     let base = evidence(
         "evidence:traversal:0",
         candidate('b'),
@@ -1279,8 +1288,8 @@ async fn concurrent_store_handles_serialize_conflicting_evidence_identity() {
     let sqlite = config(&temp);
     let left_store = HeptaEvidenceStore::open(&sqlite).await.expect("open left");
     let right_store = HeptaEvidenceStore::open(&sqlite).await.expect("open right");
+    let (issuer, key) = issuer("principal:concurrent-writer", 53).await;
     let observed = now_ms();
-    let (issuer, key) = issuer("principal:concurrent-writer", 53);
     let left = evidence(
         "evidence:concurrent-id",
         candidate('b'),
@@ -1326,8 +1335,8 @@ async fn failed_evidence_insert_rolls_back_authbus_replay_advance() {
     let store = HeptaEvidenceStore::open(&config(&temp))
         .await
         .expect("open evidence");
+    let (issuer, key) = issuer("principal:atomic-fault", 54).await;
     let observed = now_ms();
-    let (issuer, key) = issuer("principal:atomic-fault", 54);
 
     sqlx::query(
         "CREATE TRIGGER qualification_fault_injection
@@ -1388,8 +1397,8 @@ async fn live_append_revalidates_warm_history_without_consuming_replay() {
         .await
         .expect("open evidence");
     let candidate = candidate('b');
+    let (issuer, key) = issuer("principal:live-integrity", 52).await;
     let observed = now_ms();
-    let (issuer, key) = issuer("principal:live-integrity", 52);
     let original = evidence(
         "evidence:live-integrity:original",
         candidate.clone(),

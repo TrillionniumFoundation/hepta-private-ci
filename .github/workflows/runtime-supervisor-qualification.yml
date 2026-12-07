@@ -1,0 +1,66 @@
+name: runtime.supervisor qualification
+
+on:
+  pull_request:
+    paths:
+      - "codex-rs/hepta-supervisor/**"
+      - "docs/modules/runtime.supervisor/**"
+      - "qualification/runtime-supervisor/**"
+      - ".github/workflows/runtime-supervisor-qualification.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "codex-rs/hepta-supervisor/**"
+      - "docs/modules/runtime.supervisor/**"
+      - "qualification/runtime-supervisor/**"
+      - ".github/workflows/runtime-supervisor-qualification.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: codex-rs
+        shell: bash
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: 1.96.0
+          components: rustfmt
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Default supervisor library
+        run: just test --locked -p codex-hepta-supervisor --lib
+      - name: Product and qualification binaries
+        run: cargo build --locked -p codex-hepta-supervisor --bins --features production-authority,qualification
+      - name: Durability and recovery qualification
+        run: just test --locked -p codex-hepta-supervisor --features qualification --lib
+      - name: Authority distribution and SIGKILL
+        run: >-
+          just test --locked -p codex-hepta-supervisor --features qualification
+          --test authority_distribution --test sigkill_crash_matrix --success-output=final
+      - name: 256-instance HOL receipt
+        run: |
+          set -o pipefail
+          mkdir -p ../qualification/runtime-supervisor/receipts
+          just test --locked -p codex-hepta-supervisor --features qualification \
+            --test supervisor_hol_qualification --success-output=final 2>&1 \
+            | tee ../qualification/runtime-supervisor/receipts/hol-256.log
+      - name: Upload qualification receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime-supervisor-qualification-${{ github.sha }}
+          path: qualification/runtime-supervisor/receipts/hol-256.log
+          if-no-files-found: warn

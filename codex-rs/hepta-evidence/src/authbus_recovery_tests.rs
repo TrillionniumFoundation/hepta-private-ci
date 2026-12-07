@@ -1,55 +1,38 @@
-use codex_hepta_authbus::AuthBusAuthorityStore;
 use codex_hepta_authbus::Error;
 use codex_hepta_authbus::IssuerPurpose;
-use codex_hepta_authbus::IssuerRegistration;
-use codex_hepta_authbus::IssuerSpec;
 use codex_hepta_authbus::SignedMessage;
-use codex_hepta_authbus::SignedMessageClaims;
-use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use codex_state::SqliteConfig;
 use codex_utils_absolute_path::AbsolutePathBuf;
-use ed25519_dalek::Signer;
-use ed25519_dalek::SigningKey;
 use tempfile::TempDir;
 
 use super::*;
 use crate::AuthBusAdmissionError;
+use crate::authbus_test_support::TestAuthority;
 
 fn config(temp: &TempDir) -> SqliteConfig {
     SqliteConfig::new_for_testing(AbsolutePathBuf::try_from(temp.path().to_path_buf()).unwrap())
 }
 
-fn fixture(sequence: u64) -> (SigningKey, IssuerRegistration, SignedMessage) {
-    let key = SigningKey::from_bytes(&[77; 32]);
-    let issuer = IssuerRegistration {
-        issuer_id: StableId::new("issuer:rollback").unwrap(),
-        key_epoch: Generation::new(7).unwrap(),
-        verifying_key: key.verifying_key(),
-        revoked: false,
-    };
-    let claims = SignedMessageClaims {
-        issuer_id: issuer.issuer_id.clone(),
-        key_epoch: issuer.key_epoch,
-        message_id: StableId::new(format!("message:{sequence}")).unwrap(),
-        subject_id: StableId::new("subject:rollback").unwrap(),
-        scope_digest: Digest32::of_bytes(b"scope"),
-        payload_digest: Digest32::of_bytes(b"payload"),
+fn fixture(authority: &TestAuthority, sequence: u64) -> SignedMessage {
+    authority.message(
+        format!("message:{sequence}"),
+        StableId::new("subject:rollback").unwrap(),
+        Digest32::of_bytes(b"scope"),
+        Digest32::of_bytes(b"payload"),
         sequence,
-        expires_at_ms: u64::MAX,
-    };
-    let signature = key.sign(&claims.signing_bytes()).to_bytes();
-    (key, issuer, SignedMessage { claims, signature })
+        u64::MAX,
+    )
 }
 
 async fn admit(
     store: &HeptaEvidenceStore,
-    issuer: &IssuerRegistration,
+    authority: &TestAuthority,
     message: &SignedMessage,
 ) -> Result<(), AuthBusAdmissionError> {
     store
         .admit_authbus_message(
-            issuer,
+            &authority.host,
             message,
             &message.claims.subject_id,
             message.claims.scope_digest,
@@ -74,11 +57,12 @@ async fn initialize(store: &HeptaEvidenceStore, generation: u64) -> ReplayCheckp
 #[tokio::test]
 async fn every_replay_mutation_requires_exact_external_checkpoint_ack() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:rollback", 7, 77).await;
     let store = HeptaEvidenceStore::open(&config(&temp)).await.unwrap();
     let first = initialize(&store, 1).await;
 
-    let (_, issuer, message) = fixture(1);
-    admit(&store, &issuer, &message).await.unwrap();
+    let message = fixture(&authority, 1);
+    admit(&store, &authority, &message).await.unwrap();
     let pending = store
         .pending_authbus_restore_checkpoint()
         .await
@@ -86,9 +70,9 @@ async fn every_replay_mutation_requires_exact_external_checkpoint_ack() {
         .expect("replay mutation must stage a checkpoint");
     assert_eq!(pending.generation, 2);
 
-    let (_, _, next) = fixture(2);
+    let next = fixture(&authority, 2);
     assert!(matches!(
-        admit(&store, &issuer, &next).await,
+        admit(&store, &authority, &next).await,
         Err(AuthBusAdmissionError::Authentication(
             Error::ExternalCheckpointRequired
         ))
@@ -98,7 +82,7 @@ async fn every_replay_mutation_requires_exact_external_checkpoint_ack() {
         .advance_authbus_restore_checkpoint(first.generation, pending)
         .await
         .unwrap();
-    admit(&store, &issuer, &next).await.unwrap();
+    admit(&store, &authority, &next).await.unwrap();
     assert_eq!(
         store
             .pending_authbus_restore_checkpoint()
@@ -113,6 +97,7 @@ async fn every_replay_mutation_requires_exact_external_checkpoint_ack() {
 #[tokio::test]
 async fn external_checkpoint_detects_real_old_database_restore() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:rollback", 7, 77).await;
     let sqlite = config(&temp);
     let database = temp.path().join("hepta_evidence_2.sqlite");
     let backup = temp.path().join("authbus-old-backup.sqlite");
@@ -127,8 +112,8 @@ async fn external_checkpoint_detects_real_old_database_restore() {
     std::fs::copy(&database, &backup).unwrap();
 
     let current = HeptaEvidenceStore::open(&sqlite).await.unwrap();
-    let (_, issuer, message) = fixture(1);
-    admit(&current, &issuer, &message).await.unwrap();
+    let message = fixture(&authority, 1);
+    admit(&current, &authority, &message).await.unwrap();
     let external = current
         .pending_authbus_restore_checkpoint()
         .await
@@ -160,10 +145,11 @@ async fn external_checkpoint_detects_real_old_database_restore() {
 #[tokio::test]
 async fn issuer_retirement_proof_prunes_replay_rows_but_tombstone_prevents_resurrection() {
     let temp = TempDir::new().unwrap();
+    let authority = TestAuthority::open(temp.path(), "issuer:rollback", 7, 77).await;
     let store = HeptaEvidenceStore::open(&config(&temp)).await.unwrap();
     let mut external = initialize(&store, 1).await;
-    let (key, issuer, message) = fixture(1);
-    admit(&store, &issuer, &message).await.unwrap();
+    let message = fixture(&authority, 1);
+    admit(&store, &authority, &message).await.unwrap();
     let pending = store
         .pending_authbus_restore_checkpoint()
         .await
@@ -175,34 +161,13 @@ async fn issuer_retirement_proof_prunes_replay_rows_but_tombstone_prevents_resur
         .unwrap();
     external = pending;
 
-    let authority = AuthBusAuthorityStore::open(&temp.path().join("authbus-authority.sqlite"))
-        .await
-        .unwrap();
-    authority
-        .enroll_issuer(
-            IssuerPurpose::Message,
-            IssuerSpec {
-                issuer_id: issuer.issuer_id.clone(),
-                key_epoch: issuer.key_epoch,
-                verifying_key: key.verifying_key(),
-            },
-        )
-        .await
-        .unwrap();
-    authority
-        .revoke_issuer(
-            IssuerPurpose::Message,
-            &issuer.issuer_id,
-            issuer.key_epoch,
-            1,
-        )
-        .await
-        .unwrap();
+    authority.revoke().await;
     let retirement = authority
+        .host
         .retire_issuer_epoch(
             IssuerPurpose::Message,
-            &issuer.issuer_id,
-            issuer.key_epoch,
+            &authority.issuer_id,
+            authority.epoch,
             2,
         )
         .await
@@ -217,9 +182,13 @@ async fn issuer_retirement_proof_prunes_replay_rows_but_tombstone_prevents_resur
         .await
         .unwrap();
 
-    let (_, stale_registration, replacement) = fixture(2);
+    // A separate still-active registry models stale issuer authority. Its
+    // genuine signed message must still be rejected by the evidence tombstone.
+    let stale_root = TempDir::new().unwrap();
+    let stale_authority = TestAuthority::open(stale_root.path(), "issuer:rollback", 7, 77).await;
+    let replacement = fixture(&stale_authority, 2);
     assert!(matches!(
-        admit(&store, &stale_registration, &replacement).await,
+        admit(&store, &stale_authority, &replacement).await,
         Err(AuthBusAdmissionError::Authentication(Error::Revoked))
     ));
 }

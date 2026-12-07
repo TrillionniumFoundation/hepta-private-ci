@@ -1,7 +1,9 @@
+use codex_hepta_authbus::AuthBusAuthorityError;
+use codex_hepta_authbus::AuthBusAuthorityHost;
 use codex_hepta_authbus::AuthenticatedMessage;
-use codex_hepta_authbus::IssuerRegistration;
 use codex_hepta_authbus::SignedMessage;
 use codex_hepta_authbus::VerificationReceipt;
+use codex_hepta_authbus::VerifiedIssuerHandle;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
@@ -23,23 +25,41 @@ pub enum AuthBusAdmissionError {
     Storage(#[from] EvidenceError),
 }
 
+// Acquire the registry fence before any Evidence write lock. The retained
+// handle prevents lifecycle changes while time and signature verification are
+// refreshed after the SQLite wait, without inverting the two owners' locks.
+pub(crate) async fn message_issuer(
+    authority: &AuthBusAuthorityHost,
+    message: &SignedMessage,
+) -> Result<VerifiedIssuerHandle, AuthBusAdmissionError> {
+    authority
+        .verify_message_issuer(&message.claims.issuer_id, message.claims.key_epoch)
+        .await
+        .map_err(|error| {
+            let error = match error {
+                AuthBusAuthorityError::IssuerMissing | AuthBusAuthorityError::NotFound => {
+                    codex_hepta_authbus::Error::IssuerMismatch
+                }
+                _ => codex_hepta_authbus::Error::RegistryUnavailable,
+            };
+            AuthBusAdmissionError::from(error)
+        })
+}
+
 impl HeptaEvidenceStore {
-    /// Verify a host-registered issuer and atomically consume its message
-    /// sequence in the existing durable evidence database. Competing handles
-    /// and processes serialize through BEGIN IMMEDIATE, including capacity
-    /// admission. No receipt escapes before COMMIT succeeds.
-    ///
-    /// The host must supply current issuer registration and expected routing
-    /// subject/scope/payload. This authenticates a message, not an external effect:
-    /// adapters still require their separate final-use authority check.
+    /// Resolve the claimed issuer from the persistent AuthBus registry, verify
+    /// the message and atomically consume its durable replay sequence. The
+    /// authenticated value retains the issuer lifecycle read fence through the
+    /// SQLite commit, so rotation/revocation cannot race the admission.
     pub async fn admit_authbus_message(
         &self,
-        issuer: &IssuerRegistration,
+        authority: &AuthBusAuthorityHost,
         message: &SignedMessage,
         expected_subject: &StableId,
         expected_scope: Digest32,
         expected_payload: Digest32,
     ) -> Result<VerificationReceipt, AuthBusAdmissionError> {
+        let issuer = message_issuer(authority, message).await?;
         let mut transaction = self
             .pool
             .begin_with("BEGIN IMMEDIATE")
