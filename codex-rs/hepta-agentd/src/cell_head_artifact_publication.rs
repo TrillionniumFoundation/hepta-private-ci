@@ -140,7 +140,7 @@ pub struct CompletedCellHeadPublicationV1 {
     producer_id: StableId,
     use_digest: Digest32,
     lineage: lineage::Lineage,
-    source_authority_root: Option<Digest32>,
+    source_authority_root: Option<CellHeadSourceAuthorityCommitmentV1>,
 }
 
 impl CompletedCellHeadPublicationV1 {
@@ -231,14 +231,14 @@ impl CompletedCellHeadPublicationV1 {
     /// issuer. It does not sign, authorize or write an Artifact owner.
     pub fn manifest(&self, created_at: u64, expires_at: u64) -> LearningArtifactManifestV2 {
         let mut lineage_digests = self.lineage.digests.clone();
-        let profile = if let Some(root) = self.source_authority_root {
+        let profile = if let Some(commitment) = self.source_authority_root {
             lineage_digests.extend([
-                root,
-                Digest32::of_bytes(b"hepta.cell-head.source-authority-two-domain.v1"),
+                commitment.root(),
+                Digest32::of_bytes(commitment.profile().as_bytes()),
             ]);
             lineage_digests.sort_unstable();
             lineage_digests.dedup();
-            "hepta.cell-head.source-authority-two-domain.v1"
+            commitment.profile()
         } else {
             CELL_HEAD_PUBLICATION_PROFILE_V1
         };
@@ -523,3 +523,31 @@ pub use source_authority::CellHeadSourceAuthorityShadowV1;
 pub use source_authority::CompletedCellHeadSourceAuthorityV1;
 #[cfg(unix)]
 pub use source_authority::PublishedCellHeadSourceAuthorityV1;
+
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthorityPreparationAdmissionV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthorityPreparationAttemptV1;
+
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthorityPreparedSuccessorV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthoritySuccessorSeedV1;
+
+#[path = "cell_head_source_authority_commitment.rs"]
+mod source_authority_commitment;
+#[cfg(unix)]
+pub use source_authority::CellHeadThreeSourceAuthorityAdmissionV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadThreeSourceAuthorityOriginV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadThreeSourceAuthorityParentAttemptV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadThreeSourceAuthorityPreviewV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadThreeSourceAuthorityShadowV1;
+#[cfg(unix)]
+pub use source_authority::CompletedCellHeadThreeSourceAuthorityV1;
+#[cfg(unix)]
+pub use source_authority::PublishedCellHeadThreeSourceAuthorityV1;
+use source_authority_commitment::CellHeadSourceAuthorityCommitmentV1;
