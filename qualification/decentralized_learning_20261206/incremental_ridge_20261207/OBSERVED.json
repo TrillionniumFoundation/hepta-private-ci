@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.incremental-ridge.observed.v1",
+  "timing": [
+    {
+      "p": 4,
+      "median_seconds": {
+        "0": 2.675e-05,
+        "1": 2.0083e-05,
+        "2": 6.542e-06,
+        "3": 2.225e-05
+      },
+      "stats_native_div_qr_checked": 0.9026067415730338,
+      "stats_native_div_qr_kernel_unqualified": 3.069856313054112,
+      "rebuild_div_incremental_stats": 1.3319723148931932
+    },
+    {
+      "p": 15,
+      "median_seconds": {
+        "0": 0.004642333,
+        "1": 0.001488334,
+        "2": 0.000151875,
+        "3": 0.001381166
+      },
+      "stats_native_div_qr_checked": 1.077592411049794,
+      "stats_native_div_qr_kernel_unqualified": 9.799730041152264,
+      "rebuild_div_incremental_stats": 3.119147315051595
+    },
+    {
+      "p": 65,
+      "median_seconds": {
+        "0": 0.101373292,
+        "1": 0.0543475,
+        "2": 0.001024458,
+        "3": 0.052569125
+      },
+      "stats_native_div_qr_checked": 1.0338292676547307,
+      "stats_native_div_qr_kernel_unqualified": 53.05000302599033,
+      "rebuild_div_incremental_stats": 1.865279764478587
+    }
+  ],
+  "quality_records": [
+    {
+      "kind": "controls",
+      "duplicate_contract_shape_bound_capacity_refused": true,
+      "rejected_append_unchanged": true,
+      "withdrawal_subsets": 16,
+      "withdrawal_max_error": 6.661338147750939e-16,
+      "withdrawal_q24_mismatches": 0,
+      "native_ill_conditioned_refusal": "Condition",
+      "qr_ill_conditioned_refusal": "Condition"
+    },
+    {
+      "kind": "exact-fixture-weights",
+      "action_major": [
+        0.35114091422370475,
+        -0.4183089973430259,
+        -0.17168369471138686,
+        0.4067913710290163,
+        -0.3511409142237044,
+        0.4183089973430258,
+        0.1716836947113866,
+        0.5932086289709839
+      ]
+    },
+    {
+      "kind": "prefix-equivalence",
+      "p": 4,
+      "n": 16,
+      "checks": 224,
+      "max_weight_error": 1.9984014443252818e-15,
+      "q24_mismatches": 0,
+      "max_condition": 57.46985583224133,
+      "max_relative_residual": 2.0794710364969356e-16
+    },
+    {
+      "kind": "prefix-equivalence",
+      "p": 15,
+      "n": 256,
+      "checks": 3584,
+      "max_weight_error": 8.992806499463768e-15,
+      "q24_mismatches": 0,
+      "max_condition": 625.9119604894992,
+      "max_relative_residual": 1.0752017580957253e-15
+    },
+    {
+      "kind": "prefix-equivalence",
+      "p": 65,
+      "n": 256,
+      "checks": 3584,
+      "max_weight_error": 4.9960036108132044e-14,
+      "q24_mismatches": 0,
+      "max_condition": 8560.090459997333,
+      "max_relative_residual": 5.481733221633655e-16
+    },
+    {
+      "kind": "completed",
+      "task_quality_evaluated": false,
+      "native_integration": false,
+      "production_pouw": false
+    }
+  ],
+  "native_integration": false,
+  "independent_task_quality": false,
+  "production_pouw": false,
+  "end_to_end_training_speedup": false
+}

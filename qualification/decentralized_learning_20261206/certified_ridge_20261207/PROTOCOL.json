@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.certified-ridge.protocol.v1",
+  "status": "frozen-before-first-certificate-execution",
+  "predecessor": "fa10635b132fed12984a00c4fae1e3d321d7dc38",
+  "first_round_retained": true,
+  "scope": "standalone qualification of a conservative replacement for full inverse diagnostic, not relaxed numerical gates",
+  "invariants": "G_q48=lambda_q24*Q24*I+sum(x_q24*x_q24^T), H_q48=lambda_q24*W0_q24+sum(y_q24*x_q24^T); positive lambda; bounded validated constructors; no external matrix injection; checked row count <=256",
+  "condition_certificate": "p*||G_q48||_infinity <= 1000000*(lambda_q24*Q24), exact i128 arithmetic; proves condition_infinity(G)<=1e6 by ||G^-1||_infinity<=p/lambda",
+  "solution_certificate": "outward-rounded IEEE754 binary64 intervals enclose exact Q48 G times exact binary64 w minus exact Q48 h; per-column relative infinity residual uses denominator ||G||inf||w||inf+||h||inf; upper bound <= exact 1e-10 required",
+  "fallback": "if the conservative condition bound fails, invoke original QR full inverse diagnostic; interval residual failure refuses; count all fallback work",
+  "quality": "same fixtures, seeds, forward/reverse orders and Q24 equality/tolerances as original PROTOCOL.json; no new data or task quality claim",
+  "controls": [
+    "initial rejection cases remain",
+    "duplicate/shape/contract/cap/underregularized guards",
+    "zero objective column handling",
+    "normal-equation corrupted coefficient rejected",
+    "intervals checked against exact Fraction for fixed raw integer matrices and IEEE coefficient bits",
+    "non-finite coefficient rejected",
+    "conservative-bound failure is not itself proof that actual condition exceeds threshold"
+  ],
+  "benchmark": {
+    "modes": [
+      "incremental-Q48-stats-plus-unchanged-native",
+      "incremental-QR-plus-full-inverse-diagnostic",
+      "incremental-QR-plus-condition-certificate-and-outward-residual"
+    ],
+    "warmup_rounds": 2,
+    "recorded_rounds": 7,
+    "order": "rotate three modes per round",
+    "seed": 7,
+    "include": "constructor, all append/identity/ledger/QR, all validation and fallback",
+    "exclude": "the same non-numeric pipeline costs as original"
+  },
+  "raw_traces": "p=4 prefix16; p=15 prefix1,16,256; p=65 prefix1,16,256 at seed7; integer statistics and binary64 weight/bound bits; original bytes compressed only for transport",
+  "claims_excluded": [
+    "whole trainer speedup",
+    "BP replacement for representation learning",
+    "authority and native product integration",
+    "independent task quality gain",
+    "PoUW consensus"
+  ]
+}

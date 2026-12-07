@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.incremental-square-root-ridge.protocol.v1",
+  "status": "frozen-before-first-numerical-execution",
+  "scope": "standalone native Rust numerical qualification; not a production trainer",
+  "parent_research": "2f5f76f7d1acc38b8ebd408b25da8241c8e51673",
+  "baseline": {
+    "commit": "19abea1ce8eada2716361c87f8113f1af3b7c227",
+    "path": "codex-rs/hepta-neuron/src/cell_head_ridge_solver.rs",
+    "git_blob": "908c1139c2ea63806400596bea9eb122740a37ca",
+    "modifications": "none; only CellHeadRidgeError is provided by a standalone harness"
+  },
+  "objective": "min_W ||X W - Y||_F^2 + lambda ||W-W0||_F^2; bias regularized; fixed W0 and lambda for a stream",
+  "candidate": "row-Givens square-root QR with exact Q48 sufficient statistics; source removal rebuilds retained rows, never inverse-downdates",
+  "fixtures": [
+    {
+      "id": "exact-existing",
+      "p": 4,
+      "k": 2,
+      "n": 16,
+      "lambda": 0.125,
+      "source": "online_edit_algebra/exact_online_study.py formula"
+    },
+    {
+      "id": "native-width",
+      "p": 15,
+      "k": 2,
+      "n": 256,
+      "lambda": 0.125
+    },
+    {
+      "id": "native-max-width",
+      "p": 65,
+      "k": 2,
+      "n": 256,
+      "lambda": 0.125
+    }
+  ],
+  "seeds": [
+    7,
+    19,
+    41,
+    73,
+    109,
+    151,
+    197
+  ],
+  "orders": [
+    "forward",
+    "reverse"
+  ],
+  "fixture_values": "Q24; deterministic xorshift64 discrete dyadic feature values; final feature=1; binary targets; W0 non-bias zero and both biases=0.5",
+  "quality_gates": {
+    "maximum_absolute_weight_error": 1e-8,
+    "exact_fraction_absolute_weight_error": 1e-10,
+    "Q24_weights": "identical rounded integers for all accepted prefixes",
+    "condition_estimate_maximum": 1000000,
+    "inverse_residual_infinity_maximum": 1e-8,
+    "relative_normal_equation_residual_maximum": 1e-10
+  },
+  "negative_controls": [
+    "duplicate event identity rejected without mutation",
+    "changed representation/contract rejected",
+    "dimension/cap/input bound rejected",
+    "condition gate rejects near-collinear under-regularized case",
+    "all 16 source-withdrawal subsets of existing exact fixture match retained rebuild",
+    "cold rebuild order agrees within original tolerance"
+  ],
+  "benchmark": {
+    "seed": 7,
+    "warmup_rounds": 2,
+    "recorded_rounds": 7,
+    "order": "rotate four modes per round",
+    "modes": [
+      "rebuild-all-rows-plus-native",
+      "incremental-Q48-stats-plus-native",
+      "incremental-QR-kernel-unqualified",
+      "incremental-QR-plus-full-diagnostics"
+    ],
+    "quantity": "entire prefix sequence, including construction and append for each mode",
+    "compiler": "rustc 1.96.0 -C opt-level=3; std::hint::black_box",
+    "exclude": "compilation, data generation, authority, network, serialization, reward, external models"
+  },
+  "claims_excluded": [
+    "independent task quality improvement",
+    "universal BP replacement",
+    "native product integration",
+    "permission continuity",
+    "statistical unlearning",
+    "Byzantine safety",
+    "production PoUW",
+    "network-scaled foundation-model emergence"
+  ]
+}

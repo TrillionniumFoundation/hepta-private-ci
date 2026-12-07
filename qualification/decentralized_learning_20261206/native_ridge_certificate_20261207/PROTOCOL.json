@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.native-ridge-general-certificate.protocol.v1",
+  "goal": "Bridge cheap rigorous condition/residual qualification to native private Q48 moments with every finite ridge in 0<lambda<=1e6, preserving native Cholesky and coefficient arithmetic.",
+  "qualification_profile": "NEW explicit interval certificate of actual rounded normalized A/h; original inverse-residual diagnostic is not executed on certified path. Inconclusive certificate falls back to unmodified original native solver.",
+  "native_baseline": {
+    "commit": "19abea1ce8eada2716361c87f8113f1af3b7c227",
+    "path": "codex-rs/hepta-neuron/src/cell_head_ridge_solver.rs",
+    "git_blob": "908c1139c2ea63806400596bea9eb122740a37ca",
+    "sha256": "497212819309c8d414ea7842be8d10de93e2ddbcb67f9c4da89307d0150a96e9"
+  },
+  "comparison": {
+    "p": [
+      4,
+      15,
+      65
+    ],
+    "n": [
+      1,
+      16,
+      256
+    ],
+    "seeds": [
+      7,
+      19,
+      41
+    ],
+    "features": [
+      "Q/128 grid in [-1,1]",
+      "full Q24 integers in [-1,1]"
+    ],
+    "row_orders": [
+      "forward",
+      "reverse"
+    ],
+    "lambdas": [
+      "smallest positive subnormal",
+      "smallest positive normal",
+      "2^-40",
+      "2^-24",
+      "1e-6",
+      "0.1",
+      "0.125",
+      "1/3",
+      "1",
+      "8",
+      "binary64 PI",
+      "1e6"
+    ],
+    "cases": 1296,
+    "gate": "identical success/refusal and exact coefficient bits; no rounding tolerance"
+  },
+  "traces": [
+    "p4-n16 grid lambda=0.1",
+    "p15-n1 fine lambda=1/3",
+    "p15-n16 fine lambda=1/3",
+    "p15-n256 fine lambda=1/3",
+    "p65-n1 fine lambda=PI",
+    "p65-n16 fine lambda=PI",
+    "p65-n256 fine lambda=PI"
+  ],
+  "oracle": "Reconstruct exact integer Gram from frozen rows; exact Fraction.from_float for all IEEE bits; independently check K, E norm, alpha, norm brackets, inverse bound arithmetic, condition gate and exact residual/denominator enclosures. Not an exact inverse solve or a complete checker soundness proof.",
+  "limits": {
+    "p": 65,
+    "k": 17,
+    "rows": 256,
+    "abs_q24": 134217728
+  },
+  "timing": {
+    "p_n": [
+      [
+        4,
+        16
+      ],
+      [
+        15,
+        256
+      ],
+      [
+        65,
+        256
+      ]
+    ],
+    "lambda": 0.125,
+    "mode0": "original native solver including matrix input construction",
+    "mode1": "same Cholesky and solves with interval certificate including input construction and all qualification",
+    "warmup_batches": 2,
+    "recorded_batches": 7,
+    "solves_per_batch": 64,
+    "rotation": "two modes alternate first per round",
+    "excluded": [
+      "prior data accumulation",
+      "identity/consent/current checks",
+      "journal/publish/fsync",
+      "network and task quality"
+    ],
+    "isolated_hardware": false
+  },
+  "guardrails": {
+    "new_model_training_claimed": false,
+    "production_integration": false,
+    "exact_unrounded_objective_solution_claimed": false,
+    "full_pipeline_Bp_replacement": false,
+    "production_adoption": false,
+    "pouw_eligible": false,
+    "rewriting_failed_attempt": false
+  }
+}
