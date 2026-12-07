@@ -94,7 +94,11 @@ pub(crate) fn new_operator_parent(
     )?
     .binding()
     .clone();
-    let plan = CellHeadUpdatePlanV1 {
+    Ok((parent, binding, operator_update_plan()))
+}
+
+pub(crate) fn operator_update_plan() -> CellHeadUpdatePlanV1 {
+    CellHeadUpdatePlanV1 {
         ridge: CellHeadRidgePlanV1 {
             ridge: 0.01,
             maximum_parameter_delta_q24: 8 * Q,
@@ -103,8 +107,7 @@ pub(crate) fn new_operator_parent(
         },
         maximum_retention_error_increase_q48: 0,
         maximum_retention_output_delta_q24: Q as u64,
-    };
-    Ok((parent, binding, plan))
+    }
 }
 
 pub(crate) fn operator_clock(

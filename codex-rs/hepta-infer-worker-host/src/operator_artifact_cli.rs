@@ -7,13 +7,14 @@ use super::operator_private_storage::read_private_config;
 use super::operator_runtime_config::OperatorConfigV1;
 use codex_hepta_types::Digest32;
 use serde::Deserialize;
+use serde::Serialize;
 use serde_json::Value;
 use serde_json::json;
 use std::path::Path;
 use std::path::PathBuf;
 use std::time::Instant;
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct ArtifactCommandV1 {
     pub schema: String,
@@ -57,7 +58,7 @@ pub(crate) fn write_value(
     directory.write_new(name, &serde_json::to_vec(value)?)
 }
 impl ArtifactCommandContextV1 {
-    fn open(request: &ArtifactCommandV1, bytes: &[u8]) -> OperatorResult<Self> {
+    pub(crate) fn open(request: &ArtifactCommandV1, bytes: &[u8]) -> OperatorResult<Self> {
         if !request.original_run_root.is_absolute() || !request.output_root.is_absolute() {
             return Err("Artifact command roots must be absolute".into());
         }

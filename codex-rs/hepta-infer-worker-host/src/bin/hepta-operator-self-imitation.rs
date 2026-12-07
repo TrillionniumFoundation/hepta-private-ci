@@ -48,6 +48,14 @@ mod operator_artifact_publish;
 mod operator_artifact_record;
 
 #[cfg(unix)]
+#[path = "../operator_parent_selection.rs"]
+mod operator_parent_selection;
+
+#[cfg(unix)]
+#[path = "../operator_training_continuation.rs"]
+mod operator_training_continuation;
+
+#[cfg(unix)]
 #[tokio::main(flavor = "multi_thread", worker_threads = 2)]
 async fn main() -> std::process::ExitCode {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
