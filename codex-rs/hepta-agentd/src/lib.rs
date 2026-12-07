@@ -16,6 +16,7 @@ mod authbus_trust;
 mod automation;
 mod automation_effect_host;
 mod automation_recovery;
+mod bounded_execution_measurements;
 mod bounded_execution_membership;
 mod browser_servo;
 mod cell_head_artifact_publication;
