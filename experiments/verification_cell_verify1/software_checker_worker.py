@@ -21,6 +21,14 @@ def children_cpu_ns():
     return round((value.ru_utime + value.ru_stime) * 1e9)
 
 
+def verify_published_runtime(journal, expected):
+    """The backend owns the create-only identity; consumers verify its original."""
+    published = json.loads((journal.directory / "runtime_identity.json").read_text())
+    if published != expected:
+        raise ValueError("published model runtime identity differs from live backend")
+    return published
+
+
 def rank_and_check(views, strategy, feature, score, oracle, register_decision):
     """Rank using public views; acquire feedback only by a new oracle call."""
     keys = {"schema", "context", "specification", "source"}
@@ -97,7 +105,7 @@ def run_worker(args):
             from .software_pair_protocol import raw_score
             bundle = validate_bundle(read_pinned(args.checkpoint, protocol["checkpoint_sha256"]))
             backend = SoftwareBackend(journal, args.assets, args.assets_sha, device="cpu")
-            journal.write("runtime_identity.json", backend.runtime_identity)
+            verify_published_runtime(journal, backend.runtime_identity)
             if backend.encoder_identity() != bundle["encoder_identity"]:
                 raise ValueError("all eight original encoder basis fields must match")
             result["model_load_cost"] = dict(wall_ns=time.perf_counter_ns()-load_start,

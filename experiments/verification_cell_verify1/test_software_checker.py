@@ -7,9 +7,9 @@ import sys
 import tempfile
 import unittest
 
-from .model_protocol import canonical, digest, file_sha
+from .model_protocol import Journal, canonical, digest, file_sha
 from .software_checker_audit import audit_worker
-from .software_checker_worker import rank_and_check
+from .software_checker_worker import rank_and_check, verify_published_runtime
 from .software_pair_protocol import pair_cases
 
 
@@ -19,6 +19,21 @@ def views():
 
 
 class CheckerBoundaryTests(unittest.TestCase):
+    def test_backend_published_identity_is_consumed_without_a_second_write(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            journal = Journal(Path(temporary)/"run", {"schema": "unit-runtime-owner"})
+            actual = {"backend": "unit fixture only", "device": "cpu"}
+            journal.write("runtime_identity.json", actual)
+            path = journal.directory/"runtime_identity.json"
+            before = path.read_bytes(), path.stat().st_mtime_ns
+            self.assertEqual(verify_published_runtime(journal, actual), actual)
+            self.assertEqual((path.read_bytes(), path.stat().st_mtime_ns), before)
+            with self.assertRaisesRegex(ValueError, "differs from live"):
+                verify_published_runtime(journal, {**actual, "device": "cuda"})
+            self.assertEqual((path.read_bytes(), path.stat().st_mtime_ns), before)
+            with self.assertRaises(FileExistsError):
+                journal.write("runtime_identity.json", actual)
+
     def simulate(self, strategy, risks, outcomes):
         public, events = views(), []
         def feature(view):

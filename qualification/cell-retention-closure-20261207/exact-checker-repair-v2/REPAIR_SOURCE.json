@@ -1,0 +1,360 @@
+{
+  "actual_new_model_run": "pending distinct source capsule and provider request; old partial timing will not be spliced into it",
+  "changed_scientific_protocol": false,
+  "changed_source_files": [
+    {
+      "after": "b3b0b9879007fb8b2d6b176810ced48594d0b230e96ec03473a57de126b525e3",
+      "before": "6f3639fb2bc1464551390bc4e72fbaa86245e7a26c07df30123ca3b747368a3d",
+      "path": "experiments/verification_cell_verify1/software_checker_worker.py"
+    },
+    {
+      "after": "e8369eb8b8eeea98d7a0747fe59b0b39e9fc975657b8138fe73e4019790ca44a",
+      "before": "4242e031e7190bd4ead43470f8fe531ae5506cbe4ba4a128191e4aa7fa797e94",
+      "path": "experiments/verification_cell_verify1/test_software_checker.py"
+    }
+  ],
+  "checkpoint_sha256": "fb3c274b5483d8a39db53cae2a701a1aef97390eeffb26c03a0700a5ef8f9747",
+  "gate": {
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "experiments.verification_cell_verify1.test_software_checker"
+    ],
+    "elapsed_seconds_reported": 0.525,
+    "passed": 5,
+    "returncode": 0,
+    "run": 5
+  },
+  "new_fits": 0,
+  "original_attempt": "hc-7539505def37d4c52afc2428006c5267f6ef4068",
+  "original_forward_count": 0,
+  "original_program_execution_count": 19,
+  "original_status": "FAILED",
+  "protocol_sha256": "1304792362682d42f83b1dabd534d549d0d70b55af1ededf7048a48acf465c10",
+  "repair": "Backend constructor remains sole create-only owner of runtime_identity.json. Worker reads and verifies the published record against the live backend before exact encoder identity validation.",
+  "schema": "hepta.checker-original-failure-repair.v1",
+  "unchanged_original_source_files": [
+    {
+      "after": "34501e640bd290f92ece01aa58b12eb587ec88589f3c6bd62ebb000704c92913",
+      "before": "34501e640bd290f92ece01aa58b12eb587ec88589f3c6bd62ebb000704c92913",
+      "path": "experiments/verification_cell_verify1/__init__.py"
+    },
+    {
+      "after": "bc5aa7485f8dfa8c91c1a93d18dd9c25bc1526767cb8bab85493c3245fd426a7",
+      "before": "bc5aa7485f8dfa8c91c1a93d18dd9c25bc1526767cb8bab85493c3245fd426a7",
+      "path": "experiments/verification_cell_verify1/calibration.py"
+    },
+    {
+      "after": "60a38923c46e3df3ad4ec357cbe0287062986e84aa8123267b5ef2954062730d",
+      "before": "60a38923c46e3df3ad4ec357cbe0287062986e84aa8123267b5ef2954062730d",
+      "path": "experiments/verification_cell_verify1/contracts.py"
+    },
+    {
+      "after": "6532a9e8ce98c9a3dd9a0a9014556dd395463cf966b73ef1cc6b6b798b8dc6ba",
+      "before": "6532a9e8ce98c9a3dd9a0a9014556dd395463cf966b73ef1cc6b6b798b8dc6ba",
+      "path": "experiments/verification_cell_verify1/experiment.py"
+    },
+    {
+      "after": "8c4c677538bad6459ce7330c81a3491015a896b3fa959c6375c23389a01ba69c",
+      "before": "8c4c677538bad6459ce7330c81a3491015a896b3fa959c6375c23389a01ba69c",
+      "path": "experiments/verification_cell_verify1/kernel_payload.py"
+    },
+    {
+      "after": "55d278cd748fbff65456a75a0cf2d5841f9e6f48adfec07b3d736f6b636db4b0",
+      "before": "55d278cd748fbff65456a75a0cf2d5841f9e6f48adfec07b3d736f6b636db4b0",
+      "path": "experiments/verification_cell_verify1/masked_credit.py"
+    },
+    {
+      "after": "3e0a9a996ad62a0feae24a9905c7885352917b195146564b04ac6b15771b302d",
+      "before": "3e0a9a996ad62a0feae24a9905c7885352917b195146564b04ac6b15771b302d",
+      "path": "experiments/verification_cell_verify1/metrics.py"
+    },
+    {
+      "after": "a245eb86f080968fe8a8a5edc117ec3479be85f3eabc70a985723f4d362588df",
+      "before": "a245eb86f080968fe8a8a5edc117ec3479be85f3eabc70a985723f4d362588df",
+      "path": "experiments/verification_cell_verify1/model_audit.py"
+    },
+    {
+      "after": "8b4e805d6a1191f9a1c078f1f9d0cf1d57761d87bb48897c39bf6791bfb8de85",
+      "before": "8b4e805d6a1191f9a1c078f1f9d0cf1d57761d87bb48897c39bf6791bfb8de85",
+      "path": "experiments/verification_cell_verify1/model_backend.py"
+    },
+    {
+      "after": "ee3f872a5d32c7723204f3bee1073b20b7d7e59e6f7775546be637be47c091bf",
+      "before": "ee3f872a5d32c7723204f3bee1073b20b7d7e59e6f7775546be637be47c091bf",
+      "path": "experiments/verification_cell_verify1/model_heads.py"
+    },
+    {
+      "after": "7f14595ace200997498e20b020ce36e00d8c5c06585b9acfff85e8673d0a8e21",
+      "before": "7f14595ace200997498e20b020ce36e00d8c5c06585b9acfff85e8673d0a8e21",
+      "path": "experiments/verification_cell_verify1/model_policy.py"
+    },
+    {
+      "after": "77a71160cbdd931200a2aa9d7c64ce69ec691c6c0ac235f1e25fa9e882baabcd",
+      "before": "77a71160cbdd931200a2aa9d7c64ce69ec691c6c0ac235f1e25fa9e882baabcd",
+      "path": "experiments/verification_cell_verify1/model_protocol.py"
+    },
+    {
+      "after": "a221c80c533331ec830f874e9931fecc49db4cb6f6f925abb68e9c4250ae038d",
+      "before": "a221c80c533331ec830f874e9931fecc49db4cb6f6f925abb68e9c4250ae038d",
+      "path": "experiments/verification_cell_verify1/model_runner.py"
+    },
+    {
+      "after": "9731dd77f9d318fac7d1b44f571bd85bf3e33bf6240f898af9757a8001afe386",
+      "before": "9731dd77f9d318fac7d1b44f571bd85bf3e33bf6240f898af9757a8001afe386",
+      "path": "experiments/verification_cell_verify1/model_summary.py"
+    },
+    {
+      "after": "57d76fcca36f3720cfbcb80e3e1dd1a81a7133b6f4bfae1193461dec5d1f321c",
+      "before": "57d76fcca36f3720cfbcb80e3e1dd1a81a7133b6f4bfae1193461dec5d1f321c",
+      "path": "experiments/verification_cell_verify1/package_software_checker.py"
+    },
+    {
+      "after": "69b992f81eebb1b3abb5b233eb4472683e5db2dc81676a28c15640682a0f2981",
+      "before": "69b992f81eebb1b3abb5b233eb4472683e5db2dc81676a28c15640682a0f2981",
+      "path": "experiments/verification_cell_verify1/package_software_cloud.py"
+    },
+    {
+      "after": "08a5e49404e90129b143c8781b7d6b031f06334ca38aacb50d326cef57f17e38",
+      "before": "08a5e49404e90129b143c8781b7d6b031f06334ca38aacb50d326cef57f17e38",
+      "path": "experiments/verification_cell_verify1/package_software_pair.py"
+    },
+    {
+      "after": "c00cb10fb34436a5c90c4220d809245c764c3c7f3861bdc9e216db7e3ca3c424",
+      "before": "c00cb10fb34436a5c90c4220d809245c764c3c7f3861bdc9e216db7e3ca3c424",
+      "path": "experiments/verification_cell_verify1/prepare_models.py"
+    },
+    {
+      "after": "af8b6cf4ed31cb6024c536771f056c5a3481902e011990ab70d43b8e961079a4",
+      "before": "af8b6cf4ed31cb6024c536771f056c5a3481902e011990ab70d43b8e961079a4",
+      "path": "experiments/verification_cell_verify1/runtime.py"
+    },
+    {
+      "after": "ccef27b0f3cf216ecbaa467276c9da85b12e8745666c8bd4d9b0100720e85e96",
+      "before": "ccef27b0f3cf216ecbaa467276c9da85b12e8745666c8bd4d9b0100720e85e96",
+      "path": "experiments/verification_cell_verify1/software_action.py"
+    },
+    {
+      "after": "ae0e54da09e2f34794a8867711261472311b3b9c0271f2e928085d61aa1407c7",
+      "before": "ae0e54da09e2f34794a8867711261472311b3b9c0271f2e928085d61aa1407c7",
+      "path": "experiments/verification_cell_verify1/software_audit.py"
+    },
+    {
+      "after": "7baaa6ba1e18d4b3e674dccf38afc234ec6585280b83f141f6e4824dc2bb22d7",
+      "before": "7baaa6ba1e18d4b3e674dccf38afc234ec6585280b83f141f6e4824dc2bb22d7",
+      "path": "experiments/verification_cell_verify1/software_backend.py"
+    },
+    {
+      "after": "c98dc5d20b857a9989aedaba391c91e0cefd2e5c4939ab8b8286bcb9f3ebc33c",
+      "before": "c98dc5d20b857a9989aedaba391c91e0cefd2e5c4939ab8b8286bcb9f3ebc33c",
+      "path": "experiments/verification_cell_verify1/software_checker_audit.py"
+    },
+    {
+      "after": "5ae2d3e26f5e4cf350edcb22a3184cea3d4555bc6d2b1f3d4d9f38b722fb7776",
+      "before": "5ae2d3e26f5e4cf350edcb22a3184cea3d4555bc6d2b1f3d4d9f38b722fb7776",
+      "path": "experiments/verification_cell_verify1/software_checker_cloud.py"
+    },
+    {
+      "after": "43dfbe247b7833a7c30bdff484c201c542603f2a371bc1e262c84e5cf33e403f",
+      "before": "43dfbe247b7833a7c30bdff484c201c542603f2a371bc1e262c84e5cf33e403f",
+      "path": "experiments/verification_cell_verify1/software_checker_compare.py"
+    },
+    {
+      "after": "05d7bddfb1f251d687d2ed4f8a4f3bcd501b62f705ecf738e3ed5f3eef523f17",
+      "before": "05d7bddfb1f251d687d2ed4f8a4f3bcd501b62f705ecf738e3ed5f3eef523f17",
+      "path": "experiments/verification_cell_verify1/software_cloud.py"
+    },
+    {
+      "after": "b80ea0a03569bf7783f64b673ef0ba247bd8a92cd5e9682cf4451c2d911a75b0",
+      "before": "b80ea0a03569bf7783f64b673ef0ba247bd8a92cd5e9682cf4451c2d911a75b0",
+      "path": "experiments/verification_cell_verify1/software_membership.py"
+    },
+    {
+      "after": "6fcd1cbad256f90a24d83b78f2bba8a4e944c41683804a7f648a84ba5c54f082",
+      "before": "6fcd1cbad256f90a24d83b78f2bba8a4e944c41683804a7f648a84ba5c54f082",
+      "path": "experiments/verification_cell_verify1/software_pair_audit.py"
+    },
+    {
+      "after": "76b9a442ae6ca8384b663ff129ec6620f0d726ea499f66b645cf753b53cd7959",
+      "before": "76b9a442ae6ca8384b663ff129ec6620f0d726ea499f66b645cf753b53cd7959",
+      "path": "experiments/verification_cell_verify1/software_pair_cloud.py"
+    },
+    {
+      "after": "bda2eb4a75d667fa006ea004472812e5885d71c3265384192e1cee4c8ec48dc6",
+      "before": "bda2eb4a75d667fa006ea004472812e5885d71c3265384192e1cee4c8ec48dc6",
+      "path": "experiments/verification_cell_verify1/software_pair_evaluate.py"
+    },
+    {
+      "after": "2678478afc3569340506f3deb002490af551949b0ad41eb6b72eb2f5b56d6315",
+      "before": "2678478afc3569340506f3deb002490af551949b0ad41eb6b72eb2f5b56d6315",
+      "path": "experiments/verification_cell_verify1/software_pair_portability.py"
+    },
+    {
+      "after": "5470689d923f28879072bbf55afee7fc1d7699a855dfeb936b4bc4d255f35614",
+      "before": "5470689d923f28879072bbf55afee7fc1d7699a855dfeb936b4bc4d255f35614",
+      "path": "experiments/verification_cell_verify1/software_pair_protocol.py"
+    },
+    {
+      "after": "a198ebdb5af8b6ca04c7d575c612d978d3956d4dd6ffc07b5cb565e3feacb619",
+      "before": "a198ebdb5af8b6ca04c7d575c612d978d3956d4dd6ffc07b5cb565e3feacb619",
+      "path": "experiments/verification_cell_verify1/software_portability.py"
+    },
+    {
+      "after": "0c5c28067bb6a9e2e6e5e19757af9f4d5f22b46cc943ca9f82641230501f21a6",
+      "before": "0c5c28067bb6a9e2e6e5e19757af9f4d5f22b46cc943ca9f82641230501f21a6",
+      "path": "experiments/verification_cell_verify1/software_qualification.py"
+    },
+    {
+      "after": "8f2c8c83f555cc57294f4063cdd816e872e38785737b47492b5bfc2994cd41b3",
+      "before": "8f2c8c83f555cc57294f4063cdd816e872e38785737b47492b5bfc2994cd41b3",
+      "path": "experiments/verification_cell_verify1/software_readiness.py"
+    },
+    {
+      "after": "dd61cad38a744c7957a1370c6529beabff937b07eff3e6ee9e4deca066fc05cc",
+      "before": "dd61cad38a744c7957a1370c6529beabff937b07eff3e6ee9e4deca066fc05cc",
+      "path": "experiments/verification_cell_verify1/software_readouts.py"
+    },
+    {
+      "after": "82333b1657984ab63a3001fae086315beff55bb3863ec068dc5cd2c6831dcea0",
+      "before": "82333b1657984ab63a3001fae086315beff55bb3863ec068dc5cd2c6831dcea0",
+      "path": "experiments/verification_cell_verify1/software_runner.py"
+    },
+    {
+      "after": "3f231bbbe885bad522c525ce508578d19d503ee74c01b788bcefbbab1cdf051e",
+      "before": "3f231bbbe885bad522c525ce508578d19d503ee74c01b788bcefbbab1cdf051e",
+      "path": "experiments/verification_cell_verify1/software_service.py"
+    },
+    {
+      "after": "e57614bf502ee91aa43e4fd66cc58b2059d56d83955337643600bad32cae88ad",
+      "before": "e57614bf502ee91aa43e4fd66cc58b2059d56d83955337643600bad32cae88ad",
+      "path": "experiments/verification_cell_verify1/software_tasks.py"
+    },
+    {
+      "after": "5f16ea1700772c02b2cb172e509d9b63e91323f55b48318fa9016d6c1a1dc004",
+      "before": "5f16ea1700772c02b2cb172e509d9b63e91323f55b48318fa9016d6c1a1dc004",
+      "path": "experiments/verification_cell_verify1/software_verifier_controls.py"
+    },
+    {
+      "after": "d749463fd05ef9c5715da23b46b110fc0292e8dcbd0c7d95a34f006ff4f99fe4",
+      "before": "d749463fd05ef9c5715da23b46b110fc0292e8dcbd0c7d95a34f006ff4f99fe4",
+      "path": "experiments/verification_cell_verify1/test_calibration.py"
+    },
+    {
+      "after": "23c9cfa1dfa02694396dcfd28dfdd3891af1a2628d4b8bb0b9bd5420777384ec",
+      "before": "23c9cfa1dfa02694396dcfd28dfdd3891af1a2628d4b8bb0b9bd5420777384ec",
+      "path": "experiments/verification_cell_verify1/test_contracts.py"
+    },
+    {
+      "after": "6bb21b2f64a2090e4ff6f118d6e447f239987bd3b332f17fac2676c72b95420c",
+      "before": "6bb21b2f64a2090e4ff6f118d6e447f239987bd3b332f17fac2676c72b95420c",
+      "path": "experiments/verification_cell_verify1/test_experiment.py"
+    },
+    {
+      "after": "2ec00364960773657c332e38d8d81434483f44da1f02149f80c1bed43794b609",
+      "before": "2ec00364960773657c332e38d8d81434483f44da1f02149f80c1bed43794b609",
+      "path": "experiments/verification_cell_verify1/test_kernel_payload.py"
+    },
+    {
+      "after": "65d03265bf80ee3ae495933e55128de68c836ea9d06dc03c0015612109a700a8",
+      "before": "65d03265bf80ee3ae495933e55128de68c836ea9d06dc03c0015612109a700a8",
+      "path": "experiments/verification_cell_verify1/test_masked_credit.py"
+    },
+    {
+      "after": "292702a4abb7f0a090a957b95bc5d198ed1477cc27ea256cd5bac0e03d21c39a",
+      "before": "292702a4abb7f0a090a957b95bc5d198ed1477cc27ea256cd5bac0e03d21c39a",
+      "path": "experiments/verification_cell_verify1/test_metrics.py"
+    },
+    {
+      "after": "060d8e4b1e3a0cf959edc37b0d38c168abec635a021b85db8c280923eb332f52",
+      "before": "060d8e4b1e3a0cf959edc37b0d38c168abec635a021b85db8c280923eb332f52",
+      "path": "experiments/verification_cell_verify1/test_model_audit.py"
+    },
+    {
+      "after": "f1bfe598bc420ba9ca5c5f8a87299ab395466f56d01c702200ad99ca93c3458a",
+      "before": "f1bfe598bc420ba9ca5c5f8a87299ab395466f56d01c702200ad99ca93c3458a",
+      "path": "experiments/verification_cell_verify1/test_model_backend.py"
+    },
+    {
+      "after": "c0e92b3bab6cf65ef198dd20683453997f84c096231818837d4d217d4f292bf2",
+      "before": "c0e92b3bab6cf65ef198dd20683453997f84c096231818837d4d217d4f292bf2",
+      "path": "experiments/verification_cell_verify1/test_model_heads.py"
+    },
+    {
+      "after": "be685843857b272206f247502037bd3d07b809b4a59af1bd140fd81ccecb5c37",
+      "before": "be685843857b272206f247502037bd3d07b809b4a59af1bd140fd81ccecb5c37",
+      "path": "experiments/verification_cell_verify1/test_model_policy.py"
+    },
+    {
+      "after": "4b6189082f0894cc9ea55a6507df3f3d6ac1c08781aa240fcebf39da833f6fc6",
+      "before": "4b6189082f0894cc9ea55a6507df3f3d6ac1c08781aa240fcebf39da833f6fc6",
+      "path": "experiments/verification_cell_verify1/test_model_protocol.py"
+    },
+    {
+      "after": "26ba3dca8e882f277429b2238a97e4d58dc23b4040fcbb102c07e5e2e8d21ff6",
+      "before": "26ba3dca8e882f277429b2238a97e4d58dc23b4040fcbb102c07e5e2e8d21ff6",
+      "path": "experiments/verification_cell_verify1/test_model_runner.py"
+    },
+    {
+      "after": "2fe27763af78bcd33f3e2ff7be1aaf6c5f23d8de8f29b65f3b66a7fe8fe86de4",
+      "before": "2fe27763af78bcd33f3e2ff7be1aaf6c5f23d8de8f29b65f3b66a7fe8fe86de4",
+      "path": "experiments/verification_cell_verify1/test_runtime.py"
+    },
+    {
+      "after": "758fc151c68415a117c66e4c94371c23ba2c57a3d0103f97223cc4c91ba65292",
+      "before": "758fc151c68415a117c66e4c94371c23ba2c57a3d0103f97223cc4c91ba65292",
+      "path": "experiments/verification_cell_verify1/test_software_action.py"
+    },
+    {
+      "after": "f598b5f6cf9b034c360c3f673195d998e9bc2cd8bf838d054632a93c3922c280",
+      "before": "f598b5f6cf9b034c360c3f673195d998e9bc2cd8bf838d054632a93c3922c280",
+      "path": "experiments/verification_cell_verify1/test_software_audit.py"
+    },
+    {
+      "after": "24e308a727df1faa1e51d63d632496a668545628f3f04cf579db2f1564befe4a",
+      "before": "24e308a727df1faa1e51d63d632496a668545628f3f04cf579db2f1564befe4a",
+      "path": "experiments/verification_cell_verify1/test_software_backend.py"
+    },
+    {
+      "after": "5f59a9d2e9c14bc2160aaaee46e9621c83ca878ac0c9efdaf8f37d826e558a34",
+      "before": "5f59a9d2e9c14bc2160aaaee46e9621c83ca878ac0c9efdaf8f37d826e558a34",
+      "path": "experiments/verification_cell_verify1/test_software_pair.py"
+    },
+    {
+      "after": "345b64b553ffbd6900c303e70370a068c6784b662a8ac5275ffaad708305912d",
+      "before": "345b64b553ffbd6900c303e70370a068c6784b662a8ac5275ffaad708305912d",
+      "path": "experiments/verification_cell_verify1/test_software_readiness.py"
+    },
+    {
+      "after": "39d25b94a80f1fa165f95f4e6b91204e505454b229fe6dd3ce971ac7e574953e",
+      "before": "39d25b94a80f1fa165f95f4e6b91204e505454b229fe6dd3ce971ac7e574953e",
+      "path": "experiments/verification_cell_verify1/test_software_readouts.py"
+    },
+    {
+      "after": "77126c7d70bf6c301650332e80406663301dddf20a4e8c754805043598f31a8e",
+      "before": "77126c7d70bf6c301650332e80406663301dddf20a4e8c754805043598f31a8e",
+      "path": "experiments/verification_cell_verify1/test_software_runner.py"
+    },
+    {
+      "after": "28b024fafa904f7c89c968862129b28455b0dd9eb553e25f360b4689a27b115d",
+      "before": "28b024fafa904f7c89c968862129b28455b0dd9eb553e25f360b4689a27b115d",
+      "path": "experiments/verification_cell_verify1/test_software_service.py"
+    },
+    {
+      "after": "5c58d10013c66e5d58ea126300f459f26014965e893dbf210651c5bd531db133",
+      "before": "5c58d10013c66e5d58ea126300f459f26014965e893dbf210651c5bd531db133",
+      "path": "experiments/verification_cell_verify1/test_software_tasks.py"
+    },
+    {
+      "after": "f52836b91dda63c530abc9c721cc07796e693f2ff966fe383dd60ddb1f15d6ec",
+      "before": "f52836b91dda63c530abc9c721cc07796e693f2ff966fe383dd60ddb1f15d6ec",
+      "path": "experiments/verification_cell_verify1/test_torch_backend.py"
+    },
+    {
+      "after": "e839b13e7ef9be6bb4e7d71d72f685bc6d9d52f96a3812247ae339ce0223f741",
+      "before": "e839b13e7ef9be6bb4e7d71d72f685bc6d9d52f96a3812247ae339ce0223f741",
+      "path": "experiments/verification_cell_verify1/torch_backend.py"
+    }
+  ]
+}
