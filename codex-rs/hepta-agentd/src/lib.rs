@@ -412,3 +412,28 @@ pub use cognitive_current_cut_host::cell_head_parent_use_binding_v1;
 pub use cognitive_current_cut_host::host_memory_recovery_binding_v1;
 #[cfg(unix)]
 pub use cognitive_current_cut_host::with_current_cell_head_replay_pair_v1;
+
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentPreparationEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentPreparationLeaseV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentPreparationOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentPreparationRequestV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentReauthorizationPreviewV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::cell_head_parent_preparation_binding_v1;
+
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadDerivedReplayPairOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadParentReplayEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadPreparationReplayEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::with_current_cell_head_parent_replay_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::with_current_cell_head_preparation_replay_v1;
+
