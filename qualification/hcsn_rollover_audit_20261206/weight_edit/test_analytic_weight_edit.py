@@ -109,6 +109,16 @@ class AnalyticWeightEditTests(unittest.TestCase):
         actual = np.exp(-discount_hit_rate(mu, sigma, r) * x)
         np.testing.assert_allclose(actual, p, rtol=2e-12, atol=1e-15)
 
+    def test_rls_overflow_rejects_without_partial_commit(self):
+        rls = FrozenFeatureRLS.initialize(2, 1, 1.0, 'fixed-v1')
+        rls.update([[1.0], [2.0]], [[3.0]], 'fixed-v1')
+        before = (rls.weight.copy(), rls.inverse_gram.copy(), rls.observations)
+        with self.assertRaises(InfeasibleEdit):
+            rls.update([[1e200], [1e200]], [[1.0]], 'fixed-v1')
+        np.testing.assert_array_equal(rls.weight, before[0])
+        np.testing.assert_array_equal(rls.inverse_gram, before[1])
+        self.assertEqual(rls.observations, before[2])
+
     def test_rollback_exact_bytes_and_stale_candidate_rejection(self):
         source = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.float32)
         keys = np.eye(3)[:, :1]

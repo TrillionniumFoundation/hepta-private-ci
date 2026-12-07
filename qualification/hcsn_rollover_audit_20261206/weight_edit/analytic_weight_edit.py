@@ -124,11 +124,19 @@ class FrozenFeatureRLS:
         x, y = _matrix(features, "features"), _matrix(targets, "targets")
         if x.shape[0] != self.weight.shape[1] or y.shape != (self.weight.shape[0], x.shape[1]):
             raise ValueError("inconsistent batch dimensions")
-        px = self.inverse_gram @ x
-        gain = np.linalg.solve(np.eye(x.shape[1]) + x.T @ px, px.T).T
-        self.weight += (y - self.weight @ x) @ gain.T
-        self.inverse_gram -= gain @ px.T
-        self.inverse_gram = (self.inverse_gram + self.inverse_gram.T) / 2
+        try:
+            with np.errstate(over="raise", invalid="raise", divide="raise"):
+                px = self.inverse_gram @ x
+                gain = np.linalg.solve(np.eye(x.shape[1]) + x.T @ px, px.T).T
+                candidate_weight = self.weight + (y - self.weight @ x) @ gain.T
+                candidate_inverse = self.inverse_gram - gain @ px.T
+                candidate_inverse = (candidate_inverse + candidate_inverse.T) / 2
+        except (FloatingPointError, np.linalg.LinAlgError) as error:
+            raise InfeasibleEdit("RLS update failed; sufficient statistics unchanged") from error
+        if not np.isfinite(candidate_weight).all() or not np.isfinite(candidate_inverse).all():
+            raise InfeasibleEdit("non-finite RLS candidate; sufficient statistics unchanged")
+        self.weight = candidate_weight
+        self.inverse_gram = candidate_inverse
         self.observations += x.shape[1]
 
 
