@@ -49,7 +49,11 @@ def fit_proposal(model, training, schedule, geometry, allowance, protocol):
         from .software_joint_training import fit_joint_budget
 
         return fit_joint_budget(
-            model, training, schedule, budget, geometry=geometry,
+            model,
+            training,
+            schedule,
+            budget,
+            geometry=geometry,
             initial_rate=protocol["initial_learning_rate"],
             max_backtracks=protocol["max_backtracks"],
             max_updates=protocol["max_accepted_updates_per_proposal"],
@@ -279,7 +283,8 @@ def run(train_path, development_path, protocol_path, output):
     raw = Path(protocol_path).read_bytes()
     protocol = json.loads(raw, object_pairs_hook=unique_object)
     if (
-        protocol["schema"] not in (
+        protocol["schema"]
+        not in (
             "hepta.software-retention-development-protocol.v1",
             "hepta.software-retention-development-protocol.v2",
         )
@@ -353,7 +358,9 @@ def run(train_path, development_path, protocol_path, output):
     if protocol["schema"] == "hepta.software-retention-development-protocol.v2":
         from .software_ridge_run import run_ridge_reference
 
-        ridge = run_ridge_reference(train, development, protocol, root / "ordinary_dual_ridge", plan)
+        ridge = run_ridge_reference(
+            train, development, protocol, root / "ordinary_dual_ridge", plan
+        )
     result = dict(
         schema="hepta.real-software-retention-development.v1",
         status="completed_development_only",
