@@ -18,6 +18,7 @@ pub(super) struct SemanticSourceExpectationV1<'a> {
     pub checkpoint: Digest32,
     pub base: Digest32,
     pub width: usize,
+    pub implementation_manifest: &'a [u8],
 }
 
 pub(super) struct SemanticProcessSourceV1<'a> {
@@ -118,6 +119,8 @@ impl SemanticActivationV1 {
 pub struct SoftwarePredictionObservationV1 {
     request: SoftwareInferenceRequestV1,
     encoder: SemanticEncoderIdentityV1,
+    checkpoint_digest: Digest32,
+    implementation_digest: Digest32,
     activations: [SemanticActivationV1; 2],
     cost: SemanticInferenceCostV1,
     source: Vec<u8>,
@@ -133,6 +136,12 @@ impl SoftwarePredictionObservationV1 {
     }
     pub fn encoder(&self) -> &SemanticEncoderIdentityV1 {
         &self.encoder
+    }
+    pub fn checkpoint_digest(&self) -> Digest32 {
+        self.checkpoint_digest
+    }
+    pub fn implementation_digest(&self) -> Digest32 {
+        self.implementation_digest
     }
     pub fn activations(&self) -> &[SemanticActivationV1; 2] {
         &self.activations
@@ -319,12 +328,13 @@ impl SoftwarePredictionObservationV1 {
                 estimated_success: candidate.estimated_success,
             });
         }
-        let mut source = b"hepta.agentd.complete-live-semantic-source.v1".to_vec();
+        let mut source = b"hepta.agentd.complete-live-semantic-source.v2".to_vec();
         for bytes in [
             &request_bytes[..],
             response_bytes,
             source_prefix,
             plan_bytes,
+            expected.implementation_manifest,
             &process_elapsed_nanos.to_le_bytes(),
         ] {
             source.extend_from_slice(&(bytes.len() as u64).to_le_bytes());
@@ -334,6 +344,8 @@ impl SoftwarePredictionObservationV1 {
         Ok(Self {
             request,
             encoder: response.encoder_identity,
+            checkpoint_digest: expected.checkpoint,
+            implementation_digest: Digest32::of_bytes(expected.implementation_manifest),
             activations: activations
                 .try_into()
                 .map_err(|_| "two measured activations required")?,

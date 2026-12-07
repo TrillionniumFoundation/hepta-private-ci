@@ -130,7 +130,8 @@ impl SoftwarePredictionProcessV1 {
         }
         let mut sources = BTreeMap::new();
         for (relative, digest) in &self.config.source_pins {
-            if relative.is_absolute()
+            if relative.to_str().is_none()
+                || relative.is_absolute()
                 || relative
                     .components()
                     .any(|part| !matches!(part, std::path::Component::Normal(_)))
@@ -359,6 +360,20 @@ impl SoftwarePredictionProcessV1 {
                 checkpoint: self.config.checkpoint_digest,
                 base: self.base_digest,
                 width: self.feature_width,
+                implementation_manifest: &public_canonical_bytes(&serde_json::to_value(
+                    self.config
+                        .source_pins
+                        .iter()
+                        .map(|(path, digest)| {
+                            (
+                                path.to_str()
+                                    .expect("source paths validated at construction")
+                                    .to_owned(),
+                                digest.to_string(),
+                            )
+                        })
+                        .collect::<BTreeMap<_, _>>(),
+                )?)?,
             },
             SemanticProcessSourceV1 {
                 response: &response,
