@@ -1,0 +1,1388 @@
+{
+  "schema": "hepta.research.hcsn-message-budget-result.v1",
+  "status": "complete",
+  "profile": "hepta.hcsn.message-error-budget.finite40.v1",
+  "protocol_sha256": "58659f480e3ac2861e82084bbc93750a956f0bca3a9e10eb216d476d0b8e7b39",
+  "source_sha256": "66b336463270beab1d61d0bf1046e3ab16f6745b6489fb646ff19b64ebecbde8",
+  "source_dependencies": {
+    "closedloop-certificate-v1/certificate.py": "a63b5373dc4c47ea013e559b3270920d2ff5d855d101ede0701aeef9a6c92b27",
+    "closedloop-certificate-v1/intervals.py": "3c611b542e92fc73fcfd6cb9d307bf6aa32107b76f5b56accdb2a828e4d012bf",
+    "inputs/TABLES.json": "536c3e2b41e06e343e5eb0afd28a5dda042bee7aa08afc9686e230d076fb1c79",
+    "native-attempt01/native_frames.jsonl": "ae97efda5ef180e907ea7d376d7b15331f8bdba3ebb5e12c1fce1f5e54d34b0c",
+    "closedloop-capture01/CAPTURE_RESULT.json": "747740bda2a0640c96d708fabb901215c79ec00091ed7eb9d6982d4a18c27fc5",
+    "closedloop-attempt01/CERTIFICATE_RESULT.json": "cb1f0daf7297af38ac2d239f4a427a110fee9a1b1015f1cb1e2d68c22460c0d9",
+    "closedloop-attempt01/NETWORK_STEPS.jsonl": "9a8fec6c71ee03575045780754164fe015b7605167812c2d2ecba0fcdd5176eb"
+  },
+  "actual_message_sha256": "a1b5835a24459a5523f7573a1d679b4ff388aa5938772051b7b7e50969bd52f9",
+  "profiles": 63,
+  "state_updates": 241920,
+  "covered_sequences_per_profile": 12,
+  "successful_both_gate_profiles": [
+    "periodic-1-b20",
+    "periodic-1-b24",
+    "periodic-1-b32",
+    "periodic-1-bexact",
+    "bounded_age-0-b20",
+    "bounded_age-0-b24",
+    "bounded_age-0-b32",
+    "bounded_age-0-bexact"
+  ],
+  "all_results": [
+    {
+      "id": "periodic-1-b8",
+      "mode": "periodic",
+      "parameter": 1,
+      "bits_per_component": 8,
+      "maximum_state_half_l1": {
+        "q256": "6209947103251746708283473368796701135249256678153700555820119898903280644985",
+        "approx": 0.05363014990190257
+      },
+      "maximum_readout_error": {
+        "q256": "639400043763810704802810017393811306467495555883816242345413824832729023948248",
+        "approx": 5.521966552079034
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 26880,
+      "semantic_payload_bits": 645120,
+      "byte_padded_payload_bytes": 80640,
+      "elapsed_ns": 1426777584
+    },
+    {
+      "id": "periodic-1-b12",
+      "mode": "periodic",
+      "parameter": 1,
+      "bits_per_component": 12,
+      "maximum_state_half_l1": {
+        "q256": "376465768952048635683386028386530898381490958107037544071663069346198432587",
+        "approx": 0.003251221835893133
+      },
+      "maximum_readout_error": {
+        "q256": "39079506155845706221884530327639834510061128423898690316578496168164061697113",
+        "approx": 0.33749720221173446
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 26880,
+      "semantic_payload_bits": 967680,
+      "byte_padded_payload_bytes": 134400,
+      "elapsed_ns": 1179014625
+    },
+    {
+      "id": "periodic-1-b16",
+      "mode": "periodic",
+      "parameter": 1,
+      "bits_per_component": 16,
+      "maximum_state_half_l1": {
+        "q256": "24668668597078803499276044384236220097755703142773028204694173377779243507",
+        "approx": 0.00021304278003413774
+      },
+      "maximum_readout_error": {
+        "q256": "2568288666784896833289865583041789238088817303350599710296457163850609538666",
+        "approx": 0.02218017382449316
+      },
+      "all_state_gates": true,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 26880,
+      "semantic_payload_bits": 1290240,
+      "byte_padded_payload_bytes": 161280,
+      "elapsed_ns": 935664916
+    },
+    {
+      "id": "periodic-1-b20",
+      "mode": "periodic",
+      "parameter": 1,
+      "bits_per_component": 20,
+      "maximum_state_half_l1": {
+        "q256": "2750374914469101986843056044946364950592485718701082078501471796403554899",
+        "approx": 2.3752701351058632e-05
+      },
+      "maximum_readout_error": {
+        "q256": "297111374796332334841998328620546178784172529056926522229051421957492739886",
+        "approx": 0.0025659039123769652
+      },
+      "all_state_gates": true,
+      "all_readout_gates": true,
+      "both_descriptive_gates": true,
+      "logical_external_edge_messages": 26880,
+      "semantic_payload_bits": 1612800,
+      "byte_padded_payload_bytes": 215040,
+      "elapsed_ns": 1007414125
+    },
+    {
+      "id": "periodic-1-b24",
+      "mode": "periodic",
+      "parameter": 1,
+      "bits_per_component": 24,
+      "maximum_state_half_l1": {
+        "q256": "1396754407719274585815211059827311827400175244637577638796402701275109033",
+        "approx": 1.2062606495134765e-05
+      },
+      "maximum_readout_error": {
+        "q256": "155178461594734907748374803437571335931061711347464960633921615519047634259",
+        "approx": 0.0013401473504523805
+      },
+      "all_state_gates": true,
+      "all_readout_gates": true,
+      "both_descriptive_gates": true,
+      "logical_external_edge_messages": 26880,
+      "semantic_payload_bits": 1935360,
+      "byte_padded_payload_bytes": 241920,
+      "elapsed_ns": 667161792
+    },
+    {
+      "id": "periodic-1-b32",
+      "mode": "periodic",
+      "parameter": 1,
+      "bits_per_component": 32,
+      "maximum_state_half_l1": {
+        "q256": "1306866353837458163004298888421828452968639354456901737857102804435396469",
+        "approx": 1.1286318110721987e-05
+      },
+      "maximum_readout_error": {
+        "q256": "145753294340893306516299127037415484130620959552012447963652295375077819831",
+        "approx": 0.0012587500173882478
+      },
+      "all_state_gates": true,
+      "all_readout_gates": true,
+      "both_descriptive_gates": true,
+      "logical_external_edge_messages": 26880,
+      "semantic_payload_bits": 2580480,
+      "byte_padded_payload_bytes": 322560,
+      "elapsed_ns": 708749125
+    },
+    {
+      "id": "periodic-1-bexact",
+      "mode": "periodic",
+      "parameter": 1,
+      "bits_per_component": "exact",
+      "maximum_state_half_l1": {
+        "q256": "1306513851863434093323185407640195240707109575076185552569453420024661141",
+        "approx": 1.1283273844258312e-05
+      },
+      "maximum_readout_error": {
+        "q256": "145716332916681981735842252837424026032747897731107495236669386706056016573",
+        "approx": 0.0012584308122987225
+      },
+      "all_state_gates": true,
+      "all_readout_gates": true,
+      "both_descriptive_gates": true,
+      "logical_external_edge_messages": 26880,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 714253167
+    },
+    {
+      "id": "periodic-2-b8",
+      "mode": "periodic",
+      "parameter": 2,
+      "bits_per_component": 8,
+      "maximum_state_half_l1": {
+        "q256": "6606766951767316887309445234882206346688907984033304840515060862816223726684",
+        "approx": 0.05705715299969008
+      },
+      "maximum_readout_error": {
+        "q256": "679856550373082804375561150367107660556427170480951675388705020074915505632375",
+        "approx": 5.871355762307
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 13440,
+      "semantic_payload_bits": 322560,
+      "byte_padded_payload_bytes": 40320,
+      "elapsed_ns": 686167250
+    },
+    {
+      "id": "periodic-2-b12",
+      "mode": "periodic",
+      "parameter": 2,
+      "bits_per_component": 12,
+      "maximum_state_half_l1": {
+        "q256": "1229097214486052191765768812042380555197163553634318806792410083000536112979",
+        "approx": 0.010614690714898616
+      },
+      "maximum_readout_error": {
+        "q256": "128637589048179391961980999981725870986158367120985975779948480583951397934198",
+        "approx": 1.1109359015410483
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 13440,
+      "semantic_payload_bits": 483840,
+      "byte_padded_payload_bytes": 67200,
+      "elapsed_ns": 671446500
+    },
+    {
+      "id": "periodic-2-b16",
+      "mode": "periodic",
+      "parameter": 2,
+      "bits_per_component": 16,
+      "maximum_state_half_l1": {
+        "q256": "903482775937535271610826635700105740573325575027163290748699642814448717780",
+        "approx": 0.007802629539621182
+      },
+      "maximum_readout_error": {
+        "q256": "95005332252433335016680640608356000947829192520074174034356285997122853579738",
+        "approx": 0.8204820629647648
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 13440,
+      "semantic_payload_bits": 645120,
+      "byte_padded_payload_bytes": 80640,
+      "elapsed_ns": 653598333
+    },
+    {
+      "id": "periodic-2-b20",
+      "mode": "periodic",
+      "parameter": 2,
+      "bits_per_component": 20,
+      "maximum_state_half_l1": {
+        "q256": "883172867755648318868516114425385818016251932071003890009957914930865367290",
+        "approx": 0.007627229749223914
+      },
+      "maximum_readout_error": {
+        "q256": "92906513410576040027627773834679022634668201953349983059958440000563546783102",
+        "approx": 0.8023563096798771
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 13440,
+      "semantic_payload_bits": 806400,
+      "byte_padded_payload_bytes": 107520,
+      "elapsed_ns": 650493292
+    },
+    {
+      "id": "periodic-2-b24",
+      "mode": "periodic",
+      "parameter": 2,
+      "bits_per_component": 24,
+      "maximum_state_half_l1": {
+        "q256": "881903658607566939813000670281539241302952661578334769891998636973349598640",
+        "approx": 0.007616268645089416
+      },
+      "maximum_readout_error": {
+        "q256": "92775349720310789310025555361164602550884775392404080317322998672956544660702",
+        "approx": 0.8012235579424383
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 13440,
+      "semantic_payload_bits": 967680,
+      "byte_padded_payload_bytes": 120960,
+      "elapsed_ns": 647031625
+    },
+    {
+      "id": "periodic-2-b32",
+      "mode": "periodic",
+      "parameter": 2,
+      "bits_per_component": 32,
+      "maximum_state_half_l1": {
+        "q256": "881819375854547281912607160795464224383463022207190393740119558639791551995",
+        "approx": 0.007615540765028051
+      },
+      "maximum_readout_error": {
+        "q256": "92766639683521564055773855518839394682502423321840391218563978273544068863200",
+        "approx": 0.8011483365966054
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 13440,
+      "semantic_payload_bits": 1290240,
+      "byte_padded_payload_bytes": 161280,
+      "elapsed_ns": 653530750
+    },
+    {
+      "id": "periodic-2-bexact",
+      "mode": "periodic",
+      "parameter": 2,
+      "bits_per_component": "exact",
+      "maximum_state_half_l1": {
+        "q256": "881819045334110717724222469149285358244811310089210156533202040547636219240",
+        "approx": 0.007615537910597849
+      },
+      "maximum_readout_error": {
+        "q256": "92766605526527299967645964572178214783311170045312836220992012796064703358737",
+        "approx": 0.8011480416110456
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 13440,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 716774208
+    },
+    {
+      "id": "periodic-4-b8",
+      "mode": "periodic",
+      "parameter": 4,
+      "bits_per_component": 8,
+      "maximum_state_half_l1": {
+        "q256": "7154895927530502197648272286038923867198742738599089075267993246979515248606",
+        "approx": 0.061790887224312224
+      },
+      "maximum_readout_error": {
+        "q256": "735669864880060194530777181808694750285359866292438514458927985779222134284169",
+        "approx": 6.353368954007755
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 6720,
+      "semantic_payload_bits": 161280,
+      "byte_padded_payload_bytes": 20160,
+      "elapsed_ns": 659438666
+    },
+    {
+      "id": "periodic-4-b12",
+      "mode": "periodic",
+      "parameter": 4,
+      "bits_per_component": 12,
+      "maximum_state_half_l1": {
+        "q256": "2516135243433553273952753770701107191870714810670425811061875187020338682592",
+        "approx": 0.02172976806970576
+      },
+      "maximum_readout_error": {
+        "q256": "263405960631420811752993471858998899247343510568696405425100184732620025347275",
+        "approx": 2.2748182744295216
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 6720,
+      "semantic_payload_bits": 241920,
+      "byte_padded_payload_bytes": 33600,
+      "elapsed_ns": 642682792
+    },
+    {
+      "id": "periodic-4-b16",
+      "mode": "periodic",
+      "parameter": 4,
+      "bits_per_component": 16,
+      "maximum_state_half_l1": {
+        "q256": "2233617456519002754709182753973985893098887693148489415875709265340997331468",
+        "approx": 0.019289896842099443
+      },
+      "maximum_readout_error": {
+        "q256": "234459503864640455990368624861775070186742040763626748309987071235313894982076",
+        "approx": 2.0248317947188523
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 6720,
+      "semantic_payload_bits": 322560,
+      "byte_padded_payload_bytes": 40320,
+      "elapsed_ns": 668336292
+    },
+    {
+      "id": "periodic-4-b20",
+      "mode": "periodic",
+      "parameter": 4,
+      "bits_per_component": 20,
+      "maximum_state_half_l1": {
+        "q256": "2215989064871561325020198233285993702145663965948466799440454906015790302349",
+        "approx": 0.01913765508047692
+      },
+      "maximum_readout_error": {
+        "q256": "232652578007420962596235824506281167114628107202438494849280198756765319608714",
+        "approx": 2.009226878449346
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 6720,
+      "semantic_payload_bits": 403200,
+      "byte_padded_payload_bytes": 53760,
+      "elapsed_ns": 662126542
+    },
+    {
+      "id": "periodic-4-b24",
+      "mode": "periodic",
+      "parameter": 4,
+      "bits_per_component": 24,
+      "maximum_state_half_l1": {
+        "q256": "2214887403556881383912117584690951946514231991199708059631297626152676687802",
+        "approx": 0.01912814094767272
+      },
+      "maximum_readout_error": {
+        "q256": "232539653842890339593633830723163676377664249344130790717185320844273087141308",
+        "approx": 2.0082516463305167
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 6720,
+      "semantic_payload_bits": 483840,
+      "byte_padded_payload_bytes": 60480,
+      "elapsed_ns": 642417666
+    },
+    {
+      "id": "periodic-4-b32",
+      "mode": "periodic",
+      "parameter": 4,
+      "bits_per_component": 32,
+      "maximum_state_half_l1": {
+        "q256": "2214814246831601567576284043589167084067528310552409001863318129618979901603",
+        "approx": 0.019127509153862264
+      },
+      "maximum_readout_error": {
+        "q256": "232532155008836959993413432145305736542814696064868842464545387580574140226289",
+        "approx": 2.008186885135665
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 6720,
+      "semantic_payload_bits": 645120,
+      "byte_padded_payload_bytes": 80640,
+      "elapsed_ns": 669646125
+    },
+    {
+      "id": "periodic-4-bexact",
+      "mode": "periodic",
+      "parameter": 4,
+      "bits_per_component": "exact",
+      "maximum_state_half_l1": {
+        "q256": "2214813959942598390168304285544184651185597173626436259733354381501276519200",
+        "approx": 0.019127506676240476
+      },
+      "maximum_readout_error": {
+        "q256": "232532125601653480153571724618834949621196030534288649836758851320166069762812",
+        "approx": 2.008186631170272
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 6720,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 651769833
+    },
+    {
+      "id": "periodic-8-b8",
+      "mode": "periodic",
+      "parameter": 8,
+      "bits_per_component": 8,
+      "maximum_state_half_l1": {
+        "q256": "7749789132671535118484538164072515826327389208360262664710272178889107592613",
+        "approx": 0.06692848521619056
+      },
+      "maximum_readout_error": {
+        "q256": "794666086015023036070057698073354760955447123915641051896976843566300300564058",
+        "approx": 6.862870263842919
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 3360,
+      "semantic_payload_bits": 80640,
+      "byte_padded_payload_bytes": 10080,
+      "elapsed_ns": 628726625
+    },
+    {
+      "id": "periodic-8-b12",
+      "mode": "periodic",
+      "parameter": 8,
+      "bits_per_component": 12,
+      "maximum_state_half_l1": {
+        "q256": "4109788959400176865990245539994107582845003677291730394216552210314285718840",
+        "approx": 0.03549283017924613
+      },
+      "maximum_readout_error": {
+        "q256": "429195945767950323763715519144643682141247829051868436283352357409565220128462",
+        "approx": 3.7066085308151933
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 3360,
+      "semantic_payload_bits": 120960,
+      "byte_padded_payload_bytes": 16800,
+      "elapsed_ns": 651872875
+    },
+    {
+      "id": "periodic-8-b16",
+      "mode": "periodic",
+      "parameter": 8,
+      "bits_per_component": 16,
+      "maximum_state_half_l1": {
+        "q256": "3886564085642979336461924561282939400120765578626824015965853329585539801833",
+        "approx": 0.03356502254378929
+      },
+      "maximum_readout_error": {
+        "q256": "406676762772931711980840035706251541122041690970771515396819929012670681790262",
+        "approx": 3.512129070747196
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 3360,
+      "semantic_payload_bits": 161280,
+      "byte_padded_payload_bytes": 20160,
+      "elapsed_ns": 672927666
+    },
+    {
+      "id": "periodic-8-b20",
+      "mode": "periodic",
+      "parameter": 8,
+      "bits_per_component": 20,
+      "maximum_state_half_l1": {
+        "q256": "3872629248139518698701299651872557281937776730118229282156027926040568702162",
+        "approx": 0.03344467893832155
+      },
+      "maximum_readout_error": {
+        "q256": "405270574399541509217564178013019098349826766044784392792828624951157770264103",
+        "approx": 3.499984990934384
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 3360,
+      "semantic_payload_bits": 201600,
+      "byte_padded_payload_bytes": 26880,
+      "elapsed_ns": 614734834
+    },
+    {
+      "id": "periodic-8-b24",
+      "mode": "periodic",
+      "parameter": 8,
+      "bits_per_component": 24,
+      "maximum_state_half_l1": {
+        "q256": "3871758386097502437076471029715487491099003829447392366826218224239134426725",
+        "approx": 0.03343715802693847
+      },
+      "maximum_readout_error": {
+        "q256": "405182692550118803735474595827027455414558326980545117935700419168144287053062",
+        "approx": 3.499226028469836
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 3360,
+      "semantic_payload_bits": 241920,
+      "byte_padded_payload_bytes": 30240,
+      "elapsed_ns": 605662875
+    },
+    {
+      "id": "periodic-8-b32",
+      "mode": "periodic",
+      "parameter": 8,
+      "bits_per_component": 32,
+      "maximum_state_half_l1": {
+        "q256": "3871700555687049965745204023236871845507357532831073095015603882802782797293",
+        "approx": 0.03343665859376619
+      },
+      "maximum_readout_error": {
+        "q256": "405176856666566832303011767116204160470414566400713430343887307093120906873177",
+        "approx": 3.4991756287958133
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 3360,
+      "semantic_payload_bits": 322560,
+      "byte_padded_payload_bytes": 40320,
+      "elapsed_ns": 647938250
+    },
+    {
+      "id": "periodic-8-bexact",
+      "mode": "periodic",
+      "parameter": 8,
+      "bits_per_component": "exact",
+      "maximum_state_half_l1": {
+        "q256": "3871700328901193311840048661544577178903178596397699754719961870151658718375",
+        "approx": 0.03343665663520531
+      },
+      "maximum_readout_error": {
+        "q256": "405176833780754009930023105643745741555540252494725317656073016291844302296603",
+        "approx": 3.4991754311500762
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": 3360,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 659141791
+    },
+    {
+      "id": "bounded_age-0-b8",
+      "mode": "bounded_age",
+      "parameter": 0,
+      "bits_per_component": 8,
+      "maximum_state_half_l1": {
+        "q256": "6209947103251746708283473368796701135249256678153700555820119898903280644985",
+        "approx": 0.05363014990190257
+      },
+      "maximum_readout_error": {
+        "q256": "639400043763810704802810017393811306467495555883816242345413824832729023948248",
+        "approx": 5.521966552079034
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 721022541
+    },
+    {
+      "id": "bounded_age-0-b12",
+      "mode": "bounded_age",
+      "parameter": 0,
+      "bits_per_component": 12,
+      "maximum_state_half_l1": {
+        "q256": "376465768952048635683386028386530898381490958107037544071663069346198432587",
+        "approx": 0.003251221835893133
+      },
+      "maximum_readout_error": {
+        "q256": "39079506155845706221884530327639834510061128423898690316578496168164061697113",
+        "approx": 0.33749720221173446
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 726615000
+    },
+    {
+      "id": "bounded_age-0-b16",
+      "mode": "bounded_age",
+      "parameter": 0,
+      "bits_per_component": 16,
+      "maximum_state_half_l1": {
+        "q256": "24668668597078803499276044384236220097755703142773028204694173377779243507",
+        "approx": 0.00021304278003413774
+      },
+      "maximum_readout_error": {
+        "q256": "2568288666784896833289865583041789238088817303350599710296457163850609538666",
+        "approx": 0.02218017382449316
+      },
+      "all_state_gates": true,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 699569583
+    },
+    {
+      "id": "bounded_age-0-b20",
+      "mode": "bounded_age",
+      "parameter": 0,
+      "bits_per_component": 20,
+      "maximum_state_half_l1": {
+        "q256": "2750374914469101986843056044946364950592485718701082078501471796403554899",
+        "approx": 2.3752701351058632e-05
+      },
+      "maximum_readout_error": {
+        "q256": "297111374796332334841998328620546178784172529056926522229051421957492739886",
+        "approx": 0.0025659039123769652
+      },
+      "all_state_gates": true,
+      "all_readout_gates": true,
+      "both_descriptive_gates": true,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 649393750
+    },
+    {
+      "id": "bounded_age-0-b24",
+      "mode": "bounded_age",
+      "parameter": 0,
+      "bits_per_component": 24,
+      "maximum_state_half_l1": {
+        "q256": "1396754407719274585815211059827311827400175244637577638796402701275109033",
+        "approx": 1.2062606495134765e-05
+      },
+      "maximum_readout_error": {
+        "q256": "155178461594734907748374803437571335931061711347464960633921615519047634259",
+        "approx": 0.0013401473504523805
+      },
+      "all_state_gates": true,
+      "all_readout_gates": true,
+      "both_descriptive_gates": true,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 652732708
+    },
+    {
+      "id": "bounded_age-0-b32",
+      "mode": "bounded_age",
+      "parameter": 0,
+      "bits_per_component": 32,
+      "maximum_state_half_l1": {
+        "q256": "1306866353837458163004298888421828452968639354456901737857102804435396469",
+        "approx": 1.1286318110721987e-05
+      },
+      "maximum_readout_error": {
+        "q256": "145753294340893306516299127037415484130620959552012447963652295375077819831",
+        "approx": 0.0012587500173882478
+      },
+      "all_state_gates": true,
+      "all_readout_gates": true,
+      "both_descriptive_gates": true,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 656467250
+    },
+    {
+      "id": "bounded_age-0-bexact",
+      "mode": "bounded_age",
+      "parameter": 0,
+      "bits_per_component": "exact",
+      "maximum_state_half_l1": {
+        "q256": "1306513851863434093323185407640195240707109575076185552569453420024661141",
+        "approx": 1.1283273844258312e-05
+      },
+      "maximum_readout_error": {
+        "q256": "145716332916681981735842252837424026032747897731107495236669386706056016573",
+        "approx": 0.0012584308122987225
+      },
+      "all_state_gates": true,
+      "all_readout_gates": true,
+      "both_descriptive_gates": true,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 666804250
+    },
+    {
+      "id": "bounded_age-1-b8",
+      "mode": "bounded_age",
+      "parameter": 1,
+      "bits_per_component": 8,
+      "maximum_state_half_l1": {
+        "q256": "7449877679174035347049182246266001900876216880212617479379362000146272303522",
+        "approx": 0.06433839935218279
+      },
+      "maximum_readout_error": {
+        "q256": "766824496374527571350644017362432753769257499712511432249417015518418677619895",
+        "approx": 6.622425602865829
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 706025209
+    },
+    {
+      "id": "bounded_age-1-b12",
+      "mode": "bounded_age",
+      "parameter": 1,
+      "bits_per_component": 12,
+      "maximum_state_half_l1": {
+        "q256": "1943432079413034325848382583797692653402547724843973758499101307261316350714",
+        "approx": 0.016783807013188656
+      },
+      "maximum_readout_error": {
+        "q256": "202815552172849428368725229695720768727174159081972196002226436977759804473353",
+        "approx": 1.751549294159279
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 710818083
+    },
+    {
+      "id": "bounded_age-1-b16",
+      "mode": "bounded_age",
+      "parameter": 1,
+      "bits_per_component": 16,
+      "maximum_state_half_l1": {
+        "q256": "1616845633458150087937516891191162475691227165949432603888234016824537141726",
+        "approx": 0.013963351418113034
+      },
+      "maximum_readout_error": {
+        "q256": "169199330120007937853476288095590940503613843033604183905984203369652745692858",
+        "approx": 1.461233934325457
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 699244792
+    },
+    {
+      "id": "bounded_age-1-b20",
+      "mode": "bounded_age",
+      "parameter": 1,
+      "bits_per_component": 20,
+      "maximum_state_half_l1": {
+        "q256": "1596527721821517950307879000385590900954593048493471027199650846650671944520",
+        "approx": 0.013787882508531564
+      },
+      "maximum_readout_error": {
+        "q256": "167107490400737484522460235145155524441466362413988341685995912360688614615105",
+        "approx": 1.443168453919596
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 709833000
+    },
+    {
+      "id": "bounded_age-1-b24",
+      "mode": "bounded_age",
+      "parameter": 1,
+      "bits_per_component": 24,
+      "maximum_state_half_l1": {
+        "q256": "1595258094637980566626976174238082916289895027225964647748597338001380770817",
+        "approx": 0.013776917794172406
+      },
+      "maximum_readout_error": {
+        "q256": "166976773478191292321633725887184242691902090840470479674768510405570843354864",
+        "approx": 1.4420395605434837
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 753205208
+    },
+    {
+      "id": "bounded_age-1-b32",
+      "mode": "bounded_age",
+      "parameter": 1,
+      "bits_per_component": 32,
+      "maximum_state_half_l1": {
+        "q256": "1595173784128143958014548514335038976809428977347872172458829734018999793839",
+        "approx": 0.013776189674398491
+      },
+      "maximum_readout_error": {
+        "q256": "166968093109876953905528413721440450362753151701047605273014551220746575187182",
+        "approx": 1.4419645954196008
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 697754333
+    },
+    {
+      "id": "bounded_age-1-bexact",
+      "mode": "bounded_age",
+      "parameter": 1,
+      "bits_per_component": "exact",
+      "maximum_state_half_l1": {
+        "q256": "1595173453498857952612459602239173706688353123945461353519980793655416205726",
+        "approx": 0.013776186819028247
+      },
+      "maximum_readout_error": {
+        "q256": "166968059069229725189007705892970243723428810491594800010805522701832693456810",
+        "approx": 1.4419643014388335
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 697716542
+    },
+    {
+      "id": "bounded_age-2-b8",
+      "mode": "bounded_age",
+      "parameter": 2,
+      "bits_per_component": 8,
+      "maximum_state_half_l1": {
+        "q256": "8439971268200302461732216884865277733608459219773080284683075669772455410453",
+        "approx": 0.07288901447233204
+      },
+      "maximum_readout_error": {
+        "q256": "868642612156427663495793128335850945085153659817392216049141248177370785715809",
+        "approx": 7.50174401272044
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 723972750
+    },
+    {
+      "id": "bounded_age-2-b12",
+      "mode": "bounded_age",
+      "parameter": 2,
+      "bits_per_component": 12,
+      "maximum_state_half_l1": {
+        "q256": "3151484542508909279688595634590891141692793545339031212741844149130151625880",
+        "approx": 0.027216751707881643
+      },
+      "maximum_readout_error": {
+        "q256": "328340269999822250156664306181134482524662785516532081966374509388995137737078",
+        "approx": 2.835601915143685
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 734098084
+    },
+    {
+      "id": "bounded_age-2-b16",
+      "mode": "bounded_age",
+      "parameter": 2,
+      "bits_per_component": 16,
+      "maximum_state_half_l1": {
+        "q256": "2839893962767555044905211066093024856914515076674021532981028135037420820481",
+        "approx": 0.024525802941055712
+      },
+      "maximum_readout_error": {
+        "q256": "296328182119052572864617030850978789225407026234078705685219248149961535831047",
+        "approx": 2.5591401284048616
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 722268750
+    },
+    {
+      "id": "bounded_age-2-b20",
+      "mode": "bounded_age",
+      "parameter": 2,
+      "bits_per_component": 20,
+      "maximum_state_half_l1": {
+        "q256": "2820493840417244600786288628967373896183054839751652596382280607389942503758",
+        "approx": 0.024358260214448976
+      },
+      "maximum_readout_error": {
+        "q256": "294335260987016586720066257128307514749478598873581938557474144032711774972397",
+        "approx": 2.541928925591589
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 724347333
+    },
+    {
+      "id": "bounded_age-2-b24",
+      "mode": "bounded_age",
+      "parameter": 2,
+      "bits_per_component": 24,
+      "maximum_state_half_l1": {
+        "q256": "2819281505972111841084212801012707518190051947282067176289552857206010335330",
+        "approx": 0.024347790289835664
+      },
+      "maximum_readout_error": {
+        "q256": "294210722777660953823392597998196398119775514167302202503095413602231361909969",
+        "approx": 2.540853392624044
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 736237792
+    },
+    {
+      "id": "bounded_age-2-b32",
+      "mode": "bounded_age",
+      "parameter": 2,
+      "bits_per_component": 32,
+      "maximum_state_half_l1": {
+        "q256": "2819200999986373214500887644572779504468411059187310415435566722004859695111",
+        "approx": 0.024347095026573132
+      },
+      "maximum_readout_error": {
+        "q256": "294202452709001299834979476403465251344361419216676686855323886407957677224671",
+        "approx": 2.5407819709171373
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 723639333
+    },
+    {
+      "id": "bounded_age-2-bexact",
+      "mode": "bounded_age",
+      "parameter": 2,
+      "bits_per_component": "exact",
+      "maximum_state_half_l1": {
+        "q256": "2819200684276771949000017920229696700502552551870305847428732125341668466213",
+        "approx": 0.0243470923000518
+      },
+      "maximum_readout_error": {
+        "q256": "294202420277370971975269643968705406098996512426414161901275427268491578798826",
+        "approx": 2.5407816908321115
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 727508000
+    },
+    {
+      "id": "bounded_age-4-b8",
+      "mode": "bounded_age",
+      "parameter": 4,
+      "bits_per_component": 8,
+      "maximum_state_half_l1": {
+        "q256": "9943952287690285742475532266313011678696281386982244221601402278955631886415",
+        "approx": 0.08587764806031031
+      },
+      "maximum_readout_error": {
+        "q256": "1023790657347716484265402331545214844796915099524635665609776524833696797529217",
+        "approx": 8.84162868198582
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 808229084
+    },
+    {
+      "id": "bounded_age-4-b12",
+      "mode": "bounded_age",
+      "parameter": 4,
+      "bits_per_component": 12,
+      "maximum_state_half_l1": {
+        "q256": "4940820270006284106659021871168977702440950140417070266318554846122382625787",
+        "approx": 0.04266975665220151
+      },
+      "maximum_readout_error": {
+        "q256": "513944326682376187134226985830850782260876777228735827728795983198338792843239",
+        "approx": 4.438509833163524
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 820224750
+    },
+    {
+      "id": "bounded_age-4-b16",
+      "mode": "bounded_age",
+      "parameter": 4,
+      "bits_per_component": 16,
+      "maximum_state_half_l1": {
+        "q256": "4646475657914781934826984865643477004458197678445142487709846406593001934672",
+        "approx": 0.040127746968895414
+      },
+      "maximum_readout_error": {
+        "q256": "483772988870124182682984064013771297025797635870259294791087735367971082367093",
+        "approx": 4.177945074284221
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 809974000
+    },
+    {
+      "id": "bounded_age-4-b20",
+      "mode": "bounded_age",
+      "parameter": 4,
+      "bits_per_component": 20,
+      "maximum_state_half_l1": {
+        "q256": "4628174323833081231074574159897090811701746481432838973973697797700775990376",
+        "approx": 0.03996969356298275
+      },
+      "maximum_readout_error": {
+        "q256": "481897557001653095607196311451158045186709852196793858386783460007258602881104",
+        "approx": 4.161748528554509
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 800694750
+    },
+    {
+      "id": "bounded_age-4-b24",
+      "mode": "bounded_age",
+      "parameter": 4,
+      "bits_per_component": 24,
+      "maximum_state_half_l1": {
+        "q256": "4627030621221221351051853742822498434178680385532567615654761255486187348844",
+        "approx": 0.039959816354449826
+      },
+      "maximum_readout_error": {
+        "q256": "481780355523726308120560870447490427689484115275351800984131504995328214879516",
+        "approx": 4.160736356836227
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 835366750
+    },
+    {
+      "id": "bounded_age-4-b32",
+      "mode": "bounded_age",
+      "parameter": 4,
+      "bits_per_component": 32,
+      "maximum_state_half_l1": {
+        "q256": "4626954672737945676121024815372864179365584351608186484424903292425625576161",
+        "approx": 0.03995916045054675
+      },
+      "maximum_readout_error": {
+        "q256": "481772572653863450141917122384568066705422529506807316540890789422016472782880",
+        "approx": 4.160669142660249
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 785646542
+    },
+    {
+      "id": "bounded_age-4-bexact",
+      "mode": "bounded_age",
+      "parameter": 4,
+      "bits_per_component": "exact",
+      "maximum_state_half_l1": {
+        "q256": "4626954374900883423521923935906820441000607390031384278763460684150325445297",
+        "approx": 0.03995915787837568
+      },
+      "maximum_readout_error": {
+        "q256": "481772542132815162143275978106385477680995436551284374695416063684516311866744",
+        "approx": 4.160668879075332
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 786749083
+    },
+    {
+      "id": "bounded_age-8-b8",
+      "mode": "bounded_age",
+      "parameter": 8,
+      "bits_per_component": 8,
+      "maximum_state_half_l1": {
+        "q256": "11981555881550886056185697658211859232069048921866265382439811314577086964152",
+        "approx": 0.10347473614535665
+      },
+      "maximum_readout_error": {
+        "q256": "1234471590479915358638872906672509578633815318599204319513431614327937628553487",
+        "approx": 10.661104731860071
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 906253875
+    },
+    {
+      "id": "bounded_age-8-b12",
+      "mode": "bounded_age",
+      "parameter": 8,
+      "bits_per_component": 12,
+      "maximum_state_half_l1": {
+        "q256": "7271970276147672938897508619412552735324562326483563689697412980092396899087",
+        "approx": 0.06280196103244799
+      },
+      "maximum_readout_error": {
+        "q256": "756835426430775635100193281873860364686988328450179897591959549324749889451289",
+        "approx": 6.53615831112296
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 891676417
+    },
+    {
+      "id": "bounded_age-8-b16",
+      "mode": "bounded_age",
+      "parameter": 8,
+      "bits_per_component": 16,
+      "maximum_state_half_l1": {
+        "q256": "6993320808985878967612971537231380965049616326918225296681964016183960990252",
+        "approx": 0.06039549726625149
+      },
+      "maximum_readout_error": {
+        "q256": "728431709389871427125177488028412547554632379244921688895990223588935316480555",
+        "approx": 6.290859023166503
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 895820750
+    },
+    {
+      "id": "bounded_age-8-b20",
+      "mode": "bounded_age",
+      "parameter": 8,
+      "bits_per_component": 20,
+      "maximum_state_half_l1": {
+        "q256": "6975950857452731102186369483183132020824854977994379070534289902188713251157",
+        "approx": 0.0602454874370174
+      },
+      "maximum_readout_error": {
+        "q256": "726660897611638671576640747294105897060395439906550126325065453385065056690414",
+        "approx": 6.2755659941703374
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 909237500
+    },
+    {
+      "id": "bounded_age-8-b24",
+      "mode": "bounded_age",
+      "parameter": 8,
+      "bits_per_component": 24,
+      "maximum_state_half_l1": {
+        "q256": "6974865390105905704335493191479725482931637883687920454702427723259496388760",
+        "approx": 0.06023611315804917
+      },
+      "maximum_readout_error": {
+        "q256": "726550240268709351513176441026378936487305480590733448089869660252070433014477",
+        "approx": 6.2746103387049414
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 908292125
+    },
+    {
+      "id": "bounded_age-8-b32",
+      "mode": "bounded_age",
+      "parameter": 8,
+      "bits_per_component": 32,
+      "maximum_state_half_l1": {
+        "q256": "6974793308736988248975455873464810801395565134127143956816104571000833569658",
+        "approx": 0.060235490651197515
+      },
+      "maximum_readout_error": {
+        "q256": "726542891964936256379990532672999010206321637210159600374067743212805347110625",
+        "approx": 6.274546877514963
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 885773875
+    },
+    {
+      "id": "bounded_age-8-bexact",
+      "mode": "bounded_age",
+      "parameter": 8,
+      "bits_per_component": "exact",
+      "maximum_state_half_l1": {
+        "q256": "6974793026065062884599557700571661595632469963505641838966066670843102893471",
+        "approx": 0.06023548820999512
+      },
+      "maximum_readout_error": {
+        "q256": "726542863148067394851257022888818315305440662846616493822840433869507719546291",
+        "approx": 6.274546628647626
+      },
+      "all_state_gates": false,
+      "all_readout_gates": false,
+      "both_descriptive_gates": false,
+      "logical_external_edge_messages": null,
+      "semantic_payload_bits": null,
+      "byte_padded_payload_bytes": null,
+      "elapsed_ns": 877991375
+    }
+  ],
+  "zero_disturbance_components_verified": 7680,
+  "periodic1_equals_bounded_age0_profiles": 7,
+  "state_bounds_encoding": {
+    "file": "state_bounds.q256le33",
+    "bytes_per_bound": 33,
+    "integer": "unsigned little-endian",
+    "scale": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
+    "order": "PROFILE_RESULTS order, sorted(seed,episode), tick0..39, cell0..7",
+    "bytes": 7983360,
+    "sha256": "f9c5524ac0a3cc8c8d00152422cdd2958dcd4948486c3bd93d455cfb3156cca4"
+  },
+  "profile_results_sha256": "f7abc1bb362a959f22918773d88125229990b151b531c382220290395d481917",
+  "message_diagnostics_sha256": "c955ace50e54be8037f4bac17e965d11f21ab72c762ddfe0dabf9b4bdb4a37c8",
+  "original_fp32_dense_comparison_payload": {
+    "logical_edge_messages": 26880,
+    "payload_bytes_per_message": 12,
+    "total_semantic_payload_bytes": 322560,
+    "scope": "Observed message type dimensions only; no physical transport"
+  },
+  "preparation_ns": 2798332625,
+  "elapsed_ns": 49991297083,
+  "integer_enclosure_counters": {
+    "exp_evaluations": 458295,
+    "bernoulli_evaluations": 0,
+    "tanh_evaluations": 730072
+  },
+  "new_forward_calls_in_this_checker": 0,
+  "model_fits": 0,
+  "target_arrays_accessed": false,
+  "observed_quantization_error_used_as_uniform_bound": false,
+  "new_rounded_communication_trajectory_executed": false,
+  "reference": "Exact-real nonlinear probability-state trajectory with guaranteed semantic quantization/age disturbances versus retained actual original dense FP32 trajectory.",
+  "not_a_task_quality_or_network_performance_gate": true
+}

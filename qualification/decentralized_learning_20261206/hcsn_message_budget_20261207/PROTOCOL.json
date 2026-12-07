@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.research.hcsn-message-budget.protocol.v1",
+  "profile": "hepta.hcsn.message-error-budget.finite40.v1",
+  "base_closedloop_candidate": "fd29c60b50bd730042a8ebcd3f3a63615504ad11",
+  "base_native_candidate": "97605d7faa9f945edb5fa809ed3662b792993662",
+  "base_physical_profile": "hepta.hcsn.closedloop-real-f32anchors.finite40.v1",
+  "source_root": "/Users/qianqi/hepta-hcsn-trace-5ff3",
+  "original_backend_sha256": "fe8013f7d6a6d70f3c087ebd869d79fbbf533dd852ce287f5d9f1183853ab696",
+  "anchors_sha256": "747740bda2a0640c96d708fabb901215c79ec00091ed7eb9d6982d4a18c27fc5",
+  "original_frames_sha256": "34277247af37732fdcf637e6671d46c9be00e0692918cdfdc579176d46353230",
+  "primary_numeric_tape_sha256": "9a8fec6c71ee03575045780754164fe015b7605167812c2d2ecba0fcdd5176eb",
+  "data": "Same 3 parents x train_x[:4], 12 retained sequences, 40 ticks, 8 cells x28 state; no new data, fitting or target reads",
+  "new_capture": "Six plain/observed unchanged-original-forward calls; Python line observer copies actual y/raw locals at the line before tanh. Every observed source state must equal retained frames; final anchors and full frame SHA must remain identical.",
+  "message_cut": {
+    "sender_features": 3,
+    "directed_external_edges": 56,
+    "self_edges": "local current exact-real reference, no quantization/staleness disturbance",
+    "source": "Original y=(state@features).reshape(batch,24) used by recurrent matrix; no root gated_hold data or policy"
+  },
+  "quantizer": {
+    "bits_per_component": [
+      8,
+      12,
+      16,
+      20,
+      24,
+      32,
+      "exact"
+    ],
+    "levels": "2^b evenly spaced levels including min/max of each fixed F column",
+    "rounding": "nearest ties to even index; decoded rational grid value",
+    "guaranteed_component_error": "(max(F_a)-min(F_a))/(2*(2^b-1)) for exact-real probability-state features",
+    "reference_decode": "exact rational semantic contract; no claim that a future native binary32 decoder has zero extra error"
+  },
+  "schedules": {
+    "periodic_intervals": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "periodic_age": "t mod P, send at tick0,P,2P,...; delivered before use at send ticks",
+    "bounded_age_max": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "bounded_age": "Independent arbitrary external-edge age in [0,min(D,t)], adversarial changes allowed; admitted delivery contract, not a demonstrated transport guarantee"
+  },
+  "profiles": 63,
+  "comparison": "Original actual dense FP32 trajectory versus exact-real probability-preserving counterfactual with bounded quantized/stale messages. Baseline local eta is used only as defect at original actual states in a valid comparison decomposition; not asserted uniform on a new rounded native trajectory.",
+  "feedback_bound": "Use actual-source combined observable increments and earlier counterfactual radii at sender ages, explicit actual past mass corrections, quantization raw-input bound, and real tanh endpoint saturation; propagate 40 steps.",
+  "checks": [
+    "No-age/exact-message case must reproduce every primary Q256 radius and all12 output bounds exactly",
+    "Every quantized captured actual message must satisfy its declared domain and half-step bound or be reported rejected",
+    "All 63 profile results, including failures of useful-size gates, retained"
+  ],
+  "descriptive_numeric_gates": {
+    "state_half_l1_at_most": "1/1000",
+    "final_absolute_readout_error_at_most": "1/100",
+    "not_task_quality": true
+  },
+  "cost": "Report exact semantic payload bits and admitted periodic sends only. No packet/header/TLS/network latency, authority, utility or speedup claim.",
+  "limits": [
+    "existing training trajectories only",
+    "no new rounded communication execution",
+    "no infinite horizon",
+    "no automatic source-set/PoUW eligibility",
+    "no borrowing of separate sparse_memory/gated_hold evidence"
+  ]
+}
