@@ -351,3 +351,159 @@ fn typed_key_and_deadline_boundaries_remain_bounded() {
     query.key.relation.push('r');
     assert!(query.key.validate().is_err());
 }
+
+#[tokio::test]
+async fn forged_production_grant_and_commit_are_refused_without_spending_nonce() {
+    let f = fixture().await;
+    let mut wrong_grant = f.claim.clone();
+    wrong_grant.production.authority_grant_digest =
+        Sha256Digest::for_bytes(b"unissued-source-grant");
+    let mut wrong_commit = f.claim.clone();
+    wrong_commit.production.provenance_commit_event_id = "uncommitted-source".to_string();
+
+    for mut forged in [wrong_grant, wrong_commit] {
+        forged.production.receipt_sha256 = forged.production.compute_receipt_sha256();
+        forged
+            .production
+            .validate()
+            .expect("self-consistent claims still need the owner journal");
+        assert!(matches!(
+            f.writer
+                .admit_memory_cell(&f.access, &f.query, &forged)
+                .await,
+            Err(MemoryCellSourceError::Invalid(
+                "production event not in owner journal"
+            ))
+        ));
+    }
+    f.writer
+        .admit_memory_cell(&f.access, &f.query, &f.claim)
+        .await
+        .expect("neither forged source spent the valid read nonce");
+}
+
+#[tokio::test]
+async fn wrong_typed_key_or_role_does_not_consume_original_request() {
+    let f = fixture().await;
+    let mut wrong_key = f.query.clone();
+    wrong_key.key.entity = "pipeline-99".to_string();
+    let mut wrong_role = f.query.clone();
+    wrong_role.key.role = MemoryCellRoleV1::Procedural;
+
+    for wrong_query in [wrong_key, wrong_role] {
+        assert!(matches!(
+            f.writer
+                .admit_memory_cell(&f.access, &wrong_query, &f.claim)
+                .await,
+            Err(MemoryCellSourceError::Invalid(
+                "current source revision or typed identity"
+            ))
+        ));
+    }
+    f.writer
+        .admit_memory_cell(&f.access, &f.query, &f.claim)
+        .await
+        .expect("the original typed query remains admissible");
+}
+
+#[tokio::test]
+async fn tombstone_refuses_pending_revalidation_and_completion() {
+    let f = fixture().await;
+    let admission = f
+        .writer
+        .admit_memory_cell(&f.access, &f.query, &f.claim)
+        .await
+        .expect("admit the active source");
+    let mut withdrawn_source = source(&f.query, "withdraw:42", "withdrawn");
+    withdrawn_source.content = b"withdrawn".to_vec();
+    let forgotten = ForgetMemoryDraft {
+        scope: withdrawn_source.scope.clone(),
+        reason: "withdrawn".to_string(),
+        valid_from_unix_seconds: withdrawn_source.observed_at_unix_seconds,
+        citations: vec![],
+    };
+    f.writer
+        .cognitive_mutation_capability()
+        .expect("authority remains live")
+        .forget_with_kg(
+            &f.access,
+            &f.claim.production.write.memory.id.memory_id,
+            f.claim.production.write.memory.id.revision,
+            &withdrawn_source,
+            &forgotten,
+        )
+        .await
+        .expect("commit a tombstone through the owner");
+    assert!(!f.verifier.0.load(Ordering::SeqCst));
+    assert!(matches!(
+        f.writer.revalidate_memory_cell(&admission).await,
+        Err(MemoryCellSourceError::Invalid(
+            "current source revision or typed identity"
+        ))
+    ));
+    assert!(matches!(
+        f.writer
+            .finish_memory_cell(&admission, Digest32::of_bytes(b"host-result"))
+            .await,
+        Err(MemoryCellSourceError::Invalid(
+            "current source revision or typed identity"
+        ))
+    ));
+}
+
+#[tokio::test]
+async fn corrected_source_is_admitted_under_a_fresh_request_id() {
+    let f = fixture().await;
+    let old_admission = f
+        .writer
+        .admit_memory_cell(&f.access, &f.query, &f.claim)
+        .await
+        .expect("admit the original source");
+    let replacement_source = source(&f.query, "build-43", "new-value");
+    let replacement = f
+        .writer
+        .cognitive_mutation_capability()
+        .expect("live mutation capability")
+        .correct_with_kg(
+            &f.access,
+            &f.claim.production.write.memory.id.memory_id,
+            f.claim.production.write.memory.id.revision,
+            &replacement_source,
+            &revision(&replacement_source),
+            &KgFactSetDraft::default(),
+        )
+        .await
+        .expect("advance the source revision");
+    let mut fresh_query = f.query.clone();
+    fresh_query.request_id = StableId::new("read:2").expect("new read request");
+    assert!(matches!(
+        f.writer
+            .admit_memory_cell(&f.access, &fresh_query, &f.claim)
+            .await,
+        Err(MemoryCellSourceError::Invalid(
+            "current source revision or typed identity"
+        ))
+    ));
+    let fresh_claim = super::memory_cell_test_support::claim(&fresh_query, replacement);
+    let fresh_admission = f
+        .writer
+        .admit_memory_cell(&f.access, &fresh_query, &fresh_claim)
+        .await
+        .expect("the current source remains admissible with an unspent request");
+    assert_ne!(
+        fresh_admission.binding().memory,
+        old_admission.binding().memory
+    );
+    assert_ne!(
+        fresh_admission.binding().source_content_sha256,
+        old_admission.binding().source_content_sha256
+    );
+    let execution_digest = Digest32::of_bytes(b"fresh-owner-execution");
+    let receipt = f
+        .writer
+        .finish_memory_cell(&fresh_admission, execution_digest)
+        .await
+        .expect("complete the current source exactly once");
+    assert_eq!(receipt.binding, *fresh_admission.binding());
+    assert_eq!(receipt.execution_digest, execution_digest);
+}

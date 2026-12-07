@@ -8,6 +8,7 @@ mod automation_pon_packet;
 mod capabilities;
 mod evidence;
 pub mod frozen_credit;
+mod memory_cell;
 pub use authbus::AuthBusObjectiveBody;
 pub use authbus::AuthBusObjectiveIngress;
 pub use authbus::AuthBusTextBody;
@@ -36,6 +37,10 @@ pub use evidence::KernelEvidenceResult;
 pub use evidence::KernelEvidenceVerifyV1;
 pub use evidence::MAX_KERNEL_EVIDENCE_ENVELOPE_BYTES;
 pub use evidence::MAX_KERNEL_EVIDENCE_REQUIRED_ROLES;
+pub use memory_cell::MemoryCellReadIngress;
+pub use memory_cell::MemoryCellReadSnapshot;
+pub use memory_cell::MemoryCellReadState;
+pub use memory_cell::MemoryCellRole;
 
 use std::path::PathBuf;
 
