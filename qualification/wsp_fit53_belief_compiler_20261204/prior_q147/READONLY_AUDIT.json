@@ -1,0 +1,82 @@
+{
+  "archive_bytes": 8379794,
+  "archive_sha256": "dc2577138652ba6af781c5ae8cd1a34aed2c50908d5c856c4413835ce983b54a",
+  "cases": [
+    {
+      "candidate": "outer",
+      "certified_negative_states": 9,
+      "native_guard_accepted": false,
+      "root_oracle_attained": false,
+      "root_values_approx": {
+        "BellmanOracle": 0.2076077371330153,
+        "CANDIDATE": 0.05987625492724336,
+        "KEEP": 0.198337899096152
+      },
+      "states": 442,
+      "world": 0
+    },
+    {
+      "candidate": "outer",
+      "certified_negative_states": 9,
+      "native_guard_accepted": false,
+      "root_oracle_attained": false,
+      "root_values_approx": {
+        "BellmanOracle": 0.47688059309864217,
+        "CANDIDATE": -0.12631447495179224,
+        "KEEP": -0.023685525048207756
+      },
+      "states": 350,
+      "world": 32
+    },
+    {
+      "candidate": "inner",
+      "certified_negative_states": 3,
+      "native_guard_accepted": false,
+      "root_oracle_attained": true,
+      "root_values_approx": {
+        "BellmanOracle": 0.2076077371330153,
+        "CANDIDATE": 0.2076077371330153,
+        "KEEP": 0.198337899096152
+      },
+      "states": 442,
+      "world": 0
+    },
+    {
+      "candidate": "inner",
+      "certified_negative_states": 8,
+      "native_guard_accepted": false,
+      "root_oracle_attained": true,
+      "root_values_approx": {
+        "BellmanOracle": 0.47688059309864217,
+        "CANDIDATE": 0.47688059309864217,
+        "KEEP": -0.023685525048207756
+      },
+      "states": 350,
+      "world": 32
+    }
+  ],
+  "constraints": [
+    "Both separately frozen candidates and original raw-law gate unchanged.",
+    "Complete original body, Belief and physics preserved; Q147 exact fixed original radius and box; structure selector separately declared.",
+    "Both rejected by full-state native value gate; no production adoption.",
+    "Inner candidate reaches both disclosed root Bellman oracles in the native endpoint-word point-law, but 3 and 8 other complete States lose value.",
+    "All original/native States and exact edge/fee words correspond; every compared policy action agrees despite absolute hidden differences below 8e-16 and score differences below 4.5e-16.",
+    "No independent holdout or external-law performance claim; recurring inference/structural NDU cost is uncalibrated.",
+    "Current original full-State graphs are not Markov quotients. Extra legacy Markov grouping is only a representation diagnostic."
+  ],
+  "equivalent_792_constraint_gradient_comparator_not_observed_in_this_package": true,
+  "native_status": "COMPLETE",
+  "new_executions_in_this_audit": 0,
+  "original_optimizer_implementation_not_present_in_this_package": true,
+  "raw_law_not_new_normalized_qualification": true,
+  "schema": "hepta.prior-q147-readonly-audit.v1",
+  "source": {
+    "branch": "research/wsp-analytic-terminal-native-20261202-46f2",
+    "commit": "bdad064c4f62612b9f275abb814378842d0cccbd",
+    "local_commit": "4f7780cff731496fbce3081ba08e141afdf0b250",
+    "parent": "adb231d993d96f172d9ae37d78a42dc3cc13369c",
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "source_only": true,
+    "tree": "e1dc96024fe808ee66e945ee27769c2fbf678ad8"
+  }
+}

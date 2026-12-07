@@ -1,0 +1,508 @@
+{
+  "adaptation": "Original Rust files byte-identical; isolated library Cargo manifests omit unrelated workspace/dev-only dependencies; original runtime direct versions and features retained",
+  "build_inputs": {
+    "workspace/Cargo.toml": {
+      "bytes": 400,
+      "sha256": "02ee1522995f2fad0cf490a0cc7cfdbd3c7ab854d862388548eb4c397a2da214"
+    },
+    "workspace/contracts/Cargo.toml": {
+      "bytes": 490,
+      "sha256": "ce798d290516dc27cea408b24af76b67b9676c2e911bb0a16ace71e678552dce"
+    },
+    "workspace/driver/Cargo.toml": {
+      "bytes": 272,
+      "sha256": "65ec0154aa269f8b0536b5a3a690065f19ea406be58b0eec47536ce766958034"
+    },
+    "workspace/driver/src/main.rs": {
+      "bytes": 3467,
+      "sha256": "742eb9553ebee3ed08f09cf31ffb3cf180e26a80520d8e77b33cd341d0544d33"
+    },
+    "workspace/ndu/Cargo.toml": {
+      "bytes": 317,
+      "sha256": "c57b06a8ddecb4aac8b48578ad38e9578601a9a2aa139700226de9744078c486"
+    },
+    "workspace/types/Cargo.toml": {
+      "bytes": 259,
+      "sha256": "310721ceffd03789f1b242b08c4cf81f904d0188bd9132b1755342a43f57a2cb"
+    }
+  },
+  "direct_dependency_versions": {
+    "ed25519-dalek": "2.2.0",
+    "rustix": "1.1.4",
+    "serde": "1.0.228",
+    "serde_json": "1.0.149",
+    "sha2": "0.10.9",
+    "zeroize": "1.8.2"
+  },
+  "original_sources": {
+    "source/codex-rs/Cargo.lock": {
+      "bytes": 418038,
+      "sha256": "8354b4cbdf14389db7aa5508e2ed5b524fc2d4c4ea0ecb475955c933f8bea389"
+    },
+    "source/codex-rs/Cargo.toml": {
+      "bytes": 21574,
+      "sha256": "0e3fc0b7dc3ec907e02059a1bc79579077c8e5d1a0ac936b4f1bd984e94afdb4"
+    },
+    "source/codex-rs/hepta-contracts/BUILD.bazel": {
+      "bytes": 4603,
+      "sha256": "37039c59c18cc5f108fea97f09d4d5759856bbbfc81220121806944955821775"
+    },
+    "source/codex-rs/hepta-contracts/CALLERS.toml": {
+      "bytes": 29356,
+      "sha256": "6a6966d66ec8d93c3ff9b56ec51df52a45d463c96c96d6b66b6a34721f079478"
+    },
+    "source/codex-rs/hepta-contracts/Cargo.toml": {
+      "bytes": 868,
+      "sha256": "c15189253bfa062f3b41d9b861833c0271cb8d5903b0667a028a6154d6903efd"
+    },
+    "source/codex-rs/hepta-contracts/FINAL_USE.md": {
+      "bytes": 22320,
+      "sha256": "bd68969a3aecee62347c467aa0f064f2eb2dc75e11bc1b8320cb692413a00508"
+    },
+    "source/codex-rs/hepta-contracts/FINAL_USE_CONTROL.md": {
+      "bytes": 10990,
+      "sha256": "7bd915c7ed9513635046413a45986debba26589dd1d9e3ac326d8ef49824a8df"
+    },
+    "source/codex-rs/hepta-contracts/README.md": {
+      "bytes": 19306,
+      "sha256": "f37a9e6239eda4c9b411760b590651d30f8a8afee258721644e82798cfe9b984"
+    },
+    "source/codex-rs/hepta-contracts/fixtures/AUTHBUS_SOURCE_MANIFEST.v1.json": {
+      "bytes": 3093,
+      "sha256": "990df0e55c4c180adaa765241cd274ee0e463368498541b0e69da9dbea581fd7"
+    },
+    "source/codex-rs/hepta-contracts/src/agent_id.rs": {
+      "bytes": 3196,
+      "sha256": "456b322e28ab0ab6f26f7ae5b2fde5d6d8a9a28b9bb467371664e185e2a88650"
+    },
+    "source/codex-rs/hepta-contracts/src/agent_id_tests.rs": {
+      "bytes": 1412,
+      "sha256": "687f2c2c3a22f914da5c8c8e0b5f6262b5b3ed388b1226575b3aeb23799b23c4"
+    },
+    "source/codex-rs/hepta-contracts/src/authbus.rs": {
+      "bytes": 44249,
+      "sha256": "e46c0a6707e7657bf517029d2cbed92aac38882de344ef7400a5c7a67592b86f"
+    },
+    "source/codex-rs/hepta-contracts/src/authbus_b1.rs": {
+      "bytes": 20141,
+      "sha256": "d3b026eb246ac5aa4d53230f40f7b2a184bc0478788823327b42d02db00a9ae3"
+    },
+    "source/codex-rs/hepta-contracts/src/authbus_b1_tests.rs": {
+      "bytes": 7366,
+      "sha256": "dda55dcb8787f0c7aa5c3a9b2ca6f541007c9ef32b38fe90c3c667ef45ff7e56"
+    },
+    "source/codex-rs/hepta-contracts/src/authbus_b2.rs": {
+      "bytes": 28349,
+      "sha256": "cccba8e634952d460b7903b474b1d650e28f9daaa372f2d91863431e6b496aa5"
+    },
+    "source/codex-rs/hepta-contracts/src/authbus_b2_tests.rs": {
+      "bytes": 20105,
+      "sha256": "e5145cfe6afb8535cb10ea7c940a51b7c20d4605c48302ea62fb8adcb6acb10a"
+    },
+    "source/codex-rs/hepta-contracts/src/authbus_b3.rs": {
+      "bytes": 71267,
+      "sha256": "b1556ec7612b528705b20e3d0207f0a4ad592af1c9f57cba1f2ea7805c019520"
+    },
+    "source/codex-rs/hepta-contracts/src/authbus_b3_adapter.rs": {
+      "bytes": 43906,
+      "sha256": "9cbf191a7171f8e092bc1e1561ae6f4f1f4d227449ecbb7886b1a74847c869f0"
+    },
+    "source/codex-rs/hepta-contracts/src/authbus_b4.rs": {
+      "bytes": 49758,
+      "sha256": "96abf96c74601953a60e28bea0d7979f12d812ecf4013754d4a81fcbef5cec83"
+    },
+    "source/codex-rs/hepta-contracts/src/authbus_b5.rs": {
+      "bytes": 54689,
+      "sha256": "62b19602c73ecbed34804ef03c9fee5bf8c10cd87b7ff1422f8fe6c2537b1eb3"
+    },
+    "source/codex-rs/hepta-contracts/src/authbus_tests.rs": {
+      "bytes": 12248,
+      "sha256": "e3052c5d6f67eafca3ea075d4b66b2def881880e49bd4cd133b165be8e2b9432"
+    },
+    "source/codex-rs/hepta-contracts/src/authority_lease.rs": {
+      "bytes": 62044,
+      "sha256": "4d009658997801e6e9f23d8a1f6fca26faa39cf177c9996f1060af1d6ae70f94"
+    },
+    "source/codex-rs/hepta-contracts/src/authority_trust.rs": {
+      "bytes": 2313,
+      "sha256": "7d468026631ae10908c084c66a4bd49f2caac67ed96ae1a4d3572df886cde352"
+    },
+    "source/codex-rs/hepta-contracts/src/callers_manifest_tests.rs": {
+      "bytes": 28639,
+      "sha256": "68c2694defb619732185319541a280e2f29e3396b3655f9ad596ae4190b49e7a"
+    },
+    "source/codex-rs/hepta-contracts/src/canonical.rs": {
+      "bytes": 751,
+      "sha256": "5710602d0ed199727e7ce9176dba3a72ebf367bc201d8ec3ba8c006d850e5353"
+    },
+    "source/codex-rs/hepta-contracts/src/final_use.rs": {
+      "bytes": 38020,
+      "sha256": "0c15ccb2541340cf48a790fdb2019334859f5bb36d984453bd57b4177bac14aa"
+    },
+    "source/codex-rs/hepta-contracts/src/final_use_control.rs": {
+      "bytes": 41660,
+      "sha256": "79f53a7fd13fd749c09940c6bfbc128487789661ecaa2a0b6c969fea3f8cf861"
+    },
+    "source/codex-rs/hepta-contracts/src/final_use_nonce_log.rs": {
+      "bytes": 3020,
+      "sha256": "19a86291bee4b380a5af81443fb27dddb528bfa6fc4b3c360e5a7bcd3bf71d3b"
+    },
+    "source/codex-rs/hepta-contracts/src/final_use_nonce_tests.rs": {
+      "bytes": 14335,
+      "sha256": "6af9febc896d72b97d082bdb94afe22581da8f6dcd624fb7b34f49b7d9852b7f"
+    },
+    "source/codex-rs/hepta-contracts/src/final_use_store.rs": {
+      "bytes": 17392,
+      "sha256": "88a3438aacc8ff601bd3deed4f2fb5c2bd42623c6390ab2587bed3e40a78a535"
+    },
+    "source/codex-rs/hepta-contracts/src/final_use_store_tests.rs": {
+      "bytes": 3467,
+      "sha256": "8071aa9a7388db25e8d5aee466dafe94e4e237986db69ad9b100aeee8f570241"
+    },
+    "source/codex-rs/hepta-contracts/src/final_use_tests.rs": {
+      "bytes": 30454,
+      "sha256": "ed0576ebdc3424fe6f6db4f3d6b5ad5a8688052714d9c104c467799530944371"
+    },
+    "source/codex-rs/hepta-contracts/src/identity.rs": {
+      "bytes": 2133,
+      "sha256": "adeae1abde5f75cce1e10ba51f789fbc01b089167ec4f42b93efc81a847d23d8"
+    },
+    "source/codex-rs/hepta-contracts/src/lib.rs": {
+      "bytes": 13274,
+      "sha256": "0a8f62cd80f73c4d893e06cbf09d209debac8a102ef89046a163fd4fd62a884c"
+    },
+    "source/codex-rs/hepta-contracts/src/memory.rs": {
+      "bytes": 30083,
+      "sha256": "45162ae4d2dae44981cc2f4d36ab5477d02914247d048aa8d29030fda4067ec3"
+    },
+    "source/codex-rs/hepta-contracts/src/provider.rs": {
+      "bytes": 26730,
+      "sha256": "cad972180e395a4198c318681417b90b15e7095483a3252ed2ef75a29ec7bef2"
+    },
+    "source/codex-rs/hepta-contracts/src/provider_effect.rs": {
+      "bytes": 111959,
+      "sha256": "922820410f1e03a07649e7b1e5d0a0a27c3391c25d5620b1fed2536d64aab519"
+    },
+    "source/codex-rs/hepta-contracts/src/qualification_receipt.rs": {
+      "bytes": 12139,
+      "sha256": "d5e53f70c1ea1ca3364c370d9716413082167c03ecc1b4e91fec70261d2fb3cc"
+    },
+    "source/codex-rs/hepta-contracts/src/receipt.rs": {
+      "bytes": 4973,
+      "sha256": "06d7bef52524048e0f9e2577dcc4a0d80b5043bcc780dacadca792e7d5f561eb"
+    },
+    "source/codex-rs/hepta-contracts/src/stable_id.rs": {
+      "bytes": 385,
+      "sha256": "66e5591c9461eb33ca8edbfbbbe331a2634d47c56e3f284561c7dc5bd4d21f0c"
+    },
+    "source/codex-rs/hepta-contracts/src/verified_use_witness.rs": {
+      "bytes": 6248,
+      "sha256": "47df59c1199c4618909ad7fe5c35936d97bef7679602e9cb4d17655be21e475d"
+    },
+    "source/codex-rs/hepta-contracts/tests/authbus_b3_adapter_qualification.rs": {
+      "bytes": 20313,
+      "sha256": "e1695529bfa514909888fd296606e1080ac316dfe62a7aac04c38f8ba13fc734"
+    },
+    "source/codex-rs/hepta-contracts/tests/authbus_local_qualification.rs": {
+      "bytes": 11821,
+      "sha256": "948c91d4714dfd877383ddf378948864816ceaa4c8f48b3762b402dd376e98f6"
+    },
+    "source/codex-rs/hepta-contracts/tests/final_use_linearization.rs": {
+      "bytes": 3063,
+      "sha256": "ca77c0eae30d530bd760e284091bcfc7ac266f815add1564e2c6b4827d184ca9"
+    },
+    "source/codex-rs/hepta-ndu/BUILD.bazel": {
+      "bytes": 121,
+      "sha256": "f2d1b5135da40059f000209620f1a206162b77204d5faab580836c1bb3a7d756"
+    },
+    "source/codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md": {
+      "bytes": 4364,
+      "sha256": "30038e7ce008597fe0a8539682b848e13043d73060f4233499ddc05c1ab96c0b"
+    },
+    "source/codex-rs/hepta-ndu/Cargo.toml": {
+      "bytes": 470,
+      "sha256": "92a89006826453d77ba4fc2dde8629d25d2bd4adad7dff80aba8e86a0b8f6ee7"
+    },
+    "source/codex-rs/hepta-ndu/RECURSIVE_UTILITY.md": {
+      "bytes": 2544,
+      "sha256": "597430b09d42df8f7b9d1fff3c1aecb146acebc75107f833adccf36673dcdc7b"
+    },
+    "source/codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs": {
+      "bytes": 15538,
+      "sha256": "8a12d68158061e40aad1f6dc2fd4d6cba4abda7d2d2bbf764dd923d8ff551b1c"
+    },
+    "source/codex-rs/hepta-ndu/src/coefficient_profile.rs": {
+      "bytes": 7871,
+      "sha256": "3eeb9d065538d5a385c1b3e55924f352adc6dfab15ac457a417555b4ad81640a"
+    },
+    "source/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs": {
+      "bytes": 5149,
+      "sha256": "3a8fbc5b41cf2b89112ce4f9bdb76e265bdfdc1a0dadb6550a81788d28818475"
+    },
+    "source/codex-rs/hepta-ndu/src/conditional_moments.rs": {
+      "bytes": 4962,
+      "sha256": "ce48afe1ce6bfc0e5cea2f0fe7c93c1a8bba55c2918a5ff6c75bc05638fa734a"
+    },
+    "source/codex-rs/hepta-ndu/src/covariance.rs": {
+      "bytes": 8695,
+      "sha256": "0a21f79764ffa6d6d7f4ed5f16fb092b7f4f189145ed7e6fd0c1e11fa32eb150"
+    },
+    "source/codex-rs/hepta-ndu/src/covariance_profile.rs": {
+      "bytes": 3483,
+      "sha256": "ca81bae981a10f60c61c98b4b8a4324f26e88130fde8f1ac4da04188b48fa6fe"
+    },
+    "source/codex-rs/hepta-ndu/src/covariance_tests.rs": {
+      "bytes": 10932,
+      "sha256": "b4eb83f3a3acd7e9de165fc864355e6f1a2cde3abeaee0a8618fe6833249386a"
+    },
+    "source/codex-rs/hepta-ndu/src/error.rs": {
+      "bytes": 9607,
+      "sha256": "9d5f4518d2506bfad811a8d7196d6ccc024a2f9174f1e1acc682883b2ac424e7"
+    },
+    "source/codex-rs/hepta-ndu/src/evaluation_digest.rs": {
+      "bytes": 5383,
+      "sha256": "9c22395f12e5882be7107a5ac21fd6356a7165ea825373819007e020db065d10"
+    },
+    "source/codex-rs/hepta-ndu/src/evaluator.rs": {
+      "bytes": 26365,
+      "sha256": "910644ee9c4e90e6859dc746c8a441424909fff68e55a070b7827724a0c3df81"
+    },
+    "source/codex-rs/hepta-ndu/src/evaluator_tests.rs": {
+      "bytes": 12823,
+      "sha256": "0b5825318bd22f4428f44ba82e8bef51e7c4f7bfdcd38d64f4e910ab3a705319"
+    },
+    "source/codex-rs/hepta-ndu/src/fixed.rs": {
+      "bytes": 935,
+      "sha256": "f400db811f757422339f5800de2451a7250bc582726c70c617138461ea52ead2"
+    },
+    "source/codex-rs/hepta-ndu/src/fixed_tests.rs": {
+      "bytes": 798,
+      "sha256": "47e7cf78e83a85cd2d50246ebfd9d99bcebdb2337d4d664d94246e8fd5414593"
+    },
+    "source/codex-rs/hepta-ndu/src/lib.rs": {
+      "bytes": 4295,
+      "sha256": "9dcae595328b6b4aaa30ff407a3089ea278dc571babc2ff1cd35e9b93650996c"
+    },
+    "source/codex-rs/hepta-ndu/src/model.rs": {
+      "bytes": 5862,
+      "sha256": "591fffc141af50e5a4e7a184484603545c0208f2f075277b5ce204244f333cd8"
+    },
+    "source/codex-rs/hepta-ndu/src/owner.rs": {
+      "bytes": 12890,
+      "sha256": "0bdc23a30bce3e600fdc3bac78fe2b68e0814b4a6898fdbedd821eebacbe7d69"
+    },
+    "source/codex-rs/hepta-ndu/src/owner_tests.rs": {
+      "bytes": 9728,
+      "sha256": "4ad67bccfd7fd151ebc7406b9148250845b40e78926162454f59fc582fedf26d"
+    },
+    "source/codex-rs/hepta-ndu/src/preference.rs": {
+      "bytes": 15865,
+      "sha256": "aef065bbf686589e1e5542d57da5495c9fa3e150281e4499f66b523eb8dd9839"
+    },
+    "source/codex-rs/hepta-ndu/src/preference_tests.rs": {
+      "bytes": 9454,
+      "sha256": "c6640a67f2ab5977c6b9cadea326fe3f2df2c9b6dd2ca8ed3ae94b81ff5b6eff"
+    },
+    "source/codex-rs/hepta-ndu/src/projection_journal.rs": {
+      "bytes": 17081,
+      "sha256": "f9b2ee7af341f6da63b6bdce2ff70d790f5aad458ada832f41e1b01f4679c8c8"
+    },
+    "source/codex-rs/hepta-ndu/src/projection_journal_tests.rs": {
+      "bytes": 7166,
+      "sha256": "63ffd007a4466267e24fef653c6fbbb0bba06c96cc81b87c51d5fcf349f20d49"
+    },
+    "source/codex-rs/hepta-ndu/src/projection_store.rs": {
+      "bytes": 14110,
+      "sha256": "a23c6b23ebaaeaeb8079d7405c69f7bf29637ecb23b9d04210cfa8614863d705"
+    },
+    "source/codex-rs/hepta-ndu/src/projection_store_tests.rs": {
+      "bytes": 11330,
+      "sha256": "88d09c3a68ea6bc38bea6e8a3539fd1a43352508f0b4e8ea774782f90a731b1f"
+    },
+    "source/codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs": {
+      "bytes": 501,
+      "sha256": "4c39e468fe42050c321e0f12fc5a5e808714da095cea2cc1cbe3a779e42efedf"
+    },
+    "source/codex-rs/hepta-ndu/src/protocol.rs": {
+      "bytes": 4164,
+      "sha256": "1d92fc28c593d6e5c1f7e33272d19a99f039812762894302d8368cf2eb2acccc"
+    },
+    "source/codex-rs/hepta-ndu/src/protocol_tests.rs": {
+      "bytes": 2918,
+      "sha256": "bceddedb9affa5a4a9d50c5298bc623c21813c81d20f5b1810692446a2282405"
+    },
+    "source/codex-rs/hepta-ndu/src/recursive.rs": {
+      "bytes": 5219,
+      "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb"
+    },
+    "source/codex-rs/hepta-ndu/src/recursive_tests.rs": {
+      "bytes": 6118,
+      "sha256": "485d0ffd50141e69e656d584270a626a562c876e9e1d52e22f98be8a1df73187"
+    },
+    "source/codex-rs/hepta-ndu/src/scoring.rs": {
+      "bytes": 5450,
+      "sha256": "84b3d8c6ba7daefd67b6676ffebe5234a125c5bdbc38def9e38a7d175202d9a7"
+    },
+    "source/codex-rs/hepta-ndu/src/scoring_tests.rs": {
+      "bytes": 7613,
+      "sha256": "0f68f0ccc793c12a5e69403cf953bb02924cfe85ebed3ac2eace03a51bac12cb"
+    },
+    "source/codex-rs/hepta-ndu/src/z_conversion.rs": {
+      "bytes": 9460,
+      "sha256": "03b6b6b1ee5fca121dd9697f2712f8bb4c587eb5107cbe8afca96255d1e8ec5b"
+    },
+    "source/codex-rs/hepta-ndu/src/z_conversion_tests.rs": {
+      "bytes": 5835,
+      "sha256": "e7b016e37ffa4fcf9e7760f21eb5e680a48457b286c1b82ba3e1b248076dbc65"
+    },
+    "source/codex-rs/hepta-types/BUILD.bazel": {
+      "bytes": 125,
+      "sha256": "17cc281ebcb7260184f6efed980e1b2528ce60aed498759e0ea78b8444ceb1ec"
+    },
+    "source/codex-rs/hepta-types/CANONICAL_DIGEST_V1.md": {
+      "bytes": 2868,
+      "sha256": "b5c0645ff95391dc770e0438667f9168bf22a74f2d87863444eeb4f78d1b434d"
+    },
+    "source/codex-rs/hepta-types/CANONICAL_V1_CONFORMANCE.json": {
+      "bytes": 8007,
+      "sha256": "cb26f693ea7832e6b042efa4bf55d573cc08f14546d3f9ef1c0baf4cefd39eba"
+    },
+    "source/codex-rs/hepta-types/Cargo.toml": {
+      "bytes": 268,
+      "sha256": "0df592ec8d8b63b9c8e7f9ca9f74feca802ffbd3b71dd0959c4127b4ad3109b0"
+    },
+    "source/codex-rs/hepta-types/NUMERIC_SIGNAL_CONVERSION.md": {
+      "bytes": 2949,
+      "sha256": "c9c7cdbfc69af6dac470e5970844af58ed05ce8d977ac5057f7bb59684d612cc"
+    },
+    "source/codex-rs/hepta-types/bindings/PLATFORM_TYPES_BINDINGS_V1.json": {
+      "bytes": 2025,
+      "sha256": "21d936f0fd60fccc78413e1a44cb741122429f698a253d6c757e5b5488f94b5b"
+    },
+    "source/codex-rs/hepta-types/bindings/generate_bindings.py": {
+      "bytes": 8382,
+      "sha256": "b7c3b29fe2d76ee48ce14069c6979a54b7672bc02b5385905d91e2e42e2a81bb"
+    },
+    "source/codex-rs/hepta-types/bindings/verify_generated.mjs": {
+      "bytes": 2453,
+      "sha256": "eecd1536cf292221bf8962151a02dfeffcd93777f15e0121c83643ee15d9665c"
+    },
+    "source/codex-rs/hepta-types/bindings/verify_generated.py": {
+      "bytes": 2145,
+      "sha256": "f5a41e35cd549958a34cbc771c15d09a65fdf44ab1e687d182a63c3bf97b8e6f"
+    },
+    "source/codex-rs/hepta-types/conformance/verify_rejections.mjs": {
+      "bytes": 6960,
+      "sha256": "d6455456de29ce31d84ef84cc8ca516851646d01cf755057d322357a3eb4a4af"
+    },
+    "source/codex-rs/hepta-types/conformance/verify_rejections.py": {
+      "bytes": 7144,
+      "sha256": "dc4cc07baf7d82f37861c58e9a7dbd9e558d47db34b0f8b93cbe53a33a9ccca8"
+    },
+    "source/codex-rs/hepta-types/conformance/verify_vectors.py": {
+      "bytes": 3988,
+      "sha256": "9bdffb8a01e0a2783161d117df568b12b21126caa94cf68867947e913e24a4a2"
+    },
+    "source/codex-rs/hepta-types/conformance/verify_vectors.ts": {
+      "bytes": 4595,
+      "sha256": "1e29cbe33fc26613fa23574a1a37ff817c8cebb18244f14cb454d602b99d9552"
+    },
+    "source/codex-rs/hepta-types/generated/javascript/hepta_platform_types_v1.mjs": {
+      "bytes": 3794,
+      "sha256": "73480584646dc737923a3685bf1ac23f968c6a1b82e92b610741850ab3260a9d"
+    },
+    "source/codex-rs/hepta-types/generated/python/hepta_platform_types_v1.py": {
+      "bytes": 4067,
+      "sha256": "c3ef4d249519f9b5bb65fe9f38cd17a0b3a191ad8b1fd0f84718829cfaf8fd01"
+    },
+    "source/codex-rs/hepta-types/generated/typescript/hepta_platform_types_v1.d.ts": {
+      "bytes": 1578,
+      "sha256": "ee051dedd4b02b2e495799facfe29bdee375cd18a5b7ba7dfb559fbb936bd95c"
+    },
+    "source/codex-rs/hepta-types/src/bounded.rs": {
+      "bytes": 3413,
+      "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9"
+    },
+    "source/codex-rs/hepta-types/src/bounded_tests.rs": {
+      "bytes": 1642,
+      "sha256": "3145c56c2882e91420bc994dd93f3375e1b532b03331826868d0ecfc019077bc"
+    },
+    "source/codex-rs/hepta-types/src/canonical_digest.rs": {
+      "bytes": 15228,
+      "sha256": "d7df2b3581046fec4d7350747b1a8053a549c6feb33e462802107a4eb4acd391"
+    },
+    "source/codex-rs/hepta-types/src/canonical_digest_tests.rs": {
+      "bytes": 14679,
+      "sha256": "9985f3ac27b0f357653206f4788cb366b623548c53502d277cd81f1a0f3d8fbe"
+    },
+    "source/codex-rs/hepta-types/src/digest.rs": {
+      "bytes": 4474,
+      "sha256": "8bfa9aa8424a4a60d4f2f7044099a080a07e9bf3cff958690c3a4e9046a4b4e2"
+    },
+    "source/codex-rs/hepta-types/src/digest_stream_tests.rs": {
+      "bytes": 1484,
+      "sha256": "9ff87ab6ffb17f27c2a23762893f641bb55edaff33f8bfb307729d9be8295a6c"
+    },
+    "source/codex-rs/hepta-types/src/digest_tests.rs": {
+      "bytes": 1719,
+      "sha256": "838dc12e305735321c1028dabb7c5dd4e363f1bced8126d2c50eb7527febe37c"
+    },
+    "source/codex-rs/hepta-types/src/fixed.rs": {
+      "bytes": 3717,
+      "sha256": "38de891c6a9dd6a2889c0d6a83fd0bcecf6ed17e2b7090739df8d2effe0b2cff"
+    },
+    "source/codex-rs/hepta-types/src/fixed_tests.rs": {
+      "bytes": 2115,
+      "sha256": "cfa86da0bc63fa273c3124bbd0988fd6bd22383a0338b15ac2a944c80aa5544b"
+    },
+    "source/codex-rs/hepta-types/src/identity.rs": {
+      "bytes": 13344,
+      "sha256": "5e73c7848a46cd72f22fed856890ff4978204a6a0d2a0088dfe4a974796515f3"
+    },
+    "source/codex-rs/hepta-types/src/identity_tests.rs": {
+      "bytes": 5482,
+      "sha256": "c3bba7041a11ead1ccb655fb6491c5835a3020c3f26d4deb22edc94a4f8e34be"
+    },
+    "source/codex-rs/hepta-types/src/lib.rs": {
+      "bytes": 3046,
+      "sha256": "6793a05230b404884f1e2aed89a4369c52ad9a7f7adbb52a39a3ff1bf0ef5283"
+    },
+    "source/codex-rs/hepta-types/src/numeric_conversion.rs": {
+      "bytes": 9505,
+      "sha256": "d183cfb5f6981cb9d767a0d8a90cb895153f932ebc3c635ceb4f0b86e090cbfd"
+    },
+    "source/codex-rs/hepta-types/src/numeric_conversion_tests.rs": {
+      "bytes": 11101,
+      "sha256": "554d51398fdef4cd69ccc43b3f0d4a002a2a8eed20552a8228770bfde364883a"
+    },
+    "source/codex-rs/hepta-types/src/numeric_profile.rs": {
+      "bytes": 9363,
+      "sha256": "d656fa38fea5a18105da911107caae4d326a653854df0c5baed10d4ab3c6bbe9"
+    },
+    "source/codex-rs/hepta-types/src/numeric_profile_tests.rs": {
+      "bytes": 1969,
+      "sha256": "fab0d6bd469412e77191e43cb17dde7f9638b07292ea5e2df5ad242cf616ea1a"
+    },
+    "source/codex-rs/hepta-types/src/prompt_delivery.rs": {
+      "bytes": 4948,
+      "sha256": "f01b741add536a597bf9c87664f83909fd77989d19ff4e2fc2c752d98cfbf593"
+    },
+    "source/codex-rs/hepta-types/src/prompt_delivery_tests.rs": {
+      "bytes": 2578,
+      "sha256": "1ad1075b9433c1a31629ba3df0509ce16ae7c70060797d2ea08f21b5a2c63f1a"
+    },
+    "source/codex-rs/hepta-types/src/registry.rs": {
+      "bytes": 9460,
+      "sha256": "ad15fac503e3988c3fc5d8892136f91c45bb41a12266de5e037a31a6a690b005"
+    },
+    "source/codex-rs/hepta-types/src/registry_tests.rs": {
+      "bytes": 5008,
+      "sha256": "d964bd53b636362da367fc9edf053c72272d62416ef231b632ee3dda6a5ec59a"
+    },
+    "source/codex-rs/hepta-types/src/topology.rs": {
+      "bytes": 14135,
+      "sha256": "e1888c64c8682491837c907a91a960327530251450ecb38e70a60df792adba22"
+    }
+  },
+  "schema": "hepta.ndu-native-path-source-manifest.v1"
+}
