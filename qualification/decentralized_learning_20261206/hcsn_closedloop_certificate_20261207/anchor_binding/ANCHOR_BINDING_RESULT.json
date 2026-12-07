@@ -1,0 +1,435 @@
+{
+  "schema": "hepta.research.hcsn-source-anchor-binding.v1",
+  "status": "passed",
+  "source_sha256": "bede069b1fd706510098a4cee113d137f4bc08f76afdf6e7db560a45b7402866",
+  "expected_artifact_hashes": {
+    "INPUT_MANIFEST.json": "be0f310e09a4e0b6056870dacfb83425162cef8830e1d62f082fe3f78660d99b",
+    "CLOSEDLOOP_PROTOCOL.json": "95d932d0f684718705ca74d831f4536d61edf01e9044ce5c638ec2da09eecf04",
+    "closedloop-capture-source01/capture.py": "7b4875fdacb7c5271a037ebd24c62573eb9af21a96f6f8576f17a6614066d14b",
+    "closedloop-capture01/CAPTURE_RESULT.json": "747740bda2a0640c96d708fabb901215c79ec00091ed7eb9d6982d4a18c27fc5",
+    "closedloop-capture01/python_frames.jsonl": "34277247af37732fdcf637e6671d46c9be00e0692918cdfdc579176d46353230",
+    "native-attempt01/native_frames.jsonl": "ae97efda5ef180e907ea7d376d7b15331f8bdba3ebb5e12c1fce1f5e54d34b0c",
+    "closedloop-attempt01/CERTIFICATE_RESULT.json": "cb1f0daf7297af38ac2d239f4a427a110fee9a1b1015f1cb1e2d68c22460c0d9"
+  },
+  "raw_npy_member_checks": 18,
+  "parameter_components": 795,
+  "input_components": 2400,
+  "final_native_state_components": 2688,
+  "rn32_boundary_controls": 11,
+  "records": [
+    {
+      "seed": 65201,
+      "kind": "parameter",
+      "key": "input",
+      "archive": "inputs/65201_hcsn.npz",
+      "archive_sha256": "95f6864282a95781b21e7f30a642cd5d6b6e4976fa3961f62897094fe85a032f",
+      "archive_git_blob": "0e0947bfc8d23391f2dcb0d3dde8a26f96d488da",
+      "member": "selected_input.npy",
+      "shape": [
+        8,
+        5
+      ],
+      "components": 40,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "e1e42481bb43182aabca7b525b5ef8476eadfe91dfdc4e66cb0ece7748a380b4",
+      "raw_member_bytes": 448
+    },
+    {
+      "seed": 65201,
+      "kind": "parameter",
+      "key": "bias",
+      "archive": "inputs/65201_hcsn.npz",
+      "archive_sha256": "95f6864282a95781b21e7f30a642cd5d6b6e4976fa3961f62897094fe85a032f",
+      "archive_git_blob": "0e0947bfc8d23391f2dcb0d3dde8a26f96d488da",
+      "member": "selected_bias.npy",
+      "shape": [
+        8
+      ],
+      "components": 8,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "ae0c4a0e4545fa11738a419eec73c5f41e22fd12145f856512fb02159a825e22",
+      "raw_member_bytes": 192
+    },
+    {
+      "seed": 65201,
+      "kind": "parameter",
+      "key": "recurrent",
+      "archive": "inputs/65201_hcsn.npz",
+      "archive_sha256": "95f6864282a95781b21e7f30a642cd5d6b6e4976fa3961f62897094fe85a032f",
+      "archive_git_blob": "0e0947bfc8d23391f2dcb0d3dde8a26f96d488da",
+      "member": "selected_recurrent.npy",
+      "shape": [
+        8,
+        24
+      ],
+      "components": 192,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "6389d28e71475496c824e133f439781bcb133fb52632031b9bfa8deadb0b4bb8",
+      "raw_member_bytes": 1664
+    },
+    {
+      "seed": 65201,
+      "kind": "parameter",
+      "key": "readout",
+      "archive": "inputs/65201_hcsn.npz",
+      "archive_sha256": "95f6864282a95781b21e7f30a642cd5d6b6e4976fa3961f62897094fe85a032f",
+      "archive_git_blob": "0e0947bfc8d23391f2dcb0d3dde8a26f96d488da",
+      "member": "selected_readout.npy",
+      "shape": [
+        24
+      ],
+      "components": 24,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "ea785e2fb3a637e6722972b5354722ecdc880eb6db1873f1c10ea458da43283c",
+      "raw_member_bytes": 320
+    },
+    {
+      "seed": 65201,
+      "kind": "parameter",
+      "key": "offset",
+      "archive": "inputs/65201_hcsn.npz",
+      "archive_sha256": "95f6864282a95781b21e7f30a642cd5d6b6e4976fa3961f62897094fe85a032f",
+      "archive_git_blob": "0e0947bfc8d23391f2dcb0d3dde8a26f96d488da",
+      "member": "selected_offset.npy",
+      "shape": [
+        1
+      ],
+      "components": 1,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "0cfdbac549a28b87a66d4bfb6a40222a1bc3a092fe4683ecbdd21944e4cd1e06",
+      "raw_member_bytes": 136
+    },
+    {
+      "seed": 65201,
+      "kind": "input",
+      "key": "train_x[:4]",
+      "archive": "inputs/data_65201.npz",
+      "archive_sha256": "d3d749f5a64411c3184973e2b68801690de830b2e916fbd1c53f1e43faf2f0b2",
+      "archive_git_blob": "f29b469d1ccb5da49f23ed4cd4bb5b4bc0b5195e",
+      "member": "train_x.npy",
+      "source_shape": [
+        128,
+        40,
+        5
+      ],
+      "selected_shape": [
+        4,
+        40,
+        5
+      ],
+      "components": 800,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "222e45c751e5c1e601b77b473dbf9873d01840fb0cf5a2f8a7ed722f53daecaf",
+      "raw_member_bytes": 204928
+    },
+    {
+      "seed": 65203,
+      "kind": "parameter",
+      "key": "input",
+      "archive": "inputs/65203_hcsn.npz",
+      "archive_sha256": "2980b35e39c44539994ff08d27bcb7b756f11d046d2cd6e1d138b17c9c674906",
+      "archive_git_blob": "a9b7ec257e00bede2779179c711ef4ebb940aadc",
+      "member": "selected_input.npy",
+      "shape": [
+        8,
+        5
+      ],
+      "components": 40,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "c32e35cc692237014b747e8f348508b3c9553200aca3e52d577c37db8f4a439b",
+      "raw_member_bytes": 448
+    },
+    {
+      "seed": 65203,
+      "kind": "parameter",
+      "key": "bias",
+      "archive": "inputs/65203_hcsn.npz",
+      "archive_sha256": "2980b35e39c44539994ff08d27bcb7b756f11d046d2cd6e1d138b17c9c674906",
+      "archive_git_blob": "a9b7ec257e00bede2779179c711ef4ebb940aadc",
+      "member": "selected_bias.npy",
+      "shape": [
+        8
+      ],
+      "components": 8,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "6158aa9561e85513082e1886ca59343d785afc230410bbd168a397881d0d8ced",
+      "raw_member_bytes": 192
+    },
+    {
+      "seed": 65203,
+      "kind": "parameter",
+      "key": "recurrent",
+      "archive": "inputs/65203_hcsn.npz",
+      "archive_sha256": "2980b35e39c44539994ff08d27bcb7b756f11d046d2cd6e1d138b17c9c674906",
+      "archive_git_blob": "a9b7ec257e00bede2779179c711ef4ebb940aadc",
+      "member": "selected_recurrent.npy",
+      "shape": [
+        8,
+        24
+      ],
+      "components": 192,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "5e5b35106649232626c9259b9d7f0267a8ba0fdbc98049f4b22ca5196ea77477",
+      "raw_member_bytes": 1664
+    },
+    {
+      "seed": 65203,
+      "kind": "parameter",
+      "key": "readout",
+      "archive": "inputs/65203_hcsn.npz",
+      "archive_sha256": "2980b35e39c44539994ff08d27bcb7b756f11d046d2cd6e1d138b17c9c674906",
+      "archive_git_blob": "a9b7ec257e00bede2779179c711ef4ebb940aadc",
+      "member": "selected_readout.npy",
+      "shape": [
+        24
+      ],
+      "components": 24,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "2c309a9aaa4091a0f87695b638964e43787fb37539010b51eeb77755dc532ba2",
+      "raw_member_bytes": 320
+    },
+    {
+      "seed": 65203,
+      "kind": "parameter",
+      "key": "offset",
+      "archive": "inputs/65203_hcsn.npz",
+      "archive_sha256": "2980b35e39c44539994ff08d27bcb7b756f11d046d2cd6e1d138b17c9c674906",
+      "archive_git_blob": "a9b7ec257e00bede2779179c711ef4ebb940aadc",
+      "member": "selected_offset.npy",
+      "shape": [
+        1
+      ],
+      "components": 1,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "4ac19b84dc575c95480442180cc340233fbe6c6b86df3db2cbea7c23a76f61e9",
+      "raw_member_bytes": 136
+    },
+    {
+      "seed": 65203,
+      "kind": "input",
+      "key": "train_x[:4]",
+      "archive": "inputs/data_65203.npz",
+      "archive_sha256": "30adf4a2368d7caa8c5c1572393d3e0e52ce302f330bf161e29b596442af8872",
+      "archive_git_blob": "07e56bbf2de8083a19b3b415d97a52063e2af054",
+      "member": "train_x.npy",
+      "source_shape": [
+        128,
+        40,
+        5
+      ],
+      "selected_shape": [
+        4,
+        40,
+        5
+      ],
+      "components": 800,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "62eafdcc1ce70347d501c07212d398addd424b56d756710f7cb43c1980e52c29",
+      "raw_member_bytes": 204928
+    },
+    {
+      "seed": 65209,
+      "kind": "parameter",
+      "key": "input",
+      "archive": "inputs/65209_hcsn.npz",
+      "archive_sha256": "7ea464996555f495f75043a6af569bf9ab0cdece3d84d349acb9bad1f2088db4",
+      "archive_git_blob": "3f4438a86be46a57973ff2047b5271c0f704e318",
+      "member": "selected_input.npy",
+      "shape": [
+        8,
+        5
+      ],
+      "components": 40,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "7e9904a64e3dcd0678c69bb42902d6577635d6d9a722c9b955f23979d8a49b58",
+      "raw_member_bytes": 448
+    },
+    {
+      "seed": 65209,
+      "kind": "parameter",
+      "key": "bias",
+      "archive": "inputs/65209_hcsn.npz",
+      "archive_sha256": "7ea464996555f495f75043a6af569bf9ab0cdece3d84d349acb9bad1f2088db4",
+      "archive_git_blob": "3f4438a86be46a57973ff2047b5271c0f704e318",
+      "member": "selected_bias.npy",
+      "shape": [
+        8
+      ],
+      "components": 8,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "d19e6c3da8a1760a4339bac8bc5be8e76477689f53c3a60fd54deee832e59561",
+      "raw_member_bytes": 192
+    },
+    {
+      "seed": 65209,
+      "kind": "parameter",
+      "key": "recurrent",
+      "archive": "inputs/65209_hcsn.npz",
+      "archive_sha256": "7ea464996555f495f75043a6af569bf9ab0cdece3d84d349acb9bad1f2088db4",
+      "archive_git_blob": "3f4438a86be46a57973ff2047b5271c0f704e318",
+      "member": "selected_recurrent.npy",
+      "shape": [
+        8,
+        24
+      ],
+      "components": 192,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "8ac5d93869539ba6fa8d2e5ff55dd7aa1b3b1ac01e4c100d8cf0edce5b0a8a59",
+      "raw_member_bytes": 1664
+    },
+    {
+      "seed": 65209,
+      "kind": "parameter",
+      "key": "readout",
+      "archive": "inputs/65209_hcsn.npz",
+      "archive_sha256": "7ea464996555f495f75043a6af569bf9ab0cdece3d84d349acb9bad1f2088db4",
+      "archive_git_blob": "3f4438a86be46a57973ff2047b5271c0f704e318",
+      "member": "selected_readout.npy",
+      "shape": [
+        24
+      ],
+      "components": 24,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "10caad2a5f7e6588900e5347366a96ebca54607c1a2ecdd500a203063477916c",
+      "raw_member_bytes": 320
+    },
+    {
+      "seed": 65209,
+      "kind": "parameter",
+      "key": "offset",
+      "archive": "inputs/65209_hcsn.npz",
+      "archive_sha256": "7ea464996555f495f75043a6af569bf9ab0cdece3d84d349acb9bad1f2088db4",
+      "archive_git_blob": "3f4438a86be46a57973ff2047b5271c0f704e318",
+      "member": "selected_offset.npy",
+      "shape": [
+        1
+      ],
+      "components": 1,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "6e59d7b0d19a24565030c1d019c27f2633594cf5eaf750cc841026191a970d08",
+      "raw_member_bytes": 136
+    },
+    {
+      "seed": 65209,
+      "kind": "input",
+      "key": "train_x[:4]",
+      "archive": "inputs/data_65209.npz",
+      "archive_sha256": "2c60b66aef767ee2f09d90c72142d500305de0a46258a8af956624efd29640f3",
+      "archive_git_blob": "d6af5a0295bd78164d0c11fa68049d65d4abfbb5",
+      "member": "train_x.npy",
+      "source_shape": [
+        128,
+        40,
+        5
+      ],
+      "selected_shape": [
+        4,
+        40,
+        5
+      ],
+      "components": 800,
+      "descr": "<f8",
+      "fortran_order": false,
+      "npy_version": [
+        1,
+        0
+      ],
+      "raw_member_sha256": "a86e60e476879017226911bf59054ad7aa2c0b3c95adbc7a40114e34ced17e4a",
+      "raw_member_bytes": 204928
+    }
+  ],
+  "numpy_imported": false,
+  "model_imported": false,
+  "forward_calls": 0,
+  "fits": 0,
+  "target_members_decoded": false,
+  "executed_modules": "Python standard library: zipfile, ast, struct, fractions, json, hashlib",
+  "prediction_and_feature_origin": "Retained original capture execution and observer parity; not recomputed by this read-only input/parameter binding check.",
+  "source_chain_limit": "Hashes bind specified bytes and equality checks. They are not hardware attestation, proof that a remote host is honest, or a pre-commitment to an output hash before that output existed.",
+  "elapsed_ns": 88021958
+}

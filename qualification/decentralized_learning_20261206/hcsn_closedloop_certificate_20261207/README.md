@@ -28,3 +28,13 @@ The two output directory names must not already exist. The independent replay in
 Primary computation took 22.0239425 s; independent replay took 112.374273125 s on the recorded Mac runtime. These are qualification costs, not training speedups.
 
 Native source and its tests remain unchanged from compiled codex-rs tree f1a5d29c2a0acb0e228fac4e8c5cd24ed13fe662. The native port, its 439/439 tests and root independent review are in the preceding native population candidate. Remote publication and local immutable commit identities are separate and recorded explicitly.
+
+## Independent source-anchor supplement
+
+SOURCE_CHAIN_AND_ANCHORS.zh-CN.md distinguishes the pre-run protocol and capture execution receipt from the post-output anchor hash. The standard-library raw NPY/Fraction RN32 checker in anchor_binding/ independently matches 795 parameter, 2400 input and 2688 native final-state components, with zero forward calls. The formal ROOT_CLOSEDLOOP_REVIEW_20261207.zh-CN.md covers the proof, both interval implementations and this source binding.
+
+ANCHOR_BINDING_MANIFEST.json and anchor-binding-evidence.tar.xz preserve the full small supplement. Extract this third archive into the same replay root to run:
+
+    python3 anchor-binding-v1/check.py replay-anchor-new
+
+Original numerical sources, results, native codex-rs tree and both earlier archives remain unchanged. The initial delivery remains available at commit56615a4d798e4e5158cfc486bf852d087dae3f8a; the current aggregate manifest additionally covers this supplement.
