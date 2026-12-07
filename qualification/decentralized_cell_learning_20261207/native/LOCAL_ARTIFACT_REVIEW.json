@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "native_weight_changes": [
+    30,
+    52
+  ],
+  "weight_deltas_q24": [
+    16963562,
+    19954765
+  ],
+  "all_other_parameters_identical": true,
+  "integer_action_logits_compared": 720,
+  "artifact_parameters_roundtrip_match": true,
+  "artifact_from_bytes_executed": false,
+  "constructor_and_to_bytes_executed": true,
+  "untrained_extra_channels": {
+    "value_q24": 0,
+    "uncertainty_q24": 8388608,
+    "abstain_threshold_q24": 16777216
+  },
+  "native_source_and_run": {
+    "binary_sha256": "a0eaec8b4ff94efa85263c120a7ef47fc123525699bc4412d8dfe8cb724a7538",
+    "build_cost_record": "BUILD_RESULT.json",
+    "independent_source_snapshot": true,
+    "native_binary": "/Users/qianqi/hepta-neuron-typed-readback-7846/target/release/examples/native_dual_head",
+    "no_adoption": true,
+    "no_native_source_changes": true,
+    "order": [
+      "parent",
+      "programmed"
+    ],
+    "protocol_sha256": "2c3976c1a46a320e25f10f8980a8c9d87c847d404418cd24440a392fd55abc91",
+    "runner_sha256": "756ec4380d4dbe19509d07b9ae032f3363d2551c8f333203da917627554548ca",
+    "timeout_seconds_per_process": 30
+  },
+  "native_output_hashes": {
+    "parent/MAP.json": "5f2f63bee0745105be278be34c984b53b23cbb832a6f75d3be84cef9dcbf5e0d",
+    "programmed/MAP.json": "2c9e4b387a8a866676e0ecc7e99ce8b5513bb4059dd4b61fb63ccf73a05c697d",
+    "parent/PARENT.json": "5c606f5e72977ef39ca258126f60b62854427b0958f57e74fcbc1c82de9ec6ee",
+    "programmed/PARENT.json": "a8bb3a4de52edb5ece20dbfae65411b532d90073a7eb2a461b07dd6a477af5a2"
+  }
+}
