@@ -92,6 +92,9 @@ generator's risk, not every rounding operation in a future recurrent rollout.
   event; this tests the first-hit operator, not recurrent firing.
 - An intentionally strict post-storage tolerance must reject a rounded
   candidate even if its FP64 root is accurate.
+- Verify supplied D/TOP/REFERENCE against source rates at two distinct controls.
+  Deliberately wrong constants and an FP32-overflowing bias context must be
+  rejected before a proposal is returned.
 
 These are operator qualification tests on the actual released force geometry,
 not task-accuracy experiments. No financial-model-to-neuron identity is claimed

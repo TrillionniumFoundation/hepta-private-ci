@@ -86,3 +86,4 @@ no Colab/Kaggle execution is asserted. Future CUDA timing is a separate run.
 Source, protocol and dependency hashes are recorded before qualification;
 any numerical failure blocks training and requires a separately recorded
 repair. Preserve every failure and all declared arms.
+

@@ -158,3 +158,4 @@ class Network:
             state_bar += output_bar.reshape(batch, CELLS, 3)@self.features.T
         result["gradient"] = grad
         return result
+

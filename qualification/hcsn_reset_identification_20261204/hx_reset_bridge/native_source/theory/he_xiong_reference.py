@@ -193,3 +193,4 @@ class RolloverCell:
             count += self.passage(margin + k * reset_margin, horizon - k * refractory)
             k += 1
         return count
+

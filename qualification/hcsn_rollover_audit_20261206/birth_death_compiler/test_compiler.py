@@ -104,6 +104,8 @@ class ActualBirthDeathCompilerTests(unittest.TestCase):
             accepted = compiler.compile_single(.2, target)
             with self.assertRaises(RiskProgrammingError):
                 compiler.compile_single(.2, target, fp32_tolerance=1e-13)
+            with self.assertRaises(RiskProgrammingError):
+                compiler.compile_single(.2, target, context_without_bias=1e308)
             rows.append({'clock': clock, 'unreachable_target': unreachable,
                          'endpoint_risk': endpoint, 'unreachable_rejected': True,
                          'strict_fp32_rejected': True, 'ordinary_budget_proposal': accepted})
@@ -173,6 +175,17 @@ class ActualBirthDeathCompilerTests(unittest.TestCase):
         with self.assertRaises(RiskProgrammingError):
             compiler.evaluate(0., .2)
         RECORDS['stale_geometry_rejected'] = True
+
+    def test_wrong_physical_constants_refused(self):
+        correct = dict(diffusion=reference.DIFFUSION, top=reference.TOP, reference=reference.REFERENCE)
+        for field in correct:
+            wrong = dict(correct)
+            wrong[field] = 1.01 * wrong[field] + .001
+            with self.assertRaises(RiskProgrammingError):
+                BirthDeathRiskCompiler(PhysicalNetwork('hcsn', dtype=np.float64),
+                                       PhysicalNetwork('hcsn', dtype=np.float32),
+                                       clock='continuous_generator', **wrong)
+        RECORDS['mismatched_physical_constants_rejected'] = True
 
 
 if __name__ == '__main__':

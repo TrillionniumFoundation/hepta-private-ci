@@ -103,3 +103,4 @@ class Network32(Network):
         return {"features":features,"prediction":prediction,"final_state":state,
                 "mass_error":mass_error,"minimum_state":minimum,
                 "dtype":{"state":str(state.dtype),"features":str(features.dtype),"prediction":str(prediction.dtype)}}
+

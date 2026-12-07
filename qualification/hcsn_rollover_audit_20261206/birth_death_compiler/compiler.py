@@ -72,6 +72,9 @@ class BirthDeathRiskCompiler:
             if np.any(rho < 0) or not np.isfinite(rho).all() or abs(rho.sum() - 1) > 1e-6:
                 raise RiskProgrammingError("reset masses must form a probability law")
         self.identity = self._identity()
+        # Two controls identify the supplied control slope and static rate geometry.
+        self.rates_and_derivatives(-1.)
+        self.rates_and_derivatives(1.)
 
     def _identity(self):
         digest = hashlib.sha256()
@@ -93,6 +96,10 @@ class BirthDeathRiskCompiler:
         dx = float(self.model64.geo["dx"])
         pe = (self.reference - self.diffusion / self.top * control - self.model64.geo["force"]) * dx / self.diffusion
         scale = self.diffusion / dx**2
+        if (np.any(up[:-1] <= 0)
+                or not np.allclose(up[:-1] - down[:-1], scale * pe[:-1], rtol=2e-12, atol=1e-11)
+                or not np.allclose(np.log(up[:-1]) - np.log(down[:-1]), pe[:-1], rtol=2e-12, atol=2e-12)):
+            raise RiskProgrammingError("supplied physical constants do not match the source rate function")
         dup = scale * bernoulli_derivative(-pe) * dx / self.top
         ddown = -scale * bernoulli_derivative(pe) * dx / self.top
         dup[-1] = 0.
@@ -168,10 +175,13 @@ class BirthDeathRiskCompiler:
             if not np.isfinite(context_without_bias) or raw is None:
                 raise RiskProgrammingError("a finite context and interior control are required for a bias inverse")
             candidate_bias = raw - context_without_bias
-            with np.errstate(over="raise", invalid="raise"):
-                stored_bias = np.float32(candidate_bias)
-                stored_raw = np.float32(context_without_bias) + stored_bias
-                stored_control = float(np.float32(30) * np.tanh(stored_raw / np.float32(30)))
+            try:
+                with np.errstate(over="raise", invalid="raise"):
+                    stored_bias = np.float32(candidate_bias)
+                    stored_raw = np.float32(context_without_bias) + stored_bias
+                    stored_control = float(np.float32(30) * np.tanh(stored_raw / np.float32(30)))
+            except FloatingPointError as error:
+                raise RiskProgrammingError("reference context or bias cannot be stored in FP32") from error
         stored_evaluation = self.evaluate(stored_control, discount, stored_coefficients=True)
         stored_error = abs(stored_evaluation["risk"] - target)
         if not np.isfinite(stored_error) or stored_error > fp32_tolerance:
