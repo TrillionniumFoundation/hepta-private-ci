@@ -165,6 +165,7 @@ impl DriverHost {
             },
         ));
         let client = AgentdClient::new(identity.control_socket.clone(), agent.clone(), 1)?;
+        let mut last_health = "no health response".to_string();
         tokio::time::timeout(Duration::from_secs(10), async {
             let mut promoted = false;
             loop {
@@ -175,19 +176,32 @@ impl DriverHost {
                     )
                     .into());
                 }
-                if let Ok(health) = client.health().await {
-                    if health.promotion_ready && !promoted {
-                        registry.compare_and_transition(&agent, 1, AgentLifecycle::Running)?;
-                        promoted = true;
+                match client.health().await {
+                    Ok(health) => {
+                        last_health = format!(
+                            "ready={}, promotion_ready={}, fenced={}",
+                            health.ready, health.promotion_ready, health.fenced
+                        );
+                        if health.promotion_ready && !promoted {
+                            registry.compare_and_transition(&agent, 1, AgentLifecycle::Running)?;
+                            promoted = true;
+                        }
+                        if health.ready {
+                            return Ok::<(), Box<dyn std::error::Error + Send + Sync>>(());
+                        }
                     }
-                    if health.ready {
-                        return Ok::<(), Box<dyn std::error::Error + Send + Sync>>(());
-                    }
+                    Err(error) => last_health = format!("health RPC failed: {error}"),
                 }
                 tokio::time::sleep(Duration::from_millis(10)).await;
             }
         })
-        .await??;
+        .await
+        .map_err(|error| {
+            format!(
+                "native capture host readiness exceeded its original 10s limit: {error}; last_health={last_health}; runtime_finished={}",
+                runtime.is_finished()
+            )
+        })??;
         let (authorizer, issuer) =
             effect::start(&canonical.join("effect"), agent.clone().to_string(), 2).await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {

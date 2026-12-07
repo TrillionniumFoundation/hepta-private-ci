@@ -1,4 +1,5 @@
 use super::super::pon_packet::tests::support::PacketFixture;
+use super::super::pon_rpc_test_support::ControlHarness;
 use super::*;
 use anyhow::Context;
 use std::sync::Arc;
@@ -33,13 +34,13 @@ async fn packet_prepared_provider_rechecks_real_lease_expiry_at_last_spawn_bound
 }
 
 async fn denied_handoff(handoff: Handoff, denial: Denial) -> anyhow::Result<()> {
-    let fixture = match denial {
-        Denial::AdmissionClosed => PacketFixture::new().await?,
-        Denial::LeaseExpired => {
-            PacketFixture::with_remaining_lease(/*remaining_lease_ms*/ 2_000).await?
-        }
+    let setup = PacketFixture::setup().await?;
+    let control = ControlHarness::start(&setup.base, setup.local.host.clone()).await?;
+    let remaining_lease_ms = match denial {
+        Denial::AdmissionClosed => 60_000,
+        Denial::LeaseExpired => 2_000,
     };
-    let control = fixture.start().await?;
+    let fixture = setup.prepare(remaining_lease_ms).await?;
     let gate = Arc::new(ProviderEntryGate::with_wait_budget(Duration::from_secs(4)));
     let worker_gate = Arc::clone(&gate);
     let state = Arc::clone(&control.state);
@@ -74,6 +75,7 @@ async fn denied_handoff(handoff: Handoff, denial: Denial) -> anyhow::Result<()> 
         denial_result?;
         Ok(pending)
     });
+    let dispatch_started_ms = super::super::pon_packet::now_ms()?;
     let result = fixture
         .local
         .host
@@ -85,7 +87,7 @@ async fn denied_handoff(handoff: Handoff, denial: Denial) -> anyhow::Result<()> 
                 material_profile: EffectMaterialProfile::PonPacket,
                 signed_grant: &fixture.grant,
                 command_id: "handoff-command",
-                now_ms: super::super::pon_packet::now_ms()?,
+                now_ms: dispatch_started_ms,
                 dispatch_budget: ProviderDispatchBudget::ControlDeadline(
                     Instant::now() + Duration::from_secs(65),
                 ),
@@ -98,7 +100,13 @@ async fn denied_handoff(handoff: Handoff, denial: Denial) -> anyhow::Result<()> 
         .await;
     let pending_before = closer
         .join()
-        .map_err(|_| anyhow::anyhow!("handoff controller panicked"))??;
+        .map_err(|_| anyhow::anyhow!("handoff controller panicked"))?
+        .with_context(|| {
+            format!(
+                "provider handoff failed: dispatch_started_ms={dispatch_started_ms}, \
+                 lease_expires_at_ms={lease_expires_at_ms}, dispatch_result={result:?}"
+            )
+        })?;
     let error = result
         .err()
         .context("lost packet authority must refuse physical contact")?;

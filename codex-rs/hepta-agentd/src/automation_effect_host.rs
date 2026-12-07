@@ -925,6 +925,10 @@ fn hex_nibble(value: u8) -> Option<u8> {
 }
 
 #[cfg(all(test, unix))]
+#[path = "automation_effect_recovery_tests.rs"]
+mod recovery_tests;
+
+#[cfg(all(test, unix))]
 #[path = "automation_effect_host_hcsn_tests.rs"]
 mod hcsn_tests;
 
