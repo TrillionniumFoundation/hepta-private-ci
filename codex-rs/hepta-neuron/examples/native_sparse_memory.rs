@@ -7,6 +7,8 @@ mod transport;
 mod head;
 #[path = "support/native_sparse_learning.rs"]
 mod learning;
+#[path = "support/native_sparse_cache.rs"]
+mod cache;
 
 use codex_hepta_types::Digest32;
 use schema::Result;
@@ -47,10 +49,14 @@ fn main() -> Result<()> {
     let started = Instant::now();
     let args = std::env::args().collect::<Vec<_>>();
     match args.as_slice() {
-        [_, phase, input, expected, destination] if phase == "fit" => {
+        [_, phase, input, expected, destination] if phase == "fit" || phase == "fit-cached" => {
             let request: schema::FitRequest = read_pinned(Path::new(input), expected)?;
             let root = output(destination)?;
-            let model = learning::fit(request, expected.parse()?)?;
+            let model = if phase == "fit-cached" {
+                let cached = cache::fit(request, expected.parse()?)?;
+                write_new(&root, "CACHE_RECEIPT.json", &cached.receipt)?;
+                cached.model
+            } else { learning::fit(request, expected.parse()?)? };
             let digest = write_new(&root, "model.json", &model)?;
             let chosen = &model.candidates[model.selected];
             let summary = json!({
@@ -59,6 +65,7 @@ fn main() -> Result<()> {
                 "validation_eligible":chosen.eligible(),"validation_mse":chosen.validation_mse,
                 "validation_mean_bytes":chosen.validation_mean_bytes,"native_fit_calls":model.native_fit_calls,
                 "candidate_count":model.candidates.len(),"wall_nanos_before_summary":started.elapsed().as_nanos().to_string(),
+                "observation_cache":phase == "fit-cached",
                 "backward_calls":0,"external_model_calls":0,"authority":"DENY_ALL","pouw":false
             });
             write_new(&root, "SUMMARY.json", &summary)?;
@@ -85,7 +92,7 @@ fn main() -> Result<()> {
             write_new(&root, "SUMMARY.json", &json!({"prediction_sha256":digest.to_string(),"execution":summary}))?;
             println!("{}", json!({"prediction_sha256":digest.to_string(),"execution":summary}));
         }
-        _ => return Err("usage: fit INPUT SHA OUTPUT | predict MODEL SHA SOURCE SHA OUTPUT".into()),
+        _ => return Err("usage: fit|fit-cached INPUT SHA OUTPUT | predict MODEL SHA SOURCE SHA OUTPUT".into()),
     }
     Ok(())
 }
