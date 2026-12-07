@@ -10,10 +10,15 @@ use std::time::Duration;
 
 /// Only the actual ordered pair constructor can create this joint live borrow.
 pub struct CellHeadParentReplayEntryV1<'a> {
+    fresh_owner: ParentUseSourceOwner,
     parent: &'a CellHeadParentUseEntryV1<'a>,
     fresh: &'a CellHeadMemoryReplayEntryV1<'a>,
 }
 impl CellHeadParentReplayEntryV1<'_> {
+    pub(crate) fn fresh_source_owner(&self) -> Result<ParentUseSourceOwner> {
+        self.check_current()?;
+        Ok(self.fresh_owner.clone())
+    }
     pub fn parent(&self) -> &CellHeadParentUseEntryV1<'_> {
         self.parent
     }
@@ -67,6 +72,7 @@ pub async fn with_current_cell_head_parent_replay_v1<T>(
     consume: impl FnOnce(&CellHeadParentReplayEntryV1<'_>) -> T,
 ) -> Result<CellHeadDerivedReplayPairOutcomeV1<T>> {
     binding(origin, request)?;
+    let fresh_owner = fresh.owner.parent_use_owner()?;
     let verifier = owner.authority.original_registry_verifier();
     lease.check_current(&verifier, origin, request)?;
     let consumer = FederationConsumerAccess::new(
@@ -110,6 +116,7 @@ pub async fn with_current_cell_head_parent_replay_v1<T>(
                         |new| {
                             entered = true;
                             consume(&CellHeadParentReplayEntryV1 {
+                                fresh_owner,
                                 parent: &entry,
                                 fresh: new,
                             })

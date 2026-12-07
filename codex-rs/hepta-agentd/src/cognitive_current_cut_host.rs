@@ -619,3 +619,13 @@ pub use parent_use::CellHeadPreparationReplayEntryV1;
 pub(crate) use parent_use::binding as derived_parent_use_binding;
 pub use parent_use::with_current_cell_head_parent_replay_v1;
 pub use parent_use::with_current_cell_head_preparation_replay_v1;
+
+pub(crate) use parent_use::ParentUseSourceOwner;
+
+pub use parent_use::CellHeadSourceAuthorityEntryV1;
+pub use parent_use::CellHeadSourceAuthorityLeaseV1;
+pub use parent_use::CellHeadSourceAuthorityOutcomeV1;
+pub use parent_use::CellHeadSourceAuthorityOwnerV1;
+pub use parent_use::CellHeadSourceAuthorityUseRequestV1;
+pub use parent_use::cell_head_source_authority_use_bindings_v1;
+pub use parent_use::with_current_cell_head_source_authority_v1;

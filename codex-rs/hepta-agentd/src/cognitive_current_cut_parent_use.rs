@@ -222,6 +222,11 @@ impl CellHeadParentUseEntryV1<'_> {
         })
     }
 
+    pub(crate) fn inherited_origin(&self) -> Result<&CellHeadParentUseOriginV1> {
+        self.check_current()?;
+        Ok(self.origin)
+    }
+
     pub(crate) fn current_head(&self) -> Digest32 {
         self.request.required_current_head
     }
@@ -368,3 +373,13 @@ pub use preparation::CellHeadParentReplayEntryV1;
 pub use preparation::CellHeadPreparationReplayEntryV1;
 pub use preparation::with_current_cell_head_parent_replay_v1;
 pub use preparation::with_current_cell_head_preparation_replay_v1;
+
+#[path = "cognitive_current_cut_aggregate.rs"]
+mod aggregate;
+pub use aggregate::CellHeadSourceAuthorityEntryV1;
+pub use aggregate::CellHeadSourceAuthorityLeaseV1;
+pub use aggregate::CellHeadSourceAuthorityOutcomeV1;
+pub use aggregate::CellHeadSourceAuthorityOwnerV1;
+pub use aggregate::CellHeadSourceAuthorityUseRequestV1;
+pub use aggregate::cell_head_source_authority_use_bindings_v1;
+pub use aggregate::with_current_cell_head_source_authority_v1;

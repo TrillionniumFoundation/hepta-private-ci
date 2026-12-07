@@ -481,3 +481,8 @@ impl CognitiveStore {
 #[cfg(test)]
 #[path = "shared_experience_tests.rs"]
 mod tests;
+
+#[cfg(unix)]
+pub use origin::SharedOriginsMetadataOutcomeV1;
+#[cfg(unix)]
+pub use origin::with_current_shared_origins_metadata_v1;

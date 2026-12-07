@@ -213,3 +213,7 @@ async fn metadata_budget_and_postcheck_preserve_entered_outcome() {
 #[cfg(unix)]
 #[path = "shared_experience_origin_pair_tests.rs"]
 mod paired;
+
+#[cfg(unix)]
+#[path = "shared_experience_origins_tests.rs"]
+mod aggregate;
