@@ -18,6 +18,7 @@ mod automation_effect_host;
 mod automation_recovery;
 mod bounded_execution_measurements;
 mod bounded_execution_membership;
+mod bounded_execution_readiness;
 mod bounded_execution_reports;
 mod browser_servo;
 mod cell_head_artifact_publication;
@@ -201,6 +202,10 @@ pub mod test_support;
 mod topology_plasticity_host;
 
 pub use authbus_ingress::authbus_text_claims;
+pub use bounded_execution_readiness::AgentdEvaluationPurposeV1;
+pub use bounded_execution_readiness::BoundedExecutionUseBindingV1;
+pub use bounded_execution_readiness::BoundedExecutionUseContextV1;
+pub use bounded_execution_readiness::SignedBoundedExecutionReadinessV1;
 pub use bounded_execution_reports::BoundedExecutionOriginalReportsV1;
 pub use bounded_execution_reports::BoundedExecutionQualificationV1;
 pub use bounded_execution_reports::BoundedExecutionReportPinsV1;
