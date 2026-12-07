@@ -24,6 +24,13 @@ use crate::StableMemoryId;
 use crate::cognitive_store::unavailable;
 use crate::framing::frame_part;
 
+#[path = "shared_experience_origin.rs"]
+mod origin;
+pub use origin::CurrentSharedOriginMetadataV1;
+pub use origin::SharedOriginMetadataOutcomeV1;
+pub use origin::SharedReplayOriginV1;
+pub use origin::with_current_shared_origin_metadata_v1;
+
 const MAX_POLICY_IDENTITIES: i64 = 4096;
 const MAX_POLICY_REVISIONS: i64 = 1024;
 const MAX_LIFETIME_SECONDS: i64 = 31 * 24 * 60 * 60;
