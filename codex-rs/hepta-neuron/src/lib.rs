@@ -17,6 +17,7 @@ use codex_hepta_types::StableId;
 
 mod cell_evidence;
 mod cell_head;
+mod cell_head_artifact;
 mod cell_split;
 mod cell_state_codec;
 mod cell_state_migration_receipts;
@@ -52,12 +53,17 @@ pub use cell_evidence::bind_cell_evidence_v1;
 pub use cell_evidence::canonical_cell_evidence_digest_v1;
 pub use cell_head::CellHeadError;
 pub use cell_head::CellHeadOutputV1;
+pub use cell_head::CellHeadPartitionErrorV1;
 pub use cell_head::CellHeadV1;
 pub use cell_head::MAX_CELL_HEAD_ACTION_WIDTH_V1;
 pub use cell_head::MAX_CELL_HEAD_INPUT_WIDTH_V1;
 pub use cell_head::MAX_CELL_HEAD_PARAMS_V1;
 pub use cell_head::MAX_CELL_HEAD_Q24_V1;
 pub use cell_head::canonical_cell_head_digest_v1;
+pub use cell_head_artifact::CELL_HEAD_ARTIFACT_PROFILE_V1;
+pub use cell_head_artifact::CellHeadArtifactError;
+pub use cell_head_artifact::CellHeadArtifactV1;
+pub use cell_head_artifact::MAX_CELL_HEAD_ARTIFACT_BYTES_V1;
 pub use cell_split::CellStateSplitChildV1;
 /// Explicit alias distinguishing the q24 vector payload from the semantic
 /// policy contract with the same name in `codex_hepta_types`.
