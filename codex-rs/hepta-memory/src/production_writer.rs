@@ -102,6 +102,29 @@ mod terminal_journal;
 
 use terminal_journal::TerminalObservation;
 
+#[path = "production_reauthorization.rs"]
+mod reauthorization;
+pub(crate) use reauthorization::PreBoundaryRejected;
+
+#[path = "production_hos2_owner.rs"]
+mod hos2_owner;
+pub use hos2_owner::Hos2RetirementObservation;
+pub use hos2_owner::Hos2RetirementPermit;
+
+#[path = "production_hos2_execution.rs"]
+mod hos2_execution;
+use hos2_execution::Hos2OwnerGate;
+use hos2_execution::Hos2OwnerUse;
+
+#[path = "production_final_use_dispatch.rs"]
+mod final_use_dispatch;
+#[path = "production_reconciliation.rs"]
+mod reconciliation;
+
+#[cfg(all(test, unix))]
+#[path = "production_hos2_tests.rs"]
+mod hos2_tests;
+
 /// Schema version of the externally-authorized H4 writer boundary.
 pub const PRODUCTION_DURABLE_WRITER_SCHEMA_VERSION: u32 = 1;
 /// Stable provenance namespace for production writer receipts.
@@ -491,6 +514,8 @@ pub struct ProductionDurableWriter {
 struct DurableWriterLock {
     _file: File,
     _path: PathBuf,
+    hos2_uses: Hos2OwnerGate,
+    reauthorization_cursor: reconciliation_cursor::ReconciliationCursor,
 }
 
 impl DurableWriterLock {
@@ -542,6 +567,8 @@ impl DurableWriterLock {
             Ok(()) => Ok(Arc::new(Self {
                 _file: file,
                 _path: path,
+                hos2_uses: Hos2OwnerGate::default(),
+                reauthorization_cursor: reconciliation_cursor::ReconciliationCursor::default(),
             })),
             Err(std::fs::TryLockError::WouldBlock) => Err(ProductionWriterError::WriterBusy),
             Err(std::fs::TryLockError::Error(error)) => Err(ProductionWriterError::Durability(
@@ -979,90 +1006,6 @@ impl ProductionDurableWriter {
         Ok(self.lease.reconcile(occurrence_key, outcome).await?.into())
     }
 
-    /// Discover and reconcile a bounded batch of operations whose latest
-    /// durable source state is indeterminate. Discovery is destination-scoped
-    /// and reconciliation calls only the target observer, never dispatch.
-    pub async fn reconcile_target_batch<T>(
-        &self,
-        target: &T,
-        limit: usize,
-    ) -> Result<usize, ProductionWriterError>
-    where
-        T: FinalUseProductionOutboxTarget + ?Sized,
-    {
-        self.reconcile_target_batch_with_cursor(
-            target,
-            limit,
-            &reconciliation_cursor::ReconciliationCursor::default(),
-        )
-        .await
-    }
-
-    async fn reconcile_target_batch_with_cursor<T>(
-        &self,
-        target: &T,
-        limit: usize,
-        cursor: &reconciliation_cursor::ReconciliationCursor,
-    ) -> Result<usize, ProductionWriterError>
-    where
-        T: FinalUseProductionOutboxTarget + ?Sized,
-    {
-        self.verify_authority().await?;
-        if !(1..=256).contains(&limit) {
-            return Err(ProductionWriterError::Invalid(
-                "reconcile batch limit must be 1..=256".to_string(),
-            ));
-        }
-        let mut observed = std::collections::BTreeSet::new();
-        let mut reconciled = 0;
-        for _ in 0..limit {
-            let Some(operation_id) = cursor.reserve_next(self, target.destination_id()).await?
-            else {
-                break;
-            };
-            // A short cycle cannot amplify the observer calls in one pass.
-            if !observed.insert(operation_id.clone()) {
-                break;
-            }
-            let request = self
-                .reconciliation_request(&operation_id, target.destination_id())
-                .await?;
-            match target.observe_terminal(&request).await {
-                ProductionTerminalObservation::Applied { receipt } => {
-                    self.reconcile_terminal_observation(
-                        &request,
-                        TerminalObservation::Committed { receipt: &receipt },
-                    )
-                    .await?;
-                    reconciled += 1;
-                }
-                ProductionTerminalObservation::NotApplied { reason } => {
-                    self.reconcile_terminal_observation(
-                        &request,
-                        TerminalObservation::NotApplied { reason: &reason },
-                    )
-                    .await?;
-                    reconciled += 1;
-                }
-                ProductionTerminalObservation::Quarantined { reason } => {
-                    self.reconcile_terminal_observation(
-                        &request,
-                        TerminalObservation::Quarantined { reason: &reason },
-                    )
-                    .await?;
-                    reconciled += 1;
-                }
-                ProductionTerminalObservation::Indeterminate { .. } => {
-                    self.reconcile(&operation_id, LocalReconcileOutcome::StillIndeterminate)
-                        .await?;
-                    reconciled += 1;
-                }
-                ProductionTerminalObservation::Unavailable { .. } => {}
-            }
-        }
-        Ok(reconciled)
-    }
-
     async fn reconciliation_request(
         &self,
         occurrence_key: &str,
@@ -1298,194 +1241,6 @@ impl ProductionDurableWriter {
         .await
     }
 
-    async fn dispatch_final_use_target<T: FinalUseProductionOutboxTarget + ?Sized>(
-        &self,
-        final_use: &FinalUseAuthority,
-        target: &T,
-        signed: &SignedFinalUseGrant,
-        expected: &FinalUseBinding,
-        receipt: ProductionQueuedReceipt,
-    ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
-        self.verify_authority().await?;
-        self.validate_queued_receipt(&receipt)?;
-        if receipt.inherited_from_generation.is_none() {
-            self.lease
-                .verify_queued_receipt_binding(
-                    &receipt.occurrence_key,
-                    &receipt.event_id,
-                    &receipt.outbox_id,
-                    &receipt.topic,
-                    &receipt.payload_json,
-                    &receipt.payload_sha256,
-                )
-                .await
-                .map_err(|error| match error {
-                    LocalLeaseOutboxError::StaleFence(_)
-                    | LocalLeaseOutboxError::IllegalTransition(_)
-                    | LocalLeaseOutboxError::CasConflict(_) => ProductionWriterError::StaleReceipt,
-                    other => ProductionWriterError::Local(other),
-                })?;
-        }
-        let durable_operation = self
-            .lease
-            .verify_operation_dispatch_binding(&receipt.occurrence_key, target.destination_id())
-            .await
-            .map_err(|error| match error {
-                LocalLeaseOutboxError::StaleFence(_)
-                | LocalLeaseOutboxError::IllegalTransition(_)
-                | LocalLeaseOutboxError::CasConflict(_) => ProductionWriterError::StaleReceipt,
-                other => ProductionWriterError::Local(other),
-            })?;
-        let request = ProductionDispatchRequest {
-            schema_version: PRODUCTION_DURABLE_WRITER_SCHEMA_VERSION,
-            namespace: PRODUCTION_DURABLE_WRITER_NAMESPACE.to_string(),
-            lease_id: receipt.lease_id.clone(),
-            occurrence_key: receipt.occurrence_key.clone(),
-            topic: receipt.topic.clone(),
-            payload_json: receipt.payload_json.clone(),
-            payload_sha256: receipt.payload_sha256.clone(),
-            idempotency_key: receipt.occurrence_key.clone(),
-            operation_scope_sha256: durable_operation.scope_sha256.clone(),
-            operation_subject_id: durable_operation.subject_id.clone(),
-            operation_destination_id: durable_operation.destination_id.clone(),
-            operation_semantic_sha256: durable_operation.operation_semantic_sha256.clone(),
-            operation_policy_generation: durable_operation.policy_generation,
-            expected_predecessor_sha256: durable_operation.expected_predecessor_sha256.clone(),
-            operation_digest: operation_digest(&self.authority, &receipt, &durable_operation),
-        };
-        verify_final_use_dispatch_binding(
-            self.store.owner_agent_id(),
-            target.destination_id(),
-            &durable_operation.scope_sha256,
-            &request,
-            expected,
-        )?;
-
-        // Acquire the retryable owner-local lease first. This claim may be
-        // renewed or taken over after expiry only while the operation has not
-        // crossed the one-shot Indeterminate/effect-entry fence.
-        let owner_claim = self
-            .claim_dispatch_lease(&receipt, PRODUCTION_DISPATCH_CLAIM_LEASE_MS)
-            .await?;
-
-        // Now make the ambiguous external boundary durable. A crash from this
-        // point onward reopens as Indeterminate and must reconcile; the
-        // per-operation claim is no longer allowed to authorize a resend.
-        let inherited_from_generation = receipt.inherited_from_generation;
-        let dispatch_claim_event_id = match inherited_from_generation {
-            Some(source_generation) => {
-                self.lease
-                    .claim_inherited_dispatch(
-                        &receipt.occurrence_key,
-                        &receipt.event_id,
-                        &receipt.outbox_id,
-                        source_generation,
-                        &receipt.topic,
-                        &receipt.payload_json,
-                        &receipt.payload_sha256,
-                        &self.authority.grant_digest,
-                        &request.operation_digest,
-                    )
-                    .await
-            }
-            None => {
-                self.lease
-                    .claim_dispatch(
-                        &receipt.occurrence_key,
-                        &self.authority.grant_digest,
-                        &request.operation_digest,
-                    )
-                    .await
-            }
-        }
-        .map_err(|error| match error {
-            LocalLeaseOutboxError::StaleFence(_)
-            | LocalLeaseOutboxError::IllegalTransition(_)
-            | LocalLeaseOutboxError::CasConflict(_) => ProductionWriterError::StaleReceipt,
-            other => ProductionWriterError::Local(other),
-        })?
-        .event_id;
-        let entered_claim =
-            operation_claims::mark_entered(&self.store, &owner_claim, now_unix_ms()?).await?;
-
-        // Then consume the single-use grant and revalidate it immediately at
-        // target entry. If either check fails before the adapter is entered we
-        // know no external effect happened, so settle local state as Rejected.
-        let token = match final_use.claim(signed, expected) {
-            Ok(token) => token,
-            Err(error) => {
-                if self
-                    .settle_pre_dispatch_rejection(
-                        &receipt.occurrence_key,
-                        inherited_from_generation.is_some(),
-                        format!("final-use claim rejected: {error}"),
-                    )
-                    .await
-                    .is_ok()
-                {
-                    let _ = operation_claims::mark_settled(
-                        &self.store,
-                        &entered_claim,
-                        now_unix_ms().unwrap_or(1),
-                    )
-                    .await;
-                }
-                return Err(ProductionWriterError::FinalUse(error));
-            }
-        };
-        let future = match final_use
-            .with_verified_use(token, expected, || target.dispatch(request.clone()))
-        {
-            Ok(future) => future,
-            Err(error) => {
-                if self
-                    .settle_pre_dispatch_rejection(
-                        &receipt.occurrence_key,
-                        inherited_from_generation.is_some(),
-                        format!("final-use entry rejected: {error}"),
-                    )
-                    .await
-                    .is_ok()
-                {
-                    let _ = operation_claims::mark_settled(
-                        &self.store,
-                        &entered_claim,
-                        now_unix_ms().unwrap_or(1),
-                    )
-                    .await;
-                }
-                return Err(ProductionWriterError::FinalUse(error));
-            }
-        };
-        let outcome = future.await;
-        let settled = if inherited_from_generation.is_some() {
-            self.settle_inherited_dispatch_outcome(request, dispatch_claim_event_id, outcome)
-                .await
-        } else {
-            self.settle_dispatch_outcome(
-                request,
-                &receipt.occurrence_key,
-                dispatch_claim_event_id,
-                outcome,
-            )
-            .await
-        };
-        if let Ok(dispatch_receipt) = settled.as_ref()
-            && dispatch_receipt.target_disposition != ProductionTargetDisposition::Indeterminate
-        {
-            // Local terminality is already durable at this point, so failure
-            // to append the secondary claim-settled marker must not erase a
-            // real destination result or make the operation retryable.
-            let _ = operation_claims::mark_settled(
-                &self.store,
-                &entered_claim,
-                now_unix_ms().unwrap_or(1),
-            )
-            .await;
-        }
-        settled
-    }
-
     async fn settle_pre_dispatch_rejection(
         &self,
         occurrence_key: &str,
@@ -1507,13 +1262,20 @@ impl ProductionDurableWriter {
         outcome: ProductionTargetOutcome,
     ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
         match outcome {
+            ProductionTargetOutcome::Hos2ProtocolConflict { evidence } => {
+                self.settle_hos2_protocol_conflict(request, &evidence).await
+            }
             ProductionTargetOutcome::Committed { receipt } => {
-                let local = self
-                    .reconcile_terminal_observation(
+                let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                    self.settle_hos2_terminal(&request, &receipt, LocalReconcileOutcome::Committed)
+                        .await?
+                } else {
+                    self.reconcile_terminal_observation(
                         &request,
                         TerminalObservation::Committed { receipt: &receipt },
                     )
-                    .await?;
+                    .await?
+                };
                 Ok(ProductionDispatchReceipt {
                     request,
                     state: LocalOutcomeState::Committed,
@@ -1525,12 +1287,16 @@ impl ProductionDurableWriter {
                 })
             }
             ProductionTargetOutcome::NotApplied { reason } => {
-                let local = self
-                    .reconcile_terminal_observation(
+                let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                    self.settle_hos2_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?
+                } else {
+                    self.reconcile_terminal_observation(
                         &request,
                         TerminalObservation::NotApplied { reason: &reason },
                     )
-                    .await?;
+                    .await?
+                };
                 Ok(ProductionDispatchReceipt {
                     request,
                     state: LocalOutcomeState::Rejected,
@@ -1578,10 +1344,22 @@ impl ProductionDurableWriter {
         outcome: ProductionTargetOutcome,
     ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
         match outcome {
+            ProductionTargetOutcome::Hos2ProtocolConflict { evidence } => {
+                self.settle_hos2_protocol_conflict(request, &evidence).await
+            }
             ProductionTargetOutcome::Committed {
                 receipt: target_receipt,
             } => {
-                let applied = self.apply(occurrence_key, target_receipt.clone()).await;
+                let applied = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                    self.settle_hos2_terminal(
+                        &request,
+                        &target_receipt,
+                        LocalReconcileOutcome::Committed,
+                    )
+                    .await
+                } else {
+                    self.apply(occurrence_key, target_receipt.clone()).await
+                };
                 match applied {
                     Ok(local) => Ok(ProductionDispatchReceipt {
                         request,
@@ -1598,7 +1376,12 @@ impl ProductionDurableWriter {
                 }
             }
             ProductionTargetOutcome::NotApplied { reason } => {
-                let local = self.reject(occurrence_key, &reason).await?;
+                let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                    self.settle_hos2_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
+                        .await?
+                } else {
+                    self.reject(occurrence_key, &reason).await?
+                };
                 Ok(ProductionDispatchReceipt {
                     request,
                     state: LocalOutcomeState::Rejected,
@@ -2226,6 +2009,10 @@ pub struct ProductionDispatchRequest {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum ProductionTargetOutcome {
+    /// Native contradiction for this exact request; no external terminality is asserted.
+    Hos2ProtocolConflict {
+        evidence: Box<crate::Hos2ProtocolConflict>,
+    },
     Committed {
         receipt: String,
     },
@@ -2258,11 +2045,25 @@ pub type ProductionDispatchFuture<'a> =
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum ProductionTerminalObservation {
-    Applied { receipt: String },
-    NotApplied { reason: String },
-    Quarantined { reason: String },
-    Indeterminate { reason: String },
-    Unavailable { reason: String },
+    /// Native contradiction for this exact request; no external terminality is asserted.
+    Hos2ProtocolConflict {
+        evidence: Box<crate::Hos2ProtocolConflict>,
+    },
+    Applied {
+        receipt: String,
+    },
+    NotApplied {
+        reason: String,
+    },
+    Quarantined {
+        reason: String,
+    },
+    Indeterminate {
+        reason: String,
+    },
+    Unavailable {
+        reason: String,
+    },
 }
 
 pub type ProductionTerminalObservationFuture<'a> =

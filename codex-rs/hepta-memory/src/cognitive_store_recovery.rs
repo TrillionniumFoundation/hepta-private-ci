@@ -34,6 +34,7 @@ use super::protect_database_file;
 use super::publish_active_database;
 use super::recovered_database_filename;
 use super::resolve_active_database_path;
+use super::sync_cognitive_directory;
 use super::unavailable;
 use super::verify_store;
 use crate::ProductionAuthorityLease;
@@ -214,11 +215,23 @@ impl CognitiveStore {
             cleanup_candidate_sidecars(&candidate)?;
             protect_database_file(&candidate)
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
-            std::fs::File::open(&candidate)
-                .and_then(|file| file.sync_all())
-                .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
-            std::fs::File::open(&canonical_root)
-                .and_then(|directory| directory.sync_all())
+            {
+                let mut options = std::fs::OpenOptions::new();
+                options.read(true);
+                #[cfg(windows)]
+                options.write(true);
+                let file = options.open(&candidate).map_err(|error| {
+                    CognitiveRecoveryError::Unavailable(format!(
+                        "open recovered cognitive database for sync: {error}"
+                    ))
+                })?;
+                file.sync_all().map_err(|error| {
+                    CognitiveRecoveryError::Unavailable(format!(
+                        "sync recovered cognitive database: {error}"
+                    ))
+                })?;
+            }
+            sync_cognitive_directory(&canonical_root)
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
 
             let pool_gate = commit_gate.clone();
@@ -363,7 +376,25 @@ async fn capture(
     connection: &mut SqliteConnection,
     owner: &AgentId,
 ) -> Result<CognitiveRecoveryAnchor, CognitiveStoreError> {
-    let mut schema = REQUIRED_SCHEMA_OBJECTS.to_vec();
+    capture_with_schema(
+        connection,
+        owner,
+        REQUIRED_SCHEMA_OBJECTS,
+        REQUIRED_SCHEMA_ORACLE_SHA256,
+    )
+    .await
+}
+
+// Production always selects the current schema above. The explicit private
+// inputs let migration tests capture a real frozen predecessor schema without
+// changing an anchor or permitting recovery to cross schema generations.
+async fn capture_with_schema(
+    connection: &mut SqliteConnection,
+    owner: &AgentId,
+    required_objects: &[(&str, &str)],
+    required_oracle: &str,
+) -> Result<CognitiveRecoveryAnchor, CognitiveStoreError> {
+    let mut schema = required_objects.to_vec();
     schema.sort_unstable_by_key(|(name, _)| *name);
     let mut schema_hasher = Sha256::new();
     frame_part(
@@ -401,7 +432,7 @@ async fn capture(
         frame_part(&mut schema_hasher, sql.as_bytes());
     }
     let schema_digest = Sha256Digest::from_sha256_output(schema_hasher.finalize());
-    if schema_digest.as_str() != REQUIRED_SCHEMA_ORACLE_SHA256 {
+    if schema_digest.as_str() != required_oracle {
         return Err(CognitiveStoreError::Corrupt(
             "cognitive recovery schema mismatch".to_string(),
         ));

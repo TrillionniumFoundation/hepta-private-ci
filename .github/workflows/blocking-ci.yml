@@ -56,6 +56,7 @@ jobs:
           python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies scripts.tests.test_hepta_ci_scoped_disk scripts.test_hepta_ci_runner_disk scripts.tests.test_hepta_ci_disk_admission
           python3 -m unittest -v scripts.test_hepta_readiness_semantics scripts.test_hepta_ci_cancellation
           python3 -m unittest -v scripts.test_hepta_pon_pair_ci
+          python3 .github/scripts/test_hepta_blocking_ci_fanin.py
           args=(--head "$HEAD_SHA" --github-output "$GITHUB_OUTPUT")
           if [ "$EVENT_NAME" = "pull_request" ]; then
             args+=(--base "$BASE_SHA")
@@ -433,40 +434,4 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ALLOWED_SKIPPED="$(
-            python3 - <<'PY'
-          import json
-          import os
-          for name in ("NATIVE", "FULL_REPO", "PON_PAIR", "RUNTIME_CODEX", "CHAT_OWNER", "LEARNING"):
-              if os.environ.get(name) not in ("true", "false"):
-                  raise SystemExit(f"invalid or missing scope decision: {name}")
-          native = os.environ["NATIVE"] == "true"
-          full = os.environ["FULL_REPO"] == "true"
-          allowed = []
-          if os.environ["PON_PAIR"] == "false":
-              allowed.append("pon-native-pair")
-          if os.environ["LEARNING"] == "false" and not full:
-              allowed.append("learning-artifacts-qualification")
-          runtime_codex = os.environ["RUNTIME_CODEX"]
-          if runtime_codex not in {"true", "false"}:
-              raise SystemExit("runtime.codex scope is missing or invalid")
-          if runtime_codex == "false":
-              allowed.append("runtime-codex")
-          if not (native or full):
-              allowed.append("hepta-contract-gate")
-          chat_owner = os.environ["CHAT_OWNER"]
-          if chat_owner not in {"true", "false"}:
-              raise SystemExit("chat owner scope is missing or invalid")
-          if chat_owner == "false":
-              allowed.append("hepta-chat-owner")
-          if not full:
-              allowed += ["bazel", "cargo-deny", "repo-checks", "rust-ci", "sdk"]
-          if not (native and not full):
-              allowed.append("hepta-scoped")
-          if not (not native and not full):
-              allowed.append("lightweight")
-          print(json.dumps(allowed))
-          PY
-          )"
-          export ALLOWED_SKIPPED
-          python3 .github/scripts/check_ci_results.py
+          python3 .github/scripts/hepta_blocking_ci_fanin.py

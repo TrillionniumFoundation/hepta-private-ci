@@ -40,6 +40,9 @@ use crate::AgentdConfig;
 use crate::AgentdError;
 use crate::grant_provider_worker::GrantProviderWorker;
 
+#[path = "production_writer_reauthorization.rs"]
+mod reauthorization;
+
 /// Externally owned grant source. Agentd asks for a grant bound to the exact
 /// FinalUseBinding; it never receives or constructs the issuer signing key.
 /// Implementations must bound their synchronous work. The original host runs

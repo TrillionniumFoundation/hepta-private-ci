@@ -31,6 +31,8 @@ mod evidence_host;
 mod evidence_trust;
 mod grant_provider_worker;
 mod hcsn_pen_model;
+#[cfg(target_os = "linux")]
+mod hos2_device;
 mod intelligence_identity;
 mod intelligence_ingress;
 mod intelligence_product;
@@ -72,6 +74,8 @@ pub use hcsn_pen_model::HcsnPenModelErrorV1;
 pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
 pub use hcsn_pen_model::PublishedHcsnPenPhaseModelV1;
+#[cfg(target_os = "linux")]
+pub use hos2_device::AgentdHos2Device;
 pub use shared_terminal_cell::AgentdSharedReplayHostV1;
 pub use shared_terminal_cell::PublishedSharedTerminalCandidateV1;
 pub use shared_terminal_cell::PublishedSharedTerminalModelV1;
