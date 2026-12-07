@@ -113,6 +113,10 @@ def restore_bound_checkpoint(path, expected_sha):
 
 def next_use(path, expected_sha, request):
     payload, weights, costs = restore_bound_checkpoint(path, expected_sha)
+    return restored_prediction(payload, weights, costs, expected_sha, request)
+
+
+def restored_prediction(payload, weights, costs, expected_sha, request):
     if set(request) != {"schema", "features", "task_ids", "feature_profile_sha256"}:
         raise ValueError("next-use accepts declared features and public identities only, never targets")
     if request["schema"] != "hepta.masked-credit-next-input.v1" or request["feature_profile_sha256"] != payload["feature_profile_sha256"]:
@@ -143,9 +147,10 @@ def main():
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--expected-sha", required=True)
     args = parser.parse_args()
+    payload, weights, costs = restore_bound_checkpoint(args.checkpoint, args.expected_sha)
     # No outcome or reference implementation crosses this inference boundary.
     request = json.loads(sys.stdin.buffer.readline(16385))
-    print(canonical(next_use(args.checkpoint, args.expected_sha, request)))
+    print(canonical(restored_prediction(payload, weights, costs, args.expected_sha, request)))
 
 
 if __name__ == "__main__":
