@@ -1,8 +1,9 @@
 # Integrated cell research snapshot
 
 This branch combines committed research sources and the independently tested
-native runtime stack. It is an isolated research snapshot, without a main merge
-or a remote push. Source integration alone does not qualify seven native cells,
+native runtime stack. It is an isolated research snapshot without a main merge.
+Any later publication of a research branch has its own fixed-SHA push receipt.
+Source integration alone does not qualify seven native cells,
 an autonomous software agent, or recursive self-improvement.
 
 ## Source chain
@@ -66,6 +67,39 @@ artifact, qualification file, or historical source manifest. In particular,
 the original software-v2 frozen capsule retains its own original identity.
 The original import manifests describe the mechanical-import stages;
 `FORMAT_RESULT.json` is the explicit subsequent transformation record.
+
+## Subsequent committed research stages
+
+The clock-sensitivity subtree from
+`2968b8af9c1cffd6bb25ccfbba4c2c5deb0a8f94` contributes 295 exactly copied
+files, including its original failures, source seals, native C kernel and
+retained experiment evidence. Its v2 confirmation remains pending at that
+source snapshot. `clock-sensitivity-source.json` records every blob and mode.
+
+The software pair-calibration source, immutable capsule, original model evidence,
+failed selection-scope calibration audit, and selected-policy host evaluator are
+copied from committed root stages through
+`51323a7cd635876d19e1886c1286061397fd2e66`. Their individual import manifests
+preserve each source stage. Pair evaluation's two actual local integration
+checks pass. A cloud request in progress is not a scientific pass or native
+execution authorization.
+
+Real software-retention development versions 1, 2 and 3 now have complete
+compressed evidence in `qualification/cell-retention-closure-20261207/`.
+They retain the shared-update failure, linear-curvature repair, ordinary
+dual-ridge generalization failure, and the final safe-readout reuse control.
+Version 3 finds the same reuse/split decisions as ordinary selection. It saves
+some inference parameters but does not establish improved semantic competence
+or an advantage over the strong monolith. No retention confirmation file was
+opened.
+
+The latest readout stage has ten numerical/state checks plus four end-to-end
+runner checks, all passing before formatting. The actual repository formatter
+then completes with locked Ruff 0.15.13; all seven changed Python files retain
+their AST. `SOFTWARE_RUNNER_FORMAT_v3.json` additionally verifies 410 protected
+origin files remain unchanged and the native subtree still exactly matches
+the separately qualified `16d786119` source. The complete v1/v2/v3 evidence and
+all older immutable source capsules are preserved.
 
 ## Scientific boundaries
 

@@ -40,7 +40,7 @@ an ordinary model-selection explanation that must remain visible.
 | Strong context-conditioned monolith | 0.1595300 | 0.2000 | 3,075 | 63,344,640 | 312.7 |
 | Training-prevalence constant | 0.1600000 | 0.2000 | 3 | no feature model | separate diagnostic |
 
-The fixed-reuse arm stores one third as many parameter scalars as full private
+The fixed-reuse arm stores about one third as many parameter scalars as full private
 heads and has zero old-function forgetting, but it still matches the failure
 majority classifier. The adaptive model saves 1,024 stored scalars relative to
 full private heads while paying for all three proposals. It does not beat the
