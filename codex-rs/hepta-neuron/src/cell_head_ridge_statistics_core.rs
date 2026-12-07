@@ -11,6 +11,7 @@ use super::super::validate_samples_for_targets;
 use super::CELL_HEAD_ACTION_ONLY_SOURCE_SET_PROFILE_V1;
 use super::CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1;
 use super::CELL_HEAD_RIDGE_STATISTICS_PROFILE_V1;
+use super::interval::{self, CellHeadRidgeQualificationV1, FitSolver};
 use super::MAX_ROWS;
 use super::Q;
 use super::RowIdentity;
@@ -259,6 +260,17 @@ impl MomentView<'_> {
         plan: &CellHeadRidgePlanV1,
         started: Instant,
     ) -> Result<CellHeadFitV1, CellHeadRidgeError> {
+        self.fit_using(parent, plan, started, FitSolver::Original)
+            .map(|(fit, _)| fit)
+    }
+
+    pub(super) fn fit_using(
+        self,
+        parent: &CellHeadV1,
+        plan: &CellHeadRidgePlanV1,
+        started: Instant,
+        solver: FitSolver,
+    ) -> Result<(CellHeadFitV1, CellHeadRidgeQualificationV1), CellHeadRidgeError> {
         if parent != self.parent {
             return Err(CellHeadRidgeError::Binding);
         }
@@ -270,6 +282,10 @@ impl MomentView<'_> {
         let ku = k as u64;
         let payload = 8 * (2 * pu * pu + 2 * ku * pu + 4 * pu);
         let terms = ku * pu + (pu * pu * pu - pu) / 6 + (pu + ku) * pu * (2 * pu - 1);
+        let (payload, terms) = match solver {
+            FitSolver::Original => (payload, terms),
+            FitSolver::Interval => interval::budget(pu, ku, terms),
+        };
         if payload > plan.maximum_solver_payload_bytes || terms > plan.maximum_solver_multiply_adds
         {
             return Err(CellHeadRidgeError::Budget);
@@ -298,7 +314,13 @@ impl MomentView<'_> {
             }
         }
         let solver_started = Instant::now();
-        let solution = cell_head_ridge_solver::solve(gram, rhs, p, k)?;
+        let (solution, qualification) = match solver {
+            FitSolver::Original => (
+                cell_head_ridge_solver::solve(gram, rhs, p, k)?,
+                CellHeadRidgeQualificationV1::OriginalSolverFallback,
+            ),
+            FitSolver::Interval => interval::solve(self, plan.ridge, gram, rhs)?,
+        };
         let solver_elapsed_nanos = solver_started.elapsed().as_nanos();
         let freeze_started = Instant::now();
         let mut weights = parent.weights_q24().to_vec();
@@ -370,6 +392,13 @@ impl MomentView<'_> {
                 &plan.maximum_solver_multiply_adds.to_be_bytes(),
             ]),
         };
+        let plan_digest = match solver {
+            FitSolver::Original => plan_digest,
+            FitSolver::Interval => Digest32::of_parts(&[
+                interval::CELL_HEAD_RIDGE_INTERVAL_STATISTICS_PROFILE_V1.as_bytes(),
+                plan_digest.as_array(),
+            ]),
+        };
         let receipt = CellHeadFitReceiptV1 {
             parent_head_digest: parent.head_digest(),
             candidate_head_digest: digest,
@@ -386,11 +415,14 @@ impl MomentView<'_> {
             freeze_elapsed_nanos,
             authority: AuthorityPosture::DENY_ALL,
         };
-        Ok(CellHeadFitV1 {
-            artifact,
-            receipt,
-            training_ids: self.rows.iter().map(|row| row.row_id).collect(),
-            training_inputs: self.rows.iter().map(|row| row.input_digest).collect(),
-        })
+        Ok((
+            CellHeadFitV1 {
+                artifact,
+                receipt,
+                training_ids: self.rows.iter().map(|row| row.row_id).collect(),
+                training_inputs: self.rows.iter().map(|row| row.input_digest).collect(),
+            },
+            qualification,
+        ))
     }
 }

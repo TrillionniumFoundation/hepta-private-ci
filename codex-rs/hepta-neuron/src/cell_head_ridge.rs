@@ -42,6 +42,10 @@ pub use statistics::CellHeadActionOnlyStatisticsV1;
 pub use statistics::CellHeadRidgeCertificateV1;
 pub use statistics::CellHeadRidgeGapUpperBoundV1;
 pub use statistics::CellHeadRidgeStatisticsV1;
+pub use statistics::CELL_HEAD_RIDGE_INTERVAL_STATISTICS_PROFILE_V1;
+pub use statistics::CellHeadRidgeIntervalFitReceiptV1;
+pub use statistics::CellHeadRidgeIntervalFitV1;
+pub use statistics::CellHeadRidgeQualificationV1;
 
 pub const CELL_HEAD_RIDGE_PROFILE_V1: &str = "cell-head-affine-ridge-native-f64-q24-v1";
 const Q24: f64 = 16_777_216.0;
@@ -54,6 +58,8 @@ pub struct CellHeadRidgePlanV1 {
     /// allocator metadata and process RSS. Admission precedes solver allocation.
     pub maximum_solver_payload_bytes: u64,
     /// Dot-product terms and prior multiply-adds; not total FLOPs or wall time.
+    /// The interval statistics profile also charges a conservative upper bound
+    /// for outward arithmetic and a full original-solver fallback.
     pub maximum_solver_multiply_adds: u64,
 }
 
