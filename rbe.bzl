@@ -11,6 +11,17 @@ def _rbe_platform_repo_impl(rctx):
     else:
         fail("Unsupported host arch for rbe platform: {}".format(arch))
 
+    image = "docker://docker.io/mbolin491/codex-bazel@sha256:" + image_sha
+    private_mode = rctx.os.environ.get("HEPTA_RBE_PRIVATE_REGISTRY", "")
+    private_image = rctx.os.environ.get("HEPTA_RBE_PRIVATE_IMAGE", "")
+    if private_mode or private_image:
+        # A separate, source-bound workflow qualifies this exact ARM image.
+        # No AMD image is admitted before its own publication and reader gates.
+        expected = "ghcr.io/trillionniumfoundation/hepta-rbe-openssh@sha256:c33cb1ebf3c53d71ad8187ff54370ed9440be8649d17e2d91a1d6b66d6644238"
+        if private_mode != "true" or exec_arch != "arm64" or private_image != expected:
+            fail("Private RBE image is outside the reviewed architecture and digest")
+        image = "docker://" + private_image
+
     rctx.file("BUILD.bazel", """\
 platform(
     name = "rbe_platform",
@@ -23,8 +34,8 @@ platform(
     exec_properties = {{
         # Ubuntu-based image that includes git, python3, dotslash, and other
         # tools that various integration tests need.
-        # Verify at https://hub.docker.com/layers/mbolin491/codex-bazel/latest/images/sha256:{image_sha}
-        "container-image": "docker://docker.io/mbolin491/codex-bazel@sha256:{image_sha}",
+        # Private qualification is an explicit opt-in; ordinary CI keeps its baseline.
+        "container-image": "{image}",
         "Arch": "{arch}",
         "OSFamily": "Linux",
     }},
@@ -33,10 +44,11 @@ platform(
 """.format(
         cpu = cpu,
         arch = exec_arch,
-        image_sha = image_sha,
+        image = image,
     ))
 
 rbe_platform_repository = repository_rule(
     implementation = _rbe_platform_repo_impl,
+    environ = ["HEPTA_RBE_PRIVATE_REGISTRY", "HEPTA_RBE_PRIVATE_IMAGE"],
     doc = "Sets up a platform for remote builds with an Arch exec_property matching the host.",
 )

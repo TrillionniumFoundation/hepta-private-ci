@@ -1,0 +1,108 @@
+name: Private RBE original Operator qualification
+
+on:
+  push:
+    branches:
+      - integration/rust-consolidation-20261205-batch70-reviewed-runtime
+    paths:
+      - rbe.bzl
+      - .github/workflows/hepta-rbe-private-consumer.yml
+      - .github/scripts/private_rbe_consumer.py
+      - .github/scripts/test_private_rbe_consumer.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: hepta-rbe-private-consumer-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  arm64:
+    if: >-
+      github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+      github.ref == 'refs/heads/integration/rust-consolidation-20261205-batch70-reviewed-runtime'
+    name: ARM64 original roster on private RBE
+    runs-on: ubuntu-24.04-arm
+    # The original failed RBE workflow at 34c547e used 120 minutes.
+    # This consumer budget is separate from the completed image-build deadline.
+    timeout-minutes: 120
+    environment:
+      name: bazel
+      deployment: false
+    env:
+      GIT_NO_LAZY_FETCH: "1"
+      CODEX_BAZEL_CI_RUNNER_EXECUTION: "false"
+      HEPTA_RBE_PRIVATE_REGISTRY: "true"
+      HEPTA_RBE_SOURCE_SHA: ${{ github.sha }}
+      HEPTA_RBE_PRIVATE_IMAGE: ghcr.io/trillionniumfoundation/hepta-rbe-openssh@sha256:c33cb1ebf3c53d71ad8187ff54370ed9440be8649d17e2d91a1d6b66d6644238
+      HEPTA_RBE_EVIDENCE: ${{ runner.temp }}/rbe-private-${{ github.run_id }}-${{ github.run_attempt }}
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Prepare original Bazel CI tools
+        uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: aarch64-unknown-linux-gnu
+          cache-scope: private-rbe-original-roster
+
+      - name: Qualify this job's read-only package credential
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+          HEPTA_RBE_REGISTRY_USERNAME: ${{ github.actor }}
+          HEPTA_RBE_REGISTRY_PASSWORD: ${{ github.token }}
+        run: python3 .github/scripts/private_rbe_consumer.py prepare
+
+      - name: Run the complete original remote test roster
+        id: remote_tests
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+          HEPTA_RBE_REGISTRY_USERNAME: ${{ github.actor }}
+          HEPTA_RBE_REGISTRY_PASSWORD: ${{ github.token }}
+          # Use Bazel's expanded JSON observer instead of simultaneous compact output.
+          CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR: ""
+        shell: bash
+        run: |
+          ./.github/scripts/run-bazel-ci.sh \
+            --print-failed-action-summary \
+            --print-failed-test-logs \
+            -- \
+            test \
+            --test_tag_filters=-argument-comment-lint \
+            --test_verbose_timeout_warnings \
+            --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
+            --execution_log_json_file="${HEPTA_RBE_EVIDENCE}/execution.json" \
+            --build_event_json_file="${HEPTA_RBE_EVIDENCE}/bep.json" \
+            -- \
+            //... \
+            -//third_party/v8:all \
+            -//codex-rs/v8-poc:v8-poc-unit-tests
+
+      - name: Verify actual remote Operator executions and unchanged source
+        if: always() && !cancelled()
+        env:
+          HEPTA_RBE_TEST_STEP: ${{ steps.remote_tests.outcome }}
+        run: python3 .github/scripts/private_rbe_consumer.py verify
+
+      - name: Audit retained artifacts before upload
+        id: artifact_audit
+        if: always() && !cancelled()
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+          HEPTA_RBE_REGISTRY_USERNAME: ${{ github.actor }}
+          HEPTA_RBE_REGISTRY_PASSWORD: ${{ github.token }}
+        run: python3 .github/scripts/private_rbe_consumer.py audit
+
+      - name: Retain complete consumer evidence
+        if: always() && !cancelled() && steps.artifact_audit.outcome == 'success'
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: private-rbe-arm64-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.HEPTA_RBE_EVIDENCE }}
+          if-no-files-found: error
