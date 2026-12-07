@@ -111,6 +111,9 @@ impl AgentdObservedInvocationInputV1 {
     pub fn run_context_bytes(&self) -> &[u8] {
         self.record.run_context.as_bytes()
     }
+    pub fn run_id(&self) -> &str {
+        &self.record.run_id
+    }
     pub fn anchor(&self) -> JournalAnchor {
         self.anchor
     }
@@ -122,6 +125,20 @@ impl AgentdObservedInvocationInputV1 {
     }
     pub fn authority(&self) -> AuthorityPosture {
         AuthorityPosture::DENY_ALL
+    }
+
+    pub(crate) fn require_owner_run(
+        &self,
+        identity: &AgentdIdentity,
+        run_id: &codex_hepta_types::StableId,
+    ) -> Result<(), PredecisionInputErrorV1> {
+        if self.record.owner != identity.agent_id.as_str()
+            || self.record.spawn_generation != identity.spawn_generation
+            || self.record.run_id != run_id.as_str()
+        {
+            return Err(PredecisionInputErrorV1::ContextMismatch);
+        }
+        Ok(())
     }
 
     /// Compare against the actual recovered RunStart observation, not a caller's
@@ -291,9 +308,9 @@ pub(crate) async fn capture_canonical_input(
     record: &codex_hepta_learning_ledger::RunStartRecordV1,
     run: &CanonicalIntelligenceRunRequestV1,
     request: &CalibratedDecisionRequestV1,
-) -> Result<(), crate::AgentdError> {
+) -> Result<Option<AgentdObservedInvocationInputV1>, crate::AgentdError> {
     let Some(owner) = state.predecision_input_owner.get() else {
-        return Ok(());
+        return Ok(None);
     };
     let permit = Arc::clone(&owner.blocking)
         .try_acquire_owned()
@@ -326,12 +343,12 @@ pub(crate) async fn capture_canonical_input(
     let request = request.clone();
     // Dropping the caller cannot cancel entered blocking I/O. The original
     // capture remains historical input; cancellation never implies a Decision.
-    tokio::task::spawn_blocking(move || {
+    let observed = tokio::task::spawn_blocking(move || {
         let _permit = permit;
         owner.capture(&identity, &source, &run, &request)
     })
     .await
     .map_err(|_| crate::AgentdError::Invalid("predecision capture completion unknown".into()))?
     .map_err(|e| crate::AgentdError::Invalid(e.to_string()))?;
-    Ok(())
+    Ok(Some(observed))
 }

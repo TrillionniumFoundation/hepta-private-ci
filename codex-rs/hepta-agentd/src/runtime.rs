@@ -81,8 +81,33 @@ pub async fn run(
     let intuition_policy_host = config.intuition_policy_host();
     let intelligence_product = config.intelligence_product_runner();
     let intelligence_invocation = config.intelligence_invocation_provider();
+    let registered_software = config.registered_software_execution();
     let objective_input_owner = config.objective_input_owner();
     let predecision_input_owner = config.predecision_input_owner();
+    let cell_learning_observation_owner = config.cell_learning_observation_owner();
+    if let Some(host) = &registered_software {
+        let policy = intuition_policy_host.as_ref().ok_or_else(|| {
+            AgentdError::Invalid("registered software requires the actual policy owner".into())
+        })?;
+        policy
+            .require_learning_sink(&host.learning)
+            .map_err(|e| AgentdError::Invalid(e.to_string()))?;
+        if intelligence_product.is_none()
+            || intelligence_invocation.is_none()
+            || cell_learning_observation_owner.is_none()
+        {
+            return Err(AgentdError::Invalid(
+                "registered software requires the original canonical live producer".into(),
+            ));
+        }
+    }
+    if cell_learning_observation_owner.is_some()
+        && (predecision_input_owner.is_none() || intuition_policy_host.is_none())
+    {
+        return Err(AgentdError::Invalid(
+            "cell learning observations require original predecision capture and authenticated policy".into(),
+        ));
+    }
     if predecision_input_owner.is_some() && objective_input_owner.is_none() {
         return Err(AgentdError::Invalid(
             "predecision requires original objective capture".into(),
@@ -125,6 +150,11 @@ pub async fn run(
             AgentdError::Invalid("intelligence invocation provider already attached".to_string())
         })?;
     }
+    if let Some(host) = registered_software {
+        state.registered_software.set(host).map_err(|_| {
+            AgentdError::Invalid("registered software host already attached".into())
+        })?;
+    }
     if let Some(owner) = objective_input_owner {
         owner.require_identity(&identity)?;
         state.objective_input_owner.set(owner).map_err(|_| {
@@ -139,6 +169,15 @@ pub async fn run(
             .predecision_input_owner
             .set(owner)
             .map_err(|_| AgentdError::Invalid("predecision input owner already attached".into()))?;
+    }
+    if let Some(owner) = cell_learning_observation_owner {
+        owner.require_identity(&identity)?;
+        state
+            .cell_learning_observation_owner
+            .set(owner)
+            .map_err(|_| {
+                AgentdError::Invalid("cell learning observation owner already attached".into())
+            })?;
     }
     if let Some(current) = retrieval_context {
         state

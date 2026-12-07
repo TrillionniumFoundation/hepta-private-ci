@@ -16,11 +16,28 @@ mod authbus_trust;
 mod automation;
 mod automation_effect_host;
 mod automation_recovery;
+mod bounded_execution_measurements;
+mod bounded_execution_membership;
+mod bounded_execution_readiness;
+mod bounded_execution_reports;
 mod browser_servo;
 mod cell_head_artifact_publication;
 mod cell_head_memory_source;
 mod cell_head_model_update_lease;
 mod cell_head_source_set_model_update_lease;
+mod cell_learning_cold_start;
+mod cell_learning_dataset;
+mod cell_learning_runtime;
+#[cfg(unix)]
+mod cell_learning_training;
+mod cell_semantic_binding;
+mod cell_semantic_example;
+#[cfg(unix)]
+mod cell_semantic_process;
+#[cfg(unix)]
+mod cell_semantic_provider;
+mod cell_semantic_source;
+mod cell_semantic_wire;
 pub mod cell_split_owner;
 mod client;
 mod cognitive_context;
@@ -58,6 +75,10 @@ mod predecision_input;
 mod production_writer_host;
 mod prompt_runtime;
 mod qualification_writer;
+mod registered_software_action;
+mod registered_software_outcome;
+mod registered_software_process;
+mod registered_software_result;
 mod reserved_terminal_source_binding;
 mod runtime;
 mod runtime_tasks;
@@ -92,6 +113,53 @@ pub use cell_head_model_update_lease::CellHeadModelUpdateLeaseV1;
 pub use cell_head_model_update_lease::cell_head_model_update_binding_v1;
 pub use cell_head_source_set_model_update_lease::CellHeadSourceSetModelUpdateLeaseV1;
 pub use cell_head_source_set_model_update_lease::cell_head_source_set_model_update_binding_v1;
+pub use cell_learning_cold_start::CELL_HEAD_COLD_SCORER_CONTRACT_V1;
+pub use cell_learning_cold_start::CellHeadColdAdmissionV1;
+pub use cell_learning_cold_start::CellHeadColdAttemptV1;
+pub use cell_learning_cold_start::CellHeadColdStartAuthorityV1;
+pub use cell_learning_cold_start::CellHeadColdStartPolicyV1;
+pub use cell_learning_cold_start::CellHeadColdStartResultV1;
+pub use cell_learning_cold_start::CellHeadScoredPolicyInputV1;
+pub use cell_learning_cold_start::cell_head_cold_start_binding_v1;
+pub use cell_learning_dataset::AgentdCellLearningDatasetV1;
+pub use cell_learning_dataset::CellLearningDatasetErrorV1;
+pub use cell_learning_runtime::AgentdCellLearningObservationOwnerV1;
+pub use cell_learning_runtime::AgentdCellLearningObservationV1;
+pub use cell_learning_runtime::CellLearningObservationCapacityV1;
+pub use cell_learning_runtime::CellLearningSampleUseV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningCandidateRouteV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningRuntimeOwnersV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningTargetV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningTrainingAttemptV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningTrainingExecutionV1;
+#[cfg(unix)]
+pub use cell_learning_training::CellLearningTrainingResultV1;
+#[cfg(unix)]
+pub use cell_learning_training::train_agentd_cell_observations_v1;
+pub use cell_semantic_example::AgentdSemanticCellLearningExampleV1;
+#[cfg(unix)]
+pub use cell_semantic_process::SoftwarePredictionProcessConfigV1;
+#[cfg(unix)]
+pub use cell_semantic_process::SoftwarePredictionProcessV1;
+#[cfg(unix)]
+pub use cell_semantic_provider::RegisteredSoftwareInvocationProviderV1;
+#[cfg(unix)]
+pub use cell_semantic_provider::RegisteredSoftwareInvocationTaskV1;
+#[cfg(unix)]
+pub use cell_semantic_provider::SoftwareOwnerComposerV1;
+pub use cell_semantic_source::SemanticActivationV1;
+pub use cell_semantic_source::SemanticInferenceCostV1;
+pub use cell_semantic_source::SoftwarePredictionObservationV1;
+pub use cell_semantic_wire::SemanticEncoderIdentityV1;
+pub use cell_semantic_wire::SemanticPredictionResultV1;
+pub use cell_semantic_wire::SoftwareInferenceRequestV1;
+pub use cell_semantic_wire::SoftwarePublicCandidateV1;
+pub use cell_semantic_wire::SoftwarePublicViewV1;
 pub use cross_owner_terminal::CrossOwnerTerminalPreviewV1;
 pub use cross_owner_terminal::CrossOwnerTerminalRecipientPolicyV1;
 pub use cross_owner_terminal::CrossOwnerTerminalReuseRequestV1;
@@ -138,6 +206,13 @@ pub mod test_support;
 mod topology_plasticity_host;
 
 pub use authbus_ingress::authbus_text_claims;
+pub use bounded_execution_readiness::AgentdEvaluationPurposeV1;
+pub use bounded_execution_readiness::BoundedExecutionUseBindingV1;
+pub use bounded_execution_readiness::BoundedExecutionUseContextV1;
+pub use bounded_execution_readiness::SignedBoundedExecutionReadinessV1;
+pub use bounded_execution_reports::BoundedExecutionOriginalReportsV1;
+pub use bounded_execution_reports::BoundedExecutionQualificationV1;
+pub use bounded_execution_reports::BoundedExecutionReportPinsV1;
 pub use browser_servo::BrowserFinalUseInvocation;
 pub use browser_servo::BrowserServoCall;
 pub use browser_servo::BrowserServoError;
@@ -328,6 +403,18 @@ pub use prompt_runtime::AgentdPromptPipelineOwner;
 pub use prompt_runtime::AgentdPromptRuntimeError;
 pub use prompt_runtime::AgentdPromptRuntimeOwner;
 pub use prompt_runtime::PromptRuntimeStageDisposition;
+pub use registered_software_action::PreparedRegisteredSoftwareActionV1;
+pub use registered_software_action::RegisteredSoftwareActionRequestV1;
+pub use registered_software_action::RegisteredSoftwareExecutionHostV1;
+pub use registered_software_outcome::RegisteredSoftwareObserverV1;
+pub use registered_software_outcome::RegisteredSoftwareOutcomeAcknowledgedErrorV1;
+pub use registered_software_outcome::RegisteredSoftwareOutcomeOwnerV1;
+pub use registered_software_outcome::RegisteredSoftwareOutcomeReceiptV1;
+pub use registered_software_outcome::RegisteredSoftwareOutcomeSignaturesV1;
+pub use registered_software_outcome::RegisteredSoftwareOutcomeSigningV1;
+pub use registered_software_process::RegisteredSoftwareProcessConfigV1;
+pub use registered_software_process::RegisteredSoftwareProcessV1;
+pub use registered_software_result::RegisteredSoftwareActionObservationV1;
 pub use runtime::run;
 pub use runtime_tasks::RuntimeTaskFailure;
 pub use runtime_tasks::RuntimeTasks;

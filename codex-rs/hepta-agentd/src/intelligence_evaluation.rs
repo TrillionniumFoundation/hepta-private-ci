@@ -148,6 +148,7 @@ impl AgentdEvaluationSessionV1 {
 pub enum AgentdIntelligenceEvaluationError {
     Binding,
     Ineligible,
+    BoundedReadiness(String),
     Evidence(SignedEvidenceError),
     Evaluation(SignedEvaluationError),
 }

@@ -1,0 +1,131 @@
+{
+  "account": "qiqian",
+  "account_identity_sha256": "4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325",
+  "created_at": "2026-12-07T13:44:42.191217+00:00",
+  "digest": "cd05c08c5b6fd01fef83c1e96dbff41699bd5a8b42753487b67b2b8da0064a18",
+  "effects": {
+    "submit": {
+      "at": "2026-12-07T13:44:44.107236+00:00",
+      "status": "confirmed"
+    }
+  },
+  "evaluation": {
+    "automatic_account_rotation": false,
+    "candidates": [
+      {
+        "account": "qiqian",
+        "account_identity_sha256": "4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325",
+        "authenticated": true,
+        "blockers": [],
+        "completed_at": "2026-12-07T13:44:42.185902+00:00",
+        "notebook_scope_ready": false,
+        "observed_at": "2026-12-07T13:44:35.697015+00:00",
+        "provider": "kaggle",
+        "ready": true,
+        "resource": {
+          "accelerator": "cpu",
+          "eligible": true,
+          "remaining_seconds": 104539.54
+        },
+        "submission_ready": true,
+        "submission_route": "SaveKernel.targetless-new-title.v1"
+      }
+    ],
+    "elapsed_seconds": 6.489,
+    "observed_at": "2026-12-07T13:44:42.186112+00:00",
+    "quota_is_allocation_guarantee": false,
+    "schema": "hepta-compute-evaluation-v1"
+  },
+  "events": [
+    {
+      "at": "2026-12-07T13:44:42.191229+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-07T13:44:42.305781+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-07T13:44:44.107263+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-07T13:44:56.285162+00:00",
+      "event": "effect_response_received",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-07T13:45:03.891651+00:00",
+      "event": "observed_original_binding"
+    }
+  ],
+  "execution_configuration": {
+    "network": "disabled",
+    "visibility": "private_notebook"
+  },
+  "execution_source": {
+    "manifest_name": "hepta-execution-manifest.json",
+    "original_sha256": "c4048cf6bccaee4e96b72d0398218cedbf3951f08efb4ae080c16e670c9f63a4",
+    "path": "/home/qian-qi/.local/state/hepta-compute/jobs/a9dc928f2043989f3446c0b781d65602835c95826123e47fb71fbe0781e8ee94/execution.py",
+    "protocol": "kaggle-execution-manifest-v1",
+    "sha256": "5f2ce9f5fc3eb131d61aa66742e434d599af83ebfa81ad1222b1675bc3123d65"
+  },
+  "intent": {
+    "accelerator": "cpu",
+    "artifacts": [
+      "evidence.tar.gz",
+      "result.json"
+    ],
+    "kaggle_internet": false,
+    "kaggle_private": true,
+    "requested_account": "qiqian",
+    "requested_provider": "kaggle",
+    "source_sha256": "c4048cf6bccaee4e96b72d0398218cedbf3951f08efb4ae080c16e670c9f63a4",
+    "timeout": 1800
+  },
+  "lease_until": 0,
+  "provider": "kaggle",
+  "provider_request_id": "hc-a9dc928f2043989f3446c0b781d65602835c9582",
+  "provision_key": "hc-a9dc928f2043989f3446c0b781d65602835c9582",
+  "receipts": {
+    "observation": {
+      "event_count": 6,
+      "identity_verified": true,
+      "input_digest": "70df1d72449ddcd0d476ced47545a70057e937e853625f9fad99df00194b440c",
+      "kernel_id": 150271509,
+      "kernel_session_id": null,
+      "notebook_ref": "alexqipku/hepta-hc-a9dc928f2043989-a1eb2bdc768fe1482985cc8f",
+      "notebook_version": 1,
+      "remote_effect_unknown": false,
+      "remote_state": "RUNNING",
+      "remote_submission_state": "ACKNOWLEDGED",
+      "request_id": "hc-a9dc928f2043989f3446c0b781d65602835c9582",
+      "schema": "hepta-kaggle-job-v1",
+      "submission_state": "ACCEPTED",
+      "updated_at": "2026-12-07T13:45:03.807954+00:00"
+    },
+    "submit": {
+      "event_count": 5,
+      "identity_verified": false,
+      "input_digest": "70df1d72449ddcd0d476ced47545a70057e937e853625f9fad99df00194b440c",
+      "kernel_id": 150271509,
+      "kernel_session_id": null,
+      "notebook_ref": "alexqipku/hepta-hc-a9dc928f2043989-a1eb2bdc768fe1482985cc8f",
+      "notebook_version": 1,
+      "remote_effect_unknown": false,
+      "remote_state": "UNKNOWN",
+      "remote_submission_state": "ACKNOWLEDGED",
+      "request_id": "hc-a9dc928f2043989f3446c0b781d65602835c9582",
+      "schema": "hepta-kaggle-job-v1",
+      "submission_state": "ACCEPTED",
+      "updated_at": "2026-12-07T13:44:56.245725+00:00"
+    }
+  },
+  "request_id": "hepta-cells-ca1a-clock-v2-confirm-860209",
+  "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+  "schema": "hepta-compute-job-v1",
+  "source": "/home/qian-qi/.local/state/hepta-compute/jobs/a9dc928f2043989f3446c0b781d65602835c95826123e47fb71fbe0781e8ee94/source.py",
+  "state": "RUNNING",
+  "updated_at": "2026-12-07T13:45:03.891630+00:00"
+}

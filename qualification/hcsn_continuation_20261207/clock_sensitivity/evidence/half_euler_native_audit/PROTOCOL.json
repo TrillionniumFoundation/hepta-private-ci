@@ -1,0 +1,60 @@
+{
+  "purpose": "same-compiler all-feature replay and primary paired cost",
+  "source_sha256": {
+    "audit_native_clock.py": "8f898e407a3a1e4829eb119f7f5b406301372c23baa8d88e9125d6fdb9a2194e",
+    "native_clock.py": "d28864559baa924bb47b8663c9da319fa4ee3be75a4064e944e6af8a4eeb7186",
+    "clock_kernel.c": "f5aa36a2ec1e3c1169c5ab81677c7eec9679f09e18459bea4d501b5de777abdc",
+    "positive_taylor.py": "eae80f842d112752fb098ac36b7b4ab32fd0a5a1154235b67beb7fafc5406cc3",
+    "positive_paired.py": "a0b77d8875325088e87b32386ef2995c64b94d310bb8391ea7777eb5da6a9804",
+    "positive_half_euler.py": "cc089f17ebf4957393f217af7f0439f518ca710b1700c229f6e3cefa316aec6b",
+    "NATIVE_KERNEL.md": "86d1ec65c6de11fb7f6f03025dce5603c867470c11f4992651bac1eb42893e76"
+  },
+  "method": "half_euler",
+  "model_seed": 860201,
+  "candidate_seal": "0fb7433225f54d05cb4f9c01f4be2ec8ebcce5bf2346f78a498e37c7edbf62f3",
+  "control_manifest": "c97992b361950101a780102627b0cdd4487eaa634b000c07f2d6245ab83bbe8e",
+  "all_arms": [
+    "hcsn",
+    "financial_polynomial",
+    "generic_financial",
+    "generic_polynomial",
+    "affine_financial",
+    "affine_polynomial",
+    "quadratic_financial",
+    "quadratic_polynomial",
+    "tanh"
+  ],
+  "paired_repeats": 3,
+  "head_fits": 0,
+  "confirmation_accessed": false,
+  "build": {
+    "source_sha256": "f5aa36a2ec1e3c1169c5ab81677c7eec9679f09e18459bea4d501b5de777abdc",
+    "compiler_sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+    "compiler": "/usr/bin/x86_64-linux-gnu-gcc-14",
+    "compiler_version": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "flags": [
+      "-O3",
+      "-std=c99",
+      "-shared",
+      "-fPIC",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fexcess-precision=standard"
+    ],
+    "library_sha256": "39cbd479c19d271f3c7132cfaf6741853eb6c483de1fe15c68fbca338bb3b837",
+    "build_seconds": 0.1554654350002238,
+    "build_command": [
+      "/usr/bin/x86_64-linux-gnu-gcc-14",
+      "-O3",
+      "-std=c99",
+      "-shared",
+      "-fPIC",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fexcess-precision=standard",
+      "/workspace/scratch/ca1a004c2239/cell-clock-closure/qualification/hcsn_continuation_20261207/clock_sensitivity/clock_kernel.c",
+      "-o",
+      "/tmp/hepta-clock-kernel-lrn8l4cb/clock_kernel.so"
+    ]
+  }
+}

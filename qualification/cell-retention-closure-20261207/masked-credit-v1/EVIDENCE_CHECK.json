@@ -1,0 +1,49 @@
+{
+  "actual_program_replay_count": 6,
+  "all_cold_parent_and_child_chose_same_first_development_program": true,
+  "cold_states": 3,
+  "manifest_files_verified": 35,
+  "new_independent_source_units": 0,
+  "new_training_feedback_acquisitions": 0,
+  "observed_feedback_counts": {
+    "full_oracle": {
+      "error_targets": 12,
+      "left": 12,
+      "right": 12
+    },
+    "ordinary_same_mask_svd": {
+      "error_targets": 2,
+      "left": 4,
+      "right": 8
+    },
+    "selected_only": {
+      "error_targets": 2,
+      "left": 4,
+      "right": 8
+    }
+  },
+  "parent_parameter_encoding": {
+    "effective_float64_sha256": "f4bd6a43fbd583c28a047f72f6bac77ea847fcc19c0c2acf41a3f1a22e48f08a",
+    "explanation": "The original cold predictor reports the literal protocol integer encoding; the training report uses its float64 effective array. Both exact encodings and the original source are retained. This is not a parameter change.",
+    "numerically_identical": true,
+    "protocol_json_sha256": "1b707a62e805223d45c03439b38a13664db2d93a5b401e1280ccb8fdf31ba7bf"
+  },
+  "schema": "hepta.masked-credit-retained-evidence-check.v1",
+  "source_files_verified": 104,
+  "source_rows_and_masks": {
+    "development": {
+      "candidate_sources": 24,
+      "logging_errors": 2,
+      "masked_entries_remain_none": 12,
+      "pairs": 12
+    },
+    "train": {
+      "candidate_sources": 24,
+      "logging_errors": 2,
+      "masked_entries_remain_none": 12,
+      "pairs": 12
+    }
+  },
+  "unique_replayed_original_programs": 1,
+  "unit_tests_rerun": false
+}

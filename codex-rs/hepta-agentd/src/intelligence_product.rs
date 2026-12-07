@@ -34,6 +34,10 @@ pub use evaluation::AgentdIntelligenceEvaluationError;
 pub use evaluation::AgentdSignedEvaluationV1;
 pub use evaluation::intelligence_evaluation_binding_payload_v1;
 
+#[path = "intelligence_evaluation_dispatch.rs"]
+mod evaluation_dispatch;
+use evaluation_dispatch::AgentdOwnerEvaluationSessionV1;
+
 use std::collections::BTreeMap;
 use std::error::Error as StdError;
 use std::fmt;
@@ -228,6 +232,7 @@ pub struct AgentdIntelligenceOwnerInputsV1 {
     pub context_request: CompilationRequest,
     pub evaluation_request: EvaluationRequest,
     pub signed_evaluation: Option<AgentdSignedEvaluationV1>,
+    pub bounded_execution_readiness: Option<crate::SignedBoundedExecutionReadinessV1>,
 }
 
 struct AgentdOwnerPortsV1 {
@@ -245,14 +250,14 @@ struct AgentdOwnerPortsV1 {
     intuition_request: Option<CalibratedDecisionRequestV1>,
     context_request: Option<CompilationRequest>,
     evaluation_request: Option<EvaluationRequest>,
-    evaluation_session: Option<AgentdEvaluationSessionV1>,
+    evaluation_session: Option<AgentdOwnerEvaluationSessionV1>,
     selected_candidate: Option<StableId>,
 }
 
 impl AgentdOwnerPortsV1 {
     fn new(
         value: AgentdIntelligenceOwnerInputsV1,
-        evaluation_session: Option<AgentdEvaluationSessionV1>,
+        evaluation_session: Option<AgentdOwnerEvaluationSessionV1>,
     ) -> Self {
         Self {
             objective_envelope: Some(value.objective_envelope),
@@ -566,9 +571,13 @@ pub struct PreparedAgentdIntelligenceRunV1 {
     candidate_ids: Vec<StableId>,
     run_snapshot: crate::AgentRunSnapshot,
     context_attachment: crate::AgentContextAttachment,
+    evaluation_purpose: crate::AgentdEvaluationPurposeV1,
 }
 
 impl PreparedAgentdIntelligenceRunV1 {
+    pub fn evaluation_purpose(&self) -> &crate::AgentdEvaluationPurposeV1 {
+        &self.evaluation_purpose
+    }
     #[must_use]
     pub fn run_snapshot(&self) -> crate::AgentRunSnapshot {
         self.run_snapshot.clone()
@@ -625,6 +634,7 @@ pub struct AgentdIntelligenceProductRunnerV1 {
     authority_file: PathBuf,
     authority_verifier: IntelligenceAuthorityVerifierV1,
     evaluation_trust: Option<std::sync::Arc<codex_hepta_learning_ledger::ActivatedLearningTrustV1>>,
+    bounded_execution: Option<std::sync::Arc<crate::BoundedExecutionQualificationV1>>,
 }
 
 #[path = "intelligence_product_runner.rs"]

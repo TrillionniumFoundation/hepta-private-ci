@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.cell-runtime-format-gate.v1",
+  "job_id": "1a2507ec830-e37d-18057",
+  "commands": [
+    "just fix -p codex-hepta-agentd",
+    "just fmt"
+  ],
+  "status": "succeeded",
+  "tests_rerun_after_fix_or_fmt": false,
+  "final_code_commit": "68144731",
+  "unrelated_automatic_changes_excluded": [
+    "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+    "codex-rs/hepta-agentd/src/cognitive_context.rs"
+  ],
+  "note": "The pre-format tested source is retained separately. Only owned formatted files were copied back; unrelated automatic changes were excluded."
+}

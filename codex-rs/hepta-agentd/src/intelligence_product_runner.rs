@@ -3,6 +3,39 @@
 use super::*;
 
 impl AgentdIntelligenceProductRunnerV1 {
+    /// Live model work shares the existing bounded owner pool. The permit stays
+    /// with the actual blocking worker if its request is cancelled or expires.
+    /// A timed-out prediction's original terminal receipt remains recoverable.
+    pub(crate) async fn build_invocation(
+        &self,
+        provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,
+        identity: crate::AgentdIdentity,
+        record: codex_hepta_learning_ledger::RunStartRecordV1,
+    ) -> Result<crate::AgentdIntelligenceInvocationV1, crate::AgentdError> {
+        let now =
+            wall_clock_ms().map_err(|error| crate::AgentdError::Protocol(error.to_string()))?;
+        let deadline = record.admission.deadline_unix_micros / 1000;
+        let remaining = deadline
+            .checked_sub(now)
+            .filter(|value| *value > 0)
+            .ok_or_else(|| {
+                crate::AgentdError::Invalid("canonical invocation deadline elapsed".into())
+            })?;
+        let worker = self
+            .spawn_owner_work(move || provider.build(&identity, &record))
+            .map_err(|error| crate::AgentdError::Protocol(error.to_string()))?;
+        timeout(Duration::from_millis(remaining.min(600_000)), worker)
+            .await
+            .map_err(|_| {
+                crate::AgentdError::Protocol(
+                    "canonical invocation provider timed out; reconcile original attempt".into(),
+                )
+            })?
+            .map_err(|_| {
+                crate::AgentdError::Protocol("canonical invocation provider worker failed".into())
+            })?
+    }
+
     pub fn new(
         authority_file: PathBuf,
         authority_verifier: IntelligenceAuthorityVerifierV1,
@@ -22,6 +55,7 @@ impl AgentdIntelligenceProductRunnerV1 {
             authority_file,
             authority_verifier,
             evaluation_trust: None,
+            bounded_execution: None,
         })
     }
 
@@ -41,7 +75,7 @@ impl AgentdIntelligenceProductRunnerV1 {
     // The permit belongs to the worker, not the request future. Aborting a
     // running spawn_blocking task cannot stop its computation; releasing its
     // permit on request timeout would allow unbounded abandoned work.
-    pub(super) fn spawn_owner_work<F, T>(
+    pub(crate) fn spawn_owner_work<F, T>(
         &self,
         work: F,
     ) -> Result<tokio::task::JoinHandle<T>, AgentdIntelligenceProductError>
@@ -49,13 +83,21 @@ impl AgentdIntelligenceProductRunnerV1 {
         F: FnOnce() -> T + Send + 'static,
         T: Send + 'static,
     {
-        let permit = std::sync::Arc::clone(&self.worker_slots)
-            .try_acquire_owned()
-            .map_err(|_| AgentdIntelligenceProductError::Busy)?;
+        let permit = self.reserve_owner_slot()?;
         Ok(tokio::task::spawn_blocking(move || {
             let _permit = permit;
             work()
         }))
+    }
+
+    /// Reserve before an irreversible bounded subprocess is spawned. The
+    /// eventual blocking waiter retains this same existing pool permit.
+    pub(crate) fn reserve_owner_slot(
+        &self,
+    ) -> Result<tokio::sync::OwnedSemaphorePermit, AgentdIntelligenceProductError> {
+        std::sync::Arc::clone(&self.worker_slots)
+            .try_acquire_owned()
+            .map_err(|_| AgentdIntelligenceProductError::Busy)
     }
 
     pub async fn prepare(
@@ -136,30 +178,7 @@ impl AgentdIntelligenceProductRunnerV1 {
             .ok_or(AgentdIntelligenceProductError::Clock)?;
         let authority_file = self.authority_file.clone();
         let authority_verifier = self.authority_verifier.clone();
-        let evaluation_session = match inputs.signed_evaluation.take() {
-            None => None,
-            Some(signed) => {
-                let trust = self
-                    .evaluation_trust
-                    .as_ref()
-                    .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
-                let mut oracle = FileBackedFreshnessOracleV1::new(
-                    authority_file.clone(),
-                    authority_verifier.clone(),
-                );
-                let owner_id = StableId::new("learning.eval")
-                    .map_err(|_| AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
-                let current_owner = oracle
-                    .current(&owner_id)
-                    .map_err(AgentdIntelligenceProductError::Canonical)?;
-                Some(AgentdEvaluationSessionV1 {
-                    run_id: request.run_id.clone(),
-                    current_owner,
-                    trust: std::sync::Arc::clone(trust),
-                    signed,
-                })
-            }
-        };
+        let evaluation_session = self.prepare_evaluation_session(&request, &mut inputs)?;
         let mut worker = self.spawn_owner_work(move || {
             let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
@@ -222,6 +241,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                         candidate_ids,
                         run_snapshot,
                         context_attachment,
+                        evaluation_purpose: self.evaluation_purpose(),
                     },
                 ))
             }

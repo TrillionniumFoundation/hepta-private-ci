@@ -2,6 +2,9 @@
 //! The structured policy values are explicit fixtures; this is not an external
 //! teacher run, a signed Decision relation, a grant or a model-benefit test.
 
+#[path = "cell_learning_runtime_tests.rs"]
+mod cell_learning;
+
 use super::*;
 use crate::AgentdPredecisionInputOwnerV1;
 use crate::PredecisionInputErrorV1 as E;

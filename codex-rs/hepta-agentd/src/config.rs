@@ -84,6 +84,8 @@ pub struct AgentdConfig {
     objective_profile_file: Option<PathBuf>,
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
     predecision_input_owner: Option<std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>>,
+    cell_learning_observation_owner:
+        Option<std::sync::Arc<crate::AgentdCellLearningObservationOwnerV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
@@ -97,6 +99,7 @@ pub struct AgentdConfig {
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
         Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
+    registered_software: Option<std::sync::Arc<crate::RegisteredSoftwareExecutionHostV1>>,
 }
 
 impl AgentdConfig {
@@ -211,6 +214,7 @@ impl AgentdConfig {
             objective_profile_file: None,
             objective_input_owner: None,
             predecision_input_owner: None,
+            cell_learning_observation_owner: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
             production_operations: None,
@@ -223,6 +227,7 @@ impl AgentdConfig {
             intuition_policy_host: None,
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
+            registered_software: None,
         })
     }
 
@@ -594,6 +599,27 @@ impl AgentdConfig {
         self.intelligence_invocation_provider.clone()
     }
 
+    /// Explicit host opt-in to the distinct registered pure-program effect.
+    /// The ordinary default, Read action, and readiness evidence grant none.
+    pub fn with_registered_software_execution(
+        mut self,
+        host: std::sync::Arc<crate::RegisteredSoftwareExecutionHostV1>,
+    ) -> Result<Self, AgentdError> {
+        if self.registered_software.is_some() {
+            return Err(AgentdError::Invalid(
+                "registered software host already configured".into(),
+            ));
+        }
+        self.registered_software = Some(host);
+        Ok(self)
+    }
+
+    pub(crate) fn registered_software_execution(
+        &self,
+    ) -> Option<std::sync::Arc<crate::RegisteredSoftwareExecutionHostV1>> {
+        self.registered_software.clone()
+    }
+
     /// Opt in to bounded observation of authenticated objective publications.
     /// This attaches no encoder, Replay grant or model use authority.
     pub fn with_objective_input_owner(
@@ -642,6 +668,28 @@ impl AgentdConfig {
 
     pub fn identity(&self) -> &AgentdIdentity {
         &self.identity
+    }
+
+    /// Capture actual canonical policy observations for a host-owned consumer.
+    /// Startup requires the original predecision owner and authenticated policy.
+    pub fn with_cell_learning_observation_owner(
+        mut self,
+        owner: std::sync::Arc<crate::AgentdCellLearningObservationOwnerV1>,
+    ) -> Result<Self, AgentdError> {
+        owner.require_identity(&self.identity)?;
+        if self.cell_learning_observation_owner.is_some() {
+            return Err(AgentdError::Invalid(
+                "cell learning observation owner already configured".into(),
+            ));
+        }
+        self.cell_learning_observation_owner = Some(owner);
+        Ok(self)
+    }
+
+    pub(crate) fn cell_learning_observation_owner(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdCellLearningObservationOwnerV1>> {
+        self.cell_learning_observation_owner.clone()
     }
 
     pub(crate) fn into_parts(self) -> (AgentdIdentity, FleetRegistry, File) {

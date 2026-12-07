@@ -27,6 +27,7 @@ use codex_hepta_memory::CognitiveStoreError;
 use codex_hepta_memory::FederationConsumerAccess;
 use codex_hepta_memory::MemoryDraft;
 use codex_hepta_memory::MemoryRevisionRecord;
+use codex_hepta_memory::ProductionAuthorityVerifier;
 use codex_hepta_memory::SharedExperienceGrantV1;
 use codex_hepta_memory::SharedExperiencePurposeV1;
 use codex_hepta_memory::SharedExperienceUseV1;
@@ -234,11 +235,12 @@ impl HostCurrentCutMemoryV1 {
         let value = frontier.load(&authority.scope().cut_owner_id)?;
         value.require_binding(&authority)?;
         let anchor = value.anchor()?;
+        let verifier: &dyn ProductionAuthorityVerifier = authority.as_ref();
         let store = CognitiveStore::open_with_recovery(
             layout,
             CognitiveRecoveryRequirement::ExactCurrentCut(anchor),
             authority.production_authority(),
-            authority.as_ref(),
+            verifier,
         )
         .await?;
         let admitted = (|| {

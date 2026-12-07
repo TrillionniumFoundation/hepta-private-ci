@@ -1,0 +1,49 @@
+{
+  "source_sha256": {
+    "probe_mesh.py": "7c3c692bdb19739bedfc1f71193501f95140cc0069b7c0c5f388b61e9872c198",
+    "bounds.py": "e8aef2e5db6fbd53f9d1cc5e97e028d0b432114fcecddbae8ff218eb95d9abec"
+  },
+  "population_sha256": "fba474fa05900ebcc748209feff4ed70d1f5f086e201e0af646dc5a1fc9d62fd",
+  "candidate_sha256": "a7c928ca4a160f981a00dbedf3de6ac0d5626a14ac8fb95f742a8aa2a6b3057a",
+  "tables_sha256": "a02aee9e586168de9303ad0a0116d9af3f8be029542713f5676942c36d317820",
+  "model_seeds": [
+    860201,
+    860239
+  ],
+  "latent_indices": [
+    0,
+    17,
+    511
+  ],
+  "all_arms": [
+    "hcsn",
+    "financial_polynomial",
+    "generic_financial",
+    "generic_polynomial",
+    "affine_financial",
+    "affine_polynomial",
+    "quadratic_financial",
+    "quadratic_polynomial",
+    "tanh"
+  ],
+  "mesh_pairs": [
+    [
+      0.025,
+      0.0125
+    ],
+    [
+      0.0125,
+      0.00625
+    ],
+    [
+      0.00625,
+      0.003125
+    ]
+  ],
+  "profile": "FP64 dynamics promoted from frozen FP32 table and hidden parameter bytes",
+  "scope": "diagnostic local defect and discrete bound; no convergence theorem or task evaluation",
+  "data_observed_previously": true,
+  "selection": false,
+  "fit": false,
+  "external_packet_adapter_used": false
+}

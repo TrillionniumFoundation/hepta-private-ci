@@ -29,12 +29,16 @@ use crate::RuntimeComposition;
 
 #[path = "state_control.rs"]
 mod control;
+#[path = "registered_software_runtime.rs"]
+mod registered_software;
 
 pub(crate) struct AgentdState {
     pub(crate) intelligence_product:
         std::sync::OnceLock<Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     pub(crate) intelligence_invocation:
         std::sync::OnceLock<Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
+    pub(crate) registered_software:
+        std::sync::OnceLock<Arc<crate::RegisteredSoftwareExecutionHostV1>>,
     pub(crate) cognitive_ranker: std::sync::OnceLock<Arc<crate::PinnedCognitiveRanker>>,
     pub(crate) cognitive_retrieval_context:
         std::sync::OnceLock<Arc<dyn crate::CurrentMemoryRetrievalContext>>,
@@ -50,6 +54,8 @@ pub(crate) struct AgentdState {
     pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
     pub(crate) predecision_input_owner:
         std::sync::OnceLock<Arc<crate::AgentdPredecisionInputOwnerV1>>,
+    pub(crate) cell_learning_observation_owner:
+        std::sync::OnceLock<Arc<crate::AgentdCellLearningObservationOwnerV1>>,
     pub(crate) objective_runtime:
         std::sync::OnceLock<Arc<crate::objective_runtime::ObjectiveRuntimeHost>>,
     plasticity_runtime: std::sync::OnceLock<
@@ -195,11 +201,13 @@ impl AgentdState {
             authbus: std::sync::OnceLock::new(),
             intelligence_product: std::sync::OnceLock::new(),
             intelligence_invocation: std::sync::OnceLock::new(),
+            registered_software: std::sync::OnceLock::new(),
             evidence: std::sync::OnceLock::new(),
             automation_effect: std::sync::OnceLock::new(),
             objective_runtime: std::sync::OnceLock::new(),
             objective_input_owner: std::sync::OnceLock::new(),
             predecision_input_owner: std::sync::OnceLock::new(),
+            cell_learning_observation_owner: std::sync::OnceLock::new(),
             cognitive_ranker: std::sync::OnceLock::new(),
             production_operations: std::sync::OnceLock::new(),
             cognitive_retrieval_context: std::sync::OnceLock::new(),
@@ -678,18 +686,22 @@ impl AgentdState {
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)?;
-        let invocation = provider.build(&self.identity, record)?;
+        let invocation = runner
+            .build_invocation(Arc::clone(provider), self.identity.clone(), record.clone())
+            .await?;
+        self.require_current_run_start(record)?;
         invocation.validate(&self.identity, record)?;
         let crate::AgentdIntelligenceInvocationV1 {
             request,
             inputs,
             intuition_product,
+            semantic_prediction,
         } = invocation;
         let episode_id = request.run_id.clone();
         let run_snapshot_digest = request.snapshot.digest();
 
-        if self.predecision_input_owner.get().is_some() {
-            crate::predecision_input::capture_canonical_input(
+        let observed_input = if self.predecision_input_owner.get().is_some() {
+            let captured = crate::predecision_input::capture_canonical_input(
                 self,
                 record,
                 &request,
@@ -697,8 +709,16 @@ impl AgentdState {
             )
             .await?;
             self.require_current_run_start(record)?;
-        }
+            captured
+        } else {
+            None
+        };
         let intuition_request = inputs.intuition_request.clone();
+        let semantic_source = semantic_prediction
+            .as_ref()
+            .map(|prediction| prediction.bind_source(&intuition_request))
+            .transpose()
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
 
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
@@ -726,66 +746,96 @@ impl AgentdState {
         // All fallible operations after policy commit stay inside this result.
         // The final conversion retains the receipt on every failure, including
         // either freshness check, run-lock acquisition and context attachment.
-        let admission = (|| match outcome {
-            crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
-                let first_now = self.require_current_run_start(record)?;
-                let second_now = self.require_current_run_start(record)?;
-                let now_ms = first_now.max(second_now);
-                let snapshot = prepared.run_snapshot();
-                let attachment = prepared.context_attachment();
-                let mut runs = self.runs.lock().map_err(poisoned_state)?;
-                let admitted = runs
-                    .start_run(
-                        now_ms,
-                        crate::RunSnapshot {
-                            run_id: snapshot.run_id,
-                            request_digest: snapshot.request_digest,
-                            objective_digest: snapshot.objective_digest,
-                            body_digest: snapshot.body_digest,
-                            artifact_set_digest: snapshot.artifact_set_digest,
-                            authority_epoch: snapshot.authority_epoch,
-                            generation: snapshot.generation,
-                            fence_digest: snapshot.fence_digest,
-                            deadline_ms: snapshot.deadline_ms,
-                        },
-                    )
-                    .map_err(run_error)?;
-                let run_receipt = runs
-                    .attach_context(
-                        now_ms,
-                        admitted.revision,
-                        crate::ContextAttachment {
-                            run_id: attachment.run_id,
-                            request_digest: attachment.request_digest,
-                            objective_digest: attachment.objective_digest,
-                            body_digest: attachment.body_digest,
-                            artifact_set_digest: attachment.artifact_set_digest,
-                            authority_epoch: attachment.authority_epoch,
-                            generation: attachment.generation,
-                            fence_digest: attachment.fence_digest,
-                            deadline_ms: attachment.deadline_ms,
-                            context_digest: attachment.context_digest,
-                            compilation_receipt_digest: attachment.compilation_receipt_digest,
-                        },
-                    )
-                    .map_err(run_error)?;
-                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
-                    prepared,
-                    run_receipt,
-                })
+        let admission = (|| {
+            if let Some(owner) = self.cell_learning_observation_owner.get() {
+                owner.observe_with_semantics(
+                    &self.identity,
+                    &record.snapshot.run_id,
+                    observed_input.ok_or_else(|| {
+                        AgentdError::Invalid("cell learning original input missing".into())
+                    })?,
+                    authenticated_intuition.as_ref().ok_or_else(|| {
+                        AgentdError::Invalid("cell learning authenticated policy missing".into())
+                    })?,
+                    semantic_source,
+                )?;
             }
-            crate::AgentdIntelligenceProductOutcomeV1::Abstained => {
-                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Abstained)
-            }
-            crate::AgentdIntelligenceProductOutcomeV1::SlowPath => {
-                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath)
+            match outcome {
+                crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
+                    let first_now = self.require_current_run_start(record)?;
+                    let second_now = self.require_current_run_start(record)?;
+                    let now_ms = first_now.max(second_now);
+                    let snapshot = prepared.run_snapshot();
+                    let attachment = prepared.context_attachment();
+                    let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                    let admitted = runs
+                        .start_run(
+                            now_ms,
+                            crate::RunSnapshot {
+                                run_id: snapshot.run_id,
+                                request_digest: snapshot.request_digest,
+                                objective_digest: snapshot.objective_digest,
+                                body_digest: snapshot.body_digest,
+                                artifact_set_digest: snapshot.artifact_set_digest,
+                                authority_epoch: snapshot.authority_epoch,
+                                generation: snapshot.generation,
+                                fence_digest: snapshot.fence_digest,
+                                deadline_ms: snapshot.deadline_ms,
+                            },
+                        )
+                        .map_err(run_error)?;
+                    let run_receipt = runs
+                        .attach_context(
+                            now_ms,
+                            admitted.revision,
+                            crate::ContextAttachment {
+                                run_id: attachment.run_id,
+                                request_digest: attachment.request_digest,
+                                objective_digest: attachment.objective_digest,
+                                body_digest: attachment.body_digest,
+                                artifact_set_digest: attachment.artifact_set_digest,
+                                authority_epoch: attachment.authority_epoch,
+                                generation: attachment.generation,
+                                fence_digest: attachment.fence_digest,
+                                deadline_ms: attachment.deadline_ms,
+                                context_digest: attachment.context_digest,
+                                compilation_receipt_digest: attachment.compilation_receipt_digest,
+                            },
+                        )
+                        .map_err(run_error)?;
+                    Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
+                        prepared,
+                        run_receipt,
+                    })
+                }
+                crate::AgentdIntelligenceProductOutcomeV1::Abstained => {
+                    Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Abstained)
+                }
+                crate::AgentdIntelligenceProductOutcomeV1::SlowPath => {
+                    Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath)
+                }
             }
         })();
-        crate::intuition_policy_service::finish_canonical_admission(
+        let admission = crate::intuition_policy_service::finish_canonical_admission(
             admission,
             authenticated_intuition,
-        )
-        .map(Some)
+        )?;
+        if admission.disposition() == "canonical_ready" && self.registered_software.get().is_some()
+        {
+            self.execute_registered_software(record, semantic_prediction, &admission)
+                .await
+                .map_err(|source| match admission.policy_receipt().cloned() {
+                    Some(receipt) => {
+                        crate::AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
+                            receipt,
+                            source: Box::new(source),
+                        }
+                        .into()
+                    }
+                    None => source,
+                })?;
+        }
+        Ok(Some(admission))
     }
 
     /// Revalidate a durable run-start record against the current owner trust,
@@ -824,7 +874,10 @@ impl AgentdState {
             .map_err(run_error)
     }
 
-    fn require_current_run_start(&self, record: &RunStartRecordV1) -> Result<u64, AgentdError> {
+    pub(crate) fn require_current_run_start(
+        &self,
+        record: &RunStartRecordV1,
+    ) -> Result<u64, AgentdError> {
         crate::authbus_ingress::require_ready(self)?;
         let now_ms = crate::authbus_ingress::now_ms()?;
         let current_generation = self

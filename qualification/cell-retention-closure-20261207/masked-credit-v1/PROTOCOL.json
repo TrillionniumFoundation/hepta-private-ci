@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.masked-software-credit-replay-protocol.v1",
+  "purpose": "Source-authenticated observed-action credit and cold recovery; a mechanism replay, not an independent efficacy or online-learning trial",
+  "source_snapshot": "1be717c0c",
+  "source_archive_sha256": "a4b387c32f7305f0603efa2568563e58e2dfaeb5984dbdc7e7500dfa9f3f5926",
+  "source_files": {
+    "plan.json": "ee06908a46c97216971bc41fc2d94e86ff1e9627d0b9b377b0f554523c7b0ce5",
+    "train_features.jsonl": "93d470cb3a8ae1360e243a022f8180b058bd773ced4b5227cce25e81aa40653f",
+    "development_features.jsonl": "942f2d61f94b9d4e54f6159a4cb9e6d68fe004f78f5fc04133c7b21c81e7a33e",
+    "operations.jsonl": "12f977b51ec6de90c40d925ebe3861a24a8dfdfd1a7bb337650b342ce863bd83"
+  },
+  "frozen_checkpoint": "qualification/cell-continuation-20261207/pair-calibration-v1/checkpoint.json",
+  "frozen_checkpoint_sha256": "fb3c274b5483d8a39db53cae2a701a1aef97390eeffb26c03a0700a5ef8f9747",
+  "original_source_pins": {
+    "masked_credit.py": "55d278cd748fbff65456a75a0cf2d5841f9e6f48adfec07b3d736f6b636db4b0",
+    "software_pair_protocol.py": "5470689d923f28879072bbf55afee7fc1d7699a855dfeb936b4bc4d255f35614",
+    "software_audit.py": "ae0e54da09e2f34794a8867711261472311b3b9c0271f2e928085d61aa1407c7",
+    "software_tasks.py": "e57614bf502ee91aa43e4fd66cc58b2059d56d83955337643600bad32cae88ad",
+    "model_heads.py": "ee3f872a5d32c7723204f3bee1073b20b7d7e59e6f7775546be637be47c091bf",
+    "model_protocol.py": "77a71160cbdd931200a2aa9d7c64ce69ec691c6c0ac235f1e25fa9e882baabcd"
+  },
+  "allowed_splits": ["train", "development"],
+  "source_roster": "Authenticate all original 60 TRAIN and 60 DEVELOPMENT feature/outcome records with check_record; no confirmation rows are loaded",
+  "journal_boundary": "Hash the complete original journal as bytes, but parse only the prefix through the last required TRAIN/DEVELOPMENT feature/outcome operation; stop before confirmation",
+  "pair_construction": {
+    "function": "software_pair_protocol.pair_cases",
+    "groups_per_family": 2,
+    "train_seed": 911001,
+    "train_slot_base": 0,
+    "development_seed": 911003,
+    "development_slot_base": 16,
+    "pairs_per_split": 12,
+    "candidates_per_pair": 2,
+    "order": "Original independent deterministic shuffle; no correctness label ordering"
+  },
+  "logging_policy": "Minimum arithmetic mean of the two frozen raw logistic-head scores; original canonical public-view SHA tie break; no calibration map is applied",
+  "features": ["left_raw", "right_raw", "left_raw-right_raw", "numeric", "sequence", "text"],
+  "bias": "Append one constant 1 after the six declared features",
+  "normalization": "None; float64 arithmetic on the declared score/context features",
+  "actions": ["left", "right"],
+  "parent": [[1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0]],
+  "regularization": 1.0,
+  "objective": "For each action a independently: sum over observed a of (phi*w_a-goal_error)^2 + ||w_a-parent_a||^2",
+  "arms": {
+    "selected_only": "One actual original outcome per training pair under the frozen logging policy; missing counterfactual is None and updates neither Gram nor RHS",
+    "ordinary_same_mask_svd": "Independent augmented least-squares SVD with exactly the same twelve observed labels, parent, features, lambda and action tie break",
+    "full_oracle": "Both original actual outcomes per training pair, twenty-four labels; information upper bound with twice the feedback, never a fair-budget baseline"
+  },
+  "fit_schedule": "Exactly one frozen full training pass and one solve per observed output; no development-selected hyperparameter, retry grid, early stopping or second candidate",
+  "new_independent_source_units": 0,
+  "new_encoder_forwards": 0,
+  "source_reuse_limitation": "Frozen original readout heads already used these TRAIN labels. Replaying a subset is not novel online feedback and does not establish generalization or recursive improvement",
+  "evaluation": "Report parent and all three arms on the twelve TRAIN and twelve DEVELOPMENT pairs; raw MSE, selected actual goal_error, logging-policy changes, parameter deltas and exact finite-context partial-feedback risk intervals",
+  "missing_risk": "For each changed policy, only the logging action is considered observed when computing partial-feedback bounds, even though a separate full-oracle diagnostic has both original labels",
+  "development_role": "Descriptive only; no threshold or candidate selection; previously exposed aggregate results and the new failed pair confirmation are not inputs",
+  "cold_next_use": "A new Python subprocess per arm restores the exact source-bound checkpoint, rechecks sufficient statistics or ordinary SVD, and receives only the first deterministic DEVELOPMENT pair's six features and public tie-break identities; return parent and updated predictions before any outcomes are supplied",
+  "program_replay": "After prediction is fixed, independently rerun each arm's parent and updated chosen program in a bounded isolated Python subprocess; six replay executions maximum, all compared with original actual outcomes and counted as zero new independent source units",
+  "costs": "Separate original reused feedback/model dependencies, newly visible label counts per arm, all numerical updates/solves, measured process CPU/wall, source authentication, serialization/checkpoints, cold reconstruction and actual program replays; solver FLOPs remain unspecified rather than invented",
+  "equivalence_tolerance": {"absolute": 1e-12, "relative": 1e-12},
+  "qualification": "No efficacy, calibration, policy authorization, native ABI compatibility, independent adoption, seven-cell closure or RSI acceptance follows from this study"
+}
