@@ -12,7 +12,11 @@ pub struct Ready {
 }
 
 pub async fn new() -> TestResult<Ready> {
-    let mut f = fixture::Fixture::new("prepared-successor").await?;
+    new_case("prepared-successor").await
+}
+
+pub async fn new_case(case: &str) -> TestResult<Ready> {
+    let mut f = fixture::Fixture::new(case).await?;
     f.expire_original().await?;
     let current = f.issue("reauthorization-current-parent", 120_000)?;
     let observed = f

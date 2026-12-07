@@ -8,6 +8,7 @@ pub struct Fixture {
     pub owner: LearningArtifactOwnerService,
     pub shadow: CellHeadPublishedShadowV1,
     pub publication: LearningArtifactPublishRequestV1,
+    pub baseline_publication: LearningArtifactPublishRequestV1,
     pub preview: CellHeadParentUseOriginPreviewV1,
     pub origin: CellHeadParentUseOriginV1,
     pub request: CellHeadParentUseRequestV1,
@@ -26,13 +27,14 @@ impl Fixture {
             memory::Memory::from_rows_with_window(&root, target, rows, numeric::FROZEN, 15).await?;
         let publisher = publisher::Publisher::new(&root, &n, memory.clock.now_unix_ms()? / 1000)?;
         let mut owner = LearningArtifactOwnerService::open(publisher.config.clone())?;
-        owner.publish(publisher.request(
+        let baseline_publication = publisher.request(
             &owner,
             "publish-frozen-genesis",
             publisher.parent.manifest.clone(),
             numeric::PARENT.to_vec(),
             memory.clock.now_unix_ms()? / 1000,
-        )?)?;
+        )?;
+        owner.publish(baseline_publication.clone())?;
         let mut training = memory.fit_once(&n).await?;
         let candidate = memory
             .replay(&mut training, "read-completed", |source| {
@@ -126,6 +128,7 @@ impl Fixture {
             owner,
             shadow,
             publication,
+            baseline_publication,
             preview,
             origin,
             request,
