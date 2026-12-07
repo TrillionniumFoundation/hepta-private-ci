@@ -279,28 +279,38 @@ async fn immutable_marker_rejects_changes_and_corrupt_binding_is_not_repaired() 
 BEFORE UPDATE ON cognitive_atomic_semantic_commits BEGIN
     SELECT RAISE(ABORT, 'atomic semantic commit history is immutable');
 END";
+    let mut guard_tx = writer.store().pool.begin().await.unwrap();
     let trigger: String = sqlx::query_scalar(
         "SELECT sql FROM sqlite_schema
         WHERE name = 'cognitive_atomic_semantic_commits_no_update'",
     )
-    .fetch_one(&writer.store().pool)
+    .fetch_one(&mut *guard_tx)
     .await
     .unwrap();
     assert_eq!(trigger, NO_UPDATE_TRIGGER_SQL);
     sqlx::query("DROP TRIGGER cognitive_atomic_semantic_commits_no_update")
-        .execute(&writer.store().pool)
+        .execute(&mut *guard_tx)
         .await
         .unwrap();
     let changed = Sha256Digest::for_bytes(b"different original receipt");
     sqlx::query("UPDATE cognitive_atomic_semantic_commits SET receipt_sha256 = ?")
         .bind(changed.as_str())
-        .execute(&writer.store().pool)
+        .execute(&mut *guard_tx)
         .await
         .unwrap();
     sqlx::query(NO_UPDATE_TRIGGER_SQL)
-        .execute(&writer.store().pool)
+        .execute(&mut *guard_tx)
         .await
         .unwrap();
+    let restored: String = sqlx::query_scalar(
+        "SELECT sql FROM sqlite_schema
+        WHERE name = 'cognitive_atomic_semantic_commits_no_update'",
+    )
+    .fetch_one(&mut *guard_tx)
+    .await
+    .unwrap();
+    assert_eq!(restored, trigger);
+    guard_tx.commit().await.unwrap();
     drop(capability);
     drop(writer);
     let writer = open(&temp, auth, verifier, "marker-tamper", 1).await;

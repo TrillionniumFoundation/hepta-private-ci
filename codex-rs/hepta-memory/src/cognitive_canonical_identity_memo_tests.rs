@@ -119,27 +119,38 @@ async fn tamper_stored_id(
             RELATION_TRIGGER,
         )
     };
+    // Keep SQLite's schema cache and the entire temporary fault window on
+    // one connection; concurrent pool checkout must not observe missing DDL.
+    let mut tx = store.pool.begin().await.expect("test fault transaction");
     let actual: String = sqlx::query_scalar(read)
-        .fetch_one(&store.pool)
+        .fetch_one(&mut *tx)
         .await
         .expect("original guard");
     assert_eq!(actual, restore);
     sqlx::query(drop_trigger)
-        .execute(&store.pool)
+        .execute(&mut *tx)
         .await
         .expect("test fault window");
     let result = sqlx::query(update)
         .bind(memory)
         .bind(revision)
         .bind(key)
-        .execute(&store.pool)
+        .execute(&mut *tx)
         .await
         .expect("one real stored ID changes");
     assert_eq!(result.rows_affected(), 1);
     sqlx::query(restore)
-        .execute(&store.pool)
+        .execute(&mut *tx)
         .await
         .expect("restore original exact guard");
+    let restored: String = sqlx::query_scalar(read)
+        .fetch_one(&mut *tx)
+        .await
+        .expect("read restored guard");
+    assert_eq!(restored, actual);
+    tx.commit()
+        .await
+        .expect("commit test fault with guard restored");
 }
 
 #[tokio::test]
