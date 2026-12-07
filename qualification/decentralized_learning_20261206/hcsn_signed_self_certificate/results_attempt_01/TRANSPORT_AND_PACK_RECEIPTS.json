@@ -1,0 +1,130 @@
+{
+  "schema": "hepta.hcsn.signed-self-publication-transport.v1",
+  "scope": "Post-study publication and transport; no new model, solver, fit or fresh execution.",
+  "frozen_source_commit": "91bff90361a0d3cc2815d2d41a4ea88befb0469f",
+  "failed_endpoint_receipts": [
+    {
+      "tool": "h.text_editor",
+      "operation": "create",
+      "path": "ssh://desktop/home/qian-qi/hepta-hcsn-signed-certificate-dcd208d0bfcd/postrun-review-01/PACK_RESULTS.py",
+      "isError": true,
+      "error_code": "INVALID_ARGUMENT",
+      "receipt_capture": "Tool-rendered stderr transcribed from retained conversation, with line endings normalized; not a native stderr file.",
+      "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\n{\"attempts\": [{\"address\": \"10.77.0.2\", \"check_ssh_banner\": true, \"elapsed_ms\": 914.204, \"errno\": null, \"error\": \"timed out\", \"interface\": \"bridge0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 2230, \"source\": \"10.77.0.3\", \"status\": \"failed\", \"timeout\": 0.85, \"transport\": \"ethernet\"}, {\"address\": \"192.168.0.4\", \"check_ssh_banner\": true, \"elapsed_ms\": 0.185, \"errno\": 49, \"error\": \"[Errno 49] Can't assign requested address\", \"interface\": \"en0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"192.168.0.8\", \"status\": \"failed\", \"timeout\": 1.2, \"transport\": \"wifi\"}, {\"address\": \"100.124.190.80\", \"check_ssh_banner\": true, \"elapsed_ms\": 3002.194, \"errno\": null, \"error\": \"timed out\", \"interface\": \"utun4\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"100.77.61.24\", \"status\": \"failed\", \"timeout\": 3.0, \"transport\": \"tailscale\"}], \"elapsed_ms\": 3916.612, \"error\": \"no eligible reachable endpoint\", \"peer\": \"main\", \"selected\": null}\nmm_receive_fd: recvmsg: expected received 1 got 0\nproxy dialer did not pass back a connection"
+    },
+    {
+      "tool": "h.file_info",
+      "operation": "read-only reconciliation",
+      "host": "desktop",
+      "path": "/home/qian-qi/hepta-hcsn-signed-certificate-dcd208d0bfcd/postrun-review-01/PACK_RESULTS.py",
+      "isError": true,
+      "error_code": "INVALID_ARGUMENT",
+      "receipt_capture": "Tool-rendered stderr transcribed from retained conversation, with line endings normalized; not a native stderr file.",
+      "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\n{\"attempts\": [{\"address\": \"10.77.0.2\", \"check_ssh_banner\": true, \"elapsed_ms\": 850.681, \"errno\": null, \"error\": \"timed out\", \"interface\": \"bridge0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 2230, \"source\": \"10.77.0.3\", \"status\": \"failed\", \"timeout\": 0.85, \"transport\": \"ethernet\"}, {\"address\": \"192.168.0.4\", \"check_ssh_banner\": true, \"elapsed_ms\": 0.148, \"errno\": 49, \"error\": \"[Errno 49] Can't assign requested address\", \"interface\": \"en0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"192.168.0.8\", \"status\": \"failed\", \"timeout\": 1.2, \"transport\": \"wifi\"}, {\"address\": \"100.124.190.80\", \"check_ssh_banner\": true, \"elapsed_ms\": 3043.652, \"errno\": null, \"error\": \"timed out\", \"interface\": \"utun4\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"100.77.61.24\", \"status\": \"failed\", \"timeout\": 3.0, \"transport\": \"tailscale\"}], \"elapsed_ms\": 3894.511, \"error\": \"no eligible reachable endpoint\", \"peer\": \"main\", \"selected\": null}\nmm_receive_fd: recvmsg: expected received 1 got 0\nproxy dialer did not pass back a connection"
+    }
+  ],
+  "successful_endpoint_recovery": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'PACK_RESULTS.py'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "recovery_rule": "The restored endpoint explicitly returned FileNotFoundError for PACK_RESULTS.py. Only then was the same Git blob 3f02f9e81500e118eba158498070c75a1149ebc8 created once, and the packaging job started once.",
+  "pack_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"/home/qian-qi/hepta-hcsn-signed-certificate-dcd208d0bfcd/postrun-review-01/PACK_RESULTS.py\"\n    ],\n    \"created_unix_ms\": 1796586786066,\n    \"cwd\": \"/home/qian-qi/hepta-hcsn-signed-certificate-dcd208d0bfcd\",\n    \"env_keys\": [\n      \"PYTHONDONTWRITEBYTECODE\",\n      \"PYTHONOPTIMIZE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a24ceacd12-e37d-14cf3\",\n    \"idempotency_key\": \"dcd208-signed-self-certificate-v2-pack-01\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a24ceacd12-e37d-14cf3\",\n    \"request_digest\": \"afeae832b6dad698b3f6d65b37a0df59a8181510d295436806a3d4cc182542f1\",\n    \"request_fingerprint\": 12676199405701486232,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a24ceacd12-e37d-14cf3\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a24ceacd12-e37d-14cf3\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "pack_terminal": {
+    "at_unix_ms": 1796586787276,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a24ceacd12-e37d-14cf3",
+    "launch_nonce": "6f305d1fb6ec61eea3d5c00dc455a07d",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 773,
+        "stored": 773
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "archive_chunks": [
+    {
+      "chunk_sha256": "c09a6d7ed08f48ce0cb4f91606953f02d69b395a9dd68d4f33d77a00dbd546de",
+      "eof": false,
+      "next_offset": 65535,
+      "offset": 0,
+      "path": "/home/qian-qi/hepta-hcsn-signed-certificate-dcd208d0bfcd/publication-01/RESULTS.tar.gz",
+      "size": 168410,
+      "version": "2050:52329479:168410:1796586787211171368:1796586787211171368"
+    },
+    {
+      "chunk_sha256": "5d0f3a8981c157f2b4f4d61a6533de03dcf3a4f39e3a75a753cfd45a649b19d4",
+      "eof": false,
+      "next_offset": 131070,
+      "offset": 65535,
+      "path": "/home/qian-qi/hepta-hcsn-signed-certificate-dcd208d0bfcd/publication-01/RESULTS.tar.gz",
+      "size": 168410,
+      "version": "2050:52329479:168410:1796586787211171368:1796586787211171368"
+    },
+    {
+      "chunk_sha256": "e942a59c53cafe67440f28355c989176848b759be5b696066592df99c6f16667",
+      "eof": true,
+      "next_offset": 168410,
+      "offset": 131070,
+      "path": "/home/qian-qi/hepta-hcsn-signed-certificate-dcd208d0bfcd/publication-01/RESULTS.tar.gz",
+      "size": 168410,
+      "version": "2050:52329479:168410:1796586787211171368:1796586787211171368"
+    }
+  ],
+  "archive_github_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "sha": "78744ab6431f076be99019347357a0bb11db4a2d"
+    },
+    "isError": false
+  },
+  "archive_git_blob_matches_native_manifest": true,
+  "cache_note": "Earlier per-turn functions.store values became unavailable after a new task boundary; native originals and prior Git blobs were preserved and used for recovery.",
+  "no_research_reexecution": true
+}

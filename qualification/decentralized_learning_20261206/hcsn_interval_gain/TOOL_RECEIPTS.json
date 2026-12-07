@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.hcsn-interval-native-tool-receipts.v1",
+  "phase_a_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/venv/bin/python /home/qian-qi/hepta-hcsn-interval-gain-dcd208d0bfcd/source-v1/outer.py export /home/qian-qi/hepta-hcsn-interval-gain-dcd208d0bfcd/export-attempt-01-outer --upstream /home/qian-qi/hepta-receiver-information-dcd208d0bfcd/materialized-01/upstream --parent-fit /home/qian-qi/hepta-receiver-information-dcd208d0bfcd/materialized-01/parent_fit --source-manifest-sha256 162cff4d122cabac9cb8635c7e4c79a7cde4287b6d35eccbdd3a758344b4006d --output /home/qian-qi/hepta-hcsn-interval-gain-dcd208d0bfcd/export-attempt-01\"\n    ],\n    \"created_unix_ms\": 1796577671054,\n    \"cwd\": \"/home/qian-qi/hepta-hcsn-interval-gain-dcd208d0bfcd/source-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a24c5fb78e-e37d-147de\",\n    \"idempotency_key\": \"hcsn-interval-export-dcd208-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a24c5fb78e-e37d-147de\",\n    \"request_digest\": \"05793f40f51dd91283bc7e3d1dd8fb56b3dd2db35cfe08f85cfc3229de4256e3\",\n    \"request_fingerprint\": 394415990594459922,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a24c5fb78e-e37d-147de\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a24c5fb78e-e37d-147de\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "phase_a_terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796577673816,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a24c5fb78e-e37d-147de\",\n  \"launch_nonce\": \"49547ef92f66cc5b357acd10cabd7f27\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1108,\n      \"stored\": 1108\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "phase_b_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/venv/bin/python /home/qian-qi/hepta-hcsn-interval-gain-dcd208d0bfcd/source-v1/outer.py certify /home/qian-qi/hepta-hcsn-interval-gain-dcd208d0bfcd/certify-attempt-01-outer --tables /home/qian-qi/hepta-hcsn-interval-gain-dcd208d0bfcd/export-attempt-01/TABLES.json --tables-sha256 536c3e2b41e06e343e5eb0afd28a5dda042bee7aa08afc9686e230d076fb1c79 --export-receipt /home/qian-qi/hepta-hcsn-interval-gain-dcd208d0bfcd/export-attempt-01/EXPORT_RECEIPT.json --export-receipt-sha256 0018b4f357f8256f091fbfc8b9d1fd21459c77b2732018694846a92efed740cd --source-manifest-sha256 162cff4d122cabac9cb8635c7e4c79a7cde4287b6d35eccbdd3a758344b4006d --output /home/qian-qi/hepta-hcsn-interval-gain-dcd208d0bfcd/certify-attempt-01\"\n    ],\n    \"created_unix_ms\": 1796578476939,\n    \"cwd\": \"/home/qian-qi/hepta-hcsn-interval-gain-dcd208d0bfcd\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a24c6c038b-e37d-1486d\",\n    \"idempotency_key\": \"hcsn-interval-certify-dcd208-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a24c6c038b-e37d-1486d\",\n    \"request_digest\": \"098d1f5dfb1d521913ef74b3a1a2f8e44f124886d73f288080eed78982be9df9\",\n    \"request_fingerprint\": 688240806562976281,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a24c6c038b-e37d-1486d\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a24c6c038b-e37d-1486d\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "phase_b_terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1796578479877,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a24c6c038b-e37d-1486d\",\n  \"launch_nonce\": \"c45453db2e579246d00f363f3290ccb9\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1299,\n      \"stored\": 1299\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "cloud_packaging": {
+    "chunk_id": "2eee9f",
+    "wall_time_seconds": 0.122626941,
+    "exit_code": 0,
+    "original_token_count": 167,
+    "output": "{\"status\": \"complete\", \"scope\": \"cloud-side exact native-byte copy, lossless packaging and decompression/hash audit only\", \"python\": \"3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\", \"platform\": \"Linux-6.18.64-x86_64-with-glibc2.41\", \"wall_seconds_after_imports\": 0.17491646199960087, \"cpu_seconds_after_imports\": 0.167949729, \"max_rss_platform_units\": 34544, \"new_model_forwards\": 0, \"new_fits\": 0, \"new_fresh_episodes\": 0, \"members\": 32, \"archive\": {\"name\": \"hcsn-interval-complete-attempt-01.tar.xz\", \"bytes\": 122816, \"sha256\": \"21a2c516279685586d51e3caa92c7ab374155518d855b001668071af1cec65aa\", \"git_blob_sha\": \"36eabd2d0ceb98ee20093541c840dae9a87f7b55\"}}\n"
+  },
+  "post_result_rational_display_check": [
+    {
+      "artifact": "65201_frozen.npz",
+      "exact_g_greater_than_one_hundredth": true
+    },
+    {
+      "artifact": "65203_frozen.npz",
+      "exact_g_greater_than_one_hundredth": true
+    },
+    {
+      "artifact": "65209_frozen.npz",
+      "exact_g_greater_than_one_hundredth": true
+    },
+    {
+      "artifact": "65311_frozen.npz",
+      "exact_g_greater_than_one_hundredth": true
+    },
+    {
+      "artifact": "65317_frozen.npz",
+      "exact_g_greater_than_one_hundredth": true
+    },
+    {
+      "artifact": "65323_frozen.npz",
+      "exact_g_greater_than_one_hundredth": true
+    }
+  ],
+  "scope": "No re-execution of Phase A/B for publication. Stored rational comparisons support the separate structural note, not a modified experiment."
+}

@@ -1,0 +1,1070 @@
+{
+  "schema": "hepta.event-message-quality.frozen-development-choices.v1",
+  "source_commit": "4283be78bd4fc7171e48eb23d8f9ad8111f70388",
+  "fit_seal_sha256": "4a432558795936e11b27c19af7959fd71bc5ffb0a7bc1640d39086b1cae22299",
+  "fresh_generated": false,
+  "selection_rule": "Predeclared protocol: periodic8 then ordered rise1..4,fall1; B MSE <= periodic B + .005; strict lower joint MSE; first tie retained.",
+  "counts": {
+    "forward32": 336,
+    "episode_forwards": 86016,
+    "head_fits": 168
+  },
+  "choices": [
+    {
+      "seed": 65201,
+      "family": "frozen",
+      "precision": "fp32",
+      "choice": {
+        "policy": {
+          "name": "rise1",
+          "stride": 8,
+          "trigger": "rise",
+          "delay": 1
+        },
+        "mse": 0.3537227359089743,
+        "a_mse": 0.3572679311612987,
+        "b_mse": 0.35017754065664985,
+        "artifact": "65201_frozen_fp32_rise1.npz",
+        "sha256": "528d4c0ba66dd5b822f70b0f24aa6a587e20cd38bfc761db458270bc47a72e96"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.35377720909291044,
+        "a_mse": 0.3558384034912358,
+        "b_mse": 0.35171601469458513,
+        "artifact": "65201_frozen_fp32_periodic8.npz",
+        "sha256": "20143dd1542f0ff8001d104ab438ff277b65a6658e1c7405181a7512692d3664"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.319550336844728,
+        "a_mse": 0.37015270523705146,
+        "b_mse": 0.2689479684524046,
+        "artifact": "65201_frozen_fp32_dense.npz",
+        "sha256": "a8c3280f77b75518eddb5cc273c74082641c4f56a3bb1ed6e6acfb6a28d19fa1"
+      }
+    },
+    {
+      "seed": 65201,
+      "family": "frozen",
+      "precision": "q24_message",
+      "choice": {
+        "policy": {
+          "name": "rise1",
+          "stride": 8,
+          "trigger": "rise",
+          "delay": 1
+        },
+        "mse": 0.3537858415693427,
+        "a_mse": 0.35742320285423207,
+        "b_mse": 0.3501484802844532,
+        "artifact": "65201_frozen_q24_message_rise1.npz",
+        "sha256": "ad2c21ba6523d11a914f060ccec9e896de48b0cf40af2b43eb812916afd3e272"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.3538406251813767,
+        "a_mse": 0.35596523566816834,
+        "b_mse": 0.35171601469458513,
+        "artifact": "65201_frozen_q24_message_periodic8.npz",
+        "sha256": "f72b320e16b6a18480980e339592b0731da3439a4fcca7433383fe83e35dcbb2"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.3192620526627924,
+        "a_mse": 0.3702098819030113,
+        "b_mse": 0.26831422342257355,
+        "artifact": "65201_frozen_q24_message_dense.npz",
+        "sha256": "d9150efed0dffd19330bc5c6c600882c40c92367ecc4fae6dcfb383694f371b7"
+      }
+    },
+    {
+      "seed": 65201,
+      "family": "program16_11",
+      "precision": "fp32",
+      "choice": {
+        "policy": {
+          "name": "fall1",
+          "stride": 8,
+          "trigger": "fall",
+          "delay": 1
+        },
+        "mse": 0.2681254009259567,
+        "a_mse": 0.23335223936008387,
+        "b_mse": 0.30289856249182956,
+        "artifact": "65201_program16_11_fp32_fall1.npz",
+        "sha256": "e5de90fa2a9d133504d83bc26036b758ea6da6b20ec490778b34c7f1707eb262"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.2738428556913808,
+        "a_mse": 0.2269482778839742,
+        "b_mse": 0.32073743349878725,
+        "artifact": "65201_program16_11_fp32_periodic8.npz",
+        "sha256": "4473ab8bf64cfe61fa81d9e0a47ba23dd597e9e95e5202d36272e36d29eafd1b"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.24132821544421398,
+        "a_mse": 0.22343721880525463,
+        "b_mse": 0.25921921208317333,
+        "artifact": "65201_program16_11_fp32_dense.npz",
+        "sha256": "62e9781f4f794c4adf489f487b6b4779eea597ce73e0465d1fe4cf69e7dd5cb1"
+      }
+    },
+    {
+      "seed": 65201,
+      "family": "program16_11",
+      "precision": "q24_message",
+      "choice": {
+        "policy": {
+          "name": "fall1",
+          "stride": 8,
+          "trigger": "fall",
+          "delay": 1
+        },
+        "mse": 0.2681172199058435,
+        "a_mse": 0.23333587731985736,
+        "b_mse": 0.30289856249182956,
+        "artifact": "65201_program16_11_q24_message_fall1.npz",
+        "sha256": "91be91df70de22969298af319f994d7f2c2a6e1b361b9728d0cef5a1da228a4c"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.2738151243716026,
+        "a_mse": 0.22691281084318185,
+        "b_mse": 0.32071743790002327,
+        "artifact": "65201_program16_11_q24_message_periodic8.npz",
+        "sha256": "a7f109fc73a42199a14127de032b573b9d3ec259e3ba721725e8ad6c43922de5"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.24133054687608413,
+        "a_mse": 0.22346478783902535,
+        "b_mse": 0.2591963059131429,
+        "artifact": "65201_program16_11_q24_message_dense.npz",
+        "sha256": "5600242b1fada58290a537d228e9258413fc60f1e6963c86c9e39ddc158efdfe"
+      }
+    },
+    {
+      "seed": 65203,
+      "family": "frozen",
+      "precision": "fp32",
+      "choice": {
+        "policy": {
+          "name": "rise2",
+          "stride": 8,
+          "trigger": "rise",
+          "delay": 2
+        },
+        "mse": 0.22995191317826408,
+        "a_mse": 0.3428755977473075,
+        "b_mse": 0.11702822860922066,
+        "artifact": "65203_frozen_fp32_rise2.npz",
+        "sha256": "b51a1f7f07a3c05b961460549e14e572884b7cfb0ef1a1f0d9eec6e90927c146"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.23603369500971869,
+        "a_mse": 0.3391435326336618,
+        "b_mse": 0.13292385738577556,
+        "artifact": "65203_frozen_fp32_periodic8.npz",
+        "sha256": "9d5de38eb8ca8159a4a3b3c1ab28d5a1c71d3002a5e10e05bd5b0729368432a1"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.188277693738515,
+        "a_mse": 0.3368539639945392,
+        "b_mse": 0.03970142348249078,
+        "artifact": "65203_frozen_fp32_dense.npz",
+        "sha256": "b6eb17ba96d6421bbe49b23df128a3964be198b4dc036d17754df93098ccfe15"
+      }
+    },
+    {
+      "seed": 65203,
+      "family": "frozen",
+      "precision": "q24_message",
+      "choice": {
+        "policy": {
+          "name": "rise2",
+          "stride": 8,
+          "trigger": "rise",
+          "delay": 2
+        },
+        "mse": 0.22972731842947025,
+        "a_mse": 0.34294671586839987,
+        "b_mse": 0.1165079209905406,
+        "artifact": "65203_frozen_q24_message_rise2.npz",
+        "sha256": "203acc6d6be2aa457c31d02320d41c2665aceda77a6b6c973fd28c153add6aa8"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.23609959663795427,
+        "a_mse": 0.33910708618624197,
+        "b_mse": 0.13309210708966654,
+        "artifact": "65203_frozen_q24_message_periodic8.npz",
+        "sha256": "438b824f3aae3afb46967e0cb54e64408a73d4361e78a2a7a99bf7479bf0e99b"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.18830767738463933,
+        "a_mse": 0.3369180988162086,
+        "b_mse": 0.03969725595307007,
+        "artifact": "65203_frozen_q24_message_dense.npz",
+        "sha256": "89b07b50de3a4a66a5283da7b0c5281811adac6f22a70e284319749f75720cd6"
+      }
+    },
+    {
+      "seed": 65203,
+      "family": "program16_11",
+      "precision": "fp32",
+      "choice": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.2490573401737506,
+        "a_mse": 0.32559231816232914,
+        "b_mse": 0.17252236218517208,
+        "artifact": "65203_program16_11_fp32_periodic8.npz",
+        "sha256": "ff218c0e0122044e3288f336541bd9382e74ff0de2e8af5e5a1e7abb737dec53"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.2490573401737506,
+        "a_mse": 0.32559231816232914,
+        "b_mse": 0.17252236218517208,
+        "artifact": "65203_program16_11_fp32_periodic8.npz",
+        "sha256": "ff218c0e0122044e3288f336541bd9382e74ff0de2e8af5e5a1e7abb737dec53"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.18185335636803862,
+        "a_mse": 0.27725773519153957,
+        "b_mse": 0.08644897754453762,
+        "artifact": "65203_program16_11_fp32_dense.npz",
+        "sha256": "3d4fcf5e34b84d94f5f856cbb1d9721bc154360dc9a5fd0cd06b648392a0f5e2"
+      }
+    },
+    {
+      "seed": 65203,
+      "family": "program16_11",
+      "precision": "q24_message",
+      "choice": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.24909390989625968,
+        "a_mse": 0.3255451517193296,
+        "b_mse": 0.17264266807318973,
+        "artifact": "65203_program16_11_q24_message_periodic8.npz",
+        "sha256": "e4e08e582fae5b8bcf77e3e8106360ec2c774f5b5360ec255f82f1261c5c4b81"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.24909390989625968,
+        "a_mse": 0.3255451517193296,
+        "b_mse": 0.17264266807318973,
+        "artifact": "65203_program16_11_q24_message_periodic8.npz",
+        "sha256": "e4e08e582fae5b8bcf77e3e8106360ec2c774f5b5360ec255f82f1261c5c4b81"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.18184779547834762,
+        "a_mse": 0.2772338111934854,
+        "b_mse": 0.08646177976320983,
+        "artifact": "65203_program16_11_q24_message_dense.npz",
+        "sha256": "382195b7f91c9eeb3c817932837edd9376583e77373cf316782920c0f43559a5"
+      }
+    },
+    {
+      "seed": 65209,
+      "family": "frozen",
+      "precision": "fp32",
+      "choice": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.3342617498567354,
+        "a_mse": 0.35898959986132856,
+        "b_mse": 0.30953389985214225,
+        "artifact": "65209_frozen_fp32_periodic8.npz",
+        "sha256": "2070b0ff3baaf1e8aede03c3689cb94b4d7c04f9bea54ca7d55cf806ae811b44"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.3342617498567354,
+        "a_mse": 0.35898959986132856,
+        "b_mse": 0.30953389985214225,
+        "artifact": "65209_frozen_fp32_periodic8.npz",
+        "sha256": "2070b0ff3baaf1e8aede03c3689cb94b4d7c04f9bea54ca7d55cf806ae811b44"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.2848597187469921,
+        "a_mse": 0.3053586235626974,
+        "b_mse": 0.26436081393128685,
+        "artifact": "65209_frozen_fp32_dense.npz",
+        "sha256": "3c9b6ccd4325e92c0a486488de376261d2a0c75867312c36a3014f895e8f08a1"
+      }
+    },
+    {
+      "seed": 65209,
+      "family": "frozen",
+      "precision": "q24_message",
+      "choice": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.3342546879324789,
+        "a_mse": 0.3590020281739894,
+        "b_mse": 0.3095073476909685,
+        "artifact": "65209_frozen_q24_message_periodic8.npz",
+        "sha256": "782251e79ae0826727df1e313e104955bb0c4f4c66b27708750d6071963af2a0"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.3342546879324789,
+        "a_mse": 0.3590020281739894,
+        "b_mse": 0.3095073476909685,
+        "artifact": "65209_frozen_q24_message_periodic8.npz",
+        "sha256": "782251e79ae0826727df1e313e104955bb0c4f4c66b27708750d6071963af2a0"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.28515710217281875,
+        "a_mse": 0.3060784044679503,
+        "b_mse": 0.2642357998776872,
+        "artifact": "65209_frozen_q24_message_dense.npz",
+        "sha256": "db9b82a955740f6c4c7e61bb775bb3d4488d15eaa12ac3cb0d9c4251f7480617"
+      }
+    },
+    {
+      "seed": 65209,
+      "family": "program16_11",
+      "precision": "fp32",
+      "choice": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.32827360391223903,
+        "a_mse": 0.35224967834865206,
+        "b_mse": 0.304297529475826,
+        "artifact": "65209_program16_11_fp32_periodic8.npz",
+        "sha256": "71ff620685973f048d53a36f1e00f4a3402863042d4f0f7ad34965a5ca860d93"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.32827360391223903,
+        "a_mse": 0.35224967834865206,
+        "b_mse": 0.304297529475826,
+        "artifact": "65209_program16_11_fp32_periodic8.npz",
+        "sha256": "71ff620685973f048d53a36f1e00f4a3402863042d4f0f7ad34965a5ca860d93"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.3010972648570488,
+        "a_mse": 0.330921063611891,
+        "b_mse": 0.27127346610220654,
+        "artifact": "65209_program16_11_fp32_dense.npz",
+        "sha256": "21d2b4cc4cea15bea54e54010f59fae8d998b2fd4c86da627270963f492731b6"
+      }
+    },
+    {
+      "seed": 65209,
+      "family": "program16_11",
+      "precision": "q24_message",
+      "choice": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.3283316563060053,
+        "a_mse": 0.35268614098296225,
+        "b_mse": 0.3039771716290484,
+        "artifact": "65209_program16_11_q24_message_periodic8.npz",
+        "sha256": "c23c57af05d273533f8e110eee138223b2711a9c77a583e9bdec0de3eeee0975"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.3283316563060053,
+        "a_mse": 0.35268614098296225,
+        "b_mse": 0.3039771716290484,
+        "artifact": "65209_program16_11_q24_message_periodic8.npz",
+        "sha256": "c23c57af05d273533f8e110eee138223b2711a9c77a583e9bdec0de3eeee0975"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.3014376462613474,
+        "a_mse": 0.331678689493241,
+        "b_mse": 0.2711966030294538,
+        "artifact": "65209_program16_11_q24_message_dense.npz",
+        "sha256": "47fb997a4a290e2b652b45f6ea8b70ad11b5de0ee11130ed1f6d0022a9e0b445"
+      }
+    },
+    {
+      "seed": 65311,
+      "family": "frozen",
+      "precision": "fp32",
+      "choice": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.33268687477663467,
+        "a_mse": 0.3040453562398454,
+        "b_mse": 0.36132839331342403,
+        "artifact": "65311_frozen_fp32_periodic8.npz",
+        "sha256": "ae9138f0a56467ac83f502ec74f47ca54094cecbe7791223e76e4d4a8d51d897"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.33268687477663467,
+        "a_mse": 0.3040453562398454,
+        "b_mse": 0.36132839331342403,
+        "artifact": "65311_frozen_fp32_periodic8.npz",
+        "sha256": "ae9138f0a56467ac83f502ec74f47ca54094cecbe7791223e76e4d4a8d51d897"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.42149146740050064,
+        "a_mse": 0.49574993008952173,
+        "b_mse": 0.3472330047114796,
+        "artifact": "65311_frozen_fp32_dense.npz",
+        "sha256": "26994d46c7f4c1c7c080501e58b064ad9a0ed375d592177b472f40e44948e050"
+      }
+    },
+    {
+      "seed": 65311,
+      "family": "frozen",
+      "precision": "q24_message",
+      "choice": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.33270857497309353,
+        "a_mse": 0.30391640885084426,
+        "b_mse": 0.3615007410953429,
+        "artifact": "65311_frozen_q24_message_periodic8.npz",
+        "sha256": "2c2fb12d406c3f3f83ff8afb8c1e02452c8c59ef77f3db6b805e794793d94f06"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.33270857497309353,
+        "a_mse": 0.30391640885084426,
+        "b_mse": 0.3615007410953429,
+        "artifact": "65311_frozen_q24_message_periodic8.npz",
+        "sha256": "2c2fb12d406c3f3f83ff8afb8c1e02452c8c59ef77f3db6b805e794793d94f06"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.42151475767004154,
+        "a_mse": 0.4958167006582828,
+        "b_mse": 0.3472128146818004,
+        "artifact": "65311_frozen_q24_message_dense.npz",
+        "sha256": "0e0aaa555c7386d5f948a32127fbaed583439c7093c1d23d9e589fb2d281fbda"
+      }
+    },
+    {
+      "seed": 65311,
+      "family": "program16_11",
+      "precision": "fp32",
+      "choice": {
+        "policy": {
+          "name": "fall1",
+          "stride": 8,
+          "trigger": "fall",
+          "delay": 1
+        },
+        "mse": 0.2931000109115251,
+        "a_mse": 0.24195316096514513,
+        "b_mse": 0.344246860857905,
+        "artifact": "65311_program16_11_fp32_fall1.npz",
+        "sha256": "047730db766f56ecb10ef6fe695b3fac538645083e351d1705045643c08f2d30"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.3073267807964887,
+        "a_mse": 0.25604496506058283,
+        "b_mse": 0.3586085965323946,
+        "artifact": "65311_program16_11_fp32_periodic8.npz",
+        "sha256": "78d4e6f3d3398a824dfcc3ff469af24347f3cfbf477d36501dbd1a19b7e8e0e8"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.28395211342396265,
+        "a_mse": 0.22178601121101765,
+        "b_mse": 0.3461182156369077,
+        "artifact": "65311_program16_11_fp32_dense.npz",
+        "sha256": "6759e131e55423212894aec13de8c71c866ad74552cf0c9d943b24e719c1d3d6"
+      }
+    },
+    {
+      "seed": 65311,
+      "family": "program16_11",
+      "precision": "q24_message",
+      "choice": {
+        "policy": {
+          "name": "fall1",
+          "stride": 8,
+          "trigger": "fall",
+          "delay": 1
+        },
+        "mse": 0.29332741555251385,
+        "a_mse": 0.24248431810474838,
+        "b_mse": 0.34417051300027923,
+        "artifact": "65311_program16_11_q24_message_fall1.npz",
+        "sha256": "84a54d5fcbcda766670bdd684ae6772fa40c04e60e9f9287a7dda91e94055b27"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.30609188456567105,
+        "a_mse": 0.25368910057135463,
+        "b_mse": 0.3584946685599875,
+        "artifact": "65311_program16_11_q24_message_periodic8.npz",
+        "sha256": "68e4e0774dbca48cc7d914d166ba45d4fd8a8849a8c030ce87d4df4b19511b0d"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.28371921931506205,
+        "a_mse": 0.22178042429613193,
+        "b_mse": 0.3456580143339922,
+        "artifact": "65311_program16_11_q24_message_dense.npz",
+        "sha256": "018883ffb5edf6b40c26cbaab14b49b85b0fca319a37ed64d3d36904ea09ab99"
+      }
+    },
+    {
+      "seed": 65317,
+      "family": "frozen",
+      "precision": "fp32",
+      "choice": {
+        "policy": {
+          "name": "rise1",
+          "stride": 8,
+          "trigger": "rise",
+          "delay": 1
+        },
+        "mse": 0.33461929933657575,
+        "a_mse": 0.3147250499780768,
+        "b_mse": 0.3545135486950747,
+        "artifact": "65317_frozen_fp32_rise1.npz",
+        "sha256": "998768c52e5d1f562f74c7b42153008c036d7d23cda8306de0d7df67d7244755"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.33762192475092745,
+        "a_mse": 0.31540683980881884,
+        "b_mse": 0.359837009693036,
+        "artifact": "65317_frozen_fp32_periodic8.npz",
+        "sha256": "5e2d0d0745dc4a407087ff4b2d1b74105428108ac5188c71821fb0cb18aea0ba"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.33642263393367045,
+        "a_mse": 0.2968708787062677,
+        "b_mse": 0.37597438916107323,
+        "artifact": "65317_frozen_fp32_dense.npz",
+        "sha256": "64589b3d72e359879233a487fd180e40a743412299abff75bc8a2af125916f25"
+      }
+    },
+    {
+      "seed": 65317,
+      "family": "frozen",
+      "precision": "q24_message",
+      "choice": {
+        "policy": {
+          "name": "rise1",
+          "stride": 8,
+          "trigger": "rise",
+          "delay": 1
+        },
+        "mse": 0.334637322509706,
+        "a_mse": 0.3146781815072264,
+        "b_mse": 0.35459646351218566,
+        "artifact": "65317_frozen_q24_message_rise1.npz",
+        "sha256": "c5f86f2a21013d77f1b6ddd19bd8f7ccd9b855d6726dc085e7c5ff2d2fb4f7a5"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.3376276228487317,
+        "a_mse": 0.3154427817032311,
+        "b_mse": 0.3598124639942323,
+        "artifact": "65317_frozen_q24_message_periodic8.npz",
+        "sha256": "2e1060d193512fd5f3747f44d6a68816f8583806b81cb9d4076c8dca84565d0a"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.3366954872568697,
+        "a_mse": 0.2974165853526661,
+        "b_mse": 0.37597438916107323,
+        "artifact": "65317_frozen_q24_message_dense.npz",
+        "sha256": "c4362ff603ca0c6141502f37ad24af1c3b8488219180b2b2958ecd68624e5841"
+      }
+    },
+    {
+      "seed": 65317,
+      "family": "program16_11",
+      "precision": "fp32",
+      "choice": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.28318836203945097,
+        "a_mse": 0.25075215736367573,
+        "b_mse": 0.3156245667152262,
+        "artifact": "65317_program16_11_fp32_periodic8.npz",
+        "sha256": "2bb21d7be6fd2510da1846d2fa6cb3c47fc54481686aebfbcfeb45519b95a66a"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.28318836203945097,
+        "a_mse": 0.25075215736367573,
+        "b_mse": 0.3156245667152262,
+        "artifact": "65317_program16_11_fp32_periodic8.npz",
+        "sha256": "2bb21d7be6fd2510da1846d2fa6cb3c47fc54481686aebfbcfeb45519b95a66a"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.21049664635873644,
+        "a_mse": 0.18153945540880728,
+        "b_mse": 0.23945383730866565,
+        "artifact": "65317_program16_11_fp32_dense.npz",
+        "sha256": "0ed73e02a9c4d4ca1370db34ec2cf09239773c5916d1f6ec36b499e8f6017880"
+      }
+    },
+    {
+      "seed": 65317,
+      "family": "program16_11",
+      "precision": "q24_message",
+      "choice": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.28329300861647366,
+        "a_mse": 0.25094020756649815,
+        "b_mse": 0.3156458096664492,
+        "artifact": "65317_program16_11_q24_message_periodic8.npz",
+        "sha256": "d04c59fc06f360a320ceb4f8e7cb4f8643adc4f77a15e4f531ecda7f9b65320f"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.28329300861647366,
+        "a_mse": 0.25094020756649815,
+        "b_mse": 0.3156458096664492,
+        "artifact": "65317_program16_11_q24_message_periodic8.npz",
+        "sha256": "d04c59fc06f360a320ceb4f8e7cb4f8643adc4f77a15e4f531ecda7f9b65320f"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.21043847867206017,
+        "a_mse": 0.18144735227512104,
+        "b_mse": 0.2394296050689993,
+        "artifact": "65317_program16_11_q24_message_dense.npz",
+        "sha256": "496218cf6ee46e86f42b4cbded4ef75c603ea17b7bc6fb88af2860a80747688b"
+      }
+    },
+    {
+      "seed": 65323,
+      "family": "frozen",
+      "precision": "fp32",
+      "choice": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.23237258795706875,
+        "a_mse": 0.3182844568707797,
+        "b_mse": 0.14646071904335783,
+        "artifact": "65323_frozen_fp32_periodic8.npz",
+        "sha256": "fde4db71a6373f024d9bb45816be5b2ca75947da4f18cbca8756e222deaa8055"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.23237258795706875,
+        "a_mse": 0.3182844568707797,
+        "b_mse": 0.14646071904335783,
+        "artifact": "65323_frozen_fp32_periodic8.npz",
+        "sha256": "fde4db71a6373f024d9bb45816be5b2ca75947da4f18cbca8756e222deaa8055"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.18605877982564956,
+        "a_mse": 0.30149983576553613,
+        "b_mse": 0.07061772388576304,
+        "artifact": "65323_frozen_fp32_dense.npz",
+        "sha256": "f880ade25983824133096b12ebd27f2c626ca9b5358f76c6f186e6285f20da3c"
+      }
+    },
+    {
+      "seed": 65323,
+      "family": "frozen",
+      "precision": "q24_message",
+      "choice": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.2324625970951346,
+        "a_mse": 0.31845049577282136,
+        "b_mse": 0.1464746984174478,
+        "artifact": "65323_frozen_q24_message_periodic8.npz",
+        "sha256": "599bd1f4b184b44ba9af2c159a47202c84b69e3ebce2d7a665bddd6294828d82"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.2324625970951346,
+        "a_mse": 0.31845049577282136,
+        "b_mse": 0.1464746984174478,
+        "artifact": "65323_frozen_q24_message_periodic8.npz",
+        "sha256": "599bd1f4b184b44ba9af2c159a47202c84b69e3ebce2d7a665bddd6294828d82"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.18583686050869663,
+        "a_mse": 0.3010724683202324,
+        "b_mse": 0.07060125269716094,
+        "artifact": "65323_frozen_q24_message_dense.npz",
+        "sha256": "4850a04148624fbe4296bad6c3516b131dc793739d0d5a763b7bacd2c121db72"
+      }
+    },
+    {
+      "seed": 65323,
+      "family": "program16_11",
+      "precision": "fp32",
+      "choice": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.27105303313054896,
+        "a_mse": 0.3397848517864819,
+        "b_mse": 0.20232121447461607,
+        "artifact": "65323_program16_11_fp32_periodic8.npz",
+        "sha256": "f8ef51f8a7dd55b303c55f337a2d826cd9efe60ecc25203715d7295e373aedae"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.27105303313054896,
+        "a_mse": 0.3397848517864819,
+        "b_mse": 0.20232121447461607,
+        "artifact": "65323_program16_11_fp32_periodic8.npz",
+        "sha256": "f8ef51f8a7dd55b303c55f337a2d826cd9efe60ecc25203715d7295e373aedae"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.17451027579766737,
+        "a_mse": 0.19564630102039537,
+        "b_mse": 0.15337425057493936,
+        "artifact": "65323_program16_11_fp32_dense.npz",
+        "sha256": "592c8ce4e66dfd8e587f5901392917e5db2095e8f761738b6d8308ca7da162a8"
+      }
+    },
+    {
+      "seed": 65323,
+      "family": "program16_11",
+      "precision": "q24_message",
+      "choice": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.27155796728049275,
+        "a_mse": 0.34044936968107814,
+        "b_mse": 0.2026665648799073,
+        "artifact": "65323_program16_11_q24_message_periodic8.npz",
+        "sha256": "f38022771ce5db9c9c00d2d53db67c100ba0cc665e95c3f5df5bbd735dbf2e55"
+      },
+      "periodic": {
+        "policy": {
+          "name": "periodic8",
+          "stride": 8,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.27155796728049275,
+        "a_mse": 0.34044936968107814,
+        "b_mse": 0.2026665648799073,
+        "artifact": "65323_program16_11_q24_message_periodic8.npz",
+        "sha256": "f38022771ce5db9c9c00d2d53db67c100ba0cc665e95c3f5df5bbd735dbf2e55"
+      },
+      "dense": {
+        "policy": {
+          "name": "dense",
+          "stride": 1,
+          "trigger": null,
+          "delay": 0
+        },
+        "mse": 0.17449342474299467,
+        "a_mse": 0.19588294177665477,
+        "b_mse": 0.15310390770933457,
+        "artifact": "65323_program16_11_q24_message_dense.npz",
+        "sha256": "759eb4a40246307e549366e2fa3efe9f5315da51cd05237d21cd859eaf03bda7"
+      }
+    }
+  ]
+}

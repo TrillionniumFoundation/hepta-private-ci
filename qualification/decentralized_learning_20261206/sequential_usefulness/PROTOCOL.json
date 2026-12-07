@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.sequential-usefulness.exact-protocol.v1",
+  "purpose": "Separate genuine held-out useful gain from successful execution, repeated testing, and post-outcome choice of evidence.",
+  "status_at_source_freeze": "not executed",
+  "inputs": "Specified two-point probability laws only; no user data, no existing model holdout, no credentials.",
+  "difference_support": [-1, 1],
+  "alpha": "1/20",
+  "horizon": 120,
+  "valid_process": "M_n = average_j product_t(1 + lambda_j*(D_t-delta)/(1+delta))",
+  "fixed_strategies": {
+    "fixed_half": ["1/2"],
+    "equal_mixture": ["1/8", "1/4", "1/2"]
+  },
+  "cases": [
+    {"id": "zero_margin_null", "delta": "0", "p_positive": "1/2", "role": "null"},
+    {"id": "quarter_margin_null", "delta": "1/4", "p_positive": "5/8", "role": "null"},
+    {"id": "zero_margin_small_gain", "delta": "0", "p_positive": "3/5", "role": "alternative"},
+    {"id": "zero_margin_large_gain", "delta": "0", "p_positive": "4/5", "role": "alternative"},
+    {"id": "quarter_margin_large_gain", "delta": "1/4", "p_positive": "4/5", "role": "alternative"}
+  ],
+  "arithmetic": "Exact integer weighted path mass and Fraction wealth/threshold comparisons. Decimals are display only.",
+  "checks": [
+    "Mass of surviving and absorbed paths equals one after each step.",
+    "First crossing masses sum to final absorbed mass.",
+    "Every valid null row crosses with probability at most 1/20 through time 120.",
+    "For both null laws and both strategies, all 4096 length-12 paths independently reproduce the aggregated DP result."
+  ],
+  "negative_controls": [
+    "Select lambda=1 only after observing a positive current difference, else lambda=0. At n=20, crossing means at least five positive observations.",
+    "Reset the same alpha=1/20 across 20 independent null streams, each using the fixed-half process for 120 observations."
+  ],
+  "lifetime_allocation": "alpha_j = (1/20)/(j*(j+1)); exact telescoping sum, not a deployed budget ledger.",
+  "not_claimed": [
+    "New statistical theorem or optimal betting strategy.",
+    "A model improved on real tasks.",
+    "Independent evaluator authenticity, fresh challenge entropy or absence of leakage.",
+    "All possible conditional null laws verified by finite enumeration.",
+    "Resource-cost, consensus, fair credit, privacy or production reward qualification."
+  ],
+  "reference": "https://arxiv.org/abs/2010.09686v7"
+}

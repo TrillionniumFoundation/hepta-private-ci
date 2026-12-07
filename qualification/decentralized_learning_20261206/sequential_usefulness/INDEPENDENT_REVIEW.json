@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.sequential-usefulness.independent-static-arithmetic-review.v1",
+  "reviewed_source_commit": "0be3a39d11f19fd8383339771d1051f4c8995529",
+  "certificate_blob": "e7bc86f1b5ba1b370a985ba1bb3bb376a5592828",
+  "implementation_blob": "342fad44d991a254c732e73e2a5f95a08ea1e232",
+  "result_commit": "0219717c5557e8cefd17ec34e4ce3f7cb4563849",
+  "result_archive_manifest_blob": "8476441740f12c22df86e040bbccdd1d8c3fa233",
+  "checks": {
+    "results_sha256": "b71afd374466d15ac51f60ccd5973148802ae7aa1ed186b21edb24b8166bfdea",
+    "rows": [
+      {
+        "case": "zero_margin_null",
+        "strategy": "fixed_half",
+        "hit": 0.04104598836578071,
+        "first_mass_sum_exact": true
+      },
+      {
+        "case": "zero_margin_null",
+        "strategy": "equal_mixture",
+        "hit": 0.026915452855767668,
+        "first_mass_sum_exact": true
+      },
+      {
+        "case": "quarter_margin_null",
+        "strategy": "fixed_half",
+        "hit": 0.04338027982596336,
+        "first_mass_sum_exact": true
+      },
+      {
+        "case": "quarter_margin_null",
+        "strategy": "equal_mixture",
+        "hit": 0.022869479329617647,
+        "first_mass_sum_exact": true
+      },
+      {
+        "case": "zero_margin_small_gain",
+        "strategy": "fixed_half",
+        "hit": 0.36689155160690723,
+        "first_mass_sum_exact": true
+      },
+      {
+        "case": "zero_margin_small_gain",
+        "strategy": "equal_mixture",
+        "hit": 0.4504268677186681,
+        "first_mass_sum_exact": true
+      },
+      {
+        "case": "zero_margin_large_gain",
+        "strategy": "fixed_half",
+        "hit": 0.9999780351542363,
+        "first_mass_sum_exact": true
+      },
+      {
+        "case": "zero_margin_large_gain",
+        "strategy": "equal_mixture",
+        "hit": 0.9999985398004618,
+        "first_mass_sum_exact": true
+      },
+      {
+        "case": "quarter_margin_large_gain",
+        "strategy": "fixed_half",
+        "hit": 0.9571620571807671,
+        "first_mass_sum_exact": true
+      },
+      {
+        "case": "quarter_margin_large_gain",
+        "strategy": "equal_mixture",
+        "hit": 0.9606430140704516,
+        "first_mass_sum_exact": true
+      }
+    ],
+    "reset": 0.5675303787566491,
+    "single_null": 0.04104598836578071,
+    "peeking_fraction": "260595/262144",
+    "peeking": 0.9940910339355469,
+    "first20_budget": "1/21",
+    "model_or_protocol_executed": false
+  },
+  "static_findings": [
+    "Under D in [-1,1], delta in [0,1), and predictable lambda in [0,1], each multiplier is nonnegative and has conditional expectation at most one under H. The bounded stopping time proof and monotone event limit establish the stated anytime bound.",
+    "The document correctly distinguishes fixed-candidate IID mean null from the stronger conditional-history premise H needed without stationarity. Rejection of general H alone is not proof of positive future population gain.",
+    "For adaptive lifetime allocations, conditional validity at the candidate-start history and a pathwise sum of alpha_j bounded by alpha_total imply the union bound. Formal truth of each indexed null must be determined by its start history and validity must cover its whole stream and all relevant global information.",
+    "The first-crossing DP advances only alive path mass. Previously absorbed numerator mass is multiplied by b before addition of fresh crossing mass. With denominator b**n, the stated conservation identity and aggregation by n,k are correct for these fixed-bet and fixed-mixture wealth processes.",
+    "The separate complete-path enumerator accumulates a persistent first-hit flag and weights each full path; it is a distinct implementation of the same finite event.",
+    "All ten stored first-crossing mass sums equal their reported crossing probability exactly. All four stored boundary-null rows are at most 1/20. Closed-form peeking, twenty-stream reset, and telescoping alpha-bank values independently agree with the stored results."
+  ],
+  "limits": [
+    "This review did not rerun the full study or exhaustive oracle. It read the fixed implementation and independently recomputed arithmetic from stored exact fractions.",
+    "No model was trained or evaluated, no provider was contacted, and no chain credit or reward was issued.",
+    "Real-world conditional sampling validity, loss truth, omission detection, identity, durable risk spending, and native Chain proof obligations remain separate requirements."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.circuit-gain.exact-study.protocol.v1",
+  "purpose": "Check exact rational witnesses and counterexamples for a narrowly specified nonnegative circuit-gain model. Do not infer actual Hepta bounds or usefulness.",
+  "arithmetic": "Python fractions.Fraction only for mathematical quantities; output numerator/denominator as decimal strings",
+  "source_files": [
+    "certificate_study.py",
+    "PROTOCOL.json",
+    "CERTIFICATE.zh-CN.md"
+  ],
+  "fixed_cases": [
+    "safe 2-to-3-cell Schur construction: margin22/35, v=(24/35,19/35,1), q137/192",
+    "preserve old common weights with q3/4: append z9/8; retain an infeasible interval",
+    "two self-stable half-gain cells with 3/4 cross-coupling:33 prefixes grow(5/4)^t",
+    "two individually contracting versions:33 two-step cycles with growing positive lower witness",
+    "arbitrarily stable switching in common 1-norm, yet no common weighted-infinity q<1",
+    "8-cell nilpotent feedforward chain:128 endpoint amplification, certificate weight condition16384",
+    "small weight edit squared Frobenius1/1250 crosses gain99/100 to101/100",
+    "8 bounded-delay/disturbance scenarios, D in0/1/3/7, eps0 or1/1024, each65 prefixes",
+    "q=0 boundary: D3, eps1/1024,9 prefixes, empty product convention0^0=1",
+    "ordered finite-horizon product identity:25 full vector prefixes with fixed disturbances",
+    "permanently stale half-gain scalar:65 retained times, no zero-convergence claim"
+  ],
+  "conditional_assumptions": [
+    "nonnegative true gain upper bounds on an invariant domain",
+    "positive physical coordinate weights",
+    "uniform q in[0,1) for the chosen certificate",
+    "complete initial delayed history",
+    "all cells updated per logical tick",
+    "delays integer in[0,D]",
+    "nonnegative bounded disturbance",
+    "same delivery-time reference or extra aging/missing-message error explicitly included"
+  ],
+  "scopes": {
+    "fits": 0,
+    "provider_calls": 0,
+    "network_traces": 0,
+    "backward_calls": 0,
+    "heuristic_parameter_search": 0,
+    "actual_hepta_gain_measurement": false,
+    "HIA_execution": false,
+    "production_activation": false,
+    "chain_credit": false
+  },
+  "failure_policy": "Freeze sources and protocol before one original exact run; retain failure and full raw result. No parameter tuning or resampling to make a certificate pass.",
+  "cost": "Record actual command, process wall/CPU/RSS, complete rational result and archive; this is a proof calculator, not a training speed benchmark.",
+  "expected_counts": {
+    "bounded_delay_scenarios": 8,
+    "bounded_delay_prefix_inequalities": 520,
+    "zero_q_prefix_inequalities": 9,
+    "switching_cycle_checks": 33,
+    "local_growth_prefix_checks": 33,
+    "finite_horizon_vector_equalities": 25
+  }
+}

@@ -1,0 +1,13 @@
+# Local deadline v2 — independent revision and stored-input review
+
+This is a new eight-row protocol and new source identity, not a rewrite of the refused sixteen-row v1 attempt. The v1 native refusal, old inputs and old independent input review remain distinct historical evidence. This reviewer did not rerun that native gate, generate any teacher response, execute the input constructor, or fit a model.
+
+Read prepare_tasks.py and PROTOCOL.md. Parsed the already written TASK_INPUTS.json and RUBRIC_AND_FEATURES_NOT_TEACHER_INPUT.json with independent integer arithmetic. Eight/eight stored projections and compact canonical request hashes matched; eight distinct requests use the v2 domain. The new sequence validity endpoints are 1 through 8. The four training d are −14,−6,6,14; four retention d are −11,−3,3,11. Each split is balanced by the authored rule. Exact profile/policy/objective/candidate order, candidate set/order commitments and context hashes were consistent.
+
+The actual encoder reference remains calibrated_cell_activation.rs blob a14577cddc62166f09b4909166c545629edf9761. The only changing features are exactly x4/Q=1/2+d/128 and x9/Q=1/2−d/128; all Q32→Q24 conversions are exact on this support. Thus this is still one changing degree of freedom, augmented affine design rank two. The symbolic scores 1/2±d/32 would separate the authored rule and remain in [1/16,15/16] for |d|≤14. No such hand-selected weights were supplied to the learner; they only demonstrate representation capacity. Actual teacher labels, the original single ridge fit and retention rejection remain authoritative for the declared experiment.
+
+The protocol retains the essential limits: engineered sufficient statistic, no text/trajectory encoder, no independent utility measurement, original errors counted, no label replacement, no post-label candidate search, retention is not an unseen generalization set, no direct raw-Ollama None→FinalAnswer assumption, and separate pre-generation provider/adapter/native gates. The one declared compatibility probe has its own identity and is excluded from the eight samples.
+
+No blocking numeric or revision inconsistency was found in this read-only scope. The full native issuance payload capacity is a separate gate; this review does not infer its success from eight tasks or from the input-file size. It does not independently certify the root's 25,181-byte v1 worst-case payload calculation or an installed provider's current runtime behavior.
+
+Precise reviewed file identities and the eight scalar projections are in the accompanying LOCAL_DEADLINE_V2_STORED_INPUT_CHECK.json. No production source, original protocol, threshold or sample was changed.

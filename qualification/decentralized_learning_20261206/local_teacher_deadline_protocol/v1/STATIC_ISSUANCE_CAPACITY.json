@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.local-deadline-frontier-capacity-static-v1",
+  "basis": {
+    "issuer_blob": "a3b2da4d509698eac7ac7a2b7f72c2dcee694b25",
+    "frontier_blob": "056aecf40bab546796e2ede1c0e94b66b6d72a04",
+    "contracts_blob": "3cc75fab4185789514e4ecc7522e52f1ca59249f"
+  },
+  "actual_native_validation": {
+    "job": "1a24c9bf2a5-e37d-14a56",
+    "exit_code": 1,
+    "error_output": "generic refusal; no stage-specific error emitted",
+    "provider_calls": 0,
+    "fits": 0
+  },
+  "results": [
+    {
+      "tasks": 8,
+      "compact_ascii_payload_bytes": 12901,
+      "max_payload_bytes": 16384,
+      "passes_capacity": true
+    },
+    {
+      "tasks": 16,
+      "compact_ascii_payload_bytes": 25181,
+      "max_payload_bytes": 16384,
+      "passes_capacity": false
+    }
+  ],
+  "explanation": "Independent exact ASCII reproduction of the published worst-case serialization. Sixteen rows exceed the actual record cap. The native opaque message itself does not identify its error stage. The eight-row estimate uses the first eight v1 IDs/carrier, not a native validation or a claim about a future revised carrier.",
+  "changed_gate": false
+}

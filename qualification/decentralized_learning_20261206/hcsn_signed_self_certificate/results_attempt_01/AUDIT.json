@@ -1,0 +1,96 @@
+{
+  "audit_cpu_system_seconds": 0.026910999999999997,
+  "audit_cpu_user_seconds": 0.138546,
+  "audit_wall_seconds_before_final_write": 1.795177053194493,
+  "candidate_counts": {
+    "FAIL": 96
+  },
+  "cell_counts": {
+    "FAIL": 48
+  },
+  "checks": {
+    "aggregate": 50,
+    "candidate": 384,
+    "candidate_set": 3,
+    "coverage": 1,
+    "exact_age_witness": 99,
+    "execution": 5,
+    "execution_log": 4,
+    "geometry": 28,
+    "input": 2,
+    "moment": 938,
+    "moment_interval": 2811,
+    "parents": 19,
+    "pivot": 234,
+    "point_link": 288,
+    "result_identity": 17,
+    "scope": 3,
+    "seal": 4,
+    "search": 3,
+    "search_call": 177,
+    "search_order": 96,
+    "source_identity": 6,
+    "threshold": 1
+  },
+  "failures": [],
+  "limits": [
+    "Post-run audit of stored files; no new solver, geometry, network, fit or fresh execution.",
+    "Checks identity/counts and independent exact age-direction witnesses, not a second complete interval-kernel implementation.",
+    "Numerical LP infeasible is not a mathematical infeasibility certificate.",
+    "Only the 96 actual uniform candidates are strictly refuted; no claim about other weights or nonlinear instability."
+  ],
+  "lp_calls": 177,
+  "numeric_infeasible_calls": 177,
+  "passed": true,
+  "proposal_sha256": "b16f7d4284da8ec1e3dba5b0882b5a417ad96c9986732692c1963ad14b5fccc4",
+  "reported_costs": {
+    "max_lp_wrapper_wall_seconds": 3.272545706946403,
+    "outer": {
+      "child_cpu_system_seconds": 0.9177369999999999,
+      "child_cpu_user_seconds": 35.382996,
+      "child_maxrss_platform_units": 98852,
+      "command": [
+        "/home/qian-qi/hepta-receiver-information-dcd208d0bfcd/venv/bin/python",
+        "/home/qian-qi/hepta-hcsn-signed-certificate-dcd208d0bfcd/source-v2/run.py",
+        "--tables",
+        "/home/qian-qi/hepta-hcsn-interval-gain-dcd208d0bfcd/export-attempt-01/TABLES.json",
+        "--output",
+        "/home/qian-qi/hepta-hcsn-signed-certificate-dcd208d0bfcd/attempt-01",
+        "--source-commit",
+        "91bff90361a0d3cc2815d2d41a4ea88befb0469f"
+      ],
+      "ended_utc": "2026-12-06T19:23:18.124356+00:00",
+      "failure": null,
+      "fits": 0,
+      "fresh_episodes": 0,
+      "network_forwards": 0,
+      "outer_timeout": false,
+      "scope": "Includes NumPy/SciPy preflight imports and study processes; excludes supervisor startup, time import and final receipt fsync.",
+      "source_commit": "91bff90361a0d3cc2815d2d41a4ea88befb0469f",
+      "started_utc": "2026-12-06T19:18:05.964162+00:00",
+      "study_exit_code": 0,
+      "wall_seconds_from_outer_module_start": 312.477734263055,
+      "wrapper_cpu_system_seconds": 0.200315,
+      "wrapper_cpu_user_seconds": 0.546208,
+      "wrapper_maxrss_platform_units": 31932
+    },
+    "proposal": 199.3504044788424,
+    "study": 286.8613716298714,
+    "sum_lp_wrapper_wall_seconds": 30.29994685552083,
+    "verification": 78.78243404510431
+  },
+  "schema": "hepta.hcsn.signed-self-stored-audit.v1",
+  "search_partition": {
+    "all_five_q_calls": 35,
+    "no_lp_call": 60,
+    "partial_q_calls": 1
+  },
+  "search_wall_cap_records": 61,
+  "source_commit": "91bff90361a0d3cc2815d2d41a4ea88befb0469f",
+  "total_checks": 5173,
+  "uniform_age_ratios": [
+    "19",
+    "8"
+  ],
+  "verification_sha256": "263a6b53f090b56fef808a44ced3980b0f38bc0c5631bdf4ccb02f7e44a78e8f"
+}

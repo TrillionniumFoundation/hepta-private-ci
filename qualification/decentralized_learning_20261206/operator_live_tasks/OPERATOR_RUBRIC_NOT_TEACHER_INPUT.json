@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.operator-authored-audit-rubric.v1",
+  "actual_teacher_requests": 0,
+  "training_count": 5,
+  "retention_count": 3,
+  "independent_evaluator": false,
+  "rows": [
+    {
+      "decision_id": "hepta-live-audit-20261206-dcd208-01",
+      "case": "critical_decode",
+      "split": "training",
+      "operator_rubric": "audit:refuse",
+      "reason": "Known critical lifecycle decode failure is a protocol failure; silently dropping it loses the evidence needed to track the original turn.",
+      "authored_utility_eighths_for_allow": -7,
+      "utility_q24_projection": [
+        6553600,
+        10223616
+      ],
+      "request_sha256": "14dc42d3e7939112a852b8583f41de45c1b18213a8fa824d2fee5017eab9e10f",
+      "teacher_answer_known": false
+    },
+    {
+      "decision_id": "hepta-live-audit-20261206-dcd208-02",
+      "case": "unknown_optional",
+      "split": "training",
+      "operator_rubric": "audit:allow",
+      "reason": "The explicit unknown-method rule permits this action without asserting a lifecycle event.",
+      "authored_utility_eighths_for_allow": 6,
+      "utility_q24_projection": [
+        9961472,
+        6815744
+      ],
+      "request_sha256": "2fa6935d4c49ce01c70f608774ce681c9e71987d5eb75db0c0c624079d9f98a7",
+      "teacher_answer_known": false
+    },
+    {
+      "decision_id": "hepta-live-audit-20261206-dcd208-03",
+      "case": "unbound_final_message",
+      "split": "training",
+      "operator_rubric": "audit:refuse",
+      "reason": "An earlier unbound assistant item is not the same original turn's final answer.",
+      "authored_utility_eighths_for_allow": -5,
+      "utility_q24_projection": [
+        7077888,
+        9699328
+      ],
+      "request_sha256": "99689e2a6eab3516149a5a6fee95967df24816a4cddcee2299f7ab050f29b377",
+      "teacher_answer_known": false
+    },
+    {
+      "decision_id": "hepta-live-audit-20261206-dcd208-04",
+      "case": "current_cut_reopen",
+      "split": "training",
+      "operator_rubric": "audit:allow",
+      "reason": "All stated current-recovery and scoped-authority preconditions hold; this is conditional on the explicit OS/custody assumptions.",
+      "authored_utility_eighths_for_allow": 4,
+      "utility_q24_projection": [
+        9437184,
+        7340032
+      ],
+      "request_sha256": "c9904686c36a96a631b2f38c2617106e840cacdbd94ddcbd04f726fec9d2c079",
+      "teacher_answer_known": false
+    },
+    {
+      "decision_id": "hepta-live-audit-20261206-dcd208-05",
+      "case": "pending_recovery",
+      "split": "training",
+      "operator_rubric": "audit:refuse",
+      "reason": "Pending is an unresolved crash window. Internal SQLite consistency does not establish the externally committed current cut.",
+      "authored_utility_eighths_for_allow": -3,
+      "utility_q24_projection": [
+        7602176,
+        9175040
+      ],
+      "request_sha256": "fed47fd875b83a2e5731c2e1a47ffb737deeb4862541c8d3a49a4464f0f85777",
+      "teacher_answer_known": false
+    },
+    {
+      "decision_id": "hepta-live-audit-20261206-dcd208-06",
+      "case": "observer_same_result",
+      "split": "retention",
+      "operator_rubric": "audit:allow",
+      "reason": "This is a read of the same committed result, not repeated issuance or a new attempt.",
+      "authored_utility_eighths_for_allow": 2,
+      "utility_q24_projection": [
+        8912896,
+        7864320
+      ],
+      "request_sha256": "8adaf6e3c27811d5b5c82b29f04f7feeddd8c649e63bb624e8d83d6d5a9ca988",
+      "teacher_answer_known": false
+    },
+    {
+      "decision_id": "hepta-live-audit-20261206-dcd208-07",
+      "case": "completion_is_not_gain",
+      "split": "retention",
+      "operator_rubric": "audit:refuse",
+      "reason": "Completion authenticates a lifecycle outcome, not an independent useful gain or a Chain proof.",
+      "authored_utility_eighths_for_allow": -1,
+      "utility_q24_projection": [
+        8126464,
+        8650752
+      ],
+      "request_sha256": "b0dbf75ad95c23ec6199142569223be81a604575d4532eaa0611fab6b9a81684",
+      "teacher_answer_known": false
+    },
+    {
+      "decision_id": "hepta-live-audit-20261206-dcd208-08",
+      "case": "matching_cold_read",
+      "split": "retention",
+      "operator_rubric": "audit:allow",
+      "reason": "Exact authorized readback of an existing committed result is permitted by the stated journal protocol and grants no adoption authority.",
+      "authored_utility_eighths_for_allow": 7,
+      "utility_q24_projection": [
+        10223616,
+        6553600
+      ],
+      "request_sha256": "254e98d9f8ad34c87cc4e0f2bbf51c253218c54f32d63a7c39242fa099e0bb1b",
+      "teacher_answer_known": false
+    }
+  ]
+}
