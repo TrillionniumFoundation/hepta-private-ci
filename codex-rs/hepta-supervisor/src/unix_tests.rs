@@ -57,6 +57,54 @@ fn control_request_keeps_only_a_completed_or_disconnected_shutdown() {
 }
 
 #[test]
+fn control_request_preserves_complete_response_after_peer_close() -> std::io::Result<()> {
+    use std::io::Read;
+    use std::net::Shutdown;
+    use std::os::unix::net::UnixStream;
+
+    let (mut client, mut peer) = UnixStream::pair()?;
+    let response = b"{\"request_id\":17,\"complete\":true}\n";
+    client.set_read_timeout(Some(Duration::from_secs(1)))?;
+    peer.write_all(response)?;
+    drop(peer);
+    super::finish_control_request(client.shutdown(Shutdown::Write))?;
+    let mut received = Vec::new();
+    client.read_to_end(&mut received)?;
+    assert_eq!(received, response);
+    Ok(())
+}
+
+#[tokio::test]
+async fn supervisord_client_rejects_peer_close_without_response() -> anyhow::Result<()> {
+    use tokio::io::AsyncBufReadExt;
+    use tokio::io::AsyncReadExt;
+
+    use crate::daemon_protocol::MAX_SUPERVISORD_CONTROL_FRAME_BYTES;
+
+    let temp = tempfile::Builder::new()
+        .prefix("hsup-close-")
+        .tempdir_in("/tmp")?;
+    let socket = temp.path().join("control.sock");
+    let listener = tokio::net::UnixListener::bind(&socket)?;
+    let peer = tokio::spawn(async move {
+        let (stream, _) = listener.accept().await?;
+        let mut reader =
+            tokio::io::BufReader::new(stream).take(MAX_SUPERVISORD_CONTROL_FRAME_BYTES + 1);
+        let mut request = Vec::new();
+        reader.read_until(b'\n', &mut request).await?;
+        assert!(request.ends_with(b"\n"));
+        Ok::<(), std::io::Error>(())
+    });
+    let client = crate::SupervisordClient::new(socket)?;
+    assert!(
+        client.health().await.is_err(),
+        "EOF is not a health response"
+    );
+    tokio::time::timeout(Duration::from_secs(1), peer).await???;
+    Ok(())
+}
+
+#[test]
 fn unix_wrapper_captures_bounded_stdout_and_stderr() {
     let temp = tempfile::tempdir().expect("temporary directory");
     let command = AgentCommand::new(
