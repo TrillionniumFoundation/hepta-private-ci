@@ -1,0 +1,111 @@
+{
+  "actual_totals": {
+    "model_forwards": 0,
+    "oracle_attempts": 19
+  },
+  "comparison_valid": false,
+  "files": [
+    {
+      "bytes": 146690,
+      "path": "checker_result.json",
+      "sha256": "11285b528fb8cd5f86a6efb69c292ee618afa750ee84af83c95e970701d28881"
+    },
+    {
+      "bytes": 218133,
+      "path": "checker_evidence.tar.gz",
+      "sha256": "310ed50229004c634b69d3c2f284c1881fc7969b230f99043ae67c04737cf55a"
+    },
+    {
+      "bytes": 4687,
+      "path": "SUBSET_RECEIPT.json",
+      "sha256": "e4863a49379e2df06bd1c2b28318bffccc1ce1cb50fdc3285e7dc4d12a5db1d1"
+    },
+    {
+      "bytes": 357,
+      "path": "hepta-execution-manifest.json",
+      "sha256": "0fa6286fbdd74f4104eb69aea0cb95b9a8a26c228556a46f40292d646706868b"
+    },
+    {
+      "bytes": 5031,
+      "path": "TRANSFER_RECEIPT.json",
+      "sha256": "906d3d19fbe81d680889e0b8c947f8c8527d4b4839af14ae1c4ad4e06ae767d2"
+    },
+    {
+      "bytes": 19372,
+      "path": "EXTRACTION_RECEIPT.json",
+      "sha256": "e926f0ce407a5095aa46accecae5f961c8c2857939dda2a83f18dc5363a4f40c"
+    },
+    {
+      "bytes": 2092,
+      "path": "REMOTE_FILE_INFO.json",
+      "sha256": "ea0054040dbe92b90391835dcf1cccab556c2e1e8ad40d6c8c71b13c62de91ca"
+    }
+  ],
+  "kernel_id": 150290439,
+  "measured_child_cpu_seconds": 96.927343,
+  "notebook_version": 1,
+  "provider_request_id": "hc-7539505def37d4c52afc2428006c5267f6ef4068",
+  "reason": "Only AB ordinary completed; model backend duplicated creation of its existing runtime identity before its first forward. No balanced completed strategy comparison.",
+  "schema": "hepta.original-checker-failure-archive.v1",
+  "scientific_status": "FAILED",
+  "source_sha256": "81341861475c1b235f6cc6b87cd3d7837e6ab3cb9cd6e3cd42ba2127ab3741a1",
+  "whole_cloud_wall_seconds": 115.587282518,
+  "workers": [
+    {
+      "audit": {
+        "actual_model_forwards": 0,
+        "actual_program_executions": 19,
+        "gates": {
+          "actual_execution_linkage": true,
+          "actual_feature_linkage": true,
+          "actual_feature_roster": true,
+          "actual_forward_count": true,
+          "all_pass": true,
+          "complete": true,
+          "distinct_fresh_outcomes": true,
+          "no_old_feedback_or_cached_forward": true,
+          "original_encoder_identity": true,
+          "public_ranking": true,
+          "stop_at_first_success": true,
+          "unique_operations": true
+        },
+        "schema": "hepta.exact-checker-source-audit.v1"
+      },
+      "block": "ab",
+      "cold_process_cost": {
+        "child_cpu_ns": 816099000,
+        "exit_code": 0,
+        "parent_cpu_ns": 1621974,
+        "timeout": null,
+        "wall_ns": 3754311196
+      },
+      "completed_pairs": 12,
+      "error": null,
+      "forwards": 0,
+      "oracle_attempts": 19,
+      "status": "COMPLETED",
+      "strategy": "exact_input_order"
+    },
+    {
+      "audit": null,
+      "block": "ab",
+      "cold_process_cost": {
+        "child_cpu_ns": 50514547000,
+        "exit_code": 0,
+        "parent_cpu_ns": 12724683,
+        "timeout": null,
+        "wall_ns": 62847445015
+      },
+      "completed_pairs": 0,
+      "error": {
+        "message": "[Errno 17] File exists: '/tmp/hepta-checker-cost-v1-w5k6m6hw/runs/ab/model_raw_then_exact/runtime_identity.json'",
+        "traceback": "Traceback (most recent call last):\n  File \"/tmp/hepta-checker-cost-v1-w5k6m6hw/experiments/verification_cell_verify1/software_checker_worker.py\", line 100, in run_worker\n    journal.write(\"runtime_identity.json\", backend.runtime_identity)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/hepta-checker-cost-v1-w5k6m6hw/experiments/verification_cell_verify1/model_protocol.py\", line 144, in write\n    with (self.directory / name).open(\"x\", encoding=\"utf-8\") as stream:\n         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/pathlib/_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileExistsError: [Errno 17] File exists: '/tmp/hepta-checker-cost-v1-w5k6m6hw/runs/ab/model_raw_then_exact/runtime_identity.json'\n",
+        "type": "FileExistsError"
+      },
+      "forwards": 0,
+      "oracle_attempts": 0,
+      "status": "FAILED",
+      "strategy": "model_raw_then_exact"
+    }
+  ]
+}

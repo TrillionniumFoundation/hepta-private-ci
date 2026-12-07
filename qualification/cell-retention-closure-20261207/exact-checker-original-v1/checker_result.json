@@ -1,0 +1,4241 @@
+{
+  "artifact_packaging_time_excluded_from_reported_interval": true,
+  "device": "cpu",
+  "inner_returncode": 0,
+  "measured_child_cpu_seconds": 96.927343,
+  "package_sha256": "cea5d9adbe2e1d6ede4e37a49c449889310440bfb5d54b0711ba564b5b2f4b4b",
+  "provider_completion_is_not_scientific_acceptance": true,
+  "python": "3.13.18",
+  "result": {
+    "dependencies": {
+      "huggingface-hub": "0.36.0",
+      "numpy": "2.1.3",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.11.0+cpu",
+      "transformers": "4.57.3"
+    },
+    "inner_interval_cost": {
+      "cpu_ns": 28625553385,
+      "wall_ns": 114822632705
+    },
+    "measurements": {
+      "actual_totals": {
+        "model_forwards": 0,
+        "oracle_attempts": 19
+      },
+      "checkpoint_sha256": "fb3c274b5483d8a39db53cae2a701a1aef97390eeffb26c03a0700a5ef8f9747",
+      "cohort_cost": {
+        "cpu_ns": 3614618,
+        "original_feature_files_read": 0,
+        "original_outcome_files_read": 0,
+        "wall_ns": 3616610
+      },
+      "cohort_sha256": "b4459510a2c04a7e7b22ac139a34a550827bcbe27b3407bf7c426955e9b636b3",
+      "driver_interval_cost": {
+        "child_cpu_ns": 51330646000,
+        "parent_cpu_ns": 28048242,
+        "scope": "four fresh worker invocations plus retained audit/serialization; model-required provider setup is separate",
+        "wall_ns": 66615481297
+      },
+      "historical_training": "original pinned frozen readouts; not new training",
+      "new_fits": 0,
+      "new_independent_source_pairs": 0,
+      "protocol_sha256": "1304792362682d42f83b1dabd534d549d0d70b55af1ededf7048a48acf465c10",
+      "schema": "hepta.exact-checker-actual-cost-result.v1",
+      "status": "FAILED",
+      "unique_source_pairs": 12,
+      "workers": [
+        {
+          "audit": {
+            "actual_model_forwards": 0,
+            "actual_program_executions": 19,
+            "gates": {
+              "actual_execution_linkage": true,
+              "actual_feature_linkage": true,
+              "actual_feature_roster": true,
+              "actual_forward_count": true,
+              "all_pass": true,
+              "complete": true,
+              "distinct_fresh_outcomes": true,
+              "no_old_feedback_or_cached_forward": true,
+              "original_encoder_identity": true,
+              "public_ranking": true,
+              "stop_at_first_success": true,
+              "unique_operations": true
+            },
+            "schema": "hepta.exact-checker-source-audit.v1"
+          },
+          "block": "ab",
+          "cold_process_cost": {
+            "child_cpu_ns": 816099000,
+            "exit_code": 0,
+            "parent_cpu_ns": 1621974,
+            "timeout": null,
+            "wall_ns": 3754311196
+          },
+          "result": {
+            "actual_inference_counters": {
+              "assessments": 0,
+              "forward_passes": 0,
+              "input_tokens": 0
+            },
+            "completed_feedback": 19,
+            "model_load_cost": null,
+            "new_fits": 0,
+            "oracle_attempts": 19,
+            "pairs": [
+              {
+                "checked_inputs": 130,
+                "decision": {
+                  "candidate_ids": [
+                    "18f144d6e8c451d1be10df7c1cbd351b95620358d5e4c86e5a068e3abf6d4a22",
+                    "4a7290a467f32ff0ebd21074e7e804814672ec88958f6ea8a02ad39e3f9c8979"
+                  ],
+                  "feature_operations": [],
+                  "order": [
+                    0,
+                    1
+                  ],
+                  "outcomes_visible_before_ranking": 0,
+                  "raw_scores": [
+                    null,
+                    null
+                  ],
+                  "schema": "hepta.exact-checker-ranking-decision.v1",
+                  "strategy": "exact_input_order"
+                },
+                "decision_sha256": "db4a64b17767dd20f04ffb871cf7489a4497e866360dcbccb436a5eea56e3561",
+                "feedback": [
+                  {
+                    "candidate_index": 0,
+                    "outcome": {
+                      "checked_cases": 65,
+                      "evidence_sha256": "18f144d6e8c451d1be10df7c1cbd351b95620358d5e4c86e5a068e3abf6d4a22",
+                      "expected_sha256": "1e3378a127bb050aeea1f0e3806d12f84c04304a537a9e9e4621d71280b85b3a",
+                      "goal_error": true,
+                      "observed": [
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": 0.0
+                        },
+                        {
+                          "value": 4.5
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        }
+                      ],
+                      "operation_id": "e8236c6db661bfa82dd1ae20b991f26da8c2bbb366f0a40f71d2909298255355",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "18f144d6e8c451d1be10df7c1cbd351b95620358d5e4c86e5a068e3abf6d4a22",
+                      "tests_sha256": "59fea03884297e1c59132f1252275b4329b7b44233df994f5670b51574ca50a2",
+                      "wall_ns": 37788230
+                    }
+                  },
+                  {
+                    "candidate_index": 1,
+                    "outcome": {
+                      "checked_cases": 65,
+                      "evidence_sha256": "4a7290a467f32ff0ebd21074e7e804814672ec88958f6ea8a02ad39e3f9c8979",
+                      "expected_sha256": "1e3378a127bb050aeea1f0e3806d12f84c04304a537a9e9e4621d71280b85b3a",
+                      "goal_error": false,
+                      "observed": [
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -4
+                        },
+                        {
+                          "value": -3.0
+                        },
+                        {
+                          "value": 1.5
+                        },
+                        {
+                          "value": 6.0
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        }
+                      ],
+                      "operation_id": "143eb95edf04b2a576f512adf5a16ca719fcbb0c4a613d60f923f9ff4bcc233d",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "4a7290a467f32ff0ebd21074e7e804814672ec88958f6ea8a02ad39e3f9c8979",
+                      "tests_sha256": "59fea03884297e1c59132f1252275b4329b7b44233df994f5670b51574ca50a2",
+                      "wall_ns": 32862402
+                    }
+                  }
+                ],
+                "oracle_calls": 2,
+                "pair_index": 0,
+                "ranking_cost": {
+                  "cpu_ns": 23806,
+                  "wall_ns": 25157
+                },
+                "resident_pair_cost": {
+                  "child_cpu_ns": 68660000,
+                  "cpu_ns": 5919445,
+                  "wall_ns": 114414475
+                },
+                "selected_index": 1,
+                "source_group": "development/affine_clip/0",
+                "success": true
+              },
+              {
+                "checked_inputs": 130,
+                "decision": {
+                  "candidate_ids": [
+                    "06d220c49eb0f6e087fab30337eaed607d9efb99b79b02d99699cc1c27db0a97",
+                    "9ae35b7fcecbd326d91d09b4c4d524e8efdde3b3939e15a6099bb5ef071fdf5d"
+                  ],
+                  "feature_operations": [],
+                  "order": [
+                    0,
+                    1
+                  ],
+                  "outcomes_visible_before_ranking": 0,
+                  "raw_scores": [
+                    null,
+                    null
+                  ],
+                  "schema": "hepta.exact-checker-ranking-decision.v1",
+                  "strategy": "exact_input_order"
+                },
+                "decision_sha256": "74cd4affe6ef852eb5524ad4d00a76487eacd21e4bb044838606c42ee7e8b406",
+                "feedback": [
+                  {
+                    "candidate_index": 0,
+                    "outcome": {
+                      "checked_cases": 65,
+                      "evidence_sha256": "06d220c49eb0f6e087fab30337eaed607d9efb99b79b02d99699cc1c27db0a97",
+                      "expected_sha256": "9edbddfba0d0998df4a98c32450139b328b6766e64855445f1d7f1cda28c8208",
+                      "goal_error": true,
+                      "observed": [
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 4.75
+                        },
+                        {
+                          "value": -0.0
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        }
+                      ],
+                      "operation_id": "6d9a7368aace42c1dbde6bc7ea6cd569b4d799ce363915be783ac0aeba3f5751",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "06d220c49eb0f6e087fab30337eaed607d9efb99b79b02d99699cc1c27db0a97",
+                      "tests_sha256": "59fea03884297e1c59132f1252275b4329b7b44233df994f5670b51574ca50a2",
+                      "wall_ns": 33702955
+                    }
+                  },
+                  {
+                    "candidate_index": 1,
+                    "outcome": {
+                      "checked_cases": 65,
+                      "evidence_sha256": "9ae35b7fcecbd326d91d09b4c4d524e8efdde3b3939e15a6099bb5ef071fdf5d",
+                      "expected_sha256": "9edbddfba0d0998df4a98c32450139b328b6766e64855445f1d7f1cda28c8208",
+                      "goal_error": false,
+                      "observed": [
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 2.5
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        },
+                        {
+                          "value": -2
+                        }
+                      ],
+                      "operation_id": "a2ed5674e9d8d270a97e13c9aca8e00a821499f39b52a1723d67e27c1a7c0bc6",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "9ae35b7fcecbd326d91d09b4c4d524e8efdde3b3939e15a6099bb5ef071fdf5d",
+                      "tests_sha256": "59fea03884297e1c59132f1252275b4329b7b44233df994f5670b51574ca50a2",
+                      "wall_ns": 32835105
+                    }
+                  }
+                ],
+                "oracle_calls": 2,
+                "pair_index": 1,
+                "ranking_cost": {
+                  "cpu_ns": 19512,
+                  "wall_ns": 21501
+                },
+                "resident_pair_cost": {
+                  "child_cpu_ns": 64722000,
+                  "cpu_ns": 5023281,
+                  "wall_ns": 104490472
+                },
+                "selected_index": 1,
+                "source_group": "development/affine_clip/1",
+                "success": true
+              },
+              {
+                "checked_inputs": 48,
+                "decision": {
+                  "candidate_ids": [
+                    "60bfc37d58febbaa476040566199ec08b6179ca91fb0539f36eb3d429476557c",
+                    "5e80a571acb6b24ae0859a9866b2b9e53a2092be586d5b772dbe663543bd0575"
+                  ],
+                  "feature_operations": [],
+                  "order": [
+                    0,
+                    1
+                  ],
+                  "outcomes_visible_before_ranking": 0,
+                  "raw_scores": [
+                    null,
+                    null
+                  ],
+                  "schema": "hepta.exact-checker-ranking-decision.v1",
+                  "strategy": "exact_input_order"
+                },
+                "decision_sha256": "41ed4968a904c604727efa5b363a170e09a1ef60b609b23dda2f5d05d1e508f4",
+                "feedback": [
+                  {
+                    "candidate_index": 0,
+                    "outcome": {
+                      "checked_cases": 24,
+                      "evidence_sha256": "60bfc37d58febbaa476040566199ec08b6179ca91fb0539f36eb3d429476557c",
+                      "expected_sha256": "f3c9f8780012681696e2a7efb94e7dde1541d9ae106ad2672f68ce2a96769adb",
+                      "goal_error": true,
+                      "observed": [
+                        {
+                          "value": 0
+                        },
+                        {
+                          "value": 1
+                        },
+                        {
+                          "value": 1
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 6
+                        },
+                        {
+                          "value": 1
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 0
+                        },
+                        {
+                          "value": 6
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 6
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 12
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 4
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 6
+                        }
+                      ],
+                      "operation_id": "c585329010f67989d8549ac66f82a65b456203be873a926e3d82be48e277e6e0",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "60bfc37d58febbaa476040566199ec08b6179ca91fb0539f36eb3d429476557c",
+                      "tests_sha256": "8c1f1a77f9f4512e0319e29d2bce0b42f3620b522987a2c705f75f248acaf793",
+                      "wall_ns": 31102841
+                    }
+                  },
+                  {
+                    "candidate_index": 1,
+                    "outcome": {
+                      "checked_cases": 24,
+                      "evidence_sha256": "5e80a571acb6b24ae0859a9866b2b9e53a2092be586d5b772dbe663543bd0575",
+                      "expected_sha256": "f3c9f8780012681696e2a7efb94e7dde1541d9ae106ad2672f68ce2a96769adb",
+                      "goal_error": false,
+                      "observed": [
+                        {
+                          "value": 0
+                        },
+                        {
+                          "value": 1
+                        },
+                        {
+                          "value": 0
+                        },
+                        {
+                          "value": 1
+                        },
+                        {
+                          "value": 7
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 8
+                        },
+                        {
+                          "value": 4
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 6
+                        },
+                        {
+                          "value": 6
+                        },
+                        {
+                          "value": 1
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 0
+                        },
+                        {
+                          "value": 4
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 6
+                        },
+                        {
+                          "value": 1
+                        },
+                        {
+                          "value": 11
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 5
+                        }
+                      ],
+                      "operation_id": "1755bff6c1b474ee798b1b938b2c567c7726b1ffa45035e6c4e9f307a074fc6f",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "5e80a571acb6b24ae0859a9866b2b9e53a2092be586d5b772dbe663543bd0575",
+                      "tests_sha256": "8c1f1a77f9f4512e0319e29d2bce0b42f3620b522987a2c705f75f248acaf793",
+                      "wall_ns": 30929301
+                    }
+                  }
+                ],
+                "oracle_calls": 2,
+                "pair_index": 2,
+                "ranking_cost": {
+                  "cpu_ns": 18302,
+                  "wall_ns": 20574
+                },
+                "resident_pair_cost": {
+                  "child_cpu_ns": 60227000,
+                  "cpu_ns": 4801180,
+                  "wall_ns": 93956903
+                },
+                "selected_index": 1,
+                "source_group": "development/interval_count/0",
+                "success": true
+              },
+              {
+                "checked_inputs": 48,
+                "decision": {
+                  "candidate_ids": [
+                    "437978c041137fef8161993a6b17cc7853499bd61453256b9b5f6b08e70e5d42",
+                    "b8b2651a917d9827198a6fdc557d0b807008750cca327424e36f81315d6097ac"
+                  ],
+                  "feature_operations": [],
+                  "order": [
+                    0,
+                    1
+                  ],
+                  "outcomes_visible_before_ranking": 0,
+                  "raw_scores": [
+                    null,
+                    null
+                  ],
+                  "schema": "hepta.exact-checker-ranking-decision.v1",
+                  "strategy": "exact_input_order"
+                },
+                "decision_sha256": "da74daba2a5c8e288aa3ad2b4d914d76db207755ee558738a36436c08051a55d",
+                "feedback": [
+                  {
+                    "candidate_index": 0,
+                    "outcome": {
+                      "checked_cases": 24,
+                      "evidence_sha256": "437978c041137fef8161993a6b17cc7853499bd61453256b9b5f6b08e70e5d42",
+                      "expected_sha256": "aee37f028087d6c69cb94a66b968bfef2c06ba8e48e73fa8d4ebcb213554cb0e",
+                      "goal_error": true,
+                      "observed": [
+                        {
+                          "value": 0
+                        },
+                        {
+                          "value": 1
+                        },
+                        {
+                          "value": 1
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 0
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 1
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 5
+                        },
+                        {
+                          "value": 4
+                        },
+                        {
+                          "value": 1
+                        },
+                        {
+                          "value": 0
+                        },
+                        {
+                          "value": 1
+                        },
+                        {
+                          "value": 4
+                        },
+                        {
+                          "value": 6
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 5
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 4
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 5
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 0
+                        }
+                      ],
+                      "operation_id": "3d11f8f00c6badedd76e7818662bcc336dc55d4faeea81b5a4bd7315712fc381",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "437978c041137fef8161993a6b17cc7853499bd61453256b9b5f6b08e70e5d42",
+                      "tests_sha256": "35e6db761a66e9895d89c5340df80cc3a40d80697eaa077d77026dd4ce309a78",
+                      "wall_ns": 32099381
+                    }
+                  },
+                  {
+                    "candidate_index": 1,
+                    "outcome": {
+                      "checked_cases": 24,
+                      "evidence_sha256": "b8b2651a917d9827198a6fdc557d0b807008750cca327424e36f81315d6097ac",
+                      "expected_sha256": "aee37f028087d6c69cb94a66b968bfef2c06ba8e48e73fa8d4ebcb213554cb0e",
+                      "goal_error": false,
+                      "observed": [
+                        {
+                          "value": 0
+                        },
+                        {
+                          "value": 1
+                        },
+                        {
+                          "value": 0
+                        },
+                        {
+                          "value": 1
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 0
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 1
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 1
+                        },
+                        {
+                          "value": 0
+                        },
+                        {
+                          "value": 0
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 4
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 2
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 4
+                        },
+                        {
+                          "value": 3
+                        },
+                        {
+                          "value": 0
+                        }
+                      ],
+                      "operation_id": "8143a20181f7ae04ba2ece1ee7134bf0f406f069208278b5d4ca3a7dc2e1db57",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "b8b2651a917d9827198a6fdc557d0b807008750cca327424e36f81315d6097ac",
+                      "tests_sha256": "35e6db761a66e9895d89c5340df80cc3a40d80697eaa077d77026dd4ce309a78",
+                      "wall_ns": 31080013
+                    }
+                  }
+                ],
+                "oracle_calls": 2,
+                "pair_index": 3,
+                "ranking_cost": {
+                  "cpu_ns": 14460,
+                  "wall_ns": 15482
+                },
+                "resident_pair_cost": {
+                  "child_cpu_ns": 61711000,
+                  "cpu_ns": 4358637,
+                  "wall_ns": 96960111
+                },
+                "selected_index": 1,
+                "source_group": "development/interval_count/1",
+                "success": true
+              },
+              {
+                "checked_inputs": 24,
+                "decision": {
+                  "candidate_ids": [
+                    "5d6c7de28e9f0bd6b74de5d5e830b8211814f20f45abec44b4247354bc0fa011",
+                    "38d8c2f2126696d5fdda7399930794ee4d8d8473b604e811877f664be83d38a3"
+                  ],
+                  "feature_operations": [],
+                  "order": [
+                    0,
+                    1
+                  ],
+                  "outcomes_visible_before_ranking": 0,
+                  "raw_scores": [
+                    null,
+                    null
+                  ],
+                  "schema": "hepta.exact-checker-ranking-decision.v1",
+                  "strategy": "exact_input_order"
+                },
+                "decision_sha256": "0987b0c2b7191968f60260f602f5f61207bc9347f8498ac37151e9630c9eacec",
+                "feedback": [
+                  {
+                    "candidate_index": 0,
+                    "outcome": {
+                      "checked_cases": 24,
+                      "evidence_sha256": "5d6c7de28e9f0bd6b74de5d5e830b8211814f20f45abec44b4247354bc0fa011",
+                      "expected_sha256": "d58f11fd3f89f43ef0b52d07ebe0b6ef8abefeffa3da2831f7c93c71f622cc1c",
+                      "goal_error": false,
+                      "observed": [
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            21,
+                            20,
+                            19,
+                            18,
+                            17,
+                            16,
+                            15,
+                            14,
+                            13,
+                            12,
+                            11,
+                            10,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4
+                          ]
+                        },
+                        {
+                          "value": [
+                            2,
+                            1
+                          ]
+                        },
+                        {
+                          "value": [
+                            4,
+                            6,
+                            -1,
+                            5
+                          ]
+                        },
+                        {
+                          "value": [
+                            4,
+                            -4,
+                            -3,
+                            6,
+                            3,
+                            1,
+                            0,
+                            2,
+                            -2,
+                            -1
+                          ]
+                        },
+                        {
+                          "value": [
+                            4,
+                            0,
+                            2
+                          ]
+                        },
+                        {
+                          "value": [
+                            -1,
+                            0,
+                            -3,
+                            3,
+                            4,
+                            -2,
+                            1,
+                            6,
+                            5,
+                            2,
+                            -4
+                          ]
+                        },
+                        {
+                          "value": [
+                            6,
+                            5,
+                            4,
+                            3,
+                            -3
+                          ]
+                        },
+                        {
+                          "value": [
+                            -1,
+                            -4,
+                            3,
+                            6,
+                            0,
+                            2,
+                            5
+                          ]
+                        },
+                        {
+                          "value": [
+                            3,
+                            -1,
+                            -3,
+                            1,
+                            -2,
+                            4
+                          ]
+                        },
+                        {
+                          "value": [
+                            2,
+                            5,
+                            4,
+                            -4,
+                            -2,
+                            -1,
+                            3
+                          ]
+                        },
+                        {
+                          "value": [
+                            1,
+                            6,
+                            -3,
+                            3,
+                            -1,
+                            -2,
+                            -4,
+                            5,
+                            0
+                          ]
+                        },
+                        {
+                          "value": [
+                            -4,
+                            5,
+                            2,
+                            4,
+                            6,
+                            0,
+                            -3
+                          ]
+                        },
+                        {
+                          "value": [
+                            -1,
+                            5,
+                            -2,
+                            3,
+                            -4,
+                            -3,
+                            0
+                          ]
+                        },
+                        {
+                          "value": [
+                            -2,
+                            4,
+                            6,
+                            1,
+                            2
+                          ]
+                        },
+                        {
+                          "value": [
+                            1,
+                            2
+                          ]
+                        },
+                        {
+                          "value": [
+                            5,
+                            -3,
+                            -1
+                          ]
+                        },
+                        {
+                          "value": [
+                            -2,
+                            3,
+                            0,
+                            6,
+                            -1,
+                            1,
+                            4,
+                            -3
+                          ]
+                        },
+                        {
+                          "value": [
+                            3,
+                            2,
+                            -3,
+                            -4,
+                            5
+                          ]
+                        },
+                        {
+                          "value": [
+                            -2,
+                            -3,
+                            3,
+                            -1
+                          ]
+                        },
+                        {
+                          "value": [
+                            3,
+                            0,
+                            -2,
+                            6,
+                            4,
+                            2,
+                            -1
+                          ]
+                        },
+                        {
+                          "value": [
+                            4,
+                            2,
+                            -1,
+                            6,
+                            -2,
+                            -4,
+                            -3
+                          ]
+                        },
+                        {
+                          "value": [
+                            -2,
+                            2,
+                            4,
+                            -4,
+                            -1,
+                            1,
+                            3,
+                            -3,
+                            5,
+                            0
+                          ]
+                        },
+                        {
+                          "value": [
+                            0,
+                            -4,
+                            1,
+                            4,
+                            -1,
+                            -3,
+                            6,
+                            3,
+                            -2
+                          ]
+                        }
+                      ],
+                      "operation_id": "0280a8375608295f92507a289234d67c356010b73f7d2da96f39dae5adb40c0d",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "5d6c7de28e9f0bd6b74de5d5e830b8211814f20f45abec44b4247354bc0fa011",
+                      "tests_sha256": "ee8cb5778fe168ce83a60fe88387816139545912c33d605fe4f8e83caee0eb96",
+                      "wall_ns": 30452463
+                    }
+                  }
+                ],
+                "oracle_calls": 1,
+                "pair_index": 4,
+                "ranking_cost": {
+                  "cpu_ns": 16316,
+                  "wall_ns": 18517
+                },
+                "resident_pair_cost": {
+                  "child_cpu_ns": 29647000,
+                  "cpu_ns": 2470988,
+                  "wall_ns": 45496667
+                },
+                "selected_index": 0,
+                "source_group": "development/stable_unique/0",
+                "success": true
+              },
+              {
+                "checked_inputs": 24,
+                "decision": {
+                  "candidate_ids": [
+                    "24e76c9d376b02c827ab51eff2028849831c1b8bd6a535636fb0e4fefec16d34",
+                    "1d4de5efff4008f89d5ae325ff445df2b7b62aa1dff976757213ad241044b2b4"
+                  ],
+                  "feature_operations": [],
+                  "order": [
+                    0,
+                    1
+                  ],
+                  "outcomes_visible_before_ranking": 0,
+                  "raw_scores": [
+                    null,
+                    null
+                  ],
+                  "schema": "hepta.exact-checker-ranking-decision.v1",
+                  "strategy": "exact_input_order"
+                },
+                "decision_sha256": "26a6c7ce38e25afe58900289ffa8f6784bd32c0b68e8a24fdc93d4b3073077f8",
+                "feedback": [
+                  {
+                    "candidate_index": 0,
+                    "outcome": {
+                      "checked_cases": 24,
+                      "evidence_sha256": "24e76c9d376b02c827ab51eff2028849831c1b8bd6a535636fb0e4fefec16d34",
+                      "expected_sha256": "4e14d46e69eada0721de02d9d5d1323fbc8de1053cf9926cee46151445c8c0e5",
+                      "goal_error": false,
+                      "observed": [
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            22,
+                            21,
+                            20,
+                            19,
+                            18,
+                            17,
+                            16,
+                            15,
+                            14,
+                            13,
+                            12,
+                            11,
+                            10,
+                            9,
+                            8,
+                            7,
+                            6,
+                            5,
+                            4
+                          ]
+                        },
+                        {
+                          "value": [
+                            2,
+                            1
+                          ]
+                        },
+                        {
+                          "value": [
+                            1,
+                            -1,
+                            6,
+                            -2,
+                            3,
+                            2,
+                            4,
+                            5
+                          ]
+                        },
+                        {
+                          "value": [
+                            0,
+                            -2,
+                            4,
+                            1
+                          ]
+                        },
+                        {
+                          "value": [
+                            -2,
+                            -4,
+                            -3
+                          ]
+                        },
+                        {
+                          "value": [
+                            2,
+                            -3,
+                            0
+                          ]
+                        },
+                        {
+                          "value": [
+                            4,
+                            -1
+                          ]
+                        },
+                        {
+                          "value": [
+                            3,
+                            4,
+                            -2,
+                            -3,
+                            0,
+                            2,
+                            6,
+                            1,
+                            -1
+                          ]
+                        },
+                        {
+                          "value": [
+                            5,
+                            1,
+                            2,
+                            3,
+                            4,
+                            -1,
+                            0,
+                            -3,
+                            6
+                          ]
+                        },
+                        {
+                          "value": [
+                            -4,
+                            -1,
+                            3,
+                            6,
+                            -2,
+                            4,
+                            0,
+                            2
+                          ]
+                        },
+                        {
+                          "value": [
+                            6,
+                            -2,
+                            0,
+                            5,
+                            -1,
+                            -3,
+                            1,
+                            3,
+                            2
+                          ]
+                        },
+                        {
+                          "value": [
+                            5,
+                            3,
+                            -1
+                          ]
+                        },
+                        {
+                          "value": [
+                            5,
+                            2,
+                            1,
+                            4,
+                            3,
+                            -3,
+                            -1,
+                            0,
+                            6,
+                            -2
+                          ]
+                        },
+                        {
+                          "value": [
+                            5,
+                            -4,
+                            3,
+                            -1,
+                            0,
+                            -2,
+                            1,
+                            6,
+                            4
+                          ]
+                        },
+                        {
+                          "value": [
+                            3,
+                            5,
+                            6,
+                            -3,
+                            0
+                          ]
+                        },
+                        {
+                          "value": [
+                            6,
+                            3,
+                            5,
+                            1,
+                            -1,
+                            -3,
+                            2,
+                            4,
+                            -2
+                          ]
+                        },
+                        {
+                          "value": [
+                            2,
+                            -1,
+                            4,
+                            -4,
+                            -2,
+                            0,
+                            5,
+                            3,
+                            1
+                          ]
+                        },
+                        {
+                          "value": [
+                            5,
+                            2,
+                            0,
+                            3,
+                            1,
+                            -4,
+                            4,
+                            6
+                          ]
+                        },
+                        {
+                          "value": [
+                            0,
+                            5,
+                            2,
+                            4,
+                            -4,
+                            -3,
+                            3,
+                            6,
+                            -1,
+                            1
+                          ]
+                        },
+                        {
+                          "value": [
+                            5,
+                            -3,
+                            1,
+                            4,
+                            2
+                          ]
+                        },
+                        {
+                          "value": [
+                            1,
+                            -3,
+                            -1,
+                            -2
+                          ]
+                        },
+                        {
+                          "value": [
+                            6,
+                            1,
+                            -1,
+                            -3,
+                            -2,
+                            2,
+                            -4,
+                            5,
+                            0
+                          ]
+                        },
+                        {
+                          "value": [
+                            -3,
+                            2,
+                            4,
+                            -1,
+                            5,
+                            0,
+                            -4
+                          ]
+                        }
+                      ],
+                      "operation_id": "361706168cc2aefe55bc0250110ccf31550375d07203ecb055ffdcb35716431f",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "24e76c9d376b02c827ab51eff2028849831c1b8bd6a535636fb0e4fefec16d34",
+                      "tests_sha256": "ba341cc6b95da936a60fcd587a34b432fa24ec2cc4f3e5152540c4e72c76c290",
+                      "wall_ns": 31538926
+                    }
+                  }
+                ],
+                "oracle_calls": 1,
+                "pair_index": 5,
+                "ranking_cost": {
+                  "cpu_ns": 16498,
+                  "wall_ns": 17601
+                },
+                "resident_pair_cost": {
+                  "child_cpu_ns": 30697000,
+                  "cpu_ns": 2579845,
+                  "wall_ns": 51830415
+                },
+                "selected_index": 0,
+                "source_group": "development/stable_unique/1",
+                "success": true
+              },
+              {
+                "checked_inputs": 24,
+                "decision": {
+                  "candidate_ids": [
+                    "67a1e43f2a4a91bcdce0b85d671e7ea2257c98b5c5352cebd95db6c9181138a1",
+                    "caac27a56199ebdfff3bd7af97a86bd52f4c4202bc7c487a76b00df86704e682"
+                  ],
+                  "feature_operations": [],
+                  "order": [
+                    0,
+                    1
+                  ],
+                  "outcomes_visible_before_ranking": 0,
+                  "raw_scores": [
+                    null,
+                    null
+                  ],
+                  "schema": "hepta.exact-checker-ranking-decision.v1",
+                  "strategy": "exact_input_order"
+                },
+                "decision_sha256": "98a57af4f9779a5acc2e5ee12d8d60a1644bec136ccc19970dc854d83a9625ae",
+                "feedback": [
+                  {
+                    "candidate_index": 0,
+                    "outcome": {
+                      "checked_cases": 24,
+                      "evidence_sha256": "67a1e43f2a4a91bcdce0b85d671e7ea2257c98b5c5352cebd95db6c9181138a1",
+                      "expected_sha256": "33a77fdb690b46cdd55d2fd848597b05aa87d063eada715c4043b08d24e0e970",
+                      "goal_error": false,
+                      "observed": [
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            18
+                          ]
+                        },
+                        {
+                          "value": [
+                            153,
+                            171,
+                            189,
+                            207,
+                            225
+                          ]
+                        },
+                        {
+                          "value": [
+                            -10,
+                            -9
+                          ]
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            19,
+                            6
+                          ]
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            38,
+                            42
+                          ]
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            13,
+                            14
+                          ]
+                        },
+                        {
+                          "value": []
+                        }
+                      ],
+                      "operation_id": "e07e63ccdc700bce409c8ce94f4039c66ad9bdb2f833cf8fabf4ae84578e20f9",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "67a1e43f2a4a91bcdce0b85d671e7ea2257c98b5c5352cebd95db6c9181138a1",
+                      "tests_sha256": "c7a3273ffa59231b1fc935e47419a24d9bb35faf68e79dcdb62f3c4b6933861f",
+                      "wall_ns": 31055926
+                    }
+                  }
+                ],
+                "oracle_calls": 1,
+                "pair_index": 6,
+                "ranking_cost": {
+                  "cpu_ns": 14860,
+                  "wall_ns": 16907
+                },
+                "resident_pair_cost": {
+                  "child_cpu_ns": 30194000,
+                  "cpu_ns": 2811659,
+                  "wall_ns": 53799951
+                },
+                "selected_index": 0,
+                "source_group": "development/window_sum/0",
+                "success": true
+              },
+              {
+                "checked_inputs": 48,
+                "decision": {
+                  "candidate_ids": [
+                    "053dfc80cadba73cc315e4d41c3c6870d3926c98b7a87ec401b8ba3cd970f869",
+                    "629c94f10a7b587a2fa8ab37b492ffdb8b14232861ad4724f974f14759d1b7c5"
+                  ],
+                  "feature_operations": [],
+                  "order": [
+                    0,
+                    1
+                  ],
+                  "outcomes_visible_before_ranking": 0,
+                  "raw_scores": [
+                    null,
+                    null
+                  ],
+                  "schema": "hepta.exact-checker-ranking-decision.v1",
+                  "strategy": "exact_input_order"
+                },
+                "decision_sha256": "ef5e27eaf6ad9595ca221c1c44c1b0f0d443ed766eb8da350f740f6daad78413",
+                "feedback": [
+                  {
+                    "candidate_index": 0,
+                    "outcome": {
+                      "checked_cases": 24,
+                      "evidence_sha256": "053dfc80cadba73cc315e4d41c3c6870d3926c98b7a87ec401b8ba3cd970f869",
+                      "expected_sha256": "f9145e971cca38a670b61c1106f3b96491da42af5be3fa13e88c7585e99bde6c",
+                      "goal_error": true,
+                      "observed": [
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            171,
+                            190,
+                            209,
+                            228
+                          ]
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        }
+                      ],
+                      "operation_id": "5b385b8a4c624dc170134ab4941cd81a5835341aee87f3c74fe275bcfce897e1",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "053dfc80cadba73cc315e4d41c3c6870d3926c98b7a87ec401b8ba3cd970f869",
+                      "tests_sha256": "77191376a533f16eac2adacf845a5d0a15bf9e43ca198eca77a515d3e5ec7bfd",
+                      "wall_ns": 31877830
+                    }
+                  },
+                  {
+                    "candidate_index": 1,
+                    "outcome": {
+                      "checked_cases": 24,
+                      "evidence_sha256": "629c94f10a7b587a2fa8ab37b492ffdb8b14232861ad4724f974f14759d1b7c5",
+                      "expected_sha256": "f9145e971cca38a670b61c1106f3b96491da42af5be3fa13e88c7585e99bde6c",
+                      "goal_error": false,
+                      "observed": [
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            19
+                          ]
+                        },
+                        {
+                          "value": [
+                            171,
+                            190,
+                            209,
+                            228,
+                            247
+                          ]
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            14
+                          ]
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": []
+                        }
+                      ],
+                      "operation_id": "1411bba60184f69471e45fead82ab791c60584ea1d3e2128416e5433475f44e7",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "629c94f10a7b587a2fa8ab37b492ffdb8b14232861ad4724f974f14759d1b7c5",
+                      "tests_sha256": "77191376a533f16eac2adacf845a5d0a15bf9e43ca198eca77a515d3e5ec7bfd",
+                      "wall_ns": 31036969
+                    }
+                  }
+                ],
+                "oracle_calls": 2,
+                "pair_index": 7,
+                "ranking_cost": {
+                  "cpu_ns": 14749,
+                  "wall_ns": 15827
+                },
+                "resident_pair_cost": {
+                  "child_cpu_ns": 60979000,
+                  "cpu_ns": 4802477,
+                  "wall_ns": 99162910
+                },
+                "selected_index": 1,
+                "source_group": "development/window_sum/1",
+                "success": true
+              },
+              {
+                "checked_inputs": 48,
+                "decision": {
+                  "candidate_ids": [
+                    "afbe80dd7fc09b81df4bec4f83594b518d8b63060116401c267b507309933e5f",
+                    "6f23628ba8094302fa4dc1f1a99a33bf5d9d2db538c84efd95b17ea6e7e286d4"
+                  ],
+                  "feature_operations": [],
+                  "order": [
+                    0,
+                    1
+                  ],
+                  "outcomes_visible_before_ranking": 0,
+                  "raw_scores": [
+                    null,
+                    null
+                  ],
+                  "schema": "hepta.exact-checker-ranking-decision.v1",
+                  "strategy": "exact_input_order"
+                },
+                "decision_sha256": "722af6feedcb08198d238faf236b765aa4596dc4a40f2481c78153a1d34d728a",
+                "feedback": [
+                  {
+                    "candidate_index": 0,
+                    "outcome": {
+                      "checked_cases": 24,
+                      "evidence_sha256": "afbe80dd7fc09b81df4bec4f83594b518d8b63060116401c267b507309933e5f",
+                      "expected_sha256": "d19af2f233c57e966f10a3df9da8c02d5243be54e40279a55bfd0f658791ae63",
+                      "goal_error": true,
+                      "observed": [
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            " aa ",
+                            "bbb",
+                            " cc",
+                            "d ",
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            "ee",
+                            " aa ",
+                            " aa "
+                          ]
+                        },
+                        {
+                          "value": [
+                            " cc",
+                            " cc",
+                            "d "
+                          ]
+                        },
+                        {
+                          "value": [
+                            " cc",
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": [
+                            " cc",
+                            "bbb",
+                            "ee",
+                            " aa ",
+                            " aa ",
+                            "d ",
+                            "bbb",
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "ee",
+                            " aa ",
+                            "d ",
+                            " cc",
+                            " cc",
+                            "d "
+                          ]
+                        },
+                        {
+                          "value": [
+                            "bbb"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": [
+                            " aa ",
+                            "d ",
+                            "bbb"
+                          ]
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            "d ",
+                            " aa ",
+                            "ee",
+                            "bbb",
+                            " cc",
+                            " cc"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "ee",
+                            "bbb",
+                            "bbb",
+                            "d "
+                          ]
+                        },
+                        {
+                          "value": [
+                            "ee",
+                            " aa ",
+                            "bbb",
+                            " cc"
+                          ]
+                        },
+                        {
+                          "value": [
+                            " aa ",
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "d ",
+                            " cc",
+                            "ee",
+                            "d ",
+                            " aa "
+                          ]
+                        },
+                        {
+                          "value": [
+                            "ee",
+                            "bbb"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            " cc",
+                            " aa "
+                          ]
+                        },
+                        {
+                          "value": [
+                            " cc",
+                            " aa ",
+                            " aa "
+                          ]
+                        },
+                        {
+                          "value": [
+                            "d ",
+                            " aa "
+                          ]
+                        }
+                      ],
+                      "operation_id": "284849342a7c15942c2e73f2df3544575e07877e63e2fe9739d7081456328c28",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "afbe80dd7fc09b81df4bec4f83594b518d8b63060116401c267b507309933e5f",
+                      "tests_sha256": "3ff27eabc78499b5a51bef464a743750b6b1458e49f01fd3644187feec31a627",
+                      "wall_ns": 30869662
+                    }
+                  },
+                  {
+                    "candidate_index": 1,
+                    "outcome": {
+                      "checked_cases": 24,
+                      "evidence_sha256": "6f23628ba8094302fa4dc1f1a99a33bf5d9d2db538c84efd95b17ea6e7e286d4",
+                      "expected_sha256": "d19af2f233c57e966f10a3df9da8c02d5243be54e40279a55bfd0f658791ae63",
+                      "goal_error": false,
+                      "observed": [
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            "aa",
+                            "bbb",
+                            "cc",
+                            "d",
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            "ee",
+                            "aa",
+                            "aa"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "cc",
+                            "cc",
+                            "d"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "cc",
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "cc",
+                            "bbb",
+                            "ee",
+                            "aa",
+                            "aa",
+                            "d",
+                            "bbb",
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "ee",
+                            "aa",
+                            "d",
+                            "cc",
+                            "cc",
+                            "d"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "bbb"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "aa",
+                            "d",
+                            "bbb"
+                          ]
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            "d",
+                            "aa",
+                            "ee",
+                            "bbb",
+                            "cc",
+                            "cc"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "ee",
+                            "bbb",
+                            "bbb",
+                            "d"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "ee",
+                            "aa",
+                            "bbb",
+                            "cc"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "aa",
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "d",
+                            "cc",
+                            "ee",
+                            "d",
+                            "aa"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "ee",
+                            "bbb"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            "cc",
+                            "aa"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "cc",
+                            "aa",
+                            "aa"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "d",
+                            "aa"
+                          ]
+                        }
+                      ],
+                      "operation_id": "9edadb672182c47702726d4aad7ef5b10dc63990d174e9b2df8ed560ad59f6e1",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "6f23628ba8094302fa4dc1f1a99a33bf5d9d2db538c84efd95b17ea6e7e286d4",
+                      "tests_sha256": "3ff27eabc78499b5a51bef464a743750b6b1458e49f01fd3644187feec31a627",
+                      "wall_ns": 31263665
+                    }
+                  }
+                ],
+                "oracle_calls": 2,
+                "pair_index": 8,
+                "ranking_cost": {
+                  "cpu_ns": 16218,
+                  "wall_ns": 18686
+                },
+                "resident_pair_cost": {
+                  "child_cpu_ns": 60692000,
+                  "cpu_ns": 4567837,
+                  "wall_ns": 96320845
+                },
+                "selected_index": 1,
+                "source_group": "development/split_clean/0",
+                "success": true
+              },
+              {
+                "checked_inputs": 24,
+                "decision": {
+                  "candidate_ids": [
+                    "7e19048f780d1fce364750ca6771fa0349eb931cc5569974a9102d56b2657f3a",
+                    "cf42058fb6937f62428b75f922aea451e763f976346cb50e35b8a3ac9296a386"
+                  ],
+                  "feature_operations": [],
+                  "order": [
+                    0,
+                    1
+                  ],
+                  "outcomes_visible_before_ranking": 0,
+                  "raw_scores": [
+                    null,
+                    null
+                  ],
+                  "schema": "hepta.exact-checker-ranking-decision.v1",
+                  "strategy": "exact_input_order"
+                },
+                "decision_sha256": "5d26e45b39f5cedec064dc3b0db3605707ca61a0e5c80c5490b7dd662fa3b482",
+                "feedback": [
+                  {
+                    "candidate_index": 0,
+                    "outcome": {
+                      "checked_cases": 24,
+                      "evidence_sha256": "7e19048f780d1fce364750ca6771fa0349eb931cc5569974a9102d56b2657f3a",
+                      "expected_sha256": "a7fc7c9bc6d7ffbd5db4ecb872e2994a51df513a7eb8ba790465e7330c39921c",
+                      "goal_error": false,
+                      "observed": [
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            "aa",
+                            "bbb",
+                            "cc",
+                            "d",
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            "d"
+                          ]
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            "d",
+                            "cc",
+                            "cc",
+                            "d",
+                            "bbb",
+                            "aa"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "aa"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "aa",
+                            "d",
+                            "d",
+                            "aa",
+                            "aa",
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "cc",
+                            "bbb",
+                            "cc",
+                            "aa",
+                            "bbb",
+                            "cc",
+                            "cc"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "bbb",
+                            "bbb",
+                            "bbb",
+                            "bbb"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "d",
+                            "ee",
+                            "d",
+                            "aa",
+                            "cc"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "ee",
+                            "ee",
+                            "cc",
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "cc",
+                            "d",
+                            "d",
+                            "cc",
+                            "d",
+                            "d"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "cc",
+                            "cc",
+                            "cc",
+                            "cc",
+                            "d"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "d",
+                            "d",
+                            "bbb",
+                            "ee",
+                            "ee",
+                            "bbb",
+                            "d",
+                            "ee",
+                            "cc"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "d",
+                            "d"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "aa",
+                            "bbb",
+                            "cc",
+                            "cc",
+                            "bbb",
+                            "bbb",
+                            "cc",
+                            "bbb",
+                            "bbb"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "aa",
+                            "cc",
+                            "aa",
+                            "d"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "bbb",
+                            "ee",
+                            "bbb",
+                            "aa",
+                            "ee"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "aa",
+                            "ee",
+                            "cc",
+                            "d"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "ee",
+                            "ee",
+                            "ee",
+                            "bbb",
+                            "bbb",
+                            "aa",
+                            "bbb"
+                          ]
+                        },
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            "cc",
+                            "bbb",
+                            "aa",
+                            "d",
+                            "cc",
+                            "ee",
+                            "cc",
+                            "d"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "aa",
+                            "cc",
+                            "d",
+                            "bbb"
+                          ]
+                        }
+                      ],
+                      "operation_id": "6bce701f7f901123bf49ff57dfbdded6ea5b5b1bfad27be8fb75fc30e788bf01",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "7e19048f780d1fce364750ca6771fa0349eb931cc5569974a9102d56b2657f3a",
+                      "tests_sha256": "fa013ccc4b51af735c7f196ee35be58f95aabb8aac1f70b68553c8f82445e256",
+                      "wall_ns": 31547887
+                    }
+                  }
+                ],
+                "oracle_calls": 1,
+                "pair_index": 9,
+                "ranking_cost": {
+                  "cpu_ns": 14713,
+                  "wall_ns": 16606
+                },
+                "resident_pair_cost": {
+                  "child_cpu_ns": 30738000,
+                  "cpu_ns": 2690702,
+                  "wall_ns": 52556181
+                },
+                "selected_index": 0,
+                "source_group": "development/split_clean/1",
+                "success": true
+              },
+              {
+                "checked_inputs": 24,
+                "decision": {
+                  "candidate_ids": [
+                    "54fdc2495b45a58a52f89559a86a0d035f68a1d98aa3be2372808ead788ed23f",
+                    "6f55ac3c32bcb858608dbea95f3a869a02625d1f4f60a4617161527d697794eb"
+                  ],
+                  "feature_operations": [],
+                  "order": [
+                    0,
+                    1
+                  ],
+                  "outcomes_visible_before_ranking": 0,
+                  "raw_scores": [
+                    null,
+                    null
+                  ],
+                  "schema": "hepta.exact-checker-ranking-decision.v1",
+                  "strategy": "exact_input_order"
+                },
+                "decision_sha256": "33b816646b594cdae7dc7e8d46f5564c09c5fb9e0d967fbe94d743df6e9b36a4",
+                "feedback": [
+                  {
+                    "candidate_index": 0,
+                    "outcome": {
+                      "checked_cases": 24,
+                      "evidence_sha256": "54fdc2495b45a58a52f89559a86a0d035f68a1d98aa3be2372808ead788ed23f",
+                      "expected_sha256": "e5d4e1772ef85956ed8efb59af8b1e5c01239bc53fee0d38170665aa304aaed2",
+                      "goal_error": false,
+                      "observed": [
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            "rest",
+                            "restxy16",
+                            "xy16q",
+                            "yX",
+                            "",
+                            "REST",
+                            ""
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "xy16q",
+                            "REST",
+                            "",
+                            "xy16q",
+                            "rest",
+                            "rest",
+                            "",
+                            "yX",
+                            "rest",
+                            "",
+                            ""
+                          ]
+                        },
+                        {
+                          "value": [
+                            "xy16q",
+                            "",
+                            "",
+                            "",
+                            "yX",
+                            "restxy16",
+                            "REST",
+                            "",
+                            "REST",
+                            "restxy16",
+                            ""
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "rest",
+                            "restxy16",
+                            "yX",
+                            "REST",
+                            "REST",
+                            "REST",
+                            "REST",
+                            "REST"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "rest",
+                            "REST",
+                            "",
+                            "restxy16",
+                            "REST",
+                            "",
+                            ""
+                          ]
+                        },
+                        {
+                          "value": [
+                            "REST",
+                            "yX",
+                            "xy16q",
+                            "yX",
+                            "yX",
+                            "REST",
+                            "rest",
+                            "xy16q",
+                            ""
+                          ]
+                        },
+                        {
+                          "value": [
+                            "yX",
+                            "restxy16",
+                            "xy16q",
+                            "",
+                            "yX",
+                            "REST",
+                            "rest",
+                            "restxy16",
+                            "REST",
+                            "yX",
+                            "rest",
+                            "yX",
+                            "xy16q"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "REST",
+                            "REST",
+                            "rest",
+                            "xy16q",
+                            "",
+                            ""
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "",
+                            "rest",
+                            "rest",
+                            "REST",
+                            ""
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "restxy16"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "xy16q",
+                            "restxy16",
+                            "",
+                            "rest",
+                            "REST"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "xy16q",
+                            "xy16q",
+                            "rest",
+                            "",
+                            "",
+                            "yX",
+                            "yX",
+                            "",
+                            "rest",
+                            "xy16q",
+                            "restxy16",
+                            "xy16q",
+                            "",
+                            "rest",
+                            "yX"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "yX",
+                            "",
+                            "yX",
+                            "",
+                            "REST"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "REST",
+                            "",
+                            "restxy16",
+                            "xy16q"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "yX",
+                            "REST",
+                            "",
+                            "REST",
+                            "yX",
+                            "REST",
+                            "restxy16",
+                            "xy16q",
+                            "restxy16",
+                            "rest"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "rest",
+                            "xy16q",
+                            "restxy16"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "yX",
+                            "",
+                            "REST",
+                            "restxy16",
+                            ""
+                          ]
+                        },
+                        {
+                          "value": [
+                            "restxy16",
+                            "xy16q",
+                            "yX",
+                            "REST",
+                            "xy16q",
+                            "rest",
+                            "REST",
+                            "rest",
+                            "REST",
+                            "rest",
+                            "rest",
+                            "xy16q",
+                            "REST"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "xy16q",
+                            "rest",
+                            "yX",
+                            "REST",
+                            "REST",
+                            "yX",
+                            "",
+                            "",
+                            "REST",
+                            "REST"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "REST",
+                            "",
+                            "yX",
+                            "restxy16"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "xy16q"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "xy16q",
+                            "rest",
+                            "rest",
+                            "",
+                            "xy16q",
+                            "xy16q",
+                            "REST",
+                            "rest"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "restxy16",
+                            "rest",
+                            "",
+                            "xy16q",
+                            "rest",
+                            "restxy16",
+                            "yX",
+                            "restxy16",
+                            "yX",
+                            "restxy16",
+                            "REST",
+                            "REST"
+                          ]
+                        }
+                      ],
+                      "operation_id": "0cc3587b2646b439ffc7dbe21283721d89ca18caa3ee34e32e7ca4d00f531ef8",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "54fdc2495b45a58a52f89559a86a0d035f68a1d98aa3be2372808ead788ed23f",
+                      "tests_sha256": "624514bc5690529e23da45a3362618cdcac3941207c9d09610b6781e3ee66a1d",
+                      "wall_ns": 30738138
+                    }
+                  }
+                ],
+                "oracle_calls": 1,
+                "pair_index": 10,
+                "ranking_cost": {
+                  "cpu_ns": 14948,
+                  "wall_ns": 16142
+                },
+                "resident_pair_cost": {
+                  "child_cpu_ns": 29856000,
+                  "cpu_ns": 2653228,
+                  "wall_ns": 53584139
+                },
+                "selected_index": 0,
+                "source_group": "development/remove_prefix/0",
+                "success": true
+              },
+              {
+                "checked_inputs": 48,
+                "decision": {
+                  "candidate_ids": [
+                    "5daa039f4fe50e299b1bcdf8bffa663686e8f673558d4734f3ca53294fbf5e6e",
+                    "d1cf872e3681d7fb841186ffc329f3ccd58fe09903ae89788926c98af0d504c4"
+                  ],
+                  "feature_operations": [],
+                  "order": [
+                    0,
+                    1
+                  ],
+                  "outcomes_visible_before_ranking": 0,
+                  "raw_scores": [
+                    null,
+                    null
+                  ],
+                  "schema": "hepta.exact-checker-ranking-decision.v1",
+                  "strategy": "exact_input_order"
+                },
+                "decision_sha256": "f6113f0683f48f51ed7924d376fbc6d330b153871c1c025c21fa75105aa93cca",
+                "feedback": [
+                  {
+                    "candidate_index": 0,
+                    "outcome": {
+                      "checked_cases": 24,
+                      "evidence_sha256": "5daa039f4fe50e299b1bcdf8bffa663686e8f673558d4734f3ca53294fbf5e6e",
+                      "expected_sha256": "a177727ccec6283b4c96a6996f0d7aa8d66575ced2b47f3d72fe7163c120cc51",
+                      "goal_error": true,
+                      "observed": [
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            "st",
+                            "stpre17",
+                            "q",
+                            "X",
+                            "",
+                            "REST",
+                            ""
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "",
+                            "REST",
+                            "REST"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "REST",
+                            "stpre17",
+                            "REST",
+                            "q",
+                            "q",
+                            "st",
+                            "stpre17",
+                            "q",
+                            "q",
+                            "q",
+                            "st",
+                            "q",
+                            "",
+                            ""
+                          ]
+                        },
+                        {
+                          "value": [
+                            "stpre17",
+                            "X",
+                            "REST",
+                            "",
+                            "stpre17",
+                            "REST",
+                            "REST",
+                            "q",
+                            "",
+                            "",
+                            "st"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "X",
+                            "X",
+                            "",
+                            "X",
+                            "",
+                            "",
+                            "",
+                            "REST",
+                            "q"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "stpre17",
+                            "",
+                            "q",
+                            "stpre17",
+                            "",
+                            "",
+                            "REST",
+                            "stpre17",
+                            "X",
+                            "",
+                            "q",
+                            "q",
+                            "q"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "stpre17",
+                            "",
+                            "st",
+                            "X",
+                            "st",
+                            "",
+                            "X",
+                            "q",
+                            "st",
+                            "st",
+                            "X"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "stpre17",
+                            "st",
+                            "",
+                            "REST",
+                            "",
+                            "q",
+                            "st",
+                            "REST",
+                            "REST",
+                            "",
+                            "st",
+                            "",
+                            "st",
+                            "stpre17",
+                            ""
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "q",
+                            "",
+                            "X",
+                            "",
+                            "q",
+                            "",
+                            "REST",
+                            "",
+                            "",
+                            "stpre17",
+                            "",
+                            "stpre17",
+                            "REST"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "q",
+                            "stpre17",
+                            "REST",
+                            "st",
+                            "",
+                            "st",
+                            "q",
+                            "st"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "q",
+                            "st",
+                            "q",
+                            "X",
+                            "",
+                            "",
+                            "X",
+                            "q",
+                            "REST"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "X",
+                            "",
+                            "st",
+                            "",
+                            "stpre17",
+                            "REST",
+                            "",
+                            "REST",
+                            "X"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "X",
+                            "st",
+                            "REST",
+                            "stpre17",
+                            "",
+                            "",
+                            "",
+                            "q",
+                            "",
+                            "q",
+                            "",
+                            "st"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "q",
+                            "q",
+                            "st",
+                            "",
+                            "REST",
+                            "",
+                            "X",
+                            "X",
+                            "X",
+                            "X",
+                            "stpre17",
+                            "",
+                            "",
+                            "st",
+                            "stpre17"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "X",
+                            "q",
+                            "st",
+                            "",
+                            "",
+                            "stpre17",
+                            "stpre17",
+                            "q",
+                            "REST",
+                            ""
+                          ]
+                        },
+                        {
+                          "value": [
+                            "q",
+                            "",
+                            "",
+                            "REST",
+                            "stpre17",
+                            "X",
+                            "",
+                            "q",
+                            "q",
+                            "REST",
+                            "",
+                            "stpre17"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "st"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "stpre17",
+                            "X",
+                            "stpre17",
+                            "stpre17",
+                            "",
+                            "",
+                            "X",
+                            "",
+                            "",
+                            "REST"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "st",
+                            "st",
+                            "st",
+                            "",
+                            "REST"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "st",
+                            "REST",
+                            "X",
+                            "stpre17",
+                            "st",
+                            "q",
+                            "stpre17",
+                            "q",
+                            "",
+                            "",
+                            "",
+                            "REST",
+                            "",
+                            "q"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "REST",
+                            "REST",
+                            "X",
+                            "",
+                            "stpre17",
+                            "X",
+                            "X",
+                            "q",
+                            "stpre17",
+                            "st",
+                            "X"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "q",
+                            "st",
+                            "",
+                            "q",
+                            "stpre17"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "stpre17"
+                          ]
+                        }
+                      ],
+                      "operation_id": "6c87ed17e47f05d9fa8f56b4123f3e448759ed1155148c29d91c3ecda8a5609a",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "5daa039f4fe50e299b1bcdf8bffa663686e8f673558d4734f3ca53294fbf5e6e",
+                      "tests_sha256": "3b62c478d8824823b3b0abdb8fe5379a18b7f53f8fad5bafede812b989e03f2b",
+                      "wall_ns": 33518684
+                    }
+                  },
+                  {
+                    "candidate_index": 1,
+                    "outcome": {
+                      "checked_cases": 24,
+                      "evidence_sha256": "d1cf872e3681d7fb841186ffc329f3ccd58fe09903ae89788926c98af0d504c4",
+                      "expected_sha256": "a177727ccec6283b4c96a6996f0d7aa8d66575ced2b47f3d72fe7163c120cc51",
+                      "goal_error": false,
+                      "observed": [
+                        {
+                          "value": []
+                        },
+                        {
+                          "value": [
+                            "rest",
+                            "restpre17",
+                            "pre17q",
+                            "rX",
+                            "",
+                            "REST",
+                            ""
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "",
+                            "REST",
+                            "REST"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "REST",
+                            "restpre17",
+                            "REST",
+                            "pre17q",
+                            "pre17q",
+                            "rest",
+                            "restpre17",
+                            "pre17q",
+                            "pre17q",
+                            "pre17q",
+                            "rest",
+                            "pre17q",
+                            "",
+                            ""
+                          ]
+                        },
+                        {
+                          "value": [
+                            "restpre17",
+                            "rX",
+                            "REST",
+                            "",
+                            "restpre17",
+                            "REST",
+                            "REST",
+                            "pre17q",
+                            "",
+                            "",
+                            "rest"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "rX",
+                            "rX",
+                            "",
+                            "rX",
+                            "",
+                            "",
+                            "",
+                            "REST",
+                            "pre17q"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "restpre17",
+                            "",
+                            "pre17q",
+                            "restpre17",
+                            "",
+                            "",
+                            "REST",
+                            "restpre17",
+                            "rX",
+                            "",
+                            "pre17q",
+                            "pre17q",
+                            "pre17q"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "restpre17",
+                            "",
+                            "rest",
+                            "rX",
+                            "rest",
+                            "",
+                            "rX",
+                            "pre17q",
+                            "rest",
+                            "rest",
+                            "rX"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "restpre17",
+                            "rest",
+                            "",
+                            "REST",
+                            "",
+                            "pre17q",
+                            "rest",
+                            "REST",
+                            "REST",
+                            "",
+                            "rest",
+                            "",
+                            "rest",
+                            "restpre17",
+                            ""
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "pre17q",
+                            "",
+                            "rX",
+                            "",
+                            "pre17q",
+                            "",
+                            "REST",
+                            "",
+                            "",
+                            "restpre17",
+                            "",
+                            "restpre17",
+                            "REST"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "pre17q",
+                            "restpre17",
+                            "REST",
+                            "rest",
+                            "",
+                            "rest",
+                            "pre17q",
+                            "rest"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "pre17q",
+                            "rest",
+                            "pre17q",
+                            "rX",
+                            "",
+                            "",
+                            "rX",
+                            "pre17q",
+                            "REST"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "rX",
+                            "",
+                            "rest",
+                            "",
+                            "restpre17",
+                            "REST",
+                            "",
+                            "REST",
+                            "rX"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "rX",
+                            "rest",
+                            "REST",
+                            "restpre17",
+                            "",
+                            "",
+                            "",
+                            "pre17q",
+                            "",
+                            "pre17q",
+                            "",
+                            "rest"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "pre17q",
+                            "pre17q",
+                            "rest",
+                            "",
+                            "REST",
+                            "",
+                            "rX",
+                            "rX",
+                            "rX",
+                            "rX",
+                            "restpre17",
+                            "",
+                            "",
+                            "rest",
+                            "restpre17"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "rX",
+                            "pre17q",
+                            "rest",
+                            "",
+                            "",
+                            "restpre17",
+                            "restpre17",
+                            "pre17q",
+                            "REST",
+                            ""
+                          ]
+                        },
+                        {
+                          "value": [
+                            "pre17q",
+                            "",
+                            "",
+                            "REST",
+                            "restpre17",
+                            "rX",
+                            "",
+                            "pre17q",
+                            "pre17q",
+                            "REST",
+                            "",
+                            "restpre17"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "rest"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "restpre17",
+                            "rX",
+                            "restpre17",
+                            "restpre17",
+                            "",
+                            "",
+                            "rX",
+                            "",
+                            "",
+                            "REST"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "rest",
+                            "rest",
+                            "rest",
+                            "",
+                            "REST"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "rest",
+                            "REST",
+                            "rX",
+                            "restpre17",
+                            "rest",
+                            "pre17q",
+                            "restpre17",
+                            "pre17q",
+                            "",
+                            "",
+                            "",
+                            "REST",
+                            "",
+                            "pre17q"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "REST",
+                            "REST",
+                            "rX",
+                            "",
+                            "restpre17",
+                            "rX",
+                            "rX",
+                            "pre17q",
+                            "restpre17",
+                            "rest",
+                            "rX"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "pre17q",
+                            "rest",
+                            "",
+                            "pre17q",
+                            "restpre17"
+                          ]
+                        },
+                        {
+                          "value": [
+                            "",
+                            "restpre17"
+                          ]
+                        }
+                      ],
+                      "operation_id": "09822736a41be092d4ace571ed7afbbc7b52dc5c4d07b4ba9e0f63dd4fb39845",
+                      "returncode": 0,
+                      "schema": "hepta.software-outcome.v1",
+                      "stderr": "",
+                      "task_id": "d1cf872e3681d7fb841186ffc329f3ccd58fe09903ae89788926c98af0d504c4",
+                      "tests_sha256": "3b62c478d8824823b3b0abdb8fe5379a18b7f53f8fad5bafede812b989e03f2b",
+                      "wall_ns": 31351085
+                    }
+                  }
+                ],
+                "oracle_calls": 2,
+                "pair_index": 11,
+                "ranking_cost": {
+                  "cpu_ns": 15597,
+                  "wall_ns": 17592
+                },
+                "resident_pair_cost": {
+                  "child_cpu_ns": 63250000,
+                  "cpu_ns": 4547207,
+                  "wall_ns": 98666955
+                },
+                "selected_index": 1,
+                "source_group": "development/remove_prefix/1",
+                "success": true
+              }
+            ],
+            "plan": {
+              "block": "ab",
+              "checkpoint_sha256": "fb3c274b5483d8a39db53cae2a701a1aef97390eeffb26c03a0700a5ef8f9747",
+              "cohort_sha256": "b4459510a2c04a7e7b22ac139a34a550827bcbe27b3407bf7c426955e9b636b3",
+              "limits": {
+                "assessments": 24,
+                "elapsed_seconds": 600,
+                "forward_passes": 24,
+                "input_tokens": 12288,
+                "prompt_tokens": 512
+              },
+              "policy_boundary": "public views only; new selected feedback only",
+              "protocol_sha256": "1304792362682d42f83b1dabd534d549d0d70b55af1ededf7048a48acf465c10",
+              "schema": "hepta.exact-checker-worker-plan.v1",
+              "source_sha256": "6f3639fb2bc1464551390bc4e72fbaa86245e7a26c07df30123ca3b747368a3d",
+              "strategy": "exact_input_order"
+            },
+            "schema": "hepta.exact-checker-worker-result.v1",
+            "status": "COMPLETED",
+            "tasks_successful": 12,
+            "worker_interval_cost": {
+              "child_cpu_ns": 591373000,
+              "cpu_ns": 57500467,
+              "peak_rss_platform_units": 1238524,
+              "scope": "worker function after module imports; outer driver separately times the complete fresh process",
+              "wall_ns": 3575249740
+            }
+          },
+          "strategy": "exact_input_order"
+        },
+        {
+          "block": "ab",
+          "cold_process_cost": {
+            "child_cpu_ns": 50514547000,
+            "exit_code": 0,
+            "parent_cpu_ns": 12724683,
+            "timeout": null,
+            "wall_ns": 62847445015
+          },
+          "result": {
+            "actual_inference_counters": {
+              "assessments": 0,
+              "forward_passes": 0,
+              "input_tokens": 0
+            },
+            "completed_feedback": 0,
+            "error": {
+              "message": "[Errno 17] File exists: '/tmp/hepta-checker-cost-v1-w5k6m6hw/runs/ab/model_raw_then_exact/runtime_identity.json'",
+              "traceback": "Traceback (most recent call last):\n  File \"/tmp/hepta-checker-cost-v1-w5k6m6hw/experiments/verification_cell_verify1/software_checker_worker.py\", line 100, in run_worker\n    journal.write(\"runtime_identity.json\", backend.runtime_identity)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/hepta-checker-cost-v1-w5k6m6hw/experiments/verification_cell_verify1/model_protocol.py\", line 144, in write\n    with (self.directory / name).open(\"x\", encoding=\"utf-8\") as stream:\n         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/pathlib/_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileExistsError: [Errno 17] File exists: '/tmp/hepta-checker-cost-v1-w5k6m6hw/runs/ab/model_raw_then_exact/runtime_identity.json'\n",
+              "type": "FileExistsError"
+            },
+            "new_fits": 0,
+            "oracle_attempts": 0,
+            "pairs": [],
+            "plan": {
+              "block": "ab",
+              "checkpoint_sha256": "fb3c274b5483d8a39db53cae2a701a1aef97390eeffb26c03a0700a5ef8f9747",
+              "cohort_sha256": "b4459510a2c04a7e7b22ac139a34a550827bcbe27b3407bf7c426955e9b636b3",
+              "limits": {
+                "assessments": 24,
+                "elapsed_seconds": 600,
+                "forward_passes": 24,
+                "input_tokens": 12288,
+                "prompt_tokens": 512
+              },
+              "policy_boundary": "public views only; new selected feedback only",
+              "protocol_sha256": "1304792362682d42f83b1dabd534d549d0d70b55af1ededf7048a48acf465c10",
+              "schema": "hepta.exact-checker-worker-plan.v1",
+              "source_sha256": "6f3639fb2bc1464551390bc4e72fbaa86245e7a26c07df30123ca3b747368a3d",
+              "strategy": "model_raw_then_exact"
+            },
+            "schema": "hepta.exact-checker-worker-result.v1",
+            "status": "FAILED",
+            "worker_interval_cost": {
+              "child_cpu_ns": 1111000,
+              "cpu_ns": 47376817750,
+              "peak_rss_platform_units": 5675420,
+              "scope": "worker function after module imports; outer driver separately times the complete fresh process",
+              "wall_ns": 59513875415
+            }
+          },
+          "strategy": "model_raw_then_exact"
+        }
+      ]
+    },
+    "model_required_setup": {
+      "asset_preparation": {
+        "actual_asset_manifest_sha256": "e539f8be007590e63df5e0811ba5053de85d1d5d7fab7ebb2b5f97f533e79b51",
+        "cpu_ns": 25978821510,
+        "wall_ns": 22565055806
+      },
+      "dependency_install": {
+        "cpu_ns": 948827,
+        "returncode": 0,
+        "stderr": "ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\ngradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.\ngradio 6.30.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.0 which is incompatible.\ngradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible.\ndiffusers 0.42.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.0 which is incompatible.\n",
+        "stdout": "",
+        "wall_ns": 21332849624
+      },
+      "scope": "new model-required setup, excluded from exact-only worker measurements; no historical training time substituted"
+    },
+    "schema": "hepta.exact-checker-inner-result.v1",
+    "status": "FAILED"
+  },
+  "schema": "hepta.exact-checker-cloud-result.v1",
+  "status": "FAILED",
+  "transport_status": "RESULT_WRITTEN",
+  "wall_seconds": 115.587282518
+}
