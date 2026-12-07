@@ -77,7 +77,7 @@ id = "cognitive_store_recovery_open"
 symbol = "CognitiveStore::open_with_recovery"
 definition_path = "codex-rs/hepta-memory/src/cognitive_store_recovery.rs"
 definition_markers = ["pub async fn open_with_recovery", "ProductionAuthorityVerifier", "CognitiveStoreOpenGuard::acquire_exclusive"]
-product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_host.rs"]
 caller_markers = ["CognitiveStore::open_with_recovery", "ProductionAuthorityVerifier"]
 
 [[boundary]]
@@ -160,7 +160,7 @@ id = "final_use_claim"
 symbol = "claim_final_use"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn claim_final_use(", "authority.claim(signed, expected)"]
-product_callers = ["codex-rs/hepta-bao-adapter/src/https_consumer.rs", "codex-rs/hepta-agentd/src/browser_servo.rs"]
+product_callers = ["codex-rs/hepta-bao-adapter/src/https_consumer.rs", "codex-rs/hepta-agentd/src/browser_servo.rs", "codex-rs/hepta-agentd/src/registered_software_runtime.rs"]
 caller_markers = ["claim_final_use"]
 
 [[boundary]]
@@ -169,7 +169,7 @@ symbol = "FinalUseAuthority::claim"
 receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn claim(", "verify_strict", "used_nonces"]
-product_callers = ["codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs"]
+product_callers = ["codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-infer-worker-host/src/operator_final_use.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs"]
 caller_markers = ["authority", "binding"]
 
 [[boundary]]
@@ -211,8 +211,8 @@ id = "final_use_dispatch_witness"
 symbol = "dispatch_final_use_with_witness"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn dispatch_final_use_with_witness", "VerifiedUseTokenWitnessV1", "DispatchEntry"]
-product_callers = []
-caller_markers = []
+product_callers = ["codex-rs/hepta-agentd/src/registered_software_runtime.rs"]
+caller_markers = ["dispatch_final_use_with_witness", "require_current_decision", "staged.spawn(witness)"]
 
 [[boundary]]
 id = "final_use_dispatch_raw"
@@ -390,8 +390,8 @@ symbol = "AuthorityLeaseVerifier::verify_use"
 call_pattern = '\bverifier\s*\.\s*verify_use\s*\('
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub struct AuthorityLeaseVerifier", "pub fn verify_use(", "LeaseVerifiedUseToken"]
-product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs"]
-caller_markers = ["AuthorityLeaseVerifier", ".verify_use(", "FleetAuthorityPort"]
+product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs", "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_score.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_start.rs"]
+caller_markers = [".verify_use(", "binding"]
 
 [[boundary]]
 id = "authority_lease_delivery"
@@ -424,6 +424,36 @@ definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub fn dispatch_authority_lease_with_witness", "VerifiedUseTokenWitnessV1", "with_dispatch_boundary_witness"]
 product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs"]
 caller_markers = ["dispatch_authority_lease_with_witness", "issue_with_witness", "FleetAuthorityPort"]
+
+[[protected_file]]
+path = "codex-rs/hepta-fleet/src/authority_port.rs"
+required = ["AuthorityLeaseVerifier", ".verify_use(", "FleetAuthorityPort"]
+forbidden = ["permit_all", "AllowVerifier"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs"
+required = ["AuthorityLeaseVerifier", ".verify_use(", "self.check_owner", ".with_verified_use(token, &binding"]
+forbidden = ["permit_all", "AllowVerifier"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs"
+required = ["AuthorityLeaseVerifier", ".verify_use(", "self.check_owner", ".with_verified_use(token, &binding"]
+forbidden = ["permit_all", "AllowVerifier"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_learning_cold_start.rs"
+required = ["AuthorityLeaseVerifier", ".verify_use(", "source.replay.check_current", "canonical_policy_profile_digest_v1"]
+forbidden = ["permit_all", "AllowVerifier"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_learning_cold_score.rs"
+required = ["self.activation.verifier.verify_use(", "self.activation.verifier.with_verified_use(", "current_registry_view", "activation_postcheck"]
+forbidden = ["permit_all", "AllowVerifier"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/registered_software_runtime.rs"
+required = ["claim_final_use", "dispatch_final_use_with_witness", "require_current_run_start", "runtime.try_lock", "runs.try_lock", "require_current_decision", "staged.spawn(witness)"]
+forbidden = ["permit_all", "AllowVerifier", "SigningKey"]
 
 [[protected_file]]
 path = "codex-rs/hepta-supervisor/src/main.rs"
