@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""Qualify a private ARM image with real remote execution of the original roster."""
+
+import base64
+from datetime import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.parse
+import xml.etree.ElementTree as ET
+
+import buildbuddy_private_registry as private_registry
+
+IMAGE = "ghcr.io/trillionniumfoundation/hepta-rbe-openssh@sha256:c33cb1ebf3c53d71ad8187ff54370ed9440be8649d17e2d91a1d6b66d6644238"
+CONFIG = "sha256:47f44bd421779f62ccbb3531a9376dda9578e6a862d0733a5641f9c4b68d159d"
+TARGETS = (
+    "//codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-tests",
+    "//codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-cns-non-test-owner-denial",
+)
+TRIPLE = "aarch64-unknown-linux-gnu"
+MAX_OBJECT = 64 * 1024 * 1024
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON field")
+        result[key] = value
+    return result
+
+
+def objects(path):
+    """Read concatenated Bazel JSON objects without loading the complete log."""
+    decoder = json.JSONDecoder(object_pairs_hook=unique_object)
+    buffer = ""
+    with path.open(encoding="utf-8") as stream:
+        eof = False
+        while True:
+            buffer = buffer.lstrip()
+            if not buffer and eof:
+                return
+            if buffer:
+                try:
+                    value, end = decoder.raw_decode(buffer)
+                except json.JSONDecodeError:
+                    if eof:
+                        raise ValueError("incomplete JSON evidence") from None
+                else:
+                    if len(buffer[:end].encode("utf-8")) > MAX_OBJECT:
+                        raise ValueError(
+                            "individual execution record exceeds evidence bound"
+                        )
+                    if not isinstance(value, dict):
+                        raise ValueError("execution evidence is not an object")
+                    yield value
+                    buffer = buffer[end:]
+                    continue
+            if len(buffer.encode("utf-8")) > MAX_OBJECT:
+                raise ValueError("individual execution record exceeds evidence bound")
+            chunk = stream.read(262144)
+            eof = not chunk
+            buffer += chunk
+
+
+def field(value, snake, camel, default=None):
+    if snake in value and camel in value and value[snake] != value[camel]:
+        raise ValueError("conflicting protobuf field spellings")
+    return value.get(snake, value.get(camel, default))
+
+
+def label(value):
+    # Bazel's canonical label spelling for the main repository.
+    if value.startswith("@@//"):
+        return value[2:]
+    return value
+
+
+def execution_proof(entries):
+    tests = {target: [] for target in TARGETS}
+    triples = set()
+    rust_actions = []
+    for entry in entries:
+        target = label(field(entry, "target_label", "targetLabel", ""))
+        args = field(entry, "command_args", "commandArgs", [])
+        if (
+            target in TARGETS
+            or target
+            == "//codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-lib"
+        ):
+            if entry.get("mnemonic", "").startswith("Rustc"):
+                actual = [
+                    arg.split("=", 1)[1] for arg in args if arg.startswith("--target=")
+                ]
+                actual += [
+                    args[index + 1]
+                    for index, arg in enumerate(args[:-1])
+                    if arg == "--target"
+                ]
+                triples.update(actual)
+                rust_actions.append(
+                    {
+                        "target": target,
+                        "target_triples": actual,
+                        "command_args": args,
+                        "platform": entry.get("platform"),
+                        "action_digest": entry.get("digest"),
+                    }
+                )
+        if target not in tests or entry.get("mnemonic") != "TestRunner":
+            continue
+        raw_properties = entry.get("platform", {}).get("properties", [])
+        properties = unique_object(
+            (item["name"], item["value"]) for item in raw_properties
+        )
+        if (
+            entry.get("runner") != "remote"
+            or field(entry, "cache_hit", "cacheHit", False) is not False
+            or properties.get("container-image") != "docker://" + IMAGE
+            or properties.get("Arch") != "arm64"
+            or properties.get("OSFamily") != "Linux"
+        ):
+            raise ValueError(
+                "Operator TestRunner did not execute on the exact private ARM platform"
+            )
+        tests[target].append(
+            {
+                "runner": entry["runner"],
+                "platform": properties,
+                "cache_hit": False,
+                "exit_code": field(entry, "exit_code", "exitCode", 0),
+                "status": entry.get("status", ""),
+                "timeout_millis": field(entry, "timeout_millis", "timeoutMillis", 0),
+                "action_digest": entry.get("digest"),
+                "metrics": entry.get("metrics", {}),
+            }
+        )
+    if triples != {TRIPLE}:
+        raise ValueError("actual Operator Rust target triple is missing or differs")
+    if any(
+        not rows or not any(row["exit_code"] == 0 and not row["status"] for row in rows)
+        for rows in tests.values()
+    ):
+        raise ValueError("a complete successful remote Operator target is missing")
+    return {
+        "operator_attempts": tests,
+        "rust_actions": rust_actions,
+        "target_triples": sorted(triples),
+    }
+
+
+def bep_proof(entries, expected_sha, prepared_unix_ms):
+    summaries = {}
+    finished = []
+    started = []
+    metadata = []
+    for event in entries:
+        if "started" in event:
+            started.append(event["started"])
+        if "buildMetadata" in event:
+            metadata.append(event["buildMetadata"].get("metadata", {}))
+        if "finished" in event:
+            finished.append(event["finished"])
+        target = label(event.get("id", {}).get("testSummary", {}).get("label", ""))
+        if target in TARGETS and "testSummary" in event:
+            if target in summaries:
+                raise ValueError("duplicate Operator test summary")
+            summaries[target] = event["testSummary"]
+    if (
+        len(started) != 1
+        or started[0].get("command") != "test"
+        or started[0].get("buildToolVersion") != "9.0.0"
+        or not re.fullmatch(
+            "[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", started[0].get("uuid", "")
+        )
+        or not metadata
+        or any(item.get("COMMIT_SHA") != expected_sha for item in metadata)
+    ):
+        raise ValueError("Bazel invocation identity or source metadata differs")
+    start_ms = started[0].get("startTimeMillis")
+    if start_ms is None:
+        start_ms = int(
+            datetime.fromisoformat(
+                started[0]["startTime"].replace("Z", "+00:00")
+            ).timestamp()
+            * 1000
+        )
+    if int(start_ms) < prepared_unix_ms:
+        raise ValueError("Bazel invocation predates the fresh consumer preparation")
+    if len(finished) != 1 or finished[0].get("exitCode", {}).get("code", 0) != 0:
+        raise ValueError("the full historical test roster did not finish successfully")
+    if set(summaries) != set(TARGETS) or any(
+        row.get("overallStatus") not in {"PASSED", "FLAKY"}
+        for row in summaries.values()
+    ):
+        raise ValueError("Operator test summaries are incomplete or unsuccessful")
+    return {
+        "build_started": started[0],
+        "build_finished": finished[0],
+        "build_metadata": metadata,
+        "operator_summaries": summaries,
+    }
+
+
+def junit_proof(raw, expected_ignored=()):
+    tree = ET.fromstring(raw)
+    rows = [
+        {
+            "name": item.get("name"),
+            "classname": item.get("classname"),
+            "skipped": item.find("skipped") is not None,
+            "failure": item.find("failure") is not None,
+            "error": item.find("error") is not None,
+        }
+        for item in tree.iter("testcase")
+    ]
+    counts = {
+        "total": len(rows),
+        "executed": sum(not row["skipped"] for row in rows),
+        "skipped": sum(row["skipped"] for row in rows),
+        "failed": sum(row["failure"] or row["error"] for row in rows),
+    }
+    if not counts["executed"] or counts["failed"]:
+        raise ValueError("Operator JUnit has no executed cases or contains failures")
+    ignored = {(row["classname"], row["name"]) for row in rows if row["skipped"]}
+    if ignored != set(expected_ignored):
+        raise ValueError(
+            "Operator JUnit ignored identities differ from the reviewed inventory"
+        )
+    return rows, counts
+
+
+def audit(output, environment):
+    """Fence artifact upload unless the actual retained bytes are credential-free."""
+    if output.is_symlink() or not output.is_dir():
+        raise ValueError("artifact evidence is not a private directory")
+    values = [
+        environment[name]
+        for name in ("BUILDBUDDY_API_KEY", "HEPTA_RBE_REGISTRY_PASSWORD")
+    ]
+    if any(not value for value in values):
+        raise ValueError("artifact audit requires the current job's credential values")
+    patterns = set()
+    for value in values:
+        raw = value.encode()
+        patterns.update(
+            (
+                raw,
+                json.dumps(value)[1:-1].encode(),
+                urllib.parse.quote(value, safe="").encode(),
+                base64.b64encode(raw),
+            )
+        )
+    patterns.add(
+        base64.b64encode(
+            (environment["HEPTA_RBE_REGISTRY_USERNAME"] + ":" + values[1]).encode()
+        )
+    )
+    overlap = max(map(len, patterns)) - 1
+    records, leaked = [], False
+    for path in sorted(output.rglob("*")):
+        if path.is_symlink():
+            raise ValueError("artifact evidence contains a symbolic link")
+        if not path.is_file():
+            continue
+        relative = str(path.relative_to(output))
+        found = any(pattern in relative.encode() for pattern in patterns)
+        sha, size, tail = hashlib.sha256(), 0, b""
+        with path.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1048576), b""):
+                sha.update(chunk)
+                size += len(chunk)
+                combined = tail + chunk
+                found = found or any(pattern in combined for pattern in patterns)
+                tail = combined[-overlap:] if overlap else b""
+        leaked = leaked or found
+        records.append(
+            {
+                "path": relative
+                if not found
+                else "<credential-bearing evidence withheld>",
+                "bytes": size,
+                "sha256": sha.hexdigest(),
+                "credential_found": found,
+            }
+        )
+    report = {
+        "schema": "hepta.private-rbe-artifact-audit.v1",
+        "safe_to_upload": not leaked,
+        "checked_encodings": [
+            "literal",
+            "JSON string",
+            "URL percent",
+            "base64",
+            "Docker basic",
+        ],
+        "files": records,
+    }
+    (output / "artifact-audit.json").write_text(
+        json.dumps(report, indent=2, sort_keys=True) + "\n"
+    )
+    if leaked:
+        raise ValueError("credential material detected; artifact upload is fenced")
+
+
