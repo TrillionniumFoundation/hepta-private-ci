@@ -45,3 +45,7 @@
 随后仅补仓库要求的参数名注释，包括前一研究入口中四个 numeric literal callsite。依据来自真实本地签名：BigInt `from(n)`、`pow(exponent)`，本地 `ridge_fraction(value)`，Vec `resize(value)` 与 process `exit(code)`。初版文本比较器因 rustfmt 给 tuple 添加尾逗号而拒绝；该失败保留。随后采用“声明的注释插入→原 rustfmt→最终字节相等”的构造式检查，保留完整转换记录，不将失败删除，也不声称重新跑过测试。
 
 所有 module 小于 500 行；生产库算法未改，研究 dev-dependency 的 lock diff 只有 codex-hepta-neuron 依赖表的一行。新返回字段只描述数值关系。真正的 Evaluation、ModelUpdate、全来源撤销、完整成本认证和 PoUW 仍由对应 owner 与协议承担。
+
+## Required Bazel lock gate
+
+The added pinned research dev-dependency also requires the repository Bazel lock refresh. `just bazel-lock-update` completed with exit 0 in an isolated checkout of the exact delivered source. `MODULE.bazel.lock` and all tracked files remained unchanged; its SHA256 is `366b2121f31377b8262528a3afb8d0168b56b4f5d23b61d8eb2af2242a7f60a1`. Existing platforms/rules_cc resolution and libgit2/libssh2 annotation warnings are preserved. This is a lock-refresh gate, not a Bazel compilation or test claim. No post-format test was run. The separate gate archive retains the original runtime request, terminal witnesses, stdout/stderr and inputs.
