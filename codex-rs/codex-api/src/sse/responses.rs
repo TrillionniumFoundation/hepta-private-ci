@@ -25,6 +25,11 @@ use tokio::time::timeout;
 use tracing::debug;
 use tracing::trace;
 
+use super::responses_dispatch;
+use super::responses_dispatch::ErrorAction;
+use super::responses_dispatch::EventAction;
+use super::responses_dispatch::EventFields;
+
 const X_REASONING_INCLUDED_HEADER: &str = "x-reasoning-included";
 const X_CODEX_TURN_STATE_HEADER: &str = "x-codex-turn-state";
 const OPENAI_MODEL_HEADER: &str = "openai-model";
@@ -357,8 +362,23 @@ fn process_responses_event_with_diagnostics(
     event: ResponsesStreamEvent,
     redact_provider_diagnostics: bool,
 ) -> std::result::Result<Option<ResponseEvent>, ResponsesEventError> {
-    match event.kind.as_str() {
-        "response.output_item.done" => {
+    let action = responses_dispatch::event_action(
+        &event.kind,
+        EventFields {
+            item: event.item.is_some(),
+            delta: event.delta.is_some(),
+            item_id: event.item_id.is_some(),
+            call_id: event.call_id.is_some(),
+            summary_index: event.summary_index.is_some(),
+            text: event.text.is_some(),
+            content_index: event.content_index.is_some(),
+            response: event.response.is_some(),
+        },
+    )
+    .map_err(|error| ResponsesEventError::Api(ApiError::Stream(error.to_string())))?;
+    match action {
+        EventAction::NoEvent => {}
+        EventAction::OutputItemDone => {
             if let Some(item_val) = event.item {
                 if let Ok(item) = serde_json::from_value::<ResponseItem>(item_val) {
                     return Ok(Some(ResponseEvent::OutputItemDone(item)));
@@ -366,15 +386,18 @@ fn process_responses_event_with_diagnostics(
                 debug!("failed to parse ResponseItem from output_item.done");
             }
         }
-        "response.output_text.delta" => {
+        EventAction::OutputTextDelta => {
             if let Some(delta) = event.delta {
                 return Ok(Some(ResponseEvent::OutputTextDelta(delta)));
             }
         }
-        "response.custom_tool_call_input.delta" => {
-            if let (Some(delta), Some(item_id)) =
-                (event.delta, event.item_id.clone().or(event.call_id.clone()))
-            {
+        EventAction::ToolCallInputDeltaItemId | EventAction::ToolCallInputDeltaCallId => {
+            let item_id = if action == EventAction::ToolCallInputDeltaItemId {
+                event.item_id
+            } else {
+                event.call_id.clone()
+            };
+            if let (Some(delta), Some(item_id)) = (event.delta, item_id) {
                 return Ok(Some(ResponseEvent::ToolCallInputDelta {
                     item_id,
                     call_id: event.call_id,
@@ -382,7 +405,7 @@ fn process_responses_event_with_diagnostics(
                 }));
             }
         }
-        "response.reasoning_summary_text.delta" => {
+        EventAction::ReasoningSummaryDelta => {
             if let (Some(delta), Some(summary_index)) = (event.delta, event.summary_index) {
                 return Ok(Some(ResponseEvent::ReasoningSummaryDelta {
                     delta,
@@ -390,7 +413,7 @@ fn process_responses_event_with_diagnostics(
                 }));
             }
         }
-        "response.reasoning_summary_text.done" => {
+        EventAction::ReasoningSummaryDone => {
             if let (Some(item_id), Some(text), Some(summary_index)) =
                 (event.item_id, event.text, event.summary_index)
             {
@@ -401,7 +424,7 @@ fn process_responses_event_with_diagnostics(
                 }));
             }
         }
-        "response.reasoning_text.delta" => {
+        EventAction::ReasoningContentDelta => {
             if let (Some(delta), Some(content_index)) = (event.delta, event.content_index) {
                 return Ok(Some(ResponseEvent::ReasoningContentDelta {
                     delta,
@@ -409,31 +432,34 @@ fn process_responses_event_with_diagnostics(
                 }));
             }
         }
-        "response.created" => {
+        EventAction::Created => {
             if event.response.is_some() {
                 return Ok(Some(ResponseEvent::Created {}));
             }
         }
-        "response.failed" => {
+        EventAction::FailedResponse | EventAction::FailedMissingResponse => {
             if let Some(resp_val) = event.response {
                 let mut response_error = ApiError::Stream("response.failed event received".into());
                 if let Some(error) = resp_val.get("error")
                     && let Ok(error) = serde_json::from_value::<Error>(error.clone())
                 {
-                    if is_context_window_error(&error) {
-                        response_error = ApiError::ContextWindowExceeded;
-                    } else if is_quota_exceeded_error(&error) {
-                        response_error = ApiError::QuotaExceeded;
-                    } else if is_usage_not_included(&error) {
-                        response_error = ApiError::UsageNotIncluded;
-                    } else if is_cyber_policy_error(&error) {
+                    let error_action = responses_dispatch::error_action(error.code.as_deref())
+                        .map_err(|error| {
+                            ResponsesEventError::Api(ApiError::Stream(error.to_string()))
+                        })?;
+                    response_error = match error_action {
+                    ErrorAction::ContextWindowExceeded => ApiError::ContextWindowExceeded,
+                    ErrorAction::QuotaExceeded => ApiError::QuotaExceeded,
+                    ErrorAction::UsageNotIncluded => ApiError::UsageNotIncluded,
+                    ErrorAction::CyberPolicy => {
                         let message = if redact_provider_diagnostics {
                             "provider request rejected by cyber policy".to_string()
                         } else {
                             cyber_policy_message(error.message)
                         };
-                        response_error = ApiError::CyberPolicy { message };
-                    } else if error.code.as_deref() == Some("misalignment_policy_violation") {
+                        ApiError::CyberPolicy { message }
+                    }
+                    ErrorAction::MisalignmentPolicyViolation => {
                         let message = error
                             .message
                             .filter(|message| !message.trim().is_empty())
@@ -441,9 +467,9 @@ fn process_responses_event_with_diagnostics(
                                 "This request was blocked due to a misalignment policy violation."
                                     .to_string()
                             });
-                        response_error = ApiError::MisalignmentPolicyViolation { message };
-                    } else if matches!(error.code.as_deref(), Some("invalid_prompt" | "bio_policy"))
-                    {
+                        ApiError::MisalignmentPolicyViolation { message }
+                    }
+                    ErrorAction::InvalidRequest => {
                         let message = if redact_provider_diagnostics {
                             "provider rejected the request".to_string()
                         } else {
@@ -451,18 +477,23 @@ fn process_responses_event_with_diagnostics(
                                 .message
                                 .unwrap_or_else(|| "Invalid request.".to_string())
                         };
-                        response_error = ApiError::InvalidRequest { message };
-                    } else if is_server_overloaded_error(&error) {
-                        response_error = ApiError::ServerOverloaded;
-                    } else {
-                        let delay = try_parse_retry_after(&error);
+                        ApiError::InvalidRequest { message }
+                    }
+                    ErrorAction::ServerOverloaded => ApiError::ServerOverloaded,
+                    ErrorAction::RateLimited | ErrorAction::Retryable => {
+                        let delay = if error_action == ErrorAction::RateLimited {
+                            parse_retry_after_message(error.message.as_deref())
+                        } else {
+                            None
+                        };
                         let message = if redact_provider_diagnostics {
                             "provider response failed".to_string()
                         } else {
                             error.message.unwrap_or_default()
                         };
-                        response_error = ApiError::Retryable { message, delay };
+                        ApiError::Retryable { message, delay }
                     }
+                    };
                 }
                 return Err(ResponsesEventError::Api(response_error));
             }
@@ -471,7 +502,7 @@ fn process_responses_event_with_diagnostics(
                 "response.failed event received".into(),
             )));
         }
-        "response.incomplete" => {
+        EventAction::Incomplete => {
             let reason = event.response.as_ref().and_then(|response| {
                 response
                     .get("incomplete_details")
@@ -486,7 +517,7 @@ fn process_responses_event_with_diagnostics(
             };
             return Err(ResponsesEventError::Api(ApiError::Stream(message)));
         }
-        "response.completed" => {
+        EventAction::Completed => {
             if let Some(resp_val) = event.response {
                 match serde_json::from_value::<ResponseCompleted>(resp_val) {
                     Ok(resp) => {
@@ -508,7 +539,7 @@ fn process_responses_event_with_diagnostics(
                 }
             }
         }
-        "response.output_item.added" => {
+        EventAction::OutputItemAdded => {
             if let Some(item_val) = event.item {
                 if let Ok(item) = serde_json::from_value::<ResponseItem>(item_val) {
                     return Ok(Some(ResponseEvent::OutputItemAdded(item)));
@@ -516,38 +547,28 @@ fn process_responses_event_with_diagnostics(
                 debug!("failed to parse ResponseItem from output_item.added");
             }
         }
-        "response.reasoning_summary_part.added" => {
+        EventAction::ReasoningSummaryPartAdded => {
             if let Some(summary_index) = event.summary_index {
                 return Ok(Some(ResponseEvent::ReasoningSummaryPartAdded {
                     summary_index,
                 }));
             }
         }
-        "codex.response.metadata"
-        | "response.content_part.added"
-        | "response.content_part.done"
-        | "response.custom_tool_call_input.done"
-        | "response.function_call_arguments.delta"
-        | "response.function_call_arguments.done"
-        | "response.in_progress"
-        | "response.metadata"
-        | "response.output_text.done"
-        | "response.reasoning_summary_part.done"
-        | "responsesapi.websocket_timing" => {
+        EventAction::IgnoredEvent => {
             if redact_provider_diagnostics {
                 trace!("unhandled redacted responses event");
             } else {
                 trace!("unhandled responses event: {}", event.kind);
             }
         }
-        kind if kind.ends_with(".delta") => {
+        EventAction::UnknownDelta => {
             if redact_provider_diagnostics {
                 trace!("unhandled redacted responses delta event");
             } else {
-                trace!("unhandled responses event: {kind}");
+                trace!("unhandled responses event: {}", event.kind);
             }
         }
-        _ => {
+        EventAction::UnknownEvent => {
             if redact_provider_diagnostics {
                 debug!("unhandled redacted responses event");
             } else {
@@ -708,13 +729,17 @@ async fn process_sse_with_treatment(
     }
 }
 
+#[cfg(test)]
 fn try_parse_retry_after(err: &Error) -> Option<Duration> {
-    if err.code.as_deref() != Some("rate_limit_exceeded") {
+    if responses_dispatch::error_action(err.code.as_deref()).ok()? != ErrorAction::RateLimited {
         return None;
     }
+    parse_retry_after_message(err.message.as_deref())
+}
 
+fn parse_retry_after_message(message: Option<&str>) -> Option<Duration> {
     let re = rate_limit_regex();
-    if let Some(message) = &err.message
+    if let Some(message) = message
         && let Some(captures) = re.captures(message)
     {
         let seconds = captures.get(1);
@@ -725,34 +750,13 @@ fn try_parse_retry_after(err: &Error) -> Option<Duration> {
             let unit = unit.as_str().to_ascii_lowercase();
 
             if unit == "s" || unit.starts_with("second") {
-                return Some(Duration::from_secs_f64(value));
+                return Duration::try_from_secs_f64(value).ok();
             } else if unit == "ms" {
                 return Some(Duration::from_millis(value as u64));
             }
         }
     }
     None
-}
-
-fn is_context_window_error(error: &Error) -> bool {
-    error.code.as_deref() == Some("context_length_exceeded")
-}
-
-fn is_quota_exceeded_error(error: &Error) -> bool {
-    error.code.as_deref() == Some("insufficient_quota")
-}
-
-fn is_usage_not_included(error: &Error) -> bool {
-    error.code.as_deref() == Some("usage_not_included")
-}
-
-fn is_cyber_policy_error(error: &Error) -> bool {
-    error.code.as_deref() == Some("cyber_policy")
-}
-
-fn is_server_overloaded_error(error: &Error) -> bool {
-    error.code.as_deref() == Some("server_is_overloaded")
-        || error.code.as_deref() == Some("slow_down")
 }
 
 fn cyber_policy_fallback_message() -> String {
