@@ -15,7 +15,7 @@ from .retention_next_use import qualify_next_use
 from .software_retention import BoundSoftwareBank, CONTEXTS, admit_training_pair
 from .software_retention import canonical, load_software_panel, unique_object
 from .software_retention_metrics import observe, retrieval_controls, seal_output
-from .software_retention_metrics import source_manifest, write_json
+from .software_retention_metrics import source_manifest, verify_reused_ridge, write_json
 from .software_training import (
     checkpoint_training,
     fit_stable_budget,
@@ -32,6 +32,7 @@ ARMS = (
     "ordinary_selector",
     "monolith",
 )
+ARMS_V3 = ARMS[:2] + ("shared_readout",) + ARMS[2:]
 
 
 def initial_model(width, identity, arm, seed):
@@ -45,10 +46,10 @@ def initial_model(width, identity, arm, seed):
 
 def fit_proposal(model, training, schedule, geometry, allowance, protocol):
     budget = MacBudget(allowance)
-    if protocol["schema"] == "hepta.software-retention-development-protocol.v2":
+    if protocol["schema"] in ("hepta.software-retention-development-protocol.v2", "hepta.software-retention-development-protocol.v3"):
         from .software_joint_training import fit_joint_budget
 
-        return fit_joint_budget(
+        fitted, receipt = fit_joint_budget(
             model,
             training,
             schedule,
@@ -59,6 +60,24 @@ def fit_proposal(model, training, schedule, geometry, allowance, protocol):
             max_updates=protocol["max_accepted_updates_per_proposal"],
             retention_tolerance=protocol["joint_train_retention_tolerance"],
         )
+        if geometry == "frozen_readout":
+            current = model.tasks[-1]
+            equal = len(model.bank.groups) == len(fitted.bank.groups) and all(
+                np.array_equal(before.first, after.first)
+                for before, after in zip(model.bank.groups, fitted.bank.groups)
+            )
+            for task in model.tasks:
+                if task == current:
+                    continue
+                before, after = model.head(task), fitted.head(task)
+                equal = equal and all(np.array_equal(getattr(before, name), getattr(after, name)) for name in ("first", "second", "bias"))
+                a = model.bank.groups[model.bank._group(task)]
+                b = fitted.bank.groups[fitted.bank._group(task)]
+                equal = equal and a.steps[a.config["task_ids"].index(task)] == b.steps[b.config["task_ids"].index(task)]
+            if not equal:
+                raise RuntimeError("readout-only proposal changed a basis or old head")
+            receipt["readout_basis_and_old_heads_equal"] = True
+        return fitted, receipt
     state = optimizer_state(
         schedule,
         rate=protocol["initial_learning_rate"],
@@ -99,16 +118,13 @@ def phase(model, arm, current, training, development, protocol, directory, plan,
         split = model.split(current)
         if split is None or split.parameters > cap:
             raise ValueError("bounded current-context split proposal unavailable")
-        selection_reserve = 3 * sum(len(x) * max_cost for x, y in development.values())
-        allowance = (budget.limit - report_reserve - selection_reserve) // 2
-        for name, proposal, geometry in (
-            ("continue_shared_current_context", model, "factor"),
-            (
-                "split_current_context_then_private_function_update",
-                split,
-                "function_space_private",
-            ),
-        ):
+        specifications = [("continue_shared_current_context", model, "factor")]
+        if protocol["schema"] == "hepta.software-retention-development-protocol.v3":
+            specifications.append(("frozen_shared_basis_new_readout", model, "frozen_readout"))
+        specifications.append(("split_current_context_then_private_function_update", split, "function_space_private"))
+        selection_reserve = (len(specifications) + 1) * sum(len(x) * max_cost for x, y in development.values())
+        allowance = (budget.limit - report_reserve - selection_reserve) // len(specifications)
+        for name, proposal, geometry in specifications:
             fitted, receipt = fit_proposal(
                 proposal, training, [current], geometry, allowance, protocol
             )
@@ -148,6 +164,8 @@ def phase(model, arm, current, training, development, protocol, directory, plan,
             and arm in ("shared_continue", "shared_replay")
             else "function_space_private"
         )
+        if arm == "shared_readout" and index > 1:
+            geometry = "frozen_readout"
         schedule = admitted if arm == "shared_replay" else [current]
         selected, receipt = fit_proposal(
             model, training, schedule, geometry, budget.limit - report_reserve, protocol
@@ -282,13 +300,15 @@ def run_arm(arm, training, development, identity, width, protocol, root, plan):
 def run(train_path, development_path, protocol_path, output):
     raw = Path(protocol_path).read_bytes()
     protocol = json.loads(raw, object_pairs_hook=unique_object)
+    arm_names = ARMS_V3 if protocol["schema"] == "hepta.software-retention-development-protocol.v3" else ARMS
     if (
         protocol["schema"]
         not in (
             "hepta.software-retention-development-protocol.v1",
             "hepta.software-retention-development-protocol.v2",
+            "hepta.software-retention-development-protocol.v3",
         )
-        or tuple(protocol["arms"]) != ARMS
+        or tuple(protocol["arms"]) != arm_names
         or tuple(protocol["contexts"]) != CONTEXTS
     ):
         raise ValueError("frozen software development protocol required")
@@ -317,6 +337,8 @@ def run(train_path, development_path, protocol_path, output):
     )
     write_json(root / "INPUTS.json", inputs)
     write_json(root / "SOURCE.json", source)
+    retained_ridge = verify_reused_ridge(protocol.get("ridge_reference_reuse"), inputs)
+    write_json(root / "RETAINED_REFERENCE.json", retained_ridge)
     plan = hashlib.sha256(
         canonical(dict(protocol=protocol, inputs=inputs, source=source))
     ).hexdigest()
@@ -335,11 +357,11 @@ def run(train_path, development_path, protocol_path, output):
             root / arm,
             plan,
         )
-        for arm in ARMS
+        for arm in arm_names
     ]
     adaptive, ordinary = (
-        arms[ARMS.index("adaptive")],
-        arms[ARMS.index("ordinary_selector")],
+        arms[arm_names.index("adaptive")],
+        arms[arm_names.index("ordinary_selector")],
     )
     equality = {
         key: adaptive[key] == ordinary[key]
@@ -368,6 +390,7 @@ def run(train_path, development_path, protocol_path, output):
         protocol_schema=protocol["schema"],
         arms=arms,
         ordinary_dual_ridge=ridge,
+        retained_ordinary_ridge_reference=retained_ridge,
         ordinary_selector_exact_reexecution=equality,
         confirmation_opened=False,
         efficacy_accepted=False,

@@ -155,5 +155,31 @@ class RealSoftwareRunnerTests(unittest.TestCase):
             )
 
 
+    def test_readout_reuse_and_three_way_ordinary_selection(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fixtures(root)
+            original = Path(__file__).parents[1] / "qualification/cell-retention-closure-20261207/SOFTWARE_DEVELOPMENT_PROTOCOL_v3.json"
+            protocol = json.loads(original.read_text())
+            protocol.update(purpose="Synthetic contract fixture only", source_archive_sha256="1" * 64,
+                            common_phase_dense_mac_limit=1000000, max_accepted_updates_per_proposal=8,
+                            ridge_reference_reuse=None)
+            (root / "protocol.json").write_text(json.dumps(protocol))
+            result = run(root / "train.jsonl", root / "development.jsonl", root / "protocol.json", root / "out")
+            self.assertTrue(all(result["ordinary_selector_exact_reexecution"].values()))
+            arms = {row["arm"]: row for row in result["arms"]}
+            reused = arms["shared_readout"]
+            self.assertEqual(reused["parameters"], 4 + 2 * 3)
+            self.assertEqual(reused["forgetting"], {t: 0.0 for t in ("numeric", "sequence", "text")})
+            self.assertTrue(reused["next_use"]["fresh_predictions_equal"])
+            for index in (2, 3):
+                record = json.loads((root / "out/shared_readout" / f"phase-{index}/PHASE.json").read_text())
+                self.assertTrue(record["proposals"]["fit"]["readout_basis_and_old_heads_equal"])
+                selected = json.loads((root / "out/adaptive" / f"phase-{index}/PHASE.json").read_text())
+                self.assertEqual(len(selected["proposals"]), 3)
+                self.assertTrue(selected["proposals"]["frozen_shared_basis_new_readout"]["readout_basis_and_old_heads_equal"])
+                self.assertLessEqual(selected["dense_mac"], selected["dense_mac_limit"])
+
+
 if __name__ == "__main__":
     unittest.main()

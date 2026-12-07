@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.software-retention-runner-gate.v3",
+  "protocol_frozen_commit": "a0ea7a8c5",
+  "gates": [
+    {
+      "command": "python -B -m unittest test_hepta_readout_reuse test_hepta_function_geometry test_hepta_joint_training test_hepta_software_training -v",
+      "ran": 10,
+      "passed": 10,
+      "seconds": 0.486
+    },
+    {
+      "command": "python -B -m unittest test_hepta_software_retention_run -v",
+      "ran": 4,
+      "passed": 4,
+      "seconds": 5.456
+    }
+  ],
+  "data": "Explicit synthetic contract fixtures; not foundation-model or software efficacy evidence",
+  "new_checks": [
+    "Readout gradient agrees with central finite differences",
+    "Shared first factor and every old coefficient, bias and step counter retain exact bytes",
+    "Projected trace gives no-retry descent in the declared fixture",
+    "Readout optimizer plus model cold resume matches uninterrupted parameters/state/total MAC",
+    "Full seven-arm pipeline gives adaptive and ordinary selectors exactly the same three alternatives and costs",
+    "Fixed shared reuse restores actual fresh predictions with zero old-function change"
+  ],
+  "test_order": "All gates before final formatter; no tests rerun afterward"
+}
