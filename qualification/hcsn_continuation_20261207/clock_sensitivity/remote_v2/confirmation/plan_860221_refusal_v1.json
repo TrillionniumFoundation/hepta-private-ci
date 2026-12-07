@@ -1,0 +1,29 @@
+{
+  "seed": 860221,
+  "phase": "plan",
+  "command": [
+    "/home/qian-qi/.local/bin/hepta-compute",
+    "plan",
+    "--request-id",
+    "hepta-cells-ca1a-clock-v2-confirm-860221",
+    "--source",
+    "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/confirmation_sources/clock_v2_confirm_860221.py",
+    "--provider",
+    "kaggle",
+    "--account",
+    "qiqian",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "1800",
+    "--artifact",
+    "result.json",
+    "--artifact",
+    "evidence.tar.gz"
+  ],
+  "exit_code": 2,
+  "started_unix": 1796651139.8364704,
+  "ended_unix": 1796651139.9405155,
+  "stdout": "{\"error\":{\"code\":\"NO_READY_ACCOUNT\",\"details\":{\"evaluation\":{\"automatic_account_rotation\":false,\"candidates\":[{\"account\":\"qiqian\",\"authenticated\":false,\"blockers\":[\"ACCOUNT_OR_REQUEST_BUSY\"],\"completed_at\":\"2026-12-07T13:45:39.925703+00:00\",\"observed_at\":\"2026-12-07T13:45:39.925359+00:00\",\"provider\":\"kaggle\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}}],\"elapsed_seconds\":0.001,\"observed_at\":\"2026-12-07T13:45:39.925838+00:00\",\"quota_is_allocation_guarantee\":false,\"schema\":\"hepta-compute-evaluation-v1\"}}},\"ok\":false}\n",
+  "stderr": ""
+}

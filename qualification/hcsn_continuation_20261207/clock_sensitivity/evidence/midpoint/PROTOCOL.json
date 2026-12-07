@@ -1,0 +1,46 @@
+{
+  "purpose": "development mechanism check, not new holdout qualification",
+  "source_sha256": {
+    "compare_midpoint.py": "390ea3295b29e542f965ed5dfd332dd8952f9f2787433c029418be3e6f23195b",
+    "midpoint.py": "fe404f8c8c24ef901e16b05ee9b7da88c6760e8bf847c1ea7b7baffff28b67e9",
+    "probe_mesh.py": "7c3c692bdb19739bedfc1f71193501f95140cc0069b7c0c5f388b61e9872c198"
+  },
+  "population_sha256": "fba474fa05900ebcc748209feff4ed70d1f5f086e201e0af646dc5a1fc9d62fd",
+  "tables_sha256": "a02aee9e586168de9303ad0a0116d9af3f8be029542713f5676942c36d317820",
+  "arms": [
+    "hcsn",
+    "financial_polynomial",
+    "generic_financial",
+    "generic_polynomial",
+    "affine_financial",
+    "affine_polynomial",
+    "quadratic_financial",
+    "quadratic_polynomial",
+    "tanh"
+  ],
+  "model_seeds": [
+    860201,
+    860239
+  ],
+  "indices": [
+    0,
+    17,
+    511
+  ],
+  "meshes": [
+    0.025,
+    0.0125,
+    0.00625,
+    0.003125
+  ],
+  "numeric_profiles": [
+    "original_integrator_fp64",
+    "symmetric_midpoint_fp64"
+  ],
+  "head": "frozen original ridge, FP64 accumulation, no refit or selection",
+  "equal_input_duration_and_parameters": true,
+  "equal_compute_claimed": false,
+  "timing_reported": true,
+  "packet_adapter": false,
+  "continuous_model_convergence_claimed": false
+}
