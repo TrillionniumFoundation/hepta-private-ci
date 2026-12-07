@@ -257,11 +257,12 @@ impl HostCurrentCutMemoryV1 {
         let value = frontier.load(&authority.scope().cut_owner_id)?;
         value.require_binding(&authority)?;
         let anchor = value.anchor()?;
+        let verifier: &dyn codex_hepta_memory::ProductionAuthorityVerifier = authority.as_ref();
         let store = CognitiveStore::open_with_recovery(
             layout,
             CognitiveRecoveryRequirement::ExactCurrentCut(anchor),
             authority.production_authority(),
-            authority.as_ref(),
+            verifier,
         )
         .await?;
         let admitted = (|| {
