@@ -150,9 +150,12 @@ pub async fn run(
     }
     if let Some(owner) = cell_learning_observation_owner {
         owner.require_identity(&identity)?;
-        state.cell_learning_observation_owner.set(owner).map_err(|_| {
-            AgentdError::Invalid("cell learning observation owner already attached".into())
-        })?;
+        state
+            .cell_learning_observation_owner
+            .set(owner)
+            .map_err(|_| {
+                AgentdError::Invalid("cell learning observation owner already attached".into())
+            })?;
     }
     if let Some(current) = retrieval_context {
         state

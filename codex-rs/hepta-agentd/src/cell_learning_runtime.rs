@@ -127,11 +127,19 @@ impl AgentdCellLearningObservationOwnerV1 {
         mut self,
         uses: BTreeMap<StableId, CellLearningSampleUseV1>,
     ) -> Result<Self, AgentdError> {
-        if self.state.lock().map_err(|_| invalid("owner poisoned"))?.started
+        if self
+            .state
+            .lock()
+            .map_err(|_| invalid("owner poisoned"))?
+            .started
             || !self.sample_uses.is_empty()
             || !(2..=256).contains(&uses.len())
-            || !uses.values().any(|usage| *usage == CellLearningSampleUseV1::Training)
-            || !uses.values().any(|usage| *usage == CellLearningSampleUseV1::Retention)
+            || !uses
+                .values()
+                .any(|usage| *usage == CellLearningSampleUseV1::Training)
+            || !uses
+                .values()
+                .any(|usage| *usage == CellLearningSampleUseV1::Retention)
         {
             return Err(invalid("preassigned training/retention plan"));
         }
@@ -157,7 +165,11 @@ impl AgentdCellLearningObservationOwnerV1 {
     }
 
     pub fn capacity_refusals(&self) -> Result<u64, AgentdError> {
-        Ok(self.state.lock().map_err(|_| invalid("owner poisoned"))?.capacity_refusals)
+        Ok(self
+            .state
+            .lock()
+            .map_err(|_| invalid("owner poisoned"))?
+            .capacity_refusals)
     }
 
     pub fn take(
@@ -167,7 +179,8 @@ impl AgentdCellLearningObservationOwnerV1 {
         let mut state = self.state.lock().map_err(|_| invalid("owner poisoned"))?;
         let value = state.rows.remove(run_id);
         if let Some(value) = &value {
-            state.input_bytes -= value.input.request_bytes().len() + value.input.run_context_bytes().len();
+            state.input_bytes -=
+                value.input.request_bytes().len() + value.input.run_context_bytes().len();
         }
         Ok(value)
     }
@@ -182,7 +195,9 @@ impl AgentdCellLearningObservationOwnerV1 {
         policy: &AgentdIntuitionDecisionReceiptV2,
     ) -> Result<(), AgentdError> {
         self.require_identity(identity)?;
-        input.require_owner_run(identity, run_id).map_err(|_| invalid("original owner or run"))?;
+        input
+            .require_owner_run(identity, run_id)
+            .map_err(|_| invalid("original owner or run"))?;
         let request = descriptive_calibrated_request_from_bytes_v1(input.request_bytes())
             .map_err(|_| invalid("original request"))?;
         if request.decision_id != policy.decision.decision.decision_id
@@ -199,7 +214,10 @@ impl AgentdCellLearningObservationOwnerV1 {
                 if policy.learning.is_none()
                     || policy.production_record_id.as_ref().map(StableId::as_str)
                         != Some(input.expected_decision_record_id())
-                    || !request.candidates.iter().any(|candidate| &candidate.candidate_id == selected)
+                    || !request
+                        .candidates
+                        .iter()
+                        .any(|candidate| &candidate.candidate_id == selected)
                 {
                     return Err(invalid("selected policy acknowledgement"));
                 }
@@ -219,24 +237,38 @@ impl AgentdCellLearningObservationOwnerV1 {
         let mut state = self.state.lock().map_err(|_| invalid("owner poisoned"))?;
         state.started = true;
         if let Some(previous) = state.rows.get(run_id) {
-            return if previous.input == input && previous.policy == *policy && previous.digest == digest {
+            return if previous.input == input
+                && previous.policy == *policy
+                && previous.digest == digest
+            {
                 Ok(())
             } else {
                 Err(invalid("changed observation"))
             };
         }
-        let total = state.input_bytes.checked_add(input.request_bytes().len())
+        let total = state
+            .input_bytes
+            .checked_add(input.request_bytes().len())
             .and_then(|value| value.checked_add(input.run_context_bytes().len()))
             .ok_or_else(|| invalid("capacity"))?;
-        if state.rows.len() >= self.capacity.maximum_records || total > self.capacity.maximum_input_bytes {
+        if state.rows.len() >= self.capacity.maximum_records
+            || total > self.capacity.maximum_input_bytes
+        {
             state.capacity_refusals = state.capacity_refusals.saturating_add(1);
             return Ok(());
         }
-        state.rows.insert(run_id.clone(), AgentdCellLearningObservationV1 {
-            owner: self.owner.clone(), sample_use: self.sample_uses.get(run_id).copied(),
-            plan_digest: self.plan_digest,
-            run_id: run_id.clone(), input, policy: policy.clone(), digest,
-        });
+        state.rows.insert(
+            run_id.clone(),
+            AgentdCellLearningObservationV1 {
+                owner: self.owner.clone(),
+                sample_use: self.sample_uses.get(run_id).copied(),
+                plan_digest: self.plan_digest,
+                run_id: run_id.clone(),
+                input,
+                policy: policy.clone(),
+                digest,
+            },
+        );
         state.input_bytes = total;
         Ok(())
     }

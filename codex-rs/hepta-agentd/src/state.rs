@@ -737,64 +737,68 @@ impl AgentdState {
                 owner.observe(
                     &self.identity,
                     &record.snapshot.run_id,
-                    observed_input.ok_or_else(|| AgentdError::Invalid("cell learning original input missing".into()))?,
-                    authenticated_intuition.as_ref().ok_or_else(|| AgentdError::Invalid("cell learning authenticated policy missing".into()))?,
+                    observed_input.ok_or_else(|| {
+                        AgentdError::Invalid("cell learning original input missing".into())
+                    })?,
+                    authenticated_intuition.as_ref().ok_or_else(|| {
+                        AgentdError::Invalid("cell learning authenticated policy missing".into())
+                    })?,
                 )?;
             }
             match outcome {
-            crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
-                let first_now = self.require_current_run_start(record)?;
-                let second_now = self.require_current_run_start(record)?;
-                let now_ms = first_now.max(second_now);
-                let snapshot = prepared.run_snapshot();
-                let attachment = prepared.context_attachment();
-                let mut runs = self.runs.lock().map_err(poisoned_state)?;
-                let admitted = runs
-                    .start_run(
-                        now_ms,
-                        crate::RunSnapshot {
-                            run_id: snapshot.run_id,
-                            request_digest: snapshot.request_digest,
-                            objective_digest: snapshot.objective_digest,
-                            body_digest: snapshot.body_digest,
-                            artifact_set_digest: snapshot.artifact_set_digest,
-                            authority_epoch: snapshot.authority_epoch,
-                            generation: snapshot.generation,
-                            fence_digest: snapshot.fence_digest,
-                            deadline_ms: snapshot.deadline_ms,
-                        },
-                    )
-                    .map_err(run_error)?;
-                let run_receipt = runs
-                    .attach_context(
-                        now_ms,
-                        admitted.revision,
-                        crate::ContextAttachment {
-                            run_id: attachment.run_id,
-                            request_digest: attachment.request_digest,
-                            objective_digest: attachment.objective_digest,
-                            body_digest: attachment.body_digest,
-                            artifact_set_digest: attachment.artifact_set_digest,
-                            authority_epoch: attachment.authority_epoch,
-                            generation: attachment.generation,
-                            fence_digest: attachment.fence_digest,
-                            deadline_ms: attachment.deadline_ms,
-                            context_digest: attachment.context_digest,
-                            compilation_receipt_digest: attachment.compilation_receipt_digest,
-                        },
-                    )
-                    .map_err(run_error)?;
-                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
-                    prepared,
-                    run_receipt,
-                })
-            }
-            crate::AgentdIntelligenceProductOutcomeV1::Abstained => {
-                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Abstained)
-            }
-            crate::AgentdIntelligenceProductOutcomeV1::SlowPath => {
-                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath)
-            }
+                crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
+                    let first_now = self.require_current_run_start(record)?;
+                    let second_now = self.require_current_run_start(record)?;
+                    let now_ms = first_now.max(second_now);
+                    let snapshot = prepared.run_snapshot();
+                    let attachment = prepared.context_attachment();
+                    let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                    let admitted = runs
+                        .start_run(
+                            now_ms,
+                            crate::RunSnapshot {
+                                run_id: snapshot.run_id,
+                                request_digest: snapshot.request_digest,
+                                objective_digest: snapshot.objective_digest,
+                                body_digest: snapshot.body_digest,
+                                artifact_set_digest: snapshot.artifact_set_digest,
+                                authority_epoch: snapshot.authority_epoch,
+                                generation: snapshot.generation,
+                                fence_digest: snapshot.fence_digest,
+                                deadline_ms: snapshot.deadline_ms,
+                            },
+                        )
+                        .map_err(run_error)?;
+                    let run_receipt = runs
+                        .attach_context(
+                            now_ms,
+                            admitted.revision,
+                            crate::ContextAttachment {
+                                run_id: attachment.run_id,
+                                request_digest: attachment.request_digest,
+                                objective_digest: attachment.objective_digest,
+                                body_digest: attachment.body_digest,
+                                artifact_set_digest: attachment.artifact_set_digest,
+                                authority_epoch: attachment.authority_epoch,
+                                generation: attachment.generation,
+                                fence_digest: attachment.fence_digest,
+                                deadline_ms: attachment.deadline_ms,
+                                context_digest: attachment.context_digest,
+                                compilation_receipt_digest: attachment.compilation_receipt_digest,
+                            },
+                        )
+                        .map_err(run_error)?;
+                    Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
+                        prepared,
+                        run_receipt,
+                    })
+                }
+                crate::AgentdIntelligenceProductOutcomeV1::Abstained => {
+                    Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Abstained)
+                }
+                crate::AgentdIntelligenceProductOutcomeV1::SlowPath => {
+                    Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath)
+                }
             }
         })();
         crate::intuition_policy_service::finish_canonical_admission(

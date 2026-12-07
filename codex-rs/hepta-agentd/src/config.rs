@@ -84,7 +84,8 @@ pub struct AgentdConfig {
     objective_profile_file: Option<PathBuf>,
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
     predecision_input_owner: Option<std::sync::Arc<crate::AgentdPredecisionInputOwnerV1>>,
-    cell_learning_observation_owner: Option<std::sync::Arc<crate::AgentdCellLearningObservationOwnerV1>>,
+    cell_learning_observation_owner:
+        Option<std::sync::Arc<crate::AgentdCellLearningObservationOwnerV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
@@ -654,7 +655,9 @@ impl AgentdConfig {
     ) -> Result<Self, AgentdError> {
         owner.require_identity(&self.identity)?;
         if self.cell_learning_observation_owner.is_some() {
-            return Err(AgentdError::Invalid("cell learning observation owner already configured".into()));
+            return Err(AgentdError::Invalid(
+                "cell learning observation owner already configured".into(),
+            ));
         }
         self.cell_learning_observation_owner = Some(owner);
         Ok(self)
