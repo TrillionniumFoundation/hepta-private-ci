@@ -374,3 +374,70 @@ Python预测曾出现NumPy/Accelerate matmul warning；完整stderr保留，1474
 新原生实验24/24主组通过，最差MSE4.466175100101276e-9、连接24/24正确；delay3仍6/12通过。训练closure fe555c30…、预测closure8524d8a7…、评分closure1e6a8265…均保留。本轮完整native搜索318.390秒、OS隔离预测48.619秒。每一个训练/验证候选都实际pack/auth/decode；这与旧NumPy离线搜索、目标函数、样本量和debug构建不同，不能直接称为加速或退化比较。原生证据仍在单独候选封存/发布流程中。
 
 两个实验共同支持一个有限结论：在明确的结构任务上，局部记忆、deadline相容的事件消息和训练期选边可以组合出低通信且保留任务信息的Circuit。它们不证明真实多用户自组织、任意组织结构、通用语言能力或自动融合所有teacher优势。
+
+## 12. 后续实际闭合与仍开放的全局义务（2026-12-07 01:21，美东）
+
+本节更新前面各历史时间点，不改写原始失败、原受验源码、许可窗口或样本数量。总目标尚未全闭合；没有创建小时续研任务，也没有把机器等待、下载时间或一次长实验冒充二十小时持续研究。
+
+### 12.1 原生 Circuit 完整封存与完整成本
+
+原生源、runner、资格依次发布为 [#8085](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8085)、[#8086](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8086)、[#8087](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8087)。最终远端 7877566a6a013fde8a34f8086aa2eabd2a042e64；受验 codex-rs 956c9144e989c8390a138671abc36100fbdd9fd3，格式化后 a86b58bd67e41ae60a1c85f4011ff42752915a44。349成员的完整归档为4884932字节、SHA256 b7c11f162350297ca9b0a27d5e46463a9bbb8fc43037fddb9ce125dc72a1778a，每项成员已读回核对。
+
+§11.4中的318.390秒是内部fit区间；完整六模型搜索外层为318.504725875秒，六个互不重叠实验phase外层合计378.232680124秒。不能把内外嵌套计时相加。真实搜索编码14923632包、1731141312应用字节，codec耗时298.512998697秒；1008次fit收据共2.195643812秒，其中求解器仅0.011112530秒。对这一实际工作负载，反复构建和认证消息明显比线性求解贵，只有求解器计时无法代表训练系统效率。
+
+原生6144个独立fresh episode支持24/24 normal/drop主组，delay3仍只6/12通过；平均1597.24674479应用字节，相对9280少82.7882893880%。73728行是重复使用这些episode的不同视图，不能当成73728个独立样本。所有packet都在本机内存路径实际编码/认证，尚非网卡流量或跨主机实验。
+
+### 12.2 在真实瓶颈上做等价优化
+
+[#8092](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8092)实现私有的认证 observation 缓存，[#8093](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8093)保留完整协议、证明、原版release控制及8次同一release binary的ABBA/BAAB对照。最终提交 d15fcc8df8e74ce363ef34378a3eef0b84d0b3c5；受验、实测与最终 codex-rs 同为 adefc1f9d82b446e4b77fa27bfa2916069b471d6，fix/fmt没有改变源码。
+
+该优化成立于本profile：各源信号、丢包/延迟和接收序号独立。每个episode/policy/fault仍实际执行四组canonical pair的pack/HMAC/accept，重复源跨不同profile域的值和计数另行核对；缓存只保存私有数值观察，不把旧packet重标为另一权限域。候选的模型字节、训练/计划摘要、误差、逻辑部署成本和最终选择逐字段完全相同。真实搜索的物理计数与候选部署目标的逻辑计数分开记录。
+
+| 固定旧任务 | 原版/缓存完整child CPU比 | 完整wall比 | 实际搜索应用字节下降 |
+| --- | ---: | ---: | ---: |
+| 66231 | 4.1022908177 | 4.841892631 | 80.9512439443% |
+| 66323 | 4.0500188634 | 4.005769256 | 80.9523005406% |
+
+每种模式每任务仅两次，所有首次启动均保留；首个原版有额外wall延迟，不能删成“预热”。缓存峰值内存约增加300万个macOS ru_maxrss单位。4/4 scoped tests包括756个原始transport对照与完整候选模型对照。该研究合计2017次fit：336原版release控制、337测试、1344正式对照；记录的互不重叠子进程phase共60.371991749秒，79.971905 child CPU秒。归档104成员、1126704字节、SHA256 bede7141c532bad388e45d9c4e9c39847974dc76e678345d74316f784e52a3d6。
+
+这是完整搜索的实测优化，不是BP比较，不改变推理transport，没有新增fresh样本或外部teacher调用。共享拥塞、共享replay预算或一般attention系统不满足这里的直接分解假设，不能自动复用此证明。
+
+### 12.3 原轨迹到期后的父模型权利已独立，长期来源继承仍有缺口
+
+Stage6 [#8082–#8084](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8084)把独立ParentUse绑定到实际原publication/source origin、successor work与CURRENT；在保留对象切片中观察原Replay/Memory实际到期后发行新用途，并分别验证干净谱系上的source policy撤销与Artifact祖先撤回。根审追加提交4f315eb303fc069c6994d2cafc98595509468498保留原受验身份。
+
+Stage7 [#8089–#8091](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8091)进一步完成全进程冷恢复。远端最新根审提交200d8bae3eb19bdf0b2eb85fa1ba2c10d9e47cc1；受验codex-rs 2c6d68ebe0a4077d235b46bacbb1c9595fd45dac。Nextest b417be5a-603f-4dca-bc66-9f7cfd8459b9，1/1通过、53.582秒；整个just命令72.418532417秒。6个合成native observation、1次fit、2次publication，不是真实用户数据。
+
+原30秒Memory/Replay自然到期，训练和发行进程均退出，4个新CLI只依赖原strict journal、真实ACK、原owner/floor和当前单独ParentUse恢复gen2；一次移走writer私钥仍成功。错误work/CURRENT、伪origin重算hash、缺lease、缺ACK/floor/origin均拒绝且不自动补建。最终真正祖先撤回独立阻断此前可用谱系。原journal/witness与发行后的source registry在冷读期间逐字节不变。Stage7的新ParentUse在旧许可到期前发行，不能把Stage6的另一发行时序混进来；Stage7有0次到期后新fit。
+
+继承的原just bazel-lock-update已实际exit0，128928837541 ns，Invocation52e39398-25df-4af6-965c-61768693dd71；原MODULE、lock和Cargo输入不变，依赖版本警告保留。171128113-byte原LLVM包经标准Range补全、原hash校验、普通Bazel cache fetch后执行原recipe。此项只关闭lock-update门禁，不是Bazel全构建/全测试。
+
+Stage8另有真实新进展：执行代理报告原Replay到期后Prepare→实际preview.digest→新ModelUpdate→gen3的1/1集成及7项Memory回归已通过，受验code766fe23d4fe9ffb45f03ce34f2df231cc5bf8e29。它在独立封存/根审中，不能提前混成Stage7资格。实际新fit/发布期间共同检查A的ParentUse与B的新Replay。
+
+更深的缺口已经定位：现有origin如果只从本轮B Replay生成，会遗漏继承的A source-policy义务。Artifact祖先不是A当前权限的替代物。下一层必须把完整多来源provenance绑定到真实strict completion/publication，后代每次使用重新进入各原owner/domain的当前用途。新的120秒用途不延长原Artifact祖先manifest、writer、Memory恢复owner或host clock的有效期；小时级长期owner生命周期、遗忘/合并、来源集合增长仍开放。
+
+### 12.4 消息位数已有有限证明，原生新闭环须重新算误差
+
+[#8088](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8088)最新acea280fe62b516c4f0a97c7c498d1fbf2bab174，加入根审而不改原22件blob。对原三parent、十二条四十步序列，63个消息配置的独立验证通过241920状态界、756 readout界、7680零扰动恢复。解析推导先证明线性上解，再由精确有理递推和独立增广矩阵幂得到N≥252873，因此所有整数b≥18均满足当前有限目标。18bit的最大state界9.8132312454e-5、readout界0.00970853669744。17bit充分条件有四条不通过，不能推出实际必然失败。
+
+三特征18bit的语义载荷54bit、至少7B，相比12B FP32语义少41.67%；这份证书没有实际packet header/MAC/padding/网络成本。陈旧消息用历史时刻误差与信号变化逐边约束，不能用平均age替代。多种period/age配置的界不通过，这些失败仍保留。
+
+旧eta只认证旧实际FP32路径到其精确映射的缺陷；比较的量化轨迹是精确实数反事实。新的真实原生codec需要显式有限值投影、非有限拒绝和RN32解码误差，沿新Thomas/escape/reset整步重新算eta。18bit旧界接近目标，不能因旧解析式通过便宣称新舍入闭环通过。当前新codec实现及446项回归/全解码验证属于另一个正在进行的阶段，尚不在此完整闭环资格中。无限时稳定、任意编辑后的稳定性、任务quality margin以及真实跨owner通信仍须证明。
+
+### 12.5 Chain实际执行已接上，评估与收益不能由输出字节产生
+
+[Chain #1075](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1075)把固定本机原生过程接到原target/Node/M12。实际受验1a51f678f476e42da9dfd2628f9bb45bef0d79a5与远端bb7bb98ee78b32122a15c9a4fcaa6906786041c0完整树相等；最新根审追加b1b0bf48c0b37cd2c115c8c8fadb3a444013794d。三个example 40/28/40通过且共享测试，不能求和成108个独立测试；strict Clippy实际通过。
+
+24条实际CLI、5次固定native调用，实际normal wait4 CPU85840000 ns、wall134659677 ns。Running/Computed/Complete三个真实exit77留下0/1/1次worker；cold只返历史不重派。单独回滚Node/M12后原begin控制确为New，保留target仍阻止重派。更换并重哈希ELF被拒；metadata合格但数值越界的一例执行一次后保留拒绝和成本。原Cargo硬链接部署拒绝、两轮源修正失败、SQLite只读创建sidecar导致的harness断言失败和git bundle错误全部保留。
+
+READY/nonce只有与真实未回收child的/proc镜像、固定embedded bridge、原sealed-FD执行/collector与终态一起才构成本机连接；同UID、管理员、kernel、动态库仍可信假设。公开Fresh枚举与JSON不能当后续评分能力，下一接口须接实际私有Persisted/live阶段。秒级进程CPU上限也不能冒充纳秒合同、整个后代树/重试/准备/GPU完整成本。
+
+现有签名意见、funded metadata和限定IntegerModelV2的composition都不能替代dense模型的Evaluation源owner。下一片已冻结独立Evaluation/label-owner合同，开始做原owner随机隐藏标签承诺与一次评分记录；低熵标签的裸SHA可被枚举，不能称为秘密保管。该片尚不能发独立usefulness、adoption、FinalUse或结算资格。
+
+### 12.6 权重编辑对BP的真实模型比较正在准备，尚无结果
+
+已经冻结公开Qwen/Qwen3-0.6B的精确revision c1899de289a04d12100db370d81485cdf75e47ca以及原Git/LFS身份，隔离下载safetensors/tokenizer。第一轮PyPI连接超时和原wheel超时完整保留；官方PyTorch同版本不同build的替代artifact在任何模型执行前另行冻结，不能冒称与PyPI wheel字节相同。准备成本独立记账，不当训练加速。
+
+实际config明确tie_word_embeddings=true。直接编辑共享输出tensor会改变输入表示，违反固定特征闭式更新的前提；固定头残差、内部权重编辑、BP必须分别定义并验证零编辑一致性。尚未执行语言模型fit或得出BP优势。后续必须包括teacher/学生前向、on-policy状态、目标构造、编辑求解、候选验证、推理与保留任务全成本，且先冻结训练/验证/fresh划分和接受规则。
+
+当前系统仍缺真实授权异构teacher轨迹、可扩展共享生成表示、teacher-free未见任务泛化、自适应真实网络组织、全来源长期权利、独立效用与Sybil/结算资格，以及原共识与生命周期义务。已关闭的有限数值或本机权限接口不能被累计成“所有大模型长处已经融合”或全部blocker关闭。

@@ -1,7 +1,7 @@
 {
   "schema": "hepta.decentralized-learning.audit-ledger.v1",
   "user_goal": "authorized multi-teacher trajectories -> continuous cells -> learned circuits -> independent foundation model with useful-work credit",
-  "as_of_user_timezone": "2026-12-06 23:48 America/New_York",
+  "as_of_user_timezone": "2026-12-07 01:21 America/New_York",
   "all_goal_blockers_closed": false,
   "twenty_hours_of_continuous_work_claimed": false,
   "automations_created": 0,
@@ -18,8 +18,17 @@
       "status": "qualified_bounded_scope",
       "commit": "087a70aac5b91e2ccd0b03f44f90a06ce812be06",
       "evidence": "native scoped regression 1/1; original journal/witness/Artifact owner files reopened while retaining process-local published capability; actual withdrawal",
-      "remaining": "normal review/Bazel gate and long-lived independent ParentUse; original process-local scope superseded by explicit cold CLI follow-ons",
-      "follow_on_commit": "0eeb9b34e476bca592b528e55aec21c9d3ce96e7"
+      "remaining": "Long-lived independent owner lifecycle and all-source authority lineage; original local read slice superseded by separately qualified current ParentUse/cold CLI.",
+      "follow_on_commit": "0eeb9b34e476bca592b528e55aec21c9d3ce96e7",
+      "parent_use_follow_on_prs": [
+        8082,
+        8083,
+        8084,
+        8089,
+        8090,
+        8091
+      ],
+      "bazel_lock_gate": "passed_original_recipe_in_stage7_not_full_build_or_test"
     },
     {
       "id": "dual_purpose_replay_join",
@@ -54,16 +63,17 @@
     {
       "id": "cold_published_capability_and_cli_continuation",
       "status": "qualified_actual_full_cold_native_gen3_cli",
-      "remaining": "Bazel lock gate pending; independent long-lived ParentUse/Evaluation; no source TTL or writer extension; source revoke negatives after ancestor withdrawal not isolated clean lineage",
+      "remaining": "Independent long-lived owner lifecycle and Evaluation; no old source TTL/writer extension. Stage6 isolated source-revocation controls and Stage7 expiry/cold ParentUse are separate follow-ons.",
       "semantic_boundary": "registry append does not elect a latest model or automatically revoke an older eligible candidate",
       "source_commit": "ec3f10d88175a49a188636ab96d7dfb1f99fed02",
-      "remote_commit": "90bde3c1b1813cdca4a3c552e38f3822fc8cd68d",
+      "remote_commit": "3f73b00ef23480930919292ae223028688d57ff5",
       "tested_codex_rs_tree": "05fb8d01646855b4a751bedff890356fbac1ddc3",
       "formatted_codex_rs_tree": "c4045304fa2a176625226f296f7a2b0e88e32334",
       "evidence": "1/1 actual CLI; fresh native batch/new ModelUpdate/original Artifact owner gen3; four independent cold processes including absent signing key; three attempts total36synthetic observations/6fits/8publications",
       "gen3_payload_sha256": "8b4ae8987b2a417f069656cb53db11c92d6e3c9715931bbebc4a9abd8c39fd34",
       "pouw": false,
-      "adoption": false
+      "adoption": false,
+      "bazel_lock_gate": "passed_original_recipe_in_stage7_not_full_build_or_test"
     },
     {
       "id": "native_hepta_chain_model_family",
@@ -112,16 +122,29 @@
     },
     {
       "id": "hcsn_error_contract",
-      "status": "qualified_native_whole_step_and_finite_nonlinear_closed_loop",
+      "status": "qualified_native_whole_step_finite_closed_loop_and_exact_real_message_budget",
       "commit": "df92003d9adf487552b83de5584ffbc740394641",
       "evidence": "439native tests;3840source/native bit-exact full steps;independent1470720RN32operations;finite12x40closed-loop true-real tanh/Bernoulli;independent211008Decimal exp enclosures;795parameters/2400inputs exact NPZ->RN32 anchor binding",
-      "remaining": "message quantization/age perturbations, task margins, arbitrary edited weights, infinite-horizon/training stability and continuous-PDE discretization error",
+      "remaining": "New native FP32 quantized/authenticated closed-loop eta including projection/decode; actual transport cost/latency, task margins, arbitrary edited weights, infinite-horizon/training stability and continuous-PDE error. New codec tests are not a completed closed-loop qualification.",
       "native_pr": 8077,
       "closedloop_pr": 8078,
       "native_commit": "97605d7faa9f945edb5fa809ed3662b792993662",
-      "closedloop_commit": "56615a4d798e4e5158cfc486bf852d087dae3f8a",
+      "closedloop_commit": "fd29c60b50bd730042a8ebcd3f3a63615504ad11",
       "max_tanh_state_bound": 0.000011283273844258312,
-      "max_tanh_readout_bound": 0.0012584308122987225
+      "max_tanh_readout_bound": 0.0012584308122987225,
+      "message_budget_pr": 8088,
+      "message_budget_commit": "acea280fe62b516c4f0a97c7c498d1fbf2bab174",
+      "message_budget": {
+        "profiles": 63,
+        "independent_state_bounds": 241920,
+        "independent_readout_bounds": 756,
+        "exact_no_message_perturbation_components": 7680,
+        "analytic_min_N": 252873,
+        "sufficient_integer_bits": 18,
+        "max_state_bound_at_18": 0.000098132312454,
+        "max_readout_bound_at_18": 0.00970853669744,
+        "physical_network_or_native_codec_in_this_certificate": false
+      }
     },
     {
       "id": "receiver_information_and_communication",
@@ -131,8 +154,22 @@
       "python_local_commit": "1d2f43f8598d428834796c12ad3392720138a469",
       "native_prediction_seal_commit": "5f509a7a90c4913488d4388612c47599c354112a",
       "native_grade_closure": "1e6a8265288e7252e900bfe416ef0dda3a2c7a5f4918e0e89d956b695406235b",
-      "native_remote_publication": "in_progress",
-      "pouw": false
+      "native_remote_publication": "qualified_published",
+      "pouw": false,
+      "native_prs": [
+        8085,
+        8086,
+        8087
+      ],
+      "native_commit": "7877566a6a013fde8a34f8086aa2eabd2a042e64",
+      "native_tested_codex_rs_tree": "956c9144e989c8390a138671abc36100fbdd9fd3",
+      "native_formatted_codex_rs_tree": "a86b58bd67e41ae60a1c85f4011ff42752915a44",
+      "native_mean_application_bytes": 1597.24674479,
+      "native_dense_application_bytes": 9280,
+      "native_main_search_outer_seconds": 318.504725875,
+      "native_main_codec_seconds": 298.512998697,
+      "native_main_solver_seconds": 0.01111253,
+      "native_complete_evidence_sha256": "b7c11f162350297ca9b0a27d5e46463a9bbb8fc43037fddb9ce125dc72a1778a"
     },
     {
       "id": "hia_useful_arithmetic",
@@ -154,8 +191,8 @@
     },
     {
       "id": "long_term_consolidation",
-      "status": "open_with_explicit_parent_use_contract_in_progress",
-      "remaining": "new source-owner ParentUse grant distinct from historical training/Replay/fresh ModelUpdate/Evaluation; real expiry/withdrawal tests; independent Artifact/issuer/Memory owner lifetime and lineage capacity/consolidation"
+      "status": "open_after_actual_bounded_parent_use_expiry_and_cold_recovery",
+      "remaining": "All original source-owner policy obligations must remain bound to actual descendant completion/publication. Existing single-source origin drops inherited A if built only from B. Independent Artifact/ancestor/writer/Memory recovery/host clock lifetimes, long-horizon revocation, lineage capacity, forgetting/consolidation remain open; new purpose does not renew old rights."
     },
     {
       "id": "prospective_pouw_and_sybil",
@@ -169,12 +206,23 @@
     },
     {
       "id": "chain_target_once",
-      "status": "qualified_local_durable_exact_identity",
-      "source_commit": "193664cd8c9838efbc7baae804b3eae3c25f073f",
-      "pr": 1074,
-      "evidence": "30tests;5actualcrashprocesses;Intent/NodeNew/Running/Complete ordering;worker0/0/0/1/1;NodeM12-only rollback refuses redispatch",
-      "remaining": "fixed concrete owned process join, semantic/Sybil/global/whole-host rollback and actual independent utility",
-      "pouw": false
+      "status": "qualified_actual_fixed_native_process_join_to_local_durable_fence",
+      "source_commit": "1a51f678f476e42da9dfd2628f9bb45bef0d79a5",
+      "pr": 1075,
+      "evidence": "Actual scoped40/28/40overlapping tests+strictClippy;24CLI/5real native invocations;actual process exits Running/Computed/Complete yield0/1/1workers and only cold history;NodeM12-only rollback original begin New yet retained target no redispatch;wrong rehashedELF refused;actual numerical overflow retained once.",
+      "remaining": "Semantic/Sybil/global/whole-host rollback; original Evaluation-purpose source owner, independent hidden-label owner/current permissions, private live one-grade interface, complete cost and actual utility. Public Fresh output enum is not Evaluation authority.",
+      "pouw": false,
+      "remote_tested_tree_commit": "bb7bb98ee78b32122a15c9a4fcaa6906786041c0",
+      "remote_commit": "b1b0bf48c0b37cd2c115c8c8fadb3a444013794d",
+      "root_review_sha256": "cb10b89d5e32b93576c1eb734f32bc0fea89481478370e06a5c3287414688b81",
+      "retained_failures": [
+        "initial inventory refusal",
+        "initial development-driver compile errors",
+        "large-enum strictClippy rejection",
+        "Cargo ELF hardlink refusal",
+        "SQLite read-created sidecar harness assertion",
+        "initial literal-SHA git-bundle range refusal"
+      ]
     },
     {
       "id": "chain_owned_kernel_cpu_envelope",
@@ -182,11 +230,81 @@
       "source_commit": "d08a0621a43e21827c1318187256b970b4975525",
       "pr": 1074,
       "evidence": "7Python+20native+strictClippy;13commands/5ownedinvocations;actualsamePIDshim/native;wait4CPU74929000ns;noncooperative1/2sactual-9controls;inheritedhard2request30stays2",
-      "remaining": "typed target integration; Evaluation/current source permission, independent label owner, aggregate tree/full retry/preparation cost, FinalUse/adoption/settlement",
+      "remaining": "Evaluation/current source permission, independently held labels, aggregate tree/full retry/preparation/GPU costs, actual adoption/FinalUse/settlement. Same-UID/kernel/dynamic dependencies trusted; no remote attestation.",
       "kernel_readback_is_unforgeable": false,
       "full_cost_completeness": false,
+      "pouw": false,
+      "typed_target_join_pr": 1075,
+      "typed_target_join_source": "1a51f678f476e42da9dfd2628f9bb45bef0d79a5",
+      "normal_join_wait4_cpu_ns": 85840000,
+      "normal_join_wall_ns": 134659677
+    },
+    {
+      "id": "independent_parent_use_after_old_expiry",
+      "status": "qualified_distinct_current_purpose_and_full_process_cold_recovery",
+      "prs": [
+        8082,
+        8083,
+        8084,
+        8089,
+        8090,
+        8091
+      ],
+      "stage6_commit": "4f315eb303fc069c6994d2cafc98595509468498",
+      "stage7_commit": "200d8bae3eb19bdf0b2eb85fa1ba2c10d9e47cc1",
+      "tested_codex_rs_tree": "2c6d68ebe0a4077d235b46bacbb1c9595fd45dac",
+      "formatted_codex_rs_tree": "9b61b6db475b72ace9a5e157ee1731137d5822c6",
+      "evidence": "Stage6 retained-object actual post-expiry new issuance and independently clean policy/ancestor withdrawal;Stage7 original30sMemory/Replay natural expiry,producer+issuer exited,4independent cold CLI reads incl absent writer key;6synthetic observations/1fit/2publications/0post-expiryfit;strict journal/witness/source registry unchanged.",
+      "stage7_nextest": "b417be5a-603f-4dca-bc66-9f7cfd8459b9",
+      "stage7_new_grant_issued_before_old_expiry": true,
+      "root_review_sha256": "fa1aec8a1103b5ac516514203be8d8b79de14241744d4b1ae6952db604347f07",
+      "remaining": "Fresh model update after expiry and inherited all-source authority require separately qualified follow-on;upper owner/manifest lifetimes not extended.",
       "pouw": false
+    },
+    {
+      "id": "inherited_source_authority_lineage",
+      "status": "open_with_explicit_multisource_contract_and_actual_join_in_progress",
+      "evidence": "Stage8 author reports actual1/1expiry->Prepare->exact preview->new ModelUpdate/gen3 plus7Memory regressions on code766fe23d4fe9ffb45f03ce34f2df231cc5bf8e29;source is frozen, root independent review/publication pending.",
+      "remaining": "Typed transitive provenance bound to actual strict completion/publication;all original owner/domain current grants and independent ancestor source-policy revocations at every descendant use;capacity and consolidation. Do not turn B-only origin or aggregate JSON into A authority.",
+      "all_goal_closed": false
+    },
+    {
+      "id": "native_authenticated_observation_cache_cost",
+      "status": "qualified_exact_candidate_parity_and_whole_process_cost",
+      "prs": [
+        8092,
+        8093
+      ],
+      "commit": "d15fcc8df8e74ce363ef34378a3eef0b84d0b3c5",
+      "tested_measured_final_codex_rs_tree": "adefc1f9d82b446e4b77fa27bfa2916069b471d6",
+      "evidence": "4/4scoped tests;756actual original transport comparisons;2fixed prior requests;ABBA/BAAB8actual processes1344fits with all semantic models/objectives exact;2017totalfits including unchanged releasecontrol/tests;no discardedfirstlaunch.",
+      "cpu_speed_ratios": [
+        4.1022908177,
+        4.0500188634
+      ],
+      "wall_speed_ratios": [
+        4.841892631,
+        4.005769256
+      ],
+      "actual_search_application_byte_reduction_percent": [
+        80.9512439443,
+        80.9523005406
+      ],
+      "complete_archive_sha256": "bede7141c532bad388e45d9c4e9c39847974dc76e678345d74316f784e52a3d6",
+      "remaining": "Bounded process-local authenticated-observation factorization only;original inference transport unchanged;no shared congestion/replay-budget generalization,no new fresh samples/noBP/GPU orrealnetworkcomparison.",
+      "pouw": false
+    },
+    {
+      "id": "actual_language_model_edit_vs_bp",
+      "status": "open_environment_and_exact_public_artifact_preparation",
+      "model": "Qwen/Qwen3-0.6B",
+      "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "observed_tied_input_output_embeddings": true,
+      "model_fits": 0,
+      "bp_comparison_complete": false,
+      "evidence": "Exact public safetensors/tokenizer identities frozen before execution;primary PyPI timeout retained;official hashed package-source alternative frozen before any model use.",
+      "remaining": "Ready offline environment;preregistered actual generative/agent trajectory task;fixed-head versus internal edit versus BP with zero-edit parity,on-policy states,independent heldout retention/generalization,whole teacher/feature/edit/validation/inference cost. Preparation is not evidence of a language-model speed or capability result."
     }
   ],
-  "as_of_utc": "2026-12-07T04:48:00Z"
+  "as_of_utc": "2026-12-07T06:21:00Z"
 }
