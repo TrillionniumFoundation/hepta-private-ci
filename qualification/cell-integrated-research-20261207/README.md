@@ -16,7 +16,7 @@ subtree was byte identical to `de96ea3b2bf64dee9645c7a77aa4cc86016cf1d1`,
 the runtime owner's separately tested, fixed, and formatted source. The six
 subsequent committed readiness stages through
 `16d786119ee38ea27b568be25076d8c269fe9421` were also cherry-picked in order.
-The current native subtree is byte identical to that newer source. Its owner
+At that checkpoint the native subtree was byte identical to that newer source. Its owner
 reported seven passing targeted gates followed by fix/fmt; this import does
 not claim that native model qualification passed.
 
@@ -100,6 +100,34 @@ their AST. `SOFTWARE_RUNNER_FORMAT_v3.json` additionally verifies 410 protected
 origin files remain unchanged and the native subtree still exactly matches
 the separately qualified `16d786119` source. The complete v1/v2/v3 evidence and
 all older immutable source capsules are preserved.
+
+## Registered actor and observed-credit continuation
+
+The eight committed native actor stages after `16d786119`, through
+`6b682626ba2a9e2284f5e99485eda26c2d504a50`, have now been cherry-picked in
+order. The current `hepta-agentd` subtree is byte identical to that source.
+Its owner reports 373 passing full daemon tests followed by fix/fmt. These
+stages bind the original decision and ACK to the registered-program FinalUse
+fence and actual outcome ledger, with cold recovery. Actual model/native
+qualification is still an independent unfinished gate.
+
+The root's committed masked-credit numerical source at
+`26204789c1d06231a6134e148e49bc2f9613060c` is copied exactly with a source
+manifest. The subsequent source-authenticated replay is frozen before fitting
+and retained under `qualification/cell-retention-closure-20261207/masked-credit-v1/`.
+It checks all 120 original TRAIN/DEV observations, updates from twelve selected
+TRAIN outcomes, compares independent same-mask SVD and a 24-label information
+upper bound, and performs three actual cold recoveries plus six repeated
+program executions. New encoder forwards and independent source units are zero.
+
+The policy result is negative: selected-only and ordinary SVD both increase
+DEV chosen errors from 2/12 to 4/12 despite reducing raw prediction MSE. The
+full-feedback arm has 5/12 errors. Every missing selected-only target remains
+null, with separately masked Gram and RHS. This result verifies a numerical
+credit/state boundary and exposes a selection failure; it does not qualify
+native action or a new learning paradigm. Complete original artifacts, source
+capsule, timing, ordinary equivalence and missing-policy-support bounds remain
+available in its qualification record.
 
 ## Scientific boundaries
 
