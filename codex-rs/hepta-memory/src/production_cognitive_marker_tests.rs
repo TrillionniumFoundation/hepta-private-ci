@@ -324,6 +324,14 @@ END";
         .execute(&mut *fault)
         .await
         .unwrap();
+    let restored: String = sqlx::query_scalar(
+        "SELECT sql FROM sqlite_schema
+        WHERE name = 'cognitive_atomic_semantic_commits_no_update'",
+    )
+    .fetch_one(&mut *fault)
+    .await
+    .unwrap();
+    assert_eq!(restored, trigger);
     fault.commit().await.unwrap();
     drop(capability);
     drop(writer);
