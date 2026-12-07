@@ -81,6 +81,9 @@ pub struct RegisteredSoftwareOutcomeReceiptV1 {
     pub outcome_source: SourceRevisionId,
     pub semantic_source: SourceRevisionId,
     pub relation_digest: Digest32,
+    /// Original CurrentCut index with all three source citations. A descriptive
+    /// cold routing record only, never a Replay or ModelUpdate grant.
+    pub feedback_memory: Option<codex_hepta_memory::MemoryRevisionRecord>,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -199,6 +202,7 @@ impl RegisteredSoftwareOutcomeOwnerV1 {
             semantic_source: citations[0].clone(),
             outcome_source: citations[1].clone(),
             relation_digest,
+            feedback_memory: None,
         };
         let Some(goal_error) = observation.goal_error() else {
             // The original UNKNOWN receipt remains in Memory. No binary
@@ -330,6 +334,45 @@ impl RegisteredSoftwareOutcomeOwnerV1 {
                 .into()),
             }
         }
+        let index = serde_json::to_string(&serde_json::json!({
+            "schema":"hepta.registered-program.observed-feedback-index.v1",
+            "relation_sha256": relation_digest.to_string(),
+            "decision_event_sha256": action.decision_event.to_string(),
+            "outcome_event_sha256": append.event_digest.to_string(),
+            "outcome_chain_sha256": append.chain_digest.to_string(),
+            "outcome_sequence": append.sequence.get(),
+            "semantic_source_sha256": semantic_digest.to_string(),
+            "outcome_source_sha256": observation.source_digest().to_string(),
+            "signed_source_sha256": Digest32::of_bytes(&signed_source).to_string(),
+            "authority": "descriptive-original-source-only",
+        }))?;
+        let feedback = self
+            .memory
+            .create_memory(
+                &self.access,
+                &MemoryDraft {
+                    stable_key: format!("observed-program-feedback:{relation_digest}"),
+                    revision: MemoryRevisionDraft {
+                        scope: CognitiveScope::AgentPrivate,
+                        content: index,
+                        verification: MemoryVerification::Verified,
+                        lifecycle: MemoryLifecycleState::Active,
+                        valid_from_unix_seconds: seconds,
+                        valid_to_unix_seconds: None,
+                        citations: vec![
+                            citations[0].clone(),
+                            citations[1].clone(),
+                            signed_citation,
+                        ],
+                    },
+                },
+            )
+            .await
+            .map_err(|error| RegisteredSoftwareOutcomeAcknowledgedErrorV1 {
+                append: append.clone(),
+                reason: format!("feedback index after actual Outcome: {error}"),
+            })?;
+        result.feedback_memory = Some(feedback);
         result.append = Some(append);
         Ok(result)
     }

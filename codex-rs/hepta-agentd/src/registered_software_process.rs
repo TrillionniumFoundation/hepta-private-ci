@@ -85,6 +85,40 @@ impl RegisteredSoftwareProcessV1 {
         &self.qualification
     }
 
+    /// Persist the actual CurrentCut/ledger routing receipt in this original
+    /// attempt. It cannot repeat execution or make a source eligible for fit.
+    pub(crate) fn record_feedback_route(
+        &self,
+        action: &PreparedRegisteredSoftwareActionV1,
+        receipt: &crate::RegisteredSoftwareOutcomeReceiptV1,
+    ) -> SemanticPredictionResultV1<()> {
+        let Some(memory) = &receipt.feedback_memory else {
+            return Ok(());
+        };
+        let append = receipt
+            .append
+            .as_ref()
+            .ok_or("feedback index without actual Outcome acknowledgement")?;
+        let request = public_canonical_bytes(&serde_json::to_value(action.request())?)?;
+        let directory = self
+            .config
+            .attempts_root
+            .join(Digest32::of_bytes(&request).to_string());
+        let route = serde_json::to_vec(&serde_json::json!({
+            "schema":"hepta.agentd.observed-program-feedback-route.v1",
+            "request_sha256": Digest32::of_bytes(&request).to_string(),
+            "memory_id": memory.id.memory_id.as_str(), "memory_revision": memory.id.revision,
+            "memory_content_sha256": Digest32::of_bytes(memory.content.as_bytes()).to_string(),
+            "relation_sha256": receipt.relation_digest.to_string(),
+            "outcome_event_sha256": append.event_digest.to_string(),
+            "outcome_chain_sha256": append.chain_digest.to_string(),
+            "authority":"descriptive-original-source-only",
+        }))?;
+        write_new(&directory.join("feedback-route.json"), &route)?;
+        File::open(directory)?.sync_all()?;
+        Ok(())
+    }
+
     /// No child is started by this operation. All mutable checkout bytes are
     /// copied only after their exact frozen pins have been verified.
     pub(crate) fn stage(

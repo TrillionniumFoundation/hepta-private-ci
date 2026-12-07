@@ -185,6 +185,16 @@ impl AgentdState {
             .record_actual(&action, &observation, self, record)
             .await
             .map_err(error)?;
+        host.process
+            .record_feedback_route(&action, &captured)
+            .map_err(|reason| {
+                // Actual durable Outcome remains authoritative if routing I/O fails;
+                // this error must never cause redispatch or a second observation.
+                invalid(&format!(
+                    "Outcome acknowledged {:?}; feedback route: {reason}",
+                    captured.append
+                ))
+            })?;
         tracing::info!(run_id = %record.snapshot.run_id, source_digest = %observation.source_digest(),
             outcome_operation = ?observation.operation_id(), goal_error = ?observation.goal_error(),
             outcome_append = ?captured.append,
