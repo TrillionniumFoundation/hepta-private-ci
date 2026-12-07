@@ -17,7 +17,7 @@ def _rbe_platform_repo_impl(rctx):
     if private_mode or private_image:
         # A separate, source-bound workflow qualifies this exact ARM image.
         # No AMD image is admitted before its own publication and reader gates.
-        expected = "ghcr.io/trillionniumfoundation/hepta-rbe-openssh@sha256:c33cb1ebf3c53d71ad8187ff54370ed9440be8649d17e2d91a1d6b66d6644238"
+        expected = "ghcr.io/trillionniumfoundation/hepta-rbe-openssh@sha256:3cf2beccba6cc80b1a78bd027736ee58b93e0a793d0385b68a32e38a4185ca7f"
         if private_mode != "true" or exec_arch != "arm64" or private_image != expected:
             fail("Private RBE image is outside the reviewed architecture and digest")
         image = "docker://" + private_image

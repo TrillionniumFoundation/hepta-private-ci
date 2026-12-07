@@ -18,8 +18,8 @@ import xml.etree.ElementTree as ET
 
 import buildbuddy_private_registry as private_registry
 
-IMAGE = "ghcr.io/trillionniumfoundation/hepta-rbe-openssh@sha256:c33cb1ebf3c53d71ad8187ff54370ed9440be8649d17e2d91a1d6b66d6644238"
-CONFIG = "sha256:47f44bd421779f62ccbb3531a9376dda9578e6a862d0733a5641f9c4b68d159d"
+IMAGE = "ghcr.io/trillionniumfoundation/hepta-rbe-openssh@sha256:3cf2beccba6cc80b1a78bd027736ee58b93e0a793d0385b68a32e38a4185ca7f"
+CONFIG = "sha256:3a0f4744121d2e91a4f9eaaab35faf999cebca9788a86ebb417334966600a5cf"
 TARGETS = (
     "//codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-tests",
     "//codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-cns-non-test-owner-denial",
@@ -381,9 +381,9 @@ def prepare(output):
         "source": source_identity(),
         "commands": [],
         "registry_write_attempted": False,
-        "image_build_run": "47905297541",
-        "image_source": "57f1e13e08a8a888369f6763861845da07004fb1",
-        "historical_image_deadline_unix": 1796675059.559091,
+        "image_build_run": "47935193524",
+        "image_source": "59dba827c6cd0a1125d82d66c3556a528c44aba1",
+        "historical_image_deadline_unix": 1796684198.2245648,
         "consumer_job_budget_minutes": 120,
     }
     secret_values = [
