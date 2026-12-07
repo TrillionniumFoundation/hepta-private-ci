@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.hcsn.step-arithmetic-trace.v1",
+  "active_dimension": 3,
+  "reference_kind": "declared_exact_rational_coefficients",
+  "time_step": "1/4",
+  "reference_up": ["0", "0", "0"],
+  "reference_down": ["0", "0", "0"],
+  "reference_reset": ["1/4", "1/2", "1/4"],
+  "input_state_f32": {
+    "dtype": "ieee754-binary32-le",
+    "shape": [5],
+    "hex": "0000003f000000000000000000000033ffffff3e"
+  },
+  "solved_active_f32": {
+    "dtype": "ieee754-binary32-le",
+    "shape": [3],
+    "hex": "0000003f0000000000000000"
+  },
+  "output_state_f32": {
+    "dtype": "ieee754-binary32-le",
+    "shape": [5],
+    "hex": "0000003f0000803200000032ffffff3e00000000"
+  },
+  "metadata": {
+    "origin": "exact scalar binary32 emulator in check_residual_contract.py reset_rounding_counterexample",
+    "native_capture": false,
+    "fixed_26_state_HCSN_rate_evaluation": false
+  }
+}
