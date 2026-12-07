@@ -148,6 +148,37 @@ impl<'sources> CellHeadMemoryReplayEntryV1<'sources> {
         self.check_current()
     }
 
+    /// Exact preparation readback from the original strict journal. This is
+    /// current source validation, not a ModelUpdate or a training permit.
+    pub(crate) fn require_training_preview(
+        &self,
+        preview: &codex_hepta_neuron::CellHeadSourceSetTrainingPreviewV1,
+    ) -> Result<(), E> {
+        self.check_current()?;
+        let inputs = preview.inputs();
+        if self.additional_current.is_none()
+            || preview.owners().sources != self.grants
+            || inputs.source_grants != self.grants
+            || CellHeadMemoryReplayTargetV1::new(
+                &inputs.parent,
+                &inputs.binding,
+                &inputs.request.scope,
+            )? != *self.target
+            || inputs.request.from_generation != inputs.parent.head().generation()
+            || inputs.request.candidate_generation
+                != inputs
+                    .parent
+                    .head()
+                    .generation()
+                    .next()
+                    .map_err(|_| E::InvalidInput)?
+            || preview.source_rows_view()? != *self.actual_rows
+        {
+            return Err(E::SourceUseDenied);
+        }
+        self.check_current()
+    }
+
     /// ModelUpdate remains the real, independently issued strict operation.
     /// The returned adapter borrows this entry and cannot survive lock release.
     pub fn authorization<'a>(

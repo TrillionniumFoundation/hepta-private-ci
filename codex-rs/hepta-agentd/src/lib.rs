@@ -437,3 +437,12 @@ pub use cognitive_current_cut_host::with_current_cell_head_parent_replay_v1;
 #[cfg(unix)]
 pub use cognitive_current_cut_host::with_current_cell_head_preparation_replay_v1;
 
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadParentPreparationAdmissionV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadParentPreparationAttemptV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadParentPreparationReadRequestV1;
+
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadPreparedSuccessorV1;
