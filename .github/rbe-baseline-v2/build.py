@@ -73,7 +73,7 @@ class Attempt:
                 arch == "arm64"
                 and sys.platform == "linux"
                 and host == "x86_64"
-                and os.environ.get("GITHUB_JOB") == "publish",
+                and os.environ.get("GITHUB_JOB") == "publish_arm64",
                 "cross-architecture bytes require the Linux AMD64 publisher role",
             )
         else:

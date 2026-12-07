@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Observe isolated roles before starting the unchanged image deadline."""
+"""Admit sequenced isolated roles without creating or resetting image time."""
 
 from datetime import datetime
 import json
@@ -69,22 +69,34 @@ def remaining(job, now):
 
 def ready(jobs, arch, now):
     roles = {name: role_job(jobs, name, arch) for name in ROLE_NAMES}
-    for name, job in roles.items():
-        if job is None or job["status"] != "in_progress" or not job["runner_id"]:
-            if job and job["status"] == "completed":
-                raise RuntimeError("isolated role ended before coordination: " + name)
-            return False
+    builder = roles["build"]
+    if (
+        builder is None
+        or builder["status"] != "in_progress"
+        or not builder["runner_id"]
+    ):
+        if builder and builder["status"] == "completed":
+            raise RuntimeError("native build ended before coordination")
+        return False
     require(
-        all(remaining(job, now) >= IMAGE_SECONDS + 5 for job in roles.values()),
-        "isolated roles cannot retain the original image budget",
+        remaining(builder, now) >= IMAGE_SECONDS + 5,
+        "native build cannot retain the original image budget",
     )
-    return all(
-        any(
-            step["name"] == WAIT_STEPS[name] and step["status"] == "in_progress"
-            for step in roles[name]["steps"]
+    # The exact workflow uses same-architecture needs chains. A downstream job
+    # may not appear in the API until it becomes runnable; no runner is reserved
+    # for it. Its eventual queue delay still consumes the build receipt's one
+    # absolute 1200-second deadline, checked by unchanged handoff_budget().
+    for name in ("publish", "consume"):
+        job = roles[name]
+        require(
+            job is None
+            or (
+                job["status"] in ("queued", "pending", "waiting")
+                and not job["runner_id"]
+            ),
+            "downstream role started or ended before native build: " + name,
         )
-        for name in WAIT_STEPS
-    )
+    return True
 
 
 def artifact_name(role, arch, context):
@@ -185,6 +197,10 @@ def main():
     status, error, last = "failed-not-qualified", None, []
     observed_unix = None
     try:
+        require(
+            os.environ.get("GITHUB_JOB") == role + "_" + arch,
+            "coordination requires the exact architecture-specific job role",
+        )
         while True:
             jobs = api.jobs()
             now = time.time()
@@ -232,7 +248,7 @@ def main():
                     )
             if complete:
                 status = (
-                    "isolated-roles-observed-ready"
+                    "native-build-admitted-with-original-budget"
                     if role == "build"
                     else "exact-artifacts-ready"
                 )
@@ -254,6 +270,8 @@ def main():
             "original_image_budget_seconds": IMAGE_SECONDS,
             "exception": error,
             "image_deadline_created": False,
+            "downstream_runner_reservation_claimed": False,
+            "sequencing": "same-architecture build then publish then independent reader",
             "registry_write_attempted": False,
             "consumer_digest_changed": False,
         },

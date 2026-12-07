@@ -308,7 +308,7 @@ class PublisherHostTests(unittest.TestCase):
     def attempt(self, mode="publish", arch="arm64", host="x86_64", system="linux"):
         with (
             tempfile.TemporaryDirectory() as temporary,
-            patch.dict(os.environ, {"GITHUB_JOB": mode}),
+            patch.dict(os.environ, {"GITHUB_JOB": mode + "_" + arch}),
             patch.object(build.platform, "machine", return_value=host),
             patch.object(build.sys, "platform", system),
             patch.object(build.time, "time", return_value=1000),
@@ -375,7 +375,15 @@ class PublisherHostTests(unittest.TestCase):
             ):
                 with self.attempt(host=host, system=system):
                     self.fail("wrong publication host was admitted")
-        for role in ("build", "consume", ""):
+        for role in (
+            "build",
+            "consume",
+            "",
+            "publish",
+            "publish_amd64",
+            "build_arm64",
+            "consume_arm64",
+        ):
             with (
                 tempfile.TemporaryDirectory() as temporary,
                 patch.dict(os.environ, {"GITHUB_JOB": role}),
