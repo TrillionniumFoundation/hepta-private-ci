@@ -1,0 +1,42 @@
+{
+  "blocking_source_issue_found": false,
+  "reviewed_properties": [
+    "Q24 features divided by Q are exact binary64 inputs; augmented bias is exactly one",
+    "B0 uses the same original Q24 parent action weights and bias",
+    "Observed sampled action one-hot labels only; original invalid train row excluded by separately fixed format rule",
+    "SUM squared error plus same binary64 lambda times SUM squared distance to B0 including bias",
+    "Every lambda starts native, SGD, and L-BFGS from the original B0",
+    "All four lambdas and four SGD checkpoints plus L-BFGS reported without validation winner selection",
+    "BP parameter quantization uses exact IEEE ratio with Q24 nearest ties away; actual native MAP output then checked by exact relation",
+    "standalone_parameter_readback explicitly checks same generation and emits model_update_lineage_verified false; default still checks next generation",
+    "Cumulative SGD checkpoint timers and nested native timers must not be summed; outer child is the complete process cost",
+    "Actual L-BFGS closure/backward counts retained; max_eval treated as optimizer parameter not strict isolated-call ceiling"
+  ],
+  "schema": "hepta.research.independent-native-optimizer-code-review.v1",
+  "scope": "Read-only source and supplied derived summary review; no independent re-execution of Torch or remote artifact replay in this review",
+  "scope_limits": [
+    "Only fixed frozen real-model features and six-action affine head, no new full-model forward or encoder learning",
+    "Format-valid 35-row diagnostic does not make original 36-row contract pass",
+    "No fresh generalization or online adoption or independent useful-work qualification",
+    "Shared teacher history is counted once: 777.468095584 seconds for qualification plus separate capacity attempts 452.680376125 seconds; no per-candidate duplication",
+    "Single measured path per lambda does not establish a repeatability distribution or architecture-independent BP advantage",
+    "No full remote 24-artifact hash readback performed by this review itself"
+  ],
+  "source_pins": {
+    "audit/native_study/OPTIMIZER_PROTOCOL.json": "25882294ff3ebf845b919fdc8c4ca20eecfec3e7d6a6ffd5383c7f611948a25f",
+    "audit/native_study/exact_relation.py": "5e90e4744b84da05c08d39737c53fc8f4c3b7e456019549785310f944b00c030",
+    "audit/native_study/native_runs.py": "ac7fe76495ec6fbadd2b429b8bfe6b5aefd3a03fbcdfdee4ff60bdb49170a298",
+    "audit/native_study/optimizer_diagnosis.py": "d9147d0a6a08f77b4a0c641ca130d0bf4647186217b665d61e899024af4833c1",
+    "audit/native_study/results/OPTIMIZER_SUMMARY.json": "742fba3fb73cd45f3ece20c60912a68a9dbdfe3685bc25190f6fac2506004262"
+  },
+  "summary_facts": {
+    "actual_backward_calls": 2443,
+    "actual_native_parameter_readbacks": 20,
+    "all_reported_candidate_validation_denied_errors": 2,
+    "all_reported_validation_environment_correct": 2,
+    "bp_optimizer_paths": 8,
+    "native_fits": 4,
+    "validation_denied_rows": 2,
+    "validation_rows": 12
+  }
+}
