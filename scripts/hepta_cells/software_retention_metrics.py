@@ -45,11 +45,15 @@ def observe(model, panels, budget):
     rows = {}
     for context, (features, target) in panels.items():
         budget.charge("validation", forward_mac(model, context, len(features)))
-        rows[context] = prediction_metrics(model.head(context).predict(features), target)
+        rows[context] = prediction_metrics(
+            model.head(context).predict(features), target
+        )
     return dict(
         per_context=rows,
         macro_mse=float(np.mean([row["mse"] for row in rows.values()])),
-        macro_binary_error=float(np.mean([row["binary_error"] for row in rows.values()])),
+        macro_binary_error=float(
+            np.mean([row["binary_error"] for row in rows.values()])
+        ),
     )
 
 
@@ -63,7 +67,9 @@ def feature_keys(features):
 def retrieval_controls(training, development):
     """Retain abstentions; quantized-hidden BM25 is not source-code lexical BM25."""
     started, cpu = time.perf_counter_ns(), time.process_time_ns()
-    result = {name: {} for name in ("train_prevalence", "exact_kv", "bm25", "nearest_record")}
+    result = {
+        name: {} for name in ("train_prevalence", "exact_kv", "bm25", "nearest_record")
+    }
     retrievals = {name: Retrieval(name) for name in ("bm25", "nearest_record")}
     for context, (x, y) in training.items():
         query, target = development[context]
@@ -75,13 +81,21 @@ def retrieval_controls(training, development):
         labels = {}
         for key, value in zip(train_keys, y[:, 0]):
             labels.setdefault(key, set()).add(float(value))
-        covered = np.array([key in labels and len(labels[key]) == 1 for key in query_keys])
-        scores = [next(iter(labels[key])) for key, admitted in zip(query_keys, covered) if admitted]
+        covered = np.array(
+            [key in labels and len(labels[key]) == 1 for key in query_keys]
+        )
+        scores = [
+            next(iter(labels[key]))
+            for key, admitted in zip(query_keys, covered)
+            if admitted
+        ]
         result["exact_kv"][context] = dict(
             rows=len(query),
             covered=int(covered.sum()),
             ambiguous_training_keys=sum(len(values) > 1 for values in labels.values()),
-            covered_metrics=prediction_metrics(scores, target[covered]) if covered.any() else None,
+            covered_metrics=prediction_metrics(scores, target[covered])
+            if covered.any()
+            else None,
             uncovered_behavior="abstain; no invented zero prediction",
         )
         for name, retrieval in retrievals.items():
@@ -98,7 +112,10 @@ def retrieval_controls(training, development):
         process_cpu_ns=time.process_time_ns() - cpu,
         scope="Separate diagnostic reference controls; no structure selection and no confirmation access",
         bm25_scope="Fixed quantized hidden-feature tokens, tf=1 and equal document lengths; not lexical software retrieval",
-        nearest_distance_scalar_multiplications=sum(len(x) * len(development[t][0]) * x.shape[1] for t, (x, y) in training.items()),
+        nearest_distance_scalar_multiplications=sum(
+            len(x) * len(development[t][0]) * x.shape[1]
+            for t, (x, y) in training.items()
+        ),
         cost_scope="Actual CPU/wall includes Python retrieval; diagnostic scalar/lexical operations are not charged as model dense MAC",
     )
 
@@ -121,4 +138,7 @@ def seal_output(directory):
         for path in sorted(root.rglob("*"))
         if path.is_file() and path.name != "MANIFEST.json"
     }
-    return write_json(root / "MANIFEST.json", dict(schema="hepta.software-retention-evidence.v1", files=files))
+    return write_json(
+        root / "MANIFEST.json",
+        dict(schema="hepta.software-retention-evidence.v1", files=files),
+    )

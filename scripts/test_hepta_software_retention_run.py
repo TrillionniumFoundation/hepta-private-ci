@@ -12,10 +12,14 @@ from hepta_cells.software_retention_run import run
 
 def fixtures(root):
     identity = dict(
-        model_repository="fixture/not-a-model-run", model_revision="a" * 40,
-        weight_files={"fixture.safetensors": "b" * 64}, tokenizer_sha256="c" * 64,
-        prompt_template_sha256="d" * 64, backend_sha256="e" * 64,
-        hidden_layer=-1, normalization="fixture float64 identity values",
+        model_repository="fixture/not-a-model-run",
+        model_revision="a" * 40,
+        weight_files={"fixture.safetensors": "b" * 64},
+        tokenizer_sha256="c" * 64,
+        prompt_template_sha256="d" * 64,
+        backend_sha256="e" * 64,
+        hidden_layer=-1,
+        normalization="fixture float64 identity values",
     )
     for split, seed in (("train", 771), ("development", 887)):
         rng = np.random.default_rng(seed)
@@ -23,18 +27,35 @@ def fixtures(root):
         for task, axis in zip(("numeric", "sequence", "text"), range(3)):
             for i in range(8):
                 features = rng.normal(size=4)
-                rows.append(dict(
-                    schema="hepta.software-feature.v1", task_id=f"{split}-{task}-{i}",
-                    source_group=f"fixture-{split}-{task}", split=split, context=task,
-                    encoder_identity=identity, feature_operation_id=f"feature-{split}-{task}-{i}",
-                    outcome_operation_id=f"outcome-{split}-{task}-{i}", evidence_sha256="f" * 64,
-                    features=features.tolist(), target=[float(features[axis] > 0)],
-                ))
-        (root / f"{split}.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
-    original = Path(__file__).parents[1] / "qualification/cell-retention-closure-20261207/SOFTWARE_DEVELOPMENT_PROTOCOL_v1.json"
+                rows.append(
+                    dict(
+                        schema="hepta.software-feature.v1",
+                        task_id=f"{split}-{task}-{i}",
+                        source_group=f"fixture-{split}-{task}",
+                        split=split,
+                        context=task,
+                        encoder_identity=identity,
+                        feature_operation_id=f"feature-{split}-{task}-{i}",
+                        outcome_operation_id=f"outcome-{split}-{task}-{i}",
+                        evidence_sha256="f" * 64,
+                        features=features.tolist(),
+                        target=[float(features[axis] > 0)],
+                    )
+                )
+        (root / f"{split}.jsonl").write_text(
+            "".join(json.dumps(row) + "\n" for row in rows)
+        )
+    original = (
+        Path(__file__).parents[1]
+        / "qualification/cell-retention-closure-20261207/SOFTWARE_DEVELOPMENT_PROTOCOL_v1.json"
+    )
     protocol = json.loads(original.read_text())
-    protocol.update(purpose="Synthetic contract fixture only", source_archive_sha256="1" * 64,
-                    common_phase_dense_mac_limit=1000000, max_accepted_updates_per_proposal=8)
+    protocol.update(
+        purpose="Synthetic contract fixture only",
+        source_archive_sha256="1" * 64,
+        common_phase_dense_mac_limit=1000000,
+        max_accepted_updates_per_proposal=8,
+    )
     (root / "protocol.json").write_text(json.dumps(protocol))
 
 
@@ -43,15 +64,31 @@ class RealSoftwareRunnerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             fixtures(root)
-            result = run(root / "train.jsonl", root / "development.jsonl", root / "protocol.json", root / "out")
+            result = run(
+                root / "train.jsonl",
+                root / "development.jsonl",
+                root / "protocol.json",
+                root / "out",
+            )
             self.assertTrue(all(result["ordinary_selector_exact_reexecution"].values()))
             self.assertFalse(result["confirmation_opened"])
             self.assertFalse(result["efficacy_accepted"])
             arms = {row["arm"]: row for row in result["arms"]}
-            self.assertEqual(arms["fixed_private"]["final_development"], arms["monolith"]["final_development"])
+            self.assertEqual(
+                arms["fixed_private"]["final_development"],
+                arms["monolith"]["final_development"],
+            )
             for arm in arms.values():
                 for phase in arm["phases"]:
-                    record = json.loads((root / "out" / arm["arm"] / f"phase-{phase['phase']}" / "PHASE.json").read_text())
+                    record = json.loads(
+                        (
+                            root
+                            / "out"
+                            / arm["arm"]
+                            / f"phase-{phase['phase']}"
+                            / "PHASE.json"
+                        ).read_text()
+                    )
                     self.assertTrue(record["training_state_readback_equal"])
                     self.assertLessEqual(record["dense_mac"], record["dense_mac_limit"])
                     self.assertLessEqual(record["parameters"], record["parameter_cap"])
@@ -66,7 +103,11 @@ class RealSoftwareRunnerTests(unittest.TestCase):
             root = Path(temporary)
             fixtures(root)
             path = root / "development.jsonl"
-            path.write_text(path.read_text().replace('"split": "development"', '"split": "confirmation"'))
+            path.write_text(
+                path.read_text().replace(
+                    '"split": "development"', '"split": "confirmation"'
+                )
+            )
             with self.assertRaisesRegex(ValueError, "confirmation"):
                 run(root / "train.jsonl", path, root / "protocol.json", root / "out")
             self.assertFalse((root / "out/RESULT.json").exists())
