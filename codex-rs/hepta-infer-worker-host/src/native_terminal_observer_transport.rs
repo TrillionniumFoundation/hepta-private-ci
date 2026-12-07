@@ -214,8 +214,12 @@ impl UnixNativeTerminalObserverV1 {
         }
         let mut response = vec![0; size];
         stream.read_exact(&mut response).await?;
-        if stream.peer_cred()?.uid() != self.config.uid || check_path()? != before {
-            return Err("Observer peer or socket changed during response".into());
+        // The same connected stream was authenticated before request disclosure.
+        // Peer credentials describe that connection, not a new authorization.
+        // A complete reply may outlive its peer; macOS can no longer query its
+        // PID after close. Recheck the mutable endpoint and ancestry here.
+        if check_path()? != before {
+            return Err("Observer socket changed during response".into());
         }
         Ok(response)
     }
@@ -225,3 +229,7 @@ impl UnixNativeTerminalObserverV1 {
         Err("native Observer transport requires Unix".into())
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "native_terminal_observer_transport_tests.rs"]
+mod tests;
