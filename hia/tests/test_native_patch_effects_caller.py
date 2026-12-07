@@ -145,7 +145,7 @@ def verify(args, report):
     historical = None
     historical_serde = None
     historical_public = None
-    if args.dependency_domain == dependency_domain.CURRENT:
+    if args.dependency_domain in dependency_domain.CURRENT_DOMAINS:
         historical_target = args.historical_target_dir or work / "historical-target"
         historical = historical_dependencies.capture(original, producer, rustc,
             historical_target, work / "historical-dependencies", env)
@@ -233,7 +233,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("library-dir", "original-root", "producer", "rustc", "work-dir", "report"):
         parser.add_argument("--" + name, required=True, type=Path)
-    parser.add_argument("--dependency-domain", choices=("original", "current-lock-20261205"),
+    parser.add_argument("--dependency-domain", choices=(
+        "original", "current-lock-20261205", "current-lock-20261207-b313-44"),
                         default="original")
     parser.add_argument("--historical-target-dir", type=Path)
     args = parser.parse_args()

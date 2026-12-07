@@ -10,10 +10,10 @@ def extract_original(context):
     REPORT['dependency_domain'] = dependency_domain.admit(context.repo,
         {relative: subprocess.check_output(['git', '-C', REPO, 'show', f'{COMMIT}:{relative}'])
          for relative in dependency_domain.FILES}, context.args.dependency_domain)
-    if context.args.dependency_domain == dependency_domain.CURRENT:
+    if context.args.dependency_domain in dependency_domain.CURRENT_DOMAINS:
         assert subprocess.check_output(['git', '-C', REPO, 'rev-parse', 'HEAD']).decode().strip() == COMMIT, \
             'the historical unified owner must use the exact aeb88 checkout'
-        REPORT['dependency_source_domain'] = dependency_domain.source_inputs(context.repo, COMMIT)
+        REPORT['dependency_source_domain'] = dependency_domain.source_inputs(context.repo, COMMIT, context.args.dependency_domain)
     root = OUT / 'original-source'
     root.mkdir()
     rows = []

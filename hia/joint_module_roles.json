@@ -3,7 +3,7 @@
   "base_revision": "d2fb9ecd772da7736e973aaa3d90f14512dedddf",
   "donor_revision": "74d1c0ebeced1b72a0ee74e375a0ace623762b01",
   "audited_name_union": 29,
-  "current_opt_in_linked_kernels": 40,
+  "current_opt_in_linked_kernels": 41,
   "retained_oracle_only_kernels": 3,
   "entry_profiles": {
     "token_budget": "u64-pair-to-u64-v1",
@@ -1025,6 +1025,29 @@
       "installed_cli_reachability_claimed": false,
       "qualification_report": "hia/verification.json#responses_websocket_state_increment",
       "qualification_status": "native43_build_and_websocket_state_raw_abi_passed_required_consumers_pending"
+    },
+    {
+      "module": "request_retry",
+      "hia_source": "hia/request_retry.hepta",
+      "implementation_parent_revision": "20afaa829be6796ae36c630ce878838cfd714b03",
+      "source_publication_status": "unpublished_candidate",
+      "source_git_blob": "0a36a209a65de3b2aa6a320854ec050c4a5f2cd0",
+      "source_sha256": "03316045c7bfc63be0aa4865f4141141154fba1475d7c60c1aaf0cb5e959e413",
+      "source_bytes": 8862,
+      "role": "current_opt_in_production",
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "production_entry": "RetryOn::next_retry_attempt is consumed by run_with_retry and Provider/Core retry callers before host effects.",
+      "production_link_sites": [
+        "codex-rs/codex-client/build.rs"
+      ],
+      "replacement": null,
+      "production_protocol_superseded": false,
+      "runtime_qualified_on_joint_tree": false,
+      "native_abi_qualified": true,
+      "library_only": false,
+      "installed_cli_reachability_claimed": false,
+      "qualification_report": "hia/verification.json#request_retry_increment",
+      "qualification_status": "native44_build_raw_receipt_and_client_api_passed_core_and_product_qualification_pending"
     }
   ],
   "superseded_shared_symbol_protocols": [
@@ -1090,7 +1113,7 @@
   },
   "count_is_not_a_production_coverage_claim": true,
   "current_build_or_runtime_executed": true,
-  "current_build_module_count": 43,
+  "current_build_module_count": 44,
   "modules_added_after_audited_union": [
     "output_lines",
     "output_item_budget",
@@ -1105,9 +1128,10 @@
     "output_text_helpers",
     "responses_dispatch",
     "responses_stream_state",
-    "responses_websocket_state"
+    "responses_websocket_state",
+    "request_retry"
   ],
-  "current_build_or_runtime_scope": "Under hia-native, a single Responses WebSocket request uses HIA for request-send/poll/frame/send transitions, wrapped-error priority, send acknowledgements, completion and Keep/Retire commands. The existing pre-dispatch consumer-first and running-worker-first biased selections are preserved. Rust retains HTTP/TLS and socket I/O, asynchronous scheduling/timers, serde, payload ownership, metadata extraction/deduplication and telemetry. Cross-request authentication, reconnect/recovery and Core retry policy remain outside this module. A fresh full-native43 build and 77,280 strict ABI calls passed. The raw semantic reference is independently written Python bound to the complete immutable original Rust source; it does not execute that original Rust owner. Complete published-source package, original-owner, workflow, installed-product and platform qualification remain separate.",
+  "current_build_or_runtime_scope": "Under hia-native, request_retry owns RetryOn eligibility, full-u64 retry-budget admission and the checked next attempt. The ordinary request loop and Provider/Core retry callers consume that checked result before host backoff, RNG, telemetry, sleep or the next request; malformed native replies return an error without a fallback. Rust retains floating-point jitter/backoff, Duration, asynchronous sleep, HTTP/TLS, authentication and payload/transport effects. Existing extreme backoff-domain behavior is outside this increment. The previous Responses dispatch, SSE and WebSocket lifecycle owners remain integrated.",
   "previous_inline_450f_source_record": {
     "source_revision": "450f22e370ce8db88a53ca6bbbae55262cbdab6e",
     "metadata_git_blobs": {
@@ -1129,10 +1153,10 @@
     "qualification_report": "hia/migration.json#responses_dispatch_increment",
     "historical_qualification_transferred": false
   },
-  "current_borrowed_module_count": 41,
+  "current_borrowed_module_count": 42,
   "current_scalar_module_count": 2,
-  "current_build_owner_count": 9,
-  "current_installed_required_symbol_count": 37,
+  "current_build_owner_count": 10,
+  "current_installed_required_symbol_count": 38,
   "responses_stream_state_increment": {
     "implementation_parent_revision": "de408a285f86d02bfcf3270ee92636c3526c4598",
     "source_publication_status": "pending_new_implementation_commit",
@@ -1191,5 +1215,41 @@
     "source_tree": "9e006c54e08ce205823738b8a3cdc4061e899fed",
     "report": "hia/verification.json#final42_qualification",
     "scope": "Complete codex-api native/default package, strict lint, normal full42 build, raw response/retained original-owner gates and receipt mutation at ac25 only; not transferred to native43."
+  },
+  "request_retry_increment": {
+    "implementation_parent_revision": "20afaa829be6796ae36c630ce878838cfd714b03",
+    "source_publication_status": "unpublished_candidate",
+    "content_bindings": {
+      "hia/request_retry.hepta": {
+        "bytes": 8862,
+        "sha256": "03316045c7bfc63be0aa4865f4141141154fba1475d7c60c1aaf0cb5e959e413",
+        "git_blob": "0a36a209a65de3b2aa6a320854ec050c4a5f2cd0"
+      },
+      "hia/request_retry.buffer_contract.json": {
+        "bytes": 5464,
+        "sha256": "6921d0c0eea07f25931d9091ac293e740a19943616e9574699e9cac046498afc",
+        "git_blob": "ba5a569dc2cb0bfde56a9cb57876be56d91a2085"
+      },
+      "hia/tests/test_request_retry_abi.py": {
+        "bytes": 11260,
+        "sha256": "7e57efdd6cc2de5dcd8d386c9dcc1a8aa2ec4944d5a4e7b42213880b33afd33f",
+        "git_blob": "2e666e8d04ab681066f7178ed903c40c9be1e1ba"
+      },
+      "codex-rs/codex-client/tests/fixtures/request_retry_original.rs": {
+        "bytes": 3308,
+        "sha256": "562efcb2bf160f05b39894131d970bbde053e4804199e8cc7e6183d36f9fb226",
+        "git_blob": "f78aa2e1e3884e9118f13e025498928ae43631f3"
+      }
+    },
+    "raw_abi_report_sha256": "627b6a1aee8fedacfc51a81c3f3c552eb19452576ed5da737e979ae2fc4c5ffe",
+    "qualification_report": "hia/verification.json#request_retry_increment",
+    "historical_qualification_transferred": false,
+    "caller_qualification": "hia/verification.json#request_retry_increment"
+  },
+  "final43_content_qualification": {
+    "source_revision": "5d8e397d4ec50901ba249207796e9b79e98ad32f",
+    "source_tree": "5277018dfa97b4e4811f024394f68db2cf4e0036",
+    "report": "hia/verification.json#final43_content_qualification",
+    "scope": "Exact frozen native43 content, now published at the same complete Git tree. API/native/default and complete original Rust owner tests are real executions. Native44 changes require their own caller qualification. The component/raw reference is not the original Rust execution."
   }
 }

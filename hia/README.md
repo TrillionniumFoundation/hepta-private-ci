@@ -1,6 +1,67 @@
 # HIA components and current qualification
 
-## Current native43 Responses WebSocket lifecycle
+## Current native44 request retry
+
+[request_retry.hepta](request_retry.hepta) owns retry eligibility, the full-u64
+retry budget and the checked next attempt under `hia-native`. The ordinary
+request loop, Provider and Core compaction/memory callers consume its decision
+before random backoff, telemetry, sleep or another request. A malformed native
+reply returns an error without falling back to a Rust policy decision.
+
+The [64-byte request and 96-byte reply contract](request_retry.buffer_contract.json)
+binds the entire request and validates canonical fields, reserved words, result
+eligibility and the exact next attempt before effects. Rust retains
+floating-point jitter/backoff, `Duration`, asynchronous sleep, HTTP/TLS,
+authentication and transport/payload effects. Pre-existing extreme backoff
+behavior is outside this increment.
+
+The current implementation is an unpublished candidate based on
+`20afaa829be6796ae36c630ce878838cfd714b03`; its code was frozen for caller tests at tree
+`559e4d7cd9a1a3343f6d6a12abb5a4d2211f05c3` before this metadata update.
+The [increment record](verification.json#request_retry_increment) binds the exact
+source and reports. HIA source SHA256 is
+`03316045c7bfc63be0aa4865f4141141154fba1475d7c60c1aaf0cb5e959e413`.
+
+The profile contains **44 modules, 41 opt-in links, 42 borrowed-buffer entries
+and two scalar entries across ten build owners**. The installed CLI gate
+requires **38 symbols**. Earlier profiles and their defaults remain intact.
+
+| Gate | Native44 observation |
+| --- | --- |
+| Normal B1/B2/B3 selfhost and all 44 modules | Passed; compiler remains the pinned fixed point |
+| Strict request retry raw ABI | 89,296 calls passed: 88,070 successes and 1,226 required refusals; zero skipped |
+| Build/source/archive receipt mutation | 128 checks passed |
+| Complete original Rust request policy | Both real client selections passed: 57,920 eligibility comparisons and 225 ordinary-loop scenarios in each selection |
+| Complete client/API packages, strict lint/fix/fmt | Native client 10 / API 248; default client 2 / API 217; zero skipped, both strict lint/fix/fmt passed |
+| Existing Core compaction/memory policy modules | Eight tests per feature selection planned separately; this is not the complete Core suite |
+| Bazel dependency update/check | Both original recipes passed; MODULE.bazel.lock remains byte-identical |
+| Complete workflows, installed CLI, platforms, whole product and default release | Unqualified; legacy retirement remains false |
+
+The raw ABI reference is Python bound to the complete immutable Rust fixture.
+Its pass does not mean that the original Rust owner, or Core's native-refusal
+branches, were executed by that raw gate. Ordinary integration tests provide
+separate execution evidence.
+
+The explicit dependency-source domain is now sealed for the reviewed
+codex-api/client package trees and client test dependency. Its seven retained
+and fourteen new unit controls passed; real Git-tree controls reject changes
+to every one of the 34 current packages for both historical domains. The old catalog,
+both historical source domains, type sources and third-owner public comparisons
+remain required. Matching source hashes alone do not qualify behavior.
+
+The [retained full native42 replay](verification.json#native42_full_workflow_failure)
+failed: 112 of 119 executed validation blocks passed, with seven failures.
+They concern linker resources, temporary-directory quota, unreviewed current
+dependency trees and the original job time limit. Three dependent gates skipped;
+later fix/upload steps were not reached. Current allocator/TMPDIR adjustments
+and a separate successful allocator diagnostic do not replace that failed run.
+
+The 15 product capabilities remain unclosed. Existing native Hepta host/runtime
+owners must be integrated and qualified through the actual Codex consumers.
+Hepta branch convergence, generated release inputs, installation and self-rebuild
+remain separate work. The default Codex release still requires its Rust owners.
+
+## Historical native43 Responses WebSocket lifecycle
 
 [responses_websocket_state.hepta](responses_websocket_state.hepta) selects the
 single-request WebSocket lifecycle under `hia-native`: request sends, polling,
@@ -33,11 +94,16 @@ profile memberships and defaults remain intact.
 | Strict WebSocket lifecycle raw ABI | 77,280 real calls passed: 72,334 successes and 4,946 required refusals; zero skipped |
 | Sequence and input coverage | 668 sequences, 5,318 transitions, every u16 status and 512 concurrent calls |
 | Source/build custody | All 355 bound inputs independently rechecked unchanged |
-| Original semantic reference | Independent Python reference plus complete immutable Rust fixture; the raw gate does not execute the Rust owner |
-| Complete published-source native/default API, strict lint and receipt mutation | Pending; ordinary entry and native corruption tests are present |
+| Original semantic reference | Raw gate uses Python; a separate real complete-original Rust API run passed 215/215 tests including the same 16 ordinary-entry cases |
+| Frozen native43 API and strict lint/fix/fmt | 248 native and 217 default tests passed; same complete tree published at 5d8e397d |
 | Complete workflows, installed CLI, platforms, whole product and default release | Unqualified; legacy retirement remains false |
 
-The current workflow pins `MALLOC_ARENA_MAX=2` while keeping the original
+The native43 postfix at `5d8e397d4ec50901ba249207796e9b79e98ad32f` matches the tested
+complete tree `5277018dfa97b4e4811f024394f68db2cf4e0036`; tests executed before
+publication, with unchanged source bytes. See the [content qualification](verification.json#final43_content_qualification).
+
+The current workflow sets `TMPDIR` to `runner.temp` and pins
+`MALLOC_ARENA_MAX=2` while keeping the original
 2 GiB oracle address-space limit and every original gate budget. On exact ac25,
 a separate diagnostic with only this allocator setting passed the original
 522,858-call unified gate after a linker resource failure. This diagnostic does
@@ -66,7 +132,7 @@ is bound to commit `ac25a73c6c49509e84bbea83c83ae077b219fb42`, tree
 | Response dispatch raw ABI | 14,373 calls passed; zero skipped |
 | assistant_text and stream_text_helpers original Rust owners | Complete original code executed; public observations matched |
 | responses_stream_state receipt mutation | 124 checks passed |
-| Whole workflow, original CI provisioning and installed product | Separately pending; not established by the package result |
+| Whole workflow, original CI provisioning and installed product | Full replay failed separately; package results do not establish these qualifications |
 
 The earlier x230 attempts without a Rust compiler and the 600f test failure are
 retained in their source-bound records. The latter exposed an omitted expected

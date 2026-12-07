@@ -13,7 +13,7 @@ from file_update_oracle import dependency_domain, historical_dependencies
 
 def capture_historical_policies(context):
     """Build two independent original graphs without changing either invocation."""
-    assert context.args.dependency_domain == dependency_domain.CURRENT
+    assert context.args.dependency_domain in dependency_domain.CURRENT_DOMAINS
     target_root = context.args.historical_target_dir or context.output / 'historical-targets'
     for mode in (0, 1):
         (context.output / f'policy-{mode}').mkdir()
@@ -73,10 +73,10 @@ def verify(context):
     all_outputs = []
     historical_captures = []
     captured_by_mode = (capture_historical_policies(context)
-                        if context.args.dependency_domain == dependency_domain.CURRENT else {})
+                        if context.args.dependency_domain in dependency_domain.CURRENT_DOMAINS else {})
     for mode in (0, 1):
         directory = OUT / f'policy-{mode}'
-        if context.args.dependency_domain != dependency_domain.CURRENT:
+        if context.args.dependency_domain not in dependency_domain.CURRENT_DOMAINS:
             directory.mkdir()
         positive = positive_report['policies'][str(mode)]
         assert positive['passed']
@@ -133,7 +133,7 @@ def verify(context):
                   'direct_dependency_rlibs': direct, 'public_executions': []}
         owners = [('original', original_library, dependency_paths, direct, env),
                   ('native', native_library, dependency_paths, direct, env)]
-        if context.args.dependency_domain == dependency_domain.CURRENT:
+        if context.args.dependency_domain in dependency_domain.CURRENT_DOMAINS:
             historical = captured_by_mode[mode]
             assert historical['receipt']['original']['head'] == BASE
             historical_captures.append(historical)
@@ -187,7 +187,7 @@ def verify(context):
                 policy['native_call_counts'] = common.bind(count_path)
             transcripts.append(raw)
         assert transcripts[0] == transcripts[1], f'complete original/native transcript differs for policy {mode}'
-        if context.args.dependency_domain == dependency_domain.CURRENT:
+        if context.args.dependency_domain in dependency_domain.CURRENT_DOMAINS:
             assert len(transcripts) == 3 and transcripts[0] == transcripts[2], \
                 f'complete original-lock/current-lock original transcript differs for policy {mode}'
             policy['historical_dependency_domain']['complete_public_matrix_compared'] = True
@@ -221,7 +221,7 @@ def verify(context):
     REPORT['owner_artifacts_unchanged'] = True
     REPORT['original_sources_unchanged'] = all(common.bind(Path(x['path'])) == {k: x[k] for k in ('path', 'bytes', 'sha256')} for x in original_sources)
     REPORT['source_unchanged'] = snapshot(REPO) == before
-    if context.args.dependency_domain == dependency_domain.CURRENT:
-        assert dependency_domain.source_inputs(REPO, BASE) == REPORT['dependency_source_domain']
+    if context.args.dependency_domain in dependency_domain.CURRENT_DOMAINS:
+        assert dependency_domain.source_inputs(REPO, BASE, context.args.dependency_domain) == REPORT['dependency_source_domain']
     assert REPORT['source_unchanged'] and REPORT['original_sources_unchanged']
 

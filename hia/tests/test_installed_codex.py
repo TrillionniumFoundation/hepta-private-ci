@@ -38,6 +38,7 @@ NATIVE_SYMBOLS = (
     "codex_hia_responses_dispatch",
     "codex_hia_responses_stream_state",
     "codex_hia_responses_websocket_state",
+    "codex_hia_request_retry",
     "codex_hia_format_env_display",
     "codex_hia_citation_stream_parser",
     "codex_hia_proposed_plan_parser",

@@ -2,7 +2,7 @@
 """Qualify the WebSocket lifecycle ABI against an immutable original owner.
 
 Reference mode validates the semantic corpus, never a native artifact. Native
-mode requires a complete full-native43 manifest and performs checked-buffer,
+mode requires a complete full-native43 or full-native44 manifest and performs checked-buffer,
 classification, sequence, and concurrent calls without skipped cases.
 """
 import argparse
@@ -432,7 +432,9 @@ def verify(args, report):
         require(args.library_dir is not None, "--library-dir is required")
         directory = args.library_dir.resolve(strict=True)
         native_inputs(directory / "network_host.so", ROOT / "hia/network_host.hepta", args.build_profile, report)
-        require(report["native_build"]["module_count"] == 43, "complete native43 build required")
+        expected_count = {"full-native43": 43, "full-native44": 44}[args.build_profile]
+        require(report["native_build"]["module_count"] == expected_count,
+                f"complete {args.build_profile} build required")
         library = directory / "libcodex_hia_responses_websocket_state.so"
         require(str(library) in report["inputs"], "new native library not admitted")
         probe = NativeProbe(library)
@@ -458,7 +460,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("reference", "native"), default="native")
     parser.add_argument("--library-dir", type=Path)
-    parser.add_argument("--build-profile", choices=("full-native43",), default="full-native43")
+    parser.add_argument("--build-profile", choices=("full-native43", "full-native44",), default="full-native43")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     require(not args.report.exists(), "use a fresh report path")

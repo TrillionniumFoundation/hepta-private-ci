@@ -224,7 +224,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("producer", "library-dir", "effects-report", "rustc", "work-dir", "report"):
         parser.add_argument("--" + name, required=True, type=Path)
-    parser.add_argument("--dependency-domain", choices=("original", "current-lock-20261205"),
+    parser.add_argument("--dependency-domain", choices=(
+        "original", "current-lock-20261205", "current-lock-20261207-b313-44"),
                         default="original")
     args = parser.parse_args()
     path = args.report.resolve()

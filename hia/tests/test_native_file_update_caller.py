@@ -76,7 +76,7 @@ def verify(args, report):
     binaries = cargo.build_drivers(rustc, snapshot, ROOT, SUPPORT / "driver.rs",
                                    default, native, env, commands, output)
     historical = None
-    if args.dependency_domain == dependency_domain.CURRENT:
+    if args.dependency_domain in dependency_domain.CURRENT_DOMAINS:
         historical_target = args.historical_target_dir or output / "historical-target"
         historical = historical_dependencies.capture(original, ROOT, rustc,
             historical_target, output / "historical-dependencies", env)
