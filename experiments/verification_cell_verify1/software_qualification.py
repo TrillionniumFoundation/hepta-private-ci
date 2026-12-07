@@ -71,12 +71,21 @@ def qualify(directory, output):
     threshold = float(np.quantile(train_distance, 0.99))
     epsilon = math.sqrt(math.log(1/0.05)/(2*len(groups)))
     brier = sum(row["brier"] for row in by_group)/len(groups)
+    context_groups = {context: len({row["source_group"] for row in held if row["context"] == context})
+                      for context in ("numeric", "sequence", "text")}
+    prior_scores = [seal["prior"]]*len(held)
+    execution_result = json.loads((root/"result.json").read_text())
     result = dict(schema="hepta.software-finite-qualification.v1", status="FINITE_MEASUREMENTS",
         scope="sealed controlled software tasks; no production or general OOD certificate",
         checkpoint_bindings=dict(heads_sha256=seal["heads_sha256"], calibration_sha256=seal["calibration_sha256"],
                                  plan_sha256=seal["plan_sha256"], encoder_identity=held[0]["encoder_identity"]),
         observations_sha256=digest(held), original_operations_sha256=file_sha(root/"operations.jsonl"),
         original_audit=checked, heldout_rows=len(held), source_groups=len(groups),
+        source_groups_per_context=context_groups,
+        observation_status={key: execution_result[key] for key in
+                            ("planned_cases", "observed_cases", "attempted_cases", "failed_cases", "not_run_cases")},
+        training_prior_baseline=dict(score=seal["prior"], source="training only; independently checked against the original seal",
+                                     confirmation_metrics=binary_metrics(prior_scores, targets)),
         calibration=dict(panel="confirmation only; never fitted or used to select these parameters",
                          **reliability(scores, targets), metrics=binary_metrics(scores, targets)),
         per_source_group=by_group, actual_ranked_choices=chosen,
