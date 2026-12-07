@@ -336,6 +336,34 @@ class PublisherHostTests(unittest.TestCase):
                 },
             )
 
+    def test_arm_native_publication_preserves_deadline_and_truthful_identity(self):
+        with self.attempt(host="aarch64") as attempt:
+            self.assertEqual(attempt.deadline_unix, 1050)
+            self.assertEqual(attempt.remaining(cleanup=True), 50)
+            self.assertEqual(
+                flow.execution_identity(attempt),
+                {
+                    "host_os": "linux",
+                    "host_architecture": "arm64",
+                    "artifact_architecture": "arm64",
+                    "bytes_only_cross_arch_publication": False,
+                },
+            )
+
+    def test_arm_publication_rejects_unsupported_native_hosts(self):
+        for host, system in (
+            ("riscv64", "linux"),
+            ("armv7l", "linux"),
+            ("aarch64", "darwin"),
+            ("aarch64", "win32"),
+        ):
+            with (
+                self.subTest(host=host, system=system),
+                self.assertRaisesRegex(RuntimeError, "native Linux architecture"),
+            ):
+                with self.attempt(host=host, system=system):
+                    self.fail("unsupported publication host was admitted")
+
     def test_original_native_paths_still_require_matching_hosts(self):
         for mode, arch, host in (
             ("publish", "amd64", "x86_64"),
@@ -373,8 +401,17 @@ class PublisherHostTests(unittest.TestCase):
                 self.subTest(host=host, system=system),
                 self.assertRaisesRegex(RuntimeError, "Linux AMD64 publisher role"),
             ):
-                with self.attempt(host=host, system=system):
-                    self.fail("wrong publication host was admitted")
+                with (
+                    tempfile.TemporaryDirectory() as temporary,
+                    patch.dict(os.environ, {"GITHUB_JOB": "publish_arm64"}),
+                    patch.object(build.platform, "machine", return_value=host),
+                    patch.object(build.sys, "platform", system),
+                ):
+                    build.Attempt(
+                        "arm64",
+                        Path(temporary) / "evidence",
+                        bytes_only_publication=True,
+                    )
         for role in (
             "build",
             "consume",

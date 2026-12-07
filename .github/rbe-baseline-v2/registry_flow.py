@@ -5,6 +5,7 @@ import base64
 import json
 import math
 import os
+import platform
 from pathlib import Path
 import signal
 import sys
@@ -35,7 +36,9 @@ def registry_attempt(mode, arch, root, *, seconds, deadline_unix):
         root,
         seconds=seconds,
         deadline_unix=deadline_unix,
-        bytes_only_publication=mode == "publish" and arch == "arm64",
+        bytes_only_publication=(
+            mode == "publish" and arch == "arm64" and platform.machine() == "x86_64"
+        ),
     )
 
 
