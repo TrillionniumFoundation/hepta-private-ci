@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.research.direct-proof-protocol.v1",
+  "fixed_subject": {
+    "core_sha256": "c82b465c3222c93dce6483b94c76ab9bbccd27ef1f27d0e8518c1b5769eb3901",
+    "object_sha256": "7335cc17ac6cca98a74dda6b49a4db4c14a213a812410fac111c1e0f90b1eaf2",
+    "final_image_sha256": "b5e7cb44143b2d1fd175a1954cd11ae6683e8d5e9a7835c54b2bffca1491d033"
+  },
+  "validator_sha256": "e5b5bc6d495a42b9373270c28b6969e0223c622091220780aa14a2fa5a0e6ba5",
+  "z3_package_version": "4.15.4.0",
+  "timeout_ms": 15000,
+  "expected_obligations": [
+    [
+      "caller_contract_nonvacuous",
+      "sat"
+    ],
+    [
+      "machine_memory_access_bounds",
+      "unsat"
+    ],
+    [
+      "sysv_stack_alignment_and_preservation",
+      "unsat"
+    ],
+    [
+      "all_inputs_reach_a_terminal_model_outcome",
+      "unsat"
+    ],
+    [
+      "core_to_final_image_return_abort_and_caller_bytes",
+      "unsat"
+    ]
+  ],
+  "unproven_scope": "Full hardware ISA/model/solver soundness, real caller/loader/resources, side channels, whole-language safety, matrix provenance, training value and PoUW remain separate. This is not a successful receipt for failed HIA MCP job d5a4eb.",
+  "instrumentation_revision": 2,
+  "prior_preflight": {
+    "job_id": "1a24e531daf-e37d-15d48",
+    "exit_code": 1,
+    "reason": "Own identity probe used z3core._lib, removed after module initialization. Validator not invoked."
+  },
+  "change": "Use the exact loaded-function/CDLL identity extraction read from the unchanged validator; proof inputs, validator source, expected obligations and timeout remain unchanged."
+}

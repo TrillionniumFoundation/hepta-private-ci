@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.research.isolated-proof-dependencies.v1",
+  "scope": "Separate direct-validator attempt; not a HIA MCP proof receipt",
+  "python": {
+    "executable": "/home/qian/hepta-condition-proof-5ff3/venv/bin/python",
+    "version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "implementation": "CPython"
+  },
+  "explicit_environment": {
+    "PYTHONPATH": "/home/qian/hepta-condition-proof-5ff3/source",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "Z3_LIBRARY_PATH": "/home/qian/hepta-condition-proof-5ff3/venv/lib/python3.12/site-packages/z3/lib"
+  },
+  "library_selection": {
+    "method": "documented z3core builtins.Z3_LIB_DIRS hook in this isolated process",
+    "directories": [
+      "/home/qian/hepta-condition-proof-5ff3/venv/lib/python3.12/site-packages/z3/lib",
+      "/home/qian/hepta-condition-proof-5ff3/venv/lib/python3.12/site-packages/z3/lib",
+      "/usr/local/sbin",
+      "/usr/local/bin",
+      "/usr/sbin",
+      "/usr/bin",
+      "/sbin",
+      "/bin",
+      "/usr/games",
+      "/usr/local/games",
+      "/snap/bin",
+      "/snap/bin",
+      "/home/qian/hepta-condition-proof-5ff3/source"
+    ]
+  },
+  "z3_package_version": "4.15.4.0",
+  "z3_runtime_version": "4.15.4",
+  "z3_full_version": "4.15.4.0",
+  "loaded_library": {
+    "path": "/home/qian/hepta-condition-proof-5ff3/venv/lib/python3.12/site-packages/z3/lib/libz3.so",
+    "bytes": 22597712,
+    "sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3"
+  },
+  "z3_python_files": [
+    {
+      "path": "venv/lib/python3.12/site-packages/z3/__init__.py",
+      "sha256": "53c4529a01f38e7c0d593b7548c79e0d7398aa09f7d7cbd1773470859ee2febd",
+      "bytes": 210
+    },
+    {
+      "path": "venv/lib/python3.12/site-packages/z3/z3.py",
+      "sha256": "928428b680721433616cd2ca6662c1ada979f4f322ccdd3825b09b5237dc7f26",
+      "bytes": 348590
+    },
+    {
+      "path": "venv/lib/python3.12/site-packages/z3/z3consts.py",
+      "sha256": "59737a55612e9bddb33f7ec4a27db9fbc880a92053fa8a88919fcc934e1f7573",
+      "bytes": 8062
+    },
+    {
+      "path": "venv/lib/python3.12/site-packages/z3/z3core.py",
+      "sha256": "801867d32d0eb6525c00a3dfeff2a877590c74fc0cb776d6cde1d4e7b8aa6d7f",
+      "bytes": 202811
+    },
+    {
+      "path": "venv/lib/python3.12/site-packages/z3/z3num.py",
+      "sha256": "d7ad7cceb560867f55dcbd87c5866e1c365fddec92faa22321bf91b60c431dee",
+      "bytes": 16090
+    },
+    {
+      "path": "venv/lib/python3.12/site-packages/z3/z3poly.py",
+      "sha256": "fd06029418e5899b300fe3b3a300d110c8e174e633cba8b751314f22a583394e",
+      "bytes": 1113
+    },
+    {
+      "path": "venv/lib/python3.12/site-packages/z3/z3printer.py",
+      "sha256": "714f9fa34a1da9281bdc1a98d8e89d650daca6e99cd1839d325c4d3605a99730",
+      "bytes": 46300
+    },
+    {
+      "path": "venv/lib/python3.12/site-packages/z3/z3rcf.py",
+      "sha256": "504e0339b1bb06075c19ca52e51457716671218a2f2191d0c9754e0b75bede87",
+      "bytes": 5039
+    },
+    {
+      "path": "venv/lib/python3.12/site-packages/z3/z3types.py",
+      "sha256": "ba728354b4a9ee40bcfbd899f405d904bc4bb023e41807044c06c318548c3080",
+      "bytes": 4883
+    },
+    {
+      "path": "venv/lib/python3.12/site-packages/z3/z3util.py",
+      "sha256": "7087f1bbb0119e0e8f545d70cba9a21446ff267cda1289e55b3c2e4e644effd9",
+      "bytes": 11387
+    }
+  ],
+  "validator_source_identity": {
+    "hia_safe_core.py": "e5b5bc6d495a42b9373270c28b6969e0223c622091220780aa14a2fa5a0e6ba5",
+    "hia_safe_core_x64.py": "d00fbe9d9cf463d09e88279f54ac7404b98a4edfebc4311a7b2fff17a2f9fe4d",
+    "hia_safe_core_elf.py": "6709935715ddef5ffb3e19c37476f1802b0e669523bb95f0478b5de0e1d6778e",
+    "hia_program.py": "7e4f3ba54e0862b42b053e765addfae6116469100245f4f16882d4a8f20049d5",
+    "hia_opcodes.py": "567ee7744dcfb8125caddfe63de0316bb89b837fb3c4200eb4ccec6c8356ca84",
+    "hia_capability_flow.py": "95394f56ae64be96919f234142e96d7af9a8ec18524504b10cf8f7cea3b9b530",
+    "hia_schema.py": "b6bd0864fbe2a90e8f2f705da1d81c8b1afae001d8608f54f8f1fca477cdf253",
+    "hia_json_preflight.py": "53c6b189ed6210f7cf6fdb75c042ed6db7c10dba9254083270cd2903e3f7f4f2",
+    "elf_shared_abi.py": "f9afbaa95a3aa5a9163546da42b601d3ac98648d8da68e6122008e381177ed02"
+  },
+  "input_manifest_sha256": "0e269f78c0c58bc0af0a1165c75ddfbca107e7ffce4c9edbe7cd60ba5bba5dd9",
+  "runner_sha256": "87694223659232a618797ea32e1f2ae8e75f057f61115321e4105756a88f6bee",
+  "protocol_sha256": "ef64bb316d035fd4d309e5d3622b8e430c12f357f220eb6f3d715cfe0d5b7089"
+}

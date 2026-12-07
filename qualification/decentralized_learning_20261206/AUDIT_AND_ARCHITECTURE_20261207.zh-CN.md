@@ -272,11 +272,19 @@ WeightCode、TF-OPD 及相关 2026 年末结果应按研究/预印本状态使�
 
 本次读取了实际发布的 HIA Core 合同，固定 catalog digest 为 `61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8`，Core artifact SHA256 为 `3f273509a0c488fd98889cb446a795f03cd30a9b05b7832f5eb45151429fea65`。
 
-当前 standalone v1–v8 是带类型、控制流与资源规则的 IR；每个 consumer 重新检查实际程序 bytes。其 scalar 是 8/16/32/64 位整数、bool 和 unit；call 为模块内静态调用，未提供通用 foreign call、FP tensor、GPU 或自动训练操作。
+当前 standalone v1–v8 是带类型、控制流与资源规则的 IR；每个 consumer 重新检查实际程序 bytes。其 scalar 是 8/16/32/64 位整数、bool 和 unit；call 为模块内静态调用，未提供通用 foreign call、FP tensor、GPU 或自动训练操作。实际 u128、f64、foreign.call 请求分别得到 E_HIA_TYPE、E_HIA_TYPE、E_HIA_OPCODE。
 
-它能用于明确消息/资源生命周期、固定点推理与验证算术、预算执行和可复查程序化修改。它不自行发现表征、设计奖励或产生 Circuit 学习压力。当前数值证书的条件比较中间量可达 75 bits，直接写成不存在的 i128 HIA 指令不成立；本次正在构造显式双字整数版本，以及能进入独立 native-refinement profile 的更小固定参数版本。
+它能用于明确消息/资源生命周期、固定点推理与验证算术、预算执行和可复查程序化修改。它不自行发现表征、设计奖励或产生 Circuit 学习压力。当前数值证书的条件比较中间量可达 75 bits，不能写成不存在的 i128 HIA 指令。本轮已给出 47-op 双字整数实现的全域算术推导，并以独立 Python bigint/子集解释器核对 v1/v8 各443个实例及2730个扩展边界；这未升级为通用版本的机器码证明。
 
-必须分别记录 Core 验证、普通 native 执行、独立 supplied-ELF refinement 和真实任务收益。后端能生成某指令，不等于独立机器码证明 profile 已覆盖它。HIA 结果将在独立的冻结协议与原始回执中补充。
+另行冻结的 23-op 程序仅接受 p∈{4,15,65}、lambda=1/8，以三个精确 u64 阈值实现条件门。该固定程序的实际 MCP Core admission/behavior equivalence 与 encoding check 已通过；同一最终 ELF 的 baseline/candidate 各执行90个冻结输入，总180个观测与 Python bigint 一致。因为是同一 artifact 自比较，结果为 unchanged，未采用候选，没有速度优势结论。
+
+最强的本轮证据来自独立隔离进程：未经修改的原 validator 对同一 Core/object/final ELF 返回 smt_validated/complete。五份原始 SMT 查询中，caller 前提非空为 SAT，内存边界、SysV 保存、终止以及全输入 Core→最终 ELF 的 return/abort/caller-bytes 对应反例均为 UNSAT。root 另行核对三个精确阈值、固定源码、原始 refinement 查询、执行 runner 和完整结果。该结论依赖明确列出的 Python Core/x86/ELF 模型、Z3、caller/loader/栈假设；不是硬件 ISA 或整个 HIA 语言的内核证明。
+
+原 combined MCP 作业因 z3-solver Python 包实际加载不匹配旧系统库而保持 unknown/HIA_WORKER_TERMINATED。修复采用独立环境与匹配的同版 Z3 库，没有修改服务、生产 validator 或旧作业结果；独立证明明确 tool_receipt=false。先前预算耗尽、探针错误及 launch_unknown 全部保留。独立证明调用269025639 ns、环境创建/安装和其他编排分别记录，完整搜索/外部成本仍未闭合，不能据此声称端到端优化。
+
+条件门本身不验证 Gram 来源。给它奇异的伪造 Gram 仍可满足标量不等式；必须由私有受控 builder 建立 SPD、lambda、表示和来源绑定，再组合条件/残差证书。这个固定门不涵盖一般 f64 区间证书、任意 lambda、47-op 通用机器码，也没有证明训练有用、授权或奖励。
+
+[固定门协议、原始证明、失败记录及完整304成员归档](hia_condition_gate_20261207/README.zh-CN.md)
 
 ## 9. 有用工作与奖励应验证什么
 
