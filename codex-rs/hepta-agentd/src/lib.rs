@@ -67,6 +67,8 @@ mod neuron_runtime;
 mod objective_frozen_credit;
 mod objective_input_replay;
 mod objective_runtime;
+#[cfg(unix)]
+mod observed_goal_error;
 mod plasticity_anchor_journal;
 mod plasticity_host;
 mod plasticity_learning_producer;
@@ -178,6 +180,30 @@ pub use hcsn_pen_model::HcsnPenModelErrorV1;
 pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
 pub use hcsn_pen_model::PublishedHcsnPenPhaseModelV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorCandidateV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorDatasetV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorFitMeasurementsV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorModelV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorSourceOwnerV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorSourceReferenceV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorTrainingAttemptV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorTrainingExecutionV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorUpdatePlanV1;
+#[cfg(unix)]
+pub use observed_goal_error::observed_goal_error_parameter_scope_v1;
+#[cfg(unix)]
+pub use observed_goal_error::recover_observed_goal_error_candidate_v1;
+#[cfg(unix)]
+pub use observed_goal_error::train_observed_program_goal_error_v1;
 pub use shared_terminal_cell::AgentdSharedReplayHostV1;
 pub use shared_terminal_cell::PublishedSharedTerminalCandidateV1;
 pub use shared_terminal_cell::PublishedSharedTerminalModelV1;

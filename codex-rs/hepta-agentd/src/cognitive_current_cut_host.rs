@@ -53,6 +53,8 @@ use crate::with_cell_head_memory_replay_v1;
 
 #[path = "cognitive_current_cut_authority.rs"]
 mod authority;
+#[path = "observed_goal_error_memory.rs"]
+mod observed_goal_error;
 pub use authority::HostMemoryRecoveryScopeV1;
 pub use authority::RegistryMemoryAuthorityV1;
 pub use authority::host_memory_recovery_binding_v1;
