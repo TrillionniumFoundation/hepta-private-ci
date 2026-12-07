@@ -11,6 +11,10 @@ pub const SPARSE_MEMORY_PACKET_BYTES_V1: usize = 116;
 const Q: i32 = 1 << 24;
 const TICKS: u8 = 40;
 
+mod deadline;
+pub use deadline::SparseMemoryDeadlineObservationV1;
+pub use deadline::SparseMemoryDeadlineReceiverV1;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum SparseMemoryPolicyV1 {
     EveryTick,
@@ -187,6 +191,15 @@ impl SparseMemoryReceiverV1 {
     }
 
     pub fn accept(&mut self, raw: &[u8], now: u8) -> Result<(), SparseMemoryErrorV1> {
+        self.accept_with_deadline(raw, u16::from(now), 39)
+    }
+
+    fn accept_with_deadline(
+        &mut self,
+        raw: &[u8],
+        now: u16,
+        receive_deadline: u16,
+    ) -> Result<(), SparseMemoryErrorV1> {
         if raw.len() != SPARSE_MEMORY_PACKET_BYTES_V1 {
             return Err(SparseMemoryErrorV1::Packet);
         }
@@ -225,7 +238,11 @@ impl SparseMemoryReceiverV1 {
         if &raw[12..44] != self.scope.as_array() || &raw[44..76] != self.profile.as_array() {
             return Err(SparseMemoryErrorV1::Domain);
         }
-        if now >= TICKS || tick > u16::from(now) || !(1..=u16::from(TICKS)).contains(&sequence) {
+        if now > receive_deadline
+            || tick >= u16::from(TICKS)
+            || tick > now
+            || !(1..=u16::from(TICKS)).contains(&sequence)
+        {
             return Err(SparseMemoryErrorV1::Time);
         }
         if sequence <= self.sequences[slot] {
