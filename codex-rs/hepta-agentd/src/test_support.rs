@@ -155,6 +155,7 @@ impl CognitiveTestHost {
             CognitiveRuntime::Available(Arc::clone(&store)),
             Arc::clone(&state),
             /*production_writer_host*/ None,
+            /*borrowed_provider_auth_store*/ None,
         ));
 
         let deadline = Instant::now() + READY_TIMEOUT;

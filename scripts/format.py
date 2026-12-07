@@ -2,6 +2,9 @@
 """Format repository sources or check that they are already formatted."""
 
 import argparse
+import hashlib
+import re
+import stat
 import os
 import shlex
 import subprocess
@@ -18,6 +21,123 @@ from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+
+FROZEN_ARTIFACT_MANIFEST = ".github/format-frozen-artifacts.json"
+
+
+def _read_frozen_regular_file(path: str, *, limit: int) -> bytes:
+    """Reject observed links in a bounded read of a quiescent trusted checkout."""
+    root = REPO_ROOT.resolve()
+    absolute = root / path
+    current = root
+    for part in Path(path).parts:
+        current /= part
+        if current.is_symlink():
+            raise ValueError(f"frozen formatting path is a symlink: {path!r}")
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    try:
+        descriptor = os.open(absolute, flags)
+        with os.fdopen(descriptor, "rb") as source:
+            before = os.fstat(source.fileno())
+            if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+                raise ValueError(
+                    f"frozen formatting input is not a regular single-link file: {path!r}"
+                )
+            data = source.read(limit + 1)
+            after = os.fstat(source.fileno())
+        if len(data) > limit:
+            raise ValueError(
+                f"frozen formatting input exceeds its size bound: {path!r}"
+            )
+        identity = lambda value: (
+            value.st_dev,
+            value.st_ino,
+            value.st_size,
+            value.st_mtime_ns,
+        )
+        if identity(before) != identity(after) or len(data) != after.st_size:
+            raise ValueError(f"frozen formatting input changed while read: {path!r}")
+        return data
+    except OSError as error:
+        raise ValueError(
+            f"cannot read frozen formatting input {path!r}: {error.strerror}"
+        ) from error
+
+
+def frozen_rust_artifacts() -> frozenset[str]:
+    """Validate exact sealed evidence before excluding it from a formatter.
+
+    This is a reviewed integrity policy, not a directory exemption. A Cargo
+    ancestor is an additional registration guard, not a complete active-source
+    detector: reviewed provenance determines which exact files are historical.
+    Concurrent path replacement is outside this formatter's checkout contract.
+    The policy itself is mandatory.
+    """
+    try:
+        document = json.loads(
+            _read_frozen_regular_file(FROZEN_ARTIFACT_MANIFEST, limit=1 << 20)
+        )
+    except (ValueError, UnicodeError) as error:
+        raise ValueError(f"invalid frozen formatting manifest: {error}") from error
+    if (
+        not isinstance(document, dict)
+        or document.get("schema") != "hepta.format-frozen-rust.v1"
+        or not isinstance(document.get("entries"), list)
+    ):
+        raise ValueError("invalid frozen formatting manifest schema")
+    paths = set()
+    for entry in document["entries"]:
+        if not isinstance(entry, dict) or set(entry) != {
+            "path",
+            "sha256",
+            "git_blob_sha1",
+            "reason",
+        }:
+            raise ValueError("invalid frozen formatting entry fields")
+        path = entry["path"]
+        if (
+            not isinstance(path, str)
+            or not path.startswith("qualification/")
+            or not path.endswith(".rs")
+            or any(character in path for character in "\\\x00*?[]{}")
+            or any(part in {"", ".", ".."} for part in path.split("/"))
+            or Path(path).as_posix() != path
+        ):
+            raise ValueError(
+                "frozen formatting entries must be exact relative qualification Rust paths"
+            )
+        if path in paths:
+            raise ValueError(f"duplicate frozen formatting artifact: {path!r}")
+        if (
+            not isinstance(entry["sha256"], str)
+            or re.fullmatch(r"[0-9a-f]{64}", entry["sha256"]) is None
+            or not isinstance(entry["git_blob_sha1"], str)
+            or re.fullmatch(r"[0-9a-f]{40}", entry["git_blob_sha1"]) is None
+            or not isinstance(entry["reason"], str)
+            or not entry["reason"].strip()
+        ):
+            raise ValueError(f"invalid frozen formatting seal: {path!r}")
+        root = REPO_ROOT.resolve()
+        for parent in (root / path).parents:
+            if not parent.is_relative_to(root):
+                break
+            if (parent / "Cargo.toml").exists():
+                raise ValueError(
+                    f"active Cargo source cannot be frozen from formatting: {path!r}"
+                )
+        data = _read_frozen_regular_file(path, limit=16 << 20)
+        blob = hashlib.sha1(
+            b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+        ).hexdigest()
+        if (
+            hashlib.sha256(data).hexdigest() != entry["sha256"]
+            or blob != entry["git_blob_sha1"]
+        ):
+            raise ValueError(
+                f"sealed artifact changed; preserve its original bytes: {path!r}"
+            )
+        paths.add(path)
+    return frozenset(paths)
 
 
 @dataclass(frozen=True)
@@ -156,6 +276,7 @@ def python_scripts_formatter_group(
 
 
 def formatter_groups(*, check: bool) -> tuple[FormatterGroup, ...]:
+    frozen_rust_artifacts()
     return (
         just_formatter_group(check=check),
         rust_formatter_group(check=check),
@@ -407,10 +528,11 @@ def rust_configuration_scope(paths: list[str]) -> list[str]:
 def scoped_formatter_groups(
     paths: list[str], *, check: bool, base: str | None = None
 ) -> tuple[FormatterGroup, ...]:
+    frozen = frozen_rust_artifacts()
     groups = []
     if "justfile" in paths:
         groups.append(just_formatter_group(check=check))
-    rust = rust_configuration_scope(paths)
+    rust = [path for path in rust_configuration_scope(paths) if path not in frozen]
     if rust:
         # Share edition discovery within this batch; the next call rereads edits.
         editions: dict[Path, str] = {}

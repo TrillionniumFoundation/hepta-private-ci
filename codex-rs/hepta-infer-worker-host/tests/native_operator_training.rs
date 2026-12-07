@@ -13,6 +13,12 @@ use std::time::Duration;
 
 use codex_app_server_protocol::TurnCompletedNotification;
 use codex_app_server_protocol::TurnItemsView;
+use codex_hepta_agentd::CellHeadMemoryReplayTargetV1;
+use codex_hepta_agentd::HostCurrentCutMemoryV1;
+use codex_hepta_agentd::HostMemoryRecoveryScopeV1;
+use codex_hepta_agentd::MemoryCurrentCutFrontierV1;
+use codex_hepta_agentd::RegistryMemoryAuthorityV1;
+use codex_hepta_agentd::host_memory_recovery_binding_v1;
 use codex_hepta_agentd::test_support::CognitiveTestHost;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::AuthorityClock;
@@ -20,6 +26,7 @@ use codex_hepta_contracts::FileAuthorityFrontierStoreV1;
 use codex_hepta_contracts::HostAnchoredAuthorityClockV1;
 use codex_hepta_contracts::HostAuthorityClockPolicyV1;
 use codex_hepta_contracts::Sha256Digest;
+use codex_hepta_contracts::authority_lease::AuthorityLease;
 use codex_hepta_contracts::authority_lease::AuthorityLeaseFrontier;
 use codex_hepta_contracts::authority_lease::AuthorityLeaseRegistry;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
@@ -29,8 +36,8 @@ use codex_hepta_infer_worker_host::native_app_server::NativeTurnCaptureCapacityV
 use codex_hepta_infer_worker_host::native_app_server::NativeTurnObservationOwnerV1;
 use codex_hepta_infer_worker_host::native_app_server::NativeWorkerConfig;
 use codex_hepta_memory::CognitiveAccess;
-use codex_hepta_memory::CognitiveStore;
 use codex_hepta_memory::FederationConsumerAccess;
+use codex_hepta_memory::SharedExperiencePurposeV1;
 use codex_hepta_memory::SharedReplayConsumerBudgetV1;
 use codex_hepta_neuron::CellHeadSourceSetTrainingBudgetV1;
 use codex_hepta_neuron::CellHeadSourceSetTrainingColdRouteV1;
@@ -57,6 +64,7 @@ mod operator_memory_training;
 
 use fixture::digest;
 use fixture::id;
+use operator_action_sample::NativeActionMemoryIngressV1;
 use operator_action_sample::NativeCalibratedDatasetV1;
 use operator_action_sample::OperatorResult;
 use operator_action_sample::OperatorSampleUseV1;
@@ -235,20 +243,15 @@ async fn native_operator_private_pairs_enter_real_memory_and_model_consumers_the
             run_id: id("single-operator-fixture-run"),
             principal_digest: digest("explicit-single-operator-fixture"),
         };
-        let dataset = NativeCalibratedDatasetV1::new(&parent, &binding, scope, samples)?;
-        assert_eq!(
-            (
-                dataset.data().training.len(),
-                dataset.data().retention.len()
-            ),
-            (4, 2)
-        );
-        // This is a new isolated owner. Existing Memory recovery is a separate
-        // authority/current-cut protocol and is deliberately not asserted here.
-        let memory_layout = HeptaFleetRoot::parse(root.join("memory"))?
+        // This stage now uses the formal current-cut owner. The older stage's
+        // published fresh-store result is not relabeled as recovery coverage.
+        let memory_root = root.join("memory");
+        fixture::private_directory(&memory_root)?;
+        fixture::private_directory(&memory_root.join("agents"))?;
+        let memory_layout = HeptaFleetRoot::parse(memory_root)?
             .layout()
             .agent(host.agent_id());
-        let memory = CognitiveStore::open(&memory_layout).await?;
+        fixture::private_directory(memory_layout.agent_root())?;
         let access = CognitiveAccess::agent_private(host.agent_id().clone());
         let consumer = FederationConsumerAccess::new(
             host.agent_id().clone(),
@@ -279,6 +282,76 @@ async fn native_operator_private_pairs_enter_real_memory_and_model_consumers_the
             clock.clone(),
             model_frontier,
         )?;
+        let SharedExperiencePurposeV1::Replay {
+            parameter_scope, ..
+        } = CellHeadMemoryReplayTargetV1::new(&parent, &binding, &scope)?.purpose(&consumer)?
+        else {
+            return Err("fixture target must be Replay".into());
+        };
+        let recovery = HostMemoryRecoveryScopeV1 {
+            principal_id: "explicit-single-operator-fixture".into(),
+            registry_owner_id: registry.owner_id().into(),
+            owner_epoch: 1,
+            cut_owner_id: "operator-memory-cut".into(),
+            independent_custody_digest: Sha256Digest::for_bytes(b"retained-memory-custody"),
+            consumer_workspace_sha256: consumer.workspace_sha256().clone(),
+            replay_parameter_scope: parameter_scope,
+        };
+        let issued_at = clock.now_unix_ms()?;
+        registry.put_lease(
+            AuthorityLease {
+                schema_version: 1,
+                lease_id: "formal-fixture-memory-owner".into(),
+                authority_epoch: 1,
+                revision: 1,
+                binding: host_memory_recovery_binding_v1(&memory_layout, &recovery)?,
+                issued_at_unix_ms: issued_at,
+                expires_at_unix_ms: issued_at + 120_000,
+            },
+            /*expected_revision*/ 0,
+        )?;
+        let memory_authority = Arc::new(RegistryMemoryAuthorityV1::from_registry(
+            &memory_layout,
+            recovery.clone(),
+            registry.verifier(),
+            clock.clone(),
+            "formal-fixture-memory-owner",
+            1,
+        )?);
+        let memory_cut = Arc::new(FileAuthorityFrontierStoreV1::create(
+            fixture::private_directory(&root.join("memory-cut-custody"))?,
+            recovery.cut_owner_id.clone(),
+            MemoryCurrentCutFrontierV1::uninitialized(&memory_layout, &recovery)?,
+        )?);
+        let memory =
+            HostCurrentCutMemoryV1::initialize_absent(&memory_layout, memory_authority, memory_cut)
+                .await?;
+        let mut ingress = NativeActionMemoryIngressV1::new(id("original-operator-fit"));
+        for sample in &samples {
+            let first = ingress
+                .receive(sample, &memory, &access, clock.as_ref())
+                .await?;
+            let cut = memory.current_anchor().await?;
+            assert_eq!(
+                ingress
+                    .receive(sample, &memory, &access, clock.as_ref())
+                    .await?,
+                first
+            );
+            assert_eq!(
+                memory.current_anchor().await?,
+                cut,
+                "receipt reentry must not write again"
+            );
+        }
+        let dataset = NativeCalibratedDatasetV1::new(&parent, &binding, scope, samples)?;
+        assert_eq!(
+            (
+                dataset.data().training.len(),
+                dataset.data().retention.len()
+            ),
+            (4, 2)
+        );
         let witness_scope = JournalScope {
             scope_digest: digest("original-operator-fixture-attempt"),
             objective_digest: digest("authored-route-choice"),
@@ -299,6 +372,7 @@ async fn native_operator_private_pairs_enter_real_memory_and_model_consumers_the
         drop(learner);
         let mut executed = train_native_action_dataset_v1(
             &dataset,
+            &ingress,
             OperatorLearningTargetV1 {
                 parent: &parent,
                 binding: &binding,

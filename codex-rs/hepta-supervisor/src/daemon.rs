@@ -1322,13 +1322,13 @@ async fn set_owner_only(path: &Path) -> Result<(), SupervisorError> {
 }
 
 #[cfg(unix)]
-struct SingleInstanceLock {
+pub(crate) struct SingleInstanceLock {
     file: File,
 }
 
 #[cfg(unix)]
 impl SingleInstanceLock {
-    fn acquire(path: &Path) -> Result<Self, SupervisorError> {
+    pub(crate) fn acquire(path: &Path) -> Result<Self, SupervisorError> {
         let mut file = OpenOptions::new()
             .create(true)
             .read(true)

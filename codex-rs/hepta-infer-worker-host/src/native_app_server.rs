@@ -197,10 +197,24 @@ type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>
 pub type TurnStartAuthorityFuture<'a> =
     Pin<Box<dyn Future<Output = Result<VerifiedUseToken>> + Send + 'a>>;
 
+#[path = "native_turn_start_authority.rs"]
+mod turn_start_authority;
+pub use turn_start_authority::NativeTurnStartAuthorizationRequestV1;
+
 /// Host-owned final-use port. runtime.codex can request a claim for the exact
 /// final binding, but it cannot construct a VerifiedUseToken itself.
 pub trait TurnStartAuthorizer: Send + Sync {
     fn claim<'a>(&'a self, binding: FinalUseBinding) -> TurnStartAuthorityFuture<'a>;
+
+    /// The actual driver supplies the original typed request before dispatch.
+    /// Existing external binding-only issuers retain their original policy.
+    /// A task-aware local issuer overrides this and refuses binding-only claims.
+    fn claim_native_turn_start<'a>(
+        &'a self,
+        request: NativeTurnStartAuthorizationRequestV1<'a>,
+    ) -> TurnStartAuthorityFuture<'a> {
+        self.claim(request.binding().clone())
+    }
 }
 
 /// Local operator-selected connection, fenced by the existing Agent identity.
@@ -685,18 +699,23 @@ impl AppServerModelDriver {
             }),
         };
         let request_receipt = adapt_request(adapted_at_ms, adapter_intent.clone())?;
-        let authority_binding = final_use_binding(
+        let authority_request = NativeTurnStartAuthorizationRequestV1::new(
             &self.config.agent_id,
+            &turn_params,
             &adapter_intent,
             &started.model,
             &started.model_provider,
         )?;
+        let authority_binding = authority_request.binding().clone();
         let authorizer = self
             .turn_start_authorizer
             .as_ref()
             .ok_or("runtime.codex turn/start final-use authorizer is required")?;
         let claim_budget = remaining_before(adapter_intent.deadline_ms, monotonic_deadline)?;
-        let verified_use = timeout(claim_budget, authorizer.claim(authority_binding.clone()))
+        let verified_use = timeout(
+            claim_budget,
+            authorizer.claim_native_turn_start(authority_request),
+        )
             .await
             .map_err(|_| "final-use authority request exceeded runtime.codex deadline")??;
         let authority_epoch = verified_use.claimed_authority_epoch();

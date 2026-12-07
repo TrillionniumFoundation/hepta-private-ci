@@ -34,6 +34,11 @@ mod tick;
 mod writer_handoff;
 
 #[cfg(unix)]
+mod operator_launch;
+#[cfg(unix)]
+pub use operator_launch::run_isolated_agent_launcher;
+
+#[cfg(unix)]
 mod unix;
 
 pub use authority_signer::ExternalSignerError;

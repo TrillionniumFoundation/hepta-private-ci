@@ -1,0 +1,250 @@
+{
+  "schema": "hepta.local-ollama-launcher-final-handoff.v1",
+  "base_commit": "780177fcc42ea65f4410d14116d9c342ab3dc871",
+  "base_tree": "ddf853e51f8ec459b81dc8c7804b140f361fc3da",
+  "entries": [
+    {
+      "path": "codex-rs/hepta-supervisor/src/operator_launch.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54b1d4fdfb7ece335416f3e063b814585bd34021",
+      "sha256": "147dee5781ceefbd094c1fd92780b81a1441e9501bfb962926c8ba14e76a486d",
+      "bytes": 15785,
+      "base_blob": "d37857037ddc0ea6302780009eb8c38eebf46fc4"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/operator_launch_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e78823f387f37b39cd5fef5099a22ca60524174",
+      "sha256": "a2d7290f1b9a42c0ad0c6985500e233ed403c7940bd59de0ef8ab8a9c44c7dea",
+      "bytes": 14102,
+      "base_blob": "82d4eddb03be453a623a18a8b4c62341848e280d"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/operator_launch_provider.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa30ad12105d1371e0e897090d7b00faabec1370",
+      "sha256": "0d399926ff365a2fb916fa14d684c5f202f31427e2d1346031dee2709ebe9bf0",
+      "bytes": 7556,
+      "base_blob": null
+    }
+  ],
+  "evidence_entries": [
+    {
+      "path": "qualification/decentralized_learning_20261206/local_ollama_launcher_qualification/local-ollama-launcher-qualification.tar.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2e4095a06df58755952e1d25187263054a36e16",
+      "sha256": "2cfc229df39b09a297bec07f20187d7b34b6c0cb5df5d873d5fdcacf17d654db",
+      "bytes": 34211,
+      "members": 22
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/local_ollama_launcher_qualification/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6f5390e1d5f9bec74809dc61311ff387c19a81c",
+      "sha256": "0596e7953fee569f5525831a3f648f3a35c5530df8483f546a0d639a09d9349d",
+      "bytes": 2635
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/local_ollama_launcher_qualification/SUMMARY.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d13b5df6a4c4efebfbd7bc681fd9c3cf98ba8bc7",
+      "sha256": "3d03c723e7cf58c8ae6d1281633b7d1e0ed16b07ae7d958a5bb85d6d0aa6dfb7",
+      "bytes": 8255
+    },
+    {
+      "path": "qualification/decentralized_learning_20261206/local_ollama_launcher_qualification/EXPORT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e19e589a0e22c05f35714a3fdb8d2ad1b186c0bc",
+      "sha256": "fc5207b3e32cd7b96e33b5b7950c9c0e47603e4511fd43cb66c3b681f4366704",
+      "bytes": 320
+    }
+  ],
+  "original_qualification_job": "1a24c98cb76-e37d-14a3d",
+  "original_qualification_status": {
+    "at_unix_ms": 1796581563669,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a24c98cb76-e37d-14a3d",
+    "launch_nonce": "b1277c6f0023d1ca39baea5bd49a9656",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1416,
+        "stored": 1416
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "execution": {
+    "schema": "hepta.local-ollama-launcher-qualification.v1",
+    "base_head": "780177fcc42ea65f4410d14116d9c342ab3dc871",
+    "base_tree": "ddf853e51f8ec459b81dc8c7804b140f361fc3da",
+    "source": "/Users/qianqi/hepta-live-dcd208/native-local-launcher-780177fc-01/source",
+    "target": "/Users/qianqi/hepta-live-dcd208/native-local-launcher-780177fc-01/target",
+    "allowed_paths": [
+      "codex-rs/hepta-supervisor/src/operator_launch.rs",
+      "codex-rs/hepta-supervisor/src/operator_launch_provider.rs",
+      "codex-rs/hepta-supervisor/src/operator_launch_tests.rs"
+    ],
+    "real_provider_calls": 0,
+    "synthetic_provider_calls": 0,
+    "new_test_functions": 3,
+    "expected_tests": 9,
+    "model_pull_or_load": false,
+    "qualification_scope": "isolated provider mode/configuration and fake-child lifecycle only; no actual Agentd or Ollama inference",
+    "stages": [
+      {
+        "name": "fmt-before",
+        "command": [
+          "just",
+          "fmt"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 0.20906633394770324,
+        "child_user_seconds": 0.08234999999999999,
+        "child_system_seconds": 0.125754
+      },
+      {
+        "name": "isolated-launcher-tests",
+        "command": [
+          "just",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "codex-hepta-supervisor",
+          "--lib",
+          "-E",
+          "test(isolated_launcher_)",
+          "--test-threads",
+          "1",
+          "--retries",
+          "0"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 97.21699829190038,
+        "child_user_seconds": 83.675951,
+        "child_system_seconds": 5.634711
+      },
+      {
+        "name": "scoped-fix",
+        "command": [
+          "just",
+          "fix",
+          "-p",
+          "codex-hepta-supervisor",
+          "--locked",
+          "--offline",
+          "--lib",
+          "--bin",
+          "hepta-agent-launch"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 22.540063417050987,
+        "child_user_seconds": 32.436494999999994,
+        "child_system_seconds": 3.074841
+      },
+      {
+        "name": "fmt-after",
+        "command": [
+          "just",
+          "fmt"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 1.640222208807245,
+        "child_user_seconds": 0.5149520000000081,
+        "child_system_seconds": 0.9352049999999998
+      },
+      {
+        "name": "launcher-build",
+        "command": [
+          "cargo",
+          "build",
+          "--locked",
+          "--offline",
+          "-p",
+          "codex-hepta-supervisor",
+          "--bin",
+          "hepta-agent-launch"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 27.62241795891896,
+        "child_user_seconds": 41.328950000000006,
+        "child_system_seconds": 2.3826909999999994
+      }
+    ],
+    "verified_source_paths": 12414,
+    "all_regular_build_input_mtimes_refreshed_with_hash_mode_preserved": true,
+    "tests_passed": 9,
+    "final_candidate_sources": [
+      {
+        "path": "codex-rs/hepta-supervisor/src/operator_launch.rs",
+        "mode": "100644",
+        "git_blob_sha1": "54b1d4fdfb7ece335416f3e063b814585bd34021",
+        "sha256": "147dee5781ceefbd094c1fd92780b81a1441e9501bfb962926c8ba14e76a486d",
+        "bytes": 15785
+      },
+      {
+        "path": "codex-rs/hepta-supervisor/src/operator_launch_tests.rs",
+        "mode": "100644",
+        "git_blob_sha1": "6e78823f387f37b39cd5fef5099a22ca60524174",
+        "sha256": "a2d7290f1b9a42c0ad0c6985500e233ed403c7940bd59de0ef8ab8a9c44c7dea",
+        "bytes": 14102
+      },
+      {
+        "path": "codex-rs/hepta-supervisor/src/operator_launch_provider.rs",
+        "mode": "100644",
+        "git_blob_sha1": "aa30ad12105d1371e0e897090d7b00faabec1370",
+        "sha256": "0d399926ff365a2fb916fa14d684c5f202f31427e2d1346031dee2709ebe9bf0",
+        "bytes": 7556
+      }
+    ],
+    "launcher_binary": {
+      "path": "/Users/qianqi/hepta-live-dcd208/native-local-launcher-780177fc-01/target/debug/hepta-agent-launch",
+      "sha256": "0a1e5edecf5c16edcafe951e059e833072f6d3bed7df66bc1d322358af23c727",
+      "observation": "post-build observed under same source and own locked cache"
+    },
+    "tests_rerun_after_fix": false,
+    "status": "succeeded",
+    "exit_code": 0
+  },
+  "observed_readiness_blob": "862496ea9546f8c8c478324de2758cd452bd25d9",
+  "official_phase_review_blob": "3f2c9fe6bb48e71471688bf1b3a0c03187362c3a",
+  "source_frozen_on_native_host": true,
+  "limitations": [
+    "No actual Agentd/readiness run or model generation in this qualification.",
+    "Client context budget is not server KV/output limit.",
+    "Version/model digest and final-answer compatibility are unverified by launcher; explicit receipt marks all false.",
+    "Current private explicit-final gate is unchanged; actual Ollama v0.35.1 lacks phase and requires separate adapter.",
+    "No downloads or existing model/auth/home modifications."
+  ]
+}

@@ -2,6 +2,22 @@
 
 `codex app-server` is the interface Codex uses to power rich interfaces such as the [Codex VS Code extension](https://marketplace.visualstudio.com/items?itemName=openai.chatgpt).
 
+## Embedding-owned provider authentication
+
+An embedding may explicitly open `BorrowedProviderAuthStore::open_for_operator`
+and supply it through `AppServerRuntimeOptions::borrowed_provider_auth_store`.
+The default is absent. This Unix-only capability references an existing same-user,
+file-backed ordinary ChatGPT login. It retains the runtime's separate home, SQLite,
+thread store, and initialize identity; it neither copies credentials nor grants
+learning authority. Source and runtime authentication/provider policies must agree.
+Normal account-bound token refresh remains with the original AuthManager/store.
+
+This initial profile supports fresh threads in the bound workspace. It refuses
+account login/logout/cancellation, credential export, provider/config replacement,
+remote-control enablement, resume/fork, and environment/workspace-root overrides.
+Hepta Agentd exposes the opt-in as `--borrowed-provider-auth-store ABS_EXISTING_HOME`.
+Other credential modes require their own owner-bound implementation and are rejected.
+
 ## Table of Contents
 
 - [Protocol](#protocol)

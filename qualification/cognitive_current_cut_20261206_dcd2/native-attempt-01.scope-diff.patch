@@ -1,0 +1,44 @@
+diff --git a/codex-rs/hepta-agentd/src/cell_split_owner_tests.rs b/codex-rs/hepta-agentd/src/cell_split_owner_tests.rs
+index 1d367c6..1739e58 100644
+--- a/codex-rs/hepta-agentd/src/cell_split_owner_tests.rs
++++ b/codex-rs/hepta-agentd/src/cell_split_owner_tests.rs
+@@ -598,7 +598,7 @@ fn split_binding_rejects_rebound_baseline_and_future_window() {
+     too_short.minimum_future_window_micros = 0;
+     assert_eq!(too_short.validate(), Err(CellSplitErrorV1::InvalidPlan));
+     let mut no_change_as_candidate = frozen.clone();
+-    no_change_as_candidate.no_change_baseline_id = frozen.selected_candidate_id.clone();
++    no_change_as_candidate.no_change_baseline_id = frozen.selected_candidate_id;
+     assert_eq!(
+         no_change_as_candidate.validate(),
+         Err(CellSplitErrorV1::InvalidPlan)
+@@ -623,7 +623,7 @@ fn artifact_identity_is_independent_from_cell_and_candidate_ids() {
+     let mut stale_lineage = p.clone();
+     stale_lineage.predecessor_artifact_id = id("artifact:wrong-parent");
+     assert_ne!(p.binding_digest(), stale_lineage.binding_digest());
+-    let mut invalid_lineage = p.clone();
++    let mut invalid_lineage = p;
+     invalid_lineage.child_artifact_id = invalid_lineage.predecessor_artifact_id.clone();
+     assert_eq!(
+         invalid_lineage.validate(),
+diff --git a/codex-rs/hepta-agentd/src/cognitive_context.rs b/codex-rs/hepta-agentd/src/cognitive_context.rs
+index 1d1042d..4fda3a2 100644
+--- a/codex-rs/hepta-agentd/src/cognitive_context.rs
++++ b/codex-rs/hepta-agentd/src/cognitive_context.rs
+@@ -374,15 +374,14 @@ fn register_plan_lease(
+         .lock()
+         .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
+     leases.retain(|_, value| value.expires_at > now);
+-    if leases.len() >= CONTEXT_PLAN_LEASE_CAPACITY {
+-        if let Some(oldest) = leases
++    if leases.len() >= CONTEXT_PLAN_LEASE_CAPACITY
++        && let Some(oldest) = leases
+             .iter()
+             .min_by_key(|(_, value)| value.expires_at)
+             .map(|(key, _)| key.clone())
+         {
+             leases.remove(&oldest);
+         }
+-    }
+     leases.insert(key, lease);
+     Ok(())
+ }

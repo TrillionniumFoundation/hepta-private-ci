@@ -17,6 +17,7 @@ mod automation;
 mod automation_effect_host;
 mod automation_recovery;
 mod browser_servo;
+mod cell_head_artifact_publication;
 mod cell_head_memory_source;
 mod cell_head_model_update_lease;
 mod cell_head_source_set_model_update_lease;
@@ -66,6 +67,15 @@ mod shared_terminal_publication;
 mod shared_terminal_runtime;
 mod shared_terminal_source_binding;
 mod state;
+pub use cell_head_artifact_publication::CELL_HEAD_PUBLICATION_PROFILE_V1;
+pub use cell_head_artifact_publication::CellHeadPublicationErrorV1;
+pub use cell_head_artifact_publication::CellHeadPublicationPinsV1;
+pub use cell_head_artifact_publication::CellHeadPublicationSourceV1;
+pub use cell_head_artifact_publication::CellHeadPublishedShadowV1;
+pub use cell_head_artifact_publication::CellHeadShadowAdmissionV1;
+pub use cell_head_artifact_publication::CellHeadShadowAttemptV1;
+pub use cell_head_artifact_publication::CompletedCellHeadPublicationV1;
+pub use cell_head_artifact_publication::PublishedCellHeadArtifactV1;
 pub use cell_head_memory_source::CellHeadMemoryPayloadGroupV1;
 pub use cell_head_memory_source::CellHeadMemoryReplayEntryV1;
 pub use cell_head_memory_source::CellHeadMemoryReplayTargetV1;
@@ -309,6 +319,7 @@ pub use predecision_input::AgentdPredecisionInputOwnerV1;
 pub use predecision_input::PredecisionInputErrorV1;
 pub use predecision_input::PredecisionInputScopeV1;
 pub use predecision_input::descriptive_calibrated_request_bytes_v1;
+pub use predecision_input::descriptive_calibrated_request_from_bytes_v1;
 pub use production_writer_host::AgentdFinalUseGrantProvider;
 pub use production_writer_host::AgentdProductionOperationRuntimeConfig;
 pub use production_writer_host::AgentdProductionWriterHost;
@@ -355,3 +366,18 @@ pub use calibrated_cell_activation::CalibratedCellActivationErrorV1;
 pub use calibrated_cell_activation::CalibratedCellActivationProfileV1;
 pub use calibrated_cell_activation::CalibratedCellActivationV1;
 pub use calibrated_cell_activation::CalibratedCellProfileSpecV1;
+
+#[cfg(unix)]
+mod cognitive_current_cut_host;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::HostCurrentCutMemoryErrorV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::HostCurrentCutMemoryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::HostMemoryRecoveryScopeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::MemoryCurrentCutFrontierV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::RegistryMemoryAuthorityV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::host_memory_recovery_binding_v1;

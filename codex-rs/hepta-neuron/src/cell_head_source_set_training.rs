@@ -136,6 +136,32 @@ impl<W: AnchorWitnessStore> CellHeadSourceSetTrainingJournalV1<W> {
         Ok(self.store.status.clone())
     }
 
+    /// Inspect one completed original attempt through its healthy journal and
+    /// independently supplied witness. The borrowed use describes historical
+    /// inputs only: callers must separately enter their current source owner.
+    /// This never returns a training permit or accepts a decoded completion.
+    pub fn with_completed_readback<T>(
+        &mut self,
+        request: &CellUpdateRequestV1,
+        consume: impl FnOnce(&CellHeadSourceSetTrainingUseV1<'_>, &CellHeadTrainingCompletionV1) -> T,
+    ) -> Result<T, E> {
+        match self.readback(request)? {
+            CellHeadSourceSetTrainingStatusV1::Completed {
+                admission,
+                completion,
+            } => {
+                let usage = CellHeadSourceSetTrainingUseV1 {
+                    owners: &self.store.owners,
+                    inputs: &admission.inputs,
+                    digest: admission.use_digest,
+                };
+                Ok(consume(&usage, &completion))
+            }
+            CellHeadSourceSetTrainingStatusV1::Empty
+            | CellHeadSourceSetTrainingStatusV1::AdmittedUnknown(_) => Err(E::InvalidInput),
+        }
+    }
+
     /// Export actual private sources and their original strict row assignment.
     /// Host source/processing authority must already cover these reads, integer
     /// accumulation, serialization and preview; later grants do not authorize

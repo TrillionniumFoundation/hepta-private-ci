@@ -39,6 +39,15 @@ pub fn descriptive_calibrated_request_bytes_v1(
     wire::request_bytes(request)
 }
 
+/// Decode the existing canonical request into public description values only.
+/// It authenticates no input origin, measurement, RunStart or observation and
+/// cannot reconstruct AgentdObservedInvocationInputV1 or any permission.
+pub fn descriptive_calibrated_request_from_bytes_v1(
+    bytes: &[u8],
+) -> Result<CalibratedDecisionRequestV1, PredecisionInputErrorV1> {
+    wire::descriptive_request_from_bytes(bytes)
+}
+
 #[derive(Debug, thiserror::Error)]
 pub enum PredecisionInputErrorV1 {
     #[error("predecision input is invalid")]

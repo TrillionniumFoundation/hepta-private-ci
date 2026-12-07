@@ -14,6 +14,10 @@ doctest = false
 name = "test_final_use_issuer"
 path = "src/bin/test_final_use_issuer.rs"
 
+[[bin]]
+name = "hepta-operator-self-imitation"
+path = "src/bin/hepta-operator-self-imitation.rs"
+
 [lints]
 workspace = true
 
@@ -31,7 +35,7 @@ codex-hepta-neuron = { path = "../hepta-neuron" }
 codex-utils-absolute-path = { workspace = true }
 ed25519-dalek = { workspace = true }
 libc = { workspace = true }
-rustix = { workspace = true, features = ["process"] }
+rustix = { workspace = true, features = ["fs", "process"] }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 tempfile = { workspace = true }

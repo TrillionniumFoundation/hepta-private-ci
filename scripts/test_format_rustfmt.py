@@ -31,6 +31,9 @@ class RealRustfmtTests(unittest.TestCase):
         patcher = patch.object(FMT, "REPO_ROOT", self.root)
         patcher.start()
         self.addCleanup(patcher.stop)
+        manifest = self.root / ".github" / "format-frozen-artifacts.json"
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text('{"schema":"hepta.format-frozen-rust.v1","entries":[]}\n')
         self.directory = self.root / "codex-rs" / "owner space'"
         self.directory.mkdir(parents=True)
 
