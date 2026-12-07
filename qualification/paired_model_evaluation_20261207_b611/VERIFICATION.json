@@ -1,0 +1,201 @@
+{
+  "profile": "hepta-paired-derived-model-evaluation-b611-v1",
+  "original_local_source_commit": "8eaf0c0dcc32545330fc50c2c5a15c54395085ea",
+  "original_base_local": "4a960166a2db059433eb60dc6aae7bcdfac9ff40",
+  "github_projection_parent": "e737822e02d69c60ca89247b6f8802160c0d8ee0",
+  "github_projection_parent_codex_rs_tree": "2594fa38a5625e9fe744d445882c08b92435a6f9",
+  "codex_rs_tree": "83dd3b041506b37a1d89699995db618337fc1698",
+  "clock_commit": "17f96f587207e8f67fe647ffcf8142c7c3c8dcec",
+  "first_evaluation_commit": "0a73da43eb1348bce88bb0ed0cb2ba27232a5304",
+  "final_source_sha256": {
+    "codex-rs/hepta-agentd/src/cell_head_artifact_publication.rs": "528515be4410d1b2d1dded34e481949097ff88d487d29db74683e99e08013882",
+    "codex-rs/hepta-agentd/src/cell_head_baseline_evaluation.rs": "38602d92a0a22f6e94e11ce9ce892e9f5d9596f91d3db4d7c1e5ef75d1b3fa81",
+    "codex-rs/hepta-agentd/src/cell_head_source_authority.rs": "a95051839b882ddcc7ced90c1b8dd714c98c40ce19fa7759c28ec521ddd4cc70",
+    "codex-rs/hepta-agentd/src/cell_head_source_evaluation.rs": "5d38c22eb503147736612a6b1c4e0cd4ef6b984d85d16580a4fc19a711ebbd62",
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_evaluation.rs": "5dd09b0b0bedbd1c3d8368e377b862839a7b808066432ce4d47a772d2acb4524",
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_evaluation_entry.rs": "bec96c7e36a04154b16cddc044a4d0ecf60694b9dc2e5cadc7dbf3192ae63618",
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_evaluation_pair.rs": "65b7addaa7f638b58dac0adfc4159f89fb07360280baac14252917873c72db84",
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_host.rs": "52300c0131d03c1545b80fd19b558ac37b7a1405dc1397b3ba9e12c3c5f274ca",
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_parent_use.rs": "c960d94f3bb6d3b0c5bb5fa39426a0c2c4ceeea42173911f8e2f0b9209834aa9",
+    "codex-rs/hepta-agentd/src/lib.rs": "662806bf1d701ee0e6c692cc7a9008692ab63cda8dedd0fbd4b523e95aff43c7",
+    "codex-rs/hepta-agentd/tests/cell_head_derived_evaluation.rs": "6ade3f8cf95698ec55298224637601a30ce46d3614f082d59d3fa6758b14d35a",
+    "codex-rs/hepta-agentd/tests/cell_head_paired_evaluation.rs": "a3394175bef05abfc011586b1d682076d110d6a4e14b999fe14519e04706466d",
+    "codex-rs/hepta-agentd/tests/support/cell_head_artifact_memory.rs": "5765d9352799a70369a044d0eafe024262c292ec9eea753d010543e295fdefdc",
+    "codex-rs/hepta-agentd/tests/support/cell_head_derived_evaluation_controls.rs": "d810fbd97e950e076229f19df9c6ab92e03d0c039e1a3845af0112fd1b583a18",
+    "codex-rs/hepta-agentd/tests/support/cell_head_derived_evaluation_fixture.rs": "9d686e0b07a9a85dbb922d7c64ef4ffce98e18b92229cac1e99fa7eec1d154b5",
+    "codex-rs/hepta-agentd/tests/support/cell_head_paired_evaluation_controls.rs": "eb12b589a0e0916b9a095f95a084eaa64bc26bd8035781c6f9de8e9ab86b0a85",
+    "codex-rs/hepta-agentd/tests/support/cell_head_paired_evaluation_fixture.rs": "ebc599c687652f1ef6b9e031157f3b4d4054342aeaf6c41845a9e15e789644ad",
+    "codex-rs/hepta-agentd/tests/support/cell_head_source_authority_fixture.rs": "ed4f2b1e0a9b966643e27ad8401f0240f4a74557ea47c191f008afd7eb97bae3",
+    "codex-rs/hepta-contracts/src/authority_frontier_clock_bytes.rs": "1f725a6e6b4ab40b1ec4b93b5c12e97feff2a7083837ecfaa6ddd8b99039f024",
+    "codex-rs/hepta-contracts/src/authority_frontier_clock_bytes_tests.rs": "7183649e417f242b2bb3393343f5e8dfa84522724e40005d1fefeb53c3803bce",
+    "codex-rs/hepta-contracts/src/authority_frontier_file.rs": "c669c240f05bcf31cdae24a692856af70a123fd9201799b5a0b0e56dad6ecd31"
+  },
+  "qualification": {
+    "contracts_passed": 201,
+    "evaluation_distinct_final_tests_covered": 12,
+    "single_twelve_pass_invocation": false,
+    "coverage": "10 PASS in paired-clock-test-attempt02 plus 2 corrected deadline boundaries in paired-clock-test-attempt03",
+    "production_whole_entry_budget_micros": 30000000,
+    "original_framework_timeout_seconds": 60,
+    "automatic_retries": 0,
+    "post_style_tests_run": false
+  },
+  "observations": [
+    {
+      "path": "paired-compile-attempt01",
+      "job": "1a2507a8a65-e37d-17fff",
+      "result": "PASS compile only",
+      "tests": 0,
+      "wall_seconds": 210.7555,
+      "children_cpu_seconds": 644.863036
+    },
+    {
+      "path": "paired-test-attempt01",
+      "job": "1a250820850-e37d-180b5",
+      "passed": 8,
+      "failed": 3,
+      "total": 11,
+      "wall_seconds": 242.085367849,
+      "children_cpu_seconds": 179.703822,
+      "failure": "original derived-origin metadata deadline before actual gen3 fixture completes and before Evaluation grant"
+    },
+    {
+      "path": "paired-clock-test-attempt01",
+      "job": "1a2508e5c77-e37d-181a8",
+      "tests": 0,
+      "failure": "sparse worktree root justfile missing",
+      "wall_seconds": 0.484868
+    },
+    {
+      "job": "1a25090e906-e37d-181cf",
+      "tests": 0,
+      "failure": "unsupported git sparse-checkout add --no-cone, before second run creation"
+    },
+    {
+      "path": "paired-clock-test-attempt02",
+      "job": "1a25093cf9c-e37d-18203",
+      "contracts_passed": 201,
+      "contracts_wall_seconds": 17.94395447,
+      "contracts_children_cpu_seconds": 32.880209,
+      "evaluation_passed": 10,
+      "evaluation_timeout": 1,
+      "evaluation_total": 11,
+      "evaluation_wall_seconds": 369.138582279,
+      "evaluation_children_cpu_seconds": 590.369979,
+      "failure": "two intentional 30s waits plus actual fixture inside one 60s framework window"
+    },
+    {
+      "path": "paired-clock-test-attempt03",
+      "job": "1a2509bfe2b-e37d-18299",
+      "passed": 2,
+      "filtered": 3,
+      "wall_seconds": 56.1704769,
+      "children_cpu_seconds": 12.655098,
+      "test_wall_seconds": [
+        46.247,
+        46.192
+      ],
+      "changes": "only separate original postcompute/admission deadline checks into distinct tests; unchanged production and timeout policy"
+    },
+    {
+      "path": "paired-clock-style-attempt01",
+      "job": "1a250a0fc35-e37d-182f3",
+      "commands": [
+        {
+          "label": "fix",
+          "command": [
+            "/home/qq/work/hepta-evaluation-owner-b611/tools/bin/just",
+            "fix",
+            "-p",
+            "codex-hepta-contracts",
+            "-p",
+            "codex-hepta-agentd"
+          ],
+          "exit": 0,
+          "wall_seconds": 184.7014956511557
+        },
+        {
+          "label": "fmt",
+          "command": [
+            "/home/qq/work/hepta-evaluation-owner-b611/tools/bin/just",
+            "fmt"
+          ],
+          "exit": 0,
+          "wall_seconds": 0.6253394950181246
+        }
+      ],
+      "intended_clippy_source_changes": false,
+      "author_reviewed_style_diff": true,
+      "formal_compiler_equivalence": false
+    },
+    {
+      "job": "1a250ac18c4-e37d-183f6",
+      "result": "local source commit and exact bundle sealed",
+      "prior_precommit_failures": [
+        "missing sparse AGENTS",
+        "missing local git identity; resolved using original observed author without configuration change"
+      ]
+    }
+  ],
+  "actual_binaries": [
+    {
+      "name": "cell_head_derived_evaluation-e7f2935d451e3f48",
+      "bytes": 874470672,
+      "sha256": "e92866b9fc4d45a4d1f8a7af26b5b96ba8190d298a81c0afdb48f5a1850d9066"
+    },
+    {
+      "name": "cell_head_paired_evaluation-445c2096177a4d71",
+      "bytes": 874725144,
+      "sha256": "356674e6987a115257c4147986b6002ec2ffd8106143b045c65cb506c9f2f8c8"
+    }
+  ],
+  "evidence": {
+    "file": "EVIDENCE.zip",
+    "bytes": 1586408,
+    "sha256": "5bef642d8d0361a03981ab74c80dfcd3fed9ea4ba39dcaadf7591df58444cca0",
+    "payload_files": 1584,
+    "private_databases_exported": false,
+    "private_journals_exported": false,
+    "private_keys_exported": false,
+    "large_elf_in_archive": false,
+    "expanded_bytes": 3992345,
+    "manifest_sha256": "5bf02a656b1526c8c822c6370577258262cd5d6e6054e3f96da6659eeec935d0",
+    "all_payloads_locally_reverified": true
+  },
+  "local_bundle": {
+    "bytes": 425621,
+    "sha256": "8d91a63be76c6b384a6e869231c4542046fccc03ee8ed63840438f9c50da110e"
+  },
+  "scope": {
+    "derived_model_evaluation": true,
+    "independent_baseline_evaluation_purpose": true,
+    "actual_original_ab_current_borrow": true,
+    "whole_entry_deadline_preserved": true,
+    "evaluation_data_source_c_purpose": false,
+    "actual_chain_prepare_grade_ledger_join_in_this_seal": false,
+    "independent_evaluation": false,
+    "complete_cost_truth": false,
+    "sybil_independence": false,
+    "whole_host_rollback_resistance": false,
+    "adoption": false,
+    "final_use": false,
+    "pouw": false,
+    "settlement": false
+  },
+  "old_github_publication_failures": [
+    {
+      "job": "1a2506b174c-e37d-17ead",
+      "actor": "ProfHepta",
+      "actor_id": 102159240,
+      "stage": "readonly base git/ref GET TCP timeout",
+      "github_writes": false
+    },
+    {
+      "job": "1a2506fa9cd-e37d-17f14",
+      "actor": "ProfHepta",
+      "actor_id": 102159240,
+      "stage": "readonly git ls-remote timeout",
+      "github_writes": false
+    }
+  ]
+}

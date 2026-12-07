@@ -112,6 +112,9 @@ pub struct CellHeadSourceAuthorityOriginV1 {
 }
 
 impl CellHeadSourceAuthorityOriginV1 {
+    pub(crate) fn inherited_parent(&self) -> &CellHeadParentUseOriginV1 {
+        &self.descriptor.inherited
+    }
     pub(crate) fn domains(&self) -> [(&ParentUseSourceOwner, &SharedReplayOriginV1); 2] {
         [
             (
@@ -300,3 +303,18 @@ mod consumer;
 pub use consumer::CellHeadSourceAuthorityAdmissionV1;
 pub use consumer::CellHeadSourceAuthorityParentAttemptV1;
 pub use consumer::CellHeadSourceAuthorityShadowV1;
+
+#[path = "cell_head_source_evaluation.rs"]
+mod evaluation;
+pub use evaluation::CellHeadBaselineEvaluationAdmissionV1;
+pub use evaluation::CellHeadBaselineEvaluationAttemptV1;
+pub use evaluation::CellHeadBaselineEvaluationShadowV1;
+pub use evaluation::CellHeadEvaluationAdmissionV1;
+pub use evaluation::CellHeadEvaluationAttemptV1;
+pub use evaluation::CellHeadEvaluationReadRequestV1;
+pub use evaluation::CellHeadEvaluationShadowV1;
+pub use evaluation::CompletedCellHeadBaselineEvaluationV1;
+pub use evaluation::CompletedCellHeadEvaluationV1;
+pub use evaluation::CurrentCellHeadEvaluationV1;
+pub use evaluation::PublishedCellHeadBaselineEvaluationV1;
+pub use evaluation::PublishedCellHeadEvaluationV1;

@@ -383,3 +383,21 @@ pub use aggregate::CellHeadSourceAuthorityOwnerV1;
 pub use aggregate::CellHeadSourceAuthorityUseRequestV1;
 pub use aggregate::cell_head_source_authority_use_bindings_v1;
 pub use aggregate::with_current_cell_head_source_authority_v1;
+
+#[path = "cognitive_current_cut_evaluation.rs"]
+mod evaluation;
+pub use evaluation::CellHeadBaselineEvaluationLeaseV1;
+pub use evaluation::CellHeadEvaluationBudgetV1;
+pub use evaluation::CellHeadEvaluationEntryV1;
+pub use evaluation::CellHeadEvaluationLeaseV1;
+pub use evaluation::CellHeadEvaluationOutcomeV1;
+pub use evaluation::CellHeadEvaluationOwnerV1;
+pub use evaluation::CellHeadEvaluationPhaseV1;
+pub use evaluation::CellHeadEvaluationUseRequestV1;
+pub use evaluation::CellHeadPairedEvaluationBindingsV1;
+pub use evaluation::CellHeadPairedEvaluationEntryV1;
+pub use evaluation::CellHeadPairedEvaluationOutcomeV1;
+pub use evaluation::cell_head_evaluation_use_bindings_v1;
+pub use evaluation::cell_head_paired_evaluation_bindings_v1;
+pub use evaluation::with_current_cell_head_evaluation_v1;
+pub use evaluation::with_current_cell_head_paired_evaluation_v1;

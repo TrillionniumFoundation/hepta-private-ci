@@ -111,6 +111,9 @@ pub enum CellHeadPublicationErrorV1 {
     #[cfg(unix)]
     #[error("derived ParentUse: {0}")]
     ParentUse(#[from] crate::HostCurrentCutMemoryErrorV1),
+    #[cfg(unix)]
+    #[error("derived Evaluation: {0}")]
+    Evaluation(crate::HostCurrentCutMemoryErrorV1),
     #[error("host shadow admission I/O: {0}")]
     HostIo(#[from] std::io::Error),
     #[error("publication refused; exact historical acknowledgement readback retained: {cause}")]
@@ -523,3 +526,28 @@ pub use source_authority::CellHeadSourceAuthorityShadowV1;
 pub use source_authority::CompletedCellHeadSourceAuthorityV1;
 #[cfg(unix)]
 pub use source_authority::PublishedCellHeadSourceAuthorityV1;
+
+#[cfg(unix)]
+pub use source_authority::CellHeadBaselineEvaluationAdmissionV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadBaselineEvaluationAttemptV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadBaselineEvaluationShadowV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadEvaluationAdmissionV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadEvaluationAttemptV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadEvaluationReadRequestV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadEvaluationShadowV1;
+#[cfg(unix)]
+pub use source_authority::CompletedCellHeadBaselineEvaluationV1;
+#[cfg(unix)]
+pub use source_authority::CompletedCellHeadEvaluationV1;
+#[cfg(unix)]
+pub use source_authority::CurrentCellHeadEvaluationV1;
+#[cfg(unix)]
+pub use source_authority::PublishedCellHeadBaselineEvaluationV1;
+#[cfg(unix)]
+pub use source_authority::PublishedCellHeadEvaluationV1;

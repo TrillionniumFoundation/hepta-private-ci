@@ -88,7 +88,7 @@ impl Memory {
         for part in ["clock-floor", "registry-floor", "memory-cut"] {
             private_dir(&control.join(part))?;
         }
-        let floor = Arc::new(FileAuthorityFrontierStoreV1::create(
+        let floor = Arc::new(FileAuthorityFrontierStoreV1::<u64>::create_clock(
             File::open(control.join("clock-floor"))?,
             "dense-clock".into(),
             0_u64,
