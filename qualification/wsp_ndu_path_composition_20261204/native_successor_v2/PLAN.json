@@ -1,0 +1,120 @@
+{
+  "budgets": {
+    "compile_wall_seconds": 120,
+    "cpu_quota_percent": 100,
+    "dependency_fetch_wall_seconds": 60,
+    "memory_bytes": 2147483648,
+    "native_run_wall_seconds": 15,
+    "nice": 19,
+    "outer_supervisor_seconds": 180
+  },
+  "compiler": {
+    "cargo_path": "/home/qian-qi/.cargo/bin/cargo",
+    "observed_readiness_job": "1a240b38b97-e37d-9204",
+    "rustc_path": "/home/qian-qi/.cargo/bin/rustc",
+    "target": "x86_64-unknown-linux-gnu",
+    "toolchain": "1.95.0"
+  },
+  "existing_unknown_jobs_reused": false,
+  "expected_trace_word_count": 534,
+  "failure_policy": "preserve any failure and diagnose actual dependency facts before separately sealed successor",
+  "missing_exact_dependencies": [
+    {
+      "name": "ed25519-dalek",
+      "sha256": "70e796c081cee67dc755e1a36a0a172b897fab85fc3f6bc48307991f64e4eca9",
+      "url": "https://static.crates.io/crates/ed25519-dalek/ed25519-dalek-2.2.0.crate",
+      "version": "2.2.0"
+    },
+    {
+      "name": "rustix",
+      "sha256": "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190",
+      "url": "https://static.crates.io/crates/rustix/rustix-1.1.4.crate",
+      "version": "1.1.4"
+    },
+    {
+      "name": "zeroize",
+      "sha256": "b97154e67e32c85465826e8bcc1c59429aaaf107c1e4a9e53c8d8ccd5eff88d0",
+      "url": "https://static.crates.io/crates/zeroize/zeroize-1.8.2.crate",
+      "version": "1.8.2"
+    }
+  ],
+  "native_call_count": 10,
+  "original_guard_or_online_module_modified": false,
+  "predecessor": {
+    "execution_sha256": "43fb0d13f5aee83ec52f68e4f41116b5fe3fd1499b015dd8cd2e90278941b878",
+    "job_id": "1a240bc64de-e37d-92ec",
+    "plan_sha256": "950790a25f5ac4df94c6a16de0231feaba7f4dde2f95bb0f973e4daef2c829c9",
+    "reason": "exact original dependency versions absent from cache; no compilation or native execution occurred"
+  },
+  "probabilities_only_mixed_externally": true,
+  "qualification_sources": {
+    "ORIGINAL_SOURCE.zip": {
+      "bytes": 436571,
+      "sha256": "fa949ea920bfe5da44f9a835a57b1fd3cc7e7c107baf654b369a1625d76fdc5a"
+    },
+    "PLAN.md": {
+      "bytes": 3770,
+      "sha256": "f5fd0a17597290390b2d1b53673e0d09d2b4225e8be1ee2ae7f44dfdb25b8dbc"
+    },
+    "SOURCE_MANIFEST.json": {
+      "bytes": 21552,
+      "sha256": "a9439cc5c211a731094ab08481065fc39bf70a2c401548583d582aa2d46f33ca"
+    },
+    "SUCCESSOR.md": {
+      "bytes": 2063,
+      "sha256": "491cb9e35296fb2f1c097c4d5d54e078f4485b0c67cfd3cfc4ff580f4d453274"
+    },
+    "driver.rs": {
+      "bytes": 3467,
+      "sha256": "742eb9553ebee3ed08f09cf31ffb3cf180e26a80520d8e77b33cd341d0544d33"
+    },
+    "fetch_dependencies.py": {
+      "bytes": 3790,
+      "sha256": "20dd17f7e6c1ea82f2772aed1c3b6be9e4a74e70d70f670c432422e24417bd5c"
+    },
+    "fixtures.json": {
+      "bytes": 26223,
+      "sha256": "29f385f50bce093aced94597eb17b5fd94ca52056aa60ca8bd7568eb746b8a55"
+    },
+    "materialize_sources.py": {
+      "bytes": 1693,
+      "sha256": "b8917dc8c78b8768768002c242252e9dba63a9918171f3d4bde7a62205762296"
+    },
+    "run_native.py": {
+      "bytes": 7481,
+      "sha256": "a1c0994a227bbcbac0419265bbde9e6bfa8803e8eabe18ffd696fe7c740fc4de"
+    },
+    "verify.py": {
+      "bytes": 8103,
+      "sha256": "2ea77f2a34f01f289598499167242f35a8023edb15f1ce869a0406d821c44308"
+    },
+    "workspace/Cargo.toml": {
+      "bytes": 570,
+      "sha256": "f426652d821d42cd0618f9c712147973bc7a4d3134bc1f2328577a0f4e7c3adf"
+    },
+    "workspace/contracts/Cargo.toml": {
+      "bytes": 490,
+      "sha256": "ce798d290516dc27cea408b24af76b67b9676c2e911bb0a16ace71e678552dce"
+    },
+    "workspace/driver/Cargo.toml": {
+      "bytes": 272,
+      "sha256": "65ec0154aa269f8b0536b5a3a690065f19ea406be58b0eec47536ce766958034"
+    },
+    "workspace/driver/src/main.rs": {
+      "bytes": 3467,
+      "sha256": "742eb9553ebee3ed08f09cf31ffb3cf180e26a80520d8e77b33cd341d0544d33"
+    },
+    "workspace/ndu/Cargo.toml": {
+      "bytes": 317,
+      "sha256": "c57b06a8ddecb4aac8b48578ad38e9578601a9a2aa139700226de9744078c486"
+    },
+    "workspace/types/Cargo.toml": {
+      "bytes": 259,
+      "sha256": "310721ceffd03789f1b242b08c4cf81f904d0188bd9132b1755342a43f57a2cb"
+    }
+  },
+  "schema": "hepta.ndu-native-path-qualification-plan.v2",
+  "sealed_unix_ns": 1796382740164371352,
+  "source_entry_point": "codex_hepta_ndu::evaluate_recursive_utility",
+  "timing": "dependency-only successor after v1 offline lock failure; before dependency fetch, compilation or native path evaluation"
+}

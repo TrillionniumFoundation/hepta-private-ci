@@ -1,0 +1,966 @@
+{
+  "actual_changed_words": 12,
+  "all_recorded_checks_passed": true,
+  "changed_word_indices": [
+    4272,
+    4273,
+    4281,
+    4282,
+    4292,
+    4297,
+    4299,
+    4300,
+    4305,
+    4306,
+    4313,
+    4315
+  ],
+  "external_environment_authenticated": false,
+  "independent_holdout": false,
+  "native_plan_sha256": "c5bb4468cffe367c71f46b65aff895587d39bf4dca94a6c7dae7bf99b232e500",
+  "owned_runtime_reaped_exit_code": 0,
+  "owner_roundtrips": {
+    "candidate": {
+      "accepted": true,
+      "elapsed_seconds": 0.1007822910323739,
+      "quality": {
+        "accepted": true,
+        "all_state_gross_noninferiority": true,
+        "branch_absolute_error_bound": 1.8189894035458565e-12,
+        "branch_law": "exact row-normalized stored T/C, exact complements of stored failure/reliability, interval enclosure; fixed native positive support",
+        "complete_requested_cohort_evaluated": true,
+        "cost_independently_calibrated": false,
+        "coverage": "all positive-support complete causal States for supplied schedules, including exact charge words",
+        "declared_edit_cost": 0.0,
+        "external_environment_authenticated": false,
+        "fee_law": "exact represented successor.charges minus state.charges word; inside each weighted branch",
+        "full_requested_cohort_qualified": true,
+        "market_noninferiority": false,
+        "minimum_net_gain": 0.0,
+        "policy_feature_law": "unchanged native raw-table physical encoder and actual baseline/candidate networks",
+        "posterior_absolute_error_bound": 4.547473508864641e-13,
+        "proof": "coupled full-policy Delta intersected with independent candidate-minus-baseline value bands",
+        "states_enumerated": 792,
+        "terminal_law": "exact normalized-law endpoint conditional on complete successful history; shared posterior enclosure",
+        "uniform_cohort_mean_gross_gain": {
+          "hi": 0.023685525049632405,
+          "lo": 0.023685525047062884
+        },
+        "uniform_cohort_mean_net_gain": {
+          "hi": 0.023685525049632405,
+          "lo": 0.023685525047062884
+        },
+        "verdict": "FIXED_COHORT_POLICY_VALUE_GAIN_QUALIFIED",
+        "worlds": [
+          {
+            "accepted": true,
+            "all_state_gross_noninferiority": true,
+            "certified_negative_one_step_advantage_compensated_states": 0,
+            "certified_negative_states": 0,
+            "changed_actions": 2,
+            "changed_stop_or_continuation_actions": 0,
+            "complete_state_graph_enumerated": true,
+            "evaluated_law": {
+              "C_max_upper": 1.0000000000000002,
+              "C_min_lower": 0.9999999999999999,
+              "T_max_upper": 1.000000000000038,
+              "T_min_lower": 0.9999999999999164,
+              "branch_absolute_error_bound": 1.8189894035458565e-12,
+              "epistemic_uncertainty_claimed": false,
+              "history_source": "ordered successful observations in internally generated full State",
+              "law": "exact row-normalized stored T and C; exact complements of reliability and failure",
+              "market_law_authenticated": false,
+              "policy_features": "unchanged native raw-table encoder; actual candidate and baseline forward",
+              "posterior_absolute_error_bound": 4.547473508864641e-13,
+              "probability_source": "Engine endpoint bank and native completion weights",
+              "zero_support_extended": false
+            },
+            "negative_one_step_advantage_is_a_rejection_rule": false,
+            "public_sha256": "1b51c51f450a0c4acea6c8b20750aa0a9dbf89762d505b797952dc96c160caab",
+            "root_gross_gain": {
+              "hi": 0.0,
+              "lo": 0.0
+            },
+            "root_gross_gain_lower_f64_bits": "0000000000000000",
+            "root_one_step_advantage": {
+              "hi": 0.0,
+              "lo": 0.0
+            },
+            "states_checked": 442,
+            "states_enumerated": 442,
+            "unresolved_states": 0,
+            "world_id": "hepta-fit53-common-c64-d64-g64-46f2-20261202/v1/IID/0"
+          },
+          {
+            "accepted": true,
+            "all_state_gross_noninferiority": true,
+            "certified_negative_one_step_advantage_compensated_states": 0,
+            "certified_negative_states": 0,
+            "changed_actions": 88,
+            "changed_stop_or_continuation_actions": 0,
+            "complete_state_graph_enumerated": true,
+            "evaluated_law": {
+              "C_max_upper": 1.0000000000000002,
+              "C_min_lower": 0.9999999999999999,
+              "T_max_upper": 1.000000000000038,
+              "T_min_lower": 0.9999999999999164,
+              "branch_absolute_error_bound": 1.8189894035458565e-12,
+              "epistemic_uncertainty_claimed": false,
+              "history_source": "ordered successful observations in internally generated full State",
+              "law": "exact row-normalized stored T and C; exact complements of reliability and failure",
+              "market_law_authenticated": false,
+              "policy_features": "unchanged native raw-table encoder; actual candidate and baseline forward",
+              "posterior_absolute_error_bound": 4.547473508864641e-13,
+              "probability_source": "Engine endpoint bank and native completion weights",
+              "zero_support_extended": false
+            },
+            "negative_one_step_advantage_is_a_rejection_rule": false,
+            "public_sha256": "16cf08ada19c85c54116326ec6492119b8e9704a67852dd6c14e31ee04c1ef2d",
+            "root_gross_gain": {
+              "hi": 0.0473710500992648,
+              "lo": 0.047371050094125774
+            },
+            "root_gross_gain_lower_f64_bits": "3fa84104addce6be",
+            "root_one_step_advantage": {
+              "hi": 0.0473710500992648,
+              "lo": 0.047371050094125774
+            },
+            "states_checked": 350,
+            "states_enumerated": 350,
+            "unresolved_states": 0,
+            "world_id": "hepta-fit53-common-c64-d64-g64-46f2-20261202/v1/OOD/0"
+          }
+        ],
+        "worlds_checked": 2,
+        "worlds_requested": 2,
+        "zero_support_extended": false
+      },
+      "response_sha256": "6b8245f515e6d3624e14484f3a1738771d0923e96b65e71fbafa6ae05fc09498",
+      "restored_original_bytes": true,
+      "server_wall_seconds": 0.070931727
+    },
+    "negated": {
+      "accepted": false,
+      "elapsed_seconds": 0.10549277998507023,
+      "quality": {
+        "accepted": false,
+        "all_state_gross_noninferiority": false,
+        "branch_absolute_error_bound": 1.8189894035458565e-12,
+        "branch_law": "exact row-normalized stored T/C, exact complements of stored failure/reliability, interval enclosure; fixed native positive support",
+        "complete_requested_cohort_evaluated": false,
+        "external_environment_authenticated": false,
+        "fee_law": "exact represented successor.charges minus state.charges word; inside each weighted branch",
+        "full_requested_cohort_qualified": false,
+        "market_noninferiority": false,
+        "policy_feature_law": "unchanged native raw-table physical encoder and actual baseline/candidate networks",
+        "states_enumerated": 442,
+        "terminal_law": "exact normalized-law endpoint conditional on complete successful history; shared posterior enclosure",
+        "verdict": "POLICY_VALUE_NOT_QUALIFIED",
+        "worlds": [
+          {
+            "accepted": false,
+            "all_state_gross_noninferiority": false,
+            "certified_negative_one_step_advantage_compensated_states": 0,
+            "certified_negative_states": 439,
+            "changed_actions": 245,
+            "changed_stop_or_continuation_actions": 0,
+            "complete_state_graph_enumerated": true,
+            "evaluated_law": {
+              "C_max_upper": 1.0000000000000002,
+              "C_min_lower": 0.9999999999999999,
+              "T_max_upper": 1.000000000000038,
+              "T_min_lower": 0.9999999999999164,
+              "branch_absolute_error_bound": 1.8189894035458565e-12,
+              "epistemic_uncertainty_claimed": false,
+              "history_source": "ordered successful observations in internally generated full State",
+              "law": "exact row-normalized stored T and C; exact complements of reliability and failure",
+              "market_law_authenticated": false,
+              "policy_features": "unchanged native raw-table encoder; actual candidate and baseline forward",
+              "posterior_absolute_error_bound": 4.547473508864641e-13,
+              "probability_source": "Engine endpoint bank and native completion weights",
+              "zero_support_extended": false
+            },
+            "negative_one_step_advantage_is_a_rejection_rule": false,
+            "public_sha256": "1b51c51f450a0c4acea6c8b20750aa0a9dbf89762d505b797952dc96c160caab",
+            "qualification_failure_stage": "complete_policy_value_difference",
+            "reason": "CERTIFIED_NEGATIVE_POLICY_VALUE",
+            "root_gross_gain": {
+              "hi": -0.7302154742598584,
+              "lo": -0.7302154742722969
+            },
+            "root_gross_gain_lower_f64_bits": "bfe75decd7a10b6d",
+            "root_one_step_advantage": {
+              "hi": 0.0,
+              "lo": 0.0
+            },
+            "states_checked": 442,
+            "states_enumerated": 442,
+            "unresolved_states": 0,
+            "world_id": "hepta-fit53-common-c64-d64-g64-46f2-20261202/v1/IID/0"
+          }
+        ],
+        "worlds_checked": 1,
+        "worlds_requested": 2,
+        "zero_support_extended": false
+      },
+      "response_sha256": "5fb44d59083e9468817bb1a44df07922ab09b6469182415b10f585f37d81f9f8",
+      "restored_original_bytes": true,
+      "server_wall_seconds": 0.075955568
+    }
+  },
+  "production_adoption": false,
+  "protected_words": 4275,
+  "raw_result_sha256": "5eb5bb9340176c2859228a3d86a0d402e5fea8f12edc7b58d5492a7eee9d715d",
+  "reader_variants": {
+    "candidate": {
+      "changed_actions": 90,
+      "cohort_quality": {
+        "accepted": true,
+        "all_state_gross_noninferiority": true,
+        "branch_absolute_error_bound": 1.8189894035458565e-12,
+        "branch_law": "exact row-normalized stored T/C, exact complements of stored failure/reliability, interval enclosure; fixed native positive support",
+        "complete_requested_cohort_evaluated": true,
+        "cost_independently_calibrated": false,
+        "coverage": "all positive-support complete causal States for supplied schedules, including exact charge words",
+        "declared_edit_cost": 0.0,
+        "external_environment_authenticated": false,
+        "fee_law": "exact represented successor.charges minus state.charges word; inside each weighted branch",
+        "full_requested_cohort_qualified": true,
+        "market_noninferiority": false,
+        "minimum_net_gain": 0.0,
+        "policy_feature_law": "unchanged native raw-table physical encoder and actual baseline/candidate networks",
+        "posterior_absolute_error_bound": 4.547473508864641e-13,
+        "proof": "coupled full-policy Delta intersected with independent candidate-minus-baseline value bands",
+        "states_enumerated": 792,
+        "terminal_law": "exact normalized-law endpoint conditional on complete successful history; shared posterior enclosure",
+        "uniform_cohort_mean_gross_gain": {
+          "hi": 0.023685525049632405,
+          "lo": 0.023685525047062884
+        },
+        "uniform_cohort_mean_net_gain": {
+          "hi": 0.023685525049632405,
+          "lo": 0.023685525047062884
+        },
+        "verdict": "FIXED_COHORT_POLICY_VALUE_GAIN_QUALIFIED",
+        "worlds": [
+          {
+            "accepted": true,
+            "all_state_gross_noninferiority": true,
+            "certified_negative_one_step_advantage_compensated_states": 0,
+            "certified_negative_states": 0,
+            "changed_actions": 2,
+            "changed_stop_or_continuation_actions": 0,
+            "complete_state_graph_enumerated": true,
+            "evaluated_law": {
+              "C_max_upper": 1.0000000000000002,
+              "C_min_lower": 0.9999999999999999,
+              "T_max_upper": 1.000000000000038,
+              "T_min_lower": 0.9999999999999164,
+              "branch_absolute_error_bound": 1.8189894035458565e-12,
+              "epistemic_uncertainty_claimed": false,
+              "history_source": "ordered successful observations in internally generated full State",
+              "law": "exact row-normalized stored T and C; exact complements of reliability and failure",
+              "market_law_authenticated": false,
+              "policy_features": "unchanged native raw-table encoder; actual candidate and baseline forward",
+              "posterior_absolute_error_bound": 4.547473508864641e-13,
+              "probability_source": "Engine endpoint bank and native completion weights",
+              "zero_support_extended": false
+            },
+            "negative_one_step_advantage_is_a_rejection_rule": false,
+            "public_sha256": "1b51c51f450a0c4acea6c8b20750aa0a9dbf89762d505b797952dc96c160caab",
+            "root_gross_gain": {
+              "hi": 0.0,
+              "lo": 0.0
+            },
+            "root_gross_gain_lower_f64_bits": "0000000000000000",
+            "root_one_step_advantage": {
+              "hi": 0.0,
+              "lo": 0.0
+            },
+            "states_checked": 442,
+            "states_enumerated": 442,
+            "unresolved_states": 0,
+            "world_id": "hepta-fit53-common-c64-d64-g64-46f2-20261202/v1/IID/0"
+          },
+          {
+            "accepted": true,
+            "all_state_gross_noninferiority": true,
+            "certified_negative_one_step_advantage_compensated_states": 0,
+            "certified_negative_states": 0,
+            "changed_actions": 88,
+            "changed_stop_or_continuation_actions": 0,
+            "complete_state_graph_enumerated": true,
+            "evaluated_law": {
+              "C_max_upper": 1.0000000000000002,
+              "C_min_lower": 0.9999999999999999,
+              "T_max_upper": 1.000000000000038,
+              "T_min_lower": 0.9999999999999164,
+              "branch_absolute_error_bound": 1.8189894035458565e-12,
+              "epistemic_uncertainty_claimed": false,
+              "history_source": "ordered successful observations in internally generated full State",
+              "law": "exact row-normalized stored T and C; exact complements of reliability and failure",
+              "market_law_authenticated": false,
+              "policy_features": "unchanged native raw-table encoder; actual candidate and baseline forward",
+              "posterior_absolute_error_bound": 4.547473508864641e-13,
+              "probability_source": "Engine endpoint bank and native completion weights",
+              "zero_support_extended": false
+            },
+            "negative_one_step_advantage_is_a_rejection_rule": false,
+            "public_sha256": "16cf08ada19c85c54116326ec6492119b8e9704a67852dd6c14e31ee04c1ef2d",
+            "root_gross_gain": {
+              "hi": 0.0473710500992648,
+              "lo": 0.047371050094125774
+            },
+            "root_gross_gain_lower_f64_bits": "3fa84104addce6be",
+            "root_one_step_advantage": {
+              "hi": 0.0473710500992648,
+              "lo": 0.047371050094125774
+            },
+            "states_checked": 350,
+            "states_enumerated": 350,
+            "unresolved_states": 0,
+            "world_id": "hepta-fit53-common-c64-d64-g64-46f2-20261202/v1/OOD/0"
+          }
+        ],
+        "worlds_checked": 2,
+        "worlds_requested": 2,
+        "zero_support_extended": false
+      },
+      "elapsed_seconds": 0.053861483989749104,
+      "native_report_seconds": 0.048339811,
+      "request_sha256": "517dad6d7ffc2ea8fed67fb79bc3345f1b66ec18791127d6c14da39aad485558",
+      "response_bytes": 1279461,
+      "response_sha256": "80732f1420a7dea2865688b5655388a3999cc162ecc610784646d9dcade9b145",
+      "state_counts": [
+        442,
+        350
+      ],
+      "target_action_mismatches": 0,
+      "world_qualities": [
+        {
+          "accepted": false,
+          "all_state_gross_noninferiority": true,
+          "branch_absolute_error_bound": 1.8189894035458565e-12,
+          "branch_law": "exact row-normalized stored T/C, exact complements of stored failure/reliability, interval enclosure; fixed native positive support",
+          "complete_requested_cohort_evaluated": true,
+          "cost_independently_calibrated": false,
+          "coverage": "all positive-support complete causal States for supplied schedules, including exact charge words",
+          "declared_edit_cost": 0.0,
+          "external_environment_authenticated": false,
+          "fee_law": "exact represented successor.charges minus state.charges word; inside each weighted branch",
+          "full_requested_cohort_qualified": false,
+          "market_noninferiority": false,
+          "minimum_net_gain": 0.0,
+          "policy_feature_law": "unchanged native raw-table physical encoder and actual baseline/candidate networks",
+          "posterior_absolute_error_bound": 4.547473508864641e-13,
+          "proof": "coupled full-policy Delta intersected with independent candidate-minus-baseline value bands",
+          "states_enumerated": 442,
+          "terminal_law": "exact normalized-law endpoint conditional on complete successful history; shared posterior enclosure",
+          "uniform_cohort_mean_gross_gain": {
+            "hi": 0.0,
+            "lo": 0.0
+          },
+          "uniform_cohort_mean_net_gain": {
+            "hi": -0.0,
+            "lo": -0.0
+          },
+          "verdict": "NO_STRICT_VALUE_GAIN",
+          "worlds": [
+            {
+              "accepted": true,
+              "all_state_gross_noninferiority": true,
+              "certified_negative_one_step_advantage_compensated_states": 0,
+              "certified_negative_states": 0,
+              "changed_actions": 2,
+              "changed_stop_or_continuation_actions": 0,
+              "complete_state_graph_enumerated": true,
+              "evaluated_law": {
+                "C_max_upper": 1.0000000000000002,
+                "C_min_lower": 0.9999999999999999,
+                "T_max_upper": 1.000000000000038,
+                "T_min_lower": 0.9999999999999164,
+                "branch_absolute_error_bound": 1.8189894035458565e-12,
+                "epistemic_uncertainty_claimed": false,
+                "history_source": "ordered successful observations in internally generated full State",
+                "law": "exact row-normalized stored T and C; exact complements of reliability and failure",
+                "market_law_authenticated": false,
+                "policy_features": "unchanged native raw-table encoder; actual candidate and baseline forward",
+                "posterior_absolute_error_bound": 4.547473508864641e-13,
+                "probability_source": "Engine endpoint bank and native completion weights",
+                "zero_support_extended": false
+              },
+              "negative_one_step_advantage_is_a_rejection_rule": false,
+              "public_sha256": "1b51c51f450a0c4acea6c8b20750aa0a9dbf89762d505b797952dc96c160caab",
+              "root_gross_gain": {
+                "hi": 0.0,
+                "lo": 0.0
+              },
+              "root_gross_gain_lower_f64_bits": "0000000000000000",
+              "root_one_step_advantage": {
+                "hi": 0.0,
+                "lo": 0.0
+              },
+              "states_checked": 442,
+              "states_enumerated": 442,
+              "unresolved_states": 0,
+              "world_id": "hepta-fit53-common-c64-d64-g64-46f2-20261202/v1/IID/0"
+            }
+          ],
+          "worlds_checked": 1,
+          "worlds_requested": 1,
+          "zero_support_extended": false
+        },
+        {
+          "accepted": true,
+          "all_state_gross_noninferiority": true,
+          "branch_absolute_error_bound": 1.8189894035458565e-12,
+          "branch_law": "exact row-normalized stored T/C, exact complements of stored failure/reliability, interval enclosure; fixed native positive support",
+          "complete_requested_cohort_evaluated": true,
+          "cost_independently_calibrated": false,
+          "coverage": "all positive-support complete causal States for supplied schedules, including exact charge words",
+          "declared_edit_cost": 0.0,
+          "external_environment_authenticated": false,
+          "fee_law": "exact represented successor.charges minus state.charges word; inside each weighted branch",
+          "full_requested_cohort_qualified": true,
+          "market_noninferiority": false,
+          "minimum_net_gain": 0.0,
+          "policy_feature_law": "unchanged native raw-table physical encoder and actual baseline/candidate networks",
+          "posterior_absolute_error_bound": 4.547473508864641e-13,
+          "proof": "coupled full-policy Delta intersected with independent candidate-minus-baseline value bands",
+          "states_enumerated": 350,
+          "terminal_law": "exact normalized-law endpoint conditional on complete successful history; shared posterior enclosure",
+          "uniform_cohort_mean_gross_gain": {
+            "hi": 0.0473710500992648,
+            "lo": 0.047371050094125774
+          },
+          "uniform_cohort_mean_net_gain": {
+            "hi": 0.0473710500992648,
+            "lo": 0.047371050094125774
+          },
+          "verdict": "FIXED_COHORT_POLICY_VALUE_GAIN_QUALIFIED",
+          "worlds": [
+            {
+              "accepted": true,
+              "all_state_gross_noninferiority": true,
+              "certified_negative_one_step_advantage_compensated_states": 0,
+              "certified_negative_states": 0,
+              "changed_actions": 88,
+              "changed_stop_or_continuation_actions": 0,
+              "complete_state_graph_enumerated": true,
+              "evaluated_law": {
+                "C_max_upper": 1.0000000000000002,
+                "C_min_lower": 0.9999999999999999,
+                "T_max_upper": 1.000000000000038,
+                "T_min_lower": 0.9999999999999164,
+                "branch_absolute_error_bound": 1.8189894035458565e-12,
+                "epistemic_uncertainty_claimed": false,
+                "history_source": "ordered successful observations in internally generated full State",
+                "law": "exact row-normalized stored T and C; exact complements of reliability and failure",
+                "market_law_authenticated": false,
+                "policy_features": "unchanged native raw-table encoder; actual candidate and baseline forward",
+                "posterior_absolute_error_bound": 4.547473508864641e-13,
+                "probability_source": "Engine endpoint bank and native completion weights",
+                "zero_support_extended": false
+              },
+              "negative_one_step_advantage_is_a_rejection_rule": false,
+              "public_sha256": "16cf08ada19c85c54116326ec6492119b8e9704a67852dd6c14e31ee04c1ef2d",
+              "root_gross_gain": {
+                "hi": 0.0473710500992648,
+                "lo": 0.047371050094125774
+              },
+              "root_gross_gain_lower_f64_bits": "3fa84104addce6be",
+              "root_one_step_advantage": {
+                "hi": 0.0473710500992648,
+                "lo": 0.047371050094125774
+              },
+              "states_checked": 350,
+              "states_enumerated": 350,
+              "unresolved_states": 0,
+              "world_id": "hepta-fit53-common-c64-d64-g64-46f2-20261202/v1/OOD/0"
+            }
+          ],
+          "worlds_checked": 1,
+          "worlds_requested": 1,
+          "zero_support_extended": false
+        }
+      ]
+    },
+    "negated": {
+      "changed_actions": 476,
+      "cohort_quality": {
+        "accepted": false,
+        "all_state_gross_noninferiority": false,
+        "branch_absolute_error_bound": 1.8189894035458565e-12,
+        "branch_law": "exact row-normalized stored T/C, exact complements of stored failure/reliability, interval enclosure; fixed native positive support",
+        "complete_requested_cohort_evaluated": false,
+        "external_environment_authenticated": false,
+        "fee_law": "exact represented successor.charges minus state.charges word; inside each weighted branch",
+        "full_requested_cohort_qualified": false,
+        "market_noninferiority": false,
+        "policy_feature_law": "unchanged native raw-table physical encoder and actual baseline/candidate networks",
+        "states_enumerated": 442,
+        "terminal_law": "exact normalized-law endpoint conditional on complete successful history; shared posterior enclosure",
+        "verdict": "POLICY_VALUE_NOT_QUALIFIED",
+        "worlds": [
+          {
+            "accepted": false,
+            "all_state_gross_noninferiority": false,
+            "certified_negative_one_step_advantage_compensated_states": 0,
+            "certified_negative_states": 439,
+            "changed_actions": 245,
+            "changed_stop_or_continuation_actions": 0,
+            "complete_state_graph_enumerated": true,
+            "evaluated_law": {
+              "C_max_upper": 1.0000000000000002,
+              "C_min_lower": 0.9999999999999999,
+              "T_max_upper": 1.000000000000038,
+              "T_min_lower": 0.9999999999999164,
+              "branch_absolute_error_bound": 1.8189894035458565e-12,
+              "epistemic_uncertainty_claimed": false,
+              "history_source": "ordered successful observations in internally generated full State",
+              "law": "exact row-normalized stored T and C; exact complements of reliability and failure",
+              "market_law_authenticated": false,
+              "policy_features": "unchanged native raw-table encoder; actual candidate and baseline forward",
+              "posterior_absolute_error_bound": 4.547473508864641e-13,
+              "probability_source": "Engine endpoint bank and native completion weights",
+              "zero_support_extended": false
+            },
+            "negative_one_step_advantage_is_a_rejection_rule": false,
+            "public_sha256": "1b51c51f450a0c4acea6c8b20750aa0a9dbf89762d505b797952dc96c160caab",
+            "qualification_failure_stage": "complete_policy_value_difference",
+            "reason": "CERTIFIED_NEGATIVE_POLICY_VALUE",
+            "root_gross_gain": {
+              "hi": -0.7302154742598584,
+              "lo": -0.7302154742722969
+            },
+            "root_gross_gain_lower_f64_bits": "bfe75decd7a10b6d",
+            "root_one_step_advantage": {
+              "hi": 0.0,
+              "lo": 0.0
+            },
+            "states_checked": 442,
+            "states_enumerated": 442,
+            "unresolved_states": 0,
+            "world_id": "hepta-fit53-common-c64-d64-g64-46f2-20261202/v1/IID/0"
+          }
+        ],
+        "worlds_checked": 1,
+        "worlds_requested": 2,
+        "zero_support_extended": false
+      },
+      "elapsed_seconds": 0.04895262001082301,
+      "native_report_seconds": 0.042743938,
+      "request_sha256": "6814d33de4b45f1c6fc1398c101659f5856553599c92e927f758857513670521",
+      "response_bytes": 1280318,
+      "response_sha256": "9584473afc3a92e00e50d81a95890dd6efc2edce6e11e0b5dc2f7a86a43be6d8",
+      "state_counts": [
+        442,
+        350
+      ],
+      "target_action_mismatches": 566,
+      "world_qualities": [
+        {
+          "accepted": false,
+          "all_state_gross_noninferiority": false,
+          "branch_absolute_error_bound": 1.8189894035458565e-12,
+          "branch_law": "exact row-normalized stored T/C, exact complements of stored failure/reliability, interval enclosure; fixed native positive support",
+          "complete_requested_cohort_evaluated": true,
+          "external_environment_authenticated": false,
+          "fee_law": "exact represented successor.charges minus state.charges word; inside each weighted branch",
+          "full_requested_cohort_qualified": false,
+          "market_noninferiority": false,
+          "policy_feature_law": "unchanged native raw-table physical encoder and actual baseline/candidate networks",
+          "states_enumerated": 442,
+          "terminal_law": "exact normalized-law endpoint conditional on complete successful history; shared posterior enclosure",
+          "verdict": "POLICY_VALUE_NOT_QUALIFIED",
+          "worlds": [
+            {
+              "accepted": false,
+              "all_state_gross_noninferiority": false,
+              "certified_negative_one_step_advantage_compensated_states": 0,
+              "certified_negative_states": 439,
+              "changed_actions": 245,
+              "changed_stop_or_continuation_actions": 0,
+              "complete_state_graph_enumerated": true,
+              "evaluated_law": {
+                "C_max_upper": 1.0000000000000002,
+                "C_min_lower": 0.9999999999999999,
+                "T_max_upper": 1.000000000000038,
+                "T_min_lower": 0.9999999999999164,
+                "branch_absolute_error_bound": 1.8189894035458565e-12,
+                "epistemic_uncertainty_claimed": false,
+                "history_source": "ordered successful observations in internally generated full State",
+                "law": "exact row-normalized stored T and C; exact complements of reliability and failure",
+                "market_law_authenticated": false,
+                "policy_features": "unchanged native raw-table encoder; actual candidate and baseline forward",
+                "posterior_absolute_error_bound": 4.547473508864641e-13,
+                "probability_source": "Engine endpoint bank and native completion weights",
+                "zero_support_extended": false
+              },
+              "negative_one_step_advantage_is_a_rejection_rule": false,
+              "public_sha256": "1b51c51f450a0c4acea6c8b20750aa0a9dbf89762d505b797952dc96c160caab",
+              "qualification_failure_stage": "complete_policy_value_difference",
+              "reason": "CERTIFIED_NEGATIVE_POLICY_VALUE",
+              "root_gross_gain": {
+                "hi": -0.7302154742598584,
+                "lo": -0.7302154742722969
+              },
+              "root_gross_gain_lower_f64_bits": "bfe75decd7a10b6d",
+              "root_one_step_advantage": {
+                "hi": 0.0,
+                "lo": 0.0
+              },
+              "states_checked": 442,
+              "states_enumerated": 442,
+              "unresolved_states": 0,
+              "world_id": "hepta-fit53-common-c64-d64-g64-46f2-20261202/v1/IID/0"
+            }
+          ],
+          "worlds_checked": 1,
+          "worlds_requested": 1,
+          "zero_support_extended": false
+        },
+        {
+          "accepted": false,
+          "all_state_gross_noninferiority": false,
+          "branch_absolute_error_bound": 1.8189894035458565e-12,
+          "branch_law": "exact row-normalized stored T/C, exact complements of stored failure/reliability, interval enclosure; fixed native positive support",
+          "complete_requested_cohort_evaluated": true,
+          "external_environment_authenticated": false,
+          "fee_law": "exact represented successor.charges minus state.charges word; inside each weighted branch",
+          "full_requested_cohort_qualified": false,
+          "market_noninferiority": false,
+          "policy_feature_law": "unchanged native raw-table physical encoder and actual baseline/candidate networks",
+          "states_enumerated": 350,
+          "terminal_law": "exact normalized-law endpoint conditional on complete successful history; shared posterior enclosure",
+          "verdict": "POLICY_VALUE_NOT_QUALIFIED",
+          "worlds": [
+            {
+              "accepted": false,
+              "all_state_gross_noninferiority": false,
+              "certified_negative_one_step_advantage_compensated_states": 0,
+              "certified_negative_states": 238,
+              "changed_actions": 231,
+              "changed_stop_or_continuation_actions": 0,
+              "complete_state_graph_enumerated": true,
+              "evaluated_law": {
+                "C_max_upper": 1.0000000000000002,
+                "C_min_lower": 0.9999999999999999,
+                "T_max_upper": 1.000000000000038,
+                "T_min_lower": 0.9999999999999164,
+                "branch_absolute_error_bound": 1.8189894035458565e-12,
+                "epistemic_uncertainty_claimed": false,
+                "history_source": "ordered successful observations in internally generated full State",
+                "law": "exact row-normalized stored T and C; exact complements of reliability and failure",
+                "market_law_authenticated": false,
+                "policy_features": "unchanged native raw-table encoder; actual candidate and baseline forward",
+                "posterior_absolute_error_bound": 4.547473508864641e-13,
+                "probability_source": "Engine endpoint bank and native completion weights",
+                "zero_support_extended": false
+              },
+              "negative_one_step_advantage_is_a_rejection_rule": false,
+              "public_sha256": "16cf08ada19c85c54116326ec6492119b8e9704a67852dd6c14e31ee04c1ef2d",
+              "qualification_failure_stage": "complete_policy_value_difference",
+              "reason": "CERTIFIED_NEGATIVE_POLICY_VALUE",
+              "root_gross_gain": {
+                "hi": 0.0,
+                "lo": 0.0
+              },
+              "root_gross_gain_lower_f64_bits": "0000000000000000",
+              "root_one_step_advantage": {
+                "hi": 0.0,
+                "lo": 0.0
+              },
+              "states_checked": 350,
+              "states_enumerated": 350,
+              "unresolved_states": 0,
+              "world_id": "hepta-fit53-common-c64-d64-g64-46f2-20261202/v1/OOD/0"
+            }
+          ],
+          "worlds_checked": 1,
+          "worlds_requested": 1,
+          "zero_support_extended": false
+        }
+      ]
+    },
+    "no_op": {
+      "changed_actions": 0,
+      "cohort_quality": {
+        "accepted": false,
+        "all_state_gross_noninferiority": true,
+        "branch_absolute_error_bound": 1.8189894035458565e-12,
+        "branch_law": "exact row-normalized stored T/C, exact complements of stored failure/reliability, interval enclosure; fixed native positive support",
+        "complete_requested_cohort_evaluated": true,
+        "cost_independently_calibrated": false,
+        "coverage": "all positive-support complete causal States for supplied schedules, including exact charge words",
+        "declared_edit_cost": 0.0,
+        "external_environment_authenticated": false,
+        "fee_law": "exact represented successor.charges minus state.charges word; inside each weighted branch",
+        "full_requested_cohort_qualified": false,
+        "market_noninferiority": false,
+        "minimum_net_gain": 0.0,
+        "policy_feature_law": "unchanged native raw-table physical encoder and actual baseline/candidate networks",
+        "posterior_absolute_error_bound": 4.547473508864641e-13,
+        "proof": "coupled full-policy Delta intersected with independent candidate-minus-baseline value bands",
+        "states_enumerated": 792,
+        "terminal_law": "exact normalized-law endpoint conditional on complete successful history; shared posterior enclosure",
+        "uniform_cohort_mean_gross_gain": {
+          "hi": 0.0,
+          "lo": 0.0
+        },
+        "uniform_cohort_mean_net_gain": {
+          "hi": -0.0,
+          "lo": -0.0
+        },
+        "verdict": "NO_STRICT_VALUE_GAIN",
+        "worlds": [
+          {
+            "accepted": true,
+            "all_state_gross_noninferiority": true,
+            "certified_negative_one_step_advantage_compensated_states": 0,
+            "certified_negative_states": 0,
+            "changed_actions": 0,
+            "changed_stop_or_continuation_actions": 0,
+            "complete_state_graph_enumerated": true,
+            "evaluated_law": {
+              "C_max_upper": 1.0000000000000002,
+              "C_min_lower": 0.9999999999999999,
+              "T_max_upper": 1.000000000000038,
+              "T_min_lower": 0.9999999999999164,
+              "branch_absolute_error_bound": 1.8189894035458565e-12,
+              "epistemic_uncertainty_claimed": false,
+              "history_source": "ordered successful observations in internally generated full State",
+              "law": "exact row-normalized stored T and C; exact complements of reliability and failure",
+              "market_law_authenticated": false,
+              "policy_features": "unchanged native raw-table encoder; actual candidate and baseline forward",
+              "posterior_absolute_error_bound": 4.547473508864641e-13,
+              "probability_source": "Engine endpoint bank and native completion weights",
+              "zero_support_extended": false
+            },
+            "negative_one_step_advantage_is_a_rejection_rule": false,
+            "public_sha256": "1b51c51f450a0c4acea6c8b20750aa0a9dbf89762d505b797952dc96c160caab",
+            "root_gross_gain": {
+              "hi": 0.0,
+              "lo": 0.0
+            },
+            "root_gross_gain_lower_f64_bits": "0000000000000000",
+            "root_one_step_advantage": {
+              "hi": 0.0,
+              "lo": 0.0
+            },
+            "states_checked": 442,
+            "states_enumerated": 442,
+            "unresolved_states": 0,
+            "world_id": "hepta-fit53-common-c64-d64-g64-46f2-20261202/v1/IID/0"
+          },
+          {
+            "accepted": true,
+            "all_state_gross_noninferiority": true,
+            "certified_negative_one_step_advantage_compensated_states": 0,
+            "certified_negative_states": 0,
+            "changed_actions": 0,
+            "changed_stop_or_continuation_actions": 0,
+            "complete_state_graph_enumerated": true,
+            "evaluated_law": {
+              "C_max_upper": 1.0000000000000002,
+              "C_min_lower": 0.9999999999999999,
+              "T_max_upper": 1.000000000000038,
+              "T_min_lower": 0.9999999999999164,
+              "branch_absolute_error_bound": 1.8189894035458565e-12,
+              "epistemic_uncertainty_claimed": false,
+              "history_source": "ordered successful observations in internally generated full State",
+              "law": "exact row-normalized stored T and C; exact complements of reliability and failure",
+              "market_law_authenticated": false,
+              "policy_features": "unchanged native raw-table encoder; actual candidate and baseline forward",
+              "posterior_absolute_error_bound": 4.547473508864641e-13,
+              "probability_source": "Engine endpoint bank and native completion weights",
+              "zero_support_extended": false
+            },
+            "negative_one_step_advantage_is_a_rejection_rule": false,
+            "public_sha256": "16cf08ada19c85c54116326ec6492119b8e9704a67852dd6c14e31ee04c1ef2d",
+            "root_gross_gain": {
+              "hi": 0.0,
+              "lo": 0.0
+            },
+            "root_gross_gain_lower_f64_bits": "0000000000000000",
+            "root_one_step_advantage": {
+              "hi": 0.0,
+              "lo": 0.0
+            },
+            "states_checked": 350,
+            "states_enumerated": 350,
+            "unresolved_states": 0,
+            "world_id": "hepta-fit53-common-c64-d64-g64-46f2-20261202/v1/OOD/0"
+          }
+        ],
+        "worlds_checked": 2,
+        "worlds_requested": 2,
+        "zero_support_extended": false
+      },
+      "elapsed_seconds": 0.05909912899369374,
+      "native_report_seconds": 0.052377347,
+      "request_sha256": "e059b81e5980ca5dd8adf9cbc71ec6393bfc6e3556c206a650e3b6f2a7e32659",
+      "response_bytes": 1279167,
+      "response_sha256": "e92cc10ac06b6dcd87e2d01216b8e552bec8acdbde255380c741b236889f2792",
+      "state_counts": [
+        442,
+        350
+      ],
+      "target_action_mismatches": 90,
+      "world_qualities": [
+        {
+          "accepted": false,
+          "all_state_gross_noninferiority": true,
+          "branch_absolute_error_bound": 1.8189894035458565e-12,
+          "branch_law": "exact row-normalized stored T/C, exact complements of stored failure/reliability, interval enclosure; fixed native positive support",
+          "complete_requested_cohort_evaluated": true,
+          "cost_independently_calibrated": false,
+          "coverage": "all positive-support complete causal States for supplied schedules, including exact charge words",
+          "declared_edit_cost": 0.0,
+          "external_environment_authenticated": false,
+          "fee_law": "exact represented successor.charges minus state.charges word; inside each weighted branch",
+          "full_requested_cohort_qualified": false,
+          "market_noninferiority": false,
+          "minimum_net_gain": 0.0,
+          "policy_feature_law": "unchanged native raw-table physical encoder and actual baseline/candidate networks",
+          "posterior_absolute_error_bound": 4.547473508864641e-13,
+          "proof": "coupled full-policy Delta intersected with independent candidate-minus-baseline value bands",
+          "states_enumerated": 442,
+          "terminal_law": "exact normalized-law endpoint conditional on complete successful history; shared posterior enclosure",
+          "uniform_cohort_mean_gross_gain": {
+            "hi": 0.0,
+            "lo": 0.0
+          },
+          "uniform_cohort_mean_net_gain": {
+            "hi": -0.0,
+            "lo": -0.0
+          },
+          "verdict": "NO_STRICT_VALUE_GAIN",
+          "worlds": [
+            {
+              "accepted": true,
+              "all_state_gross_noninferiority": true,
+              "certified_negative_one_step_advantage_compensated_states": 0,
+              "certified_negative_states": 0,
+              "changed_actions": 0,
+              "changed_stop_or_continuation_actions": 0,
+              "complete_state_graph_enumerated": true,
+              "evaluated_law": {
+                "C_max_upper": 1.0000000000000002,
+                "C_min_lower": 0.9999999999999999,
+                "T_max_upper": 1.000000000000038,
+                "T_min_lower": 0.9999999999999164,
+                "branch_absolute_error_bound": 1.8189894035458565e-12,
+                "epistemic_uncertainty_claimed": false,
+                "history_source": "ordered successful observations in internally generated full State",
+                "law": "exact row-normalized stored T and C; exact complements of reliability and failure",
+                "market_law_authenticated": false,
+                "policy_features": "unchanged native raw-table encoder; actual candidate and baseline forward",
+                "posterior_absolute_error_bound": 4.547473508864641e-13,
+                "probability_source": "Engine endpoint bank and native completion weights",
+                "zero_support_extended": false
+              },
+              "negative_one_step_advantage_is_a_rejection_rule": false,
+              "public_sha256": "1b51c51f450a0c4acea6c8b20750aa0a9dbf89762d505b797952dc96c160caab",
+              "root_gross_gain": {
+                "hi": 0.0,
+                "lo": 0.0
+              },
+              "root_gross_gain_lower_f64_bits": "0000000000000000",
+              "root_one_step_advantage": {
+                "hi": 0.0,
+                "lo": 0.0
+              },
+              "states_checked": 442,
+              "states_enumerated": 442,
+              "unresolved_states": 0,
+              "world_id": "hepta-fit53-common-c64-d64-g64-46f2-20261202/v1/IID/0"
+            }
+          ],
+          "worlds_checked": 1,
+          "worlds_requested": 1,
+          "zero_support_extended": false
+        },
+        {
+          "accepted": false,
+          "all_state_gross_noninferiority": true,
+          "branch_absolute_error_bound": 1.8189894035458565e-12,
+          "branch_law": "exact row-normalized stored T/C, exact complements of stored failure/reliability, interval enclosure; fixed native positive support",
+          "complete_requested_cohort_evaluated": true,
+          "cost_independently_calibrated": false,
+          "coverage": "all positive-support complete causal States for supplied schedules, including exact charge words",
+          "declared_edit_cost": 0.0,
+          "external_environment_authenticated": false,
+          "fee_law": "exact represented successor.charges minus state.charges word; inside each weighted branch",
+          "full_requested_cohort_qualified": false,
+          "market_noninferiority": false,
+          "minimum_net_gain": 0.0,
+          "policy_feature_law": "unchanged native raw-table physical encoder and actual baseline/candidate networks",
+          "posterior_absolute_error_bound": 4.547473508864641e-13,
+          "proof": "coupled full-policy Delta intersected with independent candidate-minus-baseline value bands",
+          "states_enumerated": 350,
+          "terminal_law": "exact normalized-law endpoint conditional on complete successful history; shared posterior enclosure",
+          "uniform_cohort_mean_gross_gain": {
+            "hi": 0.0,
+            "lo": 0.0
+          },
+          "uniform_cohort_mean_net_gain": {
+            "hi": -0.0,
+            "lo": -0.0
+          },
+          "verdict": "NO_STRICT_VALUE_GAIN",
+          "worlds": [
+            {
+              "accepted": true,
+              "all_state_gross_noninferiority": true,
+              "certified_negative_one_step_advantage_compensated_states": 0,
+              "certified_negative_states": 0,
+              "changed_actions": 0,
+              "changed_stop_or_continuation_actions": 0,
+              "complete_state_graph_enumerated": true,
+              "evaluated_law": {
+                "C_max_upper": 1.0000000000000002,
+                "C_min_lower": 0.9999999999999999,
+                "T_max_upper": 1.000000000000038,
+                "T_min_lower": 0.9999999999999164,
+                "branch_absolute_error_bound": 1.8189894035458565e-12,
+                "epistemic_uncertainty_claimed": false,
+                "history_source": "ordered successful observations in internally generated full State",
+                "law": "exact row-normalized stored T and C; exact complements of reliability and failure",
+                "market_law_authenticated": false,
+                "policy_features": "unchanged native raw-table encoder; actual candidate and baseline forward",
+                "posterior_absolute_error_bound": 4.547473508864641e-13,
+                "probability_source": "Engine endpoint bank and native completion weights",
+                "zero_support_extended": false
+              },
+              "negative_one_step_advantage_is_a_rejection_rule": false,
+              "public_sha256": "16cf08ada19c85c54116326ec6492119b8e9704a67852dd6c14e31ee04c1ef2d",
+              "root_gross_gain": {
+                "hi": 0.0,
+                "lo": 0.0
+              },
+              "root_gross_gain_lower_f64_bits": "0000000000000000",
+              "root_one_step_advantage": {
+                "hi": 0.0,
+                "lo": 0.0
+              },
+              "states_checked": 350,
+              "states_enumerated": 350,
+              "unresolved_states": 0,
+              "world_id": "hepta-fit53-common-c64-d64-g64-46f2-20261202/v1/OOD/0"
+            }
+          ],
+          "worlds_checked": 1,
+          "worlds_requested": 1,
+          "zero_support_extended": false
+        }
+      ]
+    }
+  },
+  "recorded_checks": 49,
+  "rpc_transcript_sha256": "0b535acb14b4d4a53f9f5c10643a06d644e4d7f0e68991ac87771cdd4d11c3ed",
+  "schema": "hepta.fit53-b49-native-review-aggregate.v1",
+  "scope": "Full private raw response retained by SHA; private States and artifact paths omitted from this review aggregate.",
+  "status": "passed",
+  "total_seconds": 0.7506514329579659
+}
