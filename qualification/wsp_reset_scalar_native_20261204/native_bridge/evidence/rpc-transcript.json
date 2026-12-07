@@ -1,0 +1,379 @@
+[
+  {
+    "session": 1,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2026-07-28",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "hepta-wsp-shadow-qualification",
+          "version": "1"
+        }
+      }
+    },
+    "request_sha256": "36958f230849e76fb59c25c5d663900ed57dce18ab027387535f4bf70d84325f",
+    "response_sha256": "714ab2fd069a253509a0508e1723041b28b7c8748839e96b342a1fa4e4602373",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "experimental": {
+            "claude/channel": {}
+          },
+          "resources": {
+            "subscribe": true
+          },
+          "tools": {}
+        },
+        "serverInfo": {
+          "name": "rmcp",
+          "version": "3.9.0"
+        },
+        "instructions": "Filesystem tools. File lines render as `N:hh|content`; `N:hh` is the line id edit tools target, and edit results are diffs with fresh ids, so edits chain without re-viewing files. Reuse returned content and ids; read complete relevant blocks, then act on them. Each response costs a round trip: first decide what you need next, then request every call that doesn't depend on another's result in that one response."
+      }
+    },
+    "elapsed_seconds": 0.0018305309931747615
+  },
+  {
+    "session": 1,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list",
+      "params": {}
+    },
+    "request_sha256": "57683c7d8945f05cdcefbb42f57c954c95ccf39624214126d2db7a02380ef724",
+    "response_sha256": "c6d11c840480a8a2a91a1d42f686335adba80f7b9dabd47babf03c6cfb063e57",
+    "response": {
+      "tool_names": [
+        "batch_edit",
+        "binary_patch_inode",
+        "binary_read",
+        "binary_upload",
+        "binary_write",
+        "directory_create",
+        "directory_move",
+        "document_edit",
+        "document_read",
+        "document_render",
+        "document_write",
+        "effective_config",
+        "execution_shadow_admit",
+        "extract_lines",
+        "file_info",
+        "file_move",
+        "hardware_snapshot",
+        "host_health",
+        "host_list",
+        "host_processes",
+        "host_signal",
+        "image_read",
+        "network_inspect",
+        "operation_cancel",
+        "operation_result",
+        "operation_start",
+        "operation_status",
+        "pdf_edit",
+        "pdf_security",
+        "privileged_action",
+        "process_cancel",
+        "process_checkpoint",
+        "process_list",
+        "process_list_page",
+        "process_read",
+        "process_start",
+        "process_status",
+        "process_wait",
+        "pty_close",
+        "pty_list",
+        "pty_read",
+        "pty_start",
+        "pty_write",
+        "rea_close_evidence_snapshot",
+        "rea_compare_web_captures",
+        "rea_evidence_session_checkpoint",
+        "rea_evidence_session_list",
+        "rea_evidence_session_resume",
+        "rea_export_evidence_bundle",
+        "rea_get_evidence_bundle",
+        "rea_import_evidence_bundle",
+        "rea_inspect_analysis_view",
+        "rea_inspect_apk_signature",
+        "rea_inspect_apk_signature_evidence",
+        "rea_inspect_application",
+        "rea_inspect_archive",
+        "rea_inspect_artifact",
+        "rea_inspect_asar",
+        "rea_inspect_elf_notes",
+        "rea_inspect_javascript_graph",
+        "rea_inspect_javascript_package",
+        "rea_inspect_model",
+        "rea_inspect_source_map",
+        "rea_inspect_web_capture",
+        "rea_model_session_list",
+        "rea_model_session_open",
+        "rea_model_session_query",
+        "rea_model_session_read",
+        "rea_read_asar_member",
+        "rea_read_evidence_bundle",
+        "rea_read_model",
+        "rea_read_preview",
+        "rea_replay_web_entry",
+        "rea_retain_preview",
+        "rea_verify_evidence",
+        "read_multiple_files",
+        "request_archive",
+        "request_cancel",
+        "request_history",
+        "request_result",
+        "request_start",
+        "request_status",
+        "search_list",
+        "search_results",
+        "search_start",
+        "search_stop",
+        "service_status",
+        "shell_start",
+        "stream_handoff_close",
+        "stream_handoff_list",
+        "stream_handoff_prepare",
+        "stream_handoff_read",
+        "stream_handoff_status",
+        "stream_handoff_write",
+        "sudo_start",
+        "text_editor",
+        "text_file_write",
+        "usage_stats",
+        "view",
+        "weight_artifact_patch",
+        "weight_artifact_restore",
+        "weight_bellman_plan",
+        "weight_cohort_patch",
+        "weight_cohort_restore",
+        "weight_continuation_certificate",
+        "weight_guarded_linear_patch",
+        "weight_linear_forward",
+        "weight_linear_ridge_plan",
+        "weight_semantic_certificate",
+        "weight_semantic_replay",
+        "workdir",
+        "worksheet_edit",
+        "worksheet_recalculate"
+      ],
+      "next_cursor": null
+    },
+    "elapsed_seconds": 0.05023611302021891
+  },
+  {
+    "session": 1,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "weight_artifact_patch",
+        "arguments": {
+          "path": "/home/qian-qi/work/wsp-reset-native-bridge-20261204-v1/result/fixtures/declared-reset-baseline.safetensors",
+          "expected_sha256": "19f70a6ed8602783aa620b32aa52a8b284e39cb6580d35c455869c0d9afaa74b",
+          "tensor_name": "reset_r",
+          "edits": [
+            {
+              "index": 0,
+              "expected_hex": "0000003f",
+              "replacement_hex": "3767bd3f"
+            }
+          ]
+        }
+      }
+    },
+    "request_sha256": "ad16f49a819a727ff9b049f6c239db92a997b4a43686089a03c8c4383824d3f1",
+    "response_sha256": "3b1fcf9f35ffb65a66a78fc3082b0b84670e38453f1989001928f2d99cc297df",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"artifact_id\":\"wa1_db047d384ceb99576646ae0847d2fe5976dc92c5792127138755208d75a120b2\",\"artifact_path\":\"/home/qian-qi/work/wsp-reset-native-bridge-20261204-v1/result/state/weight-artifacts-v1/wa1_db047d384ceb99576646ae0847d2fe5976dc92c5792127138755208d75a120b2/model.safetensors\",\"behavior_evaluated\":false,\"byte_length\":76,\"changed_bytes\":3,\"exact_no_op\":false,\"kind\":\"patch\",\"manifest_path\":\"/home/qian-qi/work/wsp-reset-native-bridge-20261204-v1/result/state/weight-artifacts-v1/wa1_db047d384ceb99576646ae0847d2fe5976dc92c5792127138755208d75a120b2/manifest.json\",\"production_eligible\":false,\"reused\":false,\"schema\":\"hepta.weight.native-artifact-receipt.v1\",\"sha256\":\"d33ce186aef4c12147012b2c8db433b0ee178f0e434610fa571e86993b89dd95\",\"source_modified\":false,\"source_sha256\":\"19f70a6ed8602783aa620b32aa52a8b284e39cb6580d35c455869c0d9afaa74b\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    "elapsed_seconds": 0.022705351002514362
+  },
+  {
+    "session": 1,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "weight_artifact_restore",
+        "arguments": {
+          "artifact_id": "wa1_db047d384ceb99576646ae0847d2fe5976dc92c5792127138755208d75a120b2"
+        }
+      }
+    },
+    "request_sha256": "7c1874a48ca86964249ae7e36e02fbfc5ccb47febccc6acf58a7a86f2284a208",
+    "response_sha256": "73e1a6b764ed683b52ee2f7e6d099ba8a45e1e36908f404153054c409ff7bb5e",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"artifact_id\":\"wa1_2159e778335040617bb3b0763b7676092c421b5a1817b8fdf757e806e980e617\",\"artifact_path\":\"/home/qian-qi/work/wsp-reset-native-bridge-20261204-v1/result/state/weight-artifacts-v1/wa1_2159e778335040617bb3b0763b7676092c421b5a1817b8fdf757e806e980e617/model.safetensors\",\"behavior_evaluated\":false,\"byte_length\":76,\"changed_bytes\":3,\"exact_no_op\":false,\"kind\":\"restore\",\"manifest_path\":\"/home/qian-qi/work/wsp-reset-native-bridge-20261204-v1/result/state/weight-artifacts-v1/wa1_2159e778335040617bb3b0763b7676092c421b5a1817b8fdf757e806e980e617/manifest.json\",\"production_eligible\":false,\"reused\":false,\"schema\":\"hepta.weight.native-artifact-receipt.v1\",\"sha256\":\"19f70a6ed8602783aa620b32aa52a8b284e39cb6580d35c455869c0d9afaa74b\",\"source_modified\":false,\"source_sha256\":\"d33ce186aef4c12147012b2c8db433b0ee178f0e434610fa571e86993b89dd95\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    "elapsed_seconds": 0.019289785996079445
+  },
+  {
+    "session": 1,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "weight_artifact_patch",
+        "arguments": {
+          "path": "/home/qian-qi/work/wsp-reset-native-bridge-20261204-v1/result/fixtures/declared-reset-baseline.safetensors",
+          "expected_sha256": "19f70a6ed8602783aa620b32aa52a8b284e39cb6580d35c455869c0d9afaa74b",
+          "tensor_name": "reset_r",
+          "edits": [
+            {
+              "index": 0,
+              "expected_hex": "0000003f",
+              "replacement_hex": "3767bd3f"
+            }
+          ]
+        }
+      }
+    },
+    "request_sha256": "241745ce4ec134d09218e93e0760b9f2c79749d30a62cc5ad18ecc4c6b53fdce",
+    "response_sha256": "29be770317296d0fd21b2f03131f43902610621e1e19da98ce11175dab046212",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"artifact_id\":\"wa1_db047d384ceb99576646ae0847d2fe5976dc92c5792127138755208d75a120b2\",\"artifact_path\":\"/home/qian-qi/work/wsp-reset-native-bridge-20261204-v1/result/state/weight-artifacts-v1/wa1_db047d384ceb99576646ae0847d2fe5976dc92c5792127138755208d75a120b2/model.safetensors\",\"behavior_evaluated\":false,\"byte_length\":76,\"changed_bytes\":3,\"exact_no_op\":false,\"kind\":\"patch\",\"manifest_path\":\"/home/qian-qi/work/wsp-reset-native-bridge-20261204-v1/result/state/weight-artifacts-v1/wa1_db047d384ceb99576646ae0847d2fe5976dc92c5792127138755208d75a120b2/manifest.json\",\"production_eligible\":false,\"reused\":true,\"schema\":\"hepta.weight.native-artifact-receipt.v1\",\"sha256\":\"d33ce186aef4c12147012b2c8db433b0ee178f0e434610fa571e86993b89dd95\",\"source_modified\":false,\"source_sha256\":\"19f70a6ed8602783aa620b32aa52a8b284e39cb6580d35c455869c0d9afaa74b\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    "elapsed_seconds": 0.011567366018425673
+  },
+  {
+    "session": 1,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "weight_artifact_restore",
+        "arguments": {
+          "artifact_id": "wa1_db047d384ceb99576646ae0847d2fe5976dc92c5792127138755208d75a120b2"
+        }
+      }
+    },
+    "request_sha256": "b6f81754b530b0b8853d9f8b396122d2b25e6c8b1a17fd5a3a4e7c1975c78930",
+    "response_sha256": "395580ff8d115cd4d4ab634220b21b97b882181bada7aa9421502dca06f297a5",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"artifact_id\":\"wa1_2159e778335040617bb3b0763b7676092c421b5a1817b8fdf757e806e980e617\",\"artifact_path\":\"/home/qian-qi/work/wsp-reset-native-bridge-20261204-v1/result/state/weight-artifacts-v1/wa1_2159e778335040617bb3b0763b7676092c421b5a1817b8fdf757e806e980e617/model.safetensors\",\"behavior_evaluated\":false,\"byte_length\":76,\"changed_bytes\":3,\"exact_no_op\":false,\"kind\":\"restore\",\"manifest_path\":\"/home/qian-qi/work/wsp-reset-native-bridge-20261204-v1/result/state/weight-artifacts-v1/wa1_2159e778335040617bb3b0763b7676092c421b5a1817b8fdf757e806e980e617/manifest.json\",\"production_eligible\":false,\"reused\":true,\"schema\":\"hepta.weight.native-artifact-receipt.v1\",\"sha256\":\"19f70a6ed8602783aa620b32aa52a8b284e39cb6580d35c455869c0d9afaa74b\",\"source_modified\":false,\"source_sha256\":\"d33ce186aef4c12147012b2c8db433b0ee178f0e434610fa571e86993b89dd95\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    "elapsed_seconds": 0.015046358981635422
+  },
+  {
+    "session": 1,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "weight_artifact_patch",
+        "arguments": {
+          "path": "/home/qian-qi/work/wsp-reset-native-bridge-20261204-v1/result/fixtures/declared-reset-baseline.safetensors",
+          "expected_sha256": "19f70a6ed8602783aa620b32aa52a8b284e39cb6580d35c455869c0d9afaa74b",
+          "tensor_name": "reset_r",
+          "edits": [
+            {
+              "index": 0,
+              "expected_hex": "0000003f",
+              "replacement_hex": "00004040"
+            }
+          ]
+        }
+      }
+    },
+    "request_sha256": "137b70b923a9b4e9645ff1b5f7ce3b234ca2f65e27936122875ed38aeb10aecb",
+    "response_sha256": "d3d5eb07e4625985114a6d955fe09220b5ae010cbfc37983a63b7805c8eff4e4",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"artifact_id\":\"wa1_dfa4192fc6ce0448dee2375eb1afd5d2221248e9f3217d713b2c2e8cf966f90e\",\"artifact_path\":\"/home/qian-qi/work/wsp-reset-native-bridge-20261204-v1/result/state/weight-artifacts-v1/wa1_dfa4192fc6ce0448dee2375eb1afd5d2221248e9f3217d713b2c2e8cf966f90e/model.safetensors\",\"behavior_evaluated\":false,\"byte_length\":76,\"changed_bytes\":2,\"exact_no_op\":false,\"kind\":\"patch\",\"manifest_path\":\"/home/qian-qi/work/wsp-reset-native-bridge-20261204-v1/result/state/weight-artifacts-v1/wa1_dfa4192fc6ce0448dee2375eb1afd5d2221248e9f3217d713b2c2e8cf966f90e/manifest.json\",\"production_eligible\":false,\"reused\":false,\"schema\":\"hepta.weight.native-artifact-receipt.v1\",\"sha256\":\"9a52ab4ae9633afe9eb674f9db7b118241dee30c684d1c8623c7eeea29d0a549\",\"source_modified\":false,\"source_sha256\":\"19f70a6ed8602783aa620b32aa52a8b284e39cb6580d35c455869c0d9afaa74b\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    "elapsed_seconds": 0.01624787802575156
+  },
+  {
+    "session": 1,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "weight_artifact_restore",
+        "arguments": {
+          "artifact_id": "wa1_dfa4192fc6ce0448dee2375eb1afd5d2221248e9f3217d713b2c2e8cf966f90e"
+        }
+      }
+    },
+    "request_sha256": "1f6201106b0df1466bf556303e1af1204609d1dcd276c07c136f912be48ffbba",
+    "response_sha256": "22093d7a147d216c0c956b1fa6b1e7703c228e9dc7b03021b32dbecf3760efe0",
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"artifact_id\":\"wa1_b544634c948e9f208e3689c614793e3b31de55bd2f301a47ba71b32c5c677e78\",\"artifact_path\":\"/home/qian-qi/work/wsp-reset-native-bridge-20261204-v1/result/state/weight-artifacts-v1/wa1_b544634c948e9f208e3689c614793e3b31de55bd2f301a47ba71b32c5c677e78/model.safetensors\",\"behavior_evaluated\":false,\"byte_length\":76,\"changed_bytes\":2,\"exact_no_op\":false,\"kind\":\"restore\",\"manifest_path\":\"/home/qian-qi/work/wsp-reset-native-bridge-20261204-v1/result/state/weight-artifacts-v1/wa1_b544634c948e9f208e3689c614793e3b31de55bd2f301a47ba71b32c5c677e78/manifest.json\",\"production_eligible\":false,\"reused\":false,\"schema\":\"hepta.weight.native-artifact-receipt.v1\",\"sha256\":\"19f70a6ed8602783aa620b32aa52a8b284e39cb6580d35c455869c0d9afaa74b\",\"source_modified\":false,\"source_sha256\":\"9a52ab4ae9633afe9eb674f9db7b118241dee30c684d1c8623c7eeea29d0a549\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    "elapsed_seconds": 0.017283127002883703
+  }
+]

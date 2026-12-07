@@ -1,0 +1,288 @@
+{
+  "schema": "hepta.reset-scalar-independent-rust-qualification.v1",
+  "passed": true,
+  "cases": [
+    {
+      "case": "original_positive",
+      "exit_code": 0,
+      "elapsed_seconds": 0.19678730698069558,
+      "stdout_sha256": "2be57201ba3eedbb0fcf2c08be430fd8378aa208354a1ee2b5accf33b9bc5ab2",
+      "input_sha256": "1441c65e29402e2fa6e994ba5534e9b5c75026b010f4f41e3a53b445fe409d75"
+    },
+    {
+      "case": "wrong_profile",
+      "exit_code": 1,
+      "expected_error": "unsupported certificate profile",
+      "observed_error": "Error: unsupported certificate profile or altered physical/reward/belief contract\n",
+      "elapsed_seconds": 0.0015026589971967041
+    },
+    {
+      "case": "wrong_taylor_order",
+      "exit_code": 1,
+      "expected_error": "Taylor order",
+      "observed_error": "Error: fixed Taylor order changed\n",
+      "elapsed_seconds": 0.0008839989895932376
+    },
+    {
+      "case": "forged_zero_gap",
+      "exit_code": 1,
+      "expected_error": "global gap upper differs",
+      "observed_error": "Error: global gap upper differs from independent exact arithmetic\n",
+      "elapsed_seconds": 0.19235151796601713
+    },
+    {
+      "case": "looser_gap_target",
+      "exit_code": 1,
+      "expected_error": "fixed global gap target",
+      "observed_error": "Error: fixed global gap target differs from independent exact arithmetic\n",
+      "elapsed_seconds": 0.0022474119905382395
+    },
+    {
+      "case": "wrong_global_upper",
+      "exit_code": 1,
+      "expected_error": "global objective upper differs",
+      "observed_error": "Error: global objective upper differs from independent exact arithmetic\n",
+      "elapsed_seconds": 0.19617338001262397
+    },
+    {
+      "case": "forged_leaf_upper",
+      "exit_code": 1,
+      "expected_error": "leaf objective upper bound differs",
+      "observed_error": "Error: leaf objective upper bound differs from independent exact arithmetic\n",
+      "elapsed_seconds": 0.0050414890283718705
+    },
+    {
+      "case": "unproved_derivative_label",
+      "exit_code": 1,
+      "expected_error": "derivative label",
+      "observed_error": "Error: producer derivative label is not independently established\n",
+      "elapsed_seconds": 0.004089855996426195
+    },
+    {
+      "case": "missing_first_coverage",
+      "exit_code": 1,
+      "expected_error": "partition has a gap",
+      "observed_error": "Error: partition has a gap, overlap, wrong order or missing original endpoint\n",
+      "elapsed_seconds": 0.003459583967924118
+    },
+    {
+      "case": "missing_last_coverage",
+      "exit_code": 1,
+      "expected_error": "final original endpoint",
+      "observed_error": "Error: partition does not cover the final original endpoint\n",
+      "elapsed_seconds": 0.1906033469713293
+    },
+    {
+      "case": "duplicated_overlap",
+      "exit_code": 1,
+      "expected_error": "partition has a gap",
+      "observed_error": "Error: partition has a gap, overlap, wrong order or missing original endpoint\n",
+      "elapsed_seconds": 0.004358270030934364
+    },
+    {
+      "case": "nondyadic_endpoint",
+      "exit_code": 1,
+      "expected_error": "bounded dyadic representations",
+      "observed_error": "Error: leaf endpoints need bounded dyadic representations (denominator at most 2^60)\n",
+      "elapsed_seconds": 0.0033685769885778427
+    },
+    {
+      "case": "over_budget_dyadic_endpoint",
+      "exit_code": 1,
+      "expected_error": "bounded dyadic representations",
+      "observed_error": "Error: leaf endpoints need bounded dyadic representations (denominator at most 2^60)\n",
+      "elapsed_seconds": 0.003790654009208083
+    },
+    {
+      "case": "unreduced_rational",
+      "exit_code": 1,
+      "expected_error": "already be reduced",
+      "observed_error": "Error: rational must already be reduced; zero has denominator one\n",
+      "elapsed_seconds": 0.0010581300011835992
+    },
+    {
+      "case": "oversized_rational",
+      "exit_code": 1,
+      "expected_error": "bounded canonical",
+      "observed_error": "Error: rational requires bounded canonical signed numerator and positive denominator\n",
+      "elapsed_seconds": 0.0006664179963991046
+    },
+    {
+      "case": "different_serialized_f32",
+      "exit_code": 1,
+      "expected_error": "serialized F32 rational differs",
+      "observed_error": "Error: serialized F32 rational differs from independent exact arithmetic\n",
+      "elapsed_seconds": 0.0009200460044667125
+    },
+    {
+      "case": "nonfinite_serialized_f32",
+      "exit_code": 1,
+      "expected_error": "positive normal finite F32",
+      "observed_error": "Error: admitted parameter must be a positive normal finite F32 word\n",
+      "elapsed_seconds": 0.0006787009770050645
+    },
+    {
+      "case": "signed_zero_parameter",
+      "exit_code": 1,
+      "expected_error": "positive normal finite F32",
+      "observed_error": "Error: admitted parameter must be a positive normal finite F32 word\n",
+      "elapsed_seconds": 0.002025642024818808
+    },
+    {
+      "case": "changed_unedited_baseline",
+      "exit_code": 1,
+      "expected_error": "unedited baseline changed",
+      "observed_error": "Error: unedited baseline changed\n",
+      "elapsed_seconds": 0.0036138989962637424
+    },
+    {
+      "case": "forged_belief_mass",
+      "exit_code": 1,
+      "expected_error": "initial belief Laplace mass differs",
+      "observed_error": "Error: initial belief Laplace mass differs from independent exact arithmetic\n",
+      "elapsed_seconds": 0.19462024903623387
+    },
+    {
+      "case": "wrong_edit_fee",
+      "exit_code": 1,
+      "expected_error": "one-time edit fee differs",
+      "observed_error": "Error: declared one-time edit fee differs from independent exact arithmetic\n",
+      "elapsed_seconds": 0.19411101599689573
+    },
+    {
+      "case": "forged_net_gain",
+      "exit_code": 1,
+      "expected_error": "fixture net value gain differs",
+      "observed_error": "Error: fixture net value gain differs from independent exact arithmetic\n",
+      "elapsed_seconds": 0.19757732702419162
+    },
+    {
+      "case": "unbounded_all_state_net_claim",
+      "exit_code": 1,
+      "expected_error": "scope claims exceed",
+      "observed_error": "Error: scope claims exceed the fixed qualification\n",
+      "elapsed_seconds": 0.19395689596422017
+    },
+    {
+      "case": "production_authority_claim",
+      "exit_code": 1,
+      "expected_error": "scope claims exceed",
+      "observed_error": "Error: scope claims exceed the fixed qualification\n",
+      "elapsed_seconds": 0.19538978702621534
+    },
+    {
+      "case": "foreign_source_content",
+      "exit_code": 1,
+      "expected_error": "source bytes differ",
+      "observed_error": "Error: source bytes differ from prospective plan\n",
+      "elapsed_seconds": 0.0029846500256098807
+    },
+    {
+      "case": "wrong_checker_identity",
+      "exit_code": 1,
+      "expected_error": "checker source identity differs",
+      "observed_error": "Error: selected checker source identity differs\n",
+      "elapsed_seconds": 0.0010321220033802092
+    },
+    {
+      "case": "unknown_certificate_field",
+      "exit_code": 1,
+      "expected_error": "unknown field",
+      "observed_error": "Error: unknown field `PASS`, expected one of `schema`, `profile`, `contract`, `domain`, `taylor_order`, `epsilon`, `candidate`, `baseline`, `leaves`, `global_upper`, `global_gap_upper`, `belief_h_band`, `gross_value_gain_band`, `assumed_edit_fee`, `fixture_net_gain_band`, `all_state_gross_improvement`, `all_unbounded_states_net_improvement_with_positive_fee`, `fixture_cost_units`, `production_cost_priced`, `production_adoption_eligible`, `source_semantics_authenticated_by_this_arithmetic`, `model_forward`, `backward`, `gradient_steps`, `statistics`, `plan_sha256`, `sources_unchanged` at line 1 column 60636\n",
+      "elapsed_seconds": 0.0011818070197477937
+    },
+    {
+      "case": "duplicate_certificate_key",
+      "exit_code": 1,
+      "expected_error": "duplicate field",
+      "observed_error": "Error: duplicate field `profile` at line 1 column 88\n",
+      "elapsed_seconds": 0.000997908995486796
+    },
+    {
+      "case": "coherently_rebound_wrong_physics",
+      "exit_code": 1,
+      "expected_error": "fixed physical, reward, fee or belief contract",
+      "observed_error": "Error: plan changes the fixed physical, reward, fee or belief contract\n",
+      "elapsed_seconds": 0.0014233120018616319
+    },
+    {
+      "case": "changed_plan_resource_contract",
+      "exit_code": 1,
+      "expected_error": "resource/order contract changed",
+      "observed_error": "Error: fixed plan resource/order contract changed\n",
+      "elapsed_seconds": 0.0021746980492025614
+    }
+  ],
+  "positive_cases": 1,
+  "negative_cases": 29,
+  "binary": {
+    "path": "/home/qian-qi/work/wsp-reset-scalar-20261204-v1/target/release/hepta-reset-scalar-checker",
+    "bytes": 877960,
+    "sha256": "80d7c5825021cf77fbb2cd91f7a7295a849acbe005823ceef9316340200a1c8d"
+  },
+  "checker_source_sha256": "baac399f00ee0e5968a60ec20028dcfe433d95e4d5781008745b50abcf0692b3",
+  "source_files": {
+    "Cargo.toml": {
+      "bytes": 329,
+      "sha256": "afa728caddb44342430a32230f9a95b712aefcb793ef79f5ece4df9fbca94530"
+    },
+    "Cargo.lock": {
+      "bytes": 5989,
+      "sha256": "95139d02a97a3c147f7fb29caf15a6ce937216f0c5ddcc7f3badca5364445e0e"
+    },
+    "rustfmt.toml": {
+      "bytes": 33,
+      "sha256": "9aaa9837831ff31ac3f07f96d8d7d9a7ca8b38afb8d07713da52b0f8374d80a7"
+    },
+    "src/main.rs": {
+      "bytes": 895,
+      "sha256": "18ad622397df23223df191b382457298bd7e2f1318cb3a34e7b584843d39fd92"
+    },
+    "src/rational.rs": {
+      "bytes": 5616,
+      "sha256": "a70960e65cdf9c75d5ae96782c9a3f0bd3aebb0084bcdb76f5850cf209f01d23"
+    },
+    "src/schema.rs": {
+      "bytes": 4486,
+      "sha256": "42920230db5783fad3ade07db99d6450aa78457bdc6da150a9e57c10d82d41d9"
+    },
+    "src/verifier.rs": {
+      "bytes": 17131,
+      "sha256": "799954c92e4943552bd16c43281f9576586b21454b61b2039bb0ea7a96e16130"
+    },
+    "src/contract.json": {
+      "bytes": 413,
+      "sha256": "c7e70e51eedbd62bdfe8cfca68171680f1b3b3e2e2766108be7cbf5f499991d4"
+    }
+  },
+  "inputs": {
+    "PLAN.json": {
+      "bytes": 2003,
+      "sha256": "2657240accc553bf3a6964078a47b8c86ce3a5db5ce68e0eafb5b5f9b328ab53"
+    },
+    "CERTIFICATE.json": {
+      "bytes": 74397,
+      "sha256": "c1ceb52331b086d438691ebc7c02c70070424908a29819ae9b0fa5466c2b4a55"
+    },
+    "candidate.f32": {
+      "bytes": 4,
+      "sha256": "2fc670ffbb6ce9468d00f761dd1ec11a798a37f9e5bd5128f5e8d276651bb5fd"
+    },
+    "baseline.f32": {
+      "bytes": 4,
+      "sha256": "d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57"
+    },
+    "generate.py": {
+      "bytes": 9240,
+      "sha256": "c01739ea6449af4d739afb135c9447047ba8325d17667a0257160b07ec638303"
+    },
+    "THEOREM.md": {
+      "bytes": 8338,
+      "sha256": "ea19377c1f9b92a5189f2772f00e63eebca141c151ae4094826ef60b50a50505"
+    }
+  },
+  "frozen_sources_and_inputs_unchanged": true,
+  "producer_search_invoked": false,
+  "effect_authority": false,
+  "production_admission": false
+}

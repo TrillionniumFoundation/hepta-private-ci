@@ -1,0 +1,213 @@
+{
+  "actual_model_or_market_data_read": false,
+  "arithmetic": "Python arbitrary-precision integers and Fraction; no floating acceptance",
+  "authority": "DENY_ALL",
+  "case_count": 8,
+  "cases": [
+    {
+      "baseline_occupancy": [
+        "1",
+        "1",
+        "0"
+      ],
+      "baseline_value": [
+        "0",
+        "0",
+        "0"
+      ],
+      "candidate_occupancy": [
+        "1",
+        "0",
+        "1"
+      ],
+      "candidate_value": [
+        "2",
+        "-1",
+        "2"
+      ],
+      "difference": [
+        "2",
+        "-1",
+        "2"
+      ],
+      "existing_all_state_gate_must_reject": true,
+      "id": "root_gain_does_not_prove_all_state_retention",
+      "old_occupancy_surrogate": "-1",
+      "one_step_advantage": [
+        "0",
+        "-1",
+        "2"
+      ],
+      "root_gain": "2"
+    },
+    {
+      "all_state_value_noninferiority": true,
+      "baseline_occupancy": [
+        "1",
+        "0"
+      ],
+      "baseline_value": [
+        "1",
+        "0"
+      ],
+      "candidate_occupancy": [
+        "1",
+        "1"
+      ],
+      "candidate_value": [
+        "2",
+        "2"
+      ],
+      "difference": [
+        "1",
+        "2"
+      ],
+      "id": "negative_advantage_compensated_by_continuation",
+      "old_occupancy_surrogate": "-1",
+      "one_step_advantage": [
+        "-1",
+        "2"
+      ],
+      "root_gain": "1"
+    },
+    {
+      "baseline_occupancy": [
+        "1/2",
+        "1/2"
+      ],
+      "baseline_value": [
+        "0",
+        "0"
+      ],
+      "candidate_occupancy": [
+        "1/2",
+        "1/2"
+      ],
+      "candidate_value": [
+        "0",
+        "1/10"
+      ],
+      "declared_unitless_one_time_cost": "1/100",
+      "difference": [
+        "0",
+        "1/10"
+      ],
+      "id": "positive_mean_net_not_every_root_net",
+      "individual_root_net": [
+        "-1/100",
+        "9/100"
+      ],
+      "mean_net": "1/25",
+      "old_occupancy_surrogate": "1/20",
+      "one_step_advantage": [
+        "0",
+        "1/10"
+      ],
+      "root_gain": "1/20"
+    },
+    {
+      "correct_raw_branch_fee_value": "3/5",
+      "different_normalized_law_value": "1/2",
+      "id": "raw_law_fee_and_renormalization_change_value",
+      "incorrect_fee_outside_sum": "4/5",
+      "raw_row_mass": "6/5"
+    },
+    {
+      "correct_lower": "-3/2",
+      "id": "signed_interval_product_uses_opposite_endpoint",
+      "incorrect_lower_times_lower": "-1/2"
+    },
+    {
+      "child_action_a_mean": "1/2",
+      "child_action_b_mean": "1/4",
+      "clip_of_expected_utility": "1/2",
+      "exact_q32_pushforward": {
+        "-2147483648": "1/2",
+        "4294967296": "1/2"
+      },
+      "expected_path_utility": "1/4",
+      "greedy_child_mean_can_reverse_root_ranking": true,
+      "id": "clipped_path_distribution_not_scalar_mean_bellman",
+      "parent_action_a_expected_utility": "5/8",
+      "parent_action_b_expected_utility": "3/4"
+    },
+    {
+      "id": "q32_roundoff_bound_preserves_clipped_semantics",
+      "paths": [
+        {
+          "actual_error": "1/8589934592",
+          "discount_refined_error_bound": "1/8589934592",
+          "events": 1,
+          "horizon_only_error_bound": "1/8589934592",
+          "ideal_clipped": "3/8589934592",
+          "path": "positive_half_tie",
+          "q32_raw": 2
+        },
+        {
+          "actual_error": "1/8589934592",
+          "discount_refined_error_bound": "1/8589934592",
+          "events": 1,
+          "horizon_only_error_bound": "1/8589934592",
+          "ideal_clipped": "-3/8589934592",
+          "path": "negative_half_tie",
+          "q32_raw": -2
+        },
+        {
+          "actual_error": "3/57586096570152913699974892898380567793532123114264532903689671329431521032595044740083720782129802971518987656109067457577065805510327036019308994315074097345724416",
+          "discount_refined_error_bound": "13407807929942597099574024998205846127479365820592393377723561443721764030073546976801874298166903427690031858186486050853753882811946569946433649006084095/57586096570152913699974892898380567793532123114264532903689671329431521032595044740083720782129802971518987656109067457577065805510327036019308994315074097345724416",
+          "events": 512,
+          "horizon_only_error_bound": "1/16777216",
+          "ideal_clipped": "3/57586096570152913699974892898380567793532123114264532903689671329431521032595044740083720782129802971518987656109067457577065805510327036019308994315074097345724416",
+          "path": "long_geometric_roundoff",
+          "q32_raw": 0
+        },
+        {
+          "actual_error": "0",
+          "discount_refined_error_bound": "11/34359738368",
+          "events": 3,
+          "horizon_only_error_bound": "3/8589934592",
+          "ideal_clipped": "1",
+          "path": "mixed_projection",
+          "q32_raw": 4294967296
+        }
+      ]
+    },
+    {
+      "A_transpose_y": [
+        "0"
+      ],
+      "affine_action_assignment_infeasible": true,
+      "b_transpose_y": "-1/524288",
+      "id": "shared_head_can_exclude_an_unconstrained_action_program",
+      "identical_features": [
+        [
+          "1"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "nonnegative_farkas_multiplier": [
+        "1",
+        "1"
+      ],
+      "positive_margin": "1/1048576",
+      "requested_logit_signs": [
+        1,
+        -1
+      ]
+    }
+  ],
+  "cpu_seconds": 0.007968787000000005,
+  "native_binary_executed": false,
+  "native_source_pins_checked": true,
+  "optimizer_calls": 0,
+  "passed": true,
+  "plan_sha256": "0df23aa4a422f15193cb516bb1a8d41a5f5a619b54a2cda986850fd65b28aff0",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "schema": "hepta.policy-ndu-composition-exact-synthetic.v1",
+  "scope": "exact finite synthetic counterexamples and arithmetic bridges; not an NDU production integration or market qualification",
+  "source_sha256": "a37ee6628fcdd1ec95bae7c0369699ae18d8cd10650347bec53050b5b50712a7",
+  "wall_seconds": 0.005387705998145975,
+  "weight_edits": 0
+}
