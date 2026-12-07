@@ -12,7 +12,6 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
-use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
 use std::fs::File;
@@ -142,145 +141,225 @@ async fn current_parent_two_batch_cold_recovery_and_refusals() -> TestResult {
     let publisher = publisher::Publisher::new(&root, &n, memory.clock.now_unix_ms()? / 1000)?;
     let mut owner = LearningArtifactOwnerService::open(publisher.config.clone())?;
     owner.publish(publisher.request(
-        &owner, "publish-frozen-genesis", publisher.parent.manifest.clone(),
-        numeric::PARENT.to_vec(), memory.clock.now_unix_ms()? / 1000,
+        &owner,
+        "publish-frozen-genesis",
+        publisher.parent.manifest.clone(),
+        numeric::PARENT.to_vec(),
+        memory.clock.now_unix_ms()? / 1000,
     )?)?;
     let mut training = memory.fit_once(&n).await?;
-    let candidate = memory.replay(&mut training, "first-readback", |source| {
-        CompletedCellHeadPublicationV1::read_completed(source, publisher.pins())
-    }).await?;
-    let publication = publisher.candidate_request(
-        &owner, &candidate, memory.clock.now_unix_ms()? / 1000,
-    )?;
-    let published = memory.replay(&mut training, "first-publication", |source| {
-        candidate.publish(source, &mut owner, publication.clone(), memory.clock.as_ref())
-    }).await?;
+    let candidate = memory
+        .replay(&mut training, "first-readback", |source| {
+            CompletedCellHeadPublicationV1::read_completed(source, publisher.pins())
+        })
+        .await?;
+    let publication =
+        publisher.candidate_request(&owner, &candidate, memory.clock.now_unix_ms()? / 1000)?;
+    let published = memory
+        .replay(&mut training, "first-publication", |source| {
+            candidate.publish(
+                source,
+                &mut owner,
+                publication.clone(),
+                memory.clock.as_ref(),
+            )
+        })
+        .await?;
     let (snapshot, payload) = publisher.files(&owner, memory.clock.now_unix_ms()? / 1000)?;
-    let mut warm = memory.replay(&mut training, "warm-load", |source| {
-        published.load_shadow(source, &owner, snapshot, payload, memory.clock.as_ref())
-    }).await?;
+    let mut warm = memory
+        .replay(&mut training, "warm-load", |source| {
+            published.load_shadow(source, &owner, snapshot, payload, memory.clock.as_ref())
+        })
+        .await?;
+    let second_batch: Vec<_> = (0..2)
+        .map(|index| {
+            let mut input = vec![0; warm.binding().spec.source_input_width];
+            input[index] = numeric::Q;
+            input[2] = numeric::Q / 2;
+            let mut targets = vec![0, 0];
+            targets[index] = numeric::Q;
+            (input, targets)
+        })
+        .collect();
+    let second_frozen = serde_json::to_vec(&second_batch)?;
+    write_new(&root.join("second-frozen-inputs.json"), &second_frozen)?;
     let read = CellHeadParentReadRequestV1 {
         artifact_digest: warm.binding().spec.artifact_digest,
         binding_digest: warm.binding().binding_digest,
-        successor_work_digest: d("frozen-second-authored-batch-no-model-update"),
+        successor_work_digest: Digest32::of_parts(&[
+            b"authored-positive-activation-second-batch-v2-no-model-update",
+            &second_frozen,
+            &n.plan.ridge.ridge.to_bits().to_be_bytes(),
+        ]),
     };
-    let warm_bytes = memory.replay(&mut training, "warm-parent", |source| {
-        let attempt = warm.with_current_parent(
-            source, &owner, memory.clock.as_ref(), &read,
-            |a| admission(&root, "warm-parent-admission.json", a),
-            |parent| parent.artifact().to_bytes(),
-        )?;
-        assert_eq!((attempt.authority, attempt.candidate_adopted),
-                   (AuthorityPosture::DENY_ALL, false));
-        attempt.source_postcheck?;
-        attempt.artifact_postcheck?;
-        Ok(attempt.outcome)
-    }).await??;
+    let warm_bytes = memory
+        .replay(&mut training, "warm-parent", |source| {
+            let attempt = warm.with_current_parent(
+                source,
+                &owner,
+                memory.clock.as_ref(),
+                &read,
+                |a| admission(&root, "warm-parent-admission.json", a),
+                |parent| parent.artifact().to_bytes(),
+            )?;
+            assert_eq!(
+                (attempt.authority, attempt.candidate_adopted),
+                (AuthorityPosture::DENY_ALL, false)
+            );
+            attempt.source_postcheck?;
+            attempt.artifact_postcheck?;
+            Ok(attempt.outcome)
+        })
+        .await??;
     assert_eq!(warm_bytes, numeric::EXPECTED);
-    assert_eq!((warm.attempted_parent_reads(), warm.attempted_executions()), (1, 0));
+    assert_eq!(
+        (warm.attempted_parent_reads(), warm.attempted_executions()),
+        (1, 0)
+    );
     drop(warm);
     drop(training);
     drop(owner);
 
     // Reopen the actual original journal plus its independently retained witness.
     // Decoded routing data alone cannot create a completed training capability.
-    let route = CellHeadSourceSetTrainingColdRouteV1::from_bytes(
-        &std::fs::read(root.join("original-route.json"))?,
-    )?;
+    let route = CellHeadSourceSetTrainingColdRouteV1::from_bytes(&std::fs::read(
+        root.join("original-route.json"),
+    )?)?;
     let witness = FileAnchorWitnessStore::open(
-        OpenOptions::new().read(true).write(true)
+        OpenOptions::new()
+            .read(true)
+            .write(true)
             .open(root.join("independent-control-domain/fit.witness"))?,
         JournalScope {
             scope_digest: d("new-single-fit-original-journal"),
             objective_digest: n.frozen.objective_class_digest.parse()?,
         },
-        Generation::new(1)?, 2,
+        Generation::new(1)?,
+        2,
     )?;
     let mut training = memory::Training {
         journal: CellHeadSourceSetTrainingJournalV1::open(
-            OpenOptions::new().read(true).write(true).open(root.join("fit.journal"))?,
-            witness, route.owners,
+            OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(root.join("fit.journal"))?,
+            witness,
+            route.owners,
         )?,
         request: route.request,
     };
-    let mut owner = LearningArtifactOwnerService::open(publisher.config.clone())?;
+    let mut cold_config = publisher.config.clone();
+    cold_config.now = memory.clock.now_unix_ms()? / 1000;
+    let mut owner = LearningArtifactOwnerService::open(cold_config)?;
     let mut cold = load_shadow(
-        &memory, &mut training, &publisher, &mut owner, &publication, "cold-load",
-    ).await?;
-    let attempt = memory.replay(&mut training, "second-numerical-batch", |source| {
-        cold.with_current_parent(
-            source, &owner, memory.clock.as_ref(), &read,
-            |a| admission(&root, "second-batch-admission.json", a),
-            |parent| -> TestResult<CellHeadActionOnlyFitV1> {
-                assert_eq!(parent.artifact().to_bytes()?, warm_bytes);
-                assert_eq!((parent.binding().spec.artifact_digest, parent.binding().binding_digest),
-                           (read.artifact_digest, read.binding_digest));
-                let head = parent.artifact().head();
-                assert_eq!(head.generation(), Generation::new(2)?);
-                let mut encoder = CellActivationIdentityEncoderV1::new(
-                    parent.binding().spec.source_profile_digest, head.generation(),
-                    head.input_width(),
-                )?.into_owner()?;
-                let mut samples = Vec::new();
-                for (index, sign) in [1_i64, -1].into_iter().enumerate() {
-                    let mut input = vec![0; head.input_width()];
-                    input[0] = sign * numeric::Q;
-                    input[1] = numeric::Q / 2;
-                    let features = encoder.encode_for_cells(
-                        &SharedEncoderRequestV1 {
-                            request_id: id(&format!("new-authored-second-batch-{index}")),
-                            generation: head.generation(),
-                            encoder_digest: encoder.encoder_digest(),
-                            input_digest: canonical_shared_encoder_input_digest_v1(&input),
-                            input_features_q24: input,
-                        },
-                        std::slice::from_ref(head.cell_id()),
-                    )?;
-                    let mut targets_q24 = vec![0, 0];
-                    targets_q24[index] = numeric::Q;
-                    samples.push(CellHeadFitSampleV1 {
-                        row_id: d(&format!("new-authored-second-row-{index}")),
-                        source_digest: read.successor_work_digest,
-                        features, targets_q24,
-                    });
-                }
-                let fit = fit_cell_head_action_only_ridge(head, &n.plan.ridge, &samples)?;
-                let next = fit.artifact().head();
-                assert_eq!(fit.receipt().fit.parent_head_digest, head.head_digest());
-                assert_eq!(next.generation(), head.generation().next()?);
-                assert_eq!(next.cell_id(), head.cell_id());
-                let frozen_start = head.action_width() * head.input_width();
-                assert_eq!(&next.weights_q24()[frozen_start..],
-                           &head.weights_q24()[frozen_start..]);
-                assert_eq!(&next.bias_q24()[head.action_width()..],
-                           &head.bias_q24()[head.action_width()..]);
-                assert_ne!(next.head_digest(), head.head_digest());
-                Ok(fit)
-            },
-        )
-    }).await?;
-    save(&root, "second-batch-result.json", &json!({
-        "actual_attempt":format!("{attempt:?}"), "successor_model_update_issued":false,
-    }))?;
+        &memory,
+        &mut training,
+        &publisher,
+        &mut owner,
+        &publication,
+        "cold-load",
+    )
+    .await?;
+    let attempt = memory
+        .replay(&mut training, "second-numerical-batch", |source| {
+            cold.with_current_parent(
+                source,
+                &owner,
+                memory.clock.as_ref(),
+                &read,
+                |a| admission(&root, "second-batch-admission.json", a),
+                |parent| -> TestResult<CellHeadActionOnlyFitV1> {
+                    assert_eq!(parent.artifact().to_bytes()?, warm_bytes);
+                    assert_eq!(
+                        (
+                            parent.binding().spec.artifact_digest,
+                            parent.binding().binding_digest
+                        ),
+                        (read.artifact_digest, read.binding_digest)
+                    );
+                    let head = parent.artifact().head();
+                    assert_eq!(head.generation(), Generation::new(2)?);
+                    let mut encoder = CellActivationIdentityEncoderV1::new(
+                        parent.binding().spec.source_profile_digest,
+                        head.generation(),
+                        head.input_width(),
+                    )?
+                    .into_owner()?;
+                    let mut samples = Vec::new();
+                    for (index, (input, targets_q24)) in second_batch.iter().enumerate() {
+                        let features = encoder.encode_for_cells(
+                            &SharedEncoderRequestV1 {
+                                request_id: id(&format!("new-authored-second-batch-{index}")),
+                                generation: head.generation(),
+                                encoder_digest: encoder.encoder_digest(),
+                                input_digest: canonical_shared_encoder_input_digest_v1(input),
+                                input_features_q24: input.clone(),
+                            },
+                            std::slice::from_ref(head.cell_id()),
+                        )?;
+                        samples.push(CellHeadFitSampleV1 {
+                            row_id: d(&format!("new-authored-second-row-{index}")),
+                            source_digest: read.successor_work_digest,
+                            features,
+                            targets_q24: targets_q24.clone(),
+                        });
+                    }
+                    let fit = fit_cell_head_action_only_ridge(head, &n.plan.ridge, &samples)?;
+                    let next = fit.artifact().head();
+                    assert_eq!(fit.receipt().fit.parent_head_digest, head.head_digest());
+                    assert_eq!(next.generation(), head.generation().next()?);
+                    assert_eq!(next.cell_id(), head.cell_id());
+                    let frozen_start = head.action_width() * head.input_width();
+                    assert_eq!(
+                        &next.weights_q24()[frozen_start..],
+                        &head.weights_q24()[frozen_start..]
+                    );
+                    assert_eq!(
+                        &next.bias_q24()[head.action_width()..],
+                        &head.bias_q24()[head.action_width()..]
+                    );
+                    assert_ne!(next.head_digest(), head.head_digest());
+                    Ok(fit)
+                },
+            )
+        })
+        .await?;
+    save(
+        &root,
+        "second-batch-result.json",
+        &json!({
+            "actual_attempt":format!("{attempt:?}"), "successor_model_update_issued":false,
+        }),
+    )?;
     attempt.source_postcheck?;
     attempt.artifact_postcheck?;
-    assert_eq!((attempt.authority, attempt.candidate_adopted),
-               (AuthorityPosture::DENY_ALL, false));
+    assert_eq!(
+        (attempt.authority, attempt.candidate_adopted),
+        (AuthorityPosture::DENY_ALL, false)
+    );
     let second = attempt.outcome?;
     let bytes = second.artifact().to_bytes()?;
     write_new(&root.join("second-numerical-candidate.json"), &bytes)?;
-    let reloaded = CellHeadArtifactV1::from_bytes(
-        &std::fs::read(root.join("second-numerical-candidate.json"))?,
-    )?;
+    let reloaded = CellHeadArtifactV1::from_bytes(&std::fs::read(
+        root.join("second-numerical-candidate.json"),
+    )?)?;
     assert_eq!(reloaded.to_bytes()?, bytes);
     assert_eq!(reloaded.head().generation(), Generation::new(3)?);
-    assert_eq!((cold.attempted_parent_reads(), cold.attempted_executions()), (1, 0));
+    assert_eq!(
+        (cold.attempted_parent_reads(), cold.attempted_executions()),
+        (1, 0)
+    );
 
     for case in ["different-parent", "different-binding", "unbound-work"] {
         let mut rejected = load_shadow(
-            &memory, &mut training, &publisher, &mut owner, &publication,
+            &memory,
+            &mut training,
+            &publisher,
+            &mut owner,
+            &publication,
             &format!("load-{case}"),
-        ).await?;
+        )
+        .await?;
         let mut wrong = read.clone();
         match case {
             "different-parent" => wrong.artifact_digest = Digest32::of_bytes(numeric::PARENT),
@@ -288,62 +367,120 @@ async fn current_parent_two_batch_cold_recovery_and_refusals() -> TestResult {
             "unbound-work" => wrong.successor_work_digest = Digest32::ZERO,
             _ => unreachable!(),
         }
-        memory.replay(&mut training, case, |source| {
-            let result = rejected.with_current_parent(
-                source, &owner, memory.clock.as_ref(), &wrong,
-                |_| panic!("mismatched parent admitted"),
-                |_| panic!("mismatched parent consumed"),
-            );
-            assert!(matches!(result, Err(CellHeadPublicationErrorV1::Binding(_))));
-            assert_eq!(rejected.attempted_parent_reads(), 0);
-            assert!(rejected.with_current_parent(
-                source, &owner, memory.clock.as_ref(), &read,
-                |_| panic!("closed cache admitted"), |_| panic!("closed cache consumed"),
-            ).is_err());
-            Ok(())
-        }).await?;
+        memory
+            .replay(&mut training, case, |source| {
+                let result = rejected.with_current_parent(
+                    source,
+                    &owner,
+                    memory.clock.as_ref(),
+                    &wrong,
+                    |_| panic!("mismatched parent admitted"),
+                    |_| panic!("mismatched parent consumed"),
+                );
+                assert!(matches!(
+                    result,
+                    Err(CellHeadPublicationErrorV1::Binding(_))
+                ));
+                assert_eq!(rejected.attempted_parent_reads(), 0);
+                assert!(
+                    rejected
+                        .with_current_parent(
+                            source,
+                            &owner,
+                            memory.clock.as_ref(),
+                            &read,
+                            |_| panic!("closed cache admitted"),
+                            |_| panic!("closed cache consumed"),
+                        )
+                        .is_err()
+                );
+                Ok(())
+            })
+            .await?;
     }
     let mut post = load_shadow(
-        &memory, &mut training, &publisher, &mut owner, &publication, "post-load",
-    ).await?;
+        &memory,
+        &mut training,
+        &publisher,
+        &mut owner,
+        &publication,
+        "post-load",
+    )
+    .await?;
     let unavailable = ThirdReadUnavailable::new(memory.clock.clone());
-    memory.replay(&mut training, "retained-postcheck", |source| {
-        let attempt = post.with_current_parent(
-            source, &owner, &unavailable, &read,
-            |a| admission(&root, "post-admission.json", a),
-            |parent| parent.binding().binding_digest,
-        )?;
-        assert_eq!(attempt.outcome, read.binding_digest);
-        assert!(attempt.source_postcheck.is_ok() && attempt.artifact_postcheck.is_err());
-        assert_eq!(post.attempted_parent_reads(), 1);
-        assert!(post.with_current_parent(
-            source, &owner, memory.clock.as_ref(), &read,
-            |_| panic!("failed postcheck admitted reuse"), |_| (),
-        ).is_err());
-        save(&root, "retained-postcheck.json", &json!({"actual_attempt":format!("{attempt:?}")}))?;
-        Ok(())
-    }).await?;
+    memory
+        .replay(&mut training, "retained-postcheck", |source| {
+            let attempt = post.with_current_parent(
+                source,
+                &owner,
+                &unavailable,
+                &read,
+                |a| admission(&root, "post-admission.json", a),
+                |parent| parent.binding().binding_digest,
+            )?;
+            assert_eq!(attempt.outcome, read.binding_digest);
+            assert!(attempt.source_postcheck.is_ok() && attempt.artifact_postcheck.is_err());
+            assert_eq!(post.attempted_parent_reads(), 1);
+            assert!(
+                post.with_current_parent(
+                    source,
+                    &owner,
+                    memory.clock.as_ref(),
+                    &read,
+                    |_| panic!("failed postcheck admitted reuse"),
+                    |_| (),
+                )
+                .is_err()
+            );
+            save(
+                &root,
+                "retained-postcheck.json",
+                &json!({"actual_attempt":format!("{attempt:?}")}),
+            )?;
+            Ok(())
+        })
+        .await?;
     let mut withdrawn = load_shadow(
-        &memory, &mut training, &publisher, &mut owner, &publication, "withdraw-load",
-    ).await?;
+        &memory,
+        &mut training,
+        &publisher,
+        &mut owner,
+        &publication,
+        "withdraw-load",
+    )
+    .await?;
     publisher.withdraw_parent(&mut owner, memory.clock.now_unix_ms()? / 1000)?;
-    memory.replay(&mut training, "ancestor-withdrawal", |source| {
-        let result = withdrawn.with_current_parent(
-            source, &owner, memory.clock.as_ref(), &read,
-            |_| panic!("withdrawn ancestor admitted"), |_| panic!("withdrawn ancestor consumed"),
-        );
-        assert!(result.is_err());
-        assert_eq!(withdrawn.attempted_parent_reads(), 0);
-        save(&root, "withdrawn-parent.json", &json!({"actual_error":format!("{:?}",result.err())}))?;
-        Ok(())
-    }).await?;
-    save(&root, "summary.json", &json!({
-        "authorized_synthetic_fits":1, "successor_numerical_probes":1,
-        "parent_sha256":read.artifact_digest.to_string(),
-        "second_candidate_sha256":Digest32::of_bytes(&bytes).to_string(),
-        "generations":[1,2,3], "cold_original_journal_and_artifact_owner":true,
-        "provider_calls":0, "candidate_adopted":false, "proof_of_useful_work":false,
-    }))?;
+    memory
+        .replay(&mut training, "ancestor-withdrawal", |source| {
+            let result = withdrawn.with_current_parent(
+                source,
+                &owner,
+                memory.clock.as_ref(),
+                &read,
+                |_| panic!("withdrawn ancestor admitted"),
+                |_| panic!("withdrawn ancestor consumed"),
+            );
+            assert!(result.is_err());
+            assert_eq!(withdrawn.attempted_parent_reads(), 0);
+            save(
+                &root,
+                "withdrawn-parent.json",
+                &json!({"actual_error":format!("{:?}",result.err())}),
+            )?;
+            Ok(())
+        })
+        .await?;
+    save(
+        &root,
+        "summary.json",
+        &json!({
+            "authorized_synthetic_fits":1, "successor_numerical_probes":1,
+            "parent_sha256":read.artifact_digest.to_string(),
+            "second_candidate_sha256":Digest32::of_bytes(&bytes).to_string(),
+            "generations":[1,2,3], "cold_original_journal_and_artifact_owner":true,
+            "provider_calls":0, "candidate_adopted":false, "proof_of_useful_work":false,
+        }),
+    )?;
     memory.memory.close().await;
     Ok(())
 }

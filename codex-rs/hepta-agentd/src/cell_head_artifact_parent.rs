@@ -116,7 +116,9 @@ impl CellHeadPublishedShadowV1 {
         if current.receipt().head_digest != admission.registry_head_digest
             || current.witness_digest() != admission.registry_witness_digest
         {
-            return Err(Error::Binding("Artifact CURRENT changed during parent admission"));
+            return Err(Error::Binding(
+                "Artifact CURRENT changed during parent admission",
+            ));
         }
         let next = self
             .attempted_parent_reads
