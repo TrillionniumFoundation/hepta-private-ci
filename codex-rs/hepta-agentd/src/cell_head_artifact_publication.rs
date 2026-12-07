@@ -42,6 +42,17 @@ mod parent;
 pub use parent::CellHeadParentReadAttemptV1;
 pub use parent::CellHeadParentReadRequestV1;
 pub use parent::CurrentCellHeadParentV1;
+#[cfg(unix)]
+#[path = "cell_head_artifact_parent_use.rs"]
+mod parent_use;
+#[cfg(unix)]
+pub use parent_use::CellHeadDerivedParentAttemptV1;
+#[cfg(unix)]
+pub use parent_use::CellHeadParentUseAdmissionV1;
+#[cfg(unix)]
+pub use parent_use::CellHeadParentUsePublicationIdentityV1;
+#[cfg(unix)]
+pub use parent_use::CellHeadParentUsePublicationOriginV1;
 #[path = "cell_head_artifact_reopen.rs"]
 mod reopen;
 #[path = "cell_head_artifact_shadow.rs"]
@@ -92,6 +103,9 @@ pub enum CellHeadPublicationErrorV1 {
     Head(#[from] CellActionHeadErrorV1),
     #[error("authority clock: {0}")]
     Clock(#[from] AuthorityTrustError),
+    #[cfg(unix)]
+    #[error("derived ParentUse: {0}")]
+    ParentUse(#[from] crate::HostCurrentCutMemoryErrorV1),
     #[error("host shadow admission I/O: {0}")]
     HostIo(#[from] std::io::Error),
     #[error("publication refused; exact historical acknowledgement readback retained: {cause}")]
