@@ -1,0 +1,98 @@
+{
+  "families": {
+    "affine_clip": {
+      "ensemble_errors": 20,
+      "ensemble_feature_plus_chosen_oracle_seconds": 59.546854282,
+      "head0_errors": 20,
+      "head1_errors": 20,
+      "head_disagreements": 0,
+      "oracle_check_first_then_other_calls": 28,
+      "oracle_replay_measured_seconds": 0.7003096569999999,
+      "oracle_solvable": 20,
+      "pairs": 20
+    },
+    "interval_count": {
+      "ensemble_errors": 20,
+      "ensemble_feature_plus_chosen_oracle_seconds": 62.344816411,
+      "head0_errors": 20,
+      "head1_errors": 20,
+      "head_disagreements": 0,
+      "oracle_check_first_then_other_calls": 27,
+      "oracle_replay_measured_seconds": 0.7365121840000001,
+      "oracle_solvable": 20,
+      "pairs": 20
+    },
+    "remove_prefix": {
+      "ensemble_errors": 0,
+      "ensemble_feature_plus_chosen_oracle_seconds": 58.31200058899999,
+      "head0_errors": 0,
+      "head1_errors": 0,
+      "head_disagreements": 0,
+      "oracle_check_first_then_other_calls": 32,
+      "oracle_replay_measured_seconds": 0.7952175779999999,
+      "oracle_solvable": 20,
+      "pairs": 20
+    },
+    "split_clean": {
+      "ensemble_errors": 20,
+      "ensemble_feature_plus_chosen_oracle_seconds": 59.456968227000004,
+      "head0_errors": 20,
+      "head1_errors": 20,
+      "head_disagreements": 0,
+      "oracle_check_first_then_other_calls": 26,
+      "oracle_replay_measured_seconds": 0.643918646,
+      "oracle_solvable": 20,
+      "pairs": 20
+    },
+    "stable_unique": {
+      "ensemble_errors": 0,
+      "ensemble_feature_plus_chosen_oracle_seconds": 58.41286573000001,
+      "head0_errors": 0,
+      "head1_errors": 0,
+      "head_disagreements": 0,
+      "oracle_check_first_then_other_calls": 24,
+      "oracle_replay_measured_seconds": 0.606518922,
+      "oracle_solvable": 20,
+      "pairs": 20
+    },
+    "window_sum": {
+      "ensemble_errors": 0,
+      "ensemble_feature_plus_chosen_oracle_seconds": 60.154766535000014,
+      "head0_errors": 0,
+      "head1_errors": 20,
+      "head_disagreements": 20,
+      "oracle_check_first_then_other_calls": 29,
+      "oracle_replay_measured_seconds": 0.749426729,
+      "oracle_solvable": 20,
+      "pairs": 20
+    }
+  },
+  "interpretation": "Post-selection calibration failed under the new numeric/source distribution. Same labels and old confirmation remain sealed as negative evidence. Future diagnostics on these rows are development only.",
+  "new_independent_cases": 0,
+  "new_model_forwards": 0,
+  "operation_costs": {
+    "asset_verification": {
+      "count": 1,
+      "cpu_seconds": 1.75612204,
+      "wall_seconds": 1.773016313
+    },
+    "independent_software_execution": {
+      "count": 240,
+      "cpu_seconds": 0.336078809,
+      "wall_seconds": 6.119045196
+    },
+    "model_features": {
+      "count": 240,
+      "cpu_seconds": 1355.929308702,
+      "wall_seconds": 355.142264502
+    },
+    "model_load": {
+      "count": 2,
+      "cpu_seconds": 20.54662218,
+      "wall_seconds": 26.857753617
+    }
+  },
+  "oracle_timing_scope": "Logical check-until-success control recomposed from original actual isolated child-process timings; not a new independent end-to-end baseline run. Full feature/model setup costs are separate; no fabricated new compute.",
+  "root_recomputed_report_exact": true,
+  "schema": "hepta.selected-pair-failure-diagnosis.v1"
+}
