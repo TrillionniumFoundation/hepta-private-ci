@@ -1,0 +1,52 @@
+{
+  "source_commit": "1a4be498c0621dc31992789b91ec6aacbf3cea3a",
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-c",
+        "import hashlib,json,os,shutil,subprocess,sys,time\nfrom datetime import datetime,timezone\nfrom pathlib import Path\nx=json.load(sys.stdin)\nbase=Path('/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2')\nrun=base/'null_response_v1';run.mkdir(exist_ok=False)\nsource=run/'source';shutil.copytree(base/'readout_geometry_v1/source',source)\nrel=Path('qualification/hcsn_continuation_20261207/clock_sensitivity/null_response')\n(source/rel).mkdir(exist_ok=False)\nfor name,value in x['files'].items():\n assert hashlib.sha256(value.encode()).hexdigest()==x['sha256'][name]\n with (source/rel/name).open('x') as f:f.write(value)\n(run/'SOURCE.json').write_text(json.dumps({'source_commit':x['source_commit'],'source_sha256':x['sha256'],'frozen_at_utc':datetime.now(timezone.utc).isoformat()},indent=2)+'\\n')\ncommands=[['probe.py','--output',str(run/'results'),'--previous',str(base/'readout_geometry_v1/check'),'--trained',str(base/'readout_geometry_v1/training')],['summarize.py','--output',str(run/'results')]]\nenv=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1')\nfor i,args in enumerate(commands):\n cmd=[sys.executable,str(rel/args[0]),*args[1:]];began=time.perf_counter()\n with (run/f'stage{i}.stdout').open('x') as stdout,(run/f'stage{i}.stderr').open('x') as stderr:\n  result=subprocess.run(cmd,cwd=source,env=env,stdout=stdout,stderr=stderr,timeout=600)\n receipt={'stage':args[0],'exit_code':result.returncode,'seconds':time.perf_counter()-began,'command':cmd}\n (run/f'stage{i}.json').write_text(json.dumps(receipt,indent=2)+'\\n');print(json.dumps(receipt),flush=True)\n if result.returncode:sys.exit(result.returncode)\n"
+      ],
+      "created_unix_ms": 1796660161540,
+      "cwd": null,
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2514a6c04-e37d-18e29",
+      "idempotency_key": "hepta-ca1a-clock-null-response-v1-1a4be498-20261207",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2514a6c04-e37d-18e29",
+      "request_digest": "a317dd59a06583e10a8da8096e4b8609d8f4ba5226a6235acf1d7818c5ad4ff1",
+      "request_fingerprint": 11752105129659433000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2514a6c04-e37d-18e29"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2514a6c04-e37d-18e29"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "archive": {
+    "metadata_path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/null_response_metadata_v1.tar.gz",
+    "metadata_bytes": 291325,
+    "metadata_sha256": "4c92363ff20cf45c5123e8f98d6e45d222e28f4ece4dbc9c7afa561c85c34d18",
+    "metadata_members": 11,
+    "source_commit": "1a4be498c0621dc31992789b91ec6aacbf3cea3a",
+    "raw_files": [
+      {
+        "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/null_response_v1/results/reference_arrays.npz",
+        "bytes": 7983910,
+        "sha256": "41d14f9dc6a0f60a080bf20e92edb3323d189f9783e67affed9d861ae3247564"
+      }
+    ],
+    "raw_arrays_copied_to_workspace": false,
+    "original_unknown_confirmation_recomputed": false
+  }
+}
