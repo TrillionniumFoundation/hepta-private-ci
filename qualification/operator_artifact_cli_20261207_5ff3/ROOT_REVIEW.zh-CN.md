@@ -1,0 +1,13 @@
+# Stage4B 原生Artifact CLI：root独立复核
+
+源/证据冻结commit ee0cafa116c22a3f353f83c0bad6c32f22ab612f；codex-rs格式后树70fdb90336afc7bcf0838dc7bd7c2286d8e1ee55。root完整阅读六个新增实现模块、271行实际subprocess集成测试、两个fixture helper和README/verification，并从真实stderr核对Nextest08dd824c-0c8e-432a-95bc-ddf4a3ac5020。日志SHA256756d8d67978f889a9500fee4c4154a07dd88c60cc35ad86d89c73ee414a9beb6，实际1/1 PASS、0skipped、24.771秒。没有重跑，也没有把编译失败attempt01计为fit。
+
+复核未发现阻塞“同一用户原始owner边界内，独立CLI进程恢复当前gen2父本”这个限定声明的缺陷。冷路径要求原始config/candidate/descriptor/CURRENT及选择身份pin，严格journal/witness恢复原训练事实，实际Memory重读当前Replay，再经owner真实ACK恢复Published。descriptor保留原签名，只是查找材料，不构成调用者自行铸造能力。读前/读后检查当前source、Artifact、完整祖先和撤回状态。callback仅返回带边界检查的描述信息，没有输出可转移ParentUse能力。
+
+初次Artifact发布显式新建同一用户issuer，原writer寿命300秒；这是新签发路径，与冷恢复不签发/不续期分开。原genesis必须匹配实际构造、原parent、binding和gen2候选。Memory preview释放后才发行Artifact，随后重新进入原Replay发布。独立CAS floor保存原authority、最低signed head及真实withdrawal snapshot；pending/ambiguous状态拒绝恢复。该floor是同主机不同状态边界，不是独立管理员或协调全主机回滚保护。
+
+测试实际启动producer→publish→多个cold consumer进程；六次synthetic provider调用、一次strict fit、两次Artifact发布，三次cold读。测试真实修改签名且同步更新请求descriptor hash，仍拒绝；真实移走floor/writer.lock/Memorycut/候选ACK，并检查没有静默重建；真实withdrawal registry推进原祖先撤回；真实Memory source revoke后新进程拒绝。原journal/witness/source authority registry/历史signed descriptor保持原字节。测试署名、授权和外部效用仍属同一用户合成fixture。
+
+源码host-declared build/device/runtime pins没有独立证明来源，日志中的1.47/1.72/1.91秒是冷边界整体时间，282ms parent wrapper嵌套其内；不能相加或归因为单个密码学操作。40条test编译warning原日志保留。just fix/fmt后未重跑符合AGENTS，此资格仅适用于校准Mac projection的指定目标。新增路径依赖触发的Bazel lock gate在此冻结点仍pending，不能称whole repository/Bazel通过。
+
+本阶段没有fresh ModelUpdate→gen3 CLI、长期ParentUse、Evaluation目的、真实用户B、独立效用、adoption、FinalUse或PoUW。原祖先已撤回、source已revoke且短时grant已历史化；归档测试证据不能作为现时使用许可。后续continuation必须从原authority和strictjournal恢复producer身份，不能允许调用者自由宣告或改写旧lease。
