@@ -1,0 +1,324 @@
+{
+  "actual_transport": {
+    "actor_executions": 0,
+    "actual_forwards": 2,
+    "archive": "native-transport-originals-v2.tar.gz",
+    "archive_file_count": 29,
+    "archive_independently_recomputed": true,
+    "archive_sha256": "08754d0cf9a9d624333228e742a17840497873773a1f27c961bd11dbf1f4f068",
+    "arithmetic_prediction_equivalence_claimed": false,
+    "fp32_tensor_hashes_exact": true,
+    "initial_native_result": "REFUSED original FP32 round-trip mismatch; original receipt retained",
+    "new_forwards_in_recovery": 0,
+    "new_independent_qualification_cases": 0,
+    "original_job": "1a2512bae7e-e37d-18c69",
+    "original_two_head_python_f64_parameter_witnesses_exact": true,
+    "process_elapsed_ns": 22557547921,
+    "prompt_tokens": 309,
+    "python_exit_code": 0,
+    "recovery_job": "1a251316e44-e37d-18cb4",
+    "recovery_result": "PASS",
+    "recovery_test": "actual_original_semantic_receipt_recovers_without_repeating_model_forwards"
+  },
+  "caller_gate": {
+    "authorityGranted": false,
+    "command": "python scripts/verify_hepta_callers.py verify",
+    "phase": "before required fix/fmt",
+    "raw_log_archived": false,
+    "rustFilesScanned": 6698,
+    "status": "PASS_HEPTA_CALLER_CLOSED_SET"
+  },
+  "claims": {
+    "candidate_authority": "NO_ADOPTION",
+    "existing_14d_recipe": "UNCHANGED_POLICY_IMITATION",
+    "failed_qwen_selected_policy": "HOLD",
+    "new_recipe": "shared binary GoalError on executed candidate's own full1024 signed FP32 features; no row for unexecuted candidate",
+    "ordinary_daemon_automatic_real_feedback_learning": "NOT_YET_DEMONSTRATED",
+    "real_actor_to_observed_goal_error_fit": "NOT_YET_DEMONSTRATED",
+    "rsi": "NOT_DEMONSTRATED"
+  },
+  "crate_gate": {
+    "command": "just test -p codex-hepta-agentd",
+    "compile_elapsed_seconds": 261,
+    "exit_code": 0,
+    "failed": 0,
+    "host": "desktop",
+    "job_id": "1a25139fb2e-e37d-18d22",
+    "nextest_run": "16122171-f90b-49f0-8a19-22de4b44c982",
+    "passed": 387,
+    "skipped": 9,
+    "slow": 4,
+    "summary": [
+      {
+        "audit_recorded": true,
+        "job_id": "1a25139fb2e-e37d-18d22",
+        "stderr": {
+          "bytes_hex": "2020202020202020534c4f57205b3e2033302e303030735d2028e29480e29480e29480e29480e29480e29480e294802920636f6465782d68657074612d6167656e74643a3a73757065727669736f72645f70726f647563745f65326520666976655f7265616c5f6167656e74735f737572766976655f6461656d6f6e5f726573746172745f616e645f69736f6c6174655f6f6e655f6167656e745f72656c656173655f6368616e6765730a202020202020202050415353205b202033302e383835735d20283338362f3338372920636f6465782d68657074612d6167656e74643a3a73757065727669736f72645f70726f647563745f65326520666976655f7265616c5f6167656e74735f737572766976655f6461656d6f6e5f726573746172745f616e645f69736f6c6174655f6f6e655f6167656e745f72656c656173655f6368616e6765730a202020202020202050415353205b202032342e303834735d20283338372f3338372920636f6465782d68657074612d6167656e74643a3a74776f5f6167656e745f7475726e5f7265636f76657279206b696c6c65645f6167656e745f7265636f766572735f73616d655f7475726e5f7468656e5f646973706174636865735f71756575655f6f6e63655f7768696c655f706565725f73746179735f6c6976650ae29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e294800a202020202053756d6d617279205b203233302e323937735d203338372074657374732072756e3a203338372070617373656420283420736c6f77292c203920736b69707065640a",
+          "eof": true,
+          "next_offset": 119886,
+          "offset": 119290,
+          "size": 119886,
+          "text": "        SLOW [> 30.000s] (───────) codex-hepta-agentd::supervisord_product_e2e five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_changes\n        PASS [  30.885s] (386/387) codex-hepta-agentd::supervisord_product_e2e five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_changes\n        PASS [  24.084s] (387/387) codex-hepta-agentd::two_agent_turn_recovery killed_agent_recovers_same_turn_then_dispatches_queue_once_while_peer_stays_live\n────────────\n     Summary [ 230.297s] 387 tests run: 387 passed (4 slow), 9 skipped\n"
+        },
+        "stdout": {
+          "bytes_hex": "",
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        }
+      }
+    ],
+    "terminal": [
+      {
+        "at_unix_ms": 1796659593220,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a25139fb2e-e37d-18d22",
+        "launch_nonce": "70e59b2f65e620f92368dc8bae119e27",
+        "log_bytes": {
+          "stderr": {
+            "seen": 119886,
+            "stored": 119886
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    ],
+    "test_elapsed_seconds": 230.297
+  },
+  "ignored_tests": "9 repository-default ignored cases require explicit original reports/model assets/provider endpoints or credentials, a separate history profile, or a parent subprocess entrypoint; one original model-receipt recovery was run explicitly as described above.",
+  "protocol_tests": {
+    "actual_durable_ledger": true,
+    "actual_numeric_update": true,
+    "actual_registry_leases": true,
+    "actual_role_signatures": true,
+    "actual_source_revocation_and_outcome_correction": true,
+    "actual_sqlite": true,
+    "full_binary_parameters_and_measurements_cold_recovery": true,
+    "transport_fixtures": "HAND_AUTHORED, explicitly not actual model/program evidence"
+  },
+  "required_fix": {
+    "command": "just fix -p codex-hepta-agentd",
+    "earlier_unknown_launch": {
+      "historical_execution": "UNKNOWN",
+      "job_id": "1a2514280a9-e37d-18db2",
+      "retirement": [
+        {
+          "audit_recorded": true,
+          "business_effects_reverted": false,
+          "created_unix_ms": 1796659697001,
+          "current_process_quiescence_verified": false,
+          "directory_identity": {
+            "device": 2050,
+            "inode": 12485489,
+            "uid": 1000
+          },
+          "fence_bytes": 823,
+          "fence_sha256": "d1f5699c74570018011bad2f6eb8aa0dd404377feb560c6cd998704504a020c4",
+          "future_original_launch_fenced": true,
+          "historical_execution_outcome": "unknown",
+          "job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2514280a9-e37d-18db2",
+          "job_id": "1a2514280a9-e37d-18db2",
+          "launch_lock_identity": {
+            "device": 2050,
+            "inode": 12485490,
+            "uid": 1000
+          },
+          "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+          "original_request_must_not_be_replayed": true,
+          "request_digest": "3a66a42c4b17250bb8e5e1d13c8f9345972c5e27bef4e3533695c4f85edc1b58",
+          "retirement_observed_unix_ms": 1796659697012,
+          "retirement_publication_confirmed": true,
+          "reused_retirement": false,
+          "schema": "hepta.process-retire-unobserved-result.v1",
+          "state": "retired_unobserved",
+          "unit": "hepta-runtime-job-1a2514280a9-e37d-18db2"
+        }
+      ],
+      "unit_observation": [
+        {
+          "services": [
+            {
+              "exit_code": 0,
+              "name": "hepta-runtime-job-1a2514280a9-e37d-18db2",
+              "observations": [
+                {
+                  "exit_code": 0,
+                  "observation_complete": true,
+                  "properties": {
+                    "ActiveState": "inactive",
+                    "Description": "hepta-runtime-job-1a2514280a9-e37d-18db2.service",
+                    "ExecMainStatus": "0",
+                    "InvocationID": "",
+                    "LoadState": "not-found",
+                    "MainPID": "0",
+                    "Result": "success",
+                    "SubState": "dead",
+                    "UnitFileState": ""
+                  },
+                  "properties_truncated": [],
+                  "scope": "system",
+                  "stderr": "",
+                  "stderr_truncated": false
+                },
+                {
+                  "exit_code": 0,
+                  "observation_complete": true,
+                  "properties": {
+                    "ActiveState": "inactive",
+                    "Description": "hepta-runtime-job-1a2514280a9-e37d-18db2.service",
+                    "ExecMainStatus": "0",
+                    "InvocationID": "",
+                    "LoadState": "not-found",
+                    "MainPID": "0",
+                    "Result": "success",
+                    "SubState": "dead",
+                    "UnitFileState": ""
+                  },
+                  "properties_truncated": [],
+                  "scope": "user",
+                  "stderr": "",
+                  "stderr_truncated": false
+                }
+              ],
+              "properties": {
+                "LoadState": "not-found"
+              },
+              "resolution": "not_found",
+              "resolution_complete": true,
+              "scope": null,
+              "stderr": ""
+            }
+          ]
+        }
+      ]
+    },
+    "exit_code": 0,
+    "job_id": "1a25143860b-e37d-18dc2",
+    "status": [
+      {
+        "at_unix_ms": 1796659815671,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a25143860b-e37d-18dc2",
+        "launch_nonce": "ffc026f19d9b34509b66a5a00f5d0165",
+        "log_bytes": {
+          "stderr": {
+            "seen": 70545,
+            "stored": 70545
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    ],
+    "warnings_present": true
+  },
+  "required_fmt": {
+    "command": "just fmt",
+    "exit_code": 0,
+    "job_id": "1a25145a2c5-e37d-18de5",
+    "status": [
+      {
+        "at_unix_ms": 1796659854226,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a25145a2c5-e37d-18de5",
+        "launch_nonce": "1fe1f6230e552a2e0b21e5ca69bad35a",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    ]
+  },
+  "schema": "hepta.observed-goal-error-phase-gate.v1",
+  "source_after_required_fix_fmt": {
+    "commit_sha": "5bd2ef6a6f597f09ef75057ab295c5af8d696f6d",
+    "file": "observed-goal-formatted-source.json.gz",
+    "files": 21,
+    "maximum_complex_stage_changed_lines": 485,
+    "review_stages": 11,
+    "sha256": "303fd43bfa71f47f2729f6a98e58aaec30b962e88d077c3ed85f306c6014377b",
+    "tests_repeated_after_fix_fmt": false
+  },
+  "source_base_sha": "81ac8134470998bc9cdd38a99b152f6323465311",
+  "source_tested": {
+    "file": "observed-goal-tested-source.json.gz",
+    "files": 21,
+    "sha256": "9013988c6f59e3a1fcacfee2baccab26d42a249338bbbb56615a2c3347df1402"
+  }
+}
