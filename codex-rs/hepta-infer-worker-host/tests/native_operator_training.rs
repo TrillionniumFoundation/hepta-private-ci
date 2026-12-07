@@ -399,6 +399,7 @@ async fn native_operator_private_pairs_enter_real_memory_and_model_consumers_the
                     maximum_elapsed_micros: 10_000_000,
                 },
                 lease_lifetime_ms: 30_000,
+                source_lifetime_seconds: 300,
                 journal_file: fixture::private_file(&root.join("training.journal"))?,
                 witness,
             },

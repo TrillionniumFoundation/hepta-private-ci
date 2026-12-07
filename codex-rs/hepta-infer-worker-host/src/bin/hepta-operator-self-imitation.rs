@@ -68,6 +68,13 @@ mod operator_continued_publication;
 mod operator_continued_parent;
 
 #[cfg(unix)]
+#[path = "../operator_parent_use_cli.rs"]
+mod operator_parent_use_cli;
+#[cfg(unix)]
+#[path = "../operator_parent_use_restore.rs"]
+mod operator_parent_use_restore;
+
+#[cfg(unix)]
 #[tokio::main(flavor = "multi_thread", worker_threads = 2)]
 async fn main() -> std::process::ExitCode {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
@@ -83,6 +90,10 @@ async fn main() -> std::process::ExitCode {
         operator_artifact_cli::execute(std::path::Path::new(&args[1]), /*publish*/ true).await
     } else if args.len() == 2 && args[0] == "--read-current-parent" {
         operator_artifact_cli::execute(std::path::Path::new(&args[1]), /*publish*/ false).await
+    } else if args.len() == 2 && args[0] == "--issue-derived-parent-use" {
+        operator_parent_use_cli::execute(std::path::Path::new(&args[1]), /*issue*/ true).await
+    } else if args.len() == 2 && args[0] == "--read-derived-parent" {
+        operator_parent_use_cli::execute(std::path::Path::new(&args[1]), /*issue*/ false).await
     } else if args.len() == 2 && args[0] == "--verify-current-source" {
         operator_runtime_restore::verify(std::path::Path::new(&args[1])).await
     } else if args.len() == 2 && args[0] == "--inspect" {
@@ -93,7 +104,7 @@ async fn main() -> std::process::ExitCode {
         operator_runtime::validate(std::path::Path::new(&args[1]))
     } else {
         eprintln!(
-            "usage: hepta-operator-self-imitation --config ABS_PRIVATE_JSON | --validate-config ABS_PRIVATE_JSON | --inspect ABS_ORIGINAL_RUN_ROOT | --predict-candidate ABS_PRIVATE_PREDICTION_JSON | --verify-current-source ABS_PRIVATE_RESTORE_JSON | --publish-completed-artifact ABS_PRIVATE_PUBLICATION_JSON | --read-current-parent ABS_PRIVATE_PARENT_JSON | --continue-current-cell ABS_PRIVATE_CONTINUATION_JSON | --publish-continued-artifact ABS_PRIVATE_CONTINUED_PUBLICATION_JSON | --read-continued-parent ABS_PRIVATE_CONTINUED_PARENT_JSON"
+            "usage: hepta-operator-self-imitation --config ABS_PRIVATE_JSON | --validate-config ABS_PRIVATE_JSON | --inspect ABS_ORIGINAL_RUN_ROOT | --predict-candidate ABS_PRIVATE_PREDICTION_JSON | --verify-current-source ABS_PRIVATE_RESTORE_JSON | --publish-completed-artifact ABS_PRIVATE_PUBLICATION_JSON | --read-current-parent ABS_PRIVATE_PARENT_JSON | --continue-current-cell ABS_PRIVATE_CONTINUATION_JSON | --publish-continued-artifact ABS_PRIVATE_CONTINUED_PUBLICATION_JSON | --read-continued-parent ABS_PRIVATE_CONTINUED_PARENT_JSON | --issue-derived-parent-use ABS_PRIVATE_PARENT_USE_JSON | --read-derived-parent ABS_PRIVATE_PARENT_USE_JSON"
         );
         return std::process::ExitCode::FAILURE;
     };
