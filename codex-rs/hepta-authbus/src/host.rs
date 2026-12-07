@@ -7,8 +7,6 @@ use std::fs::File;
 #[cfg(unix)]
 use std::fs::OpenOptions;
 #[cfg(unix)]
-use std::io::Read;
-#[cfg(unix)]
 use std::io::Write;
 
 use codex_hepta_types::Digest32;
@@ -47,6 +45,12 @@ use crate::owner_lock::AuthorityOwnerLock;
 
 #[path = "host_operations.rs"]
 mod operations;
+
+#[cfg(unix)]
+#[path = "host_checkpoint_reader.rs"]
+mod checkpoint_reader;
+#[cfg(unix)]
+use checkpoint_reader::read_private_file;
 
 const CHECKPOINT_SCHEMA_VERSION: u32 = 1;
 #[cfg(unix)]
@@ -810,73 +814,6 @@ fn validate_path(path: &Path, database_path: &Path) -> Result<(), AuthBusAuthori
 #[cfg(not(unix))]
 fn validate_path(_path: &Path, _database_path: &Path) -> Result<(), AuthBusAuthorityError> {
     Err(AuthBusAuthorityError::UnsafeCheckpoint)
-}
-
-#[cfg(unix)]
-fn read_private_file(path: &Path) -> Result<Vec<u8>, AuthBusAuthorityError> {
-    use std::os::unix::fs::MetadataExt;
-
-    let before = std::fs::symlink_metadata(path)
-        .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
-    let mut file =
-        File::open(path).map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
-    let opened = file
-        .metadata()
-        .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
-    let identity = |metadata: &std::fs::Metadata| {
-        (
-            metadata.dev(),
-            metadata.ino(),
-            metadata.len(),
-            metadata.mtime(),
-            metadata.mtime_nsec(),
-            metadata.ctime(),
-            metadata.ctime_nsec(),
-        )
-    };
-    if identity(&opened) != identity(&before) {
-        return Err(AuthBusAuthorityError::UnsafeCheckpoint);
-    }
-    let mut bytes = Vec::new();
-    std::io::Read::by_ref(&mut file)
-        .take(MAX_CHECKPOINT_BYTES + 1)
-        .read_to_end(&mut bytes)
-        .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
-    let after = std::fs::symlink_metadata(path)
-        .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
-    if bytes.len() as u64 > MAX_CHECKPOINT_BYTES
-        || identity(&after) != identity(&before)
-        || identity(
-            &file
-                .metadata()
-                .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?,
-        ) != identity(&before)
-    {
-        return Err(AuthBusAuthorityError::UnsafeCheckpoint);
-    }
-    // Visibility after rename is not a durable acknowledgement. In particular,
-    // an earlier directory-sync failure must not be accepted by checkpoint
-    // reconciliation merely because the successor can now be read.
-    file.sync_all()
-        .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
-    let parent = path
-        .parent()
-        .ok_or(AuthBusAuthorityError::UnsafeCheckpoint)?;
-    File::open(parent)
-        .and_then(|directory| directory.sync_all())
-        .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
-    let confirmed = std::fs::symlink_metadata(path)
-        .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
-    if identity(&confirmed) != identity(&before)
-        || identity(
-            &file
-                .metadata()
-                .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?,
-        ) != identity(&before)
-    {
-        return Err(AuthBusAuthorityError::UnsafeCheckpoint);
-    }
-    Ok(bytes)
 }
 
 #[cfg(not(unix))]
