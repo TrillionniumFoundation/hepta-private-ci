@@ -166,6 +166,7 @@ def credential_environment(arguments, environment):
     child = {
         key: value for key, value in environment.items() if key in PUBLIC_ENVIRONMENT
     }
+    child["GIT_NO_LAZY_FETCH"] = "1"
     if any(
         secret in value
         for secret in (

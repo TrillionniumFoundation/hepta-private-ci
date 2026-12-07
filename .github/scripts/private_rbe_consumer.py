@@ -310,3 +310,267 @@ def audit(output, environment):
         raise ValueError("credential material detected; artifact upload is fenced")
 
 
+def context():
+    environment = os.environ
+    if (
+        environment.get("GITHUB_REPOSITORY") != private_registry.REPOSITORY
+        or environment.get("GITHUB_REF") != "refs/heads/" + private_registry.CARRIER
+        or environment.get("GITHUB_EVENT_NAME") not in {"push", "workflow_dispatch"}
+        or environment.get("HEPTA_RBE_PRIVATE_IMAGE") != IMAGE
+        or environment.get("HEPTA_RBE_PRIVATE_REGISTRY") != "true"
+        or environment.get("CODEX_BAZEL_CI_RUNNER_EXECUTION") != "false"
+        or environment.get("RUNNER_ARCH") != "ARM64"
+        or platform.system() != "Linux"
+        or platform.machine() not in {"aarch64", "arm64"}
+    ):
+        raise ValueError(
+            "private consumer requires the exact carrier and native ARM context"
+        )
+    for name in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"):
+        if not re.fullmatch("[1-9][0-9]*", environment.get(name, "")):
+            raise ValueError("invalid workflow identity")
+    expected = Path(environment["RUNNER_TEMP"]) / (
+        "rbe-private-"
+        + environment["GITHUB_RUN_ID"]
+        + "-"
+        + environment["GITHUB_RUN_ATTEMPT"]
+    )
+    if Path(environment["HEPTA_RBE_EVIDENCE"]) != expected:
+        raise ValueError("consumer evidence directory differs")
+    return expected
+
+
+def source_identity():
+    environment = {
+        key: value
+        for key, value in os.environ.items()
+        if key in private_registry.PUBLIC_ENVIRONMENT
+    }
+    environment["GIT_NO_LAZY_FETCH"] = "1"
+
+    def git(*args):
+        result = subprocess.run(
+            ["git", *args], env=environment, capture_output=True, check=False
+        )
+        if result.returncode:
+            raise ValueError("source identity command failed")
+        return result.stdout.decode("utf-8").strip()
+
+    head, tree = git("rev-parse", "HEAD"), git("rev-parse", "HEAD^{tree}")
+    if head != os.environ.get("GITHUB_SHA") or git("status", "--porcelain=v1"):
+        raise ValueError("source is not the clean workflow commit")
+    return {
+        "head": head,
+        "tree": tree,
+        "repository": private_registry.REPOSITORY,
+        "ref": os.environ["GITHUB_REF"],
+        "run_id": os.environ["GITHUB_RUN_ID"],
+        "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+    }
+
+
+def prepare(output):
+    credentials = private_registry.validate(
+        ["test", "--config=ci-linux", "--", *TARGETS], os.environ
+    )
+    output.mkdir(mode=0o700, exist_ok=False)
+    result = {
+        "status": "failed",
+        "image": IMAGE,
+        "config_digest": CONFIG,
+        "source": source_identity(),
+        "commands": [],
+        "registry_write_attempted": False,
+        "image_build_run": "47905297541",
+        "image_source": "57f1e13e08a8a888369f6763861845da07004fb1",
+        "historical_image_deadline_unix": 1796675059.559091,
+        "consumer_job_budget_minutes": 120,
+    }
+    secret_values = [
+        credentials["BUILDBUDDY_API_KEY"].encode(),
+        credentials["HEPTA_RBE_REGISTRY_PASSWORD"].encode(),
+    ]
+    secret_values.append(
+        base64.b64encode(
+            (
+                credentials["HEPTA_RBE_REGISTRY_USERNAME"]
+                + ":"
+                + credentials["HEPTA_RBE_REGISTRY_PASSWORD"]
+            ).encode()
+        )
+    )
+    child = {
+        key: value
+        for key, value in os.environ.items()
+        if key in private_registry.PUBLIC_ENVIRONMENT
+    }
+
+    def command(name, argv, input_bytes=None):
+        started = time.time()
+        process = subprocess.run(
+            argv, env=child, input=input_bytes, capture_output=True, check=False
+        )
+        record = {
+            "name": name,
+            "argv": argv,
+            "exit_code": process.returncode,
+            "started_unix": started,
+            "finished_unix": time.time(),
+        }
+        leaked = False
+        for stream in ("stdout", "stderr"):
+            raw = getattr(process, stream)
+            contains_credential = any(secret in raw for secret in secret_values)
+            record[stream] = {
+                "bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest(),
+                "credential_redacted": contains_credential,
+            }
+            if contains_credential:
+                leaked = True
+            else:
+                (output / (name + "." + stream)).write_bytes(raw)
+        result["commands"].append(record)
+        if leaked or process.returncode:
+            raise ValueError(
+                "consumer preflight command failed or emitted credential material"
+            )
+        return process.stdout
+
+    try:
+        with tempfile.TemporaryDirectory(
+            prefix="rbe-reader-", dir=os.environ["RUNNER_TEMP"]
+        ) as directory:
+            os.chmod(directory, 0o700)
+            child["DOCKER_CONFIG"] = directory
+            command(
+                "docker-login",
+                [
+                    "docker",
+                    "login",
+                    "ghcr.io",
+                    "--username",
+                    credentials["HEPTA_RBE_REGISTRY_USERNAME"],
+                    "--password-stdin",
+                ],
+                credentials["HEPTA_RBE_REGISTRY_PASSWORD"].encode(),
+            )
+            command(
+                "docker-pull", ["docker", "pull", "--platform", "linux/arm64", IMAGE]
+            )
+            images = json.loads(
+                command("docker-inspect", ["docker", "image", "inspect", IMAGE])
+            )
+            if (
+                len(images) != 1
+                or images[0].get("Id") != CONFIG
+                or images[0].get("Architecture") != "arm64"
+                or images[0].get("Os") != "linux"
+                or IMAGE not in images[0].get("RepoDigests", [])
+            ):
+                raise ValueError("fresh reader observed a different image")
+        result["source_after"] = source_identity()
+        if result["source_after"] != result["source"]:
+            raise ValueError("source changed during reader preflight")
+        result["prepared_unix_ms"] = int(time.time() * 1000)
+        result["status"] = "fresh-read-only-token-pull-passed-not-operator-qualified"
+    finally:
+        (output / "preflight.json").write_text(
+            json.dumps(result, indent=2, sort_keys=True) + "\n"
+        )
+
+
+def verify(output):
+    result = {
+        "status": "failed",
+        "image": IMAGE,
+        "scope": "arm64-only",
+        "amd64_qualified": False,
+        "original_matrix_gnu_musl_claim": False,
+        "full_original_roster": [
+            "//...",
+            "-//third_party/v8:all",
+            "-//codex-rs/v8-poc:v8-poc-unit-tests",
+        ],
+    }
+    try:
+        before = json.loads((output / "preflight.json").read_text())
+        result["source"] = source_identity()
+        if (
+            before.get("status")
+            != "fresh-read-only-token-pull-passed-not-operator-qualified"
+            or result["source"] != before["source"]
+        ):
+            raise ValueError("fresh reader or source binding failed")
+        result["test_step_outcome"] = os.environ.get("HEPTA_RBE_TEST_STEP")
+        result.update(
+            bep_proof(
+                objects(output / "bep.json"),
+                before["source"]["head"],
+                before["prepared_unix_ms"],
+            )
+        )
+        result.update(execution_proof(objects(output / "execution.json")))
+        if result["test_step_outcome"] != "success":
+            raise ValueError("original full test command did not succeed")
+        cases = {}
+        for target in TARGETS:
+            package, name = target[2:].split(":")
+            path = Path("bazel-testlogs") / package / name / "test.xml"
+            raw = path.read_bytes()
+            if len(raw) > MAX_OBJECT:
+                raise ValueError("Operator JUnit exceeds evidence bound")
+            # The reviewed 55-source Operator inventory has no declared ignored cases.
+            rows, counts = junit_proof(raw)
+            (output / (name + ".xml")).write_bytes(raw)
+            retained = []
+            base = path.parent.resolve()
+            for evidence in sorted(base.rglob("*")):
+                if evidence.suffix not in {".xml", ".log"} or not evidence.is_file():
+                    continue
+                if not evidence.resolve().is_relative_to(base):
+                    raise ValueError("Operator test log escapes its output directory")
+                relative = evidence.relative_to(base)
+                destination = output / name / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                evidence_bytes = evidence.read_bytes()
+                destination.write_bytes(evidence_bytes)
+                retained.append(
+                    {
+                        "path": str(relative),
+                        "bytes": len(evidence_bytes),
+                        "sha256": hashlib.sha256(evidence_bytes).hexdigest(),
+                    }
+                )
+            cases[target] = {
+                "bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest(),
+                "cases": rows,
+                "counts": counts,
+                "retained_attempt_logs": retained,
+            }
+        result["operator_junit"] = cases
+        result["status"] = "arm64-original-roster-and-operator-remote-qualified"
+    except Exception as error:
+        result["exception"] = {"type": type(error).__name__, "message": str(error)}
+        raise
+    finally:
+        (output / "consumer-result.json").write_text(
+            json.dumps(result, indent=2, sort_keys=True) + "\n"
+        )
+
+
+def main():
+    output = context()
+    if sys.argv[1:] == ["prepare"]:
+        prepare(output)
+    elif sys.argv[1:] == ["verify"]:
+        verify(output)
+    elif sys.argv[1:] == ["audit"]:
+        audit(output, os.environ)
+    else:
+        raise ValueError("expected prepare, verify, or audit")
+
+
+if __name__ == "__main__":
+    main()
