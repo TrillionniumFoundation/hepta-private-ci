@@ -72,6 +72,28 @@ impl SharedReplayConsumerEntryV1 {
         &self.sources
     }
 
+    /// Check one exact original grant independently while this entry still
+    /// excludes all source writers. The shared elapsed deadline and the actual
+    /// wall clock are unchanged. An expired different grant does not suppress
+    /// this inspection; callers must still require every declared grant.
+    pub fn check_source_current(
+        &self,
+        owner_id: &codex_hepta_contracts::AgentId,
+        policy_id: &Sha256Digest,
+    ) -> Result<(), E> {
+        if Instant::now() >= self.deadline {
+            return Err(E::Unavailable("shared Replay consumer deadline".into()));
+        }
+        let source = self
+            .sources
+            .iter()
+            .find(|source| {
+                source.usage.owner_id() == owner_id && source.usage.policy_id() == policy_id
+            })
+            .ok_or_else(|| E::AccessDenied("shared Replay source selection".into()))?;
+        source.usage.revalidate_time_window(now()?)
+    }
+
     /// Recheck elapsed and wall-clock windows at an actual nested use boundary.
     /// SQLite excludes Memory/grant mutations until the whole callback returns.
     /// This does not grant ModelUpdate or interpret the parameter-scope string.
