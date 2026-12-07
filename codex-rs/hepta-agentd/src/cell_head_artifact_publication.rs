@@ -28,6 +28,8 @@ use codex_hepta_neuron::CellActionHeadErrorV1;
 use codex_hepta_neuron::CellActionHeadPortV1;
 use codex_hepta_neuron::CellHeadArtifactV1;
 use codex_hepta_neuron::CellHeadSourceSetTrainingJournalV1;
+use codex_hepta_neuron::CellHeadSourceSetTrainingUseV1;
+use codex_hepta_neuron::CellHeadTrainingCompletionV1;
 use codex_hepta_neuron::CellHeadTrainingErrorV1;
 use codex_hepta_neuron::CellUpdateRequestV1;
 use codex_hepta_neuron::FrozenCellActionHeadV1;
@@ -53,6 +55,9 @@ pub use parent_use::CellHeadParentUseAdmissionV1;
 pub use parent_use::CellHeadParentUsePublicationIdentityV1;
 #[cfg(unix)]
 pub use parent_use::CellHeadParentUsePublicationOriginV1;
+#[cfg(unix)]
+#[path = "cell_head_artifact_parent_reopen.rs"]
+mod parent_reopen;
 #[path = "cell_head_artifact_reopen.rs"]
 mod reopen;
 #[path = "cell_head_artifact_shadow.rs"]
@@ -142,6 +147,22 @@ impl CompletedCellHeadPublicationV1 {
         source: &mut CellHeadPublicationSourceV1<'_, '_, W>,
         pins: CellHeadPublicationPinsV1,
     ) -> Result<Self, Error> {
+        source
+            .journal
+            .with_completed_readback(source.request, |usage, completion| {
+                source.replay.require_training_use(usage)?;
+                Self::from_completion(pins, source.request, usage, completion)
+            })?
+    }
+
+    // Historical data only. Callers must already hold the correct distinct
+    // current purpose; this helper never reconstructs a source-use permission.
+    fn from_completion(
+        pins: CellHeadPublicationPinsV1,
+        request: &CellUpdateRequestV1,
+        usage: &CellHeadSourceSetTrainingUseV1<'_>,
+        completion: &CellHeadTrainingCompletionV1,
+    ) -> Result<Self, Error> {
         if pins.artifact_id == pins.predecessor_artifact_id
             || [
                 pins.objective_class_digest,
@@ -154,49 +175,44 @@ impl CompletedCellHeadPublicationV1 {
         {
             return Err(Error::Binding("host publication pins"));
         }
-        source
-            .journal
-            .with_completed_readback(source.request, |usage, completion| {
-                source.replay.require_training_use(usage)?;
-                let artifact = completion
-                    .artifact
-                    .as_ref()
-                    .ok_or(Error::Binding("completed attempt has no candidate"))?
-                    .clone();
-                let payload = artifact
-                    .to_bytes()
-                    .map_err(|_| Error::Binding("candidate encoding"))?;
-                let mut spec = usage.inputs().binding.spec.clone();
-                spec.artifact_digest = Digest32::of_bytes(&payload);
-                let model = FrozenCellActionHeadV1::from_activation_identity_bytes(&payload, spec)?;
-                let binding = model.binding().clone();
-                let mut lineage = lineage::Lineage::bind(
-                    &pins,
-                    &usage.inputs().parent,
-                    &usage.inputs().binding,
-                    source.request.dataset_digest,
-                )?;
-                lineage.digests.extend([
-                    usage.inputs().binding.spec.artifact_digest,
-                    usage.inputs().parent.head().head_digest(),
-                    usage.digest(),
-                    source.request.base_bundle_digest,
-                    source.request.source_frontier,
-                    source.request.trainable_mask_digest,
-                ]);
-                lineage.digests.sort_unstable();
-                lineage.digests.dedup();
-                Ok(Self {
-                    pins,
-                    artifact,
-                    payload,
-                    binding,
-                    request: source.request.clone(),
-                    producer_id: usage.owners().training_owner_id.clone(),
-                    use_digest: usage.digest(),
-                    lineage,
-                })
-            })?
+        let artifact = completion
+            .artifact
+            .as_ref()
+            .ok_or(Error::Binding("completed attempt has no candidate"))?
+            .clone();
+        let payload = artifact
+            .to_bytes()
+            .map_err(|_| Error::Binding("candidate encoding"))?;
+        let mut spec = usage.inputs().binding.spec.clone();
+        spec.artifact_digest = Digest32::of_bytes(&payload);
+        let model = FrozenCellActionHeadV1::from_activation_identity_bytes(&payload, spec)?;
+        let binding = model.binding().clone();
+        let mut lineage = lineage::Lineage::bind(
+            &pins,
+            &usage.inputs().parent,
+            &usage.inputs().binding,
+            request.dataset_digest,
+        )?;
+        lineage.digests.extend([
+            usage.inputs().binding.spec.artifact_digest,
+            usage.inputs().parent.head().head_digest(),
+            usage.digest(),
+            request.base_bundle_digest,
+            request.source_frontier,
+            request.trainable_mask_digest,
+        ]);
+        lineage.digests.sort_unstable();
+        lineage.digests.dedup();
+        Ok(Self {
+            pins,
+            artifact,
+            payload,
+            binding,
+            request: request.clone(),
+            producer_id: usage.owners().training_owner_id.clone(),
+            use_digest: usage.digest(),
+            lineage,
+        })
     }
 
     pub fn binding(&self) -> &CellActionHeadBindingV1 {
@@ -356,9 +372,29 @@ impl PublishedCellHeadArtifactV1 {
         clock: &dyn AuthorityClock,
     ) -> Result<CellHeadPublishedShadowV1, Error> {
         self.candidate.require_source(source)?;
+        self.load_shadow_checked(owner, snapshot, payload, clock, None, || {
+            source.replay.check_current().map_err(Into::into)
+        })
+    }
+
+    fn load_shadow_checked(
+        self,
+        owner: &LearningArtifactOwnerService,
+        snapshot: File,
+        payload: File,
+        clock: &dyn AuthorityClock,
+        exact_current_head: Option<Digest32>,
+        check_source: impl Fn() -> Result<(), Error>,
+    ) -> Result<CellHeadPublishedShadowV1, Error> {
+        check_source()?;
         let now = clock.now_unix_ms()? / 1000;
         let current = owner.current_registry_view(now)?;
         self.require_current(owner, &current, now)?;
+        if exact_current_head.is_some_and(|pin| pin != current.receipt().head_digest) {
+            return Err(Error::Binding(
+                "derived publication load CURRENT pin differs",
+            ));
+        }
         let manifest = lineage::projection(&self.manifest);
         if !current
             .registry()
@@ -389,7 +425,19 @@ impl PublishedCellHeadArtifactV1 {
         }
         let mut cache = RevalidatingCandidate::new(loaded);
         cache.with_current(current, |_| ())?;
-        source.replay.check_current()?;
+        check_source()?;
+        if let Some(pin) = exact_current_head {
+            let now = clock.now_unix_ms()? / 1000;
+            let current = owner.current_registry_view(now)?;
+            self.require_current(owner, &current, now)?;
+            if current.receipt().head_digest != pin {
+                return Err(Error::Binding(
+                    "derived publication final load CURRENT pin differs",
+                ));
+            }
+            cache.with_current(current, |_| ())?;
+            check_source()?;
+        }
         Ok(CellHeadPublishedShadowV1 {
             published: self,
             model,

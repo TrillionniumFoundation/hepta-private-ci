@@ -187,6 +187,30 @@ impl CellHeadParentUseEntryV1<'_> {
         Ok(())
     }
 
+    pub(crate) fn require_completed(
+        &self,
+        artifact: Digest32,
+        binding: Digest32,
+        completed_use: Digest32,
+    ) -> Result<()> {
+        self.check_current()?;
+        if !self
+            .origin
+            .publication
+            .matches_completion(artifact, binding, completed_use)
+        {
+            return Err(E::Invalid("derived ParentUse original completed identity"));
+        }
+        Ok(())
+    }
+
+    pub(crate) fn require_recovered_publication(
+        &self,
+        publication: &crate::CellHeadParentUsePublicationIdentityV1,
+    ) -> Result<()> {
+        self.require_publication(publication, self.request.successor_work_digest)
+    }
+
     pub(crate) fn current_head(&self) -> Digest32 {
         self.request.required_current_head
     }
