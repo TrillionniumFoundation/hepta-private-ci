@@ -81,7 +81,6 @@ jobs:
     env:
       # Keep the original 2 GiB oracle address-space cap usable on many-core hosts.
       MALLOC_ARENA_MAX: "2"
-      TMPDIR: ${{ runner.temp }}
       PYTHONDONTWRITEBYTECODE: "1"
       HEPTA_SOURCE: ${{ github.workspace }}/Hepta
       CARGO_NET_GIT_FETCH_WITH_CLI: "true"
@@ -93,6 +92,14 @@ jobs:
       run:
         shell: bash
     steps:
+      - name: Select writable temporary directory
+        run: |
+          set -euo pipefail
+          test -n "$RUNNER_TEMP"
+          test -d "$RUNNER_TEMP"
+          test -w "$RUNNER_TEMP"
+          printf 'TMPDIR=%s\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+
       - name: Check out Codex
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
