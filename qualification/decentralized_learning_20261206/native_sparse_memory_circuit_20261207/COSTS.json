@@ -1,0 +1,250 @@
+{
+  "schema": "hepta.native-sparse.actual-costs.v1",
+  "phase_outer": {
+    "qualify": {
+      "command": [
+        "/usr/bin/python3",
+        "/Users/qianqi/hepta-native-circuit-5ff3/source/qualification/decentralized_learning_20261206/native_sparse_memory_circuit_20261207/study.py",
+        "qualify",
+        "--output",
+        "/Users/qianqi/hepta-native-circuit-5ff3/runs/qualify-attempt01"
+      ],
+      "started_utc": "2026-12-07T04:22:06.708338+00:00",
+      "finished_utc": "2026-12-07T04:22:09.213497+00:00",
+      "exit_code": 0,
+      "wall_seconds_including_imports": 2.50515125,
+      "user_seconds": 1.808991,
+      "system_seconds": 0.069156,
+      "maximum_rss_platform_units": 39256064,
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "automatic_retry": false,
+      "logs": {
+        "stdout.log": "4fd7edc2e35454a7f50eb02f0d8f9de1200e9f27c173c1cfa9604bfea1910e88",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "fit": {
+      "command": [
+        "/usr/bin/python3",
+        "/Users/qianqi/hepta-native-circuit-5ff3/source/qualification/decentralized_learning_20261206/native_sparse_memory_circuit_20261207/study.py",
+        "fit",
+        "--output",
+        "/Users/qianqi/hepta-native-circuit-5ff3/runs/fit-attempt01",
+        "--previous",
+        "/Users/qianqi/hepta-native-circuit-5ff3/runs/qualify-attempt01",
+        "--previous-sha",
+        "5b6643fa61fd9919f1cd2ed61e96caab913cf91dc97ff788620b74e4718ae49a"
+      ],
+      "started_utc": "2026-12-07T04:25:44.567438+00:00",
+      "finished_utc": "2026-12-07T04:31:03.076755+00:00",
+      "exit_code": 0,
+      "wall_seconds_including_imports": 318.504725875,
+      "user_seconds": 315.054178,
+      "system_seconds": 0.8456279999999999,
+      "maximum_rss_platform_units": 79855616,
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "automatic_retry": false,
+      "logs": {
+        "stdout.log": "cdd243146dc7b4ebe454ba1be54007b6443688d6eafc59f0d834d9e63c71cb00",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "prepare": {
+      "command": [
+        "/usr/bin/python3",
+        "/Users/qianqi/hepta-native-circuit-5ff3/source/qualification/decentralized_learning_20261206/native_sparse_memory_circuit_20261207/study.py",
+        "prepare",
+        "--output",
+        "/Users/qianqi/hepta-native-circuit-5ff3/runs/prepare-attempt01",
+        "--previous",
+        "/Users/qianqi/hepta-native-circuit-5ff3/runs/fit-attempt01",
+        "--previous-sha",
+        "fe555c307c5068bb1e59a278bec935e61fa22614c85ad81751b294c81133ce25"
+      ],
+      "started_utc": "2026-12-07T04:40:32.303964+00:00",
+      "finished_utc": "2026-12-07T04:40:35.368787+00:00",
+      "exit_code": 0,
+      "wall_seconds_including_imports": 3.064808291,
+      "user_seconds": 2.689537,
+      "system_seconds": 0.12812199999999999,
+      "maximum_rss_platform_units": 105840640,
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "automatic_retry": false,
+      "logs": {
+        "stdout.log": "9c79a81b5bdde5cbada39898b0848052119ae17352cc1958981036b204f94450",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "predict": {
+      "command": [
+        "/usr/bin/python3",
+        "/Users/qianqi/hepta-native-circuit-5ff3/source/qualification/decentralized_learning_20261206/native_sparse_memory_circuit_20261207/study.py",
+        "predict",
+        "--output",
+        "/Users/qianqi/hepta-native-circuit-5ff3/runs/predict-attempt01",
+        "--previous",
+        "/Users/qianqi/hepta-native-circuit-5ff3/runs/fit-attempt01",
+        "--previous-sha",
+        "fe555c307c5068bb1e59a278bec935e61fa22614c85ad81751b294c81133ce25",
+        "--dataset",
+        "/Users/qianqi/hepta-native-circuit-5ff3/runs/prepare-attempt01",
+        "--dataset-sha",
+        "178835574170d3a86be1d41dc77026f1a358d5227bbd907f8863cdb8685c83de"
+      ],
+      "started_utc": "2026-12-07T04:42:34.367207+00:00",
+      "finished_utc": "2026-12-07T04:43:22.986738+00:00",
+      "exit_code": 0,
+      "wall_seconds_including_imports": 48.618852125000004,
+      "user_seconds": 47.969637,
+      "system_seconds": 0.25046599999999997,
+      "maximum_rss_platform_units": 65912832,
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "automatic_retry": false,
+      "logs": {
+        "stdout.log": "abe8e0076786c89a7bc6f1a3d7a08f0acbb16589c3e46f97e8dcdafaffe8ea3a",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "reference": {
+      "command": [
+        "/usr/bin/python3",
+        "/Users/qianqi/hepta-native-circuit-5ff3/source/qualification/decentralized_learning_20261206/native_sparse_memory_circuit_20261207/study.py",
+        "reference",
+        "--output",
+        "/Users/qianqi/hepta-native-circuit-5ff3/runs/reference-attempt01",
+        "--previous",
+        "/Users/qianqi/hepta-native-circuit-5ff3/runs/predict-attempt01",
+        "--previous-sha",
+        "8524d8a7fd8053b3da23fb4674a3d478175a7b8337ac0066fbd1e2867bc8e39a",
+        "--dataset",
+        "/Users/qianqi/hepta-native-circuit-5ff3/runs/prepare-attempt01",
+        "--dataset-sha",
+        "178835574170d3a86be1d41dc77026f1a358d5227bbd907f8863cdb8685c83de",
+        "--fit",
+        "/Users/qianqi/hepta-native-circuit-5ff3/runs/fit-attempt01",
+        "--fit-sha",
+        "fe555c307c5068bb1e59a278bec935e61fa22614c85ad81751b294c81133ce25"
+      ],
+      "started_utc": "2026-12-07T04:46:16.890855+00:00",
+      "finished_utc": "2026-12-07T04:46:22.252367+00:00",
+      "exit_code": 0,
+      "wall_seconds_including_imports": 5.361466624999999,
+      "user_seconds": 5.260666,
+      "system_seconds": 0.067395,
+      "maximum_rss_platform_units": 117489664,
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "automatic_retry": false,
+      "logs": {
+        "stdout.log": "c0c6d860ba551e9f13e6ae50c6bc54bbbe8c53f475aa064956da0fa242f6b277",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "grade": {
+      "command": [
+        "/usr/bin/python3",
+        "/Users/qianqi/hepta-native-circuit-5ff3/source/qualification/decentralized_learning_20261206/native_sparse_memory_circuit_20261207/study.py",
+        "grade",
+        "--output",
+        "/Users/qianqi/hepta-native-circuit-5ff3/runs/grade-attempt01",
+        "--previous",
+        "/Users/qianqi/hepta-native-circuit-5ff3/runs/predict-attempt01",
+        "--previous-sha",
+        "8524d8a7fd8053b3da23fb4674a3d478175a7b8337ac0066fbd1e2867bc8e39a",
+        "--dataset",
+        "/Users/qianqi/hepta-native-circuit-5ff3/runs/prepare-attempt01",
+        "--dataset-sha",
+        "178835574170d3a86be1d41dc77026f1a358d5227bbd907f8863cdb8685c83de",
+        "--reference",
+        "/Users/qianqi/hepta-native-circuit-5ff3/runs/reference-attempt01",
+        "--reference-sha",
+        "a780f02f6c7f844eb92902ce86853f961909b765f39e63fffd74847e05ef033f"
+      ],
+      "started_utc": "2026-12-07T04:47:54.036988+00:00",
+      "finished_utc": "2026-12-07T04:47:54.214636+00:00",
+      "exit_code": 0,
+      "wall_seconds_including_imports": 0.17767595800000002,
+      "user_seconds": 0.125972,
+      "system_seconds": 0.029116,
+      "maximum_rss_platform_units": 53231616,
+      "thread_environment": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "automatic_retry": false,
+      "logs": {
+        "stdout.log": "a40ab2e21bcd3c5faa40559b1ea357ae4e3b8b9cfed23daeca9b558a12021a4d",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "phase_outer_sum": {
+    "wall_seconds_including_imports": 378.232680124,
+    "user_seconds": 372.9089809999999,
+    "system_seconds": 1.3898829999999998
+  },
+  "main_training_wire": {
+    "sent": 7462008,
+    "delivered": 7462008,
+    "lost": 0,
+    "late": 0,
+    "bytes": 865592928,
+    "elapsed_nanos": 150243161187
+  },
+  "main_validation_wire": {
+    "sent": 7461624,
+    "delivered": 7264470,
+    "lost": 197154,
+    "late": 0,
+    "bytes": 865548384,
+    "elapsed_nanos": 148269837510
+  },
+  "main_prediction_wire": {
+    "bytes": 247283580,
+    "delivered": 2051505,
+    "elapsed_nanos": 41970568414,
+    "late": 42686,
+    "lost": 37564,
+    "sent": 2131755
+  },
+  "main_native_fit_calls": 1008,
+  "all_main_fit_receipts": {
+    "fit_elapsed_nanos": 2195643812,
+    "solver_elapsed_nanos": 11112530,
+    "multiply_adds": 9379440
+  },
+  "qualification_native_fit_calls": 168,
+  "example_unit_native_fit_calls": 1,
+  "library_test_internal_fits_not_counted": true,
+  "no_external_provider_or_bp_or_gpu": true,
+  "nested_native_and_outer_times_not_additive": true,
+  "study_used_debug_binary": true,
+  "full_cost_completeness": false,
+  "excludes_research_authoring_energy_physical_network_and_infrastructure": true
+}
