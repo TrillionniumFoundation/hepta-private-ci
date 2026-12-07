@@ -10,13 +10,19 @@ an autonomous software agent, or recursive self-improvement.
 The native starting point is
 `a66b64d74548004f55ef72fb6f98192afb7d689a`. The committed semantic stages
 `ecbaa84fb`, `9104cb208`, `55a705a5b`, `634ab52a7`, and `de96ea3b2` were
-cherry-picked in order. The resulting `codex-rs/hepta-agentd` subtree is byte
-identical to `de96ea3b2bf64dee9645c7a77aa4cc86016cf1d1`, the runtime owner's
-separately tested, fixed, and formatted source.
+cherry-picked in order. At the first checkpoint, the `codex-rs/hepta-agentd`
+subtree was byte identical to `de96ea3b2bf64dee9645c7a77aa4cc86016cf1d1`,
+the runtime owner's separately tested, fixed, and formatted source. The six
+subsequent committed readiness stages through
+`16d786119ee38ea27b568be25076d8c269fe9421` were also cherry-picked in order.
+The current native subtree is byte identical to that newer source. Its owner
+reported seven passing targeted gates followed by fix/fmt; this import does
+not claim that native model qualification passed.
 
 The `*-source.json` manifests record exact origin commits, Git blob identities,
 SHA-256 hashes, and file modes for mechanical imports from the verification and
-retention research branches. The final import map contains 141 files. No
+retention research branches. The first import map contains 141 files; the later
+host-portability evaluator adds one exactly preserved source file. No
 uncommitted agent source was copied. `SOURCE_CHECKPOINT.json` records the
 complete imported snapshot before formatting.
 

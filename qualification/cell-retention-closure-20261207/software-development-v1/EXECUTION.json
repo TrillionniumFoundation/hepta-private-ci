@@ -1,0 +1,29 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "hepta_cells.software_retention_run",
+    "--train",
+    "/workspace/scratch/ca1a004c2239/software-model-v2-original/extracted/pilot/train_features.jsonl",
+    "--development",
+    "/workspace/scratch/ca1a004c2239/software-model-v2-original/extracted/pilot/development_features.jsonl",
+    "--protocol",
+    "/workspace/scratch/ca1a004c2239/hepta-cell-integrated/qualification/cell-retention-closure-20261207/SOFTWARE_DEVELOPMENT_PROTOCOL_v1.json",
+    "--output",
+    "/workspace/scratch/ca1a004c2239/software-retention-development-v1"
+  ],
+  "cwd": "/workspace/scratch/ca1a004c2239/hepta-cell-integrated/scripts",
+  "environment_overrides": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "finished_utc": "2026-12-07T13:40:11.648844+00:00",
+  "returncode": 0,
+  "source_commit": "1c8e6c0e59463f15280777e5049145afbe5a3d54",
+  "started_utc": "2026-12-07T13:40:05.953405+00:00",
+  "stderr": "",
+  "stdout": "{\"manifest_sha256\": \"55b664b74eb5c2e9ff481497bfca734779f9139d274ca33e97b5e4496e533285\", \"output\": \"/workspace/scratch/ca1a004c2239/software-retention-development-v1\", \"status\": \"completed_development_only\"}\n",
+  "wall_ns": 5694871159
+}
