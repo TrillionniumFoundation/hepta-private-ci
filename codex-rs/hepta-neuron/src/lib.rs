@@ -70,6 +70,8 @@ mod witness;
 
 pub use sparse_memory_hold::SPARSE_MEMORY_HOLD_PROFILE_V1;
 pub use sparse_memory_hold::SPARSE_MEMORY_PACKET_BYTES_V1;
+pub use sparse_memory_hold::SparseMemoryDeadlineObservationV1;
+pub use sparse_memory_hold::SparseMemoryDeadlineReceiverV1;
 pub use sparse_memory_hold::SparseMemoryErrorV1;
 pub use sparse_memory_hold::SparseMemoryFrameV1;
 pub use sparse_memory_hold::SparseMemoryObservationV1;

@@ -1,23 +1,28 @@
 //! Frozen numerical research CLI; no permission, adoption or PoUW authority.
-#[path = "support/native_sparse_types.rs"]
-mod schema;
-#[path = "support/native_sparse_transport.rs"]
-mod transport;
+#[path = "support/native_sparse_cache.rs"]
+mod cache;
+#[path = "support/native_sparse_deadline.rs"]
+mod deadline;
 #[path = "support/native_sparse_head.rs"]
 mod head;
 #[path = "support/native_sparse_learning.rs"]
 mod learning;
-#[path = "support/native_sparse_cache.rs"]
-mod cache;
+#[path = "support/native_sparse_types.rs"]
+mod schema;
+#[path = "support/native_sparse_transport.rs"]
+mod transport;
 
 use codex_hepta_types::Digest32;
 use schema::Result;
-use serde::de::DeserializeOwned;
 use serde::Serialize;
+use serde::de::DeserializeOwned;
 use serde_json::json;
-use std::fs::{File, OpenOptions};
-use std::io::{Read, Write};
-use std::path::{Path, PathBuf};
+use std::fs::File;
+use std::fs::OpenOptions;
+use std::io::Read;
+use std::io::Write;
+use std::path::Path;
+use std::path::PathBuf;
 use std::time::Instant;
 
 fn read_pinned<T: DeserializeOwned>(path: &Path, expected: &str) -> Result<T> {
@@ -26,7 +31,9 @@ fn read_pinned<T: DeserializeOwned>(path: &Path, expected: &str) -> Result<T> {
         return Err("explicit regular input path and content pin required".into());
     }
     let mut bytes = Vec::new();
-    File::open(path)?.take(64 * 1_048_576 + 1).read_to_end(&mut bytes)?;
+    File::open(path)?
+        .take(64 * 1_048_576 + 1)
+        .read_to_end(&mut bytes)?;
     if bytes.len() > 64 * 1_048_576 || Digest32::of_bytes(&bytes) != expected {
         return Err("input content pin or byte bound".into());
     }
@@ -34,14 +41,22 @@ fn read_pinned<T: DeserializeOwned>(path: &Path, expected: &str) -> Result<T> {
 }
 fn write_new<T: Serialize>(root: &Path, name: &str, value: &T) -> Result<Digest32> {
     let bytes = serde_json::to_vec_pretty(value)?;
-    let mut file = OpenOptions::new().create_new(true).write(true).open(root.join(name))?;
-    file.write_all(&bytes)?; file.write_all(b"\n")?; file.sync_all()?;
-    let mut exact = bytes; exact.push(b'\n');
+    let mut file = OpenOptions::new()
+        .create_new(true)
+        .write(true)
+        .open(root.join(name))?;
+    file.write_all(&bytes)?;
+    file.write_all(b"\n")?;
+    file.sync_all()?;
+    let mut exact = bytes;
+    exact.push(b'\n');
     Ok(Digest32::of_bytes(&exact))
 }
 fn output(path: &str) -> Result<PathBuf> {
     let root = PathBuf::from(path);
-    if !root.is_absolute() { return Err("absolute new output directory".into()); }
+    if !root.is_absolute() {
+        return Err("absolute new output directory".into());
+    }
     std::fs::create_dir(&root)?;
     Ok(root)
 }
@@ -56,7 +71,9 @@ fn main() -> Result<()> {
                 let cached = cache::fit(request, expected.parse()?)?;
                 write_new(&root, "CACHE_RECEIPT.json", &cached.receipt)?;
                 cached.model
-            } else { learning::fit(request, expected.parse()?)? };
+            } else {
+                learning::fit(request, expected.parse()?)?
+            };
             let digest = write_new(&root, "model.json", &model)?;
             let chosen = &model.candidates[model.selected];
             let summary = json!({
@@ -71,7 +88,15 @@ fn main() -> Result<()> {
             write_new(&root, "SUMMARY.json", &summary)?;
             println!("{summary}");
         }
-        [_, phase, model_path, model_sha, input, input_sha, destination] if phase == "predict" => {
+        [
+            _,
+            phase,
+            model_path,
+            model_sha,
+            input,
+            input_sha,
+            destination,
+        ] if phase == "predict" => {
             let model: schema::Model = read_pinned(Path::new(model_path), model_sha)?;
             // This process receives only a source file. Its type has no labels,
             // hidden role map, seeds, filenames or paths to label-owner content.
@@ -89,10 +114,56 @@ fn main() -> Result<()> {
             });
             let predictions = json!({"binding":summary,"views":views});
             let digest = write_new(&root, "predictions.json", &predictions)?;
-            write_new(&root, "SUMMARY.json", &json!({"prediction_sha256":digest.to_string(),"execution":summary}))?;
-            println!("{}", json!({"prediction_sha256":digest.to_string(),"execution":summary}));
+            write_new(
+                &root,
+                "SUMMARY.json",
+                &json!({"prediction_sha256":digest.to_string(),"execution":summary}),
+            )?;
+            println!(
+                "{}",
+                json!({"prediction_sha256":digest.to_string(),"execution":summary})
+            );
         }
-        _ => return Err("usage: fit|fit-cached INPUT SHA OUTPUT | predict MODEL SHA SOURCE SHA OUTPUT".into()),
+        [
+            _,
+            phase,
+            model_path,
+            model_sha,
+            input,
+            input_sha,
+            destination,
+        ] if phase == "deadline" => {
+            let model: schema::Model = read_pinned(Path::new(model_path), model_sha)?;
+            let source: schema::Source = read_pinned(Path::new(input), input_sha)?;
+            let root = output(destination)?;
+            let views = deadline::predict(&model, &source)?;
+            let binding = json!({
+                "schema":"hepta.native-sparse.deadline-study.v1", "model_sha256":model_sha,
+                "source_sha256":input_sha, "task":source.task, "law":source.law,
+                "unique_episodes":source.episodes.len(), "model_fit_calls":0,
+                "old_deadline":39, "new_deadlines":[39,40,41],
+                "unchanged_old_sla_claim":false, "general_stream_freshness_claim":false,
+                "authority":"DENY_ALL", "pouw":false
+            });
+            let digest = write_new(
+                &root,
+                "predictions.json",
+                &json!({"binding":binding,"views":views}),
+            )?;
+            write_new(
+                &root,
+                "SUMMARY.json",
+                &json!({"prediction_sha256":digest.to_string(),"binding":binding}),
+            )?;
+            println!(
+                "{}",
+                json!({"prediction_sha256":digest.to_string(),"binding":binding})
+            );
+        }
+        _ => return Err(
+            "usage: fit|fit-cached INPUT SHA OUTPUT | predict|deadline MODEL SHA SOURCE SHA OUTPUT"
+                .into(),
+        ),
     }
     Ok(())
 }
