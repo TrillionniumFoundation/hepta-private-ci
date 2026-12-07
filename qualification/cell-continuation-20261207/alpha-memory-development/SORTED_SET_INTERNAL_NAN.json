@@ -1,0 +1,44 @@
+{
+  "canonical_source": "def solve(_hepta_alpha_0_0):\n    return [_hepta_alpha_2_0[1] for _hepta_alpha_2_0 in sorted({(_hepta_alpha_0_0 * _hepta_alpha_0_0 - _hepta_alpha_0_0 * _hepta_alpha_0_0, _hepta_alpha_1_0) for _hepta_alpha_1_0 in range(8)})]\n",
+  "finite_input_and_finite_observable_output": true,
+  "inputs": [
+    [
+      1e+308
+    ]
+  ],
+  "reason": "Internal NaNs in tuple sort keys do not supply a total order; float-NaN hashes can expose process/object allocation through set iteration despite finite projected output.",
+  "rows": [
+    {
+      "canonical": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "[{\"value\": [2, 6, 5, 0, 1, 4, 7, 3]}]\n"
+      },
+      "original": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "[{\"value\": [7, 0, 2, 3, 6, 5, 1, 4]}]\n"
+      },
+      "output_equal": false,
+      "repetition": 0
+    },
+    {
+      "canonical": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "[{\"value\": [0, 5, 6, 7, 2, 4, 3, 1]}]\n"
+      },
+      "original": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "[{\"value\": [5, 4, 0, 6, 1, 7, 3, 2]}]\n"
+      },
+      "output_equal": false,
+      "repetition": 1
+    }
+  ],
+  "schema": "hepta.alpha-adversarial-unit.v1",
+  "scientific_experiment": false,
+  "set_immediately_consumed_by_sorted": true,
+  "source": "def solve(x):\n    return [p[1] for p in sorted({((x*x)-(x*x), i) for i in range(8)})]\n"
+}

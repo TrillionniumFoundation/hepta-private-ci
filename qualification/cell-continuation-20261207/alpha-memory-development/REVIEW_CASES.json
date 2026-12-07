@@ -1,0 +1,170 @@
+{
+  "new_model_forwards": 0,
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "reviewed_source_sha256": "40ca12fb46dbec0403c58efb5d029f4a9fddfc8fa76a26f926f07970bdd914cf",
+  "rows": [
+    {
+      "accepted": true,
+      "canonical": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "[{\"value\": [[1, 2], [1, 2]]}]\n"
+      },
+      "canonical_source": "def solve(_hepta_alpha_0_0):\n    _hepta_alpha_0_1 = [_hepta_alpha_1_0 for _hepta_alpha_1_0 in _hepta_alpha_0_0]\n    return [_hepta_alpha_0_0, _hepta_alpha_0_1]\n",
+      "inputs": [
+        [
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "name": "left_iter_shadow",
+      "original": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "[{\"value\": [[1, 2], [1, 2]]}]\n"
+      },
+      "raw_output_equal": true,
+      "scope": "adversarial unit example, not a scientific benchmark or new training data",
+      "source": "def solve(x):\n    y = [x for x in x]\n    return [x, y]\n"
+    },
+    {
+      "accepted": true,
+      "canonical": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "[{\"value\": [1, 2]}]\n"
+      },
+      "canonical_source": "def solve(_hepta_alpha_0_0):\n    return [_hepta_alpha_2_0 for _hepta_alpha_2_0 in [_hepta_alpha_1_0 for _hepta_alpha_1_0 in _hepta_alpha_0_0]]\n",
+      "inputs": [
+        [
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "name": "nested_left_iter",
+      "original": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "[{\"value\": [1, 2]}]\n"
+      },
+      "raw_output_equal": true,
+      "scope": "adversarial unit example, not a scientific benchmark or new training data",
+      "source": "def solve(xs):\n    return [a for a in [b for b in xs]]\n"
+    },
+    {
+      "accepted": true,
+      "canonical": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "[{\"error\": \"UnboundLocalError\"}]\n"
+      },
+      "canonical_source": "def solve(_hepta_alpha_0_0):\n    return [_hepta_alpha_0_1 for _hepta_alpha_1_0 in _hepta_alpha_0_0]\n    _hepta_alpha_0_1 = 1\n",
+      "inputs": [
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      "name": "unbound_cell",
+      "original": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "[{\"error\": \"UnboundLocalError\"}]\n"
+      },
+      "raw_output_equal": true,
+      "scope": "adversarial unit example, not a scientific benchmark or new training data",
+      "source": "def solve(xs):\n    return [y for x in xs]\n    y = 1\n"
+    },
+    {
+      "accepted": true,
+      "canonical": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "[{\"value\": [\"gamma\", \"eta\", \"epsilon\", \"alpha\", \"theta\", \"delta\", \"kappa\", \"zeta\", \"iota\", \"beta\"]}]\n"
+      },
+      "canonical_source": "def solve(_hepta_alpha_0_0):\n    return list(set(_hepta_alpha_0_0))\n",
+      "inputs": [
+        [
+          [
+            "alpha",
+            "beta",
+            "gamma",
+            "delta",
+            "epsilon",
+            "zeta",
+            "eta",
+            "theta",
+            "iota",
+            "kappa"
+          ]
+        ]
+      ],
+      "name": "set_order",
+      "original": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "[{\"value\": [\"alpha\", \"theta\", \"delta\", \"kappa\", \"gamma\", \"eta\", \"zeta\", \"epsilon\", \"iota\", \"beta\"]}]\n"
+      },
+      "raw_output_equal": false,
+      "scope": "adversarial unit example, not a scientific benchmark or new training data",
+      "source": "def solve(xs):\n    return list(set(xs))\n"
+    },
+    {
+      "accepted": true,
+      "canonical": {
+        "returncode": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py\", line 238, in dumps\n    **kw).encode(obj)\n          ^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 200, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 258, in iterencode\n    return _iterencode(o, 0)\n           ^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 180, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\nTypeError: Object of type set is not JSON serializable\n",
+        "stdout": ""
+      },
+      "canonical_source": "def solve(_hepta_alpha_0_0):\n    return set(_hepta_alpha_0_0)\n",
+      "inputs": [
+        [
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "name": "non_json_set",
+      "original": {
+        "returncode": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py\", line 238, in dumps\n    **kw).encode(obj)\n          ^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 200, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 258, in iterencode\n    return _iterencode(o, 0)\n           ^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 180, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\nTypeError: Object of type set is not JSON serializable\n",
+        "stdout": ""
+      },
+      "raw_output_equal": true,
+      "scope": "adversarial unit example, not a scientific benchmark or new training data",
+      "source": "def solve(xs):\n    return set(xs)\n"
+    },
+    {
+      "accepted": true,
+      "canonical": {
+        "returncode": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py\", line 238, in dumps\n    **kw).encode(obj)\n          ^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 200, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 258, in iterencode\n    return _iterencode(o, 0)\n           ^^^^^^^^^^^^^^^^^\nValueError: Out of range float values are not JSON compliant: nan\n",
+        "stdout": ""
+      },
+      "canonical_source": "def solve(_hepta_alpha_0_0):\n    return _hepta_alpha_0_0 * _hepta_alpha_0_0 - _hepta_alpha_0_0 * _hepta_alpha_0_0\n",
+      "inputs": [
+        [
+          1e+308
+        ]
+      ],
+      "name": "overflow_nonfinite",
+      "original": {
+        "returncode": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 10, in <module>\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py\", line 238, in dumps\n    **kw).encode(obj)\n          ^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 200, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 258, in iterencode\n    return _iterencode(o, 0)\n           ^^^^^^^^^^^^^^^^^\nValueError: Out of range float values are not JSON compliant: nan\n",
+        "stdout": ""
+      },
+      "raw_output_equal": true,
+      "scope": "adversarial unit example, not a scientific benchmark or new training data",
+      "source": "def solve(x):\n    return (x*x)-(x*x)\n"
+    }
+  ],
+  "schema": "hepta.independent-alpha-contract-review.v1",
+  "scientific_experiment": false,
+  "source_unchanged_during_review": true
+}
