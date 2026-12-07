@@ -1,0 +1,46 @@
+{
+  "commands": [
+    {
+      "name": "test",
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "cwd": "/Users/qianqi/hepta-hcsn-trace-5ff3/source",
+      "returncode": 0,
+      "elapsed_ns": 23942341125
+    },
+    {
+      "name": "build",
+      "argv": [
+        "/opt/homebrew/opt/rustup/bin/cargo",
+        "build",
+        "-p",
+        "codex-hepta-neuron",
+        "--example",
+        "hcsn_population_trace"
+      ],
+      "cwd": "/Users/qianqi/hepta-hcsn-trace-5ff3/source/codex-rs",
+      "returncode": 0,
+      "elapsed_ns": 260645667
+    },
+    {
+      "name": "trace",
+      "argv": [
+        "/Users/qianqi/hepta-hcsn-trace-5ff3/target/debug/examples/hcsn_population_trace",
+        "/Users/qianqi/hepta-hcsn-trace-5ff3/python-attempt01/python_frames.jsonl",
+        "/Users/qianqi/hepta-hcsn-trace-5ff3/native-attempt01/native_frames.jsonl"
+      ],
+      "cwd": "/Users/qianqi/hepta-hcsn-trace-5ff3/source/codex-rs",
+      "returncode": 0,
+      "elapsed_ns": 806957792
+    }
+  ],
+  "env": {
+    "PATH": "/opt/homebrew/bin:/opt/homebrew/opt/rustup/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "CARGO_TARGET_DIR": "/Users/qianqi/hepta-hcsn-trace-5ff3/target"
+  },
+  "source_manifest_sha256": "066a1903f69942d87da9a4cb9889faaf9f05d9f766856e444dc062320f93c316"
+}

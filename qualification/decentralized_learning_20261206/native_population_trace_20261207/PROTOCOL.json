@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.research.native-population-trace.protocol.v1",
+  "native_base": "19abea1ce8eada2716361c87f8113f1af3b7c227",
+  "native_codex_tree": "97921812e7b0c4b595ad429f4a0441500a7efc5b",
+  "python_source_commit": "951e6f06b6b5a0595a3714df7767426f8e71c546",
+  "tables_sha256": "536c3e2b41e06e343e5eb0afd28a5dda042bee7aa08afc9686e230d076fb1c79",
+  "profile": "hepta.hcsn.population-step26-age2.native-f32.v1",
+  "grid": 26,
+  "ages": 2,
+  "dt_bits": "3ccccccd",
+  "reset": {
+    "indices": [
+      2,
+      7,
+      12
+    ],
+    "weights": [
+      "3e800000",
+      "3f000000",
+      "3e800000"
+    ]
+  },
+  "rate_domain": {
+    "minimum": 0,
+    "maximum": 4096,
+    "upper_boundary": "up[25] = 0",
+    "finite": true
+  },
+  "state_domain": {
+    "finite": true,
+    "nonnegative": true,
+    "conservative_sum_upper_at_most": 2
+  },
+  "workload": {
+    "model_seeds": [
+      65201,
+      65203,
+      65209
+    ],
+    "parameters": "selected_* from original hcsn.npz",
+    "observations": "train_x[:4] only, all 40 original ticks, all 8 cells",
+    "cell_steps": 3840,
+    "fresh_episodes": 0,
+    "training": 0,
+    "targets_evaluated": false
+  },
+  "source_capture": "unchanged backend.py forward/step32/rate32/solve32 observed with copying wrappers; constructor uses previously pinned binary32 tables; an unobserved replay must be bitwise identical",
+  "native_stage": "pure scalar Thomas, event, reset and age copy using supplied original finite rates; starts from reset and advances its own states; no feedback/exp/tanh implementation claimed",
+  "gates": [
+    "all 3840 native states and solves compared to original FP32 traces",
+    "exact binary32 rational primitive replay including matrix construction, elimination, back substitution, escape and reset",
+    "exact local ideal resolvent and full mass-aware residual contract for all actual native traces",
+    "invalid finite/rate/boundary/state inputs refused natively",
+    "frozen omission and corruption negative controls reported, including zero failures if absent"
+  ],
+  "remaining": [
+    "nonlinear rate approximation nu vs continuous reference",
+    "full-feedback network equivalence across platforms",
+    "global stability certification and useful task improvement",
+    "owner/source consent or Chain rewards"
+  ],
+  "selection": "predeclared first four original training rows for each already trained parent, not selected by result"
+}
