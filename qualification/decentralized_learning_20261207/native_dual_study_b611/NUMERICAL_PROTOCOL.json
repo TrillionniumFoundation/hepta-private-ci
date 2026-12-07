@@ -1,0 +1,23 @@
+{
+  "profile": "native-dual-numerical-cost-study-v1",
+  "scope": "Deterministic synthetic arithmetic fixtures; no task quality, independent data, authority or useful-work claim",
+  "rows": [2, 16, 64, 256],
+  "width_action_pairs": [[64, 2], [1024, 6], [4096, 16]],
+  "ridge": 2.0,
+  "maximum_solver_payload_bytes": 2000000,
+  "maximum_solver_multiply_adds": 500000000,
+  "validation_rows": 8,
+  "parent": "all action parameters zero, unchanged value zero, uncertainty 1/2, threshold 1",
+  "feature_definition": "x_q24(i,j)=((((i+1)*1103515245+(j+1)*12345+(i+1)*(j+1)*2654435761)%2049)-1024)*1024",
+  "training_indices": "0 through n-1",
+  "validation_indices": "n+1 through n+8; no reused feature vector",
+  "label": "action=i%k; synthetic fixture, not a model teacher",
+  "repetitions_per_configuration": 1,
+  "absolute_objective_gap_upper_bound_goal": "1/1000000",
+  "negative_controls": ["payload_budget_one", "operation_budget_one", "missing_label", "boolean_label", "wrong_feature_shape", "duplicate_train_id", "renamed_training_holdout", "native_output_range"],
+  "timeout_seconds_per_native_execution": 60,
+  "total_timeout_seconds": 1200,
+  "cost_reporting": "Actual native fit/solver/freeze counters, whole child wall/CPU and independent rational verifier wall/CPU; no summing nested intervals; compilation and upstream data acquisition reported separately",
+  "all_results_required": true,
+  "new_fresh_evaluation": false
+}

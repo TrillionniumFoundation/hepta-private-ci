@@ -1,0 +1,125 @@
+{
+  "actual_parameter_readbacks": 20,
+  "actual_qwen_native_rows": 48,
+  "archive_bytes": 4281708,
+  "archive_sha256": "57c19a1d41d2b026f28a52160bc5edec4e99a23846f585afdd288ae433eb3851",
+  "bp_backward_calls": 2443,
+  "bp_optimizer_paths": 8,
+  "code_head": "3e47d9fa785eabdcab963d2af4e0eb54e40d7421",
+  "codex_tree": "11a71aae4c4d33392f5e9bf77d164aa3f6b9be5b",
+  "combined_source_qualified_only": true,
+  "commits": [
+    {
+      "commit": "490b81b9728c4dcae11d3f87657f7172de2b23de",
+      "numstat": "254\t0\tcodex-rs/hepta-neuron/examples/native_dual_head.rs\n93\t0\tcodex-rs/hepta-neuron/examples/support/native_dual_head_tests.rs",
+      "paths": [
+        "codex-rs/hepta-neuron/examples/native_dual_head.rs",
+        "codex-rs/hepta-neuron/examples/support/native_dual_head_tests.rs"
+      ],
+      "title": "hepta: expose bounded dual head study and actual label-free inference"
+    },
+    {
+      "commit": "06571b87f7ad17015e89c07dc0c990fea9d5b91f",
+      "numstat": "117\t0\tqualification/decentralized_learning_20261207/native_dual_study_b611/exact_relation.py\n88\t0\tqualification/decentralized_learning_20261207/native_dual_study_b611/test_exact_relation.py",
+      "paths": [
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/exact_relation.py",
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/test_exact_relation.py"
+      ],
+      "title": "qualification: verify Q24 objective and exact residual independently"
+    },
+    {
+      "commit": "6783989b6d839db3a6b2812ba536a6ea14e976ac",
+      "numstat": "141\t0\tqualification/decentralized_learning_20261207/native_dual_study_b611/map_qwen_features.py\n51\t0\tqualification/decentralized_learning_20261207/native_dual_study_b611/native_runs.py\n35\t0\tqualification/decentralized_learning_20261207/native_dual_study_b611/readback_qwen_map.py",
+      "paths": [
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/map_qwen_features.py",
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/native_runs.py",
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/readback_qwen_map.py"
+      ],
+      "title": "qualification: map pinned Qwen features to original integer kernels"
+    },
+    {
+      "commit": "82ae7f824968bb9c2e17f12b079aaf1226764890",
+      "numstat": "23\t0\tqualification/decentralized_learning_20261207/native_dual_study_b611/NUMERICAL_PROTOCOL.json\n71\t0\tqualification/decentralized_learning_20261207/native_dual_study_b611/launch_study.py\n84\t0\tqualification/decentralized_learning_20261207/native_dual_study_b611/numerical_campaign.py",
+      "paths": [
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/launch_study.py",
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/numerical_campaign.py",
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/NUMERICAL_PROTOCOL.json"
+      ],
+      "title": "qualification: freeze native numerical campaign and complete process costs"
+    },
+    {
+      "commit": "3e47d9fa785eabdcab963d2af4e0eb54e40d7421",
+      "numstat": "31\t0\tqualification/decentralized_learning_20261207/native_dual_study_b611/OPTIMIZER_PROTOCOL.json\n151\t0\tqualification/decentralized_learning_20261207/native_dual_study_b611/optimizer_diagnosis.py",
+      "paths": [
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/optimizer_diagnosis.py",
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/OPTIMIZER_PROTOCOL.json"
+      ],
+      "title": "qualification: compare observed teacher head objectives with actual BP"
+    }
+  ],
+  "exact_python_tests": 9,
+  "example_tests": 2,
+  "fresh_evaluations": 0,
+  "groups": [
+    [
+      "hepta: expose bounded dual head study and actual label-free inference",
+      [
+        "codex-rs/hepta-neuron/examples/native_dual_head.rs",
+        "codex-rs/hepta-neuron/examples/support/native_dual_head_tests.rs"
+      ]
+    ],
+    [
+      "qualification: verify Q24 objective and exact residual independently",
+      [
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/exact_relation.py",
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/test_exact_relation.py"
+      ]
+    ],
+    [
+      "qualification: map pinned Qwen features to original integer kernels",
+      [
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/map_qwen_features.py",
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/native_runs.py",
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/readback_qwen_map.py"
+      ]
+    ],
+    [
+      "qualification: freeze native numerical campaign and complete process costs",
+      [
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/launch_study.py",
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/numerical_campaign.py",
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/NUMERICAL_PROTOCOL.json"
+      ]
+    ],
+    [
+      "qualification: compare observed teacher head objectives with actual BP",
+      [
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/optimizer_diagnosis.py",
+        "qualification/decentralized_learning_20261207/native_dual_study_b611/OPTIMIZER_PROTOCOL.json"
+      ]
+    ]
+  ],
+  "local_base": "cf03edfe9bafcfac1c9f4768a43b2c22c6129061",
+  "manifested_files": 670,
+  "numerical_negative_controls": 8,
+  "numerical_positive_cases": 12,
+  "optimizer_native_fits": 4,
+  "original_36_row_contract_remains_failed": true,
+  "post_style_tests": false,
+  "public_base": "fecfbe0218c8da230e23ed6182e382733b1de733",
+  "runtime_jobs": {
+    "example-and-python-test02": "1a2500c3d7d-e37d-1747b",
+    "example-test01": "1a24fee51fc-e37d-1718a",
+    "native-qwen-readback": "1a250108f57-e37d-174e2",
+    "negative-readback": "1a25019069b-e37d-175b6",
+    "numerical-campaign": "1a25010962e-e37d-174e5",
+    "optimizer-diagnosis": "1a250157a37-e37d-17558",
+    "python-test03": "1a250158229-e37d-17559",
+    "qwen-map": "1a2500e8d26-e37d-174ac",
+    "release-build01-failed": "1a2500d126b-e37d-1748c",
+    "release-build02": "1a2500ebe4f-e37d-174b0",
+    "style": "1a25018ff08-e37d-175b5",
+    "style-review": "1a2501be8b1-e37d-17607"
+  },
+  "usefulness_qualified": false
+}

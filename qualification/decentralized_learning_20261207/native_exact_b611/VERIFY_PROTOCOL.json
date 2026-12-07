@@ -1,0 +1,21 @@
+{
+  "profile": "native-exact-relation-replay-and-cost-v1",
+  "scope": "Replay existing data for an implementation comparison; no new fit, full model forward, fresh task evaluation, grant, or useful-work credit",
+  "prior_archive_sha256": "57c19a1d41d2b026f28a52160bc5edec4e99a23846f585afdd288ae433eb3851",
+  "prior_manifest_sha256": "e928396682f6811535d9dfbb1967d8cb2e1df3593867ba3bf7b6c946f32c8746",
+  "prior_python_reference_sha256": "5e90e4744b84da05c08d39737c53fc8f4c3b7e456019549785310f944b00c030",
+  "native_positive_cases": 36,
+  "prior_numerical_cases": 12,
+  "prior_optimizer_cases": 24,
+  "exact_fraction_keys": ["objective", "parent_objective", "improvement", "objective_gap_upper_bound", "optimum_lower_bound"],
+  "negative_controls": ["score_numeric", "score_boolean", "declared_parent", "ridge_zero", "label_boolean", "wrong_generation_mode", "canonical_artifact_tamper", "oversized_input", "output_range"],
+  "paired_cases": ["numerical/n256-d4096-k16", "optimizer/lambda-0.01/native_dual"],
+  "paired_orders": ["ABBA", "BAAB"],
+  "A": "Actual Rust verifier child, including canonical artifact digest checks",
+  "B": "Actual separate Python Fraction verifier child; numerical relation and integer kernel checks, no independent canonical artifact digest checker",
+  "cold_first_launch_retained": true,
+  "timeout_seconds_per_child": 60,
+  "total_timeout_seconds": 900,
+  "cost_reporting": "Whole observed child wall and CPU, plus separate internal spans; do not add overlapping spans. Both implementations must return exactly equal rational values, including unreduced integer ratios. Single-host observations with possible unrelated concurrent work",
+  "production_authority_issued": false
+}
