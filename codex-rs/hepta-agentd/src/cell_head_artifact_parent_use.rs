@@ -20,6 +20,19 @@ pub struct CellHeadParentUsePublicationIdentityV1 {
     publication_digest: [u8; 32],
 }
 
+impl CellHeadParentUsePublicationIdentityV1 {
+    pub(crate) fn matches_completion(
+        &self,
+        artifact: Digest32,
+        binding: Digest32,
+        usage: Digest32,
+    ) -> bool {
+        self.artifact_digest == artifact.into_array()
+            && self.binding_digest == binding.into_array()
+            && self.completed_use_digest == usage.into_array()
+    }
+}
+
 /// Privately produced only after actual strict completion + current source
 /// Replay + actual Artifact acknowledgement/ancestry checks. Not deserializable.
 pub struct CellHeadParentUsePublicationOriginV1 {
@@ -27,7 +40,7 @@ pub struct CellHeadParentUsePublicationOriginV1 {
     pub(crate) sources: SharedReplayOriginV1,
 }
 
-fn identity(
+pub(super) fn identity(
     published: &PublishedCellHeadArtifactV1,
 ) -> Result<CellHeadParentUsePublicationIdentityV1, Error> {
     if published.manifest.authority != AuthorityPosture::DENY_ALL

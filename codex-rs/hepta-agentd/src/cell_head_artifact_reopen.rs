@@ -25,12 +25,26 @@ impl CompletedCellHeadPublicationV1 {
         expected_current_head: Digest32,
         clock: &dyn AuthorityClock,
     ) -> Result<PublishedCellHeadArtifactV1, Error> {
+        self.require_source(source)?;
+        self.read_acknowledged_checked(owner, original, expected_current_head, clock, || {
+            source.replay.check_current().map_err(Into::into)
+        })
+    }
+
+    pub(super) fn read_acknowledged_checked(
+        self,
+        owner: &LearningArtifactOwnerService,
+        original: &LearningArtifactPublishRequestV1,
+        expected_current_head: Digest32,
+        clock: &dyn AuthorityClock,
+        check_source: impl Fn() -> Result<(), Error>,
+    ) -> Result<PublishedCellHeadArtifactV1, Error> {
+        check_source()?;
         if expected_current_head.is_zero() {
             return Err(Error::Binding(
                 "missing independently selected current head",
             ));
         }
-        self.require_source(source)?;
         let manifest = &original.admission.validated_manifest;
         let value = &manifest.manifest;
         if validate_artifact_manifest_v2(value.clone(), value.created_at)? != *manifest
@@ -67,7 +81,7 @@ impl CompletedCellHeadPublicationV1 {
                 "acknowledged publication absent from current lineage",
             ));
         }
-        source.replay.check_current()?;
+        check_source()?;
         // Read-only construction returns no callback result. Failure here
         // discards only a proposed handle, never a newly executed publication.
         let now = clock.now_unix_ms()? / 1000;
@@ -76,7 +90,7 @@ impl CompletedCellHeadPublicationV1 {
         if current.receipt().head_digest != expected_current_head {
             return Err(Error::Binding("publication recovery CURRENT pin differs"));
         }
-        source.replay.check_current()?;
+        check_source()?;
         Ok(published)
     }
 }
