@@ -26,9 +26,12 @@ mod cell_learning_dataset;
 mod cell_learning_runtime;
 #[cfg(unix)]
 mod cell_learning_training;
+mod cell_semantic_binding;
 mod cell_semantic_example;
 #[cfg(unix)]
 mod cell_semantic_process;
+#[cfg(unix)]
+mod cell_semantic_provider;
 mod cell_semantic_source;
 mod cell_semantic_wire;
 pub mod cell_split_owner;
@@ -135,6 +138,12 @@ pub use cell_semantic_example::AgentdSemanticCellLearningExampleV1;
 pub use cell_semantic_process::SoftwarePredictionProcessConfigV1;
 #[cfg(unix)]
 pub use cell_semantic_process::SoftwarePredictionProcessV1;
+#[cfg(unix)]
+pub use cell_semantic_provider::RegisteredSoftwareInvocationProviderV1;
+#[cfg(unix)]
+pub use cell_semantic_provider::RegisteredSoftwareInvocationTaskV1;
+#[cfg(unix)]
+pub use cell_semantic_provider::SoftwareOwnerComposerV1;
 pub use cell_semantic_source::SemanticActivationV1;
 pub use cell_semantic_source::SemanticInferenceCostV1;
 pub use cell_semantic_source::SoftwarePredictionObservationV1;

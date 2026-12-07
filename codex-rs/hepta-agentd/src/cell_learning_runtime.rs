@@ -18,6 +18,7 @@ use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntuitionDecisionReceiptV2;
 use crate::AgentdObservedInvocationInputV1;
+use crate::cell_semantic_binding::ObservedSemanticSourceV1;
 use crate::descriptive_calibrated_request_from_bytes_v1;
 
 /// Constructed only after the canonical runner and authenticated policy commit.
@@ -31,6 +32,7 @@ pub struct AgentdCellLearningObservationV1 {
     plan_digest: Digest32,
     input: AgentdObservedInvocationInputV1,
     policy: AgentdIntuitionDecisionReceiptV2,
+    semantic: Option<ObservedSemanticSourceV1>,
     digest: Digest32,
 }
 
@@ -58,6 +60,18 @@ impl AgentdCellLearningObservationV1 {
     }
     pub fn authority(&self) -> AuthorityPosture {
         AuthorityPosture::DENY_ALL
+    }
+    /// Complete source bytes captured from the actual live producer. This is a
+    /// description, not a source grant or an external outcome.
+    pub fn semantic_source(&self) -> Option<(Digest32, &[u8])> {
+        self.semantic
+            .as_ref()
+            .map(|source| (source.digest, source.bytes.as_slice()))
+    }
+    pub(crate) fn raw_pred_utilities(&self) -> Option<bool> {
+        self.semantic
+            .as_ref()
+            .map(|source| source.raw_pred_utilities)
     }
 }
 
@@ -179,8 +193,12 @@ impl AgentdCellLearningObservationOwnerV1 {
         let mut state = self.state.lock().map_err(|_| invalid("owner poisoned"))?;
         let value = state.rows.remove(run_id);
         if let Some(value) = &value {
-            state.input_bytes -=
-                value.input.request_bytes().len() + value.input.run_context_bytes().len();
+            state.input_bytes -= value.input.request_bytes().len()
+                + value.input.run_context_bytes().len()
+                + value
+                    .semantic
+                    .as_ref()
+                    .map_or(0, |source| source.bytes.len());
         }
         Ok(value)
     }
@@ -193,6 +211,17 @@ impl AgentdCellLearningObservationOwnerV1 {
         run_id: &StableId,
         input: AgentdObservedInvocationInputV1,
         policy: &AgentdIntuitionDecisionReceiptV2,
+    ) -> Result<(), AgentdError> {
+        self.observe_with_semantics(identity, run_id, input, policy, None)
+    }
+
+    pub(crate) fn observe_with_semantics(
+        &self,
+        identity: &AgentdIdentity,
+        run_id: &StableId,
+        input: AgentdObservedInvocationInputV1,
+        policy: &AgentdIntuitionDecisionReceiptV2,
+        semantic: Option<ObservedSemanticSourceV1>,
     ) -> Result<(), AgentdError> {
         self.require_identity(identity)?;
         input
@@ -233,12 +262,23 @@ impl AgentdCellLearningObservationOwnerV1 {
         bytes.extend_from_slice(policy.service_receipt_digest.as_array());
         bytes.extend_from_slice(run_id.as_str().as_bytes());
         bytes.extend_from_slice(self.plan_digest.as_array());
+        if let Some(source) = &semantic {
+            if source.bytes.len() > 1024 * 1024
+                || Digest32::of_bytes(&source.bytes) != source.digest
+            {
+                return Err(invalid("complete original semantic source"));
+            }
+            bytes.extend_from_slice(b":actual-semantic-source:");
+            bytes.extend_from_slice(source.digest.as_array());
+            bytes.push(u8::from(source.raw_pred_utilities));
+        }
         let digest = Digest32::of_bytes(&bytes);
         let mut state = self.state.lock().map_err(|_| invalid("owner poisoned"))?;
         state.started = true;
         if let Some(previous) = state.rows.get(run_id) {
             return if previous.input == input
                 && previous.policy == *policy
+                && previous.semantic == semantic
                 && previous.digest == digest
             {
                 Ok(())
@@ -250,6 +290,9 @@ impl AgentdCellLearningObservationOwnerV1 {
             .input_bytes
             .checked_add(input.request_bytes().len())
             .and_then(|value| value.checked_add(input.run_context_bytes().len()))
+            .and_then(|value| {
+                value.checked_add(semantic.as_ref().map_or(0, |source| source.bytes.len()))
+            })
             .ok_or_else(|| invalid("capacity"))?;
         if state.rows.len() >= self.capacity.maximum_records
             || total > self.capacity.maximum_input_bytes
@@ -266,6 +309,7 @@ impl AgentdCellLearningObservationOwnerV1 {
                 run_id: run_id.clone(),
                 input,
                 policy: policy.clone(),
+                semantic,
                 digest,
             },
         );

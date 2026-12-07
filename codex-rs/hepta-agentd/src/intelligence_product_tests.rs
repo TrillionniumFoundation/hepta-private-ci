@@ -994,6 +994,9 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
 #[path = "intelligence_product_signed_tests.rs"]
 mod signed;
 
+#[path = "intelligence_invocation_tests.rs"]
+mod invocation_scheduling;
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     use codex_hepta_contracts::AgentId;
@@ -1065,6 +1068,7 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
         request: fixture.request,
         inputs: fixture.inputs,
         intuition_product: None,
+        semantic_prediction: None,
     };
     invocation
         .validate(&identity, &record)

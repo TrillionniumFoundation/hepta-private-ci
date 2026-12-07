@@ -3,6 +3,39 @@
 use super::*;
 
 impl AgentdIntelligenceProductRunnerV1 {
+    /// Live model work shares the existing bounded owner pool. The permit stays
+    /// with the actual blocking worker if its request is cancelled or expires.
+    /// A timed-out prediction's original terminal receipt remains recoverable.
+    pub(crate) async fn build_invocation(
+        &self,
+        provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,
+        identity: crate::AgentdIdentity,
+        record: codex_hepta_learning_ledger::RunStartRecordV1,
+    ) -> Result<crate::AgentdIntelligenceInvocationV1, crate::AgentdError> {
+        let now =
+            wall_clock_ms().map_err(|error| crate::AgentdError::Protocol(error.to_string()))?;
+        let deadline = record.admission.deadline_unix_micros / 1000;
+        let remaining = deadline
+            .checked_sub(now)
+            .filter(|value| *value > 0)
+            .ok_or_else(|| {
+                crate::AgentdError::Invalid("canonical invocation deadline elapsed".into())
+            })?;
+        let worker = self
+            .spawn_owner_work(move || provider.build(&identity, &record))
+            .map_err(|error| crate::AgentdError::Protocol(error.to_string()))?;
+        timeout(Duration::from_millis(remaining.min(600_000)), worker)
+            .await
+            .map_err(|_| {
+                crate::AgentdError::Protocol(
+                    "canonical invocation provider timed out; reconcile original attempt".into(),
+                )
+            })?
+            .map_err(|_| {
+                crate::AgentdError::Protocol("canonical invocation provider worker failed".into())
+            })?
+    }
+
     pub fn new(
         authority_file: PathBuf,
         authority_verifier: IntelligenceAuthorityVerifierV1,

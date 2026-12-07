@@ -52,6 +52,10 @@ pub struct AgentdIntelligenceInvocationV1 {
     /// `None` is explicit compatibility mode and is accepted only when no
     /// intuition product host is attached to Agentd.
     pub intuition_product: Option<AgentdIntuitionProductInvocationV1>,
+    /// Actual original live producer result. It is captured beside the original
+    /// policy input and carried across authenticated policy commit, never read
+    /// from model-visible objective or outcome fields.
+    pub semantic_prediction: Option<crate::SoftwarePredictionObservationV1>,
 }
 
 impl AgentdIntelligenceInvocationV1 {
@@ -114,6 +118,11 @@ impl AgentdIntelligenceInvocationV1 {
                     "intuition Decision evidence does not match the durable objective".to_string(),
                 ));
             }
+        }
+        if let Some(prediction) = &self.semantic_prediction {
+            prediction
+                .require_policy_input(&self.inputs.intuition_request)
+                .map_err(|error| AgentdError::Invalid(error.to_string()))?;
         }
         Ok(())
     }

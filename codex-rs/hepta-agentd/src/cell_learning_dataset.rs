@@ -181,8 +181,19 @@ impl AgentdCellLearningDatasetV1 {
             if source_bytes.len() > 128 * 1024 {
                 return Err(E::Binding("bounded complete source body"));
             }
-            if let Some((semantic_digest, semantic_bytes)) = semantics.remove(&observation.digest())
-            {
+            let attached = semantics.remove(&observation.digest());
+            if attached.is_some() && observation.semantic_source().is_some() {
+                return Err(E::Binding("semantic source attached twice"));
+            }
+            if observation.raw_pred_utilities() == Some(false) {
+                return Err(E::Binding(
+                    "adopted utility is not raw PRED; explicit source-profile learning required",
+                ));
+            }
+            let original_semantic = observation
+                .semantic_source()
+                .map(|(digest, bytes)| (digest, bytes.to_vec()));
+            if let Some((semantic_digest, semantic_bytes)) = attached.or(original_semantic) {
                 if Digest32::of_bytes(&semantic_bytes) != semantic_digest {
                     return Err(E::Binding("original complete semantic source changed"));
                 }

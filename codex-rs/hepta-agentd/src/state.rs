@@ -681,12 +681,16 @@ impl AgentdState {
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)?;
-        let invocation = provider.build(&self.identity, record)?;
+        let invocation = runner
+            .build_invocation(Arc::clone(provider), self.identity.clone(), record.clone())
+            .await?;
+        self.require_current_run_start(record)?;
         invocation.validate(&self.identity, record)?;
         let crate::AgentdIntelligenceInvocationV1 {
             request,
             inputs,
             intuition_product,
+            semantic_prediction,
         } = invocation;
         let episode_id = request.run_id.clone();
         let run_snapshot_digest = request.snapshot.digest();
@@ -705,6 +709,10 @@ impl AgentdState {
             None
         };
         let intuition_request = inputs.intuition_request.clone();
+        let semantic_source = semantic_prediction
+            .map(|prediction| prediction.bind_source(&intuition_request))
+            .transpose()
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
 
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
@@ -734,7 +742,7 @@ impl AgentdState {
         // either freshness check, run-lock acquisition and context attachment.
         let admission = (|| {
             if let Some(owner) = self.cell_learning_observation_owner.get() {
-                owner.observe(
+                owner.observe_with_semantics(
                     &self.identity,
                     &record.snapshot.run_id,
                     observed_input.ok_or_else(|| {
@@ -743,6 +751,7 @@ impl AgentdState {
                     authenticated_intuition.as_ref().ok_or_else(|| {
                         AgentdError::Invalid("cell learning authenticated policy missing".into())
                     })?,
+                    semantic_source,
                 )?;
             }
             match outcome {
