@@ -209,3 +209,7 @@ async fn metadata_budget_and_postcheck_preserve_entered_outcome() {
     );
     f.store.close().await;
 }
+
+#[cfg(unix)]
+#[path = "shared_experience_origin_pair_tests.rs"]
+mod paired;

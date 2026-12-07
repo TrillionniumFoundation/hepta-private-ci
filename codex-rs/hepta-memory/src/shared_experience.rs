@@ -37,11 +37,17 @@ const MAX_LIFETIME_SECONDS: i64 = 31 * 24 * 60 * 60;
 
 #[path = "shared_experience_consumer.rs"]
 mod consumer;
+#[cfg(unix)]
+pub use consumer::SharedOriginOwnerV1;
+#[cfg(unix)]
+pub use consumer::SharedOriginReplayOutcomeV1;
 pub use consumer::SharedReplayConsumerBudgetV1;
 pub use consumer::SharedReplayConsumerEntryV1;
 pub use consumer::SharedReplayConsumerOutcomeV1;
 pub use consumer::SharedReplayOwnerV1;
 pub use consumer::SharedReplaySourceEvidenceV1;
+#[cfg(unix)]
+pub use consumer::with_shared_origin_replay_pair_v1;
 #[cfg(unix)]
 pub use consumer::with_shared_replay_pair_v1;
 pub use consumer::with_shared_replay_sources_v1;
