@@ -446,3 +446,34 @@ pub use cell_head_artifact_publication::CellHeadParentPreparationReadRequestV1;
 
 #[cfg(unix)]
 pub use cell_head_artifact_publication::CellHeadPreparedSuccessorV1;
+
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadSingleSourceSeedV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadSourceAuthorityAdmissionV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadSourceAuthorityOriginV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadSourceAuthorityParentAttemptV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadSourceAuthorityPreviewV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CellHeadSourceAuthorityShadowV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::CompletedCellHeadSourceAuthorityV1;
+#[cfg(unix)]
+pub use cell_head_artifact_publication::PublishedCellHeadSourceAuthorityV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadSourceAuthorityEntryV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadSourceAuthorityLeaseV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadSourceAuthorityOutcomeV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadSourceAuthorityOwnerV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::CellHeadSourceAuthorityUseRequestV1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::cell_head_source_authority_use_bindings_v1;
+#[cfg(unix)]
+pub use cognitive_current_cut_host::with_current_cell_head_source_authority_v1;

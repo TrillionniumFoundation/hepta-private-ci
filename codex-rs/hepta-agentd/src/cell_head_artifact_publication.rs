@@ -140,6 +140,7 @@ pub struct CompletedCellHeadPublicationV1 {
     producer_id: StableId,
     use_digest: Digest32,
     lineage: lineage::Lineage,
+    source_authority_root: Option<Digest32>,
 }
 
 impl CompletedCellHeadPublicationV1 {
@@ -212,6 +213,7 @@ impl CompletedCellHeadPublicationV1 {
             producer_id: usage.owners().training_owner_id.clone(),
             use_digest: usage.digest(),
             lineage,
+            source_authority_root: None,
         })
     }
 
@@ -228,13 +230,25 @@ impl CompletedCellHeadPublicationV1 {
     /// Data-only proposal for the real withdrawal admission and signed-head
     /// issuer. It does not sign, authorize or write an Artifact owner.
     pub fn manifest(&self, created_at: u64, expires_at: u64) -> LearningArtifactManifestV2 {
+        let mut lineage_digests = self.lineage.digests.clone();
+        let profile = if let Some(root) = self.source_authority_root {
+            lineage_digests.extend([
+                root,
+                Digest32::of_bytes(b"hepta.cell-head.source-authority-two-domain.v1"),
+            ]);
+            lineage_digests.sort_unstable();
+            lineage_digests.dedup();
+            "hepta.cell-head.source-authority-two-domain.v1"
+        } else {
+            CELL_HEAD_PUBLICATION_PROFILE_V1
+        };
         LearningArtifactManifestV2 {
             artifact_id: self.pins.artifact_id.clone(),
             kind: ArtifactKind::Policy,
             generation: self.artifact.head().generation(),
             provenance_mode: ProvenanceModeV1::DatasetDerived,
             source_dataset_digests: self.lineage.datasets.clone(),
-            lineage_digests: self.lineage.digests.clone(),
+            lineage_digests,
             predecessor_ids: vec![self.pins.predecessor_artifact_id.clone()],
             rollback_predecessor: None,
             bytes_digest: self.binding.spec.artifact_digest,
@@ -244,7 +258,7 @@ impl CompletedCellHeadPublicationV1 {
             device_profile_digest: self.pins.device_profile_digest,
             objective_class_digest: self.pins.objective_class_digest,
             compatibility_digest: self.binding.binding_digest,
-            schema_profile_digest: Digest32::of_bytes(CELL_HEAD_PUBLICATION_PROFILE_V1.as_bytes()),
+            schema_profile_digest: Digest32::of_bytes(profile.as_bytes()),
             normalization_digest: self.binding.spec.source_profile_digest,
             producer_id: self.producer_id.clone(),
             created_at,
@@ -485,3 +499,27 @@ pub use preparation::CellHeadParentPreparationReadRequestV1;
 #[path = "cell_head_prepared_successor.rs"]
 mod prepared;
 pub use prepared::CellHeadPreparedSuccessorV1;
+
+#[cfg(unix)]
+#[path = "cell_head_source_authority_seed.rs"]
+mod source_authority_seed;
+#[cfg(unix)]
+pub use source_authority_seed::CellHeadSingleSourceSeedV1;
+#[cfg(unix)]
+#[path = "cell_head_source_authority.rs"]
+mod source_authority;
+
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthorityAdmissionV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthorityOriginV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthorityParentAttemptV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthorityPreviewV1;
+#[cfg(unix)]
+pub use source_authority::CellHeadSourceAuthorityShadowV1;
+#[cfg(unix)]
+pub use source_authority::CompletedCellHeadSourceAuthorityV1;
+#[cfg(unix)]
+pub use source_authority::PublishedCellHeadSourceAuthorityV1;
