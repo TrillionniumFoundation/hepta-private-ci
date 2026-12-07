@@ -1,0 +1,72 @@
+{
+  "package_sha256": "79845793b826c56bbea8c2ed1210415547425c0f483a171b3734d910847492a6",
+  "protocol_sha256": "0eb6bf046f51488da5fc015ddeb598fa080dce391335b178584ad29651e33720",
+  "global_seal_sha256": "69dd656ae70f44e40f7d5835e717176839098a23c26c3c45a6379aa028569487",
+  "model_seed": 860209,
+  "python": "3.13.18",
+  "phase": "confirmation_v2",
+  "fit_performed": false,
+  "selection_performed": false,
+  "command": [
+    "/usr/bin/python3",
+    "qualification/hcsn_continuation_20261207/clock_sensitivity/evaluate_v2.py",
+    "evaluate",
+    "--model-seed",
+    "860209",
+    "--protocol",
+    "qualification/hcsn_continuation_20261207/clock_sensitivity/fresh_v2/PROTOCOL.json",
+    "--global-seal",
+    "/tmp/hepta-clock-v2-confirm-upmyec7j/source/frozen_heads/GLOBAL_SEAL.json",
+    "--output",
+    "/tmp/hepta-clock-v2-confirm-upmyec7j/seed_860209"
+  ],
+  "exit_code": 0,
+  "stdout": "evaluated hidden seed 860209, population 880701\nevaluated hidden seed 860209, population 880703\n",
+  "stderr": "",
+  "encoder_calls": 630,
+  "head_rows": 1512,
+  "paired_encoder_calls": 84,
+  "total_encoder_calls": 714,
+  "seconds": 1146.7902191169999,
+  "evaluation_sha256": "624f598ee78ea95b0875ae13fd5fcb7205eb1d49eee8e2638ee86018bf86bf97",
+  "manifest_sha256": "ebdc9cef8f27bd49370b412030ea193f4465014919bdaa0b2df075248f88bec4",
+  "backend": {
+    "tests_run": 6,
+    "test_output": "......\n----------------------------------------------------------------------\nRan 6 tests in 2.705s\n\nOK\n",
+    "seconds_including_build": 2.72088721800003,
+    "build": {
+      "source_sha256": "f5aa36a2ec1e3c1169c5ab81677c7eec9679f09e18459bea4d501b5de777abdc",
+      "compiler_sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+      "compiler": "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "compiler_version": "x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "flags": [
+        "-O3",
+        "-std=c99",
+        "-shared",
+        "-fPIC",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fexcess-precision=standard"
+      ],
+      "library_sha256": "eb7b1a4e8ffa97508f1bba2e4840da43dc6397ff997553d9bef3d3fc41f9b643",
+      "build_seconds": 0.8379362609999816,
+      "build_command": [
+        "/usr/bin/x86_64-linux-gnu-gcc-13",
+        "-O3",
+        "-std=c99",
+        "-shared",
+        "-fPIC",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fexcess-precision=standard",
+        "/tmp/hepta-clock-v2-confirm-upmyec7j/source/qualification/hcsn_continuation_20261207/clock_sensitivity/clock_kernel.c",
+        "-o",
+        "/tmp/hepta-clock-kernel-1pzhkdi2/clock_kernel.so"
+      ]
+    }
+  },
+  "wrapper_seconds": 1151.574465698,
+  "experiment_succeeded": true,
+  "evidence_sha256": "766b0d2e6b1c1e3e00d5e7ba94b32cacf3b94432bee9764f2fd243c53f389641",
+  "evidence_bytes": 57440002
+}

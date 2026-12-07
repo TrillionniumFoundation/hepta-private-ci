@@ -131,6 +131,22 @@ available in its qualification record.
 
 ## Scientific boundaries
 
+The clock continuation is now mechanically copied through
+`ba818994321ca0ba15f37c20ad9580c2b070ebe8`. Its additional 64 files retain
+the five recovered original confirmation shards, all 7,560 independently
+reconstructed MSE values, and the unresolved sixth request. This remains
+five-of-six descriptive evidence: the registered six-seed gate and confidence
+interval are null, not a pass. The HCSN arm ranks eighth among the nine
+reported arms in that partial panel.
+
+The same continuation retains the subsequent memory decomposition and two
+negative dynamic development tasks. Their remote raw NPZ locations and
+digests are explicit; importing their metadata does not claim those raw
+arrays have been copied to this checkout. `clock-continuation-source.json`
+records the exact new blobs and modes after verifying the previously imported
+subtree against its original committed source. No unfinished later state
+learning work is included.
+
 The retention qualification preserves the initial negative results, the exact
 function-space repair, the same-budget ordinary model-selection equivalence,
 and complete finite outer-search costs. The finite two-level search is not a
