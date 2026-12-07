@@ -1,0 +1,103 @@
+{
+  "actual_fits": 12,
+  "actual_publications": 16,
+  "adoption": false,
+  "all_earlier_failures_preserved": true,
+  "archive_bytes": 1862960,
+  "archive_sha256": "4afcd7d7be235e8594f7fcfd5416517c1c0923d12a90465d21d554995a6d01f0",
+  "bazel_lock_refresh_pass": true,
+  "bazel_lock_unchanged": true,
+  "code_head": "2a5cd53931d0b8f6e91fe4807ff29555abe196f6",
+  "codex_tree": "a1e0e598ce3d2069072fb65505f484e76e63049f",
+  "combined_source_qualified_only": true,
+  "commits": [
+    {
+      "changed_lines": 125,
+      "commit": "6d0a11bdba9835c7177e34d305efe1904e9cf7ed",
+      "paths": [
+        "codex-rs/hepta-contracts/src/authority_frontier_file.rs",
+        "codex-rs/hepta-contracts/src/authority_frontier_clock_bytes.rs",
+        "codex-rs/hepta-infer-worker-host/src/operator_runtime_owners.rs",
+        "codex-rs/hepta-infer-worker-host/src/operator_owner_reopen.rs",
+        "codex-rs/hepta-agentd/tests/support/cell_head_artifact_memory.rs"
+      ],
+      "title": "contracts: reuse exact acknowledged bytes only for u64 clock frontiers"
+    },
+    {
+      "changed_lines": 296,
+      "commit": "d3e17689692c3d58e0b96279469119484e242de8",
+      "paths": [
+        "codex-rs/hepta-contracts/src/authority_frontier_clock_bytes_tests.rs"
+      ],
+      "title": "test: preserve frontier tamper and generic deserialization boundaries"
+    },
+    {
+      "changed_lines": 158,
+      "commit": "6e301a7a48f942c5c4e20ad6808c3a40b10a8e29",
+      "paths": [
+        "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport_tests.rs",
+        "codex-rs/hepta-infer-worker-host/Cargo.toml",
+        "codex-rs/hepta-agentd/Cargo.toml",
+        "codex-rs/Cargo.lock"
+      ],
+      "title": "observer: retain complete authenticated replies after peer close"
+    },
+    {
+      "changed_lines": 471,
+      "commit": "6a973c80b84f2705fa99603e1abc757332183029",
+      "paths": [
+        "codex-rs/hepta-agentd/tests/support/cell_head_revalidation_memory.rs"
+      ],
+      "title": "test: retain real original memory owners in clock cost fixture"
+    },
+    {
+      "changed_lines": 462,
+      "commit": "2a5cd53931d0b8f6e91fe4807ff29555abe196f6",
+      "paths": [
+        "codex-rs/hepta-agentd/tests/cell_head_gen4_revalidation_costs.rs",
+        "codex-rs/hepta-agentd/tests/support/cell_head_revalidation_boundaries.rs",
+        "codex-rs/hepta-agentd/tests/support/cell_head_revalidation_probe.rs",
+        "codex-rs/.config/nextest.toml"
+      ],
+      "title": "test: compare original gen4 workflows with explicit clock validation modes"
+    }
+  ],
+  "contracts_tests": 201,
+  "local_base": "26ebeb4d1a3e98caa0d70d0331583a72773305c6",
+  "manifest_sha256": "23247b73cf021a8cfa04d74eaf32829ef47a130985b9581b2491af233ea1e2dd",
+  "manifested_bytes": 30444475,
+  "manifested_files": 1053,
+  "network_scale": false,
+  "no_bazel_build_test_claim": true,
+  "operator_tests": 158,
+  "original_observer_red_preserved": true,
+  "original_product_deadlines_and_syncs_preserved": true,
+  "post_style_tests_run": false,
+  "pouw": false,
+  "profile_runs": 4,
+  "provider_calls": 0,
+  "public_base": "8e098f84f0c4c135f83d89412012861afc9ef29e",
+  "runtime_jobs": {
+    "actual-codex-binary-build": "1a25075ef7d-e37d-17fa6",
+    "constructive-style-proof": "1a2509a29fe-e37d-18277",
+    "contracts-201-pass": "1a25055776f-e37d-17c65",
+    "observer-deterministic-original-red": "1a250811154-e37d-1809b",
+    "observer-fixed-dependencies-and-operator02": "1a25083da94-e37d-180e9",
+    "observer-original-hash-preflight-failure": "1a2507b6c24-e37d-1800d",
+    "operator01-failure-inspection01": "1a25064fe3a-e37d-17e20",
+    "operator01-failure-inspection02": "1a25065e95e-e37d-17e37",
+    "operator01-missing-binaries-and-observer-failure": "1a2505d04ee-e37d-17d3a",
+    "operator02-actual-socket-path-diagnosis": "1a250888e54-e37d-1813f",
+    "operator03-158-pass-short-private-tmp": "1a2509137e8-e37d-181d7",
+    "prestyle-readback": "1a25093f63e-e37d-18205",
+    "profile-analysis01-wrong-expiry-filename": "1a25074ec9b-e37d-17f8a",
+    "profile-analysis02-corrected": "1a25082a3ef-e37d-180c5",
+    "profile-four-actual-abba-runs": "1a2506d231a-e37d-17ee2",
+    "profile-native-build": "1a2506ac470-e37d-17ea4",
+    "root-bazel-lock-gate": "1a2509ac096-e37d-18285",
+    "scoped-fix-and-fmt": "1a25094f8a7-e37d-18219"
+  },
+  "style_transform_proof": true,
+  "usefulness": false
+}

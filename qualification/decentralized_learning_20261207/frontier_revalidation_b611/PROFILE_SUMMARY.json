@@ -1,0 +1,177 @@
+{
+  "actual_fits": 12,
+  "actual_publication_requests": 16,
+  "caveats": [
+    "Four fixed ordered samples on one host, with official model download possible; no statistical population claim.",
+    "Every run retains the original A source expiry wait; actual waits differ and are preserved separately and in the full total.",
+    "All four observed runs made 3335 original clock calls. Timestamps, filesystem cache and concurrent background download state remain uncontrolled.",
+    "Full-file reads and fsync remain. This is a bounded constant-factor optimization; growing whole-history scans are still quadratic in aggregate.",
+    "Intervals measure original clock calls and include their IO; these are not CPU-only or physical-disk measurements.",
+    "This does not accelerate mathematical fitting, prove useful work, or qualify adoption."
+  ],
+  "comparisons": [
+    {
+      "clock_bytes_ns": [
+        1929301292,
+        1923318708
+      ],
+      "full_records_ns": [
+        4514415375,
+        4712212166
+      ],
+      "median_clock_bytes_ns": 1926310000.0,
+      "median_fraction_reduction": 0.5824454836959372,
+      "median_full_records_ns": 4613313770.5,
+      "observed_median_ratio": 2.394896860058869,
+      "phase": "publication-entry-through-postchecks"
+    },
+    {
+      "clock_bytes_ns": [
+        2728501875,
+        2840152584
+      ],
+      "full_records_ns": [
+        7603241958,
+        7697036958
+      ],
+      "median_clock_bytes_ns": 2784327229.5,
+      "median_fraction_reduction": 0.6360422911521779,
+      "median_full_records_ns": 7650139458.0,
+      "observed_median_ratio": 2.747571972484637,
+      "phase": "observation-entry-through-postchecks"
+    },
+    {
+      "clock_bytes_ns": [
+        2353930167,
+        2250982750
+      ],
+      "full_records_ns": [
+        5959721417,
+        5937913959
+      ],
+      "median_clock_bytes_ns": 2302456458.5,
+      "median_fraction_reduction": 0.6129556192074044,
+      "median_full_records_ns": 5948817688.0,
+      "observed_median_ratio": 2.583683033847912,
+      "phase": "three-source-parent-recovery-and-read"
+    }
+  ],
+  "profile_same_binary": true,
+  "profile_source_freeze_sha256": "34a84d4c0b756e438a9f7e5f629866130ccef3cb86824c4e28fdb7440fb11f49",
+  "protocol_sha256": "cb8bb6b777df005e43778f62d15f7dc869944810c7c77c85eba1ea5e491e8370",
+  "provider_calls": 0,
+  "runs": [
+    {
+      "clock_calls": 3335,
+      "clock_failures": 0,
+      "deliberate_expiry_waits": [
+        {
+          "path": "instances/gen4-authority-cost-probe/old-replay-expired.json",
+          "requested_sleep_ms": 12435,
+          "sha256": "7ada7801b29efb9abb1ec444122e45390a679983cc1936e3baa010dfdf8d2342",
+          "wait_elapsed_ns": 12438157459
+        }
+      ],
+      "mode": "A",
+      "ordinal": 1,
+      "whole": {
+        "error": null,
+        "includes_just_and_nextest_startup": true,
+        "maximum_child_rss_bytes_on_darwin": 337330176,
+        "mode": "full-records",
+        "ordinal": 1,
+        "returncode": 0,
+        "rss_scope": "Maximum reported child peak in this one-run wrapper; not total concurrent machine memory",
+        "same_binary_after": true,
+        "source_unchanged": true,
+        "utc_end": "2026-12-07T12:15:32Z",
+        "whole_just_children_cpu_seconds": 30.192467,
+        "whole_just_wall_ns": 72396253334
+      }
+    },
+    {
+      "clock_calls": 3335,
+      "clock_failures": 0,
+      "deliberate_expiry_waits": [
+        {
+          "path": "instances/gen4-authority-cost-probe/old-replay-expired.json",
+          "requested_sleep_ms": 12700,
+          "sha256": "9a672faea7b7b3f3c9ed19fa9a659c131149341da926763a12892f5a2671c7c1",
+          "wait_elapsed_ns": 12703118916
+        }
+      ],
+      "mode": "B",
+      "ordinal": 2,
+      "whole": {
+        "error": null,
+        "includes_just_and_nextest_startup": true,
+        "maximum_child_rss_bytes_on_darwin": 338853888,
+        "mode": "clock-bytes",
+        "ordinal": 2,
+        "returncode": 0,
+        "rss_scope": "Maximum reported child peak in this one-run wrapper; not total concurrent machine memory",
+        "same_binary_after": true,
+        "source_unchanged": true,
+        "utc_end": "2026-12-07T12:16:14Z",
+        "whole_just_children_cpu_seconds": 2.7261819999999997,
+        "whole_just_wall_ns": 42058770583
+      }
+    },
+    {
+      "clock_calls": 3335,
+      "clock_failures": 0,
+      "deliberate_expiry_waits": [
+        {
+          "path": "instances/gen4-authority-cost-probe/old-replay-expired.json",
+          "requested_sleep_ms": 12777,
+          "sha256": "b184cff1e9df1930e8a28bf1765e89634e2d9b6b66922140f49ecaa56598ff8b",
+          "wait_elapsed_ns": 12778094542
+        }
+      ],
+      "mode": "B",
+      "ordinal": 3,
+      "whole": {
+        "error": null,
+        "includes_just_and_nextest_startup": true,
+        "maximum_child_rss_bytes_on_darwin": 335347712,
+        "mode": "clock-bytes",
+        "ordinal": 3,
+        "returncode": 0,
+        "rss_scope": "Maximum reported child peak in this one-run wrapper; not total concurrent machine memory",
+        "same_binary_after": true,
+        "source_unchanged": true,
+        "utc_end": "2026-12-07T12:16:55Z",
+        "whole_just_children_cpu_seconds": 2.595259,
+        "whole_just_wall_ns": 41253334708
+      }
+    },
+    {
+      "clock_calls": 3335,
+      "clock_failures": 0,
+      "deliberate_expiry_waits": [
+        {
+          "path": "instances/gen4-authority-cost-probe/old-replay-expired.json",
+          "requested_sleep_ms": 13181,
+          "sha256": "8f83f8e9f8f14e4df98a6c040366365cdf6a26e23585648d8db0e325962c9050",
+          "wait_elapsed_ns": 13184100791
+        }
+      ],
+      "mode": "A",
+      "ordinal": 4,
+      "whole": {
+        "error": null,
+        "includes_just_and_nextest_startup": true,
+        "maximum_child_rss_bytes_on_darwin": 335413248,
+        "mode": "full-records",
+        "ordinal": 4,
+        "returncode": 0,
+        "rss_scope": "Maximum reported child peak in this one-run wrapper; not total concurrent machine memory",
+        "same_binary_after": true,
+        "source_unchanged": true,
+        "utc_end": "2026-12-07T12:18:05Z",
+        "whole_just_children_cpu_seconds": 30.057271,
+        "whole_just_wall_ns": 69296209750
+      }
+    }
+  ]
+}

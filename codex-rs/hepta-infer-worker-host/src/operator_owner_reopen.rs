@@ -10,7 +10,7 @@ pub(crate) fn reopen_operator_clock(
         Digest32::of_bytes(config.run_id.as_bytes())
     );
     let directory = PrivateOperatorDirectoryV1::open_existing(&custody.path().join("clock-floor"))?;
-    let floor = Arc::new(FileAuthorityFrontierStoreV1::open(
+    let floor = Arc::new(FileAuthorityFrontierStoreV1::open_clock(
         directory.descriptor()?,
         owner.clone(),
     )?);
