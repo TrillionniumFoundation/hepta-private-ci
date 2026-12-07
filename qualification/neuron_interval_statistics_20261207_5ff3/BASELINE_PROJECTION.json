@@ -1,0 +1,113 @@
+{
+  "origin": "/Users/qianqi/hepta-continuation-5ff3/source",
+  "tree": "1b0a9db07c36c7c7b7862951082b0e5aef8b9846",
+  "target": "/Users/qianqi/hepta-numerics-5ff3/native-api/source",
+  "native_reference": "19abea1ce8eada2716361c87f8113f1af3b7c227",
+  "root_projection_differences": [
+    ".github",
+    "qualification"
+  ],
+  "codex_tree_expected": "97921812e7b0c4b595ad429f4a0441500a7efc5b",
+  "disk_before": {
+    "total": 994610155520,
+    "used": 489596645376,
+    "free": 505013510144
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/tar",
+        "-xf",
+        "/Users/qianqi/hepta-numerics-5ff3/native-api/baseline.tar",
+        "-C",
+        "/Users/qianqi/hepta-numerics-5ff3/native-api/source"
+      ],
+      "cwd": null,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "init",
+        "--quiet"
+      ],
+      "cwd": "/Users/qianqi/hepta-numerics-5ff3/native-api/source",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "add",
+        "--force",
+        "--all"
+      ],
+      "cwd": "/Users/qianqi/hepta-numerics-5ff3/native-api/source",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "write-tree"
+      ],
+      "cwd": "/Users/qianqi/hepta-numerics-5ff3/native-api/source",
+      "exit_code": 0,
+      "stdout": "1b0a9db07c36c7c7b7862951082b0e5aef8b9846\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "1b0a9db07c36c7c7b7862951082b0e5aef8b9846:codex-rs"
+      ],
+      "cwd": "/Users/qianqi/hepta-numerics-5ff3/native-api/source",
+      "exit_code": 0,
+      "stdout": "97921812e7b0c4b595ad429f4a0441500a7efc5b\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "user.name=Codex",
+        "-c",
+        "user.email=codex@example.invalid",
+        "commit",
+        "--quiet",
+        "-m",
+        "Preserve exact native codex tree from baseline projection"
+      ],
+      "cwd": "/Users/qianqi/hepta-numerics-5ff3/native-api/source",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/qianqi/hepta-numerics-5ff3/native-api/source",
+      "exit_code": 0,
+      "stdout": "aec41debd0e940cad7d0cd0ea55d83c1d7365a83\n",
+      "stderr": ""
+    }
+  ],
+  "archive_bytes": 131860480,
+  "archive_sha256": "01e0e8e5ffa3b240d1f53c243f95772aa9e4437c7dcd20bd95f68f4c106d1b18",
+  "reconstructed_root_tree": "1b0a9db07c36c7c7b7862951082b0e5aef8b9846",
+  "local_base_commit": "aec41debd0e940cad7d0cd0ea55d83c1d7365a83",
+  "disk_after": {
+    "total": 994610155520,
+    "used": 490001694720,
+    "free": 504608460800
+  },
+  "status": "complete"
+}

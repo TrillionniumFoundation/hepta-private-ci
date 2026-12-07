@@ -255,3 +255,6 @@ fn row_and_solver_budgets_reject_without_mutating_statistics() -> TestResult {
     );
     Ok(())
 }
+
+#[path = "cell_head_ridge_interval_tests.rs"]
+mod interval;

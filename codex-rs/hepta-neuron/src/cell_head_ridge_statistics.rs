@@ -35,6 +35,13 @@ pub use certificate::CELL_HEAD_RIDGE_CERTIFICATE_PROFILE_V1;
 pub use certificate::CellHeadRidgeCertificateV1;
 pub use certificate::CellHeadRidgeGapUpperBoundV1;
 
+#[path = "cell_head_ridge_interval.rs"]
+mod interval;
+pub use interval::CELL_HEAD_RIDGE_INTERVAL_STATISTICS_PROFILE_V1;
+pub use interval::CellHeadRidgeIntervalFitReceiptV1;
+pub use interval::CellHeadRidgeIntervalFitV1;
+pub use interval::CellHeadRidgeQualificationV1;
+
 pub const CELL_HEAD_RIDGE_STATISTICS_PROFILE_V1: &str =
     "cell-head-affine-ridge-statistics-i128-f64-q24-v1";
 const Q: i128 = 1 << 24;
