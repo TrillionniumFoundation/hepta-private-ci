@@ -61,6 +61,8 @@ mod paired;
 pub use paired::CellHeadCurrentReplayPairOutcomeV1;
 pub use paired::CellHeadCurrentReplayRequestV1;
 pub use paired::with_current_cell_head_replay_pair_v1;
+#[path = "cognitive_current_cut_replay_restore.rs"]
+mod replay_restore;
 
 const PROFILE: &str = "hepta.host.memory-exact-current-cut.v1";
 type Result<T> = std::result::Result<T, HostCurrentCutMemoryErrorV1>;

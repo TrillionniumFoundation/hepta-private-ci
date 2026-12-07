@@ -42,6 +42,10 @@ use super::operator_action_sample::OperatorResult;
 use super::operator_private_storage::PrivateOperatorDirectoryV1;
 use super::operator_runtime_config::OperatorConfigV1;
 
+#[path = "operator_owner_reopen.rs"]
+mod reopen;
+pub(crate) use reopen::reopen_operator_clock;
+
 const Q: i64 = 1 << 24;
 
 pub(crate) fn new_operator_parent(
