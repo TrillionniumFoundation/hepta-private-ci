@@ -65,7 +65,17 @@ mod runtime_binding;
 mod runtime_types;
 mod shared_encoder;
 mod sparse;
+mod sparse_memory_hold;
 mod witness;
+
+pub use sparse_memory_hold::SPARSE_MEMORY_HOLD_PROFILE_V1;
+pub use sparse_memory_hold::SPARSE_MEMORY_PACKET_BYTES_V1;
+pub use sparse_memory_hold::SparseMemoryErrorV1;
+pub use sparse_memory_hold::SparseMemoryFrameV1;
+pub use sparse_memory_hold::SparseMemoryObservationV1;
+pub use sparse_memory_hold::SparseMemoryPolicyV1;
+pub use sparse_memory_hold::SparseMemoryReceiverV1;
+pub use sparse_memory_hold::SparseMemorySourceV1;
 
 pub use cell::commit_cell_step;
 pub use cell::decide_cell;
