@@ -71,16 +71,17 @@ def run_fixture(test_name: str, expected_path: str, samples: int) -> dict[str, A
     env["HEPTA_OBJECTIVE_MEASUREMENT_SAMPLES"] = str(samples)
     started = time.monotonic_ns()
     output = command(
-        "cargo",
+        "just",
         "test",
         "--locked",
-        "--release",
+        "--cargo-profile",
+        "release",
+        "--run-ignored",
+        "only",
+        "--no-capture",
         "-p",
         "codex-hepta-objective",
         test_name,
-        "--",
-        "--ignored",
-        "--nocapture",
         cwd=CARGO_ROOT,
         env=env,
     )
@@ -113,8 +114,8 @@ def measure(args: argparse.Namespace) -> int:
     if git("status", "--porcelain"):
         fail("working tree is not clean")
 
-    rustc = command("rustc", "--version").strip()
-    cargo = command("cargo", "--version").strip()
+    rustc = command("rustc", "--version", cwd=CARGO_ROOT).strip()
+    cargo = command("cargo", "--version", cwd=CARGO_ROOT).strip()
     ordinary = run_fixture(
         "measurement_ordinary_admission_compile_v1",
         "ordinary_authenticated_admission_compile",
