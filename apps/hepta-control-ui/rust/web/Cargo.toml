@@ -26,3 +26,9 @@ web-sys = { workspace = true, features = [
   "ReferrerPolicy", "SubtleCrypto", "RequestCredentials", "RequestInit", "RequestMode", "RequestRedirect", "Response",
   "Storage", "Text", "Url", "UrlSearchParams", "Window", "console"
 ] }
+
+[[example]]
+name = "transport_browser_qualification"
+path = "examples/transport_browser_qualification.rs"
+crate-type = ["cdylib"]
+test = false
