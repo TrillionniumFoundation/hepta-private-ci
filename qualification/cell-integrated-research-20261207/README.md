@@ -131,6 +131,28 @@ available in its qualification record.
 
 ## Scientific boundaries
 
+The committed ranking and ordinary literal-memory continuation through
+`2a91b18824e5b006850f0e41cad41871bc4ba105` adds 15 exact source files and
+28 original evidence files. Its two source manifests preserve every imported
+blob and mode. Eight actual integration unit checks pass before formatting.
+The original pair-selection confirmation remains failed. Subsequent ranking
+and canonical-memory development results do not restore that qualification.
+Uncommitted memory protocols, capsules and in-flight cloud results are not
+part of this import.
+
+The exact-checker cost study has a separately frozen source capsule and its
+own original Kaggle request under `cell-retention-closure-20261207`. Its
+registered comparison charges fresh model forwards and newly executed
+program checks, with ordinary input-order check-until-success as the control.
+The twelve reused DEV source pairs remain twelve source units across the
+balanced execution blocks. Request acceptance is not a measured result.
+
+The source-only publication receipt under `cell-persistence-20261207` binds
+the previously fixed `b4a7146e` snapshot to its actual private research branch.
+That publication explicitly omits 45 large changed files and authored history;
+it is not a claim that this later integrated HEAD or the complete raw archive
+has already been published. Full-history byte transfer is tracked separately.
+
 The clock continuation is now mechanically copied through
 `ba818994321ca0ba15f37c20ad9580c2b070ebe8`. Its additional 64 files retain
 the five recovered original confirmation shards, all 7,560 independently
