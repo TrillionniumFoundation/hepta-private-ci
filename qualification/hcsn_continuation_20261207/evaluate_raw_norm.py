@@ -53,16 +53,56 @@ def freeze_tables():
 
 
 def model_for(arm, dt, archive, manifest):
-    model = PhysicalNetwork(arm, dt)
-    prefix = f'{arm}:{dt}__'
+    """Load the sealed FP32 execution tables without rebuilding their geometry."""
+    if arm not in ARMS:
+        raise ValueError('unknown arm')
+    dt = float(dt)
+    if not np.isfinite(dt) or dt <= 0:
+        raise ValueError('time step must be finite and positive')
+    delay = round(.05 / dt)
+    if delay < 1 or abs(delay * dt - .05) > 1e-13:
+        raise ValueError('refractory duration requires an integral queue')
+    key = f'{arm}:{dt}'
+    if key not in manifest['tables']:
+        raise ValueError('time step has no sealed geometry: ' + key)
+
+    # __init__ recomputes quadrature, force fits and geometry.  None of that is
+    # needed or permitted when executing the already frozen geometry remotely.
+    model = PhysicalNetwork.__new__(PhysicalNetwork)
+    model.arm, model.dt, model.dtype = arm, dt, np.dtype(np.float32)
+    model.t = model.dtype.type
+    model.delay = delay
+    model.state_size = 28 if arm == 'tanh' else 26 + delay
+    model.geo = {}
+    # Descriptive fit metadata is not consulted by any execution method.
+    model.fixed_force_parameters = {}
+    geo_shapes = {'x': (26,), 'dx': (), 'force': (26,), 'reward': (26, 2),
+                  'reset': (26,), 'minimum_raw_equity': (),
+                  'reward_rounding_clip_count': (), 'contract_error': ()}
+    attr_shapes = {'features': (model.state_size, 3)}
+    if arm == 'tanh':
+        attr_shapes.update(alpha=(28,), threshold=(28,), gain=(28,))
+    prefix, seen = key + '__', set()
     for key in archive.files:
         if not key.startswith(prefix):
             continue
         group, name = key[len(prefix):].split('__', 1)
+        shapes = geo_shapes if group == 'geo' else attr_shapes if group == 'attr' else {}
+        if name not in shapes or (group, name) in seen:
+            raise ValueError('unexpected or duplicate frozen table: ' + key)
+        value = archive[key].copy()
+        if value.dtype != model.dtype or value.shape != shapes[name] or not np.isfinite(value).all():
+            raise ValueError('invalid frozen table type, shape or value: ' + key)
+        seen.add((group, name))
         if group == 'geo':
-            model.geo[name] = archive[key].copy()
+            model.geo[name] = value
         else:
-            setattr(model, name, archive[key].copy())
+            setattr(model, name, value)
+    required = {('geo', name) for name in geo_shapes} | {('attr', name) for name in attr_shapes}
+    if seen != required:
+        raise ValueError('missing frozen geometry or feature table')
+    if model.geo['dx'].item() <= 0:
+        raise ValueError('frozen grid spacing must be positive')
     if model.table_digest() != manifest['tables'][f'{arm}:{dt}']:
         raise AssertionError('loaded geometry mismatch')
     return model
