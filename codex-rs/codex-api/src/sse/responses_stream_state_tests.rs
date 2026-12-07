@@ -6,6 +6,7 @@ use bytes::Bytes;
 use codex_client::ByteStream;
 use codex_client::StreamResponse;
 use codex_client::TransportError;
+use codex_protocol::protocol::RateLimitSnapshot;
 use codex_protocol::protocol::TokenUsage;
 use eventsource_stream::Eventsource;
 use futures::StreamExt;
@@ -34,6 +35,7 @@ enum Observed {
     Created,
     Text(String),
     Model(String),
+    RateLimits(Box<RateLimitSnapshot>),
     Completed {
         id: String,
         usage: Option<TokenUsage>,
@@ -47,6 +49,7 @@ fn observe(value: Result<ResponseEvent, ApiError>) -> Observed {
         Ok(ResponseEvent::Created) => Observed::Created,
         Ok(ResponseEvent::OutputTextDelta(text)) => Observed::Text(text),
         Ok(ResponseEvent::ServerModel(model)) => Observed::Model(model),
+        Ok(ResponseEvent::RateLimits(snapshot)) => Observed::RateLimits(Box::new(snapshot)),
         Ok(ResponseEvent::Completed {
             response_id,
             token_usage,
@@ -337,7 +340,21 @@ async fn public_spawn_entry_preserves_sequence_and_stops_at_completed() {
     );
     assert_eq!(
         response.map(observe).collect::<Vec<_>>().await,
-        vec![Observed::Text("public".into()), completion()]
+        vec![
+            Observed::RateLimits(Box::new(RateLimitSnapshot {
+                limit_id: Some("codex".into()),
+                limit_name: None,
+                primary: None,
+                secondary: None,
+                credits: None,
+                individual_limit: None,
+                spend_control_reached: None,
+                plan_type: None,
+                rate_limit_reached_type: None,
+            })),
+            Observed::Text("public".into()),
+            completion(),
+        ]
     );
     assert_eq!(polls.load(Ordering::SeqCst), 5);
 }
