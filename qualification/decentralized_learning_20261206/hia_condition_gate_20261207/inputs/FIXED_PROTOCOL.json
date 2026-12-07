@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.research.condition-gate-fixed-profile.v1",
+  "input_types": [
+    "u64",
+    "u64",
+    "u64",
+    "u64"
+  ],
+  "scope": "Only exact arithmetic p*M <= 1000000*lambda_q24*2^24 for p in {4,15,65} and lambda_q24=2097152; other profiles return false. Matrix provenance/positive definiteness not checked here.",
+  "operations": 23,
+  "workload_cases": 90,
+  "limits": [
+    {
+      "p": "4",
+      "maximum_m": "8796093022208000000"
+    },
+    {
+      "p": "15",
+      "maximum_m": "2345624805922133333"
+    },
+    {
+      "p": "65",
+      "maximum_m": "541298032135876923"
+    }
+  ],
+  "required_independent_native_scope": "hia.agent.safe-core.scalar-supplied-elf.x86_64.v1",
+  "mul_or_shift": false
+}
