@@ -26,6 +26,7 @@ mod cell_learning_dataset;
 mod cell_learning_runtime;
 #[cfg(unix)]
 mod cell_learning_training;
+mod cell_semantic_source;
 mod cell_semantic_wire;
 pub mod cell_split_owner;
 mod client;
@@ -126,6 +127,9 @@ pub use cell_learning_training::CellLearningTrainingExecutionV1;
 pub use cell_learning_training::CellLearningTrainingResultV1;
 #[cfg(unix)]
 pub use cell_learning_training::train_agentd_cell_observations_v1;
+pub use cell_semantic_source::SemanticActivationV1;
+pub use cell_semantic_source::SemanticInferenceCostV1;
+pub use cell_semantic_source::SoftwarePredictionObservationV1;
 pub use cell_semantic_wire::SemanticEncoderIdentityV1;
 pub use cell_semantic_wire::SemanticPredictionResultV1;
 pub use cell_semantic_wire::SoftwareInferenceRequestV1;
