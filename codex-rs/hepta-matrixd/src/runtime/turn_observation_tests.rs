@@ -96,10 +96,38 @@ async fn offline_terminal_recovery_replays_existing_final_once_and_ignores_late_
             MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?,
             fake.clone(),
         );
-        assert!(matches!(
-            runtime.process_event(&id, 40).await?,
-            MatrixDispatchOutcome::Completed { .. }
-        ));
+        let history_before = history_requests(&fake).len();
+        let mut observed = None;
+        // A pass may yield before history contact at the unchanged recovery budget.
+        // Retry only that cooperative boundary; the original test watchdog still applies.
+        for _ in 0..16 {
+            let pass_started = tokio::time::Instant::now();
+            let outcome = runtime.process_event(&id, /*now_ms*/ 40).await?;
+            if history_requests(&fake).len() != history_before {
+                observed = Some(outcome);
+                break;
+            }
+            assert!(
+                matches!(&outcome, MatrixDispatchOutcome::Admitted { .. }),
+                "unexpected outcome before history contact: {outcome:?}"
+            );
+            assert!(pass_started.elapsed() >= runtime.recovery_policy.pass_budget);
+            assert_eq!(
+                runtime.store().pending_outbox(/*limit*/ 10).await?,
+                vec![original.clone()]
+            );
+            assert_eq!(
+                runtime.store().inbox(&id).await?.expect("inbox").state,
+                InboxState::Pending
+            );
+            assert_eq!(fake.admissions(), 1);
+            tokio::task::yield_now().await;
+        }
+        assert!(
+            matches!(&observed, Some(MatrixDispatchOutcome::Completed { .. })),
+            "terminal observation did not complete: {observed:?}"
+        );
+        assert_eq!(history_requests(&fake).len(), history_before + 1);
         let outbox = runtime.store().pending_outbox(10).await?;
         assert_eq!(outbox[0], original);
         assert_eq!(
@@ -286,13 +314,49 @@ async fn persisted_terminal_identity_or_incomplete_items_cannot_complete_dispatc
             });
         }
         fake.set_persisted_turns(turns);
+        let history_before = history_requests(&fake).len();
+        let recovery_started = tokio::time::Instant::now();
+        let mut observed = None;
+        for _ in 0..16 {
+            // Recovery persists its input time plus elapsed time before admission.
+            // Keep the next pass eligible without changing its cooperative budget.
+            let now_ms = 30 + u64::try_from(recovery_started.elapsed().as_millis())?;
+            let pass_started = tokio::time::Instant::now();
+            let result = runtime.recover_pending(/*limit*/ 10, now_ms).await;
+            if history_requests(&fake).len() != history_before {
+                observed = Some(result);
+                break;
+            }
+            let report = result?;
+            assert_eq!((report.deferred, report.quarantined), (0, 0));
+            assert!(
+                (report.budget_exhausted && report.outcomes.is_empty())
+                    || matches!(
+                        report.outcomes.as_slice(),
+                        [MatrixDispatchOutcome::Admitted { .. }]
+                    ),
+                "case {invalid}: unexpected recovery before history contact: {report:?}"
+            );
+            assert!(pass_started.elapsed() >= runtime.recovery_policy.pass_budget);
+            assert!(
+                runtime
+                    .store()
+                    .pending_outbox(/*limit*/ 10)
+                    .await?
+                    .is_empty()
+            );
+            assert_eq!(
+                runtime.store().inbox(&id).await?.expect("inbox").state,
+                InboxState::Pending
+            );
+            assert_eq!(fake.admissions(), 1);
+            tokio::task::yield_now().await;
+        }
         assert!(
-            matches!(
-                runtime.recover_pending(10, 30).await,
-                Err(MatrixRuntimeError::Protocol(_))
-            ),
-            "case {invalid}"
+            matches!(&observed, Some(Err(MatrixRuntimeError::Protocol(_)))),
+            "case {invalid}: expected the exact terminal identity refusal: {observed:?}"
         );
+        assert_eq!(history_requests(&fake).len(), history_before + 1);
         assert!(runtime.store().pending_outbox(10).await?.is_empty());
         assert_eq!(
             runtime.store().inbox(&id).await?.expect("inbox").state,
