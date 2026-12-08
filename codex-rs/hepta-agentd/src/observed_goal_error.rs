@@ -4,6 +4,8 @@
 //! here converts it into a canonical policy, calibrated confidence or artifact
 //! adoption. The legacy 14D onehot imitation contract is unchanged.
 
+#[path = "observed_goal_error_feature.rs"]
+mod feature;
 #[path = "observed_goal_error_fit.rs"]
 mod fit;
 #[path = "observed_goal_error_inference.rs"]
@@ -17,6 +19,7 @@ mod storage;
 #[path = "observed_goal_error_training.rs"]
 mod training;
 
+pub use feature::ObservedGoalErrorFeatureV1;
 pub use fit::ObservedGoalErrorFitMeasurementsV1;
 pub use model::ObservedGoalErrorModelV1;
 pub use model::ObservedGoalErrorUpdatePlanV1;
@@ -30,6 +33,9 @@ pub use training::ObservedGoalErrorTrainingExecutionV1;
 pub use training::observed_goal_error_parameter_scope_v1;
 pub use training::train_observed_program_goal_error_v1;
 
+#[cfg(test)]
+#[path = "observed_goal_error_feature_tests.rs"]
+mod feature_tests;
 #[cfg(test)]
 #[path = "observed_goal_error_inference_tests.rs"]
 mod inference_tests;
