@@ -70,8 +70,8 @@ impl ImportedObservationOwnerV1 {
         })??;
         let payload = serde_json::to_string(&wire::Reception {
             schema:wire::RECEPTION.into(),fact:"received-and-checked-external-originals".into(),import_id:import_id.to_string(),
-            memory_owner:self.memory.owner_agent_id().to_string(),memory_binding_sha256:self.memory.authority.binding_digest()?.to_string(),
-            memory_cut_before_sha256:hash(&cut.value)?.to_string(),source_body_sha256:Digest32::of_bytes(source.body.as_bytes()).to_string(),
+            memory_owner:self.memory.owner_agent_id().to_string(),memory_binding_sha256:self.memory.authority.binding_digest()?.as_str().to_owned(),
+            memory_cut_before_sha256:hash(&cut.value)?.as_str().to_owned(),source_body_sha256:Digest32::of_bytes(source.body.as_bytes()).to_string(),
             source_kind:source.kind().into(),external_operation_sha256:source.operation.to_string(),received_at_unix_ms:now,
             trust_distribution_sha256:distribution.to_string(),trust_generation:generation,native_execution_custody:false,
         })?;
@@ -81,7 +81,7 @@ impl ImportedObservationOwnerV1 {
 
     fn authenticate(&self, envelope: &wire::Envelope, receipt: &wire::Reception, now: u64) -> ImportResult<codex_hepta_learning_ledger::VerifiedLearningEvidenceV1> {
         if receipt.memory_owner != self.memory.owner_agent_id().as_str()
-            || receipt.memory_binding_sha256 != self.memory.authority.binding_digest()?.to_string()
+            || receipt.memory_binding_sha256 != self.memory.authority.binding_digest()?.as_str()
             || receipt.received_at_unix_ms > now { return Err("reception belongs to another original owner or future time".into()); }
         let signed = envelope.observer_evidence.claimed()?;
         if signed.issued_at < receipt.received_at_unix_ms { return Err("Observer evidence predates today's actual reception".into()); }
