@@ -189,6 +189,13 @@ fn current_reader_follows_head_advance_and_keeps_independent_floor() {
         now,
     )
     .fixture("independently retained newer floor");
+    assert!(matches!(
+        anchored.revalidate_current_registry_view(&loaded, now),
+        Err(ArtifactOwnerHostError::CurrentHeadRollback)
+    ));
+    anchored
+        .revalidate_current_registry_view(&advanced, now)
+        .fixture("the fresh advanced view satisfies the retained floor");
     fs::remove_file(owner.signed_head_record_path(&second)).fixture("simulate restored old heads");
     assert!(matches!(
         anchored
@@ -266,4 +273,65 @@ fn current_reader_does_not_initialize_a_missing_owner() {
         .is_err()
     );
     assert!(!missing.exists());
+}
+
+#[test]
+fn post_read_time_revalidation_preserves_expiry_revocation_and_reader_identity() {
+    let directory = TestDir::new();
+    let key = signer();
+    let withdrawals = DatasetWithdrawalRegistry::new_scoped(withdrawal_scope());
+    let scope = withdrawals.scope_digest().fixture("scope");
+    let owner = LearningArtifactOwnerHost::open(
+        &directory.0,
+        trust(&key, scope),
+        lease(&key, scope),
+        20,
+    )
+    .fixture("live owner");
+    let head = publish_next(
+        &owner,
+        &withdrawals,
+        &mut ArtifactRegistry::new(),
+        "post-read-time",
+        1,
+        20,
+    );
+    let reader = ArtifactOwnerCurrentReaderV1::open_existing(
+        &directory.0,
+        trust(&key, scope),
+        head.clone(),
+        20,
+    )
+    .fixture("original reader");
+    let original = reader.current_registry_view(20).fixture("actual opaque view");
+    let before = store_files(&directory.0);
+    reader
+        .revalidate_current_registry_view(&original, 1_000)
+        .fixture("original inclusive expiry boundary");
+    assert!(matches!(
+        reader.revalidate_current_registry_view(&original, 1_001),
+        Err(ArtifactOwnerHostError::CurrentHeadExpired)
+    ));
+    assert!(matches!(
+        reader.revalidate_current_registry_view(&original, 9),
+        Err(ArtifactOwnerHostError::SignerContext)
+    ));
+    let mut scheduled = trust(&key, scope);
+    scheduled.head_signers[0].revoked_at = Some(25);
+    let revoked_reader =
+        ArtifactOwnerCurrentReaderV1::open_existing(&directory.0, scheduled, head, 20)
+            .fixture("reader before scheduled revocation");
+    assert!(matches!(
+        revoked_reader.revalidate_current_registry_view(&original, 20),
+        Err(ArtifactOwnerHostError::CurrentHeadContext)
+    ));
+    let current = revoked_reader.current_registry_view(20).fixture("own trust view");
+    revoked_reader
+        .revalidate_current_registry_view(&current, 24)
+        .fixture("before actual scheduled boundary");
+    assert!(matches!(
+        revoked_reader.revalidate_current_registry_view(&current, 25),
+        Err(ArtifactOwnerHostError::SignerRevoked)
+    ));
+    assert_eq!(store_files(&directory.0), before);
 }

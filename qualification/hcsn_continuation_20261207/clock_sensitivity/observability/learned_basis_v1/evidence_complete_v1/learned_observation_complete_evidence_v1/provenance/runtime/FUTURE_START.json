@@ -1,0 +1,40 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import pathlib,json,sys,hashlib,subprocess,time\np=json.load(sys.stdin);base=pathlib.Path(\"/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2\")\nif (base/\"observability_train_v1\").exists():raise RuntimeError(\"original_unknown_workload_appeared\")\nroot=base/\"learned_observation_fresh_future_v1\";root.mkdir(exist_ok=False);src=root/\"source\"\nfor name,record in p[\"files\"].items():\n b=record[\"text\"].encode();assert hashlib.sha256(b).hexdigest()==record[\"sha256\"]\n d=src/name;d.parent.mkdir(parents=True,exist_ok=True);d.write_bytes(b)\n(root/\"SOURCE.json\").write_text(json.dumps({\"commit\":p[\"commit\"],\"source_sha256\":{n:v[\"sha256\"] for n,v in p[\"files\"].items()}},indent=2)+\"\\n\")\nscript=src/\"qualification/hcsn_continuation_20261207/clock_sensitivity/observability/learned_basis_v1/future.py\"\ncommand=[sys.executable,\"-I\",\"-B\",str(script),\"--training\",str(base/\"observability_train_controlled_v2/results\"),\"--bases\",str(base/\"learned_observation_basis_v1/results\"),\"--heads\",str(base/\"learned_observation_heads_v1/results\"),\"--old-heads\",str(base/\"observability_analysis_v1/heads\"),\"--original-rules\",str(base/\"observability_analysis_v1/source\"),\"--source-root\",str(base/\"structural_migration_v1_retry/source\"),\"--output\",str(root/\"results\")]\nbegan=time.perf_counter()\nwith (root/\"stdout\").open(\"w\") as o,(root/\"stderr\").open(\"w\") as e:\n child=subprocess.Popen(command,stdout=o,stderr=e);status=child.wait()\nvalue={\"command\":command,\"pid\":child.pid,\"exit_code\":status,\"seconds\":time.perf_counter()-began,\"original_unknown_directory_absent_after\":not (base/\"observability_train_v1\").exists()}\n(root/\"EXECUTION.json\").write_text(json.dumps(value,indent=2)+\"\\n\")\nprint(json.dumps(value));print((root/\"stdout\").read_text());print((root/\"stderr\").read_text(),file=sys.stderr)\nsys.exit(status)\n"
+    ],
+    "created_unix_ms": 1796724668053,
+    "cwd": null,
+    "env_keys": [
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a25522b695-e37d-1ba98",
+    "idempotency_key": "hepta-one-cold-pca-observation-fresh-continuation-20261208-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25522b695-e37d-1ba98",
+    "request_digest": "263eed9a000a5550313ed2a746d192c799c40b10a012a89fa655216ac3863eb8",
+    "request_fingerprint": 2755901267678745936,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a25522b695-e37d-1ba98"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a25522b695-e37d-1ba98"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

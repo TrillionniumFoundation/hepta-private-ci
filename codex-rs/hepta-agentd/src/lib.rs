@@ -88,6 +88,10 @@ pub use observed_goal_error::ProspectiveGoalErrorPoliciesV1;
 #[cfg(unix)]
 mod event_memory_process;
 #[cfg(unix)]
+mod event_memory_completed;
+#[cfg(unix)]
+mod event_memory_process_recovery;
+#[cfg(unix)]
 mod event_memory_process_source;
 mod external_finite_observation;
 #[cfg(unix)]
@@ -587,9 +591,9 @@ mod cognitive_current_cut_host;
 #[cfg(unix)]
 pub(crate) mod current_artifact_replay_source;
 #[cfg(unix)]
-mod population_capsule_source;
-#[cfg(unix)]
 mod population_capsule_decode;
+#[cfg(unix)]
+mod population_capsule_source;
 #[cfg(unix)]
 pub use cognitive_current_cut_host::HostCurrentCutMemoryErrorV1;
 #[cfg(unix)]

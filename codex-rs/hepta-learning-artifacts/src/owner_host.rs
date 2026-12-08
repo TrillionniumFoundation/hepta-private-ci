@@ -878,31 +878,7 @@ impl LearningArtifactOwnerHost {
         view: &VerifiedCurrentRegistryViewV1,
         now: u64,
     ) -> Result<(), ArtifactOwnerHostError> {
-        let signed = view.signed_head();
-        if view.trust_digest() != self.verifier.trust_digest()
-            || signed.withdrawal_scope_digest != self.verifier.trust.withdrawal_scope_digest
-            || signed.binding != view.receipt().binding
-            || signed.witness.head_digest != view.receipt().head_digest
-        {
-            return Err(ArtifactOwnerHostError::CurrentHeadContext);
-        }
-        let signer = self
-            .verifier
-            .head_signers
-            .get(&signed.witness.signer_id)
-            .ok_or(ArtifactOwnerHostError::UnknownSigner)?;
-        verify_signer_context(
-            signer,
-            signed.witness.signing_key_digest,
-            signed.witness.authority_epoch,
-            signed.witness.issued_at,
-            now,
-            true,
-        )?;
-        if now > signed.witness.expires_at {
-            return Err(ArtifactOwnerHostError::CurrentHeadExpired);
-        }
-        Ok(())
+        current_reader::revalidate_verified_view(&self.verifier, view, now)
     }
 
     pub fn recover_current_registry(

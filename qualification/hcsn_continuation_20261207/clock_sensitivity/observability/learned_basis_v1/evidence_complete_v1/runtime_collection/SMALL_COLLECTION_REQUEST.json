@@ -1,0 +1,16 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "-c",
+    "import pathlib,json,hashlib,tarfile,os\nb=pathlib.Path(\"/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2\")\nr=b/\"learned_observation_complete_evidence_v1\"\ni=r/\"ARCHIVE_INDEX.json\";assert hashlib.sha256(i.read_bytes()).hexdigest()==\"c0951218f285e5a8724f12600758c4a7e7a4d159961cacb21dd6f7b76f509c0c\"\nitems=[x for x in json.loads(i.read_text())[\"members\"] if x[\"size\"]<=131072]\nfor p in (i,r/\"COMPLETE.json\"):\n items.append({\"name\":str(p.relative_to(b)),\"size\":p.stat().st_size,\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest()})\np=r/\"SMALL_ARTIFACT.tar.gz\"\nwith p.open(\"xb\") as raw:\n with tarfile.open(fileobj=raw,mode=\"w:gz\") as t:\n  for x in items:\n   f=b/x[\"name\"];v=f.read_bytes();assert len(v)==x[\"size\"] and hashlib.sha256(v).hexdigest()==x[\"sha256\"]\n   t.add(f,arcname=x[\"name\"],recursive=False)\n raw.flush();os.fsync(raw.fileno())\nexpected={x[\"name\"]:x for x in items}\nwith tarfile.open(p,\"r:gz\") as t:\n assert len(t.getmembers())==len(expected)\n for m in t:\n  v=t.extractfile(m).read();x=expected[m.name];assert len(v)==x[\"size\"] and hashlib.sha256(v).hexdigest()==x[\"sha256\"]\nprint(json.dumps({\"path\":str(p),\"bytes\":p.stat().st_size,\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"complete_members\":len(items),\"new_numeric_steps\":0}))\n"
+  ],
+  "idempotency_key": "hepta-pca-observation-small-evidence-collection-20261208-v1",
+  "timeout_seconds": 60,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "nice": 10
+}

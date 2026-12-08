@@ -324,6 +324,14 @@ impl HostCurrentCutMemoryV1 {
     }
 
     fn require_current(&self, current: &mut LiveCut) -> Result<()> {
+        self.require_current_frontier(current)?;
+        self.authority.check_current()
+    }
+
+    /// The independently owned cut must still be observed on every check.
+    /// Callers must immediately compose this with actual registry authority;
+    /// this predicate alone is never a usable Memory permission.
+    fn require_current_frontier(&self, current: &mut LiveCut) -> Result<()> {
         if current.failed {
             return Err(E::Fenced("uncertain earlier operation"));
         }
@@ -339,7 +347,7 @@ impl HostCurrentCutMemoryV1 {
         }
         current.value.require_binding(&self.authority)?;
         current.value.anchor()?;
-        self.authority.check_current()
+        Ok(())
     }
 
     async fn begin_mutation(&self, operation: Sha256Digest) -> Result<MutexGuard<'_, LiveCut>> {

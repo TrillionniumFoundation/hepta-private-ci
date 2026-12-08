@@ -99,6 +99,67 @@ impl ArtifactOwnerCurrentReaderV1 {
         }
         Err(ArtifactOwnerHostError::CurrentHeadConflict)
     }
+
+    /// Recheck this reader's immutable trust and retained floor at the host's
+    /// fresh time after a CURRENT read. The opaque view must still come from an
+    /// actual owner read; this method does not read CURRENT, refresh a grant or
+    /// prove that a retained view is the latest head. It must not replace the
+    /// fresh read at a consumer's final-use boundary.
+    pub fn revalidate_current_registry_view(
+        &self,
+        view: &VerifiedCurrentRegistryViewV1,
+        now: u64,
+    ) -> Result<(), ArtifactOwnerHostError> {
+        revalidate_verified_view(&self.verifier, view, now)?;
+        let anchor = &self.required_current_head;
+        if view.receipt().binding != anchor.binding {
+            return Err(ArtifactOwnerHostError::CurrentHeadContext);
+        }
+        if view.signed_head().witness.generation < anchor.witness.generation
+            || !view
+                .registry()
+                .records()
+                .iter()
+                .any(|record| record.chain_digest == anchor.witness.head_digest)
+        {
+            return Err(ArtifactOwnerHostError::CurrentHeadRollback);
+        }
+        Ok(())
+    }
+}
+
+/// Shared time/identity checks for an already authenticated opaque view. The
+/// writer service separately checks its live private registry; the reader
+/// separately checks its independently retained storage binding and floor.
+pub(super) fn revalidate_verified_view(
+    verifier: &ArtifactOwnerVerifierV1,
+    view: &VerifiedCurrentRegistryViewV1,
+    now: u64,
+) -> Result<(), ArtifactOwnerHostError> {
+    let signed = view.signed_head();
+    if view.trust_digest() != verifier.trust_digest()
+        || signed.withdrawal_scope_digest != verifier.trust.withdrawal_scope_digest
+        || signed.binding != view.receipt().binding
+        || signed.witness.head_digest != view.receipt().head_digest
+    {
+        return Err(ArtifactOwnerHostError::CurrentHeadContext);
+    }
+    let signer = verifier
+        .head_signers
+        .get(&signed.witness.signer_id)
+        .ok_or(ArtifactOwnerHostError::UnknownSigner)?;
+    verify_signer_context(
+        signer,
+        signed.witness.signing_key_digest,
+        signed.witness.authority_epoch,
+        signed.witness.issued_at,
+        now,
+        true,
+    )?;
+    if now > signed.witness.expires_at {
+        return Err(ArtifactOwnerHostError::CurrentHeadExpired);
+    }
+    Ok(())
 }
 
 pub(super) struct ArtifactOwnerStoreReader<'a> {

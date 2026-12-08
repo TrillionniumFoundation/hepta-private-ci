@@ -61,7 +61,12 @@ impl HostCurrentCutMemoryV1 {
         let result = with_shared_replay_sources_v1(consumer, purpose, &owners, budget, |replay| {
             let current = std::cell::RefCell::new(&mut *current);
             let check = || {
-                self.require_current(&mut current.borrow_mut())?;
+                // The complete timestamp method already checks the actual
+                // registry before and after its protected clock read. Do not
+                // perform a third consecutive authority check with no source
+                // use between it and that method. The real cut and Replay
+                // permission are still revalidated on every invocation.
+                self.require_current_frontier(&mut current.borrow_mut())?;
                 self.authority.current_unix_milliseconds()
             };
             let entry = HostCurrentReplaySourceEntryV1 {

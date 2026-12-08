@@ -134,3 +134,12 @@ retries = 0
 filter = 'package(=codex-hepta-agentd) & test(=observed_goal_error::prospective_tests::actual_prospective_native_owners_record_only_and_original_ope)'
 slow-timeout = { period = "30s", terminate-after = 6 }
 retries = 0
+
+# This opt-in native lifecycle imports six original sources, performs two actual
+# count-worker updates, publishes through the Artifact owner, and cold-reopens
+# the result. Bound the complete harness without extending any live grant,
+# Replay budget or child deadline; never automatically repeat its original run.
+[[profile.default.overrides]]
+filter = 'package(=codex-hepta-agentd) & test(=cognitive_current_cut_host::imported_observation::tests::count_update::actual_count_update_publishes_cold_restores_and_refuses_live_revocation)'
+slow-timeout = { period = "30s", terminate-after = 6 }
+retries = 0

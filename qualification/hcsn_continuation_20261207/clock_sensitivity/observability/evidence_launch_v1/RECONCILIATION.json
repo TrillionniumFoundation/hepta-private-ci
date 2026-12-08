@@ -1,0 +1,108 @@
+{
+  "first_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\n{\"attempts\": [{\"address\": \"10.77.0.1\", \"check_ssh_banner\": true, \"elapsed_ms\": 851.349, \"errno\": null, \"error\": \"timed out\", \"interface\": \"bridge0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"10.77.0.3\", \"status\": \"failed\", \"timeout\": 0.85, \"transport\": \"usb4\"}, {\"address\": \"192.168.0.10\", \"check_ssh_banner\": true, \"elapsed_ms\": 1293.098, \"errno\": null, \"error\": \"SSH banner deadline exceeded\", \"interface\": \"en0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": null, \"status\": \"failed\", \"timeout\": 1.2, \"transport\": \"wifi\"}, {\"address\": \"100.118.166.22\", \"check_ssh_banner\": true, \"elapsed_ms\": 3001.309, \"errno\": null, \"error\": \"timed out\", \"interface\": \"utun4\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"100.77.61.24\", \"status\": \"failed\", \"timeout\": 3.0, \"transport\": \"tailscale\"}], \"elapsed_ms\": 5145.817, \"error\": \"no eligible reachable endpoint\", \"peer\": \"rog\", \"selected\": null}\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "first_read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\n{\"attempts\": [{\"address\": \"10.77.0.1\", \"check_ssh_banner\": true, \"elapsed_ms\": 851.404, \"errno\": null, \"error\": \"timed out\", \"interface\": \"bridge0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"10.77.0.3\", \"status\": \"failed\", \"timeout\": 0.85, \"transport\": \"usb4\"}, {\"address\": \"192.168.0.10\", \"check_ssh_banner\": true, \"elapsed_ms\": 1293.469, \"errno\": null, \"error\": \"SSH banner deadline exceeded\", \"interface\": \"en0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": null, \"status\": \"failed\", \"timeout\": 1.2, \"transport\": \"wifi\"}, {\"address\": \"100.118.166.22\", \"check_ssh_banner\": true, \"elapsed_ms\": 3002.378, \"errno\": null, \"error\": \"timed out\", \"interface\": \"utun4\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"100.77.61.24\", \"status\": \"failed\", \"timeout\": 3.0, \"transport\": \"tailscale\"}], \"elapsed_ms\": 5147.319, \"error\": \"no eligible reachable endpoint\", \"peer\": \"rog\", \"selected\": null}\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "second_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n    _bound_job = private_job_directory(_original_query[\"job_dir\"])\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a254f84d60-e37d-1b714'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "output_probes": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'observability_train_v1'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'observability_train_v1'"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  ],
+  "directory_probes": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Path not found: ssh://rog/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/observability_train_v1 (resolved to ssh://rog/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/observability_train_v1)"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Path not found: ssh://rog/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a254f84d60-e37d-1b714 (resolved to ssh://rog/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a254f84d60-e37d-1b714)"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  ]
+}

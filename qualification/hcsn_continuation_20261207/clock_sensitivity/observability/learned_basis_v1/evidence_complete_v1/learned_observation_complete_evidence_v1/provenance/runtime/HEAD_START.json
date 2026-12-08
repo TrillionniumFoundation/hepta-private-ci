@@ -1,0 +1,40 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import pathlib,json,sys,hashlib,subprocess,time\np=json.load(sys.stdin);base=pathlib.Path(\"/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2\")\nif (base/\"observability_train_v1\").exists():raise RuntimeError(\"original_unknown_workload_appeared\")\nroot=base/\"learned_observation_heads_v1\";root.mkdir(exist_ok=False);src=root/\"source\";src.mkdir()\nfor name,record in p[\"files\"].items():\n b=record[\"text\"].encode();assert hashlib.sha256(b).hexdigest()==record[\"sha256\"];(src/name).write_bytes(b)\n(root/\"SOURCE.json\").write_text(json.dumps({\"commit\":p[\"commit\"],\"source_sha256\":{n:v[\"sha256\"] for n,v in p[\"files\"].items()}},indent=2)+\"\\n\")\ncommand=[sys.executable,\"-I\",\"-B\",str(src/\"fit.py\"),\"--training\",str(base/\"observability_train_controlled_v2/results\"),\"--bases\",str(base/\"learned_observation_basis_v1/results\"),\"--original-heads\",str(base/\"observability_analysis_v1/heads\"),\"--original-rules\",str(base/\"observability_analysis_v1/source\"),\"--output\",str(root/\"results\")]\nbegan=time.perf_counter()\nwith (root/\"stdout\").open(\"w\") as o,(root/\"stderr\").open(\"w\") as e:\n child=subprocess.Popen(command,stdout=o,stderr=e);status=child.wait()\nvalue={\"command\":command,\"pid\":child.pid,\"exit_code\":status,\"seconds\":time.perf_counter()-began,\"original_unknown_directory_absent_after\":not (base/\"observability_train_v1\").exists()}\n(root/\"EXECUTION.json\").write_text(json.dumps(value,indent=2)+\"\\n\")\nprint(json.dumps(value));print((root/\"stdout\").read_text());print((root/\"stderr\").read_text(),file=sys.stderr)\nsys.exit(status)\n"
+    ],
+    "created_unix_ms": 1796724360034,
+    "cwd": null,
+    "env_keys": [
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2551e0362-e37d-1ba31",
+    "idempotency_key": "hepta-sealed-pca-observation-heads-train-20261208-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2551e0362-e37d-1ba31",
+    "request_digest": "ef7f57a6bf6889c4cdcfe2dc15f68d59975418814a1aeabb9c6433f7a298c0e4",
+    "request_fingerprint": 17257608670794516932,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2551e0362-e37d-1ba31"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2551e0362-e37d-1ba31"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,40 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import pathlib,json,sys,hashlib,subprocess,time\np=json.load(sys.stdin);base=pathlib.Path(\"/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2\")\nif (base/\"observability_train_v1\").exists():raise RuntimeError(\"original_unknown_workload_appeared\")\nroot=base/\"learned_observation_basis_v1\";root.mkdir(exist_ok=False);src=root/\"source\";src.mkdir()\nfor name,record in p[\"files\"].items():\n b=record[\"text\"].encode();assert hashlib.sha256(b).hexdigest()==record[\"sha256\"]\n (src/name).write_bytes(b)\n(root/\"SOURCE.json\").write_text(json.dumps({\"commit\":p[\"commit\"],\"source_sha256\":{n:v[\"sha256\"] for n,v in p[\"files\"].items()}},indent=2)+\"\\n\")\ncommand=[sys.executable,\"-I\",\"-B\",str(src/\"basis.py\"),\"--training\",str(base/\"observability_train_controlled_v2/results\"),\"--output\",str(root/\"results\"),\"--source-commit\",p[\"commit\"]]\nbegan=time.perf_counter()\nwith (root/\"stdout\").open(\"w\") as o,(root/\"stderr\").open(\"w\") as e:\n child=subprocess.Popen(command,stdout=o,stderr=e);status=child.wait()\nvalue={\"command\":command,\"pid\":child.pid,\"exit_code\":status,\"seconds\":time.perf_counter()-began,\"original_unknown_directory_absent_after\":not (base/\"observability_train_v1\").exists()}\n(root/\"EXECUTION.json\").write_text(json.dumps(value,indent=2)+\"\\n\")\nprint(json.dumps(value));print((root/\"stdout\").read_text());print((root/\"stderr\").read_text(),file=sys.stderr)\nsys.exit(status)\n"
+    ],
+    "created_unix_ms": 1796724186150,
+    "cwd": null,
+    "env_keys": [
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2551b5c26-e37d-1b9e1",
+    "idempotency_key": "hepta-unlabelled-state-pca-basis-train-20261208-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2551b5c26-e37d-1b9e1",
+    "request_digest": "2483dbb058fe6b75abb56c439a1084d9223baacdeb9024501bacdb781f13740b",
+    "request_fingerprint": 2631188157768297333,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2551b5c26-e37d-1b9e1"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2551b5c26-e37d-1b9e1"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

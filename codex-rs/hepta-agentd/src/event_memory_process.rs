@@ -1,15 +1,23 @@
 //! A prestarted, synchronous event-count worker. No live entry reaches the child.
 //! Staging and spawn happen before source locks; submit never spawns background work.
-use std::fs::File;
-use std::path::{Path, PathBuf};
-use std::process::{Child, ChildStdin, Command, Stdio};
-use std::time::Instant;
-use codex_hepta_types::Digest32;
-use rustix::fs::{fcntl_getfl, fcntl_setfl, OFlags};
-use serde::{Deserialize, Serialize};
-use crate::cell_semantic_process::{private_new, write_new};
-use crate::cell_semantic_wire::SemanticPredictionResultV1 as Result;
 use crate::EventMemoryProcessConfigV1;
+use crate::cell_semantic_process::private_new;
+use crate::cell_semantic_process::write_new;
+use crate::cell_semantic_wire::SemanticPredictionResultV1 as Result;
+use codex_hepta_types::Digest32;
+use rustix::fs::OFlags;
+use rustix::fs::fcntl_getfl;
+use rustix::fs::fcntl_setfl;
+use serde::Deserialize;
+use serde::Serialize;
+use std::fs::File;
+use std::path::Path;
+use std::path::PathBuf;
+use std::process::Child;
+use std::process::ChildStdin;
+use std::process::Command;
+use std::process::Stdio;
+use std::time::Instant;
 
 pub(super) const BOOTSTRAP: &str = "import sys,runpy,signal;root=sys.argv[1];signal.signal(signal.SIGALRM,signal.SIG_DFL);signal.setitimer(signal.ITIMER_REAL,int(sys.argv[2])/1e9);head=sys.stdin.buffer.readline(66);assert len(head)==65 and head[-1:]==b'\\n' and all(c in b'0123456789abcdef' for c in head[:-1]);sys.path.insert(0,root);sys.argv=['event-memory-live-import','--request-sha256',head[:-1].decode('ascii')];runpy.run_module('experiments.verification_cell_verify1.event_memory_live_import',run_name='__main__')";
 
@@ -53,7 +61,10 @@ pub(crate) struct PreparedEventMemoryWorkerV1<'a> {
 
 impl<'a> PreparedEventMemoryWorkerV1<'a> {
     /// This must run before acquiring a live source or ModelUpdate scope.
-    pub(crate) fn prepare(config: &'a EventMemoryProcessConfigV1, directory: &Path) -> Result<Self> {
+    pub(crate) fn prepare(
+        config: &'a EventMemoryProcessConfigV1,
+        directory: &Path,
+    ) -> Result<Self> {
         let preparing = Instant::now();
         config.stage_new(directory)?;
         let preparation = serde_json::to_vec(&serde_json::json!({
@@ -70,27 +81,43 @@ impl<'a> PreparedEventMemoryWorkerV1<'a> {
         let stdout = private_new(&directory.join("stdout.json"))?;
         let stderr = private_new(&directory.join("stderr.log"))?;
         let started = Instant::now();
-        let child = Command::new(&config.python).args(["-I","-B","-c",BOOTSTRAP])
-            .arg(directory.join("package")).arg(config.maximum_elapsed.as_nanos().to_string())
-            .current_dir(directory).env_remove("PYTHONPATH")
-            .env("OMP_NUM_THREADS","1").env("OPENBLAS_NUM_THREADS","1").env("MKL_NUM_THREADS","1")
-            .stdin(Stdio::piped()).stdout(Stdio::from(stdout.try_clone()?))
-            .stderr(Stdio::from(stderr.try_clone()?)).spawn()?;
-        let mut worker = Self { config, directory:directory.to_path_buf(), child:Some(child), stdin:None,
-            stdout, stderr, started, preparation };
-        worker.stdin = worker.child.as_mut().and_then(|child|child.stdin.take());
+        let child = Command::new(&config.python)
+            .args(["-I", "-B", "-c", BOOTSTRAP])
+            .arg(directory.join("package"))
+            .arg(config.maximum_elapsed.as_nanos().to_string())
+            .current_dir(directory)
+            .env_remove("PYTHONPATH")
+            .env("OMP_NUM_THREADS", "1")
+            .env("OPENBLAS_NUM_THREADS", "1")
+            .env("MKL_NUM_THREADS", "1")
+            .stdin(Stdio::piped())
+            .stdout(Stdio::from(stdout.try_clone()?))
+            .stderr(Stdio::from(stderr.try_clone()?))
+            .spawn()?;
+        let mut worker = Self {
+            config,
+            directory: directory.to_path_buf(),
+            child: Some(child),
+            stdin: None,
+            stdout,
+            stderr,
+            started,
+            preparation,
+        };
+        worker.stdin = worker.child.as_mut().and_then(|child| child.stdin.take());
         let input = worker.stdin.as_ref().ok_or("child stdin missing")?;
         fcntl_setfl(input, fcntl_getfl(input)? | OFlags::NONBLOCK)?;
-        write_new(&directory.join("STARTED.json"), &serde_json::to_vec(&serde_json::json!({
-            "child_pid":worker.child.as_ref().ok_or("child missing")?.id(),
-            "preparation_sha256":Digest32::of_bytes(&worker.preparation).to_string(),
-            "input_bytes_sent":0
-        }))?)?;
+        write_new(
+            &directory.join("STARTED.json"),
+            &serde_json::to_vec(&serde_json::json!({
+                "child_pid":worker.child.as_ref().ok_or("child missing")?.id(),
+                "preparation_sha256":Digest32::of_bytes(&worker.preparation).to_string(),
+                "input_bytes_sent":0
+            }))?,
+        )?;
         File::open(directory)?.sync_all()?;
         Ok(worker)
     }
-
-
 }
 
 #[path = "event_memory_process_submit.rs"]
@@ -98,19 +125,20 @@ mod submit;
 
 impl Drop for PreparedEventMemoryWorkerV1<'_> {
     fn drop(&mut self) {
-        if let Some(mut child)=self.child.take() {
-            let kill=child.kill().map_err(|e|e.to_string());
+        if let Some(mut child) = self.child.take() {
+            let kill = child.kill().map_err(|e| e.to_string());
             self.stdin.take();
-            let waited=child.wait();
+            let waited = child.wait();
             // This receipt does not pretend that an interrupted submitted update did no work.
-            let record=serde_json::json!({"schema":"hepta.event-memory-process-abandoned.v1",
+            let record = serde_json::json!({"schema":"hepta.event-memory-process-abandoned.v1",
                 "pid":child.id(),"kill":kill,"wait":waited.map(|s|s.to_string()).map_err(|e|e.to_string()),
                 "outcome":"UNKNOWN; no automatic replay"});
-            if let Ok(bytes)=serde_json::to_vec(&record) { let _=write_new(&self.directory.join("ABANDONED.json"),&bytes); }
+            if let Ok(bytes) = serde_json::to_vec(&record) {
+                let _ = write_new(&self.directory.join("ABANDONED.json"), &bytes);
+            }
         }
     }
 }
-
 
 #[cfg(test)]
 #[path = "event_memory_process_tests.rs"]

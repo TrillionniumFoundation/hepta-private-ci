@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-u",
+      "-c",
+      "\"\"\"Preserve complete PCA evidence and its original raw-state dependency, without fit.\"\"\"\nimport gzip\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport sys\nimport tarfile\nimport time\n\nBASE = Path(\"/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2\")\nROOT = BASE / \"learned_observation_complete_evidence_v1\"\nTREES = (\"learned_observation_basis_v1\", \"learned_observation_heads_v1\",\n         \"learned_observation_fresh_future_v1\")\nDEPENDENCY = \"observability_complete_evidence_v1/FULL_ARTIFACT.tar.gz\"\nDEPENDENCY_SHA = \"c3a20a2c9bb026b929e8dee7e51701add9a77c93f6dd8cd7955bddc600470a89\"\n\n\ndef digest_stream(source):\n    hashed = hashlib.sha256()\n    while part := source.read(1024 * 1024):\n        hashed.update(part)\n    return hashed.hexdigest()\n\n\ndef digest(path):\n    with path.open(\"rb\") as source:\n        return digest_stream(source)\n\n\ndef write_new(path, content):\n    path.parent.mkdir(parents=True, exist_ok=True)\n    with path.open(\"xb\") as output:\n        output.write(content)\n        output.flush()\n        os.fsync(output.fileno())\n\n\ndef main():\n    began = time.perf_counter()\n    payload = json.load(sys.stdin)\n    if (BASE / \"observability_train_v1\").exists():\n        raise RuntimeError(\"original_unknown_artifact_appeared\")\n    dependency = BASE / DEPENDENCY\n    if dependency.stat().st_size != 56451437 or digest(dependency) != DEPENDENCY_SHA:\n        raise ValueError(\"original_complete_dependency_pin\")\n    ROOT.mkdir(exist_ok=False)\n    for relative, text in payload[\"provenance\"].items():\n        name = Path(relative)\n        if name.is_absolute() or \"..\" in name.parts:\n            raise ValueError(\"relative_provenance_path\")\n        write_new(ROOT / \"provenance\" / name, text.encode(\"utf-8\"))\n    paths = []\n    for name in TREES:\n        root = BASE / name\n        if not root.is_dir() or root.is_symlink():\n            raise ValueError(\"missing_original_tree:\" + name)\n        paths.extend(path for path in sorted(root.rglob(\"*\")) if path.is_file())\n    paths.extend(BASE / (\"observability_complete_evidence_v1/\" + name)\n                 for name in (\"FULL_ARTIFACT.tar.gz\", \"ARCHIVE_INDEX.json\", \"COMPLETE.json\"))\n    paths.extend(path for path in sorted((ROOT / \"provenance\").rglob(\"*\")) if path.is_file())\n    if len(paths) != len(set(paths)):\n        raise ValueError(\"duplicate_member\")\n    members = []\n    for path in paths:\n        if path.is_symlink() or not path.is_file():\n            raise ValueError(\"nonregular_member\")\n        members.append({\"name\": str(path.relative_to(BASE)), \"size\": path.stat().st_size,\n                        \"sha256\": digest(path)})\n    index = {\"schema\": \"hepta.pca-observation.complete-raw-evidence.v1\",\n             \"members\": members, \"archive_source_commit\": payload[\"source_commit\"],\n             \"nested_original_complete_archive\": DEPENDENCY,\n             \"nested_archive_sha256\": DEPENDENCY_SHA,\n             \"unknown_original_execution_cost\": \"UNKNOWN\",\n             \"new_model_steps\": 0, \"new_training_or_evaluation\": False}\n    index_bytes = (json.dumps(index, indent=2, sort_keys=True) + \"\\n\").encode()\n    index_path = ROOT / \"ARCHIVE_INDEX.json\"\n    write_new(index_path, index_bytes)\n    archive_path = ROOT / \"FULL_ARTIFACT.tar.gz\"\n    with archive_path.open(\"xb\") as raw:\n        with gzip.GzipFile(filename=\"\", mode=\"wb\", fileobj=raw, mtime=0) as compressed:\n            with tarfile.open(fileobj=compressed, mode=\"w|\") as archive:\n                for path in paths + [index_path]:\n                    info = archive.gettarinfo(str(path), arcname=str(path.relative_to(BASE)))\n                    info.uid = info.gid = info.mtime = 0\n                    info.uname = info.gname = \"\"\n                    with path.open(\"rb\") as content:\n                        archive.addfile(info, content)\n        raw.flush()\n        os.fsync(raw.fileno())\n    expected = {row[\"name\"]: row for row in members}\n    expected[str(index_path.relative_to(BASE))] = {\n        \"size\": len(index_bytes), \"sha256\": hashlib.sha256(index_bytes).hexdigest()}\n    observed = set()\n    with tarfile.open(archive_path, \"r:gz\") as archive:\n        for entry in archive:\n            if not entry.isfile() or entry.name not in expected or entry.name in observed:\n                raise ValueError(\"archive_member_identity\")\n            row = expected[entry.name]\n            if entry.size != row[\"size\"] or digest_stream(archive.extractfile(entry)) != row[\"sha256\"]:\n                raise ValueError(\"archive_member_bytes\")\n            observed.add(entry.name)\n    if observed != set(expected):\n        raise ValueError(\"incomplete_archive\")\n    for path, row in zip(paths, members):\n        if path.stat().st_size != row[\"size\"] or digest(path) != row[\"sha256\"]:\n            raise ValueError(\"original_changed_during_archive\")\n    if (BASE / \"observability_train_v1\").exists():\n        raise RuntimeError(\"unknown_original_artifact_appeared_after_archive\")\n    result = {\"schema\": \"hepta.pca-observation.archive-completion.v1\",\n              \"archive\": str(archive_path), \"archive_bytes\": archive_path.stat().st_size,\n              \"archive_sha256\": digest(archive_path), \"index_sha256\": digest(index_path),\n              \"complete_members_verified\": len(observed),\n              \"original_file_bytes\": sum(row[\"size\"] for row in members),\n              \"nested_original_archive_fully_preserved\": True,\n              \"original_unknown_directory_absent\": True,\n              \"historical_execution_and_cost\": \"UNKNOWN\",\n              \"new_model_steps\": 0, \"new_fit_or_evaluation\": False,\n              \"seconds\": time.perf_counter() - began}\n    write_new(ROOT / \"COMPLETE.json\", (json.dumps(result, indent=2) + \"\\n\").encode())\n    directory_fd = os.open(ROOT, os.O_RDONLY | os.O_DIRECTORY)\n    try:\n        os.fsync(directory_fd)\n    finally:\n        os.close(directory_fd)\n    print(json.dumps(result))\n\n\nif __name__ == \"__main__\":\n    main()\n"
+    ],
+    "created_unix_ms": 1796725141471,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a25529efdf-e37d-1bb10",
+    "idempotency_key": "hepta-pca-observation-complete-evidence-20261208-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25529efdf-e37d-1bb10",
+    "request_digest": "887f488244426ee238d676780a51ed040a6476796f7c654eff4fbad9de2eba90",
+    "request_fingerprint": 9835659835528605410,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a25529efdf-e37d-1bb10"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a25529efdf-e37d-1bb10"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
