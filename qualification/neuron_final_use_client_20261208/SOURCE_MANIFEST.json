@@ -1,0 +1,128 @@
+{
+  "base_commit": "c54a7787103a01af897c686005d5b313951b710d",
+  "base_codex_tree": "ac56ef43eee0d787d55b220da69555accb68164f",
+  "remote_base_branch": "fix/cell-reconstruction-worker-20261208-043f",
+  "ancestry": "Use the published C1 commit; the local reconstructed baseline is not a remote parent.",
+  "frozen_inputs": [
+    {
+      "path": "PLAN.json",
+      "bytes": 4004,
+      "sha256": "79aff4c6786e16a2b9c528b35831205de2e56320abbc6c2e456571717d69c72a",
+      "git_blob": "70590ad1e647416d54f3477ee15dc996e5993028"
+    },
+    {
+      "path": "PLAN-V2.json",
+      "bytes": 6315,
+      "sha256": "cc0df2e40f115e430a45f91a12f85eb77a17417aae6706b5ff1ec1394577089b",
+      "git_blob": "3ed7a425d2306d62fda6723b2f457470311ec889"
+    },
+    {
+      "path": "patch-v1.json",
+      "bytes": 74908,
+      "sha256": "f637f22e603baa9cf9af359e1f3a860cdf064521e953ca2035248d82fe4e36cf",
+      "git_blob": "a00e7e58bf8092cd678c7b32962a6e665ae8a3b1"
+    },
+    {
+      "path": "patch-v2.json",
+      "bytes": 88788,
+      "sha256": "1714917fd360088b5026d2651e0f70d43066c3290fc5f4ae8ed72186a7b63e34",
+      "git_blob": "5161c7db22862ce828ca511d08fe1da26ce13106"
+    }
+  ],
+  "production_v1_v2_byte_identical": [
+    "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+    "codex-rs/hepta-infer-worker-host/src/final_use_endpoint.rs",
+    "codex-rs/hepta-infer-worker-host/src/neuron_authorizer.rs"
+  ],
+  "final_files": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+      "bytes": 16945,
+      "lines": 483,
+      "sha256": "7efae55580b9c5735304bf03d75f59df1f9933a65c4abb7febbb297b49eefc94",
+      "git_blob": "4ccca84d9963cf37c8f7563c0ad94bae56bf1cd9",
+      "base_sha256": "10f58a0d05aea618fc54f14300053b94dd8a3ac7f8cf070a02aa53a9fcea3857",
+      "as_tested_sha256": "3b36ed0d54d4d44716e887da6a891d244384cb4437516085e60022b719b01af0",
+      "post_clippy_sha256": "3b36ed0d54d4d44716e887da6a891d244384cb4437516085e60022b719b01af0"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_endpoint.rs",
+      "bytes": 4891,
+      "lines": 125,
+      "sha256": "3d3c8e1748fe7021f6a74ae39334fbc67db80eccf0cc8e4dc75a8729d7f3f5fb",
+      "git_blob": "890405a73f917ec0a7c61dfb7d774aba6aa20161",
+      "base_sha256": null,
+      "as_tested_sha256": "3d3c8e1748fe7021f6a74ae39334fbc67db80eccf0cc8e4dc75a8729d7f3f5fb",
+      "post_clippy_sha256": "3d3c8e1748fe7021f6a74ae39334fbc67db80eccf0cc8e4dc75a8729d7f3f5fb"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_authorizer.rs",
+      "bytes": 6325,
+      "lines": 157,
+      "sha256": "9a8711f03768b750b23425371819e1149be9050463569f6ff2fdc2640f41352a",
+      "git_blob": "289eb70813f2fa777934ea50add462e97ecd6419",
+      "base_sha256": null,
+      "as_tested_sha256": "682b931ee0464fc36faaa13b37af41c9bc6b5ddfb4bf9bfd8f1ee9d44fb46eec",
+      "post_clippy_sha256": "682b931ee0464fc36faaa13b37af41c9bc6b5ddfb4bf9bfd8f1ee9d44fb46eec"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_authorizer_tests.rs",
+      "bytes": 11575,
+      "lines": 300,
+      "sha256": "61c0d4777c3456a0adfee1bb08ca8c103bb73cfafa0e24e6ae32782d133d10c8",
+      "git_blob": "8fbe631f61d6d73f149ef4a002b93c654a4100ba",
+      "base_sha256": null,
+      "as_tested_sha256": "f3d6ceac44658067354757180bace6741a082ceb62aa19257a03c4fd4b058363",
+      "post_clippy_sha256": "f3d6ceac44658067354757180bace6741a082ceb62aa19257a03c4fd4b058363"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_authorizer_test_support.rs",
+      "bytes": 21462,
+      "lines": 576,
+      "sha256": "6f9c581829f5abd5d25416f50460656235628189af8c879331ab9107c53215da",
+      "git_blob": "f082bd25ef9ae488cb632b32f89a86930038db78",
+      "base_sha256": null,
+      "as_tested_sha256": "2fa1dd0fa89f89cf938226c1522248e7246f6e7d08fdfc3e9a88bc353edde407",
+      "post_clippy_sha256": "33848e4ee34e11134e2359b9abfa10b5e1a46b34d7fcf4eb512a6b57efa85286"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/test_final_use_issuer.rs",
+      "bytes": 2725,
+      "lines": 82,
+      "sha256": "e9b95a390f516ff88bc5d224e115fb6555f9b2fcd3479c048a4573f1be4626b9",
+      "git_blob": "7eddf4f111a29502a6d09b280f7e74bc5871c50e",
+      "base_sha256": "bdfa3ad121ff5a94f07eccba335ce16f4106a27d8c4aeaf721ebbd2722b2071d",
+      "as_tested_sha256": "8e0c4506342056bc2bbb313a7e12ca2daa6b8d712c57d301c86b7c7cbb8e7406",
+      "post_clippy_sha256": "8e0c4506342056bc2bbb313a7e12ca2daa6b8d712c57d301c86b7c7cbb8e7406"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/test_final_use_issuer/proxy.rs",
+      "bytes": 3071,
+      "lines": 82,
+      "sha256": "15a54f901067e32f1d8ef97194f508299b04026d77218a759f79732f916f8f55",
+      "git_blob": "96155d3210aadd47ae4f586ab5e9edccce6046f8",
+      "base_sha256": null,
+      "as_tested_sha256": "60846a3a856db7eb3a12bc6f773fe71cd9d966872e3657f0e161d15f53a3b790",
+      "post_clippy_sha256": "60846a3a856db7eb3a12bc6f773fe71cd9d966872e3657f0e161d15f53a3b790"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+      "bytes": 760,
+      "lines": 21,
+      "sha256": "e5308f0c338531bed72ab7d1e34b5e607e3136e6a399ac0419d615f0ac115eb9",
+      "git_blob": "99c641f757b88c286753a4209f13a2a1f1b63e25",
+      "base_sha256": "e57c154d150347a980a7967723f01fea22e58c7d0751ad3f318566e1703a55db",
+      "as_tested_sha256": "e5308f0c338531bed72ab7d1e34b5e607e3136e6a399ac0419d615f0ac115eb9",
+      "post_clippy_sha256": "e5308f0c338531bed72ab7d1e34b5e607e3136e6a399ac0419d615f0ac115eb9"
+    }
+  ],
+  "clippy_change": {
+    "path": "codex-rs/hepta-infer-worker-host/src/neuron_authorizer_test_support.rs",
+    "before": ".unwrap_or_else(|e| e.to_string())",
+    "after": ".unwrap_or_else(std::string::ToString::to_string)",
+    "scope": "Test logging only; no production behavior change."
+  },
+  "fmt_changes": "Line wrapping/whitespace in six Rust files; exact diffs retained.",
+  "dependencies_changed": false,
+  "behavior_tests_after_fix_fmt": false
+}
