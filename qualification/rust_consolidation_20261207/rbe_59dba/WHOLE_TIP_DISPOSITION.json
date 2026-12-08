@@ -1,0 +1,263 @@
+{
+  "added_test_file": {
+    "cases": 4,
+    "oid": "9d9e4f5583ff03ca673cb36e8178817901bf23e3",
+    "path": ".github/rbe-baseline-v2/subprocess_environment_tests.py"
+  },
+  "all_source_bytes_and_modes_native_Git_verified": true,
+  "all_source_lines_read": 7390,
+  "blanket_ours_resolution": false,
+  "corrections": [
+    "All Git-capable child wrappers force GIT_NO_LAZY_FETCH=1 after caller environment overrides; no Docker ENV mutation.",
+    "Queued downstream requires integer runner_id zero, empty runner_name and empty list of steps; missing/null/contradictory metadata fails closed.",
+    "Current/build role requires positive integer runner_id, nonempty runner_name and steps list; no original budget reset.",
+    "Retain dedicated integration-branch push behavior and original92 cases; allow main only through manual dispatch, matching actual source SHA and workflow ref; private publication requires explicit true opt-in.",
+    "The two summary workflow deltas are already semantically preserved by current !cancelled() conditions, including all current dependencies; their bytes remain unchanged."
+  ],
+  "earlier_attempt": {
+    "job_id": "1a252ed4aad-e37d-19af4",
+    "natural_exit_code": 1,
+    "only_failure": "new legacy-preparation test asserted bytes instead of the actual CompletedProcess; corrected assertion only, production source unchanged",
+    "passed": 101,
+    "result_sha256": "09facbbf1354befadad8b93ea38c450259a62d8490f125ff2fdbade953e3625b",
+    "selected": 102
+  },
+  "image_evidence": {
+    "architecture": "arm64",
+    "build_private_publication_independent_reader_completed_with_original_deadline": true,
+    "config_digest": "sha256:3a0f4744121d2e91a4f9eaaab35faf999cebca9788a86ebb417334966600a5cf",
+    "evidence_sha256": "842c93c72559180707a91811d609c16d8fb3b4bcac7f5c3a4e4e63f97aff347e",
+    "image": "ghcr.io/trillionniumfoundation/hepta-rbe-openssh@sha256:3cf2beccba6cc80b1a78bd027736ee58b93e0a793d0385b68a32e38a4185ca7f",
+    "later_integration_source_used_to_build_this_image": false,
+    "run_id": "47935193524",
+    "source_head": "59dba827c6cd0a1125d82d66c3556a528c44aba1"
+  },
+  "module_size_note": "The four imported 534-551-line drivers/test modules retain their reviewed dependency boundaries below the 800-line guideline; every nonmechanical commit is at most800 changed lines.",
+  "not_claimed": {
+    "amd64_image_qualification": true,
+    "main_merge": true,
+    "new_source_image_qualification": true,
+    "new_source_real_eight_OCI_tamper_cases": true,
+    "original_full_RBE_Rust_suite": true,
+    "source_branch_retirement": true,
+    "whole_current_workspace": true
+  },
+  "original_source_retained_as_additional_parent": true,
+  "paths": [
+    {
+      "disposition": "exact_source_preserved",
+      "final_oid": "12f7bafa800e57fbe54eba2a1e87b35206e83659",
+      "mode": "100644",
+      "path": ".github/rbe-baseline-v2/Dockerfile",
+      "source_oid": "12f7bafa800e57fbe54eba2a1e87b35206e83659"
+    },
+    {
+      "disposition": "reviewed_helper_or_workflow_correction",
+      "final_oid": "2f7d3bde302d56c6e9295febfd3efd9e849f9d27",
+      "mode": "100644",
+      "path": ".github/rbe-baseline-v2/build.py",
+      "source_oid": "0ede304b3b419aa8b29973d33e652999219c4502"
+    },
+    {
+      "disposition": "reviewed_helper_or_workflow_correction",
+      "final_oid": "5478947abfc4882affe198fe8ec4537af2e526e5",
+      "mode": "100644",
+      "path": ".github/rbe-baseline-v2/guard_tests.py",
+      "source_oid": "bff3ace24808b7d7de32dcdcc0a36ce3450d81c2"
+    },
+    {
+      "disposition": "exact_source_preserved",
+      "final_oid": "01bf02ac8ec711ae7b2f9c99e15c080516f91c1f",
+      "mode": "100644",
+      "path": ".github/rbe-baseline-v2/inputs.json",
+      "source_oid": "01bf02ac8ec711ae7b2f9c99e15c080516f91c1f"
+    },
+    {
+      "disposition": "exact_source_preserved",
+      "final_oid": "03cfb314261d7cbb1511c45ecbac4e3d555e93c7",
+      "mode": "100644",
+      "path": ".github/rbe-baseline-v2/package_metadata.py",
+      "source_oid": "03cfb314261d7cbb1511c45ecbac4e3d555e93c7"
+    },
+    {
+      "disposition": "reviewed_helper_or_workflow_correction",
+      "final_oid": "88332c29c1d05ab84d49d26810be61f9c7c0d0bd",
+      "mode": "100644",
+      "path": ".github/rbe-baseline-v2/prepare_baseline.py",
+      "source_oid": "8e183caca7a08070915ef2dd725503711125434d"
+    },
+    {
+      "disposition": "reviewed_helper_or_workflow_correction",
+      "final_oid": "c2425388fe3470c80ef7225e44d56f3d5dbd2ee0",
+      "mode": "100644",
+      "path": ".github/rbe-baseline-v2/private_publication_tests.py",
+      "source_oid": "b15ca1dd586d212995d64630355d03346312db75"
+    },
+    {
+      "disposition": "reviewed_helper_or_workflow_correction",
+      "final_oid": "c9ab76f8fb486b9a41bc265eb1343d9787fd07b1",
+      "mode": "100644",
+      "path": ".github/rbe-baseline-v2/registry_flow.py",
+      "source_oid": "5e57c83f21f5a8e495fc354ee6771abac2b3ebd4"
+    },
+    {
+      "disposition": "exact_source_preserved",
+      "final_oid": "6a3bc3076fdcaeda7eabac71b8e824ebbcbb1f40",
+      "mode": "100644",
+      "path": ".github/rbe-baseline-v2/release-sha256.txt",
+      "source_oid": "6a3bc3076fdcaeda7eabac71b8e824ebbcbb1f40"
+    },
+    {
+      "disposition": "reviewed_helper_or_workflow_correction",
+      "final_oid": "f38a7eb0860eb8d6329ea2ffd38f683dac2bef9e",
+      "mode": "100644",
+      "path": ".github/rbe-baseline-v2/rendezvous.py",
+      "source_oid": "13d1665022b3cf9a847e7eadaa1d2318ad4ae9e0"
+    },
+    {
+      "disposition": "reviewed_helper_or_workflow_correction",
+      "final_oid": "1942e59ae18b4331844ac43ab815ba201ca03a0c",
+      "mode": "100644",
+      "path": ".github/rbe-baseline-v2/rendezvous_tests.py",
+      "source_oid": "881f16e9e34bedddc03215a1ddc68458946765be"
+    },
+    {
+      "disposition": "exact_source_preserved",
+      "final_oid": "741f0d153a9d5b2772de9b87d141dcaf7054a3c3",
+      "mode": "100644",
+      "path": ".github/rbe-baseline-v2/ubuntu.sources",
+      "source_oid": "741f0d153a9d5b2772de9b87d141dcaf7054a3c3"
+    },
+    {
+      "disposition": "exact_source_preserved",
+      "final_oid": "dce7ed1d6f475973d7c61fdb011ccf66a089ca56",
+      "mode": "100644",
+      "path": ".github/rbe-baseline-v2/verification_regressions.py",
+      "source_oid": "dce7ed1d6f475973d7c61fdb011ccf66a089ca56"
+    },
+    {
+      "disposition": "exact_source_preserved",
+      "final_oid": "5d431bc6c159dfdaa9246ae0d3fc5ae69841a445",
+      "mode": "100644",
+      "path": ".github/rbe-baseline-v2/verify_image.py",
+      "source_oid": "5d431bc6c159dfdaa9246ae0d3fc5ae69841a445"
+    },
+    {
+      "disposition": "exact_source_preserved",
+      "final_oid": "d7cecd829188d8ba88a84dc03f541866f3156b61",
+      "mode": "100644",
+      "path": ".github/rbe-openssh/Dockerfile",
+      "source_oid": "d7cecd829188d8ba88a84dc03f541866f3156b61"
+    },
+    {
+      "disposition": "exact_source_preserved",
+      "final_oid": "ec0c181877026505346a4da29bf50f74d49fb94b",
+      "mode": "100644",
+      "path": ".github/rbe-openssh/PLAN.md",
+      "source_oid": "ec0c181877026505346a4da29bf50f74d49fb94b"
+    },
+    {
+      "disposition": "exact_source_preserved",
+      "final_oid": "09901d76464e75408456abf66024c9eb5bc3309f",
+      "mode": "100644",
+      "path": ".github/rbe-openssh/build_image.py",
+      "source_oid": "09901d76464e75408456abf66024c9eb5bc3309f"
+    },
+    {
+      "disposition": "reviewed_helper_or_workflow_correction",
+      "final_oid": "0a50b5e1ec586ebde3eb3719b4a3685154195e61",
+      "mode": "100644",
+      "path": ".github/rbe-openssh/common.py",
+      "source_oid": "f32da7649b2e0f4402ccc2258aadf0fe8ecc785a"
+    },
+    {
+      "disposition": "exact_source_preserved",
+      "final_oid": "0005b23c9eccffb2d699adae65a443b9ceecf5e5",
+      "mode": "100644",
+      "path": ".github/rbe-openssh/helper_regressions.py",
+      "source_oid": "0005b23c9eccffb2d699adae65a443b9ceecf5e5"
+    },
+    {
+      "disposition": "reviewed_helper_or_workflow_correction",
+      "final_oid": "4dd99b359a746c609f19a111c9fc8198968e0c32",
+      "mode": "100644",
+      "path": ".github/rbe-openssh/image_prepare.py",
+      "source_oid": "751ce0e5c833c25f7debea4b29ef7cb1b8ca4227"
+    },
+    {
+      "disposition": "exact_source_preserved",
+      "final_oid": "3172e51175e3c0f07387b20f27c6b8fe25d4f1c4",
+      "mode": "100644",
+      "path": ".github/rbe-openssh/plan.json",
+      "source_oid": "3172e51175e3c0f07387b20f27c6b8fe25d4f1c4"
+    },
+    {
+      "disposition": "exact_source_preserved",
+      "final_oid": "ac21e217280f87f9a4c7c25168c7148b20c53e15",
+      "mode": "100644",
+      "path": ".github/rbe-openssh/publish_image.py",
+      "source_oid": "ac21e217280f87f9a4c7c25168c7148b20c53e15"
+    },
+    {
+      "disposition": "exact_source_preserved",
+      "final_oid": "d234f7ebc009d1e99d343a570901ffdbeb86effe",
+      "mode": "100644",
+      "path": ".github/rbe-openssh/tool_supply.py",
+      "source_oid": "d234f7ebc009d1e99d343a570901ffdbeb86effe"
+    },
+    {
+      "disposition": "exact_source_preserved",
+      "final_oid": "c592b298bd909c64f0e4cc200c67268ad270eb55",
+      "mode": "100644",
+      "path": ".github/rbe-openssh/tool_supply_tests.py",
+      "source_oid": "c592b298bd909c64f0e4cc200c67268ad270eb55"
+    },
+    {
+      "disposition": "reviewed_helper_or_workflow_correction",
+      "final_oid": "31e0c56e13c192d80d7f1600146e7837477d5c1a",
+      "mode": "100644",
+      "path": ".github/workflows/hepta-rbe-baseline-v2.yml",
+      "source_oid": "1d8c913d041ffa835bfd97746f5e9147490c0acb"
+    },
+    {
+      "disposition": "current_explicit_cancelled_status_function_already_preserves_source_delta; all_current_dependencies_and_other_bytes_retained",
+      "final_oid": "49becfc83f3539127a3da973fd7fe714fe5d6e86",
+      "mode": "100644",
+      "path": ".github/workflows/blocking-ci.yml",
+      "source_oid": "f716c8d1c35c1ba50004b541786effdddfa9cac1"
+    },
+    {
+      "disposition": "current_explicit_cancelled_status_function_already_preserves_source_delta; all_current_dependencies_and_other_bytes_retained",
+      "final_oid": "12265c711656d0450a43a64a3bf84975346ab8b7",
+      "mode": "100644",
+      "path": ".github/workflows/hepta-architecture-convergence.yml",
+      "source_oid": "883fef1e11f225f2995232b330d4ab9b574fc764"
+    }
+  ],
+  "qualification": {
+    "actual_results_sha256": "80fff93eb36a2babd8c4e6b002d666d0cb5c2a7f5295a360de04fb822d6807d9",
+    "additional10": true,
+    "exit_code": 0,
+    "failed": 0,
+    "format_last_AST_equal": true,
+    "format_patch_sha256": "be7d84c3e4045eb880c4caddd4dd328a9e9e2a2e72a5f3c72b16c7833e0f0bd2",
+    "host": "ai395",
+    "job_id": "1a252ef04fb-e37d-19b01",
+    "original92_retained": true,
+    "passed": 102,
+    "result_sha256": "7d616e11abef7d358f3fb899da2aabadd2f9841826dc456ce7d1e020515ff8cc",
+    "selected": 102,
+    "skipped": 0,
+    "source_proof_sha256": "5275efca9d5ed5cc4e24e9b1e3f5d40fee87a0f761450777df0cc0c68753606c",
+    "tests_after_format": false
+  },
+  "reviewed_current_head": "e26c934c5aaa41ee5401f5c4a51b3cdfec8e27a9",
+  "reviewed_current_tree": "d8d4136a7aa3810cbd292a797cbac91de066a6b6",
+  "schema": "hepta.rbe59dba.whole-tip-disposition.v1",
+  "source_added_files": 25,
+  "source_delta_files": 27,
+  "source_existing_workflow_files": 2,
+  "source_head": "59dba827c6cd0a1125d82d66c3556a528c44aba1",
+  "source_main_base": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "source_tree": "d522c95b59e5dc34ae2f9a08ea7cbcca5da8bc11"
+}
