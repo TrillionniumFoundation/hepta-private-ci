@@ -1,10 +1,13 @@
 //! Model-bound deterministic memory checkpoints (no owner authorization).
 
-use crate::q24_core::{Memory, Outcome, Probability};
+use crate::q24_core::Memory;
+use crate::q24_core::Outcome;
+use crate::q24_core::Probability;
 use crate::q24_sha256::digest;
 #[cfg(unix)]
 use std::fs::File;
-use std::fs::{self, OpenOptions};
+use std::fs::OpenOptions;
+use std::fs::{self};
 use std::io::Write;
 use std::path::Path;
 

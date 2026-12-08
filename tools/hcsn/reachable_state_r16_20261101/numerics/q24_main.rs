@@ -4,8 +4,14 @@ mod q24_checkpoint;
 mod q24_core;
 mod q24_sha256;
 
-use q24_core::{Emission, Kernel, Memory, Outcome, SCALE, apportion};
-use q24_sha256::{digest, hexadecimal};
+use q24_core::apportion;
+use q24_core::Emission;
+use q24_core::Kernel;
+use q24_core::Memory;
+use q24_core::Outcome;
+use q24_core::SCALE;
+use q24_sha256::digest;
+use q24_sha256::hexadecimal;
 use std::fs;
 use std::path::Path;
 use std::str::SplitWhitespace;

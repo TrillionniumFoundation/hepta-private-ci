@@ -1,6 +1,13 @@
-use super::q24_checkpoint::{decode, encode};
-use super::q24_core::{Emission, Kernel, Memory, Probability, SCALE, apportion};
-use super::q24_sha256::{digest, hexadecimal};
+use super::q24_checkpoint::decode;
+use super::q24_checkpoint::encode;
+use super::q24_core::apportion;
+use super::q24_core::Emission;
+use super::q24_core::Kernel;
+use super::q24_core::Memory;
+use super::q24_core::Probability;
+use super::q24_core::SCALE;
+use super::q24_sha256::digest;
+use super::q24_sha256::hexadecimal;
 
 fn memory(weights: &[u128]) -> Memory {
     Memory {
@@ -32,12 +39,10 @@ fn nonuniform_rounding_is_normalized_and_radius_is_valid() {
         let p = apportion(&weights).unwrap();
         assert_eq!(p.counts.iter().sum::<u32>(), SCALE);
         assert!(p.error_units <= 3 * weights.len() as u32);
-        assert!(
-            weights
-                .iter()
-                .zip(&p.support)
-                .all(|(weight, support)| (*weight > 0) == *support)
-        );
+        assert!(weights
+            .iter()
+            .zip(&p.support)
+            .all(|(weight, support)| (*weight > 0) == *support));
     }
 }
 
