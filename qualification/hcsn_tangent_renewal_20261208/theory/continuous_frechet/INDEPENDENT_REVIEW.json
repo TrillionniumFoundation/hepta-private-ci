@@ -1,0 +1,43 @@
+{
+  "checks": {
+    "all_prespecified_epsilon_values_retained": true,
+    "bounded_resolvent_and_positive_delay_composition": true,
+    "fixed_age_history_shift": true,
+    "full_controller_tangent_including_tau": true,
+    "kernel_difference_and_reflected_gap": true,
+    "manufactured_numerical_graph_scope": true,
+    "physical_density_CtL1_remainder": true,
+    "scoped_continuous_adjoint": true,
+    "signed_open_compatible_chart": true,
+    "uniform_initial_shape_cancellation_and_endpoint_trace": true
+  },
+  "decision": "No blocking gap found in the explicitly stated finite-horizon fixed-D/geometry/delay scope. Review is not external peer review or a formal proof assistant.",
+  "observed_records": [
+    {
+      "epsilon": 0.001,
+      "flux_fd_max_error": 1.82291667871759e-10,
+      "flux_first_order_remainder_over_epsilon": 4.741752636738361e-06,
+      "forcing_fd_max_error": 3.520683466984309e-10
+    },
+    {
+      "epsilon": 0.0003,
+      "flux_fd_max_error": 1.804743854361135e-11,
+      "flux_first_order_remainder_over_epsilon": 1.4224887729703045e-06,
+      "forcing_fd_max_error": 3.1914110243391747e-11
+    },
+    {
+      "epsilon": 0.0001,
+      "flux_fd_max_error": 7.978701033195534e-12,
+      "flux_first_order_remainder_over_epsilon": 4.741584697931647e-07,
+      "forcing_fd_max_error": 5.398015368029974e-12
+    }
+  ],
+  "reviewed_source_sha256": {
+    "DIRECTIONAL_RESULT.json": "bca1f4ac65f630b32e8c3c26fcb2a58c4d5c6f91b6956afa17f40ac50c8c59d6",
+    "PROTOCOL.json": "9310791931d6d7ab2051c67bad058b13efeb66104314579c41699e43f3955e10",
+    "README.md": "850b3b34bb49020fe953e4ce09ac53cd0aca57084880e55504f07abc3f728bd1",
+    "THEORY.md": "daa4e4fc311071e98da1b4ba1f9a2b5f08902fff7a5ff3981b4ea923c0df553d",
+    "verify_directional.py": "5f11e8a13a6ebaeed531b1e23c378f9590c6dbb2a91bfdd9b055f81aef4bac96"
+  },
+  "scope": "Independent root mathematical review and complete numerical source inspection; no rerun or fitting."
+}

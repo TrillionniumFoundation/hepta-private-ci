@@ -1,0 +1,72 @@
+{
+  "decision": "No remaining blocking discrepancy in the explicitly declared same-generator observable family and guarded arithmetic implementation.",
+  "limitations": [
+    "The four moments are exact conditional observables once actual b,J and delayed J are supplied; they do not generate J or reconstruct arbitrary initial laws/age profiles.",
+    "Numerical flux and forcing interpolation introduce errors despite exact integration of the chosen interpolated linear ODE.",
+    "The frozen comparison lasts less than d; later renewal identities are proved analytically but not newly simulated by this receipt.",
+    "Finite-output guards do not constitute uniform relative-error certification for every ill-conditioned floating-point parameter set.",
+    "No new population training, BP implementation, all-modal accuracy, memory benchmark or speed advantage is established by this construction."
+  ],
+  "mathematical_checks": {
+    "bounded_interval_verification_with_mandatory_refractory_age": true,
+    "conditional_exponential_integration_of_linearly_interpolated_forcing": true,
+    "fixed_physical_cosh_test_function_boundary_terms": true,
+    "full_frozen_count_and_moving_denominator_shape_term": true,
+    "monotone_continuation_and_QVI_action_inequality": true,
+    "negative_K_derivative_and_minus_renewal_cost_envelope": true,
+    "no_finite_flux_or_age_closure_claim": true,
+    "positive_cost_not_assumed_for_arbitrary_reward_parameters": true,
+    "refractory_weight_derivative_sign_and_delay_cancellation": true,
+    "same_generator_particular_and_homogeneous_solution": true,
+    "smooth_fit_and_upper_reflection": true,
+    "stationary_initial_moments_and_Phi_over_r": true
+  },
+  "resolved_issues": [
+    {
+      "current": "Derived coefficient checks and checked finite outputs explicitly raise ArithmeticError.",
+      "kind": "arithmetic",
+      "original": "Large finite reward amplitude could overflow gamma/(r-D*kappa^2) and return nonfinite channel values."
+    },
+    {
+      "current": "Positive frequency/eigenvalue underflow is rejected explicitly.",
+      "kind": "arithmetic",
+      "original": "Very small positive reward frequency could underflow its square and produce 0/0 stationary moments."
+    },
+    {
+      "current": "Lower reflection is explicitly specified for arbitrary-policy QVI verification; optimal boundary stopping never reaches it.",
+      "kind": "scope"
+    },
+    {
+      "current": "Full risk readout is explicitly frozen-family under moving b, not actual nonstationary future policy value.",
+      "kind": "scope"
+    },
+    {
+      "current": "Cosh test functions diagonalize the differential expression and satisfy upper reflection; no full Markov-generator eigenfunction claim remains.",
+      "kind": "scope"
+    }
+  ],
+  "review_scope": "Independent mathematical and static source review plus hash/arithmetic-receipt inspection. No BVP, Volterra/FV numerical rerun, new fit, dataset access or speed experiment.",
+  "scientific_receipt_preservation": {
+    "domain_rejections_recorded": 14,
+    "initial_and_current_identities_distinguished": true,
+    "initial_source_roles_verified": 4,
+    "ordinary_output_parity_roles_recorded": 66,
+    "original_13_gates_unchanged": true,
+    "parity_rejections_independently_rerun": false,
+    "recorded_parity_maximum_error": 0.0,
+    "semantic_grid_artifact_hashes_checked": 7
+  },
+  "source_sha256": {
+    "DOMAIN_CHECKS.json": "4007b60e9ef42b2cf6b108901bf701e89bbde87262baaa9f597e402df319fa1d",
+    "PROTOCOL.json": "e28bfac1f84dd6401c82b56a2ab0bc95dfac763f986f9df864f7e89026e6077d",
+    "RESULTS.json": "d4e096cb2ce384b643bd26ee45c67b74c3796cbee5e5a912e1dc7602b4e4b45f",
+    "THEORY.md": "b04967fb5f89c2d939dc578e3aa35f343f42d62fecbaff69c1a44b589078c964",
+    "analytic_moments.py": "ed2089f219d1934034a400acc6ccf390ac679b96147df90c75049c86081480cb",
+    "initial_source/PROTOCOL.json": "e28bfac1f84dd6401c82b56a2ab0bc95dfac763f986f9df864f7e89026e6077d",
+    "initial_source/THEORY.md": "b7e5b9a95e7ca98eeb449e7fbcd32f3bc6b2ad26c8e67455a163cf494ac32614",
+    "initial_source/analytic_moments.py": "7097622b80d0287af61d1529106fb759855c5dde2958da601897d6cccad6604c",
+    "initial_source/verify_moments.py": "98ca9acc9ac9489af48c005512a10047193ca98da8c7415702822a0f1c31d5ad",
+    "verify_domain.py": "17bb3d87f138a6500bda324dc2feb3fd5873be83a6a0e1b8e4d075d50ad6c219",
+    "verify_moments.py": "98ca9acc9ac9489af48c005512a10047193ca98da8c7415702822a0f1c31d5ad"
+  }
+}

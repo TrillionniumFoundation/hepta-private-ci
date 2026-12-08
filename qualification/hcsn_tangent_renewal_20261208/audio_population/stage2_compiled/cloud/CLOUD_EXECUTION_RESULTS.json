@@ -1,0 +1,565 @@
+{
+  "automatic_scientific_retries": 0,
+  "cost_scope": {
+    "comparison": "Stage one measured four arms per seed; stage two measures only compiled population. Full-stage wall/CPU totals are not a matched one-arm speed ratio. Stage-one cached comparisons are temporally separated, even though the exact provider resource identity matches.",
+    "development_cost": "Authoring, independent review, and exploratory design costs exist but are not measured by these experiment clocks. This is still BP training with an equivalent compiled implementation.",
+    "fees": "This experiment has no currency or billed-compute-unit receipt. Provider execution seconds are measured; monetary cost must not be inferred or reported as measured zero.",
+    "fit": "Same frozen 30-process-CPU-second admission ceiling; all non-admitted trials and unused budget remain explicit.",
+    "fresh_compilation": "Compiler and compiler-version query ran afresh for every seed. Their parent and child costs are already included in full-main total and wrapper child-tree CPU; do not add them twice.",
+    "provider_wall": "Original fresh provider start/finish receipt, including wrapper and artifact creation, excluding source upload, scheduling, and artifact download."
+  },
+  "jobs": [
+    {
+      "artifact_bytes": 150914,
+      "artifact_inventory_members_verified": 21,
+      "artifact_sha256": "8787069b9e7579ad963daf6f5079e6a2a16eb4abfe27152f22761e107714d179",
+      "cc_available": true,
+      "child_timeout": false,
+      "cloud_process_group_alive_at_terminal": false,
+      "compilation": {
+        "command_roles": [
+          "cc",
+          "-O3",
+          "-std=c11",
+          "-fPIC",
+          "-shared",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "<kernels.c>",
+          "-lm",
+          "-o",
+          "<native>/kernels.so"
+        ],
+        "compiler": "cc",
+        "compiler_child_cpu": 0.158713,
+        "compiler_version": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "flags": [
+          "-O3",
+          "-std=c11",
+          "-fPIC",
+          "-shared",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_bytes": 15776,
+        "library_sha256": "a895bd173567c44984be646da8790e367bff404922233e95bb3bf34856dc8f72",
+        "link_libraries": [
+          "m"
+        ],
+        "parent_cpu": 0.0004508939999999795,
+        "returncode": 0,
+        "source_sha256": "fef5889214346d214bee6f0dbc910f05dc56d1dfe756686a01ebccfb4c041295",
+        "wall": 0.3558272050004234
+      },
+      "exit_code": 0,
+      "final_population_mesh_passed": true,
+      "fit": {
+        "actual_fit_cpu": 29.529431224000003,
+        "actual_fit_wall": 29.761531640999237,
+        "budget_cpu": 30.0,
+        "discarded_trial_costs": [],
+        "examples_seen": 2240,
+        "first_batch_retained_array_bytes": 190626336,
+        "fit_completed_without_exception": true,
+        "last_committed_update_cpu": 29.529417227,
+        "over_budget_trials_discarded": 0,
+        "parameter_count": 304,
+        "unspent_budget_after_last_commit": 0.4705827730000003,
+        "updates": 70
+      },
+      "full_clock": {
+        "full_main_children_cpu_until_receipt_serialization": 0.160814,
+        "full_main_parent_cpu_until_receipt_serialization": 45.674430359,
+        "full_main_total_cpu_until_receipt_serialization": 45.835244359,
+        "full_main_wall_until_receipt_serialization": 46.398212821000016,
+        "scope": "Parent CPU plus all reaped child CPU, including fresh cc compilation and compiler-version query; all imports after time import, roles, backend gates, data preparation, original numerical gates, setup, fit including discarded trials, sealing, four-panel scoring, final mesh and result writes. Excludes startup before time import and this tiny receipt serialization; wrapper includes complete interpreter launch. Do not add compiler CPU again to a wrapper child total that already includes descendants.",
+        "status": "complete"
+      },
+      "original_bundle_verified": true,
+      "original_scientific_result_sha256": "48ae47db3fd0e4b0108c4ec516c514a484921fe81f46c0cd1d19bf62e426dba1",
+      "original_wrapper_receipt_sha256": "405795f38c6cf7942902a3854c0e673b19a5ca2210ea02900b81ff0efad39ddf",
+      "phase_clocks": {
+        "backend_validation": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.91616592,
+          "total_cpu": 0.91616592,
+          "wall": 0.9166177759998391
+        },
+        "calibration_preparation": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.026982497999999966,
+          "total_cpu": 0.026982497999999966,
+          "wall": 0.02699031800057128
+        },
+        "compiler_preflight": {
+          "children_cpu": 0.002101,
+          "parent_cpu": 0.0006232669999999829,
+          "total_cpu": 0.002724266999999983,
+          "wall": 0.009295213999394036
+        },
+        "development_decoding": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.0057686900000035735,
+          "total_cpu": 0.0057686900000035735,
+          "wall": 0.005791720999695826
+        },
+        "final_mesh": {
+          "children_cpu": 0.0,
+          "parent_cpu": 1.8317986079999997,
+          "total_cpu": 1.8317986079999997,
+          "wall": 1.8705239829996572
+        },
+        "four_panel_scoring": {
+          "children_cpu": 0.0,
+          "parent_cpu": 11.069626188,
+          "total_cpu": 11.069626188,
+          "wall": 11.15660012599983
+        },
+        "fresh_compilation": {
+          "children_cpu": 0.15871300000000002,
+          "parent_cpu": 0.0010542270000000187,
+          "total_cpu": 0.15976722700000004,
+          "wall": 0.3564389550001579
+        },
+        "initial_gradient": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.23792267999999983,
+          "total_cpu": 0.23792267999999983,
+          "wall": 0.238164303999838
+        },
+        "initial_mesh": {
+          "children_cpu": 0.0,
+          "parent_cpu": 1.5563619860000002,
+          "total_cpu": 1.5563619860000002,
+          "wall": 1.5571674239999993
+        },
+        "native_loading": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.009123545999999982,
+          "total_cpu": 0.009123545999999982,
+          "wall": 0.009130196000114665
+        },
+        "role_validation": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.008117724000000048,
+          "total_cpu": 0.008117724000000048,
+          "wall": 0.008123847000206297
+        },
+        "seal_and_role_recheck": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.009563252000006628,
+          "total_cpu": 0.009563252000006628,
+          "wall": 0.009609624999939115
+        }
+      },
+      "preflight_passed": true,
+      "provider_execution_wall_seconds": 46.78043603897095,
+      "provider_run_submit_attempts": 1,
+      "scientific_child_wall_seconds": 46.57585941900015,
+      "scientific_complete": true,
+      "seed": 271,
+      "source_sha256": "fd1f36a5bfec4e8c322935930a1e393a62e44d9b91bbe3a5d02aafb51c030b60",
+      "stage2_source_manifest_sha256": "f956c744b4345bd9de01be4943aecc87f3d507a9e3c5b552dd0d02045b25e3c7",
+      "stage2_training_protocol_sha256": "aa1e4da3b1e5b5c5e449b7052c8976496da161407027ffdd3e7526bd8809eebf",
+      "stage_one_population_reference": {
+        "actual_fit_cpu": 28.524376856,
+        "actual_fit_wall": 28.70950928000002,
+        "record_sha256": "315ca8c41e08be4300c291d7c265d7c35392ba3b6106bd5da2e31848d4a68e71",
+        "updates": 32
+      },
+      "state": "succeeded",
+      "tools_installed": false,
+      "verified_original_input_names": [
+        "new_cal.npz",
+        "new_dev.npz",
+        "old_cal.npz",
+        "old_dev.npz"
+      ],
+      "verified_original_parts": [
+        "part_00.bin",
+        "part_01.bin",
+        "part_02.bin",
+        "part_03.bin"
+      ],
+      "verified_original_source_roles": 20,
+      "verified_overlay_files": 34,
+      "wrapper_reaped_child_tree_cpu": 45.989036999999996
+    },
+    {
+      "artifact_bytes": 150834,
+      "artifact_inventory_members_verified": 21,
+      "artifact_sha256": "394ffdcc47b2975e1c24e023d033d6aa8e0d03a6c36e74d2914fc5bb6815ea16",
+      "cc_available": true,
+      "child_timeout": false,
+      "cloud_process_group_alive_at_terminal": false,
+      "compilation": {
+        "command_roles": [
+          "cc",
+          "-O3",
+          "-std=c11",
+          "-fPIC",
+          "-shared",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "<kernels.c>",
+          "-lm",
+          "-o",
+          "<native>/kernels.so"
+        ],
+        "compiler": "cc",
+        "compiler_child_cpu": 0.146946,
+        "compiler_version": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "flags": [
+          "-O3",
+          "-std=c11",
+          "-fPIC",
+          "-shared",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_bytes": 15776,
+        "library_sha256": "a895bd173567c44984be646da8790e367bff404922233e95bb3bf34856dc8f72",
+        "link_libraries": [
+          "m"
+        ],
+        "parent_cpu": 0.0005244030000000066,
+        "returncode": 0,
+        "source_sha256": "fef5889214346d214bee6f0dbc910f05dc56d1dfe756686a01ebccfb4c041295",
+        "wall": 0.1473699670004862
+      },
+      "exit_code": 0,
+      "final_population_mesh_passed": true,
+      "fit": {
+        "actual_fit_cpu": 29.487173759,
+        "actual_fit_wall": 29.718219808999493,
+        "budget_cpu": 30.0,
+        "discarded_trial_costs": [],
+        "examples_seen": 2208,
+        "first_batch_retained_array_bytes": 190626336,
+        "fit_completed_without_exception": true,
+        "last_committed_update_cpu": 29.487163911000003,
+        "over_budget_trials_discarded": 0,
+        "parameter_count": 304,
+        "unspent_budget_after_last_commit": 0.5128360889999968,
+        "updates": 69
+      },
+      "full_clock": {
+        "full_main_children_cpu_until_receipt_serialization": 0.14837599999999998,
+        "full_main_parent_cpu_until_receipt_serialization": 46.58859824,
+        "full_main_total_cpu_until_receipt_serialization": 46.73697424,
+        "full_main_wall_until_receipt_serialization": 47.081630405000396,
+        "scope": "Parent CPU plus all reaped child CPU, including fresh cc compilation and compiler-version query; all imports after time import, roles, backend gates, data preparation, original numerical gates, setup, fit including discarded trials, sealing, four-panel scoring, final mesh and result writes. Excludes startup before time import and this tiny receipt serialization; wrapper includes complete interpreter launch. Do not add compiler CPU again to a wrapper child total that already includes descendants.",
+        "status": "complete"
+      },
+      "original_bundle_verified": true,
+      "original_scientific_result_sha256": "79b1a2d0038143dce995d89dfcadaee0e0b6d0e7b4c30ad87cc4396bf5cbe6fb",
+      "original_wrapper_receipt_sha256": "74289b59f43404bb919b7046b6d6a533df4053450fa7d2c4f4fe5a846b72f917",
+      "phase_clocks": {
+        "backend_validation": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.912962559,
+          "total_cpu": 0.912962559,
+          "wall": 0.9149998519997098
+        },
+        "calibration_preparation": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.027391621999999893,
+          "total_cpu": 0.027391621999999893,
+          "wall": 0.027402671999880113
+        },
+        "compiler_preflight": {
+          "children_cpu": 0.0014299999999999998,
+          "parent_cpu": 0.0008305349999999656,
+          "total_cpu": 0.0022605349999999655,
+          "wall": 0.0019815770001514466
+        },
+        "development_decoding": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.004118375000004448,
+          "total_cpu": 0.004118375000004448,
+          "wall": 0.004139097000006586
+        },
+        "final_mesh": {
+          "children_cpu": 0.0,
+          "parent_cpu": 1.504653463000004,
+          "total_cpu": 1.504653463000004,
+          "wall": 1.5050846579997597
+        },
+        "four_panel_scoring": {
+          "children_cpu": 0.0,
+          "parent_cpu": 12.220309971999995,
+          "total_cpu": 12.220309971999995,
+          "wall": 12.32591998099997
+        },
+        "fresh_compilation": {
+          "children_cpu": 0.146946,
+          "parent_cpu": 0.0011782479999999929,
+          "total_cpu": 0.148124248,
+          "wall": 0.1480333489998884
+        },
+        "initial_gradient": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.2338813350000002,
+          "total_cpu": 0.2338813350000002,
+          "wall": 0.23398087100031262
+        },
+        "initial_mesh": {
+          "children_cpu": 0.0,
+          "parent_cpu": 1.6456616440000003,
+          "total_cpu": 1.6456616440000003,
+          "wall": 1.6512189459999718
+        },
+        "native_loading": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.00986335599999999,
+          "total_cpu": 0.00986335599999999,
+          "wall": 0.009872800999801257
+        },
+        "role_validation": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.008776528000000061,
+          "total_cpu": 0.008776528000000061,
+          "wall": 0.008786794999650738
+        },
+        "seal_and_role_recheck": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.005837416999995071,
+          "total_cpu": 0.005837416999995071,
+          "wall": 0.00584454599993478
+        }
+      },
+      "preflight_passed": true,
+      "provider_execution_wall_seconds": 47.49385046958923,
+      "provider_run_submit_attempts": 1,
+      "scientific_child_wall_seconds": 47.266612188999716,
+      "scientific_complete": true,
+      "seed": 577,
+      "source_sha256": "bf2050715c182784dff2e11115169a0f1eee9ac10dbbff834291668f222efd15",
+      "stage2_source_manifest_sha256": "f956c744b4345bd9de01be4943aecc87f3d507a9e3c5b552dd0d02045b25e3c7",
+      "stage2_training_protocol_sha256": "aa1e4da3b1e5b5c5e449b7052c8976496da161407027ffdd3e7526bd8809eebf",
+      "stage_one_population_reference": {
+        "actual_fit_cpu": 28.62150295299999,
+        "actual_fit_wall": 28.8066028180001,
+        "record_sha256": "28cb30d431d610495e94430d1b7f132cd21a9fda9a09947ca3d7564c10ed7124",
+        "updates": 32
+      },
+      "state": "succeeded",
+      "tools_installed": false,
+      "verified_original_input_names": [
+        "new_cal.npz",
+        "new_dev.npz",
+        "old_cal.npz",
+        "old_dev.npz"
+      ],
+      "verified_original_parts": [
+        "part_00.bin",
+        "part_01.bin",
+        "part_02.bin",
+        "part_03.bin"
+      ],
+      "verified_original_source_roles": 20,
+      "verified_overlay_files": 34,
+      "wrapper_reaped_child_tree_cpu": 46.883809
+    },
+    {
+      "artifact_bytes": 150814,
+      "artifact_inventory_members_verified": 21,
+      "artifact_sha256": "cf320bfc7c023bfc71d444e09cb7f393225df320c02e8887a313cd1c5a96adf1",
+      "cc_available": true,
+      "child_timeout": false,
+      "cloud_process_group_alive_at_terminal": false,
+      "compilation": {
+        "command_roles": [
+          "cc",
+          "-O3",
+          "-std=c11",
+          "-fPIC",
+          "-shared",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "<kernels.c>",
+          "-lm",
+          "-o",
+          "<native>/kernels.so"
+        ],
+        "compiler": "cc",
+        "compiler_child_cpu": 0.157868,
+        "compiler_version": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "flags": [
+          "-O3",
+          "-std=c11",
+          "-fPIC",
+          "-shared",
+          "-fno-fast-math",
+          "-ffp-contract=off"
+        ],
+        "library_bytes": 15776,
+        "library_sha256": "a895bd173567c44984be646da8790e367bff404922233e95bb3bf34856dc8f72",
+        "link_libraries": [
+          "m"
+        ],
+        "parent_cpu": 0.00047524300000001407,
+        "returncode": 0,
+        "source_sha256": "fef5889214346d214bee6f0dbc910f05dc56d1dfe756686a01ebccfb4c041295",
+        "wall": 0.15906473399991228
+      },
+      "exit_code": 0,
+      "final_population_mesh_passed": true,
+      "fit": {
+        "actual_fit_cpu": 29.651787068999997,
+        "actual_fit_wall": 29.841918557999634,
+        "budget_cpu": 30.0,
+        "discarded_trial_costs": [],
+        "examples_seen": 2240,
+        "first_batch_retained_array_bytes": 190626336,
+        "fit_completed_without_exception": true,
+        "last_committed_update_cpu": 29.651776609,
+        "over_budget_trials_discarded": 0,
+        "parameter_count": 304,
+        "unspent_budget_after_last_commit": 0.3482233910000012,
+        "updates": 70
+      },
+      "full_clock": {
+        "full_main_children_cpu_until_receipt_serialization": 0.159201,
+        "full_main_parent_cpu_until_receipt_serialization": 46.525154116,
+        "full_main_total_cpu_until_receipt_serialization": 46.684355116000006,
+        "full_main_wall_until_receipt_serialization": 47.01035974199931,
+        "scope": "Parent CPU plus all reaped child CPU, including fresh cc compilation and compiler-version query; all imports after time import, roles, backend gates, data preparation, original numerical gates, setup, fit including discarded trials, sealing, four-panel scoring, final mesh and result writes. Excludes startup before time import and this tiny receipt serialization; wrapper includes complete interpreter launch. Do not add compiler CPU again to a wrapper child total that already includes descendants.",
+        "status": "complete"
+      },
+      "original_bundle_verified": true,
+      "original_scientific_result_sha256": "558a16d4607a82e94e6113e932de0e736ce027838c42c7fbcc4f707041db7137",
+      "original_wrapper_receipt_sha256": "f8cbb58f74c73b3c69580233fdb35a80344ce5d6bbc13c761d4d83c9f13ce85d",
+      "phase_clocks": {
+        "backend_validation": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.909359789,
+          "total_cpu": 0.909359789,
+          "wall": 0.9095618229994216
+        },
+        "calibration_preparation": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.027827591999999957,
+          "total_cpu": 0.027827591999999957,
+          "wall": 0.0278391849997206
+        },
+        "compiler_preflight": {
+          "children_cpu": 0.001333,
+          "parent_cpu": 0.0007239709999999899,
+          "total_cpu": 0.00205697099999999,
+          "wall": 0.001801643999897351
+        },
+        "development_decoding": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.004029762999998354,
+          "total_cpu": 0.004029762999998354,
+          "wall": 0.004037757000332931
+        },
+        "final_mesh": {
+          "children_cpu": 0.0,
+          "parent_cpu": 1.4455884300000008,
+          "total_cpu": 1.4455884300000008,
+          "wall": 1.4469387899998765
+        },
+        "four_panel_scoring": {
+          "children_cpu": 0.0,
+          "parent_cpu": 12.098218539000001,
+          "total_cpu": 12.098218539000001,
+          "wall": 12.230155502999878
+        },
+        "fresh_compilation": {
+          "children_cpu": 0.157868,
+          "parent_cpu": 0.001136654999999931,
+          "total_cpu": 0.15900465499999994,
+          "wall": 0.15973563800071133
+        },
+        "initial_gradient": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.25040009099999994,
+          "total_cpu": 0.25040009099999994,
+          "wall": 0.2507007860003796
+        },
+        "initial_mesh": {
+          "children_cpu": 0.0,
+          "parent_cpu": 1.593467479,
+          "total_cpu": 1.593467479,
+          "wall": 1.5948977829993964
+        },
+        "native_loading": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.009731941000000077,
+          "total_cpu": 0.009731941000000077,
+          "wall": 0.00974314500035689
+        },
+        "role_validation": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.007946149999999985,
+          "total_cpu": 0.007946149999999985,
+          "wall": 0.007965355000123964
+        },
+        "seal_and_role_recheck": {
+          "children_cpu": 0.0,
+          "parent_cpu": 0.005841986000000077,
+          "total_cpu": 0.005841986000000077,
+          "wall": 0.005848938999406528
+        }
+      },
+      "preflight_passed": true,
+      "provider_execution_wall_seconds": 47.3992395401001,
+      "provider_run_submit_attempts": 1,
+      "scientific_child_wall_seconds": 47.20213498300018,
+      "scientific_complete": true,
+      "seed": 911,
+      "source_sha256": "ac97e3fc136579c1f99897fb0ae0bbafcd256239132933b56477792f1dae262a",
+      "stage2_source_manifest_sha256": "f956c744b4345bd9de01be4943aecc87f3d507a9e3c5b552dd0d02045b25e3c7",
+      "stage2_training_protocol_sha256": "aa1e4da3b1e5b5c5e449b7052c8976496da161407027ffdd3e7526bd8809eebf",
+      "stage_one_population_reference": {
+        "actual_fit_cpu": 28.688789805999996,
+        "actual_fit_wall": 28.85122416899958,
+        "record_sha256": "9b12f9d08b253071b6a8c7164b7a128919dbedb341e62f6cfebe7e6b6b6008c1",
+        "updates": 32
+      },
+      "state": "succeeded",
+      "tools_installed": false,
+      "verified_original_input_names": [
+        "new_cal.npz",
+        "new_dev.npz",
+        "old_cal.npz",
+        "old_dev.npz"
+      ],
+      "verified_original_parts": [
+        "part_00.bin",
+        "part_01.bin",
+        "part_02.bin",
+        "part_03.bin"
+      ],
+      "verified_original_source_roles": 20,
+      "verified_overlay_files": 34,
+      "wrapper_reaped_child_tree_cpu": 46.851704000000005
+    }
+  ],
+  "new_cloud_input_transfer_jobs": 0,
+  "original_bundle_sha256": "4919cf9a4cd96fc36b5726a93cc9355bfeef7466e91a47a66d24991120bc2b60",
+  "overlay_bytes": 99171,
+  "overlay_sha256": "532742342fbbdcfcefd6c05365486b86b84c805020d316fbe643b5fede677fc0",
+  "projection": "Explicit whitelist projection; original private provider/operator receipts and original artifacts remain retained separately.",
+  "published_source_commit": "c967b29e665ef5f1a31994957a3e727b67442f6c",
+  "same_stage_one_resource_verified": true,
+  "schema": "hcsn-audio-population-compiled-execution-public-v1",
+  "scope": "Exploratory compiled implementation follow-up, not a repeat or replacement of the frozen original four-arm experiment.",
+  "seeds_in_order": [
+    271,
+    577,
+    911
+  ],
+  "sequential_scientific_execution_verified": true,
+  "source_changes_between_seeds": false,
+  "source_transfer_incident": {
+    "error": "Broken pipe",
+    "offset": 65536,
+    "resolved_same_upload_id_offset_bytes": true,
+    "scientific_runs_started_at_incident": 0,
+    "seed": 911
+  },
+  "transport_manifest_sha256": "00de670fdc052ebd8145d3107bc11078fe484a8f2dad2fc78bbb2d0557209072"
+}

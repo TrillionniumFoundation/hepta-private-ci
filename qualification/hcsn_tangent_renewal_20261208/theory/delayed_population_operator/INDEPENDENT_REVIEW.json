@@ -1,0 +1,42 @@
+{
+  "all_recorded_gates_passed": true,
+  "blocking_discrepancies": [],
+  "final_objective": 7.073838695407521e-05,
+  "final_theta": [
+    0.3186127010686497,
+    0.3658230920135103,
+    -0.26313128878479375
+  ],
+  "maximum_objective_recount_error": 0.0,
+  "maximum_retained_Adam_transition_error": 5.551115123125783e-17,
+  "minimum_recorded_iteration": 7,
+  "receipt_source_role_checks": 15,
+  "recorded_updates": 30,
+  "retained_iterates": 31,
+  "review_type": "Independent static mathematical/code review and arithmetic recount of existing receipts only; no new model forward, derivative run, fit or data access.",
+  "scope_limits": [
+    "Exact JVP/VJP of this fixed numerical scheme, not exact continuum flow.",
+    "Geometry, integer refractory/transmission delays and initial-law construction are not differentiated.",
+    "The causal perturbation holds history fixed and is not a compatible continuum corner perturbation.",
+    "The teacher trajectory is not holdout; loss reduction is not parameter identification.",
+    "Refinement keeps physical d/delta/horizon fixed and shows descriptive differences only.",
+    "No real-audio, timing advantage, cloud execution or generalization claim."
+  ],
+  "selected_iteration": 30,
+  "source_sha256": {
+    "PROTOCOL.json": "31c2e7d2815fdc774fd6a4a714e07612e01fda7bbcff390294f9f4d399c954a7",
+    "REFINEMENT.json": "396f4d30f04a0b394c300f7565f12cf6d8e4daba9b892652b3a0a32bc155e78e",
+    "TRAINING.json": "0e20e3b10c014e5254d5b39e5780cfdb16b28f188f87016d66dfbf41044715b6",
+    "VALIDATION.json": "578806577e4eb465443a0fdcfd8ef4470dd57f56cf6abf1ddfc7ea4c911ad292",
+    "delayed_finite_volume.py": "40d9438f9076ffab4b54731e2bbc71f44031c2f8bb38eb3cb0552d0ea36d307e",
+    "experiment.py": "3acac6fd72d63aca733bbd62d5d1323206465320035bf7bfeb052c9484e58272",
+    "train_synthetic.py": "2e4dc5b2e19c8e710110c0398af279f197808a498b2c4ee280dfdbf8c9455673",
+    "verify_delayed.py": "bb672ee1ab6c7fc5d24ce86e25bd95702d8db02424747f3b9667d6ec9cd1f1d3",
+    "verify_refinement.py": "2b9c7f46aca1d8d91d636f0dcae17d6f7aca766accfc919faba8164926ff26c6"
+  },
+  "teacher_theta": [
+    0.35,
+    0.45,
+    0.2
+  ]
+}

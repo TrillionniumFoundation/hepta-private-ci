@@ -1,0 +1,30 @@
+{
+  "all_checks_passed": true,
+  "files": {
+    "PROTOCOL.json": {
+      "bytes": 3382,
+      "sha256": "be8f91a7b49913f452a924279ab03e60ae874c40a57ebb3bd2b69d4c5016a40c"
+    },
+    "README.md": {
+      "bytes": 10440,
+      "sha256": "8242b926d63de710be2179dd0c4b5de3d4cf257217934f4c8f9f2e3eb6672a3f"
+    },
+    "RESULTS.json": {
+      "bytes": 45150,
+      "sha256": "10391b13076aaae4c1757c524c2b9dc3c1afb2eddd81b3d788eb195a5a646967"
+    },
+    "audit_identifiability.py": {
+      "bytes": 9976,
+      "sha256": "0a2169269b37352a645647cd250c54765c74c1e9e1d44323e67c250140eb0ec9"
+    }
+  },
+  "independent_inputs": {
+    "../delayed_population_operator/MANIFEST.json": "2ef4d34ba1d7cf273eab1a6065af8a5b5b88fcb6483d401f16d833e406f56698",
+    "../delayed_population_operator/PROTOCOL.json": "31c2e7d2815fdc774fd6a4a714e07612e01fda7bbcff390294f9f4d399c954a7",
+    "../delayed_population_operator/TRAINING.json": "0e20e3b10c014e5254d5b39e5780cfdb16b28f188f87016d66dfbf41044715b6",
+    "../delayed_population_operator/VALIDATION.json": "578806577e4eb465443a0fdcfd8ef4470dd57f56cf6abf1ddfc7ea4c911ad292"
+  },
+  "previous_artifacts_modified": false,
+  "result": "A strictly positive three-row minor proves rank 3; the one least-squares solve recovers W00/W11/B10 to 1.93e-14. This restricted full-observation map is injective; the original 30-step optimizer did not recover its unique exact zero-error parameter.",
+  "scope": "Post-hoc algebraic identifiability diagnostic prompted by the already observed wrong-sign synthetic Adam result. Uses complete saved teacher b and emitted-rate trajectories with known remaining dynamics; no new forward or fit."
+}

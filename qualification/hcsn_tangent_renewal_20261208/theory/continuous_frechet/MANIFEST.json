@@ -1,0 +1,44 @@
+{
+  "all_numerical_checks_passed": true,
+  "files": {
+    "DIRECTIONAL_RESULT.json": {
+      "bytes": 179699,
+      "sha256": "bca1f4ac65f630b32e8c3c26fcb2a58c4d5c6f91b6956afa17f40ac50c8c59d6"
+    },
+    "INDEPENDENT_REVIEW.json": {
+      "bytes": 1955,
+      "sha256": "1a4bc2ea53cc795595ae00a6f304da70a7d192139c481b4797c5f8c2f8d27e97"
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 2887,
+      "sha256": "b113157e538575b87b4a1106ccd0315c7c0f993bc9e48e85701adc55cf1d044d"
+    },
+    "PROTOCOL.json": {
+      "bytes": 2836,
+      "sha256": "9310791931d6d7ab2051c67bad058b13efeb66104314579c41699e43f3955e10"
+    },
+    "README.md": {
+      "bytes": 8220,
+      "sha256": "850b3b34bb49020fe953e4ce09ac53cd0aca57084880e55504f07abc3f728bd1"
+    },
+    "THEORY.md": {
+      "bytes": 20858,
+      "sha256": "daa4e4fc311071e98da1b4ba1f9a2b5f08902fff7a5ff3981b4ea923c0df553d"
+    },
+    "verify_directional.py": {
+      "bytes": 11668,
+      "sha256": "5f11e8a13a6ebaeed531b1e23c378f9590c6dbb2a91bfdd9b055f81aef4bac96"
+    }
+  },
+  "independent_review": "Root independently rederived the function-space, singular-kernel, initial-shape, signed-chart, finite-step composition and L1 remainder arguments; see the attached review.",
+  "inherited_existence_theory_sha256": "5e185e041c3b464aec29c4def036fd9d93256397119b9909f53f78a60de95e22",
+  "limitations": [
+    "No uniform derivative norm as delta tends to zero or T grows.",
+    "No derivative with respect to D, fixed geometry or either delay.",
+    "No spatial-uniform/W1-infinity density derivative or stationary-fold regularization.",
+    "The given reverse equation is the precisely scoped prescribed-boundary Volterra block, not a numerical full closed-loop PDE adjoint."
+  ],
+  "other_scientific_files_modified": false,
+  "scope": "Finite-horizon continuum Frechet differentiability for the positive-transmission-delay guarded diffusion/reset model in the declared compatible data chart; full physical density derivative in C_t L1. Fixed diffusion, geometry and positive delays.",
+  "validation_scope": "Exactly one prescribed nonmonotone boundary family and one Volterra time grid with all three predeclared directional finite differences, including initial-boundary shape, refractory renewal, and manufactured delayed controller forcing; no closed-loop solver or training claim."
+}

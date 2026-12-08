@@ -1,0 +1,129 @@
+{
+  "composition": "Internal reference weights are identically zero. Effective external forcing is physical forcing + original W @ delayed flux. Original W gradients are reconstructed through this map; new history J_old has its full state/diffusion/coordinate chain.",
+  "grid": {
+    "cells": 32,
+    "dt": 0.01,
+    "lower_guard": -2.0,
+    "refractory_steps": 30,
+    "reset": 0.9,
+    "source_width_cells": 1.5,
+    "steps": 80,
+    "transmission_steps": 7,
+    "units": 2,
+    "upper": 1.0,
+    "upper_guard": 0.8
+  },
+  "initial_law": "Exact physical-cell integrals of p(y)=J/D*min(y-b,a-b), with J=1/[d+((L-b)^2-(L-a)^2)/(2D)]. Each refractory bin is J*dt; all delayed-flux slots equal J. Initial state and history are fixed independently of trained parameters.",
+  "limitations": [
+    "Grid sizes, time step and fixed positive integer transmission/refractory delays are not differentiated.",
+    "Old instantaneous flux used for controller/history is not emitted mass divided by dt; count bounds are not transferred to the sum of dt*J_old.",
+    "Continuous-model global existence does not imply a fixed-step numerical scheme is uniformly stable for all parameter choices.",
+    "This operator does not change the sealed zero-transmission-delay audio protocol or frozen implementation."
+  ],
+  "parameters": {
+    "baseline_rule": "Fixed initial_boundary - initial_weights @ continuum_stationary_rate - initial_boundary_weights @ initial_boundary, reused for teacher and all learner iterations.",
+    "controller_time": [
+      0.5,
+      0.7
+    ],
+    "diffusion": [
+      0.25,
+      0.35
+    ],
+    "forcing": "identically zero",
+    "initial_boundary": [
+      -0.1,
+      0.05
+    ],
+    "initial_boundary_weights": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.05,
+        0.0
+      ]
+    ],
+    "initial_weights": [
+      [
+        0.1,
+        0.0
+      ],
+      [
+        0.0,
+        0.15
+      ]
+    ],
+    "teacher_boundary_weights": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.0
+      ]
+    ],
+    "teacher_weights": [
+      [
+        0.35,
+        0.0
+      ],
+      [
+        0.0,
+        0.45
+      ]
+    ]
+  },
+  "reference_source": {
+    "relative_path": "../population_operator/finite_volume.py",
+    "sha256": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1"
+  },
+  "refinement": {
+    "factors": [
+      1,
+      2,
+      4
+    ],
+    "rule": "N,M,K,steps multiply by factor and dt divides by factor; d=0.3, delta=0.07, horizon=0.8 and all physical parameters/baseline/initial continuum law stay fixed. Compare end-of-coarse-step boundaries and coarse-bin averages of emitted mass/dt. Descriptive trend, no adaptive grid selection."
+  },
+  "schema": "hcsn-positive-transmission-delay-operator-v1",
+  "scope": "Synthetic operator, derivative, causal-delay and training checks; no real audio, dataset, test split, classification score or general convergence claim.",
+  "status": "frozen_before_implementation_validation_or_synthetic_training",
+  "synthetic_training": {
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "clipping": false,
+    "epsilon": 1e-08,
+    "frozen": "D, tau, baseline, geometry, initial state/history, forcing and all masked matrix entries.",
+    "gate": "final_objective < initial_objective, alongside finite forward/gradient values. This is a synthetic trainability check, not parameter identifiability or generalization.",
+    "iterations": 30,
+    "learning_rate": 0.04,
+    "objective": "mean((b-b_teacher)^2) + 0.1*mean((emitted/dt-emitted_teacher/dt)^2)",
+    "optimizer": "Adam",
+    "seed": null,
+    "selection": "Retain initial and every iterate, report final step 30 without best-checkpoint selection; no restart, schedule adjustment, hyperparameter tuning or alternate seed.",
+    "target": "Entire 80-step teacher boundary trajectory and emitted-rate trajectory; no holdout.",
+    "trained_entries": [
+      "weights[0,0]",
+      "weights[1,1]",
+      "boundary_weights[1,0]"
+    ],
+    "weight_decay": 0.0
+  },
+  "validation": {
+    "causality": "A mass-preserving perturbation in initial active cells, with initial q and history held fixed, must give exactly zero boundary difference/JVP in the first K updates and a nonzero response at update K+1. This is a numerical-history interface test; the perturbed initial history is not claimed corner-compatible with the continuum law.",
+    "joint_directional_fd_steps": [
+      1e-05,
+      3e-06
+    ],
+    "joint_fd_absolute_gate": 2e-07,
+    "jvp_vjp_relative_gate": 2e-10,
+    "mass_absolute_gate": 2e-11,
+    "positivity_gate": 0.0,
+    "random_seed": 2026120807,
+    "stationary": "An independently obtained exact stationary law of the inherited fixed-boundary discretization, including its regularized reset source, remains a fixed point for K=1 and K=7 when the delayed history is constant and controller baseline balances that numerical rate. The continuum triangle initial law is not called an exact discrete fixed point.",
+    "strict_open_guard": true
+  }
+}

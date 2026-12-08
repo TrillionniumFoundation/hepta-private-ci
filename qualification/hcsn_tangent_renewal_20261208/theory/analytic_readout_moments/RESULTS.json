@@ -1,0 +1,254 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "active_call_fixed_finest_error_gate": true,
+    "active_call_grid_discrepancy_reduces": true,
+    "active_hitting_fixed_finest_error_gate": true,
+    "active_hitting_grid_discrepancy_reduces": true,
+    "all_costs_positive_and_continuation_increasing": true,
+    "cost_envelope_fd": true,
+    "full_renewal_fixed_finest_error_gate": true,
+    "full_renewal_grid_discrepancy_reduces": true,
+    "generator_and_boundary_conditions": true,
+    "mass_and_nonnegativity": true,
+    "risk_bvp": true,
+    "stationary_count_identity": true,
+    "unknown_boundary_bvp": true
+  },
+  "clock": {
+    "process_cpu_seconds": 0.462919434,
+    "scope": "Record complete validation process CPU/wall after imports, including BVP, all Volterra and FV grids. No comparison with earlier hardware clocks and no kernel/training advantage claim.",
+    "wall_seconds": 0.47135613299906254
+  },
+  "dataset_files_read": 0,
+  "independent_density_comparison": [
+    {
+      "cells": 32,
+      "dt": 0.0137109375,
+      "initial_moment_quadrature_error": 1.7075088727114274e-05,
+      "maximum_boundary_error": 4.440892098500626e-16,
+      "maximum_mass_drift": 1.9984014443252818e-15,
+      "maximum_source_error": 0.0,
+      "minimum_mass": 0.0003426739194242026,
+      "refractory_bins": 128,
+      "time_steps": 64,
+      "versus_memoryful_volterra_moment_readout": {
+        "active_call": {
+          "maximum_absolute": 9.012831307185498e-06,
+          "relative_trajectory_l2": 0.0014230794966221673
+        },
+        "active_hitting": {
+          "maximum_absolute": 0.0003775682808533909,
+          "relative_trajectory_l2": 0.00056656222288254
+        },
+        "full_renewal": {
+          "maximum_absolute": 0.0002358321105182526,
+          "relative_trajectory_l2": 0.0001465839989880426
+        }
+      }
+    },
+    {
+      "cells": 64,
+      "dt": 0.00685546875,
+      "initial_moment_quadrature_error": 4.270003901907238e-06,
+      "maximum_boundary_error": 4.440892098500626e-16,
+      "maximum_mass_drift": 4.440892098500626e-16,
+      "maximum_source_error": 0.0,
+      "minimum_mass": 8.532687985333842e-05,
+      "refractory_bins": 256,
+      "time_steps": 128,
+      "versus_memoryful_volterra_moment_readout": {
+        "active_call": {
+          "maximum_absolute": 1.9656608771512207e-06,
+          "relative_trajectory_l2": 0.00029814264795569154
+        },
+        "active_hitting": {
+          "maximum_absolute": 0.000127954842174538,
+          "relative_trajectory_l2": 0.0002421405113598945
+        },
+        "full_renewal": {
+          "maximum_absolute": 0.0001104076606135429,
+          "relative_trajectory_l2": 6.870395891520056e-05
+        }
+      }
+    },
+    {
+      "cells": 128,
+      "dt": 0.003427734375,
+      "initial_moment_quadrature_error": 1.0678629935312323e-06,
+      "maximum_boundary_error": 4.440892098500626e-16,
+      "maximum_mass_drift": 1.5543122344752192e-15,
+      "maximum_source_error": 0.0,
+      "minimum_mass": 2.1301888875946485e-05,
+      "refractory_bins": 512,
+      "time_steps": 256,
+      "versus_memoryful_volterra_moment_readout": {
+        "active_call": {
+          "maximum_absolute": 5.552373439424163e-07,
+          "relative_trajectory_l2": 8.141091898837239e-05
+        },
+        "active_hitting": {
+          "maximum_absolute": 5.711596140006714e-05,
+          "relative_trajectory_l2": 0.0001178234108621838
+        },
+        "full_renewal": {
+          "maximum_absolute": 5.3286527638141123e-05,
+          "relative_trajectory_l2": 3.383148031542486e-05
+        }
+      }
+    }
+  ],
+  "initial_moments": [
+    0.4507042253521127,
+    0.4550778559964492,
+    0.48433939331138376,
+    0.42705404643982825
+  ],
+  "initial_rate": 0.3129890453834116,
+  "no_population_closure_claimed": true,
+  "number_of_training_runs": 0,
+  "scope": "New same-zero-drift-generator reward family and exact conditional observable moments. This is not a finite-state closure for absorption flux, a classification run, or a training speed claim.",
+  "semantic_artifacts": {
+    "RESULTS.finite_volume_128.json": {
+      "bytes": 66452,
+      "grid_identifier": 128,
+      "role": "finite_volume",
+      "sha256": "d566bd9018d383594531493226b422e6f2a1076a20bce78fc26b5e37788756a9"
+    },
+    "RESULTS.finite_volume_32.json": {
+      "bytes": 17280,
+      "grid_identifier": 32,
+      "role": "finite_volume",
+      "sha256": "9636326f8a7e49f89314c7cfa23bb3da1b698092b50f1560ea11f929c0edb2fc"
+    },
+    "RESULTS.finite_volume_64.json": {
+      "bytes": 33643,
+      "grid_identifier": 64,
+      "role": "finite_volume",
+      "sha256": "a30263cf8e7f8240e86e80761c47f39c83044eaeb3bc6d6b597cac9c74d709c2"
+    },
+    "RESULTS.volterra_1024.json": {
+      "bytes": 283897,
+      "grid_identifier": 1024,
+      "role": "volterra",
+      "sha256": "a3dca95c4451ee0288c83c898443cd8da4a87159b5048c6cfa3a8262dc9cc147"
+    },
+    "RESULTS.volterra_128.json": {
+      "bytes": 35640,
+      "grid_identifier": 128,
+      "role": "volterra",
+      "sha256": "484a8d44026741ca3e79e768f3ffecad09a8cc3a903179fc141855064f3989c6"
+    },
+    "RESULTS.volterra_256.json": {
+      "bytes": 71004,
+      "grid_identifier": 256,
+      "role": "volterra",
+      "sha256": "54d1bb4300cc21f4863b607421eb677ffde7b2e7606b4d9822f842e61f509243"
+    },
+    "RESULTS.volterra_512.json": {
+      "bytes": 141866,
+      "grid_identifier": 512,
+      "role": "volterra",
+      "sha256": "37427655d1a3ba79f1e0e4cf73e31fde5ac8729c2f052341e1812815dfcd2d8f"
+    }
+  },
+  "source_sha256": {
+    "analytic_readout_moments/PROTOCOL.json": "e28bfac1f84dd6401c82b56a2ab0bc95dfac763f986f9df864f7e89026e6077d",
+    "analytic_readout_moments/THEORY.md": "b7e5b9a95e7ca98eeb449e7fbcd32f3bc6b2ad26c8e67455a163cf494ac32614",
+    "analytic_readout_moments/analytic_moments.py": "7097622b80d0287af61d1529106fb759855c5dde2958da601897d6cccad6604c",
+    "analytic_readout_moments/verify_moments.py": "98ca9acc9ac9489af48c005512a10047193ca98da8c7415702822a0f1c31d5ad",
+    "population_operator/finite_volume.py": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1",
+    "transmission_delayed_guard/reflected_volterra.py": "4249094a066f0b7cb1145fc85bdde8db97c883b4758547756f7679c2b709ac58"
+  },
+  "static": [
+    {
+      "boundary": -1.0,
+      "boundary_error": 1.765254609153999e-14,
+      "cost": 0.05611236997523743,
+      "cost_derivative": -0.07407560840553676,
+      "cost_envelope_fd_error": 1.847282327105404e-10,
+      "generator_residual": 3.3306690738754696e-16,
+      "maximum_risk_bvp_error": 1.532107773982716e-14,
+      "maximum_value_bvp_error": 2.0067281170099704e-14,
+      "minimum_interior_call": 1.5290031794013004e-06,
+      "minimum_interior_value_derivative": 0.00018387027676083673,
+      "positive_cost": true,
+      "recovered_boundary": -0.9999999999999823,
+      "risk_bvp_success": true,
+      "smooth_fit_error": 0.0,
+      "unknown_boundary_bvp_nodes": 513,
+      "unknown_boundary_bvp_success": true,
+      "upper_reflection_error": 0.0,
+      "value_matching_error": 0.0
+    },
+    {
+      "boundary": 0.0,
+      "boundary_error": 4.1824173415651294e-11,
+      "cost": 0.01040860410333595,
+      "cost_derivative": -0.023412611229585722,
+      "cost_envelope_fd_error": 1.4585648244747063e-09,
+      "generator_residual": 2.723515857283587e-16,
+      "maximum_risk_bvp_error": 6.994405055138486e-15,
+      "maximum_value_bvp_error": 2.754879657729248e-13,
+      "minimum_interior_call": 9.974942105639428e-08,
+      "minimum_interior_value_derivative": 2.5207772849959883e-05,
+      "positive_cost": true,
+      "recovered_boundary": -4.1824173415651294e-11,
+      "risk_bvp_success": true,
+      "smooth_fit_error": 2.7755575615628914e-17,
+      "unknown_boundary_bvp_nodes": 129,
+      "unknown_boundary_bvp_success": true,
+      "upper_reflection_error": 0.0,
+      "value_matching_error": 0.0
+    },
+    {
+      "boundary": 0.5,
+      "boundary_error": 7.519218581109044e-10,
+      "cost": 0.0023541216707198775,
+      "cost_derivative": -0.009753395940328573,
+      "cost_envelope_fd_error": 5.348838705288017e-09,
+      "generator_residual": 2.66496893996937e-16,
+      "maximum_risk_bvp_error": 5.46229728115577e-14,
+      "maximum_value_bvp_error": 2.0270764233831784e-13,
+      "minimum_interior_call": 6.307749988998523e-09,
+      "minimum_interior_value_derivative": 3.2285104296386367e-06,
+      "positive_cost": true,
+      "recovered_boundary": 0.5000000007519219,
+      "risk_bvp_success": true,
+      "smooth_fit_error": 0.0,
+      "unknown_boundary_bvp_nodes": 129,
+      "unknown_boundary_bvp_success": true,
+      "upper_reflection_error": 0.0,
+      "value_matching_error": 0.0
+    }
+  ],
+  "successive_moment_refinement": [
+    {
+      "coarse_steps": 128,
+      "fine_steps": 256,
+      "readout_max_differences": {
+        "active_call": 1.606547561254501e-06,
+        "active_hitting": 3.751619676450879e-05,
+        "full_renewal": 3.803730748819234e-05
+      }
+    },
+    {
+      "coarse_steps": 256,
+      "fine_steps": 512,
+      "readout_max_differences": {
+        "active_call": 5.774349666580469e-07,
+        "active_hitting": 1.3562720165505304e-05,
+        "full_renewal": 1.3662177732021163e-05
+      }
+    },
+    {
+      "coarse_steps": 512,
+      "fine_steps": 1024,
+      "readout_max_differences": {
+        "active_call": 2.0643432052658284e-07,
+        "active_hitting": 4.877269358161129e-06,
+        "full_renewal": 4.914080815821009e-06
+      }
+    }
+  ]
+}

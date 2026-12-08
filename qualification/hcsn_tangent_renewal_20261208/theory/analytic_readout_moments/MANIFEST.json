@@ -1,0 +1,131 @@
+{
+  "schema": "hcsn-analytic-readout-moments-manifest-v1",
+  "scope": "Exact conditional observables, not finite absorption-flux closure. Original numerical results are preserved across the subsequent arithmetic-domain correction.",
+  "original_scientific_result": {
+    "path": "RESULTS.json",
+    "sha256": "d4e096cb2ce384b643bd26ee45c67b74c3796cbee5e5a912e1dc7602b4e4b45f",
+    "producer_directory": "initial_source"
+  },
+  "current_implementation": {
+    "path": "analytic_moments.py",
+    "sha256": "ed2089f219d1934034a400acc6ccf390ac679b96147df90c75049c86081480cb",
+    "revision_evidence": "DOMAIN_CHECKS.json"
+  },
+  "external_dependencies": [
+    {
+      "path": "theory/population_operator/finite_volume.py",
+      "sha256": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1"
+    },
+    {
+      "path": "theory/transmission_delayed_guard/reflected_volterra.py",
+      "sha256": "4249094a066f0b7cb1145fc85bdde8db97c883b4758547756f7679c2b709ac58"
+    }
+  ],
+  "files": [
+    {
+      "path": "DOMAIN_CHECKS.json",
+      "bytes": 10980,
+      "sha256": "4007b60e9ef42b2cf6b108901bf701e89bbde87262baaa9f597e402df319fa1d"
+    },
+    {
+      "path": "INDEPENDENT_REVIEW.json",
+      "bytes": 4474,
+      "sha256": "f0ad5a34eff027200e552ba51d39f40aab24f97ba44e13c357e473be94380e00"
+    },
+    {
+      "path": "INDEPENDENT_REVIEW.md",
+      "bytes": 10186,
+      "sha256": "59a6db0190e0279eb828c43dc053f3478e5be30bf3eea7a9e902afc54d0a0e84"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "bytes": 2765,
+      "sha256": "e28bfac1f84dd6401c82b56a2ab0bc95dfac763f986f9df864f7e89026e6077d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5723,
+      "sha256": "a7993c805fae320ee940cb312335eb4073b9a898fef368919f7c9611257a4d7b"
+    },
+    {
+      "path": "RESULTS.finite_volume_128.json",
+      "bytes": 66452,
+      "sha256": "d566bd9018d383594531493226b422e6f2a1076a20bce78fc26b5e37788756a9"
+    },
+    {
+      "path": "RESULTS.finite_volume_32.json",
+      "bytes": 17280,
+      "sha256": "9636326f8a7e49f89314c7cfa23bb3da1b698092b50f1560ea11f929c0edb2fc"
+    },
+    {
+      "path": "RESULTS.finite_volume_64.json",
+      "bytes": 33643,
+      "sha256": "a30263cf8e7f8240e86e80761c47f39c83044eaeb3bc6d6b597cac9c74d709c2"
+    },
+    {
+      "path": "RESULTS.json",
+      "bytes": 9484,
+      "sha256": "d4e096cb2ce384b643bd26ee45c67b74c3796cbee5e5a912e1dc7602b4e4b45f"
+    },
+    {
+      "path": "RESULTS.volterra_1024.json",
+      "bytes": 283897,
+      "sha256": "a3dca95c4451ee0288c83c898443cd8da4a87159b5048c6cfa3a8262dc9cc147"
+    },
+    {
+      "path": "RESULTS.volterra_128.json",
+      "bytes": 35640,
+      "sha256": "484a8d44026741ca3e79e768f3ffecad09a8cc3a903179fc141855064f3989c6"
+    },
+    {
+      "path": "RESULTS.volterra_256.json",
+      "bytes": 71004,
+      "sha256": "54d1bb4300cc21f4863b607421eb677ffde7b2e7606b4d9822f842e61f509243"
+    },
+    {
+      "path": "RESULTS.volterra_512.json",
+      "bytes": 141866,
+      "sha256": "37427655d1a3ba79f1e0e4cf73e31fde5ac8729c2f052341e1812815dfcd2d8f"
+    },
+    {
+      "path": "THEORY.md",
+      "bytes": 9943,
+      "sha256": "b04967fb5f89c2d939dc578e3aa35f343f42d62fecbaff69c1a44b589078c964"
+    },
+    {
+      "path": "analytic_moments.py",
+      "bytes": 10087,
+      "sha256": "ed2089f219d1934034a400acc6ccf390ac679b96147df90c75049c86081480cb"
+    },
+    {
+      "path": "initial_source/PROTOCOL.json",
+      "bytes": 2765,
+      "sha256": "e28bfac1f84dd6401c82b56a2ab0bc95dfac763f986f9df864f7e89026e6077d"
+    },
+    {
+      "path": "initial_source/THEORY.md",
+      "bytes": 8932,
+      "sha256": "b7e5b9a95e7ca98eeb449e7fbcd32f3bc6b2ad26c8e67455a163cf494ac32614"
+    },
+    {
+      "path": "initial_source/analytic_moments.py",
+      "bytes": 8001,
+      "sha256": "7097622b80d0287af61d1529106fb759855c5dde2958da601897d6cccad6604c"
+    },
+    {
+      "path": "initial_source/verify_moments.py",
+      "bytes": 13821,
+      "sha256": "98ca9acc9ac9489af48c005512a10047193ca98da8c7415702822a0f1c31d5ad"
+    },
+    {
+      "path": "verify_domain.py",
+      "bytes": 5643,
+      "sha256": "17bb3d87f138a6500bda324dc2feb3fd5873be83a6a0e1b8e4d075d50ad6c219"
+    },
+    {
+      "path": "verify_moments.py",
+      "bytes": 13821,
+      "sha256": "98ca9acc9ac9489af48c005512a10047193ca98da8c7415702822a0f1c31d5ad"
+    }
+  ]
+}

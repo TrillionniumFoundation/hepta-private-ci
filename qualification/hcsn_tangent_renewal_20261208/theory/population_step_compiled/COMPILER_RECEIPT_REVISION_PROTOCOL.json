@@ -1,0 +1,39 @@
+{
+  "failure_scope_limit": "Storage/mkdir/preflight failures cannot guarantee a writable receipt. If receipt writes themselves fail during another exception, keep the original exception and attach the evidence-write exception type as a note.",
+  "freeze": "Written before targeted revision checks; first v1 numeric/timing outcomes already known.",
+  "id": "population-full-step-compiler-receipts-v2",
+  "optional_actual_compile": {
+    "count_max": 1,
+    "expected_original_library_sha256": "44861e8c26ebe6ae8ec3f8b8f2dedd058106f9dc0b4c3abef4a5e5b8084761e9",
+    "required_here": true,
+    "scope": "One fresh unchanged cc command, no model execution; compare binary SHA to original successful compile. This is a build identity check, not a second performance sample."
+  },
+  "original_numerical_result_sha256": "67fad08df84f456eccc9017a6963022f29d65a1f9c5f9f442622e07302722b94",
+  "preserved_identity_sha256": "db4d63a9a7f24e664e5df2a46fd908669deb90f3f23259f6c70579174afc7e47",
+  "required_failure_evidence": [
+    "Original exception propagates",
+    "COMPILATION.json success=false and correct failure phase/type",
+    "All four stream files retained, with exact captured bytes and hashes",
+    "Partial native output retained but no library_sha256 success field",
+    "Actual parent/child cost fields retained",
+    "Zero native library loads and zero model calls"
+  ],
+  "revision_source_sha256": {
+    "fused_bridge.py": "6b36653b3024065c73fad4c4d7b2a531f495972e5c73da70c98c7df298eccea3"
+  },
+  "scope": "Compiler subprocess failure evidence only. First successful numerical and timing receipt remains the sole model measurement. No data, rollout, gradient, optimizer, timing sample or CDLL/model call in this revision check.",
+  "synthetic_failures": [
+    "compile_timeout_with_partial_stdout_stderr_and_output",
+    "compiler_return_nonzero",
+    "compiler_version_nonzero_after_compile_success",
+    "compiler_version_timeout_after_compile_success"
+  ],
+  "unchanged_required": [
+    "Every top-level AST node other than compile_library",
+    "Every FusedKernels method source segment and AST",
+    "step_kernels.c exact bytes",
+    "Included frozen population_acceleration/kernels.c exact bytes",
+    "Compiler flags and command assignment AST",
+    "Original four producer files and RESULTS.json exact bytes"
+  ]
+}

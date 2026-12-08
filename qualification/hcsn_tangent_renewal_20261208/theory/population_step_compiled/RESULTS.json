@@ -1,0 +1,396 @@
+{
+  "all_checks_passed": true,
+  "compile": {
+    "compile_wall": 0.34440287499819533,
+    "compiler": "cc",
+    "compiler_child_cpu": 0.34387300000000004,
+    "compiler_version": "cc (Debian 14.2.0-19) 14.2.0",
+    "compiler_version_child_cpu": 0.0012619999999999854,
+    "flags": [
+      "-O3",
+      "-std=c11",
+      "-fPIC",
+      "-shared",
+      "-fno-fast-math",
+      "-ffp-contract=off"
+    ],
+    "library_bytes": 24008,
+    "library_sha256": "44861e8c26ebe6ae8ec3f8b8f2dedd058106f9dc0b4c3abef4a5e5b8084761e9",
+    "link_libraries": [
+      "m"
+    ],
+    "parent_compile_cpu": 0.00040519599999999656,
+    "returncode": 0,
+    "source_sha256": {
+      "../population_acceleration/kernels.c": "fef5889214346d214bee6f0dbc910f05dc56d1dfe756686a01ebccfb4c041295",
+      "step_kernels.c": "6e7eb2e9077ca10b8d5a262e21a96e828af24d8075948b185f723d8569067498"
+    }
+  },
+  "complete_audio_chain_checks": {
+    "construction": {
+      "cpu": 0.014290570999999641,
+      "scope": "Construct three seeded models and their fixed initial law/channel center.",
+      "wall": 0.014289941998868017
+    },
+    "joint_theta_input_initial_state_fd": [
+      {
+        "absolute_error": 8.562814346468883e-11,
+        "analytic": 0.14784917373358838,
+        "finite_difference": 0.14784917381921653,
+        "step": 0.0001
+      },
+      {
+        "absolute_error": 6.349279435546862e-11,
+        "analytic": 0.14784917373358838,
+        "finite_difference": 0.1478491736700956,
+        "step": 1e-05
+      },
+      {
+        "absolute_error": 1.8172312821196357e-09,
+        "analytic": 0.14784917373358838,
+        "finite_difference": 0.14784917555081967,
+        "step": 1e-06
+      }
+    ],
+    "passed": true,
+    "scaled_chain_errors": {
+      "boundaries": 3.017658887935425e-16,
+      "emission_total": 1.1743153091268142e-15,
+      "features": 1.9986304748267525e-15,
+      "final_state_active": 7.432462794542874e-17,
+      "final_state_coordinate": 1.696840144841046e-16,
+      "final_state_refractory": 6.189492610169333e-17,
+      "initial_bar_active": 1.0640265894309202e-15,
+      "initial_bar_coordinate": 6.030459101297367e-16,
+      "initial_bar_refractory": 1.5696419173893057e-15,
+      "input_gradient": 5.194905909484409e-18,
+      "logits": 5.234701344491529e-16,
+      "parameter_baseline_raw": 4.772967031174509e-16,
+      "parameter_boundary_raw": 3.090681833382585e-16,
+      "parameter_encoder_bias": 5.78283112726979e-17,
+      "parameter_encoder_weight": 5.453312083858617e-17,
+      "parameter_head_bias": 0.0,
+      "parameter_head_weight": 5.666599692654008e-15,
+      "parameter_self_raw": 6.880635652423193e-17,
+      "parameter_time_raw": 6.497287654844218e-18
+    },
+    "two_synthetic_updates": {
+      "actual_check_cpu": 2.821132589,
+      "actual_check_wall": 2.82891233600094,
+      "clock_scope": "Only the unchanged fit helper sees the deterministic admission clock; actual measured validation cost is separately retained.",
+      "first_and_wrapped_second_indices": [
+        [
+          5,
+          33,
+          26,
+          25,
+          21,
+          6,
+          2,
+          15,
+          13,
+          14,
+          22,
+          29,
+          11,
+          10,
+          17,
+          16,
+          9,
+          4,
+          31,
+          0,
+          32,
+          24,
+          12,
+          1,
+          18,
+          7,
+          20,
+          19,
+          3,
+          28,
+          27,
+          36
+        ],
+        [
+          23,
+          34,
+          30,
+          8,
+          35,
+          27,
+          32,
+          12,
+          23,
+          8,
+          11,
+          28,
+          14,
+          30,
+          0,
+          25,
+          9,
+          29,
+          22,
+          26,
+          24,
+          1,
+          31,
+          7,
+          2,
+          16,
+          17,
+          20,
+          35,
+          34,
+          4,
+          3
+        ]
+      ],
+      "initial_theta_equal": true,
+      "parameter_absolute_errors": {
+        "baseline_raw": 1.8214596497756474e-16,
+        "boundary_raw": 2.3050138187041824e-16,
+        "encoder_bias": 1.6653345369377348e-16,
+        "encoder_weight": 1.249000902703301e-16,
+        "head_bias": 3.469446951953614e-18,
+        "head_weight": 6.246392292297287e-14,
+        "self_raw": 2.463307335887066e-16,
+        "time_raw": 5.551115123125783e-17
+      },
+      "prefix_equal": true,
+      "updates_each": 2
+    },
+    "zero_update_fused_fit_failure": {
+      "actual_failed_fit_cpu": 0.0009654299999999338,
+      "actual_failed_fit_wall": 0.0009710240010463167,
+      "cause_type": "ArithmeticError",
+      "initial_theta_retained": true,
+      "updates": 0
+    }
+  },
+  "environment": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "system": "Linux",
+    "threadpools": [
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.30"
+      },
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.30"
+      }
+    ]
+  },
+  "failure_checks": {
+    "cases": {
+      "mismatched_parameter_units_before_C": {
+        "passed": true,
+        "reason": "A U=4 cache with U=3 parameters is rejected before native memory access."
+      },
+      "negative_age": {
+        "candidate": "ValueError",
+        "passed": true,
+        "reference": "ValueError"
+      },
+      "new_guard": {
+        "candidate": "ArithmeticError",
+        "passed": true,
+        "reference": "ArithmeticError"
+      },
+      "nonfinite_active": {
+        "candidate": "ValueError",
+        "passed": true,
+        "reference": "ValueError"
+      },
+      "nonfinite_forcing": {
+        "candidate": "ValueError",
+        "passed": true,
+        "reference": "ValueError"
+      },
+      "nonpositive_reverse_pivot": {
+        "candidate": "ArithmeticError",
+        "passed": true,
+        "reference": "ArithmeticError"
+      },
+      "old_lower_guard": {
+        "candidate": "ArithmeticError",
+        "passed": true,
+        "reference": "ArithmeticError"
+      },
+      "old_upper_guard": {
+        "candidate": "ArithmeticError",
+        "passed": true,
+        "reference": "ArithmeticError"
+      },
+      "unaligned_native_input_copy": {
+        "passed": true,
+        "reason": "A C-contiguous offset-one float64 view is aligned before C dereference."
+      }
+    },
+    "passed": true
+  },
+  "full_utility_cost": {
+    "compiler_and_other_child_cpu": 0.346895,
+    "parent_cpu": 7.957108798,
+    "scope": "Imports after time import, source validation, fresh compilation/loading, all numerical/failure gates, four synthetic optimizer updates, construction, six complete timed forward/reverse calls and receipt preparation. Excludes source authoring/review, interpreter startup before time import and final receipt serialization.",
+    "total_cpu": 8.304003798,
+    "wall": 6.879281257002731
+  },
+  "generic_checks": {
+    "all_cache_scaled_errors": {
+      "bm": 1.1666388821256575e-15,
+      "boundary_mid": 1.856760315970365e-16,
+      "boundary_new": 2.70147555870746e-16,
+      "boundary_old": 2.70147555870746e-16,
+      "boundary_velocity": 4.3112645250211396e-14,
+      "bp": 1.1094192432519475e-15,
+      "dbm": 2.0715851347311506e-13,
+      "dbp": 1.7980656628200923e-13,
+      "diagonal": 6.298557023487876e-16,
+      "diffusivity": 2.0475016721100023e-16,
+      "drive": 3.2601402408147764e-16,
+      "emitted": 4.4539811549947425e-17,
+      "exit_old": 6.397476305844912e-16,
+      "exit_rate": 7.763022449431613e-16,
+      "flux_old": 1.7004501182521462e-15,
+      "gap_mid": 1.697900150457932e-16,
+      "lower": 1.525824607510063e-15,
+      "mobility_new": 1.320644521412368e-16,
+      "mobility_old": 1.320644521412368e-16,
+      "peclet": 4.570256541260551e-15,
+      "rate_left": 2.2225975131416854e-15,
+      "rate_right": 2.3884294082515834e-15,
+      "source": 4.982033505523824e-16,
+      "source_boundary_derivative": 1.8178049684681735e-16,
+      "upper": 1.442750920987227e-15,
+      "velocity_faces": 2.4896661754947167e-14
+    },
+    "emission_scaled_error": 4.4539811549947425e-17,
+    "forcing_cotangent_scaled_error": 3.275290743323157e-16,
+    "initial_state_cotangent_scaled_errors": {
+      "active": 3.2089763156610526e-15,
+      "coordinate": 3.5076961092218047e-16,
+      "refractory": 3.498486692527981e-16
+    },
+    "intermediate_state_scaled_errors": {
+      "active": 2.0134341139456452e-16,
+      "coordinate": 4.371712718510524e-17,
+      "refractory": 4.4539811549947425e-17
+    },
+    "joint_initial_parameter_forcing_fd": [
+      {
+        "absolute_error": 5.205225139803815e-12,
+        "analytic": 0.07180869519375527,
+        "finite_difference": 0.07180869519896049,
+        "step": 0.0001
+      },
+      {
+        "absolute_error": 9.249440102720996e-11,
+        "analytic": 0.07180869519375527,
+        "finite_difference": 0.07180869510126087,
+        "step": 1e-05
+      },
+      {
+        "absolute_error": 4.255613084147569e-10,
+        "analytic": 0.07180869519375527,
+        "finite_difference": 0.07180869476819396,
+        "step": 1e-06
+      }
+    ],
+    "maximum_mass_drift": 1.9984014443252818e-15,
+    "minimum_mass": 0.003215218087960005,
+    "old_input_state_unchanged": true,
+    "passed": true,
+    "physical_parameter_cotangent_scaled_errors": {
+      "baseline": 4.0753087341566274e-17,
+      "boundary_weights": 1.1691525516713197e-16,
+      "controller_time": 4.397528294793119e-17,
+      "diffusion": 1.6857386503980581e-16,
+      "weights": 1.9704635466715553e-16
+    },
+    "refractory_cycles": 4.375
+  },
+  "loading": {
+    "cpu": 0.005614419000000037,
+    "wall": 0.005615374997432809
+  },
+  "original_sources_and_bindings_unchanged": true,
+  "reference_identities": {
+    "batched_finite_volume.py": "b80acedd1d649a44ba74dce08a966e3c91826a3119fb8764d19a26933e32cb9a",
+    "finite_volume.py": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1",
+    "population_audio.py": "c7a3e00f76df22bba800853a2be94a7740520a2c172dadf2ae2a125fceac2834",
+    "stage_one_source_manifest": "9af5544749cb224be3a00fda3bc91aae9d519eed1b4d294e7cbd7df3e1dc6953",
+    "stage_two_source_manifest": "f956c744b4345bd9de01be4943aecc87f3d507a9e3c5b552dd0d02045b25e3c7",
+    "three_helper_bridge.py": "5b0ac563c8f935dbe9a77dbeb0da6f076c109d9f7c7c4abfa4a54bd76b215f03",
+    "three_helper_kernels.c": "fef5889214346d214bee6f0dbc910f05dc56d1dfe756686a01ebccfb4c041295"
+  },
+  "retained_tape_root_buffer_bytes": {
+    "fused": 190626336,
+    "reference": 190626336,
+    "three_helper": 190626336
+  },
+  "scope": "Independent POSIX CPU implementation experiment only. No audio array, real label, fit, data-dependent endpoint, ring buffer, density truncation or changed model is permitted.",
+  "source_sha256": {
+    "PROTOCOL.json": "4ffd9e06e96b5431bcb83fd6001d8f386f10f6b4d3f9d9b488ceb7e147c50199",
+    "fused_bridge.py": "d40a64e0a29d8ce5b5ebcfd0e21c3064502d0036280f555fa93dc706ed6e4e77",
+    "step_kernels.c": "6e7eb2e9077ca10b8d5a262e21a96e828af24d8075948b185f723d8569067498",
+    "verify_fused.py": "f690cca2f7c8db533bb2349ec7f0c68aa10669ec14b9a4c7bd92402ef3d81da3"
+  },
+  "three_helper_over_fused_full_chain_cpu": 1.1646896678868681,
+  "timing_medians": {
+    "fused": {
+      "cpu": 0.20481710500000005,
+      "wall": 0.20482877700123936
+    },
+    "three_helper": {
+      "cpu": 0.23854836599999985,
+      "wall": 0.23918528499780223
+    }
+  },
+  "timing_samples": [
+    {
+      "backend": "three_helper",
+      "cpu": 0.2431947249999995,
+      "wall": 0.25064165300136665
+    },
+    {
+      "backend": "fused",
+      "cpu": 0.19546925000000037,
+      "wall": 0.19563829899925622
+    },
+    {
+      "backend": "fused",
+      "cpu": 0.24537523399999994,
+      "wall": 0.24537071799932164
+    },
+    {
+      "backend": "three_helper",
+      "cpu": 0.23854836599999985,
+      "wall": 0.23918528499780223
+    },
+    {
+      "backend": "three_helper",
+      "cpu": 0.22744545100000035,
+      "wall": 0.22744220000095083
+    },
+    {
+      "backend": "fused",
+      "cpu": 0.20481710500000005,
+      "wall": 0.20482877700123936
+    }
+  ]
+}

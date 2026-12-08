@@ -1,0 +1,38 @@
+{
+  "analysis": [
+    "SVD singular values, rank with relative threshold 1e-12, 2-norm condition number, column norms and unit-1 column correlation.",
+    "Single np.linalg.lstsq(A,rhs,rcond=1e-12), followed by comparison to the stored teacher coefficients. Teacher parameter values are not used to construct A or rhs.",
+    "Exact rational check of continuum rates, fixed baseline, first-step coordinate increment 1/540; positive 3x3 minor Phi0*Phi1*(b0^1-b0^0) using rows 0,1,3.",
+    "Use the original frozen Adam final coefficients to report the linear controller residual, without refitting or rerunning the model."
+  ],
+  "design": "At update n, delayed J comes from H_initial[K-1-n] for n<K and reconstructed J_(n-K) thereafter. Row 2n is [J0_delayed,0,0], row 2n+1 is [0,J1_delayed,b0_n]. RHS is tau*(q_(n+1)-q_n)/dt + b_n - known baseline, with q=log((b-ell)/(u-b)).",
+  "inputs": {
+    "../delayed_population_operator/MANIFEST.json": "2ef4d34ba1d7cf273eab1a6065af8a5b5b88fcb6483d401f16d833e406f56698",
+    "../delayed_population_operator/PROTOCOL.json": "31c2e7d2815fdc774fd6a4a714e07612e01fda7bbcff390294f9f4d399c954a7",
+    "../delayed_population_operator/TRAINING.json": "0e20e3b10c014e5254d5b39e5780cfdb16b28f188f87016d66dfbf41044715b6",
+    "../delayed_population_operator/VALIDATION.json": "578806577e4eb465443a0fdcfd8ef4470dd57f56cf6abf1ddfc7ea4c911ad292"
+  },
+  "known": "Initial state/history and boundary, D, tau, baseline, geometry, positive integer K, dt, all matrix entries other than W00 W11 B10, and zero forcing.",
+  "limitations": [
+    "Complete hidden boundary and emitted-rate trajectory supervision plus known dynamics is substantially stronger than class labels or raw input observations.",
+    "This is post-hoc diagnosis, not a cold training trial, fair training speed benchmark, new general WeightCode method or replacement of encoder BP.",
+    "Full rank concerns this fixed three-parameter mask and observation model. It is not identifiability for arbitrary W/B, unknown D/tau/baseline, noisy/partial observations or large multimodal networks.",
+    "A unique exact zero-loss parameter in this task does not guarantee Adam convergence; this diagnostic does not locate a local minimum or prove why its finite iteration trajectory missed the teacher."
+  ],
+  "predeclared_checks": {
+    "all_source_identities_match": true,
+    "controller_residual_max_absolute_below": 1e-10,
+    "first_step_increment_absolute_error_below": 1e-13,
+    "positive_three_row_minor": true,
+    "recovered_parameter_max_absolute_error_below": 1e-09,
+    "three_parameter_rank": 3
+  },
+  "reconstruction": "At n=0 integrate the known continuum initial first-cell mass and apply lambda=2D/[h^2(L-b0)^2]. For n>=1, J_n=(E_(n-1)/dt)*[(L-(b_(n-1)+b_n)/2)/(L-b_n)]^2. This follows from the frozen core midpoint exit coefficient and uses no teacher weights/controller simulation.",
+  "scope": "One algebraic identifiability audit using the already saved complete synthetic teacher boundary and emitted-rate trajectories. No new model rollout, optimization, train/test split, dataset, retuning or scientific-result replacement.",
+  "status": "Post-hoc diagnostic motivated by the already observed wrong B10 sign after the frozen 30-update Adam run. Written before this diagnostic SVD or least-squares calculation.",
+  "unknown_order": [
+    "W00",
+    "W11",
+    "B10"
+  ]
+}

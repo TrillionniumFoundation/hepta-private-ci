@@ -1,0 +1,35 @@
+{
+  "command_roles": [
+    "cc",
+    "-O3",
+    "-std=c11",
+    "-fPIC",
+    "-shared",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "<kernels.c>",
+    "-lm",
+    "-o",
+    "<native>/kernels.so"
+  ],
+  "compiler": "cc",
+  "compiler_child_cpu": 0.158713,
+  "compiler_version": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "flags": [
+    "-O3",
+    "-std=c11",
+    "-fPIC",
+    "-shared",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "library_bytes": 15776,
+  "library_sha256": "a895bd173567c44984be646da8790e367bff404922233e95bb3bf34856dc8f72",
+  "link_libraries": [
+    "m"
+  ],
+  "parent_cpu": 0.0004508939999999795,
+  "returncode": 0,
+  "source_sha256": "fef5889214346d214bee6f0dbc910f05dc56d1dfe756686a01ebccfb4c041295",
+  "wall": 0.3558272050004234
+}

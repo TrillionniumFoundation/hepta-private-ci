@@ -1,0 +1,56 @@
+{
+  "id": "population-complete-step-cpu-fusion-v1",
+  "status": "Frozen before the new implementation or synthetic validation is executed.",
+  "scope": "Independent POSIX CPU implementation experiment only. No audio array, real label, fit, data-dependent endpoint, ring buffer, density truncation or changed model is permitted.",
+  "reference": {
+    "finite_volume.py": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1",
+    "batched_finite_volume.py": "b80acedd1d649a44ba74dce08a966e3c91826a3119fb8764d19a26933e32cb9a",
+    "population_audio.py": "c7a3e00f76df22bba800853a2be94a7740520a2c172dadf2ae2a125fceac2834",
+    "three_helper_kernels.c": "fef5889214346d214bee6f0dbc910f05dc56d1dfe756686a01ebccfb4c041295",
+    "three_helper_bridge.py": "5b0ac563c8f935dbe9a77dbeb0da6f076c109d9f7c7c4abfa4a54bd76b215f03",
+    "stage_one_source_manifest": "9af5544749cb224be3a00fda3bc91aae9d519eed1b4d294e7cbd7df3e1dc6953",
+    "stage_two_source_manifest": "f956c744b4345bd9de01be4943aecc87f3d507a9e3c5b552dd0d02045b25e3c7"
+  },
+  "change": "Replace only the separately imported batch module's step and step_vjp with two full native calls. Preserve the exact public StepCache fields, full active/age/q state, explicit age copying, emitted mass, all feedback and analytic readout interface. Keep original source files and imported reference bindings unchanged.",
+  "compiler": {
+    "existing_tool": "cc",
+    "flags": ["-O3", "-std=c11", "-fPIC", "-shared", "-fno-fast-math", "-ffp-contract=off"],
+    "link_libraries": ["m"],
+    "included_frozen_source": "../population_acceleration/kernels.c",
+    "installation": false,
+    "platform": "Portable C11 arithmetic core with a POSIX shared-library/resource bridge; actual validation on Linux, no Windows claim."
+  },
+  "input_contract": "Finite C-contiguous float64 arrays with validated shapes, positive D/tau, original admitted fixed grid and strict representable open guard. Non-contiguous cotangent/input views may be copied by the bridge without changing mathematical values; original numerical state arrays are not mutated.",
+  "synthetic": {
+    "rng_seed": 2026120809,
+    "generic_batch": 3,
+    "generic_units": 4,
+    "generic_cells": 16,
+    "generic_age_bins": 8,
+    "generic_dt": 0.02,
+    "generic_steps": 35,
+    "full_chain_shape": [3, 6, 16],
+    "model_seed": 271,
+    "audio_model_steps": 120,
+    "timing_shape": [32, 6, 16],
+    "optimizer_check": "Exactly two synthetic updates per backend through the unchanged original fit helper with a deterministic test-only clock, 37 synthetic records and batch 32 to exercise wraparound. The artificial clock is not an execution measurement."
+  },
+  "gates": {
+    "state_cache_scaled_error_max": 5e-11,
+    "gradient_scaled_error_max": 5e-10,
+    "joint_finite_difference_steps": [0.0001, 0.00001, 0.000001],
+    "best_joint_finite_difference_absolute_error_max": 2e-7,
+    "two_update_parameter_absolute_error_max": 5e-10,
+    "mass_drift_max": 5e-10,
+    "minimum_mass": 0.0,
+    "required": ["Every intermediate state and emitted mass across more than four generic refractory periods", "All 26 retained StepCache arrays", "All physical D/tau/baseline/W/B and forcing cotangents", "Initial active/age/q cotangents and joint state/parameter/forcing directional derivative", "Complete encoder/C-h/head parameter and input gradients over 120 steps", "Exact initial parameters and first/wrapped-second minibatch prefix", "Original nonfinite/negative-state/guard-endpoint/nonpositive-pivot rejection paths", "Original modules and both frozen source manifests unchanged"]
+  },
+  "timing": {
+    "pairs": 3,
+    "order": [["three_helper", "fused"], ["fused", "three_helper"], ["three_helper", "fused"]],
+    "scope": "Full learned encoder, complete population forward, analytic C/h, head and full reverse, including tape release; same B32/U12/N32/M60/T120 shape and private synthetic tensors. No optimizer or real-data fit in timing samples.",
+    "report": "Every actual CPU/wall sample, medians, model construction, native compile/load, all validation including synthetic optimizer checks, tape root-buffer bytes, and complete utility parent plus compiler-child CPU and wall. No kernel-only number may be called an observed audio-training benefit."
+  },
+  "failure": "Retain the first validation attempt and its exception if a gate or implementation fails. Revisions before any real-data experiment must receive new source identities and explicit validation receipts; do not erase failed development evidence.",
+  "followup_fit": "None authorized by this protocol. A real-data follow-up requires a separately frozen protocol after these gates and actual cost review."
+}

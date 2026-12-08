@@ -1,0 +1,44 @@
+{
+  "analytic_draft_sha256": "daa4e4fc311071e98da1b4ba1f9a2b5f08902fff7a5ff3981b4ea923c0df553d",
+  "boundary": "b(t)=-0.7+0.12 sin(2pi t/T)+0.05 t",
+  "checks": {
+    "initial_compatibility_and_mass_error": 1e-12,
+    "maximum_central_controller_forcing_derivative_error": 2e-07,
+    "maximum_central_flux_derivative_error": 2e-07,
+    "nonmonotone_base_boundary": true,
+    "positive_collocation_diagonal": true
+  },
+  "controller_family": "q=log((b-ell)/(u-b)), qprime=bprime/m(b), and external forcing f=tau*qprime-beta-B*b-W*J(t-delta)+b. Its tangent is reconstructed from the same fixed positive delta, with full j(t-delta). This defines a family of compatible continuum inputs on the prescribed boundary graph; it is not a solve with fixed forcing across epsilon.",
+  "direction": "h(t)=0.04+0.03 t+0.02 sin(3pi t/T); h(0) is nonzero.",
+  "finite_difference_steps": [
+    0.001,
+    0.0003,
+    0.0001
+  ],
+  "fixed_domains": "D, d, delta, geometry, time grid and controller coefficients are fixed. Perturbations vary initial q/R0/history and external forcing through the declared single boundary family.",
+  "flux_scheme": "Piecewise-linear product integration of sqrt(t-s)K(t,s)J(s) with exact Abel weights, plus ordinary trapezoidal integration of the uniformly separated reset-source kernel. Both d and delta are exact integer time-grid shifts. Analytic tangent differentiates every term including initial A/eta and the d-shifted j.",
+  "inherited_existence_source_sha256": "5e185e041c3b464aec29c4def036fd9d93256397119b9909f53f78a60de95e22",
+  "initial_family": "For b_epsilon(0), Z0=L-b0, A=[1/3+dD/Z0^2]^-1, R0(x)=A(x-x^2/2), eta(t)=DA/Z0^2 for all negative history times. Then initial active mass A/3 plus refractory d*eta equals one, R0(0)=0,R0prime(1)=0, and eta(0)=D R0prime(0)/Z0^2.",
+  "limitations": [
+    "The finite-difference check is for the implemented quadrature and manufactured-forcing family, not a numerical proof of an infinite-dimensional theorem.",
+    "No second grid or parameter/epsilon selection will be introduced in response to the result.",
+    "No model training, dataset or test split is involved."
+  ],
+  "parameters": {
+    "B": 0.1,
+    "D": 1.0,
+    "L": 1.0,
+    "T": 1.2,
+    "W": 0.3,
+    "a": 0.9,
+    "beta": -0.2,
+    "d": 0.3,
+    "delta": 0.1,
+    "ell": -2.0,
+    "tau": 0.5,
+    "time_steps": 384,
+    "u": 0.8
+  },
+  "purpose": "Check the written initial-shape, weak-kernel, reset-renewal and manufactured-controller derivative formulas on one product-integration grid. This numerical derivative check does not establish the continuum Frechet theorem or implement an independent closed-loop solver.",
+  "status": "Frozen after the analytic proof draft and before any directional numerical run. One prescribed nonmonotone boundary family; no fitting or adaptive case selection."
+}

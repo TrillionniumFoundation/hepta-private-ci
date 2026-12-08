@@ -1,0 +1,150 @@
+{
+  "K1_duality_absolute_error": 2.7755575615628914e-17,
+  "all_gates_passed": true,
+  "causal_test": {
+    "perturbation_amplitude": 8.75289351851852e-05,
+    "scope": "History-state interface perturbation, not a claim of continuum initial-corner compatibility for the perturbed state.",
+    "updates": [
+      {
+        "boundary_jvp_max_absolute": 0.0,
+        "boundary_max_difference": 0.0,
+        "update": 1
+      },
+      {
+        "boundary_jvp_max_absolute": 0.0,
+        "boundary_max_difference": 0.0,
+        "update": 2
+      },
+      {
+        "boundary_jvp_max_absolute": 0.0,
+        "boundary_max_difference": 0.0,
+        "update": 3
+      },
+      {
+        "boundary_jvp_max_absolute": 0.0,
+        "boundary_max_difference": 0.0,
+        "update": 4
+      },
+      {
+        "boundary_jvp_max_absolute": 0.0,
+        "boundary_max_difference": 0.0,
+        "update": 5
+      },
+      {
+        "boundary_jvp_max_absolute": 0.0,
+        "boundary_max_difference": 0.0,
+        "update": 6
+      },
+      {
+        "boundary_jvp_max_absolute": 0.0,
+        "boundary_max_difference": 0.0,
+        "update": 7
+      },
+      {
+        "boundary_jvp_max_absolute": 1.7996974944550537,
+        "boundary_max_difference": 0.00015751818581333232,
+        "update": 8
+      }
+    ]
+  },
+  "discrete_stationary_checks": [
+    {
+      "K": 1,
+      "emitted_rate_max_change": 3.0309088572266774e-14,
+      "rate": [
+        0.37110054191530173,
+        0.6360116012279202
+      ],
+      "state_max_change": 2.3092638912203256e-14
+    },
+    {
+      "K": 7,
+      "emitted_rate_max_change": 3.2529534621517087e-14,
+      "rate": [
+        0.37110054191530173,
+        0.6360116012279202
+      ],
+      "state_max_change": 2.6978419498391304e-14
+    }
+  ],
+  "fixed_baseline": [
+    -0.13703703703703704,
+    -0.040238095238095226
+  ],
+  "gates": {
+    "K1_jvp_vjp": true,
+    "boundary_effect_appears_at_update_K_plus_one": true,
+    "joint_central_finite_difference": true,
+    "joint_jvp_vjp": true,
+    "mass_conservation": true,
+    "more_than_two_refractory_and_ten_transmission_periods": true,
+    "nonnegative_active_and_refractory_mass": true,
+    "same_discrete_fixed_point_for_positive_transmission_delays": true,
+    "strict_open_guard": true,
+    "strict_zero_boundary_effect_through_K_updates": true
+  },
+  "horizon": 0.8,
+  "initial_continuum_rate": [
+    0.37037037037037035,
+    0.6349206349206349
+  ],
+  "initial_mass": [
+    1.0000000000000002,
+    1.0000000000000002
+  ],
+  "initial_numerical_flux": [
+    0.37037037037037035,
+    0.6349206349206348
+  ],
+  "joint_gradient": {
+    "covers": [
+      "initial active mass",
+      "initial age mass",
+      "initial q",
+      "initial delayed history",
+      "D",
+      "tau",
+      "baseline",
+      "all W entries",
+      "all B entries",
+      "all forcing times",
+      "post-step states/history",
+      "emitted mass"
+    ],
+    "finite_differences": [
+      {
+        "all_final_state_components_max_error": 4.374154510822237e-10,
+        "analytic_scalar": -0.11560793308857942,
+        "central_scalar": -0.11560793442555449,
+        "emissions_max_error": 4.728746724974673e-12,
+        "epsilon": 1e-05,
+        "scalar_absolute_error": 1.3369750723191132e-09
+      },
+      {
+        "all_final_state_components_max_error": 1.2989516823269653e-09,
+        "analytic_scalar": -0.11560793308857942,
+        "central_scalar": -0.1156079349288556,
+        "emissions_max_error": 1.479104783531221e-11,
+        "epsilon": 3e-06,
+        "scalar_absolute_error": 1.84027618144178e-09
+      }
+    ],
+    "forward": -0.11560793308857942,
+    "relative_duality_error": 1.942890293094024e-16,
+    "reverse": -0.11560793308857961
+  },
+  "mass_max_absolute_error": 2.4424906541753444e-15,
+  "minimum_active_or_age_mass": 0.0007994083049886622,
+  "minimum_guard_gap": 0.6476399456837518,
+  "refractory_periods": 2.666666666666667,
+  "scope": "Synthetic operator, derivative, causal-delay and training checks; no real audio, dataset, test split, classification score or general convergence claim.",
+  "source_sha256": {
+    "../population_operator/finite_volume.py": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1",
+    "PROTOCOL.json": "31c2e7d2815fdc774fd6a4a714e07612e01fda7bbcff390294f9f4d399c954a7",
+    "delayed_finite_volume.py": "40d9438f9076ffab4b54731e2bbc71f44031c2f8bb38eb3cb0552d0ea36d307e",
+    "experiment.py": "3acac6fd72d63aca733bbd62d5d1323206465320035bf7bfeb052c9484e58272",
+    "verify_delayed.py": "bb672ee1ab6c7fc5d24ce86e25bd95702d8db02424747f3b9667d6ec9cd1f1d3"
+  },
+  "transmission_periods": 11.428571428571429,
+  "wall_seconds": 0.22449903400047333
+}

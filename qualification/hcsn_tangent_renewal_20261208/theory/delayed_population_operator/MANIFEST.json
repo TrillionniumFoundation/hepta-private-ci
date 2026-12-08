@@ -1,0 +1,61 @@
+{
+  "files": {
+    "INDEPENDENT_REVIEW.json": {
+      "bytes": 2145,
+      "sha256": "3f8e1f04e514bd3f790c19c1cb1a7f7db97a75a2e08ac2ad1f0430d0e4d1b607"
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 6602,
+      "sha256": "e954f22d5fed771028b217d80d9bca247293597ada136a05a1a869cb8adceed7"
+    },
+    "PROTOCOL.json": {
+      "bytes": 5043,
+      "sha256": "31c2e7d2815fdc774fd6a4a714e07612e01fda7bbcff390294f9f4d399c954a7"
+    },
+    "README.md": {
+      "bytes": 16220,
+      "sha256": "b06e97027ca9c79041470cafa54a259f0cd904bd25394908a500fa4d684ac8d1"
+    },
+    "REFINEMENT.json": {
+      "bytes": 97222,
+      "sha256": "396f4d30f04a0b394c300f7565f12cf6d8e4daba9b892652b3a0a32bc155e78e"
+    },
+    "TRAINING.json": {
+      "bytes": 439653,
+      "sha256": "0e20e3b10c014e5254d5b39e5780cfdb16b28f188f87016d66dfbf41044715b6"
+    },
+    "VALIDATION.json": {
+      "bytes": 4671,
+      "sha256": "578806577e4eb465443a0fdcfd8ef4470dd57f56cf6abf1ddfc7ea4c911ad292"
+    },
+    "delayed_finite_volume.py": {
+      "bytes": 13781,
+      "sha256": "40d9438f9076ffab4b54731e2bbc71f44031c2f8bb38eb3cb0552d0ea36d307e"
+    },
+    "experiment.py": {
+      "bytes": 3345,
+      "sha256": "3acac6fd72d63aca733bbd62d5d1323206465320035bf7bfeb052c9484e58272"
+    },
+    "train_synthetic.py": {
+      "bytes": 7476,
+      "sha256": "2e4dc5b2e19c8e710110c0398af279f197808a498b2c4ee280dfdbf8c9455673"
+    },
+    "verify_delayed.py": {
+      "bytes": 12277,
+      "sha256": "bb672ee1ab6c7fc5d24ce86e25bd95702d8db02424747f3b9667d6ec9cd1f1d3"
+    },
+    "verify_refinement.py": {
+      "bytes": 3874,
+      "sha256": "2b9c7f46aca1d8d91d636f0dcae17d6f7aca766accfc919faba8164926ff26c6"
+    }
+  },
+  "independent_review": "INDEPENDENT_REVIEW.md and JSON: no blocking issue; original loss/Adam JSON arithmetic independently recomputed without new fits.",
+  "negative_result": "Final 30-step Adam trajectory loss is reduced, but B10 has the opposite sign from the teacher. No parameter recovery claim; every iterate retained and final not best selected.",
+  "other_scientific_sources_modified": false,
+  "reference": {
+    "path": "../population_operator/finite_volume.py",
+    "sha256": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1"
+  },
+  "scope": "Frozen complete positive-transmission-delay population numerical operator, full JVP/VJP, strict causal-delay check, one prospective 30-update synthetic trajectory fit, and fixed physical-delay refinement. No real-data experiment.",
+  "theory_scope": "Discretizes the separate positive-transmission-delay guarded continuum; no arbitrary-step numerical stability or zero-delay classical existence claim."
+}

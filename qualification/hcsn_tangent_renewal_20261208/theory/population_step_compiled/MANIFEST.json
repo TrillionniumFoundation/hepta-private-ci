@@ -1,0 +1,132 @@
+{
+  "artifact_policy": {
+    "actual_maximum_member_bytes": 21312,
+    "maximum_member_bytes": 512000,
+    "native_binaries_in_repository": false,
+    "source_archives_required": false
+  },
+  "current_revision": {
+    "actual_fresh_compile_count": 1,
+    "all_checks_passed": true,
+    "bridge_sha256": "6b36653b3024065c73fad4c4d7b2a531f495972e5c73da70c98c7df298eccea3",
+    "change": "Compiler subprocess exception evidence only; numerical/ABI functions and C unchanged from preserved successful producer.",
+    "model_calls": 0,
+    "native_library_loads": 0,
+    "protocol": "COMPILER_RECEIPT_REVISION_PROTOCOL.json",
+    "result": "COMPILER_RECEIPT_REVISION_RESULTS.json",
+    "same_binary": true
+  },
+  "files": {
+    "COMPILER_RECEIPT_REVISION_PROTOCOL.json": {
+      "bytes": 2328,
+      "sha256": "cf1199ad5a6f11509a4ebc63683db89bc7f85dd042690fe0d4cdf83187c6031c"
+    },
+    "COMPILER_RECEIPT_REVISION_RESULTS.json": {
+      "bytes": 14329,
+      "sha256": "ac2d3d6ca497ac10bc307f3bec953f0e94ce1d5783c77f60bad4ffd61da51ca7"
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 14691,
+      "sha256": "d45443e3934f58b1c294a004de4a8abc22e604d3a3a0f12d5e5379f17ee06d85"
+    },
+    "PROTOCOL.json": {
+      "bytes": 4689,
+      "sha256": "4ffd9e06e96b5431bcb83fd6001d8f386f10f6b4d3f9d9b488ceb7e147c50199"
+    },
+    "README.md": {
+      "bytes": 12857,
+      "sha256": "95722e4c0b89261e2d01519595dfbfdfbb8673051c1c37e6a6e6aceef788c999"
+    },
+    "RESULTS.json": {
+      "bytes": 12376,
+      "sha256": "67fad08df84f456eccc9017a6963022f29d65a1f9c5f9f442622e07302722b94"
+    },
+    "fused_bridge.py": {
+      "bytes": 12639,
+      "sha256": "6b36653b3024065c73fad4c4d7b2a531f495972e5c73da70c98c7df298eccea3"
+    },
+    "step_kernels.c": {
+      "bytes": 10750,
+      "sha256": "6e7eb2e9077ca10b8d5a262e21a96e828af24d8075948b185f723d8569067498"
+    },
+    "validation_v1_sources/IDENTITY.json": {
+      "bytes": 1148,
+      "sha256": "db4d63a9a7f24e664e5df2a46fd908669deb90f3f23259f6c70579174afc7e47"
+    },
+    "validation_v1_sources/PROTOCOL.json": {
+      "bytes": 4689,
+      "sha256": "4ffd9e06e96b5431bcb83fd6001d8f386f10f6b4d3f9d9b488ceb7e147c50199"
+    },
+    "validation_v1_sources/fused_bridge.py": {
+      "bytes": 9792,
+      "sha256": "d40a64e0a29d8ce5b5ebcfd0e21c3064502d0036280f555fa93dc706ed6e4e77"
+    },
+    "validation_v1_sources/step_kernels.c": {
+      "bytes": 10750,
+      "sha256": "6e7eb2e9077ca10b8d5a262e21a96e828af24d8075948b185f723d8569067498"
+    },
+    "validation_v1_sources/verify_fused.py": {
+      "bytes": 21312,
+      "sha256": "f690cca2f7c8db533bb2349ec7f0c68aa10669ec14b9a4c7bd92402ef3d81da3"
+    },
+    "verify_compiler_receipts.py": {
+      "bytes": 9898,
+      "sha256": "cfdf28633ba4f1d4b0755674fefcb8e67ac28a1a3792fa084ba220a5918b3d63"
+    },
+    "verify_fused.py": {
+      "bytes": 21312,
+      "sha256": "f690cca2f7c8db533bb2349ec7f0c68aa10669ec14b9a4c7bd92402ef3d81da3"
+    }
+  },
+  "first_numerical_execution": {
+    "all_checks_passed": true,
+    "native_binary_sha256": "44861e8c26ebe6ae8ec3f8b8f2dedd058106f9dc0b4c3abef4a5e5b8084761e9",
+    "observed_three_helper_over_fused_cpu": 1.1646896678868681,
+    "producer_files": {
+      "PROTOCOL.json": {
+        "preserved_file": "validation_v1_sources/PROTOCOL.json",
+        "sha256": "4ffd9e06e96b5431bcb83fd6001d8f386f10f6b4d3f9d9b488ceb7e147c50199"
+      },
+      "fused_bridge.py": {
+        "preserved_file": "validation_v1_sources/fused_bridge.py",
+        "sha256": "d40a64e0a29d8ce5b5ebcfd0e21c3064502d0036280f555fa93dc706ed6e4e77"
+      },
+      "step_kernels.c": {
+        "preserved_file": "validation_v1_sources/step_kernels.c",
+        "sha256": "6e7eb2e9077ca10b8d5a262e21a96e828af24d8075948b185f723d8569067498"
+      },
+      "verify_fused.py": {
+        "preserved_file": "validation_v1_sources/verify_fused.py",
+        "sha256": "f690cca2f7c8db533bb2349ec7f0c68aa10669ec14b9a4c7bd92402ef3d81da3"
+      }
+    },
+    "producer_identity": "validation_v1_sources/IDENTITY.json",
+    "result": "RESULTS.json",
+    "result_sha256": "67fad08df84f456eccc9017a6963022f29d65a1f9c5f9f442622e07302722b94",
+    "tape_root_buffer_bytes": {
+      "fused": 190626336,
+      "reference": 190626336,
+      "three_helper": 190626336
+    },
+    "timing_scope": "Only the first six prospective complete-chain samples; no later timing replacement."
+  },
+  "frozen_dependencies": {
+    "batched_finite_volume.py": "b80acedd1d649a44ba74dce08a966e3c91826a3119fb8764d19a26933e32cb9a",
+    "finite_volume.py": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1",
+    "population_audio.py": "c7a3e00f76df22bba800853a2be94a7740520a2c172dadf2ae2a125fceac2834",
+    "stage_one_source_manifest": "9af5544749cb224be3a00fda3bc91aae9d519eed1b4d294e7cbd7df3e1dc6953",
+    "stage_two_source_manifest": "f956c744b4345bd9de01be4943aecc87f3d507a9e3c5b552dd0d02045b25e3c7",
+    "three_helper_bridge.py": "5b0ac563c8f935dbe9a77dbeb0da6f076c109d9f7c7c4abfa4a54bd76b215f03",
+    "three_helper_kernels.c": "fef5889214346d214bee6f0dbc910f05dc56d1dfe756686a01ebccfb4c041295"
+  },
+  "id": "hcsn-population-complete-step-compiled-candidate",
+  "independent_review": "INDEPENDENT_REVIEW.md",
+  "limits": [
+    "Managed fixed-grid research bridge, not a generally safe untrusted raw C API.",
+    "Same-shaped stale or forged tapes are not bound to original parameter values.",
+    "No exhaustive output-finiteness guarantee for every extreme finite floating-point input.",
+    "No retained-tape memory improvement; no real-task training speed or quality conclusion."
+  ],
+  "schema_version": 1,
+  "scope": "Public source/evidence identity for a synthetic-only POSIX CPU full-step fusion candidate. No real-data fit, data evaluation, cloud task or new scientific endpoint is authorized by this manifest."
+}

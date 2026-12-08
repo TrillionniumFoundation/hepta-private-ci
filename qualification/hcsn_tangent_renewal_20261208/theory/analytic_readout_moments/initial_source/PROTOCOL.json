@@ -1,0 +1,22 @@
+{
+  "id": "analytic-readout-moments-v1",
+  "status": "Fixed before the first numerical execution of this construction; motivated by full-population compute and memory costs already observed in audio experiments.",
+  "scope": "New same-zero-drift-generator reward family and exact conditional observable moments. This is not a finite-state closure for absorption flux, a classification run, or a training speed claim.",
+  "parameters": {"diffusion":1.0,"discount":0.3,"reward_frequency":0.2,"reward_level":1.0,"reward_amplitude":1.0,"upper":1.0,"reset":0.9,"refractory":1.755,"lower":-2.0},
+  "static_boundaries": [-1.0,0.0,0.5],
+  "static_checks": "Same-generator ODE, two Neumann conditions, nonlocal matching, positive cost and continuation derivative; independent two-domain unknown-boundary solve_bvp with perturbed initial boundary; independent fixed-boundary risk BVP; central boundary-cost envelope difference.",
+  "bvp_tolerance": 1e-10,
+  "boundary_initial_guess_shift": 0.03,
+  "cost_difference_step": 1e-5,
+  "moving_boundary": "b(t)=-.7+.12*sin(2*pi*t/T)+.05*t, T=d/2. Initial active law and refractory density are the exact stationary law at b=-.7, so delayed reinjection is the known constant initial rate throughout this interval.",
+  "volterra_steps": [128,256,512,1024],
+  "finite_volume_grids": [[32,128],[64,256],[128,512]],
+  "fv_grid_columns": ["active_cells","refractory_bins"],
+  "conditional_moment_time_step": "Exact exponential solution for linearly interpolated forcing built from the supplied flux and boundary nodes; no clipping or moment renormalization.",
+  "numerical_gates": {"generator_residual_max":1e-12,"boundary_error_max":1e-7,"value_bvp_error_max":1e-7,"risk_bvp_error_max":1e-7,"cost_envelope_fd_max":1e-7,"mass_drift_max":5e-10,"final_relative_active_call_error_max":0.05,"final_relative_active_hitting_error_max":0.01,"final_relative_full_renewal_error_max":0.01,"refinement":"Last prescribed grid discrepancy smaller than first, for each named readout; retain every grid regardless of outcome."},
+  "storage": "Each complete Volterra grid trajectory and each complete finite-volume grid trajectory is a separately named compact JSON artifact, hash-bound from the summary. These are semantic experiment records, not arbitrary byte chunks. No source/output is overwritten.",
+  "fitting": false,
+  "data_access": false,
+  "selection_or_retry": "One fixed numerical run; preserve failed gates rather than retune parameters, grid or tolerance. Any later repair must preserve this initial record and disclose its reason.",
+  "cost_scope": "Record complete validation process CPU/wall after imports, including BVP, all Volterra and FV grids. No comparison with earlier hardware clocks and no kernel/training advantage claim."
+}
