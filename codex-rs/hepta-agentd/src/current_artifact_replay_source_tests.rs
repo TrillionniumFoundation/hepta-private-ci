@@ -1,5 +1,7 @@
 //! Real signed Artifact store plus protected-clock CurrentCut/SQLite fixtures.
 //! Constant authored payload only; no historical worker or useful-model claim.
+#[path = "population_capsule_source_tests.rs"]
+mod population_capsule_tests;
 use super::*;
 use crate::current_artifact_replay_source::CurrentArtifactReplaySourceV1;
 use codex_hepta_learning_artifacts::*;
