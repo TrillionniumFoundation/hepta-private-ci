@@ -42,6 +42,11 @@ of 0.025/8 s is assigned to each of the eight updates. Alpha is
 sqrt(x^T x+epsilon), followed by thin QR with positive diagonal. The decoder
 stays in ambient coordinates. Its current labelled-sample descent and exact
 old-input interference formulas are checked for every proposed update.
+Each continuation has 256 unique newly labelled member/frame points, each used
+twice with equal weight, once per dt view; fine dt receives no additional
+supervision. TRAIN receives a separate NPZ containing exactly those 64 frames
+and original TRAIN retention data. Future and validation arrays are absent from
+that payload. The final evaluator alone receives the complete feature cache.
 
 All three learned arms compute the same Oja/QR sidecar; full and fixed arms do
 not use its changing basis for the decoder update. This matches update, QR and
