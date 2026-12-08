@@ -86,6 +86,9 @@ mod qualification_writer;
 mod registered_execution_basis;
 pub use observed_goal_error::ProspectiveGoalErrorPoliciesV1;
 #[cfg(unix)]
+mod event_memory_process_source;
+mod external_finite_observation;
+#[cfg(unix)]
 mod registered_outcome_origin;
 #[cfg(unix)]
 mod registered_software_action;
@@ -110,7 +113,6 @@ mod shared_terminal_source_binding;
 mod source_memory_artifact;
 mod source_memory_observation;
 mod source_memory_raw;
-mod external_finite_observation;
 mod state;
 pub use cell_head_artifact_publication::CELL_HEAD_PUBLICATION_PROFILE_V1;
 pub use cell_head_artifact_publication::CellHeadPublicationErrorV1;
@@ -194,6 +196,11 @@ pub use cross_owner_terminal_relation::CrossOwnerTerminalReuseBindingV1;
 pub use cross_owner_terminal_relation::CrossOwnerTerminalReuseErrorV1;
 pub use cross_owner_terminal_relation::SignedCrossOwnerTerminalReuseV1;
 pub use cross_owner_terminal_relation::cross_owner_terminal_reuse_payload_v1;
+#[cfg(unix)]
+pub use event_memory_process_source::EventMemoryProcessConfigV1;
+pub use external_finite_observation::ExternalFiniteObservationPinsV1;
+pub use external_finite_observation::ExternalFiniteObservationV1;
+pub use external_finite_observation::ExternalFiniteSuiteResultV1;
 pub use hcsn_pen_model::HcsnPenModelErrorV1;
 pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
@@ -281,9 +288,6 @@ pub use shared_terminal_runtime::native_terminal_capture_payload_v1;
 pub use shared_terminal_runtime::native_terminal_outcome_relation_payload_v1;
 pub use source_memory_artifact::SourceMemoryArtifactPinsV1;
 pub use source_memory_artifact::SourceMemoryArtifactV1;
-pub use external_finite_observation::ExternalFiniteObservationPinsV1;
-pub use external_finite_observation::ExternalFiniteObservationV1;
-pub use external_finite_observation::ExternalFiniteSuiteResultV1;
 pub use source_memory_observation::SourceMemoryInferenceCostV1;
 pub use source_memory_observation::SourceMemoryObservationV1;
 #[doc(hidden)]
