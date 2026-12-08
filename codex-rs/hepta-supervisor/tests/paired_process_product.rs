@@ -218,9 +218,13 @@ impl PairFleet {
         // product.  Keep the synthetic fleet under a short root so Darwin's
         // SUN_LEN limit is exercised against production geometry, not the
         // SSD harness's intentionally deep temporary directory.
-        let temp = tempfile::Builder::new()
-            .prefix("hsup-pairs-")
-            .tempdir_in("/tmp")?;
+        let mut temp_builder = tempfile::Builder::new();
+        temp_builder.prefix("hsup-pairs-");
+        let temp = if cfg!(target_os = "macos") {
+            temp_builder.tempdir_in("/tmp")?
+        } else {
+            temp_builder.tempdir()?
+        };
         let root = HeptaFleetRoot::parse(temp.path().join("fleet"))?;
         let registry = FleetRegistry::initialize(root.clone())?;
         let mut agents = Vec::new();
