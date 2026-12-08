@@ -68,6 +68,9 @@ mod daemon_tests;
 #[path = "observed_goal_error_feedback_tests.rs"]
 mod feedback_tests;
 #[cfg(test)]
+#[path = "registered_outcome_reception_tests.rs"]
+mod native_reception_tests;
+#[cfg(test)]
 #[path = "observed_goal_error_live_tests.rs"]
 mod live_tests;
 #[cfg(test)]

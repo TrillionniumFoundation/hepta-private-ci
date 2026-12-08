@@ -512,6 +512,8 @@ pub use registered_software_action::RegisteredSoftwareActionRequestV1;
 #[cfg(unix)]
 pub use registered_software_action::RegisteredSoftwareExecutionHostV1;
 #[cfg(unix)]
+pub use registered_software_outcome::RegisteredProgramReceptionOwnerV1;
+#[cfg(unix)]
 pub use registered_software_outcome::RegisteredSoftwareObserverV1;
 #[cfg(unix)]
 pub use registered_software_outcome::RegisteredSoftwareOutcomeAcknowledgedErrorV1;
