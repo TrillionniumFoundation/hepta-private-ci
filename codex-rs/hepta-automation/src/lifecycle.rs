@@ -996,6 +996,50 @@ impl AutomationStore {
         Ok(row)
     }
 
+    /// Move successfully observed work behind older pending work without
+    /// changing its execution state. Changes since observation make this a no-op.
+    pub async fn defer_occurrence_observation(
+        &self,
+        observed: &AutomationOccurrence,
+        observed_at_ms: u64,
+    ) -> Result<bool, AutomationError> {
+        if !matches!(
+            observed.state,
+            AutomationOccurrenceState::Admitted
+                | AutomationOccurrenceState::Running
+                | AutomationOccurrenceState::Indeterminate
+        ) {
+            return Err(AutomationError::Invalid);
+        }
+        let (mut tx, _) = self.begin_timer_write().await?;
+        // The timer writer reservation prevents a turn, cursor, or fence change
+        // between comparing the retained snapshot and changing the sort key.
+        let current =
+            load_occurrence_row(&mut tx, self, observed.task_id, observed.occurrence).await?;
+        if current.as_ref() != Some(observed) {
+            tx.commit().await.map_err(unavailable)?;
+            return Ok(false);
+        }
+        let next_observation_order = observed
+            .updated_at_ms
+            .checked_add(1)
+            .ok_or(AutomationError::Invalid)?
+            .max(observed_at_ms);
+        let changed = sqlx::query(
+            "UPDATE automation_occurrence_lifecycle SET updated_at_ms = ?
+             WHERE task_id = ? AND occurrence = ? AND owner_agent_id = ?",
+        )
+        .bind(to_i64(next_observation_order)?)
+        .bind(observed.task_id.to_string())
+        .bind(to_i64(observed.occurrence)?)
+        .bind(self.taskflow_owner_agent_id().as_str())
+        .execute(&mut *tx)
+        .await
+        .map_err(unavailable)?;
+        tx.commit().await.map_err(unavailable)?;
+        Ok(changed.rows_affected() == 1)
+    }
+
     /// Return a bounded set of non-terminal occurrences that already crossed
     /// Core admission or need explicit reconciliation. Claimed pre-admission
     /// work remains owned by the scheduler lease/uncertainty path.

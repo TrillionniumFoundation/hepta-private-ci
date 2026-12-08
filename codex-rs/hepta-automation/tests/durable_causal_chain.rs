@@ -301,6 +301,66 @@ async fn allow_overlap_advances_recurrence_without_terminalizing_prior_occurrenc
 }
 
 #[tokio::test]
+async fn observation_rotates_pending_occurrences_without_changing_execution_state() {
+    let fixture = Fixture::new();
+    let store = AutomationStore::open(&fixture.layout).await.expect("store");
+    let task = draft(
+        "019153a4-3088-7000-a56a-9b1964f7510a",
+        AutomationSchedule::FixedInterval { interval_ms: 1_000 },
+        100,
+    );
+    store.create_task(&task).await.expect("create task");
+    let scheduler = AutomationScheduler::new(
+        store.clone(),
+        Arc::new(SuccessQueue),
+        1,
+        Duration::from_secs(30),
+        Duration::from_secs(2),
+    )
+    .expect("scheduler");
+    scheduler.tick(100).await.expect("first tick");
+    scheduler.tick(1_100).await.expect("second tick");
+    let pending = store
+        .pending_occurrence_work(2)
+        .await
+        .expect("two pending rows");
+    assert_eq!(pending.len(), 2);
+    let first = &pending[0].occurrence;
+    let second = &pending[1].occurrence;
+    assert_eq!((first.occurrence, second.occurrence), (1, 2));
+    assert!(
+        store
+            .defer_occurrence_observation(first, 1_200)
+            .await
+            .expect("rotate observed row")
+    );
+    assert!(
+        !store
+            .defer_occurrence_observation(first, 1_300)
+            .await
+            .expect("stale snapshot leaves the sort key unchanged")
+    );
+    store.close().await;
+
+    let reopened = AutomationStore::open(&fixture.layout)
+        .await
+        .expect("reopen store");
+    let mut deferred = first.clone();
+    deferred.updated_at_ms = 1_200;
+    let after = reopened
+        .pending_occurrence_work(2)
+        .await
+        .expect("read rotated history");
+    assert_eq!(
+        after
+            .into_iter()
+            .map(|work| work.occurrence)
+            .collect::<Vec<_>>(),
+        vec![second.clone(), deferred],
+    );
+}
+
+#[tokio::test]
 async fn forbid_overlap_parks_recurrence_until_terminal_observation() {
     let fixture = Fixture::new();
     let store = AutomationStore::open(&fixture.layout).await.expect("store");

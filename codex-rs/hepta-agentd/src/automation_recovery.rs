@@ -70,7 +70,11 @@ pub(crate) async fn reconcile_one(
     let Some(work) = store.pending_occurrence_work(1).await?.into_iter().next() else {
         return Ok(false);
     };
+    let observed = work.occurrence.clone();
     reconcile_work(store, state, identity, work, now_ms).await?;
+    store
+        .defer_occurrence_observation(&observed, now_ms)
+        .await?;
     Ok(true)
 }
 
