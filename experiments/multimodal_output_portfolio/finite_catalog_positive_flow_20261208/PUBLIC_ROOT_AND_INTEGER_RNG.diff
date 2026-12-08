@@ -1,0 +1,91 @@
+--- initial/native_catalog_callbacks_v1.py
++++ public-root/native_catalog_callbacks_v1.py
+@@ -10,6 +10,7 @@
+ from dataclasses import dataclass
+ import math
+ from pathlib import Path
++import random
+ import time
+ 
+ import torch
+@@ -18,6 +19,7 @@
+ import dynamic_pair_actor_root_v1 as actor
+ import root_success_paired_gradient_v1 as coin_interface
+ import bernoulli_tilted_engine_v1 as engine
++import virtual_data_root_engine_v1 as global_engine
+ import finite_public_catalog_v1 as catalog_interface
+ from experiments.multimodal_output_portfolio.joint_hepta_20261029 import sampled_model_v3, joint_kernel_v4
+ from experiments.multimodal_output_portfolio.joint_hepta_20261029.model_v3 import ControlContext
+@@ -27,6 +29,7 @@
+ ACTOR_SHA = '62575c1ec89a4206675c486f8b273edbcb0305450967520ec09b6b546418d33b'
+ COIN_SHA = 'f1734a9aaae0de65b175a6b786e9f28f76a97ed607cc18a40655af9f432087d6'
+ ENGINE_SHA = '610deeb30cc287645b6f391869df5056fb0a7625c620b6d15a5252cc2d09070e'
++VIRTUAL_ENGINE_SHA = '1d1a11e7f04b4aac9c62ce37a53d273ea067e65955870f1a02eed937a7000430'
+ CATALOG_SHA = 'e70d2b91c213a2f32107c3289c0f86265e684873e4590ad5874fd8eea779a33e'
+ 
+ 
+@@ -47,6 +50,7 @@
+                  study_seed, estimate_index, horizon, output):
+         q.require(q.sha(actor.__file__) == ACTOR_SHA and q.sha(coin_interface.__file__) == COIN_SHA
+                   and q.sha(engine.__file__) == ENGINE_SHA and q.sha(catalog_interface.__file__) == CATALOG_SHA
++                  and q.sha(global_engine.__file__) == VIRTUAL_ENGINE_SHA
+                   and q.sha(q.__file__) == actor.QUALIFIED_OBJECTIVE_SHA,
+                   'Immutable generator, actor, coin, engine or catalog interface changed')
+         q.verify_source(source_manifest, q.BASE_SOURCE_SHA256)
+@@ -132,9 +136,9 @@
+ 
+     def sample_public_root(self, call_id):
+         root, began, cpu = self._query(call_id, 'public-root')
+-        rng = torch.Generator(device='cpu').manual_seed(self._stream(call_id, 'public-class'))
+-        before = rng.get_state().clone()
+-        value = int(torch.randint(len(self.catalog.law['cases']), (1,), generator=rng).item())
++        rng = random.Random(self._stream(call_id, 'public-class'))
++        before = rng.getstate()
++        value = rng.randrange(len(self.catalog.law['cases']))
+         self.counts['public_class_draws'] += 1
+         offset = 0; group = None
+         for candidate in self.catalog.classes:
+@@ -151,12 +155,12 @@
+         prefix = Prefix(group.public_id, 0, state, q.tensor_digest(state.tensors()))
+         self._check_prefix(prefix)
+         packet = q.save_packet(root / 'ROOT.pt', {'public': public, 'state': state.tensors(),
+-            'rng_before': before, 'rng_after': rng.get_state()})
++            'rng_before': before, 'rng_after': rng.getstate()})
+         self._finish(root, began, cpu, {'operation': 'public_root', 'public_id': group.public_id,
+             'prefix_identity': prefix.identity, 'integer_prior_draw': value,
+             'class_mass_numerator': len(group.members), 'class_mass_denominator': len(self.catalog.law['cases']),
+             'private_member_sampled': False, 'actor_score_token': None, 'packet': packet})
+-        return prefix
++        return global_engine.PublicRoot(prefix, prefix.identity)
+ 
+     def proposal(self, prefix, call_id, outer):
+         q.require(type(outer) is bool and prefix.depth < self.horizon, 'Content proposal beyond fixed boundary')
+@@ -225,8 +229,8 @@
+         root, began, cpu = self._query(call_id, 'leaf')
+         self.counts['leaf_queries'] += 1
+         emission = torch.Generator(device='cpu').manual_seed(self._stream(call_id, 'emission', prefix.public_id))
+-        target_rng = torch.Generator(device='cpu').manual_seed(self._stream(call_id, 'posterior-target', prefix.public_id))
+-        emission_before, target_before = emission.get_state().clone(), target_rng.get_state().clone()
++        target_rng = random.Random(self._stream(call_id, 'posterior-target', prefix.public_id))
++        emission_before, target_before = emission.get_state().clone(), target_rng.getstate()
+         q.save_packet(root / 'START.pt', {'state': prefix.state.tensors(),
+             'emission_rng_before': emission_before, 'target_rng_before': target_before})
+         self.counts['emission_queries'] += 1
+@@ -237,7 +241,7 @@
+         q.require(q.array_identity(actual) == q.array_identity(particle['observation']), 'Canonical media readback changed')
+         self.counts['completed_media_files'] += 4
+         # Sampling/looking up the scoring target occurs after real generation.
+-        member_index = int(torch.randint(len(group.members), (1,), generator=target_rng).item())
++        member_index = target_rng.randrange(len(group.members))
+         self.counts['posterior_target_draws'] += 1
+         member = group.members[member_index]
+         q.require(catalog_interface.typed_bytes(member.target) == member.target_bytes, 'Frozen posterior target changed')
+@@ -250,7 +254,7 @@
+         self._check_prefix(prefix)
+         packet = q.save_packet(root / 'GENERATION.pt', {'raw_latents': particle['raw_latents'],
+             'text_probabilities': particle['text_probabilities'], 'whole_H_log_mass': None,
+-            'emission_rng_after': emission.get_state(), 'target_rng_after': target_rng.get_state()})
++            'emission_rng_after': emission.get_state(), 'target_rng_after': target_rng.getstate()})
+         self._finish(root, began, cpu, {'operation': 'leaf', 'prefix_identity': prefix.identity,
+             'public_id': prefix.public_id, 'posterior_member_position': member_index, 'case_index': member.case_index,
+             'posterior_per_case_denominator': len(group.members), 'target_typed_sha256': member.target_sha256,
