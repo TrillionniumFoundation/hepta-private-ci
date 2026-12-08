@@ -1,0 +1,56 @@
+{
+  "source_sha256": "6d73f5d789e23b94fe57185a651dc6dfdaea14f380fb4ff016f4f4ebae23b70b",
+  "command": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/structural_migration_v1_retry/source/qualification/hcsn_continuation_20261207/clock_sensitivity/structural_migration/worker.py",
+    "--capsule",
+    "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/structural_migration_v1_retry/results/merged/capsule",
+    "--anchor",
+    "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/structural_migration_v1_retry/results/split_continued/ANCHOR.json",
+    "--anchor-sha",
+    "53a072d037ae947d44adce4a239d298a3fc8bed32b9e520ed78a4ca2c124fae6",
+    "--events",
+    "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/cold_dynamics_v1_retry/prepared/EVENTS.npz",
+    "--output",
+    "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/structural_migration_coordinate_boundary_v1/worker"
+  ],
+  "returncode": 0,
+  "stdout": "{\"status\": \"REJECTED\", \"error_type\": \"ValueError\", \"reason\": \"qualification_identity_changed:coordinates\", \"completed_rows\": [], \"pid\": 2521025, \"ppid\": 2521022, \"state_steps\": 0, \"kernel_calls\": 0, \"kernel_attempts\": 0, \"kernel_seconds\": 0.0, \"opened_npz_paths\": [\"/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/structural_migration_v1_retry/results/merged/capsule/arrays.npz\", \"/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/structural_migration_v1_retry/results/merged/capsule/arrays.npz\"], \"seconds\": 0.011459472996648401, \"new_fits\": 0, \"new_populations\": 0, \"adoption_status\": \"HOLD\", \"old_unknown_recomputed\": false}\n",
+  "stderr": "",
+  "seconds": 0.07598940600291826,
+  "same_clock_component": "4f30d52c91e2eb8f0052679b1a827bdfbef4d90f0d51a4d7bbd1ae7b9beec70b",
+  "changed_components": [
+    "coordinates",
+    "normalizer",
+    "parameters",
+    "prior_metric",
+    "readout",
+    "state"
+  ],
+  "split_anchor_sha256": "53a072d037ae947d44adce4a239d298a3fc8bed32b9e520ed78a4ca2c124fae6",
+  "merged_anchor_sha256": "ace8e3e96f0467978d110fdc8b892fe1fb215b86b63deae8a8c420d2360b73a0",
+  "worker": {
+    "adoption_status": "HOLD",
+    "completed_rows": [],
+    "error_type": "ValueError",
+    "kernel_attempts": 0,
+    "kernel_calls": 0,
+    "kernel_seconds": 0.0,
+    "new_fits": 0,
+    "new_populations": 0,
+    "old_unknown_recomputed": false,
+    "opened_npz_paths": [
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/structural_migration_v1_retry/results/merged/capsule/arrays.npz",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/structural_migration_v1_retry/results/merged/capsule/arrays.npz"
+    ],
+    "pid": 2521025,
+    "ppid": 2521022,
+    "reason": "qualification_identity_changed:coordinates",
+    "seconds": 0.011459472996648401,
+    "state_steps": 0,
+    "status": "REJECTED"
+  },
+  "passed": true
+}
