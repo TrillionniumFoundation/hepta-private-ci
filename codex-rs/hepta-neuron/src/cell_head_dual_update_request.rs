@@ -49,6 +49,7 @@ impl CellHeadDualActionMaskV1 {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CellHeadDualUpdateRequestV1 {
     pub(crate) proposal_id: StableId,
+    pub(crate) objective_profile: String,
     pub(crate) scope: CellScopeV1,
     pub(crate) base_binding_digest: Digest32,
     pub(crate) source_frontier: Digest32,
@@ -61,6 +62,9 @@ pub struct CellHeadDualUpdateRequestV1 {
     pub(crate) budget: CellUpdateBudgetV1,
 }
 impl CellHeadDualUpdateRequestV1 {
+    pub fn objective_profile(&self) -> &str {
+        &self.objective_profile
+    }
     pub fn proposal_id(&self) -> &StableId {
         &self.proposal_id
     }
@@ -99,7 +103,12 @@ impl CellHeadDualUpdateRequestV1 {
     }
 }
 pub(crate) fn encode(r: &CellHeadDualUpdateRequestV1) -> Result<Vec<u8>, E> {
-    if r.scope.principal_digest.is_zero()
+    if ![
+        crate::CELL_HEAD_DUAL_ACTION_ONLY_RIDGE_PROFILE_V1,
+        crate::CELL_HEAD_GATED_MARGIN_PROGRAM_PROFILE_V1,
+    ]
+    .contains(&r.objective_profile.as_str())
+        || r.scope.principal_digest.is_zero()
         || [
             r.base_binding_digest,
             r.source_frontier,
@@ -121,7 +130,7 @@ pub(crate) fn encode(r: &CellHeadDualUpdateRequestV1) -> Result<Vec<u8>, E> {
     super::material::encode(
         &(
             "hepta.cell.dual-action-only.update-request.v1",
-            crate::CELL_HEAD_DUAL_ACTION_ONLY_RIDGE_PROFILE_V1,
+            &r.objective_profile,
             [
                 r.proposal_id.as_str(),
                 r.scope.agent_id.as_str(),
@@ -169,7 +178,11 @@ pub(crate) fn decode(bytes: &[u8]) -> Result<CellHeadDualUpdateRequestV1, E> {
     let (domain, objective, ids, hashes, numbers, shape): Wire =
         serde_json::from_slice(bytes).map_err(|_| E::InvalidInput)?;
     if domain != "hepta.cell.dual-action-only.update-request.v1"
-        || objective != crate::CELL_HEAD_DUAL_ACTION_ONLY_RIDGE_PROFILE_V1
+        || ![
+            crate::CELL_HEAD_DUAL_ACTION_ONLY_RIDGE_PROFILE_V1,
+            crate::CELL_HEAD_GATED_MARGIN_PROGRAM_PROFILE_V1,
+        ]
+        .contains(&objective.as_str())
     {
         return Err(E::InvalidInput);
     }
@@ -195,6 +208,7 @@ pub(crate) fn decode(bytes: &[u8]) -> Result<CellHeadDualUpdateRequestV1, E> {
     }
     let request = CellHeadDualUpdateRequestV1 {
         proposal_id: id(proposal)?,
+        objective_profile: objective,
         scope: CellScopeV1 {
             agent_id: id(agent)?,
             cell_id: id(cell)?,

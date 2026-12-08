@@ -29,6 +29,7 @@ pub(super) fn validate_inputs(
     let r = &inputs.request;
     request::encode(r)?;
     if r.proposal_id != owners.attempt_id
+        || r.objective_profile != m.objective
         || r.scope != facts.scope
         || r.dataset_bytes != bytes.len() as u64
         || r.dataset_digest != Digest32::of_bytes(bytes)
