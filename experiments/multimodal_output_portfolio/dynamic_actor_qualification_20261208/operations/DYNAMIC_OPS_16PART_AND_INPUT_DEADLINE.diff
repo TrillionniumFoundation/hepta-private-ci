@@ -1,0 +1,188 @@
+--- 26part-unused/dynamic_actor_kaggle_envelope_v1.py.in
++++ 16part-new/dynamic_actor_kaggle_envelope_v1.py.in
+@@ -26,7 +26,7 @@
+ 
+ 
+ CONFIG = __FINAL_SEALED_CONFIG__
+-PART_COUNT = 26
++PART_COUNT = 16
+ MAX_PART_BYTES = 8 * 1024**2
+ MAX_ARCHIVE_BYTES = 127 * 1024**2
+ MAX_EXPORT_BYTES = 128 * 1024**2
+@@ -259,7 +259,8 @@
+     began = time.monotonic()
+     require(CONFIG["status"] == "sealed_before_scientific_execution", "Unsealed operations cannot execute")
+     require(CONFIG["profile"] == "kaggle-qiqian" and CONFIG["provider"] == "kaggle"
+-            and CONFIG["account"] == "qiqian" and CONFIG["mode"] == "ancestor",
++            and CONFIG["account"] == "qiqian" and CONFIG["mode"] == "ancestor"
++            and CONFIG["archive_part_count"] == PART_COUNT,
+             "Different independently frozen resource route")
+     require(re.fullmatch(r"[A-Za-z0-9_-]{1,100}", CONFIG["execution_key"]) is not None,
+             "Explicit stable original execution key required")
+@@ -290,7 +291,14 @@
+                 "scientific_qualification_claimed": False, "ancestor": CONFIG["ancestor"],
+                 "mode": "ancestor", "all_same_account_collect_operations_must_be_serial": True}
+     child = None
++    previous_alarm_handler = signal.getsignal(signal.SIGALRM)
++    def input_deadline(_signum, _frame):
++        raise TimeoutError("Absolute 480-second input preparation deadline exhausted")
+     try:
++        signal.signal(signal.SIGALRM, input_deadline)
++        input_seconds = 480.0 - (time.monotonic() - began)
++        require(input_seconds > 0, "Input preparation deadline already exhausted")
++        signal.setitimer(signal.ITIMER_REAL, input_seconds)
+         free = {"raw_filesystem": shutil.disk_usage(root).free,
+                 "working_filesystem": shutil.disk_usage(working).free}
+         write_json(root / "RESOURCE_ADMISSION.json", {"free_disk_bytes": free,
+@@ -362,7 +370,7 @@
+         if CONFIG["mode"] == "ancestor":
+             argv += ["--ancestor", CONFIG["ancestor"], "--ancestor-root", str(ancestor_root)]
+         write_json(root / "ARGV.json", argv)
+-        remaining = min(480.0, 480.0 - (time.monotonic() - began))
++        remaining = 480.0 - (time.monotonic() - began)
+         require(remaining > 0, "Input preparation exhausted the bounded provider admission window")
+         environment = dict(os.environ)
+         environment.update(PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
+@@ -373,12 +381,15 @@
+         science_began = time.monotonic()
+         with (root / "SCIENCE_STDOUT.log").open("xb") as stdout, (root / "SCIENCE_STDERR.log").open("xb") as stderr:
+             try:
++                remaining = 480.0 - (time.monotonic() - began)
++                require(remaining > 0, "Input preparation exhausted the original absolute deadline")
++                signal.setitimer(signal.ITIMER_REAL, 0)
+                 child = subprocess.Popen(argv, cwd=root, env=environment, stdout=stdout, stderr=stderr, start_new_session=True)
+                 envelope["scientific_process_started"] = True
+                 write_json(root / "PROCESS_LAUNCHED.json", {"pid": child.pid, "argv_sha256": sha(root / "ARGV.json"),
+                            "process_start_is_not_scientific_completion": True})
+                 try:
+-                    envelope["scientific_returncode"] = child.wait(timeout=remaining)
++                    envelope["scientific_returncode"] = child.wait(timeout=max(0.0, 480.0 - (time.monotonic() - began)))
+                 except subprocess.TimeoutExpired:
+                     envelope["scientific_timeout"] = True
+                     stop_owned_child(child)
+@@ -392,9 +403,13 @@
+                         scientific_cpu_seconds=after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime,
+                         scientific_peak_rss_kib=after.ru_maxrss)
+     except BaseException as error:
++        signal.setitimer(signal.ITIMER_REAL, 0)
+         stop_owned_child(child)
+         envelope.update(envelope_exception_type=type(error).__name__, envelope_exception=str(error))
+         write_bytes(root / "ENVELOPE_FAILURE.txt", traceback.format_exc().encode())
++    finally:
++        signal.setitimer(signal.ITIMER_REAL, 0)
++        signal.signal(signal.SIGALRM, previous_alarm_handler)
+     envelope["scientific_exit_succeeded"] = (envelope["scientific_process_started"]
+         and envelope["scientific_returncode"] == 0 and not envelope["scientific_timeout"]
+         and "envelope_exception" not in envelope)
+--- 26part-unused/dynamic_actor_retention_common_v1.py
++++ 16part-new/dynamic_actor_retention_common_v1.py
+@@ -17,12 +17,12 @@
+ PLAN = "8f66b4e56c60f5958665e708494a06572fff2c4f25a21bdd4fd016abb6365c2a"
+ RUNNER = "ff124091126d7d2445f9867e4de0c225552246715f26eb521ebbb0b299ce53b7"
+ CONTRACT = "e159ef00600d24bec76ce3690c12b8e3805b6aefef8b5f3327547aea22ec75cc"
+-TEMPLATE = "93f60691bb50278d90e7a166a927868396550c39aa88e78057e78ace41aace88"
++TEMPLATE = "b8af6b86671fd689c4da545ebc73d145145aafada72b43d963a99259e6d26d58"
+ ENVIRONMENT = "7ac453e7d60281a7e9f9a085cff1c0be9e8ffcb0cc936ed4ed870830a0213e2d"
+-TRANSPORT = "8a64e05f98ba9338271f31edff5caf336465a41672286c2a33af2315fe377ad5"
++TRANSPORT = "712579923ddadb0e4bcb7ff08536943cf198f4ea2846437ba91b1989f4ca4a20"
+ LEDGER = "1fbd0773198a30741c617144ecbe08c3a9d2e2eebc7d077976212905595014a0"
+ EXPORT_BYTES, EXPORT_FILES, STORAGE_BYTES = 128 * 2**20, 32, 2 * 2**30
+-PART_NAMES = [f"PAIRED.part{i:02d}" for i in range(26)]
++PART_NAMES = [f"PAIRED.part{i:02d}" for i in range(16)]
+ DECLARED = {"PROVIDER_INTENT.json", "ARCHIVE_MANIFEST.json", "PAIRED_RESULT.json", *PART_NAMES}
+ ANCESTORS = ("hepta-17-32", "ordinary-17-32", "hepta-29-32", "ordinary-29-32")
+ 
+@@ -81,6 +81,7 @@
+             and config["study_archive_members"] == 20 and config["study_archive_root"] == "dynamic-actor-qualification-v1"
+             and config["execution_plan_sha256"] == PLAN and config["runner_sha256"] == RUNNER
+             and config["contract_sha256"] == CONTRACT and config["operational_template_sha256"] == TEMPLATE
++            and config["archive_part_count"] == len(PART_NAMES)
+             and config["task_storage_budget_bytes"] == STORAGE_BYTES and config["minimum_free_disk_bytes"] == 8 * 2**30,
+             "Original CONFIG differs from the separately sealed actor qualification")
+     require(config["ancestor"] in ANCESTORS, "Different original ancestor")
+--- 26part-unused/retain_dynamic_actor_kaggle_v1.py
++++ 16part-new/retain_dynamic_actor_kaggle_v1.py
+@@ -11,19 +11,19 @@
+ 
+ 
+ SCHEMA = "hepta.dynamic-actor.original-kaggle-retention.v1"
+-COMMON_SHA = "c0824003c78289a626e2025fdae81146a29f8de8e272be5f3e0e208ea331c50a"
++COMMON_SHA = "f00e734bf5c0dfb161fb757525a07844da98d2c74549c67b8c0aeaf5648cfe80"
+ 
+ 
+ def reconstruct(artifacts, destination, manifest, stored_bytes, t):
+     t.require(manifest["schema"] == "hepta.dynamic-actor.complete-archive-parts.v1"
+         and manifest["local_archive_within_reserved_envelope"] is True
+         and [row["name"] for row in manifest["parts"]] == common.PART_NAMES,
+-        "Complete original 26-part archive required; an over-budget subset cannot qualify")
++        "Complete original 16-part archive required; an over-budget subset cannot qualify")
+     archive_path = destination / "COMPLETE_ORIGINAL.tar.gz"; offset = 0
+     with archive_path.open("xb") as target:
+         for i, row in enumerate(manifest["parts"]):
+-            source = t.regular(artifacts, row["name"]); end = manifest["archive_bytes"] * (i + 1) // 26
+-            t.require(row["offset"] == offset == manifest["archive_bytes"] * i // 26
++            source = t.regular(artifacts, row["name"]); end = manifest["archive_bytes"] * (i + 1) // len(common.PART_NAMES)
++            t.require(row["offset"] == offset == manifest["archive_bytes"] * i // len(common.PART_NAMES)
+                 and source.stat().st_size == row["bytes"] == end - offset
+                 and 0 < row["bytes"] <= 8 * 2**20 and t.sha(source) == row["sha256"], "Original part coverage/hash differs")
+             with source.open("rb") as incoming:
+@@ -101,7 +101,7 @@
+ def retain(args):
+     common.require(common.sha(common.__file__) == COMMON_SHA, "Reviewed pure-file common module changed")
+     destination = Path(args.destination).resolve(); destination.mkdir(parents=True, exist_ok=False)
+-    t = common.load_module(args.transport_primitives, common.TRANSPORT, "pinned_actor_prior_transport")
++    t = common.load_module(args.transport_primitives, common.TRANSPORT, "pinned_actor_transport16")
+     t.sync_dir(destination.parent); t.sync_dir(destination)
+     complete_retained = False; copied = []; metadata = []; stage = "original_receipts"
+     try:
+--- 26part-unused/collect_dynamic_actor_original_profile_v1.py
++++ 16part-new/collect_dynamic_actor_original_profile_v1.py
+@@ -14,8 +14,8 @@
+ 
+ 
+ SCHEMA = "hepta.dynamic-actor.original-four-task-ledger-admission.v1"
+-COMMON_SHA = "c0824003c78289a626e2025fdae81146a29f8de8e272be5f3e0e208ea331c50a"
+-RETAINER_SHA = "dfaa3592e1bb15f5d4147bbefd182c79da2a2ad2249fea3fb31ddd1c1b025ace"
++COMMON_SHA = "f00e734bf5c0dfb161fb757525a07844da98d2c74549c67b8c0aeaf5648cfe80"
++RETAINER_SHA = "a24cd456ec2580d36b7e218d395e5842291ac8cedcff66fef4a13a51542c38b8"
+ 
+ 
+ def verify_retention(root, verified_sha, official, binding, config, retainer, transport):
+@@ -73,7 +73,7 @@
+ 
+ def collect(args):
+     common.require(common.sha(common.__file__) == COMMON_SHA, "Reviewed common source changed")
+-    transport = common.load_module(args.transport_primitives, common.TRANSPORT, "actor_old_transport_primitives")
++    transport = common.load_module(args.transport_primitives, common.TRANSPORT, "actor_transport16_primitives")
+     ledger = common.load_module(args.ledger_primitives, common.LEDGER, "actor_old_original_ledger_primitives")
+     retainer = common.load_module(args.retainer, RETAINER_SHA, "actor_original_retainer")
+     operations_path = Path(args.operations).resolve()
+--- 26part-unused/build_dynamic_actor_operations_v1.py
++++ 16part-new/build_dynamic_actor_operations_v1.py
+@@ -50,6 +50,7 @@
+             "source_manifest_path": "source/DYNAMIC_ACTOR_SOURCE_MANIFEST_V1.json", "source_manifest_sha256": common.SOURCE,
+             "runner_path": "source/run_dynamic_actor_qualification_v1.py", "runner_sha256": common.RUNNER,
+             "contract_sha256": common.CONTRACT, "operational_template_sha256": common.TEMPLATE,
++            "archive_part_count": len(common.PART_NAMES),
+             "execution_plan_path": "EXECUTION_PLAN.json", "execution_plan_sha256": common.PLAN,
+             "study_archive_url": URL, "study_archive_sha256": common.STUDY,
+             "study_archive_bytes": 50995, "study_archive_members": 20, "study_archive_root": "dynamic-actor-qualification-v1",
+@@ -84,13 +85,16 @@
+         "controller_root": CONTROLLER_ROOT, "tasks": rows, "maximum_compute_jobs_across_studies": 2,
+         "submit_operations_serial": True, "all_same_account_collect_artifacts_fetch_operations_serial": True,
+         "provider_task_seconds": 600, "scientific_child_seconds": 480, "retention_reserve_seconds": 120,
++        "input_preparation_absolute_deadline_seconds": 480, "input_phase_owned_SIGALRM": True,
++        "complete_archive_part_count": len(common.PART_NAMES), "archive_part_max_bytes": 8 * 2**20,
+         "complete_export_max_bytes": common.EXPORT_BYTES, "complete_export_max_files": common.EXPORT_FILES,
+         "task_storage_max_bytes": common.STORAGE_BYTES, "private_kernel_source_or_dataset_mount_used": False,
+         "unknown_failed_task_replacement_allowed": False, "scientific_calls": 0, "provider_calls": 0,
+         "ops_sources": {name: common.sha(ROOT / "cloud_evidence" / name) for name in
+             ("dynamic_actor_kaggle_envelope_v1.py.in", "dynamic_actor_retention_common_v1.py",
+-             "retain_dynamic_actor_kaggle_v1.py", "collect_dynamic_actor_original_profile_v1.py")},
+-        "fixed_generic_dependencies": {"retain_paired_global_kaggle_v2.py": common.TRANSPORT,
++             "retain_dynamic_actor_kaggle_v1.py", "collect_dynamic_actor_original_profile_v1.py",
++             "dynamic_actor_transport_primitives_v1.py")},
++        "fixed_generic_dependencies": {"dynamic_actor_transport_primitives_v1.py": common.TRANSPORT,
+                                        "collect_paired_global_original_profile_v1.py": common.LEDGER}}
+     write(DESTINATION / "OPERATIONS.json", operations)
+     print(json.dumps({"directory": str(DESTINATION), "operations_sha256": common.sha(DESTINATION / "OPERATIONS.json"),
