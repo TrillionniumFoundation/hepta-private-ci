@@ -1,0 +1,1223 @@
+{
+  "schema": "hepta.research.portfolio_clock_reference.v1",
+  "scope": "mathematical_mapping_and_numerical_reference_only",
+  "neural_network_calls": 0,
+  "media_encoder_calls": 0,
+  "training_steps": 0,
+  "seed": 20261208017,
+  "python_version": "3.12.16",
+  "numpy_version": "2.3.5",
+  "scipy_version": "1.17.0",
+  "script_sha256": "e8b6a9c0c8eb3cc42c91a0011d88156d8a3705742356e0b67f6cc64b0f8ca393",
+  "time_change": {
+    "status": "passed",
+    "horizon": 1.0,
+    "eta": 1.0,
+    "drifts": [
+      1.4,
+      1.1
+    ],
+    "internal_variance_rates": [
+      1.0,
+      1.0
+    ],
+    "correct_model": "dZ_m=a_m*mu_m*dt+sqrt(a_m)*sigma_m*dW_m",
+    "misapplied_model": "dZ_m=a_m*mu_m*dt+a_m*sigma_m*dW_m",
+    "marginal_hamiltonians": [
+      0.8999999999999999,
+      0.6000000000000001
+    ],
+    "dense_grid_optimum_correct_model": [
+      1.0,
+      0.0
+    ],
+    "dense_grid_optimum_misapplied_model": [
+      0.65,
+      0.35
+    ],
+    "exact_utility_loss_of_misapplied_allocation": 0.10499999999999998,
+    "incorrectly_predicted_ce_at_misapplied_allocation": 1.0225,
+    "grid_points": 10001,
+    "monte_carlo_samples": 262144,
+    "comparisons": [
+      {
+        "policy": "correct_time_allocation",
+        "allocation": [
+          1.0,
+          0.0
+        ],
+        "exact_ce_under_time_change": 0.8999999999999999,
+        "exact_variance_under_time_change": 1.0,
+        "monte_carlo": {
+          "estimate": 0.8953350442053032,
+          "asymptotic_mc_standard_error": 0.0025341784465556755,
+          "sample_mean": 1.3949326297853548,
+          "sample_variance": 1.000899439672887
+        }
+      },
+      {
+        "policy": "allocation_from_wrong_noise_model",
+        "allocation": [
+          0.65,
+          0.35
+        ],
+        "exact_ce_under_time_change": 0.7949999999999999,
+        "exact_variance_under_time_change": 1.0,
+        "monte_carlo": {
+          "estimate": 0.789984573111183,
+          "asymptotic_mc_standard_error": 0.0025728960318542266,
+          "sample_mean": 1.2901679095810905,
+          "sample_variance": 1.0013384011130226
+        }
+      }
+    ]
+  },
+  "shared_physical_noise_clock": {
+    "status": "passed",
+    "model": "shared physical Brownian factor with opposite exposures plus idiosyncratic noise",
+    "common_factor_variance_fraction": 0.8,
+    "unscaled_branch_correlation": -0.8,
+    "independent_variance_fraction": 0.19999999999999996,
+    "optimum_allocation": [
+      0.6755617207941957,
+      0.32443827920580426
+    ],
+    "exact_joint_covariance_at_optimum": [
+      [
+        0.6755617207941957,
+        -0.37453167102761786
+      ],
+      [
+        -0.37453167102761786,
+        0.32443827920580426
+      ]
+    ],
+    "covariance_minimum_eigenvalue": 0.08636260999402032,
+    "exact_aggregate_variance": 0.2509366579447643,
+    "exact_ce": 1.1772001872658766,
+    "best_boundary_ce": 0.8999999999999999,
+    "exact_interior_advantage": 0.2772001872658767,
+    "dense_grid_best_a1": 0.6756,
+    "dense_grid_best_ce": 1.1772001858378265,
+    "monte_carlo": {
+      "estimate": 1.1774064632082275,
+      "asymptotic_mc_standard_error": 0.0010473353276905517,
+      "sample_mean": 1.3033897724389778,
+      "sample_variance": 0.25158833870487385
+    },
+    "interpretation": "Interior optimality depends on the specified joint covariance; this is not an empirical claim of negative correlation between real modalities."
+  },
+  "preference_output_cross_noise": {
+    "status": "passed",
+    "model": "dP=dW; dZ=-(a/2)dt-sqrt(a)dW",
+    "terminal_value": "P_T+Z_T",
+    "horizon": 1.0,
+    "eta": 1.0,
+    "exact_ce_formula": "-0.5+sqrt(a)-a",
+    "optimum_allocation": 0.25,
+    "exact_ce": -0.25,
+    "endpoint_ce": [
+      -0.5,
+      -0.5
+    ],
+    "interior_advantage": 0.25,
+    "full_state_covariance_at_optimum": [
+      [
+        1.0,
+        -0.5
+      ],
+      [
+        -0.5,
+        0.25
+      ]
+    ],
+    "cross_covariance_formula": "-sqrt(a)",
+    "grid_points": 10001,
+    "monte_carlo": {
+      "estimate": -0.2500586608249278,
+      "asymptotic_mc_standard_error": 0.0010426328935627355,
+      "sample_mean": -0.12489836883775647,
+      "sample_variance": 0.25018574032837465
+    },
+    "interpretation": "Full-state affine covariance is needed; independence among output channels alone does not exclude preference-output cross terms."
+  },
+  "quadratic_portfolio": {
+    "status": "passed",
+    "model": "dR=a' mu dt + a' sigma dW",
+    "risk_aversion": 1.3,
+    "additional_control_cost_curvature": 0.2,
+    "reward_gradient": [
+      1.35,
+      1.05,
+      0.9
+    ],
+    "costs": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "cost_cap": 1.6,
+    "shared_loadings": [
+      1.0,
+      0.65,
+      -0.2
+    ],
+    "idiosyncratic_variances": [
+      0.2,
+      0.35,
+      0.3
+    ],
+    "true_covariance": [
+      [
+        1.2,
+        0.65,
+        -0.2
+      ],
+      [
+        0.65,
+        0.7725,
+        -0.13
+      ],
+      [
+        -0.2,
+        -0.13,
+        0.33999999999999997
+      ]
+    ],
+    "quadratic_matrix": [
+      [
+        1.76,
+        0.8450000000000001,
+        -0.26
+      ],
+      [
+        0.8450000000000001,
+        1.20425,
+        -0.169
+      ],
+      [
+        -0.26,
+        -0.169,
+        0.6419999999999999
+      ]
+    ],
+    "active_set_result": {
+      "allocation": [
+        0.6320884962509125,
+        0.06668810129722794,
+        0.20863382528865793
+      ],
+      "objective": 0.7438902859921366,
+      "active_constraints": [
+        4
+      ],
+      "multipliers": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.23541759557728764
+      ],
+      "max_primal_violation": 0.0,
+      "stationarity_residual": 1.1102230246251565e-16,
+      "complementarity_residual": 0.0,
+      "feasible_kkt_candidates": 1,
+      "q_min_eigenvalue": 0.5749325322385896
+    },
+    "independent_scipy_result": {
+      "status": "passed",
+      "method": "SLSQP",
+      "iterations": 8,
+      "objective": 0.7438902859921357,
+      "allocation": [
+        0.632088516761637,
+        0.06668808240382224,
+        0.20863382960767882
+      ],
+      "absolute_objective_difference": 8.881784197001252e-16,
+      "maximum_allocation_difference": 2.0510724563216343e-08
+    },
+    "dense_grid": {
+      "divisions": 180,
+      "feasible_points": 444739,
+      "objective": 0.7438725578703703,
+      "allocation": [
+        0.6333333333333333,
+        0.06111111111111111,
+        0.2111111111111111
+      ]
+    },
+    "active_set_minus_grid_objective": 1.7728121766258376e-05,
+    "diagonal_covariance_allocation": [
+      0.5306299860963001,
+      0.4040550208555499,
+      0.06531499304815004
+    ],
+    "diagonal_allocation_evaluated_under_true_covariance": 0.6842391638371379,
+    "exact_regret_from_ignoring_covariance": 0.05965112215499868,
+    "monte_carlo_samples": 262144,
+    "observed_covariance": [
+      [
+        1.205441399151599,
+        0.651651898864268,
+        -0.20024665443984668
+      ],
+      [
+        0.651651898864268,
+        0.7717560180235001,
+        -0.12956402352083624
+      ],
+      [
+        -0.20024665443984668,
+        -0.12956402352083624,
+        0.3401359685507103
+      ]
+    ],
+    "maximum_covariance_entry_error": 0.0054413991515991356,
+    "exact_aggregate_variance": 0.4961092442588951,
+    "observed_aggregate_variance": 0.49837222908338186,
+    "independent_validation_case_count": 27,
+    "other_cases": [
+      {
+        "active_constraints": [
+          1,
+          2,
+          3
+        ],
+        "objective": 1.3199999999999998,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 2,
+          "objective": 1.3200000000000003,
+          "allocation": [
+            1.0000000000000004,
+            0.0,
+            0.0
+          ],
+          "absolute_objective_difference": 4.440892098500626e-16,
+          "maximum_allocation_difference": 5.551115123125783e-16
+        }
+      },
+      {
+        "active_constraints": [
+          0,
+          1,
+          4
+        ],
+        "objective": 0.5257243750000001,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 2,
+          "objective": 0.5257243750000014,
+          "allocation": [
+            4.718447854656915e-16,
+            2.0816681711721685e-16,
+            0.27500000000000063
+          ],
+          "absolute_objective_difference": 1.2212453270876722e-15,
+          "maximum_allocation_difference": 5.551115123125783e-16
+        }
+      },
+      {
+        "active_constraints": [
+          0,
+          1,
+          2
+        ],
+        "objective": 0.0,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 2,
+          "objective": -1.3877787807814457e-17,
+          "allocation": [
+            0.0,
+            2.7755575615628914e-17,
+            1.3877787807814457e-17
+          ],
+          "absolute_objective_difference": 1.3877787807814457e-17,
+          "maximum_allocation_difference": 2.7755575615628914e-17
+        }
+      },
+      {
+        "active_constraints": [
+          1,
+          3,
+          4
+        ],
+        "objective": 1.782887691561288,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 3,
+          "objective": 1.7828876915613139,
+          "allocation": [
+            0.34046201065505544,
+            2.2183706339653913e-15,
+            0.6595379893449583
+          ],
+          "absolute_objective_difference": 2.5979218776228663e-14,
+          "maximum_allocation_difference": 9.547918011776346e-15
+        }
+      },
+      {
+        "active_constraints": [
+          3
+        ],
+        "objective": 1.0133492263518005,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 5,
+          "objective": 1.0133492263517865,
+          "allocation": [
+            0.29084778533039407,
+            0.5092573736315578,
+            0.19989484103803332
+          ],
+          "absolute_objective_difference": 1.3988810110276972e-14,
+          "maximum_allocation_difference": 7.216449660063518e-15
+        }
+      },
+      {
+        "active_constraints": [
+          1,
+          2,
+          4
+        ],
+        "objective": 0.6286807431314193,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 2,
+          "objective": 0.6286807431314192,
+          "allocation": [
+            0.42632554552967317,
+            0.0,
+            0.0
+          ],
+          "absolute_objective_difference": 1.1102230246251565e-16,
+          "maximum_allocation_difference": 6.69323358456982e-17
+        }
+      },
+      {
+        "active_constraints": [
+          0,
+          3
+        ],
+        "objective": 0.43907498193041156,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 6,
+          "objective": 0.43907498193041156,
+          "allocation": [
+            0.0,
+            0.46444819287478495,
+            0.5355518071252151
+          ],
+          "absolute_objective_difference": 0.0,
+          "maximum_allocation_difference": 1.1150942489130504e-16
+        }
+      },
+      {
+        "active_constraints": [
+          1,
+          4
+        ],
+        "objective": 0.4935038756421999,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 5,
+          "objective": 0.4935038756421999,
+          "allocation": [
+            0.5530549962594071,
+            1.5373817779598446e-17,
+            0.28218723859181444
+          ],
+          "absolute_objective_difference": 0.0,
+          "maximum_allocation_difference": 5.551115123125783e-17
+        }
+      },
+      {
+        "active_constraints": [
+          1,
+          3
+        ],
+        "objective": 1.4814919031683373,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 4,
+          "objective": 1.4814919031683533,
+          "allocation": [
+            0.11309475911374242,
+            1.8468337646420826e-15,
+            0.8869052408862702
+          ],
+          "absolute_objective_difference": 1.5987211554602254e-14,
+          "maximum_allocation_difference": 7.771561172376096e-15
+        }
+      },
+      {
+        "active_constraints": [
+          1,
+          4
+        ],
+        "objective": 0.24754677484250107,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 4,
+          "objective": 0.24754677484252005,
+          "allocation": [
+            0.11703589940165121,
+            0.0,
+            0.02537065760897823
+          ],
+          "absolute_objective_difference": 1.8984813721090177e-14,
+          "maximum_allocation_difference": 9.228728892196614e-15
+        }
+      },
+      {
+        "active_constraints": [
+          2,
+          3,
+          4
+        ],
+        "objective": 1.153165467820419,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 2,
+          "objective": 1.1531654678204186,
+          "allocation": [
+            0.5586344280402388,
+            0.4413655719597611,
+            1.3877787807814457e-16
+          ],
+          "absolute_objective_difference": 4.440892098500626e-16,
+          "maximum_allocation_difference": 4.996003610813204e-16
+        }
+      },
+      {
+        "active_constraints": [
+          0,
+          4
+        ],
+        "objective": 0.8470519096312705,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 5,
+          "objective": 0.8470519096312705,
+          "allocation": [
+            0.0,
+            0.36620705067771175,
+            0.30597331374098785
+          ],
+          "absolute_objective_difference": 0.0,
+          "maximum_allocation_difference": 3.0096624770889325e-16
+        }
+      },
+      {
+        "active_constraints": [
+          0,
+          1,
+          4
+        ],
+        "objective": 0.14816494077086942,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 2,
+          "objective": 0.1481649407708695,
+          "allocation": [
+            0.0,
+            2.1163626406917047e-16,
+            0.14451314527212689
+          ],
+          "absolute_objective_difference": 8.326672684688674e-17,
+          "maximum_allocation_difference": 2.1187824301974665e-16
+        }
+      },
+      {
+        "active_constraints": [
+          0,
+          1
+        ],
+        "objective": 0.38185009367337497,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 4,
+          "objective": 0.38185009367337497,
+          "allocation": [
+            0.0,
+            0.0,
+            0.6375717333847528
+          ],
+          "absolute_objective_difference": 0.0,
+          "maximum_allocation_difference": 3.3306690738754696e-16
+        }
+      },
+      {
+        "active_constraints": [
+          0,
+          3
+        ],
+        "objective": 1.672509286236325,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 4,
+          "objective": 1.6725092862363071,
+          "allocation": [
+            0.0,
+            0.9875131529594131,
+            0.012486847040574577
+          ],
+          "absolute_objective_difference": 1.7985612998927536e-14,
+          "maximum_allocation_difference": 1.176836406102666e-14
+        }
+      },
+      {
+        "active_constraints": [
+          0,
+          1
+        ],
+        "objective": 0.012785286108240338,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 5,
+          "objective": 0.012785286108240333,
+          "allocation": [
+            3.4190782607417256e-17,
+            1.7400983008406572e-17,
+            0.07280029143167446
+          ],
+          "absolute_objective_difference": 5.204170427930421e-18,
+          "maximum_allocation_difference": 3.603520601673909e-17
+        }
+      },
+      {
+        "active_constraints": [
+          0,
+          4
+        ],
+        "objective": 0.8167674564051246,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 4,
+          "objective": 0.8167674564051195,
+          "allocation": [
+            3.2411751044274225e-16,
+            0.49888179773969876,
+            0.026878046058914293
+          ],
+          "absolute_objective_difference": 5.10702591327572e-15,
+          "maximum_allocation_difference": 2.6645352591003757e-15
+        }
+      },
+      {
+        "active_constraints": [
+          0,
+          4
+        ],
+        "objective": 0.6920875017522643,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 5,
+          "objective": 0.6920875017522643,
+          "allocation": [
+            8.209307272792761e-17,
+            0.4225274474010565,
+            0.44424313409899957
+          ],
+          "absolute_objective_difference": 0.0,
+          "maximum_allocation_difference": 9.010957126204105e-17
+        }
+      },
+      {
+        "active_constraints": [
+          1,
+          4
+        ],
+        "objective": 0.533152050933533,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 4,
+          "objective": 0.533152050933533,
+          "allocation": [
+            0.11802025256050139,
+            6.05912954413475e-17,
+            0.3195518695531801
+          ],
+          "absolute_objective_difference": 0.0,
+          "maximum_allocation_difference": 5.551115123125783e-17
+        }
+      },
+      {
+        "active_constraints": [
+          0,
+          2,
+          4
+        ],
+        "objective": 0.2099048455821086,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 2,
+          "objective": 0.2099048455821117,
+          "allocation": [
+            9.783840404509192e-16,
+            0.13986925196465125,
+            0.0
+          ],
+          "absolute_objective_difference": 3.1086244689504383e-15,
+          "maximum_allocation_difference": 1.4710455076283324e-15
+        }
+      },
+      {
+        "active_constraints": [
+          1,
+          4
+        ],
+        "objective": 0.4769194449036707,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 4,
+          "objective": 0.4769194449036763,
+          "allocation": [
+            0.3360263348167495,
+            0.0,
+            0.14116186234838232
+          ],
+          "absolute_objective_difference": 5.6066262743570405e-15,
+          "maximum_allocation_difference": 4.440892098500626e-15
+        }
+      },
+      {
+        "active_constraints": [
+          0
+        ],
+        "objective": 0.15566011248081096,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 5,
+          "objective": 0.15566011248069547,
+          "allocation": [
+            0.0,
+            0.31429855807312523,
+            0.3239732505776628
+          ],
+          "absolute_objective_difference": 1.154909501366319e-13,
+          "maximum_allocation_difference": 1.642635825138683e-07
+        }
+      },
+      {
+        "active_constraints": [
+          2,
+          4
+        ],
+        "objective": 0.5161396482816952,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 7,
+          "objective": 0.5161396482816931,
+          "allocation": [
+            0.053656106355802625,
+            0.7365385665318198,
+            0.0
+          ],
+          "absolute_objective_difference": 2.1094237467877974e-15,
+          "maximum_allocation_difference": 1.4432899320127035e-15
+        }
+      },
+      {
+        "active_constraints": [
+          2
+        ],
+        "objective": 0.1469654987100417,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 5,
+          "objective": 0.14696549871004166,
+          "allocation": [
+            0.24037333459449817,
+            0.1705695647774791,
+            0.0
+          ],
+          "absolute_objective_difference": 2.7755575615628914e-17,
+          "maximum_allocation_difference": 2.7755575615628914e-17
+        }
+      },
+      {
+        "active_constraints": [
+          2,
+          4
+        ],
+        "objective": 0.9742592896176037,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 4,
+          "objective": 0.9742592896176039,
+          "allocation": [
+            0.21140463316817754,
+            0.36902619036820083,
+            0.0
+          ],
+          "absolute_objective_difference": 2.220446049250313e-16,
+          "maximum_allocation_difference": 6.661338147750939e-16
+        }
+      },
+      {
+        "active_constraints": [
+          1,
+          2,
+          4
+        ],
+        "objective": 0.5005117116377173,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 2,
+          "objective": 0.5005117116377166,
+          "allocation": [
+            0.45817388664918846,
+            1.3877787807814457e-16,
+            2.498001805406602e-16
+          ],
+          "absolute_objective_difference": 7.771561172376096e-16,
+          "maximum_allocation_difference": 6.661338147750939e-16
+        }
+      },
+      {
+        "active_constraints": [
+          4
+        ],
+        "objective": 0.5692369380786718,
+        "comparison": {
+          "status": "passed",
+          "method": "SLSQP",
+          "iterations": 6,
+          "objective": 0.5692369380786716,
+          "allocation": [
+            0.4537035968645178,
+            0.3540261571337472,
+            0.1398487011950645
+          ],
+          "absolute_objective_difference": 2.220446049250313e-16,
+          "maximum_allocation_difference": 3.885780586188048e-16
+        }
+      }
+    ]
+  },
+  "pathwise_budget": {
+    "status": "passed",
+    "initial_budget": 8,
+    "initial_time": 6,
+    "required_modalities": [
+      "text",
+      "image"
+    ],
+    "stop_delivery_cost": 1,
+    "stop_delivery_duration": 1,
+    "enumerated_terminal_paths": 9,
+    "enumerated_probability_mass": {
+      "numerator": 1,
+      "denominator": 1,
+      "float": 1.0
+    },
+    "pathwise_resource_violations": 0,
+    "maximum_actual_cost": 8,
+    "maximum_actual_duration": 6,
+    "minimum_remaining_budget": 0,
+    "minimum_remaining_time": 0,
+    "all_paths_deliver_both_and_charge_stop_once": true,
+    "expected_cost_only_counterexample": {
+      "budget": 6,
+      "time_limit": 5,
+      "expected_cost": {
+        "numerator": 5,
+        "denominator": 1,
+        "float": 5.0
+      },
+      "expected_duration": {
+        "numerator": 15,
+        "denominator": 4,
+        "float": 3.75
+      },
+      "passes_expected_admission": true,
+      "exact_pathwise_violation_probability": {
+        "numerator": 1,
+        "denominator": 10,
+        "float": 0.1
+      }
+    },
+    "joint_noise": {
+      "p_heavy_text": {
+        "numerator": 1,
+        "denominator": 4,
+        "float": 0.25
+      },
+      "p_heavy_image": {
+        "numerator": 1,
+        "denominator": 4,
+        "float": 0.25
+      },
+      "true_p_heavy_both": {
+        "numerator": 1,
+        "denominator": 10,
+        "float": 0.1
+      },
+      "incorrect_independent_p_heavy_both": {
+        "numerator": 1,
+        "denominator": 16,
+        "float": 0.0625
+      },
+      "heavy_indicator_covariance": {
+        "numerator": 3,
+        "denominator": 80,
+        "float": 0.0375
+      }
+    },
+    "paths": [
+      {
+        "environment": "normal_both",
+        "probability": {
+          "numerator": 27,
+          "denominator": 125,
+          "float": 0.216
+        },
+        "cost": 6,
+        "duration": 5,
+        "remaining_budget": 2,
+        "remaining_time": 1,
+        "trace": [
+          {
+            "action": "image",
+            "actual_cost": 2,
+            "actual_duration": 1
+          },
+          {
+            "action": "text",
+            "actual_cost": 1,
+            "actual_duration": 1
+          },
+          {
+            "action": "refine",
+            "actual_cost": 1,
+            "actual_duration": 1
+          },
+          {
+            "action": "refine",
+            "actual_cost": 1,
+            "actual_duration": 1
+          },
+          {
+            "action": "stop_and_deliver",
+            "actual_cost": 1,
+            "actual_duration": 1
+          }
+        ]
+      },
+      {
+        "environment": "normal_both",
+        "probability": {
+          "numerator": 18,
+          "denominator": 125,
+          "float": 0.144
+        },
+        "cost": 7,
+        "duration": 5,
+        "remaining_budget": 1,
+        "remaining_time": 1,
+        "trace": [
+          {
+            "action": "image",
+            "actual_cost": 2,
+            "actual_duration": 1
+          },
+          {
+            "action": "text",
+            "actual_cost": 1,
+            "actual_duration": 1
+          },
+          {
+            "action": "refine",
+            "actual_cost": 1,
+            "actual_duration": 1
+          },
+          {
+            "action": "refine",
+            "actual_cost": 2,
+            "actual_duration": 1
+          },
+          {
+            "action": "stop_and_deliver",
+            "actual_cost": 1,
+            "actual_duration": 1
+          }
+        ]
+      },
+      {
+        "environment": "normal_both",
+        "probability": {
+          "numerator": 18,
+          "denominator": 125,
+          "float": 0.144
+        },
+        "cost": 7,
+        "duration": 5,
+        "remaining_budget": 1,
+        "remaining_time": 1,
+        "trace": [
+          {
+            "action": "image",
+            "actual_cost": 2,
+            "actual_duration": 1
+          },
+          {
+            "action": "text",
+            "actual_cost": 1,
+            "actual_duration": 1
+          },
+          {
+            "action": "refine",
+            "actual_cost": 2,
+            "actual_duration": 1
+          },
+          {
+            "action": "refine",
+            "actual_cost": 1,
+            "actual_duration": 1
+          },
+          {
+            "action": "stop_and_deliver",
+            "actual_cost": 1,
+            "actual_duration": 1
+          }
+        ]
+      },
+      {
+        "environment": "normal_both",
+        "probability": {
+          "numerator": 12,
+          "denominator": 125,
+          "float": 0.096
+        },
+        "cost": 8,
+        "duration": 5,
+        "remaining_budget": 0,
+        "remaining_time": 1,
+        "trace": [
+          {
+            "action": "image",
+            "actual_cost": 2,
+            "actual_duration": 1
+          },
+          {
+            "action": "text",
+            "actual_cost": 1,
+            "actual_duration": 1
+          },
+          {
+            "action": "refine",
+            "actual_cost": 2,
+            "actual_duration": 1
+          },
+          {
+            "action": "refine",
+            "actual_cost": 2,
+            "actual_duration": 1
+          },
+          {
+            "action": "stop_and_deliver",
+            "actual_cost": 1,
+            "actual_duration": 1
+          }
+        ]
+      },
+      {
+        "environment": "heavy_text",
+        "probability": {
+          "numerator": 9,
+          "denominator": 100,
+          "float": 0.09
+        },
+        "cost": 7,
+        "duration": 5,
+        "remaining_budget": 1,
+        "remaining_time": 1,
+        "trace": [
+          {
+            "action": "image",
+            "actual_cost": 2,
+            "actual_duration": 1
+          },
+          {
+            "action": "text",
+            "actual_cost": 3,
+            "actual_duration": 2
+          },
+          {
+            "action": "refine",
+            "actual_cost": 1,
+            "actual_duration": 1
+          },
+          {
+            "action": "stop_and_deliver",
+            "actual_cost": 1,
+            "actual_duration": 1
+          }
+        ]
+      },
+      {
+        "environment": "heavy_text",
+        "probability": {
+          "numerator": 3,
+          "denominator": 50,
+          "float": 0.06
+        },
+        "cost": 8,
+        "duration": 5,
+        "remaining_budget": 0,
+        "remaining_time": 1,
+        "trace": [
+          {
+            "action": "image",
+            "actual_cost": 2,
+            "actual_duration": 1
+          },
+          {
+            "action": "text",
+            "actual_cost": 3,
+            "actual_duration": 2
+          },
+          {
+            "action": "refine",
+            "actual_cost": 2,
+            "actual_duration": 1
+          },
+          {
+            "action": "stop_and_deliver",
+            "actual_cost": 1,
+            "actual_duration": 1
+          }
+        ]
+      },
+      {
+        "environment": "heavy_image",
+        "probability": {
+          "numerator": 9,
+          "denominator": 100,
+          "float": 0.09
+        },
+        "cost": 7,
+        "duration": 6,
+        "remaining_budget": 1,
+        "remaining_time": 0,
+        "trace": [
+          {
+            "action": "image",
+            "actual_cost": 4,
+            "actual_duration": 3
+          },
+          {
+            "action": "text",
+            "actual_cost": 1,
+            "actual_duration": 1
+          },
+          {
+            "action": "refine",
+            "actual_cost": 1,
+            "actual_duration": 1
+          },
+          {
+            "action": "stop_and_deliver",
+            "actual_cost": 1,
+            "actual_duration": 1
+          }
+        ]
+      },
+      {
+        "environment": "heavy_image",
+        "probability": {
+          "numerator": 3,
+          "denominator": 50,
+          "float": 0.06
+        },
+        "cost": 8,
+        "duration": 6,
+        "remaining_budget": 0,
+        "remaining_time": 0,
+        "trace": [
+          {
+            "action": "image",
+            "actual_cost": 4,
+            "actual_duration": 3
+          },
+          {
+            "action": "text",
+            "actual_cost": 1,
+            "actual_duration": 1
+          },
+          {
+            "action": "refine",
+            "actual_cost": 2,
+            "actual_duration": 1
+          },
+          {
+            "action": "stop_and_deliver",
+            "actual_cost": 1,
+            "actual_duration": 1
+          }
+        ]
+      },
+      {
+        "environment": "heavy_both",
+        "probability": {
+          "numerator": 1,
+          "denominator": 10,
+          "float": 0.1
+        },
+        "cost": 8,
+        "duration": 6,
+        "remaining_budget": 0,
+        "remaining_time": 0,
+        "trace": [
+          {
+            "action": "image",
+            "actual_cost": 4,
+            "actual_duration": 3
+          },
+          {
+            "action": "text",
+            "actual_cost": 3,
+            "actual_duration": 2
+          },
+          {
+            "action": "stop_and_deliver",
+            "actual_cost": 1,
+            "actual_duration": 1
+          }
+        ]
+      }
+    ]
+  },
+  "elapsed_seconds": 0.5177864540019073,
+  "overall_status": "passed"
+}
