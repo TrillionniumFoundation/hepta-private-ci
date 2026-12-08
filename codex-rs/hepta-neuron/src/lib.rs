@@ -36,6 +36,7 @@ mod runtime_binding;
 mod runtime_types;
 mod shared_encoder;
 mod sparse;
+mod weight_edit;
 mod witness;
 
 pub use cell_evidence::CellEvidenceError;
@@ -192,6 +193,16 @@ pub use sparse::SparseError;
 pub use sparse::SparseSignalReceipt;
 pub use sparse::SparseTick;
 pub use sparse::sparse_tick;
+pub use weight_edit::AffineEditConstraintV1;
+pub use weight_edit::AffineEditGoalV1;
+pub use weight_edit::CompiledAffineEditV1;
+pub use weight_edit::FrozenAffineHeadV1;
+pub use weight_edit::WeightDecoderV1;
+pub use weight_edit::WeightEditBindingV1;
+pub use weight_edit::WeightEditErrorV1;
+pub use weight_edit::WeightOutputGroupV1;
+pub use weight_edit::WeightTargetV1;
+pub use weight_edit::compile_affine_weight_edit_v1;
 pub use witness::FileAnchorWitnessStore;
 
 const MAX_FEATURES: usize = 4_096;
