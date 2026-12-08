@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.pred1.coarsened-nll-numerical-audit.v1",
+  "frozen_at_utc": "2026-12-08T18:38:49.141592+00:00",
+  "source_commit": "bd2442cc15755eb5c79178181706693a638e3a9d",
+  "sources": [
+    {
+      "path": "scripts/hepta_pred1/__init__.py",
+      "bytes": 75,
+      "sha256": "38cec1b3caecce48bd2a710e2e527eed5204888f5cec8867aa2c7aaea8b59ca0",
+      "git_blob_sha1": "519cdadba78137553cf332957029117e7eb0bb36"
+    },
+    {
+      "path": "scripts/hepta_pred1/models.py",
+      "bytes": 13062,
+      "sha256": "d39e2b2aac855d256c2f0071932b89ce43df4b5a73054a7d9290dfb42ebb41f7",
+      "git_blob_sha1": "896f7f7dc3965030476f00e7b6bf76655480bf00"
+    },
+    {
+      "path": "scripts/hepta_pred1/test_models.py",
+      "bytes": 5661,
+      "sha256": "12f46411239f99f042391734f8a04b47c692b6da3a13802e61f46f0a9d3e83cc",
+      "git_blob_sha1": "a82e65183b8a0aebebf5f1cd993db09742fff9c7"
+    }
+  ],
+  "purpose": "Reproduce numeric loss/gradient failures of the actual PRED-1 Model; no efficacy claim or search campaign.",
+  "hypotheses": [
+    "For logits [40,0] and first-category label, subtraction loses nonzero loss and allowed-category gradient.",
+    "For representable logits [1e16+4,1e16], log-partition subtraction loses offset-invariant positive NLL.",
+    "For two finite positive 1e308 sample weights, normalization overflows instead of retaining relative weights."
+  ],
+  "fixed_probes": [
+    {
+      "logits": [
+        40.0,
+        0.0
+      ],
+      "allowed": [
+        true,
+        false
+      ],
+      "weights": null
+    },
+    {
+      "logits": [
+        1.0000000000000004e+16,
+        1e+16
+      ],
+      "allowed": [
+        true,
+        false
+      ],
+      "weights": null
+    },
+    {
+      "logits": [
+        0.0,
+        0.0
+      ],
+      "allowed": [
+        true,
+        false
+      ],
+      "weights": [
+        1e+308,
+        1e+308
+      ]
+    }
+  ],
+  "before_calls": {
+    "model_constructions": 3,
+    "loss_and_grads_calls": 3,
+    "internal_forward_calls": 3,
+    "fit_steps": 0
+  },
+  "oracle": "For one allowed class: log1p(exp(-margin)); derivative [-sigmoid(-margin), sigmoid(-margin)]. Weight rescaling cannot change the objective.",
+  "repair_if_confirmed": "Use allowed/disallowed log-mass ratio and signed conditional gradients; normalize weights after division by finite maximum. Preserve all-allowed exact-zero information and original Adam/BPTT semantics.",
+  "validation": "Run original six tests and targeted numerical regressions. Original training test includes 4*100 fit steps; count separately, no independent efficacy estimate. Use existing repository formatter after validation, no behavior rerun afterward.",
+  "stop": "If actual source does not reproduce hypotheses, preserve result; do not change code to force a failure."
+}

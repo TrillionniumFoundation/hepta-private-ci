@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.semantic-cross-entropy-numerics.v1",
+  "frozen_at_utc": "2026-12-08T18:55:51.411692+00:00",
+  "source_base": "1aab1dd728135447561a6ee218a0a87b446aee95",
+  "source": {
+    "path": "scripts/hepta_cells/semantic.py",
+    "bytes": 24227,
+    "sha256": "134dcbd903cea0d1bbeae28e13209d7d65a047dd6614f7c6136fd9adf617ca5c",
+    "git_blob_sha1": "167d4ba88349b7a6826e1f6f7082c2f5f6555609"
+  },
+  "purpose": "Follow actual LocalObjective cross_entropy consumer after temporal objective repair; test and repair loss/selected-class-gradient cancellation without adding a temporal dependency.",
+  "cases": [
+    {
+      "logits": [
+        40.0,
+        0.0
+      ],
+      "target": 0
+    },
+    {
+      "logits": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "target": 0
+    },
+    {
+      "logits": [
+        1.0000000000000004e+16,
+        1e+16
+      ],
+      "target": 0
+    },
+    {
+      "logits": [
+        0.0
+      ],
+      "target": 0
+    },
+    {
+      "logits": [
+        -40.0,
+        0.0
+      ],
+      "target": 0
+    }
+  ],
+  "oracle": "Scalar log1p(sum(exp(z_j-z_y), j != y)); negative correct-class gradient equals negative total other mass; ordinary common shift, one-class and wrong-class controls included.",
+  "before_probe_calls": 5,
+  "fit_updates": 0,
+  "validation": "Six focused semantic objective regressions plus existing real non-temporal SQLite owner execution/replay test; do not rerun unrelated temporal training. Actual repository just fmt after final tests.",
+  "preserve": "Temporal PR first commit and its original archive/results immutable; this is a separate follow-up source/evidence commit."
+}

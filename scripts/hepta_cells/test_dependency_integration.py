@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import json
+import math
 import tempfile
 import unittest
 
@@ -24,6 +25,34 @@ from .semantic_component import SemanticComponent, semantic_bundle
 
 
 class DependencyIntegrationTests(unittest.TestCase):
+    def test_cfc_uses_stable_coarsened_objective(self):
+        from .cfc import CfCModel
+
+        cases = [
+            ([40.0, 0.0], [[True, False]], None, 40.0),
+            ([1e16 + 4.0, 1e16], [[True, False]], None, 4.0),
+            ([0.0, 0.0], [[True, False]] * 2, [1e308, 1e308], 0.0),
+        ]
+        for logits, labels, weights, margin in cases:
+            with self.subTest(logits=logits, weights=weights):
+                model = CfCModel("cfc", 1, 1, 2, 1, 31)
+                for parameter in model.params.values():
+                    parameter.fill(0.0)
+                model.params["by"][:] = logits
+                batch = len(labels)
+                loss, gradients = model.loss_and_grads(
+                    np.zeros((batch, 1, 1)),
+                    np.zeros((batch, 1)),
+                    labels,
+                    sample_weights=weights,
+                )
+                tail = math.exp(-margin)
+                gradient = tail / (1.0 + tail)
+                self.assertTrue(math.isclose(loss, math.log1p(tail), rel_tol=1e-12))
+                np.testing.assert_allclose(
+                    gradients["by"], [-gradient, gradient], rtol=1e-12, atol=0
+                )
+
     def exercise_population(self, *, temporal):
         binding = SemanticBinding(*(digest(name) for name in REQUIRED[:5]))
         calls = []
@@ -230,6 +259,71 @@ class DependencyIntegrationTests(unittest.TestCase):
                     (first.weights_sha256, first.optimizer_sha256),
                     (second.weights_sha256, second.optimizer_sha256),
                 )
+
+
+class SemanticObjectiveTests(unittest.TestCase):
+    def check_oracle(self, logits, target):
+        values = np.asarray([logits], dtype=np.float64)
+        labels = np.asarray([target], dtype=np.int64)
+        objective = LocalObjective("cross_entropy", len(logits), "analytic-class")
+        loss, gradient = objective.loss_and_gradient(values, labels)
+        others = [
+            math.exp(value - logits[target]) if index != target else 0.0
+            for index, value in enumerate(logits)
+        ]
+        mass = math.fsum(others)
+        expected = [value / (1 + mass) for value in others]
+        expected[target] = -mass / (1 + mass)
+        self.assertTrue(math.isclose(loss, math.log1p(mass), rel_tol=1e-12))
+        np.testing.assert_allclose(gradient[0], expected, rtol=1e-12, atol=0)
+        return loss, gradient
+
+    def test_correct_binary_class_preserves_small_negative_gradient(self):
+        self.check_oracle([40.0, 0.0], 0)
+
+    def test_correct_multiclass_preserves_total_other_mass(self):
+        self.check_oracle([40.0, 0.0, 0.0], 0)
+
+    def test_common_shift_retains_the_same_loss_and_gradient(self):
+        before = self.check_oracle([4.0, 0.0], 0)
+        after = self.check_oracle([1e16 + 4, 1e16], 0)
+        self.assertEqual(before[0], after[0])
+        np.testing.assert_array_equal(before[1], after[1])
+
+    def test_one_category_has_exact_zero_loss_and_gradient(self):
+        loss, gradient = self.check_oracle([14.25], 0)
+        self.assertEqual(loss, 0.0)
+        np.testing.assert_array_equal(gradient, [[0.0]])
+
+    def test_wrong_confident_class_remains_correct(self):
+        self.check_oracle([-40.0, 0.0], 0)
+
+    def test_integer_logits_remain_accepted(self):
+        objective = LocalObjective("cross_entropy", 2, "integer-class")
+        loss, gradient = objective.loss_and_gradient(
+            np.asarray([[40, 0]], dtype=np.int64), np.asarray([0])
+        )
+        tail = math.exp(-40.0)
+        self.assertTrue(math.isclose(loss, math.log1p(tail), rel_tol=1e-12))
+        np.testing.assert_allclose(
+            gradient, [[-tail / (1 + tail), tail / (1 + tail)]], rtol=1e-12, atol=0
+        )
+
+    def test_multiclass_gradient_matches_independent_finite_difference(self):
+        values = np.random.default_rng(11).normal(size=(3, 4))
+        labels = np.asarray([0, 3, 1])
+        objective = LocalObjective("cross_entropy", 4, "finite-difference-class")
+        _, analytic = objective.loss_and_gradient(values, labels)
+        step = 1e-6
+        for index in np.ndindex(values.shape):
+            positive, negative = values.copy(), values.copy()
+            positive[index] += step
+            negative[index] -= step
+            plus = objective.loss_and_gradient(positive, labels)[0]
+            minus = objective.loss_and_gradient(negative, labels)[0]
+            self.assertAlmostEqual(
+                (plus - minus) / (2 * step), analytic[index], places=8
+            )
 
 
 if __name__ == "__main__":

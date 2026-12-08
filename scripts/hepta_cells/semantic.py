@@ -170,12 +170,22 @@ class LocalObjective:
         if self.kind == "mse":
             error = logits - targets
             return float(np.mean(error * error)), 2 * error / error.size
-        shifted = logits - np.max(logits, axis=1, keepdims=True)
-        exp = np.exp(shifted)
-        total = np.sum(exp, axis=1, keepdims=True)
-        loss = np.mean(np.log(total[:, 0]) - shifted[np.arange(len(targets)), targets])
-        grad = exp / total
-        grad[np.arange(len(targets)), targets] -= 1
+        shifted = np.asarray(
+            logits - np.max(logits, axis=1, keepdims=True), dtype=np.float64
+        )
+        rows = np.arange(len(targets))
+        other_logits = shifted.copy()
+        other_logits[rows, targets] = -np.inf
+        log_other = np.logaddexp.reduce(other_logits, axis=1)
+        relative_mass = log_other - shifted[rows, targets]
+        loss = np.mean(np.logaddexp(0.0, relative_mass))
+        # The correct-class derivative is minus the total probability of all
+        # other classes, avoiding cancellation in probability(correct) - 1.
+        other_mass = np.exp(-np.logaddexp(0.0, -relative_mass))
+        grad = np.zeros_like(shifted)
+        if shifted.shape[1] > 1:
+            grad = np.exp(other_logits - log_other[:, None]) * other_mass[:, None]
+        grad[rows, targets] = -other_mass
         return float(loss), grad / len(targets)
 
 

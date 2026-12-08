@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.pred1.coarsened-nll-fixed-probes.v1",
+  "source_sha256": "d39e2b2aac855d256c2f0071932b89ce43df4b5a73054a7d9290dfb42ebb41f7",
+  "plan_sha256": "8774bc01841e9f8c477330b7c91d8ff3676c508e02df259c08310f82c06a2c72",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "wall_seconds": 0.022038971997972112,
+  "model_constructions": 3,
+  "loss_and_grads_calls": 3,
+  "forward_calls": 3,
+  "fit_steps": 0,
+  "probes": [
+    {
+      "probe": 0,
+      "input": {
+        "logits": [
+          40.0,
+          0.0
+        ],
+        "allowed": [
+          true,
+          false
+        ],
+        "weights": null
+      },
+      "loss": 0.0,
+      "expected_loss": 4.248354255291589e-18,
+      "bias_gradient": [
+        0.0,
+        4.248354255291589e-18
+      ],
+      "expected_bias_gradient": [
+        -4.248354255291589e-18,
+        4.248354255291589e-18
+      ],
+      "gradient_sum": 4.248354255291589e-18,
+      "loss_relative_match_1e_12": false,
+      "gradient_relative_match_1e_12": false,
+      "warnings": []
+    },
+    {
+      "probe": 1,
+      "input": {
+        "logits": [
+          1.0000000000000004e+16,
+          1e+16
+        ],
+        "allowed": [
+          true,
+          false
+        ],
+        "weights": null
+      },
+      "loss": 0.0,
+      "expected_loss": 0.018149927917809738,
+      "bias_gradient": [
+        -0.01798620996209155,
+        0.017986209962091555
+      ],
+      "expected_bias_gradient": [
+        -0.017986209962091562,
+        0.017986209962091562
+      ],
+      "gradient_sum": 6.938893903907228e-18,
+      "loss_relative_match_1e_12": false,
+      "gradient_relative_match_1e_12": true,
+      "warnings": []
+    },
+    {
+      "probe": 2,
+      "input": {
+        "logits": [
+          0.0,
+          0.0
+        ],
+        "allowed": [
+          true,
+          false
+        ],
+        "weights": [
+          1e+308,
+          1e+308
+        ]
+      },
+      "loss": 0.0,
+      "expected_loss": 0.6931471805599453,
+      "bias_gradient": [
+        0.0,
+        0.0
+      ],
+      "expected_bias_gradient": [
+        -0.5,
+        0.5
+      ],
+      "gradient_sum": 0.0,
+      "loss_relative_match_1e_12": false,
+      "gradient_relative_match_1e_12": false,
+      "warnings": [
+        "overflow encountered in reduce",
+        "overflow encountered in reduce"
+      ]
+    }
+  ]
+}
