@@ -181,6 +181,10 @@ pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
 pub use hcsn_pen_model::PublishedHcsnPenPhaseModelV1;
 #[cfg(unix)]
+pub use observed_goal_error::FrozenObservedGoalErrorArtifactV1;
+#[cfg(unix)]
+pub use observed_goal_error::ObservedGoalErrorArtifactProfileV1;
+#[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorCandidateV1;
 #[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorDatasetV1;
@@ -200,6 +204,8 @@ pub use observed_goal_error::ObservedGoalErrorTrainingAttemptV1;
 pub use observed_goal_error::ObservedGoalErrorTrainingExecutionV1;
 #[cfg(unix)]
 pub use observed_goal_error::ObservedGoalErrorUpdatePlanV1;
+#[cfg(unix)]
+pub use observed_goal_error::RegisteredObservedGoalErrorResearchV1;
 #[cfg(unix)]
 pub use observed_goal_error::observed_goal_error_parameter_scope_v1;
 #[cfg(unix)]
