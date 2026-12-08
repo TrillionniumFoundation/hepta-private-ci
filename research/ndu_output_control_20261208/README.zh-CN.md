@@ -128,3 +128,13 @@ value 校准不能推出 encoder 梯度准确的反例，以及纯 survivor LR �
 完成 128 个精确有限模型、2,816 个值/策略等式、12 个近似模型和六项
 负向准入；输入碰撞的反例明确说明，多模态张量能够送入 encoder 并不
 等于已保留最优控制所需的信息。
+
+## 正即时效用的真实递归梯度接口
+
+[两步递归推导](RECURSIVE_HARMONIC_TWO_STEP_GRADIENT.md) 明确区分精确
+递归目标、有限内层近似和有限根 primitive，推导完整共享前缀伴随与
+条件独立叶子的 surrogate。独立 Fraction/Dual 参考对 J=1..7 的两种
+有限 law、五个参数方向精确核对；根代理复跑结果逐字节相同。
+原 v1/v2 数学 reference 和原始结果一起保存在
+[数学原件包](verification/recursive_harmonic_two_step_math_originals.tar.gz)。
+这些是代数及接口资格；新的真实神经两步执行仍须独立封存与验收。
