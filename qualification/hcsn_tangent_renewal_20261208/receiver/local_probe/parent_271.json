@@ -1,0 +1,87 @@
+{
+  "law_kind": "restored actual law table",
+  "law_file": "/workspace/scratch/458998bcb854/weights_work/cloud_probe/law.npz",
+  "law_sha256": "b855cd051381570af919ffd5b4b6e7efdb5051947de6f86d3861ecc87e3f4ba7",
+  "receiver_source": "/workspace/scratch/458998bcb854/weights_work/cloud_probe/receiver_original.py",
+  "receiver_sha256": "fc8f2ce52a73db8850972a4f491dd47b09af8a726a6d0cb4c50ea9c33a0e033b",
+  "parent_kind": "restored checkpoint",
+  "keys_kind": "recorded real waveform-derived boundary keys, labels absent",
+  "keys_sha256": "625c10601b7b14d9367f03b0a72d335562b75b864eddbf05250dd6e6146055d3",
+  "forward_max_abs_error": 8.881784197001252e-16,
+  "reverse_direction_max_abs_error": 6.245004513516506e-17,
+  "best_within_piece_finite_difference": {
+    "step": 1e-06,
+    "absolute_max_error": 6.745200890889702e-10,
+    "relative_frobenius_error": 9.667291552709104e-10,
+    "branch_coordinate_changes": 0
+  },
+  "finite_difference_sweep": [
+    {
+      "step": 0.018,
+      "absolute_max_error": 0.07309178288721371,
+      "relative_frobenius_error": 0.04794696532234404,
+      "branch_coordinate_changes": 8812
+    },
+    {
+      "step": 0.003,
+      "absolute_max_error": 0.033226686611930525,
+      "relative_frobenius_error": 0.028647091006773633,
+      "branch_coordinate_changes": 1305
+    },
+    {
+      "step": 0.001,
+      "absolute_max_error": 0.03252186284731115,
+      "relative_frobenius_error": 0.027846289917252482,
+      "branch_coordinate_changes": 416
+    },
+    {
+      "step": 0.0001,
+      "absolute_max_error": 0.025303539041953496,
+      "relative_frobenius_error": 0.01943601804667243,
+      "branch_coordinate_changes": 51
+    },
+    {
+      "step": 1e-05,
+      "absolute_max_error": 0.0002774608653846322,
+      "relative_frobenius_error": 0.00017962008015967354,
+      "branch_coordinate_changes": 7
+    },
+    {
+      "step": 1e-06,
+      "absolute_max_error": 6.745200890889702e-10,
+      "relative_frobenius_error": 9.667291552709104e-10,
+      "branch_coordinate_changes": 0
+    },
+    {
+      "step": 1e-07,
+      "absolute_max_error": 7.846027688662716e-09,
+      "relative_frobenius_error": 1.02989267471376e-08,
+      "branch_coordinate_changes": 0
+    },
+    {
+      "step": 1e-08,
+      "absolute_max_error": 6.559895404656402e-08,
+      "relative_frobenius_error": 1.0450511341260021e-07,
+      "branch_coordinate_changes": 0
+    }
+  ],
+  "branch_diagnostics": {
+    "min_distance_to_piece_boundary": 2.0761292713888935e-06,
+    "near_piece_boundaries": 0,
+    "clipped_states": 42
+  },
+  "jacobian_microbenchmark": {
+    "jvp": {
+      "median_seconds": 0.019497733001117012,
+      "min_seconds": 0.017374473000018043,
+      "max_seconds": 0.025886368999636034
+    },
+    "finite_difference": {
+      "median_seconds": 0.09265547999893897,
+      "min_seconds": 0.08737434799877519,
+      "max_seconds": 0.11745781799982069
+    }
+  },
+  "jacobian_assembly_speed_ratio_fd_over_jvp": 4.752115540490313,
+  "timing_scope": "240 key sequences (see keys_kind), 6 steps unless parent overrides, 16 tangent directions, 15 balanced repeats; excludes data, direction-bank, solves, line-search, dev/test and agent costs; not a task-quality or end-to-end speed result."
+}
