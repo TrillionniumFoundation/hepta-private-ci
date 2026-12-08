@@ -1,0 +1,180 @@
+{
+  "policy": {
+    "additional_exact_endpoint_sup_residual_bounds": 189,
+    "author_rows_independently_reconstructed": 189
+  },
+  "portfolio": {
+    "global_complete_square_optimum": "1/3",
+    "grid_identities": 102,
+    "incorrect_profile_optima": [
+      "11/27",
+      "1/15"
+    ],
+    "local_relaxed_variance": "7/6",
+    "simultaneous_variance": "8/9",
+    "true_gaps": [
+      "5/729",
+      "4/45"
+    ],
+    "univariate_coefficients_from_three_values": [
+      "-5/4",
+      "5/6",
+      "3/4"
+    ]
+  },
+  "proof_findings": {
+    "adopted_peer_correction": "Section5.2 now limits sum(pi_j L_j) to local randomization/relaxed-control or justified rapid switching. A root-once persistent policy coin needs its known index or belief in the decision state.",
+    "all_policy_one_sided_bound": "Fpi>=infF>=-epsilon; apply the conditional expectation identity to each actual policy then take sup of v-Wpi",
+    "curvature": "The -2 grad(V)grad(V)^T/V term remains in the true common-noise action covariance",
+    "equation_12_integral_sign": "negative, independently checked",
+    "fixed_selector_error": "Only the stated asymmetric value bounds are justified without arbitrarily small feasible selectors",
+    "full_domain_conditions": "All certificates are conditional on actual admissibility, positive bounded values, integrability and full-domain residual/terminal bounds. Training point residuals are insufficient.",
+    "stopping_bound": "Use each policy's own stopping time; lower residual plus comparator v-h upper bound, candidate upper residual plus h-v upper bound"
+  },
+  "reciprocal": {
+    "maximum_exact_difference": "0",
+    "min_sup_envelope_identities": 81,
+    "product_rule_reciprocal_jet_action_identities": 1458
+  },
+  "reviewed_pins": {
+    "audit/HARMONIC_HJB_CERTIFICATE_EXACT_CHECK_V1.json": "a3fb06fa35f7faf662bae452f75b46ddc113f3cf8c18cad2f891a6bfa9972591",
+    "research/portfolio_control_v5/HARMONIC_HJB_RESIDUAL_AND_PORTFOLIO_CERTIFICATE.zh-CN.md": "1e29de6562c94f3e6d56b03e9a51b3b786a63da4796208fa43d09cfe894e84e6",
+    "research/portfolio_control_v5/verify_harmonic_hjb_certificate.py": "ee4f1efbea824f7831e47a5bdf59476d23066905bec7bad37b2dc8b3dcf6591e"
+  },
+  "reviewer_sha256": "b182e63523c1a9b2b7a11d1d14f7ba46f587315c36934f50e6b04c7d973bc29c",
+  "schema": "hepta.harmonic-hjb.independent-math-peer.v1",
+  "scope": {
+    "PDE_solver_calls": 0,
+    "Torch_imports": 0,
+    "actual_Hepta_continuous_kernel_or_sup_residual_certified": false,
+    "author_checker_executed": false,
+    "candidate_modules_imported": 0,
+    "frozen_scientific_source_modified": false,
+    "neural_calls": 0,
+    "optimizer_steps": 0,
+    "random_draws": 0
+  },
+  "status": "independent_algebra_and_proof_review_passed",
+  "stopping_and_integral_sign": {
+    "different_stop_times_not_forced_equal": true,
+    "global_STOP_optimality_reason": "h(t)=1+t is increasing so its earliest legal stopping time minimizes h; h(t)=2-t is decreasing so T minimizes h. These monotonicity arguments cover the complete continuous stopping-time domain, not only the five probe times.",
+    "negative_integral_sign_cases": 12,
+    "obstacle_max_sign_rejected": true,
+    "sign_rows": [
+      {
+        "candidate_time_derivative": "-1",
+        "error": "1",
+        "negative_integral": "1",
+        "t": "0"
+      },
+      {
+        "candidate_time_derivative": "0",
+        "error": "0",
+        "negative_integral": "0",
+        "t": "0"
+      },
+      {
+        "candidate_time_derivative": "1",
+        "error": "-1",
+        "negative_integral": "-1",
+        "t": "0"
+      },
+      {
+        "candidate_time_derivative": "-1",
+        "error": "3/4",
+        "negative_integral": "3/4",
+        "t": "1/4"
+      },
+      {
+        "candidate_time_derivative": "0",
+        "error": "0",
+        "negative_integral": "0",
+        "t": "1/4"
+      },
+      {
+        "candidate_time_derivative": "1",
+        "error": "-3/4",
+        "negative_integral": "-3/4",
+        "t": "1/4"
+      },
+      {
+        "candidate_time_derivative": "-1",
+        "error": "1/2",
+        "negative_integral": "1/2",
+        "t": "1/2"
+      },
+      {
+        "candidate_time_derivative": "0",
+        "error": "0",
+        "negative_integral": "0",
+        "t": "1/2"
+      },
+      {
+        "candidate_time_derivative": "1",
+        "error": "-1/2",
+        "negative_integral": "-1/2",
+        "t": "1/2"
+      },
+      {
+        "candidate_time_derivative": "-1",
+        "error": "1/4",
+        "negative_integral": "1/4",
+        "t": "3/4"
+      },
+      {
+        "candidate_time_derivative": "0",
+        "error": "0",
+        "negative_integral": "0",
+        "t": "3/4"
+      },
+      {
+        "candidate_time_derivative": "1",
+        "error": "-1/4",
+        "negative_integral": "-1/4",
+        "t": "3/4"
+      }
+    ],
+    "two_STOP_profiles_at_five_start_times": [
+      {
+        "decreasing_continue_value": "1",
+        "decreasing_immediate_stop_gap": "1",
+        "distinct_stopping_times_gap_and_tight_bound": "1",
+        "increasing_stop_value": "1",
+        "t": "0",
+        "wait_to_T_value": "2"
+      },
+      {
+        "decreasing_continue_value": "1",
+        "decreasing_immediate_stop_gap": "3/4",
+        "distinct_stopping_times_gap_and_tight_bound": "3/4",
+        "increasing_stop_value": "5/4",
+        "t": "1/4",
+        "wait_to_T_value": "2"
+      },
+      {
+        "decreasing_continue_value": "1",
+        "decreasing_immediate_stop_gap": "1/2",
+        "distinct_stopping_times_gap_and_tight_bound": "1/2",
+        "increasing_stop_value": "3/2",
+        "t": "1/2",
+        "wait_to_T_value": "2"
+      },
+      {
+        "decreasing_continue_value": "1",
+        "decreasing_immediate_stop_gap": "1/4",
+        "distinct_stopping_times_gap_and_tight_bound": "1/4",
+        "increasing_stop_value": "7/4",
+        "t": "3/4",
+        "wait_to_T_value": "2"
+      },
+      {
+        "decreasing_continue_value": "1",
+        "decreasing_immediate_stop_gap": "0",
+        "distinct_stopping_times_gap_and_tight_bound": "0",
+        "increasing_stop_value": "2",
+        "t": "1",
+        "wait_to_T_value": "2"
+      }
+    ]
+  }
+}
