@@ -1,0 +1,15 @@
+--- a/experiments/multimodal_output_portfolio/joint_hepta_20261029/sampled_training_worker_v3.py
++++ b/experiments/multimodal_output_portfolio/joint_hepta_20261029/sampled_training_worker_v3.py
+@@ -70,9 +70,9 @@
+ 
+ def runtime_identity():
+     return {
+-        "python": platform.python_version(),
+-        "torch": torch.__version__,
+-        "numpy": np.__version__,
++        "python": str(platform.python_version()),
++        "torch": str(torch.__version__),
++        "numpy": str(np.__version__),
+         "device": "cpu",
+         "dtype": "float64",
+         "threads": 1,
