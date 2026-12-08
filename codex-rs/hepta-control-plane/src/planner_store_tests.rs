@@ -216,6 +216,45 @@ fn single_writer_lock_is_not_a_stale_pid_file() -> Result<(), Box<dyn Error>> {
 }
 
 #[test]
+fn contended_open_does_not_sample_an_anchor_before_the_writer_lock() -> Result<(), Box<dyn Error>> {
+    struct UnexpectedAnchorRead;
+
+    impl PlannerCheckpointAnchorV1 for UnexpectedAnchorRead {
+        fn load(&mut self, _: Digest32) -> Result<Option<SignedPlannerCheckpointV1>, String> {
+            Err("anchor was sampled while the writer lock was already held".to_string())
+        }
+
+        fn compare_exchange(
+            &mut self,
+            _: Option<PlannerCheckpointV1>,
+            _: PlannerCheckpointV1,
+        ) -> Result<SignedPlannerCheckpointV1, String> {
+            Err("anchor was unexpectedly modified".to_string())
+        }
+    }
+
+    let fixture = Fixture::new()?;
+    let mut writer = fixture.open()?;
+    let (body, _) = decision(b"acknowledged throughout contention")?;
+    writer.record_decision(digest(b"record"), &body)?;
+    assert!(matches!(
+        PlannerStoreV1::open(
+            &fixture.root(),
+            digest(b"store"),
+            test_key().verifying_key(),
+            Box::new(UnexpectedAnchorRead),
+            PlannerStoreOptionsV1::default(),
+        ),
+        Err(PlannerStoreError::Locked)
+    ));
+    writer.select_plan(digest(b"select"), body.receipt_digest())?;
+    drop(writer);
+    let mut reader = fixture.open()?;
+    assert_eq!(reader.selected_plan_digest()?, Some(body.receipt_digest()));
+    Ok(())
+}
+
+#[test]
 fn idempotency_requires_equal_complete_semantics() -> Result<(), Box<dyn Error>> {
     let fixture = Fixture::new()?;
     let (first, _) = decision(b"one")?;

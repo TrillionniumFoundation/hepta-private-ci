@@ -210,16 +210,18 @@ impl PlannerStoreV1 {
         if store_id.is_zero() || !root.is_absolute() {
             return Err(PlannerStoreError::Corrupt);
         }
-        let current = anchor
-            .load(store_id)
-            .map_err(|_| PlannerStoreError::AnchorUnavailable)?;
-        if let Some(current) = &current {
-            validate_signed(current, &pinned_key, store_id)?;
-        }
-        let initialize = current
-            .as_ref()
-            .is_none_or(|value| value.checkpoint.sequence == 0);
-        let mut files = disk::StoreFiles::open(root, store_id, initialize)?;
+        let mut current = None;
+        let mut files = disk::StoreFiles::open(root, store_id, || {
+            current = anchor
+                .load(store_id)
+                .map_err(|_| PlannerStoreError::AnchorUnavailable)?;
+            if let Some(current) = &current {
+                validate_signed(current, &pinned_key, store_id)?;
+            }
+            Ok(current
+                .as_ref()
+                .is_none_or(|value| value.checkpoint.sequence == 0))
+        })?;
         let mut loaded = files.load(&options)?;
         let genesis = codec::Header::genesis(store_id);
         let current = match current {
@@ -544,6 +546,9 @@ impl PlannerStoreV1 {
         options: PlannerStoreOptionsV1,
     ) -> Result<Self, PlannerStoreError> {
         options.validate()?;
+        if store_id.is_zero() || !root.is_absolute() {
+            return Err(PlannerStoreError::Corrupt);
+        }
         let signed = anchor
             .load(store_id)
             .map_err(|_| PlannerStoreError::AnchorUnavailable)?
@@ -568,10 +573,22 @@ impl PlannerStoreV1 {
         {
             return Err(PlannerStoreError::Rollback);
         }
-        if root.join("active.hcp").exists() {
-            return Err(PlannerStoreError::IdentityConflict);
-        }
-        let mut files = disk::StoreFiles::open(root, store_id, true)?;
+        let mut files = disk::StoreFiles::open(root, store_id, || {
+            match std::fs::symlink_metadata(root.join("active.hcp")) {
+                Ok(_) => return Err(PlannerStoreError::IdentityConflict),
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                Err(error) => return Err(error.into()),
+            }
+            let current = anchor
+                .load(store_id)
+                .map_err(|_| PlannerStoreError::AnchorUnavailable)?
+                .ok_or(PlannerStoreError::StaleAnchor)?;
+            validate_signed(&current, &pinned_key, store_id)?;
+            if current.checkpoint != signed.checkpoint {
+                return Err(PlannerStoreError::StaleAnchor);
+            }
+            Ok(true)
+        })?;
         if files.active.metadata()?.len() != codec::HEADER_BYTES as u64 {
             return Err(PlannerStoreError::IdentityConflict);
         }

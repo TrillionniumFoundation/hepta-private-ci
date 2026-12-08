@@ -40,7 +40,7 @@ impl StoreFiles {
     pub fn open(
         root: &Path,
         store_id: Digest32,
-        initialize: bool,
+        initialize: impl FnOnce() -> Result<bool, PlannerStoreError>,
     ) -> Result<Self, PlannerStoreError> {
         private_dir(root)?;
         private_dir(&root.join("segments"))?;
@@ -55,10 +55,13 @@ impl StoreFiles {
             Err(fs::TryLockError::WouldBlock) => return Err(PlannerStoreError::Locked),
             Err(fs::TryLockError::Error(error)) => return Err(error.into()),
         }
+        // Check the anchor while holding the same writer lock used by append
+        // and recovery. A checkpoint sampled before this lock is stale-able.
+        let allow_initialize = initialize()?;
         let path = root.join("active.hcp");
         reject_link(&path)?;
         if !path.exists() {
-            if !initialize {
+            if !allow_initialize {
                 return Err(PlannerStoreError::Rollback);
             }
             atomic_replace(&path, &Header::genesis(store_id).encode())?;
