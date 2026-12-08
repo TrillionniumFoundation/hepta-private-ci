@@ -1,0 +1,224 @@
+--- paired_diagnostic_training_v1_bundle/source/paired_diagnostic_contract_v1.py
++++ paired_diagnostic_transport_revision_v2/source/paired_diagnostic_contract_v1.py
+@@ -11,7 +11,7 @@
+ from pathlib import Path, PurePosixPath
+ 
+ 
+-PROFILE = "hepta.proper-pair.three-arm-finite-update-diagnostic.v1"
++PROFILE = "hepta.proper-pair.three-arm-finite-update-diagnostic.v2"
+ ARMS = ("fresh_harmonic", "proper_k8_r2", "predictable_coefficient")
+ ANCESTORS = ("hepta-17-32", "ordinary-17-32")
+ STUDY_SEEDS = {"hepta-17-32": 2026120807, "ordinary-17-32": 2026120808}
+@@ -28,6 +28,19 @@
+ ENVIRONMENT = "7ac453e7d60281a7e9f9a085cff1c0be9e8ffcb0cc936ed4ed870830a0213e2d"
+ MOUNT_ARTIFACT_SCOPE = "original_kaggle_working_artifacts_excluding_provider_logs_and_router_metadata"
+ MOUNT_VERSION_EVIDENCE = "explicit_kernel_source_intent_and_byte_identity_to_original_v1"
++PROVIDER_AUXILIARY_POLICY = {
++    "allowed_names": ["__output__.json", "__results__.html", "__script__.ipynb", "__script__.py", "custom.css"],
++    "maximum_total_bytes": 2 * 2**20,
++    "all_observed_bytes_retained_and_charged": True,
++    "used_as_checkpoint_or_submitted_source_identity": False,
++    "unknown_files_block_admission": True,
++}
++UNCHANGED_NUMERICAL_MODULES = {
++    "paired_diagnostic_checkpoint_v1.py": "53cc70b98f817999c2777ee2cda7a6d3b4af21b2e6175eea91e06240b8e7135c",
++    "paired_diagnostic_step_v1.py": "d37f8c1961b1a12e8dd089e384e721c0502711202ce70edf21704b6488bd2578",
++    "paired_diagnostic_readout_v1.py": "c6302c5a5648589d88761abf37fdb41dfccde721c5260d330e3e470353584062",
++    "run_paired_diagnostic_v1.py": "4363514e91d746b335c3cdb11ccf930ba1a6a9577f0d0371013b690f8215b6bd",
++}
+ LOCKED_QUALIFICATION_MODULES = {
+     "paired_global_objective_v1.py": "4886dbf2ca08d8cc6df071ed04e0206cc891882a1c335dd1e222e6092937d4b9",
+     "paired_global_multiplier_v1.py": "e4daef2ccf1aaa1d7cc7dc967dbbcc395aaa6d2def0a00fbe0f45f4d55e18700",
+@@ -138,9 +151,46 @@
+             and value["private_checkpoint_transport"] == "same_account_original_owner_slug_explicit_version_no_bare_latest"
+             and value["transport"]["mounted_artifact_scope"] == MOUNT_ARTIFACT_SCOPE
+             and value["transport"]["mount_version_evidence"] == MOUNT_VERSION_EVIDENCE
++            and value["transport"]["provider_auxiliary_policy"] == PROVIDER_AUXILIARY_POLICY
+             and value["transport"]["provider_reported_mounted_version_claimed"] is False
+             and value["transport"]["unknown_files_in_selected_source_mount_block_admission"] is True,
+             "Cold transport is an actual phase of the original task, not a separate probe or assumed prior success")
++    revision = value["transport_revision"]
++    require(revision["previous_protocol_sha256"] == "858cd3ef9a903cb9be227c6352f245ffe238066ded0350ac5355309805b68443"
++            and revision["previous_study_complete"] is False
++            and revision["previous_attempts_preserved"] is True
++            and revision["previous_scientific_processes_started"] == 0
++            and revision["previous_submitted_task_indices"] == [0, 13]
++            and revision["four_numerical_module_bytes_unchanged"] is True
++            and revision["original_objective_data_seeds_optimizer_and_population_unchanged"] is True
++            and revision["old_results_or_checkpoints_admitted_as_new_tasks"] is False,
++            "Transport correction cannot erase or relabel the prior failed cohort")
++    original = read_pinned(regular(Path(path).parent, "inputs/transport_revision/ORIGINAL_STUDY_PROTOCOL.json"),
++                           revision["previous_protocol_sha256"])
++    changed_fields = {"schema", "source_files", "source_manifest_sha256", "transport"}
++    require(set(value) == set(original) | {"transport_revision"}
++            and all(value[key] == old for key, old in original.items() if key not in changed_fields)
++            and value["transport"] == {**original["transport"], "provider_auxiliary_policy": PROVIDER_AUXILIARY_POLICY}
++            and all(value["source_files"][name] == pin for name, pin in UNCHANGED_NUMERICAL_MODULES.items()),
++            "The transport-only revision changed numerical science or its original population")
++    require(set(revision["original_failure_summary_sha256"]) == {"task-00", "task-13"},
++            "Both prior submitted tasks need their complete original failure evidence")
++    for label, summary_pin in revision["original_failure_summary_sha256"].items():
++        previous_root = Path(path).parent / "inputs/transport_revision" / label
++        summary = read_pinned(regular(previous_root, "ORIGINAL_FAILURE_COMPLETE_SUMMARY.json"), summary_pin)
++        require(summary["execution_key"] == "ndu-proper-diag-88bf-858cd3ef9a90-" + label[-2:]
++                and summary["full_retention_verified"] is True
++                and summary["sealed_science_attempt_started"] is False
++                and summary["old_protocol_population_completed"] is False,
++                "A failed or unresolved prior scientific attempt cannot be silently restarted")
++        for item in summary["small_original_files"]:
++            member = regular(previous_root / "retained_original_small", item["path"])
++            require(sha(member) == item["sha256"] and member.stat().st_size == item["bytes"],
++                    "Original failure evidence changed or is missing")
++        envelope = json.loads(regular(previous_root, "retained_original_small/raw/ENVELOPE.json").read_bytes())
++        require(envelope["execution_key"] == summary["execution_key"]
++                and envelope["scientific_process_started"] is False
++                and envelope["scientific_returncode"] is None, "Prior science had actually started")
+     require(value["predecessor_rule"] == "one_complete_admitted_immediate_predecessor_no_retry_no_failed_prefix"
+             and value["readout_gate"] == "all_18_original_updates_complete_and_admitted_before_any_readout"
+             and value["TEST_opened"] is False and value["automatic_retries"] is False
+--- paired_diagnostic_training_v1_bundle/source/paired_diagnostic_admission_v1.py
++++ paired_diagnostic_transport_revision_v2/source/paired_diagnostic_admission_v1.py
+@@ -10,7 +10,8 @@
+ 
+ from paired_diagnostic_contract_v1 import (
+     ANCESTORS, ARMS, BASE_ARCHIVE, BASE_SOURCE, ENVIRONMENT, LOCKED_QUALIFICATION_MODULES,
+-    MOUNT_ARTIFACT_SCOPE, MOUNT_VERSION_EVIDENCE, PROFILE, QUALIFICATION_PROTOCOL, QUALIFICATION_SOURCE,
++    MOUNT_ARTIFACT_SCOPE, MOUNT_VERSION_EVIDENCE, PROFILE, PROVIDER_AUXILIARY_POLICY,
++    QUALIFICATION_PROTOCOL, QUALIFICATION_SOURCE,
+     READOUT_COUNTS, READOUT_TOTALS, STEP_COUNTS,
+     TRAIN_TOTALS, identity, read_pinned, regular, require, run_binding, sha, task_rows, write_json,
+ )
+@@ -83,10 +84,36 @@
+     return identity(rows)
+ 
+ 
++def auxiliary_index(rows):
++    """Provider-added files are retained observations, never checkpoint evidence."""
++    require(type(rows) is list and len(rows) <= 5, "Invalid provider auxiliary inventory")
++    for row in rows:
++        require(type(row) is dict and set(row) == {"path", "bytes", "sha256"}
++                and row["path"] in PROVIDER_AUXILIARY_POLICY["allowed_names"]
++                and type(row["bytes"]) is int and row["bytes"] >= 0
++                and type(row["sha256"]) is str and len(row["sha256"]) == 64
++                and all(c in "0123456789abcdef" for c in row["sha256"]), "Unknown or invalid auxiliary file")
++    names = [row["path"] for row in rows]
++    require(names == sorted(set(names)) and sum(row["bytes"] for row in rows)
++            <= PROVIDER_AUXILIARY_POLICY["maximum_total_bytes"], "Repeated or oversized provider auxiliary files")
++    return rows
++
++
+ def admit_cold_transport(path, pin, protocol, protocol_pin, task, parent):
+     value = read_pinned(path, pin)
+     artifacts = parent["registered_working_artifacts"]
+     artifact_pin = artifact_index(artifacts)
++    auxiliary = auxiliary_index(value["provider_auxiliary_files"])
++    retained = [{**row, "path": "ORIGINAL_INPUT_REFERENCE/PROVIDER_AUXILIARY/" + row["path"]}
++                for row in auxiliary]
++    require(value["provider_auxiliary_policy"] == protocol["transport"]["provider_auxiliary_policy"]
++                == PROVIDER_AUXILIARY_POLICY
++            and value["all_selected_regular_files"] == sorted(artifacts + auxiliary, key=lambda row: row["path"])
++            and value["retained_provider_auxiliary_files"] == retained
++            and value["all_provider_auxiliary_files_retained_exact"] is True
++            and value["actual_provider_auxiliary_bytes"] == sum(row["bytes"] for row in auxiliary)
++            and value["actual_all_input_mount_bytes"] == sum(row["bytes"] for row in artifacts + auxiliary),
++            "Provider auxiliary bytes were omitted, substituted or not fully charged")
+     require(artifact_pin == parent["registered_working_artifacts_sha256"]
+             and value["artifact_scope"] == MOUNT_ARTIFACT_SCOPE
+             and value["registered_working_artifacts_sha256"] == artifact_pin
+@@ -96,7 +123,7 @@
+             and value["unexpected_mount_files"] == [] and value["mount_symlinks_or_special_files"] == []
+             and value["actual_mounted_artifact_bytes"] == sum(row["bytes"] for row in artifacts)
+             and value["provider_logs_and_router_metadata_required_in_mount"] is False,
+-            "Selected source mount must equal every registered original working artifact, without unknown files")
++            "Selected source must preserve every registered original working artifact, without unknown files")
+     require(value["schema"] == PROFILE + ".cold-input-admission"
+             and value["status"] == "complete_original_version_inputs_verified"
+             and value["protocol_sha256"] == protocol_pin
+--- cloud_evidence/paired_diagnostic_cold_input_v1.py
++++ paired_diagnostic_transport_revision_v2/operations/paired_diagnostic_cold_input_v2.py
+@@ -16,6 +16,28 @@
+ 
+ SCOPE = "original_kaggle_working_artifacts_excluding_provider_logs_and_router_metadata"
+ VERSION_EVIDENCE = "explicit_kernel_source_intent_and_byte_identity_to_original_v1"
++PROVIDER_AUXILIARY_POLICY = {
++    "allowed_names": ["__output__.json", "__results__.html", "__script__.ipynb", "__script__.py", "custom.css"],
++    "maximum_total_bytes": 2 * 2**20,
++    "all_observed_bytes_retained_and_charged": True,
++    "used_as_checkpoint_or_submitted_source_identity": False,
++    "unknown_files_block_admission": True,
++}
++
++
++def selected_artifacts(selected_rows, wanted, api):
++    """Split exact registered bytes from bounded, retained provider observations."""
++    names = [row["path"] for row in selected_rows]
++    expected = {row["path"] for row in wanted}
++    api["require"](names == sorted(set(names)) and len(expected) == len(wanted),
++                   "Repeated or unordered selected or registered artifact")
++    registered = [row for row in selected_rows if row["path"] in expected]
++    auxiliary = [row for row in selected_rows if row["path"] not in expected]
++    api["require"](registered == wanted, "Registered original working artifacts are missing or changed")
++    api["require"](all(row["path"] in PROVIDER_AUXILIARY_POLICY["allowed_names"] for row in auxiliary)
++                   and sum(row["bytes"] for row in auxiliary) <= PROVIDER_AUXILIARY_POLICY["maximum_total_bytes"],
++                   "Unknown or oversized provider auxiliary mounted output")
++    return registered, auxiliary
+ 
+ 
+ def mounted_inventory(root, api):
+@@ -171,11 +193,18 @@
+         require(len(matches) == 1, "Original source mount is absent or ambiguous")
+         selected = (mount / matches[0]["path"]).parent
+         selected_rows = api["inventory"](selected)
+-        unexpected = [r for r in selected_rows if r["path"] not in {w["path"] for w in wanted}]
++        auxiliary = [r for r in selected_rows if r["path"] not in {w["path"] for w in wanted}]
++        unexpected = [r for r in auxiliary if r["path"] not in PROVIDER_AUXILIARY_POLICY["allowed_names"]]
+         api["write_json"](raw / "SELECTED_MOUNT_INVENTORY.json", {"selected_mount": str(selected),
+             "all_selected_regular_files": selected_rows, "unexpected_files": unexpected,
++            "provider_auxiliary_files": auxiliary, "provider_auxiliary_policy": PROVIDER_AUXILIARY_POLICY,
+             "artifact_scope": SCOPE, "provider_logs_and_router_metadata_required_in_mount": False})
+-        require(selected_rows == wanted, "Selected original working artifacts are missing, repeated, changed or additional")
++        registered, auxiliary = selected_artifacts(selected_rows, wanted, api)
++        prefix = selected.relative_to(mount)
++        require(mounted_rows == [{**row, "path": (prefix / row["path"]).as_posix()} for row in selected_rows],
++                "The complete input mount contains files outside the selected original source")
++        require(protocol["transport"]["provider_auxiliary_policy"] == PROVIDER_AUXILIARY_POLICY,
++                "Provider auxiliary policy differs from the sealed transport revision")
+         execution = json.loads((selected / "hepta-execution-manifest.json").read_bytes())
+         require(execution["schema"] == "hepta-artifact-manifest-v1"
+             and execution["request_id"] == config["parent_provider_request_id"]
+@@ -217,6 +246,13 @@
+             copy_original(selected / name, reference / name, api)
+         copy_original(previous / "COMPLETE_TREE.json", reference / "COMPLETE_TREE.json", api)
+         api["write_json"](reference / "WORKING_ARTIFACTS.json", wanted)
++        retained_auxiliary = []
++        for row in auxiliary:
++            target = reference / "PROVIDER_AUXILIARY" / row["path"]
++            copy_original(selected / row["path"], target, api)
++            require(target.stat().st_size == row["bytes"] and sha(target) == row["sha256"],
++                    "Provider auxiliary file changed after complete mount inventory")
++            retained_auxiliary.append({**row, "path": target.relative_to(raw).as_posix()})
+         predecessor = None
+         if config["controller_predecessor_admission"] is not None:
+             predecessor = raw / "inputs/consumed_predecessor"
+@@ -227,6 +263,7 @@
+                 copy_original(previous / source, predecessor / target, api)
+         input_bytes = all_mount_bytes + sum(r["bytes"] for r in api["inventory"](cold))
+         input_bytes += sum(r["bytes"] for r in api["inventory"](raw / "inputs"))
++        input_bytes += sum(r["bytes"] for r in api["inventory"](reference))
+         total = all_mount_bytes + sum(r["bytes"] for r in api["inventory"](workspace))
+         total += sum(r["bytes"] for r in api["inventory"](working))
+         require(input_bytes <= total <= 2 * 1024**3, "Actual input and task storage exceed the registered bound")
+@@ -237,7 +274,12 @@
+             "source_account_matches_consumer": True, "kernel_source": config["kernel_source"],
+             "version_evidence": VERSION_EVIDENCE, "provider_reported_mount_version": None,
+             "artifact_scope": SCOPE, "registered_working_artifacts_sha256": parent["registered_working_artifacts_sha256"],
+-            "mounted_working_artifacts": selected_rows, "mounted_artifact_inventory_is_complete": True,
++            "mounted_working_artifacts": registered, "mounted_artifact_inventory_is_complete": True,
++            "all_selected_regular_files": selected_rows, "provider_auxiliary_files": auxiliary,
++            "provider_auxiliary_policy": PROVIDER_AUXILIARY_POLICY,
++            "retained_provider_auxiliary_files": retained_auxiliary,
++            "all_provider_auxiliary_files_retained_exact": True,
++            "actual_provider_auxiliary_bytes": sum(row["bytes"] for row in auxiliary),
+             "all_registered_working_artifacts_hashes_verified": True, "unexpected_mount_files": [],
+             "mount_symlinks_or_special_files": [], "actual_mounted_artifact_bytes": sum(r["bytes"] for r in wanted),
+             "actual_all_input_mount_bytes": all_mount_bytes, "provider_logs_and_router_metadata_required_in_mount": False,

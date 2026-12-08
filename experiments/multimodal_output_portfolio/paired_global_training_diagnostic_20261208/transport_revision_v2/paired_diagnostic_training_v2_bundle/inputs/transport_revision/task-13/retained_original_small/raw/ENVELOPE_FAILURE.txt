@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/tmp/hepta-source-a0ury9da/train.py", line 342, in main
+    cold_result = cold.prepare(CONFIG, protocol, task, workspace, root, working, globals())
+  File "/tmp/ndu-proper-diag-88bf-858cd3ef9a90-13/raw/operations/paired_diagnostic_cold_input_v1.py", line 178, in prepare
+    require(selected_rows == wanted, "Selected original working artifacts are missing, repeated, changed or additional")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta-source-a0ury9da/train.py", line 45, in require
+    raise ValueError(message)
+ValueError: Selected original working artifacts are missing, repeated, changed or additional

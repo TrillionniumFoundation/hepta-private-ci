@@ -1,0 +1,13 @@
+{
+  "command": "python -B paired_diagnostic_transport_revision_v2/build_sealed_revision_v2.py",
+  "entire_generated_prefix_preserved": true,
+  "new_neural_calls": 0,
+  "new_optimizer_updates": 0,
+  "new_provider_calls": 0,
+  "observed_exception": "AssertionError",
+  "observed_exit_code": 1,
+  "observed_failed_expression": "assert set(plan) == set(original_plan)",
+  "reason": "Original execution plan contains status, admission flags and explicit per-task dependency IDs; constructing a minimal plan would omit them. The guard rejected this before any archive or science execution.",
+  "schema": "hepta.transport-revision.metadata-builder-failure.v2",
+  "source_sha256": "eeda140677b2705be45d778fb04cff151c14005c876efb1a3d4ff5e73881fb36"
+}
