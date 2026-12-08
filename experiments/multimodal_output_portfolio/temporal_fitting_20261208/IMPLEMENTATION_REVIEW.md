@@ -1,0 +1,17 @@
+# Implementation review and recovery status
+
+The implementation has a complete new plan, generator update worker, checkpoint continuation, five-part qualification, full registry, two-horizon actual-media evaluation and strict statistics. Eleven Python files extend the original 49 files plus manifest. The existing numerical objective, sampled kernel and old protocols are unchanged.
+
+The worker backpropagates negative full K4 surrogate/15 at fixed parameters for all masks, preserves actual None gradients, records preclip evidence, performs one generator-only clipped Adam step, then commits the complete history. It saves the canonical score separately. H1's analytically absent temporal paths must be zero or unused; H3 is not forced to show a favorable nonzero realization. Failed states retain parameters, buffers, Adam, history and actual gradients.
+
+Cold continuation binds model, persistent/nonpersistent buffers, execution flags, Adam, history, owned streams and all source/runtime/run identities. A new complete second-update fixture compares direct and cold-restored execution with nonempty Adam. H1-U24/H1-U72 prefix equality compares the five scientific components, not their deliberately different binding metadata or serialized files.
+
+The independent registry verifies all 960 updates/14,400 mask receipts, checkpoint chains, frozen heads, Adam layout and eight H1 prefix equalities without model instantiation. The TEST collector requires all 224 cohorts, exact cases, checkpoint-owner bindings, original scalar metrics and actual codec readbacks. Pure analysis checks all 13,440 cells and 21 metric domains before the 96 paired contrasts and shared source bootstrap. No successful-subset or endpoint selection is available.
+
+The root agent independently reviewed the pure analysis/registry implementations and read the evaluator/collector. Six pure synthetic analysis tests actually passed; they generated no requests or media. The full 52 PyTorch component tests and all new scientific qualification/training/TEST remain pending at this review stage. Formatter-only work is not qualification.
+
+An unexpected scratch reset occurred during final formatting. It was not caused by the scientific worker. The source-audit agent retained all eleven original/formatted new files and format receipts in its tool store and ROG workspace. The original 49-file snapshot plus inputs remain in the pinned remote `proper_fitting_source_payload.zip` (SHA `d446bbd24a674e50d34dce60fc2ae2291ba6067f4a387fe86827ccb5e550e936`). Recovery must verify the original manifest `36303c54bf4b34043eabc877824888a3eaa782f99029343a67dddba1e9aa2cb9`, every inherited byte, all eleven formatter outputs, and both machine-protocol pins before sealing. No scientific rerun is needed for this filesystem recovery.
+
+The formatter preserved ten ASTs exactly. In the registry test it removed the single unused `import json` node to close Ruff F401; all remaining AST nodes are unchanged. This is an explicit non-scientific formatting exception, not a change to population, objective or assertions. Final formatting/byte verification receipts must be retained with the source seal.
+
+This study measures conditional-law fitting and temporal learnability on the existing restoration task. Its numerical/PRNG restrictions and finite neural class remain explicit. Neither code review, qualification, nonzero gradients nor parameter changes establish NDU superiority, natural semantic capability or global neural optimality.
