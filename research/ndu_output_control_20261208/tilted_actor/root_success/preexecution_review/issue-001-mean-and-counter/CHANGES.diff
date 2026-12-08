@@ -1,0 +1,28 @@
+--- root_success_paired_gradient_v1.py.before
++++ root_success_paired_gradient_v1.py
+@@ -26,12 +26,12 @@
+ 
+ def root_plan(study_seed, estimate_index, max_roots):
+     q.require(type(study_seed) is int and 0 <= study_seed < 2**63
+-              and type(estimate_index) is int and estimate_index >= 0
++              and type(estimate_index) is int and 0 <= estimate_index and 12 * estimate_index + 11 < 2**63
+               and type(max_roots) is int and 1 <= max_roots <= 12,
+               "Predeclare a finite root population and owned stream identity")
+     plans = []
+     for attempt in range(max_roots):
+-        counter = estimate_index * max_roots + attempt
++        counter = estimate_index * 12 + attempt
+         coin_seed = int(q.digest([PROFILE, "acceptance", study_seed, estimate_index, attempt])[:16], 16)
+         seeds = [q.seed_identity(study_seed, counter, "D", "data")]
+         seeds.extend(q.seed_identity(study_seed, counter, "D", case, path, kind)
+@@ -104,6 +104,10 @@
+                 role="D", study_seed=study_seed, counter=plan["counter"], output=directory / "D")
+             qualified.verify_packet(packet)
+             value = packet["receipt"]["sample_q"]
++            q.require(packet["receipt"]["role"] == "D" and packet["receipt"]["condition"] == condition
++                      and len(packet["X"]) == 4 and packet["receipt"]["X"] == packet["X"]
++                      and value == math.fsum(packet["X"]) / 4,
++                      "The verified whole D4 packet and its actual canonical mean must match this root")
+             actual_plan = packet["receipt"]["sampling"]
+             actual_seeds = [actual_plan["data_seed"], *[stream[k] for group in actual_plan["groups"]
+                 for stream in group["streams"] for k in ("core_seed", "emission_seed")]]
