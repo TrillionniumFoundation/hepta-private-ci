@@ -16,6 +16,7 @@ use crate::ClusterConfidencePlan;
 use crate::CrossFoldPartitionV1;
 use crate::EvaluationDirectionV1;
 use crate::HoldoutWriterFenceV1;
+use crate::IndependentEvaluationDispositionV1 as Disposition;
 use crate::MetricContractV1;
 use crate::OpeAction;
 use crate::OpePlan;
@@ -511,6 +512,33 @@ fn product_runner_binds_estimator_receipts_and_persists_signed_decision() {
     assert!(!qualified.evidence_digest.is_zero());
     assert_eq!(sink.persisted, vec![qualified.publication_digest]);
     assert!(!qualified.authority.grants_any());
+    assert!(qualified.validate_integrity().is_ok());
+
+    let mut changed_decision = qualified.clone();
+    changed_decision.decision.decision.evaluation_id = id("substituted-evaluation");
+    assert!(changed_decision.validate_integrity().is_err());
+
+    let mut changed_baseline = qualified.clone();
+    changed_baseline.decision.decision.baseline_id = id("substituted-baseline");
+    assert!(changed_baseline.validate_integrity().is_err());
+
+    let mut changed_disposition = qualified.clone();
+    let disposition = &mut changed_disposition.decision.decision.disposition;
+    *disposition = match *disposition {
+        Disposition::EligibleForIndependentSelection => Disposition::Ineligible,
+        Disposition::Ineligible | Disposition::InsufficientEvidence => {
+            Disposition::EligibleForIndependentSelection
+        }
+    };
+    assert!(changed_disposition.validate_integrity().is_err());
+
+    let mut changed_metrics = qualified.clone();
+    changed_metrics
+        .decision
+        .decision
+        .failed_metrics
+        .push(id("substituted-metric"));
+    assert!(changed_metrics.validate_integrity().is_err());
 
     let mut changed_generator = qualified;
     changed_generator.generator.principal_id = id("substituted-generator");

@@ -574,9 +574,16 @@ fn product_qualification_evidence_digest(receipt: &ProductQualificationReceiptV1
 }
 
 fn product_qualification_seal(receipt: &ProductQualificationReceiptV1) -> Digest32 {
-    let mut bytes = b"hepta.intelligence-eval.product-qualification-receipt.v1".to_vec();
+    let mut bytes = b"hepta.intelligence-eval.product-qualification-receipt.v2".to_vec();
     bytes.extend_from_slice(product_qualification_evidence_digest(receipt).as_array());
     bytes.extend_from_slice(receipt.evidence_digest.as_array());
+    // Keep the evidence digest stable for existing signed publications.
+    let decision = &receipt.decision.decision;
+    push_id(&mut bytes, &decision.evaluation_id);
+    push_id(&mut bytes, &decision.candidate_id);
+    push_id(&mut bytes, &decision.baseline_id);
+    bytes.push(decision.disposition.tag());
+    push_ids(&mut bytes, &decision.failed_metrics);
     Digest32::of_bytes(&bytes)
 }
 
