@@ -1,5 +1,10 @@
 # Observed GoalError numerical repair: isolated native evidence
 
+This record describes the numerical-repair stage published at
+`e98dfdd9f74bbc25d63601eb73de0c7e9ab5fc8e`. The subsequent source-bound inference
+stage also extends the math/storage test file; see `SOURCE_BOUND_SCOPE.md` for
+its current identities and the larger, overlapping twelve-test validation.
+
 Base: `ba31fbf3e0e0f63bb123a686159cf2077d76e068`. Changed production files:
 `codex-rs/hepta-agentd/src/observed_goal_error_fit.rs` and
 `codex-rs/hepta-agentd/src/observed_goal_error_math_tests.rs`.

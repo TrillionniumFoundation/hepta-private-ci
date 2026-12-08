@@ -309,6 +309,15 @@ fn research_candidate_cold_restore_is_bit_exact_and_partial_or_changed_sources_r
         recovered.model().estimate_goal_error(&rows[0].features)?,
         completed.model().estimate_goal_error(&rows[0].features)?
     );
+    let source = super::inference_tests::observation(&parent)?;
+    assert_eq!(
+        recovered
+            .model()
+            .estimate_semantic_candidate_v1(&source, "program.left")?,
+        completed
+            .model()
+            .estimate_semantic_candidate_v1(&source, "program.left")?
+    );
     assert_ne!(
         recovered.model().numerical_digest(),
         parent.numerical_digest()

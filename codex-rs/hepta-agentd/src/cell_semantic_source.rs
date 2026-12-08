@@ -138,6 +138,7 @@ pub struct SoftwarePredictionObservationV1 {
     request: SoftwareInferenceRequestV1,
     encoder: SemanticEncoderIdentityV1,
     checkpoint_digest: Digest32,
+    base_digest: Digest32,
     implementation_digest: Digest32,
     activations: [SemanticActivationV1; 2],
     cost: SemanticInferenceCostV1,
@@ -157,6 +158,9 @@ impl SoftwarePredictionObservationV1 {
     }
     pub fn checkpoint_digest(&self) -> Digest32 {
         self.checkpoint_digest
+    }
+    pub fn base_digest(&self) -> Digest32 {
+        self.base_digest
     }
     pub fn implementation_digest(&self) -> Digest32 {
         self.implementation_digest
@@ -372,6 +376,7 @@ impl SoftwarePredictionObservationV1 {
             request,
             encoder: response.encoder_identity,
             checkpoint_digest: expected.checkpoint,
+            base_digest: expected.base,
             implementation_digest: Digest32::of_bytes(expected.implementation_manifest),
             activations: activations
                 .try_into()

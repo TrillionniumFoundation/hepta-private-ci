@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/workspace/scratch/458998bcb854/tooling/bin/just",
+    "fmt",
+    "--base",
+    "881ee4e884c6d554a0666f126f4c18e1cb49092e"
+  ],
+  "cwd": "/hepta-audit-043f/cell-dependency-fix/codex-rs",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "==> Rust formatter failed\n$ rustfmt --edition 2024 --config imports_granularity=Item,skip_children=true -- /hepta-audit-043f/cell-dependency-fix/codex-rs/hepta-agentd/src/cell_semantic_source.rs\n[Errno 2] No such file or directory: 'rustfmt'\nFormatting failed: Rust\nerror: recipe `fmt` failed on line 51 with exit code 1\n",
+  "before_sha256": {
+    "codex-rs/hepta-agentd/src/cell_semantic_source.rs": "a65aea56031cfe04ed592f40c6d77aa2be741643becc07a0d16fc487a91946ce",
+    "codex-rs/hepta-agentd/src/observed_goal_error.rs": "5aa1377538ea82baaea399e567e73a10d71c7f49d1856e6eb764ddaa19599ec8",
+    "codex-rs/hepta-agentd/src/observed_goal_error_inference.rs": "6ba64f427f86009ecbb157b12b77f9fdb5508d5b9123f8e3f97dda99a58d2fcb",
+    "codex-rs/hepta-agentd/src/observed_goal_error_inference_tests.rs": "755d78bf05d6d330c6f5d5ea7c98a518fe9a1fb8db01df2f72fd2e994fd4b873",
+    "codex-rs/hepta-agentd/src/observed_goal_error_math_tests.rs": "3a2c52501861ca707a0d4e67e107e81d0e57c986e06c638c429520a00ed7601b"
+  },
+  "after_sha256": {
+    "codex-rs/hepta-agentd/src/cell_semantic_source.rs": "a65aea56031cfe04ed592f40c6d77aa2be741643becc07a0d16fc487a91946ce",
+    "codex-rs/hepta-agentd/src/observed_goal_error.rs": "5aa1377538ea82baaea399e567e73a10d71c7f49d1856e6eb764ddaa19599ec8",
+    "codex-rs/hepta-agentd/src/observed_goal_error_inference.rs": "6ba64f427f86009ecbb157b12b77f9fdb5508d5b9123f8e3f97dda99a58d2fcb",
+    "codex-rs/hepta-agentd/src/observed_goal_error_inference_tests.rs": "755d78bf05d6d330c6f5d5ea7c98a518fe9a1fb8db01df2f72fd2e994fd4b873",
+    "codex-rs/hepta-agentd/src/observed_goal_error_math_tests.rs": "3a2c52501861ca707a0d4e67e107e81d0e57c986e06c638c429520a00ed7601b"
+  },
+  "source_unchanged": true,
+  "tests_rerun": false,
+  "scope": "Final v3 source, no pretty_assertions addition. Local rustfmt unavailable. Actual pinned per-file formatter/check on Rog passed, preserved in source-bound evidence."
+}
