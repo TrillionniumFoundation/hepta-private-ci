@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.checkpoint-publication.v1",
+  "branch": "work/cell-continuation-ca1a-checkpoint-20261208-v2",
+  "head": "6b68c1e37fac072a580feeaa5da1d2fc9b762b00",
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import pathlib,hashlib,subprocess,json,re; p=pathlib.Path('/home/qian-qi/.local/state/hepta-cell-research/root-memory-service-ca1a-20261208-v2.bundle'); assert hashlib.sha256(p.read_bytes()).hexdigest()=='01338d4830def3a0598f074744e6bcafe77d0b7fa9bfc6446de55c977161b19c'; branch='refs/heads/work/cell-continuation-ca1a-checkpoint-20261208-v2'; expected='6b68c1e37fac072a580feeaa5da1d2fc9b762b00'; f=subprocess.run(['/usr/bin/git','fetch',str(p),'HEAD:'+branch],capture_output=True,text=True); print(json.dumps({'phase':'fetch','exit_code':f.returncode,'stdout':f.stdout,'stderr':f.stderr}),flush=True); f.check_returncode(); assert subprocess.check_output(['/usr/bin/git','rev-parse',branch],text=True).strip()==expected; u=subprocess.run(['/usr/bin/git','push','origin',branch+':'+branch],capture_output=True,text=True); red=lambda s: re.sub(r'https?://[^\\\\s]+','[remote-url]',s); print(json.dumps({'phase':'push','exit_code':u.returncode,'head':expected,'stdout':red(u.stdout),'stderr':red(u.stderr)}),flush=True); raise SystemExit(u.returncode)\"\n    ],\n    \"created_unix_ms\": 1796711779846,\n    \"cwd\": \"/home/qian-qi/.local/state/hepta-cell-research/git-checkpoint-ca1a-v1/repo.git\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2545e0e06-e37d-1ad1b\",\n    \"idempotency_key\": \"hepta-ca1a-root-memory-service-publication-20261208-v2\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2545e0e06-e37d-1ad1b\",\n    \"request_digest\": \"a6fc7d8abfb20933648cd1d6d989b776cbfdf8eff0601962ae35eaec7cdef38a\",\n    \"request_fingerprint\": 12032630339302197555,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2545e0e06-e37d-1ad1b\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2545e0e06-e37d-1ad1b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "readbacks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1796711814123,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2545e0e06-e37d-1ad1b\",\n  \"launch_nonce\": \"bce9667a94a1b9c118917b2601013f54\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 903,\n      \"stored\": 903\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2545e0e06-e37d-1ad1b\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227068617365223a20226665746368222c2022657869745f636f6465223a20302c20227374646f7574223a2022222c2022737464657272223a202246726f6d202f686f6d652f7169616e2d71692f2e6c6f63616c2f73746174652f68657074612d63656c6c2d72657365617263682f726f6f742d6d656d6f72792d736572766963652d636131612d32303236313230382d76322e62756e646c655c6e202a205b6e6577207265665d20202020202020202048454144202020202020202d3e20776f726b2f63656c6c2d636f6e74696e756174696f6e2d636131612d636865636b706f696e742d32303236313230382d76325c6e227d0a7b227068617365223a202270757368222c2022657869745f636f6465223a20302c202268656164223a202236623638633165333766616330373261353830666565616135646131643266633962373632623030222c20227374646f7574223a2022222c2022737464657272223a202272656d6f74653a205c6e72656d6f74653a2043726561746520612070756c6c207265717565737420666f722027776f726b2f63656c6c2d636f6e74696e756174696f6e2d636131612d636865636b706f696e742d32303236313230382d763227206f6e20476974487562206279207669736974696e673a20202020202020205c6e72656d6f74653a2020202020205b72656d6f74652d75726c5d20202020202020205c6e72656d6f74653a205c6e72656d6f74653a2047697448756220666f756e64203132332076756c6e65726162696c6974696573206f6e205472696c6c696f6e6e69756d466f756e646174696f6e2f68657074612d707269766174652d636927732064656661756c74206272616e636820283120637269746963616c2c20343620686967682c203633206d6f6465726174652c203133206c6f77292e20546f2066696e64206f7574206d6f72652c2076697369743a20202020202020205c6e72656d6f74653a2020202020205b72656d6f74652d75726c5d20202020202020205c6e72656d6f74653a205c6e546f205b72656d6f74652d75726c5d5c6e202a205b6e6577206272616e63685d202020202020776f726b2f63656c6c2d636f6e74696e756174696f6e2d636131612d636865636b706f696e742d32303236313230382d7632202d3e20776f726b2f63656c6c2d636f6e74696e756174696f6e2d636131612d636865636b706f696e742d32303236313230382d76325c6e227d0a\",\n    \"eof\": true,\n    \"next_offset\": 903,\n    \"offset\": 0,\n    \"size\": 903,\n    \"text\": \"{\\\"phase\\\": \\\"fetch\\\", \\\"exit_code\\\": 0, \\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"From /home/qian-qi/.local/state/hepta-cell-research/root-memory-service-ca1a-20261208-v2.bundle\\\\n * [new ref]         HEAD       -> work/cell-continuation-ca1a-checkpoint-20261208-v2\\\\n\\\"}\\n{\\\"phase\\\": \\\"push\\\", \\\"exit_code\\\": 0, \\\"head\\\": \\\"6b68c1e37fac072a580feeaa5da1d2fc9b762b00\\\", \\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"remote: \\\\nremote: Create a pull request for 'work/cell-continuation-ca1a-checkpoint-20261208-v2' on GitHub by visiting:        \\\\nremote:      [remote-url]        \\\\nremote: \\\\nremote: GitHub found 123 vulnerabilities on TrillionniumFoundation/hepta-private-ci's default branch (1 critical, 46 high, 63 moderate, 13 low). To find out more, visit:        \\\\nremote:      [remote-url]        \\\\nremote: \\\\nTo [remote-url]\\\\n * [new branch]      work/cell-continuation-ca1a-checkpoint-20261208-v2 -> work/cell-continuation-ca1a-checkpoint-20261208-v2\\\\n\\\"}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "{\"ref\":\"refs/heads/work/cell-continuation-ca1a-checkpoint-20261208-v2\",\"node_id\":\"REF_kwDOTrgxoNoAPXJlZnMvaGVhZHMvd29yay9jZWxsLWNvbnRpbnVhdGlvbi1jYTFhLWNoZWNrcG9pbnQtMjAyNjEyMDgtdjI\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/work/cell-continuation-ca1a-checkpoint-20261208-v2\",\"object\":{\"sha\":\"6b68c1e37fac072a580feeaa5da1d2fc9b762b00\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/6b68c1e37fac072a580feeaa5da1d2fc9b762b00\"}}",
+          "title": "cell-continuation-ca1a-checkpoint-20261208-v2",
+          "modified_date": null,
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/work/cell-continuation-ca1a-checkpoint-20261208-v2",
+          "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/work/cell-continuation-ca1a-checkpoint-20261208-v2",
+          "display_title": "cell-continuation-ca1a-checkpoint-20261208-v2",
+          "structuredContent": {
+            "title": "cell-continuation-ca1a-checkpoint-20261208-v2",
+            "content": "{\"ref\":\"refs/heads/work/cell-continuation-ca1a-checkpoint-20261208-v2\",\"node_id\":\"REF_kwDOTrgxoNoAPXJlZnMvaGVhZHMvd29yay9jZWxsLWNvbnRpbnVhdGlvbi1jYTFhLWNoZWNrcG9pbnQtMjAyNjEyMDgtdjI\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/work/cell-continuation-ca1a-checkpoint-20261208-v2\",\"object\":{\"sha\":\"6b68c1e37fac072a580feeaa5da1d2fc9b762b00\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/6b68c1e37fac072a580feeaa5da1d2fc9b762b00\"}}",
+            "display_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/work/cell-continuation-ca1a-checkpoint-20261208-v2"
+          }
+        },
+        "isError": false
+      }
+    }
+  ]
+}

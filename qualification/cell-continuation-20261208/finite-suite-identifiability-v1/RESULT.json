@@ -1,0 +1,111 @@
+{
+  "case_results": [
+    {
+      "case_id": "saturated_mutant",
+      "designs": [
+        {
+          "design": "one_uniform_check",
+          "failure_combinations": 1,
+          "risk_denominator": 4,
+          "risk_numerator": 1,
+          "sample_count": 4
+        },
+        {
+          "design": "four_iid_with_replacement",
+          "failure_combinations": 175,
+          "risk_denominator": 256,
+          "risk_numerator": 175,
+          "sample_count": 256
+        },
+        {
+          "design": "one_draw_repeated_four_times",
+          "failure_combinations": 1,
+          "risk_denominator": 4,
+          "risk_numerator": 1,
+          "sample_count": 4
+        },
+        {
+          "design": "four_uniform_without_replacement",
+          "failure_combinations": 24,
+          "risk_denominator": 1,
+          "risk_numerator": 1,
+          "sample_count": 24
+        }
+      ],
+      "error_vector": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "original_indices": [
+        17,
+        8,
+        9,
+        10
+      ],
+      "original_result_sha256": "368d4df07c51c44040131d30dcab751b52b2a6594a2b5dc19f3ac052f1450e71"
+    },
+    {
+      "case_id": "saturated_abs_mutant",
+      "designs": [
+        {
+          "design": "one_uniform_check",
+          "failure_combinations": 1,
+          "risk_denominator": 4,
+          "risk_numerator": 1,
+          "sample_count": 4
+        },
+        {
+          "design": "four_iid_with_replacement",
+          "failure_combinations": 175,
+          "risk_denominator": 256,
+          "risk_numerator": 175,
+          "sample_count": 256
+        },
+        {
+          "design": "one_draw_repeated_four_times",
+          "failure_combinations": 1,
+          "risk_denominator": 4,
+          "risk_numerator": 1,
+          "sample_count": 4
+        },
+        {
+          "design": "four_uniform_without_replacement",
+          "failure_combinations": 24,
+          "risk_denominator": 1,
+          "risk_numerator": 1,
+          "sample_count": 24
+        }
+      ],
+      "error_vector": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "original_indices": [
+        17,
+        8,
+        9,
+        10
+      ],
+      "original_result_sha256": "5570d4c672d80c6a8056a6374b7c03143b079e78267eaeaa341ed19cf42f88c9"
+    }
+  ],
+  "conditional_claim": "finite suite any-failure probabilities under stated sampling laws",
+  "domain": [
+    -333333334,
+    0,
+    1,
+    2
+  ],
+  "independent_confirmation_samples": 0,
+  "native_authority": false,
+  "new_candidate_executions": 0,
+  "new_model_forwards": 0,
+  "new_training_fits": 0,
+  "protocol_sha256": "c654975724b9e13bb07236da2aa4ff1210879bc705fa7c72f6746dd9abf485c6",
+  "schema": "hepta.finite-suite-identifiability.v1",
+  "status": "EXACT_READ_ONLY_DERIVATION"
+}
