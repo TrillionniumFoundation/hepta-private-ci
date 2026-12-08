@@ -110,6 +110,7 @@ mod shared_terminal_source_binding;
 mod source_memory_artifact;
 mod source_memory_observation;
 mod source_memory_raw;
+mod external_finite_observation;
 mod state;
 pub use cell_head_artifact_publication::CELL_HEAD_PUBLICATION_PROFILE_V1;
 pub use cell_head_artifact_publication::CellHeadPublicationErrorV1;
@@ -280,6 +281,9 @@ pub use shared_terminal_runtime::native_terminal_capture_payload_v1;
 pub use shared_terminal_runtime::native_terminal_outcome_relation_payload_v1;
 pub use source_memory_artifact::SourceMemoryArtifactPinsV1;
 pub use source_memory_artifact::SourceMemoryArtifactV1;
+pub use external_finite_observation::ExternalFiniteObservationPinsV1;
+pub use external_finite_observation::ExternalFiniteObservationV1;
+pub use external_finite_observation::ExternalFiniteSuiteResultV1;
 pub use source_memory_observation::SourceMemoryInferenceCostV1;
 pub use source_memory_observation::SourceMemoryObservationV1;
 #[doc(hidden)]
