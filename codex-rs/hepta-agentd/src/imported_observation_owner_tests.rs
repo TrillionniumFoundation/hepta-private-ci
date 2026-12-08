@@ -4,6 +4,8 @@ use serde_json::Value;
 
 #[path = "imported_count_realm_tests_support.rs"]
 mod realm;
+#[path = "imported_count_update_tests.rs"]
+mod count_update;
 
 fn budget() -> SharedReplayConsumerBudgetV1 {
     SharedReplayConsumerBudgetV1 { maximum_content_bytes:4*1024*1024,maximum_elapsed_micros:10_000_000 }

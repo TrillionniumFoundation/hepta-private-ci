@@ -18,6 +18,10 @@ pub(crate) use dataset::{ImportedObservationDatasetV1,ImportedObservationDataset
 #[path = "imported_count_request.rs"]
 mod request;
 pub(crate) use request::{ImportedCountModeV1,ImportedCountRequestV1,imported_count_parameter_scope_v1};
+#[path = "imported_count_update.rs"]
+pub(super) mod update;
+#[path = "imported_count_artifact.rs"]
+pub(super) mod artifact;
 #[cfg(test)]
 #[path = "imported_observation_owner_tests.rs"]
 mod tests;
