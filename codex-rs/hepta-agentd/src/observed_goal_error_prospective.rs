@@ -151,4 +151,14 @@ impl ObservedGoalErrorShadowV1 {
         }
         self.preflight(&policies.identity, policies.objective).await
     }
+
+    pub(crate) async fn require_historical_prospective_current(
+        &self, policies: &ProspectiveGoalErrorPoliciesV1,
+    ) -> SemanticPredictionResultV1<()> {
+        if policies.selection != self.selection_digest
+            || policies.candidate != self.manifest.manifest.bytes_digest {
+            return Err("recorded policies belong to another original selection".into());
+        }
+        self.require_recorded_source_current(&policies.identity, policies.objective).await
+    }
 }
