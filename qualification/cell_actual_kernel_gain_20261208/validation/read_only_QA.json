@@ -1,0 +1,188 @@
+{
+  "status": "COMPLETED",
+  "counts": {
+    "observe_attempted": 768,
+    "observe_completed": 768,
+    "validated_steps": 768,
+    "models_constructed": 6
+  },
+  "body_wall": 0.07716821099893423,
+  "body_cpu": 0.5847023490000001,
+  "cases": [
+    {
+      "name": "scalar_contraction",
+      "status": "COMPLETED",
+      "expected_checks_passed": true,
+      "certificate": {
+        "passes": true,
+        "meaning": "sufficient_real_map_certificate",
+        "gate_bound": "exact_half",
+        "kappa": "3/4",
+        "Av": [
+          "3/4"
+        ],
+        "ordinary_max_row_sum": "3/4"
+      },
+      "final_states": [
+        [
+          9.523995393362969e-09
+        ],
+        [
+          -9.523995393362969e-09
+        ]
+      ],
+      "all_traces_complete": true,
+      "max_abs_state": 1.0,
+      "finite_float_max_excess": 0.0
+    },
+    {
+      "name": "weighted_nonnormal_contraction",
+      "status": "COMPLETED",
+      "expected_checks_passed": true,
+      "certificate": {
+        "passes": true,
+        "meaning": "sufficient_real_map_certificate",
+        "gate_bound": "exact_half",
+        "kappa": "3/4",
+        "Av": [
+          "1/2",
+          "3"
+        ],
+        "ordinary_max_row_sum": "3/2"
+      },
+      "final_states": [
+        [
+          5.421010862427522e-20,
+          6.899928434608413e-18
+        ],
+        [
+          -5.421010862427522e-20,
+          -6.899928434608413e-18
+        ]
+      ],
+      "all_traces_complete": true,
+      "max_abs_state": 1.0,
+      "finite_float_max_excess": 0.0
+    },
+    {
+      "name": "scalar_bistable",
+      "status": "COMPLETED",
+      "expected_checks_passed": true,
+      "certificate": {
+        "passes": false,
+        "meaning": "inconclusive",
+        "gate_bound": "exact_half",
+        "kappa": "999/1000",
+        "Av": [
+          "3/2"
+        ],
+        "ordinary_max_row_sum": "3/2"
+      },
+      "final_states": [
+        [
+          0.9575040240772688
+        ],
+        [
+          -0.9575040240772688
+        ],
+        [
+          0.0
+        ]
+      ],
+      "all_traces_complete": true,
+      "max_abs_state": 0.9575040240772688,
+      "observed_first_step_gain": 1.4868766011245198
+    },
+    {
+      "name": "diagonal_rounding_boundary",
+      "status": "COMPLETED",
+      "expected_checks_passed": true,
+      "decays": [
+        {
+          "decay": 0.0,
+          "alpha": [
+            0.5
+          ],
+          "distance": 2.3283064365386963e-10,
+          "final_states": [
+            [
+              2.3283064365386963e-10
+            ],
+            [
+              0.0
+            ]
+          ]
+        },
+        {
+          "decay": 50.0,
+          "alpha": [
+            1.0
+          ],
+          "distance": 1.0,
+          "final_states": [
+            [
+              1.0
+            ],
+            [
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "untouched_initialization",
+      "status": "COMPLETED",
+      "expected_checks_passed": true,
+      "certificate": {
+        "passes": false,
+        "meaning": "inconclusive",
+        "gate_bound": "generic_0_to_1",
+        "kappa": "999/1000",
+        "Av": [
+          "19543058355209391758064221565111509/5192296858534827628530496329220096",
+          "139441695745984014663527137581490311/83076749736557242056487941267521536"
+        ],
+        "ordinary_max_row_sum": "19543058355209391758064221565111509/5192296858534827628530496329220096"
+      }
+    }
+  ],
+  "parameter_file_QA": {
+    "files": 66,
+    "bytes": 1024,
+    "all_sha_shape_sizes_match": true
+  },
+  "executed_sources_unchanged": true,
+  "actual_parameter_controls": [
+    {
+      "case": "scalar_contraction",
+      "parameter_directory": "parameters",
+      "config_and_declared_controls_match": true
+    },
+    {
+      "case": "weighted_nonnormal_contraction",
+      "parameter_directory": "parameters",
+      "config_and_declared_controls_match": true
+    },
+    {
+      "case": "scalar_bistable",
+      "parameter_directory": "parameters",
+      "config_and_declared_controls_match": true
+    },
+    {
+      "case": "diagonal_rounding_boundary",
+      "parameter_directory": "parameters-0",
+      "config_and_declared_controls_match": true
+    },
+    {
+      "case": "diagonal_rounding_boundary",
+      "parameter_directory": "parameters-1",
+      "config_and_declared_controls_match": true
+    },
+    {
+      "case": "untouched_initialization",
+      "parameter_directory": "parameters",
+      "config_and_declared_controls_match": true
+    }
+  ]
+}
