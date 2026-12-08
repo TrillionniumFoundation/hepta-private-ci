@@ -258,6 +258,7 @@ async fn final_use_revalidation_rejects_changed_hnmf_context() {
         .await
         .unwrap();
     let accepted = crate::cognitive_context::revalidate_with_retrieval_context(
+        crate::cognitive_context::test_context_plans(),
         &store,
         &owner,
         &snapshot.snapshot_digest,
@@ -283,6 +284,7 @@ async fn final_use_revalidation_rejects_changed_hnmf_context() {
         calls: Arc::new(AtomicUsize::new(0)),
     });
     let rejected = crate::cognitive_context::revalidate_with_retrieval_context(
+        crate::cognitive_context::test_context_plans(),
         &store,
         &owner,
         &snapshot.snapshot_digest,
