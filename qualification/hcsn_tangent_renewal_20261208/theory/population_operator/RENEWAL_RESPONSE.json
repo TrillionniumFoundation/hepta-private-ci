@@ -1,0 +1,321 @@
+{
+  "scope": "Discrete complete-population linear response converges to the analytic zero-drift moving-boundary renewal susceptibility at three fixed nonzero frequencies; not a proof of arbitrary nonlinear PDE or gradient convergence.",
+  "continuum": {
+    "diffusion": 0.7,
+    "upper": 1.0,
+    "reset": 0.6,
+    "delay": 0.4,
+    "boundary": 0.0,
+    "exact_stationary_rate": 1.0
+  },
+  "resolvent_equation": "(z I-F) delta_probability=g_old+z*g_new, z=exp(i*omega*dt)",
+  "probability_state": "All activity cell masses and all deterministic-refractory age bin masses",
+  "observed_flux": "Old-state instantaneous physical flux used by the controller, not interval emission divided by dt",
+  "frequencies": [
+    0.3,
+    1.2,
+    3.0
+  ],
+  "rows": [
+    {
+      "grid": {
+        "cells": 16,
+        "delay_steps": 10,
+        "dt": 0.04,
+        "upper": 1.0,
+        "reset": 0.6,
+        "lower_guard": -0.2,
+        "upper_guard": 0.4,
+        "source_width_cells": 1.5
+      },
+      "complete_probability_state_dimension": 26,
+      "stationary_rate": 1.0056125215203342,
+      "map_column_mass_error": 2.220446049250313e-16,
+      "boundary_input_total_mass_error": 4.163336342344337e-17,
+      "boundary_input_calibration": {
+        "old_input_next_b": 0.0,
+        "new_input_next_b": 1.0
+      },
+      "responses": [
+        {
+          "frequency": 0.3,
+          "discrete_chi": [
+            1.4337172406868044,
+            0.08077704089571407
+          ],
+          "continuum_chi": [
+            1.4283951872716858,
+            0.08125514760429227
+          ],
+          "absolute_error": 0.005343485620656523,
+          "relative_error": 0.003734863366020603,
+          "linear_solve_residual_max": 1.420594488758739e-17,
+          "probability_tangent_total_mass": 9.586045042543787e-15
+        },
+        {
+          "frequency": 1.2,
+          "discrete_chi": [
+            1.4393600360516534,
+            0.3243994364969328
+          ],
+          "continuum_chi": [
+            1.4258582058425333,
+            0.32687284557585206
+          ],
+          "absolute_error": 0.013726513449073233,
+          "relative_error": 0.009383432337975877,
+          "linear_solve_residual_max": 1.4821483875836085e-17,
+          "probability_tangent_total_mass": 1.4294795105194259e-15
+        },
+        {
+          "frequency": 3.0,
+          "discrete_chi": [
+            1.4755404407440054,
+            0.82951990923331
+          ],
+          "continuum_chi": [
+            1.4158573371255736,
+            0.8441994832383177
+          ],
+          "absolute_error": 0.06146188046665154,
+          "relative_error": 0.03728507921290891,
+          "linear_solve_residual_max": 2.797157557069881e-17,
+          "probability_tangent_total_mass": 1.0065223787856362e-15
+        }
+      ]
+    },
+    {
+      "grid": {
+        "cells": 32,
+        "delay_steps": 20,
+        "dt": 0.02,
+        "upper": 1.0,
+        "reset": 0.6,
+        "lower_guard": -0.2,
+        "upper_guard": 0.4,
+        "source_width_cells": 1.5
+      },
+      "complete_probability_state_dimension": 52,
+      "stationary_rate": 1.001397038278846,
+      "map_column_mass_error": 7.771561172376096e-16,
+      "boundary_input_total_mass_error": 1.3877787807814457e-16,
+      "boundary_input_calibration": {
+        "old_input_next_b": 0.0,
+        "new_input_next_b": 1.0
+      },
+      "responses": [
+        {
+          "frequency": 0.3,
+          "discrete_chi": [
+            1.429859989961297,
+            0.08113705363697267
+          ],
+          "continuum_chi": [
+            1.4283951872716858,
+            0.08125514760429227
+          ],
+          "absolute_error": 0.0014695554105270384,
+          "relative_error": 0.0010271551299581212,
+          "linear_solve_residual_max": 8.673786784819156e-18,
+          "probability_tangent_total_mass": 1.923221650475684e-14
+        },
+        {
+          "frequency": 1.2,
+          "discrete_chi": [
+            1.4313621245449488,
+            0.3261687537423442
+          ],
+          "continuum_chi": [
+            1.4258582058425333,
+            0.32687284557585206
+          ],
+          "absolute_error": 0.005548771611159687,
+          "relative_error": 0.0037931353191304144,
+          "linear_solve_residual_max": 1.2150806165159548e-17,
+          "probability_tangent_total_mass": 5.884430829195339e-15
+        },
+        {
+          "frequency": 3.0,
+          "discrete_chi": [
+            1.4443801502790594,
+            0.8388591529567625
+          ],
+          "continuum_chi": [
+            1.4158573371255736,
+            0.8441994832383177
+          ],
+          "absolute_error": 0.02901844237213223,
+          "relative_error": 0.01760367424923222,
+          "linear_solve_residual_max": 1.4304896245381992e-17,
+          "probability_tangent_total_mass": 3.678143967084044e-15
+        }
+      ]
+    },
+    {
+      "grid": {
+        "cells": 64,
+        "delay_steps": 40,
+        "dt": 0.01,
+        "upper": 1.0,
+        "reset": 0.6,
+        "lower_guard": -0.2,
+        "upper_guard": 0.4,
+        "source_width_cells": 1.5
+      },
+      "complete_probability_state_dimension": 104,
+      "stationary_rate": 1.0003488940060028,
+      "map_column_mass_error": 1.1102230246251565e-15,
+      "boundary_input_total_mass_error": 2.0122792321330962e-16,
+      "boundary_input_calibration": {
+        "old_input_next_b": 0.0,
+        "new_input_next_b": 1.0
+      },
+      "responses": [
+        {
+          "frequency": 0.3,
+          "discrete_chi": [
+            1.428827296523211,
+            0.08122499664604083
+          ],
+          "continuum_chi": [
+            1.4283951872716858,
+            0.08125514760429227
+          ],
+          "absolute_error": 0.00043315988449659534,
+          "relative_error": 0.0003027598648309417,
+          "linear_solve_residual_max": 6.938923682345383e-18,
+          "probability_tangent_total_mass": 5.36088780944912e-14
+        },
+        {
+          "frequency": 1.2,
+          "discrete_chi": [
+            1.4282945893743793,
+            0.3266482621258766
+          ],
+          "continuum_chi": [
+            1.4258582058425333,
+            0.32687284557585206
+          ],
+          "absolute_error": 0.0024467125781858774,
+          "relative_error": 0.0016725705338839541,
+          "linear_solve_residual_max": 5.209884763068746e-18,
+          "probability_tangent_total_mass": 6.414346890526043e-15
+        },
+        {
+          "frequency": 3.0,
+          "discrete_chi": [
+            1.4297641288030283,
+            0.8420140992982287
+          ],
+          "continuum_chi": [
+            1.4158573371255736,
+            0.8441994832383177
+          ],
+          "absolute_error": 0.014077455655256805,
+          "relative_error": 0.008539911978567844,
+          "linear_solve_residual_max": 7.806443869170165e-18,
+          "probability_tangent_total_mass": 2.2618665531525623e-15
+        }
+      ]
+    },
+    {
+      "grid": {
+        "cells": 128,
+        "delay_steps": 80,
+        "dt": 0.005,
+        "upper": 1.0,
+        "reset": 0.6,
+        "lower_guard": -0.2,
+        "upper_guard": 0.4,
+        "source_width_cells": 1.5
+      },
+      "complete_probability_state_dimension": 208,
+      "stationary_rate": 1.000087200683629,
+      "map_column_mass_error": 2.220446049250313e-15,
+      "boundary_input_total_mass_error": 4.440892098500626e-16,
+      "boundary_input_calibration": {
+        "old_input_next_b": 0.0,
+        "new_input_next_b": 1.0
+      },
+      "responses": [
+        {
+          "frequency": 0.3,
+          "discrete_chi": [
+            1.428536193586864,
+            0.08124723306770704
+          ],
+          "continuum_chi": [
+            1.4283951872716858,
+            0.08125514760429227
+          ],
+          "absolute_error": 0.00014122825782918248,
+          "relative_error": 9.871239184663869e-05,
+          "linear_solve_residual_max": 4.336848725298872e-18,
+          "probability_tangent_total_mass": 2.6293270391211553e-13
+        },
+        {
+          "frequency": 1.2,
+          "discrete_chi": [
+            1.4269971912102632,
+            0.326792126733023
+          ],
+          "continuum_chi": [
+            1.4258582058425333,
+            0.32687284557585206
+          ],
+          "absolute_error": 0.0011418420203734697,
+          "relative_error": 0.0007805621856259155,
+          "linear_solve_residual_max": 5.205162950020228e-18,
+          "probability_tangent_total_mass": 4.8430571711944436e-14
+        },
+        {
+          "frequency": 3.0,
+          "discrete_chi": [
+            1.4227190563715126,
+            0.8432270908639298
+          ],
+          "continuum_chi": [
+            1.4158573371255736,
+            0.8441994832383177
+          ],
+          "absolute_error": 0.006930276902105572,
+          "relative_error": 0.004204165595008139,
+          "linear_solve_residual_max": 6.940799466385295e-18,
+          "probability_tangent_total_mass": 2.1344673779407545e-14
+        }
+      ]
+    }
+  ],
+  "refinement_orders": {
+    "0.3": [
+      1.8624013787542335,
+      1.7624082133835914,
+      1.6168708583597717
+    ],
+    "1.2": [
+      1.3067248981086874,
+      1.1813237883598287,
+      1.099481573817194
+    ],
+    "3.0": [
+      1.0827218261138427,
+      1.0435834753657662,
+      1.022401704220927
+    ]
+  },
+  "gates": {
+    "mass_columns": true,
+    "boundary_inputs_zero_mass": true,
+    "every_frequency_error_decreases": true,
+    "last_refinement_order_at_least_point_8": true,
+    "finest_relative_error_below_2_percent": true,
+    "resolvent_solves": true,
+    "zero_mass_probability_response": true
+  },
+  "all_gates_passed": true,
+  "verification_wall_seconds": 0.16484334499909892,
+  "source_sha256": {
+    "finite_volume.py": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1",
+    "verify_renewal_response.py": "886313cc1b39ec812a8ac1bbf0677ac8dee5c83fe813455419036d3c8369bd5c"
+  }
+}

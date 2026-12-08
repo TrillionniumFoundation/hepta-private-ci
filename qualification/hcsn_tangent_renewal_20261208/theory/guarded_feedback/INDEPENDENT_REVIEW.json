@@ -1,0 +1,77 @@
+{
+  "scope": "Independent source/algebra review plus two additional finite-cascade checks; no population training or rerun of sealed spectra.",
+  "source_sha256": {
+    "README.md": "3f6600f8ae73b7968474758159f692f42198f0a0e4a08896e297a662ec75af1f",
+    "guarded_controller.py": "5f4e5988f47b0379e2519b6aefef76842b0105b98d32d000c40772fce32df71b",
+    "verify_guarded.py": "50252aa379adb53daf70286d6681f80dcae0f6282d06c6341d97db699163eb04"
+  },
+  "inactive_particles_remain_in_normalization": {
+    "selected": [
+      0
+    ],
+    "count_increment": [
+      0.25
+    ],
+    "q_after": [
+      0.2
+    ],
+    "boundary_after": [
+      0.09966799462495568
+    ],
+    "iterations": 1,
+    "history": [
+      {
+        "iteration": 0,
+        "selected": [
+          0
+        ],
+        "count_increment": [
+          0.25
+        ],
+        "boundaries": [
+          0.09966799462495568
+        ]
+      }
+    ],
+    "rule": "Least monotone cascade; each selected active particle enters refractory once."
+  },
+  "no_trigger_selects_empty_least_cascade_despite_larger_fixed_set": {
+    "selected": [],
+    "count_increment": [
+      0.0
+    ],
+    "q_after": [
+      0.0
+    ],
+    "boundary_after": [
+      0.0
+    ],
+    "iterations": 1,
+    "history": [
+      {
+        "iteration": 0,
+        "selected": [],
+        "count_increment": [
+          0.0
+        ],
+        "boundaries": [
+          0.0
+        ]
+      }
+    ],
+    "rule": "Least monotone cascade; each selected active particle enters refractory once."
+  },
+  "rounded_endpoint_coordinates_rejected": [
+    -1000.0,
+    1000.0
+  ],
+  "mathematical_review": {
+    "measure_count_not_assumed_absolutely_continuous": true,
+    "given_count_derivative_scope_correct": true,
+    "effective_time_is_tau_over_mobility": true,
+    "flux_row_factor_and_boundary_column_factor_are_sylvester_equivalent": true,
+    "cross_rate_bound_exact": "11923801/12500000",
+    "direct_boundary_DAG_characteristic_is_triangular": true,
+    "infinite_population_global_existence_not_claimed": true
+  }
+}

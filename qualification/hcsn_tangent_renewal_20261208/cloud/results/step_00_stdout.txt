@@ -1,0 +1,129 @@
+{
+  "parameters": {
+    "drift": 0.0,
+    "diffusion": 1.0,
+    "upper": 1.0,
+    "reset": 0.9,
+    "delay": 1.755,
+    "baseline": -2.5,
+    "gain": 5.625,
+    "controller_time": 1.0
+  },
+  "exact": {
+    "q": "7/2",
+    "polynomial_coefficients": [
+      "1",
+      "-7/2",
+      "7/2",
+      "-1"
+    ],
+    "roots": [
+      {
+        "boundary": "-1",
+        "mean_active_time": "399/200",
+        "stationary_rate": "4/15",
+        "controller_residual": "0",
+        "controller_eigenvalue_tau_one": "-1/5",
+        "active_mass": "133/250",
+        "refractory_mass": "117/250",
+        "stable": true
+      },
+      {
+        "boundary": "0",
+        "mean_active_time": "99/200",
+        "stationary_rate": "4/9",
+        "controller_residual": "0",
+        "controller_eigenvalue_tau_one": "1/9",
+        "active_mass": "11/50",
+        "refractory_mass": "39/50",
+        "stable": false
+      },
+      {
+        "boundary": "1/2",
+        "mean_active_time": "3/25",
+        "stationary_rate": "8/15",
+        "controller_residual": "0",
+        "controller_eigenvalue_tau_one": "-1/5",
+        "active_mass": "8/125",
+        "refractory_mass": "117/125",
+        "stable": true
+      }
+    ],
+    "invariant_interval": [
+      "-2",
+      "4/5"
+    ],
+    "inward_drift": {
+      "lower": "2/5",
+      "upper": "-36/295"
+    },
+    "all_reset_gaps_positive": true
+  },
+  "folds": [
+    {
+      "boundary": 0.2847799681873928,
+      "baseline": -2.519629525027892,
+      "z": 0.7152200318126072,
+      "matching_residual": 0.0,
+      "first_derivative_residual": 2.220446049250313e-16,
+      "second_derivative": -0.685008517640886,
+      "transversality_in_baseline": 1.0
+    },
+    {
+      "boundary": -0.5525085235800782,
+      "baseline": -2.455970767432919,
+      "z": 1.5525085235800782,
+      "matching_residual": -2.220446049250313e-16,
+      "first_derivative_residual": -1.1102230246251565e-16,
+      "second_derivative": 0.40659808035831124,
+      "transversality_in_baseline": 1.0
+    }
+  ],
+  "maximum_mean_formula_error": 4.707345624410664e-14,
+  "weak_gain_checks": {
+    "boundary": 3.914546821183207e-17,
+    "rate": 0.4444444444444444,
+    "implicit_denominator": 0.6049382716049383,
+    "boundary_baseline_gradient": 1.6530612244897958,
+    "boundary_gain_gradient": 0.7346938775510203,
+    "local_eigenvalue": -0.6049382716049383,
+    "global_decay_lower_bound": 0.6032199572403351,
+    "expected_exact_boundary": "0",
+    "expected_baseline_gradient": "81/49",
+    "expected_gain_gradient": "36/49",
+    "baseline_gradient_fd": 1.6530612244181146,
+    "gain_gradient_fd": 0.7346938775498135,
+    "baseline_gradient_fd_error": 7.168110549571338e-11,
+    "gain_gradient_fd_error": 1.2068124277675452e-12
+  },
+  "trajectories": [
+    {
+      "initial": -1.8,
+      "final": -1.000000000128392,
+      "predicted_stable_equilibrium": -1.0,
+      "absolute_error": 1.2839196372738115e-10,
+      "solver_steps": 128
+    },
+    {
+      "initial": -0.25,
+      "final": -0.999999999993497,
+      "predicted_stable_equilibrium": -1.0,
+      "absolute_error": 6.503020344439392e-12,
+      "solver_steps": 119
+    },
+    {
+      "initial": 0.25,
+      "final": 0.4999999999931516,
+      "predicted_stable_equilibrium": 0.5,
+      "absolute_error": 6.848410727400278e-12,
+      "solver_steps": 104
+    },
+    {
+      "initial": 0.75,
+      "final": 0.5000000000090399,
+      "predicted_stable_equilibrium": 0.5,
+      "absolute_error": 9.039879955707875e-12,
+      "solver_steps": 118
+    }
+  ]
+}

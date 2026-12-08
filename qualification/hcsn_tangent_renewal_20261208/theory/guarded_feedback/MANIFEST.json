@@ -1,0 +1,54 @@
+{
+  "scope": "Given-count guarded controller, conditional reset-gap bounds, canonical finite-particle cascade and selected local network spectral certificates. Does not establish global infinite-population well-posedness.",
+  "files": {
+    "INDEPENDENT_REVIEW.json": {
+      "sha256": "d8f24d7912e69108f17d22ad7568d4924d34968c0474b16688b5e652de5b3038",
+      "bytes": 2045
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "sha256": "6104507ae3976c6b0bda7b1edcaa1150e85bbce33141f98e2c52f51de3f8f720",
+      "bytes": 3624
+    },
+    "README.md": {
+      "sha256": "3f6600f8ae73b7968474758159f692f42198f0a0e4a08896e297a662ec75af1f",
+      "bytes": 18091
+    },
+    "RESULTS.json": {
+      "sha256": "fc7cce37cc2678f6c348426350140370438ecc4f75714c96173b02861515cfde",
+      "bytes": 17930
+    },
+    "RESULTS.md": {
+      "sha256": "68ca742fa9a437fdd05df4dd6fcf8c9436177eb3c786146638208f14705bbc11",
+      "bytes": 6164
+    },
+    "guarded_controller.py": {
+      "sha256": "5f4e5988f47b0379e2519b6aefef76842b0105b98d32d000c40772fce32df71b",
+      "bytes": 8601
+    },
+    "verify_guarded.py": {
+      "sha256": "50252aa379adb53daf70286d6681f80dcae0f6282d06c6341d97db699163eb04",
+      "bytes": 14628
+    }
+  },
+  "checks": {
+    "python_ast_valid": true,
+    "no_future_imports": true,
+    "json_valid": true,
+    "scientific_source_hashes_match": true,
+    "independent_review_source_hashes_match": true,
+    "old_regenerative_14_files_unmodified": true
+  },
+  "inherited_regenerative_manifest_sha256": "3167a488473c157f6c25dc0ca014329ced63e052b6595715e03c2a1ced59d284",
+  "key_results": {
+    "cross_rate_network_loop_bound_exact": "11923801/12500000",
+    "cross_rate_network_loop_bound": 0.95390408,
+    "maximum_step_gradient_error": 3.458616726348396e-11,
+    "count_measure_is_not_assumed_absolutely_continuous": true,
+    "boundary_DAG_scope": "Strictly lower triangular B, diagonal W, selected operating points."
+  },
+  "reproduce": "PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python verify_guarded.py --output guard_recheck.json",
+  "primary_background": [
+    "https://arxiv.org/pdf/1406.1151",
+    "https://arxiv.org/abs/1211.0299"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "status": "Exploratory constructive experiment specified after observing the frozen 30-update BP system-identification result",
+  "scope": "Supervised algebraic compilation of three controller weights from full boundary and emitted-flux trajectories. Not the strict WeightCode protocol, terminal-label training, a pretrained-model edit, or a general replacement for BP.",
+  "source_experiment": "../population_operator/TRAINING_RESULT.json",
+  "source_protocol": "../population_operator/TRAINING_PROTOCOL.json",
+  "unknown_parameter_order": ["W[0,0]", "W[1,1]", "B[1,0]"],
+  "known_information": [
+    "All 80 post-step boundary observations for both populations",
+    "All 80 emitted event masses per dt for both populations",
+    "External forcing sequence, dt, controller times and baselines",
+    "Guard endpoints and fixed physical upper boundary",
+    "Initial boundary values and specified sparse controller topology"
+  ],
+  "information_not_used_by_compiler": [
+    "Teacher parameter values",
+    "Teacher activity density at any time",
+    "Teacher refractory-age state at any time",
+    "Physical diffusion or reset constants",
+    "Gradients, backward solves, optimizer updates, task labels"
+  ],
+  "row_selection": "Use controller steps n=1,...,79; discard step n=0, whose pre-step flux is not a preceding emitted-flux observation",
+  "flux_timing_correction": "J_n=(E_(n-1)/dt)*((L-(b_(n-1)+b_n)/2)/(L-b_n))^2; emitted flux and old-state controller flux are distinct in this numerical scheme",
+  "solve": "One numpy.linalg.lstsq call on the complete 158-by-3 design matrix, rcond=None, no ridge penalty or parameter projection",
+  "report_rank": true,
+  "report_singular_values_and_raw_condition": true,
+  "teacher_obtainment": "Retain the already public target observations; separately time a single regeneration of the declared synthetic teacher and verify it agrees with that frozen record",
+  "cost_accounting": "Separate record loading, teacher regeneration, compiler execution, and full-population forward replay; single-run illustrative timings only",
+  "gates": {
+    "design_rank": 3,
+    "maximum_parameter_error": 1e-8,
+    "maximum_boundary_and_flux_replay_error": 1e-10,
+    "maximum_population_mass_error": 1e-10,
+    "nonnegative_state": true,
+    "strict_guard": true
+  },
+  "failure_policy": "Retain rank deficiency or failed replay; do not change the frozen BP study, its targets, or this fixed linear solver to hide an adverse result."
+}

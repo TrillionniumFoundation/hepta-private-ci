@@ -1,0 +1,810 @@
+{
+  "scope": "Fine-grid consistency study of the same full discrete renewal map at the two outer boundaries, including its narrow high-branch frequency response. Exact frequency-domain elimination is not a finite time-domain state closure.",
+  "dense_reference_sha256": "29907e5ff8dd0f4ab7041c342c058a674ec3fef804d61edae5540388078657fa",
+  "maximum_dense_reference_error": 4.090989526669091e-10,
+  "frequencies": [
+    0.3,
+    1.71,
+    3.35,
+    6.0
+  ],
+  "branches": [
+    {
+      "boundary": -1.0,
+      "rows": [
+        {
+          "boundary": -1.0,
+          "grid": {
+            "cells": 256,
+            "delay_steps": 312,
+            "dt": 0.005625,
+            "upper": 1.0,
+            "reset": 0.9,
+            "lower_guard": -2.0,
+            "upper_guard": 0.8,
+            "source_width_cells": 1.5
+          },
+          "activity_and_age_dimension": 568,
+          "method": "Two tridiagonal RHS and exact rank-one correction; all age bins reconstructed",
+          "stationary_rate": 0.2666710070151312,
+          "exact_stationary_rate": 0.26666666666666666,
+          "responses": [
+            {
+              "frequency": 0.3,
+              "discrete_chi": [
+                0.14127777312930812,
+                0.038724489343278615
+              ],
+              "continuum_chi": [
+                0.14123470555514533,
+                0.03867731241670477
+              ],
+              "absolute_error": 6.387862197339759e-05,
+              "relative_error": 0.00043622542864603045,
+              "continuum_renewal_denominator_modulus": 0.9887152270673335,
+              "discrete_rank_one_denominator_modulus": 0.9883986790418042,
+              "full_original_JVP_resolvent_residual": 2.0762956351194468e-17,
+              "reconstructed_age_bins": 312,
+              "full_probability_tangent_total_mass": 2.860933616333797e-12
+            },
+            {
+              "frequency": 1.71,
+              "discrete_chi": [
+                0.1717559968093376,
+                0.3180858093787396
+              ],
+              "continuum_chi": [
+                0.1700823755823469,
+                0.3190445630655735
+              ],
+              "absolute_error": 0.001928786313579455,
+              "relative_error": 0.005334790091958087,
+              "continuum_renewal_denominator_modulus": 1.0058939017289141,
+              "discrete_rank_one_denominator_modulus": 1.0071751113411385,
+              "full_original_JVP_resolvent_residual": 8.933833771539227e-17,
+              "reconstructed_age_bins": 312,
+              "full_probability_tangent_total_mass": 6.150230262818242e-13
+            },
+            {
+              "frequency": 3.35,
+              "discrete_chi": [
+                0.35289460207727313,
+                0.27242913425399634
+              ],
+              "continuum_chi": [
+                0.35082460088714884,
+                0.27334860722451254
+              ],
+              "absolute_error": 0.002265024386320349,
+              "relative_error": 0.005092870520862977,
+              "continuum_renewal_denominator_modulus": 1.0919035008775118,
+              "discrete_rank_one_denominator_modulus": 1.089339169391211,
+              "full_original_JVP_resolvent_residual": 9.190971808572076e-18,
+              "reconstructed_age_bins": 312,
+              "full_probability_tangent_total_mass": 1.7551204827161036e-14
+            },
+            {
+              "frequency": 6.0,
+              "discrete_chi": [
+                0.49613653783995526,
+                0.4331793366246389
+              ],
+              "continuum_chi": [
+                0.4928154898890457,
+                0.43604189068297333
+              ],
+              "absolute_error": 0.0043844697774220375,
+              "relative_error": 0.006663053715047466,
+              "continuum_renewal_denominator_modulus": 0.9911070369680948,
+              "discrete_rank_one_denominator_modulus": 0.9895096038987871,
+              "full_original_JVP_resolvent_residual": 2.565054846934326e-17,
+              "reconstructed_age_bins": 312,
+              "full_probability_tangent_total_mass": 5.910308533343917e-15
+            }
+          ]
+        },
+        {
+          "boundary": -1.0,
+          "grid": {
+            "cells": 512,
+            "delay_steps": 624,
+            "dt": 0.0028125,
+            "upper": 1.0,
+            "reset": 0.9,
+            "lower_guard": -2.0,
+            "upper_guard": 0.8,
+            "source_width_cells": 1.5
+          },
+          "activity_and_age_dimension": 1136,
+          "method": "Two tridiagonal RHS and exact rank-one correction; all age bins reconstructed",
+          "stationary_rate": 0.26666775174067725,
+          "exact_stationary_rate": 0.26666666666666666,
+          "responses": [
+            {
+              "frequency": 0.3,
+              "discrete_chi": [
+                0.14125614015350557,
+                0.038701021884214495
+              ],
+              "continuum_chi": [
+                0.14123470555514533,
+                0.03867731241670477
+              ],
+              "absolute_error": 3.196217853118351e-05,
+              "relative_error": 0.00021826887618259764,
+              "continuum_renewal_denominator_modulus": 0.9887152270673335,
+              "discrete_rank_one_denominator_modulus": 0.9885607659456651,
+              "full_original_JVP_resolvent_residual": 3.5781055873125456e-17,
+              "reconstructed_age_bins": 624,
+              "full_probability_tangent_total_mass": 1.5831205376823517e-11
+            },
+            {
+              "frequency": 1.71,
+              "discrete_chi": [
+                0.17092241992550683,
+                0.3185681557444176
+              ],
+              "continuum_chi": [
+                0.1700823755823469,
+                0.3190445630655735
+              ],
+              "absolute_error": 0.0009657320716047126,
+              "relative_error": 0.0026710983227177213,
+              "continuum_renewal_denominator_modulus": 1.0058939017289141,
+              "discrete_rank_one_denominator_modulus": 1.0065263978113979,
+              "full_original_JVP_resolvent_residual": 8.381250609453119e-17,
+              "reconstructed_age_bins": 624,
+              "full_probability_tangent_total_mass": 2.261200126493671e-12
+            },
+            {
+              "frequency": 3.35,
+              "discrete_chi": [
+                0.3518557292831605,
+                0.2728906235317668
+              ],
+              "continuum_chi": [
+                0.35082460088714884,
+                0.27334860722451254
+              ],
+              "absolute_error": 0.001128261863169454,
+              "relative_error": 0.0025368784625248463,
+              "continuum_renewal_denominator_modulus": 1.0919035008775118,
+              "discrete_rank_one_denominator_modulus": 1.0906244525592088,
+              "full_original_JVP_resolvent_residual": 1.1763968289752735e-17,
+              "reconstructed_age_bins": 624,
+              "full_probability_tangent_total_mass": 1.159638511969717e-13
+            },
+            {
+              "frequency": 6.0,
+              "discrete_chi": [
+                0.49447049228171347,
+                0.43462025726982456
+              ],
+              "continuum_chi": [
+                0.4928154898890457,
+                0.43604189068297333
+              ],
+              "absolute_error": 0.002181759492042373,
+              "relative_error": 0.003315607456950135,
+              "continuum_renewal_denominator_modulus": 0.9911070369680948,
+              "discrete_rank_one_denominator_modulus": 0.9903045960592438,
+              "full_original_JVP_resolvent_residual": 3.092331698568925e-17,
+              "reconstructed_age_bins": 624,
+              "full_probability_tangent_total_mass": 4.668993563088518e-14
+            }
+          ]
+        },
+        {
+          "boundary": -1.0,
+          "grid": {
+            "cells": 1024,
+            "delay_steps": 1248,
+            "dt": 0.00140625,
+            "upper": 1.0,
+            "reset": 0.9,
+            "lower_guard": -2.0,
+            "upper_guard": 0.8,
+            "source_width_cells": 1.5
+          },
+          "activity_and_age_dimension": 2272,
+          "method": "Two tridiagonal RHS and exact rank-one correction; all age bins reconstructed",
+          "stationary_rate": 0.2666669379343872,
+          "exact_stationary_rate": 0.26666666666666666,
+          "responses": [
+            {
+              "frequency": 0.3,
+              "discrete_chi": [
+                0.14124539801969968,
+                0.038689197509759715
+              ],
+              "continuum_chi": [
+                0.14123470555514533,
+                0.03867731241670477
+              ],
+              "absolute_error": 1.598700206951179e-05,
+              "relative_error": 0.0001091748164736877,
+              "continuum_renewal_denominator_modulus": 0.9887152270673335,
+              "discrete_rank_one_denominator_modulus": 0.9886389501879126,
+              "full_original_JVP_resolvent_residual": 3.582498452803425e-17,
+              "reconstructed_age_bins": 1248,
+              "full_probability_tangent_total_mass": 1.5352982839823955e-11
+            },
+            {
+              "frequency": 1.71,
+              "discrete_chi": [
+                0.1705032058439073,
+                0.3188071100326527
+              ],
+              "continuum_chi": [
+                0.1700823755823469,
+                0.3190445630655735
+              ],
+              "absolute_error": 0.000483199805347918,
+              "relative_error": 0.0013364723276277852,
+              "continuum_renewal_denominator_modulus": 1.0058939017289141,
+              "discrete_rank_one_denominator_modulus": 1.006208116197105,
+              "full_original_JVP_resolvent_residual": 1.036497335075664e-16,
+              "reconstructed_age_bins": 1248,
+              "full_probability_tangent_total_mass": 1.3102811900269163e-11
+            },
+            {
+              "frequency": 3.35,
+              "discrete_chi": [
+                0.3513391893050792,
+                0.27312004283384783
+              ],
+              "continuum_chi": [
+                0.35082460088714884,
+                0.27334860722451254
+              ],
+              "absolute_error": 0.0005630656449722178,
+              "relative_error": 0.0012660439516275174,
+              "continuum_renewal_denominator_modulus": 1.0919035008775118,
+              "discrete_rank_one_denominator_modulus": 1.091264764597348,
+              "full_original_JVP_resolvent_residual": 1.1830775980302889e-17,
+              "reconstructed_age_bins": 1248,
+              "full_probability_tangent_total_mass": 2.8254648806709374e-13
+            },
+            {
+              "frequency": 6.0,
+              "discrete_chi": [
+                0.49364155575587754,
+                0.4353334449515893
+              ],
+              "continuum_chi": [
+                0.4928154898890457,
+                0.43604189068297333
+              ],
+              "absolute_error": 0.001088246374062797,
+              "relative_error": 0.0016538018081286656,
+              "continuum_renewal_denominator_modulus": 0.9911070369680948,
+              "discrete_rank_one_denominator_modulus": 0.9907049011615474,
+              "full_original_JVP_resolvent_residual": 7.725317891646261e-17,
+              "reconstructed_age_bins": 1248,
+              "full_probability_tangent_total_mass": 1.5968278908151866e-12
+            }
+          ]
+        },
+        {
+          "boundary": -1.0,
+          "grid": {
+            "cells": 2048,
+            "delay_steps": 2496,
+            "dt": 0.000703125,
+            "upper": 1.0,
+            "reset": 0.9,
+            "lower_guard": -2.0,
+            "upper_guard": 0.8,
+            "source_width_cells": 1.5
+          },
+          "activity_and_age_dimension": 4544,
+          "method": "Two tridiagonal RHS and exact rank-one correction; all age bins reconstructed",
+          "stationary_rate": 0.2666667344839396,
+          "exact_stationary_rate": 0.26666666666666666,
+          "responses": [
+            {
+              "frequency": 0.3,
+              "discrete_chi": [
+                0.14124004557111686,
+                0.03868326258363586
+              ],
+              "continuum_chi": [
+                0.14123470555514533,
+                0.03867731241670477
+              ],
+              "absolute_error": 7.995014514301122e-06,
+              "relative_error": 5.459774374883468e-05,
+              "continuum_renewal_denominator_modulus": 0.9887152270673335,
+              "discrete_rank_one_denominator_modulus": 0.9886773271915901,
+              "full_original_JVP_resolvent_residual": 3.412295783862277e-17,
+              "reconstructed_age_bins": 2496,
+              "full_probability_tangent_total_mass": 7.834503374898806e-11
+            },
+            {
+              "frequency": 1.71,
+              "discrete_chi": [
+                0.17029299268832918,
+                0.3189260251992256
+              ],
+              "continuum_chi": [
+                0.1700823755823469,
+                0.3190445630655735
+              ],
+              "absolute_error": 0.00024168324536604562,
+              "relative_error": 0.0006684666796387149,
+              "continuum_renewal_denominator_modulus": 1.0058939017289141,
+              "discrete_rank_one_denominator_modulus": 1.0060504998123936,
+              "full_original_JVP_resolvent_residual": 4.629544575112023e-17,
+              "reconstructed_age_bins": 2496,
+              "full_probability_tangent_total_mass": 5.471318141485886e-11
+            },
+            {
+              "frequency": 3.35,
+              "discrete_chi": [
+                0.35108165020071963,
+                0.2732344305397239
+              ],
+              "continuum_chi": [
+                0.35082460088714884,
+                0.27334860722451254
+              ],
+              "absolute_error": 0.0002812661816794506,
+              "relative_error": 0.0006324224382935047,
+              "continuum_renewal_denominator_modulus": 1.0919035008775118,
+              "discrete_rank_one_denominator_modulus": 1.0915843307986441,
+              "full_original_JVP_resolvent_residual": 8.110666670605512e-18,
+              "reconstructed_age_bins": 2496,
+              "full_probability_tangent_total_mass": 9.470341868352665e-13
+            },
+            {
+              "frequency": 6.0,
+              "discrete_chi": [
+                0.4932281571731565,
+                0.4356882554678526
+              ],
+              "continuum_chi": [
+                0.4928154898890457,
+                0.43604189068297333
+              ],
+              "absolute_error": 0.0005434631107525457,
+              "relative_error": 0.0008258977899079363,
+              "continuum_renewal_denominator_modulus": 0.9911070369680948,
+              "discrete_rank_one_denominator_modulus": 0.9909057422279511,
+              "full_original_JVP_resolvent_residual": 6.835558894745967e-17,
+              "reconstructed_age_bins": 2496,
+              "full_probability_tangent_total_mass": 5.800369905485141e-12
+            }
+          ]
+        }
+      ],
+      "refinement_orders": {
+        "0.3": [
+          0.998967445213481,
+          0.99946631953087,
+          0.9997268677715317
+        ],
+        "1.71": [
+          0.9979984240968642,
+          0.999003116212519,
+          0.9995024114114167
+        ],
+        "3.35": [
+          1.0054246351660723,
+          1.0027269141914055,
+          1.0013670294204495
+        ],
+        "6.0": [
+          1.0069103114470561,
+          1.003486860608523,
+          1.0017511969265795
+        ]
+      }
+    },
+    {
+      "boundary": 0.5,
+      "rows": [
+        {
+          "boundary": 0.5,
+          "grid": {
+            "cells": 256,
+            "delay_steps": 312,
+            "dt": 0.005625,
+            "upper": 1.0,
+            "reset": 0.9,
+            "lower_guard": -2.0,
+            "upper_guard": 0.8,
+            "source_width_cells": 1.5
+          },
+          "activity_and_age_dimension": 568,
+          "method": "Two tridiagonal RHS and exact rank-one correction; all age bins reconstructed",
+          "stationary_rate": 0.5333344184049962,
+          "exact_stationary_rate": 0.5333333333333333,
+          "responses": [
+            {
+              "frequency": 0.3,
+              "discrete_chi": [
+                0.13940910858267785,
+                0.03820393876218835
+              ],
+              "continuum_chi": [
+                0.13935300904403647,
+                0.03663316764031176
+              ],
+              "absolute_error": 0.0015717725902805399,
+              "relative_error": 0.010908447877831814,
+              "continuum_renewal_denominator_modulus": 0.5549748791878777,
+              "discrete_rank_one_denominator_modulus": 0.5549646096019933,
+              "full_original_JVP_resolvent_residual": 2.0315477583602493e-15,
+              "reconstructed_age_bins": 312,
+              "full_probability_tangent_total_mass": 2.5261376261643152e-11
+            },
+            {
+              "frequency": 1.71,
+              "discrete_chi": [
+                0.026976904128490187,
+                0.23519126572889312
+              ],
+              "continuum_chi": [
+                0.024784675116852,
+                0.22526887515306201
+              ],
+              "absolute_error": 0.010161678147767235,
+              "relative_error": 0.044838540100217615,
+              "continuum_renewal_denominator_modulus": 1.9841440643281967,
+              "discrete_rank_one_denominator_modulus": 1.9832021698585334,
+              "full_original_JVP_resolvent_residual": 2.047764950271865e-16,
+              "reconstructed_age_bins": 312,
+              "full_probability_tangent_total_mass": 6.630125004442885e-13
+            },
+            {
+              "frequency": 3.35,
+              "discrete_chi": [
+                0.5691462263347402,
+                14.370545007496407
+              ],
+              "continuum_chi": [
+                0.35846355222664605,
+                15.281981283825788
+              ],
+              "absolute_error": 0.9354695478627324,
+              "relative_error": 0.06119705835188389,
+              "continuum_renewal_denominator_modulus": 0.05550802976224839,
+              "discrete_rank_one_denominator_modulus": 0.058902063509700314,
+              "full_original_JVP_resolvent_residual": 6.661021296953502e-15,
+              "reconstructed_age_bins": 312,
+              "full_probability_tangent_total_mass": 7.465439713755608e-12
+            },
+            {
+              "frequency": 6.0,
+              "discrete_chi": [
+                -0.35208202836279945,
+                1.1394173673172125
+              ],
+              "continuum_chi": [
+                -0.3955717582960995,
+                1.0974701885805378
+              ],
+              "absolute_error": 0.060422863335312986,
+              "relative_error": 0.05179470331897576,
+              "continuum_renewal_denominator_modulus": 1.1833325368676402,
+              "discrete_rank_one_denominator_modulus": 1.1822615685310176,
+              "full_original_JVP_resolvent_residual": 2.3963092142101962e-15,
+              "reconstructed_age_bins": 312,
+              "full_probability_tangent_total_mass": 1.4711676909770298e-12
+            }
+          ]
+        },
+        {
+          "boundary": 0.5,
+          "grid": {
+            "cells": 512,
+            "delay_steps": 624,
+            "dt": 0.0028125,
+            "upper": 1.0,
+            "reset": 0.9,
+            "lower_guard": -2.0,
+            "upper_guard": 0.8,
+            "source_width_cells": 1.5
+          },
+          "activity_and_age_dimension": 1136,
+          "method": "Two tridiagonal RHS and exact rank-one correction; all age bins reconstructed",
+          "stationary_rate": 0.5333336046008677,
+          "exact_stationary_rate": 0.5333333333333333,
+          "responses": [
+            {
+              "frequency": 0.3,
+              "discrete_chi": [
+                0.13938166139514618,
+                0.03741882290312508
+              ],
+              "continuum_chi": [
+                0.13935300904403647,
+                0.03663316764031176
+              ],
+              "absolute_error": 0.0007861775557788297,
+              "relative_error": 0.0054562453518825415,
+              "continuum_renewal_denominator_modulus": 0.5549748791878777,
+              "discrete_rank_one_denominator_modulus": 0.5549700231504751,
+              "full_original_JVP_resolvent_residual": 4.278280895364073e-15,
+              "reconstructed_age_bins": 624,
+              "full_probability_tangent_total_mass": 2.3037973726161405e-10
+            },
+            {
+              "frequency": 1.71,
+              "discrete_chi": [
+                0.025869187908383662,
+                0.23023513461425207
+              ],
+              "continuum_chi": [
+                0.024784675116852,
+                0.22526887515306201
+              ],
+              "absolute_error": 0.005083296276123946,
+              "relative_error": 0.02243011248770476,
+              "continuum_renewal_denominator_modulus": 1.9841440643281967,
+              "discrete_rank_one_denominator_modulus": 1.9836727525145583,
+              "full_original_JVP_resolvent_residual": 1.3347277207687094e-15,
+              "reconstructed_age_bins": 624,
+              "full_probability_tangent_total_mass": 1.1433108589029337e-11
+            },
+            {
+              "frequency": 3.35,
+              "discrete_chi": [
+                0.46867772167956523,
+                14.812692007454567
+              ],
+              "continuum_chi": [
+                0.35846355222664605,
+                15.281981283825788
+              ],
+              "absolute_error": 0.48205766051917576,
+              "relative_error": 0.031535511601809445,
+              "continuum_renewal_denominator_modulus": 0.05550802976224839,
+              "discrete_rank_one_denominator_modulus": 0.057206793014098485,
+              "full_original_JVP_resolvent_residual": 7.158924325578984e-15,
+              "reconstructed_age_bins": 624,
+              "full_probability_tangent_total_mass": 3.011009324663009e-11
+            },
+            {
+              "frequency": 6.0,
+              "discrete_chi": [
+                -0.37396329748282975,
+                1.1187244768867397
+              ],
+              "continuum_chi": [
+                -0.3955717582960995,
+                1.0974701885805378
+              ],
+              "absolute_error": 0.030309575221730913,
+              "relative_error": 0.025981480679288627,
+              "continuum_renewal_denominator_modulus": 1.1833325368676402,
+              "discrete_rank_one_denominator_modulus": 1.1827680090221333,
+              "full_original_JVP_resolvent_residual": 5.089299074656977e-16,
+              "reconstructed_age_bins": 624,
+              "full_probability_tangent_total_mass": 1.503709846623878e-12
+            }
+          ]
+        },
+        {
+          "boundary": 0.5,
+          "grid": {
+            "cells": 1024,
+            "delay_steps": 1248,
+            "dt": 0.00140625,
+            "upper": 1.0,
+            "reset": 0.9,
+            "lower_guard": -2.0,
+            "upper_guard": 0.8,
+            "source_width_cells": 1.5
+          },
+          "activity_and_age_dimension": 2272,
+          "method": "Two tridiagonal RHS and exact rank-one correction; all age bins reconstructed",
+          "stationary_rate": 0.5333334011502031,
+          "exact_stationary_rate": 0.5333333333333333,
+          "responses": [
+            {
+              "frequency": 0.3,
+              "discrete_chi": [
+                0.13936748581401104,
+                0.03702606299415583
+              ],
+              "continuum_chi": [
+                0.13935300904403647,
+                0.03663316764031176
+              ],
+              "absolute_error": 0.0003931619716365675,
+              "relative_error": 0.0027286306566636316,
+              "continuum_renewal_denominator_modulus": 0.5549748791878777,
+              "discrete_rank_one_denominator_modulus": 0.5549725208618,
+              "full_original_JVP_resolvent_residual": 1.86891753074744e-15,
+              "reconstructed_age_bins": 1248,
+              "full_probability_tangent_total_mass": 3.891975024415796e-10
+            },
+            {
+              "frequency": 1.71,
+              "discrete_chi": [
+                0.0253240250874347,
+                0.22775326532797466
+              ],
+              "continuum_chi": [
+                0.024784675116852,
+                0.22526887515306201
+              ],
+              "absolute_error": 0.0025422613815204035,
+              "relative_error": 0.011217762188776258,
+              "continuum_renewal_denominator_modulus": 1.9841440643281967,
+              "discrete_rank_one_denominator_modulus": 1.9839083189827433,
+              "full_original_JVP_resolvent_residual": 1.1413600026551436e-15,
+              "reconstructed_age_bins": 1248,
+              "full_probability_tangent_total_mass": 4.792670196635798e-11
+            },
+            {
+              "frequency": 3.35,
+              "discrete_chi": [
+                0.41486440479242104,
+                15.043791256192142
+              ],
+              "continuum_chi": [
+                0.35846355222664605,
+                15.281981283825788
+              ],
+              "absolute_error": 0.2447765214113954,
+              "relative_error": 0.016012924309731114,
+              "continuum_renewal_denominator_modulus": 0.05550802976224839,
+              "discrete_rank_one_denominator_modulus": 0.05635784329757666,
+              "full_original_JVP_resolvent_residual": 2.173393963546033e-14,
+              "reconstructed_age_bins": 1248,
+              "full_probability_tangent_total_mass": 3.758307474657499e-10
+            },
+            {
+              "frequency": 6.0,
+              "discrete_chi": [
+                -0.38480263590014907,
+                1.1081674848381502
+              ],
+              "continuum_chi": [
+                -0.3955717582960995,
+                1.0974701885805378
+              ],
+              "absolute_error": 0.015179135166474038,
+              "relative_error": 0.013011611154923134,
+              "continuum_renewal_denominator_modulus": 1.1833325368676402,
+              "discrete_rank_one_denominator_modulus": 1.1830429517563252,
+              "full_original_JVP_resolvent_residual": 2.5186354258249543e-15,
+              "reconstructed_age_bins": 1248,
+              "full_probability_tangent_total_mass": 2.545830221762139e-11
+            }
+          ]
+        },
+        {
+          "boundary": 0.5,
+          "grid": {
+            "cells": 2048,
+            "delay_steps": 2496,
+            "dt": 0.000703125,
+            "upper": 1.0,
+            "reset": 0.9,
+            "lower_guard": -2.0,
+            "upper_guard": 0.8,
+            "source_width_cells": 1.5
+          },
+          "activity_and_age_dimension": 4544,
+          "method": "Two tridiagonal RHS and exact rank-one correction; all age bins reconstructed",
+          "stationary_rate": 0.5333333502876392,
+          "exact_stationary_rate": 0.5333333333333333,
+          "responses": [
+            {
+              "frequency": 0.3,
+              "discrete_chi": [
+                0.13936028520204546,
+                0.03682963175957548
+              ],
+              "continuum_chi": [
+                0.13935300904403647,
+                0.03663316764031176
+              ],
+              "absolute_error": 0.00019659881137341602,
+              "relative_error": 0.0013644390416095865,
+              "continuum_renewal_denominator_modulus": 0.5549748791878777,
+              "discrete_rank_one_denominator_modulus": 0.5549737174054239,
+              "full_original_JVP_resolvent_residual": 1.4619054525729213e-15,
+              "reconstructed_age_bins": 2496,
+              "full_probability_tangent_total_mass": 1.292684606888717e-09
+            },
+            {
+              "frequency": 1.71,
+              "discrete_chi": [
+                0.025053623391824154,
+                0.22651138452636838
+              ],
+              "continuum_chi": [
+                0.024784675116852,
+                0.22526887515306201
+              ],
+              "absolute_error": 0.0012712838854341947,
+              "relative_error": 0.005609557067926465,
+              "continuum_renewal_denominator_modulus": 1.9841440643281967,
+              "discrete_rank_one_denominator_modulus": 1.984026168938319,
+              "full_original_JVP_resolvent_residual": 5.022632199164813e-15,
+              "reconstructed_age_bins": 2496,
+              "full_probability_tangent_total_mass": 7.32872865631614e-10
+            },
+            {
+              "frequency": 3.35,
+              "discrete_chi": [
+                0.38699751020338025,
+                15.161979839834345
+              ],
+              "continuum_chi": [
+                0.35846355222664605,
+                15.281981283825788
+              ],
+              "absolute_error": 0.1233472063641875,
+              "relative_error": 0.008069194986258051,
+              "continuum_renewal_denominator_modulus": 0.05550802976224839,
+              "discrete_rank_one_denominator_modulus": 0.05593304394284663,
+              "full_original_JVP_resolvent_residual": 2.199958712196859e-15,
+              "reconstructed_age_bins": 2496,
+              "full_probability_tangent_total_mass": 6.271671530139502e-11
+            },
+            {
+              "frequency": 6.0,
+              "discrete_chi": [
+                -0.3901961013045523,
+                1.1028363702467492
+              ],
+              "continuum_chi": [
+                -0.3955717582960995,
+                1.0974701885805378
+              ],
+              "absolute_error": 0.007595629912361013,
+              "relative_error": 0.00651100222854804,
+              "continuum_renewal_denominator_modulus": 1.1833325368676402,
+              "discrete_rank_one_denominator_modulus": 1.1831859064740118,
+              "full_original_JVP_resolvent_residual": 3.8489212962554674e-15,
+              "reconstructed_age_bins": 2496,
+              "full_probability_tangent_total_mass": 1.535611366943633e-10
+            }
+          ]
+        }
+      ],
+      "refinement_orders": {
+        "0.3": [
+          0.9994654157546862,
+          0.9997313929267225,
+          0.9998691853437448
+        ],
+        "1.71": [
+          0.9993024505413257,
+          0.9996519515946465,
+          0.9998261391365537
+        ],
+        "3.35": [
+          0.9564849681656169,
+          0.9777405387554801,
+          0.9887401425185175
+        ],
+        "6.0": [
+          0.9953209191270412,
+          0.9976840380629025,
+          0.9988480765389304
+        ]
+      }
+    }
+  ],
+  "gates": {
+    "independent_full_dense_match": true,
+    "original_JVP_resolvent_residual": true,
+    "zero_mass_response": true,
+    "every_refinement_decreases_error": true,
+    "finest_all_points_below_one_percent": true
+  },
+  "all_gates_passed": true,
+  "verification_wall_seconds": 0.11065148399939062,
+  "source_sha256": {
+    "finite_volume.py": "d65f515fa9f2f994d2c2305212ffbe8d6b4df367afa23e0b766bcbee78846fb1",
+    "verify_renewal_response.py": "886313cc1b39ec812a8ac1bbf0677ac8dee5c83fe813455419036d3c8369bd5c",
+    "verify_branch_response.py": "a9e1757e55c033725f4dd1b80ae8efb2b3b99b0925a4415c52c7653cd854c394",
+    "verify_refined_response.py": "47318787f8c0a08859e4dda1ada9811853dc401b781bbb31ae239ec9a91681a7"
+  }
+}

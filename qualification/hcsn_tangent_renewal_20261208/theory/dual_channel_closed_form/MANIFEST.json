@@ -1,0 +1,54 @@
+{
+  "scope": "Elementary same-generator frozen-boundary value/risk readouts with matched K(b), physical/ALE derivatives, active-cell-mass JVP and target cost compiler. Moving boundary evaluation is not a nonstationary future value.",
+  "files": {
+    "INDEPENDENT_REVIEW.md": {
+      "sha256": "f6f5c2cfb7c9e9178af4e48d3f23ee6f3903f6d25beec8e697833aacbc846832",
+      "bytes": 5917
+    },
+    "README.md": {
+      "sha256": "4164687ba0d11d3bb82435efe296fa1830e1fd2353c729c585da744bb1996294",
+      "bytes": 11399
+    },
+    "RESULTS.json": {
+      "sha256": "fb5b1da66af8311944a5d58b65280d6f1a278bdc95306675502dbb6d0253598e",
+      "bytes": 25327
+    },
+    "RESULTS.md": {
+      "sha256": "4a1ca16164ff74da0d445d052fb602d03d2365b306942ec9816ce6b4ecf13093",
+      "bytes": 5874
+    },
+    "analytic_channels.py": {
+      "sha256": "bffb49cad6329eb55350460af80d66f85b8f7e8bc8875b033312e96315960f2d",
+      "bytes": 9944
+    },
+    "verify_channels.py": {
+      "sha256": "8558a822cbd39f8f4b8bf4f2f9f660ee0e5aa2e2bd3f52bd6d83b9a79b269d11",
+      "bytes": 11288
+    }
+  },
+  "checks": {
+    "python_ast_valid": true,
+    "no_future_imports": true,
+    "scientific_source_hashes_match": true,
+    "independent_review_included": true,
+    "previous_regenerative_and_guarded_deliverables_unmodified": true
+  },
+  "prior_manifest_sha256": {
+    "regenerative": "3167a488473c157f6c25dc0ca014329ced63e052b6595715e03c2a1ced59d284",
+    "guarded_feedback": "a5e8f9a97422aeb64043406c2c3bf1a7a29825ef1dc205666d61fbc5ffc81a0d"
+  },
+  "key_results": {
+    "compiled_positive_costs": [
+      1.8353306753166154,
+      0.7452242149903612,
+      0.3486970053731918
+    ],
+    "independent_nonlocal_reset_BVP_max_error": 2.2648549702353193e-14,
+    "independent_free_boundary_max_error": 2.942091015256665e-13,
+    "independent_cost_envelope_max_error": 1.0380896142692109e-10,
+    "mass_ALE_JVP_max_error": 1.1674888833468344e-10,
+    "ninety_digit_arithmetic_max_normalized_error": 8.015684605396852e-16
+  },
+  "gradient_scope": "Fixed D,r,c,L,a,d; b/y/mass and optional ALE x tangents only.",
+  "reproduce": "PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python verify_channels.py --output channels_recheck.json"
+}

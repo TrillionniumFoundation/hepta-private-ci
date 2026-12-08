@@ -1,0 +1,294 @@
+{
+  "scope": "Stationary-response scalar controller with identity feedback S(rate)=rate; exact affine feedback bistability and folds. This is not stability of the transient population/renewal system.",
+  "parameters": {
+    "drift": 0.0,
+    "diffusion": 1.0,
+    "upper": 1.0,
+    "reset": 0.9,
+    "delay": 1.755,
+    "baseline": -2.5,
+    "gain": 5.625,
+    "controller_time": 1.0
+  },
+  "exact_rational_witness": {
+    "q": "7/2",
+    "polynomial_coefficients": [
+      "1",
+      "-7/2",
+      "7/2",
+      "-1"
+    ],
+    "roots": [
+      {
+        "boundary": "-1",
+        "mean_active_time": "399/200",
+        "stationary_rate": "4/15",
+        "controller_residual": "0",
+        "controller_eigenvalue_tau_one": "-1/5",
+        "active_mass": "133/250",
+        "refractory_mass": "117/250",
+        "stable": true
+      },
+      {
+        "boundary": "0",
+        "mean_active_time": "99/200",
+        "stationary_rate": "4/9",
+        "controller_residual": "0",
+        "controller_eigenvalue_tau_one": "1/9",
+        "active_mass": "11/50",
+        "refractory_mass": "39/50",
+        "stable": false
+      },
+      {
+        "boundary": "1/2",
+        "mean_active_time": "3/25",
+        "stationary_rate": "8/15",
+        "controller_residual": "0",
+        "controller_eigenvalue_tau_one": "-1/5",
+        "active_mass": "8/125",
+        "refractory_mass": "117/125",
+        "stable": true
+      }
+    ],
+    "invariant_interval": [
+      "-2",
+      "4/5"
+    ],
+    "inward_drift": {
+      "lower": "2/5",
+      "upper": "-36/295"
+    },
+    "all_reset_gaps_positive": true
+  },
+  "zero_drift_critical_gain": {
+    "q": 3.5,
+    "interior_peak": true,
+    "peak_boundary": -0.08012344973464347,
+    "maximum_rate_derivative": 0.19839002137983247,
+    "critical_gain": 5.040576098761669,
+    "cusp_baseline": -2.24037034920393
+  },
+  "folds": [
+    {
+      "boundary": 0.2847799681873928,
+      "baseline": -2.519629525027892,
+      "z": 0.7152200318126072,
+      "matching_residual": 0.0,
+      "first_derivative_residual": 2.220446049250313e-16,
+      "second_derivative": -0.685008517640886,
+      "transversality_in_baseline": 1.0
+    },
+    {
+      "boundary": -0.5525085235800782,
+      "baseline": -2.455970767432919,
+      "z": 1.5525085235800782,
+      "matching_residual": -2.220446049250313e-16,
+      "first_derivative_residual": -1.1102230246251565e-16,
+      "second_derivative": 0.40659808035831124,
+      "transversality_in_baseline": 1.0
+    }
+  ],
+  "independent_mean_pde_checks": [
+    {
+      "bvp_mean": 1.3147002939503492,
+      "max_mean_pde_residual": 9.64348600973608e-11,
+      "absorbing_boundary_residual": -4.352601674315153e-31,
+      "reflecting_boundary_residual": 1.8269064479936713e-19,
+      "drift": -0.7,
+      "boundary": -1.0,
+      "analytic_mean": 1.314700293950323,
+      "mean_absolute_error": 2.6201263381153694e-14
+    },
+    {
+      "bvp_mean": 0.396309150786681,
+      "max_mean_pde_residual": 9.64330837405214e-11,
+      "absorbing_boundary_residual": -9.040315158953685e-31,
+      "reflecting_boundary_residual": 1.8269064479936713e-19,
+      "drift": -0.7,
+      "boundary": 0.0,
+      "analytic_mean": 0.39630915078665563,
+      "mean_absolute_error": 2.5368596112684827e-14
+    },
+    {
+      "bvp_mean": 0.10672299961790425,
+      "max_mean_pde_residual": 9.64330837405214e-11,
+      "absorbing_boundary_residual": 4.252453317207017e-31,
+      "reflecting_boundary_residual": 1.5100595672461797e-19,
+      "drift": -0.7,
+      "boundary": 0.5,
+      "analytic_mean": 0.10672299961788814,
+      "mean_absolute_error": 1.6112111644872584e-14
+    },
+    {
+      "bvp_mean": 1.9949999866683337,
+      "max_mean_pde_residual": 2.1871393585115584e-14,
+      "absorbing_boundary_residual": -3.690001013810772e-24,
+      "reflecting_boundary_residual": -7.864079667450507e-19,
+      "drift": -1e-08,
+      "boundary": -1.0,
+      "analytic_mean": 1.9949999866683334,
+      "mean_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "bvp_mean": 0.494999998335,
+      "max_mean_pde_residual": 2.2426505097428162e-14,
+      "absorbing_boundary_residual": 3.554291694563791e-26,
+      "reflecting_boundary_residual": 3.006854047614242e-19,
+      "drift": -1e-08,
+      "boundary": 0.0,
+      "analytic_mean": 0.494999998335,
+      "mean_absolute_error": 0.0
+    },
+    {
+      "bvp_mean": 0.11999999979333334,
+      "max_mean_pde_residual": 1.965094753586527e-14,
+      "absorbing_boundary_residual": -6.866245319043687e-27,
+      "reflecting_boundary_residual": 2.602085219607144e-19,
+      "drift": -1e-08,
+      "boundary": 0.5,
+      "analytic_mean": 0.11999999979333333,
+      "mean_absolute_error": 1.3877787807814457e-17
+    },
+    {
+      "bvp_mean": 1.994999999999995,
+      "max_mean_pde_residual": 1.2656542480726785e-14,
+      "absorbing_boundary_residual": -2.5431046157819992e-15,
+      "reflecting_boundary_residual": 0.0,
+      "drift": 0.0,
+      "boundary": -1.0,
+      "analytic_mean": 1.995,
+      "mean_absolute_error": 5.10702591327572e-15
+    },
+    {
+      "bvp_mean": 0.49499999999999894,
+      "max_mean_pde_residual": 1.4876988529977098e-14,
+      "absorbing_boundary_residual": -7.641456911677835e-16,
+      "reflecting_boundary_residual": 0.0,
+      "drift": 0.0,
+      "boundary": 0.0,
+      "analytic_mean": 0.495,
+      "mean_absolute_error": 1.0547118733938987e-15
+    },
+    {
+      "bvp_mean": 0.12000000000000004,
+      "max_mean_pde_residual": 0.0,
+      "absorbing_boundary_residual": 1.940721888749053e-17,
+      "reflecting_boundary_residual": 0.0,
+      "drift": 0.0,
+      "boundary": 0.5,
+      "analytic_mean": 0.12,
+      "mean_absolute_error": 4.163336342344337e-17
+    },
+    {
+      "bvp_mean": 1.9950000133316665,
+      "max_mean_pde_residual": 2.8976820942716586e-14,
+      "absorbing_boundary_residual": -3.567216391634932e-24,
+      "reflecting_boundary_residual": 1.0408340765589911e-18,
+      "drift": 1e-08,
+      "boundary": -1.0,
+      "analytic_mean": 1.9950000133316668,
+      "mean_absolute_error": 2.220446049250313e-16
+    },
+    {
+      "bvp_mean": 0.495000001665,
+      "max_mean_pde_residual": 2.1649348980190553e-14,
+      "absorbing_boundary_residual": -2.3749130868221693e-25,
+      "reflecting_boundary_residual": -1.7347234985445399e-19,
+      "drift": 1e-08,
+      "boundary": 0.0,
+      "analytic_mean": 0.495000001665,
+      "mean_absolute_error": 0.0
+    },
+    {
+      "bvp_mean": 0.12000000020666667,
+      "max_mean_pde_residual": 2.0650148258027912e-14,
+      "absorbing_boundary_residual": 4.4832542965520543e-26,
+      "reflecting_boundary_residual": 1.734723470334874e-19,
+      "drift": 1e-08,
+      "boundary": 0.5,
+      "analytic_mean": 0.12000000020666667,
+      "mean_absolute_error": 0.0
+    },
+    {
+      "bvp_mean": 2.6545634643754488,
+      "max_mean_pde_residual": 4.2048364790048254e-11,
+      "absorbing_boundary_residual": 6.262470903710155e-27,
+      "reflecting_boundary_residual": -1.1503393983621818e-19,
+      "drift": 0.4,
+      "boundary": -1.0,
+      "analytic_mean": 2.654563464375496,
+      "mean_absolute_error": 4.707345624410664e-14
+    },
+    {
+      "bvp_mean": 0.5688370215554979,
+      "max_mean_pde_residual": 2.8254287798290534e-11,
+      "absorbing_boundary_residual": 3.3627661275374444e-28,
+      "reflecting_boundary_residual": -1.1503393983621818e-19,
+      "drift": 0.4,
+      "boundary": 0.0,
+      "analytic_mean": 0.568837021555513,
+      "mean_absolute_error": 1.509903313490213e-14
+    },
+    {
+      "bvp_mean": 0.1286998997986295,
+      "max_mean_pde_residual": 2.313127467346021e-11,
+      "absorbing_boundary_residual": 6.92682983656466e-26,
+      "reflecting_boundary_residual": 3.186469291579836e-19,
+      "drift": 0.4,
+      "boundary": 0.5,
+      "analytic_mean": 0.12869989979863528,
+      "mean_absolute_error": 5.773159728050814e-15
+    }
+  ],
+  "maximum_mean_formula_error": 4.707345624410664e-14,
+  "weak_gain_checks": {
+    "boundary": 3.914546821183207e-17,
+    "rate": 0.4444444444444444,
+    "implicit_denominator": 0.6049382716049383,
+    "boundary_baseline_gradient": 1.6530612244897958,
+    "boundary_gain_gradient": 0.7346938775510203,
+    "local_eigenvalue": -0.6049382716049383,
+    "global_decay_lower_bound": 0.6032199572403351,
+    "expected_exact_boundary": "0",
+    "expected_baseline_gradient": "81/49",
+    "expected_gain_gradient": "36/49",
+    "baseline_gradient_fd": 1.6530612244181146,
+    "gain_gradient_fd": 0.7346938775498135,
+    "baseline_gradient_fd_error": 7.168110549571338e-11,
+    "gain_gradient_fd_error": 1.2068124277675452e-12
+  },
+  "scalar_controller_trajectories": [
+    {
+      "initial": -1.8,
+      "final": -1.000000000128392,
+      "predicted_stable_equilibrium": -1.0,
+      "absolute_error": 1.2839196372738115e-10,
+      "solver_steps": 128
+    },
+    {
+      "initial": -0.25,
+      "final": -0.999999999993497,
+      "predicted_stable_equilibrium": -1.0,
+      "absolute_error": 6.503020344439392e-12,
+      "solver_steps": 119
+    },
+    {
+      "initial": 0.25,
+      "final": 0.4999999999931516,
+      "predicted_stable_equilibrium": 0.5,
+      "absolute_error": 6.848410727400278e-12,
+      "solver_steps": 104
+    },
+    {
+      "initial": 0.75,
+      "final": 0.5000000000090399,
+      "predicted_stable_equilibrium": 0.5,
+      "absolute_error": 9.039879955707875e-12,
+      "solver_steps": 118
+    }
+  ],
+  "source_sha256": {
+    "verify_regenerative.py": "6b23d997e5d5adb966db76c3a3d2d3a1113fe4382dc4a5e69a8fb7a3b949c816",
+    "stationary_boundary_feedback.py": "6793dd5f9b7572b833342491808f01f6737908f2fb36db39cbc60586588102fd"
+  }
+}
