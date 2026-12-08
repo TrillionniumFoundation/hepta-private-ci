@@ -6,6 +6,8 @@
 
 #[path = "observed_goal_error_fit.rs"]
 mod fit;
+#[path = "observed_goal_error_inference.rs"]
+mod inference;
 #[path = "observed_goal_error_model.rs"]
 mod model;
 #[path = "observed_goal_error_source.rs"]
@@ -28,6 +30,9 @@ pub use training::ObservedGoalErrorTrainingExecutionV1;
 pub use training::observed_goal_error_parameter_scope_v1;
 pub use training::train_observed_program_goal_error_v1;
 
+#[cfg(test)]
+#[path = "observed_goal_error_inference_tests.rs"]
+mod inference_tests;
 #[cfg(test)]
 #[path = "observed_goal_error_math_tests.rs"]
 mod math_tests;

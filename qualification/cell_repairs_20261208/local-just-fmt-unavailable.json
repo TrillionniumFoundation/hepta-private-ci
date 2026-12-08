@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/workspace/scratch/458998bcb854/tooling/bin/just",
+    "fmt",
+    "--base",
+    "7e048179aeab46d33e5971e1584bd964595498e1"
+  ],
+  "cwd": "/hepta-audit-043f/cell-dependency-fix/codex-rs",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "==> Rust formatter failed\n$ rustfmt --edition 2024 --config imports_granularity=Item,skip_children=true -- /hepta-audit-043f/cell-dependency-fix/codex-rs/hepta-agentd/src/observed_goal_error_fit.rs\n[Errno 2] No such file or directory: 'rustfmt'\nFormatting failed: Rust\nerror: recipe `fmt` failed on line 51 with exit code 1\n",
+  "before_sha256": {
+    "codex-rs/hepta-agentd/src/observed_goal_error_fit.rs": "ef352255efdb5c58fd0cbbce236daec24805348edf705c031ffa808b83161dbb",
+    "codex-rs/hepta-agentd/src/observed_goal_error_math_tests.rs": "960ea716f74087568466cf448ee38a3a44b29e12f76ed385479404527eb246b5"
+  },
+  "after_sha256": {
+    "codex-rs/hepta-agentd/src/observed_goal_error_fit.rs": "ef352255efdb5c58fd0cbbce236daec24805348edf705c031ffa808b83161dbb",
+    "codex-rs/hepta-agentd/src/observed_goal_error_math_tests.rs": "960ea716f74087568466cf448ee38a3a44b29e12f76ed385479404527eb246b5"
+  },
+  "source_unchanged": true,
+  "tests_rerun": false,
+  "scope": "Local wrapper attempted after native tests. rustfmt unavailable locally; actual pinned per-file formatter evidence is separate."
+}

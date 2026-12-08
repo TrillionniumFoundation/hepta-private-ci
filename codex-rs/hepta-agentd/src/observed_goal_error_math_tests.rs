@@ -61,6 +61,98 @@ pub(super) fn plan() -> ObservedGoalErrorUpdatePlanV1 {
 }
 
 #[test]
+fn observed_binary_loss_and_residual_preserve_label_symmetry() {
+    for logit in [
+        0.0,
+        0.1,
+        1.0,
+        8.0,
+        35.0,
+        40.0,
+        100.0,
+        700.0,
+        1_000.0,
+        f64::MAX,
+    ] {
+        for target in [false, true] {
+            let loss = fit::binary_log_loss(logit, target);
+            let residual = fit::binary_residual(logit, target);
+            assert!(loss.is_finite() && loss >= 0.0);
+            assert!(residual.is_finite() && (-1.0..=1.0).contains(&residual));
+            assert_eq!(loss, fit::binary_log_loss(-logit, !target));
+            assert_eq!(residual, -fit::binary_residual(-logit, !target));
+        }
+    }
+    assert_eq!(
+        fit::binary_log_loss(/*logit*/ 0.0, /*goal_error*/ true),
+        std::f64::consts::LN_2
+    );
+    assert_eq!(
+        fit::binary_residual(/*logit*/ 0.0, /*goal_error*/ true),
+        -0.5
+    );
+    assert_eq!(
+        fit::binary_residual(/*logit*/ 0.0, /*goal_error*/ false),
+        0.5
+    );
+    // The elementary formula is an independent, well-conditioned oracle only
+    // for this moderate interval. Both target values have the same semantics.
+    for logit in [-8.0_f64, -1.0, -0.1, 0.0, 0.1, 1.0, 8.0] {
+        for target in [false, true] {
+            let y = f64::from(u8::from(target));
+            let expected_loss = logit.exp().ln_1p() - y * logit;
+            let expected_residual = logit.exp() / (1.0 + logit.exp()) - y;
+            assert!((fit::binary_log_loss(logit, target) - expected_loss).abs() < 1e-14);
+            assert!((fit::binary_residual(logit, target) - expected_residual).abs() < 1e-15);
+        }
+    }
+}
+
+#[test]
+fn observed_binary_tail_is_not_rounded_to_zero_before_underflow() {
+    for logit in [35.0_f64, 40.0, 100.0, 700.0] {
+        let tail = (-logit).exp();
+        let loss = fit::binary_log_loss(logit, /*goal_error*/ true);
+        let residual = fit::binary_residual(logit, /*goal_error*/ true);
+        assert!(loss > 0.0 && residual < 0.0);
+        assert!((loss / tail - 1.0).abs() < 1e-14);
+        assert!((-residual / tail - 1.0).abs() < 1e-14);
+    }
+    // At this margin the exact tail is outside binary64's representable range.
+    assert_eq!(
+        fit::binary_log_loss(/*logit*/ 1_000.0, /*goal_error*/ true),
+        0.0
+    );
+    assert_eq!(
+        fit::binary_residual(/*logit*/ 1_000.0, /*goal_error*/ true),
+        0.0
+    );
+}
+
+#[test]
+fn observed_fit_keeps_a_representable_gradient_at_a_saturated_positive_logit()
+-> SemanticPredictionResultV1<()> {
+    let (_, mut parent) = original();
+    parent.bias = 40.0;
+    let mut observed = row(/*error*/ true);
+    observed.features.fill(/*value*/ 0.0);
+    observed.features[0] = 1e10;
+    let tensor = observed
+        .features
+        .iter()
+        .flat_map(|x| x.to_le_bytes())
+        .collect::<Vec<_>>();
+    observed.feature_f32le_sha256 = Digest32::of_bytes(&tensor).to_string();
+    let expected = 0.1 * f64::from(observed.features[0]) / (1.0 + 40.0_f64.exp());
+    let (candidate, measured) = fit::fit(&parent, &[observed], &plan(), &|| Ok(()))?;
+    assert!(candidate.coefficients[0] > 0.0);
+    assert!((candidate.coefficients[0] / expected - 1.0).abs() < 1e-14);
+    assert!(measured.parent_observed_log_loss > 0.0);
+    assert!(measured.candidate_observed_log_loss < measured.parent_observed_log_loss);
+    Ok(())
+}
+
+#[test]
 fn observed_binary_gradient_uses_all_signed_features_and_actual_label_not_slot()
 -> SemanticPredictionResultV1<()> {
     let (_, parent) = original();
@@ -216,6 +308,15 @@ fn research_candidate_cold_restore_is_bit_exact_and_partial_or_changed_sources_r
     assert_eq!(
         recovered.model().estimate_goal_error(&rows[0].features)?,
         completed.model().estimate_goal_error(&rows[0].features)?
+    );
+    let source = super::inference_tests::observation(&parent)?;
+    assert_eq!(
+        recovered
+            .model()
+            .estimate_semantic_candidate_v1(&source, "program.left")?,
+        completed
+            .model()
+            .estimate_semantic_candidate_v1(&source, "program.left")?
     );
     assert_ne!(
         recovered.model().numerical_digest(),
