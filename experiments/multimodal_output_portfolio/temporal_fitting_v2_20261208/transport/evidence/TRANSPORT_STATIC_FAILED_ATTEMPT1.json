@@ -1,0 +1,12 @@
+{
+  "called_stub_labels": [],
+  "exitcode": 1,
+  "fixture_output": "/tmp/temporal-fixture-failure-jnbmgjvb",
+  "no_Popen": true,
+  "no_Torch": true,
+  "observed_failure": {
+    "exception": "ValueError",
+    "message": "Insufficient raw/archive working space",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/456586c72ec9/runtime/temporal_fitting_v2/cloud_transport_v1.py\", line 387, in main\n    require(shutil.disk_usage(shared).free >= 2 * 1024**3, \"Insufficient raw/archive working space\")\n  File \"/workspace/scratch/456586c72ec9/runtime/temporal_fitting_v2/cloud_transport_v1.py\", line 35, in require\n    raise ValueError(message)\nValueError: Insufficient raw/archive working space\n"
+  }
+}

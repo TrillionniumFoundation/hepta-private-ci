@@ -1,0 +1,18 @@
+{
+  "complete_tasks": 0,
+  "current_step_index": 0,
+  "exception": "KeyError",
+  "failed_or_unknown_task_not_reassigned": true,
+  "inspect_original_ID_only": true,
+  "message": "'code_sha256'",
+  "original_owned_runtime": {
+    "endpoint": "m-s-ase1a9-2jv7iwe0zpsi",
+    "kernel_id": "c3bc47c4-53ee-4182-a6e4-cd20932dc28d",
+    "session_id": "001598b3-6731-4877-aa4d-1ffe2c9d5f0f"
+  },
+  "original_provision_key": "hc-1f4e3bd74216a35ba577cf403219eed538b4634f",
+  "pipeline_sha256": "8848c245c73360c1ad6ebe5a3389e5d137ab91dc98de5979a48f41fb7132d1aa",
+  "same_source_retry_allowed": false,
+  "scientific_reexecution_performed": false,
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-output-portfolio-456586c72ec9/temporal-fitting-v2-colab-plan-recovery-v1/serial_driver_v1.py\", line 407, in execute_pipeline\n    verify_provider(job, code_pin, owned)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-output-portfolio-456586c72ec9/temporal-fitting-v2-colab-plan-recovery-v1/serial_driver_v1.py\", line 204, in verify_provider\n    transport.require(receipt[\"job_id\"] == job[\"job_id\"] and receipt[\"code_sha256\"] == code_pin\n                                                             ~~~~~~~^^^^^^^^^^^^^^^\nKeyError: 'code_sha256'\n"
+}

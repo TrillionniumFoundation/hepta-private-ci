@@ -1,0 +1,24 @@
+{
+  "complete_tasks": 1,
+  "current_step_index": 1,
+  "exception": "ValueError",
+  "failed_or_unknown_task_not_reassigned": true,
+  "inspect_original_ID_only": true,
+  "message": "Original job is not a proven terminal execution; inspect only",
+  "original_owned_runtime": {
+    "account": "qiqian",
+    "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+    "endpoint": "m-s-ase1a9-2jv7iwe0zpsi",
+    "initial_adapter_job_id": "e6ba56d6-6746-452b-bff1-6f43e5b5fe25",
+    "intermediate_collect_would_release_so_use_normal_run_fetch": true,
+    "kernel_id": "c3bc47c4-53ee-4182-a6e4-cd20932dc28d",
+    "provision_key": "hc-1f4e3bd74216a35ba577cf403219eed538b4634f",
+    "request_id": "ndu-portfolio-456586-temporal-v2-colab-v1",
+    "session_id": "001598b3-6731-4877-aa4d-1ffe2c9d5f0f"
+  },
+  "original_provision_key": "hc-1f4e3bd74216a35ba577cf403219eed538b4634f",
+  "pipeline_sha256": "8848c245c73360c1ad6ebe5a3389e5d137ab91dc98de5979a48f41fb7132d1aa",
+  "same_source_retry_allowed": false,
+  "scientific_reexecution_performed": false,
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-output-portfolio-456586c72ec9/temporal-fitting-v2-colab-plan-recovery-v1/continue_original_pipeline_v1.py\", line 121, in main\n    reader.verify_provider(job, code_pin, owned)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-output-portfolio-456586c72ec9/temporal-fitting-v2-colab-plan-recovery-v1/recover_original_step000_v1.py\", line 53, in verify_provider\n    require(job[\"state\"] in {\"succeeded\", \"failed\", \"timed_out\", \"cancelled\"}\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            and job[\"cloud_execution_stopped\"] is True,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            \"Original job is not a proven terminal execution; inspect only\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-output-portfolio-456586c72ec9/temporal-fitting-v2-colab-plan-recovery-v1/recover_original_step000_v1.py\", line 39, in require\n    raise ValueError(message)\nValueError: Original job is not a proven terminal execution; inspect only\n"
+}
