@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from .model_protocol import canonical, digest
 from .source_memory_cold import load_checkpoint
@@ -122,6 +123,31 @@ class EstimatorIdentity(unittest.TestCase):
         self.assertEqual(final["descriptor_sha256"], digest(final["descriptor"]))
         self.assertIn("source_memory_domain/contracts.py", self.sources)
         self.assertIn("source_memory_service_artifact.py", self.sources)
+
+    def test_binary_components_unicode_and_thread_values_are_identity_inputs(self):
+        before = self.describe()["descriptor_sha256"]
+        for name in ("python_executable", "math", "numpy_multiarray_umath"):
+            runtime = deepcopy(self.runtime)
+            runtime["binary_components"][name] = dict(kind="file", sha256="1"*64)
+            self.assertNotEqual(before, self.describe(runtime=runtime)["descriptor_sha256"])
+        runtime = deepcopy(self.runtime)
+        runtime["unicode_database_version"] = "99.0.0"
+        self.assertNotEqual(before, self.describe(runtime=runtime)["descriptor_sha256"])
+        runtime = deepcopy(self.runtime)
+        runtime["thread_environment"]["OMP_NUM_THREADS"] = "2,3"
+        self.assertNotEqual(before, self.describe(runtime=runtime)["descriptor_sha256"])
+
+    def test_actual_runtime_thread_capture_rejects_paths_and_extra_metadata(self):
+        values = dict(OMP_NUM_THREADS="2,3", OPENBLAS_NUM_THREADS="4", MKL_NUM_THREADS="1")
+        with patch.dict(os.environ, values):
+            self.assertEqual(runtime_identity()["thread_environment"], values)
+        for value in ("/tmp/secret", "0", "2,3", "65537", " 2"):
+            with patch.dict(os.environ, {"MKL_NUM_THREADS": value}), self.assertRaises(ValueError):
+                runtime_identity()
+        runtime = deepcopy(self.runtime)
+        runtime["binary_components"]["math"]["path"] = "/tmp/module.so"
+        with self.assertRaises(ValueError):
+            self.describe(runtime=runtime)
 
 
 if __name__ == "__main__":
