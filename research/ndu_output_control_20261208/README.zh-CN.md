@@ -58,3 +58,12 @@ python research/ndu_output_control_20261208/portfolio_clock_reference.py \
 
 全量路径/字节清单、模块与分支证据审计、真实 Torch/Colab 执行记录，以及
 完整状态生成时钟的后续验证将以各自来源和执行身份记录，不能互相替代。
+
+## 条件 continuation 的稳定性增量
+
+`HARMONIC_STABILITY.zh-CN.md` 给出更紧的区间 Lipschitz 常数、精确可达的
+TV 误差界、正值对数坐标下的非扩张，以及有限时域策略误差传播。
+它明确区分 `E[1/V]` 与错误的 `exp(E[log(1/V)])` 学习目标。
+`harmonic_stability_reference.py` 已执行 2,048 个精确有理样本检查和
+105 个精确 TV 极值等式。相应结果是数学接口资格，不是 neural critic
+已经校准或真实策略已达到这些条件界的证据。

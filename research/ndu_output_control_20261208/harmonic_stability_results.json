@@ -1,0 +1,299 @@
+{
+  "schema": "hepta.research.harmonic-stability.v1",
+  "scope": "mathematical_reference_only",
+  "neural_network_calls": 0,
+  "training_updates": 0,
+  "media_files": 0,
+  "seed": 2026120804,
+  "python_version": "3.12.16",
+  "script_sha256": "c715e09250c59fa984db83ab6e4d1fb894d64a4eeef9ededb30227658358848e",
+  "exact_extremizers": [
+    {
+      "lower": {
+        "numerator": 1,
+        "denominator": 1,
+        "float": 1.0
+      },
+      "upper": {
+        "numerator": 1,
+        "denominator": 1,
+        "float": 1.0
+      },
+      "probabilities_at_lipschitz_extremizer": [
+        {
+          "numerator": 1,
+          "denominator": 2,
+          "float": 0.5
+        },
+        {
+          "numerator": 1,
+          "denominator": 2,
+          "float": 0.5
+        }
+      ],
+      "exact_derivative_sum": {
+        "numerator": 1,
+        "denominator": 1,
+        "float": 1.0
+      },
+      "sharp_lipschitz_constant": {
+        "numerator": 1,
+        "denominator": 1,
+        "float": 1.0
+      },
+      "previous_valid_crude_constant": {
+        "numerator": 1,
+        "denominator": 1,
+        "float": 1.0
+      },
+      "tv_equalities_checked": 21
+    },
+    {
+      "lower": {
+        "numerator": 1,
+        "denominator": 1,
+        "float": 1.0
+      },
+      "upper": {
+        "numerator": 3,
+        "denominator": 1,
+        "float": 3.0
+      },
+      "probabilities_at_lipschitz_extremizer": [
+        {
+          "numerator": 1,
+          "denominator": 4,
+          "float": 0.25
+        },
+        {
+          "numerator": 3,
+          "denominator": 4,
+          "float": 0.75
+        }
+      ],
+      "exact_derivative_sum": {
+        "numerator": 4,
+        "denominator": 3,
+        "float": 1.3333333333333333
+      },
+      "sharp_lipschitz_constant": {
+        "numerator": 4,
+        "denominator": 3,
+        "float": 1.3333333333333333
+      },
+      "previous_valid_crude_constant": {
+        "numerator": 9,
+        "denominator": 1,
+        "float": 9.0
+      },
+      "tv_equalities_checked": 21
+    },
+    {
+      "lower": {
+        "numerator": 1,
+        "denominator": 1,
+        "float": 1.0
+      },
+      "upper": {
+        "numerator": 9,
+        "denominator": 1,
+        "float": 9.0
+      },
+      "probabilities_at_lipschitz_extremizer": [
+        {
+          "numerator": 1,
+          "denominator": 10,
+          "float": 0.1
+        },
+        {
+          "numerator": 9,
+          "denominator": 10,
+          "float": 0.9
+        }
+      ],
+      "exact_derivative_sum": {
+        "numerator": 25,
+        "denominator": 9,
+        "float": 2.7777777777777777
+      },
+      "sharp_lipschitz_constant": {
+        "numerator": 25,
+        "denominator": 9,
+        "float": 2.7777777777777777
+      },
+      "previous_valid_crude_constant": {
+        "numerator": 81,
+        "denominator": 1,
+        "float": 81.0
+      },
+      "tv_equalities_checked": 21
+    },
+    {
+      "lower": {
+        "numerator": 1,
+        "denominator": 100,
+        "float": 0.01
+      },
+      "upper": {
+        "numerator": 1,
+        "denominator": 1,
+        "float": 1.0
+      },
+      "probabilities_at_lipschitz_extremizer": [
+        {
+          "numerator": 1,
+          "denominator": 101,
+          "float": 0.009900990099009901
+        },
+        {
+          "numerator": 100,
+          "denominator": 101,
+          "float": 0.9900990099009901
+        }
+      ],
+      "exact_derivative_sum": {
+        "numerator": 10201,
+        "denominator": 400,
+        "float": 25.5025
+      },
+      "sharp_lipschitz_constant": {
+        "numerator": 10201,
+        "denominator": 400,
+        "float": 25.5025
+      },
+      "previous_valid_crude_constant": {
+        "numerator": 10000,
+        "denominator": 1,
+        "float": 10000.0
+      },
+      "tv_equalities_checked": 21
+    },
+    {
+      "lower": {
+        "numerator": 3,
+        "denominator": 8,
+        "float": 0.375
+      },
+      "upper": {
+        "numerator": 17,
+        "denominator": 4,
+        "float": 4.25
+      },
+      "probabilities_at_lipschitz_extremizer": [
+        {
+          "numerator": 3,
+          "denominator": 37,
+          "float": 0.08108108108108109
+        },
+        {
+          "numerator": 34,
+          "denominator": 37,
+          "float": 0.918918918918919
+        }
+      ],
+      "exact_derivative_sum": {
+        "numerator": 1369,
+        "denominator": 408,
+        "float": 3.355392156862745
+      },
+      "sharp_lipschitz_constant": {
+        "numerator": 1369,
+        "denominator": 408,
+        "float": 3.355392156862745
+      },
+      "previous_valid_crude_constant": {
+        "numerator": 1156,
+        "denominator": 9,
+        "float": 128.44444444444446
+      },
+      "tv_equalities_checked": 21
+    }
+  ],
+  "rational_checks": {
+    "cases": 2048,
+    "arithmetic": "fractions.Fraction",
+    "status": "passed"
+  },
+  "counterexamples": {
+    "correct_reciprocal_mean_target": {
+      "numerator": 9,
+      "denominator": 5,
+      "float": 1.8
+    },
+    "wrong_log_target_induces_geometric_value": 3.0000000000000004,
+    "discount_less_than_one_does_not_contract_log_errors": {
+      "discount": {
+        "numerator": 1,
+        "denominator": 2,
+        "float": 0.5
+      },
+      "input_ratio": 2,
+      "output_ratio": {
+        "numerator": 2,
+        "denominator": 1,
+        "float": 2.0
+      }
+    },
+    "negative_instant_can_expand_relative_error": {
+      "instant": {
+        "numerator": -9,
+        "denominator": 10,
+        "float": -0.9
+      },
+      "input_ratio": {
+        "numerator": 11,
+        "denominator": 10,
+        "float": 1.1
+      },
+      "output_ratio": {
+        "numerator": 2,
+        "denominator": 1,
+        "float": 2.0
+      }
+    }
+  },
+  "conditional_propagation_example": {
+    "scope": "conditional bound under a true uniform log-Q error premise",
+    "lower": {
+      "numerator": 1,
+      "denominator": 1,
+      "float": 1.0
+    },
+    "upper": {
+      "numerator": 9,
+      "denominator": 1,
+      "float": 9.0
+    },
+    "instant_lower_bound": {
+      "numerator": 1,
+      "denominator": 5,
+      "float": 0.2
+    },
+    "discount": {
+      "numerator": 4,
+      "denominator": 5,
+      "float": 0.8
+    },
+    "log_operator_constant": {
+      "numerator": 36,
+      "denominator": 37,
+      "float": 0.972972972972973
+    },
+    "absolute_operator_constant": {
+      "numerator": 20,
+      "denominator": 9,
+      "float": 2.2222222222222223
+    },
+    "horizon": 20,
+    "assumed_uniform_log_Q_error": {
+      "numerator": 1,
+      "denominator": 1000,
+      "float": 0.001
+    },
+    "log_policy_value_ratio_bound": 0.031219362325653054,
+    "absolute_policy_regret_bound": 0.2766336301489813,
+    "calibration_or_neural_uniform_error_established": false
+  },
+  "status": "passed",
+  "elapsed_seconds": 0.41352350099987234
+}
