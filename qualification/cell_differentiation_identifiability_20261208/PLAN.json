@@ -1,0 +1,125 @@
+{
+  "adamw_reference": {
+    "amsgrad": false,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "decay_includes_bias": true,
+    "epsilon": 1e-08,
+    "epsilon_placement": "after square root of bias-corrected second moment",
+    "events": 210,
+    "fair_inactive_semantics": "None-like: no parameter, m/v, local-step or decay update",
+    "fair_storage": [
+      "private_blocks",
+      "sparse_conditioned_bank"
+    ],
+    "first_seven_imbalanced_events": "seeded permutation, ensuring all tasks are represented",
+    "gate": "bitwise complete parameter/m/v/local-step trajectories and predictions/loss for fair pair",
+    "gradient_clipping": false,
+    "imbalance_probabilities": [
+      0.5,
+      0.2,
+      0.1,
+      0.075,
+      0.05,
+      0.05,
+      0.025
+    ],
+    "learning_rate": 0.02,
+    "lr_schedule": "constant",
+    "negative_controls": {
+      "global_bias_step_only": "active m/v and decay unchanged; bias correction uses global event clock",
+      "global_decay_only": "all blocks decay each event; active-only m/v and local bias clock",
+      "global_dense_zero_grad": "inactive gradient zero tensors; update all moments/decay with global clock"
+    },
+    "negative_gate": "predeclared state/inactive invariants break; no required sign or magnitude of accuracy advantage",
+    "outputs": 1,
+    "schedules": [
+      "round_robin",
+      "blocked",
+      "imbalanced"
+    ],
+    "weight_decay": 0.1
+  },
+  "analytic_controls": {
+    "additive_exact_mse": 4.0,
+    "additive_shared_head": "[phi(x),one_hot(task)] with no multiplicative interaction",
+    "correct_block_interaction_mse": 0.0,
+    "dummy_parameter_padding": "report full scalar count separately from design rank; padded unused parameters add no interactions",
+    "inactive_decay_expected": "(1-lr*weight_decay)^200*3",
+    "inactive_decay_updates": 200,
+    "rank_and_parameter_count_reported": true,
+    "remembered_slope": 3.0
+  },
+  "claim": "Private task blocks and a task-conditioned block bank have identical functions and update trajectories only under identical parameterization, inputs, selected execution, and per-block optimizer semantics.",
+  "common_data": {
+    "batch_rows": 8,
+    "batch_sampling": "with replacement; common immutable event stream for paired arms",
+    "feature_panel": "all 16 vertices in {-1,+1}^4",
+    "shared_coefficients": [
+      0,
+      0.5,
+      -0.25,
+      0.125
+    ],
+    "task_id_available_to_all_arms": true,
+    "task_slopes": [
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "compute": {
+    "bounded_subprocess_timeout_seconds": 90,
+    "failure_policy": "retain failure artifacts; fix implementation defects without changing plan; no result-dependent tuning",
+    "gpu_requested": false,
+    "numpy": "2.3.5",
+    "preferred": "HeptaRuntime Colab qiqian CPU"
+  },
+  "features": 4,
+  "frozen_before_experiment": true,
+  "native_semantic": {
+    "epochs": 12,
+    "events_per_case": 84,
+    "initialization": "one LocalHead.initialize per task; exact copy/layout transform; same seed-derived task seeds",
+    "learning_rate": 0.03,
+    "low_rank_mapping": "copy the same first/second/bias factor blocks; never identify these SGD dynamics with dense product coefficients",
+    "outputs": 2,
+    "owner_gate": "legal 3-semantic +4-deterministic frozen PopulationPlan, actual committed/state_applied/output/SQLite-state assertions; close/open duplicate replay cannot invoke provider again",
+    "ranks": [
+      null,
+      1,
+      2
+    ],
+    "schedule": "each epoch a seeded permutation of all seven tasks",
+    "sparsity_gate": "one chosen task per arm/event, inactive head arrays unchanged; identical actual provider rows/calls",
+    "target_column_0": "a_task*x0 + 0.5*x1 -0.25*x2 +0.125*x3",
+    "target_column_1": "a_(6-task)*x1 +0.25*x0 -0.125*x2 +0.5*x3",
+    "trajectory_gate": "bitwise all-head factor arrays, per-step loss, all-head held-out-panel predictions, dataset digest and bundle identity equality",
+    "update": "actual SemanticComponent.propose, one existing local-head SGD update"
+  },
+  "not_claimed": [
+    "Seven real biological roles were trained or needed",
+    "All differentiation mechanisms are useless",
+    "RSI efficacy",
+    "Production AdamW exists or is validated",
+    "Seven simultaneous plastic cells were admitted by PopulationPlan"
+  ],
+  "numeric_policy": {
+    "all_raw_trajectories_retained": true,
+    "analytic_absolute_tolerance": 1e-12,
+    "paired_exact": true
+  },
+  "replication_scope": "Synthetic deterministic algebra/numerical qualification; seeds are starts, not independent real task evidence.",
+  "schema": "hepta.differentiation.identifiability-plan.v1",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "source_manifest_sha256": "69d98fe82de4b2b68ea59495efb84ad6589d0e2a78f74a6375e4e9147b73e47c",
+  "tasks": 7
+}
