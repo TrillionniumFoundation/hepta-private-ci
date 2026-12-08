@@ -1,0 +1,30 @@
+[
+  {
+    "command": [
+      "<OPERATOR_HOME>/.cargo/bin/just",
+      "fmt"
+    ],
+    "returncode": 0,
+    "seconds": 0.1603499900083989,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "<OPERATOR_HOME>/.cargo/bin/just",
+      "test",
+      "--offline",
+      "--release",
+      "-p",
+      "codex-hepta-neuron",
+      "--test",
+      "hcsn_qvi_golden",
+      "--test",
+      "hcsn_qvi_trained_predictions"
+    ],
+    "returncode": 101,
+    "seconds": 0.0859567429870367,
+    "stdout": "",
+    "stderr": "RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py \"$@\"\nerror: no such command: `nextest`\n\nhelp: a command with a similar name exists: `test`\n\nhelp: view all installed commands with `cargo --list`\nhelp: find a package to install `nextest` with `cargo search cargo-nextest`\nerror: recipe `test` failed on line 89 with exit code 101\n"
+  }
+]

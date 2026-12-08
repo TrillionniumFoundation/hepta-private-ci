@@ -1,0 +1,15 @@
+{
+  "command": [
+    "<OPERATOR_HOME>/.cargo/bin/cargo",
+    "test",
+    "--offline",
+    "--release",
+    "--",
+    "--nocapture"
+  ],
+  "returncode": 0,
+  "seconds": 1.8638545079738833,
+  "stdout": "\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 4 tests\ntest lower_law_does_not_cross_layers_and_rejected_steps_do_not_mutate ... ok\ntest reset_uses_new_frame_and_age_is_full_fifo ... ok\ntest typed_decoder_rejects_wrong_versions_layout_and_nonfinite_weights ... ok\nHCSN_NATIVE_PARITY {\"cases\":7,\"steps\":704,\"max_errors\":[5.551115123125783e-17, 1.1657341758564144e-15, 7.105427357601002e-15, 1.6653345369377348e-16, 2.0816681711721685e-16, 1.6653345369377348e-16, 1.3877787807814457e-17, 1.2924697071141057e-26, 1.3877787807814457e-17, 3.3306690738754696e-16, 8.881784197001252e-15, 4.440892098500626e-16],\"tolerance\":2e-11}\ntest exact_full_law_golden_parity ... ok\n\ntest result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 1 test\nHCSN_TRAINED_PARITY {\"model\":\"trained_raw\",\"examples\":1495,\"max_logit_error\":0.000020798746762640263,\"rms_logit_error\":0.000003003749288207244,\"argmax_disagreements\":0,\"native_correct\":1135,\"torch_correct\":1135,\"maximum_mass_error\":0.0000000000000033306690738754696,\"seconds\":0.339203498,\"precision\":\"native-f64-versus-retained-torch-f32\"}\nHCSN_TRAINED_PARITY {\"model\":\"trained_anchored_folded\",\"examples\":1495,\"max_logit_error\":0.0001210438408669745,\"rms_logit_error\":0.000023288104643926707,\"argmax_disagreements\":0,\"native_correct\":1357,\"torch_correct\":1357,\"maximum_mass_error\":0.0000000000000033306690738754696,\"seconds\":0.345242843,\"precision\":\"native-f64-versus-retained-torch-f32\"}\ntest frozen_actual_training_predictions_are_measured_after_native_export ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+  "stderr": "   Compiling hepta-hcsn-qvi-research v0.1.0 (<OPERATOR_HOME>/hcsn-ed4865-qvi-native-v2-run/hcsn_qvi_native)\n    Finished `release` profile [optimized] target(s) in 1.08s\n     Running unittests src/lib.rs (<OPERATOR_HOME>/hcsn-ed4865-qvi-native-v2-run/target/release/build/hepta-hcsn-qvi-research/01c0e5a1cf2a527c/out/hepta_hcsn_qvi_research-01c0e5a1cf2a527c)\n     Running tests/golden.rs (<OPERATOR_HOME>/hcsn-ed4865-qvi-native-v2-run/target/release/build/hepta-hcsn-qvi-research/ee3aa8868d26fc76/out/golden-ee3aa8868d26fc76)\n     Running tests/trained_predictions.rs (<OPERATOR_HOME>/hcsn-ed4865-qvi-native-v2-run/target/release/build/hepta-hcsn-qvi-research/31522a3909c3d01c/out/trained_predictions-31522a3909c3d01c)\n   Doc-tests hepta_hcsn_qvi_research\n",
+  "bundle_sha256": "5b6de958f503ce4f13abc04c7e73c556368d3f67ce1e8f8bbe514c9b0a567993"
+}

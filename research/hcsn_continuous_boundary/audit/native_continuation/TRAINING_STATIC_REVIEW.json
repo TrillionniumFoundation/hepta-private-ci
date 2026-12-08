@@ -1,0 +1,33 @@
+{
+  "schema": "hcsn.training-static-review.v1",
+  "observed_utc": "2026-12-08T18:59:10.592781+00:00",
+  "sources": {
+    "train_validation.py": {
+      "sha256": "69641247c449e522f3957e95eebf031d7283a426a234ecf15eedbc48cf7b3aaa",
+      "bytes": 13474
+    },
+    "neuron_fast.py": {
+      "sha256": "acbfa63df90ca2e8b88557a979b90b1d6262d3bda70d30abbdab70c0014617a2",
+      "bytes": 8900
+    },
+    "upstream/neuron.py": {
+      "sha256": "fb9560c4d7d194a40c99e6728cd5a2f4c9161174c3db0b24dc0d76c30d8ac13c",
+      "bytes": 11247
+    },
+    "qualify_cloud.py": {
+      "sha256": "887ea8fb876972149baf28d2faaa66f501d1a9aec900b1aae34e3ffb810e6d38",
+      "bytes": 13341
+    }
+  },
+  "scope": "Full static read of initial training/anchor/queue implementation and pinned base model; no local Torch runtime is installed, so numerical execution is separate.",
+  "blocking_defects_found": [],
+  "findings": [
+    "Anchored initial function transformation is algebraically correct: W_new=diag(scale)W, d_new=d+phi(anchor)W; dynamic anchor remains in the autograd path.",
+    "The memory return_features adapter returns the base diagnostics feature tensor correctly.",
+    "MLP has 172 parameters versus 166 in QVI arms; call it approximate parameter matching.",
+    "Frozen arm freezes local pricing boundary parameters, not every trainable network parameter.",
+    "Per-arm elapsed time includes construction, anchor feature preprocessing, validation, predictions and saving; cloud qualification and launcher must be included separately in total cost.",
+    "Colab router enforces 600 seconds per scientific request and 262144 source bytes; split work into explicit independently sealed segments."
+  ],
+  "executable_followup": "check_training_coordinates.py"
+}

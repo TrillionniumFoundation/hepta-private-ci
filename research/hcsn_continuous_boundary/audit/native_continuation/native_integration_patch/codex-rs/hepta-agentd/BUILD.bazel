@@ -1,0 +1,156 @@
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
+load("//:defs.bzl", "WINDOWS_RUSTC_LINK_FLAGS", "codex_rust_crate", "workspace_root_test")
+load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies")
+
+_UNIT_TEST_DEPENDENCIES = {
+    "//codex-rs/hepta-bellman-operator": "//codex-rs/hepta-bellman-operator:hepta-bellman-operator-test-lib",
+    "//codex-rs/hepta-intelligence": "//codex-rs/hepta-intelligence:hepta-intelligence-test-lib",
+    "//codex-rs/hepta-intelligence-eval": "//codex-rs/hepta-intelligence-eval:hepta-intelligence-eval-test-lib",
+    "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-qualification-lib",
+    "//codex-rs/hepta-prompt-optimizer": "//codex-rs/hepta-prompt-optimizer:hepta-prompt-optimizer-test-lib",
+}
+
+_HCSN_PEN_FIXTURES = [
+    "//codex-rs/hepta-neuron:fixtures/hcsn-pen-phase-v1.bin",
+    "//codex-rs/hepta-neuron:fixtures/hcsn-pen-phase-v1-rows.bin",
+]
+
+_HCSN_QVI_FIXTURES = [
+    "//codex-rs/hepta-neuron:fixtures/hcsn_qvi/trained_raw.golden",
+    "//codex-rs/hepta-neuron:fixtures/hcsn_qvi/trained_raw.hcsnq",
+]
+
+codex_rust_crate(
+    name = "hepta-agentd",
+    compile_data = _HCSN_PEN_FIXTURES + _HCSN_QVI_FIXTURES,
+    crate_name = "codex_hepta_agentd",
+    extra_binaries_non_windows = ["//codex-rs/cli:codex"],
+    integration_compile_data_extra = ["src/native_terminal_owners_test_support.rs"],
+    integration_test_timeout = "long",
+    # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.
+    integration_test_use_workspace_launcher = True,
+    unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
+)
+
+# Compile the local writer qualification separately from the default product
+# library. These unit fixtures need only temporary registry and SQLite state;
+# they do not start Agentd, an App Server, or a provider process.
+# rules_rust does not expand Cargo feature relationships for explicit targets.
+_COGNITIVE_WRITE_QUALIFICATION_FEATURES = [
+    "production-cognitive-write",
+    "qualification-cognitive-write",
+]
+
+rust_library(
+    name = "hepta-agentd-cognitive-write-qualification-lib",
+    testonly = True,
+    srcs = glob(["src/**/*.rs"]),
+    compile_data = _HCSN_PEN_FIXTURES + _HCSN_QVI_FIXTURES,
+    crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
+    crate_name = "codex_hepta_agentd",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    visibility = ["//visibility:private"],
+    deps = rust_test_dependencies(_UNIT_TEST_DEPENDENCIES),
+)
+
+rust_test(
+    name = "hepta-agentd-cognitive-write-qualification-test-bin",
+    crate = ":hepta-agentd-cognitive-write-qualification-lib",
+    crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [
+        "--remap-path-prefix=../codex-rs=",
+        "--remap-path-prefix=codex-rs=",
+    ],
+    tags = ["manual"],
+    visibility = ["//visibility:private"],
+    deps = rust_test_dependencies(
+        _UNIT_TEST_DEPENDENCIES,
+        normal_dev = True,
+    ),
+)
+
+workspace_root_test(
+    name = "hepta-agentd-cognitive-write-qualification-test",
+    args = ["runtime::tests::qualification_"],
+    test_bin = ":hepta-agentd-cognitive-write-qualification-test-bin",
+    workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
+)
+
+# The process suite uses UnixProcessDriver and Unix sockets. Compile both the
+# spawned Agentd and its test harness with the explicit qualification profile.
+_COGNITIVE_E2E_COMPATIBILITY = select({
+    "@platforms//os:linux": [],
+    "@platforms//os:macos": [],
+    "//conditions:default": ["@platforms//:incompatible"],
+})
+
+rust_binary(
+    name = "hepta-agentd-cognitive-product-qualification-bin",
+    testonly = True,
+    srcs = glob(["src/**/*.rs"]),
+    crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
+    crate_name = "codex_hepta_agentd",
+    crate_root = "src/main.rs",
+    edition = "2024",
+    rustc_env = {
+        "CARGO_BIN_NAME": "codex-hepta-agentd",
+    },
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [
+        "--remap-path-prefix=../codex-rs=",
+        "--remap-path-prefix=codex-rs=",
+    ],
+    tags = ["manual"],
+    target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
+    visibility = ["//visibility:private"],
+    deps = [":hepta-agentd-cognitive-write-qualification-lib"] + all_crate_deps(),
+)
+
+rust_test(
+    name = "hepta-agentd-cognitive-product-qualification-test-bin",
+    srcs = ["tests/cognitive_product_e2e.rs"] + glob(["tests/support/**/*.rs"]),
+    crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
+    crate_name = "cognitive_product_e2e",
+    crate_root = "tests/cognitive_product_e2e.rs",
+    data = glob(["tests/support/**"]),
+    edition = "2024",
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [
+        "--remap-path-prefix=../codex-rs=",
+        "--remap-path-prefix=codex-rs=",
+    ],
+    tags = ["manual"],
+    target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
+    visibility = ["//visibility:private"],
+    deps = [":hepta-agentd-cognitive-write-qualification-lib"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
+)
+
+workspace_root_test(
+    name = "hepta-agentd-cognitive-product-qualification-test",
+    timeout = "long",
+    runfile_env = {
+        ":hepta-agentd-cognitive-product-qualification-bin": "CARGO_BIN_EXE_codex-hepta-agentd",
+    },
+    target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
+    test_bin = ":hepta-agentd-cognitive-product-qualification-test-bin",
+    test_threads = 1,
+    visibility = ["//visibility:public"],
+    workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
+)
+
+# Caller evidence inspected by the Hepta contracts tests.
+exports_files(
+    [
+        "src/config.rs",
+        "src/config_tests.rs",
+        "src/intuition_policy.rs",
+        "src/runtime_tests.rs",
+        "tests/cognitive_product_e2e.rs",
+        "tests/five_agent_rolling_upgrade.rs",
+        "tests/supervisord_product_e2e.rs",
+    ],
+    visibility = ["//codex-rs/hepta-contracts:__pkg__"],
+)

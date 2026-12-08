@@ -1,0 +1,67 @@
+{
+  "original_observation_file_sha256": "0c79c7699b45faebb2c8e202903166e54510f77f87ec80144b95c6063bf4ea1f",
+  "original_source_limit_bytes": 2097152,
+  "observations": [
+    {
+      "experiment": "frozen_inference_42_models",
+      "original_submit_error": "HTTP_ERROR",
+      "original_submit_http_status": 499,
+      "adapter_execution_source_bytes": 1828092,
+      "original_submission_state": "UNKNOWN",
+      "original_remote_effect_unknown": true,
+      "original_kernel_id": null,
+      "original_notebook_version": null,
+      "durable_SaveKernel_response_count": 0,
+      "official_original_resume": {
+        "returncode": 1,
+        "seconds": 2.417452247987967,
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "HTTP_ERROR",
+            "message": "Kaggle HTTP request failed.",
+            "details": {
+              "rpc_action": "get",
+              "api_error_code": 403,
+              "api_error_status": "PERMISSION_DENIED",
+              "denied_permission": "kernels.get",
+              "http_status": 403,
+              "remote_effect_unknown": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "experiment": "capacity_N64_seed271",
+      "original_submit_error": "TRANSPORT_ERROR",
+      "original_submit_http_status": null,
+      "adapter_execution_source_bytes": 227246,
+      "original_submission_state": "UNKNOWN",
+      "original_remote_effect_unknown": true,
+      "original_kernel_id": null,
+      "original_notebook_version": null,
+      "durable_SaveKernel_response_count": 0,
+      "official_original_resume": {
+        "returncode": 1,
+        "seconds": 2.166416210005991,
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "HTTP_ERROR",
+            "message": "Kaggle HTTP request failed.",
+            "details": {
+              "rpc_action": "get",
+              "api_error_code": 403,
+              "api_error_status": "PERMISSION_DENIED",
+              "denied_permission": "kernels.get",
+              "http_status": 403,
+              "remote_effect_unknown": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "interpretation": "Both original submissions remain MAY_HAVE_BEEN_SENT. Read-only GetKernel permission denial does not prove no submit. No replay, new identity, permission/credential changes, or ledger edits were performed."
+}

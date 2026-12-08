@@ -1,0 +1,608 @@
+{
+  "scope": "research publication sources and exact evidence; excludes provider credentials, runtime observations, status notes, build/cache workspaces and transport archives",
+  "main": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "files": {
+    "CURRENT_MAIN_SUMMARY.json": {
+      "bytes": 1772,
+      "sha256": "7085bd8036d20c2660892735313ee65ff9ef72cefedfdd12a5f08009091d3a71"
+    },
+    "CURRENT_MAIN_TREE.json": {
+      "bytes": 2313958,
+      "sha256": "ae63faf255df48f524bb9a98390fbbfecd8e6aae5545833697896df5a66bb3aa"
+    },
+    "ENTIRE_MAIN_CONTENT_VERIFICATION.json": {
+      "bytes": 3047,
+      "sha256": "ca724f5365bd9f923b4354b2367d6b33d5fd691f1052b0e76fa4a0d5c72716ad"
+    },
+    "NATIVE_CLOSURE_BOUNDARIES.zh-CN.md": {
+      "bytes": 2936,
+      "sha256": "2d82ee3004782a3dccfec0aece42a69f58e856ad596398fdd58a8839da7fc855"
+    },
+    "NATIVE_INTEGRATION.zh-CN.md": {
+      "bytes": 15370,
+      "sha256": "006bed82008c850943aaddbd117c0cd8e019644155103d7a2829de2e993c0200"
+    },
+    "REPOSITORY_AUDIT.zh-CN.md": {
+      "bytes": 16790,
+      "sha256": "369df0666901fd7be90a27b40557c6f388f4706eee2f998c6122ad9fd3dac96f"
+    },
+    "TRAINING_DYNAMIC_REVIEW.json": {
+      "bytes": 6141,
+      "sha256": "8dbe07740df0ce3e1ee5e32230cd290d5f5b4944557b89ec349fac465c15991e"
+    },
+    "TRAINING_STATIC_REVIEW.json": {
+      "bytes": 1751,
+      "sha256": "a774ac6b2a2b4af30104698e075d1a2335501586dfbaa96370dbbaa709d98d48"
+    },
+    "audit_inventory.py": {
+      "bytes": 5517,
+      "sha256": "74a1c9248117f232a5ae4fbea582b3337d41a4ae410e2beebe5030f1f782c631"
+    },
+    "build_additive_patch.py": {
+      "bytes": 4329,
+      "sha256": "b9dda69fe2e1eab556191f1efb4109b996ee47d103b1681330cc3f0232ecd644"
+    },
+    "cargo_packages.json": {
+      "bytes": 53701,
+      "sha256": "3003ea35be083c8f98bf53617f6cb1d0dc95bd9d58562bd4ef350be13d643279"
+    },
+    "check_training_coordinates.py": {
+      "bytes": 3280,
+      "sha256": "f819f04f81539580b945cdb8c345c7fb61d06d4c83e91b45372c3966ab450edc"
+    },
+    "hcsn_qvi_native/Cargo.toml": {
+      "bytes": 212,
+      "sha256": "fb8887e14eefe11434a776ae9af7aef484978dde545d029ddad92ea9e8fbfbd7"
+    },
+    "hcsn_qvi_native/SOURCE_IDENTITY.json": {
+      "bytes": 3133,
+      "sha256": "76aafa9730722d51e517248bdaf2e1c3c71681a99bf91dcd4e5fb4960d552f0e"
+    },
+    "hcsn_qvi_native/build_golden.py": {
+      "bytes": 3961,
+      "sha256": "5d765512f04790f4a5d11f1a2d0f130cced9b6dc2c5cf32637a2b91574d5ef38"
+    },
+    "hcsn_qvi_native/export_trained.py": {
+      "bytes": 5695,
+      "sha256": "f231fba9c8280ca4c9b47d17922d5faaabfb85395d5bd92039ce032765eced25"
+    },
+    "hcsn_qvi_native/fixtures/MANIFEST.json": {
+      "bytes": 2692,
+      "sha256": "977febce240fbf5e6bf7916551f2508b3c4e4eba1cdfd9a3ff262ffa4d137c0f"
+    },
+    "hcsn_qvi_native/fixtures/TRAINED_EXPORT.json": {
+      "bytes": 2307,
+      "sha256": "f8369fed1093c149e395cb858389fba0f4016a9bd27b04dac9422e1f9e177a71"
+    },
+    "hcsn_qvi_native/fixtures/development_inputs.bin": {
+      "bytes": 240715,
+      "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6"
+    },
+    "hcsn_qvi_native/fixtures/edge.hcsnq": {
+      "bytes": 1526,
+      "sha256": "ede73391bcdf63ac85948b843c3d024458eae3dbe260d012aaa0bbbf5141321a"
+    },
+    "hcsn_qvi_native/fixtures/edge192.golden": {
+      "bytes": 696032,
+      "sha256": "4dd5d0a57c3f5170b0585ad5b03dd3cef6aee6cb1be9f28245d298611be17409"
+    },
+    "hcsn_qvi_native/fixtures/holdout16.golden": {
+      "bytes": 116400,
+      "sha256": "e6d801736a500968ce56614589357055295d47011ea5cc9ec6c7beed1f13fb86"
+    },
+    "hcsn_qvi_native/fixtures/holdout64.golden": {
+      "bytes": 464304,
+      "sha256": "b373e07319cd78740baa0baf0920ba6f82b8fb9d5bdc3cc1f41fa1d7b274eb8c"
+    },
+    "hcsn_qvi_native/fixtures/numpy_oracle.py": {
+      "bytes": 13825,
+      "sha256": "57dbe6a76220da09e29e55ca53a071c67cd9d25bff9e0ea447449e6475ede199"
+    },
+    "hcsn_qvi_native/fixtures/teacher.hcsnq": {
+      "bytes": 1526,
+      "sha256": "5b796d072b9b80a4e317132f229344f880b45e9982a4f96290caa2df3f2098de"
+    },
+    "hcsn_qvi_native/fixtures/trained_anchored_folded.golden": {
+      "bytes": 290144,
+      "sha256": "856303c57c14513eec466815a1c755d26bcfe9c1660c1d1303235ba7074127a4"
+    },
+    "hcsn_qvi_native/fixtures/trained_anchored_folded.hcsnq": {
+      "bytes": 1526,
+      "sha256": "0ceae27ca0dab28d059612fc88d395475e543f349c71c4122eafb3f1204e3f26"
+    },
+    "hcsn_qvi_native/fixtures/trained_anchored_folded.torch_logits.bin": {
+      "bytes": 59816,
+      "sha256": "8572e98e2d0d3eb1fa79b4421b91ac9fbd926018ee5b30cc78415d5621c352cc"
+    },
+    "hcsn_qvi_native/fixtures/trained_raw.golden": {
+      "bytes": 290144,
+      "sha256": "2fee3273cdf2e0593083d27dde92fbea6a282f443abc00a1d008265a235fef37"
+    },
+    "hcsn_qvi_native/fixtures/trained_raw.hcsnq": {
+      "bytes": 1526,
+      "sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299"
+    },
+    "hcsn_qvi_native/fixtures/trained_raw.torch_logits.bin": {
+      "bytes": 59816,
+      "sha256": "fd39bbf532769494bf90e38c403e59051c1e5b54415d508e361f314def079505"
+    },
+    "hcsn_qvi_native/fixtures/training.golden": {
+      "bytes": 232368,
+      "sha256": "08816bc806bf0c95bcc465358ba2d4e8d6bbdfc2f35454aaf0c36ca5d95a985e"
+    },
+    "hcsn_qvi_native/fixtures/zero128.golden": {
+      "bytes": 464096,
+      "sha256": "b44422c16a1d9f237f54ed87b4de730c1f9e8c3eff9311303378954ead077a4b"
+    },
+    "hcsn_qvi_native/model_format.py": {
+      "bytes": 2252,
+      "sha256": "85ffa65a857a44df54cbc4b7705d47ece6b3d441fe8cd06e01ca53e4ad806d48"
+    },
+    "hcsn_qvi_native/results/NATIVE_QVI_RESULT.json": {
+      "bytes": 2974,
+      "sha256": "d5451e0f9356d063aeafa88a9ad43c5adb186846ea309b007d87e5c92d0a8060"
+    },
+    "hcsn_qvi_native/results/trained_anchored_folded.native_logits.bin": {
+      "bytes": 119616,
+      "sha256": "bbee0c0bfe2d033d0c49cecb1e9e93dc08d01a1733b06039c0bb45df778047c7"
+    },
+    "hcsn_qvi_native/results/trained_raw.native_logits.bin": {
+      "bytes": 119616,
+      "sha256": "facd127470f5ae5780c04299f1a60173f6e1feaf0254e597fd1f8c77f033989c"
+    },
+    "hcsn_qvi_native/src/lib.rs": {
+      "bytes": 18313,
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+    },
+    "hcsn_qvi_native/tests/golden.rs": {
+      "bytes": 8659,
+      "sha256": "2033eddf1b4b660685a4aa3c5fc6eacd5f1ca1517f8bef66f8985dcba80e2914"
+    },
+    "hcsn_qvi_native/tests/trained_predictions.rs": {
+      "bytes": 5042,
+      "sha256": "ca865b0203c28e400cf60cbba5a54354f2f671723076568b1b0b8a3ff2158785"
+    },
+    "inventory_summary.json": {
+      "bytes": 3236,
+      "sha256": "40b1bafa54c1552fc06f09cf1a7acaf544202bb1e6b8f4d4473739f5809026f5"
+    },
+    "native_integration_patch/ADDITIVE_NATIVE.patch": {
+      "bytes": 2670964,
+      "sha256": "84f3e4f138d6a0ebd3ad7590194014fa0cf6a68e7a045733c300f28890536be2"
+    },
+    "native_integration_patch/SOURCE_IDENTITY.json": {
+      "bytes": 7107,
+      "sha256": "b771464dd355e9b4052e64d44c684a38068863501d41b86176baef6589bd1ea0"
+    },
+    "native_integration_patch/STAGE1_NEURON.patch": {
+      "bytes": 19564,
+      "sha256": "9cc72d5cb103ef731686547c9318223f315e7d26cbcac767b4629f8375513516"
+    },
+    "native_integration_patch/STAGE2_AGENTD.patch": {
+      "bytes": 13440,
+      "sha256": "9d511c1978620c0cbd5ccc4d9e45f46af2da16709c0f5ac5eacbf787752d56ac"
+    },
+    "native_integration_patch/STAGE3_NEURON_REGRESSION.patch": {
+      "bytes": 2616596,
+      "sha256": "51d25976b65f7145aa6e6920fa6392553da8a088de883905e36aa4deb4950467"
+    },
+    "native_integration_patch/STAGE4_CONSUMER_REGRESSION.patch": {
+      "bytes": 21364,
+      "sha256": "4967646c02d8ddbab134634c3f93faa4a6659d484fea918efb4e790ad861fbc0"
+    },
+    "native_integration_patch/codex-rs/hepta-agentd/BUILD.bazel": {
+      "bytes": 6105,
+      "sha256": "9da2c5eaeeaf0c6cdde37a5bbca9b49d23948795ac9117919cab82cf65509823"
+    },
+    "native_integration_patch/codex-rs/hepta-agentd/src/hcsn_qvi_model.rs": {
+      "bytes": 11806,
+      "sha256": "edcfc6d514f0430c28316b4f4b0248df213aa367128b5a92a06edb363e56f709"
+    },
+    "native_integration_patch/codex-rs/hepta-agentd/src/hcsn_qvi_model_test_support.rs": {
+      "bytes": 8947,
+      "sha256": "b92af862193d1b2bb2600ffc1471be4cdf298e23764562613fa6445a8da036d1"
+    },
+    "native_integration_patch/codex-rs/hepta-agentd/src/hcsn_qvi_model_tests.rs": {
+      "bytes": 9254,
+      "sha256": "713394f95d1563fb95b85c68ef963821d6b0127c122385eabcd5f3791c75c050"
+    },
+    "native_integration_patch/codex-rs/hepta-agentd/src/lib.rs": {
+      "bytes": 16390,
+      "sha256": "4e3e75ae711e154152cbcf5f57b36a77fa179b47aa0415df4e9fcfaf283bafa4"
+    },
+    "native_integration_patch/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs": {
+      "bytes": 19288,
+      "sha256": "e590a5fe6a6f0ce9787c3b2396655f7d62bcc0159f7e61448cef0b216178a9e1"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/BUILD.bazel": {
+      "bytes": 1233,
+      "sha256": "88f1e0632343eb19a26ca0f540667dfaf1ad9af566d6fff3a6751e849166f6a1"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/MANIFEST.json": {
+      "bytes": 2692,
+      "sha256": "977febce240fbf5e6bf7916551f2508b3c4e4eba1cdfd9a3ff262ffa4d137c0f"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/README.md": {
+      "bytes": 2011,
+      "sha256": "dd1d75bfc794f35c39e79cdf359e496ce30320a7487ed3731064a56a75e60be6"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/TRAINED_EXPORT.json": {
+      "bytes": 2307,
+      "sha256": "f8369fed1093c149e395cb858389fba0f4016a9bd27b04dac9422e1f9e177a71"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/development_inputs.bin": {
+      "bytes": 240715,
+      "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/edge.hcsnq": {
+      "bytes": 1526,
+      "sha256": "ede73391bcdf63ac85948b843c3d024458eae3dbe260d012aaa0bbbf5141321a"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/edge192.golden": {
+      "bytes": 696032,
+      "sha256": "4dd5d0a57c3f5170b0585ad5b03dd3cef6aee6cb1be9f28245d298611be17409"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/holdout16.golden": {
+      "bytes": 116400,
+      "sha256": "e6d801736a500968ce56614589357055295d47011ea5cc9ec6c7beed1f13fb86"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/holdout64.golden": {
+      "bytes": 464304,
+      "sha256": "b373e07319cd78740baa0baf0920ba6f82b8fb9d5bdc3cc1f41fa1d7b274eb8c"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/teacher.hcsnq": {
+      "bytes": 1526,
+      "sha256": "5b796d072b9b80a4e317132f229344f880b45e9982a4f96290caa2df3f2098de"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_anchored_folded.golden": {
+      "bytes": 290144,
+      "sha256": "856303c57c14513eec466815a1c755d26bcfe9c1660c1d1303235ba7074127a4"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_anchored_folded.hcsnq": {
+      "bytes": 1526,
+      "sha256": "0ceae27ca0dab28d059612fc88d395475e543f349c71c4122eafb3f1204e3f26"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_anchored_folded.torch_logits.bin": {
+      "bytes": 59816,
+      "sha256": "8572e98e2d0d3eb1fa79b4421b91ac9fbd926018ee5b30cc78415d5621c352cc"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_raw.golden": {
+      "bytes": 290144,
+      "sha256": "2fee3273cdf2e0593083d27dde92fbea6a282f443abc00a1d008265a235fef37"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_raw.hcsnq": {
+      "bytes": 1526,
+      "sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_raw.torch_logits.bin": {
+      "bytes": 59816,
+      "sha256": "fd39bbf532769494bf90e38c403e59051c1e5b54415d508e361f314def079505"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/training.golden": {
+      "bytes": 232368,
+      "sha256": "08816bc806bf0c95bcc465358ba2d4e8d6bbdfc2f35454aaf0c36ca5d95a985e"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/fixtures/hcsn_qvi/zero128.golden": {
+      "bytes": 464096,
+      "sha256": "b44422c16a1d9f237f54ed87b4de730c1f9e8c3eff9311303378954ead077a4b"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/src/hcsn_qvi.rs": {
+      "bytes": 18313,
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/src/lib.rs": {
+      "bytes": 13306,
+      "sha256": "3a2b9e5548d20d79a9b75a5d1be972b128aebd354701c8f9426c24b9b6051549"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/tests/hcsn_qvi_golden.rs": {
+      "bytes": 9814,
+      "sha256": "ef2a9c24f29c95649beef73af563cc11e44523e0e71e79cfdb9f7c367f9632a2"
+    },
+    "native_integration_patch/codex-rs/hepta-neuron/tests/hcsn_qvi_trained_predictions.rs": {
+      "bytes": 6371,
+      "sha256": "e6348f5f6b5a3665d8d825d12df5d620835eb334f3af360617d61709c8cafbfb"
+    },
+    "pft_adapter/FINAL_NATIVE_GATE_SUMMARY.json": {
+      "bytes": 13044,
+      "sha256": "7f19ca553a145a0ef1017b4779c153dc6aa111f51671561cbf253412f3378966"
+    },
+    "pft_adapter/FORMATTED_SOURCE_IDENTITY_V6.json": {
+      "bytes": 471,
+      "sha256": "dcf5a826086af54c73e4caa04271bcacb3c1028f4b6dc6962b0f65944aa90abc"
+    },
+    "pft_adapter/FULL_MAIN_NATIVE_PREDICTION_IDENTITY.json": {
+      "bytes": 409,
+      "sha256": "7af5d29303bbb78661ef154dab02b9854fb61a347da9c87e92deefec55dd3cbd"
+    },
+    "pft_adapter/FULL_MAIN_NEURON_JUST_RESULT.json": {
+      "bytes": 6261,
+      "sha256": "ce95b9bc99339bca7ea1ea16e18ad346d55a7d176b70f23b78abc5921a151160"
+    },
+    "pft_adapter/JUST_ISOLATED_GATE_STATUS.json": {
+      "bytes": 735,
+      "sha256": "c00897b3ba499db01d8245baf73d74cc3274b045898bb22badecbd4c1d7c07a1"
+    },
+    "pft_adapter/NATIVE_CARGO.lock": {
+      "bytes": 9151,
+      "sha256": "fd9e1ef09fc46e5f3697e0067c75ce779203f591a1f43037126a88e41978944f"
+    },
+    "pft_adapter/NATIVE_CARGO_V6_SOURCE.tar.gz": {
+      "bytes": 19179,
+      "sha256": "4761044bab3c6b0e3c27ef3a13d43f6e3eb3f85e83d1e173f2e8b740f3210f22"
+    },
+    "pft_adapter/NATIVE_TEST_RESULT.json": {
+      "bytes": 10017,
+      "sha256": "bbd27b8570bdd6bef4478b3aae09cbe564fa2f81612fb49399a53713ab132728"
+    },
+    "pft_adapter/NATIVE_V6_CARGO.lock": {
+      "bytes": 10331,
+      "sha256": "59fd253b586d5ba57df625429fc07c4b1dbb77eee95b134c95a58521c0da86aa"
+    },
+    "pft_adapter/NATIVE_V6_PREPARATION_FAILURE.txt": {
+      "bytes": 381,
+      "sha256": "518a5ebc619c241f2c2b584210f36c240b97ea7dd6e23b6ef7cff1ba94a36a77"
+    },
+    "pft_adapter/NATIVE_V6_RESULT.json": {
+      "bytes": 8554,
+      "sha256": "b40386a5c4af210b56e19a2a5b039a8f03cf0034570181f195d1ee54b35024e7"
+    },
+    "pft_adapter/NATIVE_WORKSPACE_Cargo.toml": {
+      "bytes": 434,
+      "sha256": "9980cb444eea676a02712384a7b9a3614e891730a78e560ab717fd837397cab3"
+    },
+    "pft_adapter/README.zh-CN.md": {
+      "bytes": 6596,
+      "sha256": "57032b6163f5ad3ff44b28677be84e600670220c4ffea4042e1e1a9333cb8498"
+    },
+    "pft_adapter/install_full_main_fixtures.py": {
+      "bytes": 2892,
+      "sha256": "f813977c90d20732603aaee1b9a12c6bb0f096800203ee2ad88475329d12b22d"
+    },
+    "pft_adapter/main_gates/EXCLUDED_CELL_SPLIT_TEST_AUTOFIX.patch": {
+      "bytes": 1295,
+      "sha256": "95d6b15e94811518bd4a55db083d6b6adb759d23872c953c3ade7f05d696934f"
+    },
+    "pft_adapter/main_gates/EXCLUDED_COGNITIVE_CONTEXT_AUTOFIX.patch": {
+      "bytes": 856,
+      "sha256": "d55aaa21aee4171f61b8b3be5f02166c05a7f8d48016bad145739662fa462d60"
+    },
+    "pft_adapter/main_gates/EXCLUDED_UPSTREAM_AUTOFIX_IDENTITIES.json": {
+      "bytes": 417,
+      "sha256": "c50dfbcd629da070e1bbdff9375be9cfab22cd942d4e80fbca0199b8c95107d2"
+    },
+    "pft_adapter/main_gates/FULL_MAIN_AGENTD_EXISTING_PEN_RESULT.json": {
+      "bytes": 105446,
+      "sha256": "a16084be4b9d2c5b0b8abd9d90e9491b2a3911ff3f1842c189d69afda15d9169"
+    },
+    "pft_adapter/main_gates/FULL_MAIN_QVI_CONSUMER_V1_HARNESS_PRIVACY_FAILURE.json": {
+      "bytes": 63765,
+      "sha256": "45e1ac66c6b31738f09c4a6e84d3d6bbddb88764159ee85dbfbf0ceec65320ea"
+    },
+    "pft_adapter/main_gates/FULL_MAIN_QVI_CONSUMER_V2_RESULT.json": {
+      "bytes": 60056,
+      "sha256": "cc07760beabb908816c445879321424257de26792f4eb08b2fdd36f21f69b569"
+    },
+    "pft_adapter/main_gates/ISOLATED_FINAL_FORMATTED_IDENTITY.json": {
+      "bytes": 624,
+      "sha256": "b06c212fe9185878b9267a67db9fae5e938737bad2e329caadb2b6b292c2c162"
+    },
+    "pft_adapter/main_gates/ISOLATED_JUST_FIX_FMT_RESULT.json": {
+      "bytes": 7413,
+      "sha256": "932a396a3f65bfd3d7909c56b69d0b33f44656c950f8cbab7a7ae7fba978fccc"
+    },
+    "pft_adapter/main_gates/ISOLATED_JUST_INITIAL_RESULT.json": {
+      "bytes": 898,
+      "sha256": "ec0040d06fdc0921951ef16e3e8e72b74c7968c48ea5c82b2b9e6f8f7f1095f6"
+    },
+    "pft_adapter/main_gates/ISOLATED_JUST_TEST_RESULT.json": {
+      "bytes": 10804,
+      "sha256": "04092836bb234539d97db287ef93a0cd63b90c0c65fe27f712aab68d50e2fd4f"
+    },
+    "pft_adapter/main_gates/PERMANENT_FINAL_SOURCE_IDENTITY.json": {
+      "bytes": 5926,
+      "sha256": "273446858d3ed9a4d3455eb9b97f25222afaa52bea5d715d41111fea5da58dad"
+    },
+    "pft_adapter/main_gates/PERMANENT_V3_IMPORT_FAILURE.json": {
+      "bytes": 102270,
+      "sha256": "70cd5ddc508754e90a3fda2d23718af04a83f3a06789b07e4e8e621ed5cd823c"
+    },
+    "pft_adapter/main_gates/PERMANENT_V4_FIX_AND_MISSING_DOTSLASH.json": {
+      "bytes": 61360,
+      "sha256": "5fd8ed1bfd97810dd8667c4ab0ad4d0e5de12d291250ead5bf7803eec5ad90dc"
+    },
+    "pft_adapter/main_gates/PERMANENT_V5_FINAL_RESULT.json": {
+      "bytes": 112265,
+      "sha256": "448f557eca6ac400ccb136054496fba4820eb1649a75e3695c83da99d39b0a69"
+    },
+    "pft_adapter/main_gates/SCOPED_TOOLCHAIN_OBSERVATION.json": {
+      "bytes": 1807,
+      "sha256": "a485fff0de21294e17600e96ed3fa091fb5deae635e96f4d61e95adb0265a972"
+    },
+    "pft_adapter/metric_certificate.py": {
+      "bytes": 4077,
+      "sha256": "5295222cbcc5859f4eef7e6771fb36349303bbed82e609e60f5195a010554475"
+    },
+    "pft_adapter/native_test_sources/hcsn_python_interop_tests.rs": {
+      "bytes": 20652,
+      "sha256": "8ae54a81301bde5b0584fac062abce82b48f3f3fee988d22c7893552d14d783b"
+    },
+    "pft_adapter/native_test_sources/hcsn_qvi_golden.rs": {
+      "bytes": 9814,
+      "sha256": "ef2a9c24f29c95649beef73af563cc11e44523e0e71e79cfdb9f7c367f9632a2"
+    },
+    "pft_adapter/native_test_sources/hcsn_qvi_model_test_support.rs": {
+      "bytes": 8947,
+      "sha256": "b92af862193d1b2bb2600ffc1471be4cdf298e23764562613fa6445a8da036d1"
+    },
+    "pft_adapter/native_test_sources/hcsn_qvi_model_tests.rs": {
+      "bytes": 9254,
+      "sha256": "713394f95d1563fb95b85c68ef963821d6b0127c122385eabcd5f3791c75c050"
+    },
+    "pft_adapter/native_test_sources/hcsn_qvi_trained_predictions.rs": {
+      "bytes": 6371,
+      "sha256": "e6348f5f6b5a3665d8d825d12df5d620835eb334f3af360617d61709c8cafbfb"
+    },
+    "pft_adapter/native_test_sources/prediction.bin": {
+      "bytes": 1372,
+      "sha256": "40ecaea2338dee0e50c3be6dcf98a323c7dfa28ea58c3f7883c10bbb39a10005"
+    },
+    "pft_adapter/pft_adapter.py": {
+      "bytes": 15332,
+      "sha256": "2f418da216399bbf3987299abd8f30774e1513bfa7cf713cca6468661c7d6237"
+    },
+    "pft_adapter/prepare_native_workspace.py": {
+      "bytes": 5560,
+      "sha256": "86dd4bf171c95f8ae0c8e7486cfde861f002010fe157e1a1e6a9b36eb20b8de0"
+    },
+    "pft_adapter/qualification_v6/CLOCK.json": {
+      "bytes": 819,
+      "sha256": "64bf67725a8ee40272f7749ea06a1c8681110483c4afa15c1302559296aaaea7"
+    },
+    "pft_adapter/qualification_v6/DECODED_HANDOFF.json": {
+      "bytes": 1710,
+      "sha256": "da9d51947fefba05afe2c905eb75ad9d0ecefb40bef1d963107c141b8f99f536"
+    },
+    "pft_adapter/qualification_v6/EXPECTED_BINDING.json": {
+      "bytes": 1154,
+      "sha256": "75d7f41032668489e7d62f6b39b11d78b2c49cda952e8a2c7d4d2bdabbf0d838"
+    },
+    "pft_adapter/qualification_v6/MAIN_CONTRACT_IDENTITY.json": {
+      "bytes": 259,
+      "sha256": "6ea3c41e3ff9023023ed55d76777284ed47e777410961ca45a1c59e5e3297cef"
+    },
+    "pft_adapter/qualification_v6/MANIFEST_PROJECTION.json": {
+      "bytes": 1794,
+      "sha256": "b056dda45e5601513fc40a182ab6685ef7fd171ed9c2f17115ca99cf1b709927"
+    },
+    "pft_adapter/qualification_v6/MODEL_PROFILES.json": {
+      "bytes": 546,
+      "sha256": "f47a6ee8f55df39e3f6f5768f184102b3c870b213b810f3ae1f527ba087291f2"
+    },
+    "pft_adapter/qualification_v6/PARAMETER_LAYOUT.json": {
+      "bytes": 1854,
+      "sha256": "7cba8ecdf3f0c5754e7f4347284c2d4f4b06f73207579bfbce786974c26a41eb"
+    },
+    "pft_adapter/qualification_v6/REQUEST.json": {
+      "bytes": 3283,
+      "sha256": "86437d98c8a29e87dc6f1ecbfd6e8db4ed03a8a027d4f1c2a11da0664807eb9d"
+    },
+    "pft_adapter/qualification_v6/RESULT.json": {
+      "bytes": 14775,
+      "sha256": "4a63e3247cb36c750887c1ac80a667afec234899836ef98e7da4e6b8fb247cda"
+    },
+    "pft_adapter/qualification_v6/adapter_source/metric_certificate.py": {
+      "bytes": 4077,
+      "sha256": "5295222cbcc5859f4eef7e6771fb36349303bbed82e609e60f5195a010554475"
+    },
+    "pft_adapter/qualification_v6/adapter_source/pft_adapter.py": {
+      "bytes": 15332,
+      "sha256": "2f418da216399bbf3987299abd8f30774e1513bfa7cf713cca6468661c7d6237"
+    },
+    "pft_adapter/qualification_v6/adapter_source/qualify_adapter.py": {
+      "bytes": 17728,
+      "sha256": "29f8d0754edf6d4dc50b74f950b185186ecc5398672bddb2241e9e26fddfc9b3"
+    },
+    "pft_adapter/qualification_v6/candidate.bin": {
+      "bytes": 1526,
+      "sha256": "9dab980d4342aa90093960ef930562333a537b00eef4dfceae9e4b096d72112e"
+    },
+    "pft_adapter/qualification_v6/forward_check.json": {
+      "bytes": 879,
+      "sha256": "0aa1fc4ff7187aec9a748c18959c4baca55fe79d81fc9409f833a7a6c8024ad8"
+    },
+    "pft_adapter/qualification_v6/handoff.bin": {
+      "bytes": 639,
+      "sha256": "874390bd58bf6e2482454f5ae21057b13d321771e1c59e7886a6f124b34512d1"
+    },
+    "pft_adapter/qualification_v6/hcsn_qvi_native/model_format.py": {
+      "bytes": 2252,
+      "sha256": "85ffa65a857a44df54cbc4b7705d47ece6b3d441fe8cd06e01ca53e4ad806d48"
+    },
+    "pft_adapter/qualification_v6/linear_check.json": {
+      "bytes": 134855,
+      "sha256": "f13ed4dac26513f1965ac0baa49197a31812ee0708e899e1b833f10d743a8c22"
+    },
+    "pft_adapter/qualification_v6/solver_record.json": {
+      "bytes": 5525,
+      "sha256": "6f496c4234cd3aec24ddd28f5ccd5dd13a43fc829f0897271a888253148c2ebb"
+    },
+    "pft_adapter/qualification_v6/source/compiler.py": {
+      "bytes": 15890,
+      "sha256": "d53141c6fa6566fe09f614a6e6628a7857bde5899c8bd3e234f96ca6d901bc53"
+    },
+    "pft_adapter/qualification_v6/source/pft_boundary_candidate.rs": {
+      "bytes": 11522,
+      "sha256": "fe4fc56c8ae49c030440fe2cd36b42ac1eda1bda9bedb1eb8e1d52bdf1530945"
+    },
+    "pft_adapter/qualification_v6/source/qualification/HOLDOUT_16.npz": {
+      "bytes": 32639,
+      "sha256": "9136da31567ea7e62936b9f2c3d5cb217441f4eb5e6d786cb2da3b4cb2d76915"
+    },
+    "pft_adapter/qualification_v6/source/qualification/HOLDOUT_64.npz": {
+      "bytes": 123519,
+      "sha256": "c90623efea642815f1b1bc7fd6f9019a5f4b21e850fef7731a84aaa5cd0ad1ee"
+    },
+    "pft_adapter/qualification_v6/source/qualification/TARGETS.npz": {
+      "bytes": 77006,
+      "sha256": "393161833167a99401b16438e9f7e24fa3227aefa851ecb19df7c3d33f53b74c"
+    },
+    "pft_adapter/qualification_v6/source/qualification/TEACHER_FOR_VERIFICATION_ONLY.npz": {
+      "bytes": 2742,
+      "sha256": "6a7cd5709133fd9dde1719651c8b853a098efc0afae5a1f4c97058633fcc4621"
+    },
+    "pft_adapter/qualification_v6/source/upstream/neuron.py": {
+      "bytes": 11247,
+      "sha256": "fb9560c4d7d194a40c99e6728cd5a2f4c9161174c3db0b24dc0d76c30d8ac13c"
+    },
+    "pft_adapter/qualification_v6/source/upstream/numpy_oracle.py": {
+      "bytes": 13825,
+      "sha256": "57dbe6a76220da09e29e55ca53a071c67cd9d25bff9e0ea447449e6475ede199"
+    },
+    "pft_adapter/qualification_v6/worker_receipt.json": {
+      "bytes": 1287,
+      "sha256": "314ccea57c6febe78e0b653da1bb904ae35a1ae00709b43a20bed8ffdb480d83"
+    },
+    "pft_adapter/qualify_adapter.py": {
+      "bytes": 17599,
+      "sha256": "e6095dd1f5b3176dcd233d37462eb9b6c16677b7a46e73a1da34c9af8a03c91f"
+    },
+    "recent_prs.json": {
+      "bytes": 5293,
+      "sha256": "6340a95b2c0ddd54bfe1ea68c9ae49d6ad97815643ce4cc8ed26dd4d2cc2f5ab"
+    },
+    "source_identity_checks.json": {
+      "bytes": 29355,
+      "sha256": "71457feaa2d958e7919901212f10cb101ec134721a36da5544709c9b88c812e6"
+    },
+    "verify_entire_main.py": {
+      "bytes": 3145,
+      "sha256": "83a3833eb90e1df14c479e680e3925b80314dab2aa0380887ffc353e4551827b"
+    },
+    "COMPARATOR_RETIREMENT_VERIFICATION.json": {
+      "bytes": 1314,
+      "sha256": "2d634cc813eb045e88ca6147cd3b0c6c304cea49c2de566d39101f007287b9cb"
+    },
+    "pft_adapter/main_gates/FULL_AFFECTED_CRATES_V1_RESULT.json": {
+      "bytes": 187750,
+      "sha256": "dd3448aa36153de676941aff02f90a76a64e9aa41e45003cb7bd67f075fce84c"
+    },
+    "KAGGLE_ORIGINAL_RECONCILIATION_DIAGNOSIS.json": {
+      "bytes": 2378,
+      "sha256": "43ca4c0eeca3b6f00c98ee7ee5f9a31947392aee7e8000d042aa06fb1fa2e6fe"
+    },
+    "prepare_public_delivery.py": {
+      "bytes": 12449,
+      "sha256": "959aadbe7b6ba9e590898c4ed056aaf5c73f9a6235693797482871c486b13a7e"
+    },
+    "pft_adapter/main_gates/FULL_CRATE_POST_TEST_IDENTITY.json": {
+      "bytes": 7272,
+      "sha256": "fea63e51d1b8eeb945cb0b8c97b824c4af42148de2ff020500c0e15b8e6dc773"
+    }
+  },
+  "file_count": 149,
+  "total_bytes": 15527150,
+  "main_gate_summary": "pft_adapter/FINAL_NATIVE_GATE_SUMMARY.json",
+  "permanent_integration_identity": "native_integration_patch/SOURCE_IDENTITY.json",
+  "raw_gate_record_note": "main_gates preserves original stdout/stderr and exact SHA evidence, including local operator paths. A publication layer may path-normalize a separate copy only while retaining the raw hash and an explicit normalization notice. Do not rewrite the original evidence.",
+  "purpose": "Original byte identities before public normalization; these are not the hashes of changed public receipt copies."
+}

@@ -1,0 +1,22 @@
+diff --git a/codex-rs/hepta-agentd/src/cognitive_context.rs b/codex-rs/hepta-agentd/src/cognitive_context.rs
+index 1d1042d..4fda3a2 100644
+--- a/codex-rs/hepta-agentd/src/cognitive_context.rs
++++ b/codex-rs/hepta-agentd/src/cognitive_context.rs
+@@ -374,15 +374,14 @@ fn register_plan_lease(
+         .lock()
+         .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
+     leases.retain(|_, value| value.expires_at > now);
+-    if leases.len() >= CONTEXT_PLAN_LEASE_CAPACITY {
+-        if let Some(oldest) = leases
++    if leases.len() >= CONTEXT_PLAN_LEASE_CAPACITY
++        && let Some(oldest) = leases
+             .iter()
+             .min_by_key(|(_, value)| value.expires_at)
+             .map(|(key, _)| key.clone())
+         {
+             leases.remove(&oldest);
+         }
+-    }
+     leases.insert(key, lease);
+     Ok(())
+ }

@@ -1,0 +1,164 @@
+[
+  {
+    "campaign": "cloud_training_271_v2",
+    "sha256": "672ce44fc0c0dd38bfc71435cf8678da46c26ed3b1a433bf1ddaaaf8d42aedee",
+    "result": {
+      "schema": "hcsn.anchor-directional-check.v1",
+      "passed": true,
+      "initial_fp32_function_error": 3.725290298461914e-09,
+      "directions": [
+        {
+          "parameter_group": "core.input",
+          "analytic": 0.00011521891754200477,
+          "finite_difference": 0.00011521892355134676,
+          "absolute_error": 6.009341990491877e-12,
+          "tolerance": 2e-06,
+          "all_entries_finite": true
+        },
+        {
+          "parameter_group": "core.bias",
+          "analytic": 0.0018774805816974213,
+          "finite_difference": 0.001877480576995688,
+          "absolute_error": 4.70173336028501e-12,
+          "tolerance": 2e-06,
+          "all_entries_finite": true
+        },
+        {
+          "parameter_group": "core.raw_gains",
+          "analytic": 0.0003942584293608972,
+          "finite_difference": 0.000394258433192296,
+          "absolute_error": 3.8313987941497596e-12,
+          "tolerance": 2e-06,
+          "all_entries_finite": true
+        },
+        {
+          "parameter_group": "core.links",
+          "analytic": 0.000635663899907321,
+          "finite_difference": 0.0006356638986015906,
+          "absolute_error": 1.3057304803359981e-12,
+          "tolerance": 2e-06,
+          "all_entries_finite": true
+        },
+        {
+          "parameter_group": "core.initial_boundary",
+          "analytic": 0.0003622234399357442,
+          "finite_difference": 0.0003622234162788118,
+          "absolute_error": 2.3656932424294397e-11,
+          "tolerance": 2e-06,
+          "all_entries_finite": true
+        },
+        {
+          "parameter_group": "core.readout",
+          "analytic": -0.019439669110859342,
+          "finite_difference": -0.019439669110988406,
+          "absolute_error": 1.2906342661267445e-13,
+          "tolerance": 2e-06,
+          "all_entries_finite": true
+        },
+        {
+          "parameter_group": "core.offset",
+          "analytic": 0.4142313971735373,
+          "finite_difference": 0.4142313971733542,
+          "absolute_error": 1.8307577676068831e-13,
+          "tolerance": 2e-06,
+          "all_entries_finite": true
+        },
+        {
+          "parameter_group": "all_inputs",
+          "analytic": 0.00010411680064921307,
+          "finite_difference": 0.00010411681334795973,
+          "absolute_error": 1.2698746663041514e-11,
+          "tolerance": 2e-06,
+          "all_entries_finite": true
+        }
+      ],
+      "elapsed_seconds": 3.095282566999998,
+      "source_sha256": {
+        "train_validation.py": "69641247c449e522f3957e95eebf031d7283a426a234ecf15eedbc48cf7b3aaa",
+        "neuron_fast.py": "acbfa63df90ca2e8b88557a979b90b1d6262d3bda70d30abbdab70c0014617a2"
+      },
+      "scope": "One synthetic seed, all seven parameter tensor groups and all-input direction; finite differences of the actual anchored wrapper, including its dynamic anchor gradient. No task data or training."
+    }
+  },
+  {
+    "campaign": "cloud_training_271_anchor_v3",
+    "sha256": "75151069bf8114879da082ddd6b47b7b2b48dc3538c04f21114a74240bcb771a",
+    "result": {
+      "schema": "hcsn.anchor-directional-check.v1",
+      "passed": true,
+      "initial_fp32_function_error": 3.725290298461914e-09,
+      "directions": [
+        {
+          "parameter_group": "core.input",
+          "analytic": 0.00011521891754200477,
+          "finite_difference": 0.00011521892355134676,
+          "absolute_error": 6.009341990491877e-12,
+          "tolerance": 2e-06,
+          "all_entries_finite": true
+        },
+        {
+          "parameter_group": "core.bias",
+          "analytic": 0.0018774805816974213,
+          "finite_difference": 0.001877480576995688,
+          "absolute_error": 4.70173336028501e-12,
+          "tolerance": 2e-06,
+          "all_entries_finite": true
+        },
+        {
+          "parameter_group": "core.raw_gains",
+          "analytic": 0.0003942584293608972,
+          "finite_difference": 0.000394258433192296,
+          "absolute_error": 3.8313987941497596e-12,
+          "tolerance": 2e-06,
+          "all_entries_finite": true
+        },
+        {
+          "parameter_group": "core.links",
+          "analytic": 0.000635663899907321,
+          "finite_difference": 0.0006356638986015906,
+          "absolute_error": 1.3057304803359981e-12,
+          "tolerance": 2e-06,
+          "all_entries_finite": true
+        },
+        {
+          "parameter_group": "core.initial_boundary",
+          "analytic": 0.0003622234399357442,
+          "finite_difference": 0.0003622234162788118,
+          "absolute_error": 2.3656932424294397e-11,
+          "tolerance": 2e-06,
+          "all_entries_finite": true
+        },
+        {
+          "parameter_group": "core.readout",
+          "analytic": -0.019439669110859342,
+          "finite_difference": -0.019439669110988406,
+          "absolute_error": 1.2906342661267445e-13,
+          "tolerance": 2e-06,
+          "all_entries_finite": true
+        },
+        {
+          "parameter_group": "core.offset",
+          "analytic": 0.4142313971735373,
+          "finite_difference": 0.4142313971733542,
+          "absolute_error": 1.8307577676068831e-13,
+          "tolerance": 2e-06,
+          "all_entries_finite": true
+        },
+        {
+          "parameter_group": "all_inputs",
+          "analytic": 0.00010411680064921307,
+          "finite_difference": 0.00010411681334795973,
+          "absolute_error": 1.2698746663041514e-11,
+          "tolerance": 2e-06,
+          "all_entries_finite": true
+        }
+      ],
+      "elapsed_seconds": 3.4519728109999903,
+      "source_sha256": {
+        "train_validation.py": "c5615392e00306b5e9b2c0196313f4674bc32c64060cbd56ae2e9cfe5c0f8c02",
+        "neuron_fast.py": "acbfa63df90ca2e8b88557a979b90b1d6262d3bda70d30abbdab70c0014617a2"
+      },
+      "scope": "One synthetic seed, all seven parameter tensor groups and all-input direction; finite differences of the actual anchored wrapper, including its dynamic anchor gradient. No task data or training."
+    }
+  }
+]

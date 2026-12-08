@@ -23,6 +23,7 @@ a ready-made neuron with repeatable spikes.
 | Is there regenerative threshold structure? | [Stationary and dynamic response](mathematics/stationary/STATIONARY_AND_DYNAMIC_RESPONSE.md) gives exact stationary laws, folds, full-law frequency response and a genuine unstable middle branch. |
 | Can two analytic moments replace the whole state? | [Finite-observation obstruction](mathematics/stationary/FINITE_OBSERVATION_LIMIT.md) and its [explicit counterexample](mathematics/stationary/NONCLOSURE_RESULTS.json) show why arbitrary hitting flow and exact refractory delay require additional state. |
 | Are the two outer scalar branches stable in the complete state? | [Full-law linear stability](mathematics/outer_stability/FULL_LAW_LINEAR_STABILITY.md) gives weighted exponential decay of the entire linearized active and age law at two specified half-line equilibria, supported by whole-half-plane interval certificates. |
+| Does nonlinear local attraction follow? | [Local nonlinear stability](mathematics/outer_stability/LOCAL_NONLINEAR_STABILITY.md) proves it for those two scalar half-line equilibria through an eventual differentiable full-state map after the refractory delay. The weighted-density neighborhood and unquantified local basin are explicit. |
 | Does that mechanism survive task training? | [Selected-model mechanism analysis](mathematics/stationary/TRAINED_REGIME.md) proves that all 24 cells of the selected anchored models have unique half-line stationary boundaries for every constant drive; their task gain cannot be credited to the constructed static bistability. |
 | How is finite upper escape bounded? | [Discrete escape certificate](mathematics/stationary/DISCRETE_ESCAPE_BOUND.md) uses the actual finite-volume/B3/FIFO chain and an adaptive exponential barrier; the bound is separate from rounding, discretization and task error. |
 | Does the long delay observer remain numerically controlled? | [Long-cache package](mathematics/long_cache/) retains the failed unrebased experiment, the periodic-rebase analysis and collected long-horizon qualifications. The original trained implementation already contained periodic rebasing. |
@@ -85,7 +86,26 @@ theorems, numerical checks, real task training, and production activation
 are separate completion criteria. No universal advantage over SNNs,
 Transformers or multimodal encoders is asserted by the material here.
 
-Additional compilation outcomes and a typed native inference path are
-being integrated in further commits. Results, including failures, retain their exact source
-identities and stated domains rather than being promoted into a broader
-claim of completion.
+## Typed native implementation and actual gates
+
+The new [HCSNQ001 core](../../codex-rs/hepta-neuron/src/hcsn_qvi.rs) and
+[owner-validated consumer](../../codex-rs/hepta-agentd/src/hcsn_qvi_model.rs)
+are additive implementations in the actual crates. Permanent regressions
+cover every state coordinate, real selected models, source withdrawal and
+signed incompatible candidates. The full [integration report](audit/native_continuation/NATIVE_INTEGRATION.zh-CN.md)
+and [remaining boundaries](audit/native_continuation/NATIVE_CLOSURE_BOUNDARIES.zh-CN.md)
+include the exact original recipe outcomes and public evidence identities.
+
+`just fmt` and the two affected `just fix` recipes passed. The complete neuron
+crate passed 199 tests. The complete Agentd run passed 315 of 318 executed
+tests; three pre-existing native terminal-capture tests failed because their
+hard-coded `/tmp` fixture location hit a user disk quota, and six existing
+tests remained ignored. The full Agentd gate is therefore not green. New QVI
+and existing PenPhase regressions passed. No test rule, permission or quota
+was changed to conceal this environmental failure.
+
+This is a read-only typed consumer with `DENY_ALL` execution posture, not a
+production grant or activation. The fixed-format eight-cell family is
+distinct from both the old PenPhase model and the separate scalable research
+prototype. Results, including failures, retain their exact source identities
+and stated domains rather than being promoted into a broader completion claim.

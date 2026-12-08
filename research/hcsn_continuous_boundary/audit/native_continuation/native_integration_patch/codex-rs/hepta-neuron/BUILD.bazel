@@ -1,0 +1,34 @@
+load("//:defs.bzl", "codex_rust_crate")
+
+codex_rust_crate(
+    name = "hepta-neuron",
+    crate_name = "codex_hepta_neuron",
+    integration_compile_data_extra = [
+        "fixtures/hcsn-pen-phase-v1.bin",
+        "fixtures/hcsn-pen-phase-v1-rows.bin",
+        "fixtures/hcsn_qvi/development_inputs.bin",
+        "fixtures/hcsn_qvi/edge.hcsnq",
+        "fixtures/hcsn_qvi/edge192.golden",
+        "fixtures/hcsn_qvi/holdout16.golden",
+        "fixtures/hcsn_qvi/holdout64.golden",
+        "fixtures/hcsn_qvi/teacher.hcsnq",
+        "fixtures/hcsn_qvi/trained_anchored_folded.golden",
+        "fixtures/hcsn_qvi/trained_anchored_folded.hcsnq",
+        "fixtures/hcsn_qvi/trained_anchored_folded.torch_logits.bin",
+        "fixtures/hcsn_qvi/trained_raw.golden",
+        "fixtures/hcsn_qvi/trained_raw.hcsnq",
+        "fixtures/hcsn_qvi/trained_raw.torch_logits.bin",
+        "fixtures/hcsn_qvi/training.golden",
+        "fixtures/hcsn_qvi/zero128.golden",
+    ],
+)
+
+exports_files(
+    [
+        "fixtures/hcsn-pen-phase-v1.bin",
+        "fixtures/hcsn-pen-phase-v1-rows.bin",
+        "fixtures/hcsn_qvi/trained_raw.golden",
+        "fixtures/hcsn_qvi/trained_raw.hcsnq",
+    ],
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+)
