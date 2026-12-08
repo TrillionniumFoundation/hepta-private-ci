@@ -96,6 +96,29 @@ impl<'sources> CellHeadDualMemoryReplayEntryV1<'sources> {
         }
         self.check_current()
     }
+    pub(crate) fn require_training_use(
+        &self,
+        usage: &CellHeadDualTrainingUseV1<'_>,
+    ) -> Result<(), E> {
+        self.check_current()?;
+        if usage.owners().sources != self.grants
+            || usage.inputs().source_grants != self.grants
+            || !self.target.matches(usage)?
+            || usage.source_rows_view()? != *self.actual_rows
+        {
+            return Err(E::SourceUseDenied);
+        }
+        self.check_current()
+    }
+    pub(crate) fn publication_origin(&self) -> Result<codex_hepta_memory::SharedReplayOriginV1, E> {
+        self.check_current()?;
+        let origin = self
+            .memory
+            .snapshot_origin()
+            .map_err(|_| E::SourceUseDenied)?;
+        self.check_current()?;
+        Ok(origin)
+    }
     pub fn authorization<'a>(
         &'a self,
         model: &'a CellHeadDualModelUpdateLeaseV1,
