@@ -1,0 +1,168 @@
+{
+  "model": {
+    "mu": -0.4,
+    "sigma": 0.5,
+    "old_reset_margin": 0.8,
+    "delay": 0.3
+  },
+  "comparisons": [
+    {
+      "shift": -0.2,
+      "reset_margin": 1.0,
+      "count": 0.31777411411697043,
+      "dshift": 0.6270983851770269,
+      "finite_difference": 0.6270983852363354,
+      "derivative_error": 5.930855806468571e-11,
+      "mass_error": 0.0,
+      "absorbed_mass": 0.0,
+      "analytic_absorbed_mass_error": 0.0,
+      "boundary_term": 0.0
+    },
+    {
+      "shift": 0.0,
+      "reset_margin": 0.8,
+      "count": 0.46987362577556235,
+      "dshift": 0.925783596414626,
+      "finite_difference": 0.9257835964782134,
+      "derivative_error": 6.358735760159107e-11,
+      "mass_error": 0.0,
+      "absorbed_mass": 0.0,
+      "analytic_absorbed_mass_error": 0.0,
+      "boundary_term": 0.0
+    },
+    {
+      "shift": 0.1,
+      "reset_margin": 0.7000000000000001,
+      "count": 0.5729463717630922,
+      "dshift": 1.1408979352338715,
+      "finite_difference": 1.1408979353089155,
+      "derivative_error": 7.504397103730298e-11,
+      "mass_error": 0.0,
+      "absorbed_mass": 0.010513857783853064,
+      "analytic_absorbed_mass_error": 5.204170427930421e-18,
+      "boundary_term": 0.0
+    },
+    {
+      "shift": 0.25,
+      "reset_margin": 0.55,
+      "count": 0.7600690817233826,
+      "dshift": 1.405838124910315,
+      "finite_difference": 1.405838125173586,
+      "derivative_error": 2.63271182632252e-10,
+      "mass_error": 0.0,
+      "absorbed_mass": 0.15412240625862994,
+      "analytic_absorbed_mass_error": 2.7755575615628914e-17,
+      "boundary_term": 0.0
+    },
+    {
+      "shift": 0.6,
+      "reset_margin": 0.20000000000000007,
+      "count": 1.645857336840363,
+      "dshift": 4.690851381282439,
+      "finite_difference": 4.690851384370198,
+      "derivative_error": 3.087759381514843e-09,
+      "mass_error": 0.0,
+      "absorbed_mass": 0.30242364027589325,
+      "analytic_absorbed_mass_error": 5.551115123125783e-17,
+      "boundary_term": 0.0
+    }
+  ],
+  "active_mass_boundary_term": {
+    "exact": -0.36391839582758007,
+    "finite_difference": -0.3639183958070724,
+    "error": 2.0507651132817273e-11
+  },
+  "independent_exact_event_sampling": [
+    {
+      "samples": 200000,
+      "mean": 0.31812,
+      "standard_error": 0.0010691370554190968,
+      "max_count": 2,
+      "shift": -0.2,
+      "exact_integrated_count": 0.31777411411697043,
+      "standardized_error": 0.3235187493281658
+    },
+    {
+      "samples": 200000,
+      "mean": 0.57312,
+      "standard_error": 0.001402632227237712,
+      "max_count": 3,
+      "shift": 0.1,
+      "exact_integrated_count": 0.5729463717630922,
+      "standardized_error": 0.12378742876152538
+    },
+    {
+      "samples": 200000,
+      "mean": 0.761525,
+      "standard_error": 0.0016174320549275825,
+      "max_count": 3,
+      "shift": 0.25,
+      "exact_integrated_count": 0.7600690817233826,
+      "standardized_error": 0.9001418465659023
+    },
+    {
+      "samples": 200000,
+      "mean": 1.645465,
+      "standard_error": 0.002513798175029436,
+      "max_count": 4,
+      "shift": 0.6,
+      "exact_integrated_count": 1.645857336840363,
+      "standardized_error": 0.15607332532115925
+    }
+  ],
+  "extreme_parameter_refusals": [
+    {
+      "case": "nan_drift",
+      "exception": "ValueError",
+      "message": "invalid constant-coefficient renewal parameters"
+    },
+    {
+      "case": "infinite_diffusion",
+      "exception": "ValueError",
+      "message": "invalid constant-coefficient renewal parameters"
+    },
+    {
+      "case": "underflowed_variance",
+      "exception": "ValueError",
+      "message": "diffusion variance must be representable and positive"
+    },
+    {
+      "case": "overflowed_variance",
+      "exception": "ValueError",
+      "message": "diffusion variance must be representable and positive"
+    },
+    {
+      "case": "infinite_reset_gap",
+      "exception": "ValueError",
+      "message": "invalid constant-coefficient renewal parameters"
+    },
+    {
+      "case": "infinite_delay",
+      "exception": "ValueError",
+      "message": "invalid constant-coefficient renewal parameters"
+    },
+    {
+      "case": "overflowed_drift_scaling",
+      "exception": "ArithmeticError",
+      "message": "standardized first-passage arguments are unrepresentable"
+    },
+    {
+      "case": "unresolved_series_budget",
+      "exception": "ValueError",
+      "message": "renewal series exceeds the reference evaluation budget"
+    }
+  ],
+  "density_boundary_corner": {
+    "instantaneous_derivative_refused": true,
+    "positive_horizon_derivative": 0.9225462749188407,
+    "finite_difference": 0.9225462541118112
+  },
+  "atom_crossing": {
+    "shift": 0.16,
+    "derivative_refused": true,
+    "immediate_mass_jump": 0.10000055768246048,
+    "left_count_derivative": 1.2903217650950403,
+    "right_count_derivative": 1.149392304903877,
+    "count_difference": 2.439714223201328e-06
+  }
+}
