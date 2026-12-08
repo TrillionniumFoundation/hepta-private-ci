@@ -628,7 +628,10 @@ pub fn assemble_context(
     if context.output_digest.is_zero() || decision.decision_digest.is_zero() {
         return Err(CanonicalIntelligenceError::EmptyDigest("context"));
     }
-    if context.authority.grants_any() {
+    if context.predecessor_digest != decision.intuition_receipt_digest {
+        return Err(CanonicalIntelligenceError::PredecessorMismatch);
+    }
+    if context.authority.grants_any() || decision.authority.grants_any() {
         return Err(CanonicalIntelligenceError::AuthorityWidening);
     }
     if !matches!(decision.decision, AdvisoryDecisionV1::Selected { .. }) {
@@ -711,8 +714,9 @@ pub fn prepare_intelligence_run<P: CanonicalOwnerPortsV1, O: CanonicalFreshnessO
     );
     let decision = decide_boundary(&request.run_id, legal.candidate_set_digest, &intuition)?;
 
-    match decision.decision {
+    match &decision.decision {
         AdvisoryDecisionV1::Abstained | AdvisoryDecisionV1::SlowPath => {
+            validate_current_snapshot(&request.snapshot, oracle)?;
             let trace_digest = digest_trace(
                 &request.run_id,
                 snapshot_digest,
@@ -733,7 +737,25 @@ pub fn prepare_intelligence_run<P: CanonicalOwnerPortsV1, O: CanonicalFreshnessO
                 AdvisoryDecisionV1::Selected { .. } => unreachable!(),
             });
         }
-        AdvisoryDecisionV1::Selected { .. } => {}
+        AdvisoryDecisionV1::Selected {
+            candidate_id,
+            propensity,
+        } => {
+            if !legal
+                .candidates
+                .iter()
+                .any(|candidate| &candidate.candidate_id == candidate_id)
+            {
+                return Err(CanonicalIntelligenceError::InvalidCandidateSet(
+                    "selected candidate absent",
+                ));
+            }
+            if propensity.raw() == 0 {
+                return Err(CanonicalIntelligenceError::InvalidCandidateSet(
+                    "selected propensity is zero",
+                ));
+            }
+        }
     }
 
     let context = stage!(CanonicalStageV1::ContextCompiled, |ports: &mut P, input| {
