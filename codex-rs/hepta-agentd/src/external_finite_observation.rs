@@ -1,5 +1,7 @@
 //! Content-bound external DEV observations. This authenticates no historical
 //! worker or native Observer and supplies no Decision, propensity or risk claim.
+//! This adapter accepts only the original frozen five-suite protocol. Its full
+//! file hash and the PLAN's canonical content hash are distinct byte domains.
 
 use codex_hepta_types::Digest32;
 use serde::Serialize;
@@ -13,6 +15,9 @@ mod checks;
 #[cfg(test)]
 #[path = "external_finite_observation_tests.rs"]
 mod tests;
+
+const PROTOCOL_FILE_SHA: &str = "f620881fc984e3056e09135d25a602d54363069003d5d365974fbd62ce51539f";
+const PROTOCOL_CONTENT_SHA: &str = "94264d4cde984ef68960abb06cff2eb30443d3531a2a34724a01cf2dd536c2dc";
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct ExternalFiniteObservationPinsV1 {
@@ -53,7 +58,8 @@ impl ExternalFiniteObservationV1 {
         o.fields("admitted_complete_child receipt receipt_content_sha256 reported_solve_attempts unknown_reason")?;
         if p.text("schema")? != "hepta.event-memory-dev-plan.v1" || a.text("schema")? != "hepta.event-memory-attempt.v1"
             || e.text("schema")? != "hepta.event-memory-process.v1" || e.text("role")? != "suite"
-            || p.digest("protocol_sha256")? != p.hash("protocol")? || a.digest("plan_sha256")? != pins.plan
+            || p.digest("protocol_sha256")?.to_string() != PROTOCOL_FILE_SHA || p.hash("protocol")?.to_string() != PROTOCOL_CONTENT_SHA
+            || a.digest("plan_sha256")? != pins.plan
             || e.digest("plan_sha256")? != pins.plan || e.digest("attempt_sha256")? != pins.attempt {
             return Err("external plan/attempt/execution identity differs".into());
         }
