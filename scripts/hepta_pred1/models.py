@@ -280,17 +280,28 @@ class Model:
         loss, grads = self.loss_and_grads(
             x, action, allowed_mask, sample_weights, **kwargs
         )
-        norm = np.sqrt(sum(np.sum(v**2) for v in grads.values()))
-        if not np.isfinite(loss) or not np.isfinite(norm):
+        if not np.isfinite(loss) or not all(
+            np.isfinite(value).all() for value in grads.values()
+        ):
             raise FloatingPointError("nonfinite optimization step")
         if lr <= 0 or clip <= 0 or not np.isfinite([lr, clip]).all():
             raise ValueError("learning rate and clip must be finite and positive")
-        if norm == 0.0:
+        largest = max(float(np.max(np.abs(value))) for value in grads.values())
+        if largest == 0.0:
             return loss  # Missing-only batches must not consume Adam momentum.
-        scale = min(1.0, clip / max(norm, 1e-12))
+        # Scale before squaring: a finite gradient can have an overflowing or
+        # underflowing squared norm. Do not mistake either case for no signal.
+        unit_norm = np.sqrt(
+            sum(float(np.sum((value / largest) ** 2)) for value in grads.values())
+        )
+        clipped_magnitude = clip / unit_norm
+        needs_clip = largest > clipped_magnitude
         self.steps += 1
         for key, grad in grads.items():
-            grad = grad * scale
+            if needs_clip:
+                # Form the bounded result directly; clip/largest can underflow
+                # even when the intended clipped coordinates are representable.
+                grad = (grad / largest) * clipped_magnitude
             self.m[key] = 0.9 * self.m[key] + 0.1 * grad
             self.v[key] = 0.999 * self.v[key] + 0.001 * grad**2
             m = self.m[key] / (1 - 0.9**self.steps)

@@ -1,0 +1,130 @@
+{
+  "protocol": "hepta_optimizer_norm_numerics_v1",
+  "frozen_at_utc": "2026-12-08T21:14:01.702639+00:00",
+  "upstream_commit": "3ade4c445f1994baae54ef4988320e32a5e3a98a",
+  "upstream_scripts_tree": "a1bb962c15cae305b5e992d44c9e55e6be657d1f",
+  "baseline_model_sha256": "cc0ede61a20e7b37cfa45ce375068395670da2166c8a3aec7a3a9a27dbf993aa",
+  "candidate_model_sha256": "bbf3ead13ed5eb96cafa64be1a71bf253881ab4497d7133417f5fc4bb4b33a2b",
+  "shared_new_test_sha256": "eceadf14a9185196be4b9f66030f32495d90e9d1b1e0ef643d531f33c575e303",
+  "execution": {
+    "provider_preference": "HeptaRuntime Colab CPU",
+    "accounts": [
+      "tomas"
+    ],
+    "campaign_timeout_s": 180,
+    "child_timeout_s": 170,
+    "cpu_threads": 1,
+    "dependency_installation": false,
+    "campaigns": 1,
+    "automatic_retry": false,
+    "phase_order": [
+      "baseline",
+      "candidate"
+    ],
+    "existing_numpy_required": true
+  },
+  "model_kinds": [
+    "diag_ssm",
+    "gru",
+    "cfc"
+  ],
+  "dimensions": {
+    "input": 1,
+    "action": 1,
+    "output": 2,
+    "hidden": 1,
+    "seed": 53
+  },
+  "regressions": [
+    {
+      "id": "tail_400",
+      "logits": [
+        400.0,
+        0.0
+      ],
+      "target": 0,
+      "clip": 5.0,
+      "oracle": "Loss exp(-400) and signed first Adam moments 0.1*exp(-400), relative tolerance 1e-13, absolute tolerance 0; steps=1"
+    },
+    {
+      "id": "large_finite",
+      "action": 1e+200,
+      "target": 0,
+      "clip": 5.0,
+      "oracle": "Actual head gradient -1e200 is finite; clipping must precede squaring; math.hypot(m/0.1)=5 within rtol1e-13; all final arrays finite"
+    },
+    {
+      "id": "tiny_clip_ratio",
+      "action": 1e+100,
+      "target": 0,
+      "clip": 1e-250,
+      "oracle": "Actual dominant clipped gradient -1e-250 remains representable although clip/norm underflows; math.hypot(m/0.1)=1e-250 within rtol1e-13, atol0"
+    },
+    {
+      "id": "small_norm_clip",
+      "logit_gap": "log(1e20)",
+      "target": 0,
+      "clip": 1e-21,
+      "oracle": "Global clipping with no artificial 1e-12 norm floor: m_by=+-0.1e-21/sqrt(2), rtol1e-13, atol0"
+    },
+    {
+      "id": "unknown_after_warmup",
+      "action": 1.0,
+      "allowed": [
+        true,
+        true
+      ],
+      "clip": 5.0,
+      "oracle": "After one real target0 warmup, loss0 and all parameters, moments and optimizer step exactly unchanged"
+    }
+  ],
+  "proof": {
+    "definition": "M=max_i |g_i|. For M>0 let s=sqrt(sum_i (g_i/M)^2).",
+    "zero": "Check M==0 on the original finite gradients, not a squared norm.",
+    "clipping": "Compare M>c/s without forming M*s. If true form (g_i/M)*(c/s), avoiding an underflowing c/(M*s) factor.",
+    "bounds": "1<=s<=sqrt(P) in real arithmetic; floating arithmetic still has rounding and small relative coordinates may underflow.",
+    "limitations": [
+      "This does not make arbitrary finite clip or learning rate safe for Adam moments or parameter arithmetic.",
+      "Subnormal clip quantization remains; tests use representable normal dominant clipped coordinates.",
+      "Action1e200 is accepted by the actual direct Model API; it is outside CellOwner JSON1e100 value bound.",
+      "CfC is a research kernel, not a newly admitted production registry kind."
+    ]
+  },
+  "phases": [
+    {
+      "variant": "baseline",
+      "modules": [
+        "hepta_cells.test_optimizer_numerics"
+      ],
+      "minimum_tests": 5,
+      "expected_exit": 1,
+      "expected_failures": 9,
+      "expected_errors": 3,
+      "expected_captured_steps_delta": 9
+    },
+    {
+      "variant": "candidate",
+      "modules": [
+        "hepta_pred1.test_models",
+        "hepta_cells.test_dependency_integration",
+        "hepta_cells.test_optimizer_numerics"
+      ],
+      "minimum_tests": 26,
+      "expected_exit": 0,
+      "expected_failures": 0,
+      "expected_errors": 0,
+      "expected_captured_steps_delta": 15
+    }
+  ],
+  "measurement": {
+    "new_regression_fit_attempts_per_phase": 18,
+    "additional_candidate_unit_test_training": "Counted through actual sys.setprofile entries and optimizer-step deltas; never assumed zero.",
+    "raw_arrays": "Before and after every one of the 18 new-case fit attempts per phase, including failures and unknown-label controls.",
+    "ci_count_caveat": "Original CI wrapper subtracts unittest subtest failures from method counts; baseline parsed passed count0 does not mean the unknown-label control failed.",
+    "independent_task_N": 0,
+    "new_external_encoder_calls": 0,
+    "no_parameter_search": true,
+    "no_claim_of_RSI_or_task_benefit": true
+  },
+  "source_integrity": "Manifest verified before model import. Baseline and candidate use the same new tests and unmodified original CI execution wrapper; each has a separate clean Git mechanics fixture."
+}

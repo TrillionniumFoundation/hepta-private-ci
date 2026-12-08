@@ -1,0 +1,102 @@
+{
+  "plan_sha256": "bc462bcfc22c0ea099801d18c8e20c64a310bab78f3c26fa823c47909522dd0f",
+  "all_checks_passed": true,
+  "phases": [
+    {
+      "variant": "candidate-repair",
+      "fixture_commit": "56caadc5c7b19506c1d7d557b76a8262effbab12",
+      "fixture_identity_scope": "isolated Git fixture, not published commit",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "scripts/hepta_ci_exec.py",
+        "--output",
+        "/content/hepta_jobs/22e04a17-a336-43fb-8952-162c531ecb26/work/optimizer-norm-repair-v2/source/results/candidate-repair-ci.json",
+        "--minimum-tests",
+        "1",
+        "--timeout-seconds",
+        "65",
+        "--",
+        "/usr/bin/python3",
+        "-B",
+        "/content/hepta_jobs/22e04a17-a336-43fb-8952-162c531ecb26/work/optimizer-norm-repair-v2/source/worker.py",
+        "candidate-repair",
+        "/content/hepta_jobs/22e04a17-a336-43fb-8952-162c531ecb26/work/optimizer-norm-repair-v2/source/results/candidate-repair",
+        "hepta_cells.test_dependency_integration.DependencyIntegrationTests.test_temporal_gradients_and_optimizer_restore"
+      ],
+      "exit_code": 0,
+      "ci": {
+        "after": {
+          "commit": "56caadc5c7b19506c1d7d557b76a8262effbab12",
+          "dirty": false,
+          "parents": [],
+          "tree": "2978d366e78dc918275721bd34955b27a9d27f6b"
+        },
+        "base_sha": "",
+        "before": {
+          "commit": "56caadc5c7b19506c1d7d557b76a8262effbab12",
+          "dirty": false,
+          "parents": [],
+          "tree": "2978d366e78dc918275721bd34955b27a9d27f6b"
+        },
+        "command": [
+          "/usr/bin/python3",
+          "-B",
+          "/content/hepta_jobs/22e04a17-a336-43fb-8952-162c531ecb26/work/optimizer-norm-repair-v2/source/worker.py",
+          "candidate-repair",
+          "/content/hepta_jobs/22e04a17-a336-43fb-8952-162c531ecb26/work/optimizer-norm-repair-v2/source/results/candidate-repair",
+          "hepta_cells.test_dependency_integration.DependencyIntegrationTests.test_temporal_gradients_and_optimizer_restore"
+        ],
+        "command_exit_code": 0,
+        "elapsed_seconds": 1.3179865170000085,
+        "exit_code": 0,
+        "finished_at": "2026-12-08T21:24:23.897924+00:00",
+        "job": null,
+        "lane": "source-head",
+        "log_bytes": 265,
+        "log_file": "candidate-repair-ci.json.a1f14ed0d6cc4d77860e52d8d303142a.log",
+        "log_sha256": "7d46f50c3038a485d02486ced048ba785cbc7b94e17a8166ccd5841c6ecf7af9",
+        "minimum_tests": 1,
+        "observed_failed_tests": 0,
+        "observed_passed_tests": 1,
+        "output_limit_exceeded": false,
+        "returncode": 0,
+        "run_attempt": null,
+        "run_id": null,
+        "schema_version": 1,
+        "source_sha": "56caadc5c7b19506c1d7d557b76a8262effbab12",
+        "started_at": "2026-12-08T21:24:22.574197+00:00",
+        "status": "passed",
+        "tested_sha": "56caadc5c7b19506c1d7d557b76a8262effbab12",
+        "timed_out": false,
+        "working_directory": "/content/hepta_jobs/22e04a17-a336-43fb-8952-162c531ecb26/work/optimizer-norm-repair-v2/source/candidate"
+      },
+      "worker": {
+        "tests": {
+          "methods_run": 1,
+          "failed_subtests_or_methods": 0,
+          "error_subtests_or_methods": 0,
+          "skipped": 0,
+          "failed_ids": [],
+          "error_ids": [],
+          "success": true
+        },
+        "optimizer": {
+          "fit_attempts": 18,
+          "fit_non_none_returns": 18,
+          "observed_steps_delta": 18
+        },
+        "captured_steps_delta": 0,
+        "wall_s": 1.1326677750000727,
+        "self_cpu_s": 1.073570521
+      },
+      "child_user_cpu_s": 1.246707,
+      "child_system_cpu_s": 0.06676
+    }
+  ],
+  "independent_task_N": 0,
+  "external_encoder_calls": 0,
+  "automatic_retry": false,
+  "error": null,
+  "wall_s": 1.507529500000146
+}
