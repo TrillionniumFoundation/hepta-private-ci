@@ -1,0 +1,47 @@
+{
+  "schema": "hcsn.million-actual-scalar-fv-rebase.v1",
+  "success": true,
+  "scope": "One actual scalar centered-FV/B3/FIFO neuron, canonical constants and gains .7/14.5, fixed drive -4.65, FP64, one million forward ticks without autograd. This is one numerical long-horizon trajectory, not a general stability or task-performance theorem.",
+  "ticks": 1000000,
+  "physical_time": 12500.0,
+  "record_stride": 1000,
+  "runs": {
+    "direct_fifo": {
+      "maximum_mass_error": 4.618749827045576e-12,
+      "minimum_probability": 0.0,
+      "final_boundary": -0.39654826036225677,
+      "event_count": 9519.141547404579,
+      "released_mass": 9519.065391582364,
+      "escaped_mass": 5.483151456079783e-07,
+      "level": 0,
+      "h": 0.05,
+      "dt": 0.0125,
+      "steps": 1000000,
+      "input_base_steps": 1000000,
+      "physical_horizon": 12500.0,
+      "runtime_seconds": 25.129347114001575
+    },
+    "periodic_rebase": {
+      "maximum_mass_error": 4.654943097648356e-12,
+      "minimum_probability": 0.0,
+      "final_boundary": -0.3965482603622502,
+      "event_count": 9519.14154740476,
+      "released_mass": 9519.065391582546,
+      "escaped_mass": 5.483151456079631e-07,
+      "level": 0,
+      "h": 0.05,
+      "dt": 0.0125,
+      "steps": 1000000,
+      "input_base_steps": 1000000,
+      "physical_horizon": 12500.0,
+      "runtime_seconds": 20.65536722199613
+    }
+  },
+  "maximum_recorded_state_observation_difference": 1.8189894035458565e-10,
+  "final_active_array_difference": 3.524958103184872e-15,
+  "source_sha256": {
+    "long_cache/qualify_million_neuron.py": "b6be47f0313a3a1693cb6e3a07aa1446c3110a79cf02e1749a50a0a2afc7ed96",
+    "long_cache/numpy_rebased.py": "a8831c7b947df221daee4508353b2c9df56a8054d3ca1e3b8b86e28e5daca44f",
+    "outer_stability/fv_hysteresis.py": "78f81b58529593d6cb53f178911ae283db4865342bddc6f24cde8222f3a1b504"
+  }
+}

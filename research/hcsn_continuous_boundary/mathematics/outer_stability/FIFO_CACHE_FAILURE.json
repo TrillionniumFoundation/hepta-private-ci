@@ -1,0 +1,9 @@
+{
+  "status": "Rejected long-horizon floating-point evaluation; retained negative result",
+  "source_sha256_before_fix": "ca6fd3b1399d0bd43fc21bcd56d15e95e31521c465ab518e6d0eee5241a6592e",
+  "observed_error": "OverflowError: math range error at math.exp(-drive), first 60-unit-ramp level0 run",
+  "prior_success": "3-unit independent full-age comparison maximum error 2.042810365310288e-14",
+  "mechanism": "The algebraic remaining-age exponential cache W_new=exp(r*Delta)*(W-wfirst*release)+wtail*hit has homogeneous error amplification exp(r*T). Exact arithmetic equivalence does not guarantee long-horizon floating-point stability.",
+  "scope": "This was an unstable compressed observation cache, not a failure of the original complete FIFO recurrence or of the 1.2-unit full76 qualification.",
+  "correction": "Compute mass and weighted remaining-age moment directly from the exact FIFO ring at each time step; retain every release at its fixed m-step delay."
+}

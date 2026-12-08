@@ -1,0 +1,33 @@
+{
+  "schema": "hcsn.reproduced-age-cache-overflow.v1",
+  "source": "FAILED_HYSTERESIS_CACHE_SOURCE.py",
+  "source_sha256": "ca6fd3b1399d0bd43fc21bcd56d15e95e31521c465ab518e6d0eee5241a6592e",
+  "exception": "OverflowError",
+  "message": "math range error",
+  "elapsed_model_time": 85.3875,
+  "coarse_index": 6831,
+  "level": 0,
+  "dt": 0.0125,
+  "boundary": -0.4499999987170853,
+  "bias": -3.8191875,
+  "preactivation": -711.3244880372765,
+  "call": 61.308629211752816,
+  "risk": -45.83374207510686,
+  "cache_age_mass": 0.07042253498296283,
+  "true_fifo_mass": 0.07042253498296246,
+  "cache_age_exponential": -297.3137820070998,
+  "true_fifo_exponential": 0.06869083938321643,
+  "fifo": [
+    0.008802816873062181,
+    0.008802816873005695,
+    0.008802816872950063,
+    0.008802816872895265,
+    0.008802816872841287,
+    0.008802816872788116,
+    0.00880281687273573,
+    0.008802816872684123
+  ],
+  "active_mass": 0.9295774611930737,
+  "escape": 3.823967118436188e-09,
+  "caveat": "The already-corrupted cache fed earlier controls; this captures the precise first OverflowError of the exact recorded source, not the first instant of cache inaccuracy."
+}

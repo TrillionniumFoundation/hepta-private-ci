@@ -22,6 +22,10 @@ a ready-made neuron with repeatable spikes.
 | Was the entire hidden derivative exercised? | [Qualification](mathematics/fv_adjoint/FULL_NETWORK_QUALIFICATION.md) and [raw results](mathematics/fv_adjoint/FULL_NETWORK_RESULTS.json) cover all 76 hidden parameters, 15 fixed-duration input amplitudes, repeated renewals and five grid levels. Differences versus the finest finite grid are not certified continuum error bounds. |
 | Is there regenerative threshold structure? | [Stationary and dynamic response](mathematics/stationary/STATIONARY_AND_DYNAMIC_RESPONSE.md) gives exact stationary laws, folds, full-law frequency response and a genuine unstable middle branch. |
 | Can two analytic moments replace the whole state? | [Finite-observation obstruction](mathematics/stationary/FINITE_OBSERVATION_LIMIT.md) and its [explicit counterexample](mathematics/stationary/NONCLOSURE_RESULTS.json) show why arbitrary hitting flow and exact refractory delay require additional state. |
+| Are the two outer scalar branches stable in the complete state? | [Full-law linear stability](mathematics/outer_stability/FULL_LAW_LINEAR_STABILITY.md) gives weighted exponential decay of the entire linearized active and age law at two specified half-line equilibria, supported by whole-half-plane interval certificates. |
+| Does that mechanism survive task training? | [Selected-model mechanism analysis](mathematics/stationary/TRAINED_REGIME.md) proves that all 24 cells of the selected anchored models have unique half-line stationary boundaries for every constant drive; their task gain cannot be credited to the constructed static bistability. |
+| How is finite upper escape bounded? | [Discrete escape certificate](mathematics/stationary/DISCRETE_ESCAPE_BOUND.md) uses the actual finite-volume/B3/FIFO chain and an adaptive exponential barrier; the bound is separate from rounding, discretization and task error. |
+| Does the long delay observer remain numerically controlled? | [Long-cache package](mathematics/long_cache/) retains the failed unrebased experiment, the periodic-rebase analysis and collected long-horizon qualifications. The original trained implementation already contained periodic rebasing. |
 
 The finite-horizon derivative theorems require the stated positive diffusion,
 reset gap, release-compatible fields, fixed parameters and canonical refinement.
@@ -52,6 +56,10 @@ are also complete: fixed local pricing reaches 91.616%, versus Hepta
 91.639%. This does not support attributing the improvement to the explicit
 pricing feedback. [Nine sealed VP models](experiments/sealed_vp/README.md)
 include six no-BP variants and three BP variable-projection comparators.
+The [complete weight-learning research package](experiments/weight_research/README.zh-CN.md)
+retains all candidates, causal-realizability obstructions, noisy trajectory
+compilation tests and measured costs. Forward-only search does not establish
+a general end-to-end speed advantage over BP in this experiment.
 These are development-set results, not held-out-writer or multimodal claims.
 
 An [equivalent batched reference evaluation](experiments/anchored_batching/README.zh-CN.md)
