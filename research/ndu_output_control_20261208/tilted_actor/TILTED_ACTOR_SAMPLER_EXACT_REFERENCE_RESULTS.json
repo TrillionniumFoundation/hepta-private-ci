@@ -1,0 +1,141 @@
+{
+  "actor_score_reward": {
+    "exact_binary_actor_cases": 9,
+    "examples": [
+      {
+        "correct_log_value_derivative": "5/9",
+        "i": "0",
+        "incorrect_reward_ignoring_kill": "5/9",
+        "policy_high": "1/5",
+        "value": "5/9"
+      },
+      {
+        "correct_log_value_derivative": "50/171",
+        "i": "1/2",
+        "incorrect_reward_ignoring_kill": "5/9",
+        "policy_high": "1/5",
+        "value": "19/18"
+      },
+      {
+        "correct_log_value_derivative": "25/207",
+        "i": "2",
+        "incorrect_reward_ignoring_kill": "5/9",
+        "policy_high": "1/5",
+        "value": "23/9"
+      },
+      {
+        "correct_log_value_derivative": "5/8",
+        "i": "0",
+        "incorrect_reward_ignoring_kill": "5/8",
+        "policy_high": "2/5",
+        "value": "5/8"
+      },
+      {
+        "correct_log_value_derivative": "25/72",
+        "i": "1/2",
+        "incorrect_reward_ignoring_kill": "5/8",
+        "policy_high": "2/5",
+        "value": "9/8"
+      },
+      {
+        "correct_log_value_derivative": "25/168",
+        "i": "2",
+        "incorrect_reward_ignoring_kill": "5/8",
+        "policy_high": "2/5",
+        "value": "21/8"
+      },
+      {
+        "correct_log_value_derivative": "5/6",
+        "i": "0",
+        "incorrect_reward_ignoring_kill": "5/6",
+        "policy_high": "4/5",
+        "value": "5/6"
+      },
+      {
+        "correct_log_value_derivative": "25/48",
+        "i": "1/2",
+        "incorrect_reward_ignoring_kill": "5/6",
+        "policy_high": "4/5",
+        "value": "4/3"
+      },
+      {
+        "correct_log_value_derivative": "25/102",
+        "i": "2",
+        "incorrect_reward_ignoring_kill": "5/6",
+        "policy_high": "4/5",
+        "value": "17/6"
+      }
+    ],
+    "only_alive_returned_edge_receives_negative_policy_score": true
+  },
+  "full_transition_TV": {
+    "bound": "tanh(epsilon/2) for the COMPLETE live-plus-kill transition",
+    "exact_endpoint_grid_cases": 1050,
+    "sharp_extremizers": [
+      {
+        "TV": "1/3",
+        "exp_epsilon": "2",
+        "high_ratio_mass": "1/3",
+        "i": "0"
+      },
+      {
+        "TV": "3/5",
+        "exp_epsilon": "4",
+        "high_ratio_mass": "1/5",
+        "i": "0"
+      },
+      {
+        "TV": "15/17",
+        "exp_epsilon": "16",
+        "high_ratio_mass": "1/17",
+        "i": "0"
+      }
+    ]
+  },
+  "schema": "hepta.tilted-actor-sampler.exact-reference.v1",
+  "scope": {
+    "native_critic_certificate": false,
+    "native_score_moment_certificate": false,
+    "neural_calls": 0,
+    "optimizer_updates": 0,
+    "random_draws": 0
+  },
+  "shared_total_cap": {
+    "exact_finite_automaton_cases": 80,
+    "examples": [
+      {
+        "a": "1",
+        "cap": 12,
+        "capped_alive": "301147260519105/582622237229761",
+        "exact_TV_loss": "281474976710656/582622237229761",
+        "expected_proposals": "301147260519105/34271896307633",
+        "kappa": "1",
+        "p": "1/17",
+        "timeout_mass": "281474976710656/582622237229761"
+      },
+      {
+        "a": "1/2",
+        "cap": 3,
+        "capped_alive": "35/64",
+        "exact_TV_loss": "23/192",
+        "expected_proposals": "7/4",
+        "kappa": "2/3",
+        "p": "1/2",
+        "timeout_mass": "1/8"
+      },
+      {
+        "a": "1/17",
+        "cap": 1,
+        "capped_alive": "1/17",
+        "exact_TV_loss": "0",
+        "expected_proposals": "1",
+        "kappa": "1/17",
+        "p": "1",
+        "timeout_mass": "0"
+      }
+    ],
+    "hard_proposals_per_step": "R",
+    "successor_conditional_law_unchanged": true
+  },
+  "status": "passed"
+}
