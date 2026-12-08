@@ -1,0 +1,103 @@
+{
+  "qualified": true,
+  "scope": "Execution-equivalent batching of the label-free anchor. Synthetic forward/backward cost only; not a task-training or competitor-model speed claim.",
+  "device": "cuda",
+  "torch": "2.14.1+cu130",
+  "gradient_checks": [
+    {
+      "dtype": "torch.float64",
+      "length": 80,
+      "forward_max_error": 0.0,
+      "all_seven_arrays_and_input_max_errors": [
+        5.204170427930421e-18,
+        2.5261910618912253e-16,
+        2.9110828331235794e-17,
+        3.8163916471489756e-17,
+        3.899400875979897e-17,
+        0.0,
+        0.0,
+        8.673617379884035e-19
+      ],
+      "tolerance": 1e-09
+    },
+    {
+      "dtype": "torch.float64",
+      "length": 41,
+      "forward_max_error": 0.0,
+      "all_seven_arrays_and_input_max_errors": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": 1e-09
+    },
+    {
+      "dtype": "torch.float32",
+      "length": 80,
+      "forward_max_error": 0.0,
+      "all_seven_arrays_and_input_max_errors": [
+        6.984919309616089e-10,
+        1.0570511221885681e-07,
+        5.537003744393587e-09,
+        6.9267116487026215e-09,
+        1.328407961409539e-08,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": 2e-05
+    },
+    {
+      "dtype": "torch.float32",
+      "length": 41,
+      "forward_max_error": 0.0,
+      "all_seven_arrays_and_input_max_errors": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tolerance": 2e-05
+    }
+  ],
+  "timing_seconds": {
+    "two_calls": [
+      0.9035758820000126,
+      0.9041695669999967,
+      1.1772984039999983,
+      1.0602324630000055,
+      0.904322489000009
+    ],
+    "one_concatenated_call": [
+      0.456142476999986,
+      0.5845837899999822,
+      0.6013988390000122,
+      0.44388212100000146,
+      0.4615134459999979
+    ]
+  },
+  "medians": {
+    "two_calls": 0.904322489000009,
+    "one_concatenated_call": 0.4615134459999979
+  },
+  "median_speed_ratio": 1.9594715968470682,
+  "peak_cuda_bytes": {
+    "two_calls": 251695616,
+    "one_concatenated_call": 253711872
+  },
+  "source_sha256": {
+    "qualify_anchored_batch.py": "98c33e36ad7c51474ba65b0863e5b662a871bc23b868c823cb93b364a71cc4ce",
+    "anchored_batch.py": "e231a3572a64bc73eb36d17ab7256c5ea55be002147098785a75f8314cba9b2b",
+    "train_validation.py": "c5615392e00306b5e9b2c0196313f4674bc32c64060cbd56ae2e9cfe5c0f8c02",
+    "neuron_fast.py": "acbfa63df90ca2e8b88557a979b90b1d6262d3bda70d30abbdab70c0014617a2"
+  }
+}

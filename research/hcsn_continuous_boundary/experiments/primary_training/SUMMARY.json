@@ -1,0 +1,609 @@
+{
+  "evaluation_split": "development within official training writers",
+  "official_test_loaded": false,
+  "models": [
+    {
+      "model_id": "qvi_271",
+      "arm": "qvi",
+      "seed": 271,
+      "parameters": 166,
+      "selected_epoch": 20,
+      "development_count": 1495,
+      "correct": 1135,
+      "accuracy": 0.7591973244147158,
+      "cross_entropy_float64_recheck": 0.8831986290895821,
+      "reported_cross_entropy": 0.883198618888855,
+      "training_device": "cuda",
+      "training_wall_seconds": 222.33045245899999,
+      "wall_is_lower_bound": false,
+      "maximum_logged_unclipped_gradient_norm": 1.4867527484893799,
+      "clipped_steps": 0,
+      "artifacts": {
+        "selected.npz": {
+          "archive": "archives/training_seed271_initial.tar.gz",
+          "member": "training/results/qvi_271_selected.npz",
+          "sha256": "c896435c592be5eab59f12d0045c684af2dae93dc6b34a7f454ae5dc67bbfaa2",
+          "bytes": 4107
+        },
+        "dev_predictions.npz": {
+          "archive": "archives/training_seed271_initial.tar.gz",
+          "member": "training/results/qvi_271_dev_predictions.npz",
+          "sha256": "6a11a5c4e3ec32b83b2d60b7231512cd00df41bfca5770a61a08d8f818ae257c",
+          "bytes": 56802
+        },
+        "REPORT.json": {
+          "archive": "archives/training_seed271_initial.tar.gz",
+          "member": "training/results/qvi_271_REPORT.json",
+          "sha256": "e0cd293126d7f2dad729987257fa55d396b0c40570c26d5c4aabf4be6a385cca",
+          "bytes": 3712
+        }
+      }
+    },
+    {
+      "model_id": "qvi_anchored_271",
+      "arm": "qvi_anchored",
+      "seed": 271,
+      "parameters": 166,
+      "selected_epoch": 20,
+      "development_count": 1495,
+      "correct": 1357,
+      "accuracy": 0.9076923076923077,
+      "cross_entropy_float64_recheck": 0.2814156111030059,
+      "reported_cross_entropy": 0.2814156115055084,
+      "training_device": "cuda",
+      "training_wall_seconds": 410.1175080990001,
+      "wall_is_lower_bound": true,
+      "maximum_logged_unclipped_gradient_norm": 1.404639482498169,
+      "clipped_steps": 0,
+      "artifacts": {
+        "selected.npz": {
+          "archive": "archives/training_seed271_anchor_resume.tar.gz",
+          "member": "training/results/qvi_anchored_271_selected.npz",
+          "sha256": "664fb57393192de45959107c0549165ee41df953a629878f37801a0ab4be528a",
+          "bytes": 4713
+        },
+        "dev_predictions.npz": {
+          "archive": "archives/training_seed271_anchor_resume.tar.gz",
+          "member": "training/results/qvi_anchored_271_dev_predictions.npz",
+          "sha256": "e0efe95b5fd8b0ba9aa20d5474d3dafd310d8fd1db0db3d23235a70802c0d5e6",
+          "bytes": 57385
+        },
+        "REPORT.json": {
+          "archive": "archives/training_seed271_anchor_resume.tar.gz",
+          "member": "training/results/qvi_anchored_271_REPORT.json",
+          "sha256": "b494faf2bde8d0273aabeae922ae96e8642d43c9b01e746e37b6040f3cce181e",
+          "bytes": 4284
+        }
+      }
+    },
+    {
+      "model_id": "frozen_271",
+      "arm": "frozen",
+      "seed": 271,
+      "parameters": 166,
+      "selected_epoch": 20,
+      "development_count": 1495,
+      "correct": 1146,
+      "accuracy": 0.7665551839464882,
+      "cross_entropy_float64_recheck": 0.8673159620318012,
+      "reported_cross_entropy": 0.867315948009491,
+      "training_device": "cuda",
+      "training_wall_seconds": 206.9453868129999,
+      "wall_is_lower_bound": false,
+      "maximum_logged_unclipped_gradient_norm": 1.2301862239837646,
+      "clipped_steps": 0,
+      "artifacts": {
+        "selected.npz": {
+          "archive": "archives/training_seed271_remaining.tar.gz",
+          "member": "training/results/frozen_271_selected.npz",
+          "sha256": "59185bbef27f9737496ca26baf06d50541aed48241f9887d7fcd83f6cf1f1b16",
+          "bytes": 4112
+        },
+        "dev_predictions.npz": {
+          "archive": "archives/training_seed271_remaining.tar.gz",
+          "member": "training/results/frozen_271_dev_predictions.npz",
+          "sha256": "c3a3c907ac7cd651da32ef3c41481ba002b2cb6127e1a9cfb8ff03a19a5e6cc2",
+          "bytes": 56874
+        },
+        "REPORT.json": {
+          "archive": "archives/training_seed271_remaining.tar.gz",
+          "member": "training/results/frozen_271_REPORT.json",
+          "sha256": "0f0f9fc6039e31bf1aa2cce5f2cd156172484b6d7a2310e2f1b9115bde4456ee",
+          "bytes": 4049
+        }
+      }
+    },
+    {
+      "model_id": "memory_271",
+      "arm": "memory",
+      "seed": 271,
+      "parameters": 166,
+      "selected_epoch": 20,
+      "development_count": 1495,
+      "correct": 1140,
+      "accuracy": 0.7625418060200669,
+      "cross_entropy_float64_recheck": 0.8646111203523991,
+      "reported_cross_entropy": 0.8646112084388733,
+      "training_device": "cuda",
+      "training_wall_seconds": 64.07585233099996,
+      "wall_is_lower_bound": false,
+      "maximum_logged_unclipped_gradient_norm": 1.458754539489746,
+      "clipped_steps": 0,
+      "artifacts": {
+        "selected.npz": {
+          "archive": "archives/training_seed271_remaining.tar.gz",
+          "member": "training/results/memory_271_selected.npz",
+          "sha256": "5c8a56e7ea79b36932ebc3ec909a3342dcd85b6a72871611566e5b0563588150",
+          "bytes": 4112
+        },
+        "dev_predictions.npz": {
+          "archive": "archives/training_seed271_remaining.tar.gz",
+          "member": "training/results/memory_271_dev_predictions.npz",
+          "sha256": "baf11bb059954f6f3ccde765e8b4f3351f4a91b5e8245a5ed1bbdca46ee5eb1c",
+          "bytes": 56866
+        },
+        "REPORT.json": {
+          "archive": "archives/training_seed271_remaining.tar.gz",
+          "member": "training/results/memory_271_REPORT.json",
+          "sha256": "3647ad281a41d83bff6d93d9a47e0674182f91718d37853e6307ec35461ce412",
+          "bytes": 3864
+        }
+      }
+    },
+    {
+      "model_id": "mlp_271",
+      "arm": "mlp",
+      "seed": 271,
+      "parameters": 172,
+      "selected_epoch": 20,
+      "development_count": 1495,
+      "correct": 1398,
+      "accuracy": 0.9351170568561873,
+      "cross_entropy_float64_recheck": 0.20653320247086693,
+      "reported_cross_entropy": 0.20653320848941803,
+      "training_device": "cuda",
+      "training_wall_seconds": 1.1135596889999988,
+      "wall_is_lower_bound": false,
+      "maximum_logged_unclipped_gradient_norm": 0.25633925199508667,
+      "clipped_steps": 0,
+      "artifacts": {
+        "selected.npz": {
+          "archive": "archives/training_seed271_remaining.tar.gz",
+          "member": "training/results/mlp_271_selected.npz",
+          "sha256": "df28d4dac9e333adaac739f4a10a3d049f77a49e807beec7aad4e7e199f8fe50",
+          "bytes": 1461
+        },
+        "dev_predictions.npz": {
+          "archive": "archives/training_seed271_remaining.tar.gz",
+          "member": "training/results/mlp_271_dev_predictions.npz",
+          "sha256": "998255818383fb8cf05fadeda70159d9d6a69076957c10e085e74d29c11bdf17",
+          "bytes": 56951
+        },
+        "REPORT.json": {
+          "archive": "archives/training_seed271_remaining.tar.gz",
+          "member": "training/results/mlp_271_REPORT.json",
+          "sha256": "6c78cc5c55bbaffa5f878983dd22aed2a87067e8ef735fdf4e56036b3f93bb1a",
+          "bytes": 2575
+        }
+      }
+    },
+    {
+      "model_id": "qvi_577",
+      "arm": "qvi",
+      "seed": 577,
+      "parameters": 166,
+      "selected_epoch": 20,
+      "development_count": 1495,
+      "correct": 1193,
+      "accuracy": 0.7979933110367893,
+      "cross_entropy_float64_recheck": 0.6655174737388883,
+      "reported_cross_entropy": 0.6655174493789673,
+      "training_device": "cpu",
+      "training_wall_seconds": 342.80750781300003,
+      "wall_is_lower_bound": false,
+      "maximum_logged_unclipped_gradient_norm": 1.1342113018035889,
+      "clipped_steps": 0,
+      "artifacts": {
+        "selected.npz": {
+          "archive": "archives/training_seed577_cpu.tar.gz",
+          "member": "training/results/qvi_577_selected.npz",
+          "sha256": "ee01183d795e15bd93836d2bbe673e0b0858376ce425578f1deb7b3f6450a742",
+          "bytes": 4109
+        },
+        "dev_predictions.npz": {
+          "archive": "archives/training_seed577_cpu.tar.gz",
+          "member": "training/results/qvi_577_dev_predictions.npz",
+          "sha256": "97ab078a1b5e3526fe079b7715539c140159e6d354e1b51b23dce018afb03cbd",
+          "bytes": 56947
+        },
+        "REPORT.json": {
+          "archive": "archives/training_seed577_cpu.tar.gz",
+          "member": "training/results/qvi_577_REPORT.json",
+          "sha256": "2f3f8c1b3b5719de8036cf78a5a426a54b4764dd07874b214c25b551620db7b3",
+          "bytes": 4008
+        }
+      }
+    },
+    {
+      "model_id": "qvi_anchored_577",
+      "arm": "qvi_anchored",
+      "seed": 577,
+      "parameters": 166,
+      "selected_epoch": 20,
+      "development_count": 1495,
+      "correct": 1385,
+      "accuracy": 0.9264214046822743,
+      "cross_entropy_float64_recheck": 0.22165259496875833,
+      "reported_cross_entropy": 0.2216525822877884,
+      "training_device": "cpu",
+      "training_wall_seconds": 480.30670842999996,
+      "wall_is_lower_bound": false,
+      "maximum_logged_unclipped_gradient_norm": 1.6031389236450195,
+      "clipped_steps": 0,
+      "artifacts": {
+        "selected.npz": {
+          "archive": "archives/training_seed577_cpu.tar.gz",
+          "member": "training/results/qvi_anchored_577_selected.npz",
+          "sha256": "cff25bf318d41b7c60580e1f02a355d8cf859ade93feb084f6003bafee34dd86",
+          "bytes": 4714
+        },
+        "dev_predictions.npz": {
+          "archive": "archives/training_seed577_cpu.tar.gz",
+          "member": "training/results/qvi_anchored_577_dev_predictions.npz",
+          "sha256": "31c6eb825745f715437a65596a4e02ca114ebdd485f3c7c17359b0b7bfb7e6d0",
+          "bytes": 57104
+        },
+        "REPORT.json": {
+          "archive": "archives/training_seed577_cpu.tar.gz",
+          "member": "training/results/qvi_anchored_577_REPORT.json",
+          "sha256": "9005c03ca31e1d3c274c9dbf8d8b42e12e8f2c2d42cc0242036833cbc1503728",
+          "bytes": 4079
+        }
+      }
+    },
+    {
+      "model_id": "frozen_577",
+      "arm": "frozen",
+      "seed": 577,
+      "parameters": 166,
+      "selected_epoch": 20,
+      "development_count": 1495,
+      "correct": 1193,
+      "accuracy": 0.7979933110367893,
+      "cross_entropy_float64_recheck": 0.6663438220118955,
+      "reported_cross_entropy": 0.6663438677787781,
+      "training_device": "cpu",
+      "training_wall_seconds": 336.9679773409998,
+      "wall_is_lower_bound": false,
+      "maximum_logged_unclipped_gradient_norm": 1.1649243831634521,
+      "clipped_steps": 0,
+      "artifacts": {
+        "selected.npz": {
+          "archive": "archives/training_seed577_cpu.tar.gz",
+          "member": "training/results/frozen_577_selected.npz",
+          "sha256": "1791f106b7796550d32539222f2c02793a1c260237032cec106602251fd3e9b3",
+          "bytes": 4111
+        },
+        "dev_predictions.npz": {
+          "archive": "archives/training_seed577_cpu.tar.gz",
+          "member": "training/results/frozen_577_dev_predictions.npz",
+          "sha256": "4cd861ab802014f3d06faba576773cfef394356cc16f7ba4daeabc805866aa7d",
+          "bytes": 56926
+        },
+        "REPORT.json": {
+          "archive": "archives/training_seed577_cpu.tar.gz",
+          "member": "training/results/frozen_577_REPORT.json",
+          "sha256": "6716ad872c9789a3f50404630e06512e8a41242ddbd7498256150c2015457d30",
+          "bytes": 4032
+        }
+      }
+    },
+    {
+      "model_id": "memory_577",
+      "arm": "memory",
+      "seed": 577,
+      "parameters": 166,
+      "selected_epoch": 20,
+      "development_count": 1495,
+      "correct": 1151,
+      "accuracy": 0.7698996655518394,
+      "cross_entropy_float64_recheck": 0.7462998174320217,
+      "reported_cross_entropy": 0.7462998628616333,
+      "training_device": "cpu",
+      "training_wall_seconds": 42.55536889199993,
+      "wall_is_lower_bound": false,
+      "maximum_logged_unclipped_gradient_norm": 1.7811204195022583,
+      "clipped_steps": 0,
+      "artifacts": {
+        "selected.npz": {
+          "archive": "archives/training_seed577_cpu.tar.gz",
+          "member": "training/results/memory_577_selected.npz",
+          "sha256": "8d6847c335fe2fc2a2080608b7e0d223cf30cd6269b962f22326746678cebf31",
+          "bytes": 4111
+        },
+        "dev_predictions.npz": {
+          "archive": "archives/training_seed577_cpu.tar.gz",
+          "member": "training/results/memory_577_dev_predictions.npz",
+          "sha256": "82f28eeb3f30b1fc5083e40d52724c5ddc1f517ec521a0d5c0e155b49bbbfb82",
+          "bytes": 57012
+        },
+        "REPORT.json": {
+          "archive": "archives/training_seed577_cpu.tar.gz",
+          "member": "training/results/memory_577_REPORT.json",
+          "sha256": "e733b1d2599e2782bd07c8c4834b7c4efcf15075ce24173da5a592a5e7e7f0f5",
+          "bytes": 3867
+        }
+      }
+    },
+    {
+      "model_id": "mlp_577",
+      "arm": "mlp",
+      "seed": 577,
+      "parameters": 172,
+      "selected_epoch": 20,
+      "development_count": 1495,
+      "correct": 1400,
+      "accuracy": 0.9364548494983278,
+      "cross_entropy_float64_recheck": 0.19902814105923994,
+      "reported_cross_entropy": 0.1990281492471695,
+      "training_device": "cpu",
+      "training_wall_seconds": 0.8395267999999305,
+      "wall_is_lower_bound": false,
+      "maximum_logged_unclipped_gradient_norm": 0.2512844204902649,
+      "clipped_steps": 0,
+      "artifacts": {
+        "selected.npz": {
+          "archive": "archives/training_seed577_cpu.tar.gz",
+          "member": "training/results/mlp_577_selected.npz",
+          "sha256": "c19dc7ce8f8b8b708c4bb711a4a7a802c43e26b9e802ed7435539fde50416e7e",
+          "bytes": 1461
+        },
+        "dev_predictions.npz": {
+          "archive": "archives/training_seed577_cpu.tar.gz",
+          "member": "training/results/mlp_577_dev_predictions.npz",
+          "sha256": "d483429dfba06293aa00f6991abedd2cd12d31ed115b71bd22b9975795e8bc30",
+          "bytes": 57282
+        },
+        "REPORT.json": {
+          "archive": "archives/training_seed577_cpu.tar.gz",
+          "member": "training/results/mlp_577_REPORT.json",
+          "sha256": "5c583b86476facc5c50669ddde460956834569439ad66744c20961383139c69e",
+          "bytes": 2572
+        }
+      }
+    },
+    {
+      "model_id": "qvi_911",
+      "arm": "qvi",
+      "seed": 911,
+      "parameters": 166,
+      "selected_epoch": 20,
+      "development_count": 1495,
+      "correct": 1273,
+      "accuracy": 0.8515050167224081,
+      "cross_entropy_float64_recheck": 0.5551660300152048,
+      "reported_cross_entropy": 0.5551660060882568,
+      "training_device": "cpu",
+      "training_wall_seconds": 327.784339283,
+      "wall_is_lower_bound": false,
+      "maximum_logged_unclipped_gradient_norm": 1.393752932548523,
+      "clipped_steps": 0,
+      "artifacts": {
+        "selected.npz": {
+          "archive": "archives/training_seed911_cpu.tar.gz",
+          "member": "training/results/qvi_911_selected.npz",
+          "sha256": "93a1d899ab5d90a4e2ee1f0a320b56fdd897b1a8a10257797b4721e3424682d7",
+          "bytes": 4111
+        },
+        "dev_predictions.npz": {
+          "archive": "archives/training_seed911_cpu.tar.gz",
+          "member": "training/results/qvi_911_dev_predictions.npz",
+          "sha256": "bb733ef007f4462483f55538a88b8be364f113e34294d81535f053a1ac350fcf",
+          "bytes": 56917
+        },
+        "REPORT.json": {
+          "archive": "archives/training_seed911_cpu.tar.gz",
+          "member": "training/results/qvi_911_REPORT.json",
+          "sha256": "9a7856522240129b0b57bc93c89e03e30fb8bea7c0cafc13ee83756c3f5c8bc6",
+          "bytes": 4026
+        }
+      }
+    },
+    {
+      "model_id": "qvi_anchored_911",
+      "arm": "qvi_anchored",
+      "seed": 911,
+      "parameters": 166,
+      "selected_epoch": 20,
+      "development_count": 1495,
+      "correct": 1368,
+      "accuracy": 0.9150501672240803,
+      "cross_entropy_float64_recheck": 0.25494044274070077,
+      "reported_cross_entropy": 0.2549404799938202,
+      "training_device": "cpu",
+      "training_wall_seconds": 446.28035837100003,
+      "wall_is_lower_bound": false,
+      "maximum_logged_unclipped_gradient_norm": 0.8253608345985413,
+      "clipped_steps": 0,
+      "artifacts": {
+        "selected.npz": {
+          "archive": "archives/training_seed911_cpu.tar.gz",
+          "member": "training/results/qvi_anchored_911_selected.npz",
+          "sha256": "0299da6d1c2ed7b5c1d73b7e36ea89134a5c838ee643497f97003c05505b0a24",
+          "bytes": 4713
+        },
+        "dev_predictions.npz": {
+          "archive": "archives/training_seed911_cpu.tar.gz",
+          "member": "training/results/qvi_anchored_911_dev_predictions.npz",
+          "sha256": "51182da23cfc3ecbfa53c2fcfb525374f1e6e742027ef55284e2784ced97ef95",
+          "bytes": 57056
+        },
+        "REPORT.json": {
+          "archive": "archives/training_seed911_cpu.tar.gz",
+          "member": "training/results/qvi_anchored_911_REPORT.json",
+          "sha256": "29ebea0887a8d6e6513194b1d9449a05df456f62abfecc8c776c858cbefd160e",
+          "bytes": 4080
+        }
+      }
+    },
+    {
+      "model_id": "frozen_911",
+      "arm": "frozen",
+      "seed": 911,
+      "parameters": 166,
+      "selected_epoch": 20,
+      "development_count": 1495,
+      "correct": 1274,
+      "accuracy": 0.8521739130434782,
+      "cross_entropy_float64_recheck": 0.5536932736011488,
+      "reported_cross_entropy": 0.5536932945251465,
+      "training_device": "cpu",
+      "training_wall_seconds": 309.428722075,
+      "wall_is_lower_bound": false,
+      "maximum_logged_unclipped_gradient_norm": 1.3522759675979614,
+      "clipped_steps": 0,
+      "artifacts": {
+        "selected.npz": {
+          "archive": "archives/training_seed911_cpu.tar.gz",
+          "member": "training/results/frozen_911_selected.npz",
+          "sha256": "b2390518dd5ecadf232f3e69d4955dd4882c193f32287e89e7d03448af3fd3d2",
+          "bytes": 4112
+        },
+        "dev_predictions.npz": {
+          "archive": "archives/training_seed911_cpu.tar.gz",
+          "member": "training/results/frozen_911_dev_predictions.npz",
+          "sha256": "a1b448bcdbc20b4dbb32e8052209ff01892a1191119e63a1d97efcf8be494d5e",
+          "bytes": 56850
+        },
+        "REPORT.json": {
+          "archive": "archives/training_seed911_cpu.tar.gz",
+          "member": "training/results/frozen_911_REPORT.json",
+          "sha256": "75ab0452ddaea893840b56cb04ccb93b3e2672e73e4ca97db08441246fe8ecec",
+          "bytes": 4028
+        }
+      }
+    },
+    {
+      "model_id": "memory_911",
+      "arm": "memory",
+      "seed": 911,
+      "parameters": 166,
+      "selected_epoch": 20,
+      "development_count": 1495,
+      "correct": 1213,
+      "accuracy": 0.811371237458194,
+      "cross_entropy_float64_recheck": 0.6224456024160123,
+      "reported_cross_entropy": 0.6224456429481506,
+      "training_device": "cpu",
+      "training_wall_seconds": 38.683053130000076,
+      "wall_is_lower_bound": false,
+      "maximum_logged_unclipped_gradient_norm": 1.998940348625183,
+      "clipped_steps": 0,
+      "artifacts": {
+        "selected.npz": {
+          "archive": "archives/training_seed911_cpu.tar.gz",
+          "member": "training/results/memory_911_selected.npz",
+          "sha256": "6b3b28ae0cdb4ab5df036be9beaa65a429d7e38b9bc4bf1fa8bf8c3626affad8",
+          "bytes": 4112
+        },
+        "dev_predictions.npz": {
+          "archive": "archives/training_seed911_cpu.tar.gz",
+          "member": "training/results/memory_911_dev_predictions.npz",
+          "sha256": "2f009f894ca1a1771f99d1dbff907447ff7585b4cf25eb26b22231b079234927",
+          "bytes": 56917
+        },
+        "REPORT.json": {
+          "archive": "archives/training_seed911_cpu.tar.gz",
+          "member": "training/results/memory_911_REPORT.json",
+          "sha256": "5667d2de58428d18dc4bdd8a6cee70f21553a119c1bc6e5babc15f4ac20d8b9f",
+          "bytes": 3856
+        }
+      }
+    },
+    {
+      "model_id": "mlp_911",
+      "arm": "mlp",
+      "seed": 911,
+      "parameters": 172,
+      "selected_epoch": 20,
+      "development_count": 1495,
+      "correct": 1409,
+      "accuracy": 0.9424749163879599,
+      "cross_entropy_float64_recheck": 0.19519412254345822,
+      "reported_cross_entropy": 0.19519414007663727,
+      "training_device": "cpu",
+      "training_wall_seconds": 0.7188900339999691,
+      "wall_is_lower_bound": false,
+      "maximum_logged_unclipped_gradient_norm": 0.2631620168685913,
+      "clipped_steps": 0,
+      "artifacts": {
+        "selected.npz": {
+          "archive": "archives/training_seed911_cpu.tar.gz",
+          "member": "training/results/mlp_911_selected.npz",
+          "sha256": "55c1819bb5e482ad9904d4ade4f0465bdecbeec39ffa1253bfed236369542789",
+          "bytes": 1462
+        },
+        "dev_predictions.npz": {
+          "archive": "archives/training_seed911_cpu.tar.gz",
+          "member": "training/results/mlp_911_dev_predictions.npz",
+          "sha256": "6ab7974cd4d3d3576fde2f70122fe753c5b4c5c90c58b8bc3e5a29b51bd1e819",
+          "bytes": 57166
+        },
+        "REPORT.json": {
+          "archive": "archives/training_seed911_cpu.tar.gz",
+          "member": "training/results/mlp_911_REPORT.json",
+          "sha256": "a661f0d379100d7fb3c318ed31a3914bb21cc9fea5054d46fc3433878f815857",
+          "bytes": 2571
+        }
+      }
+    }
+  ],
+  "arm_means": {
+    "qvi": {
+      "mean_accuracy": 0.8028985507246377,
+      "sample_sd_accuracy": 0.046348932534518335,
+      "seeds": [
+        271,
+        577,
+        911
+      ]
+    },
+    "qvi_anchored": {
+      "mean_accuracy": 0.9163879598662207,
+      "sample_sd_accuracy": 0.009435943799107643,
+      "seeds": [
+        271,
+        577,
+        911
+      ]
+    },
+    "frozen": {
+      "mean_accuracy": 0.8055741360089185,
+      "sample_sd_accuracy": 0.04330985307628605,
+      "seeds": [
+        271,
+        577,
+        911
+      ]
+    },
+    "memory": {
+      "mean_accuracy": 0.7812709030100334,
+      "sample_sd_accuracy": 0.02632597813264804,
+      "seeds": [
+        271,
+        577,
+        911
+      ]
+    },
+    "mlp": {
+      "mean_accuracy": 0.9380156075808249,
+      "sample_sd_accuracy": 0.003919374767279142,
+      "seeds": [
+        271,
+        577,
+        911
+      ]
+    }
+  },
+  "uncertainty_warning": "Three seeds are descriptive; random sample split is not writer-independent."
+}

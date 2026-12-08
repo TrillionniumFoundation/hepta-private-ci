@@ -37,6 +37,23 @@ full-network finest-grid derivative experiment has substantially greater
 time/memory cost than the short coarse demonstration; its exact runtime and
 stored-state size are retained in the result JSON.
 
+## Completed task training
+
+The [three-seed experiment](experiments/primary_training/README.zh-CN.md)
+contains fifteen completed small-model fits, all selected models and
+development predictions, original scientific sources, and the retained
+timeout/resume history. Anchored Hepta reaches 91.639% mean development
+accuracy; the 172-parameter MLP reaches 93.802% and trains faster.
+The [twelve additional tiny SNN/Transformer fits](experiments/tiny_comparators/README.zh-CN.md)
+use the same data split and optimizer schedule, while explicitly retaining
+their architecture, causality, surrogate-gradient and compute differences.
+These are development-set results, not held-out-writer or multimodal claims.
+
+An [equivalent batched reference evaluation](experiments/anchored_batching/README.zh-CN.md)
+reduces one measured anchored forward/backward kernel from .9043 to .4615
+seconds on T4. It was qualified after the original fits and is not a
+retrospective claim about their end-to-end training time.
+
 ## Repository scope and completion boundaries
 
 [Current-main inventory](audit/CURRENT_MAIN_SUMMARY.json) covers the complete
@@ -55,7 +72,7 @@ theorems, numerical checks, real task training, and production activation
 are separate completion criteria. No universal advantage over SNNs,
 Transformers or multimodal encoders is asserted by the material here.
 
-Actual training/compilation outcomes and a typed native inference path are
+Additional compilation outcomes and a typed native inference path are
 being integrated in further commits. Results, including failures, retain their exact source
 identities and stated domains rather than being promoted into a broader
 claim of completion.
