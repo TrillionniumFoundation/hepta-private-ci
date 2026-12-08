@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.recovery.original-request-read.v1",
+  "name": "checker_v2",
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"qiqian\",\n      \"batch\",\n      \"--http-timeout\",\n      \"30\",\n      \"resume\",\n      \"--request-id\",\n      \"hc-908db0b68208f14cdee9e7ad6bbc8c52c16a0a37\"\n    ],\n    \"created_unix_ms\": 1796709653383,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-kaggle-account\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2543d9b87-e37d-1ab0b\",\n    \"idempotency_key\": \"hepta-ca1a-resume-original-checker_v2-20261208-0603\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2543d9b87-e37d-1ab0b\",\n    \"request_digest\": \"f7346b09d9b68511f7978f6343558f2cf6a2ed897537e4e2dc5517cd78bfe80f\",\n    \"request_fingerprint\": 17812980116208649489,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2543d9b87-e37d-1ab0b\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2543d9b87-e37d-1ab0b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2543d9b87-e37d-1ab0b\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226f6b223a2066616c73652c20226572726f72223a207b22636f6465223a2022485454505f4552524f52222c20226d657373616765223a20224b6167676c6520485454502072657175657374206661696c65642e222c202264657461696c73223a207b227270635f616374696f6e223a2022676574222c20226170695f6572726f725f636f6465223a203430332c20226170695f6572726f725f737461747573223a20225045524d495353494f4e5f44454e494544222c202264656e6965645f7065726d697373696f6e223a20226b65726e656c732e676574222c2022687474705f737461747573223a203430332c202272656d6f74655f6566666563745f756e6b6e6f776e223a2066616c73657d7d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 275,\n    \"offset\": 0,\n    \"size\": 275,\n    \"text\": \"{\\\"ok\\\": false, \\\"error\\\": {\\\"code\\\": \\\"HTTP_ERROR\\\", \\\"message\\\": \\\"Kaggle HTTP request failed.\\\", \\\"details\\\": {\\\"rpc_action\\\": \\\"get\\\", \\\"api_error_code\\\": 403, \\\"api_error_status\\\": \\\"PERMISSION_DENIED\\\", \\\"denied_permission\\\": \\\"kernels.get\\\", \\\"http_status\\\": 403, \\\"remote_effect_unknown\\\": false}}}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "new_provider_submissions": 0,
+  "scientific_cases": 0
+}
+

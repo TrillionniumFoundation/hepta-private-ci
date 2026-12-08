@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.recovery.original-request-read.v1",
+  "name": "source_memory",
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"qiqian\",\n      \"batch\",\n      \"--http-timeout\",\n      \"30\",\n      \"resume\",\n      \"--request-id\",\n      \"hc-142fb3fa5a56eb613c2d59e03fde83359a64ee1a\"\n    ],\n    \"created_unix_ms\": 1796709661556,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-kaggle-account\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2543dbb74-e37d-1ab0f\",\n    \"idempotency_key\": \"hepta-ca1a-resume-original-source_memory-20261208-0603\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2543dbb74-e37d-1ab0f\",\n    \"request_digest\": \"1e5e781ab2622950c4c27b5d5727b7124a297b1e00abf18bb531b7c2e3d9499a\",\n    \"request_fingerprint\": 2188318525005900112,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2543dbb74-e37d-1ab0f\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2543dbb74-e37d-1ab0f\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "read": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2543dbb74-e37d-1ab0f\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226f6b223a2066616c73652c20226572726f72223a207b22636f6465223a20225452414e53504f52545f4552524f52222c20226d657373616765223a20224b6167676c65207472616e73706f727420646964206e6f74207969656c64206120636f6d706c65746520726573706f6e73652e222c202264657461696c73223a207b22687474705f737461747573223a206e756c6c2c202272656d6f74655f6566666563745f756e6b6e6f776e223a2066616c73657d7d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 184,\n    \"offset\": 0,\n    \"size\": 184,\n    \"text\": \"{\\\"ok\\\": false, \\\"error\\\": {\\\"code\\\": \\\"TRANSPORT_ERROR\\\", \\\"message\\\": \\\"Kaggle transport did not yield a complete response.\\\", \\\"details\\\": {\\\"http_status\\\": null, \\\"remote_effect_unknown\\\": false}}}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "new_provider_submissions": 0,
+  "scientific_cases": 0
+}
+
