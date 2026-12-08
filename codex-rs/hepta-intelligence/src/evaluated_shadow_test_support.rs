@@ -1,7 +1,4 @@
 //! Deterministic product-qualification fixtures only; no measured learning evidence.
-use std::sync::Arc;
-use std::sync::Mutex;
-
 use super::*;
 use codex_hepta_intelligence_eval::*;
 use codex_hepta_intuition::*;
@@ -10,51 +7,13 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::ProbabilityQ32;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 
 pub(super) fn id(text: &str) -> StableId {
     StableId::new(text).unwrap()
 }
 pub(super) fn digest(text: &str) -> Digest32 {
     Digest32::of_bytes(text.as_bytes())
-}
-
-#[derive(Clone, Default)]
-struct MemoryCas(Arc<Mutex<Option<FinalHoldoutCasRecordV1>>>);
-
-impl FinalHoldoutCasStoreV1 for MemoryCas {
-    fn load(
-        &mut self,
-        binding: Digest32,
-    ) -> Result<Option<FinalHoldoutCasRecordV1>, FinalHoldoutCasStoreError> {
-        let state = self
-            .0
-            .lock()
-            .map_err(|_| FinalHoldoutCasStoreError::Indeterminate)?;
-        if state
-            .as_ref()
-            .is_some_and(|record| record.binding != binding)
-        {
-            return Err(FinalHoldoutCasStoreError::Conflict);
-        }
-        Ok(state.clone())
-    }
-
-    fn compare_and_swap(
-        &mut self,
-        binding: Digest32,
-        expected: Option<Digest32>,
-        next: &FinalHoldoutCasRecordV1,
-    ) -> Result<(), FinalHoldoutCasStoreError> {
-        let mut state = self
-            .0
-            .lock()
-            .map_err(|_| FinalHoldoutCasStoreError::Indeterminate)?;
-        if next.binding != binding || state.as_ref().map(|record| record.state_digest) != expected {
-            return Err(FinalHoldoutCasStoreError::Conflict);
-        }
-        *state = Some(next.clone());
-        Ok(())
-    }
 }
 
 struct Provider {
@@ -225,10 +184,16 @@ impl Fixture {
         )
         .unwrap();
 
-        let store = MemoryCas::default();
+        let holdout_file = tempfile::NamedTempFile::new().unwrap();
+        let holdout_binding = digest("test-holdout-owner");
+        let store = LockedFileFinalHoldoutCasStoreV1::create(
+            holdout_file.reopen().unwrap(),
+            holdout_binding,
+        )
+        .unwrap();
         let owner = FencedFinalHoldoutOwnerV1::initialize(
             store,
-            digest("test-holdout-owner"),
+            holdout_binding,
             HoldoutWriterFenceV1 {
                 owner_id: id("learning-eval-owner"),
                 generation: 1,
@@ -276,6 +241,17 @@ impl Fixture {
                 &mut sink,
             )
             .unwrap();
+
+        let committed_holdout = runner.holdout_anchor();
+        assert_eq!(committed_holdout.record_count, 1);
+        drop(runner);
+        let recovered_holdout = LockedFileFinalHoldoutCasStoreV1::recover(
+            holdout_file.reopen().unwrap(),
+            holdout_binding,
+            Some(committed_holdout),
+        )
+        .unwrap();
+        assert_eq!(recovered_holdout.anchor(), Some(committed_holdout));
 
         let bytes = b"opaque test policy bytes, never an actual model".to_vec();
         let policy = Digest32::of_bytes(&bytes);
