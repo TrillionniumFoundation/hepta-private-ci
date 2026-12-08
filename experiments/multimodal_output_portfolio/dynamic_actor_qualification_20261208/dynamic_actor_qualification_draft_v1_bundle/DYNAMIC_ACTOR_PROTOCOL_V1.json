@@ -1,0 +1,403 @@
+{
+  "TRAIN_DEV_TEST_opened": false,
+  "actor": {
+    "actor_first_layer_frozen": true,
+    "credits": "fixed_unit_action_credits_not_physical_time",
+    "critic_unused": true,
+    "five_content_actions_only": true,
+    "generator_encoder_core_emissions_frozen": true,
+    "gradient_parameters": [
+      "actor.2.weight",
+      "actor.2.bias"
+    ],
+    "horizon": 3,
+    "learned_STOP_or_verification": false,
+    "new_head_initialization_seed_from_original_loader": 0,
+    "observation": "full_public",
+    "old_loader_heads_used_for_branch_actions_false_receipt_preserved_as_original_scope": true,
+    "old_trained_actor_quality_claimed": false,
+    "old_trained_actor_weights_transferred": false
+  },
+  "ancestor_inputs": [
+    {
+      "file_sha256": "61e71dc1f4923a6a8941592a769b857bbd2396d607c19e2f006fe3af4ea4076c",
+      "label": "hepta-17-32",
+      "mode": "dual",
+      "model_sha256": "7c740314e09f9e6a95115b0abff4eeb8330587e08a08afe3cae4f36d08e342a6",
+      "original_commit": "7db3b8347080326ded0cba037fc770df76c94a6a",
+      "original_path": "experiments/multimodal_output_portfolio/joint_hepta_20261029/evidence/v2/runs/9a0b16a620b4203093268a2a917f76bb99eb61ef/joint-v2-compact-controller-17-32-9a0b16a620b4203093268a2a917f76bb99eb61ef/original/run/hepta_dynamic_risk/MODEL.pt",
+      "path": "checkpoints/hepta-17-32/MODEL.pt",
+      "seed": 17,
+      "width": 32
+    },
+    {
+      "file_sha256": "7be4502a00063321358734340b85fafd87ca2e13df2eaba5341e362f0c2ab98f",
+      "label": "ordinary-17-32",
+      "mode": "ordinary",
+      "model_sha256": "1992575803eb04dc886432ea06b273ac2cdf9bb02f2c7e64a8eeac68215fd2cd",
+      "original_commit": "7db3b8347080326ded0cba037fc770df76c94a6a",
+      "original_path": "experiments/multimodal_output_portfolio/joint_hepta_20261029/evidence/v2/runs/9a0b16a620b4203093268a2a917f76bb99eb61ef/joint-v2-compact-controller-17-32-9a0b16a620b4203093268a2a917f76bb99eb61ef/original/run/ordinary_dynamic_risk/MODEL.pt",
+      "path": "checkpoints/ordinary-17-32/MODEL.pt",
+      "seed": 17,
+      "width": 32
+    },
+    {
+      "file_sha256": "9cb8143bce026ef0fc56cd7d5b2a1c1ab2591bf132de5aa12cf37622f885af78",
+      "label": "hepta-29-32",
+      "mode": "dual",
+      "model_sha256": "6040e176c634c95d118570b1a9d8479efb89d71d1455d07f245eef94e05a4de9",
+      "original_commit": "7db3b8347080326ded0cba037fc770df76c94a6a",
+      "original_path": "experiments/multimodal_output_portfolio/joint_hepta_20261029/evidence/v2/runs/9a0b16a620b4203093268a2a917f76bb99eb61ef/joint-v2-compact-controller-29-32-9a0b16a620b4203093268a2a917f76bb99eb61ef/original/run/hepta_dynamic_risk/MODEL.pt",
+      "path": "checkpoints/hepta-29-32/MODEL.pt",
+      "seed": 29,
+      "width": 32
+    },
+    {
+      "file_sha256": "338c09aab1fa35370936aac53c93868ae86f6c8d0d69e3fe23d666ff89a522ac",
+      "label": "ordinary-29-32",
+      "mode": "ordinary",
+      "model_sha256": "15d8d9da02d376f7dab7c747da24b8d602df5ea58243c12f915ebad1e04b15b3",
+      "original_commit": "7db3b8347080326ded0cba037fc770df76c94a6a",
+      "original_path": "experiments/multimodal_output_portfolio/joint_hepta_20261029/evidence/v2/runs/9a0b16a620b4203093268a2a917f76bb99eb61ef/joint-v2-compact-controller-29-32-9a0b16a620b4203093268a2a917f76bb99eb61ef/original/run/ordinary_dynamic_risk/MODEL.pt",
+      "path": "checkpoints/ordinary-29-32/MODEL.pt",
+      "seed": 29,
+      "width": 32
+    }
+  ],
+  "automatic_scientific_retry": false,
+  "base": {
+    "archive_bytes": 279759,
+    "archive_sha256": "794903b909a9e09e8f0893d42759dae2e10b1e2e09acf56111299cc0b1267f3d",
+    "archive_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/74f68a1dcb60fead29fe9354e439cfbc4bb63375/experiments/multimodal_output_portfolio/temporal_logmass_20261208/bundles/temporal_logmass_v2_candidate.tar.gz",
+    "environment_independent_model_import_only": true,
+    "extracted_source_manifest": "temporal-logmass-v2/source/TEMPORAL_SOURCE_MANIFEST_V2.json",
+    "old_numerical_law_optimizer_or_study_files_modified": false,
+    "old_temporal_Kaggle_gate_called": false,
+    "source_manifest_sha256": "88a34c7a19a33822247e8279d18f667c84107774d0892f962fde89951ef5c433",
+    "source_member_count": 66
+  },
+  "claims_excluded": [
+    "finite_PRNG_mathematical_independence",
+    "binary64_exact_unbiasedness",
+    "uniform_native_gradient_moments_from_finite_qualification",
+    "universal_variance_reduction",
+    "actor_training_or_generation_quality_gain",
+    "learned_STOP_or_optimal_resource_portfolio",
+    "positive_instant_utility_recursive_NDU",
+    "two_estimate_variance_or_optimizer_comparison"
+  ],
+  "data_law": {
+    "cases": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        15
+      ]
+    ],
+    "complete_data_expectation_inside_single_global_q": true,
+    "namespace": "hepta-proper-pair-global-20261208-candidate-v1/qualification",
+    "public_input_legitimately_contains_declared_observed_target_components": true,
+    "role": "QUALIFICATION",
+    "sampling": "iid_uniform_with_replacement_complete_case_at_each_root",
+    "target_case_model_probability_or_score_not_used_in_seed_derivation": true,
+    "target_only_used_for_post_path_offline_scoring": true
+  },
+  "generator_training_or_controller_benefit_claimed": false,
+  "input_files": {
+    "BASE_SOURCE_MANIFEST.json": {
+      "bytes": 10857,
+      "sha256": "88a34c7a19a33822247e8279d18f667c84107774d0892f962fde89951ef5c433"
+    },
+    "CHECKPOINTS.json": {
+      "bytes": 2754,
+      "sha256": "8c9886d38db879fe86a6904e1c19ba19f5ed604d5db89231ef9adf4d5277c9e0"
+    },
+    "KAGGLE_ENVIRONMENT_PROBE.json": {
+      "bytes": 1447,
+      "sha256": "60fc3b68cb6d6e700d1952e09f675624f25d810ef23f87cd58baef125ab2ff13"
+    },
+    "PUBLIC_SOURCES.json": {
+      "bytes": 8015,
+      "sha256": "216b5e3c513b5d46a6b14284bb675e731a1c9443102355d21bc071783f26d147"
+    },
+    "qualification/OFFICIAL_ATTEMPTED_LEDGER.json": {
+      "bytes": 36482,
+      "sha256": "4e38cd601758b706633f44a570c7e61ae1b55842051d4dad7ba02e9b702e05b5"
+    },
+    "qualification/QUALIFIED.json": {
+      "bytes": 1808,
+      "sha256": "dd1163b1081d53585dbd94505109ddad2a4e771c674019ce5043beddc86a868f"
+    },
+    "qualification/SCIENTIFIC_FILES_QUALIFIED.json": {
+      "bytes": 2954,
+      "sha256": "dd0ba399f268f8b6e41f8308b5be6bd2a0ae443e168402338d9bbca99bc2348f"
+    }
+  },
+  "objective": {
+    "H": "1/q",
+    "Phi8_is_a_normalized_recursive_CE": false,
+    "X": "(5-k(Y1,T)-k(Y2,T)+k(Y1,Y2))/6_with_full_1071_text_Rao_Blackwellization",
+    "all_three_use_identical_actual_stopped_root_sequence": true,
+    "capped_common_estimand": "gradient_Phi8(q); Phi8(q)=sum(n=1..8)(1-q)^n/n",
+    "centered_cycle_gradient": "negative_sum_over_all_completed_roots_(X-2/3)*joint_actor_score",
+    "cycle_gradients_can_be_nonzero_when_original_success_gradient_is_zero_at_cap": true,
+    "external_kernel": {
+      "bandwidths": [
+        0.1,
+        0.3,
+        1.0
+      ],
+      "embedding": "complete normalized canonical media and full 63/17 onehot text",
+      "trainable": false
+    },
+    "original_success_gradient": "negative_complete_joint_actor_score_of_first_accepted_root_else_whole_zero_at_cap",
+    "own_excluded_cycle_gradient": "negative_sum_over_all_completed_roots_[(b-a1)*S1+(b-a2)*S2]/6",
+    "own_excluded_terms": "a_i=Etext k(Y_i,T), b=Etextpair k(Y1,Y2); S_i=whole_original_path_actor_score",
+    "population_q_bounds": [
+      0.6666666666666666,
+      1.0
+    ],
+    "q": "E_complete_data_case E_independent_deployment_pair X",
+    "relative_log_H_gradient_coefficient_tail_bound": "1/6561",
+    "same_root_derivations_are_correlated_and_not_extra_sample_population": true,
+    "sample_X_bounds": [
+      0.5,
+      1.0
+    ],
+    "two_estimates_do_not_measure_variance_or_training_efficiency": true,
+    "uncapped_original_estimand": "gradient_log_H"
+  },
+  "old_UNKNOWN_or_other_study_result_reused": false,
+  "operational": {
+    "any_noncap_failure_freezes_original_key_and_retains_all_existing_bytes": true,
+    "failed_unknown_numerical_codec_timeout_or_resource_task_replaced": false,
+    "immutable_input_urls_lengths_and_SHA_verified_before_science": true,
+    "maximum_concurrent_provider_jobs_across_studies": 2,
+    "official_new_task_internet": true,
+    "one_ancestor_task_per_provider_job": true,
+    "overall_qualified_requires_both_complete_four_task_gates": true,
+    "provider_dispatch_is_not_authorized_by_this_bundle": true,
+    "raw_output": "new_task_owned_tmp_tree_outside_immutable_inputs",
+    "registered_18_update_diagnostic_has_execution_priority": true,
+    "resource_limits_are_actual_admission_gates_not_a_disk_quota_or_wall_time_estimator": true,
+    "scientific_files_and_all_original_provider_attempts_are_separate_gates": true,
+    "working_output": "complete_archive_pieces_and_original_manifests_only"
+  },
+  "optimizer_updates": 0,
+  "parents": {
+    "ancestor_manifest_sha256": "8c9886d38db879fe86a6904e1c19ba19f5ed604d5db89231ef9adf4d5277c9e0",
+    "base_archive_sha256": "794903b909a9e09e8f0893d42759dae2e10b1e2e09acf56111299cc0b1267f3d",
+    "base_source_sha256": "88a34c7a19a33822247e8279d18f667c84107774d0892f962fde89951ef5c433",
+    "qualified_ledger_sha256": "4e38cd601758b706633f44a570c7e61ae1b55842051d4dad7ba02e9b702e05b5",
+    "qualified_science_sha256": "dd0ba399f268f8b6e41f8308b5be6bd2a0ae443e168402338d9bbca99bc2348f",
+    "qualified_sha256": "dd1163b1081d53585dbd94505109ddad2a4e771c674019ce5043beddc86a868f"
+  },
+  "population": {
+    "additional_native_replays": 0,
+    "ancestors": [
+      "hepta-17-32",
+      "ordinary-17-32",
+      "hepta-29-32",
+      "ordinary-29-32"
+    ],
+    "cases": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        15
+      ]
+    ],
+    "complete_profile_maximum_counts": {
+      "actor_scored_decisions": 384,
+      "core_gradient_representation_calls": 0,
+      "core_transitions": 384,
+      "data_draws": 64,
+      "encoded_initial_states": 128,
+      "generator_particles": 128,
+      "media_files": 512,
+      "optimizer_updates": 0,
+      "source_constructor_calls": 64
+    },
+    "complete_profile_root_range": [
+      8,
+      64
+    ],
+    "data_role": "QUALIFICATION",
+    "derived_gradients_per_estimate": [
+      "original_root_success",
+      "centered_cycle",
+      "own_excluded_cycle"
+    ],
+    "estimates_per_ancestor": [
+      {
+        "ambient_grad_enabled": true,
+        "index": 0
+      },
+      {
+        "ambient_grad_enabled": false,
+        "index": 1
+      }
+    ],
+    "horizon": 3,
+    "logical_tasks": 4,
+    "max_complete_roots_per_estimate": 8,
+    "optimizer_updates": 0,
+    "per_ancestor_maximum_counts": {
+      "actor_scored_decisions": 96,
+      "core_gradient_representation_calls": 0,
+      "core_transitions": 96,
+      "data_draws": 16,
+      "encoded_initial_states": 32,
+      "generator_particles": 32,
+      "media_files": 128,
+      "optimizer_updates": 0,
+      "source_constructor_calls": 16
+    },
+    "per_ancestor_root_range": [
+      2,
+      16
+    ],
+    "root_stride": 8,
+    "study_seeds": {
+      "hepta-17-32": 2026120821,
+      "hepta-29-32": 2026120823,
+      "ordinary-17-32": 2026120822,
+      "ordinary-29-32": 2026120824
+    },
+    "three_derived_gradients_share_the_same_original_roots": true
+  },
+  "qualification_gates": {
+    "accepted_and_cap_cases_reported_as_observed_not_forced": true,
+    "all_rejected_root_traces_scores_coins_media_retained": true,
+    "all_source_params_buffers_flags_and_accumulated_None_grads_unchanged": true,
+    "analytic_score_absolute_tolerance": "128*3*float64_epsilon; rtol=0",
+    "different_owned_seeds_not_same_seed_grad_parity": true,
+    "estimates": [
+      {
+        "ambient_grad_enabled": true,
+        "index": 0
+      },
+      {
+        "ambient_grad_enabled": false,
+        "index": 1
+      }
+    ],
+    "global_Torch_RNG_unchanged_owned_streams_correctly_consumed": true,
+    "native_joint_autograd_and_stored_per_path_policy_softmax_formula_agree": true,
+    "native_target_intervention_or_inference_mode_test_claimed": false,
+    "no_new_native_ablation_or_replay": true,
+    "only_original_inference_core_no_grad_log_mass_None": true,
+    "original_coin_threshold_checked_without_redrawing": true,
+    "same_18_fields_on_each_original_task": true,
+    "same_root_gradient_algebra_and_original_success_vector_identity": true
+  },
+  "resources": {
+    "archive_part_max_bytes": 8388608,
+    "complete_export_max_bytes": 134217728,
+    "complete_export_max_files": 32,
+    "dispatch_free_disk_min_bytes": 8589934592,
+    "local_raw_archives_copies_max_bytes": 2147483648,
+    "one_logical_task_per_provider_job": true,
+    "provider_job_seconds": 600,
+    "retention_reserve_seconds": 120,
+    "science_seconds": 480
+  },
+  "runtime": {
+    "account_alias": "qiqian",
+    "environment": {
+      "byteorder": "little",
+      "cpu_capability": "AVX2",
+      "default_device": "cpu",
+      "default_dtype": "torch.float32",
+      "deterministic_algorithms": true,
+      "device": "cpu",
+      "machine": "x86_64",
+      "matmul_precision": "highest",
+      "model_precision": "float64",
+      "numpy": "2.1.3",
+      "pillow": "13.0.0",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "python_implementation": "CPython",
+      "torch": "2.11.0+cpu",
+      "torch_build_sha256": "4b0a06296437b8ab14fe4ddcefa886af69b057ea450f495010a5f8f5e90a087a",
+      "torch_interop_threads": 1,
+      "torch_threads": 1
+    },
+    "environment_sha256": "7ac453e7d60281a7e9f9a085cff1c0be9e8ffcb0cc936ed4ed870830a0213e2d",
+    "observed_logical_CPUs": 4,
+    "observed_memory_KiB": 32869296,
+    "probe_file_sha256": "60fc3b68cb6d6e700d1952e09f675624f25d810ef23f87cd58baef125ab2ff13",
+    "probe_is_not_scientific_qualification": true,
+    "profile": "kaggle-qiqian",
+    "provider": "kaggle"
+  },
+  "schema": "hepta.dynamic-actor.root-success-independent-qualification.v1",
+  "source_files": {
+    "dynamic_actor_qualification_contract_v1.py": "e159ef00600d24bec76ce3690c12b8e3805b6aefef8b5f3327547aea22ec75cc",
+    "dynamic_cycle_gradient_v1.py": "41f3b5283f02a97f64328079e561d59a9ac6b6eda44f51ef76a33d4e9f4b79e7",
+    "dynamic_own_excluded_cycle_v1.py": "304dcd8a16cf8bdee97e9802a17bf0fc45d24955a3b3773efbe669c847608da0",
+    "dynamic_pair_actor_root_v1.py": "62575c1ec89a4206675c486f8b273edbcb0305450967520ec09b6b546418d33b",
+    "dynamic_pair_root_success_v1.py": "13613cc79eb52512c4aed578ee3ef3d54244766dda6a8105359dfa2283821bb3",
+    "paired_global_multiplier_v1.py": "e4daef2ccf1aaa1d7cc7dc967dbbcc395aaa6d2def0a00fbe0f45f4d55e18700",
+    "paired_global_objective_v1.py": "4886dbf2ca08d8cc6df071ed04e0206cc891882a1c335dd1e222e6092937d4b9",
+    "root_success_paired_gradient_v1.py": "f1734a9aaae0de65b175a6b786e9f28f76a97ed607cc18a40655af9f432087d6",
+    "run_dynamic_actor_qualification_v1.py": "ff124091126d7d2445f9867e4de0c225552246715f26eb521ebbb0b299ce53b7"
+  },
+  "source_manifest_sha256": "90319d0a0ab6e9fe45d895832a2ec359cc4a6cd252bb234e7483d24338e92381",
+  "status": "draft_not_authorized_for_scientific_execution"
+}
