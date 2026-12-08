@@ -79,6 +79,23 @@ impl<O: CellReadoutHostObserverV1> CellReconstructionWorkerV1<O> {
         signed: &SignedFinalUseGrant,
         resources: NeuronHostResourceSampleV1,
     ) -> Result<CellReconstructionExecutionV1, NeuronMicrobatchErrorV1> {
+        self.execute_authorized_checked(worker, now_unix_ms, plan, signed, resources, || Ok(()))
+    }
+
+    // This crate-private check runs after the original FinalUse fence and durable
+    // intent, immediately before invoking the model. It cannot issue a receipt.
+    pub(super) fn execute_authorized_checked<F>(
+        &mut self,
+        worker: &mut NeuronMicrobatchWorkerV1,
+        now_unix_ms: u64,
+        plan: &NeuronMicrobatchPlanV1,
+        signed: &SignedFinalUseGrant,
+        resources: NeuronHostResourceSampleV1,
+        before_model: F,
+    ) -> Result<CellReconstructionExecutionV1, NeuronMicrobatchErrorV1>
+    where
+        F: FnMut() -> Result<(), NeuronMicrobatchErrorV1>,
+    {
         let [head] = plan.heads.as_slice() else {
             return Err(NeuronMicrobatchErrorV1::InvalidPlan);
         };
@@ -111,6 +128,7 @@ impl<O: CellReadoutHostObserverV1> CellReconstructionWorkerV1<O> {
             snapshot_digest: plan.snapshot.semantic_digest(),
             head: head.clone(),
             request,
+            before_model,
             receipt: None,
         };
         let execution =
@@ -127,15 +145,20 @@ impl<O: CellReadoutHostObserverV1> CellReconstructionWorkerV1<O> {
 }
 
 // Private: callers cannot extract a backend and bypass execute_authorized.
-struct ReconstructionInvocation<'a, O: CellReadoutHostObserverV1> {
+struct ReconstructionInvocation<'a, O: CellReadoutHostObserverV1, F> {
     model: &'a mut CellReadoutModelPortV1<O>,
     snapshot_digest: Digest32,
     head: NeuronBatchHeadV1,
     request: NeuronModelRequestV1,
+    before_model: F,
     receipt: Option<NeuronFeatureReceiptV1>,
 }
 
-impl<O: CellReadoutHostObserverV1> NeuronMicrobatchBackendV1 for ReconstructionInvocation<'_, O> {
+impl<O, F> NeuronMicrobatchBackendV1 for ReconstructionInvocation<'_, O, F>
+where
+    O: CellReadoutHostObserverV1,
+    F: FnMut() -> Result<(), NeuronMicrobatchErrorV1>,
+{
     fn execute_batch(
         &mut self,
         snapshot: &NeuronFrozenFeatureV1,
@@ -147,6 +170,7 @@ impl<O: CellReadoutHostObserverV1> NeuronMicrobatchBackendV1 for ReconstructionI
         {
             return Err(NeuronMicrobatchErrorV1::BackendRejected);
         }
+        (self.before_model)()?;
         let output = self
             .model
             .execute(&self.request)
