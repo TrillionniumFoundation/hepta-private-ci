@@ -3,7 +3,7 @@
 use super::*;
 use crate::EventMemoryProcessConfigV1;
 use crate::event_memory_process::{CapturedEventMemoryUpdateV1,PreparedEventMemoryWorkerV1};
-use codex_hepta_contracts::authority_lease::{AuthorityLease,AuthorityLeaseBinding,AuthorityLeaseRegistry};
+use codex_hepta_contracts::authority_lease::{AuthorityLease,AuthorityLeaseBinding,AuthorityLeaseRegistry,AuthorityLeaseVerifier,dispatch_authority_lease_with_witness};
 use serde_json::Value;
 
 pub(crate) struct ImportedCountAttemptV1 {
@@ -21,6 +21,12 @@ pub(crate) struct CapturedImportedCountAttemptV1 {
     pub(crate) dataset_digest: Digest32,
     pub(crate) request_digest: Digest32,
     pub(crate) actual_elapsed_nanos: u128,
+    pub(super) verifier: AuthorityLeaseVerifier,
+    pub(super) lease: AuthorityLease,
+    pub(super) binding: AuthorityLeaseBinding,
+    pub(super) directory: PathBuf,
+    pub(super) parameter_scope: String,
+    pub(super) admitted: Vec<u8>,
 }
 
 impl ImportedObservationOwnerV1 {
@@ -75,19 +81,23 @@ impl ImportedObservationOwnerV1 {
             };
             check()?;
             let token=verifier.verify_use(&attempt.model_lease_id,1,&binding)?;
-            verifier.with_dispatch_boundary(token,&binding,|| -> ImportResult<()> {
-                crate::cell_semantic_process::write_new(&attempt.directory.join("ADMITTED.json"),&serde_json::to_vec(&serde_json::json!({
+            let (admitted,_)=dispatch_authority_lease_with_witness(&verifier,token,&binding,|witness| -> ImportResult<Vec<u8>> {
+                let admitted=serde_json::to_vec(&serde_json::json!({
                     "schema":"hepta.imported-count-update-admitted.v1","request_sha256":request.digest().to_string(),"dataset_sha256":dataset.digest().to_string(),
-                    "model_lease_sha256":Digest32::of_bytes(&serde_json::to_vec(&lease)?).to_string(),"unknown_until_original_terminal":true,"adoption_status":"NO_ADOPTION"}))?)?;
-                File::open(&attempt.directory)?.sync_all()?; Ok(())
-            })??;
+                    "model_lease_sha256":Digest32::of_bytes(&serde_json::to_vec(&lease)?).to_string(),"verified_dispatch_witness":witness,
+                    "unknown_until_original_terminal":true,"adoption_status":"NO_ADOPTION"}))?;
+                crate::cell_semantic_process::write_new(&attempt.directory.join("ADMITTED.json"),&admitted)?;
+                File::open(&attempt.directory)?.sync_all()?; Ok(admitted)
+            })?;
+            let admitted=admitted?;
             // The revocation mutex is released before pipe I/O and waiting.
             let process=worker.submit(actual.bytes(),&check);
             let model_postcheck: ImportResult<()>=verifier.verify_use(&attempt.model_lease_id,1,&binding).map(|_| ()).map_err(Into::into);
-            Ok((process,model_postcheck))
+            Ok((process,model_postcheck,admitted))
         }).await?;
-        let (process,model_postcheck)=output.outcome?;
+        let (process,model_postcheck,admitted)=output.outcome?;
         Ok(CapturedImportedCountAttemptV1 { process,model_postcheck,provenance_postcheck:output.provenance_postcheck,memory_postcheck:output.memory_postcheck,
-            dataset_digest:dataset.digest(),request_digest:request.digest(),actual_elapsed_nanos:started.elapsed().as_nanos() })
+            dataset_digest:dataset.digest(),request_digest:request.digest(),actual_elapsed_nanos:started.elapsed().as_nanos(),
+            verifier,lease,binding,directory:attempt.directory,parameter_scope:request.parameter_scope().into(),admitted })
     }
 }
