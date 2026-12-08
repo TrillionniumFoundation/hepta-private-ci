@@ -25,7 +25,7 @@ pub(crate) struct CapturedImportedCountAttemptV1 {
     pub(super) directory: PathBuf,
     pub(super) parameter_scope: String,
     pub(super) admitted: Vec<u8>,
-    pub(super) process_digest: Option<Digest32>,
+    process_digest: Option<Digest32>,
 }
 
 fn process_digest(process: &CapturedEventMemoryUpdateV1) -> Digest32 {
