@@ -10,7 +10,7 @@ use codex_hepta_memory::with_shared_replay_sources_v1;
 /// No constructor, Clone or serialized form can recreate this scope.
 pub(crate) struct HostCurrentReplaySourceEntryV1<'a> {
     replay: &'a SharedReplayConsumerEntryV1,
-    current: &'a dyn Fn() -> Result<()>,
+    current: &'a dyn Fn() -> Result<u64>,
 }
 
 impl HostCurrentReplaySourceEntryV1<'_> {
@@ -20,9 +20,12 @@ impl HostCurrentReplaySourceEntryV1<'_> {
         self.replay.sources()
     }
     pub(crate) fn check_current(&self) -> Result<()> {
-        (self.current)()?;
+        self.current_unix_milliseconds().map(|_| ())
+    }
+    pub(crate) fn current_unix_milliseconds(&self) -> Result<codex_hepta_learning_ledger::UnixMillisecondsV1> {
+        let now = (self.current)()?;
         self.replay.check_current()?;
-        Ok(())
+        Ok(codex_hepta_learning_ledger::UnixMillisecondsV1(now))
     }
 }
 
@@ -55,7 +58,10 @@ impl HostCurrentCutMemoryV1 {
         }];
         let result = with_shared_replay_sources_v1(consumer, purpose, &owners, budget, |replay| {
             let current = std::cell::RefCell::new(&mut *current);
-            let check = || self.require_current(&mut current.borrow_mut());
+                let check = || {
+                    self.require_current(&mut current.borrow_mut())?;
+                    self.authority.current_unix_milliseconds()
+                };
             let entry = HostCurrentReplaySourceEntryV1 {
                 replay,
                 current: &check,
