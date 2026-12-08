@@ -89,3 +89,7 @@ first-passage 边界 reset、完整 neural control 和模型质量仍分别验�
 reference 实际完成六组有理分布、360 组尾项/primitive 和共享样本
 反例检查，主审独立复跑的数学字段全部一致。随机工作量和硬预算、
 有界偏差和无偏、有限 primitive 和归一化递归效用都作明确区分。
+
+[训练与推理设计](TRAINING_AND_INFERENCE.zh-CN.md) 具体说明 encoder/初态、
+联合 forward law、NDU critic、完整梯度、预算内信息获取和实际推理循环，
+并把已实现接口、待资格模块和开放语义能力分别列出。
