@@ -232,9 +232,13 @@ pub fn negotiate(
         }
         let needed = required.union(version.required_capabilities());
         if common_capabilities.contains(needed) {
+            // Accept unchanged offers from older peers, but report only
+            // version-scoped capabilities the selected version implements.
+            let unavailable = WireCapabilities::VERSION_SCOPED.bits()
+                & !version.provided_version_semantics().bits();
             return Ok(NegotiatedWire {
                 version,
-                capabilities: common_capabilities,
+                capabilities: WireCapabilities(common_capabilities.bits() & !unavailable),
             });
         }
     }

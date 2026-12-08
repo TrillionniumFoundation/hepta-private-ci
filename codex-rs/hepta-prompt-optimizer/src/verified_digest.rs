@@ -142,4 +142,4 @@ fn push_len(bytes: &mut Vec<u8>, value: usize) {
 
 #[cfg(test)]
 #[path = "verified_tests.rs"]
-mod tests;
+pub(crate) mod tests;

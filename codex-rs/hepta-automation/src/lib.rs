@@ -67,6 +67,7 @@ pub use circuit_v2::CircuitNodeRoleV2;
 pub use circuit_v2::CircuitNodeV2;
 pub use circuit_v2::CircuitPlanV2;
 pub use circuit_v2::CircuitPortV2;
+pub use circuit_v2::CircuitReconciliationV2;
 pub use circuit_v2::CircuitRunStateV2;
 pub use circuit_v2::CircuitRunV2;
 pub use hcsn_job::HCSN_MAX_TRAINING_PAYLOAD_BYTES;
