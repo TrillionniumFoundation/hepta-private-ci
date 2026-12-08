@@ -23,6 +23,7 @@ mod cell_activation_identity;
 mod cell_batch;
 mod cell_binding;
 mod cell_capsule_artifact;
+mod cell_capsule_container;
 mod cell_capsule_request;
 mod cell_edge;
 mod cell_edge_objective;
