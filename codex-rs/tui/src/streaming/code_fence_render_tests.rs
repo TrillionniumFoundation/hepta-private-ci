@@ -8,7 +8,6 @@ use crate::history_cell::HistoryRenderMode;
 use crate::render::highlight::MAX_HIGHLIGHT_LINE_BYTES;
 use insta::assert_debug_snapshot;
 use pretty_assertions::assert_eq;
-use ratatui::style::Stylize;
 
 #[test]
 fn growing_code_fences_preserve_styles_unicode_links_and_blank_lines() {
