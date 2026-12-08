@@ -1,0 +1,52 @@
+{
+  "intent": {
+    "actual_fits": 0,
+    "actual_forwards": 0,
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--bin",
+      "hepta-learning-research",
+      "--test-threads",
+      "1",
+      "--retries",
+      "0",
+      "--success-output",
+      "immediate"
+    ],
+    "automatic_retries": 0,
+    "original_core_gate_failure_preserved": true,
+    "postfix_started": false,
+    "prior_core": "645_PASS_WITH_TWO_REQUIRED_BINARY_TESTS_NOT_RUN",
+    "prior_core_result_sha256": "c0991eb71f345b2288e0028fb17a546dabae7436176287caf63e8687cf07bfc0",
+    "production_limits_unchanged": true,
+    "reason": "binary test=false excludes its unit tests from default package targets; explicit --bin selects same frozen source",
+    "schema": "hepta.explicit-cli-parser-tests.v1",
+    "source_commit": "fe353a55cf4aa99c64654444a5f34042e1c1f996",
+    "source_files": 10812
+  },
+  "logs": {
+    "TEST.stderr": {
+      "bytes": 126458,
+      "sha256": "0a531ec4d4c3ec075a590bcb98154e9cb53d9a0c4ed698e879c84061a422110b"
+    },
+    "TEST.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "required_tests": {
+    "numeric_command_decoder_retains_duplicate_unknown_and_type_refusals": true,
+    "original_training_decimal_commands_decode_without_tagged_float_buffering": true
+  },
+  "result": "PASS",
+  "returncode": 0,
+  "source_unchanged": true,
+  "summary": [
+    "Summary [   0.025s] 2 tests run: 2 passed, 0 skipped"
+  ],
+  "tests_after_fix_or_fmt": 0,
+  "wall_ns": 14883621196
+}

@@ -38,7 +38,26 @@ fn declared_fixture() -> TestResult<(Vec<u8>, ObservedGoalErrorModelV1)> {
 #[tokio::test]
 async fn original_owner_shadow_requires_exact_lineage_selector_activation_and_current_sources()
 -> TestResult {
-    for refusal in ["activation", "replay", "inherited-dataset"] {
+    original_owner_shadow_refusal("activation").await
+}
+
+#[tokio::test]
+async fn original_owner_shadow_replay_withdrawal_preserves_history_and_closes_use() -> TestResult {
+    original_owner_shadow_refusal("replay").await
+}
+
+#[tokio::test]
+async fn original_owner_shadow_inherited_dataset_withdrawal_closes_use() -> TestResult {
+    original_owner_shadow_refusal("inherited-dataset").await
+}
+
+// Each refusal owns a fresh, complete independent realm. Give each existing
+// case its own unchanged 60-second harness and diagnostic result instead of
+// accumulating three disk-heavy lifecycles into one opaque timeout. All three
+// fits/assertions and every original authority/source deadline remain intact.
+async fn original_owner_shadow_refusal(refusal:&str) -> TestResult {
+    let started=std::time::Instant::now();
+    {
         let (checkpoint, parent) = declared_fixture()?;
         let realm = Realm::new(&parent).await?;
         let installed = test_sources::install(&realm, &parent).await?;
@@ -289,6 +308,7 @@ async fn original_owner_shadow_requires_exact_lineage_selector_activation_and_cu
         drop(source);
         drop(data);
         realm.close().await?;
+        eprintln!("original shadow refusal {refusal} completed in {:?}",started.elapsed());
     }
     Ok(())
 }

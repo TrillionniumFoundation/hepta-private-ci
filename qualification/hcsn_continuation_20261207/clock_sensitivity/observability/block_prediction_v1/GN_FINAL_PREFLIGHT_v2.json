@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.K20-GN-BCD-final-source-packet-preflight.v2",
+  "status": "PASS_SOURCE_AND_OWNED_OUTPUT_GUARD",
+  "source_manifest_sha256": "ea85ec59bd76f516579b490155748fcf886c634291f94b9028d2b0dbe05d6eef",
+  "source_file_count": 24,
+  "source_total_bytes": 769344,
+  "compiled_python_modules": 13,
+  "isolated_packet_driver_help_exit": 0,
+  "existing_output_probe": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/tmp/hepta-dynamics-20261208-transport/gn-bcd-source-static-v2/compare_gn_bcd.py\", line 182, in <module>\n    main(args, cost, gradient_cost, state)\n  File \"/tmp/hepta-dynamics-20261208-transport/gn-bcd-source-static-v2/compare_gn_bcd.py\", line 86, in main\n    args.output.mkdir(parents=True, exist_ok=False)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1311, in mkdir\n    os.mkdir(self, mode)\nFileExistsError: [Errno 17] File exists: '/tmp/hepta-dynamics-20261208-transport/gn-bcd-existing-output-guard-v2'\n",
+    "before": {
+      "SENTINEL": "613867d1bda23b837e3c19ed6e20966e33c3acf631848203689ee7e7acf7b96b"
+    },
+    "after": {
+      "SENTINEL": "613867d1bda23b837e3c19ed6e20966e33c3acf631848203689ee7e7acf7b96b"
+    },
+    "zero_writes": true,
+    "numeric_execution_reached": false
+  },
+  "packet": {
+    "path": "/tmp/hepta-dynamics-20261208-transport/gn-bcd-pretest-source-packet-20261208-v2.tar.gz",
+    "bytes": 145490,
+    "sha256": "9d55a9327a811da062ad7cb7ca7c6dbb5c45a2420279facda74c34a270df042b"
+  },
+  "expected_input_arrays": 274,
+  "expected_input_raw_bytes": 8365056,
+  "original_target_positions": 2048,
+  "new_array_decodes": 0,
+  "new_fits_or_factorizations": 0,
+  "new_objective_evaluations": 0,
+  "new_future": 0,
+  "seconds": 0.4848556959987036
+}

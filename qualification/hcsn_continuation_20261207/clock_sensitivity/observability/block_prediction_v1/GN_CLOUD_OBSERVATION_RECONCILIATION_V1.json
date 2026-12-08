@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.original-cloud-observation-no-identity-reconciliation.v1",
+  "stable_idempotency_key": "ca1a-original-cloud-read-after-gn-v1-20261208",
+  "process_list_request": {
+    "host": "rog"
+  },
+  "original_process_list_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_list`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "original_process_start_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "job_identity_observed": false,
+  "CLI_execution_or_original_output_observed": false,
+  "provider_state_refreshed": false,
+  "automatic_start_retry": false,
+  "allocation_kernel_creation_release_or_account_rotation_requested": false,
+  "status": "OBSERVATION_UNRESOLVED_TRANSPORT_MCP_TIMEOUT",
+  "historical_Colab_allocation": "UNKNOWN unchanged",
+  "historical_Kaggle_last_observed": "403 kernels.get; not refreshed by this unobserved attempt",
+  "numeric_GN_BCD_and_complete_archive_status": "succeeded unchanged"
+}

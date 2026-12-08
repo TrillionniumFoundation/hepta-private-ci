@@ -3,12 +3,14 @@
 
 use crate::ObservedGoalErrorModelV1;
 use crate::RegisteredSoftwareProcessConfigV1;
-use crate::SemanticEncoderIdentityV1;
+use crate::FrozenSoftwareFeatureBasisV1;
+use crate::FrozenSoftwareFeaturesV1;
 use crate::SemanticPredictionResultV1;
 use crate::SoftwareInferenceRequestV1;
 use crate::SoftwarePredictionObservationV1;
 use crate::cell_semantic_process::read_pinned;
 use crate::registered_execution_basis::RegisteredExecutionBasisV1;
+use crate::registered_verification_perception::RegisteredPerceptionContractV1;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_types::Digest32;
 use std::collections::BTreeMap;
@@ -32,14 +34,15 @@ pub struct RegisteredVerificationPlanV1 {
     pub(crate) request: SoftwareInferenceRequestV1,
     pub(crate) bytes: Vec<u8>,
     pub(crate) digest: Digest32,
-    checkpoint: Digest32,
-    encoder: SemanticEncoderIdentityV1,
+    perception: RegisteredPerceptionContractV1,
 }
 
 pub(crate) fn controller_code_digest() -> Digest32 {
     Digest32::of_parts(&[
         include_bytes!("registered_verification_plan.rs"),
         include_bytes!("registered_verification_controller.rs"),
+        include_bytes!("registered_verification_perception.rs"),
+        include_bytes!("registered_fixed_decision.rs"),
         include_bytes!("registered_software_stage.rs"),
         include_bytes!("registered_software_process.rs"),
         include_bytes!("registered_software_result.rs"),
@@ -57,6 +60,29 @@ impl RegisteredVerificationPlanV1 {
         intent: RegisteredVerificationIntentV1,
         semantic_parent: &ObservedGoalErrorModelV1,
     ) -> SemanticPredictionResultV1<Self> {
+        Self::build(config, intent, RegisteredPerceptionContractV1::Legacy {
+            checkpoint: semantic_parent.original_checkpoint()?, encoder: semantic_parent.encoder().clone(),
+        })
+    }
+
+    /// A new constant-head research epoch uses only the separately pinned full
+    /// frozen encoder. No old trained statistics, risk or calibration is read.
+    pub fn for_frozen_features(
+        config: RegisteredSoftwareProcessConfigV1,
+        intent: RegisteredVerificationIntentV1,
+        basis: &FrozenSoftwareFeatureBasisV1,
+    ) -> SemanticPredictionResultV1<Self> {
+        if !intent.sources.contains_key(Path::new("experiments/verification_cell_verify1/software_feature_service.py")) {
+            return Err("predeclared feature-only implementation source required".into());
+        }
+        let implementation = crate::cell_semantic_wire::public_canonical_bytes(&serde_json::to_value(
+            intent.sources.iter().map(|(path,digest)|(path.to_string_lossy().into_owned(),digest.to_string())).collect::<BTreeMap<_,_>>()
+        )?)?;
+        Self::build(config, intent, RegisteredPerceptionContractV1::Frozen { basis: basis.clone(), implementation })
+    }
+
+    fn build(config: RegisteredSoftwareProcessConfigV1, intent: RegisteredVerificationIntentV1,
+        perception: RegisteredPerceptionContractV1) -> SemanticPredictionResultV1<Self> {
         if [
             &config.python,
             &config.project_root,
@@ -142,30 +168,41 @@ impl RegisteredVerificationPlanV1 {
                 );
             }
         }
-        let checkpoint = semantic_parent.original_checkpoint()?;
-        let encoder = semantic_parent.encoder().clone();
-        let bytes = serde_json::to_vec(&serde_json::json!({
+        let mut value = serde_json::json!({
             "schema":"hepta.explicit-independent-registered-verification-plan.v1",
             "objective":"execute and independently verify exactly the predeclared registered program.left",
             "controller":"fixed public candidate identity; no learned ordering or confidence",
             "controller_code_sha256":controller_code_digest().to_string(),
             "subject":intent.subject.to_string(), "run_id":intent.run_id, "episode_id":intent.episode_id,
             "objective_sha256":intent.objective.to_string(), "workload_sha256":intent.workload.to_string(),
-            "semantic_checkpoint_sha256":checkpoint.to_string(), "encoder_identity":encoder,
             "public_request":request, "selected_candidate_id":"program.left",
             "implementation":intent.sources.iter().map(|(path,digest)|(path.to_string_lossy().into_owned(),digest.to_string())).collect::<BTreeMap<_,_>>(),
             "maximum_execution_millis":config.maximum_elapsed.as_millis(),
             "qualification":"NONE_REQUIRED_OR_CLAIMED_FOR_FIXED_INDEPENDENT_VERIFICATION",
             "effect_permission":"separate exact current FinalUse grant required", "candidate_authority":"NO_ADOPTION",
-        }))?;
+        });
+        match &perception {
+            RegisteredPerceptionContractV1::Legacy { checkpoint, encoder } => {
+                value["semantic_checkpoint_sha256"] = serde_json::json!(checkpoint.to_string());
+                value["encoder_identity"] = serde_json::to_value(encoder)?;
+            }
+            RegisteredPerceptionContractV1::Frozen { basis, implementation } => {
+                value["schema"] = serde_json::json!("hepta.explicit-frozen-feature-registered-verification-plan.v1");
+                value["feature_basis_sha256"] = serde_json::json!(basis.digest().to_string());
+                value["encoder_identity"] = serde_json::to_value(basis.encoder())?;
+                value["feature_implementation_sha256"] = serde_json::json!(Digest32::of_bytes(implementation).to_string());
+                value["input_profile"] = serde_json::json!("full-1024-frozen-features; no legacy head or calibration");
+                value["feedback_profile"] = serde_json::json!("native original reception only; separate Dataset and ModelUpdate required");
+            }
+        }
+        let bytes = serde_json::to_vec(&value)?;
         Ok(Self {
             config,
             intent,
             request,
             digest: Digest32::of_bytes(&bytes),
             bytes,
-            checkpoint,
-            encoder,
+            perception,
         })
     }
     pub fn request(&self) -> &SoftwareInferenceRequestV1 {
@@ -187,14 +224,9 @@ impl RegisteredVerificationPlanV1 {
         &self,
         prediction: &SoftwarePredictionObservationV1,
     ) -> SemanticPredictionResultV1<()> {
-        if prediction.request().canonical_bytes()? != self.request.canonical_bytes()?
-            || prediction.checkpoint_digest() != self.checkpoint
-            || prediction.encoder() != &self.encoder
-        {
-            return Err(
-                "independent verification changed its original public semantic input".into(),
-            );
-        }
-        Ok(())
+        self.perception.require_prediction(&self.request, prediction)
+    }
+    pub(crate) fn require_features(&self, features: &FrozenSoftwareFeaturesV1) -> SemanticPredictionResultV1<()> {
+        self.perception.require_features(&self.request, features)
     }
 }

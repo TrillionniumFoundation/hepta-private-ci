@@ -1,0 +1,17 @@
+# 持久认知状态：沿既有 exact learner 的新派生版本
+
+本阶段新增 `experiments/stateful_tool_loop_v2/stage_belief.py`，直接复用旧 `belief.checkpoint/restore/possibilities` 及公开 `exposure.parse`。原七文件public closure字节保持不变；旧run的原PLAN/Artifact/源码包不回填。新增文件会使未来owner递归源码清单成为新epoch，这是明确的新源码版本，不能拿当前目录冒充旧frozen owner源码。
+
+输入窗口格式严格为 `{schema:"hepta.public-stage-read-window.v1", public_body_sha256:[pre,stage,post]}`。它只引用三份完整公开body，不携带调用方给出的x/y标签、private world/receipt/attempt哈希、goal、置信度或native资格。host必须先通过真实`PolicyToolStageReadEvidenceV2`及当前权限门，才可从现有typed getter生成这个公开descriptor；Python无法从这个JSON证明原intent时序或custody，仅重新检查公开scope、operation、新/重放、两CAS和完整pre/post关系。实际尚未接通的native Memory/Dataset不能由该格式自称存在。
+
+内层checkpoint升级为 `hepta.public-tool-conditional-memory.v3`，保留完整sources，新增完整stage_windows列表与新derivation profile。外层仍沿用既有Artifact的schema/identity/checkpoint三字段，后续接入时必须使用明确的新source identity；旧child的七文件epoch不会接受这个新派生状态。这里首先提供纯`checkpoint/restore/update`，未再造普通Memory库或另一套概率模型。
+
+算法先用原checkpoint执行全部来源解析、source字节变体/request冲突隔离、完整context元数据校验及probe求解。只有全部所需原body仍在当前source集、没有来源隔离、满足严格公开窗口的stage事实才参与同一`possibilities`约束交集。相同stage有多个不同窗口时保留descriptor并隔离窗口信用；相同descriptor不重复计观测。有效窗口不根据goal或旧belief挑选y；若有效新事实使某context假说集合为空，保留全部sources/support，显式`INCONSISTENT_UNKNOWN`与failed_contexts，恢复也必须保持空集。
+
+现有context_id绑定完整metadata（含revision、deployment、profile、tokens）。新revision使用新context ID；同ID被重新标成另一revision仍fail-closed，不能把两套mapping合并成同count。版本切换保留旧context原事实；这不表示native撤权或神经反学习。append update拒绝静默删除任一旧source/window。未来撤回必须走明确owner/Artifact规则，不能以仅交summary代替原来源。
+
+`restore`重新从完整source bytes和全部windows推导，再逐canonical对象比较整个checkpoint。窗口缺任一body、cached posterior被改、顺序/字段/来源变化均不能当原checkpoint。返回的窗口副本与传入对象分离。合法格式但不具备窗口关系的记录保留在rejected_stage_windows，仍保留其source曝光；坏格式属于入口错误。所有成本必须包括原checkpoint校验、新求解、序列化与冷恢复；derived内的确定性运算计数只是一遍v3 checkpoint派生的计数，完整update还需加prior验证成本。
+
+固定真实复用材料是原14条public capsule SHA`3441e4771820f3eb1174d2ae0e3c1631840f28d870566f64783a08996e084e88`、完整原archive SHA`9d9396249211f43a241eacab91981c88fd71a5e3517268a638bb78fafb69b01e`中的原ARTIFACT-14 SHA`9b80a6f6eb2e744d7b1294e5875406b13b258df171e1c7bf8d5e319d9602b262`。只用已绑定的5/6/7、10/11/12两窗。预期support事实4→6，已识别token仍4，兼容mapping24→24；原23没有原intent不进入这个新状态。
+
+准备六项Python机制测试：原完整Artifact升级/完整恢复/无别名污染；明确标记的格式反例产生空集且持久保存；版本隔离；缺来源/summary篡改/静默撤回拒绝；同source变体隔离；不正确窗口保留而不缩集合。反例是测试输入，不是新环境观测。没有新cohort、工具dispatch、神经forward或科学N。新的实际冷process ABI/Artifact入口属于下一小阶段，尚未声称这六个in-process检查就是冷恢复或native采用。相同更新算法向普通adaptive对照开放。

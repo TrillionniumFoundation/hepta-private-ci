@@ -18,6 +18,16 @@ _HCSN_PEN_FIXTURES = [
 
 # Internal owner-boundary tests reuse the durable integration fixtures verbatim.
 _RESERVED_OWNER_TEST_FIXTURES = [
+    "tests/fixtures/policy_tool_exposure_v2/public-originals.json",
+    "tests/fixtures/policy_tool_exposure_v2/historical-stage-window-originals.json",
+    "tests/fixtures/policy_tool_state_process/request-migrate-v1.json",
+    "tests/fixtures/policy_tool_state_process/native-initial-proof-v1.json",
+        "tests/fixtures/policy_tool_state_process/artifact-worker-02.json",
+        "tests/fixtures/policy_tool_state_process/request-continue-v1.json",
+        "tests/fixtures/policy_tool_state_process/request-restore-v1.json",
+        "tests/fixtures/policy_tool_state_process/response-migrate-v1.json",
+        "tests/fixtures/policy_tool_state_process/response-continue-v1.json",
+        "tests/fixtures/policy_tool_state_process/response-restore-v1.json",
     "tests/support/cell_head_memory_source.rs",
     "tests/support/cell_head_source_set_model_update.rs",
     "tests/support/reserved_replay.rs",
@@ -26,9 +36,15 @@ _RESERVED_OWNER_TEST_FIXTURES = [
     "tests/fixtures/registered_software_hold/qualification.json",
 ]
 
-# The explicit development controller binds its compiled implementation bytes.
+# Owner-bound research components bind their compiled implementation bytes.
 _REGISTERED_VERIFICATION_SOURCES = [
+    "src/authored_goal_error_root.rs",
+        "src/authored_tool_state_root.rs",
+        "src/policy_tool_state_codec.rs",
+    "src/frozen_software_feature_basis.rs",
     "src/registered_verification_plan.rs",
+    "src/registered_verification_perception.rs",
+    "src/registered_fixed_decision.rs",
     "src/observed_goal_error_prospective.rs",
     "src/prospective_behavior_decision.rs",
     "src/prospective_behavior_controller.rs",
@@ -50,6 +66,22 @@ _REGISTERED_VERIFICATION_SOURCES = [
     "src/observed_goal_error_fit.rs",
     "src/observed_goal_error_model.rs",
     "src/observed_goal_error_storage.rs",
+    "src/fresh_goal_error.rs",
+    "src/fresh_goal_error_training.rs",
+    "src/fresh_goal_error_fit.rs",
+    "src/fresh_goal_error_model.rs",
+    "src/fresh_goal_error_numeric_wire.rs",
+    "src/fresh_goal_error_numerical_source.rs",
+    "src/fresh_goal_error_dataset.rs",
+    "src/fresh_goal_error_original.rs",
+    "src/fresh_goal_error_program.rs",
+    "src/fresh_goal_error_authentication.rs",
+    "src/fresh_goal_error_live.rs",
+    "src/fresh_goal_error_freeze_wire.rs",
+    "src/fresh_goal_error_runtime.rs",
+    "src/research_readout_cold.rs",
+    "src/research_readout_prediction_sources.rs",
+    "src/research_readout_ranking.rs",
 ]
 
 codex_rust_crate(

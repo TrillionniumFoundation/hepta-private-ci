@@ -58,6 +58,8 @@ use crate::verify_dataset_snapshot_receipt_v3;
 
 #[path = "historical_append.rs"]
 mod historical_append;
+#[path = "recorded_dataset_writer.rs"]
+mod recorded_dataset_writer;
 pub use historical_append::HistoricalAppendReceiptV1;
 pub use historical_append::HistoricalAppendStateV1;
 pub use historical_append::ProductionReservedDecisionV3;

@@ -3,6 +3,9 @@ use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 use pretty_assertions::assert_eq;
 
+#[path = "recorded_observer_tests.rs"]
+mod recorded_observer;
+
 #[track_caller]
 fn must<T, E: std::fmt::Debug>(result: Result<T, E>, context: &str) -> T {
     match result {

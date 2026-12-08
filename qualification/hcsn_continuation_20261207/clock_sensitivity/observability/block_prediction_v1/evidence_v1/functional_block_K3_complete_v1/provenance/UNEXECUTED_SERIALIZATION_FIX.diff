@@ -1,0 +1,35 @@
+commit 2aad81b11d5245aa906690eec9df15b047e0eb38
+Author: Hepta Research <hepta-research@users.noreply.github.com>
+Date:   Tue Dec 8 06:49:16 2026 -0500
+
+    Normalize only scalar rank metadata and encode JSON before creating records
+
+diff --git a/qualification/hcsn_continuation_20261207/clock_sensitivity/observability/block_prediction_v1/block_math.py b/qualification/hcsn_continuation_20261207/clock_sensitivity/observability/block_prediction_v1/block_math.py
+index f1f72d6..ba1a153 100644
+--- a/qualification/hcsn_continuation_20261207/clock_sensitivity/observability/block_prediction_v1/block_math.py
++++ b/qualification/hcsn_continuation_20261207/clock_sensitivity/observability/block_prediction_v1/block_math.py
+@@ -138,7 +138,7 @@ def solve(g, model, block, before_j, cost):
+         "before_augmented_J": design_j, "before_objective_identity_error": abs(design_j - before_j),
+         "after_augmented_J": float(np.sum(residual ** 2)),
+         "lstsq_seconds": solve_seconds, "seconds": time.perf_counter() - began}
+-    record["numerically_full_rank"] = rank == a.shape[1]
++    record["numerically_full_rank"] = bool(rank == a.shape[1])
+     if not all(np.isfinite(value).all() for value in result.values()):
+         raise ArithmeticError("finite_solved_parameters")
+     cost["solve_total_seconds"] += record["seconds"]
+diff --git a/qualification/hcsn_continuation_20261207/clock_sensitivity/observability/block_prediction_v1/fit_train.py b/qualification/hcsn_continuation_20261207/clock_sensitivity/observability/block_prediction_v1/fit_train.py
+index 5a8bd13..bcb36c0 100644
+--- a/qualification/hcsn_continuation_20261207/clock_sensitivity/observability/block_prediction_v1/fit_train.py
++++ b/qualification/hcsn_continuation_20261207/clock_sensitivity/observability/block_prediction_v1/fit_train.py
+@@ -31,9 +31,9 @@ def digest(path):
+ 
+ 
+ def write(path, value):
++    encoded = json.dumps(value, indent=2, allow_nan=False) + "\n"
+     with path.open("x") as target:
+-        json.dump(value, target, indent=2, allow_nan=False)
+-        target.write("\n")
++        target.write(encoded)
+         target.flush()
+         os.fsync(target.fileno())
+ 

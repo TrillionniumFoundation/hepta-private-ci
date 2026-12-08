@@ -1,0 +1,61 @@
+{
+  "actual_result_present": false,
+  "intent": {
+    "adoption": "NO_ADOPTION",
+    "all_source_clock_lease_deadline_limits_unchanged": true,
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--test",
+      "research_fresh_readout_entry",
+      "-E",
+      "test(=normal_entry_runs_fresh_native_bce_artifact_cold_and_next_task_shadow)",
+      "--run-ignored",
+      "only",
+      "--test-threads",
+      "1",
+      "--retries",
+      "0",
+      "--success-output",
+      "immediate"
+    ],
+    "automatic_retries": 0,
+    "config_sha256": "fcbf131590e7abb63ad363b1feff4a59181e6d7056372b52bf6ed867ff3626f9",
+    "execution_directory": "/home/qian-qi/hepta-cell-normal-fresh-readout-ca1a-20261208-v1-execution",
+    "frozen_files": 10799,
+    "frozen_source_manifest_sha256": "56d5a6b17069b2c2dd111842ceb8acda59917e6b9b54fe9f15c8147bd94652ae",
+    "independent_science_n": 0,
+    "maximum_new_program_executions": 2,
+    "maximum_new_qwen_forwards": 4,
+    "planned_gradient_steps": 4,
+    "previous_full_package_result": "453_PASS_1_LEGACY_SHADOW_TIMEOUT_ORIGINAL_FAILED_UNCHANGED",
+    "previous_launch_wrapper": {
+      "error": "KeyError authority_lifetime_ms; before output or subprocess creation",
+      "forward_program_fit_calls": 0,
+      "job": "1a255e3b76e-e37d-1c7d5",
+      "state": "FAILED"
+    },
+    "schema": "hepta.actual-normal-fresh-readout-launch.v1",
+    "source_commit": "1439aaae42f135aeef9a34d19cad0c0dffe1866f"
+  },
+  "logs": {
+    "TEST.stderr": {
+      "bytes": 112978,
+      "sha256": "176eb64694a7b0a0a94b9c3384603d788a6c264e9259d561e6425c402f9c8319"
+    },
+    "TEST.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "original_bytes": 1865337,
+  "original_files": 119,
+  "postfix_complete": false,
+  "result": "FAILED_OR_PARTIAL_ORIGINALS_RETAINED",
+  "returncode": 100,
+  "source_unchanged": true,
+  "tests_after_fix_or_fmt": 0,
+  "wall_ns": 75315623661
+}

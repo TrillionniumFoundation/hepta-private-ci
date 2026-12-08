@@ -1,0 +1,696 @@
+{
+  "schema": "hepta.TRAIN-step-evidence.v1",
+  "record": {
+    "seed": 930827,
+    "model": "860201__hcsn",
+    "status": "OBSERVED_CONDITIONAL_BOUND_COMPONENTS",
+    "operations": [
+      {
+        "name": "Qa_Ra",
+        "kind": "matmul",
+        "left": [
+          994,
+          26
+        ],
+        "right": [
+          26,
+          26
+        ],
+        "scalar_multiplies": 671944,
+        "saved_residual_operand": false,
+        "seconds": 7.544097024947405e-05
+      },
+      {
+        "name": "QR_residual",
+        "kind": "subtract",
+        "positions": 25844,
+        "seconds": 1.664203591644764e-05
+      },
+      {
+        "name": "QaT_Qa",
+        "kind": "matmul",
+        "left": [
+          26,
+          994
+        ],
+        "right": [
+          994,
+          26
+        ],
+        "scalar_multiplies": 671944,
+        "saved_residual_operand": false,
+        "seconds": 4.655699012801051e-05
+      },
+      {
+        "name": "Qa_gram_defect",
+        "kind": "subtract",
+        "positions": 676,
+        "seconds": 2.1539744921028614e-06
+      },
+      {
+        "name": "QperpT_Qperp",
+        "kind": "matmul",
+        "left": [
+          25,
+          28
+        ],
+        "right": [
+          28,
+          25
+        ],
+        "scalar_multiplies": 17500,
+        "saved_residual_operand": false,
+        "seconds": 4.458008334040642e-06
+      },
+      {
+        "name": "chart_gram_defect",
+        "kind": "subtract",
+        "positions": 625,
+        "seconds": 5.910405889153481e-07
+      },
+      {
+        "name": "QaT_r",
+        "kind": "matmul",
+        "left": [
+          26,
+          994
+        ],
+        "right": [
+          994,
+          4
+        ],
+        "scalar_multiplies": 103376,
+        "saved_residual_operand": true,
+        "seconds": 1.035997411236167e-05
+      },
+      {
+        "name": "fixed_T",
+        "kind": "kron",
+        "left": [
+          28,
+          25
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 6300,
+        "seconds": 8.355599129572511e-05
+      },
+      {
+        "name": "fixed_R",
+        "kind": "kron",
+        "left": [
+          26,
+          26
+        ],
+        "right": [
+          4,
+          4
+        ],
+        "scalar_multiplies": 10816,
+        "seconds": 3.5536999348551035e-05
+      },
+      {
+        "name": "F_T",
+        "kind": "matmul",
+        "left": [
+          3976,
+          84
+        ],
+        "right": [
+          84,
+          75
+        ],
+        "scalar_multiplies": 25048800,
+        "saved_residual_operand": false,
+        "seconds": 0.0012589760008268058
+      },
+      {
+        "name": "Tt_M",
+        "kind": "matmul",
+        "left": [
+          75,
+          84
+        ],
+        "right": [
+          84,
+          104
+        ],
+        "scalar_multiplies": 655200,
+        "saved_residual_operand": true,
+        "seconds": 2.409500302746892e-05
+      },
+      {
+        "name": "Tt_D",
+        "kind": "matmul",
+        "left": [
+          75,
+          84
+        ],
+        "right": [
+          84,
+          104
+        ],
+        "scalar_multiplies": 655200,
+        "saved_residual_operand": true,
+        "seconds": 1.5970028471201658e-05
+      },
+      {
+        "name": "CF_T",
+        "kind": "matmul",
+        "left": [
+          104,
+          84
+        ],
+        "right": [
+          84,
+          75
+        ],
+        "scalar_multiplies": 655200,
+        "saved_residual_operand": false,
+        "seconds": 1.7232028767466545e-05
+      },
+      {
+        "name": "QaT_Fh_reshaped",
+        "kind": "matmul",
+        "left": [
+          26,
+          994
+        ],
+        "right": [
+          994,
+          300
+        ],
+        "scalar_multiplies": 7753200,
+        "saved_residual_operand": false,
+        "seconds": 0.00030401896219700575
+      },
+      {
+        "name": "CF_horizontal_association_defect",
+        "kind": "subtract",
+        "positions": 7800,
+        "seconds": 6.482994649559259e-06
+      },
+      {
+        "name": "Dh_R",
+        "kind": "matmul",
+        "left": [
+          75,
+          104
+        ],
+        "right": [
+          104,
+          104
+        ],
+        "scalar_multiplies": 811200,
+        "saved_residual_operand": true,
+        "seconds": 2.272299025207758e-05
+      },
+      {
+        "name": "triangular_residual",
+        "kind": "subtract",
+        "positions": 7800,
+        "seconds": 3.196008037775755e-06
+      },
+      {
+        "name": "QR_residual",
+        "kind": "euclidean_or_frobenius_norm",
+        "positions": 25844,
+        "seconds": 3.248103894293308e-05
+      },
+      {
+        "name": "Qa_gram_defect",
+        "kind": "euclidean_or_frobenius_norm",
+        "positions": 676,
+        "seconds": 2.895016223192215e-06
+      },
+      {
+        "name": "chart_gram_defect",
+        "kind": "euclidean_or_frobenius_norm",
+        "positions": 625,
+        "seconds": 1.934007741510868e-06
+      },
+      {
+        "name": "Qt_r",
+        "kind": "euclidean_or_frobenius_norm",
+        "positions": 104,
+        "seconds": 1.4530378393828869e-06
+      },
+      {
+        "name": "saved_residual",
+        "kind": "euclidean_or_frobenius_norm",
+        "positions": 3976,
+        "seconds": 3.1660310924053192e-06
+      },
+      {
+        "name": "Fh",
+        "kind": "euclidean_or_frobenius_norm",
+        "positions": 298200,
+        "seconds": 4.598603118211031e-05
+      },
+      {
+        "name": "Mh",
+        "kind": "euclidean_or_frobenius_norm",
+        "positions": 7800,
+        "seconds": 2.5050248950719833e-06
+      },
+      {
+        "name": "Ch",
+        "kind": "euclidean_or_frobenius_norm",
+        "positions": 7800,
+        "seconds": 3.5460107028484344e-06
+      },
+      {
+        "name": "Dh",
+        "kind": "euclidean_or_frobenius_norm",
+        "positions": 7800,
+        "seconds": 2.2239983081817627e-06
+      },
+      {
+        "name": "Sh",
+        "kind": "euclidean_or_frobenius_norm",
+        "positions": 7800,
+        "seconds": 2.6949564926326275e-06
+      },
+      {
+        "name": "CF_defect",
+        "kind": "euclidean_or_frobenius_norm",
+        "positions": 7800,
+        "seconds": 6.3219922594726086e-06
+      },
+      {
+        "name": "old_Hh",
+        "kind": "euclidean_or_frobenius_norm",
+        "positions": 5625,
+        "seconds": 3.375986125320196e-06
+      },
+      {
+        "name": "old_horizontal_gradient",
+        "kind": "euclidean_or_frobenius_norm",
+        "positions": 75,
+        "seconds": 1.8640421330928802e-06
+      },
+      {
+        "name": "conditional_only",
+        "kind": "three_sign_masks",
+        "values": 75,
+        "threshold": 9.534423699095337e-08,
+        "seconds": 4.3391017243266106e-05
+      }
+    ],
+    "primitives": {
+      "e_QR": 4.6057862129831644e-15,
+      "eta_Q": 2.9941338129554367e-15,
+      "eta_T": 7.169926666247649e-16,
+      "z_norm": 1.7239915304573008e-15,
+      "r_norm": 0.034201510028354226,
+      "Fh_norm": 5.467799467717611,
+      "Mh_norm": 0.01365752592787019,
+      "Ch_norm": 5.37719698674049,
+      "Dh_norm": 0.2289944674193903,
+      "triangular_residual_norm": 7.852712275091228e-18,
+      "CF_association_defect_norm": 3.110989044363509e-15,
+      "old_Hh_norm": 1.0584400200783546,
+      "old_horizontal_gradient_norm": 0.0016153809428945494,
+      "s_min_saved": 0.002537469222106266,
+      "s_max_saved": 5.186664138436745,
+      "L_squared_saved": 1860.9498774610543
+    },
+    "conditional_rho0_estimates": {
+      "rho_assumed_for_component_only": 0.0,
+      "q_minus": 0.9999999999999984,
+      "s_b_lower_estimate": 0.0025374692221062623,
+      "s_g_lower_estimate": 0.0025374692221016566,
+      "T_norm_upper_estimate": 1.0000000000000002,
+      "L_h_upper_estimate": 43.138728278207914,
+      "zeta": 1.7239915304573036e-15,
+      "eps_u": 2.5144541636807138e-11,
+      "eps_r": 6.380350050725173e-14,
+      "eps_Fh": 1.0847035493503084e-09,
+      "eps_Mh": 2.752401871580833e-12,
+      "beta": 1.4306460648373982e-09,
+      "delta_plus": 1.4318260333614973e-09,
+      "delta_K": 1.1280815046991807e-06,
+      "delta_Gram": 1.815110178624522e-12,
+      "D_solve_error_estimate": 3.0947024723212054e-15,
+      "eps_H_elimination": 9.415349145690932e-08,
+      "eps_H_QR": 9.570653653472566e-10,
+      "eps_H_solve": 6.93979782139784e-14,
+      "three_component_sum": 9.511062622023479e-08,
+      "old_eps_H": 6.639935223745427,
+      "new_sum_over_old_eps_H": 1.4324029228493766e-08
+    },
+    "raw_true_min": -0.001461782324029927,
+    "raw_true_max": 0.894821324168552,
+    "original_tau_round": 2.3361077071856963e-10,
+    "original_sensitivity_scale": 6.6399352239790375,
+    "original_raw_sign_counts": {
+      "negative": 5,
+      "unresolved": 0,
+      "positive": 70
+    },
+    "original_sensitivity_sign_counts_UNCHANGED": {
+      "negative": 0,
+      "unresolved": 75,
+      "positive": 0
+    },
+    "conditional_component_plus_old_round_scale": 9.534423699095337e-08,
+    "conditional_component_sign_counts_NOT_CERTIFIED": {
+      "negative": 5,
+      "unresolved": 0,
+      "positive": 70
+    },
+    "original_checks_UNCHANGED": {
+      "same_original_coefficients": {
+        "linf": 0.0,
+        "observed": 0.0,
+        "bound": 3.658298978855326e-10
+      },
+      "same_original_penalty": {
+        "linf": 0.0,
+        "observed": 0.0,
+        "bound": 2.6299692485184944e-10
+      },
+      "original_B_orthogonality": {
+        "linf": 3.3306690738754696e-16,
+        "observed": 3.3306690738754696e-16,
+        "bound": 4e-12
+      },
+      "same_original_GB": {
+        "linf": 5.664956351236761e-18,
+        "observed": 5.664956351236761e-18,
+        "bound": 2.0013837848073126e-10
+      },
+      "same_original_Gu": {
+        "linf": 6.8152270936081005e-18,
+        "observed": 6.8152270936081005e-18,
+        "bound": 2.00000000000001e-10
+      },
+      "QR_reconstruction": {
+        "linf": 1.5890067039947553e-15,
+        "observed": 6.81525176351373e-16,
+        "bound": 2e-11
+      },
+      "Qa_orthogonality": {
+        "linf": 9.992007221626409e-16,
+        "observed": 9.992007221626409e-16,
+        "bound": 4e-12
+      },
+      "original_A_spectrum": {
+        "linf": 4.440892098500626e-15,
+        "observed": 4.440892098500626e-15,
+        "bound": 1.23733282768735e-09
+      },
+      "diagnostic_system_backward": {
+        "observed": 2.3506108595927325e-18,
+        "bound": 2e-12
+      },
+      "true_Schur_identity": {
+        "linf": 4.120835617182905e-15,
+        "observed": 2.8205844596776996e-14,
+        "bound": 2e-09
+      },
+      "reduced_GN_identity": {
+        "linf": 1.1102230246251565e-16,
+        "observed": 3.364953330232818e-16,
+        "bound": 2e-09
+      },
+      "perpendicular": {
+        "linf": 1.1647318522359167e-16,
+        "observed": 1.1647318522359167e-16,
+        "bound": 4e-12
+      },
+      "perpendicular_orthogonality": {
+        "linf": 3.3306690738754696e-16,
+        "observed": 3.3306690738754696e-16,
+        "bound": 4e-12
+      },
+      "jointGN_symmetry": {
+        "linf": 2.7755575615628914e-17,
+        "observed": 1.252930764934033e-16,
+        "bound": 2e-09
+      },
+      "reducedGN_symmetry": {
+        "linf": 4.163336342344337e-17,
+        "observed": 1.4907803839275609e-16,
+        "bound": 2e-09
+      },
+      "true_symmetry": {
+        "linf": 5.551115123125783e-17,
+        "observed": 1.5073095474931715e-16,
+        "bound": 2e-09
+      },
+      "jointGN_eigen_reconstruction": {
+        "linf": 3.885780586188048e-16,
+        "observed": 1.9069591658514463e-15,
+        "bound": 2e-11
+      },
+      "jointGN_eigenvectors": {
+        "linf": 2.220446049250313e-15,
+        "observed": 2.220446049250313e-15,
+        "bound": 4e-12
+      },
+      "reducedGN_eigen_reconstruction": {
+        "linf": 4.440892098500626e-16,
+        "observed": 1.7513503156378395e-15,
+        "bound": 2e-11
+      },
+      "reducedGN_eigenvectors": {
+        "linf": 3.3306690738754696e-15,
+        "observed": 3.3306690738754696e-15,
+        "bound": 4e-12
+      },
+      "true_eigen_reconstruction": {
+        "linf": 2.9576369459231355e-16,
+        "observed": 1.6818796139491378e-15,
+        "bound": 2e-11
+      },
+      "true_eigenvectors": {
+        "linf": 2.9976021664879227e-15,
+        "observed": 2.9976021664879227e-15,
+        "bound": 4e-12
+      }
+    },
+    "uncertified_components": [
+      "residual_assembly_rho",
+      "FP64_bound_and_spectrum_evaluation",
+      "matrix_and_eigen_assembly",
+      "CF_and_chart_association_rounding"
+    ],
+    "interval_certified": false,
+    "new_fits": 0,
+    "corrected_u_formed": false,
+    "old_UNRESOLVED_rewritten": false,
+    "seconds": 0.002728055987972766,
+    "cost_before_checkpoint": {
+      "source_sha_bytes": 0,
+      "source_sha_files": 0,
+      "source_sha_seconds": 0.0,
+      "input_sha_bytes": 0,
+      "input_sha_checks": 0,
+      "input_sha_seconds": 0.0,
+      "decoded_arrays": 0,
+      "decoded_bytes": 0,
+      "decode_seconds": 0.0,
+      "decoded_saved_residual_positions": 0,
+      "decoded_explicit_residual_derived_positions": 0,
+      "array_validation_positions": 0,
+      "matrix_calls": 10,
+      "matrix_scalar_multiplies": 37043564,
+      "residual_matrix_scalar_multiplies": 2224976,
+      "kronecker_calls": 2,
+      "kronecker_scalar_multiplies": 17116,
+      "norm_calls": 13,
+      "norm_scalar_positions": 374125,
+      "elementwise_positions": 43045,
+      "reduction_positions": 225,
+      "scalar_formula_blocks": 1,
+      "scalar_formula_seconds": 2.2451975382864475e-05,
+      "retained_array_bytes": 3394480,
+      "retained_array_seconds": 0.000523652764968574,
+      "journal_bytes_written": 548,
+      "journal_files_written": 1,
+      "journal_write_seconds": 0.008595857012551278,
+      "journal_encode_seconds": 0.0,
+      "journal_raw_array_bytes": 0,
+      "journal_readback_bytes": 0,
+      "journal_readback_files": 0,
+      "journal_readback_seconds": 0.0,
+      "journal_completed_checkpoints": 0
+    },
+    "seconds_before_checkpoint": 0.012332401005551219
+  },
+  "array_index": [
+    {
+      "key": "Qa_Ra",
+      "shape": [
+        994,
+        26
+      ],
+      "dtype": "float64",
+      "bytes": 206752,
+      "raw_sha256": "144531100fc8ed34323df09ff3b10a2f4b88b9795ac05cf12029702d0490a30b"
+    },
+    {
+      "key": "QR_residual",
+      "shape": [
+        994,
+        26
+      ],
+      "dtype": "float64",
+      "bytes": 206752,
+      "raw_sha256": "34a3dbce77c3593dd987dfe7bffb94e0f9f41e63a64ddc7b2e75f0df04087164"
+    },
+    {
+      "key": "QaT_Qa",
+      "shape": [
+        26,
+        26
+      ],
+      "dtype": "float64",
+      "bytes": 5408,
+      "raw_sha256": "07357a84658933cb617b6539c9441f0481d38a84b218f1ecca1a4c6e331f598d"
+    },
+    {
+      "key": "Qa_gram_defect",
+      "shape": [
+        26,
+        26
+      ],
+      "dtype": "float64",
+      "bytes": 5408,
+      "raw_sha256": "aaeb53f3c990074d29a127c50ff79fdecd61a7fd4cc660e97d98e78a9e4f47bb"
+    },
+    {
+      "key": "QperpT_Qperp",
+      "shape": [
+        25,
+        25
+      ],
+      "dtype": "float64",
+      "bytes": 5000,
+      "raw_sha256": "13b39646750c8d4365fbc449ce624c68c92e3a08b69fca7ecaff849607989613"
+    },
+    {
+      "key": "chart_gram_defect",
+      "shape": [
+        25,
+        25
+      ],
+      "dtype": "float64",
+      "bytes": 5000,
+      "raw_sha256": "914a78c77e552ae85cedc19a4b14f42d78e971d04414dcd32b988e1adff2f22e"
+    },
+    {
+      "key": "QaT_r",
+      "shape": [
+        26,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 832,
+      "raw_sha256": "1afc3fdc31242beca3e93936d0fd93f468186506472b414658ccbdb8702b7a61"
+    },
+    {
+      "key": "fixed_T",
+      "shape": [
+        84,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 50400,
+      "raw_sha256": "02ceb77648fc3aa60aa2ca3b493173f1c0f23ea092398536ecd04d6de258832b"
+    },
+    {
+      "key": "fixed_R",
+      "shape": [
+        104,
+        104
+      ],
+      "dtype": "float64",
+      "bytes": 86528,
+      "raw_sha256": "8820ece9f510a1bae9aca4f0106949b763484b18dd90c655d12b3dfd9154976e"
+    },
+    {
+      "key": "F_T",
+      "shape": [
+        3976,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 2385600,
+      "raw_sha256": "5ce70efa2879ecbafc752cd0611a3ecd88bb5438c6702544f35368b698452f00"
+    },
+    {
+      "key": "Tt_M",
+      "shape": [
+        75,
+        104
+      ],
+      "dtype": "float64",
+      "bytes": 62400,
+      "raw_sha256": "fb74d903e444b4b8895d2739b8f481cc87eeb047de81f335fcfdb9f102240291"
+    },
+    {
+      "key": "Tt_D",
+      "shape": [
+        75,
+        104
+      ],
+      "dtype": "float64",
+      "bytes": 62400,
+      "raw_sha256": "29497a2dffd6301af9b6580cad0661f378bbd65f31de10f10ab760a8820cc6ad"
+    },
+    {
+      "key": "CF_T",
+      "shape": [
+        104,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 62400,
+      "raw_sha256": "dc4a89a56aa51f6df060d7b9576c3c615dc58cb1f1729277a955bd39dfc1c678"
+    },
+    {
+      "key": "QaT_Fh_reshaped",
+      "shape": [
+        26,
+        300
+      ],
+      "dtype": "float64",
+      "bytes": 62400,
+      "raw_sha256": "e6e3f12c63c405c8d3579cd169f26cbba2156ebd21b61e2b95e70083ef62d7bb"
+    },
+    {
+      "key": "CF_horizontal_association_defect",
+      "shape": [
+        104,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 62400,
+      "raw_sha256": "29df5d3eb3a6b2c07eb27a790ff314bdcc9772d1b09e615bfb17582c70a9637c"
+    },
+    {
+      "key": "Dh_R",
+      "shape": [
+        75,
+        104
+      ],
+      "dtype": "float64",
+      "bytes": 62400,
+      "raw_sha256": "591aaf77db7fbad1bec556465ef5acb7fda14c3305da2a01a4f465b38b0b3053"
+    },
+    {
+      "key": "triangular_residual",
+      "shape": [
+        75,
+        104
+      ],
+      "dtype": "float64",
+      "bytes": 62400,
+      "raw_sha256": "b97c2a0aacbcf364519b71327d415e5c40aaa1149590a3c9a85f8d99564c5603"
+    }
+  ]
+}

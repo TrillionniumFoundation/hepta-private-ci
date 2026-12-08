@@ -19,6 +19,14 @@ use crate::verify_independent_roles;
 const MAX_SIGNERS: usize = 64;
 const MAX_PAYLOAD_BYTES: usize = 1_048_576;
 
+#[path = "recorded_observer.rs"]
+mod recorded_observer;
+pub use recorded_observer::VerifiedRecordedObserverV1;
+#[path = "recorded_dataset_evidence.rs"]
+mod recorded_dataset_evidence;
+pub use recorded_dataset_evidence::VerifiedRecordedDatasetFreezeV1;
+pub use recorded_dataset_evidence::RecordedDatasetCurrentCutV1;
+
 /// An immutable root-authenticated distribution's continuing authority window.
 /// Bare host trust has no distribution window; production activation attaches
 /// one only after validating the complete root-signed distribution.
@@ -170,6 +178,16 @@ impl VerifiedLearningEvidenceV1 {
         verifier: &LearningEvidenceVerifierV1,
         now: u64,
     ) -> Result<(), SignedEvidenceError> {
+        self.revalidate_owner_context(verifier, now)?;
+        if now < self.issued_at || now > self.expires_at {
+            return Err(SignedEvidenceError::ValidityWindow);
+        }
+        Ok(())
+    }
+
+    // Shared current owner/root/role/revocation check. Only the distinct
+    // recorded fact types can omit a past attestation's use window.
+    fn revalidate_owner_context(&self, verifier: &LearningEvidenceVerifierV1, now: u64) -> Result<(), SignedEvidenceError> {
         if let Some(window) = self.activation_window {
             window.require_current(now)?;
         }
@@ -195,9 +213,7 @@ impl VerifiedLearningEvidenceV1 {
         if signer.revoked_at.is_some_and(|at| now >= at) {
             return Err(SignedEvidenceError::Revoked);
         }
-        if now < self.issued_at
-            || now > self.expires_at
-            || self.issued_at < signer.principal.authenticated_at
+        if self.issued_at < signer.principal.authenticated_at
             || self.expires_at > signer.principal.expires_at
         {
             return Err(SignedEvidenceError::ValidityWindow);

@@ -7,13 +7,7 @@ use codex_hepta_contracts::authority_lease::AuthorityLease;
 use codex_hepta_contracts::authority_lease::AuthorityLeaseRegistry;
 use serde_json::Value;
 
-pub(crate) struct ImportedCountAttemptV1 {
-    pub(crate) transaction_id: StableId,
-    pub(crate) model_lease_id: String,
-    pub(crate) directory: PathBuf,
-    pub(crate) lease_lifetime_ms: u64,
-    pub(crate) replay_budget: SharedReplayConsumerBudgetV1,
-}
+pub(crate) use crate::learning_model_dispatch::LearningModelAttemptV1 as ImportedCountAttemptV1;
 pub(crate) struct CapturedImportedCountAttemptV1 {
     pub(crate) process: ImportResult<CapturedEventMemoryUpdateV1>,
     pub(crate) model_postcheck: ImportResult<()>,

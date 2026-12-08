@@ -2,6 +2,9 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
+#[path = "self_evolution_selection_millis_tests.rs"]
+mod selection;
+
 fn millisecond_fixture() -> Fixture {
     let mut f = Fixture::new();
     f.timing.frozen_unix_micros *= 1000;

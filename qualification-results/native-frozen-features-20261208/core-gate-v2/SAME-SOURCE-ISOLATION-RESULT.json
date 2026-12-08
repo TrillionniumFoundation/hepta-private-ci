@@ -1,0 +1,55 @@
+{
+  "intent": {
+    "schema": "hepta.actual-failed-tests-single-thread-isolation.v1",
+    "original_job": "1a255a46af1-e37d-1c40a",
+    "source_commit": "6e354add7d8bcef1f43cdd71ecf84318857cf6f4",
+    "source_files": 10769,
+    "source_snapshot_sha256": "f3421ca9faf0920bd7063ee5a661cc722ad27462860f5eda4a1326489abfaf6d",
+    "tests": [
+      "cognitive_current_cut_host::tests::policy_source_tests::artifact_tests::real_head_expiry_during_current_read_refuses_reader_and_same_owner_modes",
+      "authbus_dispatch::tests::objective_input_tests::predecision::cell_learning::cell_learning_observation_retains_actual_input_and_refuses_rebinding_without_eviction",
+      "observed_goal_error::shadow_tests::original_owner_shadow_requires_exact_lineage_selector_activation_and_current_sources"
+    ],
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "-E",
+      "test(=cognitive_current_cut_host::tests::policy_source_tests::artifact_tests::real_head_expiry_during_current_read_refuses_reader_and_same_owner_modes) | test(=authbus_dispatch::tests::objective_input_tests::predecision::cell_learning::cell_learning_observation_retains_actual_input_and_refuses_rebinding_without_eviction) | test(=observed_goal_error::shadow_tests::original_owner_shadow_requires_exact_lineage_selector_activation_and_current_sources)",
+      "--test-threads",
+      "1",
+      "--retries",
+      "0",
+      "--success-output",
+      "immediate"
+    ],
+    "changed_source": false,
+    "changed_real_clock_or_runtime_deadline": false,
+    "automatic_retries": 0,
+    "new_scientific_cohorts": 0,
+    "adoption": "NO_ADOPTION"
+  },
+  "returncode": 0,
+  "wall_ns": 85355822803,
+  "all_sources_unchanged": true,
+  "passed": {
+    "cognitive_current_cut_host::tests::policy_source_tests::artifact_tests::real_head_expiry_during_current_read_refuses_reader_and_same_owner_modes": true,
+    "authbus_dispatch::tests::objective_input_tests::predecision::cell_learning::cell_learning_observation_retains_actual_input_and_refuses_rebinding_without_eviction": true,
+    "observed_goal_error::shadow_tests::original_owner_shadow_requires_exact_lineage_selector_activation_and_current_sources": true
+  },
+  "summary": [
+    "Summary [  79.370s] 3 tests run: 3 passed (1 slow), 454 skipped"
+  ],
+  "tests_after_fix_or_fmt": 0,
+  "logs": {
+    "TEST.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "TEST.stderr": {
+      "bytes": 106049,
+      "sha256": "cb04a83226a3b5c3a008e5ede64242a325410d26d4a76204eea5305177deb9ab"
+    }
+  }
+}

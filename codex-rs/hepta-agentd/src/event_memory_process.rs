@@ -4,6 +4,7 @@ use crate::EventMemoryProcessConfigV1;
 use crate::cell_semantic_process::private_new;
 use crate::cell_semantic_process::write_new;
 use crate::cell_semantic_wire::SemanticPredictionResultV1 as Result;
+use crate::learning_process_profile::LearningProcessProfileV1;
 use codex_hepta_types::Digest32;
 use rustix::fs::OFlags;
 use rustix::fs::fcntl_getfl;
@@ -50,6 +51,7 @@ pub(crate) struct CapturedEventMemoryUpdateV1 {
 
 pub(crate) struct PreparedEventMemoryWorkerV1<'a> {
     config: &'a EventMemoryProcessConfigV1,
+    profile: LearningProcessProfileV1,
     directory: PathBuf,
     child: Option<Child>,
     stdin: Option<ChildStdin>,
@@ -65,14 +67,18 @@ impl<'a> PreparedEventMemoryWorkerV1<'a> {
         config: &'a EventMemoryProcessConfigV1,
         directory: &Path,
     ) -> Result<Self> {
+        Self::prepare_profile(config, directory, LearningProcessProfileV1::EventCounts)
+    }
+
+    pub(crate) fn prepare_profile(config: &'a EventMemoryProcessConfigV1, directory: &Path, profile: LearningProcessProfileV1) -> Result<Self> {
         let preparing = Instant::now();
-        config.stage_new(directory)?;
+        config.stage_new_profile(directory, profile)?;
         let preparation = serde_json::to_vec(&serde_json::json!({
-            "schema":"hepta.event-memory-process-preparation.v1",
+            "schema":profile.schemas()[0],
             "source_sha256":Digest32::of_bytes(&config.manifest_bytes()?).to_string(),
             "runtime_sha256":config.runtime_sha256.to_string(),
             "python_sha256":config.python_sha256.to_string(),
-            "bootstrap_sha256":Digest32::of_bytes(BOOTSTRAP.as_bytes()).to_string(),
+            "bootstrap_sha256":Digest32::of_bytes(profile.bootstrap().as_bytes()).to_string(),
             "maximum_elapsed_nanos":config.maximum_elapsed.as_nanos(),
             "private_source_staging_nanos":preparing.elapsed().as_nanos(),
             "input_authority":"no input received; no native authority",
@@ -81,8 +87,10 @@ impl<'a> PreparedEventMemoryWorkerV1<'a> {
         let stdout = private_new(&directory.join("stdout.json"))?;
         let stderr = private_new(&directory.join("stderr.log"))?;
         let started = Instant::now();
-        let child = Command::new(&config.python)
-            .args(["-I", "-B", "-c", BOOTSTRAP])
+        let mut command = Command::new(&config.python);
+        command.args(["-I", "-B"]);
+        if profile == LearningProcessProfileV1::ToolState { command.arg("-S"); }
+        let child = command.args(["-c", profile.bootstrap()])
             .arg(directory.join("package"))
             .arg(config.maximum_elapsed.as_nanos().to_string())
             .current_dir(directory)
@@ -96,6 +104,7 @@ impl<'a> PreparedEventMemoryWorkerV1<'a> {
             .spawn()?;
         let mut worker = Self {
             config,
+            profile,
             directory: directory.to_path_buf(),
             child: Some(child),
             stdin: None,
@@ -130,7 +139,7 @@ impl Drop for PreparedEventMemoryWorkerV1<'_> {
             self.stdin.take();
             let waited = child.wait();
             // This receipt does not pretend that an interrupted submitted update did no work.
-            let record = serde_json::json!({"schema":"hepta.event-memory-process-abandoned.v1",
+            let record = serde_json::json!({"schema":self.profile.schemas()[2],
                 "pid":child.id(),"kill":kill,"wait":waited.map(|s|s.to_string()).map_err(|e|e.to_string()),
                 "outcome":"UNKNOWN; no automatic replay"});
             if let Ok(bytes) = serde_json::to_vec(&record) {

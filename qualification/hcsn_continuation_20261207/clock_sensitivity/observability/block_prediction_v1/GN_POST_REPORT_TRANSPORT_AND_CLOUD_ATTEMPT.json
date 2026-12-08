@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.GN-post-report-transport-and-cloud-observation.v1",
+  "bundle": {
+    "path": "/tmp/hepta-dynamics-20261208-transport/gn-bcd-complete-20261208-v1.bundle",
+    "bytes": 1551226,
+    "sha256": "865dec881eafe985b74c5a7b95125fd7cad9948011e4044b45541070d3bb6e67",
+    "head_commit": "136fae19991284f6eed5238cc82a5652c871e1c4",
+    "prerequisite": "cac92e1c7db727f80934fe5a2bda2404bbc24b49",
+    "local_git_bundle_verify": "PASS",
+    "destination": "/home/qian-qi/.local/state/hepta-cell-research/git-recovery-ca1a-20261208-v2/gn-bcd-complete-20261208-v1.bundle",
+    "upload_id": "ca1a-gn-bcd-complete-136fae1-v1",
+    "first_chunk": {
+      "offset": 0,
+      "decoded_bytes": 1048560,
+      "expected_version": "absent",
+      "result": "MCP request timed out",
+      "remote_staging_effect": "UNKNOWN"
+    },
+    "second_chunk_sent": false,
+    "commit_requested": false,
+    "destination_file_info": "No response observed; read-only wait terminated without any mutation",
+    "automatic_retry": false
+  },
+  "cloud": {
+    "source_commit": "99ccba30b77c95a7308a196e0b352e0c714e394b",
+    "source_sha256": "b629671416342445befbb14ac1d5dad27fd4a84e01779cbbe9a7ac84c4461fa6",
+    "original_start_request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3",
+      "args": [
+        "-I",
+        "-B",
+        "-u",
+        "-c",
+        "\"\"\"One observation of the original cloud identities; never allocate or submit.\"\"\"\nfrom concurrent.futures import ThreadPoolExecutor\nfrom datetime import datetime, timezone\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport re\nimport subprocess\nimport time\n\n\nROOT = Path(\"/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/resource_status_after_gn_20261208_v1\")\nCOMMANDS = {\n    \"colab\": [\"/home/qian-qi/.local/bin/hepta-colab-account\", \"qiqian\", \"manage\", \"reconcile\", \"--key\",\n        \"hc-de67954247bdbee4daabba76bb5bb61c7d57fd5b\"],\n    \"kaggle\": [\"/home/qian-qi/.local/bin/hepta-kaggle-account\", \"qiqian\", \"batch\", \"--http-timeout\", \"30\", \"resume\", \"--request-id\",\n        \"hc-142fb3fa5a56eb613c2d59e03fde83359a64ee1a\"],\n}\nPUBLIC_KEYS = {\"ok\", \"state\", \"phase\", \"code\", \"error_code\", \"http_status\", \"api_error_code\", \"api_error_status\",\n    \"denied_permission\", \"rpc_action\", \"runtime_submit_attempts\", \"kernel_submit_attempts\", \"owned_runtime\",\n    \"owned_kernel\", \"remote_effect_unknown\", \"reservation_released\", \"allocation_confirmed\"}\n\n\ndef write(path, raw):\n    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)\n    with os.fdopen(fd, \"wb\") as out:\n        out.write(raw); out.flush(); os.fsync(out.fileno())\n    return {\"path\": str(path), \"bytes\": len(raw), \"sha256\": hashlib.sha256(raw).hexdigest()}\n\n\ndef public_fields(value, found):\n    if isinstance(value, dict):\n        for key, item in value.items():\n            if key in PUBLIC_KEYS and (item is None or isinstance(item, (bool, int, float)) or\n                    isinstance(item, str) and len(item) < 160 and re.fullmatch(r\"[A-Za-z0-9_./:-]+\", item)):\n                if {\"field\": key, \"value\": item} not in found:\n                    found.append({\"field\": key, \"value\": item})\n            public_fields(item, found)\n    elif isinstance(value, list):\n        for item in value:\n            public_fields(item, found)\n\n\ndef observe(provider):\n    began = time.perf_counter()\n    command = COMMANDS[provider]\n    timed_out = False\n    try:\n        done = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True, timeout=55, check=False)\n        stdout, stderr, code = done.stdout, done.stderr, done.returncode\n    except subprocess.TimeoutExpired as error:\n        timed_out = True\n        stdout, stderr, code = error.stdout or b\"\", error.stderr or b\"\", None\n    stdout_pin = write(ROOT / (provider + \".stdout.private\"), stdout)\n    stderr_pin = write(ROOT / (provider + \".stderr.private\"), stderr)\n    fields, parsed = [], False\n    try:\n        public_fields(json.loads(stdout), fields); parsed = True\n    except (ValueError, TypeError):\n        pass\n    return {\"provider\": provider, \"original_identity\": command[-1], \"command\": command,\n        \"returncode\": code, \"CLI_timeout\": timed_out, \"stdout_is_JSON\": parsed,\n        \"public_status_fields\": fields, \"private_original_stdout\": stdout_pin, \"private_original_stderr\": stderr_pin,\n        \"seconds\": time.perf_counter() - began, \"observed_UTC\": datetime.now(timezone.utc).isoformat(),\n        \"new_allocation_or_kernel_submission_requested\": False, \"account_rotation\": False,\n        \"release_requested\": False, \"automatic_retry\": False,\n        \"this_read_cannot_reclassify_historical_unknown_cost_as_zero\": True}\n\n\ndef main():\n    began = time.perf_counter()\n    ROOT.mkdir(mode=0o700, exist_ok=False)\n    write(ROOT / \"INTENT.json\", (json.dumps({\"commands\": COMMANDS, \"original_identities_only\": True,\n        \"authorization\": \"root requested one current original-key read; no create, resend, release or account rotation\"}, indent=2) + \"\\n\").encode())\n    with ThreadPoolExecutor(max_workers=2) as pool:\n        results = list(pool.map(observe, COMMANDS))\n    receipt = {\"schema\": \"hepta.original-cloud-status-after-GN.v1\", \"results\": results,\n        \"seconds_before_receipt\": time.perf_counter() - began, \"raw_account_information_remains_owner_private\": True}\n    pin = write(ROOT / \"PUBLIC_RECEIPT.json\", (json.dumps(receipt, indent=2) + \"\\n\").encode())\n    print(json.dumps({**receipt, \"public_receipt\": pin}))\n\n\nif __name__ == \"__main__\":\n    main()\n"
+      ],
+      "idempotency_key": "ca1a-original-cloud-read-after-gn-v1-20261208",
+      "timeout_seconds": 90,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912,
+      "nice": 10
+    },
+    "original_tool_result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+        }
+      ],
+      "isError": true
+    },
+    "post_tool_JSON_parse_error": "SyntaxError: Unexpected token 'o', \"tool call e\"... is not valid JSON",
+    "launch_or_CLI_execution": "UNOBSERVED",
+    "fresh_provider_status": "NOT_OBSERVED",
+    "automatic_retry": false,
+    "new_allocation_or_kernel_submission_requested": false,
+    "account_rotation_or_release_requested": false,
+    "old_allocation_and_historical_cost_remain_UNKNOWN": true
+  },
+  "observed_numeric_run_and_complete_archive_unchanged": true
+}

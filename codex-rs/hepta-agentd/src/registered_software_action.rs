@@ -24,7 +24,7 @@ use crate::descriptive_calibrated_request_from_bytes_v1;
 
 #[path = "registered_software_feedback.rs"]
 mod feedback;
-use feedback::RegisteredSoftwareFeedbackV1;
+pub(crate) use feedback::RegisteredSoftwareFeedbackV1;
 
 #[derive(Clone, Debug, Eq, PartialEq, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]

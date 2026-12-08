@@ -1,0 +1,41 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-u",
+      "-c",
+      "import pathlib,json,sys,os,hashlib,subprocess,time,importlib.metadata\npacket=json.load(sys.stdin)\nbase=pathlib.Path(\"/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2\")\nif os.path.lexists(base/\"observability_train_v1\"):raise RuntimeError(\"original_unknown_artifact_appeared\")\nroot=base/\"functional_K20_QR_bound_components_v1\";root.mkdir(exist_ok=False)\nsource=root/\"source\";source.mkdir()\ndef write_new(path,raw):\n with path.open(\"xb\") as target:\n  if target.write(raw)!=len(raw):raise IOError(\"short_create_only_write\")\n  target.flush();os.fsync(target.fileno())\nfor name,item in packet[\"files\"].items():\n p=source/name\n if p.parent!=source:raise ValueError(\"source_filename\")\n raw=item[\"text\"].encode()\n if hashlib.sha256(raw).hexdigest()!=item[\"sha256\"]:raise ValueError(\"source_pin\")\n write_new(p,raw)\nreceipt={\"commit\":packet[\"commit\"],\"files\":{n:{\"sha256\":x[\"sha256\"],\"bytes\":len(x[\"text\"].encode()),\"original_path\":x[\"original_path\"]} for n,x in packet[\"files\"].items()},\"python\":sys.version,\"numpy\":importlib.metadata.version(\"numpy\")}\nwrite_new(root/\"SOURCE.json\",(json.dumps(receipt,indent=2)+\"\\n\").encode())\nif sys.version_info[:3]!=(3,14,4) or receipt[\"numpy\"]!=\"2.3.5\":raise RuntimeError(\"frozen_original_python_numpy\")\nfor directory in (source,root,base):\n fd=os.open(directory,os.O_RDONLY|os.O_DIRECTORY)\n try:os.fsync(fd)\n finally:os.close(fd)\ncommand=[\"/usr/bin/python3\",\"-I\",\"-B\",str(source/\"diagnose_qr_bounds.py\"),\"--output\",str(root/\"results\"),\"--source-commit\",packet[\"commit\"]]\nbegan=time.perf_counter()\nwith (root/\"stdout\").open(\"xb\") as out,(root/\"stderr\").open(\"xb\") as err:\n child=subprocess.Popen(command,stdout=out,stderr=err)\n code=child.wait()\nrecord={\"command\":command,\"pid\":child.pid,\"exit_code\":code,\"seconds\":time.perf_counter()-began,\"original_unknown_directory_absent_after\":not os.path.lexists(base/\"observability_train_v1\")}\nwrite_new(root/\"EXECUTION.json\",(json.dumps(record,indent=2)+\"\\n\").encode())\nprint(json.dumps(record))\nprint((root/\"stdout\").read_text())\nprint((root/\"stderr\").read_text(),file=sys.stderr)\nraise SystemExit(code)\n"
+    ],
+    "created_unix_ms": 1796737276427,
+    "cwd": null,
+    "env_keys": [
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a255e31a0b-e37d-1c7ca",
+    "idempotency_key": "hepta-ca1a-k20-qr-bounds-7f6c011-20261208-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a255e31a0b-e37d-1c7ca",
+    "request_digest": "72c80aab452f1a936a5b8197be68be2c56703b0dd6a21b435dbbf0663b3cdb15",
+    "request_fingerprint": 8270872446382316179,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a255e31a0b-e37d-1c7ca"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a255e31a0b-e37d-1c7ca"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

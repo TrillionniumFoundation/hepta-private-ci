@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-u",
+    "-c",
+    "import runpy,sys;from pathlib import Path;p=Path(sys.argv[1]);sys.path.insert(0,str(p));sys.argv=[str(p/'compare_gn_bcd.py')]+sys.argv[2:];runpy.run_path(sys.argv[0],run_name='__main__')",
+    "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/source",
+    "--output",
+    "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_K20_GN_BCD_TRAIN_v1/results",
+    "--source-commit",
+    "cac92e1c7db727f80934fe5a2bda2404bbc24b49",
+    "--source-manifest-sha256",
+    "ea85ec59bd76f516579b490155748fcf886c634291f94b9028d2b0dbe05d6eef"
+  ],
+  "pid": 471806,
+  "exit_code": 0,
+  "seconds_child_and_log_fsync": 1.5536005950416438,
+  "source_preparation_seconds": 0.03324799594702199,
+  "wrapper_seconds_before_receipt": 1.5868577879737131,
+  "wrapper_process_seconds_before_receipt": 0.010258989,
+  "child_user_seconds": 0.995551,
+  "child_system_seconds": 0.095784,
+  "original_unknown_directory_absent_after": true,
+  "source_commit": "cac92e1c7db727f80934fe5a2bda2404bbc24b49",
+  "no_automatic_retry": true
+}

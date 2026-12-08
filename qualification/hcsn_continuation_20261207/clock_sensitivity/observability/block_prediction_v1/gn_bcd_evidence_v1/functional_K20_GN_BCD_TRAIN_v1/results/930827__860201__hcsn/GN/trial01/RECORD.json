@@ -1,0 +1,996 @@
+{
+  "schema": "hepta.TRAIN-step-evidence.v1",
+  "record": {
+    "alpha": 1.0,
+    "armijo_c": 0.0001,
+    "gradient_dot": -0.00020948579228325357,
+    "before_J": 0.001169743288219615,
+    "accepted": true,
+    "status": "ACCEPTED_BY_BOTH_ACTUAL_J_GATES",
+    "cached_gradient_is_exact": false,
+    "objective_is_exact_reduced_f": false,
+    "qr": {
+      "singular_values": [
+        1.0405945094856694,
+        1.034976205099891,
+        1.0095279329155789
+      ],
+      "threshold": 6.469635108885262e-15,
+      "basis_reconstruction_linf": 1.3877787807814457e-16,
+      "product_reconstruction_linf": 3.3306690738754696e-16,
+      "orthogonality_linf": 1.1102230246251565e-16,
+      "status": "PASS"
+    },
+    "warm_objective": {
+      "J": 0.2338243707489586,
+      "data": 0.23349830921233072,
+      "mesh": 1.8475632154272366e-06,
+      "ridge": 0.00032421397341245693,
+      "risk_per_view_output": [
+        [
+          0.02855077748263532,
+          0.28471969059175894,
+          0.15101312016688084,
+          0.06149960058245001
+        ],
+        [
+          0.028480957285565236,
+          0.2845431442271881,
+          0.15084990053481334,
+          0.06135276872521249
+        ]
+      ],
+      "risk_per_view_family": [
+        [
+          0.15663523403719715,
+          0.10625636037466543
+        ],
+        [
+          0.15651205075637667,
+          0.10610133463001292
+        ]
+      ],
+      "risk_per_family": [
+        0.1565736423967869,
+        0.10617884750233918
+      ],
+      "seconds": 0.0005879090167582035
+    },
+    "solver": {
+      "block": "A",
+      "design_shape": [
+        994,
+        26
+      ],
+      "rhs_shape": [
+        994,
+        4
+      ],
+      "rank": 26,
+      "required_numerical_rank": 26,
+      "default_rcond_threshold": 1.2722356394298095e-12,
+      "singular_values": [
+        5.764225303484461,
+        3.086259226296192,
+        1.9763324709459749,
+        1.0993559859460451,
+        0.6374779636881128,
+        0.4097798967935783,
+        0.328579856544209,
+        0.2747850672429519,
+        0.19034645881318726,
+        0.16117693330888716,
+        0.10226014656274021,
+        0.07091030645832,
+        0.05542572141774206,
+        0.03653568090616821,
+        0.026270125200766967,
+        0.019500115581577156,
+        0.016770248295152876,
+        0.013259879990433338,
+        0.011300147116020925,
+        0.008386479029014987,
+        0.006518550642111687,
+        0.004863416306902095,
+        0.004598018457910588,
+        0.0038898971328665023,
+        0.0032380362103700323,
+        0.002725549554934409
+      ],
+      "condition": 2114.885525764428,
+      "returned_lstsq_residual": [
+        0.00011499286534315126,
+        5.663559228447706e-05,
+        0.00024890767338984154,
+        0.0006066072904578156
+      ],
+      "stationarity_linf": 2.505889993244921e-15,
+      "before_augmented_J": 0.23382437074895857,
+      "before_objective_identity_error": 2.7755575615628914e-17,
+      "after_augmented_J": 0.0010271434214752858,
+      "lstsq_seconds": 0.0002454289933666587,
+      "seconds": 0.00042591599049046636,
+      "numerically_full_rank": true
+    },
+    "proposal": {
+      "J": 0.0010271434214752853,
+      "data": 0.000790191993081547,
+      "mesh": 1.0378128177572695e-06,
+      "ridge": 0.00023591361557598111,
+      "risk_per_view_output": [
+        [
+          5.918329622061152e-05,
+          9.063565034980813e-05,
+          0.0005105692692015316,
+          0.0006219967310286082
+        ],
+        [
+          5.91913678347062e-05,
+          9.062631316464031e-05,
+          0.0005107083875032243,
+          0.0006219175048536678
+        ]
+      ],
+      "risk_per_view_family": [
+        [
+          7.490947328520983e-05,
+          0.00056628300011507
+        ],
+        [
+          7.490884049967325e-05,
+          0.000566312946178446
+        ]
+      ],
+      "risk_per_family": [
+        7.490915689244154e-05,
+        0.000566297973146758
+      ],
+      "seconds": 0.0005651069805026054
+    },
+    "proposal_identity_linf": 4.336808689942018e-19,
+    "armijo_rhs": 0.0011697223396403868,
+    "observed_J_strictly_decreased": true,
+    "observed_armijo_satisfied": true,
+    "selected_objective": {
+      "J": 0.0010271434214752853,
+      "data": 0.000790191993081547,
+      "mesh": 1.0378128177572695e-06,
+      "ridge": 0.00023591361557598111,
+      "risk_per_view_output": [
+        [
+          5.918329622061152e-05,
+          9.063565034980813e-05,
+          0.0005105692692015316,
+          0.0006219967310286082
+        ],
+        [
+          5.91913678347062e-05,
+          9.062631316464031e-05,
+          0.0005107083875032243,
+          0.0006219175048536678
+        ]
+      ],
+      "risk_per_view_family": [
+        [
+          7.490947328520983e-05,
+          0.00056628300011507
+        ],
+        [
+          7.490884049967325e-05,
+          0.000566312946178446
+        ]
+      ],
+      "risk_per_family": [
+        7.490915689244154e-05,
+        0.000566297973146758
+      ],
+      "seconds": 0.0005651069805026054
+    },
+    "seconds_including_capture": 0.0018975790007971227,
+    "process_seconds": 0.0018975100000000467,
+    "cost_delta_before_seal": {
+      "accepted_A": 0,
+      "accepted_B": 0,
+      "attempted_A": 1,
+      "attempted_B": 0,
+      "attempted_complete_qr": 0,
+      "attempted_diagnostic_solve": 0,
+      "attempted_eigh": 0,
+      "attempted_qr": 1,
+      "attempted_rank_svd": 1,
+      "attempted_solves": 1,
+      "attempted_svd": 0,
+      "attempted_thin_qr": 0,
+      "complete_qr_seconds": 0,
+      "completed_solves": 1,
+      "contraction_scalar_multiplies": 0,
+      "decode_seconds": 0.0,
+      "decoded_arrays": 0,
+      "decoded_bytes": 0,
+      "decoded_cache_label_derived_positions": 0,
+      "decoded_label_residual_positions": 0,
+      "decoded_target_scalar_positions": 0,
+      "design_identity_label_terms": 2048,
+      "design_seconds": 0.00012619601329788566,
+      "diagnostic_solve_seconds": 0,
+      "direction_attempts": 0,
+      "direction_capture_bytes": 0,
+      "direction_capture_seconds": 0.0,
+      "direction_cholesky_calls": 0,
+      "direction_cholesky_seconds": 0.0,
+      "direction_dot_calls": 0,
+      "direction_elementwise_positions": 0,
+      "direction_kron_calls": 0,
+      "direction_kron_scalar_multiplies": 0,
+      "direction_matmul_calls": 0,
+      "direction_norm_calls": 0,
+      "direction_norm_positions": 0,
+      "direction_process_seconds": 0.0,
+      "direction_scalar_divisions": 0,
+      "direction_scalar_multiplies": 0,
+      "direction_scalar_subtractions": 0,
+      "direction_seconds": 0.0,
+      "direction_triangle_calls": 0,
+      "direction_triangle_rows": 0,
+      "direction_triangle_seconds": 0.0,
+      "direction_validation_positions": 0,
+      "eigh_seconds": 0,
+      "gauge_checks": 0,
+      "gn_trial_accepted": 1,
+      "gn_trial_armijo_rejections": 0,
+      "gn_trial_attempts": 1,
+      "gn_trial_elementwise_positions": 168,
+      "gn_trial_numeric_stops": 0,
+      "gn_trial_process_seconds": 0.0018975100000000467,
+      "gn_trial_seconds": 0.0018975790007971227,
+      "input_sha_bytes": 0,
+      "input_sha_checks": 0,
+      "input_sha_seconds": 0.0,
+      "journal_bytes_written": 217,
+      "journal_completed_checkpoints": 0,
+      "journal_encode_seconds": 0.0,
+      "journal_files_written": 1,
+      "journal_raw_array_bytes": 0,
+      "journal_readback_bytes": 0,
+      "journal_readback_files": 0,
+      "journal_readback_seconds": 0.0,
+      "journal_write_seconds": 0.0008783029625192285,
+      "kronecker_scalar_multiplies": 0,
+      "lstsq_invocations": 1,
+      "lstsq_seconds": 0.0002454289933666587,
+      "matrix_scalar_multiplies": 0,
+      "norm_scalar_positions": 0,
+      "numeric_stops": 0,
+      "objective_evaluations": 2,
+      "objective_label_residual_terms": 4096,
+      "objective_prediction_scalar_multiplies": 1388544,
+      "objective_seconds": 0.001153015997260809,
+      "parameter_identity_bytes": 0,
+      "preparation_process_seconds": 0.0,
+      "preparation_seconds": 0.0,
+      "product_scalar_multiplies": 10752,
+      "product_seconds": 4.194997018203139e-05,
+      "qr_seconds": 8.231395622715354e-05,
+      "rank_svd_seconds": 5.495303776115179e-05,
+      "raw_capture_bytes": 192220,
+      "raw_capture_seconds": 1.9005092326551676e-05,
+      "rejected_increasing_proposals": 0,
+      "residual_contraction_scalar_multiplies": 0,
+      "residual_matrix_scalar_multiplies": 0,
+      "retained_array_bytes": 446636,
+      "retained_array_seconds": 4.801806062459946e-05,
+      "solve_total_seconds": 0.00042591599049046636,
+      "solver_residual_label_terms": 2048,
+      "solver_rhs_label_equations": 2048,
+      "source_sha_bytes": 0,
+      "source_sha_files": 0,
+      "source_sha_seconds": 0.0,
+      "source_unit_conversion_positions": 0,
+      "source_unit_conversion_seconds": 0.0,
+      "svd_seconds": 0,
+      "thin_qr_seconds": 0
+    }
+  },
+  "array_index": [
+    {
+      "key": "independent_trial_start__basis",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "4a74159761d914ea07763f6a61367acad8452c1a0476abb25417075db7cb4d11"
+    },
+    {
+      "key": "independent_trial_start__heads",
+      "shape": [
+        8,
+        3,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 768,
+      "raw_sha256": "038c98458979c0f57d09e757082a9fd4f40d5f23ac86f938131d7794ba8d0b4f"
+    },
+    {
+      "key": "independent_trial_start__slow",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 64,
+      "raw_sha256": "3435e81f9ca4a8eb5e14430258e831b9208520025068c668758b85535b9f1458"
+    },
+    {
+      "key": "qr_transport__basis_singular_values",
+      "shape": [
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 24,
+      "raw_sha256": "ece5d8ca9b90330a5a023f67be31cbbb135a819f2deae70fbfa27fc1a859ac53"
+    },
+    {
+      "key": "qr_transport__Q",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "a4b83604f92104402b4bd1b5e3f9bf9dbc4584eb507b1630431b1a4b4495cc08"
+    },
+    {
+      "key": "qr_transport__R",
+      "shape": [
+        3,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 72,
+      "raw_sha256": "89fd84b39ad0553029a195155fb5d41b213ca02b4dcc5c9823fe798cccdcfcb8"
+    },
+    {
+      "key": "qr_transport__before_products",
+      "shape": [
+        8,
+        28,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 7168,
+      "raw_sha256": "ae3fd27f7c298592130f5cbca0107a62ddf12441ba4a9c430e635fe8f05830ce"
+    },
+    {
+      "key": "qr_transport__after_products",
+      "shape": [
+        8,
+        28,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 7168,
+      "raw_sha256": "b4a3f2fc66c618966e08e8d4937093283542ca045818c63141dceb52ed9dd648"
+    },
+    {
+      "key": "warm_state__basis",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "a4b83604f92104402b4bd1b5e3f9bf9dbc4584eb507b1630431b1a4b4495cc08"
+    },
+    {
+      "key": "warm_state__heads",
+      "shape": [
+        8,
+        3,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 768,
+      "raw_sha256": "0e5e85a9cfea2c313bcdc43891b48c333b7b718c7404c77148fa4ecded350316"
+    },
+    {
+      "key": "warm_state__slow",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 64,
+      "raw_sha256": "3435e81f9ca4a8eb5e14430258e831b9208520025068c668758b85535b9f1458"
+    },
+    {
+      "key": "warm_state__coefficients",
+      "shape": [
+        8,
+        28,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 7168,
+      "raw_sha256": "b4a3f2fc66c618966e08e8d4937093283542ca045818c63141dceb52ed9dd648"
+    },
+    {
+      "key": "warm_state__slow_head",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 64,
+      "raw_sha256": "3435e81f9ca4a8eb5e14430258e831b9208520025068c668758b85535b9f1458"
+    },
+    {
+      "key": "warm_state__prediction_q",
+      "shape": [
+        512,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 16384,
+      "raw_sha256": "270d80bd0b9e3d91ec0f901d2fdb196e0e712ebbd4dfd62da1be2204aa908409"
+    },
+    {
+      "key": "warm_state__data_residual_q",
+      "shape": [
+        512,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 16384,
+      "raw_sha256": "6e9a82cb5bc8d68f6b4cf9845c2fbcd35a80809aad1df03f05f0f6fde77bbdfa"
+    },
+    {
+      "key": "warm_state__mesh_prediction_q",
+      "shape": [
+        256,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 8192,
+      "raw_sha256": "634b6d5cfc3465e55c2721f434198404386ef7aa3f0ebc5609a28bdca79051e5"
+    },
+    {
+      "key": "warm_state__penalty_parameters",
+      "shape": [
+        904
+      ],
+      "dtype": "float64",
+      "bytes": 7232,
+      "raw_sha256": "9cc94a27d3fafcfba24068c1630e67ad12f75dcd1e782b7e9b05888a3fe69e08"
+    },
+    {
+      "key": "solver__solution",
+      "shape": [
+        26,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 832,
+      "raw_sha256": "bb27e48f429c187f374657cad19cc6defe57aa95a8c9736ae857eff414f1013b"
+    },
+    {
+      "key": "solver__before_augmented_residual",
+      "shape": [
+        994,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 31808,
+      "raw_sha256": "3d9b40fcca13b6c93cddfa870b392113732a919bb73a3b4fef198732dc1d0ef6"
+    },
+    {
+      "key": "solver__augmented_residual",
+      "shape": [
+        994,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 31808,
+      "raw_sha256": "6cb188dc83760f48a52631757eb65e0369952e4778b9f5b5f75b547603233f29"
+    },
+    {
+      "key": "solver__stationarity",
+      "shape": [
+        26,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 832,
+      "raw_sha256": "992554686ca66e6306f2b731217a8714e7267bfc80a2af032a1752bda40bedf6"
+    },
+    {
+      "key": "solver__singular_values",
+      "shape": [
+        26
+      ],
+      "dtype": "float64",
+      "bytes": 208,
+      "raw_sha256": "7204501c607275f40f13d5bf000f29a6c944b3a4d1da03c35aa5df7028073b7f"
+    },
+    {
+      "key": "solver__returned_lstsq_residual",
+      "shape": [
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 32,
+      "raw_sha256": "fc9fe45b19a97762b52ded966d5c4471af4dcc34aa7c51bb54c01e21ce41514b"
+    },
+    {
+      "key": "proposal_parameters__basis",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "a4b83604f92104402b4bd1b5e3f9bf9dbc4584eb507b1630431b1a4b4495cc08"
+    },
+    {
+      "key": "proposal_parameters__heads",
+      "shape": [
+        8,
+        3,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 768,
+      "raw_sha256": "3803e3ad45b986e65f48bfffd531467fc03c7a2c31e7361fbc17806dde797e42"
+    },
+    {
+      "key": "proposal_parameters__slow",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 64,
+      "raw_sha256": "56fb38629614cd8ea13a822e3b37b23d239ade79b998bdefd11998597ddbed01"
+    },
+    {
+      "key": "proposal__basis",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "a4b83604f92104402b4bd1b5e3f9bf9dbc4584eb507b1630431b1a4b4495cc08"
+    },
+    {
+      "key": "proposal__heads",
+      "shape": [
+        8,
+        3,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 768,
+      "raw_sha256": "3803e3ad45b986e65f48bfffd531467fc03c7a2c31e7361fbc17806dde797e42"
+    },
+    {
+      "key": "proposal__slow",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 64,
+      "raw_sha256": "56fb38629614cd8ea13a822e3b37b23d239ade79b998bdefd11998597ddbed01"
+    },
+    {
+      "key": "proposal__coefficients",
+      "shape": [
+        8,
+        28,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 7168,
+      "raw_sha256": "f1c156a9ccd311492f2478aa0855d7803ee710e4ab41ea2c8f06f2e05ab3d198"
+    },
+    {
+      "key": "proposal__slow_head",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 64,
+      "raw_sha256": "56fb38629614cd8ea13a822e3b37b23d239ade79b998bdefd11998597ddbed01"
+    },
+    {
+      "key": "proposal__prediction_q",
+      "shape": [
+        512,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 16384,
+      "raw_sha256": "2272cbbf69867e19e756047f88bdc40a674623749a9e5ccf418048e146704af5"
+    },
+    {
+      "key": "proposal__data_residual_q",
+      "shape": [
+        512,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 16384,
+      "raw_sha256": "b868db810a8d5dfa6a5b306c6f9d703aafc3cc80e34ab72a58828d9699eb4eeb"
+    },
+    {
+      "key": "proposal__mesh_prediction_q",
+      "shape": [
+        256,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 8192,
+      "raw_sha256": "3b2ae31502e37874ad8c533313de2c549f39857382ae0a2802dfac28a27c72d4"
+    },
+    {
+      "key": "proposal__penalty_parameters",
+      "shape": [
+        904
+      ],
+      "dtype": "float64",
+      "bytes": 7232,
+      "raw_sha256": "9e3e513944da708c5559dcf0914b949c4f13d96736dfa56c236d78155eb1887a"
+    },
+    {
+      "key": "raw_return_qr__basis_singular_values",
+      "shape": [
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 24,
+      "raw_sha256": "ece5d8ca9b90330a5a023f67be31cbbb135a819f2deae70fbfa27fc1a859ac53"
+    },
+    {
+      "key": "raw_return_qr__raw_Q",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "b3bace6bf26d93cde3bfb45d6f7118f74668a03f23c5519bb16ba905c6a74a2c"
+    },
+    {
+      "key": "raw_return_qr__raw_R",
+      "shape": [
+        3,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 72,
+      "raw_sha256": "a32e3be86a0138139367f8297fff47ce46ff637b6f114b8f038e28c61a9fb031"
+    },
+    {
+      "key": "raw_return_qr__signed_Q",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "a4b83604f92104402b4bd1b5e3f9bf9dbc4584eb507b1630431b1a4b4495cc08"
+    },
+    {
+      "key": "raw_return_qr__signed_R",
+      "shape": [
+        3,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 72,
+      "raw_sha256": "89fd84b39ad0553029a195155fb5d41b213ca02b4dcc5c9823fe798cccdcfcb8"
+    },
+    {
+      "key": "raw_return_qr__before_products",
+      "shape": [
+        8,
+        28,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 7168,
+      "raw_sha256": "ae3fd27f7c298592130f5cbca0107a62ddf12441ba4a9c430e635fe8f05830ce"
+    },
+    {
+      "key": "raw_return_qr__after_products",
+      "shape": [
+        8,
+        28,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 7168,
+      "raw_sha256": "b4a3f2fc66c618966e08e8d4937093283542ca045818c63141dceb52ed9dd648"
+    },
+    {
+      "key": "raw_return_warm_objective__coefficients",
+      "shape": [
+        8,
+        28,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 7168,
+      "raw_sha256": "b4a3f2fc66c618966e08e8d4937093283542ca045818c63141dceb52ed9dd648"
+    },
+    {
+      "key": "raw_return_warm_objective__slow_head",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 64,
+      "raw_sha256": "3435e81f9ca4a8eb5e14430258e831b9208520025068c668758b85535b9f1458"
+    },
+    {
+      "key": "raw_return_warm_objective__prediction_q",
+      "shape": [
+        512,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 16384,
+      "raw_sha256": "270d80bd0b9e3d91ec0f901d2fdb196e0e712ebbd4dfd62da1be2204aa908409"
+    },
+    {
+      "key": "raw_return_warm_objective__data_residual_q",
+      "shape": [
+        512,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 16384,
+      "raw_sha256": "6e9a82cb5bc8d68f6b4cf9845c2fbcd35a80809aad1df03f05f0f6fde77bbdfa"
+    },
+    {
+      "key": "raw_return_warm_objective__mesh_prediction_q",
+      "shape": [
+        256,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 8192,
+      "raw_sha256": "634b6d5cfc3465e55c2721f434198404386ef7aa3f0ebc5609a28bdca79051e5"
+    },
+    {
+      "key": "raw_return_warm_objective__penalty_parameters",
+      "shape": [
+        904
+      ],
+      "dtype": "float64",
+      "bytes": 7232,
+      "raw_sha256": "9cc94a27d3fafcfba24068c1630e67ad12f75dcd1e782b7e9b05888a3fe69e08"
+    },
+    {
+      "key": "raw_return_solver__before_augmented_residual",
+      "shape": [
+        994,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 31808,
+      "raw_sha256": "3d9b40fcca13b6c93cddfa870b392113732a919bb73a3b4fef198732dc1d0ef6"
+    },
+    {
+      "key": "raw_return_solver__solution",
+      "shape": [
+        26,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 832,
+      "raw_sha256": "bb27e48f429c187f374657cad19cc6defe57aa95a8c9736ae857eff414f1013b"
+    },
+    {
+      "key": "raw_return_solver__returned_lstsq_residual",
+      "shape": [
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 32,
+      "raw_sha256": "fc9fe45b19a97762b52ded966d5c4471af4dcc34aa7c51bb54c01e21ce41514b"
+    },
+    {
+      "key": "raw_return_solver__returned_rank",
+      "shape": [],
+      "dtype": "int32",
+      "bytes": 4,
+      "raw_sha256": "3ef3bd3d6658c0dfdfdd7aa65e3d92bf1da9a04678a4ed2a5d84ed824ec91775"
+    },
+    {
+      "key": "raw_return_solver__singular_values",
+      "shape": [
+        26
+      ],
+      "dtype": "float64",
+      "bytes": 208,
+      "raw_sha256": "7204501c607275f40f13d5bf000f29a6c944b3a4d1da03c35aa5df7028073b7f"
+    },
+    {
+      "key": "raw_return_solver__augmented_residual",
+      "shape": [
+        994,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 31808,
+      "raw_sha256": "6cb188dc83760f48a52631757eb65e0369952e4778b9f5b5f75b547603233f29"
+    },
+    {
+      "key": "raw_return_solver__stationarity",
+      "shape": [
+        26,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 832,
+      "raw_sha256": "992554686ca66e6306f2b731217a8714e7267bfc80a2af032a1752bda40bedf6"
+    },
+    {
+      "key": "raw_return_proposed_objective__coefficients",
+      "shape": [
+        8,
+        28,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 7168,
+      "raw_sha256": "f1c156a9ccd311492f2478aa0855d7803ee710e4ab41ea2c8f06f2e05ab3d198"
+    },
+    {
+      "key": "raw_return_proposed_objective__slow_head",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 64,
+      "raw_sha256": "56fb38629614cd8ea13a822e3b37b23d239ade79b998bdefd11998597ddbed01"
+    },
+    {
+      "key": "raw_return_proposed_objective__prediction_q",
+      "shape": [
+        512,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 16384,
+      "raw_sha256": "2272cbbf69867e19e756047f88bdc40a674623749a9e5ccf418048e146704af5"
+    },
+    {
+      "key": "raw_return_proposed_objective__data_residual_q",
+      "shape": [
+        512,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 16384,
+      "raw_sha256": "b868db810a8d5dfa6a5b306c6f9d703aafc3cc80e34ab72a58828d9699eb4eeb"
+    },
+    {
+      "key": "raw_return_proposed_objective__mesh_prediction_q",
+      "shape": [
+        256,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 8192,
+      "raw_sha256": "3b2ae31502e37874ad8c533313de2c549f39857382ae0a2802dfac28a27c72d4"
+    },
+    {
+      "key": "raw_return_proposed_objective__penalty_parameters",
+      "shape": [
+        904
+      ],
+      "dtype": "float64",
+      "bytes": 7232,
+      "raw_sha256": "9e3e513944da708c5559dcf0914b949c4f13d96736dfa56c236d78155eb1887a"
+    },
+    {
+      "key": "selected_state__basis",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "a4b83604f92104402b4bd1b5e3f9bf9dbc4584eb507b1630431b1a4b4495cc08"
+    },
+    {
+      "key": "selected_state__heads",
+      "shape": [
+        8,
+        3,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 768,
+      "raw_sha256": "3803e3ad45b986e65f48bfffd531467fc03c7a2c31e7361fbc17806dde797e42"
+    },
+    {
+      "key": "selected_state__slow",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 64,
+      "raw_sha256": "56fb38629614cd8ea13a822e3b37b23d239ade79b998bdefd11998597ddbed01"
+    },
+    {
+      "key": "selected_state__coefficients",
+      "shape": [
+        8,
+        28,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 7168,
+      "raw_sha256": "f1c156a9ccd311492f2478aa0855d7803ee710e4ab41ea2c8f06f2e05ab3d198"
+    },
+    {
+      "key": "selected_state__slow_head",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 64,
+      "raw_sha256": "56fb38629614cd8ea13a822e3b37b23d239ade79b998bdefd11998597ddbed01"
+    },
+    {
+      "key": "selected_state__prediction_q",
+      "shape": [
+        512,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 16384,
+      "raw_sha256": "2272cbbf69867e19e756047f88bdc40a674623749a9e5ccf418048e146704af5"
+    },
+    {
+      "key": "selected_state__data_residual_q",
+      "shape": [
+        512,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 16384,
+      "raw_sha256": "b868db810a8d5dfa6a5b306c6f9d703aafc3cc80e34ab72a58828d9699eb4eeb"
+    },
+    {
+      "key": "selected_state__mesh_prediction_q",
+      "shape": [
+        256,
+        4
+      ],
+      "dtype": "float64",
+      "bytes": 8192,
+      "raw_sha256": "3b2ae31502e37874ad8c533313de2c549f39857382ae0a2802dfac28a27c72d4"
+    },
+    {
+      "key": "selected_state__penalty_parameters",
+      "shape": [
+        904
+      ],
+      "dtype": "float64",
+      "bytes": 7232,
+      "raw_sha256": "9e3e513944da708c5559dcf0914b949c4f13d96736dfa56c236d78155eb1887a"
+    }
+  ]
+}

@@ -1,7 +1,6 @@
 //! Synchronous bounded input and completion under live owner scopes.
 use super::*;
 use crate::cell_semantic_process::read_bounded;
-use crate::source_memory_raw::RawObject;
 use std::io::ErrorKind;
 use std::io::Write;
 use std::time::Duration;
@@ -15,20 +14,8 @@ impl PreparedEventMemoryWorkerV1<'_> {
         check_current: impl Fn() -> Result<()>,
     ) -> Result<CapturedEventMemoryUpdateV1> {
         check_current()?;
-        self.config.check_original_package(&self.directory)?;
-        let input = RawObject::parse(request)?;
-        input.fields("schema transaction_id mode legacy_checkpoint_sha256 expected_source_identity prior_checkpoint sources operations")?;
-        input
-            .object("expected_source_identity")?
-            .fields("sources runtime")?;
-        if input.text("schema")? != "hepta.event-memory-live-import-request.v1"
-            || input.object("expected_source_identity")?.hash("sources")?
-                != Digest32::of_bytes(&self.config.manifest_bytes()?)
-            || input.object("expected_source_identity")?.hash("runtime")?
-                != self.config.runtime_sha256
-        {
-            return Err("exact actual input and implementation epoch required".into());
-        }
+        self.config.check_original_package_profile(&self.directory, self.profile)?;
+        self.profile.validate_request(self.config, request)?;
         let request_sha = Digest32::of_bytes(request);
         write_new(&self.directory.join("REQUEST.json"), request)?;
         File::open(&self.directory)?.sync_all()?;
@@ -46,7 +33,7 @@ impl PreparedEventMemoryWorkerV1<'_> {
                 refusal = Some("deadline".into());
                 break;
             }
-            if self.stdout.metadata()?.len() > 4 * 1024 * 1024
+            if self.stdout.metadata()?.len() > self.profile.io_limit() as u64
                 || self.stderr.metadata()?.len() > 64 * 1024
             {
                 refusal = Some("output-limit".into());
@@ -97,7 +84,7 @@ impl PreparedEventMemoryWorkerV1<'_> {
                     refusal = Some(format!("source-check:{error}"));
                 } else if self.started.elapsed() >= self.config.maximum_elapsed {
                     refusal = Some("deadline".into());
-                } else if self.stdout.metadata()?.len() > 4 * 1024 * 1024
+                } else if self.stdout.metadata()?.len() > self.profile.io_limit() as u64
                     || self.stderr.metadata()?.len() > 64 * 1024
                 {
                     refusal = Some("output-limit".into());
@@ -120,7 +107,7 @@ impl PreparedEventMemoryWorkerV1<'_> {
             }
         }
         if refusal.is_none() {
-            if let Err(error) = self.config.check_original_package(&self.directory) {
+            if let Err(error) = self.config.check_original_package_profile(&self.directory, self.profile) {
                 refusal = Some(format!("private-source-postcheck:{error}"));
             }
         }
@@ -132,7 +119,7 @@ impl PreparedEventMemoryWorkerV1<'_> {
         self.stderr.sync_all()?;
         use std::os::unix::process::ExitStatusExt;
         let terminal=EventMemoryProcessTerminalV1 {
-            schema:"hepta.event-memory-process-terminal.v1".into(),
+            schema:self.profile.schemas()[1].into(),
             preparation_sha256:Digest32::of_bytes(&self.preparation).to_string(),
             request_sha256:request_sha.to_string(),request_bytes:request.len() as u64,input_bytes_sent:sent as u64,
             child_pid:pid,
@@ -147,7 +134,7 @@ impl PreparedEventMemoryWorkerV1<'_> {
         File::open(&self.directory)?.sync_all()?;
         Ok(CapturedEventMemoryUpdateV1 {
             request: request.to_vec(),
-            stdout: read_bounded(&self.directory.join("stdout.json"), 4 * 1024 * 1024)?,
+            stdout: read_bounded(&self.directory.join("stdout.json"), u64::try_from(self.profile.io_limit())?)?,
             stderr: read_bounded(&self.directory.join("stderr.log"), 64 * 1024)?,
             terminal,
             preparation: self.preparation.clone(),

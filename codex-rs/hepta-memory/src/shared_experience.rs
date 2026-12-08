@@ -30,6 +30,10 @@ const MAX_LIFETIME_SECONDS: i64 = 31 * 24 * 60 * 60;
 
 #[path = "shared_experience_consumer.rs"]
 mod consumer;
+#[path = "shared_experience_successor.rs"]
+mod successor;
+pub use successor::SharedReplayPredecessorV1;
+use successor::GrantPredecessor;
 pub use consumer::SharedReplayConsumerBudgetV1;
 pub use consumer::SharedReplayConsumerEntryV1;
 pub use consumer::SharedReplayConsumerOutcomeV1;
@@ -196,6 +200,16 @@ impl CognitiveStore {
         request: &SharedExperienceGrantV1,
         expected_revision: u64,
     ) -> Result<SharedExperienceUseV1, CognitiveStoreError> {
+        self.grant_shared_experience_with_predecessor(owner, request, GrantPredecessor::ExpectedRevision(expected_revision)).await
+    }
+
+    async fn grant_shared_experience_with_predecessor(
+        &self,
+        owner: &CognitiveAccess,
+        request: &SharedExperienceGrantV1,
+        predecessor: GrantPredecessor<'_>,
+    ) -> Result<SharedExperienceUseV1, CognitiveStoreError> {
+        let expected_revision = predecessor.revision();
         let time = now()?;
         if request.expires_at_unix_seconds <= time
             || request.expires_at_unix_seconds.saturating_sub(time) > MAX_LIFETIME_SECONDS
@@ -227,7 +241,9 @@ impl CognitiveStore {
         .await
         .map_err(unavailable)?;
         let previous = previous.unwrap_or(0);
-        if expected_revision.checked_add(1) == u64::try_from(previous).ok() {
+        predecessor.require_current(self, &mut tx, request, &key, &memory, previous).await?;
+        if matches!(predecessor, GrantPredecessor::ExpectedRevision(_))
+            && expected_revision.checked_add(1) == u64::try_from(previous).ok() {
             let same: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM shared_experience_use_events WHERE policy_id=? AND revision=? AND revoked=0 AND expires_at=? AND content_sha256=?")
                 .bind(key.as_str()).bind(previous).bind(request.expires_at_unix_seconds).bind(memory.content_sha256.as_str())
                 .fetch_one(&mut *tx).await.map_err(unavailable)?;

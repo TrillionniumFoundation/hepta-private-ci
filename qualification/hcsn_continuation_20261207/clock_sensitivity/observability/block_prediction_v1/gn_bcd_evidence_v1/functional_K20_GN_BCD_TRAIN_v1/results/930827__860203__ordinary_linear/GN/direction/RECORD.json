@@ -1,0 +1,296 @@
+{
+  "schema": "hepta.TRAIN-step-evidence.v1",
+  "record": {
+    "status": "PROPOSED_SINGLE_CACHED_DIRECTION",
+    "mu": 0.0001,
+    "tolerance": 2e-12,
+    "cached_gradient_is_exact": false,
+    "interval_certificate": false,
+    "stage": "returned_proposal",
+    "explicit_triangular_substitution": true,
+    "asymmetry_norm": 4.431252693715827e-15,
+    "original_matrix_norm": 10.652646297243175,
+    "P_norm": 10.652771165970154,
+    "factor_backward": 1.2167141093228056e-16,
+    "forward_solution_completed_rows": 75,
+    "uncapped_direction_completed_rows": 75,
+    "solve_backward_denominator": 0.021852598801802344,
+    "solve_backward": 2.998341974655774e-18,
+    "uncapped_norm": 0.002049824837645098,
+    "gradient_norm": 1.6283876047191515e-05,
+    "uncapped_gradient_dot": -9.815167692256099e-10,
+    "radius_scale": 1.0,
+    "capped_norm": 0.002049824837645098,
+    "gradient_dot": -9.815167692256099e-10,
+    "chart": "original_Qperp_kron_I3_C_order",
+    "new_predictive_fits": 0,
+    "seconds": 0.0004900760250166059,
+    "process_seconds": 0.0004900169999999537,
+    "cost_delta_before_seal": {
+      "accepted_A": 0,
+      "accepted_B": 0,
+      "attempted_A": 0,
+      "attempted_B": 0,
+      "attempted_complete_qr": 0,
+      "attempted_diagnostic_solve": 0,
+      "attempted_eigh": 0,
+      "attempted_qr": 0,
+      "attempted_rank_svd": 0,
+      "attempted_solves": 0,
+      "attempted_svd": 0,
+      "attempted_thin_qr": 0,
+      "complete_qr_seconds": 0,
+      "completed_solves": 0,
+      "contraction_scalar_multiplies": 0,
+      "decode_seconds": 0.0,
+      "decoded_arrays": 0,
+      "decoded_bytes": 0,
+      "decoded_cache_label_derived_positions": 0,
+      "decoded_label_residual_positions": 0,
+      "decoded_target_scalar_positions": 0,
+      "design_identity_label_terms": 0,
+      "design_seconds": 0.0,
+      "diagnostic_solve_seconds": 0,
+      "direction_attempts": 1,
+      "direction_capture_bytes": 331544,
+      "direction_capture_seconds": 1.6319972928613424e-05,
+      "direction_cholesky_calls": 1,
+      "direction_cholesky_seconds": 5.0224014557898045e-05,
+      "direction_dot_calls": 152,
+      "direction_elementwise_positions": 33975,
+      "direction_kron_calls": 1,
+      "direction_kron_scalar_multiplies": 6300,
+      "direction_matmul_calls": 3,
+      "direction_norm_calls": 8,
+      "direction_norm_positions": 22800,
+      "direction_process_seconds": 0.0004900169999999537,
+      "direction_scalar_divisions": 150,
+      "direction_scalar_multiplies": 439500,
+      "direction_scalar_subtractions": 150,
+      "direction_seconds": 0.0004900760250166059,
+      "direction_triangle_calls": 2,
+      "direction_triangle_rows": 150,
+      "direction_triangle_seconds": 0.00022148399148136377,
+      "direction_validation_positions": 17959,
+      "eigh_seconds": 0,
+      "gauge_checks": 0,
+      "gn_trial_accepted": 0,
+      "gn_trial_armijo_rejections": 0,
+      "gn_trial_attempts": 0,
+      "gn_trial_elementwise_positions": 0,
+      "gn_trial_numeric_stops": 0,
+      "gn_trial_process_seconds": 0.0,
+      "gn_trial_seconds": 0.0,
+      "input_sha_bytes": 0,
+      "input_sha_checks": 0,
+      "input_sha_seconds": 0.0,
+      "journal_bytes_written": 243,
+      "journal_completed_checkpoints": 0,
+      "journal_encode_seconds": 0.0,
+      "journal_files_written": 1,
+      "journal_raw_array_bytes": 0,
+      "journal_readback_bytes": 0,
+      "journal_readback_files": 0,
+      "journal_readback_seconds": 0.0,
+      "journal_write_seconds": 0.0009412409854121506,
+      "kronecker_scalar_multiplies": 0,
+      "lstsq_invocations": 0,
+      "lstsq_seconds": 0.0,
+      "matrix_scalar_multiplies": 0,
+      "norm_scalar_positions": 0,
+      "numeric_stops": 0,
+      "objective_evaluations": 0,
+      "objective_label_residual_terms": 0,
+      "objective_prediction_scalar_multiplies": 0,
+      "objective_seconds": 0.0,
+      "parameter_identity_bytes": 0,
+      "preparation_process_seconds": 0.0,
+      "preparation_seconds": 0.0,
+      "product_scalar_multiplies": 0,
+      "product_seconds": 0.0,
+      "qr_seconds": 0.0,
+      "rank_svd_seconds": 0.0,
+      "raw_capture_bytes": 0,
+      "raw_capture_seconds": 0.0,
+      "rejected_increasing_proposals": 0,
+      "residual_contraction_scalar_multiplies": 0,
+      "residual_matrix_scalar_multiplies": 0,
+      "retained_array_bytes": 0,
+      "retained_array_seconds": 0.0,
+      "solve_total_seconds": 0.0,
+      "solver_residual_label_terms": 0,
+      "solver_rhs_label_equations": 0,
+      "source_sha_bytes": 0,
+      "source_sha_files": 0,
+      "source_sha_seconds": 0.0,
+      "source_unit_conversion_positions": 0,
+      "source_unit_conversion_seconds": 0.0,
+      "svd_seconds": 0,
+      "thin_qr_seconds": 0
+    }
+  },
+  "array_index": [
+    {
+      "key": "original_Hh_reducedGN_unsymmetrized",
+      "shape": [
+        75,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 45000,
+      "raw_sha256": "933447fa41cb03115e02a12aa3921e4cda5463dbbb4688ab813429912d652851"
+    },
+    {
+      "key": "original_horizontal_gradient",
+      "shape": [
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 600,
+      "raw_sha256": "fbe6c0468de633d5332d2d88eaa4564c6cfb7f4fc3897c3e2026e6d3892ac4c5"
+    },
+    {
+      "key": "original_Qperp",
+      "shape": [
+        28,
+        25
+      ],
+      "dtype": "float64",
+      "bytes": 5600,
+      "raw_sha256": "e6518f58f6fc906aae831665f8d0a97a96b023fcaee8daa97dc2f3c4e651f9f2"
+    },
+    {
+      "key": "antisymmetric_difference",
+      "shape": [
+        75,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 45000,
+      "raw_sha256": "cf17bff773210e32e21c7b2f778b35888095c1925d1f508e1f69e5c4581e8cb5"
+    },
+    {
+      "key": "regularized_P",
+      "shape": [
+        75,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 45000,
+      "raw_sha256": "2676cc8c226e677ba06b0538d0a3e7732a48a8f1db0be128698e7d77b5223777"
+    },
+    {
+      "key": "raw_cholesky_L",
+      "shape": [
+        75,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 45000,
+      "raw_sha256": "48020b4614f80ee16a3f315859e06854bf86166ca61b2fa217976daa054e4f31"
+    },
+    {
+      "key": "LLt",
+      "shape": [
+        75,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 45000,
+      "raw_sha256": "4f5a01d965e4567901de0517fc160c851ca662be11d7e85840e049bad4311bc1"
+    },
+    {
+      "key": "factor_residual",
+      "shape": [
+        75,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 45000,
+      "raw_sha256": "c9ac6087b4ac23c90916e822ecf42fd4a1c72c1f3471c1866fde4fa558e140df"
+    },
+    {
+      "key": "negative_gradient_rhs",
+      "shape": [
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 600,
+      "raw_sha256": "cd04ae32e63f03a07b03e1d502f388c21571578eeacf3e65372d18ab207f7144"
+    },
+    {
+      "key": "forward_solution",
+      "shape": [
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 600,
+      "raw_sha256": "635d8d641c5f9356a65115ca00448630d3a65228500b42c3a005949defd02a87"
+    },
+    {
+      "key": "uncapped_direction",
+      "shape": [
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 600,
+      "raw_sha256": "9f99d269ed2e30da2dd73e145e7d51fa5ade18391fba17b6b483cc99444d203c"
+    },
+    {
+      "key": "P_uncapped_direction",
+      "shape": [
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 600,
+      "raw_sha256": "0f785f7843db377323b6ceb91b942bc328b9cc26dba2b67d4c99836b7e2faece"
+    },
+    {
+      "key": "direction_solve_residual",
+      "shape": [
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 600,
+      "raw_sha256": "811509632527bbe862c7cce8c865555ba67c0c8ca3b36f84dc21dc6d9fd42092"
+    },
+    {
+      "key": "capped_direction",
+      "shape": [
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 600,
+      "raw_sha256": "9f99d269ed2e30da2dd73e145e7d51fa5ade18391fba17b6b483cc99444d203c"
+    },
+    {
+      "key": "fixed_horizontal_T",
+      "shape": [
+        84,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 50400,
+      "raw_sha256": "5da2c6ab1c6dd86827a044facbfb7b9705e1052563bee2994b5a33528ac6ba2a"
+    },
+    {
+      "key": "mapped_direction_vector",
+      "shape": [
+        84
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "b10feffdd59c70b1451f0681d22d9a686bcd77b24b1e27319154cb45e34c0ded"
+    },
+    {
+      "key": "mapped_direction",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "b10feffdd59c70b1451f0681d22d9a686bcd77b24b1e27319154cb45e34c0ded"
+    }
+  ]
+}

@@ -59,6 +59,9 @@ pub(crate) mod imported_observation;
 mod observed_goal_error;
 #[path = "cognitive_current_cut_policy_source.rs"]
 mod policy_source;
+#[path="cognitive_readout_source_session.rs"]
+mod readout_session;
+pub(crate) use readout_session::{ReadoutSourceGrantAttemptV2,ReadoutSourceGrantDispatchV2};
 pub use authority::HostMemoryRecoveryScopeV1;
 pub use authority::RegistryMemoryAuthorityV1;
 pub use authority::host_memory_recovery_binding_v1;

@@ -108,6 +108,14 @@ pub(super) async fn install(
     realm: &Realm,
     parent: &ObservedGoalErrorModelV1,
 ) -> TestResult<Source> {
+    install_profile(realm,parent,SourceProfile::Canonical).await
+}
+
+pub(super) async fn install_independent(realm:&Realm,parent:&ObservedGoalErrorModelV1) -> TestResult<Source> {
+    install_profile(realm,parent,SourceProfile::Independent).await
+}
+enum SourceProfile { Canonical,Independent }
+async fn install_profile(realm:&Realm,parent:&ObservedGoalErrorModelV1,profile:SourceProfile) -> TestResult<Source> {
     let (semantic, request, evidence) = semantic(parent)?;
     let ids = vec![id("program.left"), id("program.right"), id("abstain")];
     let decision = ProductionDecisionV2 {
@@ -180,7 +188,10 @@ pub(super) async fn install(
         interrupted: false,
     };
     let action = framed(
-        b"hepta.agentd.selected-registered-program-observation.v1",
+        match profile {
+            SourceProfile::Canonical=>b"hepta.agentd.selected-registered-program-observation.v1",
+            SourceProfile::Independent=>b"hepta.agentd.independently-verified-registered-program-observation.v1",
+        },
         &[
             &descriptor_bytes,
             &serde_json::to_vec(&receipt)?,
@@ -211,12 +222,16 @@ pub(super) async fn install(
                 .await?,
         );
     }
-    let relation = json!({"schema":"hepta.actual-selected-program-outcome-relation.v1","counterfactual":false,
+    let mut relation = json!({"schema":"hepta.actual-selected-program-outcome-relation.v1","counterfactual":false,
         "memory_citations":citations,
         "semantic_source_sha256":Digest32::of_bytes(&semantic).to_string(),"outcome_source_sha256":Digest32::of_bytes(&action).to_string(),
         "run_id":request.request_id,"action_id":descriptor.action_id,"candidate_id":descriptor.candidate_id,"public_evidence_sha256":evidence,
         "decision_record_id":decision.record_id.to_string(),"decision_event_sha256":decision_append.event_digest.to_string(),
         "ledger_binding_sha256":digest("observed-test-ledger").to_string(),"goal_error":true,"operation_id":operation.to_string(),"observed_at_ms":realm.now});
+    if matches!(profile,SourceProfile::Independent) {
+        relation["controller_source"]=json!("explicit-independent-registered-verification");
+        relation["canonical_observation_sha256"]=serde_json::Value::Null;
+    }
     let relation_bytes = serde_json::to_vec(&relation)?;
     let relation_digest = Digest32::of_bytes(&relation_bytes);
     let outcome = AuthenticatedOutcomeV1 {

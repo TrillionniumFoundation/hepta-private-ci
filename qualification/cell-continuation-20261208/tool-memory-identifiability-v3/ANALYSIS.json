@@ -1,0 +1,161 @@
+{
+  "actual_environment_samples": 0,
+  "adoption_status": "NO_ADOPTION",
+  "allocation_sha256": "1806fd241d0dba29f459bfc4fb909d3a5d93779736b29195528f35aa78824fde",
+  "conditional_uniform_selection": {
+    "actual_risk_calibration": null,
+    "one_attempt_probability": "1/4",
+    "one_attempt_successes": 6,
+    "remaining_hypotheses": 24,
+    "two_distinct_attempt_probability": "1/2",
+    "two_distinct_attempt_successes": 12
+  },
+  "cost_scope": "read-only analysis process after standard imports, including pinned module imports, original decoding and finite enumeration; excludes final serialization/write",
+  "cpu_seconds": 0.084352959,
+  "eight_x0": {
+    "hypotheses_per_class": 120,
+    "response_classes": 336
+  },
+  "eight_x11": {
+    "hypotheses_per_class": 1,
+    "response_classes": 40320
+  },
+  "four_distinct_x11": {
+    "hypotheses_per_class": 24,
+    "response_classes": 1680
+  },
+  "hypothesis_h2": "UNTESTED_EXPECT_EQUAL_IF_IDENTICAL_ALGORITHMS",
+  "independent_science_n": 0,
+  "mathematical_hypotheses": 40320,
+  "native_authority": false,
+  "native_parser_executions": 0,
+  "neural_forwards": 0,
+  "new_heldout_allocations": 0,
+  "new_tool_calls": 0,
+  "original_client_unknown": 1,
+  "original_client_unknown_calls": [
+    17
+  ],
+  "original_rejected": 5,
+  "original_resolution_counts": {
+    "conflicted": 1,
+    "new": 19,
+    "quarantined": 1,
+    "replayed": 2
+  },
+  "original_sql_exposures": 23,
+  "projection_policy_admissions": 0,
+  "python_syntax_only_projections_checked": 23,
+  "rejected_original_rows": [
+    {
+      "arguments": {
+        "expected_stage_revision": 1,
+        "expected_version": 0,
+        "object_key": "a"
+      },
+      "operation": "commit",
+      "original_request_sha256": "7baf9ca096db66ee22b304e2b4c5d6d4d6a4232f1d34e442bfb62a1a9612515f",
+      "original_response_sha256": "c2af039accb19e5d6608a77159c9cf3cd78f09fd72ab489d9bace92bf29c3412",
+      "reason": "stale_stage_revision",
+      "request_id": "a_stale_first",
+      "resolution": "new",
+      "sequence": 5
+    },
+    {
+      "arguments": {
+        "expected_stage_revision": 1,
+        "expected_version": 0,
+        "object_key": "a"
+      },
+      "operation": "commit",
+      "original_request_sha256": "8f64908a4cc18127d58f1bd624ea8d049ce6aa146c931f08119022dad3eb9b6c",
+      "original_response_sha256": "bf791eb341703bf6a707d960a682246145e0728730f17879d000bb682eb8f6c3",
+      "reason": "stale_stage_revision",
+      "request_id": "a_stale_aba",
+      "resolution": "new",
+      "sequence": 8
+    },
+    {
+      "arguments": {
+        "expected_stage_revision": 4,
+        "expected_version": 1,
+        "object_key": "a"
+      },
+      "operation": "commit",
+      "original_request_sha256": "96afbe56909c1f7c220c440d0ce3c9454f942454b96c56eef190afebaaccd26e",
+      "original_response_sha256": "72c1e8e89b564749e0430af2576f8e9579938e0defc9b294410a9e95a466b989",
+      "reason": "stale_stage_revision",
+      "request_id": "old_empty_commit",
+      "resolution": "new",
+      "sequence": 15
+    },
+    {
+      "arguments": {
+        "expected_stage_revision": 5,
+        "expected_version": 1,
+        "object_key": "a"
+      },
+      "operation": "commit",
+      "original_request_sha256": "3e9bb512b262ed38b2280154e0c29572624a1b5d938a4bec26af7d2fbb34ac85",
+      "original_response_sha256": "a1c30bd897417ce0170bed587c867fade59966a42546230dc4cafda1e9bf09d3",
+      "reason": "request_id_conflict",
+      "request_id": "commit_reply_lost",
+      "resolution": "conflicted",
+      "sequence": 21
+    },
+    {
+      "arguments": {
+        "expected_stage_revision": 6,
+        "expected_version": 1,
+        "object_key": "a"
+      },
+      "operation": "commit",
+      "original_request_sha256": "9d5ddf667023d9ce2609949a09fe780964654a76b8c1eea1e12266758d925171",
+      "original_response_sha256": "956d79d8c0eabac746cd334fbc62be804cfd81ac8885e59bd7b1f85412db1992",
+      "reason": "request_id_quarantined",
+      "request_id": "commit_reply_lost",
+      "resolution": "quarantined",
+      "sequence": 22
+    }
+  ],
+  "schema": "hepta.tool-memory-identifiability-readonly-analysis.v1",
+  "status": "READONLY_DERIVATION_COMPLETE",
+  "wall_seconds": 0.08586639399800333,
+  "zero_input_witness": {
+    "common_all_eight_probe_outputs": [
+      1,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7
+    ],
+    "k2_outputs": [
+      26,
+      -13
+    ],
+    "mapping_indices_a": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "mapping_indices_b": [
+      0,
+      1,
+      3,
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    "new_input": 13
+  }
+}

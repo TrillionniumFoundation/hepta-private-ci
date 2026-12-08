@@ -7,6 +7,9 @@ mod policy_source_tests;
 #[path = "cognitive_current_cut_authority_timestamp_tests.rs"]
 mod authority_timestamp_tests;
 
+#[path = "policy_tool_state_native_tests.rs"]
+mod tool_state_native_tests;
+
 use super::*;
 use codex_hepta_contracts::FileAuthorityFrontierStoreV1;
 use codex_hepta_contracts::HostAnchoredAuthorityClockV1;
@@ -37,7 +40,7 @@ fn private_dir(path: &Path) -> TestResult<()> {
 }
 
 struct Context {
-    _temp: tempfile::TempDir,
+    _temp: Option<tempfile::TempDir>,
     root: PathBuf,
     layout: HeptaAgentLayout,
     scope: HostMemoryRecoveryScopeV1,
@@ -50,6 +53,20 @@ impl Context {
     fn new() -> TestResult<Self> {
         let temp = tempfile::tempdir()?;
         let root = temp.path().canonicalize()?;
+        let mut context = Self::at(root, "hepta.cell-source-rows.target.v1:authored-test-target")?;
+        context._temp = Some(temp);
+        Ok(context)
+    }
+
+    fn persistent(root: &Path, parameter_scope: &str) -> TestResult<Self> {
+        std::fs::create_dir(root)?;
+        Self::at(root.canonicalize()?, parameter_scope)
+    }
+
+    fn at(root: PathBuf, parameter_scope: &str) -> TestResult<Self> {
+        if parameter_scope.is_empty() || parameter_scope.len() > 256 {
+            return Err("explicit bounded current-cut Replay scope required".into());
+        }
         private_dir(&root)?;
         let fleet = root.join("data-domain/fleet");
         private_dir(&fleet)?;
@@ -94,7 +111,7 @@ impl Context {
                 control.as_os_str().as_encoded_bytes(),
             ),
             consumer_workspace_sha256: Sha256Digest::for_bytes(b"one-test-workspace"),
-            replay_parameter_scope: "hepta.cell-source-rows.target.v1:authored-test-target".into(),
+            replay_parameter_scope: parameter_scope.into(),
         };
         let cut = Arc::new(FileAuthorityFrontierStoreV1::create(
             File::open(control.join("memory-cut"))?,
@@ -102,7 +119,7 @@ impl Context {
             MemoryCurrentCutFrontierV1::uninitialized(&layout, &scope)?,
         )?);
         Ok(Self {
-            _temp: temp,
+            _temp: None,
             root,
             layout,
             scope,

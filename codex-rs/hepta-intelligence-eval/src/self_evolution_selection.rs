@@ -33,9 +33,11 @@ use crate::LongitudinalTimeEvidenceV1;
 use crate::MetricRoleContractV2;
 use crate::SignedEvaluationError;
 use crate::SignedEvaluationEvidenceV1;
-use crate::decide_with_signed_longitudinal_evidence_v3;
 use crate::future_window_signing_payload_v1;
-use crate::longitudinal_evaluation_signing_payload_v3;
+
+#[path = "self_evolution_selection_millis.rs"]
+pub(crate) mod milliseconds;
+use milliseconds::SelectionClockV2;
 
 const MAX_DATASET_RECORDS: u32 = 1_000_000;
 
@@ -234,6 +236,27 @@ pub fn prepare_self_evolution_selection_v1(
     verifier: &LearningEvidenceVerifierV1,
     now: u64,
 ) -> Result<PreparedSelfEvolutionSelectionV1, SelfEvolutionSelectionError> {
+    prepare_with_clock(
+        policy, request, evaluation_bundle, metric_roles, evaluation_evidence,
+        longitudinal_time, dataset_receipt, ledger_snapshot, verifier,
+        SelectionClockV2::OriginalMicros(now),
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+fn prepare_with_clock(
+    policy: &SelfEvolutionSelectionPolicyV1,
+    request: SelfEvolutionSelectionRequestV1,
+    evaluation_bundle: IndependentEvaluationBundleV1,
+    metric_roles: Vec<MetricRoleContractV2>,
+    evaluation_evidence: &SignedEvaluationEvidenceV1,
+    longitudinal_time: &LongitudinalTimeEvidenceV1,
+    dataset_receipt: &DatasetSnapshotReceiptV3,
+    ledger_snapshot: &LedgerSnapshot,
+    verifier: &LearningEvidenceVerifierV1,
+    clock: SelectionClockV2,
+) -> Result<PreparedSelfEvolutionSelectionV1, SelfEvolutionSelectionError> {
+    let now = clock.original_now();
     validate_policy(policy)?;
     validate_request(policy, &request)?;
     verify_dataset_snapshot_receipt_against_ledger_v3(dataset_receipt, ledger_snapshot, now)?;
@@ -250,14 +273,13 @@ pub fn prepare_self_evolution_selection_v1(
         return Err(SelfEvolutionSelectionError::BindingMismatch);
     }
 
-    let evaluation = decide_with_signed_longitudinal_evidence_v3(
+    let (evaluation, evaluator_payload) = clock.evaluate(
         evaluation_bundle.clone(),
         metric_roles.clone(),
         evaluation_evidence,
         longitudinal_time,
         policy.minimum_future_window_micros,
         verifier,
-        now,
     )?;
     if evaluation.decision.disposition
         != IndependentEvaluationDispositionV1::EligibleForIndependentSelection
@@ -275,12 +297,6 @@ pub fn prepare_self_evolution_selection_v1(
         &evaluation_evidence.generator_plan,
         evaluation_bundle.frozen_plan.plan_digest.as_array(),
         now,
-    )?;
-    let evaluator_payload = longitudinal_evaluation_signing_payload_v3(
-        &evaluation_bundle,
-        &metric_roles,
-        longitudinal_time,
-        policy.minimum_future_window_micros,
     )?;
     let evaluator = verifier.verify(
         LearningEvidenceRoleV1::Evaluator,

@@ -1,0 +1,2757 @@
+{
+  "schema": "hepta.TRAIN-step-evidence.v1",
+  "record": {
+    "seed": 930827,
+    "model": "860201__hcsn",
+    "status": "OBSERVED_FIXED_ENDPOINT",
+    "operations": [
+      {
+        "name": "same_coefficients",
+        "kind": "einsum",
+        "expression": "dk,pko->pdo",
+        "operands": [
+          [
+            28,
+            3
+          ],
+          [
+            8,
+            3,
+            4
+          ]
+        ],
+        "scalar_multiplies": 2688,
+        "saved_residual_operand": false,
+        "seconds": 3.6568002542480826e-05
+      },
+      {
+        "name": "BtB",
+        "kind": "matmul",
+        "left": [
+          3,
+          28
+        ],
+        "right": [
+          28,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": false,
+        "seconds": 1.8445018213242292e-05
+      },
+      {
+        "name": "A_fast_design",
+        "kind": "einsum",
+        "expression": "npd,dk->npk",
+        "operands": [
+          [
+            512,
+            8,
+            28
+          ],
+          [
+            28,
+            3
+          ]
+        ],
+        "scalar_multiplies": 344064,
+        "saved_residual_operand": false,
+        "seconds": 0.0003486029745545238
+      },
+      {
+        "name": "A_mesh_design",
+        "kind": "einsum",
+        "expression": "mpd,dk->mpk",
+        "operands": [
+          [
+            256,
+            8,
+            28
+          ],
+          [
+            28,
+            3
+          ]
+        ],
+        "scalar_multiplies": 172032,
+        "saved_residual_operand": false,
+        "seconds": 0.00017532901256345212
+      },
+      {
+        "name": "F_penalty_design",
+        "kind": "einsum",
+        "expression": "pd,pko,de->pdoek",
+        "operands": [
+          [
+            8,
+            28
+          ],
+          [
+            8,
+            3,
+            4
+          ],
+          [
+            28,
+            28
+          ]
+        ],
+        "scalar_multiplies": 150528,
+        "saved_residual_operand": false,
+        "seconds": 0.00010547798592597246
+      },
+      {
+        "name": "F_data_design",
+        "kind": "einsum",
+        "expression": "npd,pko->ndko",
+        "operands": [
+          [
+            512,
+            8,
+            28
+          ],
+          [
+            8,
+            3,
+            4
+          ]
+        ],
+        "scalar_multiplies": 1376256,
+        "saved_residual_operand": false,
+        "seconds": 0.0005903150013182312
+      },
+      {
+        "name": "F_mesh_design",
+        "kind": "einsum",
+        "expression": "npd,pko->ndko",
+        "operands": [
+          [
+            256,
+            8,
+            28
+          ],
+          [
+            8,
+            3,
+            4
+          ]
+        ],
+        "scalar_multiplies": 688128,
+        "saved_residual_operand": false,
+        "seconds": 0.0003082769981119782
+      },
+      {
+        "name": "G_from_a",
+        "kind": "kronecker_product",
+        "left": [
+          994,
+          26
+        ],
+        "right": [
+          4,
+          4
+        ],
+        "scalar_multiplies": 413504,
+        "seconds": 0.0006349890027195215
+      },
+      {
+        "name": "Ft_r",
+        "kind": "matmul",
+        "left": [
+          84,
+          3976
+        ],
+        "right": [
+          3976
+        ],
+        "scalar_multiplies": 333984,
+        "saved_residual_operand": true,
+        "seconds": 3.3182004699483514e-05
+      },
+      {
+        "name": "Gt_r",
+        "kind": "matmul",
+        "left": [
+          104,
+          3976
+        ],
+        "right": [
+          3976
+        ],
+        "scalar_multiplies": 413504,
+        "saved_residual_operand": true,
+        "seconds": 4.4504005927592516e-05
+      },
+      {
+        "name": "M_data",
+        "kind": "einsum",
+        "expression": "npd,no->pdo",
+        "operands": [
+          [
+            512,
+            8,
+            28
+          ],
+          [
+            512,
+            4
+          ]
+        ],
+        "scalar_multiplies": 458752,
+        "saved_residual_operand": true,
+        "seconds": 0.00032861498766578734
+      },
+      {
+        "name": "M_mesh",
+        "kind": "einsum",
+        "expression": "mpd,mo->pdo",
+        "operands": [
+          [
+            256,
+            8,
+            28
+          ],
+          [
+            256,
+            4
+          ]
+        ],
+        "scalar_multiplies": 229376,
+        "saved_residual_operand": true,
+        "seconds": 0.00016319600399583578
+      },
+      {
+        "name": "a_QR",
+        "kind": "thin_qr",
+        "input_shape": [
+          994,
+          26
+        ],
+        "seconds": 0.00024112200480885804
+      },
+      {
+        "name": "Qa_Ra",
+        "kind": "matmul",
+        "left": [
+          994,
+          26
+        ],
+        "right": [
+          26,
+          26
+        ],
+        "scalar_multiplies": 671944,
+        "saved_residual_operand": false,
+        "seconds": 1.8905993783846498e-05
+      },
+      {
+        "name": "QR_reconstruction_difference",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 25844,
+        "seconds": 1.0599993402138352e-05
+      },
+      {
+        "name": "QR_reconstruction_left",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 25844,
+        "seconds": 2.383982064202428e-06
+      },
+      {
+        "name": "QR_reconstruction_right",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 25844,
+        "seconds": 2.61500827036798e-06
+      },
+      {
+        "name": "QaT_Qa",
+        "kind": "matmul",
+        "left": [
+          26,
+          994
+        ],
+        "right": [
+          994,
+          26
+        ],
+        "scalar_multiplies": 671944,
+        "saved_residual_operand": false,
+        "seconds": 2.710099215619266e-05
+      },
+      {
+        "name": "Ra_singular_values",
+        "kind": "svd",
+        "input_shape": [
+          26,
+          26
+        ],
+        "seconds": 5.8389996411278844e-05
+      },
+      {
+        "name": "Qbig",
+        "kind": "kronecker_product",
+        "left": [
+          994,
+          26
+        ],
+        "right": [
+          4,
+          4
+        ],
+        "scalar_multiplies": 413504,
+        "seconds": 0.0006486150086857378
+      },
+      {
+        "name": "Rbig",
+        "kind": "kronecker_product",
+        "left": [
+          26,
+          26
+        ],
+        "right": [
+          4,
+          4
+        ],
+        "scalar_multiplies": 10816,
+        "seconds": 2.366400440223515e-05
+      },
+      {
+        "name": "QbigT_F",
+        "kind": "matmul",
+        "left": [
+          104,
+          3976
+        ],
+        "right": [
+          3976,
+          84
+        ],
+        "scalar_multiplies": 34734336,
+        "saved_residual_operand": false,
+        "seconds": 0.0007444939983543009
+      },
+      {
+        "name": "DM_system",
+        "kind": "diagnostic_linear_system",
+        "matrix_shape": [
+          104,
+          104
+        ],
+        "rhs_shape": [
+          104,
+          84
+        ],
+        "saved_residual_rhs": true,
+        "seconds": 0.0001491490111220628
+      },
+      {
+        "name": "DM_system_residual",
+        "kind": "matmul",
+        "left": [
+          104,
+          104
+        ],
+        "right": [
+          104,
+          84
+        ],
+        "scalar_multiplies": 908544,
+        "saved_residual_operand": true,
+        "seconds": 1.5989993698894978e-05
+      },
+      {
+        "name": "Rbig",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 10816,
+        "seconds": 3.5859993658959866e-06
+      },
+      {
+        "name": "DM",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 8736,
+        "seconds": 1.7530110199004412e-06
+      },
+      {
+        "name": "M",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 8736,
+        "seconds": 1.4429970178753138e-06
+      },
+      {
+        "name": "solve_backward",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 8736,
+        "seconds": 1.301988959312439e-06
+      },
+      {
+        "name": "Qbig_CF",
+        "kind": "matmul",
+        "left": [
+          3976,
+          104
+        ],
+        "right": [
+          104,
+          84
+        ],
+        "scalar_multiplies": 34734336,
+        "saved_residual_operand": false,
+        "seconds": 0.000737521011615172
+      },
+      {
+        "name": "FpT_Fp",
+        "kind": "matmul",
+        "left": [
+          84,
+          3976
+        ],
+        "right": [
+          3976,
+          84
+        ],
+        "scalar_multiplies": 28054656,
+        "saved_residual_operand": false,
+        "seconds": 0.0005353320157155395
+      },
+      {
+        "name": "DM_DMt",
+        "kind": "matmul",
+        "left": [
+          84,
+          104
+        ],
+        "right": [
+          104,
+          84
+        ],
+        "scalar_multiplies": 733824,
+        "saved_residual_operand": true,
+        "seconds": 1.5208992408588529e-05
+      },
+      {
+        "name": "DM_CF",
+        "kind": "matmul",
+        "left": [
+          84,
+          104
+        ],
+        "right": [
+          104,
+          84
+        ],
+        "scalar_multiplies": 733824,
+        "saved_residual_operand": true,
+        "seconds": 1.301401061937213e-05
+      },
+      {
+        "name": "Ft_F",
+        "kind": "matmul",
+        "left": [
+          84,
+          3976
+        ],
+        "right": [
+          3976,
+          84
+        ],
+        "scalar_multiplies": 28054656,
+        "saved_residual_operand": false,
+        "seconds": 0.0004992650065105408
+      },
+      {
+        "name": "Schur_product",
+        "kind": "matmul",
+        "left": [
+          84,
+          104
+        ],
+        "right": [
+          104,
+          84
+        ],
+        "scalar_multiplies": 733824,
+        "saved_residual_operand": true,
+        "seconds": 1.1141004506498575e-05
+      },
+      {
+        "name": "true_Schur_identity_difference",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 7056,
+        "seconds": 3.657012712210417e-06
+      },
+      {
+        "name": "true_Schur_identity_left",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 7056,
+        "seconds": 1.533015165477991e-06
+      },
+      {
+        "name": "true_Schur_identity_right",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 7056,
+        "seconds": 1.4230026863515377e-06
+      },
+      {
+        "name": "Qbig_DMt",
+        "kind": "matmul",
+        "left": [
+          3976,
+          104
+        ],
+        "right": [
+          104,
+          84
+        ],
+        "scalar_multiplies": 34734336,
+        "saved_residual_operand": true,
+        "seconds": 0.0007842690101824701
+      },
+      {
+        "name": "JrT_Jr",
+        "kind": "matmul",
+        "left": [
+          84,
+          3976
+        ],
+        "right": [
+          3976,
+          84
+        ],
+        "scalar_multiplies": 28054656,
+        "saved_residual_operand": true,
+        "seconds": 0.0005183609900996089
+      },
+      {
+        "name": "reduced_GN_identity_difference",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 7056,
+        "seconds": 3.616994945332408e-06
+      },
+      {
+        "name": "reduced_GN_identity_left",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 7056,
+        "seconds": 1.5230034478008747e-06
+      },
+      {
+        "name": "reduced_GN_identity_right",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 7056,
+        "seconds": 1.401989720761776e-06
+      },
+      {
+        "name": "Ft_G_QR",
+        "kind": "matmul",
+        "left": [
+          84,
+          104
+        ],
+        "right": [
+          104,
+          104
+        ],
+        "scalar_multiplies": 908544,
+        "saved_residual_operand": false,
+        "seconds": 1.8454011296853423e-05
+      },
+      {
+        "name": "normal_residual",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 104,
+        "seconds": 1.2519885785877705e-06
+      },
+      {
+        "name": "F_bound",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 333984,
+        "seconds": 3.404400194995105e-05
+      },
+      {
+        "name": "cross_bound",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 8736,
+        "seconds": 2.9049988370388746e-06
+      },
+      {
+        "name": "r_bound",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 3976,
+        "seconds": 2.6650086510926485e-06
+      },
+      {
+        "name": "B_complete_QR",
+        "kind": "complete_qr",
+        "input_shape": [
+          28,
+          3
+        ],
+        "seconds": 6.280801608227193e-05
+      },
+      {
+        "name": "Bt_Qperp",
+        "kind": "matmul",
+        "left": [
+          3,
+          28
+        ],
+        "right": [
+          28,
+          25
+        ],
+        "scalar_multiplies": 2100,
+        "saved_residual_operand": false,
+        "seconds": 3.3270043786615133e-06
+      },
+      {
+        "name": "QperpT_Qperp",
+        "kind": "matmul",
+        "left": [
+          25,
+          28
+        ],
+        "right": [
+          28,
+          25
+        ],
+        "scalar_multiplies": 17500,
+        "saved_residual_operand": false,
+        "seconds": 2.6049965526908636e-06
+      },
+      {
+        "name": "horizontal_T",
+        "kind": "kronecker_product",
+        "left": [
+          28,
+          25
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 6300,
+        "seconds": 3.534602001309395e-05
+      },
+      {
+        "name": "Tt_gb",
+        "kind": "matmul",
+        "left": [
+          75,
+          84
+        ],
+        "right": [
+          84
+        ],
+        "scalar_multiplies": 6300,
+        "saved_residual_operand": true,
+        "seconds": 3.3660035114735365e-06
+      },
+      {
+        "name": "jointGN_HT",
+        "kind": "matmul",
+        "left": [
+          84,
+          84
+        ],
+        "right": [
+          84,
+          75
+        ],
+        "scalar_multiplies": 529200,
+        "saved_residual_operand": true,
+        "seconds": 1.2133008567616343e-05
+      },
+      {
+        "name": "jointGN_TtHT",
+        "kind": "matmul",
+        "left": [
+          75,
+          84
+        ],
+        "right": [
+          84,
+          75
+        ],
+        "scalar_multiplies": 472500,
+        "saved_residual_operand": true,
+        "seconds": 7.985014235600829e-06
+      },
+      {
+        "name": "jointGN_symmetry_difference",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 2.474000211805105e-06
+      },
+      {
+        "name": "jointGN_symmetry_left",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.3730023056268692e-06
+      },
+      {
+        "name": "jointGN_symmetry_right",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.4519901014864445e-06
+      },
+      {
+        "name": "reducedGN_HT",
+        "kind": "matmul",
+        "left": [
+          84,
+          84
+        ],
+        "right": [
+          84,
+          75
+        ],
+        "scalar_multiplies": 529200,
+        "saved_residual_operand": true,
+        "seconds": 8.80600418895483e-06
+      },
+      {
+        "name": "reducedGN_TtHT",
+        "kind": "matmul",
+        "left": [
+          75,
+          84
+        ],
+        "right": [
+          84,
+          75
+        ],
+        "scalar_multiplies": 472500,
+        "saved_residual_operand": true,
+        "seconds": 8.044997230172157e-06
+      },
+      {
+        "name": "reducedGN_symmetry_difference",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.6929989214986563e-06
+      },
+      {
+        "name": "reducedGN_symmetry_left",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.2329837772995234e-06
+      },
+      {
+        "name": "reducedGN_symmetry_right",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.3230019249022007e-06
+      },
+      {
+        "name": "true_HT",
+        "kind": "matmul",
+        "left": [
+          84,
+          84
+        ],
+        "right": [
+          84,
+          75
+        ],
+        "scalar_multiplies": 529200,
+        "saved_residual_operand": true,
+        "seconds": 9.628012776374817e-06
+      },
+      {
+        "name": "true_TtHT",
+        "kind": "matmul",
+        "left": [
+          75,
+          84
+        ],
+        "right": [
+          84,
+          75
+        ],
+        "scalar_multiplies": 472500,
+        "saved_residual_operand": true,
+        "seconds": 7.794995326548815e-06
+      },
+      {
+        "name": "true_symmetry_difference",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.6329868230968714e-06
+      },
+      {
+        "name": "true_symmetry_left",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.3630196917802095e-06
+      },
+      {
+        "name": "true_symmetry_right",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.333013642579317e-06
+      },
+      {
+        "name": "Hh_jointGN",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.602980773895979e-06
+      },
+      {
+        "name": "Hh_reducedGN",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.3630196917802095e-06
+      },
+      {
+        "name": "Hh_true",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.3220123946666718e-06
+      },
+      {
+        "name": "jointGN_eigh",
+        "kind": "eigh",
+        "input_shape": [
+          75,
+          75
+        ],
+        "seconds": 0.00028569501591846347
+      },
+      {
+        "name": "jointGN_Vdiag_Vt",
+        "kind": "matmul",
+        "left": [
+          75,
+          75
+        ],
+        "right": [
+          75,
+          75
+        ],
+        "scalar_multiplies": 421875,
+        "saved_residual_operand": false,
+        "seconds": 1.1702009942382574e-05
+      },
+      {
+        "name": "jointGN_eigen_reconstruction_difference",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 2.403976395726204e-06
+      },
+      {
+        "name": "jointGN_eigen_reconstruction_left",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.4230026863515377e-06
+      },
+      {
+        "name": "jointGN_eigen_reconstruction_right",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.333013642579317e-06
+      },
+      {
+        "name": "jointGN_VtV",
+        "kind": "matmul",
+        "left": [
+          75,
+          75
+        ],
+        "right": [
+          75,
+          75
+        ],
+        "scalar_multiplies": 421875,
+        "saved_residual_operand": false,
+        "seconds": 1.369600067846477e-05
+      },
+      {
+        "name": "jointGN_Vtgh",
+        "kind": "matmul",
+        "left": [
+          75,
+          75
+        ],
+        "right": [
+          75
+        ],
+        "scalar_multiplies": 5625,
+        "saved_residual_operand": true,
+        "seconds": 2.0840088836848736e-06
+      },
+      {
+        "name": "reducedGN_eigh",
+        "kind": "eigh",
+        "input_shape": [
+          75,
+          75
+        ],
+        "seconds": 0.00020656699780374765
+      },
+      {
+        "name": "reducedGN_Vdiag_Vt",
+        "kind": "matmul",
+        "left": [
+          75,
+          75
+        ],
+        "right": [
+          75,
+          75
+        ],
+        "scalar_multiplies": 421875,
+        "saved_residual_operand": false,
+        "seconds": 1.1481984984129667e-05
+      },
+      {
+        "name": "reducedGN_eigen_reconstruction_difference",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 2.373999450355768e-06
+      },
+      {
+        "name": "reducedGN_eigen_reconstruction_left",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.502980012446642e-06
+      },
+      {
+        "name": "reducedGN_eigen_reconstruction_right",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.402979250997305e-06
+      },
+      {
+        "name": "reducedGN_VtV",
+        "kind": "matmul",
+        "left": [
+          75,
+          75
+        ],
+        "right": [
+          75,
+          75
+        ],
+        "scalar_multiplies": 421875,
+        "saved_residual_operand": false,
+        "seconds": 9.266979759559035e-06
+      },
+      {
+        "name": "reducedGN_Vtgh",
+        "kind": "matmul",
+        "left": [
+          75,
+          75
+        ],
+        "right": [
+          75
+        ],
+        "scalar_multiplies": 5625,
+        "saved_residual_operand": true,
+        "seconds": 1.7429993022233248e-06
+      },
+      {
+        "name": "true_eigh",
+        "kind": "eigh",
+        "input_shape": [
+          75,
+          75
+        ],
+        "seconds": 0.00019541601068340242
+      },
+      {
+        "name": "true_Vdiag_Vt",
+        "kind": "matmul",
+        "left": [
+          75,
+          75
+        ],
+        "right": [
+          75,
+          75
+        ],
+        "scalar_multiplies": 421875,
+        "saved_residual_operand": false,
+        "seconds": 1.1581985745579004e-05
+      },
+      {
+        "name": "true_eigen_reconstruction_difference",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 2.0439911168068647e-06
+      },
+      {
+        "name": "true_eigen_reconstruction_left",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.4230026863515377e-06
+      },
+      {
+        "name": "true_eigen_reconstruction_right",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.4220131561160088e-06
+      },
+      {
+        "name": "true_VtV",
+        "kind": "matmul",
+        "left": [
+          75,
+          75
+        ],
+        "right": [
+          75,
+          75
+        ],
+        "scalar_multiplies": 421875,
+        "saved_residual_operand": false,
+        "seconds": 9.176990715786815e-06
+      },
+      {
+        "name": "true_Vtgh",
+        "kind": "matmul",
+        "left": [
+          75,
+          75
+        ],
+        "right": [
+          75
+        ],
+        "scalar_multiplies": 5625,
+        "saved_residual_operand": true,
+        "seconds": 1.6230042092502117e-06
+      },
+      {
+        "name": "gauge_BK",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": false,
+        "seconds": 1.2829841580241919e-06
+      },
+      {
+        "name": "gauge_GBKt",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": true,
+        "seconds": 1.413020072504878e-06
+      },
+      {
+        "name": "gauge_HBK",
+        "kind": "matmul",
+        "left": [
+          84,
+          84
+        ],
+        "right": [
+          84
+        ],
+        "scalar_multiplies": 7056,
+        "saved_residual_operand": true,
+        "seconds": 1.6730045899748802e-06
+      },
+      {
+        "name": "gauge_residual",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 1.6830163076519966e-06
+      },
+      {
+        "name": "gauge_direction",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 1.0719813872128725e-06
+      },
+      {
+        "name": "gauge_BK",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": false,
+        "seconds": 9.819923434406519e-07
+      },
+      {
+        "name": "gauge_GBKt",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": true,
+        "seconds": 8.610077202320099e-07
+      },
+      {
+        "name": "gauge_HBK",
+        "kind": "matmul",
+        "left": [
+          84,
+          84
+        ],
+        "right": [
+          84
+        ],
+        "scalar_multiplies": 7056,
+        "saved_residual_operand": true,
+        "seconds": 1.301988959312439e-06
+      },
+      {
+        "name": "gauge_residual",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 1.0720104910433292e-06
+      },
+      {
+        "name": "gauge_direction",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 9.619980119168758e-07
+      },
+      {
+        "name": "gauge_BK",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": false,
+        "seconds": 6.820191629230976e-07
+      },
+      {
+        "name": "gauge_GBKt",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": true,
+        "seconds": 7.920025382190943e-07
+      },
+      {
+        "name": "gauge_HBK",
+        "kind": "matmul",
+        "left": [
+          84,
+          84
+        ],
+        "right": [
+          84
+        ],
+        "scalar_multiplies": 7056,
+        "saved_residual_operand": true,
+        "seconds": 1.1119991540908813e-06
+      },
+      {
+        "name": "gauge_residual",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 1.001986674964428e-06
+      },
+      {
+        "name": "gauge_direction",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 9.420036803930998e-07
+      },
+      {
+        "name": "gauge_BK",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": false,
+        "seconds": 6.719783414155245e-07
+      },
+      {
+        "name": "gauge_GBKt",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": true,
+        "seconds": 7.810012903064489e-07
+      },
+      {
+        "name": "gauge_HBK",
+        "kind": "matmul",
+        "left": [
+          84,
+          84
+        ],
+        "right": [
+          84
+        ],
+        "scalar_multiplies": 7056,
+        "saved_residual_operand": true,
+        "seconds": 1.1720112524926662e-06
+      },
+      {
+        "name": "gauge_residual",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 9.820214472711086e-07
+      },
+      {
+        "name": "gauge_direction",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 9.319919627159834e-07
+      },
+      {
+        "name": "gauge_BK",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": false,
+        "seconds": 6.610061973333359e-07
+      },
+      {
+        "name": "gauge_GBKt",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": true,
+        "seconds": 7.820199243724346e-07
+      },
+      {
+        "name": "gauge_HBK",
+        "kind": "matmul",
+        "left": [
+          84,
+          84
+        ],
+        "right": [
+          84
+        ],
+        "scalar_multiplies": 7056,
+        "saved_residual_operand": true,
+        "seconds": 1.1119991540908813e-06
+      },
+      {
+        "name": "gauge_residual",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 1.1119991540908813e-06
+      },
+      {
+        "name": "gauge_direction",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 9.520153980702162e-07
+      },
+      {
+        "name": "gauge_BK",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": false,
+        "seconds": 7.210182957351208e-07
+      },
+      {
+        "name": "gauge_GBKt",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": true,
+        "seconds": 8.110073395073414e-07
+      },
+      {
+        "name": "gauge_HBK",
+        "kind": "matmul",
+        "left": [
+          84,
+          84
+        ],
+        "right": [
+          84
+        ],
+        "scalar_multiplies": 7056,
+        "saved_residual_operand": true,
+        "seconds": 1.0920048225671053e-06
+      },
+      {
+        "name": "gauge_residual",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 1.0410149116069078e-06
+      },
+      {
+        "name": "gauge_direction",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 9.319919627159834e-07
+      },
+      {
+        "name": "gauge_BK",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": false,
+        "seconds": 9.420036803930998e-07
+      },
+      {
+        "name": "gauge_GBKt",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": true,
+        "seconds": 9.310024324804544e-07
+      },
+      {
+        "name": "gauge_HBK",
+        "kind": "matmul",
+        "left": [
+          84,
+          84
+        ],
+        "right": [
+          84
+        ],
+        "scalar_multiplies": 7056,
+        "saved_residual_operand": true,
+        "seconds": 1.121981767937541e-06
+      },
+      {
+        "name": "gauge_residual",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 1.1119991540908813e-06
+      },
+      {
+        "name": "gauge_direction",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 9.619980119168758e-07
+      },
+      {
+        "name": "gauge_BK",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": false,
+        "seconds": 7.910130079835653e-07
+      },
+      {
+        "name": "gauge_GBKt",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": true,
+        "seconds": 8.420029189437628e-07
+      },
+      {
+        "name": "gauge_HBK",
+        "kind": "matmul",
+        "left": [
+          84,
+          84
+        ],
+        "right": [
+          84
+        ],
+        "scalar_multiplies": 7056,
+        "saved_residual_operand": true,
+        "seconds": 1.101987436413765e-06
+      },
+      {
+        "name": "gauge_residual",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 9.719806257635355e-07
+      },
+      {
+        "name": "gauge_direction",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 9.420036803930998e-07
+      },
+      {
+        "name": "gauge_BK",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": false,
+        "seconds": 6.619957275688648e-07
+      },
+      {
+        "name": "gauge_GBKt",
+        "kind": "matmul",
+        "left": [
+          28,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": true,
+        "seconds": 1.1020165402442217e-06
+      },
+      {
+        "name": "gauge_HBK",
+        "kind": "matmul",
+        "left": [
+          84,
+          84
+        ],
+        "right": [
+          84
+        ],
+        "scalar_multiplies": 7056,
+        "saved_residual_operand": true,
+        "seconds": 1.1319934856146574e-06
+      },
+      {
+        "name": "gauge_residual",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 1.1520169209688902e-06
+      },
+      {
+        "name": "gauge_direction",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 84,
+        "seconds": 9.410141501575708e-07
+      },
+      {
+        "name": "Bt_GB",
+        "kind": "matmul",
+        "left": [
+          3,
+          28
+        ],
+        "right": [
+          28,
+          3
+        ],
+        "scalar_multiplies": 252,
+        "saved_residual_operand": true,
+        "seconds": 1.0619987733662128e-06
+      },
+      {
+        "name": "residual_correction",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 1.4730030670762062e-06
+      },
+      {
+        "name": "non_GN_curvature",
+        "kind": "euclidean_or_frobenius_norm",
+        "scalar_positions": 5625,
+        "seconds": 2.2139865905046463e-06
+      }
+    ],
+    "checks": {
+      "same_original_coefficients": {
+        "linf": 0.0,
+        "observed": 0.0,
+        "bound": 3.658298978855326e-10
+      },
+      "same_original_penalty": {
+        "linf": 0.0,
+        "observed": 0.0,
+        "bound": 2.6299692485184944e-10
+      },
+      "original_B_orthogonality": {
+        "linf": 3.3306690738754696e-16,
+        "observed": 3.3306690738754696e-16,
+        "bound": 4e-12
+      },
+      "same_original_GB": {
+        "linf": 5.664956351236761e-18,
+        "observed": 5.664956351236761e-18,
+        "bound": 2.0013837848073126e-10
+      },
+      "same_original_Gu": {
+        "linf": 6.8152270936081005e-18,
+        "observed": 6.8152270936081005e-18,
+        "bound": 2.00000000000001e-10
+      },
+      "QR_reconstruction": {
+        "linf": 1.5890067039947553e-15,
+        "observed": 6.81525176351373e-16,
+        "bound": 2e-11
+      },
+      "Qa_orthogonality": {
+        "linf": 9.992007221626409e-16,
+        "observed": 9.992007221626409e-16,
+        "bound": 4e-12
+      },
+      "original_A_spectrum": {
+        "linf": 4.440892098500626e-15,
+        "observed": 4.440892098500626e-15,
+        "bound": 1.23733282768735e-09
+      },
+      "diagnostic_system_backward": {
+        "observed": 2.3506108595927325e-18,
+        "bound": 2e-12
+      },
+      "true_Schur_identity": {
+        "linf": 4.120835617182905e-15,
+        "observed": 2.8205844596776996e-14,
+        "bound": 2e-09
+      },
+      "reduced_GN_identity": {
+        "linf": 1.1102230246251565e-16,
+        "observed": 3.364953330232818e-16,
+        "bound": 2e-09
+      },
+      "perpendicular": {
+        "linf": 1.1647318522359167e-16,
+        "observed": 1.1647318522359167e-16,
+        "bound": 4e-12
+      },
+      "perpendicular_orthogonality": {
+        "linf": 3.3306690738754696e-16,
+        "observed": 3.3306690738754696e-16,
+        "bound": 4e-12
+      },
+      "jointGN_symmetry": {
+        "linf": 2.7755575615628914e-17,
+        "observed": 1.252930764934033e-16,
+        "bound": 2e-09
+      },
+      "reducedGN_symmetry": {
+        "linf": 4.163336342344337e-17,
+        "observed": 1.4907803839275609e-16,
+        "bound": 2e-09
+      },
+      "true_symmetry": {
+        "linf": 5.551115123125783e-17,
+        "observed": 1.5073095474931715e-16,
+        "bound": 2e-09
+      },
+      "jointGN_eigen_reconstruction": {
+        "linf": 3.885780586188048e-16,
+        "observed": 1.9069591658514463e-15,
+        "bound": 2e-11
+      },
+      "jointGN_eigenvectors": {
+        "linf": 2.220446049250313e-15,
+        "observed": 2.220446049250313e-15,
+        "bound": 4e-12
+      },
+      "reducedGN_eigen_reconstruction": {
+        "linf": 4.440892098500626e-16,
+        "observed": 1.7513503156378395e-15,
+        "bound": 2e-11
+      },
+      "reducedGN_eigenvectors": {
+        "linf": 3.3306690738754696e-15,
+        "observed": 3.3306690738754696e-15,
+        "bound": 4e-12
+      },
+      "true_eigen_reconstruction": {
+        "linf": 2.9576369459231355e-16,
+        "observed": 1.6818796139491378e-15,
+        "bound": 2e-11
+      },
+      "true_eigenvectors": {
+        "linf": 2.9976021664879227e-15,
+        "observed": 2.9976021664879227e-15,
+        "bound": 4e-12
+      }
+    },
+    "a_spectrum": {
+      "values": [
+        5.186664138436745,
+        3.4690968119252354,
+        2.0782470339546295,
+        1.2233938639184925,
+        0.6854711415829335,
+        0.40483301566707824,
+        0.3426551431400231,
+        0.2787651594687298,
+        0.18730299843673867,
+        0.16768785427747382,
+        0.1234276167279857,
+        0.07413976897069877,
+        0.05756585008468563,
+        0.03913738202871146,
+        0.025590322576294008,
+        0.01831513812428747,
+        0.016176070190542007,
+        0.012557772417053295,
+        0.011904490299747873,
+        0.008420347839174168,
+        0.007136568749046244,
+        0.00536768024518719,
+        0.004722646462078134,
+        0.004114306737490767,
+        0.0030021157390675043,
+        0.002537469222106266
+      ],
+      "cutoff": 1.1447607647610268e-12,
+      "rank": 26,
+      "condition": 2044.030364290083
+    },
+    "linear_elimination_sensitivity": {
+      "eps_u": 8.594048902819511e-10,
+      "L_squared": 1860.9498774610543,
+      "eps_F": 3.707363404283617e-08,
+      "eps_r": 4.457444524822562e-09,
+      "eps_M": 1.9228848817150607e-07,
+      "eps_cross": 3.8457697634301214e-07,
+      "eps_H": 6.639935223745427,
+      "eps_gradient": 6.090945397025232e-08,
+      "interval_certified": false
+    },
+    "spectra": {
+      "jointGN": {
+        "values": [
+          4.188419630436587e-05,
+          6.956592195616388e-05,
+          8.988945388897645e-05,
+          9.597887316302227e-05,
+          0.00010567947787041245,
+          0.00011316366566479592,
+          0.00012535736533427077,
+          0.0001332419300965673,
+          0.00014366796848164145,
+          0.00015320381333243079,
+          0.00017885195520234734,
+          0.000202845712522236,
+          0.00021307053149816063,
+          0.00022612917010539878,
+          0.00025813807830779963,
+          0.000272969351968526,
+          0.00028280735451577637,
+          0.00028966579650414897,
+          0.0003083018699043915,
+          0.0003131493740880643,
+          0.0003475904470332001,
+          0.00037449715391388045,
+          0.0003919031813198834,
+          0.0004103911743882387,
+          0.00042665518088288995,
+          0.0004408431314426587,
+          0.0004590276903460018,
+          0.00045902769034600853,
+          0.00045902769034600896,
+          0.00045902769034600945,
+          0.00045902769034600956,
+          0.0004590276903460097,
+          0.0004590276903460101,
+          0.00045902797920723313,
+          0.00047784900836968133,
+          0.0004825482140201848,
+          0.0005126804239089406,
+          0.0005182527502120651,
+          0.000563687321279194,
+          0.0006360254833509406,
+          0.0007300354938208142,
+          0.0009636499175632921,
+          0.0010709317890497496,
+          0.0012852689024807965,
+          0.0014667995293469983,
+          0.001466799529347295,
+          0.0014667995293472962,
+          0.0014667995293472962,
+          0.0014667995293472964,
+          0.0014667995293472969,
+          0.0014667995293472977,
+          0.0014667996954498843,
+          0.0014843033712838242,
+          0.0017991035363711932,
+          0.001799105191029698,
+          0.0017991051910296984,
+          0.0017991051910296986,
+          0.001799105191029699,
+          0.001799105191029699,
+          0.0017991051910296993,
+          0.0017991051910417725,
+          0.001800333463641179,
+          0.0020686924897616965,
+          0.0023403724375620004,
+          0.0027772900987379895,
+          0.003665497463168217,
+          0.007827600075090573,
+          0.012277461268380705,
+          0.01859460026814011,
+          0.03895430369502965,
+          0.08406275472056156,
+          0.1843337403647635,
+          0.3002588928391921,
+          0.4571847420029192,
+          0.8044867558459466
+        ],
+        "gradient_components": [
+          -9.78222417678906e-06,
+          7.0747264921016865e-06,
+          3.875559014822299e-06,
+          -1.164476652693108e-05,
+          -3.931262157561169e-06,
+          -1.7135545896148287e-05,
+          2.1296228478030553e-06,
+          -2.1503464751436323e-06,
+          -2.2657052607486113e-06,
+          -8.924937191828447e-06,
+          -3.199321864722757e-05,
+          4.1669901708659085e-05,
+          -5.531061252244562e-05,
+          1.2522026012168746e-05,
+          -3.0138939566664165e-05,
+          -5.611382925963857e-06,
+          5.020058484362664e-05,
+          5.5710672603154555e-05,
+          -6.363683739352049e-06,
+          7.996177203809212e-05,
+          -6.726182281120206e-05,
+          -2.2979555912667832e-05,
+          2.374266851171721e-05,
+          -1.6486848669907493e-05,
+          -9.779192736468511e-06,
+          8.321317856260966e-06,
+          -3.876900363473129e-11,
+          8.705469428471399e-17,
+          2.5312350491632273e-14,
+          5.1599271356408074e-15,
+          4.098933637038648e-14,
+          -1.3856071776601662e-14,
+          2.760324865462664e-16,
+          2.0008543542530652e-08,
+          1.1344114212331614e-06,
+          3.174219914477651e-05,
+          -4.086769710254654e-05,
+          1.06528147478267e-05,
+          -2.1962864616790013e-05,
+          2.3608900882235796e-05,
+          -5.912447380317149e-06,
+          7.892751973236619e-05,
+          2.0287364997231594e-05,
+          -0.00024518288888789735,
+          7.89708905468818e-11,
+          7.609531828917818e-20,
+          8.549140910444971e-23,
+          -1.4755724159595592e-19,
+          7.675842597023638e-14,
+          -5.949254114155832e-20,
+          -3.8297726917598693e-19,
+          7.65906003038572e-08,
+          -4.375959635261434e-06,
+          -4.00409446404939e-06,
+          -2.7831621485049123e-19,
+          3.9286479322929355e-19,
+          1.0344092477794735e-21,
+          2.786607238230247e-14,
+          3.357003710183006e-18,
+          7.797919789377712e-20,
+          4.415913638591856e-09,
+          -0.00010180912794093385,
+          0.00035701387456225784,
+          8.818431502688198e-06,
+          -0.00042444236997614475,
+          0.00019904098089512223,
+          -0.0002924647522133267,
+          0.00011062265565531255,
+          0.0006113901306293716,
+          0.0001617885023009864,
+          -8.49240868453425e-05,
+          0.00014728117009904043,
+          0.00031526129525948104,
+          -0.0002926174899432854,
+          0.001201555675052993
+        ],
+        "tau_round": 2.3361077071856963e-10,
+        "raw_numerical_sign_counts": {
+          "negative": 0,
+          "unresolved": 0,
+          "positive": 75
+        },
+        "sensitivity_scale": 2.3361077071856963e-10,
+        "sensitivity_sign_counts": {
+          "negative": 0,
+          "unresolved": 0,
+          "positive": 75
+        },
+        "positive_condition_at_raw_scale": 19207.405819604795,
+        "interval_certified": false
+      },
+      "reducedGN": {
+        "values": [
+          5.175982567322049e-05,
+          8.148983742480427e-05,
+          9.340994794515088e-05,
+          0.00010264551932389101,
+          0.00010916382435902252,
+          0.00012106853311784962,
+          0.00013374412021708242,
+          0.00014557823176233471,
+          0.00015034100066547366,
+          0.00015662431265339808,
+          0.00021142162366766568,
+          0.0002321590776605947,
+          0.00025206721281636715,
+          0.0002692898582531102,
+          0.00027332562843987874,
+          0.0002865659232011507,
+          0.0003050634475531133,
+          0.00031294564933642856,
+          0.00033557119280175617,
+          0.0003814032762113921,
+          0.00038748494644241387,
+          0.00039696987624113304,
+          0.00040256065913011317,
+          0.00042739694823039164,
+          0.00045378600817998877,
+          0.00045902769034600885,
+          0.00045902769034600923,
+          0.0004590276903460094,
+          0.0004590276903460097,
+          0.00045902769034601005,
+          0.00045902769034601037,
+          0.00045902769034614324,
+          0.000459028291361326,
+          0.00046356545226310315,
+          0.0005281436726848218,
+          0.0005484119674776694,
+          0.0005810009348803101,
+          0.0006270201776319908,
+          0.0006989762864929433,
+          0.0007868618909574242,
+          0.0008806702469722692,
+          0.0012257353908772734,
+          0.0012492943173984152,
+          0.0014667995293472869,
+          0.0014667995293472953,
+          0.001466799529347296,
+          0.0014667995293472964,
+          0.0014667995293472966,
+          0.001466799529347297,
+          0.0014667995293472973,
+          0.0014667998146777393,
+          0.0016579482497938787,
+          0.0017991051048002193,
+          0.0017991051910296988,
+          0.0017991051910296993,
+          0.0017991051910297,
+          0.0017991051910297,
+          0.0017991051910297,
+          0.0017991051910297023,
+          0.001799105191048071,
+          0.0018592970357420358,
+          0.002055974378668978,
+          0.002480986516049465,
+          0.0032433908011980125,
+          0.003439024027496089,
+          0.004436791286142539,
+          0.009514005654624229,
+          0.014561011154685773,
+          0.022406393811504798,
+          0.04141356885420486,
+          0.10781176542504917,
+          0.1858262421508237,
+          0.31843040705276643,
+          0.4613052582259761,
+          0.8461390606118184
+        ],
+        "gradient_components": [
+          1.030533901180424e-05,
+          -4.747766232659649e-06,
+          -1.0192297711781282e-05,
+          -3.3518362342597373e-06,
+          -5.2342588041321745e-06,
+          -7.923756580398878e-06,
+          4.0277334394318795e-06,
+          9.481713820522208e-06,
+          -4.202482093642558e-06,
+          5.740673558246676e-06,
+          -5.7506220631036195e-05,
+          -1.3133515528472114e-05,
+          1.4272787947866224e-05,
+          4.487166505432163e-07,
+          1.8425476734599416e-06,
+          7.523183484429591e-06,
+          -1.5139739683427737e-06,
+          1.5977159538564522e-05,
+          6.504385202957246e-05,
+          1.1346568098855694e-06,
+          -9.090969561257587e-06,
+          -5.2314857465961246e-05,
+          7.538279744476637e-05,
+          2.6220466274024324e-05,
+          -2.8064589523834074e-05,
+          -1.0670650924083423e-15,
+          -1.1034451255887149e-14,
+          1.2793872881854621e-15,
+          8.405675260158766e-16,
+          -2.4233854025970293e-14,
+          4.957537739123285e-14,
+          -6.421670619414647e-12,
+          1.995664649708304e-07,
+          -9.676203698652227e-06,
+          -7.077347987561794e-06,
+          -3.09329627099293e-05,
+          -2.7565416322271522e-05,
+          5.274369357174846e-05,
+          4.6813926123045095e-05,
+          6.678387938861827e-06,
+          8.622848464071051e-05,
+          7.064615428886554e-05,
+          5.586018247407426e-05,
+          1.1329940205917013e-10,
+          -1.1966135316073511e-18,
+          -7.2959380619114e-18,
+          3.640820393497679e-18,
+          1.7874760598849675e-18,
+          3.2121289908892177e-14,
+          -1.721649045047314e-17,
+          -7.306797760367239e-08,
+          -9.525621667882917e-06,
+          -1.6624161080308144e-07,
+          6.366925203654271e-20,
+          1.8483438699206795e-22,
+          -4.6290751932936386e-14,
+          -5.5819020936833355e-19,
+          -6.092197303849481e-20,
+          -2.571368812056142e-19,
+          2.325632117990388e-09,
+          -3.708685629915702e-05,
+          3.8116725133628096e-05,
+          0.00015376366137771175,
+          0.0003931195009371272,
+          -0.000401036921979117,
+          0.00017444565943822938,
+          -0.00033178724724519095,
+          0.00015152903239270865,
+          0.0006167333270749256,
+          -0.00016744261820186246,
+          -0.00010580671881069996,
+          0.0001411467762511816,
+          0.0003433925530380285,
+          -0.00025781691444767683,
+          0.001199589964317807
+        ],
+        "tau_round": 2.3361077071856963e-10,
+        "raw_numerical_sign_counts": {
+          "negative": 0,
+          "unresolved": 0,
+          "positive": 75
+        },
+        "sensitivity_scale": 2.3361077071856963e-10,
+        "sensitivity_sign_counts": {
+          "negative": 0,
+          "unresolved": 0,
+          "positive": 75
+        },
+        "positive_condition_at_raw_scale": 16347.409397276891,
+        "interval_certified": false
+      },
+      "true": {
+        "values": [
+          -0.001461782324029927,
+          -0.0010003589546059885,
+          -0.00043553406898620705,
+          -0.0001228562166483431,
+          -3.0781531965455744e-05,
+          3.062992469961512e-05,
+          5.991317259556982e-05,
+          6.099715778907168e-05,
+          7.560158508835434e-05,
+          0.00010094129480738197,
+          0.00010977885909584979,
+          0.00012412250683385752,
+          0.00013184947366733007,
+          0.00013834750049806629,
+          0.0001509826068233367,
+          0.0001574330698545559,
+          0.00017121562204571033,
+          0.00020663853875458612,
+          0.0002648399430308169,
+          0.00026994971301342945,
+          0.0002858571213458319,
+          0.0002975135087829555,
+          0.00030112354156541186,
+          0.00034600967299337976,
+          0.00037579390336715243,
+          0.0003842766935916301,
+          0.00039678728998562905,
+          0.00041354255751996046,
+          0.00042818059778258397,
+          0.0004559905079774563,
+          0.00045902769034600864,
+          0.00045902769034600907,
+          0.00045902769034600907,
+          0.0004590276903460096,
+          0.0004590276903460099,
+          0.00045902769034601113,
+          0.00045902769034617485,
+          0.00045902901502042594,
+          0.0004682491956182186,
+          0.0005090175997468328,
+          0.0005805630268906737,
+          0.0006093881245628863,
+          0.0007413284191689114,
+          0.0007889534054319982,
+          0.001094649616780152,
+          0.0014163086375159545,
+          0.001466799529343971,
+          0.001466799529347295,
+          0.0014667995293472953,
+          0.0014667995293472956,
+          0.0014667995293472958,
+          0.0014667995293472966,
+          0.0014667995293472969,
+          0.0014667996198336325,
+          0.0015823608868377771,
+          0.0017991051910261771,
+          0.0017991051910296988,
+          0.0017991051910296995,
+          0.0017991051910297,
+          0.0017991051910297006,
+          0.0017991051910297008,
+          0.0017991051910297008,
+          0.001799105324281452,
+          0.001961471985745032,
+          0.002235640138423311,
+          0.0033672853182640378,
+          0.007573108748167728,
+          0.010493483191712491,
+          0.017025864171544617,
+          0.03397906529911992,
+          0.06652762959327738,
+          0.18002897837112455,
+          0.2760992257115309,
+          0.4525846714063839,
+          0.894821324168552
+        ],
+        "gradient_components": [
+          0.00024774258172095365,
+          -0.00011577029295040358,
+          -1.7804248570656345e-05,
+          -9.366313953850705e-05,
+          -4.486129447275299e-05,
+          -3.016571059846994e-05,
+          -2.1501324450887685e-05,
+          4.030746742140235e-05,
+          -4.005756753215823e-05,
+          -1.099334006041079e-06,
+          3.209176200979114e-05,
+          4.272937538151723e-06,
+          5.893391721525764e-06,
+          -1.8158181264632852e-05,
+          6.200809733711673e-05,
+          5.2068018238480215e-05,
+          -4.311790733866578e-05,
+          -3.9111739238642145e-07,
+          -1.8521751610407235e-05,
+          1.426177249657754e-06,
+          1.7381692941902948e-06,
+          -4.579483078617714e-05,
+          -9.806903510070228e-06,
+          2.8952668794419825e-05,
+          -4.482437238951132e-05,
+          -2.2049296582100945e-05,
+          2.8083345298717854e-05,
+          -1.1108376002858056e-05,
+          -2.3687159563185322e-05,
+          -4.139383847497009e-05,
+          -6.494707866114549e-15,
+          8.086417119680666e-15,
+          -1.4562560692714195e-15,
+          -1.4570871283507631e-15,
+          4.973158975550213e-15,
+          -4.032845643168084e-16,
+          -1.3237803780856317e-10,
+          -6.945541951396584e-07,
+          -2.8779797096914e-05,
+          -2.7273246006610097e-05,
+          7.31240606416065e-05,
+          1.8390039948573087e-06,
+          -1.6090061181016738e-05,
+          -4.540408266218757e-06,
+          5.5182909866448705e-05,
+          0.00022572799552612007,
+          1.2029358447900682e-09,
+          -4.21689926761008e-14,
+          -1.290900508803492e-19,
+          -4.841417158392136e-19,
+          -8.198969316596329e-19,
+          4.432415167040959e-19,
+          6.954724844584242e-19,
+          -2.75181742447724e-07,
+          -9.198097182265407e-05,
+          1.6034502725585073e-09,
+          1.482172848935122e-18,
+          1.0368511256668695e-19,
+          -1.346520865344057e-18,
+          1.2205087774632719e-20,
+          2.493368910230803e-14,
+          -1.739920908956084e-19,
+          -2.3168007495980869e-07,
+          -0.00017391851277976799,
+          6.203845533515351e-05,
+          -0.0004529155736222716,
+          -0.00017054868191256623,
+          -0.0002250724282780996,
+          0.0005611277290079387,
+          0.0002574200335160477,
+          0.00020718208769078823,
+          -0.00017371407510392836,
+          -0.00032721804805782177,
+          -0.00029754115718195204,
+          0.001208972277175964
+        ],
+        "tau_round": 2.3361077071856963e-10,
+        "raw_numerical_sign_counts": {
+          "negative": 5,
+          "unresolved": 0,
+          "positive": 70
+        },
+        "sensitivity_scale": 6.6399352239790375,
+        "sensitivity_sign_counts": {
+          "negative": 0,
+          "unresolved": 75,
+          "positive": 0
+        },
+        "positive_condition_at_raw_scale": null,
+        "interval_certified": false
+      }
+    },
+    "gauge": [
+      {
+        "i": 0,
+        "j": 0,
+        "residual_norm": 1.0561508746915083e-14,
+        "sensitivity_scale": 6.639935284888492
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "residual_norm": 1.03155621172101e-14,
+        "sensitivity_scale": 6.639935284888492
+      },
+      {
+        "i": 0,
+        "j": 2,
+        "residual_norm": 1.0434091808826279e-14,
+        "sensitivity_scale": 6.639935284888492
+      },
+      {
+        "i": 1,
+        "j": 0,
+        "residual_norm": 2.7600487968706608e-14,
+        "sensitivity_scale": 6.63993528488849
+      },
+      {
+        "i": 1,
+        "j": 1,
+        "residual_norm": 9.642519078747708e-15,
+        "sensitivity_scale": 6.63993528488849
+      },
+      {
+        "i": 1,
+        "j": 2,
+        "residual_norm": 9.688938860109433e-15,
+        "sensitivity_scale": 6.63993528488849
+      },
+      {
+        "i": 2,
+        "j": 0,
+        "residual_norm": 1.7576435352781907e-14,
+        "sensitivity_scale": 6.639935284888491
+      },
+      {
+        "i": 2,
+        "j": 1,
+        "residual_norm": 6.27889071380143e-15,
+        "sensitivity_scale": 6.639935284888491
+      },
+      {
+        "i": 2,
+        "j": 2,
+        "residual_norm": 4.498796560146239e-15,
+        "sensitivity_scale": 6.639935284888491
+      }
+    ],
+    "GB_vertical": [
+      [
+        -5.797238167575573e-16,
+        1.335039886471587e-16,
+        -1.2805578670679608e-15
+      ],
+      [
+        1.1491860517680102e-16,
+        6.610960470156053e-17,
+        -1.271959908418341e-15
+      ],
+      [
+        5.911072201006697e-16,
+        -5.215416583513378e-16,
+        6.673478042838529e-16
+      ]
+    ],
+    "true_minus_jointGN_frobenius": 0.115537608573941,
+    "true_minus_reducedGN_frobenius": 0.10475510272309085,
+    "seconds": 0.010703428008127958,
+    "cost_before_checkpoint": {
+      "input_sha_bytes": 0,
+      "input_sha_checks": 0,
+      "input_sha_seconds": 0.0,
+      "decoded_arrays": 0,
+      "decoded_bytes": 0,
+      "decode_seconds": 0.0,
+      "decoded_label_residual_positions": 0,
+      "matrix_scalar_multiplies": 200124581,
+      "residual_matrix_scalar_multiplies": 69740795,
+      "contraction_scalar_multiplies": 3421824,
+      "residual_contraction_scalar_multiplies": 688128,
+      "kronecker_scalar_multiplies": 844124,
+      "norm_scalar_positions": 634579,
+      "attempted_thin_qr": 1,
+      "attempted_complete_qr": 1,
+      "attempted_svd": 1,
+      "attempted_eigh": 3,
+      "attempted_diagnostic_solve": 1,
+      "thin_qr_seconds": 0.00024112200480885804,
+      "complete_qr_seconds": 6.280801608227193e-05,
+      "svd_seconds": 5.8389996411278844e-05,
+      "eigh_seconds": 0.0006876780244056135,
+      "diagnostic_solve_seconds": 0.0001491490111220628,
+      "gauge_checks": 9,
+      "retained_array_bytes": 4062216,
+      "retained_array_seconds": 8.61717271618545e-05,
+      "journal_bytes_written": 477,
+      "journal_files_written": 1,
+      "journal_write_seconds": 0.000992018001852557,
+      "journal_encode_seconds": 0.0,
+      "journal_raw_array_bytes": 0,
+      "journal_readback_bytes": 0,
+      "journal_readback_files": 0,
+      "journal_readback_seconds": 0.0,
+      "journal_completed_checkpoints": 0
+    },
+    "seconds_before_checkpoint": 0.01179138501174748
+  },
+  "array_index": [
+    {
+      "key": "a",
+      "shape": [
+        994,
+        26
+      ],
+      "dtype": "float64",
+      "bytes": 206752,
+      "raw_sha256": "261beaf42fd3bd48a0aff42a6fb6fe6abaf891585c7841a2f693698874ec1449"
+    },
+    {
+      "key": "F",
+      "shape": [
+        3976,
+        84
+      ],
+      "dtype": "float64",
+      "bytes": 2671872,
+      "raw_sha256": "33fbef154282d2bf06f1947ce3d0da6b7fd54d4f8995f52dc30b85a036f926db"
+    },
+    {
+      "key": "r",
+      "shape": [
+        3976
+      ],
+      "dtype": "float64",
+      "bytes": 31808,
+      "raw_sha256": "e162a3cfaba99ec3791008d0a046f23fcd05192216e4fb8b0cd38f72ca35cf98"
+    },
+    {
+      "key": "GB",
+      "shape": [
+        84
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "4c264c3ee81f9656c5bfa52d308586dcb1445fb94e2f0d37887615981d926647"
+    },
+    {
+      "key": "Gu",
+      "shape": [
+        104
+      ],
+      "dtype": "float64",
+      "bytes": 832,
+      "raw_sha256": "c74212e8c958769b1dd8b5b9bdb3aed8336e6c727880f2f4ec9d2627b5537082"
+    },
+    {
+      "key": "M_data",
+      "shape": [
+        84,
+        104
+      ],
+      "dtype": "float64",
+      "bytes": 69888,
+      "raw_sha256": "da5b5c2cc0e430f9bcb0aee8cec8257125017c90439e12114d215ce5f95abd24"
+    },
+    {
+      "key": "M_mesh",
+      "shape": [
+        84,
+        104
+      ],
+      "dtype": "float64",
+      "bytes": 69888,
+      "raw_sha256": "e52bd8da85d5ce03c6f93a29c0a625740f72e51479013142da7b8bef466b6b72"
+    },
+    {
+      "key": "M_ridge",
+      "shape": [
+        84,
+        104
+      ],
+      "dtype": "float64",
+      "bytes": 69888,
+      "raw_sha256": "6b2f7a8e585fab036d1d164d920a85f0fca1b44e81df4d7bb92e4413f1cb43c6"
+    },
+    {
+      "key": "M",
+      "shape": [
+        84,
+        104
+      ],
+      "dtype": "float64",
+      "bytes": 69888,
+      "raw_sha256": "8f112d3ad055c95da614319a7f2a2635b422e5cab3059a03c4c72bf4d603f0c9"
+    },
+    {
+      "key": "a_QR_return_0",
+      "shape": [
+        994,
+        26
+      ],
+      "dtype": "float64",
+      "bytes": 206752,
+      "raw_sha256": "b93c225638156ba40c8bc402690865770dd278503386f56f55ea6b33729dca5e"
+    },
+    {
+      "key": "a_QR_return_1",
+      "shape": [
+        26,
+        26
+      ],
+      "dtype": "float64",
+      "bytes": 5408,
+      "raw_sha256": "828afec27ca4503be829ccda20915b7bb4ebe47414bf1f4cae1761b6573e1a79"
+    },
+    {
+      "key": "Ra_singular_values_return_0",
+      "shape": [
+        26
+      ],
+      "dtype": "float64",
+      "bytes": 208,
+      "raw_sha256": "314c33832cb770cf374e7e4d0a6a248c578b00d66d342384348a1da33858060c"
+    },
+    {
+      "key": "CF",
+      "shape": [
+        104,
+        84
+      ],
+      "dtype": "float64",
+      "bytes": 69888,
+      "raw_sha256": "87c13b5c0910a0971efff826fb42b2062364567ebad37cb807d054f67966ab5b"
+    },
+    {
+      "key": "DM_raw_return",
+      "shape": [
+        84,
+        104
+      ],
+      "dtype": "float64",
+      "bytes": 69888,
+      "raw_sha256": "964999c2f0c51315fc874382980fdbfd47236465ddeba61fb6a8f211a1072907"
+    },
+    {
+      "key": "H_jointGN",
+      "shape": [
+        84,
+        84
+      ],
+      "dtype": "float64",
+      "bytes": 56448,
+      "raw_sha256": "02281ac80721a659d4f13475bd51b3e355b1f5d8485fa27ad0cebc9a8a7e37fa"
+    },
+    {
+      "key": "H_reducedGN",
+      "shape": [
+        84,
+        84
+      ],
+      "dtype": "float64",
+      "bytes": 56448,
+      "raw_sha256": "4522fb6e75fef8e0994cb67c505269369cb864ec88be2d4ea3ce2037643b17fd"
+    },
+    {
+      "key": "H_true",
+      "shape": [
+        84,
+        84
+      ],
+      "dtype": "float64",
+      "bytes": 56448,
+      "raw_sha256": "cfe183ad7edb0cac326f7a62a4dd19884df4ee7b2a952b27138a072807c409a5"
+    },
+    {
+      "key": "H_QR_Schur_crosscheck",
+      "shape": [
+        84,
+        84
+      ],
+      "dtype": "float64",
+      "bytes": 56448,
+      "raw_sha256": "724542f9ac5196e103dc4607af6804c0a2f56e3c4e11195a786a8341a15abf21"
+    },
+    {
+      "key": "B_complete_QR_return_0",
+      "shape": [
+        28,
+        28
+      ],
+      "dtype": "float64",
+      "bytes": 6272,
+      "raw_sha256": "dac44bbef05531b38e70beba503ffcb36e0119833365b0ee9bc9dda8f15017ec"
+    },
+    {
+      "key": "B_complete_QR_return_1",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "2c5b820109e2f88af646d1663a0bedd39de4bc71077aae2d0149ac290530a193"
+    },
+    {
+      "key": "Qperp",
+      "shape": [
+        28,
+        25
+      ],
+      "dtype": "float64",
+      "bytes": 5600,
+      "raw_sha256": "9c3f0b65a31ce000bb358d2cecba3ecb16006ffa6a990b2d26e1860ebc32ecc5"
+    },
+    {
+      "key": "horizontal_gradient",
+      "shape": [
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 600,
+      "raw_sha256": "5870f906799dec4d2533e9e086c5c66b3f0c8f0fce1f16ef5854cb4499f0bb1a"
+    },
+    {
+      "key": "Hh_jointGN_unsymmetrized",
+      "shape": [
+        75,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 45000,
+      "raw_sha256": "64c14d13f3c480a7d6896d01316669381afb5bbd081decff9b4b28987a6edf5c"
+    },
+    {
+      "key": "Hh_reducedGN_unsymmetrized",
+      "shape": [
+        75,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 45000,
+      "raw_sha256": "89f3116b4e1a516ce8baa1cd71e51c3df64c750921afdbd36ee8b6b7be70ef58"
+    },
+    {
+      "key": "Hh_true_unsymmetrized",
+      "shape": [
+        75,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 45000,
+      "raw_sha256": "03fe1fcf98bf5fc853a1a01ac2ecd80de27b14054f3c2f5794805e890dfc6c71"
+    },
+    {
+      "key": "jointGN_eigh_return_0",
+      "shape": [
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 600,
+      "raw_sha256": "3820fd79ac4c45f22b360792a352990849f783b505ebc7e44c2fad5a20fe72b8"
+    },
+    {
+      "key": "jointGN_eigh_return_1",
+      "shape": [
+        75,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 45000,
+      "raw_sha256": "49576e2d51384e6d72a376d7b4081c730813e76bb1bd05f70522bb24bff145f5"
+    },
+    {
+      "key": "jointGN_gradient_components",
+      "shape": [
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 600,
+      "raw_sha256": "17158b0f5bd56908dd0edb2c12380d99d3aa62012b1b6f86bc2003fc163d6369"
+    },
+    {
+      "key": "reducedGN_eigh_return_0",
+      "shape": [
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 600,
+      "raw_sha256": "e3ca16ee92a7cd66ab18f3e3d0b15405ad3505e6a0d9b635d79d1f13df223c5e"
+    },
+    {
+      "key": "reducedGN_eigh_return_1",
+      "shape": [
+        75,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 45000,
+      "raw_sha256": "d7f55b86a513210f9d76608c96499085d91e70ee5635342097d52ae0111ff86d"
+    },
+    {
+      "key": "reducedGN_gradient_components",
+      "shape": [
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 600,
+      "raw_sha256": "9e50012033b894cb80100904ed90022bd16574c029a6c9c87a92da554ba001a2"
+    },
+    {
+      "key": "true_eigh_return_0",
+      "shape": [
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 600,
+      "raw_sha256": "f176bb656aaf69e212d0f2a6c582c90cc7551ea856f4858b210ec31a6587ab8f"
+    },
+    {
+      "key": "true_eigh_return_1",
+      "shape": [
+        75,
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 45000,
+      "raw_sha256": "336241f3bd06d5170f48814bd3376db1c4d7c20ed7f70c5cda86cb7a163bc933"
+    },
+    {
+      "key": "true_gradient_components",
+      "shape": [
+        75
+      ],
+      "dtype": "float64",
+      "bytes": 600,
+      "raw_sha256": "c2a1e0511e3c33719666892416d11ddc21837ce855f262504c2c62b972171ed2"
+    },
+    {
+      "key": "gauge_0_0_residual",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "b453ca406765a34df2b007f77e69ea490e4c434f3a6527304089f3e9106362bd"
+    },
+    {
+      "key": "gauge_0_1_residual",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "dcd92b2c6de2edb6a3209ebbccf0a53a0211da0a1339f1639182fe87d77ce6e7"
+    },
+    {
+      "key": "gauge_0_2_residual",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "4493d6bfac3cdd66cdfd9df4d450e8908e885fe1c509756c672bc665423701ba"
+    },
+    {
+      "key": "gauge_1_0_residual",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "d6e9dfc3d035c77f7ff016bd256e8b24ed35f5561596dc7a3eb609cab0190850"
+    },
+    {
+      "key": "gauge_1_1_residual",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "85c26e17a9f1ee073396bba42f879b2a230b3cb2e3624a7459f1ebaf7ec02754"
+    },
+    {
+      "key": "gauge_1_2_residual",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "017dd961aee35b1e6ef0c1137c6924e74dce1a1da2715a0630c60d05ef891fbb"
+    },
+    {
+      "key": "gauge_2_0_residual",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "0cdee7510f31a3a8832411270cf9ffef42540be1839b947e0356f73533ab551b"
+    },
+    {
+      "key": "gauge_2_1_residual",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "67918b94a81b240266a797c0e68f9086ecd702f840861548defa6f7663f26b11"
+    },
+    {
+      "key": "gauge_2_2_residual",
+      "shape": [
+        28,
+        3
+      ],
+      "dtype": "float64",
+      "bytes": 672,
+      "raw_sha256": "8b1c767462ebd0c0766b9730f44984530d84b57eae521bdbe0a2883406ff82d2"
+    }
+  ]
+}

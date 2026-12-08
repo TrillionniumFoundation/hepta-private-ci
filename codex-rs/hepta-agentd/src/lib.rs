@@ -42,6 +42,34 @@ mod cell_semantic_provider;
 mod cell_semantic_research;
 mod cell_semantic_source;
 mod cell_semantic_wire;
+mod policy_eligible_tool_exposure_v2;
+pub use policy_eligible_tool_exposure_v2::{PolicyEligibleToolExposureV2, PolicyToolContextV2,
+    PolicyToolObservationV2, PolicyToolOperationV2, PolicyToolResolutionV2,
+    PolicyToolStageReadEvidenceV2, PolicyToolStageReadFactV2, PolicyToolStageReadInputsV2};
+mod frozen_software_feature_basis;
+mod frozen_software_feature_source;
+#[cfg(unix)]
+mod frozen_software_feature_process;
+#[cfg(unix)]
+mod research_frozen_features_entry;
+#[cfg(unix)]
+mod research_frozen_program_entry;
+#[cfg(unix)]
+mod research_fresh_readout_entry;
+mod authored_goal_error_root;
+pub use frozen_software_feature_basis::FrozenSoftwareFeatureBasisV1;
+pub use frozen_software_feature_source::{FrozenSoftwareFeaturesV1,FrozenSoftwareActivationV1};
+#[cfg(unix)]
+pub use frozen_software_feature_process::{FrozenSoftwareFeatureProcessV1,FrozenSoftwareFeatureProcessConfigV1,FrozenFeatureDeviceV1};
+#[cfg(unix)]
+pub use research_frozen_features_entry::{ResearchFeatureCaptureModeV1,ResearchFrozenFeatureCaptureV1,capture_research_frozen_features_v1};
+#[cfg(unix)]
+pub use research_frozen_program_entry::{ResearchReadoutMemoryModeV1,ResearchFrozenProgramTaskV1,ResearchFrozenProgramResultV1,ResearchReadoutShadowPlanV1,execute_research_frozen_program_v1,execute_research_frozen_program_shadow_v1};
+#[cfg(unix)]
+pub use research_frozen_program_entry::{ResearchReadoutSourceSessionPlanV2,execute_research_frozen_program_session_shadow_v2};
+#[cfg(unix)]
+pub use research_fresh_readout_entry::{ResearchOriginalReceptionReferenceV1,ResearchFreshReadoutTaskV1,ResearchFreshReadoutResultV1,train_research_fresh_readout_v1,train_publish_research_fresh_readout_v1,recover_research_fresh_readout_v1};
+pub use authored_goal_error_root::{AuthoredGoalErrorRootV1,AuthoredGoalErrorRootPinsV1,AUTHORED_GOAL_ERROR_ROOT_PROFILE_V1};
 pub mod cell_split_owner;
 mod client;
 mod cognitive_context;
@@ -90,6 +118,26 @@ mod event_memory_completed;
 #[cfg(unix)]
 mod event_memory_process;
 #[cfg(unix)]
+mod learning_process_profile;
+#[cfg(unix)]
+mod policy_tool_state_process;
+#[cfg(unix)]
+mod policy_tool_state_codec;
+#[cfg(unix)]
+mod policy_tool_state_request;
+#[cfg(unix)]
+mod policy_tool_state_completed;
+#[cfg(unix)]
+mod policy_tool_state_history;
+#[cfg(unix)]
+mod learning_model_dispatch;
+#[cfg(unix)]
+mod policy_tool_state_update;
+#[cfg(unix)]
+mod authored_tool_state_root;
+#[cfg(unix)]
+mod policy_tool_artifact_lineage;
+#[cfg(unix)]
 mod event_memory_process_recovery;
 #[cfg(unix)]
 mod event_memory_process_source;
@@ -108,6 +156,10 @@ mod registered_software_result;
 mod registered_verification_controller;
 #[cfg(unix)]
 mod registered_verification_plan;
+#[cfg(unix)]
+mod registered_verification_perception;
+#[cfg(unix)]
+mod registered_fixed_decision;
 mod reserved_terminal_source_binding;
 mod runtime;
 mod runtime_tasks;
@@ -597,6 +649,8 @@ mod population_capsule_decode;
 #[cfg(unix)]
 mod population_capsule_source;
 #[cfg(unix)]
+mod policy_tool_state_dataset;
+#[cfg(unix)]
 pub use cognitive_current_cut_host::HostCurrentCutMemoryErrorV1;
 #[cfg(unix)]
 pub use cognitive_current_cut_host::HostCurrentCutMemoryV1;
@@ -612,4 +666,17 @@ pub use cognitive_current_cut_host::host_memory_recovery_binding_v1;
 #[cfg(unix)]
 mod research_learning_namespace;
 #[cfg(unix)]
-pub use research_learning_namespace::{NewResearchLearningNamespaceV1,ResearchLearningNamespaceV1,ResearchLearningNamespacePinV1,ResearchLearningPathsV1};
+pub use research_learning_namespace::NewResearchLearningNamespaceV1;
+#[cfg(unix)]
+pub use research_learning_namespace::ResearchLearningNamespacePinV1;
+#[cfg(unix)]
+pub use research_learning_namespace::ResearchLearningNamespaceV1;
+#[cfg(unix)]
+pub use research_learning_namespace::ResearchLearningPathsV1;
+
+#[cfg(unix)]
+mod file_learning_custody;
+#[cfg(unix)]
+pub use file_learning_custody::{FileLearningSignerConfigV1,FileRegisteredProgramObserverV1,FileSnapshotEvaluatorV1,FileRegisteredVerificationGeneratorV1};
+#[cfg(unix)]
+pub use file_learning_custody::{FileSelfEvolutionSelectorV2,FileSelfEvolutionSelectionAttemptV2};

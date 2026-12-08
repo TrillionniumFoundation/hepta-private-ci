@@ -1,0 +1,13 @@
+# 新冻结软件特征与零读出头：独立只读检查
+
+只读核对 runtime 源链a376e35、38e9f98、30072d2、51853ca、32d8c05、acfdeca，未运行模型或旧程序，未修改其工作树。结论针对实际源码边界，实际新Qwen forward及联合Rust测试仍须由该工作线给出原件。
+
+零初始化根的全部3073个f64由固定律显式产生：1024个+0均值、1024个32尺度、1024个+0系数与一个+0偏置。恢复读取完整framed原字节、重新构造全payload再逐byte比较，所以不能只换hash把非零系数、旧均值/尺度、负零或旧校准伪装成authored root。独立新profile与lineage绑定外部frozen basis；DatasetIndependent只适用于这些新写明的常数readout参数，不适用于预训练Qwen。estimate_goal_error的0.5是未校准常数诊断，没有由此获得概率资格、训练或采用。
+
+新Feature service只接受两个同spec的公开Python程序，body没有target/outcome/risk/split字段；只调用冻结Qwen最后prompt token的完整1024维signed FP32 hidden state。Python没有调用旧head_score或calibration；Rust独立核tensor FP32LE、完整view/evidence、feature operation、源manifest、basis/base和两次forward/token增量。旧backend会同时加载两个固定底座，这部分asset/load操作与耗时仍留在原journal/完整process cost，不能只报两个forward而抹掉加载成本。
+
+正常CLI在执行前检查研究namespace learning权利，执行后保留真实结果并再检查当前权利；执行/恢复分开，恢复仅查原private文件没有spawn fallback。它当前输出native_training_dataset=null、training_updates=0、NO_ADOPTION，这与已完成范围一致。完整当前Memory/Dataset/训练/模型采用仍不能由这些描述自行补出。
+
+需要保持的目标区别：当前software_messages固定语义是“此Python函数是否会在独立有限隐藏suite上至少失败一次”，而工具v2是带stage CAS的真实world状态/动作/目标流程。公开软件context只接numeric/sequence/text，不能直接承载新tool-state view。软件合法新Outcome应来自其实际独立checker；tool goal标签必须额外绑定预先目标和fresh执行，不能混用两个标签口径或继承旧校准。新零头也不能被叫作已具有事件概率校准。
+
+当前runtime身份声明的边界也要准确：SoftwareBackend的backend identity包含版本、device、模型类源码与TorchBackend实现摘要；feature terminal记录的是实际Python路径配置下的源码/资产/basis与结果、elapsed，未把解释器和Torch核心二进制内容SHA纳入该新source frame。它可保存实际观测到的tensor字节，但不能仅凭现字段宣称完整数值runtime逐bit可复现。若后续同预算机制对照要求更强运行时固定，应作为独立新epoch补足实际依赖pins和输入/设备语义，不改写本轮原事实或将其误标为已验证。

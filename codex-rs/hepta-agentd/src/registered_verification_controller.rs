@@ -9,29 +9,27 @@ use crate::RegisteredSoftwareActionRequestV1;
 use crate::RegisteredSoftwareOutcomeOwnerV1;
 use crate::SemanticPredictionResultV1;
 use crate::SoftwarePredictionObservationV1;
+use crate::FrozenSoftwareFeaturesV1;
+use crate::registered_software_action::RegisteredSoftwareFeedbackV1;
+use crate::registered_verification_perception::RegisteredProgramPerceptionV1;
+use crate::registered_fixed_decision::original_fixed_decision;
 use crate::cell_semantic_process::write_new;
 use crate::cell_semantic_wire::public_canonical_bytes;
 use crate::registered_software_process::RegisteredProcessSourceV1;
 use crate::registered_software_process::stage_registered_process;
 use crate::registered_verification_plan::RegisteredVerificationPlanV1;
-use crate::registered_verification_plan::controller_code_digest;
 use codex_hepta_contracts::AuthorityClock;
 use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseBinding;
 use codex_hepta_contracts::claim_final_use;
 use codex_hepta_contracts::dispatch_final_use_with_witness;
 use codex_hepta_learning_ledger::AuthenticatedPrincipalV1;
-use codex_hepta_learning_ledger::CandidateSetCompletenessReceiptV1;
 use codex_hepta_learning_ledger::HistoricalAppendStateV1;
 use codex_hepta_learning_ledger::LedgerWriter;
 use codex_hepta_learning_ledger::ProductionDecisionV2;
 use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
-use codex_hepta_learning_ledger::candidate_ids_digest_v2;
-use codex_hepta_learning_ledger::candidate_order_digest_v2;
 use codex_hepta_learning_ledger::decision_signing_payload_v2;
 use codex_hepta_types::Digest32;
-use codex_hepta_types::ProbabilityQ32;
-use codex_hepta_types::StableId;
 use std::fs::File;
 use std::sync::Arc;
 use std::sync::Mutex;
@@ -53,14 +51,14 @@ pub struct RegisteredVerificationControllerV1 {
     outcomes: Arc<RegisteredSoftwareOutcomeOwnerV1>,
     final_use: FinalUseAuthority,
     grants: Arc<dyn AgentdFinalUseGrantProvider>,
-    feedback: Arc<ObservedGoalErrorFeedbackConsumerV1>,
+    feedback: RegisteredSoftwareFeedbackV1,
     claimed: Mutex<bool>,
 }
 
 pub(crate) struct PreparedRegisteredVerificationV1 {
     pub(crate) request: RegisteredSoftwareActionRequestV1,
     pub(crate) plan: Arc<RegisteredVerificationPlanV1>,
-    pub(crate) prediction: SoftwarePredictionObservationV1,
+    pub(crate) prediction: RegisteredProgramPerceptionV1,
     pub(crate) original: NativeTerminalDecisionV1,
     pub(crate) learning: Arc<IntuitionPolicyLearningSink>,
     pub(crate) decision_event: Digest32,
@@ -119,55 +117,32 @@ impl RegisteredVerificationControllerV1 {
             outcomes,
             final_use,
             grants,
-            feedback,
+            feedback: RegisteredSoftwareFeedbackV1::ObservedGoalError(feedback),
             claimed: Mutex::new(false),
         })
     }
 
+    /// The source receiver belongs to this exact Outcome owner. This branch
+    /// invokes no legacy model, fitting consumer or selected-policy adoption.
+    pub fn for_native_reception(
+        plan:Arc<RegisteredVerificationPlanV1>,generator:Arc<dyn RegisteredVerificationGeneratorV1>,
+        outcomes:Arc<RegisteredSoftwareOutcomeOwnerV1>,final_use:FinalUseAuthority,
+        grants:Arc<dyn AgentdFinalUseGrantProvider>,receiver:Arc<crate::RegisteredProgramReceptionOwnerV1>,
+    ) -> SemanticPredictionResultV1<Self> {
+        receiver.require_original_owner(&outcomes)?;
+        outcomes.require_independent_subject(&plan.intent.subject)?;
+        Ok(Self {plan,generator,outcomes,final_use,grants,feedback:RegisteredSoftwareFeedbackV1::NativeOriginalReception(receiver),claimed:Mutex::new(false)})
+    }
+
     fn prepare(
         &self,
-        prediction: SoftwarePredictionObservationV1,
+        prediction: RegisteredProgramPerceptionV1,
     ) -> SemanticPredictionResultV1<PreparedRegisteredVerificationV1> {
-        self.plan.require_prediction(&prediction)?;
+        prediction.require_plan(&self.plan)?;
         let clock = self.outcomes.original_clock();
         let now = clock.now_unix_ms()?;
-        let ids = vec![
-            StableId::new("program.left")?,
-            StableId::new("program.right")?,
-            StableId::new("abstain")?,
-        ];
-        let support = Digest32::of_parts(&[
-            b"hepta.fixed-registered-verification-decision.v1",
-            self.plan.digest.as_array(),
-            prediction.source_digest().as_array(),
-        ]);
-        let decision = ProductionDecisionV2 {
-            record_id: StableId::new(format!("registered-verification:{support}"))?,
-            episode_id: StableId::new(&self.plan.intent.run_id)?,
-            run_snapshot_digest: self.plan.digest,
-            objective_digest: self.plan.intent.objective,
-            policy_digest: controller_code_digest(),
-            candidate_ids: ids.clone(),
-            selected_candidate_id: ids[0].clone(),
-            selected_propensity: ProbabilityQ32::ONE,
-            completeness: CandidateSetCompletenessReceiptV1 {
-                set_id: StableId::new(format!("registered-set:{support}"))?,
-                state_digest: prediction.source_digest(),
-                generator_id: self.generator.principal().principal_id,
-                generator_code_digest: controller_code_digest(),
-                grammar_digest: Digest32::of_bytes(
-                    b"registered program.left, program.right, abstain; complete finite support",
-                ),
-                hard_filter_digest: self.plan.intent.workload,
-                truncation_digest: Digest32::of_bytes(b"no candidate truncation"),
-                candidates_digest: candidate_ids_digest_v2(&ids),
-                candidate_count: 3,
-                omitted_count_bound: 0,
-                canonical_order_digest: candidate_order_digest_v2(&ids),
-                complete_for_generator: true,
-            },
-            support_digest: support,
-        };
+        let decision=original_fixed_decision(&self.plan,prediction.source_digest(),&self.generator.principal())?;
+        let support=decision.support_digest;
         let evidence = self.generator.sign_decision(&decision, now)?;
         let (original, history) =
             self.outcomes
@@ -195,18 +170,14 @@ impl RegisteredVerificationControllerV1 {
                         history,
                     ))
                 })??;
-        let activation = prediction
-            .activations()
-            .iter()
-            .find(|a| a.candidate_id() == "program.left")
-            .ok_or("original registered left feature missing")?;
+        let evidence=prediction.candidate_evidence("program.left")?;
         let request = RegisteredSoftwareActionRequestV1 {
             schema: "hepta.registered-software-action.v1".into(),
             run_id: self.plan.intent.run_id.clone(),
             action_id: format!("registered-verification:{support}"),
             episode_id: self.plan.intent.episode_id.clone(),
             candidate_id: "program.left".into(),
-            public_evidence_sha256: activation.evidence_digest().to_string(),
+            public_evidence_sha256: evidence.to_string(),
             policy_receipt_sha256: history.append.event_digest.to_string(),
         };
         Ok(PreparedRegisteredVerificationV1 {
@@ -231,6 +202,19 @@ impl RegisteredVerificationControllerV1 {
         &self,
         prediction: SoftwarePredictionObservationV1,
     ) -> SemanticPredictionResultV1<serde_json::Value> {
+        self.execute_perception(RegisteredProgramPerceptionV1::Legacy(prediction)).await
+    }
+
+    /// One actual frozen-feature program transaction. Only the native original
+    /// reception branch is legal; a raw feature vector is not a legacy model.
+    pub async fn execute_frozen_features_once(&self,features:FrozenSoftwareFeaturesV1) -> SemanticPredictionResultV1<serde_json::Value> {
+        if !matches!(&self.feedback,RegisteredSoftwareFeedbackV1::NativeOriginalReception(_)) {
+            return Err("frozen-feature verification requires its original native reception owner".into());
+        }
+        self.execute_perception(RegisteredProgramPerceptionV1::Frozen(features)).await
+    }
+
+    async fn execute_perception(&self,prediction:RegisteredProgramPerceptionV1) -> SemanticPredictionResultV1<serde_json::Value> {
         {
             let mut claimed = self
                 .claimed

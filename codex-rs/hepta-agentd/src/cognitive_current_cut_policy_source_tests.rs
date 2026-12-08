@@ -3,6 +3,9 @@ use super::*;
 #[path = "current_artifact_replay_source_tests.rs"]
 mod artifact_tests;
 
+#[path = "policy_tool_artifact_lineage_tests.rs"]
+mod tool_artifact_lineage_tests;
+
 async fn granted(
     c: &Context,
     owner: &HostCurrentCutMemoryV1,

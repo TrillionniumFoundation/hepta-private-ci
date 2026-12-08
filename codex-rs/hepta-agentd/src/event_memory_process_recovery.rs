@@ -3,9 +3,9 @@ use crate::EventMemoryProcessConfigV1;
 use crate::cell_semantic_process::read_bounded;
 use crate::cell_semantic_process::read_pinned;
 use crate::cell_semantic_wire::SemanticPredictionResultV1 as Result;
-use crate::event_memory_process::BOOTSTRAP;
 use crate::event_memory_process::CapturedEventMemoryUpdateV1;
 use crate::event_memory_process::EventMemoryProcessTerminalV1;
+use crate::learning_process_profile::LearningProcessProfileV1;
 use crate::source_memory_raw::RawObject;
 use codex_hepta_types::Digest32;
 use std::path::Path;
@@ -18,8 +18,12 @@ impl CapturedEventMemoryUpdateV1 {
         directory: &Path,
         expected_request: &[u8],
     ) -> Result<Self> {
-        config.check_original_package(directory)?;
-        let request = read_bounded(&directory.join("REQUEST.json"), 4 * 1024 * 1024)?;
+        Self::recover_profile(config, directory, expected_request, LearningProcessProfileV1::EventCounts)
+    }
+
+    pub(crate) fn recover_profile(config: &EventMemoryProcessConfigV1, directory: &Path, expected_request: &[u8], profile: LearningProcessProfileV1) -> Result<Self> {
+        config.check_original_package_profile(directory, profile)?;
+        let request = read_bounded(&directory.join("REQUEST.json"), u64::try_from(profile.io_limit())?)?;
         if request != expected_request {
             return Err("original process request differs".into());
         }
@@ -43,7 +47,7 @@ impl CapturedEventMemoryUpdateV1 {
             stdout: read_pinned(
                 &directory.join("stdout.json"),
                 crate::cell_semantic_wire::require_digest(&record.stdout_sha256)?,
-                4 * 1024 * 1024,
+                u64::try_from(profile.io_limit())?,
             )?,
             stderr: read_pinned(
                 &directory.join("stderr.log"),
@@ -53,7 +57,7 @@ impl CapturedEventMemoryUpdateV1 {
             terminal,
             preparation,
         };
-        result.check_transport(config)?;
+        result.check_transport_profile(config, profile)?;
         Ok(result)
     }
 
@@ -61,22 +65,26 @@ impl CapturedEventMemoryUpdateV1 {
         &self,
         config: &EventMemoryProcessConfigV1,
     ) -> Result<EventMemoryProcessTerminalV1> {
-        config.validate()?;
+        self.check_transport_profile(config, LearningProcessProfileV1::EventCounts)
+    }
+
+    pub(crate) fn check_transport_profile(&self, config: &EventMemoryProcessConfigV1, profile: LearningProcessProfileV1) -> Result<EventMemoryProcessTerminalV1> {
+        config.validate_profile(profile)?;
         if self.terminal.len() > 8192
             || self.preparation.len() > 4096
-            || self.request.len() > 4 * 1024 * 1024
-            || self.stdout.len() > 4 * 1024 * 1024
+            || self.request.len() > profile.io_limit()
+            || self.stdout.len() > profile.io_limit()
             || self.stderr.len() > 64 * 1024
         {
             return Err("bounded complete process records required".into());
         }
         let preparation = RawObject::parse(&self.preparation)?;
         preparation.fields("schema source_sha256 runtime_sha256 python_sha256 bootstrap_sha256 maximum_elapsed_nanos private_source_staging_nanos input_authority")?;
-        if preparation.text("schema")? != "hepta.event-memory-process-preparation.v1"
+        if preparation.text("schema")? != profile.schemas()[0]
             || preparation.digest("source_sha256")? != Digest32::of_bytes(&config.manifest_bytes()?)
             || preparation.digest("runtime_sha256")? != config.runtime_sha256
             || preparation.digest("python_sha256")? != config.python_sha256
-            || preparation.digest("bootstrap_sha256")? != Digest32::of_bytes(BOOTSTRAP.as_bytes())
+            || preparation.digest("bootstrap_sha256")? != Digest32::of_bytes(profile.bootstrap().as_bytes())
             || u128::from(preparation.count("maximum_elapsed_nanos")?)
                 != config.maximum_elapsed.as_nanos()
             || preparation.count("private_source_staging_nanos")? == 0
@@ -85,7 +93,7 @@ impl CapturedEventMemoryUpdateV1 {
             return Err("original preparation differs from exact host configuration".into());
         }
         let record: EventMemoryProcessTerminalV1 = serde_json::from_slice(&self.terminal)?;
-        if record.schema != "hepta.event-memory-process-terminal.v1"
+        if record.schema != profile.schemas()[1]
             || record.child_pid == 0
             || record.process_elapsed_nanos == 0
             || record.preparation_sha256 != Digest32::of_bytes(&self.preparation).to_string()

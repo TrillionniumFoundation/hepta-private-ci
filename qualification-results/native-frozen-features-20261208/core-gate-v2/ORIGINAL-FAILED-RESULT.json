@@ -1,0 +1,63 @@
+{
+  "adoption": "NO_ADOPTION",
+  "changed_files": [],
+  "executed_tests": {
+    "TEST-AGENTD": 433,
+    "TEST-LEDGER": 174
+  },
+  "new_neural_forwards": 0,
+  "new_programs": 0,
+  "new_science_n": 0,
+  "records": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-learning-ledger",
+        "--retries",
+        "0",
+        "--success-output",
+        "immediate"
+      ],
+      "label": "TEST-LEDGER",
+      "returncode": 0,
+      "wall_ns": 56874476845
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--retries",
+        "0",
+        "--success-output",
+        "immediate"
+      ],
+      "label": "TEST-AGENTD",
+      "returncode": 100,
+      "wall_ns": 664690200833
+    }
+  ],
+  "required_tests": {
+    "TEST-AGENTD": {
+      "actual_root_enrolled_artifact_owner_cold_opens_only_original_custody_floor_and_roles": true,
+      "policy_eligible_tool_exposure_v2": true,
+      "retained_signer_and_ledger_arc_share_the_original_namespace_permanent_root_gate": true
+    },
+    "TEST-LEDGER": {
+      "historical_freeze_cannot_hide_a_real_current_source_correction": true,
+      "original_freeze_after_signature_expiry_still_requires_actual_prefix_and_current_owner": true
+    }
+  },
+  "result": "FAILED",
+  "schema": "hepta.native-fresh-readout-core-gate.v2",
+  "source_commit": "6e354add7d8bcef1f43cdd71ecf84318857cf6f4",
+  "source_files": 10769,
+  "source_sync_sha256": "92193f9cb51231bae23405c732e71ce8693ba968c9badbcc2ae95195fb5436a4",
+  "source_uncommitted_changes": [],
+  "test_pass": false,
+  "test_source_unchanged": true,
+  "tests_after_fix_or_fmt": 0
+}

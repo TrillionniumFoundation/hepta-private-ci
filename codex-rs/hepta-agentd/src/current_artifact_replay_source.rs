@@ -139,7 +139,7 @@ pub(crate) struct CurrentArtifactReplaySourceV1 {
     reader: ArtifactOwnerCurrentReaderV1,
     candidate: RefCell<RevalidatingCandidate>,
     #[cfg(test)]
-    after_read_delay: RefCell<Option<(ArtifactReadDelayTargetV1, std::time::Duration)>>,
+    after_read_delay: RefCell<Option<(ArtifactReadDelayTargetV1, u32, std::time::Duration)>>,
     #[cfg(test)]
     delayed_reads: std::cell::Cell<u32>,
 }
@@ -163,7 +163,18 @@ impl CurrentArtifactReplaySourceV1 {
         delay: std::time::Duration,
     ) {
         assert!(delay <= std::time::Duration::from_secs(5));
-        *self.after_read_delay.borrow_mut() = Some((target, delay));
+        *self.after_read_delay.borrow_mut() = Some((target, 0, delay));
+    }
+    #[cfg(test)]
+    pub(crate) fn delay_current_read_after_for_test(
+        &self,
+        target: ArtifactReadDelayTargetV1,
+        matching_reads_before_delay: u32,
+        delay: std::time::Duration,
+    ) {
+        assert!(matching_reads_before_delay <= 64);
+        assert!(delay <= std::time::Duration::from_secs(5));
+        *self.after_read_delay.borrow_mut() = Some((target, matching_reads_before_delay, delay));
     }
     #[cfg(test)]
     pub(crate) fn delayed_current_reads_for_test(&self) -> u32 {
@@ -206,12 +217,16 @@ impl CurrentArtifactReplaySourceV1 {
                     OwnerCheck::ReaderOnly => ArtifactReadDelayTargetV1::ReaderOnly,
                     OwnerCheck::SameOwner(_) => ArtifactReadDelayTargetV1::SameOwner,
                 };
-                if let Some((expected, duration)) = delay.as_ref()
+                if let Some((expected, remaining, duration)) = delay.as_mut()
                     && *expected == target
                 {
-                    std::thread::sleep(*duration);
-                    self.delayed_reads.set(self.delayed_reads.get() + 1);
-                    *delay = None;
+                    if *remaining > 0 {
+                        *remaining -= 1;
+                    } else {
+                        std::thread::sleep(*duration);
+                        self.delayed_reads.set(self.delayed_reads.get() + 1);
+                        *delay = None;
+                    }
                 }
             }
             let started = std::time::Instant::now();

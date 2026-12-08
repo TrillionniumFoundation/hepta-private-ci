@@ -1,0 +1,205 @@
+{
+  "schema": "hepta.QR-bound-source-only-preflight.v1",
+  "new_numeric_array_decodes": 0,
+  "new_fits": 0,
+  "new_decompositions": 0,
+  "new_solves": 0,
+  "source_AST_compile_import": "PASS",
+  "forbidden_new_solver_calls": [],
+  "matrix_products_per_point": [
+    {
+      "name": "Qa_Ra",
+      "left": [
+        994,
+        26
+      ],
+      "right": [
+        26,
+        26
+      ],
+      "scalar_multiplies": 671944
+    },
+    {
+      "name": "QaT_Qa",
+      "left": [
+        26,
+        994
+      ],
+      "right": [
+        994,
+        26
+      ],
+      "scalar_multiplies": 671944
+    },
+    {
+      "name": "QperpT_Qperp",
+      "left": [
+        25,
+        28
+      ],
+      "right": [
+        28,
+        25
+      ],
+      "scalar_multiplies": 17500
+    },
+    {
+      "name": "QaT_r",
+      "left": [
+        26,
+        994
+      ],
+      "right": [
+        994,
+        4
+      ],
+      "scalar_multiplies": 103376
+    },
+    {
+      "name": "F_T",
+      "left": [
+        3976,
+        84
+      ],
+      "right": [
+        84,
+        75
+      ],
+      "scalar_multiplies": 25048800
+    },
+    {
+      "name": "Tt_M",
+      "left": [
+        75,
+        84
+      ],
+      "right": [
+        84,
+        104
+      ],
+      "scalar_multiplies": 655200
+    },
+    {
+      "name": "Tt_D",
+      "left": [
+        75,
+        84
+      ],
+      "right": [
+        84,
+        104
+      ],
+      "scalar_multiplies": 655200
+    },
+    {
+      "name": "CF_T",
+      "left": [
+        104,
+        84
+      ],
+      "right": [
+        84,
+        75
+      ],
+      "scalar_multiplies": 655200
+    },
+    {
+      "name": "QaT_Fh_reshaped",
+      "left": [
+        26,
+        994
+      ],
+      "right": [
+        994,
+        300
+      ],
+      "scalar_multiplies": 7753200
+    },
+    {
+      "name": "Dh_R",
+      "left": [
+        75,
+        104
+      ],
+      "right": [
+        104,
+        104
+      ],
+      "scalar_multiplies": 811200
+    }
+  ],
+  "matrix_scalar_multiplies_per_point": 37043564,
+  "matrix_scalar_multiplies_all_eight": 296348512,
+  "metadata_selected_shapes": {
+    "a": [
+      994,
+      26
+    ],
+    "F": [
+      3976,
+      84
+    ],
+    "r": [
+      3976
+    ],
+    "M": [
+      84,
+      104
+    ],
+    "a_QR_return_0": [
+      994,
+      26
+    ],
+    "a_QR_return_1": [
+      26,
+      26
+    ],
+    "Ra_singular_values_return_0": [
+      26
+    ],
+    "CF": [
+      104,
+      84
+    ],
+    "DM_raw_return": [
+      84,
+      104
+    ],
+    "Qperp": [
+      28,
+      25
+    ],
+    "Hh_true_unsymmetrized": [
+      75,
+      75
+    ],
+    "true_eigh_return_0": [
+      75
+    ],
+    "horizontal_gradient": [
+      75
+    ]
+  },
+  "original_metadata_only_rows": 8,
+  "source_files": {
+    "qr_bound_math.py": {
+      "bytes": 9641,
+      "sha256": "dd31c2dd8c733d282e33308abb74134c5fe0a99aa79772d6c02b941864bac45a"
+    },
+    "qr_bound_inputs.py": {
+      "bytes": 6468,
+      "sha256": "b26af0ecdba94f46739a4d8fc0f7ebdf1ec3c0f21d26f8177fe3894663164cc2"
+    },
+    "diagnose_qr_bounds.py": {
+      "bytes": 7437,
+      "sha256": "d5229834ac281a3f69ea4a7dd87fdfcc0e3708f751d4168d26bfa6f9883452eb"
+    }
+  },
+  "seconds": 0.26722036199862487,
+  "prior_source_only_preflight_sha256": "06208018410b68d3f78d87d2ebaf6e3604d7271f71d5b063b4936b2a95199062",
+  "cli_help": {
+    "returncode": 0,
+    "stdout": "usage: diagnose_qr_bounds.py [-h] --output OUTPUT --source-commit\n                             SOURCE_COMMIT\n\nOne frozen read-only pass over the original eight QR curvature checkpoints.\n\noptions:\n  -h, --help            show this help message and exit\n  --output OUTPUT\n  --source-commit SOURCE_COMMIT\n",
+    "stderr": ""
+  }
+}

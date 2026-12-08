@@ -82,6 +82,8 @@ pub struct AgentdIntuitionPolicyHostV1 {
 /// Sole Agentd-owned durable Decision sink for this module.
 pub struct IntuitionPolicyLearningSink {
     writer: Mutex<LedgerWriter>,
+    #[cfg(unix)]
+    research_roots: Option<Arc<crate::research_learning_namespace::ResearchNamespaceRootGateV1>>,
 }
 
 impl IntuitionPolicyLearningSink {
@@ -89,7 +91,24 @@ impl IntuitionPolicyLearningSink {
     pub fn new(writer: LedgerWriter) -> Self {
         Self {
             writer: Mutex::new(writer),
+            #[cfg(unix)]
+            research_roots: None,
         }
+    }
+
+    /// The concrete new namespace owns this non-constructible root gate. A
+    /// retained sink or signer shares its held FDs and permanent failure state.
+    #[cfg(unix)]
+    pub(crate) fn new_research(writer:LedgerWriter,roots:Arc<crate::research_learning_namespace::ResearchNamespaceRootGateV1>) -> Self {
+        Self {writer:Mutex::new(writer),research_roots:Some(roots)}
+    }
+
+    pub(crate) fn require_current_owner_roots(&self) -> Result<(),AgentdIntuitionPolicyError> {
+        #[cfg(unix)]
+        if let Some(roots)=&self.research_roots {
+            roots.current().map_err(|_|AgentdIntuitionPolicyError::ResearchNamespaceFenced)?;
+        }
+        Ok(())
     }
 
     pub fn trust_digest(&self) -> Result<Digest32, AgentdIntuitionPolicyError> {
@@ -102,10 +121,12 @@ impl IntuitionPolicyLearningSink {
         &self,
         operation: impl FnOnce(&mut LedgerWriter) -> T,
     ) -> Result<T, AgentdIntuitionPolicyError> {
+        self.require_current_owner_roots()?;
         let mut writer = self
             .writer
             .lock()
             .map_err(|_| AgentdIntuitionPolicyError::LearningLockPoisoned)?;
+        self.require_current_owner_roots()?;
         Ok(operation(&mut writer))
     }
 
@@ -115,12 +136,14 @@ impl IntuitionPolicyLearningSink {
         &self,
         operation: impl FnOnce(&mut LedgerWriter) -> T,
     ) -> Result<T, AgentdIntuitionPolicyError> {
+        self.require_current_owner_roots()?;
         let mut writer = self.writer.try_lock().map_err(|error| match error {
             std::sync::TryLockError::WouldBlock => AgentdIntuitionPolicyError::LearningLockBusy,
             std::sync::TryLockError::Poisoned(_) => {
                 AgentdIntuitionPolicyError::LearningLockPoisoned
             }
         })?;
+        self.require_current_owner_roots()?;
         Ok(operation(&mut writer))
     }
 
@@ -129,7 +152,11 @@ impl IntuitionPolicyLearningSink {
         clock: impl FnOnce() -> Result<u64, AgentdIntuitionPolicyError>,
         operation: impl FnOnce(&mut LedgerWriter, u64) -> Result<T, AgentdIntuitionPolicyError>,
     ) -> Result<T, AgentdIntuitionPolicyError> {
-        self.with_writer(|writer| operation(writer, clock()?))?
+        self.with_writer(|writer| {
+            let now=clock()?;
+            self.require_current_owner_roots()?;
+            operation(writer,now)
+        })?
     }
 
     #[cfg(test)]
@@ -260,6 +287,7 @@ pub enum AgentdIntuitionPolicyError {
     QualificationV3(IntuitionQualificationErrorV3),
     LearningLockBusy,
     LearningLockPoisoned,
+    ResearchNamespaceFenced,
     Learning(ProductionLedgerError),
     IndeterminateAfterLedgerCommit { receipt: AppendReceipt },
 }
@@ -294,6 +322,7 @@ impl AgentdIntuitionPolicyError {
             Self::QualificationV3(source) => source.code(),
             Self::LearningLockBusy => "agentd.intuition.learning_lock_busy",
             Self::LearningLockPoisoned => "agentd.intuition.learning_lock_poisoned",
+            Self::ResearchNamespaceFenced => "agentd.intuition.research_namespace_fenced",
             Self::Learning(_) => "agentd.intuition.learning_append_rejected",
             Self::IndeterminateAfterLedgerCommit { .. } => {
                 "agentd.intuition.learning_indeterminate_after_commit"

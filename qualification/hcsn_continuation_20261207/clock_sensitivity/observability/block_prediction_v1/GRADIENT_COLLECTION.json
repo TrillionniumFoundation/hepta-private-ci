@@ -1,0 +1,1750 @@
+{
+  "schema": "hepta.K3-final-joint-gradient-collection.v1",
+  "source_commit": "cbc4f0477ab6346ed994c84a999d2ab7c8f54d40",
+  "protocol_commit": "49d5bfa",
+  "archive_source_commit": "9941def9dec9027fbcaecab6b94de1955fe8a1a4",
+  "job_id": "1a2558f9d71-e37d-1c2a5",
+  "execution": {
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_block_K3_final_gradient_v1/source/diagnose_final_gradient.py",
+      "--output",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_block_K3_final_gradient_v1/results",
+      "--source-commit",
+      "cbc4f0477ab6346ed994c84a999d2ab7c8f54d40"
+    ],
+    "pid": 3721980,
+    "exit_code": 0,
+    "seconds": 0.23591700399992988,
+    "original_unknown_directory_absent_after": true
+  },
+  "terminal": {
+    "at_unix_ms": 1796731807086,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2558f9d71-e37d-1c2a5",
+    "launch_nonce": "d71e2aa93446d8f0043fc17748074cf8",
+    "log_bytes": {
+      "stderr": {
+        "seen": 1,
+        "stored": 1
+      },
+      "stdout": {
+        "seen": 26191,
+        "stored": 26191
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "archive_job_id": "1a25590c32d-e37d-1c2bc",
+  "archive": {
+    "full_derived_artifact": {
+      "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_block_K3_final_gradient_complete_v1/FULL_ARTIFACT.tar.gz",
+      "size": 181952,
+      "sha256": "d7008fea1bc9f25e88997488d0f257dc70082fab4b1c7073062984fb7f491f5e",
+      "members": 16
+    },
+    "new_numeric_steps": 0,
+    "seconds": 0.032887112989556044,
+    "index_sha256": "ecf59f79c4d26ea43adca564bfa25e7dde1583d8c4f2bad55548b0701cc0ec9a",
+    "complete_transport": {
+      "path": "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_block_K3_final_gradient_complete_v1/TRANSPORT.tar.gz",
+      "size": 182134,
+      "sha256": "dfebdefcfd4db694f855abbac584225fc6719f9d4dd79078c7ad7c39189775a4",
+      "members": 17
+    }
+  },
+  "cost": {
+    "input_sha_bytes": 75599556,
+    "input_sha_checks": 8,
+    "input_sha_seconds": 0.0833131879917346,
+    "decoded_arrays": 160,
+    "decoded_bytes": 7967360,
+    "residual_fast_slow_contractions": 64,
+    "residual_operand_positions_with_repetition": 98304,
+    "residual_contraction_scalar_multiplies": 11108352,
+    "parameter_gradient_contractions": 96,
+    "parameter_gradient_contraction_scalar_multiplies": 258048,
+    "coefficient_products": 16,
+    "coefficient_product_scalar_multiplies": 43008,
+    "gradient_points": 16,
+    "gradient_seconds": 0.009294289950048551,
+    "decoded_label_derived_residual_positions": 49152
+  },
+  "inner_seconds": 0.1429025519755669,
+  "maxrss_kib": 71612,
+  "rows": [
+    {
+      "seed": 930823,
+      "model": "860201__hcsn",
+      "point": "final",
+      "gradients": {
+        "basis": {
+          "frobenius": 0.012695210917771276,
+          "linf": 0.010435822143233572,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.01309247983967956,
+              "linf": 0.010723534768567373
+            },
+            {
+              "frobenius": 0.00004952287645291061,
+              "linf": 0.00004337963574133322
+            },
+            {
+              "frobenius": 0.0025488657500914625,
+              "linf": 0.0012207617413854846
+            }
+          ],
+          "relative_cancellation_residual": 0.8090827442151408
+        },
+        "heads": {
+          "frobenius": 7.617629514307781e-15,
+          "linf": 3.2270328987130115e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0003603555478944597,
+              "linf": 0.00011589656533036464
+            },
+            {
+              "frobenius": 0.000007812356245486592,
+              "linf": 0.0000032195200294098225
+            },
+            {
+              "frobenius": 0.00035961304551898295,
+              "linf": 0.00011599723870305286
+            }
+          ],
+          "relative_cancellation_residual": 1.046692623361156e-11
+        },
+        "slow": {
+          "frobenius": 8.622025390038734e-16,
+          "linf": 4.462686256233479e-16,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.000005203227490233633,
+              "linf": 0.0000033446426172565375
+            },
+            {
+              "frobenius": 3.1686161583225687e-19,
+              "linf": 1.8210103185667494e-19
+            },
+            {
+              "frobenius": 0.000005203227490082828,
+              "linf": 0.0000033446426168104053
+            }
+          ],
+          "relative_cancellation_residual": 8.285266602648845e-11
+        }
+      },
+      "checks": {
+        "products": {
+          "linf": 0,
+          "bound": 8.513649312588185e-9
+        },
+        "slow": {
+          "linf": 0,
+          "bound": 2.143815839145412e-10
+        },
+        "final_A_crosscheck": {
+          "linf": 5.093953522008482e-16,
+          "bound": 2.0000000000000058e-10
+        },
+        "orthogonality": {
+          "linf": 1.1102230246251565e-16,
+          "bound": 4e-12
+        },
+        "gauge_identity": {
+          "linf": 1.2618626644749396e-18,
+          "bound": 2.0000000000000086e-10
+        }
+      },
+      "horizontal_basis_gradient": {
+        "frobenius": 0.012695210917771276,
+        "linf": 0.010435822143233343
+      },
+      "original_J": 0.0010986215595023194
+    },
+    {
+      "seed": 930823,
+      "model": "860201__hcsn",
+      "point": "step5_B_proposal",
+      "gradients": {
+        "basis": {
+          "frobenius": 3.711269507368034e-14,
+          "linf": 1.630249754636104e-14,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0026509554595797865,
+              "linf": 0.0012818945546350198
+            },
+            {
+              "frobenius": 0.000056568655959737785,
+              "linf": 0.00004950938667447959
+            },
+            {
+              "frobenius": 0.0026393079123892484,
+              "linf": 0.0012797379494092834
+            }
+          ],
+          "relative_cancellation_residual": 6.9410624608787015e-12
+        },
+        "heads": {
+          "frobenius": 0.006600189795100767,
+          "linf": 0.0029721804474343886,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.006619481155970596,
+              "linf": 0.0028564624646957417
+            },
+            {
+              "frobenius": 0.000007835325479907344,
+              "linf": 0.000003255074125523958
+            },
+            {
+              "frobenius": 0.000383955559986769,
+              "linf": 0.00012162740791920306
+            }
+          ],
+          "relative_cancellation_residual": 0.9413683788181416
+        },
+        "slow": {
+          "frobenius": 1.933164878551343e-15,
+          "linf": 1.1088364316905013e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.00000512659534897629,
+              "linf": 0.000002927384689194225
+            },
+            {
+              "frobenius": 3.4402015121327613e-19,
+              "linf": 1.8454969343550861e-19
+            },
+            {
+              "frobenius": 0.000005126595350342195,
+              "linf": 0.0000029273846892507043
+            }
+          ],
+          "relative_cancellation_residual": 1.885427605164676e-10
+        }
+      },
+      "checks": {
+        "products": {
+          "linf": 0,
+          "bound": 8.55261466739856e-9
+        },
+        "slow": {
+          "linf": 0,
+          "bound": 2.1512110929417114e-10
+        },
+        "step5_B_crosscheck": {
+          "linf": 2.284475175557397e-15,
+          "bound": 2.000000000000028e-10
+        }
+      },
+      "horizontal_basis_gradient": null,
+      "original_J": 0.0011324255775893913
+    },
+    {
+      "seed": 930823,
+      "model": "860201__ordinary_linear",
+      "point": "final",
+      "gradients": {
+        "basis": {
+          "frobenius": 0.0008320462098702598,
+          "linf": 0.0003173954642692895,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0008598224318663225,
+              "linf": 0.00032161733404746445
+            },
+            {
+              "frobenius": 0.00003993787807852301,
+              "linf": 0.000030015344162668216
+            },
+            {
+              "frobenius": 0.00022007503831986057,
+              "linf": 0.00007124453176783446
+            }
+          ],
+          "relative_cancellation_residual": 0.7430076315769066
+        },
+        "heads": {
+          "frobenius": 1.2233907096224323e-14,
+          "linf": 4.637500304019611e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.00023490771576729205,
+              "linf": 0.00014192305086502673
+            },
+            {
+              "frobenius": 0.000003501647716873551,
+              "linf": 0.0000016237565969517945
+            },
+            {
+              "frobenius": 0.00023256243056288037,
+              "linf": 0.0001403531164489588
+            }
+          ],
+          "relative_cancellation_residual": 2.5975880617178238e-11
+        },
+        "slow": {
+          "frobenius": 1.2173298195758632e-15,
+          "linf": 8.464955048492675e-16,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.000002154435178802984,
+              "linf": 0.0000020222491158270483
+            },
+            {
+              "frobenius": 1.5218932210388732e-19,
+              "linf": 8.728770520178287e-20
+            },
+            {
+              "frobenius": 0.0000021544351779926715,
+              "linf": 0.00000202224911498047
+            }
+          ],
+          "relative_cancellation_residual": 2.8251716082753127e-10
+        }
+      },
+      "checks": {
+        "products": {
+          "linf": 0,
+          "bound": 3.225310634588829e-10
+        },
+        "slow": {
+          "linf": 0,
+          "bound": 2.0662064750209966e-10
+        },
+        "final_A_crosscheck": {
+          "linf": 5.600726580998569e-16,
+          "bound": 2.0000000000000086e-10
+        },
+        "orthogonality": {
+          "linf": 3.3306690738754696e-16,
+          "bound": 4e-12
+        },
+        "gauge_identity": {
+          "linf": 1.2452448000233057e-19,
+          "bound": 2.000000000000013e-10
+        }
+      },
+      "horizontal_basis_gradient": {
+        "frobenius": 0.0008320462098702596,
+        "linf": 0.0003173954642694125
+      },
+      "original_J": 0.0031027829224303393
+    },
+    {
+      "seed": 930823,
+      "model": "860201__ordinary_linear",
+      "point": "step5_B_proposal",
+      "gradients": {
+        "basis": {
+          "frobenius": 7.825180753817342e-14,
+          "linf": 2.1180560289598555e-14,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0002239994648415209,
+              "linf": 0.00007507278215965855
+            },
+            {
+              "frobenius": 0.00003985215721145085,
+              "linf": 0.000029929058054832217
+            },
+            {
+              "frobenius": 0.00021756474558321502,
+              "linf": 0.00007087662149961398
+            }
+          ],
+          "relative_cancellation_residual": 1.6254496689092514e-10
+        },
+        "heads": {
+          "frobenius": 0.006124173398969894,
+          "linf": 0.0034968790844918814,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.006137309758243755,
+              "linf": 0.0035078857160230413
+            },
+            {
+              "frobenius": 0.0000033284273840374062,
+              "linf": 0.0000015809812879304062
+            },
+            {
+              "frobenius": 0.00023405822070143053,
+              "linf": 0.0001405947164525072
+            }
+          ],
+          "relative_cancellation_residual": 0.9607004018088464
+        },
+        "slow": {
+          "frobenius": 5.458987053891471e-15,
+          "linf": 3.84248545000121e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.000002159617132547968,
+              "linf": 0.0000020161036255183037
+            },
+            {
+              "frobenius": 1.5165938036805414e-19,
+              "linf": 8.707440100624814e-20
+            },
+            {
+              "frobenius": 0.000002159617134177229,
+              "linf": 0.0000020161036256047637
+            }
+          ],
+          "relative_cancellation_residual": 1.263878436959668e-9
+        }
+      },
+      "checks": {
+        "products": {
+          "linf": 0,
+          "bound": 3.110812963944031e-10
+        },
+        "slow": {
+          "linf": 0,
+          "bound": 2.0660052776582032e-10
+        },
+        "step5_B_crosscheck": {
+          "linf": 3.3908041779657887e-16,
+          "bound": 2.0000000000000432e-10
+        }
+      },
+      "horizontal_basis_gradient": null,
+      "original_J": 0.0031060809351780203
+    },
+    {
+      "seed": 930823,
+      "model": "860203__hcsn",
+      "point": "final",
+      "gradients": {
+        "basis": {
+          "frobenius": 0.21077291721827857,
+          "linf": 0.13336332024160763,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.21082538148589403,
+              "linf": 0.1326126078280608
+            },
+            {
+              "frobenius": 0.000054120723262022786,
+              "linf": 0.00004415749015587449
+            },
+            {
+              "frobenius": 0.0038067003784493588,
+              "linf": 0.002150296728719906
+            }
+          ],
+          "relative_cancellation_residual": 0.981772068618476
+        },
+        "heads": {
+          "frobenius": 2.9061514697145396e-14,
+          "linf": 1.2413003567732228e-14,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0005278261084001519,
+              "linf": 0.00021951678214036618
+            },
+            {
+              "frobenius": 5.180254728637165e-7,
+              "linf": 2.525878085528637e-7
+            },
+            {
+              "frobenius": 0.000527664593921359,
+              "linf": 0.0002193125589123007
+            }
+          ],
+          "relative_cancellation_residual": 2.752014631341592e-11
+        },
+        "slow": {
+          "frobenius": 3.097409828450232e-15,
+          "linf": 1.9996707231967423e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0000044543849617916675,
+              "linf": 0.0000028580493347956723
+            },
+            {
+              "frobenius": 1.0442292487660785e-19,
+              "linf": 8.657296525778153e-20
+            },
+            {
+              "frobenius": 0.000004454384960720653,
+              "linf": 0.0000028580493348814784
+            }
+          ],
+          "relative_cancellation_residual": 3.476809767668475e-10
+        }
+      },
+      "checks": {
+        "products": {
+          "linf": 0,
+          "bound": 5.716765524265307e-9
+        },
+        "slow": {
+          "linf": 0,
+          "bound": 2.155910269390297e-10
+        },
+        "final_A_crosscheck": {
+          "linf": 9.212510373180965e-16,
+          "bound": 2.0000000000000244e-10
+        },
+        "orthogonality": {
+          "linf": 4.440892098500626e-16,
+          "bound": 4e-12
+        },
+        "gauge_identity": {
+          "linf": 2.6637242729187836e-18,
+          "bound": 2.0000000000000166e-10
+        }
+      },
+      "horizontal_basis_gradient": {
+        "frobenius": 0.21077291721827857,
+        "linf": 0.13336332024160769
+      },
+      "original_J": 0.0011729768255549005
+    },
+    {
+      "seed": 930823,
+      "model": "860203__hcsn",
+      "point": "step5_B_proposal",
+      "gradients": {
+        "basis": {
+          "frobenius": 8.220119253704705e-13,
+          "linf": 3.750905835930851e-13,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0038723568309583694,
+              "linf": 0.002115157581202301
+            },
+            {
+              "frobenius": 0.000034228036015411124,
+              "linf": 0.000025714530534780812
+            },
+            {
+              "frobenius": 0.003881985503749595,
+              "linf": 0.0021295760885256124
+            }
+          ],
+          "relative_cancellation_residual": 1.055407971224538e-10
+        },
+        "heads": {
+          "frobenius": 0.025569663347537408,
+          "linf": 0.012521878370367215,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.025578488135421382,
+              "linf": 0.012557223337485086
+            },
+            {
+              "frobenius": 4.1454426944608215e-7,
+              "linf": 2.104410933837619e-7
+            },
+            {
+              "frobenius": 0.00046525714827562144,
+              "linf": 0.0001926632214458037
+            }
+          ],
+          "relative_cancellation_residual": 0.9817810793835046
+        },
+        "slow": {
+          "frobenius": 3.556746294122901e-15,
+          "linf": 2.307895001274268e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0000042403198628370245,
+              "linf": 0.000002604943423219667
+            },
+            {
+              "frobenius": 8.468939749613785e-20,
+              "linf": 7.16324435308732e-20
+            },
+            {
+              "frobenius": 0.000004240319864227779,
+              "linf": 0.0000026049434234567523
+            }
+          ],
+          "relative_cancellation_residual": 4.193959899949524e-10
+        }
+      },
+      "checks": {
+        "products": {
+          "linf": 0,
+          "bound": 5.568326095418476e-9
+        },
+        "slow": {
+          "linf": 0,
+          "bound": 2.142103016186901e-10
+        },
+        "step5_B_crosscheck": {
+          "linf": 6.613579042052953e-15,
+          "bound": 2.00000000000074e-10
+        }
+      },
+      "horizontal_basis_gradient": null,
+      "original_J": 0.001273290465339339
+    },
+    {
+      "seed": 930823,
+      "model": "860203__ordinary_linear",
+      "point": "final",
+      "gradients": {
+        "basis": {
+          "frobenius": 0.004287392800480432,
+          "linf": 0.0016737097806285937,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.004274616252222901,
+              "linf": 0.0016904755351821498
+            },
+            {
+              "frobenius": 0.00004366109503136809,
+              "linf": 0.000033012880338952074
+            },
+            {
+              "frobenius": 0.0002507256821844664,
+              "linf": 0.00007648004608384204
+            }
+          ],
+          "relative_cancellation_residual": 0.9383650596981773
+        },
+        "heads": {
+          "frobenius": 2.3199133945518154e-14,
+          "linf": 9.461774761040584e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.00023845287890903106,
+              "linf": 0.0001118099845416125
+            },
+            {
+              "frobenius": 0.0000030138164556768856,
+              "linf": 0.0000011998308642596354
+            },
+            {
+              "frobenius": 0.00023608375649988189,
+              "linf": 0.00011061015367704249
+            }
+          ],
+          "relative_cancellation_residual": 4.857944088407293e-11
+        },
+        "slow": {
+          "frobenius": 1.3807903859861527e-15,
+          "linf": 6.521854519174164e-16,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.00000216202092552349,
+              "linf": 0.000001990686134351538
+            },
+            {
+              "frobenius": 1.469663510939601e-19,
+              "linf": 8.55369627316897e-20
+            },
+            {
+              "frobenius": 0.0000021620209252318446,
+              "linf": 0.000001990686133954242
+            }
+          ],
+          "relative_cancellation_residual": 3.19328635948541e-10
+        }
+      },
+      "checks": {
+        "products": {
+          "linf": 0,
+          "bound": 2.8230601655096133e-10
+        },
+        "slow": {
+          "linf": 0,
+          "bound": 2.0651731336292652e-10
+        },
+        "final_A_crosscheck": {
+          "linf": 2.833134145109982e-16,
+          "bound": 2.0000000000000187e-10
+        },
+        "orthogonality": {
+          "linf": 2.220446049250313e-16,
+          "bound": 4e-12
+        },
+        "gauge_identity": {
+          "linf": 2.0940799115738748e-19,
+          "bound": 2.0000000000000107e-10
+        }
+      },
+      "horizontal_basis_gradient": {
+        "frobenius": 0.004287392800480433,
+        "linf": 0.0016737097806284458
+      },
+      "original_J": 0.003125129787669144
+    },
+    {
+      "seed": 930823,
+      "model": "860203__ordinary_linear",
+      "point": "step5_B_proposal",
+      "gradients": {
+        "basis": {
+          "frobenius": 1.490695097311321e-13,
+          "linf": 3.155203149533131e-14,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0002663005618526333,
+              "linf": 0.00008275426333682193
+            },
+            {
+              "frobenius": 0.00004443092966054707,
+              "linf": 0.000033558368937538864
+            },
+            {
+              "frobenius": 0.00025963830867485875,
+              "linf": 0.0000785853916169097
+            }
+          ],
+          "relative_cancellation_residual": 2.6135589521392434e-10
+        },
+        "heads": {
+          "frobenius": 0.010467497327037414,
+          "linf": 0.004662338065031363,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.010483869356716316,
+              "linf": 0.0046645259095635
+            },
+            {
+              "frobenius": 0.0000029007474505493136,
+              "linf": 0.0000011567061343130887
+            },
+            {
+              "frobenius": 0.00023243992164468803,
+              "linf": 0.00010629748388534004
+            }
+          ],
+          "relative_cancellation_residual": 0.9765176073453152
+        },
+        "slow": {
+          "frobenius": 5.455045451827063e-15,
+          "linf": 3.831149131612073e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.000002057423302213944,
+              "linf": 0.000001879496298467427
+            },
+            {
+              "frobenius": 1.468095771966354e-19,
+              "linf": 8.5185477617451e-20
+            },
+            {
+              "frobenius": 0.000002057423304508588,
+              "linf": 0.000001879496299359014
+            }
+          ],
+          "relative_cancellation_residual": 1.3256983730365108e-9
+        }
+      },
+      "checks": {
+        "products": {
+          "linf": 0,
+          "bound": 2.846472403035447e-10
+        },
+        "slow": {
+          "linf": 0,
+          "bound": 2.0615328862669666e-10
+        },
+        "step5_B_crosscheck": {
+          "linf": 1.6499185372977065e-16,
+          "bound": 2.0000000000000631e-10
+        }
+      },
+      "horizontal_basis_gradient": null,
+      "original_J": 0.00313136630072261
+    },
+    {
+      "seed": 930827,
+      "model": "860201__hcsn",
+      "point": "final",
+      "gradients": {
+        "basis": {
+          "frobenius": 0.026273608510006624,
+          "linf": 0.010339187269866264,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.026887493647649405,
+              "linf": 0.009848078555794112
+            },
+            {
+              "frobenius": 0.00015139270139227122,
+              "linf": 0.0001279172551857643
+            },
+            {
+              "frobenius": 0.0029124682816478076,
+              "linf": 0.001185849301527837
+            }
+          ],
+          "relative_cancellation_residual": 0.8772093561032303
+        },
+        "heads": {
+          "frobenius": 1.4223509735943716e-14,
+          "linf": 4.1394703420225e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0006902639624991774,
+              "linf": 0.0002443133257829022
+            },
+            {
+              "frobenius": 0.0000037840543033020615,
+              "linf": 0.000001581057387085743
+            },
+            {
+              "frobenius": 0.0006904008461174145,
+              "linf": 0.0002443235642107297
+            }
+          ],
+          "relative_cancellation_residual": 1.0273770391161574e-11
+        },
+        "slow": {
+          "frobenius": 1.6985361204065047e-15,
+          "linf": 9.505136918709373e-16,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.000005152425602803099,
+              "linf": 0.000003890325392047722
+            },
+            {
+              "frobenius": 6.688508851969877e-19,
+              "linf": 3.4801716396908306e-19
+            },
+            {
+              "frobenius": 0.000005152425602026404,
+              "linf": 0.000003890325391970861
+            }
+          ],
+          "relative_cancellation_residual": 1.6482878662142672e-10
+        }
+      },
+      "checks": {
+        "products": {
+          "linf": 0,
+          "bound": 3.931331678904634e-9
+        },
+        "slow": {
+          "linf": 0,
+          "bound": 2.1556243861133008e-10
+        },
+        "final_A_crosscheck": {
+          "linf": 1.3628097149523455e-15,
+          "bound": 2.00000000000001e-10
+        },
+        "orthogonality": {
+          "linf": 2.220446049250313e-16,
+          "bound": 4e-12
+        },
+        "gauge_identity": {
+          "linf": 1.1987360337051181e-18,
+          "bound": 2.000000000000008e-10
+        }
+      },
+      "horizontal_basis_gradient": {
+        "frobenius": 0.026273608510006628,
+        "linf": 0.010339187269867002
+      },
+      "original_J": 0.0024666728499532714
+    },
+    {
+      "seed": 930827,
+      "model": "860201__hcsn",
+      "point": "step5_B_proposal",
+      "gradients": {
+        "basis": {
+          "frobenius": 1.7038007412605422e-13,
+          "linf": 6.494895495989111e-14,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0038610867624046695,
+              "linf": 0.0017548919295031023
+            },
+            {
+              "frobenius": 0.00019085002057045482,
+              "linf": 0.00016388721558026434
+            },
+            {
+              "frobenius": 0.003837643309286065,
+              "linf": 0.001751523416943292
+            }
+          ],
+          "relative_cancellation_residual": 2.1595582037778965e-11
+        },
+        "heads": {
+          "frobenius": 0.0352485735211422,
+          "linf": 0.013601108647849483,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.03530277283750598,
+              "linf": 0.013548191854552916
+            },
+            {
+              "frobenius": 0.000003628453476084591,
+              "linf": 0.0000018505282152802259
+            },
+            {
+              "frobenius": 0.0006109463823729196,
+              "linf": 0.00020177711228689158
+            }
+          ],
+          "relative_cancellation_residual": 0.981380191034849
+        },
+        "slow": {
+          "frobenius": 3.560915257443794e-15,
+          "linf": 2.5142070279952347e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.000004119951634659776,
+              "linf": 0.0000028744818432935364
+            },
+            {
+              "frobenius": 6.444941919194522e-19,
+              "linf": 3.6851917331838864e-19
+            },
+            {
+              "frobenius": 0.000004119951637235856,
+              "linf": 0.0000028744818453240997
+            }
+          ],
+          "relative_cancellation_residual": 4.3215498288541304e-10
+        }
+      },
+      "checks": {
+        "products": {
+          "linf": 0,
+          "bound": 4.422046374090734e-9
+        },
+        "slow": {
+          "linf": 0,
+          "bound": 2.1149876751943793e-10
+        },
+        "step5_B_crosscheck": {
+          "linf": 2.3711535393575872e-15,
+          "bound": 2.0000000000001347e-10
+        }
+      },
+      "horizontal_basis_gradient": null,
+      "original_J": 0.0028315944148029825
+    },
+    {
+      "seed": 930827,
+      "model": "860201__ordinary_linear",
+      "point": "final",
+      "gradients": {
+        "basis": {
+          "frobenius": 0.0009658240344211433,
+          "linf": 0.0004766118645722368,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0009596276671157663,
+              "linf": 0.0004541798920140623
+            },
+            {
+              "frobenius": 0.0000967402913822944,
+              "linf": 0.00005183003543269042
+            },
+            {
+              "frobenius": 0.0002825611110003573,
+              "linf": 0.00007734968784992846
+            }
+          ],
+          "relative_cancellation_residual": 0.721340701627275
+        },
+        "heads": {
+          "frobenius": 1.747843084163493e-14,
+          "linf": 8.733321344204202e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.00027376172545827784,
+              "linf": 0.00013631725265850192
+            },
+            {
+              "frobenius": 0.00000791309996231749,
+              "linf": 0.000003827143143469242
+            },
+            {
+              "frobenius": 0.0002708367263327734,
+              "linf": 0.00013635531269228846
+            }
+          ],
+          "relative_cancellation_residual": 3.163450752507884e-11
+        },
+        "slow": {
+          "frobenius": 1.7091992994968124e-15,
+          "linf": 1.037120315950962e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.00000782297341085197,
+              "linf": 0.0000070539366759229395
+            },
+            {
+              "frobenius": 1.4294073149307168e-19,
+              "linf": 8.878598217396901e-20
+            },
+            {
+              "frobenius": 0.00000782297341129364,
+              "linf": 0.000007053936676178249
+            }
+          ],
+          "relative_cancellation_residual": 1.0924230530283789e-10
+        }
+      },
+      "checks": {
+        "products": {
+          "linf": 0,
+          "bound": 3.249965104452298e-10
+        },
+        "slow": {
+          "linf": 0,
+          "bound": 2.1678568949630242e-10
+        },
+        "final_A_crosscheck": {
+          "linf": 3.204103892083441e-16,
+          "bound": 2.0000000000000174e-10
+        },
+        "orthogonality": {
+          "linf": 4.440892098500626e-16,
+          "bound": 4e-12
+        },
+        "gauge_identity": {
+          "linf": 1.0659834174548659e-19,
+          "bound": 2.0000000000000236e-10
+        }
+      },
+      "horizontal_basis_gradient": {
+        "frobenius": 0.0009658240344211435,
+        "linf": 0.00047661186456967344
+      },
+      "original_J": 0.007157822354421524
+    },
+    {
+      "seed": 930827,
+      "model": "860201__ordinary_linear",
+      "point": "step5_B_proposal",
+      "gradients": {
+        "basis": {
+          "frobenius": 4.757810989525752e-13,
+          "linf": 8.68389815757804e-14,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0002870870275607808,
+              "linf": 0.00007540217551376481
+            },
+            {
+              "frobenius": 0.0000838646597092826,
+              "linf": 0.00004560292620568657
+            },
+            {
+              "frobenius": 0.00027291930909476226,
+              "linf": 0.00007506824013709023
+            }
+          ],
+          "relative_cancellation_residual": 7.389385476885054e-10
+        },
+        "heads": {
+          "frobenius": 0.0016569300268517077,
+          "linf": 0.0007018502020405296,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.001674937356168185,
+              "linf": 0.0006902104387925663
+            },
+            {
+              "frobenius": 0.000007268689296947129,
+              "linf": 0.000003580923934593928
+            },
+            {
+              "frobenius": 0.00028002990243033624,
+              "linf": 0.0001305398292200034
+            }
+          ],
+          "relative_cancellation_residual": 0.8444091693604908
+        },
+        "slow": {
+          "frobenius": 2.249868115595994e-14,
+          "linf": 1.509332243877174e-14,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.00000783479983943519,
+              "linf": 0.000007096110488895148
+            },
+            {
+              "frobenius": 1.3872466819511042e-19,
+              "linf": 8.613019455341452e-20
+            },
+            {
+              "frobenius": 0.000007834799820706591,
+              "linf": 0.000007096110473801763
+            }
+          ],
+          "relative_cancellation_residual": 1.4358172285147056e-9
+        }
+      },
+      "checks": {
+        "products": {
+          "linf": 0,
+          "bound": 3.3416615823617983e-10
+        },
+        "slow": {
+          "linf": 0,
+          "bound": 2.1688604711280597e-10
+        },
+        "step5_B_crosscheck": {
+          "linf": 1.9790162482944199e-16,
+          "bound": 2.0000000000001738e-10
+        }
+      },
+      "horizontal_basis_gradient": null,
+      "original_J": 0.007164167709423392
+    },
+    {
+      "seed": 930827,
+      "model": "860203__hcsn",
+      "point": "final",
+      "gradients": {
+        "basis": {
+          "frobenius": 0.009744757790816539,
+          "linf": 0.004752143286953708,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.010884546664007547,
+              "linf": 0.004825304819438264
+            },
+            {
+              "frobenius": 0.00003559221021652671,
+              "linf": 0.000022570257807952272
+            },
+            {
+              "frobenius": 0.003190317482605102,
+              "linf": 0.001498981256670136
+            }
+          ],
+          "relative_cancellation_residual": 0.6906054307804349
+        },
+        "heads": {
+          "frobenius": 4.060412406700336e-14,
+          "linf": 1.9597428606125955e-14,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.000541473280944441,
+              "linf": 0.0003582191909772321
+            },
+            {
+              "frobenius": 0.000003963268147674973,
+              "linf": 0.0000025106814086287236
+            },
+            {
+              "frobenius": 0.0005409717414224241,
+              "linf": 0.0003584489507843023
+            }
+          ],
+          "relative_cancellation_residual": 3.737464489319444e-11
+        },
+        "slow": {
+          "frobenius": 3.418264706648252e-15,
+          "linf": 2.492774765089096e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.000005119652610901518,
+              "linf": 0.00000406482198378726
+            },
+            {
+              "frobenius": 4.771483588452978e-19,
+              "linf": 4.494784062053837e-19
+            },
+            {
+              "frobenius": 0.000005119652613231882,
+              "linf": 0.000004064821986280484
+            }
+          ],
+          "relative_cancellation_residual": 3.33837563372118e-10
+        }
+      },
+      "checks": {
+        "products": {
+          "linf": 0,
+          "bound": 4.273055536289344e-9
+        },
+        "slow": {
+          "linf": 0,
+          "bound": 2.162604759894976e-10
+        },
+        "final_A_crosscheck": {
+          "linf": 7.258289745570621e-16,
+          "bound": 2.0000000000000386e-10
+        },
+        "orthogonality": {
+          "linf": 2.220446049250313e-16,
+          "bound": 4e-12
+        },
+        "gauge_identity": {
+          "linf": 6.129412649858792e-19,
+          "bound": 2.000000000000056e-10
+        }
+      },
+      "horizontal_basis_gradient": {
+        "frobenius": 0.00974475779081654,
+        "linf": 0.004752143286952704
+      },
+      "original_J": 0.0016736292589007839
+    },
+    {
+      "seed": 930827,
+      "model": "860203__hcsn",
+      "point": "step5_B_proposal",
+      "gradients": {
+        "basis": {
+          "frobenius": 1.2267422519614044e-13,
+          "linf": 4.9636943860731364e-14,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0034609105657973345,
+              "linf": 0.0016234192222881172
+            },
+            {
+              "frobenius": 0.00004777789562846968,
+              "linf": 0.000031851767488272185
+            },
+            {
+              "frobenius": 0.0034455015070916275,
+              "linf": 0.0016115004422168195
+            }
+          ],
+          "relative_cancellation_residual": 1.7640332770819238e-11
+        },
+        "heads": {
+          "frobenius": 0.02064192485964788,
+          "linf": 0.009493090044578214,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.020674656403256286,
+              "linf": 0.009509280421916571
+            },
+            {
+              "frobenius": 0.000004236705807034435,
+              "linf": 0.0000028305791455274124
+            },
+            {
+              "frobenius": 0.0005367750722609665,
+              "linf": 0.0003819996588159873
+            }
+          ],
+          "relative_cancellation_residual": 0.9729566225879485
+        },
+        "slow": {
+          "frobenius": 5.9115781853676455e-15,
+          "linf": 3.678534070368023e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.000005559588397721553,
+              "linf": 0.000004755118329172483
+            },
+            {
+              "frobenius": 5.686722310784357e-19,
+              "linf": 5.388276434270618e-19
+            },
+            {
+              "frobenius": 0.0000055595883946192515,
+              "linf": 0.000004755118326033113
+            }
+          ],
+          "relative_cancellation_residual": 5.3165610150559e-10
+        }
+      },
+      "checks": {
+        "products": {
+          "linf": 0,
+          "bound": 4.426754629079663e-9
+        },
+        "slow": {
+          "linf": 0,
+          "bound": 2.1902186310462106e-10
+        },
+        "step5_B_crosscheck": {
+          "linf": 6.386984176135271e-16,
+          "bound": 2.0000000000000996e-10
+        }
+      },
+      "horizontal_basis_gradient": null,
+      "original_J": 0.0017335220597724113
+    },
+    {
+      "seed": 930827,
+      "model": "860203__ordinary_linear",
+      "point": "final",
+      "gradients": {
+        "basis": {
+          "frobenius": 0.0026778863550741584,
+          "linf": 0.0008548191544927802,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.002757606755749515,
+              "linf": 0.000869224879819723
+            },
+            {
+              "frobenius": 0.00007974651886290217,
+              "linf": 0.000044188182349584886
+            },
+            {
+              "frobenius": 0.0002727228784902548,
+              "linf": 0.0000801397725387103
+            }
+          ],
+          "relative_cancellation_residual": 0.8610356220385945
+        },
+        "heads": {
+          "frobenius": 7.614839812061534e-14,
+          "linf": 4.2936442297631175e-14,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0002958278014400402,
+              "linf": 0.00011968788155827783
+            },
+            {
+              "frobenius": 0.000008579792391659236,
+              "linf": 0.000002956554880938128
+            },
+            {
+              "frobenius": 0.0002929847566925736,
+              "linf": 0.00011909217460138954
+            }
+          ],
+          "relative_cancellation_residual": 1.274679832337781e-10
+        },
+        "slow": {
+          "frobenius": 7.355652368183578e-15,
+          "linf": 6.37895831396691e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.000008033115560635589,
+              "linf": 0.000007214822864629759
+            },
+            {
+              "frobenius": 1.3543729167056958e-19,
+              "linf": 8.856361141834034e-20
+            },
+            {
+              "frobenius": 0.000008033115563999655,
+              "linf": 0.000007214822868249859
+            }
+          ],
+          "relative_cancellation_residual": 4.5783309795068776e-10
+        }
+      },
+      "checks": {
+        "products": {
+          "linf": 0,
+          "bound": 2.5285629244073537e-10
+        },
+        "slow": {
+          "linf": 0,
+          "bound": 2.1716853751271243e-10
+        },
+        "final_A_crosscheck": {
+          "linf": 4.810384606211198e-16,
+          "bound": 2.0000000000000867e-10
+        },
+        "orthogonality": {
+          "linf": 3.3306690738754696e-16,
+          "bound": 4e-12
+        },
+        "gauge_identity": {
+          "linf": 1.395746293814281e-19,
+          "bound": 2.000000000000091e-10
+        }
+      },
+      "horizontal_basis_gradient": {
+        "frobenius": 0.0026778863550741584,
+        "linf": 0.0008548191544957387
+      },
+      "original_J": 0.007171495116160794
+    },
+    {
+      "seed": 930827,
+      "model": "860203__ordinary_linear",
+      "point": "step5_B_proposal",
+      "gradients": {
+        "basis": {
+          "frobenius": 3.04167770890691e-13,
+          "linf": 5.981735831488144e-14,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0002808492035901283,
+              "linf": 0.00007840082333508431
+            },
+            {
+              "frobenius": 0.00006838193270010031,
+              "linf": 0.00003555512780795939
+            },
+            {
+              "frobenius": 0.00027089431436995936,
+              "linf": 0.00007828165449889591
+            }
+          ],
+          "relative_cancellation_residual": 4.904939324242744e-10
+        },
+        "heads": {
+          "frobenius": 0.0021095045740000323,
+          "linf": 0.0007105461260704897,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.002139594275641793,
+              "linf": 0.000672198009470147
+            },
+            {
+              "frobenius": 0.000008509433541706339,
+              "linf": 0.0000031820305915717293
+            },
+            {
+              "frobenius": 0.0003064840199215717,
+              "linf": 0.0001249563825406396
+            }
+          ],
+          "relative_cancellation_residual": 0.8594129877644038
+        },
+        "slow": {
+          "frobenius": 1.539810327478076e-14,
+          "linf": 9.431429805705199e-15,
+          "data_mesh_ridge": [
+            {
+              "frobenius": 0.0000080106065832889,
+              "linf": 0.000007205460283007612
+            },
+            {
+              "frobenius": 1.3300387972940507e-19,
+              "linf": 7.967679829770766e-20
+            },
+            {
+              "frobenius": 0.00000801060659576277,
+              "linf": 0.000007205460292439003
+            }
+          ],
+          "relative_cancellation_residual": 9.611071959840234e-10
+        }
+      },
+      "checks": {
+        "products": {
+          "linf": 0,
+          "bound": 2.4796072248398666e-10
+        },
+        "slow": {
+          "linf": 0,
+          "bound": 2.1714625813912836e-10
+        },
+        "step5_B_crosscheck": {
+          "linf": 3.2061721712880326e-16,
+          "bound": 2.0000000000001195e-10
+        }
+      },
+      "horizontal_basis_gradient": null,
+      "original_J": 0.007177111955362118
+    }
+  ],
+  "original_K3_rounds": [
+    {
+      "seed": 930823,
+      "model": "860201__hcsn",
+      "J_sequence": [
+        0.003329820548146722,
+        0.0031317147378319664,
+        0.0021060746057398423,
+        0.0015364228832357133,
+        0.0013218366068170975,
+        0.0011844335142002678,
+        0.0011324255775893904,
+        0.0010986215595023194
+      ],
+      "round_reduction": [
+        0.36751107896429425,
+        0.3723695242254963,
+        0.1432938293968098
+      ],
+      "final_A_reduction": 0.02985098425543342,
+      "last_B_solved_half_gradient_linf": 7.01161835281347e-15,
+      "last_A_solved_half_gradient_linf": 1.497244749839865e-15,
+      "A_condition_max": 9042.459550711845,
+      "B_condition_max": 1397.2442937844858,
+      "identity_max": 6.5052130349130266e-18,
+      "qr_J_difference_max": 1.0842021724855044e-18
+    },
+    {
+      "seed": 930823,
+      "model": "860201__ordinary_linear",
+      "J_sequence": [
+        0.02210357474723836,
+        0.0035011503682346686,
+        0.003201767240829213,
+        0.0031471024149755927,
+        0.0031260075593837105,
+        0.0031124064311715454,
+        0.003106080935178021,
+        0.0031027829224303393
+      ],
+      "round_reduction": [
+        0.8551470846936537,
+        0.023661832902594604,
+        0.006374464497334031
+      ],
+      "final_A_reduction": 0.00106179227666936,
+      "last_B_solved_half_gradient_linf": 1.0729559466382196e-14,
+      "last_A_solved_half_gradient_linf": 2.0688883183997794e-15,
+      "A_condition_max": 3006.532039322221,
+      "B_condition_max": 2594.6471230982006,
+      "identity_max": 6.938893903907228e-18,
+      "qr_J_difference_max": 8.673617379884035e-19
+    },
+    {
+      "seed": 930823,
+      "model": "860203__hcsn",
+      "J_sequence": [
+        0.005008388453313732,
+        0.004699554960106481,
+        0.0029850942327922336,
+        0.0018512763731911917,
+        0.0015931054264349373,
+        0.0013967465938755734,
+        0.0012732904653393398,
+        0.0011729768255549005
+      ],
+      "round_reduction": [
+        0.40398108880368755,
+        0.4663131873914884,
+        0.2007494016333129
+      ],
+      "final_A_reduction": 0.07878299768600328,
+      "last_B_solved_half_gradient_linf": 1.8490786159175432e-13,
+      "last_A_solved_half_gradient_linf": 6.152884567472903e-15,
+      "A_condition_max": 14367.042541682786,
+      "B_condition_max": 13804.170100091313,
+      "identity_max": 4.336808689942018e-18,
+      "qr_J_difference_max": 2.6020852139652106e-18
+    },
+    {
+      "seed": 930823,
+      "model": "860203__ordinary_linear",
+      "J_sequence": [
+        0.0048769220304232825,
+        0.003498796478350839,
+        0.0032558485773154645,
+        0.003189642616989879,
+        0.0031588814044780913,
+        0.0031415460069010573,
+        0.003131366300722608,
+        0.003125129787669144
+      ],
+      "round_reduction": [
+        0.33239683615920357,
+        0.02978245779394484,
+        0.008710394672138522
+      ],
+      "final_A_reduction": 0.0019916268026595185,
+      "last_B_solved_half_gradient_linf": 1.572236595133599e-14,
+      "last_A_solved_half_gradient_linf": 4.6253338947810594e-15,
+      "A_condition_max": 1703.337259878529,
+      "B_condition_max": 4057.6999919223276,
+      "identity_max": 2.6020852139652106e-18,
+      "qr_J_difference_max": 2.168404344971009e-18
+    },
+    {
+      "seed": 930827,
+      "model": "860201__hcsn",
+      "J_sequence": [
+        0.019007344800373558,
+        0.01755644882160064,
+        0.010940670711232475,
+        0.006181281099734318,
+        0.004458759786233035,
+        0.0033508800394259387,
+        0.0028315944148029825,
+        0.0024666728499532714
+      ],
+      "round_reduction": [
+        0.4243977353945063,
+        0.592460105608027,
+        0.3649367648048958
+      ],
+      "final_A_reduction": 0.12887494160250412,
+      "last_B_solved_half_gradient_linf": 3.366005424962435e-14,
+      "last_A_solved_half_gradient_linf": 2.429518230283176e-15,
+      "A_condition_max": 9143.44749576646,
+      "B_condition_max": 2714.786138571844,
+      "identity_max": 2.0816681711721685e-17,
+      "qr_J_difference_max": 3.469446951953614e-18
+    },
+    {
+      "seed": 930827,
+      "model": "860201__ordinary_linear",
+      "J_sequence": [
+        0.00848969228241622,
+        0.008104192551872336,
+        0.007424228371427312,
+        0.007218297227140148,
+        0.007183694096141525,
+        0.0071713388514673725,
+        0.007164167709423391,
+        0.007157822354421524
+      ],
+      "round_reduction": [
+        0.1255008869044274,
+        0.03239855554706539,
+        0.0027181539827291212
+      ],
+      "final_A_reduction": 0.0008857072111140285,
+      "last_B_solved_half_gradient_linf": 4.3435243271368524e-14,
+      "last_A_solved_half_gradient_linf": 4.30930806639633e-15,
+      "A_condition_max": 2373.5150502639544,
+      "B_condition_max": 5423.690027661331,
+      "identity_max": 1.474514954580286e-17,
+      "qr_J_difference_max": 1.734723475976807e-18
+    },
+    {
+      "seed": 930827,
+      "model": "860203__hcsn",
+      "J_sequence": [
+        0.004463949574841087,
+        0.003932299006208896,
+        0.0025433137072557437,
+        0.002069710409106295,
+        0.0019089408231535592,
+        0.0018063856896788277,
+        0.0017335220597724113,
+        0.0016736292589007839
+      ],
+      "round_reduction": [
+        0.43025483047794433,
+        0.2494276983183007,
+        0.0918932432338877
+      ],
+      "final_A_reduction": 0.03454977716262264,
+      "last_B_solved_half_gradient_linf": 2.486839605227685e-14,
+      "last_A_solved_half_gradient_linf": 9.671120700746442e-15,
+      "A_condition_max": 13265.315512807192,
+      "B_condition_max": 1370.5859986711264,
+      "identity_max": 4.7704895589362195e-18,
+      "qr_J_difference_max": 3.903127820947816e-18
+    },
+    {
+      "seed": 930827,
+      "model": "860203__ordinary_linear",
+      "J_sequence": [
+        0.13280548152194477,
+        0.008005751761375319,
+        0.007518199752323109,
+        0.007279173148339568,
+        0.007209374462203074,
+        0.007186694653030323,
+        0.007177111955362118,
+        0.007171495116160794
+      ],
+      "round_reduction": [
+        0.9433893867469559,
+        0.04107702645498468,
+        0.004475077138814121
+      ],
+      "final_A_reduction": 0.0007826043729369792,
+      "last_B_solved_half_gradient_linf": 2.9914737137079483e-14,
+      "last_A_solved_half_gradient_linf": 2.162095602749337e-14,
+      "A_condition_max": 1392.0215939490354,
+      "B_condition_max": 3830.2241286505277,
+      "identity_max": 5.551115123125783e-17,
+      "qr_J_difference_max": 1.734723475976807e-18
+    }
+  ],
+  "original_fit_job": "1a2557aff98-e37d-1c146",
+  "original_fit_status": "FAILED_EXIT_1_METADATA",
+  "original_fit_cost": {
+    "attempted_solves": 56,
+    "attempted_A": 32,
+    "attempted_B": 24,
+    "completed_solves": 56,
+    "lstsq_invocations": 56,
+    "solver_rhs_label_equations": 114688,
+    "solver_residual_label_terms": 114688,
+    "design_identity_label_terms": 114688,
+    "objective_evaluations": 104,
+    "objective_label_residual_terms": 212992,
+    "objective_prediction_scalar_multiplies": 72204288,
+    "product_scalar_multiplies": 387072,
+    "attempted_rank_svd": 24,
+    "attempted_qr": 24,
+    "accepted_A": 32,
+    "accepted_B": 24,
+    "rejected_increasing_proposals": 0,
+    "numeric_stops": 0,
+    "retained_array_bytes": 10766144,
+    "design_seconds": 0.05163935790187679,
+    "lstsq_seconds": 0.1452402469876688,
+    "solve_total_seconds": 0.20841267093783244,
+    "rank_svd_seconds": 0.0015893199888523668,
+    "qr_seconds": 0.002940039907116443,
+    "objective_seconds": 0.06613635609392077,
+    "product_seconds": 0.002109161199769005,
+    "retained_array_seconds": 0.002077132900012657
+  },
+  "recovery_job": "1a2557f9c49-e37d-1c18d",
+  "recovery_execution": {
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_block_K3_metadata_recovery_v1/source/recover_metadata.py",
+      "--output",
+      "/home/qian-qi/hepta-cells-ca1a-clock-20261207-audit/v2/functional_block_K3_metadata_recovery_v1/results",
+      "--source-commit",
+      "03944de4b9b40ab41675e8051e77c11d509d634e"
+    ],
+    "pid": 3354100,
+    "exit_code": 0,
+    "seconds": 0.2565711770148482,
+    "original_unknown_directory_absent_after": true
+  },
+  "new_fits": 0,
+  "new_svd": 0,
+  "new_qr": 0,
+  "new_future": 0,
+  "target_arrays_decoded": 0,
+  "local_readback": {
+    "members": 17,
+    "indexed_originals": 15,
+    "complete_gradient_npz": true,
+    "sha256": "dfebdefcfd4db694f855abbac584225fc6719f9d4dd79078c7ad7c39189775a4"
+  },
+  "original_timing_missing": [
+    "per_configuration",
+    "complete_per_step",
+    "final_internal_wall",
+    "peak_RSS",
+    "input_decode_trace"
+  ],
+  "authority": "UNANCHORED",
+  "utility": "HOLD",
+  "adoption": "HOLD",
+  "retention": "NOT_ASSESSED",
+  "old_clock_observed": 5,
+  "old_clock_unknown": 1,
+  "original_unknown_execution_cost": "UNKNOWN"
+}

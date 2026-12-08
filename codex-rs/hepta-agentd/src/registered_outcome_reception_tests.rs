@@ -177,3 +177,22 @@ async fn original_native_reception_retains_full_source_bytes_and_refuses_substit
     realm.close().await?;
     Ok(())
 }
+
+#[tokio::test]
+async fn explicit_independent_software_original_uses_its_own_signed_producer_profile() -> TestResult {
+    let (_,parent)=math_tests::original();
+    let realm=Realm::new(&parent).await?;
+    let source=test_sources::install_independent(&realm,&parent).await?;
+    let owner=Arc::new(RegisteredSoftwareOutcomeOwnerV1::new(realm.memory.clone(),realm.access.clone(),realm.learning.clone(),
+        realm.signer(LearningEvidenceRoleV1::Observer)?,realm.clock.clone())?);
+    let directory=realm.root.join("independent-original-reception");
+    let receiver=RegisteredProgramReceptionOwnerV1::new(owner,source.request.run_id.clone(),directory.clone())?;
+    let receipt=serde_json::to_value(receiver.consume_original(&source.request,&source.receipt).await?)?;
+    assert_eq!(receipt["status"],"original_received");
+    assert!(receipt["source_postcheck_error"].is_null());
+    let archive=std::fs::read(directory.join("ORIGINAL.bundle"))?;
+    let original=realm.memory.read_citation(&realm.access,&source.receipt.outcome_source).await?;
+    assert!(original.content.starts_with(b"hepta.agentd.independently-verified-registered-program-observation.v1"));
+    assert_eq!(frames(&archive)?[6],original.content);
+    drop(receiver);realm.close().await?;Ok(())
+}

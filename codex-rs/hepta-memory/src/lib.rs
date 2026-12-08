@@ -51,6 +51,7 @@ mod shared_experience;
 pub use shared_experience::SharedExperienceGrantV1;
 pub use shared_experience::SharedExperiencePurposeV1;
 pub use shared_experience::SharedExperienceUseV1;
+pub use shared_experience::SharedReplayPredecessorV1;
 pub use shared_experience::SharedReplayConsumerBudgetV1;
 pub use shared_experience::SharedReplayConsumerEntryV1;
 pub use shared_experience::SharedReplayConsumerOutcomeV1;

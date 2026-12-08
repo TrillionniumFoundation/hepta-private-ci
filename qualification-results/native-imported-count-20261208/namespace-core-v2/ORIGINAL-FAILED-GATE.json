@@ -1,0 +1,36 @@
+{
+  "changed_files": [],
+  "new_science_n": 0,
+  "records": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "bazel-lock-update"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-rust",
+      "label": "BAZEL-LOCK",
+      "returncode": 37,
+      "wall_ns": 3651184351
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--retries",
+        "0",
+        "--success-output",
+        "immediate"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-closure-ca1a-runtime-20261207-rust/codex-rs",
+      "label": "TEST",
+      "returncode": 100,
+      "wall_ns": 566640186249
+    }
+  ],
+  "result": "FAILED",
+  "schema": "hepta.native-namespace-core.v1",
+  "source_commit": "d7b29b1162cedbf02e7492f86e6f838e5b1a4198",
+  "source_files": 1984
+}

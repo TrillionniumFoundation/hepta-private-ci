@@ -58,10 +58,11 @@ pub(super) fn authenticate(
             return Err("complete native feedback source bytes changed".into());
         }
     }
-    let framed = sources[1]
-        .content
-        .strip_prefix(b"hepta.agentd.selected-registered-program-observation.v1")
-        .ok_or("canonical selected-program source domain required")?;
+    let independent_domain=b"hepta.agentd.independently-verified-registered-program-observation.v1";
+    let independent=sources[1].content.starts_with(independent_domain);
+    let domain:&[u8]=if independent { independent_domain } else { b"hepta.agentd.selected-registered-program-observation.v1" };
+    let framed = sources[1].content.strip_prefix(domain)
+        .ok_or("exact canonical or explicit independent software source domain required")?;
     let length = framed.get(..8).ok_or("missing original request frame")?;
     if usize::try_from(u64::from_le_bytes(length.try_into()?))? != request_bytes.len()
         || framed.get(8..8 + request_bytes.len()) != Some(request_bytes.as_slice())
@@ -76,6 +77,10 @@ pub(super) fn authenticate(
         serde_json::from_value::<NativeTerminalSignedOutcomeWireV1>(envelope["signed"].clone())?
             .into_signed()?;
     let relation = &envelope["relation"];
+    if independent && (relation["controller_source"]!="explicit-independent-registered-verification"
+        || !relation["canonical_observation_sha256"].is_null()) {
+        return Err("independent program source cannot claim canonical selected-policy custody".into());
+    }
     let relation_bytes = serde_json::to_vec(relation)?;
     let descriptor = serde_json::to_value(request)?;
     for name in [

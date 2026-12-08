@@ -146,10 +146,30 @@ retries = 0
 
 # These two real-clock owner fixtures fail under whole-package disk contention:
 # the 3-second manifest can expire before cold load, and the three full shadow
-# cases can exceed the unchanged 60-second harness limit. Both pass on the same
-# source when isolated. Reserve the current runner pool for these exact tests;
+# cases exceeded the 60-second harness limit even with pool reservation.
+# Their independent realms are now separate tests with unchanged per-test
+# deadlines and the same complete cases. Reserve the current runner pool;
 # keep the real expiry, production deadlines, source checks and no retry.
 [[profile.default.overrides]]
-filter = 'package(=codex-hepta-agentd) & (test(=shared_terminal_runtime::pen_tests::rejection::pen_manifest_expiry_after_load_closes_the_live_runtime_handle) | test(=observed_goal_error::shadow_tests::original_owner_shadow_requires_exact_lineage_selector_activation_and_current_sources))'
+filter = 'package(=codex-hepta-agentd) & (test(=shared_terminal_runtime::pen_tests::rejection::pen_manifest_expiry_after_load_closes_the_live_runtime_handle) | test(=observed_goal_error::shadow_tests::original_owner_shadow_requires_exact_lineage_selector_activation_and_current_sources) | test(=observed_goal_error::shadow_tests::original_owner_shadow_replay_withdrawal_preserves_history_and_closes_use) | test(=observed_goal_error::shadow_tests::original_owner_shadow_inherited_dataset_withdrawal_closes_use))'
 threads-required = "num-test-threads"
+retries = 0
+
+# The opt-in fresh readout qualification spans normal create/program/train,
+# full cold recovery, and the subsequent Artifact/next-task shadow extension.
+# Reserve its complete process-chain harness before the first actual attempt;
+# keep every production source, actor and ModelUpdate deadline unchanged.
+[[profile.default.overrides]]
+filter = 'package(=codex-hepta-agentd) & binary(=research_fresh_readout_entry) & (test(=normal_entry_runs_fresh_native_bce_and_byte_exact_cold_return) | test(=normal_entry_runs_fresh_native_bce_artifact_cold_and_next_task_shadow))'
+slow-timeout = { period = "30s", terminate-after = 20 }
+threads-required = "num-test-threads"
+retries = 0
+
+# This exact opt-in Tool lifecycle completed its first update and two actual
+# Artifact acknowledgements before the original 60-second harness terminated.
+# Bound the complete cold-restore/revocation fixture like the count lifecycle;
+# retain every original live-source, actor, ModelUpdate and child deadline.
+[[profile.default.overrides]]
+filter = 'package(=codex-hepta-agentd) & test(=cognitive_current_cut_host::tests::tool_state_native_tests::chain::actual_tool_state_updates_publishes_cold_restores_and_refuses_withdrawal)'
+slow-timeout = { period = "30s", terminate-after = 6 }
 retries = 0

@@ -42,6 +42,11 @@ mod artifact_lineage {
 use test_realm::digest;
 use test_realm::id;
 
+#[path = "policy_tool_state_dataset_owner_tests.rs"]
+mod policy_tool_state_dataset_owner;
+#[path="readout_source_final_time_tests.rs"]
+mod readout_source_final_time_tests;
+
 // This integration profile includes real owner fsync and signatures under
 // concurrent package tests. It does not assert a five-second product SLA.
 fn artifact_replay_budget() -> SharedReplayConsumerBudgetV1 {

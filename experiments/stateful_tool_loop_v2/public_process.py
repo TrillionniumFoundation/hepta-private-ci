@@ -1,4 +1,4 @@
-"""Owner-side launch boundary; only a seven-file public copy and stdin reach the child."""
+"""Owner-side launch boundary for explicitly registered public-only profiles."""
 
 import json
 import os
@@ -12,7 +12,20 @@ from .child_identity import FILES, ROOT, identity
 from .common import canonical, sha
 
 
-BOOTSTRAP = "import runpy,sys; sys.path.insert(0,sys.argv.pop(1)); runpy.run_module('experiments.stateful_tool_loop_v2.child',run_name='__main__')"
+LEGACY_PROFILE = "hepta.public-stage-cas-child-identity.v2"
+BOOTSTRAP = "import runpy,sys; sys.path.insert(0,sys.argv.pop(1)); runpy.run_module('experiments.stateful_tool_loop_v2.{entry}',run_name='__main__')"
+
+
+def profile(schema):
+    if schema == LEGACY_PROFILE:
+        return FILES, identity, "child"
+    from .stage_identity import FILES as stage_files, SCHEMA, identity as stage_identity
+    if schema == SCHEMA:
+        return stage_files, stage_identity, "stage_child"
+    from .stage_planner_identity import FILES as consumer_files, SCHEMA as CONSUMER, identity as consumer_identity
+    if schema == CONSUMER:
+        return consumer_files, consumer_identity, "stage_planner_child"
+    raise ValueError("unregistered public implementation profile")
 
 
 def save_raw(path, raw):
@@ -28,13 +41,14 @@ def write(path, value):
 
 
 def validate_copy(root, expected):
+    allowed, _, _ = profile(expected["schema"])
     relative = Path("experiments/stateful_tool_loop_v2")
     paths = list(root.rglob("*"))
     if root.is_symlink() or any(p.is_symlink() for p in paths):
         raise ValueError("public copy cannot contain links")
-    if (set(expected["project_module_sha256"]) != set(FILES) or
+    if (set(expected["project_module_sha256"]) != set(allowed) or
             {p.relative_to(root).as_posix() for p in paths if p.is_dir()} != {"experiments", relative.as_posix()}):
-        raise ValueError("only the fixed seven-file public package may be copied")
+        raise ValueError("only the fixed registered public package may be copied")
     actual = {p.relative_to(root).as_posix(): sha(p.read_bytes()) for p in paths if p.is_file()}
     wanted = {(relative / name).as_posix(): digest for name, digest in expected["project_module_sha256"].items()}
     if actual != wanted:
@@ -42,12 +56,13 @@ def validate_copy(root, expected):
     return actual
 
 
-def copy_public(root):
+def copy_public(root, schema=LEGACY_PROFILE):
+    allowed, identify, _ = profile(schema)
     root.mkdir()
     package = root / "experiments/stateful_tool_loop_v2"
     package.mkdir(parents=True)
-    expected = identity()
-    for name in FILES:
+    expected = identify()
+    for name in allowed:
         path = ROOT / name
         if path.is_symlink():
             raise ValueError("public source cannot be a link")
@@ -61,7 +76,8 @@ def run_public(folder, public_root, payload):
     validate_copy(public_root, payload["expected_identity"])
     raw = (canonical(payload)+"\n").encode()
     request_sha = save_raw(folder / "STDIN.bin", raw)
-    argv = [sys.executable, "-I", "-S", "-B", "-c", BOOTSTRAP, str(public_root.resolve()), "--request-sha256", request_sha]
+    _, _, entry = profile(payload["expected_identity"]["schema"])
+    argv = [sys.executable, "-I", "-S", "-B", "-c", BOOTSTRAP.format(entry=entry), str(public_root.resolve()), "--request-sha256", request_sha]
     environment = dict(LANG="C.UTF-8", LC_ALL="C.UTF-8")
     write(folder / "LAUNCH.json", dict(argv=argv, cwd=str(public_root.resolve()), environment=environment,
         request_sha256=request_sha, request_bytes=len(raw), mode=payload["mode"]))

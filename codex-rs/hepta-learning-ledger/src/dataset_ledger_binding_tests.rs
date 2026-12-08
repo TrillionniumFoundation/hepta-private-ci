@@ -1,5 +1,8 @@
 use super::*;
 
+#[path = "recorded_dataset_tests.rs"]
+mod recorded_dataset_tests;
+
 use crate::CandidateSetCompleteness;
 use crate::verify_dataset_snapshot_receipt_against_ledger_v3;
 use pretty_assertions::assert_eq;

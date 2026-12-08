@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.GN-BCD-isolated-bootstrap-preflight.v1",
+  "launch_source_bytes": 4826,
+  "launch_source_sha256": "26b7e038e0f6f9d06e181365f06d152d5fb562aedaa6eaad5558baddec8181d0",
+  "numeric_source_commit": "cac92e1c7db727f80934fe5a2bda2404bbc24b49",
+  "source_manifest_sha256": "ea85ec59bd76f516579b490155748fcf886c634291f94b9028d2b0dbe05d6eef",
+  "bootstrap": "import runpy,sys;from pathlib import Path;p=Path(sys.argv[1]);sys.path.insert(0,str(p));sys.argv=[str(p/'compare_gn_bcd.py')]+sys.argv[2:];runpy.run_path(sys.argv[0],run_name='__main__')",
+  "isolated_help_exit": 0,
+  "stdout": "usage: compare_gn_bcd.py [-h] --output OUTPUT --source-commit SOURCE_COMMIT\n                         --source-manifest-sha256 SOURCE_MANIFEST_SHA256\n\noptions:\n  -h, --help            show this help message and exit\n  --output OUTPUT\n  --source-commit SOURCE_COMMIT\n  --source-manifest-sha256 SOURCE_MANIFEST_SHA256\n",
+  "stderr": "",
+  "only_explicit_verified_packet_directory_added_to_isolated_sys_path": true,
+  "new_array_decodes": 0,
+  "new_fits": 0,
+  "new_factorizations": 0,
+  "seconds": 0.2091626740002539
+}
