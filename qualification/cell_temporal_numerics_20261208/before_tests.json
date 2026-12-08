@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.pred1.instrumented-tests.v1",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "tests_run": 4,
+  "failures": 4,
+  "errors": 0,
+  "skipped": 0,
+  "success": false,
+  "test_names_filter": [
+    "test_correct_confident_label_preserves_signed_tail_gradient",
+    "test_coarsened_label_preserves_both_allowed_gradients",
+    "test_loss_is_invariant_to_representable_common_logit_shift",
+    "test_large_finite_weights_retain_relative_contribution"
+  ],
+  "wall_seconds": 0.041668245001346804,
+  "model_method_calls": {
+    "__init__.attempted": 5,
+    "__init__.returned": 5,
+    "forward.attempted": 7,
+    "forward.returned": 7,
+    "loss_and_grads.attempted": 7,
+    "loss_and_grads.returned": 7
+  },
+  "source_sha256": {
+    "repo/scripts/hepta_pred1/models.py": "d39e2b2aac855d256c2f0071932b89ce43df4b5a73054a7d9290dfb42ebb41f7",
+    "repo/scripts/hepta_pred1/test_models.py": "301a4c1df0c0713eaca0e7f24855ac7abafc55cdc88e68b4d1a9b96740d004c1",
+    "run_tests.py": "65fdfea9533a85b40ef4e4246552018b9326176363fb4c96b50ecff4f2bd4bb1"
+  },
+  "scope": "Regression validation; toy training inside the existing tests is not an independent efficacy campaign."
+}

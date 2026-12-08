@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.cell-audit.integration-plan.v1",
+  "frozen_inputs": {
+    "staged_inputs": "99e6f229866c6291dd63bb34fa30d5ffb23a5ea5",
+    "temporal_and_semantic_numerics": "60f4d38498221be8083edd5e7ab19b8c7fcc8de8",
+    "cohort_binding": "85808534ebf56850357d33a278fe2398cdd14af5"
+  },
+  "purpose": "Check concrete compatibility of staged ordinary callers, frozen cohort validation and corrected Python losses under one immutable source tree; individual PR checks do not establish this combined result.",
+  "source_merge": {
+    "base": "99e6f229866c6291dd63bb34fa30d5ffb23a5ea5",
+    "imported_paths": 45,
+    "method": "reuse exact published Git blobs; eight existing cohort preimages verified equal between main494 and staged99e",
+    "cohort_preimages": [
+      {
+        "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_test_evaluation.rs",
+        "main494_blob": "dac04097f5f04e4fbfe65e35bb5424c1eb67879f",
+        "staged99e_blob": "dac04097f5f04e4fbfe65e35bb5424c1eb67879f",
+        "equal": true
+      },
+      {
+        "path": "codex-rs/hepta-intelligence-eval/PRODUCTION_CONTRACT.md",
+        "main494_blob": "61dc8e12c11f8010144f0dc13f8fe12ba45edf9e",
+        "staged99e_blob": "61dc8e12c11f8010144f0dc13f8fe12ba45edf9e",
+        "equal": true
+      },
+      {
+        "path": "codex-rs/hepta-intelligence-eval/src/lib.rs",
+        "main494_blob": "496062f93c61fd99a3055d14aa0461138336b0f9",
+        "staged99e_blob": "496062f93c61fd99a3055d14aa0461138336b0f9",
+        "equal": true
+      },
+      {
+        "path": "codex-rs/hepta-intelligence-eval/src/ope_confidence_tests.rs",
+        "main494_blob": "9ad6a332b3e129802ce34914eb3dee08e76815b4",
+        "staged99e_blob": "9ad6a332b3e129802ce34914eb3dee08e76815b4",
+        "equal": true
+      },
+      {
+        "path": "codex-rs/hepta-intelligence-eval/src/product_runner.rs",
+        "main494_blob": "d407375ed7a8f645523e58f0f9435b0359b6f25d",
+        "staged99e_blob": "d407375ed7a8f645523e58f0f9435b0359b6f25d",
+        "equal": true
+      },
+      {
+        "path": "codex-rs/hepta-intelligence-eval/src/product_runner_tests.rs",
+        "main494_blob": "b308fb74ab586be2c9033eb1fa0ce3d0b80131c1",
+        "staged99e_blob": "b308fb74ab586be2c9033eb1fa0ce3d0b80131c1",
+        "equal": true
+      },
+      {
+        "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_test_support.rs",
+        "main494_blob": "39b84f90e1545d149674d3a4fd0b42d1588c1277",
+        "staged99e_blob": "39b84f90e1545d149674d3a4fd0b42d1588c1277",
+        "equal": true
+      },
+      {
+        "path": "codex-rs/hepta-shadow-qualification/src/lane_e_closure_tests.rs",
+        "main494_blob": "1091e73ea971f82bde1513388ee0abeeb71dba34",
+        "staged99e_blob": "1091e73ea971f82bde1513388ee0abeeb71dba34",
+        "equal": true
+      }
+    ]
+  },
+  "planned_native_gate": {
+    "command": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "-p",
+      "codex-hepta-intelligence-eval",
+      "-p",
+      "codex-hepta-intelligence",
+      "-p",
+      "codex-hepta-shadow-qualification",
+      "--lib",
+      "--test-threads",
+      "2",
+      "--retries",
+      "0"
+    ],
+    "scope": "full library tests of four affected composed crates, not full Rust workspace or ignored external provider tests",
+    "timeout_seconds": 2400,
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 8589934592,
+    "cargo_build_jobs": 2,
+    "temporary_directory": "own isolated directory, avoiding observed shared /tmp quota",
+    "retry_rule": "No automatic nextest retries. Any failure retained. A changed-source correction or an identified environment-only retry requires a separately recorded decision."
+  },
+  "planned_python_gate": {
+    "status": "scope to be frozen after exact source inventory and test entry-point read; no new source or external model campaign authorized by this record"
+  },
+  "engineering_gates": [
+    "just fix for changed Rust crates after behavioral gate",
+    "just fmt last",
+    "exact final-source and pre/post-format diff retained"
+  ],
+  "exclusions": [
+    "unverified ProductQualificationReceipt seal draft",
+    "new owner prepare/commit work",
+    "default model/provider registration or deployment",
+    "scientific benefit, independent task-family N or RSI claim",
+    "merging any PR"
+  ],
+  "counters": {
+    "new_external_model_forwards": 0,
+    "new_scientific_campaigns": 0,
+    "unit_test_internal_training": "not assumed zero; record actual scope and avoid calling unit tests independent science"
+  },
+  "original_evidence_unchanged": true,
+  "status": "SOURCE_FROZEN_VALIDATION_NOT_STARTED"
+}

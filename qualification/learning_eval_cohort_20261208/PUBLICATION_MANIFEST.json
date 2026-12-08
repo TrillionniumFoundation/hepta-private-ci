@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.learning-eval-cohort-publication.v1",
+  "base_commit": "494689d10dde0883f9140b9ed6c42f1c97833fac",
+  "source_files": {
+    "codex-rs/hepta-agentd/src/cross_owner_terminal_test_evaluation.rs": {
+      "sha256": "1d325b158e8cb6258c3f4a30849bb315dbbcc2b1dc82f37dd37a979c28b9049e",
+      "bytes": 21747,
+      "git_blob": "4bb79f12679da5230dd21a6d86f639b62615ca47"
+    },
+    "codex-rs/hepta-intelligence-eval/PRODUCTION_CONTRACT.md": {
+      "sha256": "c752d248a11f43c5b26ec4154198a868e6c289d28c777df565c972ed8cfd7f8f",
+      "bytes": 10154,
+      "git_blob": "2611780c4ce626e4b78f066861299b5391d087d8"
+    },
+    "codex-rs/hepta-intelligence-eval/src/lib.rs": {
+      "sha256": "5c54ac7ccd46342a10109d0d76ff7df57ecbc367c9981c5652d467f89f2bc69d",
+      "bytes": 15605,
+      "git_blob": "1213aeb22889b74c748bf8d998dee93357597ad5"
+    },
+    "codex-rs/hepta-intelligence-eval/src/ope_confidence_tests.rs": {
+      "sha256": "262f5e0bd20d594ce71c04c49f5128b7c0946941d4006b2af5d24bc031b170f6",
+      "bytes": 9423,
+      "git_blob": "50d35f65931eeea7b3d69d4ef9e7b49ff6d2e4e3"
+    },
+    "codex-rs/hepta-intelligence-eval/src/product_cohort.rs": {
+      "sha256": "a78df23a3fd5d8cacf1abeb84c71eb59e2a1212f4c06b209ac74d75c6c8ff64f",
+      "bytes": 743,
+      "git_blob": "de5e2aacc5c4d164cbdd2eec6c477bba025ff622"
+    },
+    "codex-rs/hepta-intelligence-eval/src/product_runner.rs": {
+      "sha256": "ee46890a563130fb249e61516f116236d12377fabe323246b5078b4ffb968797",
+      "bytes": 38025,
+      "git_blob": "9a39badc32776f1fd8e728a7ca08270a76987931"
+    },
+    "codex-rs/hepta-intelligence-eval/src/product_runner_tests.rs": {
+      "sha256": "ad428359788cef6dc8457b9d91d22f7219550acec53e62b0dcfa1864475eacad",
+      "bytes": 25564,
+      "git_blob": "0b9b88033b0a9fb2dad1f9557b2d2afd62df431c"
+    },
+    "codex-rs/hepta-intelligence/src/evaluated_shadow_test_support.rs": {
+      "sha256": "781d3584267f395cc191667e4cba5990f6d2677a2412b66b47a463a4cf70bf16",
+      "bytes": 23863,
+      "git_blob": "37cd236bc4b4f874f6017aadeedf8c0b8786ea00"
+    },
+    "codex-rs/hepta-shadow-qualification/src/lane_e_closure_tests.rs": {
+      "sha256": "15c54a4b489bbe62464707b35196a6eb584d9797364a0d5bda52bdafd1b5d523",
+      "bytes": 28596,
+      "git_blob": "b01992c355c8bc4a1c37ce8198b4a0b0ec459f28"
+    }
+  },
+  "artifacts": {
+    "BASE_BLOBS.json": {
+      "bytes": 2147,
+      "sha256": "6b2710cd1043e58ca1ba28164d5413f76e39ec549f43985465c0aa6630d84fcc",
+      "git_blob": "a5675737e5e8fe8dcc46deeda5784e85763f8677"
+    },
+    "README.zh-CN.md": {
+      "bytes": 15213,
+      "sha256": "77cf344050eeae37c071eaf1be056fe8a537e39d79bc3a021f3f202788508776",
+      "git_blob": "f4a223ca0cc50fa7c79786e6bcb0af34d870acbc"
+    },
+    "artifact-scan.json": {
+      "bytes": 13798,
+      "sha256": "5e95c9cdeb16f6d804eff5cb49603f3e09f9a4db627f15628b85c07c16a2f3de",
+      "git_blob": "bfea46372cbe7f99997ac62b13b83e6557a4e1f2"
+    },
+    "cohort-checkpoint.tar.gz": {
+      "bytes": 105252,
+      "sha256": "b21442f03736a44690f5d89266271ddaf2d31c12769d40787544318d7a52a0d8",
+      "git_blob": "0cd0ac71731a10d1df4c760cd3c75114447cc834"
+    },
+    "engineering-evidence.tar.gz": {
+      "bytes": 36095,
+      "sha256": "4f0487a011356b3f9b1cbbe69e35b79561ea5536ce3ae0b7e34cf456aebbdfb2",
+      "git_blob": "1325406ec79aa4a32362518418eea9e33f471667"
+    }
+  },
+  "source_patch_sha256": "a47f16726bc7f57b73c49fb1abd06bc735a1d645254e5d22670f6007bf25f71c",
+  "validation": {
+    "before": {
+      "executed": 5,
+      "passed": 4,
+      "failed": 1,
+      "exit_code": 100,
+      "note": "expected cohort regression failed; automatic nextest retry retained"
+    },
+    "after_full": {
+      "executed": 163,
+      "passed": 139,
+      "failed": 24,
+      "ignored_helpers": 2,
+      "exit_code": 100
+    },
+    "after_exact_failure_set": {
+      "executed": 24,
+      "passed": 24,
+      "failed": 0,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "environment_change": "owned TMPDIR after errno 122 reproduction"
+    },
+    "downstream_initial": {
+      "result": "build timeout",
+      "wall_s": 780.966808301,
+      "tests_started": false
+    },
+    "downstream_lib": {
+      "executed": 18,
+      "passed": 18,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "engineering": {
+      "just_fix_exit": 0,
+      "just_fmt_exit": 0,
+      "new_behavior_tests": 0,
+      "after_format_tests": 0
+    }
+  },
+  "excluded": "qualification-decision seal draft and new seal regression; unrelated Clippy source changes",
+  "remaining": "joint tuples/row universe/outcome authenticity/statistical independence/cross-generation multiplicity/Agentd sealed-receipt migration/hosted CI are not proved by the cohort fix"
+}

@@ -1,0 +1,6 @@
+{
+  "frozen_at_utc": "2026-12-08T19:00:54.933536+00:00",
+  "reason": "Independent read-only review identified an unintended integer-logit dtype narrowing: writing -inf to an integer shifted-logit copy would raise. Original public method accepted ordinary integer arrays; actual pool supplies float64.",
+  "change": "Cast the already shifted result to float64, preserving the former subtraction semantics and avoiding a new dependency.",
+  "validation": "Add actual int64 loss/gradient oracle and rerun the focused objective/owner gate once to resolve this concrete new risk. Preserve previous 7/7 and formatter records; do not rerun temporal training."
+}
