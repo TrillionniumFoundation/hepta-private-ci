@@ -26,6 +26,15 @@ use crate::cell_owner::CellPartitionOwnerV1;
 use crate::cell_types::*;
 use crate::journal_lock::LockedFile;
 
+#[path = "cell_journal_export.rs"]
+mod export;
+pub use export::CellWitnessedCheckpointV1;
+#[path = "cell_journal_history.rs"]
+mod history;
+pub use history::CellHistoricalCheckpointQueryV1;
+pub use history::CellHistoricalCheckpointV1;
+pub use history::CellWitnessedHistoryV1;
+
 const MAGIC: &[u8; 8] = b"HPTACJ03";
 const HEADER_BYTES: usize = 40;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
