@@ -50,6 +50,8 @@ pub(crate) struct Group {
 pub(crate) struct Material {
     pub profile: String,
     pub objective: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub program: Option<crate::CellHeadGatedMarginProgramV1>,
     pub scope: Scope,
     // Parent artifact, head, action binding and encoder.
     pub target: [Hash; 4],
@@ -72,6 +74,21 @@ pub(crate) fn context(
     scope: &CellScopeV1,
     parent: &CellHeadArtifactV1,
 ) -> Result<Digest32, E> {
+    context_for(
+        spec,
+        binding,
+        scope,
+        parent,
+        crate::CELL_HEAD_DUAL_ACTION_ONLY_RIDGE_PROFILE_V1,
+    )
+}
+pub(crate) fn context_for(
+    spec: &crate::CellActionHeadTrainingSpecV1,
+    binding: &CellHeadDualFeatureBindingV1,
+    scope: &CellScopeV1,
+    parent: &CellHeadArtifactV1,
+    objective: &str,
+) -> Result<Digest32, E> {
     binding.validate_parent(parent)?;
     if scope.cell_id != binding.head_cell_id
         || scope.principal_digest.is_zero()
@@ -89,7 +106,7 @@ pub(crate) fn context(
     Ok(Digest32::of_bytes(&encode(
         &(
             "hepta.cell.dual-action-only.source-context.v1",
-            crate::CELL_HEAD_DUAL_ACTION_ONLY_RIDGE_PROFILE_V1,
+            objective,
             super::CELL_HEAD_DUAL_FEATURE_BINDING_PROFILE_V1,
             binding.binding_digest.into_array(),
             scope.digest().into_array(),
@@ -114,7 +131,13 @@ pub(crate) fn build(
     data: &CellHeadUpdateDatasetV1,
     plan: &CellHeadUpdatePlanV1,
     sources: &[CellHeadDualSourceGroupV1],
+    program: Option<&crate::CellHeadGatedMarginProgramV1>,
 ) -> Result<Material, E> {
+    let objective = if program.is_some() {
+        crate::CELL_HEAD_GATED_MARGIN_PROGRAM_PROFILE_V1
+    } else {
+        crate::CELL_HEAD_DUAL_ACTION_ONLY_RIDGE_PROFILE_V1
+    };
     let head = parent.head();
     let next = head.generation().next().map_err(|_| E::InvalidInput)?;
     let mut groups = Vec::with_capacity(sources.len());
@@ -132,7 +155,8 @@ pub(crate) fn build(
         training_rows.sort();
         retention_rows.sort();
         groups.push(Group {
-            context: context(&source.supervision, binding, &data.scope, parent)?.into_array(),
+            context: context_for(&source.supervision, binding, &data.scope, parent, objective)?
+                .into_array(),
             supervision: source_spec(&source.supervision),
             training_rows,
             retention_rows,
@@ -186,7 +210,8 @@ pub(crate) fn build(
     rows.sort_by_key(|r| (r.kind, r.row));
     Ok(Material {
         profile: CELL_HEAD_DUAL_SOURCE_UPDATE_PROFILE_V1.into(),
-        objective: crate::CELL_HEAD_DUAL_ACTION_ONLY_RIDGE_PROFILE_V1.into(),
+        objective: objective.into(),
+        program: program.cloned(),
         scope: scope_wire(&data.scope),
         target: [
             Digest32::of_bytes(&parent.to_bytes().map_err(|_| E::InvalidInput)?).into_array(),
