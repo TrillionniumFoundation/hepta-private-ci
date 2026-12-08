@@ -365,6 +365,7 @@ pub fn select_resource_portfolio_shadow_v1(
         || input.priced_candidates.pricing_set_digest != input.profile.pricing_batch_digest
         || input.priced_candidates.candidates.candidates_digest
             != input.profile.candidate_set_digest
+        || input.priced_candidates.candidates.receipt.objective_digest != input.objective_digest
         || input.priced_candidates.candidates.receipt.state_digest != input.state_digest
         || input.priced_candidates.candidates.model_tuple.digest() != input.model_tuple_digest
     {
@@ -373,6 +374,8 @@ pub fn select_resource_portfolio_shadow_v1(
     if input.actions.is_empty() || input.actions.len() > MAX_ACTIONS_V1 {
         return Err(ResourcePortfolioError::CandidateLimitExceeded);
     }
+    crate::verified::validate_priced(&input.priced_candidates)
+        .map_err(|_| ResourcePortfolioError::PricingBatchMismatch)?;
 
     let mut actions = BTreeMap::new();
     for action in input.actions {
@@ -608,16 +611,7 @@ fn push_digest(bytes: &mut Vec<u8>, value: Digest32) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::canonical::EnumeratedPromptCandidatesV1;
-    use crate::canonical::PricedPromptCandidateV1;
-    use crate::canonical::PromptCandidateBindingV1;
-    use crate::canonical::PromptCandidateSetReceiptV1;
-    use crate::canonical::PromptConfidenceIntervalV1;
-    use crate::canonical::PromptPricingReceiptV1;
-    use codex_hepta_prompt_registry::PromptModelTupleV2;
-    use codex_hepta_prompt_registry::PromptRealizationBindingV2;
-    use codex_hepta_prompt_registry::PromptRoleV2;
-    use codex_hepta_types::AuthorityPosture;
+    use crate::verified::tests::priced_for_test;
 
     fn id(value: &str) -> StableId {
         StableId::new(value).unwrap_or_else(|_| panic!("invalid id"))
@@ -627,28 +621,14 @@ mod tests {
         Digest32::of_bytes(value.as_bytes())
     }
 
-    fn model_tuple_digest() -> Digest32 {
-        PromptModelTupleV2 {
-            model_id: id("model"),
-            model_version: "v1".to_owned(),
-            model_digest: digest("model-digest"),
-            tokenizer_digest: digest("tokenizer"),
-            template_digest: digest("template"),
-            tool_schema_digest: digest("tools"),
-            context_profile_digest: digest("context"),
-            locale_id: id("locale"),
-        }
-        .digest()
-    }
-
-    fn profile() -> ActionRiskProfileV1 {
+    fn profile(priced: &PricedPromptCandidatesV1) -> ActionRiskProfileV1 {
         let mut value = ActionRiskProfileV1 {
             profile_id: id("risk-profile"),
-            objective_digest: digest("objective"),
-            state_digest: digest("state"),
-            model_tuple_digest: model_tuple_digest(),
-            candidate_set_digest: digest("candidates"),
-            pricing_batch_digest: digest("pricing"),
+            objective_digest: priced.candidates.receipt.objective_digest,
+            state_digest: priced.candidates.receipt.state_digest,
+            model_tuple_digest: priced.candidates.model_tuple.digest(),
+            candidate_set_digest: priced.candidates.candidates_digest,
+            pricing_batch_digest: priced.pricing_set_digest,
             baseline_id: id("no-change"),
             valid_until_unix_ms: 100,
             policy: ActionRiskPolicyV1 {
@@ -683,176 +663,27 @@ mod tests {
         value
     }
 
-    fn priced_candidates() -> PricedPromptCandidatesV1 {
-        let model = PromptModelTupleV2 {
-            model_id: id("model"),
-            model_version: "v1".to_owned(),
-            model_digest: digest("model-digest"),
-            tokenizer_digest: digest("tokenizer"),
-            template_digest: digest("template"),
-            tool_schema_digest: digest("tools"),
-            context_profile_digest: digest("context"),
-            locale_id: id("locale"),
-        };
-        let candidate_set = EnumeratedPromptCandidatesV1 {
-            registry_snapshot: codex_hepta_prompt_registry::PromptRegistrySnapshotV2 {
-                revision: codex_hepta_types::Revision::new(1)
-                    .unwrap_or_else(|_| panic!("revision")),
-                registry_digest: digest("registry"),
-                lifecycle_frontier: 1,
-                revocation_frontier: 0,
-                generation_vector_digest: digest("generation"),
-                model_tuple_digest: model.digest(),
-                snapshot_digest: digest("snapshot"),
-                authority: AuthorityPosture::DENY_ALL,
-            },
-            model_tuple: model,
-            generation_vector_digest: digest("generation"),
-            candidates_digest: digest("candidates"),
-            canonical_order_digest: digest("order"),
-            omitted_count: 0,
-            candidates: vec![
-                PromptCandidateBindingV1 {
-                    factor_id: id("factor:a"),
-                    realization: codex_hepta_prompt_registry::PromptRealizationBindingV2 {
-                        realization_id: id("realization:a"),
-                        factor_id: id("factor:a"),
-                        model_id: id("model"),
-                        model_version: "v1".to_owned(),
-                        model_digest: digest("model-digest"),
-                        tokenizer_digest: digest("tokenizer"),
-                        template_digest: digest("template"),
-                        tool_schema_digest: digest("tools"),
-                        context_profile_digest: digest("context"),
-                        locale_id: id("locale"),
-                        role: codex_hepta_prompt_registry::PromptRoleV2::DeveloperInstruction,
-                        payload_digest: digest("payload:a"),
-                        token_cost: 4,
-                        expires_unix_ms: Some(100),
-                    },
-                    binding_digest: digest("binding:a"),
-                },
-                PromptCandidateBindingV1 {
-                    factor_id: id("factor:b"),
-                    realization: codex_hepta_prompt_registry::PromptRealizationBindingV2 {
-                        realization_id: id("realization:b"),
-                        factor_id: id("factor:b"),
-                        model_id: id("model"),
-                        model_version: "v1".to_owned(),
-                        model_digest: digest("model-digest"),
-                        tokenizer_digest: digest("tokenizer"),
-                        template_digest: digest("template"),
-                        tool_schema_digest: digest("tools"),
-                        context_profile_digest: digest("context"),
-                        locale_id: id("locale"),
-                        role: codex_hepta_prompt_registry::PromptRoleV2::DeveloperInstruction,
-                        payload_digest: digest("payload:b"),
-                        token_cost: 4,
-                        expires_unix_ms: Some(100),
-                    },
-                    binding_digest: digest("binding:b"),
-                },
-            ],
-            receipt: PromptCandidateSetReceiptV1 {
-                set_id: id("candidate-set"),
-                objective_digest: digest("objective"),
-                state_digest: digest("state"),
-                registry_digest: digest("registry"),
-                candidate_factor_ids: vec![id("factor:a"), id("factor:b")],
-                selection_grammar_digest: digest("grammar"),
-                receipt_digest: digest("candidate-receipt"),
-                authority: AuthorityPosture::DENY_ALL,
-            },
-        };
-        let price = |factor: &str, gain: i64, receipt: &str| PromptPricingReceiptV1 {
-            factor_id: id(factor),
-            state_digest: digest("state"),
-            expected_utility_q32: FixedQ32::from_raw(gain << 32),
-            downside_q32: FixedQ32::ZERO,
-            token_cost: 4,
-            latency_cost_micros: 1,
-            interference_ppm: 0,
-            confidence_interval: PromptConfidenceIntervalV1 {
-                lower_q32: FixedQ32::ZERO,
-                upper_q32: FixedQ32::from_raw(gain << 32),
-                support_count: 2,
-                support_audit_digest: digest("support"),
-            },
-            receipt_digest: digest(receipt),
-            authority: AuthorityPosture::DENY_ALL,
-        };
-        PricedPromptCandidatesV1 {
-            candidates: candidate_set,
-            completeness_digest: digest("completeness"),
-            pricing_policy_digest: digest("pricing-policy"),
-            rows: vec![
-                PricedPromptCandidateV1 {
-                    binding: PromptCandidateBindingV1 {
-                        factor_id: id("factor:a"),
-                        realization: PromptRealizationBindingV2 {
-                            realization_id: id("realization:a"),
-                            factor_id: id("factor:a"),
-                            model_id: id("model"),
-                            model_version: "v1".to_owned(),
-                            model_digest: digest("model-digest"),
-                            tokenizer_digest: digest("tokenizer"),
-                            template_digest: digest("template"),
-                            tool_schema_digest: digest("tools"),
-                            context_profile_digest: digest("context"),
-                            locale_id: id("locale"),
-                            role: PromptRoleV2::DeveloperInstruction,
-                            payload_digest: digest("payload:a"),
-                            token_cost: 4,
-                            expires_unix_ms: Some(100),
-                        },
-                        binding_digest: digest("binding:a"),
-                    },
-                    pricing: price("factor:a", 8, "price:a"),
-                    net_utility_q32: FixedQ32::from_raw(8_i64 << 32),
-                },
-                PricedPromptCandidateV1 {
-                    binding: PromptCandidateBindingV1 {
-                        factor_id: id("factor:b"),
-                        realization: PromptRealizationBindingV2 {
-                            realization_id: id("realization:b"),
-                            factor_id: id("factor:b"),
-                            model_id: id("model"),
-                            model_version: "v1".to_owned(),
-                            model_digest: digest("model-digest"),
-                            tokenizer_digest: digest("tokenizer"),
-                            template_digest: digest("template"),
-                            tool_schema_digest: digest("tools"),
-                            context_profile_digest: digest("context"),
-                            locale_id: id("locale"),
-                            role: PromptRoleV2::DeveloperInstruction,
-                            payload_digest: digest("payload:b"),
-                            token_cost: 4,
-                            expires_unix_ms: Some(100),
-                        },
-                        binding_digest: digest("binding:b"),
-                    },
-                    pricing: price("factor:b", 7, "price:b"),
-                    net_utility_q32: FixedQ32::from_raw(7_i64 << 32),
-                },
-            ],
-            pricing_set_digest: digest("pricing"),
-            authority: AuthorityPosture::DENY_ALL,
-        }
+    fn input() -> ResourcePortfolioInputV1 {
+        input_with_prices([8_i64, 7].map(|utility| FixedQ32::from_raw(utility << 32)))
     }
 
-    fn input() -> ResourcePortfolioInputV1 {
+    fn input_with_prices(utilities: [FixedQ32; 2]) -> ResourcePortfolioInputV1 {
+        let priced_candidates = priced_for_test(utilities);
+        let profile = profile(&priced_candidates);
+        let first_factor = priced_candidates.rows[0].binding.factor_id.clone();
+        let second_factor = priced_candidates.rows[1].binding.factor_id.clone();
         ResourcePortfolioInputV1 {
-            objective_digest: digest("objective"),
-            state_digest: digest("state"),
-            model_tuple_digest: model_tuple_digest(),
-            candidate_set_digest: digest("candidates"),
-            pricing_batch_digest: digest("pricing"),
-            profile: profile(),
-            priced_candidates: priced_candidates(),
+            objective_digest: profile.objective_digest,
+            state_digest: profile.state_digest,
+            model_tuple_digest: profile.model_tuple_digest,
+            candidate_set_digest: profile.candidate_set_digest,
+            pricing_batch_digest: profile.pricing_batch_digest,
+            profile,
+            priced_candidates,
             actions: vec![
                 ResourceActionSpecV1 {
                     action_id: id("action:a"),
-                    factor_id: id("factor:a"),
+                    factor_id: first_factor,
                     resources: ResourceVectorV1 {
                         tokens: 4,
                         ..ResourceVectorV1::default()
@@ -863,7 +694,7 @@ mod tests {
                 },
                 ResourceActionSpecV1 {
                     action_id: id("action:b"),
-                    factor_id: id("factor:b"),
+                    factor_id: second_factor,
                     resources: ResourceVectorV1 {
                         tokens: 4,
                         ..ResourceVectorV1::default()
@@ -907,6 +738,18 @@ mod tests {
     }
 
     #[test]
+    fn pricing_batch_must_match_the_requested_objective() {
+        let mut request = input();
+        request.objective_digest = digest("different-objective");
+        request.profile.objective_digest = request.objective_digest;
+        request.profile.profile_digest = canonical_action_risk_profile_digest(&request.profile);
+        assert_eq!(
+            select_resource_portfolio_shadow_v1(request),
+            Err(ResourcePortfolioError::PricingBatchMismatch)
+        );
+    }
+
+    #[test]
     fn positive_covariance_prevents_second_action_when_budget_allows_only_one() {
         let mut request = input();
         request.budget.limits.tokens = 8;
@@ -919,14 +762,7 @@ mod tests {
 
     #[test]
     fn no_change_is_explicit_when_all_candidates_are_non_positive() {
-        let mut request = input();
-        request.priced_candidates.rows[0]
-            .pricing
-            .expected_utility_q32 = FixedQ32::ZERO;
-        request.priced_candidates.rows[1]
-            .pricing
-            .expected_utility_q32 = FixedQ32::ZERO;
-        let result = select_resource_portfolio_shadow_v1(request)
+        let result = select_resource_portfolio_shadow_v1(input_with_prices([FixedQ32::ZERO; 2]))
             .unwrap_or_else(|error| panic!("selection: {error}"));
         assert!(result.selected_action_ids.is_empty());
         assert_eq!(result.disposition, ResourcePortfolioDispositionV1::NoChange);
