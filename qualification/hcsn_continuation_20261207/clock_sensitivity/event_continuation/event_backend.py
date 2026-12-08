@@ -15,7 +15,7 @@ import state_codec
 
 def adapter_pins():
     here = Path(__file__).resolve().parent
-    paths = {n: here / n for n in ("event_stream.py", "state_codec.py", "backend.py", "worker.py")}
+    paths = {n: here / n for n in ("event_stream.py", "state_codec.py", "event_backend.py", "worker.py")}
     paths.update({"typed_backend/" + n: here.parent / "typed_backend" / n
                   for n in ("capsule_types.py", "capsule_backend.py", "capsule_worker.py")})
     return {name: file_digest(path) for name, path in paths.items()}

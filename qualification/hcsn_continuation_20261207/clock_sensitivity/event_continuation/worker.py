@@ -8,9 +8,10 @@ import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "typed_backend"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from capsule_types import canonical, file_digest
 from capsule_worker import durable_create
-from backend import EventContinuationBackend, adapter_pins
+from event_backend import EventContinuationBackend, adapter_pins
 from event_stream import EventStreamV1
 
 
