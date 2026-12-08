@@ -14,7 +14,7 @@ out = args.out.resolve()
 out.mkdir(parents=True, exist_ok=True)
 result = subprocess.run(
     ["cargo", "build", "--offline", "--message-format=json", "-p", "codex-hepta-neuron",
-     "-p", "codex-hepta-learning-artifacts"],
+     "-p", "codex-hepta-learning-artifacts", "-p", "codex-hepta-contracts", "--all-targets"],
     cwd=root / "codex-rs", text=True, capture_output=True, check=False,
 )
 (out / "cargo.stdout.jsonl").write_text(result.stdout)
@@ -22,7 +22,7 @@ result = subprocess.run(
 if result.returncode:
     raise SystemExit(result.returncode)
 wanted = {"codex_hepta_neuron", "codex_hepta_types", "codex_hepta_learning_artifacts",
-          "serde_json", "ed25519_dalek"}
+          "serde_json", "serde", "ed25519_dalek", "codex_hepta_contracts", "pretty_assertions", "tempfile", "rustix"}
 libraries = {}
 for line in result.stdout.splitlines():
     item = json.loads(line)
@@ -34,14 +34,20 @@ for line in result.stdout.splitlines():
         libraries[name] = candidates[0]
 if set(libraries) != wanted:
     raise SystemExit(f"missing real libraries: {wanted - set(libraries)}")
-command = ["rustc", "--edition=2024", "-D", "warnings",
-           str(pathlib.Path(__file__).with_name("native_owner_probe.rs")),
-           "-o", str(out / "native_owner_probe")]
+common = ["rustc", "--edition=2024", "-D", "warnings"]
 for directory in sorted({str(p.parent) for p in libraries.values()}):
-    command += ["-L", "dependency=" + directory]
+    common += ["-L", "dependency=" + directory]
 for name, path in sorted(libraries.items()):
-    command += ["--extern", f"{name}={path}"]
-(out / "rustc-command.json").write_text(json.dumps(command, indent=2) + "\n")
-subprocess.run(command, check=True)
+    common += ["--extern", f"{name}={path}"]
+commands = []
+for source, binary, extra in [
+    ("native_owner_probe.rs", "native_owner_probe", []),
+    ("native_owner_probe.rs", "final_use_forward_tests", ["--test"]),
+    ("final_use_test_issuer.rs", "final_use_test_issuer", []),
+]:
+    command = common + extra + [str(pathlib.Path(__file__).with_name(source)), "-o", str(out / binary)]
+    commands.append(command)
+    subprocess.run(command, check=True)
+(out / "rustc-command.json").write_text(json.dumps(commands, indent=2) + "\n")
 print(json.dumps({"binary": str(out / "native_owner_probe"),
                   "linked_crates": sorted(libraries)}))

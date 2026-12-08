@@ -15,11 +15,19 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
-use serde_json::json;
 use serde_json::Value;
+use serde_json::json;
+
+mod final_use_forward;
+mod regular_json;
+
+#[cfg(test)]
+#[path = "final_use_forward_tests.rs"]
+mod final_use_forward_tests;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 const NOW: u64 = 20;
+static ENCODER_CALLS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
 fn id(text: &str) -> Result<StableId> {
     Ok(StableId::new(text)?)
@@ -249,6 +257,7 @@ impl SharedEncoderDriver for ProvidedFeatures {
         &mut self,
         request: &SharedEncoderRequestV1,
     ) -> std::result::Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
+        ENCODER_CALLS.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
         Ok(SharedEncoderOutputV1 {
             request_id: request.request_id.clone(),
             generation: request.generation,
@@ -260,24 +269,60 @@ impl SharedEncoderDriver for ProvidedFeatures {
     }
 }
 
-fn main() -> Result<()> {
+fn evaluate_cases(
+    expected: &HeadLearningContractV1,
+    head: &CellHeadV1,
+    cell: &StableId,
+    cases: &[Value],
+) -> Result<Vec<Value>> {
+    let mut encoder = SharedEncoderOwnerV1::new(
+        expected.encoder_digest,
+        expected.generation,
+        ProvidedFeatures,
+    )?;
+    if cases.is_empty() || cases.len() > 256 {
+        return Err("expected 1..256 cases".into());
+    }
+    let mut outputs = Vec::new();
+    for (index, case) in cases.iter().enumerate() {
+        let features: Vec<i64> = serde_json::from_value(case["features_q24"].clone())?;
+        let request = SharedEncoderRequestV1 {
+            request_id: id(&format!("research:a892:request:{index}"))?,
+            generation: expected.generation,
+            encoder_digest: expected.encoder_digest,
+            input_digest: canonical_shared_encoder_input_digest_v1(&features),
+            input_features_q24: features,
+        };
+        let batch = encoder.encode_for_cells(&request, std::slice::from_ref(cell))?;
+        let output = head.evaluate(&batch)?;
+        let reference: Vec<i64> =
+            serde_json::from_value(case["expected_action_logits_q24"].clone())?;
+        if output.action_logits_q24.as_ref() != reference.as_slice()
+            || Some(output.value_q24) != case["expected_value_q24"].as_i64()
+            || Some(output.uncertainty_q24) != case["expected_uncertainty_q24"].as_i64()
+            || Some(output.abstain) != case["expected_abstain"].as_bool()
+        {
+            return Err("cold-loaded forward differs".into());
+        }
+        outputs.push(json!({"case":index,"action_logits_q24":output.action_logits_q24.as_ref(),
+            "value_q24":output.value_q24,"uncertainty_q24":output.uncertainty_q24,"abstain":output.abstain}));
+    }
+    Ok(outputs)
+}
+
+fn run() -> Result<()> {
     let args: Vec<_> = std::env::args().collect();
-    if args.len() != 4 {
-        return Err("usage: native_owner_probe prepare|resume NEW_ROOT TRUSTED_INPUT.json".into());
+    let mode = args.get(1).ok_or("missing mode")?;
+    let expected_args = match mode.as_str() {
+        "prepare" | "binding" => 4,
+        "resume" => 6,
+        _ => return Err("unknown mode".into()),
+    };
+    if args.len() != expected_args {
+        return Err("usage: native_owner_probe prepare|binding ROOT TRUSTED_INPUT.json; resume ROOT TRUSTED_INPUT.json TRUSTED_FINAL_USE.json SIGNED_GRANT.json".into());
     }
-    let mode = &args[1];
     let root = Path::new(&args[2]);
-    if mode != "prepare" && mode != "resume" {
-        return Err("unknown mode".into());
-    }
-    let mut raw = Vec::new();
-    File::open(&args[3])?
-        .take(1_048_577)
-        .read_to_end(&mut raw)?;
-    if raw.len() > 1_048_576 {
-        return Err("caller input exceeds 1 MiB".into());
-    }
-    let input: Value = serde_json::from_slice(&raw)?;
+    let input: Value = regular_json::read_json(Path::new(&args[3]), /*maximum*/ 1_048_576)?;
     let expected = contract(&input["contract"])?;
     expected.digest()?;
     if expected.action_ids.len() < 2 {
@@ -356,45 +401,54 @@ fn main() -> Result<()> {
         Ok(_) => return Err("tampered payload accepted".into()),
         Err(error) => rejects.push(json!({"case":"payload_bytes","error":error.to_string()})),
     }
-    let mut encoder = SharedEncoderOwnerV1::new(
-        expected.encoder_digest,
-        expected.generation,
-        ProvidedFeatures,
+    let binding = final_use_forward::forward_binding(&expected, &head, &selected, &input["cases"])?;
+    if mode == "binding" {
+        println!(
+            "{}",
+            json!({"binding":binding,"forward_calls":0,"candidate_only":true})
+        );
+        return Ok(());
+    }
+    let context: final_use_forward::CompatibilityFinalUseConfig =
+        regular_json::read_json(Path::new(&args[4]), /*maximum*/ 65_536)?;
+    let signed = regular_json::read_json(Path::new(&args[5]), /*maximum*/ 65_536)?;
+    let authority = codex_hepta_contracts::FinalUseAuthority::open_state_dir(
+        &context.state_dir,
+        context.signer_id,
+        context.verifying_key,
+        context.revocations,
     )?;
-    let cases = input["cases"].as_array().ok_or("cases")?;
-    if cases.is_empty() || cases.len() > 256 {
-        return Err("expected 1..256 cases".into());
-    }
-    let mut outputs = Vec::new();
-    for (index, case) in cases.iter().enumerate() {
-        let features: Vec<i64> = serde_json::from_value(case["features_q24"].clone())?;
-        let request = SharedEncoderRequestV1 {
-            request_id: id(&format!("research:a892:request:{index}"))?,
-            generation: expected.generation,
-            encoder_digest: expected.encoder_digest,
-            input_digest: canonical_shared_encoder_input_digest_v1(&features),
-            input_features_q24: features,
-        };
-        let batch = encoder.encode_for_cells(&request, std::slice::from_ref(&cell))?;
-        let output = head.evaluate(&batch)?;
-        let reference: Vec<i64> =
-            serde_json::from_value(case["expected_action_logits_q24"].clone())?;
-        if output.action_logits_q24.as_ref() != reference.as_slice()
-            || Some(output.value_q24) != case["expected_value_q24"].as_i64()
-            || Some(output.uncertainty_q24) != case["expected_uncertainty_q24"].as_i64()
-            || Some(output.abstain) != case["expected_abstain"].as_bool()
-        {
-            return Err("cold-loaded forward differs".into());
-        }
-        outputs.push(json!({"case":index,"action_logits_q24":output.action_logits_q24.as_ref(),
-            "value_q24":output.value_q24,"uncertainty_q24":output.uncertainty_q24,"abstain":output.abstain}));
-    }
+    let outputs =
+        final_use_forward::with_final_use_forward(&authority, &signed, &binding, || {
+            owner.revalidate_current_registry_view(&current, NOW)?;
+            let outputs = evaluate_cases(
+                &expected,
+                &head,
+                &cell,
+                input["cases"].as_array().ok_or("cases")?,
+            )?;
+            owner.revalidate_current_registry_view(&current, NOW)?;
+            Ok::<_, Box<dyn std::error::Error>>(outputs)
+        })??;
     println!(
         "{}",
         json!({"phase":"cold-loaded", "head_digest":head.head_digest().to_string(),
         "compatibility_digest":selected.manifest.compatibility_digest.to_string(),"outputs":outputs,
         "rejections":rejects,"expected_contract_source":"independent caller input", "authority":"DENY_ALL",
-        "candidate_only":true,"pid":std::process::id()})
+        "candidate_only":true,"encoder_calls":ENCODER_CALLS.load(std::sync::atomic::Ordering::SeqCst),"final_use_fence":"held_through_forward_and_validation",
+        "final_use_trust":"compatibility_only_no_external_rollback_oracle","pid":std::process::id()})
     );
     Ok(())
+}
+
+fn main() -> Result<()> {
+    let result = run();
+    if let Err(error) = &result {
+        eprintln!(
+            "{}",
+            json!({"phase":"failed","error":error.to_string(),
+            "encoder_calls":ENCODER_CALLS.load(std::sync::atomic::Ordering::SeqCst)})
+        );
+    }
+    result
 }
